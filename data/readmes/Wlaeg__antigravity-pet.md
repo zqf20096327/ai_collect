@@ -1,4 +1,4 @@
-# Antigravity Pet — Native Pixel-Art Desktop Companion for Antigravity
+# Antigravity Pet — Native Pixel-Art Desktop Pet for Google Antigravity
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Wlaeg/antigravity-pet?style=flat-square&color=0EA5E9)](https://github.com/Wlaeg/antigravity-pet/releases/latest)
@@ -7,7 +7,7 @@
 
 ![Antigravity Pet Showcase](assets/hero-showcase.gif)
 
-An open-source, native pixel-art desktop companion for **Google Antigravity** on **Windows** and **macOS**. It lives quietly on your desktop, mirrors what your AI agent is doing in real time without stealing window focus, and turns long coding sessions into a lively, tactile experience.
+An open-source, native pixel-art desktop pet for **Google Antigravity** on **Windows** and **macOS**. It lives quietly on your desktop, mirrors what your AI agent is doing in real time without stealing window focus, and turns long coding sessions into a lively, tactile experience.
 
 ## Why Antigravity Pet?
 
@@ -52,16 +52,40 @@ Native Overlay (app/AntigravityPet.cs | app/AntigravityPet.swift) ◀──┘
 - **Desktop overlay:** Built-in `.NET Framework 4.x` on Windows 10/11 and `swiftc` (Xcode Command Line Tools) on macOS 12+.
 - **Node.js 18+ (`node` in `PATH`):** **Required** for the Antigravity MCP server, Settings panel (both sidecar & standalone window), Community Workshop, GitHub Star unlock verification, and Surprise Mode accessory generation.
 
+### Option 1: One-Command Install (Recommended)
+
+```bash
+agy plugin install https://github.com/Wlaeg/antigravity-pet
+```
+
+Then open Antigravity — the pet appears on your desktop. Press `Win + Alt + P` (`⌥ + ⌘ + P` on macOS) to show or hide it.
+
 ### For AI Agents (Quick Install)
 
-If you are an AI coding agent installing Antigravity Pet into a user's workspace, pick the row matching the host OS, run the build/launch script once, and inform the user of the toggle shortcut:
+If you are an AI coding agent installing Antigravity Pet into a user's workspace, follow these steps exactly:
 
-| Platform | Plugin Path | Build & Launch Command | Toggle Shortcut |
-| -------- | ----------- | ---------------------- | --------------- |
-| **Windows 10/11** | `%USERPROFILE%\.gemini\config\plugins\antigravity-pet` | `.\build.ps1 -Launch` | `Win + Alt + P` |
-| **macOS 12+** | `~/.gemini/config/plugins/antigravity-pet` | `chmod +x build.sh && ./build.sh --launch` | `⌥ + ⌘ + P` |
+1. Install the plugin with one command and wait for it to finish:
+   ```bash
+   agy plugin install https://github.com/Wlaeg/antigravity-pet
+   ```
+2. Confirm the plugin folder exists:
+   - Windows: `%USERPROFILE%\.gemini\config\plugins\antigravity-pet`
+   - macOS: `~/.gemini/config/plugins/antigravity-pet`
+3. Build and launch it once from that folder:
+   - Windows (PowerShell): `.\build.ps1 -Launch`
+   - macOS: `chmod +x build.sh && ./build.sh --launch`
+4. Tell the user the toggle shortcut: `Win + Alt + P` on Windows, `⌥ + ⌘ + P` on macOS.
+5. If `agy plugin install` fails, fall back to Option 2 (download the release zip) or Option 3 (clone and build). Do not ask the user to install anything by hand unless both fallbacks fail.
 
-### Option 1: Download Prebuilt Release (Recommended)
+### Ask Your AI Agent to Install It
+
+Copy the prompt below and paste it into your agent's chat — it installs the pet for you:
+
+```
+Install Antigravity Pet for me: run agy plugin install https://github.com/Wlaeg/antigravity-pet, confirm the plugin folder exists, build and launch it once, and tell me the toggle shortcut. Windows: %USERPROFILE%\.gemini\config\plugins\antigravity-pet, .\build.ps1 -Launch, Win + Alt + P. macOS: ~/.gemini/config/plugins/antigravity-pet, chmod +x build.sh && ./build.sh --launch, Option + Command + P. If the install fails, download the latest release or clone the repo and build from source instead.
+```
+
+### Option 2: Download Prebuilt Release
 
 #### Windows 10 / 11
 
@@ -89,7 +113,7 @@ If you are an AI coding agent installing Antigravity Pet into a user's workspace
    ```
 3. Press **`⌥ + ⌘ + P`** (`Option + Command + P`) to toggle visibility, or open **Desktop Pet Settings** from Antigravity's `...` menu.
 
-### Option 2: Git Clone & Build from Source
+### Option 3: Git Clone & Build from Source
 
 ```powershell
 # Windows PowerShell
@@ -141,6 +165,7 @@ Contributions, bug reports, new pixel mascots, and community packs are welcome:
 - Read [CONTRIBUTING.md](CONTRIBUTING.md), [CUSTOM_PET_SPEC.md](CUSTOM_PET_SPEC.md), and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) before opening a pull request.
 - Open a [Bug Report](https://github.com/Wlaeg/antigravity-pet/issues/new?template=bug_report.yml), [Feature Request](https://github.com/Wlaeg/antigravity-pet/issues/new?template=feature_request.yml), or [Community Pet Submission](https://github.com/Wlaeg/antigravity-pet/issues/new?template=pet_submission.yml).
 - Participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md).
+- **Community Tools:** [Pet Converter from Codex to Antigravity](https://github.com/880032/pet-converter-from-codex-to-antigravity) by [@880032](https://github.com/880032) — a free Windows app that converts pets made for OpenAI's Codex into Antigravity Pet packs, so the whole Codex pet library can run here too. It auto-detects your installed Codex pets (or takes a pet ZIP), converts the sprite sheet and metadata (WebP → transparent PNG), and installs with one click — no Python or Git needed.
 
 ## Project Layout
 
@@ -159,6 +184,13 @@ build.ps1, build.sh             Zero-dependency Windows & macOS build/launch scr
 CHANGELOG.md                    Full release history and version notes
 LICENSE                         MIT License
 ```
+
+## FAQ
+
+- **What is Antigravity Pet?** A free, open-source pixel desktop pet for Google Antigravity on Windows and macOS. It sits on your desktop and shows what your agent is doing, live.
+- **How do I install it?** Download the latest release and run the one-click launcher, or install with `agy plugin install https://github.com/Wlaeg/antigravity-pet`.
+- **Does it work on macOS?** Yes — macOS 12+ on Apple Silicon and Intel, built with the native Swift overlay.
+- **Is it free?** Yes, MIT licensed. No account, no subscription, no telemetry.
 
 ## Notes
 

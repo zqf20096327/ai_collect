@@ -135,7 +135,10 @@ providers (OpenAI, Anthropic, Google, Groq, Vercel AI Gateway) are a choice in t
 key is asked for and never echoed, and Anthropic and Google pair with local Speaches for
 speech-to-text. Without a terminal, or with `REELSAW_YES=1`, the proposed answers are taken;
 `REELSAW_AI`, `REELSAW_LLM`, `REELSAW_PORT` and friends answer in advance and `REELSAW_DRY_RUN=1`
-prints the plan and stops (every option is listed at the top of the script).
+prints the plan and stops (every option is listed at the top of the script). The installed app
+listens on 127.0.0.1 (`REELSAW_BIND`, or `BIND_ADDRESS` in its `.env`), sign-ups after the first
+account wait for the admin's approval (`SIGNUP_MODE=approval`), and model-call logging
+(`LLM_TRACE`) is off.
 Manual setup: [deploy/README.md](deploy/README.md).
 The scripts are [deploy/install.sh](deploy/install.sh) and [deploy/install.ps1](deploy/install.ps1);
 they are served from `main` (see [docs/RELEASING.md](docs/RELEASING.md)).
@@ -455,8 +458,8 @@ them), so a single-user box stays as it is:
 - **Bot protection**: `CAPTCHA_PROVIDER` (Cloudflare Turnstile, reCAPTCHA, hCaptcha) with site and
   secret keys puts a widget on sign-up, sign-in and password reset.
 - **Free-tier abuse** (all off unless set; `apps/server/src/abuse.ts`): `MAX_SIGNUPS_PER_IP_PER_DAY`
-  caps accounts per network address (behind a proxy, `TRUST_PROXY` reads `CF-Connecting-IP`,
-  `X-Real-IP`, `X-Forwarded-For`); `BLOCK_DISPOSABLE_EMAILS` refuses temporary-address domains; one
+  caps accounts per network address (the connection's, or behind a proxy with `TRUST_PROXY` the one
+  in `CF-Connecting-IP`, `X-Real-IP` or `X-Forwarded-For`); `BLOCK_DISPOSABLE_EMAILS` refuses temporary-address domains; one
   account per real mailbox (`john.doe+x@gmail.com` is `johndoe@gmail.com`); `MAX_REQUESTS_PER_MINUTE`
   / `_HOUR` cap changes (API mutations, MCP tool calls) per account, with plan and per-user
   overrides like the other quotas. An hourly pass flags accounts that
@@ -477,12 +480,17 @@ them), so a single-user box stays as it is:
   consent page shows the address the approval returns to, registrations are capped at 20 per
   network address per day, and each person lists and revokes the apps they allowed under
   Settings → Account → Connected apps.
-- **Client address behind a proxy** (`TRUST_PROXY`, `TRUSTED_PROXY_HEADER`, `TRUSTED_PROXY_HOPS`):
-  the sign-up cap and the registration limit key on the client address. With the default
-  `x-forwarded-for` it is the entry `TRUSTED_PROXY_HOPS` places from the right (1 behind Caddy,
-  2 behind Cloudflare and Caddy), so addresses a client prepends do not count; the other headers
-  are read only when selected. On Railway set `TRUSTED_PROXY_HEADER=x-real-ip`: its edge puts the
-  visitor's address there, and the server warns at boot when it is left on `x-forwarded-for`.
+- **Client address** (`TRUST_PROXY`, `TRUSTED_PROXY_HEADER`, `TRUSTED_PROXY_HOPS`, `TRUSTED_PROXIES`):
+  the sign-in and sign-up rate limits, the sign-up cap and the registration limit key on the
+  client address. By default it is the connection's own address and forwarding headers are
+  ignored, which is right for the compose files and installers (the app's port is published
+  directly). Behind a reverse proxy set `TRUST_PROXY=true`: with the default `x-forwarded-for`
+  the address is the entry `TRUSTED_PROXY_HOPS` places from the right (1 behind Caddy, 2 behind
+  Cloudflare and Caddy), so addresses a client prepends do not count; the other headers are read
+  only when selected. `TRUSTED_PROXIES` (addresses or CIDR ranges) limits whose header is
+  believed, so a client reaching the port around the proxy is keyed on its own address. On
+  Railway set `TRUSTED_PROXY_HEADER=x-real-ip`: its edge puts the visitor's address there, and
+  the server warns at boot when it is left on `x-forwarded-for`.
 
 ## Billing (enterprise edition)
 
@@ -817,7 +825,4 @@ Run as `docker compose exec app reelsaw <command>` (from source: `pnpm --filter 
 | `reelsaw usage [--days 30]` | per account: projects, source minutes, clips, model calls / tokens / reported cost, minutes transcribed, stored bytes (same numbers as Users → Usage) |
 | `reelsaw limits <email> [--watermark always\|never\|follow] [--priority N\|follow] [--cores N --mem-mb M \| --resources follow]` | an account's quotas: instance value, plan, override, in force, in use now; --watermark sets the per-user override (same as Users → Limits); --priority sets the account's queue priority (-20..20, follow = the plan) |
 | `reelsaw email-prefs <email> [--<topic> on\|off]` | an account's optional mail by topic (ready: the note when projects finish; product_updates: broadcasts; same as their Settings → Account and the email's unsubscribe link) |
-| `reelsaw locale-prefs <email> [--locale <code>\|follow] [--time-zone <IANA zone>\|utc]` | an account's language and time zone for mail, notices and messages (same as their Settings → Account → Language and region) |
-| `reelsaw abuse [--run]` | accounts the hourly abuse pass flagged (shared sign-up address, bursts, temporary domains); --run recomputes the flags now |
-| `reelsaw signup-rules [list \| add <ip\|email\|domain\|flag> <pattern> <hold\|block\|allow> [--note text] \| rm <id…> \| test <email> [--ip addr]]` | sign-up rules in front of SIGNUP_MODE (same as Settings → Sign-up rules and list_signup_rules / manage_signup_rules); hold = needs approval without saying why; rm takes ids or their first 8 characters |
-| `reelsaw languages` | the spoken languages the transcription model in force takes, for a project's language, each with what works less well for
+| `reelsaw locale-prefs <email> [--locale <code>\|follow] [--time-zone <IANA zone>\|utc]` | an account's language and time zone for mail, notices and messages (same as their Settin

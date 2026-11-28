@@ -3,29 +3,20 @@
 </p>
 
 <h3 align="center">
-  Open-source, AI-native visual ETL for Python. Build data pipelines on a canvas and export readable pandas or Polars code.
+  Describe a data or ML pipeline in plain language. Review the flow Ciaren proposes, edit it on the canvas, run it locally and export pandas or Polars code.
 </h3>
 
 <p align="center">
-  Build a complete workflow by hand without a model API key, or bring your own key and describe a supported CSV flow.<br>
-  Both routes give you editable nodes, local execution and Python you can take with you.
-</p>
-
-<h3 align="center">Try it in your browser, nothing to install</h3>
-
-<p align="center">
-  <a href="https://codespaces.new/ciaren-labs/Ciaren?quickstart=1"><img alt="Open in GitHub Codespaces" src="https://github.com/codespaces/badge.svg" height="44"></a>
+  Open-source, local-first visual ETL for Python. The AI flow assistant (bring your own provider API key) drafts complete flows: inputs, cleaning, joins, reshaping, charts, and ML training, cross-validation and evaluation.<br>
+  Nothing is saved until you approve it, and you can edit every node by hand at any time. Building manually needs no API key.
 </p>
 
 <p align="center">
-  Opens the Ciaren editor with the demo project in about two minutes, on your free GitHub Codespaces hours.<br>
-  Or run it locally: <code>python -m pip install ciaren</code> then <code>ciaren serve</code>
-</p>
-
-<p align="center">
-  <a href="https://ciaren.com/docs/latest">Docs</a>
+  <a href="docs/guide/flow-assistant-quick-start.md">AI quick start</a>
+  · <a href="docs/guide/flow-assistant-examples.md">Prompt examples</a>
   · <a href="https://ciaren.com/docs/latest/guide/quick-start">Manual quick start</a>
-  · <a href="docs/guide/flow-assistant-quick-start.md">AI quick start</a>
+  · <a href="docs/guide/flow-assistant.md">Assistant guide</a>
+  · <a href="https://ciaren.com/docs/latest">Docs</a>
   · <a href="https://ciaren.com/docs/latest/plugins/overview">Plugins</a>
   · <a href="https://github.com/ciaren-labs/Ciaren/discussions">Discussions</a>
   · <a href="CONTRIBUTING.md">Contributing</a>
@@ -40,59 +31,44 @@
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg"></a>
   <a href="backend/app/plugin_api/"><img alt="Plugin API: Apache-2.0" src="https://img.shields.io/badge/Plugin%20API-Apache--2.0-green.svg"></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-blue">
-  <img alt="Status: Alpha" src="https://img.shields.io/badge/Status-Alpha-orange">
   <a href="https://github.com/ciaren-labs/Ciaren/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img alt="Good first issues" src="https://img.shields.io/github/issues/ciaren-labs/Ciaren/good%20first%20issue?label=good%20first%20issues&color=7c3aed"></a>
   <a href="https://github.com/ciaren-labs/Ciaren"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ciaren-labs/Ciaren?style=social"></a>
 </p>
 
-<p align="center">
-  If Ciaren is useful to you, a star on GitHub helps other people find it.
-</p>
-
 ![Ciaren builds two joins, splits orders into training and test sets and proposes a shipping cost regressor. After approval and a separate Run, the editor shows held-out error.](docs/public/screenshots/flow-assistant-regression.gif)
 
-The assistant proposes a flow that joins 80 synthetic orders to customers and products. After you approve and run it, Ciaren trains a shipping cost model and scores 16 held-out orders. The recording uses simulated AI inference and real model training and evaluation. [Try the shipping cost example](examples/shipping-regression/README.md).
+The recording joins 80 synthetic orders to customers and products, learns shipping cost from distance and weight, and evaluates 16 held-out orders. The provider response is simulated. The joins, model fit and metrics run in the packaged application. [Try the shipping cost example](examples/shipping-regression/README.md).
 
-## What Is Ciaren?
+> **The assistant ships in 0.4.0.** Install Ciaren, add a provider key on the
+> Connections page and open a flow (see [Quickstart](#quickstart)).
 
-Ciaren is an open-source, local-first **visual ETL tool** and **low-code data
-pipeline builder** for Python. You drag and drop nodes to load, clean, join,
-validate, and transform data, train lightweight machine-learning models, and
-schedule runs. Then you export the pandas or Polars code you'd write by hand —
-no proprietary runtime, no lock-in.
+## From a prompt to a running pipeline
 
-The canvas is there for speed: build on it, preview every step, then keep the
-same clean, ordinary Python whether you run it inside Ciaren or take it
-somewhere else.
+1. **Describe.** Open a flow, choose **Assistant → Build**, and write the result you want in your own words, for example "join orders with customers, compute revenue per country and chart it" or "train a random forest with 5-fold cross validation and show feature importance". On an empty canvas, first pick the project dataset (and optionally a second one to join). On an existing flow, the assistant works from its input.
+2. **Review.** The assistant looks up node settings in the installed catalog, reads column types, edits a working copy of the flow and validates it. A draft it could not finish checking within its limits is marked as not checked. You see the nodes, every changed setting and the connections.
+3. **Apply and save.** Nothing changes until you choose **Apply and save**. A saved proposal is a normal flow, and **Activity** can preview and reverse a saved assistant change.
+4. **Edit.** The result is ordinary nodes on the canvas. Change a setting, add a node or rewire anything by hand, exactly as in a flow you built yourself.
+5. **Run and export.** Choose **Run** to execute locally with pandas or Polars. The assistant never runs a pipeline for you. Export the flow as standalone pandas, Polars or lazy Polars Python, or as a Jupyter notebook.
 
-```bash
-python -m pip install ciaren
-ciaren serve
-```
+**What it can propose.** File inputs from your project's datasets and file outputs. Cleaning, joins and concatenation, group by, pivot, unpivot and window steps. Data-quality assertions and the eight chart nodes. Machine learning: split, scaling, encoding, feature selection, classifiers and regressors, training, clustering, predict, evaluate, cross-validate and feature importance. It can also **Diagnose** a failed run and propose a repair, and answer questions from the bundled guides with a source link.
 
-Open `http://localhost:8055`. The PyPI wheel bundles the React editor, so users
-do **not** install a separate frontend package. One install starts the API,
-scheduler, and web UI.
+**What it cannot do.** It does not write Python Transform nodes, SQL or cloud-storage connectors, plugin nodes or forecasting models, and it cannot change data connections, credentials or file paths. Add those in the editor. A request it cannot meet ends with an explanation instead of a proposal. Complete flows need a model with tool calling, which covers the listed OpenAI, Anthropic, DeepSeek, Google Gemini and AWS Bedrock models. The listed OpenCode Console models use guided plans in Ciaren.
 
-> **Alpha software.** Ciaren is under active development. APIs, workflow
-> formats, generated code, plugin interfaces, and internal data models may
-> change before `1.0.0`. Use it for learning, prototypes, and controlled
-> internal workflows before relying on it for critical production jobs.
+**Your key, your provider.** Add an API key under **Connections → Assistant API keys** for OpenAI, Anthropic, DeepSeek, OpenCode Console, Google Gemini or AWS Bedrock (US). Ciaren stores it in the OS keychain. By default the provider receives your request text, node types, wiring, column types and profile counts (rows, nulls, distinct values). Dataset rows are never sent, and column names are shared only when you opt in for a request. The provider can bill you for calls. Details are in the [assistant guide](docs/guide/flow-assistant.md).
 
-## Build an ETL and machine learning flow with the AI assistant
+Start with the [AI quick start](docs/guide/flow-assistant-quick-start.md), browse [20 tested prompts and the flows they built](docs/guide/flow-assistant-examples.md), or read an assistant-built [Join diagnosis and reversal](docs/guide/flow-assistant.md#walkthrough-recover-a-missing-order). To drive Ciaren from your own agent, try the [read-only SDK example](docs/guide/external-agent.md).
 
-**Can Ciaren build a pipeline from a prompt?** Yes. For supported CSV flows, the assistant generates a connected proposal with installed nodes. Choose **Apply and save** after review and **Run** when you want the output. [AI quick start](docs/guide/flow-assistant-quick-start.md).
+## Or build it by hand
 
-**Do I need an API key to use Ciaren?** No. Build the entire flow manually, run it locally and export Python. Connectors that access external services may require their own credentials. [Manual quick start](docs/guide/quick-start.md).
+Ciaren is also a visual ETL tool on its own. You drag nodes onto a canvas to load, clean, join, validate and transform data, train lightweight machine-learning models, and schedule runs. Every node previews real data, and the flow exports to the pandas or Polars code you would write by hand, with no proprietary runtime.
 
-Use a source build containing this example. The 0.3.1 release predates the assistant.
-[Walk through a Join diagnosis and reversal](docs/guide/flow-assistant.md).
-For an external agent, try the [read-only SDK example](docs/guide/external-agent.md).
+Follow the [manual quick start](https://ciaren.com/docs/latest/guide/quick-start) with the seeded Demo project or your own CSV. No model API key is required, and connectors that reach external services may need their own credentials. To see exported code without installing Ciaren, [audit five orders against a product catalog](examples/orders-audit/README.md) in pandas or Polars, then import the same flow on the canvas.
 
 ## Why It Feels Different
 
 | You get | Why it matters |
 | --- | --- |
+| **Prompt-to-flow assistant** | Describe a pipeline, review the proposed nodes and connections, then apply, edit and run them. Bring your own provider API key. |
 | **Visual workflow building** | Design pipelines faster than writing every dataframe step by hand. |
 | **Live node previews** | Inspect data samples and schema changes before running the full flow. |
 | **Clean Python export** | Generate standalone pandas, Polars, or lazy Polars scripts you can review and run outside Ciaren. |
@@ -105,6 +81,16 @@ dataframe behavior, every run leaves inspectable results, and every flow can
 become code.
 
 ## Quickstart
+
+One install starts the API, scheduler and web UI. The wheel bundles the React
+editor, so there is no separate frontend package.
+
+| Route | Gets you | Assistant key |
+| --- | --- | --- |
+| `pip install ciaren` | Release 0.4.0 | Saved on the Connections page |
+| GitHub Codespaces | Release 0.4.0 from PyPI | [Server-managed key](docs/guide/flow-assistant.md#server-managed-keys) |
+| Docker from a checkout | The checked-out source | [Server-managed key](docs/guide/flow-assistant.md#server-managed-keys) |
+| Source checkout (below) | The current source | Saved on the Connections page |
 
 ### Install From PyPI
 
@@ -121,8 +107,15 @@ export something real before uploading your own data.
 For repeatable evaluation, pin the release version:
 
 ```bash
-python -m pip install "ciaren==0.3.1"
+python -m pip install "ciaren==0.4.0"
 ```
+
+### Try Ciaren in your browser
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ciaren-labs/Ciaren?quickstart=1)
+
+Opens the Ciaren editor with the demo project in about two minutes, on your
+free GitHub Codespaces hours. Nothing to install.
 
 ### Run With Docker
 
@@ -132,11 +125,14 @@ cd Ciaren
 docker compose up --build
 ```
 
-Open `http://localhost:8055`.
+Open `http://localhost:8055`. A container has no OS keychain, so give the
+assistant its provider key through a server secret instead of the Connections
+page. See [Deployment and credentials](docs/guide/flow-assistant.md#deployment-and-credentials).
 
 ### Run From Source
 
-Use this path when contributing to the backend, frontend, docs, or plugin SDK.
+Use this path to run unreleased changes or to contribute to the backend,
+frontend, docs, or plugin SDK.
 
 Requirements: Python 3.12+, Git, and Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), or 26+.
 CI checks each supported minimum and the current Node 22 release.
@@ -202,8 +198,6 @@ The same flow can also export pandas or lazy Polars variants where supported,
 and each variant can be downloaded as a Jupyter notebook (`.ipynb`). That makes Ciaren useful for prototyping, teaching, code review, and migration
 from visual exploration into normal Python projects.
 
-**Try an exported pipeline without installing Ciaren:** [Audit five orders against a product catalog](examples/orders-audit/README.md) in pandas or Polars, then import the same flow on the canvas.
-
 ## How It Compares
 
 | If you use… | Ciaren gives you… |
@@ -252,10 +246,14 @@ Start here:
 
 ## Documentation
 
+- [AI quick start](docs/guide/flow-assistant-quick-start.md) - register a key,
+  build a flow from a prompt, and reverse a saved change.
+- [Flow assistant guide](docs/guide/flow-assistant.md) - what it can build,
+  providers, privacy, limits, and activity history.
 - [Installation](https://ciaren.com/docs/latest/guide/installation) - PyPI, Docker,
   source installs, extras, and troubleshooting.
-- [Quick Start](https://ciaren.com/docs/latest/guide/quick-start) - build your first
-  flow in five minutes.
+- [Manual quick start](https://ciaren.com/docs/latest/guide/quick-start) - build
+  your first flow by hand in five minutes.
 - [Demo Project & Tutorials](https://ciaren.com/docs/latest/guide/demo-project) - walk
   through the seeded example flows.
 - [Examples](https://ciaren.com/docs/latest/examples/sales-analysis) - end-to-end
@@ -279,13 +277,12 @@ Install extras only when you need specific drivers or optional model families:
 python -m pip install "ciaren[postgres]"
 python -m pip install "ciaren[s3]"
 python -m pip install "ciaren[ml]"        # XGBoost and LightGBM choices
-python -m pip install "ciaren[keyring]"   # recommended: store connection secrets in the OS keychain
 python -m pip install "ciaren[signing]"   # plugin signing support
 ```
 
-On a desktop install, `ciaren[keyring]` is the **recommended** way to hold
-database and API secrets: the connection form (and the `ciaren secret set`
-command) stores the value in your OS keychain — Windows Credential Manager,
+On a desktop install, the OS keychain is the **recommended** way to hold
+database and API secrets and the assistant's provider keys: the connection form
+(and the `ciaren secret set` command) stores the value in your OS keychain — Windows Credential Manager,
 macOS Keychain, or Secret Service on Linux — and the connection keeps only a
 `keyring:NAME` reference. Ciaren never writes the secret to its database.
 Without the extra, connections still work with environment-variable
@@ -317,7 +314,9 @@ reproducible bugs or focused feature requests can go to
 
 Review exported Python code, test flows before using important data, and add
 appropriate operational controls before using Ciaren in sensitive or critical
-environments.
+environments. If you enable the AI assistant, its requests go to the provider
+you choose; the [assistant guide](docs/guide/flow-assistant.md#what-leaves-the-server)
+lists exactly what is sent.
 
 Please report vulnerabilities using the process in [SECURITY.md](SECURITY.md).
 
@@ -354,18 +353,16 @@ file):
   title   = {Ciaren},
   url     = {https://github.com/ciaren-labs/Ciaren},
   license = {AGPL-3.0-only},
-  version = {0.3.1},
-  date    = {2026-10-12}
+  version = {0.4.0},
+  date    = {2026-11-28}
 }
 ```
 
 ## Project Status
 
-- Current stage: **Alpha** (pre-1.0) — the API and data model may change
-  before `1.0.0`. Pin a version for production use.
-- Latest release: `0.3.1` (first public release was `0.1.0`) — see the
+- Latest release: `0.4.0` (first public release was `0.1.0`) — see the
   [CHANGELOG](CHANGELOG.md) for what's included and for breaking changes.
-- Breaking changes are expected before `1.0.0`
+- Pin a version in production and read the changelog before upgrading.
 
 Made for data practitioners who value local workflows, transparent execution,
 and Python they can actually read.

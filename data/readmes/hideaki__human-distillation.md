@@ -24,8 +24,10 @@ AI.
 cut short. Also available as [MP4](docs/demo.mp4).*
 
 **Try it now:** [open it in Claude](https://claude.ai/artifact/DT4Eotmtno3AZhJtxc7fA5). It opens
-on a worked example. A question of your own is answered by Claude on your own
-account, so it needs one and counts against your usage.
+on a worked example, which you can read as it is. To ask a question of your
+own, first duplicate the artifact in Claude: on the shared copy the Send
+button stays grey for a visitor. Your copy's questions are answered by Claude
+on your own account, so it needs one and counts against your usage.
 
 ## What it is
 
@@ -89,6 +91,11 @@ an answer loses you, which happens a lot with hard material.
   or with a summary of the chat so far. It opens as a new conversation, and
   every part of it can be asked about. See
   [Send an answer from another chat](#send-an-answer-from-another-chat).
+- **Questions another chat asked you.** When that answer asks you several
+  things at once, the page marks each question where it stands. You answer
+  them one at a time, with Claude's help where you want it, and copy one
+  reply back. See
+  [Answer what another chat asked you](#answer-what-another-chat-asked-you).
 - **A map.** The sidebar shows the tree, with what is open, queued and
   resolved, and a button to the next open question.
 - **Write it up.** Turns the whole tree into one document.
@@ -101,9 +108,16 @@ an answer loses you, which happens a lot with hard material.
 
 The app runs as a Claude artifact, and that is the one way to use it for
 real: the answers come from Claude, on your own account. The link under the
-[demo](#demo) opens a shared copy. To have one of your own, publish it as
-described below. Sending an answer in from another chat works only on a
-copy of your own.
+[demo](#demo) opens a shared copy. A visitor can read it, but cannot ask on
+it: the message box stays grey (seen in the Claude desktop app, with a
+visitor on their own account). There are two ways to a copy of your own:
+
+- **Duplicate the shared copy** in Claude. That is enough to ask questions.
+  It stays as it was when you duplicated it, and it cannot be sent an answer
+  from another chat, because the shared copy is published without the store
+  that needs.
+- **Publish it yourself**, as described below. This is the one way to a copy
+  that can be sent an answer from another chat.
 
 It has no server and no API key. It is one HTML file that Claude hosts
 as an artifact, a page on claude.ai that is private until you share it. The
@@ -117,8 +131,8 @@ page uses the runtime Claude gives a page it hosts:
   page uses one collection of it, `inbox`, where a Claude chat of the
   artifact's owner can leave an answer for the page to open.
 
-So whoever opens the page uses their own Claude, their own Notion and their
-own web search, and the app has no sign-in of its own.
+So the page runs on the Claude, the Notion and the web search of the person
+using it, and the app has no sign-in of its own.
 
 ### Publish your own copy
 
@@ -228,13 +242,66 @@ A few things about it:
   have neither.
 - **Not on the shared copy.** Only the owner of an artifact can write to its
   store, so nobody can send an answer to a copy they were only given a link
-  to. This is why you need your own.
+  to. The shared copy is also published without the store, so a duplicate of
+  it has none. This is why you need to publish your own.
 - **Where the document stays.** In the artifact's store on Claude's side,
   readable by you alone, until you delete the conversation in the page. Your
   other browsers and devices open it from there too. What you ask after that
   stays in the one browser, like any conversation of the page.
 - **Without a browser.** The page does not have to be open when the answer
   is sent.
+
+### Answer what another chat asked you
+
+A chat often ends an answer with several questions at once: decisions it
+needs from you before it goes on. Sent to the page, such an answer arrives
+with its questions marked, and you can settle them one at a time.
+
+- **The marks.** Each question is highlighted where it stands in the text.
+  One that the answer only points to, such as a choice it left open in an
+  earlier turn or in a file, has no mark and is in the sheet below.
+  A click opens its menu, which has two parts. "Your answer" has a box for
+  the answer and one for your reason, and "Leave it to the asker", which
+  hands the decision back to the chat that asked. "Get help" has one
+  button, "Help me answer", and a box for a question of your own.
+- **The help.** Either one opens a side thread on that one question.
+  "Help me answer" says what depends on your answer and what the choices
+  are, then asks you one easy question at a time. In the thread, "Why do
+  you ask?" and "What would you pick?" are one click each. Once a question
+  has a thread, its menu leads to the thread instead. The thread opens
+  with the question itself, whole and word for word, above the first
+  reply. So its words can be asked about like any other text: click a
+  sentence of it or highlight a few words. Claude in the page
+  did not ask the question. What it says about it is inferred from what
+  was sent, and it is asked to say so.
+- **A proposed answer.** When a reply arrives at an answer, it ends with
+  the answer, a short reason and "Use as my answer". Any thread of the
+  conversation may propose for any of the questions, since each knows them
+  all: a side point of one question often settles another, or changes an
+  answer you gave. The box says which question it is for, and for one you
+  have answered it shows your answer and offers "Replace my answer".
+  Nothing joins your answers until you press the button or type your own.
+- **The sheet.** Your answers are kept together in a strip above the
+  message box: "3 questions for you, 1 settled". Every question you ask
+  Claude in that conversation is sent with the answers as they stand, so
+  each thread knows what the others settled.
+- **Check them together.** Opens one more thread, in which Claude reads all
+  your answers with their reasons and names any that conflict. Checking
+  again after a change continues that thread.
+- **Copy reply.** Puts the questions with your answers and reasons on the
+  clipboard, for pasting into the chat that asked. Questions still open are
+  listed as not answered yet. A long question is given by its start, since
+  the chat that asked wrote it.
+
+For this the sending chat lists what its answer leaves for you to decide,
+which the note at the top of the page tells it to do: one entry for each
+decision, never one for a whole batch of them, each worded with the options
+and the recommendation it had given. An answer sent without that list is an
+ordinary sent answer. Your answers stay in the one browser, like any
+conversation of the page.
+
+Why it has this shape, what was decided against, and what each real try
+changed is in [docs/design-questions.md](docs/design-questions.md).
 
 ### Good to know
 
@@ -246,9 +313,12 @@ A few things about it:
   artifact's store as described above.
 - **What Claude sees.** Each question is sent with the turns on the path that
   leads to it, and with nothing from other branches or other conversations.
-- **Sharing.** Someone you share the artifact with asks on their own Claude
-  account, reads their own Notion, searches through their own connector and
-  keeps their own conversations. They see none of yours.
+- **Sharing.** Someone you share the artifact with sees none of your
+  conversations, which are in your browser. They can read the worked
+  example. In the one case seen, a visitor on another account in the Claude
+  desktop app, they could not ask until they duplicated the artifact. A
+  duplicate is their own copy: its questions run on their Claude account and
+  their connectors, and its conversations stay in their browser.
 - **What a search sends out.** With "Search the web" ticked, the queries
   Claude writes go to Parallel Search, and a page is fetched through it.
   Claude may read only an address that you, a search result or a page it
@@ -352,7 +422,8 @@ const sample = await window.claude.use("sample");
 `use(name)` asks for one capability by name and gives a promise. The promise
 resolves to the capability, or to `null` when this view cannot offer it: the
 artifact did not declare it when it was published, or the viewer's account
-or app does not have it. Asking costs nothing and shows the viewer nothing.
+or app does not have it. A visitor to someone else's copy has been seen to
+get `null` for `sample`. Asking costs nothing and shows the viewer nothing.
 `llm.js` asks for `sample` and `mcp` once, when the page loads, and the page
 shows a bar under its header if Claude is not there.
 
@@ -443,6 +514,7 @@ A document of the inbox has these fields. Only `answer` is required:
 | `context` | In place of `earlier`, for a long chat: a summary of what was said before |
 | `title` | A title for the conversation. Without one, the first question names it |
 | `from` | Where it was sent from |
+| `questions` | What `answer` leaves for the reader to answer or decide, one entry for each decision: a list of `{ "quote", "question" }`. `question` is the question said so that it stands alone, with the options and the recommendation the chat had given, 1,500 characters at most. `quote` is the words of the answer where it is put, and is left out for a question the answer only points to |
 
 The sent turns reach Claude as its own earlier answers, on the path like any
 other turn. The first of them carries a note from the app: that these
@@ -452,6 +524,25 @@ turn. A document may be 256 KiB, and it stays in the store until its
 conversation is deleted in the page, so that the owner's other browsers
 open it too. Each browser keeps the ids it has opened, and opens a document
 once.
+
+The questions a document lists become the conversation's sheet (`sheet` on
+the conversation, in `app.js`): one entry per question, with the reader's
+answer, reason and state. The page finds each `quote` in the drawn text and
+marks it. An entry with no quote, or with one that is not found, has no mark
+and is reached from the strip. Only the reader's own actions write to the sheet. Claude's reply
+in any thread of the conversation may end with lines such as `answer 3:`
+and `why 3:` under the `@@@`, where 3 is the number the question has in
+the sheet as Claude is sent it. The page shows each as a proposal with a
+button, one for a question. Every question
+asked in that conversation is sent with the sheet as it stands, added to
+the turn being asked and not kept in it, so no thread goes by an answer
+that has since changed.
+
+The first reply in the thread of a question is drawn under the question
+itself, which the page keeps on that turn (`lead`). The question is not
+part of what Claude wrote there and is not sent as such. A side thread on
+words of it is anchored like one on any passage, and its prompt says the
+words are from the question, not from Claude's answer.
 
 This describes the runtime as it was in November 2026. It is Claude's, not
 this project's, and it may change.
@@ -516,7 +607,9 @@ flowchart TD
 A conversation is a set of nodes, one per question and its answer. Each node
 names its parent. A node that was asked by pointing also has an `anchor`: the
 character offsets of the passage in the parent's rendered answer, and whether
-it is a passage, a formula, a symbol or a part of a diagram. A node with an
+it is a passage, a formula, a symbol or a part of a diagram. In a
+conversation that was sent with questions, an anchor may also name one of
+those questions, or be the check of the reader's answers. A node with an
 anchor opens as a thread beside its parent; one without continues the thread
 below it. Nothing else distinguishes them, and no branch is the main one.
 
@@ -650,11 +743,15 @@ The inbox has a stand-in too, a store kept in the browser:
 | In the page's address | What it plays |
 | --- | --- |
 | `?send=sample` | a sample answer, with a summary, arrives a moment after the page loads |
+| `?send=questions` | a sample answer that asks the reader four questions, the last of them one it only points to |
 | `?missing=db` | a copy published without the store: no inbox |
 | `?visitor` | a viewer who is not the owner of the copy: the inbox reads empty |
 
 `claude.deliver({ answer: "…" })` in the browser's console sends any other
-document, as a Claude chat would.
+document, as a Claude chat would. In the thread of a question, "What would
+you pick?" makes the stand-in propose an answer, and so does `#offer` in a
+typed message. `#offer:1,3` in any thread of that conversation makes it
+propose answers to questions 1 and 3.
 
 ## Tests
 
@@ -663,13 +760,15 @@ npm test
 ```
 
 This runs the parsing tests, the Notion tests, the web tests, the inbox
-tests and a static check (ESLint, if one is installed; skipped otherwise).
+tests, the sheet tests and a static check (ESLint, if one is installed;
+skipped otherwise).
 It needs Node and installs nothing.
 
 The flow tests click through the real page against the stand-in. They run in
 a browser: start the preview server and open http://localhost:4174/test. A
-full run takes about three minutes. Every action a thread offers is run in
-every kind of thread (main, passage, formula, symbol, diagram part).
+full run takes a few minutes. Every action a thread offers is run in
+every kind of thread (main, passage, formula, symbol, diagram part, a
+question of a sent answer, the check of the answers).
 
 [live/TESTING.md](live/TESTING.md) has the details.
 
@@ -686,7 +785,9 @@ every kind of thread (main, passage, formula, symbol, diagram part).
       dev.py              the local preview server
       build.py            writes the one file that is published
       test/, TESTING.md   the tests
-    docs/                 the demo recording and the screenshots above
+    docs/                 the demo recording and the screenshots above, and
+                          design-questions.md: the design of the questions
+                          feature and the decisions made since
     index.html, app.js, content.js, styles.css
                           the first mock, with canned content and no model.
                           Superseded, and kept for the record.

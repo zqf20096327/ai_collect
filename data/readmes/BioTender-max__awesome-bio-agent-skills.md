@@ -7,7 +7,7 @@
 <div align="center">
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Skills](https://img.shields.io/badge/skills-1%2C722-22d3ee?style=flat-square)](https://github.com/BioTender-max/awesome-bio-agent-skills/blob/main/bioskill_index_v3.csv)
+[![Skills](https://img.shields.io/badge/skills-1%2C723-22d3ee?style=flat-square)](https://github.com/BioTender-max/awesome-bio-agent-skills/blob/main/bioskill_index_v3.csv)
 [![Categories](https://img.shields.io/badge/categories-16-818cf8?style=flat-square)](#contents)
 [![Sources](https://img.shields.io/badge/sources-22_repos-34d399?style=flat-square)](#sources)
 [![License](https://img.shields.io/badge/license-CC0-f59e0b?style=flat-square)](LICENSE)
@@ -41,7 +41,7 @@ bioskill install
 
 Now tracking NVIDIA BioNeMo Agent Toolkit, Claude Science built-in skills, and the emerging ecosystem of agent-callable tools for life sciences.
 
-1,722 deduplicated skills from 22 open-source repositories, organized into 16 categories. Each skill is a self-contained `SKILL.md` folder compatible with Claude-based agent frameworks ([OpenClaw](https://github.com/openclaw/openclaw), [NanoClaw](https://github.com/qwibitai/nanoclaw), [Biomni](https://github.com/Phylo-AI/biomni)).
+1,723 deduplicated skills from 22 open-source repositories, organized into 16 categories. Each skill is a self-contained `SKILL.md` folder compatible with Claude-based agent frameworks ([OpenClaw](https://github.com/openclaw/openclaw), [NanoClaw](https://github.com/qwibitai/nanoclaw), [Biomni](https://github.com/Phylo-AI/biomni)).
 
 ---
 
@@ -247,10 +247,10 @@ BioTender is a Chinese AI-for-Biology intelligence and media platform covering p
 ---
 ## Biology and AI
 
-> 236 skills — medical AI, clinical decision support, drug discovery, general biological tools.
+> 237 skills — medical AI, clinical decision support, drug discovery, general biological tools.
 
 <details>
-<summary>View all 236 skills</summary>
+<summary>View all 237 skills</summary>
 
 | Skill | Source | Description |
 |-------|--------|-------------|
@@ -276,6 +276,7 @@ BioTender is a Chinese AI-for-Biology intelligence and media platform covering p
 | [crisis-response-protocol](skills/openclaw/crisis-response-protocol/) | openclaw | Handle mental health crisis situations in AI coaching safely. Use when implementing crisis detection, safety protocols, emergency escalation, or su... |
 | [crispr-guide-design](skills/openclaw/crispr-guide-design/) | openclaw | Guide foundry |
 | [data-transform](skills/openclaw/data-transform/) | openclaw | Transform, clean, reshape, and preprocess data using pandas and numpy. Works with ANY LLM provider (GPT, Gemini, Claude, etc.). |
+| [deep-research-adapted](skills/bio-agent-skills-hub/deep-research-adapted/) | bio-agent-skills-hub | Use when researching a complex or multi-angle topic that needs parallel investigation, primary-source checks, and a cited report. Do not use for si... |
 | [differentiation-schemes](skills/openclaw/differentiation-schemes/) | openclaw | Select and apply numerical differentiation schemes for PDE/ODE discretization. Use when choosing finite difference/volume/spectral schemes, buildin... |
 | [dispatching-parallel-agents](skills/openclaw/dispatching-parallel-agents/) | openclaw | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies |
 | [emergency-card](skills/openclaw/emergency-card/) | openclaw | 生成紧急情况下快速访问的医疗信息摘要卡片。当用户需要旅行、就诊准备、紧急情况或询问"紧急信息"、"医疗卡片"、"急救信息"时使用此技能。提取关键信息（过敏、用药、急症、植入物），支持多格式输出（JSON、文本、二维码），用于急救或快速就医。 |
@@ -648,4 +649,9 @@ BioTender is a Chinese AI-for-Biology intelligence and media platform covering p
 | [bio-workflows-cytometry-pipeline](skills/bioskills/cytometry-pipeline/) | bioskills | End-to-end flow cytometry workflow from FCS files to differential analysis. Orchestrates compensation, transformation, gating/clustering, and stati... |
 | [bio-workflows-imc-pipeline](skills/bioskills/imc-pipeline/) | bioskills | End-to-end imaging mass cytometry workflow from raw acquisitions to spatial cell analysis. Orchestrates image preprocessing, segmentation, phenotyp... |
 | [biomaster-workflows](skills/openclaw/biomaster-workflows/) | openclaw | Pipeline maestro |
-| [care-coordination](skills/openclaw/care-coordination/) | op
+| [care-coordination](skills/openclaw/care-coordination/) | openclaw | Care Coordination agent for healthcare workflows. |
+| [claims-appeals](skills/openclaw/claims-appeals/) | openclaw | Claims Appeals agent for healthcare workflows. |
+| [fhir-development](skills/openclaw/fhir-development/) | openclaw | FHIR Development agent for healthcare workflows. |
+| [instrument-data-to-allotrope](skills/openclaw/instrument-data-to-allotrope/) | openclaw | Convert laboratory instrument output files (PDF, CSV, Excel, TXT) to Allotrope Simple Model (ASM) JSON format or flattened 2D CSV. Use this skill w... |
+| [lab-results](skills/openclaw/lab-results/) | openclaw | Lab Results agent for healthcare workflows. |
+| [pdf-processing-pro](skills/openclaw/pdf-processing-pro/) | openclaw | Production-ready PDF processing with forms, tables, OCR, validation, and batch operatio

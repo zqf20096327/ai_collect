@@ -326,15 +326,19 @@ Dependencies are checked with `pip-audit`.
 ```
 clippy/            the package: control.py (the clippy command), shell.py, cli.py, pipeline.py, i18n.py, ...
 clippy/web/        FastAPI server, chat service, job runner + live progress, chat agent, static/ (ES modules)
-tests/             pytest suite (~3 s)            docs/   guides            models/   Ollama Modelfile
+tests/             pytest suite (~1 min)          docs/   guides            models/   Ollama Modelfile
 ```
 
 ```bat
 .venv\Scripts\python -m pip install -e .[dev]
-git config core.hooksPath .githooks          :: pre-commit: pyflakes + pytest
+git config core.hooksPath .githooks          :: pre-commit and pre-push: pyflakes + pytest
 .venv\Scripts\python -m pyflakes clippy tests
 .venv\Scripts\python -m pytest -q
 ```
+
+Nothing reaches GitHub untested: pre-push runs the checks unless pre-commit already passed on the same tree. CI then
+runs only when code, tests, the site or the dependencies change (Windows 3.13, Ubuntu 3.12 and 3.13, macOS 3.13; the
+local hooks cover Windows 3.12), and Vercel rebuilds the site only when `docs/` changes, with no test gate of its own.
 
 Conventions: [CLAUDE.md](CLAUDE.md). Release history: [CHANGELOG.md](CHANGELOG.md).
 

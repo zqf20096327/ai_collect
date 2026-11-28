@@ -402,7 +402,11 @@ Therefore, each finding captures a misalignment JSON object as follows:
 <a id="clientserver-db"></a>
 
 `ClientServer_DB/` groups related components that extract architecture data from ArchiMate models and make it available
-through client/server workflows, REST or TCP communication, JSON/JSONL exports, and H2 databases.
+through client/server workflows, REST or TCP communication, JSON/JSONL exports, and H2 databases. The following five 
+submodules are categorized under the rubric of `ClientServer_DB`, providing a range of data-extraction, transport, and 
+storage capabilities, which could be utilized as blueprints for building more complex client/server applications or for 
+integrating enterprise architecture data into other software applications. By clicking `ClientServer_DB` tab in 
+`BizDiag-GUI` script, users can access the following five submodules, through their corresponding nested tabs:
 
 <a id="clientserver-db-log"></a>
 #### 3.2.1 DB_Log
@@ -1866,11 +1870,4 @@ BizDiag does not replace professional Enterprise Architecture judgment or organi
      doi: 10.17705/1CAIS.00414.
 
 [13] F. Kitsios, G. Kyriakopoulou, and M. Kamariotou, “Exploring Business
-     Strategy Modelling with ArchiMate: A Case Study Approach,” *Information*,
-     vol. 13, no. 1, Art. no. 31, 2022, doi: 10.3390/info13010031.
-
-[14] P. André, A. Benjilany, H. Bruneliere, and D. Tamzalit, “Assessing
-     Operational Business-IT Alignment for Architecture Improvement,” in
-     *Advances in Information Systems Development: Exploring New Horizons and
-     Opportunities*, Lecture Notes in Information Systems and Organisation,
-     vol. 77, pp. 231–253. Springer, 2025, doi: 10.1007/978-
+     Strategy Modelli

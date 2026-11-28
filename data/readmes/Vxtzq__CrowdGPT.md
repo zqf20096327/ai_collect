@@ -41,16 +41,13 @@ Train as much as you want.
   ways to send less over the wire. Everything below is **opt-in** - with no flags
   and no environment variables the client behaves exactly as it did in v1, so a
   v1.5 coordinator still serves v1 volunteers.
-  
-## Crowd-Mobile is in development
-- More details soon
 
-# 📊 Crowd-v1 Benchmarks
+# 📊 Crowd-v1.5 Benchmarks
 <p align="center">
   <a href="https://crowdgpt.net">
     <picture>
       <img
-        src="https://raw.githubusercontent.com/Vxtzq/CrowdGPT/refs/heads/main/docs/benchmarks/benchmarks.png"
+        src="https://raw.githubusercontent.com/Vxtzq/CrowdGPT/refs/heads/main/docs/benchmarks/benchs.webp"
         alt="CrowdGPT"
         width="100%"
         style="width: 100%; max-width: 100%; height: auto; display: block; border-radius: 12px;"
@@ -158,6 +155,8 @@ The current model, Crowd-v1, is a 658M-parameter decoder (24 layers, 2048-token 
 
 The installer detects the hardware and installs the matching PyTorch build. Small GPUs work too: layers that don't fit in VRAM are kept in RAM and streamed in. Training the engram table adds about 1.4 GB of RAM (`CROWDGPT_ENGRAM=0` turns it off).
 
+# Installation
+
 ## ⚡ Quick installation (one command)
 
 For Linux/MacOS
@@ -172,7 +171,7 @@ For Windows
 cmd /c "curl.exe -fsSL -o install.bat https://raw.githubusercontent.com/Vxtzq/CrowdGPT/main/install.bat && install.bat"
 ```
 
-### 🐳 Docker (Linux — NVIDIA, AMD ROCm, Intel Arc, CPU)
+## 🐳 Docker (Linux - NVIDIA, AMD ROCm, Intel Arc, CPU)
 
 ```bash
 git clone https://github.com/Vxtzq/CrowdGPT.git
@@ -185,7 +184,15 @@ cd CrowdGPT
 `./docker/run.sh` auto-detects NVIDIA CUDA, AMD ROCm, Intel XPU, or CPU and persists checkpoints and downloaded weights in a `/data` volume across image rebuilds. See [DOCKER.md](./DOCKER.md) for account configuration, non-toolkit NVIDIA hosts, and backend overrides.
 
 
-## ▶️ Running
+## 🛠️ Manual Installation
+```bash
+git clone https://github.com/Vxtzq/CrowdGPT.git
+cd CrowdGPT
+pip install -r requirements.txt
+python client.py
+```
+
+# ▶️ Running
 
 The installer adds a `crowdgpt` command and a desktop / Start Menu shortcut. The app opens a window by default.
 

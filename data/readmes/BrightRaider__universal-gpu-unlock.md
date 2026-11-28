@@ -7,7 +7,7 @@
 Pre-boot UEFI Tensor Core unlocker for NVIDIA RTX 40 (Ada), RTX 30 (Ampere) & RTX 20 (Turing) GPUs.
 
 [![GitHub Release](https://img.shields.io/github/v/release/BrightRaider/universal-gpu-unlock?color=blue&logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)
-[![Release Version](https://img.shields.io/badge/Release-v2.1.0-blue?logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/tag/v2.1.0)
+[![Release Version](https://img.shields.io/badge/Release-v2.1.1-blue?logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/tag/v2.1.1)
 [![Downloads](https://img.shields.io/github/downloads/BrightRaider/universal-gpu-unlock/total?color=green&logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases)
 [![Stars](https://img.shields.io/github/stars/BrightRaider/universal-gpu-unlock?style=social)](https://github.com/BrightRaider/universal-gpu-unlock)
 [![Safety](https://img.shields.io/badge/Safety-RAM--Only-success.svg)](#safety--anti-cheat)
@@ -27,12 +27,12 @@ I built Universal GPU Unlock as a PC gamer who runs local AI workloads on the sa
 
 ## Quick Start
 
-1. **Prepare (`Setup.bat`):** Download and extract **[Universal_GPU_Unlock_v2.1.0.zip](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)**, plug in a FAT32 USB flash drive, and run `Setup.bat`:
-   - `[1]` **New USB setup** *(runs BitLocker / Secure Boot / S0ix pre-flight checks)*
-   - `[2]` **Update existing USB**
+1. **Prepare (`Setup.bat`):** Download and extract **[Universal_GPU_Unlock_v2.1.1.zip](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)**, plug in a FAT32 USB flash drive, and run `Setup.bat`:
+   - `[1]` **New USB setup** *(runs BitLocker / Secure Boot / S0ix / BIOS CSM & ReBAR pre-flight checks)*
+   - `[2]` **Update existing USB** *(updates binaries/tools and re-checks BIOS CSM & ReBAR)*
    - `[3]` **Create hidden `512 MB` `GPU_UNLOCK` partition** *(optional — enables stickless boot on `100 MB` Windows ESPs)*
    - `[4]` **Open Dashboard Cockpit** / `[5]` **Export Latest Boot Log** *(copies `RUN*.TXT` even from hidden `GPU_UNLOCK` / protected ESPs into `Boot-Logs\`)*
-2. **Boot & Unlock:** Boot from the USB drive (`F8` / `F11` / `F12`). The scaled UEFI menu checks live **BIOS CSM** state (`[OK] BIOS CSM: OFF` vs. CSM warning), supports **`[L]`** to switch language (`EN` / `简体中文` / `DE`, pre-synced from Windows), and **`[Space]`** to pause the 30s countdown:
+2. **Boot & Unlock:** Boot from the USB drive (`F8` / `F11` / `F12`). The scaled UEFI menu checks live **BIOS CSM** state (`[OK] BIOS CSM: OFF` vs. CSM warning), supports **`[L]`** to switch language (`EN` / `简体中文` / `DE`, pre-synced from Windows — automatically pausing the countdown), and **`[Space]`** to pause manually:
    - `[U]` **Standard Unlock:** Volatile RAM-only unlock (reverts to stock on power-off).
    - `[P]` **S3 Persistence:** Keeps the unlock active across Windows Sleep / Standby (ACPI S3).
    - `[I]` **Stickless Auto-Unlock (`NVRAM`):** Installs `AdaUnlockDxe.efi` (`Driver####`) so cold boots unlock automatically and survive ACPI S3 sleep with no USB drive attached afterward.
@@ -42,12 +42,12 @@ I built Universal GPU Unlock as a PC gamer who runs local AI workloads on the sa
    <details>
    <summary><b>Preview: Scaled UEFI Boot Menu (<code>[L] EN / 中文 / DE</code> &amp; Live CSM Check)</b></summary>
    <br>
-   <img src="docs/images/uefi-boot-menu.png" alt="Universal GPU Unlock v2.1.0 Scaled UEFI Boot Menu with live BIOS CSM check and language switcher" width="760" />
+   <img src="docs/images/uefi-boot-menu.png" alt="Universal GPU Unlock v2.1.1 Scaled UEFI Boot Menu with live BIOS CSM check and language switcher" width="760" />
    </details>
 3. **Verify & Tune in Windows:** Run **`Launch-Dashboard.bat`** (GUI Cockpit with `EN` / `简体中文` / `DE` switcher: live `S3 ARMED` indicator, 1-W power-limit slider, SM clock-cap (`-lgc`) controls with S3-wake re-apply, baseline comparison) or **`Check-GPU-Unlock.bat`** (CLI benchmark & `FMLA32/16` check).
 
 > [!TIP]
-> **First-Boot BIOS Checklist:** Set **CSM = Disabled** (Pure UEFI) to avoid blank screens or Error Code 43, and enable **Above 4G Decoding** + **Resizable BAR** for full memory throughput (+10% to +15%).
+> **First-Boot BIOS Checklist:** Set **CSM = Disabled** (Pure UEFI) to avoid blank screens or Error Code 43 (**required**). **Above 4G Decoding** + **Resizable BAR** are optional performance tuning (+10% to +15% VRAM bandwidth) — disabled ReBAR will **not** interrupt or block the unlock.
 
 ---
 
@@ -102,6 +102,7 @@ I built Universal GPU Unlock as a PC gamer who runs local AI workloads on the sa
 | **Palit GeForce RTX 3060 12GB** | Ampere (GA106 LHR) | MSI MPG Z390 GAMING PLUS | **46.08 TFLOPS** (~45% ComfyUI speedup) | [#11](https://github.com/BrightRaider/universal-gpu-unlock/issues/11) |
 | **Gigabyte GeForce RTX 3060 12GB (`10DE:2504`)** | Ampere (GA106) | Gigabyte B760M D2H (ReBAR 16GB) | **47.0 TFLOPS** (`24.2 -> 47.0`, +94.2%, USB & Stickless `[I]`) | [@henry-richard7 in #24](https://github.com/BrightRaider/universal-gpu-unlock/issues/24) |
 | **NVIDIA GeForce RTX 3060 Ti 8GB (`10DE:2489`)** | Ampere (GA104) | MSI PRO Z790-A WIFI DDR4 (i5-14600KF) | **61.23 TFLOPS FP16 (+104.4%) / 61.97 TFLOPS BF16** | [@karadeveci in #22](https://github.com/BrightRaider/universal-gpu-unlock/issues/22) |
+| **NVIDIA GeForce RTX 3060 Ti 8GB (`10DE:2489`)** | Ampere (GA104) | VeraCrypt `1.25.9` UEFI + Dual-GPU (`GTX 1660 SUPER` display, `ReBAR 8GB`, `S3`) | **60.95–61.23 TFLOPS FP16 / 69.34 TFLOPS BF16** (`S3 ARMED` verified) | [@V85Sf in #23](https://github.com/BrightRaider/universal-gpu-unlock/issues/23) |
 | **Gainward GeForce RTX 3080 Phoenix 10GB** | Ampere (GA102) | ASRock A520M-HVS (AM4) | **106.05 TFLOPS** (+95.7%) | [#17](https://github.com/BrightRaider/universal-gpu-unlock/issues/17) |
 | **EVGA GeForce RTX 3080 Ti 12GB** | Ampere (GA102) | ASUS PRIME Z690-A | **127.61 TFLOPS** | [#16](https://github.com/BrightRaider/universal-gpu-unlock/issues/16) |
 | **EVGA GeForce RTX 3080 Ti 12GB** | Ampere (GA102) | MSI X570-A PRO | **119.0 TFLOPS** (+84.5%) | [#12](https://github.com/BrightRaider/universal-gpu-unlock/issues/12) |

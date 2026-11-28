@@ -37,12 +37,13 @@
 
 ## Key Features
 
-- **Plain-File Markdown & Code Editing:** Native Windows file I/O with UTF-8 validation, NUL-byte/surrogate checks, line-ending normalization, outline, minimap, focus mode, and 100+ CodeMirror language modes.
-- **Crash-Safe Draft Journal & 3-Way Review:** Append-only IndexedDB draft journal (`src/recovery-journal.ts`) with a 3-way restore view (disk vs. last saved snapshot vs. newest draft) that never silently overwrites files.
-- **Capability-Gated AI & Verifiable Citations:** Explicit session consent and pre-send byte/hash previews (`src/ai-provider.ts`) for local **Ollama** or **Arena**, plus **Ask-Document Q&A** (`src/ask-document.ts`) that verifies every cited line range and SHA-256 hash—marking unverified claims as `citation unavailable`.
-- **Reviewable Note Move & Link Repair:** `src/note-transaction.ts` previews affected `[[wikilinks]]`, flags ambiguous stem matches for manual review, verifies expected file hashes, and rebuilds the index only after commit.
-- **Untrusted-Workspace Tool Broker:** `src/tool-broker.ts` keeps subprocess execution disabled by default in untrusted workspaces and enforces environment allowlists.
-- **Large-File Streaming:** Streams 100–500 MiB files in bounded windows with cancelable worker search (`src/large-file-view.ts`).
+- **Plain-File Markdown & Code Editing:** Native Windows file I/O with UTF-8/UTF-16 validation, NUL-byte/surrogate checks, line-ending normalization, Markdown preview worker, side-by-side **Split editor view** (`Ctrl+\`), self-contained CSP-safe **Print / Export HTML…** (`src/export-document.ts`), outline/minimap/ruler, optional smart typography, focus/typewriter/zen modes, customizable keybindings (`src/keybindings.ts`), `en`/`ta`/`ar` localization with RTL support (`src/i18n.ts`), tab context menu / middle-click close / drag reordering, built-in **Compare files…** (`src/tab-ops.ts`), and 100+ CodeMirror language modes.
+- **Crash-Safe Draft Journal & 3-Way Review:** Append-only IndexedDB draft journal (`src/recovery-journal.ts`) with a 3-way restore review (disk vs. last saved snapshot vs. newest draft) that never silently overwrites files, opt-in desktop AES-256-GCM draft sealing backed by a Windows DPAPI key, and `DocumentStore` revision/conflict tracking (`src/services/document-store.ts`).
+- **Capability-Gated AI, Workspace Q&A & Streaming Review:** Explicit session consent and pre-send byte/hash previews (`src/ai-provider.ts`, `src/ai-provider-adapter.ts`) across **Ollama** (loopback NDJSON streaming) and **Arena Cloud API** (SSE streaming with mandatory per-request cloud cost/size confirmation and zero silent fallback), supporting verified line-and-file-cited read-only Q&A across the active document or indexed workspace notes (`src/ask-document.ts`, `src/ask-workspace.ts`) with live **Cancel**.
+- **Bounded Workspace, Trust Gate & Notes Tools:** Multi-root local folder explorer with per-root **Workspace trust** and external-tool broker gating (`src/tool-broker.ts`), per-folder access leases and revocation (**Settings → Access leases**, `src/access-leases.ts` / `src/access-panel.ts`), multi-scope literal/regex search across saved files and open tabs (`src/workspace.ts`), reviewable per-file **Find & Replace** preview (`src/workspace-replace.ts`), reviewable note rename/move with `[[wikilink]]` updates (`src/note-transaction.ts`), large-file streaming window viewer up to 1 GiB (`src/large-file-view.ts`), quick capture, daily notes, daily writing goals, and a local `[[wikilink]]` / `#tag` index.
+- **On-Device Dictation:** `src/dictation.ts` records speech in the app and transcribes it with a speech server on your own computer (`Ctrl+Shift+M` or the toolbar mic). Consent is per-session and never persisted, and the reachable endpoints are three pinned loopback addresses — no audio can be sent to a third party.
+
+> **Operator CLI Tooling:** Automated AI prompt/evaluation utilities (`src/ai-eval-ollama.ts` and `src/ai-evaluation-report.ts`) back the command-line harness (`npm run ai:eval`, `scripts/validation/run-ai-eval.ts`) and are not exposed as an in-app UI workflow. See [`.github/roadmap.json`](.github/roadmap.json) for contributor queue tracking.
 
 ---
 
@@ -50,12 +51,11 @@
 
 ```mermaid
 flowchart LR
-  UI["CodeMirror 6 + Workbench UI"] --> Store["DocumentStore & Services"]
-  Store --> Platform["Platform Boundary (platform.ts)"]
+  UI["CodeMirror 6 + Workbench UI"] --> Platform["Platform Boundary (platform.ts)"]
   Platform --> Rust["Tauri 2 Rust Shell (save_transaction.rs, large_file.rs)"]
-  UI --> AI["AI Provider Registry & Ask-Document"]
-  UI --> Journal["Crash-Safe Draft Journal (IndexedDB)"]
-  Rust --> Disk["Plain UTF-8 Files on Disk"]
+  UI --> AI["Ollama FIM/Actions & Arena Panel"]
+  UI --> Journal["Crash-Safe Draft Journal (IndexedDB / DPAPI Seal)"]
+  Rust --> Disk["Plain UTF-8 / UTF-16 Files on Disk"]
 ```
 
 ---
@@ -77,7 +77,7 @@ Measured large-file streaming & cancellation (`node scripts/benchmark-large-file
 
 | Product | Their Best Technical Strengths | Where Wrytrove Stands Out |
 | --- | --- | --- |
-| **Wrytrove** | Tauri 2 + CodeMirror 6 + Rust native FS | Capability-gated AI with verifiable citations, crash-safe draft journal, hash-checked note move transactions, untrusted-workspace tool broker |
+| **Wrytrove** | Tauri 2 + CodeMirror 6 + Rust native FS | Capability-gated AI with literal diff review, crash-safe draft journal & 3-way restore, folder access leases, loopback-only dictation |
 | **VS Code / Zed** | Mature LSP/extension ecosystems; Zed's GPU-rendered Rust UI | Zero-telemetry local-first Markdown without account/extension-marketplace supply-chain exposure |
 | **Notepad++** | Ultra-fast native Win32/Scintilla startup & large-file handling | Built-in Markdown preview, wikilink/backlink index, 3-way recovery review, and capability-gated AI |
 | **MarkText / Joplin** | Rich WYSIWYG Markdown (MarkText); E2EE sync & plugins (Joplin) | Plain-file portability (no SQLite lock-in), pre-send AI byte/hash preview, and signed/attested release provenance |

@@ -91,7 +91,7 @@ Session state is persisted via `persist_recovery_state` and survives crashes; co
 - `review-index-entry.schema.json`
 - `sidecar-request-response.schema.json`
 
-- **Pure Rust, local-first**: the primary implementation is a pure Rust workspace — `unsafe_code = "forbid"`, clippy pedantic. The repository also retains a Python parity scaffolding under `src/` + `tests/` (not the mainline, not executed by CI, not part of the supported user path; the archived upstream TypeScript snapshot used for parity comparison is not distributed with this repository). Boundary: [`PARITY.md`](PARITY.md).
+- **Pure Rust, local-first**: the implementation is a pure Rust workspace — `unsafe_code = "forbid"`, clippy pedantic. There is no Python mirror of the workspace to keep in step; the archived upstream TypeScript snapshot used for parity comparison is not distributed with this repository. Boundary: [`PARITY.md`](PARITY.md).
 - **diff_hash binding**: review/verify point to the same code change, preventing "review A, commit B".
 - **The integration layer is experimental / PoC**: the sidecar protocol, JSON Schemas, and the skill package are early integrations without a stable ecosystem contract.
 
@@ -339,6 +339,22 @@ See [AGENTS.md](AGENTS.md) for the contribution flow (fork → topic branch → 
 - Security: follow [SECURITY.md](SECURITY.md) — do not file publicly
 - Free / private review service: see [docs/LAUNCH.md](docs/LAUNCH.md)
 
+## Provenance and acknowledgements
+
+Sego includes software developed as part of the claw-code project (MIT). The
+original copyright notice is retained in [LICENSE](LICENSE) alongside the current
+one; [NOTICE](NOTICE) records what derives from where, and what is deliberately not
+distributed here.
+
+The Rust workspace is the primary implementation. An archived TypeScript snapshot of
+the upstream code was used at an earlier stage as a read-only parity reference: it is
+not in this repository, was never committed, and is git-ignored. [PARITY.md](PARITY.md)
+describes the parity material and its status;
+[docs/LEGACY_SOURCE_BOUNDARY.md](docs/LEGACY_SOURCE_BOUNDARY.md) states the boundary.
+
+Third-party dependency licences are enforced in CI by `cargo deny check` against
+[`rust/deny.toml`](rust/deny.toml).
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Copyright (c) 2026 claw contributors and Sego contributors.

@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--11--27-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1400-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--11--28-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1389-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1400 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1389 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 216 | 2026-11-24 | [View papers](#category-perception-sensor-fusion) |
+| Perception & Sensor Fusion | 211 | 2026-11-24 | [View papers](#category-perception-sensor-fusion) |
 | Prediction & World Models | 117 | 2026-11-24 | [View papers](#category-prediction-world-models) |
 | Planning & Decision-Making | 95 | 2026-11-22 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 59 | 2026-11-24 | [View papers](#category-control-vehicle-dynamics) |
-| Mapping & Localization | 48 | 2026-11-14 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 167 | 2026-11-25 | [View papers](#category-end-to-end-vla) |
+| Mapping & Localization | 47 | 2026-11-14 | [View papers](#category-mapping-localization) |
+| End-to-End & VLA | 166 | 2026-11-25 | [View papers](#category-end-to-end-vla) |
 | Safety, Security & Verification | 201 | 2026-11-25 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 153 | 2026-11-24 | [View papers](#category-systems-deployment-connectivity) |
+| Systems, Deployment & Connectivity | 151 | 2026-11-24 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 32 | 2026-11-19 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 312 | 2026-11-25 | [View papers](#category-cross-cutting-other) |
+| Cross-cutting / Other | 310 | 2026-11-25 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -45,25 +45,25 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 99 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 97 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 193 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Dataset | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Benchmark | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Simulation | 192 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 28 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
 | Cooperative / V2X | 110 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
 | VLA | 92 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 127 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 141 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| World Model | 126 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 140 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
 | Imitation Learning | 28 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
-| Survey | 28 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 104 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Hardware / Real-Time | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Survey | 27 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
+| Explainability | 103 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 19 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 216 papers
+## Perception & Sensor Fusion · 211 papers
 
 <a id="paper-2611-32042"></a>
 
@@ -130,7 +130,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-28545"></a>
 
-### Reconstruction-Guided Dual-Branch Learning for LiDAR Anomalous Object Detection ![New](https://img.shields.io/badge/New-red)
+### Reconstruction-Guided Dual-Branch Learning for LiDAR Anomalous Object Detection ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Guanyu Jiang, Junjie Cao, Jinshan Pan, Zhixun Su<br>
 **Published:** 2026-11-20<br>
@@ -140,7 +140,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-28191"></a>
 
-### BReD: BEV Residual Diffusion for Feed-Forward Road Gaussian Reconstruction ![New](https://img.shields.io/badge/New-red)
+### BReD: BEV Residual Diffusion for Feed-Forward Road Gaussian Reconstruction ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Baizhi Wang<br>
 **Published:** 2026-11-20<br>
@@ -417,7 +417,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2610-38320"></a>
 
-### SSQA: Sibling-Selective Quadtree Attention for Hierarchical Modeling in Perception Tasks ![Recent](https://img.shields.io/badge/Recent-orange)
+### SSQA: Sibling-Selective Quadtree Attention for Hierarchical Modeling in Perception Tasks ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Yufan Chen, Arnav Bali, Angela Liu, Laura Zheng, Ming C. Lin<br>
 **Published:** 2026-10-28<br>
@@ -1242,7 +1242,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2608-29426"></a>
 
-### Polis: 3D Self-Supervision at City Scale ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Polis: 3D Self-Supervision at City Scale
 
 **Authors:** Alexander Rusnak, Sophia Kovalenko, Jingru Wang, Ismail Moudden, Xiru Wang, et al.<br>
 **Published:** 2026-08-29<br>
@@ -1651,4 +1651,6 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 ### A2RL V\textsubscript{max}: The A2RL autonomous racing dataset for long-range, high-speed perception and multi-vehicle interaction
 
-**Authors:** Marvin Klemp, Dominic Ebner, Cornelius Schröder, Davide Malvezzi, László Turányi, et al.<br
+**Authors:** Marvin Klemp, Dominic Ebner, Cornelius Schröder, Davide Malvezzi, László Turányi, et al.<br>
+**Published:** 2026-07-20<br>
+**Re

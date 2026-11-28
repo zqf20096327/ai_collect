@@ -177,13 +177,12 @@ inherit the manager's launch capability.
 - **semantic-edit-historical-cap-boundary**: historical capped a/b observation at 20k/200k ops shows a 29.329% reduction; this is a capped historical sample, not eligible as a live guarantee.
 - **context-bundle-v2-structural-only**: structural-only validation; live fleet remeasurement pending.
 
-## What's new in 0.13.16
+## What's new in 0.13.18
 
-- NeedFix and Roadmap MCP tools now carry the `aiworkhub_` prefix (`aiworkhub_needfix_list`, ...); the old names stay callable as deprecated aliases until 0.14.0.
-- MCP stdio negotiates `protocolVersion` (up to `2025-11-25`); `tools/list` is sorted by name and carries cache hints and tool annotations on both stdio paths.
-- MCP `2026-07-28` (stateless) on both stdio servers: `server/discover`, a per-request protocol version instead of `initialize`, and the Tasks extension, so a worker launch is an MCP task that clients poll with `tasks/get` and stop with `tasks/cancel`; older clients keep the `initialize` path unchanged.
-- Process-event ledger lookups read a per-archive key index instead of scanning the whole rotated history (2.4 GB streamed continuously by the dashboard server before).
-- The quality gate fills `vscode-extension/` into sparse validation trees, so extension cards run `extension-regression`.
+- Linux: when chmod has no metadata broker (for example WSL, whose init already holds the seccomp listener), Landlock validation names the reason, and the real broker tests skip there instead of failing.
+- Reviewer preparation no longer fails forever on a stale `read_first` path that exists neither in the repository nor in the candidate.
+- A large single-file candidate gets a bounded diff-aware reviewer packet instead of `quality_review_packet_too_large`.
+- Source Graph keeps one durable cross-process writer per repository; `needfix_convert` never adopts an unrelated card for a reused NeedFix id.
 - The full release history is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Documentation

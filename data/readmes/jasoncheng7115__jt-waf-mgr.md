@@ -1,4 +1,4 @@
-# jt-waf-mgr v0.5.47
+# jt-waf-mgr v0.5.54
 
 **English** · [繁體中文](README_zh-TW.md) · [日本語](README_ja.md)
 
@@ -54,6 +54,8 @@ something you can read, and every change into a workflow you can trust:
 
 In every case jt-waf-mgr runs on the nginx host, beside the WAF: requests never pass through it, and if it stops,
 nginx and ModSecurity keep working with the last rules.
+
+nginx examples for a reverse proxy (a web site, WebSocket, Synology DSM, QNAP QTS, and the reason for each setting): [reverse proxy examples](https://jasoncheng7115.github.io/jt-waf-mgr/proxy.html?lang=en).
 
 ## When it fits — and when it does not
 
@@ -170,7 +172,9 @@ measuring on your own traffic before you rely on it; a CDN or cloud WAF is the o
   from public write-ups, not tried on a real QNAP); Nextcloud (non-public files and directories, ../ in the path as sent,
   the built-in CODE server's command injection CVE-2026-110447, the updater and upgrade pages from outside) and Zimbra
   (administration services on the user port, several logins in one GraphQL request, LDAP wildcards in login names,
-  internal servlet attributes as parameters, /h/rest, markup in identifier parameters). Every set's own requests are
+  internal servlet attributes as parameters, /h/rest, markup in identifier parameters) and LibreNMS (administration
+  pages from outside, the API token as a parameter, SQL in notification, address, sort and package parameters, shell
+  characters in device host names, quotes and line breaks in graph parameters). Every set's own requests are
   replayed in a real nginx + ModSecurity 3.0.9 and 3.0.17 + CRS 4.30 sandbox. The software list recognises a DSM site and the
   packages on it (DSM lists the APIs it serves without a login). Pick the site and the rules and propose them as one
   change: the usual checks, the sandbox replays each rule's own attack and ordinary requests, and a person approves it;
@@ -237,7 +241,7 @@ measuring on your own traffic before you rely on it; a CDN or cloud WAF is the o
 
 ```sh
 sudo mkdir -p /opt/jt-waf-mgr-install && cd /opt/jt-waf-mgr-install   # a fixed place for the releases
-V=0.5.47; B=https://github.com/jasoncheng7115/jt-waf-mgr/releases/download/v$V
+V=0.5.54; B=https://github.com/jasoncheng7115/jt-waf-mgr/releases/download/v$V
 for f in jt-waf-mgr-$V.tar.gz jt-waf-mgr-$V.tar.gz.sig release-key.pem; do sudo curl -fsSLO $B/$f; done   # the release, its signature, the public key
 openssl dgst -sha256 -verify release-key.pem -signature jt-waf-mgr-$V.tar.gz.sig jt-waf-mgr-$V.tar.gz
 sudo rm -rf current && sudo mkdir current && sudo tar xzf jt-waf-mgr-$V.tar.gz -C current --strip-components=1 && cd current
@@ -462,7 +466,7 @@ the file next to the current values and writes only what you tick).
 
 ```sh
 cd /opt/jt-waf-mgr-install   # the new release, unpacked into the same current
-V=0.5.47; B=https://github.com/jasoncheng7115/jt-waf-mgr/releases/download/v$V
+V=0.5.54; B=https://github.com/jasoncheng7115/jt-waf-mgr/releases/download/v$V
 for f in jt-waf-mgr-$V.tar.gz jt-waf-mgr-$V.tar.gz.sig; do sudo curl -fsSLO $B/$f; done
 sudo rm -rf current && sudo mkdir current && sudo tar xzf jt-waf-mgr-$V.tar.gz -C current --strip-components=1 && cd current
 sudo ./upgrade.sh --check     # every check, nothing changed
@@ -510,7 +514,9 @@ The AI may be wrong. Automatic application only ever tightens (allow → block);
 - **jt-wazuh-mgr** (a separate Jason Tools project that manages Wazuh) proposes WAF changes and temporary blocks with
   its own API token; it never approves.
 - **Graylog**: Settings → log destinations → format GELF over UDP, TCP or TLS to a GELF input; site, rule, outcome,
-  source and country arrive as separate fields.
+  source and country arrive as separate fields. A Graylog content pack is included ([`deploy/graylog/`](deploy/graylog/README.md),
+  Graylog 6.3 or later; instructions in Traditional Chinese): three streams, a pipeline that splits rule IDs and attack
+  types, overview / alerts / audit dashboards and five event definitions (no notifications).
 - **Other SIEM**: up to 8 syslog destinations, each with its own protocol, format (JSON, CEF, LEEF, GELF, key=value,
   RFC 3164 / 5424) and content (audit trail, events, alerts).
 - **fail2ban**: the IP blocks page shows a ready action that blocks and unblocks through the API.

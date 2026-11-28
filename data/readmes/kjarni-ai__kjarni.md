@@ -233,7 +233,7 @@ same input gives byte-identical output in all of them, which the tests check.
 | Reranking | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Indexing and hybrid search | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Chat and streaming | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Speech to text (Whisper) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| Speech to text (Whisper, Qwen3-ASR) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Summarization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Translation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Image search by description (CLIP) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
@@ -274,7 +274,7 @@ vectors = client.embeddings.create(model="minilm-l6-v2", input=["hello", "world"
 | `/v1/classify` | Kjarni | sentiment, emotion and other labels, or zero-shot with `"labels"` you choose |
 | `/v1/translate`, `/v1/summarize`, `/v1/ner` | Kjarni | translation, summarization, named entities |
 
-A request picks its model by Kjarni name, and each model loads on its first request and stays loaded. Without a model, each endpoint uses a default you can set with flags such as `--chat qwen2.5-1.5b-instruct`. The server listens on 127.0.0.1 only; to accept other machines, use `--host 0.0.0.0 --api-key KEY`. Tool calling, JSON mode and log probabilities are not supported yet, and requests that ask for them get an error instead of a quiet answer without them.
+A request picks its model by Kjarni name, and each model loads on its first request and stays loaded. Without a model, each endpoint uses a default you can set with flags such as `--chat qwen2.5-1.5b-instruct`. The server listens on 127.0.0.1 only; to accept other machines, use `--host 0.0.0.0 --api-key KEY`. Chat takes OpenAI's `tools`, with a Qwen 3.5 model or another whose template has a tool format, and `tool_choice` can be `auto`, `required` or a named function. A forced call and `response_format` (`json_object` or `json_schema`) are enforced while the model writes, so the call or the JSON always parses and matches its schema. Log probabilities are not supported yet, and requests that ask for them get an error instead of a quiet answer without them.
 
 ## For AI agents (MCP)
 
@@ -495,6 +495,8 @@ Referenced by short name; the underlying HuggingFace model is listed for searcha
 | Emotion (28-class) | `roberta-emotions` | `SamLowe/roberta-base-go_emotions` | 125 MB |
 | Speech-to-text | `whisper-small` | `openai/whisper-small` | 244 MB |
 | Speech-to-text | `whisper-large-v3` | `openai/whisper-large-v3` | 3.1 GB |
+| Speech-to-text (30 languages, CPU) | `qwen3-asr-0.6b` | `Qwen/Qwen3-ASR-0.6B-hf` | 1.6 GB |
+| Speech-to-text (30 languages, CPU) | `qwen3-asr-1.7b` | `Qwen/Qwen3-ASR-1.7B-hf` | 4.1 GB |
 | Summarization | `distilbart-cnn` | `sshleifer/distilbart-cnn-12-6` \* | 306 MB |
 | Summarization | `bart-large-cnn` | `facebook/bart-large-cnn` | 406 MB |
 | Translation (English to German) | `opus-mt-en-de` | `Helsinki-NLP/opus-mt-en-de` \* | 285 MB |
@@ -508,7 +510,7 @@ Referenced by short name; the underlying HuggingFace model is listed for searcha
 
 ### Models from the Hugging Face Hub
 
-Any folder in the Hugging Face layout loads with `--model-path` in the CLI, `model_path` in Rust, Python and C, `modelPath` in C# and `WithModelPath` in Go: sentence encoders and classifiers (BERT, RoBERTa, XLM-RoBERTa, DistilBERT, MPNet), cross-encoders, token classifiers for named entities, decoder chat models (Llama, Qwen2, Qwen 3.5, Mistral, Phi-3, GPT-2), BART and T5 for summarization, Marian (`Helsinki-NLP/opus-mt-*`) and T5 for translation, and Whisper for speech. Weights can be safetensors or `pytorch_model.bin`, and the tokenizer can be `tokenizer.json` or the files the Python tokenizer reads (`vocab.txt`, `vocab.json` with `merges.txt`, or a SentencePiece model).
+Any folder in the Hugging Face layout loads with `--model-path` in the CLI, `model_path` in Rust, Python and C, `modelPath` in C# and `WithModelPath` in Go: sentence encoders and classifiers (BERT, RoBERTa, XLM-RoBERTa, DistilBERT, MPNet), cross-encoders, token classifiers for named entities, decoder chat models (Llama, Qwen2, Qwen 3.5, Mistral, Phi-3, GPT-2), BART and T5 for summarization, Marian (`Helsinki-NLP/opus-mt-*`) and T5 for translation, and Whisper or Qwen3-ASR for speech. Weights can be safetensors or `pytorch_model.bin`, and the tokenizer can be `tokenizer.json` or the files the Python tokenizer reads (`vocab.txt`, `vocab.json` with `merges.txt`, or a SentencePiece model).
 
 ```bash
 kjarni translate --model-path ./opus-mt-is-en --src is --dst en -i "Veðrið er gott í dag."
@@ -528,7 +530,7 @@ Yes. Models are downloaded once and cached on disk; after that, nothing touches 
 
 ### Is a GPU required?
 
-No. Every capability runs on CPU with hand-tuned SIMD kernels (AVX2/FMA on x86, NEON on ARM). GPU acceleration is optional and uses WebGPU — Vulkan on Linux, DX12 or Vulkan on Windows, Metal on macOS. CUDA is not required and not used. On the GPU, embeddings, classification, reranking and chat give the same results as on the CPU; speech to text gives the same transcript on the test clips. It is faster for batches, generation and transcription, not for one short text. Translation runs on the CPU only for now.
+No. Every capability runs on CPU with hand-tuned SIMD kernels (AVX2/FMA on x86, NEON on ARM). GPU acceleration is optional and uses WebGPU — Vulkan on Linux, DX12 or Vulkan on Windows, Metal on macOS. CUDA is not required and not used. On the GPU, embeddings, classification, reranking and chat give the same results as on the CPU; speech to text gives the same transcript on the test clips. It is faster for batches, generation and transcription, not for one short text. Translation and Qwen3-ASR run on the CPU only for now.
 
 ### How does it compare to ONNX Runtime?
 

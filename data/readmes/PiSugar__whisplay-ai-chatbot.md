@@ -6,19 +6,6 @@
 
 This is a pocket-sized AI chatbot device built using a Raspberry Pi Zero 2w / 5. Just press the button, speak, and it talks back—like a futuristic walkie-talkie with a mind of its own.
 
-Set `AUTO_LISTENING_ENABLED=true` in `.env`, or use **AI Features → Auto Listening**
-in `whisplay configure`, then restart the chatbot. On Whisplay Plus, change
-**Settings → Auto Listening** to apply and save the setting immediately. A single press starts automatic
-listening and speech ends after a pause. Press again while listening to cancel,
-or press during recognition or playback to start listening again. The button and
-wake word share the automatic recording and conversation timeouts. Zipformer
-shows live subtitles with the local microphone. Under **AI Features → Auto Listening**,
-set `AUTO_LISTENING_END_KEYWORDS` to a comma-separated list of phrases that return
-a button-started session to standby after recognition, regardless of letter case.
-The defaults are `byebye,goodbye,bye for now,stop,all done,end conversation`.
-Wake-word sessions use `WAKE_WORD_END_KEYWORDS`. With Auto Listening
-enabled, use the on-screen camera control on supported displays.
-
 Test Video Playlist:
 [https://www.youtube.com/watch?v=lOVA0Gui-4Q](https://www.youtube.com/playlist?list=PLpTS9YM-tG_mW5H7Xs2EO0qvlAI-Jm1e_)
 
@@ -37,15 +24,19 @@ Tutorial (offline version build on RPi 5):
 ## Hardware
 
 - Raspberry Pi zero 2w (Recommand RRi 5, 8G RAM for offline build)
-- PiSugar Whisplay HAT (including LCD screen, on-board speaker and microphone)
+- PiSugar Whisplay HAT (SPI LCD) or Whisplay HAT+ (MIPI DSI touchscreen), with on-board speaker and microphone
 - PiSugar 3 1200mAh (Plus version 5000mAh for RPi 5)
 
 ## Pre-build Image
 
-- Please find the pre-build images in project wiki: https://github.com/PiSugar/whisplay-ai-chatbot/wiki
-- [Zipformer offline ASR setup](docs/zipformer-asr.md)
+Choose the image for your HAT from the [release assets](https://github.com/PiSugar/whisplay-ai-chatbot/releases/latest).
 
-The basic image detects Whisplay HAT and Whisplay HAT+ at boot. It reboots automatically once on first boot or after switching HATs to apply the selected driver configuration. See the [basic image startup guide](docs/basic-image.md).
+- **Whisplay HAT (SPI LCD)** — `whisplay-basic.img.xz`
+- **Whisplay HAT+ (MIPI DSI touchscreen)** — `whisplay-plus-basic.img.xz`
+
+See the [basic image startup guide](docs/basic-image.md) for flashing and setup, or the [project wiki](https://github.com/PiSugar/whisplay-ai-chatbot/wiki) for other images.
+
+- [Zipformer offline ASR setup](docs/zipformer-asr.md)
 
 ## Drivers
 
@@ -108,7 +99,7 @@ If you are setting up the chatbot on your own Raspberry Pi OS installation, inst
 
 ## Whisplay Plus Quick Start
 
-Whisplay Plus is detected automatically from its DSI display. If automatic detection is unavailable, set the model explicitly in `.env`:
+The Whisplay HAT+ image sets the model in `.env` and includes a **Whisplay AI Chatbot** desktop launcher. On a manual installation, the chatbot detects HAT+ from its DSI display. You can also set the model explicitly in `.env`:
 
 ```bash
 WHISPLAY_HAT_MODEL=hat-plus
@@ -185,6 +176,21 @@ sudo systemctl restart chatbot.service
 **[Battery Level Display](https://github.com/PiSugar/whisplay-ai-chatbot/wiki/Battery-Level-Display)** for installation instructions.
 
 **[Data Folder](https://github.com/PiSugar/whisplay-ai-chatbot/wiki/Data-Folder)** for details on sub-folder layout and cleanup options.
+
+### Auto Listening
+
+Set `AUTO_LISTENING_ENABLED=true` in `.env`, or use **AI Features → Auto Listening**
+in `whisplay configure`, then restart the chatbot. On Whisplay Plus, change
+**Settings → Auto Listening** to apply and save the setting immediately. A single press starts automatic
+listening and speech ends after a pause. Press again while listening to cancel,
+or press during recognition or playback to start listening again. The button and
+wake word share the automatic recording and conversation timeouts. Zipformer
+shows live subtitles with the local microphone. Under **AI Features → Auto Listening**,
+set `AUTO_LISTENING_END_KEYWORDS` to a comma-separated list of phrases that return
+a button-started session to standby after recognition, regardless of letter case.
+The defaults are `byebye,goodbye,bye for now,stop,all done,end conversation`.
+Wake-word sessions use `WAKE_WORD_END_KEYWORDS`. With Auto Listening
+enabled, use the on-screen camera control on supported displays.
 
 ## Enclosure
 

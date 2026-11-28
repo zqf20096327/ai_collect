@@ -1,5 +1,11 @@
 # DeepSeek-V4.1-Flash-1017 on SGLang + KTransformers (CPU/GPU hybrid inference)
 
+> **Current work is in [yuzuri-deepseek-v4.1-flash-1017](https://github.com/05yuki/yuzuri-deepseek-v4.1-flash-1017).**
+> It serves the same checkpoint on a newer SGLang (`a9a27e92`) with six model patches; the rest comes from
+> [Yuzuri](https://github.com/05yuki/yuzuri)'s hooks.
+> New work lands there.
+> Qualification reports and issues are welcome there.
+
 Run [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) on one machine.
 
 - 512 GB of RAM and one or two ordinary GPUs ([Results](#results)).
@@ -75,6 +81,7 @@ More than one request at a time, and other machines: [docs/serving.md](docs/serv
 | 2 × EPYC 7543 (Zen 3) | 1 × RTX 4080 SUPER, 32 GB (SM89) | MXFP4 | one tag, by a contributor: check, tool calls, NLL, speed | [docs/sm89.md](docs/sm89.md#validation) |
 | Core i5-9600K, 64 GB | RTX 2070 8 GB (SM75) | GGUF IQ2_XXS | speed and NLL | [docs/gguf.md](docs/gguf.md) |
 | 2 × Xeon Platinum 8573C (AVX-512; the CPU kernel runs AVX2), 751 GB | 1 × RTX 4090 24 GB (SM89) | MXFP4 | one tag, by a contributor: `tools/qualify.sh` | [report](reports/2026-11-05-0936/rtx4090-x1-xeon8573c-u2604.md) |
+| 2 × Xeon Platinum 8555C (AVX-512; the CPU kernel runs AVX2), 751 GB | 1 × RTX 4090 24 GB (SM89) | MXFP4 | one tag, by a contributor: `tools/qualify.sh` | [report](reports/2026-11-14-1514/rtx4090-x1-xeon8555c-u2604.md) |
 | | a retail RTX 40 card with 16 GB | | not yet | |
 | | SM90 or SM100 (H100, B200) | | not yet | |
 | | three or more GPUs | | not yet | |

@@ -208,7 +208,7 @@ Add XmaxSDK to your application module:
 
 ```kotlin
 dependencies {
-    implementation("ai.xmax:xmax-sdk:1.1.4")
+    implementation("ai.xmax:xmax-sdk:1.1.5")
 }
 ```
 
@@ -229,7 +229,7 @@ val client = XmaxClient(applicationContext, XmaxConfiguration(
 
 // Initialize the realtime manager
 val realtime = client.createRealtimeManager(
-    RealtimeConfiguration(model = RealtimeModel.X2_1)
+    configuration = RealtimeConfiguration(model = RealtimeModel.X2_1),
 )
 
 // Create the video view
@@ -239,8 +239,9 @@ setContentView(videoView)
 // Create a camera stream and bind the preview
 // Obtain camera permission first
 val localStream = realtime.createLocalCameraStream(
-    position = CameraPosition.FRONT,
-    useMicrophone = false
+    videoFormat = RealtimeCameraFormat.RESOLUTION_1080X1920,
+    camera = RealtimeCamera.Position(CameraPosition.FRONT),
+    microphone = RealtimeMicrophone.Disabled,
 )
 videoView.localTrack = localStream.videoTrack
 

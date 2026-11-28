@@ -68,6 +68,7 @@ Requires JDK, sbt, Node, and PostgreSQL. See [docs/guide/local-setup.md](docs/gu
 the full setup, then:
 
 ```bash
+export PLAY_SESSION_SECURE=false  # the session cookie is https-only by default, local development uses http
 sbt server/run     # backend  (http://localhost:9000)
 sbt web/dev        # frontend (http://localhost:8080)
 ```
@@ -126,8 +127,7 @@ the backend container:
 
 ## Deployment
 
-Ansible playbooks under `infra/` deploy to a managed server behind nginx. Admin API routes are intended
-to sit behind the reverse proxy's HTTP basic auth — keep that in place.
+Ansible playbooks under `infra/` deploy to a managed server behind nginx.
 
 ## Credits
 

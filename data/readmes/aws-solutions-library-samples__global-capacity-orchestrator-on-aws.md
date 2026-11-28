@@ -46,9 +46,9 @@
 
 **In production:** Manifold Bio held **4,540 GPUs at once across nine AWS Regions** through GCO, and its protein design campaigns now finish in about a week instead of a month. [See the numbers](#in-production-at-manifold-bio).
 
-![A recorded gco session: fleet status, capacity discovery, four schedulers, shared storage, a vector search and live LLM inference](demo/live_demo.gif)
+![The GCO dashboard's Fleet page: every workload Region on a world map with its health and load, the fleet's headline numbers, and each Region's GPU, CPU and memory utilization](images/gco_dashboard_fleet.png)
 
-<sub>A real `gco` session, reproducible from [`demo/live_demo.sh`](demo/live_demo.sh): fleet status, capacity discovery, four schedulers plus KEDA, shared storage, a globally replicated vector store and live LLM inference. More recordings are under [See it running](#see-it-running).</sub>
+<sub>The [GCO dashboard](docs/DASHBOARD.md) (`gco dashboard start`) on a live three-Region deployment: the whole fleet on one map, with pages for Jobs, the central queue, inference endpoints and a chat playground, capacity and prices, costs and the platform. It runs on your machine with your AWS credentials. The live demo and the other terminal recordings are under [See it running](#see-it-running).</sub>
 
 ## In production at Manifold Bio
 
@@ -228,7 +228,7 @@ A host install additionally needs:
 
 <!-- -->
 
-> **The whole fleet in one view.** `gco status` gathers the stacks, queue depth, jobs, capacity and inference endpoints of every Region into one report. Each section reports its own status, so one failed read doesn't hide the rest. Add `--watch 10` to keep it refreshing, or `--fail-on-findings` to make it exit non-zero when it finds an error. See [Status Commands](docs/CLI.md#status-commands).
+> **The whole fleet in one view.** `gco status` gathers the stacks, add-on convergence, queue depth, jobs, capacity and inference endpoints of every Region into one report. Each section reports its own status, so one failed read doesn't hide the rest. Add `--watch 10` to keep it refreshing, or `--fail-on-findings` to make it exit non-zero when it finds an error. See [Status Commands](docs/CLI.md#status-commands).
 
 <!-- -->
 
@@ -290,7 +290,16 @@ The [Quick Start Guide](QUICKSTART.md) walks through every step with the output 
 
 ## See it running
 
-Real terminal recordings, not mock-ups. Each one is reproducible from the script linked beneath it; the live demo itself plays at the top of this page.
+Real terminal recordings, not mock-ups. Each one is reproducible from the script linked beneath it.
+
+<details>
+<summary>🎬 Live demo recording — fleet status, capacity discovery, four schedulers, shared storage, vector search and live LLM inference</summary>
+
+![A recorded gco session: fleet status, capacity discovery, four schedulers, shared storage, a vector search and live LLM inference](demo/live_demo.gif)
+
+*A real `gco` session, reproducible from [`demo/live_demo.sh`](demo/live_demo.sh): fleet status, capacity discovery, four schedulers plus KEDA, shared storage, a globally replicated vector store and live LLM inference ([walkthrough](demo/LIVE_DEMO.md) · [re-record](demo/record_demo.sh))*
+
+</details>
 
 <details>
 <summary>📦 Deploy recording</summary>
@@ -349,9 +358,9 @@ GCO ships with the **GCO MCP server** — an [MCP server](gco_mcp/) exposing 155
     <th><a href="https://code.visualstudio.com/docs/copilot/chat/mcp-servers">VS Code</a></th>
   </tr>
   <tr>
-    <td><a href="https://kiro.dev/launch/mcp/add?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.3.0%22%2C%22gco-mcp%22%5D%7D"><img src="https://kiro.dev/images/add-to-kiro.svg" alt="Add to Kiro"></a></td>
-    <td><a href="https://cursor.com/en/install-mcp?name=gco&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLXB5dGhvbiIsIjMuMTQiLCItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL2F3cy1zb2x1dGlvbnMtbGlicmFyeS1zYW1wbGVzL2dsb2JhbC1jYXBhY2l0eS1vcmNoZXN0cmF0b3Itb24tYXdzLmdpdEB2OS4zLjAiLCJnY28tbWNwIl19"><img src="https://cursor.com/deeplink/mcp-install-light.svg" alt="Add to Cursor"></a></td>
-    <td><a href="https://insiders.vscode.dev/redirect/mcp/install?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.3.0%22%2C%22gco-mcp%22%5D%7D"><img src="https://img.shields.io/badge/Install_on-VS_Code-FF9900?style=flat-square" alt="Install on VS Code" height="28"></a></td>
+    <td><a href="https://kiro.dev/launch/mcp/add?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.4.0%22%2C%22gco-mcp%22%5D%7D"><img src="https://kiro.dev/images/add-to-kiro.svg" alt="Add to Kiro"></a></td>
+    <td><a href="https://cursor.com/en/install-mcp?name=gco&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLXB5dGhvbiIsIjMuMTQiLCItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL2F3cy1zb2x1dGlvbnMtbGlicmFyeS1zYW1wbGVzL2dsb2JhbC1jYXBhY2l0eS1vcmNoZXN0cmF0b3Itb24tYXdzLmdpdEB2OS40LjAiLCJnY28tbWNwIl19"><img src="https://cursor.com/deeplink/mcp-install-light.svg" alt="Add to Cursor"></a></td>
+    <td><a href="https://insiders.vscode.dev/redirect/mcp/install?name=gco&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--python%22%2C%223.14%22%2C%22--from%22%2C%22git%2Bhttps%3A%2F%2Fgithub.com%2Faws-solutions-library-samples%2Fglobal-capacity-orchestrator-on-aws.git%40v9.4.0%22%2C%22gco-mcp%22%5D%7D"><img src="https://img.shields.io/badge/Install_on-VS_Code-FF9900?style=flat-square" alt="Install on VS Code" height="28"></a></td>
   </tr>
 </table>
 <!-- END MCP INSTALL TABLE -->

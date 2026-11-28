@@ -24,7 +24,7 @@ legacy console. It replaces the brain, not the limbs.
 <div align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
   <a href="https://github.com/EayonLee/SecPlexus/actions/workflows/ci.yml"><img src="https://github.com/EayonLee/SecPlexus/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
-  <img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?logo=go&amp;logoColor=white" alt="Go 1.27.3" />
+  <img src="https://img.shields.io/badge/Go-1.27.4-00ADD8?logo=go&amp;logoColor=white" alt="Go 1.27.4" />
   <img src="https://img.shields.io/badge/Next.js-16.4.3-000000?logo=nextdotjs&amp;logoColor=white" alt="Next.js 16.4.3" />
   <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&amp;logoColor=white" alt="PostgreSQL 16" />
   <img src="https://img.shields.io/badge/Redis-7-DC382D?logo=redis&amp;logoColor=white" alt="Redis 7" />
@@ -112,7 +112,7 @@ flowchart LR
   end
 
   subgraph DATA["Data plane"]
-    ING["ingestor<br/>OCSF normalization"]
+    ING["ingest<br/>OCSF normalization"]
     K["Kafka"]
     COR["correlator<br/>dedupe · correlate · attack chain"]
     AG["ai-gateway<br/>agentgateway"]
@@ -161,17 +161,15 @@ flowchart LR
   OS -.-> ING
 ```
 
-The diagram is the target architecture, not a claim that every service ships
-today. The first implemented slice is the control plane; the data plane, AI
-investigation, response and guardrail services are under active development.
+The diagram shows the target architecture. The current implementation includes IAM, Web, Console, and Ingest. Ingest accepts HTTP, Syslog, and Kafka input and publishes normalized Events to Kafka. A separate writer persists them in ClickHouse.
 
 ## Tech stack
 
 | Layer | Choices |
 | --- | --- |
 | Services | Go 1.27, Gin, sqlc, Goose, pgx; Python for the planned correlator, agent-runtime, SOAR and ai-policy; Next.js 16 and React 19 for Web |
-| Data | PostgreSQL 16, Redis 7, Kafka, ClickHouse, S3-compatible object storage |
-| AI | Graph-orchestrated agent runtime, `llm-gateway` (Bifrost core), NeMo Guardrails, `ai-gateway` (agentgateway) |
+| Data | PostgreSQL 16, Redis 7, Kafka and ClickHouse. S3-compatible object storage is planned |
+| AI (planned) | Graph-orchestrated agent runtime, `llm-gateway` (Bifrost core), NeMo Guardrails, `ai-gateway` (agentgateway) |
 | Tooling | pnpm, GNU Make, Biome, Vitest, Playwright, Go test |
 
 ## Quick start
@@ -180,11 +178,11 @@ investigation, response and guardrail services are under active development.
 
 | Tool | Version / requirement |
 | --- | --- |
-| Go | 1.27.3 |
+| Go | 1.27.4 |
 | Node.js | 22.12 or newer; 24 recommended |
 | pnpm | 10.32.1 |
 | GNU Make | Required for the root commands on all platforms |
-| PostgreSQL / Redis | Reachable instances, or the supplied Compose stack |
+| PostgreSQL / Redis / Kafka / ClickHouse | Reachable instances, or the supplied Compose stack |
 | Docker with Compose | Only when you choose container dependencies |
 
 On Windows, install GNU Make (w64devkit, Chocolatey, MSYS2 or equivalent) and run
@@ -200,22 +198,29 @@ cd SecPlexus
 make config
 
 # 2. Edit .env:
-#    - change SPX_IAM_BOOTSTRAP_PASSWORD (at least 12 characters)
+#    - initial login defaults to admin / secplexus123456 (override before deployment)
 #    - set SPX_IAM_CSRF_KEY (exactly 32 bytes; openssl rand -hex 16)
-#    - set SPX_CONSOLE_IAM_TOKEN (32-512 bytes; openssl rand -hex 32)
+#    - set distinct SPX_CONSOLE_IAM_TOKEN and SPX_INGEST_IAM_TOKEN values
+#      (32–512 bytes each; run openssl rand -hex 32 separately for each token)
 #    - point PostgreSQL/Redis at your instances
+#    - configure Kafka and ClickHouse; initialize the topics and migrate the Event table as described in the Ingest README
 
 # 3. Optional: start the supplied PostgreSQL and Redis containers.
-make compose-up SERVICES="postgres redis"
+make compose-up SERVICES="postgresql redis"
 
-# 4. Apply IAM migrations and start IAM, Console and Web with hot reload.
+# 4. Apply IAM and Ingest migrations, then start IAM, Console, Ingest and Web.
 make dev
 ```
 
-Open <http://127.0.0.1:5173> and sign in with the administrator configured in
-`.env`. The example password `changeme-at-least-12` is a placeholder: change it
-before the first start. The configured administrator cannot be edited, disabled or
-re-passworded from the UI; change the configuration and restart IAM instead.
+For a source deployment, run `make event-store ACTION=store-events` in a separate terminal to persist Events from Kafka to ClickHouse.
+
+Open <http://127.0.0.1:5173> and sign in with `admin` / `secplexus123456` or the initial credentials supplied in `.env`. Change the password under Profile. Restarting preserves the current password.
+
+After filling in `.env`, `make compose-up` builds and starts Web, IAM, Console, Ingest,
+PostgreSQL, Redis, Kafka and ClickHouse. It initializes the administrator, database schemas
+and Kafka topics before starting the services. The Event writer persists Events to ClickHouse
+permanently in UTC monthly partitions. Platform Kafka topics retain messages for seven days
+by default. [Ingest setup and verification](src/apps/ingest/README.md#本地启动与验证)
 
 `make dev` connects to the configured dependencies and never starts Docker.
 `make stop` stops exactly the process trees it started on macOS, Linux and
@@ -227,14 +232,14 @@ setting and the reverse-proxy setup.
 | Command | Purpose |
 | --- | --- |
 | `make config [MODULES="..."]` | Validate configuration offline. On first run it creates `.env` and stops for review. |
-| `make dev [MODULES="..."]` | Migrate and start IAM, Console and Web with hot reload. |
-| `make build` | Build both Go services and the Web production bundle. |
+| `make dev [MODULES="..."]` | Migrate and start IAM, Console, Ingest and Web with hot reload. |
+| `make build` | Build IAM, Console, Ingest and the Web production bundle. |
 | `make preview [MODULES="..."]` | Run the backends and preview the built Web app. |
-| `make compose-up [SERVICES="..."]` | Build and start the full Compose stack. |
+| `make compose-up [SERVICES="..."]` | Build and start the services in the Compose file. |
 | `make stop` | Stop this checkout's applications and containers; keep data. |
 | `make test` | Run script, Go and Web unit tests. |
 | `make test-e2e ARGS="--docker"` | Run the Playwright browser suite. |
-| `make integration ARGS="--docker --race"` | Run Go integration tests. |
+| `make integration ARGS="--docker --clickhouse"` | Run Go integration tests. |
 | `make typecheck` / `make lint` | TypeScript type check / Biome lint. |
 | `make vet` / `make lint-go` / `make vuln-go` | Go vet, golangci-lint, govulncheck. |
 | `make catalogs` / `make catalogs-generate` | Check / regenerate shared result-code and permission catalogs. |
@@ -273,16 +278,14 @@ comments, enums, indexes and migrations follow
 | [Plans](docs/plans/README.md) | Approved specs, implementation plans and validation evidence. |
 | [Changelog](CHANGELOG.md) | Notable changes, fixes and security-relevant updates. |
 | [Support](SUPPORT.md) | Where to ask questions and what to include. |
-| [IAM](src/apps/iam/README.md) · [Console](src/apps/console/README.md) · [Web](src/apps/web/README.md) | Module contracts and responsibilities. |
+| [IAM](src/apps/iam/README.md) · [Console](src/apps/console/README.md) · [Ingest](src/apps/ingest/README.md) · [Web](src/apps/web/README.md) | Module contracts and responsibilities. |
 
 ## Build status
 
 SecPlexus is pre-1.0 and built in public. The repository currently contains the
-first implemented slice: the control plane (IAM, Web and Console). The data plane,
-AI investigation, response orchestration, AI runtime protection, vulnerability
-operations, agent security and threat intelligence are specified in
-[docs/plans](docs/plans/README.md) and under active development. Planned services
-are not presented as available.
+control plane (IAM, Web and Console) and the Ingest service. See the
+[Ingest README](src/apps/ingest/README.md) for setup and interfaces, and
+[the plans index](docs/plans/README.md) for the remaining work.
 
 ## Security
 

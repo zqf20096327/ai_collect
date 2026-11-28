@@ -156,7 +156,7 @@
   - Answer: [RMSNorm (Root Mean Square Layer Normalization)](https://outcomeschool.com/blog/rmsnorm-root-mean-square-layer-normalization)
 - Explain SwiGLU and why gated activations replaced ReLU/GELU in modern LLM MLP blocks.
   - Asked at: [Meta](#meta-superintelligence-labs-fair-llama)
-  - Answer: [Feed-Forward Networks in LLMs](https://outcomeschool.com/blog/feed-forward-networks-in-llms)
+  - Answer: [Feed-Forward Networks in LLMs](https://outcomeschool.com/blog/feed-forward-networks-in-llms) and [How does SwiGLU work?](https://outcomeschool.com/blog/swiglu)
 - Walk me through what happens, tensor by tensor, in one forward pass of a decoder-only transformer.
   - Asked at: [Anthropic](#anthropic)
   - Answer: [Decoding Transformer Architecture](https://outcomeschool.com/blog/decoding-transformer-architecture)
@@ -374,6 +374,7 @@
   - Answer: [Design a Real-Time Voice AI Agent](https://outcomeschool.com/blog/design-a-real-time-voice-ai-agent) and [Cascaded vs Speech-to-Speech: How to choose the right voice agent architecture?](https://outcomeschool.com/blog/cascaded-vs-speech-to-speech)
 - How do you evaluate ASR quality beyond WER, and TTS quality when there is no single correct output?
   - Asked at: [ElevenLabs](#elevenlabs)
+  - Answer: [How do you evaluate a voice AI agent?](https://outcomeschool.com/blog/voice-agent-evaluation)
 - How do you handle code-switching and accents in a production ASR system?
   - Asked at: [Sarvam AI](#sarvam-ai), [Abridge](#abridge)
   - Answer: [How does a voice agent handle accents and noisy environments?](https://outcomeschool.com/blog/accents-and-noise-in-voice-agents) and [How does a voice agent detect and switch the user's language mid-call?](https://outcomeschool.com/blog/language-switching-in-voice-agents)
@@ -683,7 +684,7 @@
 #### LLM Internals and Architecture
 
 - Explain the architectural choices in a Llama-class model: why grouped-query attention, RoPE and SwiGLU instead of the vanilla 2017 Transformer?
-  - Answer: [Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention), [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding) and [Feed-Forward Networks in LLMs](https://outcomeschool.com/blog/feed-forward-networks-in-llms)
+  - Answer: [Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention), [Math Behind RoPE (Rotary Position Embedding)](https://outcomeschool.com/blog/math-behind-rope-rotary-position-embedding), [Feed-Forward Networks in LLMs](https://outcomeschool.com/blog/feed-forward-networks-in-llms) and [How does SwiGLU work?](https://outcomeschool.com/blog/swiglu)
 - What breaks when you scale LLM training from 8 GPUs to thousands, and how do modern stacks deal with it?
 
 #### Inference, Serving and GPU Performance
@@ -873,6 +874,7 @@
 - R1-Zero was trained with RL and essentially no SFT first. What did that show, and why did full R1 add SFT back?
   - Answer: [Large Reasoning Models (LRMs)](https://outcomeschool.com/blog/large-reasoning-models)
 - FP8 training at 671B scale is hard. What actually breaks in low precision, and how do you make it stable?
+  - Answer: [How does Mixed Precision Training work?](https://outcomeschool.com/blog/mixed-precision-training)
 - How do you build a training dataset without triggering model collapse when much of your data is synthetic?
 - DualPipe overlaps computation and communication in training. Why is that overlap the whole game at this scale, and what is the trade-off?
 
@@ -1269,12 +1271,4 @@
 >
 > **Interview loop, as publicly reported:** Recruiter screen → hiring-manager technical call → onsite: coding (often C++/Python), deep-learning depth focused on vision and training pipelines, a data/infra round, and a hands-on debugging round. Loops are fast and heavy on practical engineering.
 
-#### Coding and Data Structures
-
-- Implement non-maximum suppression. Then vectorise it.
-- Write an efficient ring buffer for high-rate sensor data with a fixed memory budget.
-
-#### ML and DL Fundamentals
-
-- How would you design the neural network architecture for multi-camera 3D object detection without lidar?
-- How do you handle extreme class imbalan
+#### 

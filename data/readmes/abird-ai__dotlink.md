@@ -371,9 +371,9 @@ The Runtime key is stored separately from JSONC config and follows the selected 
 ~/.config/abird/dotlink/runtime.work.key
 ~~~
 
-`DOTLINK_CONFIG` may move the JSONC file, but Runtime keys always stay in dotlink's private XDG directory above. The active config and credential directory are control-plane state and are not exposed through dotlink's MCP/filesystem/shell surface.
+`DOTLINK_CONFIG_FILE` may select an explicit JSONC file (`DOTLINK_CONFIG` remains a deprecated alias), but Runtime keys always stay in dotlink's private XDG directory above. The active config and credential directory are control-plane state and are not exposed through dotlink's MCP/filesystem/shell surface. An explicit config file is used verbatim, never replaced by a profile-suffixed sibling.
 
-When OpenAI transport is disabled for a profile, that profile does not require a runtime key.
+When OpenAI transport is disabled for a profile, that profile does not require a runtime key. To run against files locally without joining a configured tunnel, use `dotlink --stdio --no-tunnel`; this one-run override is resolved before reading OpenAI credentials and does not change the saved profile.
 
 Shell execution is durable: if a `bash`/`powershell` call cannot return its complete result inside the tunnel response window, the same execution continues behind a job/task handle instead of being restarted. The shell tool surface includes explicit background start, status, output paging, acknowledgement, and cancellation controls. See [Architecture](docs/ARCHITECTURE.md) for the transport and replay model.
 
@@ -448,6 +448,8 @@ oauth, default-allow, shell, network
 OAUTH MANAGEMENT
 dotlink oauth status [-p <NAME>]
 dotlink oauth clients [-p <NAME>]
+dotlink oauth trust-aw-bridge [-p <NAME>] <CLIENT_ID>
+dotlink oauth untrust-aw-bridge [-p <NAME>] <CLIENT_ID>
 dotlink oauth revoke [-p <NAME>] <CLIENT_ID>
 dotlink oauth revoke-all [-p <NAME>]
 
@@ -456,6 +458,7 @@ TRANSPORTS
 --no-stdio                      suppress profile stdio for this run
 --http                          add HTTP MCP for this run
 --no-http                       suppress profile HTTP + ngrok for this run
+--no-tunnel                     suppress profile OpenAI tunnel before credential loading
 --http-bind <ADDR>              override HTTP listen address
 
 REMOTE HTTP & OAUTH
@@ -515,6 +518,7 @@ OUTPUT & DIAGNOSTICS
 --list-tools                    show tools exposed by the effective policy
 --print-id                      print configured tunnel ID (no Runtime key needed)
 -s, --serialize                 execute MCP tools one at a time (opt-in)
+--no-serialize                  override a saved/environment serialization preference
 -q, --quiet                     suppress TOOL activity
 -v, --verbose                   -v TOOL; -vv TOOL + REQ
 --color <auto|always|never>     control colors in help and human output
@@ -660,11 +664,13 @@ Yes. Claude.ai and other remote MCP clients can use the HTTP/ngrok transport; lo
 
 Profiles live under `~/.config/abird/dotlink/` (or the equivalent XDG config directory). OpenAI Runtime API keys are stored separately from JSONC profiles and are never shown back in plaintext during setup.
 
-OAuth state lives separately under `$XDG_STATE_HOME/abird/dotlink/` (normally `~/.local/state/abird/dotlink/`). dotlink stores only the Argon2id owner-password hash, approved DCR client metadata, and SHA-256 hashes of refresh tokens there; plaintext owner passwords, access tokens, and authorization codes are not persisted.
+OAuth state lives separately under `$XDG_STATE_HOME/abird/dotlink/` (normally `~/.local/state/abird/dotlink/`). dotlink stores only the Argon2id owner-password hash, approved DCR client metadata, per-client AW-bridge trust epochs, and SHA-256 hashes of refresh tokens there; plaintext owner passwords, access tokens, and authorization codes are not persisted.
 
 ### How do I revoke a remote OAuth client?
 
 Use `dotlink oauth clients -p <profile>` to inspect approved DCR clients, then `dotlink oauth revoke -p <profile> <client-id>`. `dotlink oauth revoke-all -p <profile>` revokes all persisted refresh grants. Restart dotlink or press `Ctrl+R` if you also want all currently issued short-lived access tokens invalidated immediately.
+
+AW Remote Start issuance is a separate, narrower capability than ordinary MCP OAuth. Approve the exact DCR client first, then run `dotlink oauth trust-aw-bridge -p <profile> <client-id>`. `untrust-aw-bridge` revokes only new Remote Start issuance while ordinary MCP OAuth continues to work. Trust changes advance a monotonic epoch, so a revoked and later re-trusted client cannot reuse an older lease; exact already-committed Remote Start replay remains factual and does not become a new effect.
 
 ### ChatGPT seems stuck mid-task. Is that dotlink?
 

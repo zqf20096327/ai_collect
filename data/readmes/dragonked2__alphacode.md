@@ -664,6 +664,19 @@ MCP support lets you connect external tools, services, and custom integrations. 
 
 ## Security testing and bug bounty workflows
 
+### Guarded stateful hunts
+
+The live `investigation` tool provides a guarded lifecycle for authenticated experiments. Install the operator's scope first, start an investigation, and configure two owned named `httpflow` sessions with `configure_session`. The session guard needs a GET canary, its expected success status, a response marker, and an `identity_pointer` into its JSON response. Provisioning actually verifies that each session returns its own declared account ID.
+
+Use `hunt_status` and `hunt_advance` to drive Scope → Provision → Map → Rank → Probe → Validate → Chain → Gap Audit → Report. Phase exits write their required artifacts. Structured plans include a benign counter-hypothesis/expected secure behavior, positive and negative controls, an observable oracle, bounded attempts, and a reopen condition. The ranked queue contains at most twelve actionable leads; `rank` re-scores without resetting counters or the phase clock. Deferred and parked hypotheses remain recorded.
+
+Execute experiments through `investigation execute`. Guarded HTTP calls carry the lead ID, run through the normal registry scope gates, use host pacing, and are bracketed by session canaries. Direct HTTP bypasses and general browser scripts are rejected. Browser interaction requires an explicit `human_gate` for CAPTCHA, Turnstile, MFA, or SSO. Inspect each result with `classify_control` or `record_attempt`; working controls get no more probe budget. Invalid sessions and indeterminate requests cannot become finding evidence or be silently replayed. Setup/rotate/reset operations retain a durable intent and save returned material privately before returning.
+
+The optional `refresh` is a repeatable HTTP login/session renewal call. For bearer sessions, `identity_headers` binds account IDs to header maps; optional `identity_refreshes` and `identity_totp` provide per-account overrides. Set `refresh_token_pointer` to the token in the renewal JSON, `refresh_token_header` (default `authorization`), and `refresh_token_prefix` (for example `Bearer `) to persist and apply a newly returned token before the probe. Post-probe canary failure always invalidates that block; renewal cannot retroactively validate it. For SHA-1 TOTP, supply `totp` with `secret_base32`, `digits` (6 or 8), and `period_seconds`, and place `{{TOTP}}` in the refresh body. Secrets stay in the private engagement store. The optional `time_budget_seconds` defaults to 10,800 seconds for the percentage-based phases; initial phase caps are separate.
+
+Use `verify` for captured differential proof, `finalize_finding` for all seven validation gates, and `chain` for an independent transition experiment. Report generation requires exactly one verified impact edge per finalized finding and writes the complete gap audit first. `export` saves the engagement summary and gap audit. Files live under the session's private engagement directory; caller-supplied pass flags do not generate final validation records.
+
+
 Code analysis, HTTP tools, browser automation, terminal execution, memory, and multi-agent workflows can support repeatable application-security reviews.
 
 Hunting prompts include transferable research questions distilled from disclosed
@@ -1372,6 +1385,7 @@ Thanks to everyone who has contributed code, tests, or reviews.
 - [@thaer-assfour](https://github.com/thaer-assfour): reported two desktop/TUI defects with clear reproductions — pasted text losing its first character ([#37](https://github.com/dragonked2/alphacode/issues/37)) and the GUI showing only the last assistant message ([#38](https://github.com/dragonked2/alphacode/issues/38)). Both are fixed in 1.1.21.
 - [@mharsikarim](https://github.com/mharsikarim): reported the Kaspersky `Trojan-Spy.Win32.Stealer.fxcr` false positive ([#36](https://github.com/dragonked2/alphacode/issues/36)) with the exact hash, engine version, and VirusTotal link. That report led us to the root cause — security-methodology documentation shipping as plaintext inside the binary — and to the fix and release guard in 1.1.21.
 - [@Ahmed-Makled](https://github.com/Ahmed-Makled): fixed a macOS/iTerm2 input freeze caused by mouse-move event floods ([#39](https://github.com/dragonked2/alphacode/pull/39)).
+- [@Ahmedfahmy8308](https://github.com/Ahmedfahmy8308): cross-platform native GUI (loopback WebSocket bridge with CSWSH origin checks + React workbench), Arabic BiDi/RTL shaping across CLI/TUI/markdown, Gemini/Antigravity schema normalization and failover diagnostics, unified OAuth account visibility, and reliable conversation auto-titling ([#41](https://github.com/dragonked2/alphacode/pull/41)).
 
 ## Sponsors and partners
 

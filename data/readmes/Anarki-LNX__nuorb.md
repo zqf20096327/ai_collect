@@ -3,7 +3,7 @@
 **Your own private voice assistant, self-hosted in one Docker container, used from your phone.**
 
 **→ [Install guide](INSTALL.md) · [Installationsanleitung](INSTALL.de.md) · [▶ Video tutorial](https://youtu.be/NO66dwKtCvg) · [▶ Video-Anleitung (DE)](https://youtu.be/xUsvfRHpvc8) · [Contributing](CONTRIBUTING.md) · [AI declaration](AI_DECLARATION.md)**. One command:
-`curl -fsSL https://raw.githubusercontent.com/Anarki-LNX/nuorb/main/install.sh | bash`
+`curl -fsSL https://github.com/Anarki-LNX/nuorb/releases/latest/download/install.sh | bash`
 
 Image (amd64, arm64): `ghcr.io/anarki-lnx/nuorb` · also on [Docker Hub](https://hub.docker.com/r/anarkilnx/nuorb): `anarkilnx/nuorb`
 
@@ -32,7 +32,7 @@ Audio is processed on your server; nothing is sent anywhere unless you choose a 
 | **4. Pair** | Admin panel → *Pair device* → scan the QR code with the app. Done. |
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Anarki-LNX/nuorb/main/install.sh | bash
+curl -fsSL https://github.com/Anarki-LNX/nuorb/releases/latest/download/install.sh | bash
 # checks Docker and the firewall, asks 2-3 questions, starts NuOrb and shows the admin address + setup code
 ```
 
@@ -47,7 +47,7 @@ curl -fsSL https://raw.githubusercontent.com/Anarki-LNX/nuorb/main/install.sh | 
 On Proxmox VE, in the host shell:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/Anarki-LNX/nuorb/main/proxmox/nuorb-lxc.sh)"
+bash -c "$(curl -fsSL https://github.com/Anarki-LNX/nuorb/releases/latest/download/nuorb-lxc.sh)"
 ```
 
 **You need:** Docker with Compose v2 (not for the Proxmox LXC), ~4 GB free RAM, ~8 GB disk, internet once for the speech models (~530 MB),
@@ -64,7 +64,7 @@ Phone and server in the same network, or connected via VPN (WireGuard, Tailscale
 - **Admin panel**: model & fallback, persona, memory, skills, schedules, MCP servers (connect e.g. Home Assistant), keys, logs, backups.
 
 **Upgrading from v0.3.x or older?** Since v0.4.0 the compose project, service and container are called `nuorb`.
-Stop the old one with `docker compose -p jarvis-lnx down` (**without** `-v`), take the new `docker/compose.yaml`, then
+Stop the old one with `docker compose -p nuorb down` (**without** `-v`), take the new `docker/compose.yaml`, then
 `docker compose pull && docker compose up -d`. It keeps using your existing data volumes, so password and paired
 devices stay. See [`docker/README.md`](docker/README.md#umstieg-von-einer-älteren-installation-bis-v03x).
 
@@ -98,7 +98,7 @@ only after a confirmation tap. **This part is specific to that phone model and w
   30 Prozent" are matched locally in the UI without asking the LLM.
 - **Admin web panel** (desktop/tablet): model & fallback, persona, memory, skills, schedules, MCP servers,
   approvals, API keys (masked), voice, phone status, services, logs, backups/undo for every change.
-- **Survives being offline.** The phone keeps a local copy of the UI (`jarvis-shell`); without Wi-Fi it shows a
+- **Survives being offline.** The phone keeps a local copy of the UI (`nuorb-shell`); without Wi-Fi it shows a
   "Wi-Fi on / reboot" emergency page and returns to NuOrb automatically.
 
 ### Architecture
@@ -172,45 +172,42 @@ Audio never leaves your network: recording happens on the phone, STT and TTS run
 
 ```
 docker/    the self-hosted server as one container (start here)  → docker/README.md
+  src/     server code of the voice UI, the admin panel, the STT router and the smart home tools
+  app/     container start, setup and helpers around it, tests in docker/tests/
+proxmox/   Proxmox VE LXC installer and template build  → docs/proxmox.md
 nixos/     phone NixOS configuration (flake, kiosk, device service, restricted SSH entry)  → nixos/README.md
-ui/        NuOrb UI: FastAPI server + orb web UI (static/), phone shell (phone/), test tools
-admin/     NuOrb admin: admin panel server + UI, privileged helper (ctl/) for service restarts
-scripts/   setup, build, deploy and test scripts (backend-*, handy-* = phone, sprache-* = voice, steuerung-* = control/MCP)
+scripts/   helper scripts from the phone and LXC build (backend-*, handy-* = phone, sprache-* = voice, steuerung-* = control/MCP)
 voice/     own-voice recording tools + sentence corpus (WIP)
-docs/      screenshots
+website/   the project website
+docs/      Proxmox guide, privacy notes, screenshots
 ```
 
+Where each part of the code comes from and where to change it: **[SOURCES.md](SOURCES.md)**.
 Comments and most docs inside the code are in German.
 
 ### Configuration
 
-All private LAN addresses were replaced by placeholders: `JARVIS_HOST` (backend LXC), `PHONE_HOST`,
-`OLLAMA_HOST` (GPU PC), `PROXMOX_HOST`, `APT_CACHE_HOST`. See **[`config.env.example`](config.env.example)** for
-where each one is used. Shell scripts read them from the environment; for the phone build edit `nixos/site.nix`.
+The Docker server needs no address configuration (see [`docker/.env.example`](docker/.env.example)). For the phone
+and the helper scripts, all private LAN addresses were replaced by placeholders: `NUORB_SERVER_IP` (NuOrb server),
+`PHONE_HOST`, `OLLAMA_HOST` (GPU PC), `PROXMOX_HOST`, `APT_CACHE_HOST`. See
+**[`config.env.example`](config.env.example)** for where each one is used. Shell scripts read them from the
+environment, for the phone build edit `nixos/site.nix`.
 
-Nothing secret is in this repository. You create your own: SSH keys, the home CA (`ui/make-certs.sh`),
-the user password hash, the admin password (set on first login with a one-time code), API keys (entered in
-the admin panel, stored in `~/.hermes/.env` on the backend).
+Nothing secret is in this repository. NuOrb creates its home CA and certificates itself, the admin password is set
+on first login with a one-time code, API keys are entered in the admin panel.
 
-### Installation overview
+### Phone build overview
 
 > This is a hobby build log made reusable, not a one-click installer. Expect to adapt paths and names.
 
-1. **Backend LXC** (Debian 13): `scripts/jarvis-lxc-base.sh` (base packages, user `jarvis`), install Hermes Agent
-   as user `jarvis`, point it at Ollama. Optionally restrict Ollama's port to the LXC: `scripts/backend-ollama-firewall.sh`.
-2. **Voice chain:** `scripts/sprache-jarvis-setup.sh` (Piper + Parakeet), `scripts/sprache-stt-router.py` +
-   `.service` (OpenAI-compatible STT endpoint for Hermes on 127.0.0.1:8178).
-3. **Certificates:** `ui/make-certs.sh` on the LXC → home CA + server certs for :8443/:8444.
-4. **UI:** `ui/deploy.sh` (rsync to the LXC, venv, `jarvis-ui.service`). Has a demo mode (`JARVIS_MODE=demo`).
-5. **Admin panel:** `admin/deploy.sh` (+ `admin/ctl/` path-unit helper for restarts). First login asks for a
-   one-time setup code printed on the server.
-6. **MCP tools for Hermes:** `scripts/steuerung-geraet-install.sh` (device intents), optional
-   `scripts/steuerung-claude-*` (Claude fallback, "ask Claude" project tool, limited budget).
-7. **Phone:** unlock the bootloader, build and flash NixOS, see [`nixos/README.md`](nixos/README.md). Later updates:
+1. **Server:** install NuOrb with the installer, Docker Compose or the Proxmox LXC (see above).
+2. **Phone:** unlock the bootloader, build and flash NixOS, see [`nixos/README.md`](nixos/README.md). Copy the home
+   CA from `https://<server-ip>:8443/nuorb-ca.crt` to `nixos/nuorb-ca.crt` first. Later updates:
    `scripts/handy-deploy.sh` over Wi-Fi.
 
-Note: the Hermes gateway unit name (`hermes-gateway-<id>.service`) is instance-specific; adjust it in
-`admin/server.py` and `admin/ctl/jarvis-admin-ctl.sh`.
+Up to v0.7.0 the repository also had the old manual LXC setup without Docker (`ui/`, `admin/`, deploy scripts and
+systemd units). These were outdated copies of the code in `docker/src` and were removed in v0.7.1. They are still
+in the [v0.7.0 tag](https://github.com/Anarki-LNX/nuorb/tree/v0.7.0) for reference.
 
 ### Safety notes: read before touching your phone
 
@@ -263,8 +260,8 @@ Code: [MIT](LICENSE) © 2026 Anarki-LNX. Third-party files keep their own licens
 
 ## Disclaimer
 
-The project was renamed to NuOrb. Old repository URLs redirect here; technical names such as the `JARVIS_*`
-settings, `/opt/jarvis` paths and the `jarvis-lnx_data` / `jarvis-lnx_models` volume names are kept so existing
+The project was renamed to NuOrb. Old repository URLs redirect here; technical names such as the `NUORB_*`
+settings, `/opt/nuorb` paths and the `nuorb_data` / `nuorb_models` volume names are kept so existing
 installations keep working.
 Xiaomi, Snapdragon, Claude, Gemma and other names are trademarks of their respective owners.
 
@@ -277,8 +274,8 @@ oder PC) mit Agent, Orb-Oberfläche, Admin-Panel, lokaler Spracherkennung und Sp
 eigenen **Ollama** oder **Claude** (oder beidem, umschaltbar). Bedient wird per **Android-App** (bald im Play Store)
 oder Browser im Heimnetz. Der Assistent heißt **NuOrb** („Nu-Orb“), stellt sich beim ersten Start vor
 („Mein Schöpfer hat mich NuOrb getauft …“) und lässt sich jederzeit umbenennen. Container starten, Einrichtung im Admin-Panel, Smartphone per QR-Code koppeln. Fertig.
-Umstieg von v0.3.x: `docker compose -p jarvis-lnx down` (ohne `-v`), neue `compose.yaml` holen, `docker compose up -d`. Daten bleiben.
-Installation mit einem Befehl: `curl -fsSL https://raw.githubusercontent.com/Anarki-LNX/nuorb/main/install.sh | bash -s -- --lang de`. Anleitung: [INSTALL.de.md](INSTALL.de.md).
+Umstieg von v0.3.x: `docker compose -p nuorb down` (ohne `-v`), neue `compose.yaml` holen, `docker compose up -d`. Daten bleiben.
+Installation mit einem Befehl: `curl -fsSL https://github.com/Anarki-LNX/nuorb/releases/latest/download/install.sh | bash -s -- --lang de`. Anleitung: [INSTALL.de.md](INSTALL.de.md).
 Auf **Proxmox VE** gibt es NuOrb auch als fertiges LXC (Einzeiler in der Host-Shell oder Template zum Herunterladen): [docs/proxmox.de.md](docs/proxmox.de.md).
 
 | Weg | Für wen |

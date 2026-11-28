@@ -12,20 +12,31 @@ schedules, exports 1080p folding and 360° turntable videos, and displays their
 crease patterns, packings and stick figures. It also opens the `shaped_3d.fold`
 that `bp-pipeline -o` writes for a design of your own.
 
+**Interactive Editor (Python WASM):**
+[COrigami Editor](https://google-deepmind.github.io/origami-design/editor/) is a
+separate in-browser origami design app powered by client-side Python
+WebAssembly (Pyodide + `bp_pipeline`): click any flap or unmerged sub-flap on
+the 3D model to apply crease-backed shaping (`Bend`, `Narrow`, `Crimp`, `Curve`,
+`Pleat`, and `bp_pipeline` actuators), edit 3D stick-figure skeletons,
+box-pleating grid packings, and crease patterns, or drop any `.fold`, `.svg`,
+`.cp`, `.bps`, `stick_figure.json`, or `.zip` file to fold locally in browser
+memory with zero server uploads.
+
 ## Showcase
 
 Precomputed showcase models; each opens in the studio.
 
-> **Reproducibility note:** The original ten showcase models under
-> `docs/models/` are precomputed snapshots produced in earlier interactive
-> shaping sessions whose tool-call histories were **not recorded**, so they
-> **cannot be regenerated** from their `stick_figure.json` files alone. (One
-> model, `wyrmlord-dragon`, also had a single missing corner face — 1 vertex, 2
-> border edges, 0.41% of the sheet — patched to close a 0.001-unit border gap in
-> its source crease pattern.) Newer showcase models (`castor-and-pollux`,
-> `spinosaurus`, and `bounding-red-kangaroo`) ship `shaping_history.json` next
-> to `stick_figure.json` and record any extra CLI flags under `pipeline_args`
-> in [`docs/models/catalog.json`](docs/models/catalog.json) so
+> **Reproducibility note:** Precomputed interactive showcase models under
+> `docs/models/` (the original ten models plus the level-shifted
+> `bounding-red-kangaroo` and `southern-white-rhino`) were produced in
+> multi-stage interactive shaping sessions whose tool-call histories are not
+> replayed by `bp-pipeline actuate --reset`, so they cannot be regenerated from
+> their `stick_figure.json` files alone. (One model, `wyrmlord-dragon`, also
+> had a single missing corner face — 1 vertex, 2 border edges, 0.41% of the
+> sheet — patched to close a 0.001-unit border gap in its source crease
+> pattern.) Models shipping `shaping_history.json` next to `stick_figure.json`
+> (`castor-and-pollux` and `spinosaurus`) record any extra CLI flags under
+> `pipeline_args` in [`docs/models/catalog.json`](docs/models/catalog.json) so
 > `bp-pipeline stick_figure.json -o out/ <pipeline_args>` followed by
 > `bp-pipeline actuate out/ --reset --calls shaping_history.json` reproduces
 > `shaped_3d.fold`. Fresh designs written by `bp-pipeline FIGURE -o out/`
@@ -36,12 +47,14 @@ Precomputed showcase models; each opens in the studio.
 | [![Golden Eagle](docs/models/golden-eagle/preview.png)<br>Golden Eagle](https://google-deepmind.github.io/origami-design/?model=golden-eagle) | [![Winged Pegasus](docs/models/winged-pegasus/preview.png)<br>Winged Pegasus](https://google-deepmind.github.io/origami-design/?model=winged-pegasus) | [![Triceratops](docs/models/triceratops/preview.png)<br>Triceratops](https://google-deepmind.github.io/origami-design/?model=triceratops) | [![Western Dragon](docs/models/wyrmlord-dragon/preview.png)<br>Western Dragon](https://google-deepmind.github.io/origami-design/?model=wyrmlord-dragon) | [![King Cobra](docs/models/king-cobra/preview.png)<br>King Cobra](https://google-deepmind.github.io/origami-design/?model=king-cobra) |
 | :---: | :---: | :---: | :---: | :---: |
 | [![Emperor Scorpion](docs/models/emperor-scorpion/preview.png)<br>Emperor Scorpion](https://google-deepmind.github.io/origami-design/?model=emperor-scorpion) | [![Boxer Crab](docs/models/boxer-crab/preview.png)<br>Boxer Crab](https://google-deepmind.github.io/origami-design/?model=boxer-crab) | [![Bull Moose](docs/models/bull-moose/preview.png)<br>Bull Moose](https://google-deepmind.github.io/origami-design/?model=bull-moose) | [![Indian Peacock](docs/models/indian-peacock/preview.png)<br>Indian Peacock](https://google-deepmind.github.io/origami-design/?model=indian-peacock) | [![Crested Hoopoe](docs/models/crested-hoopoe/preview.png)<br>Crested Hoopoe](https://google-deepmind.github.io/origami-design/?model=crested-hoopoe) |
-| [![Castor and Pollux](docs/models/castor-and-pollux/preview.png)<br>Castor and Pollux](https://google-deepmind.github.io/origami-design/?model=castor-and-pollux) | [![Spinosaurus](docs/models/spinosaurus/preview.png)<br>Spinosaurus](https://google-deepmind.github.io/origami-design/?model=spinosaurus) | [![Bounding Red Kangaroo](docs/models/bounding-red-kangaroo/preview.png)<br>Bounding Red Kangaroo](https://google-deepmind.github.io/origami-design/?model=bounding-red-kangaroo) | | |
+| [![Castor and Pollux](docs/models/castor-and-pollux/preview.png)<br>Castor and Pollux](https://google-deepmind.github.io/origami-design/?model=castor-and-pollux) | [![Spinosaurus](docs/models/spinosaurus/preview.png)<br>Spinosaurus](https://google-deepmind.github.io/origami-design/?model=spinosaurus) | [![Bounding Red Kangaroo](docs/models/bounding-red-kangaroo/preview.png)<br>Bounding Red Kangaroo](https://google-deepmind.github.io/origami-design/?model=bounding-red-kangaroo) | [![Southern White Rhinoceros](docs/models/southern-white-rhino/preview.png)<br>Southern White Rhinoceros](https://google-deepmind.github.io/origami-design/?model=southern-white-rhino) | |
 
 <!-- enableFinding(LINE_OVER_80) -->
 
-The studio is the static site under [`docs/`](docs/). A showcase model is a
-directory `docs/models/<slug>/` with:
+The showcase studio is the static site under [`docs/`](docs/), and the separate
+Python WASM editor lives under [`docs/editor/`](docs/editor/) (sharing
+[`docs/models/`](docs/models/) and the core folding engine). A showcase model is
+a directory `docs/models/<slug>/` with:
 
 -   `shaped_3d.fold`, in the extended [FOLD](https://github.com/edemaine/fold)
     v1.1 layout that `bp-pipeline -o` writes (`file_frames[0]` plus the `bp:`
@@ -58,7 +71,10 @@ To add one, also give it an entry in
 not say: `slug`, `title`, `subtitle`, `summary`, `techniques`, optional
 `pipeline_args` (extra `bp-pipeline` CLI flags for reproducible models), the
 paper colors `colorTop` and `colorBottom`, and the `camera` angles of the
-opening view. Run `python3 -m http.server -d docs` to try the site locally.
+opening view. Run `python3 scripts/serve_studio.py` to serve both the showcase
+studio (`/`) and the interactive Python WASM editor (`/editor/`) locally
+(dynamically building `bp_pipeline` in memory without writing `.whl` files to
+disk).
 
 ## Overview
 
@@ -88,7 +104,7 @@ patterns (`CreasePattern`) and shaded 3D shaped models:
         crease pattern synthesis (`hinges.SolverConfig`) with streaming solution
         discovery (`bp.solve()`).
 5.  **Global Flat-Foldability Simulator
-    (`bp_pipeline.third_party.flat_folder`)**:
+    (`bp_pipeline.simulator.flat_folder`)**:
     -   Pure-Python global flat-foldability verification ported from Jason S.
         Ku's MIT-licensed
         [Flat-Folder](https://github.com/origamimagiro/flat-folder) software.
@@ -253,13 +269,13 @@ for candidate in bp.solve(packed):
 
 ### 4. Bundled Agent Design Skills
 
-Five portable AI agent skills and an end-to-end designer agent definition are
+Six portable AI agent skills and an end-to-end designer agent definition are
 bundled under `.agents/` for automatic discovery in coding-agent harnesses when
 working inside a repository checkout:
 
 -   [`.agents/agents/origami-designer.md`](.agents/agents/origami-designer.md):
-    End-to-end workflow orchestrating design, solving, posing, actuation, and
-    critique.
+    End-to-end workflow orchestrating design, solving, posing, actuation,
+    critique, and Studio trajectory optimization.
 -   [`.agents/skills/stick-figure-design/SKILL.md`](.agents/skills/stick-figure-design/SKILL.md):
     Canonical workflow, schema, archetypes, and `bp-pipeline` CLI
     validation/rendering loop for authoring 3D `StickFigure` JSONs.
@@ -276,6 +292,11 @@ working inside a repository checkout:
 -   [`.agents/skills/origami-critique/SKILL.md`](.agents/skills/origami-critique/SKILL.md):
     Quantitative 0–10 fidelity rubric (`bp.evaluate_fidelity`), hard fold/pose
     gates, and visual turnaround defect remedies.
+-   [`.agents/skills/origami-trajectory-optimization/SKILL.md`](.agents/skills/origami-trajectory-optimization/SKILL.md):
+    8-metric physicality scorecard (`docs/js/scorecard.js`), layer-aware
+    self-intersection checks (`docs/js/intersections.js`), and deterministic
+    two-stage trajectory optimization (`docs/js/optimize_trajectory.mjs`) for
+    COrigami Studio `schedule.json` bundles.
 
 ## Evaluation on Large Stick-Figure Benchmarks
 
@@ -320,12 +341,12 @@ you may not use this file except in compliance with the Apache 2.0 license.
 You may obtain a copy of the Apache 2.0 license at:
 https://www.apache.org/licenses/LICENSE-2.0
 
-`src/bp_pipeline/third_party/flat_folder/` contains a Python port of the
+`src/bp_pipeline/simulator/flat_folder/` contains a Python port of the
 MIT-licensed [Flat-Folder](https://github.com/origamimagiro/flat-folder)
 software by Jason S. Ku (see
-[`src/bp_pipeline/third_party/flat_folder/LICENSE`](src/bp_pipeline/third_party/flat_folder/LICENSE)
+[`src/bp_pipeline/simulator/flat_folder/LICENSE`](src/bp_pipeline/simulator/flat_folder/LICENSE)
 and
-[`src/bp_pipeline/third_party/flat_folder/README.md`](src/bp_pipeline/third_party/flat_folder/README.md)).
+[`src/bp_pipeline/simulator/flat_folder/README.md`](src/bp_pipeline/simulator/flat_folder/README.md)).
 
 All other materials are licensed under the Creative Commons Attribution 4.0
 International License (CC-BY). You may obtain a copy of the CC-BY license at:

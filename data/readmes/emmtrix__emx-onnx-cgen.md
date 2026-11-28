@@ -16,11 +16,11 @@ It now targets **full standard ONNX opset 26 support** based on **ONNX v1.21.0**
 
 Key characteristics:
 
-- **Static, compile-time known memory layout** for parameters, activations, and temporaries — no allocator is needed to size buffers
-- **Optional allocation-free code generation** via `--large-temp-threshold 0` or, without regenerating, by compiling the generated code with `-DEMX_LARGE_TEMPS_ON_STACK` (by default, temporaries above 1024 bytes use `malloc`/`free` to avoid stack overflows)
+- **Static, compile-time known memory layout** for parameters, activations, and temporaries — every buffer size is known when the code is generated; only the default heap storage of large temporaries needs an allocator (`--large-temp-storage static` avoids it for static shapes)
+- **Large temporaries off the stack**: temporaries above 1024 bytes are heap-allocated right before their first use and freed right after their last one, so only the temporaries alive at the same time take memory. `--large-temp-storage static` gives allocation-free code for static shapes instead (fixed-size temporaries become `static`); `--large-temp-threshold 0`, or compiling the generated code with `-DEMX_LARGE_TEMPS_ON_STACK`, keeps all of them on the stack
 - **Deterministic control flow** (explicit loops, no hidden dispatch or callbacks)
 - **No OS dependencies**, using only standard C headers (for example, `stdint.h` and `stddef.h`)
-- **Single-threaded execution model**
+- **Single-threaded, non-reentrant execution model**: sequence temporaries, Tokenizer buffers, state arrays and, with `--large-temp-storage static`, large temporaries have `static` storage, so a model function must not be entered again while a call of it is running (threads, interrupts, recursion). Calls of different models are independent. Weights loaded with `<model>_load()` must be loaded before the first call
 - **Bitwise-stable code generation** for reproducible builds
 - **Readable, auditable C code** suitable for certification and code reviews
 - **Generated C output format spec:** [`docs/output-format.md`](docs/output-format.md)
@@ -83,7 +83,7 @@ Typical characteristics:
 
 * No file system or OS required.
 * All weights stored as `static const` arrays in flash/ROM.
-* Deterministic memory usage with no runtime allocation (combine with `--large-temp-threshold 0` so that temporaries stay on the stack and no `malloc`/`free` is emitted, or define `EMX_LARGE_TEMPS_ON_STACK` when compiling the generated code).
+* Deterministic memory usage, with no runtime allocation for static shapes when requested (`--large-temp-storage static` makes large temporaries `static`; `--large-temp-threshold 0` or defining `EMX_LARGE_TEMPS_ON_STACK` keeps them on the stack).
 * Suitable for:
   * Microcontrollers
   * Safety-critical firmware
@@ -267,7 +267,8 @@ These options are accepted by both `compile` and `verify`:
 - `--verbose` / `-v`: Enable verbose logging (includes codegen timing).
 - `--truncate-weights-after`: Truncate inline weight initializers after `N` values and insert `...` placeholders.
 - `--large-weight-threshold`: Store weights in a binary file once the cumulative byte size exceeds this threshold (default: `102400`; set to `0` to disable).
-- `--large-temp-threshold`: Move buffers larger than this byte threshold off the stack: model temporaries are heap-allocated (via `malloc`/`free`), sequence temporaries and testbench input/output buffers become `static`; smaller buffers stay on the stack (default: `1024`; set to `0` to keep all buffers on the stack). The generated code keeps the stack variant of every such buffer behind `#ifdef EMX_LARGE_TEMPS_ON_STACK`, so compiling it with `-DEMX_LARGE_TEMPS_ON_STACK` has the same effect as `--large-temp-threshold 0`.
+- `--large-temp-threshold`: Move buffers larger than this byte threshold off the stack: model temporaries are heap-allocated (via `malloc`/`free`) or, with `--large-temp-storage static`, `static` if their size is fixed; sequence temporaries and testbench input/output buffers become `static`; smaller buffers stay on the stack (default: `1024`; set to `0` to keep all buffers on the stack). The generated code keeps the stack variant of every such buffer behind `#ifdef EMX_LARGE_TEMPS_ON_STACK`, so compiling it with `-DEMX_LARGE_TEMPS_ON_STACK` has the same effect as `--large-temp-threshold 0`.
+- `--large-temp-storage`: Storage of fixed-size model temporaries above `--large-temp-threshold`: `malloc-scoped` (default; every heap temporary, runtime-sized ones included, is allocated right before its first use and freed right after its last one, so the peak is the largest set of temporaries alive at the same time), `malloc` (all of them allocated at the start of every call and released before it returns, so the peak is their sum) `malloc-pool` (one allocation per call; fixed-size temporaries are pointers to offsets in it planned at generation time, and temporaries whose uses do not overlap share memory; runtime-sized ones are handled as in `malloc-scoped`) or `static` (reserved for the whole program run, no allocator needed for static shapes). See `tests/golden/large_temp_<storage>_model.c` for the same model in each storage. Runtime-sized temporaries always use `malloc`; sequence temporaries and testbench buffers stay `static`.
 - `--restrict-arrays` / `--no-restrict-arrays`: Enable or disable `restrict` qualifiers on generated array parameters.
 - `--fp32-accumulation-strategy`: Accumulation strategy for float32 inputs (`simple` uses float32, `fp64` uses double; default: `simple`).
 - `--fp16-accumulation-strategy`: Accumulation strategy for float16 inputs (`simple` uses float16, `fp32` uses float; default: `fp32`).
@@ -283,7 +284,7 @@ These options are accepted by both `compile` and `verify`:
   - **Resolving dynamic-shape problems:** if a model otherwise fails to generate static C because an input dimension is symbolic or unknown (`tensor 'X' has dynamic dimensions`), pinning that input makes it concrete and lets shape inference derive the dependent intermediate and output shapes. (This only helps for dimensions *derived from the input dimension*; shapes computed from runtime tensor *values*, e.g. `AffineGrid`'s `size`, are recovered separately and are unaffected by `--input-dim`.)
   - **Possible inconsistencies:** `--input-dim` only checks that the target is a dynamic input dimension; it does not validate that the chosen value is consistent with the rest of the graph. Contradictory or partial pinning can therefore make a model that previously stayed dynamic fail during shape inference or lowering — for example pinning two operands of an `Add` to incompatible extents (`--input-dim a:0=3 --input-dim b:0=5` → "Broadcasting mismatch"), or pinning only one of two axes that an operator requires to be equal. Such failures are reported as a normal error, not a crash. Named `dim_param`s are always pinned graph-wide, so `--input-dim batch=N` stays consistent by construction; the risk is mainly with the positional form on unnamed (`?`) axes.
 
-- `--state-pair INPUT=OUTPUT`: Short-circuit a graph input with a graph output of the same shape and dtype, e.g. a KV cache (`--state-pair past_k_0=new_k_0`). Repeatable or comma-separated; replaces the pairs from the model metadata key `emx_onnx_cgen.state_pairs` (same syntax). See [Persistent state (KV cache)](#persistent-state-kv-cache).
+- `--state-pair INPUT=OUTPUT`: Short-circuit a graph input with a graph output of the same shape and dtype, e.g. a KV cache (`--state-pair past_k_0=new_k_0`). A cache that grows by `Concat` (`past[..., n, ...] -> present[..., n + 1, ...]`) is supported too when `n` has an upper bound (`--input-dim n<=N`); its buffer then has capacity `N + 1`. Repeatable or comma-separated; replaces the pairs from the model metadata key `emx_onnx_cgen.state_pairs` (same syntax). See [Persistent state (KV cache)](#persistent-state-kv-cache).
 - `--no-state-pairs`: Ignore the state pairs declared in the model metadata and keep separate input/output buffers.
 - `--state-steps`: Number of consecutive model calls the testbench of a model with state pairs runs (default: `3`). Only affects the testbench.
 
@@ -299,30 +300,41 @@ emx-onnx-cgen compile decoder_step.onnx decoder_step.c \
   --state-pair past_k_0=new_k_0 --state-pair past_v_0=new_v_0
 ```
 
-The paired input and output disappear from the entry point; a caller-owned
-state struct takes their place:
+The paired input and output disappear from the entry point; each pair becomes
+a global state array `<model>_state_<input>`:
 
 ```c
-typedef struct {
-    float past_k_0[4][128][24]; /* past_k_0 -> new_k_0 */
-    float past_v_0[4][128][24]; /* past_v_0 -> new_v_0 */
-} model_state;
+float model_state_past_k_0[4][128][24]; /* state: past_k_0 -> new_k_0 */
+float model_state_past_v_0[4][128][24]; /* state: past_v_0 -> new_v_0 */
 
-void model_state_reset(model_state *state); /* zero-fills the state */
-void model(model_state *restrict state, const int64_t pos[restrict 1], ...);
+void model_state_reset(void); /* zero-fills the state */
+void model(const int64_t pos[restrict 1], ...);
 ```
 
-The caller decides where the state lives, e.g. in large slow memory instead of
-the small vector memory:
+A cache that *grows* by one entry per call (`present = Concat(past, new)`, as in
+the Qwen2.5 ONNX exports) gets a buffer with a fixed capacity on the growing
+axis; give the length an upper bound:
+
+```bash
+emx-onnx-cgen compile model.onnx --input-dim batch_size=1 --input-dim sequence_length=1   --input-dim "past_sequence_length<=255"   --state-pair past_key_values.0.key=present.0.key ...
+```
+
+The caller passes the current length (`int past_sequence_length`) as before;
+the state array is `float model_state_past_key_values_0_key[1][2][256][64]` and each
+call only writes the new row. See `docs/state-aliasing.md`.
 
 ```c
-static model_state state __attribute__((section(".bss.lmu")));
-
-model_state_reset(&state);              /* start of a sequence */
+model_state_reset();                    /* start of a sequence */
 for (int64_t pos = 0; pos < n; ++pos) {
-    model(&state, ...);                 /* reads and updates state.past_k_0 */
+    model(...);                         /* reads and updates model_state_past_k_0 */
 }
 ```
+
+The state has static storage, so a model with state pairs is **not
+reentrant**: one program runs one sequence of it at a time, and calls must not
+overlap (threads, interrupts). The arrays are ordinary globals: place them with
+the linker, e.g. in large slow memory instead of the small vector memory (with
+`-fdata-sections`, each array has its own section `.bss.model_state_past_k_0`).
 
 The pairs are never inferred from names. The compiler checks that both sides
 have the same static shape and dtype, and that no node reads the old state

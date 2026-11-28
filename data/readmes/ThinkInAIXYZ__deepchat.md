@@ -96,6 +96,8 @@ Download the latest version for your system from the [GitHub Releases](https://g
 - macOS: `.dmg` installation file
 - Linux: `.AppImage` or `.deb` installation file
 
+On Linux, bundled Light OCR on amd64 and arm64 requires glibc 2.38 and libstdc++ with `GLIBCXX_3.4.32`. S3-compatible cloud backup on amd64 also requires glibc 2.38.
+
 **Option 2: Official Website**
 
 Download from the [official website](https://deepchatai.cn/#/download).
@@ -492,11 +494,22 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
       <img src="./src/renderer/src/assets/llm-icons/teamorouter.svg" width="50" height="50" alt="TeamoRouter Icon"><br/>
       <a href="https://teamorouter.com/?utm_source=deepchat">TeamoRouter</a>
     </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/straitly.svg" width="50" height="50" alt="Straitly Icon"><br/>
+      <a href="https://straitly.ai/">Straitly</a>
+    </td>
   </tr>
   <tr align="center">
     <td>
       <img src="./src/renderer/src/assets/llm-icons/rapid-mlx.svg" width="50" height="50" alt="Rapid-MLX Icon"><br/>
       <a href="https://rapidmlx.com">Rapid-MLX</a>
+    </td>
+  </tr>
+
+  <tr align="center">
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/llmtr.svg" width="50" height="50" alt="LLMTR Icon"><br/>
+      <a href="https://llmtr.com/?utm_source=deepchat">LLMTR</a>
     </td>
   </tr>
 

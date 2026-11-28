@@ -63,7 +63,7 @@
     *   [9.3. Workflow Trigger and Synchronization Logic](#93-workflow-trigger-and-synchronization-logic)
     *   [9.4. Curation Flow Architecture](#94-curation-flow-architecture)
     *   [9.5. Deployment Lifecycle](#95-deployment-lifecycle)
-    *   [9.6. Automated Mandate Auditing](#96-automated-mandate-auditing)
+    *   [9.6. Automated Mandate Auditing and Safe PR Auto-Merge](#96-automated-mandate-auditing-and-safe-pr-auto-merge)
     *   [9.7. Multi-Part Reporting Engine](#97-multi-part-reporting-engine)
     *   [9.8. Workflow UI Auto-Sync](#98-workflow-ui-auto-sync)
     *   [9.9. Resilience and Massive Recovery (The 6-Hour Rule)](#99-resilience-and-massive-recovery-the-6-hour-rule)
@@ -133,8 +133,12 @@ awesome-kubernetes/
 │   ├── 📄 03.1.agentic_v2_metadata.yml  # Bi-weekly GitHub metrics & social proof synchronization
 │   ├── 📄 03.2.agentic_v2_ai.yml        # On-demand Gemini deep architectural analysis
 │   ├── 📄 04.1.agentic_v2_publish.yml   # Automatic V2 portal building & deployment pipeline
-│   └── 📄 06.deploy_final.yml           # GitHub Pages dual-portal deployment (V1 Root / V2 Subdirectory)
+│   ├── 📄 06.deploy_final.yml           # GitHub Pages dual-portal deployment (V1 Root / V2 Subdirectory)
+│   ├── 📄 07.1.pr_guardian.yml          # Stage 2 Safe PR Gatekeeper & Zero-Token Auto-Merger
+│   └── 📄 07.2.markdown_linter.yml      # Stage 1 Fork-Safe Read-Only PR Markdown Sandbox
 │
+├── 📄 AGENTS.md                         # 🤖 Universal cross-agent governance & PR Gatekeeper handbook
+├── 📄 GEMINI.md                         # 🧠 61 Curation mandates (runtime-ingested via mandate_ingestor.py)
 ├── 📄 README.md                         # 📖 Master architecture blueprint, metrics, and technical governance
 ├── 📄 mkdocs.yml                        # MkDocs configuration for V1 Exhaustive Portal
 └── 📄 v2-mkdocs.yml                     # MkDocs Material configuration for V2 Elite Portal
@@ -217,14 +221,14 @@ Additionally, as of May 2026, Nubenetes has reached the **Platinum Operational T
 ## 2. Repository Metrics and Evolution
 
 ### 2.1. The "Heart" of Nubenetes
-(Stats as of 2026-11-24)
+(Stats as of 2026-11-28)
 
 <!-- HEART_STATS_START -->
 | Metric | Value |
 | :--- | :--- |
-| **Total Technical Resources (Links)** | **20899+** |
+| **Total Technical Resources (Links)** | **20996+** |
 | **Specialized MD Pages** | **185** |
-| **Total Commits** | **7542+** |
+| **Total Commits** | **7570+** |
 | **Primary AI Engine** | **Google Gemini (Agentic)** |
 <!-- HEART_STATS_END -->
 
@@ -235,13 +239,13 @@ Top 10 categories by link volume in the exhaustive V1 archive.
 | Category (Markdown Page) | Total Links |
 | :--- | :---: |
 | [Kubernetes](docs/kubernetes.md) | 1321 |
-| [Kubernetes Tools](docs/kubernetes-tools.md) | 840 |
+| [Kubernetes Tools](docs/kubernetes-tools.md) | 841 |
 | [Terraform](docs/terraform.md) | 773 |
-| [Azure](docs/azure.md) | 654 |
+| [Azure](docs/azure.md) | 655 |
 | [Demos](docs/demos.md) | 623 |
 | [Git](docs/git.md) | 605 |
 | [Devsecops](docs/devsecops.md) | 509 |
-| [Ai Agents Mcp](docs/ai-agents-mcp.md) | 496 |
+| [Ai Agents Mcp](docs/ai-agents-mcp.md) | 503 |
 | [Jenkins](docs/jenkins.md) | 462 |
 | [Managed Kubernetes In Public Cloud](docs/managed-kubernetes-in-public-cloud.md) | 461 |
 <!-- TOP_CATEGORIES_END -->
@@ -262,7 +266,7 @@ The growth of Nubenetes reflects the acceleration of the Cloud Native ecosystem.
 | 6 | 2023 | 30 | 123 | Maintenance & Refinement |
 | 7 | 2024 | 53 | 218 | Curation Strategy Pivot |
 | 8 | 2025 | 5 | 20 | Stability & Research Phase |
-| 9 | 2026 | 3983 | 16,449 | **Agentic AI Surge** (May 2026 Inception) |
+| 9 | 2026 | 4011 | 16,565 | **Agentic AI Surge** (May 2026 Inception) |
 <!-- ANNUAL_GROWTH_END -->
 
 <!-- ANNUAL_CHART_START -->
@@ -278,8 +282,8 @@ xychart-beta
     title "Nubenetes Annual Growth Metrics (2018–2026)"
     x-axis ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
     y-axis "Volume (Commits / Estimated New Refs)" 0 --> 17000
-    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 16449]
-    bar [350, 142, 2046, 531, 402, 30, 53, 5, 3983]
+    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 16565]
+    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4011]
 ```
 <!-- ANNUAL_CHART_END -->
 
@@ -291,7 +295,7 @@ xychart-beta
 | 2026-05 | 2101 | 8,677 | **Agentic Inception (Gemini Era)** |
 | 2026-06 | 853 | 3,522 | Active Curation |
 | 2026-07 | 382 | 1,577 | Active Curation |
-| 2026-11 | 315 | 1,300 | Active Curation |
+| 2026-11 | 343 | 1,416 | Active Curation |
 | 2026-10 | 170 | 702 | Active Curation |
 | 2026-09 | 77 | 318 | Active Curation |
 | 2026-08 | 60 | 247 | Active Curation |
@@ -307,7 +311,7 @@ This chart shows the high-level distribution across the primary domains of Cloud
 <!-- PILLAR_CHART_START -->
 ```mermaid
 pie title Nubenetes Major Ecosystem Pillars
-    "Specialized Topics" : 6499
+    "Specialized Topics" : 6596
     "Kubernetes Ecosystem" : 3500
     "Developer Ecosystem" : 3000
     "Public/Private Cloud" : 2500
@@ -328,10 +332,10 @@ Reflecting Nubenetes' mission of global access while maintaining technical Engli
 <!-- SUB_ECO_CHART_START -->
 ```mermaid
 pie title Linguistic Diversity (Global Access)
-    "English" : 18809
-    "Spanish" : 1253
-    "French" : 208
-    "Others" : 626
+    "English" : 18896
+    "Spanish" : 1259
+    "French" : 209
+    "Others" : 629
 ```
 <!-- SUB_ECO_CHART_END -->
 
@@ -881,6 +885,7 @@ Cost per automated workflow run on the `master` trunk branch.
 | **Weekly Discovery** | 1/week | 100-200 | Pro Elite | **€0.41** |
 | **Monthly Health Pass** | 2/month | 17,110 | Local Cache | **€0.00** |
 | **V2 Elite Sync** | On demand | 0-100 | Flash (Upgraded) | **€0.02** |
+| **Safe PR Gatekeeper** | Per PR event | 1-10 | GitHub Models / Flash-Lite | **€0.00** |
 
 #### 3. Monthly Operational Footprint (OPEX)
 Projected monthly budget for 24/7 autonomous maintenance.
@@ -996,7 +1001,7 @@ The following matrix defines our strategic model tiering across all workflows:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Analyst (Fast)** | V2 Elite Builder | **Gemini Flash/Lite** | Tier 1 | High RPM/TPM for mass processing (10k+ links). | **Ultra High** |
 | **Link-Rescue** | Health Cleaner | **Gemini Flash/Lite** | Tier 1 | Fast URL recovery using Search Grounding. | **High** |
-| **PR Guardian** | PR Presubmit | **Gemini Flash/Lite** | Tier 1 | Rapid syntax and mandate format linting. | **Medium** |
+| **PR Guardian** | Safe PR Gatekeeper | **GitHub Models / Flash-Lite** | Tier 0/1 | €0.00 4-gate structural, HTTP, and category placement verification. | **High** |
 | **Curator (X/RSS)** | Agentic Curator | **Gemini Pro** | Tier 2 | Deep reasoning for human/social context. | **Low (Burst)** |
 | **Auditor** | V2 Elite Builder | **Gemini Pro** | Tier 2 | High-fidelity verification of [ELITE] resources. | **Medium** |
 | **Fast-Pass Evaluator** | Curation / V2 Builder | **Gemini Flash/Lite** | Tier 1 | Rapid single-call screening for obvious consensus/non-consensus. | **High** |
@@ -1047,7 +1052,7 @@ The heart of the new Nubenetes is a suite of AI Agents that operate on our `mast
         *   **Cache Safety**: Utilizes `actions/cache` with an `always()` save condition, ensuring that even if a run is cancelled or hits the 6-hour timeout, the next run resumes exactly where the previous one left off.
     - **Fast-Track Sequential Model**: Optimized for stability and speed, bypassing the complexity of distributed systems and leveraging the pre-computed metadata from the inventory.
     - **Pip Caching**: All workflows utilize `cache: pip` for lightning-fast execution and reduced compute costs.
-    - **AI PR Guardian**: Enforces the `PULL_REQUEST_TEMPLATE.md` checklist automatically on community contributions.
+    - **Safe PR Gatekeeper (`src/pr_guardian.py`)**: Enforces a 2-stage fork-safe verification funnel that auto-approves and merges valid V1 link additions (`€0.00` token cascade) while holding structural changes open for maintainer review.
 
 ### 8.3. Multi-Agent Consensus and Debate Protocol
 
@@ -1116,8 +1121,8 @@ Maintainers can manually trigger and tune workflows via the GitHub Actions UI. T
 | | | [**04.2. Emergency V2 PR Generator**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/agentic_v2_pr_only.yml) | `restore_cache` | ==FALSE== | Restores inventory from GHA cache. |
 | **05** | **Metrics** | [**05.1. README Automated Sync**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/readme_sync.yml) | N/A | ==AUTO== | Updates metrics and TOC upon `master` trunk push. |
 | **06** | **Deployment** | [**06.1. Final Portal Deploy**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/06.deploy_final.yml) | N/A | ==MASTER== | Native GH Pages deployment from stable artifacts. |
-| **07** | **Quality Gate**| [**07.1. PR Guardian AI**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/pr_guardian.yml) | N/A | ==AUTO== | Agentic pre-submit validation for PR compliance. |
-| | | [**07.2. Markdown Linter**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/markdown_linter.yml) | N/A | ==AUTO== | Validates HMTL/Markdown syntax (ignores MD051/MD013). |
+| **07** | **Quality Gate**| [**07.1. PR Guardian AI**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/07.1.pr_guardian.yml) | `pr_number`, `dry_run` | ==AUTO== | Stage 2 trusted 4-gate PR verifier and safe auto-merger. |
+| | | [**07.2. Markdown Linter**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/07.2.markdown_linter.yml) | N/A | ==AUTO== | Stage 1 read-only fork-safe Markdown syntax sandbox. |
 | **08** | **Maintenance**| [**08.1. Branch Lifecycle Cleanup**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/cleanup_merged_branches.yml) | N/A | ==CRON== | Deletes remote branches merged into `master`. |
 | | | [**08.2. Critical Asset Monitor**](https://github.com/nubenetes/awesome-kubernetes/actions/workflows/critical_asset_monitor.yml) | N/A | ==CRON== | Tracks integrity of special assets and banners. |
 
@@ -1260,39 +1265,40 @@ graph LR
 
 </details>
 
-### 9.6. Automated Mandate Auditing
-Every Pull Request targeting the `master` trunk branch is subjected to a **blocking pre-submit Gate** and a **self-healing auto-formatting pipeline** to enforce project mandates:
-- **Blocking PR Guardian AI Gate**: The [PR Guardian AI](.github/workflows/07.1.pr_guardian.yml) check runs on `pull_request` events, evaluating the git diff against [`GEMINI.md`](GEMINI.md) mandates using Gemini Flash. If the PR violates critical constraints (e.g., non-permissive license transitions, missing high-density descriptions, or invalid URL structure), it posts a detailed audit report as an issue comment, exits with status `1`, and blocks the PR from merging.
-- **Self-Healing Auto-Corrective Commits**: The [PR Guardian](src/pr_guardian.py) automatically applies auto-formatting directly to modified markdown files on the PR branch, addressing minor styling and normalization issues:
-    *   *URL Normalization*: Strips social tracking parameters (e.g., `utm_source`) and enforces a zero-trailing-slash policy on new links via [normalize_url](src/gemini_utils.py#L241).
-    *   *Heading Cleanups*: Replaces ampersands (`&` -> `and`) and strips emojis (e.g. `🧠`, `🌟`) in H2-H6 headers to ensure rendering standards.
-    *   *HTML Center Attributes*: Automatically adds the mandatory `markdown="1"` attribute to `<center markdown="1">` HTML tags to allow MkDocs parsing.
-    *   *Auto-Push*: If auto-fixes are applied, the bot commits and pushes the formatting changes back to the head branch ref dynamically.
-- **README Integrity Gate**: A dedicated "Hard Safety Gate" ([`src/safety_readme.py`](src/safety_readme.py)) executes to verify that all 15 mandatory sections are preserved and correctly numbered.
+### 9.6. Automated Mandate Auditing and Safe PR Auto-Merge
 
+Every Pull Request targeting `master` passes through a **2-Stage Fork-Safe Gatekeeper Architecture** ([`07.2.markdown_linter.yml`](.github/workflows/07.2.markdown_linter.yml) -> [`07.1.pr_guardian.yml`](.github/workflows/07.1.pr_guardian.yml)) powered by [`src/pr_guardian.py`](src/pr_guardian.py). The pipeline eliminates untrusted fork execution ("Pwn Request" immunity), keeps AI token cost at **€0.00**, protects V1/V2 site structure from unauthorized edits, and automatically approves, merges, and publishes valid community link additions.
 
-### 9.7. Multi-Part Reporting Engine
-To handle the scale of 17k+ resources, the engine automatically fragments reports into multiple successive PR comments, ensuring 100% observability.
+<details><summary>🗺️ <b>View Safe PR Gatekeeper Architecture Diagram</b></summary>
 
-### 9.8. Workflow UI Auto-Sync
-Maintains **Mandate 11** by detecting new categories and alerting maintainers to update the GitHub Actions interface.
+```mermaid
+graph TD
+    PR["PR Opened or Updated"] --> S1["07.2 Stage 1 Sandbox<br/>Read-Only · 0 Secrets"]
+    S1 -->|"MarkdownLint Pass"| S2["07.1 Stage 2 Gatekeeper<br/>Checks Out Master Only"]
+    S2 --> T0{"Actor Tier Check"}
+    T0 -->|"Maintainer (inafev)<br/>or Safe Bot"| MGUARD["README + Clean URL<br/>Guardrails (€0.00)"]
+    MGUARD -->|"Pass"| MERGE["Approve + Merge<br/>into master"]
+    T0 -->|"External Contributor"| G1["Gate 1: V1 Structure<br/>and Path Lock (€0.00)"]
+    G1 -->|"Touches v2-docs, src,<br/>headings, TOC, deletes"| HOLD["Leave PR Open + Explain<br/>Label: needs-maintainer"]
+    G1 -->|"Pure docs/*.md bullets"| G2["Gate 2: Live HTTP 200<br/>+ GitHub MVQ (€0.00)"]
+    G2 -->|"404, Parked, Redirect,<br/>Stale >4y, BSL License"| HOLD
+    G2 -->|"Verified Ground Truth"| G3["Gate 3: Category Fit<br/>350-Token Audit (€0.00)"]
+    G3 -->|"Mismatch or < 0.85"| HOLD
+    G3 -->|"Fit >= 0.85"| MERGE
+    MERGE -->|"workflow_run signal"| V2PUB["04.1 V2 Publisher<br/>Render-Only (0 Tokens)"]
+    V2PUB --> DEPLOY["06.1 Final Deploy<br/>nubenetes.com"]
+```
 
-### 9.9. Resilience and Massive Recovery (The 6-Hour Rule)
-When processing massive datasets (e.g., full AI re-evaluations of 18k+ links), workflows may hit the **GitHub Actions 6-hour execution limit**. Nubenetes is designed to handle this gracefully:
+</details>
 
-1.  **Incremental Persistence**: The engine saves progress to the GitHub Actions Cache periodically (every 20 batches). Even if the job is cancelled or times out, the `Persist Incremental Inventory to Cache` step runs `always()`.
-2.  **Recovery Procedure**: If a workflow fails due to "exceeded the maximum execution time", follow these steps to resume:
-    *   **Trigger**: Go to the Actions tab and select the failed workflow (e.g., `03.2. V2 AI Curator`).
-    *   **Run Workflow**: Select the `master` trunk branch.
-    *   **restore_cache**: Set to `true` (Downloads the last saved state).
-    *   **force_reevaluate**: Set to `false` (Ensures the AI only processes links that are still pending/missing metadata).
-3.  **Finalization and Deployment**: Once the AI recovery run completes successfully (which will be much faster as it only processes pending items):
-    *   **Manual Publisher Trigger**: If the automated chain does not trigger, manually run the `04.1. V2 Publisher` workflow on `master`.
-    *   **Automatic Deployment**: Upon completion of `04.1. V2 Publisher`, `06.1. Final Portal Deploy` triggers automatically via `workflow_run` (with commit-SHA deduplication) to deploy the updated site to production.
-4.  **Efficiency**: This strategy ensures zero token waste and zero loss of processing time, allowing the system to reach 100% coverage across multiple successive runs if necessary.
+#### 1. Two-Stage Fork Isolation ("Pwn Request" Immunity)
+- **Stage 1 — Read-Only Sandbox ([`07.2.markdown_linter.yml`](.github/workflows/07.2.markdown_linter.yml))**: Triggers on `pull_request` (`opened`, `synchronize`, `reopened`, `ready_for_review`) with `permissions: contents: read` and **zero repository secrets**. It validates Markdown formatting with `markdownlint-cli2` without importing or executing any Python code from the PR branch.
+- **Stage 2 — Privileged Gatekeeper ([`07.1.pr_guardian.yml`](.github/workflows/07.1.pr_guardian.yml))**: Triggers via `workflow_run` once Stage 1 completes (or manually via `workflow_dispatch` with a PR number or `all_open`). It checks out **exclusively `ref: master`** and inspects the contributor's file list, unified diff patches, and file blobs purely as untrusted data over the GitHub REST API.
 
----
+#### 2. Author Authority Matrix
 
-## 10. Branching Strategy and Lifecycle
-- **`master` Branch (Canonical Trunk & Production):** Single source of truth for code, workflows, `schedule` crons, V1/V2 sources, and [nubenetes.com](https://nubenetes.com) Pages deployment.
-- **Short-lived Branches (`feat/*`, `fix/*`, `bot/*`):** Created from `master` for code, manual additions, and PR-based bot updates, t
+| Actor Tier | Identity Rule | Permitted Scope | Verification & Cost |
+| :--- | :--- | :--- | :--- |
+| **Tier A: Maintainer** | `author == inafev` | Full repository (`docs/`, `v2-docs/`, `src/`, `data/`, `.github/`, `mkdocs.yml`, `README.md`) | Stage 1 lint + 15-section [`safety_readme.py`](src/safety_readme.py) + Clean URL config guard (**€0.00 / 0 AI tokens**) |
+| **Tier B: Trusted Bots** | Same-repo `dependabot[bot]` or `bot/*` curation branches | Minor/patch dependency manifests & curation PRs passing [`SafetyGuard`](src/safety_guard.py) | Major SemVer jumps or workflow/code edits held open (**€0.00 / 0 AI tokens**) |
+| **Tier C: External Authors** | All other GitHub users & forks | Pure bullet-

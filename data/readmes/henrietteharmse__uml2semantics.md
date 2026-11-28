@@ -44,6 +44,7 @@ Release metadata for citation lives in [CITATION.cff](CITATION.cff). Releases ar
 | `-x` | `--prefixes` | No | Comma-separated list of additional prefixes (`name:uri,...`) |
 |  | `--overrides` | No | When both XMI and TSV are provided: `TSV` (default) or `XMI`. Indicates which source takes precedence. |
 |  | `--no-global-disjointness` | No | Disables making all classes that are not part of a generalization set mutually disjoint. Needed when a class has more than one parent. |
+|  | `--no-enumeration-values` | No | Leaves the values of enumerations out of the ontology. An enumeration is still translated to a class, but without its individuals and without being made equivalent to the one-of of them. The values are still read. Use it when a reasoner is too slow on a model with many enumerations. |
 
 At minimum, you must provide either TSV files (`-c`, `-a`, `-e`, `-n`) or an XMI file (`-m`) as input, along with the three required options (`-o`, `-i`, `-p`).
 
@@ -55,7 +56,7 @@ and for `dateOfBirth` we use `xsd:dateTime`. `Employee` and `Employer` extends `
 employer and an employer has 1 or more employees. An employee also has exactly 1 `Renumeration`, which has a `rate` of
 type `xsd:decimal` and a `paymentSchedule`. The type of `paymentSchedule` is the enumeration `PaymentSchedule`.
 
-![Employer Example](./docs/SimpleEmployerExample.png)
+![Employer Example](./docs/SimpleEmployerWithEnumExample.png)
 
 ### TSV representation
 UML class diagram information can be specified using TSV files. First create
@@ -151,7 +152,10 @@ There are two scenarios: `simple-employer` and `employer-generalization`. The la
 combination of generalization set constraints, and one without a generalization set.
 
 ### Run uml2semantics using XMI file
-Consider this example ![UML class diagram](./src/test/resources/scenarios/employer-generalization/source-models/Employer-WithGeneralizationSet-CompleteOverlapping.png).
+Consider the following example:
+
+![UML class diagram](./src/test/resources/scenarios/employer-generalization/source-models/Employer-WithGeneralizationSet-CompleteOverlapping.png).
+
 Classes, attributes, generalizations, enumerations and associations are read from the XMI file. An
 association becomes an attribute of the class it is drawn from, named by the association and typed
 by the class or enumeration it is drawn to. What is read and how is specified in the

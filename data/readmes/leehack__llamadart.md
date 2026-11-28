@@ -59,7 +59,7 @@ LFM2 replies cut off at a reported length limit expose raw `partialToolCalls` di
 
 ```yaml
 dependencies:
-  llamadart: ^0.22.0
+  llamadart: ^0.23.0
 ```
 
 ```bash
@@ -80,10 +80,10 @@ companion shares its core's `MAJOR.MINOR` and constrains `llamadart` to it.
 
 ```yaml
 dependencies:
-  llamadart: ^0.22.0
-  llamadart_llama_cpp_flutter: ^0.22.0 # GGUF / llama.cpp
-  llamadart_litert_lm_flutter: ^0.22.0 # Apple .litertlm / LiteRT-LM targets
-  llamadart_stable_diffusion_flutter: ^0.22.0 # Apple image generation, opt-in
+  llamadart: ^0.23.0
+  llamadart_llama_cpp_flutter: ^0.23.0 # GGUF / llama.cpp
+  llamadart_litert_lm_flutter: ^0.23.0 # Apple .litertlm / LiteRT-LM targets
+  llamadart_stable_diffusion_flutter: ^0.23.0 # Apple image generation, opt-in
 ```
 
 Pairing rules, the SwiftPM bootstrap and the privacy manifest are in
@@ -164,6 +164,9 @@ Dispose every engine before a native host calls C `exit()`; see
 engine in `ChatSession`:
 [First chat session](https://llamadart.leehack.com/docs/getting-started/first-chat-session).
 
+A native model file the app can open but not name by path, such as an Android document grant or a file the user picked, loads without a copy through its descriptor with `engine.setModelFromFileDescriptor`; see
+[Load from a file descriptor](https://llamadart.leehack.com/docs/guides/model-lifecycle#load-from-a-file-descriptor).
+
 ## Runtimes and platforms
 
 `LlamaBackend()` routes by model file type. After a model loads,
@@ -179,8 +182,9 @@ instead of silently degrading.
 
 llama.cpp uses Metal on Apple platforms, Vulkan on Linux and Windows, and
 WebGPU in the browser. Android Vulkan is experimental and opt-in.
-llama.cpp refuses GPU loads when Android registers a Qualcomm proprietary
-Vulkan device. Automatic selection falls back to CPU with a warning.
+llama.cpp refuses GPU loads when Android registers a Qualcomm or Imagination
+(PowerVR) proprietary Vulkan device. Automatic selection falls back to CPU
+with a warning.
 
 A llama.cpp runtime older than ggml `0.28.0` (llamadart-native `v0.8.0`)
 limits native Qwen3.5 on Android Vulkan to ordinary text on some GPUs; the
@@ -216,7 +220,7 @@ Current default runtime pins:
 
 | Runtime | Pin |
 | --- | --- |
-| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.0` |
+| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.0-1` |
 | Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.0` |
 | Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.96` |
 | Web LiteRT-LM / `.litertlm` | `@litert-lm/core@0.20.0` |
@@ -257,7 +261,7 @@ overrides select backend modules; use `llamadart_native_path` to replace the
 complete runtime. The full override rules are in [Native runtime configuration](https://llamadart.leehack.com/docs/platforms/native-build-hooks#override-the-llamacpp-release).
 
 Await engine disposal before host shutdown. Forced worker cleanup during
-native creation uses owner API v1 in the pinned `v1.1.0` runtime. Raw
+native creation uses owner API v1 in the pinned `v1.1.0-1` runtime. Raw
 allocation-to-registration gaps remain; see the
 [shutdown contract](https://github.com/leehack/llamadart/blob/main/doc/llama_cpp_exit_teardown.md#creation-time-owner-preparation).
 

@@ -323,6 +323,7 @@ Client level configuration also applies to the WebSocket API (e.g. CosyVoice), w
 - [Omni-Modal Translation (Qwen-MT-Uni)](#omni-modal-translation-qwen-mt-uni) - qwen-mt-uni. For translating texts, documents, images and audio
 - [Decision Model (System One)](#decision-model-system-one) - decision-model. For classification, yes/no judgement and scoring with a single forward pass, without generating text
 - [Model List](#model-list) - Query the models of Bailian: capabilities, modalities, features, prices and token limits
+- [Temporary API Key](#temporary-api-key) - A short-lived key for calling the models from an untrusted environment (browser, mobile app) without exposing the permanent key
 
 
 ## Text Generation
@@ -2546,7 +2547,4 @@ await chat.UpdateSessionAsync(
     new AudioChatSession
     {
         Voice = "longanqian", // longanqian_v3.1 on 3.1 plus
-        Instructions = "You are a helpful assistant.", // system prompt of the session
-        TurnDetection = new AudioChatTurnDetection
-        {
-            Type = "server_vad", // or "smart_turn": meaningles
+        Instructions = "You are a helpf

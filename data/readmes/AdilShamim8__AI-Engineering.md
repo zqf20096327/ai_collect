@@ -19,7 +19,7 @@ A curriculum and field guide for building, evaluating and operating AI systems.
 | "I want full depth, at my own pace" | [Full Roadmap](roadmap/full-roadmap/README.md) | 16 levels · 286 sessions · 100% coverage from software fundamentals to interview prep |
 | "I need to learn one specific topic" | [Curriculum sections 101–106](#technical-curriculum-101106) | Reference knowledge base — open just the section you need |
 | "I'm switching from another engineering role" | [Learning Paths](learning-paths/README.md) | Transition guides from data / backend / frontend / ML engineering, with durations |
-| "I have an interview coming up" | [Interview Preparation](interview/README.md) | The process, 100 answered questions, system design, negotiation |
+| "I have an interview coming up" | [Interview Preparation](interview/README.md) | The process, 426 answered questions across six banks, system design, negotiation |
 
 ### The curriculum, in learning order
 
@@ -79,6 +79,7 @@ Two complete roadmaps for becoming an AI engineer, plus a full interview-prepara
 - [Skills that get you hired](interview/03-get-hired.md) — baseline expectations, differentiators, and portfolio strategy
 - [After the interview](interview/04-after-the-interview.md) — handling offers, rejections, and salary negotiation
 - [Interview trends](interview/05-trends.md) — AI cheating, AI-proctored rounds, context engineering interviews
+- [Selecting companies & interviews](interview/06-company-and-role-selection.md) — three-tier targeting, which interviews to accept or decline, sequencing processes for offer leverage
 - [Global compensation & negotiation guide](interview/07-global-compensation-and-job-market.md) — compare dated local evidence and written offer terms
 - [Resume & portfolio playbook](interview/08-ai-engineer-resume-and-portfolio-playbook.md) — ATS optimization, high-impact bullet formulas, and 60-second GitHub repo audit checklist
 - [Production system design case studies](interview/09-real-world-case-studies.md) — illustrative design exercises and validation requirements

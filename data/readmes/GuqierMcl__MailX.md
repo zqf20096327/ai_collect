@@ -83,7 +83,7 @@ These services have been tested for compatibility and for sending and receiving,
   <img src="frontend/src/assets/providers/netease-126.png" alt="NetEase 126 Mail" height="28">
   <img src="frontend/src/assets/providers/netease-yeah.png" alt="NetEase Yeah Mail" height="28">
   <img src="frontend/src/assets/providers/mail-139.png" alt="139 Mail" height="28">
-  <img src="frontend/src/assets/providers/sina-mail.jpg" alt="Sina Free Mail" height="28">
+  <img src="frontend/src/assets/providers/sina-mail.png" alt="Sina Free Mail" height="28">
   <img src="frontend/src/assets/providers/feishu.png" alt="Feishu Mail" height="28">
   <img src="frontend/src/assets/providers/lark.png" alt="Lark Mail" height="28">
 </p>
@@ -102,11 +102,12 @@ Published builds are on the [Releases](https://github.com/GuqierMcl/MailX/releas
 | --- | --- |
 | macOS (Apple silicon) | `MailX_<version>_macos-arm64.dmg` |
 | macOS (Intel) | `MailX_<version>_macos-x64.dmg` |
-| Windows | `MailX_<version>_windows-x64-setup.exe` |
+| Windows (x64) | `MailX_<version>_windows-x64-setup.exe` |
+| Windows (ARM64) | `MailX_<version>_windows-arm64-setup.exe` |
 | Linux (x64) | `.AppImage`, `.deb` or `.rpm` (`linux-x64`) |
 | Linux (ARM64) | `.AppImage`, `.deb` or `.rpm` (`linux-arm64`) |
 
-Check each release for available Linux packages. For releases that include ARM64, use Ubuntu 24.04 or later on either architecture.
+Check each release for available Windows ARM64 and Linux packages. For releases that include ARM64, use Ubuntu 24.04 or later on either architecture.
 
 The macOS build is signed with a Developer ID and notarized, so it opens normally after download. The Windows and Linux builds are not code-signed yet, so your system may block the first launch; the install notes in each release explain how to open them. The macOS, Windows and AppImage builds can update themselves from within the app. These builds have not been verified on every platform yet.
 

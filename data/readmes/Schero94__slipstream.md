@@ -12,7 +12,36 @@ Slipstream is a fork of [llama.cpp](https://github.com/ggml-org/llama.cpp) that 
 
 It ships as a Mac app with the engine bundled inside. Download the `.dmg`, drag it to Applications, open it. Nothing to compile, no dependencies to install. Point your AI coding assistant (Kilo Code, Cline, Cursor, OpenCode, anything OpenAI-compatible) at `http://127.0.0.1:8080/v1` and go.
 
-**New in v0.4.1:** coding agents get follow-up answers in under a second. A ~40k-token agent
+> “…it's quite terrible to have everybody have a bunch of the world's limited supply of DRAM sitting in their own computer…” ([source](https://www.xda-developers.com/sam-altman-says-its-quite-terrible-that-people-have-ram-in-their-pcs-during-a-shortage/)) — and weeks later: “I want people to have a lot of RAM.” ([source](https://www.pcgamer.com/hardware/memory/i-want-to-be-clear-i-want-people-to-have-a-lot-of-ram-says-sam-altman-weeks-after-seeming-to-say-the-opposite/)) — Sam Altman. We picked the second one, without buying any: **[⬇ Download more RAM](https://github.com/Schero94/slipstream/releases/latest)**.
+
+**New in v0.6.0:** **Your Macs** (experimental) — your MacBook's editor can use the model on a bigger
+Mac in the same network, paired with a 6-digit code, encrypted, nothing goes to the internet. Tested
+on one Mac with two instances, not yet between two real Macs (network permission prompt, real Wi-Fi,
+sleep/wake). Also new: a share card in the Live tab that draws a picture of your own numbers (made on
+your Mac, nothing uploaded), and "Download more RAM" on the website. The engine is unchanged. Details
+in [`docs/RELEASE_0.6.0.md`](docs/RELEASE_0.6.0.md) and [`docs/USE_YOUR_OTHER_MAC.md`](docs/USE_YOUR_OTHER_MAC.md).
+
+**v0.5.3:** the app offers **Groot-19B-A3B**, a newer slimmed-down Qwen3.6 for coding
+agents — about a third faster on small caches (~14 tok/s at 4 GiB, ~28 at 8 GiB) and half the disk space
+(corrected 2026-11-28: the first figure, 17.6 tok/s, was measured with the file still in macOS's file cache).
+Details in [`docs/RELEASE_0.5.3.md`](docs/RELEASE_0.5.3.md).
+
+**v0.5.2:** the first long prompt is read about 5 seconds faster (39k-token agent prompt in the app: 136 s →
+131 s) and Macs with a small expert cache (up to ~8 GiB) write 2–3.5 % faster, both with
+bit-for-bit identical answers. Details in [`docs/RELEASE_0.5.2.md`](docs/RELEASE_0.5.2.md).
+
+**v0.5.1:** real coding agents (OpenCode, Kilo Code) now start a new conversation in
+1.6 s instead of 18 s, even after a side request such as a title; the engine runs on the newest
+llama.cpp (decode +4.7 % at a 10 GiB cache); and forcing one specific tool works again. Details in
+[`docs/RELEASE_0.5.1.md`](docs/RELEASE_0.5.1.md).
+
+**v0.5.0:** coding agents never wait for the same prompt twice. A new conversation with
+the same agent setup, and the first request after restarting the app, now start answering in
+about 2 seconds instead of 3 minutes. The first long prompt is read about a third faster by
+default (190 s → 137 s, same answers), and you can see its progress and stop it. First run takes
+3 clicks. Details in [`docs/RELEASE_0.5.0.md`](docs/RELEASE_0.5.0.md).
+
+**v0.4.1:** coding agents get follow-up answers in under a second. A ~40k-token agent
 context now survives interleaved requests, so the next turn starts in 0.8 s instead of almost
 four minutes. The first answer to a long prompt is 22% faster by default and about 35% faster
 with the new opt-in "Fast prompt reading", lookahead prefetch works for every MoE model, and
@@ -45,6 +74,12 @@ or as a direct authenticated QUIC peer. Community donation and remote Chat are
 separate opt-ins. Traffic is encrypted, but the selected worker sees plaintext
 during inference; sensitive and secret work stays local by default.
 
+<p align="center">
+  <img src="docs/screenshots/connect-editor.png" alt="Slipstream app: the model is running and Kilo Code or OpenCode connect with one click" width="820" /><br/>
+  <img src="docs/screenshots/prompt-progress.png" alt="Slipstream app: progress bar while a 39,517-token agent prompt is read" width="820" /><br/>
+  <sub>The app: one click connects Kilo Code or OpenCode; long agent prompts show live progress. (UI with demo data.)</sub>
+</p>
+
 > Not affiliated with Ollama. Slipstream is a llama.cpp/Metal fork with its own SSD expert-streaming layer (PGRN) and a self-contained control app.
 
 ---
@@ -74,6 +109,31 @@ Everything runs on-device. While you work, the app shows live SSD throughput, ca
 
 Streamed models are slow at prefill, so the less your assistant sends per request, the better it feels. The app can run the retrieval half of that for you, on-device: it starts a local embedding server, and it can download and start Qdrant as the vector store. Neither ships inside the `.dmg`. The app fetches the Qdrant release binary when you ask it to, and you pick an embedding model the same way you pick a chat model. Once both are up, point your assistant's codebase indexing at them and it will send small, relevant prompts instead of half the repository.
 
+### Use your other Mac (v0.6, experimental)
+
+Your MacBook's editor can use the model running on a bigger Mac in the same network (a Mac Studio
+or Mac mini). The editor keeps `http://127.0.0.1:8080/v1`; the answers come from the other Mac.
+Big Mac: **Your Macs → Share this Mac** shows a 6-digit code. MacBook: **Your Macs → Find my Macs**,
+type the code. After that it reconnects by itself every day.
+
+Only Macs you paired with the code can connect, and the traffic between them is encrypted. The big
+Mac processes your prompts, so whoever administers it could see them; nothing goes to the internet.
+
+> **Experimental.** Tested on one Mac with two instances. Not yet tested between two real Macs
+> (network permission prompt, real Wi-Fi, sleep/wake). Please tell us how it works for you in
+> [GitHub issues](https://github.com/Schero94/slipstream/issues).
+
+Tested with the real model and two instances on one Mac: identical answers and tool calls, live
+progress for a 39k-token agent prompt, the stop button reaches the big Mac within 0.1 s, a frozen big
+Mac is reported to the editor after ~9 s, and no measurable speed cost (first word +10 ms on average,
+13.7 tok/s both ways; raw data in [`bench/RESULTS.md`](bench/RESULTS.md)). How to use it, the privacy boundary and the full list of what is untested:
+[`docs/USE_YOUR_OTHER_MAC.md`](docs/USE_YOUR_OTHER_MAC.md).
+
+<p align="center">
+  <img src="docs/screenshots/your-macs-experimental.png" alt="Slipstream app: the Your Macs tab with the Experimental badge, using the model of a Mac Studio" width="820" /><br/>
+  <sub>The "Your Macs" tab on a MacBook that uses a Mac Studio's model. (UI with demo data.)</sub>
+</p>
+
 ---
 
 ## Measured results
@@ -89,6 +149,22 @@ Numbers from a 36 GB Apple-Silicon Mac, raw logs in [`bench/RESULTS.md`](bench/R
 | 14 GiB | ~19 tok/s | ~86% |
 
 Prefill of a large (~30k-token) coding-agent prompt goes from 75 to 208 tok/s, a 2.7x gain, with `ubatch 2048` and parallel I/O threads.
+
+#### Agent prompts (v0.5.0)
+
+How long until the first word appears, with a 39.5k-token coding-agent prompt (instructions,
+tools and source files), 4 GiB expert cache:
+
+| Situation | v0.4.1 | v0.5.0 |
+|---|---:|---:|
+| First prompt ever (cold) | 183–190 s | **137 s** (131 s in v0.5.2) |
+| New conversation, same agent setup | 187 s | **2.1 s** |
+| First request after restarting the app or server | 187 s | **2.2 s** |
+| Next turn in the same conversation | 0.8 s | 0.8 s |
+
+Every reused answer is identical to a freshly computed one. The cold first prompt is now close
+to what this Mac can compute (about 40 % of it is attention, which cannot be skipped without
+changing answers; SSD loading is only ~6 s), so v0.5.0 makes sure it is read only once.
 
 #### Agent prompts (v0.4.1)
 
@@ -141,7 +217,7 @@ The streamed file (PGRN) belongs on your fastest disk. The GGUF gets read once a
 
 ## Compatible models
 
-Slipstream streams experts, so it needs a MoE architecture with Q4_K, Q5_K or Q6_K expert tensors that mainline llama.cpp can read. Dense models have no experts to stream. IQ, Q2, Q3, Q8_0 and MXFP4 expert quants don't work.
+Slipstream streams experts, so it needs a MoE architecture (a model that only uses a few "experts" per word) that mainline llama.cpp can read, with Q4_K, Q5_K, Q6_K, Q4_0, Q4_1, Q5_0, Q5_1 or Q8_0 expert tensors. Dense models have no experts to stream. IQ, Q2, Q3 and MXFP4 expert quants don't work yet.
 
 Interactive tier, small active parameter counts, the daily drivers:
 
@@ -152,6 +228,9 @@ Interactive tier, small active parameter counts, the daily drivers:
 | DeepSeek-V2-Lite | 16B / 2.4B | smallest, lowest RAM |
 | GLM-4.5-Air | 106B / 12B | strong quality |
 | Laguna S 2.1 | 118B / 8B | DFlash speculative decoding |
+| LFM2.5-24B-A2B | 24B / 2B | verified v0.4.1, lookahead +20 % at 8 GiB |
+| JetBrains Mellum2.1-12B-A2.5B | 12B / 2.5B | verified v0.4.1, small code model, ~23 tok/s at 8 GiB |
+| Groot-19B-A3B-261023 | 19B / 3B | verified v0.5.2. A slimmed-down Qwen3.6 tuned for coding agents and tool use. Needs only ~22 GB of disk (model + sidecar), about half of Qwen3.6-35B. Answers at ~14 tok/s with a 4 GiB cache and ~28 tok/s with 8 GiB. Leave MTP off for this one |
 
 XL streaming tier, verified against mainline llama.cpp. These are 240-466 GB at Q4 and need a big fast SSD:
 
@@ -181,7 +260,11 @@ Compact slots let single-token MoE layers execute straight out of the pinned are
 
 Speculative decoding uses MTP on Qwen models and DFlash on Laguna, drafting several tokens per target pass.
 
-Async prefetch is opt-in and still experimental. A background thread warms the next layer's experts while the current layer computes, driven either by a predictor table (`PGCT1`) or an expert-coupling table (`PGCC1`). The machinery works end to end. Getting the *prediction* accurate enough to beat the SSD-fetch wall is unsolved, and `bench/` documents how badly it currently loses.
+Lookahead prefetch is on by default and lossless. While one layer computes, the next layer's router is scored early on the same data, and the experts it will most likely pick are read from the SSD in parallel. It is right about 83 % of the time and makes decode 20–33 % faster. (The older predictor-table prefetch, `PGCT1`/`PGCC1`, never beat the SSD wall and stays hidden.)
+
+Fast prompt reading (layer-major prefill) is on by default since v0.5.0. Instead of pushing the prompt through all 40 layers in 2,048-token batches, which reloads the same experts for every batch, it runs one layer over the whole prompt, then the next. Each expert is read from the SSD once per prompt: SSD time in a 39k-token prompt drops from ~100 s to ~6 s. The output is bit-identical, the read can be stopped at any time, and it reports progress layer by layer.
+
+Prompt reuse: llama-server keeps the model's state at the start of each user message, so a follow-up turn or a new conversation with the same agent setup only reads its new words. Before the server stops, the app saves that state to the internal SSD and loads it back after the next start.
 
 A parity test asserts that streamed output is bit-identical to fully-resident output, NMSE = 0. Optimizations that only reorder eviction are parity-neutral by construction, which is what makes them safe to ship.
 
@@ -198,6 +281,8 @@ Big agentic prompts are prefill-heavy. A 30k-token first request against a strea
 118B on 36 GB runs at about 2.8 tok/s. That's batch work. It is not chat, and I'd rather say so here than have you find out after the download. The 35B at ~13-19 tok/s, depending on cache size, is the interactive one.
 
 Converting an XL model is minutes of work, and the app has to be open for it. It survives interruption without losing that work (see below), but it does not run in the background after you quit.
+
+"Use your other Mac" (v0.6) is experimental: it was tested with two instances on one Mac, not yet between two real Macs (macOS network permission prompt, real Wi-Fi, sleep/wake, Wi-Fi ↔ Ethernet). See [`docs/USE_YOUR_OTHER_MAC.md`](docs/USE_YOUR_OTHER_MAC.md).
 
 The app isn't notarized, so the first launch needs right-click → Open, or `xattr -dr com.apple.quarantine Slipstream.app`.
 

@@ -2,7 +2,7 @@
 
 **代码修复模型的后训练与执行评测** · [English](README_EN.md)
 
-[![Checks](https://github.com/Phoenix-chaser/CodeAgent-R/actions/workflows/checks.yml/badge.svg)](https://github.com/Phoenix-chaser/CodeAgent-R/actions/workflows/checks.yml) ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![QLoRA NF4](https://img.shields.io/badge/QLoRA-NF4-8A2BE2) ![Transformers 4.x / 5.x](https://img.shields.io/badge/Transformers-4.x%20%2F%205.x-FFD21E) ![tests](https://img.shields.io/badge/tests-1310%20passed-brightgreen) ![License MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[![Checks](https://github.com/Phoenix-chaser/CodeAgent-R/actions/workflows/checks.yml/badge.svg)](https://github.com/Phoenix-chaser/CodeAgent-R/actions/workflows/checks.yml) ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![QLoRA NF4](https://img.shields.io/badge/QLoRA-NF4-8A2BE2) ![Transformers 4.x / 5.x](https://img.shields.io/badge/Transformers-4.x%20%2F%205.x-FFD21E) ![tests](https://img.shields.io/badge/tests-1318%20passed-brightgreen) ![License MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 CodeAgent-R 是一套可复现的代码修复后训练与评测流水线：冻结任务池、执行判分、QLoRA SFT / DPO / RFT、在 dev 上选型、在冻结的 test 上与基座模型（Base）配对比较。
 
@@ -14,7 +14,7 @@ CodeAgent-R 是一套可复现的代码修复后训练与评测流水线：冻�
 
 ## 目录
 
-1. [Qwen3.5-9B 上的结果](#qwen35-9b-上的结果)：结论、扩大题池后的 RFT、合成题的难度、默认题池、难度阶梯、RFT 与对照组、引导采样、两套评测的对照、下一步
+1. [Qwen3.5-9B 上的结果](#qwen35-9b-上的结果)：结论、扩大题池后的 RFT、合成题的难度、默认题池、难度阶梯、RFT 与对照组、引导采样、两套评测的对照、后续方向
 2. [结果如何保证可信](#结果如何保证可信)：判分、隔离、统计、证据、CI
 3. [此前在 Qwen2.5-Coder-7B-Instruct 上的结果](#此前在-qwen25-coder-7b-instruct-上的结果)：换成 Qwen3.5-9B 之前的实验
    - [方法对比](#方法对比)：Base、SFT、三轮 DPO、两轮 RFT、混合训练和 Best-of-N 的 dev 与 test 成绩
@@ -28,7 +28,7 @@ CodeAgent-R 是一套可复现的代码修复后训练与评测流水线：冻�
 
 ## Qwen3.5-9B 上的结果
 
-**结论。** 在 Qwen3.5-9B 上，整套流程都跑通了：教师采集、RFT、引导采样、合成出题、扩大题池后的 RFT。微调带来的提升是同分布内的：扩大题池后 dev 整体约 +7 个点，涨的几乎都在合成题上；人写的题上没有变化。四次实验里，拿错误答案训练的对照组都和验证组一样高——在这个数据规模上，没有测出可归因于“正确答案”的提升。这些提升还只在 NF4 评测下出现：同一组模型在 vLLM（bf16）下重评，贪心通过数是基座 84、A-verified 85、C-control 76，提升没有出现（见「两套评测的对照」）。
+**结论。** 在 Qwen3.5-9B 上，整套流程都跑通了：教师采集、RFT、引导采样、合成出题、扩大题池后的 RFT。微调带来的提升是同分布内的：扩大题池后 dev 整体约 +7 个点，涨的几乎都在合成题上；人写的题上没有变化。四次实验里，拿错误答案训练的对照组都和验证组一样高——在这个数据规模上，没有测出可归因于“正确答案”的提升。这些提升还只在 NF4 评测下出现：同一组模型在 vLLM（bf16）下重评，贪心通过数是基座 84、A-verified 85、C-control 76，提升没有出现（见「两套评测的对照」）。在 bf16 下重新训练结果相同，所以原因不在训练精度。我们的解读是原因在训练数据：合成题比人写的题容易得多（基座每次采样通过 47% 对 17%），模型在容易的题上学到的是这类题的样子，带不到人写的题上。
 
 **扩大题池后的 RFT（dev 165 题）。** 在扩大后的阶梯上重做 RFT，合成难题、合成变体两层也采样。训练数据 334 条，一道题一条，其中 269 条来自合成题；总数是第 1 轮 61 条的 5.5 倍。dev 165 题上贪心解码的通过数：
 
@@ -92,15 +92,20 @@ CodeAgent-R 是一套可复现的代码修复后训练与评测流水线：冻�
 
 **两套评测的对照。** 本文的数字除非特别说明，都来自 transformers + NF4。同一组模型在 vLLM（bf16）下又评了一遍 dev 165 题（贪心，以及每题采 4 次）：
 
-| 组 | vLLM 贪心通过 | 采样通过率（4 次 × 165） | pass@4 | 对照：NF4 贪心通过 |
-| --- | ---: | ---: | ---: | ---: |
-| Base | 84/165 | 42.4%（280/660） | 65.5% | 68/165 |
-| A-verified | 85/165 | 48.0%（317/660） | 68.5% | 79/165 |
-| C-control | 76/165 | 45.8%（302/660） | 64.8% | 81/165 |
+| 组 | 训练的精度 | vLLM 贪心通过 | 采样通过率（4 次 × 165） | pass@4 | 对照：NF4 贪心通过 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Base | — | 84/165 | 42.4%（280/660） | 65.5% | 68/165 |
+| A-verified | NF4 | 85/165 | 48.0%（317/660） | 68.5% | 79/165 |
+| C-control | NF4 | 76/165 | 45.8%（302/660） | 64.8% | 81/165 |
+| Base（另一跑） | — | 85/165 | 43.3%（286/660） | 64.2% | — |
+| A-verified | bf16 | 85/165 | 50.2%（331/660） | 66.7% | — |
+| C-control | bf16 | 82/165 | 45.5%（300/660） | 66.7% | — |
 
 同一个基座，bf16 下比 NF4 下多通过 16 道（在 dev 66 题上是同样的方向：33 对 29）。两套评测的权重精度和提示渲染都不同，这个差别不能只归到量化上。前面表里 NF4 下的提升（+11、+13）在 bf16 下没有出现：贪心是 +1 和 −8，采样通过率是 +5.6 和 +3.4 个点。所以数字只在同一套评测内比较。
 
-**下一步。** 方向是按难度筛选训练数据、用同一道题的对错样本做偏好优化，以及把选型改到 vLLM（bf16）评测上。
+后两行是在 bf16 下重新训练的两组（`scripts/rft_precision_probe.sh`：同样的 334 条数据、同样的超参，只换训练的精度），所以训练精度不是原因。按层看贪心通过数：人写的 66 道题上没有任何一组高于基座——NF4 训练的 A-verified 是 27 道（基座 32 道，掉的全在人写的变体上：17 → 12），C-control 是 28 道；bf16 训练的 A-verified 是 31 道，C-control 是 32 道。合成题 99 道上，只有 NF4 训练的 A-verified 明显上涨（52 → 58），其余各组在 3 道以内。也就是说，提升只出现在同分布的合成题上，而且是以人写的题为代价的。
+
+**后续方向（本项目没有做）。** 让训练数据接近目标题的难度（按难度筛选、出更难的合成题），用同一道题的对错样本做偏好优化，带执行奖励的强化学习，以及把选型改到 vLLM（bf16）评测上。
 
 ## 结果如何保证可信
 

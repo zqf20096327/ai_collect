@@ -68,9 +68,9 @@ Why use our gallery?
 
 | Metric | Count |
 |--------|-------|
-| 📝 Total Prompts | **3455** |
+| 📝 Total Prompts | **3459** |
 | ⭐ Featured Prompts | **3** |
-| 🔄 Last Updated | **2026-11-27** |
+| 🔄 Last Updated | **2026-11-28** |
 
 ---
 
@@ -189,11 +189,68 @@ A mystical and noble celestial Valkyrie, a dignified and beautiful woman with lo
 
 > 📝 Sorted by publish date (newest first)
 
-### Ultimate War Machine Assembly Video Prompt
+### Golden Goddess Armor Video
 
 ![English](https://img.shields.io/badge/lang-English-blue)
 
-> A video generation prompt for Grok Imagine showing a futuristic machine scanning a body and assembling hundreds of robotic components into a massive red-and-black female war machine.
+> Video generation prompt for a Golden Goddess assembling futuristic armor with glowing wings, created with Grok Imagine 4.7.
+
+#### 📝 Prompt
+
+```
+Golden Goddess: A golden energy circle appears behind her. Thousands of golden mechanical pieces assemble into luxurious futuristic armor with glowing golden wings.
+```
+
+<img src="https://pbs.twimg.com/amplify_video_thumb/2126559044718477312/img/GnA2pskKJQyA54CC.jpg" width="600" alt="Golden Goddess Armor Video">
+
+**[🎬 View Video →](https://youmind.com/grok-imagine-prompts?id=14207)**
+
+**Author:** [Ai Mini Thoughts Creator](https://x.com/Aiminithoughts) | **Source:** [Link](https://x.com/Aiminithoughts/status/2126559358607581242) | **Published:** Nov 28, 2026
+
+---
+### Grok Imagine Electric Goddess Armor Prompt
+
+![English](https://img.shields.io/badge/lang-English-blue)
+
+> A video generation prompt for Grok Imagine featuring lightning striking to form golden metallic armor and energy gauntlets.
+
+#### 📝 Prompt
+
+```
+Electric Goddess: Lightning strikes the ground around her. Electricity travels across her body, forming golden metallic armor and powerful energy gauntlets.
+```
+
+<img src="https://pbs.twimg.com/media/HYJ5TBlWMAAVoYg.jpg" width="600" alt="Grok Imagine Electric Goddess Armor Prompt">
+
+**[🎬 View Video →](https://youmind.com/grok-imagine-prompts?id=14208)**
+
+**Author:** [Ai Mini Thoughts Creator](https://x.com/Aiminithoughts) | **Source:** [Link](https://x.com/Aiminithoughts/status/2126395781720822002) | **Published:** Nov 27, 2026
+
+---
+### Grok Imagine Galaxy Guardian Transformation Prompt
+
+![English](https://img.shields.io/badge/lang-English-blue)
+
+> A video generation prompt for Grok Imagine depicting a character transforming into cosmic armor with stars and energy particles.
+
+#### 📝 Prompt
+
+```
+Galaxy Guardian: Stars and galaxies appear around her. Cosmic energy particles transform into a beautiful blue-and-purple metallic armor with a glowing celestial reactor.
+```
+
+<img src="https://pbs.twimg.com/media/HYIhJy_XsAAGI0E.jpg" width="600" alt="Grok Imagine Galaxy Guardian Transformation Prompt">
+
+**[🎬 View Video →](https://youmind.com/grok-imagine-prompts?id=14205)**
+
+**Author:** [Ai Mini Thoughts Creator](https://x.com/Aiminithoughts) | **Source:** [Link](https://x.com/Aiminithoughts/status/2126298580990521524) | **Published:** Nov 27, 2026
+
+---
+### Grok Imagine War Machine Assembly Prompt
+
+![English](https://img.shields.io/badge/lang-English-blue)
+
+> A video generation prompt for Grok Imagine showing a futuristic assembly of robotic components into a female war machine.
 
 #### 📝 Prompt
 
@@ -201,7 +258,7 @@ A mystical and noble celestial Valkyrie, a dignified and beautiful woman with lo
 Ultimate War Machine: A futuristic machine scans her body, then launches hundreds of robotic components that lock together, creating a massive red-and-black female war machine.
 ```
 
-<img src="https://pbs.twimg.com/amplify_video_thumb/2126203983362740224/img/4UgGL1CMh5ySY5mv.jpg" width="600" alt="Ultimate War Machine Assembly Video Prompt">
+<img src="https://pbs.twimg.com/amplify_video_thumb/2126203983362740224/img/4UgGL1CMh5ySY5mv.jpg" width="600" alt="Grok Imagine War Machine Assembly Prompt">
 
 **[🎬 View Video →](https://youmind.com/grok-imagine-prompts?id=14183)**
 
@@ -2002,50 +2059,4 @@ Overall Settings:
 Scene Structure (Total 15 seconds / 4 Scenes):
  * Scene 1 (0:00 - 0:04) | Angle: Medium [@Image1 Base]
    * Action 1 (0-2s): Sharp dance swinging arms quickly left and right to the uptempo music.
-   * Action 2 (2-4s): Suddenly stop movement, smoothly twist wrists while bringing hands toward chest, transitioning into a supple pose.
- * Scene 2 (0:04 - 0:08) | Angle: Full Body [@Image2 Base]
-   * Action 1 (4-6s): Dynamic and powerful dance pulling hips left and right to the beat. Dress hem sways.
-   * Action 2 (6-8s): Instantly freeze movement, place hand on head, and elegantly twist body in a supple gesture.
- * Scene 3 (0:08 - 0:12) | Angle: Medium [@Image3 Base]
-   * Action 1 (8-10s): Energetic hip-hop choreography vigorously swinging arms and hips to the rhythm.
-   * Action 2 (10-12s): From a momentary static pose, slowly and smoothly lower arms in a flowing motion.
- * Scene 4 (0:12 - 0:15) | Angle: Medium [@Image3 Base]
-   * Final Pose (12-15s): Freeze movement sharply at the end of the music from @Image3's angle, make a peace sign while simultaneously winking cutely with the right eye to finish.
-```
-
-<img src="https://cms-assets.youmind.com/media/1794469190329_exbzo9_HWphioSakAAIm6R.jpg" width="600" alt="K-Pop Dance Costume Video Prompt">
-
-**[🎬 View Video →](https://youmind.com/grok-imagine-prompts?id=13779)**
-
-**Author:** [ã�¯ã‚‹](https://x.com/HaluAIArt) | **Source:** [Link](https://x.com/HaluAIArt/status/2119995967185326364) | **Published:** Nov 10, 2026
-
----
-### Robotic Self-Assembly Video
-
-![English](https://img.shields.io/badge/lang-English-blue)
-
-> A video generation prompt for Grok Imagine showing autonomous robots assembling a large Optimus body with magnetic precision.
-
-#### 📝 Prompt
-
-```
-Self-Assembly Technology
-
-Hundreds of autonomous robots work together to assemble a colossal Optimus body. Metal components fly through the air and attach themselves with magnetic precision.
-
-Disclaimer: 
-This video is an AI-generated fictional sci-fi concept created for entertainment purposes only.
-```
-
-<img src="https://pbs.twimg.com/amplify_video_thumb/2119974221870989312/img/gOSF_2wNTvuHQ3rZ.jpg" width="600" alt="Robotic Self-Assembly Video">
-
-**[🎬 View Video →](https://youmind.com/grok-imagine-prompts?id=13782)**
-
-**Author:** [Ai Mini Thoughts Creator](https://x.com/Aiminithoughts) | **Source:** [Link](https://x.com/Aiminithoughts/status/2119974330063114595) | **Published:** Nov 10, 2026
-
----
-### Times Square Walking POV Video Prompt
-
-![English](https://img.shields.io/badge/lang-English-blue)
-
-> A comprehensive prompt for creating a 4-second handheld walking 
+   * Action 2 (2-4s): Suddenly stop movement, 

@@ -10,11 +10,11 @@
 
 | 你想准备什么 | Skill | 你会得到什么 |
 | --- | --- | --- |
-| 从项目或实习材料里提炼简历亮点 | [简历条目打磨](#简历条目打磨) | 中文候选条目、推荐条目，以及量化指标的依据和验证方法 |
-| 提前准备简历里可能被问到的内容 | [简历批量出题](#简历批量出题) | 按简历条目组织的题单，可附简短参考回答 |
-| 浏览器前端、React 或 Vue 面试 | [前端模拟面试](#前端模拟面试) | 项目与技术追问、可选编码题、面试反馈 |
-| Java、Go、C++ 后端面试 | [后端模拟面试](#后端模拟面试) | 项目与技术追问、面试反馈 |
-| Agent、RAG、MCP 等 AI 应用开发面试 | [AI 应用开发模拟面试](#ai-应用开发模拟面试) | 项目与技术追问、可选实操题、面试反馈 |
+| 从项目或实习材料里提炼简历亮点 | [简历条目打磨](https://github.com/Hazenix/interview-prep-skills/tree/main/skills/resume-bullets) | 中文候选条目、推荐条目，以及量化指标的依据和验证方法 |
+| 提前准备简历里可能被问到的内容 | [简历批量出题](https://github.com/Hazenix/interview-prep-skills/tree/main/skills/resume-interview-question-generator) | 按简历条目组织的题单，可附简短参考回答 |
+| 浏览器前端、React 或 Vue 面试 | [前端模拟面试](https://github.com/Hazenix/interview-prep-skills/tree/main/skills/frontend-interview-simulator) | 项目与技术追问、可选编码题、面试反馈 |
+| Java、Go、C++ 后端面试 | [后端模拟面试](https://github.com/Hazenix/interview-prep-skills/tree/main/skills/backend-interview-simulator) | 项目与技术追问、面试反馈 |
+| Agent、RAG、MCP 等 AI 应用开发面试 | [AI 应用开发模拟面试](https://github.com/Hazenix/interview-prep-skills/tree/main/skills/ai-dev-interview-simulator) | 项目与技术追问、可选实操题、面试反馈 |
 
 ## 安装
 

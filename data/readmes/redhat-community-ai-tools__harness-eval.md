@@ -3,14 +3,14 @@
 [![CI](https://github.com/redhat-community-ai-tools/harness-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/redhat-community-ai-tools/harness-eval/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/harness-eval)](https://pypi.org/project/harness-eval/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
-[![Rules](https://img.shields.io/badge/rules-92-blue)](https://github.com/redhat-community-ai-tools/harness-eval#rules)
+[![Rules](https://img.shields.io/badge/rules-93-blue)](https://github.com/redhat-community-ai-tools/harness-eval#rules)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green)](LICENSE)
 
 Deterministic checks for the configuration that AI coding agents run with:
 instruction files, skills, commands, hooks, MCP configs, agent definitions and
 pipeline harnesses. It auto-detects the tools a repository uses (Claude Code,
 Cursor, Copilot, Gemini CLI, Codex, OpenCode, Windsurf, Cline, fullsend),
-builds one component graph across them, and runs 92 deterministic rules
+builds one component graph across them, and runs 93 deterministic rules
 against it. No LLM, no network, same answer every run.
 
 Every rule declares what a finding **means**, and that is the only thing the
@@ -94,6 +94,12 @@ should have:
   the change introduces a policy fact that a person has not accepted yet.
   Usage errors (bad path, unknown flag) exit 64 and internal errors exit 70,
   so callers can distinguish a verdict from a broken invocation.
+- **Require components.** With `--require-components`, a scan that discovers
+  zero components is a `FAIL` (exit 1) instead of `PASS`. This catches
+  misconfigured CI paths, over-broad `--exclude` patterns, and checkout steps
+  that did not fetch the right files. The JSON output includes a
+  `no_components` field when the flag triggers. Without the flag the behaviour
+  is unchanged: an empty scan is `PASS`.
 - **Accept once, not every time.** A repository records the policy facts it
   accepts in a file kept out of the scanned tree or protected by CODEOWNERS.
   Accepted findings appear as `waived` with the recorded reason; they are never
@@ -120,11 +126,15 @@ should have:
 A minimal wiring, as a GitHub Actions step:
 
 ```yaml
-- uses: redhat-community-ai-tools/harness-eval/.github/actions/harness-eval@main
+- uses: redhat-community-ai-tools/harness-eval/.github/actions/harness-eval@v8.1.0
   with:
     autonomy-policy: .harness-eval/autonomy-policy.yaml   # optional
     autonomy-allow-review: "false"   # REVIEW_REQUIRED fails the step; set "true" to let a human gate it instead
 ```
+
+For a check that feeds an auto-merge decision, pinning by commit SHA
+(e.g. `@<full-sha>`) is the strictest option because a tag can be
+force-pushed.
 
 The step's `autonomy-verdict` output is `PASS`, `FAIL` or `REVIEW_REQUIRED`;
 a policy engine (for example a Gemara control evaluated by ComplyTime) reads
@@ -158,7 +168,7 @@ prompt never mentions. A per-file linter cannot see any of these.
 
 ## Rules
 
-92 deterministic rules across 13 categories. Three axes, all recorded on
+93 deterministic rules across 13 categories. Three axes, all recorded on
 the rule itself and all generated into the docs by
 `scripts/gen_rules_reference.py` (see [`docs/rule-taxonomy.md`](docs/rule-taxonomy.md)):
 
@@ -175,7 +185,7 @@ the rule itself and all generated into the docs by
 <!-- BEGIN GENERATED: effect-counts -->
 | Effect | Rules | Run by |
 |--------|-------|--------|
-| block | 34 | `harness-gate`, `harness-autonomy`, `harness-security` (security category) |
+| block | 35 | `harness-gate`, `harness-autonomy`, `harness-security` (security category) |
 | policy | 13 | `harness-autonomy` (REVIEW_REQUIRED), `harness-security` |
 | signal | 21 | `harness-security` |
 | advice | 24 | `harness-lint` |
@@ -185,7 +195,7 @@ the rule itself and all generated into the docs by
 | Tier | Rules |
 |------|-------|
 | gating | 22 |
-| provisional | 25 |
+| provisional | 26 |
 | advisory | 45 |
 <!-- END GENERATED: tier-counts -->
 
@@ -193,7 +203,7 @@ the rule itself and all generated into the docs by
 | Scope | Rules |
 |-------|-------|
 | FILE | 66 |
-| FILE_FS | 12 |
+| FILE_FS | 13 |
 | PAIRWISE | 9 |
 | SETUP | 5 |
 <!-- END GENERATED: scope-counts -->
@@ -208,10 +218,15 @@ techniques and OWASP / MITRE ATLAS mappings is in
 - **Fix it.** Most `block` findings name the file and the line.
 - **Accept it once** (policy facts): the autonomy policy file above.
 - **Suppress in place**: `<!-- evaluator-ignore: rule/id -->` for a file,
-  `<!-- evaluator-ignore-next-line: rule/id -->` for one line. Removed rule
-  ids keep working as aliases. **Note:** `block`-effect rules cannot be
-  suppressed by inline `evaluator-ignore` comments — the scanned file cannot
-  waive its own blocking defects.
+  `<!-- evaluator-ignore-next-line: rule/id -->` for one line.  In YAML
+  and TOML files (which have no HTML comments), use the hash-comment
+  form instead: `# evaluator-ignore: rule/id` (file-wide) or
+  `# evaluator-ignore-next-line: rule/id` (next line). The comment
+  syntax is chosen by file extension (`.yaml`, `.yml`, `.toml`).
+  A `#` inside a quoted string is not treated as a comment.
+  Removed rule ids keep working as aliases. **Note:** `block`-effect
+  rules cannot be suppressed by inline `evaluator-ignore` comments —
+  the scanned file cannot waive its own blocking defects.
 - **Adopt incrementally**: `harness-eval baseline . --output .harness-eval-baseline.json`,
   then `--baseline` on any command. `harness-autonomy` counts suppressed
   findings in its coverage block instead of hiding them.

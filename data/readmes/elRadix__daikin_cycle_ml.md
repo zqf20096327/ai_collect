@@ -4,14 +4,16 @@
   <img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/logo.png" width="350" alt="Daikin Cycle ML Logo">
 </p>
 
-Home Assistant integration that turns your ESPAltherma sensor into a **complete heat pump intelligence platform** — cycle detection, per-mode COP, seasonal SPF, weather-normalized degradation, runtime + energy accounting, installer-grade curve advice, and 19 ML-powered alerts.
+Home Assistant integration that turns your ESPAltherma sensor or P1/P2 MQTT bridge into a **complete heat pump intelligence platform** — cycle detection, per-mode COP, seasonal SPF, weather-normalized degradation, runtime + energy accounting, installer-grade curve advice, and 19 ML-powered alerts.
 
-> **Data source:** [ESPAltherma](https://github.com/raomin/ESPAltherma) by [@raomin](https://github.com/raomin) - reads your Daikin Altherma X10A port via ESP32 and exposes the attributes this integration consumes.
+> **Data source**, one of:
+> - [ESPAltherma](https://github.com/raomin/ESPAltherma) by [@raomin](https://github.com/raomin): reads the Daikin Altherma X10A port with an ESP32;
+> - the [P1/P2 MQTT bridge](https://github.com/Arnold-n/P1P2MQTT) by [Arnold Niessen](https://github.com/Arnold-n): reads the Daikin P1/P2 room-thermostat bus. No ESPAltherma needed. See [Data sources](#data-sources).
 
 **Local-only. No cloud. No accounts.** Everything runs inside your Home Assistant box.
 
-[![Version](https://img.shields.io/badge/version-1.31.0-orange.svg)](https://github.com/elRadix/daikin_cycle_ml/releases/latest)
-[![Tests](https://img.shields.io/badge/tests-7840-brightgreen.svg)](#quality)
+[![Version](https://img.shields.io/badge/version-1.33.0-orange.svg)](https://github.com/elRadix/daikin_cycle_ml/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-8186-brightgreen.svg)](#quality)
 [![Coverage](https://img.shields.io/badge/coverage-100.00%25-brightgreen.svg)](#quality)
 [![Ruff](https://img.shields.io/badge/ruff-clean-brightgreen.svg)](https://github.com/astral-sh/ruff)
 [![Pylint](https://img.shields.io/badge/pylint-10.00%2F10-brightgreen.svg)](https://pylint.readthedocs.io/)
@@ -34,6 +36,7 @@ Home Assistant integration that turns your ESPAltherma sensor into a **complete 
 
 - [Native cards](#native-cards)
 - [What it does](#what-it-does)
+- [Data sources](#data-sources)
 - [Installation](#installation)
 - [Setup](#setup)
 - [Supported heat pumps](#supported-heat-pumps)
@@ -47,15 +50,15 @@ Home Assistant integration that turns your ESPAltherma sensor into a **complete 
 
 ## Native cards
 
-Three cards served by the integration itself: nothing to install, nothing
+Four cards served by the integration itself: nothing to install, nothing
 to paste, updated with every release. **Add card → search *Daikin***.
 English, Dutch and French, light and dark theme, one heat pump per card
 when you have several.
 
-| Daily summary | Efficiency | Performance |
-|---|---|---|
-| [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-daily-summary-card/showcase.gif" width="260" alt="Daily summary card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-daily-summary-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-efficiency-card/preview.png" width="260" alt="Efficiency card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-efficiency-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-performance-card/preview.png" width="260" alt="Performance card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-performance-card) |
-| Today's run, cycles, quality, COP, backup heater, defrosts and alerts; 7 / 15 / 30-day tabs; tap a day for details | Live COP and water temperatures, COP per hour and against the datasheet, SPF, heating curve and advice: every graph says good / watch / act | Your heat pump against its datasheet limits (compressor, heat output), with your own model profile |
+| Daily summary | Efficiency | Performance | Reports |
+|---|---|---|---|
+| [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-daily-summary-card/showcase.gif" width="200" alt="Daily summary card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-daily-summary-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-efficiency-card/preview.png" width="200" alt="Efficiency card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-efficiency-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-performance-card/preview.png" width="200" alt="Performance card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-performance-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-reports-card/preview.png" width="200" alt="Reports card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-reports-card) |
+| Today's run, cycles, quality, COP, backup heater, defrosts and alerts; 7 / 15 / 30-day tabs; tap a day for details | Live COP and water temperatures, COP per hour and against the datasheet, SPF, heating curve and advice: every graph says good / watch / act | Your heat pump against its datasheet limits (compressor, heat output), with your own model profile | Week, month, year and season reports per mode, compared with the previous period or last year at the same weather |
 
 <sub>Tap a card for its manual. At the bottom of each card: **Download** / **Copy** the diagnostics for a bug report.</sub>
 
@@ -95,8 +98,38 @@ re-paste them after an update.
 - **Runtime and energy.** Compressor and backup-heater runtime, defrosts,
   electrical and thermal kWh per mode for the Energy dashboard; kept across
   restarts.
+- **Week, month and year reports.** Stored for good and compared with the
+  previous period or last year: kWh per degree day and the COP at the same
+  outdoor temperature, so a cold month is not a worse heat pump; a verdict
+  per metric.
+  [Reports](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/REPORTS.md)
+- **Your house, measured.** The heat loss (W/K) from the heat pump's own
+  flow and temperatures, the peak load at the design temperature, W/m² and
+  the insulation class, the installer's calculation against it, degree days,
+  and for underfloor heating the heat stored in the floor (thermal battery)
+  and the turnover point where the heat pump starts cycling.
+  [Building](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/BUILDING.md)
 
 It only reads: no setpoint writes, no cloud, no telemetry.
+
+---
+
+## Data sources
+
+Daikin Cycle ML reads one of two devices. Both give the same features:
+cycles, COP, alerts, ML, cards and reports.
+
+| | ESPAltherma | P1/P2 MQTT bridge |
+|---|---|---|
+| Hardware | ESP32 on the X10A connector of the indoor unit | [P1P2MQTT](https://github.com/Arnold-n/P1P2MQTT) bridge on the P1/P2 bus (room-thermostat wires) |
+| In Home Assistant | One sensor with attributes (v1) or one entity per value (v2) | One entity per value (`bridge0_…`, `hc_…`, any prefix) |
+| Setup | Source *ESPAltherma*: the wizard checks the attributes | Source *P1/P2 MQTT bridge*: the wizard finds every value by name and shows a map to check ([guide](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/P1P2.md)) |
+| Electrical power and heat | Estimated by ESPAltherma, or your own power meter | Measured by the bridge (and its own COP for comparison), or your own power meter |
+| Hybrid (EVLQ + gas boiler) | Boiler signals from the hybrid definition | Boiler from `mode_gasboiler_active` |
+
+With the bridge, turn on its counter requests (`switch.…_bridge_counter_request_function`) to also get the energy and running-hour counters. A heat pump with both devices uses one of them, chosen in the setup.
+
+**Thanks to [Arnold Niessen](https://github.com/Arnold-n)**, author of the P1/P2 MQTT bridge, for providing a bridge to develop and test this support, and to the users who shared the entity lists of their monobloc and hybrid installations ([#309](https://github.com/elRadix/daikin_cycle_ml/issues/309), [#512](https://github.com/elRadix/daikin_cycle_ml/issues/512)).
 
 ---
 
@@ -119,8 +152,10 @@ and the [upgrade guide](https://github.com/elRadix/daikin_cycle_ml/blob/main/doc
 
 **Settings → Devices & services → Add integration → Daikin Cycle ML.**
 Type any model code you know (indoor unit, outdoor unit, or family and
-size); the wizard finds the datasheet, checks your ESPAltherma values and
-suggests sensible defaults.
+size); the wizard finds the datasheet, checks your ESPAltherma or P1/P2
+bridge values and suggests sensible defaults. With the P1/P2 MQTT bridge,
+pick that source on the first screen: the next one lists which bridge
+entity holds which value, filled in for you.
 
 | Model family | Attribute check | Thresholds |
 |---|---|---|
@@ -162,6 +197,9 @@ Start at the [documentation index](https://github.com/elRadix/daikin_cycle_ml/bl
 | [Recipes](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/RECIPES.md) | Automations: advice to your phone, cycle log, daily summary, energy dashboard |
 | [Configuration](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/CONFIGURATION.md) | Every wizard screen and option, reconfigure, bivalent / hybrid, cookbook |
 | [Entities](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/ENTITIES.md) | Sensors, binary sensors, services, repairs |
+| [P1/P2 MQTT bridge](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/P1P2.md) | Setup with the bridge instead of ESPAltherma, entity map, hybrid, field settings |
+| [Reports](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/REPORTS.md) | Week / month / year / season reports, comparisons, degree days |
+| [Building](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/BUILDING.md) | Heat loss (UA), peak load, W/m², home profile, thermal battery, turnover point, the Building card |
 | [Alerts](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/ALERTS.md) | Every alert, delivery, quiet hours, templates |
 | [Machine learning](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/ML.md) | Quality score, baseline, adaptive thresholds, clustering |
 | [Troubleshooting](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/TROUBLESHOOTING.md) | No cycles, wrong COP, empty cards, logs |

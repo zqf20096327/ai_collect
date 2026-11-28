@@ -7,7 +7,7 @@
 
 TextWarden is a free, open-source grammar checker and writing assistant for macOS. It checks English spelling, grammar, punctuation, and style while you type.
 
-**Nothing you type is sent anywhere.** Your writing never leaves your Mac: not for grammar checking, not for AI features, and not for analytics. There is no account to create and no subscription.
+**Your writing stays on your Mac by default.** The bundled grammar engine works offline and Apple Intelligence runs on-device. There is no account to create and no subscription.
 
 <p align="center">
   <img src="Assets/textwarden_logo.svg" alt="TextWarden macOS grammar checker logo" width="180" height="180">
@@ -24,7 +24,7 @@ TextWarden is a free, open-source grammar checker and writing assistant for macO
 
 ## Why TextWarden?
 
-- **Your writing stays on your Mac:** Grammar checks run locally with [Harper](https://github.com/Automattic/harper), and optional AI features use Apple Intelligence on your Mac. TextWarden never uploads your text or prompts.
+- **On-device proofreading:** Choose the bundled Harper engine or a local LanguageTool server in **Preferences → Grammar**. Optional AI features use Apple Intelligence on your Mac. The default setup works offline.
 - **Works in many Mac apps:** Apple Mail, WeChat, and Firefox are a few of the [supported apps](#supported-apps).
 - **Fast feedback:** TextWarden underlines errors when an app provides the location of each word. In apps without word locations, use the [optional floating pill](docs/SCREENSHOTS.md#the-floating-pill) to review suggestions.
 - **A rewrite without leaving your app:** Improve selected text using your preferred writing style, then review the changes before applying them.
@@ -42,7 +42,7 @@ TextWarden is a free, open-source grammar checker and writing assistant for macO
 
 ## Features
 
-- Real-time English grammar, spelling, punctuation, capitalization, and word-choice suggestions
+- Real-time grammar and spelling suggestions in English with Harper or in languages supported by your local LanguageTool server
 - One-click corrections and a Fix All command for clear-cut errors
 - American, British, Canadian, Australian, and Indian English dialects
 - Custom vocabulary, the macOS learned-word dictionary, and optional word lists for technical terms, names, brands, abbreviations, and slang
@@ -108,9 +108,13 @@ See the [Configuration Guide](CONFIGURATION.md) for every setting and the [Troub
   <em>General settings · Check that Accessibility permission is granted before you start typing.</em>
 </p>
 
+### Choose a grammar engine
+
+**Harper** checks English offline and is ready on first launch. For multilingual proofreading, open **Preferences → Grammar**, choose **LanguageTool**, and expand **Set up a local server**. It gives you the Homebrew commands to run on your Mac. Keep the address at `http://localhost:8081` and select **Test Connection**. Leave **Writing language** on **Automatic** to detect each text and use your existing dialect for English. [LanguageTool setup and shared preferences](CONFIGURATION.md#grammar-engine)
+
 ## Browser Extension (Preview)
 
-The extension adds precise underlines and TextWarden’s writing tools to Chrome, Brave, Firefox, Zen, and Safari. Your writing stays on your Mac. Google Docs and complex web editors are not supported yet.
+The extension adds precise underlines and TextWarden’s writing tools to Chrome, Brave, Firefox, Zen, and Safari. It uses the grammar engine selected in TextWarden. Google Docs and complex web editors are not supported yet.
 
 <p align="center">
   <a href="docs/screenshots/firefox-underline.webp">
@@ -147,9 +151,11 @@ Click the toolbar feather on a page to start checking. To draft from an instruct
 
 ## How It Works
 
-After you grant permission, TextWarden reads the text field you are typing in and checks it locally with the bundled Harper grammar checker. Suggestions appear as underlines or in a small floating indicator beside the app. If you enable **Ignore selected languages**, TextWarden uses local language detection to skip English grammar checks only in passages it identifies confidently as one of your selected languages.
+After you grant permission, TextWarden reads the text field you are typing in and checks it with the grammar engine selected in Preferences (Harper by default). Suggestions appear as underlines or in a small floating indicator beside the app. If you enable **Ignore selected languages**, TextWarden hides grammar suggestions in passages it confidently identifies as one of those languages.
 
-When Apple Intelligence features are enabled, TextWarden gives the current text or selection to Apple's on-device AI. TextWarden does not operate a grammar or AI server.
+Both engines check up to **100,000 UTF-16 units** per native text field, browser-extension editor, or Sketch Pad document. Most letters count as one unit. Some emoji count as several. Above the limit, checking pauses and your writing stays intact. Local LanguageTool checks eligible drafts in parts of up to 20,000 units by default. For off-device servers, that setting limits the whole document and oversized drafts stay on your Mac. [Grammar checking limits](CONFIGURATION.md#how-much-text-can-textwarden-check)
+
+When Apple Intelligence features are enabled, TextWarden gives the current text or selection to Apple's on-device AI. With LanguageTool selected, TextWarden sends the current text to the server saved in Grammar settings.
 
 ## Supported Apps
 
@@ -196,11 +202,13 @@ Website editors vary, especially editors with formatting controls. Before TextWa
 
 Terminal apps are paused by default because command output and source code produce poor grammar-checking results.
 
-## Privacy: Nothing You Write Leaves Your Mac
+## Privacy
 
-TextWarden does not send your writing anywhere. It has no cloud grammar service, remote AI model, analytics, telemetry, advertising, or automatic crash reporting. Your text, AI prompts, corrections, custom vocabulary, settings, usage statistics, logs, and diagnostic reports stay on your Mac.
+TextWarden’s default configuration checks your writing on this Mac. TextWarden has no account, analytics, telemetry, advertising, or automatic crash reporting.
 
-Grammar checks, language detection, and readability scores run inside TextWarden. Optional AI features run on your Mac through Apple Intelligence. Nothing is uploaded for processing.
+Harper grammar checks, language detection, and readability scoring run inside TextWarden. Optional AI features run on your Mac through Apple Intelligence.
+
+Selecting **LanguageTool** sends the text being checked to your configured server. We recommend keeping the default localhost address. Your custom dictionary and macOS learned words stay local to the app and the system. See [Grammar engine setup and preferences](CONFIGURATION.md#grammar-engine).
 
 If you enable update checks, TextWarden downloads release information from GitHub. The update check does not upload your writing, prompts, usage data, logs, or diagnostics.
 
@@ -208,7 +216,7 @@ Logs can contain parts of your writing, especially with Debug or Trace logging e
 
 ## Known Limitations
 
-- Grammar checking is English-only. Language detection can suppress checks for 69 selected non-English languages, but it does not proofread or translate them. Very short or ambiguous passages remain checked when detection is uncertain.
+- Harper checks English. LanguageTool checks the languages supported by your server. Language detection can suppress suggestions for 69 selected non-English languages. Very short or ambiguous passages remain eligible for checking.
 - Some custom text editors do not give macOS enough information for accurate underlines or safe corrections.
 - A correction can remove formatting in apps that only let TextWarden replace the entire text field.
 - Apple Intelligence style and composition features are unavailable on Intel Macs and on macOS releases before 26.

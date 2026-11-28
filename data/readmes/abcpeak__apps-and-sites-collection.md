@@ -885,7 +885,8 @@ Enjoy 🤩
 ### 🎶Music Player 音乐播放软件
 
 - [Audacious](https://audacious-media-player.org) (Linux, BSD derivatives, macOS and Windows) open source audio player，2025年还在更新
-- ![GitHub Repo stars](https://img.shields.io/github/stars/monochrome-music/desktop-app) [Monochrome](https://github.com/monochrome-music/desktop-app/) (Windows, Android, iOS) 
+- ![GitHub Repo stars](https://img.shields.io/github/stars/monochrome-music/desktop-app) [Monochrome](https://github.com/monochrome-music/desktop-app/) (Windows, Android, iOS)
+- ![GitHub Repo stars](https://img.shields.io/github/stars/qier222/YesPlayMusic) [YesPlayMusic](https://github.com/qier222/YesPlayMusic) (macOS, Windows, Linux)
 - [Elisa（KDE出品）](https://apps.kde.org/elisa) 嵌入到文件中的歌词显示，不支持LRC歌词文件
 - ![GitHub Repo stars](https://img.shields.io/github/stars/DeaDBeeF-Player/deadbeef) [DeaDBeeF Player](https://github.com/DeaDBeeF-Player/deadbeef)
 - ![GitHub Repo stars](https://img.shields.io/github/stars/strawberrymusicplayer/strawberry) [🍓 Strawberry Music Player](https://github.com/strawberrymusicplayer/strawberry) Clementine的升级版、专为无损发烧友设计
@@ -1283,6 +1284,4 @@ Enjoy 🤩
 
 ### 📑Note Taking 笔记软件
 
-> 所见即所得（WYSIWYG）编辑器：Marktext、Typora、Obsidian、VS Code（需安装插件）和思源（Siyuan）。本地编辑工具：Typora、Visual Studio Code、Notepad++、Obsidian和Trilium。富文本编辑器（如Word、OneNote）也支持所见即所得。Obsidian、Joplin、Logseq和Typora都扩展了Markdown语法。Typora和Obsidian在Markdown编辑上存在缺陷，如手动换行和某些LaTeX符号无法。
-
-- ![GitHub Repo 
+> 所见即所得（WYSIWYG）编辑器：Marktext、Typora、Obsidian、VS Code（需安装插件）和思源（Siyuan）。本地编辑工具：Typora、Visual Studio Code、Notepad++

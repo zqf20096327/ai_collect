@@ -29,24 +29,27 @@ For most users, setup is three steps: install the server, run `doctor`, and conn
 - Optional Tesseract executable on `PATH` for OCR.
 - Optional `@huggingface/transformers@4.2.0` peer dependency for semantic retrieval.
 
-I do not have an Apple or Linux machine for direct local validation. GitHub Actions runs those platforms in a separate nonblocking workflow whose failures remain visible instead of being hidden by the Windows release result. Node.js 18 and 20 are not supported. The server uses the stable MCP TypeScript SDK v2 packages, pinned at 2.0.0, whose server package requires Node.js 20 or newer. This project deliberately tests and supports the active Node.js 22 and 24 release lines.
+Windows release checks run on Node.js 22 and 24. GitHub Actions runs macOS and Linux tests in a separate best-effort workflow.
 
 ## Quick Windows install
 
 IMPORTANT: PDF Decompiler MCP can access only files inside directories configured with `--allow-root` by default. Add every directory the client needs, or requests outside those roots will be denied. The `--unrestricted-local-access` flag or `PDF_DECOMPILER_UNRESTRICTED_LOCAL_ACCESS=true` grants broad local-file access and should be enabled only intentionally. Configured deny roots still take precedence.
 
-Paste this complete block into PowerShell. It installs Node.js 24 LTS, Tesseract OCR, and PDF Decompiler MCP 3.0.0 from the verified GitHub Release package. Replace the final path with the folder containing the PDFs you want the server to access.
+Install Node.js, then run these PowerShell commands. Replace `C:\Documents\PDFs` with the folder you want to give the server access to. [Node.js 24.x Windows MSI](https://nodejs.org/download/release/latest-v24.x/)
 
 ```powershell
-winget install --id OpenJS.NodeJS.LTS --exact --source winget --accept-package-agreements --accept-source-agreements
-winget install --id UB-Mannheim.TesseractOCR --exact --source winget --accept-package-agreements --accept-source-agreements
-$env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
-npm.cmd install --global "https://github.com/noobieisgod/PDF-Decompiler-MCP/releases/download/Release_V3.0/pdf-decompiler-mcp-3.0.0.tgz"
+npm.cmd install --global "https://github.com/noobieisgod/pdf-decompiler-mcp/releases/download/v3.2.0/pdf-decompiler-mcp-3.2.0.tgz"
 (Get-Command pdf-decompiler-mcp.cmd).Source
 pdf-decompiler-mcp.cmd doctor --cache-mode none --allow-root "C:\Documents\PDFs"
 ```
 
-The path command prints the installed executable location. The doctor command verifies Node.js, the selected folder, server startup, cache initialization, and optional Tesseract availability without starting the MCP stdio loop. Replace `C:\Documents\PDFs` with your folder. Use the printed executable path if a desktop app cannot find `pdf-decompiler-mcp.cmd` by name.
+The path command prints the installed executable location. Use it if a desktop app cannot find `pdf-decompiler-mcp.cmd` by name. The `doctor` command checks startup, cache initialization, and Tesseract availability.
+
+For image-only scans, install Tesseract and restart the desktop app so it picks up the updated `PATH`. Run `tesseract --version` in a new PowerShell session to confirm installation.
+
+```powershell
+winget install --id UB-Mannheim.TesseractOCR --exact --source winget --accept-package-agreements --accept-source-agreements
+```
 
 ## Connect a Windows desktop app
 
@@ -58,7 +61,7 @@ Use Codex mode for this local STDIO server. Ordinary Chat mode does not expose l
 2. Open **Settings**, select **MCP servers**, then select **Add server**.
 3. Enter `pdf-decompiler-mcp`, choose **STDIO**, and use `pdf-decompiler-mcp.cmd` as the command.
 4. Add `--allow-root` and the absolute folder containing your PDFs as arguments, for example `C:\Documents\PDFs`.
-5. Save the server, select **Restart**, switch to **Codex**, then type `/mcp` in a new task to confirm that all seven tools are available.
+5. Save the server, select **Restart**, switch to **Codex**, then type `/mcp` in a new task to confirm that the server's tools are available.
 
 You can configure the same server from Codex CLI instead:
 
@@ -78,9 +81,9 @@ See the official [ChatGPT and Codex MCP guide](https://learn.chatgpt.com/docs/ex
 
 ### Claude Windows desktop app
 
-Claude Desktop can install the prebuilt MCPB extension without the global npm installation.
+The preview MCPB bundles Windows x64 dependencies. Its server passed protocol checks, and installation in Claude Desktop is unverified.
 
-1. Download [`pdf-decompiler-mcp-3.0.0.mcpb`](https://github.com/noobieisgod/PDF-Decompiler-MCP/releases/download/Release_V3.0/pdf-decompiler-mcp-3.0.0.mcpb).
+1. Download [`pdf-decompiler-mcp-3.2.0.mcpb`](https://github.com/noobieisgod/pdf-decompiler-mcp/releases/download/v3.2.0/pdf-decompiler-mcp-3.2.0.mcpb).
 2. Open **Settings**, select **Extensions**, then open **Advanced settings**.
 3. Select **Install Extension**, choose the downloaded MCPB file, and select the folders Claude may access when prompted.
 4. Start a new conversation. If the tools do not appear, fully quit and reopen Claude Desktop, then check the **Connectors** menu beside the chat input.
@@ -99,13 +102,14 @@ node src/index.mjs --allow-root C:\path\to\pdfs
 
 The server uses stdio. Protocol messages are written to stdout and diagnostics are restricted to stderr.
 
-## Seven composable tools
+## Eight composable tools
 
 | Tool | Purpose |
 |---|---|
 | `pdf_open` | Validate, decompose, index, resume, or load an exact PDF generation. |
 | `pdf_document_info` | Report metadata, decomposition, diagnostics, cache state, leases, and resource lifetime. |
 | `pdf_search` | Search with deterministic BM25, exact phrase matching, optional semantic retrieval, or reciprocal-rank fusion. |
+| `pdf_search_documents` | Rank cited keyword or phrase matches across two to eight open PDFs. |
 | `pdf_get_pages` | Return selected cited elements as structured data or Markdown in text, balanced, or fidelity mode under explicit budgets. |
 | `pdf_get_element` | Resolve one element, including bounded table slices, only in its expected extraction generation. |
 | `pdf_render_page` | Render a bounded page or crop as PNG or JPEG, returned inline only by explicit request. |
@@ -144,7 +148,7 @@ The legacy `extract_pdf_content` tool has been removed and is not aliased. See [
 
 Every element, citation, asset, render, canonical export, and `pdf-decompiler://` resource URI carries the extraction fingerprint. A reference from another generation returns a structured stale-reference error. Active cached generations are immutable and protected by leases during retrieval, rendering, rebuilds, deletion, and eviction.
 
-Canonical format version 4 and extraction revision 6 preserve displayed-page geometry and invalidate earlier canonical cache entries. Public bboxes use PDF points after CropBox and rotation, with a top-left origin. Link text is string or null, internal destinations are structured, and annotation subtype, content, geometry, authorship, dates, color, flags, and reply provenance are retained where available. Blocks represent headings, text, ordered or unordered lists, and code independently from native or OCR origin. Image-region OCR references its canonical figure. Page OCR reports accepted, partial, rejected, or not-attempted region status, and rejected text is not indexed or returned. Reading-order, table, OCR-confidence, and link-overlap thresholds are named internal heuristics, not public constants.
+Canonical format version 4 and extraction revision 26 preserve displayed-page geometry, recover tagged table cells, order native vertical Japanese columns, and validate multilingual OCR on upright and rotated scans. Earlier extraction caches are regenerated. Public bboxes use PDF points after CropBox and rotation, with a top-left origin. Link text is string or null, internal destinations are structured, and annotation subtype, content, geometry, authorship, dates, color, flags, and reply provenance are retained where available. Blocks represent headings, text, ordered or unordered lists, and code independently from native or OCR origin. Image-region OCR references its canonical figure. Page OCR reports accepted, partial, rejected, or not-attempted region status, and rejected text is not indexed or returned. Reading-order, table, OCR-confidence, and link-overlap thresholds are named internal heuristics, not public constants.
 
 Raster and vector content share one bounded PDF.js operator inspection. Vector bounds may be conservative and are labeled exact, approximate, or unknown. Meaningful vector-only pages are never blank. Uncertain visual pages emit `visual_unknown` and expose a deferred, budgeted, generation-bound render without eager full-page rendering during decomposition.
 
@@ -167,6 +171,8 @@ Completion fields are independent. `documentComplete` means every PDF page is ca
 BM25 full-text retrieval is local, deterministic, available offline, and indexes normalized element text, positions, metadata, and outline entries.
 
 `pdf_get_pages` defaults to structured output. With `outputFormat: "markdown"`, paged Markdown appears once in `structuredContent.data.markdown`. Set `citationDetail: "compact"` to keep exact element references and bounding boxes while sharing the document and extraction identifiers across citations. Tables may use compact previews. `pdf_get_element.tableSelection` uses one-based inclusive row and column ranges for bounded full-table retrieval, with optional repeated canonical header context across continuations.
+
+For a single table value, pass the table's element ID and a selection such as `{"rowStart":5,"rowEnd":5,"columnStart":2,"columnEnd":3}`. This returns the label and value in those columns with their cell boxes and matching header context.
 
 A complete-document Markdown resource is available for complete generations. It always uses full tables, is generated atomically, and is checksum verified before publication. Configurable hard bounds cover bytes, serialization time, working buffer, elements, table rows, table cells, and derived-cache entry size. Complete exports fail rather than truncate. Their serializer fingerprint contains only settings that affect full-export bytes or security, so a Markdown-only change does not repeat canonical extraction and compact preview tuning does not invalidate an unchanged full export.
 
@@ -248,15 +254,15 @@ The [`evaluation/`](evaluation/) corpus adds two licensed real-world PDFs coveri
 
 CI requires Node.js 22 and 24 on Windows for extraction, geometry, security, cache, packaging, MCP, and available OCR validation. macOS, Linux, and remote Linux OCR jobs remain configured as best-effort coverage. Unexecuted platform-specific behavior is reported as unverified. Tests run only where the host supports drive casing, UNC paths, symlinks, junctions, ACLs, permission denial, process monitoring, and atomic filesystem semantics.
 
-The official MCP TypeScript client 2.0.0 passes the automated protocol suite. MCP Inspector CLI 2.0.0 completes JSON `tools/list` over stdio and exposes all seven input and output schemas. Other Inspector behaviors and external desktop clients remain explicitly partial or untested in [`docs/CLIENT-COMPATIBILITY.md`](docs/CLIENT-COMPATIBILITY.md).
+The official MCP TypeScript client 2.4.0 passes the automated protocol suite. Codex app-server 0.144.4 exercised the packaged server over stdio. See the tested behaviors and desktop UI limitations in [`docs/CLIENT-COMPATIBILITY.md`](docs/CLIENT-COMPATIBILITY.md).
 
 Benchmark output reports one observed cold open, warm open, and search measurement with fixture and runtime details. It does not claim a median or universal latency, accuracy, or token savings. See [`docs/BENCHMARKING.md`](docs/BENCHMARKING.md).
 
 ## Packaging and release status
 
-The repository can build and inspect an npm tarball and MCPB bundle, generate SHA-256 checksums, and produce an SPDX SBOM without publishing. The current supported installation uses the verified GitHub Release tarball or MCPB extension. `package.json` remains private, so `npx pdf-decompiler-mcp` is not advertised until npm publication is separately authorized and completed. Package-name availability and ownership must be checked immediately before that action. A name conflict must be reported and must not trigger an automatic rename or publication under another name.
+The repository can build and inspect an npm tarball and MCPB bundle, generate SHA-256 checksums, and produce an SPDX SBOM without publishing. GitHub Releases provides the verified npm tarball and a Windows x64 MCPB preview. `package.json` remains private. npm registry publication requires separate authorization and an npm name ownership check.
 
-Relicensing and publication remain gated by the ownership, provenance, dependency, native binary, MuPDF, PDF.js, OCR, fixture, bundled asset, model, tokenizer, notice, source-distribution, npm-content, MCPB-content, and SBOM review in [`docs/PROVENANCE.md`](docs/PROVENANCE.md). See [`docs/RELEASE.md`](docs/RELEASE.md) for the complete release gate.
+See [`docs/PROVENANCE.md`](docs/PROVENANCE.md) for the ownership confirmation and MuPDF source archive, and [`docs/RELEASE.md`](docs/RELEASE.md) for release verification.
 
 ## Documentation
 

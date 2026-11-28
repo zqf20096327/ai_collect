@@ -25,7 +25,7 @@ Performance captures record callback timing and workspace updates locally. Enabl
 
 Unread session badges and the floating “new messages” control count AI responses only. User messages, tools, activity, system notices, errors, and empty streaming placeholders do not increase the count. Opening an unread session takes you to its first unread reply and marks the captured updates reviewed; a blue-tinted unread divider remains visible for that visit. A session you already viewed since Herm launched reopens where you left it instead; the divider still marks the first unread reply. The Bot picker counts unread sessions per Bot in a red badge, with a plus sign when the available session inventory is incomplete. Scrolling to the latest reply clears the floating count.
 
-The session list shows the unread count only when the leading slot has no approval, question, running, or error indicator. An unseen failed turn shows a red triangle there, including in All profiles. Opening the conversation acknowledges the history warning and retains the error details in the transcript.
+The session list keeps unread counts and status icons in a narrow leading column so titles have more room. The unread count appears only when there is no approval, question, running, or error indicator. An unseen failed turn shows a red triangle there, including in All profiles. Opening the conversation acknowledges the history warning and retains the error details in the transcript.
 
 [![Herm driving a shared browser with a live agent cursor](docs/media/browser-demo-poster.webp)](docs/media/browser-demo.mp4)
 
@@ -624,6 +624,8 @@ refreshes both GitHub and repository data. Hide the rail to give the conversatio
 its full width.
 
 Session list spinners follow Hermes’ live execution state and refresh every ten seconds while the sidebar is visible, including unopened sessions for the selected bot. Recent writes alone do not indicate running work; the next live refresh clears missed completion events.
+Approvals, clarification questions, and secure input requests appear in the
+chat that owns them, including a bot's main chat under **Bots**.
 
 The empty chat centers the orb, introductory text, and composer together. Once a message appears, the welcome fades in place and the composer glides to the bottom. Transitions respect Reduce Motion and motion-free skins.
 
@@ -693,11 +695,13 @@ Bot rail and Bot menu.
 
 Drag a conversation within **Pinned** to set its saved order. Recents and
 Projects list conversations by last update. Hover over a project pill to see
-its repository path.
+its repository path. Session rows keep unread counts, approvals, and running
+spinners in a compact column so titles stay aligned.
 
 The bold vertical ellipsis beside **Chat tiles** lets you choose **Bot menu** or **Bot rail**.
 Horizontal and vertical three-dot menu icons use the same heavier weight across Herm.
 Bot rail replaces the picker above the session list with a wider column and roomier rows for bot avatars and badges.
+The ring around a working Herm face spins in both the Bot rail and the conversation, unless Reduce Motion or a motion-free theme is enabled.
 Click an avatar to switch bots, or choose the **All** tile at the top to see
 sessions across profiles. Scroll to see more avatars and drag them to reorder the rail.
 As in the picker, holding a dragged bot near or past the top or bottom of the list
@@ -752,7 +756,7 @@ Chat keeps unsent text, attachments, context, and reply quotes with each session
 while Herm is open. Switch sessions, pages, or bots and return to continue your
 draft. Drafts are separate for each bot/profile and are cleared when Herm quits.
 Drafts are saved during navigation; typing continues to update only the composer.
-Short drafts keep the composer compact; it grows as text wraps.
+Short drafts keep the composer compact; it grows with wrapped and explicit lines and shrinks as text is removed.
 In narrow chat panes, the composer toolbar wraps so the model, quota, context,
 and send controls remain visible.
 Typing a leading `/` immediately opens the command menu while Hermes loads its commands.
@@ -867,9 +871,4 @@ Selected pull request and issue cards use a themed fill and outline. Wide pull r
 - Open pull requests for the session's repository, with check status, review state, blockers, and deep links. The **Merged** filter includes the repository's merged PRs from the last 14 days, including PRs by other contributors; unavailable merged history is reported without hiding open PRs.
 - If a repository's open pull request list only partly loads, the session and attached-repository fallback keep the retrieved rows and show a warning. A complete refresh clears the warning.
 - The session header shows Pull Requests only when the session is connected to a project or repository.
-- Pull request filters adapt to narrow panes with a compact selection menu; session search stays in the full-width first row, matching the Issues layout.
-- Pull request and issue headers provide one GitHub open button; the actions menu keeps editing and Copy link.
-- Summary, Changes, and Reviews tabs keep their full clickable area when the detail header shares the window title row.
-- Reviews groups thread filters and feedback in clear sections, with an editor prompt, Markdown preview, and character limit.
-- Newly opened diff files start at the left edge, with source visible beside the line-number gutter.
-- The Changes tab centers its 
+- Pull request filters adapt to narrow panes with a compact selection menu; session search stays in the full-width first r

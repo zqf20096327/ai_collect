@@ -74,8 +74,8 @@ Found something wrong? Open an issue or a pull request — **removal is as valid
 - [Robotics & Physical](categories/robotics-physical.md) — 11 entries
 - [Finance & Trading](categories/finance-trading.md) — 11 entries
 - [Compliance & Legal](categories/compliance-legal.md) — 7 entries
-- [Content Moderation](categories/content-moderation.md) — 16 entries
-- [Related Practices / Discussions](categories/related-practices-discussions.md) — 114 entries
+- [Content Moderation](categories/content-moderation.md) — 17 entries
+- [Related Practices / Discussions](categories/related-practices-discussions.md) — 115 entries
 
 ### Open categories still being seeded
 

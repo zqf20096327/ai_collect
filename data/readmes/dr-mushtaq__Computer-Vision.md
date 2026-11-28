@@ -341,6 +341,7 @@ explore transformer architecture in the context of computer vision and learn how
 | [**4-Logistic Regression Training Gradient Descen**](https://coursesteach.com/mod/page/view.php?id=10670)| [1](https://drive.google.com/file/d/1enR0IXMgAFYIC6SfPgIHzZTr9DVfoaxd/view?usp=sharing)[-2](https://youtu.be/o0u7KnKbxpU?si=arXPS3W34NR23mcH)|[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
 | [**5-Mini-Batch Gradient Descent**](https://coursesteach.com/mod/page/view.php?id=10670)| [1](https://drive.google.com/file/d/110HfFG8x-P4sUJvoKU3bdgXtcs3Lhirw/view?usp=sharing)[-2](https://youtu.be/ISeqjXjurek?si=RPn6aV2SpJQOeBiw)|[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
 | [**6-Softmax and Multi-Class Classification**](https://coursesteach.com/mod/page/view.php?id=10670)| [1](https://drive.google.com/file/d/1F94nN3OHP-ta9rfK5Sd4SofVARbqusd8/view?usp=sharing)[-2](https://youtu.be/Y-89hvTW6Hc?si=iMc-8yLUAoX0kM5z)|[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
+| [**7-Support Vector Machines**](https://coursesteach.com/mod/page/view.php?id=10670)| [1](https://drive.google.com/file/d/184qED1e8Uw7mUW-VdoY15ToHbshY8X3G/view?usp=sharing)[-2](https://youtu.be/Y-89hvTW6Hc?si=iMc-8yLUAoX0kM5z)|[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/dr-mushtaq/Computer-Vision/blob/main/notebooks/Unit%203%20-%20Vision%20Transformers/transfer-learning-image-classification.ipynb)|---|---|
 
 </details>
 
@@ -491,13 +492,4 @@ delve into the realm of zero-shot learning in computer vision, covering aspects 
 |[**✅5- AI-ML-Roadmap-from-scratch**](https://github.com/Rishabh-creator601/Books/tree/master)|A curated collection of books and references for Computer Vision, Machine Learning, Deep Learning, NLP, Python, and more.
 |[**✅6- Dive into Deep Learning**](https://d2l.ai/)|Antonio Torralba, Phillip Isola, and William Freeman|---|
 |[**✅7- 2026_KFCA_Computer_Vision**](https://github.com/KAUST-Academy/2026_KFCA_Computer_Vision/tree/master)|Antonio Torralba, Phillip Isola, and William Freeman|---|
-|[**✅8- Comprehensive Study Resources **](https://github.com/Rishabh-creator601/Books)|A curated collection of books and references for Computer Vision, Machine Learning, Deep Learning, NLP, Python, and more.|---|
-
-
-|---|
-
-## 🔹Chapter4: - **List of Computer Vision Model**
-| Category | Models | Notes |
-|---|---|---|
-| **Classification** | AlexNet, VGG, ResNet, DenseNet, EfficientNet, ViT 🔴🔵, Swin Transformer 🔴🔵, ConvNeXt 🔵 | Image classification (CNNs and Transformers) |
-| **Object Detection** | R-CNN, Fast R-CNN, Faster R-CNN, YOLO, SSD, Ret
+|[**✅8- Comprehensive Study Resources **](https://github.com/Rishabh-creat

@@ -141,8 +141,7 @@ free hosted MCP server (`https://global-law.lexifina.com/mcp`), which adds:
   125 (Supreme Court judgments, live), and its Acts are read from Lexifina's record too.
 
 Lexifina is not the official publisher, and its record is not live. Lexifina rechecks each country against
-its official source from time to time; on 2026-11-26 its own freshness report counted 338 of 383
-national bodies of law as not checked in the last 7 days. Every answer from it names
+its official source from time to time, so the record can be days or weeks behind. Every answer from it names
 Lexifina as the source, links the official publisher's page and says how far the record goes. Check the official
 text before you rely on it.
 
@@ -354,7 +353,7 @@ OFF = the source's terms need the operator's permission, so it is off by default
 | `get_legislation_toc(jurisdiction, id, keyword?)` | Structure of a law, with provision labels. |
 | `get_legislation_provision(jurisdiction, id, provision)` | One article / section / regulation. |
 | `get_legislation_text(jurisdiction, id, max_chars=60000, offset=0)` | Full consolidated text, pageable. |
-| `get_law_on_date(provision, date="today", jurisdiction?)` | A provision's text as in force on a date (past dates too), with the law that last changed it. Takes a citation such as "Art. 1 GG" or a path. From Lexifina's record (not the official publisher). |
+| `get_law_on_date(provision, date="today", jurisdiction?, max_chars=60000, offset=0)` | A provision's text as in force on a date (past dates too), with the law that last changed it. Takes a citation such as "Art. 1 GG" or a path. From Lexifina's record (not the official publisher). |
 | `get_law_history(provision, jurisdiction?, date_a?, date_b?)` | Every law that changed a provision, or the word-by-word change between two dates. From Lexifina's record (not the official publisher). |
 | `report_bug(note?)` | Prepares a bug report about Fontes. You see it first; it is sent only if you confirm. See [docs/PRIVACY.md](docs/PRIVACY.md). |
 
@@ -614,4 +613,4 @@ source; everything else is our own spacing. `list_jurisdictions` returns the sam
 | jp | Case law: 裁判所 裁判例検索 (courts.go.jp), NOT wired in, search down since 2026-11-05 (e-Gov has no case law) | Not reviewed | Unknown | Not stated | None | Unknown |  |
 | jp | e-Gov 法令検索 / 法令API Version 2 (Digital Agency) (laws.e-gov.go.jp) | Public Data License 1.0 (公共データ利用規約 第1.0版, CC BY 4.0-compatible; attribution required, mark edits) per e-Gov terms. Statutes are also outside copyright (Copyright Act art. 13) | Yes | Not stated | None | Unknown (not in the OpenAPI spec); 1 s spacing, no 429 seen in ~25 requests (2026-11) |  |
 | kg | Constitutional Court of the Kyrgyz Republic (constsot.kg) | None stated (footer: © Constitutional Court of the Kyrgyz Republic); court acts are official documents | Unknown | Not stated | None | Unknown; 1.5 s spacing, no 429 seen in ~20 requests (2026-11) |  |
-| kh | Council for the Development of Cambodia (CDC): Laws and Regulations (cdc.gov.kh) | Unknown (no terms of use publ
+| kh | Council for the Development of Cambodia (CDC): Laws and Regulations (cdc.gov.kh) | Unknown (no terms of use published) | Unknown | Not stated | None | Unknown

@@ -20,6 +20,29 @@
 
 ![The 12 phases from zero to production, with topic counts](assets/learning-path.svg)
 
+## Play: AI On-Call
+
+<p align="center">
+  <a href="https://mernstackdev.com/ai-roadmap/play/"><img src="assets/play/ai-on-call.png" alt="AI On-Call: a terminal, a failing chatbot, and service levels in red" width="100%"/></a>
+</p>
+
+A free browser game built on these lessons. You are the on-call AI engineer and something in production just broke: a support bot is giving wrong answers, or an agent burned the budget overnight. You fix it from a terminal.
+
+| Command | What it does |
+|---|---|
+| `logs` | lists the requests that are failing |
+| `trace 4812` | follows one request through the pipeline and shows where it went wrong |
+| `set chunk_size 400` | stages a change |
+| `replay` | tests the staged settings on saved requests |
+| `deploy` | ships the fix, once every service level is green |
+
+- **Real failure modes.** Oversized chunks, product codes that meaning-based search cannot find, a temperature that invents numbers, an agent with no stop rule, retry storms, prompts that grow every step.
+- **More than one answer.** Each incident has several valid fixes at different costs. Fixing one cause is never enough, and turning every setting up fails on cost.
+- **No model, no API key.** Incidents are fixed simulations with teaching numbers (`scripts/site/play/incidents.js`), so the same fix always gives the same score.
+- **A guided drill, ten badges, XP and ranks.** Progress is saved in your browser.
+
+**[Play it](https://mernstackdev.com/ai-roadmap/play/)** · [How to add an incident](docs/ai-on-call.md)
+
 ## Start in 5 minutes
 
 You need Python 3.10 or newer (CI runs 3.12) and git.

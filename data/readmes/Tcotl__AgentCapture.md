@@ -290,6 +290,8 @@ curl -fsSL https://raw.githubusercontent.com/Tcotl/AgentCapture/main/scripts/ins
 
 The installer auto-detects Linux / macOS and x86_64 / aarch64, prefers Docker, and falls back to a native venv + uvicorn deployment (registers a systemd service on Linux). Flags: `--docker`, `--native`, `--port`, `--dir`, `--admin-password`, `--no-start`, `--dry-run`.
 
+A native install run as root registers the service under a dedicated system account (`agentcapture`) in a hardened unit: no privilege gain, read-only system directories, a private tmp, and write access to `<install dir>/data` only. Installed by a normal user, it becomes a user service (`systemctl --user`; run `loginctl enable-linger` to keep it running after logout). The initial admin password is written to `<install dir>/.env` and is never printed by the installer.
+
 ## Quick Start
 
 ### Requirements
@@ -314,11 +316,11 @@ chmod +x deploy.sh
 Common flags:
 
 ```bash
-./scripts/scripts/deploy.sh --port 8080
-./scripts/scripts/deploy.sh --admin-password 'admin'
-./scripts/scripts/deploy.sh --platform linux/arm64 --pull
-./scripts/scripts/deploy.sh --reset-data --yes
-./scripts/scripts/deploy.sh --logs
+./scripts/deploy.sh --port 8080
+./scripts/deploy.sh --admin-password 'admin'
+./scripts/deploy.sh --platform linux/arm64 --pull
+./scripts/deploy.sh --reset-data --yes
+./scripts/deploy.sh --logs
 ```
 
 ### Option 2: Docker Compose manually
@@ -328,14 +330,18 @@ cp .env.example .env.docker
 HOST_PORT=4877 docker compose --env-file .env.docker up -d --build
 ```
 
+Set `SECRET_KEY` in `.env.docker` first (`openssl rand -hex 32`): compose refuses to start without it, and the app refuses to start outside dev mode on the shipped example value.
+
 ### Option 3: Local development
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e .
+pip install -r requirements-dev.lock -r requirements-full.lock   # pinned runtime + extras + test tooling, hash-checked
 uvicorn app.main:app --reload --host 0.0.0.0 --port 4877
 ```
+
+Dependencies are locked: `requirements.lock` holds the exact runtime set (with the SHA-256 of every distribution) that Docker and the installers use, `requirements-full.lock` adds the optional extras (site cloning, Metasploit RPC, PostgreSQL, GeoIP), `requirements-dev.lock` the test and lint tools. See the integration guide for regenerating them.
 
 ---
 
@@ -345,10 +351,10 @@ The platform uses a **dual-plane architecture**: the management plane hosts only
 
 **Management plane (default 4877)**:
 
-- **Home**: http://127.0.0.1:4877/
+- **Home**: http://127.0.0.1:4877/ (dev mode only; outside dev the root returns 404 — use the security-path URL below)
 - **Admin login**: http://127.0.0.1:4877/agentcapture/ (default security path; redirects to the login page when unauthenticated)
-- **Big screen**: http://127.0.0.1:4877/admin/big-screen
-- **Honeypot session replay**: http://127.0.0.1:4877/admin/honeypot-sessions
+- **Big screen**: http://127.0.0.1:4877/agentcapture/admin/big-screen
+- **Honeypot session replay**: http://127.0.0.1:4877/agentcapture/admin/honeypot-sessions
 - **Event console**: http://127.0.0.1:4877/console/events (admin session required)
 - **C2 listener API**: http://127.0.0.1:4877/c2/*
 - **Health check**: http://127.0.0.1:4877/healthz

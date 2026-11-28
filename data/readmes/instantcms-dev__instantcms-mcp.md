@@ -115,6 +115,111 @@ INSTANTCMS_MCP_DISABLE=templates,sources node dist/index.js
 - Мета-инструменты (`find_tool`, `get_workflow`) могут упоминать выключенные инструменты — их вызов вернёт ошибку клиента. / Meta tools (`find_tool`, `get_workflow`) may still mention disabled tools — calling them returns a client error. / 元工具（`find_tool`、`get_workflow`）仍可能提及已关闭的工具——调用会返回客户端错误。
 - Фактическое число активных инструментов показывает `get_server_capabilities`. / `get_server_capabilities` reports the actual number of active tools. / `get_server_capabilities` 显示当前实际启用的工具数量。
 
+### Режим `code`: три инструмента вместо 101 (опционально)
+
+Второй режим работы: клиент видит **три** инструмента, а 94 read-only инструмента доступны как функции внутри песочницы. Смысл не в коротком списке, а в том, что ответы справочников обрабатываются **в песочнице**: в контекст модели попадает только то, что напечатал скрипт.
+
+```bash
+INSTANTCMS_MCP_MODE=code node dist/index.js
+```
+
+#### Сколько это экономит
+
+Замер `npm run bench:code` (та же эвристика токенов, что в `token-budget.test.ts`):
+
+| Что                                                          | режим `tools`               | режим `code`              | экономия |
+| ------------------------------------------------------------ | --------------------------- | ------------------------- | -------- |
+| Схема `tools/list` — постоянный оверхед **на каждый запрос** | 101 инструмент, 28 413 ток. | 3 инструмента, 1 038 ток. | **27×**  |
+| Аудит: хуки + контроллеры + события БД                       | 3 вызова, 7 101 ток.        | 1 вызов, 143 ток.         | **50×**  |
+| Поиск: хуки про content + API компонента                     | 2 вызова, 4 592 ток.        | 1 вызов, 139 ток.         | **33×**  |
+| Проектирование: типы полей + структура шаблона               | 2 вызова, 5 308 ток.        | 1 вызов, 174 ток.         | **31×**  |
+| Три сценария вместе                                          | 17 001 ток.                 | 456 ток.                  | **37×**  |
+
+Первая строка важнее остальных: `tools/list` уходит в контекст на каждый запрос сессии, поэтому 28 413 токенов платятся снова и снова, а 1 038 — нет. Ответы инструментов дешевле не становятся — они просто не попадают в историю диалога: их читает скрипт.
+
+#### Как это выглядит на практике
+
+Аудит перед доработкой: какие хуки есть у `content`, сколько контроллеров и сколько событий в БД.
+
+```js
+// аргумент code инструмента run_code
+const hooks = await instantcms.list_hooks({ category: 'content', brief: true, limit: 200 });
+const controllers = await instantcms.list_controllers({});
+const events = await instantcms.list_database_events({});
+
+console.log(
+  'хуков content:',
+  hooks.total,
+  '| контроллеров:',
+  controllers.total,
+  '| событий:',
+  events.totalEvents
+);
+```
+
+```text
+хуков content: 51 | контроллеров: 61 | событий: 95
+```
+
+Весь обмен с моделью — 143 токена. В режиме `tools` те же три вызова стоят 7 101 токен и все три ответа остаются в истории диалога.
+
+Поиск по хукам и API компонента — плюс справка по аргументам генератора:
+
+```js
+const found = await instantcms.search_hooks({ query: 'content' });
+const api = await instantcms.get_component_api({ component_name: 'cmsModel', brief: true });
+console.log(
+  'совпадений:',
+  found.total,
+  '| методов:',
+  api.methods.length,
+  'из',
+  api.methods_page.total
+);
+
+// сигнатуру не помните — спросите схему, а не угадывайте:
+const info = await instantcms.help('scaffold_crud');
+console.log('required:', info.args_schema.required.join(', '), '| группа:', info.group);
+```
+
+```text
+совпадений: 60 | методов: 25 из 141
+required: addon_name, fields | группа: generators
+```
+
+`api_help` — тот же справочник снаружи, без запуска скрипта: `api_help({ query: 'hook' })`, `api_help({ name: 'scaffold_crud' })`, `api_help({ group: 'generators' })`.
+
+#### Что доступно из скрипта
+
+- **94 инструмента** из 100 read-only: справочники, генераторы, проверки. Вызов — обычная функция с `await`: `instantcms.list_hooks({ category: 'content' })`. Аргументы валидируются zod-схемой, ошибка приходит с путём поля.
+- **Запись недоступна.** `maria_execute_query` и другие `safety: write` работают только в режиме `tools`, где каждый вызов одобряется отдельно; из скрипта — понятная ошибка со ссылкой на режим.
+- **Доступ к хосту по умолчанию выключен.** `load_instantcms_project` (файлы, GitHub) и `maria_*` (таблицы БД) включаются `INSTANTCMS_MCP_CODE_ACCESS=host`: 100 инструментов вместо 94. В режиме `code` человек одобряет один `run_code`, а не каждый вызов.
+- **Изоляция.** Скрипт исполняется в отдельном процессе-воркере с QuickJS в WASM: внутри нет `fs`, `net`, `process`, `require`, `fetch`, `setTimeout`. `globalThis` очищается после каждого скрипта, неконфигурируемые остатки ведут к перезапуску воркера; падение воркера сервер переживает.
+- **Лимиты.** 10 с, 200 вызовов API, 8 КБ вывода, 1 МБ на ответ, 64 МБ памяти, стек 256 КБ; очередь из 8 скриптов — превышение даёт мгновенный отказ.
+- **Наблюдаемость.** В ответе есть журнал `calls` (имя, время, размер) и флаги `timed_out` / `output_truncated`.
+- **HTTP.** `INSTANTCMS_MCP_MODE=code node dist/index.js --http` — работает и в stateless, и в `--session`. Без `MCP_HTTP_TOKEN` на не-loopback адресе сервер предупредит в лог: один запрос здесь эквивалентен пачке вызовов.
+- **`INSTANTCMS_MCP_DISABLE` не действует:** набор в режиме `code` определяется манифестом (`safety` / `access`), а не переменной.
+
+Модель угроз песочницы, остаточные риски и требования к эксплуатации — [SECURITY.md](SECURITY.md).
+
+Измерить на своём сценарии: `npm run bench:code` (нужен `npm run build`).
+
+EN: `INSTANTCMS_MCP_MODE=code` exposes three tools (`run_code`, `api_help`, `get_server_capabilities`) instead of 101, and read-only tools become functions inside a QuickJS worker sandbox — intermediate tool output never enters the model context. Measured: schema 28 413 → 1 038 tokens (27×), three typical scenarios 17 001 → 456 tokens (37×).
+
+中文：`INSTANTCMS_MCP_MODE=code` 只暴露三个工具，只读工具变成沙箱内的函数，中间结果不进入模型上下文。实测：工具 schema 28 413 → 1 038 tokens（27×），三个典型场景 17 001 → 456 tokens（37×）。
+
+### Экономные дефолты / Budget defaults / 节省默认值
+
+В режиме `tools` ответы по умолчанию тоже компактнее — это изменение поведения 1.9.0:
+
+| Что              | Было                        | Стало                                                    | Как вернуть прежнее                            |
+| ---------------- | --------------------------- | -------------------------------------------------------- | ---------------------------------------------- |
+| `list_hooks`     | полные описания, 5 035 ток. | `brief: true`: имя, тип, категория — 685 ток.            | `brief: false` или `INSTANTCMS_MCP_BRIEF=full` |
+| Страницы списков | 50 элементов                | 25 (`get_component_api cmsTemplate`: 5 855 → 2 910 ток.) | `limit: 50` или `cursor` из ответа             |
+| Текст ответов    | pretty-print JSON           | компактный JSON (−13…−58% на ответ)                      | `MCP_PRETTY_JSON=1`                            |
+
+Детали, как и раньше, доступны явно: `get_hook_details`, полная страница `get_component_api`, `cursor` в ответе. Ничего не потеряно — просто не платится за то, что не нужно в этом вызове.
+
 ### Docker / Docker / Docker
 
 Публикуемый в GHCR образ (`docker.yml` собирает `linux/amd64` + `linux/arm64` при теге `v*`):
@@ -405,9 +510,9 @@ git push && git push --tags
 - RU: Для небольших ответов читайте `instantcms://hooks/page/first` (50 записей) или `instantcms://components/page/first` (10 записей). Используйте `page.next_cursor` в конце URI следующей страницы. Совсем компактные списки — `instantcms://hooks/summary` и `instantcms://components/summary` (имя, категория/число методов). Прежние полные URI остаются доступны.
 - EN: For smaller responses, read `instantcms://hooks/page/first` (50 entries) or `instantcms://components/page/first` (10 entries). Append `page.next_cursor` to the page URI for the next page. For very compact lists use `instantcms://hooks/summary` and `instantcms://components/summary` (name, category/method count). The existing full URIs remain available.
 - 中文：如需较小响应，请读取 `instantcms://hooks/page/first`（50 条）或 `instantcms://components/page/first`（10 条）。将 `page.next_cursor` 放到下一页 URI 末尾。更紧凑的列表可用 `instantcms://hooks/summary` 与 `instantcms://components/summary`（名称、分类/方法数量）。原有完整 URI 仍可使用。
-- RU: `get_component_api` отдаёт методы страницами (по умолчанию 50): ответ содержит `methods` и `methods_page` с `total` и `next_cursor`. Для полного списка передайте `cursor` из `methods_page.next_cursor` или увеличьте `limit` (максимум 200).
-- EN: `get_component_api` returns methods in pages (50 by default): the response carries `methods` and `methods_page` with `total` and `next_cursor`. For the full list pass `cursor` from `methods_page.next_cursor` or raise `limit` (max 200).
-- 中文：`get_component_api` 分页返回方法（默认 50）：响应包含 `methods` 与 `methods_page`（含 `total` 和 `next_cursor`）。要获取完整列表，请传入 `methods_page.next_cursor` 或提高 `limit`（最大 200）。
+- RU: `get_component_api` отдаёт методы страницами (по умолчанию 25): ответ содержит `methods` и `methods_page` с `total` и `next_cursor`. Для полного списка передайте `cursor` из `methods_page.next_cursor` или увеличьте `limit` (максимум 200).
+- EN: `get_component_api` returns methods in pages (25 by default): the response carries `methods` and `methods_page` with `total` and `next_cursor`. For the full list pass `cursor` from `methods_page.next_cursor` or raise `limit` (max 200).
+- 中文：`get_component_api` 分页返回方法（默认 25）：响应包含 `methods` 与 `methods_page`（含 `total` 和 `next_cursor`）。要获取完整列表，请传入 `methods_page.next_cursor` 或提高 `limit`（最大 200）。
 
 ### Языки инструкций / Instruction languages / 说明语言
 

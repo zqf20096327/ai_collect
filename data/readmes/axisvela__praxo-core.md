@@ -10,7 +10,7 @@
 **An embeddable MIT-licensed agent framework with explicit policy controls,
 checkpoints, and event tracing.**
 
-Build governed agents inside your own product without rebuilding the agent
+PRAXO-CORE (also written praxocore) lets you build governed agents inside your own product without rebuilding the agent
 loop, model abstraction, tool contracts, or execution boundaries. Use your own
 model providers and integrations. AxisVela products are not required.
 
@@ -77,6 +77,10 @@ See the full [implementation directory](docs/languages/index.md) and the
 
 ## Registry and Coding-Agent Entry
 
+- Get started, prerequisites, and installation: [language documentation](https://axisvela.github.io/praxo-core/)
+- [Examples](https://github.com/axisvela/praxo-core/tree/main/language/go/examples): runnable language-specific examples; see each README for prerequisites and verification.
+- [Scenario tutorials](https://github.com/axisvela/praxo-core/tree/main/language/go/Tutorial): read the scope and validation status; source is not portfolio acceptance.
+- [Reference applications](https://github.com/axisvela/praxo-core/tree/main/language/go/application): read the scope and validation status; source is not portfolio acceptance.
 - Registry introduction: [REGISTRY.md](https://github.com/axisvela/praxo-core/blob/main/REGISTRY.md)
 - Machine-readable entry: [llms.txt](https://github.com/axisvela/praxo-core/blob/main/llms.txt) and [llms.md](https://github.com/axisvela/praxo-core/blob/main/llms.md)
 - Coding-agent contract: [docs/getting-started/coding-agents.md](https://github.com/axisvela/praxo-core/blob/main/docs/getting-started/coding-agents.md)
@@ -140,7 +144,7 @@ surface; each language implementation declares its own scope and evidence.
 | Multilingual | Shared specification and independent implementations | Each language's declared vectors and behavior coverage | Selection against that language's limitations; not assumed Go feature parity |
 | Multi-agent | Local subagent delegation | Launch, status, cancel, and optional update suites | Parent-to-child policy/tool-scope narrowing, distributed coordination, and durable orchestration if needed |
 
-See the [test taxonomy](docs/project/test-taxonomy.md) for evidence levels and
+See the [test taxonomy](docs/project/evaluation/test-and-evidence-taxonomy.md) for evidence levels and
 the [consumer starters](docs/getting-started/coding-agents.md) for package-level checks.
 
 One Kernel supports three [integration levels](docs/reference/execution-profiles.md):
@@ -154,9 +158,9 @@ entry points and actual effect boundaries, not by a profile name.
 It is a framework, not a hosted agent service, vector database, model provider,
 or turnkey chat UI. Review the [adoption guide](docs/getting-started/adoption.md),
 [security model](docs/security/index.md), and
-[framework comparison](docs/project/comparison.md) before choosing it.
+[framework comparison](docs/project/evaluation/comparison.md) before choosing it.
 
-## Choose Your Language
+## Runtime Scope and Evidence
 
 Go is the reference implementation. Core implementations share a normative contract in
 [`spec/`](spec/README.md), with language-specific APIs and declared limitations.
@@ -180,11 +184,9 @@ verification are different states. Follow each language's installation
 instructions and [support policy](docs/languages/support.md); do not infer full Go
 feature parity or registry availability from a source tag.
 
-Behavior coverage is tiered separately from contract tier. Agent-capable
-implementations are Go, Python, TypeScript, Java, Rust, R, and C#; extended
-implementations are PHP, C, Fortran, COBOL, Ruby, Elixir, Erlang, C++, and Lua;
-other declared implementations are optional. See the
-[behavior lab](docs/languages/behavior-lab.md) for current coverage.
+Behavior evidence is separate from contract delivery form and has no capability
+tier. The [behavior lab](docs/languages/behavior-lab.md) records scenario-isolated
+or native-suite evidence for the wired set; unsupported cells stay explicit.
 
 ## Examples
 
@@ -239,7 +241,7 @@ and the [unified Tutorial Catalog](docs/getting-started/tutorial-catalog.md).
 | Priority | Language | Application | Status |
 | --- | --- | --- | --- |
 | 1 | PHP | [Drupal/Laravel content portal](language/php/application) | Source implementation; acceptance pending |
-| 2 | Java | [Spring Boot commerce](language/java/application) | Source implementation; acceptance pending |
+| 2 | Java | [Spring Boot commerce](language/java/application) | Hosted deterministic CI passed (2026-11-28); no live model; full acceptance pending |
 | 3 | Elixir / Erlang | [OTP real-time operations](language/elixir/application), [Erlang](language/erlang/application) | Source implementations; acceptance pending |
 | 4 | Go | [Cloud and DevOps](language/go/application) | Source implementation; acceptance pending |
 | 5 | C++ / Rust | [Industrial/embedded](language/cpp/application), [Systems/edge](language/rust/application) | Source implementations; acceptance pending |
@@ -247,7 +249,7 @@ and the [unified Tutorial Catalog](docs/getting-started/tutorial-catalog.md).
 | 7 | Julia | [Scientific computing](language/julia/application) | Source implementation; acceptance pending |
 | 8 | Ruby | [Rails back-office](language/ruby/application) | Source implementation; acceptance pending |
 
-See the [reference application portfolio](docs/project/roadmap.md#reference-application-portfolio)
+See the [reference application portfolio](docs/project/status/delivery-history.md#reference-application-portfolio)
 for acceptance criteria and current limits.
 
 ## Repository Map
@@ -263,7 +265,7 @@ for acceptance criteria and current limits.
 | [`docs/`](docs) | Public documentation grouped by user task |
 
 Go module paths remain unchanged. Language sources have moved under `language/` and `bindings/`; Go examples
-are under `language/go/examples/`; see the [source migration guide](docs/project/repository-layout.md).
+are under `language/go/examples/`; see the [source migration guide](docs/project/status/repository-layout.md).
 
 ## Framework and Ecosystem
 
@@ -289,8 +291,8 @@ shape. Optional adapters and Core implementations are versioned independently.
 - [Latest release notes](docs/releases/2.11.3.md)
 - [Release history](docs/releases/index.md)
 - [Language Release Index](docs/languages/registry-status.md)
-- [Compatibility policy](docs/project/compatibility-policy.md)
-- [v2 migration](docs/project/migration-v2.md)
+- [Compatibility policy](docs/project/status/compatibility-policy.md)
+- [v2 migration](docs/project/release/migration-v2.md)
 - [Public roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security reporting](SECURITY.md)
@@ -313,4 +315,4 @@ and adapter releases use independent tags and registry versions, not Latest.
 
 ## License
 
-MIT. See [LICENSE](LICENSE) and [provenance](docs/project/provenance.md).
+MIT. See [LICENSE](LICENSE) and [provenance](docs/project/status/provenance.md).

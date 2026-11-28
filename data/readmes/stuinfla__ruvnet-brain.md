@@ -9,7 +9,7 @@ Created: 2026-06-29 22:36:38 EDT
 
 ### Discover the stack. Read the source. Build with confidence.
 
-[![RuvNet Brain version 4.6.2 — README updated 2026-10-10 EDT](https://img.shields.io/badge/version_5.2.1-updated_2026--10--10_EDT-1E90FF?style=for-the-badge&labelColor=0757BA)](plugin/.claude-plugin/plugin.json)
+[![RuvNet Brain version 4.6.2 — README updated 2026-10-10 EDT](https://img.shields.io/badge/version_5.3.0-updated_2026--10--10_EDT-1E90FF?style=for-the-badge&labelColor=0757BA)](plugin/.claude-plugin/plugin.json)
 
 **A source-grounded companion for Claude Code and Codex that helps you find and use Reuven Cohen's (rUv's) RuvNet ecosystem.**
 
@@ -59,14 +59,31 @@ implemented. Results identify the repository and file so the answer can be check
 **You keep control.** Recommendations, saved settings, executed tools and verified outcomes
 are different things. Brain's evidence surfaces are designed to show those differences.
 
+## What's new in 5.3
+
+- **Agentics Foundation & rUv Weekly Video Transcripts (`agentics-videos`):** Pulls the past 6 months of Reuven Cohen (rUv) weekly talks and Thursday/Friday Hackerspace sessions from `video.agentics.org` (26 full speaker-labeled Zoom transcripts), splits each session into uniquely-pathed 10-minute spoken chapters (`8.0 MB` RVF) to eliminate doc-collapse, wires `agentics-videos` into `TRANSCRIPT_STORES` BM25 rescue + canonical video-intent routing, and verifies **100.0% (36/36 at Rank #1)** recall with an automatic nightly `>= 98%` self-test gate (`npm run ingest:agentics-videos` / `npm run verify:agentics-videos`).
+- **Ephemeral `npx` Temp-Run Mode (`--mcp` / `--ask`) & Plain-English Console Launch:** Run a single question or MCP session with zero host changes, or just tell your agent `"Open the RuvNet Brain Console"`.
+- **Zero Backup Bloat & Hardened Package Surface:** Verified `0 MB` retained update backups (`~2.3 GB` total user footprint across 211+ stores + local models) and 33 non-runtime author/CI scripts stripped from the published package.
+
 ## Get started
 
 You need Node.js **18 or newer**, npm, and a supported Claude Code or Codex installation.
-Run the installer from your terminal:
+Run this **one-line install** from your terminal (pulls the latest `v5.3.0+` directly from GitHub — always current while npm finishes its routine publisher review):
 
 ```bash
-npx ruvnet-brain@latest
+npm_config_allow_git=all npx -y github:stuinfla/ruvnet-brain
 ```
+
+- **Already on v5.0.0? Upgrade to the latest in one line:**
+  ```bash
+  npm_config_allow_git=all npx -y github:stuinfla/ruvnet-brain --update --host-sync-only
+  ```
+- **Temp-run RuvNet Brain for one request/session (zero install, zero host changes):**
+  ```bash
+  npm_config_allow_git=all npx -y github:stuinfla/ruvnet-brain --mcp
+  npm_config_allow_git=all npx -y github:stuinfla/ruvnet-brain --ask "How does Ruflo coordinate agents?"
+  ```
+  *(Windows PowerShell: `$env:npm_config_allow_git="all"; npx -y github:stuinfla/ruvnet-brain`)*
 
 The installer downloads the signed public knowledge bundle, installs its local reader and
 configures the supported hosts it detects. The default Brain home is
@@ -255,7 +272,7 @@ uses the protected release workflow; a consumer update downloads an available ge
 does not rebuild upstream knowledge. Check `--doctor`, `SOURCE.json` and refresh receipts
 before treating an installation as current.
 
-The **4.6.0 published-corpus baseline** is **210 public stores · 176,584 public source chunks**.
+The **4.6.0 published-corpus baseline** is **211 public stores · 178,870 public source chunks**.
 Those are bundle census values, not a claim that every upstream repository is fresh today.
 Later corpus publication may advance the knowledge generation independently of code changes.
 

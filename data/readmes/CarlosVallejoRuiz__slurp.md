@@ -4,12 +4,14 @@
 
 # slurp
 
-![tests](https://img.shields.io/badge/tests-3082%20passed-brightgreen)
+![tests](https://img.shields.io/badge/tests-3330%20passed-brightgreen)
 ![python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![pypi](https://img.shields.io/badge/PyPI-slurp--graph-orange)
 
 > *graphify builds the bowl. slurp serves exactly the noodles your LLM needs.*
+
+**Website:** [imjuank.dev/slurp-web](https://imjuank.dev/slurp-web/)
 
 A knowledge graph is a bowl of ramen — thousands of nodes tangled together. Your LLM doesn't need the whole bowl. Slurp scores every node against your query, then greedily selects the highest-relevance subgraph that fits within your token budget — and tells you exactly what it picked and why. Works standalone or as a companion to graphify.
 
@@ -201,6 +203,7 @@ client to know. Responses that triggered a reload carry `"graph_reloaded": true`
 | Python project (adds to `pyproject.toml`) | `uv add slurp-graph` |
 | Better TypeScript/TSX indexing | `pip install "slurp-graph[ts]"` |
 | `slurp explain` with OpenAI models | `pip install "slurp-graph[llm-openai]"` |
+| `slurp explain` with Anthropic models | `pip install "slurp-graph[llm-anthropic]"` |
 
 **Requires Python 3.12+.** Don't have Python? [Install uv](https://docs.astral.sh/uv/) — it bundles a Python runtime and is the fastest path.
 
@@ -770,7 +773,7 @@ one exactly and you get it.
 
 | Provider | Detected via | Default model | Notes |
 |---|---|---|---|
-| `anthropic` | `ANTHROPIC_API_KEY` | `claude-sonnet-5` | Needs `pip install anthropic`. |
+| `anthropic` | `ANTHROPIC_API_KEY` | `claude-sonnet-5` | Needs the `llm-anthropic` extra (since v1.5): `pip install "slurp-graph[llm-anthropic]"`. |
 | `openai` | `OPENAI_API_KEY` | `gpt-4o-mini` | Needs the `llm-openai` extra: `pip install "slurp-graph[llm-openai]"`. |
 | `ollama` | server answering on `localhost:11434` | `llama3.2` | Fully local, no API key. |
 | `openai-compatible` | `SLURP_LLM_ENDPOINT` (+ optional `SLURP_LLM_API_KEY`) | `local-model` | LM Studio, Together, Groq, vLLM, anything speaking the OpenAI API. |
@@ -822,10 +825,11 @@ Force it with `--no-llm` to get an offline, zero-cost explanation.
 > The risk is only as good as the graph's call edges. `slurp index` extracts them, across
 > files, for Python, TypeScript/JavaScript, Go, Java and Rust — on PrismaStats's `slurp
 > index` graph `createAdminClient` has 97 production callers and reads `HIGH` — and the
-> other eleven languages read `UNKNOWN`, not `LOW`. One gap: a React component rendered as
-> JSX (`<Badge />`) gets no `calls` edge, so most components read `LOW` in a `slurp index`
-> graph (530 of 536 in PrismaStats's `.tsx` files, imports and tests aside); PrismaStats's
-> graphify graph gives `Badge()` 16 dependants.
+> other eleven languages read `UNKNOWN`, not `LOW`. A React component rendered as JSX
+> (`<Badge />`) gets a `renders` edge since v1.5, and the pages that render it count as its
+> dependants: on PrismaStats's `slurp index` graph, `Button` has 32 and reads `HIGH`.
+> Until v1.4 JSX made no edge, and 530 of the 536 nodes in PrismaStats's `.tsx` files read
+> `LOW`.
 
 ---
 
@@ -1387,12 +1391,14 @@ slurp index . --force                     # replace a graph another tool wrote
 > `slurp init` builds slurp's graph in `graphify-out/slurp-graph.json` by default when
 > graphify's is there.
 
-Real output, v1.2.0 on PrismaStats (the graph the retrieval figures use; the paths are placeholders):
+Real output, v1.5.1 on PrismaStats (the paths are placeholders). The retrieval figures in
+[Choosing a budget](#choosing-a-budget) use this project's v1.2.0 graph, 1,582 nodes and
+1,852 edges; v1.5's React components add 56 nodes and the `renders` edges:
 
-<!-- example: index · slurp v1.2.0 · slurp index /path/to/prismastats -->
+<!-- example: index · slurp v1.5.1 · slurp index /path/to/prismastats -->
 ```
 Indexing /path/to/prismastats ...
-✓ 1582 nodes · 1852 edges · 185 files
+✓ 1638 nodes · 2285 edges · 185 files
   Parsers: Python (ast) · TypeScript (tree-sitter)
   Saved: /path/to/prismastats/graphify-out/graph.json
 
@@ -1426,6 +1432,18 @@ anything else, use [`.slurpignore`](#slurpignore).
 > | Parameters | — | — | — | — | ✅ declared type |
 > | Cross-file | ✅ | ✅ | ✅ | ✅ | ✅ |
 > | Parser | stdlib `ast` | tree-sitter, with a regex fallback | regex | tree-sitter, with a regex fallback | tree-sitter, with a regex fallback |
+>
+> **React components: `renders`** (v1.5). A JSX usage of a component of the project,
+> `<Badge />`, is a `renders` edge from the function that renders it: a component defined
+> in the same file or imported from another (named, default when the symbol is named like
+> the binding, or `<Dialog.Root />` through `import * as Dialog`), and one loaded with
+> `React.lazy` or `next/dynamic`. Lower-case tags (`<div>`), components of libraries and a
+> component passed as a prop (`icon={Badge}`) make none. A component wrapped in React's
+> `memo` or `forwardRef` (`const Button = React.forwardRef(...)`) is a node, so its
+> renderers count too. One edge per pair: a component that is also called as a function
+> keeps `calls`. `renders` counts wherever `calls` does — dependants and risk in
+> `explain`, `impact` and `diff`, and the ranking's walk. JSX in a `.js` file is read by
+> the regex fallback, with the same rules: the TypeScript grammar does not parse it.
 >
 > **Return type propagation**: `srv := NewServer()` followed by `srv.Start()` now
 > generates a call edge for Go, Rust, Java and TypeScript. The return type must be
@@ -1625,14 +1643,17 @@ query commands keep the graph current on their own (see
 Every tree-sitter language falls back to a regex parser when its grammar is not
 installed. The fallback extracts strictly less — it cannot nest inner classes or
 reach into method bodies — so `slurp index` always prints which parser it used.
-Real output, v1.2.0 on PrismaStats without the `ts` extra (with it, the same
-project indexes to 1582 nodes and 1852 edges):
+Real output, v1.5.1 on PrismaStats without the `ts` extra (with it, the same
+project indexes to 1638 nodes and 2285 edges):
 
-<!-- example: index-fallback · slurp v1.2.0 · slurp index /path/to/prismastats, in a virtualenv without the ts extra -->
+<!-- example: index-fallback · slurp v1.5.1 · slurp index /path/to/prismastats, in a virtualenv without the ts extra -->
 ```
-✓ 1521 nodes · 1562 edges · 185 files
+✓ 1577 nodes · 2114 edges · 185 files
   Parsers: Python (ast) · TypeScript (regex fallback)
-  Install the 'ts' extra for full TypeScript support: uv sync --extra ts
+  Install the 'ts' extra for full TypeScript support:
+    pip install "slurp-graph[ts]"
+    uv tool install "slurp-graph[ts]"
+  uv tool install replaces the extras installed before: name every extra you use in one command, as in "slurp-graph[ts,java]".
 ```
 
 Python needs no extra (it uses the standard library). **Go, Lua, Elixir and
@@ -1642,26 +1663,31 @@ is never reported as a fallback.
 
 #### Optional extras
 
-| Extra | Languages | Install |
-|---|---|---|
-| `ts` | TypeScript, JavaScript | `uv sync --extra ts` |
-| `java` | Java | `uv sync --extra java` |
-| `rust` | Rust | `uv sync --extra rust` |
-| `csharp` | C# | `uv sync --extra csharp` |
-| `ruby` | Ruby | `uv sync --extra ruby` |
-| `php` | PHP | `uv sync --extra php` |
-| `kotlin` | Kotlin | `uv sync --extra kotlin` |
-| `scala` | Scala | `uv sync --extra scala` |
-| `swift` | Swift | `uv sync --extra swift` |
-| `cpp` | C, C++ | `uv sync --extra cpp` |
-| `all-languages` | All of the above | `uv sync --extra all-languages` |
+Install an extra with the tool you installed slurp with. pip adds it to what is already
+installed; `uv tool install` replaces the extras of the earlier install, so name every extra
+you want in one command: `uv tool install "slurp-graph[ts,java]"`.
+
+| Extra | Languages | pip | uv tool |
+|---|---|---|---|
+| `ts` | TypeScript, JavaScript | `pip install "slurp-graph[ts]"` | `uv tool install "slurp-graph[ts]"` |
+| `java` | Java | `pip install "slurp-graph[java]"` | `uv tool install "slurp-graph[java]"` |
+| `rust` | Rust | `pip install "slurp-graph[rust]"` | `uv tool install "slurp-graph[rust]"` |
+| `csharp` | C# | `pip install "slurp-graph[csharp]"` | `uv tool install "slurp-graph[csharp]"` |
+| `ruby` | Ruby | `pip install "slurp-graph[ruby]"` | `uv tool install "slurp-graph[ruby]"` |
+| `php` | PHP | `pip install "slurp-graph[php]"` | `uv tool install "slurp-graph[php]"` |
+| `kotlin` | Kotlin | `pip install "slurp-graph[kotlin]"` | `uv tool install "slurp-graph[kotlin]"` |
+| `scala` | Scala | `pip install "slurp-graph[scala]"` | `uv tool install "slurp-graph[scala]"` |
+| `swift` | Swift | `pip install "slurp-graph[swift]"` | `uv tool install "slurp-graph[swift]"` |
+| `cpp` | C, C++ | `pip install "slurp-graph[cpp]"` | `uv tool install "slurp-graph[cpp]"` |
+| `all-languages` | All of the above | `pip install "slurp-graph[all-languages]"` | `uv tool install "slurp-graph[all-languages]"` |
 
 Each language records what matters for navigating that ecosystem: Java and C#
 annotations/attributes (`@Service`, `[HttpGet]`) plus access modifiers, Rust
 lifetimes and `pub` visibility, Ruby class methods and accessors, PHP magic
 methods (`__get`, `__call`), Kotlin `data`/`sealed`/`suspend` and extension
 receivers, Scala `case` classes and `implicit`, Swift computed properties and
-`async`. Relationships become typed edges — `extends`, `implements` (including
+`async`. Relationships become typed edges — `calls`, `renders` (a JSX usage of a
+component), `extends`, `implements` (including
 Rust's `impl Trait for Type`), `with` (Scala), `conforms_to` (Swift), and
 `mixin` for Ruby's `include`/`extend`/`prepend` and PHP's trait `use`, Elixir's
 `use`/`import`/`alias`/`require`, and PowerShell's `requires`.
@@ -1879,7 +1905,7 @@ Pass a custom path with `--ignore-file path/to/.slurpignore`.
 
 **TF-IDF without scikit-learn.** Hand-rolled TF-IDF with smoothed IDF (`log((N+1)/(df+1)) + 1`) and cosine similarity. The tokenizer splits camelCase and snake_case, so `authenticate_user` scores on both `authenticate` and `user`. The `score_nodes()` interface is backend-agnostic — swap to real embeddings with `--backend openai` without touching any caller. (`--backend anthropic` is refused since v1.0.7, and `score_nodes(backend="anthropic")` raises a `ValueError` since v1.1.0: Anthropic offers no embedding model, and its docs point to Voyage AI.)
 
-**A ranking that reads paths and follows the query (v1.4).** The semantic part compares the query with a node's name and also with the terms of its file path and of the class or module that holds it (generic ones such as `src`, `lib` or `index` left out), at the name's weight. The structural part is a PageRank personalised on the query: a walk that restarts at the ten best production matches and follows `calls` and `contains` both ways, computed by local push so that it only touches their neighbourhood. A query that matches nothing keeps the global PageRank. Chosen on 1,525 questions from commit history and validated once on six projects it was not chosen on — see [Upgrading to v1.4.0](#upgrading-to-v140).
+**A ranking that reads paths and follows the query (v1.4).** The semantic part compares the query with a node's name and also with the terms of its file path and of the class or module that holds it (generic ones such as `src`, `lib` or `index` left out), at the name's weight. The structural part is a PageRank personalised on the query: a walk that restarts at the ten best production matches and follows `calls` (and, since v1.5, `renders`) and `contains` both ways, computed by local push so that it only touches their neighbourhood. A query that matches nothing keeps the global PageRank. Chosen on 1,525 questions from commit history and validated once on six projects it was not chosen on — see [Upgrading to v1.4.0](#upgrading-to-v140).
 
 **YAML serializer without PyYAML.** `_yaml_scalar()` renders Python primitives as valid YAML scalars using `json.dumps()` for strings that need quoting (JSON string literals are valid YAML 1.1). No PyYAML dependency.
 
@@ -1894,25 +1920,4 @@ Pass a custom path with `--ignore-file path/to/.slurpignore`.
 ## Roadmap
 
 - ✅ **v0.1.0** — `loader`, `scorer`, `budget`, `formatter`, `audit` — core pipeline, full tests, `slurp QUERY` + `slurp stats`
-- ✅ **v0.2.0** — `--explain`, `.slurpignore`, `--viz` interactive HTML, `--min-score`, camelCase/snake_case tokenizer, `--neighbor-decay`
-- ✅ **v0.3.0** — `slurp serve` (MCP stdio), `slurp diff`, `slurp export` (claude/chatgpt/claudemd), PyPI publish as `slurp-graph`
-- ✅ **v0.4.0** — `--backend openai|anthropic` (optional embeddings), `slurp benchmark`, GraphML + Neo4j CSV loader, `convert_graph()`
-- ✅ **v0.5.0** — `--inject-code`: extract real function bodies from source files and embed them in the context output
-- ✅ **v0.6.0** — `slurp index .`: standalone static indexer (Python ast, TypeScript/JS, Go) — graphify is now optional
-- ✅ **v0.6.1** — `slurp init`: guided one-command setup — language detection, indexing and MCP config in one step
-- ✅ **v0.6.2** — `slurp benchmark` cost estimation in USD per model, `--price-model`
-- ✅ **v0.6.3** — `--viz-output`: save the interactive HTML to a file without opening a browser
-- ✅ **v0.6.4** — MCP session log, `slurp session`, `--log` — every query the server answered, on the record
-- ✅ **v0.6.5** — `slurp diff` impact headline, "what to review" section, CLI summary panel
-- ✅ **v0.7.0** — MCP performance: 8.1× faster end-to-end, PageRank and token caches, deterministic greedy heap, auto-reload on a stale graph
-- ✅ **v0.8.0** — 16-language indexer (Java, Rust, C#, Ruby, PHP, Kotlin, Scala, Swift, C, C++, Lua, Elixir, PowerShell), `_BaseVisitor` refactor, broken-tree guard on every grammar
-- ✅ **v0.8.1** — premium `--viz` redesign: type colors, glow, smart label inference, quiet nodes, legend, project panel
-- ✅ **v0.9.0** — `slurp index --smart` (git-aware incremental, 21× faster), `slurp advisor`, multi-graph federation, sdist 98.7% smaller
-- ✅ **v0.9.1** — `slurp explain`: LLM node explanations across 4 providers with a structural fallback, `slurp config`
-- ✅ **v0.9.2** — Python call graph: `calls` edges between functions, real risk levels in `slurp explain`
-- ✅ **v0.9.3** — TypeScript/JavaScript call graph, tree-sitter with a regex fallback
-- ✅ **v0.9.4** — Python and TypeScript/JavaScript cross-file call resolution — imports followed to the real definition
-- ✅ **v0.9.5** — `slurp eval`: LLM-judge quality benchmark, 5× better quality per token
-- ✅ **v0.9.6** — Go call graph: receiver methods, struct initialisers, package-local resolution
-- ✅ **v0.9.7** — Java and Rust call graphs: DI fields and `super`/`this`/static for Java, `impl` blocks, `self` receiver and trait resolution for Rust
-- ✅ **v0.9.8** — Java and Rust cross-file call resolution: static and wildcard imports, `use crate
+- ✅ **v0.2.0** — `--explain`, `.slurpignore`, `--viz` interactive HTML, `--min-score`, camelCase/snake_case tok

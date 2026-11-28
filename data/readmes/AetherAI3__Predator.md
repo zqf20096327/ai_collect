@@ -28,6 +28,23 @@ Predator helps teams scope software-security questions, test candidate findings 
 | **Gen4** | Proposed research direction: cost-aware compute, verified replay, receiver-controlled admission, and gated learning. It is not a current product capability. |
 | **Not shown** | No bounty has paid, no self-improvement has been demonstrated, and no quantum advantage has been established. |
 
+### Predator subsystem map
+
+The map covers the operator interfaces, research loop, quantum backends, and BLU3 receiver. Solid arrows show documented or demonstrated handoffs. Dashed arrows and outlines mark optional, proposed, or plan-only paths.
+
+[![Predator subsystem map linking the CLI and MCP, research libraries, Crucible, System 1 and System 2, Nano, ATLAS, IBM hardware, BLU3, verification, replay, training, and Ship](docs/assets/predator-subsystem-map.svg)](docs/assets/predator-subsystem-map.svg)
+
+<details>
+<summary><strong>Read the subsystem map as text</strong></summary>
+
+- **Operator interfaces.** The Predator CLI and RC provide a console and remote control. The local MCP bridge and Aether Cloud MCP expose separately scoped capabilities. The tool registry covers HTTP, Agent Browser and source tools. P-BOX runs disposable VMs for scoped work and HTB training with reviewed control, viewing and cleanup.
+- **Research and decisions.** Drive tracks scope, revisions, hosts, budget and mission receipts. The MITRE ATT&CK chain bank, CVE catalog and source-grounded energy profiles inform Crucible. System 2, CodePro and CFC coordinate scoped AgentPool workers through shared IR and UCL memory. JEV can advise between Crucible stages. The opt-in System 1 gate applies a separate allow, ask or deny decision to tool calls using policy rules, operator review, or a configured JEV adapter.
+- **Nano and quantum research.** Nano parses words and syntax into checked IR, executes deterministic rules and includes an adaptive energy tokenizer. The classical brute-force engine tests bounded candidates. ATLAS houses AQRC, the third engine in the research architecture. Its reconstruction and replay work is distinct from QUBO circuit compilation, where AQRC and joint5 feed Qiskit. Qiskit can use Aer or FakeFez for simulation and IBM Runtime for authorized physical QPU jobs. Quantum Comm Ops demonstrated sealed briefing delivery on IBM hardware. Its mission bus was tested in shadow mode. The optional Quantum Oracle is a bounded candidate source.
+- **BLU3 defense.** Scrambler rotates approved routes. AntiFlock signs route observations, independent probes check the service, and the Nano watchdog can hold an operation. In the local demonstration, ATLAS QOTC ordered checks on CPU and AgentPool collected evidence. Receiver policy controls CircuitPool replay, review and owner alerts.
+- **Verification, reuse, learning and Ship.** Native reproduction, ASan and regression checks can run under qualified Predator CI profiles or self-hosted runners. Verified receipts feed the ATLAS evidence bank and Observatory. CircuitPool revalidates preconditions before local replay. Its opt-in ModelPool provides bounded model routing for CircuitPool callers. GenPool is opt-in and plan-only. Aether's Model 1 training experiments have separate evaluation and promotion gates. Predator Ship hands a bound PR draft to Aether Agent Ship for reviewed publication.
+
+</details>
+
 ### How a mission becomes reusable evidence
 
 The solid path summarizes the current research loop. The dashed path is a proposed Gen4 direction; it does not imply that broad repair distribution is live today.
@@ -926,25 +943,4 @@ No quantum advantage is claimed or demonstrated anywhere on this page. The hardw
 
 ### Measured on IBM hardware: 400 agents, 400 messages, one IBM job, five seconds
 
-**400 scripted worker agents each need a short briefing. Comm ops writes all 400, sends each through an IBM quantum computer, and checks every agent got exactly the briefing meant for it.** Each briefing is a **96-bit message** cut into three tiny circuits (1,200 circuits a mission); the device runs each a few times (**shots**) and a majority vote gives the bits; a 32-bit **check code** acts as a tamper seal and a failed check triggers a re-send; IBM returns a **signed receipt**. "400/400 first try" means every seal matched with no re-send. The agents are **scripted** stand-ins; whether a model can use the briefing is tested separately.
-
-<p align="center">
-  <a href="docs/research/quantum-comm-ops.md#ibm-hardware-missions"><img src="docs/assets/quantum-comm-ops-hardware-ladder.svg" width="960" alt="Seconds of quantum-computer time IBM billed for the same 400-agent mission: 162 seconds in 81 jobs on October 31 (ibm_fez), 6 seconds in two jobs (ibm_kingston), then 5 seconds in one job, repeated on three message sets, with a secret key, and on ibm_fez on November 1. Inset: three circuits compiled once bill 2.0 seconds as one job and 6.0 seconds as three jobs."></a>
-</p>
-
-**Misses, kept visible:** a 3-shot one-job run landed below its target (395 and 392 of 400; fixed at five shots); one job was cancelled after eleven hours in the queue and one was stopped by a time limit set too low; no model has been improved; the bus has not carried a live mission.
-
-<details>
-<summary><strong>The numbers: simulator vs IBM hardware, why it got cheaper, what did not work, where the evidence flowed</strong></summary>
-
-| What we measured | Measured on a simulator (Oct 31) | Measured on IBM hardware (Oct 31 – Nov 1) |
-| :--- | :--- | :--- |
-| **Agents whose message arrived intact on the first try** (out of 400) | 400, 400 and 399 on three runs | **400 on all five runs**: three message sets on ibm_kingston, then two runs with a secret key (ibm_kingston, then ibm_fez) |
-| **After one re-send** | 400 on every run | 400 on every run; no re-send needed |
-| **IBM jobs per mission** | 1,200–1,203 | **1** (all 1,200 circuits in one request) |
-| **Quantum-computer time IBM billed** | — (simulator) | **5.0 seconds**, down from **162 seconds in 81 jobs** when the mission first ran on ibm_fez |
-| **Wrong bits after the majority vote** | 1 wrong piece in three runs | **0 wrong bits in 480,000 readings** across five runs; before the vote 0.41–0.52% of single readings were wrong |
-| **Secret key check** | — | Wrong key: **0 of 400** pass (as intended); a scan of the run's files found the secret nowhere |
-| **Does packing save money? Three circuits, same device** | — | One job: **2.0 s**. Three jobs: **6.0 s**. Same result in both orders (ibm_fez) |
-
-**Why it got cheaper.** IBM bills by the second and charges much less for 1,200 small circuits in one job than spread over many. The saving is **IBM's billing for batched circuits**, not a quantum speed-up; the circuits carry known bit patterns. The 162 → 5 s 
+**400 scripted worker agents each need a short

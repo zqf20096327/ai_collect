@@ -78,6 +78,23 @@ device, encrypted. There are no accounts, no cloud and no analytics.
   every sentence of an answer is backed by its sources, a "Checked against
   the sources" strip says so (amber when unsupported sentences were
   removed). The sources show as a row of cards you can open.
+- **Draft model for Qwen2.5-7B, experimental** (0.1.127): on phones with
+  8 GB or more you can turn on Settings → AI Models → "Draft model for
+  Qwen2.5-7B": Qwen2.5-0.5B proposes tokens and Qwen2.5-7B checks them in one
+  go, so quality does not change. Off by default and with no speed promise:
+  measured on a computer it was ×1.13 overall, ×2.28 on lists of numbers and
+  about ×1 on normal prose (docs/perf/ESPECULATIVA_2026-11-28.md).
+- **Ask about a photo, on the phone** (0.1.126): tap "+" in the chat, pick
+  a photo and ask about it. On small phones with LFM2-VL-450M (about
+  323 MB; Spanish and English), and with Gemma 4 E4B's vision part where
+  Gemma 4 fits (all three languages). The photo is deleted once answered;
+  the conversation keeps only your question.
+- **Dictation with Whisper, on the phone** (0.1.125): download the Whisper
+  voice model (about 145 MB, Spanish, English and Portuguese) in Settings →
+  Voice and dictation works on any phone without internet, even without
+  Android's recognizer; the audio is deleted as soon as the text is ready.
+  If Whisper does not fit in memory at that moment or fails, the phone's
+  Android recognizer takes over.
 - **Adds signed packs from a file** (0.1.80): Settings → Knowledge base →
   "Add a pack from a file" adds a knowledge pack you have as a file, for
   example one published by SALVORA PACKS. Before anything is copied, the

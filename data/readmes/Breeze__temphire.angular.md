@@ -111,7 +111,7 @@ The look - cards with layered shadows on a soft gradient, in one blue - comes fr
 ## Prerequisites
 
 - [.NET SDK](https://dotnet.microsoft.com/download) — the 10.0 SDK or later
-- [Node.js](https://nodejs.org) **26.13.0**, the version pinned in `.node-version` (with npm 11.20.0).
+- [Node.js](https://nodejs.org) **26.13.1**, the version pinned in `.node-version` (with npm 11.20.0).
   With [nvs](https://github.com/jasongin/nvs), `nvs auto` (or `nvs auto on`) selects it, and adds
   it if it is missing, in any directory of the repository; fnm reads the file as well.  The
   Angular 22 CLI itself accepts 22.22.3+, 24.15+ or 26+.
@@ -215,7 +215,9 @@ keeping a hand-written property away from the generator.
 Once you are signed in, a round button in the bottom right corner opens a chat pane with **Quinn**,
 who answers questions about your company's staffing data: *Who knows SQL?*, *How many people do we
 have in each state?*, *Who has worked as a project manager?*  The first time the pane opens, Quinn
-introduces themselves and offers example questions to click.  Answers are Markdown, rendered in the
+introduces themselves and offers example questions to click, only those the user's role gets an
+answer to: an editor is also told, and offered, that Quinn can change an address or phone number,
+and a user without a role is told that Quinn can't look anything up for them.  Answers are Markdown, rendered in the
 pane, so figures arrive as lists and tables.  The people Quinn mentions are links: a click closes
 the pane and opens that person in Resource Management, searched for by last name and selected.
 
@@ -224,12 +226,16 @@ after the Hindi *panch*, five, for its five ingredients, and TempHire began on I
 framework.  *Quinn* comes from the Latin *quinque*, five as well.
 
 An **editor** can also ask Quinn to change an existing address of a staffing resource (*Change Ann
-Lee's home address to 908 W Capital Way, Tacoma*), an experiment in letting Quinn change data.  If
-the person has several addresses, or the address service finds several matches, the pane shows them
-as radio buttons with OK and Cancel; before anything is saved, it shows the current and the new
-address with Confirm and Cancel.  Those questions come from the server's tools, and the user
-answers them, not Quinn: see
+Lee's home address to 908 W Capital Way, Tacoma*) or an existing phone number (*Change Ann Lee's
+mobile number to 253.555.0147*), an experiment in letting Quinn change data.  If the person has
+several addresses or phone numbers, or the address service finds several matches, the pane shows
+them as radio buttons with OK and Cancel; before anything is saved, it shows the current and the
+new value with Confirm and Cancel.  A new phone number is checked with the phone number rules and
+written as `(206) 555-1234`, as the phone card does, before Quinn asks which phone number to
+change: an invalid one goes no further.  Those questions come from the server's
+tools, and the user answers them, not Quinn: see
 [Changing an address through Quinn](https://github.com/Breeze/temphire.server#changing-an-address-through-quinn)
+and [Changing a phone number through Quinn](https://github.com/Breeze/temphire.server#changing-a-phone-number-through-quinn)
 in the server's README.
 
 On the client (`client/src/app/quinn/`):
@@ -333,6 +339,13 @@ Server, shared with the React version.  It lives in its own repository,
   OpenIddict, and enforces the Editor and Reader roles;
 - runs Quinn, with an MCP server that other MCP clients such as Claude Code can use as well;
 - creates, migrates and seeds its databases on startup.
+
+**Architecture diagrams.**  The server repository also documents the whole application as a
+[C4 model](https://github.com/Breeze/temphire.server/blob/main/docs/ARCHITECTURE.md): its system
+context, its containers (both clients, the server, the two databases) and the server's components.
+[Quinn's architecture](https://github.com/Breeze/temphire.server/blob/main/docs/QUINN-ARCHITECTURE.md)
+shows the assistant's components, the flow of a question and of a change, and why it is built that
+way.
 
 The sections of its README:
 
@@ -449,7 +462,8 @@ The client is meant to show current Angular, not just to run on it:
 - **Breeze entities and signals.** Entities are plain mutable objects, so a unit of work turns its
   `EntityManager`'s change events into a counter signal, `UnitOfWork.changes`, plus a `hasChanges`
   signal.  The toolbar's Save and Cancel derive from those, so an edit anywhere in a sandbox
-  enables Save without any subscription.
+  enables Save without any subscription.  An edit typed back to the loaded value is no edit: the
+  unit of work returns the entity to Unchanged, so Save is disabled again.
 - **`resource()`** loads the search results; its params are the search text and the latest save
   (`EventAggregator.lastSave`), so a save anywhere reloads the list.
 - **Signal Forms** (`@angular/forms/signals`) for the forms over plain data: login, the search box
@@ -469,7 +483,7 @@ The client is meant to show current Angular, not just to run on it:
 
 ### Validation comes from the server
 
-> Validation uses IdeaBlade Validation 0.1.0: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
+> Validation uses IdeaBlade Validation 0.1.1: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
 > on npm and [`IdeaBlade.Validation`](https://www.nuget.org/packages/IdeaBlade.Validation) on NuGet.
 > As with any 0.x version, its API may still change between minor versions.
 
@@ -480,11 +494,16 @@ The validation rules are written once, on the server, in two places:
 - **the validation metadata**, `server/TempHire.Server/Validation/validation.metadata.json`, for
   the rules annotations cannot express: an address is a U.S. address, with a state and a ZIP code;
   a phone number is a U.S. number in one field, in any of the common formats (10 digits; dashes,
-  dots or spaces between its parts; the area code in parentheses; a leading 1 or +1), rewritten as
-  `(206) 555-1234` when the user leaves the field; a rate is a valid amount and not negative; dates are valid dates; a date of birth is
-  neither in the future nor more than 123 years ago; and a staffing resource has at least one
-  address and one phone number, has a date of birth once it has a hire date, and is at least 18
-  years old when hired.  These use
+  dots or spaces between its parts; the area code in parentheses; a leading 1 or +1) and with an
+  area code and exchange the North American Numbering Plan can have (no 0 or 1 in front, no
+  service codes like 911, no reserved codes; 555 is fine), rewritten as
+  `(206) 555-1234` when the user leaves the field (and stored that way by the server's save
+  whatever the client sends); a rate is a valid amount, not negative, with at
+  most two decimal places; a date of birth is neither in the future nor more than 123 years ago; a
+  job (work experience) starts on or after the date of birth, isn't in the future, and ends after
+  it starts or not at all (the current job, To left empty); and a staffing resource has at least
+  one address and one phone number, has a date of birth once it has a hire date, and is at least 18
+  years old when hired.  That a date is a date is Breeze's own check, from the data types.  These use
   [IdeaBlade.Validation / `ideablade-validation`](https://github.com/Breeze/ideablade-validation),
   which reads the same metadata on both sides.
 

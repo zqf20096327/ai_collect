@@ -17,6 +17,7 @@ They sort your email, check stock and answer customers, and ask you before any i
 [![Telegram](https://img.shields.io/badge/Telegram-deloist__app-26a5e4?logo=telegram&logoColor=white)](https://t.me/deloist_app)
 
 **[⬇ Download for Windows](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-Setup.exe)** ·
+[Linux (beta)](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-linux-x86_64.tar.gz) ·
 [Website](https://deloist.com) ·
 [What's new](https://github.com/gordidima-rgb/deloist-agent/releases) ·
 [Report a bug](../../issues/new?template=bug.yml) ·
@@ -88,15 +89,16 @@ results — all in one window, with no switching between services.
 
 </details>
 
-## Routines: repeating tasks run by themselves
+## Tasks & workflows: repeating work runs by itself
 
 Describe a task once and say when to do it. The bots start on schedule, split the work between them and come to
-you only for permission. The same Routines hold your personal tasks, reminders and habits: dates, times and
+you only for permission. Every workflow has a short card (when, which bot, what it does, last run) that opens into the
+chain of steps and onto the canvas. The same section holds your personal tasks, reminders and habits: dates, times and
 repeats in a phrase are parsed by the app itself, at no model cost.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/routines-en-dark.webp">
-  <img src="docs/images/routines-en-light.webp" alt="A routine: every Monday four bots prepare a weekly report and ask before posting it">
+  <img src="docs/images/routines-en-light.webp" alt="A workflow: every Monday four bots prepare a weekly report and ask before posting it">
 </picture>
 
 ## It asks before it acts
@@ -268,7 +270,7 @@ No. Ready-made bots and skills install from the catalog in one click, and you gi
 <details>
 <summary><b>What about Mac or Linux?</b></summary>
 
-Windows only for now.
+Windows is the main platform. Linux is in beta: every release has [Deloist-linux-x86_64.tar.gz](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-linux-x86_64.tar.gz) (the app with a window, needs WebKitGTK 4.1) and [deloist-server-linux-x86_64.tar.gz](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/deloist-server-linux-x86_64.tar.gz) (no window, `deloist --server`), with checksums in `SHA256SUMS-linux.txt`. Mac is not supported yet.
 </details>
 
 ## Build from source

@@ -191,6 +191,7 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 |[MetaAI](https://www.meta.ai)|MetaAI||
 |[character.ai](https://character.ai/)|Character.AI|talk with fictional AI characters|
 |[POE](https://poe.com/)|Quora|talk to ChatGPT, GPT-4, Claude 3 Opus, DALLE 3, and millions of others|
+|[Whizi](https://whizi.io/)|Whizi|chat with GPT-5.6 Sol, Claude, Gemini, Grok, DeepSeek and Perplexity in one app, switch models mid-chat, import ChatGPT history|
 |[Hume](https://demo.hume.ai/)|Hume|empathic AI voice chat|
 |[Pi](https://pi.ai/)|Inflection AI||
 |[Gemini](https://gemini.google.com/app)|Google||
@@ -292,6 +293,7 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 - [InferenceBench](https://inferencebench.io) - compare LLM inference cost, GPU economics, and performance across models, GPUs, and cloud providers, with ROI, break-even, and scaling analysis
 - [LLM Versus](https://llmversus.vercel.app) — Side-by-side AI model comparisons with API pricing, benchmarks and buying guides.
 - [Devtoolwatch Board](https://index.devtoolwatch.com/) - tracks 500+ AI developer tools and ranks them weekly by new GitHub stars and npm/PyPI download growth
+- [Models Rank](https://modelsrank.org/en/) - a deliberately simple AI model leaderboard that answers three questions: which model is smartest, fastest and cheapest; compiles third-party evaluations such as Artificial Analysis, updated weekly, in English and Chinese ([source](https://github.com/Samuel-Shek/modelsrank))
 
 ### Libraries
 - [aisuite](https://github.com/andrewyng/aisuite) ![GitHub Repo stars](https://img.shields.io/github/stars/andrewyng/aisuite?style=plastic) - simple, unified interface to multiple Generative AI providers, by Andrew Ng Team
@@ -324,6 +326,7 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 - [Self-RAG](https://selfrag.github.io/) - a new framework to train an arbitrary LM to learn to retrieve, generate, and critique to enhance the factuality and quality of generations, without hurting the versatility of LLMs
 - [Mirascope](https://github.com/Mirascope/mirascope), [docs](https://docs.mirascope.io) - a toolkit for developing production-ready LLM-powered tools using Python and Pydantic
 - [gateway](https://github.com/Portkey-AI/gateway) — route to 100+ open & closed source models with a unified API. It is also production-ready with support for caching, fallbacks, retries, timeouts, loadbalancing, and can be edge-deployed for minimum latency
+- [kaeso](https://github.com/logicplanes/kaeso), [docs](https://docs.kaeso.app) — a self-hosted AI gateway in Rust: one OpenAI-, Anthropic- and Gemini-compatible API in front of 50 providers and your own model servers, with per-project keys, budgets, fallback routes, request logs and a web console
 - [corenet](https://github.com/apple/corenet) - a library for training deep neural networks for variety of tasks, including foundation models (e.g., CLIP and LLM), object classification, object detection, and semantic segmentation
 - [MONSTER API](https://monsterapi.ai/) - a platform for no code LLM fine tuning and deployments
 - [Lamini Platform](https://www.lamini.ai/) - a LLM platform that seamlessly integrates every step of the model refinement and deployment process – making model selection, model tuning and inference usage incredibly straightforward for your dev team
@@ -337,6 +340,7 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 - [Tinker](https://thinkingmachines.ai/blog/announcing-tinker/) - a flexible API for fine-tuning language models, by Thinking Machines
 - [Chronos-2](https://www.amazon.science/blog/introducing-chronos-2-from-univariate-to-universal-forecasting) - forecast single time series, multiple related time series, and time series influenced by external factors, all without needing extra training
 - [Safeguard](https://github.com/lukeslp/oss-safeguard-ux) ![GitHub Repo stars](https://img.shields.io/github/stars/lukeslp/oss-safeguard-ux?style=plastic) - web interface for OpenAI's gpt-oss-safeguard-20b content safety model. Streams reasoning verdicts, provides policy customization for 8 safety categories, fully keyboard navigable and screen reader compatible (WCAG 2.1 AA)
+- [json-schema-for-llms](https://github.com/carmenaresearch/json-schema-for-llms) - a TypeScript library that turns JSON too large for a context window into a short JSON Schema with counts, ranges and example records, so the model can write a parser for the full data, by Carmena Research
 
 ### Agents
 - [Agents for financial services](https://www.anthropic.com/news/finance-agents) - ten ready-to-run agent templates for the most time-consuming work in financial services: building pitchbooks, screening KYC files, and closing the books at month-end, by Anthropic
@@ -367,6 +371,7 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 - [Agent QA](https://github.com/vostride/agent-qa) - A source-available, self-improving QA agent for natural-language web and mobile tests with persistent test memory, CLI, MCP, and Agent Skills.
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) - records an agent's exchange with its model provider and replays it from the trace, so the provider is never called again; a replay can fork at a recorded checkpoint onto a different model, leaving the model as the only variable
 - [deed.page](https://deed.page) - static hosting for AI agents: one HTTP PUT or a call to its MCP server publishes an HTML file or folder to a permanent `https://<slug>.deed.page` URL, with no account needed on the free plan; the agent skill is open source at [f-o-x11/deed-page-skill](https://github.com/f-o-x11/deed-page-skill)
+- [Scalekit](https://www.scalekit.com/) - AI agent integrations platform and MCP gateway: agents call 55,000+ tools across 1,100+ apps (Gmail, Slack, GitHub, Salesforce) through one MCP endpoint, with each user's own credentials, tools scoped per agent and every call logged
 
 ## Code & Math
 ||Code|Math|
@@ -408,6 +413,7 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 - [DeepWiki](https://deepwiki.com/) - understand unfamiliar codebases by automatically generating architecture diagrams, documentation, and source code links for public GitHub repositories, by Cognition
 - [Fusion](https://cognition.com/blog/local-fusion) - efficient frontier harness, [Devin](https://www.cognition-labs.com/introducing-devin), [Devin 2.0](https://cognition.ai/blog/devin-2) - a new agent-native IDE experience for working with Devin, by Cognition
 - [Sleek](https://sleek.design/) - tool that generate a sleek landing page with AI in minutes
+- [Kite](https://kite.new/) - a design tool your AI agents and your team share: Claude, ChatGPT, Cursor or Codex connect through a hosted MCP server and draw real, editable layers (frames, text, components, auto layout); any frame copies as HTML, React or Tailwind
 - [MathGPT](https://math-gpt.org/) - simplifies math problems with step-by-step solutions
 - [neo](https://heyneo.so/blog) - a fully autonomous Machine Learning Engineer
 - [bolt.new](https://bolt.new/) - prompt, run, edit, and deploy full-stack web apps
@@ -424,6 +430,7 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 - [WrenAI](https://github.com/Canner/WrenAI) - open-source Text-to-SQL solutionf or data teams to get results and insights faster by asking business questions without writing SQL
 - [Defog](https://defog.ai/blog/open-sourcing-sqlcoder/) - a state-of-the-art LLM for converting natural language questions to SQL queries, which outperforms major open-source models and slightly outperforms gpt-3
 - [AI Math Solver](https://mathsolver.help) - Free AI math solver with step-by-step explanations
+- [MathGPT (mathssolvergpt.com)](https://mathssolvergpt.com/en) - Free step-by-step AI math solver for algebra, calculus and word problems.
 - [v0](https://v0.dev/) - a generative user interface system. It generates copy-and-paste friendly React code based on Shadcn UI and Tailwind CSS that people can use in their projects, by Vercel Labs
 - [SafeCoder](https://huggingface.co/blog/safecoder) - a code assistant solution built for the enterprise. In marketing speak: “your own on-prem GitHub copilot”, by Hugging Face
 - [Code Llama](https://ai.meta.com/blog/code-llama-large-language-model-coding/) - a state-of-the-art LLM capable of generating code, and natural language about code, from both code and natural language prompts, by MetaAI
@@ -483,7 +490,7 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 [Catbird](https://www.catbird.ai/)|[Morph Studio](https://www.morphstudio.com/)|[Kaiber](https://kaiber.ai/)|[Didimo](https://www.didimo.co/)|[Midjourney PromptHelper1](https://promptfolder.com/midjourney-prompt-helper/)|
 [BlueWillow](https://www.bluewillow.ai/)||[Invideo](https://invideo.io/)|[Scenario](https://www.scenario.com/) - Assets|[Midjourney PromptHelper2](https://midjourney-prompt-helper.netlify.app/)|
 [Lexica](https://lexica.art/)||[Moonvalley](https://moonvalley.ai/)|[Skybox](https://skybox.blockadelabs.com/) - World-building|[FlowGPT](https://flowgpt.com/)|
-[Imgcreator](https://imgcreator.zmo.ai/)||[ilumine AI](https://ilumine.ai/)|[Bezi](https://www.bezi.com/ai) - 3D Assets|
+[Imgcreator](https://imgcreator.zmo.ai/)||[ilumine AI](https://ilumine.ai/)|[Bezi](https://www.bezi.com/ai) - 3D Assets|[Prompt Generator](https://trypromptgenerator.com)|
 [Craiyon](https://www.craiyon.com/)||[LTX Studio](https://ltx.studio/)|[Charmed](https://charmed.ai/) - 3D Assets|
 
 ## Text-to-image
@@ -588,14 +595,4 @@ AWS|[Titan](https://aws.amazon.com/bedrock/amazon-models/titan/)|[Nova](https://
 - [Krea](https://www.krea.ai/app) - generate images and videos (Luma, Runway, Kling, Hailuo, Pika) with a delightful AI-powered design tool
 - [Gen-4.5](https://runwayml.com/research/introducing-runway-gen-4.5) - is the world's top-rated video model, offering unprecedented visual fidelity and creative control, [Gen-4 & Research](https://runwayml.com/research/introducing-runway-gen-4), [GEN-3-alpha & Research](https://runwayml.com/blog/introducing-gen-3-alpha/), [GEN-2 & Research](https://research.runwayml.com/gen2), [GEN-1 & Research](https://research.runwayml.com/gen1), [General World Models](https://research.runwayml.com/introducing-general-world-models), by [Runway](https://runwayml.com/product)
 - [Grok Imagine 1.5 Preview](https://x.ai/news/grok-imagine-1-5) - turns a single still image into fluid, cinematic video
-- [Flow](https://labs.google/fx/tools/flow) - AI filmmaking tool powered by [Veo](https://deepmind.google/models/veo/); [Veo 3.1](https://blog.google/technology/ai/veo-updates-flow) - SOTA and builds on Veo 3, with stronger prompt adherence and improved audiovisual quality when turning images into videos, by Google
-- [SORA 2](https://openai.com/index/sora-2/), [SORA](https://openai.com/index/video-generation-models-as-world-simulators/) - video generation model is more physically accurate, realistic, and more controllable than prior systems. It also features synchronized dialogue and sound effects, by OpenAI
-- [Matrix-Game 2.0](https://matrix-game-v2.github.io/) - an interactive world model generates long videos on-the-fly via few-step auto-regressive diffusion (high-quality minute-level videos across diverse scenes at an ultra-fast speed of 25 FPS)
-- [SkyReels V2](https://github.com/SkyworkAI/SkyReels-V2) - the model weights and inference code for our infinite-length film generative models
-- [Wan2.1](https://github.com/Wan-Video/Wan2.1), [Wan2.2](https://github.com/Wan-Video/Wan2.2) - Effective MoE Architecture; Cinematic-level Aesthetics; Complex Motion Generation; Efficient High-Definition Hybrid TI2V
-- [HunyuanVideo](https://github.com/Tencent/HunyuanVideo) - A Systematic Framework For Large Video Generation Model
-- [LTX-Video](https://github.com/Lightricks/LTX-Video) - real-time AI video generation, open-source model, by Lightricks
-- [AutoVFX](https://haoyuhsu.github.io/autovfx-website/) - Physically Realistic Video Editing from Natural Language Instructions
-- [FacePoke](https://facepoke.net/) - real-time facial animation
-- [X-Portrait 2](https://byteaigc.github.io/X-Portrait2/) - highly expressive portrait animation
-- [Meta Movie Gen](https://ai.meta.com/research/movie-gen/) - our latest research breakthroughs demonstrate how you can use simple text inputs to produ
+- [Flow](https://labs.google/fx/tools/flow) - AI filmmaking tool powered by [Veo](https://deepmind.g

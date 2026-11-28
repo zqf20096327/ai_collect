@@ -510,7 +510,7 @@ Shelly is a local-first execution and consent layer on the phone. Any MCP client
 
 | Group | Tools | Switch |
 |---|---|---|
-| Read-only | `device_status`, `list_agents`, `list_repos`, `git_status`, `read_agent_audit`, `read_article_history`, `list_drafts`, `read_draft`, `read_chat_requests` | none beyond the server itself |
+| Read-only | `device_status`, `list_agents`, `list_repos`, `git_status`, `read_agent_audit`, `read_article_history`, `list_drafts`, `read_draft`, `read_chat_requests`, `read_residency` | none beyond the server itself |
 | Read-only | `read_terminal_output` | "MCP: Allow reading terminal output" |
 | Read-only | `read_logs`, `get_settings` (secrets withheld) | "MCP: Allow diagnostics (logs, settings)" |
 | Typed operations | `run_agent`, `get_run_result`, `put_stream_feed` | "MCP: Allow typed operations (run agents)" |
@@ -666,4 +666,4 @@ Full verification log with dates, devices, and evidence for every area: **[docs/
 | Run without approval — per agent, OFF / standard / all | ✅ "all" ran a parallel Codex / Claude Code task in `~/demo` on device (2026-11-02) |
 | MONITOR pane (LIVE) and home-screen widget | ✅ pane verified on device with a 3-branch parallel run (2026-10-31); widget verified on device showing the role roster on standby and REC while running |
 | Attended runs with Shelly closed or the phone folded — the run keeps going, run-without-approval answers keep working | ✅ verified on device (Galaxy Z Fold6, N=1, builds 2815 / 2818): a 6-step review-loop run finished while Shelly was in the background, MONITOR showed `DONE 6/6` |
-| STOP-ALL stops runs already in progress (n
+| STOP-ALL stops runs alre

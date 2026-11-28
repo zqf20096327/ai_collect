@@ -780,7 +780,9 @@ https://github.com/ipudu/awesome-molecular-dynamics
 
 
 
-
+* **Rapid Assessment of Protein Self-Association Using Coarse-Grained Molecular Dynamics in Implicit Solvent** [2026]  
+Andrea Arsiccio, Tim Menzen.  
+[J. Chem. Theory Comput.(2026)](https://doi.org/10.1021/acs.jctc.6c01941)  
 
 * **MemBack: An Equivariant Graph Neural Network for Backmapping Lipid Membranes** [2026]  
 Y. Eren Tunç, Rainer A. Böckmann.  
@@ -1135,6 +1137,13 @@ Wang, Han, Linfeng Zhang, Jiequn Han, and E. Weinan.
 
 
 
+
+
+
+
+* **Computing hydration free energies and crystalline solubility of drug-like molecules with MACE** [2026]  
+J. Harry Moore, Paul Mortenson, Davide Branduardi, Pavel Buslaev, Javier Antorán, Laurence Midgley, Nicholas J. Browning, Gábor Csányi.  
+  [arXiv:2611.33408(2026)](https://doi.org/10.48550/arXiv.2611.33408) | [code](https://github.com/acesuit/mace)  
 
 * **OMNI-P3x universal neural network potential for large-scale computational photochemistry workflows** [2026]  
 Mikołaj Martyka, Joanna Jankowska, Pavlo O. Dral.  
@@ -1517,13 +1526,4 @@ Sabooni Asre Hazer, M., Malola, S. & Häkkinen, H.
 [Nat Commun (2025)](https://doi.org/10.1038/s41467-025-67700-w) | [data](https://doi.org/10.23729/fd-a31ffb92-7fd0-33c0-bcd9-100d48367687)  
 
 * **Generalization of Long-Range Machine Learning Potentials in Complex Chemical Spaces** [2025]  
-Michal Sanocki, Julija Zavadlav.  
-[arXiv:2512.10989 (2025)](https://doi.org/10.48550/arXiv.2512.10989) | [code](https://github.com/tummfm/chemtrain)  
-
-* **Platonic representation of foundation machine learning interatomic potentials** [2025]  
-Zhenzhu Li, Aron Walsh.  
-[arXiv:2512.05349 (2025)](https://doi.org/10.48550/arXiv.2512.05349) | [code](https://github.com/WMD-group/PlatonicRep)  
-
-* **Accurate machine learning interatomic potentials for polyacene molecular crystals: application to single molecule host-guest systems** [2025]  
-Gurlek, B., Sharma, S., Lazzaroni, P. et al.  
-[npj Comput Mater 11, 31
+Michal Sanocki, Julija 

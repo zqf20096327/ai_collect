@@ -144,7 +144,8 @@ Rust 1.94 or later, on macOS (arm64) or Linux (x64/arm64).
   `AGENTS.md` (or `CLAUDE.md`) files, including ones in subfolders.
 - **Memory that follows you.** `/remember <fact>`, or the agent's `memory` tool, keeps a lasting
   preference or environment fact in `~/.killi/memory.md`; every session's prompt carries it, so
-  it holds in every project. `/memory` lists what is saved and `/memory forget N` drops one.
+  it holds in every project. The agent also learns from your corrections on its own, marked
+  `(learned)` and capped at 8. `/memory` lists what is saved and `/memory forget N` drops one.
 - **Every session on disk**, exactly as sent, so `killi -c` continues where you left off with
   the cache still warm.
 - **Updates itself.** `killi update` installs the latest release after checking its checksum,
@@ -552,7 +553,7 @@ that start identical:
   tools; MCP servers are reached through one fixed tool; subagents get the same prompt and tools.
 - Messages are stored exactly as sent, tool-call arguments and reasoning included, and nothing
   earlier is ever edited or merged. Notes from killi to the model go at the end. Only
-  compaction rewrites history, and it keeps your requests word for word.
+  compaction rewrites history, and it keeps your requests and the newest steps word for word.
 > On MiMo, changing the tool list mid-session dropped a request's cached tokens to zero,
 > history included. That measurement shaped the rest.
 

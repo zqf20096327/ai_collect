@@ -1,6 +1,6 @@
 # torrentclaw-mcp
 
-[![npm version](https://img.shields.io/npm/v/torrentclaw-mcp)](https://www.npmjs.com/package/torrentclaw-mcp)
+[![npm version](https://img.shields.io/npm/v/%40torrentclaw%2Fmcp)](https://www.npmjs.com/package/@torrentclaw/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/torrentclaw/torrentclaw-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/torrentclaw/torrentclaw-mcp/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
@@ -12,10 +12,12 @@ torrentclaw-mcp is developed by [TorrentClaw](https://torrentclaw.com) as part o
 ## Quick Start
 
 ```bash
-npx torrentclaw-mcp
+TORRENTCLAW_API_KEY=your-key npx -y @torrentclaw/mcp@0.2.3
 ```
 
-No API key required (optional for higher rate limits).
+The npm package is **`@torrentclaw/mcp`** (scoped). Pin the version so `npx` never resolves an unexpected release.
+
+An API key is **recommended**: get a free one at https://torrentclaw.com/register and set it in `TORRENTCLAW_API_KEY`. Without it, search still works but results omit info hashes and magnet links, and rate limits are lower.
 
 ## What can it do?
 
@@ -60,7 +62,8 @@ Add to `claude_desktop_config.json`:
   "mcpServers": {
     "torrentclaw": {
       "command": "npx",
-      "args": ["-y", "torrentclaw-mcp"]
+      "args": ["-y", "@torrentclaw/mcp@0.2.3"],
+      "env": { "TORRENTCLAW_API_KEY": "your-key" }
     }
   }
 }
@@ -75,7 +78,8 @@ Add to `.mcp.json` or `~/.claude/settings.json`:
   "mcpServers": {
     "torrentclaw": {
       "command": "npx",
-      "args": ["-y", "torrentclaw-mcp"]
+      "args": ["-y", "@torrentclaw/mcp@0.2.3"],
+      "env": { "TORRENTCLAW_API_KEY": "your-key" }
     }
   }
 }
@@ -83,10 +87,10 @@ Add to `.mcp.json` or `~/.claude/settings.json`:
 
 ### Environment Variables
 
-| Variable              | Default                   | Description                                                    |
-| --------------------- | ------------------------- | -------------------------------------------------------------- |
-| `TORRENTCLAW_API_URL` | `https://torrentclaw.com` | Base URL of the TorrentClaw API                                |
-| `TORRENTCLAW_API_KEY` | _(none)_                  | Optional API key for authenticated access (higher rate limits) |
+| Variable              | Default                   | Description                                                           |
+| --------------------- | ------------------------- | --------------------------------------------------------------------- |
+| `TORRENTCLAW_API_URL` | `https://torrentclaw.com` | Base URL of the TorrentClaw API                                       |
+| `TORRENTCLAW_API_KEY` | _(none)_                  | Recommended. Enables info hashes, magnet links and higher rate limits |
 
 ## Project Structure
 

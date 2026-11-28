@@ -500,8 +500,9 @@ These ideas come from keys and Sam Wasserman's Imagination Studio (Apache-2.0); 
 
 1. [Download `IV-Studio-Setup.exe`](https://github.com/hollisorg/iv-studio/releases/latest/download/IV-Studio-Setup.exe)
    (about 180 MB).
-2. Run it. The installer isn't code-signed yet, so Windows may show **"Windows protected your PC"**.
-   Click **More info → Run anyway**. It installs for your user only; no admin rights needed.
+2. Run it. The installer is signed by **Hollis Organization Inc**. If Windows still asks first, choose
+   **More info**, check the publisher reads Hollis Organization Inc, then **Run anyway**. It installs for
+   your user only; no admin rights needed.
 3. Open IV Studio. On first launch **Check my PC** reads your graphics card, memory and drives (nothing
    leaves your PC), says what it can do, and sets previews, finals, the prompt writer and the downloads to
    suit; it ends by offering a two-minute tour of the app. IV Studio starts ComfyUI for you when it can.
@@ -1345,5 +1346,4 @@ The MCP server always renders on the local ComfyUI.
   - **MiniMax H3** is under the MiniMax H3 Community Licence, which covers use worldwide *except* the EU,
     the UK, South Korea and the USA. Use in those places needs a licence from MiniMax.
   - **MiniMax Music 3** is under the MiniMax-Music3 Community Licence: commercial use is allowed if the
-    product shows "MiniMax-Music3", with MiniMax's written permission above $20M a year.
-  - **ACE-Step 1.5**, **VoxCPM2** and **Qwen
+    product shows "MiniMax-Music3", with MiniMax's written permission above

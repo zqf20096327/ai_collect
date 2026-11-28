@@ -36,7 +36,7 @@ Or neither — <!-- br:models.free -->8<!-- /br:models.free --> models are free,
 
 </div>
 
-> **ClawRouter** is an open-source smart LLM router that reduces AI API costs by up to <!-- br:savings.autoVsBaselinePct -->84<!-- /br:savings.autoVsBaselinePct -->%. It analyzes each request across <!-- br:clawrouter.dimensions -->15<!-- /br:clawrouter.dimensions --> dimensions and routes to the cheapest capable model in under 1ms, entirely locally. It is the only LLM router that an autonomous agent can pay for by itself — a wallet signature is the account, and USDC micropayments over the x402 protocol are the billing — and it takes an ordinary credit card too: sign up at [user.blockrun.ai](https://user.blockrun.ai), top up, and run the same router on an API key. <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> models from OpenAI, Anthropic, Google, xAI, DeepSeek, and more. MIT licensed.
+> **ClawRouter** is an open-source smart LLM router that reduces AI API costs by up to <!-- br:savings.autoVsBaselinePct -->84<!-- /br:savings.autoVsBaselinePct -->%. It analyzes each request across <!-- br:clawrouter.dimensions -->15<!-- /br:clawrouter.dimensions --> dimensions and routes to the cheapest capable model in under 1ms, entirely locally. It is the only LLM router that an autonomous agent can pay for by itself — a wallet signature is the account, and USDC micropayments over the x402 protocol are the billing — and it takes an ordinary credit card too: sign up at [user.blockrun.ai](https://user.blockrun.ai), top up, and run the same router on an API key. <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models from OpenAI, Anthropic, Google, xAI, DeepSeek, and more. MIT licensed.
 
 ---
 
@@ -48,8 +48,8 @@ Not a seat, not a subscription, not a monthly minimum you keep paying while the 
 
 |                           |                                                                                                                                                                                                                                                                                                                                                               |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Every LLM**             | <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> chat models across 9 providers, behind one endpoint and one balance                                                                                                                                                                                                                           |
-| **Every tool**            | <!-- br:models.image -->12<!-- /br:models.image --> image models, <!-- br:models.video -->7<!-- /br:models.video --> video models, music, <!-- br:models.speech -->5<!-- /br:models.speech --> voices, img2img editing, and outbound phone calls that come back as transcripts                                                                                |
+| **Every LLM**             | <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> chat models across 9 providers, behind one endpoint and one balance                                                                                                                                                                                                                           |
+| **Every tool**            | <!-- br:models.image -->14<!-- /br:models.image --> image models, <!-- br:models.video -->7<!-- /br:models.video --> video models, music, <!-- br:models.speech -->5<!-- /br:models.speech --> voices, img2img editing, and outbound phone calls that come back as transcripts                                                                                |
 | **Every data source**     | web, news and neural search; prediction markets; live crypto and equity quotes; on-chain SQL over 100M+ labeled wallets; DEX routing; RPC across <!-- br:chains.rpc -->40<!-- /br:chains.rpc --> chains                                                                                                                                                       |
 | **Best value per dollar** | <!-- br:clawrouter.dimensions -->15<!-- /br:clawrouter.dimensions -->-dimension local routing sends each request to the cheapest model that can actually do it — <!-- br:savings.autoVsBaselinePct -->84<!-- /br:savings.autoVsBaselinePct -->% below pinning Claude Opus 5 on the same traffic, computed from a published workload mix rather than estimated |
 
@@ -76,7 +76,7 @@ This is the stack that lets agents operate autonomously: **x402 + USDC + local r
 
 ### …and if you are a human, not an agent
 
-Every "no X needed" above is a capability, not a restriction. **ClawRouter takes a credit card too.** Sign up at **[user.blockrun.ai](https://user.blockrun.ai)**, top up, mint an API key, and run `clawrouter login brk_live_…`. Same router, same <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> models, same local routing — calls go to `api.blockrun.ai` on a bearer token and bill your account credit. No crypto, no gas, no seed phrase.
+Every "no X needed" above is a capability, not a restriction. **ClawRouter takes a credit card too.** Sign up at **[user.blockrun.ai](https://user.blockrun.ai)**, top up, mint an API key, and run `clawrouter login brk_live_…`. Same router, same <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models, same local routing — calls go to `api.blockrun.ai` on a bearer token and bill your account credit. No crypto, no gas, no seed phrase.
 
 | You are             | Pay with                                | Setup                                                                                       |
 | ------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -92,7 +92,7 @@ Full walkthrough: [Paying with a credit card](#paying-with-a-credit-card-api-key
 
 |                  | OpenRouter        | LiteLLM          | Martian           | Portkey           | **ClawRouter**                                                         |
 | ---------------- | ----------------- | ---------------- | ----------------- | ----------------- | ---------------------------------------------------------------------- |
-| **Models**       | 200+              | 100+             | Smart routing     | Gateway           | **<!-- br:models.chatVisible -->91<!-- /br:models.chatVisible -->**    |
+| **Models**       | 200+              | 100+             | Smart routing     | Gateway           | **<!-- br:models.chatVisible -->93<!-- /br:models.chatVisible -->**    |
 | **Free tier**    | Rate-limited      | BYO keys         | No                | No                | **<!-- br:models.free -->8<!-- /br:models.free --> models, no signup** |
 | **Routing**      | Manual selection  | Manual selection | Smart (closed)    | Observability     | **Smart (open source)**                                                |
 | **Auth**         | Account + API key | Your API keys    | Account + API key | Account + API key | **Wallet signature _or_ API key**                                      |
@@ -127,7 +127,7 @@ is all it takes to switch and `clawrouter logout` is all it takes to switch back
 
 > **Where do I sign up?** [**user.blockrun.ai**](https://user.blockrun.ai) — sign in with
 > Google, add credit with a card under **Credits**, mint a key under **API Keys**. That
-> one key covers all <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> chat models
+> one key covers all <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> chat models
 > plus images, video, speech and the live-data APIs. No wallet, no crypto, no seed phrase.
 
 ### Desktop control plane (macOS)
@@ -182,7 +182,7 @@ It backs up the wallet and OpenClaw integration state first and rolls back the p
 
 > **Using Claude Code?** Check out [BRCC](https://github.com/BlockRunAI/brcc) — it's purpose-built for Claude Code with the same smart routing and x402 payments.
 >
-> **Using NousResearch Hermes?** See [ClawRouter-Hermes](https://github.com/BlockRunAI/ClawRouter-Hermes) — a Python plugin that wires Hermes into the ClawRouter proxy. Same wallet, same <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> models, same x402 USDC settlement on Solana & Base.
+> **Using NousResearch Hermes?** See [ClawRouter-Hermes](https://github.com/BlockRunAI/ClawRouter-Hermes) — a Python plugin that wires Hermes into the ClawRouter proxy. Same wallet, same <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models, same x402 USDC settlement on Solana & Base.
 
 No OpenClaw required. ClawRouter runs as a local proxy on port 8402.
 
@@ -215,7 +215,7 @@ models:
       - apply
 ```
 
-To pin a specific model, replace `blockrun/auto` with any model from [blockrun.ai/models](https://blockrun.ai/models), e.g. `anthropic/claude-opus-5`, `xai/grok-4.5`.
+To pin a specific model, replace `blockrun/auto` with any model from [blockrun.ai/models](https://blockrun.ai/models), e.g. `anthropic/claude-opus-5.5`, `xai/grok-4.7`.
 
 Both `provider: openai` and `provider: clawrouter` work — just make sure `apiBase` ends with `/v1/`.
 
@@ -270,7 +270,7 @@ Choose your routing strategy with `/model <profile>`:
 | `/model eco`     | Cheapest possible  | **<!-- br:savings.ecoVsBaselinePct -->98<!-- /br:savings.ecoVsBaselinePct -->%**   | Maximum savings      |
 | `/model premium` | Best quality       | 0%                                                                                 | Mission-critical     |
 
-**Shortcuts:** `/model grok`, `/model br-sonnet`, `/model gpt5`, `/model o3`
+**Shortcuts:** `/model grok`, `/model br-sonnet`, `/model gpt5`, `/model opus`
 
 ---
 
@@ -296,7 +296,7 @@ Request → 15-dimension scorer → tier + task shape
 | --------- | --------------------------------- | --------------------- | ---------------- | --------------- |
 | SIMPLE    | nemotron-3.5-lightning (**FREE**) | gemini-3.5-flash-lite | gemini-3.6-flash | gpt-4o-mini     |
 | MEDIUM    | glm-5.3-flash                     | gemini-3.6-flash      | gpt-5.3-codex    | gpt-5.6-luna    |
-| COMPLEX   | glm-5.3-flash                     | gemini-3.1-pro        | claude-fable-5   | claude-sonnet-5 |
+| COMPLEX   | glm-5.3-flash                     | gemini-3.1-pro        | claude-opus-5.5  | claude-sonnet-5 |
 | REASONING | deepseek-reasoner                 | deepseek-reasoner     | claude-sonnet-5  | claude-sonnet-5 |
 
 † Withheld from `/v1/models` — since Router Core V3.5 no chain names such a model: every primary and every fallback rung above is a model you can find on the public pricing page. [savings-mix.json](https://github.com/BlockRunAI/blockrun/blob/main/src/brand/savings-mix.json) prices the published savings claim on the same visible models.
@@ -335,6 +335,8 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 | ---------------------------- | ----------------------------- | --------- |
 | `nano-banana`                | Google Gemini Flash           | 1024x1024 |
 | `banana-2`                   | Google Nano Banana 2          | 1024x1024 |
+| `banana-2-lite`              | Google Nano Banana 2 Lite     | 1024x1024 |
+| `banana-2.1`                 | Google Nano Banana 2.1        | 1024x1024 |
 | `banana-pro`                 | Google Gemini Pro             | 4096x4096 |
 | `gpt-image`                  | OpenAI GPT Image 1            | 1536x1024 |
 | `gpt-image-2`                | OpenAI GPT Image 2            | 1536x1024 |
@@ -397,12 +399,12 @@ Edit existing images with `/img2img`:
 /img2img --image ./cat.jpg --mask ./mask.png remove the background
 ```
 
-| Option            | Required | Description                                                                                                           |
-| ----------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
-| `--image <path>`  | Yes      | Local image file path (supports `~/`)                                                                                 |
-| `--mask <path>`   | No       | Mask image (white = area to edit)                                                                                     |
-| `--model <model>` | No       | `gpt-image-1` (default), `gpt-image-2`, `sunburst`, `nano-banana`, `banana-2`, `banana-pro` — `--mask` is OpenAI-only |
-| `--size <WxH>`    | No       | Output size (default: `1024x1024`)                                                                                    |
+| Option            | Required | Description                                                                                                                                          |
+| ----------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--image <path>`  | Yes      | Local image file path (supports `~/`)                                                                                                                |
+| `--mask <path>`   | No       | Mask image (white = area to edit)                                                                                                                    |
+| `--model <model>` | No       | `gpt-image-1` (default), `gpt-image-2`, `sunburst`, `nano-banana`, `banana-2`, `banana-2-lite`, `banana-2.1`, `banana-pro` — `--mask` is OpenAI-only |
+| `--size <WxH>`    | No       | Output size (default: `1024x1024`)                                                                                                                   |
 
 **API endpoint:** `POST http://localhost:8402/v1/images/image2image` — see [full docs](docs/image-generation.md#post-v1imagesimage2image).
 
@@ -460,7 +462,7 @@ LLM agents discover all eight operations as `blockrun_phone_*` / `blockrun_voice
 
 ## Models & Pricing
 
-<!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> models across 9 providers, one wallet. **<!-- br:models.free -->8<!-- /br:models.free --> models are $0 — paid models start at fractions of a cent.**
+<!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models across 9 providers, one wallet. **<!-- br:models.free -->8<!-- /br:models.free --> models are $0 — paid models start at fractions of a cent.**
 
 > **💡** Models are grouped by typical cost of a chat message (~500 input + 500 output tokens). Paid requests also carry a flat **$0.001/tx settlement fee** (covers on-chain gas; already included in the price the gateway quotes). Free models never pay it.
 
@@ -503,51 +505,57 @@ Live per-model prices: [blockrun.ai/pricing](https://blockrun.ai/pricing) (agent
 
 ### Mid-Range Models
 
-| Model                       | Context | Features                                    |
-| --------------------------- | ------- | ------------------------------------------- |
-| anthropic/claude-haiku-4.5  | 200K    | vision, agentic, tools                      |
-| zai/glm-5                   | 200K    | reasoning, tools                            |
-| mistral/mistral-large-4     | 512K    | reasoning, vision, tools                    |
-| tencent/hy4-preview         | 1M      | reasoning (Tencent Hy4, 770B MoE)           |
-| openai/gpt-5.6-terra-pro    | 1M      | reasoning, vision, agentic, tools           |
-| zai/glm-5.2                 | 1M      | reasoning, coding, tools (flagship)         |
-| zai/glm-5.1                 | 200K    | reasoning, tools (promo ended 2026-06-05)   |
-| deepseek/deepseek-v4-pro    | 1M      | reasoning, agentic, tools (V4 flagship)     |
-| qwen/qwen3.7-max            | 1M      | reasoning, agentic, tools (Qwen flagship)   |
-| qwen/qwen3.8-max            | 1M      | reasoning (Qwen 3.8 flagship)               |
-| xai/grok-4.3                | 1M      | reasoning, vision, agentic, tools           |
-| google/gemini-4-argon       | 1M      | reasoning, vision, tools (Google frontier)  |
-| google/gemini-3.8-flash     | 1M      | reasoning, vision, tools (newest Flash)     |
-| google/gemini-3.6-flash     | 1M      | reasoning, vision, tools (thinking mode)    |
-| xai/grok-4.5                | 500K    | reasoning, vision, agentic, tools           |
-| xai/grok-4.7                | 500K    | reasoning, vision, agentic, tools           |
-| xai/grok-4.6                | 500K    | reasoning, vision, agentic, tools           |
-| xai/grok-build-0.1          | 256K    | agentic coding, tools                       |
-| openai/gpt-5.2              | 400K    | reasoning, vision, agentic, tools           |
-| openai/gpt-5.3-codex        | 400K    | agentic, tools                              |
-| openai/gpt-5.1              | 400K    | reasoning, vision, agentic, tools           |
-| openai/gpt-4.1              | 128K    | vision, tools                               |
-| openai/o3                   | 200K    | reasoning, tools                            |
-| google/gemini-3.1-pro       | 1M      | reasoning, vision, tools                    |
-| openai/gpt-4o               | 128K    | vision, agentic, tools                      |
-| openai/gpt-5.4              | 1M      | reasoning, vision, agentic, tools           |
-| openai/gpt-5.6-terra        | 1M      | reasoning, vision, agentic, tools           |
-| openai/gpt-6-sol            | 1M      | reasoning, vision, agentic, tools (GPT-6)   |
-| openai/gpt-6.1-sol          | 1M      | reasoning, vision, agentic, tools (GPT-6.1) |
-| anthropic/claude-sonnet-5.5 | 1M      | reasoning, vision, agentic, tools           |
-| anthropic/claude-sonnet-5   | 1M      | reasoning, vision, agentic, tools           |
+| Model                       | Context | Features                                                        |
+| --------------------------- | ------- | --------------------------------------------------------------- |
+| anthropic/claude-haiku-4.5  | 200K    | vision, agentic, tools                                          |
+| zai/glm-5                   | 200K    | reasoning, tools                                                |
+| mistral/mistral-large-4     | 512K    | reasoning, vision, tools                                        |
+| tencent/hy4-preview         | 1M      | reasoning (Tencent Hy4, 770B MoE)                               |
+| openai/gpt-5.6-terra-pro    | 1M      | reasoning, vision, agentic, tools                               |
+| zai/glm-5.2                 | 1M      | reasoning, coding, tools (flagship)                             |
+| zai/glm-5.1                 | 200K    | reasoning, tools (promo ended 2026-06-05)                       |
+| deepseek/deepseek-v4-pro    | 1M      | reasoning, agentic, tools (V4 flagship)                         |
+| qwen/qwen3.7-max            | 1M      | reasoning, agentic, tools (Qwen flagship)                       |
+| qwen/qwen3.8-max            | 1M      | reasoning (Qwen 3.8 flagship)                                   |
+| xai/grok-4.3                | 1M      | reasoning, vision, agentic, tools                               |
+| google/gemini-4-hydrogen    | 1M      | reasoning, vision, tools (fast Gemini 4)                        |
+| google/gemini-4-argon       | 1M      | reasoning, vision, tools (Google frontier)                      |
+| google/gemini-4-carbon      | 1M      | reasoning, vision, tools (top Gemini 4)                         |
+| google/gemini-3.8-flash     | 1M      | reasoning, vision, tools (newest Flash)                         |
+| google/gemini-3.6-flash     | 1M      | reasoning, vision, tools (thinking mode)                        |
+| xai/grok-4.5                | 500K    | reasoning, vision, agentic, tools                               |
+| xai/grok-4.7                | 500K    | reasoning, vision, agentic, tools                               |
+| xai/grok-4.6                | 500K    | reasoning, vision, agentic, tools                               |
+| xai/grok-build-0.1          | 256K    | agentic coding, tools                                           |
+| openai/gpt-5.2              | 400K    | reasoning, vision, agentic, tools                               |
+| openai/gpt-5.3-codex        | 400K    | agentic, tools                                                  |
+| openai/gpt-5.1              | 400K    | reasoning, vision, agentic, tools                               |
+| openai/gpt-4.1              | 128K    | vision, tools                                                   |
+| openai/o3                   | 200K    | reasoning, tools (retires 2026-12-11)                           |
+| google/gemini-3.1-pro       | 1M      | reasoning, vision, tools                                        |
+| openai/gpt-4o               | 128K    | vision, agentic, tools                                          |
+| openai/gpt-5.4              | 1M      | reasoning, vision, agentic, tools                               |
+| openai/gpt-5.6-terra        | 1M      | reasoning, vision, agentic, tools                               |
+| openai/gpt-6-sol            | 1M      | reasoning, vision, agentic, tools (GPT-6)                       |
+| openai/gpt-6.1-sol          | 1M      | reasoning, vision, agentic, tools (GPT-6.1)                     |
+| openai/gpt-6.1-terra        | 1M      | reasoning, vision, agentic, tools (GPT-6.1 cost-efficient tier) |
+| openai/gpt-6.2-sol          | 1M      | reasoning, vision, agentic, tools (GPT-6.2)                     |
+| anthropic/claude-sonnet-5.5 | 1M      | reasoning, vision, agentic, tools                               |
+| anthropic/claude-sonnet-5   | 1M      | reasoning, vision, agentic, tools                               |
 
 ### Premium Models
 
 | Model                       | Context | Features                                               |
 | --------------------------- | ------- | ------------------------------------------------------ |
 | anthropic/claude-sonnet-4.6 | 1M      | reasoning, vision, agentic, tools                      |
+| google/gemini-4-neon        | 1M      | reasoning, vision, tools (newest Gemini 4)             |
 | anthropic/claude-opus-5.5   | 1M      | reasoning, vision, agentic, tools                      |
 | anthropic/claude-opus-5     | 1M      | reasoning, vision, agentic, tools                      |
 | anthropic/claude-opus-4.8   | 1M      | reasoning, vision, agentic, tools                      |
 | openai/gpt-5.6-sol          | 1M      | reasoning, vision, agentic, tools                      |
 | openai/gpt-5.6-sol-pro      | 1M      | reasoning, vision, agentic, tools                      |
 | openai/gpt-5.5              | 1M      | reasoning, vision, agentic, tools                      |
+| openai/gpt-6.2-astra        | 1M      | reasoning, vision, agentic, tools (GPT-6.2 flagship)   |
 | openai/gpt-6-astra          | 1M      | reasoning, vision, agentic, tools (GPT-6 flagship)     |
 | anthropic/claude-fable-5.1  | 1M      | reasoning, vision, agentic, tools (always-on thinking) |
 | moonshot/kimi-k3.1-pro      | 1M      | reasoning, vision, agentic, tools                      |
@@ -797,7 +805,7 @@ Block specific models from being routed to. Useful if a model doesn't follow you
 ```bash
 /exclude add free/nemotron-3.5-lightning   # Block a free model (e.g. not for your workload)
 /exclude add grok-4                # Aliases work — blocks all grok-4 variants
-/exclude add gpt-5.4               # Skip expensive models
+/exclude add gpt-6.2-sol           # Skip a model you'd rather not pay for
 /exclude                           # Show current exclusions
 /exclude remove grok-4             # Unblock a model
 /exclude clear                     # Remove all exclusions
@@ -832,7 +840,7 @@ Network
   ✓ BlockRun API: reachable (142ms)
   ✗ Local proxy: not running on :8402
 
-📤 Sending to Claude Sonnet 4.6 (~$0.003)...
+📤 Sending to Claude Sonnet 5.5 (~$0.002)...
 
 🤖 AI Analysis:
 The local proxy isn't running. Run `openclaw gateway restart` to fix.
@@ -891,7 +899,7 @@ npm test
 
 **The LLM router built for autonomous agents**
 
-You're here. <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> models, local smart routing, and two ways to pay — a credit-card-funded API key, or x402 USDC from a wallet, which is what lets an agent operate independently.
+You're here. <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models, local smart routing, and two ways to pay — a credit-card-funded API key, or x402 USDC from a wallet, which is what lets an agent operate independently.
 
 `curl -fsSL https://blockrun.ai/ClawRouter-update | bash`
 
@@ -902,7 +910,7 @@ You're here. <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> mod
 
 **BlockRun for Claude Code**
 
-Run Claude Code with <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> models, no rate limits, no Anthropic account, no phone verification. Pay per request with USDC — your wallet is your identity.
+Run Claude Code with <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models, no rate limits, no Anthropic account, no phone verification. Pay per request with USDC — your wallet is your identity.
 
 `curl -fsSL https://blockrun.ai/brcc-install | bash`
 
@@ -915,7 +923,7 @@ Run Claude Code with <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible
 
 **ClawRouter for NousResearch Hermes**
 
-Python plugin that wraps the ClawRouter proxy for `hermes-agent`. Same <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> models, same x402 USDC payments on Solana & Base, native Hermes ergonomics.
+Python plugin that wraps the ClawRouter proxy for `hermes-agent`. Same <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> models, same x402 USDC payments on Solana & Base, native Hermes ergonomics.
 
 `pip install hermes-plugin-clawrouter`
 
@@ -936,7 +944,7 @@ Python plugin that wraps the ClawRouter proxy for `hermes-agent`. Same <!-- br:m
 | ------------------------------------------------------ | ------------------------------------------------------------------------ |
 | [Documentation](https://blockrun.ai/docs)              | Full docs                                                                |
 | [Model Pricing](https://blockrun.ai/models)            | All models & prices                                                      |
-| [Image Generation & Editing](docs/image-generation.md) | API examples, <!-- br:models.image -->12<!-- /br:models.image --> models |
+| [Image Generation & Editing](docs/image-generation.md) | API examples, <!-- br:models.image -->14<!-- /br:models.image --> models |
 | [Routing Profiles](docs/routing-profiles.md)           | ECO/AUTO/PREMIUM/AGENTIC tiers, fallback chains, ranking weights         |
 | [Architecture](docs/architecture.md)                   | Technical deep dive                                                      |
 | [Configuration](docs/configuration.md)                 | Environment variables                                                    |
@@ -959,7 +967,7 @@ Python plugin that wraps the ClawRouter proxy for `hermes-agent`. Same <!-- br:m
 
 ### What is BlockRun?
 
-BlockRun lets agents pay for the outcome — every LLM, tool and data source, best value per dollar. One endpoint and one balance covering <!-- br:models.chatVisible -->91<!-- /br:models.chatVisible --> chat models plus image, video, music and speech generation, search, market data and multi-chain RPC, billed per call with USDC over [x402](https://x402.org) or a credit-card-funded API key — no seat, no subscription, no minimum. ClawRouter is the open-source local router agents use to reach it.
+BlockRun lets agents pay for the outcome — every LLM, tool and data source, best value per dollar. One endpoint and one balance covering <!-- br:models.chatVisible -->93<!-- /br:models.chatVisible --> chat models plus image, video, music and speech generation, search, market data and multi-chain RPC, billed per call with USDC over [x402](https://x402.org) or a credit-card-funded API key — no seat, no subscription, no minimum. ClawRouter is the open-source local router agents use to reach it.
 
 ### What is ClawRouter?
 

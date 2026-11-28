@@ -8,18 +8,12 @@
 
 An enterprise-grade AI-powered leaf disease detection system featuring a dual-interface architecture: a FastAPI backend service and an interactive Streamlit web application. Built with Meta's Llama Vision models via Groq API, this system provides accurate disease identification, severity assessment, and actionable treatment recommendations for agricultural and horticultural applications.
 
-## System Demo
-
-![Leaf Disease Detection Demo](https://github.com/shukur-alom/leaf-diseases-detect/blob/main/Media/video.gif)
-
-*Experience the power of AI-driven plant health analysis in action*
-
-## 🎯 Key Features
+## 🚀 Key Features
 
 ### 🎯 Core Capabilities
-- **🔍 Advanced Disease Detection**: Identifies 500+ plant diseases across multiple categories (fungal, bacterial, viral, pest-related, nutrient deficiencies)
+- **🔍 Advanced Disease Detection**: Identifies 50+ plant diseases across multiple categories (fungal, bacterial, viral, pest-related, nutrient deficiencies)
 - **📊 Precision Severity Assessment**: AI-powered classification of disease severity levels (mild, moderate, severe)
-- ** High-Confidence Scoring**: Provides confidence percentages (0-100%) with advanced uncertainty quantification
+- **🎯 High-Confidence Scoring**: Provides confidence percentages (0-100%) with advanced uncertainty quantification
 - **💡 Expert Treatment Recommendations**: Evidence-based, actionable treatment protocols tailored to specific diseases
 - **📋 Comprehensive Symptom Analysis**: Detailed visual symptom identification with causal relationship mapping
 - **⚡ Real-time Processing**: Optimized inference pipeline with sub-5-second response times
@@ -483,7 +477,7 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 ![Plant Health](https://img.shields.io/badge/Plant%20Health-AI%20Powered-brightgreen?style=for-the-badge&logo=leaf)
 ![Precision Agriculture](https://img.shields.io/badge/Precision%20Agriculture-Innovation-orange?style=for-the-badge&logo=agriculture)
 
-[🚀 **Live Demo**](https://leaf-diseases-detect5.streamlit.app) • [🐛 **Report Issues**](https://github.com/shukur-alom/leaf-diseases-detect/issues) • [💡 **Request Features**](https://github.com/shukur-alom/leaf-diseases-detect/discussions)
+[🚀 **Live Demo**](https://leaf-diseases-detect.vercel.app) • [📖 **Documentation**](https://github.com/shukur-alom/leaf-diseases-detect/wiki) • [🐛 **Report Issues**](https://github.com/shukur-alom/leaf-diseases-detect/issues) • [💡 **Request Features**](https://github.com/shukur-alom/leaf-diseases-detect/discussions)
 
 **Star ⭐ this repository if it helped you protect your plants!**
 

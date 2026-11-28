@@ -96,7 +96,7 @@ Required / notable env (see `.env.example`):
 | `DRAIN_NOTICE_CHANNEL` | channel for the one restart notice listing waiting threads (unset: silent); also where the inner child logs voice drift unless `inner_child_drift_channel` is set, and where a press on Slack's stop button is reported (the stopped thread is not told) |
 | `OFFLINE_ALARM_CHANNEL` | channel told when the host loses its connection, via a Slack scheduled message kept armed; a channel id, not a name (unset: no alarm) |
 | `COORDINATOR_NAME` | what the housekeeping coordinator signs its messages with and answers to (default `Coordinator`) |
-| `COORDINATOR_INTERVAL_MS`, `COORDINATOR_STALE_JOURNEY_MS`, `COORDINATOR_PROD_REPING_MS`, `COORDINATOR_QUIET_START_HOUR`, `COORDINATOR_QUIET_END_HOUR`, `COORDINATOR_TZ_OFFSET_MIN`, `COORDINATOR_LANG` | The housekeeping coordinator that lives only in the owner's DM: tick every 30 min (0 = off), journeys stale after 3 days, an undecided prod blocker asked again every 30 min, quiet hours 22 -> 5 in UTC+7 (prod blockers excepted), digest and blockers in `vi` (or `en`) with the day's usage footer; see "The coordinator sweeps" in CLAUDE.md |
+| `COORDINATOR_INTERVAL_MS`, `COORDINATOR_STALE_JOURNEY_MS`, `COORDINATOR_PROD_REPING_MS`, `COORDINATOR_QUIET_START_HOUR`, `COORDINATOR_QUIET_END_HOUR`, `COORDINATOR_TZ_OFFSET_MIN`, `COORDINATOR_LANG` | The housekeeping coordinator that lives only in the owner's DM: tick every 30 min (0 = off), journeys stale after 3 days, an undecided prod blocker asked again every 30 min, quiet hours 22 -> 5 in UTC+7 (prod blockers excepted), digest and blockers in `vi` (or `en`) with the day's usage footer; the owner can reply under any of its messages, or open a DM with its name, and it answers itself; see "The coordinator sweeps" in CLAUDE.md |
 | `SLASH_MIRROR_CHANNEL` | channel for the owner's copy of other people's slash commands, one thread per run; a channel id (unset: the owner's DM) |
 | `GITHUB_APP_ID` | GitHub App id (unset: `app.json` beside the private key) - see [Calling it from GitHub](#calling-it-from-github) |
 | `GITHUB_APP_PRIVATE_KEY_PATH` | app private key (default `~/.config/jarvis/github-app/private-key.pem`) |
@@ -108,6 +108,8 @@ Required / notable env (see `.env.example`):
 | `MERGE_GATE` | `on`: the bot merges the PR itself, with the app's credential, once the gate holds (see [Who merges](#who-merges-one-principal-per-job)); `off` (default) keeps `bin/merge-when-green.sh` on the human token |
 | `MERGE_GATE_REQUIRED_CHECKS` | checks that must be green on the head sha, comma list (default `checks,gitleaks`) |
 | `MERGE_GATE_ATTESTERS` | accounts whose `[review round N]` / `[verify]` words count, comma list; required for runtime code (default empty: nobody's count, so no runtime PR merges; the repo is public and "anyone but the author" would let any GitHub user vouch) |
+| `MERGE_GATE_FLOW_AUDIT` | `on`: the gate also needs the full-flow audit (see [Auditing the review flow](#auditing-the-review-flow)): the latest `[flow-audit]` comment of an attester carries `HEAD: <the head sha>` and ends `VERDICT: clean`; `off` (default) changes nothing |
+| `MERGE_GATE_APP_VERDICTS` | `on`: a review, verify or flow-audit counts only from an account GitHub types as a Bot (a human login is rejected outright) and the verifier and flow auditor must be two accounts; the author and the app itself still never count. **Keep `off` until per-role tickets ship**: the bot refuses to start with it `on` unless `MERGE_GATE_ROLE_TICKETS=on` (default `off`), because an app comment alone cannot tell a writer's from a reviewer's |
 | `SELF_PR_AUTHOR` / `SELF_PR_REVIEWER` | gh logins for the bot's own PRs: the author opens the PR and answers reviews, the reviewer posts its reviews (request changes or approve) and merges. Both or neither, and not the same login (otherwise: one account) |
 | `ACCEPTED_BOT_IDS` | Slack bot ids, comma list, whose messages are answered as the person they post for. A bot that posts with a person's user token carries both a `bot_id` and that person's `user`; with its id listed the message is handled as that user speaking, authorized through the normal access check (exactly that person's role, never more). A bot message without a `user` is still ignored, and after 3 accepted-bot turns in a row in one thread with no person writing, the bot stops answering bots there until a person does. The turn's context marks such a message `via bot` next to the person. Default empty: every bot message is ignored |
 | `REVIEW_ROUNDS_MAX` | review rounds a PR is followed for, the review that was asked for included (default `5`; `0` turns following off). See [Review rounds](#review-rounds) |
@@ -1155,18 +1157,4 @@ The bot answers untagged messages in a thread it follows (one it started, or one
 somebody pointed it at with `follow`). It used to run a full main-model turn for
 each message and let that turn decide to stay quiet, which is the expensive way
 to say nothing, and replies burst when people sent several lines in a row. Now
-those messages wait in a short per-thread buffer first:
-
-1. Every new message in the thread resets a quiet window (default 25s). A hard cap
-   counted from the first buffered message (default 90s) means a busy thread is
-   never held for ever.
-2. When the window ends, a cheap model (the `pal` model, Haiku by default, no tools)
-   reads the batch plus the few messages before it and answers `reply`, `skip` or
-   `wait`, with a short reason. `wait` buys one more quiet window, still under the
-   cap; at the cap `wait` counts as `reply`. When unsure it answers `reply`, and an
-   error, a timeout or an answer that cannot be read is a `reply` too.
-3. Only `reply` runs the main turn, once, with every buffered message in order and
-   who wrote each.
-
-Never held, and handled exactly as before: tagged messages, DMs, threads that are
-just the bot and one person, 
+those messages wait in 

@@ -60,7 +60,7 @@
 A live map of everything Beast knows, built straight from its own data — it updates itself as the agent runs. Skills and the full tool arsenal are grouped into domains; a separate dial is the running timeline of **lessons learned**, banded from validated down to still-exploratory. No fabricated numbers — every count is real.
 
 <p align="center">
-  <img src="Images/brain_visual.gif" alt="The Brain — Beast's live knowledge graph of skills, tools, lessons and findings" width="100%"/>
+  <img src="Images/brain-visual.gif" alt="The Brain — Beast's live knowledge graph of skills, tools, lessons and findings" width="100%"/>
   <br><sub>Skills and the full tool arsenal grouped into domains, plus a running timeline of lessons learned — every count pulled straight from Beast's own data.</sub>
 </p>
 
@@ -69,7 +69,7 @@ A live map of everything Beast knows, built straight from its own data — it up
 ## Proving Ground — Simulated Bounty Arena
 
 <p align="center">
-  <img src="Images/simulated-arena.svg" alt="Bounty Hunter simulated bounty arena scoreboard — $16,000 across 5 confirmed findings" width="100%"/>
+  <img src="Images/simulated-arena.png" alt="Bounty Hunter simulated bounty arena scoreboard — $16,000 across 5 confirmed findings" width="100%"/>
 </p>
 
 > **What this is:** a controlled benchmark, not a real-world payout record. Bounty Hunter was run end-to-end against an **internal simulated bounty arena** — intentionally-vulnerable targets (e.g. a mock banking/storefront app) with a triage LLM acting as the program, validating each report and assigning a bounty. It's how we measure the thing the project cares about most: telling a *confirmed* bug apart from a false positive and capturing evidence strong enough to score. Every finding above was confirmed with real captured request/response evidence before it was awarded. Figures are simulated and do not represent real bug-bounty earnings.
@@ -112,12 +112,18 @@ flowchart TD
 
 ## Installation & Setup
 
-Everything you need to install, configure AI backends, and run Bounty Hunter in one unified workflow. The steps below cover the quick path — for more detail on any one piece (model routing options, Burp, or Caido), see the [step-by-step setup guides](docs/README.md).
+Everything you need to install, configure AI backends, and run Bounty Hunter in one unified workflow. The steps below cover the quick path — for more detail on any one piece (model routing options, Burp, or Caido), see the [step-by-step setup guides](docs/README.md). If you encounter any installation or dependency issues, see the [Troubleshooting & FAQ guide](docs/troubleshooting.md).
 
 ### 1. Requirements & Prerequisites
-- **Python**: Version 3.10 or higher (Python 3.12 / 3.13 recommended).
-- **Go**: Version 1.20+ (required for the ProjectDiscovery tools, Gowitness, and FFUF).
-- **Git & Curl**: required for installation and updates.
+
+> **TL;DR for Linux users:** `install.sh` automatically installs all prerequisites below (Python, Go, Node, curl, git) before doing anything else — just run it and it handles everything.
+
+- **Python 3.10+** (3.12 / 3.13 recommended) — `install.sh` installs this if missing.
+- **Go 1.21+** — required for the full recon arsenal (subfinder, httpx, naabu, nuclei, ffuf, etc.). `install.sh` installs this automatically, including downloading the official binary if the distro package is too old.
+- **Node.js / npm** — required for the Brain tab in `beast --gui`. `install.sh` installs this automatically. The main TUI (`beast`) and classic console (`beast --classic`) work without it.
+- **Git & curl** — required for installation. `install.sh` installs these if missing.
+
+If you are on a fresh machine, just run `install.sh` — it handles all of the above before doing anything else and gives you a clear error with the exact fix command if anything fails.
 
 #### Platform support
 
@@ -164,7 +170,7 @@ The cross-platform path — runs the complete Linux toolchain in a container, so
 git clone https://github.com/projecthellhound/bounty-hunter.git
 cd bounty-hunter
 docker build -t beast .
-docker run --rm -it -p 8787:8787 -v beast-data:/root/.beast beast
+docker run --rm -it -p 8787:8787 -p 3220:3220 -v beast-data:/root/.beast beast
 # then open http://localhost:8787
 ```
 
@@ -206,6 +212,8 @@ Guides: [HexBrain](docs/mcp-hexbrain-setup.md) · [Burp](docs/mcp-burp-setup.md)
 > /setup tools auto-install on    # auto-install missing recon tools on demand
 > /setup set-key <tool> <key>     # a few recon tools need their own free key; /setup shows which
 ```
+
+If any checks fail or dependencies are missing, see the [Troubleshooting Guide](docs/troubleshooting.md).
 
 ---
 

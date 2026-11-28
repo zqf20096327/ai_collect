@@ -127,11 +127,11 @@ Anyone who copies and pastes this style guide should replace the `lxt-` class-na
 
 ## Opinionated Agent Instructions
 
-This commit turns `AGENTS.md` from a generic Angular guidance file into a repo specific operating contract for AI agents, adding workflow rules for preserving user edits, loading only the narrowest relevant style guides, applying modern Angular v22+ defaults, keeping TypeScript strict, and respecting template, accessibility, service, and testing boundaries.
+This commit replaces the generic Angular guidance file with two files. [`CODING_STANDARDS.md`](CODING_STANDARDS.md) is the working agreement for people and agents alike: the style guide map, tooling, Git and pull requests, the implementation rules of this codebase and the checks every change passes. [`AGENTS.md`](AGENTS.md) shrinks to what only concerns AI agents: what they may do on their own in Git, with pull requests and with dev servers, and how they treat user edits. Personal settings stay out of both, in a git-ignored `AGENTS.local.md`.
 
 Two things to keep in mind when adopting these instructions:
 
-- **They are tuned for a specific model generation.** This `AGENTS.md` was developed and tested against Opus 4.5 to Opus 4.8 and GPT-5.2 to GPT-5.5. Now that the next, more intelligent generation has arrived – Fable 5.1, Opus 5.5, GPT-6 Astra, GPT-6.1 Sol – that reevaluation is due: check whether the detailed instructions on Angular and TypeScript best practices are still necessary to get high-quality code output, or whether the newer models already internalize them. Treat this as a constantly evolving instruction set, not a finished artifact.
+- **They are tuned for a specific model generation.** These instructions were developed and tested against Opus 4.5 to Opus 4.8 and GPT-5.2 to GPT-5.5. Now that the next, more intelligent generation has arrived – Fable 5.1, Opus 5.5, GPT-6 Astra, GPT-6.1 Sol – that reevaluation is due: check whether the detailed instructions on Angular and TypeScript best practices are still necessary to get high-quality code output, or whether the newer models already internalize them. Treat this as a constantly evolving instruction set, not a finished artifact.
 - **Less can be more.** Parts of the community argue that shorter instruction files outperform long ones, because every rule competes for the model's attention. So don't copy this file verbatim – play around with the instructions, measure what actually changes your output quality, and fine-tune them for your own projects and workflows.
 
 ## Finish the AI Setup
@@ -148,13 +148,13 @@ In the last commit we wrapped up the agentic tooling so every AI tool – Claude
 - **Registered MCP servers** in `.mcp.json` (Angular CLI, Spartan UI, Chrome DevTools, Figma and
   Figma Desktop) and mirrored them into the tool-specific locations that don't read the root file:
   `.vscode/mcp.json`, `.junie/mcp/mcp.json` and `.codex/config.toml`.
-- **Added thin per-agent files** (`.cursorrules`, `.clinerules`, `.junie/AGENTS.md`, `.gemini/GEMINI.md`, `.windsurf/rules/guidelines.md`, `.github/copilot-instructions.md`) that defer to `AGENTS.md`, plus `.claude/settings.json` to enable the project MCP servers.
+- **Added thin per-agent files** (`.cursorrules`, `.clinerules`, `.junie/AGENTS.md`, `.gemini/GEMINI.md`, `.windsurf/rules/guidelines.md`, `.github/copilot-instructions.md`) that defer to `AGENTS.md` and `CODING_STANDARDS.md`, plus `.claude/settings.json` to enable the project MCP servers.
 - **Renamed `.prettierrc` to `.prettierrc.json`** and added an `ng:update` script to `package.json` for upgrading Angular.
 
 ## Feedback Loops
 
 Agentic feature work is strongest when every change is checked against fast, concrete feedback from the application.
-The core agent-facing expectations behind these loops are also captured in [AGENTS.md](AGENTS.md), including lint and static verification, serving ownership, Chrome debugging, and test setup boundaries.
+The core agent-facing expectations behind these loops are also captured in [CODING_STANDARDS.md](CODING_STANDARDS.md) – lint, static verification and test setup boundaries – and in [AGENTS.md](AGENTS.md) – serving ownership and Chrome debugging.
 
 ### Linting
 

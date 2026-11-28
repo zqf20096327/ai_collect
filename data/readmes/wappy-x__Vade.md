@@ -30,11 +30,11 @@ Next, pull the model with `vade pull nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a
 | Qwen3.8 Flash-Next FP4-Local | 1, 2 or 4 | Supported, exact | `vade up` |
 | Qwen3.8 Flash-Next FP8 | 2 or 4 | Supported, exact | `vade up --fp8` (controller) |
 | GLM 5.3 Flash FP4-Local | 2+ | Qualified text service, exact | `vade up --sparks 2` (controller) |
-| Inkling 2 Mini | 1 or 2 | Qualified text service, exact | `vade up inkling` / `vade up inkling --sparks 2` |
+| Inkling 2 Mini | 1, 2 or 4 | Qualified vision and text service, exact | `vade up inkling` / `vade up inkling --sparks 2` / `vade up inkling --sparks 4` |
 
 </div>
 
-Qwen3.8 Flash-Next, Inkling 2 Mini, and GLM 5.3 Flash are qualified and exact. [Other models](#other-models) shows how to pull and start them.
+Qwen3.8 Flash-Next, Inkling 2 Mini, and GLM 5.3 Flash are qualified and exact. Inkling 2 Mini also reads images. [Other models](#other-models) shows how to pull and start them.
 
 <a id="what-it-is"></a>
 
@@ -44,6 +44,11 @@ Qwen3.8 Flash-Next, Inkling 2 Mini, and GLM 5.3 Flash are qualified and exact. [
 - **Speed from linked Sparks.** Link two or four Sparks and one chat runs faster without changing the token IDs.
 - **FP4 and FP8.** Vade runs Qwen3.8 Flash-Next in both formats. FP4-Local fits on one Spark. FP8 needs two or more.
 - **OpenAI-compatible API and coding agent.** Any OpenAI client works. Claude Code, Codex and other coding tools connect with a short setup. `vade chat` opens Vade's own coding agent.
+- **Images and documents (Inkling 2 Mini).** Vade decodes PNG, JPEG, WebP (lossless VP8L and lossy VP8), GIF and BMP in pure Rust. It applies EXIF orientations 1 to 8 and composites transparent pixels. A vision encoder on the GPU turns each image into prompt rows, and drafting stays on for image chats. Images work in user turns and in tool results on the Chat Completions, Responses and Messages APIs. In `vade chat`, drag a file into the chat or name it with `@file` to send an image or a document (PDF, DOCX, PPTX, XLSX, ODT, EPUB and more, with the images inside the document). [Image input](docs/openai-api.md#image-input) and [Reading files](docs/reading-files.md) give the rules.
+- **Strict JSON Schema (Inkling 2 Mini).** `response_format` with `json_schema` holds the answer to your schema. On the engine quality card, 50 of 50 strict schema requests passed and the card graded A+. A server with drafting on returned the same token IDs as a server with drafting off ([quality card](docs/results.md#inkling-rc31-quality-card)).
+- **Many chats at once (Inkling 2 Mini).** Batched drafting runs up to 64 chats together. With 64 chats, it measured 720.01 tok/s on 1 Spark and 725.46 tok/s on 2 Sparks. One structured chat measured 142.25, 164.35 and 177.58 tok/s on 1, 2 and 4 Sparks. Token IDs had 0 differences across 1, 2 and 4 Sparks ([rc.31 results](docs/results.md#inkling-2-mini-rc31)).
+- **No arbitrary caps.** A limit follows the hardware, the checkpoint or the memory of the host. Fixed ceilings on request size, context, cache room and file size are removed ([changelog](CHANGELOG.md#v020-rc31---2026-11-28)).
+- **Replicas behind one address.** `vade up --replicas N` starts copies behind a gateway. The gateway sends requests that share a prefix (system text, tools, earlier turns or an image) to the same copy ([gateway routing](harness/docs/gateway-routing.md)).
 - **Receipts.** [Results](docs/results.md) names the build, settings and record behind every number.
 
 <a id="pick-your-path"></a>
@@ -82,19 +87,20 @@ Next steps:
 
 ### Other models
 
-Inkling 2 Mini is qualified and exact on one Spark and on a cabled two-Spark RDMA pair (`vade up inkling --sparks 2`); GLM 5.3 Flash FP4-Local is qualified on linked Sparks (`vade up --sparks 2`, loopback or LAN `--bind`). [GLM and Inkling](docs/INSTALL.md#glm-and-inkling-2-mini) gives every step and limit.
+Inkling 2 Mini is qualified and exact on one Spark, on a cabled two-Spark RDMA pair (`vade up inkling --sparks 2`) and on four cabled Sparks (`vade up inkling --sparks 4`). It reads text and images. GLM 5.3 Flash FP4-Local is qualified on linked Sparks (`vade up --sparks 2`, loopback or LAN `--bind`). [GLM and Inkling](docs/INSTALL.md#glm-and-inkling-2-mini) gives every step and limit.
 
-**Inkling 2 Mini (1 Spark or 2-Spark RDMA pair):**
+**Inkling 2 Mini (1 Spark, a 2-Spark RDMA pair or 4 Sparks over RDMA):**
 
 ```sh
 vade pull inkling
 vade up inkling            # 1 Spark
 vade up inkling --sparks 2 # 2-Spark RDMA pair (from a controller)
+vade up inkling --sparks 4 # 4 Sparks over RDMA (from a controller)
 ```
 
 `vade pull inkling` downloads the pinned revision `thinkingmachines/Inkling-2-Mini@b85c3cfa615fc413cc9af3379f491b963f3b586a` (20.19 GB). `vade up inkling` checks `~/models/thinkingmachines/Inkling-2-Mini` first and also detects existing read-only Hugging Face Hub cache snapshots automatically.
 
-By default, `vade up inkling` starts as a qualified service (`qualification=qualified`) with `--context 524288` (512K, configurable up to 1,048,576), `--output 16384`, `--mtp 7` bit-exact drafting on (`--mtp 0` disables drafting), RAM prompt caching on (`--cache-bytes 0` disables it), and persistent multi-worker `O_DIRECT` NVMe disk prefix caching on under `~/.vade/cache/prefix` (`--disk-cache-dir PATH`, `--disk-cache-bytes BYTES`, or `--no-disk-cache` to disable; shown in `vade status` and `vade doctor`). From a controller, `vade up inkling --sparks 2` starts a 2-Spark dual-rail RDMA pair (`--pair --mtp 7`) and automatically omits `--disk-cache-dir` because each Spark has its own disk. Pass `--bind <IP:PORT>` for explicit loopback or LAN binding, or `--replicas N` (or `--replicas N --pairs`) for multi-replica serving behind `vade-gateway`. A 2 MiB CUDA VMM paged KV cache keeps resident weights at 20.69 GB with an 883 MB entry reservation and about 79 GB of session and cache pool, admitting up to 89-90 concurrent chats at 512K or 1M context with zero token-ID differences across solo, batched, cached, drafted, 1-Spark, and 2-Spark RDMA runs.
+By default, `vade up inkling` starts as a qualified service (`qualification=qualified`) with `--context 524288` (512K, configurable up to the limit of the checkpoint), `--output 16384`, `--mtp 7` bit-exact drafting on (`--mtp 0` disables drafting), RAM prompt caching on (`--cache-bytes 0` disables it), and persistent multi-worker `O_DIRECT` NVMe disk prefix caching on under `~/.vade/cache/prefix` (`--disk-cache-dir PATH`, `--disk-cache-bytes BYTES`, or `--no-disk-cache` to disable; shown in `vade status` and `vade doctor`). From a controller, `vade up inkling --sparks 2` starts a 2-Spark dual-rail RDMA pair (`--pair --mtp 7`) and `vade up inkling --sparks 4` starts four Sparks over RDMA. Both automatically omit `--disk-cache-dir` because each Spark has its own disk. Pass `--bind <IP:PORT>` for explicit loopback or LAN binding, or `--replicas N` (or `--replicas N --pairs`) for multi-replica serving behind `vade-gateway`. A 2 MiB CUDA VMM paged KV cache keeps resident weights at 20.69 GB with an 883 MB entry reservation and about 79 GB of session and cache pool, admitting up to 89-90 concurrent chats at 512K or 1M context with zero token-ID differences across solo, batched, cached, drafted, 1-Spark, 2-Spark and 4-Spark RDMA runs.
 
 Connect external coding agents with one command via `vade connect <claude|codex|opencode|hermes|pi>`, or run `vade chat` (defaults to 300K auto-compact on 512K contexts and 8 concurrent 128K subagents; all limits are user-adjustable).
 
@@ -182,9 +188,31 @@ Measured for rc.24 on one pair of Sparks (mean of two starts against rc.23 on th
 
 All 16,800 compared token IDs matched, and every compared drafted answer matched plain decoding token for token. Source: [rc.24 release](https://github.com/wappy-x/Vade/releases/tag/v0.2.0-rc.24) and [changelog](CHANGELOG.md#v020-rc24---2026-11-21).
 
+### Inkling 2 Mini · 1, 2 and 4 Sparks (v0.2.0-rc.31)
+
+Median tok/s from RigMark cards of the rc.31 candidate (32,768-token context, greedy). Drafted cards ran with `--mtp 7` and plain cards with `--mtp 0`. Prose, code and structured are one chat. `C8` to `C64` are totals for 8 to 64 chats at once.
+
+<div align="center">
+
+| Setup | Prose | Code | Structured | C8 | C16 | C32 | C64 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 Spark · drafted | 51.987 | 91.231 | 142.249 | 223.279 | 370.959 | 525.404 | 720.010 |
+| 1 Spark · plain | 43.972 | 43.151 | 44.218 | 177.270 | 287.388 | 375.590 | 561.412 |
+| 2 Sparks · drafted | 66.005 | 112.817 | 164.349 | 272.848 | 420.125 | 578.966 | 725.455 |
+| 2 Sparks · plain | 64.155 | 62.477 | 64.650 | 205.304 | 306.040 | 440.760 | 608.665 |
+| 4 Sparks · drafted | 68.782 | 119.235 | 177.582 | 256.563 | 382.907 | 530.406 | 667.673 |
+| 4 Sparks · plain | 71.691 | 69.430 | 72.304 | 212.261 | 291.231 | 413.631 | 570.039 |
+
+</div>
+
+- **Token IDs.** Each card holds 402 streams and 134,172 token IDs. Every compared pair of cards had 0 differences: plain against drafted, and 1 Spark against 2 and 4 Sparks.
+- **Images.** Live image requests returned the same token IDs on 1, 2 and 4 Sparks, plain and drafted.
+- **Quality card.** The engine quality card graded A+ (5 of 5 checks) with 50 of 50 strict `json_schema` requests.
+- **Source.** These are private lab cards (not committed under `bench/receipts/`). [Results](docs/results.md#inkling-2-mini-rc31) gives every cell (`C1` to `C64`), the measured builds and the limits.
+
 ### Inkling 2 Mini · 1 Spark
 
-Live `main` (engine code of the measured build `542a2186ea`) is much faster than `rc.26`. The table below shows released `rc.25` and `rc.26` alongside fresh full RigMark cards from 2026-11-26 on `542a2186ea` (one Spark, 32,768-token context, 5 decode runs per workload, 8,192-token prefill, 8-chat concurrency). The cold 32K, `C16`, `C32` and staggered cells come from matched runs on `542a2186ea` on the same Spark. That Spark is not one of the two that measured `468c646ef9`, `7b85b6455f`, `315ae0521a` and `00a6754ce9`; two Sparks can differ by about 1–2%.
+This section is an earlier record (2026-11-26, before `v0.2.0-rc.27`). On that day, live `main` (engine code of the measured build `542a2186ea`) was much faster than `rc.26`. The table below shows released `rc.25` and `rc.26` alongside fresh full RigMark cards from 2026-11-26 on `542a2186ea` (one Spark, 32,768-token context, 5 decode runs per workload, 8,192-token prefill, 8-chat concurrency). The cold 32K, `C16`, `C32` and staggered cells come from matched runs on `542a2186ea` on the same Spark. That Spark is not one of the two that measured `468c646ef9`, `7b85b6455f`, `315ae0521a` and `00a6754ce9`; two Sparks can differ by about 1–2%.
 
 <div align="center">
 
@@ -221,6 +249,8 @@ Every change to engine arithmetic, scheduling, caching or transport must pass a 
 - FP4-Local on 1, 2 and 4 Sparks.
 - FP8 on 2 and 4 Sparks with the default drafting mode (the 2026-11-01 four-Spark cards match the 2026-10-31 two-Spark cards in 66 of 66 replies; [FP8 token IDs](docs/results.md#fp8-token-ids)).
 - Fixed `seed` sampled replies on FP4-Local on 1 and 2 Sparks with drafting off.
+- Inkling 2 Mini on 1, 2 and 4 Sparks, plain and drafted, text and images. The rc.31 cards had 0 differences in 134,172 token IDs over 402 streams for every compared pair, and the live image requests matched across all three Spark counts ([rc.31 token IDs](docs/results.md#inkling-rc31-token-ids)).
+- GLM 5.3 Flash on linked Sparks, as a qualified text service since rc.30 ([changelog](CHANGELOG.md#v020-rc30---2026-11-27)).
 
 ### Not covered yet
 
@@ -228,7 +258,7 @@ Every change to engine arithmetic, scheduling, caching or transport must pass a 
 - The opt-in `fast` and `sampled` draft modes on FP8.
 - Seeds with drafting on, on FP8, or on four Sparks.
 - Other NVIDIA driver versions.
-- GLM 5.3 Flash and Inkling 2 Mini. Neither is qualified yet. On GLM, all 16,800 compared drafted token IDs matched plain decoding ([rc.24](CHANGELOG.md#v020-rc24---2026-11-21)). On Inkling (`542a2186ea`), plain and drafted replies (and both cards against `468c646ef9`, `7b85b6455f`, `315ae0521a`, `00a6754ce9` and baseline `e38ae8201a`) matched identically on 15/15 decode streams (36,452 completion tokens) and 30/30 prefill plus C8 streams (6,192 tokens); 6/6 cold/warm 8K/32K prefill, 186/186 C2–C32 and 672/672 staggered-start streams matched exactly, and served multi-width exactness matched `e38ae8201a` on 160/160 streams plus 31/31 C1–C16 drafted cohorts.
+- Image input on Qwen3.8 Flash-Next and GLM 5.3 Flash. Both serve text only.
 
 <a id="defaults-by-route"></a>
 
@@ -243,9 +273,9 @@ Run `vade verify` to test your own server. [Token IDs](docs/results.md#token-ids
 
 ## What runs where
 
-- **Models.** Qwen3.8 Flash-Next (text only) at pinned revisions of `nvidia/Qwen3.8-Flash-Next-FP4-Local` and `Qwen/Qwen3.8-Flash-Next-FP8`. Unqualified text services for GLM 5.3 Flash on two Sparks and Inkling 2 Mini on one Spark ([Models](#models)). To add a model, read [Adding a model](docs/adding-a-model.md).
+- **Models.** Qwen3.8 Flash-Next (text only) at pinned revisions of `nvidia/Qwen3.8-Flash-Next-FP4-Local` and `Qwen/Qwen3.8-Flash-Next-FP8`. GLM 5.3 Flash (text only) as a qualified service on linked Sparks. Inkling 2 Mini (text and images) as a qualified service on 1, 2 or 4 Sparks ([Models](#models)). To add a model, read [Adding a model](docs/adding-a-model.md).
 - **Hardware.** NVIDIA DGX Spark (GB10) on Linux `aarch64`.
-- **Sparks.** FP4-Local runs on 1, 2 or 4 Sparks over RDMA, or as a layer chain of 3 to 24 Sparks (measured up to 4 Sparks). FP8 runs on 2, 4 or 6 Sparks (measured on 2 and 4 Sparks, which return identical token IDs; 6 Sparks start but are unmeasured and return different token IDs; FP8 does not fit on 1 Spark).
+- **Sparks.** FP4-Local runs on 1, 2 or 4 Sparks over RDMA, or as a layer chain of 3 to 24 Sparks (measured up to 4 Sparks). FP8 runs on 2, 4 or 6 Sparks (measured on 2 and 4 Sparks, which return identical token IDs; 6 Sparks start but are unmeasured and return different token IDs; FP8 does not fit on 1 Spark). Inkling 2 Mini runs on 1 Spark, on a cabled 2-Spark RDMA pair or on 4 cabled Sparks over RDMA.
 - **Controller.** Drives linked Sparks over SSH from Linux or macOS. From Windows, connect to a Spark over SSH ([how](docs/INSTALL.md#from-a-windows-computer)).
 - **Coding agent.** Reads, searches and edits files on Linux and macOS. Its shell tool requires the macOS sandbox, so on the Spark it does not run shell commands.
 - **Prefix cache.** On by default on one Spark (FP4-Local and Inkling), on the FP4-Local tensor split (2 Sparks, or 4 over RDMA), on FP8, and on the two-Spark GLM text service. Off on the FP4-Local layer chain ([settings](docs/INSTALL.md#the-prefix-cache)).

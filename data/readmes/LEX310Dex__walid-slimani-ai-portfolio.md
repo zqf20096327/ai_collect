@@ -5,17 +5,17 @@
 **Learning systems that solve.**
 The interactive portfolio of an AI / ML engineer and AI PhD researcher at ELTE Budapest.
 
-[![Live site](https://img.shields.io/badge/live-walid--slimani.vercel.app-dcf99b?style=for-the-badge&logo=vercel&logoColor=111412&labelColor=111412)](https://walid-slimani.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-walidslimani310-dcf99b?style=for-the-badge&logo=linkedin&logoColor=111412&labelColor=111412)](https://www.linkedin.com/in/walidslimani310)
+[![Live site](https://img.shields.io/badge/live-walid--slimani.vercel.app-ff7a2e?style=for-the-badge&logo=vercel&logoColor=0f0d0c&labelColor=0f0d0c)](https://walid-slimani.vercel.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-walidslimani310-ff7a2e?style=for-the-badge&logo=linkedin&logoColor=0f0d0c&labelColor=0f0d0c)](https://www.linkedin.com/in/walidslimani310)
 
 [![Verify site](https://github.com/LEX310Dex/walid-slimani-ai-portfolio/actions/workflows/verify.yml/badge.svg)](https://github.com/LEX310Dex/walid-slimani-ai-portfolio/actions/workflows/verify.yml)
-![Three.js](https://img.shields.io/badge/Three.js-r180-111412?logo=threedotjs&logoColor=white)
-![GSAP](https://img.shields.io/badge/GSAP-3.13%20ScrollTrigger-111412?logo=greensock&logoColor=88CE02)
-![WebGL](https://img.shields.io/badge/WebGL-GLSL%20shaders-111412?logo=webgl&logoColor=white)
-![No build step](https://img.shields.io/badge/build-zero%20dependencies-111412)
-![License](https://img.shields.io/badge/code-MIT-111412)
+![Three.js](https://img.shields.io/badge/Three.js-r180-0f0d0c?logo=threedotjs&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-3.13%20ScrollTrigger-0f0d0c?logo=greensock&logoColor=88CE02)
+![WebGL](https://img.shields.io/badge/WebGL-GLSL%20shaders-0f0d0c?logo=webgl&logoColor=white)
+![Build](https://img.shields.io/badge/build-obfuscated%20%C2%B7%20reproducible-0f0d0c)
+![License](https://img.shields.io/badge/license-all%20rights%20reserved-0f0d0c)
 
-<a href="https://walid-slimani.vercel.app"><img src="docs/screenshots/hero.jpg" alt="Portfolio hero: a GPU particle field morphing into a graph next to the headline 'Learning systems that solve.'" width="100%"></a>
+<a href="https://walid-slimani.vercel.app"><img src="docs/screenshots/hero.jpg" alt="Portfolio hero: a GPU particle field, coloured along an inferno-style ramp, morphing between shapes next to the headline 'Learning systems that solve.'" width="100%"></a>
 
 </div>
 
@@ -48,7 +48,7 @@ This repository is the source of my portfolio site. The site makes one point: **
     <td width="50%"><img src="docs/screenshots/work.jpg" alt="Selected AI work section with the EACID project card"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/hero-antenna.jpg" alt="Hero particle field morphed into a patch antenna with its radiation lobe"></td>
+    <td width="50%"><img src="docs/screenshots/hero-antenna.jpg" alt="Hero particle field settled into a k-nearest-neighbour graph"></td>
     <td width="50%"><img src="docs/screenshots/about.jpg" alt="About section: From computer systems to applied intelligence"></td>
   </tr>
 </table>
@@ -64,7 +64,7 @@ This repository is the source of my portfolio site. The site makes one point: **
 3. an inset-fed patch antenna with a radiation lobe
 4. a k-nearest-neighbour graph
 
-All interpolation, staggered timing, the arc trajectories between shapes, cursor repulsion and the scroll-driven scatter run in the vertex shader ([`dist/shaders/`](dist/shaders)). JavaScript updates only a handful of uniforms per frame.
+All interpolation, staggered timing, the arc trajectories between shapes, cursor repulsion and the scroll-driven scatter run in the vertex shader ([`src/shaders/`](src/shaders)). Particles are shaded along an inferno-style colormap ramp. JavaScript updates only a handful of uniforms per frame.
 
 **Scroll choreography.** GSAP ScrollTrigger drives:
 - a sticky three-stage case study
@@ -85,6 +85,15 @@ A scroll marquee also reacts to scroll velocity and direction.
 - Rendering runs only for visible scenes in visible tabs.
 - Device pixel ratio is capped, and the morph geometry is generated once from a seeded random generator.
 - The page has no runtime dependencies and makes no CDN calls for 3D: Three.js and GSAP are bundled locally.
+- The seven source stylesheets ship as one minified, content-hashed file.
+
+**Protection against cloning.** The source is readable here; what the browser receives is not.
+
+- [`tools/build.mjs`](tools/build.mjs) obfuscates all first-party JavaScript (renamed identifiers, an encoded and rotated string table, control-flow flattening, dead-code injection, and a self-defending wrapper that stops working if the code is reformatted). The per-frame render path gets a lighter profile so frame rate is unchanged.
+- GLSL shaders are compiled into the obfuscated bundle, so they no longer appear as readable files in the Network panel.
+- A domain lock ([`src/guard.js`](src/guard.js)) is merged into the obfuscated bundle. On any host other than the real site it pins an "unauthorised copy" notice that links to the original, and re-attaches itself if someone deletes it.
+- Response headers block framing (`frame-ancestors 'none'`, `X-Frame-Options`) and cross-origin hot-linking of scripts, styles and images (`Cross-Origin-Resource-Policy: same-origin`).
+- `robots.txt` and `noai` meta tags opt out of AI-training crawlers, while search engines stay allowed. A canonical link points search engines to the original.
 
 **Accessibility and resilience.**
 - `prefers-reduced-motion` and a persistent **Pause motion** control stop every decorative animation.
@@ -94,7 +103,7 @@ A scroll marquee also reacts to scroll velocity and direction.
 
 **Reproducible assets.** The interface sounds are built from two CC0 recordings by [`tools/prepare_audio.py`](tools/prepare_audio.py), which uses ffmpeg filtering plus NumPy trimming, normalisation and eased fades. Re-running it reproduces the shipped `.wav` files byte for byte.
 
-**Supply-chain integrity.** Every deployed file is pinned by SHA-256 in [`manifest.json`](manifest.json). The build step ([`prepare.mjs`](prepare.mjs)) refuses to deploy if any file doesn't match, and [CI](.github/workflows/verify.yml) re-checks integrity, JavaScript syntax and asset references on every push.
+**Supply-chain integrity.** Every deployed file is pinned by SHA-256 in [`manifest.json`](manifest.json). The deploy step ([`prepare.mjs`](prepare.mjs)) refuses to deploy if any file doesn't match. On every push, [CI](.github/workflows/verify.yml) rebuilds `dist/` from `src/` and fails if the result differs from the committed output (the build is deterministic). It also re-checks integrity, JavaScript syntax and asset references.
 
 ## Tech stack
 
@@ -107,63 +116,69 @@ A scroll marquee also reacts to scroll velocity and direction.
 | Hosting | Vercel static output with a checksum-verified build |
 | CI | GitHub Actions |
 
-No framework and no bundler: the browser runs the code as written.
+No framework. The browser runs the code in `src/` directly; the build only protects and packs it for delivery.
 
 ## Project structure
 
 ```text
 .
-├── dist/                    # The deployed site (served as-is)
+├── src/                     # Readable source (what you edit)
 │   ├── index.html           # Content, structure, metadata
 │   ├── styles.css           # Design tokens, layout, typography
 │   ├── app.js               # Project cards, dialogs, galleries, 2D fallback field
+│   ├── guard.js             # Ownership / domain lock (merged into app.js at build)
 │   ├── projects.js          # Project data: copy, metrics, case-study details
 │   ├── galleries.js         # Evidence images and captions per project
 │   ├── spatial.js           # Three.js scenes + particle morph (ES module)
-│   ├── shaders/             # GLSL vertex + fragment shaders for the morph
+│   ├── shaders/             # GLSL vertex + fragment shaders (embedded at build)
 │   ├── motion-pro.js/.css   # Scroll choreography, reveals, cursor, marquee
 │   ├── details-motion.*     # Artwork depth, line traces, orbit motion
 │   ├── sound.*              # Opt-in Web Audio interface sounds
+│   ├── robots.txt           # Search engines in, AI-training crawlers out
 │   ├── assets/              # CV, project figures, audio, logos
 │   └── vendor/              # Three.js, GSAP, ScrollTrigger (local copies)
+├── dist/                    # Generated: obfuscated, minified output served by Vercel
+├── tools/build.mjs          # src/ -> dist/ (obfuscate, embed shaders, bundle CSS, pin hashes)
 ├── manifest.json            # SHA-256 pin for every file in dist/
-├── prepare.mjs              # Build step: integrity verification
-├── vercel.json              # Static hosting configuration
-├── tools/                   # Python asset pipeline (interface sounds) + CC0 sources
+├── prepare.mjs              # Deploy step: integrity verification
+├── vercel.json              # Static hosting + security / anti-framing headers
+├── tools/                   # Also: Python asset pipeline (interface sounds) + CC0 sources
 ├── docs/screenshots/        # README imagery
-└── .github/workflows/       # CI: syntax, integrity, asset-reference checks
+└── .github/workflows/       # CI: reproducible build, syntax, integrity, asset references
 ```
 
 ## Run locally
 
-No install is needed. Any static server works:
-
 ```bash
 git clone https://github.com/LEX310Dex/walid-slimani-ai-portfolio.git
 cd walid-slimani-ai-portfolio
-python -m http.server 4173 --directory dist   # or: npx serve dist
+python -m http.server 4173 --directory src    # readable source, no build needed
 ```
 
 Then open <http://localhost:4173>.
 
-To verify integrity the same way CI does:
+## Build
+
+Edit files in `src/`, then rebuild and commit both `src/` and `dist/`:
 
 ```bash
-node prepare.mjs   # → "Ready: 68 verified static files."
+npm ci            # once: obfuscator, CSS and HTML minifiers (build-time only)
+npm run build     # src/ -> dist/ and manifest.json
+npm run verify    # → "Ready: 61 verified static files."
 ```
 
-After editing anything in `dist/`, regenerate the matching `sha256` entries in `manifest.json`, or the build will reject the change.
+The build is deterministic, and CI fails if the committed `dist/` doesn't match a fresh build of `src/`. To serve the site from a new custom domain, add it to `OWN_HOSTS` in [`src/guard.js`](src/guard.js) and rebuild, otherwise the domain lock treats it as a copy.
 
 ## Deploy
 
-The site deploys to **Vercel** as static output. Settings are in [`vercel.json`](vercel.json): framework `null`, build command `node prepare.mjs`, output directory `dist`.
+The site deploys to **Vercel** as static output on every push to `main`. Settings are in [`vercel.json`](vercel.json): framework `null`, no install step, build command `node prepare.mjs` (verifies the committed `dist/`), output directory `dist`.
 
 ## Credits & licenses
 
-- **Code:** MIT, see [LICENSE](LICENSE).
+- **Code, design and content:** © Walid Slimani, all rights reserved. See [LICENSE](LICENSE). No licence to copy or reuse is granted.
 - **Personal content** (résumé, research figures, project screenshots, biography): © Walid Slimani, all rights reserved.
 - **Three.js:** MIT. **GSAP / ScrollTrigger:** [GSAP Standard License](https://gsap.com/standard-license/).
-- **Interface sounds:** CC0 derivatives, see [`dist/assets/audio/CREDITS.md`](dist/assets/audio/CREDITS.md).
+- **Interface sounds:** CC0 derivatives, see [`src/assets/audio/CREDITS.md`](src/assets/audio/CREDITS.md).
 - Microsoft and Cisco logos identify certification issuers, and the ELTE and ENPO-MA logos identify academic institutions; all remain their owners' trademarks.
 
 ---
@@ -173,6 +188,6 @@ The site deploys to **Vercel** as static output. Settings are in [`vercel.json`]
 **Open to AI research collaborations and ML engineering roles.**
 Bring the problem. I'll bring the model.
 
-[Portfolio](https://walid-slimani.vercel.app) · [LinkedIn](https://www.linkedin.com/in/walidslimani310) · [Résumé](dist/assets/Walid-Slimani-CV.pdf)
+[Portfolio](https://walid-slimani.vercel.app) · [LinkedIn](https://www.linkedin.com/in/walidslimani310) · [Résumé](src/assets/Walid-Slimani-CV.pdf)
 
 </div>

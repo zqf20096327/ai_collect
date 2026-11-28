@@ -23,10 +23,10 @@ OpenAI 兼容 API，自带中文管理面板。Windows 下解压即用，全程�
 
 ## 功能
 
-- **多平台**：DeepSeek 网页版、智谱清言（chatglm.cn）、Kimi（kimi.com）、通义千问（chat.qwen.ai），共十个模型
+- **多平台**：DeepSeek 网页版、智谱清言（chatglm.cn）、Kimi（kimi.com）、通义千问（chat.qwen.ai）、CanTrustAI（API 网关），共十六个模型
 - **多账号**：每个账号一套独立登录凭证，轮询调度，互不冲突，也不影响你自己浏览器的登录
 - **多 API Key**：给不同客户端/用途发不同的 Key，可随时启用、停用、删除
-- **工具调用**：四平台全部支持——opencode、Claude Code、ZCode 等编码代理接进来能读写文件、跑命令
+- **工具调用**：全平台支持——opencode、Claude Code、ZCode 等编码代理接进来能读写文件、跑命令（CanTrustAI 经伪工具调用桥接实现）
 - **图片输入**：DeepSeek 与 GLM 支持在消息里附带图片（自动上传到对应平台）
 - **用量统计**：按模型、账号、Key 统计输入/输出 token
 - **中文面板**：浏览器打开 `/admin` 可视化管理账号、Key、用量
@@ -43,8 +43,11 @@ OpenAI 兼容 API，自带中文管理面板。Windows 下解压即用，全程�
 2. 首次运行如弹出 SmartScreen 提示「Windows 已保护你的电脑」：这是系统对
    未签名程序的默认提醒，不是病毒。点「更多信息」→「仍要运行」即可。
    解压后如提示「已从 Internet 下载」，可右键 exe → 属性 → 勾选「解除锁定」。
-3. 服务启动后自动打开管理面板（`http://127.0.0.1:8800/admin`，默认密码 `admin`），
-   关闭面板窗口即退出服务。
+3. 服务启动后自动打开首页（`http://127.0.0.1:8800/`，默认密码 `admin`）：
+   首页能看到每个平台「可用 / 需登录」，点卡片即可扫码接入；给 ZCode /
+   opencode 等客户端用的地址和 Key 在「接入我的工具」里一键复制。
+   完整运维功能（用量、代理、模型清单）在右上角「高级管理」。
+   关闭托盘菜单即退出服务。
 
 不想用 exe 也可以源码运行（Python 3.12+，Windows/Linux/macOS）：
 
@@ -56,6 +59,30 @@ python -m venv .venv
 pip install -e .
 python -m webai2api            # 默认 http://127.0.0.1:8800
 ```
+
+## CanTrustAI（API 网关，无需网页登录）
+
+CanTrustAI（`api.cantrustai.xyz`）是 OpenAI 兼容网关，有 6 个免费文本模型。
+它的 API 原生不支持工具调用（拒绝空 content 和 `role=tool`），webai2api 通过
+伪工具调用桥接（`tool_bridge`）让它也能跑 ZCode / Claude Code 的工具链。
+
+**接入步骤：**
+
+1. 在 cantrustai.xyz 注册并绑定 Gmail 领取免费额度，到 `/dashboard/keys` 创建 API Key。
+2. 面板「账号管理」→ 添加账号 → 平台选 `cantrust`，auth_token 填那把 `ctai_` 开头的 Key。
+3. 客户端用下列模型名（统一 `ct-` 前缀）：
+
+| 网关模型名 | 上游模型 |
+|---|---|
+| `ct-deepseek-v4.1-flash` | deepseek/deepseek-v4.1-flash |
+| `ct-glm-5.3-flash` | z-ai/glm-5.3-flash |
+| `ct-claude-haiku-5.5` | anthropic/claude-haiku-5.5 |
+| `ct-gpt-6-luna` | openai/gpt-6-luna |
+| `ct-mimo-v2.6-flash` | xiaomi/mimo-v2.6-flash |
+| `ct-hy3` | tencent/hy3 |
+
+> 限制：伪工具调用一轮只解析一个工具调用；命中率依赖模型对提示词的遵循度，
+> `tool_choice=required` 时会自动追加 nudge 重试一次。这是第三方网关，请勿发送敏感内容。
 
 ## 添加账号
 

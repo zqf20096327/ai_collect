@@ -280,6 +280,7 @@ Built-in profiles cover OpenClaw webchat and Telegram envelopes; pass `profiles=
 | Variable | Purpose | Required for |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Google Generative AI key | Gemini embedding + Gemini Flash LLM |
+| `OPENAI_API_KEY` | OpenAI API key | OpenAI embeddings |
 | `OLLAMA_HOST` | Ollama server URL (default `http://localhost:11434`) | Ollama embeddings / LLM |
 | `MNEMOSTACK_COLLECTION` | Qdrant collection name (default `mnemostack`) | CLI convenience |
 | `MNEMOSTACK_QDRANT_URL` | Qdrant URL (default `http://localhost:6333`) | Remote Qdrant |
@@ -298,6 +299,7 @@ Built-in profiles cover OpenClaw webchat and Telegram envelopes; pass `profiles=
 | `MNEMOSTACK_EMBEDDING_MODEL` / `MNEMOSTACK_LLM_MODEL` | Override the embedding / LLM model name | CLI / HTTP / MCP |
 | `MNEMOSTACK_VECTOR_HOST` / `MNEMOSTACK_VECTOR_COLLECTION` | Aliases for the Qdrant URL / collection | CLI / HTTP / MCP |
 | `MNEMOSTACK_VECTOR_FLOOR` | Keep top-N raw vector hits in results even when fusion/rerank would drop them (0 = off) | Recall tuning |
+| `MNEMOSTACK_RECALL_ARM_DEPTH` | Candidates per retrieval arm (`recall.arm_depth` in YAML, integer 1–500). Null in YAML keeps the default depth, normally 20 | CLI / HTTP / MCP recall |
 | `MNEMOSTACK_RECALL_OVERALL_DEADLINE` | Optional shared recall deadline in seconds, positive and finite; unset disables it | Recall tuning |
 | `MNEMOSTACK_RERANK_MODE` | LLM reranker mode: `relevant_only` (default) or `full_reorder` | HTTP / MCP runtime reranker |
 | `MNEMOSTACK_TOKEN_BUDGET` | Default recall token budget — cut results to the ranked prefix that fits (unset = off) | CLI / HTTP / MCP recall surfaces |
@@ -305,6 +307,15 @@ Built-in profiles cover OpenClaw webchat and Telegram envelopes; pass `profiles=
 | `MNEMOSTACK_CONFIG` | Path to the YAML config file | All entry points |
 
 Only the providers you actually use need their keys. HuggingFace local-GPU embeddings need no keys at all. `mnemostack init` writes the same settings as YAML; explicit CLI flags override config/env defaults.
+
+The built-in `openai` embedding provider uses `OPENAI_API_KEY` and defaults to
+`text-embedding-3-small` (1536 dimensions). Select it with `--provider openai`,
+`embedding.provider: openai` in YAML, or `MNEMOSTACK_EMBEDDING_PROVIDER=openai`.
+A rate-limited request (HTTP 429) is retried and then counted as a provider-wide
+failure, so the rest of that batch is not embedded. The index commands send up
+to `embedding.batch_size` texts (64 by default) in one request, and that request
+must fit the OpenAI project's tokens-per-minute limit; lower the batch size if
+it does not.
 
 ## Setup and usage details
 

@@ -45,7 +45,38 @@
 
 > *In order to introduce the knights into our barracks, we should:*
 
-With [Nix](https://nixos.org) (flakes enabled), from a checkout:
+### YOLO
+
+```sh
+curl -fsSL https://shuvarie.org/install.sh | sh
+```
+
+Or straight from the tree, with options — `--version <ver>`, `--dir <path>`,
+`--libc gnu|musl` (Linux; musl is fully static), `--no-verify`:
+
+```sh
+./scripts/install.sh --help
+```
+
+### Arch Linux (btw)
+
+#### Binary AUR
+
+```sh
+yay -S shuvarie-bin
+# OR
+paru -S shuvarie-bin
+```
+
+#### Source build AUR
+
+```sh
+yay -S shuvarie
+# OR
+paru -S shuvarie
+```
+
+### Nix (Flake)
 
 ```sh
 nix run .            # try it
@@ -53,7 +84,7 @@ nix profile install .  # keep it
 nix develop          # toolchain shell (rustc, cargo, clippy, rustfmt, rust-analyzer, just)
 ```
 
-Or with a Rust toolchain:
+### Cargo
 
 ```sh
 cargo install --path .

@@ -111,6 +111,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [Multi-Head Attention in Transformers](https://outcomeschool.com/blog/multi-head-attention-in-transformers)
 - What are Feed-Forward Networks in LLMs?
   - Answer: [Feed-Forward Networks in LLMs](https://outcomeschool.com/blog/feed-forward-networks-in-llms)
+- What is SwiGLU, and why do modern LLMs use it?
+  - Answer: [How does SwiGLU work?](https://outcomeschool.com/blog/swiglu)
 - What is Generative AI?
   - Answer: [What is Generative AI?](https://outcomeschool.com/blog/what-is-generative-ai)
 - What is the context window in LLMs, and why does it matter?
@@ -877,6 +879,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [Why does phone audio make speech recognition worse?](https://outcomeschool.com/blog/phone-audio-and-speech-recognition)
 - How do you detect whether an outbound call was answered by a human or a voicemail?
   - Answer: [How does voicemail and answering machine detection work?](https://outcomeschool.com/blog/answering-machine-detection)
+- How do you evaluate a voice AI agent? What metrics do you track?
+  - Answer: [How do you evaluate a voice AI agent?](https://outcomeschool.com/blog/voice-agent-evaluation)
 - What is multi-modal RAG, and how does it differ from text-only RAG?
 - How do you build a system that processes both images and text?
   - Answer: [Multimodal AI](https://outcomeschool.com/blog/multimodal-ai)
@@ -923,6 +927,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is tensor parallelism, and how does it help serve large models?
 - What is pipeline parallelism?
   - Answer: [How does distributed training work?](https://outcomeschool.com/blog/distributed-training)
+- What is mixed precision training, and why is it used?
+  - Answer: [How does Mixed Precision Training work?](https://outcomeschool.com/blog/mixed-precision-training)
 - How does continuous batching improve LLM inference throughput?
   - Answer: [Continuous Batching in LLMs](https://outcomeschool.com/blog/continuous-batching-in-llms)
 - What is speculative decoding, and how does it speed up inference?

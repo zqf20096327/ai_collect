@@ -5,6 +5,8 @@
 [![license](https://img.shields.io/npm/l/1c-odata-mcp)](LICENSE)
 [![node](https://img.shields.io/node/v/1c-odata-mcp)](https://nodejs.org)
 [![Glama](https://glama.ai/mcp/servers/evilbruce666/1c-odata-mcp/badges/score.svg)](https://glama.ai/mcp/servers/evilbruce666/1c-odata-mcp)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17220/badge)](https://www.bestpractices.dev/projects/17220)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/evilbruce666/1c-odata-mcp/badge)](https://scorecard.dev/viewer/?uri=github.com/evilbruce666/1c-odata-mcp)
 
 **Подключите ИИ к своей 1С без изменения конфигурации.** Это MCP-сервер: он запускается у вас на компьютере и даёт
 Claude, ChatGPT для компьютера (через Codex), Cursor или локальной модели доступ к базе 1С через стандартный OData.
@@ -32,7 +34,7 @@ Claude, ChatGPT для компьютера (через Codex), Cursor или л
 
 Руководителю обычно нужна утренняя сводка: сколько денег на счетах, кто просрочил оплату, какие счета не оплачены
 и что пора платить самим. Бухгалтеру — проверка закрытия месяца: непроведённые документы, красное сальдо, остатки на
-90, 91 и 26, с разбором до документа, а ещё акт сверки и ОСВ. В Управлении торговлей чаще спрашивают про остатки и
+90, 91 и 26, с разбором до документа, налоговый календарь (что заплатить и сдать), а ещё акт сверки и ОСВ. В Управлении торговлей чаще спрашивают про остатки и
 продажи по магазинам в штуках и рублях, про маржу по менеджерам и группам товаров, про ABC. Долги по срокам,
 выручку к прошлому месяцу и году можно смотреть в обеих конфигурациях.
 
@@ -80,7 +82,8 @@ Claude: (вызывает read.analytics.get_sales_report: по складам, 
    [nodejs.org](https://nodejs.org) и перезапустите приложение.
 1. **Опубликуйте OData** в 1С и добавьте нужные объекты в «Состав». Это делает администратор 1С или провайдер облака
    (в Scloud и 1cFresh — галочкой или по заявке). Пошагово — [docs/ODATA-SETUP.md](docs/ODATA-SETUP.md), какие
-   объекты нужны — [docs/CONNECTING.md](docs/CONNECTING.md#уровень-1-публикация-odata-в-1с).
+   объекты нужны — [docs/CONNECTING.md](docs/CONNECTING.md#уровень-1-публикация-odata-в-1с). Подключайте коннектор
+   **отдельным пользователем 1С** с правами только на нужное: что ему запрещено, 1С не даст сделать и через коннектор.
 2. **Пропишите сервер** в Claude Desktop: «Настройки» → «Разработчик» (Developer) → «Изменить конфигурацию» (Edit Config)
    откроет `claude_desktop_config.json`. Подставьте адрес и учётные данные:
 
@@ -122,7 +125,7 @@ Claude: (вызывает read.analytics.get_sales_report: по складам, 
 | Claude Code | `claude mcp add` |
 | Cursor, LM Studio, Cline, JetBrains AI Assistant | `mcpServers`, как выше |
 | VS Code (Copilot, режим агента) | `.vscode/mcp.json`, раздел `servers` |
-| Локальные модели (Ollama, LM Studio) | через клиент с поддержкой MCP; данные не покидают вашу сеть. Малый контекст — [готовый набор из 18 инструментов](docs/CONNECTING.md#меньше-инструментов-для-модели-опционально) |
+| Локальные модели (Ollama, LM Studio) | через клиент с поддержкой MCP; данные не покидают вашу сеть. Малый контекст — [готовые наборы из 18–19 инструментов](docs/CONNECTING.md#меньше-инструментов-для-модели-опционально). Это медленнее облачных — [замер и настройка](docs/LOCAL-MODELS.md) |
 
 ### Готовые сценарии
 
@@ -187,8 +190,8 @@ MCP-клиент (Claude, Codex, Cursor…) ⇄ stdio ⇄ 1c-odata-mcp на ва
 
 ## Инструменты
 
-91 инструмент (43 чтение/аналитика + 48 записей): обзор по конфигурациям — **[docs/TOOLS.md](docs/TOOLS.md)**, все
-параметры — **[справочник](docs/TOOLS-REFERENCE.md)**, он собирается из кода. У всех 91 инструмента объявлен
+93 инструмента (45 чтение/аналитика + 48 записей): обзор по конфигурациям — **[docs/TOOLS.md](docs/TOOLS.md)**, все
+параметры — **[справочник](docs/TOOLS-REFERENCE.md)**, он собирается из кода. У всех 93 инструментов объявлен
 `outputSchema`; имена — `<read|write>.<категория>.<имя>`, по ним сразу видно, чтение это или запись. Длинные ответы
 приходят страницами.
 

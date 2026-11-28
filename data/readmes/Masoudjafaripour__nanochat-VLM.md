@@ -1,19 +1,28 @@
 # 🧠 nanochat-VLM
 
-### A minimal Vision-Language Model trained end-to-end in the spirit of Karpathy’s **[nanochat](https://github.com/karpathy/nanochat)**
+**A minimal Vision-Language Model, trained end-to-end, in the spirit of Karpathy's [nanochat](https://github.com/karpathy/nanochat).**
+Train in Python, run in Rust, explore in notebooks — minimal code, full ownership, clear learning value.
 
+![live demo](https://img.shields.io/badge/live_demo-browser-6fbf73) ![tokenizer](https://img.shields.io/badge/tokenizer-RustBPE-d98a4f) ![LM](https://img.shields.io/badge/LM-nanochat_GPT-6f9bd1) ![vision](https://img.shields.io/badge/vision-CLIP%20%7C%20ViT%20%7C%20DINO-6f9bd1) ![inference](https://img.shields.io/badge/inference-Rust-7c5cbf) ![license](https://img.shields.io/badge/license-MIT-c0392b)
 
-**nanochat-VLM** extends the original **nanochat** idea toward multimodality: training a small but complete **Vision-Language Model (VLM)** with the same philosophy—minimal code, full ownership, and clear learning value (hopefully with similar cost of training).
+[Overview](#overview) · [Goals](#goals) · [Milestones](#milestones) · [Pipeline](#pipeline) · [Folder Structure](#folder-structure) · [Setup](#setup) · [How to Run](#how-to-run) · [Rust](#rust) · [License](#license)
 
-The **primary goal** of this repo is to **train a VLM end-to-end using nanochat-style scripts** (tokenizer → LM → multimodal training), not just to demo inference.
-A small set of notebooks is included as a **secondary, exploratory path** to understand and validate VLM components in isolation.
+---
 
-This project is designed for **learning, research, and hackability**, not scale.
+<a id="overview"></a>
+**nanochat-VLM** brings nanochat to multimodality. It trains a small but complete **Vision-Language Model (VLM)** with the same philosophy: minimal code, full ownership, clear learning value.
+
+- **Train in Python:** tokenizer → language model → vision projector → multimodal training, as nanochat-style scripts. This is the primary goal.
+- **Run in Rust:** fast preprocessing and data loading, plus CPU, server and browser inference that matches PyTorch's outputs ([`rust/`](rust/)).
+- **Explore in notebooks:** step-by-step checks of each VLM component ([`notebooks/`](notebooks/)).
+
+Built for **learning, research, and hackability**, not scale.
 
 ![VLM architecture: image patches through a frozen vision encoder and trained projector, fused with text tokens into the nanochat GPT decoder](assets/vlm_architecture.png)
 
 ---
 
+<a id="goals"></a>
 ## 🚀 Goals
 
 * Rebuild the **core nanochat LLM pipeline** (tokenization → transformer → training).
@@ -24,6 +33,7 @@ This project is designed for **learning, research, and hackability**, not scale.
 
 ---
 
+<a id="milestones"></a>
 ## 📚 Learning & Training Milestones
 
 ### Primary Path (Main Objective)
@@ -69,6 +79,7 @@ These notebooks **do not replace** the main training pipeline and are **not the 
 
 ---
 
+<a id="pipeline"></a>
 ## 🧠 Algorithm / Pipeline
 
 **1. Tokenizer.** A byte-level BPE tokenizer (via [`rustbpe`](rustbpe/), a small Rust training routine, exported for fast inference through `tiktoken`/HuggingFace `tokenizers`) trained directly on the pretraining corpus. Special tokens (`<|bos|>`, `<|user_start|>`, `<|assistant_start|>`, `<|image|>`, …) are reserved up front in [`nanochat_vlm/tokenizer_vlm.py`](nanochat_vlm/tokenizer_vlm.py) so the same vocabulary can later carry image placeholders.
@@ -81,6 +92,7 @@ These notebooks **do not replace** the main training pipeline and are **not the 
 
 ---
 
+<a id="folder-structure"></a>
 ## 🧩 Folder Structure
 
 ```
@@ -115,6 +127,7 @@ nanochat-VLM/
 
 ---
 
+<a id="setup"></a>
 ## 🛠️ Setup
 
 ```bash
@@ -134,6 +147,7 @@ By default all caches/checkpoints/data go to `~/.cache/nanochat` (override with 
 
 ---
 
+<a id="how-to-run"></a>
 ## ▶️ How to Run
 
 ```bash
@@ -161,6 +175,36 @@ python -m src.base_eval --max-per-task 100
 
 ---
 
+<a id="rust"></a>
+## 🦀 Rust Inference & Systems
+
+Python trains the model. [`rust/`](rust/) runs it fast on CPU, on a server, or in the browser: preprocessing, data loading, a Candle inference engine with a KV cache, a CLI, a REST API and WASM. Outputs match PyTorch (preprocessing is bit-exact, logits within ~1e-6).
+
+![Rust vs PyTorch CPU benchmarks](assets/rust_benchmarks.svg)
+
+- **Rust wins:** preprocessing, data loading, decode speed and memory.
+- **PyTorch wins:** prompt processing (TTFT), up to 1.9× faster, because its matrix math is faster on this CPU.
+- **A GPU beats both** (RTX A6000: 132 tok/s).
+
+### What Rust covers
+
+| Component | What it does | Achievement |
+|---|---|---|
+| **Tokenizer** ([`rust/tokenizer`](rust/tokenizer/)) | BPE training + encode/decode (`nanochat-vlm train-tokenizer`) | Merges identical to `rustbpe`; encoding identical to tiktoken |
+| **Data prep** ([`rust/dataprep`](rust/dataprep/)) | Parquet text → pre-tokenized `.bin` shards (`prepare-data`) | Token streams identical to the Python pipeline; ~7× faster |
+| **Image preprocessing** ([`rust/preprocessing`](rust/preprocessing/)) | Decode, resize, patchify | Bit-exact with PIL + torchvision; 3× faster |
+| **Multimodal data loader** ([`rust/data`](rust/data/)) | Streams image-text batches | Batches identical to the reference; 3.9× faster |
+| **Inference engine** ([`rust/inference`](rust/inference/)) | GPT + projector, KV cache, fused CPU kernels | Logits within ~1e-6; greedy tokens identical; 1.6× faster decoding |
+| **Evaluation** ([`rust/eval`](rust/eval/)) | Bits-per-byte and CORE metric (`eval-bpb`, `eval-core`) | Same scores as `loss_eval.py` / `base_eval.py` |
+| **Deployment** ([`cli`](rust/cli/), [`server`](rust/server/), [`wasm`](rust/wasm/)) | CLI, REST API with streaming, browser build | Server scales to 71 tok/s at 8 concurrent requests |
+
+Rust is now the largest language in the repo (~5.2k lines vs ~5.0k Python). Training stays in PyTorch on GPU.
+
+Details, tests and full results: [`rust/README.md`](rust/README.md).
+
+---
+
+<a id="license"></a>
 ## ⚙️ License
 
 MIT License

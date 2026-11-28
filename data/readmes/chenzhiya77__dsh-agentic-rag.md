@@ -8,6 +8,10 @@
 
 https://github.com/user-attachments/assets/df813a97-2071-4c37-abc1-9d1423c2db37
 
+
+https://github.com/user-attachments/assets/7cea85f9-a641-4fae-aab3-65bbc0673644
+
+
 <img src="docs/assets/rag/overview.png" width="1000" alt="Agentic RAG 全链路概览：摄取 → 加工 → 三路检索">
 
 ## 📋 目录

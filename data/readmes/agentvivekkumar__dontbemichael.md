@@ -41,8 +41,8 @@ runs on your computer.
 > brings you only the calls that need you.
 
 > [!TIP]
-> **New in 0.4.4: team members work on your GitHub code.** Each repo is Pull only, Push on
-> approval or Push to the member's own branches, and a held push shows its real changes to approve.
+> **New in 0.4.6: a file you asked to change opens on the new version.** A team member changes the
+> file itself, and the earlier wording moves to the end, so Open on Ask me shows what to look at first.
 
 ## Contents
 

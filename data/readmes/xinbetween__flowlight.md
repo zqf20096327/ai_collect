@@ -6,11 +6,10 @@
 
 # Flowlight
 
-### See where every Mac app connects — especially the AI agents acting for you.
+### See where your AI agents send your data.
 
-Flowlight is a native, local-first network monitor for macOS. It connects observed traffic to applications,
-destinations, protocols, agent tools, MCP servers, configured gateways, and inspection routes without sending
-your history to a Flowlight service.
+Flowlight is a native network monitor for macOS. It traces observed traffic from apps and coding agents through tools,
+MCP servers, and gateways to their destinations. History stays in SQLite on your Mac.
 
 [![Latest release](https://img.shields.io/github/v/release/xinbetween/flowlight?label=release)](https://github.com/xinbetween/flowlight/releases/latest)
 [![GitHub stars](https://img.shields.io/github/stars/xinbetween/flowlight?style=flat)](https://github.com/xinbetween/flowlight/stargazers)
@@ -18,7 +17,7 @@ your history to a Flowlight service.
 ![macOS 15+](https://img.shields.io/badge/macOS-15%2B-111?logo=apple)
 ![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
 [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-4a3aa7)](LICENSE)
-![No telemetry](https://img.shields.io/badge/Flowlight%20telemetry-none-1baf7a)
+![No usage telemetry](https://img.shields.io/badge/Usage%20telemetry-none-1baf7a)
 
 [**Download**](https://github.com/xinbetween/flowlight/releases/latest/download/Flowlight.dmg) ·
 [Website](https://flowlight.xinbetween.com) ·
@@ -44,8 +43,7 @@ It is a good fit when you want to:
   gateways they are configured to use, Flowlight's optional inspection proxy, and the final observed destination.
 - **Turn evidence into a policy.** Rules, agent allowlists, and signed managed packs can report or refuse connections;
   every row says whether it is enforcing, waiting, reporting only, or unavailable in the current capture mode.
-- **Keep the evidence on your Mac.** History lives in a local SQLite database. There is no Flowlight account, cloud,
-  analytics SDK, or product telemetry.
+- **Keep the evidence on your Mac.** History lives in a local SQLite database. Flowlight requires no account and has no cloud sync, usage telemetry, or automatic app crash reporting.
 
 Flowlight is a monitor and policy tool for software you choose to run. It is not a sandbox or a defence against an
 attacker who already controls the Mac; the [threat model](https://flowlight.xinbetween.com/threat-model/) describes that
@@ -172,6 +170,24 @@ policy model.
 Recognized signals include sensitive protocols, unfamiliar destinations, raw-IP traffic, large uploads, and activity
 while you are away. Every alert names the evidence and threshold that caused it.
 
+### Agent and Software Advisories
+
+**Agent** checks supported configuration files for settings worth reviewing, such as broad tool permissions or disabled
+approval prompts. Each finding shows the affected setting, its severity, and a suggested action. Scanning runs locally
+without executing configured tools.
+
+**Software** inventories apps, executables, and packages, then compares observed versions with a signed advisory catalog.
+You can see how Flowlight identified a version, which sources it checked, and where the evidence was incomplete.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/screenshots/advisories-agent.png" alt="Agent Advisories dashboard showing findings from sample agent settings"></td>
+<td width="50%"><img src="docs/assets/screenshots/advisories-software.png" alt="Software Advisories dashboard showing sample software versions and catalog matches"></td>
+</tr>
+</table>
+
+[See both Advisories views on the website](https://flowlight.xinbetween.com/#advisories).
+
 ### Policies that say what they can enforce
 
 **Policies** brings together network rules, agent allowlists, managed packs, guardrails, mocks, and request rewrites. The
@@ -235,18 +251,19 @@ Every flow records whether it used ordinary IP, peer-to-peer Wi-Fi, loopback, or
 activity without opening a capture session or reading frames, Bluetooth connection state without pretending to know
 per-app bytes, and attached USB/external-storage state without inventing throughput macOS does not expose.
 
-### Export you control
+### Save History as CSV
 
-Optional OTLP/HTTP and newline-delimited JSON exports go only to the collector you configure. Flowlight previews the exact
-fields and a real payload first; authentication headers live in Keychain. HTTPS inspection bodies and headers have no
-export representation and are never included.
+Use History's export control to save a CSV file to a location you choose.
+
+Flowlight 0.18.13 removes automatic collector export. Earlier builds with export enabled can still send traffic rollups
+and alerts to their configured collector.
 
 ### Also
 
 - **Focus mode** filters every screen and menu-bar rate to chosen applications or destinations without changing storage.
 - **Background mode** keeps capture running from the menu bar with the Dock icon hidden.
-- **Update recovery** detects an exact app/filter build mismatch, fails open, and offers product-specific reinstall or
-  restart guidance instead of claiming that enforcement is healthy.
+- **Filter updates** use the embedded filter’s version and build. Developer ID app-only releases can keep that identity
+  unchanged. When the running identity differs, enforcement fails open and Flowlight offers reinstall or restart guidance.
 - **108 protocols in 13 families** cover web, email, transfer, remote access, DNS, tunnels, databases, messaging,
   voice/video, peer-to-peer, and more.
 - **Local ownership lookup** can name public-IP networks; it is independently switchable and never sends private IPs.
@@ -257,7 +274,12 @@ export representation and are never included.
 <tr>
 <td><strong>Use Flowlight</strong></td>
 <td><a href="https://flowlight.xinbetween.com/docs/">Product documentation</a></td>
-<td>Capture, inspection, policies, agents, Ask, and troubleshooting</td>
+<td>Capture, inspection, policies, agents, Advisories, Ask, and troubleshooting</td>
+</tr>
+<tr>
+<td><strong>Monitor Claude Code</strong></td>
+<td><a href="https://flowlight.xinbetween.com/for/claude-code/">Claude Code monitoring guide</a></td>
+<td>Agent destinations, exact attribution, and optional HTTPS inspection</td>
 </tr>
 <tr>
 <td><strong>Understand the boundary</strong></td>
@@ -298,18 +320,19 @@ installers. An ad-hoc local build does not gain Apple's protected Network Extens
 
 ## Privacy
 
-Flowlight has no account and no product telemetry. Traffic history, alert evidence, agent attribution, configuration
+Flowlight has no account, usage telemetry, product analytics, or automatic app crash reporting. The app does not upload
+its traffic database. Traffic history, alert evidence, agent attribution, configuration
 inventory, and optional inspection records stay in Flowlight's local database.
 
-A few optional or user-directed features make ordinary network requests:
+Flowlight makes ordinary network requests for features including app updates, signed catalogs, network lookups, and Ask.
 
-- Developer releases can check GitHub for updates.
-- Managed packs can check one fixed HTTPS catalog source.
-- Public-IP owner lookup can query Team Cymru DNS and never sends private addresses.
-- Ask can contact the model provider or compatible endpoint you explicitly configure.
-- Export contacts only the collector you configure.
+- Developer ID builds can check GitHub for updates and download them when requested.
+- Managed packs can check a fixed HTTPS catalog source.
+- Software Advisories can fetch a separate signed catalog when you refresh manually or enable automatic refresh. Matching stays on your Mac.
+- The sampler uses your configured DNS resolver for reverse DNS. Public-IP owner lookup can query Team Cymru DNS and never sends private addresses.
+- Ask can send your question and bounded query results to the hosted model provider or compatible endpoint you configure.
 
-Each path is disclosed where it is configured and has its own controls. Packet capture stores DNS answers and TLS server
+The privacy page lists what each request sends and when. Packet capture stores DNS answers and TLS server
 names, not packet bodies. HTTPS inspection is separate, explicit, scoped, and removable. Read the full
 [privacy explanation](https://flowlight.xinbetween.com/privacy/) and
 [threat model](https://flowlight.xinbetween.com/threat-model/).
@@ -323,7 +346,7 @@ Shipped:
 - [x] Explainable agent inventory, durable alert triage, responsive layouts, and hardened release provenance (0.17.9)
 - [x] Optional HTTPS inspection in both Developer ID and Mac App Store product architectures (0.18.0)
 - [x] Per-agent allowlists, Network Extension blocking, ordinary rules, managed packs, guardrails, mocks, rewrites,
-  Focus, Ask, local model support, and user-controlled export
+  Focus, Ask, local model support, and manual History CSV export
 
 Planned, in order:
 

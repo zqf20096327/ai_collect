@@ -10,9 +10,9 @@
 [![GitHub stars](https://img.shields.io/github/stars/spk-c/ninfer-all-rtx4090?style=flat)](https://github.com/spk-c/ninfer-all-rtx4090/stargazers)
 [![Release downloads](https://img.shields.io/github/downloads/spk-c/ninfer-all-rtx4090/total?label=release%20downloads)](https://github.com/spk-c/ninfer-all-rtx4090/releases)
 
-**[Project website](https://spk-c.github.io/ninfer-all-rtx4090/)** · **[Download Windows binaries](https://github.com/spk-c/ninfer-all-rtx4090/releases)** · [RTX 4090 guide](docs/rtx4090.md) · [Built-in Monitor](#built-in-live-monitoring-dashboard) · [Model artifacts](#supported-models) · [Benchmarks](#rtx-4090-benchmarks) · [Build from source](#build-from-source-windows) · [FAQ](#rtx-4090-local-llm-faq) · [Upstream documentation](docs/README.md)
+**[Hugging Face model collection](https://huggingface.co/collections/SPK1337/ninfer-rtx-4090-local-llm-models-6b0aa2a573427605f5acb6f8)** · **[Project website](https://spk-c.github.io/ninfer-all-rtx4090/)** · **[Download Windows binaries](https://github.com/spk-c/ninfer-all-rtx4090/releases)** · [RTX 4090 guide](docs/rtx4090.md) · [Built-in Monitor](#built-in-live-monitoring-dashboard) · [Model artifacts](#supported-models) · [Benchmarks](#rtx-4090-benchmarks) · [Build from source](#build-from-source-windows) · [FAQ](#rtx-4090-local-llm-faq) · [Upstream documentation](docs/README.md)
 
-**Start with a portable binary, no local CUDA compilation needed.** Recorded serving throughput for a Qwen3.8-27B IQ3_S model with DFlash2 on one RTX 4090: **146.6 tok/s median, 215.5 tok/s P90** across 1,831 completed requests. These are workload-specific observations, not guaranteed rates or a comparison with other inference engines. [Measurement details](#real-world-serving).
+**Start with the v0.1.8 portable binary, no local CUDA compilation needed.** Recorded serving throughput for a Qwen3.8-27B IQ3_S model with DFlash2 on one RTX 4090: **146.6 tok/s median, 215.5 tok/s P90** across 1,831 completed requests. These are workload-specific observations, not guaranteed rates or a comparison with other inference engines. [Measurement details](#real-world-serving).
 
 If you use NInfer-all RTX 4090 or want to follow its development, consider starring the repository and sharing your own reproducible results. [Watch releases](https://github.com/spk-c/ninfer-all-rtx4090/releases) · [Report an issue or benchmark](https://github.com/spk-c/ninfer-all-rtx4090/issues/new/choose).
 
@@ -23,12 +23,47 @@ If you use NInfer-all RTX 4090 or want to follow its development, consider starr
 | Native GPU target | Ada Lovelace, compute capability 8.9, native `sm_89` Windows x64 builds with CUDA 13.4 |
 | Local LLM serving | OpenAI- and Anthropic-compatible APIs, CLI and model-specific launch profiles |
 | Model families | Qwen3.5/3.6/3.8, Flash-Next, Ternary Bonsai 2/2.5, Gemma 4, Flint, DeepSeek-V4.1 and Inkling 2 via upstream |
-| Speculative decoding | DFlash2, MTP and other model-dependent draft backends; measured draft-width and prefill tuning |
+| Speculative decoding | DFlash2, DSpark, MTP and other model-dependent draft backends; measured draft-width and prefill tuning |
 | Quantization and memory | GGUF conversion, IQ3_S/IQ4_XS, quantized KV cache, hybrid prefix caching and model-dependent host/disk expert residency |
 | Built-in monitoring | Read-only browser dashboard, live token rates, NVIDIA GPU sensors, DFlash2 acceptance, KV occupancy and request metadata |
 | Engineering | Device calibration, CUDA Graph experiments, regression tests, raw benchmark evidence and reproducible builds |
 
 Model support is inherited from upstream; not every model or context fits in 24 GB VRAM or has been independently validated by this project. Use a compatible converted `.ninfer` artifact, not an arbitrary GGUF file.
+
+## Inkling 2 Mini AtomicChat Modern AD-IQ3_S — premerged model
+
+[Model card and download](https://huggingface.co/SPK1337/Inkling-2-Mini-Uncensored-AD-IQ3S-Modern-NInfer-v3) · 13.90 GiB native NInfer v3 artifact, premerged AtomicChat AD-IQ3_S weights (not GSQ-RCO), vision, DFlash2 and DSpark. No separate Rank-1 adapter is needed. Tested with v0.1.8 on RTX 4090, RK8V4.
+
+| Local agent-style coding, 196,608 configured context | Solved in 900 s | Decode |
+| --- | ---: | ---: |
+| DFlash2 K7 fixed | 115/115 | 267.70 tok/s |
+| DSpark K3 fixed | 105/105 | 235.03 tok/s |
+| No drafter | 69/69 | 133.50 tok/s |
+
+Separate 163,047-token prompt screening reached 162.05 tok/s DFlash2 decode. Repeated synthetic coding fixtures, not a standardized coding score or a matched comparison to Rank-1. The original Rank-1 artifact remains available.
+
+## Inkling 2 Mini GSQ-RCO IQ3_S — experimental Rank-1 model
+
+[Rank-1 experiment tools and reproduction layout](docs/inkling2-rank1-tools.md).
+
+The experimental fixed AtomicChat Rank-1 implementation preserves the original ISTA-DASLab GSQ-RCO IQ3_S weights and adds native adapter support for Inkling 2 on SM89.
+
+| RTX 4090, RK8V4, DFlash2 K7 | Original | Rank-1 |
+| --- | ---: | ---: |
+| HumanEval, matched chat-adapted protocol | 160/164 (97.56%) | 160/164 (97.56%) |
+| Mean decode over 164 tasks | 303.61 tok/s | 288.30 tok/s |
+
+A separate synthetic retrieval test recovered 3/3 keys at 250,006 input tokens. Results are workload-specific, not canonical completion-format HumanEval scores or a guarantee of general coding parity. Vision, tool calling, DSpark and CUDA Graphs have passed local smoke tests.
+
+- [Model repository on Hugging Face](https://huggingface.co/SPK1337/Inkling-2-Mini-Uncensored-GSQ-RCO-IQ3_S-NInfer-v3) — 12.08 GiB, publicly available; experimental Rank-1 model.
+- [Current compatibility requirements, provenance and benchmark methodology](https://huggingface.co/SPK1337/Inkling-2-Mini-Uncensored-GSQ-RCO-IQ3_S-NInfer-v3).
+- [Runtime integration and tests](https://github.com/spk-c/ninfer-all-rtx4090/pull/66).
+
+The guarded model requires a runtime recognizing `inkling2_rank1_v1`. Use the [regular v0.1.8 Windows release](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.8) or a later compatible runtime. Rank-1 remains experimental, with single-GPU device-resident experts only.
+
+![Inkling 2 decoder benchmark](docs/images/benchmarks/inkling-public-bench.svg)
+
+One fixed 30-token coding prompt, 512 committed tokens, RK8V4: no draft 108.3, DSpark K3 240.7 and DFlash2 K7 302.2 tok/s, identical outputs on that prompt. Historical development measurements, not general throughput or a new exact-release benchmark. [Full model card](https://huggingface.co/SPK1337/Inkling-2-Mini-Uncensored-GSQ-RCO-IQ3_S-NInfer-v3).
 
 ## Built-in Live Monitoring Dashboard
 
@@ -36,7 +71,7 @@ Model support is inherited from upstream; not every model or context fits in 24 
 
 [![NInfer Monitor desktop dashboard: GPU telemetry, token throughput, DFlash2 acceptance, KV occupancy and recent request events; synthetic demonstration data](docs/images/monitor/monitor-desktop.png)](docs/images/monitor/monitor-desktop.png)
 
-*Screenshot of the actual v0.1.4 dashboard rendered with synthetic demonstration data. Values are illustrative, not live readings or benchmark results. [Full-size screenshot](docs/images/monitor/monitor-desktop.png) · [Mobile screenshot](docs/images/monitor/monitor-mobile.png).*
+*Screenshot of the actual v0.1.8 native dashboard rendered with synthetic demonstration data. Values are illustrative, not live readings or benchmark results. [Full-size screenshot](docs/images/monitor/monitor-desktop.png) · [Mobile screenshot](docs/images/monitor/monitor-mobile.png).*
 
 | Monitoring area | Available metrics |
 | --- | --- |
@@ -53,7 +88,7 @@ Start `ninfer-serve` normally and open the dashboard in your browser:
 http://127.0.0.1:8080/monitor
 ```
 
-Replace `8080` with your configured `--port` (for example `8099`). If API-key authentication is enabled, enter the key in the dashboard password field. The dashboard is read-only and refreshes every three seconds. Keep the server bound to localhost unless remote access is deliberately secured. Rates are interval-based server counters, not standardized benchmark measurements; unavailable NVML sensors are displayed as a dash.
+Replace `8080` with your configured `--port` (for example `8099`). If API-key authentication is enabled, enter the key in the dashboard password field. Telemetry is read-only and refreshes every three seconds. The optional test chat sends a request only when explicitly submitted. Keep the server bound to localhost unless remote access is deliberately secured. Rates are interval-based server counters, not standardized benchmark measurements; unavailable NVML sensors are displayed as a dash.
 
 [Technical documentation](docs/monitor-dashboard.md) · [English feature page](https://spk-c.github.io/ninfer-all-rtx4090/monitor.html) · [Deutsche Funktionsseite](https://spk-c.github.io/ninfer-all-rtx4090/monitor-de.html) · [Optional Python monitor](tools/monitor/README.md)
 
@@ -131,7 +166,7 @@ RK4V4, no N-gram during the controlled Engine sweep (two repeats per cell):
 | 128K | 206.39 tok/s | 240.60 tok/s |
 | 176128 | 214.87 tok/s | 263.93 tok/s |
 
-![RTX 4090 long-context draft-width sweep](docs/images/benchmarks/rtx4090-v014-long-context.svg)
+![RTX 4090 long-context draft-width sweep](docs/images/benchmarks/qwen-public-bench.svg)
 
 Separate exact-rename tests with ~21.4K-token source prompts reached 568.1 tok/s
 mean decode with N-gram 15 vs 256.7 without (4/6 exact outputs in both arms).
@@ -145,10 +180,17 @@ not general serving rates or cross-engine comparisons. Experimental graphs and c
 [Measured K7 preset](configs/rtx4090-huihui-dflash2-k7.ini) ·
 [Raw numerical results](profiles/bench/rtx4090-v014-long-coding-20261126/)
 
+### Swift 1.5 HTTP decode (October 19)
+
+![Swift 1.5 single-request decode benchmark](docs/images/benchmarks/swift-public-bench.svg)
+
+One observed request per length with 2,048 output tokens; not comparable to the separate Engine or Inkling benchmarks. [Full report](https://huggingface.co/SPK1337/Huihui-Qwen3.8-27B-Swift1.5-Abliterated-IQ3S-DFlash2-NInfer/blob/main/BENCHMARK.md). [Machine-readable chart data](docs/performance/public-benchmarks-v018.json).
+
 ## Release and development status
 
 - **v0.1.3:** published portable Windows archive verified on a real RTX 4090 with two successful real-model smoke requests. [Verification evidence](docs/releases/rtx4090-v0.1.3-gpu-verification.md).
-- **v0.1.4:** [latest stable Windows release (real GPU smoke verified)](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.4), with upstream sync, SM89 architecture backports, opt-in flat draft/target graphs, attention buckets, bounded startup calibration and restricted live KV-pressure replay. [Exact release verification](docs/releases/rtx4090-v0.1.4-gpu-verification.md). See [PR #44](https://github.com/spk-c/ninfer-all-rtx4090/pull/44) and the [release pipeline](https://github.com/spk-c/ninfer-all-rtx4090/actions/workflows/rtx4090-auto-release.yml).
+- **v0.1.8:** [latest regular Windows release](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.8), native SM89 CUDA 13.4, exact extracted archive smoke verified with Inkling 2 DFlash2 K7, DSpark K3 and Qwen DFlash2 K7. Source `71b5582`; no exhaustive or long-duration qualification implied.
+- **v0.1.4:** [previous stable Windows release (real GPU smoke verified)](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.4), with upstream sync, SM89 architecture backports, opt-in flat draft/target graphs, attention buckets, bounded startup calibration and restricted live KV-pressure replay. [Exact release verification](docs/releases/rtx4090-v0.1.4-gpu-verification.md). See [PR #44](https://github.com/spk-c/ninfer-all-rtx4090/pull/44) and the [release pipeline](https://github.com/spk-c/ninfer-all-rtx4090/actions/workflows/rtx4090-auto-release.yml).
 - Experimental graph, recovery and arithmetic paths remain opt-in. A successful hosted build is not real-GPU validation; a prerelease requires independent hardware qualification before stable promotion.
 
 ## Build from source (Windows)
@@ -221,7 +263,8 @@ carries the work of several forks; [CONTRIBUTORS.md](CONTRIBUTORS.md) credits ea
 
 <!-- Novelties only: a new model, family, artifact, platform, option, endpoint, format or mode, or a measured speedup of a path that worked. No fixes of any kind (crashes, wrong output, failed starts, missed cases, regressions and the speedups that win them back, the options and defaults they bring), no guards, diagnostics, internal, CI, build, test or documentation changes, and no chronicle: a date without a novelty gets no line. One line per date, a few words per item, each linked to the document with its details; no descriptions, mechanisms, measurements or hardware. Full rule: CONTRIBUTING.md, "Documentation describes the current state". -->
 
-- **2026-11-27:** Inkling 2's and DeepSeek-V4.1's DSpark drafts [drawn under `--gumbel-sampling`'s noise](docs/cli.md#speculative-decoding) (Inkling 2 at temperature 1.0: 126.1 to 129.9 tok/s); the CPU expert share's integer dots [by `vpdpbusd` on AVX-VNNI and AVX512-VNNI CPUs](docs/qwen3-8-flash-next.md#the-cpu-share) (one thread's rows +3.5% to +8.4% at the median); a [KV host tier](docs/cli.md#kv-host-tier) for Qwen3.5-core models (`--kv-host-mib`); artifacts named by their [Hugging Face repository](docs/cli.md#artifacts-from-the-hugging-face-hub) (`OWNER/REPO` or `OWNER/REPO:FILE`) in place of a path; Qwen3.5-core MTP drafts [reading the newest 4096 keys](docs/serving.md#mtp-attention-window) past 32,768 tokens by default (`--mtp-attention-window auto`).
+- **2026-11-28:** Qwen3.5-core models [with MTP](docs/serving.md#execution-behavior) beside up to 64 requests, drafting while eight or fewer decode; [Gemma 4](docs/gemma4.md), [Flint](docs/flint.md), [Inkling 2](docs/inkling2.md), [DeepSeek-V4.1](docs/deepseek-v41.md) and [Flash-Next](docs/qwen3-8-flash-next.md) [decoding up to 64 requests at once](docs/performance.md#up-to-64-requests-at-once) (`--max-concurrency 1..64`); requests [parking](docs/serving.md#parking) for others when the KV pool runs short; prompt steps [paced to the decode round](docs/serving.md#execution-behavior) (`--prefill-stall-budget-ms round`, the default past eight requests); the router [drains a busy model](docs/serving.md#several-models-router) for a request that waited (`--models-switch-seconds`, `--models-hold-seconds`); Ternary Bonsai models [decoding faster under tensor parallelism](docs/maintainer/pipeline-stages.md#tensor-parallelism) (`--tensor-parallel`) and [decoding 40 to 56 requests faster](docs/performance.md#up-to-64-requests-at-once) on the RTX 3090 (6-13%); host and disk experts of Qwen3.6-35B-A3B, [Gemma 4, Flint and Inkling 2](docs/performance.md#gemma-4-flint-and-inkling-2-with-host-experts-at-up-to-64-requests) [decoding 32 to 64 requests faster](docs/performance.md#up-to-64-requests-with-host-experts).
+- **2026-11-27:** [Tess-4.5-26B-A3B](docs/inkling2.md#tess-45), an Inkling 2 Mini fine-tune, [published](#inkling-2-mini); Qwen3.5-core models [decoding up to 64 requests at once](docs/performance.md#up-to-64-requests-at-once) (`--max-concurrency 1..64|auto`); sampling with [top-k up to 64](docs/cli.md#common-options) (Gemma 4's release default), temperatures above 2 and presence and frequency penalties beyond ±2; Inkling 2's and DeepSeek-V4.1's DSpark drafts [drawn under `--gumbel-sampling`'s noise](docs/cli.md#speculative-decoding) (Inkling 2 at temperature 1.0: 126.1 to 129.9 tok/s); the CPU expert share's integer dots [by `vpdpbusd` on AVX-VNNI and AVX512-VNNI CPUs](docs/qwen3-8-flash-next.md#the-cpu-share) (one thread's rows +3.5% to +8.4% at the median); a [KV host tier](docs/cli.md#kv-host-tier) for Qwen3.5-core models (`--kv-host-mib`); artifacts named by their [Hugging Face repository](docs/cli.md#artifacts-from-the-hugging-face-hub) (`OWNER/REPO` or `OWNER/REPO:FILE`) in place of a path; Qwen3.5-core MTP drafts [reading the newest 4096 keys](docs/serving.md#mtp-attention-window) past 32,768 tokens by default (`--mtp-attention-window auto`); [routing biased toward the experts the GPU holds](docs/cli.md#route-bias-toward-held-experts) (`--expert-route-bias B`), an opt-in, lossy mode for host and disk experts in every MoE family (Qwen3.6-35B-A3B with a 3 GiB expert cache on an RTX 4080: 123.5 to 140.1 tok/s at +1.3% perplexity); Gemma 4 31B drafting with [DFlash and DSpark drafters](docs/gemma4.md#dflash-and-dspark-drafters-for-the-31b) converted into its artifact (`--spec dflash`, `--spec dspark`), in coder3101's heretic 31B, [published](#gemma-4).
 - **2026-11-26:** ISTA-DASLab's [GSQ-RCO IQ2_S and IQ3_S](docs/inkling2.md#gsq-rco) of Inkling 2 Mini, [published](#inkling-2-mini); IQ2_XS expert banks in the [CPU share](docs/qwen3-8-flash-next.md#the-cpu-share) of host and disk experts; the WebUI's [MCP relay](docs/serving.md#webui) reaching `https://` MCP servers.
 - **2026-11-25:** Inkling 2's [MXFP8 expert banks](docs/inkling2.md#ud-q8_k_xl) (`mxfp8`) in UD-Q8_K_XL; [Ternary Bonsai 2.5 27B](docs/performance/bonsai-2-5-2026-11.md) in both of PrismML's forms, PTQ1_0 and PQ2_0, with its MTP head and vision tower, [published](#supported-models); PrismML's [PTQ1_0 ternary blocks](docs/gguf.md#formats), multiplied as stored.
 - **2026-11-24:** Inkling 2 [drafting with DSpark faster](docs/inkling2.md#what-runs): its Markov head scores each draft row's 16,384 likeliest tokens; every MoE family with host or disk experts [decoding faster](docs/qwen3-8-flash-next.md#the-expert-cache) (Qwen3.6-35B-A3B 15%, Flint 4.5%): the device cache's tier trades an expert only for 1.5 times its routes and places the experts a prompt calls for; Inkling 2 [prefilling long prompts faster](docs/inkling2.md#long-contexts); Inkling 2's [shared loop KV](docs/inkling2.md#shared-loop-kv) (`--loop-kv`), an opt-in, lossy mode; Inkling 2 [drafting with incoai's DFlash2 drafter](docs/inkling2.md#dflash2) (`--spec dflash2`), in its six [published artifacts](#inkling-2-mini).
@@ -457,6 +500,7 @@ their Notes link it, and [N-gram tables](#n-gram-tables) lists them all.
 
 | Model | Size, GiB | Weights | Vision | Drafting | Notes |
 |---|---:|---|:-:|---|---|
+| [Gemma 4 31B it heretic i1-IQ4_XS](https://huggingface.co/WaveCut/gemma-4-31B-it-heretic-i1-IQ4_XS-DFlash-DSpark-NInfer-v3) | 18.89 | GGUF IQ4_XS blocks | — | DFlash<br>DSpark | coder3101's heretic (decensored) tune in mradermacher's imatrix GGUF byte for byte; manateelazycat's DFlash drafter for the tune, Hikari07jp's DSpark drafter for the original 31B |
 | [Gemma 4 26B-A4B it QAT](https://huggingface.co/WaveCut/gemma-4-26B-A4B-it-QAT-Q4_0-MTP-NInfer-v3) | 14.75 | GGUF Q4_0 blocks | ✓ | MTP | Google's QAT GGUF byte for byte; MTP is Google's QAT assistant |
 | [Gemma 4 31B it QAT](https://huggingface.co/WaveCut/gemma-4-31B-it-QAT-Q4_0-MTP-NInfer-v3) | 17.77 | GGUF Q4_0 blocks | ✓ | MTP | Google's QAT GGUF byte for byte, the dense model; MTP is Google's QAT assistant for it |
 
@@ -484,6 +528,7 @@ their Notes link it, and [N-gram tables](#n-gram-tables) lists them all.
 | [Inkling 2 Mini APEX-I MiniPlus V2.1](https://huggingface.co/WaveCut/Inkling-2-Mini-APEX-I-MiniPlus-V2.1-NInfer-v3) | 13.48 | GGUF blocks, IQ3_XXS and IQ3_S experts | ✓ | DSpark<br>DFlash2 | IsValorum's APEX-I MiniPlus GGUF byte for byte with its Q8_0 vision tower; Unsloth's DSpark drafter; otherwise as UD-IQ4_XS |
 | [Inkling 2 Mini UD-Q3_K_XL](https://huggingface.co/WaveCut/Inkling-2-Mini-UD-Q3_K_XL-NInfer-v3) | 14.09 | GGUF blocks, NVFP4 and IQ3 experts | ✓ | DSpark<br>DFlash2 | Unsloth's UD-Q3_K_XL GGUF byte for byte; otherwise as UD-IQ4_XS |
 | [Inkling 2 Mini UD-IQ4_XS](https://huggingface.co/WaveCut/Inkling-2-Mini-UD-IQ4_XS-NInfer-v3) | 16.05 | GGUF blocks, NVFP4 experts in 20 of 24 layers | ✓ | DSpark<br>DFlash2 | Unsloth's UD-IQ4_XS GGUF byte for byte; Q8_0 vision tower (images); DSpark drafter, by default for one request at a time, incoai's DFlash2 drafter (`--spec dflash2`) or context lookup |
+| [Tess-4.5-26B-A3B NVFP4](https://huggingface.co/WaveCut/Tess-4.5-26B-A3B-NVFP4-NInfer-v3) | 17.69 | GGUF blocks, NVFP4 experts in 20 of 24 layers | ✓ | DSpark<br>DFlash2 | Migel Tissera's [agentic-coding fine-tune](docs/inkling2.md#tess-45) of Inkling 2 Mini, the author's NVFP4 GGUF byte for byte; Q8_0 vision tower; IQ4_NL DSpark drafter |
 | [Inkling 2 Mini UD-Q8_K_XL](https://huggingface.co/WaveCut/Inkling-2-Mini-UD-Q8_K_XL-NInfer-v3) | 19.07 | BF16 attention, head and token table; MXFP8 experts in layers 20-23, NVFP4 in the other 20 | ✓ | DSpark<br>DFlash2 | Unsloth's UD-Q8_K_XL GGUF byte for byte except layers 20-23's BF16 experts, the same values in MXFP8; a card of 24 GB, or host experts; otherwise as UD-IQ4_XS |
 
 Tencent's [DSpine drafter for Qwen3.8-27B](https://huggingface.co/WaveCut/Qwen3.8-27B-DSpine-b16-NInfer-v3)
@@ -854,7 +899,8 @@ docker run --rm --gpus all -p 8080:8080 --ulimit memlock=-1 -w / \
   ([quality trades](docs/maintainer/quality-trade-experiments.md)).
 - A token embedding kept in mapped host memory, which frees its VRAM for context with no change to
   the output: the server's default for Qwen3.5-family models on Linux whose KV pool takes free
-  memory and that run without drafting (`--embedding-residency auto`), or `host` explicitly.
+  memory and that run without drafting or with more than eight requests
+  (`--embedding-residency auto`), or `host` explicitly.
 
 </details>
 

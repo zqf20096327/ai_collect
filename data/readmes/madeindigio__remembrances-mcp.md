@@ -60,6 +60,138 @@ The v13 backfill maps each legacy `user_id` onto real records
 (`org:legacy`, `app_user:legacy_<slug>`, `mem_scope:legacy_personal_<slug>`), so
 data written before the upgrade stays reachable to the same caller afterwards.
 
+## Recovering hidden memories after v2.4.0
+
+The v13 upgrade in v2.4.0 left some legacy memories without an organisation
+or scope: past the first 5000 per user and table, and every legacy memory on a
+remote SurrealDB. Every read skips such rows, so they look lost. They were
+never deleted.
+
+When this happens the server says so at startup, on stderr and at the end of
+the MCP server instructions, with the number of rows:
+
+```
+N hidden rows found from an older version: run remembrances-mcp repair-v13 --dry-run
+```
+
+followed by " (Q need manual attention)" when Q of them belong to quarantined
+labels, which the repair leaves alone.
+
+and `GET /health` answers `{"status":"degraded: v13-repair-needed"}` (HTTP
+200). Startup does not change any data, and what the server writes never
+names a user label, an org or a record. If the check itself fails, the line
+is "Could not check for hidden memories; see the log" and the code is
+`v13-repair-check-failed`; `repair-v13 --dry-run --verbose` shows why.
+To recover the memories:
+
+1. Stop every server that writes to this datastore, embedded or remote. A
+   repair while servers are running is not supported, and an embedded store
+   cannot even be opened while a server holds it.
+2. See what would be recovered. Nothing is written:
+
+   ```bash
+   remembrances-mcp repair-v13 --dry-run --db-path ./remembrances.db
+   # or, for a remote store:
+   remembrances-mcp repair-v13 --dry-run --surrealdb-url ws://host:8000 \
+     --surrealdb-user root --surrealdb-pass root \
+     --surrealdb-namespace test --surrealdb-database test
+   ```
+
+   The plan lists the rows per table and the scope each will land in. It also
+   lists the labels it will leave untouched, and the facts, documents and
+   vectors a newer save replaces. It shows counts only, never content.
+3. Apply it with the same flags, without `--dry-run`. It asks for
+   confirmation, or takes `--yes` when it is not run from a terminal.
+4. Start the server again. The notice is gone.
+
+The repair can be interrupted and run again: it resumes where it stopped.
+On failure it prints a fixed code; add `--verbose` for the full error, which
+can name labels, orgs and records. Exit codes: 0 done or nothing to do;
+1 failed or refused, no datastore at `--db-path` (a missing path, an empty
+directory or one without the engine's files), or a store that cannot be
+opened (an outdated one, for example); 2 bad flags or usage; 3 the datastore
+is in use (is the server running?) or another process is repairing (retry
+later).
+
+## ⬆️ Upgrading to SurrealDB 4
+
+Remembrances runs on SurrealDB 4.x. Which path applies depends on how you run it.
+
+**Embedded datastores (`--db-path`).** The SurrealDB 4 engine stores data in
+SurrealKV. It cannot open a RocksDB store, which every embedded 3.x install with
+a plain path has, nor a SurrealKV store written by 3.x. Opening such a store is
+not safe either: SurrealKV migrates it in place on open. So at startup the
+server classifies the path before opening it, refuses either kind, leaves the
+files untouched, and points you at `migrate-v4`:
+
+```bash
+# Check the preconditions and print the plan. Nothing is written.
+remembrances-mcp migrate-v4 --source ~/.remembrances/remembrances.db \
+  --target ~/.remembrances/remembrances4.db \
+  --surreal3-binary /opt/surreal-3.3.5/surreal --surreal4-binary /opt/surreal-4.0.1/surreal --dry-run
+
+# Run it, then point --db-path at the target.
+remembrances-mcp migrate-v4 --source ~/.remembrances/remembrances.db \
+  --target ~/.remembrances/remembrances4.db \
+  --surreal3-binary /opt/surreal-3.3.5/surreal --surreal4-binary /opt/surreal-4.0.1/surreal
+```
+
+`migrate-v4` works in this order:
+
+1. It backs up the source to `<source>.backup-<UTC timestamp>` and checks every
+   file's sha256. It refuses to start without enough free disk for the peak of
+   the run. With S the source size, D the dumps and T the target, the peak is
+   `S + D + max(S, T)`: the backup, the dumps, and the larger of the working
+   copy and the target, since the working copy is deleted before the import.
+   The check adds a 10% margin. Before the export, D and T are estimated as S,
+   so the first check needs 3.3 x S. After the export, the target's filesystem
+   is checked again for 1.1 x max(S, D). When the backup and the target are on
+   different filesystems, each filesystem is checked for its own share.
+2. It exports with a SurrealDB 3.x binary (3.2 or newer), running on a working
+   copy of the backup.
+3. It imports into a new SurrealKV store with a SurrealDB 4.x binary.
+4. It compares per-table row counts, one vector search and one full-text search
+   on both sides, and writes a JSON report next to the target.
+
+The source is never opened or modified, and the target must not exist.
+
+`--in-place-experimental` upgrades the store itself, for RocksDB and 3.x SurrealKV
+sources alike, but only after the verified backup. The upgrade is one-way, and the
+backup is your only rollback.
+
+**Remote servers (`--surrealdb-url`).** The server must run SurrealDB 4.x. A 3.x
+server is refused at startup, with a pointer to this runbook, and nothing is written
+to it. If the store needs `repair-v13`, run it with v2.5.1 against the 3.x server
+before moving. To move the data of a 3.x server onto a 4.x server:
+
+1. Take a server-side backup first: `surreal export` of every namespace and
+   database, or a snapshot of the server's storage. `migrate-v4` does not back up
+   a remote server.
+2. Run:
+
+   ```bash
+   REMEMBRANCES_MIGRATE_SOURCE_PASS=... REMEMBRANCES_MIGRATE_TARGET_PASS=... \
+   remembrances-mcp migrate-v4 --source ws://old:8000 --target ws://new:8000 \
+     --source-user root --target-user root --i-have-a-backup
+   ```
+
+`--source-pass` and `--target-pass` name where a password is, `env:<VAR>`
+or `file:<path>`, and the file must be mode 0600. The two variables above are
+the defaults. A literal password on the command line is refused.
+
+A local store that already defines root users, for example one that ran under
+`surreal start --user ... --pass ...` as the Docker image does, refuses the
+temporary credentials. Pass `--source-user` and `--source-pass` with one of its
+root users. migrate-v4 never falls back to `--unauthenticated`.
+
+**After the move.** Schema migration v16 records the engine in `schema_version`
+and, on the first start under 4.x, rebuilds the full-text index. SurrealDB 4
+changed BM25 scoring. Event search relevance is now in [0, 1] and ranks the same
+fixtures in the same order on 3.x and 4.x.
+
+Step-by-step guide, Docker commands and troubleshooting:
+[SurrealDB 4 on the website](https://madeindigio.github.io/remembrances-mcp/en/docs/surrealdb/).
+
 ## 🚀 GGUF Embeddings (NEW)
 
 Remembrances-MCP now supports loading local GGUF embedding models directly! This provides:
@@ -138,6 +270,50 @@ Remembrances-MCP includes a powerful **Code Indexing System** that uses Tree-sit
 | **Indexing** | `code_index_project`, `code_index_status`, `code_list_projects`, `code_delete_project`, `code_reindex_file`, `code_get_project_stats`, `code_get_file_symbols` |
 | **Search** | `code_semantic_search`, `code_find_symbol`, `code_find_references`, `code_find_implementations`, `code_get_call_hierarchy`, `code_hybrid_search` |
 | **Manipulation** | `code_rename_symbol`, `code_get_symbol_body`, `code_replace_symbol_body`, `code_insert_symbol` |
+
+### Code tools in multi-tenant mode
+
+The code tools work on directories of the server's own disk. The local user
+can index, watch and edit any directory, as before. A caller is the local
+user only by provenance, when both hold:
+
+- the call did not come over HTTP from another machine: stdio, background
+  work, or an HTTP request whose peer is a loopback address (127.0.0.0/8,
+  `::1`), that carries no forwarding header (`Forwarded`, `X-Forwarded-For`,
+  `X-Real-IP`, ...; there is no trusted-proxy setting, so a call through any
+  proxy, including one on the same host, counts as remote), and only while
+  no HTTP authentication provider is installed (team mode, Alchemai Mem, any
+  module provider): with one, every HTTP caller is a tenant. A request
+  with an `Origin` header (a browser) or a `Host` other than `localhost`,
+  `127.0.0.1` or `[::1]` (DNS rebinding, a tunnel) is never local either, and
+  `Via`, `Forwarded` and every `X-Forwarded-*` header count as a proxy;
+- and it has no principal, or the principal was minted by the core's legacy
+  path (the local identity, a legacy `user_id`). A principal from a token is
+  never local, even one naming `org:legacy`.
+
+Every other caller, a tenant authenticated by a token or any call from
+another machine, whether or not `--require-principal` is on, gets a project
+root only inside one of the operator's `code-tools-roots`, after resolving
+symlinks:
+
+```bash
+remembrances-mcp --require-principal --code-tools-roots /srv/code,/home/shared/src
+# or GOMEM_CODE_TOOLS_ROOTS=/srv/code,/home/shared/src
+```
+
+This applies to `code_index_project`, `code_reindex_file`, the watch tools
+and the code editing tools. A root outside the list gets one generic refusal,
+whether or not the path exists. With no roots configured those tools answer
+"code tools are disabled in multi-tenant mode; set code-tools-roots".
+
+File paths inside a project are always confined to its root: absolute paths
+and `..` are refused, and the editing tools never write through a symlink.
+
+The watcher is a single slot for the whole server. It belongs to the org that
+started it: another org cannot stop or switch it and does not see which
+project it watches. An org activating one of its own projects while the slot
+is held is told "another watch is active", which is all the single slot
+reveals; an unknown project gets the not-found answer.
 
 ### Supported Languages
 
@@ -221,6 +397,8 @@ If no configuration file is found, the server will use environment variables and
 - `--openai-url`: OpenAI base URL (default: https://api.openai.com/v1)
 - `--openai-model`: OpenAI model for embeddings (default: text-embedding-3-large)
 
+- `--code-tools-roots`: Comma-separated absolute directories code projects of a tenant (any caller other than the local user, whatever `--require-principal` says) may live under. Empty (the default) disables the code indexing, watch and edit tools for tenants; the local user is not affected. Can also be set via `GOMEM_CODE_TOOLS_ROOTS`.
+
 - `--surrealdb-start-cmd`: Optional command to start an external SurrealDB instance when an initial connection cannot be established. Can also be set via `GOMEM_SURREALDB_START_CMD`.
 
 ### Environment Variables
@@ -253,6 +431,7 @@ All flags can be set via environment variables prefixed with `GOMEM_` and dashes
 - `GOMEM_CODE_GGUF_MODEL_PATH` - GGUF model for code embeddings
 - `GOMEM_CODE_OLLAMA_MODEL` - Ollama model for code embeddings
 - `GOMEM_CODE_OPENAI_MODEL` - OpenAI model for code embeddings
+- `GOMEM_CODE_TOOLS_ROOTS` - comma-separated absolute directories for the code tools of tenants
 
 Additionally, there is an optional environment variable/flag to help auto-start a local SurrealDB when the server cannot connect at startup:
 
@@ -361,6 +540,10 @@ http: true
 http-addr: "8080"
 ```
 
+Without an auth provider these addresses listen on every interface and the
+server refuses to start; add `team-mode: true` (see [Team mode](#team-mode)),
+bind `127.0.0.1:3000` and `127.0.0.1:8080`, or set `insecure-no-auth: true`.
+
 This configuration enables:
 - **Port 3000**: MCP protocol for tool calls via `/mcp` endpoint
 - **Port 8080**: HTTP JSON API + module endpoints (e.g., `/admin` for Web UI)
@@ -385,9 +568,37 @@ curl http://localhost:8080/health
 
 Behavior: when the program starts it will attempt to connect to SurrealDB. If the connection fails and a start command was provided, the program will spawn the provided command (using `/bin/sh -c "<cmd>"`), stream its stdout/stderr to the running process, and poll the database connection for up to 30 seconds with exponential backoff. If the database becomes available the server continues startup. If starting the command fails or the database remains unreachable after the timeout, the program logs a descriptive error and exits.
 
+## Team mode
+
+Team mode turns one server into the shared memory of a team: everyone holding
+a valid team token reads and writes the same memory. There are no roles or
+per-user permissions; those are the commercial AlchemAI Mem module.
+
+```bash
+remembrances-mcp --team-mode --mcp-http --mcp-http-addr :3000 --http --http-addr :8080
+remembrances-mcp team init --name "Acme"          # prints the first token, once
+remembrances-mcp team token issue --label "alice"  # one token per person or machine
+remembrances-mcp team invite create --max-uses 5   # or let people redeem a code
+```
+
+MCP clients connect to `/mcp` with `Authorization: Bearer rmt_...`. Newcomers
+redeem an invite code at `POST /team/redeem`. Until a team exists the server
+answers 503 everywhere but `/health`. The CLI talks to the running server over
+`admin.sock` next to the datastore, or opens the datastore when the server is
+stopped. The Docker images default to team mode.
+
+Serving without authentication on a non-loopback address (`:3000`,
+`0.0.0.0:8080`, a public IP) is now a startup error: use team mode, bind
+`127.0.0.1`, or pass `--insecure-no-auth`.
+
+See [docs/TEAM_MODE.md](docs/TEAM_MODE.md) for invites, adopting an existing
+single-user memory, the threat model and every option.
+The user guide, with the Docker + Caddy deployment and MCP client setup, is
+[Team Mode on the website](https://madeindigio.github.io/remembrances-mcp/en/docs/team-mode/).
+
 ## Requirements
 
-- Go 1.20+
+- Go 1.24+
 - SurrealDB (embedded or external)
 - Ollama (optional, for local embeddings)
 - OpenAI API key (optional, for cloud embeddings)

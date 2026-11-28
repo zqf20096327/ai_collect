@@ -387,14 +387,14 @@ flowchart LR
 在已装好 [dshmarket](https://github.com/dsh-market/dsh-market) 的 DSH 里直接搜 **`dsh-chief`** 或 **`DSH 参谋长`** 就能点安装，也可以用命令行（网页版把 `desktop` 换成 `web`）：
 
 ```bash
-# 方式 1：通过 npm 安装最新版（v2.0.0）
+# 方式 1：通过 npm 安装最新版（v2.0.1）
 dsh plugin --profile desktop add dsh-chief
 
 # 方式 2：从 GitHub 仓库直接安装（与 main 最新代码同步）
 dsh plugin --profile desktop add github:gluztm/dsh-chief
 
-# 方式 3：安装 GitHub Release 预构建包（v2.0.0）
-dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/download/v2.0.0/dsh-chief-2.0.0.tgz
+# 方式 3：安装 GitHub Release 预构建包（v2.0.1）
+dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/download/v2.0.1/dsh-chief-2.0.1.tgz
 ```
 
 装好后重启或刷新 DSH 客户端，点工作区右上角 **✦ `DSH 参谋长`** 图标打开面板。
@@ -487,7 +487,6 @@ flowchart TB
 | [Gemini](https://github.com/gemini-code-assist) | 功能研发、`pkg/safety/` 安全内核、认知桌面、表盘与测试门禁 |
 | [Codex](https://github.com/codex) | 模块化拆分、并发压测、红队测试与边界审查 |
 | [deepseek-ai](https://github.com/deepseek-ai) | DeepSeek Harness 宿主运行时与 SuperAgent 机制支持 |
-| [@iridiumgit](https://github.com/iridiumgit) | 社区贡献：Issues `#5/#6/#7` 实测反馈、主题多端同步与配色 JSON 导入导出建议及「潮汐蓝」社区配色 |
 
 ---
 

@@ -1,127 +1,549 @@
-# InterGate · AI API 智能中转网关(Python 版)
+# InterGate · AI API 智能中转网关
+
+<p>
+  <img alt="version" src="https://img.shields.io/badge/version-1.1.4-4f7cff?style=flat-square">
+  <img alt="python" src="https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square">
+  <img alt="license" src="https://img.shields.io/badge/license-AGPL--3.0-b4653a?style=flat-square">
+  <img alt="platform" src="https://img.shields.io/badge/platform-Termux%20%7C%20Linux%20%7C%20Docker-34d399?style=flat-square">
+</p>
+
+把手上的一堆 AI 服务商 API Key 收进一个网关:统一 OpenAI 兼容接口、多 Key 负载均衡、
+失败自动切换、响应缓存、限流与额度监控,并配一个可视化控制台。
+
+ChatBox、NextChat、Open WebUI 或自己的脚本,只需要把 `base_url` 指向本网关,
+就能共享这一批受管理的高可用 Key —— 换 Key、加 Key、禁用坏 Key 都在控制台点几下,
+客户端配置永远不用动。
 
 > **开发者**: 恣桐
 
-> 在 Termux / 任何 Linux 上运行,统一管理多家 AI 服务商 API Key,提供负载均衡、失败自动切换、
-> 限流、响应缓存、额度监控、模型同步,并附带一个 Web 控制台。
+---
 
-第三方 AI 应用(ChatBox、NextChat、Open WebUI、自定义脚本...)只需把 `base_url` 指向本网关,
-即可共享这一批受管理的高可用 Key。
+## 目录
+
+| 章节 | 说明 |
+|---|---|
+| [核心特性](#核心特性) | 能做什么 |
+| [从 GitHub 拉取并安装](#从-github-拉取并安装) | Termux / Linux 完整安装步骤 |
+| [首次配置](#首次配置) | 打开控制台、添加 Key、接入客户端 |
+| [使用](#使用) | 服务地址、请求头、管理接口 |
+| [进阶部署](#进阶部署) | Docker、多 Worker、反向代理与开机自启 |
+| [目录结构](#目录结构) | 代码布局 |
+| [安全说明](#安全说明) | 密钥如何处理、如何暴露到局域网 |
+| [常见问题](#常见问题) | 安装与运行中的坑 |
+| [测试](#测试) | 如何验证安装 |
+| [版本历史](#版本历史) | 变更记录 |
+
+---
 
 ## 核心特性
 
-- **多提供商接入** — openai / anthropic / google / azure / opencode / custom,统一适配
-- **6 种负载均衡策略** — 轮询、加权轮询、优先级、最少连接、响应时间、智能
-- **失败自动切换** — 连续失败自动冷却与恢复,单请求最多切换 3 个 Key;
-  可选「禁用自动关闭 Key」: 失败/额度耗尽仅记录与告警, 不自动禁用(设置页开关, 即时生效)
-- **模型列表同步** — 自动拉取各提供商模型,统一格式、能力推断
-- **响应缓存** — 复用幂等 2xx 响应,降低重复请求成本(响应头 `x-relay-cache`)
-- **多维限流** — IP / 全局 / Key RPM 限流,自适应 TPM(AIMD 动态调整)
-- **额度与告警** — 每日配额、错误率监控、额度耗尽自动禁用,持续性告警按天去重
-- **Key 安全管理** — AES-256-GCM 本地加密,明文不落盘、不写日志;管理台接口敏感字段一律脱敏
-- **Web 控制台** — 仪表盘、Key 管理、模型、租户 Token、日志、设置(7 个子页签),6 套主题,中英双语,一键启停
+| 能力 | 说明 |
+|---|---|
+| **多提供商接入** | openai / anthropic / google / azure / opencode / custom,统一路径与鉴权适配 |
+| **6 种负载均衡** | 轮询、加权轮询、优先级、最少连接、响应时间、智能评分 |
+| **失败自动切换** | 连续失败自动冷却与恢复,单请求最多切换 3 个 Key |
+| **模型列表同步** | 自动拉取各提供商模型并统一格式,按 `服务商-模型` 前缀隔离重名 |
+| **响应缓存** | 复用幂等 2xx 响应,降低重复调用成本(响应头 `x-relay-cache` 标记命中) |
+| **多维限流** | IP / 全局 / Key RPM 限流 + 自适应 TPM(按 AIMD 动态调整) |
+| **额度与告警** | 每日配额、错误率监控、额度耗尽自动禁用;持续性告警按天去重 |
+| **多租户 Token** | 给下游客户端发独立凭证,带日额度、RPM、模型白名单、提供商限定 |
+| **Key 安全管理** | AES-256-GCM 本地加密,明文不落盘、不写日志;接口敏感字段一律脱敏 |
+| **Web 控制台** | 仪表盘 / Key / 模型 / 租户 Token / 日志 / 设置(7 个子页签),5 套主题,中英双语 |
 
-## 安装
+---
+
+## 从 GitHub 拉取并安装
+
+以下步骤按 **Termux(Android)** 与 **普通 Linux** 分别标注,两种平台的命令差异只有
+包管理器那一行。全程约 3 分钟。
+
+### 0. 准备环境
+
+**Termux**,先确认 Termux 来自 F-Droid 或 GitHub Release(应用商店版本已停止维护):
 
 ```bash
-# 1. 进入项目
-cd ~/工作目录/InterGate
-
-# 2. 安装依赖(Python 3.10+)
-pip install -r requirements.txt
-# 或: pip install fastapi uvicorn httpx cryptography
-
-# 3. 启动 / 停止
-./run.sh              # 后台启动
-./run.sh status       # 查看运行状态
-./run.sh restart      # 重启(改配置/更新后)
-./run.sh stop         # 停止
+pkg update && pkg upgrade -y
+pkg install -y git python
 ```
-> 重复执行 `./run.sh` 不会报端口占用(自动检测已在运行)。若出现
-> `Errno 98 address already in use`,说明端口被旧进程或其它程序占用,
-> 先 `./run.sh stop`,确认端口释放后再启动。
+
+**Debian / Ubuntu**:
+
+```bash
+sudo apt update
+sudo apt install -y git python3 python3-venv python3-pip
+```
+
+`cryptography` 在某些平台没有预编译轮子,会退化为从源码编译(需要 Rust 工具链,
+要额外几分钟)。Termux 与 Debian/Ubuntu 都提供现成二进制包,推荐用包管理器装——
+注意这一步和下一步的 `pip install -r requirements.txt` **可以共存**:pip 看到同版本
+已安装会直接跳过。
+
+```bash
+# Termux
+pkg install -y python-cryptography
+# Debian / Ubuntu
+sudo apt install -y python3-cryptography
+```
+
+**Python 版本要求:3.10 及以上**。代码中大量使用 `X | None` 与内置泛型
+(`list[str]`),3.9 及更早版本会在导入阶段就报 `TypeError`。
+
+```bash
+python3 --version    # 需要 >= 3.10
+git --version
+```
+
+### 1. 克隆仓库
+
+```bash
+# Android 上 Termux 的可写目录是 ~/,不要放在 /sdcard(不支持 Unix 权限)
+cd ~
+mkdir -p ~/工作目录 && cd ~/工作目录
+
+git clone https://github.com/VerdGard/InterGate.git
+cd InterGate
+```
+
+后续所有命令都在 `~/工作目录/InterGate` 目录内执行。**更新到最新版**:
+
+```bash
+cd ~/工作目录/InterGate
+git pull --ff-only
+./run.sh restart          # 代码更新后必须重启
+```
+
+> `data/`(数据库与主密钥)已在 `.gitignore` 中,`git pull` 不会覆盖你的 Key 与设置。
+
+### 2. 安装依赖
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+`requirements.txt` 锁定了已验证的版本区间:
+
+```
+fastapi>=0.141,<0.142
+uvicorn>=0.52,<0.53
+httpx>=0.28,<0.29
+cryptography>=50.0,<51.0
+```
+
+**Debian / Ubuntu 24.04+ 会拦截系统级 pip 安装**(PEP 668 `externally-managed-environment`)。
+两种处理方式,选其一:
+
+```bash
+# 方式 A(推荐): 项目内虚拟环境,不影响系统 Python。
+# 加 --system-site-packages 是为了让 venv 复用上一步 apt 装的 cryptography;
+# 若上一步没装,去掉该参数,让 pip 自己装。
+python3 -m venv --system-site-packages .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+用方式 A 时,**每次开新终端先激活环境**,再执行 `./run.sh`——`run.sh` 内部调用的是
+`python3`,激活后 PATH 会优先指向 venv:
+
+```bash
+source .venv/bin/activate
+./run.sh
+```
+
+```bash
+# 方式 B: 沿用系统环境(理解风险再用)
+python3 -m pip install --break-system-packages -r requirements.txt
+```
+
+Termux 不受该限制,直接 `python3 -m pip install -r requirements.txt` 即可。
+
+### 3. 给启动脚本执行权限
+
+```bash
+chmod +x run.sh
+```
+
+`run.sh` 需要可执行位;`git clone` 在部分文件系统(如 FAT32 挂载的 SD 卡)上会丢失
+权限位,所以这一步不能省。
+
+### 4. 启动
+
+```bash
+./run.sh              # 后台启动(默认)
+```
+
+正常输出形如:
+
+```
+  ✔  InterGate 已启动
+  进程 PID  : 2309
+  网关地址  : http://127.0.0.1:51234/v1
+  控制台    : http://127.0.0.1:51235
+  日志输出  : intergate.log
+  停止服务  : ./run.sh stop
+```
+
+其余子命令:
+
+| 命令 | 作用 |
+|---|---|
+| `./run.sh` / `./run.sh start` | 后台启动(已在运行时不会重复启动) |
+| `./run.sh status` | 查看运行状态与地址 |
+| `./run.sh restart` | 重启(改配置或更新代码后) |
+| `./run.sh stop` | 优雅停止(SIGTERM 等待落库,超时才 SIGKILL) |
+| `./run.sh backup` | 打包数据库与主密钥到 `backups/intergate-<时间戳>.tgz` |
+
+> **首次启动会在 `data/` 下自动生成 `intergate.db` 与 `.master_key`(权限 0600)。**
+> `.master_key` 是解密所有上游 Key 的唯一密钥,换机迁移时 **必须** 与数据库一起带走;
+> 丢了它,库里的 Key 全部作废。日常请用 `./run.sh backup` 打包两者。
+
+---
+
+## 首次配置
+
+### 1. 打开控制台
+
+浏览器访问 `http://127.0.0.1:51235`。
+
+- **未设置管理台密码时,只有本机(`127.0.0.1`)可访问**,手机之外连不上是正常现象。
+- 想让局域网内其它设备访问,先在「设置 → 安全」设置管理台密码,再 `./run.sh restart`。
+  设置密码后 Web 监听地址会从 `127.0.0.1` 切到 `0.0.0.0`。
+
+### 2. 添加上游 Key
+
+「Key 管理」→「+ 添加 Key」,选择提供商并粘贴密钥。若该提供商需要自定义地址
+(如 Azure、自建中转、opencode),在 `Base URL` 里填写,留空则用内置默认地址。
+
+添加后可以点「批量测试」验证各 Key 的上游连通性。Key 会立即以 AES-256-GCM 加密落盘。
+
+### 3. 同步模型(可选但推荐)
+
+「模型」→「同步模型」。网关会向每个 Key 的上游 `/models` 拉取模型清单,统一格式并推断
+能力标签(chat / vision / reasoning / tools / embedding ...)。默认每 60 分钟自动同步一次。
+
+同步后模型对外暴露为 `服务商名-真实模型名`(例如 `日日新-deepseek-v4-flash`),不同服务商
+或不同 `base_url` 的同名模型自动加序号隔离,调用时网关再回写真实模型名。
+
+### 4. 接入客户端
+
+在「设置 → 数据与接入」可以一键复制各客户端配置模板。核心只有两项:
+
+```
+base_url = http://<网关IP>:51234/v1
+api_key  = <网关 Key>       # 未配置网关 Key 时可以随便填,配置了就必须填对
+```
+
+配置了网关 Key 后,客户端请求需带 `Authorization: Bearer <网关 Key>`。
+
+---
 
 ## 使用
 
-启动后:
+### 服务地址
 
-| 服务 | 地址 | 说明 |
+| 服务 | 默认地址 | 说明 |
 |---|---|---|
-| 代理网关 | `http://0.0.0.0:51234` | OpenAI 兼容 API(`/v1/chat/completions` 等) |
-| Web 控制台 | `http://0.0.0.0:51235` | 浏览器打开,管理 Key / 模型 / 日志 / 设置 |
+| 代理网关 | `http://0.0.0.0:51234` | OpenAI 兼容 API(`/v1/chat/completions`、`/v1/models`、`/v1/embeddings` …) |
+| Web 控制台 | `http://127.0.0.1:51235` | 设置密码后变为 `0.0.0.0:51235` |
 
-1. 打开 Web 控制台 → 「Key 管理」→ 添加各提供商 API Key。
-2. (可选)「模型」页点击「同步模型」拉取可用模型。
-3. 第三方应用设置:
-   ```
-   base_url = http://<手机IP>:51234/v1
-   api_key  = <网关 Key>(设置里配置了网关 Key 时才需要)
-   ```
+两个端口都可以在「设置 → 网关」里改,改完需要重启。
 
-高级用法(请求头):
+### 请求头扩展
 
 | 请求头 | 作用 |
 |---|---|
-| `x-relay-provider: openai` | 强制指定提供商 |
-| `x-relay-key: 名称或ID` | 强制指定某个 Key |
-| `x-relay-cache` | 缓存命中时网关返回该头 |
+| `x-relay-provider: openai` | 强制指定提供商(不接受该提供商以外的 Key) |
+| `x-relay-key: 名称或ID` | 强制指定某个上游 Key;越界时返回 `403` 而非静默失败 |
+| `x-relay-cache` | 响应头:缓存命中返回 `HIT`,未命中 `MISS` |
 
-管理接口(需携带网关 Key):`/relay/stats` 运行统计、`/relay/report` 额度报表、`/relay/version` 版本、`/relay/cache` 缓存统计、`/relay/metrics` Prometheus 指标。
+### 管理接口
+
+均需携带网关 Key:
+
+| 路径 | 内容 |
+|---|---|
+| `/relay/stats` | 运行统计(Key 数量、今日请求/错误/token、缓存命中率) |
+| `/relay/report` | 额度报表(各 Key 用量 + 最近告警) |
+| `/relay/version` | 版本信息 |
+| `/relay/cache` | 缓存统计 |
+| `/relay/metrics` | Prometheus 文本格式指标,可直接接 Grafana |
 
 > **v1.1.3 起**:未配置网关 Key 时,上述管理接口一律返回 `401`(不再匿名放行);
-> 代理接口 `/v1/*` 保持开放不受影响。租户 Token 只能代理调用,不能访问管理接口。
-> 需要用监控脚本抓 `/relay/metrics` 的,请先在「设置 → 网关」配置主网关 Key。
+> 代理接口 `/v1/*` 与健康检查 `/health`、`/healthz`、`/ping` 不受影响。
+> 租户 Token 只能代理调用,不能访问管理接口。
+> 需要抓 `/relay/metrics` 的监控脚本,请先在「设置 → 网关」配置主网关 Key。
+
+### 多租户
+
+「设置 → 安全」开启「多租户 Token 体系」后,「租户Token」页可给每个下游客户端发独立凭证:
+
+- 独立日额度(美元),超限直接 `403`;
+- 独立 RPM 限流;
+- 模型白名单、提供商限定;
+- 用量按 Token 独立累计,可单独重置。
+
+适合把网关共享给多人或对外提供服务时做隔离。
+
+---
+
+## 进阶部署
+
+### Docker
+
+```bash
+docker compose up -d --build
+```
+
+`docker-compose.yml` 已映射两个端口,并把 `./data`(密钥与数据库)与 `./backups` 挂到容器内。
+
+首次启动可用环境变量 `WEB_PASSWORD` 设置管理台密码:
+
+```bash
+WEB_PASSWORD='你的密码' docker compose up -d
+```
+
+> `WEB_PASSWORD` **只在库里还没有密码时生效**(首次初始化)。之后改密码请在控制台
+> 「设置 → 安全」里改;想重置为环境变量值,需要先清掉 `data/intergate.db` 里的
+> `user_settings`(会一并丢失其它设置)。
+
+镜像内 `INTERGATE_DATA_DIR=/app/data`,数据落在挂载卷里,容器重建不丢。
+未设置管理台密码时 Web 只监听容器内的 `127.0.0.1`,从宿主机访问不到 ——
+所以容器部署**必须**设置密码。
+
+### 多 Worker
+
+「设置 → 网关 → Worker 进程数」调到 >1 后重启,网关端口由 N 个 worker 并行服务,
+Web 控制台与模型同步仍在主进程。
+
+多进程下各 worker 的缓存与限流计数器彼此独立,会让实际额度放大 N 倍。需要跨进程一致时,
+打开「缓存与限流」里的 **共享缓存(多Worker)** 与 **共享限流(多Worker)**(基于 SQLite,
+并发很高时会有写锁竞争,单进程场景无需开启)。
+
+### 反向代理
+
+网关本身不处理 TLS。要暴露到公网,建议用 Nginx/Caddy 反向代理并终止 TLS:
+
+- **必须**关闭代理缓冲,否则 SSE 流式响应会被攒到最后一次性下发:
+  `proxy_buffering off;`(Nginx)
+- 流式响应已内置 15 秒 `: keepalive` 注释心跳,可避免中间层判定连接空闲后断开。
+- 网关已忽略并剥离客户端的 `X-Forwarded-For` / `Via` 等链路头,不会透传给上游。
+
+### 开机自启(Termux)
+
+Termux 没有 systemd,用 `~/.termux/boot/` 脚本(需安装 `Termux:Boot` 应用):
+
+```bash
+mkdir -p ~/.termux/boot
+cat > ~/.termux/boot/intergate.sh <<'EOF'
+#!/data/data/com.termux/files/usr/bin/sh
+termux-wake-lock
+cd ~/工作目录/InterGate && ./run.sh
+EOF
+chmod +x ~/.termux/boot/intergate.sh
+```
+
+`termux-wake-lock` 用于防止系统休眠时挂起进程。同时建议在 Android 设置里
+把 Termux 的电池优化设为「不限制」。
+
+---
 
 ## 目录结构
 
 ```
 InterGate/
-├── main.py              # 入口(同时启动网关 + Web)
-├── run.sh               # 一键启动脚本
-├── gateway.py           # 代理网关(路由/鉴权/缓存/限流/失败切换/SSE/用量)
-├── webapp.py            # Web 管理 API
-├── web/index.html       # 控制台单页
-├── config/              # 常量与用户设置
-├── crypto/              # AES-256-GCM 密钥加密
-├── db/                  # SQLite 存储(keys/settings/logs/stats)
-├── models/              # 数据模型
-├── providers/           # 提供商识别与上游转发
-├── services/            # key_manager/load_balancer/rate_limiter/cache/quota/sync
-├── data/                # 运行时数据(自动创建:.master_key + intergate.db)
-├── tests/               # 自动化测试 + 冒烟脚本
+├── main.py                  # 入口(同时启动网关 + Web + 后台任务)
+├── run.sh                   # 一键启动/停止/状态/备份脚本
+├── gateway.py               # 代理网关(路由/鉴权/缓存/限流/失败切换/SSE/用量)
+├── webapp.py                # Web 管理 API
+├── web/
+│   ├── index.html           # 控制台单页(含 5 套主题)
+│   ├── manifest.json        # PWA 清单
+│   └── sw.js                # Service Worker
+├── config/
+│   ├── constants.py         # 常量(端口/策略/路径/提供商地址)
+│   ├── settings.py          # 用户设置与敏感字段落盘策略
+│   └── pricing.py           # 模型价格表与费用估算
+├── crypto/aes.py            # AES-256-GCM 密钥加解密
+├── db/database.py           # SQLite 存储 + 后台批量写
+├── models/                  # ApiKey / ApiToken / RequestLog
+├── providers/               # 提供商识别 + 上游 httpx 转发
+├── services/                # key_manager / load_balancer / rate_limiter /
+│                            # cache / quota / sync / token_manager / patrol …
+├── data/                    # 运行时数据(自动创建):.master_key + intergate.db
+├── backups/                 # ./run.sh backup 产物
+├── tests/                   # pytest 套件 + 两个冒烟脚本
 └── SECURITY-AUDIT-1.1.3.md  # v1.1.3 安全审计与修复报告
 ```
 
+---
+
 ## 安全说明
 
-- API Key 使用 AES-256-GCM 加密存储,主密钥在 `data/.master_key`(权限 0600)。
-- 网关默认不鉴权(局域网内均可调用代理接口);建议在「设置」中配置主网关 Key 后再暴露到局域网。
-  配置后,调用网关需携带 `Authorization: Bearer <网关 Key>`,并支持按权限拆分的附加网关密钥。
-- 网关管理接口(`/relay/stats`、`/relay/report`、`/relay/version`、`/relay/cache`、`/relay/metrics`)
-  **必须**携带有效网关 Key:匿名请求与租户 Token 均被拒绝(401);健康检查 `/health`、`/healthz`、`/ping` 保持公开。
-- 管理 API 中对敏感字段一律脱敏返回(仅保留首尾各 4 字符,长度 ≤12 整体打码),明文需通过
-  `/api/settings/secret/{field}` 单独获取;回传脱敏值不会覆盖原配置。
-- 配置导出文件中的密钥为**明文**(以便跨机器还原,AES 密文依赖本机主密钥),请妥善保管导出文件。
-- Web 控制台:未设置管理台密码时仅本机(`127.0.0.1`)可访问;设置密码后局域网可访问。
-  登录 token 24 小时有效,登录接口有失败限速(60 秒内 5 次失败即临时锁定)。
-- 响应缓存按「租户 + 凭证 + 提供商」隔离,不同租户的相同提问不会命中同一份缓存。
-- 生产环境请做好网络访问控制,遵守各 AI 服务商使用条款。
+- **API Key 加密存储**:AES-256-GCM,主密钥 `data/.master_key`(权限 0600)。
+  上游 Key 明文仅在转发时临时解密,不落盘、不写日志。
+- **管理台密码**:PBKDF2-SHA256 加盐哈希存储,比对用 `hmac.compare_digest`;
+  登录 token 24 小时有效,登录接口 60 秒内 5 次失败即临时锁定。
+- **接口脱敏**:管理 API 的敏感字段(GET 与 PUT 的响应)一律脱敏,只保留首尾各 4 字符,
+  长度 ≤12 整体打码。需要明文走 `/api/settings/secret/{field}` 单独取;
+  回传脱敏值不会覆盖原配置。
+- **网关鉴权**:默认不鉴权(局域网内均可调用代理接口)。建议配置主网关 Key 后再暴露;
+  配置后支持按权限拆分的附加网关密钥(full / readonly / 限定模型)。
+- **管理接口**:`/relay/*` 必须携带有效网关 Key,匿名请求与租户 Token 均被拒绝(401)。
+- **缓存隔离**:响应缓存按「租户 + 凭证 + 提供商」隔离,不同租户的相同提问不会互相命中。
+- **配置导出**:导出文件里的密钥是**明文**(为了能跨机器还原,密文依赖本机主密钥),
+  导出后请当作密码文件保管,用完即删。
+- **升级提醒**:历史上的 `InterGate.zip` 等归档若包含 `data/.master_key` 与
+  `intergate.db`,其中的上游 Key 应视为已泄露 —— 请轮换相关 API Key。
+- 生产环境请做好网络访问控制,并遵守各 AI 服务商的使用条款。
+
+---
+
+## 常见问题
+
+<details>
+<summary><b>启动报 <code>Errno 98 address already in use</code></b></summary>
+
+端口被别的程序占了,或者上一次的进程没退干净:
+
+```bash
+./run.sh status     # 看是本程序在跑,还是端口被别人占用
+./run.sh stop       # 停掉残留进程
+./run.sh            # 重新启动
+```
+
+`run.sh` 用 `connect` 而不是 `bind` 判断端口占用:51234/51235 落在 Linux 临时端口段内,
+别的程序的出站连接可能恰好占用同号端口,用 `bind` 判断会把「没在运行」误判成「已在运行」。
+</details>
+
+<details>
+<summary><b>执行 <code>./run.sh</code> 提示 <code>Permission denied</code></b></summary>
+
+```bash
+chmod +x run.sh
+```
+</details>
+
+<details>
+<summary><b>控制台在手机上打得开,局域网其它设备打不开</b></summary>
+
+未设置管理台密码时 Web 只监听 `127.0.0.1`。到「设置 → 安全」设置管理台密码,
+然后 `./run.sh restart`,监听地址会切到 `0.0.0.0`。
+</details>
+
+<details>
+<summary><b>客户端报 401 / 提示未授权</b></summary>
+
+配置了网关 Key 后,客户端必须带 `Authorization: Bearer <网关 Key>`。
+带的是租户 Token 时,只能调用 `/v1/*` 代理接口,访问 `/relay/*` 会被拒。
+</details>
+
+<details>
+<summary><b>返回 503 <code>没有可用的上游 Key</code></b></summary>
+
+所有候选 Key 都不可用:可能全被停用、正在冷却,或者该模型没有对应的 Key。
+到「Key 管理」看状态点颜色,并确认「模型」页里该模型处于开启状态。
+
+若错误是 `403 密钥无权指定上游 Key`,说明请求带的 `x-relay-key` 指向了提供商边界
+之外的 Key(租户限定了提供商,或请求显式带了 `x-relay-provider`)。
+</details>
+
+<details>
+<summary><b>流式响应卡住 / 最后一次性返回</b></summary>
+
+通常是反向代理开了缓冲。Nginx 需要 `proxy_buffering off;`,
+其它代理请关闭响应缓冲,或直接走直连端口。
+</details>
+
+<details>
+<summary><b>换手机 / 重装 Termux,Key 全没了</b></summary>
+
+迁移时必须同时带走 `data/intergate.db` 和 `data/.master_key`。
+只搬数据库会因为缺少主密钥而无法解密,库里的 Key 等同作废。
+日常用 `./run.sh backup` 打包,恢复时把 `data/` 整目录放回原处。
+</details>
+
+<details>
+<summary><b>装 <code>cryptography</code> 时卡在编译 Rust</b></summary>
+
+说明 pip 在从源码构建。改用包管理器提供的二进制包:
+
+```bash
+pkg install -y python-cryptography          # Termux
+sudo apt install -y python3-cryptography    # Debian / Ubuntu
+python3 -m pip install -r requirements.txt  # 再补齐其余依赖
+```
+</details>
+
+<details>
+<summary><b>Debian / Ubuntu 报 <code>externally-managed-environment</code></b></summary>
+
+见 [安装依赖](#2-安装依赖),用 venv 或加 `--break-system-packages`。
+</details>
+
+---
 
 ## 测试
 
+安装完成后可以跑一遍测试确认环境正常(不需要网络,也不会污染 `data/`):
+
 ```bash
-python3 -m pytest tests/ -q     # 自动化测试套件(96 项)
-python3 tests/unit_smoke.py     # 纯逻辑冒烟(不依赖网络)
-python3 tests/gateway_smoke.py  # 网关+Web 集成冒烟(需先安装依赖)
+python3 -m pytest tests/ -q          # 完整套件,113 项
+python3 tests/unit_smoke.py          # 纯逻辑冒烟,不依赖网络
+python3 tests/gateway_smoke.py       # 网关 + Web 集成冒烟
 ```
 
-`tests/test_regressions.py` 收录 v1.1.3 安全审计中每个缺陷的回归用例(17 项)。
-已在修复前的代码快照上验证: 16 项失败(第 17 项针对的 AIMD 降档问题在旧代码上
-因限流未生效而无从触发), 修复后全部通过。审计详情见
+测试覆盖网关请求流程、缓存、限流、负载均衡、密钥管理、租户 Token、多 Worker 共享状态,
+以及主题配色对比度(`tests/test_theme_contrast.py` 直接解析 `web/index.html` 的 CSS 变量,
+对每套主题逐对校验 WCAG)。
+
+`tests/test_regressions.py` 收录了历次审计中每个缺陷的回归用例。审计详情见
 [SECURITY-AUDIT-1.1.3.md](SECURITY-AUDIT-1.1.3.md)。
 
+---
 
 ## 版本历史
+
+### v1.1.4 (2026-11-25)
+
+> 第二轮审计: 6 个后端缺陷 + 主题适配问题。所有修复附回归用例
+> (`tests/test_regressions.py` 16–21、`tests/test_theme_contrast.py`)。
+
+#### 安全 / 正确性修复
+
+| # | 级别 | 问题 | 影响 |
+|---|---|---|---|
+| 1 | P0 | `PUT /api/settings` 回传敏感字段明文 | 每次保存设置, 网关 Key / JWT 密钥 / Webhook Secret / Telegram Token 明文进入响应体与浏览器缓存 |
+| 2 | P1 | `x-relay-key` 越过提供商边界 | 限定 openai 的租户可强制命中 anthropic 等其它提供商的 Key |
+| 3 | P1 | 上游 HTTP 方法被改写 | 所有 GET 被当成流式并改写成 POST, `GET /v1/models` 类上游调用 405/404 |
+| 4 | P2 | `/v1/models` 泄露内部字段 | 下游可读到上游 `base_url`、Key id(`source_keys`), 可枚举上游拓扑 |
+| 5 | P2 | `sw.js` / `manifest.json` 需要鉴权 | 设置管理密码后浏览器注册 SW/读取 manifest 均 401, PWA 装不上、离线缓存失效 |
+| 6 | P2 | 网关密钥用 `==` 比较 | 逐字节比较可泄露密钥前缀长度, 改为 `hmac.compare_digest` |
+
+#### 主题适配修复
+
+- **前景/填充语义分离**: 新增 `--accent-ink` / `--accent2-ink` / `--green-ink` / `--red-ink` /
+  `--yellow-ink` 文字令牌。此前高饱和填充色直接当文字色, 中文小字在浅色/羊皮纸上
+  只有 2.2–3.7:1(tag、能力徽标、分区标题、链接、错误文本)。
+- **主按钮对比度**: 新增 `--accent-grad-a/b` 与 `--on-accent`。原 `accent→accent2` 渐变上
+  白字在墨海仅 2.1:1、羊皮纸 4.3:1、深色 3.7:1。
+- **开关可见性**: 新增 `--switch-on` / `--switch-knob-on`, 并加深浅色系关闭态轨道
+  (`#cbd5e1`→`#8492a6` 等)。原白滑钮在浅色轨道上只有 1.5:1。
+- **状态点可辨**: 浅色/羊皮纸的 `--green`/`--red`/`--yellow` 加深, 状态点/指示灯
+  从 2.2–2.8:1 提升到 4.5:1 以上。
+- **图表配色**: 新增 `--chart-2`, 数据点描边改用 `--bg`。原写死的 `#f59e0b` 在浅色主题
+  只有 2.1:1, 数据点描边固定 `#0b0f1a` 在浅色主题下是黑环。
+- **墨海 `color-scheme`**: 墨海是深色主题但只判断了 `resolved==='dark'`, 日期选择器/
+  滚动条/原生下拉面板会渲染成白底。
+- **首帧主题预置**: 在 `<style>` 之前内联脚本先写 `data-theme`, 消除浅色/羊皮纸
+  用户每次加载的深色闪烁(FOUC)。
+- **占位文字**: 显式 `::placeholder{color:var(--muted)}`, 不再依赖浏览器按系统配色推导。
+- 移除硬编码 `#fff`/`#0b0f1a` 文字与描边色, 全部收敛到令牌。
+
+#### 主题精简
+
+- **移除「液态玻璃」主题**: 该主题依赖 `backdrop-filter` 与半透明面板叠加,
+  在低版本 Android WebView / 部分厂商浏览器上渲染不一致(模糊失效、面板发灰、
+  文字对比度随背景波动), 且其半透明底色无法用静态对比度断言覆盖。
+  现保留 **自动 / 浅色 / 深色 / 墨海 / 羊皮纸** 五套稳定主题。
+  旧版把 `ig_theme` 存成 `glass` 的用户, 加载时自动回落到「自动」, 不会出现样式丢失。
 
 ### v1.1.3 (2026-10-31)
 
@@ -129,9 +551,10 @@ python3 tests/gateway_smoke.py  # 网关+Web 集成冒烟(需先安装依赖)
 > 定向审计, 逐项复现并修复 15 个缺陷, 其中 4 个为 P0。所有修复均附带回归用例。
 
 #### 新功能与界面
+
 - **禁用自动关闭 Key(运行时开关)**: 新增设置项 `auto_disable_enabled`(默认开启, 保持原行为)。关闭后, 上游失败、认证失败、额度耗尽仅记录失败计数与告警, 不再自动将 Key 置为 ERROR/EXHAUSTED 或进入冷却; 手动停用 Key 不受影响。开关经共享 settings 注入 `KeyManager`/`QuotaMonitor`, 控制台修改即时生效, 无需重启。
 - **设置页拆分为 7 个子页签**: 原 11 张卡片堆叠的单页拆分为「通用 / 网关 / 安全 / 缓存与限流 / 告警与日志 / 价格 / 数据与接入」, 页签位置记忆(localStorage), 所有卡片内容保留。
-- **新增「墨海」「羊皮纸」主题**: 深邃蓝黑低刺激夜间主题与暖色护眼浅色主题, 主题总数 4 → 6(自动/浅色/深色/墨海/羊皮纸/液态玻璃), PWA 状态栏颜色分别适配。
+- **新增「墨海」「羊皮纸」主题**: 深邃蓝黑低刺激夜间主题与暖色护眼浅色主题, PWA 状态栏颜色分别适配。
 - **全主题视觉细节打磨**: 文字选中色、键盘焦点态(`:focus-visible`)、细滚动条(webkit + Firefox)、卡片阴影过渡、按钮按压反馈。
 
 #### 安全修复 (P0)
@@ -207,10 +630,6 @@ python3 tests/gateway_smoke.py  # 网关+Web 集成冒烟(需先安装依赖)
 `InterGate.zip` 等历史归档若包含 `data/.master_key` 与 `intergate.db`, 其中的上游 Key
 应视为已泄露 —— 本次修复只阻断新的泄露路径, 不回收已外流的凭据, 请轮换相关 API Key。
 
----
-
----
-
 ### v1.1.2 (2026-08-29)
 
 > 安全加固 + 多租户 + 可观测性大更新: 修复 P0 安全短板, 重构敏感字段落盘,
@@ -218,10 +637,12 @@ python3 tests/gateway_smoke.py  # 网关+Web 集成冒烟(需先安装依赖)
 > 失败审计、Telegram 推送、配置导入导出、国际化等。
 
 #### 安全加固 (P0)
+
 - **管理台密码加盐哈希**: 明文改为 PBKDF2-SHA256 加盐哈希存储, 旧明文首次登录自动迁移; 比对用 `hmac.compare_digest` 防时序攻击。
 - **敏感字段落盘 AES 加密**: 网关 Key、附加网关密钥、Webhook Secret、Telegram Bot Token、JWT 密钥落盘时统一 AES-256-GCM 加密(`enc$` 前缀), 内存保留明文供热路径比对, 明文不再落盘。
 
 #### 安全修复(多租户)
+
 - **Token 轮换后旧 Token 仍可鉴权(P0)**: `update()` 轮换 Token 时误删新 hash 而残留旧明文 hash, 旧 Token 在轮换后依然有效。现先移除旧明文 hash 再登记新 hash。
 - **鉴权索引键类型不一致**: `add()` 误用密文做索引键, 而 `resolve()`/重复检查用 hash(明文), 导致重复明文检测与 O(1) 查找失效(退化为全表解密扫描)。统一为 hash(明文)。
 - **删除 Token 索引残留**: `delete()` 现同步清理索引, 防止残留指向已删除的 Token。
@@ -229,6 +650,7 @@ python3 tests/gateway_smoke.py  # 网关+Web 集成冒烟(需先安装依赖)
 - **重复明文拦截**: 创建/轮换为已存在的明文 Token 时拒绝并返回 400(此前静默成功)。
 
 #### 新功能
+
 - **多租户 Token 体系**: 为每个下游客户端分配独立 `ig-xxx` Token, 支持独立日额度(美元)、请求限流、模型白名单、提供商限定; 按 Token 累计用量并自动拒绝超限; Web 控制台新增「租户Token」管理页。
 - **后台健康巡检 + 自动熔断**: 周期探测各上游 Key 连通性, 连续失败自动冷却撤出负载池, 到期自动恢复; 控制台可查看巡检状态/手动触发。
 - **JWT 网关鉴权(HS256)**: 可选配置签名密钥, 接受短期 JWT 作为访问凭证, 便于令牌轮换。
@@ -239,17 +661,16 @@ python3 tests/gateway_smoke.py  # 网关+Web 集成冒烟(需先安装依赖)
 - **费用导出**: 近 7/30/90 日按 Key 分组的费用 CSV 导出。
 
 #### 架构优化
+
 - **多 Worker 共享状态(可选)**: 新增 SQLite 共享缓存与共享限流计数, 解决多进程下缓存重复、限流额度放大问题; 单进程(默认)仍用内存实现。
 - **游标分页**: 日志接口支持 `before_ts` 游标分页, 规避深翻页 OFFSET 全表扫描。
 - **上限可配置**: 上游响应体/请求体上限由设置页配置。
 - **Prometheus 构建信息指标**: 新增 `intergate_build_info`(版本+实例主机)。
 
 #### Web 控制台
+
 - **告警中心**: 仪表盘告警卡片支持「全部确认」「清空」。
 - **健康巡检展示** / **配置导入导出按钮** / **费用导出按钮** / **Telegram/JWT/共享状态设置** / **中英语言切换**。
-
----
-
 
 ### v1.1.1 (2026-08-27)
 
@@ -276,18 +697,15 @@ python3 tests/gateway_smoke.py  # 网关+Web 集成冒烟(需先安装依赖)
 - **日志日期输入精简**:未选择日期时隐藏浏览器默认 `mm/dd/yyyy` 占位文字(聚焦或已选时显示),减少日志筛选栏 UI 臃肿。
 - **仪表盘地址卡片防重叠**:地址链接改为 `flex` 占满 + 超长省略号,复制按钮固定在右侧,不再与地址文字重叠。
 - **编辑 Key 的眼睛按钮修复**:显示/隐藏密钥按钮改为 `top/bottom` 约束定位,严格包裹在输入框内部,不再超出输入框边界。
-- **Key 三点菜单遮挡修复**:更多菜单打开时挂载到 `document.body` 以视口定位(脱离带 `backdrop-filter` 的祖先容器),并做边界避让,玻璃主题下也能正常显示且不越界。
+- **Key 三点菜单遮挡修复**:更多菜单打开时挂载到 `document.body` 以视口定位(脱离带 `backdrop-filter` 的祖先容器),并做边界避让,不在容器边缘被裁剪。
 
 #### 主题
 
-- **新增「液态玻璃」主题**:仿 iOS 毛玻璃质感——半透明面板 + 高斯模糊 + 彩色光晕背景,卡片/弹窗/按钮统一呈现玻璃通透感。设置 → 主题 可选,持久化保存。
-- **底部导航悬浮胶囊**:移动端底部导航由贴底通栏改为悬浮胶囊样式(左右留边距、圆角、毛玻璃 + 投影),并针对深色/浅色/玻璃三套主题分别适配 `--nav-bg` 背景色。
+- **底部导航悬浮胶囊**:移动端底部导航由贴底通栏改为悬浮胶囊样式(左右留边距、圆角、投影 + 背景模糊),并针对深色/浅色主题分别适配 `--nav-bg` 背景色。
 
 #### 新功能
 
 - **Prometheus 指标端点** `/relay/metrics`:输出标准 Prometheus 文本格式(Key 总数/可用数、今日请求/错误/token、缓存命中、运行时长,以及按 Key 标签的用量),可直接接入 Prometheus + Grafana。需网关 Key 鉴权。
-
----
 
 ### v1.1 (2026-08-25)
 
@@ -327,16 +745,13 @@ python3 tests/gateway_smoke.py  # 网关+Web 集成冒烟(需先安装依赖)
 - 适配异步批量写语义，保证行为断言可靠。
 - 全量回归：`pytest` 71 项 + 冒烟 62 项全部通过。
 
----
-
-
 ### v1.0 (初始版本)
 
 首次发布，基础功能：多提供商代理、6 种负载均衡策略、失败自动切换、模型同步、响应缓存、多维限流、额度告警、Key 加密管理、Web 控制台。
 
 ---
 
-### LICENSE
+## LICENSE
 
 本项目采用 **GNU Affero General Public License v3.0 (AGPL-3.0)**。
 

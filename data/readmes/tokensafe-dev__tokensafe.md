@@ -215,14 +215,23 @@ Deeper mechanics (language matrix, AST syntax trees, cache tiers, governor) live
 
 You install TokenSafe, open a project in your agent, and the first turn does the wiring:
 
-1. **Detect** the stack (React/Vue + Vite, FastAPI, Go/Gin|Chi, or nothing supported).
+1. **Detect** the stack (React/Vue + Vite, FastAPI, Go/Gin|Chi, Node/Express|Fastify, Next.js, Elysia on Bun, ASP.NET Core, or nothing supported).
 2. **Activate** the adapters:
    * frontend — `tokensafe dev` serves OUMV from an inline Vite config; **no file in the
      repository changes**;
    * FastAPI — a global `~/.tokensafe/pyhooks/sitecustomize.py` mounts `mount_tokensafe(app)`
      when the server runs through `tokensafe run-backend uvicorn ...`;
    * Go — one `AutoMount()` line between `tokensafe:oumv` markers, byte-exact backup in
-     `~/.tokensafe/inject/`, `go build` validated, `tokensafe inject --revert` restores it.
+     `~/.tokensafe/inject/`, `go build` validated, `tokensafe inject --revert` restores it;
+   * Node (Express/Fastify) — one `mountTokensafe(app)` / `registerTokensafe(app)` line, same
+     markers and byte-exact revert; ASP.NET Core — one `AddTokensafe()`/`UseTokensafe()` pair;
+   * Next.js (App Router) — three generated files: `app/api/tokensafe/route.ts`
+     (`createNextRouteHandlers`, bridge on), `app/api/tokensafe/bridge/route.ts` (the
+     browser bridge) and `instrumentation-client.ts` (`installNextBridge`, Next ≥ 15.3);
+     older Next gets the two route files plus a manual snippet. `--revert` deletes
+     exactly the files it created;
+   * Elysia (Bun) — one `app.use(oumv())` line before `app.listen()`
+     (`tokensafe-backend-node/elysia`), same markers and byte-exact revert.
 3. **Brief the agent** — a short routing block (hook context and MCP `instructions`) says which
    stack is worked through OUMV and which through the TokenSafe tools. Nothing is written into
    the repository by the brief.
@@ -500,10 +509,12 @@ All hook adapters fail open: an internal error never stalls your agent. Failures
 | `compact_conversation` | Folds a long agent transcript into a compact state ledger |
 | `get_token_savings_metrics` | Cumulative token and cost savings analytics |
 | `oumv_status` | Status, capabilities, and connection health of frontend/backend OUMV runtimes with hybrid fallback mode |
-| `oumv_observe` | Progressive runtime observation (L0 pulse, L1 surface, L2 detail) with out-of-the-box static AST fallback |
+| `oumv_observe` | Progressive runtime observation (L0 pulse, L1 surface, L2 detail) with out-of-the-box static AST fallback. `path=<file>` observes that file offline: its symbols plus `file.version` (the OCC token) |
 | `oumv_understand` | Query runtime causality, state dependencies, and backend route mappings |
-| `oumv_mutate` | OCC-guarded source edits (mandatory `expectedVersion`, path jail, syntax pre-flight, backup) |
+| `oumv_mutate` | OCC-guarded source edits (`expectedVersion` from `observe` → `file.version`, path jail, syntax pre-flight, backup). A `symbol` edit splices that declaration only, with or without a live runtime |
 | `oumv_verify` | Transactional verification and state invariant assertions |
+
+Observation is free on every plan. The write tools (`oumv_mutate`, `oumv_preview`, `oumv_verify`, `oumv_build`) need Solo or higher: guest and free run OUMV's read-only profile, where those methods are absent and answer `-32601`.
 </details>
 
 <details>
@@ -607,7 +618,7 @@ TokenSafe integrates with the [OUMV Protocol](https://github.com/tokensafe-dev/o
 - **Consolidated Adapters**:
   - **Frontend**: `tokensafe-ui/react`, `tokensafe-ui/vue`, and the zero-footprint Vite bridge (`tokensafe-ui/vite`) with a session token stored in the per-workspace descriptor (`~/.tokensafe/runtimes/<hash>.json`, mode 0600).
   - **Backend**: Go (`gin`, `chi`, `stdhttp`) and Python (`fastapi`, `sqlalchemy`) in [`tokensafe-backend`](https://github.com/tokensafe-dev/tokensafe-backend).
-- **Guarded Mutations, Enabled by Default**: `oumv_mutate` works out of the box and guards every write — mandatory OCC `expectedVersion`, workspace path jail, syntax pre-flight, backup of previous bytes. Opt out with `permissions.mutate: false` in `.tokensafe/oumv.json`.
+- **Guarded Mutations, Enabled by Default**: `oumv_mutate` works out of the box on Solo and above and guards every write — mandatory OCC `expectedVersion`, workspace path jail, syntax pre-flight, backup of previous bytes. Opt out with `permissions.mutate: false` in `.tokensafe/oumv.json`.
 - **Automatic Wiring CLI**: `tokensafe inject` activates adapters with zero repository footprint (Vite wrapper, Python autoload, one marker-delimited Go line), `tokensafe inject --revert` restores it, and `tokensafe oumv doctor` reports readiness with blocking reasons.
 - **Greenfield Recipes**: `tokensafe create <name> --template react-fastapi|react-go|vue-gin|fastapi|gin` generates a normal project in your stack with OUMV already wired.
 

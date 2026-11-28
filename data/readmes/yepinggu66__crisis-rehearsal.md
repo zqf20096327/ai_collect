@@ -10,7 +10,8 @@ Crisis Rehearsal rewinds a real reputation crisis to T−72h, gives a swarm-simu
 [![Reproduce](https://img.shields.io/badge/reproduce-82.2%25%20in%202%20commands-brightgreen)](data/repeat_v02/ci_summary.md)
 
 > **Architecture Update (2026-11-26):** All upstream external framework patches (`patches/`, `docs/patches.md`) have been removed. Our commercial engine (**Crisis Rehearsal Pro V0.5**, private build) is **100% in-house built** with zero upstream dependency. Official sites: [**weixiayu.com** (International Flagship)](https://weixiayu.com/) · [**weixiayu.cn** (China B2B Showcase)](https://weixiayu.cn/) · [**weixiayu.site** (Weixiayu AI Studio)](https://weixiayu.site/). Public verifiable case-study library:
-> - 🏛️ [**NEW (Nov 28, 2026) — U.S. Q3 2026 GDP Revision Controversy: Sovereign Data Credibility, Treasury Yields & Fed Policy Stress Test**](case_studies/us_gdp_data_credibility_rehearsal.md)
+> - 🌍 [**NEW (Nov 28, 2026) — USTR Section 301 "Structural Overcapacity" Ruling (14 Economies, 15%–35% Tariffs): End of "China Plus One," Inflation Shock & 38-Day Playbook**](case_studies/ustr_301_overcapacity_14_economies_rehearsal.md)
+> - 🏛️ [**U.S. Q3 2026 GDP Revision Controversy: Sovereign Data Credibility, Treasury Yields & Fed Policy Stress Test**](case_studies/us_gdp_data_credibility_rehearsal.md)
 > - 📉 [**2026 AI Bubble & 90-Day Macro Equity Contagion Audit ($QQQ $SPY $NVDA $AVGO $MSFT): 97% Media Alarm vs. 5.7% Base Rate**](case_studies/ai_bubble_2026_macro_contagion_rehearsal.md)
 > - 🎯 [**Jensen's Tightrope & 90-Day Stock Market Stress Test ($NVDA $AVGO $AMD $MSFT): Musk Mega-Orders vs. Big-4 Hyperscalers**](case_studies/nvda_jensen_tightrope_90d_market_rehearsal.md) · [Visual 90-Day Market Brief (Live)](https://weixiayu.com/jensen-tightrope-90d.html)
 > - ⚡ [**Jensen Huang's Reinstatement & The Jensen–Musk Alliance: Market, Silicon Valley, U.S. Policy & High-End Silicon Stress Test**](case_studies/nvda_jensen_return_musk_alliance_rehearsal.md) · [Interactive 90-Min Boardroom Workshop Console (Live Demo)](https://weixiayu.com/jensen-musk-workshop.html) · [Executive Brief (ZH Live)](https://weixiayu.cn/jensen-musk-rehearsal.html)
@@ -123,6 +124,14 @@ Run `crh verify`, `crh stats`, and `crh demo` completely offline with zero API k
 
 ## License & commercial boundary
 
+- **Public Evidence Workstation (this repo):** `AGPL-3.0` — offline 30-event backtest verification & public case-study library.
+- **Commercial Offerings (`Crisis Rehearsal Pro V0.5`, 100% in-house private build):**
+  - **48-Hour Custom Boardroom Pilot (`$1,500`)** — Send one anonymized crisis scenario; receive a custom-branded offline 90-minute HTML tabletop console, Decision Card, 4 timed injects & audit readout (`yepinggu6@gmail.com`).
+  - **PR / Legal Agency White-Label Annual License (`$8,000/yr`)** — Unlimited offline client workshops with zero data egress.
+  - **Full Proprietary IP Buyout (`$65,000+`)** — Complete MIT commercial repo (117/117 tests), case-study library & domains (`weixiayu.com/.cn/.site`).
+
+<!-- original boundary -->
+
 - **Public Evidence Workstation (`crisis-rehearsal`)**: `AGPL-3.0`. Inspect, audit, and reproduce the 30-event historical backtest offline.
 - **Commercial Private Engine (`Crisis Rehearsal Pro V0.5`)**: 100% in-house clean-room codebase with zero upstream dependency — available for enterprise annual licensing, PR agency white-label pilots, and 90-minute executive workshops.
 - **No client data in this repo.** All events are public news; seeds were written from public sources only.
@@ -133,7 +142,7 @@ If you use this in research or a report, cite it via [`CITATION.cff`](CITATION.c
 
 ## Pilot & contact
 
-Open an issue, or email **yepinggu@outlook.com**. We will run a free 30-minute rehearsal of one real past event for your team — and we will tell you honestly if the method does not fit your case. Chinese site: https://pingguye.cn. Maintainer: [@PingguYe](https://x.com/PingguYe).
+**Notice: Free custom trial rehearsals are now closed.** Public interactive showcase demos remain viewable on [weixiayu.com](https://weixiayu.com/), and you can verify our 30-event backtest offline in this repo. For paid **48-hour custom boardroom pilots (`$1,500`)**, **white-label agency annual licenses (`$8,000/yr`)**, or **full IP buyout (`$65,000+`)**, email **yepinggu6@gmail.com** or DM [@PingguYe](https://x.com/PingguYe). International site: https://weixiayu.com · China B2B site: https://weixiayu.cn.
 
 ---
 

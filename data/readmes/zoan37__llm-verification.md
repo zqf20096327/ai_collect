@@ -28,7 +28,8 @@ Two modes, the second with a stricter exact tier:
 [zoan.space/llm-verification](https://zoan.space/llm-verification/).
 
 Guides: [black-box method](docs/black-box.md), [cooperative mode](docs/cooperative.md),
-[receipt spec](docs/receipt-spec.md), [vLLM integration](docs/vllm.md), [running an exact tier](docs/exact-tier.md),
+[receipt spec](docs/receipt-spec.md), [vLLM integration](docs/vllm.md), [SGLang integration](docs/sglang.md),
+[Apple Silicon MLX integration](docs/mlx.md), [running an exact tier](docs/exact-tier.md),
 [deployment readiness](docs/readiness.md).
 
 ## How it works (one paragraph)
@@ -46,11 +47,12 @@ and referee run batch-invariant kernels on GPUs of one group, the numbers agree 
 | Path | What |
 |---|---|
 | `llmverify/sampling.py` | public decoding rule: greedy or seeded Gumbel-max |
-| `llmverify/metrics.py`, `stats.py` | per-token metrics; bootstrap CIs, PIT/likelihood tests, anytime-valid e-processes, calibration |
+| `llmverify/metrics.py`, `stats.py`, `power.py` | per-token metrics; bootstrap CIs, PIT/likelihood tests, anytime-valid e-process triad (`EProcess`, `ChangepointEProcess`, `TailSpikeEProcess`, `CombinedEProcess`), power & audit-cost calculator |
 | `llmverify/receipt.py`, `provider.py`, `server.py`, `client.py` | cooperative mode: signed receipts, generation, OpenAI-compatible server, verifying client |
-| `llmverify/vllm_rule.py`, `upstream.py` | the sampling rule as a vLLM logits processor (speculative decoding supported); signing front end for vLLM or llama-server |
-| `llmverify/audit.py` | challenges, referee audits, per-provider evidence ledger |
-| `llmverify/attacks.py` | cheating providers (laundering, confident draft, prompt injection, grinding, tie steering, part-time) |
+| `llmverify/merkle.py`, `guard.py` | compact binary Merkle span proofs (`LVM1+zlib`) and `VerifyBeforeActGuard` (`RiskPolicy`) for pre-execution tool-call verification |
+| `llmverify/vllm_rule.py`, `sglang_rule.py`, `mlx_rule.py`, `upstream.py` | the sampling rule for vLLM, SGLang (`CustomLogitProcessor`), and Apple Silicon MLX (`MlxRuleSampler` + `MlxEngine`); signing front end for vLLM, SGLang, llama-server, or MLX |
+| `llmverify/audit.py` | challenges, referee audits, multi-referee corroboration, honeypots, per-provider evidence ledger |
+| `llmverify/attacks.py` | cheating providers (swap, laundering, confident draft, KV/context truncation, sampler skew, lossy vs lossless speculative decoding, multi-turn tool-history tamper, prompt injection, grinding, tie steering, covert channel, part-time) |
 | `llmverify/openrouter.py`, `blackbox.py`, `localgen.py`, `report.py` | black-box audits of OpenRouter endpoints |
 | `llmverify/toy.py` | tiny synthetic LM with the engine interface, for tests |
 | `engine/lv_engine.cpp` | llama.cpp front end: one-pass scoring with full-vocabulary statistics, step-wise generation |
@@ -62,10 +64,16 @@ and referee run batch-invariant kernels on GPUs of one group, the numbers agree 
 ## Quick start
 
 ```bash
-uv venv && uv pip install -r requirements.txt
-.venv/bin/python -m pytest -q          # runs entirely on the toy model, no GPU needed
+# Install directly (exposes the `llmverify` CLI)
+uv venv && uv pip install -e ".[dev]"
+# or from GitHub: pip install git+https://github.com/zoan37/llm-verification
 
-# build the engine against a llama.cpp checkout
+llmverify demo --html demo.html        # 1-second zero-GPU showcase + standalone HTML scorecard
+llmverify doctor                       # check Python deps, GPU, lv-engine binary, API keys
+llmverify replay bundle.json --key HEX # offline verification of a signed receipt + Merkle SpanProof
+pytest -q                              # full test suite on the toy model, no GPU needed
+
+# build the C++ referee engine against a llama.cpp checkout
 cmake -S engine -B engine/build -DLLAMA_CPP_DIR=/path/to/llama.cpp -DCMAKE_BUILD_TYPE=Release
 cmake --build engine/build -j
 
@@ -75,10 +83,16 @@ python experiments/score_model.py --model openai/gpt-oss-20b --chat harmony --re
     --engine "engine/build/lv-engine -m gpt-oss-20b-MXFP4.gguf -c 8192"
 python experiments/build_results.py --model openai/gpt-oss-20b --referee "..." --anchor "..."
 
-# or audit one OpenAI-compatible endpoint directly
-python -m llmverify audit --base-url https://host/v1 --model NAME --logprobs \
-    --referee "engine/build/lv-engine -m model.gguf -c 8192"
+# or audit one OpenAI-compatible endpoint directly (zero C++ build needed with llama-server or vLLM!)
+llmverify audit --base-url https://host/v1 --model NAME --logprobs \
+    --referee http://127.0.0.1:8080 --html audit_report.html
+
+# or wrap any untrusted OpenAI API with a drop-in Verify-Before-Act HTTP guard proxy!
+llmverify proxy --upstream https://host/v1 --referee http://127.0.0.1:8080 --port 8099
+# point your OpenAI SDK / agent at http://127.0.0.1:8099/v1 (blocks hijacked tool calls with HTTP 409)
 ```
+
+**Using a coding agent (Claude Code, Codex, Cursor, etc.)?** Point it at this repo — [AGENTS.md](AGENTS.md) gives it the exact setup, auditing, and `VerifyBeforeActGuard` recipes.
 
 ## Status
 

@@ -71,7 +71,8 @@ Pass@1 on deterministic stratified samples or whole splits (k=1, one run per cel
 |---|---|---|---|---|---|---|
 | claude-haiku-4-5 | 0.35 (n=55) | 0.94 (n=50) | 0.98 (n=40) | 0.84 (n=50) | 0.42 (n=76) | 0.52 (n=50) |
 | gemini-3.1-flash-lite | - | - | - | - | - | 0.78 (n=50) |
-| sarvam-105b | 0.29 (n=55) | 0.98 (n=50) | 1.00 (n=40) | 0.82 (n=50) | 0.54 (n=76) | 0.58 (n=50) |
+| sarvam-105b | 0.29 (n=55) | 0.98 (n=50) | 1.00 (n=40) | - | 0.54 (n=76) | - |
+| sarvam-105b (reasoning_effort=medium) | - | - | - | 0.98 (n=50) | - | 0.86 (n=50) |
 
 **Small and mid-size models: partial credit (mean fraction of scored rules passed; shows progress where pass@1 is near zero)**
 
@@ -79,7 +80,12 @@ Pass@1 on deterministic stratified samples or whole splits (k=1, one run per cel
 |---|---|---|---|---|---|---|
 | claude-haiku-4-5 | 0.66 | 0.97 | 0.99 | 0.93 | 0.74 | 0.73 |
 | gemini-3.1-flash-lite | - | - | - | - | - | 0.92 |
-| sarvam-105b | 0.56 | 1.00 | 1.00 | 0.91 | 0.87 | 0.75 |
+| sarvam-105b | 0.56 | 1.00 | 1.00 | - | 0.87 | - |
+| sarvam-105b (reasoning_effort=medium) | - | - | - | 0.99 | - | 0.95 |
+
+**Sarvam 105B rows (trip, form, form multi-document, support).** Run on Sarvam's `/v1/chat/completions`, where the platform applied temperature 1.0 whatever was requested. We asked for temperature 0. We sent no reasoning_effort, so reasoning ran at the server default.
+
+**Sarvam 105B (reasoning_effort=medium) rows (UPI, GST).** Run on 27 Nov 2026 on Sarvam's `/v2/chat/completions` with checkpoint Sarvam-105B-1711, reasoning_effort medium, temperature 0, max_tokens 32,000. Each row is the first of 3 runs (run order fixed before any result); it is also the highest of the 3: over the 3 runs UPI averaged 39.3 of 50 (range 35 to 43) and GST 47.3 of 50 (range 45 to 49). They replace the earlier `/v1` rows (UPI 29 of 50, GST 41 of 50), where the platform applied temperature 1.0 whatever was requested. Our own measurement through Sarvam's public API, not a Sarvam result or endorsement.
 
 **Larger models, for reference (what strong models reach)**
 

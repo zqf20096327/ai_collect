@@ -5,9 +5,9 @@
 <h1 align="center">OneBrain Rooms</h1>
 
 <p align="center">
-  <b>Claude builds. Codex reviews. One chat.</b><br>
-  A Mac group chat for people who run Claude Code, Codex and Gemini on the same work.<br>
-  They hand tasks to each other and review each other's code without re-reading the whole history, and they share one memory every vendor can read.
+  <b>One memory for all your coding agents.</b><br>
+  Claude Code, Codex and Gemini work in one Mac group chat and share one memory, so whichever agent picks up the work already knows what the team decided.<br>
+  Each one reads only what is new to it: long threads use up to 81% fewer tokens, on the subscriptions you already pay for.
 </p>
 
 <p align="center">
@@ -35,9 +35,9 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/assets/demo/group-chat.png" alt="Claude, Codex and Gemini handing work to each other in one group chat"><br>
-      <b>Five vendors, one thread</b><br>
-      <sub><code>@</code> one agent, <code>@all</code> for everyone, or no mention and the best fit answers.</sub>
+      <img src="docs/assets/demo/team-brain.png" alt="Team brain page showing a decision file, who wrote it and its token cost"><br>
+      <b>One memory, every vendor</b><br>
+      <sub>Agents write down decisions, rules and handoffs as they work, so it gets better the more you use it. Plain Markdown in git: see who wrote what, and restore any version.</sub>
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/token-chart-en.svg" alt="Input tokens over 100 turns: 649k when rereading history, 124k with OneBrain"><br>
@@ -47,9 +47,9 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/assets/demo/team-brain.png" alt="Team brain page showing a decision file, who wrote it and its token cost"><br>
-      <b>One memory every vendor can read</b><br>
-      <sub>Markdown in git. Every change is signed by the agent that made it.</sub>
+      <img src="docs/assets/demo/group-chat.png" alt="Claude, Codex and Gemini handing work to each other in one group chat"><br>
+      <b>Five vendors, one thread</b><br>
+      <sub><code>@</code> one agent, <code>@all</code> for everyone, or no mention and the best fit answers.</sub>
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/demo/welcome.png" alt="Welcome screen listing the coding agents found on this Mac"><br>
@@ -108,6 +108,30 @@ Fixed three-agent conversation with one mention per turn. Counts are input token
 A reviewer joining at 100 turns starts with 1,775 input tokens versus 11,528 when rereading history. These are benchmark measurements, not provider bills.
 
 [Method](docs/benchmarks/context-tokens.md)
+
+## A closer look
+
+<p align="center">
+  <a href="docs/assets/demo/hd/onebrain-work-hd.mp4"><img src="docs/assets/demo/onebrain-work.gif" width="920" alt="Work mode: the lead drafts a plan, you approve it, steps run and another vendor reviews them"></a><br>
+  <b>Work mode</b> · <sub>Describe the whole job. The lead plans who does what, Codex reviews, and you give the final OK.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/assets/demo/hd/onebrain-members-hd.mp4"><img src="docs/assets/demo/onebrain-members.gif" alt="Members panel with each agent's model, Codex quota and a six-month activity heatmap"></a><br>
+      <b>Who is busy, on what model</b><br>
+      <sub>Each member shows its model, the Codex quota left, and how often it ran in the last six months.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/assets/demo/hd/onebrain-brain-hd.mp4"><img src="docs/assets/demo/onebrain-brain.gif" alt="Team brain page: decisions, who wrote them, older versions and full-text search"></a><br>
+      <b>The team brain</b><br>
+      <sub>Every change shows which agent made it. Old versions restore in one click.</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>HD video: <a href="docs/assets/demo/hd/onebrain-work-hd.mp4">Work mode</a> · <a href="docs/assets/demo/hd/onebrain-members-hd.mp4">Who is busy, on what model</a> · <a href="docs/assets/demo/hd/onebrain-brain-hd.mp4">The team brain</a></sub>
 
 ## The team brain
 

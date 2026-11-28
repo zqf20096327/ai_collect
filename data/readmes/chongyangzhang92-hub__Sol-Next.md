@@ -1,284 +1,260 @@
+# Sol Next
+
+**面向下一代自主移动智能体的开源 System-0 参考实现（第一版公开测试版 · `v0.1.0-beta`）**  
+*An Open-Source Reference Implementation of System-0 Autonomous Mobile Agents — First Public Beta*
+
+[![CI](https://github.com/chongyangzhang92-hub/Sol-Next/actions/workflows/ci.yml/badge.svg)](https://github.com/chongyangzhang92-hub/Sol-Next/actions/workflows/ci.yml)
+[![Rust 2024 Architecture](https://img.shields.io/badge/architecture-Rust%202024%20Native%20Kernel-dea584?style=flat-square&logo=rust&logoColor=white)](rust/sol-kernel/)
+[![Release](https://img.shields.io/badge/release-v0.1.0--beta%20(Public%20Beta)-2563eb?style=flat-square)](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.1.0-beta)
+[![Paper](https://img.shields.io/badge/paper-System--0%20Mobile%20Agents-4f46e5?style=flat-square)](paper/)
+[![License](https://img.shields.io/badge/license-Apache--2.0-059669?style=flat-square)](LICENSE)
+
+[English](README.en.md) · [研究论文（中/英 PDF & LaTeX）](paper/) · [学术主页](https://chongyangzhang92-hub.github.io/Sol-Next/) · [在线论文页](https://chongyangzhang92-hub.github.io/Sol-Next/paper.html) · [系统架构](ARCHITECTURE.md) · [安全说明](SECURITY.md) · [版本记录](CHANGELOG.md)
+
+> [!TIP]
+> **最佳性能与性价比体验建议**：推荐使用 **DeepSeek V4.1 Flash 官方直连 API**（Base URL：`https://api.deepseek.com/v1` · 模型 ID 请填写 **`deepseekv4.1flash`**），并将**思考强度（Thinking / Reasoning）设置为最低**，以发挥满血速度性能与最佳性价比。公开版不含任何内置密钥（BYOK），可在应用内「设置 → 模型与 API 服务商」自由配置。
+
+---
+
+## 致敬与致谢：献给每一位用户、谷歌生态与虚拟屏先驱
+
+> 技术写进论文里，是公式、延迟曲线与复杂度上界；可落到每个人握在掌心的手机上，它不过是一些再平凡不过的日常——是想查一件事却不必反复等上几十秒的轻快，是不必为几句重复指令消耗高额 Token 账单的安心，是开车时轻按音量键就能安静下来的片刻，也是每一次等待语音回应时省出来的几秒钟。
+>
+> 我只是一名普通人，也是一名独立开发者。**Sol Next 第一版公开测试版（`v0.1.0-beta`）**走到今天，背后没有庞大的实验室或商业团队。这 15 万余行 Kotlin、Rust 2024 与 ARM64 汇编代码里的每一次重写——为了省下几毫秒与几百个 Token 逐行手写底层算子与技能编译器，为了多一分安心把支付与不可逆操作焊死在安全红线之外——背后都站着一个个真实的人。是你们在自己的主力机上愿意试一试一个还不完美的早期版本，认真截下报错、坦率指出“这里还是慢”“这里 Token 还是高”“语音停不下来”，一点点把这个朴素的想法磨成了今天可以公开接受全世界检验的样子。
+>
+> 代码总会迭代，基准迟早会被后来者刷新；但被普通人的真诚反馈托举过的这段路，永远值得铭记。今天把除私有 API 密钥外的全部源代码与这篇研究论文毫无保留地放进同一个开源仓库，不仅是一次 Apache-2.0 发布，更是一封诚挚的谢信：
+>
+> **致敬每一位用过、试过、批评过、鼓励过，以及即将翻开这段代码的人。愿技术永远安静、克制、省心，把时间真正还给生活，还给每一个正在认真过日子的人。**
+>
+> 同时，作为站在巨人肩膀上的后来者，谨以最谦逊的态度致敬以下给予我们深刻启发与借鉴的先驱们：
+> - **致敬谷歌（Google）及 Android 开源生态**：从 Android 开放系统（AOSP）、Jetpack Compose 与 Material 3 设计体系，到 `VirtualDisplay`、Vulkan / NNAPI 端侧计算底座以及现代移动端 AI 交互范式，谷歌的工程沉淀与设计克制给予了本项目极为丰富的参考与借鉴；
+> - **致敬手机后台虚拟屏执行工作的开创者——Mika 作者**：正是 Mika 作者在移动端后台隔离虚拟屏执行方向上的开创性探索，让“不打扰前台使用、在后台安静完成任务”的构想照进现实，给予了我们宝贵的路径启发；我们在深感敬佩的基础上，继续沿着 1:1 物理屏克隆与高速低耗执行方向做了后续系统性打磨；
+> - **致敬开源社区与学术前辈**：感谢 Rust、Kotlin、Matcha-TTS、Vocos、Zipformer、TEN-VAD、GTCRN 及相关系统研究论文的作者与维护者。
+>
+> —— 重阳（Chongyang）
+
+---
+
+## 真机实录演示（翻页即自动播放 · 26.2 秒 · 20 步跨应用找店讲价）
+
+> **真实 Android 手机录屏（无加速剪辑）**：指令「打开淘宝找个卖5090的商家和他讲价」→ 在 1:1 后台独立虚拟屏中直达淘宝、视觉与控件树联合精准定位（`#1..#74`）、筛选商家并进入聊天窗拟定讲价消息；遇 51,000 元交易入口与消息发送前，`SolSensitiveGuard` 默认拒绝护盾两次弹窗请求人工确认，并在未核验到新气泡时主动停机防重发。**含两次人工点击确认耗时在内，20 步复杂跨应用流程总计 26.2 秒。**
+
 <div align="center">
-
-<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v9.1.0-public">
-  <img src="docs/media/v901/hero-banner-901.png" alt="Sol Next 9.1.0 — 晨曦轨道 · 装在你手机上的免费开源 AI 行动替身" width="100%" />
-</a>
-
-<br/><br/>
-
-# Sol Next 9.1.0 — 装在你手机上的免费开源 AI「行动替身」
-
-### 动嘴说话或打字，让 AI 在后台独立虚拟屏替你点手机、跨 App 办事、高清接打电话、打游戏 · 无需买 Key · 关 Wi-Fi 不断连 · 全球 20 国语言
-
-> **👨‍💻 作者：许昌北海医院张重阳** &nbsp;·&nbsp; **💬 [微信扫码联系作者 / 进小红书「SolNext用户群」](#-七联系作者与加入官方用户群)** &nbsp;·&nbsp; **📕 小红书：`871348474`（映像河南）**
-
-<sub>全新独立产品 <code>v9.1.0</code>（Build <code>909</code> · Apache-2.0 开源 · 支持 Android 10–16 &amp; 华为鸿蒙 · 开箱免费内置 Rust 加密 DeepSeek V4.1 Flash + 随时换 BYOK · 全球 20 国语言按手机语言自动切换 · 关 Wi-Fi 切 5G 无线调试永不断连 · OTA 自动弹窗更新说明 + 4 线程极速加速）</sub>
-
-<br/><br/>
-
-<a href="https://webui.67-230-181-51.sslip.io/assets/sol-public/v9.1.0/Sol-Next-v9.1.0-public-arm64.apk"><img src="https://img.shields.io/badge/🇨🇳%20国内高速直连镜像-ARM64%20免梯子下载-10b981?style=for-the-badge&logo=android&logoColor=white" alt="国内高速直连下载" /></a>
-&nbsp;
-<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-arm64.apk"><img src="https://img.shields.io/badge/⬇%20GitHub%20官方%20v9.1.0-ARM64%20(免费内置%20DeepSeek)-3E78E0?style=for-the-badge&logo=android&logoColor=white" alt="下载 ARM64 APK" /></a>
-&nbsp;
-<a href="https://ghfast.top/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-arm64.apk"><img src="https://img.shields.io/badge/⚡%20国内加速镜像%202-ghfast.top%20直链-f59e0b?style=for-the-badge&logo=cloudflare&logoColor=white" alt="国内加速镜像 2" /></a>
-&nbsp;
-<a href="https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-universal.apk"><img src="https://img.shields.io/badge/⬇%20全架构通用版-Universal%20APK-6366f1?style=for-the-badge&logo=android&logoColor=white" alt="下载 Universal APK" /></a>
-
-<br/><br/>
-
-🌐 **20 国语言仓库主页**：
-**简体中文** · [繁體中文](docs/i18n/README.zh-TW.md) · [English](README.en.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Português](docs/i18n/README.pt.md) · [Русский](docs/i18n/README.ru.md) · [العربية](docs/i18n/README.ar.md) · [हिन्दी](docs/i18n/README.hi.md) · [Bahasa Indonesia](docs/i18n/README.id.md) · [Tiếng Việt](docs/i18n/README.vi.md) · [ภาษาไทย](docs/i18n/README.th.md) · [Türkçe](docs/i18n/README.tr.md) · [Italiano](docs/i18n/README.it.md) · [Nederlands](docs/i18n/README.nl.md) · [Polski](docs/i18n/README.pl.md) · [Bahasa Melayu](docs/i18n/README.ms.md)
-
-<br/>
-
-[💡 它是什么](#-一sol-next-到底是什么30-秒看懂) &nbsp;·&nbsp; [🎯 有什么用](#-二sol-next-能帮你做什么6-大高频实用场景) &nbsp;·&nbsp; [📖 怎么用](#-三怎么用新手-3-分钟保姆级教程) &nbsp;·&nbsp; [🎬 演示案例](#-四真机演示案例说一句话--看它怎么帮你干活) &nbsp;·&nbsp; [⚔️ 为什么远超 Mika](#-五讲明白mika-到底差在哪sol-next-比它强在哪) &nbsp;·&nbsp; [🌐 20 语言官网](https://chongyangzhang92-hub.github.io/Sol-Next/)
-
-<br/>
-
-![Author](https://img.shields.io/badge/作者-许昌北海医院张重阳-D9A441?style=flat-square)
-![Version 9.1.0](https://img.shields.io/badge/Release-v9.1.0--public%20(Build%20909)-3E78E0?style=flat-square)
-![20 Languages](https://img.shields.io/badge/全球语言-20国语言%20·%20按手机语言自动切换-0ea5e9?style=flat-square)
-![Free DeepSeek](https://img.shields.io/badge/开箱即用-免费内置%20Rust%20加密%20DeepSeek-10b981?style=flat-square)
-![Fast OTA](https://img.shields.io/badge/极速%20OTA-自动弹窗版本说明%20%2B%204线程多镜像加速-8b5cf6?style=flat-square)
-![WiFi Off ADB](https://img.shields.io/badge/无线调试保活-关Wi--Fi不断连%20·%20鸿蒙免配对-f59e0b?style=flat-square)
-![License](https://img.shields.io/badge/License-Apache--2.0-3b82f6?style=flat-square)
-
+  <img src="docs/media/demo/sol-next-demo-preview.gif" alt="Sol Next 26.2 秒真机实录演示（20 步淘宝找 RTX 5090 商家与讲价）" width="280" />
+  <br/>
+  <sub>▲ 无需点击链接，向下翻页即自动循环播放完整 26.2 秒 20 步真机过程</sub>
 </div>
-
----
-
-## 🆕 v9.1.0 最新重磅特性（Build 910）
-
-- **⚡ 全新「前沿智核 · Singularity OS」（世界顶级实验室前沿超算全家桶）**：原生集成 **🚀 全自动极客狂飙模式**（一键解锁零弹窗全速执行）、**🐝 4-Agent 多智能体蜂群辩论 (Swarm Council)**、**🌐 全网多跳深度研究 (Autonomous Deep Research)**、**🌳 测试时树搜索 + PRM 验证精修 (Tree-of-Thought)**、**🧬 AlphaEvolve 目标指令进化器**、**🎨 AI 生成式 HTML5 交互小应用工坊 (Artifacts Studio)**、**💻 0ms 零幻觉精确算力与账单统计沙盒 (`compute_engine`)**、**🔮 DreamerV3 概率转移世界模型 (World Model)**、**🧠 Google Titans / MIRAS 长期惊喜记忆 + GraphRAG 2 跳个人知识图谱**、**🛠️ Project Mariner「Teach & Repeat」参数化技能工坊（内置 10 套高频技能）**、**🔌 通用 MCP (Streamable HTTP) + Google A2A v1.0 生态中心（支持导出本机 AgentCard JSON）** 与 **Magic Cue 2.0（12 维零延迟场景预判）**。
-- **✍️ 任务报告自由操作 & 历史文档全管理**：Screen 2 与历史档案全面支持**自由划选复制**、**标题/正文自由编辑 + 3 档一键 AI 改写**（精简要点/转待办/润色汇报稿）、**导出 `.md` / `.txt` / `.html` 单篇与批量合集至 `Download/SolNext/`**、Android 原生文件分享、确认删除与一键设为定时任务。
-- **🚀 全版本高速 OTA 架构升级（公开版国内直连镜像正式上线）**：公开版正式接入国内高带宽 VPS OTA 镜像与 `latest.json` 结构化兜底（无惧 GitHub 限流），按设备 CPU 架构精准匹配 ARM64/Universal，修复镜像竞速早退 Bug 并自动清理旧版百兆缓存。
-- **🎯 不设步数限制 · 目标明确 · 任务不完成绝不结束**：彻底移除固定步数截断，核心目标契约与子目标清单全程置顶，未完成全部子目标严禁提前结束；连续 4 / 8 轮遇阻自动清空死点切换深度恢复策略，仅 14 轮纯死循环安全熔断；长任务每 20 分钟自动续期 WakeLock。
-- **📚 多轮任务报告永久归档 · 随时查询/检索/一键汇总**：每一轮完整任务报告永久保存至本机档案（最多 300 份，自动回溯导入旧版本报告）；提供**任务页顶部「第 1 轮 / 第 2 轮 / … / 全部报告」一键切换条**、**关键词/轮次全文搜索档案弹窗**、**一键汇总全部轮次**，以及 **0ms 直查 + AI 原生 `task_report_query` 工具**。
-- **📱 新增「微信扫码连接 · 飞书扫码连接」一键直连插件**：基于腾讯官方 iLink 微信扫码协议（支持「存相册并打开微信扫码」单机 5 秒直连、个人微信双向收发任务与报告）与飞书/Lark 官方 OAuth 设备扫码授权（支持「本机一键打开飞书确认授权」、自动签发 App ID/Secret/open_id 零复制粘贴），兼容相册离线识别 Webhook 二维码与支持**飞书/Lark 群机器人 Webhook（含 HMAC-SHA256 签名）与开放平台自建应用交互卡片**、**企业微信群机器人 Webhook（自动分段秒推不丢字）**、**个人微信默认接收人桥接（如 `文件传输助手`）**及可选信任联系人 `#sol` 通知远程触发；凭据经 **Android KeyStore AES-256-GCM** 硬件加密仅存本机，支持一键测试、任务完成自动推送与报告一键「推到飞书 / 发到微信」。
-
----
-
-## 💡 一、Sol Next 到底是什么？（30 秒看懂）
-
-一句话总结：**Sol Next 是一款装在安卓 / 鸿蒙手机上的免费开源 AI「行动替身」（AI Mobile OS Agent）。**
-
-很多人用过 ChatGPT、DeepSeek、豆包这类聊天软件，但它们有个共同局限——**只会“动嘴回答”，不能替你“动手操作手机”**。你问完之后，还是得自己切回美团、淘宝、微信、设置、电话一个个去点。
-
-**Sol Next 彻底打破了这个限制：**
-1. **它真能替你点手机、跨 App 办事**：你只需要对着手机说一句话或打一行字，它就能自己看懂屏幕、打开对应 App、输入搜索、点击按钮、核对结果，把事情一步步办完再汇报给你。
-2. **在手机后台「1:1 隐形虚拟屏」里干活，绝不抢占你当前屏幕**：它操作手机时，你在前台照常刷视频、看小说、回微信，互不打扰；想看进度时点一下卡片就能展开实时预览，随时可以说话插嘴调整或一键叫停。
-3. **零配置门槛、普通人装上直接用**：
-   - ✅ **不用自己买 API Key**：免费内置经纯 Rust 白盒加密的 **DeepSeek V4.1 Flash**，装完打开就能直接对话与干活（同时也支持随时填入你自己的 OpenAI / Claude / Gemini / DeepSeek / 通义千问 Key）。
-   - ✅ **不用 Root、不用电脑、不用高危无障碍服务**：不会被银行或企业 App 误报风控；**华为鸿蒙手机自动免无线调试**，安卓手机配对一次后**关掉 Wi-Fi 出门用 5G 也永不断连**。
-   - ✅ **安全可控**：身份证、银行卡发云前先在手机本地自动打码脱敏；凡是涉及**付款、转账、发微信、删除**等敏感动作，默认先停下来弹窗征求你同意，绝不擅自扣钱或乱发消息！
-
----
-
-## 🎯 二、Sol Next 能帮你做什么？（6 大高频实用场景）
-
-| 实用场景 | 你可以直接对它说（示例指令） | Sol Next 会怎么帮你完成 |
-| --- | --- | --- |
-| **🛒 跨 App 比价 & 搜美食/外卖** | *“帮我在美团搜附近评分最高的火锅店，整理前 3 家价格和距离给我”* / *“去京东和淘宝搜同一款降噪耳机对比最低价”* | 后台虚拟屏自动打开多个 App 检索、翻页、汇总比价结果；若涉及加购或下单，**付款前自动停止并弹窗等你确认** |
-| **⚡ 手机系统操控 & 秒查信息（72ms）** | *“开启深色模式”* / *“看看手机电量、存储和网络状态”* / *“明早 7 点半叫我起床”* / *“把刚才短信验证码念给我”* | 高频系统操作直接走本地 0-Token 原生直通通道，**72 毫秒秒级响应**，数据不出手机；120+ 主流 App 支持 `<250ms` 协议直达 |
-| **📞 AI 高清代接 / 代打电话** | *“帮我接这个快递电话，让他放驿站”* / *“帮我打电话给餐厅订今晚 7 点 4 人位”* | 真人级全双工语音沟通 + 35 柱实时声纹与文字直播；内置 **`<0.1ms` 端侧反诈雷达**；通话中可随时给 AI 发**“悄悄话”**改口，也能**一键本人接管** |
-| **🌐 一键读屏翻译 & 全球 20 语言** | *“翻译当前这个全英文界面并帮我总结 5 条重点”* | **4.5 秒**读取全屏外文并生成结构化中文要点卡；App 本身内置全球 20 国语言，严格按手机系统语言自动切换（含阿拉伯语 RTL） |
-| **🎮 60Hz 多指游戏助手 & 棋牌** | *“帮我打一局斗地主”* / *“帮我看《金铲铲之战》这把怎么运营站位”* / *“用 Stockfish 帮我下国际象棋”* | 支持 4 指并发触控与 60Hz 视觉伺服：《金铲铲之战》内置 Rust `<15µs` SwiGLU 专属引擎，斗地主横屏实测 **3/3 全胜（32.5 秒）** |
-| **💻 极客与 AI 编程工具联动（CLI + MCP）** | 在 Claude Code / Cursor / Codex 中直接调用 `sol_run_phone_task` | 仓库自带零依赖 Python CLI 与标准 stdio MCP Server，让桌面 AI 编程助手直接控制你的真机安装调试、巡检与执行任务 |
-
----
-
-## 📖 三、怎么用？（新手 3 分钟保姆级教程）
-
-### 第 1 步：下载并安装 APK（国内免梯子满速）
-- **绝大多数手机（小米 / 华为 / 荣耀 / OPPO / vivo / 一加 / 三星 / Pixel 等）**：直接点击下方绿色按钮下载 **ARM64 版（90 MB）** 安装即可。
-- **模拟器或特殊 x86 设备**：下载 **Universal 全架构通用版（128 MB）**。
-- 系统要求：**Android 10 – Android 16** 或 **华为鸿蒙 HarmonyOS**。
-
-### 第 2 步：打开即可直接对话（不用折腾 API Key！）
-- Sol Next 已免费内置纯 Rust 加密的 **DeepSeek V4.1 Flash**，装好打开立刻就能聊天、查问题、语音互动。
-- 如果你有自己的 **OpenAI / Claude / Gemini / DeepSeek / 通义千问 / OpenRouter / 本地 Ollama** 密钥，随时点底部 **设置 › 模型 API 配置（BYOK）** 一键切换，密钥仅保存在本机硬件加密区。
-
-### 第 3 步：30 秒开启「后台替你操作手机」权限（仅首次需要）
-- **华为 / 鸿蒙手机用户**：App 会自动识别鸿蒙系统并**跳过复杂的无线调试步骤**，按页面引导 3 步授权即可直接满血使用！
-- **小米 / OPPO / vivo / 三星 / Pixel 等安卓手机用户**（无需 Root、无需电脑、无需高危无障碍权限）：
-  1. 在手机「设置 › 关于手机」连续点击版本号开启「开发者选项」；
-  2. 进入「开发者选项」打开 **无线调试**，点击「使用配对码配对设备」记下 6 位配对码；
-  3. 回到 Sol Next 首页的启动向导，填入 6 位配对码即可完成一次配对！
-  - 💡 **独家黑科技**：配对连上之后，Sol Next 会自动锁定本机回环保活通道——**以后你关掉 Wi-Fi、出门切 5G 流量，后台操作手机依然 100% 持续在线不会掉线！**
-
-### 第 4 步：开始指挥你的 AI 行动伙伴
-- **说话指挥**：点击首页中央的「晨曦声波球」直接自然说话（内置 16KB 离线神经语音引擎，无需谷歌服务或语音 Key 也能全双工对话）。
-- **打字指挥**：在底部毛玻璃输入框打字发送，例如试试这 3 句入门测试：
-  1. *“帮我查一下手机当前电量、可用存储空间和 Wi-Fi 状态”*（体验 72ms 零 Token 原生巡检卡）
-  2. *“打开系统设置进入显示页面，帮我开启深色主题并确认已打开”*（体验后台 1:1 虚拟屏操作，不打扰主屏）
-  3. *“把当前这个外文页面翻译成中文并列出重点”*（体验 4.5 秒读屏翻译与结构化要点卡）
-- **安全放心**：只要涉及付款、转账、发微信或删除操作，Sol Next 会自动暂停并弹窗等你亲手点击确认。
-
----
-
-## 🎬 四、真机演示案例（说一句话 → 看它怎么帮你干活）
-
-以下全部为 **Android 15 / 16（16KB 页对齐）真机与实装环境实拍画面**，真实展示 Sol Next 从接收指令到执行核验的完整过程：
-
-### 演示案例 1–4：核心四屏与后台虚拟屏 / 4.5s 读屏翻译实战
-
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <img src="docs/media/v901/screen-1-voice-home.png" alt="案例1：晨曦轨道首页语音与文字下达指令" width="215" /><br/>
-      <b>案例 1 · 语音 / 文字零门槛下达指令</b><br/>
-      <sub>直接说或打字下达任务，按手机语言自动切换全球 20 国界面</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/media/v901/screen-2-vdisplay-live.png" alt="案例2：后台1比1虚拟屏自动打开系统设置开启深色模式" width="215" /><br/>
-      <b>案例 2 · 后台 1:1 虚拟屏自动操作手机</b><br/>
-      <sub>指令：「打开系统设置开启深色主题」→ 后台虚拟屏实时操作不抢主屏，步步绿勾核验，可随时说话调整</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/media/v901/screen-translate-genui.png" alt="案例3：4.5秒一键全屏读屏翻译与要点提取" width="215" /><br/>
-      <b>案例 3 · 4.5 秒一键读屏翻译 &amp; 提炼要点</b><br/>
-      <sub>指令：「翻译并提取当前外文页面要点」→ 4.5s 读取 52 行英文并生成 6 条结构化中文要点卡片</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/media/v901/screen-3-ai-call.png" alt="案例4：AI实时高清接打电话与35柱声纹" width="215" /><br/>
-      <b>案例 4 · AI 高清通话 + 反诈盾 + 悄悄话</b><br/>
-      <sub>35 柱实时声纹 + 实时字幕 + 0.1ms 端侧反诈预警，通话中可发悄悄话指挥或一键接管</sub>
-    </td>
-  </tr>
-</table>
-
-### 演示案例 5–8：0-Token 原生巡检卡、棋牌游戏实战与 60Hz 多指手势
-
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <img src="docs/media/v901/demo-genui-dashboard.png" alt="案例5：72ms 0-Token 原生系统巡检交互卡" width="215" /><br/>
-      <b>案例 5 · 72ms 零 Token 原生巡检卡</b><br/>
-      <sub>查询手机状态无需等云端读屏，72ms 本地直出 Android 17 原生交互仪表卡</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/media/v901/demo-doudizhu-win.png" alt="案例6：斗地主横屏实战 3/3 全胜" width="235" /><br/>
-      <b>案例 6 · 斗地主横屏实战 3/3 全胜 (32.5s)</b><br/>
-      <sub>实时识别牌面与局势，连续 3 局全胜；同步内置《金铲铲之战》Rust 专属决策引擎</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/media/v901/demo-chess-stockfish.png" alt="案例7：Stockfish 国际象棋实战" width="215" /><br/>
-      <b>案例 7 · Stockfish 国际象棋自动对弈</b><br/>
-      <sub>视觉识盘 + 专业棋力计算 + 0.0px 精准落子</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/media/v901/demo-gesture-4of4.png" alt="案例8：4项硬件多指手势 4/4 满分" width="215" /><br/>
-      <b>案例 8 · 60Hz 多指手势 4/4 满分 (18.7s)</b><br/>
-      <sub>单击、长按、滑动、4 指并发捏合全满分，支持复杂游戏与地图缩放</sub>
-    </td>
-  </tr>
-</table>
 
 <details>
-<summary>📷 点击展开查看：完整「任务进度树」与「设置 · 20 语言 / 免费 DeepSeek / 安全护栏」真机截图</summary>
-<br/>
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/media/v901/screen-2-task-execution.png" width="240" alt="任务执行步骤树与自然语言进度" /><br/>
-      <b>零技术黑话任务步骤树</b>（每一步执行时间与核验结果一目了然）
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/media/v901/screen-4-settings-byok.png" width="240" alt="设置页：20语言、免费DeepSeek与BYOK、隐私安全护栏" /><br/>
-      <b>设置中心</b>（全球 20 语言瞬切 · 免费加密 DeepSeek / BYOK · 隐私脱敏与付款确认护栏）
-    </td>
-  </tr>
-</table>
+<summary>▶ 展开带进度条的高清原画视频播放器（可暂停 / 逐帧拖拽）</summary>
+
+https://github.com/user-attachments/assets/4262a5d1-2993-46b8-aebd-5c29f3fddd08
+
 </details>
 
----
-
-## ⚔️ 五、讲明白：Mika 到底差在哪？Sol Next 9.1.0 比它强在哪？
-
-**Sol Next 9.1.0** 是从底层 Rust 内核、通信协议到四屏交互体系**完全独立打造的全新一代产品**。很多用户之前试过早期的手机代理 **Mika**，用几天就卸载了，核心原因在于 Mika 存在 **8 大致命短板**——而这正是 **Sol Next 9.1.0 彻底重写并全面碾压它的地方**：
-
-### ❌ 早期代理 Mika 的 8 大真实短板 vs ✅ Sol Next 9.1.0 的降维解决
-
-1. **❌ Mika 上手门槛极高，装完不能直接用**
-   - Mika 装好后是一张空白配置页，必须用户自己去注册大模型平台、实名充值、申请 API Key 再手动填对 Base URL 和 Model ID 才能说第一句话，90% 的普通人第一步就被劝退。
-   - **✅ Sol Next 9.1.0**：**开箱免费内置 DeepSeek V4.1 Flash**（1M 上下文 + 视觉 + 工具调用），密钥经纯 Rust 四分片白盒加密封装在原生 `libsol_kernel.so` 中，并绑定 APK 签名证书与 TLS SPKI 证书防抓包（零明文泄露）；**装好直接免费用**，想换自己的 OpenAI / Claude / Gemini / DeepSeek / 通义千问 Key 随时一键替换。
-2. **❌ Mika 一关 Wi-Fi 无线调试就断连，出了家门直接罢工**
-   - Android 系统一旦关掉 Wi-Fi 就会自动停掉无线调试，导致 Mika 只要走出家门切 5G 流量立刻断连失效；在华为鸿蒙手机上依然需要繁琐的无线调试配对。
-   - **✅ Sol Next 9.1.0**：在底层 `uid=2000` 持久化锁死 `adb_enabled=1` 并接管 `127.0.0.1:5555` 本机回环通道——**连上一次后关闭 Wi-Fi 切 5G 出门依然 100% 持续在线永不断连**；**华为鸿蒙系统自动识别免无线调试**，3 步直达满血体验。
-3. **❌ Mika 执行又慢又费 Token，后台虚拟屏经常点偏**
-   - Mika 连查电量、开蓝牙、进设置这种基础指令都要先截屏上传云端等 LLM 慢吞吞思考（平均 `~2,400 ms`/步）；控件树用纯 Kotlin/JVM 笨重解析导致 Token 暴涨；后台虚拟屏靠缩放网格换算坐标，遇到不同分辨率/DPI 手机极易点歪。
-   - **✅ Sol Next 9.1.0**：高频系统指令走本地 0-Token 原生通道仅需 **`72 ms`（快 33 倍）**；120+ 主流 App 支持 **`<250 ms` Deep-Link 协议瞬移**；纯 Rust 16KB 原生内核微秒级剪枝掉 **`-74% ~ -97%` 冗余控件**大幅省钱提速；后台虚拟屏 **1:1 完整克隆物理 Display 0（`scale=1.0`）实现 `0.0px` 外科级零误差点击**！
-4. **❌ Mika 界面像开发者调试日志，且缺少免 Key 实时语音**
-   - Mika 主界面充斥工程日志和工具调用代码，普通用户看不懂它在干什么、卡在哪；想语音对话还得额外折腾第三方云端语音 API。
-   - **✅ Sol Next 9.1.0**：独创 **「晨曦轨道」四屏零学习成本设计** + 100% 自然语言步骤树 + 内嵌可折叠虚拟屏实时预览；更内置 **16KB 对齐开源离线神经 ASR（`770ms`）+ 端侧神经 TTS（`112ms`）**，**零谷歌服务、零语音 Key 也能全双工实时语音交流**。
-5. **❌ Mika 隐私与防误操作薄弱，发微信易重发、缺少脱敏护栏**
-   - Mika 直接把整屏原始界面和敏感文字发往云端，且打包了重型内置浏览器与 Linux Shell 容器导致攻击面过大；在微信 8.0.80 等复杂界面上容易误双击或因气泡延迟导致**消息重复发送**；任务执行时缺少防误触保护。
-   - **✅ Sol Next 9.1.0**：采用**最小攻击面原生架构**，内置 **端侧隐私脱敏防火墙**（身份证号、银行卡、密码发云前在手机本地先脱敏）、**微信九项实战加固**（登录 `9.5s` 一次过、8/8 首击零误双击、发送气泡核验 **0 重发**）、任务常亮屏 + 防误触保护层，以及**付款/转账/发微信强制弹窗人工确认**。
-6. **❌ Mika 只面向单一语言，全球与多语用户无法使用**
-   - **✅ Sol Next 9.1.0**：原生支持 **全球 20 国语言**，严格按手机系统语言自动切换（绝不按地区误判），完整支持**阿拉伯语 RTL 镜像排版**，并同步联动大模型回复语种与语音识别/播报语种。
-7. **❌ Mika 游戏操控只能慢速单点，AI 电话功能简陋**
-   - **✅ Sol Next 9.1.0**：支持 **60Hz 4 指并发多点触控** + 《金铲铲之战》Rust `<15µs` SwiGLU 专属引擎 + 斗地主 3/3 全胜；AI 高清通话升级为完全体——**35 柱实时声纹 + `<0.1ms` 端侧实时反诈雷达 + 通话中一键悄悄话指挥 + 一键人工接管 + 3×4 DTMF**。
-8. **❌ Mika 升级全靠手动翻仓库，国内下载极其缓慢**
-   - **✅ Sol Next 9.1.0**：发新版后 **App 内自动弹出更新说明弹窗（What's New）**，下载引擎自动并发测速竞速多条高速镜像并启用 **4 线程 HTTP Range 分片并发下载（提速 3–8 倍）**，下载完成强制校验 **SHA-256 + 包名 + 单调版本号 + 签名证书**；同时专门为国内用户开放多条免梯子高速直连下载通道！
-
-### 📊 核心 12 维速查对比表
-
-| 核心维度 | 早期手机代理 Mika（痛点） | **Sol Next 9.1.0（全新独立旗舰）** |
-| --- | --- | --- |
-| **开箱即用门槛** | ❌ 必须自行注册并付费配置 API Key | **✅ 免费内置 Rust 原生加密 DeepSeek V4.1 Flash（装完直接用）+ 随时换 BYOK** |
-| **关 Wi-Fi 外出稳态** | ❌ 一关 Wi-Fi 无线调试秒断连 | **✅ 锁死 `adb_enabled=1` + `127.0.0.1:5555` 回环，关 Wi-Fi / 切 5G 100% 持续在线** |
-| **华为鸿蒙适配** | ❌ 仍需繁琐无线调试配对 | **✅ 自动识别鸿蒙系统，免无线调试 3 步直达满血体验** |
-| **高频指令执行速度** | ❌ 读屏 + LLM 慢速规划（`~2,400 ms`） | **✅ `72 ms` · `0 Token`（快 33×）+ 120+ 主流 App `<250 ms` 瞬移** |
-| **后台虚拟屏精度** | ❌ 缩放网格坐标换算，易点歪 | **✅ Display 0 1:1 物理屏克隆（`scale=1.0 · 0.0px` 零误差）+ 内嵌实时预览** |
-| **全球化与多语言** | ❌ 单一语言为主 | **✅ 全球 20 国语言按手机系统语言自动切换 + 阿拉伯语 RTL + AI/语音联动** |
-| **零 Key 实时语音** | ❌ 依赖外部云端语音接口 | **✅ 内置 16KB 离线流式神经 ASR（`770ms`）+ 端侧神经 TTS（`112ms`）** |
-| **隐私安全与微信稳态** | ❌ 明文上传、攻击面大、微信易重发 | **✅ 端侧脱敏防火墙 + 微信 0 重发九项加固 + 付款先问后行 + TLS 证书绑定防抓包** |
-| **60Hz 多指游戏能力** | ❌ 仅支持慢速单点点击 | **✅ 4 指并发触控 + 《金铲铲之战》Rust 专属引擎 + 斗地主 3/3 全胜** |
-| **AI 通话体验** | ❌ 基础伴侣通话框架 | **✅ 35 柱实时声纹 + `<0.1ms` 端侧反诈盾 + 通话中悄悄话 + 一键人工接管** |
-| **OTA 更新速度与体验** | ❌ 手动找包或单线程龟速下载 | **✅ 新版自动弹窗更新说明 + 多镜像测速竞速 + 4 线程 HTTP Range 加速（快 3–8×）** |
-| **桌面 AI 工具联动** | ❌ 仅移动端孤立运行 | **✅ 零依赖 Python CLI (`--json`) + stdio MCP Server，无缝接入 Claude Code / Cursor** |
-
-👉 查看完整 **16 项定量对比 + 6 组 2K 实测架构图谱**：[Sol Next 9.1.0 vs Mika 深度对比](docs/guides/COMPARISON_WITH_MIKA.md) ｜ [在线图文对比页](https://chongyangzhang92-hub.github.io/Sol-Next/mika-vs-sol-next.html)
+<sub>备用直链：[国内高速直链播放 MP4 (760 KB)](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.1.0-beta/Sol-Next-v0.1.0-beta-demo.mp4) · [学术官网在线播放](https://chongyangzhang92-hub.github.io/Sol-Next/#demos) · [GitHub Release MP4](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.1.0-beta/Sol-Next-v0.1.0-beta-demo.mp4)</sub>
 
 ---
 
-## 📥 六、国内用户多通道免梯子高速下载 & SHA-256 安全校验
+## 一、核心竞争力：为什么执行快、为什么省 Token？
 
-> **全部渠道提供完全一致的官方签名 APK（`v9.1.0-public` · Build 910），可随时核对下方 SHA-256 校验码！**
+传统第一代移动 GUI 智能体普遍采用“每一步截屏 → 上传多模态大模型 → 返回点击坐标”的无状态云端串行循环。这带来两项基本约束：其一，单任务 Token 随步数 $T$ 呈 $\mathcal{O}(T^2)$ 增长，且把历史经验拼入提示词会引发**上下文膨胀**（越学越慢、越用越贵）；其二，按阿姆达尔定律，即便云端推理很快，串行 App 冷启动、截屏编码、默认系统动画与冗长 JSON 输出仍会把 10 步任务拖在 15–45 秒。
 
-| 下载通道 | 推荐地区与网络 | ARM64 主流安卓/鸿蒙手机（90 MB · 推荐） | Universal 全架构通用版（128 MB） |
-| --- | --- | --- | --- |
-| **🇨🇳 通道 1：自有高速 HTTPS 直连镜像** | **中国大陆免梯子首选（满速直连）** | [⬇ 立即下载 ARM64](https://webui.67-230-181-51.sslip.io/assets/sol-public/v9.1.0/Sol-Next-v9.1.0-public-arm64.apk) | [⬇ 立即下载 Universal](https://webui.67-230-181-51.sslip.io/assets/sol-public/v9.1.0/Sol-Next-v9.1.0-public-universal.apk) |
-| **⚡ 通道 2：国内高速加速镜像 (`ghfast.top`)** | 中国大陆备用加速线路 | [⬇ 立即下载 ARM64](https://ghfast.top/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-arm64.apk) | [⬇ 立即下载 Universal](https://ghfast.top/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-universal.apk) |
-| **⚡ 通道 3：国内加速镜像 (`gh-proxy.com`)** | 中国大陆多线路分流 | [⬇ 立即下载 ARM64](https://gh-proxy.com/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-arm64.apk) | [⬇ 立即下载 Universal](https://gh-proxy.com/https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-universal.apk) |
-| **🌍 通道 4：GitHub Releases 官方 CDN** | 全球 / 港澳台 / 海外用户 | [⬇ 立即下载 ARM64](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-arm64.apk) | [⬇ 立即下载 Universal](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v9.1.0-public/Sol-Next-v9.1.0-public-universal.apk) |
+Sol Next 将工程重心全部聚焦于破解这两项根本瓶颈，给出可复现、可审计的系统解法（完整数学证明与实验数据见同仓论文 [`paper/PAPER_ZH.md`](paper/PAPER_ZH.md)）：
 
-```text
-e77f1b9523b8716d3a53fd2442966d36407015c4c93af6a51e1a532b0a21c0d5  Sol-Next-v9.1.0-public-arm64.apk
-ffb1582d737ccd7a545e80decd1a2fcb98a132306417fe2ec74b1692fc0895ef  Sol-Next-v9.1.0-public-universal.apk
-```
+### 1. 越用越快、越用越省：System-0 零上下文膨胀递归技能结晶（$\Delta C_{\text{prompt}} \equiv 0$）
+- **提示词外置编译（0 额外上下文膨胀）**：`RsiSkillCompiler` 将 System-2 验证成功的多步轨迹在端侧离策略蒸馏为带动态参数槽位（`{slot_0}..{slot_k}`）的确定性有限状态机，**严格存放于大模型提示词之外**——无论积累数十还是上百条技能，对 LLM 提示词的增量开销恒等于 $0$；
+- **微秒级语义路由与极性/参数防错**：运行时由原生 Rust 64 维有符号 FNV-1a 路由器（`semantic_router.rs`）在 **`15–40 µs`** 内完成意图匹配，前置硬阻断开关极性反转（“打开蓝牙”绝不命中“关闭蓝牙”）与陈旧参数回放（“07:25 闹钟”绝不误用“08:15 闹钟”）；
+- **亚毫秒漂移热自愈**：每一步执行前用 **`<0.1 ms`** 64 位界面骨架结构哈希核验页面状态，遇广告弹窗或 App 改版时原子熔断并交回 System-2 绕障，随后就地热修补该技能（`hotUpdateSkill`）；资金、支付、删除等不可逆动作在编译器入口即被硬性禁止进入 System-0。
 
-```bash
-# 开发者一行命令校验安装（零依赖 Python 3.9+，支持 --mirror china 国内直连）：
-python3 scripts/sol-cli.py install --abi arm64 --mirror china --verify-sha256 --grant-permissions
+### 2. 首次新任务同样快：七层关键路径延迟工程
+1. **$t = 0\text{ ms}$ 原生直通与 120+ 应用并发预启动**（`SolInstantIntentLauncher`）：电量/存储/开关等原生系统查询 **`5–72 ms`** 完成；常见搜索请求 **`<250 ms`** 深链直达；复杂任务在发出首个网络请求的同一毫秒并发启动目标 App，将 1.2–2.0 s 冷启动时间掩蔽于网络 RTT 之中；
+2. **Sol Micro-DSL v1.0 与 SSE 流式首步抢跑**（`SolMicroDsl` + `SolStreamActionExtractor`）：将多步 JSON 输出（~185 Tokens）压缩为分号分隔微指令（~38 Tokens，输出省 **75%–82%**），并支持 `?` 可选跳过、`||` 本地降级与 `*N` 重复；SSE 刚吐出第 1 条闭合指令即在端侧抢跑执行，与后续解码并行重叠；
+3. **HTTP/3 QUIC 0-RTT 与错峰对冲竞速**（`SolMeshClient`）：Android 14+ 原生调用 `android.net.http.HttpEngine` 减少建连 RTT，并支持错峰对冲竞速降低 $P_{99}$ 网络尾延迟（额外竞速输入 Token 由 `SolTokenCostLedger` 透明记账）；
+4. **一键可逆系统零动画模式 + `TimingGenome` + `ui_scroll_collect`**：自动化期间自动备份并临时关闭系统过渡动画（10 步任务净省 3.5–5.5 s，退出无损恢复），列表批量采集提速 `5×`；
+5. **2,706 行手写 ARM64 汇编内核**（`simd_arm64.rs`）：1080p ROI 裁剪仅 **`0.65 ms`**（$4.80\times$），语义向量余弦加速 **$6.04\times$**，界面树剪枝与帧统计均在微秒级完成；
+6. **端侧离线流式语音提速**：打开语音/电话页即并行预热 `mmap` 权重，通话静音提交降至 `380 ms`，回复前 3–10 字即触发 **`Matcha-TTS 3-Step`**（ARM64 实测 **`390 ms`** 合成 5.88 s 双语语音，`RTF = 0.066`）。
 
-# 一行验证公开版 APK 零明文密钥资产（输出为空即纯净，免费内置密钥均经纯 Rust 加密封装于 libsol_kernel.so）：
-unzip -l Sol-Next-v9.1.0-public-arm64.apk | grep -iE "distribution|sol-models|secret|key\.json"
-```
+### 3. 首次新任务同样省 Token：双级级联界面树压缩
+- **第一级（Rust `ui_pruner.rs`）**：原生剥离 27 类纯布局容器、丢弃不可见与密码节点并执行 24 单位空间网格去重，将原始屏幕树体积压缩 **74%–97%**；
+- **第二级（Kotlin `UiTreeDiff.kt`）**：同一应用连续操作时若页面行重合率 $\ge 55\%$，仅发送新增/消失增量节点，在第一级基础上再减少 **55%–75%** 输入 Token，叠加不可变前缀 KV Cache 复用。
+
+### 4. 核心底座：全栈 Rust 2024 原生架构（`17,531+` 行 · 零 Python）
+Sol Next 将全部延迟敏感与 Token 敏感的底层算子下沉至 **Rust 2024 原生系统层**（零 GC 停顿、零解释器依赖、16KB 页对齐 JNI）：
+- **端侧原生内核 `rust/sol-kernel/`（`libsol_kernel.so v600`）**：集成 `<40 µs` 64 维有符号 FNV-1a 极性安全语义路由器（`semantic_router.rs`）、`-74%–97%` 原生界面树剪枝与密码节点剔除器（`ui_pruner.rs`）、**2,706 行手写 ARM64 NEON / DotProd / I8MM / SVE2 内联汇编**（`simd_arm64.rs`）、3 个 `spirv-val` 校验的 **Vulkan 1.1 Compute Shaders**（`vulkan_compute.rs`）与 **Android NNAPI NPU** 调度器（`npu_accel.rs`）；
+- **零依赖 NDK 构建工具链 `rust/sol-builder/`**：纯 Rust 标准库驱动 Android NDK 29 交叉编译 `arm64-v8a` / `x86_64` 原生库；
+- **零依赖桌面 CLI 与 MCP Server `src/`**：纯 Rust 2024 实现 `sol-cli`（确定性 `--json` + FIPS 180-4 SHA-256 校验）与 `sol-mcp`（进程内 stdio JSON-RPC 2.0），全仓 **0 个 Python 文件**。
+
+### 5. 典型 10 步跨应用任务耗时与 Token 实测对照（Android 15 ARM64）
+
+| 阶段 / 指标 | 第一代串行云端 VLM（参考基线） | Sol Next 首跑新任务（System-1+2） | Sol Next 结晶复用（System-0） |
+| :--- | :---: | :---: | :---: |
+| 路由与目标 App 启动 | `1,650 ms` | `220 ms`（并发预启动掩蔽） | **`0.03 ms`**（`<40 µs` 路由） |
+| 屏幕感知与树预处理 | `4,200 ms` | `140 ms`（ARM64 + Rust 剪枝） | **`1.2 ms`**（`<0.1 ms` 骨架哈希） |
+| 网络建连与预填充 (TTFT) | `6,800 ms` | `1,120 ms`（HTTP/3 + 树压缩 + 竞速） | **`0 ms`**（零云端请求） |
+| 动作输出解码 | `7,400 ms` | `680 ms`（Micro-DSL 省 80%） | **`0 ms`**（参数槽确定性绑定） |
+| 端侧执行、动画与弹窗处理 | `8,350 ms` | `1,660 ms`（零动画 + 抢跑 + 本地容错） | **`143.8 ms`**（`TimingGenome`） |
+| **端到端总耗时** | **`28.4 s`** | **`3.82 s`**（提速 **$7.4\times$**） | **`0.145 s`**（提速 **$195.9\times$**） |
+| **总计云端 Token 消耗** | `~28,000 Tokens` | `~2,600 Tokens`（省 **$90.7\%$**） | **`0 Tokens`**（省 **$100\%$**） |
 
 ---
 
-## 💬 七、联系作者与加入官方用户群
+## 二、Sol Next 日常都能做什么？
+
+Sol Next 是一款运行于 Android 10–16 设备（当前不支持鸿蒙系统）的开源 AI 个人助手与自主操作智能体，将**高速跨应用办事、日常问答与多模态阅读、全离线低延迟语音、免看屏通知播报、AI 电话辅助与开放模型工作室**整合在同一原生 Material 3 客户端中：
+
+| 能力模块 | 日常可以做什么 | 速度与省 Token 支撑机制 |
+| :--- | :--- | :--- |
+| **1. 后台跨应用办事（任务模式）** | 查订单物流、跨平台比价整理、设置闹钟/日程、切换系统设置、微信辅助发消息（高危操作强制二次确认） | System-0 零 Token 技能复用 + 1:1 物理屏克隆后台独立虚拟屏（`0.0 px` 漂移） |
+| **2. 日常问答与多模态理解（对话模式）** | 文本问答、相册图片理解（端侧 ML Kit 中英 OCR）、文档/代码导入阅读、联网调研与自定义 `@智能体` | 开放协议模型网关 + 不可变前缀 KV Cache 复用 + 本地 AES-256 长期记忆 |
+| **3. 全离线低延迟语音交互与 AI 电话** | 无需配置云端语音 API 即可实时语音对话、通讯录拨号、来电代接、通话中暗语传话与通话纪要归档 | `GTCRN` 降噪 + `TEN-VAD 16 ms` + `X-ASR 160 ms` + `Matcha-TTS 3-Step`（`390 ms` 零拷贝 `mmap`） |
+| **4. 免看屏通知语音朗读** | 开车、骑行或休息时自动语音播报来信；支持勿扰遵循、仅耳机/车载蓝牙、隐藏验证码与银行卡、关键词屏蔽 | 临时 `MediaSession` 音量键首按 `~1 ms` 静音 + 摇晃/挥手即停（空闲 0 传感器耗电） |
+| **5. 开放模型与网关工作室** | 自由接入 Sub2API、New API / One-API、DeepSeek、OpenRouter、OpenAI（含 Responses API）、Anthropic、Ollama | 保留接口地址与密钥**一键只换模型名**、实时拉取 `/v1/models`、余额探活与深链导入 |
+| **6. 本地长期记忆与桌面 MCP 协同** | 记录个人偏好、地址与定时例程；通过零依赖 Rust CLI 与 stdio MCP Server 从电脑端调用手机能力 | Android Keystore `AES-256-GCM` 硬件加密 + `sol-cli` / `sol-mcp` |
+
+---
+
+## 三、生活常用真实场景演示
+
+### 场景 1：高频跨应用搜索与日常系统指令（越用越快、0 Token 复用）
+> **示例 A（首次探索 → 自动泛化结晶）**：首次说「去淘宝搜降噪耳机，按销量排序」→ $t=0\text{ ms}$ 深链并发预启动，双级界面树压缩省 **90.7% Token**，`RsiSkillCompiler` 后台离策略自动提取参数模板 `去淘宝搜{slot_0}，按销量排序`；下次说「去淘宝搜机械键盘，按销量排序」直接命中参数化 System-0 模板，**0 LLM Token、毫秒级完成**。  
+> **示例 B（原生零界面指令）**：「查看手机电量和剩余存储」「打开勿扰模式」「新建明早 7:30 闹钟」→ **`5–72 ms`** 直接通过 Android 原生接口完成，无需截屏与大模型推理。
+
+### 场景 2：1:1 后台独立虚拟屏自动办事，不霸占主屏
+> **日常指令**：「在后台帮我查一下电商订单物流并整理成列表」
+>
+> 以物理主屏 1:1 几何参数（`0.0 px` 偏移）在后台独立虚拟屏中静默执行跨应用流程，可随时折叠查看进度或切回主屏继续浏览与处理其他事务。
 
 <div align="center">
-  <img src="docs/assets/author-wechat-qr.jpg" width="220" alt="微信扫码联系作者 · 许昌北海医院张重阳" /><br/><br/>
-  <b>微信扫一扫添加作者好友 · 反馈建议 / 合作交流 / 内测尝鲜</b><br/>
-  <b>作者：许昌北海医院张重阳</b> &nbsp;·&nbsp; 📕 小红书：<code>871348474</code>（映像河南）<br/>
-  <sub>如果 Sol Next 帮到了你，欢迎点击右上角 ⭐ <b>Star</b> 支持中国独立开源作品！</sub>
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/media/v920/01-home-light.png" alt="Sol Next 原生 Material 3 对话与任务主界面" width="210"/><br/><sub>原生 Material 3 对话与任务入口</sub></td>
+    <td align="center" width="50%"><img src="docs/media/v930/final_06_light_expanded_pip.png" alt="Sol Next 1:1 后台虚拟屏与控制中心" width="210"/><br/><sub>1:1 后台独立虚拟屏与硬件算力状态</sub></td>
+  </tr>
+</table>
 </div>
 
-### 📕 一键加入小红书「SolNext用户群」（复制整段口令后打开小红书即可进群）
+### 场景 3：开车 / 骑行免看屏通知语音播报，首按音量键 `1 ms` 静音
+> **日常使用**：通勤或开车时自动朗读微信/快递/日程通知，自动屏蔽验证码与银行卡敏感信息；不想听时**轻按一下音量键、摇晃手机或挥手遮挡听筒即可瞬间停播**（空闲期不监听传感器，零额外耗电）。
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/media/v931/voice_readout_controls.png" alt="通知语音朗读设置面板" width="210"/><br/><sub>勿扰遵循、仅耳机/车载蓝牙、隐私脱敏与关键词屏蔽</sub></td>
+    <td align="center" width="50%"><img src="docs/media/v931/volume_key_instant_stop.png" alt="音量键首按 1ms 即停实测" width="210"/><br/><sub>音量键 / 耳机线控首按 ~1 ms 静音，不误调媒体音量</sub></td>
+  </tr>
+</table>
+</div>
+
+### 场景 4：全离线低延迟语音对话与 AI 智能电话辅助
+> **日常使用**：快递/外卖/骚扰电话来电代接、通讯录拨号、通话中暗语传话与通话摘要归档；端侧离线 `X-ASR 160 ms` + `Matcha-TTS 3-Step`（`390 ms`，`RTF = 0.066`）并行预热，回复前 3–10 字即边生成边播报，无需配置任何云端语音接口。
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/media/v920/05-ai-call-dial.png" alt="AI 智能电话拨打与暗语传话" width="195"/><br/><sub>选联系人拨号 · 通话中暗语传话</sub></td>
+    <td align="center" width="33%"><img src="docs/media/v920/06-ai-call-answer.png" alt="AI 智能电话来电代接策略" width="195"/><br/><sub>来电自动代接 · VIP 直通策略</sub></td>
+    <td align="center" width="33%"><img src="docs/media/v911/06-live-realtime-voice.png" alt="全屏端侧离线实时语音" width="195"/><br/><sub>全离线实时语音对话（390 ms 合成）</sub></td>
+  </tr>
+</table>
+</div>
+
+### 场景 5：模型与网关工作室（Sub2API / New API / 一键只换模型名）
+> **日常与开发者高频使用**：原生预设 Sub2API、New API / One-API、DeepSeek、OpenRouter、OpenAI Responses API 与本地 Ollama；在顶部模型菜单可直接**保留当前接口地址与密钥，一键只换模型名称**，并支持拉取远程 `/v1/models` 与余额探活。
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/media/v940/01_settings_hub.png" alt="六分区设置中心" width="195"/><br/><sub>六分区设置中心与实时状态</sub></td>
+    <td align="center" width="33%"><img src="docs/media/v940/02_model_studio_sub2api.png" alt="Sub2API 与 New API 模型工作室" width="195"/><br/><sub>Sub2API / New API 深度适配</sub></td>
+    <td align="center" width="33%"><img src="docs/media/v940/03_quick_model_switch.png" alt="一键只换模型名称" width="195"/><br/><sub>保留地址密钥 · 一键只换模型名</sub></td>
+  </tr>
+</table>
+</div>
+
+---
+
+## 四、配套学术论文（同仓开源 · `paper/`）
+
+> **《面向下一代自主移动智能体的 System-0 架构：零上下文膨胀递归技能结晶与亚秒级原生端侧执行》**  
+> *System-0 Autonomous Mobile Agents: Sub-Second Execution via Zero-Context-Bloat Recursive Skill Crystallization and Bare-Metal On-Device Compilation*  
+> 作者：**重阳（Chongyang）** · 2026 年 11 月 · Apache-2.0
+
+| 论文文件 | 说明 |
+| :--- | :--- |
+| [`paper/PAPER_ZH.md`](paper/PAPER_ZH.md) · [`中文完整 PDF`](paper/System0_Autonomous_Mobile_Agents_Chongyang_2026_ZH.pdf) | 完整中文长篇学术论文（约 2.3 万字：六大设计公理、七大定理证明、七层关键路径延迟拆解、齐普夫摊销表与威胁防御矩阵） |
+| [`paper/PAPER_EN.md`](paper/PAPER_EN.md) · [`English Full PDF`](paper/System0_Autonomous_Mobile_Agents_Chongyang_2026.pdf) | Full English research monograph (7,400+ words) & camera-ready PDF |
+| [`paper/main.tex`](paper/main.tex) · [`在线论文页`](https://chongyangzhang92-hub.github.io/Sol-Next/paper.html) | 双栏 LaTeX 源码与 GitHub Pages 学术阅读页 |
+
+---
+
+## 五、开源代码结构与开发者本地复现
+
+本仓库公开除私有 API 密钥与签名证书之外的全部源码，**0 个 Python 文件、0 硬编码私密密钥**，386 项跨语言自动化测试（`sol-core` 180 + `app` 143 + `sol-kernel` 53 + `sol-world-rs` 6 + `sol-next-tools` 4）全量通过：
 
 ```text
-0【一键复制，小红书等你】 12月25日前有效，"SolNext用户群"邀你一起聊 ZH9959 :/#c🍌🍅😉😙🦊🥕😇🐭😗🍇🐦😉
+Sol-Next/
+├── app/                     # Android 客户端（Jetpack Compose Orbit UI、离线语音、电话、1:1 后台虚拟屏、OTA）
+├── sol-core/                # 纯 Kotlin 核心运行时（TriSystemOrchestrator、RsiSkillCompiler、SolMicroDsl、UiTreeDiff、SolProviderGateway）
+├── rust/
+│   ├── sol-kernel/          # Rust 2024 16KB JNI 内核（2,706 行 ARM64 SIMD 汇编、3 个 Vulkan Compute Shaders、NNAPI、语义路由、树剪枝）
+│   └── sol-builder/         # 零依赖 Rust 2024 NDK 交叉编译工具链（开源构建自动采用空保险库桩）
+├── src/                     # 零依赖 Rust 2024 桌面 CLI（sol-cli）与 stdio MCP Server（sol-mcp）
+├── paper/                   # 中/英完整学术论文 Markdown、LaTeX 与排版 PDF
+├── scripts/                 # 可选离线语音权重拉取脚本（fetch-voice-models.sh）
+└── .github/workflows/ci.yml # Kotlin + Rust + 零密钥/零 Python 纯度自动化 CI
 ```
+
+### 从源码编译与运行测试（开箱即用）
+
+环境依赖：JDK 17、Android SDK（API 36）+ NDK `29.0.13846066`、Rust 2024（`rustup target add aarch64-linux-android x86_64-linux-android`）。
+
+```bash
+git clone https://github.com/chongyangzhang92-hub/Sol-Next.git
+cd Sol-Next
+
+# 1. 运行全部 Kotlin 核心与 Android 单元测试，并自动交叉编译 Rust JNI 内核与 Debug APK
+./gradlew :sol-core:test :app:testDebugUnitTest :app:assembleDebug
+
+# 2. 运行 Rust 2024 原生内核与 CLI / MCP 单元测试并构建原生工具
+cargo test --manifest-path rust/sol-kernel/Cargo.toml
+cargo test && cargo build --release --bins
+```
+
+> 可选离线语音模型：由于 `X-ASR` 单个权重文件（148 MB）超过 GitHub 100 MB 单文件上限，Git 源码库默认不含 ~295 MB 二进制模型（不影响编译与运行，将自动回退系统语音）。如需本地打包完整离线语音，请先执行 `./scripts/fetch-voice-models.sh` 再编译；下方第一版公开测试版 APK 已内置完整离线语音模型。
+
+---
+
+## 六、第一版公开测试版下载与校验（`v0.1.0-beta`）
+
+> 本公开测试版不包含任何硬编码私有 API 密钥，安装后可在「设置 → 模型与 API 服务商」中配置自己的 DeepSeek、OpenAI、Anthropic、Sub2API、New API 或本地 Ollama 密钥使用。作为第一版公开测试版，欢迎通过 [GitHub Issues](https://github.com/chongyangzhang92-hub/Sol-Next/issues) 反馈任何机型适配或边界问题。
+
+- **GitHub Release**：[`v0.1.0-beta（第一版公开测试版）`](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.1.0-beta)（含 `arm64` / `universal` APK、`SHA256SUMS.txt` 与中英文论文 PDF）
+- **直接下载**：[ARM64 APK (GitHub)](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.1.0-beta/Sol-Next-v0.1.0-beta-arm64.apk) · [ARM64 APK (国内镜像)](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.1.0-beta/Sol-Next-v0.1.0-beta-arm64.apk) · [Universal APK (GitHub)](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.1.0-beta/Sol-Next-v0.1.0-beta-universal.apk)
+
+```text
+Signing Cert SHA-256:
+d7a6fed0ff42843a20329944f2b1741060048610546df6cf2ad8179cfe335478
+
+APK SHA-256 (v0.1.0-beta · First Public Beta):
+34223166ae4d006c4f23971d30c6c6932917f0bba51bff462c90cf881d1f124f  Sol-Next-v0.1.0-beta-arm64.apk       (352201275 bytes)
+711dbc34e8028d94d8a59e63c622aedc6eb9615f1f9529ee2042466e963254ab  Sol-Next-v0.1.0-beta-universal.apk   (392765319 bytes)
+```
+
+---
+
+## 引用格式与开源协议
+
+```bibtex
+@article{chongyang2026system0mobile,
+  title   = {System-0 Autonomous Mobile Agents: Sub-Second Execution via Zero-Context-Bloat Recursive Skill Crystallization and Bare-Metal On-Device Compilation},
+  author  = {Chongyang},
+  year    = {2026},
+  month   = {November},
+  note    = {Sol Next v0.1.0-beta Open-Source Project (Apache-2.0)},
+  url     = {https://github.com/chongyangzhang92-hub/Sol-Next}
+}
+```
+
+- **作者**：重阳（Chongyang） · **开源协议**：[Apache License 2.0](LICENSE) · [NOTICE](NOTICE) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
+- **多语言导览**：**简体中文** · [English](README.en.md) · [繁體中文](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [更多语言](docs/i18n/)

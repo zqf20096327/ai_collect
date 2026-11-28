@@ -15,7 +15,7 @@
   <a href="https://github.com/yeasy/ask/blob/main/LICENSE"><img src="https://img.shields.io/github/license/yeasy/ask?style=flat-square" alt="License"></a>
   <a href="https://github.com/yeasy/ask/stargazers"><img src="https://img.shields.io/github/stars/yeasy/ask?style=flat-square" alt="Stars"></a>
   <a href="https://goreportcard.com/report/github.com/yeasy/ask"><img src="https://goreportcard.com/badge/github.com/yeasy/ask?style=flat-square" alt="Go Report Card"></a>
-  <img src="https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat-square&logo=go" alt="Go Version">
+  <img src="https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat-square&logo=go" alt="Go Version">
 </p>
 
 <p align="center">
@@ -28,6 +28,7 @@
   <a href="#-why-ask">💡 Why ASK</a> •
   <a href="#-quick-start">🚀 Quick Start</a> •
   <a href="#-key-features">✨ Features</a> •
+  <a href="#️-security">🛡️ Security</a> •
   <a href="#-commands">📋 Commands</a> •
   <a href="docs/README.md">📚 Documentation</a>
 </p>
@@ -40,14 +41,16 @@ You find a great skill on Claude, but you also use Cursor.
 You set up rules in Cursor, but your teammate uses Copilot.
 You want to audit third-party skills, but there's no standard tool.
 
-**ASK solves this.** One install, every agent stays in sync — with version locking, security scanning, and offline support built in.
+**ASK solves this.** One install, every agent stays in sync — pinned to an exact commit, verified by content hash, and scanned before it ever reaches your agent.
 
 ```
-$ ask install browser-use
-✓ Installed browser-use
-  Synced to: Claude   (.claude/skills/)
-             Cursor   (.cursor/skills/)
-             Codex    (.codex/skills/)
+$ ask install anthropics/pdf
+Resolved anthropics/pdf → github.com/anthropics/skills/skills/pdf (via repo "anthropics")
+Fetching github.com/anthropics/skills...
+✓ Installed pdf (e4bb5d9, grade A) from github.com/anthropics/skills/skills/pdf
+
+$ readlink .claude/skills/pdf
+../../.agent/skills/pdf
 ```
 
 ## ✨ Key Features
@@ -55,11 +58,12 @@ $ ask install browser-use
 | Feature | Description |
 | :--- | :--- |
 | **🤖 19 Agents, One CLI** | Install once, auto-sync to Claude, Cursor, Codex, Copilot, Windsurf, Gemini CLI, OpenClaw, and 12 more. No vendor lock-in. |
-| **📦 Version Locking** | `ask.lock` pins exact commits for reproducible builds. `ask lock-install` for CI/CD like `npm ci`. |
-| **🛡️ Security Scanner** | 12+ built-in rules check for secrets, dangerous commands, and malware. SARIF output for GitHub Code Scanning. |
+| **📦 Reproducible Installs** | `ask.lock` pins the exact commit and a content hash of every skill. `ask lock-install` restores and verifies them, like `npm ci`. Installs are atomic: a failure or Ctrl-C never leaves a half-installed skill. |
+| **🛡️ Security Scanner** | [61 documented rules](docs/security-rules.md) for secrets, reverse shells, `curl \| sh`, exfiltration, prompt injection, hidden Unicode, disguised binaries and more. SARIF 2.1.0, JSON, HTML and Markdown reports; a reliable CI gate with clear exit codes. |
+| **🚦 Trust Gate** | Every install is scored A–F on the exact files being installed. Any critical finding means grade F, and grade F is blocked. |
 | **🔍 Curated Registry** | Search across the [official registry](https://github.com/yeasy/awesome-agent-skills), GitHub repos, and community sources. |
-| **⚡ Blazing Fast** | Written in Go. Parallel downloads, sparse checkouts, and zero runtime dependencies. |
-| **🔌 Offline & Enterprise** | Full offline mode, private repo support, source whitelists, and HTML audit reports. |
+| **⚡ Blazing Fast** | Written in Go. One shallow, sparse fetch per repository, parallel update checks, and no runtime dependencies besides git. |
+| **🔌 Offline & Enterprise** | Offline mode, private repos and GitHub Enterprise (tokens are never written to disk), source allow-lists, `require_lock`, and audit reports. |
 | **🌎 Global & Local** | Project-specific skills (`.agent/skills`) or user-wide tools (`~/.ask/skills`). |
 | **🖥️ Desktop & Web** | Beautiful UI via `ask serve` web server or native desktop app via [Wails](https://wails.io). |
 
@@ -76,7 +80,7 @@ ASK provides a beautiful web interface for skill discovery and management — av
 | **📊 Visual Dashboard** | Overview of installed skills, repos, and system stats |
 | **🔍 Skill Browser** | Search, filter, and install skills with rich metadata |
 | **📦 Repository Manager** | Add and sync skill sources from GitHub |
-| **🛡️ Security Audit** | View generated safety reports |
+| **🛡️ Safe by Default** | Loopback only, private per-launch login link, API token, same-origin and DNS-rebinding protection, strict CSP |
 
 ### Launch
 ```bash
@@ -87,7 +91,7 @@ ask serve
 open -a "ASK Desktop"
 
 # Desktop App (build from source — for contributors only)
-wails build && ./build/bin/ask-desktop
+make install-wails && make build-desktop && ./build/bin/ask-desktop
 ```
 
 📖 [Explore the Web UI Documentation →](docs/web-ui.md)
@@ -96,17 +100,25 @@ wails build && ./build/bin/ask-desktop
 
 ### 1. Install
 
+**Install script (macOS/Linux):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/yeasy/ask/main/install.sh | sh
+```
+
+**Windows (PowerShell):**
+```powershell
+irm https://raw.githubusercontent.com/yeasy/ask/main/install.ps1 | iex
+```
+
 **Homebrew (macOS/Linux):**
 ```bash
-brew tap yeasy/tap
-brew install --cask yeasy/tap/ask          # CLI version
+brew install --cask yeasy/tap/ask          # CLI
 brew install --cask yeasy/tap/ask-desktop  # Desktop App (macOS only)
 ```
 
-> [!NOTE]
-> **macOS Users**: When opening `ask-desktop` for the first time, if you see an "unidentified developer" warning, please go to **System Settings > Privacy & Security**, and click **"Open Anyway"** in the Security section.
+The scripts verify the release checksum and need no `sudo` or administrator rights. Installs from the scripts, Homebrew and `go install` run without a security prompt. Only files downloaded in a browser trigger macOS Gatekeeper or Windows SmartScreen; see [Installation](docs/installation.md#security-prompts-on-downloaded-files).
 
-**Go Install:**
+**Go Install (Go 1.26+):**
 ```bash
 go install github.com/yeasy/ask@latest
 ```
@@ -119,8 +131,7 @@ make build && mv ask /usr/local/bin/
 make build-desktop  # Build Desktop App (requires Wails)
 ```
 
-**Binary / Manual Install (Windows / Linux / Desktop):**
-Download the latest pre-compiled binary or Desktop App for your system from [Releases](https://github.com/yeasy/ask/releases).
+**Manual download:** archives, `.deb`/`.rpm` packages and the Desktop App are on the [Releases](https://github.com/yeasy/ask/releases) page, with `checksums.txt`.
 
 
 ### 2. Initialize
@@ -136,35 +147,70 @@ This creates an `ask.yaml` configuration file.
 # Search for skills
 ask search mcp
 
-# Install a skill (by name or repo, `ask add` is an alias for `ask install`)
-ask install anthropics/mcp-builder
-ask install superpowers
+# Install a skill (`ask add` is an alias for `ask install`)
+ask install anthropics/mcp-builder                    # skill in a configured repository
+ask install mcp-builder                               # bare name: must match one skill in the local index
+ask install op7418/Youtube-clipper-skill              # repository whose root is a skill
+ask install anthropics/skills/skills/pdf@v1.0.0       # explicit path, pinned to a tag
+ask install https://github.com/anthropics/skills/tree/main/skills/pdf
 
-# Install a skill from a root-level repository
-ask install op7418/Youtube-clipper-skill
-
-# Install specific version
-ask install mcp-builder@v1.0.0
-
-# Install for specific agent
-ask install mcp-builder --agent claude
+# Install for specific agents
 ask install mcp-builder --agent claude,cursor
 
-# Security Check
-ask check .
-ask check anthropics/mcp-builder -o report.html
+# Install skills from a specific repository (all of them when no names are given)
+ask install --repo anthropics pdf docx
 
-# Restore skills from ask.lock or ask.yaml (if no arguments provided)
-ask install
+# Review a skill before installing it
+ask check --remote anthropics/skills/skills/pdf
+ask check ./my-skill -o report.html
+
+# Restore exactly what ask.lock records (commits + content hashes)
+ask install                  # or: ask lock-install
+
+# Keep skills up to date
+ask skill outdated
+ask update
 
 # Start Web UI
 ask serve
-
-# Install skills from a specific repository
-ask skill install --repo anthropics pdf
-# Install all skills from a specific repository
-ask skill install --repo anthropics
 ```
+
+## 🛡️ Security
+
+Skills are code and instructions that your agent will follow, so ASK treats them as untrusted until proven otherwise.
+
+```bash
+ask check ./my-skill                              # one skill
+ask check .                                       # every skill in a project
+ask check --remote anthropics/skills/skills/pdf   # a GitHub skill (only that directory is fetched)
+ask check . --ci --format sarif -o ask.sarif      # CI gate + GitHub Code Scanning
+ask audit                                         # everything installed for this project
+```
+
+- **61 rules** across secrets, dangerous execution, obfuscation, exfiltration, prompt injection, hidden Unicode, network and file checks. Each has a [documented ID](docs/security-rules.md) with remediation.
+- **Hard to bypass:** files are classified by content, text is normalized (Unicode look-alikes, line continuations, padding), NUL bytes, appended payloads and nested `.git` directories are caught, symlinks escaping the skill are flagged, and anything that cannot be scanned fully fails closed.
+- **Reliable exit codes:** `0` clean, `1` findings at or above the threshold (CRITICAL; or `--severity` with `--ci`), `2` usage error, missing target or incomplete scan.
+- **Honest suppressions:** only your own config (`--config` or `~/.ask/askcheck.yaml`) can suppress criticals; a repository's `.askcheck.yaml` can silence warnings at most, a skill's own config only INFO, and `--ci` ignores inline comments. Suppressed findings are always shown.
+- **Trust gate:** installs, updates and restores score the exact files being installed; grade F is blocked unless you pass `--allow-untrusted`.
+
+**GitHub Actions** — scan skills on every pull request and upload results to Code Scanning:
+
+```yaml
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: yeasy/ask/.github/actions/ask-check@main
+        with:
+          path: .
+          severity: warning   # fail on warnings and criticals
+```
+
+The action runs on Linux and macOS (x64/ARM64), verifies the downloaded release against `checksums.txt`, and exposes `findings-count`, `critical-count` and `report-path` outputs. See [its README](.github/actions/ask-check/README.md).
 
 ## 📋 Commands
 
@@ -172,13 +218,13 @@ ask skill install --repo anthropics
 | Command | Description |
 | :--- | :--- |
 | `ask skill search <keyword>` | Search across all sources |
-| `ask skill install <name>` | Install skill(s) (aliases: `add`, `i`) |
-| `ask skill list` | List installed skills |
-| `ask skill uninstall <name>` | Remove a skill |
-| `ask skill update` | Update skills to latest version |
-| `ask skill outdated` | Check for newer versions |
-| `ask skill info <name>` | Show detailed skill information |
-| `ask skill check <path>` | Security scan + SKILL.md format validation |
+| `ask skill install <source>` | Install skill(s) (aliases: `add`, `i`); no arguments restores `ask.lock` |
+| `ask skill list` | List installed skills with version, source and agents |
+| `ask skill uninstall <name>` | Remove a skill completely (`--agent` to unlink from one agent only) |
+| `ask skill update` | Update skills (`--latest` for newer tags, `--dry-run`) |
+| `ask skill outdated` | Show CURRENT / WANTED / LATEST and locally modified skills |
+| `ask skill info <name>` | Show skill metadata, provenance and integrity status |
+| `ask skill check <target>` | Security scan + SKILL.md format validation (local path, project or `owner/repo[/path]`) |
 | `ask skill score <path>` | Compute trust score for a skill |
 | `ask skill test <path>` | Run validation checks on a skill |
 | `ask skill prompt [paths]` | Generate XML for agent system prompts |
@@ -189,7 +235,7 @@ ask skill install --repo anthropics
 | Command | Description |
 | :--- | :--- |
 | `ask repo list` | Show configured repositories |
-| `ask repo add <url>` | Add a custom skill source (use `--sync` or run `ask repo sync` after to download) |
+| `ask repo add <owner/repo\|URL>` | Add a custom skill source (`--name`, `--private`, `--sync`) |
 | `ask repo remove <name>` | Remove a repository |
 | `ask repo sync` | Download/update repos to local cache (`~/.ask/repos`) |
 
@@ -200,12 +246,12 @@ ask skill install --repo anthropics
 | `ask serve` | Start web UI for visual skill management |
 | `ask gui` | Launch the native desktop UI (desktop builds only; use `ask serve` otherwise) |
 | `ask audit` | Generate security audit report for installed skills |
-| `ask lock-install` | Install exact versions from `ask.lock` (like `npm ci`) |
+| `ask lock-install` | Install and verify exact versions from `ask.lock` (like `npm ci`) |
 | `ask init` | Initialize ASK project configuration |
-| `ask benchmark` | Run performance benchmarks on configured repos |
+| `ask benchmark` | Benchmark config loading, skill discovery and scanner throughput |
 | `ask quickstart` | Install recommended skill packs |
-| `ask service {start\|stop\|status}` | Manage background file-watch service |
-| `ask completion <shell>` | Generate shell completion script (bash/zsh/fish) |
+| `ask service {start\|stop\|status\|restart}` | Run the web UI server in the background |
+| `ask completion <shell>` | Generate shell completion script (bash/zsh/fish/powershell) |
 | `ask version` | Show current version |
 
 ## 🌐 Skill Sources
@@ -248,7 +294,7 @@ For detailed architecture diagrams and installation layout, see [Architecture Gu
 To see detailed operational logs (scanning, updating, searching), use `--log-level debug`:
 
 ```bash
-ask --log-level debug skill install browser-use
+ask --log-level debug skill install anthropics/pdf
 ```
 
 ## ⌨️ Shell Completion
@@ -281,13 +327,13 @@ ask completion fish > ~/.config/fish/completions/ask.fish
 <img src="reports/vercel.png" width="300">
 <img src="reports/superpowers.png" width="300">
 
-See detailed security audit reports generated for top skill repositories:
+Sample reports from scanning popular skill repositories with ASK 1.12 (`ask check <repo> --severity info --format html -o report.html`). Each report is a single self-contained HTML file with no external resources:
 
-- [🛡️ Anthropic Security Audit Report](reports/anthropics.html)
-- [🛡️ OpenAI Security Audit Report](reports/openai.html)
-- [🛡️ Composio Security Audit Report](reports/composio.html)
-- [🛡️ Vercel Security Audit Report](reports/vercel.html)
-- [🛡️ Superpowers Security Audit Report](reports/superpowers.html)
+- [🛡️ Anthropic Skills](reports/anthropics.html) (`anthropics/skills`)
+- [🛡️ OpenAI Skills](reports/openai.html) (`openai/skills`)
+- [🛡️ Composio Awesome Claude Skills](reports/composio.html) (`ComposioHQ/awesome-claude-skills`)
+- [🛡️ Vercel Agent Skills](reports/vercel.html) (`vercel-labs/agent-skills`)
+- [🛡️ Superpowers](reports/superpowers.html) (`obra/superpowers`)
 
 ## 🆚 Comparison
 
@@ -295,7 +341,7 @@ See detailed security audit reports generated for top skill repositories:
 | :--- | :---: | :---: | :---: |
 | **Multi-agent support** | ✅ 19 agents | Claude only | Cursor only |
 | **Version locking** | ✅ `ask.lock` | ❌ | ❌ |
-| **Security scanning** | ✅ 12+ rules | ❌ | ❌ |
+| **Security scanning** | ✅ 61 rules + trust gate | ❌ | ❌ |
 | **Offline mode** | ✅ | ❌ | ❌ |
 | **Team sharing** | ✅ lock file | ❌ | ❌ |
 | **Private repos / Enterprise** | ✅ | ❌ | ❌ |

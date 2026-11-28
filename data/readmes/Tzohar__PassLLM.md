@@ -6,9 +6,9 @@
 [![CUDA](https://img.shields.io/badge/CUDA-12.1-green.svg?logo=nvidia&logoColor=white)](https://developer.nvidia.com/cuda-toolkit)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Tzohar/PassLLM/blob/main/PassLLM_Demo.ipynb)
 [![Email](https://img.shields.io/badge/Email-PassLLM%40proton.me-blue?style=flat&logo=protonmail&logoColor=white)](mailto:passllm@proton.me)
-> **⚠️ Project Status:** This project is temporarily on hold, but updates will resume soon. I am currently rewriting some sections to speed up generation significantly.
+
 ## About The Project
-**PassLLM is the world's most accurate targeted password guessing framework**, [outperforming other models by 15% to 45%](https://www.usenix.org/conference/usenixsecurity25/presentation/zou-yunkai) in most scenarios. It uses Personally Identifiable Information (PII) - such as _names, birthdays, phone numbers, emails and previous passwords_ - to predict the specific passwords a target is most likely to use. 
+**PassLLM is the world's most accurate targeted password guessing framework**, [outperforming other models by 15% to 45%](https://www.usenix.org/conference/usenixsecurity25/presentation/zou-yunkai) in most scenarios. It uses Personally Identifiable Information (PII) - such as _names, birthdays, phone numbers, emails and previous passwords_ - to predict the specific passwords a target is most likely to use.
 The model fine-tunes 7B/4B parameter LLMs on millions of leaked PII records using LoRA, enabling a private, high-accuracy framework that runs entirely on consumer PCs.
 
  <img src="https://github.com/user-attachments/assets/00cafb1e-1c28-4c50-9e12-9e00ad33a32f" alt="PassLLM Demo" width="52%">
@@ -25,46 +25,32 @@ The model fine-tunes 7B/4B parameter LLMs on millions of leaked PII records usin
 ## Use Guide
 > **Tip:** You can run this tool instantly without any local installation by opening our [Google Colab Demo](https://colab.research.google.com/github/Tzohar/PassLLM/blob/main/PassLLM_Demo.ipynb), providing your target's PII, and simply executing each cell in order.
 
-### Installation 
+### Installation
 * **Python:** 3.10+
 * **Password Guessing:** Runs on **Any GPU**, Nvidia or AMD. A standard CPU or Mac (M1/M2) is also sufficient to run the pre-trained model.
-* **Training:** NVIDIA GPU with CUDA (RTX 3090/4090 recommended, Google Colab's free tier is often enough).
 
 ```bash
 # 1. Clone the repository
-   git clone https://github.com/tzohar/PassLLM.git
-   cd PassLLM
+git clone https://github.com/Tzohar/PassLLM.git
+cd PassLLM
 
-# 2. Install dependencies (Choose one)
-   # Option A: Install from requirements (Recommended)
-   pip install -r requirements.txt
-   
-   # Option B: Manual install
-   pip install torch torch-directml "transformers<5.0.0" peft datasets bitsandbytes accelerate gradio
-
+# 2. Install dependencies automatically for your hardware
+python install.py
 ```
 
+*(Preview what `install.py` detects without installing using `python install.py --dry-run`.)*
+
 ### Configuration
-   
+
 Download the [trained weights](https://github.com/Tzohar/PassLLM/releases/download/v1.3.0/PassLLM-Qwen3-4B-v1.0.pth) (~126 MB) and place them in the `models/` directory.
 *Alternatively, via terminal:*
 ```bash
 curl -L https://github.com/Tzohar/PassLLM/releases/download/v1.3.0/PassLLM-Qwen3-4B-v1.0.pth -o models/PassLLM_LoRA_Weights.pth
 ```
 
-   
-Once installed and downloaded, adjust the settings in the WebUI or `src/config.py` to match your hardware.
-| Hardware | OS | Device | 4-Bit Quantization | Torch DType | Inference Batch Size |
-| --- | --- | --- | --- | --- | --- |
-| **NVIDIA** | Any | `cuda` | ✅ **On** (Recommended) | `bfloat16` | High (64+) |
-| **AMD** | Windows | `dml` | ❌ **Off** | `float16` | Low (8-16) |
-| **AMD (RDNA 3+)** | Linux/WSL | `cuda` | ❌ **Off** | `bfloat16` | Medium (64+) |
-| **AMD (Older)** | Linux/WSL | `cuda` | ❌ **Off** | `float16` | Low (8-16) |
-| **CPU** | Any | `cpu` | ❌ **Off** | `float32` | Low (1-4) |
+Hardware backend, precision (`BF16`/`FP16`/`FP32`), and 4-bit quantization (for `< 10 GB` NVIDIA GPUs) are configured automatically at runtime.
 
-> **Note (AMD on Linux/WSL):** DirectML (`dml`) is Windows-only. For AMD GPUs on Linux or WSL, you must install [ROCm](https://rocm.docs.amd.com/) and [PyTorch for ROCm](https://pytorch.org/get-started/locally/). Once installed, set `DEVICE = "cuda"` as ROCm uses the CUDA API. 4-bit quantization (bitsandbytes) is not officially supported on ROCm. Newer AMD GPUs (RDNA 3 / RX 7000 series, MI200/MI300) have native `bfloat16` support, use it for significant speed improvements.
-
-> **Tip:** Don't forget to customize the **Min/Max Password Length**, **Character Bias**, and **Epsilon** (search strictness) according to your specific target's needs!
+> **Tip:** Don't forget to customize **Min/Max Chars**, **Token Depth**, **Character Bias**, **Epsilon** (search strictness), and **GPU Beam Batch Size** in the WebUI or `src/config.py` according to your specific target's needs! If you hit GPU out-of-memory errors (especially on Windows DirectML or 8–12 GB cards), simply lower **GPU Beam Batch Size** (e.g., to `16` or `32`).
 
 ### Password Guessing (Pre-Trained)
 
@@ -75,14 +61,14 @@ You can use the graphical interface (WebUI) or the command line to generate cand
 1. **Launch the Interface:**
 ```bash
 python webui.py
-
 ```
+*(Pass `--share` to create a public Gradio link; this is enabled automatically on Google Colab.)*
+
 2. **Generate:**
 * Open the local URL (e.g., `http://127.0.0.1:7860`).
-* **Select Model:** Choose the most recent model from the dropdown.
-* **Enter PII:** Fill in the target's Name, Email, Birth Year, etc., into the form.
-* **Click Generate:** The engine will stream ranked candidates in real-time.
-
+* **Select Model:** Choose your `.pth` weights from the dropdown and click **⚡ Load into VRAM** (or click **🔮 Generate** to auto-load).
+* **Enter PII:** Fill in the target's Name, Email, Birth Year, Sister Passwords, etc., into the form.
+* **Click Generate:** The engine streams ranked candidates in real time with a live progress bar.
 
 #### Option B: Command Line (CLI)
 
@@ -92,59 +78,25 @@ Best for automation or headless servers.
 Create a `target.jsonl` file (or use the existing one) in the main folder. You can include any field defined in `src/config.py`.
 ```json
 {
-  "name": "Johan P.", 
+  "name": "Johan P.",
   "birth_year": "1966",
   "email": "johan66@gmail.com",
   "sister_pw": "Johan123"
 }
-
 ```
 
 2. **Run the Engine:**
 ```bash
-python app.py --file target.jsonl --weights models/PassLLM-Qwen3-4B-v1.0.pth --fast 
-
+python app.py --file target.jsonl --weights models/PassLLM_LoRA_Weights.pth --fast
 ```
 
 * `--file`: Path to your target PII file.
-* `--fast`: Uses optimized, shallow beam search (omit for full deep search).
-* `--weights`: Path to your downloaded model weights (e.g., the .pth file).
-* `--superfast`: Very quick but less accurate, mainly for testing.
-### Training From Databases
-
-To reproduce the paper's results or train on a new breach, you must provide a dataset of **PII-to-Password pairs**.
-
-1.  **Prepare Your Dataset:**
-    Create a file at `training/passllm_raw_data.jsonl`. Each line must be a valid JSON object containing a `pii` dictionary and the target `output` password.
-    
-    *Example `passllm_raw_data.jsonl`:*
-    ```json
-    {"pii": {"name": "Alice", "birth_year": "1990"}, "output": "Alice1990!"}
-    {"pii": {"email": "bob@test.com", "sister_pw": "iloveyou"}, "output": "iloveyou2"}
-    ```
-    *Note: Ensure your keys (e.g., `first_name`, `email`) match the schema defined in `src/config.py`.*
-
-2.  **Configure Parameters:**
-    Edit `src/config.py` to match your hardware and dataset specifics:
-    ```python
-    # Hardware Settings
-    TRAIN_BATCH_SIZE = 4           # Lower to 1 or 2 if hitting OOM on consumer GPUs
-    GRAD_ACCUMULATION = 16   # Simulates larger batches (Effective Batch = 4 * 16 = 64)
-    
-    # Model Settings
-    LORA_R = 16              # Rank dimension (Keep at 16 for standard reproduction)
-    VOCAB_BIAS_DIGITS = -4.0 # Penalty strength for non-password patterns
-    ```
-
-3.  **Start Training:**
-    ```bash
-    python train.py
-    ```
-    This script automates the full pipeline:
-    * **Freezes** the base model (Mistral/Qwen).
-    * **Injects** Trainable LoRA adapters into Attention layers.
-    * **Masks** the loss function so the model only learns to predict the *password*, not the PII.
-    * **Saves** the lightweight adapter weights to `models/PassLLM_LoRA_Weights.pth`.
+* `--weights`: Path to your downloaded model weights (defaults to `models/PassLLM_LoRA_Weights.pth`).
+* `--superfast`: Very quick (`[10, 20, 30]`), mainly for testing.
+* `--fast`: Optimized, shallow beam search (`[30, 50, 70]`).
+* *(default)*: Standard balanced beam search (`[50, 100, 150]`).
+* `--deep`: Deep beam search (`[100, 200, 300]`).
+* `--superdeep`: Maximum coverage (`[200, 300, 500]`).
 
 ## Results & Demo
 
@@ -156,16 +108,15 @@ $ python app.py --file target.jsonl --superfast
 --- TOP CANDIDATES ---
 CONFIDENCE | PASSWORD
 ------------------------------
-1.96%     | marcus1976   
-1.91%     | thorne1976 
-1.20%     | mthorne1976 
-1.19%     | marc1976 (marc is a common diminutive of Marcus, used in many passwords) 
-1.18%     | a123456 (a high-probability global baseline across users with similar PII) 
+1.96%     | marcus1976
+1.91%     | thorne1976
+1.20%     | mthorne1976
+1.19%     | marc1976 (marc is a common diminutive of Marcus, used in many passwords)
+1.18%     | a123456 (a high-probability global baseline across users with similar PII)
 1.16%     | marci1976 (another common variation of Marcus)
 1.01%     | winniethepooh (our training dataset demonstrated Winnie-related passwords to be common in Canada)
 ... (907 passwords generated)
 ```
-
 
 `{"name": "Elena Rodriguez", "birth_year": "1995", "birth_month": "12", "birth_day": "04", "email": "elena1.rod51@gmail.com", "id":"489298321"}`:
 
@@ -175,16 +126,15 @@ $ python app.py --file target.jsonl --fast
 --- TOP CANDIDATES ---
 CONFIDENCE | PASSWORD
 ------------------------------
-8.55%     | elena1204 (all variations of name + birth date are naturally given very high probability)
-8.16%     | elena1995
-7.77%     | elena951204     
-6.29%     | elena9512
+8.55%     | elena1204 (all variations of name + birth date are naturally given very high probability)
+8.16%     | elena1995
+7.77%     | elena951204
+6.29%     | elena9512
 5.37%     | Elena1995
-5.32%     | elena1.rod51 
+5.32%     | elena1.rod51
 5.00%     | 120495
 ... (5,895 passwords generated)
 ```
-
 
 `{"name": "Sophia M. Turner", "birth_year": "2001", "pet_name": "Fluffy", "username": "soph_t", "email": "sturner99@yahoo.com", "country": "England", "sister_pw": ["soph12345", "13rockm4n", "01mamamia"]}`:
 
@@ -194,34 +144,34 @@ $ python app.py --file target.jsonl --fast
 --- TOP CANDIDATES ---
 CONFIDENCE | PASSWORD
 ------------------------------
-2.93%     | sophia123 (this is a mix of the target's first name and the sister password "soph12345")       
-2.53%     | mamamia01 (a simple variation of another sister password)       
-1.96%     | sophia2001     
-1.78%     | sophie123 (UK passwords often interchange between "sophie" and "sophia")
-1.45%     | 123456a (a very commmon password, ranked high due to the "12345" pattern) 
+2.93%     | sophia123 (this is a mix of the target's first name and the sister password "soph12345")
+2.53%     | mamamia01 (a simple variation of another sister password)
+1.96%     | sophia2001
+1.78%     | sophie123 (UK passwords often interchange between "sophie" and "sophia")
+1.45%     | 123456a (a very common password, ranked high due to the "12345" pattern)
 1.39%     | sophiesophie1
-1.24%     | sturner999 
+1.24%     | sturner999
 ... (10,169 passwords generated)
 ```
 
- 
 `{"name": "Omar Al-Fayed", "birth_year": "1992", "birth_month": "05", "birth_day": "18", "username": "omar.fayed92", "email": "o.alfayed@business.ae", "address": "Villa 14, Palm Jumeirah", "phone": "+971-50-123-4567", "country": "UAE", "sister_pw": "Amira1235"}`:
 
 ```text
-$ python app.py --file target.jsonl 
+$ python app.py --file target.jsonl
 
 --- TOP CANDIDATES ---
 CONFIDENCE | PASSWORD
 ------------------------------
-79.75%     | amira1235 (sister password, with lower case a) 
-43.77%     | Ammira1235 (common pattern in reusing passwords)     
-19.14%     | Omar1235 (drawing on the sister password pattern)    
-11.03%     | Omar1234
+79.75%     | amira1235 (sister password, with lower case a)
+43.77%     | Ammira1235 (common pattern in reusing passwords)
+19.14%     | Omar1235 (drawing on the sister password pattern)
+11.03%     | Omar1234
 8.52%      | omarr.alfayid
 8.20%      | omar1235
 7.52%      | 051892
 ... (24,559 passwords generated)
 ```
+
 ## Disclaimer
 
 **Please read this section carefully before using.**

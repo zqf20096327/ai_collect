@@ -113,7 +113,8 @@ Try Forge, the financial-modelling engine from Möllendorff AI:
 https://github.com/mollendorff-ai/forge (Rust; the crate is mollendorff-forge).
 Do not build it from source. Install the release binary and its examples with:
 
-  curl -fsSL https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh | sh -s -- --examples
+  curl -fsSLo forge-install.sh https://raw.githubusercontent.com/mollendorff-ai/forge/main/install.sh
+  sh forge-install.sh --examples
 
 Then, with the forge binary it installed:
 1. Run `forge calculate forge-examples/bagel/bagel.yaml --dry-run` and tell me
@@ -220,7 +221,7 @@ Any agent that can write a file and run a command can use Forge: Claude Code, Co
 
 Why not let the agent edit a spreadsheet? A `.xlsx` file is zipped XML, and its formulas say `B7:G42` where a YAML model says `months.revenue`. For one five-year DCF, the workbook was about 7 times the size of the YAML (19 times counting the XML inside). Token counts were not measured, and an agent that reads only the cells it needs avoids much of that; the names are the bigger difference. A YAML model also diffs, reviews and merges like code.
 
-For tighter integration, `forge mcp` is an MCP server with 23 tools (validate, calculate, edit, audit, export and import; sensitivity, goal seek, break-even, variance, compare; simulate, scenarios, decision trees, real options, tornado, bootstrap, Bayesian networks, games; and schema, functions, templates and examples for discovery). Every tool takes the YAML inline, so it works in sandboxed clients with no file system:
+For tighter integration, `forge mcp` is an MCP server with 24 tools (validate, calculate, edit, audit, export and import; sensitivity, goal seek, break-even, variance, compare; simulate, scenarios, decision trees, real options, tornado, bootstrap, Bayesian networks, games, insights; and schema, functions, templates and examples for discovery). Every tool takes the YAML inline, so it works in sandboxed clients with no file system:
 
 ```json
 {
@@ -320,7 +321,7 @@ One maintainer directs AI coding agents (Claude); the agents write most of the c
 
 ## Status and known limitations
 
-Forge is a release candidate (v10.0.0-rc.36) and an R&D prototype: read its claims as hypotheses to check, not facts to trust. It was built with AI assistance under the author's direction (Claude is listed as a co-author in `Cargo.toml`). Do not rely on it for real financial decisions without checking the results independently.
+Forge is a release candidate (v10.0.0-rc.37) and an R&D prototype: read its claims as hypotheses to check, not facts to trust. It was built with AI assistance under the author's direction (Claude is listed as a co-author in `Cargo.toml`). Do not rely on it for real financial decisions without checking the results independently.
 
 Forge began in 2025 as the core of a trading-engine idea, built closed-source for a few months. Making the YAML calculator showed it was worth more as a financial-modelling tool, and it was opened under MIT OR Apache-2.0 in February 2026; it is not a trading engine and does not plan to become one ([ADR-063](docs/architecture/ADR-063-ORIGIN-OF-FORGE.md)).
 
@@ -341,7 +342,7 @@ Known problems (what is planned, and in what order, is in each lane's [roadmap](
 | [Guide](docs/guide/README.md) | Lessons on one model, the bagel shop: the first ten minutes, a first model written by hand, keeping a model, what if, how likely, what will they do, and working with an AI |
 | [Features](docs/FEATURES.md) | The model file, every command, every analysis |
 | [Functions](docs/FUNCTIONS.md) | The 203 functions |
-| [MCP](docs/MCP.md) | The MCP server and its 23 tools |
+| [MCP](docs/MCP.md) | The MCP server and its 24 tools |
 | [Examples](examples/) | Runnable models, each with a README; [docs/EXAMPLES.md](docs/EXAMPLES.md) walks through them |
 | [Glossary](docs/GLOSSARY.md) | The terms: a model, scenario, equilibrium, plan |
 | [Command line reference](docs/cli/README.md) | Every command and option, with its output |

@@ -4,12 +4,7 @@
 
 # <img src="images/neurorvq.svg" height="28" alt="NeuroRVQ" align="absmiddle">: Multi-Scale Biosignal Tokenization for Generative Foundation Models
 
-<a href='https://neurips.cc/virtual/2026/poster/XXXXX'><img src='https://img.shields.io/badge/NeurIPS-2026-blue'></a>
-<a href='https://arxiv.org/abs/2510.13068v4'><img src='https://img.shields.io/badge/Paper-arXiv-red'></a>
-<a href='https://huggingface.co/ntinosbarmpas/NeuroRVQ'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-orange'></a>
-
 [Konstantinos Barmpas](https://www.barmpas.com)<sup>1,2</sup> &emsp; [Na Lee](https://www.linkedin.com/in/na-lee-57777387/)<sup>1,2</sup> &emsp; [Dimitrios Chalatsis](http://dhalatsis.github.io)<sup>1</sup> &emsp; [William Raftery](https://www.linkedin.com/in/will-raf/)<sup>1</sup> &emsp;
-
 
 [Yannis Panagakis](http://users.uoa.gr/~yannisp/)<sup>2,3,4</sup> &emsp; [Dimitrios Adamos](https://profiles.imperial.ac.uk/d.adamos)<sup>1,2</sup> &emsp; [Nikolaos Laskaris](https://people.auth.gr/laskaris/?lang=en)<sup>2,5</sup>  &emsp; 
 
@@ -23,9 +18,16 @@
 <sup>5</sup>Aristotle University of Thessaloniki, Greece <br>
 <sup>6</sup>Northeastern University London, United Kingdom 
 
+<a href='https://neurips.cc/virtual/2026/loc/sydney/poster/149661'><img src='https://img.shields.io/badge/NeurIPS-2026-blue'></a>
+<a href='https://arxiv.org/abs/2510.13068v5'><img src='https://img.shields.io/badge/Paper-arXiv-red'></a>
+<a href='https://neurorvq.github.io'><img src='https://img.shields.io/badge/Project-Page-blue'></a>
+<a href='https://huggingface.co/ntinosbarmpas/NeuroRVQ'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-orange'></a>
+
 This is the official implementation of **NeuroRVQ**, a foundation model for biosignals powered by a state-of-the-art biosignal tokenizer. 
 
 Visit the official website for more information: https://neurorvq.github.io
+
+<font color="blue"><strong>NeurIPS 2026</strong></font> 
 
 </div>
 
@@ -39,15 +41,21 @@ Biosignals such as electroencephalography (EEG), electrocardiography (ECG), and 
 
 ## Model and Modalities
 
-| Model Version | Modality | Trained Models <a href='https://huggingface.co/ntinosbarmpas/NeuroRVQ'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-orange'></a> | 
+### Tokenizers
+
+| Model Version | Modality | Trained Model <a href='https://huggingface.co/ntinosbarmpas/NeuroRVQ'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-orange'></a> | 
 | :--- | :--- | :--- |
 | **NeuroRVQ-EEG-tokenizer-v1** | EEG | NeuroRVQ_EEG_tokenizer_v1.pt |
 | **NeuroRVQ-EMG-tokenizer-v1** | EMG | NeuroRVQ_EMG_tokenizer_v1.pt |
 | **NeuroRVQ-ECG-tokenizer-v1** | ECG | NeuroRVQ_ECG_tokenizer_v1.pt |
 | **NeuroRVQ-PPG-tokenizer-v1** | PPG | NeuroRVQ_PPG_tokenizer_v1.pt |
-| **NeuroRVQ-EEG-foundation-model-v1** | EEG | NeuroRVQ_EEG_foundation_model_v1.pt |
-| **NeuroRVQ-EMG-foundation-model-v1** | EMG | NeuroRVQ_EMG_foundation_model_v1.pt |
 
+### Foundation Models
+| Model Version | Modality | Year (Version) | Trained Model <a href='https://huggingface.co/ntinosbarmpas/NeuroRVQ'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model-orange'></a> |
+| :--- | :--- | :--- |:--- |
+| **NeuroRVQ-EEG-foundation-model-v1.5** | EEG | 2026 (v1.5) | NeuroRVQ_EEG_foundation_model_v1_5.pt |
+| **NeuroRVQ-EMG-foundation-model-v1.5** | EMG | 2026 (v1.5) | NeuroRVQ_EMG_foundation_model_v1_5.pt |
+| **NeuroRVQ-EEG-foundation-model-v1** | EEG | 2025 (v1.0) | NeuroRVQ_EEG_foundation_model_v1.pt |
 
 ## Tokenization / Reconstruction Capabilities
 
@@ -104,18 +112,10 @@ pip install -r requirements.txt
 ```
 
 ## Download Models
-The models and the sample biosignal for reconstruction demos can be downloaded manually from [HuggingFace](https://huggingface.co/ntinosbarmpas/NeuroRVQ) or using python:
-```python
-from huggingface_hub import hf_hub_download
+The models and the sample biosignal for reconstruction demos can be downloaded manually from [HuggingFace](https://huggingface.co/ntinosbarmpas/NeuroRVQ) 
 
-hf_hub_download(repo_id="ntinosbarmpas/NeuroRVQ", filename="pretrained_models/tokenizers/NeuroRVQ_EEG_tokenizer_v1.pt", local_dir="./")
-hf_hub_download(repo_id="ntinosbarmpas/NeuroRVQ", filename="pretrained_models/tokenizers/NeuroRVQ_EMG_tokenizer_v1.pt", local_dir="./")
-hf_hub_download(repo_id="ntinosbarmpas/NeuroRVQ", filename="pretrained_models/tokenizers/NeuroRVQ_ECG_tokenizer_v1.pt", local_dir="./")
-hf_hub_download(repo_id="ntinosbarmpas/NeuroRVQ", filename="pretrained_models/tokenizers/NeuroRVQ_PPG_tokenizer_v1.pt", local_dir="./")
-hf_hub_download(repo_id="ntinosbarmpas/NeuroRVQ", filename="pretrained_models/foundation_models/NeuroRVQ_EEG_foundation_model_v1.pt", local_dir="./")
-hf_hub_download(repo_id="ntinosbarmpas/NeuroRVQ", filename="pretrained_models/foundation_models/NeuroRVQ_EMG_foundation_model_v1.pt", local_dir="./")
-hf_hub_download(repo_id="ntinosbarmpas/NeuroRVQ", filename="example_files/eeg_sample/example_eeg_file.xdf", local_dir="./")
-```
+## Setup and Preprocessing
+Refer to the `preprocessing` and `inference/modules` folders for detailed examples on the setup steps.
 
 ## Model Loading / Usage
 
@@ -137,7 +137,7 @@ from inference.run.NeuroRVQ_EEG_FM_example import load_neurorqv_fm
 
 # Checkout the load_neurorqv_fm() function to see the correct model loading
 
-load_neurorqv_fm(verbose=True, model_path = './pretrained_models/foundation_models/NeuroRVQ_EEG_foundation_model_v1.pt')
+load_neurorqv_fm(verbose=True, model_path = './pretrained_models/foundation_models/NeuroRVQ_EEG_foundation_model_v1_5.pt')
 ```
 
 Load EMG tokenizer and see reconstruction results (downloads mini version of emg2pose). Example for EMG tokenizer:
@@ -158,7 +158,7 @@ from inference.run.NeuroRVQ_EMG_FM_example import load_neurorqv_fm
 
 # Checkout the load_neurorqv_fm() function to see the correct model loading
 
-load_neurorqv_fm(verbose=True, model_path = './pretrained_models/foundation_models/NeuroRVQ_EMG_foundation_model_v1.pt')
+load_neurorqv_fm(verbose=True, model_path = './pretrained_models/foundation_models/NeuroRVQ_EMG_foundation_model_v1_5.pt')
 ```
 
 Load ECG tokenizer and see reconstruction results (downloads and processes ptb-xl dataset). Example for ECG tokenizer:
@@ -185,14 +185,11 @@ load_neurorqv_tokenizer(run_example=True, plot_results=True, verbose=True, model
 
 ## Citation
 ```
-@misc{neurorvq,
-      title={NeuroRVQ: Multi-Scale Biosignal Tokenization for Generative Foundation Models},
-      author={Konstantinos Barmpas and Na Lee and Dimitrios Chalatsis and William Raftery and Yannis Panagakis and Dimitrios A. Adamos and Nikolaos Laskaris and Alexandros Koliousis and Dario Farina and Stefanos Zafeiriou},
-      year={2026},
-      eprint={2510.13068},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2510.13068},
+@inproceedings{barmpas2026neurorvq,
+  title     = {Neuro{RVQ}: Multi-Scale Biosignal Tokenization for Generative Foundation Models},
+  author    = {Konstantinos Barmpas and Na Lee and Dimitrios Halatsis and William Raftery and Yannis Panagakis and Dimitrios Adamos and Nikolaos Laskaris and Alexandros Koliousis and Dario Farina and Stefanos Zafeiriou},
+  booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
+  year      = {2026}
 }
 ```
 

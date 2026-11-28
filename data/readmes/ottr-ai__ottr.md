@@ -94,6 +94,12 @@ Open <http://127.0.0.1:4747>.
 
 [How a task moves](docs/how-it-works.md#how-a-task-moves) covers the full column list, research cards, backlog drafts, the second-model check, and the review and release workflows.
 
+The Done lane's Inbox keeps research reports that need a decision.
+Use **Sweep inbox** to review proposed actions in one batch.
+**Apply selected** clears approved reports and files editable proposal cards for open steps.
+No action applies before your click.
+See the [inbox sweep specification](docs/specs/inbox-sweep.md).
+
 Use **Search settings** to find a setting by label, key, or description on the current settings page.
 For example, `firecracker` finds the microVM setting.
 
@@ -111,6 +117,9 @@ See the [service quota specification](docs/specs/service-quotas.md) for the inte
 | Merge turn | A second turn rebases, re-runs the project's checks, and integrates the work. One merge turn runs per project at a time. |
 | Review | A read-only card runs the full verification, mutation tests, a security audit and a UI/UX check, and files its findings as task cards. |
 | Release | **Create release** runs the review since the last tag, tags the reviewed commit and creates the GitHub release. |
+
+Ottr checks the main ref after each work turn. It restores an on-card move or holds
+the project's merges for a user decision. See the [main guard specification](docs/specs/work-turn-main-guard.md).
 
 [docs/how-it-works.md](docs/how-it-works.md) has the architecture, the task life cycle and the diagrams.
 

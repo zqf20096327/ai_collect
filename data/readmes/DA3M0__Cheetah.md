@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 🧠 **Ant tiered memory** | per-tensor VRAM/RAM/Disk residency acting on real pages — idle RSS scales with the plan on a 0.5B model: ~123 MB (16 MB/32 MB, nearly all disk) → ~0.6 GB (RAM-tier 512 MB) → ~1.0 GB full-resident — and climbs slowly to the inference peak from that baseline (vs 2.5 GB untiered) |
-| 🚀 **native CPU backend** | mmap-backed BF16 weights, AVX2 SIMD kernels — up to 8 tok/s on Qwen2-0.5B; chunked prefill runs batched GEMMs (`CHEETAH_PREFILL_CHUNK`), an optional int8 KV cache (`CHEETAH_KV_Q8`) cuts cache and prefix-snapshot memory ~4×, an LRU KV-prefix cache skips re-prefilling shared history across turns, and serve warms the model up before binding |
+| 🚀 **native CPU backend** | mmap-backed BF16 weights, AVX2 SIMD kernels — up to 10 tok/s on Qwen2-0.5B; chunked prefill runs batched GEMMs (`CHEETAH_PREFILL_CHUNK`), an int8 KV cache by default (`CHEETAH_KV_Q8=0` restores bit-exact f32) cuts cache and prefix-snapshot memory ~4× and speeds attention up (measured: -16% prefill, +13% decode), an LRU KV-prefix cache skips re-prefilling shared history across turns, and serve warms the model up before binding |
 | 🧩 **declarative model registry** | one registration file per family — architecture, chat template, stop markers, both backends, family constants; build.rs generates the registry, lookups derive from it |
 | 🔌 **OpenAI-compatible API** | `/v1/chat/completions` with SSE streaming, tool calls, API keys |
 | 🧰 **MCP, both directions** | **Server**: built into `cheetah serve` — the model is exposed at `POST /mcp` for any MCP agent, no flags needed. **Client**: `--mcp-server` / `--mcp-config` connects MCP servers whose tools the model calls in an agentic loop. Guide: [docs/MCP.md](docs/MCP.md) |
@@ -108,7 +108,7 @@ Key variables (full list in [docs/CODEBASE.md](docs/CODEBASE.md) §4):
 |----------|--------|---------|
 | `CHEETAH_DEVICE` | `cpu` / `vulkan` | `cpu` (native backend) |
 | `CHEETAH_QUANT_Q8` | `1` / `0` | `0` (full precision; both backends) |
-| `CHEETAH_KV_Q8` | `1` / `0` | `0` (f32 KV cache; native backend) |
+| `CHEETAH_KV_Q8` | `1` / `0` | `1` (int8 KV cache; `0` = bit-exact f32) |
 | `CHEETAH_PREFILL_CHUNK` | positive integer | `256` (rows per chunked-prefill GEMM batch, native backend) |
 | `RUST_LOG` | env-filter | `info` in serve (per-request TTFT/prefill timing on stderr) |
 | `CHEETAH_VRAM_POOL_SIZE` | bytes | `838860800` (800 MiB; Vulkan C substrate pool) |
@@ -304,13 +304,13 @@ Ant is Cheetah's fine-grained model memory optimization for local inference. Aft
 - **RAM (tier 1):** resident — pages stay faulted in.
 - **Disk (tier 2):** cold — pages dropped with `madvise(DONTNEED)` and streamed back in per step.
 
-Set `export CHEETAH_QUANT_Q8=1` (or inline `CHEETAH_QUANT_Q8=1 cheetah ...`) to quantize linear projections to row-wise int8 on both backends (roughly half the weight footprint; norms, biases and embeddings stay in original precision; the native backend quantizes at first use and releases the source pages). Add `CHEETAH_KV_Q8=1` to also store the native KV cache as int8 codes with one scale per `(position, kv_head)` — about a quarter of the f32 cache bytes, with prefix-cache snapshots kept in the same quantized form. KV Q8 is lossy (attention scores/values are rounded per head), so leave it unset when bit-exact f32 cache parity matters.
+Set `export CHEETAH_QUANT_Q8=1` (or inline `CHEETAH_QUANT_Q8=1 cheetah ...`) to quantize linear projections to row-wise int8 on both backends (roughly half the weight footprint; norms, biases and embeddings stay in original precision; the native backend quantizes at first use and releases the source pages). The native KV cache is int8 by default (one scale per `(position, kv_head)`, about a quarter of the f32 cache bytes, with prefix-cache snapshots kept in the same quantized form; measured faster attention too). Set `CHEETAH_KV_Q8=0` when bit-exact f32 cache parity matters.
 
 On the default CPU path (the native backend), tiers act on **real memory pages**: a disk-tier unit contributes ~0 resident bytes, and the OS page cache absorbs re-reads. Memory is not a single steady number — RSS sits at an idle baseline and **climbs slowly during inference** as the KV cache, the prefix-cache snapshot and per-chunk working sets accumulate. Measured on qwen-0.5b (serve, ~1.4k-token prompt, post-warmup):
 
 | Ant plan | idle RSS | inference peak | after request |
 |----------|----------|----------------|---------------|
-| tiered (16 MB VRAM / 32 MB RAM, rest disk) | **123 MB** (vs 2,497 MB for the retired Candle CPU path) | **~255 MB** | ~210 MB |
+| tiered (16 MB VRAM / 32 MB RAM, rest disk) | **123 MB** (vs 2,497 MB for the retired Candle CPU path) | **~220 MB** | ~210 MB |
 | RAM-tier plan (16 MB VRAM / 512 MB RAM, rest disk) | **~603 MB** | **~735 MB** | ~689 MB |
 | **default** — full-resident (8 GiB/16 GiB budgets; measured both via a model preset and with no preset file — identical) | **~1.0 GB** | **~1.12 GB** | ~1.10 GB |
 
@@ -318,11 +318,11 @@ Ant is **enabled by default** (`AntSettings::default()`: 8 GiB/16 GiB budgets, f
 
 The startup RSS timeline has four phases (sampled at 0.2 s on qwen-0.5b): process spawn ~24 MB → **load window ~50–62 MB** (weights mmap'd but untouched — the disk-tier "cold" shape; transient, before the first request is accepted) → warmup forward faults everything in → **idle baseline** (1017 MB full-resident / 123 MB tiered), which stays flat when idle (200 s sampled, no pressure — clean pages are kernel-reclaimable and re-fault from page cache, so a memory-pressured host can decay it). Inference then climbs slowly from that baseline. Note the warmup raises the full-resident idle baseline from the ~50–62 MB load shape to the resident size — that is the TTFT-vs-idle-RAM trade; tiered plans keep their small idle either way (warmup's transient peaks are released per layer).
 
-Ant CLI overrides: `--ant <bool>`, `--ant-vram <bytes>`, `--ant-ram <bytes>`, `--ant-disk-dir <path>`, `--ant-resident <unit>`, `--ant-eviction-policy <policy>`, `--ant-prefetch-stages <n>`, `--ant-allow-vram-swap <bool>`. Default budgets: VRAM pool 8 GiB, RAM budget 16 GiB.
+Ant configures itself: `cheetah init` resolves the automatic plan (default budgets: VRAM pool 8 GiB, RAM budget 16 GiB) and writes the preset file — there are no Ant command-line flags. A hand-tuned `cheetah_ant_settings.json` in the model directory is honored as data.
 
 ### Interactive Ant preset
 
-`cheetah init <source-dir> <destination-dir> --setup`, `cheetah chat <model-path> --setup`, and `cheetah serve <name-or-path> --setup` run an interactive preset configuration: it shows the model's unit context (count, size, layers), prompts for the VRAM pool, RAM budget, disk directory, eviction policy, prefetch stages, VRAM swap, and pinned resident units (validated against the manifest), and persists the preset to the model directory. `--setup` accepts a bare flag or an explicit boolean; `--ant-setup` is an alias. All three entry points then execute Ant with exactly those settings (CLI overrides still win).
+The interactive preset wizard was removed in v1.3.3: `cheetah init` auto-configures Ant (writes `cheetah_ant_settings.json` with the automatic full-resident-when-it-fits plan), and chat/serve load that preset. To customize, edit the preset file directly — it is plain JSON and stays the single source of truth.
 
 ### Backend landscape
 
@@ -331,7 +331,7 @@ Ant CLI overrides: `--ant <bool>`, `--ant-vram <bytes>`, `--ant-ram <bytes>`, `-
 | `CHEETAH_DEVICE=cpu` (default) | native mmap backend (Qwen2, Llama, Qwen3, Mixtral MoE, Mistral, Gemma, Phi) | Ant-tiered, SIMD kernels; requires a prepared model directory (`cheetah init`); architectures without a native backend report guidance |
 | `CHEETAH_DEVICE=vulkan` | independent Vulkan executor (`--features vulkan`) | Candle-free; Ant bucketed residency (VRAM/streams); Q8 quantization; verified on Lavapipe, Intel Haswell iGPU, NVIDIA GT 730M |
 
-The startup banner prints the backend capability list per architecture (`backends: native, vulkan`) and the resolved device (`device: native-cpu` / `device: Vulkan`). If the device does not match your expectation, check that `CHEETAH_DEVICE` is exported — an unexported variable silently falls back to the default. The OpenAI-compatible server accepts the same device/`--ant*` settings as chat; generation requests may additionally pass a `resident_units` override list.
+The startup banner prints the backend capability list per architecture (`backends: native, vulkan`) and the resolved device (`device: native-cpu` / `device: Vulkan`). If the device does not match your expectation, check that `CHEETAH_DEVICE` is exported — an unexported variable silently falls back to the default. The OpenAI-compatible server resolves Ant from the model's preset file like chat; generation requests may additionally pass a `resident_units` override list.
 
 ### Developer documentation & contributing
 
@@ -473,7 +473,7 @@ Run the native backend tests (`cargo test native_`) — if the backend tests pas
 No — the native CPU path is the primary backend and needs no GPU. The Vulkan backend can use a GPU but keeps weights in host memory (HOST_COHERENT design); on small models the native CPU path is often faster.
 
 **How do I enable Q8 quantization?**
-For weights, set `CHEETAH_QUANT_Q8=1` before starting. Linear projections are quantized to row-wise int8 (roughly half the weight footprint) on both the Vulkan and native CPU backends. Norms, biases and embeddings stay in full precision. For the native KV cache, set `CHEETAH_KV_Q8=1` as well: key/value rows become int8 codes with per-head scales (~4× smaller cache and prefix snapshots), at a small loss of attention precision.
+For weights, set `CHEETAH_QUANT_Q8=1` before starting. Linear projections are quantized to row-wise int8 (roughly half the weight footprint) on both the Vulkan and native CPU backends. Norms, biases and embeddings stay in full precision. The native KV cache is int8 by default: key/value rows are int8 codes with per-head scales (~4× smaller cache and prefix snapshots), at a small loss of attention precision; `CHEETAH_KV_Q8=0` restores f32.
 
 **Why does CHEETAH_DEVICE=VULKAN (uppercase) fail?**
 Older builds used case-sensitive device lookup. This was fixed — all casing now works (`vulkan`, `VULKAN`, `Vulkan`). If you still see `Unsupported CHEETAH_DEVICE`, rebuild from the latest code.

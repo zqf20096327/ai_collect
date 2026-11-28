@@ -8,7 +8,7 @@
 
 让 Claude Code 写代码，让 Codex 做审查，让其他 Agent 接着干。
 
-[![版本 0.1.0 Beta](https://img.shields.io/badge/version-0.1.0--beta-8B6CEF?style=flat-square)](CHANGELOG.md)
+[![版本 0.1.3 Beta](https://img.shields.io/badge/version-0.1.3--beta-8B6CEF?style=flat-square)](CHANGELOG.md)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8D8?style=flat-square)](src-tauri/Cargo.toml)
 [![React 与 TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6?style=flat-square)](package.json)
 [![MIT 许可](https://img.shields.io/badge/license-MIT-64748B?style=flat-square)](LICENSE)
@@ -17,13 +17,13 @@
 
 [宣传片](#一分钟看-crewvela) · [开始使用](#开始使用) · [协作玩法](docs/workflows.md) · [使用手册](docs/user-guide.md) · [English](README.en.md)
 
-**如果你也想让多个编程 Agent 配合干活，点个 Star，方便回来看看它们又学会了什么。**
-
 </div>
 
 CrewVela 是一个基于 **Tauri 2 + React + Rust** 的桌面多 Agent 工作台，把独立会话、会话通信、项目协作和工作交接放进同一个窗口。沿用各 Agent 的本机安装、账号与权限机制，让你围绕任务组织工具。
 
-> **当前版本 v0.1.0 Beta。** 提供 Windows x64 安装向导和 macOS Apple Silicon DMG。下载链接、校验文件和安装步骤见[下载与安装](docs/downloads.md)。
+> **Windows x64 最新版为 v0.1.3 Beta。** macOS Apple Silicon 可下载 v0.1.0 Beta。下载链接、校验文件和安装步骤见[下载与安装](docs/downloads.md)。
+>
+> **Windows x64 已支持应用内一键更新。** 旧版用户手动覆盖安装一次最新版后，后续可直接在右下角的更新提醒中点击「更新」。
 
 ## 一分钟看 CrewVela
 

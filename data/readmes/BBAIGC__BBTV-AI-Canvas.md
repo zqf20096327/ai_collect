@@ -4,7 +4,7 @@
 
 ### 图片、视频与声音，在一张画布中创作
 
-[![版本 v0.1.561](https://img.shields.io/badge/版本-v0.1.561-2563eb)](https://github.com/BBAIGC/BBTV-AI-Canvas/releases/latest)
+[![版本 v0.2.0](https://img.shields.io/badge/版本-v0.2.0-2563eb)](https://github.com/BBAIGC/BBTV-AI-Canvas/releases/latest)
 [![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)](https://bbtv.ainivox.cn)
 [![本地永久免费](https://img.shields.io/badge/本地功能-永久免费-16a34a)](#开始使用下载与安装)
 [![无需购买 API](https://img.shields.io/badge/API-无需购买-0891b2)](#开始使用下载与安装)
@@ -22,12 +22,12 @@
 [![SeedVR2](https://img.shields.io/badge/SeedVR2-放大-278a6a)](https://huggingface.co/numz/SeedVR2_comfyUI)
 [![Qwen 视觉](https://img.shields.io/badge/Qwen-视觉反推-615ced)](https://huggingface.co/Qwen)
 
-[使用说明](#从参考素材到完整创作) · [下载安装](#开始使用下载与安装) · [模型下载](MODELS.md) · [智能体部署](#让智能体协助部署) · [版本清单](release-notes/0.1.561.md) · [Agent 控制](#agent-control)
+[使用说明](#从参考素材到完整创作) · [下载安装](#开始使用下载与安装) · [模型下载](MODELS.md) · [智能体部署](#让智能体协助部署) · [版本清单](release-notes/0.2.0.md) · [Agent 控制](#agent-control)
 
 </div>
 
 <!-- BBTV_MCP_ANNOUNCEMENT_START -->
-**v0.1.561 · 2026年11月27日发布**，已接入 MCP，可让智能体直接操作画布。[查看 Agent 控制与接入方式](#agent-control)。
+**v0.2.0 · 2026年11月28日发布**，已接入 MCP，可让智能体直接操作画布。[查看 Agent 控制与接入方式](#agent-control)。
 <!-- BBTV_MCP_ANNOUNCEMENT_END -->
 
 <!-- BBTV_BRAND_START -->
@@ -59,7 +59,7 @@ Krea2 的影视柔光、风格滤镜可逐项调节；支持连续双采、MOSS 
 3. **连接本地引擎。** 在设置中选择引擎目录，并参考 [MODELS.md](MODELS.md) 核对所选模型的编码器、VAE 和其他依赖。
 4. **开始第一次创作。** 新建项目，导入参考图片，选择模型，输入要求并生成。
 
-[v0.1.561 更新内容](release-notes/0.1.561.md)
+[v0.2.0 更新内容](release-notes/0.2.0.md)
 
 
 
@@ -72,6 +72,28 @@ Krea2 的影视柔光、风格滤镜可逐项调节；支持连续双采、MOSS 
 从参考图、剧本到多镜头视频，生成耗时和结果直接显示在画布上。图中两条 15 秒、384 × 672 视频的本机生成记录约为 **6 分 38 秒**和 **7 分 16 秒**；速度会随模型、参数、缓存和硬件变化。
 
 MiniMax H3 在远景、小脸画面中可能出现面部细节失真。可在视频节点的更多菜单中使用**修复人脸**；模型细节恢复和严格身份一致性需按实际结果核对。
+
+<!-- BBTV_TEMPLATE_LIBRARY_START -->
+### 模板库：选择流程，替换素材，直接创作
+
+图片编辑、人物姿势迁移、视频人物替换、多参考视频和声音流程，都可以从模板库加入画布。参考素材、连线和参数已经准备好，换成自己的图片或音频，再按需要调整。
+
+![BBTV 模板库实机截图：图片、视频与声音工作流](docs/assets/template-library-0.2.png)
+
+**0.2 内测版支持在模板库直接下载配套素材，后续模板和素材更新可从云端接收，已有素材继续本地复用。** 首次下载由用户确认；网络不便时仍可使用网盘或离线素材包。素材包不含模型权重，缺少模型或 LoRA 时按对应入口准备。截图为实际内测界面，正式软件版本仍以下载页为准。
+<!-- BBTV_TEMPLATE_LIBRARY_END -->
+
+<!-- BBTV_LIGHTING_COMPARISON_START -->
+### 打光效果：同一参考图的电影光影对照
+
+选中参考图，打开 **更多 → 打光**，调整光线方向、亮度、颜色和智能模式；点击 **准备生成** 后，可选择已配置的本地或云端图像模型。
+
+下面四个结果从左到右依次是 **GPT Image 2.6、MiniMax H3 Image、Qwen Image 2.1 Turbo、Nano Banana 2.1**。本次体验中，本地 MiniMax H3 Image 编辑响应较快；云端 GPT Image 和 Nano Banana 在内容保持、细节处理上各有长处。本次未统一计时，也未做质量评分，结果仅作直观参考。截图为 0.2 内测界面，软件发布状态仍以下载页为准。
+
+![更多菜单中的打光入口与四款模型的电影光影对照](docs/assets/lighting-comparison-menu.png)
+
+![打光控件：方向、亮度、颜色、智能模式及四款模型结果](docs/assets/lighting-comparison-panel.png)
+<!-- BBTV_LIGHTING_COMPARISON_END -->
 
 ### MiniMax H3 Image 细节增强
 
@@ -165,7 +187,7 @@ BBTV 提供标准 MCP，让智能体直接操作**正在打开的真实画布**�
 
 智能体可先用 `bbtv_live_actions` 发现图片/视频工具栏、画布与节点右键、设置和生成历史，再用 `bbtv_live_invoke` 调用原功能，或在原面板中操作真实控件。高清使用用户选择的实际放大模型和参数，保留原图；不会用普通图片生成代替放大。视频复刻、重拍、图层分离、裁剪、字幕等功能也通过各自原入口执行。
 
-**[下载通用 BBTV MCP Skill](https://bbtv.ainivox.cn/download/bbtv-canvas-mcp-skill.zip)** · [GitHub 备用下载](https://github.com/BBAIGC/BBTV-AI-Canvas/releases/download/v0.1.561/bbtv-canvas-mcp-skill.zip)，交给支持 Skill 的智能体安装。它包含真实画布操作、素材保护、模型选择与任务恢复规则，不含密钥或模型权重；不支持持久 Skill 的产品可在当前对话读取使用。
+**[下载通用 BBTV MCP Skill](https://bbtv.ainivox.cn/download/bbtv-canvas-mcp-skill.zip)** · [GitHub 备用下载](https://github.com/BBAIGC/BBTV-AI-Canvas/releases/download/v0.2.0/bbtv-canvas-mcp-skill.zip)，交给支持 Skill 的智能体安装。它包含真实画布操作、素材保护、模型选择与任务恢复规则，不含密钥或模型权重；不支持持久 Skill 的产品可在当前对话读取使用。
 
 ### 连接 Codex、Claude Code 或其他智能体
 
@@ -262,7 +284,7 @@ Authorization: Bearer <软件内复制的连接令牌>
 官方网站：https://bbtv.ainivox.cn
 安装包与使用文档：https://github.com/BBAIGC/BBTV-AI-Canvas
 模型清单：https://github.com/BBAIGC/BBTV-AI-Canvas/blob/main/docs/model-distribution-inventory.json
-推理引擎：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx（提取码：rpmx）
+推理引擎：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx#list/path=%2FBBTV%E6%9B%B4%E6%96%B0%E8%B5%84%E6%BA%90%E5%BA%93%2FBBTV%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%2B%E5%85%A8%E9%87%8F%E6%A8%A1%E5%9E%8B%2F02-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E&vmode=list（提取码：rpmx）
 模型资源：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx（提取码：rpmx）
 作者电脑：i7-12700KF · 64 GB 内存 · RTX 5060 Ti 16 GB
 ```
@@ -297,7 +319,7 @@ Authorization: Bearer <软件内复制的连接令牌>
 官方网站：https://bbtv.ainivox.cn
 安装包与使用文档：https://github.com/BBAIGC/BBTV-AI-Canvas
 模型清单：https://github.com/BBAIGC/BBTV-AI-Canvas/blob/main/docs/model-distribution-inventory.json
-推理引擎：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx（提取码：rpmx）
+推理引擎：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx#list/path=%2FBBTV%E6%9B%B4%E6%96%B0%E8%B5%84%E6%BA%90%E5%BA%93%2FBBTV%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%2B%E5%85%A8%E9%87%8F%E6%A8%A1%E5%9E%8B%2F02-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E&vmode=list（提取码：rpmx）
 模型资源：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx（提取码：rpmx）
 作者电脑：i7-12700KF · 64 GB 内存 · RTX 5060 Ti 16 GB
 ```
@@ -332,7 +354,7 @@ Authorization: Bearer <软件内复制的连接令牌>
 官方网站：https://bbtv.ainivox.cn
 安装包与使用文档：https://github.com/BBAIGC/BBTV-AI-Canvas
 模型清单：https://github.com/BBAIGC/BBTV-AI-Canvas/blob/main/docs/model-distribution-inventory.json
-推理引擎：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx（提取码：rpmx）
+推理引擎：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx#list/path=%2FBBTV%E6%9B%B4%E6%96%B0%E8%B5%84%E6%BA%90%E5%BA%93%2FBBTV%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%2B%E5%85%A8%E9%87%8F%E6%A8%A1%E5%9E%8B%2F02-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E&vmode=list（提取码：rpmx）
 模型资源：https://pan.baidu.com/s/1DNzXSlrRB0bNPPT78RdrRQ?pwd=rpmx（提取码：rpmx）
 作者电脑：i7-12700KF · 64 GB 内存 · RTX 5060 Ti 16 GB
 ```

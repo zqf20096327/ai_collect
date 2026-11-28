@@ -218,9 +218,14 @@ Enter to skip; you can add it later from the web UI).
   can add it to the vault itself so the next agent doesn't start from nothing —
   write-only, the value piped in rather than typed as an argument, and never
   overwriting an existing name without you saying so. It can also **attach that
-  secret to its own profile** and reload itself to pick it up — but only a
-  secret it stored itself: a value you typed, or one another role stored, stays
-  yours to attach from the panel.
+  secret to its own profile** and reload itself to pick it up — and, when it
+  provisioned the credential for ANOTHER role, name that role in the same
+  command (`--profile Importer`, repeatable). Both are limited to the moment of
+  creation, when it is the only one holding the value: a value you typed, one
+  another role stored, and **re-binding an existing secret** all stay yours to
+  do from the panel. The role an external door's guests run on is refused
+  outright — they all share it, so a credential there is one handed to every
+  stranger — and a guest's own agent names no role at all.
 - **OAuth sign-ins from another machine** — an MCP or CLI sign-in ends on
   `http://localhost:PORT/…`, which your browser cannot reach when the agents run
   in a container or on a remote box. Paste that failed address under *Finish a
@@ -259,10 +264,19 @@ Enter to skip; you can add it later from the web UI).
   it never speaks for you). Calls to the same webhook are queued and run one
   after the other; a busy agent is retried for ~10 min. A sender that can only
   take a URL may pass `?token=…` instead of the header. Pause, rotate the token
-  (↻) or delete it from the same popin. Only a person in the browser can create
-  or change a webhook — never an agent. An unknown id, a paused webhook and a
+  (↻) or delete it from the same popin. An unknown id, a paused webhook and a
   wrong token all answer the same `404`. Closing the agent deletes its
   webhooks: the URL stops answering and the token is dead.
+
+  **An agent can give itself a webhook**: ask it ("tell me when the form gets a
+  submission") and it creates one with the `shadok-scheduler` skill, then hands
+  you the URL and the token. It can only open one **on itself** — never on
+  another agent —, at most 5 of its own, and the popin marks them *created by
+  the agent*. That is what lets a guest's agent (open DMs, where nobody sits in
+  the cockpit for that person) wire an outside service by itself. The URL it
+  gives is the address the cockpit was last opened at in a browser;
+  `SHADOK_PUBLIC_URL=https://…` sets it explicitly. `SHADOK_AGENT_WEBHOOKS=0`
+  goes back to webhooks only a person can create.
 - **Per-agent stats** — the agent's ⋯ menu has a **📊 Stats** view: token usage
   over the last hour / 24 h / 7 days / 30 days, split in a tooltip into input,
   output, cache-write and cache-read, with a **notional cost** beside each window.
@@ -412,9 +426,12 @@ Enter to skip; you can add it later from the web UI).
   agent that goes looking can still read its neighbour's folder. It stops the
   accident, not a determined agent. **An External group is where that becomes a
   real wall**: one Unix user per conversation, its own home, its own files and
-  attachments, created the first time that person writes and kept for when they
-  come back. Deleting someone's agent does not remove it — the account belongs to
-  the person, not to the session; deleting the group removes every one of them.
+  attachments, created the first time that person writes and kept for as long
+  as their agent exists (an idle agent that was put to sleep still exists).
+  **Deleting someone's agent there erases their conversation**: the account, its
+  home, its attachments, its temp files and the secrets they handed over. If
+  they write again they start from nothing, under a fresh account. Deleting the
+  group does the same for every conversation it ever admitted.
   What **is** a wall in both is the cockpit's own API: a guest's agent is boxed to its
   own conversation, so it cannot see, drive or diff another guest's agent, reads
   no secret and no shared ledger row, obtains no connected account, and can
@@ -435,7 +452,8 @@ Enter to skip; you can add it later from the web UI).
   leaves what you set alone. Go back to
   **Board group** and every such conversation is closed at once.
 - **Link to a message** — every message (yours and the agent's, and a **room**'s
-  too) has a 🔗 link button beside copy. It copies a URL like
+  too) has a link icon beside the copy icon — both bare icons, their words in a
+  tooltip on hover; a click turns the icon into a ✓. It copies a URL like
   `…/a/<session>#msg=<id>` for an agent, `…/#room=<room>&msg=<id>` for a
   room; whoever opens it — someone who already has access to this cockpit, after
   the usual sign-in — lands on that conversation, scrolled to that message,
@@ -1444,30 +1462,4 @@ session key that never expires, so the server accepts that key **only from this
 machine, directly** — never from the network, where a key leaked by a
 prompt-injected agent would otherwise be permanent admin. A proxy on the same
 host connects from `127.0.0.1` too; the `X-Forwarded-For` line is what tells the
-server the request was relayed. Without it, requests through a same-host proxy
-look local. (A proxy on another host, or nginx in front of a Docker container,
-is already seen as the network.)
-
-The same header is what the sign-in limiter keys on (see "Exposing it beyond
-this machine").
-
-**Secure cookies.** With `X-Forwarded-Proto: https` from a proxy on this machine
-or a private range (Docker bridge), the session cookies are set `Secure`, so a
-browser never sends them over plain http. Without that header they are set as
-before.
-
-The client picks `wss://` on its own when the page is HTTPS, so there is nothing
-to configure on that side.
-
-**Upload size.** The server accepts a pasted/dropped file up to 50 MB, but
-nginx's default `client_max_body_size` is **1 MB** — a full-page screenshot
-sails past that, and nginx answers its OWN `413` HTML page **before** the request
-reaches the cockpit. Raise the limit to match (`client_max_body_size 50m;`),
-or a paste larger than 1 MB fails at the proxy. The cockpit now shows a plain
-"too large" instead of a JSON parser error, but the file still won't go through
-until the proxy allows it.
-
-**Idle timeout.** A resting agent's `/ws` carries no traffic, and proxies
-idle-close a quiet socket (nginx `proxy_read_timeout`, 60s by default;
-Cloudflare ~100s) — the symptom is a cockpit that keeps flashing
-"reconnecting…" even t
+server the request was relayed. Without it, requests through a same-

@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">Saetta: a local coding agent with built-in inference.</h3>
-<p align="center">A coding agent for Apple Silicon Macs with the model inside it: a C port of pi that runs Qwen3.8 and Inkling 2 Mini in its own process, on its own Metal inference engine, without Python, Node or a server. <a href="https://saetta.dev">saetta.dev</a></p>
+<p align="center">A coding agent for Apple Silicon Macs with the model inside it: a C port of pi that runs Qwen3.8, Inkling 2 Mini and Ornith-1.5 in its own process, on its own Metal inference engine, without Python, Node or a server. <a href="https://saetta.dev">saetta.dev</a></p>
 
 <p align="center">
   <a href="#performance"><b>Performance</b></a> · <a href="#start"><b>Start</b></a> · <a href="#models"><b>Models</b></a> · <a href="#the-agent"><b>The agent</b></a> ·
@@ -17,26 +17,7 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-M1%20to%20M5%2C%2032%20GB%2B-111" alt="Apple Silicon M1 to M5, 32 GB or more">
 </p>
 
-Saetta Code is a C port of the [pi](https://pi.dev) coding agent with the model running in the same process: one 2.3 MB binary, no Python, no Node, no server. Its inference engine (C and hand-written Metal) is built for agent work: long shared-prefix prompts, short answers, tool calls. Any Apple Silicon Mac with 32 GB of memory or more; it picks the model that fits.
-
-<p align="center">
-  <img src="docs/assets/demo-code.gif" width="900" alt="saetta start code: the agent loads the model, writes a one-page site for a coffee roastery, checks and fixes it; the page it wrote at the end">
-  <br><sub><code>saetta start code</code> writes a landing page in one HTML file, checks it and fixes what it finds (waits cut, checks at 8x).</sub>
-</p>
-
-## Performance
-
-All on an M5 Max with 128 GB; every number is a measured run.
-
-<p align="center"><img src="web/assets/perf/qwen.svg" width="900" alt="Qwen3.8 on an M5 Max: prompt reading Coder 1,656 to 1,927 tokens/s, full 1,738 to 1,808, 27B 940 to 787; answering full 142 and Coder 139 tokens/s on a code edit, full 85 and Coder 66 at 16K, 27B TURBO 52, 27B 4-bit 32"></p>
-
-<p align="center"><img src="web/assets/perf/resume.svg" width="900" alt="Time to the first token with the Coder pack: 37.31 s on a cold 64K prompt, 8.24 s on a cold 16K prompt, 0.20 s on a follow-up turn"></p>
-
-<p align="center"><img src="web/assets/perf/inkling.svg" width="900" alt="Inkling 2 Mini on an M5 Max, 4K prompt: answering at 71.5 tokens/s in Saetta with prompt lookup and 58.7 without, Strata 54.2, llama.cpp 47.3, Strata with DSpark 36.7; prompt reading Strata 2,963, Saetta 2,396, llama.cpp 685 tokens/s"></p>
-
-<p align="center"><img src="web/assets/perf/m14.svg" width="900" alt="Prompt reading at 4K on the M1 to M4 kernels, measured on the M5 Max: 27B 152 before 0.18, 256 now, 961 with the M5's accelerators; Coder 487, 742 and 1,538"></p>
-
-Since 0.22 Saetta reads Inkling prompts on the M5's tensor ops too, 5 times faster than before; Strata is still 19% ahead there. M1 to M4 are not measured on real hardware yet (reports welcome). Details: [Performance](docs/performance.md).
+Saetta Code is a C port of the [pi](https://pi.dev) coding agent with the model running in the same process: one 3 MB binary, no Python, no Node, no server. Its inference engine (C and hand-written Metal) is built for agent work: long shared-prefix prompts, short answers, tool calls. Any Apple Silicon Mac with 32 GB of memory or more; it picks the model that fits.
 
 ## Start
 
@@ -48,6 +29,32 @@ saetta download inkling && saetta start code --pack inkling     # or name a pack
 
 By memory it picks `coder` (Qwen3.8-Flash-Next, 76 GB) from 96 GB, `27b-turbo` (20 GB) from 36 GB, `27b-4bit` (16 GB) from 32 GB. Inside the agent, `/model` downloads and switches packs. Needs macOS 26 or later. Docs: [saetta.dev/docs](https://saetta.dev/docs/).
 
+<p align="center">
+  <img src="docs/assets/tour.gif" width="900" alt="A tour of Saetta: Saetta, the coding agent with the model inside; 1.6 times faster than pi on the same model, 1.8 times faster with the model inside the agent than over HTTP, 3.5 times less memory than mlx-lm; the same agent session against mlx-lm, llama.cpp and Strata, Saetta first in each; /monitor; install in one line">
+</p>
+
+## Performance
+
+All on an M5 Max with 128 GB; every number is a measured run.
+
+<p align="center"><img src="web/assets/perf/agent.svg" width="900" alt="Saetta Code as an agent on an M5 Max, Coder pack: 30 coding tasks in 489.6 s with 0.27, 775.2 s for pi on the same engine, 818.6 s with 0.26; a 15-turn session with restarts, a fork and a retry in 89.8 s in one process, 166.0 s over HTTP to a running server, 255.3 s to a restarted one"></p>
+
+<p align="center"><img src="web/assets/perf/engines.svg" width="900" alt="The same agent session against other engines: Qwen3.8-27B 279.0 s in Saetta Code, 289.9 s for pi on mlx-lm; Inkling 2 Mini 617.2 s, 789.8 s for pi on llama.cpp; Flash-Next full session 118.1 s against 130.3 s for pi on Strata, edit 86.4 s against 68.5 s"></p>
+
+Since 0.27 Saetta Code reasons in full only on the turn you start and after a failed tool call, which took 30 small coding tasks from 818.6 to 489.6 s at the same 29 of 30 passed (`SAETTA_EFFORT=off` turns it off). Running the model in the agent's process pays on restarts, forks and retries; Strata is still faster on a single edit (68.5 against 86.4 s). Engine speed:
+
+<p align="center"><img src="web/assets/perf/qwen.svg" width="900" alt="Qwen3.8 on an M5 Max: prompt reading Coder 1,656 to 1,927 tokens/s, full 1,738 to 1,808, 27B 940 to 787; answering full 142 and Coder 139 tokens/s on a code edit, full 85 and Coder 66 at 16K, 27B TURBO 52, 27B 4-bit 32"></p>
+
+<p align="center"><img src="web/assets/perf/resume.svg" width="900" alt="Time to the first token with the Coder pack: 37.31 s on a cold 64K prompt, 8.24 s on a cold 16K prompt, 0.20 s on a follow-up turn"></p>
+
+<p align="center"><img src="web/assets/perf/ttft.svg" width="900" alt="Time to the first token, Qwen3.8-Flash-Next full pack against Strata: 4K 1.77 against 1.90 s, 16K 8.50 against 8.88, 64K 38.4 against 39.8, first agent turn 8.29 against 9.07, edit 9.66 against 10.25"></p>
+
+<p align="center"><img src="web/assets/perf/inkling.svg" width="900" alt="Inkling 2 Mini on an M5 Max, 4K prompt: answering at 71.5 tokens/s in Saetta with prompt lookup and 58.7 without, Strata 54.2, llama.cpp 47.3, Strata with DSpark 36.7; prompt reading Saetta 0.28 2,707, Strata 2,602, llama.cpp 685 tokens/s"></p>
+
+<p align="center"><img src="web/assets/perf/m14.svg" width="900" alt="Prompt reading at 4K on the M1 to M4 kernels, measured on the M5 Max: 27B 152 before 0.18, 256 now, 961 with the M5's accelerators; Coder 487, 742 and 1,538"></p>
+
+Since 0.28 Saetta reads Inkling prompts faster than Strata (2,707 against 2,602 tokens/s at 4K) and gets the first token sooner on Qwen3.8-Flash-Next prompts from 4K to 64K and on agent turns. M1 to M4 are not measured on real hardware yet (reports welcome). Details: [Performance](docs/performance.md). What running the agent and the model in one process buys, against an agent talking to a server over HTTP (Saetta, mlx-lm, llama.cpp, Strata): [Integration evaluation](docs/integration-eval.md).
+
 ## Models
 
 | family | Mac memory | good for | packs | published scores |
@@ -55,6 +62,7 @@ By memory it picks `coder` (Qwen3.8-Flash-Next, 76 GB) from 96 GB, `27b-turbo` (
 | **Qwen3.8-Flash-Next** | 96 GB (`coder`), 128 GB (`full`) | the fastest here and the highest published scores; `coder` keeps the 256 of 512 experts that matter for code | `coder`, `full` | SWE-bench Verified 82.8 (full), 79.2 (Coder) |
 | **Qwen3.8-27B** | 32 GB (4-bit), 48 GB (8-bit) | dense, fits a 32 GB Mac; LoRA adapters on the 8-bit pack; coding fine-tunes with a draft head that answers faster | `27b-4bit`, `27b-8bit`, fine-tunes | SWE-bench Pro 61.7, Terminal-Bench 2.1 73.0 |
 | **Inkling 2 Mini** | 32 GB | Thinking Machines' 26B mixture of experts, 3.4B active per token; context up to 1M tokens where memory allows | `inkling` | SWE-bench Verified 79.2, Terminal-Bench 2.1 71.6 |
+| **Ornith-1.5** | 32 GB (35B), 96 GB (122B) | ornith-ai's coding models on Qwen3.5: mixtures of 256 experts, 8 active per token (about 3B for the 35B); first version | `ornith-35b`, `ornith-122b` | SWE-bench Verified 79.0 (35B), 84.5 (122B) |
 
 | name | weights | on disk | Mac memory | options | SWE-bench | Terminal-Bench 2.1 |
 |---|---|---|---|---|---|---|
@@ -76,6 +84,9 @@ By memory it picks `coder` (Qwen3.8-Flash-Next, 76 GB) from 96 GB, `27b-turbo` (
 | **Inkling 2 Mini** | | | | | | |
 | `inkling` | [Inkling 2 Mini](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit), dense 4-bit, experts NVFP4 / MXFP8 | 17 GB | 32 GB | prompt lookup; 1M context | Verified 79.2 ⁴ | 71.6 ⁴ |
 | `inkling-dspark` | [DSpark drafter](https://huggingface.co/thinkingmachines/Inkling-2-Mini) for `inkling` | 0.6 GB | | opt-in, `SAETTA_DSPARK=1` | | |
+| **Ornith-1.5** | | | | | | |
+| `ornith-35b` | [Ornith-1.5-35B-A3B](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-MLX-4bit), 256 experts, 8 active, 4-bit | 20 GB | 32 GB | prompt lookup | Verified 79.0 ⁶, Pro 59.6 ⁶ | 67.8 ⁶ |
+| `ornith-122b` | [Ornith-1.5-122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B-MLX-4bit), 256 experts, 8 active, 4-bit | 70 GB | 96 GB | prompt lookup | Verified 84.5 ⁶, Pro 76.9 ⁶ | 81.2 ⁶ |
 
 How to run each one:
 
@@ -96,6 +107,10 @@ saetta start code --pack 27b-8bit --lora-modules qwen3.8-pi=27b-pi
 saetta download inkling && saetta start code --pack inkling
 saetta download inkling-dspark && SAETTA_DSPARK=1 saetta start code --pack inkling
 
+# Ornith-1.5: the 35B-A3B (32 GB+) or the 122B (96 GB+); no draft head in these packs
+saetta download ornith-35b && saetta start code --pack ornith-35b
+saetta download ornith-122b && saetta start code --pack ornith-122b
+
 # Any Qwen3.8-27B GGUF, imported into a pack (the folder holds the model's config.json and tokenizer)
 saetta import my-finetune.gguf ~/Models/my-finetune && saetta start code --pack ~/Models/my-finetune
 
@@ -105,11 +120,16 @@ saetta code --model myprovider/my-model
 
 **Bold**: what `saetta download` picks by memory. The GGUF fine-tunes are converted on download ([GGUF import](docs/gguf-import.md)); LoRA adapters run in process ([LoRA](docs/lora.md)); Inkling's DSpark drafter is opt-in ([Choosing a model](docs/choosing-a-model.md)). A pack too big for this Mac is refused and the context is sized to the memory left (about 37K tokens with `27b-4bit` on 32 GB). Every model is checked layer by layer against a numpy reference built from the same weights.
 
-<sub>SWE-bench and Terminal-Bench are the publishers' scores for the full-precision model, each with its own harness, not measured by Saetta on these packs: ¹ [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF) (SWE-bench Verified, xhigh reasoning; the Coder against the full model), ² [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next); SWE-bench Pro with Claude Code, Terminal-Bench 2.1 with Terminus), ³ [harness-hub](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted) (the adapter under pi, SWE-bench Pro's hard 51 tasks; the base model scores 39.2 and 39.5 there). ⁴ [Thinking Machines](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (SWE-bench Verified with bash only, Terminal-Bench 2.1 with pi). ⁵ [Jackrong](https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash) publishes only its own local tests (an MMLU-Pro subset of 1,500 questions, 93.87; 9 of 9 runs of a 3-task coding-agent test). n/p: not published (Qwen publishes no Terminal-Bench score for Flash-Next; the fine-tunes publish none for either). Licenses: Flash-Next Qwen Community License 1.0; the others Apache-2.0. No weights are part of this repository.</sub>
+<sub>SWE-bench and Terminal-Bench are the publishers' scores for the full-precision model, each with its own harness, not measured by Saetta on these packs: ¹ [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF) (SWE-bench Verified, xhigh reasoning; the Coder against the full model), ² [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next); SWE-bench Pro with Claude Code, Terminal-Bench 2.1 with Terminus), ³ [harness-hub](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted) (the adapter under pi, SWE-bench Pro's hard 51 tasks; the base model scores 39.2 and 39.5 there). ⁴ [Thinking Machines](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (SWE-bench Verified with bash only, Terminal-Bench 2.1 with pi). ⁵ [Jackrong](https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash) publishes only its own local tests (an MMLU-Pro subset of 1,500 questions, 93.87; 9 of 9 runs of a 3-task coding-agent test). ⁶ [ornith-ai](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B) ([122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B); SWE-bench with OpenHands; Terminal-Bench 2.1 with Terminus-2 for the 35B, with Claude Code for the 122B). n/p: not published (Qwen publishes no Terminal-Bench score for Flash-Next; the fine-tunes publish none for either). Licenses: Flash-Next Qwen Community License 1.0; Ornith-1.5 MIT; the others Apache-2.0. No weights are part of this repository.</sub>
 
 ## The agent
 
 pi 1.5.2's tools, system prompt, `AGENTS.md`/`CLAUDE.md`, skills, prompt files, sessions and terminal UI, sharing pi's `~/.pi/agent` setup: each continues the other's sessions. Requests and session files match pi's byte for byte on 63 recorded scenarios, the interactive screens on 82, rpc mode on 12. Not supported: pi's TypeScript extensions, image input.
+
+<p align="center">
+  <img src="web/assets/code/tools.png" width="900" alt="Saetta Code fixes parseDuration in src/duration.ts with the edit tool, shows the diff, runs node --test: 5 pass, 0 fail">
+  <br><sub>Saetta Code edits a function, shows the diff and runs the tests, with the model in the same process.</sub>
+</p>
 
 ```sh
 saetta code -c                          # continue this folder's last session
@@ -124,7 +144,7 @@ saetta code --subagents                 # up to 3 child agents at once
 - **Parallel agents** share one loaded model ([Parallel agents](docs/parallel-agents.md)); **MCP** servers over stdio or HTTP with OAuth ([MCP](docs/mcp.md)).
 - **The terminal UI** is pi's, in C, with a footer showing the branch, the last turn's time and tok/s, and the model; `/monitor` shows the engine live. All commands: [Commands](docs/commands.md).
 
-<p align="center"><img src="web/assets/code/tools.png" width="900" alt="An edit of src/duration.ts shown as a diff, node --test with 5 tests passing, and the model's summary"></p>
+<p align="center"><img src="docs/assets/monitor.png" width="900" alt="/monitor: speed, GPU load, GPU memory, system RAM, prompt cache reuse, speculation, context and sessions, with the recent requests"></p>
 
 Coming next: commands confined to the project by macOS's Seatbelt.
 
@@ -146,7 +166,7 @@ Options, endpoints and environment variables: [Server](docs/server.md), [HTTP AP
 
 ## Build from source
 
-Needs full Xcode with the Metal Toolchain and Apple clang 21 or later (C23): `make`, then `make test`. See [Build from source](docs/build-from-source.md). `src/`: `code*.c` Saetta Code; `model.c` (Flash-Next), `dense.c` (27B), `inkling.c` (Inkling 2 Mini); `kernels/` Metal; `server.c`.
+Needs full Xcode with the Metal Toolchain and Apple clang 21 or later (C23): `make`, then `make test`. See [Build from source](docs/build-from-source.md). `src/`: `code*.c` Saetta Code; `model.c` (Flash-Next), `dense.c` (27B, and Ornith-1.5 through `ornith35b.c`, `ornith122b.c`), `inkling.c` (Inkling 2 Mini); `kernels/` Metal; `server.c`.
 
 ## License
 

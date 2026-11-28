@@ -265,7 +265,7 @@ The session from `user.login` expires; the server re-authenticates automatically
 ZABBIX_OLD_PASSWORD=your-password-here
 ```
 
-The `zabbix-utils` library this server uses refuses Zabbix below 6.0 by default; the version check is relaxed **only** for entries marked `legacy_auth`, never for token authentication.
+The `zabbix-utils` library this server uses refuses Zabbix below 6.0 by default; the version check is relaxed automatically **only** for entries marked `legacy_auth`. A token entry on Zabbix 5.4 needs `skip_version_check = true` set by the operator.
 
 #### MCP Authentication (optional)
 
@@ -1166,7 +1166,7 @@ All available options with detailed descriptions are in [`config.example.toml`](
 
 <table>
 <tr><th width="130">Section</th><th width="180">Parameter</th><th>Description</th></tr>
-<tr><td rowspan="16"><code>[server]</code></td><td><code>transport</code></td><td><code>"http"</code> (recommended), <code>"sse"</code>, or <code>"stdio"</code></td></tr>
+<tr><td rowspan="24"><code>[server]</code></td><td><code>transport</code></td><td><code>"http"</code> (recommended), <code>"sse"</code>, or <code>"stdio"</code></td></tr>
 <tr><td><code>host</code></td><td>HTTP bind address — <code>127.0.0.1</code> (localhost only) or <code>0.0.0.0</code> (all interfaces)</td></tr>
 <tr><td><code>port</code></td><td>HTTP port, 1–65535 (default: <code>8080</code>)</td></tr>
 <tr><td><code>public_url</code></td><td>External URL clients use to reach the server (e.g. <code>https://mcp.example.com:8080</code>). Used for OAuth discovery (<code>.well-known/oauth-protected-resource</code>) and the Client MCP Wizard. <strong>Required</strong> when <code>host = 0.0.0.0</code> and the server is behind a reverse proxy or exposed via a public DNS name — otherwise the server advertises the literal bind address and remote clients fail to follow the discovery URL. See <a href="#public-url-and-reverse-proxy-deployments">Public URL and reverse-proxy deployments</a> below.</td></tr>
@@ -1187,7 +1187,7 @@ All available options with detailed descriptions are in [`config.example.toml`](
 <tr><td><code>schema_constraints</code></td><td>State the same contract in the JSON Schema of <code>tools/list</code>: enums for <code>sortfield</code> / <code>sortorder</code>, <code>output</code> as <code>extend</code> / <code>count</code> or a list of the object's properties, <code>filter</code> / <code>search</code> / <code>extra_params</code> limited to the keys the method takes (default: <code>true</code>); set to <code>false</code> for plain <code>string</code> / <code>object</code> types, for a client that cannot digest <code>propertyNames</code></td></tr>
 <tr><td><code>reject_unknown_arguments</code></td><td>Refuse a tool call that carries an argument the tool does not have, and say where the value belongs (default: <code>true</code>). <code>false</code> drops such an argument and runs the rest of the call, as before v1.42 (a misspelt filter then returns every row); only for a client that adds keys of its own to every call</td></tr>
 <tr><td><code>register_write_tools</code></td><td>Register the write tools at all (default: <code>true</code>). <code>false</code> leaves every <code>*_create</code> / <code>*_update</code> / <code>*_delete</code> / mass tool, <code>action_prepare</code> / <code>action_confirm</code> and <code>zabbix_raw_api_call</code> out of the catalog, the set a read-only token never sees. Independent of this switch, a caller whose reachable servers are all <code>read_only</code> does not get the write tools listed (see <a href="#token-budget">Token Budget</a>)</td></tr>
-<tr><td><code>strip_write_params</code></td><td>Drop, before a create / update tool call, the keys the get tool returns but Zabbix refuses on write (read-only properties, nested row identifiers, <code>selectXxx</code> sub-objects), as measured per release (default: <code>true</code>); set to <code>false</code> to send every payload as-is. See <a href="#read-it-change-one-thing-write-it-back">Read it, change one thing, write it back</a></td></tr>
+<tr><td><code>strip_write_params</code></td><td>Drop, before a create / update tool call, the keys the get tool returns but Zabbix refuses on write (read-only properties, nested row identifiers, <code>selectXxx</code> sub-objects), as measured per release (default: <code>true</code>); set to <code>false</code> to send the measured keys as they are. The hand-written rules described in the section below (an action's operation IDs and escalation fields, a script's or a maintenance period's fields by type, a host's select echoes, a filter's <code>formula</code> / <code>formulaid</code>) apply either way. See <a href="#read-it-change-one-thing-write-it-back">Read it, change one thing, write it back</a></td></tr>
 <tr><td><code>response_max_chars</code></td><td>Maximum characters per tool response before truncation (default: <code>50000</code>, min: <code>5000</code>). Increase for template export workflows: <code>200000</code> for medium templates, <code>500000</code> for large built-in templates. See <a href="#token-budget">Token Budget</a></td></tr>
 <tr><td><code>timezone</code></td><td>Zone for the <code>&lt;field&gt;_local</code> output fields and for date-times sent without a zone - IANA name (<code>Europe/London</code>), <code>UTC</code> or <code>system</code>. Fallback for every Zabbix server; <code>[zabbix.&lt;name&gt;].timezone</code> and <code>[tokens.&lt;id&gt;].timezone</code> override it. Empty (default) = ask Zabbix. See <a href="#time-zones">Time zones</a></td></tr>
 <tr><td rowspan="8"><code>[zabbix.&lt;name&gt;]</code></td><td><code>url</code></td><td>Zabbix frontend URL (must start with <code>http://</code> or <code>https://</code>)</td></tr>
@@ -1301,9 +1301,4 @@ public_url = "https://mcp.example.com:8080"            # what clients actually u
 - Edit `config.toml` directly and restart the service.
 
 **Detecting a missing override:**
-- Startup banner — the `--- Security status ---` block in the application log shows a `Public URL: NOT SET` warning when `host` is a wildcard and no override is configured.
-- Admin portal — every page (Dashboard, Tokens, Settings, ...) shows a yellow banner until the override is set, with a one-click "Configure" button that scrolls to the field.
-
-## TLS / HTTPS
-
-The server supports native HTTPS via `tls_cert_file` and `tls_key_
+- Startup banner — the `--- Security status ---` block in the application log shows a `Public URL: 

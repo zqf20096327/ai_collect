@@ -26,10 +26,10 @@ High-throughput synthetic & pretraining dataset sifter in Rust and Python, power
 
 ```bash
 # Rust (any OS)
-cargo install jev-curate
+cargo install jev-curate --version 0.3.0-beta.1
 
 # Python (no Rust toolchain needed; wheels on PyPI)
-pip install jev-curate
+pip install --pre jev-curate
 
 # Set your TypeSafe AI key
 export TYPESAFE_API_KEY="your-api-key"
@@ -38,7 +38,7 @@ export TYPESAFE_API_KEY="your-api-key"
 jev-curate filter train.parquet \
   --preset reasoning-math \
   --model jev-latest \
-  --out ./output/ \
+  --out ./curated/ \
   --concurrency 32
 ```
 
@@ -48,9 +48,9 @@ Use `--dry-run` for host-side pre-filtering (`secret_scan` and sanity pruning) w
 
 | OS | Rust | Python |
 |---|---|---|
-| **Linux** | `cargo install jev-curate` or `gh release download` `tar.gz` | `pip install jev-curate` (manylinux wheel) |
-| **macOS** | `cargo install jev-curate` or `tar.gz` (`x86_64` + `arm64`) | `pip install jev-curate` (universal2 wheel) |
-| **Windows** | `cargo install jev-curate` or `zip` | `pip install jev-curate` (win wheel) |
+| **Linux** | `cargo install jev-curate --version 0.3.0-beta.1` or `gh release download` `tar.gz` | `pip install --pre jev-curate` (manylinux wheel) |
+| **macOS** | `cargo install jev-curate --version 0.3.0-beta.1` or `tar.gz` (`x86_64` + `arm64`) | `pip install --pre jev-curate` (universal2 wheel) |
+| **Windows** | `cargo install jev-curate --version 0.3.0-beta.1` or `zip` | `pip install --pre jev-curate` (win wheel) |
 
 From source (Python bindings via `maturin`):
 
@@ -67,6 +67,7 @@ curator = PyJevCurator(api_key="your-api-key", preset="reasoning-math")
 # Single row
 verdict = curator.filter_text("Let x=5... therefore...")  # -> {passed, rejection_reasons, scores, nouls}
 # Whole file -> ./curated/clean.jsonl + rejected.jsonl + errors.jsonl
+# Note: --format parquet, --resume, and --dry-run are CLI-only flags.
 stats = curator.filter_file("train.parquet", out="./curated")  # -> {passed, rejected, errors, total}
 ```
 
@@ -77,8 +78,8 @@ stats = curator.filter_file("train.parquet", out="./curated")  # -> {passed, rej
 `jev-curate filter` streams input rows and writes three separated outputs in `--out` (default `./curated/`):
 
 - `clean.jsonl` (or `clean.parquet` with `--format parquet`, preserving the input Arrow schema)
-- `rejected.jsonl` — rows that failed host sanity checks, `secret_scan`, or Jev rubric thresholds, with rejection reasons
-- `errors.jsonl` — rows that hit transport/API errors after retries, kept separate so clean/rejected counts stay exact
+- `rejected.jsonl`: rows that failed host sanity checks, `secret_scan`, or Jev rubric thresholds, with rejection reasons
+- `errors.jsonl`: rows that hit transport/API errors after retries, kept separate so clean/rejected counts stay exact
 
 ---
 
@@ -94,6 +95,28 @@ stats = curator.filter_file("train.parquet", out="./curated")  # -> {passed, rej
 - **Opt-in Parquet output (`--format parquet`)**: Preserves the input Arrow schema when writing clean records.
 - **Host-side `secret_scan` & sanity pruning**: Catches sensitive tokens and malformed/empty rows before any API request is sent.
 - **Zero rewriting**: Emits clean records verbatim without paraphrasing or altering mathematical formulas.
+
+### Custom YAML Rubric (`rubric.yaml`)
+
+```yaml
+name: custom-rigor
+description: Filter for grounded, non-circular answers
+questions:
+  is_circular:
+    type: noul
+    instructions: Does this contain circular reasoning?
+min_scores: {}
+reject_nouls:
+  is_circular: 0.7
+min_confidence: 0.5
+```
+
+### Architecture ("Why 444x cheaper?")
+
+- **Flow**: `Input → Host pre-filter (--dry-run) → Single-round-trip Jev fan-out → clean/rejected/errors`
+- **Zero-cost host pruning**: Empty/malformed rows and `secret_scan` hits are dropped locally before any API call.
+- **Single-round-trip fan-out**: All rubric questions per row are evaluated concurrently in one Jev request instead of N sequential LLM calls.
+- **Verbatim output**: Clean rows are streamed directly without rewriting, keeping token usage and latency minimal.
 
 ---
 
@@ -117,7 +140,6 @@ stats = curator.filter_file("train.parquet", out="./curated")  # -> {passed, rej
 - Added `--resume` support for resuming interrupted curation runs
 - Added `secret_scan` host-side pre-filtering
 - Bounded streaming pipeline improvements for controlled memory usage
-- `examples/bench_mock.rs --json` outputs pure valid JSON to stdout; updated `site/*.html` CLI snippets to `jev-curate filter <INPUT>`
 
 **v0.2.0** (2026-10-02): Bounded streaming pipeline with backpressure, `errors.jsonl` separation, 10s/90s timeouts with exponential backoff and 429/5xx handling, fail-closed confidence, `--model`/`JEV_MODEL` support, and `PyJevCurator` Python bindings. Full history in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -220,20 +242,19 @@ All tests run against an in-process mock server with zero live API credits in CI
 
 ## Limits and non-goals
 
-- **Not a generative rewriter**: `jev-curate` never paraphrases or re-generates text. Data is kept 100% verbatim.
+- **No rewriting**: `jev-curate` emits passing rows verbatim without paraphrasing or editing.
 - **Not a local vector DB**: No embeddings, no vector indices, zero PyTorch/CUDA runtime requirements.
-- **Not a generic web scraper**: Tailored strictly for structured datasets (Parquet, Arrow, JSONL).
+- **Not a generic web scraper**: Built for structured datasets (Parquet, Arrow, JSONL).
 
 ---
 
 ## Ecosystem & Author
 
-- [`jev-seo`](https://github.com/AkashPriyadarshii/jev-seo) — Free Rust SEO & GEO CLI with 19-tool MCP server
-- [`jev-superpowers`](https://github.com/AkashPriyadarshii/jev-superpowers) — Jev-gated agent engineering workflows
-- [`jev-curate`](https://github.com/AkashPriyadarshii/jev-curate) — High-throughput synthetic & pretraining dataset sifter
-- [`jev-git`](https://github.com/AkashPriyadarshii/jev-git) — Jev reflex gates for git
-- [`tdlib-android`](https://github.com/AkashPriyadarshii/tdlib-android) — Precompiled TDLib binaries for four Android ABIs
-- [`kharcha`](https://github.com/AkashPriyadarshii/kharcha) — Offline-first UPI expense tracker for Android
+- [`jev-seo`](https://github.com/AkashPriyadarshii/jev-seo): Free Rust SEO & GEO CLI with 19-tool MCP server
+- [`jev-superpowers`](https://github.com/AkashPriyadarshii/jev-superpowers): Jev-gated agent engineering workflows
+- [`jev-git`](https://github.com/AkashPriyadarshii/jev-git): Jev reflex gates for git
+- [`tdlib-android`](https://github.com/AkashPriyadarshii/tdlib-android): Precompiled TDLib binaries for four Android ABIs
+- [`kharcha`](https://github.com/AkashPriyadarshii/kharcha): Offline-first UPI expense tracker for Android
 
 **Author:** **Akash Priyadarshi** (Patna, Bihar, India) · [GitHub](https://github.com/AkashPriyadarshii) · [Portfolio](https://akashpriyadarshi.is-a.dev) · [Project page](https://akashpriyadarshi.is-a.dev/projects/jev-curate/) · [LinkedIn](https://linkedin.com/in/akashpriyadarshii) · [Resume](https://akashpriyadarshii.github.io/Resume/) · [X](https://x.com/Akash__ydv001) · [Threads](https://www.threads.net/@akash.priyadarshii) · [Instagram](https://www.instagram.com/akash.priyadarshii/) · [Reddit](https://reddit.com/user/akashpriyadarshii)
 

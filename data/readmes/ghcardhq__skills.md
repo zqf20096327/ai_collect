@@ -7,26 +7,25 @@
   </a>
 </p>
 
-# GitHubCard skills for Claude Code
+# GitHubCard skill
 
-A Claude Code plugin marketplace from [GitHubCard](https://githubcard.com). The
-`githubcard` plugin lets Claude create GitHub profile and repository cards and add
-them to README files, link previews and social posts.
+Create profile and repository cards from public GitHub data, customize their layout and add them
+to a README with your agent.
 
-It has two parts:
+## Install the skill
 
-- **Skill** (`skills/githubcard/SKILL.md`): when and how to make a card, how to
-  edit a layout, how to place it in a README, and what to do for each error code.
-  It drives the [`ghcard` CLI](https://github.com/ghcardhq/ghcard), run through
-  `npx` when it is not installed.
-- **MCP server**: a local stdio server from `@ghcardhq/ghcard`, so Claude can
-  call the same tools without a remote runtime dependency. For a hosted server,
-  configure [`githubcard-mcp`](https://github.com/ghcardhq/githubcard-mcp)
-  separately.
+```sh
+npx skills add https://github.com/ghcardhq/skills --skill githubcard
+```
 
-## Install
+Choose your agent when prompted. The skill uses the `ghcard` CLI and can use GitHubCard
+MCP tools when your agent has them configured. [Skill listing and audit](https://skills.sh/ghcardhq/skills/githubcard).
 
-```bash
+## Install the Claude Code plugin
+
+The plugin bundles the skill with the hosted MCP server at `https://githubcard.com/mcp`.
+
+```sh
 claude plugin marketplace add ghcardhq/skills
 claude plugin install githubcard@githubcard
 ```
@@ -35,7 +34,8 @@ Or inside Claude Code: `/plugin marketplace add ghcardhq/skills`, then
 `/plugin install githubcard@githubcard`.
 
 If you configure a **GitHubCard API key** when enabling the plugin, create a
-free one at [githubcard.com/dashboard](https://githubcard.com/dashboard). It is
+free one on the Dashboard page after signing in at
+[githubcard.com](https://githubcard.com). It is
 stored as a secret and sent only to `githubcard.com`. You can skip it and still
 browse templates, palettes, and components. Card creation needs the key.
 
@@ -45,16 +45,13 @@ Then ask Claude things like:
 >
 > Create a repo card for this project with a dark navy background.
 
-## Other agents
+## Put a card in a local README
 
-The skill is a plain [Agent Skills](https://agentskills.io) folder. To use it
-without the plugin, copy `plugins/githubcard/skills/githubcard` into your agent's
-skills directory, for example:
-
-```bash
-git clone --depth 1 https://github.com/ghcardhq/skills /tmp/ghcard-skills
-mkdir -p ~/.claude/skills && rsync -a /tmp/ghcard-skills/plugins/githubcard/skills/githubcard ~/.claude/skills/
-```
+| Entry point | How the file is updated |
+| --- | --- |
+| CLI | `ghcard create octocat --readme README.md` inserts or updates the marked block. |
+| Hosted MCP (including the Claude plugin) | `create_card` returns `embed.markdown`. Your agent's file editor can insert it. |
+| Local MCP | Start `ghcard mcp --allow-file-writes` to enable the optional `update_readme` tool. |
 
 For hosted or local MCP setup in Cursor, VS Code, Windsurf, Codex and other
 clients, see [ghcardhq/githubcard-mcp](https://github.com/ghcardhq/githubcard-mcp).

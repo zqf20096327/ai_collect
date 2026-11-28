@@ -26,7 +26,8 @@
 
 <p align="center">
   <a href="https://github.com/samugit83/redamon/stargazers"><img height="24" src="https://img.shields.io/github/stars/samugit83/redamon?style=flat&color=2E8B57&label=Stars" alt="GitHub Stars"/></a>
-  <img height="24" src="https://img.shields.io/badge/v7.10.1-release-2E8B57?style=flat" alt="Version 7.10.1"/>
+  <img height="24" src="https://img.shields.io/badge/v8.0.0-release-2E8B57?style=flat" alt="Version 8.0.0"/>
+  <a href="https://github.com/samugit83/redamon/wiki/White-Box-Mode"><img height="24" src="https://img.shields.io/badge/BLACK--BOX-WHITE--BOX-FFFFFF?style=flat&labelColor=000000" alt="Black-box and White-box testing"/></a>
   <img height="24" src="https://img.shields.io/badge/WARNING-SECURITY%20TOOL-B22222?style=flat" alt="Security Tool Warning"/>
   <img height="24" src="https://img.shields.io/badge/LICENSE-MIT-4169A1?style=flat" alt="MIT License"/>
   <img height="24" src="https://img.shields.io/badge/AI-AUTONOMOUS%20AGENT-6A5ACD?style=flat&logo=openai&logoColor=white" alt="AI Powered"/>
@@ -732,6 +733,14 @@ Path validation rejects every traversal trick (project-id injection, symlink esc
 
 > **Full operator manual** (every drawer feature, all 29 workspace tools, the auto-offload policy map, the four protected folders, fireteam coordination patterns via `fs_diff vs_last_read`, and the path-validation safety model): **[Agent Workspace wiki page](https://github.com/samugit83/redamon/wiki/Agent-Workspace)**.
 
+### White-Box Mode: The Agent Reads the Source Code
+
+Conversations are black-box by default: the agent knows only what it observes. Attach the target's source code to a project (**Project Settings → AI Agent → Source Code**: a folder of the project's workspace, or a github.com repository at a branch, tag or commit) and switch a conversation to **White-box** with the drawer's chip. RedAmon freezes the code into a read-only, signed snapshot, your agent model writes a **Code Intelligence Brief** (stack, routes, authentication, sinks, blind spots), and the agent gets twelve read-only code tools plus `code_analyst`, a sub-agent that answers one focused question with verified `file:line` citations.
+
+**Code is evidence, the live target is proof.** The agent reads the code to decide what to test, sends the smallest live request that checks it, and reports only what the target confirms; when the two disagree, the target wins and the agent investigates the divergence. White-box findings carry their **root cause in code** (file and line) to the Priority Board, the report and CypherFix, whose CodeFix agent starts its fix there. The snapshot sits outside every project folder, no sandbox or file tool reaches it, and a black-box conversation's prompt and tools stay byte-identical whether or not code is attached. A conversation switched after it has run is reported as **Grey-box**, and the switch never goes back. GitHub Enterprise Server repositories are not supported yet.
+
+> **[Wiki: White-Box Mode](https://github.com/samugit83/redamon/wiki/White-Box-Mode)**
+
 ### Fireteam: Parallel Specialist Sub-Agents
 
 The agent's most powerful execution mode. When an objective decomposes into **independent investigation angles** (auth surface, route map, header policy; or 5 candidate CVEs to triage in parallel), the root agent fans out into N **specialist sub-agents** that work concurrently inside the same backend, each running its own multi-step ReAct loop with a focused mission. This is RedAmon's implementation of the **Scatter-Gather ReAct (SG-ReAct)** architectural pattern: a root agent that decides when to fan out, a bounded fireteam of specialists that work in parallel, and a fan-in step that merges their findings back into a single consolidated worldview.
@@ -760,7 +769,9 @@ A **Neo4j knowledge graph**, the single source of truth for the target's attack 
 
 A persistent, evolutionary graph tracking everything the AI agent does: tool executions, discoveries, failures, and strategic decisions. Structured chain context replaces flat execution traces, improving agent efficiency by 25%+. Cross-session memory means the agent never starts from zero.
 
-> **[Wiki: EvoGraph](https://github.com/samugit83/redamon/wiki/EvoGraph-Attack-Chain-Evolution)** | **[Technical: README.AGENTIC_SYSTEM.md](docs/readmes/README.AGENTIC_SYSTEM.md#evograph-evolutive-attack-chain-graph)**
+What the agent confirms or exploits on a host recon already mapped does not stay in the chat: it becomes a finding of its own on the Priority Board, ranked beside the scanners' findings, fixed through CypherFix and counted in Insights and the report. Each flaw is one finding however many sessions see it, and it counts as proven only when the exploit or access actually succeeded.
+
+> **[Wiki: EvoGraph](https://github.com/samugit83/redamon/wiki/EvoGraph-Attack-Chain-Evolution)** | **[Wiki: Agent findings](https://github.com/samugit83/redamon/wiki/Priority-Board#findings-the-redamon-agent-found)** | **[Technical: README.AGENTIC_SYSTEM.md](docs/readmes/README.AGENTIC_SYSTEM.md#evograph-evolutive-attack-chain-graph)**
 
 ### Multi-Session Parallel Attack Chains
 
@@ -842,42 +853,5 @@ Detects known-malicious (`MAL-`) and known-vulnerable (`CVE`/`GHSA`) packages **
 
 ### Project Settings
 
-**Hundreds of configurable parameters** across 16 tabs controlling every tool's behavior, from scan modules to agent approval gates. Managed through the webapp UI; the generated **[Project Settings Registry](https://github.com/samugit83/redamon/wiki/Project-Settings-Registry)** lists every one with its meaning and the values it accepts.
+**Hundreds of configurable parameters** across 17 tabs controlling every tool's behavior, from scan modules to agent approval gates. Managed through the webapp UI; the generated **[Project Settings Registry](https://github.com/samugit83/redamon/wiki/Project-Settings-Registry)** lists every one with its meaning and the values it accepts.
 
-> **[Wiki: Project Settings Reference](https://github.com/samugit83/redamon/wiki/Project-Settings-Reference)**
-
-<p align="center">
-  <img src="docs/assets/settings.gif" alt="RedAmon Project Settings" width="100%"/>
-</p>
-
-### Identity & Access Management
-
-One instance for the whole team: a protected Root account, administrators and members, invited by link and disabled, reset or signed out everywhere when needed. Permission sets, per-account overrides and admin profiles decide what each person may do, and projects are shared at Read or Read + Write, with the owner's consent before anyone spends their credentials. Administrators run it all from **IAM** in the header, with every action in the audit log.
-
-> **[Wiki: Identity & Access Management](https://github.com/samugit83/redamon/wiki/Identity-and-Access-Management)**
-
-### Rules of Engagement (RoE)
-
-Upload a RoE document (PDF, TXT, MD, DOCX) to auto-configure project settings and enforce engagement constraints. Enforcement at both the recon pipeline (excluded hosts, rate limits, time windows) and AI agent (prompt injection, severity phase cap, tool restrictions) layers.
-
-> **[Wiki: Rules of Engagement](https://github.com/samugit83/redamon/wiki/Rules-of-Engagement)**
-
-### Insights Dashboard
-
-30+ interactive charts across 4 sections: attack chains & exploits, attack surface, vulnerabilities & CVE intelligence, and graph overview. All data pulled live from Neo4j and PostgreSQL.
-
-> **[Wiki: Insights Dashboard](https://github.com/samugit83/redamon/wiki/Insights-Dashboard)**
-
-<p align="center">
-  <img src="docs/assets/insights.gif" alt="RedAmon Insights Dashboard" width="100%"/>
-</p>
-
-### Target Guardrail
-
-LLM-based guardrail preventing targeting of unauthorized domains: blocks government sites, major tech companies, financial institutions, and social media platforms. Operates at both project creation and agent initialization. Government, military, educational, and international organization domains (`.gov`, `.mil`, `.edu`, `.int`) are permanently blocked by a deterministic hard guardrail that cannot be disabled.
-
-> **[Wiki: Creating a Project](https://github.com/samugit83/redamon/wiki/Creating-a-Project)**
-
-### Tool Confirmation
-
-Per-tool human-in-the-loop gate for dangerous operations. When enabled, the agent p

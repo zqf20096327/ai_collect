@@ -150,9 +150,9 @@ deployment sets `REVIEW_LEARNINGS_ENABLED=true`; otherwise the bot replies that
 learnings are off. `/learnings` lists up to 30 entries.
 
 **Pause.** While a PR is paused, pushes are not reviewed and mentions get no
-answer. `/review`, `/summary`, `/describe`, `/changelog`, `/add-docs`,
-`/improve` and `/generate-tests` reply with a short paused notice and do
-nothing else. `/help`, `/resolve`, `/resume` and the learnings commands keep
+answer. A push still dismisses an approval the bot gave an earlier commit.
+`/review`, `/summary`, `/describe`, `/changelog`, `/add-docs`, `/improve` and
+`/generate-tests` reply with a short paused notice and do nothing else. `/help`, `/resolve`, `/resume` and the learnings commands keep
 working.
 
 **Batching.** `/describe`, `/changelog`, `/add-docs`, `/improve` and
@@ -278,6 +278,16 @@ Create the GitHub App before starting the bot; its credentials go in `.env`.
      | java scripts/GenEnv.java --host <your-host>
    ```
 
+   For an app registered on another GitHub address, ask that GitHub for the
+   conversion and pass its web address, so the `.env` gets `GITHUB_URL`
+   (`gh` must be signed in there: `gh auth login --hostname <github-host>`).
+   The address must be `https`, or the script writes no `.env`:
+
+   ```bash
+   gh api --hostname <github-host> --method POST /app-manifests/<code>/conversions \
+     | java scripts/GenEnv.java --host <your-host> --github-url https://<github-host>
+   ```
+
 > Once the bot is running, `install.html` on its own URL
 > (`https://<your-host>/install.html`, or `http://localhost:8080/install.html`)
 > detects the URL and builds the manifest for you. It has the same two optional
@@ -325,7 +335,7 @@ bounds at boot while it is on.
 | `AI_MODEL` | Chat model name. It also selects the model's entry in the per-model settings and the pricing map. | `deepseek-chat` |
 | `GITHUB_APP_ID` | GitHub App ID, from the App's settings page. Required. | _(none)_ |
 | `GITHUB_PRIVATE_KEY` | GitHub App private key (PEM), on one line with each newline written as `\n`, unquoted. Required. | _(none)_ |
-| `GITHUB_WEBHOOK_SECRET` | The GitHub App's webhook secret, used to check each delivery's HMAC signature. Required. | _(none)_ |
+| `GITHUB_WEBHOOK_SECRET` | The GitHub App's webhook secret, used to check each delivery's HMAC signature. Required. Use a long random value; one shorter than 16 characters logs a warning at start. | _(none)_ |
 | `GITHUB_CLIENT_ID` | OAuth client ID for dashboard login, from the GitHub App's settings. Leave it and `GITHUB_CLIENT_SECRET` unset to disable login. | _(none)_ |
 | `GITHUB_CLIENT_SECRET` | OAuth client secret for dashboard login, from the GitHub App's settings. | _(none)_ |
 | `DASHBOARD_URL` | Public dashboard URL, used for the OAuth callback and the session links posted to GitHub. | `http://localhost:8080` |
@@ -379,8 +389,9 @@ would push past GitHub's size limit is posted without it.
 
 `REVIEW_SHOW_EVIDENCE=true` adds a **Basis** block under each finding's
 description on its inline or file-level comment: the path-scoped rules covering
-the file, the failing check the finding cites, what the second pass did with it,
-and the review learning that demoted it. A line is left out when the review has
+the file, the failing check the finding cites with up to three places where that
+check annotated the finding's file, what the second pass did with it, and the
+review learning that demoted it. A line is left out when the review has
 nothing for it. It says what the review had, not what the model was thinking, and
 makes no model call.
 
@@ -440,23 +451,38 @@ the bot bounds them without any setting:
 | Tokens one review may spend | `REVIEW_MAX_TOKENS_PER_REVIEW` | `1000000` | no ceiling |
 | Model calls in flight, whole process | `AI_MAX_CONCURRENT_CALLS` | `16` | no limit |
 
-- **Interval.** For this long after an automatic review of a PR is posted, a
-  push, a reopen or a repeated ready-for-review of that PR is skipped
-  (`reason=RATE_LIMITED`). A skipped event is not reviewed later: the next push
-  after the window, or a `/review`, reviews the PR. That is why the default is
-  short. A longer window saves more model spend and leaves more pushes without
-  a review or a check run on the new head. Marking a draft ready is reviewed
-  inside the window once per head commit, so converting a PR to draft and back
-  does not start another review of the same commit.
+- **Interval.** For this long after an automatic review of a PR is posted, no
+  other automatic review of that PR starts. A push inside the window is kept
+  instead of skipped: the bot holds the latest head and reviews it when the
+  window closes, so several pushes in a row cost one review. The cases where a
+  kept review does not run are listed below this list. A reopen or a repeated
+  ready-for-review of the commit that was just reviewed is skipped
+  (`reason=RATE_LIMITED`). A longer window saves more model spend and makes a
+  new head wait longer for its review and check run. Marking a draft ready is
+  reviewed inside the window once per head commit, so converting a PR to draft
+  and back does not start another review of the same commit.
 - **Per repository.** When four automatic reviews of a repository are running,
   the next ones wait for a slot, one per pull request, so a burst (a dependency
   bot opening a dozen pull requests) is reviewed a few at a time and nothing is
-  lost. Only past fifty waiting reviews is a new one skipped
-  (`reason=REPOSITORY_QUEUE_FULL`).
+  lost. Past fifty waiting reviews a new one is set aside and asks for a place
+  again every 30 seconds, for up to an hour. It is skipped
+  (`reason=REPOSITORY_QUEUE_FULL`) when the queue stayed full that long, or at
+  once when it cannot be set aside (see below).
 - **Manual commands.** `/review` and `/summary` need write access, so they
   ignore the interval, take no slot and never wait.
 
 These limits are kept in memory in the one bot process and reset on restart.
+A review still waiting for a window to close or for a place in the queue is
+forgotten by a restart; the next push or a `/review` reviews that PR. The bot
+keeps such a review for at most 10,000 pull requests at a time, counting one
+for an hour after it was first started. Past that, a push held back for another
+pull request is skipped at once, with `reason=RATE_LIMITED` for the window and
+`reason=REPOSITORY_QUEUE_FULL` for the queue. A kept review is also given up,
+and counted as skipped, when the same commit is still being turned away an hour
+after its first start, when the executor refuses it as it comes due, when the
+PR was paused while it waited, or when the PR was converted to a draft while it
+waited and drafts are skipped (`reason=DRAFT`; marking the PR ready reviews
+it).
 
 ### Dimension routing
 
@@ -683,33 +709,80 @@ organization-owned app), tick **Check suite** and **Status**, and save. The
 existing `Checks: Read & write` and `Commit statuses: Read` permissions cover
 both.
 
+### Earlier reviews that cannot be read
+
+A follow-up review checks what the earlier reviews of the pull request raised,
+using the results the bot stored for them. If results are stored and none of
+them can be read, the bot cannot tell what is still open, so a review that
+finds nothing ends as `COMMENT` instead of `APPROVE`. The summary, the review
+body and the check run say why, and the bot logs a warning. A first review is
+not affected, and neither is a pull request with at least one earlier review
+the bot can read, including one that found nothing. The held review is stored
+like any other, so the next review has a readable one to work from; check the
+earlier review threads yourself before merging.
+
 ### Withdrawing an earlier approval
 
-GitHub keeps counting a reviewer's approval after the same reviewer posts a
-later `COMMENT` review. So when a review does not end in an approval, the bot
+The bot approves one commit. When commits are pushed to a pull request it
+approved, it dismisses that approval at once, with a message saying that
+commits were pushed after it and naming the new head as not reviewed yet. This
+happens on the push itself, with no model call, whether or not the new head
+will be reviewed: it also covers a draft, a pull request a label, author or
+branch setting excludes, a paused one, and a push the rate window or a full
+queue holds back. If the review of the new head approves, the bot approves
+again, so a pull request that stays clean shows a dismissal followed by a new
+approval for each push. A force-push back to the commit the bot approved
+dismisses nothing while that approval stands.
+
+GitHub also keeps counting a reviewer's approval after the same reviewer posts
+a later `COMMENT` review. So when a review does not end in an approval, the bot
 first dismisses every approval it still has on the pull request, with a message
 naming the head it just reviewed. This covers a review with findings, one with
-an earlier finding still open, a CI hold and a partly reviewed diff. Only the
-bot's own approvals are dismissed, never a person's or another app's, and a
-review that approves again dismisses nothing. An approval held on CI is
-dismissed too and comes back when the checks turn green.
+an earlier finding still open, a CI hold and a partly reviewed diff. An
+approval held on CI is dismissed too and comes back when the checks turn green.
+
+Only the bot's own approvals are dismissed, never a person's or another app's,
+and a review that approves again dismisses nothing.
 
 The call needs the `Pull requests: Read & write` permission the App already
 has. On a protected branch, GitHub's API reference says the caller must also be
 a repository administrator or on the rule's "Restrict who can dismiss pull
 request reviews" list, so GitHub may refuse the dismissal there. The bot then
-logs a warning naming the review, posts its own review as usual, and the old
-approval stays until someone dismisses it. If you see that warning, add the App
-to the rule's list.
+logs a warning naming the review, goes on to review the new head as usual, and
+the old approval stays until someone dismisses it. If you see that warning, add the App
+to the rule's list. A dismissal that fails for another reason (a timeout, a
+rate limit, a review GitHub no longer has) is logged with a warning that says
+so, and the bot goes on to its older approvals.
 
-The approval is withdrawn when a review finishes, not when commits are pushed,
-and not at all when no review runs for the new head (a draft, a label or path
-skip, a paused bot, a failed run). Where the bot's approval counts towards a
-required review, also turn on "Dismiss stale pull request approvals when new
-commits are pushed" in the branch protection rule or ruleset, so GitHub drops
-it on the push itself.
+Each push costs one request that lists the pull request's reviews, one more
+that reads its head when the bot has an approval to withdraw, and one per
+approval dismissed. The dismissal runs after a review of the same pull request
+that is already in progress. The approval stays only when the bot cannot
+withdraw it: it never received the push event, it restarted before the queued
+dismissal ran, the repository's account was removed from
+`GITHUB_ALLOWED_ACCOUNTS` after the approval (its events are then ignored), it
+could not list the pull request's reviews (logged as a warning), or GitHub
+refused the dismissal. Reopening a pull request whose
+branch gained commits while it was closed dismisses the approval the same way.
+
+A dismissal on a push also makes the bot forget that it reviewed the approved
+commit within `AUTO_REVIEW_MIN_INTERVAL`. So if the branch is then moved back
+to that commit inside the window, the commit is reviewed again when the window
+closes and can be approved again, instead of being skipped as already reviewed.
+Where the bot's approval counts towards a required review, also turn on
+"Dismiss stale pull request approvals when new commits are pushed" in the
+branch protection rule or ruleset, so GitHub drops it on the push whatever
+happens to the bot.
 
 ### Summary comment
+
+The summary keeps its long sections folded: **Changes Overview**, **Changed
+Files** and **Previous Findings Status** open on a click, with their counts in
+the line you click, and so does **Risk Assessment** when there is no critical or
+high finding. A line above the folded file table names its first files. The key
+findings and the checks that are not green are never folded, and a green CI adds
+no section. Set `REVIEW_SUMMARY_COLLAPSE_ENABLED=false` to keep every section
+open.
 
 With `REVIEW_AGENT_NEXT_STEPS_ENABLED` on, the summary also carries a short
 **Agent next steps** block at the top (under the heading, above the overview): head SHA and
@@ -739,14 +812,17 @@ findings: `<!-- thrillhousebot:findings v=1 [...] -->`. Each entry gives the
 finding's `key` (the one in its thread marker), `file`, `line`, `risk`,
 `confidence`, `status` (`open`), `thread`, `hasSuggestion` and `carried` (open
 since an earlier review), most severe first. `thread` is `true` when the review
-is set to open an inline thread for the finding: it posts inline, its file is
-part of the pull request and it is within the per-run comment cap. It is
-`false` for a finding listed under "Things to double-check", on a file outside
-the pull request, or past the cap. The summary is written before the review
-posts, so a thread GitHub then refuses still reads `true`; the review body lists
-that finding. The cap counts threads that landed, so after a refusal a finding
-past the cap can still get a thread while it reads `false`. An empty list is `[]`. The list stops at 100 entries or 16,000
-characters, and `omitted=N` after `v=1` counts the entries left out. It contains no model-written text.
+opens an inline thread for the finding: it posts inline, its file is part of the
+pull request and it is within the per-run comment cap. It is `false` for a
+finding listed under "Things to double-check", on a file outside the pull
+request, past the cap, or whose thread GitHub refused; the review body lists a
+refused finding. The summary is written before the review posts, so the line
+first holds the threads the review expects, and the bot edits it once the review
+has posted if GitHub refused a thread or a refusal let a finding past the cap
+take the freed slot. For a finding carried from an earlier review it says only
+that the finding is one that posts inline. An empty list is `[]`. The list stops
+at 100 entries or 16,000 characters, and `omitted=N` after `v=1` counts the
+entries left out. It contains no model-written text.
 
 The risk counts, Key Findings and "Things to double-check" cover the round's
 new findings and every earlier finding still open, each listed once and marked
@@ -1125,14 +1201,24 @@ finding is not raised again while the rule matches the same content (same file,
 title and anchor, and for a secret the same line). A secret finding ends with a
 hidden `thrillhousebot:scan-content` marker holding the first eight hex digits
 of an HMAC-SHA-256 of the flagged line (for a private key, its block), keyed
-from `GITHUB_WEBHOOK_SECRET`, which is how a later round tells a new value with
+from `GITHUB_PRIVATE_KEY`, which is how a later round tells a new value with
 the same prefix and length from the declined one. The key means a reader of the
-pull request cannot test a guessed value against the marker. The same secret
-gives the same marker across rounds and restarts; changing the webhook secret
+pull request cannot test a guessed value against the marker. The same App
+private key gives the same marker across rounds and restarts; replacing it
 makes each declined secret finding come back once, and the next decline stores
-the new marker. A decline recorded under the unkeyed marker of 0.7.0 keeps
-matching its line. A new value, or any other change to the line apart from
-leading and trailing whitespace, is raised again. A secret finding declined
+the new marker. A GitHub App can hold several private keys; instances that
+share a database must be given the same one, for the same reason. Before 0.9.4
+the marker was keyed from `GITHUB_WEBHOOK_SECRET`. A decline recorded under
+such a marker keeps matching its line while the webhook secret stays the same.
+From 0.9.4 the marker also names the scheme it was made under (`v2:` before the
+digits), and a stored marker is compared only under the scheme it names. The
+marker of 0.7.0 was not keyed, so anyone could compute it for a line of their
+choosing; it is no longer compared, and a secret finding declined on 0.7.0 comes
+back once. Those older markers stay in the comments they were posted in, and a
+short webhook secret can be guessed from them, so replace a short one (see
+"Startup checks" below). A new
+value, or any other change to the line apart from leading and trailing
+whitespace, is raised again. A secret finding declined
 before 0.7.0 has no fingerprint, so its decline holds only until the head moves;
 it is then raised once more, with the marker.
 
@@ -1420,12 +1506,12 @@ PR title is sent. `NOTIFICATIONS_WEBHOOK_INCLUDE_CONTENT=true` adds
 first, each with `severity`, `file`, `line` and `title`); descriptions and code
 are never sent. `session_url` is built from `DASHBOARD_URL`.
 
-`NOTIFICATIONS_WEBHOOK_INCLUDE_OPEN_FINDINGS=true` adds `review.openFindings`
+`NOTIFICATIONS_WEBHOOK_INCLUDE_OPEN_FINDINGS=true` adds `review.open_findings`
 to the `json` format, with or without content: every finding still open on the pull request, including ones carried from earlier
 rounds, as the summary comment's findings manifest lists them.
 
 ```json
-"openFindings": {
+"open_findings": {
   "v": 1,
   "entries": [
     { "key": "1a2b3c4d", "file": "src/A.java", "line": 12, "risk": "high",
@@ -1473,7 +1559,11 @@ only at a receiver you trust with the metadata above.
 The app checks its configuration at startup and fails fast, naming every
 problem in one message, when `GITHUB_APP_ID`, `GITHUB_PRIVATE_KEY`,
 `GITHUB_WEBHOOK_SECRET` or `AI_API_KEY` is missing, or the private key is not a
-valid PEM RSA key. Dashboard OAuth is optional: with `GITHUB_CLIENT_ID` and
+valid PEM RSA key. A `GITHUB_WEBHOOK_SECRET` shorter than 16 characters does not
+stop the start; it logs a warning, because whoever finds the secret out can
+send deliveries the bot accepts as GitHub's. Generate one with
+`openssl rand -hex 32`, set it in the GitHub App's settings and in the bot's
+environment, then restart. Dashboard OAuth is optional: with `GITHUB_CLIENT_ID` and
 `GITHUB_CLIENT_SECRET` unset, dashboard login is disabled.
 
 ### Cost tracking
@@ -1560,123 +1650,4 @@ Add a `.github/thrillhousebot.md` file to a repository to guide its reviews:
 
 ```markdown
 ## Review Priorities
-1. Payment calculations must be exact; flag any floating-point usage
-2. All DB queries must use the repository pattern, never raw SQL
-
-## Known Gotchas
-- The `price` field in Product is in cents, not dollars
-```
-
-Fallback chain: `.github/thrillhousebot.md` → `.github/copilot-instructions.md` → `CLAUDE.md` → `AGENTS.md` → `AGENT.md`
-
-<!-- docs:repository-configuration:start -->
-## Repository configuration
-
-The instructions file (`.github/thrillhousebot.md`) is prose for the model.
-Structured settings go in an optional `.github/thrillhousebot.yml` (or `.yaml`).
-They are kept apart because the instructions fallback may land on a file owned by
-another tool, and that whole file reaches the model as untrusted prose.
-
-```yaml
-review:
-  # Extra paths this repository never wants reviewed, on top of the deployment default.
-  ignored-files:
-    - "docs/generated/**"
-    - "**/*.snap"
-    - "testdata/**"
-
-  # Review rules for one path only, on top of the prose in .github/thrillhousebot.md
-  # (which keeps applying everywhere).
-  path-instructions:
-    - path: "payments/**"
-      instructions: |
-        Money is handled in integer cents; flag any floating-point arithmetic.
-        Every state change must be idempotent under retry.
-    - path: "**/generated/**"
-      instructions: "Generated code: style and naming findings do not apply."
-
-  # Name of the workflow artifact holding this repository's JaCoCo XML coverage report.
-  # Only read when the deployment sets REVIEW_PATCH_COVERAGE_ENABLED=true.
-  coverage-artifact: "coverage-report"
-```
-
-**Ignore list: deployment list plus repository list.** A file is skipped if it
-matches the deployment's `thrillhousebot.review.ignored-files` or a glob the
-repository declares. A repository can take more files out of review but never
-put back one the deployment excludes. A repository with no config file gets the
-deployment list unchanged.
-
-**Globs are gitignore-style**, with the same meaning as in a root `.gitignore`,
-here and in the deployment setting:
-
-| Pattern | Matches |
-|---|---|
-| `build/` | everything under any directory named `build`, at any depth |
-| `vendor` | a file or directory called `vendor` at any depth, and its tree |
-| `*.lock` | every lockfile at any depth |
-| `generated/**` | the top-level `generated` tree only (a pattern with a `/` is anchored to the root) |
-| `**/generated/**` | a `generated` tree at any depth |
-| `/Makefile` | only the root `Makefile` |
-| `**/*.{js,ts}` | brace alternation, in the YAML form |
-
-`*` never crosses a `/`; use `**` to span directories. Negation (`!path`) is not
-supported and is dropped with a warning, since nothing may put back an excluded
-file. A glob longer than 500 characters is dropped with a warning too, like one
-that cannot be parsed. A glob that matched no file in the PR is named in the
-review summary, so a declaration that does nothing is visible.
-
-**Review rules: global instructions plus every matching path scope.** The prose
-in `.github/thrillhousebot.md` (or whichever file the fallback lands on) applies
-to every file. Each `path-instructions` scope whose glob matches a changed file
-adds its rules for that file only; the model sees each scope next to the files it
-governs, so `payments/` rules never reach generated code. Scopes may overlap: a
-file matching two gets both, in declaration order, and a scope wins over the
-global instructions for its own files. A scope matching nothing in the PR is not
-sent, and ignored files are never scoped. Path globs use the same syntax and
-matcher as `ignored-files`.
-
-**Patch coverage needs a named report.** The bot never builds the PR, so it
-cannot measure coverage itself. When the deployment sets
-`REVIEW_PATCH_COVERAGE_ENABLED=true` and the repository names an artifact here,
-each review looks for that artifact on a completed workflow run for the exact
-head commit, downloads it, and intersects the report's never-executed lines with
-the lines the diff adds. The reviewer gets a short list of uncovered changed
-lines and is told that changed logic nothing runs is reportable, and that a
-correctness claim about such a line must not be softened by "a test in this diff
-covers it". The workflow must upload the report:
-
-```yaml
-- run: ./mvnw clean test jacoco:report
-- uses: actions/upload-artifact@v7
-  with:
-    name: coverage-report          # must match review.coverage-artifact
-    path: target/site/jacoco/jacoco.xml
-```
-
-Only JaCoCo XML is understood. A repository that names no artifact gets the same
-review as before, and so does one whose run uploaded nothing by that name, whose
-artifact expired or failed to download, or whose report is in another format:
-the section is left out. Coverage is never inferred from the diff, a line's
-absence from the list is not evidence that a test covers it, and ignored files
-are never reported. Uploading the whole `target/site/jacoco/` tree is fine: only
-`.xml` entries count toward the 512-entry limit. An artifact the bot found but
-refused (more `.xml` entries than that, or more than 128 MB unpacked) is named
-in the summary's scope note.
-
-**Loading and limits.** The file is read from the default branch and cached for
-five minutes. YAML anchors, aliases and merge keys are resolved; an oversized or
-deeply nested document, or one built on a runaway alias expansion, is refused
-whole. Everything else fails soft: a missing file, invalid YAML, an unexpected
-shape, an uncompilable glob, a repeated key (the last value wins) or a malformed
-`path-instructions` entry is logged and skipped, and the deployment's ignore list
-and instructions stay in force. A read that fails for another reason than "no
-such file" (a 5xx, a rate limit) is retried on the next review. A repository may
-declare at most 25 scopes of at most 4000 characters each; the rest is dropped
-with a warning. Set `THRILLHOUSEBOT_REVIEW_REPO_CONFIG_ENABLED=false` to turn the
-whole mechanism off.
-<!-- docs:repository-configuration:end -->
-
-<!-- docs:pr-labels:start -->
-## PR labels
-
-With 
+1. Payment calculations must be exact; flag any

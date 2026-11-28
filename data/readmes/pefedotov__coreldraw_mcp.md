@@ -4,10 +4,22 @@
 
 [![docs](../../actions/workflows/docs.yml/badge.svg)](../../actions/workflows/docs.yml)
 
+**Fastest start — copy this into your agent:**
+
+```text
+Install the CorelDRAW MCP add-on from https://github.com/pefedotov/coreldraw_mcp/releases/latest
+(the MSI matching my CorelDRAW version, 26 or 27) and start CorelDRAW — the add-on starts the MCP
+endpoint with it. Then copy the three agent skills from
+https://github.com/pefedotov/coreldraw_mcp/tree/main/skills into my agent's skills directory (the
+MSI does not install them), read them, add http://127.0.0.1:8765/mcp as an MCP server in my client,
+and verify that GET /health returns ok. Then ask me what to draw.
+```
+
 Ask your AI agent to draw — and watch it draw in the CorelDRAW document you already have open.
-This add-on turns a running CorelDRAW Graphics Suite into a **Model Context Protocol (MCP)
-server**, so MiMoCode, Claude Desktop, Cursor, OpenCode or any other MCP client works with the
-real object model: shapes, text, fills, outlines, effects, layers, pages and export.
+This add-on turns a running CorelDRAW Graphics Suite or Technical Suite into a **Model Context
+Protocol (MCP) server**, so MiMoCode, Claude Desktop, Cursor, OpenCode or any other MCP client
+works with the real object model: shapes, text, fills, outlines, effects, layers, pages and
+export.
 
 ```
 MCP client  ──HTTP(loopback)──▶  CorelDRAW.exe (add-on)  ──VGCore COM──▶  drawing
@@ -45,9 +57,11 @@ application's object model instead of faking clicks.
    recognised publisher) and UAC (the add-on installs per machine). Both are expected; details in
    [`docs/installing.md`](docs/installing.md#what-you-will-see-before-the-installer-starts).
    No package published yet, or you prefer to build locally? See [Building](#building).
-2. **Start CorelDRAW** and open **Window ▸ Dockers ▸ Corel MCP** (or **Tools ▸ Corel MCP**). A
-   docker is CorelDRAW's name for a docked panel — nothing to do with the container runtime. The
-   panel must report `running`; opening it is what starts the server.
+2. **Start CorelDRAW.** The add-on starts the server as CorelDRAW loads it (`AutoStart`, default
+   `true`). The **Corel MCP** docker (**Window ▸ Dockers ▸ Corel MCP**, or **Tools ▸ Corel MCP**)
+   shows the status and the tool list, and opening it is optional — a docker is CorelDRAW's name
+   for a docked panel, nothing to do with the container runtime. If `AutoStart` is off, open the
+   docker and press **Start**.
 3. **Point your client at the endpoint.** Most clients need only the URL:
 
    ```json
@@ -65,11 +79,15 @@ application's object model instead of faking clicks.
 The endpoint is `http://127.0.0.1:8765/mcp`; `GET /health` returns `ok`. If nothing connects, the
 log says where it stopped — see [When something goes wrong](#when-something-goes-wrong).
 
+The MSI installs the add-on only. The three agent skills in [`skills/`](skills/) teach a client the
+selector rules, the toolbox limits and the export formats; if your client supports skills (Claude
+Code and compatible), copy that folder into its skills directory.
+
 ## Will this work for me?
 
 | | |
 |---|---|
-| Application | CorelDRAW Graphics Suite **2025 (26)** or **2026 (27)** |
+| Application | CorelDRAW Graphics Suite or Technical Suite **2025 (26)** or **2026 (27)** |
 | OS | Windows |
 | Rights | administrator, to install — the add-on lives under `Program Files` |
 | Client | anything that speaks MCP Streamable HTTP, or a stdio bridge |
@@ -134,7 +152,7 @@ the items the object model cannot reach — in [`docs/tools.md`](docs/tools.md).
 
 ## Configuration
 
-`config.json` sits next to `CorelMcp.dll` in
+`config.json` sits next to `CorelMcp.CorelAddon` in
 `<CorelDRAW>\Programs64\Addons\CorelMcp\`:
 
 | Field | Default | Meaning |
@@ -142,13 +160,17 @@ the items the object model cannot reach — in [`docs/tools.md`](docs/tools.md).
 | `Port` | `8765` | TCP port of the endpoint |
 | `BindAddress` | `127.0.0.1` | loopback only — do not widen it without `AuthToken` |
 | `AutoStart` | `true` | start the server when the add-on loads |
+| `CheckForUpdates` | `true` | check GitHub for a newer release when the docker opens |
 | `AuthToken` | `""` | when set, requests must send `Authorization: Bearer <token>` |
 | `MaxBodyBytes` | `4194304` | reject larger request bodies |
 | `AllowedRoots` | `""` | directories that file-path arguments may point at; empty means no restriction |
 | `DisabledTools` | `""` | tool names hidden from `tools/list` and rejected by `tools/call` |
 
-The **Tools** button edits `DisabledTools` and applies it to the running server at once. Other
-changes take effect on the next server start (toggle **Stop/Start**, or restart CorelDRAW).
+The **Tools** button edits `DisabledTools` and applies it to the running server at once. The
+**Check updates** button asks GitHub for a newer release; when one exists, the panel names it and
+downloads the MSI for your CorelDRAW version only after you confirm. The installer closes CorelDRAW
+to replace the running add-on, so save your work first. Other changes take effect on the next
+server start (toggle **Stop/Start**, or restart CorelDRAW).
 [`docs/client-config.md`](docs/client-config.md) owns the details, including how each client is
 configured.
 
@@ -166,8 +188,10 @@ src/CorelMcpAddon/          the add-on
   Ui/                       the docked panel
 src/CorelMcpAddon.Tests/    xUnit tests — pure unit tests, no CorelDRAW required
 skills/                     three agent skills (setup, drawing, export): the rules a
-                            client's model needs to drive the tools correctly
-docs/                       installing, client config, toolbox coverage, doc checker
+                            client's model needs to drive the tools correctly, incl. the
+                            generated tool catalogue with every tool's required arguments
+docs/                       installing, client config, toolbox coverage, tools/list
+                            snapshot, doc checker
 installer/                  WiX definition, build and signing script, EULA, version.txt
 deploy/install.ps1          development deploy
 .github/                    CI, security policy, contributing guide, issue forms
@@ -209,8 +233,11 @@ request. What does run automatically — on pushes to `main` and on every pull r
 runner — is `docs/check-docs.ps1`: the two READMEs stay in step, every relative link and anchor
 resolves, no tool count is hard-coded in prose, every tool cited in `docs/tools.md` is a registered
 one, every field of `config.json` is in the configuration table, the version in
-`installer/version.txt` has a CHANGELOG section, and every registered tool is described in
-`skills/`. `build-msi.ps1` bumps the patch version itself, and only after a successful build.
+`installer/version.txt` has a CHANGELOG section, every registered tool is described in
+`skills/` — and the tool catalogue there carries the required arguments of every one of them, with
+`docs/tools-list.json` and the catalogue itself regenerated (`docs/dump-tools.ps1`,
+`docs/generate-tool-catalog.ps1`) whenever a tool changes. `build-msi.ps1` bumps the patch version
+itself, and only after a successful build.
 Setup and contribution rules: [`CONTRIBUTING.md`](.github/CONTRIBUTING.md).
 
 ## Known quirks
@@ -234,7 +261,7 @@ Worth knowing before you script against the API — the reasoning, and the rest 
 | Nothing connects, panel says `running` | Check the port: `config.json` `Port`, then `GET http://127.0.0.1:8765/health`. |
 | `Failed to bind to address` | Port already in use — change `Port` and restart the server. |
 | A tool answers "no active document" | Create or open a document first. |
-| Anything else | Read the log. It is written next to the add-on (`corelmcp.log`) when that folder is writable, and the fallback is `%LOCALAPPDATA%\CorelMcp\corelmcp.log` — which is what an MSI install always gets, because `Program Files` is not writable for a non-elevated CorelDRAW. `server_status` reports the path in use (`logPath`), and the panel's **Log** pane shows the same lines. |
+| Anything else | Read the log. It is written next to the add-on (`corelmcp.log`) when that folder is writable, and the fallback is `%LOCALAPPDATA%\CorelMcp\corelmcp.log` — which is what an MSI install always gets, because `Program Files` is not writable for a non-elevated CorelDRAW. `server_status` reports the path in use (`logPath`), and the panel's **Log** pane shows the same lines — select any part of it and copy it. |
 
 Longer table, plus installation problems: [`docs/client-config.md`](docs/client-config.md#troubleshooting)
 and [`docs/installing.md`](docs/installing.md).
@@ -257,7 +284,7 @@ CorelDRAW to anyone on the network. Reporting a vulnerability: [`SECURITY.md`](.
 - [`docs/installing.md`](docs/installing.md) — MSI, SmartScreen and UAC prompts, deployment, packaging internals
 - [`docs/client-config.md`](docs/client-config.md) — connecting clients, `config.json`, tool groups, troubleshooting
 - [`docs/tools.md`](docs/tools.md) — toolbox coverage checklist (`[x]` implemented, `[~]` not reachable through the object model)
-- [`skills/`](skills/) — agent-facing instructions: connecting, drawing rules, export and its formats
+- [`skills/`](skills/) — agent-facing instructions: connecting, drawing rules (with the generated catalogue of every tool and its required arguments), export and its formats
 - [`CHANGELOG.md`](CHANGELOG.md) — version history
 - [`CONTRIBUTING.md`](.github/CONTRIBUTING.md) — building, testing, adding a tool
 

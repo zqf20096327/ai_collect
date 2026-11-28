@@ -41,6 +41,32 @@
   </table>
 </div>
 
+## ✅ 投稿前打磨：先跑一遍机检，再让"审稿人"挑刺
+
+把**真实稿件文件**（`.tex` / `.md` / `.docx` / `.pdf`）交给它，它会按目标刊**已对照官网核实**的规则逐项检查，再走完整的投稿前流程：
+
+```bash
+/plugin marketplace add https://github.com/brycewang-stanford/awesome-journal-skills
+/plugin install research-toolkit-skills      # 投稿前全流程（自带预检脚本与已核实的各刊机读规则，`--list-venues` 可查）
+/plugin install jf-skills                    # 目标刊的深度包（以 JF 为例，提供该刊的审稿标准）
+```
+
+```text
+用 rt-submission-readiness 检查 paper.pdf，下周投 Journal of Finance。
+```
+
+第 0 步是**确定性预检**（也可以直接在仓库里运行：`python3 tools/preflight.py paper.pdf --venue "Journal of Finance"`），检查以下几类问题，每条结论都附位置与负责修复的 skill：
+
+- **篇幅**：摘要、字数、页数上限。
+- **匿名**：双盲稿中的作者信息、自我引用、致谢与基金号、非匿名代码链接、文件元数据。
+- **声明**：目标刊要求的全部声明。
+- **引用**：正文引用与参考文献一一对应（可加 `--online` 在 Crossref 上核验文献真实存在）。
+- **图表**：编号、交叉引用与标准误注释。
+- **数字**：摘要和引言里的数字能否在表格中找到。
+- **残留**：TODO 与修订痕迹。
+
+之后依次是九维打分卡、按该刊**真实审稿表**的独立审稿模拟（含专门剔除不公平意见的核验人）、论断—证据润色、按政策生成投稿信与声明，作者改完后**复检并给出差异**。效果用**植入缺陷基准**实测，并公开漏检项：[showcase/presubmission-benchmark](showcase/presubmission-benchmark/README.md)。
+
 <p align="center"><b>按 11 个主流学科板块覆盖</b></p>
 
 <ul>
@@ -362,7 +388,7 @@ python3 tools/match_venues.py --title "..." --abstract "..." \
         --discipline economics/labor --lane empirical --top 15
 ```
 
-评测打的就是这条命令走的同一段代码——1738 篇论文的 gold set 切成调参一半、报数一半，**只给标题**这种最苛刻的问法，留出集 recall@10 = 65.3%；贴上摘要（作者真正会做的事）是 71.9%，给对学科是 77.7%（[`eval/RESULTS.md`](shared-resources/journal-selection/eval/RESULTS.md)）。每本刊/会有**两套词表**：一套来自这个仓库自己写的流程散文，一套来自它实际发表过的文章标题——后者是 2026-08 新增的，只它一项就把标题检索从 46.7% 抬到 65.3%，并把「真实 venue 在任何深度都检索不到」的比例从 15% 压到 3.8%。检索只负责**给出该读哪几本**，投不投仍要打开每本刊自己的 pack 和 source-map 来判断。
+评测打的就是这条命令走的同一段代码——1738 篇论文的 gold set 切成调参一半、报数一半，**只给标题**这种最苛刻的问法，留出集 recall@10 = 65.7%；贴上摘要（作者真正会做的事）是 71.9%，给对学科是 77.7%（[`eval/RESULTS.md`](shared-resources/journal-selection/eval/RESULTS.md)）。每本刊/会有**两套词表**：一套来自这个仓库自己写的流程散文，一套来自它实际发表过的文章标题——后者是 2026-08 新增的，只它一项就把标题检索从 46.3% 抬到 65.7%，并把「真实 venue 在任何深度都检索不到」的比例从 15% 压到 3.8%。检索只负责**给出该读哪几本**，投不投仍要打开每本刊自己的 pack 和 source-map 来判断。
 
 定了阶梯还可以算账：`rt-ladder-ev` 把「先冲顶刊再降级」和「直接从第二档起投」换算成月数与最终发出去的概率——真正吃掉一年的是**顺序**，不是某一本刊。
 
@@ -626,4 +652,109 @@ python3 tools/match_venues.py --title "..." --abstract "..." \
 
 这个合集把 AI 会议放在最前面：NeurIPS、ICML、ICLR、AAAI、IJCAI、AISTATS、UAI、COLT、MLSys、KDD、CVPR、ACL、EMNLP、SIGIR、ICRA、CHI、SOSP、IEEE S&P、ICSE、PLDI、SIGMOD、STOC，以及 130+ 个其它 CS 会议。每个 profile 都是“会议 fit + 当年投稿要求核验清单”；deadline、页数、模板、AI 使用政策、artifact 规则、rebuttal 格式、camera-ready 要求等易变事实，必须以当前官方 CFP / author kit 为准。
 
-###
+### 计算机科学 · 中文期刊深度包
+
+面向 CCF 推荐中文科技期刊的**中文期刊**深度包（区别于上面的英文会议）：中文投审稿流程（初审→外审→复审→主编终审）、GB/T 7714 参考文献、中英文摘要与中图分类号(TP)、专题/专刊、稿酬或版面费等本土规范，均为**期刊而非会议**语义。
+
+| 期刊 | Pack | 覆盖 | 技能数 |
+|------|------|------|-------:|
+| **《计算机学报》** Chinese Journal of Computers (CJC) | [Chinese-Journal-of-Computers-Skills/](Chinese-Journal-of-Computers-Skills/) | CCF-A 计算机全学科综合旗舰月刊、原创长文传统、三审多轮修回、cjc.ict.ac.cn 网上投稿、GB/T 7714、中图分类号 TP、workflow 与选题定位 | 12 |
+| **《软件学报》** Journal of Software (JOS) | [Journal-of-Software-Skills/](Journal-of-Software-Skills/) | CCF-A 软件学科旗舰（软件工程/系统软件/PL/数据库/网络/安全）、ChinaSoft 联动专刊、初审→外审→复审→主编终审、中英文要素 + GB/T 7714、workflow 与选题定位 | 12 |
+| **《计算机研究与发展》** Journal of Computer Research and Development (JCRD) | [Journal-of-Computer-Research-and-Development-Skills/](Journal-of-Computer-Research-and-Development-Skills/) | CCF-A 计算机综合、以专题(客座编辑)组稿 + 综述与原创并重、双盲评审、crad.ict.ac.cn、workflow 与选题定位 | 12 |
+| **《自动化学报》** Acta Automatica Sinica (AAS) | [Acta-Automatica-Sinica-Skills/](Acta-Automatica-Sinica-Skills/) | 控制/模式识别/机器人/智能系统旗舰、双盲三审、作者承诺前置、中英文双语、稿酬制(非版面费)、aas-cn(ScholarOne)、workflow 与选题定位 | 12 |
+| **《中国科学：信息科学》** Scientia Sinica Informationis (SSI) | [Scientia-Sinica-Informationis-Skills/](Scientia-Sinica-Informationis-Skills/) | 国家级大信息学科综合旗舰(计算机+控制+通信+微电子)、评述/论文/快报四栏目、与英文姊妹刊 Science China Information Sciences 择一投稿、LaTeX、workflow 与选题定位 | 12 |
+| **《电子学报》** Acta Electronica Sinica (AES) | [Acta-Electronica-Sinica-Skills/](Acta-Electronica-Sinica-Skills/) | 电子信息学科旗舰(电子/信号/电路/电磁场/集成电路)、双盲多级评审、6 个月答复红线、与英文版 Chinese Journal of Electronics 分流、workflow 与选题定位 | 12 |
+| **《模式识别与人工智能》** Pattern Recognition and Artificial Intelligence (PR&AI) | [Pattern-Recognition-and-Artificial-Intelligence-Skills/](Pattern-Recognition-and-Artificial-Intelligence-Skills/) | AI 细分专业刊(模式识别/机器学习/CV/NLP/智能系统)、Magtech 投稿、18000–44000 字长文、官方 6 个月审稿口径、workflow 与选题定位 | 12 |
+| **《计算机辅助设计与图形学学报》** Journal of Computer-Aided Design & Computer Graphics (JCAD&CG) | [Journal-of-CAD-and-Computer-Graphics-Skills/](Journal-of-CAD-and-Computer-Graphics-Skills/) | CCF-A 图形/几何阵地(图形学/CAD/几何设计/可视化/VR/图像)、几何精度与渲染质量证据、jcad.cn、workflow 与选题定位 | 12 |
+| **《通信学报》** Journal on Communications (JOC) | [Journal-on-Communications-Skills/](Journal-on-Communications-Skills/) | 通信学科旗舰(通信理论/无线移动/网络/信息安全与密码/信号处理)、链路级/系统级仿真证据、CBPT 三审、workflow 与选题定位 | 12 |
+| **《计算机科学》** Computer Science journal (JSJKX) | [Computer-Science-Journal-Skills/](Computer-Science-Journal-Skills/) | 计算机全学科中文综合刊、栏目/专题活跃、单盲审稿、鼓励长文、jsjkx.com、明确为期刊而非会议、workflow 与选题定位 | 12 |
+
+### 工程与技术 · 中文期刊 —— 深度独立包
+
+| 封面 | 期刊 | Pack | 学科 | 技能数 |
+|:----:|------|------|------|-------:|
+| — | **《系统工程学报》** Journal of Systems Engineering | [Journal-of-Systems-Engineering-Skills/](Journal-of-Systems-Engineering-Skills/) | 系统工程 | 12 |
+
+### 社会科学 · 中文顶刊 —— 深度独立包
+
+| 封面 | 期刊 | Pack | 学科 | 技能数 |
+|:----:|------|------|------|-------:|
+| <a href="Economic-Research-Journal-Skills/"><img src="assets/covers/economic-research.png" alt="《经济研究》" width="56"></a> | **《经济研究》** | [Economic-Research-Journal-Skills/](Economic-Research-Journal-Skills/) | 经济学（中国 CSSCI 顶级） | 18 |
+| <a href="Journal-of-Management-World-Skills/"><img src="assets/covers/management-world.png" alt="《管理世界》" width="56"></a> | **《管理世界》** | [Journal-of-Management-World-Skills/](Journal-of-Management-World-Skills/) | 管理学 + 应用经济 | 11 |
+| <a href="Social-Sciences-in-China-Skills/"><img src="assets/covers/social-sciences-in-china.png" alt="《中国社会科学》" width="56"></a> | **《中国社会科学》** | [Social-Sciences-in-China-Skills/](Social-Sciences-in-China-Skills/) | 综合社科 | 11 |
+| <a href="China-Industrial-Economics-Skills/"><img src="assets/covers/china-industrial-economics.png" alt="《中国工业经济》" width="56"></a> | **《中国工业经济》** | [China-Industrial-Economics-Skills/](China-Industrial-Economics-Skills/) | 产业经济 | 13 |
+| <a href="Journal-of-Quantitative-and-Technological-Economics-Skills/"><img src="assets/covers/journal-of-quantitative-technological-economics.png" alt="《数量经济技术经济研究》" width="56"></a> | **《数量经济技术经济研究》** | [Journal-of-Quantitative-and-Technological-Economics-Skills/](Journal-of-Quantitative-and-Technological-Economics-Skills/) | 数量经济 | 13 |
+| <a href="Accounting-Research-Skills/"><img src="assets/covers/accounting-research.png" alt="《会计研究》" width="56"></a> | **《会计研究》** | [Accounting-Research-Skills/](Accounting-Research-Skills/) | 会计 | 13 |
+| <a href="China-Economic-Quarterly-Skills/"><img src="assets/covers/china-economic-quarterly.png" alt="《经济学(季刊)》" width="56"></a> | **《经济学(季刊)》** | [China-Economic-Quarterly-Skills/](China-Economic-Quarterly-Skills/) | 经济学 | 12 |
+| <a href="Journal-of-Financial-Research-Skills/"><img src="assets/covers/journal-of-financial-research.png" alt="《金融研究》" width="56"></a> | **《金融研究》** | [Journal-of-Financial-Research-Skills/](Journal-of-Financial-Research-Skills/) | 金融 | 12 |
+| <a href="Journal-of-World-Economy-Skills/"><img src="assets/covers/journal-of-world-economy.png" alt="《世界经济》" width="56"></a> | **《世界经济》** | [Journal-of-World-Economy-Skills/](Journal-of-World-Economy-Skills/) | 国际经济 | 12 |
+| <a href="Journal-of-Management-Sciences-in-China-Skills/"><img src="assets/covers/journal-of-management-sciences-china.png" alt="《管理科学学报》" width="56"></a> | **《管理科学学报》** | [Journal-of-Management-Sciences-in-China-Skills/](Journal-of-Management-Sciences-in-China-Skills/) | 管理科学 | 12 |
+| <a href="Nankai-Business-Review-Skills/"><img src="assets/covers/nankai-business-review.png" alt="《南开管理评论》" width="56"></a> | **《南开管理评论》** | [Nankai-Business-Review-Skills/](Nankai-Business-Review-Skills/) | 管理学 | 12 |
+| <a href="Sociological-Studies-Skills/"><img src="assets/covers/sociological-studies.png" alt="《社会学研究》" width="56"></a> | **《社会学研究》** | [Sociological-Studies-Skills/](Sociological-Studies-Skills/) | 社会学 | 12 |
+| <a href="China-Rural-Economy-Skills/"><img src="assets/covers/china-rural-economy.png" alt="《中国农村经济》" width="56"></a> | **《中国农村经济》** China Rural Economy | [China-Rural-Economy-Skills/](China-Rural-Economy-Skills/) | 农业与农村经济 | 12 |
+| <a href="Journal-of-Finance-and-Economics-Skills/"><img src="assets/covers/journal-of-finance-and-economics.png" alt="《财经研究》" width="56"></a> | **《财经研究》** Journal of Finance and Economics | [Journal-of-Finance-and-Economics-Skills/](Journal-of-Finance-and-Economics-Skills/) | 综合性经济与财经 | 12 |
+| <a href="Chinese-Public-Administration-Skills/"><img src="assets/covers/chinese-public-administration.png" alt="《中国行政管理》" width="56"></a> | **《中国行政管理》** Chinese Public Administration | [Chinese-Public-Administration-Skills/](Chinese-Public-Administration-Skills/) | 公共管理与治理 | 12 |
+| <a href="Finance-and-Trade-Economics-Skills/"><img src="Finance-and-Trade-Economics-Skills/assets/cover.svg" alt="《财贸经济》" width="56"></a> | **《财贸经济》** Finance & Trade Economics | [Finance-and-Trade-Economics-Skills/](Finance-and-Trade-Economics-Skills/) | 财政 · 金融 · 贸易 | 12 |
+| <a href="Chinese-Journal-of-Management-Science-Skills/"><img src="Chinese-Journal-of-Management-Science-Skills/assets/cover.svg" alt="《中国管理科学》" width="56"></a> | **《中国管理科学》** Chinese Journal of Management Science | [Chinese-Journal-of-Management-Science-Skills/](Chinese-Journal-of-Management-Science-Skills/) | 管理科学与工程 | 12 |
+
+### 社会科学 · 中文顶刊 —— 广度合集
+
+| 合集 | Pack | 覆盖 | 技能数 |
+|------|------|------|-------:|
+| **102 个中文社科期刊 profile** | [Chinese-SocialScience-Journal-Skills/](Chinese-SocialScience-Journal-Skills/) | 102 个期刊 skill + 1 个 router | 103 |
+
+<details open>
+<summary><b>🖼️ 点击展开：全部 102 本中文社科期刊封面墙</b>（按学科分组）</summary>
+
+<!-- COVER-GALLERY:cn-soc:START -->
+<p align="center"><sub>📚 <b>全部 102 本中文社科期刊封面</b> &mdash; 按学科分组</sub></p>
+
+<p align="center">
+  <a href="Chinese-SocialScience-Journal-Skills/skills/economic-research/"><img src="assets/covers/economic-research.png" alt="《经济研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/china-industrial-economics/"><img src="assets/covers/china-industrial-economics.png" alt="《中国工业经济》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-world-economy/"><img src="assets/covers/journal-of-world-economy.png" alt="《世界经济》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/china-economic-quarterly/"><img src="assets/covers/china-economic-quarterly.png" alt="《经济学(季刊)》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/asia-pacific-economic-review/"><img src="assets/covers/asia-pacific-economic-review.png" alt="《亚太经济》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/china-economic-studies/"><img src="assets/covers/china-economic-studies.png" alt="《中国经济问题》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/china-rural-economy/"><img src="assets/covers/china-rural-economy.png" alt="《中国农村经济》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/china-rural-survey/"><img src="assets/covers/china-rural-survey.png" alt="《中国农村观察》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/comparative-economic-and-social-systems/"><img src="assets/covers/comparative-economic-and-social-systems.png" alt="《经济社会体制比较》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/contemporary-economy-of-japan/"><img src="assets/covers/contemporary-economy-of-japan.png" alt="《现代日本经济》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/contemporary-finance-and-economics/"><img src="assets/covers/contemporary-finance-and-economics.png" alt="《当代财经》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/east-china-economic-management/"><img src="assets/covers/east-china-economic-management.png" alt="《华东经济管理》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/economic-aspects/"><img src="assets/covers/economic-aspects.png" alt="《经济纵横》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/economic-perspectives/"><img src="assets/covers/economic-perspectives.png" alt="《经济学动态》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/economic-problems/"><img src="assets/covers/economic-problems.png" alt="《经济问题》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/economic-review-cn/"><img src="assets/covers/economic-review-cn.png" alt="《经济评论》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/economic-science/"><img src="assets/covers/economic-science.png" alt="《经济科学》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/economic-theory-and-business-management/"><img src="assets/covers/economic-theory-and-business-management.png" alt="《经济理论与经济管理》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/economist-cn/"><img src="assets/covers/economist-cn.png" alt="《经济学家》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/finance-and-economics/"><img src="assets/covers/finance-and-economics.png" alt="《财经科学》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/finance-and-trade-economics/"><img src="assets/covers/finance-and-trade-economics.png" alt="《财贸经济》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/industrial-economics-research/"><img src="assets/covers/industrial-economics-research.png" alt="《产业经济研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/inquiry-into-economic-issues/"><img src="assets/covers/inquiry-into-economic-issues.png" alt="《经济问题探索》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/international-economic-review-cn/"><img src="assets/covers/international-economic-review-cn.png" alt="《国际经济评论》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/international-economics-and-trade-research/"><img src="assets/covers/international-economics-and-trade-research.png" alt="《国际经贸探索》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/issues-in-agricultural-economy/"><img src="assets/covers/issues-in-agricultural-economy.png" alt="《农业经济问题》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-agrotechnical-economics/"><img src="assets/covers/journal-of-agrotechnical-economics.png" alt="《农业技术经济》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-business-economics/"><img src="assets/covers/journal-of-business-economics.png" alt="《商业经济与管理》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-central-university-of-finance-and-economics/"><img src="assets/covers/journal-of-central-university-of-finance-and-economics.png" alt="《中央财经大学学报》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-finance-and-economics/"><img src="assets/covers/journal-of-finance-and-economics.png" alt="《财经研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-guangdong-university-of-finance-and-economics/"><img src="assets/covers/journal-of-guangdong-university-of-finance-and-economics.png" alt="《广东财经大学学报》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-international-trade/"><img src="assets/covers/journal-of-international-trade.png" alt="《国际贸易问题》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-jiangxi-university-of-finance-and-economics/"><img src="assets/covers/journal-of-jiangxi-university-of-finance-and-economics.png" alt="《江西财经大学学报》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-macro-quality-research/"><img src="assets/covers/journal-of-macro-quality-research.png" alt="《宏观质量研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-shanghai-university-of-finance-and-economics/"><img src="assets/covers/journal-of-shanghai-university-of-finance-and-economics.png" alt="《上海财经大学学报》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-shanxi-university-of-finance-and-economics/"><img src="assets/covers/journal-of-shanxi-university-of-finance-and-economics.png" alt="《山西财经大学学报》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/journal-of-zhongnan-university-of-economics-and-law/"><img src="assets/covers/journal-of-zhongnan-university-of-economics-and-law.png" alt="《中南财经政法大学学报》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/macroeconomics/"><img src="assets/covers/macroeconomics.png" alt="《宏观经济研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/modern-economic-research/"><img src="assets/covers/modern-economic-research.png" alt="《现代经济探讨》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/modern-economic-science/"><img src="assets/covers/modern-economic-science.png" alt="《当代经济科学》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/modern-finance-and-economics/"><img src="assets/covers/modern-finance-and-economics.png" alt="《现代财经（天津财经大学学报）》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/nankai-economic-studies/"><img src="assets/covers/nankai-economic-studies.png" alt="《南开经济研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/public-finance-research/"><img src="assets/covers/public-finance-research.png" alt="《财政研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/reform/"><img src="assets/covers/reform.png" alt="《改革》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/reform-of-economic-system/"><img src="assets/covers/reform-of-economic-system.png" alt="《经济体制改革》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/research-on-economics-and-management/"><img src="assets/covers/research-on-economics-and-management.png" alt="《经济与管理研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/research-on-financial-and-economic-issues/"><img src="assets/covers/research-on-financial-and-economic-issues.png" alt="《财经问题研究》" width="100"></a>
+  <a href="Chinese-SocialScience-Journal-Skills/skills/review-of-political-economy/"><img src="assets/covers/rev

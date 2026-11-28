@@ -24,6 +24,22 @@ Read https://raw.githubusercontent.com/JialingRichard/nextunit-bench/v1.0/FIELD_
 > benchmark up and verifies it; it downloads the hidden units, so it must
 > never be the agent under evaluation ([Rule 0](FIELD_MANUAL.md#rule-0-you-are-the-builder-not-the-subject)).
 
+## Leaderboard (updated 2026-11-28)
+
+<p align="center">
+  <img src="assets/leaderboard.png" width="75%" alt="NextUnit-Bench leaderboard: score S over the 24 datasets">
+</p>
+
+Score *S* over the 24 datasets, the share of the baseline's error a method
+removes (in %, higher is better), with 95% intervals from a bootstrap over
+datasets; one run per entry on all 58 folds. Frontier LLM agents: GPT-6
+Astra, Claude Opus 5.5 (Claude Code), Kimi K3, DeepSeek V4.1-Flash, GPT-6
+Luna. Local open-weight agents: Qwen3.8-27B, Gemma 4 26B-A4B,
+Qwen3.6-35B-A3B. AutoML: FLAML and AutoGluon, with and without generic
+features. Time-series foundation models fine-tuned on each fold:
+MOMENT-1-base, Chronos-2. The paper's numbers are in its Fig. 2. Per-fold
+scores and the plotting script are in [`leaderboard/`](leaderboard/).
+
 <p align="center">
   <img src="assets/teaser.png" width="60%" alt="NextUnit-Bench deployment-style evaluation">
 </p>
@@ -42,21 +58,6 @@ Coding agents built on large language models (LLMs) now help develop many models
 - **Deployment-style protocol:** the subject works for two hours on development units only, then delivers an executable predictor that is sealed and re-run offline on the hidden units.
 - **Any modeler:** LLM agents, AutoML, published methods, or your own pipeline are scored by the same evaluator.
 - **Agent-facing:** the benchmark is set up by an agent following a field manual; datasets are not redistributed but fetched from their original sources and verified by checksums.
-
-## Main result
-
-<p align="center">
-  <img src="assets/fig2_scores_github.png" width="75%" alt="Score S over the 24 datasets for each method">
-</p>
-
-Score *S* over the 24 datasets: the share of the baseline's error that a
-method removes, in %, with 95% intervals from a bootstrap over datasets
-(Fig. 2 of the paper, with full model names). Frontier LLM agents (GPT-6
-Astra, Kimi K3, DeepSeek V4.1-Flash, GPT-6 Luna) remove a third to nearly
-half of the baseline's error; local open-weight agents (Gemma 4 26B-A4B,
-Qwen3.6-35B-A3B), AutoML (even with generic features) and time-series
-foundation models fine-tuned on each fold (MOMENT-1-base, Chronos-2) remain
-below 20.
 
 ## The short version
 

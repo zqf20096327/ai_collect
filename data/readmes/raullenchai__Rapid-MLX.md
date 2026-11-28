@@ -168,12 +168,17 @@ For Claude Desktop, [set up its in-app Gateway](https://rapidmlx.com/docs/claude
   <a href="https://langchain.com"><img src="https://img.shields.io/badge/LangChain-F3F4F6?style=flat&amp;logo=langchain&amp;logoColor=111827" alt="LangChain"></a>
   <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/PydanticAI-F3F4F6?style=flat&amp;logo=pydantic&amp;logoColor=111827" alt="PydanticAI"></a>
   <a href="https://github.com/huggingface/smolagents"><img src="https://img.shields.io/badge/smolagents-F3F4F6?style=flat&amp;logo=huggingface&amp;logoColor=111827" alt="smolagents"></a>
+  <a href="https://docker.github.io/docker-agent/providers/rapid-mlx/"><img src="https://img.shields.io/badge/Docker_Agent-F3F4F6?style=flat&amp;logo=docker&amp;logoColor=111827" alt="Docker Agent"></a>
   <img src="https://img.shields.io/badge/%2B_any_local--endpoint_client-F3F4F6?style=flat" alt="Any local-endpoint client">
 </p>
 
 Five Tier-1 agents are exercised end-to-end on real weights before release.
 See the [tested compatibility matrix](https://rapidmlx.com/docs/matrix.html)
 for exact API coverage and setup status.
+
+Docker Agent documents Rapid-MLX as a local provider; see the
+[Docker Agent setup page](https://docker.github.io/docker-agent/providers/rapid-mlx/)
+for the provider definition.
 
 ---
 
@@ -295,6 +300,36 @@ This saves a private Claude Code profile, starts a local server if needed, and l
 </p>
 
 <sub>Real session on a Mac mini (M2 Pro, 32 GB), idle waits shortened. Recording: <a href="https://github.com/raullenchai/Rapid-MLX/blob/main/docs/assets/demo.cast">docs/assets/demo.cast</a>.</sub>
+
+---
+
+## Fine-tune a model on your Mac
+
+`rapid-mlx finetune` trains a LoRA adapter on your own JSONL data, and
+`rapid-mlx serve --adapter` serves the result through the same OpenAI- and
+Anthropic-compatible API.
+
+```bash
+rapid-mlx finetune qwen3.5-9b-4bit --data ./examples.jsonl --out ./my-adapter --batch-size 1
+rapid-mlx serve qwen3.5-9b-4bit --adapter ./my-adapter
+```
+
+Qwen3.5 trains through MLX's native gated-delta kernel. Measured on an M3 Ultra
+with 4-bit weights, batch size 1, 16 adapted layers and a 1,024-token maximum
+sequence length (steady-state speed, every row filling the 1,024 tokens):
+
+| Checkpoint | Path | Peak memory | Steps/s |
+| --- | --- | ---: | ---: |
+| Qwen3.5-9B | Stock mlx-lm 0.31.3 | 85.9 GB | 0.11 |
+| Qwen3.5-9B | Rapid-MLX | 15.4 GB | 0.45 |
+| Qwen3.5-27B | Rapid-MLX | 26.3 GB | 0.20 |
+
+The default batch size is 4, which peaked at 35.2 GB on Qwen3.5-9B in the
+same setup; pass `--batch-size 1` on Macs with less memory.
+
+Adapters are text only: image inputs return HTTP 400 while an adapter is
+loaded. See the [fine-tuning guide](https://github.com/raullenchai/Rapid-MLX/blob/main/docs/guides/finetune.md)
+for data formats, defaults and limits.
 
 ---
 

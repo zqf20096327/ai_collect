@@ -563,6 +563,8 @@ bootcamp https://github.com/owner/repo --watch --watch-interval 60
 bootcamp https://github.com/owner/repo --watch --watch-force
 ```
 
+The polling interval must be a whole number of seconds from 1 to 2,147,483 (default: 30).
+
 Each regenerated kit records the updated commit in `summary.json` and
 `ANALYSIS_MANIFEST.json`, and cached phases use that commit identity. Local commits
 are detected even when upstream is unchanged; working-tree edits keep phase
@@ -652,13 +654,18 @@ bootcamp scan ./my-repo --baseline ./onboarding-baseline.json --check --min-scor
 
 # Allow at most 3 points of deterioration per score; retain machine-readable output
 bootcamp scan ./my-repo --baseline ./onboarding-baseline.json --check --max-regression 3 --json
+
+# Also fail when any individual readiness check gets worse
+bootcamp scan ./my-repo --baseline ./onboarding-baseline.json --check --check-readiness
 ```
 
 The tolerance is inclusive: a 3-point decline passes at 3, but a larger decline
 fails. Health, approachability and security regress when their scores decrease;
-onboarding risk regresses when it increases. Readiness status changes are shown
-for context; they do not independently fail the gate. Without `--check`, comparison
-is informational. `--max-regression` requires both `--baseline` and `--check` and
+onboarding risk regresses when it increases. By default, readiness check changes
+are informational. Add `--check-readiness` with both `--baseline` and `--check` to
+fail if any individual check worsens (pass to warn/fail, or warn to fail), even
+if its change is offset by other improvements or the numeric changes are within
+tolerance. Without `--check`, comparison is informational. `--max-regression` requires both `--baseline` and `--check` and
 accepts finite values from 0 to 100 (default 0). Use `--min-score 0` when only the
 regression gate is wanted.
 
@@ -666,7 +673,9 @@ JSON reports include `metadata` (schema version, analyzer release version, scan
 limit) and add `comparison` when a baseline is supplied. Each compared score has
 `before`, `after`, signed `delta`, nonnegative `regression` and
 `exceedsTolerance`; `comparison.regressed` summarizes the regression gate, not the
-absolute floor. Baselines must be regular UTF-8 JSON files no larger than 8 MiB,
+absolute floor. `comparison.readinessRegressed` reports whether any readiness
+check worsened, whether or not the readiness gate is enabled. Baselines must
+be regular UTF-8 JSON files no larger than 8 MiB,
 produced by the same analyzer release with the same `--max-files` setting and health
 check catalog. Old reports without metadata, malformed files and incompatible
 baselines are rejected rather than silently compared. Regenerate baselines after
@@ -711,6 +720,8 @@ corpus, including absolute local Git repository paths and pinned commit SHAs.
 ### Publishing a Generated Kit
 
 Use the publish command to inspect or apply generated files to a clean checkout.
+Apply requires a clean, full checkout. It refuses untracked changes and any index entry marked assume-unchanged or skip-worktree, including sparse checkouts with skipped entries.
+Existing kit destinations must be regular, non-hard-linked files tracked under the exact output name. Destinations ignored by Git are refused unless already tracked. These checks run before creating a branch or copying files.
 It previews the exact branch, files, and commit by default:
 
 ```bash
@@ -1248,6 +1259,9 @@ bootcamp cache prune --max-age 14
 # Clear the entire analysis cache
 bootcamp cache clear
 ```
+
+`--max-age` accepts finite, nonnegative days, including fractions such as `0.5`.
+Invalid values fail without removing any files.
 
 Bootcamp reuses the deps/security/impact analysis phases between runs; manage
 that cache here, or bypass it for a single run with `--no-cache`. `bootcamp

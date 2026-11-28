@@ -72,6 +72,7 @@ brushrouter gen "<prompt>" [options]
                         other routes ask for it in the prompt)
       --images <path>   Reference image for image-to-image (repeatable)
   -m, --model <id>      Pin a model for this call
+      --seed <int>      Optional integer seed for reproducible generation
       --dry-run         Print the route order that would be attempted, then stop
       --force           Overwrite --out instead of writing a new versioned file
       --json            Machine-readable output
@@ -90,6 +91,9 @@ br setup            # first-run auto-connect
 br login            # sign in to ChatGPT for the codex route (browser OAuth, no API key)
 br vendor gptweb2api  # install the browserless ChatGPT-web gateway binary
 br batch            # generate several prompts in parallel across backends
+br history          # inspect, search, prune, or clear generation history
+br replay [id|last] # replay a past generation with its prompt & seed (and optional overrides)
+br stats            # provider latency (avg/p50/p95), success rates, and spend/usage stats
 br init             # write a starter config
 br install          # add brushrouter to detected agent MCP configs
 br rules            # inject compact guidance into AGENTS.md / .cursorrules
@@ -101,12 +105,24 @@ br serve            # run as an MCP server on stdio
 
 `--images` only works on routes that accept it; `brushrouter providers` marks the ones that don't. Passing it to a route that can't is an error when you forced the provider, a warning when auto-routing picked it.
 
-| route | reference images |
-| --- | --- |
-| `codex-cli`, `codex` | yes |
-| `openrouter` | yes (`input_references` data URLs) |
-| `custom-http` | yes (`{image}` data URL in your `body` template) |
-| `gemini`, `native-web`, `gptweb2api`, `fal` | no — text-to-image only |
+| route | reference images | inpainting mask |
+| --- | --- | --- |
+| `codex-cli`, `codex`, `openrouter` | yes | no |
+| `gemini` (CLI), `gemini-api` (AI Studio) | yes | no |
+| `openai` | yes | PNG with alpha; transparent areas are edited |
+| `fal` | yes | yes, with exactly one reference image |
+| `replicate`, `comfyui` | with an editing model/workflow | with an inpainting model/workflow |
+| `custom-http` | yes (`{image}` data URL in the request body template) | no |
+| `gptweb2api` | no | no |
+
+Pass `--mask` with `--images` for inpainting. The first reference is the base image; use a same-size mask and check the selected model's mask polarity. A masked request never falls back to text-only or unmasked editing. CLI batch accepts a per-item `mask` in JSON, or `--mask` as a default for all items.
+
+Automatically named outputs use the extension that matches the image bytes. An explicitly requested filename is used as written; changing its extension does not convert the image.
+
+```bash
+brushrouter gen "replace the sky with clouds" --provider openai \
+  --images photo.png --mask sky-mask.png -o edited.png
+```
 
 ### Transparent backgrounds
 
@@ -114,7 +130,7 @@ br serve            # run as an MCP server on stdio
 brushrouter gen "a red paper lantern sticker" --background transparent -o sticker.png
 ```
 
-Best on the `codex`/`codex-cli` routes, where transparent is a real API field (`output_format: "png"` makes the backend honor it). Other routes can only ask in the prompt, so check the file. Even with the field set, the model decides — subject-shaped prompts (*sticker*, *isolated object*) reliably come back RGBA; full-scene wording may stay flattened.
+The `codex` and `openai` (GPT Image) routes send transparency as an API field. Other routes ask in the prompt, so check the file. Even with the field set, the model decides — subject-shaped prompts (*sticker*, *isolated object*) are more likely to come back RGBA; full-scene wording may stay flattened.
 
 ### Codex size behavior
 
@@ -143,6 +159,25 @@ brushrouter routes enable  gptweb2api
 
 A disabled route is still reachable with `--provider <id>`. Non-interactive: `BRUSHROUTER_DISABLE=gemini,fal` and `BRUSHROUTER_ENABLE=openrouter`.
 
+### History, replay, and usage stats
+
+Every CLI, batch, replay, and MCP generation is recorded to an append-only JSONL manifest at `~/.config/brushrouter/history.jsonl` (mode `0600`, passed through the secret redactor before writing). Override the path with `BRUSHROUTER_HISTORY_PATH`, or disable logging with `BRUSHROUTER_NO_HISTORY=1` or `history.enabled: false` in config.
+
+```bash
+brushrouter history                         # recent 20 generations
+brushrouter history show last               # full manifest + replay command for latest run
+brushrouter history --provider openrouter --since 7d --failed
+brushrouter history prune --keep 500        # or --before 30d (--dry-run to preview)
+
+brushrouter replay last                     # replay latest prompt + seed + settings
+brushrouter replay ~2 --provider fal --seed 42 --twist "at sunset"
+
+brushrouter stats                           # latency (avg/p50/p95), success rate, spend
+brushrouter stats --since 30d --json
+```
+
+Spend tracking prefers provider-reported costs (e.g. OpenRouter `usage.cost`), then custom per-image `pricing` overrides in config (e.g. `{ "openrouter/google/gemini-3.1-flash-image": 0.039 }`), marks subscription routes (`codex-cli`, `codex`, `gemini`, `gptweb2api`) as `$0 (subscription)`, and falls back to built-in estimates for common API models.
+
 ## Auth sources for ChatGPT routes
 
 The `codex` and `codex-cli` routes use ChatGPT browser login — **no API key anywhere**. Credentials come from the first of:
@@ -162,26 +197,41 @@ The `codex` and `codex-cli` routes use ChatGPT browser login — **no API key an
 | `codex-cli` | ChatGPT/Codex desktop app | **Native, preferred.** Drives the app's own signed CLI — already logged in, brushrouter never sees the token. |
 | `codex` | ChatGPT login with a paid plan (`brushrouter login`, or any login on disk) | Direct backend call (`gpt-image-2`). Shares the Codex text quota. |
 | `gemini` | Antigravity (`agy`) or Gemini CLI login | Delegates to the CLI; Google tokens never touch brushrouter. |
-| `openrouter` | `sk-or-...` key | Off by default — the only route billed per request. Key auto-discovered from env or existing agent stores. |
-| `fal` | fal.ai key | |
+| `comfyui` | ComfyUI running locally | Off by default. Runs a built-in Flux Schnell workflow or a custom workflow. |
+| `openrouter` | `sk-or-...` key | Off by default. Key auto-discovered from env or existing agent stores. |
+| `fal` | fal.ai key | Defaults to Flux Schnell for text, Flux 2 for edits, and Flux LoRA for inpainting. |
+| `openai` | `OPENAI_API_KEY` | Off by default. Direct Images API, default model `gpt-image-2.6-sunburst`; billed separately from ChatGPT. |
+| `gemini-api` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Off by default. Google AI Studio, default model `gemini-2.5-flash-image`; separate from the Google CLI route. |
+| `replicate` | `REPLICATE_API_TOKEN` | Off by default. Defaults to `black-forest-labs/flux-schnell`. |
 | `gptweb2api` | ChatGPT login (free plans work) + vendored gateway — `brushrouter vendor gptweb2api` | Off by default. Browserless web-session route, separate quota bucket (~2-3 free-plan images/day; see `docs/TECHNICAL.md`). |
 | `custom-http` | your own endpoint | Template-based; point it at any image API. |
 
 Default auto-routing order:
 
 ```text
-codex-cli → codex → gemini → openrouter → fal → gptweb2api → custom-http
+codex-cli → codex → gemini → comfyui → openrouter → fal → openai → gemini-api → replicate → gptweb2api → custom-http
 ```
 
-Three routes are off by default: `openrouter` (spends money), `gptweb2api` (needs `vendor`), `custom-http` (needs an endpoint). The `priority` list is authoritative — anything not listed is never auto-selected.
+`openrouter`, `openai`, `gemini-api`, `replicate`, `comfyui`, `gptweb2api`, and `custom-http` are off by default. The `priority` list is authoritative — anything not listed is never auto-selected. If you already customized it, add the new routes you want auto-selected.
+
+Set metered routes and their priority in your user config or environment. A checkout's config cannot enable a metered route or move it ahead of the routes you configured.
 
 A route that is off is off for **every** path, including an explicit `--provider`: naming one is refused with a `PROVIDER_DISABLED` error that says how to turn it on. That matters most for the metered routes — `enabled: false` is the only thing between an agent holding a key and your credits, so it is not a preference a caller can talk its way past. Opt in once, deliberately:
 
 ```bash
 brushrouter routes enable openrouter
+brushrouter routes enable openai   # after setting OPENAI_API_KEY securely
 ```
 
 OpenRouter runs two generation surfaces: multimodal chat models on `/chat/completions`, image-only models on `/images`. A "no endpoints found for output modalities" rejection is auto-retried on `/images`; auth, region, and credit errors are surfaced as they came.
+
+### Configure editing backends
+
+Set these options in your user config (`brushrouter init` creates a starter file):
+
+- **fal:** Set `providers.fal.editModel` for an endpoint accepting `image_urls`, or `inpaintModel` for an endpoint accepting `image_url` and `mask_url`. A per-call `--model` overrides the relevant default.
+- **Replicate:** Set `providers.replicate.model` to the editing model's `owner/name` (for models supporting the unversioned API) or `owner/name:<64-character version hash>`. Set `imageInput` and `maskInput` to the model's input field names. Set `imageInputArray: true` if the field takes an array. Pass other model-specific parameters in `inputs`; set `widthInput` and `heightInput` if the model accepts pixel dimensions.
+- **ComfyUI:** Start ComfyUI, then run `brushrouter routes enable comfyui`. The default workflow needs `flux1-schnell.safetensors` as a diffusion model, `clip_l.safetensors` and `t5xxl_fp8_e4m3fn.safetensors` as text encoders, and `ae.safetensors` as its VAE. Override these with `model`, `clip`, `t5`, and `vae` under `providers.comfyui`. For editing, set `providers.comfyui.workflow` to the absolute path of a trusted workflow exported in **API format**. In node inputs, use `{prompt}`, `{image}` (or `{image1}`), `{image2}` for another reference, and `{mask}` for inpainting. You can also use `{seed}`, `{width}`, `{height}`, `{size}`, and `{model}`. A custom workflow needs `{seed}` to accept `--seed`. Use a `SaveImage` output node. Reference and mask files are uploaded to that ComfyUI server's input directory.
 
 ## The prompt library
 
@@ -197,16 +247,21 @@ An agent asked for "a nice product shot" will invent a worse prompt than one alr
 ```bash
 brushrouter prompts                        # the map: what kinds of image exist
 brushrouter prompts "product hero shot"    # 1 best match + 3 similar
+brushrouter prompts --mode brainstorm "editorial" -n 4  # diverse contrasting directions
 brushrouter prompts "flyer" -n 1           # force exactly one
 brushrouter prompts -c infographic --full  # a whole category, full skeletons
 brushrouter prompts --input image          # only recipes that can use a photo
 brushrouter prompts --kind look "mono noir editorial"
-brushrouter prompts --id logo-mark --full --set text=ACME --set subject="a peak"
+brushrouter prompts --id logo-mark --full --set text=ACME --set subject="a peak" --twist "embossed foil"
+brushrouter gen --recipe logo-mark --set text=ACME --twist "embossed foil" -o logo.png
+brushrouter gen --recipe product-hero --look <look-id> --set subject="ceramic kettle" -o kettle.png
 ```
 
-Design facts, briefly: every recipe works with no reference image (each has a text skeleton, plus an optional `image` upgrade naming what it accepts); unfilled `{slots}` are reported in `missing` rather than shipped to the image model; a query that matches nothing returns nothing — search is lexical with a hand-written alias map (*hero shot* → `product-hero`, *dashboard* → `app-screen`). Results are previews by default (id, goal, when to use it, missing slots, credit); `--full` for the skeleton; `limit` is capped at 10 because this fills the caller's context window.
+Design facts, briefly: every recipe works with no reference image (each has a text skeleton, plus an optional `image` upgrade naming what it accepts); unfilled `{slots}` are reported in `missing` rather than shipped to the image model; aesthetic slots (`lighting`, `mood`, `surface`, `grading`, `render`, `background`, `composition`, `type`) treat their curated options as creative suggestions so agents can invent freely while `ratio` stays strictly validated and auto-maps to exact aspect-ratio pixel dimensions on `gen`/`generate_image`. Any `job` layout can be composed with any `look` (`--look` / `look` / `composePrompt()`), merging the look's visual system, `STYLE LOCK`, `DO NOT REPRODUCE`, and MIT attribution; `--twist` / `twist` injects `CREATIVE DIRECTION — ...` right before `STYLE LOCK` and `AVOID`, and `--no-negatives` / `includeNegatives: false` drops `DO NOT REPRODUCE` / `AVOID` while keeping `STYLE LOCK`. A query that matches nothing still reports `matched: false` (never a random recipe), and returns `suggestions` (style-lock near-matches + nearest categories) so callers don't hit a dead end. Results are previews by default; `--full` returns the skeleton; `limit` is capped at 10 with `--offset` / `offset` for pagination.
 
-Modes: `--mode categories` for a vague request, `--mode related` (default) for one best match plus alternatives, `--mode one` for a single entry.
+Modes: `--mode categories` for a vague request, `--mode related` (default) for one best match plus alternatives, `--mode one` for a single entry, `--mode brainstorm` (or `--diverse` / `diverse: true`) for contrasting directions round-robined across categories and `job`/`look` kinds.
+
+Custom recipes & looks: layer your own JSON files (single-entry or category bundles) on top of built-ins in `~/.config/brushrouter/recipes/` (or `BRUSHROUTER_EXTRA_RECIPES_DIRS`, colon/semicolon-separated) and project-local `.brushrouter/recipes/`. Trusted user/env dirs may override built-in ids; project-local `.brushrouter/recipes/` may only add new ids so an untrusted checkout cannot hijack built-in prompts. Set `BRUSHROUTER_NO_CUSTOM_RECIPES=1` to load built-ins only.
 
 ### Attribution
 
@@ -251,11 +306,20 @@ DeepSeek Harness (DSH) has no mcpServers JSON — its servers are YAML patch ent
 ```
 Exposed tools:
 
-- **`generate_image`** — `{ prompt, provider?, model?, fallback?, size?, quality?, out?, images?, async? }`. Returns the saved path plus the image, all text through the redactor. `async: true` returns a `jobId` immediately instead of blocking for a minute or two.
-- **`image_result`** — `{ jobId }`. Collects an async generation; poll again on a status while the job runs.
-- **`find_image_prompts`** — `{ query?, category?, kind?, input?, shape?, mode?, limit?, full?, id?, values?, seed? }`. Returns previews or a full skeleton to build from before generating. Its description tells the agent every entry works from text alone, that `{braces}` must be filled first, and to pass `input: "image"` only when it actually holds a photo.
+- **`generate_image`** — `{ prompt?, recipe?, look?, values?, twist?, includeNegatives?, provider?, model?, fallback?, size?, quality?, background?, seed?, out?, images?, mask?, count?, concurrency?, async? }`. Accepts either a plain `prompt` or a direct `recipe`/`look` (failing fast if free slots are missing and auto-mapping `ratio` to `size`). Returns the saved path, history id, and image, all text through the redactor. `async: true` returns a `jobId` immediately instead of blocking for a minute or two.
+- **`batch_generate_images`** — `{ prompts?, items?, outDir?, provider?, fallback?, concurrency?, embedImages?, async? }`. Generates multiple prompts in parallel across available providers; pass `items` with `prompt` (or `recipe`/`look`) and optional per-item `images` and `mask` (masks require a base image).
+- **`image_result`** — `{ jobId }`. Collects an async `generate_image` or `batch_generate_images` job; poll again on a status while the job runs.
+- **`find_image_prompts`** — `{ query?, category?, kind?, input?, shape?, mode?, diverse?, limit?, offset?, full?, id?, look?, twist?, includeNegatives?, format?, values?, seed? }`. Returns previews or a full skeleton (as text or structured JSON) to explore, brainstorm, or compose before generating.
+- **`generation_history`** — `{ id?, query?, provider?, model?, status?, source?, since?, until?, limit?, offset?, format? }`. Lists or inspects recorded generations from the persistent manifest log.
+- **`replay_generation`** — `{ id?, provider?, model?, seed?, size?, quality?, background?, prompt?, twist?, images?, mask?, noImages?, out?, fallback?, async? }`. Replays a past generation by id, prefix, `"last"`, `"~N"`, or saved path with optional overrides. By default replay reuses recorded reference images and masks; `noImages` drops both.
+- **`usage_stats`** — `{ since?, until?, provider?, model?, source?, format? }`. Returns latency percentiles (`avg`/`p50`/`p95`/`min`/`max`), generation & attempt success rates, top error codes, model breakdown, daily trends, token totals, and USD spend.
 
-An agent's normal loop is `find_image_prompts` → fill the skeleton → `generate_image`. Two separate tools on purpose: the agent reads and changes the prompt instead of a router substituting one.
+Native MCP `prompts` and `resources` are also advertised on `initialize`:
+
+- **`prompts/list`** & **`prompts/get`** — exposes every recipe and look as an MCP prompt with its slot arguments (plus optional `_look`, `_twist`, `_input`, `_noNegatives`).
+- **`resources/list`** & **`resources/read`** — serves `brushrouter://categories`, `brushrouter://slots`, `brushrouter://recipes`, `brushrouter://recipes/<id>`, `brushrouter://history` (recent 50 generations), and `brushrouter://stats` (aggregated observability stats) as `application/json`.
+
+An agent can either browse via `find_image_prompts` / native MCP `prompts` & `resources`, or pass `recipe`/`look`/`values`/`twist` directly to `generate_image` in a single tool call.
 
 The `initialize` result also carries an `instructions` string telling the model when to use brushrouter (configurable via `instructions` in config or `BRUSHROUTER_INSTRUCTIONS`; `""` disables). And for rule-file agents, `brushrouter rules` injects ~60 tokens of guidance into the rule files of 12+ harnesses — AGENTS.md (Codex, OpenCode, Zed, Pi, Oh-My-Pi, DeepSeek Harness), CLAUDE.md (Claude Code), GEMINI.md (Gemini CLI), .cursorrules / .cursor rules (Cursor), .windsurfrules (Windsurf), .github/copilot-instructions.md (Copilot), .junie/guidelines.md (Junie) — demarcated so it updates in place:
 
@@ -274,7 +338,7 @@ brushrouter rules --only codex-global,project-agents  # cherry-pick by target id
 ```markdown
 <!-- BRUSHROUTER_START -->
 ## Image Generation (brushrouter)
-Use the `brushrouter` MCP server (`generate_image`, `find_image_prompts`) or CLI `brushrouter gen "<prompt>" -o <path>` for creating or editing any images, UI mockups, icons, or diagrams. Avoid manual script creation or ad-hoc web scraping for image tasks. For long generations, pass `async: true` and check `image_result`.
+Use the `brushrouter` MCP server (`generate_image`, `find_image_prompts`, or native MCP `prompts`/`resources`) or CLI `brushrouter gen "<prompt>" -o <path>` for creating or editing any images, UI mockups, icons, or diagrams. Avoid manual script creation or ad-hoc web scraping for image tasks. Pass `recipe`, `look`, `values`, and `twist` directly to `generate_image` (or `brushrouter gen --recipe`), use `mode: "brainstorm"` for diverse directions, and pass `async: true` with `image_result` for long generations.
 <!-- BRUSHROUTER_END -->
 ```
 
@@ -339,6 +403,8 @@ One exception: a *project* config may not set `baseUrl`, `url`, `cli`, `command`
 | `BRUSHROUTER_INSTRUCTIONS` | session guidance sent to MCP agents in `initialize` (empty string disables) |
 | `BRUSHROUTER_DISABLE` / `BRUSHROUTER_ENABLE` | comma-separated routes to turn off / on (unknown name is an error, not a silent no-op) |
 | `BRUSHROUTER_RECIPES_DIR` | use a different recipe directory (same schema) |
+| `BRUSHROUTER_EXTRA_RECIPES_DIRS` | extra trusted custom recipe/look directories (path-delimiter separated) layered on top of built-ins |
+| `BRUSHROUTER_NO_CUSTOM_RECIPES` | set to `1` to disable layered user/project custom recipe loading |
 | `BRUSHROUTER_STYLES_FILE` | use a different vendored styles file |
 | `BRUSHROUTER_APP_DIRS` | extra dirs to scan for app bundles (auto-discovery) |
 | `BRUSHROUTER_MCP_CONFIGS` | extra agent MCP config paths for `install` |
@@ -355,10 +421,15 @@ One exception: a *project* config may not set `baseUrl`, `url`, `cli`, `command`
 | `BRUSHROUTER_OPENROUTER_MODELS` | comma-separated OpenRouter preference order |
 | `BRUSHROUTER_OPENROUTER_RESOLUTION` | image resolution requested from OpenRouter |
 | `BRUSHROUTER_FAL_KEY` / `BRUSHROUTER_FAL_MODEL` | fal.ai |
+| `BRUSHROUTER_FAL_EDIT_MODEL` / `BRUSHROUTER_FAL_INPAINT_MODEL` | fal.ai edit / inpainting endpoints |
+| `OPENAI_API_KEY` / `BRUSHROUTER_OPENAI_KEY` | OpenAI Images credential |
+| `GEMINI_API_KEY` / `GOOGLE_API_KEY` / `BRUSHROUTER_GEMINI_API_KEY` | Google AI Studio credential |
+| `REPLICATE_API_TOKEN` / `BRUSHROUTER_REPLICATE_KEY` | Replicate credential |
+| `BRUSHROUTER_OPENAI_MODEL` / `BRUSHROUTER_GEMINI_API_MODEL` / `BRUSHROUTER_REPLICATE_MODEL` | direct API model defaults |
+| `BRUSHROUTER_COMFYUI_URL` / `BRUSHROUTER_COMFYUI_MODEL` / `BRUSHROUTER_COMFYUI_WORKFLOW` | ComfyUI server (default `http://127.0.0.1:8188`), model, and API-format workflow path |
 | `BRUSHROUTER_GPTWEB_COOKIE` | cookie fallback for the vendored gptweb2api route |
 | `BRUSHROUTER_GPTWEB_PROJECT_ID` | ChatGPT project (`g-p-...`) that anchors gptweb2api generations |
 | `BRUSHROUTER_CUSTOM_URL` / `BRUSHROUTER_CUSTOM_KEY` | custom HTTP |
-| `BRUSHROUTER_OPENAI_KEY` | fallback key name read for the OpenAI-compatible routes (`OPENAI_API_KEY` also works) |
 
 Discovery scans `$PATH`, `/Applications`, `~/Applications`, the npm global root, and `~/.cache/codex-runtimes`, so a Codex CLI installed any of the usual ways is found without configuration.
 

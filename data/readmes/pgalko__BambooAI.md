@@ -208,8 +208,7 @@ within the preset's limit.
 
 In Adaptive mode, a separate `Reviewer` examines the work at intervals, including the code and outputs
 supporting current results. It can request another test, narrow a claim or recommend reporting. A report
-verdict only binds when the cited cells have been checked. The Reviewer also assesses the completed
-report against the question. The Analyst and Reviewer can use different models.
+verdict only binds when the cited cells have been checked. The Analyst and Reviewer can use different models.
 
 ### Reports and verification
 
@@ -218,10 +217,10 @@ After `REPORT`, BambooAI performs several distinct steps:
 - **Figures.** The `Figures` seat uses objects already in the kernel to create up to three Plotly
   figures, or returns `NONE`. Failed figure code can be retried up to three times; failures are
   disclosed in the report.
-- **Report versions and export.** The `Rewriter` produces a second, less technical version alongside the
-  Analyst's report. The Answer tab and PDF use the Analyst's report title. The PDF includes the question
-  as understood by the Analyst, data source and window, date, mode, replay verdict, figures and
-  citations.
+- **Report versions and export.** On request (**Simplify**, on the Answer tab) the `Rewriter` writes a
+  second, less technical version of the Analyst's report, which is kept with the analysis. The Answer
+  tab and PDF use the Analyst's report title. The PDF includes the question as understood by the
+  Analyst, data source and window, date, mode, replay verdict, figures and citations.
 - **Numerical checks.** The technical report's numbers are checked against recorded computational
   evidence; the rewritten report is checked against the technical one. Unmatched values are flagged, not
   silently corrected.
@@ -231,7 +230,10 @@ After `REPORT`, BambooAI performs several distinct steps:
 - **Code trace.** Built from committed code and kernel records, without an LLM. It traces each result to
   its cells, input data, intermediate values and choices such as seeds or thresholds. Open it from the
   closing card, a report's `[cell n]` citation, or the **Code trace** label on a cell. It documents *how* a result was obtained, not whether
-  the method was sound. See [`docs/CODEMAP_DESIGN.md`](docs/CODEMAP_DESIGN.md).
+  the method was sound. Its Steps view also says, in plain words, what each step did and what it showed:
+  the `Rewriter` writes those two lines when the analysis ends, from the step's own record, and a line
+  whose numbers the step did not print is dropped. The Analyst's own words stay one click away.
+  See [`docs/CODEMAP_DESIGN.md`](docs/CODEMAP_DESIGN.md).
 - **Reach report.** Records activity outside the supplied data: network hosts and transfer sizes, files,
   environment-variable names and spawned programs, with the responsible cells. It also marks refused
   cells and whether a resource was named in the question. Most activity is observed and reported;
@@ -249,9 +251,15 @@ the dataset changes, BambooAI starts a fresh kernel and keeps earlier chains as 
 other data. Replay and routines then use only calculations made on the current dataset. Data continuity
 is determined from file and dataset metadata, not a byte-for-byte file comparison.
 
-Use the chat button on a figure to ask about it. The image is included only when the Analyst supports
-images and its `model_properties` entry sets `"multimodal": "true"`; otherwise the question is sent
-without the image, and the app indicates that limitation.
+To ask what a passage means, select it in the **Answer**, **Code** or **Results** tab of a finished
+analysis and press **Ask**. The question you type is answered in a few plain sentences, in a note under
+the passage, which stays marked. No analysis starts: it is one short model call on the Pathfinder's
+seat. To follow up, select words in the note or in the marked passage and press **Ask** again.
+
+A plot is asked about the same way: its chat button puts the plot on the query box, and the answer
+stands under the plot. The plot's picture goes with the question when the Pathfinder's model, or else
+the Analyst's, has `"multimodal": "true"` in `model_properties`; otherwise the answer is written from
+the code and says so. To change a plot, ask for the change in the query box: that takes a new analysis.
 
 ### The Pathfinder
 
@@ -429,9 +437,9 @@ both names are still read.
 | Seat | Function |
 |---|---|
 | `Analyst` | Investigation, code execution and technical report. |
-| `Reviewer` | Periodic and final review in Adaptive mode. |
+| `Reviewer` | Periodic review in Adaptive mode. |
 | `Figures` | Plotly figures after the report; falls back to `Analyst` if absent. |
-| `Rewriter` | Second report version. |
+| `Rewriter` | The code trace's steps in plain words, at the end of each analysis; the plain-language report version, on request. |
 | `Reader` | Targeted document and context reads (`READ`). |
 | `Coder` | Codes Intervals.icu context against the codebook; falls back to `Reader`. |
 | `Promoter` | Extracts routine inputs; falls back to `Analyst`. |
@@ -442,8 +450,8 @@ Seat fields are `model`, `provider`, `reasoning_effort`, `max_tokens` and `tempe
 names (`none`, `low`, `medium`, `high`, `xhigh`, or model-specific levels) are mapped to each provider's
 interface. Every configured model must appear in `model_properties`, including pricing per 1,000 tokens
 (cached tokens have separate rates), formatting (`xml` or `text`) and reasoning metadata. The template
-uses the key `templ_formating` as written. Set `multimodal` to `"true"` for image-capable Analyst models
-when using *Ask about a plot*.
+uses the key `templ_formating` as written. Set `multimodal` to `"true"` for models that read images: a
+question about a plot is sent with the plot's picture.
 
 For short code or JSON replies, a lower reasoning effort may leave more of `max_tokens` available for
 the actual answer. In particular, keep `Figures` at a low effort and give `Promoter` enough output
@@ -768,6 +776,8 @@ browser ── HTTP / SSE ── web_app (Flask) ── HTTP ── executor con
 - `analyst/architect.py`, `analyst/brief.py`, `analyst/steps.py`, `analyst/lookup.py`, `analyst/draft.py`,
   `analyst/cold.py` and `analyst/next_questions.py` implement the Pathfinder; `analyst/memory.py` and `analyst/reader.py` the memory
   made of saved analyses.
+- `analyst/explain.py` answers a question about a selected passage of a finished analysis, or about one of its plots.
+- `analyst/plain.py` puts the steps of a finished analysis into plain words for the code trace.
 - `tools/stack/` provides an offline test stack with scripted model responses and fake
   Intervals.icu/Endura services.
 
@@ -798,6 +808,7 @@ python tests/e2e/test_integrations.py                             # the loaders 
 python tests/e2e/test_local_store.py                              # the store survives a server restart
 python tests/e2e/test_date_inputs.py                              # Chromium over the loaders' date inputs
 python tests/e2e/test_load_foot.py                                # Chromium over the end of a load in the loaders' dialogs
+python tests/e2e/test_selection.py                                # Chromium over asking about a selection, on the whole page
 python tests/e2e/test_pill_strip.py                               # Chromium over the top bar's chip row
 python tests/e2e/test_package.py                                  # the wheel in a fresh virtualenv; serve with a docker stand-in
 python tools/render_gallery.py --out /tmp/gallery                 # every page state, both themes, for visual comparison
