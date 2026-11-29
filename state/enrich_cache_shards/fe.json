@@ -4710,5 +4710,56 @@
    "contrib": "20261128",
    "lang": "20261128"
   }
+ },
+ "0x0pointer/Agent-smith": {
+  "commit_90d": 303,
+  "commit_7d": 54,
+  "rel_ver": "V.1.2.0",
+  "rel_pub": "2026-10-14",
+  "rel_days": 46,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "Python": 83,
+   "JavaScript": 6,
+   "Shell": 4,
+   "CSS": 3,
+   "PowerShell": 2
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "commit": "20261129",
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
+ },
+ "cryybash/Void": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Nim": 51,
+   "Python": 48,
+   "Shell": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
  }
 }

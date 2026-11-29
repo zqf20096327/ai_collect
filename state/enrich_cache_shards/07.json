@@ -4426,10 +4426,10 @@
   }
  },
  "arxhr007/lxask": {
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-10-24",
-  "rel_days": 6,
-  "rel_n90": 1,
+  "rel_ver": "v1.5.11",
+  "rel_pub": "2026-11-28",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4442,9 +4442,9 @@
    "Rust": 41,
    "Shell": 3
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "release": "20261030",
+   "release": "20261129",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",

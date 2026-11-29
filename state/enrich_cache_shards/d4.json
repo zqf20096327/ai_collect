@@ -1279,9 +1279,9 @@
   }
  },
  "adriannoes/awesome-agentic-ai": {
-  "rel_ver": "v1.4.0",
-  "rel_pub": "2026-10-10",
-  "rel_days": 10,
+  "rel_ver": "v1.6.1",
+  "rel_pub": "2026-11-28",
+  "rel_days": 1,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1297,9 +1297,9 @@
    "HTML": 2,
    "TypeScript": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261129",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
@@ -4286,9 +4286,9 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261109",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "release": "20261030",
+   "release": "20261129",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",
@@ -5031,6 +5031,25 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "axisvela/praxo-core-nim": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Nim": 100
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

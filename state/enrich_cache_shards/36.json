@@ -58,11 +58,11 @@
   }
  },
  "DLR-RM/stable-baselines3": {
-  "commit_7d": 1,
+  "commit_7d": 2,
   "commit_90d": 5,
   "rel_ver": "v2.9.2",
   "rel_pub": "2026-10-26",
-  "rel_days": 1,
+  "rel_days": 34,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -77,10 +77,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261027",
-   "release": "20261027",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -400,8 +400,8 @@
   }
  },
  "scadastrangelove/awesome-ai-security-tools": {
-  "commit_7d": 34,
-  "commit_90d": 353,
+  "commit_7d": 15,
+  "commit_90d": 358,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -412,10 +412,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4355,10 +4355,10 @@
   }
  },
  "rtmandreyev/construct": {
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-10-27",
-  "rel_days": 3,
-  "rel_n90": 3,
+  "rel_ver": "v1.3.2",
+  "rel_pub": "2026-11-13",
+  "rel_days": 16,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4371,9 +4371,9 @@
    "JavaScript": 10,
    "HTML": 1
   },
-  "enriched_at": "20261103",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "release": "20261030",
+   "release": "20261129",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",
@@ -5044,6 +5044,27 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "workflowcad/Workflow-CAD": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 69,
+   "C#": 31,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

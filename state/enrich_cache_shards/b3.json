@@ -5012,13 +5012,16 @@
    "Python": 4,
    "Shell": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261129"
+  },
+  "commit_90d": 17,
+  "commit_7d": 17
  },
  "karailker/restorax": {
   "rel_ver": null,

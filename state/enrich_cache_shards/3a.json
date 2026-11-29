@@ -203,12 +203,12 @@
   }
  },
  "limbonaut/limboai": {
-  "commit_90d": 12,
+  "commit_90d": 6,
   "commit_7d": 1,
   "rel_ver": "v1.8.1",
   "rel_pub": "2026-08-20",
-  "rel_days": 75,
-  "rel_n90": 1,
+  "rel_days": 101,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -222,10 +222,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261103",
-   "release": "20261103",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4750,6 +4750,29 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "jeseul-inc/solosquad": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 67,
+   "Python": 23,
+   "HTML": 4,
+   "CSS": 3,
+   "TeX": 1
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

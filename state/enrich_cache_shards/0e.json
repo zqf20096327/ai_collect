@@ -4620,13 +4620,16 @@
    "Python": 7,
    "CSS": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261128",
    "security": "20261128",
    "contrib": "20261128",
-   "lang": "20261128"
-  }
+   "lang": "20261128",
+   "commit": "20261129"
+  },
+  "commit_90d": 288,
+  "commit_7d": 275
  },
  "alexeulabs/dsh-red": {
   "rel_ver": "v1.1.0",

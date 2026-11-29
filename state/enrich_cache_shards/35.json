@@ -1263,8 +1263,8 @@
   }
  },
  "shukur-alom/leaf-diseases-detect": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1275,10 +1275,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

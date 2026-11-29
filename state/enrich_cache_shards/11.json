@@ -151,8 +151,8 @@
   }
  },
  "eracle/OpenOutreach": {
-  "commit_7d": 12,
-  "commit_90d": 91,
+  "commit_7d": 4,
+  "commit_90d": 72,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -166,10 +166,10 @@
    "Makefile": 2,
    "Shell": 2
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

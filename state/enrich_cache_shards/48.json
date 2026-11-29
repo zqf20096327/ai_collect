@@ -1235,16 +1235,16 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261030"
+   "commit": "20261129"
   },
-  "commit_90d": 613,
-  "commit_7d": 31
+  "commit_90d": 690,
+  "commit_7d": 37
  },
  "SEAbdulbasit/OfflineAI-KMP": {
   "rel_ver": null,
@@ -1593,13 +1593,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261021",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261129",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261129"
+  },
+  "commit_90d": 51,
+  "commit_7d": 0
  },
  "memgrafter/flatmachines": {
   "rel_ver": "mk42_dev-0.1.0-20260419T014032Z-2033995351cf",
@@ -4979,6 +4982,51 @@
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
+  }
+ },
+ "yuseferi/token-defrag": {
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-11-28",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 91,
+   "JavaScript": 6,
+   "TypeScript": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
+ },
+ "prominence-chan/prominence-chan": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

@@ -5504,12 +5504,15 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261128",
    "security": "20261128",
    "contrib": "20261128",
-   "lang": "20261128"
-  }
+   "lang": "20261128",
+   "commit": "20261129"
+  },
+  "commit_90d": 17,
+  "commit_7d": 17
  }
 }

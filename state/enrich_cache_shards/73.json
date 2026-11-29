@@ -6165,13 +6165,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261121",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261121",
    "security": "20261121",
    "contrib": "20261121",
-   "lang": "20261121"
-  }
+   "lang": "20261121",
+   "commit": "20261129"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "VKVstudio/StrataSmartToggle": {
   "rel_ver": null,

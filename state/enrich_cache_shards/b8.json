@@ -1386,16 +1386,16 @@
    "C++": 3,
    "Kotlin": 3
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261030"
+   "commit": "20261129"
   },
-  "commit_90d": 234,
-  "commit_7d": 19
+  "commit_90d": 165,
+  "commit_7d": 6
  },
  "shantanu-ai/deep-learning-resources": {
   "rel_ver": null,
@@ -4670,12 +4670,12 @@
   }
  },
  "eclipse-inception/inception": {
-  "commit_90d": 239,
-  "commit_7d": 33,
-  "rel_ver": "inception-42.2",
-  "rel_pub": "2026-10-27",
-  "rel_days": 3,
-  "rel_n90": 7,
+  "commit_90d": 312,
+  "commit_7d": 34,
+  "rel_ver": "inception-42.5",
+  "rel_pub": "2026-11-24",
+  "rel_days": 5,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -4694,10 +4694,10 @@
    "HTML": 3,
    "Jupyter Notebook": 3
   },
-  "enriched_at": "20261030",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261030",
-   "release": "20261030",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030"

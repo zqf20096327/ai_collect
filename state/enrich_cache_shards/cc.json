@@ -591,11 +591,11 @@
    "PowerShell": 0,
    "C": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261129",
   "dim_ts": {
    "commit": "20261116",
    "release": "20261116",
-   "security": "20261017",
+   "security": "20261129",
    "contrib": "20261017",
    "lang": "20261017"
   }

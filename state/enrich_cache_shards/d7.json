@@ -4759,5 +4759,52 @@
    "contrib": "20261128",
    "lang": "20261128"
   }
+ },
+ "axisvela/praxo-core-erlang": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Erlang": 98,
+   "Python": 2
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
+ },
+ "KrypticKode007/Golden-Agent": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-15",
+  "rel_days": 14,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 91,
+   "HTML": 7,
+   "Shell": 2,
+   "Dockerfile": 0,
+   "C++": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
  }
 }

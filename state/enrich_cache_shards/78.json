@@ -4370,7 +4370,7 @@
  },
  "adamd1985/articles_materials": {
   "commit_90d": 16,
-  "commit_7d": 5,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4383,10 +4383,10 @@
    "Python": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261028",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261028",
-   "release": "20261028",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261028",
    "contrib": "20261028",
    "lang": "20261028"

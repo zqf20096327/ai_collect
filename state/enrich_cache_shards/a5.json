@@ -227,10 +227,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5103,6 +5103,49 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "lhz56/bento": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 86,
+   "CSS": 11,
+   "Swift": 3,
+   "Python": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
+ },
+ "Clixad/cli": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 100,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

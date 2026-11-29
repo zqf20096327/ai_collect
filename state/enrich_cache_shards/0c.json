@@ -133,9 +133,9 @@
   }
  },
  "PenglongHuang/chinese-novelist-skill": {
-  "commit_7d": 3,
-  "commit_90d": 30,
-  "rel_ver": "v2.3.2",
+  "commit_7d": 15,
+  "commit_90d": 57,
+  "rel_ver": "v2.4.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -145,17 +145,17 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   },
-  "rel_pub": "2026-10-29",
-  "rel_days": 24,
-  "rel_n90": 5,
+  "rel_pub": "2026-11-24",
+  "rel_days": 5,
+  "rel_n90": 6,
   "rel_pre": false
  },
  "superlinked/sie": {
@@ -5205,6 +5205,46 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "bonkoungouyobi24-sketch/coregold-usdt-vcc-llmjacking-malicious-extensions-anti-fraud-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
+ },
+ "askads/mcp-yandex-metrica": {
+  "rel_ver": "v1.5.6",
+  "rel_pub": "2026-11-13",
+  "rel_days": 16,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 100
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

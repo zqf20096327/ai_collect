@@ -5399,11 +5399,11 @@
   }
  },
  "iamajmeena/neonclipping": {
-  "commit_90d": 54,
-  "commit_7d": 54,
+  "commit_90d": 89,
+  "commit_7d": 35,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -5419,10 +5419,10 @@
    "PowerShell": 3,
    "Shell": 1
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122"

@@ -1515,16 +1515,16 @@
    "JavaScript": 55,
    "Python": 45
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261030"
+   "commit": "20261129"
   },
-  "commit_90d": 812,
-  "commit_7d": 39,
+  "commit_90d": 1113,
+  "commit_7d": 192,
   "rel_pub": "2026-11-18",
   "rel_days": 1,
   "rel_n90": 12,

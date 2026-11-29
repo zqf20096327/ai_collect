@@ -88,10 +88,10 @@
   }
  },
  "uditgoenka/autoresearch": {
-  "commit_90d": 20,
-  "commit_7d": 10,
-  "rel_ver": "v2.3.0",
-  "rel_pub": "2026-10-31",
+  "commit_90d": 14,
+  "commit_7d": 3,
+  "rel_ver": "v2.3.01",
+  "rel_pub": "2026-11-28",
   "rel_days": 1,
   "rel_n90": 3,
   "rel_pre": false,
@@ -105,10 +105,10 @@
    "Shell": 77,
    "JavaScript": 23
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261101",
-   "release": "20261101",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -329,12 +329,12 @@
   }
  },
  "pnoker/iot-dc3": {
-  "commit_90d": 524,
-  "commit_7d": 73,
+  "commit_90d": 398,
+  "commit_7d": 3,
   "rel_ver": "v2026.10.10",
   "rel_pub": "2026-10-19",
-  "rel_days": 26,
-  "rel_n90": 12,
+  "rel_days": 41,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -349,10 +349,10 @@
    "PLpgSQL": 2,
    "Python": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5423,6 +5423,50 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "kamalesh404/UnrestrictedLLM": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Makefile": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
+ },
+ "muzhou07/DroidAgent": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

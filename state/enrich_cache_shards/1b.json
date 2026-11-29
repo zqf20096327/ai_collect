@@ -4530,13 +4530,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261120",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261120",
    "security": "20261120",
    "contrib": "20261120",
-   "lang": "20261120"
-  }
+   "lang": "20261120",
+   "commit": "20261129"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "Commonwealth-Bank-of-Australia/project-echo": {
   "rel_ver": null,

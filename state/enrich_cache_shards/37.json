@@ -54,11 +54,11 @@
   }
  },
  "argosopentech/argos-translate": {
-  "commit_90d": 13,
-  "commit_7d": 1,
+  "commit_90d": 19,
+  "commit_7d": 6,
   "rel_ver": "v1.4.0",
   "rel_pub": "2021-08-24",
-  "rel_days": 1916,
+  "rel_days": 1923,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -71,10 +71,10 @@
    "Python": 95,
    "Shell": 5
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4716,6 +4716,29 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "sanyam47/unleash-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 68,
+   "JavaScript": 16,
+   "HTML": 13,
+   "CSS": 2,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

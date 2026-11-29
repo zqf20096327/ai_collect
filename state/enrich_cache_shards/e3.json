@@ -5118,5 +5118,27 @@
    "contrib": "20261127",
    "lang": "20261127"
   }
+ },
+ "Ri4dH/ramgod": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 62,
+   "Python": 36,
+   "Makefile": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
  }
 }

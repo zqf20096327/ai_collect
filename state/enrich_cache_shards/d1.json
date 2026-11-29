@@ -218,12 +218,12 @@
   }
  },
  "rust-ml/linfa": {
-  "commit_90d": 1,
-  "commit_7d": 1,
-  "rel_ver": "0.8.1",
-  "rel_pub": "2025-12-23",
-  "rel_days": 334,
-  "rel_n90": 0,
+  "commit_90d": 11,
+  "commit_7d": 10,
+  "rel_ver": "0.9.0",
+  "rel_pub": "2026-11-23",
+  "rel_days": 6,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -236,10 +236,10 @@
    "Python": 0,
    "Gnuplot": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

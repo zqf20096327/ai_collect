@@ -5018,5 +5018,31 @@
    "contrib": "20261128",
    "lang": "20261128"
   }
+ },
+ "mozilla/ai-dev": {
+  "commit_90d": 578,
+  "commit_7d": 51,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 147,
+  "lang": {
+   "Python": 94,
+   "TypeScript": 2,
+   "JavaScript": 1,
+   "Dockerfile": 1,
+   "Jinja": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "commit": "20261129",
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
  }
 }

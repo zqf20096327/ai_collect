@@ -128,11 +128,11 @@
   }
  },
  "pingcap/autoflow": {
-  "commit_7d": 1,
+  "commit_7d": 0,
   "commit_90d": 1,
   "rel_ver": "0.4.0",
   "rel_pub": "2025-01-03",
-  "rel_days": 676,
+  "rel_days": 695,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -148,10 +148,10 @@
    "SCSS": 1,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261110",
-   "release": "20261110",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4434,10 +4434,10 @@
   }
  },
  "InditexTech/kumoss": {
-  "rel_ver": "v1.0.3",
-  "rel_pub": "2026-10-29",
-  "rel_days": 1,
-  "rel_n90": 4,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-11-26",
+  "rel_days": 3,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4452,9 +4452,9 @@
    "Jinja": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261104",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "release": "20261030",
+   "release": "20261129",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",
@@ -5067,6 +5067,27 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "htmujahid/undocx": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "CSS": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
   }
  }
 }

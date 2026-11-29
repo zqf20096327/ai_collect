@@ -5474,5 +5474,31 @@
    "contrib": "20261127",
    "lang": "20261127"
   }
+ },
+ "ayazelrico/Milyonus-Agent-5.5": {
+  "rel_ver": "v5.5.0",
+  "rel_pub": "2026-08-26",
+  "rel_days": 95,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "Dockerfile": 0,
+   "Makefile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
  }
 }

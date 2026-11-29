@@ -300,7 +300,7 @@
   "commit_90d": 0,
   "rel_ver": "2021_spring",
   "rel_pub": "2021-09-11",
-  "rel_days": 1898,
+  "rel_days": 1905,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -313,10 +313,10 @@
    "Jupyter Notebook": 99,
    "Python": 1
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

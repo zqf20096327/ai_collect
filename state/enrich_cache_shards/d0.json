@@ -4442,5 +4442,26 @@
    "contrib": "20261127",
    "lang": "20261127"
   }
+ },
+ "OpenMOSS/SummerQuest-2026": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 55,
+  "lang": {
+   "Python": 98,
+   "Shell": 2,
+   "Rust": 0
+  },
+  "enriched_at": "20261129",
+  "dim_ts": {
+   "release": "20261129",
+   "security": "20261129",
+   "contrib": "20261129",
+   "lang": "20261129"
+  }
  }
 }

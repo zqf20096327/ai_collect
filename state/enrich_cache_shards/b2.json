@@ -81,11 +81,11 @@
   }
  },
  "Usagi-org/ai-goofish-monitor": {
-  "commit_7d": 1,
-  "commit_90d": 9,
+  "commit_7d": 2,
+  "commit_90d": 11,
   "rel_ver": "2.5",
   "rel_pub": "2026-10-09",
-  "rel_days": 7,
+  "rel_days": 51,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -101,10 +101,10 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

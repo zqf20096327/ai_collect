@@ -131,11 +131,11 @@
   }
  },
  "di-sukharev/opencommit": {
-  "commit_90d": 54,
-  "commit_7d": 14,
+  "commit_90d": 61,
+  "commit_7d": 10,
   "rel_ver": "github-action-v1.0.2",
   "rel_pub": "2023-05-21",
-  "rel_days": 1281,
+  "rel_days": 1288,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -150,10 +150,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1337,16 +1337,16 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261030"
+   "commit": "20261129"
   },
-  "commit_90d": 22,
-  "commit_7d": 4
+  "commit_90d": 18,
+  "commit_7d": 0
  },
  "AEmotionStudio/ComfyUI-EnhancedLinksandNodes": {
   "rel_ver": "assets-v1",
@@ -4358,11 +4358,11 @@
    "HTML": 6,
    "Dockerfile": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261129",
   "dim_ts": {
    "commit": "20261127",
    "release": "20261127",
-   "security": "20261030",
+   "security": "20261129",
    "contrib": "20261030",
    "lang": "20261030"
   }

@@ -412,8 +412,8 @@
   }
  },
  "ConardLi/easy-agent": {
-  "commit_90d": 197,
-  "commit_7d": 6,
+  "commit_90d": 204,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -428,10 +428,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261129",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261129",
+   "release": "20261129",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4596,12 +4596,15 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261129",
   "dim_ts": {
    "release": "20261128",
    "security": "20261128",
    "contrib": "20261128",
-   "lang": "20261128"
-  }
+   "lang": "20261128",
+   "commit": "20261129"
+  },
+  "commit_90d": 18,
+  "commit_7d": 18
  }
 }
