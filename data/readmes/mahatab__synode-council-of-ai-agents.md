@@ -26,9 +26,9 @@
 </p>
 
 <p align="center">
-  <strong>New in v0.5.0:</strong> always-current model lists. Synode asks each provider which models it offers,<br />
-  so a new model shows up the day it is released, with no app update.
-  <a href="https://github.com/mahatab/synode-council-of-ai-agents/releases/tag/v0.5.0">Release notes</a>
+  <strong>New in v0.5.1:</strong> internet access is on by default, the master model checks the council's claims on the web,<br />
+  and the verdict shows which model wrote it.
+  <a href="https://github.com/mahatab/synode-council-of-ai-agents/releases/tag/v0.5.1">Release notes</a>
 </p>
 
 ---
@@ -100,7 +100,9 @@ You ask a question, and your council of AI models responds. In **Sequential** mo
 ### Internet Access (Web Search)
 - **Live web search** — models can search the web for up-to-date information when answering
 - **4 supported providers** — Anthropic (`web_search` tool), Google (`google_search` grounding), OpenAI (Responses API), xAI (Responses API, Grok 4 family)
-- **Automatic model filtering** — unsupported providers (DeepSeek, Mistral, Together AI, Cohere) are excluded from council when internet is enabled, with amber warnings showing which models are skipped
+- **On by default** — new installs start with internet access on
+- **Nobody is left out** — models without web search (DeepSeek, Mistral, Together AI, Cohere, local models) still take part and answer from their own knowledge; the council screen says which ones
+- **The master checks too** — the master model can search the web to verify what the council cites
 - **Globe toggle** — enable/disable from the chat input area or Advanced Settings
 - **Smart prompting** — system prompt nudge instructs models to actively use their search tools
 - **Telegram bot support** — web search works in Telegram council and direct chat when enabled in desktop settings
@@ -120,41 +122,14 @@ You ask a question, and your council of AI models responds. In **Sequential** mo
 - **Setup wizard** with built-in API key instructions for each provider
 - **External links** — URLs in model responses open in the system default browser
 
-## Screenshots
+## Demo
 
 <p align="center">
-  <img src="docs/images/screenshots/hero-4.png" alt="Synode app showing a council discussion with multiple AI models and a master verdict" width="700" />
+  <a href="https://synode-landing.web.app/videos/synode-demo-v3.mp4">
+    <img src="docs/images/demo-video-v3.jpg" alt="Play the Synode demo video: setting up a council, the models disagreeing, and the master model's verdict" width="700" />
+  </a>
 </p>
-<p align="center"><em>Many models, one verdict — watch your council think through the problem, then @mention anyone to keep talking</em></p>
-
-<p align="center">
-  <img src="docs/images/screenshots/direct-chat.png" alt="Synode Direct Chat mode showing the agent picker with a searchable grid of AI models" width="700" />
-</p>
-<p align="center"><em>Direct Chat — pick any model for a 1-on-1 conversation, with every available model at your fingertips</em></p>
-
-<p align="center">
-  <img src="docs/images/screenshots/settings-3.png" alt="Synode settings showing the council models, the Check for new models button, and the master model" width="700" />
-</p>
-<p align="center"><em>Configure your council — choose from 8 providers and their current models, with API keys secured in your OS credential store</em></p>
-
-<p align="center">
-  <img src="docs/images/screenshots/lmstudio.png" alt="Synode Local Models settings showing LM Studio integration with setup guide and server status" width="700" />
-</p>
-<p align="center"><em>Local Models — run AI models on your own machine via LM Studio, with setup guide and live server status</em></p>
-
-<p align="center">
-  <img src="docs/images/screenshots/telegram.png" alt="Synode Telegram bot integration settings" width="700" />
-</p>
-<p align="center"><em>Telegram Integration — chat with your council from any device via a built-in Telegram bot</em></p>
-
-<p align="center">
-  <img src="docs/images/screenshots/advanced-settings-4.png" alt="Synode advanced settings showing prompt engineering modes" width="700" />
-</p>
-<p align="center"><em>Control your council with prompt engineering modes</em></p>
-
-### Demo
-
-▶️ [Watch the demo video](https://youtu.be/BvqSjLuyTaA?si=UF8waoQEv-GQ2JNj) *(recorded on an earlier version)*
+<p align="center"><em>▶ Watch the one-minute demo — build a council, watch the models disagree, get one verdict</em></p>
 
 ## Supported Providers
 

@@ -9,6 +9,16 @@
 </p>
 
 <p align="center">
+  <a href="https://fishid.tech"><img src="https://img.shields.io/badge/🌐_Acessar_Plataforma_Ao_Vivo-fishid.tech-0A385C?style=for-the-badge" alt="Acessar FishID Studio em fishid.tech"/></a>
+  &nbsp;
+  <a href="https://huggingface.co/spaces/viniciusjose/fishid-studio"><img src="https://img.shields.io/badge/🤗_Testar_no_Hugging_Face-Space_Gratuito-FFD21E?style=for-the-badge" alt="Testar FishID Studio no Hugging Face Spaces"/></a>
+  &nbsp;
+  <a href="https://colab.research.google.com/github/viniciusscience/fishid-studio/blob/main/notebooks/Train_Your_Own_Species_FishID.ipynb"><img src="https://img.shields.io/badge/📓_Treinar_Suas_Espécies-Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Treinar com suas espécies no Google Colab"/></a>
+  &nbsp;
+  <a href="https://github.com/viniciusscience/fishid-studio/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/📦_Modelo_Benchmark-Release_v1.0.0-0F766E?style=for-the-badge" alt="Modelo Benchmark v1.0.0"/></a>
+</p>
+
+<p align="center">
   <img src="frontend/assets/logos/univali_logo.png" alt="UNIVALI — Universidade do Vale do Itajaí" height="64" />
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="frontend/assets/logos/lema_logo.png" alt="LEMA — Laboratório de Estudos Marinhos Aplicados" height="58" />
@@ -124,6 +134,8 @@ O modelo atual foi treinado com mais de **6.200 imagens** distribuídas entre 10
 
 ## 🏗️ Arquitetura do Projeto
 
+Para uma visão detalhada da arquitetura, com diagramas, veja [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ```mermaid
 flowchart LR
     User["📱 Celular / 💻 Navegador"] --> Front["frontend/ (Streamlit + PixiJS v8)\nInterface Leve · Aquário WebGL"]
@@ -215,20 +227,6 @@ Agradecemos a todos os pesquisadores e desenvolvedores que contribuem com códig
 
 ---
 
-## 📈 Evolução da Comunidade (Star History)
-
-<p align="center">
-  <a href="https://star-history.com/#viniciusscience/fishid-studio&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=viniciusscience/fishid-studio&type=Date&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=viniciusscience/fishid-studio&type=Date" />
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=viniciusscience/fishid-studio&type=Date" width="85%" />
-    </picture>
-  </a>
-</p>
-
----
-
 ## 📖 Como Citar e Referências
 
 ```bibtex
@@ -248,6 +246,26 @@ Agradecemos a todos os pesquisadores e desenvolvedores que contribuem com códig
 - **Selvaraju, R. R. et al. (2017).** *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.* ICCV.
 - **Álvarez-Ellacuría, A. et al. (2019).** *Image-based, unsupervised estimation of fish size from commercial landings using deep learning.* ICES Journal of Marine Science.
 - **Froese, R. (2006).** *Cube law, condition factor and weight-length relationships: history, meta-analysis and recommendations.* Journal of Applied Ichthyology, 22(4), 241–253.
+
+---
+
+## 💙 Apoiadores (Doação Única ou Mensal)
+
+O **FishID Studio** é um projeto científico aberto. Você pode apoiar com uma **doação única (sem assinatura)** ou mensalmente via GitHub Sponsors:
+
+<p align="center">
+  <a href="https://github.com/sponsors/viniciusscience?frequency=one-time"><img src="https://img.shields.io/badge/☕_Doação_Única-Sem_Assinatura-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Fazer doação única no GitHub Sponsors"/></a>
+  &nbsp;
+  <a href="https://github.com/sponsors/viniciusscience"><img src="https://img.shields.io/badge/💙_Apoio_Mensal-GitHub_Sponsors-0A385C?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Apoiar mensalmente no GitHub Sponsors"/></a>
+</p>
+
+| Contribuição | O que financia diretamente no FishID Studio |
+| :--- | :--- |
+| **US$ 5 (única ou mensal)** | Custos de hospedagem em nuvem da API e demonstração pública |
+| **US$ 15 (única ou mensal)** | Horas de GPU para treinar novas espécies marinhas e publicar benchmarks |
+| **US$ 50+ (única ou mensal)** | Curadoria, rotulagem taxonômica e validação de novos vídeos de convés (EM) |
+
+> *Seja o primeiro apoiador a aparecer nesta parede — escolha qualquer valor (único ou mensal) em [github.com/sponsors/viniciusscience](https://github.com/sponsors/viniciusscience?frequency=one-time). No Brasil, também há opção de apoio rápido via Pix dentro da plataforma ao vivo.*
 
 ---
 

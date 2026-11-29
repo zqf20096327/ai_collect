@@ -3,7 +3,7 @@
 > The definitive OpenAI, Anthropic, Google, MCP, Harness, Evals, and Production Agent Systems learning roadmap.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--15-blue.svg)](#)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--11--28-blue.svg)](#)
 
 If this repository helps you, consider giving it a ⭐
 
@@ -13,7 +13,7 @@ If this repository helps you, consider giving it a ⭐
 
 The AI industry has entered the **Agentic Era**. Building production-grade AI systems now requires mastering agents, tool use, MCP, memory, long-running workflows, coding agents, agent harnesses, evals, and safety — but the knowledge is scattered across OpenAI blogs, Anthropic engineering posts, SDK docs, cookbooks, and research papers.
 
-This repository consolidates **231 curated resources** into one structured learning roadmap.
+This repository consolidates **233 curated resources** into one structured learning roadmap.
 
 **The goal: Become a world-class Agentic Engineer.**
 
@@ -507,6 +507,10 @@ Start with Clef’s architecture: a prefill-only backbone pass followed by paral
 
 Focus on §2 for stage ordering and reward reliability, §3.5–3.7 for agent training in tool-use, coding, and search environments, and §4 for multi-turn rollouts, sandbox reliability, and consistent training/inference formats. Some conclusions come from engineering experience rather than full ablations; treat the stage order as a reference recipe to evaluate for your own setting.
 
+#### Training Knowledge Work Agents with SkyRL (P1)
+
+Before scaling a run, check whether the agent can execute the task, receive the intended reward, and learn to solve a small training subset. Mercor and SkyRL tested their recipe on a 35B model before scaling to 397B. They then changed the tool environment from Archipelago to OpenCode and measured how much of the gain transferred. Follow one released evaluation trace alongside the training script to see which parts of the workflow the reward captures. [Training guide](https://www.mercor.com/blog/training-frontier-knowledge-work-agents-a-397b-rl-training-guide-with-skyrl/) · [Code and evaluation artifacts](https://github.com/Mercor-Intelligence/ApexAgents-SkyRL-Recipe)
+
 #### Further Reading — AI Research Automation (P2)
 
 [When AI builds itself](https://www.anthropic.com/institute/recursive-self-improvement) examines evidence that AI is accelerating AI development, remaining gaps in research judgment, and possible futures. Read it as background on research automation and governance: full recursive self-improvement is a prospective scenario, not an achieved capability.
@@ -534,7 +538,18 @@ Use these tracks after the core roadmap when you want to practice agentic engine
 | MCP operations | [Designing MCP Gateway: Uber's MCP Management Platform](https://www.uber.com/us/en/blog/designing-mcp-gateway/), [Build a Remote MCP server](https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/#add-authentication), [Introducing the MCP Registry](https://blog.modelcontextprotocol.io/posts/2025-09-08-mcp-registry-preview/) | Covers remote servers and enterprise MCP operations: control/data planes, owner-approved tool enablement, incremental discovery, and response projection. |
 | Agent security | [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/pdf/2506.08837), [OWASP Top Ten](https://owasp.org/www-project-top-ten/), [SAST vs. DAST vs. RASP](https://www.splunk.com/en_us/blog/learn/sast-vs-dast.html), [Copilot Remote Code Execution via Prompt Injection](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/) | Combines prompt-injection isolation patterns and their security/utility tradeoffs with classic AppSec and tool-permission failure modes. |
 | Code review systems | [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/), [How to Review Code Effectively](https://github.blog/developer-skills/github/how-to-review-code-effectively-a-github-staff-engineers-philosophy/), [AI-Assisted Assessment of Coding Practices in Modern Code Review](https://arxiv.org/pdf/2405.13565), [AI Code Review Implementation Best Practices](https://graphite.dev/guides/ai-code-review-implementation-best-practices) | Connects human review quality with layered AI checks, incident-based reviewer evals, review convergence, and risk-based approval policies. |
+| Legal AI agents | [Contract review and redlining](#legal-ai-agents) | Trace each proposed edit to a clause and a playbook rule, then measure what counsel accepts or revises. |
 | Production and SRE agents | [ML and LLM system design](https://www.evidentlyai.com/ml-system-design), [Introduction to Site Reliability Engineering](https://sre.google/sre-book/introduction/), [Observability Basics You Should Know](https://last9.io/blog/traces-spans-observability-basics/) | Extends agents beyond coding into incidents, observability, root-cause analysis, on-call, and production operations. |
+
+### Legal AI Agents
+
+Start with one contract-review task where counsel can judge both the proposed edit and its justification. Uber’s redlining workflow is a useful first read for seeing how lawyers review changes in Word and how their corrections inform later suggestions. [Uber’s Redlining Agent](https://www.uber.com/us/en/blog/building-ubers-redlining-agent/)
+
+**Build a clause review.** Suppose a sample agreement says “Customer must notify Supplier within 10 days” and your fictional buyer playbook specifies 30 days for this notice. Have the agent quote the clause, point to the playbook entry, and propose changing “10 days” to “30 days.” Give the reviewer the original and proposed wording side by side and record their decision and rationale. Include an agreement that already allows 30 days to test whether the agent leaves a compliant clause alone.
+
+**Evaluate with counsel.** On held-out agreements, count missed deviations and unnecessary edits separately. Check whether the quoted text supports each finding, then record how often reviewers accept a suggestion as written and how long review takes per agreement. Read Harvey Tenet alongside this exercise. Harvey reports gains of 9 percentage points on LAB and 2 on LAB Contracts in the share of tasks meeting every criterion, illustrating why it helps to report results by workflow. [Harvey Tenet Research Preview](https://www.harvey.ai/blog/post-training-update-harvey-tenet)
+
+**Decide whether to train.** Inspect recurring misses. If the trace shows the agent retrieved the wrong playbook entry, test a retrieval fix first. If it repeatedly misapplies the correct entry, compare a post-trained candidate against the existing workflow on the same held-out agreements, with the same tools, scoring criteria, and cost accounting. [Phase 7 training guide](#training-knowledge-work-agents-with-skyrl-p1)
 
 ---
 
@@ -636,6 +651,7 @@ Use these tracks after the core roadmap when you want to practice agentic engine
 | P1 | [Decisions API guide](https://developers.openai.com/api/docs/guides/decisions) | OpenAI | Decision components; Classification; Routing; Scoring; Probabilities | Hosted API for predicates, fixed choices, and ordered scores; covers output interpretation, application-specific thresholds, and the boundary with structured generation and tool calls. | Current docs; public beta |
 | P1 | [Train your own Decision Model with Unsloth](https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth) | Unsloth | Decision models; LoRA; Training; Calibration | Guide to training a decision head and LoRA adapters, preparing labeled decisions, calibrating probabilities, evaluating a separate test set, and saving the model; pair with the Colab notebook. | Current docs |
 | P1 | [Qwen3.5-4B Decision Model — Colab Notebook](https://colab.research.google.com/github/unslothai/notebooks/blob/main/nb/Qwen3_5_%284B%29-Decision.ipynb) | Unsloth | Decision models; Notebook; Training; Evaluation | Hands-on dataset preparation, 4-bit LoRA and decision-head training, held-out calibration, separate test-set evaluation, inference, and saving for Qwen3.5-4B. | Current notebook |
+| P1 | [Training frontier knowledge work agents: A 397B RL training guide with SkyRL](https://www.mercor.com/blog/training-frontier-knowledge-work-agents-a-397b-rl-training-guide-with-skyrl/) | Mercor & SkyRL | Agent training, RL, harness evaluation | Validate tasks and rewards at small scale, then test how training gains transfer across tool environments. | 2026-09-01 |
 | P1 | [Scaling AI in Legal: Building Uber’s Redlining Agent](https://www.uber.com/us/en/blog/building-ubers-redlining-agent/) | Uber | Production agents; Expert feedback; Retrieval; Human oversight; Evals | Enterprise case study combining Word integration, expert corrections, time-weighted feedback retrieval, policy rules, and quality monitoring; self-learning uses retrieved context rather than model training. | 2026-10-08 |
 | P1 | [CS146S: The Modern Software Developer — Fall 2026](https://themodernsoftware.dev/) | Stanford | Coding agents; Context; MCP; Skills; Software development | Practical course on coding-agent internals, context engineering, tools and skills, agent-ready repositories, code review, security, background agents, and team workflows; public materials are released during the term. | Fall 2026 |
 | P1 | [Hugging Face Agent Skills](https://huggingface.co/docs/hub/en/agents-skills) | Hugging Face | Skills; Datasets; Training; Evaluation; ML workflows | Practical skill collection for Hub operations, datasets, model training, evaluation, and experiment tracking; inspect its SKILL.md files and helper scripts alongside the authoring guide. | Current docs |
@@ -677,15 +693,4 @@ Use these tracks after the core roadmap when you want to practice agentic engine
 | P1 | [Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/engineering/beyond-permission-prompts) | Anthropic | Safety; Permissions; Claude Code | From simple permission prompts to fine-grained security policies, reducing autonomous mode risk and interruptions. | 2025-10-20 |
 | P1 | [Introducing Aardvark: OpenAI's agentic security researcher](https://openai.com/index/introducing-aardvark/) | OpenAI | Agents; Security | Security-domain agent form: continuous scanning, issue verification, fix suggestions; later integrated as Codex Security. | 2025-10-30 |
 | P1 | [Build a coding agent with GPT 5.1](https://developers.openai.com/cookbook/topic/agents) | OpenAI | Agents; Coding | Build a coding agent from scratch: understand file editing, command execution, loops, and verification. | 2025-11-13 |
-| P1 | [OpenAI co-founds Agentic AI Foundation](https://openai.com/index/agentic-ai-foundation/) | OpenAI | MCP; Standards; AGENTS.md | MCP, AGENTS.md, and agent standards enter the Linux Foundation/AAIF context; understand ecosystem standardization. | 2025-12-09 |
-| P1 | [Donating MCP and establishing the Agentic AI Foundation](https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation) | Anthropic | MCP; Standards; AAIF | Anthropic donates MCP to Linux Foundation/AAIF; read alongside OpenAI's AAIF article. | 2025-12-09 |
-| P1 | [Context Engineering for Personalization - Long-Term Memory Notes](https://developers.openai.com/cookbook/topic/agents) | OpenAI | Context; Long-term memory; Agents | How long-term memory serves as agent personalization/state management. | 2026-01-05 |
-| P1 | [Supercharging Codex with JetBrains MCP at Skyscanner](https://developers.openai.com/blog/skyscanner-codex-jetbrains-mcp) | OpenAI | MCP; Codex; IDE | Real IDE/MCP case study: how Codex CLI accesses IDE context and dev tools via JetBrains MCP. | 2026-01-11 |
-| P1 | [Designing AI-resistant technical evaluations](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations) | Anthropic | Evals; Technical hiring | How strong agents continuously break technical evaluations; relevant to benchmark contamination prevention and eval design. | 2026-01-21 |
-| P1 | [Agent Evaluation Readiness Checklist](https://www.langchain.com/blog/agent-evaluation-readiness-checklist) | LangChain | Evals; Agents; Checklist | Practical checklist for selecting eval levels, constructing datasets, designing graders, and connecting offline and online evals. | 2026 |
-| P1 | [Inside OpenAI's in-house data agent](https://openai.com/index/inside-our-in-house-data-agent/) | OpenAI | Agents; Data; Memory | Internal data agent case study: memory, Codex, data context, reliability; learn enterprise knowledge/data agents. | 2026-01-29 |
-| P1 | [Introducing the Codex app](https://openai.com/index/introducing-the-codex-app/) | OpenAI | Agents; Coding; Multi-agent | Desktop command center for agents: multi-threaded/parallel long tasks, project-level agent workflows. | 2026-02-02 |
-| P1 | [Apple's Xcode now supports Claude Agent SDK](https://www.anthropic.com/news/apple-xcode-claude-agent-sdk) | Anthropic | Claude Agent SDK; Xcode; MCP | Embed Claude Agent SDK in Xcode: harness, subagents, background tasks, plugins, MCP. | 2026-02-03 |
-| P1 | [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/engineering/infrastructure-noise) | Anthropic | Evals; Coding agents; Infrastructure | Environment configuration significantly impacts scores in agentic coding evals; control infrastructure noise in both production and benchmarks. | 2026-02-05 |
-| P1 | [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler) | Anthropic | Multi-agent; Coding; Long-running | Parallel Claude teams completing large engineering tasks; learn multi-agent division of labor, coordination, and long-running execution. | 2026-02-05 |
-| P1 | [Codex Security: now in research preview](https://openai.com/index/code
+| P1 | [OpenAI co-founds Agentic AI Foundation](https://openai.com/index

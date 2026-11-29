@@ -34,6 +34,18 @@ Think of it as a bring-your-own-subscription alternative to apps like Claude Des
 Cursor Glass and Conductor, with one difference that shapes the rest of the product: the model you
 point it at can be one running on your own laptop.
 
+## Switch agents and choose your editor
+
+![Switch between Cursor Agent, Codex and Claude Code, and open the project in Cursor, VS Code or Zed.](./pics/features/agents-and-editors-en.webp)
+
+In **Settings → Providers**, choose which coding agents to enable for a project. Switch between
+them in the composer's model picker. On web and desktop, press **⌘/Ctrl + Shift + ↑/↓** while the
+picker is open to move straight to another provider. In a thread that supports handoff, the new
+agent receives context from the conversation. [How handoffs work](./docs/user/portable-handoffs.md)
+
+To edit the files yourself, use **Open in…** to open the current workspace in an installed editor
+such as Cursor, VS Code or Zed.
+
 ## What you get
 
 - **Your subscriptions.** F4Code does not resell tokens. It drives the agents you are already signed
@@ -72,6 +84,8 @@ point it at can be one running on your own laptop.
 
 ## Local models come first
 
+![Run a model on your own machine and connect your coding agent to a local server such as Ollama or LM Studio.](./pics/features/local-models-en.webp)
+
 - **One step to a local model.** From first run, Settings, the model picker, or the command palette,
   F4Code finds the servers on your machine (Ollama, LM Studio, llama.cpp, vLLM, SGLang, TensorFold),
   links an agent to the one you pick, and makes its model the default for new threads.
@@ -94,9 +108,18 @@ Full detail is in [Local models](./docs/user/local-models.md).
 
 ## Three surfaces, one server
 
+![Continue the same conversation on your desktop, in a browser or on your phone by connecting to the same F4Code server.](./pics/features/cross-device-en.webp)
+
 - **Web** — served locally by the `f4` command, or pointed at any environment you run.
 - **Desktop** — an Electron app that bundles the server runner and can host remote connections.
 - **Mobile** — a React Native app for iOS and Android that drives any F4Code server.
+
+## From diff to pull request
+
+![Review a task's changes in its own Git worktree, commit, push and open a pull request.](./pics/features/git-workflow-en.webp)
+
+Open the **Diff** pane to see what the agent changed in a turn. To commit, push or open a pull
+request, expand the repository in the thread details panel. [Source control](./docs/user/source-control.md)
 
 ## Remote work, encrypted if you want
 

@@ -40,7 +40,7 @@ Install ippon on my Mac (`curl -fsSL https://sqwish.ai/ippon/install.sh | sh`), 
 - Made for agents, with many questions in one read, growing conversations and one model shared by all your agents.
 - Our own models, Kettei Core and Kettei Dot, lead the open decision models of their size.
 - Plugs in to the [Sqwish Labs SDK](https://docs.sqwish.ai/guides/sdks), the decision APIs of TypeSafe, Perplexity and
-  SGLang, Claude Code, Codex, Hermes, OpenCode, Pi and MCP.
+  SGLang, Claude Code, Codex, Cursor, Hermes, OpenCode, Pi and MCP.
 - Private and light, because nothing you send leaves your Mac and ippon uses less memory than Ollama and oMLX
   ([memory](#memory)).
 
@@ -104,7 +104,7 @@ pip install git+https://github.com/sqwishai/ippon
 <details>
 <summary>Or let your coding agent install it</summary>
 
-Paste this into Claude Code, Codex, OpenCode, Pi or Hermes.
+Paste this into Claude Code, Codex, Cursor, OpenCode, Pi or Hermes.
 
 ```text
 Set up ippon on this Mac, the runtime for local decision models at https://github.com/sqwishai/ippon.
@@ -117,6 +117,8 @@ Set up ippon on this Mac, the runtime for local decision models at https://githu
    where AGENT is claude, codex, opencode, pi or hermes, whichever you are. Check `tail -n 3 ~/ippon-setup.log` every minute and
    tell me how far the download is, until the log shows the first answer. Setup adds ippon's MCP tools and skill to
    your settings for every session, and `ippon remove AGENT` takes them out again.
+   In Cursor, run setup with `--use code` and no `--every-session`, then add ippon to ~/.cursor/mcp.json as the
+   stdio command `ippon mcp MODEL`, with the model that `ippon status` names.
 4. Read ippon's skill with `ippon skills ippon`. Then show me how my own Python code asks the model directly.
    Write ask.py that uses `from ippon import Decider, YesNo` and `Decider.load(MODEL).decide(...)`,
    where MODEL is "kettei-core" or "kettei-dot", whichever `ippon status` names, with one yes/no question about a short
@@ -192,6 +194,9 @@ line for each answer it sends, and `ippon start` runs the same server in the bac
 curl -sS http://127.0.0.1:8000/v1/systemone -H 'Content-Type: application/json' -d @request.json
 ```
 
+If your code already calls a System One API, point its base URL at `http://127.0.0.1:8000` and the same requests run on
+your Mac.
+
 A client that sends the `X-Ippon-Client` header has its name on each of its lines. When a request repeats a context
 that the model read before, its line shows how many tokens ippon kept from that reading.
 
@@ -232,6 +237,12 @@ To keep it in every session, add ippon's MCP server.
 ```sh
 claude mcp add --transport stdio ippon -- ippon mcp kettei-core:q8
 ```
+
+In Cursor, the button below adds the same server.
+
+<a href="https://cursor.com/install-mcp?name=ippon&config=eyJjb21tYW5kIjoiaXBwb24iLCJhcmdzIjpbIm1jcCIsImtldHRlaS1jb3JlOnE4Il19"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cursor.com/deeplink/mcp-install-light.svg"><img alt="Add ippon to Cursor" src="https://cursor.com/deeplink/mcp-install-dark.svg" height="32"></picture></a>
+
+<!-- mcp-name: io.github.sqwishai/ippon -->
 
 On Kettei Dot, `ippon serve` answers the Quick start request a second time in 0.5 ms instead of 15 ms, because it
 keeps its answers by default. It returns the answer the model gave the first time, which is safe because a decision model
@@ -652,6 +663,7 @@ Ollama's bar averages its highest memory on each build it shares with ippon, ove
 - [Architecture](docs/architecture.md) - the command line, HTTP and Python reference, and how a request runs.
 - [Kernels](docs/kernels.md) and [Packed formats](docs/formats.md) - what runs on your Mac's GPU, and the files it reads.
 - [Bring your own](docs/bring-your-own.md) and [Adding a model](docs/adding-a-model.md) - run another model.
+- [Model creators](docs/creators.md) - your model on Macs the day you publish it, and the badge for its model card.
 - [Errors](docs/errors.md) - exit codes, HTTP statuses and what to retry.
 - [Contributing](CONTRIBUTING.md) - prepare, check and measure a change.
 

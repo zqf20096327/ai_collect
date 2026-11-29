@@ -70,7 +70,7 @@ mise run all # format, then check — CI runs this exact task and nothing else
 
 `mise run check` covers formatting (`dprint`), workflow linting (`actionlint`, `zizmor`), secret scanning (`gitleaks`), a filesystem scan (`trivy`), the frontmatter rule (`name` equals the folder name), and validation against the Agent Skills specification (`gh skill publish --dry-run`).
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) for the repository conventions.
+See the [contributing guide](https://github.com/fmind/.github/blob/main/CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) for repository conventions.
 
 Happy Coding! 🤖✨
 

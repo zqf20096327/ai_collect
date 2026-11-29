@@ -407,6 +407,7 @@ in tech media and blog posts and podcasts from companies
    
 ---
 ### Hallucinations
+- DRIFT: Detecting Representational Inconsistencies for Factual Truthfulness, Jan 2026, [arxiv](https://arxiv.org/abs/2601.14210)
 - MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them, Jul 2025, [arxiv](https://arxiv.org/abs/2507.21017)
 - The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems, The Center for Safe AI, Scale AI, [arxiv](https://arxiv.org/abs/2503.03750)  [MASK Benchmark](https://www.mask-benchmark.ai/)
 - The FACTS Grounding Leaderboard: Benchmarking LLMs' Ability to Ground Responses to Long-Form Input, DeepMind, Jan 2025, [arxiv](https://arxiv.org/abs/2501.03200) [Leaderboard](https://www.kaggle.com/facts-leaderboard)
@@ -533,6 +534,7 @@ QA is used in many vertical domains, see Vertical section below
   
 ---
 ### Multi-Modal
+- Cross-Task Dissociation in Frontier Vision-Language Model Theory of Mind, EMNLP 2026 Findings, Jul 2026, [arxiv](https://arxiv.org/abs/2608.00261)
 - Roboflow100-VL: A Multi-Domain Object Detection Benchmark for Vision-Language Models, RoboFlow, CMU, [NeurIPS 2025](https://openreview.net/pdf?id=H3cqr50G7Q)
 - MM-OPERA: Benchmarking Open-ended Association Reasoning for Large Vision-Language Models, Oct 2025, [arxiv](https://arxiv.org/abs/2510.26937)
 - How Well Does GPT-4o Understand Vision? Evaluating Multimodal Foundation Models on Standard Computer Vision Tasks, Jul 2025, [HF](https://huggingface.co/papers/2507.01955)
@@ -772,9 +774,4 @@ agents that answer business questions over a data warehouse: schema discovery, q
 ### Inference Performance
 - LLM-Inference-Bench: Inference Benchmarking of Large Language Models on AI Accelerators, Oct 2024, [arxiv](https://arxiv.org/abs/2411.00136v1)
 - Ray/Anyscale's LLM Performance [Leaderboard](https://github.com/ray-project/llmperf-leaderboard) ([explanation:](https://www.anyscale.com/blog/comparing-llm-performance-introducing-the-open-source-leaderboard-for-llm))
-- MLCommons MLPerf benchmarks (inference) [MLPerf announcement of the LLM track](https://mlcommons.org/2023/09/mlperf-results-highlight-growing-importance-of-generative-ai-and-storage/)
-  
----
-### Agent LLM Architectures
-Agentic Tasks
-- ClawBench: Can AI Agents Complete Everyday Onli
+- MLC

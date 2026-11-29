@@ -1,0 +1,206 @@
+<div align="center">
+
+<img src="docs/logo.png" width="112" alt="Revela Studio logo">
+
+# Revela Studio
+
+**Reveal every detail.**
+AI image & video restoration powered by ByteDance Seed's **SeedVR2**. It also includes a **Video Studio** for analog tapes and TV recordings: scene detection, automatic commercial-break removal, cutting and restoration, all in one portable Windows app.
+
+[![Version](https://img.shields.io/badge/version-0.11-7c5cff)](../../releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-22d3ee)](../../releases/latest)
+[![GPU](https://img.shields.io/badge/AI-NVIDIA%20CUDA-76b900)](#-requirements)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+[**⬇ Download the latest release**](../../releases/latest)
+
+<img src="docs/screenshots/enhance_dark.png" width="900" alt="Revela Studio – Enhance view with before/after comparison">
+
+</div>
+
+---
+
+## The successor to SeedVR2 Studio Complete
+
+**Revela Studio replaces SeedVR2 Studio Complete.**
+
+SeedVR2 Studio Complete had quite a few errors and stability problems. Rather than keep patching it, the
+application was rebuilt from the ground up under a new name. **Revela Studio** is its official replacement and
+the only version that will receive updates from now on.
+
+What changes for you:
+
+- **Actively maintained.** SeedVR2 Studio Complete is discontinued; all fixes and new features now go into Revela Studio.
+- **Reliable model downloads.** Downloads resume after interruptions, every file is SHA-256 verified, a mirror is used automatically if the main source fails, and large files (over 2 GB) are handled.
+- **No more crashes when cancelling or finishing.** The engine process is stopped cleanly and the app stays open.
+- **One-click portable setup.** Everything stays in a single folder.
+- **Every SeedVR2 model in one place.** 1.4B, 3B, 7B and 7B Sharp in FP16 / FP8 / GGUF, downloadable from inside the app.
+- **New in 0.11: Video Studio.** Scene and commercial-break detection, cutting, and video restoration.
+
+> **Migrating:** you can simply delete your old SeedVR2 Studio Complete folder. Revela Studio is fully
+> self-contained. You can download your models again from the **Models** tab, or copy existing SeedVR2
+> `.safetensors` / `.gguf` files into `models\`; files with the same name are detected automatically.
+
+---
+
+## New in 0.11: Video Studio
+
+Built for people preserving **VHS, Hi8, Betamax, LaserDisc and off-air TV recordings**. Detection, editing and restoration now live in the same app.
+
+**Detect.** One pass finds **scene changes**, **black frames** and **silences**. Broadcasters separate programmes and commercials with a few black + silent frames, so Revela Studio uses these break points to **flag commercial breaks automatically**: a run of short blocks, typically 5–65 s each. This is the same principle as archival tools like Comskip. Every threshold is adjustable.
+
+**Review.** An interactive timeline shows kept parts, commercials, break markers and scene changes. You can:
+- keep or remove any segment, split at the playhead, merge segments, or switch a segment between commercial and content;
+- preview the video and jump from cut point to cut point.
+
+**Restore.**
+- **Video:** deinterlacing (bwdif, optional 50/60p), noise/grain reduction (up to NL-means), automatic black-border cropping, stabilization, auto levels for faded tapes, sharpening, and 4:3 / 16:9 correction.
+- **Audio:** mains hum removal (50/60 Hz), tape hiss reduction and EBU R128 loudness normalization.
+- **Preview:** any filter combination on the current frame with the before/after slider.
+- **AI upscaling:** optional **SeedVR2** upscaling of the restored video to 720p / 1080p / 1440p / 4K.
+
+**Export.**
+- **Output:** one video without the commercials, one file per kept segment, or only the **cut list** (CSV, CMX3600 EDL, chapter list).
+- **Cutting:** fast lossless (stream copy, cuts snap to keyframes) or frame-accurate.
+- **Codecs:** H.264 / H.265 MP4, or **FFV1 lossless MKV** for archival masters.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/video_segments_dark.png" alt="Video Studio – detected commercial break"><br><sub><b>Commercial break detected</b> — 3 spots flagged between two programme parts</sub></td>
+<td width="50%"><img src="docs/screenshots/video_restore_dark.png" alt="Video Studio – restoration tools"><br><sub><b>Restoration tools</b> — video & audio filters plus SeedVR2 upscaling</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/video_detect_dark.png" alt="Video Studio – detection settings"><br><sub><b>Detection settings</b> — scene, black-frame, silence and commercial rules</sub></td>
+<td width="50%"><img src="docs/screenshots/video_export_dark.png" alt="Video Studio – export"><br><sub><b>Export</b> — joined, split, or cut list only; lossless or frame-accurate</sub></td>
+</tr>
+</table>
+
+---
+
+## Image features
+
+- **One-step diffusion upscaling** with SeedVR2: ×1 (restore only), ×1.5, ×2, ×3, ×4, ×6, ×8, or a target short side in pixels.
+- **Before / after comparison** with a draggable split line, mouse-wheel zoom and panning.
+- **Built-in model library.** Pick exactly the models you want and download them inside the app, with progress, speed, ETA, resume and an integrity check.
+- **Automatic GPU memory management.** Offloading, BlockSwap and tiled VAE are configured for your card, or you can choose a preset manually.
+- **Batch processing.** Drag & drop files or whole folders, and process everything or only the selection.
+- **Every common image format.** PNG / JPEG / WEBP / TIFF (or same as original) out, with transparency preserved.
+- **Portable.** No installer, no admin rights, nothing written outside the folder. Delete the folder to uninstall.
+- **Interface.** Dark & light themes, resizable panels, simple by default with advanced options one click away.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/models_dark.png" alt="Model library"><br><sub><b>Model library</b> — choose and download the models you want</sub></td>
+<td width="50%"><img src="docs/screenshots/enhance_light.png" alt="Light theme"><br><sub><b>Light theme</b> — batch queue, live progress, output settings</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/settings_dark.png" alt="Settings"><br><sub><b>Settings</b> — folders, download server, GPU, attention backend</sub></td>
+<td width="50%"><img src="docs/screenshots/about_dark.png" alt="About"><br><sub><b>About</b> — credits and licenses</sub></td>
+</tr>
+</table>
+
+<sub>Screenshots show the interface; the sample pictures and test-pattern videos are illustrative.</sub>
+
+---
+
+## Available models
+
+All models are downloaded from inside the app (Hugging Face). The shared **VAE** (~0.5 GB) is required and is added automatically with your first model.
+
+| Model | Precision | Size | Suggested VRAM | Notes |
+|---|---|---|---|---|
+| SeedVR2 1.4B Sharp | FP16 | 2.7 GB | 6 GB | Fastest & lightest (community 6-layer distillation of 7B Sharp) |
+| SeedVR2 3B | GGUF Q4_K_M | 1.9 GB | 6 GB | Very low memory |
+| SeedVR2 3B | GGUF Q8_0 | 3.6 GB | 8 GB | Near-FP16 quality |
+| SeedVR2 3B | FP8 | 3.4 GB | 8 GB | Recommended starting point |
+| SeedVR2 3B | FP16 | 6.8 GB | 12 GB | Best of the 3B range |
+| SeedVR2 7B | GGUF Q4_K_M | 4.6 GB | 10 GB | Large model on mid-range GPUs |
+| SeedVR2 7B | FP8 (mixed) | 8.6 GB | 16 GB | Excellent quality |
+| SeedVR2 7B | FP16 | 16.5 GB | 24 GB | Reference quality |
+| SeedVR2 7B Sharp | GGUF Q4_K_M | 4.6 GB | 10 GB | Crisper rendering |
+| SeedVR2 7B Sharp | FP8 (mixed) | 8.6 GB | 16 GB | Crisp + reasonable memory |
+| SeedVR2 7B Sharp | FP16 | 16.5 GB | 24 GB | Most detailed rendering |
+
+The *Suggested VRAM* assumes no memory optimizations. With the **Automatic** memory preset, larger models can run on smaller cards, but more slowly.
+
+---
+
+## Getting started
+
+1. Download **`RevelaStudio_v0.11_Portable.rar`** from the [latest release](../../releases/latest).
+2. Extract it anywhere, e.g. `D:\RevelaStudio` (avoid `C:\Program Files`).
+3. Double-click **`Revela Studio.bat`**. On first launch, a portable setup runs automatically: embedded Python 3.12, PyTorch (CUDA build matched to your GPU), FFmpeg and the dependencies. That's about 3–5 GB, one time only.
+4. **Images:** open the **Models** tab and download a model. Then, in **Enhance**, drop your images and click **Enhance**.
+5. **Videos:** open **Video Studio**, load a recording and click **Analyze video**. Review the segments, choose restoration filters and **Export**.
+
+**Updating from 0.10:** extract the new archive over your existing folder and allow overwriting. New components are installed automatically on the next launch; your models and settings are kept.
+
+### Included launchers
+
+| File | Purpose |
+|---|---|
+| `Revela Studio.bat` | Start the app (runs the setup on first launch, installs new components after an update) |
+| `Revela Studio (debug).bat` | Start with a console window for diagnostics |
+| `Repair installation.bat` | Reinstall PyTorch / dependencies (choose CUDA 12.8, CUDA 12.6 or CPU); models are kept |
+| `run_linux_mac.sh` | Experimental Linux / macOS launcher (creates a local venv) |
+
+---
+
+## Requirements
+
+- Windows 10 / 11, 64-bit
+- **NVIDIA GPU for AI upscaling** (RTX 20-series or newer recommended, 6 GB VRAM minimum) with an up-to-date driver. Video Studio detection, cutting and restoration filters also work without a GPU.
+- 16 GB RAM (32 GB recommended for 7B models)
+- 10–40 GB of free disk space depending on the models you download
+- [Microsoft Visual C++ Redistributable 2015-2022 (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+- Internet connection for the first setup and model downloads
+
+---
+
+## Supported formats
+
+**Images in:** PNG, JPEG, WEBP, HEIC/HEIF, AVIF, TIFF, BMP, GIF (first frame), TGA, ICO, PSD (flattened), JPEG 2000, QOI, DDS, PPM/PGM, SVG, EXR/HDR, JPEG XL, camera RAW (DNG, CR2, CR3, NEF, ARW, ORF, RW2, RAF…).
+**Images out:** PNG, JPEG, WEBP, TIFF, or the same format as the original. Transparency, ICC profiles and EXIF are preserved where the format allows.
+
+**Videos in:** MP4, MKV, AVI, MOV, MPG/MPEG, VOB, TS/M2TS, DV, WMV, FLV, WEBM, MXF…
+**Videos out:** H.264 or H.265 (MP4), FFV1 lossless (MKV). Cut lists are saved as CSV, EDL (CMX3600) and chapter text.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `out of memory` | Set **GPU memory** to *Saver*, pick a lighter model, or use a smaller upscale factor / target resolution |
+| Commercials not detected | In **Detect**, lower *Black level threshold* or raise *Silence level*; segments can always be marked by hand |
+| Too many / too few scene changes | Move the *Sensitivity* slider in **Detect** |
+| Download stuck or slow | **Settings → Download server** → e.g. `https://hf-mirror.com`, then restart the download (it resumes) |
+| "AI engine not installed" / "FFmpeg is missing" | Run `Revela Studio.bat` again, or `Repair installation.bat` |
+| Something else | Check `logs\last_run.log` and `logs\crash.log`, and open an [issue](../../issues) with them |
+
+---
+
+## Roadmap
+
+- [x] v0.10: images, full SeedVR2 model library, in-app downloads, portable Windows build
+- [x] v0.11: Video Studio (scene & commercial-break detection, cutting, video/audio restoration, SeedVR2 video upscaling)
+- [ ] Batch analysis of several recordings
+- [ ] Logo-based commercial detection
+- [ ] Installer / single-file launcher
+
+---
+
+## Credits
+
+- **SeedVR / SeedVR2:** [ByteDance Seed](https://github.com/ByteDance-Seed/SeedVR) (Apache-2.0)
+- **Inference engine:** [numz & AInVFX, ComfyUI-SeedVR2_VideoUpscaler](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) (Apache-2.0), vendored in `engine/` with small modifications listed in [`licenses/NOTICE.txt`](licenses/NOTICE.txt)
+- **Model hosting & quantizations:** [numz/SeedVR2_comfyUI](https://huggingface.co/numz/SeedVR2_comfyUI), [AInVFX/SeedVR2_comfyUI](https://huggingface.co/AInVFX/SeedVR2_comfyUI), GGUF conversions by cmeka
+- **SeedVR2 1.4B:** [lvladikov/SeedVR2-1.4B](https://huggingface.co/lvladikov/SeedVR2-1.4B) (Apache-2.0; derivative of SeedVR2-7B, whose terms govern its use)
+- **FFmpeg:** [ffmpeg.org](https://ffmpeg.org), via imageio-ffmpeg
+- **UI:** Qt for Python (PySide6, LGPL-3.0)
+- Thanks to the community member who suggested scene detection and commercial-break tools for analog media preservation. That suggestion became Video Studio.
+
+## License
+
+Revela Studio is released under the [Apache License 2.0](LICENSE). Third-party components keep their own licenses; see [`licenses/`](licenses/).
+Model weights are not included in this repository. They are downloaded from their original publishers and remain under their respective licenses.

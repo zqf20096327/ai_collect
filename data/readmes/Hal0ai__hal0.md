@@ -36,7 +36,7 @@ curl -fsSL https://hal0.dev/install.sh | sudo bash
 > plain-language walkthrough from install to your first model, slots,
 > profiles, agents and memory.
 
-> **v1.8.3 is the current stable release** (2026-11-28), a fix release on
+> **v1.8.4 is the current stable release** (2026-11-29), a fix release on
 > 1.8.0. The 1.8 line adds the agent
 > bridge, Open WebUI's tools and shared memory, an installer component
 > checklist, an opt-in rootless podman box, slot tune overrides, the
@@ -59,6 +59,8 @@ curl -fsSL https://hal0.dev/install.sh | sudo bash
 > `/var/lib/hal0/openwebui` before the update.
 > [Upgrading to 1.8.3](docs/guides/update-and-rollback-release-notes.mdx#upgrading-to-183)
 > lists the llama-server flags to replace in your own profiles.
+> [Upgrading to 1.8.4](docs/guides/update-and-rollback-release-notes.mdx#upgrading-to-184)
+> lists the slot and installer requests it now refuses.
 > The project has followed semver since v1.0.0; a minor release's
 > **Breaking** notes flag behaviour changes an operator or a script may
 > notice. Upgrades start at 1.5.0; on anything older, read
@@ -1058,7 +1060,9 @@ hal0 doctor ports --fix    # prune the stale rules
 hal0 update                       # check + apply if newer
 hal0 update --check               # check only, apply nothing
 hal0 update -y                    # skip the confirmation prompt
-hal0 update --channel preview     # persist a channel, then check
+hal0 update channel set preview   # switch channel only; no check, no update
+hal0 update --channel preview     # switch channel, then check and update
+hal0 update --channel nightly --check  # preview another channel; saves nothing
 hal0 update --target 1.0.0        # require the manifest to match exactly
 hal0 update --rollback            # restore the previous tree
 hal0 update --restart-slots       # bounce only slots still on the old launch command

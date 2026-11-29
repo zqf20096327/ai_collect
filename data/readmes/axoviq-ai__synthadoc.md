@@ -364,21 +364,23 @@ Then select the **same provider** in `~/wikis/history-of-computing/.synthadoc/co
 default = { provider = "minimax", model = "MiniMax-M3", thinking = "disabled" }
 ```
 
-**3. Run the server in a container**, using the same port on both sides of `-p`:
+**3. Run the server in a container**, using the same port number twice in `-p`:
 
 **Windows:**
 ```bat
-docker run -d --name history-of-computing -v "%USERPROFILE%\wikis\history-of-computing:/wiki" -p 7070:7070 --env-file "%USERPROFILE%\wikis\.env" chenp/synthadoc:latest
+docker run -d --name history-of-computing -v "%USERPROFILE%\wikis\history-of-computing:/wiki" -p 127.0.0.1:7070:7070 --env-file "%USERPROFILE%\wikis\.env" chenp/synthadoc:latest
 ```
 
 **Linux / macOS:**
 ```bash
 docker run -d --name history-of-computing \
   -v ~/wikis/history-of-computing:/wiki \
-  -p 7070:7070 \
+  -p 127.0.0.1:7070:7070 \
   --env-file ~/wikis/.env \
   chenp/synthadoc:latest
 ```
+
+`127.0.0.1` keeps the server reachable from this computer only. Keep it: Synthadoc has no built-in authentication, and publishing the port without an address would expose it to your network. Before sharing it, or if you started a container from earlier instructions, read [Network access](docs/docker-deploy.md#f-security).
 
 **4. Use it.** Open the Web UI at `http://localhost:7070/app`, or run the CLI inside the container (same on every platform):
 
@@ -1420,13 +1422,4 @@ tail -f .synthadoc/logs/synthadoc.log | jq 'select(.job_id == "abc123")'
 
 **Log rotation:** When `synthadoc.log` reaches `max_file_mb`, it is renamed to `synthadoc.log.1`; the previous `.1` becomes `.2`; files beyond `backup_count` are deleted. Total disk ≈ `max_file_mb × (backup_count + 1)`.
 
-**Changing log level at runtime:** Edit `[logs] level` in `.synthadoc/config.toml` and restart `synthadoc serve`. Or pass `--verbose` to get `DEBUG` for one session without editing config.
-
-### Audit trail
-
-```bash
-synthadoc audit history -w my-wiki          # table: timestamp, source file, wiki page, tokens, cost
-synthadoc audit history -n 100 -w my-wiki   # last 100 records (default 50)
-synthadoc audit history --json -w my-wiki   # raw JSON for scripting
-
-s
+**Changing log level at runtime:** Edit `[logs] level` in `.synthadoc/config.toml` and restart `synthadoc serve`. Or pa

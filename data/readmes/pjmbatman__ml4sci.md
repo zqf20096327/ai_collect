@@ -3,7 +3,7 @@
 <a href="https://ml4sci.com/en/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/en/banner-dark.webp">
-    <img src=".github/assets/en/banner-light.webp" alt="Machine Learning for Science: an interactive roadmap for researchers who bring machine learning into science" width="100%">
+    <img src=".github/assets/en/banner-light.webp" alt="Machine Learning for Science: an interactive book for researchers who bring machine learning into science" width="100%">
   </picture>
 </a>
 

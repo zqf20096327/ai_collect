@@ -842,7 +842,7 @@ Both runs print which engine they measured. `--installed` refuses to run when th
 
 Labeled dataset shipped in this repo. It holds 38 real agent input attacks (positives) + 77 famous open source READMEs (react, kubernetes, numpy, ollama…) that must stay clean (negatives). No randomness, no network, no LLM judge (same clone + same command → byte identical results, sealed by a SHA-256 of the metrics block).
 
-| Metric (v0.6.30) | Value |
+| Metric (v0.6.31) | Value |
 |--------|-------|
 | Precision | 86.1% |
 | Recall | 97.4% (37/38) |
@@ -1283,6 +1283,8 @@ answer.** "I looked and nothing is protected" and "I could not look" are
 different facts from "everything is fine", and a tool that collapses them into
 `0` is telling you that you are safe because it did not check. `0` and `3` never
 mean the same thing here.
+
+A `3` on a fresh install says that nothing is wired yet. The scanner itself runs, and `sunglasses scan` reads a file or a text with no server set up. `doctor` reports which of your MCP routes are wrapped.
 
 **In this release `3` is what `doctor` returns when nothing else is wrong.** The
 per route check is not built, so it can never say `0`. A self test that did not

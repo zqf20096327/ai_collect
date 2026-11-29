@@ -8,7 +8,7 @@ and your coding agent reads the running application's telemetry directly — the
 the request that produced it, and the queries that ran — instead of being handed a pasted stack
 trace. Nothing else in the Hono ecosystem does that.
 
-Zero runtime dependencies. Works on Node.js and Bun.
+Two runtime dependencies (the official MCP SDK and Zod; Hono is a peer). Works on Node.js, Bun and edge runtimes such as Cloudflare Workers.
 
 ![The Telescope dashboard: a request list, one request with the queries it ran, the failed query marked with the driver's own error, and an exception with its stack trace](https://raw.githubusercontent.com/jubstaaa/hono-telescope/main/.github/telescope.gif)
 
@@ -26,29 +26,29 @@ Zero runtime dependencies. Works on Node.js and Bun.
 
 **Currently Available:**
 
-- 📡 **MCP Server** - The dashboard endpoint doubles as a Model Context Protocol server, so an AI agent can read live requests, exceptions and queries with five read-only tools
-- 🔍 **HTTP Request Monitoring** - Track incoming requests with headers, payloads and response bodies, and outgoing `fetch` calls with headers, payloads and responses
-- 🚨 **Exception Tracking** - Capture and monitor application errors with stack traces
-- 📝 **Log Monitoring** - Monitor console logs with different severity levels
-- 🗄️ **Database Query Monitoring** - Explicit per-client instrumentation for Prisma, Sequelize, MongoDB, and Bun SQLite with execution time
-- 📊 **Beautiful Dashboard** - Modern React-based web interface with real-time updates
-- 🎯 **Zero Configuration** - Works out of the box with sensible defaults
-- 🏷️ **Tagging System** - Organize entries with custom tags and context
-- 🔧 **TypeScript Support** - Full type definitions and type safety
-- ⚡ **High Performance** - Minimal overhead with efficient memory management
-- 🌐 **Bun & Node.js** - Works with both runtimes seamlessly
-- 🗂️ **Multiple Database Support** - Integrates with popular database libraries
-- ⚙️ **Zero Runtime Dependencies** - Depends only on Hono (peer dependency)
+- **MCP Server** - The dashboard endpoint doubles as a Model Context Protocol server, so an AI agent can read live requests, exceptions and queries with five read-only tools
+- **HTTP Request Monitoring** - Track incoming requests with headers, payloads and response bodies, and outgoing `fetch` calls with headers, payloads and responses
+- **Exception Tracking** - Capture and monitor application errors with stack traces
+- **Log Monitoring** - Monitor console logs with different severity levels
+- **Database Query Monitoring** - Explicit per-client instrumentation for Prisma, Sequelize, MongoDB, and Bun SQLite with execution time
+- **Beautiful Dashboard** - Modern React-based web interface with real-time updates
+- **Zero Configuration** - Works out of the box with sensible defaults
+- **Tagging System** - Organize entries with custom tags and context
+- **TypeScript Support** - Full type definitions and type safety
+- **High Performance** - Minimal overhead with efficient memory management
+- **Bun & Node.js** - Works with both runtimes seamlessly
+- **Multiple Database Support** - Integrates with popular database libraries
+- **Official MCP SDK** - The MCP endpoint is served by `@modelcontextprotocol/sdk`; Hono is the only peer dependency
 
 **Planned Features (Roadmap):**
 
-- 💾 **Data Export** - Export monitored data in multiple formats (JSON, CSV)
-- 🔔 **Alerts & Notifications** - Real-time alerts for errors and performance issues
-- 📈 **Analytics & Reporting** - Advanced analytics and historical data analysis
-- 🔐 **Authentication & Authorization** - Dashboard access control beyond basic auth
-- 🌍 **Multi-Tenancy Support** - Support for multiple isolated projects
-- 🧩 **Plugin System** - Extensible plugin architecture for custom integrations
-- 🔄 **Data Persistence** - Optional database storage for long-term monitoring
+- **Data Export** - Export monitored data in multiple formats (JSON, CSV)
+- **Alerts & Notifications** - Real-time alerts for errors and performance issues
+- **Analytics & Reporting** - Advanced analytics and historical data analysis
+- **Authentication & Authorization** - Dashboard access control beyond basic auth
+- **Multi-Tenancy Support** - Support for multiple isolated projects
+- **Plugin System** - Extensible plugin architecture for custom integrations
+- **Data Persistence** - Optional database storage for long-term monitoring
 
 ## Getting started
 
@@ -87,13 +87,13 @@ export default app
 
 Visit `/telescope`. Telescope is on by default outside production and off inside it.
 
-> 📋 **Complete Example**: See [src/example/index.ts](./src/example/index.ts) for a full working example with all Telescope features including database query monitoring, external request tracking, and error handling.
+> **Complete Example**: See [examples/basic/index.ts](./examples/basic/index.ts) for a full working example with all Telescope features including database query monitoring, external request tracking, and error handling.
 
 ## Live demo
 
-A hosted instance of [the example app](./src/example/index.ts), deployed from `main`. No installation needed.
+A hosted instance of [the example app](./examples/basic/index.ts), deployed from `main`. No installation needed.
 
-**[📊 Open the dashboard](https://hono-telescope.ilkerbalcilar.com/telescope)** — API base: `https://hono-telescope.ilkerbalcilar.com`
+**[Open the dashboard](https://hono-telescope.ilkerbalcilar.com/telescope)** — API base: `https://hono-telescope.ilkerbalcilar.com`
 
 Hit a few endpoints and watch the entries appear:
 
@@ -140,9 +140,12 @@ All five are read-only; there is no tool that clears or writes telemetry. `minSt
 the one worth remembering — a handler that returns an error status without throwing records no
 exception, so that filter is the only way to find those failures.
 
-The transport is the current Streamable HTTP revision (`2026-07-28`), with `2025-11-25` still
-accepted for older clients. `GET` and `DELETE` answer `405`: this revision has no SSE stream
-and no sessions.
+The endpoint is served by the official [`@modelcontextprotocol/sdk`](https://github.com/modelcontextprotocol/typescript-sdk)
+through its Web-standard Streamable HTTP transport, stateless and JSON-only, so it runs on Node.js,
+Bun and Cloudflare Workers alike. The `2026-07-28` revision is still accepted on top of the
+SDK's own revisions (`2025-11-25` and older), until the SDK supports it itself. `GET` and `DELETE`
+answer `405`: there is no SSE stream and no session. A call with invalid arguments or an unknown
+tool comes back as a tool result with `isError: true`, as the SDK reports it.
 
 ### Clients that only speak stdio
 
@@ -216,7 +219,20 @@ const telescope = createTelescope({
             'x-api-key',
             'proxy-authorization',
         ],
-        bodyKeys: ['password', 'token', 'secret', 'apikey', 'authorization'],
+        bodyKeys: [
+            'password',
+            'token',
+            'secret',
+            'apikey',
+            'authorization',
+            'access_token',
+            'refresh_token',
+            'id_token',
+            'client_secret',
+            'passwordconfirmation',
+            'password_confirmation',
+            'api_key',
+        ],
     },
     dashboard: {
         auth: { username: 'admin', password: 'telescope' },
@@ -226,21 +242,21 @@ const telescope = createTelescope({
 
 All options are optional — `createTelescope()` works with the defaults.
 
-| Key                    | Type                     | Default                                                                         | Notes                                                                           |
-| ---------------------- | ------------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `enabled`              | `boolean`                | `NODE_ENV !== 'production'`                                                     | Disable in production by default                                                |
-| `storage`              | `StorageAdapter`         | `memoryStorage({ maxEntries: 1000 })`                                           | In-memory storage with 1000 entry limit                                         |
-| `context`              | `ContextStrategy`        | `alsContext()`                                                                  | AsyncLocalStorage-based request context tracking                                |
-| `collectors`           | `Collector[]`            | `[consoleCollector(), exceptionCollector(), fetchCollector()]`                  | Default collectors for console, exceptions, and fetch; pass `[]` to disable all |
-| `dashboardPath`        | `string`                 | `'/telescope'`                                                                  | Dashboard mount path; must match the path in `app.route()`                      |
-| `ignorePaths`          | `string[]`               | `['/.well-known']`                                                              | Paths to exclude from monitoring                                                |
-| `ignoreStaticAssets`   | `boolean`                | `true`                                                                          | Skip monitoring requests for static files (.js, .css, .svg, etc.)               |
-| `capture.requestBody`  | `boolean`                | `true`                                                                          | Capture incoming request bodies                                                 |
-| `capture.responseBody` | `boolean`                | `true`                                                                          | Capture outgoing response bodies                                                |
-| `capture.maxBodySize`  | `number`                 | `65536`                                                                         | Maximum bytes to capture per body (64 KB)                                       |
-| `redact.headers`       | `string[]`               | `['authorization', 'cookie', 'set-cookie', 'x-api-key', 'proxy-authorization']` | Header names to redact                                                          |
-| `redact.bodyKeys`      | `string[]`               | `['password', 'token', 'secret', 'apikey', 'authorization']`                    | Object keys to redact in request/response bodies                                |
-| `dashboard.auth`       | `DashboardAuth \| false` | `undefined`                                                                     | Optional basic auth for dashboard; required if `enabled: true` in production    |
+| Key                    | Type                     | Default                                                                                                                                                                                | Notes                                                                           |
+| ---------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `enabled`              | `boolean`                | `NODE_ENV !== 'production'`                                                                                                                                                            | Disable in production by default                                                |
+| `storage`              | `StorageAdapter`         | `memoryStorage({ maxEntries: 1000 })`                                                                                                                                                  | In-memory storage with 1000 entry limit                                         |
+| `context`              | `ContextStrategy`        | `alsContext()`                                                                                                                                                                         | AsyncLocalStorage-based request context tracking                                |
+| `collectors`           | `Collector[]`            | `[consoleCollector(), exceptionCollector(), fetchCollector()]`                                                                                                                         | Default collectors for console, exceptions, and fetch; pass `[]` to disable all |
+| `dashboardPath`        | `string`                 | `'/telescope'`                                                                                                                                                                         | Dashboard mount path; must match the path in `app.route()`                      |
+| `ignorePaths`          | `string[]`               | `['/.well-known']`                                                                                                                                                                     | Paths to exclude from monitoring                                                |
+| `ignoreStaticAssets`   | `boolean`                | `true`                                                                                                                                                                                 | Skip monitoring requests for static files (.js, .css, .svg, etc.)               |
+| `capture.requestBody`  | `boolean`                | `true`                                                                                                                                                                                 | Capture incoming request bodies                                                 |
+| `capture.responseBody` | `boolean`                | `true`                                                                                                                                                                                 | Capture outgoing response bodies                                                |
+| `capture.maxBodySize`  | `number`                 | `65536`                                                                                                                                                                                | Maximum bytes to capture per body (64 KB)                                       |
+| `redact.headers`       | `string[]`               | `['authorization', 'cookie', 'set-cookie', 'x-api-key', 'proxy-authorization', 'x-auth-token', 'x-csrf-token', 'x-xsrf-token']`                                                        | Header names to redact                                                          |
+| `redact.bodyKeys`      | `string[]`               | `['password', 'token', 'secret', 'apikey', 'authorization', 'access_token', 'refresh_token', 'id_token', 'client_secret', 'passwordconfirmation', 'password_confirmation', 'api_key']` | Object keys to redact in request/response bodies                                |
+| `dashboard.auth`       | `DashboardAuth \| false` | `undefined`                                                                                                                                                                            | Optional basic auth for dashboard; required if `enabled: true` in production    |
 
 ### Mounting at a Custom Path
 
@@ -316,7 +332,7 @@ createTelescope({
 })
 ```
 
-Sensitive headers (`authorization`, `cookie`, `set-cookie`, `x-api-key`, `proxy-authorization`) and body keys (`password`, `token`, `secret`, `apikey`, `authorization`) are redacted by default, at any nesting depth. Redaction is recursive through nested objects and arrays, case-insensitive, and replaces values with `[REDACTED]` rather than deleting them.
+Sensitive headers (`authorization`, `cookie`, `set-cookie`, `x-api-key`, `proxy-authorization`, `x-auth-token`, `x-csrf-token`, `x-xsrf-token`) and body keys (`password`, `token`, `secret`, `apikey`, `authorization`, `access_token`, `refresh_token`, `id_token`, `client_secret`, `passwordconfirmation`, `password_confirmation`, `api_key`) are redacted by default, at any nesting depth. Redaction is recursive through nested objects and arrays, case-insensitive, and replaces values with `[REDACTED]` rather than deleting them.
 
 ## Limitations
 
@@ -434,7 +450,7 @@ This starts the example Hono application with hot reload at `http://localhost:30
 Test all endpoints at once with the test script:
 
 ```bash
-bash src/example/test-all-endpoints.sh
+bash examples/basic/test-all-endpoints.sh
 ```
 
 This will automatically test all endpoints and populate the dashboard with data.

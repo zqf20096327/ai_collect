@@ -1,8 +1,8 @@
 # Orbit
 
 Orbit is a Python local-AI runtime with CPU execution by default. It combines local
-chat, model-selected tools, file workflows and static artifact analysis in a
-terminal client. Linux x86_64 is the qualified platform.
+chat, model-selected tools, file workflows and static artifact analysis. The
+terminal and local web GUI share the runtime. Linux x86_64 is the qualified platform.
 
 The runtime manages tools, sessions, evidence, verification and bounded repair.
 The integrated llama.cpp backend handles tokenization, inference, streaming and
@@ -59,6 +59,14 @@ Git metadata and older/external servers report an unknown commit. This is a
 revision diagnostic, not an integrity check of local edits or compatibility
 certification; it never restarts or disconnects a server.
 
+## Web GUI
+
+From an installed checkout, run `python3 -m gui.server` to connect to an existing
+Orbit server on port 12120. Add `--manage-server --start-unloaded` to load a
+model from the browser on [port 8770](http://127.0.0.1:8770/). The GUI defaults
+to **All tools**, which matches `orbit --tools on`. See the
+[GUI guide](gui/README.md) for startup and document follow-ups.
+
 ## Supported models and qualification
 
 The [model registry](src/orbit/native_llama/model_registry.json) contains these
@@ -74,7 +82,7 @@ This list is not a performance ranking.
 | Qwen3-Coder 30B-A3B Instruct | Q4_K_M |
 | Qwen3.8 27B | Q4_K_M |
 | Qwen3.8 Flash Next | UD-IQ1_M, three shards |
-| Inkling 2 Mini (Mainline Support) | UD-Q4_K_M |
+| Inkling 2 Mini (Mainline Support) | UD-Q4_K_M, UD-IQ2_XXS, UD-IQ1_S |
 
 **Backend/CHAT qualification is separate from ANALYSIS semantic qualification.**
 A working model integration and valid tool calls do not establish that its
@@ -106,8 +114,31 @@ orbit server --model-id inkling2-mini-ud-q4-k-m --models-dir /srv/orbit-models -
 
 Change `--models-dir` to your configured model store. The registered download is
 pinned to the Mainline_Support artifact, saved locally with a `.gguf` extension.
-The tested artifact is 16,610,544,608 bytes, SHA256
-`78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae`.
+To install a lighter variant, pass its filename to `orbit download` and use
+the corresponding `--model-id` in the server command.
+
+```bash
+orbit download unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-IQ1_S.gguf --models-dir /srv/orbit-models
+orbit download unsloth/Inkling-2-Mini-GGUF/Inkling-2-Mini-UD-IQ2_XXS.gguf --models-dir /srv/orbit-models
+```
+
+| Variant | Model ID | Bytes | SHA256 |
+| --- | --- | ---: | --- |
+| UD-Q4_K_M | `inkling2-mini-ud-q4-k-m` | 16,610,544,608 | `78fcedcf93c5d1bfe83e225513b71392bb52259be0eaa5f8899c856a2e5834ae` |
+| UD-IQ1_S | `inkling2-mini-ud-iq1-s` | 7,764,293,056 | `17a7ff34acb0e1fe878309962458e0633172c7f93ffe3b1c4f5f6b317dc317db` |
+| UD-IQ2_XXS | `inkling2-mini-ud-iq2-xxs` | 8,486,237,632 | `2f953a44281cf861b19ccfdb2ce65f7648e1e92bda4af3729893604fd907c544` |
+
+Both lighter variants use the same compact PDF and DOCX workflow as Q4 in
+the [GUI and CLI](gui/README.md#documents), including follow-up questions.
+
+On the verified IQ1_S CPU profile with All tools and minimum reasoning effort,
+Orbit lets Inkling reply directly or make a native tool call in one generation.
+Calls go through Orbit's existing argument, permission and execution checks.
+After a successful read-only observation, Inkling can use the evidence to
+answer or select one more action through the same checks.
+With the CPU layout above, consecutive AUTO turns can reuse an exact aligned
+prefill checkpoint. Orbit keeps the shared 768-token prefix and a recent
+matching prefix of up to 1,024 tokens. The first turn evaluates the full prompt.
 
 Inkling accepts the named `reasoning_effort` values `none`, `minimal`, `low`,
 `medium`, `high`, `xhigh` and `max` in native CHAT requests. `max` and `xhigh`
@@ -124,7 +155,7 @@ bounded answer allowance. Native separated-reasoning CHAT uses incremental
 visible output when streaming is requested; answers requiring evidence/citation
 verification may still be delivered together after checking.
 
-With the exact CPU configuration above, thinking off, None effort and no MTP, Inkling can
+With the exact CPU configuration above, thinking off, None effort and no MTP, Inkling UD-Q4_K_M can
 reuse one in-memory checkpoint of the first 1024 prompt tokens. The first long
 request captures it; later requests must share those exact tokens and the same
 model, template, native build, context and session identity. Short requests do
@@ -138,9 +169,9 @@ generation or eliminate the first request's cold cost.
 See [the checkpoint contract](docs/MODEL_RESEARCH_QUALIFICATION.md#inkling-aligned-prefill-checkpoint)
 and [reasoning budgets](docs/MODEL_RESEARCH_QUALIFICATION.md#post-tool-finals-with-required-reasoning).
 
-This profile does not use MTP, GPU offload or multimodal input. Its internal
-reasoning remains active even with `--think off`; Orbit separates that reasoning
-from visible answers and reserves the declared decision budget. The tested
+The Inkling profiles are text-only and run without MTP. Internal reasoning
+remains active even with `--think off`. Orbit separates that reasoning from
+visible answers and reserves the declared decision budget. The UD-Q4_K_M CPU
 configuration passed five manually reviewed CHAT observations and the frozen
 24-case tool-intent gate, with the executor intercepted. This qualifies tool
 intent and protocol handling, not generated-code correctness or ANALYSIS
@@ -160,6 +191,13 @@ for chat without tools and `/tools on` to restore access.
 | `/read <source> [prompt]` | Read a local document or URL. |
 | `/reset` | Clear the conversation and saved session. |
 | `/exit` | Close the client. |
+
+Use `/read "reports/Quarterly review.docx"` to preview Word main-body text.
+Add a question after the path to ask Orbit about the extracted text. The same
+command accepts PDFs with selectable text. Quote paths containing spaces.
+With tools on, workspace reads using `cat`, `head` and `tail` use the same
+document extractors. Large documents return bounded excerpts. Word reads
+support files up to 32 MiB and report the source SHA-256.
 
 ## ANALYSIS and its limits
 

@@ -16,7 +16,7 @@
 
 收录 849 个项目：360 个 skill 和提示词、467 个框架和应用、22 个研究代码 · 元数据更新于 2026-11-23
 
-✍️ **想把一个点子写成竖屏短剧剧本**：[dramawriter](https://write.shortdramaskills.com) 是本清单维护者做的网站。你写一句话，zenstory、山音、jtydhr88 三个编剧 skill 各写一份方案，你盲选，选完才揭晓是谁写的。方案、全剧骨架、人物和分集大纲前 5 集免费，往后按积分付费。它不影响收录和排名。
+✍️ **想把一个点子写成竖屏短剧剧本**：[dramawriter](https://write.shortdramaskills.com/?from=gh-story) 是本清单维护者做的网站。你写一句话，zenstory、山音、jtydhr88 三个编剧 skill 各写一份方案，你盲选，选完才揭晓是谁写的。方案、全剧骨架、人物和分集大纲前 5 集免费，往后按积分付费。它不影响收录和排名。
 
 **图例**：🌟 精选 · 📝 提示词 · ⚙️ 框架 · 🧩 应用 · 🎓 研究代码 · 💤 超过 180 天未更新 · 📦 已归档 · ⚠️ 仓库失效
 
@@ -723,4 +723,4 @@
 
 - **[ai-novel-assistant](https://github.com/suifengwudong/ai-novel-assistant)** · ★ 8<br>百万字超长篇辅助系统：章→卷→全文三级总结加知识图谱记忆，锁定核心设定不让 AI 改，意图理解、生成、逻辑校验、优化迭代四个 agent 分工<br><sub>方法：记忆 · 多智能体 · 修订</sub><br><sub>更新于 2026-10-26 · 🧩 应用 · 中文 · MIT</sub><br><sub>💡 FastAPI + Vue 3，需自配模型 API</sub>
 
-- **[AI_novelsTool_obsdian](https://github.com/Aurirlk/AI_novelsTool_obsdian)** · ★ 8<br>PyQt 桌面写作台：大纲师、码字工、督察、评论家等 12 个智能体分工，7 模块记忆追踪角色状态、钩子与大事记，配拆书分析和批评师审稿<br><sub>方法：记忆 · 多智能体 · 修订 · 风格</sub><br><sub>更新于 2026-11-11 · 🧩 应用 · 中文 · 58 个 skill</sub
+- **[AI_novelsTool_obsdian](https://github.com/Aurirlk/AI_novelsTool_obsdian)** · ★ 8<br>PyQt 桌面写作台：大纲师、码字工、督察、评论家等 12 个智能体分工，7 模块记忆追踪角色状态、钩子与大事记，配拆书分析和批评师审稿<br><sub>方法：记忆 · 多智能体 · 修订 · 风格</sub><br><sub>更新于 2026-11-11 · 🧩 应用 · 中文 · 

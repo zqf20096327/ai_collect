@@ -28,6 +28,25 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
+<p align="center">
+  <img alt="Claude Code is asked to log failed logins with the email that was tried and the client IP. It calls DPOLens, finds the policy clause that says email addresses in logs are masked (sample-data-protection:6.1), writes a maskEmail helper that cites it, and quotes the clause in its answer." src="docs/media/claude-code-session.gif" width="920">
+</p>
+
+<p align="center"><sub>A real Claude Code session with the DPOLens plugin, on the sample policy every new
+instance starts with. The highlights are added and the waits are shortened.</sub></p>
+
+<p align="center">Try it in your AI assistant with the community version: public privacy law only,
+with no sign-in and no token.</p>
+
+<p align="center">
+  <a href="https://cursor.com/install-mcp?name=dpolens&config=eyJ1cmwiOiJodHRwczovL21jcC5kcG9sZW5zLmNvbS8ifQ%3D%3D"><img alt="Install in Cursor" src="https://img.shields.io/badge/Cursor-Install-000000?logo=cursor&logoColor=white"></a>
+  <a href="https://vscode.dev/redirect/mcp/install?name=dpolens&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.dpolens.com%2F%22%7D"><img alt="Install in Copilot in VS Code" src="https://img.shields.io/badge/Copilot_in_VS_Code-Install-0098FF?logo=githubcopilot&logoColor=white"></a>
+  <a href="https://claude.ai/directory/dpolens"><img alt="Connect in Claude" src="https://img.shields.io/badge/Claude-Connect-D97757?logo=claude&logoColor=white"></a>
+</p>
+
+<p align="center">For Claude Code, Codex, ChatGPT and the others,
+<a href="https://dpolens.com/community">the community version's page</a> has the line to add.</p>
+
 ## Get started
 
 DPOLens runs on your own servers with Docker Compose, so your policies stay there.
@@ -35,29 +54,18 @@ DPOLens runs on your own servers with Docker Compose, so your policies stay ther
 first question, and [Connect your AI assistant](https://dpolens.com/docs/connect) sets up Claude
 Code, Codex, Cursor and GitHub Copilot in VS Code.
 
-To try it first, add the community version to your AI assistant: public privacy law only, with
-no sign-in and no token.
-
-<p>
-  <a href="https://cursor.com/install-mcp?name=dpolens&config=eyJ1cmwiOiJodHRwczovL21jcC5kcG9sZW5zLmNvbS8ifQ%3D%3D"><img alt="Install in Cursor" src="https://img.shields.io/badge/Cursor-Install-000000?logo=cursor&logoColor=white"></a>
-  <a href="https://vscode.dev/redirect/mcp/install?name=dpolens&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.dpolens.com%2F%22%7D"><img alt="Install in Copilot in VS Code" src="https://img.shields.io/badge/Copilot_in_VS_Code-Install-0098FF?logo=githubcopilot&logoColor=white"></a>
-  <a href="https://claude.ai/directory/dpolens"><img alt="Connect in Claude" src="https://img.shields.io/badge/Claude-Connect-D97757?logo=claude&logoColor=white"></a>
-</p>
-
-For Claude Code, Codex, ChatGPT and the others, [the community version's page](https://dpolens.com/community)
-has the line to add.
-
 ## What's inside
 
 - **An MCP server** with four tools to search and read the law and your policies, quoting each
-  clause word for word with its key, its version and the date that version took effect.
-  [The MCP server](https://dpolens.com/docs/mcp)
+  clause word for word with its key, its version and the days it applies, including a duty that
+  starts later. [The MCP server](https://dpolens.com/docs/mcp)
 - **Laws as packs**, each from its official source: GDPR and the UAE PDPL today, and more as
   their packs are released. [Supported laws](https://dpolens.com/laws)
 - **Your own policies**, from Word or Markdown files, read into clauses without an AI model and
   published as versions that never change. [Your own policies](https://dpolens.com/docs/policies)
 - **Search by words and by meaning**, in English and Arabic, on the CPU, with no LLM and no API
-  key.
+  key. Questions written beside each clause help it find the clause, and are never shown.
+  [Search questions](search-questions/README.md)
 - **A dashboard and two logs:** a governance log that is append-only and hash-chained, and every
   question asked, with personal data taken out. [The governance log](docs/governance-log.md)
 - **An HTTP API**, the same one the dashboard and the MCP server use.
@@ -65,11 +73,12 @@ has the line to add.
 
 ## Measured
 
-- **Search:** on held-out questions, the clause the guidance points at is among the top five
-  answers 77% of the time for GDPR, and 55% for the UAE's law.
-  [How it was measured](evals/retrieval.md)
+- **Search:** asked in a person's own words, by someone who had not seen its results, it puts
+  the clause the guidance points at among the top five answers 90% of the time for GDPR, and
+  87% for the UAE's law. For the searches an AI assistant writes in the middle of a coding task,
+  it is 40% and 62%. [How it was measured](evals/retrieval.md)
 - **Use:** Claude Code with the plugin searched before writing code in 36 of 36 runs of tasks
-  that touch personal data, and in 3 of 45 runs of tasks that do not.
+  that touch personal data, and in none of the 45 runs of tasks that do not.
   [How it was measured](evals/trigger-test.md)
 
 ## Contributing

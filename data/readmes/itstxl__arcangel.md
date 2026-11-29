@@ -5,9 +5,9 @@
 Arc B570 and B580, the Arc Pro B50, B60 and B70, and the Arc 140V integrated in Lunar Lake laptops. It serves an
 OpenAI-compatible API, so [opencode](https://opencode.ai) and other coding agents can use it directly.
 
-- **Fast.** On an Arc B580: 85+ tok/s on coding tasks and ~120 when rewriting files, still 48 tok/s with 90k
-  tokens of context, and prompts read at 700-980 tok/s. That is two to three times
-  llama.cpp's generation speed on the same card, three and a half times at 30k, and four times its prompt speed.
+- **Fast.** On an Arc B580: 100+ tok/s on coding tasks and ~140 when rewriting files, still 52 tok/s with 90k
+  tokens of context, and prompts read at 700-980 tok/s. That is about three times
+  llama.cpp's generation speed on the same card, four times at 30k, and four times its prompt speed.
 - **Long context.** 96k tokens on a 12 GB B580; the Pro cards' recipes go up to 1M (300k tested so far, on
   a B60).
 - **Two setups per card.** Everything in VRAM for speed, or part of the model in system RAM for a better
@@ -65,6 +65,20 @@ kept unless you add `--models`).
 
 </details>
 
+### On Omarchy
+
+[omarchy-arcangel](https://github.com/itstxl/omarchy-arcangel) is a bar widget for ArcAngel. Add it with:
+
+```
+omarchy plugin add https://github.com/itstxl/omarchy-arcangel --enable
+```
+
+Then open ArcAngel in the bar and click **Set up**. The panel runs this installer in a terminal; it clones
+ArcAngel first when there is no checkout yet. It shows your card's setups (full VRAM and offload) and lets you
+switch between them. It also has Start, Stop and Start at login for the service, and shows speed, context and
+card memory. One click opens a coding agent on the model (OpenCode, pi, omp, Crush or Hermes) in a folder you
+pick.
+
 ## Supported GPUs
 
 Every card has two recipes ([cards.tsv](cards.tsv)), and the installer asks which one you want:
@@ -102,17 +116,17 @@ them, please report how it went.
 
 ### Arc B580 (12 GB), full VRAM
 
-UD-Q2_K_XL, 96k context, 4-bit K/V cache, the default setup (with speculative decoding). Measured 2026-11-28
+UD-Q2_K_XL, 96k context, 4-bit K/V cache, the default setup (with speculative decoding). Measured 2026-11-29
 through the server at temperature 1; llama.cpp (Vulkan, with its DSpark draft model) on the same card with the
 same model.
 
 | Generation | ArcAngel | llama.cpp |
 |---|---|---|
-| coding requests, short context | **88 tok/s** (~120 when rewriting files) | 33-38 tok/s |
-| new code with 4k of context | **67** | |
-| at 12k | **64** | 17-21 (a real opencode session) |
-| at 30k | **63** | ~18 |
-| at 90k | **48** | does not fit |
+| coding requests, short context | **103 tok/s** (~140 when rewriting files) | 33-38 tok/s |
+| new code with 4k of context | **75** | |
+| at 12k | **74** | 17-21 (a real opencode session) |
+| at 30k | **71** | ~18 |
+| at 90k | **52** | does not fit |
 
 | Prompt reading | ArcAngel | llama.cpp |
 |---|---|---|
@@ -127,7 +141,7 @@ quoted code in edits), and the [DFlash2](https://huggingface.co/incoai/Inkling-2
 small drafter trained for Inkling 2 Mini, guesses new text; a draft is only checked as far as its own confidence
 says will pay, so the gain is largest on short contexts and edits, and smaller deep in a long one. DFlash2 takes
 0.3 GB of VRAM (a 1 GB download); `ARCANGEL_DFLASH2=off` or `install.sh --no-dflash2` leaves it out. All
-measurements, with and without each part: [PERF.md](PERF.md#where-things-stand-2026-11-28-arc-b580).
+measurements, with and without each part: [PERF.md](PERF.md#where-things-stand-2026-11-29-arc-b580).
 
 ### Arc B580, offload
 
@@ -188,7 +202,9 @@ Details: [docs/arcangel_spec_decode.md](docs/arcangel_spec_decode.md).
 Every change is checked against llama.cpp's CPU output for the same model: the engine predicts the same top
 token on every step tested, with a KL divergence of 0.001-0.002 using the 8-bit K/V cache and 0.006-0.016
 using the 4-bit one. With the 4-bit cache it finds facts hidden at 10%, 55% and 95% of a 90k-token prompt,
-and 4 of 4 facts in a 60k multi-fact test. Speculative decoding does not change the output distribution.
+and 4 of 4 facts in a 60k multi-fact test. Speculative decoding does not change the output distribution:
+HumanEval / HumanEval+ (EvalPlus, 164 tasks, greedy, reasoning effort low, B580 with Q2_K_XL) score 94.5% /
+90.2% with the default setup at 92 tok/s, and 93.3% / 89.6% with speculative decoding off at 67 tok/s.
 
 How the speed was reached, including everything that was tried and did not work: [PERF.md](PERF.md).
 
@@ -201,7 +217,8 @@ journalctl --user -u arcangel -f       # logs
 ```
 
 The API is at `http://127.0.0.1:8082/v1` with the model name `inkling-2-mini`. It has no authentication, so it
-listens on localhost only.
+listens on localhost only. `GET /stats` gives running totals: requests, tokens, tok/s, the last answer's
+timings and how much of the context is in use.
 
 ### Settings
 
@@ -252,13 +269,20 @@ The installer adds this provider to `~/.config/opencode/opencode.json` (a backup
 
 ## Docker
 
-The container route needs nothing on the host but Docker (with BuildKit and the Compose plugin), an x86-64
-Linux kernel 6.12+ with the `xe` driver and GPU firmware, and an Intel Xe2 GPU. The image includes the GPU
-runtime and the checksum-verified tokenizer and chat template; the model is mounted from your disk.
+The container route needs nothing on the host but Docker (with the Compose plugin), an x86-64 Linux kernel
+6.12+ with the `xe` driver and GPU firmware, and an Intel Xe2 GPU. The image includes the GPU runtime and the
+checksum-verified tokenizer and chat template; the model is mounted from your disk.
+
+**The published image.** `ghcr.io/itstxl/arcangel` is this Dockerfile built from `main` by GitHub Actions
+([release-image.yml](.github/workflows/release-image.yml)) for every chip in `cards.tsv` (B570, B580, Pro B50,
+Pro B60, Pro B70 and the Lunar Lake 140V), with a build-provenance attestation:
+`gh attestation verify oci://ghcr.io/itstxl/arcangel:latest --repo itstxl/arcangel` checks that it was built by
+that workflow from this repository.
 
 **With the installer:** `./install.sh --docker` (or answer "Docker" when it asks) downloads the model, creates
-`.env` with `make .env` and fills in your card's recipe, builds the image, and sets up the `arcangel` service
-to run `docker compose up`. For full-VRAM recipes it also puts the DFlash2 draft model next to the model (in the
+`.env` with `make .env` and fills in your card's recipe, pulls the published image (tagged `arcangel`, the name
+compose.yaml runs), and sets up the `arcangel` service to run `docker compose up`. If the pull fails it builds the
+image here instead; `--build-image` always builds it from your checkout (for a modified engine). For full-VRAM recipes it also puts the DFlash2 draft model next to the model (in the
 folder mounted at `/models`) and turns speculative decoding on. An existing `.env` is backed up and only its
 recipe keys (`MODELS_DIR`, `MODEL`, `N_CTX`, `KV_BITS`, `INK_OFFLOAD`, `INK_AOT_TARGETS`, `ARCANGEL_SPEC`,
 `ARCANGEL_DFLASH2`) are changed.
@@ -281,18 +305,21 @@ recipe keys (`MODELS_DIR`, `MODEL`, `N_CTX`, `KV_BITS`, `INK_OFFLOAD`, `INK_AOT_
      [the model repository](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) and use a copy you trust)
    - `N_CTX`, `KV_BITS`: the recipe's context and cache precision
    - `INK_OFFLOAD`: for the offload recipes, the layer ranges (the template shows the B60's)
-   - `INK_AOT_TARGETS`: `bmg_g21` by default (B570, B580, Pro B50, Pro B60); `bmg_g31` for a Pro B70
+   - `INK_AOT_TARGETS` (only when you build the image): `bmg_g21` by default (B570, B580, Pro B50, Pro B60);
+     `bmg_g31` for a Pro B70
    - speculative decoding (full-VRAM recipes): `ARCANGEL_SPEC=copy`, and for the DFlash2 draft model put its
      `config.json` and `model.safetensors` ([incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2))
      in `MODELS_DIR/dflash2` and set `ARCANGEL_DFLASH2=/models/dflash2`
 
-3. Build and start it:
+3. Start it, with the published image or one built from your checkout:
 
    ```
-   docker compose run --rm --build --service-ports arcangel
+   docker pull ghcr.io/itstxl/arcangel:latest && docker tag ghcr.io/itstxl/arcangel:latest arcangel
+   docker compose run --rm --service-ports arcangel            # the published image
+   docker compose run --rm --build --service-ports arcangel    # or: build this checkout (needs BuildKit)
    ```
 
-   Compose loads `.env`, builds the image and starts the server in the foreground, with your models directory
+   Compose loads `.env` and starts the server in the foreground, with your models directory
    mounted read-only at `/models`. Once the model has loaded, `curl -fsS http://127.0.0.1:8082/health`
    answers. Keep `HOST` unset (or `127.0.0.1`): the API does not authenticate requests. An exported shell
    variable takes precedence over `.env`.

@@ -39,7 +39,7 @@
   <a href="#the-yana-ecosystem">Ecosystem</a> ·
   <a href="#under-the-hood">Under the hood</a> ·
   <a href="#what-protects-you-and-where-it-stops">Limits</a> ·
-  <a href="https://yana.vutam.link">Website</a>
+  <a href="https://yana.horonomos.com">Website</a>
 </p>
 
 <p align="center">
@@ -55,7 +55,7 @@
 
 <table>
   <tr>
-    <td align="center" width="20%"><h3>45</h3><sub>runtime subcommands<br>in one Rust binary</sub></td>
+    <td align="center" width="20%"><h3>46</h3><sub>runtime subcommands<br>in one Rust binary</sub></td>
     <td align="center" width="20%"><h3>66</h3><sub>tool-call hooks<br>Pre, Post and Stop</sub></td>
     <td align="center" width="20%"><h3>290</h3><sub>core files<br>pinned by SHA-256</sub></td>
     <td align="center" width="20%"><h3>100 agents</h3><sub>specialist personas</sub></td>
@@ -91,7 +91,7 @@ to npm, see [VERSIONING.md](VERSIONING.md).
 
 **Prefer an app?** Yana for macOS and Yana Studio come in one download from the
 [Yana-studio releases](https://github.com/Horonomos-laps/Yana-studio/releases/latest) or
-from [yana.vutam.link](https://yana.vutam.link). They need macOS 14 or later on Apple Silicon.
+from [yana.horonomos.com](https://yana.horonomos.com). They need macOS 14 or later on Apple Silicon.
 
 <!-- IMAGE: Yana Studio running an agent under approval -->
 
@@ -153,7 +153,7 @@ The apps never call a model provider themselves. Studio sends every request thro
 `Live` means shipped and in use. `In development` means real code exists but is not
 feature-complete. `Experimental` means opt-in and not independently verified.
 
-`yana-rt` has 45 subcommands. Zero Python dependency. This is the source-defined count across feature builds, including feature-gated ones.
+`yana-rt` has 46 subcommands. Zero Python dependency. This is the source-defined count across feature builds, including feature-gated ones.
 
 ```text
 core/
@@ -253,7 +253,7 @@ deployments without the Rust runtime are not fully governed. Details:
 [known limitations](docs/reference/known-limitations.md).
 
 Four sample commands, re-run on 2026-11-14 against the default hook chain on `main`
-(from the [technical report](https://yana.vutam.link/whitepaper-en.html), Table 1):
+(from the [technical report](https://yana.horonomos.com/whitepaper-en.html), Table 1):
 
 | Command an agent wants to run | Verdict | Which layer, and what the agent is told |
 | --- | --- | --- |
@@ -287,7 +287,7 @@ stale; the badges at the top read them live. See [VERSIONING.md](VERSIONING.md).
 
 <p align="center">
   Built by one person, no team, no funding: <b>Vũ Văn Tâm</b>, Vietnam<br>
-  <a href="https://yana.vutam.link/">yana.vutam.link</a> ·
+  <a href="https://yana.horonomos.com/">yana.horonomos.com</a> ·
   <a href="https://github.com/Horonomos-laps/Yana-AI">Yana-AI</a> ·
   <a href="https://github.com/Horonomos-laps/yana-web">yana-web</a> ·
   <a href="https://github.com/Horonomos-laps/Yana-studio">Yana-studio</a> ·

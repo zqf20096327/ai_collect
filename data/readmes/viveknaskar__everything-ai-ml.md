@@ -93,6 +93,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Advanced Python – Harvard AI with Python](https://www.edx.org/learn/artificial-intelligence/harvard-university-cs50-s-introduction-to-artificial-intelligence-with-python) — Harvard's CS50 course on AI with Python
 - [NumPy Quickstart](https://numpy.org/devdocs/user/quickstart.html) — Official NumPy quickstart tutorial
 - [Pandas Tutorial](https://www.w3schools.com/python/pandas/default.asp) — W3Schools tutorial on the Pandas library
+- [Pandas Getting Started Tutorials](https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html) — Official pandas intro tutorials: reading and writing tabular data, selecting subsets, plotting, derived columns, summary statistics, reshaping, joining tables, time series and text data
 - [Matplotlib Tutorials](https://matplotlib.org/stable/tutorials/index.html) — Official Matplotlib tutorials for data visualization
 - [Scikit-learn Tutorial](https://scikit-learn.org/1.4/tutorial/index.html) — Official scikit-learn getting-started tutorial
 
@@ -186,10 +187,12 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Prompt Engineering Guide](https://www.promptingguide.ai/) — Comprehensive guide to prompt engineering techniques
 - [Prompt Engineering – OpenAI API](https://platform.openai.com/docs/guides/prompt-engineering) — OpenAI's official guide to prompt engineering techniques
 - [Prompt Engineering – OpenAI Developer Docs](https://developers.openai.com/api/docs/guides/prompt-engineering) — Official OpenAI developer documentation on prompt engineering best practices
+- [Prompt Engineering Best Practices for ChatGPT – OpenAI Help Center](https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt) — OpenAI's short beginner guide to prompting in ChatGPT: be clear and specific, give context, refine prompts iteratively, and steer tone, with links to deeper guides
 - [Prompt Engineering Overview – Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — Official Anthropic guide to prompt engineering for Claude
 - [Claude Code Prompt Library](https://code.claude.com/docs/en/prompt-library) — Copy-paste prompt examples for Claude Code, tagged by task and role
 - [ChatGPT Prompt Engineering for Developers – DeepLearning.AI](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) — DeepLearning.AI short course on prompt engineering with ChatGPT
 - [Google Prompting Essentials](https://grow.google/prompting-essentials/) — Google's free course on prompting essentials
+- [Tips to Write Prompts for Gemini – Google Workspace](https://support.google.com/a/users/answer/14200040?hl=en) — Google's short guide to prompting Gemini in Workspace: use natural language, be clear and concise, give context, use specific keywords and split complex tasks, with before-and-after examples
 - [The Prompt Report: A Systematic Survey of Prompting Techniques](https://arxiv.org/abs/2406.06608) — Comprehensive survey of 58 LLM prompting techniques with a unified taxonomy and vocabulary
 - [Anthropic Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) — Hands-on Jupyter notebook tutorial covering prompt engineering techniques for Claude
 - [OpenAI Tokenizer](https://platform.openai.com/tokenizer) — Interactive tool to visualize how text is tokenized and count tokens for OpenAI models
@@ -255,10 +258,22 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Caveman – Token-Saving Output Compression Skill](https://github.com/juliusbrussee/caveman) — Agent skill that compresses AI output ~65% with terse, fragment-based responses while preserving reasoning; works across Claude Code, Codex, Gemini, Cursor and 30+ agents
 - [Ponytail – Minimal-Code Agent Skill](https://github.com/DietrichGebert/ponytail) — Agent skill enforcing a 'lazy senior developer' philosophy: check YAGNI, codebase, stdlib, platform and existing deps before writing new code (~54% less code); works across 16+ agents
 - [Omnigraph – Lakehouse Graph Database for Agents](https://github.com/ModernRelay/omnigraph) — Operational state and coordination layer for agent fleets with multimodal retrieval, Git-style branching, and object-storage-native deployment
-- [Claude SEO – AI-Powered SEO Audit Skill](https://github.com/AgricIDaniel/claude-seo) — Open-source Claude Code skill that runs 25 sub-skills and 18 parallel agents to audit technical SEO, content quality, schema markup, and AI search optimization with falsifiable recommendations
+- [Claude SEO – AI-Powered SEO Audit Skill](https://github.com/AgriciDaniel/claude-seo) — Open-source (MIT) Claude Code skill with 26 sub-skills and 19 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (llms.txt, WebMCP), backlinks and local SEO, plus 9 optional extensions for live SEO data
+- [ffmpeg-skill – Local Video Editor for Coding Agents](https://github.com/kajisho5/ffmpeg-skill) — MIT skill and MCP server with 42 local FFmpeg tools (cuts, captions, reframing, loudness, platform exports) that let Claude Code, Cursor and Codex edit video and verify their own output; no cloud or API keys
+- [Claude FFmpeg Skill – Video and Audio Processing Recipes](https://github.com/ychoi-kr/claude-ffmpeg-skill) — MIT Claude Skill with ready-made ffmpeg recipes for format conversion, GIFs, subtitles, compression, thumbnails and YouTube/Instagram/TikTok presets
+- [ghost-editor – AI Video Editor Skill for Claude Code](https://github.com/kurbaitaev/ghost-editor) — MIT skill for Claude Code and Codex that turns a raw talking-head take into a finished short-form reel in 19 styles, picking the best takes, adding captions, B-roll and sound, and self-checking the result; renders locally on a Mac
+- [Claude Shorts – Long-to-Short Video Clipping Skill](https://github.com/AgriciDaniel/claude-shorts) — MIT Claude Code skill that transcribes long videos with faster-whisper, has Claude score candidate clips, snaps cuts to sentence and silence boundaries, and renders vertical shorts with animated Remotion captions for YouTube Shorts, TikTok and Reels
+- [HyperFrames – Open-Source AI Video Editor by HeyGen](https://github.com/heygen-com/hyperframes) — Apache-2.0 framework that renders HTML, CSS and JavaScript into deterministic MP4s, with skills for Claude Code, Codex and Cursor plus a free Studio app to create, edit or remake videos by prompt
+- [Motion Skills – Motion Graphics Skills for AI Coding Agents](https://github.com/iart-ai/motion-skills) — MIT collection of 56 skills in 19 installable packs that teach Claude Code, Codex, Cursor and other agents to make kinetic typography, data-viz animations, explainers, short-form video, WebGL and Manim, with a render-and-check loop to verify output; by iart.ai
+- [Three.js Skills for Claude Code](https://github.com/CloudAI-X/threejs-skills) — MIT set of 13 skills that give Claude Code current three.js r186 knowledge (scenes, materials, shaders, WebGPU/TSL, React Three Fiber, glTF pipelines, performance) plus a Common Mistakes list of outdated APIs models still reach for
 - [Introduction to Agent2Agent (A2A) Protocol – Google Cloud](https://www.youtube.com/watch?v=Fbr_Solax1w) — Google Cloud video introducing the Agent2Agent protocol for agent interoperability
 - [AI Agents Series – FuturMinds (YouTube Playlist)](https://www.youtube.com/playlist?list=PL51gEhIbWzJESLuGJUGkG2VZzrPO0H0Rc) — YouTube playlist covering AI agent concepts and tutorials
+- [AI Agents for Beginners – Microsoft](https://github.com/microsoft/ai-agents-for-beginners) — Free MIT course from Microsoft with 18 lessons, each with text, code and a short video, covering agent design patterns (tool use, planning, multi-agent, metacognition), agentic RAG, MCP and A2A, context engineering, memory, computer use, security and production deployment
+- [AI Agents Course – Hugging Face](https://huggingface.co/learn/agents-course/en/unit0/introduction) — Free Hugging Face course on agent fundamentals and building agents with smolagents, LlamaIndex and LangGraph, with use-case assignments, a final challenge, bonus units on function-calling fine-tuning and agent observability, and an optional certificate
 - [Evaluating AI Agents – DeepLearning.AI](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/) — DeepLearning.AI short course on evaluating AI agent performance
+- [AI Agent Node – n8n Docs](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent) — Reference for building an AI agent in n8n workflows: connect a chat model and tool sub-nodes (including MCP servers) and the LangChain-based agent decides which tools to call; links to templates and common issues
+- [How to Debug AI Agent Failures – n8n Blog](https://blog.n8n.io/how-to-debug-failures-or-missteps-in-ai-agent-behavior/) — Three-level approach to debugging agents that fail silently or hallucinate: tag and filter executions, trace the decision chain from input to output, then tweak LLM parameters or compare models; also covers when to move from debugging to evaluation
+- [Why Test AI Workflows: Evaluations – n8n Docs](https://docs.n8n.io/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test) — Explains why LLM workflows need evaluation, comparing light pre-deployment checks on a few hand-picked cases with metric-based post-deployment evaluation and regression testing on datasets built from production runs
 - [LLMs as Operating Systems: Agent Memory – DeepLearning.AI](https://www.deeplearning.ai/short-courses/llms-as-operating-systems-agent-memory/) — DeepLearning.AI short course on agent memory architectures
 - [AI Agents in LangGraph – DeepLearning.AI](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/) — DeepLearning.AI short course on building agents with LangGraph
 - [AI Agentic Design Patterns with AutoGen – DeepLearning.AI](https://www.deeplearning.ai/short-courses/ai-agentic-design-patterns-with-autogen/) — DeepLearning.AI short course on agentic design patterns using AutoGen
@@ -279,6 +294,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [MLOps.org](https://ml-ops.org/) — Community resource hub for MLOps best practices
 - [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — Course on building and deploying production ML systems
 - [Systems & Networking for AI Engineers – PixelBank](https://pixelbank.dev/systems) — PixelBank course on systems and networking fundamentals for AI engineers
+- [Throttling vs. Rate Limiting: Backoff Strategies – n8n Blog](https://blog.n8n.io/throttling-vs-rate-limiting/) — Guide to handling API limits with Retry-After, exponential backoff and jitter, with retry patterns for n8n workflows; useful for working around LLM API 429 errors
 
 ---
 
@@ -319,6 +335,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Generative AI for Executives and Business Leaders Specialization – Coursera (IBM)](https://www.coursera.org/specializations/generative-ai-for-executives-and-business-leaders) — Coursera specialization on generative AI strategy for executives
 - [GenAI for Execs & Business Leaders: Integration Strategy – Coursera](https://www.coursera.org/learn/generative-ai-for-executives-and-business-leaders-integration-strategy) — Coursera course on integrating generative AI into business strategy
 - [GenAI for Everyone – Coursera (DeepLearning.AI)](https://www.coursera.org/learn/genai-for-everyone) — DeepLearning.AI's beginner-friendly course on generative AI for everyone
+- [AI Fluency: Framework and Foundations – Claude Academy](https://academy.claude.com/courses/ai-fluency-framework-foundations) — Anthropic's 14-lesson course on working with AI effectively, efficiently, ethically and safely using the 4D framework (Delegation, Description, Discernment and Diligence); tool-agnostic, with a quiz
 
 ---
 
@@ -327,6 +344,10 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Maximize Productivity with AI Tools – Coursera (Google)](https://www.coursera.org/learn/google-maximize-productivity-with-ai-tools) — Google's Coursera course on using AI tools to boost productivity
 - [Google AI Professional Certificate – Coursera](https://www.coursera.org/professional-certificates/google-ai) — Google's professional certificate covering practical AI skills
 - [Microsoft 365 Copilot for Productivity – Coursera (Microsoft)](https://www.coursera.org/professional-certificates/microsoft-365-copilot-for-productivity) — Microsoft's Coursera course on using Copilot in Microsoft 365
+- [Claude 101 – Claude Academy](https://academy.claude.com/courses/claude-101) — Anthropic's 13-lesson course on using Claude for everyday work: first conversations, effective prompting, projects, artifacts, skills and connected tools, with a quiz and completion badge
+- [ChatGPT Capabilities Overview – OpenAI Help Center](https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview) — OpenAI's overview of what ChatGPT can do: web search, deep research, image and file input, data analysis, voice mode, memory, projects, scheduled tasks and custom GPTs, noting which depend on your plan
+- [Data Analysis with ChatGPT – OpenAI Help Center](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt) — OpenAI's guide to analyzing uploaded spreadsheets and files in ChatGPT: preparing data, building tables and interactive charts, reviewing the Python code behind results, plus file limits and sandbox constraints
+- [Turn a Forecast Spreadsheet into a Planning Tool – ChatGPT Work (YouTube)](https://www.youtube.com/watch?v=TryfaGZwvIE) — 2-minute OpenAI demo of turning a forecast spreadsheet into an interactive scenario-planning dashboard with ChatGPT Work, without writing code
 
 ---
 
@@ -342,6 +363,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Generative AI for Software Development Specialization – DeepLearning.AI](https://www.deeplearning.ai/courses/generative-ai-for-software-development/) — DeepLearning.AI specialization on using generative AI in software development
 - [AI-Powered Software Development – Coursera](https://www.coursera.org/specializations/ai-powered-software-development-certification) — Coursera specialization on AI-powered software development practices
 - [GitHub Copilot Fundamentals – Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/copilot/) — Microsoft Learn path covering GitHub Copilot fundamentals
+- [Learn 99% of Claude Code in One Video – Tech With Tim](https://www.youtube.com/watch?v=3TwbE7gv6qo) — 48-minute walkthrough of setting up and using Claude Code well: models and effort, permission and plan modes, CLAUDE.md, memory, settings, skills, subagents, MCP, hooks, plugins, context management, parallel sessions and code review
 
 ---
 
@@ -416,7 +438,10 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [XGBoost](https://xgboost.readthedocs.io/en/latest/) — Official documentation for the XGBoost gradient boosting library
 - [Keras](https://keras.io/getting_started/) — Official getting-started guide for the Keras deep learning API
 - [Whisper – OpenAI](https://github.com/openai/whisper) — OpenAI's open-source automatic speech recognition model
+- [yt-dlp – Audio/Video Downloader](https://github.com/yt-dlp/yt-dlp) — Feature-rich command-line downloader for YouTube and 1,000+ sites; commonly used to fetch audio for Whisper transcription or to build speech/video datasets
 - [Can I Run AI?](https://www.canirun.ai/) — Check if your hardware can run AI models locally
+- [Ollama Quickstart](https://docs.ollama.com/quickstart) — Official guide to running open models locally or in Ollama Cloud on macOS, Windows and Linux, connecting them to Claude Code, Codex and OpenCode with ollama launch, and calling the API from your own apps
+- [Tool Calling – Ollama Docs](https://docs.ollama.com/capabilities/tool-calling) — Official guide to function calling with Ollama models in Python, JavaScript and cURL: single and parallel tool calls, multi-turn agent loops, streaming with tools, and passing Python functions directly as tools
 
 ---
 

@@ -121,4 +121,4 @@ guide](skills/README.md) for installation, usage, and details.
 
 ---
 
-**If AI Badger makes your coding workflow simpler, consider starring the repo ⭐**
+**If AI Badger makes coding easier for you, give it a star on GitHub. ⭐**

@@ -214,10 +214,10 @@ In `~/.nodecode/`: the config, your keys, every session, the cells and what the 
 <br>
 
 - Linux x86_64 with glibc 2.34 or newer: Ubuntu 22.04+, Debian 12+, RHEL 9+, Fedora 35+, Arch.
-- macOS 15+ on Apple Silicon, with Homebrew `openssl@3` and `zstd`.
+- macOS 11+ on Apple Silicon and macOS 10.15+ on Intel. No Homebrew needed: the build carries its own OpenSSL 3 and CA certificates.
 - Windows x86_64, with Git for Windows. No background gateway: run `nodecode serve` instead.
 
-No builds yet for arm64 Linux or Intel Macs. See [Current support](https://nodecode.ai/docs/support).
+No builds yet for arm64 Linux. See [Current support](https://nodecode.ai/docs/support).
 
 </details>
 

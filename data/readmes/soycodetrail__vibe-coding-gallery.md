@@ -4,13 +4,13 @@
 >
 > 👈 **返回主站对应模块**：[Vibe Coding 作品展](https://soycodetrail.top/vibe-coding)  ·  🏠 全站：[https://soycodetrail.top](https://soycodetrail.top)
 >
-> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-11-27 22:43:44 UTC
+> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-11-28 22:51:01 UTC
 
 ## 📚 系列展示站（更多精选内容，互相导流）
 
 - [DeepSeek Harness 插件库](https://github.com/soycodetrail/deepseek-harness-plugins) · [主站模块 ↗](https://soycodetrail.top/dsh-plugins) · [在线浏览 ↗](https://soycodetrail.github.io/deepseek-harness-plugins/)
 
-## 📑 内容导航（846 个条目 / 15 个分类）
+## 📑 内容导航（853 个条目 / 15 个分类）
 
 - [📁 Web 应用](#cat-web-应用)
 - [📁 AI 工具](#cat-ai-工具)
@@ -610,6 +610,8 @@
   标签：10.7K 星 / 国产开源 / 开箱即用 / 自主任务 / Agent
 - [mini-swe-agent - 100 行代码解决 GitHub Issue 的极简 Agent](https://github.com/SWE-agent/mini-swe-agent) — SWE-bench / SWE-agent 团队出品的极简编码 Agent：整个 Agent 类只有约 100 行 Python，只给模型 bash 一个工具、无需复杂配置，却在 SWE-bench Verified 上拿下 74%+ 的成绩，支持本地或 Docker 运行、任意模型接入；GitHub 10,143 星、MIT 开源，是「少即是多」的 Agent 典范。  
   标签：10.1K 星 / 100 行代码 / SWE-bench 74% / 极简 Agent / MIT
+- [nod - n8n 官方开源「有自己的电脑」的个人 Agent](https://github.com/n8n-io/nod) — n8n 官方出品的开源个人 Agent，拥有自己的电脑：能在真实网站上追发票、准备会议、取消试用，动手前会先征询你的同意，数据跑在自己机器上、模型随便选；GitHub 4,797 星（2026-11-28 实测，9 月建仓），本周增长 46% 登 GitHub Trending。  
+  标签：4.8K 星 / n8n 官方 / 个人 Agent / 本地运行 / 开源
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
@@ -833,6 +835,10 @@
   标签：6.4K 星 / 单日+928 / 124 拒审模式 / 上架合规 / 开源技能包
 - [BMAD-METHOD - 敏捷 AI 驱动开发方法框架](https://github.com/bmad-code-org/BMAD-METHOD) — 把 AI 编码变成有纪律的敏捷流程：分析师、产品经理、架构师、开发者、QA 多角色协作，覆盖从头脑风暴到上线的完整链路；GitHub 55,792 星，是与 Spec Kit 齐名的爆款 AI 开发方法论项目。  
   标签：55.8K 星 / 敏捷开发 / 多角色协作 / SDD / 开源
+- [fast-anything - 别整体重写 Rust，只重写最慢的 5%](https://github.com/EL4CTEO/fast-anything) — 先给应用做性能剖析，挑出最耗时的函数，让 coding agent 只把这段移植成 Rust 并验证行为一致才替换、可完整回滚；作者实测 Python 模糊去重从 4.91 秒降到 42 毫秒（116 倍），支持 Python/JS/TS/Ruby/Java/Go 等；GitHub 4,677 星（2026-11-28 实测），4 天暴涨约 4000 星。  
+  标签：4.7K 星 / 116 倍提速 / Rust 热点移植 / MCP / 开源
+- [mobile-agent-testers - 20 个 AI 测试员同时在 20 台手机上找 Bug](https://github.com/pierridotite/mobile-agent-testers) — 用 GitHub 免费 runner，让 20 个 Claude Code Agent 在 iOS 模拟器和 Android 模拟器上并行上手 20 台手机，自动发现流程断裂、翻译错误、布局错乱和无障碍问题，把移动端 QA 成本打下来；GitHub 2,700 星（2026-11-28 实测），11 月中旬建仓即登开源热榜。  
+  标签：2.7K 星 / 20 台手机并行 / 移动 QA / Claude Code / 开源
 
 <a id="cat-游戏" name="cat-游戏"></a>
 
@@ -1099,19 +1105,4 @@
 - [Kalyvox](https://kalyvox.ai) — 为中小企业接听和甄别来电的 AI 语音代理，自动处理入站电话。  
   标签：语音代理 / 电话客服 / 中小企业
 - [Hi-Ai](https://hi-ai.live) — 每月 5 美元的 AI 服务合集站，提供视频、音乐、图像生成及搜索、报告等功能。  
-  标签：AIGC 合集 / 订阅制 / 多媒体生成
-- [Blueprint Buddy](https://blueprintbuddy-b2c.lovable.app) — 把 B2C 产品页面转化为完整的数据分析埋点方案的免费工具。  
-  标签：数据分析 / 埋点 / 产品运营
-- [PodPrime.ai](https://podprime.ai) — 面向嘉宾主导型播客的一体化操作系统，管理节目制作协作流程。  
-  标签：播客 / 工作流 / SaaS
-- [Pixelco](https://pixelco.io) — 识别网站访客所属公司的线索工具，帮助团队把流量转化为销售线索。  
-  标签：销售线索 / 访客识别 / 增长
-- [Standup Buddy](https://standup-buddy.lovable.app) — 随机打乱团队每日站会发言顺序的小工具，直接在浏览器中使用。  
-  标签：团队协作 / 站会 / 轻量工具
-- [Presenton](https://github.com/presenton/presenton) — 开源 AI 幻灯片生成器与 API，可由提示词或文档生成可编辑的 PPTX/PDF，支持自托管与自定义 AI 服务商。  
-  标签：PPTX / LLM / 自托管
-- [Presentation AI](https://github.com/allweonedev/presentation-ai) — Gamma.app 的开源替代品，输入主题后自动生成带配图与主题样式的演示文稿。  
-  标签：Next.js / 幻灯片 / OpenAI API
-- [SlideDeck AI](https://github.com/barun-saha/slide-deck-ai) — 与 AI 协作共创 PowerPoint 演示文稿的助手，根据输入话题自动组织大纲并导出 PPT 文件。  
-  标签：Streamlit / LLM / PowerPoint
-- [AFFiNE](https://github
+  标

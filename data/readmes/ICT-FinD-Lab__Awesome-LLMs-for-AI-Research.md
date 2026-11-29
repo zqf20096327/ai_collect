@@ -5,7 +5,7 @@
 <p align="center">
   <a href="README_CN.md">中文</a> •
   <a href="https://ict-find-lab.github.io/Awesome-LLMs-for-AI-Research/">Website</a> •
-  <a href="PDF/AI4AIR_Survey_v260601.pdf">Paper</a> •
+  <a href="PDF/AI4AIR_Survey_v261129.pdf">Paper</a> •
   <a href="https://github.com/ICT-FinD-Lab/Awesome-LLMs-for-AI-Research">GitHub</a>
 </p>
 
@@ -55,7 +55,7 @@ Language-mediated automation is beginning to complement the human-centered trial
 
 ## 🔗 Resources
 
-- **Survey PDF:** [AI4AIR: A Comprehensive Survey on Large Language Models for AI Research](PDF/AI4AIR_Survey_v260601.pdf)
+- **Survey PDF:** [AI4AIR: A Comprehensive Survey on Large Language Models for AI Research](PDF/AI4AIR_Survey_v261129.pdf)
 - **Project Page:** [Awesome LLMs for AI Research](https://ict-find-lab.github.io/Awesome-LLMs-for-AI-Research/)
 
 ## 🤝 How to Contribute
@@ -76,7 +76,7 @@ If this survey or repository is useful for your research, please cite the survey
 ```bibtex
 @article{ao2026ai4air,
   title   = {AI4AIR: A Comprehensive Survey on Large Language Models for AI Research},
-  author  = {Ao, Xiang and Lian, Junhong and Li, Hanyang and Wang, Siyi and Qiao, Yiran and Qiao, Yi and Xu, Jiaqi and He, Qing and Cheng, Xueqi},
+  author  = {Ao, Xiang and Lian, Junhong and Li, Hanyang and Wang, Siyi and Qiao, Yiran and Xu, Jiaqi and Qiao, Yi and He, Qing and Cheng, Xueqi},
   year    = {2026},
   note    = {Preprint, under review}
 }

@@ -614,7 +614,8 @@ bootcamp docs ./my-repo --check
 
 Flags version mismatches, undocumented frameworks/prerequisites, CLI drift, and
 broken badges. Pair `--check` with `--fix` to apply available repairs, then fail
-the gate only if issues remain.
+the gate only if issues remain. `--fix` requires a local checkout so repairs are
+saved. Omit `--fix` to analyze a GitHub URL.
 
 ### Combined Scan
 
@@ -749,9 +750,12 @@ bootcamp health ./my-repo
 # Machine-readable output
 bootcamp health ./my-repo --json
 
-# CI gate: exit non-zero when the score is below the minimum (default 70)
+# CI gate: exit non-zero on a partial scan or below the minimum score (default 70)
 bootcamp health ./my-repo --check --min-score 80
 ```
+
+If the scan exceeds `--max-files`, the score is provisional and JSON sets
+`scanTruncated` to `true`. Increase the cap before relying on that score.
 
 ### Codebase Metrics
 
@@ -765,9 +769,12 @@ bootcamp metrics ./my-repo
 # Machine-readable output
 bootcamp metrics ./my-repo --json
 
-# CI gate: exit non-zero when approachability is below the minimum (default 70)
+# CI gate: exit non-zero on a partial scan or below the minimum score (default 70)
 bootcamp metrics ./my-repo --check --min-score 75
 ```
+
+If the scan exceeds `--max-files`, the score is provisional and JSON sets
+`scanTruncated` to `true`. Increase the cap before relying on the score.
 
 ### Security Analysis
 
@@ -826,12 +833,14 @@ bootcamp radar ./my-repo
 # Machine-readable output (signals + onboarding-risk score, grade, factors)
 bootcamp radar ./my-repo --json
 
-# CI gate: exit non-zero when the onboarding-risk score exceeds the maximum
+# CI gate: exit non-zero on a partial scan or above the maximum risk score
 bootcamp radar ./my-repo --check --max-risk 40
 ```
 
 Onboarding risk is scored 0-100 where **lower is better**, so its gate is
-`--max-risk` (fail above the threshold) rather than `--min-score`.
+`--max-risk` (fail above the threshold) rather than `--min-score`. If the scan
+exceeds `--max-files`, the score is provisional and JSON sets `scanTruncated` to
+`true`.
 
 ### Change Impact ("Blast Radius")
 
@@ -849,6 +858,9 @@ bootcamp impact ./my-repo src/auth/session.ts --json
 For a specific file it lists what it imports, what imports it, and the
 transitively affected files, tests, and docs. With no file it summarizes
 the top key files (use `--top <n>` to widen).
+If the scan exceeds `--max-files` (default 500, counting files and
+directories), the report is partial. JSON reports expose this as
+`scanTruncated`. Raise `--max-files` to include more of the repository.
 
 ### Module Coupling ("Where Do I Start Reading?")
 
@@ -867,6 +879,10 @@ Surfaces the **load-bearing core** (modules with the highest fan-in — the
 best place to start reading), the **orchestrator hubs** (highest fan-out),
 and **possibly-orphaned** modules (isolated in the import graph — candidate
 dead code). Use `--top <n>` to widen each section.
+If the scan exceeds `--max-files` (default 500, counting files and directories),
+the rankings cover only the scanned entries and orphan assessment is skipped.
+In JSON, `scanTruncated: true` means `orphans: []` was not assessed. Raise
+`--max-files` for a complete report.
 
 ### Circular Dependencies
 
@@ -880,7 +896,7 @@ bootcamp cycles ./my-repo
 # Machine-readable output (cycles with their member files)
 bootcamp cycles ./my-repo --json
 
-# CI gate: exit non-zero if any circular dependency exists
+# CI gate: fail if a cycle exists or the scan exceeds its entry cap
 bootcamp cycles ./my-repo --check
 
 # Ratchet legacy cycles: allow up to N known groups
@@ -892,7 +908,10 @@ each other, directly or transitively) using Tarjan's algorithm on the same
 import graph as `coupling` and `IMPACT.md`. Each cycle is shown as a ring
 (`a.ts → b.ts → a.ts`). Test files are excluded. Circular imports are a
 common source of fragile load order and hard-to-test modules, so `--check`
-makes a useful CI guardrail.
+makes a useful CI guardrail. If the scan finds more entries than `--max-files`
+(default 500, counting directories as well as files), the report is partial
+and `--check` exits 1 even if no cycles were found. JSON reports expose this
+as `scanTruncated`. Raise `--max-files` and rerun the check.
 
 ### Preflight ("Can My Machine Build This?")
 
@@ -956,8 +975,10 @@ classic Day-1 question: _"who do I ask when I'm stuck?"_
 
 Each area lists the union of owners assigned to its scanned files, including
 extension rules and nested overrides. Ownerless rules clear earlier assignments;
-an area is shown as unowned when none of its scanned files has an owner. Results
-are limited to the files included by `--max-files`.
+when the scan is complete, an area is shown as unowned if none of its files has
+an owner. If the scan exceeds `--max-files`, the report marks the area map as
+partial and JSON sets `scanTruncated` to `true`. The CODEOWNERS rules themselves
+are still reported independently of the file scan.
 
 ### What Can I Run? (Task Discovery)
 
@@ -1332,7 +1353,7 @@ A manager-only exception applies when the explicitly supplied outer repository d
 
 | Command                        | Description                                                                                                   |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `bootcamp docs <url>`          | Analyze documentation drift (`--check`, `--fix`)                                                              |
+| `bootcamp docs <repo>`         | Analyze documentation drift (`--check`, local `--fix`)                                                        |
 | `bootcamp scan <url>`          | Combined health + metrics + security dashboard from one scan (`--json`, `--check`, `--min-score`)             |
 | `bootcamp health <url>`        | Score onboarding-readiness (`--json`, `--check`, `--min-score`)                                               |
 | `bootcamp metrics <url>`       | Report codebase metrics & approachability (`--json`, `--check`, `--min-score`)                                |

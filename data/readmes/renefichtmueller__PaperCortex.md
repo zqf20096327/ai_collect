@@ -10,7 +10,7 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e.svg" alt="MIT License"></a>
     <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
     <img src="https://img.shields.io/badge/Ollama-Local_AI-7C3AED?logo=ollama&logoColor=white" alt="Ollama">
-    <img src="https://img.shields.io/badge/MCP-Server-F97316" alt="MCP Server">
+    <a href="https://glama.ai/mcp/servers/renefichtmueller/PaperCortex"><img src="https://glama.ai/mcp/servers/renefichtmueller/PaperCortex/badges/score.svg" alt="PaperCortex MCP server score on Glama"></a>
     <img src="https://img.shields.io/badge/Paperless--ngx-Compatible-EF4444?logo=data:image/svg+xml;base64,..." alt="Paperless-ngx">
     <img src="https://img.shields.io/badge/DATEV-Export-EAB308" alt="DATEV Export">
     <img src="https://img.shields.io/badge/Privacy-First-10B981" alt="Privacy First">
@@ -34,7 +34,7 @@ If you use Paperless-ngx to store invoices, receipts, contracts, tax documents, 
 
 - **Ask questions in plain English** — "Show me all invoices from Amazon over 100 EUR in 2025"
 - **Find documents by meaning**, not just keywords — searching for "office rent" finds "Bueromiete" and "monthly lease payment"
-- **Auto-tag and classify** every new document the moment it arrives
+- **Suggest tags and a document type** for a document you select
 - **Extract structured data from receipts** — vendor, date, amount, tax rate, line items
 - **Match receipts to bank transactions** automatically
 - **Export to DATEV** for your German tax advisor — or plain CSV for any accounting software
@@ -79,15 +79,15 @@ Traditional keyword search fails when you don't remember the exact words. PaperC
 
 ### Automatic Document Classification
 
-Every new document arriving in Paperless-ngx gets analyzed by a local LLM that reads the OCR content and assigns:
+Call `papercortex_classify` with a Paperless document ID. Ollama reads its OCR text and suggests:
 
 - **Document type** — Invoice, Receipt, Contract, Letter, Statement, Tax Document, Certificate
 - **Tags** — Contextual tags based on content (e.g., "office", "travel", "insurance", "subscription")
 - **Correspondent** — Identifies the sender/vendor from document content
-- **Date extraction** — Finds the document date (not just the scan date)
+- **Summary** — A one-sentence description
 - **Language detection** — Identifies the document language
 
-Classification runs asynchronously in the background. New documents are processed within minutes of arriving in Paperless-ngx.
+The tool returns its suggestions and confidence for review. The document's metadata stays unchanged.
 
 ### Receipt Intelligence
 
@@ -229,9 +229,9 @@ PaperCortex implements the [Model Context Protocol (MCP)](https://modelcontextpr
 ### How It Works
 
 1. **Documents arrive** in Paperless-ngx through scanning, email, or manual upload
-2. **PaperCortex polls** the Paperless-ngx API for new and updated documents
+2. **Build the search index** from the system-check page to read documents from Paperless-ngx
 3. **Embedding generation** — Ollama creates vector embeddings from OCR text
-4. **Classification** — the local LLM analyzes content and assigns types, tags, and metadata
+4. **Classification** — on request, the local LLM suggests a type, tags and a correspondent
 5. **Storage** — embeddings and extracted data are stored in a local SQLite vector database
 6. **Query interface** — the MCP Server exposes search, classify, extract, query, and export tools
 7. **AI agents connect** via MCP and interact with your documents using natural language
@@ -268,7 +268,7 @@ Edit `.env` with your configuration:
 ```env
 PAPERLESS_URL=http://your-paperless-instance:8000
 PAPERLESS_TOKEN=your-paperless-api-token
-OLLAMA_URL=http://your-ollama-host:11434
+OLLAMA_URL=http://ollama:11434
 OLLAMA_MODEL=qwen2.5:14b
 OLLAMA_EMBEDDING_MODEL=nomic-embed-text
 ```
@@ -277,9 +277,11 @@ Start PaperCortex:
 
 ```bash
 docker compose up -d
+docker compose exec ollama ollama pull qwen2.5:14b
+docker compose exec ollama ollama pull nomic-embed-text
 ```
 
-PaperCortex will begin indexing your existing documents automatically.
+Open the settings page at `http://localhost:8140`. Under **System check**, verify that Paperless-ngx and Ollama are reachable, then choose **Build search index**. The page shows progress and the number of documents indexed, skipped or failed.
 
 ### Option 2: Manual Installation
 
@@ -293,11 +295,7 @@ npm run build
 npm start
 ```
 
-### Option 3: npx (MCP Server only)
-
-```bash
-npx papercortex --paperless-url http://localhost:8000 --paperless-token YOUR_TOKEN
-```
+MCP clients can launch the compiled server over stdio. See the [client configuration](docs/setup.md#step-5-register-mcp-server). Tool discovery works before configuration. Set `PAPERLESS_URL` and `PAPERLESS_TOKEN` and restart the server to run tools against your archive.
 
 ---
 
@@ -315,29 +313,27 @@ Find documents by meaning, not just keywords.
   "arguments": {
     "query": "electricity bills from last winter",
     "limit": 10,
-    "date_from": "2024-12-01",
-    "date_to": "2025-02-28"
+    "tags": ["utilities"]
   }
 }
 ```
 
-**Returns:** Ranked list of documents with relevance scores, titles, dates, and Paperless-ngx document IDs.
+Returns ranked matches from the local index, with document IDs, titles, tags, relevance scores and excerpts. The optional tag filter matches any supplied name exactly.
 
 ### `papercortex_classify` — Auto-Classification
 
-Analyze a document and assign type, tags, and metadata.
+Request metadata suggestions for one document with OCR text.
 
 ```json
 {
   "tool": "papercortex_classify",
   "arguments": {
-    "document_id": 1234,
-    "apply": true
+    "documentId": 1234
   }
 }
 ```
 
-**Returns:** Suggested document type, tags, correspondent, and confidence scores. Set `apply: true` to write classifications back to Paperless-ngx.
+Returns a text report with suggested type, tags, correspondent, language, summary and confidence. Classification leaves document metadata unchanged for either value of the legacy `applyTags` flag.
 
 ### `papercortex_receipt` — Receipt Data Extraction
 
@@ -347,43 +343,27 @@ Extract structured financial data from receipts and invoices.
 {
   "tool": "papercortex_receipt",
   "arguments": {
-    "document_id": 5678
+    "documentId": 5678
   }
 }
 ```
 
-**Returns:**
-```json
-{
-  "vendor": "Amazon EU S.a.r.l.",
-  "date": "2025-03-15",
-  "total_gross": 119.99,
-  "total_net": 100.83,
-  "tax_rate": 19,
-  "tax_amount": 19.16,
-  "currency": "EUR",
-  "items": [
-    { "description": "USB-C Hub", "quantity": 1, "price": 49.99 },
-    { "description": "Monitor Arm", "quantity": 1, "price": 70.00 }
-  ],
-  "invoice_number": "INV-DE-2025-1234567"
-}
-```
+Returns a labeled text report with vendor details, date, currency, subtotal, tax, total, payment method, category, line items and model confidence. A missing total defaults to 0 and a missing currency to EUR. Check them against the original receipt. Extraction needs OCR text or a configured vision model.
 
 ### `papercortex_query` — Natural Language Questions
 
-Ask questions about your entire document archive.
+Ask a question about the closest matching indexed excerpts.
 
 ```json
 {
   "tool": "papercortex_query",
   "arguments": {
-    "question": "How much did I spend on business travel in Q1 2025?"
+    "question": "What cancellation terms appear in my office lease?"
   }
 }
 ```
 
-**Returns:** A natural language answer with source document references and a breakdown of the calculation.
+Returns an answer with source document IDs, titles and relevance scores. The optional `maxDocuments` limits the number of excerpts (default 5).
 
 ### `papercortex_export` — Accounting Export
 
@@ -394,14 +374,12 @@ Export extracted receipt data in accounting-ready formats.
   "tool": "papercortex_export",
   "arguments": {
     "format": "datev",
-    "date_from": "2025-01-01",
-    "date_to": "2025-03-31",
-    "account_plan": "SKR03"
+    "documentIds": [5678, 5679]
   }
 }
 ```
 
-**Supported formats:** `datev` (German standard), `csv` (universal), `json` (programmatic).
+The default `datev` format writes batch files to the export directory and returns a report with file paths and skipped receipts. Existing files with matching names are replaced. Choose `csv` for inline semicolon-separated text. Both modes use a local receipt cache.
 
 ---
 
@@ -559,15 +537,6 @@ All configuration is done through environment variables. See `.env.example` for 
 | `OLLAMA_EMBEDDING_MODEL` | `nomic-embed-text` | Embedding model for semantic search |
 | `VECTOR_DB_PATH` | `./data/vectors.db` | Path to the SQLite vector database |
 
-### Processing Settings
-
-| Variable | Default | Description |
-|---|---|---|
-| `POLL_INTERVAL` | `300` | Seconds between polling Paperless-ngx for new documents |
-| `BATCH_SIZE` | `10` | Number of documents to process per batch |
-| `EMBEDDING_DIMENSIONS` | `768` | Vector dimensions (must match embedding model) |
-| `CLASSIFICATION_CONFIDENCE` | `0.7` | Minimum confidence to auto-apply classifications |
-
 ### Export Settings
 
 | Variable | Default | Description |
@@ -582,9 +551,10 @@ All configuration is done through environment variables. See `.env.example` for 
 
 | Variable | Default | Description |
 |---|---|---|
-| `MCP_TRANSPORT` | `stdio` | MCP transport mode (`stdio` or `http`) |
-| `MCP_PORT` | `3100` | Port for HTTP transport mode |
-| `MCP_AUTH_TOKEN` | *(optional)* | Bearer token for HTTP transport authentication |
+| `TRANSPORT` | `stdio` (Compose uses `http`) | MCP transport mode (`stdio` or `http`) |
+| `PORT` | `3100` | Port for HTTP transport mode |
+
+The HTTP MCP endpoint has no built-in authentication. Compose publishes it on loopback. Require authentication at a reverse proxy before allowing remote clients to access it.
 
 ---
 
@@ -658,12 +628,13 @@ PaperCortex/
 - [x] Receipt data extraction
 - [x] DATEV export
 - [x] Docker deployment
-- [ ] Bank CSV matching engine
-- [ ] Web dashboard UI
+- [x] Bank CSV matching engine
+- [x] Settings and export web UI
 - [ ] Webhook support (instant processing on document arrival)
 - [ ] Multi-user support with separate vector stores
-- [ ] Additional export formats (SKR04 mapping, FiBu, CSV+)
-- [ ] Ollama vision model support for direct image analysis
+- [x] SKR03 and SKR04 account mapping
+- [ ] Additional export formats (FiBu, CSV+)
+- [x] Ollama vision model support for photo receipts
 - [ ] Automated document workflow triggers
 - [ ] Plugin system for custom extractors
 - [ ] Prometheus metrics endpoint
@@ -709,7 +680,7 @@ npm run dev
 ## Frequently Asked Questions
 
 **Q: Does PaperCortex modify my documents in Paperless-ngx?**
-A: By default, PaperCortex only reads documents. When you use the `classify` tool with `apply: true`, it can write tags, document types, and correspondents back to Paperless-ngx. Extraction results and embeddings are stored in PaperCortex's own database.
+A: The MCP tools read Paperless documents. Classification returns suggestions for review. The search index, export cache and DATEV files are stored locally by PaperCortex.
 
 **Q: How much disk space does the vector database need?**
 A: Roughly 1-2 KB per document for embeddings. A collection of 10,000 documents needs about 10-20 MB of vector storage.

@@ -15,7 +15,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-111?style=flat-square)](LICENSE)
 [![Awesome](https://img.shields.io/badge/awesome-yes-ff69b4?style=flat-square)](https://awesome.re)
 ![Updated](https://img.shields.io/badge/updated-November%202026-2563eb?style=flat-square)
-![Tools](https://img.shields.io/badge/tools-337-22c55e?style=flat-square)
+![Tools](https://img.shields.io/badge/tools-341-22c55e?style=flat-square)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-8b5cf6?style=flat-square)
 
 **[ Quick find ](#quick-find)** &nbsp;·&nbsp; **[ Pick your role ](#pick-your-role)** &nbsp;·&nbsp; **[ The index ](#the-index)** &nbsp;·&nbsp; **[ Sources ](#sources)**
@@ -32,7 +32,7 @@ A curated, opinionated index of AI tools - categorized by the **job to be done**
 
 1. **[Quick find](#quick-find)**: one-line "I want to..." → category map. Fastest path.
 2. **[Pick your role](#pick-your-role)**: eight ready-made stacks: engineers, researchers, marketers, creators, designers, founders, students, knowledge workers.
-3. **[Browse the index](#the-index)**: 337 tools across five clusters and 23 categories.
+3. **[Browse the index](#the-index)**: 341 tools across five clusters and 23 categories.
 
 > **Conventions** &nbsp; `OSS` open source &nbsp;·&nbsp; `Local` runs on your machine &nbsp;·&nbsp; `Free` meaningful free tier &nbsp;·&nbsp; **Bold** in role tables = the safe default. &nbsp;·&nbsp; **Also listed** = community submissions, not yet hand-tested.
 
@@ -281,6 +281,7 @@ Conversational generalists - your daily-driver chat. Most now support memory, fi
 | :-- | :-- |
 | [ZeroTwo](tools/zerotwo.md) | All-in-one hub: chat + research + image + video behind one subscription |
 | [unbottled.ai](tools/unbottled.md) | 120+ chat models, including uncensored, plus image, video and music; OpenAI/Anthropic-compatible API; `OSS` |
+| [Whizi](https://whizi.io) | 280+ models incl. GPT, Claude, Gemini, Grok; plus image and video generation |
 
 ### Research & deep research
 
@@ -307,6 +308,7 @@ Long-form research with citations, multi-source synthesis, and document groundin
 | [DisconfirmAI](tools/disconfirmai.md) | Investment research that shows the evidence against a stock idea before you commit |
 | [Pulse](https://pulsecorp.co) | AI-moderated customer interviews for market research |
 | [DDScore](https://www.ddscore.ai/) | First-pass private-company due diligence using deal documents and public sources |
+| [Frank AI Researcher](https://www.hifrank.ai) | AI-moderated customer voice interviews in 50+ languages, available as an app in ChatGPT |
 
 ### AI search engines
 
@@ -426,6 +428,7 @@ Make things - words, images, video, sound.
 | [ZeroTwo](tools/zerotwo.md) | Image hub - access FLUX / Imagen / Ideogram-style outputs and switch models in one app |
 | [Rao Edits](tools/rao_edits.md) | Browser-based text-to-image generation for creator and marketing visuals |
 | [MakeImg](https://makeimg.ai/) | Text-to-image and reference-photo edits across 11 models, with free daily credits |
+| [Pet Tarot Cards](https://pettarotcards.com/) | Custom 78-card tarot deck painted from a photo of your pet |
 
 ### Image editing & object work
 
@@ -474,6 +477,7 @@ Make things - words, images, video, sound.
 | [Sora2 Hub](https://sora2hub.org/) | Many video + image models (Veo 3.1, Kling, Seedance, Hailuo, Wan) in one credit-based studio |
 | [Twistavo](https://twistavo.com) | Paid; replaces a person or character in an existing clip; 60+ video and image models |
 | [RemakeThat](https://remakethat.com) | Remakes a linked winning video with a fresh script and faceless AI creator |
+| [Seedance AI Video Generator](https://www.seeddance.io/) | Text- and image-to-video with Seedance, Kling, Veo and Wan; first clip free |
 
 > ⚠️ **Heads up:** OpenAI's Sora consumer apps shut down on **2026-04-26**, and the API followed on **2026-09-24**.
 
@@ -552,6 +556,7 @@ Make things - words, images, video, sound.
 | [PlaceCall](https://voygr.tech/placecall/) | Agent places phone calls to US businesses for bookings or quotes; returns outcome and transcript |
 | [CallForMe](https://callforme.tel) | Paid per call; MCP/REST API phones US and Canada businesses, waits on hold, returns transcripts |
 | [Workforce Wave](https://www.workforcewave.com) | AI voice receptionist for SMBs; answers calls 24/7, books appointments, captures leads |
+| [Genaya](https://www.genaya.com) | AI receptionist for calls, texts and chats; scheduling, CRM and invoices for service businesses |
 
 ### Music generation
 
@@ -673,6 +678,7 @@ General-purpose agents that can plan, browse, click, and execute multi-step work
 | [NeverApply](https://neverapply.co) | `Free` tier; job-search agent that tailors your resume and applies with your approval; hosted MCP |
 | [CurlShot](https://curlshot.com) | Screenshot API with hosted MCP: page in, PNG/JPEG/WebP/PDF/video out; 100 free a month |
 | [No Stairs Please MCP](https://nostairsplease.com/mcp) | `Free` search; MCP server of live-music venues across the US and BC, with booking contacts |
+| [Buddy.Works](https://buddy.works) | Remote MCP server letting coding agents run pipelines, deploy apps and spin up cloud sandboxes |
 
 ### Workflow automation
 
@@ -716,6 +722,7 @@ Connect apps and trigger AI in multi-step pipelines.
 | [APPLORE](https://applore.app/ai-app-icon-generator) | `Free` app icon generator plus a reference library of 18,000+ App Store and Google Play icons |
 | [Kite](https://kite.new) | Shared design canvas where AI agents draw editable layers via hosted MCP |
 | [Wavegrain](https://wavegrain.com) | TikTok slideshows and Instagram carousels from your brand and photos; schedules and posts them |
+| [Tweenery](https://tweenery.com) | Chat agent that writes and designs Instagram carousels and TikTok slideshows from an idea |
 
 ### Data, analysis & spreadsheets
 
@@ -886,6 +893,7 @@ For developers building on top of models.
 | [TokenMost](tools/tokenmost.md) | Free-token deals tracker: verified offers, plan-value comparison |
 | [XiuRouter](tools/xiurouter.md) | Hosted multi-model API; Responses, Messages, Chat, Gemini, and tiered pricing |
 | [Respan](tools/respan.md) | Tracing, evals, prompts + gateway across 250+ models |
+| [MartLLM](https://martllm.com) | One OpenAI- and Anthropic-compatible API key for text, image, video and music models |
 
 <sub>[⤴ back to top](#top)</sub>
 

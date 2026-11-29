@@ -2,14 +2,8 @@
 
 <p align="center">
   <pre>
-   _____          _         ___                    _   
-  / ____|        | |       / _ \                  | |  
- | |     ___   __| | ___  / /_\ \ __ _  ___ _ __  | |_ 
- | |    / _ \ / _` |/ _ \ |  _  |/ _` |/ _ \ '_ \ | __|
- | |___| (_) | (_| |  __/ | | | | (_| |  __/ | | || |_ 
-  \_____\___/ \__,_|\___| \_| |_/\__, |\___|_| |_| \__|
-                                  __/ |                
-                                 |___/                 
+█·█·█  CodeAgent
+ ▀ ▀   AI everywhere
   </pre>
   <b>Code AI Agent for Vintage PowerPC Macs (Mac OS X 10.4 Tiger)</b>
   <br>
@@ -25,9 +19,24 @@
   <img src="https://img.shields.io/badge/License-MIT-lightgrey.svg" alt="License">
 </p>
 
-<p align="center">
-  <img src="images/terminal-subagent-execution.png" alt="Code Agent running on Mac OS X 10.4 Tiger with Sub-agent Execution" width="640">
-</p>
+```text
+█·█·█  CodeAgent v1.4.4
+ ▀ ▀   AI everywhere
+
+ [gemini / gemini-2.5-flash]  mode: manual
+ Type /help for commands, /models to switch model.
+
+User> Inspect codebase structure and summarize core modules
+Agent> I'll delegate this survey to a read-only plan sub-agent.
+
+  ┌── [Sub-agent: plan] Inspect codebase structure
+  │ [Turn 1/50] list_dir       src
+  │ [Turn 2/50] read_file      src/header.pl   L1-40
+  └── [Sub-agent: plan] Completed in 2 turn(s)
+
+The codebase contains 16 modular Perl 5.8.6 source components in `src/`, compiled
+by `build.pl` into a standalone, zero-dependency distribution agent.
+```
 
 ---
 
@@ -90,24 +99,46 @@ code
 
 While in the agent prompt (`User> `), use these commands at any time:
 
-<p align="center">
-  <img src="images/terminal-help-commands.png" alt="Code Agent Slash Commands on Mac OS X Tiger" width="640">
-</p>
+```text
+User> /help
+
+Available commands:
+  /new      - Start a new conversation (clears chat history)
+  /session  - Switch, delete, or manage sessions (/session <id>, /session delete <id>)
+  /sessions - Browse and resume recent sessions (/sessions, /sessions all)
+  /models   - View and switch available AI models
+  /ctx      - View or set max output tokens per response (e.g. /ctx 64k)
+  /compact  - Compact conversation history to free context and memory
+  /stats    - View current session statistics (duration, tokens, turns, tools)
+  /sysinfo  - View detected hardware & OS environment (alias: /system)
+  /claude   - Switch to Anthropic Claude
+  /gemini   - Switch to Google Gemini
+  /openai   - Switch to OpenAI-compatible endpoint (alias: /local)
+  /auto     - Enable auto mode (run tools without confirmation)
+  /manual   - Enable manual mode (require tool confirmation)
+  /mcp      - Manage remote Model Context Protocol (MCP) servers
+  /help     - Show available commands
+  exit      - Exit the agent (or Ctrl-D)
+```
 
 | Command | Description |
 | :--- | :--- |
 | `/help` | Display interactive command cheatsheet and usage tips. |
 | `/new` | **Start a new conversation**: Clears chat history and resets context window without restarting the agent. |
+| `/session [id]` | **Session management**: Switch to or delete a saved session (`/session <id>`, `/session delete <id>`). |
+| `/sessions [all]` | **Session switcher**: Interactive full-screen menu to browse and resume recent sessions. |
+| `/models` | **Model switcher**: Interactive menu to browse and switch models for active provider. |
+| `/model <name>` | Change the active model directly by name (e.g. `/model claude-3-7-sonnet-20250219`). |
 | `/compact` | **Compact conversation history**: Truncates verbose older tool outputs while keeping recent turns and strict tool IDs intact, reducing context bloat and speeding up serialization on slow CPUs. |
 | `/stats` | **View session statistics**: Inspect live session duration, user/assistant turns, API calls, tokens (input, output, cache), and per-tool usage. |
 | `/ctx [tokens]` | **View or set max output tokens**: Inspect current generation limit (default: 16k / 16,384 tokens) or set a new limit for model responses (e.g. `/ctx 65536`, `/ctx 64k`, `/ctx 128k`). |
+| `/sysinfo` | **System environment**: View detected hardware and OS environment summary table (alias: `/system`). |
 | `/auto` | **Enable Autonomous Mode**: Tools (`write_file`, `edit_file`, `run_shell`) execute without asking for permission. |
 | `/manual` | **Enable Manual Mode**: Requires explicit `[y/N]` user confirmation before modifying files or running shell commands. |
 | `/claude` | Switch active provider to **Anthropic Claude** (Claude Sonnet 4.5 / 3.7). |
 | `/gemini` | Switch active provider to **Google Gemini** (Gemini 2.5 Flash / Flash-Lite). |
 | `/openai`, `/local` | Switch active provider to **Local / OpenAI endpoint** (Ollama / LAN LLM). Interactively prompts for base URL (default `http://localhost:11434/v1`) and normalizes/persists config if unset. |
-| `/model <name>` | Change the active model (e.g. `/model claude-3-7-sonnet-20250219`). |
-| `/models` | List recommended models for the currently selected provider. |
+| `/mcp` | **Model Context Protocol**: Manage, inspect, and connect remote MCP servers and tools. |
 | `/exit`, `/quit` | Exit the agent and return to shell. |
 
 ---
@@ -120,7 +151,10 @@ Code Agent is equipped with native tools that allow it to act as an autonomous c
 - **`write_file`**: Create or overwrite files on the filesystem.
 - **`edit_file`**: Surgically edit existing files by replacing, inserting, or deleting specific line ranges (`start_line` to `end_line`, 1-based, inclusive) with replacement `content`.
 - **`list_dir`**: Browse directories and examine repository structures.
-- **`run_shell`**: Execute Unix commands in the Tiger shell (`sh`/`bash`), allowing the agent to run tests, inspect system metrics, manage processes, and build software.
+- **`grep`**: Search file contents using pure-Perl regular expressions with 1-based line numbers (`path:line:content`), optional glob/extension filtering (`glob`), case sensitivity toggle (`case_sensitive`), and configurable match limits (`max_matches`, default 50). Runs in-process with `File::Find`—zero shell fork overhead; available in both main agent and read-only `plan` subagents.
+- **`glob`**: Discover files matching wildcard patterns (`**/*.pl`, `*.txt`, etc.) across recursive directory structures. Pure Perl with zero shell fork overhead; available in both main agent and read-only `plan` subagents.
+- **`run_shell`**: Execute Unix commands in the Tiger shell (`sh`/`bash`) with process-group isolation and configurable timeouts (`CLAUDE_SHELL_TIMEOUT`, `SHELL_TIMEOUT`, or `timeout` param, default 30s) and strict output capture caps (`CLAUDE_SHELL_MAX_OUTPUT`, `SHELL_MAX_OUTPUT`, or `max_output` param, default 8KB) to prevent runaway commands from hanging or exhausting RAM on vintage Macs.
+- **`fetch_url`**: Fetch web pages and API responses directly using the bundled modern TLS 1.2/1.3 `curl` and Mozilla root certificates (`cacert.pem`). Includes strict URL scheme validation (`http://`, `https://`), user confirmation, 32KB output truncation cap (`CLAUDE_FETCH_MAX_OUTPUT`, default 32KB), and prompt injection defense fences (`<untrusted_tool_output tool="fetch_url">`).
 - **`invoke_subagent`**: Delegate complex, multi-turn tasks to an isolated sub-agent (`plan` or `build`) with its own turn budget and conversation history.
 
 ### Sub-Agent Delegation & Context Isolation
@@ -129,8 +163,8 @@ When dealing with large codebases or exploratory analysis, running multiple tool
 
 1. **Context Isolation**: The sub-agent executes in a completely separate, temporary message session. Only its final summary is returned to the parent agent, keeping the main context clean and fast.
 2. **Specialized Roles**:
-   - **`plan`**: Strictly **read-only** mode (`read_file`, `list_dir`). File modification and shell execution are blocked, so it never prompts for destructive confirmation. Perfect for codebase survey and planning.
-   - **`build`** (default): Full implementation mode (`read_file`, `write_file`, `edit_file`, `list_dir`, `run_shell`). To prevent runaway recursion, sub-agents cannot invoke further sub-agents.
+   - **`plan`**: Strictly **read-only** mode (`read_file`, `list_dir`, `grep`, `glob`). File modification, shell execution, and external web requests are blocked, so it never prompts for destructive confirmation. Perfect for codebase survey and planning.
+   - **`build`** (default): Full implementation mode (`read_file`, `write_file`, `edit_file`, `list_dir`, `grep`, `glob`, `run_shell`, `fetch_url`). To prevent runaway recursion, sub-agents cannot invoke further sub-agents.
 3. **Turn Budget & Loop Safety**:
    - Sub-agents are capped at **50 turns** maximum.
    - In both the initial prompt and every tool result, the remaining turn countdown is injected into the context (`[Turn X of 50. Turns remaining: Y]`), ensuring the sub-agent plans within its budget.
@@ -248,8 +282,11 @@ graph TD
     ToolGate -->|Approved / /auto| T2["write_file"]
     ToolGate -->|Approved / /auto| T3["edit_file"]
     ToolGate -->|Approved / /auto| T4["list_dir"]
-    ToolGate -->|Approved / /auto| T5["run_shell"]
-    ToolGate -->|Approved / /auto| T6["invoke_subagent<br/>(plan / build)"]
+    ToolGate -->|Approved / /auto| T5["grep"]
+    ToolGate -->|Approved / /auto| T6["glob"]
+    ToolGate -->|Approved / /auto| T7["run_shell<br/>(timeout & 8KB cap)"]
+    ToolGate -->|Approved / /auto| T8["fetch_url<br/>(TLS curl & 32KB cap)"]
+    ToolGate -->|Approved / /auto| T9["invoke_subagent<br/>(plan / build)"]
     
     T1 --> Loop
     T2 --> Loop
@@ -257,6 +294,9 @@ graph TD
     T4 --> Loop
     T5 --> Loop
     T6 --> Loop
+    T7 --> Loop
+    T8 --> Loop
+    T9 --> Loop
 ```
 
 ---
@@ -356,6 +396,13 @@ export GEMINI_API_KEY="AIzaSy..."
 # export CLAUDE_AUTO_COMPACT="1"
 # export CLAUDE_COMPACT_THRESHOLD_CHARS="100000"
 # export CLAUDE_COMPACT_THRESHOLD_TURNS="10"
+
+# Shell execution hardening (timeout in seconds, max output buffer in bytes)
+# export CLAUDE_SHELL_TIMEOUT="30"
+# export CLAUDE_SHELL_MAX_OUTPUT="8192"
+
+# Web fetch limits (max response body size in bytes)
+# export CLAUDE_FETCH_MAX_OUTPUT="32768"
 ```
 
 ### Supported Environment Variables
@@ -374,6 +421,9 @@ export GEMINI_API_KEY="AIzaSy..."
 | `CLAUDE_AUTO_COMPACT` | Enable automatic background tool output compaction | `1` |
 | `CLAUDE_COMPACT_THRESHOLD_CHARS` | Character threshold in conversation history before triggering compaction | `100000` |
 | `CLAUDE_COMPACT_THRESHOLD_TURNS` | User turn count in conversation history before triggering compaction | `10` |
+| `CLAUDE_SHELL_TIMEOUT` | Shell command execution timeout in seconds before killing process group | `30` |
+| `CLAUDE_SHELL_MAX_OUTPUT` | Maximum shell stdout/stderr capture buffer in bytes before truncation | `8192` (8 KB) |
+| `CLAUDE_FETCH_MAX_OUTPUT` | Maximum HTTP response body size in bytes for `fetch_url` before truncation | `32768` (32 KB) |
 | `CLAUDE_CURL` | Custom path to a TLS 1.2+ capable `curl` binary | Auto-detected / bundled toolchain |
 | `CLAUDE_CACERT` | Custom path to Mozilla root CA certificate bundle (`cacert.pem`) | Auto-detected / `$BUILD_DIR/src/cacert.pem` |
 | `CLAUDE_TYPE_DELAY` | Simulated typing speed in seconds per character (`0` to disable) | `0.005` (PowerPC) / `0.003` (modern) |
@@ -415,7 +465,7 @@ perl scripts/check_minimum_version.pl --perl 5.008006 code-agent.pl build.pl scr
 prove -v t/*.t
 ```
 
-Test coverage includes 25 automated test suites:
+Test coverage includes 28 automated test suites:
 - `t/agents_context.t`: Global (~/.agents/AGENTS.md) and project-local instructions loading and deduplication.
 - `t/auto_manual_commands.t`: Unit tests for `/auto`, `/manual`, state accessors, and tool bypass logic.
 - `t/banner.t`: Unit tests for two-tone ANSI banner formatting, 80-column bounds, and `$NO_COLOR` graceful degradation.
@@ -435,12 +485,15 @@ Test coverage includes 25 automated test suites:
 - `t/prompt_injection.t`: Security tests for untrusted tool output XML tag escaping and spotlighting.
 - `t/retry.t`: Unit tests for automatic LLM API call retry logic (max 3 retries, 5s delay, transient HTTP/JSON/provider error recovery, and sub-agent resilience).
 - `t/select_model_interactive.t`: Terminal menu navigation, key reading, and scrolling tests.
+- `t/shell_timeout_truncation.t`: Unit tests for process group timeout termination, partial output capture, and 8KB buffer truncation.
 - `t/skills_context.t`: Global (`~/.agents/skills`) and project (`./.agents/skills`) skill frontmatter parsing, scope tagging (`[global]` / `[project]`), `dev`/`ino` deduplication, and lazy `<available_skills>` system prompt injection.
 - `t/stats_command.t`: Unit tests for session statistics, provider token extraction, formatting engine, `/stats` command, and `/new` reset.
 - `t/subagents.t`: Unit tests for sub-agent invocation (`plan`/`build`), turn countdown injection, loop limits, and ANSI tree formatting.
 - `t/thinking_visuals.t`: Extended reasoning / thinking progress visual timers.
 - `t/tool_call_visuals.t`: ANSI formatting and compact parameter summaries for tool calls.
+- `t/tool_fetch_url.t`: Unit tests for URL validation, mocked curl execution, SSL certificate handling, binary content detection, and size truncation.
 - `t/tool_read_edit_file.t`: Line slicing and targeted multi-line editing tests.
+- `t/tool_search.t`: Unit tests for pure-Perl regex `grep` with line numbers, wildcard `glob`, recursion, directory exclusion, and limit truncation.
 
 ---
 
@@ -448,7 +501,7 @@ Test coverage includes 25 automated test suites:
 
 - **`code-agent.pl`**: The standalone, self-contained distribution agent script (JSON engine, API adapters, terminal line editor, tool executor) assembled by `build.pl`.
 - **`build.pl`**: Zero-dependency build script that compiles `src/*.pl` into `code-agent.pl` and verifies syntax.
-- **`src/`**: Modular source files (13 domain-specific components: `header.pl`, `prompts.pl`, `json.pl`, `transport.pl`, `providers.pl`, `models_menu.pl`, `session.pl`, `tools.pl`, `mcp.pl`, `terminal.pl`, `markdown.pl`, `ui.pl`, `main.pl`).
+- **`src/`**: Modular source files (16 functional components: `header.pl`, `system_info.pl`, `prompts.pl`, `json.pl`, `transport.pl`, `providers.pl`, `models_menu.pl`, `session_store.pl`, `session.pl`, `sessions_menu.pl`, `tools.pl`, `mcp.pl`, `terminal.pl`, `markdown.pl`, `ui.pl`, `main.pl`).
 - **`scripts/`**: Development, verification, and CI scripts (`scripts/check_minimum_version.pl` for Perl 5.8.6 static compatibility checking).
 - **`Install.command`**: Interactive double-click setup wizard for Mac OS X Tiger / PowerPC (automatically rebuilds from `src/` if present).
 - **`modern-install.command`**: Setup wizard for modern macOS (Intel/Apple Silicon) and Linux environments using system curl.

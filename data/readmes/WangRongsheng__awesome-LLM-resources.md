@@ -608,6 +608,7 @@ To speed up Long-context LLMs' inference, approximate and dynamic sparse calcula
 29. [MiniMax-H3 (`🔥`)](https://huggingface.co/MiniMaxAI/MiniMax-H3)
 30. [MAGI-2-preview](https://huggingface.co/sand-ai/MAGI-2-preview)
 31. [LTX-2.5 (`🔥`)](https://huggingface.co/Lightricks/LTX-2.5)
+32. [MAGI-2 (`🔥`)](https://sand.ai/blog/magi-2)
 
 #### 编辑
 
@@ -673,6 +674,7 @@ To speed up Long-context LLMs' inference, approximate and dynamic sparse calcula
 - Ming-Image-0.1: https://huggingface.co/inclusionAI/Ming-Image-0.1-Design
 - MiniMax-H3-Image: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image
 - MOSS-Image: https://github.com/openmoss/moss-image
+- Ming-Image-0.2-Design: https://huggingface.co/inclusionAI/Ming-Image-0.2-Design
 
 #### 编辑
 
@@ -1450,5 +1452,4 @@ MCP工具聚合：
 2. [What We Learned from a Year of Building with LLMs (Part II)](https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-ii/)
 3. [What We Learned from a Year of Building with LLMs (Part III): Strategy](https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-iii-strategy/)
 4. [轻松入门大语言模型（LLM）](https://www.bilibili.com/video/BV1pF4m1V7FB/?spm_id_from=333.999.0.0&vd_source=c739db1ebdd361d47af5a0b8497417db)
-5. [LLMs for Text Classification: A Guide to Supervised Learning](https://www.striveworks.com/blog/llms-for-text-classification-a-guide-to-supervised-learning)
-6. [Unsupervised Text Classification: Categorize Natural Langua
+5. [LLMs for Text Classification: A Guide to Supervised Learning](https://www.striveworks.com

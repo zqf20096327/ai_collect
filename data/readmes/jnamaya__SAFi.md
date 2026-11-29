@@ -1,11 +1,11 @@
-# SAFi - Self-Alignment Framework Interface
+# SAFi: The governance gateway for AI agents
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white)](requirements.txt)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Demo](https://img.shields.io/badge/Live%20Demo-Try%20It-brightgreen)](https://safi.selfalignmentframework.com)
 [![Hardware Appliance](https://img.shields.io/badge/Hardware%20Appliance-runsafi.com-16a34a)](https://runsafi.com)
 
-> SAFi is an open source governance gateway for AI agents. It lets you enforce your policies in real time, govern tool calls, and maintain an audit trail of what every agent does. 
+> Enforce written policies in real time, govern every tool call, and keep a tamper-evident audit trail of what your AI agents do.
 
 <p align="center">
   <a href="https://runsafi.com/assets/saficli_demo.mp4" title="Watch full HD terminal demo">
@@ -40,7 +40,7 @@
 
 ## Client-Server Architecture
 
-If you are an IT professional, think of SAFi as a **domain controller** for AI agents: a central server that holds your accounts, groups, and policies and applies them to every agent running across your machines. The agents run as thin clients in your terminal (sandboxed with Linux `bubblewrap` on Linux and WSL), executing only what the server allows. By default, agents are confined to their project workspace; only the Sysadmin agent is granted read-only inspection access to the broader host.
+If you are an IT professional, think of SAFi as a **domain controller** for AI agents: a central server that holds your accounts, groups, and policies and applies them to every agent running across your machines. The agents run as thin clients in your terminal (sandboxed with Linux `bubblewrap` on Linux/WSL and Apple `sandbox-exec` on macOS), executing only what the server allows. By default, no agent can write outside its project workspace, and home directories, runtime/container sockets, and credential stores are hidden from all agents except the Sysadmin agent, which retains read-only host inspection access.
 
 ```text
 [ Workstation: safi-cli ] ──HTTPS──▶ [ SAFi Governance Gateway (Server / Appliance) ] ──▶ [ Local / Cloud Models ]
@@ -109,7 +109,7 @@ The **SAFi Appliance** ([runsafi.com](https://runsafi.com)) brings software engi
 - **15-Minute Plug-and-Play Setup:** Connect power and Ethernet, log into the web portal, and pair `safi-cli` ([Quick Start Guide](https://runsafi.com/start)).
 - **Zero Cloud Liability & True Air-Gap:** Your data, credentials, and IP never leave your physical network. Pull the network cable and all models, agents, and governance tools still run 100% locally.
 - **3 Pre-Loaded Local Reasoning Models:** Ships ready on day one with **Qwen 27B**, **GPT-OSS 20B**, and **Gemma 4 (26B)** — zero cloud API keys or token meters, with zero artificial refusals on legitimate IT diagnostics (optional bring-your-own-key cloud providers supported).
-- **Pre-Loaded IT Agent Triad:** **Software Engineering**, **Systems Administration**, and **Security** agents operating inside your written policies with Bubblewrap sandboxes and a tamper-evident local audit trail (plus unlimited custom agents via the web portal).
+- **Pre-Loaded IT Agent Triad:** **Software Engineering**, **Systems Administration**, and **Security** agents operating inside your written policies with OS-level sandboxes (Linux `bubblewrap` / macOS `sandbox-exec`) and a tamper-evident local audit trail (plus unlimited custom agents via the web portal).
 - **Predictable Economics:** Whisper-quiet edge hardware (high-bandwidth unified memory, 16-Core / 32-Thread CPU with dedicated AI acceleration, 1 TB NVMe SSD, 2.5 GbE + Wi-Fi 7, <120W) — **$4,500 one-time**, zero cloud token bills, with a 1-year advance-replacement warranty.
 
 ---

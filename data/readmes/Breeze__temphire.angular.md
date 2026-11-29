@@ -301,12 +301,16 @@ The server's README explains the rest:
 
 The server is its own OAuth 2.1 authorization server, and the app signs in with the Authorization
 Code flow and PKCE (see [Users and sign-in](https://github.com/Breeze/temphire.server#users-and-sign-in)
-in the server's README).  On the client:
+in the server's README).  The OAuth protocol on the client - the PKCE challenge, the `state` check,
+redeeming the code, renewing and signing out - is [oidc-client-ts](https://github.com/authts/oidc-client-ts),
+as in the React client, which finds the server's endpoints in its discovery document.
+(Angular-specific libraries such as angular-auth-oidc-client count a user as signed in only with an
+ID token, and the server issues none to this client: plain OAuth, no `openid` scope.)  On the client:
 
 - **Signing in.**  `AuthService.signIn` sends the browser to the server's `connect/authorize`,
   which shows the sign-in page if needed and returns a code to the app's `/auth/callback`
-  (`auth-callback/`).  The app redeems it at `connect/token` with the PKCE verifier, which never
-  left the browser tab.
+  (`auth-callback/`).  `completeSignIn` has oidc-client-ts redeem it at `connect/token` with the
+  PKCE verifier, which never left the browser tab.
 - **Staying signed in.**  `AuthService.accessToken()` renews the access token shortly before it
   expires with the refresh token, and `auth.interceptor.ts` attaches it to the server's requests.
   The tokens are kept in session storage, so each tab signs in on its own, but the server's cookie
@@ -470,8 +474,6 @@ The client is meant to show current Angular, not just to run on it:
   and the name editor.  The entity editors keep `[(ngModel)]` bound straight to the Breeze
   entities, as Breeze recommends: a Signal Form would hold a second copy of every value, kept in
   step with the entity by hand.  Either way, validation comes from Breeze; see below.
-- **`@defer`** for the Rates, Work Experience and Skills tabs, each loaded as its own chunk when its
-  tab is first opened.
 - **Injection functions** such as `registerToolbarGroup`, which adds a toolbar group and removes
   it through `DestroyRef`, in place of lifecycle hooks.
 - **The `@angular/build` builder** (esbuild, a Vite dev server, Vitest for `ng test`); there is no
@@ -577,8 +579,8 @@ The forms add no rules of their own; they show the verdict:
   deleted, so the rule is the user's to satisfy.
 - **Tabs with errors are marked.**  Each detail tab shows a red count of the errors it has to show,
   so a problem on a tab the user is not looking at does not have to be hunted for.  The counts come
-  from the same validation of the unit of work, not from the fields - the deferred tabs have none
-  until they are opened - and follow the error visibility (`injectErrorVisibility()` in
+  from the same validation of the unit of work, not from the fields, so they don't depend on which
+  tab is open, and follow the error visibility (`injectErrorVisibility()` in
   `ResourceDetailComponent`): a new resource's tabs are marked once the user breaks a rule or tries
   to save.  `resource-tabs.ts` places each error on a tab by the type of its entity, and the
   resource's own rules by their id; its test fails for an entity type or a rule nobody has placed.

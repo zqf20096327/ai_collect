@@ -14,7 +14,30 @@ It ships as a Mac app with the engine bundled inside. Download the `.dmg`, drag 
 
 > “…it's quite terrible to have everybody have a bunch of the world's limited supply of DRAM sitting in their own computer…” ([source](https://www.xda-developers.com/sam-altman-says-its-quite-terrible-that-people-have-ram-in-their-pcs-during-a-shortage/)) — and weeks later: “I want people to have a lot of RAM.” ([source](https://www.pcgamer.com/hardware/memory/i-want-to-be-clear-i-want-people-to-have-a-lot-of-ram-says-sam-altman-weeks-after-seeming-to-say-the-opposite/)) — Sam Altman. We picked the second one, without buying any: **[⬇ Download more RAM](https://github.com/Schero94/slipstream/releases/latest)**.
 
-**New in v0.6.0:** **Your Macs** (experimental) — your MacBook's editor can use the model on a bigger
+**New in v0.6.3:** **coding agents keep their context better when memory is tight.** Slipstream keeps the
+agent's long prompt in memory so the next turn starts almost at once. When that memory is small, the engine now keeps
+what is expensive to read again: a short side request (the editor naming the chat) no longer pushes the agent's context
+out (1 GB prompt memory, 32k context: next turn **1.4 s instead of 87 s**), and when you switch between two projects
+the one you come back to stays ready (**~1.2 s instead of ~87 s**, 61 % less re-reading). Same answers, no extra
+memory. Measured with Groot-19B-A3B on a 36 GB M3 Pro. Details in [`docs/RELEASE_0.6.3.md`](docs/RELEASE_0.6.3.md).
+
+**v0.6.2:** **safer one-click editor setup** for Kilo Code / OpenCode. Slipstream never overwrites a
+config it can't read (comments, a typo) — it shows the settings to copy instead — and saves the previous file as
+`.slipstream-bak` before every change. Your key order and symlinks stay; later updates only change the limits, never
+the model you picked. Older versions could replace an unreadable config completely: if you used "Set up" with a
+commented `kilo.jsonc`, check that file. Also: the editor waits up to 10 minutes for the first word of a long first
+prompt, knows the model's real context size, and Kilo's small side requests (titles, commit messages) stay on your
+Mac. On 20–32 GB Macs the next answer after such a side request starts in ~1.4 s instead of ~88 s. Engine unchanged.
+Details in [`docs/RELEASE_0.6.2.md`](docs/RELEASE_0.6.2.md).
+
+**v0.6.1:** the model **starts ~3.5× faster** for everyone (cold start on a 36 GB M3 Pro: Qwen3.6
+57 → 16 s, Groot 33 → 9 s). New setting **"Use free memory to speed up the model"**: Auto (default) is careful
+and only turns on with lots of free memory, so on a busy Mac it usually stays off; **On** is the fastest
+(4 GiB cache: Groot 13.4 → 24 tok/s, Qwen3.6 10.2 → 16.5–17 tok/s, same answers) and hands the memory back when
+macOS runs short, but may make macOS compress other apps sooner. Groot's honest speed is ~14 tok/s at 4 GiB
+(not 17.6). Scripts: `PGRN_BUFFERED` changed meaning. Details in [`docs/RELEASE_0.6.1.md`](docs/RELEASE_0.6.1.md).
+
+**v0.6.0:** **Your Macs** (experimental) — your MacBook's editor can use the model on a bigger
 Mac in the same network, paired with a 6-digit code, encrypted, nothing goes to the internet. Tested
 on one Mac with two instances, not yet between two real Macs (network permission prompt, real Wi-Fi,
 sleep/wake). Also new: a share card in the Live tab that draws a picture of your own numbers (made on
@@ -102,6 +125,17 @@ Models that won't fit in your RAM become runnable. That's the entire pitch.
 4. Pick a model from the dropdown and download it (with progress), then generate its PGRN sidecar. See *Compatible models* below.
 5. Click Start. Once the pill turns green you're serving an OpenAI-compatible API on `127.0.0.1:8080`.
 6. In your coding assistant, add an OpenAI Compatible provider. For Kilo and OpenCode there's a one-click patch instead; restart VS Code afterwards.
+   The one-click setup keeps your other editor settings, waits up to 10 minutes for the first
+   answer (a long agent prompt can take 2–5 minutes on a smaller Mac), tells the editor the
+   model's real context size, and sends the editor's small side requests (session titles,
+   commit messages) to the same local model. A title between two turns no longer costs the
+   next answer: it still starts in about 1.4 s (Groot, M3 Pro). On Macs with 20–32 GB the app
+   now keeps 1.5 GB (was 1 GB) for this; with the old 1 GB the next answer read the whole prompt
+   again (~88 s, measured with those Macs' settings on the M3 Pro).
+   Your editor file is safe: before each change the app saves the previous version next to it
+   (`kilo.jsonc.slipstream-bak`), a file with comments or other non-plain JSON is never rewritten
+   (the app shows the settings to paste instead), and later updates (a new context size, another
+   Mac, indexing) only adjust the limits and the address, never the model you picked.
 
 Everything runs on-device. While you work, the app shows live SSD throughput, cache hit-rate, tokens/sec, token usage and RAM headroom. Two engine features have switches in the settings panel: Compact, which is on by default and is the fastest setting I've measured, and Predictive Prefetch, which is off by default and experimental. The UI is available in English and German.
 
@@ -252,6 +286,8 @@ The app's dropdown is seeded with these, but you can point it at any compatible 
 
 A converter pulls the stacked expert tensors out of the GGUF into a streamable binary that sits next to it, the PGRN sidecar. Reads go through `pread` with `F_NOCACHE`, which keeps the OS page cache from ballooning and fighting the RAM budget.
 
+When the Mac has memory to spare, the app can let macOS keep the expert file in its file cache instead (setting "Use free memory to speed up the model"). On an M3 Pro with 36 GB and a 4 GiB expert cache that made answers come out 65–77 % faster (Groot 13.6 → 24.1 tok/s, Qwen3.6 10.3 → 17.0), with the same answers and no swap. The cost: while the file cache holds memory, macOS may compress other apps sooner on a busy Mac. When memory gets short — macOS reports pressure, swaps a lot, or compresses fast or keeps compressing more — the engine stops using the file cache and hands it back within about a second, and uses it again after 30 s of calm. "Auto" (the default, recommended) only turns it on when the whole expert file fits in free memory with 4 GiB to spare; "On" (fastest, uses more memory) uses it whenever the model streams. With the expert file on an external disk, "On" keeps the file cache even under pressure, like the old switch did, because those disks are slow without it.
+
 The converter is native (`llama-pgrn-convert`) and ships inside the app, so converting a model is a button rather than a Python setup. It reports progress as JSONL and takes about 2¼ minutes for a 22.8 GB source on this Mac. Because that is long enough for a laptop lid or a Ctrl-C to interfere, it is resumable: a cancelled run keeps its `.partial` next to a journal recording the directory entry of every chunk it finished, and `--resume` re-reads that prefix against the journalled CRCs before continuing. The payload is `fsync`ed *before* its records are journalled, so the journal can only ever lag the data — which is what makes the boundary trustworthy. Two runs of the 22.8 GB model, each interrupted twice and resumed, came out byte-identical to an uninterrupted one.
 
 The cache is partitioned by layer, one bounded CLOCK-LRU-K tier each. Cross-layer eviction is impossible by construction, so streaming behaviour stays predictable. Above that sits the memory-health gate, which rejects any cache size that would push the Mac into swap. "The Mac stays usable" is a hard invariant here, not an aspiration.
@@ -374,7 +410,7 @@ Two environment variables cover the multi-disk case:
 |---|---|
 | `PGRN_MIRROR=/path/to/copy.pgrn` | A byte-identical PGRN copy on a second SSD. Reads get striped across both, split in proportion to each disk's probed cold-read bandwidth. |
 | `PGRN_MIRROR_WEIGHT=N` | Override that split, as a percentage sent to the primary disk. |
-| `PGRN_BUFFERED=1` | Skip `F_NOCACHE` and let the OS page cache back the reads. Faster per read, but the cache is then unbounded. See BENCHMARKS.md before using it. |
+| `PGRN_BUFFERED=auto\|1` | Let the OS file cache back the expert reads (65–77 % faster decode when the memory is free). The engine switches back to `F_NOCACHE` and drops the cached pages when macOS reports pressure, swaps > 256 pages in 10 s, compresses ≥ 1 GiB in 10 s, or the compressed memory sits 3 GiB above its 5-minute low, and returns after 30 s of calm. `auto` = only if pressure is normal at start and the memory readings work. Lossless. The app's "Use free memory to speed up the model" sets it; an exported value overrides the app setting (logged, and shown under the setting). **Changed 2026-11-28:** `0`, `""`, `off` now mean off (before, any set value meant buffered), and `1` now includes the pressure fallback — `PGRN_BUFFERED_FALLBACK=0` restores the old always-buffered behaviour (the app sets it for "On" when the expert file is on an external disk). |
 | `PGRN_LOOKAHEAD=N` | Lookahead prefetch, on by default with `--pgrn` (N = 0). N > 0 also prefetches N extra predicted experts per layer; `-1` turns it off. Lossless. |
 | `PGRN_STEER=0.02` | Turbo: while generating, prefer experts already in RAM or being prefetched. Lossy, off by default (see Measured results). |
 

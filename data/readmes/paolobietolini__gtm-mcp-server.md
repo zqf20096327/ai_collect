@@ -17,6 +17,14 @@
 > background. Thanks to everyone who used it!
 
 ---
+> [!NOTE]
+> **This project is in maintenance mode.** It is feature-complete and will not
+> get new features. Only security fixes will be merged. If you want an actively
+> maintained GTM MCP server, or a hosted endpoint with no setup, use
+> [stape-io/google-tag-manager-mcp-server](https://github.com/stape-io/google-tag-manager-mcp-server).
+> See [Alternatives](#alternatives).
+
+---
 GTM MCP Server connects MCP clients to the Google Tag Manager API. It can
 inspect containers, create and update workspace entities, create versions, and
 publish a selected version after explicit confirmation.
@@ -43,6 +51,7 @@ their own Google identity and GTM permissions) or with a Google service account
 - [Configuration reference](#configuration-reference)
 - [Releases](#releases)
 - [Development](#development)
+- [Alternatives](#alternatives)
 
 ## Project status
 
@@ -55,6 +64,7 @@ their own Google identity and GTM permissions) or with a Google service account
 | MCP prompts | 6 prompts |
 | Official GTM API coverage | 101 of 106 methods |
 | Hosted endpoint | None. `mcp.gtmeditor.com` was shut down on 20–21 November 2026 |
+| Maintenance | Feature-complete. Security fixes only |
 
 The project implements 101 methods from Google's 106-method GTM v2 discovery
 surface. The five `accounts.user_permissions` methods are intentionally
@@ -163,6 +173,7 @@ gtm-cli tags delete --tag-id 12 --confirm
 gtm-cli workspaces status
 gtm-cli versions create --name "Add sign_up event" --notes "GA4 sign_up on form submit"
 gtm-cli versions publish --version-id 9 --confirm
+gtm-cli versions get --live
 ```
 
 `gtm-cli help` lists every command and `gtm-cli <noun> <verb> --help` its flags. A command
@@ -194,6 +205,37 @@ Parameter and condition shapes are in
 [`gtm-cli` skill](skills/gtm-cli/SKILL.md) lists the keys for each entity.
 Unknown keys are rejected. On update, tags keep every omitted key; triggers and
 variables require `name` and `type` and keep other omitted keys.
+
+### Review a workspace before versioning
+
+`gtm-cli workspaces status` lists each entity the workspace adds, updates or
+deletes, and each merge conflict:
+
+```json
+{"status": {"hasChanges": true, "hasConflicts": false, "changeCount": 1, "conflictCount": 0,
+  "changes": [{"type": "tag", "id": "4", "name": "GA4 - purchase", "changeStatus": "updated"}],
+  "conflicts": []}}
+```
+
+`--entities` adds each entity in full, in the shape of the collections that
+`gtm-cli versions get --latest` returns, so the two can be compared field by
+field. [`examples/workspace-diff.sh`](examples/workspace-diff.sh) pairs them and
+runs `diff -u` on each changed entity:
+
+```text
+--- tag/4 "GA4 - purchase" in the latest version
++++ tag/4 "GA4 - purchase" in the workspace (updated)
+@@ -14,7 +14,7 @@
+     {
+       "key": "measurementIdOverride",
+       "type": "template",
+-      "value": "G-OLD"
++      "value": "G-NEW"
+     }
+```
+
+The comparison is with the latest version, which the workspace is based on, not
+with the live version. Update an out-of-date workspace first.
 
 ### Output and exit codes
 
@@ -967,7 +1009,7 @@ Always available, regardless of `GTM_TOOL_GROUPS`.
 | `update_workspace` | Update selected workspace fields |
 | `delete_workspace` | Delete a workspace; requires `confirm: true` |
 | `quick_preview_workspace` | Compile an ephemeral preview without saving or publishing |
-| `get_workspace_status` | Show pending changes and merge conflicts |
+| `get_workspace_status` | List the entities added, updated or deleted, and merge conflicts |
 | `bulk_update_workspace` | Apply multiple entity changes; requires `confirm: true`. *Opt-in: `workspace-admin`* |
 | `resolve_workspace_conflict` | Replace a conflict with a resolved entity; requires `confirm: true`. *Opt-in: `workspace-admin`* |
 | `sync_workspace` | Synchronize with the latest container version; requires `confirm: true`. *Opt-in: `workspace-admin`* |
@@ -1424,6 +1466,18 @@ authentication internals, token persistence, and security invariants.
 For a deep dive into the Google Tag Manager MCP server, read the
 [Deep Wiki](https://deepwiki.com/paolobietolini/gtm-mcp-server).
 
+## Alternatives
+
+[stape-io/google-tag-manager-mcp-server](https://github.com/stape-io/google-tag-manager-mcp-server)
+is the actively maintained alternative. It covers the same GTM API, has a free
+hosted endpoint with Google sign-in, and a local `npx` mode for your own
+credentials. Use it if you do not want to self-host, or if you want new
+features.
+
+This server stays available for people who want to self-host a Go binary, to
+select the tools the model sees with [tool groups](#tool-groups), or to require
+`confirm: true` before delete and publish operations.
+
 ## Additional context
 
 - [`llms.txt`](llms.txt) is embedded in the binary and served by every
@@ -1431,6 +1485,8 @@ For a deep dive into the Google Tag Manager MCP server, read the
 - [`skills/`](skills) contains the [Agent Skills](#skills).
 - [`examples/gtm_agent.py`](examples/gtm_agent.py) demonstrates a programmatic
   MCP client.
+- [`examples/workspace-diff.sh`](examples/workspace-diff.sh) diffs a workspace
+  against the latest version with `gtm-cli`, `jq` and `diff`.
 - [Google Tag Manager API v2 reference](https://developers.google.com/tag-platform/tag-manager/api/reference/rest)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 

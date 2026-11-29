@@ -296,7 +296,7 @@ set NODE_EXTRA_CA_CERTS=%USERPROFILE%\.llm-fw\ca.crt
 
 **Step 4 — Open the dashboard:**
 
-[http://localhost:7731](http://localhost:7731) — live blocked events, prompt playground, traffic charts.
+Open the link `llm-fw start` prints, `http://127.0.0.1:7731/?token=...` (`llm-fw status` prints it again): live blocked events, prompt playground, traffic charts. The token is a per-user secret in `~/.llm-fw/local-token`, so another account on the machine cannot read your traffic; scripts send it as `Authorization: Bearer` ([Client setup](docs/guides/client-setup.md#authentication)).
 
 **Stop:**
 
@@ -315,7 +315,7 @@ to install, not in how the detection pipeline works.
 | --- | --- | --- | --- | --- |
 | **Forward proxy** (default) | Sets `HTTPS_PROXY` | Yes | No | Yes |
 | **Sinkhole** | Nothing — traffic is redirected at the OS level | Yes | No | Yes |
-| **Gateway** | Points its SDK `base_url` at the firewall | No | Yes | Not yet |
+| **Gateway** | Points its SDK `base_url` at the firewall | No | Yes | Yes |
 
 All three run from the same process. `llm-fw start` always starts the forward
 proxy and the dashboard; `--gateway` adds the gateway listener alongside them.
@@ -401,7 +401,7 @@ llm-fw operates at the **network layer**: it protects tools you didn't write and
 | Benchmarked head-to-head, same held-out data | **Yes** — [docs/BENCHMARK-COMPETITORS.md](docs/BENCHMARK-COMPETITORS.md) | Included as a reference adapter | Included as a reference adapter | Not benchmarked | Not benchmarked |
 | Language | TypeScript / Node 22 | Python | — | Python | Python / JS |
 
-**When to choose what:** if you're writing a Python service and want in-process scanning, LLM Guard or NeMo Guardrails fit naturally. If you want one chokepoint that screens *every* AI tool on a machine — including the ones you can't instrument — that's llm-fw. The [Detection Scorecard](#detection-scorecard) above shows measured per-class recall, and [docs/BENCHMARK-COMPETITORS.md](docs/BENCHMARK-COMPETITORS.md) shows how llm-fw's own recall/FPR compares to LLM Guard's underlying DeBERTa scanner and Meta's Prompt Guard on the same held-out splits.
+**When to choose what:** if you're writing a Python service and want in-process scanning, LLM Guard or NeMo Guardrails fit naturally. If you want one chokepoint that screens *every* AI tool on a machine — including the ones you can't instrument — that's llm-fw. The [Detection Scorecard](#detection-scorecard) above shows measured per-class recall, and [docs/BENCHMARK-COMPETITORS.md](docs/BENCHMARK-COMPETITORS.md) shows how llm-fw's own recall/FPR compares to LLM Guard's underlying DeBERTa scanner and Meta's Llama Guard 3 on the same held-out splits (Prompt Guard and Lakera Guard are wired in but need credentials to run).
 
 ---
 

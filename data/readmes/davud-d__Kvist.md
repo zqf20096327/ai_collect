@@ -135,7 +135,12 @@ kvist
 ```
 
 Without `--workspace`, Kvist works in the current directory. In your home
-directory or a filesystem root it uses `Documents/Kvist Workspace` instead.
+directory or a filesystem root (or from a desktop launcher) it opens its system
+folder, `~/.kvist/workspace`: a place for requests about the computer itself and
+everyday things rather than a project ("the sound stopped working", "free some
+disk space", "convert this video"). There Kvist keeps `KVIST.md` as a notebook on
+this computer, and may run `sudo <program> <arguments>`: you approve each such
+command and type your password once per session; the model never sees it.
 
 On a clean machine Kvist asks for a provider and a key (see [Providers](#providers)).
 Then type a task, for example "find why the tests in `tests/test_parser.py`
@@ -237,7 +242,7 @@ Type `/` to see the list. The common ones:
 | `/update` | Installs the newest build of an installed `kvist-core` (checked against the published SHA-256); restart Kvist afterwards. Kvist itself only tells you a new version exists and never downloads it unasked (`auto_update: false` or `KVIST_AUTO_UPDATE=0` silences the notice) |
 | `/doctor` (or `kvist --doctor`) | Checks modules, frontends, provider, API keys and settings; asks before sending the model a test request that must answer "pong" (`--yes` answers it) |
 | `/web-search-provider` | Tavily, Brave, Exa, Gemini (Google Search) or SearXNG for web search |
-| `/settings-api` | Request pacing, timeouts, retries, context window, fallbacks |
+| `/settings-api` | Request pacing, timeouts, retries, fallbacks, catalog loading |
 | `/tui` | Choose the terminal interface |
 | `/bye` | Save and exit (`/exit`, `/quit`) |
 
@@ -298,7 +303,7 @@ contact are below; all paths are under `kernel/`.
 | ChatGPT plan sign-in | `providers/chatgpt_endpoints.py`: `ISSUER`, `RESOURCE` | `auth.openai.com`, `api.openai.com/v1` | Only if you sign in with a ChatGPT plan |
 | Update check | `config/self_update.py`: `RELEASE_API` | `api.github.com` (a plain GET of the release list, nothing about you in the body) | Shortly after start, then every 6 hours until a new version is found; `auto_update: false` or `KVIST_AUTO_UPDATE=0` turns it off |
 | Update download | `config/self_update.py`: `DOWNLOAD_BASE` | `github.com/davud-d/Kvist/releases` | Only when you type `/update` |
-| Web search | `sandbox/executor.py`: `SafeExecutor._search_tavily`, `_search_brave`, `_search_exa`, `_search_gemini` | `api.tavily.com`, `api.search.brave.com`, `api.exa.ai`, `generativelanguage.googleapis.com` (SearXNG: your own address) | Only the engine you chose, when the agent searches the web |
+| Web search | `sandbox/executor.py`: `SafeExecutor._search_tavily`, `_search_brave`, `_search_exa`, `_search_gemini`, `_search_kvist_cloud` | `api.tavily.com`, `api.search.brave.com`, `api.exa.ai`, `generativelanguage.googleapis.com` (SearXNG: your own address); on a Kvist Cloud machine with no key of your own, the cloud's shared search (25 searches a day, 190 a week per account) | Only the engine you chose, when the agent searches the web |
 | Reading web pages | `sandbox/executor.py`: `SafeExecutor.__init__` (`allowed_web_domains`), `_extra_fetch_domains` | the pages the agent asks for, limited to those domains | When the agent fetches a page |
 | Skill dependencies | `plugins/deps.py`: `PACKAGE_INDEX` | `pypi.org`, `files.pythonhosted.org` | When you install a skill's dependencies |
 | Gmail skill | `plugins/service_connect.py`: `_google_token`, `google_login`, `_gmail` | `oauth2.googleapis.com`, `accounts.google.com`, `gmail.googleapis.com` | Only if you connect Gmail |

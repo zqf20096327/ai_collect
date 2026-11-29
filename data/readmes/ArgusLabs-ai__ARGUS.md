@@ -66,9 +66,16 @@ Same as always. Failures print in the terminal; clean runs stay silent.
 argus show last
 argus fix <id>     # paste-ready prompt for the root-cause node
 argus ui
+argus replay <id> <node> --app mypkg.graph:build   # build() returns your compiled graph
 ```
 
-Empty dashboard → wrong directory or no run yet. Check project root or `$ARGUS_DIR`.
+Empty dashboard → wrong directory or no run yet. Check the project root, or set `$ARGUS_DIR` to the folder that contains .argus/ (not the `.argus` folder itself: `ARGUS_DIR=/p/.argus` would write `/p/.argus/.argus/runs`).
+
+**No code change at all:** `pytest --argus` records every LangGraph run your tests make and fails a test whose run was not clean. In CI, `argus check last` (or the [GitHub Action](#github-action)) is the gate.
+
+**Dropped or blanked fields** (a node forgets `audience`, writes `contact.email: ""`) are checked once you say who reads them: `ArgusRecorder(consumers={"audience": ["write"]})`. `argus consumers last --write argus.consumers.json` drafts the map from a run. See [Declaring who reads what](#declaring-who-reads-what).
+
+**Telemetry** sends the shape of each run, never its values, and is on by default. Turn it off with `argus telemetry off` or `ARGUS_TELEMETRY=0` ([details](#telemetry-shapes-never-values)).
 
 **Optional** — `argus key set` for the LLM judge. Skip it and you still get heuristics.
 
@@ -329,6 +336,30 @@ callback, and its errors are never graded. Pass the node's `config` on
 `report_tool_call`, or run 3.11+. `attach` logs a warning naming your async nodes when this
 applies.
 
+### Checkpointers, interrupts and resume
+
+`attach()` keeps the compiled app's checkpointer, store, cache and interrupt settings. ARGUS
+tracks each graph run by its own `run_id`; it does not key off your `thread_id`. Invoke and
+resume exactly as you would without ARGUS:
+
+```python
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
+
+app = ArgusRecorder().attach(graph.compile(checkpointer=InMemorySaver()))
+cfg = {"configurable": {"thread_id": "order-77"}}
+app.invoke({"request": "refund order 77"}, cfg)   # pauses at interrupt()
+app.invoke(Command(resume="yes"), cfg)            # same thread_id
+```
+
+- An `interrupt()` pause is saved as `interrupted`, not `crashed`, and passes `argus check`
+  as long as every step before the pause passed.
+- The resumed run is its own run file with `parent_run_id` set to the paused run (same
+  process); `argus show <resumed-id>` prints the whole chain.
+- `ArgusRecorder` has no `resume()` helper: resume with `invoke(Command(resume=...), config)`.
+- On the legacy watcher, pass the config: `watcher.resume(run_id, app, Command(resume="yes"),
+  config=cfg)`. Without `thread_id` LangGraph cannot find the thread.
+
 ### `ArgusWatcher` (legacy path)
 
 ```python
@@ -498,7 +529,7 @@ arithmetic to code. What survives is *verified*.
 | heuristic failure | yes | **fail** |
 | heuristic failure | no | pass (kept as a warning) |
 | a warning (e.g. `{customer_name}` left in a reply) | yes | **fail** (`review_confirmed`) |
-| nothing | yes, and a second, different model (`o4-mini`) verifies it too | **fail** (`review_verified`) |
+| nothing | yes, and a second model (`gpt-4.1-mini`; override with `ARGUS_REVIEW_SECOND_MODEL`) verifies it too | **fail** (`review_verified`) |
 | nothing | yes, one model only | pass, with an advisory finding |
 | nothing | no | pass |
 
@@ -536,8 +567,8 @@ When the reviewer runs, the per-step judge below does not.
 temperature 0.0 and send no seed by default. Set `ARGUS_JUDGE_SEED=<int>` to pin
 one (for the per-step judge you can also use `ArgusConfig(judge_seed=...)`). A verdict then says
 it is *deterministic* only when the provider really took the seed (OpenAI and Gemini do,
-Anthropic and the hosted proxy do not, and OpenAI reasoning models like `o4-mini`, the default
-second model on an OpenAI key, take neither a temperature nor a seed, so a finding they
+Anthropic and the hosted proxy do not, and OpenAI reasoning models like `o4-mini`, if you set
+one as the second model, take neither a temperature nor a seed, so a finding they
 confirmed is never deterministic). Seeds are best effort: this
 records what was asked and whether it could hold, it does not promise identical replies.
 `argus show` and `argus check` print a `judge determinism:` line, `argus check --format json`
@@ -555,7 +586,11 @@ someone who can write to the database file cannot plant a verdict your run will 
 verdict text itself is readable, like the run files next to it. `ARGUS_VERDICT_CACHE=0` turns
 it off, `ARGUS_RUN_SALT=<name>` keeps (say) CI and local verdicts apart, and
 `ARGUS_VERDICT_KEY_FILE=<path>` points at a key you restore yourself (CI). The reviewer's second
-model (`o4-mini`) takes no seed, so it is always asked live.
+model (`gpt-4.1-mini` by default) is cached the same way; a reasoning model set through
+`ARGUS_REVIEW_SECOND_MODEL` takes no seed, so it is always asked live.
+
+If the second model cannot be called (deprecated, or not on your key), ARGUS logs a warning and
+records `second_verifier_error` on the item; that finding stays advisory rather than failing CI.
 
 ## Semantic Judge
 
@@ -765,12 +800,12 @@ ARGUS records every LangGraph run in the test session through LangChain's public
 Add the gate to any workflow, after your dependencies are installed:
 
 ```yaml
-      - uses: ArgusLabs-ai/ARGUS/.github/actions/argus-gate@v0.18.0
+      - uses: ArgusLabs-ai/ARGUS/.github/actions/argus-gate@v0.19.0
         with:
           pytest-args: tests/          # runs: pytest --argus tests/
 ```
 
-The job fails when a run was not clean. The job summary on the PR names the root-cause node for each failed run and carries its `argus fix` prompt (sanitized: the page shows failure types and field names, never recorded values). The failed runs are uploaded as an `argus-runs-*` artifact, which holds raw recorded state (inputs, outputs, tool I/O) and is readable by anyone who can read the repo; set `upload-runs: "false"` to keep it on the runner. Unzip it into your project and run `argus ui`, `argus fix <run-id>` or `argus replay <run-id> <node>`. If your tests never invoked a graph, the summary says the gate checked nothing instead of showing a quiet pass. To grade one saved run instead of your tests, pass `run-id:` (or set `ARGUS_RUN_ID`); it runs `argus check <id>`, never `last`. Other inputs: `strict: warn_as_fail`, `version: "==0.18.0"`, `install: "false"` when your requirements already install `argus-agents`, `working-directory`, `upload-runs`.
+The job fails when a run was not clean. The job summary on the PR names the root-cause node for each failed run and carries its `argus fix` prompt (sanitized: the page shows failure types and field names, never recorded values). The failed runs are uploaded as an `argus-runs-*` artifact, which holds raw recorded state (inputs, outputs, tool I/O) and is readable by anyone who can read the repo; set `upload-runs: "false"` to keep it on the runner. Unzip it into your project and run `argus ui`, `argus fix <run-id>` or `argus replay <run-id> <node>`. If your tests never invoked a graph, the summary says the gate checked nothing instead of showing a quiet pass. To grade one saved run instead of your tests, pass `run-id:` (or set `ARGUS_RUN_ID`); it runs `argus check <id>`, never `last`. Other inputs: `strict: warn_as_fail`, `version: "==0.19.0"`, `install: "false"` when your requirements already install `argus-agents`, `working-directory`, `upload-runs`.
 
 #### Report to a team workspace
 
@@ -783,7 +818,7 @@ To let a team workspace decide red or green instead of the job, set `cloud: "tru
     steps:
       - uses: actions/checkout@v4
       - run: pip install -r requirements.txt
-      - uses: ArgusLabs-ai/ARGUS/.github/actions/argus-gate@v0.18.0
+      - uses: ArgusLabs-ai/ARGUS/.github/actions/argus-gate@v0.19.0
         with:
           cloud: "true"
           cloud-url: https://workspace.example.com   # your team workspace
@@ -865,7 +900,7 @@ For AI setup prompts and integration guides, visit **[arguslabs.in](https://argu
 
 ---
 
-**v0.18.0** — [changelog](https://github.com/ArgusLabs-ai/ARGUS/releases)
+**v0.19.0** — [changelog](https://github.com/ArgusLabs-ai/ARGUS/releases)
 
 ## Contributing
 

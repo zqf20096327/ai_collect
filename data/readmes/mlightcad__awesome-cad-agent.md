@@ -23,6 +23,7 @@ Inspired by the [awesome-list](https://github.com/sindresorhus/awesome) philosop
   - [OpenSCAD](#openscad)
 - [CAD Agents & Agentic Workflows](#-cad-agents--agentic-workflows)
 - [CAD Agent Skills](#-cad-agent-skills)
+- [Technical Illustration & Visualization](#-technical-illustration--visualization)
 - [CAD Harness Plugins](#-cad-harness-plugins)
 - [CAD Agent Infrastructure & SDKs](#-cad-agent-infrastructure--sdks)
 - [CAD Benchmarks & Evaluation](#-cad-benchmarks--evaluation)
@@ -150,6 +151,21 @@ Key Features
 - Autodesk Fusion integration
 - Engineering automation examples and reusable skills
 - Windows-based CAD application integration
+
+#### mesh2cad
+
+https://github.com/emirmrkaljevic/mesh2cad
+
+An MCP server and CLI that turns an STL mesh of a simple mechanical part into STEP plus an editable CadQuery, OpenSCAD, or FreeCAD script, and refuses the script when the fit is not good enough.
+
+Key Features
+
+- Convert STL meshes to STEP and parametric CadQuery, OpenSCAD, or FreeCAD scripts
+- Named dimensions such as hole diameter, fillet radius, and boss height
+- Self-check gate that reports deviation and volume error and refuses a bad fit
+- Local stdio MCP server (`mesh2cad mcp`) with convert, params, and edit tools
+- Does not require a locally installed CAD application for CadQuery or OpenSCAD export
+- MIT license, published on PyPI as `mesh2cad`
 
 ### AutoCAD and DWG/DXF
 
@@ -439,23 +455,6 @@ Key Features
 - Recorded, replayable agent sessions with full tool-call transcripts
 - Editor collaboration workflow for viewport picks and cell references
 
-#### Anatomy
-
-https://github.com/wheresryan22/anatomy
-
-An agent skill that explains a technical idea by building it as a working, interactive isometric figure of a machine or mechanism.
-
-Key Features
-
-- Agent Skill for Claude Code, Antigravity, OpenCode, Codex, and MiniMax Code
-- Isometric SVG figures assembled from dozens of small, individually shaded, depth-sorted parts
-- Optional WebGL shaders for flames, exhaust, water, caustics, and lamp light
-- Experimental 3D mode for parts that turn, flex, and break away in true 3D
-- Geometry audit, headless-Chrome screenshots, and line-end checks for self-verification
-- Output as standalone HTML, a single SVG, React/Next.js components, or A4 PDF sheets
-
-Note: Anatomy produces presentation-ready isometric engineering illustrations rather than native CAD geometry; it provides no CAD kernel and no STEP/DXF import or export.
-
 #### Blender Agent Skills (EL4CTEO)
 
 https://github.com/EL4CTEO/blender-skills
@@ -498,6 +497,46 @@ Key Features
 - Raster input preflight with explicit `known` / `scaled` / `inferred` / `unreadable` evidence levels
 - Dimension-driven, hybrid, visual-trace, and geometry-only redraw profiles separating visual similarity from dimensional accuracy
 - Automates AutoCAD through Windows COM; requires a local AutoCAD installation on Windows with pywin32
+
+---
+
+## 🎨 Technical Illustration & Visualization
+
+Skills and tools that explain machines and mechanisms through engineering-drawing-style illustrations, interactive 3D animations, and explainer pages. They complement CAD workflows but do not generate native CAD geometry or operate on a CAD kernel.
+
+#### Anatomy
+
+https://github.com/wheresryan22/anatomy
+
+An agent skill that explains a technical idea by building it as a working, interactive isometric figure of a machine or mechanism.
+
+Key Features
+
+- Agent Skill for Claude Code, Antigravity, OpenCode, Codex, and MiniMax Code
+- Isometric SVG figures assembled from dozens of small, individually shaded, depth-sorted parts
+- Optional WebGL shaders for flames, exhaust, water, caustics, and lamp light
+- Experimental 3D mode for parts that turn, flex, and break away in true 3D
+- Geometry audit, headless-Chrome screenshots, and line-end checks for self-verification
+- Output as standalone HTML, a single SVG, React/Next.js components, or A4 PDF sheets
+
+Note: Anatomy produces presentation-ready isometric engineering illustrations rather than native CAD geometry; it provides no CAD kernel and no STEP/DXF import or export.
+
+#### Inkworks
+
+https://github.com/Moh4696/inkworks-skill
+
+An agent skill that builds interactive 3D "how it works" pages for machines and mechanisms, drawn in the style of an engineering sheet.
+
+Key Features
+
+- Each mechanism is a single file holding geometry, closed-form kinematics, phase text, labels, and readouts
+- All motion derives from one driver angle, so pause, step-by-phase, slow motion, and chart scrubbing stay exact
+- Overview sheet with drawing border, phase panel, gauges, cycle chart, and title block, plus an embeddable figure layout
+- Engine-drawing style kit built on three.js primitives: ink outlines, toon parts, hidden-line ghosts, particles, gears, and springs
+- Worked engine and pump examples, a Playwright control smoke test, and frame-exact 60 fps walkthrough recording tools
+- Installs through the skills CLI or as a Claude Code / Codex plugin; works with Claude Code, Codex, Cursor, Gemini CLI, and OpenCode
+
+Note: Inkworks produces code-driven 3D mechanism animations and engineering-drawing-style pages rather than native CAD geometry; it provides no CAD kernel and no STEP/DXF import or export.
 
 ---
 

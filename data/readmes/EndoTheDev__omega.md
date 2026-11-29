@@ -10,7 +10,7 @@ omega is an AI assistant that reads files, runs
 commands, and edits code. It talks to LLM providers (Ollama, OpenAI,
 Anthropic) and streams responses in real time. Single binary, three
 faces: a plain CLI agent loop (first run walks you through setup), a
-served webui, and a native desktop app for Windows - persistent
+served webui, and a native desktop app for Windows and macOS - persistent
 sessions, context compaction and the in-process module system in all
 three. No screen furniture in
 the terminal: the browser, or the desktop window, is the app.
@@ -68,6 +68,14 @@ embedded) at [github.com/EndoTheDev/omega/releases](https://github.com/EndoTheDe
 Windows users can also grab the desktop zip from the same releases
 page - unpack it anywhere, run omega.exe, and the app window opens
 with tray control and the setup wizard on first run.
+
+Linux users take `omega-vX.Y.Z-linux_arm64-desktop.tar.gz` (arm64;
+`linux_amd64` for x86), unpack it, and run the bundled binary - the
+same window, tray, and settings as on Windows.
+
+The macOS desktop app builds (Apple Silicon, unsigned) and arrives in a
+coming release; today the darwin server archives ship as usual
+(`omega-vX.Y.Z-darwin_arm64.tar.gz`).
 
 ### Runtime layout & update
 

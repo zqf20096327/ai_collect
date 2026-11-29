@@ -224,3 +224,61 @@ one-time Sponsor tier.
 ## License
 
 MIT — see [LICENSE](LICENSE). © 2026 Priyanshu Kumar Thakur.
+
+## Case study
+
+**Problem.** Teams shipping LLM features need repeatable evidence that
+their model resists prompt injection, jailbreaks, system-prompt
+extraction, and data exfiltration — but most red-team tooling needs API
+keys, network access, and opaque scoring that cannot gate a CI pipeline.
+
+**Design decisions.**
+
+- **Offline mock mode first.** A built-in fake model exercises the full
+  pipeline with no network and no keys, so the kit, its detectors, and
+  your CI wiring can be validated before any real endpoint is touched.
+- **Transparent heuristic detectors.** Every probe carries deterministic
+  detection criteria mapped to the OWASP Top 10 for LLM Applications
+  (2025); a pass/fail can always be traced to the exact rule that fired.
+- **CI-native gating.** Pass-rate thresholds and baseline comparison
+  return meaningful exit codes, so a regression blocks a merge instead of
+  hiding in a dashboard.
+- **Zero runtime dependencies.** Python standard library only.
+
+**Threat model and scope.** The kit is for endpoints you own or are
+explicitly authorised to test. It sends evaluation prompts only; it does
+not extract real user data, and probe packs are curated for defensive
+measurement.
+
+**Test strategy.** 46 automated tests cover pack validation, detectors,
+scoring, baseline comparison, report rendering, and the offline mock
+pipeline. CI validates the bundled pack, enforces at least 75% coverage,
+and runs CodeQL on every push.
+
+**Measured outcomes.** The bundled core pack runs 26 curated probes in
+offline mock mode; see [`examples/sample-report.md`](examples/sample-report.md)
+for the exact scored output. Full test suite: 46 passed.
+
+**One-command setup.**
+
+```bash
+pip install -e . && python -m llm_redteam_kit validate packs/core.jsonl
+```
+
+## FAQ and troubleshooting
+
+**How do I verify my install?** Run the test suite: `python -m pytest -q`.
+Every push runs the same suite in CI plus CodeQL and a lint gate. CI enforces the coverage gate stated above (75% minimum).
+
+**A check fails locally but passes in CI (or the reverse).** Confirm
+you are on a supported runtime version, reinstall dependencies from a
+clean environment, and re-run. If it still differs, open a bug report
+with the exact command and output.
+
+**What scope is this tool for?** Authorised testing and research on
+systems you own or have written permission to test. The case study
+above states the exact scope boundary; nothing outside it is
+supported.
+
+**Where do I report a problem?** Use the issue templates in this
+repository. Security issues follow `SECURITY.md`.

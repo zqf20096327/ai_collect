@@ -26,7 +26,7 @@ To install and run Markup locally:
 1. Run the web app and API: `pnpm dev` and `pnpm dev:api`
 1. Open Markup in your web browser at `http://localhost:3000`
 
-To use AI suggestions, open a workspace, click **Configure AI**, and pick Claude or OpenAI (or **Custom** for a local / OpenAI-compatible server). Highlighting text in the annotate view will suggest an entity and attributes. The **Suggested** tab asks the same model for document-level annotations you can accept or dismiss.
+To use AI suggestions, open a workspace, click **Configure AI**, and pick Claude or OpenAI (or **Custom** for a local / OpenAI-compatible server). Once an API key is entered, the model picker loads the provider's current models live (newest first), so new models show up without updating Markup; you can also type any model ID. There is no built-in model list: the model picker stays locked until the provider accepts the key and returns its models, and a rejected key cannot be saved. A saved key is shown by its last four characters and can be replaced or removed from the same dialog; removing it on Claude or OpenAI turns AI off for the workspace. Highlighting text in the annotate view will suggest an entity and attributes. The **Suggested** tab asks the same model for document-level annotations you can accept or dismiss.
 
 # Custom AI endpoints
 
@@ -84,12 +84,14 @@ Examples:
 
 | Provider | Base URL | Model | API key |
 |---|---|---|---|
-| Claude | `https://api.anthropic.com/v1` | `claude-sonnet-5` | `sk-ant-...` |
-| OpenAI | `https://api.openai.com/v1` | `gpt-5.6-sol` | `sk-...` |
+| Claude | `https://api.anthropic.com/v1` | `claude-sonnet-5-5` | `sk-ant-...` |
+| OpenAI | `https://api.openai.com/v1` | `gpt-6.2-sol` | `sk-...` |
 | Ollama (Custom) | `http://127.0.0.1:11434/v1` | `llama3.2` | blank or any placeholder |
 | Single-model proxy (Custom) | `https://your-proxy.example` | blank | blank, or Bearer token if you require auth |
 
 A local or private endpoint with no model name and no key is valid: set only the base URL.
+
+Model suggestions come from `GET {baseUrl}/models` (for Claude, the native Models API). On **Custom**, the refresh button in the Model field loads them on demand; servers without that endpoint still work, you just type the model name.
 
 # Deploy
 

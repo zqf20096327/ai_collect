@@ -64,6 +64,9 @@
       - [CSOD10K for Condition-Constrained SOD](#csod10k-for-condition-constrained-sod)
       - [MAS3K for Marine Animal Segmentation](#mas3k-for-marine-animal-segmentation)
       - [RMAS for Marine Animal Segmentation](#rmas-for-marine-animal-segmentation)
+      - [UFO-120](#ufo-120)
+      - [USIS10K](#usis10k)
+      - [USIS16K](#usis16k)
     - [Dichotomous Image Segmentation](#dichotomous-image-segmentation)
       - [DIS5K](#dis5k)
     - [High-Resolution Saliency](#high-resolution-saliency)
@@ -162,6 +165,11 @@
       - [Object Extraction Dataset](#object-extraction-dataset)
       - [Clothing Co-Parsing (CCP) Dataset](#clothing-co-parsing-ccp-dataset)
       - [People segmentation dataset](#people-segmentation-dataset)
+    - [Underwater Semantic Segmentation](#underwater-semantic-segmentation)
+      - [SUIM](#suim)
+    - [Underwater Instance Segmentation](#underwater-instance-segmentation)
+      - [UIIS](#uiis)
+      - [UIIS10K](#uiis10k)
   - [Matting](#matting)
     - [alphamatting.com](#alphamattingcom)
     - [Composition-1k: Deep Image Matting](#composition-1k-deep-image-matting)
@@ -926,6 +934,51 @@ RMAS 是一个真实世界海洋动物分割数据集，包含 3,014 张水下�
 
 </details>
 
+#### UFO-120
+
+* Paper: [Simultaneous Enhancement and Super-Resolution of Underwater Imagery for Improved Visual Perception](https://arxiv.org/abs/2002.01155) (RSS 2020)
+* Project: [https://irvlab.cs.umn.edu/projects/deep-sesr](https://irvlab.cs.umn.edu/projects/deep-sesr) / [https://github.com/xahidbuffon/Deep-SESR](https://github.com/xahidbuffon/Deep-SESR)
+* Download: See the [official dataset page](https://irvlab.cs.umn.edu/resources/ufo-120-dataset).
+
+UFO-120 is an underwater dataset built for simultaneous enhancement and super-resolution, and it also ships human-annotated saliency maps. It contains 1,500 paired samples for training/validation and 120 paired samples for testing. Each sample includes a high-resolution clean image (640 × 480), a low-resolution distorted input, and a ground-truth saliency mask of salient foreground pixels, so it can also be used to train or evaluate underwater saliency prediction models.
+
+<details>
+<summary>中文介绍</summary>
+
+UFO-120 是一个面向水下图像增强与超分辨率联合任务构建的数据集，同时提供人工标注的显著性图。它包含 1,500 对训练/验证样本和 120 对测试样本。每个样本包括高分辨率清晰图像（640 × 480）、低分辨率退化输入以及显著前景像素的真值掩码，因此也可用于训练或评估水下显著性预测模型。
+
+</details>
+
+#### USIS10K
+
+* Paper: [Diving into Underwater: Segment Anything Model Guided Underwater Salient Instance Segmentation and A Large-scale Dataset](https://arxiv.org/abs/2406.06039) (ICML 2024)
+* Project: [https://github.com/LiamLian0727/USIS10K](https://github.com/LiamLian0727/USIS10K)
+* Download: See the [official repository](https://github.com/LiamLian0727/USIS10K) for Baidu Netdisk, Google Drive, and [Hugging Face](https://huggingface.co/datasets/LiamLian0727/USIS10K) links.
+
+USIS10K is a large-scale underwater salient instance segmentation dataset containing 10,632 images with pixel-level salient instance masks from diverse underwater scenes. It covers 7 categories: fish, coral reefs, underwater plants, human divers, robots, underwater ruins, and seafloor reefs. The data are split 7:1.5:1.5 into training, validation, and test sets, and the annotations are released in COCO-style format in both class-agnostic and multi-class versions.
+
+<details>
+<summary>中文介绍</summary>
+
+USIS10K 是一个大规模水下显著实例分割数据集，包含 10,632 张来自多样水下场景、带有像素级显著实例掩码的图像。数据涵盖鱼类、珊瑚礁、水下植物、潜水员、机器人、水下遗迹和海底礁石 7 个类别。数据按 7:1.5:1.5 划分为训练集、验证集和测试集，标注以 COCO 格式发布，并提供类别无关与多类别两个版本。
+
+</details>
+
+#### USIS16K
+
+* Paper: [USIS16K: High-Quality Dataset for Underwater Salient Instance Segmentation](https://arxiv.org/abs/2506.19472) (arXiv 2025)
+* Project: [https://github.com/LinHong-HIT/USIS16K](https://github.com/LinHong-HIT/USIS16K)
+* Download: See the Google Drive link in the [official repository](https://github.com/LinHong-HIT/USIS16K).
+
+USIS16K is a high-quality underwater salient instance segmentation dataset with 16,151 high-resolution images covering 158 object categories grouped into 11 super-categories. Each image is annotated with bounding boxes, pixel-level salient object masks, instance-level masks, and category labels, and eye-tracking gaze data were used to decide which objects are salient. It comes from the same group as USOD10K and is intended for academic research only.
+
+<details>
+<summary>中文介绍</summary>
+
+USIS16K 是一个高质量水下显著实例分割数据集，包含 16,151 张高分辨率图像，覆盖 158 个目标类别，并归为 11 个超类。每张图像都标注了边界框、像素级显著目标掩码、实例级掩码和类别标签，并借助眼动注视数据确定哪些目标是显著的。该数据集与 USOD10K 出自同一团队，仅限学术研究使用。
+
+</details>
+
 ### Dichotomous Image Segmentation
 
 #### DIS5K
@@ -1346,27 +1399,4 @@ We assembled a Multi-Salient-Object (MSO) dataset. Images of the MSO dataset are
 * Project:
   * [https://github.com/Kinpzz/MSRNet-CVIU](https://github.com/Kinpzz/MSRNet-CVIU)
 * Download:
-  * Baidu Pan: [https://pan.baidu.com/s/1O6ueVp2VZKRONxy0iboMzg](https://pan.baidu.com/s/1O6ueVp2VZKRONxy0iboMzg) (159u)
-  * Google Drive: [https://drive.google.com/file/d/1tM_7IlDcQkqWB44kcZluJuiPd-Dnnw8k/view?usp=sharing](https://drive.google.com/file/d/1tM_7IlDcQkqWB44kcZluJuiPd-Dnnw8k/view?usp=sharing)
-
-To promote the study of this problem, we built a new dataset with pixel-wise salient instance annotations in our preliminary version. This new dataset contains 1000 images that are mostly from existing datasets for salient region detection, including ECSSD (Yan et al., 2013), DUT-O (Yang et al., 2013), HKU-IS (Li and Yu, 2015), and MSO (Zhang et al., 2016) datasets. High-quality pixel-wise salient instance labeling and salient object contour are provided for each image. The dataset is divided into three parts, including 500 images for training, 200 images for validation, and 300 images for testing.
-In this paper, we further extend the scale of the existing dataset with more challenging samples for salient instance segmentation. In order to distinguish between the dataset in the preliminary version of this paper and the extended dataset in this paper, we name the former **ILSO-1K** and the latter **ILSO-2K**.
-For ILSO-2K, we collected another 1,246 noncopyrighted images from the Internet, most of which contain multiple salient object instances, complex background, or low color contrast. To reduce the label inconsistency, we asked three people to annotate the salient regions with different instance IDs in all selected images using a custom-designed interactive segmentation tool. Only the images with consistent salient instances labeling by all the three annotators are remained. Based on the high-quality salient instance segmentation labels, we can generate the salient instance contours for each image. In the end, another 1000 images with pixel-wise salient object instance labels as well as salient object contour labels are produced to extend the salient instance dataset. The new 1000 images are also randomly divided into three parts, including 500 images for training, 200 images for validation, and 300 images for testing.
-In summary, the combination of these new 1000 images and ISLO-1K becomes our new dataset ILSO-2K, which in total has 1000 images for training, 400 images for validation, and 600 images for testing. Moreover, the number of images that have more
-than 4 salient object instances in the extended 1000 images (173) is larger than that in ILSO-1K (98), which indicates the increment of difficulty in the extended dataset ILSO-2K.
-
-<details>
-<summary>中文介绍</summary>
-
-为了促进这个问题的研究，我们在初步版本中构建了一个带有像素级显著实例注释的新数据集。这个新数据集包含 1000 张图像，大部分来自用于显著区域检测的现有数据集，包括 ECSSD (Yan et al., 2013)、DUT-O (Yang et al., 2013)、HKU-IS (Li and Yu, 2015) 和 MSO (Zhang et al., 2016) 数据集。为每个图像提供高质量的逐像素显著实例标记和显著对象轮廓。数据集分为三部分，其中500张图像用于训练，200张图像用于验证，300张图像用于测试。
-在本文中，我们进一步扩展了现有数据集的规模，使用更具挑战性的样本来进行显著实例分割。为了区分本文初步版本中的数据集和本文中的扩展数据集，我们将前者命名为**ILSO-1K**，后者命名为**ILSO-2K**。
-对于 ILSO-2K，我们从互联网上收集了另外 1,246 张无版权图像，其中大多数包含多个显著对象实例、复杂背景或低颜色对比度。为了减少标签不一致，我们要求三个人使用定制设计的交互式分割工具，在所有选定图像中用不同实例 ID 注释显著区域。仅保留由所有三个注释者标记的具有一致显著实例的图像。基于高质量的显著实例分割标签，我们可以为每个图像生成显著实例轮廓。最后，生成另外 1000 个具有逐像素显著对象实例标签以及显著对象轮廓标签的图像，以扩展显著实例数据集。新的1000张图像也被随机分为三部分，其中500张图像用于训练，200张图像用于验证，300张图像用于测试。
-总之，这些新的 1000 张图像和 ISLO-1K 的组合成为我们的新数据集 ILSO-2K，其中总共有 1000 张图像用于训练，400 张图像用于验证，600 张图像用于测试。此外，图像数量越多
-扩展的 1000 个图像中超过 4 个显著对象实例（173）比 ILSO-1K 中的显著对象实例（98）大，这表明扩展数据集 ILSO-2K 中的难度增加。
-
-</details>
-
-#### HS-SOD
-
-* Paper: [Hyperspectral Image Dataset for Benchmarking on Salient Object Detection](https://arxiv.org/abs/1806.11314)
-* Project: [https://github.co
+  * Baidu Pan: [https://

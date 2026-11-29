@@ -19,7 +19,7 @@
 [Quick start](#quick-start) ·
 [Tutorial](docs/tutorial/tutorial.en.md) ·
 [Documentation](#documentation) ·
-[Roadmap](ROADMAP.md) ·
+[Roadmap](internal/ROADMAP.md) ·
 [中文](docs/README.cn.md)
 
 </div>
@@ -73,15 +73,14 @@ Fit a line by gradient descent. `grad(loss)` is not a library call evaluated ste
 import { grad } from autodiff
 
 with <w: float>
-func loss(x: float, y: float): float {
+func loss(x: float, y: float) => float {
     let e = w * x - y
     return e * e
 }
 
-func main(): int sync {
+func main() sync {
     let fitted = loop w = 0.0 for i in 0..100 do w - 0.01 * grad(loss)<w>(3.0, 6.0)
     println(fitted)                  // close to 2.0
-    return 0
 }
 ```
 
@@ -89,9 +88,9 @@ The words after the file name are the passes to run, in order:
 
 ```bash
 camel fit.cml                        # run on the node VM
-camel fit.cml std::gir               # print the graph (Graphviz DOT) instead of running
+camel fit.cml std::gir std::nop      # print the graph (Graphviz DOT) instead of running
 camel fit.cml std::macro std::opt std::jit   # expand grad, optimize, run with the JIT
-camel fit.cml std::cxx::saturate std::gir    # keep every equivalent form and draw them side by side
+camel fit.cml std::cxx::saturate std::gir std::nop   # keep every equivalent form and draw them side by side
 ```
 
 Optimizations are written in Camel too. A law is stated once, for every type that satisfies its condition:
@@ -143,9 +142,8 @@ Put `out/latest/bin` on your `PATH` and set `CAMEL_HOME` to `out/latest`. CI bui
 ### Hello, Camel
 
 ```camel
-func main(): int sync {
+func main() sync {
     println('Hello, Camel!')
-    return 0
 }
 ```
 
@@ -188,7 +186,7 @@ A failure arrives as a `camel.CamelError` carrying the diagnostic and its locati
 
 ## Status
 
-Camel is under active development and has not reached 1.0. The language changes without compatibility shims: when a spelling is replaced, the old one is simply gone. Release notes are in [changes.log](changes.log), and the plan is in the [roadmap](ROADMAP.md).
+Camel is under active development and has not reached 1.0. The language changes without compatibility shims: when a spelling is replaced, the old one is simply gone. Release notes are in [CHANGELOG.md](CHANGELOG.md), and the plan is in the [roadmap](internal/ROADMAP.md).
 
 ## Contributing
 

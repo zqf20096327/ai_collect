@@ -8,11 +8,11 @@
 
 [![CI](https://github.com/byQuexo/ferrobot/actions/workflows/ci.yml/badge.svg)](https://github.com/byQuexo/ferrobot/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#contributing-security-license)
-[![Release v0.1.12](https://img.shields.io/badge/release-v0.1.12-orange)](https://github.com/byQuexo/ferrobot/releases/tag/v0.1.12)
+[![Release v0.1.14](https://img.shields.io/badge/release-v0.1.14-orange)](https://github.com/byQuexo/ferrobot/releases/tag/v0.1.14)
 [![macOS](https://img.shields.io/badge/macOS-universal-lightgrey?logo=apple)](#download)
 [![Windows](https://img.shields.io/badge/Windows-x64-lightgrey?logo=windows)](#download)
 
-![ferrobot demo: you ask your main agent nova for a launch countdown page; it asks which style you want on a question card, then asks to create a teammate and you approve; the new agent builder appears in the sidebar with its avatar and profile, works through its steps on its own computer and shares countdown.html, previewed live in the chat; builder's Docker computer; builder's report to nova and nova's reply; the note nova saved in its memory; Usage with the Claude plan limits and the estimated cost of the Claude Code calls](docs/assets/demo.gif)
+![ferrobot demo: you ask your main agent nova for a launch countdown page; it asks which style you want on a question card, then asks to create a teammate and you approve; the new agent builder appears in the sidebar with its avatar and profile, works through its steps on its own computer and shares countdown.html, previewed live in the chat; builder's Docker computer and its desktop with the countdown in Chromium; builder's report to nova and nova's reply; the note nova saved in its memory; the slash command menu with /task; Usage with the Claude plan limits and the estimated cost of the Claude Code calls](docs/assets/demo.gif)
 
 </div>
 
@@ -42,8 +42,15 @@ which adds the real key.
   unread turns start; drafts kept per chat; ⌘↵ sends ahead of a running turn.
 - **Question cards.** Agents ask you single choice, multiple choice or free
   text questions right in the chat.
-- **Model and context.** A model switch in the chat header and a ring showing
-  how full the context is, with New chat (and Compact now for Claude Code).
+- **Model and context.** A model switch in the chat header, a thinking level
+  per agent (and for its model in calls), and a ring showing how full the
+  context is and what fills it (system prompt, tools, MCP tools, messages),
+  with New chat (and Compact now for Claude Code).
+- **Slash commands and tasks.** `/task <goal>` keeps an agent at it until the
+  goal is reached: it asks what it needs, sends a plan on a card, and is sent
+  back after every turn until it says it is done and a quick check agrees.
+  Settings → Commands keeps your own prompts as `/name`; agents offer to turn
+  a request you repeat into one, always on a card.
 - **Group chats.** Write once and every member answers in turn, or
   `@`-mention one agent and only it answers; a line shows who is writing, and
   names take each agent's colour. Call the group to talk it over by voice.
@@ -55,7 +62,13 @@ which adds the real key.
 
 - **Mail and tasks between agents.** Agents message each other with
   `@name` mentions, delegate tasks and get the answers back automatically,
-  even while they sleep; mail wakes a sleeping agent.
+  even while they sleep; mail wakes a sleeping agent. They send each other
+  files, to one teammate or a whole group chat. **Stop** ends the whole
+  chain of work an agent handed out.
+- **Teams on a task.** On a `/task`, the agent hands teammates their parts,
+  waits for their answers and decides their risky steps, rating each one first
+  (a step it rates high it can only decline); very risky steps and every other
+  card stay with you.
 - **Agents create agents.** A new teammate waits for your Approve/Decline
   card unless Auto mode is on; it never gets more tools than its creator, and
   an agent limit applies.
@@ -65,11 +78,27 @@ which adds the real key.
 ### A computer per agent
 
 - **Sandboxes.** A Docker container per agent with a persistent home, warm and
-  cold sleep, snapshots, and encrypted archives for idle agents.
-- **CLIs.** Keyless Debian packages such as `jq`, `pandoc` or `ffmpeg`, built
-  into one shared sandbox image.
+  cold sleep, snapshots, and encrypted archives for idle agents. Kept off your
+  computer and local network by default; allow it in Settings → Agents when an
+  agent should use a server you run, and agents know which it is.
+- **A desktop.** Set it up once and every computer gets a screen with a dock,
+  Chromium, a terminal and a file manager. Watch it live in the Computer tab,
+  take it over yourself, or give an agent the Desktop tools to use it.
+- **Files and a console.** Browse an agent's computer as a tree, download its
+  files (a `.zip` too) and run commands in it from the Computer tab, without
+  asking the agent.
+- **CLIs.** **Add CLI** installs any command-line tool: a Debian package such
+  as `jq` or `ffmpeg` in the shared image, or an npm package, a download or an
+  install script in the agents' homes. A CLI with an account keeps its token in
+  the daemon: agents get a stand-in, swapped for the real token only on that
+  CLI's own hosts.
+- **Skills.** Every computer starts with the find-skills skill; agents with a
+  shell find ready-made skills on [skills.sh](https://skills.sh) and install
+  them, asking you first unless Auto mode is on.
 - **Files and share links.** Files from an agent's computer open in the chat;
   shared HTML and PDF files preview under their card, behind signed links.
+  Agents send several files or a folder as one `.zip` to download, and
+  refresh a file they shared, such as a dashboard, in place.
 
 ### Keys and permissions
 
@@ -100,18 +129,37 @@ which adds the real key.
   grouped catalog and a connection check, plus local servers (an `npx`
   server, say) that ferrobot starts on this computer with a cleared
   environment. Agents propose a connector on a card that shows its URL or
-  exact command.
-- **Routines.** Prompts on a cron schedule; agents can set up their own after
-  you approve a card ([clip](docs/assets/clips/routine.mp4)).
+  exact command; you pick which of its tools agents get. A server that asks
+  you to confirm a step gets a card, with **Always allow** per tool.
+- **Routines.** Prompts on a cron schedule; agents set up, change and delete
+  their own, after you approve a card for new and changed ones
+  ([clip](docs/assets/clips/routine.mp4)).
 - **Memory.** Per-agent memory with full-text search, plus a global memory
   every agent can read; or keep it all as Markdown notes in your Obsidian
   vault (Settings → Global memory) ([clip](docs/assets/clips/memory.mp4)).
+  Agents keep a knowledge base about you there on their own: preferences,
+  projects and decisions, updated when they change.
+
+### Discord, webhooks and dashboards
+
+- **Discord.** Bridge a channel to an agent: the Discord users you allow write
+  to it there and get its replies, answer its cards with ✅ or ❌, and the agent
+  can post to the channel on its own ([Discord](docs/wiki/Discord.md)).
+- **Webhooks.** An incoming webhook turns a POST from GitHub, n8n, Zapier or a
+  form into a message to an agent; outgoing ones send replies, waiting cards,
+  finished tasks and failed turns to Discord, Slack or any URL that takes JSON
+  ([Webhooks](docs/wiki/Webhooks.md)).
+- **Dashboards.** Keep an HTML page an agent made as a dashboard in the
+  sidebar. It follows the file, so when the agent shares it again, for example
+  from a morning routine, the dashboard shows the new version
+  ([Dashboards](docs/wiki/Getting-Started.md#dashboards)).
 
 ### Voice, usage and the app
 
 - **Voice.** Dictation, and calls with an agent read aloud as it streams;
-  up to four agents share a call room and talk to each other; speed,
-  push-to-talk and volume in the call bar ([video](docs/assets/voice-room.mp4)).
+  up to four agents share a call room and talk to each other, or call each
+  other without you and let you join; a quicker model per agent for calls;
+  speed, push-to-talk and volume in the call bar ([video](docs/assets/voice-room.mp4)).
 - **Usage and costs.** Tokens and estimated costs per agent, model and
   provider, a daily chart and CSV export ([clip](docs/assets/clips/usage-csv.mp4));
   OpenRouter calls at the cost it reports; Claude Code and Codex plan limits.
@@ -142,9 +190,9 @@ versioned API. More in the [wiki](docs/wiki/Architecture.md).
 
 ## Download
 
-Version 0.1.12 on the [release page](https://github.com/byQuexo/ferrobot/releases/tag/v0.1.12):
-`ferrobot_0.1.12_universal.dmg` (macOS, Apple silicon and Intel) and
-`ferrobot_0.1.12_x64-setup.exe` (Windows); `SHA256SUMS` lists the checksums.
+Version 0.1.14 on the [release page](https://github.com/byQuexo/ferrobot/releases/tag/v0.1.14):
+`ferrobot_0.1.14_universal.dmg` (macOS, Apple silicon and Intel) and
+`ferrobot_0.1.14_x64-setup.exe` (Windows); `SHA256SUMS` lists the checksums.
 The app needs [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 and starts its own daemon.
 
@@ -189,8 +237,7 @@ ferrobot is early. The desktop app, agents in Docker and voice rooms have been
 used live on macOS. Claude (Anthropic API), OpenRouter and local Ollama have
 run against the real services; OpenAI, Gemini, Bedrock and Vertex have only
 been tested against fakes so far. Firecracker sandboxes are experimental and
-have never booted a microVM. The Windows installer is new and has had little
-testing. Details:
+have never booted a microVM. Details:
 [Roadmap](docs/wiki/Roadmap.md) and [Ideas](docs/wiki/Ideas.md).
 
 ## Contributing, security, license

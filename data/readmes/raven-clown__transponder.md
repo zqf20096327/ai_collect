@@ -16,7 +16,7 @@
 
 </div>
 
-**An LLM gateway that knows who is spending what.** One Go binary in front of OpenAI, Anthropic, Gemini, Ollama and a dozen more. It speaks the OpenAI and Anthropic APIs, falls back across providers, signs people in with your own OIDC provider, counts tokens and cost per user, team and key, and enforces budgets that hold across replicas. Every feature is free, under Apache-2.0.
+**An LLM gateway that knows who is spending what.** One Go binary in front of OpenAI, Anthropic, Gemini, GitHub Models, Together AI, Moonshot AI (Kimi), Ollama and a dozen more. It speaks the OpenAI and Anthropic APIs, falls back across providers, signs people in with your own OIDC provider, counts tokens and cost per user, team and key, and enforces budgets that hold across replicas. Every feature is free, under Apache-2.0.
 
 <p align="center">
   <a href="demo/README.md"><img src="demo/dashboard.jpg" alt="The Grafana dashboard of the demo: requests per second by endpoint and status, added latency percentiles, tokens and cost by model, fallbacks between providers, and refused calls by reason." width="100%"></a>
@@ -201,6 +201,8 @@ flowchart TB
 | Anthropic `anthropic` | `anthropic` | `https://api.anthropic.com/v1` | yes | URL, inline | no | no |
 | Google Gemini API `gemini` | `gemini` | `https://generativelanguage.googleapis.com/v1beta` | yes | inline | yes | no |
 | Ollama `ollama` | `openai` | `http://localhost:11434/v1` | yes | URL, inline | yes | yes |
+| Moonshot AI (Kimi) `moonshot` | `openai` | `https://api.moonshot.ai/v1` | yes | URL, inline | yes | yes |
+| GitHub Models `github` | `openai` | `https://models.github.ai/inference` | yes | URL, inline | yes | yes |
 | vLLM `vllm` | `openai` | `http://localhost:8000/v1` | yes | URL, inline | yes | yes |
 | llama.cpp server `llamacpp` | `openai` | `http://localhost:8080/v1` | yes | URL, inline | yes | yes |
 | LM Studio `lmstudio` | `openai` | `http://localhost:1234/v1` | yes | URL, inline | yes | yes |
@@ -214,12 +216,13 @@ flowchart TB
 | Groq `groq` | `openai` | `https://api.groq.com/openai/v1` | yes | URL, inline | yes | yes |
 | Cerebras `cerebras` | `openai` | `https://api.cerebras.ai/v1` | yes | URL, inline | yes | yes |
 | SiliconFlow `siliconflow` | `openai` | `https://api.siliconflow.com/v1` | yes | URL, inline | yes | yes |
+| Together AI `together` | `openai` | `https://api.together.xyz/v1` | yes | URL, inline | yes | yes |
 | built-in test provider `echo` | none | built in | no | ignored | yes | no |
 
 - Every type serves chat, plain and streamed. A test builds every registered provider type and checks this table against what its adapter does, so the table cannot fall behind the code.
 - *Dialect* is the API the provider speaks. A caller of the same dialect is passed through with only `model` changed; any other is translated. `/v1/responses` goes only to `openai`-dialect targets.
 - *Embeddings* and *Responses API* say what transponder sends; whether a server has that endpoint is up to it. A target that answers 404, 405 or 501 to `/v1/responses` is skipped.
-- `base_url` overrides the default for any type: a self-hosted NIM is usually `http://localhost:8000/v1`, SiliconFlow in China is `https://api.siliconflow.cn/v1`, and Cloudflare is your gateway's compatibility endpoint, `https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/compat`. llama.cpp's server listens on 8080 by default, as transponder does, so on one host move one of them.
+- `base_url` overrides the default for any type: a self-hosted NIM is usually `http://localhost:8000/v1`, SiliconFlow in China is `https://api.siliconflow.cn/v1`, Moonshot AI in China is `https://api.moonshot.cn/v1`, and Cloudflare is your gateway's compatibility endpoint, `https://gateway.ai.cloudflare.com/v1/<account_id>/<gateway_id>/compat`. llama.cpp's server listens on 8080 by default, as transponder does, so on one host move one of them.
 - Local types (`ollama`, `vllm`, `llamacpp`, `lmstudio`, `echo`) count as free in usage records. Prices for the others are in [`internal/pricing/prices.yaml`](internal/pricing/prices.yaml); a model without a price is recorded as unpriced and counted in `transponder_unpriced_requests_total`.
 
 Missing one? A provider that speaks the OpenAI API is a twenty-line package and one line in the registry: see [Add a provider](docs/architecture.md#add-a-provider).
@@ -707,6 +710,7 @@ limits:
 - The schema is created and migrated at start. Replicas that start together take a lock, so each migration runs once.
 - API keys and usage records are shared: a key made on one replica works on all of them, and the first replica to start prints the one-time admin key.
 - Migrations only add tables and columns, and removals come in a later release, so replicas on the old and the new version can run side by side during a rolling update.
+- To drop no calls while a replica stops, set `settings.shutdown_delay` (such as `5s`) a little above how long your load balancer takes to remove an unready replica. On a stop signal `/readyz` then answers 503 `{"status":"draining"}` while calls are still served for that long, and only then does the listener close. `/healthz` stays 200, so the process is not restarted meanwhile. In Kubernetes, keep the delay plus 10 seconds under `terminationGracePeriodSeconds`.
 - Budgets, token allowances, rates and concurrency caps are counted in Postgres, shared by every replica. Each reservation is one atomic statement, so two replicas cannot both take the last of a budget. The first replica to start fills the counters from this month's usage once. This adds a few short queries to each limited call; `limits.store: memory` keeps the counters in each process instead, for a single replica.
 - A change to the runtime config reaches every replica within 2 seconds, without a restart: each replica checks a version number in the database every 2 seconds and, when it moved, loads the whole config again and swaps it in. If the new config does not load, the old one keeps serving and the error is logged. Calls already running finish on the config they started with.
 - A concurrency slot belongs to the replica that took it. If that replica dies, its slots free themselves within 30 seconds.
@@ -744,6 +748,7 @@ ops_listen_addr: ":9464"
 | `transponder_request_duration_seconds` | `endpoint`, `route` | Histogram of the time from the request arriving to the last byte of the answer, streams included. |
 | `transponder_inflight_requests` | | Requests being served now. |
 | `transponder_limited_total` | `reason` | Requests refused by a limit or a budget: `rate_limited`, `concurrency_limited`, `quota_exceeded`, `budget_exceeded`, `input_too_large`. |
+| `transponder_auth_refused_total` | `reason` | Credentials refused: `missing`, `unknown_key`, `disabled_key`, `expired_key`, `bad_token`, `wrong_issuer`, `wrong_audience`, `expired_token`. Every reason is 0 from the start. No label holds a key, a user or a token. |
 | `transponder_events_dropped_total` | `sink` | Usage records that could not be written (`sql`) and spans that could not be exported (`otlp`). |
 | `transponder_tokens_total` | `direction`, `provider`, `model` | Tokens used. `direction` is `input`, `output`, `cache_read`, `cache_write` or `reasoning`. |
 | `transponder_cost_usd_total` | `provider`, `model` | Cost in US dollars. |

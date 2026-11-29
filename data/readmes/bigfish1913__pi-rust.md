@@ -234,6 +234,9 @@ bytes after the response starts. Every non-empty chunk resets the idle timer,
 including SSE keepalives and partial frames. A stalled stream produces a
 retryable error; the configured retry policy controls whether it is retried.
 Healthy streams may run longer than the idle timeout, up to the total deadline.
+For HTTP error responses, rpi keeps up to 16 KiB of the body for diagnostics.
+If the error body stalls, rpi reports the original status and any text received
+within that limit.
 Use `--stream-idle-timeout 0` to disable the idle timer. You can also set
 `"streamIdleTimeout": 300` (seconds) in `~/.rpi/agent/settings.json`; the CLI flag
 takes precedence. `httpIdleTimeout` only expires unused pooled connections and
@@ -332,7 +335,7 @@ Six crates sit outside that chain:
 | [`rpi-ai`](https://crates.io/crates/rpi-ai) | Provider-agnostic message, streaming and tool-schema types; Anthropic + OpenAI-compatible + `faux` providers |
 | [`rpi-runtime`](https://crates.io/crates/rpi-runtime) | Embeddable model catalog, credential resolution, model selection and execution bindings |
 | [`rpi-agent`](https://crates.io/crates/rpi-agent) | The agent loop: `AgentTool`, events, hooks, queues, cancellation |
-| [`rpi-tools`](https://crates.io/crates/rpi-tools) | `read`/`write`/`edit`/`bash` (+ `grep`, `find`, `ls`, `powershell`) and the `ExecutionEnv` seam |
+| [`rpi-tools`](https://crates.io/crates/rpi-tools) | `read`/`write`/`edit`/`bash`/`powershell` and the `ExecutionEnv` seam |
 | [`rpi-durable`](crates/rpi-durable) | Backend-independent checkpoint validation and assistant-progress projection; no tool execution or storage backend |
 | [`rpi-harness`](https://crates.io/crates/rpi-harness) | Session tree, JSONL persistence, compaction, crash recovery, the run loop |
 | [`rpi-tui`](https://crates.io/crates/rpi-tui) | Terminal UI primitives: components, layout, editor, transcript rendering |
@@ -579,7 +582,7 @@ machine. See [`docs/remote/user-guide.md`](docs/remote/user-guide.md).
 
 | | |
 | --- | --- |
-| Current release | **[0.32.0](https://github.com/bigfish1913/pi-rust/releases)** (eleven workspace crates, one shared version) |
+| Current release | **[0.33.0](https://github.com/bigfish1913/pi-rust/releases)** (eleven workspace crates, one shared version) |
 | Stability | `rpi-ai`, `rpi-agent`, `rpi-tools`, `rpi-harness`, `rpi-plugin-sdk` are the intended stable surface |
 | MSRV | 1.88 |
 | Platforms | Linux (GNU and musl), macOS, Windows (CI runs the suite on Linux) |
@@ -658,7 +661,7 @@ Join us to ask questions, share ideas and try early builds.
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://assets.bigfisharc.cn/images/support/weixin.png?date=2026-11-28"><img src="https://assets.bigfisharc.cn/images/support/weixin.png?date=2026-11-28" width="230" alt="WeChat group QR code"></a><br>
+      <a href="https://assets.bigfisharc.cn/images/support/weixin.png?date=2026-11-29"><img src="https://assets.bigfisharc.cn/images/support/weixin.png?date=2026-11-29" width="230" alt="WeChat group QR code"></a><br>
       <sub><b>WeChat</b> — Scan to join</sub>
     </td>
     <td align="center" width="50%">

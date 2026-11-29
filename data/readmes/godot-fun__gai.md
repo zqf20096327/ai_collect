@@ -21,7 +21,7 @@
 > **Memory** — a background agent curates `.memory/` during compaction, so the next session already knows your rules and goals.  
 > **Browser use** — open, observe, click, type, and screenshot real pages.  
 > **Local deployment** — the engine, runtimes, and GGUF models land in `.dependency/`; point chat at `127.0.0.1` and nothing leaves the machine.  
-> **MCP** — any server's tools join the same transcript, plus 36 asset skills and a portable `AGENTS.md`.
+> **MCP** — any server's tools join the same transcript, plus 40 skills (36 with bundled scripts) and a portable `AGENTS.md`.
 
 ## 🖼️ Look inside
 
@@ -81,30 +81,30 @@ ask    →    explore    →    search    →    edit    →    verify    →   
 
 ## 🧭 Project context
 
-Four workspace-root files can join a session, and each one has a toolbar toggle, so a single conversation can include or skip any of them:
+Four files can join a session, and each one has a toolbar toggle, so a single conversation can include or skip any of them. Three come from the opened workspace; the memory index comes from the app dir, because memory belongs to the app and no other project ships one:
 
 | File | What it adds |
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | Repository map, GDScript conventions, and testing rules — the agent's standing instructions for this project |
-| `SYSTEM.md` | Not shipped with the repo: create one to replace the generated system prompt — project root, Godot version, dependency paths, and OS facts — with your own text |
-| [`MEMORY.md`](MEMORY.md) | Index of the durable memory under `.memory/` — current task, rules, goals, relationships, past experiences; curated by a background agent during compaction |
-| [`SKILLS.md`](SKILLS.md) | Index of the asset skills in `.agents/skills/`, one line per skill pointing at its `SKILL.md` |
+| `SYSTEM.md` | Not shipped with the repo: create one to replace the generated system prompt — workspace path, Godot version, dependency paths, and OS facts — with your own text |
+| `.memory/` | Durable memory, one Markdown file per topic — created in the app dir on first run, indexed from each file's front matter, curated by a background agent during compaction |
+| [`.agents/skills/README.md`](.agents/skills/README.md) | Hand-written catalog of the skills — for people and other agents; the app builds its own index from the skill folders instead, grouped into `Workspace skills` then `Built-in skills` |
 
-`AGENTS.md`, `MEMORY.md`, and `SKILLS.md` are appended as extra context messages; `SYSTEM.md` is the only one that replaces the base prompt instead of adding to it.
+`AGENTS.md` is appended as an extra context message, together with two indexes the app generates itself: one from the skill folders under `.agents/skills/`, one from the memory files under `.memory/`; `SYSTEM.md` is the only one that replaces the base prompt instead of adding to it. `.memory/` is read from (and written in) the app dir only — switching workspace never changes it — and each generated row links the absolute file, since agent tool paths resolve against the workspace.
 
 Edit any of them and the next new session already sees the change — no app restart needed.
 
 ## 🎨 Beyond code: asset skills
 
-The agent also owns a library of **36 asset skills** — audio cleanup, image processing, video pipelines, storyboards, and TTS. Each is a folder with a `SKILL.md` the agent understands and an `.ai/` script the machine runs, reachable from chat, the CLI, and a typed node canvas.
+The agent also owns a library of **40 skills** (36 with bundled scripts) — audio cleanup, image processing, video pipelines, storyboards, and TTS. Each has a `SKILL.md` the agent understands and a `CLI.md` command reference; executable skills add a `scripts/` folder. All are reachable from chat, the CLI, and a typed node canvas.
 
 ```bash
-.dependency/python/python .ai/audio-to-wav/convert.py --audio path/to/audio.mp3
+.dependency/python/python .agents/skills/audio-to-wav/scripts/convert.py --audio path/to/audio.mp3
 ```
 
 ![GAI workflow editor](agent/asset/image/screenshot/workflow_1.png)
 
-Browse the [full catalog](SKILLS.md); details are in [`agent/app/workflow/README.md`](agent/app/workflow/README.md).
+Browse the [full catalog](.agents/skills/README.md); details are in [`agent/app/workflow/README.md`](agent/app/workflow/README.md).
 
 ## 🧱 The Godot framework
 
@@ -140,18 +140,17 @@ Copy `web/mcp.example.json` to `web/mcp.json`, list stdio or Streamable HTTP ser
 | --- | --- |
 | OpenCode | Use the included [`opencode.json`](opencode.json) |
 | DeepSeek / Codex | Native project-instruction and skill support |
-| Cursor | Copy `.agents/skills/` to `.cursor/skills/` |
-| Claude | Copy `AGENTS.md` to `CLAUDE.md`, then copy `.agents/skills/` to `.claude/skills/` |
+| Cursor | Copy the skill folders from `.agents/skills/` (skip `common/` and `fixtures/`) to `.cursor/skills/` |
+| Claude | Copy `AGENTS.md` to `CLAUDE.md`, then copy the skill folders from `.agents/skills/` (skip `common/` and `fixtures/`) to `.claude/skills/` |
 
 ## 🗺️ Repository map
 
 ```text
 agent/  desktop agent · editor · tools · MCP · local servers
 web/    Node.js browser + MCP gateway        cpp/   godot-cpp GDExtension
-cli/    skill command examples               zfoo/  reusable Godot framework
-.ai/    skill scripts                        .dependency/  isolated runtimes
-.agents/skills/  skill definitions           .memory/      durable agent memory
-SKILLS.md        skill index                 MEMORY.md     memory index
+zfoo/   reusable Godot framework              .dependency/  isolated runtimes
+.agents/skills/  skill definitions, docs, scripts   .memory/  durable memory, written on first run
+.agents/skills/README.md  skill index               (its *.md files are the generated index)
 test/   zfoo tests                           agent/test/   app tests
 .gai/        launcher data dir. cloud/ is Steam Cloud synced (sessions, note, model profiles,
              setting.config); cache/ app-wide caches; checkpoints/ shadow git repos; Godot/ the

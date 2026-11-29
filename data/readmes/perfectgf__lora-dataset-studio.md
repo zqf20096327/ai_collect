@@ -1,8 +1,15 @@
 # LoRA Dataset Studio V2
 
-**From one reference photo to a trained, ranked LoRA, on your own PC.**
+**One local studio for AI images and video: create, edit, upscale, animate and train, on your own PC.**
 
-LDS builds the dataset for you: it generates the shots your photos are missing, sorts a big image folder, cleans watermarks and writes the captions. It then trains the LoRA with [ai-toolkit](https://github.com/ostris/ai-toolkit) and renders your checkpoints side by side at the same seed, with votes and a face similarity ranking, so you can pick the best one. Character, style and concept LoRAs for Krea 2, FLUX.1, FLUX.2 Klein, Qwen-Image 2.1, Z-Image, SDXL and Anima. Free and local, with no account, in one browser tab: [ComfyUI](https://github.com/comfyanonymous/ComfyUI) runs behind it for local generation and checkpoint testing, without a node graph to wire.
+LDS puts the latest open image and video models behind one browser tab. [ComfyUI](https://github.com/comfyanonymous/ComfyUI) runs underneath, without a node graph to wire, and the models download from **Setup** and each plugin's preparation page.
+
+- **Create images** from a reference photo with Krea 2 Edit, FLUX.2 Klein and Qwen-Image 2.1 on your GPU, or with Gemini, ChatGPT and OpenRouter, then render prompt batches with your LoRAs.
+- **Create video**: MiniMax H3 clips from a start frame, up to 15 seconds, smoothed to twice the frame rate or re-rendered with DLSS 5 on Windows.
+- **Edit and enhance**: upscale and restore with SeedVR2 and Klein, cut out any subject with SAM 3.1, remove watermarks, and re-shoot a picture from another camera angle.
+- **Train your own models**: LDS builds the dataset from one photo or a big folder, writes the captions, trains the LoRA with [ai-toolkit](https://github.com/ostris/ai-toolkit) and ranks the checkpoints side by side, for Krea 2, FLUX.1, FLUX.2 Klein, Qwen-Image 2.1, Z-Image, SDXL and Anima.
+
+Free and local, with no account. The [member edition](#latest-member-updates) adds an H3 Image studio, character and face swaps in video and datasets, multi-subject scenes and more.
 
 [Install](#setup--install) · [Which GPU do I need?](#minimum-requirements) · [What it does](#what-it-does) · [Plugins](#plugins) · [Member edition](#latest-member-updates) · [Documentation](docs/README.md) · [Releases](https://github.com/perfectgf/lora-dataset-studio/releases) · [Discord](https://discord.gg/j6hnJBFtXE)
 
@@ -10,7 +17,7 @@ LDS builds the dataset for you: it generates the shots your photos are missing, 
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/screenshots/generate/generate-variations.png"><img src="docs/screenshots/generate/generate-variations.png" alt="Generation engines for LoRA dataset images" width="100%"></a><br><sub>Generation engines</sub></td>
+    <td width="50%" align="center"><a href="docs/screenshots/generate/generate-variations.png"><img src="docs/screenshots/generate/generate-variations.png" alt="Image generation engines in LoRA Dataset Studio" width="100%"></a><br><sub>Image generation engines</sub></td>
     <td width="50%" align="center"><a href="docs/screenshots/02-workspace.png"><img src="docs/screenshots/02-workspace.png" alt="LoRA dataset workspace" width="100%"></a><br><sub>Dataset workspace</sub></td>
   </tr>
 </table>
@@ -61,7 +68,7 @@ These floors come from a 24 GB reference card; training below 16 GB has not been
 
 ## What it does
 
-**81 tools, from a few pictures to a LoRA you can trust.** Each one works on its own, and they hand off to each other. The [feature reference](docs/guide/features.md) describes every one in detail.
+**81 tools for images, video and LoRAs, in one place.** Each one works on its own, and they hand off to each other: a generated picture becomes a video start frame, a dataset image or a training example. The [feature reference](docs/guide/features.md) describes every one in detail.
 
 [Build a dataset from one photo](#build-a-dataset-from-one-photo) (10) · [Sort a big folder with the Image Bank](#sort-a-big-folder-with-the-image-bank) (15) · [Curate, caption and clean](#curate-caption-and-clean) (8) · [Train without writing a config](#train-without-writing-a-config) (9) · [Pick the best checkpoint with evidence](#pick-the-best-checkpoint-with-evidence) (10) · [Keep control of your files](#keep-control-of-your-files) (7) · [Build video datasets (beta)](#build-video-datasets-beta) (22)
 
@@ -240,20 +247,26 @@ API providers apply their own billing and content policies. Model licenses also 
 
 ### Member plugins
 
-These plugins are delivered through the member catalog and require an active, linked **LDS Member** membership. Their cards list the included features, dependencies and preparation steps.
+These plugins are delivered through the member catalog and require an active, linked **LDS Member**, **New Releases** or **Full Catalogue** membership. Their cards list the included features, dependencies and preparation steps.
 
 | Plugin | Available version | What it adds |
 |---|---|---|
-| Dataset Pilot | **1.4.0** | Prepare independent face datasets from selected references with saved multi-engine recipes, identity and quality checks, framing balance, profile review, optional watermark repair and JoyCaption. Resume interrupted work and fill missing shots within the original budget. Completion rounds favor engines that produced usable images; near-identical compositions are set aside. Follow each identity's progress and choose which dataset to view. |
-| LoRA Manager | **1.8.2** | Manage and deploy training saves, merge weighted LoRAs, or bake LoRA/LoKr adapters into compatible base checkpoints, including H3 Image. Manage merged files and ComfyUI copies; the merge engine runs on the CPU. |
-| Civitai Studio | **1.1.2** | Prepare editable LoRA or checkpoint drafts with up to 20 matching Gallery examples, resume uploads, publish video checkpoints and stamp posted images with their LoRA name and strength. Example uploads omit embedded prompts, metadata and workflows. |
+| Dataset Pilot (Beta) | **1.5.0** | Prepare independent face datasets from selected references with saved multi-engine recipes, identity and quality checks, framing balance, profile review, optional watermark repair and JoyCaption. Resume interrupted work and fill missing shots within the original budget. Completion rounds favor engines that produced usable images; near-identical compositions are set aside. Follow each identity's progress and choose which dataset to view. A step waits by itself while a backup, a Bank copy or a training export is using the dataset. |
+| LoRA Manager | **1.9.1** | Manage and deploy training saves, import a `.safetensors` LoRA, merge weighted LoRAs, or bake LoRA/LoKr adapters into compatible base checkpoints, including H3 Image and fp8 or int8 bases. Manage merged files and ComfyUI copies; the merge engine runs on the CPU. |
+| Civitai Studio | **1.2.0** | Prepare editable LoRA or checkpoint drafts with up to 20 matching Gallery examples, resume uploads, publish video checkpoints and stamp posted images with their LoRA name and strength. Post a finished Test Studio clip to the page of its LoRA or model with its generation data; the posted copy leaves without its embedded workflow. Example uploads omit embedded prompts, metadata and workflows. |
 | PiD 4K Upscale | **1.0.1** | Decode a Krea 2 Test Studio result at 4× size, about 4096 × 4096 for a square image, and keep it beside the original. Prepares its additional models when needed. |
 | Angle Variations | **1.0.2** | Generate new dataset viewpoints with Qwen-Image 2.1 Turbo, from three-quarter and profile views to back, high and low angles. |
-| Multi-subject | **1.1.2** | Place 2–8 people in one Krea 2 Test Studio image, each with their own LoRA, strength, description and drawn region. Requires Krea2 Regional nodes. |
-| Full Model Files | **1.0.0** | Prepare INT8 convrot and Turbo files automatically after a full Krea 2 model returns from cloud training. |
+| Multi-subject | **1.1.3** | Place 2–8 people in one Krea 2 Test Studio image, each with their own LoRA, strength, description and drawn region. Its panel installs the Krea2 Regional nodes. |
+| Full Model Files | **1.0.1** | Prepare INT8 convrot and Turbo files automatically after a full Krea 2 model returns from cloud training. |
 | H3 Video Decoders | **1.0.0** | Prepare and select the optional Sol-H3 video decoder in FP16 or INT8, with verified downloads and ComfyUI compatibility checks. |
-| Qwen Watermark Cleaner | **1.0.0** | Clean watermarks in datasets and the Bank with Qwen-Image 2.1 or its 8-step Turbo engine, with model preparation included. |
-| Creative Library | **1.0.8** | Browse visual prompt libraries, save favorites and compose prompts from outfits, scenes, poses and lighting. Batch prompts or individual parts in Test Studio, and fill multi-subject scenes or templates. Use the online library or import your own Sick Ollie packs. |
+| Qwen Watermark Cleaner | **1.1.0** | Clean watermarks in datasets, the Bank and Video Test Studio reference pictures with Qwen-Image 2.1 or its 8-step Turbo engine, with model preparation included. |
+| Creative Library | **1.2.29** | Browse visual prompt libraries, save favorites and compose prompts from outfits, scenes, poses and lighting. Batch prompts or individual parts in Test Studio, and fill multi-subject scenes or templates. Use the online library or import your own Sick Ollie packs. Put your character into a video shot by shot from a TikTok or Instagram Reel link, with three swap engines (H3 Ref2VA, Akatz V1.5, Viggle Remake) and a **Head only** option, and browse **Trending on TikTok** for source clips. The swap prepares its models on first use and analyzes the shots with a local vision model. |
+| Face Swap | **1.1.0** | Replace the head of a dataset picture with the head of the dataset's reference photo, from its tile or the lightbox: the picture keeps its caption and status, everything outside the head is unchanged, and Undo restores the original. In the Gallery, take the face from another render or an imported picture; the result arrives as a new picture beside the original. A Face Swap page works from the Gallery, a dataset, the Bank or a file, with a before and after view. Uses Klein 9B, the LanPaint sampler nodes and face scoring. |
+| Video Crop | **1.0.0** | Crop the top, bottom or sides of a finished Test Studio clip. The result keeps its sound, length and frame rate and arrives as a new clip beside the original. |
+| Art Sources | **1.0.3** | Search Danbooru, Pixiv and JoyReactor from Scrape and the Bank without an account. Each picture keeps its source page, and Danbooru tags can become its caption. |
+| Prompt Writer | **1.0.2** | Type a few words, or nothing, and **Write** asks your local Ollama or LM Studio model for a complete Test Studio prompt that keeps the place, pose, clothing and light you typed. |
+| Regenerate 2K | **1.0.1** | Redraw a finished clip at 1080p or 2K while keeping its scene, motion and sound. Prepares its nodes and models; made for GPUs with 32 GB or more. |
+| Remove Background Studio | **1.0.0** | Add **Remove background** to Video Test Studio reference pictures and **Choose from LDS** to the Remove Background page. Requires the free Remove Background plugin 1.3.0 or later. |
 
 ## Latest member updates
 
@@ -264,10 +277,13 @@ The public core and public plugins are free under the [PolyForm Noncommercial li
 
 The [member edition](#latest-member-updates) also trains and tests **MOSS-Image** and **MiniMax H3-Image** LoRAs, with additional editing, refinement and workflow tools.
 
-The following improvements are available in the **2026.11.12.21 member update**. Install the member core from **Settings → Maintenance → Updates** and member plugins from **Plugins → Store / Updates**. The public GitHub download has its own release schedule.
+The following improvements are available in the **2026.11.29.4 member update**. Install the member core from **Settings → Maintenance → Updates** and member plugins from **Plugins → Store / Updates**. The public GitHub download has its own release schedule.
 
 | Area | What's new |
 |---|---|
+| Dataset import | Paste a screenshot or a copied image into an open dataset with **Ctrl+V**. It is imported like a dropped photo, with the same head-crop choice and size budget. |
+| Multi-person triage | **Analyze faces** and **Group by person** count the faces in each picture. **Multi-person** rejects every picture with two or more faces in one click, in a dataset and in the Bank's **Auto-reject**, and **Undo** restores them. Pictures analyzed earlier are counted on their next run. |
+| Krea 2 Edit presets | A generation LoRA preset can name its own base model. A run that picks it loads that base for that run only, and stops with the file's name when it is not installed. |
 | H3 Image workspace | **Create, Edit and Combine** have their own controls. Edit one source or combine up to **16 ordered references**, with a role for each image. Import originals from the **Gallery**, filter by the main or additional LoRAs recorded on each image, and keep your selection as you change filters. |
 | H3 sampling and finishing | Use the native **6-step** recipe or prepare the optional pDMD adapter for **Turbo at 2, 3 or 4 steps**. Standard refinement supports one, two or three passes: **6, 12 or 18 total sampling steps**, with optional enlargement up to 2× within the size limit, sharpening and film grain. References and settings stay with each result. |
 | Image Test Studio | Drop an image file or a previous result onto H3 references, the prompt or **Describe**. Earlier results stay in the grid when you change sampling settings, including tests without a LoRA. Each tile shows its settings; generation status sits directly above the bottom shortcuts. Compatible **Always LoRAs** also work without a selected dataset. |

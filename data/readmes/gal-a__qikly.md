@@ -41,11 +41,12 @@ of all three steps on the bundled pricing example, with English subtitles.
 
 [![qikly: one spec in, code and tests out, written by a coding agent and a test agent that are kept apart](https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/qikly_hero.png)](https://qikly.com)
 
-*One logged run. The test agent builds the test suite: it was told, from the
-spec's acceptance criteria, that a rate may not exceed 100. The coding agent
-never saw the acceptance criteria and discovered that rate limit from a failing
-test: it then added `or rate > 100` by itself, so the 9 of 9 is code eventually
-passing the test suite after applying fixes in an automated repair loop.*
+*A worked example from one logged run. The test agent wrote a test, from the
+spec's acceptance criteria alone, that a rate may not exceed 100. The coding
+agent never saw the acceptance criteria and discovered that rate limit from the
+failing test: it then added `or rate > 100` by itself, so the 9 of 9 is code
+eventually passing the test suite after applying fixes in an automated repair
+loop.*
 
 **Run on 50 young Python libraries,** it surfaced 4 real problems as well as the
 test gaps, each confirmed by hand and reported upstream. 2 are fixed so far:
@@ -69,11 +70,13 @@ and [xmltodict](https://github.com/martinblech/xmltodict/pull/437) are in review
 
 ## Why use qikly?
 
-A student who writes the exam paper, writes the answer key and then sits the
-exam will pass. That is what happens when one model is given the acceptance
-criteria and asked to produce both the implementation and the suite that checks
-it. Everything goes green, and the green can mean nothing. **qikly takes the answer
-key away from the student: the coding agent never sees the acceptance criteria.**
+Tests written from the same context as the code, or from the code itself, can
+only agree with it. A student who writes the exam paper, writes the answer key
+and then sits the exam will pass. That is what happens when one model is given
+the acceptance criteria and asked to produce both the implementation and the
+suite that checks it. Everything goes green, and the green can mean nothing.
+**qikly takes the answer key away from the student: the tests come from
+acceptance criteria the coding agent never sees, and they run on your code.**
 
 ## Start here
 
@@ -108,7 +111,7 @@ qikly --tasks my_module.py       # 3. the run                      a cent or so
    code, one at a time, and names the ones your tests did not notice, each as
    a question about behaviour nothing checks. It finds your tests itself: the
    `test_*.py` and `*_test.py` files that import your code, searched from the
-   project root. To name them instead, add `--score-tests tests/`. No model is
+   project root. To name them instead, add `--with-tests tests/`. No model is
    called and nothing of yours is changed.
 2. **`--scaffold` drafts the spec**, `inputs_private/config/tasks/MY_MODULE_VERIFY.yaml`,
    with everything it can read from your code filled in, and a data file of
@@ -189,7 +192,9 @@ implementation of the same interface.
   number, and `--score-seed 1` draws a different sample.
 - It runs up to four faults at once, each in its own copy of your code, so
   a slow suite takes a fraction of the time. `--score-workers 1` runs them
-  one at a time, and the same seed gives the same result either way. Tests
+  one at a time. For a given number of faults the same seed gives the same
+  result whatever the worker count; without `--score-mutants`, a slow suite may
+  be given a smaller sample, and more workers can afford a larger one. Tests
   that cannot run beside a copy of themselves, because they share a file, a
   port or a database, are noticed before anything is planted, and then the
   faults go one at a time, with a line saying so.
@@ -251,6 +256,9 @@ existing repository**: ETL, merges, calculations, validation. That is the layer 
 right answer, and where a test written from the rule is the only thing that
 catches it.
 
+**Most useful when somebody or something else wrote the code:** see the
+[use cases, most valuable first](https://github.com/gal-a/qikly/blob/main/docs/design_3_mechanism.md#what-you-already-have-decides-how-you-use-it).
+
 **Where it does not fit today:** an existing large repository. PATCH prompts
 load only the files a FIX names, and while a large file is now excerpted rather
 than loaded whole, there is no cross-file index. See
@@ -310,10 +318,12 @@ what is in it, how to check it loads, and the difference stated in full.
 
 ## The idea
 
-qikly takes the answer key away from the student. It generates a test suite
-from the acceptance criteria, then writes an implementation and repairs it
-against that suite until every test passes or a retry budget runs out,
-recording every failure, every piece of reasoning and every diff.
+qikly takes the answer key away from the student. It writes a test suite from
+acceptance criteria kept apart from the code. To show that the suite can fail,
+a separate coding agent that never sees the criteria repairs a copy of your
+code, or writes a new implementation with `--fresh`, until every test passes or
+a retry budget runs out, recording every failure, every piece of reasoning and
+every diff.
 
 <!-- An image rather than a mermaid block, because PyPI prints mermaid as source.
      It is rendered from the diagram in docs/design_1_case_study.md by
@@ -394,7 +404,7 @@ that matters most. Every other AI test generator in this space writes its tests
 *from an implementation that already exists*, so it can only describe what the
 code already does. That makes an excellent regression harness, and it cannot
 tell you the code is wrong. qikly writes the integration and system suites from
-the acceptance criteria **before any implementation exists**, so the standard
+the acceptance criteria **without reading any code**, so the standard
 cannot have been shaped by the thing it judges.
 
 **The withholding is a mechanism you can watch.** Not a prompt asking a
@@ -770,6 +780,53 @@ break, and lists what went unnoticed. Nothing of yours is modified. Read the
 score beside the reachability warning printed above it: a suite cannot catch a
 fault in behaviour no row exercises.
 
+**Which broken inputs your code still accepts.** `qikly --bad-inputs` takes valid
+inputs (the seeds), makes small mechanical edits to them (a control character, a
+deleted or doubled bracket, a leading zero) and lists the edited inputs your code
+still accepts, grouped by the kind of edit. Free, no model call, nothing of yours
+modified.
+
+```bash
+qikly --bad-inputs target=parser:parse seeds=samples/
+qikly --bad-inputs target=parser:parse seeds=samples/ reference=ref:check timeout=10
+qikly --bad-inputs my_check.yaml
+```
+
+Accepting an edited input is not a bug by itself, so with no reference the report
+calls nothing a bug. Give a `reference`, a trusted implementation of the same rules,
+and the inputs it rejects and your code accepts are listed as candidates to check by
+hand. A target that accepts almost everything gets a notice instead of a long list.
+
+| Key | Meaning |
+|---|---|
+| `target` | the code to test, `MODULE:FUNCTION` or `FILE.py:FUNCTION`, called with one string; rejecting means raising one of the `reject` exceptions, returning normally means accepting |
+| `seeds` | valid inputs to break: one UTF-8 file, or a folder with one input per file (at most 200, each at most 64 KB) |
+| `reject` | comma-separated exception class names that mean "rejected" (default `ValueError`; subclasses count); any other exception is reported as an other error, never as accepted |
+| `after` | something to do with the result inside the timed call, to force lazy parsing: `MODULE:FUNCTION`, or `.method` to call a method of the result |
+| `reference` | a trusted implementation of the same rules, `MODULE:FUNCTION`, called the same way (the `after` hook is not applied to it) |
+| `catalog` | a YAML or JSON file of extra edit families, added to the 121 built-in ones; see [docs/bad_input_catalogs/](https://github.com/gal-a/qikly/tree/main/docs/bad_input_catalogs) |
+| `timeout` | the time limit for one input, in whole seconds (default 5); a hang is reported as a timeout and the run goes on |
+
+A config file holds the same keys. To run several pairs in one command, list them
+under `runs:` and put the keys they share at the top:
+
+```yaml
+timeout: 10
+runs:
+  - name: json
+    target: mymodule:parse_json
+    seeds: samples/json
+    reference: refs:strict_json
+  - name: dates
+    target: mymodule:parse_date
+    seeds: samples/dates
+```
+
+The code runs on the same Python as qikly, in a temporary folder, with the folder you
+ran the command from and your `PYTHONPATH` on its import path, so what it imports
+must be installed for that Python; packages installed with `pip install --user` are
+not visible to it. Relative paths in a config file are relative to the file.
+
 ---
 
 ## Configuration and LLM provider
@@ -828,7 +885,7 @@ a run.
 
 **Two ways to pin, and the choice is yours.** `@v0` is a moving alias that
 this project repoints at every release, so you receive fixes without receiving
-a breaking change. `@v0.6.6` is an exact pin that never moves, so nothing
+a breaking change. `@v0.6.7` is an exact pin that never moves, so nothing
 changes under you and nothing reaches you either. The templates use `@v0`
 because most people want the fixes; use the exact form if your policy requires
 it.
@@ -894,7 +951,7 @@ left holding afterwards.
 | **Cost forecast** | Printed before a run starts, from your own history when you have any, labelled as a projection rather than a price |
 | **PR comments** | `--pr-comment` renders the latest run as markdown; the template workflow updates one comment in place rather than adding many |
 | **Pre-commit hook** | `qikly-validate`, the free check, so a hook never bills you for typing `git commit` |
-| **GitHub Action** | `gal-a/qikly@v0.6.6`, uploading the suite, the code and the JUnit XML |
+| **GitHub Action** | `gal-a/qikly@v0.6.7`, uploading the suite, the code and the JUnit XML |
 
 ## Where it fits today
 

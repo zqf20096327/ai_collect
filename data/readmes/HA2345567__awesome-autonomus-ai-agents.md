@@ -456,6 +456,7 @@ graph TD
 - **[Decagon](https://decagon.ai)** `Commercial` — Voice, chat, and email CX agents built with continuous testing and evaluation loops.
 - **[Cognigy.AI](https://www.cognigy.com/)** `Commercial` — Enterprise conversational AI platform orchestrating contact center agent swarms and telephony pipelines.
 - **[Maven AGI](https://www.mavenagi.com)** `Commercial` — Multi-channel enterprise support agent engine with real-time knowledge synthesis.
+- **[Genaya](https://www.genaya.com)** `Commercial` `Hosted MCP` — AI receptionist that answers calls, texts and chats for service businesses, inside one app with scheduling, CRM, estimates, invoices and payments; its MCP connector works with ChatGPT and Claude. Endpoint: `https://api.genaya.com/mcp`
 
 ### 6.6. Work Management & Enterprise Ops
 - **[ServiceNow AI Agent Studio](https://www.servicenow.com)** `Commercial` — Enterprise workflow agent builder for IT service management (ITSM), HR delivery, and ops automation.
@@ -762,6 +763,4 @@ To be included in NEXUM, a project must undergo the **Lead Designer's Vetting Pr
 ```
 
 1. **Autonomy Tier**: Must demonstrate multi-step reasoning, goal decomposition, and task execution without human micro-management.
-2. **2026 Resilience**: Must support modern protocols (MCP, A2A, ACP/AP2/x402, AG-UI, or VLA).
-3. **Community Velocity**: Active development with high-fidelity documentation, reliable test suites, and proven production usage.
-4. **Operational Safety**: Built-in guardrails, telemetry hooks, or compatibility with the OWASP ASI Top 10 and o
+2. **2026 Resilience**: Must support 

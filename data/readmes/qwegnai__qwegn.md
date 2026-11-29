@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Swift-6.2-orange.svg" alt="Swift 6.2">
   <img src="https://img.shields.io/badge/platform-macOS%2026.2%2B%20(Apple%20Silicon)-lightgrey.svg" alt="macOS 26.2+, Apple Silicon">
   <a href="https://github.com/qwegnai/qwegn/actions/workflows/ci.yml"><img src="https://github.com/qwegnai/qwegn/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.45.0-green.svg" alt="Release v0.45.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.47.0-green.svg" alt="Release v0.47.0"></a>
   <a href="https://huggingface.co/qwegnai"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-qwegnai-yellow.svg" alt="Hugging Face Models"></a>
 </p>
 
@@ -33,7 +33,7 @@ Runs on Apple Silicon Macs (`M1`–`M5+`; macOS 26.2+ and M5 recommended for Met
 - [CLI & Documentation](#cli--documentation)
 - [Contributing, License & Citation](#contributing-license--citation)
 
-> **Latest Release — v0.45.0:** Native GPU stochastic (`T > 0`) speculative MTP (`+48.3%` on `Qwen3.6-35B-A3B`), Apple7–Apple9 (`M1`–`M3`) LSA fix, uniform `QWP` pack naming, and `GigaChat4-37B-A4B-QWP_4`. See [CHANGELOG.md](CHANGELOG.md).
+> **Latest Release — v0.47.0:** Cross-family Apple Silicon (`M1`–`M6`) performance release featuring double-buffered cross-layer cold MoE prefill prefetch (`2.10×` on M1 Pro 16 GB, `+29–32%` cold on M5 Max) with `1024`-row cold chunks, zero-spill Metal 3.2 MMA prefill attention/MLA/HCA & `qwg_moe_route`, `BM=64` dense SG prefill GEMMs & `rows2` decode tier (`M2/M3 Max` & `UltraFusion`), `16–32 GB` adaptive UMA auto-sizing (`2.4×–2.7×` out-of-the-box cold MoE decode), plus offline WebUI Mermaid diagrams (`12` families), offline syntax highlighting, live `allowedWorkspaceRoots`, and composer Reasoning Effort + Decision Sidecar observability. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Quick Start
 
@@ -231,6 +231,7 @@ Key runtime flags: `--context-tokens` (`4096` up to `1048576`), `--kv-mode` (`q4
 | [`docs/quantization.md`](docs/quantization.md) | `HQ`, `AQ`, spherical `SHVQ{1,15,2,3,4}`, and `VQ2`/`VQ4` PLE formats |
 | [`docs/lsa.md`](docs/lsa.md) & [Whitepaper](docs/lsa-codebase-memory-whitepaper.md) | Latent Sparse Attention (`Ward-512`, `e-means`) and `QWMemoryPack` |
 | [`docs/menu-bar-app.md`](docs/menu-bar-app.md) & [`skills/README.md`](skills/README.md) | `Qwegn.app` (`qwg-menu`) controls and Qwegn MCP agent skills |
+| [`docs/reporting-bugs.md`](docs/reporting-bugs.md) & [`skills/qwegn-bug-report`](skills/qwegn-bug-report/SKILL.md) | User & AI-agent bug reporting, `QW_DUMP_PSOS=1`, and `QW_TRACE_ACTIVATIONS=1` tracing |
 
 ## Contributing, License & Citation
 
@@ -242,7 +243,7 @@ Thanks to everyone who has helped improve Qwegn — see [CONTRIBUTORS.md](CONTRI
 @software{qwegn,
   title   = {Qwegn: a from-scratch LLM/VLM inference engine for Apple Silicon},
   author  = {{QwegnAI}},
-  version = {0.45.0},
+  version = {0.47.0},
   year    = {2026},
   url     = {https://github.com/qwegnai/qwegn}
 }

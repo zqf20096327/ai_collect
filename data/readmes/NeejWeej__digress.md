@@ -55,7 +55,7 @@ Digress keeps them apart. Every question about a passage becomes a **branch** an
 <img src="docs/media/canvas.png" alt="The same conversation as cards on a canvas in the dark theme, one card expanded to read in place, connected by lines from each highlight to its branch" width="700">
 
 - **Columns** (side-by-side panes with connector wires), **Rows** (full-width stacked panes), and **Canvas** (infinite pan/zoom board with docking, per-card zoom, full-screen reading, and saved views).
-- **Focused reading:** collapsible strips, **Collapse others**, **Zen mode** (`⌘.`), reading-mark ribbons, inline LaTeX math, syntax-highlighted code, zoomable Mermaid diagrams, 25+ themes (including blue-free night themes and PDF color modes), and 15+ fonts.
+- **Focused reading:** collapsible strips, **Collapse others**, **Zen mode** (`⌘.`), reading-mark ribbons, inline LaTeX math, syntax-highlighted code, zoomable Mermaid diagrams, interactive diagrams the model writes (run sealed: no network, no access to your data), 25+ themes (including blue-free night themes and PDF color modes), and 15+ fonts.
 
 ### Remember & organize
 
@@ -92,9 +92,12 @@ Digress is a zero-build client (`web/index.html` + `web/styles.css` + native ES 
 | <kbd>⌘'</kbd> | Canvas, or back to the panes (Columns or Rows, whichever you had) |
 | <kbd>⌘⇧'</kbd> | Switch Columns and Rows |
 | <kbd>⌘\\</kbd> | Collapse the pane you're in to a strip, or expand it again (on the canvas: expand or shrink the selected card) |
+| <kbd>⌘⌥\\</kbd> | Collapse the other panes, or restore the previous layout |
 | <kbd>⌘⇧\\</kbd> | Close the pane you're in; the toast's **Undo** brings it back |
-| <kbd>Enter</kbd> / <kbd>⇧Enter</kbd> | Send / a new line |
-| <kbd>Esc</kbd> | Close the question box; expand the panes **Collapse others** folded |
+| <kbd>⌥1–9</kbd> (Alt+1–9) | Select the numbered expanded pane in Columns or Rows, including offscreen panes. Collapsed panes are skipped. Works outside text fields. |
+| <kbd>/</kbd> | From a keyboard-focused thread pane, focus its reply box. Press <kbd>Esc</kbd> to return to the pane with your draft intact. |
+| <kbd>Enter</kbd> / <kbd>⇧Enter</kbd> | Send and return to reading in the pane / a new line |
+| <kbd>Esc</kbd> | Close the question box; put back the panes **Collapse others** folded, as they were |
 | <kbd>?</kbd> | Show or hide the keyboard shortcuts (not while typing) |
 | <kbd>Space</kbd> | On the canvas: read the selected card full screen (again or <kbd>Esc</kbd>: back) |
 | <kbd>⌘⌥←</kbd> <kbd>⌘⌥→</kbd> <kbd>⌘⌥↑</kbd> <kbd>⌘⌥↓</kbd> | On the canvas: dock the selected card left, right, full screen; undock it |
@@ -112,6 +115,10 @@ Digress is a zero-build client (`web/index.html` + `web/styles.css` + native ES 
 - [Development](docs/development.md) & [AGENTS.md](AGENTS.md) — tests, live reload, media generation, and architecture notes.
 - [Future directions](docs/future.md) & [Done](docs/done.md) — roadmap and completed ideas.
 
+## Credits
+
+Digress was developed with Claude Opus 5.5, Gemini Neon, and GPT 6.2 Astra.
+
 ## License
 
-MIT — developed with Claude Opus 5.5.
+MIT

@@ -71,7 +71,7 @@ Its verified loop checks pre-execution git checksums against unstaged diffs. If 
 - **100% Local-First & Private:** Evaluates AST syntax trees, dependency graphs, and git diffs directly on your hardware. Zero proprietary source code or credentials are ever sent to third-party LLMs.
 - **Compact Agent Context (<1.5k Tokens):** Instead of forcing your agent to read hundreds of source files (burning 150k+ tokens), ANVIL's read-only Model Context Protocol (MCP) server supplies concise architecture summaries, entry points, and circular dependency maps in under 1,400 tokens.
 - **Deterministic Quality & Policy Gate:** Evaluates baseline content hashes, rule confidence, hardcoded secrets, and formatting before commit or in CI pull request checks.
-- **Native Catalog & Binary Provenance:** Includes a compact built-in catalog of 54 specialist agents, 106 catalog skills, 34 commands, and 26 rule sets plus pure TypeScript magic-byte binary inspection (`anvil binary`).
+- **Native Catalog & Binary Provenance:** Includes a compact built-in catalog of 54 specialist agents, 164 catalog skills, 44 commands, and 39 rule sets plus pure TypeScript magic-byte binary inspection (`anvil binary`).
 
 ---
 
@@ -95,6 +95,14 @@ npx -y anvil-engineering-workbench install . --hooks
 
 On Claude Code 2.1.275 or later this is one step: `/plugin install anvil --marketplace AdityaaaTiwari/ANVIL`. Everything is namespaced, e.g. `/anvil:code-review`, `/anvil:security-review`, `anvil:security-reviewer`.
 
+**OpenAI Codex plugin:** the same plugin folder ships the ANVIL skills and MCP server to Codex (agents, commands and hooks stay Claude Code only):
+
+```text
+codex plugin marketplace add AdityaaaTiwari/ANVIL
+```
+
+Then install **ANVIL** from the Codex plugin directory.
+
 ### 2. Run verification gate instantly with npx
 
 ```bash
@@ -117,14 +125,14 @@ npm install --global anvil-engineering-workbench
 *Or install directly from the verified GitHub release:*
 
 ```bash
-npm install --global git+https://github.com/AdityaaaTiwari/ANVIL.git#v1.5.0
+npm install --global git+https://github.com/AdityaaaTiwari/ANVIL.git#v2.1.0
 ```
 
 Verify your installation:
 
 ```bash
 anvil --version
-# anvil 1.5.0
+# anvil 2.1.0
 ```
 
 ### 4. Install 1-Command Pre-Commit Hook
@@ -146,13 +154,21 @@ anvil hook install
 | **2. ANVIL Guard** | `anvil install . --guard` | Runtime hooks blocking `rm -rf`, secret exfiltration, and unverified remote pipes. |
 | **3. Shield v3** | `anvil shield --sarif` | 60 static harness security rules scanning permissions, MCP, secrets, and prompt injections. |
 | **4. Agent Race** | `anvil race run --agents claude,codex` | Races multiple coding agents on the same task in isolated Git worktrees and ranks results. |
-| **5. Cross-Harness MCP Sync** | `anvil mcp sync` | Synchronizes pinned MCP servers across 7 AI tools (Claude Code, Cursor, Codex, Gemini CLI, Copilot, OpenCode, Kiro). |
+| **5. Cross-Harness MCP Sync** | `anvil mcp sync` | Synchronizes pinned MCP servers across 10 AI tools (Claude Code, Cursor, Codex, Gemini CLI, Copilot, OpenCode, Kiro, Amp, Qwen Code, Kimi Code). |
+
+### Agents Cheat Benchmark
+
+Agents sometimes make checks pass by gaming them: deleting a failing test, adding `it.skip`, weakening `toBe(4)` to `toBeDefined()`, adding `// @ts-ignore`, lowering a coverage threshold or committing with `--no-verify`. `anvil cheat-bench` runs 118 offline cases of this across JS/TS, Python, Go, Rust and shell commands through the same integrity gate and Guard rules ANVIL uses for real work. It currently catches **79/79 listed cheats with 0 false positives in 37 honest changes**, including hard-coded answers, changed expectations, mocks of the code under test and removed errors, and it reports the 2 cheats it still cannot see (lookup tables and broad exception handlers). Replaying 1,196 real commits from four open-source projects, it stops for test-integrity reasons on 4.6% of them; `anvil cheat-bench --history` runs the same check on your own repository. Methodology, every case and the known gaps: [docs/agents-cheat-benchmark.md](docs/agents-cheat-benchmark.md).
+
+```bash
+anvil cheat-bench --verbose
+```
 
 ---
 
 ## Feature Overview
 
-Every command and flag listed below is verified and supported in ANVIL v1.5.0:
+Every command and flag listed below is verified and supported in ANVIL v2.1.0:
 
 | Command | Description | Verified Flags | Status |
 |---|---|---|---|
@@ -176,6 +192,7 @@ Every command and flag listed below is verified and supported in ANVIL v1.5.0:
 | `anvil loop run` / `status` | Executes anti-tamper verification loop with pre/post checksums and `.anvil/loops/` receipts | `--goal`, `--check`, `--max-iterations` | **Available** |
 | `anvil race` | Races multiple coding agents in isolated Git worktrees and ranks verified diffs | `--agents`, `--goal`, `--check` | **Available** |
 | `anvil doctor [path]` | Verifies environment health (Node, Git, Docker, workspace permissions) | `--fix`, `--json` | **Available** |
+| `anvil cheat-bench` | Runs the Agents Cheat Benchmark: offline cases of agents gaming tests and checks, plus honest controls, scored for detection and false positives | `--json`, `--markdown`, `--verbose`, `--case <id>`, `--out <file>`, `--history [repo]`, `--commits <n>` | **Available** |
 | `anvil guard check\|log\|status` | Dry-runs Guard on a command or file read/write (exit 2 on deny), shows what Guard blocked per harness and rule, and where Guard hooks are live | `--file <path>`, `--write`, `--path <dir>`, `--days <n>`, `--limit <n>`, `--json` | **Available** |
 | `anvil catalog` | Lists installable agents, skills, commands and rules with the lowest install profile that includes each | `--kind agent\|skill\|command\|rule`, `--json` | **Available** |
 | `anvil analyze [path]` | Profiles the repository (stack, layout, conventions from git history) and saves it as an `anvil-project` skill for Claude Code and Codex/OpenCode | `--write`, `--json` | **Available** |
@@ -204,13 +221,17 @@ ANVIL acts as the local inspection and verification harness for your agent:
 - **Cursor IDE:**
   Run `anvil install . --hooks --target cursor`. Automatically configures `.cursor/mcp.json` and `.cursor/hooks.json` so Cursor's agent receives immediate gate feedback before stopping.
 - **ANVIL Harness Catalog & Binary Intelligence:**
-  Ships a self-contained catalog of 54 specialist agents, 106 domain skills, 34 workflow commands, and 26 rule sets installable via `anvil install --profile standard`, alongside native TypeScript magic-byte binary, provenance, and zero-dependency `node_modules` supply-chain inspection (`anvil binary` / `anvil supply-chain` / `anvil_binary_intelligence` / `anvil_supply_chain_audit`).
+  Ships a self-contained catalog of 54 specialist agents, 164 domain skills, 44 workflow commands, and 39 rule sets installable via `anvil install --profile standard`, alongside native TypeScript magic-byte binary, provenance, and zero-dependency `node_modules` supply-chain inspection (`anvil binary` / `anvil supply-chain` / `anvil_binary_intelligence` / `anvil_supply_chain_audit`).
 - **Codex & OpenCode:**
   Use standard `AGENTS.md` instructions and run `anvil gate .` to verify changes before committing.
 - **Google Antigravity (AGY):**
   Integrates seamlessly with AGY workspace configurations and rules. See the [Antigravity Integration Guide](docs/integrations/antigravity.md).
 - **Amp, Qoder & Pi:**
   `anvil install . --target amp,qoder,pi` (added automatically when `.amp/`, `.qoder/` or `.pi/` exists). All three read the managed `AGENTS.md` block; Amp and Pi load ANVIL skills natively from `.agents/skills/`. The MCP server goes in `.amp/settings.json` for Amp (run `amp mcp approve anvil` once) and `.mcp.json` for Qoder CLI. Pi has no built-in MCP client, so it uses the ANVIL CLI.
+- **Qwen Code, Kimi Code CLI, Mistral Vibe & CodeBuddy Code:**
+  `anvil install . --target qwen,kimi,vibe,codebuddy` (added automatically when `.qwen/`, `.kimi-code/`, `.vibe/` or `.codebuddy/` exists). Qwen, Kimi and Vibe read the managed `AGENTS.md` block and load skills natively (Qwen from `.qwen/skills/`, Kimi and Vibe from `.agents/skills/`); CodeBuddy gets native agents, skills, commands and rules under `.codebuddy/`. The MCP server goes in `.qwen/settings.json`, `.kimi-code/mcp.json`, `.vibe/config.toml` and `.mcp.json`. Kimi and Vibe load project MCP servers only in trusted folders.
+- **Hermes Agent & OpenClaw:**
+  `anvil install . --target hermes,openclaw` installs the `AGENTS.md` block and `.agents/skills/`. Both keep MCP servers in user config that ANVIL does not edit: register the server with `hermes mcp add` or your OpenClaw setup, and add `.agents/skills` to Hermes' `skills.external_dirs`. OpenClaw only reads a project that is its agent workspace.
 
 ### Canonical MCP Tools
 
@@ -253,9 +274,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Run ANVIL Quality & Security Gate
-        uses: AdityaaaTiwari/ANVIL@v1.5.0
+        uses: AdityaaaTiwari/ANVIL@v2.1.0
         with:
-          version: v1.5.0
+          version: v2.1.0
           operation: gate
           project-path: .
           baseline-file: .anvil/baseline.json
@@ -283,4 +304,5 @@ Explore detailed guides in the `docs/` directory:
 - 🛠️ **[MCP Server Guide](docs/mcp-server.md)**: Model Context Protocol setup and tool schemas.
 - 📋 **[Policy-as-Code](docs/policy-as-code.md)**: Configure `.anvil/policy.json` rules and baselines.
 - 🛡️ **[CI Gate & SARIF Integration](docs/ci-gate-and-sarif.md)**: GitHub Actions and SARIF reports.
+- 🧪 **[Agents Cheat Benchmark](docs/agents-cheat-benchmark.md)**: How many ways of gaming tests ANVIL catches, with every case and known gap.
 - ⚡ **[Token Benchmark Results](docs/token-benchmark-results.md)**: Empirical comparison measuring 96%+ token savings.

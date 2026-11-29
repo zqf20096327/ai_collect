@@ -9,11 +9,26 @@
   <a href="https://codecov.io/gh/harvard-cns/orla"><img src="https://codecov.io/gh/harvard-cns/orla/branch/main/graph/badge.svg" alt="Codecov"></a>
 </p>
 
-Orla is a runtime-adaptive execution layer for agentic workflows. Modern agentic applications combine many LLM calls, tool invocations, and heterogeneous backends, and developers usually wire these together by hand.
+Orla is a runtime-adaptive execution layer for agents. You can use Orla to
+monitor production runs, test changes to how agents execute, and measure
+whether those changes improve results.
 
-You point your agent at Orla as an OpenAI-compatible endpoint and tag each call with a stage, what the call is for rather than where to send it. Orla serves the call through the stage's current policy, records what happened, and lets an external optimizer update that policy as it learns. This loop tunes each stage's policy for cost and accuracy from production data, with no changes to your agent's code.
+For example, suppose you run a research agent to answer a question. You
+can label calls that find sources `search` and calls that write the response
+`answer`. Give the calls for that question the same run ID. You can then
+inspect them together and compare latency and cost by stage. Enable capture
+to see the request and response bodies.
 
-Three components participate. The agent issues stage-tagged calls and rates each result. Orla, the execution layer in the middle, applies each stage's policy to incoming calls and holds the shared record. The optimizer reads that record and revises a stage's policy whenever the data points to a better one, from a simple backend swap to a cheap-first rule that escalates to a stronger model only when a task fails.
+If most of the cost comes from writing the answer, you can test a cheaper
+model for that stage. Running the same questions with each model gives you
+a basis for comparing cost, latency, and answer quality before you update
+the backend in Orla.
+
+![An agent harness sends requests through Orla to inference backends. An optimizer reads metrics and updates execution policies.](share/orla-architecture.png)
+
+You can also use Orla as a research testbed. Replay a fixed workload to
+study an execution policy under controlled conditions. For example, you
+can test how different queue priorities affect latency under load.
 
 <p align="center">
   <a href="https://seas.harvard.edu/"><img src="share/harvard_university_logo.svg" alt="Harvard University" width="360"></a>
@@ -27,38 +42,48 @@ Three components participate. The agent issues stage-tagged calls and rates each
 
 We welcome any and all open-source contributions to orla. Orla is designed to be a community-focused project and runs on individual contributions from amazing people around the world. This [document](CONTRIBUTING.md) provides guidelines and instructions for contributing to the project.
 
-## Getting Started
+## Getting started
 
-Install the orla daemon from source:
+Install the Orla daemon with Go 1.27.4 or later.
 
 ```bash
 go install github.com/harvard-cns/orla/cmd/orla@latest
 ```
 
-Or build it locally:
+To start Orla, register a backend, and send your first request, follow the
+[quickstart](docs/quickstart.md). For a tool-calling agent that uses Orla,
+run the [Pydantic Deep Agents example](examples/react/README.md).
 
-```bash
-git clone https://github.com/harvard-cns/orla
-cd orla
-go build -o bin/orla ./cmd/orla
-```
+## Kittens
 
-For your first stage and a tour of the runtime adaptation loop, see [`docs/quickstart.md`](docs/quickstart.md).
+Kittens are fungible workers for agents. Each kitten provides a Linux sandbox on your infrastructure. You can checkpoint an agent’s disk state, restore it on a replacement worker, and restart the agent under the same kitten name. Kittens is an open-source alternative to [Fly.io’s Sprites](https://fly.io/sprites/).
+
+The proposed pool uses that same principle to let more agents share fewer workers. In the figure, four agents share three slots. Save Olive’s state and stop it, then start Hazel in slot 2 using Hazel’s own checkpoint. Luna and Cleo keep running. Operators can make this swap manually on an OpenSandbox worker. Orla does not yet schedule the swap automatically.
+
+![Hazel replaces Olive in slot 2. All three slots are occupied in both turns.](share/kitten-pool.png)
+
+In the [terminal demo](examples/kittens/README.md#run-the-local-model-demo), we run a Pydantic AI agent in Olive with Qwen on local Ollama. It looks up the shelf inventory and saves its answer. We checkpoint Olive, delete the answer, then restore the checkpoint and read the answer back.
+
+<p align="center">
+  <img src="share/kittens.gif" alt="Terminal recording of an inventory lookup with local Qwen and recovery of the saved answer" width="820">
+</p>
+
+To try it yourself, [connect to Orla](https://orlaserver.github.io/docs/#/kittens?id=connect-to-orla) and [run a managed agent](https://orlaserver.github.io/docs/#/agent-examples?id=managed-agents-in-kittens). If you already use Sprites, follow the [migration guide](https://orlaserver.github.io/docs/#/kittens?id=migrate-an-existing-sprites-application-to-kittens).
 
 ## Citation
 
-If you use Orla for your research, we would greatly appreciate it if you cite our demo [paper](https://arxiv.org/abs/2603.13605).
+Use this BibTeX entry to cite the Orla demo paper in your research.
+[Orla demo paper](https://arxiv.org/abs/2603.13605)
 
-
-```
+```bibtex
 @misc{shahout2026orlalibraryservingllmbased,
-      title={Orla: A Library for Serving LLM-Based Multi-Agent Systems}, 
+      title={Orla: A Library for Serving LLM-Based Multi-Agent Systems},
       author={Rana Shahout and Hayder Tirmazi and Minlan Yu and Michael Mitzenmacher},
       year={2026},
       eprint={2603.13605},
       archivePrefix={arXiv},
       primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2603.13605}, 
+      url={https://arxiv.org/abs/2603.13605},
 }
 ```
 

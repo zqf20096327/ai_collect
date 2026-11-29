@@ -23,9 +23,12 @@ stay together in Sessions.
   want to keep.
 - **Write and edit notation.** Open the independent score editor, create or import
   MIDI and MusicXML, write staff notation or guitar TAB with graphical input and
-  categorized symbols, and edit a shared project tempo and meter map. Create named part
-  layouts and set their margins, staff size and page breaks. Export the full MIDI
-  performance or save the full score or a part layout as MusicXML, PDF or SVG, or ask the model to create and revise saved score versions.
+  categorized symbols, switch between concert and written pitch, and edit a shared
+  project tempo and meter map. Create named part layouts and set their margins,
+  staff size and page breaks. Add silent cue notes
+  and condense complete rests into multimeasure bars.
+  Export the full MIDI performance or save the full score or a part layout as
+  MusicXML, MXL, PDF or SVG, or ask the model to create and revise saved score versions.
 - **Explore device settings.** Capture parameter snapshots, compare variations,
   apply a saved version, and restore the previous values after listening.
 - **Keep useful versions.** Save MIDI and audio results as artifacts, compare

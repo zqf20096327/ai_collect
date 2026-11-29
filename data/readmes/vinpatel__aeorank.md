@@ -26,7 +26,7 @@
 </p>
 
 <!-- STATS_START -->
-![npm downloads](https://img.shields.io/badge/monthly%20downloads-61-blue)
+![npm downloads](https://img.shields.io/badge/monthly%20downloads-60-blue)
 ![GitHub stars](https://img.shields.io/github/stars/vinpatel/aeorank?style=social)
 <!-- STATS_END -->
 
@@ -215,7 +215,7 @@ The working score path is the CLI above — no account. The hosted dashboard at 
 
 See [DEMO.md](./DEMO.md) for today's auto-generated scan.
 
-Last updated: November 28, 2026
+Last updated: November 29, 2026
 
 ## Star History
 

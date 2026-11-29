@@ -25,10 +25,13 @@ on your keys and your machine. No backend, no telemetry, no account.
 <img alt="Windows 10" src="https://img.shields.io/badge/Windows%2010-2d333b?style=flat-square&logo=windows&logoColor=c9d1d9">
 <img alt="Built with Tauri v2" src="https://img.shields.io/badge/Tauri%20v2-2d333b?style=flat-square&logo=tauri&logoColor=c9d1d9">
 <img alt="Version 4.5.0" src="https://img.shields.io/badge/v4.5.0-2d333b?style=flat-square">
+<a href="https://github.com/Hash-7777/HashCortX/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/Hash-7777/HashCortX/total?style=flat-square&label=downloads&color=2d333b&labelColor=2d333b&logo=github&logoColor=c9d1d9"></a>
 
 <br>
 
-<a href="https://trendshift.io/repositories/36185?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-36185" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/36185/daily?language=JavaScript" alt="Hash-7777%2FHashCortX | Trendshift" width="250" height="55"/></a>
+<a href="https://trendshift.io/repositories/36185?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-36185" target="_blank" rel="noopener noreferrer"><img src="docs/assets/trending-flames.svg" width="250" height="104" alt=""></a><br>
+<a href="https://trendshift.io/repositories/36185?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-36185" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/36185/daily" alt="HashCortX on Trendshift, repository of the day across all programming languages" width="250" height="55"/></a><br>
+<img src="docs/assets/trending-caption.svg" width="250" height="40" alt="Trending across all programming languages">
 
 </div>
 

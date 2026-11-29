@@ -30,18 +30,19 @@ projetos de qualquer linguagem. O kit gera referências para
 
 ## Começo rápido
 
-Abra um terminal na pasta do projeto. O npmjs é o caminho principal.
-Use `@latest` para receber a versão estável mais recente. Informe o número
-para executar sempre a mesma versão.
+Abra um terminal na pasta do projeto e escolha um dos comandos. O npmjs é
+o caminho principal. `@latest` pede a versão marcada como mais recente no
+registry. Informe o número para repetir a instalação com a mesma versão.
 
 ```console
 npx --yes @pathbit/agentdevkit@latest init --lang pt --purpose agents
-npx --yes @pathbit/agentdevkit@0.0.42 init --lang pt --purpose agents
+npx --yes @pathbit/agentdevkit@0.0.44 init --lang pt --purpose agents
 ```
 
 No assistente, use as setas para navegar e **Espaço** para marcar cada
 agente. Confirme com **Enter**. Pressione **Esc** para cancelar. Se confirmar
-sem marcar nenhum, o kit instala apenas os recursos compartilhados.
+sem marcar nenhum, o kit instala apenas os recursos compartilhados. Se o
+terminal pedir uma lista de IDs, digite `codex` para selecionar Codex.
 
 Para mudar a seleção depois:
 
@@ -67,19 +68,24 @@ Confira a seleção com `npx @pathbit/agentdevkit agents`.
 
 ## Outras formas de executar
 
-No npm 12 ou posterior, os comandos abaixo habilitam apenas a origem
-informada. No npm 11 ou anterior, use o mesmo comando sem a opção
-`--allow-remote=root` ou `--allow-git=root`. [Opções oficiais do npm][npm-source-options].
+### Pelo npmjs com pnpm ou Yarn
+
+Se você já usa pnpm ou Yarn moderno, execute o mesmo pacote com `dlx`.
+Veja os [comandos e pré-requisitos][package-managers].
 
 ### Pelo GitHub Release
 
 Use o arquivo `.tgz` de uma versão publicada. Node.js e o `npx` que vem com
 ele bastam.
 
+Nos exemplos do GitHub abaixo, o npm 12 ou posterior exige permissão para
+a origem indicada. No npm 11 ou anterior, omita `--allow-remote=root` ou
+`--allow-git=root`. [Opções oficiais do npm][npm-source-options]
+
 <!-- markdownlint-disable MD013 -->
 
 ```console
-npx --yes --allow-remote=root https://github.com/pathbit/AgentDevKit/releases/download/v0.0.42/agentdevkit-0.0.42.tgz init --lang pt --purpose agents
+npx --yes --allow-remote=root https://github.com/pathbit/AgentDevKit/releases/download/v0.0.44/agentdevkit-0.0.44.tgz init --lang pt --purpose agents
 ```
 
 <!-- markdownlint-enable MD013 -->
@@ -115,6 +121,8 @@ explica de onde partir em cada caso.
 
 - **Revisar e atualizar.** Consulte [como simular e aplicar um `update`][update].
   Use `sync` para regenerar apontamentos a partir dos recursos já instalados.
+- **Configurar um clone novo.** Veja [como recriar os agentes com a seleção
+  do Git][shared-setup].
 - **Mudar os clientes.** Consulte a seleção com `agents` e ajuste os IDs com
   `agents add <id>` ou `agents remove <id>`. Veja a [CLI][cli].
 - **Escolher ferramentas adicionais.** Rode `npx @pathbit/agentdevkit plugins list`
@@ -183,12 +191,14 @@ a licença e os arquivos próprios do seu projeto.
 [cli]: docs/guides/cli.md
 [help]: docs/guides/troubleshooting.md
 [install]: docs/guides/installation.md
+[package-managers]: docs/guides/installation.md#pnpm-e-yarn
 [prerequisites]: docs/guides/prerequisites.md
 [node-download]: https://nodejs.org/en/download
 [git-download]: https://git-scm.com/install/
 [clients]: .pbai4devs/COMPATIBILIDADE.md
 [preview]: docs/guides/installation.md#simular-em-um-projeto-existente
 [update]: docs/guides/installation.md#atualizar-e-escolher-agentes
+[shared-setup]: docs/guides/installation.md#recriar-os-agentes-a-partir-do-git
 [workflow]: docs/guides/workflow.md
 [plugins]: docs/guides/plugins.md
 [comparison]: docs/guides/comparacao.md

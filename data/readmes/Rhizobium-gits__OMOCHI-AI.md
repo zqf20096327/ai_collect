@@ -7,8 +7,7 @@
   <a href="https://github.com/Rhizobium-gits/OMOCHI-AI/releases"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FRhizobium-gits%2FOMOCHI-AI%2Fstats%2Fstats.json&query=%24.total&label=downloads&style=for-the-badge&labelColor=0d0d10&color=26262c" alt="downloads"></a>
   <a href="https://auralune.tech/"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FRhizobium-gits%2FOMOCHI-AI%2Fstats%2Fstats.json&query=%24.site&label=via%20auralune.tech&style=for-the-badge&labelColor=0d0d10&color=e6c56b" alt="via auralune.tech"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-26262c?style=for-the-badge&labelColor=0d0d10&logo=apple&logoColor=white" alt="macOS 14+">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-26262c?style=for-the-badge&labelColor=0d0d10" alt="License: MIT"></a>
-  <a href="https://github.com/Rhizobium-gits/OMOCHI-AI/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Rhizobium-gits/OMOCHI-AI/ci.yml?branch=main&style=for-the-badge&labelColor=0d0d10&label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-free%20to%20use-26262c?style=for-the-badge&labelColor=0d0d10" alt="License: free to use"></a>
 </p>
 
 <p align="center">
@@ -192,6 +191,7 @@ PC 操作や画面の添付を使うなら、メニューバーのおもち › 
 | ログイン時に自動起動・🌐 言語 | |
 | アップデートの自動確認 | 毎日・毎週・毎月・確認しない（既定） |
 | OMOCHI AI について・アップデートを確認… | |
+| OMOCHI AI を応援する（Stripe） | ブラウザで Stripe の支払い画面を開く。金額は ¥1,500 から自由に決められる（Auralune Technologies Studio への支援） |
 
 ## チャット
 
@@ -431,7 +431,6 @@ flowchart LR
 - **まとめて許可する**：いま効いていない許可だけを `tccutil reset` で消してから（OMOCHI AI の分だけ）、OMOCHI AI が許可を求め、システム設定の画面を開きます。オンにするのは本人です（macOS はアプリが許可を勝手に付けることを許さないので、OMOCHI AI もしません）
 - **開き直す**：画面収録は、システム設定でオンにしたあと OMOCHI AI を開き直すまで効きません（macOS の決まり）。オンにしたらこのボタンで開き直してください
 - **まとめて取り消す**：すべてのおもちの PC 操作をオフにし、🎧 の聞き取りを止めてから、OMOCHI AI の許可をすべて取り消します（`tccutil reset All ai.omochi.desktop`。ほかのアプリの許可には触りません）
-- **固定の署名にする**（ソースから入れたとき）：OMOCHI AI 専用の署名用の証明書を作って署名し直し、次からの更新でも許可が続くようにします（[更新のたびに許可を求められないようにする](#更新のたびに許可を求められないようにする)）
 - どれも、実行するコマンドを押す前の確認の画面に出し、ターミナルでそのとおりに実行します。同じことをコマンドでもできます：
 
 ```bash
@@ -483,6 +482,15 @@ Claude Code に設定してある MCP サーバー（`~/.claude.json` やプロ�
 - 引き継いだあと、前の Jellyfish AI のアプリをゴミ箱に入れるかを聞きます（残すと、ログイン時に前のアプリも開きます）
 - `jellyfish://` の URL は `omochi://` に、環境変数 `JELLYFISH_…` は `OMOCHI_…` に変わりました
 
+### ソースから入れていた人へ
+
+2.0.5 から、ソースコードは公開していません（このリポジトリには、リリースと説明書だけを置いています）。2.0.4 までに `git clone` して `scripts/install.sh` で入れていた場合は、次のどちらかで上げてください。
+
+- メニューバーのおもち › **アップデートを確認…** の **「アップデートする」**（配布版の .zip に入れ替えます）
+- [OmochiAI.dmg](https://github.com/Rhizobium-gits/OMOCHI-AI/releases/latest/download/OmochiAI.dmg) をダウンロードして、[インストール](#ダウンロードとインストール) と同じように入れる
+
+`scripts/update.sh --source` と、「ターミナルでアップデート」の `git pull` は、もう使えません。入れ替えたあと PC 操作・画面の添付が使えなくなったら、**🔐 権限** の「まとめて許可する」で許可し直してください。固定の署名の証明書（`scripts/signing.sh create` で作ったもの）は、キーチェーンアクセスで「OMOCHI AI Local Signing」を削除すれば消せます。
+
 ### 新しい版にする
 
 - メニューバーのおもち › **アップデートを確認…** で、新しい版があるか GitHub に確かめます
@@ -490,15 +498,14 @@ Claude Code に設定してある MCP サーバー（`~/.claude.json` やプロ�
   - 新しい版があると、見えているおもちが吹き出しで **「新しい版 … が出たよ」** と知らせます（入力先は奪いません）。「見る」で変わったところを確かめ、「アップデートする」を押したときだけ入れ替えます。「この版は知らせない」でその版だけ外せ、✕ なら次の確認でまた知らせます
   - 新しい版を見つけている間は、メニューの「アップデートを確認…」が「⬆︎ 新しい版 … があります…」になります。前に確かめた日時もこのメニューに出ます
 - 新しい版があれば **「アップデートする」** を押すと、GitHub のリリースから新しい版（.zip）をダウンロードし、`SHA256SUMS.txt` のチェックサム・中身（OMOCHI AI のその版か）・コード署名を確かめてから入れ替え、開き直します（設定・おもち・会話は残ります）。押さなければ何もしません
-  - **固定の署名**（[更新のたびに許可を求められないようにする](#更新のたびに許可を求められないようにする)）で入れているときは、新しい版をこの Mac の固定の署名で署名し直してから入れ替えるので、macOS の許可がそのまま続きます。途中で macOS が「codesign がキーを使おうとしています」と確かめるので「許可」を押してください。その鍵がキーチェーンに無いときは、配布版の署名のまま入れ替えます
   - 作業中のおもちがいるときは入れ替えません。アプリを書き換えられない場所（.dmg の中など）から開いているときや、macOS が入れ替えを止めたとき（システム設定 › プライバシーとセキュリティ › アプリ管理）は、ダウンロードページを案内します
-- 同じ画面の **「ターミナルでアップデート」** は、実行するコマンド（画面に出ます）をターミナルで動かして上げます。ソースから `scripts/install.sh` で入れていれば、`git pull` → ビルド → 入れ替えになります（自分の署名のまま）
+- 同じ画面の **「ターミナルでアップデート」** は、実行するコマンド（画面に出ます）をターミナルで動かして上げます
 - 手で入れ替えるなら、.dmg をダウンロードして、[インストール](#ダウンロードとインストール) と同じようにアプリケーションフォルダへドラッグします
 - 入れ替えたあと PC 操作・画面の添付が使えなくなったら、**🔐 権限** の「まとめて許可する」で許可し直してください
 
 ### コマンド 1 つでアップデート
 
-ターミナルから、新しい版があるかを確かめて、そのまま上げられます。アプリの中に入っているので、ソースが無くても使えます。
+ターミナルから、新しい版があるかを確かめて、そのまま上げられます。スクリプトはアプリの中に入っています。
 
 ```bash
 # 新しい版があるかだけ見る（終了コード 0 = 最新、10 = 新しい版がある）
@@ -509,26 +516,7 @@ Claude Code に設定してある MCP サーバー（`~/.claude.json` やプロ�
 ```
 
 - 確かめることはアプリの「アップデートする」と同じです：このリポジトリのそのリリースの `OmochiAI-<版>.zip` と `SHA256SUMS.txt` だけを取り、チェックサム・中身・コード署名を確かめます（いまの版が固定の署名なら、その鍵で署名し直してから入れ替えます。ほかの証明書で署名された版からは、同じ証明書の版にしか入れ替えません）。作業中のおもちがいるときは入れ替えません。sudo は使いません
-- ソースのフォルダからなら `scripts/update.sh`。**ソースから入れている場合は `scripts/update.sh --source`**（コミットしていない変更が無いことを確かめ、`git pull --ff-only` → `scripts/install.sh`）
 - `--app <場所>` で入れ替える .app、`--no-open` で入れ替えたあと開かない
-
-### 更新のたびに許可を求められないようにする
-
-ソースから入れているなら、**🔐 権限** の「固定の署名にする」か、ターミナルで次のコマンドを一度実行してください（ソースを置いたフォルダで。まだなら [ソースからビルド](#ソースからビルド) の `git clone` を先に）。
-
-```bash
-cd ~/OMOCHI-AI
-scripts/signing.sh create
-scripts/install.sh
-```
-
-> [!IMPORTANT]
-> 署名の確認ダイアログでは、**「許可（Allow）」** を選んでください。「常に許可（Always Allow）」を選ぶと、ほかのプログラムも確認なしでこの証明書を使えるようになります。
-
-- `scripts/signing.sh create` が OMOCHI AI 専用の署名用の証明書（自己署名）をログインキーチェーンに作り、`scripts/install.sh` がそれで署名して入れます。macOS は「同じ証明書で署名した OMOCHI AI」を同じアプリとみなすので、フォルダ・画面収録・アクセシビリティの許可が、次からの更新でもそのまま続きます
-- 証明書に切り替えた最初の 1 回だけ、許可をもう一度求められます（「まとめて許可する」で）
-- 次からの更新は `scripts/update.sh --source` で入れてください（.dmg・.zip の版は Developer ID の署名で、この Mac の固定の署名とは別の署名なので、入れ替えると許可を聞き直されます）
-- 確かめるのは `scripts/signing.sh status`、やめるのは `scripts/signing.sh delete`
 
 ## 権限と安全
 
@@ -550,23 +538,6 @@ scripts/install.sh
 - 配布している .app は 2.0.2 から Developer ID で署名し、Apple の公証を受けています。2.0.1 以前（仮の署名）から上げたときだけ、macOS は別のアプリとみなして許可をもう一度求めるので、**🔐 権限** の「まとめて許可する」で古い許可を消して許可し直してください。2.0.2 からは、同じ署名の版への更新で許可が続きます
 - ChatGPT・Gemini のおもちの作業フォルダが既定のホームのままだと、Codex のサンドボックスの書ける場所・Gemini の自動で承認する編集の範囲がホーム全体になります。チャットの 📁 で、作業するプロジェクトのフォルダを選んでください
 
-## ソースからビルド
-
-Xcode は不要で、Command Line Tools の Swift（5.10 以降、6.3 で確認）だけでビルドできます。
-
-```bash
-git clone https://github.com/Rhizobium-gits/OMOCHI-AI.git
-cd OMOCHI-AI
-scripts/install.sh          # ビルドしてアプリケーションフォルダに入れ、起動する
-```
-
-- `scripts/install.sh` で入れておくと、あとは普通のアプリと同じくターミナルなしで開けます。動いている OMOCHI AI は終えてから入れ替えます（作業中のエージェントがいるときは何もしません）
-- 先に `scripts/signing.sh create` で署名用の証明書を作っておくと、入れ替えても macOS の許可が続きます（[更新のたびに許可を求められないようにする](#更新のたびに許可を求められないようにする)）
-- 更新は `scripts/update.sh --source`。ビルドだけなら `scripts/build.sh`（→ `dist/OMOCHI AI.app`、この Mac の CPU 用）、テストは `scripts/test.sh`（swift test）
-- アプリのアイコンは `Resources/AppIcon.png`（1024px の正方形）を macOS のアイコンの角丸の枠に収めて作ります
-- 配布物は `scripts/release.sh` で `dist/release/` に作ります（universal の `OmochiAI.dmg`・`OmochiAI-<版>.zip`・`SHA256SUMS.txt`）。アプリは Developer ID で署名し直して Apple の公証を通し、staple します（`scripts/notarize.sh`。Xcode と、Apple Developer Program のアカウント、公証の認証 `OMOCHI_NOTARY_PROFILE` か `OMOCHI_ASC_KEY_ID`・`OMOCHI_ASC_ISSUER_ID`・`OMOCHI_ASC_KEY_PATH` が要ります。無いときは `--ad-hoc` で仮の署名のまま作れます）。`VERSION` と `CHANGELOG.md` を更新してコミット・push し、`scripts/release.sh --publish` で GitHub Releases に公開します
-- **ダウンロード数**：`scripts/downloads.sh` で、リリースごとの数を GitHub から読みます（`.dmg` = ダウンロードして入れた回数、`.zip` = アプリの「アップデートする」と手での .zip。`--traffic` で直近 14 日の閲覧数・clone 数、`--json` で JSON）。README の上のグラフ（1 日ごとのダウンロード）は `scripts/download-chart.py` が作ります。git clone は GitHub が日ごとに数えた人数そのまま、.dmg・.zip は推定です（GitHub は累計しか出さないので、`stats.json` の日ごとの記録 `daily`（その時刻の累計）の間に増えた分と、記録を始める前の版ごとの数 `releases`（その版が最新だった間）を、時間に比例して日に分けます）。右上は累計（バッジと同じ数）です。グラフは同じ `stats` ブランチに `downloads-ja.svg`・`downloads-en.svg`・`downloads-zh.svg` として置きます。バッジは、`.dmg`・`.zip` のダウンロード数と git clone の数（GitHub が数えた、日ごとの clone した人数の合計。ボット・ミラーの clone も入ります。このリポジトリの CI はソースを git でなくアーカイブで取るので入りません）の合計です。`scripts/download-stats.sh` が数え直して `stats` ブランチの `stats.json` に書き（内訳もここに）、GitHub Actions（`.github/workflows/stats.yml`）が毎日動かします。GitHub は clone 数を直近 14 日しか残さないので、日ごとに貯めます。Actions で clone 数を読むには、シークレット `TRAFFIC_TOKEN`（このリポジトリだけ・Administration の読み取りだけの fine-grained のトークン）が要ります。無いときはリリースのダウンロード数だけ数え直し、clone は `scripts/release.sh --publish` か `scripts/download-stats.sh` を手元で動かしたときに足します。手元の Mac で毎日数え直すなら `scripts/download-stats-daily.sh install`（launchd で毎日 10:00 とログインしたとき。gh にログインしているアカウントで clone 数も読む。Mac が起きている日だけ。やめるのは `uninstall`、様子は `status`）。.dmg はどの版も同じ名前なので、`releases/latest/download/OmochiAI.dmg` がいつも最新版を指します。バッジの「via auralune.tech」とグラフ右上の金色の数は、[auralune.tech](https://auralune.tech/) のダウンロードのボタンが押された数（auralune.tech/dl/omochi を通って .dmg へ送った数）です。.dmg の数の内訳なので合計には足しません。`scripts/download-stats.sh` が同じ `stats.json` の `site` に書きます（Actions ではシークレット `AURALUNE_STATS_KEY` で読みます）
-
 ## データの保存場所
 
 `~/Library/Application Support/OmochiAI/`（設定・おもち・エージェントごとの履歴と生イベント・文字起こし・受け渡し用のフォルダ・自律組織の学習・使用量・ログ。フォルダは本人だけが開ける権限）。メニューバーの「設定フォルダを開く」で開けます。エージェントに渡した画面の画像は 7 日で消え、おもちを消すとそのおもちの生イベントと画像も消えます。会話そのものは、それぞれの AI の CLI の記録（Claude は `~/.claude/projects/`、Codex は `~/.codex/`、Gemini は `~/.gemini/`）に残ります。環境変数 `OMOCHI_DATA_DIR` を付けて起動すると別の場所を使います（デモ録画・テスト用）。
@@ -576,25 +547,14 @@ scripts/install.sh          # ビルドしてアプリケーションフォル�
 1. メニューバーのおもち › **🔐 権限** の「まとめて取り消す」で、macOS の許可を外す
 2. 「ログイン時に自動起動」をオフにしてから「OMOCHI AI を終了」
 3. アプリケーションフォルダの OMOCHI AI をゴミ箱へ
-4. データも消すなら `~/Library/Application Support/OmochiAI/` を削除（ウインドウの位置などは `defaults delete ai.omochi.desktop`）。署名用の証明書を作っていれば `scripts/signing.sh delete`
+4. データも消すなら `~/Library/Application Support/OmochiAI/` を削除（ウインドウの位置などは `defaults delete ai.omochi.desktop`）。ソースから入れて署名用の証明書を作っていれば、キーチェーンアクセスで「OMOCHI AI Local Signing」を削除
 
 各 AI の CLI とその記録はそれぞれのものなので、OMOCHI AI を消しても残ります。
 
-## 開発
+## `omochi://` URL スキーム
 
-- 設計メモ：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)、変更履歴：[CHANGELOG.md](CHANGELOG.md)
-- `omochi://` URL スキームで外から操作できます
-  - いつでも（ショートカット.app・Raycast など）：`new`, `open?agent=2`, `toggle`, `show`, `hide`, `arrange`, `style?v=pixel|realistic`, `scale?v=1.25`, `permissions`
-  - 環境変数 `OMOCHI_AUTOMATION=1` を付けて起動し、データフォルダの `automation.token` の合言葉を `token=…` で付けたときだけ（自動テスト・デモ録画用。`scripts/demo/recorder.swift` が自動で付ける）：`renumber`, `prompt?agent=2&text=…`, `type?agent=2&text=…`, `new?cwd=…`, `folder?agent=2&path=…`, `pc?agent=2&on=1`, `rename?agent=2&name=…`, `link?a=2&b=3`, `unlink?a=2&b=3`, `move?agent=2&dx=…`, `press?agent=2`, `accounts`, `state?agent=2&s=working`, `remove?agent=2`, `login?on=1`, `debug`
-- `.build/debug/OmochiAI --pixel-sheet out.png` でドット絵のコマ一覧、`--sheet out.png` でリアルなおもちのコマ一覧、`--account-menu out.png` でメニューのアカウント・使用量の欄を描き出す
-- 表示の文字はソースに日本語で書いて `L("…")` で包み、訳は `l10n/en.json`・`l10n/zh.json` に置きます。`scripts/l10n.py missing en` で訳の抜け、`scripts/l10n.py gen` で Swift の表を作り、`scripts/l10n.py check` で抜けと `%@` の数を確かめます（CI でも確かめる）。環境変数 `OMOCHI_LANGUAGE=en` で言語を固定して起動できます
-- README の GIF は `scripts/demo/record.sh` で撮り直せます（普段のデータには触れず、空のデモ用データで実際に Claude Code（`crossai` は Codex CLI も）を動かし、黒い背景で録画。画面に写ったホームのパス（`/Users/<名前>`）は macOS の文字認識で探してぼかします（`scripts/demo/redact.sh`。この Mac の中だけで処理）。Pillow と ffmpeg が必要）。`connectors` はコネクタの画面と確認の吹き出しだけを撮り、AI は動かさず、本物の予定やメールも写しません。`DEMO_KEEP_APP=1` を付けると、普段の OMOCHI AI を止めずに別の ID の写しで撮ります。録画の位置は 1920×1080 のメインディスプレイの右上が基準で、画面の大きさが違えば右上からの位置を保つようにずらして撮ります
-- README の上のバナー（`docs/media/banner.gif`）は `scripts/banner/` で作り直せます。`/Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/banner/mochi_scene.py -- <出力先>` でおもちを 80 コマ描画し（Cycles）、`python3 scripts/banner/compose.py <出力先> docs/media/banner.gif` で背景・星・湯気・文字を重ねて GIF にします（Pillow・numpy・ffmpeg と SF Pro のフォントが要ります）。アプリのアイコンとリアルなおもちの絵は、同じお餅のモデルで `Blender -b -P scripts/banner/mochi_assets.py -- <出力先>` → `python3 scripts/banner/sprites.py <出力先>` で作り直せます（`Resources/AppIcon.png`・`Resources/mochi/`）
+ショートカット.app・Raycast などから、`omochi://` の URL で操作できます：`new`, `open?agent=2`, `toggle`, `show`, `hide`, `arrange`, `style?v=pixel|realistic`, `scale?v=1.25`, `permissions`
 
 ## ライセンス
 
-[MIT](LICENSE)。変更履歴は [CHANGELOG.md](CHANGELOG.md)。チャットの表示に使うライブラリ（marked・KaTeX・Mermaid・DOMPurify・highlight.js）のライセンスは [Resources/chat/vendor/licenses](Resources/chat/vendor/licenses)、版は [VERSIONS.txt](Resources/chat/vendor/VERSIONS.txt) にあります。
-
-<p align="center">
-  <img src="docs/media/icon.png" width="72" alt="">
-</p>
+無料で使えます。2.0.5 から、ソースコードは公開していません（[LICENSE](LICENSE)）。2.0.4 までの版は MIT License で公開しました。変更履歴は [CHANGELOG.md](CHANGELOG.md)。チャットの表示に使うライブラリ（marked・KaTeX・Mermaid・DOMPurify・highlight.js）のライセンスと版は [licenses](licenses) にあります。

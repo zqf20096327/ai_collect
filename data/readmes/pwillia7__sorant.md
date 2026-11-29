@@ -5,6 +5,8 @@ prompt, attach a picture or a clip if you like, and your GPU does the rest. The
 app runs on Vercel (or your laptop); the models and the rendering stay on your
 machine.
 
+Website, demos and requirements: **[sorant.dev](https://sorant.dev)**.
+
 [![Watch the Soran’t trailer on YouTube: a 90-second tour of every
 workflow](docs/sizzle-reel.jpg)](https://www.youtube.com/watch?v=MYE2afstz_A)
 
@@ -88,8 +90,8 @@ It is only a front end: no model weights, no database, nothing expensive.
 
 | | |
 | --- | --- |
-| **GPU** | NVIDIA. **24 GB** runs everything at full size (tested, RTX 3090). **16 GB** should work at the default frame size; **12 GB** has been shown to work at small sizes by others. [Details](docs/setup.md#how-much-vram). |
-| **System RAM** | **64 GB.** Model weights that do not fit on the card wait in RAM, so the less VRAM you have, the more this matters. |
+| **GPU (VRAM)** | NVIDIA. **12 GB** minimum, **24 GB** recommended. 24 GB runs everything at full size (tested, RTX 3090); 12 and 16 GB cards work with smaller frames, shorter clips and longer runs. [Details](docs/setup.md#how-much-vram). |
+| **System RAM** | **16 GB** minimum, **64 GB** recommended. Model weights that do not fit on the card wait in RAM, so the less VRAM you have, the more this matters; with less RAM they spill to disk and runs get much slower. |
 | **Disk** | **43 GB** for Text to Video alone; **104.7 GB** for every workflow; **300.1 GB** with every optional extra. See below. |
 | **ComfyUI** | 0.45 or newer — tested on 0.46 — plus seven custom node packs. |
 | **OS** | Windows or Linux for ComfyUI. Built and tested on Windows, which needs [one registry fix](docs/setup.md#on-windows-raise-the-gpu-timeout-first); others have set it up on Linux. macOS and AMD cards are untested and unlikely to manage the models. |
@@ -289,9 +291,39 @@ More detail in [Working on Soran’t](docs/development.md#known-limits).
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The model weights and custom node packs the
-workflows use carry their own licences; check those before redistributing
-anything made with them.
+The code in this repository is MIT — see [LICENSE](LICENSE). That covers the
+app only. It contains no model weights, and the MIT licence grants nothing for
+the models it drives: each comes under its own terms, which you accept when you
+download and run it.
+
+**Read the MiniMax licences before you use this.** MiniMax H3 and MiniMax H3
+Image are under MiniMax's community licences
+([H3](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE),
+[H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE)),
+and they are not open-source licences:
+
+- **Where.** Both exclude the United States, the European Union, the United
+  Kingdom and South Korea. They do not license using the models, or their
+  outputs, there; MiniMax asks people in those places to contact them for a
+  licence.
+- **Sharing your deployment.** Letting anyone but yourself generate with your
+  install makes you responsible for binding them to MiniMax's use restrictions,
+  running safeguards against misuse, and giving them a way to report it. H3
+  Image also needs MiniMax's prior written permission for any hosted service
+  for other people.
+- **Commercial use.** Both ask commercial products to name the model in the UI,
+  and need written permission above a revenue threshold.
+- **Outputs.** MiniMax claims no rights in what you make, but the acceptable-use
+  policy applies to it, including labelling machine-generated content you post
+  publicly.
+
+MiniMax Music 3 has its own, more permissive community licence
+([LICENSE](https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE)).
+SeedVR2, the LoRAs, the local rewrite models and the custom node packs each
+carry their own; the download sources are listed in
+[`scripts/lib/model-sources.ts`](scripts/lib/model-sources.ts). Nothing here is
+legal advice. If any of this matters to how you use the app, read the licences
+themselves.
 
 If this saved you an afternoon, you can
 [buy me a coffee](https://buymeacoffee.com/reticulated). ☕

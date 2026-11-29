@@ -8,6 +8,8 @@
   <a href="https://github.com/zed123214/kitagent/actions/workflows/ci.yml"><img src="https://github.com/zed123214/kitagent/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F5C542" alt="MIT License" /></a>
+  <a href="docs/kubernetes-sandbox.md"><img src="https://img.shields.io/badge/K8s%20M2-442%2F442-326CE5" alt="Kubernetes 沙箱 M2 验收 442/442" /></a>
+  <a href="benchmarks/harness_pair/workspace-restart.md"><img src="https://img.shields.io/badge/Checkpoint%20resume-6%2F6-087F5B" alt="工具已返回时，Graph 从检查点恢复并完成任务 6/6" /></a>
 </p>
 
 **中文** · [English](README.en.md)
@@ -115,7 +117,25 @@ JSON 报告保存每个候选的基线与候选耗时、数据来源、审核决
 
 **再拆开计算与协调。** AIC（矩阵核）执行矩阵乘，AIV（向量核）处理频数和系数，并汇总就绪信号。用时间线把生产系数、发布信号、等待和梯度计算连起来，就能找到谁在阻塞下一轮。
 
+![从重复索引的频数到矩阵核与向量核协作计算梯度](docs/assets/sfag-index-flow.svg)
+
+<details>
+<summary>展开设备实测时间线：5 个矩阵核、10 个向量核</summary>
+
+![展开设备实测时间线：5 个矩阵核、10 个向量核](docs/assets/sfag-device-trace.svg)
+
+</details>
+
 **最后按完整任务分核。** 将 512 行切成 `128 / 128 / 128 / 64 / 64` 后，还要把各核后续的 dK / dV 归约计算进去。短块核承担的查询行少，却可能因为额外归约工作拖长收尾；把部分归约重新分给长块核，就能改善整组任务的完成时间。
+
+<details>
+<summary>展开查看五个矩阵核的实测退出时刻</summary>
+
+![展开查看五个矩阵核的实测退出时刻](docs/assets/sfag-core-exits.svg)
+
+五分片初稿第 2 次插桩采样中，第 0 组最后一个短块核比最后一个长块核晚退出 36.14 μs。图中为同次采样的设备时间戳，下方整算子对照采用常规计时。
+
+</details>
 
 <a id="five-tiling-demo"></a>
 
@@ -237,11 +257,26 @@ Web 网关持续连接 Core，刷新浏览器后可以继续观察正在执行�
 
 ## 📊 工程实测
 
+### Core 崩溃后，怎样接着完成任务？
+
+在 24 次 SQL 修复试验中，Loop 新开会话读取保留的工作区，Graph + SQLite 从检查点续跑原任务。两组使用相同的三个任务和 `deepseek-flash`，调用预算从崩溃前累计。任务完成要求运行成功且 SQL 通过隐藏用例。
+
+| Core 退出时机 | Loop 新会话接手工作区 | Graph 从原检查点恢复 |
+| --- | --- | --- |
+| 文件已写，工具已返回 | 5/6 完成，恢复后额外编辑 2 次 | **6/6 完成**，无需再次写入 |
+| 文件已写，工具尚未返回 | **6/6 完成**，每次只读文件并检查公开样例 | 6/6 挂起为 `outcome_unknown`，等待确认写入结果 |
+
+工具已返回时，Graph 的恢复阶段比新 Loop 会话平均少用 **1,463 个 token**（输入与输出合计），少花 **4.44 秒**（含 Core 重启）。工具尚未返回时，新 Loop 会话能用保留下来的 SQL 文件和公开样例重新验证结果。
+
+[实验方法、逐次数据与复跑命令 →](benchmarks/harness_pair/workspace-restart.md)
+
+### Kubernetes 沙箱验收
+
 2026-09-09，在 **单节点 kind / Kubernetes v1.36.4 / Cilium 1.20.1** 环境完成沙箱验收，使用离线 Provider 与预加载镜像。
 
 | 验证项 | 结果 |
 | --- | --- |
-| **真实集群验收** | M1 **13/13**，M2 **442/442**，覆盖 12 类实验。 |
+| **集群验收** | M1 **13/13**，M2 **442/442**，覆盖 12 类实验。 |
 | **并发会话隔离** | **20** 个 Session，**200** 次跨会话读写探测，泄漏 **0**。 |
 | **创建与回收** | **100/100** 完成，最终资源残留 **0**。 |
 | **沙箱冷启动** | 到 Ready 的 p95 为 **3.52 s**，30 个样本、串行采样。 |

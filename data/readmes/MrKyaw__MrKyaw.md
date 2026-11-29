@@ -116,6 +116,7 @@ Selected delivery outcomes and implementation checks. Test-gate results are iden
 **Submitted\Review Manuscripts**
 
 - **Signal-Processing Detection with Human-Guarded Containment: A Live Network Security Agent** — IJICS, Inderscience · submitted October 21, 2026; under review
+- **From Grounded HVAC Agent Responses to Deployment Evidence: An Audit of a Deterministic Reference Agent** - AAAI 2027 Bridge Bench2Evidence · submitted November 29, 2026; under review
 
 **Leading Solutions in progress**
 

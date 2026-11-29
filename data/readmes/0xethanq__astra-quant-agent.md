@@ -8,7 +8,7 @@
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5_+_Vite_8-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![OKX V5](https://img.shields.io/badge/Exchange-OKX_V5_API-000000?style=flat-square)](https://www.okx.com)
-[![Version](https://img.shields.io/badge/Version-v9.2.0-FF5E2B?style=flat-square)](https://astraquant.top)
+[![Version](https://img.shields.io/badge/Version-v9.2.1-FF5E2B?style=flat-square)](https://astraquant.top)
 
 **English** · [简体中文](README.zh-CN.md) · [Live Terminal (astraquant.top)](https://astraquant.top) · [Sister Skills Hub (tradeskill.si)](https://tradeskill.si)
 
@@ -128,12 +128,14 @@ chmod 600 backend/.env
 python3 backend/scripts/setup_wizard.py
 
 # Start backend + watchdog + gateway
-docker compose up -d --build
+ASTRA_BUILD_REVISION="$(git rev-parse HEAD)" docker compose up -d --build
 ```
 
 Open `http://127.0.0.1:8080`:
 - First visit creates your superadmin account at `/admin/login` (initial initialization).
 - Configure an LLM provider in `/admin/llm` and OKX V5 DEMO API credentials in `/admin/security`.
+
+The admin version page compares the running image's commit with GitHub `main`. To deploy a newer commit, rebuild the backend and gateway images from a clean host checkout using the same build command.
 
 ### 2. Local Standalone Development
 

@@ -12,7 +12,7 @@ The same agent and the same `~/.pi/agent` you use in the terminal — with a tim
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Android-7583b2?style=flat-square)
 [![License](https://img.shields.io/github/license/justhil/pi-app?style=flat-square&color=7583b2)](LICENSE)
 
-**English** · [简体中文](./README.zh-CN.md) · [Download](https://github.com/justhil/pi-app/releases/latest) · [Getting started](./doc/guide/getting-started.md) · [Adapters](./doc/guide/adapters.en.md)
+**English** · [简体中文](./README.zh-CN.md) · [Türkçe](./README.tr.md) · [Download](https://github.com/justhil/pi-app/releases/latest) · [Getting started](./doc/guide/getting-started.md) · [Adapters](./doc/guide/adapters.en.md)
 
 </div>
 
@@ -190,15 +190,6 @@ pi install npm:<package>      # or: pi install git:github.com/<owner>/<repo>
 then make sure the package is enabled in `~/.pi/agent/settings.json` → `packages` and start a new session. **Settings → Extensions** shows what the current worker loaded; **Settings → Adapters** holds each adapter's desktop options. To override or add an adapter, put a `.json` adapter file in `~/.pi/desktop/adapters/` (or `<project>/.pi/desktop/adapters/`, which takes precedence) — see the [authoring guide](./doc/adapter-authoring-guide.md).
 
 <details>
-<summary>Voice input</summary>
-
-The mic button in the composer transcribes speech into the input. By default it uses the built-in service, which calls ChatGPT's transcription endpoint with your Codex / ChatGPT sign-in — no OpenAI API key and no local process. In **Settings → Voice**, paste an `access_token` or import it from `~/.codex/auth.json` (written by `codex login`), then **Verify login**.
-
-Under *Advanced* you can use a local [codex-asr](https://github.com/Wangnov/codex-asr) CLI or your own `codex-asr serve` URL instead. Typing always works without voice.
-
-</details>
-
-<details>
 <summary>FAQ</summary>
 
 | Problem | Try |
@@ -206,7 +197,6 @@ Under *Advanced* you can use a local [codex-asr](https://github.com/Wangnov/code
 | An extension is listed in Settings but missing in chat | Enable it in `packages`, then start a new session. |
 | The first switch to a long session is slow | Only the latest messages load first; the rest loads on scroll or when you send. |
 | Closed an extension dialog by accident | Use **Continue** on its timeline card. |
-| Voice says the login is invalid | The token expired — run `codex login` again and re-import. |
 | Blank window after changing source | Delete `node_modules/.vite` and rerun `npm run dev`. |
 
 </details>

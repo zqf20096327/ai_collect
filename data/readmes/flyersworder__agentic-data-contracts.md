@@ -90,9 +90,12 @@ The agent follows a domain-driven workflow — understanding business context be
 2. lookup_domain("revenue")     → "Revenue is recognized at fulfillment, not booking"
 3. lookup_metric("total_revenue") → SUM(amount) FILTER (WHERE status = 'completed')
 4. Agent writes SQL using the metric definition
-5. inspect_query(sql)           → {"valid": true, "estimated_cost_usd": 0.0, ...}
-6. run_query(sql)               → results returned
+5. run_query(sql)               → validated against the contract, then executed
 ```
+
+`inspect_query(sql)` runs the same checks without executing, for when the agent
+wants a cost estimate or to check an expensive query first. It is optional:
+`run_query` never runs a query the contract blocks.
 
 Governance rules are enforced automatically at query time:
 
@@ -277,12 +280,17 @@ from claude_agent_sdk import (
     query,
 )
 
+# Load the semantic source once; the tools and the prompt both use it.
+source = dc.load_semantic_source()
+
 # One-liner: wraps all 9 tools and bundles into an SDK MCP server
-server = create_sdk_mcp_server(dc, adapter=adapter)
+server = create_sdk_mcp_server(dc, adapter=adapter, semantic_source=source)
 
 options = ClaudeAgentOptions(
     model="claude-sonnet-4-6",
-    system_prompt=f"You are a revenue analytics assistant.\n\n{dc.to_system_prompt()}",
+    system_prompt=(
+        "You are a revenue analytics assistant.\n\n" + dc.to_system_prompt(source)
+    ),
     mcp_servers={"dc": server},
     **dc.to_sdk_config(),  # token_budget → task_budget, max_retries → max_turns
 )
@@ -308,7 +316,8 @@ The one rule that makes this safe: **suppress the plugin's bundled `.mcp.json` w
 ```python
 import dataclasses
 
-server = create_sdk_mcp_server(dc, adapter=adapter)
+source = dc.load_semantic_source()
+server = create_sdk_mcp_server(dc, adapter=adapter, semantic_source=source)
 
 opts_kwargs = {
     "model": "claude-sonnet-4-6",
@@ -332,7 +341,7 @@ if {"plugins", "skills", "strict_mcp_config"} <= fields:
     opts_kwargs["system_prompt"] = {  # skills need the claude_code harness
         "type": "preset",
         "preset": "claude_code",
-        "append": dc.to_system_prompt(),  # your governance, appended
+        "append": dc.to_system_prompt(source),  # your governance, appended
     }
 
 options = ClaudeAgentOptions(**opts_kwargs)
@@ -475,29 +484,75 @@ asyncio.run(demo())
 
 </details>
 
+### 4. Recommended production setup
+
+Two things keep an agent's path to a definition short:
+
+- **Let the prompt name the metrics.** `to_system_prompt()` loads the
+  contract's semantic source by default, as `create_tools()` does, and lists
+  every metric by name under its domain, so the agent can go straight to
+  `lookup_domain` / `lookup_metric` without browsing with `list_metrics` first.
+  If you already hold a loaded source, pass it so it is not read twice; pass
+  `semantic_source=None` to render without one (the pre-0.65 prompt).
+  The names are context: on an ambiguous question, a smaller model can lean
+  toward their vocabulary (see "Metric Index in the Prompt" in
+  `docs/architecture.md`). If your metric names lean on a term your users'
+  questions leave ambiguous, that opt-out, or a lower
+  `XmlPromptRenderer(metric_index_threshold=...)`, keeps them out of the
+  prompt.
+
+  ```python
+  source = dc.load_semantic_source()
+  tools = create_tools(dc, adapter=adapter, semantic_source=source)
+  prompt = dc.to_system_prompt(source)
+  ```
+
+- **Say when to look things up, and do not require an inspect before every
+  query.** A sentence like this in your system prompt works well:
+
+  > Before writing SQL that computes a metric, look up its domain with
+  > lookup_domain and the metric with lookup_metric, and follow both. Run
+  > queries with run_query, which validates them; use inspect_query only to
+  > check a query without running it.
+
+  Requiring `inspect_query` before every `run_query` costs a turn per query and
+  adds no checking, since `run_query` runs the same checks. The one trade-off:
+  with `resources.max_retries` set, a blocked `run_query` spends a retry and an
+  inspect does not, so an agent that drafts many blocked queries keeps more of
+  its budget by inspecting first.
+
+The domain and metric lookups are the step worth keeping: the domain's
+description holds the rules that apply across its metrics (how missing values
+or wildcards are read, for example), and the agent is more accurate when it
+reads them just before writing the query.
+
 ## The 9 Tools
 
 | Tool | Description |
 |------|-------------|
-| `describe_table` | Get full column details for an allowed table |
-| `preview_table` | Preview sample rows from an allowed table; returns `{schema, table, columns, rows}` |
+| `describe_table` | Column names, types, nullability and descriptions for an allowed table (semantic-source descriptions first, warehouse comments behind them) |
+| `preview_table` | Sample rows from an allowed table (default 5, at most 100 or `max_result_rows`); returns `{schema, table, columns, rows}` |
 | `list_metrics` | List metric definitions, optionally filtered by domain, tier, or indicator_kind; flags `stale` metrics |
 | `lookup_metric` | Get a metric definition (SQL, tier, indicator_kind, impacts, impacted_by, decompositions, drill_by, owners, freshness); fuzzy search fallback when no exact match |
 | `lookup_domain` | Get full domain context (description, metrics, tables, owners, freshness); fuzzy search fallback |
 | `lookup_relationships` | Look up join paths for a table; finds multi-hop paths when given a target table |
 | `trace_metric_impacts` | Walk the metric graph upstream (drivers) or downstream (affected) from a metric — across both causal impact edges and arithmetic decomposition edges (a metric's operands are drivers of it), filtered by `kinds` |
-| `inspect_query` | Validate a SQL query and estimate its cost via EXPLAIN without executing |
-| `run_query` | Validate and execute a SQL query, returning results as `{columns, rows, row_count, [truncated,] session}` |
+| `inspect_query` | Check a SQL query against the contract, and estimate its cost via EXPLAIN, without executing; optional, since `run_query` runs the same checks |
+| `run_query` | Validate a SQL query and, if it passes, execute it, returning results as `{columns, rows, row_count, [truncated,] session}` |
 
 ### Query protocol
 
 `run_query` and `inspect_query` state the workflow rules in their own tool
 descriptions, not only in the rendered system prompt:
 
-> When computing a metric, you MUST call lookup_metric first and use its governed
-> definition — never invent or adapt a metric formula.
+> When the query computes a metric, look it up with lookup_metric first and use
+> its governed definition as written: a formula written from scratch can pass
+> every check and still be wrong.
 
-plus, on `run_query`, *"Prefer this tool over any other SQL or data-access path."*
+plus, on `run_query`, *"Use this tool rather than any other SQL or data-access
+path, so the contract's checks apply."* `lookup_metric` and `lookup_domain`
+carry the same cue in their own descriptions: fetch the definition, and the
+domain's rules, before writing SQL that computes a metric.
 
 This is deliberate redundancy. The rendered contract prompt is opt-in — if you wire
 `create_langchain_tools(...)` or `create_pydantic_ai_toolset(...)` into an agent with
@@ -510,7 +565,14 @@ nothing tells the model which path is the governed one.
 Each sentence appears only when the capability it names exists — ordering when the
 semantic source actually has metrics, precedence when an adapter is configured (a
 validation-only setup can't execute, so claiming precedence there would point the
-agent at a tool that returns an error).
+agent at a tool that returns an error). The same rule governs every other clause:
+`run_query` mentions the query timeout and result checks only when an adapter is
+configured and the contract declares them, and `inspect_query` mentions retries
+only when `max_retries` is set.
+
+The descriptions are written in plain register — no `MUST` or `NEVER` — and give
+the reason for each constraint. Current models follow instructions literally, and
+shouted imperatives make them over-apply a rule.
 
 ### Result encoding
 
@@ -617,7 +679,7 @@ metrics:
 
 ### How the agent uses domains
 
-The system prompt gives the agent a compact domain index. When a user asks a domain-specific question, the agent explores progressively:
+The system prompt gives the agent a compact domain index: each domain's name and summary, and its member metrics by name (from the contract's semantic source, which `to_system_prompt()` loads by default). When a user asks a domain-specific question, the agent explores progressively:
 
 ```
 lookup_domain("acquisition")        → business context + metric descriptions
@@ -1438,51 +1500,4 @@ if not (report.ok and answers.ok and conformance.ok):
     sys.exit(1)
 ```
 
-**One known limitation on the SDK and middleware paths.** `create_sdk_mcp_server` and the `contract_middleware` decorator both check the session budget *before* calling the inner tool closure, and the recorder lives inside that closure. So when a session budget is exhausted on one of those two paths, the blocked envelope is returned with **no tool call recorded at all**. The attempt's call log is then short for a reason nothing in it explains, and if you also declare a `final_answer`, the row is attributed `contaminated` — implying the agent went around the contract, when in fact it was cut off by its own budget. On those paths, pass `error=` to `Attempt.from_session` when you observe a budget block; an `error` attempt is scored `error` / `unchecked` and fails honestly instead of being mis-diagnosed.
-
-**Wiring it into CI.** Pass 3 differs in *kind* from the first two. It runs an agent: it costs money per invocation, needs a credential, takes minutes, and is **nondeterministic** — the same contract can pass and fail on consecutive runs from sampling alone. Wired as a hard all-must-match gate on every PR it will flake, and a flaky gate gets disabled, which costs you the signal entirely.
-
-| Pass | Trigger | Gate |
-|---|---|---|
-| 1 `validate_examples` | every PR | hard, all-must-pass |
-| 2 `check_example_answers` | every PR | hard, all-must-pass |
-| 3 `evaluate_conformance` | path-filtered on contract / semantic YAML changes, plus nightly | threshold over repeats via `pass_rate()`, or advisory with `summary()` posted as a PR comment |
-
-Run each question several times and `by_example()` groups the repeats — keyed on the example's `id`, falling back to its `question`, never on the positional label — so a verdict can be a *measurement* ("7 of 10 runs found the metric") rather than a single sample of a stochastic process.
-
-**Corpus readiness.** `VerifiedExample.question` has always been optional and non-load-bearing, so most existing corpora do not populate it. Adopting this pass therefore starts there: fill in `question` on the rows you want evaluated, and `expects_metrics` on the rows where the path matters. Rows without a question are skipped and counted, never treated as errors — an unevaluatable corpus stays visible instead of silently shrinking the run.
-
-## Checking that a query derives what it depends on
-
-Every check above reads either a policy (allowed tables, required filters) or a declared identity against live data. None of them can see a query that is authorized, parseable, plannable — and simply computes the wrong thing because it dropped a filter the metric's own definition assumes. `check_sensitivity` reads behaviour instead of text: it re-runs the caller's own query against a contract-authored shadow — one SELECT that stands in for a single table — and asks whether the answer moved.
-
-A metric declares what a correct query must respond to with a `sensitivity:` list. Each property names a `shadow` (the table it replaces and the SELECT that replaces it) and an `expect` (`unchanged` or `changes`), plus a required `description` — the claim in the owner's words, so a property nobody stated in words is one nobody can review:
-
-```yaml
-    sensitivity:
-      - name: only_completed_orders_count
-        description: >
-          Revenue recognizes completed orders only. A pending or refunded
-          order, however large, cannot change total_revenue.
-        shadow:
-          table: analytics.orders
-          sql: >
-            SELECT * FROM analytics.orders
-            UNION ALL
-            SELECT 900 + c.id, c.id, 999999.00, 'pending', c.tenant_id,
-                   DATE '2026-01-01'
-            FROM analytics.customers c
-        expect: unchanged
-```
-
-```python
-import sys
-
-from agentic_data_contracts.validation import (
-    check_sensitivity,
-    validate_sensitivity_tables,
-)
-
-# CI-time gate: refuses a shadow that reads a table the contract does not
-# govern. Pass the adapter's dialect so this parses shadows the same way
-# check_sensitivity below wi
+**One known limitation on the SDK and middleware paths.** `create_sdk_mcp_server` and the `contract_middleware` decorator both check the session budget *before* calling the inner tool closure, and the recorder lives inside that closure. So when a session budget is exhausted on one of those two paths, the blocked envelope is returned with **no tool call recorded at all**. The attempt's call log is then short for a reason nothing in it explains, and if you also declare a `final_answer`, the ro

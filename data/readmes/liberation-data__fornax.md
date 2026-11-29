@@ -15,7 +15,9 @@
 
 **Call open-weight models (language, vision, speech, images, songs, video) as plain Java methods, running on your GPU, inside your JVM.**
 
-Try it with one line, with nothing installed but [JBang](https://www.jbang.dev) (from Fornax 0.3.0; JBang fetches a Java
+> **Fornax is alpha.** Please don't use it in production without talking to us first: [Liberation Data](https://liberation-data.com).
+
+Try it with one line, with nothing installed but [JBang](https://www.jbang.dev) (JBang fetches a Java
 22 or newer if you have none):
 
 ```sh
@@ -53,6 +55,7 @@ Fornax binds native inference engines with Java's Foreign Function & Memory API 
 | Module | Engine | Models |
 |---|---|---|
 | `fornax-llama` | [llama.cpp](https://github.com/ggml-org/llama.cpp) (with `mtmd` for images) | any GGUF language model (Qwen, Llama, Gemma, Mistral, ...); vision language models (Qwen3-VL, PaddleOCR-VL, MedGemma, ...); embedding and reranker models (Qwen3-Embedding, EmbeddingGemma 2, Qwen3-Reranker) |
+| `fornax-jitllm` | [jitllm](https://github.com/beehive-lab/jitllm) (Java, on the GPU through [TornadoVM](https://github.com/beehive-lab/TornadoVM)) | GGUF language and embedding models (Llama, Qwen, Gemma, Mistral, Granite, ...): an alternative to `fornax-llama` for text |
 | `fornax-tts` | [llama.cpp](https://github.com/ggml-org/llama.cpp) (`mtmd`) | text to speech: Kokoro, ZONOS3, LFM3-Audio, Chatterbox, VoxCPM2, ... |
 | `fornax-sd` | [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) | FLUX.1/FLUX.2, Qwen-Image and Qwen-Image-Edit, SD 1.x/2.x/XL/3, Wan, LTX |
 | `fornax-acestep` | [acestep.cpp](https://github.com/ServeurpersoCom/acestep.cpp) | ACE-Step 1.5 songs (vocals, lyrics, up to several minutes) |
@@ -81,6 +84,36 @@ try (var vlm = new LlamaModel(LlamaModel.Weights.QWEN3_VL_4B)) {   // the GGUF p
 `DiffusionModel` also edits: a `Request` can carry reference images (Qwen-Image-Edit, FLUX.2), an init image and
 strength (img2img), a mask (inpainting), a ControlNet hint and LoRAs. `Upscaler` runs ESRGAN models. See the
 [images guide](https://fornax4j.org/docs/guides/images/).
+
+## jitllm: language models in Java
+
+`fornax-jitllm` runs GGUF language and embedding models on [jitllm](https://github.com/beehive-lab/jitllm), an
+inference engine written in Java whose GPU kernels [TornadoVM](https://github.com/beehive-lab/TornadoVM) compiles at
+run time for CUDA, OpenCL or Metal. `JitLlmModel` takes the same `Message`s and `Options` as `LlamaModel` and gives the
+same `Result`:
+
+<!-- snippet: Readme#jitllm -->
+```java
+try (var llm = new JitLlmModel("unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M")) {   // same messages, options and result as LlamaModel
+    llm.chat(List.of(Message.user("Name a country song about a robot.")), Options.DEFAULT, System.out::print);
+}
+```
+
+It needs a TornadoVM SDK for your JDK and GPU (`TORNADOVM_HOME`, 8.2.0 or newer). A JVM started with the SDK's
+`tornado-argfile`, `--add-modules jdk.incubator.vector`, `-Duse.tornadovm=true` and
+`-Dtornado.tvm.maxbytecodesize=65536` runs the model in-process; any other JVM runs it in a
+[worker process](https://fornax4j.org/docs/guides/isolation/) that Fornax starts with those options, so a plain `java`
+or `./gradlew run` works too. TornadoVM's device memory budget is 14 GB, as for the
+`jitllm` command; set `-Dtornado.device.memory=...` to change it. From the command line:
+
+```sh
+fornax chat qwen3-4b "Write a haiku about a kiln" --engine jitllm
+fornax server -m qwen3-4b --engine jitllm      # chat (streaming) and embeddings over the OpenAI API
+```
+
+`FornaxServer.builder().languageEngine(LanguageEngine.JITLLM)` does the same from Java. jitllm runs text only: tool
+calls, JSON-schema output, images, reranking and `--parallel` stay with llama.cpp, and the server answers a request
+that needs them with a 400. It samples with temperature and top-p: `min_p` and `top_k` are ignored.
 
 ## Getting started
 
@@ -113,7 +146,7 @@ that builds (Maven activates its profiles by OS and arch):
         <dependency>
             <groupId>org.fornax4j</groupId>
             <artifactId>fornax-bom</artifactId>
-            <version>0.2.0</version>
+            <version>0.3.1</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -141,7 +174,7 @@ val fornaxNatives =
     if (System.getProperty("os.name").startsWith("Mac")) "macos-aarch64-metal" else "linux-x86_64-vulkan"
 
 dependencies {
-    implementation(platform("org.fornax4j:fornax-bom:0.2.0"))
+    implementation(platform("org.fornax4j:fornax-bom:0.3.1"))
     implementation("org.fornax4j:fornax-llama")
     runtimeOnly("org.fornax4j:fornax-natives-$fornaxNatives")
 }
@@ -304,8 +337,8 @@ over SSH against Metal: it copies the working tree there, builds the Metal libra
 the reports back to `build/mac-test/` (Gradle arguments go after the host, or in
 `-Pfornax.macTestArgs='--tests *LlamaModelIT'`). The Mac needs Xcode's command-line tools, JDK 25, CMake and Ninja.
 
-To use your own build in an application, put the libraries on `-Dfornax.library.path=<dir>` (or `FORNAX_LIBRARY_PATH`,
-or the platform loader path) and run with `--enable-native-access=ALL-UNNAMED`; an explicit path wins over a
+To use your own build in an application, put the libraries on `-Dfornax.library.path=<dir>` (or `FORNAX_LIBRARY_PATH`;
+a full path, as a relative one is refused) and run with `--enable-native-access=ALL-UNNAMED`; an explicit path wins over a
 natives jar. Set `FORNAX_VERBOSE=1` to see the
 engines' own logs.
 
@@ -317,7 +350,7 @@ compute timeout and lose the device. Fornax decodes ACE-Step audio in 512-frame 
 
 Fetch a model with `fornax pull <alias>`. To get the `fornax` command, install Fornax Studio and choose
 **Install fornax command** from its menu (coming in the next Fornax Studio release), run
-`jbang fornax@fornax4j` or [install.sh](https://fornax4j.org/install.sh) (from 0.3.0), or build it from source (see
+`jbang fornax@fornax4j` or [install.sh](https://fornax4j.org/install.sh), or build it from source (see
 [The fornax command](#the-fornax-command)).
 
 ```sh
@@ -390,20 +423,20 @@ chat`; `--think` shows it, `--no-think` skips the reasoning where the model's te
 
 **Installing it.** Fornax Studio installs `fornax` onto your `PATH` from its menu, **Install fornax command**, using
 Studio's own Java and engines (coming in the next Fornax Studio release). On a machine without a desktop, such as a
-server, `curl -fsSL https://fornax4j.org/install.sh | sh` (from 0.3.0; read it first with `curl -fsSLO` and `less`)
+server, `curl -fsSL https://fornax4j.org/install.sh | sh` (or read it first with `curl -fsSLO` and `less`, where `q` quits)
 installs the release's `fornax-cli` zip for Linux x86_64 or an Apple-silicon Mac into `~/.local`, checked against its
 `SHA256SUMS`, on a Java 22 or newer you already have; see [The fornax command](https://fornax4j.org/docs/guides/cli/).
 Or build it from source: it needs JDK 25 to build and Java 22 or newer to run (`JAVA_HOME`, or `java` on
 `PATH`).
 
 ```sh
-native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.2.0, below)
+native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.1, below)
 ./gradlew :fornax-cli:installDist                 # -> fornax-cli/build/install/fornax-cli/{bin,lib}
 export PATH="$PWD/fornax-cli/build/install/fornax-cli/bin:$PATH"
 ```
 
 The distribution's `lib/` holds the natives jar of each platform built in `build/native/`; with
-`-Pfornax.cli.nativesVersion=0.2.0` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
+`-Pfornax.cli.nativesVersion=0.3.1` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
 at other native libraries. The launcher, `bin/fornax`, takes its Java, its jars and its natives from `FORNAX_JAVA`,
 `FORNAX_CLI_LIB` and `FORNAX_LIBRARY_PATH`, or from placeholders an installer fills in; see
 [The fornax command](https://fornax4j.org/docs/guides/cli/).
@@ -413,8 +446,6 @@ CC BY-NC 4.0, for example. OCRia-1's license isn't open source: past US$2M in re
 research use.
 
 ## The OpenAI-compatible server
-
-*On `main`, shipping in 0.3.0; not in 0.2.0.*
 
 `fornax server` (or `FornaxServer`, in the `fornax-server` module, JDK only) serves Fornax's models over an
 OpenAI-compatible HTTP API, so any OpenAI client, agent framework or tool can use them with no Java code:
@@ -471,7 +502,9 @@ trying models: a JDK-only HTTP server on localhost (`com.sun.net.httpserver`, re
 that lists what in the Hugging Face cache Fornax can run, downloads Fornax's model sets into it (`FornaxHub`), keeps
 models in a `ModelPool`, and serves chat (with a tool-calling demo through `chatJson`), images, songs (ACE-Step and
 YuE2), video clips with sound (LTX-2.5, whose .mp4 needs ffmpeg) and questions about an image for a vision model
-(Qwen3-VL, PaddleOCR-VL, MedGemma, OCRia-1), as text or held to a JSON schema. The app starts it; to run it on its own:
+(Qwen3-VL, PaddleOCR-VL, MedGemma, OCRia-1), as text or held to a JSON schema. It transcribes a WAV too, with Whisper
+large-v3-turbo by default (each word's times on request) or base.en, or with Qwen3-ASR 0.6B or 1.7B, faster but text
+alone, as `fornax transcribe` does. The app starts it; to run it on its own:
 
 ```sh
 ./gradlew studioServer                    # http://127.0.0.1:5191; -Pport=, -Pbudget=<GB>, -Pstub=image,song,video

@@ -27,14 +27,14 @@ For research planning, start with the [20-work comparison and evidence ledger](d
   - [3D CT / MRI / Volumetric Imaging Agents (43)](#3d-ct--mri--volumetric-imaging-agents-43)
   - [Segmentation and Annotation Agents (26)](#segmentation-and-annotation-agents-26)
   - [Report Generation Agents (26)](#report-generation-agents-26)
-  - [Medical Vision-Language Model (VLM) Agents (45)](#medical-vision-language-model-vlm-agents-45)
+  - [Medical Vision-Language Model (VLM) Agents (46)](#medical-vision-language-model-vlm-agents-46)
 - [Tool-Using and Multi-Agent Frameworks](#tool-using-and-multi-agent-frameworks)
-  - [Clinical Reasoning Agents (79)](#clinical-reasoning-agents-79)
+  - [Clinical Reasoning Agents (80)](#clinical-reasoning-agents-80)
   - [Workflow and Simulation Agents (64)](#workflow-and-simulation-agents-64)
-  - [Agent Skills and Tool Learning (17)](#agent-skills-and-tool-learning-17)
+  - [Agent Skills and Tool Learning (18)](#agent-skills-and-tool-learning-18)
 - [Benchmarks and Evaluation](#benchmarks-and-evaluation)
   - [Benchmark Overview](#benchmark-overview)
-  - [Benchmark Papers (62)](#benchmark-papers-62)
+  - [Benchmark Papers (63)](#benchmark-papers-63)
   - [Safety, Robustness, and Fairness (47)](#safety-robustness-and-fairness-47)
 - [Toolboxes](#toolboxes)
 - [Surveys and Position Papers (29)](#surveys-and-position-papers-29)
@@ -49,9 +49,9 @@ Classify each work along four independent axes: **where it is used**, **what it 
 
 | Browse by | Categories | Entry points |
 |---|---|---|
-| **Application and input** | Radiology, pathology, ultrasound, endoscopy/surgery, ophthalmology; CT/MRI/PET volumes; multimodal inputs | [Imaging domains](#imaging-domains) · [3D imaging](#3d-ct--mri--volumetric-imaging-agents-43) · [Medical VLMs](#medical-vision-language-model-vlm-agents-45) |
-| **Clinical task** | Acquisition and navigation; diagnosis and reasoning; segmentation and annotation; reporting; treatment planning; workflow and simulation | [Segmentation](#segmentation-and-annotation-agents-26) · [Reporting](#report-generation-agents-26) · [Reasoning](#clinical-reasoning-agents-79) · [Workflows](#workflow-and-simulation-agents-64) |
-| **Agent mechanism** | Tool use, retrieval, multi-agent collaboration, reinforcement learning, human feedback, memory and self-improvement | [Frameworks](#tool-using-and-multi-agent-frameworks) · [Skills](#agent-skills-and-tool-learning-17) · [Mechanism index](docs/themes.md#agent-mechanisms) |
+| **Application and input** | Radiology, pathology, ultrasound, endoscopy/surgery, ophthalmology; CT/MRI/PET volumes; multimodal inputs | [Imaging domains](#imaging-domains) · [3D imaging](#3d-ct--mri--volumetric-imaging-agents-43) · [Medical VLMs](#medical-vision-language-model-vlm-agents-46) |
+| **Clinical task** | Acquisition and navigation; diagnosis and reasoning; segmentation and annotation; reporting; treatment planning; workflow and simulation | [Segmentation](#segmentation-and-annotation-agents-26) · [Reporting](#report-generation-agents-26) · [Reasoning](#clinical-reasoning-agents-80) · [Workflows](#workflow-and-simulation-agents-64) |
+| **Agent mechanism** | Tool use, retrieval, multi-agent collaboration, reinforcement learning, human feedback, memory and self-improvement | [Frameworks](#tool-using-and-multi-agent-frameworks) · [Skills](#agent-skills-and-tool-learning-18) · [Mechanism index](docs/themes.md#agent-mechanisms) |
 | **Evaluation and resources** | Task/process evaluation; reliability, safety, fairness and privacy; benchmarks, datasets, tools, foundation models and surveys | [Benchmarks](#benchmarks-and-evaluation) · [Trustworthiness index](docs/themes.md#trustworthiness) · [Datasets](docs/datasets.md) · [Foundation models](docs/foundation-models.md) · [Surveys](#surveys-and-position-papers-29) |
 
 The main list gives each paper a primary home; the [themes index](docs/themes.md) provides overlapping views. Section counts describe entries in that section, not disjoint totals across the taxonomy. See the [classification guide](docs/taxonomy.md) for definitions, examples, and contribution rules.

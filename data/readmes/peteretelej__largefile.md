@@ -1,5 +1,7 @@
 # Largefile MCP Server
 
+<!-- mcp-name: io.github.peteretelej/largefile -->
+
 Navigate, search, and edit large codebases, logs, and data files that exceed AI context limits.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/peteretelej/largefile/ci.yml?branch=main&logo=github)](https://github.com/peteretelej/largefile/actions/workflows/ci.yml) [![PyPI version](https://img.shields.io/pypi/v/largefile.svg)](https://pypi.org/project/largefile/) [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -7,7 +9,7 @@ Navigate, search, and edit large codebases, logs, and data files that exceed AI 
 ## Why Largefile?
 
 - **Go beyond context limits** - Read, search, and edit files too large to fit in AI context windows
-- **Semantic code navigation** - Tree-sitter extracts functions/classes for Python, JS/TS, Rust, Go
+- **Semantic code navigation** - Tree-sitter extracts functions/classes for Python, JS/TS, Rust, Go, Java, C#, PowerShell, Bash, C/C++, Ruby, PHP, Kotlin
 - **Fewer LLM errors** - Search/replace editing eliminates line number mistakes common with line-based edits
 - **Smart search** - Fuzzy matching, regex, case-insensitive, inverted, and count-only modes
 - **No size limits** - Handles multi-GB files via tiered memory strategy (RAM → mmap → streaming)
@@ -27,6 +29,20 @@ Navigate, search, and edit large codebases, logs, and data files that exceed AI 
 }
 ```
 
+Alternative: install with pip and run the server directly (`largefile` package, `largefile-mcp` command):
+
+```bash
+pip install largefile
+largefile-mcp
+```
+
+Windows tip: `uvx` has a slow cold start there. Prefer installing the tools once instead:
+
+```bash
+uv tool install largefile
+uv tool install diffchunk
+```
+
 ## Tools
 
 | Tool               | Use For                                                |
@@ -34,10 +50,12 @@ Navigate, search, and edit large codebases, logs, and data files that exceed AI 
 | `get_overview`     | File structure and semantic outline before diving in   |
 | `search_content`   | Finding patterns, counting occurrences, regex matching |
 | `read_content`     | Reading specific sections; tail/head modes for logs    |
+| `read_enclosing`   | Full function/class containing a given line            |
 | `edit_content`     | Safe search/replace with automatic backups             |
 | `revert_edit`      | Recovering from bad edits                              |
 | `list_directory`   | Browse directory trees with recursive depth control    |
 | `search_directory` | Search patterns across all files in a directory        |
+| `find_files`       | Find files by name, honoring .gitignore rules          |
 
 ## When to Use Largefile
 
@@ -58,7 +76,7 @@ Navigate, search, and edit large codebases, logs, and data files that exceed AI 
 
 ### Large Codebase Navigation
 
-```pythonß
+```python
 # Get semantic structure of a large Python file
 overview = get_overview("/path/to/large_module.py")
 # Returns: 2,847 lines, 15 classes, function outline via Tree-sitter
@@ -66,18 +84,22 @@ overview = get_overview("/path/to/large_module.py")
 # Find all class definitions
 classes = search_content("/path/to/large_module.py", "class ", fuzzy=False)
 
-# Read complete class with semantic chunking
-code = read_content("/path/to/large_module.py", pattern="class UserModel", mode="semantic")
+# Read the class containing a specific line
+code = read_enclosing("/path/to/large_module.py", line=412)
 ```
 
 ### Batch Refactoring
 
 ```python
 # Preview rename across file
-preview = edit_content("/path/to/api.py", changes=[
-    {"search": "process_data", "replace": "transform_data"},
-    {"search": "old_endpoint", "replace": "new_endpoint"}
-], preview=True)
+preview = edit_content(
+    "/path/to/api.py",
+    changes=[
+        {"search": "process_data", "replace": "transform_data"},
+        {"search": "old_endpoint", "replace": "new_endpoint"},
+    ],
+    preview=True,
+)
 
 # Apply changes (creates automatic backup)
 result = edit_content("/path/to/api.py", changes=[...], preview=False)
@@ -105,7 +127,7 @@ errors = search_content("/var/log/app.log", r"ERROR.*timeout", regex=True)
 
 ## Supported Languages
 
-Tree-sitter semantic analysis for: **Python**, **JavaScript/JSX**, **TypeScript/TSX**, **Rust**, **Go**, **Java**
+Tree-sitter semantic analysis for: **Python**, **JavaScript/JSX**, **TypeScript/TSX**, **Rust**, **Go**, **Java**, **C#**, **PowerShell**, **Bash**, **C/C++**, **Ruby**, **PHP**, **Kotlin**
 
 Other file types use text-based analysis with graceful fallback.
 
@@ -119,14 +141,16 @@ Other file types use text-based analysis with graceful fallback.
 
 ## Configuration
 
-Environment variables for tuning:
+Environment variables for tuning (see the [Configuration Guide](docs/configuration.md) for the full list):
 
 ```bash
 LARGEFILE_MEMORY_THRESHOLD_MB=50      # RAM loading limit
 LARGEFILE_MMAP_THRESHOLD_MB=500       # Memory mapping limit
 LARGEFILE_FUZZY_THRESHOLD=0.8         # Match sensitivity (0.0-1.0)
-LARGEFILE_MAX_SEARCH_RESULTS=20       # Results per search
+LARGEFILE_MAX_OUTPUT_TOKENS=4000      # Response token budget per tool call
 LARGEFILE_BACKUP_DIR=~/.largefile/backups
+LARGEFILE_MAX_BACKUPS=10              # Backups kept per file
+LARGEFILE_SEARCH_TIMEOUT=5            # Regex search time budget (seconds)
 ```
 
 ## Documentation

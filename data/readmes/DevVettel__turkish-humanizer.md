@@ -12,8 +12,9 @@ Türkçe metinleri yapay zeka izlerinden arındıran bir [Claude skill'i](https:
 - Bağlaç olarak hep "ve, ama, çünkü".
 - Yüklemler hep "-mektedir, -maktadır".
 - "Önemli bir rol oynamaktadır", "bu bağlamda", "günümüzde".
-- Çeviri kokan kalıplar: "günün sonunda", "derinlemesine dalmak", "-e sahip olmak".
-- İngilizce noktalama: cümle içinde uzun çizgi (—), "ve"den önce virgül, *25%*.
+- Çeviri kokan kalıplar: "günün sonunda", "derinlemesine dalmak", "-e sahip olmak", "X ile tanışın", "Sürüm 3.2 ile".
+- İngilizce kurulmuş cümle: niteleyen adın arkasında ("Bir form hazırladık. Bu form ..."), vurgu "Asıl önemli olan şey ..." diye veriliyor, art arda cümleler aynı ekle bitiyor.
+- İngilizce noktalama ve yazım: cümle içinde uzun çizgi (—), "ve"den önce virgül, *25%*, okunuşa uymayan ek (*2023'de*, *TDK'ya*).
 
 Bir de her dilde görülen **sahneleme** var: bilgi eklemek yerine önem duyuran cümleler.
 
@@ -23,7 +24,7 @@ Bir de her dilde görülen **sahneleme** var: bilgi eklemek yerine önem duyuran
 - Paragrafı tekrar eden tek satırlık vurucu kapanış: "Ne plan vardı. Ne bütçe."
 - "Bilgi kesim tarihim itibarıyla ..." gibi model notları.
 
-turkish-humanizer bu örüntüleri yakalar ve metni yeniden yazar. İsterseniz yeniden yazmadan yalnızca hangi örüntülerin nerede geçtiğini de raporlar. Bunu yaparken **anlamı, sayıları, terimleri ve özel isimleri olduğu gibi korur**, bilgi eklemez ve çıkarmaz. Akademik bir metin akademik kalır.
+turkish-humanizer bu örüntüleri yakalar ve metni yeniden yazar. İsterseniz yeniden yazmadan yalnızca hangi örüntülerin nerede geçtiğini de raporlar. Bunu yaparken **anlamı, sayıları, terimleri ve özel isimleri olduğu gibi korur**, bilgi eklemez ve çıkarmaz. Cümleleri birleştirirken kaynakta olmayan bir neden-sonuç da kurmaz. Akademik bir metin akademik kalır.
 
 ## Önce / sonra
 
@@ -31,7 +32,7 @@ turkish-humanizer bu örüntüleri yakalar ve metni yeniden yazar. İsterseniz y
 >
 > **Sonra:** Yapay zeka birçok sektörü dönüştürüyor ve şirketlerin buna hazırlanması gerekiyor.
 
-Katalogda 44 örüntü ve 5 aşırı düzeltme örüntüsü var. Her örüntünün bir güç etiketi var: Güçlü olanlar tek görülüşte düzeltilir, tek başına zayıf olanlara yalnızca başka izlerle birlikte görülünce dokunulur. Altı metin türü için tam örnekler [`turkish-humanizer/examples/`](turkish-humanizer/examples/) klasöründe.
+Katalogda 47 örüntü ve 6 aşırı düzeltme örüntüsü var. Her örüntünün bir güç etiketi var: Güçlü olanlar tek görülüşte düzeltilir, tek başına zayıf olanlara yalnızca başka izlerle birlikte görülünce dokunulur. Altı metin türü için tam örnekler [`turkish-humanizer/examples/`](turkish-humanizer/examples/) klasöründe.
 
 ## Nasıl kullanılır?
 
@@ -189,7 +190,7 @@ Aynı metin [`dist/kisa-talimat.txt`](dist/kisa-talimat.txt) dosyasında da var.
 
 ## Tarayıcı: `tara.py`
 
-Skill ile birlikte küçük bir komut satırı aracı gelir. Katalogdaki örüntülerden düz metinde sayılabilenleri ve cümle uzunluğu dağılımını raporlar. Yalnızca Python'ın standart kitaplığını kullanır, kurulum gerektirmez.
+Skill ile birlikte küçük bir komut satırı aracı gelir. Katalogdaki örüntülerden düz metinde sayılabilenleri ve cümle uzunluğu dağılımını raporlar. Rakama, kısaltmaya ve yerleşik yabancı sözcüklere gelen eklerin okunuşa uyup uymadığına da bakar: *2023'de* için *2023'te* (üç), *02.40'da* için *02.40'ta* (kırk), *TDK'ya* için *TDK'ye* önerir. Yalnızca Python'ın standart kitaplığını kullanır, kurulum gerektirmez.
 
 ```bash
 python3 turkish-humanizer/scripts/tara.py yazi.md
@@ -226,13 +227,13 @@ turkish-humanizer/          ← skill'in kendisi (kurulan klasör)
 ├── SKILL.md                ← tetikleyici, değişmez kurallar ve çalışma adımları
 ├── references/
 │   ├── ai-oruntuleri.md    ← örüntü kataloğu (katkıların ana adresi)
-│   ├── cumle-turleri.md    ← cümle çeşitliliği araç kutusu
+│   ├── cumle-turleri.md    ← cümle çeşitliliği ve cümle mimarisi
 │   ├── baglaclar.md        ← bağlaç alternatifleri ve register etiketleri
 │   └── noktalama.md        ← TDK'ya dayalı noktalama ve yazım denetimi
 ├── examples/               ← 6 metin türü için önce/sonra çiftleri
 ├── scripts/tara.py         ← örüntü tarayıcı ve kaynak karşılaştırma
 ├── agents/openai.yaml      ← Codex ve OpenAI uyumlu ajanlar için görünen ad
-└── evals/                  ← 10 test vakası
+└── evals/                  ← 11 test vakası
 .claude-plugin/             ← Claude Code eklentisi ve marketplace
 .cursor-plugin/             ← Cursor eklentisi
 package.json                ← pi paketi
@@ -277,14 +278,14 @@ Bu skill bir üslup aracıdır, bir yapay zeka tespit aracını atlatma aracı d
 
 **turkish-humanizer** is a Claude skill that removes AI-writing patterns from Turkish text.
 
-English word lists (*delve*, *crucial*) barely carry over to Turkish. In Turkish, AI text shows itself through **structure**: uniform subject-object-verb sentences of equal length, a monopoly of *ve/ama/çünkü* (and/but/because), stacked *-mektedir* verb endings, calqued English idioms (*günün sonunda* = "at the end of the day"), and English punctuation habits (em dashes, Oxford commas, *25%*).
+English word lists (*delve*, *crucial*) barely carry over to Turkish. In Turkish, AI text shows itself through **structure**: uniform subject-object-verb sentences of equal length, a monopoly of *ve/ama/çünkü* (and/but/because), stacked *-mektedir* verb endings, calqued English idioms (*günün sonunda* = "at the end of the day"), English sentence architecture (modifiers trailing the noun, emphasis through filler instead of word order), and English punctuation habits (em dashes, Oxford commas, *25%*, suffixes that ignore how a number or acronym is read).
 
 The skill rewrites the text while preserving meaning, numbers, terminology and proper nouns exactly, and it keeps the original register: academic text stays academic.
 
 - **Install:** on claude.ai, upload `dist/turkish-humanizer.zip` under *Settings → Capabilities → Skills*. In Claude Code, run `/plugin marketplace add DevVettel/turkish-humanizer` and `/plugin install turkish-humanizer@turkish-humanizer`. For Codex, Cursor and other agents that support Agent Skills, run `npx skills add DevVettel/turkish-humanizer --global --agent <agent>`; for pi, `pi install git:github.com/DevVettel/turkish-humanizer`. For ChatGPT, Gemini and other assistants, use `dist/turkish-humanizer-tek-dosya.md` (all rules in one file) as a knowledge file, or paste `dist/kisa-talimat.txt` as instructions.
 - **Use:** give Claude Turkish text and say *"insanlaştır"*, *"doğallaştır"* or *"humanize this"*.
-- **Catalog:** 44 patterns plus 5 over-correction patterns, each tagged by strength (strong patterns are fixed on sight, weak ones only alongside other tells). The skill also guards against prompt injection inside the text, supports a file mode that leaves code and front matter untouched, and leaves already-human casual text alone.
-- **Audit only:** ask *"yeniden yazma, sadece izleri göster"* to get a report instead of a rewrite. `turkish-humanizer/scripts/tara.py` counts the catalog's countable patterns from the command line and, with `--kaynak`, checks that numbers, names, addresses and hedges survived a rewrite. It is not an AI detector.
+- **Catalog:** 47 patterns plus 6 over-correction patterns, each tagged by strength (strong patterns are fixed on sight, weak ones only alongside other tells). The skill also guards against prompt injection inside the text, supports a file mode that leaves code and front matter untouched, and leaves already-human casual text alone.
+- **Audit only:** ask *"yeniden yazma, sadece izleri göster"* to get a report instead of a rewrite. `turkish-humanizer/scripts/tara.py` counts the catalog's countable patterns from the command line and, with `--kaynak`, checks that numbers, names, addresses and hedges survived a rewrite. It also flags case suffixes that do not match how a number, acronym or common foreign word is pronounced. It is not an AI detector.
 - **Contribute:** the pattern catalog in `turkish-humanizer/references/ai-oruntuleri.md` uses one copy-paste template per pattern. See [CONTRIBUTING.md](CONTRIBUTING.md) (in Turkish). Issues and PRs in English are welcome too.
 
 License: MIT.

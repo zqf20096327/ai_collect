@@ -40,7 +40,28 @@ See [pipeline](https://lysander66.github.io/vesper/pipeline.html) for each step'
 
 ## Getting started
 
-**Prerequisites:** Bun and `ffmpeg`.
+**Prerequisites:** Bun, `ffmpeg`, and API keys for a text, an image, and a video model (see [Supported models](#supported-models)).
+
+### Let your agent set it up
+
+Send this to your agent ([Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex), [pi](https://pi.dev), or any agent that can run shell commands):
+
+```text
+Set up Vesper by following https://raw.githubusercontent.com/Lysander66/vesper/main/AGENT_SETUP.md
+```
+
+It installs dependencies, starts the server and web UI, asks which providers you have keys for, and configures them. Keys you paste pass through the agent; to keep them out of it, enter them yourself at http://localhost:5173/settings.
+
+Then hand it a chapter:
+
+```text
+Make the first episode from examples/三国演义-草船借箭.txt
+```
+
+Using the skills under [`.agents/skills`](./.agents/skills), it imports the text and runs the whole pipeline, pausing for your sign-off three times: before any reference sheets are generated, before video generation, and once the first episode is assembled.
+
+<details>
+<summary><b>Manual setup</b></summary>
 
 ```bash
 git clone https://github.com/Lysander66/vesper.git && cd vesper
@@ -54,7 +75,20 @@ In a second terminal:
 bun run dev:web
 ```
 
-Open http://localhost:5173/settings and add your API credentials.
+Open http://localhost:5173/settings, add your API credentials, and bind a model to each type.
+
+</details>
+
+## Supported models
+
+| Type | Endpoints |
+| --- | --- |
+| Text | Anthropic API, or an Anthropic-compatible API such as DeepSeek or Kimi; OpenAI Responses API |
+| Image | GPT Image, Seedream, Grok |
+| Video | MiniMax H3, Seedance, Grok Imagine |
+| Voice | OpenAI TTS |
+
+Only MiniMax H3 voices dialogue itself; other video models need a voice model as well. One Volcengine Ark key covers both Seedream and Seedance. The model field also accepts names not in the list.
 
 ## Configuration
 
@@ -65,16 +99,6 @@ Open http://localhost:5173/settings and add your API credentials.
 | `VESPER_CALLS_DAYS` | `30` | Days to keep raw request and response bodies; `0` keeps them forever |
 
 Exported cURL commands read the API key from `$VESPER_API_KEY`.
-
-## Driving it with an agent
-
-The repo ships agent skills under [`.agents/skills`](./.agents/skills), usable from [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/codex), [pi](https://pi.dev), or any agent that reads that directory. With the server running, hand the agent a chapter:
-
-```
-Make the first episode from examples/三国演义-草船借箭.txt
-```
-
-It imports the text and runs the whole pipeline, pausing for your sign-off three times: before any reference sheets are generated, before video generation, and once the first episode is assembled.
 
 ## Contributing
 

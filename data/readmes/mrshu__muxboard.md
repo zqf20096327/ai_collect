@@ -1,8 +1,8 @@
 # Muxboard: a Stream Deck+ dashboard for AI coding agents
 
 > Your [cmux](https://cmux.com/), [Orca](https://onorca.dev),
-> [Herdr](https://herdr.dev), and T3 Code agents on the keys, with CodexBar quotas,
-> spend, and credits on the LCD.
+> [Herdr](https://herdr.dev), T3 Code, and Paseo on the keys, with CodexBar
+> quotas, spend, and credits on the LCD.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey.svg)
@@ -19,12 +19,13 @@ Muxboard turns the 8 keys of an Elgato Stream Deck+ into a shared queue of
 coding agents (Claude Code, Codex, Pi, [OMP](https://github.com/can1357/oh-my-pi),
 or any other) running in [cmux](https://cmux.com/) panes,
 [Orca](https://onorca.dev) worktrees, [Herdr](https://herdr.dev) sessions,
-or T3 Code threads.
+T3 Code threads, or Paseo workspaces.
 A key shows the agent's state (working, waiting, blocked, failed, or an unread
 result). It also shows how long the agent has been in that state and where it
 runs. Agents that need your attention come first. Pressing a key switches to
-the existing workspace, pane, or thread. Muxboard detects Orca, Herdr, and
-T3 Code automatically. Herdr discovery includes named sessions and saved SSH machines.
+the existing workspace, pane, or thread. Muxboard detects Orca, Herdr,
+T3 Code, and Paseo automatically. Herdr discovery includes named sessions and
+saved SSH machines.
 
 The LCD touch strip shows usage for every provider you enable in CodexBar, such
 as Codex, Claude, MiniMax, Kimi, CommandCode, Perplexity, and Antigravity.
@@ -39,10 +40,10 @@ CodexBar has them, and credit balances.
 
 You need macOS, Node.js ≥ 20, a Stream Deck+, the
 [Elgato Stream Deck app](https://www.elgato.com/stream-deck), and at least one
-agent source (cmux, Orca, Herdr, or T3 Code). CodexBar is only needed for the LCD.
+agent source (cmux, Orca, Herdr, T3 Code, or Paseo). CodexBar is only needed for the LCD.
 
 The packaged [v0.2.0 release](https://github.com/mrshu/muxboard/releases/tag/v0.2.0)
-supports cmux, Orca, and Herdr. For T3 Code support,
+supports cmux, Orca, and Herdr. For T3 Code and Paseo support,
 [build from source](#build-from-source).
 
 Connect your device and open Stream Deck once, so the app knows about it. Then
@@ -61,7 +62,7 @@ dropdown. If the profile did not install, see [Troubleshooting](#troubleshooting
 
 | Surface | Shows | Source |
 | --- | --- | --- |
-| 8 keys | Agent, status, workspace, age, and source badge | [cmux](#cmux-support), [Orca](#orca-support), [Herdr](#herdr-support), [T3 Code](#t3-code-support) |
+| 8 keys | Agent, status, workspace, age, and source badge | [cmux](#cmux-support), [Orca](#orca-support), [Herdr](#herdr-support), [T3 Code](#t3-code-support), [Paseo](#paseo-support) |
 | LCD touch strip | Quotas, resets, pace, spend, tokens, and credits | [CodexBar](#codexbar-support) |
 | 4 dials | Queue scrolling, agent/source filters, quota view, refresh | See [Dials](#dials-stream-deck) |
 
@@ -75,7 +76,7 @@ group, the newest come first.
 5 6 7 8      key 8 = eighth item, or the "+N more" key
 ```
 
-When more than eight agents match, the last key turns into **+N more**. Tap it
+When more than eight items match, the last key turns into **+N more**. Tap it
 to see the next page, and tap **↑ top** to go back. You can also scroll with
 dial 1. Unused keys stay dark. The **Decisions** view shows only failures,
 permission requests, and agents that asked for input.
@@ -85,7 +86,8 @@ permission requests, and agents that asked for input.
   For Herdr, it switches to the window the session already runs in (a
   terminal, Zellij, tmux, or cmux) and focuses the agent, without opening a new
   terminal. Every Herdr agent gets its own key, even when several share a
-  workspace. For T3 Code, a tap opens the selected thread in the desktop app.
+  workspace. For T3 Code, a tap opens the selected thread. For Paseo, it
+  opens the workspace through its most urgent agent.
 - Holding a key for about 0.6 seconds snoozes it for five minutes. A ✓ shows
   while you hold the key, and releasing it has no further effect. Muxboard does
   not change the notification, so the key returns if the agent still needs you.
@@ -124,18 +126,18 @@ permission requests, and agents that asked for input.
 | 4 | Scroll providers (> 4) | Refresh sources and quota | Same as press |
 
 Dial 2 cycles the agent type through **All → Claude → Codex → OMP → Pi → Antigravity**.
-Holding it cycles the source through **All → cmux → Orca → Herdr → T3 Code**, one step
+Holding it cycles the source through **All → cmux → Orca → Herdr → T3 Code → Paseo**, one step
 per hold. With four or fewer providers, turning dial 4 does nothing.
 
 The two filters combine. For example, select Claude, then hold dial 2 until
 Herdr is selected to see only Claude agents running in Herdr. While a source is
-selected, the keys show **CMX**, **ORC**, **HDR**, or **T3**, and the Decisions view
-shows **C DEC**, **O DEC**, **H DEC**, or **T DEC**. If nothing matches, the empty keys
+selected, the keys show **CMX**, **ORC**, **HDR**, **T3**, or **PAS**, and the Decisions view
+shows **C DEC**, **O DEC**, **H DEC**, **T DEC**, or **P DEC**. If nothing matches, the empty keys
 name the selected source. If that source is offline and Muxboard has nothing
 cached for it, the keys say so. A short press or a touch on dial 2 clears both
 filters.
 
-When cmux, Orca, Herdr, T3 Code, or CodexBar stops responding, Muxboard keeps showing the
+When cmux, Orca, Herdr, T3 Code, Paseo, or CodexBar stops responding, Muxboard keeps showing the
 last data it received, and the other sources keep working.
 
 <details>
@@ -150,9 +152,9 @@ last data it received, and the other sources keep working.
 - **Device:** a Stream Deck+ and the Elgato Stream Deck desktop app, which
   starts the plugin. The installer needs Node.js ≥ 20. Development and tests
   need Node.js ≥ 22.
-- **Agent sources:** run at least one of cmux, Orca, Herdr, or T3 Code. The
-  first three use their respective CLIs. Orca must answer `orca status`.
-  Herdr needs a running local session or an enabled saved SSH machine.
+- **Agent sources:** run at least one of cmux, Orca, Herdr, T3 Code, or Paseo.
+  cmux, Orca, Herdr, and Paseo use their respective CLIs. Orca must answer
+  `orca status`. Herdr needs a running local session or an enabled saved SSH machine.
 - **cmux:** set Settings → Automation → Socket Control Mode to **Automation**,
   then fully quit and relaunch cmux. `cmux capabilities | grep access_mode`
   should then show `automation`. For live agent state, install the agent hooks
@@ -240,6 +242,16 @@ settled and snoozed threads, archived or deleted threads, side chats, and
 nested subagents. Muxboard supports the v2 database used by T3 Code (Beta)
 0.1.11.
 
+### Paseo support
+
+Muxboard shows one key for each visible workspace on the local Paseo daemon.
+Its status reflects the most urgent agent in the workspace. Tap a key to open
+that agent in Paseo Desktop. An empty workspace still gets a key, but cannot be
+opened from the key. Hold dial 2 until **PAS** appears to filter the queue to
+Paseo workspaces. The agent icon and agent filter use that same agent.
+Paseo 0.18.1 can omit pending permissions when its agent history exceeds 200
+entries, including archived agents.
+
 ### CodexBar support
 
 The LCD reads the list of enabled providers from `codexbar serve`, so it is not
@@ -280,9 +292,11 @@ the plugin starts. Poll intervals and timeouts are in milliseconds.
 | `codexbarTimeoutMs` | `75000` | Per-request HTTP timeout (server deadline: 60 seconds) |
 | `agentAliases` | `{}` | Manual override (name substring → agent). Process detection is primary |
 | `busyCpuPercent` | `40` | Workspace CPU% (from `cmux top`) at/above which a running command counts as "working" |
-| `enableOrca` / `enableHerdr` / `enableT3` | `"auto"` | Start each optional source when reachable. `true` forces polling, `false` disables it |
+| `enableOrca` / `enableHerdr` / `enableT3` / `enablePaseo` | `"auto"` | Start each optional source when reachable. `true` forces polling, `false` disables it |
 | `orcaBin` / `herdrBin` | `"orca"` / `"herdr"` | CLI binary path or name |
 | `orcaPollMs` / `herdrPollMs` / `t3PollMs` | `1500` | Optional source poll interval |
+| `paseoBin` | `"paseo"` | Paseo CLI path or name |
+| `paseoPollMs` | `5000` | Paseo poll interval |
 | `t3BaseDir` | `""` | T3 Code data directory. Empty uses `T3CODE_HOME` or `~/.t3` |
 | `herdrSessions` | `[]` | Exact local session allow-list. Empty includes all running sessions |
 | `herdrIncludeMachines` | `true` | Include enabled saved SSH machine profiles |
@@ -296,7 +310,8 @@ the plugin starts. Poll intervals and timeouts are in milliseconds.
   A cmux agent needs a notification or a live working signal. An Orca agent
   shows up from its primary agent's state or an unread result. A Herdr agent
   shows up while it is working, blocked, or has an unread result. Muxboard
-  hides idle Herdr agents you have already seen.
+  hides idle Herdr agents you have already seen. Paseo shows visible local
+  workspaces, including those without agents.
 - Herdr keys are missing. Run `herdr session list --json` to see the running
   local sessions, and check `enableHerdr` and the `herdrSessions` allow-list.
   Stopped sessions do not show up. For a saved machine, check that its profile

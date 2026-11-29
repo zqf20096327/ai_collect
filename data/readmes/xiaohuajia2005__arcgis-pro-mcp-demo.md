@@ -1,5 +1,11 @@
 # ArcGIS Pro Worker Agent — GIS 方向 Super-Agent 的执行层
 
+[![test](https://github.com/xiaohuajia2005/arcgis-pro-mcp-demo/actions/workflows/test.yml/badge.svg)](https://github.com/xiaohuajia2005/arcgis-pro-mcp-demo/actions/workflows/test.yml)
+<!-- M8ven 官方徽章。?v=<token> 是认领下发、用于证明仓库所有权的令牌，请勿删除；
+     &variant=verified 是官方变体：同一实时接口，渲染为「⚡ Live: continuously verified」，
+     不把具体分数挂在首页（等级本身在收录页公开可查，没有隐藏信息）。 -->
+[![M8ven Verified](https://m8ven.ai/badge/mcp/xiaohuajia2005-arcgis-pro-mcp-demo-t2fjpq?v=f1b7a1219951cd07b49fa09d2784d7c3&variant=verified)](https://m8ven.ai/mcp/xiaohuajia2005-arcgis-pro-mcp-demo-t2fjpq?s=readme)
+
 GIS 方向的 Super-Agent 负责理解意图、拆解任务、调度多个领域的 Worker；本仓库是其中**GIS 领域的 Worker Agent**：
 接收下发的子任务，把「算一下公路 500 米缓冲」这类指令翻译成具体的 arcpy 调用，
 执行完把结构化结果交回去。
@@ -324,8 +330,68 @@ arcgis-pro-mcp-demo/
 │   ├── TROUBLESHOOTING.md        # 常见故障与处理
 │   └── screenshots/
 │       └── buffer-500m.png
+├── tests/
+│   ├── tools.test.mjs            # 工具契约测试（离线，不需许可）
+│   └── live.test.mjs             # 真实环境冒烟测试（需 ARCGIS_LIVE=1）
+├── .github/workflows/test.yml    # CI：Node 18/20/22 跑契约测试
 └── README.md
 ```
+
+---
+
+## 质量验证与外部收录
+
+### 测试
+
+```bash
+npm ci && npm test   # 20 条断言，全部离线，不启动 arcpy
+```
+
+CI 上跑的是同一套（`.github/workflows/test.yml`，Node 18 / 20 / 22 三档）：
+它验证的是 host 调用前唯一能看到的那一层——工具数量、命名规范、描述完整性、
+**四个 MCP 注解是否齐全且为显式布尔值**、只读工具不得标 destructive、必填参数是否声明。
+
+这层刻意不依赖 ArcGIS 许可：arcpy 需要授权，托管 runner 上没有，而工具契约错了上层一定用不了。
+需要真实许可的冒烟测试单独放在 `tests/live.test.mjs`，默认跳过：
+
+```bash
+ARCGIS_LIVE=1 npm run test:live
+```
+
+### M8ven Trust Index
+
+本服务已被 [M8ven](https://m8ven.ai/mcp/xiaohuajia2005/arcgis-pro-mcp-demo) 收录进 MCP 信任索引，
+发布者已认领（Verified Publisher）并启用 Live Monitored。对提交 `438e9d8` 的独立扫描结果为
+**A · 值得信赖**：23 项检查通过 17 项，识别出 5 个代码文件、16 个工具、1 个运行时依赖。
+
+这份扫描是签名记录，可以自行校验：
+
+```bash
+curl "https://m8ven.ai/api/mcp/verify?url=https://github.com/xiaohuajia2005/arcgis-pro-mcp-demo"
+```
+
+返回 `grade: A`、`state: verified`、`code_read: true`、`commit_sha` 与 HMAC 签名。
+`commit_sha` 与当时的 HEAD 一致，说明扫描读的是真实代码而非描述。
+
+收录页给出的三条改进建议均已落实：
+
+| M8ven 建议 | 状态 |
+|---|---|
+| 16 个工具缺少 `readOnlyHint` / `destructiveHint` / `idempotentHint` / `openWorldHint` 注解 | ✅ 全部 16 个已补齐，按实际行为区分只读、生成、可覆盖三类 |
+| 未发现测试文件 | ✅ 新增 `tests/`，20 条断言，CI 在 Node 18 / 20 / 22 上实测通过 |
+| 发布者未认领 | ✅ 已认领，见 [发布者页](https://m8ven.ai/publisher/xiaohuajia2005) |
+
+三点说明：
+
+- **收录页 `/mcp/...` 的等级字段是缓存快照，会滞后于最新扫描**（写这段时它仍显示 `C`，基于
+  `7762041`）。以 `verify` 接口的签名记录为准——这也是为什么上面给的是可复现的命令而不是一张截图。
+- **徽章用了 `?variant=verified`**。这是官方变体，当前渲染为 `M8ven ⚡ Live: continuously verified`：
+  同一实时接口，但不把具体分数挂在首页；等级本身通过上面的接口公开可查。
+- **23 项里通过 17 项，不是满分。** 没通过的部分免费视图不列明细，需要开发者 API 才能看到逐项扣分，
+  所以这里不假装它是 100%。
+
+Verified Publisher 的判定依据是发布者对仓库的写权限，由 M8ven 侧核验，不是仓库自己声明；
+本仓库做的只有一件事：放置官方徽章行。
 
 ---
 
@@ -336,7 +402,9 @@ arcgis-pro-mcp-demo/
 
 **不包含** Super-Agent 侧的任务规划、意图理解与多 Worker 调度代码——那部分不属于本仓库。
 
-代码以「跑通链路、验证可行性」为目标，未做生产级加固（无测试覆盖、无错误重试策略、无并发处理）。
+代码以「跑通链路、验证可行性」为目标。协议层有契约测试覆盖（`npm test`，20 条断言），
+但 arcpy 执行层没有自动化回归——它依赖本机授权环境，只能在有 Pro 的机器上手动验证。
+错误重试与并发处理未做。
 
 产品层面的分析——为什么定位成 Worker 而不是 Copilot、与现有开源项目（ArcGIS-Pro-MCP / ARCclaude / QGIS 系）差在哪、下一步该补什么——
 见 [`docs/PRODUCT-RESEARCH.md`](docs/PRODUCT-RESEARCH.md)。

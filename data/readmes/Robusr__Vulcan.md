@@ -111,6 +111,14 @@ This README focuses on `client/` and `server/`. The beta track is archived under
 | Structured contract | A JSON envelope carrying extrude, cut, revolve, fillet, chamfer, patterns, mirror, shell, draft, sweep, loft, rib, holes, notes, and assembly inserts; millimetres in, metres at the COM boundary. |
 | Shape library | Circle, rectangle, polygon, ellipse, and slot profiles. |
 | Feature library | Extrude, cut, revolve, fillet, chamfer, linear and circular patterns, mirror, shell, draft, sweep, loft, rib, counterbore, countersink, hole arrays, drawing notes, and assembly inserts. |
+| Termination and edge controls | Blind, mid-plane, through-all, and through-next termination; two-sided depths; fillets and chamfers can target all edges, one axis, or circular edges. |
+| Existing dimension editing | Read driving dimensions from the document context and apply `edit_dimension` changes without rebuilding the part; rollback restores the previous values. |
+| Reference geometry | Offset a datum plane along its normal and sketch on it for bosses and cuts. |
+| Freeform sketches and standard holes | Draw line, arc, circle, and polyline profiles and extrude/cut them by seed; ISO 273 clearance holes and metric tap-drill sizes via `thread`. |
+| Configurations and part families | Create dimension-driven SolidWorks configurations from one feature tree; override `Feature.parameter` values per configuration and roll them back with the run. |
+| Drawing views | Insert a standard front/top/right/isometric view of a saved part or assembly on the current drawing sheet. |
+| Sheet metal base flange | Create a base flange from a closed profile with a specified thickness and bend radius; SolidWorks generates the sheet-metal and flat-pattern features. |
+| Runtime verification and snapshots | After each run, capture body count, bounding box, volume, and a BMP snapshot; warnings flag missing bodies, empty bounds, and volume changes that contradict the feature types. |
 | Hole placement | Explicit `center_x` and `center_y`, `through_all`, and a four-corner heuristic that reads the original Chinese, English, or French prompt. |
 | Provider freedom | OpenAI, Anthropic, DeepSeek, Qwen, Qiniu Cloud, vLLM, Ollama, or any compatible endpoint. |
 | Portable server | Runs locally, in Docker, or behind a tunnel; only the client needs Windows. |
@@ -118,6 +126,10 @@ This README focuses on `client/` and `server/`. The beta track is archived under
 | API-first execution | Native feature APIs first. Extrusion and through-cut failures fall back to a keyboard-driven native panel; blind cuts stop instead, so a failed cut cannot silently cut through the part. |
 | Bring your own key | Set the provider key, base URL, and model in the add-in settings dialog. The key is DPAPI-encrypted on your machine and sent only to your Vulcan server, for the duration of a request. |
 | Editable preview | Every response opens in an editable JSON preview. Nothing reaches SolidWorks until you review and confirm the feature tree. |
+| Iterative revision | Continue with a follow-up instruction in the preview window; the server receives the current tree and returns a complete revised tree, never a delta. |
+| Document context | Units, bounding box, existing feature names, and the current selection travel with the request so the model can resolve references such as "this part" or "the selected face". |
+| Self-repair | A rejected model output is retried once with the validator errors fed back; the response reports how many repairs ran. |
+| Run history and rollback | The last 50 runs are stored locally. A past tree can be replayed, and the features created by a run can be removed in one rollback action. |
 | CommandManager tools | Eight commands on the Vulcan AI tab and toolbar (pane, both examples, settings, connection test, status, logs, about), task pane quick actions, and a status window with live health and the last run. |
 | Quiet install and uninstall | The installer self-elevates, registers the x64 add-in with `RegAsm`, and uninstalls cleanly without leaving a stale registration behind. |
 
@@ -178,12 +190,12 @@ The add-in registers a `Vulcan AI` CommandManager tab for parts, assemblies, and
   <sub>Request lifecycle. Seven stages across three lanes; the model call dominates latency, and confirmation is the last gate before COM.</sub>
 </p>
 
-1. **Request.** The add-in sends `{ "prompt": "..." }` to the Flask server.
+1. **Request.** The add-in sends `{ "prompt": "..." }` to the Flask server. When a document is open, it also sends a read-only `context` snapshot: units, bounding box, existing feature names, and the current selection.
 2. **Prompt assembly.** The server prepends the versioned SolidWorks domain prompt to the user text.
 3. **Model call.** Any OpenAI-compatible endpoint returns a JSON feature tree. The default request uses `temperature 0.05`, `top_p 0.95`, `max_tokens 2048`, and a 30-second timeout. The client uses the SSE endpoint and shows streamed progress; if streaming fails, it retries the non-streaming endpoint. The Anthropic adapter sends only `max_tokens`, because current Claude models reject `temperature` and `top_p`.
 4. **Recovery.** The server strips markdown code fences, then extracts the first `{` through the last `}` before parsing.
-5. **Validation.** Flask checks the envelope and validates feature parameters. The C# client deserializes the envelope into typed model classes, then reads parameters from a dictionary and applies modeler defaults.
-6. **Preview and edit.** The add-in opens the feature tree in an editable JSON window; nothing is written until you confirm.
+5. **Validation.** Flask checks the envelope and validates feature parameters. If validation fails, the server retries once with the errors and the previous output fed back to the model (`MAX_REPAIR_ATTEMPTS`). The C# client deserializes the envelope into typed model classes, then reads parameters from a dictionary and applies modeler defaults.
+6. **Preview, edit, and refine.** The add-in opens the feature tree in an editable JSON window; nothing is written until you confirm. A follow-up instruction in the same window sends `current_tree` and replaces the preview with the complete revised tree.
 7. **Execution.** `SwModeler` draws the sketch, selects it, and calls the native feature APIs, including `FeatureExtrusion3`, `FeatureCut4`, `FeatureRevolve`, `FeatureFillet3`, and `InsertFeatureChamfer`. Extrusion and through-cut failures use a keyboard-driven fallback to the native SolidWorks feature panel. A blind cut that fails at the API stops the run instead of falling back, because a simulated cut could go through the part.
 
 The model call dominates latency. Everything else is local and usually measured in milliseconds.
@@ -255,11 +267,11 @@ One of the four holes is shown. The full response repeats the `cut` feature with
 
 | Type | Purpose | Key parameters |
 |---|---|---|
-| `extrude` | Creates the base or adds material. | `plane`, `shape`, `depth` |
-| `cut` / `hole` | Removes material from the current solid. | `plane`, `shape`, `depth` unless `through_all` |
+| `extrude` | Creates the base or adds material. | `plane`, `shape`, `depth`; optional `end_condition` (`blind` or `mid_plane`), `depth2`, `plane_offset`, `seed` |
+| `cut` / `hole` | Removes material from the current solid. | `plane`, `shape`, `depth` unless `through_all` / `through_next`; optional `end_condition`, `depth2`, `plane_offset`, `seed`, `thread`, `hole_style`, `fit` |
 | `revolve` | Revolves an offset profile around an axis. | `plane`, `shape`, profile dimensions, and `center_x` or `center_y` offset from the axis |
-| `fillet` | Rounds every edge of the current solid. | `radius` |
-| `chamfer` | Applies an equal-distance chamfer to every edge. | `distance` |
+| `fillet` | Rounds selected edges of the current solid. | `radius`; optional `edges` |
+| `chamfer` | Applies an equal-distance chamfer to selected edges. | `distance`; optional `edges` |
 | `linear_pattern` | Repeats the current solid along a direction. | `direction`, `count`, `spacing`; optional `count2`, `spacing2`, `seed`, `flip` |
 | `circular_pattern` | Repeats the current solid around an axis. | `axis`, `count`, `angle`; optional `equal_spacing`, `seed`, `flip` |
 | `mirror` | Mirrors the current solid across a datum plane. | `plane`; optional `seed`, `merge` |
@@ -270,27 +282,84 @@ One of the four holes is shown. The full response repeats the `cut` feature with
 | `rib` | Inserts a rib from an open sketch. | `thickness`, `length`; optional `plane`, `center_x`, `center_y`, `draft_angle`, `two_sided` |
 | `counterbore` | Cuts a counterbored hole. | `hole_diameter`, `counterbore_diameter` (larger), `counterbore_depth`; hole `depth` or `through_all` |
 | `countersink` | Cuts a countersunk hole. | `hole_diameter`, `countersink_diameter` (larger), optional `countersink_angle`; hole `depth` or `through_all` |
-| `hole_array` | Cuts a row of identical holes. | `diameter`, `count`, `spacing`; optional `direction`, `angle`; hole `depth` or `through_all` |
+| `hole_array` | Cuts a row of identical holes. | `diameter` (or `thread`), `count`, `spacing`; optional `hole_style`, `fit`, `direction`, `angle`; hole `depth` or `through_all` |
+| `sketch` | Draws a freeform sketch for a later extrude/cut. | `plane`, `segments`; optional `plane_offset`, `closed` |
 | `note` | Adds a drawing annotation. Drawing documents only. | `text`; optional `x`, `y`, `height` |
 | `insert_component` | Inserts a part or sub-assembly. Assembly documents only. | `path` (`.sldprt` or `.sldasm`); optional `x`, `y`, `z`, `fixed` |
+| `drawing_view` | Inserts a model view on a drawing sheet. Drawing documents only. | `model_path` (`.sldprt` or `.sldasm`); optional `view`, `x`, `y`, `scale` |
+| `base_flange` | Creates a sheet metal base flange. Part documents only. | `plane`, `shape`, shape dimensions, `thickness`; optional `radius`, `plane_offset`, `center_x`, `center_y`, `reverse` |
+| `edit_dimension` | Changes a driving dimension that already exists. | `dimension` (exact `full_name` from context), `value` (mm); optional `target` |
+
+### Configurations
+
+A part-family request can add a top-level `configurations` array next to `features`:
+
+```json
+{
+  "features": [
+    {
+      "feature_type": "extrude",
+      "name": "Base",
+      "params": {
+        "plane": "front",
+        "shape": "rectangle",
+        "length": 100,
+        "width": 60,
+        "depth": 20
+      }
+    }
+  ],
+  "configurations": [
+    { "name": "L80", "overrides": { "Base.length": 80 } },
+    { "name": "W40", "overrides": { "Base.width": 40 } }
+  ]
+}
+```
+
+- `name` is unique and at most 128 characters; the response supports up to 20 configurations.
+- `overrides` maps `"FeatureName.parameter"` to a millimetre value. The referenced feature must have a `name`.
+- Supported roles are `extrude` rectangle `length`/`width`, `extrude` circle `diameter`, and `cut`/`hole` circle `diameter`.
+- The client creates each configuration after the base tree, activates it, applies the overrides in that configuration only, rebuilds, and returns to the base configuration.
+- Rollback deletes configurations created by the run together with its features and dimension edits.
 
 ### Feature schema
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `feature_type` | string | yes | One of the types in the feature types table |
-| `name` | string | no | Human-readable label used in logs |
+| `name` | string | no | Human-readable label used in logs and configuration override keys |
+| `configurations` | array | no | Top-level sibling of `features`; dimension-driven configuration specs |
+| `configurations[].name` | string | yes | Unique configuration name, at most 128 characters |
+| `configurations[].overrides` | object | yes | `Feature.parameter` to millimetre value; non-empty |
+| `params.model_path` | string | `drawing_view` only | Full path to a `.sldprt` or `.sldasm` model |
+| `params.view` | string | no | Drawing view orientation: `front` (default), `back`, `left`, `right`, `top`, `bottom`, `isometric`, `trimetric`, `dimetric`, or `current` |
+| `params.scale` | number | no | Drawing-view scale from 0.01 to 100; omit to use the sheet scale |
 | `params.plane` | string | yes for sketch features | Requested datum plane; front, top, and right are supported |
 | `params.shape` | string | yes for sketch features | `circle`, `rectangle`, `polygon`, `ellipse`, or `slot` |
-| `params.depth` | number | yes for extrude; cuts need it unless `through_all` | Blind depth in millimetres; ignored when `through_all` is true |
-| `params.through_all` | boolean | no | Cuts only; defaults to `false`; cuts in both directions when true |
+| `params.depth` | number | yes for `blind` / `mid_plane`; optional for `through_all` / `through_next` | Depth in millimetres |
+| `params.seed` | string | no | Name of a `sketch` feature to extrude/cut; omit `plane` and `shape` when used |
+| `params.thread` | string | no | Standard metric thread: `M3`, `M4`, `M5`, `M6`, `M8`, `M10`, `M12`, `M16`, `M20`, or `M24`; replaces `diameter` |
+| `params.hole_style` | string | no | `clearance` (default) or `tapped` (tap-drill diameter) |
+| `params.fit` | string | no | `close`, `normal` (default), or `loose` for clearance holes |
+| `params.segments` | array | `sketch` only | Line, arc, circle, or polyline segments in millimetres |
+| `params.closed` | boolean | no | Close the freeform contour automatically |
+| `params.through_all` | boolean | no | Legacy shortcut for `end_condition=through_all`; cuts in both directions when true |
+| `params.end_condition` | string | no | `blind` (default) or `mid_plane` for `extrude`; `blind`, `mid_plane`, `through_all`, or `through_next` for cuts |
+| `params.depth2` | number | no | Second-direction depth for a two-sided blind feature; not valid with `mid_plane` |
+| `params.plane_offset` | number | no | Offset from the datum plane along its normal in millimetres; positive or negative |
+| `params.edges` | string | no | Fillet/chamfer edge filter: `all` (default), `axis_x`, `axis_y`, `axis_z`, or `circular` |
 | `params.center_x` | number | cuts in multi-hole models; revolve profiles | Sketch centre on the first sketch axis, in millimetres |
 | `params.center_y` | number | cuts in multi-hole models; revolve profiles | Sketch centre on the second sketch axis, in millimetres |
-| `params.radius` | number | fillet only | Fillet radius in millimetres; applies to all edges |
-| `params.distance` | number | chamfer only | Equal-distance chamfer in millimetres; applies to all edges |
+| `params.thickness` | number | `base_flange` only | Sheet thickness in millimetres; shell uses its own `thickness` |
+| `params.radius` | number | fillet only | Fillet radius or base-flange bend radius in millimetres |
+| `params.reverse` | boolean | no | Thicken the base flange in the opposite direction |
+| `params.distance` | number | chamfer only | Equal-distance chamfer in millimetres; applies to the selected edges |
 | `params.angle` | number | no | Revolve angle in degrees; defaults to 360 |
 | `params.axis` | string | no | Revolve axis, `x` or `y`; defaults to `y` |
 | `params.draft_angle` | number | no | Draft angle in degrees for extrude/cut |
+| `params.dimension` | string | `edit_dimension` only | Exact `full_name` from `context.features[].dimensions` |
+| `params.value` | number | `edit_dimension` only | New dimension value in millimetres |
+| `params.target` | string | no | Owning feature name, for readability |
 
 ### Shape parameters
 
@@ -305,9 +374,17 @@ One of the four holes is shown. The full response repeats the `cut` feature with
 Additional feature parameters:
 
 - **`revolve`:** requires a sketch profile offset from the revolution axis. Set `center_x` or `center_y` to a non-zero value, and optionally set `axis` to `x` or `y` and `angle` to a value from 1 to 360 degrees.
-- **`fillet`:** requires `radius`; applies a constant-radius fillet to all edges of the current solid.
-- **`chamfer`:** requires `distance`; applies an equal-distance chamfer to all edges of the current solid.
+- **`end_condition` / `depth2`:** `blind` uses `depth`; `mid_plane` is symmetric about the sketch plane; cuts also accept `through_all` and `through_next`, which ignore `depth`; `depth2` turns a blind feature into a two-sided feature. On a single solid body, `through_next` falls back to a through-all cut when SolidWorks cannot resolve the next face.
+- **`plane_offset`:** creates a parallel datum plane at that offset and sketches there; `extrude` and `cut`/`hole` accept it. Positive and negative offsets follow the datum normal.
+- **`fillet`:** requires `radius`; applies a constant-radius fillet to the selected edges. `edges` defaults to `all`; `axis_x`, `axis_y`, and `axis_z` select edges along that model axis, and `circular` selects circular edges.
+- **`chamfer`:** requires `distance`; applies an equal-distance chamfer to the selected edges with the same `edges` filter.
 - **`draft_angle`:** optional on `extrude` and `cut`, in degrees from -89 to 89.
+- **`edit_dimension`:** changes a driving dimension that already exists. `dimension` must be the exact `full_name` from `context.features[].dimensions`; the client resolves it, rebuilds, and records the old value so rollback can restore it. Do not emit this type for a new feature.
+- **`sketch`:** draws a freeform profile from `segments` (`line`, `arc`, `circle`, or `polyline`). Give the sketch a `name`; an `extrude` or `cut` references it with `seed` and omits `plane`/`shape`. `closed` adds the closing segment.
+- **`thread` / `hole_style` / `fit`:** standard metric holes. Clearance holes follow ISO 273 (`fit` selects close, normal, or loose); `tapped` uses the common coarse tap-drill diameter. Cosmetic thread annotations are not created yet; only the correct hole geometry is cut.
+- **`configurations`:** dimension-driven part families. Each entry names a SolidWorks configuration and overrides profiles by `"FeatureName.parameter"`; only `extrude` rectangle `length`/`width`, `extrude` circle `diameter`, and `cut`/`hole` circle `diameter` are supported. Configurations are created after the base tree, and rollback removes them.
+- **`drawing_view`:** inserts a view of a saved model on the current drawing. `model_path` must be an existing `.sldprt` or `.sldasm`; `view` selects the standard orientation. The client opens the model to read its localized standard-view names, so it works on Chinese, English, and French SolidWorks installs. Drawing views are not part of model-feature rollback yet.
+- **`base_flange`:** creates a sheet metal base flange from the same closed profiles as extrude. `thickness` is required; `radius` defaults to the thickness. SolidWorks also creates the sheet-metal and flat-pattern features. Edge flanges and weldments are not implemented yet.
 - **`linear_pattern` / `circular_pattern` / `mirror` / `shell` / `draft`:** operate on the current solid. `seed` may reference the `name` of an earlier feature in the same response; the client maps it to the generated SolidWorks feature name.
 - **`sweep`:** the sweep uses a circular profile of `diameter`. The path is drawn on `path_plane`, with `path_shape` set to `line` or `arc`; `path_length` is in millimetres.
 - **`loft`:** two profiles are sketches on `plane` and on an offset plane `height` millimetres away. `profile1` and `profile2` use the same shape fields as sketch features.
@@ -372,6 +449,10 @@ The Rebuild track treats the LLM as a **schema-driven parameterizer**. The model
 2. **Prompts iterate quickly.** Updating a server prompt takes seconds; shipping a new add-in requires a rebuild and reinstall.
 3. **The server can run headless.** That keeps the door open for batch processing, CI checks, and a future web front end.
 
+### One workflow, thin hosts
+
+`ModelingWorkflow` owns the whole loop: request, validation, preview, COM execution, history, and rollback. The task pane and the modal fallback are thin hosts that inject preview, confirmation, status, and busy callbacks. `IGenerationClient`, `IModelingBackend`, and `IRunHistory` are the seams used by the dependency-free client tests. On the server, `app.py` is only access control, routes, and SSE framing; request parsing and generation/repair live in `services/request_parser.py` and `services/generation.py`.
+
 ### A domain prompt, not a generic one
 
 General models fail at CAD not because they lack intelligence, but because they lack context. They do not know the difference between a front plane and a top plane, or that a cut's Z coordinate must fall inside the base thickness.
@@ -386,7 +467,7 @@ The fallback is pragmatic, not elegant. Keep SolidWorks focused while a model is
 
 ## Prompt engineering
 
-The prompts live in [`server/prompts/`](server/prompts/) and are versioned with `PROMPT_VERSION = "3.0.0"`. Chinese, English, and French prompts are native, not translations at runtime; the server selects one from an optional `language` field (`zh`, `en`, or `fr`) or detects it from the request text. Each prompt encodes five things:
+The prompts live in [`server/prompts/`](server/prompts/) and are versioned with `PROMPT_VERSION = "3.7.0"`. Chinese, English, and French prompts are native, not translations at runtime; the server selects one from an optional `language` field (`zh`, `en`, or `fr`) or detects it from the request text. Each prompt encodes five things:
 
 1. **Output discipline.** JSON only — no markdown, no prose, no code fences.
 2. **Coordinate rules.** Per-plane axis mappings, with a worked example for a 200 × 100 × 20 base and four holes.
@@ -593,7 +674,7 @@ Silent uninstall:
 
 ## Testing
 
-The server suite uses Flask's test client and a mocked LLM client. The client has a dependency-free validator test runner, and the GitHub Actions workflows cover the build and both test suites; the installer is built locally with `build_installer.ps1`.
+The server suite uses Flask's test client and a mocked LLM client, including revision, document-context, and auto-repair cases. The client has a dependency-free runner that checks the validator, request serialization (revision tree, context), the shared workflow, history counting, and modeling sequencing; the GitHub Actions workflows cover the build and both test suites; the installer is built locally with `build_installer.ps1`.
 
 ```bash
 cd server
@@ -607,7 +688,7 @@ msbuild client\tests\Vulcan.Client.Tests\Vulcan.Client.Tests.csproj /p:Configura
 client\tests\Vulcan.Client.Tests\bin\x64\Release\Vulcan.Client.Tests.exe
 ```
 
-An optional SolidWorks smoke run exercises the real modeler. It requires SolidWorks 2025 on the machine, closes the documents it creates, and restores the prompt preferences it changes:
+An optional SolidWorks smoke run exercises the real modeler, including document-context capture, mid-plane and two-sided geometry, selective edge filters, offset planes, dimension editing, freeform sketches, standard holes, dimension-driven configurations, drawing views, sheet metal base flanges, runtime verification with snapshots, and one-step rollback. It requires SolidWorks 2025 on the machine, closes the documents it creates, and restores the prompt preferences it changes:
 
 ```bat
 msbuild tools\SolidWorksVerify\SwVerify.csproj /p:Configuration=Release /p:Platform=x64
@@ -633,6 +714,9 @@ VULCAN_RATE_LIMIT_MAX_KEYS="10000"
 VULCAN_TRUST_PROXY="false"
 VULCAN_ALLOW_CUSTOM_LLM_BASE_URL="true"
 MAX_PROMPT_LENGTH="4000"
+MAX_TREE_LENGTH="32768"
+MAX_CONTEXT_LENGTH="16384"
+MAX_REPAIR_ATTEMPTS="1"
 LLM_TIMEOUT="30"
 LOG_LEVEL="INFO"
 LOG_FILE="vulcan_server.log"
@@ -657,6 +741,9 @@ The `QINIU_*` names are historical: the first deployment used Qiniu Cloud. They 
 | `MAX_LLM_API_KEY_LENGTH` | `512` | Maximum accepted BYOK key length |
 | `MAX_LLM_BASE_URL_LENGTH` | `512` | Maximum accepted custom base URL length |
 | `MAX_PROMPT_LENGTH` | `4000` | Maximum prompt length in characters |
+| `MAX_TREE_LENGTH` | `32768` | Maximum characters in a revision `current_tree` |
+| `MAX_CONTEXT_LENGTH` | `16384` | Maximum characters in the document `context` |
+| `MAX_REPAIR_ATTEMPTS` | `1` | Retries for a rejected model output; `0` disables self-repair |
 | `LLM_TIMEOUT` | `30` | Upstream request timeout in seconds |
 | `LOG_LEVEL` | `INFO` | Log level; prompts are logged by length only at INFO |
 | `LOG_FILE` | `vulcan_server.log` | Rotating log file |
@@ -703,8 +790,9 @@ Non-loopback hosts must use HTTPS unless `VULCAN_ALLOW_INSECURE=true` is set for
 ### Tuning
 
 - `temperature 0.05`, `top_p 0.95`, `max_tokens 2048` in [`providers.py`](server/services/providers.py) control the model call.
+- `MAX_REPAIR_ATTEMPTS = 1` in [`config.py`](server/config.py) controls how many times a rejected output is fed back. `0` disables auto-repair.
 - `LLM_TIMEOUT = 30` in [`config.py`](server/config.py) controls the server-side request timeout.
-- `ApiClient` uses a 60-second client timeout so the server can wait out a slow model response. Keep it above `LLM_TIMEOUT`.
+- `ApiClient` uses a 120-second client timeout so the server can wait out a slow model response plus one repair attempt. Keep it above `(MAX_REPAIR_ATTEMPTS + 1) * LLM_TIMEOUT`.
 
 ## API reference
 
@@ -730,6 +818,41 @@ Request:
 |---|---|---|---|
 | `prompt` | string | yes | Natural-language request; prompts longer than `MAX_PROMPT_LENGTH` are rejected |
 | `language` | string | no | `zh`, `en`, or `fr`; detected from the prompt when omitted |
+| `current_tree` | object | no | Enables revision mode. The current valid feature tree; the server returns a complete revised tree. Limited by `MAX_TREE_LENGTH` and validated with the same rules as a model response. |
+| `context` | object | no | Read-only document snapshot: `document_type`, `document_name`, `units`, `body_count`, `feature_count`, `bbox_mm`, `features`, and `selection`. Unknown keys are dropped; limited by `MAX_CONTEXT_LENGTH`. |
+
+A revision request adds the current tree and, optionally, the document context:
+
+```json
+{
+  "prompt": "把四个孔改成直径 12mm，离边 15mm",
+  "current_tree": {
+    "features": [
+      {
+        "feature_type": "extrude",
+        "params": { "plane": "前视基准面", "shape": "rectangle", "length": 200, "width": 100, "depth": 20 }
+      }
+    ]
+  },
+  "context": {
+    "document_type": "part",
+    "units": "mm",
+    "body_count": 1,
+    "feature_count": 5,
+    "bbox_mm": [0, 0, 0, 200, 100, 20],
+    "features": [
+      {
+        "name": "Boss-Extrude1",
+        "type": "Extrusion",
+        "dimensions": [
+          { "full_name": "D1@Sketch1@Part.Part", "name": "D1@Sketch1", "value_mm": 50 }
+        ]
+      }
+    ],
+    "selection": [{ "type": "face", "normal": [0, 0, 1], "radius_mm": 5 }]
+  }
+}
+```
 
 Success — `200 OK` with the feature tree:
 
@@ -763,7 +886,7 @@ Errors use a small envelope:
 
 | Status | Condition |
 |---|---|
-| `400` | Missing, non-string, too long, or empty `prompt`, no valid feature envelope, or invalid feature parameters |
+| `400` | Missing, non-string, too long, or empty `prompt`; no valid feature envelope; invalid feature parameters; or an invalid or oversized `current_tree` / `context` |
 | `401` | `VULCAN_API_TOKEN` is set and the bearer token is missing or wrong |
 | `429` | The per-IP rate limit was exceeded |
 | `503` | The LLM provider is unreachable or the request timed out |
@@ -787,10 +910,13 @@ Same request body and headers as `/api/v1/generate`. The response is `text/event
 | Event | Payload |
 |---|---|
 | `delta` | `{"type":"delta","text":"..."}` for each provider text chunk |
-| `result` | `{"type":"result","data":{...}}` with the validated feature tree |
+| `status` | `{"type":"status","message":"...","attempt":1}` while the server is repairing a rejected output |
+| `result` | `{"type":"result","data":{...},"meta":{"repair_attempts":0}}` with the validated feature tree |
 | `error` | `{"type":"error","message":"...","status":400}` when the request or model output is invalid |
 
-The server accumulates the text, parses the JSON, and applies the same envelope and feature validation as the non-streaming endpoint.
+The server accumulates the text, parses the JSON, and applies the same envelope and feature validation as the non-streaming endpoint. A non-streaming response reports repairs with the `X-Vulcan-Repair-Attempts` header.
+
+**Privacy.** The optional document context is sent to the configured model provider. It contains the document name, units, bounding box, top-level feature names, and selected-object geometry; it never contains file contents.
 
 **Security.** The server supports an optional bearer token and per-IP rate limiting. It does not terminate TLS and has no user accounts. Keep `HOST=127.0.0.1` or put it behind a TLS reverse proxy, set `VULCAN_API_TOKEN`, and never enable Flask debug mode in production.
 
@@ -806,22 +932,23 @@ Vulcan/
 ├── client/                       # Active C# / WPF client
 │   ├── Vulcan.SolidWorksClient/
 │   │   ├── Core/                 #   SwAddIn — COM registration and lifecycle
-│   │   ├── Models/               #   ModelData — request/response types
-│   │   ├── Services/             #   ApiClient, SwModeler, ModelingEngine, VulcanStatus, validator
-│   │   ├── UI/                   #   MainWindow, task pane, SettingsWindow, PreviewWindow, StatusWindow
+│   │   ├── Models/               #   ModelData, DocumentContext — request/response types
+│   │   ├── Services/             #   ApiClient, ModelingWorkflow, SwModeler partials,
+│   │   │                         #   ModelingEngine, RunHistory, VulcanStatus, validator
+│   │   ├── UI/                   #   MainWindow, task pane, Settings, Preview, History, Status
 │   │   ├── icons/                #   Brand icons and command icon strips
 │   │   ├── ReferenceDLL/         #   SolidWorks interop assemblies
 │   │   ├── Vulcan Setup/         #   Inno Setup installer
 │   │   ├── packaging/            #   install/uninstall scripts
 │   │   └── build_installer.ps1   #   Stages dist and builds the installer
-│   └── tests/Vulcan.Client.Tests/ #   Dependency-free validator test runner (CI)
+│   └── tests/Vulcan.Client.Tests/ #   Dependency-free validator, workflow, request, history runner (CI)
 ├── server/                       # Active Flask server
-│   ├── app.py                    #   Flask entry point
+│   ├── app.py                    #   Flask routes, access control, SSE framing
 │   ├── config.py                 #   Environment configuration
 │   ├── .env.example              #   Provider, auth, and server template
 │   ├── Dockerfile                #   python:3.11-slim + gunicorn image
 │   ├── prompts/                  #   Versioned zh/en/fr prompts
-│   ├── services/                 #   LLM client and feature validator
+│   ├── services/                 #   Generation, request parsing, LLM client, feature validator
 │   ├── tests/                    #   pytest suite
 │   └── utils/                    #   Logging, rate limiting, exceptions
 ├── archive/                      # Historical code kept for reference
@@ -844,7 +971,7 @@ Vulcan/
 | SolidWorks | Built and tested against SolidWorks 2025 (`FeatureExtrusion3`, `FeatureCut4`, `FeatureRevolve`, `FeatureFillet3`, `InsertFeatureChamfer`). Older releases may need parameter updates or the UI fallback; they are not part of the tested matrix. |
 | Client platform | Windows only, x64, .NET Framework 4.8. |
 | Server platform | Python 3.10–3.11; local, Docker, or headless. |
-| Feature types | `extrude`, `cut`, `revolve`, `fillet`, `chamfer`, `linear_pattern`, `circular_pattern`, `mirror`, `shell`, `draft`, `sweep`, `loft`, `rib`, `counterbore`, `countersink`, `hole_array`, `note`, and `insert_component` are implemented. |
+| Feature types | `extrude`, `cut`, `revolve`, `fillet`, `chamfer`, `linear_pattern`, `circular_pattern`, `mirror`, `shell`, `draft`, `sweep`, `loft`, `rib`, `counterbore`, `countersink`, `hole_array`, `sketch`, `note`, `insert_component`, `drawing_view`, `base_flange`, and `edit_dimension` are implemented; `configurations` adds dimension-driven part families. |
 | Planes | The modeler routes front, top, and right datum planes and resolves Chinese, English, and French plane names. |
 | Validation | The server checks the envelope and validates feature parameters; envelope deserialization and field defaults live in the C# client. |
 | Authentication | Optional bearer token (`VULCAN_API_TOKEN`) and per-IP rate limiting. TLS and user accounts still belong in a reverse proxy. |
@@ -879,6 +1006,26 @@ Server logs are written to `vulcan_server.log` in the working directory, rotated
 ## Release notes
 
 Release notes are kept in the README so the documented behavior and the shipped code stay in one place.
+
+### Unreleased
+
+- Added iterative revision: the preview window accepts follow-up instructions and sends `current_tree`; the server returns and validates the complete revised tree.
+- Generate and revision requests can carry a document context (units, bounding box, feature names, selection) for reference resolution.
+- The server retries a rejected model output once with the validator errors (`MAX_REPAIR_ATTEMPTS`), reports `X-Vulcan-Repair-Attempts`, and streams a `status` event.
+- Added local run history (last 50) with replay, prompt reuse, JSON copy, and per-run status.
+- Added one-step rollback of the last generation by removing the features the run created, in reverse order. It does not rely on SolidWorks API undo, which faults on grouped feature creation in SolidWorks 2025. **修改本次结果** rolls back and reopens the preview.
+- Added termination controls (`mid_plane`, `through_all`, `through_next`, and two-sided `depth2`) plus selective fillet/chamfer edges (`axis_x/y/z`, `circular`).
+- Added `edit_dimension` for changing existing driving dimensions from the document context; rollback restores the previous values. The context now includes feature dimensions.
+- Added `plane_offset` for offset datum planes; extrusion and cuts can sketch on the offset plane, and rollback removes it.
+- Added runtime geometry verification and BMP snapshots: each run records body count, bounding box, volume, and warnings; the result window shows the snapshot and metrics, and run history keeps the result.
+- Added freeform sketches (`line`, `arc`, `circle`, `polyline`) that extrude/cut can reference with `seed`.
+- Added standard metric holes: ISO 273 clearance sizes (`close`/`normal`/`loose`) and common tap-drill diameters via `thread`/`hole_style`; cosmetic thread annotations are not created yet.
+- Added dimension-driven configurations: a top-level `configurations` array overrides named feature dimensions per SolidWorks configuration; rollback removes the configurations with the run.
+- Added drawing views: `drawing_view` inserts a standard view of a saved part or assembly and resolves localized view names from the model.
+- Added sheet metal base flanges: `base_flange` uses a closed profile, thickness, and bend radius, and lets SolidWorks generate the sheet-metal and flat-pattern features.
+- The prompt contract is now `PROMPT_VERSION = "3.7.0"` with native revision, context, termination, edge-filter, dimension-edit, sketch, standard-hole, configuration, drawing-view, and base-flange guidance.
+- The task-pane and modal panels can cancel an in-flight request; generation and revision show when the server repaired its own output.
+- Refactored the client around a shared `ModelingWorkflow` and split the 3,300-line modeler into focused partial files; split server request parsing and generation out of `app.py`.
 
 ### 1.3.0
 
@@ -929,6 +1076,19 @@ Release notes are kept in the README so the documented behavior and the shipped 
 - [x] A mocked COM layer for client CI.
 - [x] A task-pane UI instead of a modal panel.
 - [x] Assembly-level operations and drawing annotations.
+- [x] Iterative revision from the preview with the current feature tree.
+- [x] Document-aware generation (units, bounding box, feature names, selection).
+- [x] Automatic repair of rejected model output.
+- [x] Local run history, replay, and one-step rollback.
+- [x] Termination controls and selective fillet/chamfer edges.
+- [x] Existing dimension editing with rollback.
+- [x] Offset datum planes for sketches, bosses, and cuts.
+- [x] Runtime geometry verification and snapshots.
+- [x] Freeform sketches and standard metric holes.
+- [x] Dimension-driven configurations and part families.
+- [x] Drawing views; assembly insertion already exists.
+- [x] Sheet metal base flange.
+- [ ] Assembly mates, sheet metal edge flanges, and weldments.
 
 All planned roadmap items are complete. New work is tracked in GitHub issues.
 

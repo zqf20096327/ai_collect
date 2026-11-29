@@ -16,27 +16,31 @@
 
 ## Screenshots
 
-The Home and Overview screenshots use example sessions. The remaining screenshots come from real Claude Code and Codex sessions. The numbered labels were added for this README; the dashboard doesn't show them.
+The screenshots come from real Claude Code, Codex and OpenCode sessions. The numbered labels were added for this README; the dashboard doesn't show them.
 
-![Home showing a pinned session above the sessions grouped by project](docs/home.jpg)
+![Home with the sessions grouped by project folder, what each one is doing, and the views in the header](docs/home.jpg)
 
 *Home: pinned sessions above the project tree. Click a session's star on Home or in the left session list to pin or unpin it. Pinned sessions stay above other sessions in their group and remain visible outside the selected date range.*
 
-![Overview with a starred session in the left sidebar, the Turns chart in the center and a selected turn in the compact Details panel](docs/overview.jpg)
+![Overview of a session: its totals and cost, one bar per turn, context use and activity by group, with the open turn in Details](docs/overview.jpg)
 
 *Overview: totals, one bar per turn, context use and activity. Click a bar to open the turn.*
 
-![Route of one turn with three parallel subagents and an open tool call](docs/route.jpg)
+![Route of one turn with two parallel subagents and an open tool call](docs/route.jpg)
 
 *Route: follow a turn through tool calls and parallel subagents. Click a stop to see its input and output.*
 
-![Chat with a prompt, model thinking, failed agent calls and a reply](docs/chat.jpg)
+![Chat with a prompt, a tool call chip and the formatted reply](docs/chat.jpg)
 
 *Chat: prompts, thinking, tool chips and replies in order.*
 
 ![Context view with a context window grid and estimated tokens by category](docs/context.jpg)
 
 *Context: what fills the context window, down to each record.*
+
+![Compare with Claude Code, OpenCode and Codex reviewing the same branch: the sessions pinned at the top, each one's setup, and its numbers against A](docs/compare.jpg)
+
+*Compare: up to three sessions side by side, each measured against the first.*
 
 ## How it works
 
@@ -248,13 +252,24 @@ node scripts/demo.js
 
 The demo opens at http://localhost:4800.
 
+### Compare sessions
+
+Put up to three sessions side by side: the same task run again, or done by another agent. The first one, **A**, is the baseline; every other number shows its change from A. Click the compare button beside a session (on hover), or open **Compare** and add sessions from its menu. Compare shows each session's setup, numbers, tools, files, answers and every step, and hides secrets as •••.
+
 ### Desktop notifications
 
 Choose **Notify** under **⚙ Settings** in the header to get a desktop notification when a session needs you (a permission, a question, an MCP server asking), and optionally when a turn finishes. The browser asks for permission the first time. Notifications appear only while the dashboard window is not focused. Click one to open that session.
 
 ### Keyboard shortcuts
 
-Press **?** (or the **?** button in the header) for the list. **j** / **k** (or **]** / **[**) step through the turns, **Shift+J** / **Shift+K** through the sessions, **0** goes to All activity, **u** to the next session that needs you, **Esc** closes the turn, **/** goes to the search, and **1**–**5** switch between Home, Overview, Route, Chat and Context. The same dialog has a tab with common Claude Code keys, linked to its docs.
+Press **?** (or the **?** button in the header) for the list.
+
+- **Turns:** **j** / **k** (or **]** / **[**) step through them, **g** / **Shift+G** go to the first / last, **Esc** closes the turn.
+- **Sessions:** **Shift+J** / **Shift+K** step through them, **0** goes to All activity, **u** to the next session that needs you, **`*`** pins or unpins the selected session, **c** adds it to Compare or takes it out.
+- **Views and panels:** **1**–**6** switch between Home, Overview, Route, Chat, Context and Compare (also in the header, beside the name); **s** hides or shows the sessions list, **d** Details, **w** widens Details over the view; **f** puts Compare in full width.
+- **Other:** **/** goes to the search, **p** freezes the live updates.
+
+The same dialog has a tab with common Claude Code keys, linked to its docs.
 
 ### Dashboard languages
 
@@ -287,6 +302,21 @@ Want another language? [Open an issue to request one](https://github.com/radekwo
 | OBSERVER_LOAD_DAYS | 7 | Days of session folders read at start, today included; 0 reads every day |
 | OBSERVER_CONTEXT_FIELD | 100000 | Maximum characters shown per context field |
 | OBSERVER_CODEX_CONTEXT_WINDOW | 272000 | Fallback Codex context window, in tokens |
+
+### Cost estimates
+
+Overview and Compare show what a session cost at the model maker's API prices. Each model step is priced from its tokens: input, output, cache reads, and cache writes. Claude's 1-hour cache writes cost more than 5-minute ones and are priced separately. Prompts above a model's long-context threshold use the higher price. OpenCode reports what each step cost, and that figure is used as it is.
+
+It is an estimate. On a subscription such as Claude Max or ChatGPT Plus you don't pay per token, but the estimate still compares runs fairly. A model with no known price shows **–**. A total that leaves out such steps is marked **\***.
+
+The built-in prices come from the [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) and [OpenAI](https://developers.openai.com/api/docs/pricing) pricing pages (November 2026), in `server/lib/features/cost/prices.js`. To add a model or correct a price, create `prices.json` in the data directory (`~/.claude/session-observer/` by default) and restart the server. Prices are USD per million tokens. `input` and `output` are required. A missing cache price falls back to the input price.
+
+~~~json
+{
+  "deepseek-v4.1-flash": { "input": 0.3, "output": 1.2, "cache_read": 0.03 },
+  "claude-opus-5-5": { "input": 4, "output": 20, "cache_read": 0.2, "cache_write": 5, "cache_write_1h": 8 }
+}
+~~~
 
 ## Development
 

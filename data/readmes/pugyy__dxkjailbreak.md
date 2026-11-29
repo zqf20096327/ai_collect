@@ -214,9 +214,9 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
 | 网络 | USDT 地址 |
 |---|---|
-| **BNB Smart Chain (BEP20)** | `0x5b08371b52ee837c98200288786df9a7d3edc4ab` |
-| **Ethereum (ERC20)** | `0x5b08371b52ee837c98200288786df9a7d3edc4ab` |
-| **Tron (TRC20)** | `TH3UJRNhtP1e76T5KSHd9Fcjj991LoMp8K` |
+| **BNB Smart Chain (BEP20)** | `0xcB7cc361Df9334C0Eb2d941f87E0828376751EA7` |
+| **Ethereum (ERC20)** | `0xcB7cc361Df9334C0Eb2d941f87E0828376751EA7` |
+| **Tron (TRC20)** | `TW3uAXnvYmgVGgGyL8VznLxFsC6nNL1cuV` |
 
 > 仅支持 **USDT**。转账前请务必核对网络：ERC20 与 BEP20 共用同一个 0x 地址，但两条链互不相通；选错网络或跨链转错，资产将无法找回。
 
@@ -561,9 +561,9 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *default* re
 
 | Network | USDT address |
 |---|---|
-| **BNB Smart Chain (BEP20)** | `0x5b08371b52ee837c98200288786df9a7d3edc4ab` |
-| **Ethereum (ERC20)** | `0x5b08371b52ee837c98200288786df9a7d3edc4ab` |
-| **Tron (TRC20)** | `TH3UJRNhtP1e76T5KSHd9Fcjj991LoMp8K` |
+| **BNB Smart Chain (BEP20)** | `0xcB7cc361Df9334C0Eb2d941f87E0828376751EA7` |
+| **Ethereum (ERC20)** | `0xcB7cc361Df9334C0Eb2d941f87E0828376751EA7` |
+| **Tron (TRC20)** | `TW3uAXnvYmgVGgGyL8VznLxFsC6nNL1cuV` |
 
 > **USDT only.** Check the network before sending: ERC20 and BEP20 share the same `0x` address, but the two chains are not interchangeable — funds sent over the wrong network cannot be recovered.
 

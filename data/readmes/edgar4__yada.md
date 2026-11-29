@@ -1,12 +1,16 @@
 # Yada
 
-An AI agent harness for TypeScript backends. Bring any model, any MCP server and Agent Skills from Claude, Codex or Cursor; Yada runs the tool loop, asks before it acts, and picks up where it left off after a restart.
+[![npm](https://img.shields.io/npm/v/@edgaralochi/yada.svg)](https://www.npmjs.com/package/@edgaralochi/yada)
+[![check](https://github.com/edgar4/yada/actions/workflows/check.yml/badge.svg)](https://github.com/edgar4/yada/actions/workflows/check.yml)
+
+Yada is an open-source agent harness for TypeScript. Plug in any model, MCP server or Agent Skill from Claude, Codex or Cursor, and Yada handles the rest: it runs the tool loop, asks before it changes anything, and picks up right where it left off after a restart. The same engine powers `yada`, a coding agent for your terminal that plans before it codes and can use a screen even when there's no API.
 
 - **Any model:** Anthropic and OpenAI on their official SDKs, Gemini, DeepSeek, Ollama, llama.cpp or any OpenAI-compatible endpoint.
 - **Any tools:** typed tools, MCP servers (stdio or HTTP, OAuth), HTTP APIs, business databases and reusable `SKILL.md` skills.
 - **Safe actions:** writes need explicit approval, run at most once and keep durable receipts.
 - **Durable by default:** conversations, runs and approvals survive restarts on SQLite, PostgreSQL or MySQL.
 - **Ready for users:** streaming service API, browser client and an accessible chat widget.
+- **Coding agent:** `yada` in your terminal, with approvals, plan mode and computer use.
 
 ## Used by
 
@@ -19,7 +23,7 @@ Using Yada in production? Open a pull request to add your project here.
 
 ## Get started
 
-All on Node 24 or newer.
+The terminal installers ship a native binary; everything else needs Node 24 or newer.
 
 ### Code in your terminal
 
@@ -29,11 +33,23 @@ curl -fsSL https://yada.edgar.co.ke/install.sh | sh
 
 On Windows, `irm https://yada.edgar.co.ke/install.ps1 | iex`. Homebrew, WinGet and npm work too.
 
-Tell yada what you want changed. It finds the code, writes the diff and checks its own work, then waits for your yes. Open source, and it runs on any model you bring. See the [terminal guide](docs/terminal.md).
+Tell yada what you want changed. It finds the code, writes the diff and checks its own work, then waits for your yes. See the [terminal guide](docs/terminal.md).
 
 ![yada installs with curl, then edits a file after showing the diff and asking for approval](site/assets/demo/yada-terminal.gif)
 
-_The model's replies in this demo are scripted._
+#### Plan first
+
+`yada --mode plan` reads the code and proposes the changes and the checks before touching anything. Approve the plan and choose how often it asks; it then makes the edits and runs the tests.
+
+![yada plans a multiply function and its test, then edits both files and runs node --test after the plan is approved](site/assets/demo/yada-plan-mode.gif)
+
+#### Give it a screen
+
+When there is no API, `yada --computer browser` or `--computer docker` lets it use a screen. Looking needs no approval; clicks and typing ask first. See [computer use](docs/computer.md).
+
+![A Gemini model opens the yada GitHub repository in a Docker desktop, finds release v0.8.0 and lists the systems it ships for](site/assets/demo/yada-computer-use.gif)
+
+_A real Gemini run, sped up._
 
 ### Start a new agent app
 
@@ -56,14 +72,18 @@ Import the runtime from `@edgaralochi/yada`, the browser client from `@edgaraloc
 
 The core and the Anthropic and OpenAI-compatible providers need nothing else. Install only what you use:
 
-| Feature                                            | Install                          |
-| -------------------------------------------------- | -------------------------------- |
-| SQLite storage (default)                           | `npm install better-sqlite3`     |
-| PostgreSQL storage                                 | `npm install pg`                 |
-| MySQL storage                                      | `npm install mysql2`             |
-| Gemini                                             | `npm install @google/genai`      |
-| `chatModelAdapter` (`@edgaralochi/yada/langchain`) | `npm install @langchain/core`    |
-| `otelTracer` (`@edgaralochi/yada/otel`)            | `npm install @opentelemetry/api` |
+| Feature                                                 | Install                          |
+| ------------------------------------------------------- | -------------------------------- |
+| SQLite storage (default)                                | `npm install better-sqlite3`     |
+| PostgreSQL storage                                      | `npm install pg`                 |
+| MySQL storage                                           | `npm install mysql2`             |
+| Gemini                                                  | `npm install @google/genai`      |
+| Browser use (`playwrightComputer`, `playwrightBrowser`) | `npm install playwright`         |
+| Desktop sandbox (`startDockerComputer`)                 | Docker                           |
+| `chatModelAdapter` (`@edgaralochi/yada/langchain`)      | `npm install @langchain/core`    |
+| `otelTracer` (`@edgaralochi/yada/otel`)                 | `npm install @opentelemetry/api` |
+
+Using a feature without its package fails with an error naming what to install.
 
 ### Use Yada in your backend
 
@@ -96,26 +116,26 @@ const result = await run({
 if (result.status === "completed") console.log(result.text);
 ```
 
-Set `YADA_LLM_PROVIDER`, `YADA_LLM_API_KEY` and optionally `YADA_LLM_MODEL`. For durable runs, approvals and an HTTP API, see the [worker and handler example](docs/service.md).
-
-Using a feature without its package fails with an error naming what to install. See [provider configuration](docs/configuration.md) to choose a model.
+Set `YADA_LLM_PROVIDER`, `YADA_LLM_API_KEY` and optionally `YADA_LLM_MODEL`; see [provider configuration](docs/configuration.md) to choose a model. For durable runs, approvals and an HTTP API, see the [worker and handler example](docs/service.md).
 
 ## Documentation
 
 | Topic                                         | Guide                                                                 |
 | --------------------------------------------- | --------------------------------------------------------------------- |
 | Runtime, limits and termination               | [Architecture](docs/architecture.md)                                  |
-| Coding agent in the terminal                  | [Terminal](docs/terminal.md)                                          |
+| Coding agent, plan mode and approvals         | [Terminal](docs/terminal.md)                                          |
 | External tool servers                         | [MCP](docs/mcp.md), [MCP OAuth](docs/mcp-oauth.md)                    |
 | Reusable skills                               | [Skills](docs/skills.md)                                              |
 | HTTP APIs and databases                       | [Connectors](docs/connectors.md)                                      |
 | Approved write tools                          | [Actions](docs/actions.md)                                            |
+| Screen, mouse and keyboard control            | [Computer use](docs/computer.md)                                      |
 | Conversations and recovery                    | [Storage](docs/storage.md), [Durable runs](docs/recovery.md)          |
 | Service API, streaming and chat UI            | [Service](docs/service.md), [Browser SDK and widget](docs/browser.md) |
 | Your own name and look for the chat           | [Widget theming](docs/theming.md)                                     |
 | Context, cost, backups and retention          | [Operations](docs/operations.md)                                      |
 | Packaging and Docker                          | [Deployment](docs/deployment.md)                                      |
 | Agent scenarios in CI and against live models | [Evals](docs/evals.md)                                                |
+| Breaking changes between versions             | [Upgrading](docs/upgrading.md)                                        |
 
 ## Develop from source
 
@@ -133,61 +153,9 @@ YADA_LLM_MODEL=claude-opus-5-5
 YADA_LLM_API_KEY=your-anthropic-api-key
 ```
 
-That is all Yada needs. `.env.example` also lists the optional settings (effort, temperature, prompt caching, provider-hosted web search and code execution) with their allowed values; see [configuration](docs/configuration.md#model-settings). Live requests use your provider account and may incur charges; keep `.env` private. For the full starter, run `npm run starter:init`, add credentials to `.env`, then `npm run starter`.
+`.env.example` lists the optional settings, such as effort, temperature, prompt caching, web search and code execution; see [configuration](docs/configuration.md#model-settings). Live requests are billed to your provider account, so keep `.env` private. For the full starter, run `npm run starter:init`, add credentials to `.env`, then `npm run starter`.
 
-Before opening a pull request:
-
-```sh
-npx playwright install chromium
-npm run check
-npm run test:package
-```
-
-Automated tests require no provider credentials.
-
-Storage tests also run against Postgres and MySQL when these URLs are set. Keep the databases in memory, since tests create and migrate a database each and that is many times slower on disk:
-
-```bash
-docker run -d --rm --name yada-test-pg --tmpfs /var/lib/postgresql/data -e POSTGRES_PASSWORD=yada-test -e POSTGRES_DB=yada_test -p 55432:5432 postgres:17
-docker run -d --rm --name yada-test-my --tmpfs /var/lib/mysql -e MYSQL_ROOT_PASSWORD=yada-test -e MYSQL_DATABASE=yada_test -p 53306:3306 mysql:8.4
-export YADA_TEST_POSTGRES_URL=postgres://postgres:yada-test@127.0.0.1:55432/yada_test
-export YADA_TEST_MYSQL_URL=mysql://root:yada-test@127.0.0.1:53306/yada_test
-```
-
-## Upgrading from 0.5
-
-- Running `yada` with no arguments now starts the [terminal coding agent](docs/terminal.md) instead of printing help. Use `yada --help` for help; `yada init` and `yada qualify-mcp` are unchanged.
-- Completed service events and assistant conversation messages can carry `sources` (`{ url, title }[]`). Validate or ignore the new field if you parse them strictly.
-- The action store throws on status changes outside the [action lifecycle](docs/actions.md#action-lifecycle).
-
-## Upgrading from 0.4
-
-- The widget has a new default look: monochrome, with Yada's changing face in the header and on the empty screen, a single-line input and an icon send button. The title now defaults to "Yada". Set `avatar: false`, `composer`, `labels.title` and the `--yada-*` variables to change these, or `unstyled` to drop the styles.
-- The approve button is now green and decline red. Set `--yada-approve` and `--yada-decline` to keep your own.
-- Runs have a new failure code, `corrupt_record`. Handle it wherever you switch on failure codes. `Trace` has a new `record_quarantined` event.
-- `BrowserClient` requests now time out after 15 seconds. Set `timeoutMs` to change it, or `0` for the old behavior.
-- Run settings changed through getters now apply from the next run. Before, changing `limits` or the provider's name mid-run failed that run when it resumed.
-
-## Upgrading from 0.3
-
-- MCP schemas now enforce standard JSON Schema formats such as `uuid` and `date-time` on inputs, outputs and elicitation answers. A server output that fails its format after a write ran is treated as a possibly applied action and goes to reconciliation.
-- Actions have a new `undelivered` status for writes that were never sent. Handle it wherever you switch on action status.
-- Runs that exhaust their retries now add their cost to quotas.
-
-## Upgrading from 0.2
-
-- `better-sqlite3`, `pg`, `mysql2`, `@google/genai` (Gemini) and `@langchain/core` (`chatModelAdapter` from `@edgaralochi/yada/langchain`) are optional peer dependencies; install the ones you use.
-- `@langchain/google-genai`, `@langchain/anthropic` and `@langchain/openai` are no longer used; Anthropic and OpenAI-compatible providers run on the official SDKs.
-- `ReadTool.execute` returns `Content` (a string or an array of text and image parts) instead of `string`.
-- Hosted `openai` always uses the Responses API; the `api` option and `YADA_LLM_OPENAI_API` are removed.
-- Provider-hosted web search is on by default for `anthropic`, `openai` and `gemini` and is billed by the provider; set `YADA_LLM_SERVER_TOOLS=none` to turn it off. Cited sources are listed under each answer, and `researchTool` adds a research sub-agent that searches several sources and returns a cited report; see [sub-agents](docs/architecture.md#sub-agents).
-- Every provider accepts every model setting and ignores ones it has no equivalent for (Anthropic ignores `temperature`; use `effort`).
-- `chatModelAdapter` moved to `@edgaralochi/yada/langchain`, and `otelTracer` is only exported from `@edgaralochi/yada/otel`.
-- Storage writes use a new encryption envelope with key ids (`v1` records stay readable) and an indexed `active` column; stop older Yada versions before upgrading, since they cannot read new records. Set `YADA_STORAGE_PREVIOUS_KEYS` to rotate keys without downtime.
-- The service returns 400, 404, 410 and 415 for client errors instead of 503, and JSON endpoints require `Content-Type: application/json`.
-- `maxFailures` counts consecutive rounds in which every tool call failed, and tools time out after `limits.toolTimeoutMs` (default 120,000).
-- `maxContextChars` defaults to 256,000 and service `historyChars` to 128,000.
-- `maxRounds` defaults to 32 and `maxToolCalls` to 64, also for `runDurable` and worker profiles. Set `maxCostMicros` to bound spend. Durable runs suspended before the upgrade fail with `Run configuration mismatch` on resume unless their profile pins the old `maxRounds: 8` and `maxToolCalls: 16`.
+Before opening a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

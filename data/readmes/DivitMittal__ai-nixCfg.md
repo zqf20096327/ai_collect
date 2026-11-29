@@ -60,7 +60,7 @@ This repository provides reusable Nix home-manager modules and personal configur
 | **Multiplexers** | `kolu`, `herdr`, `gnhf` |
 | **Browser automation** | `lightpanda`, `agent-browser`, `playwright-mcp` |
 | **Cloud platforms** | `kaggle`, `huggingface_hub` (`hf`) |
-| **Voice** | Talon + `talon-community`, Wispr Flow (darwin cask) |
+| **Voice** | Talon + `talon-community`, Handy (darwin cask), Wispr Flow (Homebrew cask via home-manager-brew) |
 | **Token optimization** | `headroom` proxy, `rtk` (Rust Token Killer), `ponytail` config |
 | **Custom packages** | `wacli` (WhatsApp CLI), `discrawl` (Discord CLI), `zai` (Z.AI CLI), `lightpanda`, `spotify-library-mcp` and `spotify-mcp-server` (Spotify MCP) |
 
@@ -96,11 +96,11 @@ graph TD
 
     CFG --> CHome[home/]
     CHome --> CSet[setup.nix]
-    CHome --> CCoding[coding/]
+    CHome --> CCoding[harnesses/]
     CHome --> CCli[cli/]
-    CHome --> CCld[cloud.nix]
+    CHome --> CCld[forge.nix]
     CHome --> CMcp[mcp.nix]
-    CHome --> CAsst[assistants/]
+    CHome --> CAsst[persistent/]
     CHome --> CVoic[voice/]
     CHome --> CBrws[browser.nix]
     CHome --> CGui[gui.nix]
@@ -141,7 +141,7 @@ The flake has four top-level trees, each auto-imported via `import-tree`:
 | `config/` | Personal `Cfg` home configuration — one composable layer | `import-tree` + `homeManagerModules.default` |
 | `pkgs/` | Custom packages re-exported via `packages.<system>` | Direct attribute set merge |
 
-`config/home/coding/_common/` is a **pure-data library** — it holds shared commands/skills/agents/rules that each tool's `common.nix` generator renders into the tool's native format. Content edits happen once; metadata ripples to every tool.
+`config/home/harnesses/_common/` is a **pure-data library** — it holds shared commands/skills/agents/rules that each tool's `common.nix` generator renders into the tool's native format. Content edits happen once; metadata ripples to every tool.
 
 ______________________________________________________________________
 
@@ -259,17 +259,17 @@ graph LR
     Setup --> UP[pi-nix<br/>homeManagerModules.default]
     Setup --> MH[homeManagerModules.default<br/>all of modules/home]
 
-    IT --> A[assistants/]
+    IT --> A[persistent/]
     IT --> B[browser.nix]
-    IT --> C[cloud.nix]
-    IT --> Cd[coding/]
+    IT --> C[forge.nix]
+    IT --> Cd[harnesses/]
     IT --> Cl[cli/]
     IT --> G[gui.nix]
     IT --> M[mcp.nix]
     IT --> Mu[multiplexers.nix]
     IT --> O[orchestration.nix]
     IT --> Op[optimization/]
-    IT --> Cpx[cliproxyapi/]
+    IT --> Cpx[proxy/]
     IT --> R[review.nix]
     IT --> T[tasks.nix]
     IT --> U[usage.nix]
@@ -285,11 +285,12 @@ Or import specific subsets by path:
 ```nix
 { inputs, ... }: {
   imports = [
-    (inputs.ai-nixCfg + "/config/home/coding")        # Agentic assistants only
+    (inputs.ai-nixCfg + "/config/home/harnesses")        # Agentic assistants only
     (inputs.ai-nixCfg + "/config/home/cli")           # LLM CLI tools only
-    (inputs.ai-nixCfg + "/config/home/cloud.nix")      # Cloud platform CLIs only
+    (inputs.ai-nixCfg + "/config/home/forge.nix")      # ML/model forge CLIs only
     (inputs.ai-nixCfg + "/config/home/mcp.nix")        # Shared MCP servers only
-    (inputs.ai-nixCfg + "/config/home/optimization")   # headroom + rtk + ponytail
+    (inputs.ai-nixCfg + "/config/home/optimization")   # ponytail + caveman
+    (inputs.ai-nixCfg + "/config/home/proxy")          # headroom + rtk + cliproxyapi
   ];
 }
 ```
@@ -309,7 +310,7 @@ Or import specific subsets by path:
 | **Cloud** | `kaggle`, `hf` (huggingface_hub CLI) |
 | **Retrieval** | `ck`, `codegraph`, `dolt` |
 | **Misc CLI** | `happy-coder`, `zai`, `mmx-cli` |
-| **Voice (Darwin)** | Talon + talon-community, Wispr Flow cask (gated by `aiNixCfg.voice.enable`) |
+| **Voice (Darwin)** | Talon + talon-community, Handy cask, Wispr Flow Homebrew cask (gated by `aiNixCfg.voice.enable`) |
 | **MCP servers** | `deepwiki`, `octocode`, `exa`, `playwright` |
 | **Sandboxed app** | `claude-sandboxed` via `sandnix` (macOS: sandbox-exec, Linux: landrun) |
 
@@ -319,7 +320,7 @@ Or import specific subsets by path:
 {
   aiNixCfg = {
     guiApps.enable = false;   # Disable GUI app casks (Antigravity, Perplexity, …)
-    voice.enable = false;     # Skip Talon + Wispr Flow installation
+    voice.enable = false;     # Skip Talon, Handy and Wispr Flow installation
   };
 }
 ```
@@ -330,7 +331,7 @@ ______________________________________________________________________
 
 ## Tool Configurations
 
-Each tool under `config/home/coding/<tool>/` follows the same shape:
+Each tool under `config/home/harnesses/<tool>/` follows the same shape:
 
 | File | Purpose |
 |------|---------|
@@ -375,7 +376,7 @@ Each tool under `config/home/coding/<tool>/` follows the same shape:
 
 ### Codex background server
 
-Home Manager installs the pinned Codex CLI from `config/home/coding/codex/setup.nix`.
+Home Manager installs the pinned Codex CLI from `config/home/harnesses/codex/setup.nix`.
 This configuration enables `programs.codex.syncDaemon`, which syncs the managed
 background server during activation when it is running and its version differs
 from the CLI.
@@ -409,7 +410,7 @@ programs.codex = {
 
 Home Manager installs the generated manifest and image under `CODEX_HOME/pets`.
 Pico's original v2 sprite sheet is tracked in
-`config/home/coding/codex/pets/pico.png`, so rebuilding never depends on Downloads.
+`config/home/harnesses/codex/pets/pico.png`, so rebuilding never depends on Downloads.
 The module accepts 1536×1872 v1 and 1536×2288 v2 sheets. Codex CLI 0.171.0
 requires nine rows; the build keeps those animation rows and omits v2's two
 look-direction rows from the CLI copy, preserving the original source.
@@ -460,7 +461,7 @@ ______________________________________________________________________
 
 ## Shared Content Library (`_common`)
 
-`config/home/coding/_common/` holds shared commands, skills, agents, and rules as pure data. Each tool's `common.nix` consumes this library and renders content into the tool's native format (YAML frontmatter for Claude/Crush/Copilot, prompts for Codex, skill files for Pi, etc.).
+`config/home/harnesses/_common/` holds shared commands, skills, agents, and rules as pure data. Each tool's `common.nix` consumes this library and renders content into the tool's native format (YAML frontmatter for Claude/Crush/Copilot, prompts for Codex, skill files for Pi, etc.).
 
 ```mermaid
 graph LR
@@ -556,7 +557,7 @@ ______________________________________________________________________
 
 ## MCP Servers
 
-Defined in `config/home/mcp.nix` and applied via `programs.mcp.servers`. Toggleable per-tool via each `coding/<tool>/mcp.nix`.
+Defined in `config/home/mcp.nix` and applied via `programs.mcp.servers`. Toggleable per-tool via each `harnesses/<tool>/mcp.nix`.
 
 | Server | Type | Source | Purpose |
 |--------|------|--------|---------|
@@ -593,7 +594,8 @@ graph LR
     V[aiNixCfg.voice] --> E{enable?}
     E -->|true| Talon[programs.talon]
     E -->|true| Darwin{Darwin?}
-    Darwin -->|yes + installDarwinApps| WF[brewCasks.wispr-flow]
+    Darwin -->|yes + installDarwinApps| HN[brewCasks.handy]
+    Darwin -->|yes + installDarwinApps + homebrew module| WF[homebrew.casks wispr-flow]
     Darwin -->|yes + installDarwinApps| TA[brewCasks.talon → programs.talon.package]
     Talon --> TC{enableTalonCommunity?}
     TC -->|true| TL[talon-community store link]
@@ -604,12 +606,12 @@ graph LR
 | Option | Default | Purpose |
 |--------|---------|---------|
 | `aiNixCfg.voice.enable` | `true` | Master switch |
-| `aiNixCfg.voice.installDarwinApps` | `pkgs.stdenv.isDarwin` | Install Wispr Flow and Talon.app via brew-nix casks (needs the host's `pkgs.brewCasks` overlay) |
+| `aiNixCfg.voice.installDarwinApps` | `pkgs.stdenv.isDarwin` | Install Handy and Talon.app via brew-nix casks (needs `pkgs.brewCasks`), plus Wispr Flow via `homebrew.casks` (needs home-manager-brew imported by the host) |
 | `aiNixCfg.voice.enableTalonCommunity` | `true` | Link `talonhub/community` (read-only, from the Nix store) into `~/.talon/user/community` |
 
 The Talon cask downloads an unversioned `latest` DMG, so `voice/default.nix` pins its hash. When upstream ships a new release the build fails on a hash mismatch; refresh it with `nix store prefetch-file https://talonvoice.com/dl/latest/talon-mac.dmg`.
 
-`programs.talon.files."custom/ai-nixCfg.talon"` carries a personal `.talon` script in `voice/talon/`.
+`programs.talon.files."custom/custom.talon"` carries a personal `.talon` script in `voice/talon/`.
 
 ### Browser (`config/home/browser.nix`)
 
@@ -617,6 +619,7 @@ The Talon cask downloads an unversioned `latest` DMG, so `voice/default.nix` pin
 |------|--------|---------|
 | `lightpanda` | `customPkgs.lightpanda` | Headless browser built for AI (Zig) |
 | `agent-browser` | Upstream Nix package on Linux; `bun x` on Darwin | Browser automation CLI for agents |
+| `terminal-browser` | `customPkgs.terminal-browser` (Darwin) | Real Chromium browser rendered inside the terminal (kitty graphics) |
 | `playwright-mcp` | `bun x @playwright/mcp` | Playwright-driven MCP server |
 
 `LIGHTPANDA_DISABLE_TELEMETRY=true` is set as a session variable to opt out of usage telemetry.
@@ -654,9 +657,10 @@ graph LR
 
 | File | Component | Role |
 |------|-----------|------|
-| `optimization/headroom.nix` | `headroom` proxy + shell aliases | Per-agent proxy with `token` mode + `rtk` context tool |
-| `optimization/rtk.nix` | `rtk` CLI | Rust Token Killer — compresses command output 60–90% |
+| `proxy/headroom.nix` | `headroom` proxy + shell aliases | Per-agent proxy with `token` mode + `rtk` context tool |
+| `proxy/rtk.nix` | `rtk` CLI | Rust Token Killer, compresses command output 60–90% |
 | `optimization/ponytail.nix` | `~/.config/ponytail/config.json` | Lazy senior-dev plugin — enforces decision ladder |
+| `optimization/caveman.nix` | `caveman` CLI (`bun x`) | Token-compression skill/plugin installer |
 
 #### Headroom Shell Aliases
 
@@ -729,36 +733,46 @@ Herdr keybindings:
 |------|---------|
 | `lumen` | AI-assisted git review, diff, and commit helper |
 
-### CLIProxyAPI(Plus) (`config/home/cliproxyapi/`, `modules/home/cliproxyapi.nix`)
+### CLIProxyAPI(Plus) (`config/home/proxy/cliproxyapi/`, `modules/home/cliproxyapi.nix`)
 
-Runs `cli-proxy-api-plus` as a background user service (launchd agent on Darwin,
-systemd user unit on Linux) on `127.0.0.1:8317`, fronting both OAuth-backed
-providers (gemini, codex, agy, qwen, kiro, ghcp, kimi, cursor, etc.) and
-custom OpenAI-compatible providers (z-ai, minimax, openrouter) behind one
-Anthropic- and OpenAI-compatible endpoint. Logs go to
-`~/Library/Logs/cliproxyapi.log` on Darwin and the journal on Linux.
+One LAN-wide `cli-proxy-api-plus` runs on T3 (`http://192.168.2.8:8317`,
+infra-nixCfg `hosts/nixos/T3/cliproxyapi.nix`). It holds every OAuth account
+(codex, antigravity, copilot, kiro, kimi, qwen, xai, ...) and every API-key
+provider, behind one Anthropic- and OpenAI-compatible endpoint. Provider keys
+live on T3 in `/var/lib/cliproxyapi/secrets/<provider-name>-api-key` and are
+merged in at service start, never in git.
+
+Every home config sets `programs.cliproxyapi.remote`, so clients point at T3
+and no local service runs. Unset `remote.url` to go back to a local
+`127.0.0.1:8317` service (launchd agent on Darwin, systemd user unit on Linux).
 
 Clients are opt-in under `programs.cliproxyapi.clients`:
 
 | Option | Effect | Default here |
 |--------|--------|--------------|
-| `clients.openai` | exports `OPENAI_BASE_URL`/`OPENAI_API_KEY` (codex, opencode, jcode, forgecode, …) | on |
-| `clients.claudeCode` | sets `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` in Claude Code's settings, replacing its own login | off |
+| `clients.openai` | exports `OPENAI_BASE_URL`/`OPENAI_API_KEY` (codex, opencode, forgecode, …) | on |
+| `clients.claudeCode` | sets `ANTHROPIC_BASE_URL`/`ANTHROPIC_AUTH_TOKEN` in Claude Code's settings, replacing its own login | on |
 
-goose, jcode, Pi, pi-rust, zerostack and Hermes ignore `OPENAI_BASE_URL`, so
-`config/home/cliproxyapi/harnesses.nix` wires each one up, and pins Claude
-Code's model tiers for when `clients.claudeCode` is on. Cursor and Antigravity
-CLI have no base-URL override.
+goose, Pi, pi-rust, zerostack and Hermes ignore `OPENAI_BASE_URL`, so
+`config/home/proxy/cliproxyapi/harnesses.nix` wires each one up, and pins Claude
+Code's model tiers. Cursor and Antigravity CLI have no base-URL override.
 
-Only turn on `clients.claudeCode` once the proxy has an account serving the
-models you use (e.g. `cli-proxy-api-plus -claude-login`).
+Jcode gets named profiles from `programs.jcode.providers`
+(`config/home/harnesses/jcode/setup.nix`): only `cliproxy` (T3), with no
+pinned/default models. Lappkart's unique aliases and any configured Proxion
+models are served by T3, not separate Jcode profiles. Use
+`jcode --provider-profile cliproxy -m <model>` or `/model`. The personal
+profile enables `programs.jcode.manageProviders`: activation replaces the
+providers table, removing stale profiles and model defaults while preserving
+unrelated UI/runtime settings. Keys
+go in `provider-<name>.env` under Jcode's config dir
+(`~/Library/Application Support/jcode` on Darwin, `~/.config/jcode` on Linux)
+as `JCODE_PROVIDER_<NAME>_API_KEY=...`. Activation only creates missing
+placeholders and never truncates an existing key file.
 
-OAuth accounts live in `~/.config/cliproxyapi/auth`; add them with the
-binary's login flags (e.g. `cli-proxy-api-plus -codex-login`). Provider API keys are left out
-of the repo by design — populate them via the dashboard at
-`http://localhost:8317` or inject them from a secret manager by overriding
-`programs.cliproxyapi.settings.openai-compatibility` downstream. The
-activation merge keys providers by `name`, so runtime-added keys survive.
+Add OAuth accounts on T3 with the binary's login flags (e.g.
+`cli-proxy-api-plus -config /var/lib/cliproxyapi/config.yaml -codex-login`) or
+the dashboard at `http://192.168.2.8:8317/management.html`.
 
 ### Usage (`config/home/usage.nix`)
 
@@ -956,7 +970,7 @@ ______________________________________________________________________
 │   ├── default.nix             # Exports: Cfg, default
 │   ├── setup.nix               # Composes config/home/ + upstream modules
 │   └── home/
-│       ├── coding/             # Agentic coding assistants
+│       ├── harnesses/          # Agentic coding harnesses
 │       │   ├── _common/        # Pure data library
 │       │   │   ├── commands/   # 12 reusable commands
 │       │   │   ├── skills/     # 3 skills
@@ -970,34 +984,36 @@ ______________________________________________________________________
 │       │   ├── opencode/       # Providers, themes, formatters, LSP, plugins
 │       │   ├── crush/          # Crush settings, MCP, LSP, permissions
 │       │   ├── antigravity-cli/# Antigravity CLI settings + global skills
-│       │   ├── pi/             # Pi coding agent + 14 extensions
-│       │   ├── higgsfield.nix  # Higgsfield CLI + opt-in Claude plugin (skills + MCP)
-│       │   ├── elevenlabs.nix  # ElevenLabs CLI + opt-in skills (hosted MCP not global)
+│       │   ├── pi/             # Pi coding agent, pi-rust, pi-durable + 14 extensions
 │       │   └── misc.nix        # Misc CLI tools (happy-coder, zai, mmx-cli, zoetrope)
-│       ├── assistants/         # Standalone assistants
+│       ├── persistent/         # Persistent (always-on) harnesses
 │       │   ├── hermes-agent/   # Hermes Agent setup
 │       │   └── openclaw/       # OpenClaw setup (aarch64-darwin)
 │       ├── cli/                # LLM CLI tools
 │       │   ├── aichat.nix      # Multi-provider LLM client (OpenRouter zoo)
 │       │   ├── fabric.nix      # Pattern-based AI workflows
 │       │   ├── vcs.nix         # geminicommit, aicommit2
-│       │   └── retrival.nix    # ck, codegraph, dolt
-│       ├── optimization/       # Token optimization stack
+│       │   ├── retrival.nix    # ck, codegraph, dolt
+│       │   ├── higgsfield.nix  # Higgsfield CLI + opt-in Claude plugin (skills + MCP)
+│       │   └── elevenlabs.nix  # ElevenLabs CLI + opt-in skills (hosted MCP not global)
+│       ├── optimization/       # Token optimization plugins
+│       │   ├── ponytail.nix    # Ponytail plugin config
+│       │   └── caveman.nix     # caveman CLI
+│       ├── proxy/              # Proxies between agents and models/tools
 │       │   ├── headroom.nix    # headroom proxy + shell aliases
-│       │   ├── rtk.nix         # rtk CLI wrapper
-│       │   └── ponytail.nix    # Ponytail plugin config
+│       │   ├── rtk.nix         # rtk CLI output proxy
+│       │   └── cliproxyapi/    # CLIProxyAPI(Plus) settings
 │       ├── multiplexers.nix    # herdr + kolu
-│       ├── orchestration.nix   # ruflo, caveman, gastown, zeroshot, mardi-gras
+│       ├── orchestration.nix   # ruflo, gastown, zeroshot, mardi-gras
 │       ├── tasks.nix           # bead (bd), Beads-Viewer (bv)
 │       ├── review.nix          # lumen
-│       ├── cliproxyapi/        # CLIProxyAPI(Plus) settings
 │       ├── usage.nix           # ccusage
 │       ├── workflows.nix       # ralph-tui, gnhf, openspec, openspecui, …
-│       ├── cloud.nix           # kaggle, hf
+│       ├── forge.nix           # kaggle, hf
 │       ├── mcp.nix             # Shared MCP servers (deepwiki, octocode, exa)
-│       ├── browser.nix         # lightpanda, agent-browser, playwright-mcp
-│       ├── gui.nix             # GUI casks (Antigravity, Perplexity, t3-code, handy)
-│       └── voice/              # Talon + Wispr Flow (Darwin)
+│       ├── browser.nix         # lightpanda, agent-browser, terminal-browser, playwright-mcp
+│       ├── gui.nix             # GUI casks (Antigravity, Perplexity, t3-code)
+│       └── voice/              # Talon + Handy (Darwin)
 │
 ├── pkgs/                       # Custom package definitions
 │   ├── default.nix             # Re-exports all packages per system
@@ -1035,7 +1051,7 @@ ______________________________________________________________________
 | **Conditionals** | `mkIf`, `mkMerge`, `optionalAttrs`, `filterAttrs` — no `with` |
 | **Naming** | kebab-case options and attrs; concise locals (`cfg`) |
 | **Paths** | `xdg.configFile` for XDG paths; `home.file` for dotfiles; `pkgs.formats.json {}` / `pkgs.formats.yaml {}` for generated config |
-| **Auto-import** | `customLib.scanPaths` from `OS-nixCfg` for `flake/`, `modules/home/`, `flake/actions/` |
+| **Auto-import** | `customLib.scanPaths` from `infra-nixCfg` for `flake/`, `modules/home/`, `flake/actions/` |
 | **Formatting** | `nix fmt` runs `alejandra` + `deadnix` + `statix` |
 | **EditorConfig** | UTF-8, LF, 2-space indent, trim trailing whitespace |
 
@@ -1099,7 +1115,7 @@ ______________________________________________________________________
 
 ## Related Repositories
 
-- [DivitMittal/OS-nixCfg](https://github.com/DivitMittal/OS-nixCfg) — Main Nix configurations repository (provides `customLib.scanPaths` and `customLib.mkUvxBin`)
+- [DivitMittal/infra-nixCfg](https://github.com/DivitMittal/infra-nixCfg) — Main Nix configurations repository (provides `customLib.scanPaths` and `customLib.mkUvxBin`)
 
 ______________________________________________________________________
 
@@ -1107,4 +1123,4 @@ ______________________________________________________________________
 
 Context files (`AGENTS.md`, `.claude/rules/*.md`) are checked in but `.claude/agents/`, `.codex/`, `.opencode/` per-project state is generated — run `apm compile` before exploring the repo to get directory-level guidance.
 
-The shared content library at `config/home/coding/_common/` is the canonical source for commands/skills/agents/rules — do **not** duplicate content in tool-specific directories; modify the common markdown and let the tool generators re-render.
+The shared content library at `config/home/harnesses/_common/` is the canonical source for commands/skills/agents/rules — do **not** duplicate content in tool-specific directories; modify the common markdown and let the tool generators re-render.

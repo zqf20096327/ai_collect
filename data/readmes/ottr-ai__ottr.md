@@ -30,6 +30,9 @@ Requirements: Windows 10/11 or Linux, with [Bun](https://bun.sh) ≥ 1.4.2, git,
 
 [docs/install.md](docs/install.md) has every full variant: Windows PowerShell, the Alate provisioning block, the agent-db seed, and the Podman notes.
 
+omp 19.3.0 can encrypt host credentials through the OS vault. Containers cannot decrypt that host snapshot.
+For an encrypted source, use an [empty credential snapshot](docs/install.md#after-the-first-start) and sign in inside the stack.
+
 ### Docker Compose, latest release
 
 The compose file and the image come from the same GitHub release tag. The image is public, so the pull needs no login. Run the seed line before `up`. On a first install the snapshot does not exist, so `up` makes Docker create a directory for the missing bind source, and the entry script refuses that directory.
@@ -120,6 +123,10 @@ See the [service quota specification](docs/specs/service-quotas.md) for the inte
 
 Ottr checks the main ref after each work turn. It restores an on-card move or holds
 the project's merges for a user decision. See the [main guard specification](docs/specs/work-turn-main-guard.md).
+
+A fix card can carry a production check. After the image that holds the fix is live,
+the supervisor runs the check each hour for 48 hours. When the symptom comes back, it
+files a follow-up card. See the [production check specification](docs/specs/production-check.md).
 
 [docs/how-it-works.md](docs/how-it-works.md) has the architecture, the task life cycle and the diagrams.
 

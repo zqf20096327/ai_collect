@@ -43,13 +43,44 @@ Before use, please read the [Privacy Policy (PRIVACY.md)](PRIVACY.md) and [Discl
 - 📝 **Auto-Memo / To-Do Rule Engine**: Floating top-right overlay to manage manual, natural-language (AI-parsed + confirmation card), and "Never Auto-Memo / To-Do" 3-scope rules with `never > todo > note` priority and AI semantic keyword matching, plus one-tap jump from to-dos back to source messages.
 - 📈 **Custom Stats Dashboard, Health Connect 7-Day Trends & Daily App Leaderboard**: Stats tab features a local "Weekly Highlights" natural-language bar, Morning/Evening Briefing card, **Health Connect 7-day sleep/steps mini-bar trend chart** (pure local aggregation, zero AI), Today's Top 5 App Message Leaderboard, 7-day risk trend line, unread/read donut, per-app share bars, and to-do completion ring; weekly AI summary supports missed-run catch-up, auto-continuation on incomplete sentences, full-text expand, and retry, with per-card visibility toggles in Settings "Data & Backup".
 - 🌐 **Bilingual UI, In-App 3-State Language Switch & Multilingual AI / Anti-Scam Layer (i18n)**: Built-in Traditional Chinese (`values-zh-rTW`) and default English (`values/`, fallback = `en`) resource buckets (2,932 UI and XML `@string` resources); Settings Hub supports **3-state "Language" switching (Follow System / 繁體中文 / English; API 33+ syncs via `LocaleManager` per-app settings, API 26–32 smoothly recreates via `attachBaseContext`)**; notifications, widgets, Settings search catalog, and AI natural-language outputs (risk analysis, auto-memo, weekly summary, deep analysis, briefings, diary annotations, proactive intel) all follow the app language setting, while rule-based scam detection (`IndicatorExtractor` / `MemoryEngine` / `ContactContext`) supports both Chinese and English scam lexicons offline.
-- 🖥️ **Desktop Companion (`0.10.0`) & Encrypted LAN Link (`PROTOCOL_VERSION = 2`)**: Compose Multiplatform Windows desktop companion (`-setup.exe` sole installer with single-instance guard, startup verification, 4-in-1 notification center, system tray resident mode, light/dark frosted themes, 10 system + 16+ customization settings, instant language switch, **launch-time auto-update check, update dialog, and About page**). Uses a **desktop-hosted WSS server (`wss://<lan-ip>:49515/link`) + phone OkHttp client** architecture: the phone pairs by **scanning the desktop QR code** (bundled ML Kit, works offline without Google Play Services) or **manually entering the desktop LAN address**, requiring a **6-digit single-use pairing code** on first pair and enforcing **TLS SHA-256 certificate fingerprint pinning** (with fingerprint-keyed dynamic mDNS resolution) for reconnects, with two-way message thread sync, starring, tagging, full CRUD to-dos/notes, quick reply, deep analysis, and multi-session AI chat.
+- 🖥️ **Desktop Companion (`0.11.1`) & Encrypted LAN Link (`PROTOCOL_VERSION = 2`)**: Compose Multiplatform Windows desktop companion (`-setup.exe` sole installer with single-instance guard, startup verification, 4-in-1 notification center, system tray resident mode, light/dark frosted themes, 10 system + 16+ customization settings, instant language switch, **launch-time auto-update check, update dialog, and About page**). Uses a **desktop-hosted WSS server (`wss://<lan-ip>:49515/link`) + phone OkHttp client** architecture: the phone pairs by **scanning the desktop QR code** (bundled ML Kit, works offline without Google Play Services) or **manually entering the desktop LAN address**, requiring a **6-digit single-use pairing code** on first pair and enforcing **TLS SHA-256 certificate fingerprint pinning** (with fingerprint-keyed dynamic mDNS resolution) for reconnects, with two-way message thread sync, starring, tagging, full CRUD to-dos/notes, quick reply, deep analysis, and multi-session AI chat.
 
 ---
 
 ## Release History
 
 For the complete changelog, see [CHANGELOG.md](CHANGELOG.md).
+
+### v5.6.4 Release Highlights (versionCode 70, Desktop 0.12.1, 2026-11-30)
+
+- **Startup Crash Fix for DB `user_version` 28 (#654, PR #655)**: devices left at Room `user_version` 28 by v6.0.0 crashed on every launch after rolling back to 5.x; `DbDowngradeHelper` now also covers 28→25, dropping the #641 `anchorWeekday` / `anchorMonthDay` columns, with all user messages, notes and to-dos preserved.
+- **中文摘要**：曾安裝 v6.0.0 的裝置（DB `user_version` 28）覆蓋降回 5.x 後每次啟動必閃退；`DbDowngradeHelper` 降級範圍放寬至 28→25，補移除 #641 排程錨定日欄位 `anchorWeekday`／`anchorMonthDay`，訊息／記事／待辦資料全數保留。
+
+### v5.6.3 Release Highlights (versionCode 69, Desktop 0.12.1, 2026-11-29)
+
+- **Startup Crash Fix after the v6.0.0 Rollback (#651, PR #652)**: devices that had installed v6.0.0 crashed on every launch after upgrading back to the 5.x line, because the Room schema downgrade path (27→25) was missing; `DbDowngradeHelper` now checks `PRAGMA user_version` before Room opens and, on 26–27, downgrades the DB structure back to v25 in a single transaction (drops `scheduled_sends` and the three v6 `task_template` columns, rebuilds the v25 identity), idempotent and non-fatal on failure, preserving all user messages, notes and to-dos.
+- **中文摘要**：曾安裝 v6.0.0 的裝置覆蓋回 5.x 後每次啟動必閃退（Room schema 27→25 降級缺失，App 初始化 DB 即拋 `IllegalStateException`）；本版新增 `DbDowngradeHelper`，在任何 Room 開啟前偵測 `user_version` 26–27 並以單一 transaction 將 DB 結構降回 v25（移除 `scheduled_sends` 與 `task_template` v6 三欄、重建 v25 identity），冪等且失敗不崩潰，使用者訊息／記事／待辦資料零損失。
+
+### v5.6.2 Release Highlights (versionCode 68, Desktop 0.12.1, 2026-11-29)
+
+- **Full v6.0.0 Rollback (#647, #649)**: Reverted the entire v6.0.0 batch (#630–#636, #641, part of #643, #645) so the code is identical to 5.6.1; `versionCode` 68 and Desktop `0.12.1` exist only as an overwrite-upgrade carrier (68>67, 0.12.1>0.12.0) for devices already on v6.0.0, and the v6.0.0 Release and tag were removed.
+
+### v5.6.1 Release Highlights (versionCode 66, Desktop 0.11.1, 2026-11-29)
+
+- **Desktop Version Constant Sync (#628)**: Updated `DesktopSettingsStore.CURRENT_DESKTOP_VERSION` from `0.10.0` to `0.11.1` (matching `desktopVersion = "0.11.1"`), fixing the splash screen version, Settings About label, `DesktopUpdater` self-comparison (up-to-date detection), and HTTP `User-Agent` headers.
+- **Notes Center-Stack Card Layout Fix (#628)**: Removed the large mid-card blank gap caused by `Spacer(weight(1f))` and cramped top/bottom edges in collapsed stack cards, adopting a tighter proportional height (`112dp`, `128dp` when `fontScale ≥ 1.3`) with preview lines anchored directly below the top bar while keeping the 40dp stack exposure bands free of half-cut glyphs and preserving the 74%-height expanded overlay.
+- **Bilingual README Sync (#628)**: Updated Core Features to Desktop `0.11.1` and caught up the missing `v5.6.0` and `v5.6.1` release highlight sections in both `README.md` and `README.zh-TW.md`.
+
+### v5.6.0 Release Highlights (versionCode 65, Desktop 0.11.0, 2026-11-29)
+
+- **Notes/To-Dos & Settings Deep-Link Fixes (#604, #605, #617, #619, #622)**: Fixed note stack body clipping, live-resolved expanded overlay (auto-collapses on delete with no ghost card), and to-do layout/system-schedule folding; `settingsAnchor` now reports every id and expands advanced sections before scrolling, including `notify_screen_mode` and `desktop_widget_card`.
+- **Floating Chat & Desktop Settings 6-Category IA (#606, #607)**: Added compact/standard floating-chat headers and S/M/L window sizes; reorganized the desktop settings center into six categories (`CONNECTION` / `NOTIFICATIONS` / `ORB_CHAT` / `APPEARANCE` / `SYSTEM` / `ABOUT`).
+- **Quote Messages to AI Chat (#608)**: Phone long-press and multi-select quoting (max 3), quote chips and shared `QuotePromptTemplate` (fully sanitized, Token Saver ≤40 chars); desktop message-card quoting, bubble quote chips and replay cards (`chat.context.fetch`); Room 24→25 adds `chat_messages.referencedMessageIds` (non-destructive migration).
+- **Floating Orb Inline Reply & Mini-Chat Enhancements (#609, #610)**: Inline reply inside notification bubbles (`QUICK_REPLY_SEND` with honest offline disable, error codes, and local echo); mini-chat quote chips, local-rule dynamic suggestions (max 4, zero AI tokens) and image attachments (`imageDataUri` ≤1MB with auto-compression).
+- **Desktop Multi-Monitor Support (#611)**: Four `notifyScreenMode` options (`PRIMARY` / `FOLLOW_ORB` / `FOLLOW_MOUSE` / `EXPLICIT:<deviceId>`), per-device orb position memory, and hot-plug fallback to primary.
+- **AI Chat Streaming Output (#612)**: `chatAssistantStream` SSE streaming with automatic non-stream fallback and cancellation; typewriter rendering + stop button on phone and both desktop chat windows; partial replies are never persisted and interrupted replies are saved with an explicit note.
+- **Contact Relationship View, Scam Trend Dashboard & Desktop Today Widget Card (#613, #614, #615, #625)**: Paginated contact interaction timeline (messages + notes/to-dos + AI memories) with BYOK 24h-cached relationship summary; on-device weekly scam trend dashboard (top-10 risky phrases, 7-day line chart, top-5 involved apps, zero AI tokens); 220×148dp always-on-top desktop today widget card with multi-monitor position restore (`clampToAllMonitors`) and stable timeline keys.
+- **Protocol & Database (additive)**: `PROTOCOL_VERSION` stays 2; added `chat.context.fetch`/`.res`, `chat.stream.chunk`, `chat.stream.end`, `chat.send.cancel`, and optional `referencedMessageIds`/`imageDataUri` fields; Room schema 24→25.
 
 ### v5.5.0 Release Highlights (versionCode 64, Desktop 0.10.0, 2026-11-29)
 
@@ -443,47 +474,4 @@ For the complete changelog, see [CHANGELOG.md](CHANGELOG.md).
 4. **Grant Notification Access & Configure API Key**
    - Follow the in-app onboarding to grant "Notification Access", and enter any supported AI Provider Key in "Settings → API Key Settings" (keys are encrypted locally only).
 
-5. **Enter Google Safe Browsing API Key (Threat-Intel BYOK)**
-   - Create a project in [Google Cloud Console](https://console.cloud.google.com/), enable "Safe Browsing API", and generate an API key under "Credentials → Create API Key" (stored encrypted locally only).
-   - Paste the key in the app under "Settings → Anti-Scam Intel → Google Safe Browsing v4" to enable it; when left blank, Safe Browsing is skipped without affecting other intel sources.
-
-6. **Windows Desktop Companion (`setup.exe`) & Upgrade Troubleshooting**
-   - `PhantomCheckDesktop-<version>-setup.exe` (Inno Setup) is the **sole official Windows installer and update channel** (legacy `.msi` packages from older releases are retired).
-   - **Upgrading from a legacy `.msi` (v0.2.0–v0.4.0)**: Simply run the new `setup.exe` once. The installer automatically requests a graceful shutdown, silently removes any legacy `.msi` or conflicting older installation, and **preserves all settings and device pairings** stored in `%APPDATA%\PhantomCheckDesktop`.
-
----
-
-## Technical Architecture
-
-| Layer | Technology | Description |
-|---|---|---|
-| **Language & UI** | Kotlin + Jetpack Compose (Material 3) | Declarative UI, Phantom Light/Dark theme system, and reactive state management |
-| **Local Database** | Room Database | Stores intercepted messages (`messages`) and filter rules (`filter_rules`), with versioned migrations |
-| **Background Scheduling** | WorkManager | Periodically runs message retention cleanup for expired data |
-| **Networking & AI** | Retrofit / OkHttp + Multi-Provider AI APIs | Calls AI models for scam semantic analysis and risk scoring |
-| **Secrets & Security** | EncryptedSharedPreferences (AndroidX Security Crypto) | Locally encrypts user-entered API keys; zero hardcoded secrets |
-| **CI Pipeline** | GitHub Actions | Every PR and `main` push automatically runs `gitleaks` secret scanning and `./gradlew :app:assembleDebug`, uploading APK artifacts on `main` |
-
----
-
-## Security Policy
-
-- All secrets (API keys, tokens, passwords) are **never written into code, documentation, or Git history**.
-- For local development, test keys may be placed in `local.properties` (excluded by `.gitignore`) or entered directly in the in-app Settings.
-- For full security guidelines and vulnerability reporting, see [SECURITY.md](SECURITY.md).
-
----
-
-## Development Collaboration
-
-This project is co-maintained by multiple AI agents and human collaborators. For detailed guidelines, see:
-
-- Collaboration rules & role division: [AGENTS.md](AGENTS.md)
-- Contribution guide & PR workflow: [CONTRIBUTING.md](CONTRIBUTING.md)
-- Local development setup: [docs/LOCAL_SETUP.md](docs/LOCAL_SETUP.md)
-
----
-
-## License
-
-This project is licensed under [GPL-3.0](LICENSE): anyone may freely use, modify, and distribute it, provided derivative works are open-sourced under the same terms with this notice preserved.
+5. **Enter Google Safe Br

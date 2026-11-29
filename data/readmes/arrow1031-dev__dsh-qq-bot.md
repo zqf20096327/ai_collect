@@ -10,7 +10,7 @@
 
 [![release](https://img.shields.io/npm/v/@sputnikzaychik/dsh-qq-bot?style=flat-square&label=release&color=6f83ff)](https://www.npmjs.com/package/@sputnikzaychik/dsh-qq-bot)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0--rc.2-8b5cf6?style=flat-square)](#版本支持政策)
-[![tests](https://img.shields.io/badge/tests-2038%20passing-brightgreen?style=flat-square)](docs/DEVELOPMENT.md)
+[![tests](https://img.shields.io/badge/tests-2068%20passing-brightgreen?style=flat-square)](docs/DEVELOPMENT.md)
 [![node](https://img.shields.io/badge/node-%E2%89%A522.6-339933?style=flat-square)](https://nodejs.org/)
 [![license](https://img.shields.io/badge/license-MIT-536990?style=flat-square)](LICENSE)
 
@@ -149,6 +149,7 @@ dsh --profile web --dump-config
 | `satori` | Koishi（Satori 服务端） | WS `/v1/events` + HTTP RPC | 消息体是类 XHTML 元素串 |
 | `milky` | 任意实现 Milky 规范的协议端 | `/event` WS + `/api` HTTP | **已实测**（真实账号 + Milky 1.3 协议端：@ 触发、收群消息、发文本与引用回复）；无 echo，消息 id 是 `message_seq` |
 | `qq-official` | QQ 开放平台机器人 | Webhook 或 WS 网关 | AppID/AppSecret 鉴权；无群管理动作 |
+| `acid-uds` | acidify 系协议端（acidHost） | 直连 Unix socket（4 字节长度 + JSON） | 协议端在 UDS 上已是 OneBot 语义，省掉独立转换进程与一次 WS 序列化；私聊 `group_id` 恒为 null |
 
 **能力边界**：`qq-official` 没有踢人/禁言/改名片这类动作（`qqgroup` 会明确回「不支持」）；`onebot12` 的图片段只有 `file_id`，
 要做视觉识别建议用 OneBot 11。
@@ -219,7 +220,7 @@ AI 自动打标只处理新增/内容变动的图；发送有闸门（概率 / �
 ## 开发与构建
 
 ```sh
-node test/run-all.mjs   # 全量自测（49 套件；套件失败会自动重试一次并标注）
+node test/run-all.mjs   # 全量自测（50 套件；套件失败会自动重试一次并标注）
 npx tsc --noEmit        # 类型检查（JSDoc + checkJs，不引入构建产物）
 ```
 
@@ -230,7 +231,7 @@ npx tsc --noEmit        # 类型检查（JSDoc + checkJs，不引入构建产物
 
 | 文档 | 内容 |
 | --- | --- |
-| [DEVELOPMENT.md](docs/DEVELOPMENT.md) | 本地开发与测试（49 套件 / 2038 项）、完整配置参考、工具细节、文件清单、设计取舍、发布流程 |
+| [DEVELOPMENT.md](docs/DEVELOPMENT.md) | 本地开发与测试（50 套件 / 2068 项）、完整配置参考、工具细节、文件清单、设计取舍、发布流程 |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | 分层图、模块职责、关键数据流、身份契约、已知边界 |
 | [USAGE.md](docs/USAGE.md) | 连接模式细节、权限与指令表、表情包图库、排错手册 |
 | [CHANGELOG.md](CHANGELOG.md) | 0.1.0 → 0.14.2 的完整演进 |

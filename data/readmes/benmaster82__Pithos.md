@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>A dependency-free C inference engine for Liquid AI's LFM2 / LFM2.5 / LFM3 models, Qwen3.6 and Inkling 2 Mini.</b><br>
+  <b>A dependency-free C inference engine for Liquid AI's LFM2 / LFM2.5 / LFM3 and d1 models, Qwen3.6 and Inkling 2 Mini.</b><br>
   Terminal chat, an OpenAI-compatible server, a web agent, a terminal agent and a voice, all in one executable.
 </p>
 
@@ -14,6 +14,7 @@
   <img alt="Xbox One in Developer Mode" src="https://img.shields.io/badge/Xbox%20One-Developer%20Mode-107c10">
   <img alt="GPU: OpenCL, Direct3D 12 or Vulkan, optional" src="https://img.shields.io/badge/GPU-OpenCL%20%7C%20Direct3D%2012%20%7C%20Vulkan%2C%20optional-f5a05a">
   <a href="#lfm3-audio-2b-speech-input-and-output-experimental"><img alt="Speech in and out with LFM3-Audio" src="https://img.shields.io/badge/speech-LFM3--Audio%20in%20%26%20out-14b8a6"></a>
+  <a href="#d1-2b-decisions-experimental"><img alt="d1-2B decisions (experimental)" src="https://img.shields.io/badge/decisions-d1--2B%20%28experimental%29-0ea5e9"></a>
   <a href="#qwen36-35b-a3b-experimental"><img alt="Qwen3.6-35B-A3B (experimental)" src="https://img.shields.io/badge/model-Qwen3.6--35B--A3B%20%28experimental%29-6366f1"></a>
   <a href="#inkling-2-mini-experimental"><img alt="Inkling 2 Mini (experimental)" src="https://img.shields.io/badge/model-Inkling%202%20Mini%20%28experimental%29-8b5cf6"></a>
   <a href="#server-and-web-chat"><img alt="OpenAI-compatible API: chat and audio" src="https://img.shields.io/badge/API-OpenAI--compatible%20chat%20%26%20audio-6b7280"></a>
@@ -38,6 +39,7 @@
 | **Runs a 13.5 GB model on 16 GB of RAM** | experts stream from disk, the hot ones live in a 4 GB GPU |
 | **Agents included** | Pandora in the browser, and a terminal agent that runs commands, fixes code and checks its own work |
 | **Hears and speaks** | with LFM3-Audio-2B: transcription and translation in 18 languages, streamed speech (WAV, PCM, MP3) and voice conversations on the `/talk` page ([speech](#lfm3-audio-2b-speech-input-and-output-experimental)) |
+| **Decides** | with d1-2B: typed answers about a text, a JSON record or a photo, each with its probability, in one pass and about a second; try them on the `/decide` page ([d1-2B](#d1-2b-decisions-experimental)) |
 | **Runs on an Xbox One** | an OpenAI-compatible server for your home network, with LFM3-1.7B on the console's GPU: 29.5 tok/s generation, ~140 tok/s prompt; with LFM3-Audio-2B you talk to it through the controller's headset ([Xbox One](#xbox-one)) |
 
 Pithos is an inference engine written from scratch in C11 with **no dependencies**: no external
@@ -50,7 +52,9 @@ in 8 GB of RAM (about 22 tokens per second on the CPU alone), and the small
 [LFM3-Audio-2B](#lfm3-audio-2b-speech-input-and-output-experimental) (experimental) adds speech: it
 transcribes, translates, speaks and holds voice conversations. Two models of other families run too,
 as experimental: [Qwen3.6-35B-A3B](#qwen36-35b-a3b-experimental), the largest, and
-[Inkling 2 Mini](#inkling-2-mini-experimental), a looped mixture of experts.
+[Inkling 2 Mini](#inkling-2-mini-experimental), a looped mixture of experts. And
+[d1-2B](#d1-2b-decisions-experimental) (experimental), Liquid AI's decision model, answers typed
+questions about a text, a JSON value or a picture in one pass, each with its probabilities.
 
 **Pithos** is the engine and the server (in the myth, the *pithos* is Pandora's jar: it holds the
 model). **Pandora** is the agent in the web interface.
@@ -459,6 +463,75 @@ Keep about 1 GB more than the file free on the disk. License: Apache 2.0 (see th
 build/pithos -m models/Inkling-2-Mini-UD-IQ3_XXS.gguf -i
 build/pithos -m models/Inkling-2-Mini-UD-IQ3_XXS.gguf --server --open
 ```
+
+### d1-2B: decisions (experimental)
+[LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B) is a decision model, not a chat model: it
+reads a state (a text, any JSON value, or nothing) with its pictures, and answers named questions in
+one forward pass, each with the probability of every possible answer. Nothing is generated, so an
+answer always has the shape its question asks for. It is built on LFM3 (24 layers, 2 billion
+parameters) with LFM3-VL's vision encoder. Pithos answers every type of question it was trained for:
+
+| Type | The question | The answer |
+|---|---|---|
+| `noul` | yes or no (optional `criteria`: what yes and no mean) | `noul`: P(yes) |
+| `choice` | one of the `criteria` (`{"name": "description"}`); `"multiple": true` for any of them | `choice`, `confidence` and the probabilities; with `multiple`, `choices` and P(yes) of each |
+| `score` | a level of 2 to 10 (`criteria`, lowest first) | `score` (the median level), `confidence`, the probabilities |
+| `text`, `number`, `date` | a value written in the state (`unit` for a number) | the value as the caller wrote it and its `span` (characters), its `path` in a JSON state, `found`; a number or a date parsed (currencies, decimal marks, scale words, dates in 16 languages) |
+| `number` with `range` (and `step`) | an estimate | `number` (the median) and an 80% `interval` |
+| `box`, `boxes` | where something is in the picture, or every instance (`max` 1 to 16) | edges as fractions of the picture (`top`, `bottom`, `left`, `right`), `found`, `confidence` |
+
+Requests and answers have the format of Liquid's API and of llama-server's `/v1/systemone`:
+
+```
+build/pithos -m models/d1-2B-Q4_K_M.gguf --decide request.json
+build/pithos -m models/d1-2B-Q4_K_M.gguf --server        # POST /v1/systemone, and the /decide page
+```
+
+```json
+{"state": "I was charged twice this month, please refund one of them.",
+ "images": ["data:image/jpeg;base64,..."],
+ "questions": {
+   "refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"},
+   "team":   {"type": "choice", "instructions": "Which team should handle this?",
+              "criteria": {"billing": "Charges, refunds, invoices", "technical": "App or site faults"}},
+   "amount": {"type": "number", "instructions": "How much was charged twice?"}}}
+```
+
+With the server, **http://127.0.0.1:8080/decide** is a page for trying the model: the state (text,
+JSON or none), pictures to drop or paste, questions of every type with their options, and the
+answers with the probability of each option, the values found marked in the text, the boxes drawn
+on the picture and an estimate's 80% interval; it shows the request as JSON or as a curl command.
+Pandora's chat does not apply to a decision model, which answers chat requests with a pointer to
+`/decide`.
+
+`images` holds PNG or JPEG pictures as data URLs (from the command line, also file paths); they need
+the vision projector `mmproj-d1-2B-F16.gguf` next to the model (or `--mmproj`). Use the F16 one: the
+Q8_0 projector reads pictures a few percent off (Pithos says so), and the BF16 one is refused. Up to 16
+questions are read together after their state, as the model was trained (`--set-size N`, or
+`"set_size"` in the request; 1: each question in its own pass, as llama.cpp reads them). The model is
+not meant for questions that need knowledge the state does not hold.
+
+`bash build.sh --download-model=d1-2b` fetches both files (1.1 GB and 0.4 GB, license LFM1.0). On a
+discrete NVIDIA GPU the whole pass runs on Vulkan, the vision encoder too:
+
+| d1-2B on the reference laptop | Vulkan (default here) | CPU only (`--gpu off`) |
+|---|---:|---:|
+| 9 questions over a 421-token text | 1.4 s | 4.5 s |
+| 6 questions over a 1,305-token JSON state | 6.2 s | 23 s |
+| a 640 x 480 picture and one question | 2.5 s | 7.9 s |
+
+Validated against Liquid's own Python code (bf16) and llama.cpp b12179: the same tokens for every
+request (text, JSON, special tokens in the text, pictures); the same answers for every question except
+a box edge 2.8% of the picture off and estimates over 100+ values, whose 10% and 90% points move with
+the 4-bit weights (the distributions agree within 0.05); probabilities within 0.011 of llama.cpp's.
+The pictures decode and resize to the same pixels as Python's (PIL and torchvision), the vision
+encoder's outputs are within 1e-5 of Liquid's float32 ones, and the value parser gives the same
+results as Liquid's `parsing.py` on 52,000 test cases.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `d1-2B-Q4_K_M.gguf` | 1,099,629,888 | `adca5789ad30ae6027e8e936749bb9f19673097492ab26fa1c5b69643ca50b4b` |
+| `mmproj-d1-2B-F16.gguf` | 378,995,744 | `c54d0c0cc66c7e5b6b516204cab556e41d1da9e9cd970245a57d7b509af68ab3` |
 
 ## Results
 
@@ -902,6 +975,9 @@ dependency-free HTTP server (Winsock / POSIX sockets) with:
     `tools` / `tool_calls`, `stop`, `stream_options.include_usage` and
     `chat_template_kwargs.preserve_thinking`, the reasoning controls described below;
   - `POST /v1/completions` and `GET /v1/models`;
+  - with a decision model ([d1-2B](#d1-2b-decisions-experimental)), `POST /v1/systemone` instead of
+    the chat endpoints: named questions over a state and its pictures, llama-server's format; `GET /props`
+    says `"decision": true` (and `modalities.vision` when the vision projector is loaded);
   - like llama-server, also `GET /health`, `GET /props`, `POST /tokenize`, `POST /apply-template`
     and the `timings` / `prompt_progress` fields (`return_progress: true`);
   - with [LFM3-Audio](#lfm3-audio-2b-speech-input-and-output-experimental) and its projector next to it, speech:
@@ -1136,7 +1212,9 @@ checkpoint and only processes the rest:
 | `-i` | interactive chat (default without a prompt). Commands `/reset`, `/exit` |
 | `-s TEXT` | system prompt |
 | `--audio FILE` | a WAV file the model hears before the prompt (LFM3-Audio); without `-p`, the audio alone is the message |
-| `--mmproj FILE` | the audio projector (default: `mmproj-<model name>*.gguf` next to the model) |
+| `--mmproj FILE` | the audio or vision projector (default: `mmproj-<model name>*.gguf` next to the model) |
+| `--decide FILE` | a decision model ([d1-2B](#d1-2b-decisions-experimental)): answer the request in FILE (JSON: `state`, `images`, `questions`) |
+| `--set-size N` | decision models: questions read together after their state (default 16; 1: one a pass) |
 | `--tts TEXT`, `-o FILE` | speak TEXT into a 24 kHz WAV file (LFM3-Audio; default `speech.wav`) |
 | `--tts-voice V`, `--tts-lang L`, `--tts-temp F` | `female` (default) or `male`; the language as an ISO code (`en`, `it`, `fr`, ...); the temperature of the speech codes (default 1.0) |
 | `--raw` | plain text completion without the template |
@@ -1268,10 +1346,15 @@ for each of the 30 convolution layers.
 | `src/speech.c` | LFM3-Audio speech output: the depth decoder (MaskGIT), the LiquidCodec decoder, inverse STFT, WAV |
 | `src/mp3.c` | MP3 output through the system's encoder, loaded at run time (Media Foundation, libmp3lame) |
 | `src/pcache.c` | prompt reuse: recurrent-state checkpoints, sessions on disk |
+| `src/decide.c`, `src/decide_calib.h` | decision models (d1): the prompt, question packing, the answers read at their slots (option tokens, pointers into the state, box edges), d1-2B's calibration tables |
+| `src/values.c` | numbers and dates written in a text, as Liquid's `parsing.py` reads them |
+| `src/image.c` | PNG and JPEG (baseline, progressive, CMYK) decoding and bicubic resizing, the same pixels as PIL and torchvision |
+| `src/vision.c` | the LFM3-VL vision encoder and projector of an mmproj file (CPU, or Vulkan with F16 kernels) |
 | `src/tools.c`, `src/proc.c` | agent tools (files, web, shell commands, background processes), MCP client (JSON-RPC over stdio), child processes with pipes |
 | `src/agent.c` | terminal agent: conversation, approvals, safe / autonomous modes (talks to the server in-process) |
 | `web/index.html` | web interface (embedded into `src/webui_html.h` by `tools/embed.py`) |
 | `web/talk.html` | the voice conversation page `/talk` (embedded into `src/talk_html.h`) |
+| `web/decide.html` | the page `/decide` for a decision model's questions (embedded into `src/decide_html.h`) |
 | `web/brand/` | Pandora logo: vector mark (`currentColor`), dark version for light UIs and light version for dark UIs (SVG, 512 px PNG), original in `pandora-logo.jpg` |
 
 ### CPU optimizations
@@ -1410,6 +1493,11 @@ for each of the 30 convolution layers.
   CPU): 30.52 vs 30.34, a gap like LFM3-1.7B's on the same text (16.15 vs 16.00). On short texts
   (about 1,000 tokens) MoE perplexity moves by ±2% with rounding alone (scalar against AVX2
   kernels), so compare on longer ones.
+- d1-2B: the [d1-2B section](#d1-2b-decisions-experimental). `build\test_values.exe CASES.json`
+  against `python tests/values_ref.py parsing.py CASES.json` (the same lines); `python
+  tests/image_ref.py build\test_image.exe FOLDER [W H ...]`: every picture of a folder decoded and
+  resized against PIL; `python tests/test_systemone.py pithos.exe d1-2B.gguf REQUEST.json...`:
+  `/v1/systemone` (which it starts) against `--decide`, and its refusals.
 - `python tests/test_server.py` (with the server running): template against Jinja2, answers,
   streaming, prompt reuse across turns, tool calls, completions, stop strings, errors.
 - `python tests/versus.py [ROUNDS] [llama.cpp|llama.cpp-cuda]`: head-to-head with llama-server
@@ -1431,69 +1519,4 @@ for each of the 30 convolution layers.
 | `PITHOS_GPU_DOT=ptx`, `khr`, `emu`, `f32` | OpenCL: the int8 dot product (default: the best the driver offers) |
 | `PITHOS_GPU_LPR=N` | OpenCL: lanes per matrix row, 8 to 64 (default 8) |
 | `PITHOS_GPU_MVWG=N` | OpenCL: matrix-vector work-group size, 64 to 256 (default 256, 128 on Intel) |
-| `PITHOS_GPU_INTELMV=0` / `1` | OpenCL: Intel matrix-vector kernels off / on (default on Intel) |
-| `PITHOS_GPU_PINNED=0` / `1` | OpenCL: transfers through ordinary / pinned (mapped) host memory (default: pinned on dedicated GPUs; the Linux Intel driver fails on mapped pointers on integrated GPUs) |
-| `PITHOS_GPU_BUILDLOG=1`, `PITHOS_GPU_CLOPTS=...` | OpenCL: print the kernel build log; extra build options |
-| `PITHOS_CL_MIN=N` | OpenCL: prompt matmuls on the GPU from N tokens, 0 never (default 8 on dedicated GPUs with a hardware int8 dot, else 0) |
-| `PITHOS_CL_TILE=N`, `PITHOS_CL_TT=N` | OpenCL: tokens from which the tiled kernel is used (32); tokens per matrix-vector pass (8) |
-| `PITHOS_GPU_MOETILE=0` / `1` | OpenCL: prompt experts in tiles off / on |
-| `PITHOS_CL_CHECK=1` | OpenCL: redo every prompt matmul on the CPU and report the differences (debug) |
-| `PITHOS_GPU_RPW=N` | rows per group of 32 lanes in the GPU kernels |
-| `PITHOS_GPU_DENSE=0` | same as `--no-gpu-dense` |
-| `PITHOS_GPU_EAGER=0` / `1` | do not flush / flush the queue after every kernel (default: flush, except on Intel) |
-| `PITHOS_GPU_LOOKAHEAD=1` | queue the next layer behind a user event (slower with NVIDIA drivers on Windows) |
-| `PITHOS_DX_DENSE=0` | Direct3D 12: matmuls only, the rest on the CPU |
-| `PITHOS_DX_CHUNKS=0` | Direct3D 12: prompt chunks go through the CPU path (only single tokens run whole on the GPU) |
-| `PITHOS_DX_MIN=N` | Direct3D 12, matmuls-only path: batches of fewer than N tokens stay on the CPU (default 1) |
-| `PITHOS_DX_DEBUG=1` | enable the Direct3D 12 debug layer and print its messages |
-| `PITHOS_VK_DENSE=0`, `PITHOS_VK_CHUNKS=0`, `PITHOS_VK_MIN=N` | Vulkan: as the three `PITHOS_DX_*` above |
-| `PITHOS_VK_INTEL=0` | Vulkan: on Intel GPUs, the common matmul kernels instead of the Intel build |
-| `PITHOS_VK_SPIN=MS` | Vulkan: how long the CPU polls a submit before waiting in the driver (default 50) |
-| `PITHOS_VK_MAXBUF=MB` | Vulkan: a lower buffer size limit, to test the splitting of large matrices |
-| `PITHOS_VK_FAIL=N` | Vulkan: simulate a GPU failure at the Nth whole-pass submit, to test the fallback to the CPU |
-| `PITHOS_CL_FAIL=N` | OpenCL: simulate a GPU failure at the Nth generated token, to test the fallback to the CPU |
-| `PITHOS_SPEECH_DUMP=PREFIX`, `PITHOS_SPEECH_ORDER=fixed`, `PITHOS_SPEECH_PROFILE=1` | `--tts`: write the hidden states, codes, logits, codec output and audio of every frame (`PREFIX.hid`, `.codes`, `.logits`, `.polar`, `.pcm`); reveal the codebooks in a fixed order (for comparisons); print the time per frame of each part |
-| `PITHOS_AUDIO_DUMP=PREFIX` | `--audio`: write the log-mel features, the encoder input and output and the embeddings as raw f32 files `PREFIX.mel`, `.pre`, `.hid`, `.emb` |
-
-## Limitations
-Planned improvements, in order of priority, are in [ROADMAP.md](ROADMAP.md).
-
-- Only the `lfm2` / `lfm2moe` / `lfm3` architectures, plus `qwen35moe` and `inkling2_loop`
-  (experimental). Formats: the K-quants Q4_K to Q6_K, Q8_0, Q5_0, Q4_0, NVFP4, the IQ2 / IQ3 / IQ4
-  codebooks, F16 and F32; on the GPU, for the LFM models, only Q4_K and Q6_K. With OpenCL only decoding runs on the GPU, and the prompt
-  is read on the CPU. Direct3D 12 runs the whole forward pass of dense models only: for MoE models
-  it takes just the prompt matmuls. `--ppl` (logits of every token) uses its matmuls-only path.
-  Vulkan, the same.
-- Vulkan is experimental: tested on an NVIDIA GTX 1650 and an Intel UHD (Windows) and on llvmpipe
-  (Linux, WSL). On the Intel UHD it is correct but slower than the CPU.
-- The Xbox app has been tested on an Xbox One S only, with LFM3-1.7B and LFM3-Audio-2B. It needs the
-  app type set to Game again after every reinstall. The app's storage holds one model at a time, and
-  speech on the console runs at about 0.87× real time, so a long spoken answer starts after a
-  longer buffering wait.
-- LFM3's sliding-window layers keep the whole KV cache like the others (simpler; a ring buffer
-  would save almost half of it at long contexts).
-- The NEON kernels and the GPU f32 path are written for ARM64/AMD/Intel, but have only been tested
-  on x86-64 and NVIDIA. The POSIX shell/process tools have also passed tests on x86-64
-  Ubuntu 26.04 under WSL2; the macOS path remains unverified.
-- On Windows (WDDM) every queued command costs ~20 µs in the driver. With the dense layers on the
-  GPU this leaves ~200 launches and one sync per MoE layer, about 21 ms per token on top of the experts. The
-  current limit is computing the non-resident experts on the CPU (30–45 ms per token on the
-  reference laptop).
-- The server handles one request at a time and the others wait in a queue, because the context and
-  the expert cache are shared.
-- Web interface conversations live in the browser's `localStorage`.
-- LFM3-Audio: speech comes in as WAV only (no MP3 / Opus / WebM input) and goes out as WAV, PCM or
-  MP3; one audio request at a time (others wait). The model's own spoken answers are English only;
-  other languages go through transcription and speech synthesis. In a spoken conversation the
-  model hears the last three exchanges again at each turn (their audio is not kept in the prompt
-  cache). No vision models.
-
-## License
-Pithos is released under the [MIT License](LICENSE). The license covers the engine's code only; the
-model weights keep their own license.
-
-## Credits
-The quantized block formats and the perplexity method are compatible with ggml/llama.cpp (MIT). The
-vectorized `exp` approximation follows `ggml_v_expf`. The model architecture and weights are by
-[Liquid AI](https://www.liquid.ai); the weights are distributed under the LFM Open License v1.0
-(see the model card).
+| `PITHOS_GPU_INTELMV=0` / `1` | OpenCL: Intel matrix-vector kernels off / on (

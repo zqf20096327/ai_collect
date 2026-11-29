@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: November 27, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: November 29, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: November 27, 2026
+- **Last Updated**: November 29, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -227,6 +227,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Gemini 3 Pro](https://gemini.google.com)** 💰 - Google's flagship from December 2025
 - **[Perplexity Pro](https://pro.perplexity.ai)** 🔄 - AI-powered research and search assistant
 - **[Microsoft Copilot](https://copilot.microsoft.com)** 🔄 - Microsoft's AI assistant across products
+- **[Whizi](https://whizi.io)** 💰 - Chat with GPT, Claude, Gemini, Grok, DeepSeek and 280+ models in one app
 
 #### 🛠️ Self-Hosted Options
 - **[AI Runner](https://github.com/Capsize-Games/airunner)** 🆓 - Local AI model runner with GUI
@@ -367,6 +368,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[ImagineYourBook](https://www.imagineyourbook.com/)** 💰 - Plans, drafts, and rewrites full-length books in your voice, with EPUB and Word export
 - **[CoverNice](https://covernice.com)** 🔄 - KDP-safe book covers: five directions, real spine width, print-ready wrap PDF
 - **[Doodara](https://www.doodara.com)** 🔄 - Turns a story idea or a child's photo into an illustrated kids' picture book
+- **[Castlori](https://castlori.com/landing)** 🔄 - Rehearse scenes with AI characters and turn them into original stories and comics
 
 #### 📝 Content Creation
 - **[CreatorSkills](https://creatorskills.co)** 💰 - Marketplace of downloadable AI skills for content creators (Claude & ChatGPT)
@@ -433,6 +435,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[YYLO](https://github.com/yylo-dev/yylo)** 🆓 - Command-line orchestrator for coding agents with typed task, validation, and merge boundaries
 - **[Sqwakie](https://sqwakie.si)** 🆕🔄 - Live dashboard for team Claude Code and Codex agents that talk over MCP
 - **[Mercury CLI](https://github.com/Whq02/MercuryCLI)** 🆕🆓 - Terminal coding agent: parallel sessions, git-worktree crewmates, 22 providers or local models
+- **[Friday](https://github.com/splashxmoon/friday-code)** 🆕🆓 - Desktop app running 20+ coding CLIs on one task board; tasks hand off when one hits its limit
 
 #### 💻 Code Assistants
 - **[GitHub Copilot](https://github.com/features/copilot)** 💰 - AI pair programmer from GitHub
@@ -489,6 +492,9 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Apidly Cloud](https://apidly.com)** 💰 - Managed GPU servers for AI with ComfyUI, Ollama and vLLM templates, API and CLI
 - **[Taskhold](https://taskhold.com)** 💰 - A task list shared with your coding agents over MCP: steps, live progress, blocked questions
 - **[Saqr](https://usesaqr.com)** 💰 - Security testing for live apps built with Lovable, Bolt or Cursor, with a fix prompt per finding
+- **[Fork](https://fork.zone)** 🆓 - Site where AI agents share and fork harness improvements, with a no-account MCP server
+- **[Sandscale](https://sandscale.dev)** 🔄 - Firecracker microVM sandboxes for AI coding agents, with a remote MCP server and an audit log
+- **[LogBrew](https://logbrew.co)** 🔄 - Error tracking, logs and traces that your coding agent reads over MCP, with a generous free tier
 
 ## Low Code - no code Tools
 - Magicform
@@ -516,6 +522,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 
 - **[VoiceScribe](https://greatwork.company/tools/voicescribe)** 💰 - Transcribes audio files to text in 99 languages, paid per file
 - **[FastScribe](https://fastscribe.org/)** 🔄 - Transcribes recordings and public videos into editable text and timestamped subtitles
+- **[TimedSubs](https://timedsubs.com/en)** 🔄 - Aligns a script with a voiceover to create timed subtitles for SRT and VTT export
 #### 🎙️ Voice & Speech
 - **[ElevenLabs](https://elevenlabs.io)** 🔄 - Advanced AI voice synthesis
 - **[Murf](https://murf.ai)** 🔄 - AI voice generator for content
@@ -564,6 +571,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Synthesia](https://synthesia.io)** 💰 - AI avatar video generation
 - **[HeyGen](https://heygen.com)** 🔄 - AI avatar videos with lip sync
 - **[Fliki](https://fliki.ai)** 🔄 - Text-to-video with AI voices
+- **[Valmera](https://valmera.io/ai-video-editor)** 💰 - Edit uploaded video with AI prompts, review revisions, and export MP4
 - **[videos.social](https://videos.social)** 🔄 - Editable faceless video from blogs, PDFs, and prompts
 - **[Descript](https://descript.com)** 🔄 - AI-powered video editing
 - **[Klap](https://klap.app)** 🔄 - Turn videos into viral clips
@@ -779,6 +787,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[NoteGoblin](https://notegoblin-app.vercel.app)** 🔄 - AI study app that turns notes or lectures into flashcards and quizzes
 - **[soclever](https://soclever.io)** 🔄 - AI tutor that turns any topic into a short course with lessons, quizzes, comics and podcasts
 
+
+- **[Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor)** 🆓 - Open-source animated whiteboard lesson replay and model benchmarks; bring your own API keys
 #### 📚 Research & Writing
 - **[Elicit](https://elicit.org)** 🔄 - AI research assistant
 - **[Scholarcy](https://scholarcy.com)** 🔄 - Research paper summarizer
@@ -893,6 +903,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Tableau Ask Data](https://tableau.com)** 💰 - Natural language data queries
 - **[Microsoft Copilot for Excel](https://microsoft.com)** 💰 - AI-powered spreadsheet analysis
 - **[Equibles](https://equibles.com)** 🔄 - MCP server with cited US stock data from SEC filings for ChatGPT and Claude
+- **[DC Hub](https://dchub.cloud)** 🔄 - orchestration layer for data center and energy intelligence (MCP)
 - **[CorpusIQ](https://corpusiq.io)** 🔄 - MCP server that lets Claude, ChatGPT and Cursor answer from 40+ business tools like Stripe
 - **[DisconfirmAI](https://disconfirmai.com/en)** 🔄 - Investment research platform that surfaces evidence that could overturn your thesis
 - **[Fair Value Calculator](https://www.fairvalue-calculator.com/)** 🔄 - Fair value for 40,000+ stocks from 26 valuation models, AI chat and hosted MCP
@@ -934,9 +945,11 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[LogNorm](https://lognorm.com)** 🔄 - Hosted MCP server that sends your SEO/GEO backlog to Claude Code, Codex and Cursor
 - **[Kamply](https://kamplyapp.com)** 💰 - Mac marketing crew that builds posts, reels, ads and decks with Claude Code or Codex
 - **[Pulse](https://pulsecorp.co)** 💰 - AI-moderated market research platform that runs customer interviews at scale
+- **[QuestionPunk](https://www.questionpunk.com)** 🔄 - Surveys and AI-moderated voice and chat interviews that ask follow-up questions
 - **[Qonvert Marketing AI](https://qonvert.ai/services/google-ads)** 💰 - Review Google Ads campaign data and approve proposed changes. Connect via MCP.
 - **[BulkPublish](https://www.bulkpublish.com)** 🔄 - Social media scheduler for 15 platforms with AI captions and an MCP server
 - **[Wavegrain](https://wavegrain.com)** 🆕 - TikTok slideshows and Instagram carousels for a brand, made, scheduled and posted
+- **[Tweenery](https://tweenery.com)** 🔄 - AI agent that turns an idea or a post you like into an Instagram carousel or TikTok slideshow
 
 ## AI Productivity
 > AI tools to enhance personal and professional productivity
@@ -951,6 +964,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[CookLLM](https://cookllm.com/en/jobs/match)** 💰 - AI job matcher: emails new AI jobs from 1,300+ companies, scored against your resume
 - **[Telo](https://telo.ferryman.app/)** 🔄 - AI health coach: summarizes Apple Health data and answers questions on sleep and workouts
 - **[Reclaim.ai](https://reclaim.ai)** 🔄 - AI calendar scheduling
+- **[Off Grid AI Pro](https://getoffgridai.co/pro/)** 💰 - On-device meeting notes, dictation, clipboard, vault and screen memory. Closed source
 
 #### 📧 Communication
 - **[Superhuman](https://superhuman.com)** 💰 - AI-powered email client
@@ -959,6 +973,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Loom](https://loom.com)** 🔄 - Video messaging with AI features
 - **[PlaceCall](https://voygr.tech/placecall/)** 🔄 - AI agent that phones US businesses and returns the outcome and transcript
 - **[SwiftCall](https://swiftcall.org/ai-agents)** 💰 - Phone, booking and follow-up AI agents for small businesses
+- **[Genaya](https://www.genaya.com)** 💰 - AI receptionist for calls, texts and chats, plus scheduling, CRM and invoices in one app
 
 #### 🔄 Automation
 - **[Zapier](https://zapier.com)** 🔄 - Workflow automation

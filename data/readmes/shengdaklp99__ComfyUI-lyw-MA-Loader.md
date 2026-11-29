@@ -8,6 +8,62 @@ A standalone, visual LoRA loader node for ComfyUI — organize LoRAs into groups
 
 Only notable changes are listed here; minor visual or text tweaks are omitted.
 
+### 1.0.13
+
+- Text-view hover preview works again; models with no cover show nothing instead of an empty box
+- Base models accept a hand-picked cover, and the gallery card updates the moment the cover changes
+- Only base-model / LoRA pickers offer thumbnail view; other model lists stay in text view, and node menus open without a delay
+
+### 1.0.12
+
+### 1.0.11
+
+**More reliable Civitai lookups**
+
+- Fixed the occasional "it exists on Civitai but the plugin can't find it": a direct connection stalled until timeout and was treated as a miss
+- When the hash misses, the plugin now searches Civitai by filename and matches the model page; hits are labelled "matched by name"
+- Models that genuinely are not on Civitai are recorded and skipped, so bulk downloads stop retrying them
+
+**Context menu on base-model cards**
+
+- Fetch info (single model, refreshes the card when done)
+- Open on Civitai / reveal the folder / copy the file path
+
+<details>
+<summary>Earlier versions (1.0.3 – 1.0.10)</summary>
+
+### 1.0.10
+
+**Smoother canvas**
+
+- Removed both full-canvas blur effects (drag-and-drop mask, gallery name bar), so panning and zooming no longer stutter
+- Nodes no longer re-check their layout every 600 ms; correction only happens when something actually changed (resize, toggle, workflow load)
+
+**Lighter, faster previews**
+
+- List rows, the edit dialog and the hover preview now use small cached thumbnails (72 / 272 / 320 px) from the plugin's own cache instead of full-size images
+- Hover preview is more reliable: scrolling the list no longer closes it, and switching rows no longer leaks it onto a neighbour
+
+**List scrolling no longer repaints the canvas**
+
+- Scrolling and reflow inside the panel stay inside the panel
+
+**New "Base models" page**
+
+- Click the M icon in the top bar: **Base models / LoRA models / Settings**. The base-model page lists every checkpoint and diffusion_model, with folders, sorting and search; it focuses the search box on open and remembers your last folder
+- The info dialog mirrors the LoRA one: preview on the left; file name, location (one click reveals the file in Explorer), a Civitai model-page button, and an editable note on the right
+- The title shows the Civitai model name (e.g. "MOSS Image"), falling back to the file name when no metadata has been downloaded yet
+- Metadata downloads work with this plugin alone; if Lora Manager is installed, changes are pushed to it immediately so names, previews and notes match in both UIs
+- Bulk "download info" only fetches what is really missing; files whose hash Civitai does not know (local quantized/merged builds) are flagged and skipped instead of retried forever
+
+**Settings page**
+
+- New "enable gallery" toggle; turn it off to fall back to ComfyUI's native LoRA picker
+
+**Small extras**
+
+- The LoRA row context menu now has "Fetch this one" under "Fetch info": with several rows selected it fetches only the right-clicked LoRA's metadata and preview
+
 ### 1.0.9
 
 - The LoRA edit dialog now shows a preview thumbnail and supports click/drag image upload or replacement
@@ -51,6 +107,8 @@ Only notable changes are listed here; minor visual or text tweaks are omitted.
 
 - Initial public ComfyUI Registry release with groups, presets, Civitai metadata, Lora Manager integration, colors, chaining and i18n
 
+</details>
+
 **Main node UI**
 
 ![lyw-MA Loader node](docs/preview-node.png)
@@ -86,28 +144,43 @@ The left sidebar holds presets (multi-LoRA snapshots) and favorite collections. 
 
 Right-click any row to:
 
-| Action | Behavior |
-|---|---|
-| Replace LoRA | Swap the model file, keep position and settings |
-| Duplicate LoRA | Copy the selected rows to the end of the root list |
+| Action          | Behavior                                                              |
+| --------------- | --------------------------------------------------------------------- |
+| Replace LoRA    | Swap the model file, keep position and settings                       |
+| Duplicate LoRA  | Copy the selected rows to the end of the root list                    |
 | Group selection | Move the selected rows into a new folder (original positions cleared) |
-| Extra group | Copy the selected rows into a new folder, originals untouched |
-| Fetch info | Batch-fetch Civitai metadata for the selection |
-| Colors | Per-row color settings |
-| Delete | Remove the row |
+| Extra group     | Copy the selected rows into a new folder, originals untouched         |
+| Fetch info      | Batch-fetch Civitai metadata for the selection                        |
+| Fetch this one  | With multiple rows selected, fetch only the right-clicked row         |
+| Colors          | Per-row color settings                                                |
+| Delete          | Remove the row                                                        |
 
 ### Civitai metadata and previews
 
-Trigger words and preview images are resolved by SHA256 against Civitai and saved next to the model file (`<model>.txt`, `<model>.png/.jpg/.webp`), together with a `<model>.metadata.json` sidecar. A built-in info manager can:
+Trigger words and preview images are resolved by SHA256 against Civitai; when the hash misses, the plugin searches Civitai by filename and matches the model page (such hits are labelled **matched by name**). Results are saved next to the model file (`<model>.txt`, `<model>.png/.jpg/.webp`), together with a `<model>.metadata.json` sidecar. A built-in info manager can:
 
 - batch fill missing info for the whole scope, a folder, or the current selection
 - re-check sources, or update existing info
 - keep **not found** items in their own category instead of polluting the fill results
+- record models that genuinely are not on Civitai and skip them in later bulk runs
 - pause automatically when Civitai rate-limits the requests
+
+### Base models page
+
+The M icon in the node title bar opens a small menu: **Base models / LoRA models / Settings**. The base-model page browses every checkpoint and diffusion_model in your `models` folder:
+
+- grid of previews, folders, sorting, and a search box that is focused as soon as the page opens
+- remembers the folder you were in when you come back
+- an info dialog like the LoRA one: preview, file name, location (click to reveal the file in Explorer), a Civitai model-page button, and an editable note
+- the title is the Civitai model name once metadata is downloaded, otherwise the file name
+- "Download info" works standalone; with Lora Manager installed the result is pushed to it right away, so both UIs agree
+- per-card context menu: **Fetch info** (single model, refreshes the card when done), open on Civitai, reveal the folder, copy the file path
 
 ### Lora Manager integration (optional)
 
-When [Lora Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) is installed, the loader reuses the same sidecar format and its download endpoint, so both UIs show the same previews, titles and trigger words. Without Lora Manager the loader falls back to its own crawl and still works standalone.
+When [Lora Manager](https://github.com/willmiao/ComfyUI-Lora-Manager) is installed, the loader reuses the same sidecar format and its download endpoint, so both UIs show the same previews, titles and trigger words — and anything written here (including base models and notes) is pushed to Lora Manager immediately, no rescan needed. Without Lora Manager the loader falls back to its own crawl and still works standalone.
+
+If Lora Manager shows some models without a cover, right-click a LoRA row and use **"Sync covers to LoRA Manager"** — the plugin re-registers the image already on disk.
 
 ### Colors
 
@@ -147,17 +220,18 @@ Requirements: ComfyUI with its bundled `torch`, `numpy` and `Pillow`. `opencv-py
 2. Click **Add** to append LoRAs, or drag presets/favorites from the sidebar.
 3. Click a row to toggle loading; adjust weight and note inline.
 4. Right-click a row for batch operations.
-5. Optionally connect the trigger-word output to a text encoder.
+5. To manage base models, click the **M** icon in the node title bar → **Base models** (browse, download info, edit notes).
+6. Optionally connect the trigger-word output to a text encoder.
 
 ## Node reference
 
-| Port | Direction | Description |
-|---|---|---|
-| `model` | input | Model to patch |
-| `lora串接受` | input (optional) | LoRA chain from an upstream loader |
-| `model` | output | Patched model |
-| `触发词输出` | output | Merged trigger words of loaded LoRAs |
-| `lora串输出` | output | LoRA chain for the next loader |
+| Port      | Direction        | Description                          |
+| --------- | ---------------- | ------------------------------------ |
+| `model`   | input            | Model to patch                       |
+| `lora串接受` | input (optional) | LoRA chain from an upstream loader   |
+| `model`   | output           | Patched model                        |
+| `触发词输出`   | output           | Merged trigger words of loaded LoRAs |
+| `lora串输出` | output           | LoRA chain for the next loader       |
 
 ## Troubleshooting
 

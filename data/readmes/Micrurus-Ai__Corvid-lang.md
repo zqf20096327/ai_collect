@@ -187,6 +187,10 @@ Each entry has a runnable tour, a specification and tests. The [full catalog](do
 | Safety At Compile Time | [Secrets That Never Reach a Trace, a Prompt or a Log](./docs/reference/invention-catalog.md#secrets-that-never-reach-a-trace-a-prompt-or-a-log) | `corvid tour --topic secrets` |
 | AI-Native Ergonomics | [AI-Native Keywords](./docs/reference/invention-catalog.md#ai-native-keywords) | `corvid tour --topic language-keywords` |
 | AI-Native Ergonomics | [Trace-Aware Evals](./docs/reference/invention-catalog.md#trace-aware-evals) | `corvid tour --topic eval-traces` |
+| AI-Native Ergonomics | [Local Models With Checked Tensors](./docs/reference/invention-catalog.md#local-models-with-checked-tensors) | `corvid tour --topic local-models` |
+| AI-Native Ergonomics | [Malformed Output Cannot Happen](./docs/reference/invention-catalog.md#malformed-output-cannot-happen) | `corvid tour --topic constrained-generation` |
+| AI-Native Ergonomics | [Transcripts That Cannot Give Orders](./docs/reference/invention-catalog.md#transcripts-that-cannot-give-orders) | `corvid tour --topic speech-to-text` |
+| AI-Native Ergonomics | [Fan Out Within a Written Limit](./docs/reference/invention-catalog.md#fan-out-within-a-written-limit) | `corvid tour --topic dynamic-fan-out` |
 | AI-Native Ergonomics | [Replay And Receipts](./docs/reference/invention-catalog.md#replay-and-receipts) | `corvid tour --topic replay-receipts` |
 | AI-Native Ergonomics | [Effect-Audited Skills](./docs/reference/invention-catalog.md#effect-audited-skills) | — |
 | AI-Native Ergonomics | [Typed MCP In One Command](./docs/reference/invention-catalog.md#typed-mcp-in-one-command) | — |
@@ -214,6 +218,7 @@ Each entry has a runnable tour, a specification and tests. The [full catalog](do
 | Verification | [Governed Concurrency](./docs/reference/invention-catalog.md#governed-concurrency) | — |
 | Verification | [Executing Time & Randomness Surface](./docs/reference/invention-catalog.md#executing-time--randomness-surface) | `corvid tour --topic deterministic-time` |
 | Verification | [The Agent Graph, Drawn from the Code](./docs/reference/invention-catalog.md#the-agent-graph-drawn-from-the-code) | `corvid tour --topic agent-graph` |
+| Verification | [Ask the Compiler, Not the Text](./docs/reference/invention-catalog.md#ask-the-compiler-not-the-text) | `corvid tour --topic compiler-questions` |
 | The Application Surface | [Define Once, Get Everything](./docs/reference/invention-catalog.md#define-once-get-everything) | `corvid tour --topic application-surface` |
 | The Complete Application Runtime | [The Backend Proves Its Own Contract, Or Refuses To Start](./docs/reference/invention-catalog.md#the-backend-proves-its-own-contract-or-refuses-to-start) | `corvid tour --topic contract-closure` |
 | The Complete Application Runtime | [Cancel Fast, But Never Past a Point of No Return](./docs/reference/invention-catalog.md#cancel-fast-but-never-past-a-point-of-no-return) | `corvid tour --topic parallel-cancellation` |

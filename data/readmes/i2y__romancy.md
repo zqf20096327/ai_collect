@@ -5,7 +5,7 @@
 > Lightweight durable execution framework - no separate server required
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Go 1.24+](https://img.shields.io/badge/go-1.24+-00ADD8.svg)](https://go.dev/dl/)
+[![Go 1.26+](https://img.shields.io/badge/go-1.26+-00ADD8.svg)](https://go.dev/dl/)
 [![GitHub](https://img.shields.io/badge/github-romancy-blue.svg)](https://github.com/i2y/romancy)
 
 ## Overview
@@ -29,11 +29,15 @@ Romancy is a Go port of [Edda](https://github.com/i2y/edda) (Python), providing 
 - 🌍 **net/http Integration**: Use with any Go HTTP router (chi, gorilla/mux, standard library)
 - 🔒 **Automatic Transactions**: Activities run in transactions by default with ctx.Session() access
 - 🤖 **MCP Integration**: Expose workflows as MCP tools for AI assistants
-- 📬 **Channel Messaging**: Broadcast and competing message delivery between workflows
+- 📬 **Channel Messaging**: Broadcast and competing message delivery between workflows, and sends from outside a workflow
+- 👶 **Child Workflows**: Start workflows from a workflow and wait for their results; a child is cancelled when its parent ends first
+- 📅 **Schedules**: Start workflow runs on cron or interval times, with overlap policies, catch-up, pause and trigger
+- 📮 **Requests and Values**: Send a running workflow a request and wait for its answer; read the values it publishes
 - 🔄 **Recur Pattern**: Erlang-style tail recursion for long-running workflows
 - 🧩 **Actor OS Primitives**: Names, monitors, capabilities and sealed channels, tasks, an actor filesystem and supervision trees, shared with Edda and Shikibu
 - 📡 **PostgreSQL LISTEN/NOTIFY**: Real-time event delivery without polling
 - 🤖 **LLM Integration**: Durable LLM calls via bucephalus with automatic caching for replay
+- 🕰️ **Temporal Compatibility (experimental)**: Run unmodified Temporal SDK workers and clients on Romancy's SQL database (`temporalcompat`)
 
 ## Documentation
 
@@ -163,7 +167,7 @@ go get github.com/i2y/romancy
 | Database | Use Case | Multi-Pod Support | Production Ready |
 |----------|----------|-------------------|------------------|
 | **SQLite** | Development, testing, single-process | ⚠️ Limited | ⚠️ Limited |
-| **PostgreSQL** | Production, multi-process/multi-pod | ✅ Yes | ✅ Recommended |
+| **PostgreSQL** | Production, multi-process/multi-pod | ✅ Yes | ✅ Recommended (11+) |
 | **MySQL** | Production, multi-process/multi-pod | ✅ Yes | ✅ Yes (8.0+) |
 
 **Important**: For multi-process or multi-pod deployments (K8s, Docker Compose with multiple replicas), use PostgreSQL or MySQL.
@@ -429,6 +433,16 @@ var dispatcherWorkflow = romancy.DefineWorkflow("dispatcher",
 )
 ```
 
+Code outside a workflow (an HTTP handler, a CLI) sends with `SendToWorkflow` and `PublishToChannel`. They return once the message is stored:
+
+```go
+// Deliver to the instance's direct channel ("approval:{instanceID}")
+err := romancy.SendToWorkflow(ctx, app, instanceID, "approval", Approval{By: "alice"})
+
+// Publish to every subscriber of the channel
+err = romancy.PublishToChannel(ctx, app, "news", Headline{Text: "..."})
+```
+
 ```go
 // Send a direct message to a specific workflow instance
 romancy.SendTo(ctx, targetInstanceID, "channel", data)
@@ -441,6 +455,102 @@ romancy.Publish(ctx, "channel", data, romancy.WithMetadata(map[string]any{
     "priority": "high",
 }))
 ```
+
+### Child Workflows
+
+A workflow can start other workflows as its children and wait for their results. The parent suspends while it waits, and resumes on any worker when the child ends:
+
+```go
+var orderWorkflow = romancy.DefineWorkflow("order",
+    func(ctx *romancy.WorkflowContext, order Order) (Receipt, error) {
+        // Start a child and wait for its result
+        shipment, err := romancy.ExecuteChild(ctx, shipWorkflow, order.Shipping)
+        if err != nil {
+            return Receipt{}, err // matches ErrChildWorkflowFailed or ErrChildWorkflowCancelled
+        }
+
+        // Or start one now and wait for it later
+        invoice, err := romancy.StartChild(ctx, invoiceWorkflow, order)
+        if err != nil {
+            return Receipt{}, err
+        }
+        inv, err := invoice.Result(ctx)
+        if err != nil {
+            return Receipt{}, err
+        }
+        return Receipt{Shipment: shipment, Invoice: inv}, nil
+    },
+)
+```
+
+- Starting a child is a recorded step, so a replay never starts it twice
+- A child is cancelled when its parent ends first, unless it was started with `romancy.WithChildDetached()`
+- `romancy.WithChildInstanceID(id)` sets the child's ID; a failed or cancelled child returns a `*romancy.ChildWorkflowError`
+
+### Schedules
+
+A schedule starts runs of a workflow at the times of a cron expression or a fixed interval. It is itself a durable workflow instance, so any worker that shares the database continues it:
+
+```go
+err := romancy.CreateSchedule(ctx, app, romancy.Schedule{
+    ID:       "nightly-report",
+    Workflow: "report",
+    Input:    ReportInput{Tenant: "example"},
+    Cron:     "0 2 * * *",           // or Every: 10 * time.Minute
+    TimeZone: "Asia/Tokyo",
+    Overlap:  romancy.OverlapSkip,   // or OverlapBufferOne, OverlapAllowAll
+})
+
+romancy.PauseSchedule(ctx, app, "nightly-report", "maintenance window")
+romancy.ResumeSchedule(ctx, app, "nightly-report", "")
+romancy.TriggerSchedule(ctx, app, "nightly-report")  // run now
+desc, err := romancy.DescribeSchedule(ctx, app, "nightly-report")
+romancy.DeleteSchedule(ctx, app, "nightly-report")
+```
+
+- Each run's instance ID is `{schedule ID}-{fire time}`, so a fire never starts twice
+- After downtime, only the latest missed fire starts (`CatchupWindow` limits how late); the others are counted in `Missed`
+- `Framework: romancy.FrameworkPython` (or `FrameworkRuby`) starts runs that Edda or Shikibu workers execute
+
+### Requests and Values
+
+Code outside a workflow can send it a request and wait for the answer; the workflow can publish values that outside code reads:
+
+```go
+var counter = romancy.DefineWorkflow("counter",
+    func(ctx *romancy.WorkflowContext, _ struct{}) (int, error) {
+        total := 0
+        for {
+            req, err := romancy.ReceiveRequest[int](ctx, "add")
+            if err != nil {
+                return 0, err
+            }
+            if req.Data < 0 {
+                if err := req.Reject(ctx, "negative increments are not accepted"); err != nil {
+                    return 0, err
+                }
+                continue
+            }
+            total += req.Data
+            if err := romancy.SetValue(ctx, "total", total); err != nil {
+                return 0, err
+            }
+            if err := req.Respond(ctx, total); err != nil {
+                return 0, err
+            }
+        }
+    },
+)
+
+// From an HTTP handler, a CLI, another service:
+total, err := romancy.Request[int, int](ctx, app, instanceID, "add", 5)
+value, found, err := romancy.GetValue[int](ctx, app, instanceID, "total")
+```
+
+- `ReceiveRequest`, `Respond`, `Reject` and `SetValue` are recorded steps: a replay never answers twice
+- A request ID (`romancy.WithRequestID`) makes retries safe: a request the instance already received is not delivered again, and the ID of an answered request returns its answer
+- `Request` returns a `*romancy.RequestRejectedError` for a rejected request, and an error matching `romancy.ErrRequestUnanswered` when the instance ends without answering
+- A workflow that serves requests in a loop should `Recur` from time to time (`GetHistoryStats` tells it when); requests sent meanwhile wait for the next iteration
 
 ### Actor Primitives
 
@@ -541,8 +651,21 @@ var counterWorkflow = romancy.DefineWorkflow("counter",
 )
 ```
 
+`GetHistoryStats` tells a workflow how large its history has grown since it started or last recurred, so it can recur before the history gets large:
+
+```go
+stats, err := romancy.GetHistoryStats(ctx)
+if err != nil {
+    return State{}, err
+}
+if stats.Events > 1000 || stats.Bytes > 1<<20 {
+    return romancy.Recur(ctx, state)
+}
+```
+
 **Key benefits**:
 - History is archived before each recur (`workflow_history_archive`)
+- The next iteration starts at once on the worker that ran the recur
 - The instance ID stays the same, so names, monitors and supervisors keep tracking the same actor (Edda and Shikibu recur in place too)
 - Compensations registered in an iteration are dropped at the recur; broadcast channels subscribed again continue after the last delivered message
 - Archiving, cleanup and the restart record commit in one transaction fenced by the instance lock
@@ -764,6 +887,43 @@ Via bucephalus, Romancy supports:
 - **OpenAI** (GPT models)
 - **Google Gemini**
 
+## Temporal Compatibility (experimental)
+
+`temporalcompat` serves Temporal's `WorkflowService` over gRPC on top of a Romancy app, so that unmodified Temporal SDK workers and clients run on Romancy's SQL database instead of a Temporal cluster. Its reference is Temporal server v1.28.1 with its default dynamic config, as the Go SDK v1.52.0 sees it: the same responses and errors, and the same histories, event for event.
+
+```go
+import (
+    "github.com/i2y/romancy"
+    "github.com/i2y/romancy/temporalcompat"
+    "go.temporal.io/sdk/client"
+    "go.temporal.io/sdk/worker"
+)
+
+app := romancy.NewApp(romancy.WithDatabase("workflow.db"))
+fe := temporalcompat.New(app, temporalcompat.Options{TaskQueues: []string{"orders"}})
+fe.Start() // before app.Start
+if err := app.Start(ctx); err != nil {
+    log.Fatal(err)
+}
+
+// The Temporal SDK, unchanged: only its client options point at the frontend.
+c, err := client.Dial(fe.ClientOptions(client.Options{}))
+if err != nil {
+    log.Fatal(err)
+}
+w := worker.New(c, "orders", worker.Options{})
+w.RegisterWorkflow(OrderWorkflow)
+w.RegisterActivity(ChargeCard)
+if err := w.Start(); err != nil {
+    log.Fatal(err)
+}
+```
+
+- It is experimental. It has been checked mainly with the Go SDK. Its tests run on SQLite. On PostgreSQL 16 and MySQL 8.0, only the 12 scenarios of `temporalcompat/internal/scenarios` and the docs' Quick Start have been run.
+- [`temporalcompat/COMPATIBILITY.md`](temporalcompat/COMPATIBILITY.md) lists what is not implemented and every known difference from the server, including how task queues are spread over several processes.
+- The frontend has no TLS and no authorization, like a server with the default config. Serve it only on a trusted network.
+- Temporal is a trademark of Temporal Technologies Inc. Romancy is not affiliated with or endorsed by Temporal Technologies Inc. Parts of `temporalcompat` are ported from the Temporal server (MIT license); see [`temporalcompat/NOTICE.md`](temporalcompat/NOTICE.md).
+
 ## Development
 
 ### Running Tests
@@ -786,6 +946,7 @@ romancy/
 ├── outbox/          # Transactional outbox
 ├── mcp/             # MCP (Model Context Protocol) integration
 ├── llm/             # LLM integration (via bucephalus)
+├── temporalcompat/  # Temporal WorkflowService over gRPC (experimental)
 └── internal/
     ├── storage/     # Database abstraction
     └── replay/      # Deterministic replay engine

@@ -6,7 +6,8 @@
 </p>
 
 <p align="center">
-  <b>Claude Code, Codex, Gemini CLI, any API or a local model. One app, one terminal, one crew.</b><br>
+  <b>Build AI agents and bots that do the work for you, on Claude Code, Codex, Gemini CLI, any API or a local model.</b><br>
+  They run on a schedule or on an event, write files, run commands, build pages and report back to you.<br>
   When one plan hits its limit, the same conversation keeps going on the next one.<br>
   Free and open source. If Codo saves your day, a ⭐ helps other developers find it.
 </p>
@@ -19,6 +20,8 @@
 
 <p align="center">
   <a href="https://domaai.pl/en/codo"><b>Website</b></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="#bots-and-agents-that-work-on-their-own">Bots</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="#see-it-work">See it work</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -55,10 +58,53 @@
   <a href="README.pl.md">Polski</a>
 </p>
 
-**Codo is an open source terminal agent and desktop app that turns the coding agents you already pay for into one team.**
+**Codo is an open source terminal agent and desktop app for building AI agents and bots that work on their own, on the coding agents you already pay for.**
 Claude Code on your Claude plan, Codex on your ChatGPT plan, Gemini CLI, Cursor CLI, GitHub Copilot CLI and 20 more,
 plus any API key or a local model. They share one conversation: when one plan runs out, the next brain finishes the
 same turn. They can also work together: compare answers, split the work in separate git copies, review each other and vote.
+
+## Bots and agents that work on their own
+
+<p align="center">
+  <img src="assets/screens/win-hive.webp" width="900" alt="The Bots page in the Codo window: describe a job in your own words or take a ready bot">
+  <br><sub>Describe the job in your own words or start from a ready bot. It gets a name, a face, a brain and a folder, and goes to work.</sub>
+</p>
+
+A bot in Codo is an agent that keeps working when you are not looking. It has its own conversation and
+memory, the full set of tools, and a way to reach you.
+
+| | What a bot can do |
+| --- | --- |
+| **Do real work** | Read, search and edit files, run commands, browse the web, use MCP servers and skills |
+| **Build things** | Ask for a page and it writes the HTML into its folder; the window opens it in the built-in preview |
+| **Run on a schedule** | Every few minutes, every day at a set time, or on chosen days, kept alive by `codo host` |
+| **Wake on an event** | A new file in a folder, a webhook with a key, new mail over IMAP, checks and reviews on a pull request |
+| **Report back** | Telegram, Discord, Slack, WhatsApp, Signal or e-mail, and a results inbox in the window |
+| **Stay under control** | A daily limit for background work per bot, quiet hours, and consent for commands that change things |
+
+Eight ready bots to start from:
+
+| Bot | Job |
+| --- | --- |
+| **Morning brief** | Calendar, mail that needs you and the weather, every morning (needs Google connected) |
+| **Inbox guard** | Writes only when a mail really needs you, with a reply draft ready (needs Google connected) |
+| **Site watch** | Checks your sites every 15 minutes and alarms when one is down or slow |
+| **Price hunter** | Watches prices and writes when they drop or the product is back in stock |
+| **Invoice collector** | Finds invoices in your mail, with a full list for the accountant at month end (needs Google connected) |
+| **News digest** | Five things that matter in your field, every morning |
+| **Downloads tidy** | Sorts the downloads folder whenever something new lands there, never deletes |
+| **Code reviewer** | Reviews changes in the open project before you ship |
+
+Bots can also be chained into a **swarm**, a pipeline where each bot's result is the next one's input and
+one answer comes back. The steps run in order in the swarm's folder: a bot that is allowed to change
+files without asking writes there, a bot that asks first only reads while in a swarm. Calendar and Gmail
+triggers, iMessage and system notifications are in the Mac app only.
+
+```bash
+codo ui            # the app window: Bots, ready bots, results inbox
+codo host install  # keep bots running in the background under systemd or launchd
+codo host status   # who is running, what it did, how much of the daily limit is used
+```
 
 ## See it work
 
@@ -78,8 +124,8 @@ same turn. They can also work together: compare answers, split the work in separ
 <h3 align="center">Agents that work together</h3>
 
 <p align="center">
-  <img src="assets/demo/agents-together.webp" width="900" alt="Recording: a group of agents splits a launch between Max, Josh and Mia, each on its own brain">
-  <br><sub><b>Conversation.</b> Ask the group, mention one, and Luna splits the work across Claude Code, Codex and Gemini.</sub>
+  <img src="assets/demo/group-brainstorm.webp" width="900" alt="Recording in the Codo Mac app: a ready Brainstorm team of Luna, Josh and Mia is created, gets one question, and the agents answer, react to each other and Mia hands Josh a trademark check that he runs on the web">
+  <br><sub><b>Conversation.</b> Pick a ready team, ask once. Agents answer as themselves, react to each other and hand off tasks: Mia asks Josh to check trademarks, Josh searches the web.</sub>
 </p>
 
 <p align="center">
@@ -97,6 +143,18 @@ Six ways for a group to work, picked per message from the composer:
 | **Cross review** | The lead writes, the others review, rounds stop when every reviewer approves |
 | **Vote** | Everyone proposes, everyone votes for the best of the others |
 | **Pipeline** | One after another, each result is the next one's input |
+
+<h3 align="center">Decks and spreadsheets, not just code</h3>
+
+<p align="center">
+  <img src="assets/demo/office-deck.webp" width="900" alt="Recording in the Codo Mac app: Office gets a one line brief and Claude Code builds a six slide investor deck for a coffee roastery, with a chart, slide by slide">
+  <br><sub><b>Presentation.</b> One sentence in Office, and Claude Code builds a six slide investor deck with a chart. Edit it, present it or export to PPTX and PDF.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/demo/office-sheet.webp" width="900" alt="Recording in the Codo Mac app: Office builds a 2027 monthly budget for two cafes with income, costs, totals and profit as live formulas">
+  <br><sub><b>Spreadsheet.</b> A monthly budget for two cafes with real formulas, totals and a chart. Documents, posters, flyers and more work the same way.</sub>
+</p>
 
 <h3 align="center">A team that ships</h3>
 
@@ -177,6 +235,8 @@ the same turn moves on to the next brain with the whole history, files and plan.
 
 ## Why Codo
 
+- **Bots that work while you sleep.** Describe a job, pick a brain, and the bot runs on a schedule or on
+  an event, does the work with real tools and writes to you on Telegram, Discord, Slack or e-mail.
 - **Never stuck on a plan limit.** Claude Code ran out? The turn moves to Codex, Gemini, your API key
   or a local model, with the whole conversation, and the limited agent rests for an hour.
 - **Bring your own everything.** OpenAI, Anthropic, xAI, Google, Mistral, DeepSeek, Groq, OpenRouter,

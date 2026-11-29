@@ -13,8 +13,10 @@ An open-source, native pixel-art desktop pet for **Google Antigravity** on **Win
 
 ### 1. Live Agent Awareness Without Stealing Focus
 - **Single-line live tool bubbles:** See what your agent is doing at a glance (`Reading server.mjs`, `Editing App.tsx`, `Tests passed`) right above your pet without switching windows.
-- **Calm background monitoring (`🌙`):** When your foreground chat is idle while background tasks run, your pet switches to a calm resting pose with a `🌙` badge — click the stacked task bubbles to expand and jump straight to any session.
+- **Calm background monitoring (`🌙`):** When foreground chat is idle while background shell commands, scheduled timers, workflows, or subagents are still running, your pet stays in a calm resting pose with a `🌙` badge — click the stacked task bubbles to expand and jump straight to any session.
 - **Non-intrusive alerts & inline approvals:** Prompts you gently when tool approval or user input is needed (with quick inline Approve / Deny actions), celebrates clean completions, and flags blocked turns.
+
+![Live Agent Awareness & Background Monitoring](demo/live-awareness.gif)
 
 ### 2. Rich Character Ecosystem & 1-PNG Creation
 - **8 built-in mascots:** Switch anytime between `cyber-fox`, `astro-bot`, `shadow-cat`, `byte-ghost`, `shiba-dog`, `pixel-dragon`, `android-bugdroid`, and `flutter-dash`.
@@ -29,10 +31,14 @@ An open-source, native pixel-art desktop pet for **Google Antigravity** on **Win
 - **Autonomous wandering & naps:** Patrols your taskbar or dock, emits `?` / `♪` curiosity cues when idle, and curls up for a `Zzz` nap — any keystroke wakes it up smoothly.
 - **Edge peeking & fullscreen auto-hide:** Drag it to either monitor border to peek with half its body, scale cleanly from `0.33x` to `3.00x`, and hide automatically during fullscreen apps or games.
 
+![Playful Desktop Interactions](demo/playful-interactions.gif)
+
 ### 4. Native Performance, Clean Controls & 11 Locales
 - **Lightweight native overlay:** Compiled directly with built-in OS toolchains (`csc.exe` / `.NET Framework 4.x` on Windows; `swiftc` on macOS) with no Electron bloat or taskbar/Dock clutter (paired with Node.js 18+ for MCP, Settings, and local accessory generation).
 - **Standalone Settings window:** Right-click the pet for a dedicated `460×800` Settings panel (**Characters / Behavior / Bubbles / System / Updates**) with one-click in-app self-updates.
 - **11-locale full-stack localization:** Automatically matches your Antigravity language (or switch anytime) across Settings, live bubbles, counters, prompts, and context menus: `English`, `简体中文`, `繁體中文 (TW)`, `Français`, `Deutsch`, `日本語`, `한국어`, `हिन्दी`, `ไทย`, `Español (ES)`, and `Español (MX)`.
+
+![8 Built-in Mascots & Native Settings Panel](demo/mascots-and-settings.gif)
 
 ## How It Works
 
@@ -136,19 +142,19 @@ chmod +x build.sh && ./build.sh --launch
 
 ## States & Behaviors
 
-| State | Trigger | Visual Behavior |
-| ----- | ------- | --------------- |
-| `idle` | `SessionStart`, `Stop` (all tasks idle) | Gentle breathing & eye blink |
-| `walk` | Autonomous patrol / cursor follow | Left/right walking frames across taskbar or dock |
-| `running` | Active foreground tool / model turn | Working pose with single-line live tool bubble |
-| `background_running` | Foreground idle while background tasks run | Calm lavender-blue rest pose with `🌙` badge & clickable task stack |
-| `needs_input` | `PreToolUse` approval or `ask_question` | Attentive cue with quick inline Approve / Deny bubble |
-| `ready` | Turn completed cleanly | Celebration hop / wave with subtle non-stealing alert |
-| `blocked` | Tool failure or blocked turn | Dizzy error loop alerting you to check the session |
-| `typing_sync` | Active keyboard input | Rhythmic bounce synced to typing speed (1.5s sliding window) |
-| `dizzy` | Typing speed > 5 keys/s | 3 orbiting pixel stars above the pet's head |
-| `bored / nap` | Extended inactivity | Wanders with `?` / `♪` cues, then curls into `Zzz` nap |
-| `edge_peek` | Dragged to screen edge | Half-body peeking from left/right monitor border |
+| Preview | State | Trigger | Visual Behavior |
+| :-----: | ----- | ------- | --------------- |
+| — | `idle` | `SessionStart`, `Stop` (all tasks idle) | Gentle breathing & eye blink |
+| — | `walk` | Autonomous patrol / cursor follow | Left/right walking frames across taskbar or dock |
+| <img src="docs/images/states/running.gif" width="48" alt="running"> | `running` | Active foreground tool / model turn | Working pose with single-line live tool bubble |
+| <img src="docs/images/states/background.gif" width="48" alt="background_running"> | `background_running` | Foreground idle while background tasks run | Calm lavender-blue rest pose with `🌙` badge & clickable task stack |
+| <img src="docs/images/states/needs-input.gif" width="48" alt="needs_input"> | `needs_input` | `PreToolUse` approval or `ask_question` | Attentive cue with quick inline Approve / Deny bubble |
+| <img src="docs/images/states/ready.gif" width="48" alt="ready"> | `ready` | Turn completed cleanly | Celebration hop / wave with subtle non-stealing alert |
+| <img src="docs/images/states/blocked.gif" width="48" alt="blocked"> | `blocked` | Tool failure or blocked turn | Dizzy error loop alerting you to check the session |
+| — | `typing_sync` | Active keyboard input | Rhythmic bounce synced to typing speed (1.5s sliding window) |
+| — | `dizzy` | Typing speed > 5 keys/s | 3 orbiting pixel stars above the pet's head |
+| — | `bored / nap` | Extended inactivity | Wanders with `?` / `♪` cues, then curls into `Zzz` nap |
+| — | `edge_peek` | Dragged to screen edge | Half-body peeking from left/right monitor border |
 
 ## Security & Privacy
 

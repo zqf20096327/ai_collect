@@ -6,7 +6,7 @@
   <a href="https://github.com/bthanhtung/squad-devkit/actions/workflows/ci.yml"><img src="https://github.com/bthanhtung/squad-devkit/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/bthanhtung/squad-devkit/releases"><img src="https://img.shields.io/github/v/release/bthanhtung/squad-devkit?style=flat-square" alt="Release" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-22c55e?style=flat-square" alt="License: GPL-3.0" /></a>
-  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-7c3aed?style=flat-square" alt="macOS and Linux" />
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-7c3aed?style=flat-square" alt="macOS | Linux | Windows" />
 </p>
 
 squad-devkit turns one terminal into an engineering team. You talk to one manager agent.
@@ -34,7 +34,7 @@ squad-devkit/scripts/install-devkit.sh
 squad-devkit "your request"
 ```
 
-Needs macOS or Linux, bash, git, one manager CLI (such as `claude`) and one worker engine. Make sure `~/.local/bin` is on your `PATH`. Run `squad-devkit --doctor` to check your setup.
+Supports macOS, Linux, WSL2, and Windows with Git Bash/MSYS2. Run `./install.sh` from the checkout, or use `pwsh -File install.ps1` on Windows to install native `squad.exe` and the launchers. You need Bash, Git, one manager CLI (such as `claude`), and one worker engine. Make sure `~/.local/bin` is on your `PATH`. Run `squad-devkit --doctor` to check your setup.
 
 ## See your squad
 
@@ -62,6 +62,14 @@ A request moves through these steps:
     <source media="(prefers-color-scheme: light)" srcset="./assets/diagrams/request-flow-light.svg" />
     <img src="./assets/diagrams/request-flow-light.svg" alt="squad-devkit request lifecycle sequence diagram: Plan & Dispatch, Execute & Report, Verify & Merge, and Guard-checked Approve & Push" width="920" />
   </picture>
+</p>
+
+### Hierarchy Mode walkthrough
+
+For larger features spanning multiple domains (e.g. `src/api/` and `src/web/`), Hierarchy Mode lets the Root Manager delegate to scoped Sub-Managers (`depth <= 2`, token-capped), each running parallel workers in its own git worktree before Root Manager verifies and merges:
+
+<p align="center">
+  <img src="./assets/demo/squad-devkit-hierarchy-intro.gif" alt="Animated walkthrough of squad-devkit Hierarchy Mode showing Root Manager, parallel Sub-Managers with 600k token caps, isolated git worktrees, Rust SQLite bus, Squad Deck, Telegram remote, and Guard Hook approval" width="920" />
 </p>
 
 | Part | What it does |
@@ -96,7 +104,7 @@ squad-worker --stop dev-1           # or --stop all
 - [Squad deck](./docs/squad-devkit.md#squad-deck): a live, observe-only worker dashboard docked in the Claude Code manager
 - [squad CLI reference](./docs/squad-cli.md)
 - [Changelog](./CHANGELOG.md)
-- Demos: [setup wizard](./assets/demo/setup-wizard.gif), [orchestration view](./assets/demo/orchestration-graph.gif), [hierarchy mode](./assets/demo/hierarchy.gif), [classic panes](./assets/demo/panes.gif)
+- Demos: [setup wizard](./assets/demo/setup-wizard.gif), [orchestration view](./assets/demo/orchestration-graph.gif), [hierarchy mode](./assets/demo/hierarchy.gif), [hierarchy walkthrough](./assets/demo/squad-devkit-hierarchy-intro.gif), [classic panes](./assets/demo/panes.gif)
 
 ## Security
 

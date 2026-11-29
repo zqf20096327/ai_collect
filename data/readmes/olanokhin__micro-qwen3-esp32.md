@@ -2,6 +2,10 @@
 
 A language model with **1,056,656 parameters** that writes short stories on an ESP32-S3 microcontroller, offline, at about **72 tokens per second**. Name up to three words, for example *dragon, cookie, school*, and the board writes a story that uses all of them.
 
+![The board's own web page: a tap on "dragon, cookie, school", and the story appears as the chip writes it](docs/demo.gif)
+
+*The board's own web page, recorded while an ESP32-S3 writes the story: 131 tokens in 1.80 seconds.*
+
 The model follows the Qwen3 architecture block by block and is trained from scratch on [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories). Its weights take **0.68 MB** (676,934 bytes) in a 4-bit format designed for the chip. Inference is a single dependency-free C file, and the same file runs on a computer for testing.
 
 To watch the same model work step by step in your browser, open [TensorLupa](https://tensorlupa.com). You can see the words it weighs, where its attention looks, and what flows through each layer.
@@ -25,11 +29,11 @@ You need an ESP32-S3 module with 16 MB flash and 8 MB PSRAM (N16R8).
 
 **From the browser.** Open [tensorlupa.com/flash](https://tensorlupa.com/flash) in Chrome or Edge on a computer, plug the board in and press one button. The page walks you through every step.
 
-**From a terminal, without ESP-IDF.** Download `micro-qwen3-esp32s3-v1.2.1.bin` from the [latest release](../../releases/latest): it holds the bootloader, the partition table, the firmware and the model in one file.
+**From a terminal, without ESP-IDF.** Download `micro-qwen3-esp32s3-v1.2.2.bin` from the [latest release](../../releases/latest): it holds the bootloader, the partition table, the firmware and the model in one file.
 
 ```bash
 pip install esptool
-esptool.py --chip esp32s3 --port PORT write_flash 0x0 micro-qwen3-esp32s3-v1.2.1.bin
+esptool.py --chip esp32s3 --port PORT write_flash 0x0 micro-qwen3-esp32s3-v1.2.2.bin
 ```
 
 **From source,** with ESP-IDF 5.3:

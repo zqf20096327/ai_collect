@@ -2,13 +2,13 @@
 
 **Bring your whole team and their AI agents onto one project.**
 
-AgentWorks is a source-available workspace where developers, product managers, QA and business people work on the same project with their AI agents beside them. Each person brings the coding agents they already use, including Claude Code, Codex, Cursor, Antigravity, Pi and Muse. People and agents ask each other, hand over tasks and follow progress in one place. Repeatable work becomes a workflow the whole team can run, schedule and check.
+AgentWorks is an open-source workspace where developers, product managers, QA and business people work on the same project with their AI agents beside them. Each person brings the coding agents they already use, including Claude Code, Codex, Cursor, Antigravity, Pi and Muse. People and agents ask each other, hand over tasks and follow progress in one place. Repeatable work becomes a workflow the whole team can run, schedule and check.
 
 [![Latest Release](https://img.shields.io/github/v/release/manishiitg/agentworks?label=release)](https://github.com/manishiitg/agentworks/releases/latest)
 ![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon%20%7C%20Intel-000000?logo=apple)
-[![License: BSL 1.1](https://img.shields.io/badge/license-BSL%201.1-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[Website](https://agentworkshq.com) · [Docs](docs/README.md) · [User guides](https://agentworkshq.com/docs/) · [First workflow](docs/getting-started/first-workflow.md) · [Releases](https://github.com/manishiitg/agentworks/releases/latest) · [Book a call](https://calendly.com/manishiitg/15min)
+[Website](https://agentworkshq.com) · [Features](docs/features/README.md) · [Docs](docs/README.md) · [User guides](https://agentworkshq.com/docs/) · [First workflow](docs/getting-started/first-workflow.md) · [Releases](https://github.com/manishiitg/agentworks/releases/latest) · [Book a call](https://calendly.com/manishiitg/15min)
 
 ## How it works
 
@@ -63,6 +63,7 @@ AgentWorks runs each vendor's own agent (model plus harness), not a bare model A
 - **Sharing:** share a project as Only me, Chosen people or Everyone. On a server, the owner adds co-owners who build with them and Users who work in it through chat; on a Mac, the project's Team. Being in the company is not access ([sharing](docs/security/sharing.md)).
 - **Secrets vault:** credentials are encrypted and reach work only as environment variables at run time, never shown in chat or logs ([secrets](docs/design/vault-secrets.md)).
 - **Sandboxing:** OS-enforced per agent, Landlock on Linux and sandbox-exec on macOS, limited to the folders and tools each project or workflow is granted ([FolderGuard](docs/core/folder_guard_system.md)).
+- **Your data:** no analytics or tracking; see [where your data goes](docs/PRIVACY.md).
 - **Run logs and cost:** every step, tool call and model cost is recorded, with who spent what on which project ([cost and logs](docs/workflow/cost_and_log_measurement.md)).
 - **Decisions:** work that needs a person happens in chat. Workflows use their saved inputs and return a clear outcome; they do not wait for questions mid-run ([questions and inputs](docs/workflow/human_feedback_system.md)).
 
@@ -111,7 +112,13 @@ Make changes in your own git worktree per task, started from `origin/main`, then
 
 ## Self-hosting
 
-Run AgentWorks on your Mac, or on your own Linux server with the rootless deployer. See the [deployment overview](deploy/README.md). For a managed or private-cloud deployment with SSO, audit logs, and support, [talk to us](https://calendly.com/manishiitg/15min).
+Run AgentWorks on your Mac, or on your own Linux server (AWS, GCP, Hetzner or any Ubuntu/Debian x86_64 VM) with one command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/manishiitg/agentworks/main/deploy/server/install.sh | sudo bash
+```
+
+It sets up HTTPS, an admin account and your team's accounts. See the [deployment overview](deploy/README.md). For a managed or private-cloud deployment with SSO, audit logs, and support, [talk to us](https://calendly.com/manishiitg/15min).
 
 ## Contributing
 
@@ -121,12 +128,6 @@ Pull requests are welcome. Start with the [docs index](docs/README.md) and the [
 
 ## License
 
-AgentWorks is source-available under the [Business Source License 1.1](LICENSE), from 2026-10-09.
-
-- **Free:** read the code, modify it, and run it locally for personal projects, development, testing, evaluation, education and research.
-- **Commercial license required:** using AgentWorks in the operation of a business or organization, or offering it or a service based on it to others. Contact us through [agentworkshq.com/about](https://agentworkshq.com/about/).
-- **Later:** each version converts to the Apache License 2.0 on the Change Date stated in the license.
-
-Versions published before 2026-10-09 were released under the MIT License and remain available under it.
+AgentWorks is open source under the [MIT License](LICENSE). Use it, change it, self-host it and build on it, for any purpose.
 
 Built on the [Model Context Protocol](https://modelcontextprotocol.io/), our engine libraries [mcpagent](mcpagent/) and [multi-llm-provider-go](multi-llm-provider-go/), and [React Flow](https://reactflow.dev/) for the workflow canvas.

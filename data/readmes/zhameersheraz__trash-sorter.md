@@ -7,7 +7,7 @@ An AI waste-classification web app. A custom image model trained in
 in the browser on TensorFlow.js — no server, no API calls, no upload of camera
 frames.
 
-**Live demo →** **[trash-sorter.enjeanearz.workers.dev](https://trash-sorter.enjeanearz.workers.dev)**
+**Live demo →** **[trash-sorter.tampugao.workers.dev](https://trash-sorter.tampugao.workers.dev)**
 
 ---
 

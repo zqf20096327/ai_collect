@@ -350,7 +350,6 @@ DSH 的口号是 *Everything is a Plugin*，所以**先装「能装插件的插�
 
 | 你遇到 | 工具 | 解决什么 | 怎么装 |
 |---|---|---|---|
-| 想给任意 Agent 装上你的一堆 CLI | [**cs-mcp**](https://github.com/webkubor/cs-mcp) | 一条命令把个人工具链接进任意 Agent，按能力分组 | 见仓库 README |
 | 想给 DSH 装插件 | [**plugins**](https://github.com/webkubor/plugins) | magpie 社区插件：OpenCode provider / 网关中间件 | 见仓库 README |
 | 想让 Agent 看得到你的素材库 | [**dsh-museav-assets**](https://github.com/webkubor/dsh-museav-assets) | DSH 里多一个「资产」tab，素材直接复制直链 | DSH 插件 |
 | 想让 DSH 统一管各家模型 | [**dsh-llm-hub**](https://github.com/webkubor/dsh-llm-hub) | DSH 的 LLM 接入层 | `npm i @dsh-plugins/dsh-llm-hub` |
@@ -401,8 +400,6 @@ DSH 的口号是 *Everything is a Plugin*，所以**先装「能装插件的插�
 > 💡 **看不懂「npm i」「cargo install」是什么？** 先看 [认识 CLI：AI 的手脚](./docs/about-cli.md)。
 > 或者直接把命令丢给你的 Agent，说「帮我装这个」。
 >
-> 💡 **想按能力而不是按项目找？** 看 [cs-mcp](https://github.com/webkubor/cs-mcp)——
-> 它把上面这些 CLI 按「能力分组」串成一张网，**装了哪个就自动长出哪组工具，没装的不会白占上下文**。
 
 #### ⚠️ 已弃用（别装）
 

@@ -155,8 +155,10 @@ uv tool install llmtracefx
 
 This installs the `llmtracefx-*` commands from
 [PyPI](https://pypi.org/project/llmtracefx/) into their own environment and puts
-them on your `PATH`. Extras use the usual syntax, for example
-`uv tool install "llmtracefx[mlx]"` on macOS arm64.
+them on your `PATH`. The base install has no third-party runtime dependencies.
+Extras use the usual syntax, for example `uv tool install "llmtracefx[mlx]"` on
+macOS arm64. `yaml` adds YAML configs and policies (JSON needs nothing), and
+`legacy` adds the dependencies of the earlier analyzer, API, and dashboard.
 
 - Run one command without installing:
   `uvx --from llmtracefx llmtracefx-optimizer --help`.
@@ -219,6 +221,74 @@ uv run llmtracefx-deploy budget --credit-usd 30
 Neither command imports Modal, authenticates, creates resources, or performs a
 network request.
 
+### Measure a model on a local server
+
+The commands above send nothing. To end in a measured result, point
+`workloads run-api` at an OpenAI-compatible server you already run. This path
+was tested with Ollama 0.35.1 and `mlx_lm.server` on an Apple M5 Pro laptop.
+After the model is pulled (about 400 MB), `run-api` takes a few seconds.
+
+```bash
+ollama pull qwen2.5:0.5b-instruct-q4_K_M
+
+uv run llmtracefx-optimizer workloads generate-matrix \
+  --model-id qwen2.5:0.5b-instruct-q4_K_M \
+  --model-family qwen2 \
+  --context-tiers 2k \
+  --output-dir output/quickstart/local-matrix
+
+export LLMTRACEFX_LOCAL_KEY=local-server-ignores-this-placeholder
+
+uv run llmtracefx-optimizer workloads run-api \
+  --matrix output/quickstart/local-matrix/manifest.json \
+  --output-dir output/quickstart/local-results \
+  --provider ollama \
+  --endpoint http://localhost:11434/v1/chat/completions \
+  --model-id qwen2.5:0.5b-instruct-q4_K_M \
+  --api-key-env LLMTRACEFX_LOCAL_KEY \
+  --mode autoregressive \
+  --category structured_json prose_reasoning
+
+uv run llmtracefx-optimizer workloads summarize \
+  --results output/quickstart/local-results
+```
+
+`run-api` prints each row's status and, for a completed row, whether the model
+passed the task. A 0.5B model typically gets the JSON task right and misses
+the reasoning one:
+
+```text
+[COMPLETED] structured-json-profile-extraction-2k-autoregressive (task pass: structured_json_exact_field_match=1.00)
+[COMPLETED] prose-reasoning-two-train-gap-2k-autoregressive (task fail: exact_answer_pattern_match=0.00)
+```
+
+A row can instead end `failed` (the server returned an error or the stream
+broke), `inconclusive` (the answer could not be graded) or `unsupported`.
+`summarize` prints the pass rate and correct cases per minute as JSON. Each
+row's evidence is under `output/quickstart/local-results/runs/<row>/`.
+
+- **Credential:** `run-api` always reads a key from the variable named by
+  `--api-key-env` and refuses an empty one. These servers ignore it, so any
+  placeholder works. Choose one the model will not write, because the key is
+  redacted wherever it appears in a stored response. Plain `http` is accepted
+  only for `localhost`, `127.0.0.1` and `::1`, and such a request skips any
+  configured proxy.
+- **Other servers:** for `mlx_lm.server` or `llama-server`, set `--endpoint`
+  to `http://localhost:8080/v1/chat/completions` (both default to port 8080),
+  `--model-id` to the model the server loaded, and `--provider` to a label for
+  the evidence. Only Ollama and `mlx_lm.server` were tested.
+- **Measured:** the client-observed wall clock of each row (time to first
+  token, the gaps between streamed deltas, and total time) and the task
+  verdict. The first row includes the server loading the model if it was not
+  loaded yet. For a warm measurement, rerun `run-api` with a new
+  `--output-dir`.
+- **Not measured:** energy or power, memory, a prefill and decode split, and
+  token counts. Ollama reports usage in a stream only when the request asks for
+  it, and `run-api` does not ask.
+- **Code rows:** `code_completion` rows are graded by running the answer, which
+  `run-api` refuses for any endpoint. Run them with `workloads run` against a
+  local MLX checkpoint.
+
 ## Current capabilities
 
 ### Canonical evidence
@@ -259,7 +329,8 @@ relabelled as measurements.
 - **NVIDIA GPU energy (NVML):** run one command and record device wide GPU
   energy from the driver's energy counter, plus sampled power. Totals are only
   highlighted when no other process used the GPU during the window. A running
-  dcgm-exporter can be read instead with `--source dcgm-exporter`.
+  dcgm-exporter can be read instead with `--source dcgm-exporter`, and AMD
+  GPUs with `--source amdsmi`.
 - **Native Qwen MTP:** emit a capability report and an explicit unsupported
   record when the installed stack cannot produce trustworthy native-MTP
   evidence.
@@ -275,8 +346,9 @@ relabelled as measurements.
   still reads existing servers with the same exit codes, adds a note to the
   evidence (`server-metrics diff` also prints it to stderr), and gets no new
   metrics.
-- **Trace replay (Mooncake, BurstGPT, AIPerf `single_turn` and `multi_turn`,
-  Weka agentic sessions, OpenTelemetry GenAI spans):** check a published
+- **Trace replay (Mooncake, BurstGPT requests and sessions, AIPerf
+  `single_turn` and `multi_turn`, Weka agentic sessions, GitHub Copilot coding
+  agent sessions, OpenTelemetry GenAI spans):** check a published
   arrival trace, plan its schedule offline, and replay it against an
   OpenAI-compatible endpoint at the recorded arrival times. Synthetic prompts
   keep Mooncake's and Weka's prefix sharing. `export otlp` output replays
@@ -288,7 +360,10 @@ relabelled as measurements.
 GenAI semantic conventions (`gen_ai.*`). The Collector `otlp_json_file` receiver
 can read it, and it can be POSTed to any OTLP/HTTP `/v1/traces` endpoint, so
 Jaeger, Tempo, Phoenix, or Langfuse can show it. `export perfetto` writes a
-Chrome trace for [ui.perfetto.dev](https://ui.perfetto.dev). Both outputs are
+Chrome trace for [ui.perfetto.dev](https://ui.perfetto.dev).
+`export perfetto-proto` writes a native Perfetto protobuf trace of one run or a
+whole load sweep, with GPU power and in-flight counter tracks and flows from
+each request's scheduled time to its dispatch. All outputs are
 deterministic: IDs derive from the `run_id`, and every timing keeps its
 provenance as a `llmtracefx.*` attribute. With `--api-evidence`, provider
 reported cache reads, cache writes and reasoning tokens are written as
@@ -305,7 +380,14 @@ it, and it can be POSTed to `/v1/metrics`. A value that was not measured is
 left out, never filled in. GPU energy and average power from `gpu-energy`
 evidence are exported as `llmtracefx.gpu.energy` and
 `llmtracefx.gpu.power.average`, since the GenAI conventions have no energy
-metric.
+metric. Energy is also written as the OpenTelemetry hardware metric
+`hw.energy`, one point per GPU, so backends that know the hardware conventions
+can chart it with no mapping.
+
+`export benchmark-report` writes each point of a load sweep as an llm-d
+Benchmark Report v0.2 file, the format llm-d-benchmark uses to compare
+harnesses. Fields the sweep did not measure are left out. See
+[Benchmark Report v0.2 export](docs/load-sweeps.md#benchmark-report-v02-export).
 
 A Collector config that reads both outputs. The receiver was renamed from
 `otlpjsonfile` to `otlp_json_file` in opentelemetry-collector-contrib
@@ -342,7 +424,7 @@ differs, when the difference is within run-to-run noise, or when the noise is
 larger than the allowed regression, so a noisy runner cannot pass by chance.
 The same check ships as a GitHub Action; see [Perf gate in CI](#perf-gate-in-ci).
 
-### Import vLLM bench, AIPerf and GuideLLM results
+### Import results from other benchmark tools
 
 `import` converts results you already have into an
 `llmtracefx.imported_benchmark` artifact, without rerunning:
@@ -351,6 +433,9 @@ The same check ships as a GitHub Action; see [Perf gate in CI](#perf-gate-in-ci)
 uv run llmtracefx-optimizer import vllm-bench vllm-result.json --output runs/base-0.json
 uv run llmtracefx-optimizer import aiperf profile_export_aiperf.json --output runs/base-0.json
 uv run llmtracefx-optimizer import guidellm benchmarks.json --benchmark 0 --output runs/base-0.json
+uv run llmtracefx-optimizer import sglang-bench result.jsonl --output runs/base-0.json
+uv run llmtracefx-optimizer import trtllm-bench report.json --concurrency 8 --output runs/base-0.json
+uv run llmtracefx-optimizer import llama-bench bench.jsonl --benchmark 1 --output runs/base-0.json
 ```
 
 `vllm-bench` reads the file written by `vllm bench serve --save-result`.
@@ -423,6 +508,186 @@ defaults for settings they leave out, and a run whose settings cannot be
 resolved is not used by `gate`. Prompt and output text, endpoint URLs and API keys are never
 copied.
 
+`sglang-bench` reads the JSONL file that `python -m sglang.benchmark.serving`
+(`sglang.bench_serving` in older releases) writes (`--output-file`, or a name
+built from the backend and date). It
+appends one line per run, so a file with several lines is refused unless
+`--benchmark INDEX` picks one, counted from 0; write each run to its own file
+if you want to gate them. The model comes from the saved `server_info`, so
+files from servers other than SGLang, where `server_info` is null, are
+refused, as are embedding benchmarks and runs where no request completed.
+Latency statistics (`e2e_latency_ms`, `ttft_ms`, `tpot_ms`, `itl_ms`) and
+throughputs are copied as `imported_derived`
+([`serving.py`](https://github.com/sgl-project/sglang/blob/b6d4389a77970e31817536c3e182256fae6a6f73/python/sglang/benchmark/serving.py#L1864-L1931)). bench_serving does not
+write a failed count. With `--output-details` it writes one `errors` entry per
+request sent, so LLMTraceFX records `requests_sent` and counts
+`failed_requests` as entries minus completed, labelled `derived`
+([`serving.py`](https://github.com/sgl-project/sglang/blob/b6d4389a77970e31817536c3e182256fae6a6f73/python/sglang/benchmark/serving.py#L1954-L1975)). Without
+`--output-details` both are unknown and `gate` does not use the run. When no
+inter-token gap was recorded (`--disable-stream`, or one chunk per response),
+TTFT is the whole response time and TPOT is 0 or slightly negative, so
+`ttft_ms`, `tpot_ms` and `itl_ms` are left out and the streaming mode is unknown. Multi-turn runs record 0 input
+tokens ([`serving.py`](https://github.com/sgl-project/sglang/blob/b6d4389a77970e31817536c3e182256fae6a6f73/python/sglang/benchmark/serving.py#L1676)), so the input token
+total and input throughputs are left out and the run is not used by `gate`.
+Goodput SLO targets are part of the load, so runs with different
+`--goodput` settings never compare, on any metric. The model id is the
+served model name, or the model path when there is none. The launch command,
+API key, other server settings, prompts and outputs are never copied. Checked against SGLang
+[`b6d4389`](https://github.com/sgl-project/sglang/tree/b6d4389a77970e31817536c3e182256fae6a6f73)
+(v0.5.23).
+
+`trtllm-bench` reads the file `trtllm-bench throughput` or `latency` writes
+with `--report_json`
+([`reporting.py`](https://github.com/NVIDIA/TensorRT-LLM/blob/e6ecd280fd1f77cad6496f81a7194afe29f8d5e8/tensorrt_llm/bench/dataclasses/reporting.py#L433-L645)).
+The report does not record `--concurrency`, so pass the value the run used
+with `--concurrency N` (0 or less for unlimited). If the run did not set it,
+the default applies: pass 0 for `throughput` (default -1,
+[`throughput.py`](https://github.com/NVIDIA/TensorRT-LLM/blob/e6ecd280fd1f77cad6496f81a7194afe29f8d5e8/tensorrt_llm/bench/benchmark/throughput.py#L249-L255)) and 1 for
+`latency` (default 1,
+[`low_latency.py`](https://github.com/NVIDIA/TensorRT-LLM/blob/e6ecd280fd1f77cad6496f81a7194afe29f8d5e8/tensorrt_llm/bench/benchmark/low_latency.py#L171-L177)). Without it the concurrency
+is unresolved and `gate` does not use the file, and a value below the
+report's measured average of concurrent requests is refused. Statistics are
+copied as `imported_derived` in the units trtllm-bench writes:
+`request_latency_ms` and, for streamed runs only, `ttft_ms`, `tpot_ms` and
+`generation_throughput_per_user`, each with p50, p90, p95, p99, minimum,
+maximum and average, plus `request_throughput`, `output_throughput`,
+`total_token_throughput`, `output_throughput_per_gpu` and
+`batch_full_output_throughput`. pN is the value at sorted index
+`int(n * N / 100)`, so p99 is the maximum for 100 or fewer requests
+([`statistics.py`](https://github.com/NVIDIA/TensorRT-LLM/blob/e6ecd280fd1f77cad6496f81a7194afe29f8d5e8/tensorrt_llm/bench/dataclasses/statistics.py#L103-L135)).
+trtllm-bench writes no report when a request fails
+([`asynchronous.py`](https://github.com/NVIDIA/TensorRT-LLM/blob/e6ecd280fd1f77cad6496f81a7194afe29f8d5e8/tensorrt_llm/bench/benchmark/utils/asynchronous.py#L235-L246)), so
+`failed_requests` is 0, labelled `derived`. The token totals are the reported
+per-request averages times the request count, also `derived`. The load is the
+declared concurrency and the dataset's request count and input and output
+length minimum, maximum and average. When fewer requests completed than the
+dataset held, `--duration` stopped the run
+([`throughput.py`](https://github.com/NVIDIA/TensorRT-LLM/blob/e6ecd280fd1f77cad6496f81a7194afe29f8d5e8/tensorrt_llm/bench/benchmark/throughput.py#L192-L198)); the report does
+not record the duration, so `gate` does not use the run. Engine and parallel
+settings and the GPU name are kept as run metadata and do not block a
+comparison. A multi-turn request counts once, covering all its turns. Checked
+against TensorRT-LLM [`e6ecd28`](https://github.com/NVIDIA/TensorRT-LLM/tree/e6ecd280fd1f77cad6496f81a7194afe29f8d5e8).
+
+`llama-bench` reads the file llama.cpp `llama-bench -o json` or `-o jsonl`
+writes
+([`llama-bench.cpp`](https://github.com/ggml-org/llama.cpp/blob/f8caa5ea30b5775512906ae3b7ee53b21a7a6e1d/tools/llama-bench/llama-bench.cpp#L1802-L1851)).
+Each test (for example `pp512` or `tg128`) is one set of settings repeated
+`-r` times on one sequence, and a file usually holds several, so pick one with
+`--benchmark INDEX`, counted from 0. The refusal lists the tests and the
+settings that differ between them. `tokens_per_second` is the mean (`avg_ts`)
+and, with 2 or more repetitions, the sample standard deviation (`stddev_ts`)
+of the per-repetition rates, `(n_prompt + n_gen) / time`, so it is not total
+tokens over total time
+([`llama-bench.cpp`](https://github.com/ggml-org/llama.cpp/blob/f8caa5ea30b5775512906ae3b7ee53b21a7a6e1d/tools/llama-bench/llama-bench.cpp#L1563-L1577)).
+`repetition_time_ms` is `avg_ns` divided by 1e6. Both are `imported_derived`.
+`stddev_ns` is not imported because llama-bench computes it in unsigned
+integers that overflow for long repetitions
+([`llama-bench.cpp`](https://github.com/ggml-org/llama.cpp/blob/f8caa5ea30b5775512906ae3b7ee53b21a7a6e1d/tools/llama-bench/llama-bench.cpp#L102-L118)).
+The importer checks `avg_ns`, `avg_ts`, `stddev_ts` and every `samples_ts`
+value against `samples_ns` and refuses a file where they disagree. llama-bench exits without
+writing a test when a repetition fails
+([`llama-bench.cpp`](https://github.com/ggml-org/llama.cpp/blob/f8caa5ea30b5775512906ae3b7ee53b21a7a6e1d/tools/llama-bench/llama-bench.cpp#L2508-L2534)),
+so `failed_requests` is 0, labelled `derived`. Repetitions count as
+completed requests, and the token totals are `n_prompt` and `n_gen` times the
+repetition count, also `derived`. The load is `n_prompt`, `n_gen`, `n_depth`
+and the repetition count. The model id is the model file name without its
+directory plus llama.cpp's model type. The llama.cpp build, thread, batch,
+offload, KV cache and flash attention settings and the CPU and GPU names are
+run metadata and do not block a comparison, so `gate` can compare two builds
+or two settings on the same test. The file does not record warmup, `--numa`,
+`--prio` or `--delay`. Checked against llama.cpp
+[`f8caa5e`](https://github.com/ggml-org/llama.cpp/tree/f8caa5ea30b5775512906ae3b7ee53b21a7a6e1d) (b12535).
+
+`vllm-otlp` reads the OTLP/JSON trace file the OpenTelemetry Collector file
+exporter writes when vLLM runs with `--otlp-traces-endpoint`:
+
+```bash
+uv run llmtracefx-optimizer import vllm-otlp traces.jsonl \
+  --model meta-llama/Llama-3.1-8B-Instruct --output runs/base-0.json
+```
+
+It maps the `llm_request` spans (instrumentation scope `vllm.tracing.otel`)
+that vLLM writes once per finished sequence, checked against
+[`output_processor.py`](https://github.com/vllm-project/vllm/blob/1ae1b64807ff6be2a0d3f942dbad0a59a663a02a/vllm/v1/engine/output_processor.py#L944-L1004)
+at v0.34.0. The `gen_ai.latency.*` seconds become `ttft_ms`, `e2e_ms`,
+`queue_time_ms`, `prefill_time_ms`, `decode_time_ms` and `inference_time_ms`
+with mean, min, nearest-rank p50 to p99 and max, labelled `derived` with
+`sample_provenance: measured_native`, because vLLM timed each value. Other
+spans are counted and ignored. A request whose value is missing, negative, not
+a number, or a 0 that vLLM also writes when it recorded nothing is left out of
+that metric, and `unresolved` says why. A span with no output token, such as
+an engine abort or error, keeps only its `e2e_ms` and `queue_time_ms`, because
+vLLM then times its first token at the abort or error. With `n > 1` vLLM writes
+one span per sequence under the same `gen_ai.request.id`, so
+`completed_requests` counts sequences and the input token total is left
+unresolved. The span does not name the model, so
+`--model` is required, and it does not record the finish reason, so the failed
+count stays unresolved and `gate` does not use these files.
+
+`sglang-otlp` reads the same kind of file from SGLang run with
+`--enable-trace --otlp-traces-endpoint`:
+
+```bash
+uv run llmtracefx-optimizer import sglang-otlp traces.jsonl \
+  --first-token-timed --output runs/base-0.json
+```
+
+It maps the request root spans, named ` Req <rid>` with attribute `module`
+`sglang::request` and instrumentation scope `sglang server`, checked against
+[`trace.py`](https://github.com/sgl-project/sglang/blob/b6d4389a77970e31817536c3e182256fae6a6f73/python/sglang/srt/observability/trace.py#L574-L607),
+[`req_time_stats.py`](https://github.com/sgl-project/sglang/blob/b6d4389a77970e31817536c3e182256fae6a6f73/python/sglang/srt/observability/req_time_stats.py#L592-L619) and
+[`tokenizer_manager.py`](https://github.com/sgl-project/sglang/blob/b6d4389a77970e31817536c3e182256fae6a6f73/python/sglang/srt/managers/tokenizer_manager.py#L4267-L4335) at
+v0.5.23. The `gen_ai.latency.*` seconds become `ttft_ms`, `e2e_ms`,
+`prefill_time_ms`, `decode_time_ms` and `inference_time_ms`, labelled like
+`vllm-otlp`. SGLang writes no queue time; its prefill and inference times
+include the scheduler queue wait. Without `--enable-metrics`, SGLang times a
+non-streaming request's first token when its first output batch arrives, up
+to 50 tokens late, and the span does not show which case applies. So
+`ttft_ms`, `prefill_time_ms` and `decode_time_ms` are left unresolved unless
+you pass `--first-token-timed`, which confirms that every client streamed or
+the server ran with `--enable-metrics`. Spans whose
+`gen_ai.response.finish_reasons` holds `abort` are counted in
+`run.failed_request_spans` and left out of the metrics. A request SGLang
+rejects before dispatch, such as an over-long prompt, ends no span, so
+`failed_requests` stays unresolved and `gate` does not use these files. Spans
+without a finish reason and all spans of `n > 1` requests (SGLang traces a
+prefix-cache warmup for those that looks like a sample) are listed there too.
+A span with no output token keeps only `e2e_ms` and `inference_time_ms`.
+The model comes from `gen_ai.response.model`; `--model` fills it in when no
+span names it and is refused if it differs. Spans from a
+prefill or decode server of a disaggregated deployment are not mapped.
+
+`trtllm-otlp` reads the same kind of file from `trtllm-serve` run with
+`--otlp_traces_endpoint` and `return_perf_metrics: true` (or
+`perf_metrics_output_dir`) in the engine configuration. Without perf metrics
+TensorRT-LLM writes no spans.
+
+```bash
+uv run llmtracefx-optimizer import trtllm-otlp traces.jsonl \
+  --model meta-llama/Llama-3.1-8B-Instruct --output runs/base-0.json
+```
+
+It maps the `llm_request` spans (instrumentation scope `trt.llm`) that
+TensorRT-LLM writes once per finished request, checked against
+[`result.py`](https://github.com/NVIDIA/TensorRT-LLM/blob/e6ecd280fd1f77cad6496f81a7194afe29f8d5e8/tensorrt_llm/executor/result.py#L940-L1041)
+at 1.4.0rc5. The `gen_ai.latency.*` seconds become `ttft_ms`, `e2e_ms` and
+`queue_time_ms`, labelled like `vllm-otlp`; the span has no prefill, decode or
+inference time. A value of -1 (TensorRT-LLM had none) or a TTFT or e2e of 0
+is left out and listed in `unresolved`; a queue time of 0 is kept, because
+TensorRT-LLM writes it for a request scheduled at once. Spans that finished
+with `cancelled` or `timeout` are counted in `run.failed_request_spans`, but a
+request that failed without perf metrics writes no span, so `failed_requests`
+stays unresolved and `gate` does not use these files. Spans without a finish
+reason, `n > 1` spans (they mix the candidates' values) and spans that show a
+disaggregated deployment (`not_finished`, `length` with `max_tokens` 1 as a
+context server ends, or a nonzero `gen_ai.latency.kv_cache_transfer_time`)
+are listed there too. Beam search writes one span per beam with the same
+`gen_ai.request.id`, so spans that share a request id are skipped as well.
+The span names neither the server role nor `best_of`, so import the trace of
+an aggregated server, and note that with sampling and `best_of` above `n` a
+span holds the candidate that finished the request. The span does not name
+the model, so `--model` is required.
+
 Imported artifacts work with `gate` only. Gate N baseline imports against N
 candidate imports from the same tool, model, endpoint and load, naming a metric
 and statistic:
@@ -433,8 +698,9 @@ uv run llmtracefx-optimizer gate --baseline runs/base --candidate runs/head \
 ```
 
 The metric names differ per tool: `ttft_ms.p99` for vLLM bench,
-`time_to_first_token.p99` for AIPerf and `time_to_first_token_ms.p99` for
-GuideLLM.
+`time_to_first_token.p99` for AIPerf, `time_to_first_token_ms.p99` for
+GuideLLM, `ttft_ms.p99` for SGLang, `request_latency_ms.p99` or
+`ttft_ms.p99` for trtllm-bench and `tokens_per_second.mean` for llama-bench.
 
 Runs are comparable only when their total input tokens match, and for latency
 metrics their total output tokens too. Use a fixed dataset and seed, and for
@@ -467,7 +733,8 @@ uv run llmtracefx-optimizer sweep-api --run-id sweep \
 
 Requests in a sweep overlap, so its numbers describe the server under that
 load, not any single request. A sweep writes `sweep.json` and no
-`record.json`, and `gate`, `compare` and `export` refuse it. Failed requests
+`record.json`. `gate`, `compare` and the single-request exports refuse it,
+and `export perfetto-proto` and `export benchmark-report` read it. Failed requests
 count against goodput, and a value that cannot be checked is withheld with a
 reason. Each percentile gets a distribution-free 95% confidence interval when
 there are enough requests (p95 needs 72, p99 needs 368), and
@@ -481,8 +748,10 @@ the goodput rules and the scheduling diagnostics. `sweep-llama-cpp`,
 ### Verification and resumability
 
 The workload catalog covers code completion, structured JSON, and prose
-reasoning across pinned context tiers. `workloads generate-matrix` writes the
-prompts, hashes, runner configs, and planned commands without loading a model.
+reasoning across pinned context tiers. A workload pack replaces it with your own
+prompts (see [Your own workloads](#your-own-workloads)). `workloads
+generate-matrix` writes the prompts, hashes, runner configs, and planned
+commands without loading a model.
 
 `workloads run` and `workloads run-api` verify that the prompt, workload
 version, run binding, and artifact hashes still match. A complete hash-matching
@@ -880,6 +1149,7 @@ uv run llmtracefx-optimizer optimize \
 | Local MLX collection | macOS on arm64, MLX, MLX-LM, and an existing local model directory | `uv sync --locked --extra mlx` |
 | Metal and `xctrace` | macOS, full Xcode command-line tools, and a locally available Instruments template | `uv run llmtracefx-optimizer instruments capability` |
 | NVIDIA GPU energy | Linux or Windows with an NVIDIA driver, and the optional `nvml` extra | `uv sync --locked --extra nvml`, then `uv run llmtracefx-optimizer gpu-energy capability` |
+| AMD GPU energy | Linux bare metal with ROCm and its `amdsmi` Python package | `uv pip install /opt/rocm/share/amd_smi`, then `uv run llmtracefx-optimizer gpu-energy capability --source amdsmi` |
 | Hosted API collection | An HTTPS OpenAI-compatible endpoint and a provider key stored in an environment variable | Use `collect-api --dry-run` before making a request |
 | Modal planning | No Modal account or SDK is required | `uv run llmtracefx-deploy plan --help` |
 | Modal execution | An approved plan, current price inputs, Modal account and auth, optional `modal` extra, proxy auth token, pinned model revision, and pinned serving image | `uv sync --locked --extra modal` (the constraint is still `>=1.0.5`, but the lock now resolves `modal==1.6.4`) |
@@ -1091,6 +1361,40 @@ uv run llmtracefx-optimizer export perfetto \
 Open `trace.json` in [ui.perfetto.dev](https://ui.perfetto.dev). Swap
 `perfetto` for `otlp` to get OTLP/JSON instead.
 
+`export perfetto-proto` writes the same run as a native Perfetto protobuf
+trace (TracePacket and TrackEvent), which also holds tracks the Chrome JSON
+format cannot:
+
+```bash
+uv run llmtracefx-optimizer export perfetto-proto \
+  --record output/local-vllm/record.json \
+  --api-evidence output/local-vllm/api_evidence.json \
+  --gpu-energy output/local-vllm/gpu_energy_evidence.json \
+  --output output/local-vllm/trace.pftrace
+
+uv run llmtracefx-optimizer export perfetto-proto \
+  --sweep output/sweep/ --gpu-energy output/sweep/gpu_energy_evidence.json \
+  --output output/sweep/sweep.pftrace
+```
+
+- One run: the spans, the SSE events as instants, the cumulative output
+  characters as a counter, and one power counter in watts per GPU from the
+  `--gpu-energy` samples.
+- A sweep (`sweep.json` or its directory): one slice per point, one slice per
+  request on shared lanes so overlapping requests stay visible, a flow from
+  each request's scheduled time to its dispatch (so dispatch lag is a drawn
+  arrow), a first token instant, a derived requests in flight counter, and
+  the power counters on the same clock.
+
+Power is drawn only when the evidence window holds the whole run (its
+`started_at` to `ended_at`) or the whole sweep.
+Samples are placed by the evidence's alignment assumption, which is in each
+power track's description. Anything left out is listed as
+`Not exported: ...`. No dependency is added; the encoder is pure Python and
+was checked against the Perfetto protos and `trace_processor` v59.1. The JSON
+`export perfetto` stays as the fallback for tools that only read Chrome
+traces.
+
 #### Exporting GenAI metrics
 
 ```bash
@@ -1116,6 +1420,20 @@ skipped. Every value that is left out is listed as `Not exported: ...`.
 | `gen_ai.server.time_per_output_token` | vLLM or SGLang TPOT histogram | as above; vLLM records 0 for one-token replies, and TGI's per-token mean includes prefill, so neither is mapped |
 | `gen_ai.server.request.duration` | vLLM, SGLang or TGI end to end latency histogram | as above |
 | `llmtracefx.gpu.energy`, `llmtracefx.gpu.power.average` | `gpu_energy_evidence.json` next to the record | the evidence is refused, its window is shared with another run, or the run failed |
+| `hw.energy` | per GPU energy in `gpu_energy_evidence.json` | as above, or the GPU has no UUID, or its window overlaps another window on the same GPU |
+
+`hw.energy` follows the hardware semantic conventions at
+[`open-telemetry/semantic-conventions@fb30ca1` (v1.45.0)](https://github.com/open-telemetry/semantic-conventions/blob/fb30ca17193b551473b1f43c315482918ab6987c/model/hardware/common-metrics.yaml#L4-L16):
+a monotonic sum in J with `hw.type` set to `gpu`, `hw.id`, and `hw.name`. There
+is one point per GPU per evidence window. `hw.id` is the SHA-256 of the GPU
+UUID, so it stays the same across runs and hosts, and a GPU with no UUID is
+left out. The points use delta temporality, since the windows of different
+runs leave gaps that a cumulative total would hide. To get a running total in
+Prometheus, put the Collector `delta_to_cumulative` processor before the
+`prometheus` exporter. Without it, the exporter in Collector contrib 0.165.0
+only adds a window that starts exactly where the previous one ended, and
+otherwise keeps just the latest window. The observation count does not
+include these points, since they repeat the `llmtracefx.gpu.energy` values.
 
 ### Ollama native API
 
@@ -1140,7 +1458,7 @@ mapping and `sweep-ollama`.
 ### Trace replay
 
 `replay` sends a published arrival trace to an OpenAI-compatible endpoint at
-the times the trace records. Six formats are read, each named with
+the times the trace records. Eight formats are read, each named with
 `--format` and never guessed from the file:
 
 - `mooncake`: Mooncake JSONL with `timestamp` (ms), `input_length`,
@@ -1149,6 +1467,16 @@ the times the trace records. Six formats are read, each named with
 - `burstgpt`: the BurstGPT CSV (`Timestamp`, `Model`, `Request tokens`,
   `Response tokens`, `Total tokens`, `Log Type`). Rows with zero tokens are
   refused unless `--exclude-failed` drops and counts them.
+- `burstgpt-sessions`: the v2.0 `BurstGPT_3.csv` files
+  ([README at d895a53](https://github.com/HPMLL/BurstGPT/blob/d895a53bb7b8ec137d0d2fe203b335835a78c10a/README.md#schema)),
+  replayed as sessions. Rows with the same `Session ID` form one session; a
+  row with an empty `Session ID` (every API log row) is a session of one
+  request. `Timestamp` plus `Elapsed time` is a request's recorded end.
+  `--model` and `--log-type` must keep whole sessions: some conversations
+  switch between ChatGPT and GPT-4, so a filter that keeps part of one is
+  refused. BurstGPT records no cached tokens and does not say whether
+  `Request tokens` includes earlier turns, so both are recorded as unresolved
+  and turns share no prompt prefix.
 - `aiperf-single-turn`: AIPerf `single_turn` JSONL with `timestamp` (ms),
   `text` and `output_length`. This covers ShareGPT-style prompts with arrival
   times.
@@ -1181,6 +1509,45 @@ the times the trace records. Six formats are read, each named with
   only when the current name is absent. Failed spans (status `ERROR` or an
   `error.type`) are refused unless `--exclude-failed` drops and counts them.
   Prompt and message attributes are never read.
+- `azure-copilot-agent`: the GitHub Copilot coding agent traces in
+  `Azure/AzurePublicDataset`
+  ([spec at 6ada330](https://github.com/Azure/AzurePublicDataset/blob/6ada3303f998fabc0ce5f7dca2c7cb568e4e77d0/GitHubCopilotCodingAgentDataset2026.md)),
+  one session per line with `session_id`, `date` and `turns`. Every LLM call
+  in a session's turns is one request, with `tokens.prompt` and
+  `tokens.completion` as its lengths. `timestamp` is read as the call's end
+  and `timestamp` minus `duration_ms` as its start. The spec does not say
+  which it is and the upstream `trace_loader.py` adds the duration instead,
+  but read that way 104,758 of 335,594 later calls in the 2026-06-06 day
+  overlap the previous call of their session, against 10 read as the end. The per-call `tokens.cached`
+  count is kept next to each request as `recorded_cached_prompt_tokens`
+  (`trace_declared`) and reported next to the provider's own cached count
+  after a run. Calls whose `result` is not `Success`, calls with no token
+  counts and calls with zero prompt or completion tokens are refused unless
+  `--exclude-failed` drops and counts them. Tool batches are counted, not
+  replayed. A day is published as `date.YYYY-MM-DD.tar.gz` holding gzipped
+  shards; extract it, then decompress the shards into one file
+  (`tar -xzf date.2026-06-06.tar.gz && gunzip -c date=2026-06-06/shard-*.jsonl.gz > day.jsonl`).
+  Piping the tar stream straight into `gunzip` stops after the first shards
+  and reads a partial day. Some
+  sessions in a day file start months before its `date`, and `--start-s`
+  windows by session start, so `validate` reports how many do.
+- `bailian`: the Qwen Bailian usage traces in
+  `alibaba-edu/qwen-bailian-usagetraces-anon`
+  ([spec at 5f7439c](https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/blob/5f7439c51ec248a0c585f7d90a41a6f57773b912/README.md#data-specification-of-the-traces)),
+  one request per line with `chat_id`, `parent_chat_id`, `timestamp` (s),
+  `input_length`, `output_length`, `type`, `turn` and `hash_ids` (one id per
+  16-token block). A request whose `parent_chat_id` is -1 starts a session;
+  each other request follows the request it names, which must come earlier in
+  the file, sit one `turn` before it and have no other follow-up.
+  `input_length` already includes the earlier turns, so each request is one
+  prompt of that length. Bailian hashes each block's content alone, so the
+  same id can appear at different positions; only leading ids whose whole
+  prefix was seen earlier count as reusable. The trace records no request end
+  and no cached tokens, so a later turn waits for the previous one and its
+  own recorded start, and both are recorded as unresolved. `type` is counted,
+  not filtered. Leave `--block-size` out or pass 16. The files are Git LFS
+  objects, so download them from `media.githubusercontent.com`, not
+  `raw.githubusercontent.com`.
 
 ```bash
 # No network: check the file, then write the schedule.
@@ -1197,8 +1564,8 @@ uv run llmtracefx-optimizer replay run trace.jsonl --format mooncake \
   --server-metrics-url http://127.0.0.1:8000/metrics
 ```
 
-Mooncake, BurstGPT, Weka and OTel give lengths, not text, so prompts are
-synthetic. One
+Mooncake, BurstGPT, Weka, OTel, the Copilot agent and Bailian traces give
+lengths, not text, so prompts are synthetic. One
 word stands in for one token, so the planned prompt length is labelled
 `estimated` and the provider's `prompt_tokens` is recorded next to it. Every
 Mooncake hash block becomes the same text wherever it appears, so requests
@@ -1207,19 +1574,25 @@ comes from a salt that is random per run unless `--prompt-salt` is given, so
 a replay never hits cache entries left by an earlier one. Prompt text is never
 written to disk; only its sha256 is.
 
-In `weka` and `otel-genai` traces a session's first request is sent at its
-recorded start. Each later request waits until the previous one completes,
-then for the idle gap the trace recorded between the previous request's end
-(`t` plus `api_time`, or the span's end) and its own start. When the trace has
+In `weka`, `otel-genai`, `burstgpt-sessions`, `azure-copilot-agent` and
+`bailian` traces a session's first
+request is sent at its recorded start. Each later request waits until the
+previous one completes, then for the idle gap the trace recorded between the
+previous request's end (`t` plus `api_time`, the span's end, `Timestamp`
+plus `Elapsed time`, or a Copilot call's `timestamp`) and its own start. When the trace has
 no end for the previous request, or it overlapped this one, the request waits
 for the previous one and its own recorded start instead. AIPerf's Weka reader
 sends such a request at once; waiting for the recorded start keeps the trace's
-spacing. `validate` counts how many requests used each rule. Neither format
-resends earlier turns: each request is one prompt of its recorded input
+spacing. `validate` counts how many requests used each rule. None of these
+formats resends earlier turns: each request is one prompt of its recorded input
 length. Weka prompts are built from hash blocks like Mooncake's, so requests
 in a conversation share their recorded prefix; leftover tokens past the last
-hashed block are text unique to that request. OTel spans carry no block ids,
-so their prompts share nothing. Concurrent spans of one trace, such as
+hashed block are text unique to that request. Bailian prompts are built
+the same way from its 16-token blocks, with ids shared across the whole file,
+so a later turn starts with its earlier turns' text. OTel spans carry no block ids,
+so their prompts share nothing, and neither do BurstGPT or Copilot agent
+turns. The Copilot agent traces record cached tokens but not which text was
+cached, so prefix sharing is recorded as unresolved. Concurrent spans of one trace, such as
 parallel subagent calls, are sent one after another.
 
 `export otlp` writes one line per run, so exported runs replay as they are.
@@ -1345,8 +1718,8 @@ unavailable.
 
 To attach the energy to a record, save the evidence as
 `gpu_energy_evidence.json` next to its `record.json`. `gate` and
-`export otlp-metrics` read it from there, and `export otlp` or `perfetto`
-take it with `--gpu-energy FILE`. The record file is never rewritten. Only an
+`export otlp-metrics` read it from there, and `export otlp`, `perfetto` or
+`perfetto-proto` take it with `--gpu-energy FILE`. The record file is never rewritten. Only an
 attributable window that exited 0 and contains the whole run fills
 `power.energy` (the counter delta) and `power.average_power`; anything else is
 refused with a reason in `power.source.refused_reason`. The sampled power
@@ -1375,6 +1748,44 @@ listed per scrape but not integrated, and the window is `unverifiable`
 because the exporter has no process list. In a record, its evidence fills
 only `power.energy`, and only with `--assume-isolated`.
 
+### AMD GPU energy (amdsmi)
+
+On Linux bare metal with ROCm, pass `--source amdsmi` to `capability` or
+`record`. Install the `amdsmi` package that ships with ROCm, or the PyPI
+release that matches your ROCm version:
+
+```bash
+uv pip install /opt/rocm/share/amd_smi
+uv run llmtracefx-optimizer gpu-energy capability --source amdsmi
+
+uv run llmtracefx-optimizer gpu-energy record --source amdsmi \
+  --output output/gpu-energy.json \
+  -- python my_inference.py
+```
+
+`record` reads `amdsmi_get_energy_count` on each GPU before the command,
+every `--power-sample-interval-ms` while it runs, and after it exits.
+`energy` is the sum of the accumulator deltas times the
+`counter_resolution` the library reports, labelled `measured_native`, and
+`average_power` divides it by the span of the driver timestamps. Every read
+is kept in `energy_counter`. ROCm SMI reports 15.3 uJ per count while the
+kernel documents 2^-16 J, so the energy can read about 0.27% high.
+
+Some GPUs keep a 32 bit counter. A step that goes backwards counts as one
+wrap only when the power it implies stays under twice the power cap (3000 W
+when the cap is unknown); otherwise `energy` is refused as `counter_reset`.
+An interval long enough to hide a whole wrap is refused as
+`step_could_hide_wrap`. There are no power samples, so
+`sampled_power_integral` is always `null`.
+
+Each tick also reads `amdsmi_get_gpu_process_list`, and a process that is
+not the command or one of its children makes the window `contaminated`.
+amdsmi has no per process samples between lists, so a short process that
+starts and exits between two ticks is not seen, and the attribution reason
+says so. With compute partitioning (anything but SPX) the window is
+`unverifiable`. The evidence fills a record the same way as NVML evidence.
+Exit codes match NVML, with 3 when amdsmi is unavailable.
+
 ## Verify, tune, and optimize
 
 Generate a matrix for an existing model:
@@ -1402,246 +1813,30 @@ Remove `--dry-run` to execute the selected MLX rows. Re-running the same command
 resumes complete hash-matching rows. Pass `--no-resume` only when a deliberate
 rerun is required.
 
-For a hosted API, use `workloads run-api`. Its `--dry-run` validates selection,
-endpoint configuration, and credential handling without a request:
+### Your own workloads
+
+The built-in catalog has three small workloads. To measure prompts that look
+like your traffic, write a JSON workload pack and pass it to
+`generate-matrix`. Start from
+[`examples/optimizer/workload-pack-support-triage.json`](examples/optimizer/workload-pack-support-triage.json),
+or from
+[`examples/optimizer/workload-pack-provider-audit.json`](examples/optimizer/workload-pack-provider-audit.json)
+to check that a provider keeps the whole context, returns schema-valid JSON
+and makes well-formed function calls:
 
 ```bash
-uv run llmtracefx-optimizer workloads run-api \
-  --matrix output/matrix/manifest.json \
-  --output-dir output/api-results \
-  --provider provider-name \
-  --endpoint https://provider.example/v1/chat/completions \
-  --model-id provider-model-id \
-  --api-key-env PROVIDER_API_KEY \
-  --mode autoregressive \
-  --dry-run
+uv run llmtracefx-optimizer workloads validate-pack my-pack.json
+uv run llmtracefx-optimizer workloads generate-matrix \
+  --model-id organization/model \
+  --model-family qwen3_next \
+  --target-model-path /existing/local/mlx/model \
+  --workload-pack my-pack.json \
+  --output-dir output/matrix
 ```
 
-With `--budget-plan`, `--budget-ledger`, and `--budget-request-id`, each
-request is claimed in a sealed ledger at its full price ceiling before any
-network I/O. A ledger entry is `planned`, `attempted`, `completed`, `failed`, or
-`abandoned`. A request ID is never attempted twice. A `failed` request blocks
-later requests for its model permanently. An `attempted` request whose process
-died before settlement also blocks its model, until an operator records it:
+Each workload uses one of five graders, all of which only read the answer:
 
-```bash
-uv run llmtracefx-optimizer workloads abandon-budget-request \
-  --budget-plan budget-plan.json \
-  --budget-ledger budget-ledger.json \
-  --budget-request-id request-id \
-  --reason "runner was killed before settlement"
-```
-
-The entry becomes `abandoned`, keeps its full ceiling charged, and the reason
-is appended to the ledger events. That request ID can never be retried.
-
-Then run `tune`, `tune-report`, or `optimize` against the verified result
-directory. The example policy files under `examples/optimizer/` are labelled
-examples and contain no benchmark claim.
-
-## Perf gate in CI
-
-Commit baseline `record.json` files for a workload, produce candidate records
-in your own job (on the hardware you care about, since hosted runners have no
-GPU or Apple silicon), then gate the pull request:
-
-```yaml
-- uses: Siddhant-K-code/LLMTraceFX@v1
-  with:
-    baseline: perf/baseline          # files or directories of record.json
-    candidate: output/candidate
-    metric: decode_tokens_per_second # or total, prefill, decode, ...
-    max-regression: "0.05"           # fail beyond 5% worse
-    min-repetitions: "3"
-```
-
-The action needs only the standard library, so it installs nothing beyond
-Python. It writes a Markdown table to the job summary and exposes `verdict`
-(`pass`, `regression`, or `inconclusive`) and `report` (JSON path) as
-outputs. Set `fail-on-inconclusive: "false"` to report without failing when
-the runs are too few or too noisy to decide. `@v1` follows the latest 1.x
-release. Pin a release tag such as `@v1.11.0` or a commit SHA for fully
-reproducible CI.
-
-`metric` can also be `energy`, `average_power` or `energy_per_output_token`,
-read from a `gpu_energy_evidence.json` next to each record (see
-[NVIDIA GPU energy (NVML)](#nvidia-gpu-energy-nvml)). Energy per output token
-is derived from the counter energy and a measured or reported generated token
-count. Runs must use the same GPUs and attribution status. A successful run
-with no usable value makes the gate inconclusive rather than being dropped.
-
-The baseline and candidate can also be directories of imported vLLM bench,
-AIPerf or GuideLLM artifacts (see
-[Import vLLM bench, AIPerf and GuideLLM results](#import-vllm-bench-aiperf-and-guidellm-results)),
-with a metric such as `ttft_ms.p99`.
-
-The same check runs locally:
-
-```bash
-uv run llmtracefx-optimizer gate \
-  --baseline perf/baseline --candidate output/candidate \
-  --metric total --max-regression 0.05 --output gate.json
-```
-
-## KV-cache truth auditing
-
-`llmtracefx-cache-audit` checks whether a cache claim is supported by exact
-token identity, the pinned cache policy, observed prompt work, and output
-correctness. Cached-token counts, timing, memory, and cost remain separate claim
-dimensions; missing values remain unavailable.
-
-The built-in synthetic positive control is offline and download-free:
-
-```bash
-uv run llmtracefx-cache-audit run \
-  --backend reference \
-  --publication-mode public_synthetic \
-  --output-dir output/cache-audit
-uv run llmtracefx-cache-audit verify output/cache-audit
-```
-
-See [the cache-audit guide](docs/cache-audit.md) for MLX-LM 0.31.3 semantics,
-the vLLM 0.28.0 refusal gate, bundle privacy modes, and verdict definitions.
-
-## Modal deployment
-
-`llmtracefx-deploy` is a planning CLI for the pinned GLM-5.3-Flash harness. It
-prints model facts, recommends a session cap from an operator-supplied credit
-balance, and evaluates a proposed deployment from operator-supplied prices and
-limits.
-
-The planner is no-spend by construction. It does not deploy, authenticate,
-open a socket, import Modal, download weights, call an API, or allocate an
-accelerator. If required inputs or safety gates fail, it withholds paid
-commands from its executable set.
-
-Its calculated cost envelope is planning arithmetic, not a Modal billing
-guarantee. Provider scheduling, billing granularity, traffic that reaches the
-deployment, price changes, failed starts, and resources outside the declared
-inputs can still affect the bill. Follow the full
-[Modal GLM-5.3-Flash runbook](SELF_HOST_GLM_RUNBOOK.md), review every generated
-command, and tear down the app and volume explicitly.
-
-The older public Modal analyzer endpoint is retired and is not part of the
-current quickstart.
-
-## Command index
-
-The console scripts below come from `pyproject.toml`.
-
-| Command | Status | Purpose |
-| --- | --- | --- |
-| `llmtracefx-optimizer` | Current | Evidence collection, deterministic workloads, verification, comparison, tuning, and optimization |
-| `llmtracefx-cache-audit` | Current | Exact-token cache reuse, prompt-work, timing, memory, and correctness verification |
-| `llmtracefx-deploy` | Current | No-spend planning for the optional Modal GLM-5.3-Flash harness |
-| `llmtracefx` | Legacy compatibility | Earlier token trace analyzer |
-| `llmtracefx-serve` | Legacy compatibility | Local FastAPI surface for the earlier analyzer |
-| `llmtracefx-dashboard` | Legacy compatibility | Earlier Streamlit dashboard; not the current evidence workflow |
-
-Under `llmtracefx-optimizer`, the per-backend collectors are `collect-mlx`,
-`collect-api` and `collect-ollama`, and the load sweeps are `sweep-api`,
-`sweep-llama-cpp`, `sweep-mlx` and `sweep-ollama`.
-
-Use `uv run llmtracefx-optimizer --help`,
-`uv run llmtracefx-cache-audit --help`, and
-`uv run llmtracefx-deploy --help` as the source of truth for current flags.
-The legacy scripts are listed for package inventory only. Do not assume they
-implement a side-effect-free `--help` path.
-
-For how LLMTraceFX compares with other benchmarking and observability tools,
-and the planned next features, see
-[`docs/ecosystem-gap-analysis.md`](docs/ecosystem-gap-analysis.md).
-
-## Current status and limitations
-
-- The repository contains synthetic fixtures and interface examples, but no
-  real model benchmark result that should be treated as a performance claim.
-- MLX collection requires Apple silicon and an existing local model. There is
-  no direct CUDA collector; NVIDIA llama.cpp evidence is imported from captured
-  output.
-- The canonical real-MLX audit is scoped to one host, model, and conversion.
-  Its constant-target `CACHE_OK` output identity cannot distinguish workload
-  arrays and provides no evidence against cross-prefix or cross-namespace
-  contamination; it confirms only that cached and fresh paths produced the
-  same fixed answer. It is a mechanical timing-comparability gate, not
-  independent corroboration of reuse. All six preregistered process
-  replicates must complete structurally, with no replacement. Measured output
-  divergence, incorrect output, recomputation, or a non-evicted capacity
-  revisit remains a valid negative result rather than invalidating a completed
-  replicate; observation counts are not pass thresholds, and such pairs are
-  not latency-comparable. `preflight` and `run-all` require `--run-attempt 1`,
-  canonical run ID `qwen3-4b-99469aa8-attempt-1`, and the exact workspace
-  `/Users/siddhant-git-ai/.cache/llmtracefx/qwen3-4b-kv-cache-v1/canonical-run-attempt-1`.
-  They bind an empty prior-invalidated-ledger list. The global preflight gate runs
-  before workspace creation, so an initial refusal consumes no replicate and
-  can be retried only after explicit clean-reboot confirmation. Once attempt 1
-  starts, any invalidation permanently invalidates the canonical result under
-  this preregistration. Immediately before workspace/ledger creation,
-  `run-all` atomically consumes the durable external marker
-  `/Users/siddhant-git-ai/.cache/llmtracefx/canonical-attempts/qwen3-4b-99469aa8-attempt-1.json`;
-  preflight only verifies its absence. The marker is finalized in place and
-  is never deleted by the runner, so no new-workspace retry is canonical. MLX allocator
-  peaks reset immediately before each cache fetch, covering lookup/copy/trim
-  plus generation from an equivalent cold/hit boundary; stage instrumentation
-  remains outside client clocks. Within each pair the
-  cold control always precedes the warm treatment, so monotone drift can
-  inflate an apparent latency benefit; deltas are descriptive, not causal
-  speedups. Before
-  runtime imports, every distribution in the locked MLX-LM closure is hashed
-  from standard-library metadata and compared with the immutable packaged
-  Apple Silicon/Python 3.13 identity allowlist. Canonical execution requires
-  an externally extracted, SHA-256-checked copy of
-  `scripts/run-real-mlx-cache-audit-trusted.py` taken from the checkout with
-  `git show` (the wheel does not install it), invoked as
-  `EXTERNAL_VENV/bin/python -I -S /external/trusted-bootstrap.py
-  --trusted-repo-root /absolute/repo ...`; the console entry point remains for
-  help and capability inspection. Every artifact command requires an exact
-  `--expected-commit`. The bootstrap, runtime identity, and project code are
-  read from that exact commit, with project code imported only from a private
-  read-only snapshot rather than the mutable checkout. The dependencies-only
-  venv and output workspace may be siblings, but neither may contain the
-  other; the output must remain outside every repository and free of
-  runtime-package import shadows.
-- API timing is observed at the client. It cannot expose provider queueing,
-  prefill, kernel execution, or server-side clocks. For servers you operate,
-  `--server-metrics-url` adds the engine's own window counters. They are
-  server-wide, so they are reported only for windows that pass the attribution
-  check.
-- Native Qwen MTP execution is not supported by the current MLX-LM path.
-  LLMTraceFX records that limitation instead of substituting generic
-  draft-model speculation.
-- Instruments table availability varies by macOS, Xcode, hardware, and
-  template. Unsupported schemas remain unsupported.
-- Tuning is only as sound as the supplied workload, repetitions, provenance,
-  and policy. An `inconclusive` outcome is expected when evidence is missing,
-  noisy, tied, or fails every constraint.
-- Modal planning reduces accidental spend but does not impose a provider-side
-  account budget or guarantee a final bill.
-- The legacy analyzer, local API, and dashboard remain in the package for
-  compatibility. Their synthetic GPU scoring and optional explanation path are
-  not the recommended optimizer workflow.
-- The legacy `deploy-modal`, `serve-modal`, and `test-modal` Make targets operate
-  on the earlier analyzer and can create billable Modal resources. They are not
-  part of the budget-guarded GLM harness.
-
-## Development
-
-```bash
-uv sync --locked --extra dev --extra test
-uv run pytest
-make lint-changed
-```
-
-The project supports Python 3.11 through 3.13. The `mlx` extra is installed
-only on macOS arm64, and the `modal` extra is optional.
-
-## Releasing
-
-Publishing a GitHub release for a tag `vX.Y.Z` uploads the package to PyPI,
-moves the `v1` tag for the Action, and deploys the evidence viewer Space.
-[docs/releasing.md](docs/releasing.md) has the one-time PyPI and Hugging Face
-setup.
-
-## License
-
-[Apache-2.0](LICENSE)
+- `structured_json`: the answer must contain a JSON object with every
+  `required_fields` key, and each key named in `field_types` must have that
+  type (`str`, `int`, `float`, `bool`, `list` or `dict`).
+- `prose_reasoning`: `expected_answer_

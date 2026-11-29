@@ -64,9 +64,43 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 
 
 
+<br/>
+
+You ship products with AI, but every launch still dies quietly because nobody posts about it. [EveryFeed](https://everyfeed.ai/) plugs your AI assistant into a social workspace that drafts, schedules, and publishes across 35+ channels — no agency, no marketing hire.
+
+<a href="https://everyfeed.ai/">
+<img src="https://cdn.voltagent.dev/awesome-repo/everyfeed-social.png" alt="everyfeed"  /><br/>
+</a>
+
+<br/>
+
+
+
+<a href="https://launchkit.getdesign.md/">
+<img src="https://cdn.voltagent.dev/awesome-repo/website-starter-kit-banner-dark-0315e5f9c1.png" alt="launchkit"  /><br/>
+</a>
+
+<br/>
+
+
+<a href="https://mobile-starterkit.getdesign.md/">
+<img src="https://cdn.voltagent.dev/awesome-repo/mobile-starter-kit-banner-light-450ba0a9b0.png" alt="mobilekit"  /><br/>
+</a>
+
+<br/>
+
+<details open id="multi-agent">
+<summary><h3 style="display:inline">Multi-Agent (57)</h3></summary>
+
+<br>
+
+| Paper | arXiv ID |
+|---|:---:|
+| **[Can AI Agents Make Open-Ended Scientific Discovery? Evidence from Station](https://arxiv.org/pdf/2610.08927)** - Studies open-ended machine-learning research in Station, where agents choose research directions, run experiments, discuss ideas, and publish papers that other agents build on. | <a href="https://arxiv.org/abs/2610.08927"><img src="https://img.shields.io/badge/arXiv-2610.08927-b31b1b.svg" alt="arXiv" /></a> |
 | Paper | arXiv ID |
 |---|:---:|
 | **[NeuroMAS: Multi-Agent Systems as Neural Networks with Joint Reinforcement Learning](https://arxiv.org/pdf/2605.16757)** - Wires role-free LLM agents into layers like a neural network, where agents pass text messages to the next layer and each agent's own LoRA adapter is trained jointly with REINFORCE using only the final answer's reward. Larger systems are grown step by step from smaller trained ones, which worked better than training them from scratch, and it beat inference-time and trained baselines on the reasoning, knowledge, and coding benchmarks tested with small frozen backbones (0.6B to 7B). | <a href="https://arxiv.org/abs/2605.16757"><img src="https://img.shields.io/badge/arXiv-2605.16757-b31b1b.svg" alt="arXiv" /></a> |
+| **[MultiAgent-OPD: End-to-End Training of Hierarchical Multi-Agent Systems with On-Policy Distillation](https://arxiv.org/pdf/2610.23234v2)** - Trains a leader, search workers, and an answer writer together for open-domain QA. A frozen teacher gives feedback on the workers' search queries and summaries, while the other roles learn from answer correctness. | [2610.23234](https://arxiv.org/abs/2610.23234) |
 | **[AutoSR: Automatic Symbolic Regression by Searching Research States](https://arxiv.org/pdf/2608.16876)** - Finds equations from data by searching over research states: each state holds a candidate equation, the reason for it, computational checks, failed attempts, and an independent review, and a proposer agent and a reviewer agent work on these states inside a tree search. It recovers the exact equations for three cp3-bench problems that 12 published symbolic-regression systems did not solve, and writes an auditable report for each run. | <a href="https://arxiv.org/abs/2608.16876"><img src="https://img.shields.io/badge/arXiv-2608.16876-b31b1b.svg" alt="arXiv" /></a> |
 | **[AgonAlpha: Autonomous Alpha Discovery via Prompt Economy and Scalable Agentic Search](https://arxiv.org/pdf/2608.11250)** - A proposer agent writes each trading factor as a full research record (hypothesis, executable expression, platform results, rationale), and a separate reviewer with fresh context re-runs the evaluation and can veto made-up claims. On WorldQuant BRAIN it got 17 SPECTACULAR-grade alphas out of 60 submissions across five users and six model backends, with Sharpe up to 3.48. | <a href="https://arxiv.org/abs/2608.11250"><img src="https://img.shields.io/badge/arXiv-2608.11250-b31b1b.svg" alt="arXiv" /></a> |
 | **[Agon: An Autonomous Large-Scale Omnidisciplinary Research System Built on Prompt Economy](https://arxiv.org/pdf/2606.24177)** - Treats prompt engineering as an engineering discipline rather than an art, minimizing human time while expecting maximum output. Carries the smallest prompt footprint among cross-disciplinary autoresearch systems (18 roles, 230.6 KiB total), has run across 10+ research fields without modification, and the longest observed run went 30 days unattended. | <a href="https://arxiv.org/abs/2606.24177"><img src="https://img.shields.io/badge/arXiv-2606.24177-b31b1b.svg" alt="arXiv" /></a> |
@@ -317,7 +351,4 @@ Hundreds of papers are published on arXiv every week, and a growing number of th
 | Paper | arXiv ID |
 |---|:---:|
 | **[Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction](https://arxiv.org/pdf/2601.12762)** - Teaches a model to use tools by trying them first instead of copying expert tool-call traces: it is fine-tuned on traces that include tool trials and self-corrections, then trained with RL (GRPO) to coordinate trying and executing. It generalizes better than existing baselines to new or unfamiliar tools. | <a href="https://arxiv.org/abs/2601.12762"><img src="https://img.shields.io/badge/arXiv-2601.12762-b31b1b.svg" alt="arXiv" /></a> |
-| **[Spotter: Let the Embodied Model Lead, and the VLM Reflect for It](https://arxiv.org/pdf/2609.36808)** - Lets a robot policy keep acting on its own while a small local model screens each action chunk in parallel; only when an error is confirmed does a VLM step in, repair it with simple motion primitives, and hand control back. With GPT as the VLM, this raises success by 5.6 and 7.5 points for two policies on the RoboCasa benchmark and from 53% to 83% on a real robot. | <a href="https://arxiv.org/abs/2609.36808"><img src="https://img.shields.io/badge/arXiv-2609.36808-b31b1b.svg" alt="arXiv" /></a> |
-| **[TabAgent: Distilling LLM Agent Components into Cheap Classifiers](https://arxiv.org/pdf/2602.16429)** - Trains a small classifier on an agent's own successful runs to make its repeated fixed-choice decisions, like which tools to shortlist or which model to route to, instead of calling an LLM each time. On AppWorld tool shortlisting it recovers almost all the tools the GPT-5.4 shortlister picked, at about 1,000x lower latency and 100,000x lower cost per decision. | <a href="https://arxiv.org/abs/2602.16429"><img src="https://img.shields.io/badge/arXiv-2602.16429-b31b1b.svg" alt="arXiv" /></a> |
-| **[Jev in the Wild: A Data-Driven Analysis of the Jev Model's Functionality, Applications and Ecosystem](https://arxiv.org/pdf/2609.30216)** - Surveys 2,170 public GitHub Jev projects to show which application domains use typed decisions and how those uses spread during the model's early growth. | <a href="https://arxiv.org/abs/2609.30216"><img src="https://img.shields.io/badge/arXiv-2609.30216-b31b1b.svg" alt="arXiv" /></a> |
-| **[Steer, Don't Solve: Training Small Critic Models for Large Code Agents](https://arxiv.org/pdf/2606.21811)** - Trains 4B and 8B critic models with SFT and DPO to identify errors in a coding agent's trajectory and give high-level guidance every few steps at inference time, without producing actions. The critics improve SWE-bench Verified resolve rates of six larger agents, by up to 16 points, and lower inference cos
+| **[Spotter: Let the Embodied Model Lead, and the VLM Reflect for It](https://arxiv.org/pdf/2609.36808)** - Lets a robot policy keep acting on its own while a small local model screens each action chunk in parallel; only when an error is confirmed does a VLM step in, repair it with simple motion primitive

@@ -215,7 +215,7 @@ Deeper mechanics (language matrix, AST syntax trees, cache tiers, governor) live
 
 You install TokenSafe, open a project in your agent, and the first turn does the wiring:
 
-1. **Detect** the stack (React/Vue + Vite, FastAPI, Go/Gin|Chi, Node/Express|Fastify, Next.js, Elysia on Bun, ASP.NET Core, or nothing supported).
+1. **Detect** the stack (React/Vue/Solid/Angular + Vite, FastAPI, Flask, Django, Go/Gin|Chi, Node/Express|Fastify, Next.js, Elysia on Bun, ASP.NET Core, Spring, Laravel/Symfony, or nothing supported).
 2. **Activate** the adapters:
    * frontend — `tokensafe dev` serves OUMV from an inline Vite config; **no file in the
      repository changes**;
@@ -249,42 +249,44 @@ Full matrix and details: [docs/OUMV.md](docs/OUMV.md).
 
 ## Benchmarks
 
-### Measured agent matrix v5 (Go, DeepSeek — 3 tasks × 5 runs × 3 arms, 200-file target)
+### Measured agent matrix v7 (Go + React, DeepSeek — 3 tasks × 5 runs × 3 arms)
 
 Real 12-assertion oracle re-run after every step; tokens and cost from the provider's `usage`
 payload. `baseline` = file/search/command tools, `tokensafe` = this product's MCP server
 (`smart_read_file(endpoint="POST /api/…")` in one call → `apply_edits` with the hunk and inline
-`verify="auto"`), `oumv` = the OUMV protocol runtime (`observe L3` on the endpoint →
-`applyEdit mode=patch`). The sandbox is the benchmark module plus **200 generated service
-files**; all three arms solve every session.
+`verify="auto"`), `oumv` = the OUMV runtime on wire 1.7.0 (`observe L3` returns the handler, its
+version and the same-package callees; `applyEdit mode=patch` carries an inline `verify` probe and
+an actionable `-32009`). The Go sandbox is the benchmark module plus **200 generated service
+files**; the React sandbox is a TaskManager store + component whose declared `npm test` is the
+oracle.
 
 | Arm | Solved | Mean steps | Mean input | Mean output | Cost/run |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `baseline` | 15/15 | 5.6 | 26,412 | 1,670 | $0.0044 |
-| `tokensafe` | 15/15 | **3.1** | **8,177** | **414** | **$0.0012** |
-| `oumv` | 15/15 | 3.7 | 9,553 | 521 | $0.0014 |
+| `baseline` — Go | 15/15 | 5.9 | 32,231 | 1,712 | $0.0051 |
+| `tokensafe` — Go | 15/15 | 3.1 | 8,240 | 401 | $0.0012 |
+| `oumv` — Go | 15/15 | **2.7** | **6,712** | 433 | **$0.0011** |
+| `baseline` — React | 15/15 | 4.9 | 18,396 | 1,591 | $0.0033 |
+| `tokensafe` — React | 15/15 | 4.3 | 11,971 | 507 | $0.0017 |
+| `oumv` — React | 15/15 | **4.2** | **9,814** | 642 | $0.0016 |
 
-**vs baseline: −69.0% input tokens, −75.2% output tokens, −73.3% cost.** Tree size is the
-lever: on the same tasks with a 69-file tree the file-tool arm costs 22,356 input tokens per
-run and the two endpoint-keyed arms 8,823 / 9,756 — growing the tree by 200 files moves only
-`baseline` (+18%). Full method, per-task table, the small-target comparison, artifacts and
-limits (one model, ±5% run-to-run noise at this sample size):
-[`OUMV_AGENT_MATRIX_V5.md`](https://github.com/tokensafe-dev/tokensafe-backend/blob/main/go/benchmark/OUMV_AGENT_MATRIX_V5.md)
-in the backend repo, generated from the run JSON by
-`go/benchmark/render_agent_matrix.py`. The previous measured run is
-[`OUMV_AGENT_MATRIX_V4.md`](https://github.com/tokensafe-dev/tokensafe-backend/blob/main/go/benchmark/OUMV_AGENT_MATRIX_V4.md).
+**vs baseline — Go: `oumv` -79.2% input, -77.8% cost,
+-55.1% steps; `tokensafe` -74.4%,
+-76.4%, -48.3%.** **React: `oumv`
+-46.7% input, -52.7% cost, -14.9%
+steps; `tokensafe` -34.9%, -50.4%,
+-12.2%.** Every session in both matrices solved — the v6 max-steps
+flounder on `product-validation` is gone. On Go the protocol arm creates the fix in 2.0 calls
+against the product arm's 3.2 and ties it on the other two tasks; on React a component has no
+endpoint for a route slice, so the protocol arm's `getSource → patch` path wins there as well.
 
-### Agent Usability Benchmarks (AUB) — Full-Stack Agent Velocity
+Full method, per-task tables, both targets, the min–max spread and the limits (one model, alias
+drift between dates, cache-hit share):
+[`OUMV_AGENT_MATRIX_V7.md`](https://github.com/tokensafe-dev/tokensafe-backend/blob/main/go/benchmark/OUMV_AGENT_MATRIX_V7.md)
+in the backend repo, generated from the run JSON by `go/benchmark/render_agent_matrix.py`. The
+previous measured run is
+[`OUMV_AGENT_MATRIX_V5.md`](https://github.com/tokensafe-dev/tokensafe-backend/blob/main/go/benchmark/OUMV_AGENT_MATRIX_V5.md).
 
-> ⚠️ **Simulated, not measured.** These AER figures are computed from fixture traces in the
-> benchmark harnesses (the 12-assertion oracles are real; the agent turns/tokens are not).
-> A measured run is the next benchmark milestone — until it lands, treat this table as a
-> model, not as a product claim.
-
-Beyond file slicing, TokenSafe's agent-native ecosystem eliminates architectural friction, state pollution, and compiler loops for autonomous coding agents across frontend and backend:
-
-| Ecosystem Stack | Target Package | Baseline vs. TokenSafe | Autonomous Efficiency Ratio (AER) | Token Savings | Turns to Green | State Safety |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Frontend (UI)** | `tokensafe-ui` | React 18/19 vs. TokenSafe UI | **21.0x** | **-95%** (1.5k vs 32.5k) | **1 vs 6 turns** | Zero reactive stale closures |
 | **Backend (Python)** | `tokensafe-python` | Vanilla FastAPI vs. TokenSafe UARP | **23.5x** | **-96%** (1.4k vs 33.3k) | **1 vs 6 turns** | 0 DB pollution (automatic rollback) |
 | **Backend (Go)** | `tokensafe-backend` | Vanilla Gin vs. TokenSafe Backend | **24.6x** | **-96%** (1.3k vs 33.9k) | **1 vs 6 turns** | 0 DB pollution + in-memory compiler guard |
@@ -372,7 +374,7 @@ No modeling: fifteen popular repositories across 10 languages (Python, TypeScrip
 | flask (Py) | Full-suite pytest output | 6,402 | 6,191 | **-3.3%** | PASS |
 | fastapi (Py) | Git diff churn -> slice | 416 | 393 | **-5.5%** | PASS |
 
-Aggregate: **~25.7M measured tokens saved** per traced pass over all 15 repositories in 10 languages (142 gated-OK rows; input at `$3/M`, output axis at `$15/M`, KV-cache hits billed at `$0.30/M`). Clean pytest suites honestly score ~0-3% — savings are never invented. **17 gate-FAILs and 21 skips are published with reasons** on the live page (e.g. fastapi's test-output: strict warning filters escalate a `pytest-asyncio` deprecation into a pytest `INTERNALERROR`; whole-repo API surfaces bigger than hub crawls for fastapi/httpie; httpie's `core.py` refuses skeletonization — one function is most of the file). Full table + raw JSON: [docs/BENCHMARK_REAL.md](docs/BENCHMARK_REAL.md) · live page: <https://tokensafe.dev/bench> · methodology post: <https://tokensafe.dev/blog/real-repo-benchmark-5-repos>. Reproduce:
+Aggregate: **~25.7M measured tokens saved** per traced pass over all 15 repositories in 10 languages (186 gated-OK rows; input at `$3/M`, output axis at `$15/M`, KV-cache hits billed at `$0.30/M`). Clean pytest suites honestly score ~0-3% — savings are never invented. **17 gate-FAILs and 21 skips are published with reasons** on the live page (e.g. fastapi's test-output: strict warning filters escalate a `pytest-asyncio` deprecation into a pytest `INTERNALERROR`; whole-repo API surfaces bigger than hub crawls for fastapi/httpie; httpie's `core.py` refuses skeletonization — one function is most of the file). Full table + raw JSON: [docs/BENCHMARK_REAL.md](docs/BENCHMARK_REAL.md) · live page: <https://tokensafe.dev/bench> · methodology post: <https://tokensafe.dev/blog/real-repo-benchmark-5-repos>. Reproduce:
 
 ```bash
 tokensafe bench --real                        # all 15 pre-registered repos
@@ -616,8 +618,8 @@ TokenSafe integrates with the [OUMV Protocol](https://github.com/tokensafe-dev/o
 - **Out-of-the-Box Stack Detection**: TokenSafe automatically detects your application stack (`package.json`, `go.mod`, `pyproject.toml`, Vite, Next.js, FastAPI, Gin) and configures agent tooling dynamically.
 - **Level 1 Static AST Fallback**: When live dev-servers are offline, `oumv_observe` and `oumv_understand` gracefully fall back to zero-config static AST component trees and route maps with evidence tracking.
 - **Consolidated Adapters**:
-  - **Frontend**: `tokensafe-ui/react`, `tokensafe-ui/vue`, and the zero-footprint Vite bridge (`tokensafe-ui/vite`) with a session token stored in the per-workspace descriptor (`~/.tokensafe/runtimes/<hash>.json`, mode 0600).
-  - **Backend**: Go (`gin`, `chi`, `stdhttp`) and Python (`fastapi`, `sqlalchemy`) in [`tokensafe-backend`](https://github.com/tokensafe-dev/tokensafe-backend).
+  - **Frontend**: `tokensafe-ui/react`, `tokensafe-ui/vue`, and the zero-footprint Vite bridge (`tokensafe-ui/vite`) that also serves Solid (`--framework solid`) and Angular (`--framework angular`, Vite/Analog dev server), with a session token stored in the per-workspace descriptor (`~/.tokensafe/runtimes/<hash>.json`, mode 0600).
+  - **Backend**: Go (`gin`, `chi`, `stdhttp`), Node (`express`, `fastify`, `next`, `elysia`), Python (`fastapi`, `starlette`, `flask`, `django`), ASP.NET Core and the JDK/PHP sidecars in [`tokensafe-backend`](https://github.com/tokensafe-dev/tokensafe-backend) — eighteen manifests in the [OUMV adapter matrix](https://github.com/tokensafe-dev/oumv/blob/main/docs/ADAPTERS.md), every claim backed by a committed certificate.
 - **Guarded Mutations, Enabled by Default**: `oumv_mutate` works out of the box on Solo and above and guards every write — mandatory OCC `expectedVersion`, workspace path jail, syntax pre-flight, backup of previous bytes. Opt out with `permissions.mutate: false` in `.tokensafe/oumv.json`.
 - **Automatic Wiring CLI**: `tokensafe inject` activates adapters with zero repository footprint (Vite wrapper, Python autoload, one marker-delimited Go line), `tokensafe inject --revert` restores it, and `tokensafe oumv doctor` reports readiness with blocking reasons.
 - **Greenfield Recipes**: `tokensafe create <name> --template react-fastapi|react-go|vue-gin|fastapi|gin` generates a normal project in your stack with OUMV already wired.

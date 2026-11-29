@@ -60,12 +60,13 @@ gpt6.2-sol
 
 ## 怎么使用
 
-完整步骤：[Sub2API 使用教程（CC Switch / Cockpit Tools / Codex）](docs/quickstart.md)
+完整接入步骤请参考：[Sub2API 使用教程（CC Switch / Cockpit Tools / Codex）](docs/quickstart.md)
 
-1. 进 QQ 群领取邀请码。
-2. 打开 [apifuli.com](https://apifuli.com) 注册。
-3. 在「API 密钥」页面创建 Key。
-4. 点击「使用密钥」，按站内提供的接入信息配置客户端。
+1. 进 QQ 群领取邀请码。（暂不执行）
+2. 打开 [apifuli.com](https://apifuli.com) 注册账号。
+3. 进入「API 密钥」页面，创建自己的 API Key。
+4. 点击「使用密钥」，按照页面提供的接入信息配置客户端。
+5. 配置完成后，发送一条简单请求，确认模型可以正常响应。
 
 ## 交流与反馈
 

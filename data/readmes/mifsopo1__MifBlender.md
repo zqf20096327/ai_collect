@@ -17,6 +17,7 @@
   <a href="https://glama.ai/mcp/servers/mifsopo1/MifBlender"><img alt="MifBlender MCP server on Glama" src="https://glama.ai/mcp/servers/mifsopo1/MifBlender/badges/score.svg"></a>
   <a href="https://mcpservers.org/servers/mifsopo1/mifblender"><img alt="Listed on mcpservers.org" src="https://mcpservers.org/badge.svg"></a>
   <a href="https://mcprush.com/mifsopo1/mifblender-mcp"><img alt="Listed on mcprush" src="https://img.shields.io/badge/mcprush-listed-7C4DEB?style=flat-square&labelColor=1a1038"></a>
+  <a href="https://lobehub.com/mcp/mifsopo1-mifblender"><img alt="LobeHub: A Premium" src="https://img.shields.io/badge/LobeHub-A%20Premium-7C4DEB?style=flat-square&labelColor=1a1038"></a>
 </p>
 
 <p align="center">
@@ -58,6 +59,27 @@ and adds MifBlender to the apps you pick:
 Restart your AI app, open Blender, and ask:
 
 > Call bl_status, then add a rounded cube with a brushed metal material and render a preview.
+
+**Restart means a full quit.** MCP servers load when the app starts, so close the AI app completely (on Windows, from the
+tray icon too, or in Task Manager) and open it again. A window you only closed keeps the old list of tools.
+
+**Check it's MifBlender you're talking to.** Every MifBlender tool starts with `bl_`, and the first call is `bl_status`. If
+your AI shows other Blender tools, such as `execute_blender_code`, that's a different Blender connector, not MifBlender.
+
+### Or: let your AI install it
+
+In Claude Code (or any agent app that can run commands), close Blender and paste this:
+
+```
+Install and connect MifBlender for me. Step by step, and show me each result:
+1. Check if uv is installed (run: uv --version). If it isn't, install it from
+   https://docs.astral.sh/uv/getting-started/installation/ and open a new terminal so uv is found.
+2. Make sure Blender is closed, then run: uvx mifblender-mcp setup
+   Pick my Blender install and connect the AI apps I use.
+3. Run: uvx mifblender-mcp setup --check and show me the output.
+Then tell me to fully quit and reopen the AI app, open Blender, press N in the 3D viewport,
+open the MifBridge tab (it should say Listening), and ask you to call bl_status.
+```
 
 Useful setup options: `--dry-run` shows the plan and changes nothing, `--check` reports what is set up, `--upgrade` moves the
 add-on and the apps to this version together, and `--uninstall` removes them. `--no-addon` only connects the AI apps, and

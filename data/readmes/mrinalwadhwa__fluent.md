@@ -183,7 +183,23 @@ ordinary reviews, final Tester, or Learning.
 
 Reviewers treat the Writer’s focused report as advisory evidence, inspect the implementation and tests themselves, and do not rerun the full suite. If one concrete result is missing, the Tests Reviewer may run one named harness-native check. If its read-only environment cannot run that check, it records the exact command and candidate-relative working directory instead of requesting a source change. Fluent pauses for explicit `fluent attempt evidence run` authorization, which schedules a verification Task bound to the candidate. Run the printed Task command, then `fluent attempt run` to validate its receipt and rerun only the Tests Reviewer. The worker uses private writable scratch against read-only candidate source and retains detailed logs in its Task artifacts. A source finding still returns directly to the Writer, avoiding a complete-suite run for a candidate that is already known to need correction.
 
-After every Reviewer passes, the Tester runs once as the authoritative final gate. It is a deterministic runner, not a coding agent. It reads one or more test commands from the project’s `.fluent/tester.yaml`, runs them sequentially in the candidate workspace, and captures each command’s output, exit code, and duration. The project’s `.fluent/extract-tester-results` executable normalizes those outputs into a single `tester-results.json` artifact, which Fluent binds to the exact reviewed commit. An introduced regression or infrastructure error returns to the Writer; a clean result advances the candidate to Learning.
+After every Reviewer passes, the Tester runs once as the authoritative final gate. It is a deterministic runner, not a coding agent. It reads one or more test commands from the project’s `.fluent/tester.yaml`, runs them sequentially by default in the candidate workspace, and captures each command’s output, exit code, and duration. The project’s `.fluent/extract-tester-results` executable normalizes those outputs into a single `tester-results.json` artifact, which Fluent binds to the exact reviewed commit. An introduced regression or infrastructure error returns to the Writer; a clean result advances the candidate to Learning.
+
+Projects can set top-level `parallel_commands: true` in `.fluent/tester.yaml`
+to overlap independent commands. Fluent retains each command's declared index,
+exit status, duration, output, applicability, and process-settlement evidence.
+One supervisor owns all running commands, so Task cancellation stops them
+together. Missing or malformed supervisor results fail the gate without starting
+the extractor. Parallel commands cannot request elevated Tester permissions;
+Fluent rejects that configuration before launch. Omit the option or set it to
+`false` to keep commands sequential.
+
+Audit shared setup and mutable outputs before opting in. Fluent's own commands
+remain sequential because the Rust command prepares native terminal dependencies
+that the shell command's initial Cargo build reads. In particular, preparation
+rewrites the install receipt that `build.rs` validates. Cargo's target lock does
+not order that preparation with the other command. This dependency must be
+isolated before a concurrent complete-suite trial can establish a timing gain.
 
 Some test tools update tracked lockfiles or generated metadata as a side effect. A Work Task Tester starts only from a clean tracked candidate and restores tracked side effects after each run while retaining the original command evidence. It leaves untracked and ignored build outputs alone; a preexisting tracked edit or changed candidate commit fails closed instead of being overwritten.
 
@@ -417,13 +433,21 @@ If an authorized corrective Writer verifies the existing candidate and makes no 
 
 An operator can submit exact host proof for an outstanding canonical command with `fluent attempt evidence attach <work-item-id> <attempt-id> --candidate <commit> --required-check <id> --evidence-file <path>`. Status supplies the selector. This route does not require a prior recheck, failed ordinary Review, or exhausted Writer budget. Targeted Tests Review must approve the result. When the original complete canonical run and applicable reviewed replacements satisfy every requirement, Fluent proceeds through the remaining lifecycle gates without repeating that full run. Unrelated structured failures, invalid extraction, missing proof, and process leaks still prevent readiness.
 
-A related diagnostic command can inform diagnosis but cannot satisfy a different required command. A changed candidate needs fresh reviews and a fresh canonical run. An unchanged candidate retains only proof whose configuration, environment, comparison inputs, source artifacts, and declared freshness still apply. See [host evidence recovery](skills/fluent.full/references/host-evidence-recovery.md) for the evidence format, expiry, and retry rules.
+If exact post-rebase Tester checks fail while landing a Merge Candidate, Fluent retains that complete run and its target baseline. An operator may attach authorized proof for one printed `landing:<merge-candidate>:<tester.yaml-sha256>:<command-index>` selector by adding `--merge-candidate <id>` to the same command. The failed candidate remains failed and the original results remain unchanged until targeted Tests Review accepts the proof and the operator explicitly retries `fluent merge-candidate land`. Retry rechecks the candidate, target, configuration, complete Tester run, ordinary reviews, and Learning; proof for one command cannot excuse any other failure.
+
+A related diagnostic command can inform diagnosis but cannot satisfy a different required command. A changed candidate needs fresh reviews and a fresh canonical run. An unchanged candidate retains only proof whose configuration, environment, comparison inputs, source artifacts, and declared freshness still apply. Each explicit landing retry credits only proof bound to its current retained failed verification run. Fluent preserves proof and source artifacts from earlier retained runs as history, but that proof cannot authorize the later run; attach fresh proof when the current run still has an outstanding command. See [host evidence recovery](skills/fluent.full/references/host-evidence-recovery.md) for the evidence format, expiry, and retry rules.
 
 If a provider exhausts its retry budget before a model produces tokens or uses tools, Fluent pauses the Attempt as `provider-unavailable`. After provider capacity returns, run `fluent attempt run <work-item-id> [<attempt-id>]`; Fluent resumes the same unfinished Task and keeps completed peer Tasks and prior transcripts.
 
 Codex launches also have a response-liveness guard. After Codex has started a turn, Fluent waits up to ten minutes for the next model response while leaving active tool execution alone. If the stream remains idle, Fluent records the candidate-bound transcript and process cleanup, then continues the same Task and Codex session at most twice. Configure this per project under `provider-recovery.codex.response-timeout-seconds` and `provider-recovery.codex.automatic-continuations`; exhaustion is reported as `provider-unavailable` with the preserved liveness evidence.
 
 For a local Attempt, `fluent attempt cancel <work-item-id> <attempt-id>` first records a durable stop, then settles every owned Writer, verification, Tester, review, and Learner worker. The active cancellation blocks further work until explicitly resumed. An Attempt with a persisted pending Merge Candidate stays `complete` with the candidate preserved; other Attempts become `interrupted`. Repeating cancellation after settlement leaves history unchanged. A scheduler launch admitted before cancellation preserves that stop even if it starts later. Run `fluent attempt run <work-item-id> <attempt-id>` in the foreground, or authorize a new `fluent queue resume <work-item-id> --attempt <attempt-id>` after the prior dispatch settles, to retry unfinished work while preserving completed Tasks and prior artifacts. A canceled verification retry gets a new artifact directory so its earlier logs remain available.
+
+If a canceled local verification Writer produced no output and accepted proof
+now resolves every failure in its saved assignment, explicit resume can mark
+that Writer `superseded` and continue checking the unchanged candidate. Fluent
+keeps the assignment, evidence, and cancellation audit. Unresolved checks and
+ordinary qualification still apply. See [verification Writer recovery](skills/fluent.full/references/host-evidence-recovery.md#resume-after-a-verification-writer-was-canceled).
 
 Once every Reviewer and the final Tester pass, the Learner examines the accepted change and the evidence from every round, updates Expertise when it finds something reusable, and records possible follow-ups in a handoff. The Attempt then produces a ready Merge Candidate.
 

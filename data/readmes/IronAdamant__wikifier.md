@@ -21,11 +21,11 @@ Download a binary from the [GitHub releases](https://github.com/IronAdamant/wiki
 Check `SHA256SUMS`, unpack, and put `wikifier` (`wikifier.exe` on Windows) on your `PATH`:
 
 ```bash
-# Linux x86_64, 5.6.0
-curl -fsSL -O https://github.com/IronAdamant/wikifier/releases/download/v5.6.0/SHA256SUMS
-curl -fsSL -O https://github.com/IronAdamant/wikifier/releases/download/v5.6.0/wikifier-5.6.0-x86_64-unknown-linux-gnu.tar.gz
+# Linux x86_64, 5.7.1
+curl -fsSL -O https://github.com/IronAdamant/wikifier/releases/download/v5.7.1/SHA256SUMS
+curl -fsSL -O https://github.com/IronAdamant/wikifier/releases/download/v5.7.1/wikifier-5.7.1-x86_64-unknown-linux-gnu.tar.gz
 sha256sum --check --ignore-missing SHA256SUMS
-tar -xzf wikifier-5.6.0-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf wikifier-5.7.1-x86_64-unknown-linux-gnu.tar.gz
 ./wikifier --version
 ```
 
@@ -38,7 +38,7 @@ cargo build --release
 ./target/release/wikifier --version
 ```
 
-`wikifier.sh`, `wikifier.ps1`, and `wikifier.bat` run that build from a checkout (`WIKIFIER_BIN` overrides the path). `pip install wikifier` installs the archived Python 4.7 package, not this program.
+`wikifier.sh`, `wikifier.ps1`, and `wikifier.bat` run that build from a checkout (`WIKIFIER_BIN` overrides the path). This program is the Rust binary; older Python releases still on PyPI are frozen, unsupported and not part of this repository.
 
 ## Connect an agent (MCP)
 
@@ -58,7 +58,7 @@ Or add it to a project's `.mcp.json`:
 }
 ```
 
-Every tool takes `project_root` (an absolute path). Without it the server uses `WIKIFIER_PROJECT_ROOT`, then its working directory. A call with a missing argument or an unknown file fails with a message that names the fix, and a failed call sets `isError`. To keep replies small, MCP `session_bootstrap` lists at most 100 files unless you pass `limit` (`files_total` gives the full count), the tools whose replies grow with the repository answer compactly, and every cap follows one rule: no `limit` is the tool's default, `limit: 0` is everything (the same as `full: true`), `limit: N` is at most N; and `update_maps` leaves out the edge list unless you pass `edges: true`. Then give the agent the short prompt in [`skills/run.md`](skills/run.md#paste-into-new-sessions). Any agent that can run shell commands can use the CLI instead: the daily tools have twins such as `wikifier session-bootstrap`, `prepare-edit`, and `record-change` that print the same JSON (the mapping is in `skills/run.md`).
+No tool requires `project_root`: without it the server uses its working directory (set `WIKIFIER_PROJECT_ROOT` to change that), and a blank or wrong root fails with a message naming what was used. Pass `project_root` (an absolute path) only for a tree other than the server's own. The first read call builds the map when there is none. In a project that has not opted in (no `library.md`, `file_health.*`, `map_paths.txt` or `.wikifier/` in its root) it writes only the cache in `.wikifier_staging/` and says so in `map_note`; `update_maps` writes the documents; a file the map does not cover answers "not in the map (scope: ...)" instead of an empty list, and `update_maps` names source folders that `map_paths.txt` leaves out (add them with `add_uncovered: true`). `wikifier ready --json` prints one line saying whether the map is ready. At a merge, `record_changes` with `since: "<base>..HEAD"` and `from_commits: true` records why every changed file changed, using the commit subjects. A call with a missing argument or an unknown file fails with a message that names the fix, and a failed call sets `isError`. To keep replies small, MCP `session_bootstrap` lists at most 100 files unless you pass `limit` (`files_total` gives the full count), the tools whose replies grow with the repository answer compactly, and every cap follows one rule: no `limit` is the tool's default, `limit: 0` is everything (the same as `full: true`), `limit: N` is at most N; and `update_maps` leaves out the edge list unless you pass `edges: true`. Then give the agent the short prompt in [`skills/run.md`](skills/run.md#paste-into-new-sessions). Any agent that can run shell commands can use the CLI instead: the daily tools have twins such as `wikifier session-bootstrap`, `prepare-edit`, and `record-change` that print the same JSON (the mapping is in `skills/run.md`).
 
 ### Tool groups
 
@@ -193,34 +193,23 @@ Full / heavy runs (historical order-of-magnitude):
 | Babylon.js | ~3.9k TS files, barrel-heavy | minutes full; scoped re-runs tens of seconds |
 | Large trees (e.g. LLVM-scale) | tens of thousands of files | `map_paths` / `--directory` / `--max-files` — never unscoped one-shot |
 
-Warm **0-dirty** re-runs after **4.6.7** (same machine class; scoped; candidates **reused** — agent session path). These numbers are from the Python package. This repo's map roots are now `src/` and `tests/`.
-
-| Project | Scope | Warm `update-maps` | n |
-|---------|-------|--------------------|---|
-| Wikifier (self, Python era) | `map_paths`: `wikifier/` + `tests/` | **~30 ms** | 50 |
-| llama_index | `llama-index-core` | **~76 ms** | 724 |
-| rust | `library/std` | **~79 ms** | 719 |
-| airflow | `airflow-core` | **~180 ms** | 1920 |
-| Babylon.js | `packages` | **~400 ms** | 3895 |
-
-Residual floor on large scopes is mtime/stat + live count under MapScope (not full JSON re-walk). Sub-100ms is not a hard SLA on every 1k+ tree.
 
 ## Benchmarks
 
-Python 4.7 at `24812ef` versus the Rust binary recorded in [`scripts/benchmark_results.md`](scripts/benchmark_results.md) (that binary reported 4.7.0). 5.0.0 is that program. 5 runs, median milliseconds (min–max). Machine: Intel Xeon, 4 cores, 15.6 GiB RAM, Linux 6.12.94+, Python 3.12.3, rustc 1.83.0. Cold deletes `.wikifier_staging` first. Warm is the next `update-maps`. Full notes, peak RSS, and commands are in that file. Reproduce with `scripts/benchmark_parity.sh`.
+The recorded numbers are in [`scripts/benchmark_results.md`](scripts/benchmark_results.md): the 5.0.0 binary (rustc 1.83.0) on an Intel Xeon, 4 cores, 15.6 GiB RAM, Linux 6.12.94+. 5 runs, median milliseconds (min–max). Cold deletes `.wikifier_staging` first. Warm is the next `update-maps`. Peak RSS is in that file. `cargo test` holds a fixed speed floor (`tests/no_legacy.rs`): startup, cold and warm `update-maps` and `check-changes` on a small tree each stay far above the recorded medians, so only a large regression fails it.
 
-| Command | small Python | small Rust | medium Python | medium Rust | large Python | large Rust |
-|---|---:|---:|---:|---:|---:|---:|
-| startup (`--version`) | 63 (61–66) | 2 (1–2) | same pair | same pair | same pair | same pair |
-| cold update-maps | 123 (121–126) | 8 (7–13) | 167 (163–168) | 62 (59–73) | 12675 (12540–13094) | 3142 (3114–3305) |
-| warm update-maps | 69 (67–72) | 4 (3–5) | 73 (72–74) | 4 (4–5) | 422 (417–433) | 246 (243–253) |
-| session-bootstrap | 66 (64–67) | 2 (1–2) | 65 (64–67) | 2 (1–2) | 270 (269–278) | 21 (21–21) |
-| check-changes | 64 (62–65) | 3 (2–3) | 70 (69–75) | 5 (5–6) | 1232 (1217–1266) | 74 (73–76) |
-| health --summary | 60 (60–62) | 2 (1–2) | 60 (59–63) | 1 (1–2) | 109 (108–114) | 8 (8–9) |
-| verify-wikis | 60 (60–61) | 2 (1–2) | 62 (60–67) | 1 (1–2) | 106 (103–108) | 8 (7–8) |
-| cycles | 60 (60–61) | 2 (1–2) | 61 (60–63) | 2 (2–2) | 63 (61–64) | 54 (53–55) |
+| Command | small | medium | large |
+|---|---:|---:|---:|
+| startup (`--version`) | 2 (1–2) | same | same |
+| cold update-maps | 8 (7–13) | 62 (59–73) | 3142 (3114–3305) |
+| warm update-maps | 4 (3–5) | 4 (4–5) | 246 (243–253) |
+| session-bootstrap | 2 (1–2) | 2 (1–2) | 21 (21–21) |
+| check-changes | 3 (2–3) | 5 (5–6) | 74 (73–76) |
+| health --summary | 2 (1–2) | 1 (1–2) | 8 (8–9) |
+| verify-wikis | 2 (1–2) | 1 (1–2) | 8 (7–8) |
+| cycles | 2 (1–2) | 2 (2–2) | 54 (53–55) |
 
-Resolved file edges after a warm map: small 2 and 2, medium (this repo) 44 Python and 98 Rust, large (Django `django/` + `tests/`, 2939 Python files) 9074 and 9074. Rust cold `update-maps` peak RSS was 3384 / 4424 / 40012 kbytes; Python was 27544 / 28392 / 97564 kbytes. The release binary is 2197456 bytes.
+Resolved file edges after a warm map: small 2, medium (this repo) 98, large (Django `django/` + `tests/`, 2939 Python files) 9074. Cold `update-maps` peak RSS was 3384 / 4424 / 40012 kbytes. The release binary is 2197456 bytes.
 
 Small is three modules under `src/pkg`. Medium is `src/` and `tests/`. Large is a shallow clone of Django.
 

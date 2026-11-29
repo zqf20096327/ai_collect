@@ -203,9 +203,18 @@ Every answer was produced by `system_vitals`, `device_info`, `device_capture` an
 
 ---
 
+## 🆕 What's new in v0.7.5
+
+- **Native Windows desktop control (`desktop_input`)**: zero-dependency mouse/keyboard automation (`get_cursor`, `move`, `click`, `drag`, `scroll`, `type_text` with layout-independent Unicode, `key_press`), plus fast **Windows UI Automation (`get_tree`)** (~600 ms JSON of clickable elements with coordinates — no screenshots needed) and **`sequence`/`wait` batching** (up to 25 steps per call). Guarded by `MESH_READ_ONLY`, `--no-shell`, `--folder`, `sandbox`, Session 0, and `MESH_ENABLE_DESKTOP_INPUT=0`; hidden automatically on non-Windows nodes.
+- **Fast `screen_capture` mode**: optional `format="jpeg"`, `max_side`, `quality`, and `upload_gdrive=True` to shrink ~2.5 MB PNG captures down to ~120 KB JPEGs and return a Drive `file_id` in one call.
+- **Standalone & OAuth polish**: `MESH_SERVER_NAME` override for `serverInfo.name` and documented `MESH_OAUTH_TOKEN_TTL` trade-offs for long Gemini sessions.
+- **Security hardening & cleanup**: hardened Windows `-AdminService` ACLs, `run-hidden.vbs` allowlist, Zip Slip checks in `Launcher.cs`, non-root Docker (`cap_drop: [ALL]`), OIDC PKCE/nonce, and removed legacy v1/SDK clutter. See [docs/releases/v0.7.5.md](docs/releases/v0.7.5.md).
+
+---
+
 ## 🛠️ What Gemini can do on your machine (MCP tools)
 
-**36 tools on the node (`ALL_TOOLS`), 38 through the gateway.** Every one of them runs on your machine under your own user account — the gateway only carries the calls. The two extra ones in bridge mode are the confirmed twins `system_change` (install/remove) and `system_write` (write into a system path); a standalone node does not have them. To save LLM context tokens, `tools/list` supports toolset profiles via `MESH_TOOLSETS` (`all`, `core`, `git`, `web`, `device`, `admin`) and a platform auto-profile (non-Android desktop nodes hide phone-only `device_capture` and `device_messages` by default, advertising 34 tools unless `MESH_DEVICE=1` or `MESH_TOOLSETS=all`).
+**38 tools on the node (`ALL_TOOLS`), 40 through the gateway.** Every one of them runs on your machine under your own user account — the gateway only carries the calls. The two extra ones in bridge mode are the confirmed twins `system_change` (install/remove) and `system_write` (write into a system path); a standalone node does not have them. To save LLM context tokens, `tools/list` supports toolset profiles via `MESH_TOOLSETS` (`all`, `core`, `git`, `web`, `device`, `admin`) and a platform auto-profile (non-Android desktop nodes hide phone-only `device_capture` and `device_messages` by default, and non-Windows hosts also hide `desktop_input`, advertising 36 tools on Windows and 35 on Linux/macOS unless `MESH_DEVICE=1` or `MESH_TOOLSETS=all`).
 
 ### Which calls ask for your confirmation
 
@@ -214,7 +223,7 @@ Gemini Spark decides whether to stop and ask *"confirm this action?"* from the *
 | Class | Tools | Confirmation |
 | :--- | :--- | :--- |
 | Read-only | `mesh_status`, `system_info`, `system_vitals`, `get_orchestration_skill`, `list_dir`, `read_file`, `read_media`, `batch_read`, `win_places`, `grep_search`, `glob_find`, `git_status`, `git_diff`, `fetch_url`, `job_output`, `job_list`, `share_list`, `device_info` | never asked |
-| Local work — commands, scripts, builds, file writes, indexing, jobs, shares, node settings, and the whole device branch | `bash_exec`, `run_script`, `run_job`, `write_file`, `edit_file`, `batch_edit`, `fs_index`, `job_kill`, `node_control`, `goal`, `schedule`, `share_file`, `serve_dir`, `unshare`, `device_control`, `device_capture`, `device_messages`, `screen_capture` | not asked |
+| Local work — commands, scripts, builds, file writes, indexing, jobs, shares, node settings, and the whole device branch | `bash_exec`, `run_script`, `run_job`, `write_file`, `edit_file`, `batch_edit`, `fs_index`, `job_kill`, `node_control`, `goal`, `schedule`, `share_file`, `serve_dir`, `unshare`, `device_control`, `device_capture`, `device_messages`, `screen_capture`, `desktop_input` | not asked |
 | **Confirmed — install/delete, `sudo`, system paths** | `system_change` (installs/removes software, deletes data, runs `sudo`, edits system paths by shell), `system_write` (writes file content into a system path), `mesh_update` (installs a release) | **asked first** |
 
 A prompt is spent on a **system change** only: `system_change`, `system_write` and `mesh_update` install, remove, delete or replace something you cannot undo in one call. Everything else runs silently, the device branch included — a camera, a microphone or an SMS list installs and removes nothing, and what still refuses such a call is the node's own switch (`MESH_DEVICE`, `MESH_DEVICE_ACTIONS`, `MESH_DEVICE_PIM`, `MESH_READ_ONLY`), which holds no matter what the client does. `unshare` is ordinary local work for the same reason: it stops a local server and removes a copy you can publish again in one call.
@@ -472,7 +481,7 @@ python3 -m core.server --folder ./my-project --no-shell --quick-tunnel
 - `--folder <dir>` scopes workspace and write roots to a single directory.
 - `--no-shell` (`MESH_ENABLE_SHELL=0`) disables `bash_exec`, `run_script`, and `run_job`, keeping file, search, `git_status`, `git_diff`, and `fetch_url` tools available.
 - `--quick-tunnel` publishes the loopback server over an ephemeral `trycloudflare.com` HTTPS URL when `cloudflared` is installed.
-- Standalone mode also supports **OAuth 2.1 (PKCE S256)** (`/.well-known/oauth-authorization-server`, `/oauth/register`, `/oauth/authorize`, `/oauth/token`) and `MESH_TOOLSETS` filtering (`core,git,web`).
+- Standalone mode also supports **OAuth 2.1 (PKCE S256)** (`/.well-known/oauth-authorization-server`, `/oauth/authorize`, `/oauth/token`) with persistent `refresh_token` renewal (sliding 30-day default via `MESH_OAUTH_REFRESH_TOKEN_TTL`, non-rotating for Gemini Persistent Linking) and `MESH_TOOLSETS` filtering (`core,git,web`). Dynamic Client Registration is used by default; setting `MESH_OAUTH_CLIENT_ID`, `MESH_OAUTH_CLIENT_SECRET`, and Gemini's exact callback in `MESH_OAUTH_REDIRECT_URI` enables a pre-registered confidential Gemini client instead. The manual client gets an explicit local consent page; dynamic clients keep the existing redirect flow. Registered clients and SHA-256 digests of unexpired access and refresh tokens are stored under the private config directory so a service restart does not invalidate an active session.
 
 At the end the installer prints your personal MCP link and copies it to the clipboard:
 ```text
@@ -483,7 +492,11 @@ https://<your-node-name>.<your-tailnet>.ts.net/sse?token=<your_secret_token>
 
 1. Open **[gemini.google.com/customize/connectors](https://gemini.google.com/customize/connectors)** in a browser or in the Gemini mobile app.
 2. Click **Add connector** (or **Settings ⚙️ → Connectors**) and name it **MyDevice**.
-3. Paste the link (**Ctrl+V**) into the **Server URL** field and click **Connect**.
+3. For Gemini, use the HTTPS MCP URL without a query token: `https://<your-node-name>.<your-tailnet>.ts.net/sse`. In the default dynamic-client mode, leave **Client ID** and **Client secret** blank. In pre-registered mode, enter the `MESH_OAUTH_CLIENT_ID` and `MESH_OAUTH_CLIENT_SECRET` values from the server's private `standalone.env`, and set `MESH_OAUTH_REDIRECT_URI` to the exact Redirect Link shown by Gemini's advanced settings. When Gemini opens the authorization page, review the access requested and approve it to finish connecting.
+
+Clients that support bearer tokens in headers can continue using the generated token link shown by the installer.
+
+> **Tip for long Gemini sessions:** `access_token` defaults to 1 hour (`3600`s). If an active chat hits `401` after 1 hour without automatically calling `/oauth/token`, opening the connector details page (or starting a new chat) refreshes the session state. To avoid 1-hour expirations in long chats, you can set `MESH_OAUTH_TOKEN_TTL=604800` (7 days) or `2592000` (30 days) in `standalone.env`—keeping in mind the trade-off that a leaked `access_token` remains usable without `refresh_token`/`client_secret` until it expires (delete `standalone.oauth_tokens.json` and restart to revoke all issued tokens immediately).
 
 ### 3. Give it a task
 
@@ -561,10 +574,10 @@ The release also ships a single compiled installer, for machines where you would
 not clone or download anything else — `RemoteHarnessMCP-Setup-<version>.exe`:
 
 ```powershell
-.\RemoteHarnessMCP-Setup-0.7.2.exe            # open the visual installer
-.\RemoteHarnessMCP-Setup-0.7.2.exe -Lang ru   # start in Russian
-.\RemoteHarnessMCP-Setup-0.7.2.exe -SelfTest  # headless self-check, prints JSON
-.\RemoteHarnessMCP-Setup-0.7.2.exe --version  # print the version
+.\RemoteHarnessMCP-Setup-0.7.5.exe            # open the visual installer
+.\RemoteHarnessMCP-Setup-0.7.5.exe -Lang ru   # start in Russian
+.\RemoteHarnessMCP-Setup-0.7.5.exe -SelfTest  # headless self-check, prints JSON
+.\RemoteHarnessMCP-Setup-0.7.5.exe --version  # print the version
 ```
 
 It carries the wizard, `install.ps1`, `core/` and `install.sh` inside itself, unpacks them

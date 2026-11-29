@@ -1,10 +1,18 @@
-# Koder
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/feiskyer/koder/main/docs/assets/koder-logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/feiskyer/koder/main/docs/assets/koder-logo.svg" alt="Koder" width="260">
+  </picture>
+</h1>
+
+<div align="center">
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![PyPI Downloads](https://static.pepy.tech/badge/koder)](https://pepy.tech/projects/koder)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
+</div>
 
 Koder is an experimental, open-source AI coding assistant for the terminal. It combines a streaming TUI, persistent local sessions, durable goals and scheduled loops, repository-aware tools, extensible skills, MCP integrations, sandbox-aware permissions, and multi-agent workflows in one Python runtime.
 
@@ -53,7 +61,7 @@ Koder is in the same broad family as terminal-first and open-source AI coding ag
 |---|---|
 | Interactive TUI | Streaming output, slash completion, shell mode, file mentions, status line, reverse history search, and multi-line prompts. |
 | Model routing | Universal `KODER_*` variables, provider-specific keys, custom base URLs, reasoning effort, and subscription-backed OAuth providers. |
-| Durable context | SQLite sessions, named sessions, goals, resume, export, compaction, rewind, thinkback, local memories, and AutoDream consolidation. |
+| Durable context | SQLite sessions, named sessions, goals, resume, export, compaction, rewind, session history, local memories, and AutoDream consolidation. |
 | Coding tools | File operations, search, shell execution, git helpers, notebooks, web fetch/search, todos, and local code intelligence. |
 | Workflows | Goals, scheduled loops, review, security review, advisor, planning, commit readiness, PR comments, GitHub Actions setup, release notes, and verification summaries. |
 | Agents and teams | Project/user agents, `task_delegate`, `/fork`, `/peers`, in-process teammates, tmux teammates, mailbox routing, tasks, and team memory. |
@@ -134,16 +142,17 @@ Review the current diff for correctness and missing verification.
 | Task | Command |
 |---|---|
 | Open the TUI | `koder` |
+| Open the browser client | `koder web` |
 | Run one prompt | `koder "fix the failing test"` |
 | Print script-friendly output | `koder --print "summarize"` |
 | Use a named session | `koder -s my-project` |
 | Resume previous work | `koder --resume` or `koder --continue` |
-| Inspect runtime state | `/status`, `/summary`, `/stats`, `/doctor` |
-| Inspect context | `/files`, `/context`, `/ctx_viz` |
-| Review changes | `/diff`, `/review`, `/security-review` |
-| Check usage and cost | `/usage`, `/cost` |
+| Inspect runtime state | `/status`, `/session summary`, `/doctor` |
+| Inspect context | `/files`, `/context`, `/context details` |
+| Review changes | `/diff`, `/review`, `/review --mode security` |
+| Check usage and cost | `/usage`, `/usage details` |
 | Manage agents and teams | `/agents`, `/fork`, `/peers`, `/tasks` |
-| Manage goals and loops | `/goal`, `/loop`, `/schedule` |
+| Manage goals and loops | `/goal`, `/loop`, `/loop list` |
 | Manage extensions | `/skills`, `/plugin`, `/mcp`, `/channels` |
 | Manage permissions | `/permissions`, `/sandbox`, `/add-dir` |
 
@@ -284,7 +293,9 @@ allowed_tools:
 Review public API changes for request shape, response shape, status codes, and migration notes.
 ```
 
-Inspect skills with `/skills`. Create verifier skills with `/init-verifiers`.
+Inspect skills with `/skills`. `/init` creates or updates `AGENTS.md` from
+repository evidence. For project-specific verifier skills, see the
+[optional verifier-writing skill](examples/skills/init-verifiers/SKILL.md).
 
 ### MCP Servers
 
@@ -347,7 +358,7 @@ uv run koder
 Code quality and tests:
 
 ```bash
-uv run black . && uv run ruff format && uv run ruff check --fix
+uv run ruff format && uv run ruff check --fix
 uv run --frozen --no-env-file python scripts/run_isolated_tests.py -q
 ```
 
@@ -369,9 +380,9 @@ for result artifacts and exact boundaries, and
 
 - API keys should live in environment variables or local user config, not project files.
 - OAuth tokens and cached provider model lists are stored under `~/.koder/tokens/`.
-- Sessions, transcripts, goals, memories, scheduled tasks, agents, and teams are stored locally under `~/.koder/` and project `.koder/` paths.
+- Conversation history, goals, scheduled tasks, agent definitions, teams, and host memory are stored locally under `~/.koder/` and project `.koder/` paths. Sandbox files and optional sandbox memory use the configured compute and snapshot storage.
 - Koder does not upload sessions to a Koder-hosted service. Model requests still go to the provider you configure.
-- Shell, file, MCP, and teammate operations are mediated by local permission and sandbox policy. Foreground shell commands can use a real sandbox backend when `/sandbox status` reports that backend as available.
+- Shell, file, MCP, and teammate operations use Koder's permission policy. In sandbox workspace mode, model file tools and commands share a persistent sandbox; MCP and orchestration stay on the host. `/sandbox status` reports the selected backend and its policy limits.
 
 Use these commands to inspect boundaries:
 
@@ -391,6 +402,7 @@ See [Sandbox Guide](docs/sandbox.md) and [Permissions and Privacy](docs/permissi
 - [Feature Guide](docs/features.md) - topic map for Koder's main user-facing capabilities
 - [Getting Started](docs/getting-started.md) - first install, provider setup, and a safe first session
 - [Interactive TUI](docs/interactive-tui.md) - prompt controls, slash commands, mentions, shell mode, and voice input
+- [Web](docs/web.md) - `koder web`: the same sessions, configuration and approvals in a browser
 - [Configuration Guide](docs/configuration.md) - config files, environment variables, providers, OAuth, and settings bundles
 - [Sessions and Memory](docs/sessions-and-memory.md) - named sessions, goals, scheduled loops, resume, compaction, rewind, memory, and local storage
 - [Agents and Teams](docs/agents-and-teams.md) - background subagents, project agents, teams, teammate modes, and team memory
@@ -398,7 +410,8 @@ See [Sandbox Guide](docs/sandbox.md) and [Permissions and Privacy](docs/permissi
 - [Skills, Plugins, and MCP](docs/extensions.md) - extending Koder with skills, plugins, MCP servers, channels, and Magic Docs
 - [Permissions and Privacy](docs/permissions-and-privacy.md) - approvals, sandbox policy, managed settings, workspace roots, and data boundaries
 - [Hooks](docs/hooks.md) - run your own commands on session, tool, permission, and agent lifecycle events
-- [Sandbox Guide](docs/sandbox.md) - shell sandbox backends, status fields, configuration, and troubleshooting
+- [Sandbox Guide](docs/sandbox.md) - persistent workspaces, backends, recovery, and troubleshooting
+- [Sandbox Files and Storage](docs/sandbox-storage.md) - local files, snapshots, and optional cloud storage mounts
 - [Voice Mode](docs/voice-mode.md) - voice dictation setup and provider-specific notes
 - [Command Reference](docs/commands.md) - complete slash-command catalog
 

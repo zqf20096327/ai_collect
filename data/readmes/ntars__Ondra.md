@@ -11,7 +11,7 @@
 这份价值对留守儿童、空巢老人等孤独人群尤为直接：一个随相处越来越懂自己的陪伴者，数据却始终留在家里。这正是空谷对孤独经济、陪伴经济与银发经济给出的答案。
 
 ![Status](https://img.shields.io/badge/status-alpha-fb8500?style=flat-square)
-[![Version](https://img.shields.io/badge/version-3.0.0--alpha.22-8957e5.svg?style=flat-square)](#)
+[![Version](https://img.shields.io/badge/version-3.0.0--alpha.23-8957e5.svg?style=flat-square)](#)
 [![GitHub license](https://img.shields.io/github/license/ntars/Ondra?style=flat-square)](./LICENSE)
 [![Flutter](https://img.shields.io/badge/Flutter-desktop-02569B.svg?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
 [![Local](https://img.shields.io/badge/data-local--only-2ea44f.svg?style=flat-square)](#)
@@ -31,7 +31,7 @@
 
 | 项 | 内容 |
 |---|---|
-| 版本 | 3.0.0-alpha.22 |
+| 版本 | 3.0.0-alpha.23 |
 | 状态 | 内测阶段：三端（macOS / Windows / Android）CI 全绿并随版发布，Web 可构建 |
 | 平台 | macOS（可运行）· Windows（发布包自带运行时）· Android（内核已上机，待真机握手）· Web（可构建） |
 | 仓库 | <https://github.com/ntars/Ondra> |
@@ -107,7 +107,7 @@
 
 ---
 
-## 四、插件清单（两套侧，各自真实现）
+### 3.8 插件清单（两套侧，各自真实现）
 
 ### 4.0.1 界面侧（Flutter，`lib/plugins/`）
 
@@ -140,7 +140,7 @@ relationship/channel/voice/model/store/runtime 等）；运行清单见
 `lib/plugins/LAYOUT.md`。chat 链路上游 `deepseek-official` 与 `magpie`
 两条路由由装配层声明，无路由的提供商在「设为默认」时被拦截并说明。
 
-## 五、核心特性
+## 四、核心特性
 
 ### 5.1 插件即一切
 
@@ -168,7 +168,7 @@ relationship/channel/voice/model/store/runtime 等）；运行清单见
 
 ---
 
-## 六、设计细节与工程取舍
+## 五、设计细节与工程取舍
 
 完整推演见 [docs/design-notes.md](docs/design-notes.md)，此处只留关键决定。
 
@@ -184,7 +184,7 @@ relationship/channel/voice/model/store/runtime 等）；运行清单见
 
 ---
 
-## 七、技术栈与依赖清单
+## 六、技术栈与依赖清单
 
 | 层 | 技术 | 版本约束 |
 |---|---|---|
@@ -200,7 +200,7 @@ relationship/channel/voice/model/store/runtime 等）；运行清单见
 
 ---
 
-## 八、安装与部署
+## 七、安装与部署
 
 ### 8.1 环境要求
 
@@ -265,10 +265,10 @@ GitHub Release 会把非 ASCII 的资产名转写成 `Ondra-<版本>-<架构>.ap
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| macOS（通用二进制） | `Ondra-3.0.0-alpha-macos-universal.dmg` | Intel 与 Apple Silicon 同一个包 |
-| Windows（x64） | `Ondra-<tag>-windows-x64.zip` | 解压后运行 `ondra.exe`，必须整目录解压。导入导出 / 打开目录走系统文件面板（PowerShell + WinForms，中文路径 UTF-8 解码） |
+| macOS（Apple Silicon） | `Ondra-3.0.0-alpha.23-macos-arm64.dmg` | 解压 `.zip` 得到的 `.app` 功能相同 |
+| Windows（x64） | `Ondra-3.0.0-alpha.23-windows-x64.zip` | 解压后运行 `ondra.exe`，必须整目录解压。导入导出 / 打开目录走系统文件面板（PowerShell + WinForms，中文路径 UTF-8 解码） |
    | 轮次取消 | `stop`/插话走内核命令 `/cancel-turn`（ondra-turn-control 插件）：正常生成中立即中断且连接保持；模型 API 失联等无法中断的场景自动退回内核重启（上下文由 resume 保留） |
-| Android | `Ondra-3.0.0-alpha-android-arm64.apk` | 常规手机；`-universal.apk` 含 32 位与模拟器 |
+| Android | `Ondra-3.0.0-alpha.23-android-arm64.apk` | 常规手机；`-universal.apk` 含 32 位与模拟器 |
 
 校验：`shasum -a 256 -c SHA256SUMS.txt`。三个包都没有正式签名，首次打开按发行版说明处理系统拦截。
 
@@ -508,9 +508,43 @@ Ondra/
 
 ---
 
+### 15.5 多端功能对等表（内核复刻后的证据口径）
+
+下表按《空谷·会话内核复刻开发手册》§15.5 记录**当前本地工作区**的证据口径。✓ 表示本轮复刻中有真实命令或端上记录；「未复验」表示本轮没有真机/模拟器证据，不能当作新增验证结论。
+
+| 功能 | macOS | Windows | Linux | Android | iOS | OHOS | Web |
+|---|---|---|---|---|---|---|---|
+| 对话 | ✓ 真实 App 可见窗口 + 真实回复 | 未复验 | 未复验 | 未复验 | 未复验（远程路径已有单测） | 未复验 | 未复验（R3 真实 `dsh web` 单测通过） |
+| 插件 | ✓ 28/28 插件/内核集成 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 |
+| 终端工具 | ✓ 受控执行 + 沙箱档位测试 | 未复验 | 未复验 | 未复验 | ✗ 本轮无端上证据 | ✗ 本轮无端上证据 | ✗ 本轮无端上证据 |
+| 本地模型 | ✓ `local-qwen / qwen3-coder-next` 真跑 | 未复验 | 未复验 | ✗ 无本地子进程 | ✗ 无本地子进程 | ✗ 无本地子进程 | ✗ 无本地子进程 |
+| 附件 | ✓ 单测覆盖 base64/拒绝无效附件 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 |
+| 分享 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 | ✗ 本轮无端上证据 | 未复验 |
+| 自动更新 | 未复验（本任务不下载发布包） | 未复验 | 未复验 | 未复验 | ✗ 本轮无端上证据 | ✗ 本轮无端上证据 | 未复验 |
+
+注：本轮只以本地 macOS 实跑与真实内核探针作为新增证据，Windows / Android / iOS / Web 的历史发布状态不因本表自动升级。
+
+
+---
+
 ## 十六、更新日志
 
 遵循 Keep a Changelog 与语义化版本。
+
+### [3.0.0-alpha.23] - 2026-11-29
+
+- 新增：R3 远程内核传输（`remote_transport`），iOS 与「手机遥控电脑」可用；浏览器端如实报不支持。
+- 新增：本地模型预热链路（`ModelWarmupController` + `tool/warmup.mjs`），规避首个会话的冷启动等待。
+- 新增：平台能力探测（`OndraPlatformCapabilities`），内嵌浏览器等宿主能力不再散落 `Platform.is*`。
+- 新增：装配期安全实现审计（`tool/runtime_security.mjs`），`[dsh-purge]` 覆盖的沙箱/审批/权限文件自动恢复。
+- 新增：调试探针（`debug_chat_probe`）与多端构建证据（`docs/kernel-replication-evidence.md`）。
+- 新增：`docs/features.md` 功能/许可/降级登记，`docs/decisions/D-001`～`D-010` 决策记录，`PROGRESS.md` 阶段状态。
+- 修复：`Toast` 浮层 `Timer` 未随部件释放而取消（dispose 泄漏）。
+- 修复：`en.json` 残留「系统钥匙串」孤儿键，与实际「本机凭据文件」文案不一致。
+- 测试：桌面用例改用 `TargetPlatformVariant`，不再改写 `debugDefaultTargetPlatformOverride`（Flutter 3.50 foundation 不变量）。
+- 测试：`flutter test` 589 项通过（4 项跳过）、`flutter analyze` 无问题；Node 套件 25 项通过。
+
+---
 
 ### [3.0.0-alpha.22] - 2026-11-18
 
@@ -585,18 +619,18 @@ Copyright © 2024-2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / M
 
 完整清单、字体限制说明与商标条款见 [NOTICE](NOTICE)。
 
-## 15.5 多端功能对等表（内核复刻后的证据口径）
+---
 
-下表按《空谷·会话内核复刻开发手册》§15.5 记录**当前本地工作区**的证据口径。✓ 表示本轮复刻中有真实命令或端上记录；「未复验」表示本轮没有真机/模拟器证据，不能当作新增验证结论。
+## 相关文件
 
-| 功能 | macOS | Windows | Linux | Android | iOS | OHOS | Web |
-|---|---|---|---|---|---|---|---|
-| 对话 | ✓ 真实 App 可见窗口 + 真实回复 | 未复验 | 未复验 | 未复验 | 未复验（远程路径已有单测） | 未复验 | 未复验（R3 真实 `dsh web` 单测通过） |
-| 插件 | ✓ 28/28 插件/内核集成 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 |
-| 终端工具 | ✓ 受控执行 + 沙箱档位测试 | 未复验 | 未复验 | 未复验 | ✗ 本轮无端上证据 | ✗ 本轮无端上证据 | ✗ 本轮无端上证据 |
-| 本地模型 | ✓ `local-qwen / qwen3-coder-next` 真跑 | 未复验 | 未复验 | ✗ 无本地子进程 | ✗ 无本地子进程 | ✗ 无本地子进程 | ✗ 无本地子进程 |
-| 附件 | ✓ 单测覆盖 base64/拒绝无效附件 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 |
-| 分享 | 未复验 | 未复验 | 未复验 | 未复验 | 未复验 | ✗ 本轮无端上证据 | 未复验 |
-| 自动更新 | 未复验（本任务不下载发布包） | 未复验 | 未复验 | 未复验 | ✗ 本轮无端上证据 | ✗ 本轮无端上证据 | 未复验 |
-
-注：本轮只以本地 macOS 实跑与真实内核探针作为新增证据，Windows / Android / iOS / Web 的历史发布状态不因本表自动升级。
+- 平台支持矩阵：[`docs/platforms.md`](./docs/platforms.md)
+- 功能清单：[`docs/features.md`](./docs/features.md)
+- 设计札记：[`docs/design-notes.md`](./docs/design-notes.md)
+- 内核复刻证据：[`docs/kernel-replication-evidence.md`](./docs/kernel-replication-evidence.md)
+- 架构决策记录（D-001 起，共 10 条）：[`docs/decisions/D-001.md`](./docs/decisions/D-001.md)
+- 三平台场景审计：[`docs/audits/2026-11-22-three-platform-scenario-audit.md`](./docs/audits/2026-11-22-three-platform-scenario-audit.md)
+- 进度：[`PROGRESS.md`](./PROGRESS.md)
+- 参与贡献：[`CONTRIBUTING.md`](./CONTRIBUTING.md) · 贡献者名单：[`CONTRIBUTORS.md`](./CONTRIBUTORS.md)
+- 行为准则：[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) · 安全策略：[`SECURITY.md`](./SECURITY.md)
+- 许可分层路由：[`LICENSING.md`](./LICENSING.md) · 第三方组件：[`NOTICE`](./NOTICE)
+- English version: [`README_EN.md`](./README_EN.md)

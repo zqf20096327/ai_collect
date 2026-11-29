@@ -1,14 +1,14 @@
 # Notolog Editor
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/notolog/notolog-editor/main/docs/assets/notolog-logo-blue.png" alt="Notolog Markdown Editor" width="72" height="72" /><br/>
+<img src="https://raw.githubusercontent.com/notolog/notolog/main/docs/assets/notolog-logo-blue.png" alt="Notolog Markdown Editor" width="72" height="72" /><br/>
 </p>
 
-[![PyPI - Version](https://img.shields.io/pypi/v/notolog)](https://pypi.org/project/notolog/) [![Conda Version](https://img.shields.io/conda/vn/conda-forge/notolog?logo=anaconda&logoColor=green)](https://anaconda.org/conda-forge/notolog) [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/notolog)](https://pypi.org/project/notolog/) [![GitHub License](https://img.shields.io/github/license/notolog/notolog-editor?color=yellow)](https://github.com/notolog/notolog-editor/blob/main/LICENSE) [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/notolog/notolog-editor/tests.yaml?color=green)](https://github.com/notolog/notolog-editor/actions/workflows/tests.yaml) [![PyPI - Downloads](https://img.shields.io/pypi/dm/notolog)](https://pypistats.org/packages/notolog) [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/notolog)](https://anaconda.org/conda-forge/notolog)
+[![PyPI - Version](https://img.shields.io/pypi/v/notolog)](https://pypi.org/project/notolog/) [![Conda Version](https://img.shields.io/conda/vn/conda-forge/notolog?logo=anaconda&logoColor=green)](https://anaconda.org/conda-forge/notolog) [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/notolog)](https://pypi.org/project/notolog/) [![GitHub License](https://img.shields.io/github/license/notolog/notolog?color=yellow)](https://github.com/notolog/notolog/blob/main/LICENSE) [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/notolog/notolog/tests.yaml?color=green)](https://github.com/notolog/notolog/actions/workflows/tests.yaml) [![PyPI - Downloads](https://img.shields.io/pypi/dm/notolog)](https://pypistats.org/packages/notolog) [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/notolog)](https://anaconda.org/conda-forge/notolog)
 
 Notolog is an open-source Markdown editor built with Python and PySide6, featuring AI-powered assistance and local-first privacy.
 
-📖 **[Documentation](https://notolog.app)** | 🪲 **[Report Issues](https://github.com/notolog/notolog-editor/issues)** | 💡 **[Request Features](https://github.com/notolog/notolog-editor/discussions)** | 💬 **[Discussions](https://github.com/notolog/notolog-editor/discussions)**
+📖 **[Documentation](https://notolog.app)** | 🪲 **[Report Issues](https://github.com/notolog/notolog/issues)** | 💡 **[Request Features](https://github.com/notolog/notolog/discussions)** | 💬 **[Discussions](https://github.com/notolog/notolog/discussions)**
 
 ---
 
@@ -37,12 +37,12 @@ pip install "notolog[tts]"
 conda install notolog -c conda-forge
 ```
 
-**Ubuntu/Debian:** Download from [notolog-debian releases](https://github.com/notolog/notolog-debian/releases/latest)
+**Ubuntu/Debian:** Download from [notolog-deb releases](https://github.com/notolog/notolog-deb/releases/latest)
 
 **From source:**
 ```sh
-git clone https://github.com/notolog/notolog-editor.git
-cd notolog-editor
+git clone https://github.com/notolog/notolog.git
+cd notolog
 python3 -m venv notolog_env && source notolog_env/bin/activate
 pip install .
 python -m notolog.app
@@ -51,7 +51,7 @@ python -m notolog.app
 
 ---
 
-![Notolog - Python Markdown Editor - UI Example](https://raw.githubusercontent.com/notolog/notolog-editor/main/docs/assets/images/ui/notolog-ui-example.png)
+![Notolog - Python Markdown Editor - UI Example](https://raw.githubusercontent.com/notolog/notolog/main/docs/assets/images/ui/notolog-ui-example.png)
 
 ## Features
 
@@ -105,14 +105,14 @@ with play, pause, and stop controls.
 For pip installations, install audio support with `pip install "notolog[tts]"`.
 The compatible runtime and models require separate downloads.
 
-See the [Text-to-Speech Guide](https://github.com/notolog/notolog-editor/blob/main/docs/text-to-speech.md) for setup, supported languages, and troubleshooting.
+See the [Text-to-Speech Guide](https://github.com/notolog/notolog/blob/main/docs/text-to-speech.md) for setup, supported languages, and troubleshooting.
 
 
 ## Development
 
 ```sh
-git clone https://github.com/notolog/notolog-editor.git
-cd notolog-editor
+git clone https://github.com/notolog/notolog.git
+cd notolog
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
 python -m notolog.app
@@ -124,14 +124,14 @@ python dev_install.py test
 python -m pytest
 ```
 
-See [CONTRIBUTING.md](https://github.com/notolog/notolog-editor/blob/main/CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](https://github.com/notolog/notolog/blob/main/CONTRIBUTING.md) for guidelines.
 
 
 ## License
 
-Notolog is open-source software licensed under the [MIT License](https://github.com/notolog/notolog-editor/blob/main/LICENSE).
+Notolog is open-source software licensed under the [MIT License](https://github.com/notolog/notolog/blob/main/LICENSE).
 
-This project uses third-party libraries, each subject to its own license. See [ThirdPartyNotices.md](https://github.com/notolog/notolog-editor/blob/main/ThirdPartyNotices.md) for details.
+This project uses third-party libraries, each subject to its own license. See [ThirdPartyNotices.md](https://github.com/notolog/notolog/blob/main/ThirdPartyNotices.md) for details.
 
 
 ## Security
@@ -142,7 +142,7 @@ Notolog prioritizes data protection and user privacy:
 - **Auto-Save**: Changes are saved automatically to prevent data loss.
 - **Privacy**: Notolog's own code has no telemetry or tracking. Local inference options are available.
 
-For vulnerability reporting, see [SECURITY.md](https://github.com/notolog/notolog-editor/blob/main/SECURITY.md).
+For vulnerability reporting, see [SECURITY.md](https://github.com/notolog/notolog/blob/main/SECURITY.md).
 
 
 ## Disclaimers
@@ -154,7 +154,7 @@ This project integrates third-party AI services and libraries:
 - **OpenAI API**: Users are required to supply their own API keys and adhere to OpenAI's applicable terms, policies, and [API documentation](https://platform.openai.com/docs/api-reference).
 - **ONNX Runtime GenAI**: Used for local ONNX model inference. More info: [onnxruntime-genai](https://github.com/microsoft/onnxruntime-genai)
 - **llama.cpp**: Used for local GGUF model inference via [llama-cpp-python](https://github.com/abetlen/llama-cpp-python).
-- **NVIDIA NeMo-Speech.cpp and MagpieTTS**: Used for local speech synthesis. See [Text-to-Speech third-party notices](https://github.com/notolog/notolog-editor/blob/main/ThirdPartyNotices.md#text-to-speech) for runtime, model, and audio-library licenses.
+- **NVIDIA NeMo-Speech.cpp and MagpieTTS**: Used for local speech synthesis. See [Text-to-Speech third-party notices](https://github.com/notolog/notolog/blob/main/ThirdPartyNotices.md#text-to-speech) for runtime, model, and audio-library licenses.
 
 *Notolog is developed independently and is not affiliated with or endorsed by these organizations or projects.*
 
@@ -166,7 +166,7 @@ This project integrates third-party AI services and libraries:
 
 ---
 
-⭐ If you find Notolog useful, please consider giving it a star on [GitHub](https://github.com/notolog/notolog-editor)!
+⭐ If you find Notolog useful, please consider giving it a star on [GitHub](https://github.com/notolog/notolog)!
 
 ---
 _This README.md file has been crafted and edited using Notolog Editor._

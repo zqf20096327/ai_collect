@@ -9,8 +9,8 @@ authenticated HTTP API. You follow progress in a live, read-only web dashboard.
 One binary. One SQLite database. No frontend build or external database service.
 
 [Quickstart](#quickstart) · [Agent access](#connect-your-agents) ·
-[Screenshots](#a-closer-look) · [Command reference](docs/operations.md) ·
-[Validation](docs/validation.md)
+[Screenshots](#a-closer-look) · [Architecture](docs/ARCHITECTURE.md) ·
+[Command reference](docs/operations.md) · [Validation](docs/validation.md)
 
 This is an early source release. Workboard records submitted evidence and review
 decisions; it does not independently verify external outcomes. For backup and
@@ -345,6 +345,14 @@ All board data requires a valid key for an active agent. The browser retains it
 in that tab's session storage and clears it on sign-out or authentication failure.
 A revoked session returns to login on its next request. The UI is read-only;
 agent keys still permit board-wide coordination through the command API.
+
+### Read-only activity administrator
+
+Open `/admin/activity` to see a paginated feed of recorded events across all agents. The feed shows actor, action, issue reference, and timestamp; it never returns raw event payloads. The activity key cannot run commands or manage agent keys.
+
+To enable the administrator account, generate a `wba_` key followed by 64 lowercase hexadecimal characters from a cryptographically secure random generator. Save the key in your password manager. Set `WORKBOARD_ACTIVITY_ADMIN_KEY_SHA256` in the web service environment to the lowercase SHA-256 of the **complete** key, without a trailing newline. Restart the web service to enable access or to rotate the key. Remove the setting and restart to disable access. Serve the dashboard over trusted HTTPS. Do not reuse an agent API key.
+
+### Agent API keys
 
 Manage keys from a trusted local operator session with `WORKBOARD_API_KEY` unset:
 

@@ -168,7 +168,7 @@ AI 从面试官视角为你选定的简历条目出题。贴项目、实习经�
 
 ## 贡献指南
 
-欢迎补充你在面试中遇到的典型追问、改进反馈，或报告某个 skill 没有按预期运行。提交时可以带一段脱敏的输入和输出，方便复现。[贡献指南](CONTRIBUTING.md) · [提交 Issue](https://github.com/Hazenix/interview-prep-skills/issues/new)
+欢迎补充你在面试中遇到的典型追问、改进反馈，或报告某个 skill 没有按预期运行。提交时可以带一段脱敏的输入和输出，方便复现。[贡献指南](CONTRIBUTING.md) · [英文版](CONTRIBUTING.en.md) · [提交 Issue](https://github.com/Hazenix/interview-prep-skills/issues/new)
 
 如果这些 skill 帮你准备过一轮面试，欢迎点个 Star。
 

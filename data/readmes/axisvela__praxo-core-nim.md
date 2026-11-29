@@ -1,93 +1,41 @@
 # PRAXO-CORE for Nim
 
-PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Nim Core with source tag `nim/v0.8.0`. It passes all eleven shared vector groups with `Nim 2.2.12` and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool-call parsing, and opt-in agent tool selection, PII redaction, structured output, call limits, and human-in-the-loop interrupts. Vector coverage does not establish full Core parity or production readiness.
+PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its
+native Nim Core with source tag `nim/v0.9.0`. It passes all eleven shared vector
+groups with `Nim 2.2.12` and includes the native agent loop, context compaction,
+memory store, path policy, checkpoint allowlist, tool-call parsing, and opt-in
+agent tool selection, PII redaction, structured output, call limits, and
+human-in-the-loop interrupts. Vector coverage does not establish full Core
+parity or production readiness.
 
-## At a glance
+The Core does not call Go or another language runtime. It includes an optional
+OpenAI-compatible, Anthropic, and Gemini model adapters, plus a JSON-Lines
+process plugin host that binds the C Core.
 
-| Field | Value |
-| --- | --- |
-| Package | `praxo_core` |
-| Registry | [Nimble/nim-lang packages (unverified)](https://github.com/axisvela/praxo-core-nim) |
-| Build | Source checkout: language/nim (see README build instructions) |
-| Source version | `0.8.0` |
-| Published version | not published |
-| Publication status | split repository v0.8.0 tagged; Nimble/nimpkgs re-crawl pending |
-| Canonical source tag | [`nim/v0.8.0`](https://github.com/axisvela/praxo-core/tree/nim/v0.8.0) |
-| Tier | Core |
-| Contract | `SPEC_VERSION` `0.2.0` |
-| Documentation | https://axisvela.github.io/praxo-core/languages/nim/ |
-| License | MIT |
+PRAXO-CORE (also written praxocore) provides an embeddable, MIT-licensed agent framework for Nim, with tool calling, policy hooks, human-in-the-loop approval, checkpoints, and execution events. Use the language-specific scope and verification evidence below; a package listing does not establish Go feature parity or production readiness.
 
-## Highlights
+## Registry and Coding-Agent Entry
 
-- OpenAI-compatible model: native
-- Anthropic model: native
-- Gemini model: native
-- MCP client: native (transport seam)
-- Harmovela sink: native
-- OpenTelemetry sink: native (transport seam)
-- Subagent delegation: native (synchronous seam)
-- Retriever: native
+- Get started, prerequisites, and installation: [language documentation](https://axisvela.github.io/praxo-core/languages/nim/)
+- [Examples](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples): runnable language-specific examples; see each README for prerequisites and verification.
+- [Scenario tutorials](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial): read the scope and validation status; source is not portfolio acceptance.
+- Reference applications: no language-specific accepted end-to-end application recorded; see the [tutorial catalog](https://axisvela.github.io/praxo-core/getting-started/tutorial-catalog/).
+- Registry introduction: [REGISTRY.md](https://github.com/axisvela/praxo-core/blob/main/language/nim/REGISTRY.md)
+- Machine-readable entry: [llms.txt](https://github.com/axisvela/praxo-core/blob/main/language/nim/llms.txt) and [llms.md](https://github.com/axisvela/praxo-core/blob/main/language/nim/llms.md)
+- Coding-agent contract: [docs/getting-started/coding-agents.md](https://github.com/axisvela/praxo-core/blob/main/docs/getting-started/coding-agents.md)
+- Registry: [Nimble/nim-lang packages (unverified)](https://github.com/axisvela/praxo-core-nim)
+- Community: [X](https://x.com/axisvela) · [Weibo](https://weibo.com/u/1936025761) · [LinkedIn](https://www.linkedin.com/company/axisvela/) · [Facebook](https://www.facebook.com/profile.php?id=61596905732406) · [YouTube](https://www.youtube.com/@axisvela) · [Discord](https://discord.com/channels/1575163993767809064/1575164343148875977) · [GitHub Discussions](https://github.com/axisvela/praxo-core/discussions) · [GitHub Issues](https://github.com/axisvela/praxo-core/issues) · [Documentation](https://axisvela.github.io/praxo-core/) · [Architect](https://axisvela.architect.pub)
 
-## Quick start
+## Install
 
-No published package is available. Follow the source build instructions in [`language/nim/README.md`](https://github.com/axisvela/praxo-core/blob/main/language/nim/README.md).
+The split source repository is `axisvela/praxo-core-nim`. Registry crawler
+completion and Nimble publication are unverified. Use the source checkout at
+`language/nim` and the build instructions below rather than assuming a registry
+package is available.
 
-## What's included
+## Build And Test
 
-| Capability | Status | Detail |
-| --- | --- | --- |
-| OpenAI-compatible model | native | `praxo/adapters/openai_compatible`; SSE streaming reassembly |
-| Anthropic model | native | `newAnthropicCompatible`; injectable transport; `generateStream` reassembles Anthropic SSE |
-| Gemini model | native | `newGeminiCompatible`; injectable transport; `generateStream` reassembles Gemini SSE |
-| MCP client | native (transport seam) | `praxo/adapters/mcp`; caller supplies transport |
-| Harmovela sink | native | `newHarmovelaSink` |
-| OpenTelemetry sink | native (transport seam) | `newOtelSink`; caller supplies OTLP/HTTP transport |
-| Subagent delegation | native (synchronous seam) | `subagentRun`; no asynchronous manager |
-| Retriever | native | `Document`, `Retriever`, `FuncRetriever`, `retrieveDocuments` |
-
-## Examples
-
-Runnable examples live under [`language/nim/examples`](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples).
-
-| Example | What it shows |
-| --- | --- |
-| [advanced-delegation](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/advanced-delegation) | This example shows an application-level parent/child agent pattern combined with six governance negative checks. |
-| [checkpoint](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/checkpoint) | This example uses the Nim Core checkpoint allowlist for a registered payload round trip. |
-| [consumer](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/consumer) | This starter uses a deterministic model and an in-memory tool. It does not use the network or a model service. Run it from the repository root: |
-| [event-sink](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/event-sink) | This example uses Nim Core sink composition to fan out events and filter the tool-only stream. |
-| [hitl](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/hitl) | This example demonstrates a write tool that requires human approval: |
-| [identity-policy](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, role-mismatched, and tenant-mismatched actions. |
-| [live-model](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/live-model) | This example connects the Nim Core to an OpenAI-compatible endpoint through `newOpenAICompatible`, registers a `get_time(zone)` tool with a small JSON Schema, and restricts the... |
-| [mcp](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/mcp) | This example uses a caller-owned in-process transport with the Nim MCP client. |
-| [provider-fallback](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |
-| [representative-chain](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/representative-chain) | This deterministic example exercises the same application seams as the Go representative chain without a live provider: |
-| [retry](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/retry) | This example retries a transient failure with a bounded attempt count and keeps the exhausted failure state. |
-| [service](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/service) | This example defines a transport-neutral request handler with health, principal, and run cases. |
-| [session-checkpoint](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/session-checkpoint) | This example saves and restores a conversation history across two agent turns. It uses the Nim Core `Session`, `runAgent`, and `messageWire` APIs with the checkpoint allowlist f... |
-| [streaming](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/streaming) | This example accumulates streamed chunks and checks that they reconstruct the final output. |
-| [structured-output](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples/structured-output) | This example validates a final JSON answer against a schema and rejects invalid output. |
-
-## Scenario Tutorials
-
-Scenario-oriented tutorials live under `language/nim/Tutorial`. Planning context: [Tutorial Plan](https://axisvela.github.io/praxo-core/getting-started/tutorial-plan/), [100 candidate agent scenarios](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), and [Tutorial Catalog](https://axisvela.github.io/praxo-core/getting-started/tutorial-catalog/).
-
-| Path | What it shows |
-| --- | --- |
-| [Tutorial](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial) | - [Maintenance Triage (IN-01)](https://github.com/axisvela/praxo-core/blob/main/language/nim/Tutorial/maintenance-triage/README.md): source Nim Core, fixed sensor telemetry and a review-only work-order draft; no device control or validated failure prediction. |
-| [cold-chain](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/cold-chain) | Computes fixed temperature excursions and drafts a review-only transfer. No refrigeration change or clinical cargo guarantee. |
-| [irrigation-plan](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/irrigation-plan) | Reads fixed soil and weather observations and drafts a bounded irrigation request. No valve, drone or actuator operation. |
-| [leak-localization](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/leak-localization) | Ranks fixed pressure anomalies and drafts a review-only inspection. No valve isolation or field dispatch. |
-| [livestock-monitor](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/livestock-monitor) | Summarizes fixed animal observations and drafts a review request. No veterinary diagnosis, isolation or feeding control. |
-| [maintenance-triage](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/maintenance-triage) | A bounded first slice of [IN-01](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), not a predictive-maintenance model. It reads fixed sensor telemetry for one device, marks the indicator elevated, and drafts a review-only work order. This uses the source Nim Core; no network, credentials or packages beyond Nim and a C compiler are required. |
-
-## Reference Applications
-
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/roadmap/#reference-application-portfolio).
-
-## Verify
-
-Run the checks from `language/nim`:
+From the repository root with Nim and a C compiler on `PATH`:
 
 ```bash
 python language/nim/api-snapshot.py --check
@@ -97,7 +45,220 @@ nim c --path:language/nim/src --hints:off --out:build/praxo-nim-tests.exe langua
 ./build/praxo-nim-tests.exe
 ```
 
-This mirror contains the language source and the shared `spec/` vectors, so the implementation can be built and tested here. See [`language/nim/README.md`](https://github.com/axisvela/praxo-core/blob/main/language/nim/README.md) for the exact commands. The monorepo CI runs conformance, API snapshot, and native tests for this implementation.
+On Linux omit the `.exe` suffix. The complete local environment procedure,
+including manual Nim and MinGW installation, is in [SETUP.md](SETUP.md).
+
+## API
+
+```nim
+import praxo
+
+let call = parseToolCall("""<tool_call name="echo">{"text":"hi"}</tool_call>""")
+assert call.isSome
+assert call.get().name == "echo"
+
+let schema = parseJsonText("""{"type":"string","pattern":"^a+$"}""")
+assert validateSchema(schema, %"aaa").len == 0
+```
+
+Consumers can connect a synchronous model implementation with a closure:
+
+```nim
+let model = callbackModel(proc(request: Request): Response =
+  return newResponse(newMessageAssistant("Hello"))
+)
+let result = runAgent(newAgentOptions(model), newSession("s1"), "Hi")
+```
+
+The callback receives the current messages and tool specifications on each
+step. It returns a response including any tool calls and usage. Catchable
+errors propagate through the agent and can trigger `fallbackModel`.
+
+For an OpenAI-compatible endpoint, use the adapter:
+
+```nim
+let adapter = newOpenAICompatible(
+  baseUrl = "https://api.openai.com/v1",
+  model = "gpt-4o-mini",
+  apiKey = getEnv("PRAXO_API_KEY"),
+)
+let model = openaiModel(adapter)
+let result = runAgent(newAgentOptions(model), newSession("s1"), "Hi")
+```
+
+The adapter maps tool calls, usage, and `tool_choice`. It accepts an injected
+`Transport` for deterministic tests. `generateStream` sets `stream: true`,
+parses SSE, reassembles content, fragmented tool calls, usage, and
+`finish_reason`, and calls the delta callback. Inject `streamTransport` returning
+raw SSE text; set `options.onDelta` to use it through the agent.
+
+Set `options.toolSelection = some(toolSelection(@["echo"]))` (import
+`std/options`) to advertise only selected tools and reject calls to other
+registered tools with `AGENT_TOOL_NOT_SELECTED`. An empty selection denies all
+tools; leaving the option unset advertises and permits all registered tools.
+
+Set `options.pii = true` to redact message content and text blocks sent to the
+model and recursively redact string values in tool results. The existing PII
+helper covers email, SSN, credit card, and US-style phone patterns; it is not a complete privacy
+filter. Tool arguments, events, and final output are not redacted. Original
+session messages are not modified.
+
+Set `options.structuredOutput = some(structuredOutput(schema, maxRepairs, repairer))`
+to validate the final output and optionally repair it using the existing helper.
+Invalid output fails with `AGENT_STRUCTURED_OUTPUT` rather than completing.
+The optional repairer is a synchronous closure and is not a model call.
+
+Set `options.modelCallLimit` and `options.toolCallLimit` to positive values to
+limit calls per run. Zero or negative values leave the corresponding limit
+unbounded. Limits are checked before invoking the model or tool and reset for
+each run; a fallback model counts as one agent model call.
+
+Policy hooks receive the full `Action` (`kind`, `sessionId`, `toolName`,
+`arguments`) and return `newDecision(...)`. The agent authorizes
+`model.generate`, the original `tool.invoke`, and any edited or
+middleware-modified tool call before it runs.
+
+Set `options.interruptOn = @["write_note"]` to require human approval for named
+tools. `options.onInterruptDecision` receives an `Interrupt` (`runId`,
+`sessionId`, `call`) and returns an `InterruptDecision` with
+`INTERRUPT_APPROVE`, `INTERRUPT_EDIT`, `INTERRUPT_REJECT`, or
+`INTERRUPT_RESPOND`. `approve` continues; `edit` replaces arguments and
+reauthorizes them; `reject` raises `AGENT_APPROVAL_DENIED` with the reason;
+`respond` skips the tool and uses the response as the tool result. If no handler
+is configured, the run fails with `AGENT_INTERRUPT_UNHANDLED` before a
+`tool.interrupt` event is emitted. Unknown actions and `edit` without arguments
+fail with `AGENT_INTERRUPT_DECISION_INVALID`. `options.onInterrupt` is a boolean
+approval fallback; the decision handler takes precedence. Middleware in
+`options.middleware` runs after the initial policy and before the interrupt
+check.
+
+A runnable approval example is in [`language/go/examples/hitl/`](language/go/examples/hitl/).
+
+Public declarations are inventoried in [`api/0.5.0.txt`](api/0.5.0.txt).
+
+## Representative Flows
+
+- [Representative chain](language/go/examples/representative-chain/): deterministic MCP
+  record, final-argument authorization, child delegation, OTel/Harmovela events,
+  and an edited denial with zero effects.
+- [Advanced delegation](language/go/examples/advanced-delegation/): application-level
+  parent/child scope plus six governance negative checks.
+
+## Anthropic and Gemini Adapters
+
+`newAnthropicCompatible` and `newGeminiCompatible` provide native model adapters
+for the Messages and generateContent APIs. Both accept an injected transport for
+deterministic tests. `generateStream` reassembles Anthropic and Gemini SSE through
+`streamTransport`.
+
+```nim
+let claude = newAnthropicCompatible("https://api.anthropic.com", "claude-sonnet-4-5", apiKey = "ak")
+let gemini = newGeminiCompatible("https://generativelanguage.googleapis.com", "gemini-2.5-pro", apiKey = "gk")
+```
+
+## Harmovela Event Sink
+
+`newHarmovelaSink` implements the event sink seam and posts to
+`{baseUrl}/events`.
+
+```nim
+let events = newHarmovelaSink(
+  baseUrl = "http://127.0.0.1:8790/aep/api",
+  source = "praxo-core",
+)
+options.events = events
+```
+
+It accepts an injected `HarmovelaTransport` and `HarmovelaClock` for
+deterministic tests. A 2xx status is success; other statuses raise
+`HARMOVELA_HTTP` with a bounded body. The sink adds no authentication, retries,
+buffering, ordering, or exactly-once delivery. Use HTTPS and filter sensitive
+event data first.
+
+## OpenTelemetry, Retriever, and Delegation Seams
+
+`newOtelSink` maps Core events to OTLP/HTTP spans through an injected
+`OtelTransport`. Event data is excluded unless its keys are listed in
+`allowedDataKeys`. Trace and span IDs are deterministic; non-2xx responses raise
+`OTEL_HTTP` with a bounded body.
+
+```nim
+let otel = newOtelSink(
+  endpoint = "http://127.0.0.1:4318/v1/traces",
+  allowedDataKeys = @["name"],
+)
+options.events = otel
+```
+
+`retrieveDocuments` validates a negative limit with `RETRIEVER_INVALID` and
+calls a `Retriever` proc. `FuncRetriever` wraps the same proc.
+
+```nim
+let retriever = newFuncRetriever(proc(query: string, limit: int): seq[Document] =
+  @[newDocument("doc-1", query)])
+let documents = retrieveDocuments(retriever.retrieve, "query", 5)
+```
+
+`subagentRun` invokes a `SubagentRunner` synchronously and returns a terminal
+`SubagentTask` with `completed` or `failed` status. A `PraxoError` code is
+preserved in `task.error`; an empty parent session or agent ID raises
+`SUBAGENT_INVALID`.
+
+```nim
+let task = subagentRun(proc(request: SubagentRequest): SubagentResult =
+  newSubagentResult(output = "done"),
+  newSubagentRequest("parent", "child", "prompt"))
+```
+
+## Current Limits
+
+- Verified with `Nim 2.2.12` and MSYS2 `gcc 15.2.0` on Windows. Other Nim
+  releases and other C compilers are not verified; Linux CI runs the same suite.
+- JSON uses `std/json`. Invalid JSON and trailing data are rejected. Duplicate
+  object keys are not a declared vector and should not be treated as a security
+  boundary.
+- Schema patterns support a bounded subset (anchors, literals, `.`, character
+  classes, `\d`, `\w`, `\s`, and `*`, `+`, `?`). Unsupported constructs are
+  rejected by the subset matcher; the Core does not link PCRE at runtime.
+- Tool calls cover canonical JSON, XML-style, dotted tags, and dotted plain
+  lines. Generated call IDs are not provided. Markup stripping is not an
+  authorization control or sanitizer.
+- Run IDs combine process time, nanoseconds, and a process-local sequence. They
+  are not cross-process unique.
+- Path checks are lexical and confined by separator boundaries. They do not
+  resolve symlinks or replace operating-system sandboxing.
+- Provider adapters and streaming wire encodings are not part of this Core.
+
+The source is MIT; see [LICENSE](LICENSE). Nim, MinGW, and other toolchain
+components are separate projects, not vendored code.
+
+See [PUBLISHING.md](PUBLISHING.md) for the Nimble release flow, and
+[language policy](../../docs/contributing/language-policy.md),
+[parity inventory](../../spec/parity/nim.md), and
+[implementation support](../../docs/languages/support.md).
+
+
+## Tutorials and Reference Applications
+
+Language-specific scenario tutorials and reference applications for Nim.
+
+### Scenario Tutorials
+
+| Tutorial | What it shows |
+| --- | --- |
+| [cold-chain](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/cold-chain) | Computes fixed temperature excursions and drafts a review-only transfer. No refrigeration change or clinical cargo guarantee. |
+| [irrigation-plan](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/irrigation-plan) | Reads fixed soil and weather observations and drafts a bounded irrigation request. No valve, drone or actuator operation. |
+| [leak-localization](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/leak-localization) | Ranks fixed pressure anomalies and drafts a review-only inspection. No valve isolation or field dispatch. |
+| [livestock-monitor](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/livestock-monitor) | Summarizes fixed animal observations and drafts a review request. No veterinary diagnosis, isolation or feeding control. |
+| [maintenance-triage](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial/maintenance-triage) | A bounded first slice of [IN-01](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), not a predictive-maintenance model. It reads fixed sensor telemetry for... |
+
+Index: [language/nim/Tutorial](https://github.com/axisvela/praxo-core/tree/main/language/nim/Tutorial).
+
+### Reference Applications
+
+No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+
+Planning context: [Tutorial Plan](https://axisvela.github.io/praxo-core/getting-started/tutorial-plan/), [100 candidate agent scenarios](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), and [Tutorial Catalog](https://axisvela.github.io/praxo-core/getting-started/tutorial-catalog/). Chinese: [教程计划](https://axisvela.github.io/praxo-core/zh-CN/getting-started/tutorial-plan/), [候选场景](https://axisvela.github.io/praxo-core/zh-CN/getting-started/agent-scenarios/), [教程目录](https://axisvela.github.io/praxo-core/zh-CN/getting-started/tutorial-catalog/).
 
 ## Community
 
@@ -112,22 +273,3 @@ This mirror contains the language source and the shared `spec/` vectors, so the 
 - Documentation: <https://axisvela.github.io/praxo-core/>
 - Architect: <https://axisvela.architect.pub>
 
-## Repository layout
-
-- `language/nim/` — implementation source, tests, API snapshot, and examples
-- `spec/` — shared contract, vectors, and parity inventories
-- `LICENSE` — MIT license
-
-## Canonical source
-
-- Canonical source: https://github.com/axisvela/praxo-core/tree/main/language/nim
-- Registry introduction: `language/nim/REGISTRY.md`
-- Machine-readable entry: `language/nim/llms.txt` and `language/nim/llms.md`
-- Mirror repository: https://github.com/axisvela/praxo-core-nim
-- Release index: https://axisvela.github.io/praxo-core/languages/registry-status/
-
-This repository is a discovery mirror of the canonical Nim source. The monorepo remains the source of truth and the release workflow source. The mirror's `main` branch tracks current source, not a release snapshot. Source tags refer to the canonical monorepo and are not necessarily present in this mirror; syncing the branch does not publish mirror tags or registry packages.
-
-PRAXO-CORE is not a hosted model, workflow engine, identity provider, or safety controller. Do not infer exactly-once execution, complete sandbox isolation, production security certification, live-provider behavior, or physical safety from this package.
-
-MIT licensed.

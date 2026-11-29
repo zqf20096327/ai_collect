@@ -22,6 +22,7 @@
     <a href="#-development"><img src="https://img.shields.io/badge/Develop-🛠-orange?style=for-the-badge" alt="Develop"></a>
   </p>
   <p>
+    <a href="https://github.com/karamage/cc-harness-studio/actions/workflows/ci.yml"><img src="https://github.com/karamage/cc-harness-studio/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
     <img src="https://img.shields.io/badge/macOS-13%2B-000000?logo=apple&logoColor=white" alt="macOS 13+">
     <img src="https://img.shields.io/badge/Rust-Edition_2024-DEA584?logo=rust&logoColor=black" alt="Rust">
     <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19">
@@ -161,7 +162,7 @@ Building an autonomous AI coding system is not about writing one big Markdown fi
 
 ## 🚀 Installation
 
-### Download (macOS, Apple Silicon)
+### Download (macOS, Apple Silicon / Intel)
 
 Grab the latest build from **[GitHub Releases](https://github.com/karamage/cc-harness-studio/releases/latest)**:
 
@@ -170,6 +171,8 @@ Grab the latest build from **[GitHub Releases](https://github.com/karamage/cc-ha
 | `CC-Harness-Studio-<ver>-macos-arm64.dmg` | Native `.app` (drag into Applications) |
 | `CC-Harness-Studio-<ver>-macos-arm64.zip` | Same `.app`, zipped |
 | `cc-harness-studio-<ver>-macos-arm64.tar.gz` | Standalone CLI binary (`studio` / `check` / `compile` / `run`) |
+
+For Intel Macs, use the same files with `x86_64` in place of `arm64`.
 
 Release builds are signed with a Developer ID and notarized by Apple, so they open without Gatekeeper warnings.
 

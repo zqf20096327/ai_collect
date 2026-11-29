@@ -103,6 +103,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [You.com](https://you.com)  
    Leverage a personal AI search agent & customized recommendations with You.com's AI chatbot. Converse naturally and discover the power of AI. 
 
+- [Whizi](https://whizi.io)  
+   Chat with GPT, Claude, Gemini, Grok, DeepSeek and 280+ AI models in one app, with image and video generation, chat with files and deep research. Paid, with a free trial; on web, iOS and Android.
+
 ---
 
 ### 🎯 Productivity
@@ -622,6 +625,12 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [bugfree.ai](https://bugfree.ai/)  
    An advanced AI-powered platform designed to practice and prepare for system design and behavioral interviews, by combining a vast question library, detailed feedback, and interactive AI-powered mock interviews.
 
+- [CareerBldr](https://careerbldr.com)  
+   AI resume and cover letter builder that tailors your resume to each job description. Paid, from $9/mo with a 3-day free trial.
+
+- [Aethel](https://aethel.pro/practice)  
+   Free interview practice for developers and other roles: pick a role and level, answer, and get an instant check that quotes your own words, with optional AI feedback. No account needed.
+
 ---
 
 ### 📊 Data & Monitoring
@@ -762,12 +771,21 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Asyntai](https://asyntai.com)  
    AI chatbot for your website that answers visitors from your own pages, documents and products, captures leads, and hands the chat to a human when needed.
 
+- [Genaya](https://www.genaya.com)  
+   One app and one AI that run a service business: an AI receptionist for calls, texts and chats, plus scheduling, CRM, estimates, invoices and payments.
+
 ---
 
 ### 📱 Social Media Tools
 
 - [Postiz](https://postiz.com/)  
    Postiz offers everything you need to manage your social media posts, build an audience, capture leads, and grow your business.
+
+- [Tweenery](https://tweenery.com/)  
+   Tweenery is an AI agent that turns an idea or a post you like into a ready-to-post Instagram carousel or TikTok slideshow. Free plan available.
+
+- [SocialEcho](https://www.socialecho.net/)  
+   AI workspace for publishing, engagement, listening and analytics across 11 social platforms, including Instagram, TikTok, X, YouTube and LinkedIn.
 
 ---
 
@@ -789,6 +807,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [DataLab](https://www.datalab.to)  
    We train AI models for OCR, layout analysis, PDF to markdown, and more. They're state of the art, easy to use, and open source.
+
+- [MangaTranslate](https://www.mangatranslate.com/)  
+   OCR-based translation of manga, comics, images and PDFs, with batch processing, automatic typesetting and an online editor for reviewing dialogue and layout.
 
 ---
 
@@ -1052,6 +1073,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Meta Lingua](https://github.com/facebookresearch/lingua)  
    Meta Lingua: a lean, efficient, and easy-to-hack codebase to research LLMs.
 
+- [MartLLM](https://martllm.com/)  
+   One OpenAI- and Anthropic-compatible API for text, image, video, music and speech models from many providers.
+
 ---
 
 ### 📒 Libraries
@@ -1182,6 +1206,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [Scalekit](https://www.scalekit.com/)  
    AI agent integrations platform and MCP gateway that connects AI agents to 1,100+ apps and 55,000+ tools, with each call made on behalf of the end user, tools scoped per agent and every call logged.
+
+- [CorpusIQ](https://www.corpusiq.io/)  
+   Open-source MCP server that gives AI agents access to business data from Stripe, Google Analytics, Shopify, QuickBooks, HubSpot and other services.
 
 ---
 

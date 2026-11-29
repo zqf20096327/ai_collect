@@ -24,9 +24,10 @@
   <a href="https://github.com/taxueseek/argo/stargazers"><img alt="stars" src="https://img.shields.io/github/stars/taxueseek/argo?style=social"></a>
   <a href="https://www.npmjs.com/package/argo-search"><img alt="npm downloads" src="https://img.shields.io/npm/dm/argo-search?color=cb3837&label=npm%20downloads"></a>
   <a href="https://skills.sh/taxueseek/argo"><img alt="skills.sh" src="https://img.shields.io/badge/skills.sh-argo-black"></a>
+  <a href="https://glama.ai/mcp/servers/taxueseek/argo"><img alt="taxueseek/argo MCP server" src="https://glama.ai/mcp/servers/taxueseek/argo/badges/score.svg"></a>
   <img alt="license" src="https://img.shields.io/badge/license-Apache_2.0-blue">
   <img alt="python" src="https://img.shields.io/badge/python-3.9+-green">
-  <img alt="version" src="https://img.shields.io/badge/version-2.19.0-informational">
+  <img alt="version" src="https://img.shields.io/badge/version-2.20.0-informational">
   <img alt="engines" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftaxueseek%2Fargo%2Fmain%2Fassets%2Freadme%2Fcounts.json">
   <img alt="mcp" src="https://img.shields.io/badge/MCP-19%20tools-purple">
 </p>
@@ -34,8 +35,16 @@
 > **Part of the [taxueseek](https://github.com/taxueseek) skill suite**: [plainspoken-writing](https://github.com/taxueseek/plainspoken-writing) (AI-tone removal) · [session-digger](https://github.com/taxueseek/session-digger) (cross-agent memory) · [taxue-invest](https://github.com/taxueseek/taxue-invest) (investment research) · [taxueskills](https://github.com/taxueseek/taxueskills) (decision framework) · [taxue-creative-style](https://github.com/taxueseek/taxue-creative-style) (illustration styles) · [ime-lexicon](https://github.com/taxueseek/ime-lexicon) (IME lexicon toolkit).
 >
 > **DeepSeek Harness (DSH) plugins**: [plugin-fast-adapt](https://github.com/taxueseek/plugin-fast-adapt) (plugin upgrade checker) · [dsh-files](https://github.com/taxueseek/dsh-files) (folder upload &amp; document parsing) · [taxue-dsh-artisan](https://github.com/taxueseek/taxue-dsh-artisan) (visual creation) · [dsh-plugin-guard](https://github.com/taxueseek/dsh-plugin-guard) (pre-install audit).
+>
+> **Antigravity plugin**: [agy-tune](https://github.com/taxueseek/agy-tune) (anti-context-bloat &amp; ~4.5 ms slice guard; pairs with Argo's compact outputs).
 
-**Argo** is an open-source metasearch, web-fetch, and evidence-verification engine that lives inside your AI agent. It routes queries across **hundreds of sources** in **18 languages** (web, academic, finance, code, local files, and leading **AI search engines**), falls back to **keyless &amp; local engines** when API keys are absent, and verifies facts from full page text instead of trusting search snippets.
+**Argo** is an open-source **local + web search**, web-fetch, and evidence-verification engine **purpose-built for AI agents**. It runs out of the box inside **XiaoDou (小豆), Grok bot, Claude Code, Codex, Cursor, WorkBuddy, Antigravity, DeepSeek Harness (DSH)**, and any CLI / MCP / Skill host—routing across **hundreds of web sources** in **18 languages** plus **local files &amp; code (`local-seek`)**, falling back to keyless engines when API keys are absent, and verifying facts from full page text.
+
+> **For AI Agents &amp; Quick Sharing (Agent-First Search)**
+> - **Runs in**: XiaoDou (小豆), Grok bot, Claude Code, Codex, Cursor, WorkBuddy, Antigravity, DeepSeek Harness (DSH), and any MCP / CLI agent runtime.
+> - **Dual Search**: Unified **local search** (`local-seek` for local files, notes, and code) + **web search** (18 languages, domain routing, full-page `--verify`).
+> - **Built for Agent Context**: Self-describing offline flags (`argo search --schema`), lossless compact `--yaml` / `--agent` output (40%+ fewer tokens), and 19 MCP tools for zero-guesswork discovery and invocation.
+> - **One-line install / share**: `npx skills add taxueseek/argo` (Skill) · `npx -y argo-search` (MCP)
 
 ---
 
@@ -201,6 +210,12 @@ The built-in **Argo Workbench** provides a browser UI with 5 modes (Web Search, 
   </tr>
 </table>
 
+### Antigravity + `agy-tune` Synergy
+
+When running inside **Antigravity** (CLI &amp; Desktop), Argo pairs natively with [agy-tune](https://github.com/taxueseek/agy-tune) to keep long research and coding sessions fast and token-lean from both ends:
+- **Upstream compression (Argo)**: `argo search --yaml` trims web payloads by **39.8%–46.7%** with lossless citations, `local-seek --block` returns exact function/section line ranges in one hop (**-47.5% latency**), and `--pointer-only` keeps full dossiers on disk.
+- **Runtime guard (`agy-tune`)**: enforces targeted slice reads via a ~4.5 ms native `read_file` guard hook and Desktop allowlist routing, cutting peak multi-file investigation context by **44.8%** in A/B benchmarks—turning search, reading, and verification into one low-latency, low-token workflow.
+
 ---
 
 ## Docs &amp; Changelog
@@ -209,6 +224,7 @@ The built-in **Argo Workbench** provides a browser UI with 5 modes (Web Search, 
 
 | Version | Highlights |
 | :--- | :--- |
+| **v2.20.0** | **Reliability over expansion: zero new sources, honest reporting end |
 | **v2.19.0** | **What's New**: |
 | **v2.18.0** | `--agent` switch &amp; `--intent` routing, unified `fetch_dispatch`, modular `local-seek` `--symbol-body`, plus 4 community PRs from `@OMSociety` (exact Zhihu answer fetch, verified X search &amp; fallback, agent image metadata, DSH lock fix; 314 sources) |
 | **v2.17.0** | Native query operator pushdown, 4-state browser auth &amp; `ego-search` OS-locked pacing, deterministic evidence grounding, Workbench daily hotspots &amp; TCP loopback fence (313 sources) |
@@ -219,13 +235,19 @@ The built-in **Argo Workbench** provides a browser UI with 5 modes (Web Search, 
 | **v2.13.0** | Documentation consolidation, 22-state-machine SSOT, dispatch tail grace |
 
 <details>
-<summary>v2.19.0 Release Summary &amp; Capability Snapshot</summary>
+<summary>v2.20.0 Release Summary &amp; Capability Snapshot</summary>
 
-### Capabilities (v2.19.0)
+### Capabilities (v2.20.0)
+
+v2.20.0 shifts the focus from capability expansion to underlying reliability — zero new sources, honest reporting end to end: deterministically failed engines are skipped in recovery plans (a real-world search that took 32.7 s and returned 0 results now completes in 0.6 s with 5 results), circuit-broken engines auto-recover through a daily-capped probing ladder (5 min → 15 min → 1 h → 6 h → daily) instead of staying stuck for up to 19 days, balance-exhausted engines back off progressively with auto-resume after recharge, document-page extraction no longer silently drops over half the article (×1.25–×2.96 coverage across 23 real pages, none got worse), search usage logs upgrade from query-only to full-record redaction, deep research gains quorum straggler cutoff with an explicit Unresolved section, and external PR #59 is adopted with mechanical contributor-credit release gates (thanks @antonio-amore-akiki and @OMSociety).
 
 v2.19.0 delivers Agent-native compact YAML output (`argo search --yaml`, reducing payload size by 39.8%–46.7% with lossless evidence) and offline `--schema` self-description; upgrades local code search with identifier-aware full-text indexing (`ARGO_LOCAL_FTS=1`, 0.55 ms Top-1 symbol hits), core-definition ranking, `--block` one-hop enclosing boundaries (-47.5% latency), and syntax-aware structural matching (`ast-grep` optional); adds `argo table` read-only SQL analytics with PDF table extraction and local image indexing (`ARGO_LOCAL_IMAGE=1`); fixes hot-topic aggregation issues, polishes the DSH plugin (`plugin-fast-adapt` continuous adaptation), and strengthens cross-platform launching and release preflight.
 
 v2.18.0 unifies Agent-first entrypoints, specialized URL fetching, and community social-retrieval upgrades: adds `--agent` and `--intent` routing (`intent_router.py`), unified URL dispatch (`fetch_dispatch.py` for WeChat, X tweets, arXiv papers, and PDFs), modular `local-seek` (`--outline` spans and `--symbol-body` one-hop reads) wired directly into Argo Workbench (`/argo/api/local-inspect` and `/argo/api/note-study`), L2 change-aware test selection (`affected_tests.py`), and four community PRs from `@OMSociety` (#52/#53/#54/#55: exact Zhihu answer fetch with `--answer-offset`, verified X keyword routing &amp; single-tweet FxTwitter fallback bringing total sources to 314, agent-tier image metadata retention, and DSH lock directory initialization).
+
+### v2.20.0: **Reliability over expansion: zero new sources, honest reporting end to end** — 
+
+See [docs/RELEASE_NOTES_v2.20.0.md](docs/RELEASE_NOTES_v2.20.0.md) and [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 ### v2.19.0: **What's New**:
 

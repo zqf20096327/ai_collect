@@ -66,6 +66,9 @@ What else is in the box:
 - **[Snapshots, recordings and replay](docs/snapshots-and-recordings.md).** Undo, fork, save and load the machine;
   record a session, replay it as a regression test, or step through it in the
   [replay viewer](https://gr-ant.github.io/Topwater/replay.html).
+- **[An audit trail](docs/audit.md)** (.NET, experimental). One hash-chained record per call, for your security
+  team: who the agent acted for, every request it sent, every approval and refusal, and a digest of what the model saw.
+  `AuditLog.Verify` finds any record that was changed or removed.
 - **No-code use.** The `topwater` CLI and MCP server, as a .NET tool, standalone binaries or a Docker image.
 - **Framework adapters** for Microsoft.Extensions.AI, Semantic Kernel, LangChain, LlamaIndex, the OpenAI Agents SDK,
   the Claude Agent SDK, the Vercel AI SDK, Mastra and more.
@@ -83,7 +86,7 @@ Requires .NET 8 or later (the package targets net8.0 and net10.0).
 dotnet add package Topwater --prerelease
 ```
 
-This installs `0.1.0-preview.7`; [CHANGELOG.md](CHANGELOG.md) says what changed.
+This installs `0.1.0-preview.8`; [CHANGELOG.md](CHANGELOG.md) says what changed.
 
 ```csharp
 using Topwater;
@@ -257,6 +260,26 @@ definitions are read on demand with `--help` rather than sent to the model up fr
 never by host, and the model never sees the credential (`api get jira /issue/PROJ-123 | jq .fields.status`).
 [Your programs](docs/programs.md) has the details.
 
+## Services through Mirage
+
+In .NET, `MirageSource` (experimental, `TW009`) mounts a [Mirage](https://github.com/strukto-ai/mirage) server that you
+run, so each service it connects appears as an ordinary folder (`/mnt/notion`, `/mnt/slack`) that the agent reads
+with `ls`, `cat`, `grep` and `jq`, under Topwater's approvals, labels and audit trail. Topwater supports Mirage 0.1.0,
+which offers:
+
+| Kind | Services |
+|---|---|
+| Files and documents | Google Drive, Google Docs, Google Sheets, Google Slides, Dropbox, Box, Notion, Airtable, OneDrive, SharePoint |
+| Work and messages | Slack, Discord, Gmail, Email, Google Calendar, GitHub, Linear, Trello |
+| Object storage | Amazon S3, Google Cloud Storage, Cloudflare R2, Backblaze B2, Wasabi, MinIO, Ceph, SeaweedFS, DigitalOcean Spaces, Scaleway, OCI Object Storage, Alibaba OSS, Tencent COS, QingStor, Supabase Storage, Databricks Volumes, Nextcloud, SSH |
+| Databases | Postgres, SQL databases, MongoDB, GridFS, Redis, TiDB Cloud |
+| AI and ML | Hugging Face (buckets, datasets, models, spaces), Chroma, Qdrant, LanceDB, Mem0, Langfuse, Weights & Biases, Dify, Jaeger |
+
+The list is Mirage's, not a promise: Topwater's tests run against Mirage's memory and disk stores only, and each
+service behaves as Mirage implements it. For OneDrive, SharePoint and the rest of Microsoft 365, the native
+[Graph connector](docs/connectors/graph.md) needs no Mirage server. Setup, version pinning and limits:
+[docs/connectors/mirage.md](docs/connectors/mirage.md). Topwater is not affiliated with Strukto AI.
+
 ## Save, move and replay
 
 | | .NET | Python | TypeScript |
@@ -370,9 +393,9 @@ TypeScript packages are frozen at their current features and still get fixes. [C
 
 | | Where | State |
 |---|---|---|
-| **.NET** | NuGet: [Topwater](https://www.nuget.org/packages/Topwater), [Topwater.Mcp](https://www.nuget.org/packages/Topwater.Mcp), [Topwater.AI](https://www.nuget.org/packages/Topwater.AI), [Topwater.Agents](https://www.nuget.org/packages/Topwater.Agents), [Topwater.Containers](https://www.nuget.org/packages/Topwater.Containers), [Topwater.Replay](https://www.nuget.org/packages/Topwater.Replay), [Topwater.Cli](https://www.nuget.org/packages/Topwater.Cli) | `0.1.0-preview.7` |
-| **Python** | PyPI: [topwater](https://pypi.org/project/topwater/) | `0.1.0a7` (`pip install --pre topwater`) |
-| **TypeScript** | npm: [topwater](https://www.npmjs.com/package/topwater) | `0.1.0-preview.7` (`npm install topwater@next`) |
+| **.NET** | NuGet: [Topwater](https://www.nuget.org/packages/Topwater), [Topwater.Mcp](https://www.nuget.org/packages/Topwater.Mcp), [Topwater.AI](https://www.nuget.org/packages/Topwater.AI), [Topwater.Agents](https://www.nuget.org/packages/Topwater.Agents), [Topwater.Containers](https://www.nuget.org/packages/Topwater.Containers), [Topwater.Replay](https://www.nuget.org/packages/Topwater.Replay), [Topwater.Cli](https://www.nuget.org/packages/Topwater.Cli) | `0.1.0-preview.8` |
+| **Python** | PyPI: [topwater](https://pypi.org/project/topwater/) | `0.1.0a8` (`pip install --pre topwater`) |
+| **TypeScript** | npm: [topwater](https://www.npmjs.com/package/topwater) | `0.1.0-preview.8` (`npm install topwater@next`) |
 | **Browser** | [demo](https://gr-ant.github.io/Topwater/), [`typescript/`](typescript/README.md#in-the-browser) | the TypeScript build in a Web Worker |
 
 The `bc` calculator is in .NET only, and the tables above show what Python and TypeScript do not have yet.
@@ -384,7 +407,7 @@ The `bc` calculator is in .NET only, and the tables above show what Python and T
   [connecting to a model](docs/integrations.md),
   [command line and MCP server](docs/cli.md), [HTTP MCP server](docs/mcp-server.md),
   [snapshots and recordings](docs/snapshots-and-recordings.md),
-  [containers](docs/containers.md) and [limits and safety](docs/limits.md). Samples use the .NET API.
+  [containers](docs/containers.md), [audit trail](docs/audit.md) and [limits and safety](docs/limits.md). Samples use the .NET API.
 - [Python](python/README.md) and [TypeScript](typescript/README.md): each package's API, its framework adapters and
   where it differs.
 - [Command spec](spec/README.md) and [shared test corpus](tests/corpus/README.md): the one list of commands,
@@ -425,7 +448,7 @@ Other virtual shells and filesystems for agents, each worth a look:
 | [bashkit](https://github.com/everruns/bashkit) | A virtual bash and filesystem in Rust, with Python, JavaScript and WebAssembly bindings and experimental git, Python and SQLite | A separate native implementation per language, .NET among them, instead of one core with bindings |
 | [gbash](https://github.com/ewhauser/gbash) | A sandbox-only bash-like runtime in Go, with a virtual filesystem, allowlisted `curl`, host directory mounts (a read-only overlay or read-write) and a WebAssembly build | For .NET, Python and TypeScript; `git`; mounts that can take changes for review |
 | [AgentFS](https://github.com/tursodatabase/agentfs) (Turso) | A filesystem for agents kept in one SQLite file, with SDKs, a FUSE/NFS mount and an integration for just-bash | A whole machine (shell, programs, git) rather than storage; its state is a `.topwater` file |
-| [Mirage](https://github.com/strukto-ai/mirage) (strukto.ai) | A virtual terminal that mounts about 60 services (S3, Google Drive, Slack, databases, ...) as one filesystem, with virtual CLIs, profiles and a policy engine; it publishes the [AgentVFS](https://agentvfs.org) interface | No built-in services beyond a host folder; you write a small source class |
+| [Mirage](https://github.com/strukto-ai/mirage) (strukto.ai) | A virtual terminal that mounts about 60 services (S3, Google Drive, Slack, databases, ...) as one filesystem, with virtual CLIs, profiles and a policy engine; it publishes the [AgentVFS](https://agentvfs.org) interface | A full shell with git, in .NET as well; Microsoft 365 through its own Graph connector, and Mirage's services through a [Mirage mount](#services-through-mirage) |
 
 What sets Topwater apart: three native implementations held to one corpus recorded from real bash,
 git in its real on-disk format, staged mounts whose changes come back as a change set, and recordings that replay

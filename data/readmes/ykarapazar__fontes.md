@@ -19,6 +19,13 @@ publisher). It is a standard Model Context Protocol (MCP) server, so it works in
 can run a local MCP server: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio and more.
 
+**Install:**
+
+- **Claude Desktop (Mac or Windows):** [download Fontes.mcpb](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes.mcpb), double-click it, then click **Install**.
+- **Mac or Windows, all your AI apps at once:** the [Mac installer](https://github.com/ykarapazar/fontes/releases/latest/download/Fontes-Installer-mac.zip) or the [Windows installer](https://github.com/ykarapazar/fontes/releases/latest). Windows shows a warning for the installer; the `.mcpb` file above avoids it ([details](#quickstart)).
+- **Developers:** `claude mcp add fontes -- uvx fontes-mcp`, or see the [Quickstart](#quickstart).
+- **VS Code:** [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=fontes&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fontes-mcp%22%5D%7D)
+
 - **For lawyers and researchers:** ask in plain language. Your AI app searches the official
   source and quotes from what it finds, with the source link.
 - **For developers:** one MCP server with nine fixed research tools (plus `report_bug`); the
@@ -81,7 +88,10 @@ Source status (checked daily): [ykarapazar.github.io/fontes/status/](https://yka
 
 ## Quickstart
 
-1. **Add Fontes to your app.**
+1. **Add Fontes to your app.** Every app below except Claude Desktop needs
+   [uv](https://docs.astral.sh/uv/getting-started/installation/) (`uvx` comes with it). Check with
+   `uv --version`. If that fails, install uv: on macOS or Linux, `curl -LsSf https://astral.sh/uv/install.sh | sh`;
+   on Windows (PowerShell), `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
    - **Claude Desktop:** download the Fontes `.mcpb` file from the
      [latest release](https://github.com/ykarapazar/fontes/releases/latest), double-click it,
      then click **Install**.
@@ -90,9 +100,6 @@ Source status (checked daily): [ykarapazar.github.io/fontes/status/](https://yka
    - **Cursor, VS Code, Gemini CLI, Zed, LM Studio, Cline and other apps:** paste the snippet
      for your app from [docs/INSTALL.md](docs/INSTALL.md#other-apps).
 
-   `uvx` comes with [uv](https://docs.astral.sh/uv/getting-started/installation/). To install
-   uv on macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. On Windows
-   (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
 2. **Restart the app.** Quit it completely and open it again.
 3. **Ask:** *"Which jurisdictions can Fontes search?"* It should list the countries.
 
@@ -101,7 +108,13 @@ VS Code, Windsurf, Gemini CLI, Zed, LM Studio and Cline, in each one on your com
 offers to add your keys. Download the installer for your computer from the [latest release](https://github.com/ykarapazar/fontes/releases/latest) and quit
 those apps before you run it. Details:
 [docs/INSTALL.md](docs/INSTALL.md#one-click-installer-mac-and-windows).
+
+**Windows:** the installer is not code-signed yet, so Windows shows "Windows protected your PC" before it runs. Click **More info**, then **Run anyway**
+([why](docs/CODE_SIGNING.md)). If you only use Claude Desktop, the `.mcpb` file avoids this screen.
+
 Some sources need a free key: see [docs/KEYS.md](docs/KEYS.md).
+
+To hear about new versions: on GitHub choose **Watch**, then **Custom**, then tick **Releases**.
 
 <!-- map:start -->
 <p align="center"><a href="https://ykarapazar.github.io/fontes/#map"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/coverage-map-dark.svg"><img src="docs/assets/coverage-map.svg" alt="Map of the 125 live jurisdictions Fontes searches, 72 of them covered completely." width="880"></picture></a></p>
@@ -609,8 +622,4 @@ source; everything else is our own spacing. `list_jurisdictions` returns the sam
 | jm | Find Case Law, The National Archives (UK): Judicial Committee of the Privy Council judgments (caselaw.nationalarchives.gov.uk) | Open Justice Licence v2.0: free re-use incl. commercial; 'computational analysis' (programmatic bulk searching to identify, extract or enrich records) needs a separate, free licence | Yes | **No** | None | Documented: 1,000 requests / rolling 5 min per IP, HTTP 429 when exceeded (API docs, checked 2026-11) |  |
 | jm | Supreme Court of Jamaica judgments (supremecourt.gov.jm) | © the Court; no licence stated. Terms of Use page has a privacy policy and disclaimer only ('makes the information on this website available as a public service'); silent on reuse and automated access (read 2026-11-05) | Unknown | Not stated | None | Unknown; no Crawl-delay; 1 s spacing, no 429 in ~15 requests (2026-11) |  |
 | jm | Court of Appeal of Jamaica judgments (courtofappeal.gov.jm) | © the Court; no licence stated. Terms of Use page has a privacy policy and disclaimer only ('makes the information on this website available as a public service'); silent on reuse and automated access (read 2026-11-05) | Unknown | Not stated | None | Unknown; no Crawl-delay; 1 s spacing, the two judgment lists cached in memory 6 h; no 429 in ~10 requests (2026-11) |  |
-| jo | Constitutional Court of Jordan (المحكمة الدستورية), cco.gov.jo | Site copyright notice: content owned by the Constitutional Court (Copyright Law 22/1992); downloading, viewing and printing allowed for personal or in-house, non-commercial use; small parts may be republished unmodified with the source named; other uses need the court's permission. | **No** | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~30 requests (2026-11) | Constitutional Court terms: personal or in-house non-commercial use only; cite 'المحكمة الدستورية' as the source and quote the text unmodified. |
-| jp | Case law: 裁判所 裁判例検索 (courts.go.jp), NOT wired in, search down since 2026-11-05 (e-Gov has no case law) | Not reviewed | Unknown | Not stated | None | Unknown |  |
-| jp | e-Gov 法令検索 / 法令API Version 2 (Digital Agency) (laws.e-gov.go.jp) | Public Data License 1.0 (公共データ利用規約 第1.0版, CC BY 4.0-compatible; attribution required, mark edits) per e-Gov terms. Statutes are also outside copyright (Copyright Act art. 13) | Yes | Not stated | None | Unknown (not in the OpenAPI spec); 1 s spacing, no 429 seen in ~25 requests (2026-11) |  |
-| kg | Constitutional Court of the Kyrgyz Republic (constsot.kg) | None stated (footer: © Constitutional Court of the Kyrgyz Republic); court acts are official documents | Unknown | Not stated | None | Unknown; 1.5 s spacing, no 429 seen in ~20 requests (2026-11) |  |
-| kh | Council for the Development of Cambodia (CDC): Laws and Regulations (cdc.gov.kh) | Unknown (no terms of use published) | Unknown | Not stated | None | Unknown
+| jo | Constitutional Court of Jordan (المحكمة الدستورية), cco.gov.jo | Site copyright notice: content owned by the Constitutional Court (Copyright Law 22/1992); downloading, view

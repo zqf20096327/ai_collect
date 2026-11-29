@@ -12,19 +12,22 @@ Home Assistant integration that turns your ESPAltherma sensor or P1/P2 MQTT brid
 
 **Local-only. No cloud. No accounts.** Everything runs inside your Home Assistant box.
 
-[![Version](https://img.shields.io/badge/version-1.33.0-orange.svg)](https://github.com/elRadix/daikin_cycle_ml/releases/latest)
-[![Tests](https://img.shields.io/badge/tests-8186-brightgreen.svg)](#quality)
+<!-- GitHub only: build badges and the HACS button -->
+<!-- ha-marketplace:exclude-start -->
+[![Version](https://img.shields.io/badge/version-1.36.0-orange.svg)](https://github.com/elRadix/daikin_cycle_ml/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-8342-brightgreen.svg)](#quality)
 [![Coverage](https://img.shields.io/badge/coverage-100.00%25-brightgreen.svg)](#quality)
 [![Ruff](https://img.shields.io/badge/ruff-clean-brightgreen.svg)](https://github.com/astral-sh/ruff)
 [![Pylint](https://img.shields.io/badge/pylint-10.00%2F10-brightgreen.svg)](https://pylint.readthedocs.io/)
 [![mypy](https://img.shields.io/badge/mypy-strict%200%20errors-brightgreen.svg)](https://mypy-lang.org/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.9%2B-blue.svg)](https://www.home-assistant.io/)
 [![IQS](https://img.shields.io/badge/IQS-Platinum-blueviolet.svg)](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/DEVELOPMENT.md#8-integration-quality-scale)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/elRadix/daikin_cycle_ml/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-non--commercial-blue.svg)](https://github.com/elRadix/daikin_cycle_ml/blob/main/LICENSE)
 [![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=elRadix&repository=daikin_cycle_ml&category=integration)
 
+<!-- ha-marketplace:exclude-end -->
 **Setup guide:**
 [![English](https://img.shields.io/badge/%F0%9F%87%AC%F0%9F%87%A7_English-Setup-0097E0?style=for-the-badge)](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/GETTING_STARTED.md)
 [![Nederlands](https://img.shields.io/badge/%F0%9F%87%B3%F0%9F%87%B1_Nederlands-Installatie-0097E0?style=for-the-badge)](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/setup/nl.md)
@@ -32,6 +35,8 @@ Home Assistant integration that turns your ESPAltherma sensor or P1/P2 MQTT brid
 
 ---
 
+<!-- GitHub only: table of contents (links to sections left out of the Marketplace) -->
+<!-- ha-marketplace:exclude-start -->
 ## Contents
 
 - [Native cards](#native-cards)
@@ -48,17 +53,18 @@ Home Assistant integration that turns your ESPAltherma sensor or P1/P2 MQTT brid
 
 ---
 
+<!-- ha-marketplace:exclude-end -->
 ## Native cards
 
-Four cards served by the integration itself: nothing to install, nothing
+Five cards served by the integration itself: nothing to install, nothing
 to paste, updated with every release. **Add card → search *Daikin***.
-English, Dutch and French, light and dark theme, one heat pump per card
+English, Dutch, French and Italian, light and dark theme, one heat pump per card
 when you have several.
 
-| Daily summary | Efficiency | Performance | Reports |
-|---|---|---|---|
-| [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-daily-summary-card/showcase.gif" width="200" alt="Daily summary card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-daily-summary-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-efficiency-card/preview.png" width="200" alt="Efficiency card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-efficiency-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-performance-card/preview.png" width="200" alt="Performance card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-performance-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-reports-card/preview.png" width="200" alt="Reports card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-reports-card) |
-| Today's run, cycles, quality, COP, backup heater, defrosts and alerts; 7 / 15 / 30-day tabs; tap a day for details | Live COP and water temperatures, COP per hour and against the datasheet, SPF, heating curve and advice: every graph says good / watch / act | Your heat pump against its datasheet limits (compressor, heat output), with your own model profile | Week, month, year and season reports per mode, compared with the previous period or last year at the same weather |
+| Daily summary | Efficiency | Performance | Reports | Building |
+|---|---|---|---|---|
+| [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-daily-summary-card/showcase.gif" width="160" alt="Daily summary card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-daily-summary-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-efficiency-card/tabs.gif" width="160" alt="Efficiency card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-efficiency-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-performance-card/preview.png" width="160" alt="Performance card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-performance-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-reports-card/tabs.gif" width="160" alt="Reports card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-reports-card) | [<img src="https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/dashboard/cards/daikin-building-card/tabs.gif" width="160" alt="Building card">](https://github.com/elRadix/daikin_cycle_ml/tree/main/dashboard/cards/daikin-building-card) |
+| Today's run, cycles, quality, COP, backup heater, defrosts and alerts; 7 / 15 / 30-day tabs; tap a day for details | Live COP and water temperatures, COP per hour and against the datasheet, SPF, heating curve and one main advice: every graph says good / watch / act | Your heat pump against its datasheet limits (compressor, heat output), with your own model profile | Day, week, month, year and season reports per mode, compared with the previous period or last year at the same weather | Your house live (water to the floor, radiators or fan coils, solar panels, heat loss: tap any part) plus its heat loss (W/K), peak load, insulation class, degree days and the floor as a thermal battery |
 
 <sub>Tap a card for its manual. At the bottom of each card: **Download** / **Copy** the diagnostics for a bug report.</sub>
 
@@ -90,7 +96,7 @@ re-paste them after an update.
   your room temperature.
 - **19 alerts.** Pendulum, short runs, backup heater and defrost use,
   COP drops, ML anomalies, data problems. Per-alert switches, quiet hours,
-  any notify entity, English / Dutch / French.
+  any notify entity, English / Dutch / French / Italian.
   [Alerts](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/ALERTS.md)
 - **Learns your installation.** A behaviour baseline per mode and outdoor
   band, adaptive thresholds and weekly clustering, all local.
@@ -133,6 +139,8 @@ With the bridge, turn on its counter requests (`switch.…_bridge_counter_reques
 
 ---
 
+<!-- GitHub only: how to install through HACS or by hand -->
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 **HACS (recommended):** HACS → Integrations → search **Daikin Cycle ML** →
@@ -148,6 +156,7 @@ and the [upgrade guide](https://github.com/elRadix/daikin_cycle_ml/blob/main/doc
 
 ---
 
+<!-- ha-marketplace:exclude-end -->
 ## Setup
 
 **Settings → Devices & services → Add integration → Daikin Cycle ML.**
@@ -209,16 +218,19 @@ Start at the [documentation index](https://github.com/elRadix/daikin_cycle_ml/bl
 
 ---
 
+<!-- GitHub only: build quality -->
+<!-- ha-marketplace:exclude-start -->
 ## Quality
 
 100 % test coverage, mypy strict, Pylint 10/10 and ruff on every pull
 request; the tests replay real diagnostics files from users' installations
-and render every native card in English, Dutch and French. Integration
+and render every native card in English, Dutch, French and Italian. Integration
 Quality Scale: **Platinum** (self-declared, checked by tests). Details in
 [Development](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/DEVELOPMENT.md).
 
 ---
 
+<!-- ha-marketplace:exclude-end -->
 ## Support
 
 - **Questions and bugs:** [issues](https://github.com/elRadix/daikin_cycle_ml/issues)
@@ -228,26 +240,37 @@ Quality Scale: **Platinum** (self-declared, checked by tests). Details in
   and attach the diagnostics: **Download** or **Copy** at the bottom of any
   native card ([what is in it](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/DIAGNOSTICS.md)).
 
-Daikin Cycle ML is free and open-source, built in my own time. If it helped
+Daikin Cycle ML is free for personal use and source-available, built in my own time. If it helped
 you, a coffee is appreciated:
 
 [![Buy me a coffee](https://raw.githubusercontent.com/elRadix/daikin_cycle_ml/main/assets/buy-me-a-coffee.png)](https://buymeacoffee.com/elradix)
 
 ---
 
+<!-- GitHub only: development -->
+<!-- ha-marketplace:exclude-start -->
 ## Contributing
 
 Pull requests are welcome. [Development](https://github.com/elRadix/daikin_cycle_ml/blob/main/docs/DEVELOPMENT.md)
 covers the dev setup (`scripts/bootstrap.sh`), the local checks
 (`scripts/ci-fast.sh`, `scripts/ci-local.sh`) and the rules: 100 %
 coverage, docs updated with every user-facing change, and a reference to
-the issue in the pull request.
+the issue in the pull request. Contributions are accepted under the
+project's [LICENSE](https://github.com/elRadix/daikin_cycle_ml/blob/main/LICENSE).
 
 ---
 
+<!-- ha-marketplace:exclude-end -->
 ## License
 
-MIT, see [LICENSE](https://github.com/elRadix/daikin_cycle_ml/blob/main/LICENSE).
+Free for personal, educational and non-commercial use: run it at home,
+read it, change it, share it under the same terms, with the attribution
+*"Powered by Daikin Cycle ML by elRadix"*. Commercial use (selling it,
+paid services such as heat pump installation or monitoring for others,
+commercial products) and using the code or docs to train AI models need
+written permission: ask through an
+[issue](https://github.com/elRadix/daikin_cycle_ml/issues). Versions up to
+v1.36.0 remain under MIT. Full text: [LICENSE](https://github.com/elRadix/daikin_cycle_ml/blob/main/LICENSE).
 
 ## Acknowledgements
 

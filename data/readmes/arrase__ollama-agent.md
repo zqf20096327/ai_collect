@@ -162,9 +162,10 @@ Reference local files or folders directly in your prompts with autocompletion:
 - **Multimodal Assets**: Automatically base64-encodes images (`.png`, `.jpg`, `.webp`), audio, video, and documents (`.pdf`, `.pptx`) for vision-enabled models.
 
 ### 🧠 Project Guidelines & Persistent Memory
-- **Repository Guidelines (`AGENTS.md`)**: Automatically discovered in the working directory up to the git root and mounted into agent memory.
-- **Cross-Session Memory (`MEMORY.md`)**: Preserves user preferences and architectural decisions across sessions.
-- **Episodic Memory**: Autonomous past conversation search via the `search_past_conversations` tool and user search via `/session search <query>`.
+- **Repository & Global Guidelines (`AGENTS.md`)**: Automatically discovered from the working directory up to the git root alongside `~/.ollama-agent/AGENTS.md`, protected as read-only (`FilesystemPermission`), live-reloaded on every turn (`LiveMemoryMiddleware`), and automatically inherited by all subagents (`general-purpose` and custom subagents).
+- **Cross-Session Memory (`MEMORY.md`)**: Preserves user preferences and architectural decisions across sessions, live-reloaded on every turn (`LiveMemoryMiddleware`) and automatically inherited by all subagents.
+- **Conversational Memory Consolidation (`memory-consolidator`)**: Built-in skill for synthesizing recent sessions into `MEMORY.md`, merging duplicates, and pruning stale notes via natural language requests.
+- **Episodic Memory**: Autonomous past conversation search via the `search_past_conversations` tool (indexing dialogue, tool calls, and tool outputs, with full session transcript inspection via `session_id`) and user search via `/session search <query>`.
 
 ### 🧩 Tasks, Skills & Local RAG
 - **Saved Tasks**: Reusable YAML prompt templates with Jinja2 expressions (`~/.ollama-agent/tasks/`), input type validation, and CLI execution (`ollama-agent task run <id>`).
@@ -173,7 +174,7 @@ Reference local files or folders directly in your prompts with autocompletion:
 
 ### 🔌 Model Context Protocol (MCP) & Subagents
 - **MCP Extensibility**: Connect external tools over `stdio`, `http`, and `sse` transports declared in `~/.ollama-agent/mcp.json`.
-- **Specialized Subagents**: Configure isolated subagents in `settings.yaml` with their own model, system prompt, context window, and dedicated MCP tool servers.
+- **Specialized Subagents**: Configure isolated subagents in `settings.yaml` with their own model, system prompt, context window, and dedicated MCP tool servers, with real-time subagent tool streaming.
 
 ---
 
@@ -190,7 +191,7 @@ Reference local files or folders directly in your prompts with autocompletion:
 | `/queue` | `/queue [list \| clear \| rm <pos>]` | Inspect and manage pending prompts in the FIFO execution queue. |
 | `/session` | `/session [list \| resume <id> \| new]` | Manage chat threads, resume past conversations, or start fresh. |
 | `/task` | `/task [list \| run <id> \| create]` | List, run with variables (`key=val`), or create saved YAML tasks. |
-| `/skill` | `/skill [list \| show <id> \| create]` | Inspect, create, or manage modular Agent Skills. |
+| `/skill` | `/skill [list \| show <name> \| create]` | Inspect, create, or manage modular Agent Skills. |
 | `/rag` | `/rag [status \| list \| load <db>]` | Inspect status, list vector databases, or attach knowledge bases. |
 | `/agents` | `/agents [list]` | List specialized subagents and their assigned models/tools. |
 | `/mcp` | `/mcp [list \| reload]` | Check MCP server connection health or reload tool definitions live. |

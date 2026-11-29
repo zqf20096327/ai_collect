@@ -137,6 +137,7 @@ flowchart LR
 
 - **Supplement (budget).** Only the hotel candidates, the hotel and the total depend on the budget. The KTX does not, so it stays, and the interim answer can say "KTX is set".
 - **Correction (Daegu).** Everything that depends on the city is redone. The budget does not depend on the city, so it is kept.
+- **Asked again.** A request you repeat after it was answered does its own work: the result the earlier request left on `main` is marked `invalid` when the new branch opens, then redone.
 
 ### ② How to merge: rules by type
 
@@ -179,7 +180,7 @@ Every message goes through the same six steps.
 
 | # | Step | Engine | What happens |
 | --- | --- | --- | --- |
-| 1 | Open request? | git | No `req/*` branch open → branch from `main`, go to 4 |
+| 1 | Open request? | git | No `req/*` branch open → a cancel or a progress check is told nothing is in progress; anything else branches from `main`, go to 4 |
 | 2 | Relation | decision model | supplement, correction, independent, cancel or progress ([below](#relation-judgment)) |
 | 3 | Interim answer | LLM | written from what the branch holds at this moment, plus the judgment; for an independent request, from its result |
 | 4 | Process | LLM + ontology | one claim commit per step, any working style (ReAct or other); only dependents of a change are redone (①) |
@@ -382,7 +383,7 @@ With `--llm auto` (the default for `goa`, `ask`, `chat` and `serve`) the order i
 | `xai` | `XAI_API_KEY` | `grok-4` |
 | `meta` | `LLAMA_API_KEY` | `Llama-4-Maverick-17B-128E-Instruct-FP8` |
 | `openrouter` | `OPENROUTER_API_KEY` | `openrouter/auto` |
-| `offline` | none | built-in demo skills and templates |
+| `offline` | none | built-in demo skills and templates; other requests are answered as not possible offline |
 
 No key yet? `--mock` answers every provider's real request shape locally, so the online path (`LLMSkill`, answer prompts, decision parsing) runs with no key and no network: `goa demo --mock --llm gemini --decision openai`.
 
@@ -396,7 +397,7 @@ No key yet? `--mock` answers every provider's real request shape locally, so the
 | `openrouter:google/gemini-2.5-flash`, ... | `OPENROUTER_API_KEY` | any OpenRouter chat model that supports strict JSON schema, temperature 0 |
 | `aimlapi` | `AIMLAPI_API_KEY` | Jev-shape gateway |
 | `llm:anthropic`, `llm:xai`, ... | that LLM's key | JSON-schema judgment |
-| `local` | none | deterministic keyword + ontology heuristic |
+| `local` | none | deterministic keyword + ontology heuristic; a cancel must be a stop of its own ("stop it", "cancel the Busan trip"), so "how do I stop a nosebleed?" stays a request |
 
 Every backend returns the same typed answer (`choice` + `confidence` + `probabilities`, or `noul` in [0, 1]); a refusal becomes confidence 0, which makes the agent ask. Keys and defaults can live in `./.env` (see [`.env.example`](.env.example)); shell variables win. Override models with `GOA_<PROVIDER>_MODEL` (`GOA_CLAUDE_CODE_MODEL`, default `sonnet`; `GOA_CODEX_MODEL`, default your Codex config; `GOA_OPENROUTER_DECISION_MODEL` for the judge) and endpoints with `OPENAI_BASE_URL`, `TYPESAFE_URL`, `OPENAI_DECISIONS_URL`, `OPENROUTER_DECISIONS_URL`. Local loopback endpoints (`127.0.0.1`, `localhost`, `::1`) do not require an API key. `--mock` simulates `claude -p` and `codex exec` too, so the sign-in path runs with neither installed.
 
@@ -410,7 +411,7 @@ GOA_LOG=debug goa demo                          # English logs for every step
 
 ### Benchmark
 
-55 fixed cases in [`benchmarks/tasks.json`](benchmarks/tasks.json) score relation judgment, invalidation, 3-way merge and end-to-end scenarios, plus p50 latency for submit, tick, a full scenario and a `goa serve` round-trip. No network, no window focus.
+57 fixed cases in [`benchmarks/tasks.json`](benchmarks/tasks.json) score relation judgment, invalidation, 3-way merge and end-to-end scenarios, plus p50 latency for submit, tick, a full scenario and a `goa serve` round-trip. No network, no window focus.
 
 ```bash
 python3 scripts/benchmark.py --compare            # run and compare with benchmarks/baseline.json; exit 1 on regression
@@ -419,9 +420,9 @@ python3 scripts/benchmark.py --compare-files old.json new.json   # compare two s
 python3 scripts/benchmark.py --suite merge --case <id> --json    # reproduce one case
 ```
 
-A regression prints the metric, suspect modules and the exact command to reproduce it. Defaults allow no accuracy drop and up to +50% and +50 ms on p50 latency.
+A regression prints the metric, suspect modules and the exact command to reproduce it. Latency is recorded on both the wall clock and CPU time (process plus git children), and judged on CPU time when both results have it (defaults allow no accuracy drop and up to +50% and +50 ms on p50).
 
-Every merge into `preconquer-gogoymh` is benchmarked by [`scripts/bench_watch.py`](scripts/bench_watch.py): it exports the merged commit with `git archive`, runs the suite headless and compares with the previous run. A latency flag is re-measured side by side against the previous commit, so machine load alone never files a regression. Results live in `.git/goa-bench/`; a confirmed drop writes `regression.md`, which a Preconquer workflow turns into an issue.
+Every merge into `preconquer-gogoymh` is benchmarked by [`scripts/bench_watch.py`](scripts/bench_watch.py): it exports the merged commit with `git archive`, runs the suite headless and compares with the previous run. A latency flag is re-measured side by side against the previous commit, and `last.json` keeps the lowest latency measured for the commit so machine load neither files a false regression nor inflates the next baseline. Results live in `.git/goa-bench/`; a confirmed drop writes `regression.md`, which a Preconquer workflow turns into an issue.
 
 ```bash
 git show preconquer-gogoymh:scripts/bench_watch.py | python3 - --ref preconquer-gogoymh

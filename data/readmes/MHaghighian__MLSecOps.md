@@ -1,9 +1,11 @@
 # MLSecOps Reference Model & Practical Guide
 
+> **Languages:** **English (Default)** · [فارسی (Persian)](README.fa.md) · [中文 (简体)](README.zh.md)
+
 > **Open-source MLSecOps reference model and practical guide for AI security, LLM/RAG, agentic AI, and secure MLOps.**
 
 [![Status](https://img.shields.io/badge/status-stable-blue)](CHANGELOG.md)
-[![Version](https://img.shields.io/badge/version-v1.5.0-lightgrey)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v2.0.0-lightgrey)](CHANGELOG.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21206780.svg)](https://doi.org/10.5281/zenodo.21206780)
 [![Documentation](https://img.shields.io/badge/docs-mhaghighian.github.io%2FMLSecOps-blue)](https://mhaghighian.github.io/MLSecOps/)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-green.svg)](LICENSE)
@@ -20,8 +22,9 @@ It defines an actionable **lifecycle control model (`CP 1–10`)**, machine-read
 |---|---|
 | **Read online (recommended)** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **Source repository** | [github.com/MHaghighian/MLSecOps](https://github.com/MHaghighian/MLSecOps) |
+| **Authors** | [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001) |
 | **Maintainer site** | [mhsec.me](https://mhsec.me) |
-| **Latest release** | [v1.5.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v1.5.0) |
+| **Latest release** | [v2.0.0](https://github.com/MHaghighian/MLSecOps/releases/tag/v2.0.0) |
 | **Cite (DOI)** | [10.5281/zenodo.21206780](https://doi.org/10.5281/zenodo.21206780) |
 | **OpenSSF** | [Best Practices Passing](https://www.bestpractices.dev/projects/15668) · [Baseline-2](https://www.bestpractices.dev/projects/15668) |
 
@@ -46,20 +49,39 @@ Learn more: [Chapter 1 — What this guide adds](chapters-en/01-intro.md#what-th
 
 ---
 
-## How this compares to ISO/IEC 27090:2026, OWASP, OpenSSF, NIST, CSA, and Google SAIF
+## How MLSecOps Reference Model & Practical Guide v2.0.0 complements external standards
 
-This repository is **not** meant to replace international standards or vendor security tools. Wherever AI cybersecurity threats and mitigations overlap between international standards and community taxonomies, this guide cites **`ISO/IEC 27090:2026`** as the **primary standards baseline** (with `OWASP AI Exchange` — which contributed open material to ISO/IEC 27090 — and topic-specific lists as open implementation companions). Below is an honest comparison showing where this reference model adds operational depth and where external standards lead.
+This repository builds **on top of** — and is never meant to replace — international standards, community catalogs, or security tools. Wherever threats and mitigations overlap, this guide aligns primarily to **`ISO/IEC 27090:2026`** and cross-maps `OWASP`, `MITRE ATLAS`, `CSA`, `OpenSSF`, `NIST`, and `Google SAIF` as authoritative foundations. Upstream standards intentionally stay **vendor- and tool-agnostic**; below is how responsibilities are shared and where each project adds depth.
 
-| Framework / Standard | Its primary strength | What this project adds operationally | Where the external framework leads |
+### Complementary technical landscape (`MLSecOps Reference Model & Practical Guide v2.0.0` alongside external frameworks)
+
+![MLSecOps Reference Model & Practical Guide v2.0.0 — Complementary Technical Landscape](assets/diagrams/standards-comparison-en.png)
+
+| Technical layer / capability | **MLSecOps Reference Model & Practical Guide v2.0.0** | `ISO/IEC 27090` | `OWASP AISVS` | `OWASP MLSVS / LLMSVS` | `OWASP Top 10 / AI Exch.` | `OpenSSF MLOps` | `CSA MAESTRO / AARM` | `Google SAIF` | `MITRE ATLAS` | `NIST AI RMF / ISO 42001` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Normative AI compromises & tradeoffs** (`poisoning`, `evasion`, `MIA`, `inversion`, `Cl. 7`) | **Aligned + Gated** (`Cl. 5–7 & Anx A–C` → `CP 4/7`) | **Leads (Normative)** (`Cl. 6–7`, `Annex C`) | Aligned (`C1, C2, C11`) | Partial (`MLSVS` charter; `LLMSVS V2`) | **Co-Author** (`AI Exch.` feeds `27090`) | Aligned (9-stage lifecycle) | Aligned (`L1–L2` layers) | Aligned (platform pillars) | Shared adversarial basis | Shared risk context |
+| **Granular verification catalog breadth** (`L1–L3` testable requirements) | Core subset in schemas & Rego | High-level principles | **Leads (280+ items)** (`C1–C12` + `App. C`) | `LLMSVS V1–8` (`MLSVS`: `2023` charter) | Checklists (`LLM/MCP Top 10`) | Stage control map | Threat grid (`L1–L7`/`R1–R9`) | 6 core pillars | Tactic mitigations | **Governance** (`42001 Annexes`) |
+| **Adversary TTPs & incident intelligence** (`AML.T*` & empirical case studies) | Mapped (`Ch. 3, 10, 13` & `E.5`) | Compromise types | Threat links | LLM focus | **Leads (Lists)** (`LLM/ASI/MCP Top 10`) | Pipeline threats | **Agentic `L1–L7`** multi-agent | Cloud threat model | **Leads (CTI)** (`AML.T*` + incidents) | `Map` risk scope |
+| **Supply-chain tooling & signing infra** (`SLSA`, `Sigstore`, `in-toto` v1, `DSSE`) | **Schemas + Rego** (`in-toto` v1 / DSSE / Witness / AI-BOM) | Guidance (`Cl. 6.11.4`, `Anx B`) | `C6` checklist | `LLMSVS V2, V7` | `LLM03` risk item | **Leads (Tooling)** (`SLSA` / `Sigstore` / `Rekor`) | `L1 / L6` concepts | Enterprise controls | `AML.T0010/18` TTPs | `GV-SC` / `Cl. 8.4` |
+| **Agentic threat modeling & runtime auth spec** (`Intent Gate`, PDP, `AARM`) | **Rego + Bridge** (`pdpTimeoutFailClosed`, `AARM` bridge) | Least privilege (`Cl. 6.11.4`) | **Leads (`C9`)** granular items | `LLMSVS V6` checklist | `ASI` / `MCP` initiatives | Scope: classic MLOps | **Leads (Spec)** (`MAESTRO` + `AARM R1–R9`) | HITL cloud patterns | `AML.T0053`, `T0110` | Oversight governance |
+| **RAG, `KV Cache` isolation & Pretraining / FedML** (`E.1.8`, `Annex C`) | **Schemas + Rego** (`E.1.8`, `KV` reuse, backup purge, `Ch. 5` FedML) | **Leads (FedML prose)** (`Annex C`) | `C3.5.2`, `C7–C8` items | `LLMSVS V3–V5` (incl. `V3` online learning) | `LLM08` RAG & embeddings | General training stage | `L2 / L4` data & compute | Training infra | `AML.T0070` RAG poison | `Annex B.7` data lineage |
+| **Executable CI/CD contracts** (`Draft 2020-12` schemas + fail-closed `Rego` + K8s `vLLM`) | **Executable Layer** (JSON Schemas + Rego + K8s `vLLM`) | Tool-agnostic standard | Tool-agnostic spec | Checklist / charter | Knowledge & rankings | Whitepaper / concepts | Architecture / spec | Executive / cloud guide | Adversary DB | Management / `CSF` |
+| **Built-in static binary & MCP scanner** (`Pickle`, `GGUF`, `ONNX`, `MCP09`, `18`-case suite) | **Built-in Sample** (`ai_security_scan.py`: `12/12`, `0/6` FPR) | Defers to tools | Defers to tools | Lists external tools | Lists external tools | Points to `Sigstore` | Spec-only (no scanner) | Recommends scanners | Detection guidance | `IR 8596` `CSF` profiles |
+
+### Shared ground vs. specialized depth by framework
+
+| Framework / Standard | Shared technical ground | Where external framework leads technically | What **MLSecOps v2.0.0** contributes as an executable companion |
 |---|---|---|---|
-| **ISO/IEC 27090:2026** *(Primary AI security standard)* | Published ISO/IEC JTC 1/SC 27 guidance standard addressing AI-specific compromises (`Clause 6.2–6.11`: data/direct poisoning, evasion, membership inference, exfiltration, inversion, sensitive output, prompt/output injection), mitigation tradeoffs (`Clause 7`), and lifecycle/federated annexes (`Annex A–C`) | Operationalizes Clauses `5–7` into executable release gates (`CP 4, 7, 8`), binds `CP 8` approval to `CP 9` admission, specifies `Managed-API`, `Pretraining-Distributed` (`E.1.8`), `KV Cache` & `MCP09` rules, and ships `MLS-*` conformance + `in-toto` v1 JSON Schema + Rego samples | Formal international ISO/IEC consensus authority supporting `ISO/IEC 27001`/`42001` risk treatments and regulatory alignment (e.g., EU AI Act Art. 15) |
-| **OWASP AI Exchange & LLM / Agentic / MCP Top 10** | Open-source (CC0/FLOSS) threat/control encyclopedia (major contributor to ISO/IEC 27090), risk rankings (`LLM01–10`, `MCP01–10`, `ASI`), and day-to-day testing guidance | Connects open threat lists into CI release gates (`CP 4, 7, 8 ↔ CP 9`) and ships runnable `Evidence Pack` JSON + Conftest Rego rules | Broad open community encyclopedia, domain-specific `MCP01–10` / `ASI` checklists, and rapid community updates |
-| **OWASP AISVS / LLMSVS** | Detailed, testable verification requirements (`C1–C12`) for AI/LLM security testing and assurance | Maps all twelve `AISVS v1.0` categories (`C1–C12`) and `MLS-*` L1–L3 conformance controls directly into CI/deploy admission (`CP 4/7/8 ↔ CP 9`) with Rego rules and controlled benchmarks ([Standards Alignment](references/STANDARDS-ALIGNMENT.md)) | Upstream OWASP verification specification breadth across hundreds of granular L1–L3 test items |
-| **OpenSSF *Visualizing Secure MLOps* (2025)** | Authoritative 9-stage MLOps lifecycle map and 22 controls anchored in `Sigstore`/`SLSA` supply-chain tooling | Separates blocking release decisions (`CP 4/7/8`) from integrity checkpoints (`CP 9`), adds `in-toto` Statement v1 Evidence Pack wrapping, `Managed-API` snapshots, LLM `KV Cache` isolation, Agentic `Intent Gate` / `MCP09`, `Pretraining-Distributed` (`E.1.8`), and runnable Conftest fixtures | Linux Foundation governance, deep `SLSA`/`Sigstore` ecosystem integration, and multi-vendor backing |
-| **CSA MAESTRO & AARM** | Dedicated 7-layer agentic threat modeling (`MAESTRO` `L1–L7`) and runtime action-authorization specification (`AARM` `R1–R9`) | Cross-maps all 7 `MAESTRO` layers (`L1–L7`) and `AARM` `R1–R9` ([AARM](references/AARM-ALIGNMENT.md) · [Standards](references/STANDARDS-ALIGNMENT.md)) into one full data-to-SOC lifecycle (`CP 1–10`) with Rego enforcement | Deep multi-agent threat-modeling methodology and dedicated runtime enforcement spec (`aarm.dev`) |
-| **Google SAIF** | Crisp 6-pillar executive framework for securing AI across corporate platforms | Translates principles into specific pipeline control points, Kubernetes serving rules ([`policies/k8s/`](policies/k8s/README.md)), SOC playbooks (`E.5`), and Evidence Pack schemas | Executive/cloud-strategy clarity backed by hyperscaler operational lessons |
-| **MITRE ATLAS** | Authoritative adversarial TTP matrix (`AML.T*`) and real-world AI incident case studies | Maps ATLAS techniques directly to CI gates, SIEM detections (Ch.10), `MLS-*` conformance controls, and release thresholds (Ch.6/12) | Canonical adversary technique database and incident CTI curation |
-| **NIST AI RMF / IR 8596 & ISO/IEC 42001 / 23894** | Organizational risk governance (`AI RMF`), CSF 2.0 alignment (`IR 8596`), and auditable AI Management Systems (`42001`) | Bridges `ISO 42001 Clauses 4–10` and `NIST AI RMF` functions directly to technical `CP 1–10` controls, SOC telemetry, and `in-toto` v1 `Evidence Pack` receipts ([Standards Alignment](references/STANDARDS-ALIGNMENT.md)) | Regulatory compliance, legal scope (e.g. EU AI Act), non-security AI risks (fairness, societal harm), and formal certification |
+| **MLSecOps Reference Model & Practical Guide v2.0.0** *(This Project)* | Shared AI lifecycle controls across data, training, supply chain, RAG/LLM, agentic/MCP, K8s serving, and SOC | Relies on upstream normative standards (`ISO/IEC 27090`), exhaustive manual test catalogs (`OWASP AISVS`), CTI databases (`MITRE ATLAS`), and production security tools (`ModelScan`, `Garak`, `Kyverno`, `Sigstore`) | Connects them through runnable Draft 2020-12 JSON Schemas (`Evidence Pack`, `MLS-*` L1–L3), fail-closed `OPA/Conftest` admission gates (`CP 4/7/8 ↔ CP 9` + K8s `vLLM`), `in-toto` v1 / `DSSE` / `Witness` / private `Archivista` patterns, `E.1.8` distributed pretraining, and a deterministic `18`-case static sample scanner |
+| **ISO/IEC 27090:2026** *(Primary baseline)* | Shared focus on poisoning, evasion, MIA, inversion, exfiltration, injection, supply-chain provenance, and federated ML (`Cl. 5–7`, `Anx A–C`) | Normative compromise definitions (`Cl. 6`), robustness–accuracy–privacy mitigation tradeoffs (`Cl. 7`), and federated threat taxonomy (`Annex C`) | Translates prose requirements into runnable `Evidence Pack` schemas, `CP 8 ↔ CP 9` digest binding, `Managed-API` hashes, `KV Cache` & `E.1.8` Rego gates, and static scanner checks |
+| **OWASP AISVS (`v1.01` & `1.02-dev`)** | Shared verification goals across training integrity, RAG ACLs, agentic sandboxing, MCP transport/schema safety, and quantization re-checks | Breadth of **280+ granular L1–L3 requirements** across `C1–C12` + `Appendix C` (`AI for Code Generation`) for manual app/agent audits | Enforces priority requirements (`C3.2.2`, `C3.5.2`, `C8.1.2`, `C8.2.2`, `C9.3.10–14`, `C9.5.8`, `C10.4.13–22`) in JSON Schema + Rego gates plus static checks (`MCP-REF-01`, `MCP-SCHEMADEPTH-01`, `MCP-ELICIT-01`) ([Standards Alignment](references/STANDARDS-ALIGNMENT.md)) |
+| **OWASP MLSVS & LLMSVS** *(Incubator projects)* | Shared verification ambition across classical ML pipelines (`MLSVS`) and LLM configurations/memory/agents (`LLMSVS V1–V8`) | `LLMSVS` adds ASVS-style LLM checklist items including online continual weight-learning drift (`V3`); `MLSVS` (`2023`) establishes OWASP ML trust/procurement project themes | Provides active, maintained, machine-verifiable schemas, Rego admission gates, and static model/MCP scanning across classic ML, LLM, and Pretraining (where `MLSVS` currently publishes a charter only) |
+| **OWASP AI Exchange & LLM / Agentic / MCP Top 10** | Shared community taxonomy of `LLM01–10`, `MCP01–10`, and `ASI*` failure modes and runtime mitigations | Exhaustive open encyclopedia (`AI Exchange`), rapid community updates, and risk-ranked Top 10 threat lists | Wires those risk themes into blocking CI gates (`CP 4/7/8 ↔ CP 9`), Kubernetes `vLLM` Rego policies, and canonical `MCP09` hash-pinning checks |
+| **OpenSSF *Visualizing Secure MLOps* (2025)** | Shared lifecycle stages (`CP 1–10` vs. 9 MLOps stages) and cryptographic supply-chain integrity goals | Deep live signing & provenance ecosystem built around **`SLSA`**, **`Sigstore`/`Cosign`/`Rekor`**, and OpenSSF supply-chain tooling | Adds `Evidence Pack` Draft 2020-12 schemas, `in-toto` v1 / `DSSE` wrapping, `Witness` Rego + private `Archivista` patterns, `CP 8 ↔ CP 9` digest enforcement, `Managed-API`, `KV Cache`, `E.1.8`, and a binary header scanner |
+| **CSA MAESTRO & AARM** | Shared multi-agent threat modeling and runtime action authorization before tool execution | Deep **7-layer agentic threat modeling** (`MAESTRO L1–L7`) and formal **runtime action-auth specification** (`AARM R1–R9`) | Bridges `L1–L7` & `R1–R9` ([AARM](references/AARM-ALIGNMENT.md)) directly into `Evidence Pack` / Rego release gates, `MCP` scanning, and full-lifecycle data-to-SOC playbooks (`E.5`) |
+| **Google SAIF** | Shared 6-pillar principles covering data protection, pipeline controls, supply chain, and runtime defense | Enterprise hyperscale platform architecture patterns from large-scale ML operations | Operationalizes those principles into concrete `CP 1–10` CI gates, `policies/k8s/` `vLLM` Rego rules, `E.5` SOC playbooks, and `Evidence Pack` contracts |
+| **MITRE ATLAS** | Shared adversarial threat vocabulary mapped directly to pipeline validations and SOC alerts | Canonical adversary TTP/sub-technique matrix (`AML.T*`), kill-chain structure, and curated real-world AI incident case studies | Grounds `ATLAS` TTPs into enforceable release thresholds (`agentMisalignmentScore`, `redTeamPhasesCompleted`), static detections (`MODEL-*`, `MCP-*`), and SIEM rules |
+| **NIST AI RMF / IR 8596 & ISO/IEC 42001 / 23894** | Shared lifecycle risk management (`Govern`/`Map`/`Measure`/`Manage`) and auditable accountability | Comprehensive organizational governance (`ISO 42001 Cl. 4–10`), `IR 8596` `CSF 2.0` Detect/Respond/Recover profiles, and socio-technical fairness/safety scopes | Connects management clauses to concrete CI/CD admission gates, Kubernetes policies, signed `Evidence Pack` (`in-toto`/`DSSE`) receipts, and `E.5` incident playbooks |
 
 ### Honest strengths & current limitations
 
@@ -70,7 +92,7 @@ This repository is **not** meant to replace international standards or vendor se
 
 **Known limitations & gaps (transparent by design):**
 1. **Single-maintainer open-source project:** independent community work, not backed by standards-body consensus or usable as a formal ISO/OWASP certification claim.
-2. **Controlled benchmark vs. longitudinal field telemetry:** [`scripts/eval_benchmark.py`](scripts/eval_benchmark.py) and unit/negative checks (`scripts/verify_repo.py`) verify scanner recall, zero false positives on included edge cases, and policy accuracy deterministically on constructed CVE-class fixtures (`11/11` recall, `0/5` FPR, `7/7` policy fixtures), **not** multi-organization longitudinal production incident-reduction telemetry. Built-in sample checks complement — never replace — dedicated production tools (`ModelScan`, `Garak`, `Promptfoo`, `Kyverno`, `Gitleaks`).
+2. **Controlled benchmark vs. longitudinal field telemetry:** [`scripts/eval_benchmark.py`](scripts/eval_benchmark.py) and unit/negative checks (`scripts/verify_repo.py`) verify scanner recall, zero false positives on included edge cases, and policy accuracy deterministically on constructed CVE-class fixtures (`12/12` recall, `0/6` FPR, `7/7` policy fixtures), **not** multi-organization longitudinal production incident-reduction telemetry. Built-in sample checks complement — never replace — dedicated production tools (`ModelScan`, `Garak`, `Promptfoo`, `Kyverno`, `Gitleaks`).
 3. **Copyrighted standard text & conceptual-only edge mappings:** [Standards Alignment](references/STANDARDS-ALIGNMENT.md) and [Chapter 15](chapters-en/15-conclusion-appendix.md#appendix-isoiec-270902026-clause-cross-reference) cross-map **ISO/IEC 27090:2026**, **ISO/IEC 42001**, **OWASP AISVS (`C1–C12`)**, **CSA MAESTRO (`L1–L7`)**, **NIST IR 8596**, and **MITRE ATLAS** by clause topic and requirement; verbatim ISO/IEC clause text is never reproduced due to copyright, and Google SAIF / NIST AI 600-1 remain high-level thematic bridges.
 4. **Hyperscaler hardware silicon manufacturing out of scope:** while `E.1.8` covers self-managed multi-node GPU cluster security (`NCCL`/RoCE isolation, worker attestation, checkpoint signing, SFT-to-DPO validation gates), underlying custom-silicon hardware-fabric manufacturing remains the cloud provider's shared-responsibility boundary.
 
@@ -145,13 +167,13 @@ Executive lifecycle (detail in [Chapter 6](chapters-en/06-pipeline.md)):
 
 ## Downloads
 
-**Latest release:** **v1.5.0** · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780)
+**Latest release:** **v2.0.0** · [Zenodo DOI](https://doi.org/10.5281/zenodo.21206780)
 
 | Format | Link |
 |--------|------|
 | **Documentation site** | [mhaghighian.github.io/MLSecOps](https://mhaghighian.github.io/MLSecOps/) |
 | **Markdown** | `chapters-en/` in this repository |
-| **Source (ZIP)** | [v1.5.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v1.5.0.zip) |
+| **Source (ZIP)** | [v2.0.0 archive](https://github.com/MHaghighian/MLSecOps/archive/refs/tags/v2.0.0.zip) |
 
 All releases: [GitHub Releases](https://github.com/MHaghighian/MLSecOps/releases). Pre-built **DOCX** (and **PDF** when conversion succeeds) plus `HANDBOOK-SHA256SUMS.txt` are attached automatically on new `v*.*.*` release tags via [`.github/workflows/handbook-artifacts.yml`](.github/workflows/handbook-artifacts.yml); for historical releases (`v1.1.1`–`v1.3.0`) or custom builds, generate Word locally (below).
 
@@ -238,8 +260,10 @@ If you review the guide and agree to be listed, we can add your name under **Com
 
 See [CITATION.cff](CITATION.cff) for machine-readable metadata.
 
+**Authors:** [Moslem Haghighian](https://github.com/MHaghighian) · [Arian Gharedaghi](https://github.com/ariangh001)
+
 ```text
-Haghighian, M. (2026). MLSecOps Reference Model & Practical Guide (v1.5.0).
+Haghighian, M., & Gharedaghi, A. (2026). MLSecOps Reference Model & Practical Guide (v2.0.0).
 Zenodo. https://doi.org/10.5281/zenodo.21206780
 ```
 

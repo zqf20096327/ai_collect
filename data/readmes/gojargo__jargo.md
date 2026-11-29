@@ -60,16 +60,16 @@ Runtime, the remote services), so giving up Python costs little here. See the
 ## Benchmarks
 
 1,000 concurrent sessions served on 3 CPUs: one jargo process, against one
-Pipecat 1.15 process per CPU (the GIL holds each to one core).
+Pipecat 1.16 process per CPU (the GIL holds each to one core).
 
 | | jargo | Pipecat |
 |---|---|---|
-| Memory, idle | 8.6 MiB | 162 MiB |
-| Memory, 1,000 sessions | 124 MiB | 357 MiB |
-| Throughput | 96k frames/s | 10.8k frames/s |
-| Startup per session | 0.12 ms | 1.08 ms |
+| Memory, idle | 7.8 MiB | 162 MiB |
+| Memory, 1,000 sessions | 131 MiB | 357 MiB |
+| Throughput | 76k frames/s | 14.4k frames/s |
+| Startup per session | 0.13 ms | 0.93 ms |
 
-Medians of 6 runs on a GitHub-hosted runner (AMD EPYC 7763), every difference
+Medians of 6 runs on a GitHub-hosted runner (AMD EPYC 9V74), every difference
 significant. This is framework overhead only: provider round trips dominate what
 a caller hears, and cost the same on both. [Method](docs/benchmarks.md).
 
@@ -86,7 +86,9 @@ a caller hears, and cost the same on both. [Method](docs/benchmarks.md).
 - **RTVI** data channel: works with existing RTVI clients, and with the
   [jargo web clients](https://github.com/gojargo/jargo-web) (JavaScript, React,
   Vue and web components).
-- **Concurrent by design**: independent processors; interruptions are frames.
+- **Concurrent by design**: sessions run in parallel on every core, each on a
+  [loop of its own](docs/concepts/session-loop.md) where its processors take
+  turns in a predictable order; interruptions are frames.
 
 ## Providers
 

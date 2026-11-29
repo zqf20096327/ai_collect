@@ -7,7 +7,9 @@
 <a href="https://trendshift.io/repositories/21344?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-21344" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/21344" alt="HenryNdubuaku%2Fcognition-compendium | Trendshift" width="250" height="55"/></a>
 
 ## Overview
-Most textbooks bury good ideas under dense notation, skip the intuition, assume you already know half the material, and quickly get outdated in fast-moving fields like AI. This is an open, unconventional textbook covering maths, computing, and artificial intelligence from the ground up. Written for curious practitioners looking to deeply understand the stuff, not just survive an exam/interview. 
+Most textbooks bury good ideas under dense notation, skip the intuition, assume you already know half the material, and quickly get outdated in fast-moving fields like AI. This is an open, unconventional textbook covering maths, computing, and artificial intelligence from the ground up. Written for curious practitioners looking to deeply understand the stuff, not just survive an exam/interview.
+
+Code snippets and take-home exercises across the maths, machine learning, and AI chapters are tabbed in **PyTorch** (default), **JAX** (runnable directly in the browser), and **[Jacobi](https://github.com/HenryNdubuaku/jacobi)** (`cargo add jacobi`) for Rust programmers, an XLA/PJRT-compiled Rust ML framework with PyTorch ergonomics. Systems, algorithms, SIMD, and GPU chapters pair every Python, C/C++, and CUDA C++ listing with idiomatic **Rust** and NVIDIA's official **[CUDA Rust](https://github.com/NVIDIA/cuda-rust)** (`cuda-oxide` and `cutile-rs`).
 
 ## Background
 Over the past years working in AI/ML, I filled notebooks with intuition first, real-world context, no hand-waving explanations of maths, computing and AI concepts. In 2025, a few friends used these notes to prep for interviews at DeepMind, OpenAI, Nvidia etc. They all got in and currently perform well in their roles. Meanwhile I got in Y Combinator last year. So I'm sharing to everyone.

@@ -23,6 +23,24 @@ _In June 2023, I wrote the blog post [The How and Why of Reading 300 Papers in 5
 
 #### Papers Read in 2026:
 
+##### [26-11-29] [paper626]
+- DistillPath: An Efficient 22M Distilled Pathology Encoder Approaching Large Foundation Model Performance
+ [[pdf]](https://arxiv.org/abs/2608.17872) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/DistillPath%20An%20Efficient%2022M%20Distilled%20Pathology%20Encoder%20Approaching%20Large%20Foundation%20Model%20Performance.pdf)
+- `ECCV Workshops 2026`
+- [Computational Pathology] 
+```
+Interesting paper, glad that I decided to read this. Conceptually simple method which makes sense, Figure 2 gives a very good overview. Neat that they use online tile streaming with their own implementation. Not exactly huge gains compared to the Kaiko student initialization / baseline, and quite far from the corresponding teacher (which of course is to be expected I suppose, but I've seen H0-mini be very close to or even a bit better than its teacher H-optimus-0, so maybe I was just hoping for a bit more), but still. The BrHis results in Table 2 seem a bit odd though, the Virchow2 student really stands out there. The PLISM robustness results in Table 6 compared to Table 4 are also quite interesting, that you get really strong performance when using the imagenet initialization. "Each run took about 24–29 GPU-hours on one NVIDIA RTX 4090", this is also really neat, that you can use a single quite small GPU and it still just takes roughly a day to run.
+```
+
+##### [26-11-29] [paper625]
+- A Simple Recipe for Competitive Low-compute Self supervised Vision Models
+ [[pdf]](https://arxiv.org/abs/2301.09451) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/A%20Simple%20Recipe%20for%20Competitive%20Low-compute%20Self%20supervised%20Vision%20Models.pdf)
+- `arxiv, 2023-01`
+- [Miscellaneous]
+```
+Somewhat interesting paper. Simple approach which makes sense. Not overly impressive results perhaps, I was probably expecting at least a bit more.
+```
+
 ##### [26-11-28] [paper624]
 - Learning What Helps: Task-Aligned Context Selection for Vision Tasks 
  [[pdf]](https://openaccess.thecvf.com/content/CVPR2026/html/Guo_Learning_What_Helps_Task-Aligned_Context_Selection_for_Vision_Tasks_CVPR_2026_paper.html) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Learning%20What%20Helps%20Task-Aligned%20Context%20Selection%20for%20Vision%20Tasks.pdf)
@@ -1030,31 +1048,4 @@ Quite interesting paper, the proposed approach is conceptually interesting and m
 - `ICLR 2025`
 - [Language Models] 
 ```
-Quite interesting and well-written paper. Conceptually simple and quite intuitive approach, neat that it also seems to work well overall. (seems like Figure 3 is covering the bottom row of Table 2 though^^)
-```
-
-##### [25-08-12] [paper512]
-- MoMA: A Mixture-of-Multimodal-Agents Architecture for Enhancing Clinical Prediction Modelling
- [[pdf]](https://arxiv.org/abs/2508.05492) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/MoMA%20A%20Mixture-of-Multimodal-Agents%20Architecture%20for%20Enhancing%20Clinical%20Prediction%20Modelling.pdf)
-- `arxiv, 2025-08`
-- [ML for Medicine/Healthcare], [Language Models], [EHRs]
-```
-Well-written and quite interesting paper. Things are explained well, Figure 1 gives a good overview. The approach is conceptually quite straightforward, seems to perform quite well compared to a vision-language model at least. A pretty nice paper to read.
-```
-
-##### [25-08-11] [paper511]
-- Decoding-Based Regression
- [[pdf]](https://openreview.net/forum?id=avUQ8jguxg) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/Decoding-Based%20Regression.pdf)
-- `TMLR, 2025`
-- [Language Models]
-```
-Quite interesting paper. Everything is solid and results are reasonable etc, but I was just hoping for a bit more, not entirely sure how much this added compared to "Performance Prediction for Large Systems via Text-to-Text Regression" and "OmniPred: Language Models as Universal Regressors" which I already have read. I did not follow much at all in Secton 3.3, difficult for me to judge how valuable this theoretical analysis is.
-```
-
-##### [25-08-10] [paper510]
-- OmniPred: Language Models as Universal Regressors
- [[pdf]](https://openreview.net/forum?id=t9c3pfrR1X) [[annotated pdf]](https://github.com/fregu856/papers/blob/master/commented_pdfs/OmniPred%20Language%20Models%20as%20Universal%20Regressors.pdf)
-- `TMLR, 2024`
-- [Language Models] 
-```
-Quite interesting paper. I thought this was going to provide some more method details and background than "Performa
+Quite interesting and well-written paper. Conceptually simple and quite intuitive approach, neat that it also s

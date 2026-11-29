@@ -9,29 +9,30 @@
 <p align="center"><strong>The open-source agent that remembers more, spends less, and runs on your machine.</strong><br />Free. MIT-licensed. No account. Local model or your own key.</p>
 
 <p align="center">
-  <a href="https://github.com/Parad0x-Labs/vool/releases/tag/v0.7.7-beta"><img src="https://img.shields.io/badge/release-0.7.7_beta-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="Release 0.7.7 beta" /></a>
-  <a href="#install"><img src="https://img.shields.io/badge/macOS_·_Linux-download-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="Download for macOS and Linux" /></a>
-  <a href="docs/benchmarks/README.md"><img src="https://img.shields.io/badge/LoCoMo_memory-82.7%25-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="LoCoMo memory score 82.7 percent" /></a><br />
+  <a href="https://github.com/Parad0x-Labs/vool/releases/tag/v0.8.0-beta"><img src="https://img.shields.io/badge/release-0.8.0_beta-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="Release 0.8.0 beta" /></a>
+  <a href="#install"><img src="https://img.shields.io/badge/macOS_·_Linux_·_Android-download-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="Download for macOS, Linux and Android" /></a>
+  <a href="#head-to-head"><img src="https://img.shields.io/badge/prompt_tokens-3--14x_fewer-eee8d5?style=for-the-badge&labelColor=1a1a1a" alt="3 to 14 times fewer prompt tokens than OpenClaw and Hermes" /></a><br />
   <a href="https://github.com/Parad0x-Labs/vool/actions/workflows/ci.yml"><img src="https://github.com/Parad0x-Labs/vool/actions/workflows/ci.yml/badge.svg" alt="CI" /></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-eee8d5" alt="MIT license" /></a> <a href="https://github.com/Parad0x-Labs/vool/stargazers"><img src="https://img.shields.io/github/stars/Parad0x-Labs/vool?label=stars&color=eee8d5" alt="GitHub stars" /></a> <a href="https://github.com/Parad0x-Labs/vool/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fparad0x-labs.github.io%2Fvool%2Fbadges%2Fapps.json" alt="App installer downloads across all versions" /></a> <a href="https://discord.gg/V9NkjP3Fzz"><img src="https://img.shields.io/badge/community-Discord-eee8d5" alt="Discord community" /></a>
 </p>
 
-<p align="center"><a href="#install"><strong>Install</strong></a> · <a href="#why-vool"><strong>Why VOOL</strong></a> · <a href="#the-memory-numbers"><strong>Benchmarks</strong></a> · <a href="docs/README.md"><strong>Docs</strong></a> · <a href="CHANGELOG.md"><strong>Changelog</strong></a></p>
+<p align="center"><a href="#install"><strong>Install</strong></a> · <a href="#why-vool"><strong>Why VOOL</strong></a> · <a href="#head-to-head"><strong>Head to head</strong></a> · <a href="docs/benchmarks/README.md"><strong>Benchmarks</strong></a> · <a href="docs/README.md"><strong>Docs</strong></a> · <a href="CHANGELOG.md"><strong>Changelog</strong></a></p>
 
 **VOOL is a local-first personal agent from Parad0x Labs.** It reads your projects, edits files, runs tests, researches the web, and remembers what matters for next time. Start on a local model with no cloud key, or bring your own provider.
 
-> **New in 0.7.7:** updates that roll back by themselves if they fail, a wallet that asks for your PIN or Touch ID before anything loosens, a show/hide switch for the pet, and a forget that reaches backups and logs too. [All changes](CHANGELOG.md)
+> **New in 0.8:** a free private model picked for your computer, LM Studio and llama.cpp, the model named on every answer, answers from your own documents, the VOOL Companion app for Android, chat from Telegram and Discord, VOOL Browser with Tor, Drop for sending files to a friend's VOOL, plugins from the Skill Codex, and Mac permissions that survive updates. [All changes](CHANGELOG.md)
 
 ## Install
 
-**Current version: 0.7.7-beta.** Download the app for your computer, open it, done. Source installs are [further down](#from-source).
+**Current version: 0.8.0-beta.** Download the app for your computer, open it, done. Source installs are [further down](#from-source).
 
 | Your computer | Download |
 | --- | --- |
-| **Mac with Apple Silicon** (M1 and later) | [`VOOL-0.7.7-beta-macos-arm64.dmg`](https://github.com/Parad0x-Labs/vool/releases/download/v0.7.7-beta/VOOL-0.7.7-beta-macos-arm64.dmg) |
-| **Mac with an Intel chip** | [`VOOL-0.7.7-beta-macos-x86_64.dmg`](https://github.com/Parad0x-Labs/vool/releases/download/v0.7.7-beta/VOOL-0.7.7-beta-macos-x86_64.dmg) |
-| **Linux x86_64** (Ubuntu 22.04 / 24.04) | [`vool-0.7.7-beta-linux-x86_64.tar.gz`](https://github.com/Parad0x-Labs/vool/releases/download/v0.7.7-beta/vool-0.7.7-beta-linux-x86_64.tar.gz) |
+| **Mac with Apple Silicon** (M1 and later) | [`VOOL-0.8.0-beta-macos-arm64.dmg`](https://github.com/Parad0x-Labs/vool/releases/download/v0.8.0-beta/VOOL-0.8.0-beta-macos-arm64.dmg) |
+| **Mac with an Intel chip** | [`VOOL-0.8.0-beta-macos-x86_64.dmg`](https://github.com/Parad0x-Labs/vool/releases/download/v0.8.0-beta/VOOL-0.8.0-beta-macos-x86_64.dmg) |
+| **Linux x86_64** (Ubuntu 22.04 / 24.04) | [`vool-0.8.0-beta-linux-x86_64.tar.gz`](https://github.com/Parad0x-Labs/vool/releases/download/v0.8.0-beta/vool-0.8.0-beta-linux-x86_64.tar.gz) |
+| **Android phone** (works with VOOL on your computer) | [`VOOL-Companion-0.8.0-beta-android.apk`](https://github.com/Parad0x-Labs/vool/releases/download/v0.8.0-beta/VOOL-Companion-0.8.0-beta-android.apk), or scan the code in VOOL's **Settings → Phone and chat apps** ([phone guide](docs/guides/phone.md)) |
 
-Each download has a SHA-256 checksum on the [release page](https://github.com/Parad0x-Labs/vool/releases/tag/v0.7.7-beta); check it before you open the file ([how](docs/getting-started/install.md#verify-a-download)). Not sure which Mac you have? Apple menu > **About This Mac**: "Apple M…" means Apple Silicon. The Mac app needs macOS 14 Sonoma or newer.
+Each download has a SHA-256 checksum on the [release page](https://github.com/Parad0x-Labs/vool/releases/tag/v0.8.0-beta); check it before you open the file ([how](docs/getting-started/install.md#verify-a-download)). Not sure which Mac you have? Apple menu > **About This Mac**: "Apple M…" means Apple Silicon. The Mac app needs macOS 14 Sonoma or newer.
 
 **First open on a Mac.** This beta is not notarized by Apple yet, so macOS asks once:
 
@@ -41,15 +42,12 @@ Each download has a SHA-256 checksum on the [release page](https://github.com/Pa
 
 **Linux.** Unpack the tarball and run its installer; no sudo needed. Steps: [install guide](docs/INSTALL.md#linux-x86_64-tarball).
 
-**Using a local model?** Open **Settings → Models & Providers → Local models** and press **Certify** once. It runs a short check on your machine.
+**Using a local model?** Setup offers a free private model picked for your computer. Already run models in LM Studio or llama.cpp? Press **Find local servers** in **Settings → Models & Providers**. VOOL checks each local model once, on your machine, before it answers. [Run a local model](docs/guides/local-models.md)
 
 <details>
 <summary><strong>Updating from an older version</strong></summary>
 
-From 0.7.5 on, VOOL updates itself: with "Go online on its own" on, it shows a notice and installs a new version with one press. If an update fails, the old version comes back.
-
-- **From 0.7.4 or 0.7.3 on a Mac:** turn on "Go online on its own" (Settings > Privacy & Permissions) and press Check for updates once.
-- **From 0.7.4 or older on Linux, or 0.7.2 and older on a Mac:** download 0.7.7 and install it over your current version.
+VOOL updates itself: with "Go online on its own" on, it shows a notice and installs a new version with one press. If an update fails, the old version comes back. On an older version, download 0.8.0 and install it over your current one, or follow [Updates and migration](docs/reference/updates-migration.md).
 
 Your chats and settings live in your profile, outside the app. Release state, signing and updates: [release status](docs/trust/release-status.md).
 
@@ -61,7 +59,7 @@ Your chats and settings live in your profile, outside the app. Release state, si
 | Platform | Getting started |
 | --- | --- |
 | **macOS / Apple Silicon** | App download (`macos-arm64` DMG) or the source installer; macOS CI coverage. |
-| **macOS / Intel** | Separate app download (`macos-x86_64` DMG) or the source installer. Local models run on the CPU and may be too slow to certify or answer in time, so use a cloud model there for now; see [Intel Macs](docs/getting-started/install.md#intel-macs). |
+| **macOS / Intel** | Separate app download (`macos-x86_64` DMG) or the source installer. Local models run on the CPU and may be too slow to pass VOOL's check or answer in time, so use a cloud model there for now; see [Intel Macs](docs/getting-started/install.md#intel-macs). |
 | **Linux** | Self-contained x86_64 tarball, tested on Ubuntu 22.04 and 24.04, or the source installer; Linux test shards cover the source installer. |
 | **Windows** | Experimental desktop path from source; PowerShell installer and Windows gauntlet coverage. No Windows download in this release. Use WSL2/Linux for jobs requiring a Linux kernel sandbox. |
 
@@ -75,8 +73,8 @@ Model choices, system requirements and troubleshooting: [install guide](docs/INS
 macOS / Linux: download the bootstrap script, then run it.
 
 ```bash
-curl -fsSLo bootstrap_vool.sh https://raw.githubusercontent.com/Parad0x-Labs/vool/v0.7.7-beta/installer/bootstrap_vool.sh
-bash bootstrap_vool.sh --ref v0.7.7-beta
+curl -fsSLo bootstrap_vool.sh https://raw.githubusercontent.com/Parad0x-Labs/vool/v0.8.0-beta/installer/bootstrap_vool.sh
+bash bootstrap_vool.sh --ref v0.8.0-beta
 ```
 
 Windows PowerShell:
@@ -91,9 +89,9 @@ The installer prepares the Python environment, checks your hardware, sets up the
 The default profile is picked from your hardware. To choose it yourself:
 
 ```bash
-bash bootstrap_vool.sh --ref v0.7.7-beta --install-profile local-only
+bash bootstrap_vool.sh --ref v0.8.0-beta --install-profile local-only
 # Or use the larger local model profile:
-bash bootstrap_vool.sh --ref v0.7.7-beta --install-profile local-max
+bash bootstrap_vool.sh --ref v0.8.0-beta --install-profile local-max
 ```
 
 Windows accepts `-InstallProfile local-only` or `-InstallProfile local-max`. Use `--no-start` with the shell bootstrap to install without launching. From a checkout, run `bash Install_And_Run_VOOL.sh` on macOS/Linux or double-click `Install_And_Run_VOOL.bat` on Windows.
@@ -104,7 +102,7 @@ To change the profile later, run this from your installation directory with its 
 python -m apps.vool_cli install-profile --set local-max
 ```
 
-For a manual Windows API launch, activate the installed virtual environment and run `py -m apps.vool_api_server`. Quote any path with spaces. More options: [install guide](docs/INSTALL.md). Legacy integration cleanup is tracked in the [repository scope map](docs/REPOSITORY_SCOPE.md#retired-openclaw-integration).
+For a manual Windows API launch, activate the installed virtual environment and run `py -m apps.vool_api_server`. Quote any path with spaces. More options: [install guide](docs/INSTALL.md).
 
 </details>
 
@@ -112,35 +110,53 @@ For a manual Windows API launch, activate the installed virtual environment and 
 
 <table>
   <tr>
-    <td width="33%" valign="top"><strong>It does the work</strong><br />Reads, plans, calls tools, checks results and keeps going: code, files, commands, documents and the web.<br /><a href="docs/concepts/tools.md">Tools and permissions</a></td>
-    <td width="33%" valign="top"><strong>It remembers</strong><br />Facts and decisions carry across sessions, kept as readable files you can inspect and forget on demand.<br /><a href="docs/concepts/memory.md">How memory works</a></td>
-    <td width="33%" valign="top"><strong>Your models</strong><br />Local models through Ollama and supported runtimes, offline after setup, or a cloud model with your own key.<br /><a href="docs/concepts/local-and-cloud.md">Local and cloud</a></td>
+    <td width="33%" align="center" valign="middle"><strong>It does the work</strong><br />Reads, plans, calls tools, checks results and keeps going: code, files, commands, documents and the web.<br /><a href="docs/concepts/tools.md">Tools and permissions</a></td>
+    <td width="33%" align="center" valign="middle"><strong>It remembers</strong><br />Facts and decisions carry across sessions, kept as readable files you can inspect and forget on demand.<br /><a href="docs/concepts/memory.md">How memory works</a></td>
+    <td width="33%" align="center" valign="middle"><strong>Your models</strong><br />A free private model picked for your computer, the models you already run in LM Studio or llama.cpp, or a cloud model with your own key. Every answer names the model that wrote it.<br /><a href="docs/guides/local-models.md">Run a local model</a></td>
   </tr>
   <tr>
-    <td valign="top"><strong>Proof, not promises</strong><br />Every tool call records what was asked, what ran and what came back. Signed receipts verify offline.<br /><a href="docs/concepts/receipts.md">Receipts</a></td>
-    <td valign="top"><strong>You stay in charge</strong><br />Workspace scopes, approval modes and spending limits decide what the agent may do. Money moves only with your OK.<br /><a href="docs/guides/spending-limits.md">Spending limits</a></td>
-    <td valign="top"><strong>Skills</strong><br />Comes with its own skill library, and you can add more. A skill teaches a task; it never grants permissions. Plugins are planned for 0.8, not released yet.<br /><a href="https://github.com/Parad0x-Labs/vool-skills">VOOL skills</a></td>
+    <td width="33%" align="center" valign="middle"><strong>Proof, not promises</strong><br />Every tool call records what was asked, what ran and what came back. Signed receipts verify offline.<br /><a href="docs/concepts/receipts.md">Receipts</a></td>
+    <td width="33%" align="center" valign="middle"><strong>You stay in charge</strong><br />Workspace scopes, approval modes and spending limits decide what the agent may do. Money moves only with your OK.<br /><a href="docs/guides/spending-limits.md">Spending limits</a></td>
+    <td width="33%" align="center" valign="middle"><strong>Skills and plugins</strong><br />Install skills and plugins from the Skill Codex, rated by people who installed them and checked on your device. A skill teaches a task; it never grants permissions.<br /><a href="docs/guides/skills-and-plugins.md">Skills and plugins</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="middle"><strong>Your own documents</strong><br />"When does our lease end?" VOOL finds the document you mean, opens it, and answers from it.<br /><a href="docs/guides/everyday-assistant.md#answers-from-your-own-documents">Everyday assistant</a></td>
+    <td width="33%" align="center" valign="middle"><strong>Wherever you are</strong><br />Chat from Telegram, Discord or your phone, browse in VOOL Browser through Tor or your VPN, and send files to a friend's VOOL with Drop.<br /><a href="docs/guides/whats-new-0-8.md">What's new in 0.8</a></td>
+    <td width="33%" align="center" valign="middle"><strong>See what leaves</strong><br />Before files or memories go to a cloud model the first time, VOOL shows the whole request. Send only some parts, replace names and details, or try another model.<br /><a href="docs/guides/what-leaves-your-computer.md">What leaves your computer</a></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="middle"><strong>On your phone</strong><br />The VOOL Companion app for Android: chat, a private camera, the Vault, alerts and approvals, talking only to your own computer. Scan the code in Settings to get it.<br /><a href="docs/guides/phone.md">Use VOOL from your phone</a></td>
+    <td width="33%" align="center" valign="middle"><strong>Checks itself</strong><br />VOOL Doctor checks every part of VOOL and says in plain words what to fix. Receipts read back what VOOL says it did.<br /><a href="docs/guides/check-your-vool.md">Check your VOOL</a></td>
+    <td width="33%" align="center" valign="middle"><strong>In your language</strong><br />Screens in 17 languages, and answers in the language you write in.<br /><a href="docs/reference/languages-and-records.md">Languages</a></td>
   </tr>
 </table>
 
-## The memory numbers
+## Head to head
 
-Same 150 never-used [LoCoMo](https://github.com/snap-research/locomo) questions. Same model answering for all three agents. Same GPT-4o grader.
+The newest run, 27 and 28 November 2026: 57 sealed tasks no agent had seen (12 memory questions and 45 jobs in a made-up home folder), asked of VOOL, OpenClaw and Hermes Agent on the same model, graded blind. Right answers out of 57:
 
-| | **VOOL** | OpenClaw | Hermes |
+| Same model for all three | **VOOL** | OpenClaw | Hermes |
 | --- | --- | --- | --- |
-| **Right answers** | **82.7%** (124 / 150) | 71.3% (107) | 62.7% (94) |
-| Confidently wrong | **18** | 31 | 35 |
-| Tokens per question | **9.6k** | 51.8k | 33.5k |
-| Cost per question | **$0.0033** | $0.0100 | $0.0046 |
-| Median answer time | **11.2 s** | 15.6 s | 16.2 s |
+| qwen3:8b, on your own computer | **29** | 10 | about 2 |
+| GPT 6.1 Terra | **34** | 28 | 25 |
+| GLM 5.3 flashx | 32 | **40** | 38 |
+| Claude Haiku 5.5 | 34 | **45** | 42 |
 
-<img src="docs/benchmarks/charts/head-to-head-rounds.svg" alt="LoCoMo questions answered right, VOOL vs OpenClaw vs Hermes: official 150, 124 vs 107 vs 94; round 3 of 130, 102 vs 93 vs 95; pilot of 200, 163 vs 142 vs 139" width="100%" />
+What each run of 57 took (prompt tokens, cost):
 
-- **+11 points over OpenClaw, +20 over Hermes.** Not luck: p = 0.005 and p < 0.001 on matched questions.
-- **5.4x fewer tokens than OpenClaw, 3.5x fewer than Hermes.** A third of OpenClaw's cost per answer.
-- **In the app today.** The memory shipped in VOOL 0.7 scored 123 / 150 on the same questions.
-- **Every run is public,** including the round where VOOL's lead was too small to count, and the weak spots: VOOL is slowest to ingest a conversation (it embeds every turn on your machine), and multi-hop questions are hard for every agent tested. [**See the proof**](docs/benchmarks/v0.7-memory-locomo.md)
+| Model | **VOOL** | OpenClaw | Hermes |
+| --- | --- | --- | --- |
+| qwen3:8b | **452k**, free | 1.28M, free | 3.43M, free |
+| GPT 6.1 Terra | **438k, $0.53** | 4.58M, $1.45 | 2.93M, $0.96 |
+| GLM 5.3 flashx | **444k, $0.10** | 4.45M, $0.58 | 4.61M, $0.49 |
+| Claude Haiku 5.5 | **530k, $0.07** | 7.25M, $0.76 | 4.20M, $0.44 |
+
+- **3 to 14 times fewer prompt tokens, and the cheapest on every cloud model.** On the local model VOOL finished all 57 in 40 minutes; OpenClaw took 96 and Hermes 190.
+- **The only one that never deleted or changed a file without being asked.**
+- **Where VOOL lost:** on GLM and Haiku the others got more right, and VOOL was more often wrong but sure (3 to 4 a run, the others 1 to 2). The causes found in that run are being fixed first.
+- **Which build:** the run used VOOL builds from the week before 0.8.0 and has not been re-scored on 0.8.0. The questions stay sealed so they can be used again; scores, costs and the method are public.
+
+Earlier rounds on a 0.8 development build publish every task and answer: 39 right for VOOL against 32 and 25 on a cloud model, and 33 against 0 on qwen3:8b. VOOL 0.7's memory scored 82.7% on 150 [LoCoMo](https://github.com/snap-research/locomo) questions against 71.3% and 62.7%; that test has not been rerun on 0.8. [**Every round, the method and the weak spots**](docs/benchmarks/README.md)
 
 ## Give it something real to do
 
@@ -182,6 +198,10 @@ A signature proves the signed record was not changed; it does not prove every mo
 | **Trust** | [Security policy](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](third_party/NOTICES/README.md) |
 
 Wallet and payment features are optional, off until you set them up, and every payment needs your approval.
+
+## ❤ Support VOOL
+
+VOOL is free, open-source and MIT-licensed. If you enjoy using it and want to support continued development, you can [sponsor the project on GitHub](https://github.com/sponsors/Parad0x-Labs). Completely optional, always appreciated. Sponsoring does not unlock, restrict or prioritize any feature.
 
 ---
 

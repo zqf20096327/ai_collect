@@ -234,11 +234,11 @@ NEXT_PUBLIC_ADMIN_API_BASE_URL=http://localhost:8000/api/admin/v1
 
 ### 用户 Web
 
-用户站点与管理端共用 `admin-frontend/` 工程，提供密码、GitHub／邮箱验证码登录、账号概览与 Web 登录身份管理。默认开发地址为 `http://localhost:3002`；如需改用用户站点端口，可在同一目录运行 `npx next dev --port 3000`。
+用户站点与管理端共用 `admin-frontend/` 工程，提供账号密码、GitHub／邮箱验证码登录、账号概览与 Web 登录身份管理，并提供 Web 学习端：`/dashboard` 学习工作台、`/practice` 刷题（随机／顺序／智能、知识点专项、错题重练）、`/mistakes` 错题本（统计、筛选、详情、批量掌握与重练）、`/formulas` 公式卡与 `/knowledge-graph` 知识图谱。408 套卷、今日复习、番茄钟、导出与 AI 诊断仍仅在小程序端。默认开发地址为 `http://localhost:3002`；如需改用用户站点端口，可在同一目录运行 `npx next dev --port 3000`。
 
-本地后端需设置 `USER_WEB_BASE_URL=http://localhost:3000`、`ADMIN_WEB_BASE_URL=http://localhost:3002`，并为对应进程配置两个 Web 地址和 Admin 主机识别。GitHub 回调应为用户 Web 同源的 `/api/v1/auth/github/callback`，以便保留 host-only Cookie。生产两站共用源码但使用独立身份域；真实账号授权和收件仍需验收。
+本地后端的 `USER_WEB_BASE_URL` / `ADMIN_WEB_BASE_URL` 必须与浏览器实际访问的 Origin 完全一致；不一致时登录接口返回 403（页面显示“没有权限执行此操作”）。默认 `npm run dev` 运行在 `http://localhost:3002`，若用户端与 Admin 共用该地址，两者都设为 `http://localhost:3002`；若另起 `npx next dev --port 3000` 作为用户站点，则设 `USER_WEB_BASE_URL=http://localhost:3000`、`ADMIN_WEB_BASE_URL=http://localhost:3002`，并为对应进程配置 Web 地址和 Admin 主机识别。GitHub 回调应为用户 Web 同源的 `/api/v1/auth/github/callback`，以便保留 host-only Cookie。生产两站共用源码但使用独立身份域；真实账号授权和收件仍需验收。
 
-小程序只提供微信一键登录，不提供邮箱登录或账号绑定。身份管理入口统一放在 Web；微信绑定方式待定，当前不开放。
+小程序使用微信一键登录，身份管理由 Web 发起。用户可在「个人中心 → 登录与安全」验证已有邮箱或 GitHub，获取关联码后在小程序确认账号统一；以原小程序学习账号为主，冲突数据不覆盖。由独立 `USER_MINI_BINDING_ENABLED` / `USER_MINI_BINDING_CLIENT_READY` 开关控制，不依赖微信网站 OAuth。
 
 开发环境会初始化本地管理员：
 
@@ -248,6 +248,17 @@ NEXT_PUBLIC_ADMIN_API_BASE_URL=http://localhost:8000/api/admin/v1
 | 密码 | `admin` |
 
 > 仅限本地开发。生产环境必须禁用或替换默认管理员。
+
+开发环境还提供用户 Web 测试账号，用于本地学习端联调（无邮箱、GitHub 或微信身份）：
+
+| 字段 | 值 |
+| --- | --- |
+| 用户名 | `user` |
+| 密码 | `user` |
+
+在 `backend/` 下运行 `python scripts/seed_local_test_user.py` 创建或校验该账号（幂等）。脚本仅允许 `APP_ENV=development` 且 `DATABASE_URL` 为本地 SQLite，不会写入生产或共享库；生产注册流程仍要求至少 12 位并同时包含大小写字母和数字的密码。
+
+> 仅限本地开发。该账号不用于生产、测试服或任何共享环境。
 
 ### 微信小程序
 

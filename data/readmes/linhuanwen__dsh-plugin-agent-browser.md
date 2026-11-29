@@ -9,10 +9,10 @@
 `dsh-plugin-agent-browser` · DSH 桌面端插件
 
 <p>
-  <img alt="version 1.5.29" src="https://img.shields.io/badge/version-1.5.29-2563eb?style=flat-square" />
+  <img alt="version 1.5.33" src="https://img.shields.io/badge/version-1.5.33-2563eb?style=flat-square" />
   <img alt="DSH 0.2.2 - 0.3.0" src="https://img.shields.io/badge/DSH-0.2.2%20~%200.3.0-1d4ed8?style=flat-square" />
   <img alt="17 tools" src="https://img.shields.io/badge/tools-17-0f766e?style=flat-square" />
-  <img alt="477 tests passed" src="https://img.shields.io/badge/tests-477%20passed-16a34a?style=flat-square" />
+  <img alt="521 tests passed" src="https://img.shields.io/badge/tests-521%20passed-16a34a?style=flat-square" />
   <img alt="platform Windows and macOS" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-475569?style=flat-square" />
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-0284c7?style=flat-square" />
 </p>
@@ -79,7 +79,7 @@ DSH 桌面端本来就能开网页：你点开、你操作。这个插件补的�
 | **失败不毁现场** | 导航失败自动退回上一页，错误里带 `nav_dns` / `nav_cert` / `nav_blocked` 等具体原因；错误页上不会返回空树假成功 |
 | **过程看得见** | Web 端为截图 / 打开 / 下载各出一张工具卡片，模型调了什么、页面长什么样，一眼可查 |
 | **设置就在 DSH 里** | 装好后「设置」左侧多一页 **浏览器面板**：行为、预算、下载、搜索兜底、会话白名单、本地文件服务六组表单，改完保存即可，不用手改 YAML |
-| **工程化底座** | 动态端口 + 每进程令牌、21 个稳定错误码、取消、策略接缝、477 个单测 |
+| **工程化底座** | 动态端口 + 每进程令牌、21 个稳定错误码、取消、策略接缝、521 个单测 |
 
 ## 快速开始
 
@@ -98,7 +98,7 @@ DSH 桌面端本来就能开网页：你点开、你操作。这个插件补的�
 
 ```text
 plugin_manager action: install_bundle
-                target: dist/dsh-plugin-agent-browser/dsh-plugin-agent-browser-1.5.29.tgz
+                target: dist/dsh-plugin-agent-browser/dsh-plugin-agent-browser-1.5.33.tgz
 ```
 
 ### 3. 打开面板
@@ -138,7 +138,7 @@ Agent 会自己走完 `browser_open` → `browser_snapshot` → 按 `ref` 点搜
 | `browser_press` | 按一个键或组合键；`Alt+Left` / `Alt+Right` / `F5` 会走面板的导航动作 |
 | `browser_upload` | 把工作区里的文件放进页面的 `<input type=file>`：写动作、站点首次确认；单 input 用 `files`，多 input 用 `fields`（最多 10 个输入、20 个文件，一次确认）；单文件 2 MiB、单 input 合计 4 MiB、批量合计 8 MiB，路径不许出工作区 |
 | `browser_eval` | 在页面里求值（不够用时才用，永远不要用它绕过登录或验证）；可整体关闭 |
-| `browser_download` | 把附件下到工作区 `downloads/`，返回路径、字节数、sha256；单文件用 `url`，多个用 `urls`（最多 10 个，整批先校验、一次确认、逐项结果）；可执行类扩展名会被拒 |
+| `browser_download` | 把附件下到工作区 `downloads/`，返回路径、字节数、sha256；单文件用 `url`，多个用 `urls`（最多 10 个，整批先校验、一次确认、逐项结果）；可执行类扩展名会被拒。默认在宿主侧 fetch（不带页面 Cookie）；需要页面登录态时加 `withPageSession: true`（须先开启 `downloads.pageSession`，字节由页面带 Cookie 取出） |
 | `browser_timeline` | 回读这台宿主上最近执行过的动作：工具、成败、错误码、参数摘要、截图/下载的文件路径；纯读、零审批，面板关着也能查 |
 | `browser_files` | 列出工作区里这台宿主写下的文件（`screenshots/` 截图与下载目录），可按 `kind` / 路径子串 / `since` 过滤，附带大小与时间；纯读、零审批，面板关着、DSH 重启后仍然能查 |
 
@@ -218,7 +218,7 @@ client 半 · 侧栏 tab / 四态徽章 / 三张工具卡片 / <webview>
 
 两个例外要知道：
 
-- `browser_download` 永远不受这三档影响——它在宿主侧用 `fetch` 跑，既不开面板也不需要面板。
+- 普通 `browser_download` 不受这三档影响——它在宿主侧用 `fetch` 跑，既不开面板也不需要面板；`withPageSession: true` 例外，它要借面板页面的登录态，因此需要一个活着的面板。
 - `auto` / `always` 只能打开面板页签并展开右栏，**不能把你切换到别的会话**。如果那条命令所属的会话不在屏幕上，面板拿不到页面，5 秒后仍会返回"panel is not on screen"，此时切回那个会话再重试即可。
 
 保存只提交你改动过的字段；写配置走的是 DSH 自己的 config editor，所以**本插件永远不会去改你的 `cordis.patch.yml`**。需要重载的那几组，页面会等插件重新连上、读回新值之后再提示成功。
@@ -244,6 +244,7 @@ client 半 · 侧栏 tab / 四态徽章 / 三张工具卡片 / <webview>
 | `dialogs.mode` | `record` | 页面 `alert/confirm/prompt` 默认被拦截并记录（`confirm` 答否、`prompt` 答取消），页面不冻结；`off` 恢复原生弹窗（会冻结到人点掉） |
 | `feedback.enabled` | `true` | 每个动作后在页面上画一笔落点痕迹（点击涟漪、元素高亮、拖拽连线），纯展示层、页面收不到事件，关掉即静默 |
 | `tabs.parallel` | `true` | 不同标签的读动作可以同时跑（写仍串行）；关掉后整会话回到串行。页面工具都能用 `tab` 参数指定标签 |
+| `cancel.pageWork` | `true` | 调用被取消时，除了丢弃结果，还让页面停下正在跑的作业（目前是页面会话下载的传输）；关掉后页面作业会自己跑完（1.5.30 的行为） |
 
 ## 写动作确认（`approvals`，默认开启）
 
@@ -264,12 +265,12 @@ client 半 · 侧栏 tab / 四态徽章 / 三张工具卡片 / <webview>
 - **验证墙可能漏报**。检测器按 URL / 标题 / DOM / 文案判断；1.5.x 补上了「正在进行安全验证 / 验证您是人类」这类文案、`challenge-platform` iframe 与打开后 2 秒内的二次复检，并已在 `nopecha.com/demo/cloudflare` 真站回归通过（`needs_human` → 脚本被拒 → 人工过墙后恢复，[`docs/tickets/033`](docs/tickets/033-challenge-detection-gap.md)）；其他厂商的墙尚未取样，上线仍按「检测可能不触发，请人工接管」使用。
 - **写动作确认按站点判断，不按登录态**：面板读不到 HttpOnly Cookie，所以无法区分「登录后的页面」；只好用「站点首次写动作」这个可观测信号代替（[`docs/spec/003`](docs/spec/003-first-touch-approval-spec.md)）。
 - **只覆盖六类写动作**：输入、会提交表单的点击/Enter、下载、脚本、上传、拖拽。非表单按钮的副作用（比如「删除」按钮发 `fetch`）按读处理，不会被拦。
-- **`browser_download` 走宿主侧 `fetch`，不带页面 Cookie**：需要登录态才能下载的链接会拿到登录页而不是文件。
+- **`browser_download` 默认走宿主侧 `fetch`，不带页面 Cookie**：需要登录态才能下载的链接会拿到登录页而不是文件。1.5.30 起可开启 `downloads.pageSession` 并传 `withPageSession: true`，让面板页面带着自己的 Cookie 去读（只对同源或站点放行 CORS 的文件有效，CSP 也可能拦；回执标 `via: "page-session"`）。
 - **批量上传/下载是「逐项执行、一次确认」**：整批在动手前校验（地址、文件、URL），开跑后个别失败会如实列在结果里，已完成的项不会被回滚。
 - **`target=_blank` 的附件是黑洞**：点了既不导航也不落盘，附件一律用 `browser_download({ url })`。
 - **动作时间线活在当前宿主进程**：最多 200 条，DSH 退出/插件重载即清空、不落盘；只记工具调用（不记页面内部事件或其他插件）；`browser_timeline` 自身读取不记录。
 - **文件索引只看两个产出目录**：`browser_files` 只列 `<workspace>/screenshots/` 与下载目录（不递归、不读内容、不删除不移动）；`since` 用文件 mtime，复制/解压可能保留旧时间。
-- **取消只保证"不再等、不再下发新命令"**，已经发到页面里的动作不会撤销；写动作若已被面板拉走，取消后返回 `action_unknown`（可能已执行，先 snapshot 核对）。
+- **取消传播到页面为止，不撤销已发生的动作**：取消会立即失败、撤掉还在等你的确认条、跳过面板里排队未执行的命令，并按 `cancel.pageWork`（默认开）通知页面中止正在跑的长作业（目前是页面会话下载的传输）；已经落到页面上的动作不会被撤销，写动作若已被面板拉走，取消后返回 `action_unknown`（可能已执行，先 snapshot 核对）。页面里的任意 JS（`browser_eval`）无法被中断，只能丢弃结果。
 - **整页拼接有上限**：默认 10000 CSS 像素、最多 16000 设备像素行，超了会停下并在结果里标 `truncated`。
 - **JS 弹窗只覆盖页面脚本期**：守卫在 `dom-ready` 后注入，内联脚本在解析期弹的窗、以及 `beforeunload` 的「页面留人」仍未处理（前者需 preload 探针，后者需宿主 `will-prevent-unload`）；普通 `alert/confirm/prompt` 已拦截并记录。
 
@@ -281,7 +282,7 @@ client 半 · 侧栏 tab / 四态徽章 / 三张工具卡片 / <webview>
 plugin/         插件源码 —— 20 个工具、快照引擎、桥、守卫、注入脚本，以及 20 余个单测
 dist/           打包产物 —— 可安装的 tgz、装机版 README、cordis.patch.yml
 demo/           本地测试夹具 —— V2/V3/V4 直接跑的那几个文件
-tools/          工程工具 —— pack（打包）、check-docs（文档一致性）、testsite（本地测试站）、case-run（案例探针与夹具）
+tools/          工程工具 —— pack（打包）、check-docs（文档一致性）、audit（全项目可靠性审计）、testsite（本地测试站）、case-run（案例探针与夹具）
 docs/           全部文档 —— design / spec / decisions / cases / tickets / release / assets
 screenshots/    运行截图 —— 案例证据与复跑留档
 ```
@@ -290,14 +291,14 @@ screenshots/    运行截图 —— 案例证据与复跑留档
 
 | 文档 | 内容 |
 |---|---|
-| [用户手册](dist/dsh-plugin-agent-browser/README.md) | 安装 / 升级 / 卸载、全部配置字段、16 个工具、故障排查 |
+| [用户手册](dist/dsh-plugin-agent-browser/README.md) | 安装 / 升级 / 卸载、全部配置字段、20 个工具、故障排查 |
 | [与内置联网工具的分工](docs/design/web-tools-and-agent-browser.md) | 三层能力对比、`search → fetch → open` 判据、计费风险 |
 | [为什么不复用官方浏览器工具](docs/design/browser-use-contract.md) | 48 行互斥锁、MCP provider、三条路线对比 |
 | [技术规格](docs/spec/001-agent-browser-plugin-spec.md) | 工具契约、状态机、快照格式、安全边界 |
 | [官方对齐规格](docs/spec/002-official-alignment-spec.md) | B1–B11 / M1–M5 / U1–U7 与版本线 1.1.0–1.4.3 |
 | [决策记录](docs/decisions/README.md) | 10 篇：通道选型、为什么不用 CDP、动态端口与令牌、首次写动作确认…… |
 | [取证与验收](docs/cases) | 探针结果、快照引擎、接管、打包、spec 审计、五套案例集（含首写确认 F1–F12） |
-| [ticket 列表](docs/tickets) | 47 张，含失败模式与验收证据 |
+| [ticket 列表](docs/tickets) | 68 张，含失败模式与验收证据（索引见 `docs/README.md`） |
 | [发布说明](docs/release/release-notes-1.5.md) | 1.5.x 产物、行为变化、未验证项、回滚 |
 | [工作区日志](PROGRESS.md) | 开发期进度、踩坑、下一步 |
 
@@ -306,7 +307,7 @@ screenshots/    运行截图 —— 案例证据与复跑留档
 仓库是纯 JS，**没有构建步骤**；插件源码在 `plugin/`，发布产物在 `dist/`。
 
 ```bash
-# 单测（477 例）
+# 单测（521 例）
 node --test --test-timeout=60000 plugin/test/*.test.mjs
 
 # 打包 tgz
@@ -314,6 +315,9 @@ node tools/pack.mjs
 
 # 文档 ↔ 代码一致性（配置字段 / 工具名 / 示例 YAML / 决策索引 / B11 引用）
 node tools/check-docs.mjs
+
+# 全项目可靠性审计（版本/产物 sha/代码-产物一致/文档索引/坏链接/数量/门禁/卫生）
+node tools/audit.mjs
 ```
 
 `docs/assets/hero.svg` 是手写的示意图；`docs/assets/` 里另有几张真实运行截图，`python tools/make-readme-assets.py` 可以从截图重新生成（Pillow，可选）。
@@ -329,6 +333,7 @@ node tools/check-docs.mjs
 本项目已链接认可 [LINUX DO](https://linux.do) 社区。
 
 - **多标签定向与读并行**：页面工具都接受 `tab`（`browser_tabs list` 的 id），命令落到该标签、活动标签不变；`browser_snapshot`/`browser_read` 可并发，写仍串行；`browser_pick { tab }` 先切前台；人工相位仍按会话判定；后台标签截图可能因不可见而空白/延迟；`tabs.parallel:false` 可退回串行。
+- **取消传播**：取消一个调用会连带撤掉它还在等的确认条、跳过多标签队列里尚未执行的命令，并按 `cancel.pageWork`（默认开）中止页面里正在跑的长作业（页面会话下载的传输、目标标签的加载）；页面里已发生的动作和任意 `browser_eval` 不会被撤销/中断。
 
 ## License
 

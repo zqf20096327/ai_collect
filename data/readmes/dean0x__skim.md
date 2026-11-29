@@ -140,7 +140,7 @@ Its notes do not change files or the exit code. Fix broken markers by hand befor
   - **Line numbers: one column, two coordinate spaces — the prefix says which.** `-` numbers index the old file; `+` and space numbers index the new one (`~` breadcrumb lines carry no number). So the column repeats, and runs backward across a `-`/`+` boundary: that is the two axes interleaving, not a misnumbering. A second column is not emitted — it needs 76 B against a measured raw-diff margin of 68 B or less — and the `@@` header is withheld on single-hunk files, so there the prefix is the only cue
 - **`skim git show`** -- two modes, only one of which compresses by default:
   - Commit mode (default, e.g. `skim git show HEAD`): strips commit header noise and renders the diff with the AST-aware pipeline
-  - File-content mode (e.g. `skim git show HEAD:src/main.rs`): `<rev>:<path>` is git's blob-extraction syntax, so skim serves the blob's **exact bytes** — no transform. `--mode=<m>` opts into a transformed view and a lossy one announces itself on stderr (ADR-022). Caveat: skim reads the child's stdout as UTF-8 with lossy replacement, so a blob that is not valid UTF-8 arrives with `U+FFFD` substituted
+  - File-content mode (e.g. `skim git show HEAD:src/main.rs`): Skim returns the blob's **exact bytes**, even for binary data or a blob without a final newline. Above 64 MiB, skim returns a raw byte prefix and prints one notice on stderr. Use `--mode=<m>` to request a view. If the blob is not valid UTF-8, skim returns raw bytes and prints a notice. If skim serves a view that changes the blob, it prints a notice.
   - Three-tier degradation (commit mode only): AST-aware render → raw hunk render → guardrail passthrough
 - **Machine-contract flags serve git's own bytes verbatim**, on every git subcommand skim compresses, ahead of and independent of the net-savings guard (ADR-022): `--porcelain`, `--null`/`-z`, `--stat`, `--shortstat`, `--numstat`, `--name-only`, `--name-status`, `--raw`, `--check`, `--quiet`/`-q`, `--exit-code`, `--graph`, `--format`, `--pretty`. So `git log --stat` reaches the reader, `--porcelain` output is byte-exact, and `git push -q` / `git commit --quiet` stay silent
 - Otherwise compresses `git status` and `git log`
@@ -169,11 +169,34 @@ Its notes do not change files or the exit code. Fix broken markers by hand befor
 - **Flags in the rg style** — `-i`, `-S` (smart case), `-w`, `-F`, `-E` (regex), `-g GLOB` and `-t TYPE` (repeat them; a leading `!` leaves files out), `-l` (paths), `-c` (counts per file), `-C N` (context lines), plus `--all`, `--full`, `--json`, `--limit N`, `--offset N` and `--root DIR`. Short boolean flags can join (`-iwF`). The pattern is a literal and is case sensitive by default. The flag set is closed: an unknown flag exits 2, and `skim search` starts no other program. `-l` and `-c` print in path order. `-C`, `--all` and `--full` apply to the labelled view only: the word view exits 2 with them.
 - **Universe** — every tracked text file, plus the untracked files that the ignore files allow. There is no language list and no file cap. A file that is binary, not UTF-8, above 5 MiB, unreadable, missing, a link, or outside the root is not read. It is counted with its reason in the last line of the output (`total: …; N files searched, M left out`).
 - **Limit while a query runs** — a query checks each folder before it reads the files in it. A folder that another process replaces with a link while a query runs can make the query read outside the root. `rg` and `grep` have the same limit. Do not change the work tree while a query runs.
-- **Hidden and secret-bearing files** — tracked hidden files and tracked files that may hold secrets (`.env`, key files) are searched and listed like other tracked files. Use `-g '!NAME'` to leave one out. A later release can change this default to leave such files out; the rule sits in one function (`sensitive_admission`) and one constant (`SENSITIVE_PATH_POLICY`) in `crates/rskim/src/cmd/search/universe.rs`. Untracked hidden files are not searched.
+- **Hidden and secret-bearing files** — tracked hidden files and tracked files that may hold secrets (`.env`, key files) are searched and listed like other tracked files. `--def` prints whole definition bodies from these files, up to its limits. Use `-g '!NAME'` to leave one out. A later release can change this default to leave such files out; the rule sits in one function (`sensitive_admission`) and one constant (`SENSITIVE_PATH_POLICY`) in `crates/rskim/src/cmd/search/universe.rs`. Untracked hidden files are not searched.
 - **Root** — without `--root`, the root is the repository that holds the current folder. The lookup stops at `GIT_CEILING_DIRECTORIES` and never takes the home folder or `/` as the root. It adopts a repository above the current folder only when you own its `.git` entry, as git does by default; otherwise it searches the current folder only and prints a note. When `GIT_CEILING_DIRECTORIES` has more than 64 entries, the lookup reads the first 64, does not go up, and prints a note with the number of entries dropped. Outside a repository, only the current folder is searched. A subfolder given with `--root` limits the search to that subtree; the same rules and notes apply to it, and its tracked hidden and ignored files are searched.
 - **Output and exit codes** — `--json` prints one compact object on one line (an error is `{"error":"…"}`). `--limit N` and `--offset N` page the files in rank order. Exit codes: `0` a line matched, `1` no match, `2` an error (an unknown or removed flag, a bad value, an invalid regex, a bad `--root`, a git index or repository state that cannot be read), and `141` on unix when the reader of stdout stops.
 - **Old search data** — skim 2.x built an index and installed git hooks. `skim init` and `skim init --uninstall` remove the old hook block and keep every other line of the hook files. `skim init` needs an installed agent and changes nothing without one; `skim init --uninstall` removes the block with no agent, but it removes skim completely. A hook that cannot be read gets its own note and the other hooks are still cleaned. `skim --clear-cache` removes the old index data under the cache folder, including the journal and temp files that a crash left, and prints a note with the count of every entry it leaves in place. It does not enter a folder that another user owns. `skim doctor` reports both as advisory lines, and says so when it cannot read a hook or the old index folder. A query never deletes a file.
 - **Removed flags** — each exits 2 with a message that names the replacement, and prints nothing on stdout. `--ast`: use ast-grep. `--hot`, `--cold`, `--risky` and `--blast-radius`: use `skim heatmap`. `--phrase` and `--near`: use `-F 'exact words'` or `-E`. `--lang`: use `-t TYPE`. `-j`: use `--json`. `--weights`, `--build`, `--rebuild`, `--update`, `--stats`, `--install-hooks` and `--remove-hooks` have no replacement, because there is no index.
+
+#### Definition text (`--def`)
+
+Use `skim search NAME --def` to read a definition in the search result. The query must be a bare identifier. Skim prints the body after `def PATH:FIRST-LAST:` only if it finds exactly one definition and labels every file with a match. It must also stay within the parse budget. If skim cannot print the body, it keeps the usual result and exit code, and adds one note on stderr.
+
+For example, if `lookup` is on lines 2–4 of `a.rs`, the result starts with:
+
+```text
+def a.rs:2-4:
+fn lookup() {
+    step();
+}
+```
+
+Skim limits the body to 200 lines, with one line for the cut marker if needed. The body also has a 24,000-byte limit. Skim cuts on whole lines. For a 450-line definition cut by the line limit, the marker is:
+
+```text
+[skim] lines elided beyond 199 of 450 — use skim FILE --symbol NAME
+```
+
+Text output uses LF line ends and escapes control characters and bidirectional text controls. The byte limit applies after escapes. A stderr note counts the escaped lines. With `--json`, `definitions.sites[0].text` holds the exact source bytes up to the limits, with CRLF intact. If the body does not fit, `definitions.sites[0].text_lines_hidden` gives the number of omitted lines.
+
+`--def` exits 2 with `-l`, `-c`, `-E`, `-F`, `--offset`, a word-view query, or any other pattern that is not a bare identifier. Text output leaves stdout empty on these errors. With `--json`, stdout holds one error object.
 
 #### Agent trial
 
@@ -300,6 +323,9 @@ skim src/types.ts --mode types
 skim src/app.ts --symbol parseConfig
 skim src/lib.rs --symbol Point::norm   # only norm inside the impl of Point
 
+# Print one Markdown section and its subsections
+skim FILE.md --symbol "Heading"
+
 # Extract markdown headers (H1-H3 for structure, H1-H6 for signatures/types)
 skim README.md --mode structure
 
@@ -336,6 +362,22 @@ skim src/ --jobs 8             # Parallel processing
 skim - --language typescript   # Stdin (recommended; shebang auto-detected)
 ```
 
+Skim reads an existing path literally, even if its name contains glob characters such as `[` or `*`.
+If no literal path exists, skim can expand the pattern.
+This rule also applies to file lists, `--symbol` and passthrough reads.
+If a glob has no matches with ignore rules on, skim checks again with the rules off.
+Skim suggests `--no-ignore` if this check finds a match.
+If the check reaches its 10,000-entry limit before it checks all entries, skim reports the limit and suggests `--no-ignore`.
+
+For wrapped tools, `--help` and `-h` after `--` belong to the tool.
+A help flag that skim supports can show skim help before `--`.
+
+On Unix, some read-only queries can wait up to 300 ms for data on an open pipe or socket.
+This applies to `npm ls`/`list`/`outdated`, `yarn outdated`, `pnpm outdated`, `pip list`, `ls` and `tree` when skim can read stdin.
+If no data or EOF arrives in time, skim runs the tool once with stdin set to null and prints one notice on stderr.
+If data or EOF arrives in time, skim reads stdin as usual.
+On Windows and other non-Unix systems, the read can still block.
+
 **Common options:**
 - `-m, --mode` - Transformation mode: `structure` (default starting mode), `signatures`, `types`, `full`, `minimal`, `pseudo`
 - `-l, --language` - Override auto-detection (recommended for stdin; else skim tries a shebang, then raw text within the default bound)
@@ -344,7 +386,7 @@ skim - --language typescript   # Stdin (recommended; shebang auto-detected)
 - `--max-lines N` - Emit at most N lines total; when content is elided, one slot goes to the elision marker. One documented exception at `N=1`: 1 content line **plus** the marker (2 lines), because spending the only slot on the marker returns a view containing no code, and dropping the marker to fit is silent loss
 - `--last-lines N` - Emit at most N lines from the tail; when content is elided, one slot goes to the elision marker. The same `N=1` exception applies — the carve-out is a property of the bound, not of the direction
 - `--tokens N` - One budget covers the whole output of a run, including headers, line numbers and markers
-- `--symbol NAME` - Print the raw source lines of one named declaration of one file. `Type::name` or `Type.name` selects a declaration inside one container. If two or more declarations have the name, skim prints all of them, each after a header line. One stderr notice line states how many lines are not shown. `--max-lines`, `--last-lines` and `--line-numbers` apply to the selected lines. Exit code 1: no declaration has the name. Exit code 2: the command is not a symbol read (stdin, two or more files, a glob, a directory, an empty name, `--tokens`, or a `--mode` other than `full`). Exit code 3: Markdown, JSON, YAML, TOML, or a file with no detected language. Known limits: raw source only. Functions in C and C++ files are not found, because their name is inside the declarator. Attributes, doc comments and decorators above a declaration are not in the printed range. See the [usage guide](docs/usage.md#symbol-read)
+- `--symbol NAME` - Print the raw source lines of a named declaration or Markdown section in one file. `Type::name` or `Type.name` selects a declaration inside one container. If two or more declarations have the name, skim prints all of them, each after a header line. One stderr notice states how many lines skim did not show. `--max-lines`, `--last-lines` and `--line-numbers` apply to the selected lines. Exit code 1: no declaration or heading has the name. Exit code 2: the command is not a symbol read (stdin, two or more files, a glob, a directory, an empty name, `--tokens`, or a `--mode` other than `full`). Exit code 3: JSON, YAML, TOML, a file with no detected language, or Markdown at the nesting limit. Known limits: raw source only. Skim cannot find functions in C and C++ files because their names are inside the declarator. The range does not include attributes, doc comments or decorators above a declaration. See the [usage guide](docs/usage.md#symbol-read).
 - `--passthrough` - Bypass compression and exec the real tool with raw argv (equivalent to `SKIM_PASSTHROUGH=1`). **Not universal:** `env`/`printenv` keep credential redaction regardless of passthrough state, and the multi-level dispatchers (`cargo`, `dotnet`, `go`, `swift`) still serve the compressed summary whenever stdin is not a TTY — which is every agent harness, CI job, and pipeline. Run the tool directly when you need raw bytes from a build tool
 - `--debug` - Enable raw-fallback diagnostic banners on stderr (loss-bearing elision markers are always emitted regardless)
 - `--no-cache` - Disable caching
@@ -353,25 +395,39 @@ skim - --language typescript   # Stdin (recommended; shebang auto-detected)
 
 📖 **[Full Usage Guide →](docs/usage.md)**
 
+### Read a Markdown section
+
+Use `skim FILE.md --symbol "Heading"`. Use the heading text without its `#` marks or underline. Skim trims space at each end and matches case exactly. It prints the source from the heading line to just before the next heading of the same or a higher level. If none follows, it prints to the end of the file. The section keeps its subsections, blank lines before the next heading, and original line ends.
+
+If two or more headings have the same name, skim prints separate `(k of n)` blocks. Each block header shows the path as given. The heading label uses quotes and escapes and has at most 120 source characters. A successful read prints a notice on stderr. If the heading walk stops at its limit, the notice or error reports the stop.
+
+If no heading has the name, skim exits 1 and lists up to ten heading names after a complete walk. At the Markdown nesting limit, skim exits 3 without file text. Omit `--symbol` or use `--max-lines` instead.
+
+Headings inside block quotes and list items count as headings. A Markdown file with only CR line ends reads as one line.
+
 ### Default single-input limit
 
 With no `--mode`, `--max-lines`, `--last-lines`, `--tokens` or `--symbol`, `skim FILE` and `skim -` start with structure.
 Stdout plus its view notice stays strictly below **29,000 characters** (Unicode scalar values, not bytes).
-The count includes source line numbers and the elision marker.
+The count includes source line numbers, the elision marker and the final LF of the view.
+If raw text fits and skim serves it unchanged, skim keeps its final byte.
 The bound applies to every output destination: terminals, pipes and file redirects.
 Skim tries **structure → signatures → types** and serves the first non-empty view that fits.
 JSON, YAML and TOML keep their structure view instead of this step-down.
 
 If no view fits, skim cuts the last non-empty view on whole lines.
-Over-limit raw text also gets whole-line cuts.
-The last stdout line counts hidden lines; one stderr notice names the served mode, the limit and any cut.
-The marker counts hidden source lines with a complete source map, or hidden view lines without one.
+Raw text cuts treat LF, CRLF and lone CR as line ends. The cut keeps the original bytes of the retained text.
+The last stdout line counts hidden lines. One stderr notice names the served mode, the limit and any cut.
+For transformed cuts, the marker counts hidden source lines only if the source map is complete and the source has no lone CR.
+Otherwise, it counts hidden view lines.
+Explicit `--max-lines` and `--last-lines` use LF as the line separator, like `head` and `tail`.
 A warm cache read keeps the cold read's output and notice.
 
-Use `--symbol NAME` for one declaration in a file.
+Use `--symbol NAME` for a declaration or Markdown section in one file.
 Use `--max-lines N` for a line limit on files or stdin.
 Use a typed `--mode`, such as `--mode structure`, to keep that mode without the character bound.
 Use `SKIM_PASSTHROUGH=1` for raw file or stdin output.
+With this setting, `skim -` and `skim log` copy stdin bytes unchanged, even if the input is not valid UTF-8.
 Limits in other agents are not known.
 Optional `--show-stats` and `SKIM_DEBUG` lines are outside the count.
 
@@ -379,13 +435,17 @@ Optional `--show-stats` and `SKIM_DEBUG` lines are outside the count.
 
 The same limit covers a directory, a glob or an explicit list of files as one run.
 A directory or glob with one match, or a list that resolves to one path, still uses the run limit.
-The limit counts all stdout and the view notice. This includes headers, line numbers and markers.
+The limit counts all stdout and the view notice. This includes headers, line numbers, markers and the final LF.
 File errors, warnings, the `Processed` summary, `--show-stats` and `SKIM_DEBUG` do not count.
 
 Skim first tries structure, then signatures, then types for the run.
 If no view fits, skim cuts whole lines and can omit trailing files in command-line order.
+Skim uses spare space to give each cut file one more line if it fits, then adds more lines in run order.
 Each cut marker counts hidden view lines. The last stdout line counts omitted files, even with `--no-header`.
 One stderr notice describes any change to the default view.
+
+With `--no-header`, skim adds an LF between file bodies if the previous body does not end with LF.
+This applies to all views, and both run budgets count the separator. Raw passthrough does not add separators.
 
 Use `--tokens N`, a typed `--mode`, or fewer files for more content.
 Use `SKIM_PASSTHROUGH=1` or `--passthrough` for raw output.
@@ -798,7 +858,9 @@ cargo bench
 - `skim init` — setup for Claude Code, Cursor, Codex, Gemini, Copilot and Crush. See [Agent Guidance](#agent-guidance-skim-init) for files, scope and refresh commands
 - Guidance-only agents: Kiro, Roo Code, Cline, Augment and Windsurf
 - Optional init features: consent-gated permission setup (`--permissions`); dev-pinned installs for skim development (`--dev`)
-- `skim doctor` — install health check: which `skim` on `$PATH` wins, per-agent hook state (version, commit, binary pin, tamper verdict), wrapper targets, and staleness vs. repo HEAD. Exit 0 healthy / 1 on drift, so it works as a CI pre-flight. A dev-pinned hook renders as `⚠ … dev-pinned (binary commit <sha>)` — never `✓` — printing both the commit the install froze and the commit the running binary was built from, so `skim doctor | grep dev-pinned` is a one-line guard against shipping a dev install. It also prints an advisory note (no change to the exit code) for each PostToolUse hook of another tool that can select Bash, found in either scope or in `settings.local.json`; Claude Code gives the model one PostToolUse result per call, so such a hook can cancel skim's output. Plugin hooks are not checked.
+- `skim doctor` checks the installation. It reports which `skim` on `$PATH` wins, the hook state for each agent, wrapper targets and staleness relative to repo HEAD. It exits 0 when healthy and 1 on drift. A winner at a different path is advisory only if skim verifies identical file bytes and exact version and commit matches. If skim cannot verify the match, it reports drift.
+  - A dev-pinned hook shows `⚠ … dev-pinned (binary commit <sha>)`. The line gives the pinned commit and the build commit. Use `skim doctor | grep dev-pinned` to check for a dev pin.
+  - Doctor also reports PostToolUse hooks of other tools that can select Bash, in either scope or in `settings.local.json`. These notices do not change the exit code. Claude Code gives the model one PostToolUse result per call, so another hook can replace skim's output. Doctor does not check plugin hooks.
 - `skim rewrite` — command rewriting engine with `--hook` mode
 - MCP server mode for agent-native workflows
 

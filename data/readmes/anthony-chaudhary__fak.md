@@ -6,9 +6,11 @@
 
 fak is a local coding runtime.
 Run a model on your own computer and keep your prompts local. Connect your
-coding agent through fak’s gateway to allow reads while blocking writes.
+coding agent through fak’s gateway to enforce a structural safety floor by default
+(`default_open`), or pass an opt-in read-only / `fail_closed` policy manifest to
+allow reads while blocking writes.
 
-> **TL;DR:** Install `fak`, run `fak up` to start a local coding model with an interactive `you>` prompt, or route your agent through `fak` to allow reads while blocking writes.
+> **TL;DR:** Install `fak`, run `fak up` to start a local coding model with an interactive `you>` prompt, or route your agent through `fak` with a read-only (`fail_closed`) policy to allow reads while blocking writes.
 
 ## Try fak
 
@@ -36,10 +38,10 @@ fak run smollm2 "What input breaks def first(xs): return xs[0]? Write a test tha
 Look for a test that passes an empty list and checks for `IndexError`.
 
 On an M3 or later Mac with 24 GB of memory or more and macOS 26.4 or later,
-`fak` v0.60.0 can also run Inkling-2-Mini on the GPU by name:
+`fak` v0.61.1 can also run Inkling-2-Mini on the GPU by name:
 
 ```sh
-go install github.com/anthony-chaudhary/fak/cmd/fak@v0.60.0
+go install github.com/anthony-chaudhary/fak/cmd/fak@v0.61.1
 fak run inkling2-mini
 ```
 
@@ -54,8 +56,9 @@ platforms get smaller model tiers instead. The [Mac guide](docs/fak/mac-local-mo
 has the requirements and the server commands.
 
 Inkling-2-Mini uses concurrent prefill by default when the CUDA backend supports
-native NVFP4 W4A4 and f16 sequence and cohort operations. The admission policy
-uses a 25 ms batch gap and a 75 ms batch wait across eligible devices.
+native NVFP4 W4A4 and f16 sequence and cohort operations. That Inkling-2 CUDA
+prefill path overrides admission to a 25 ms batch gap and 75 ms batch wait. Generic
+`cohortbatch` defaults are 4 ms and 25 ms.
 
 `f16` uses half the KV bytes of `fp32`. The server sizes context and checks fit
 against available device memory, so capacity and throughput vary by device and
@@ -89,7 +92,7 @@ Set `FAK_INKLING2_SERVE_BATCH=0` to disable batching. To reproduce the fixed
 On one RTX 5080 16 GB, `fak`’s own CUDA engine decodes Inkling-2-Mini at
 122.34 tok/s in-process (`kv=f16`, auto context 29,184). Over HTTP at 16K context
 (`C4_p2048_d256`), `fak` reaches 2,017.61 ms median time to first token (TTFT)
-and 130.44 tok/s aggregate throughput. That leads the `realugbun/llama.cpp`
+and 130.44 tok/s aggregate E2E output tok/s. That leads the `realugbun/llama.cpp`
 fork (3,718.34 ms / 122.47 tok/s) and stock `llama.cpp` (4,683.83 ms / 115.69 tok/s).
 
 Single-stream served decode trails `realugbun` on post-first rate (115.16 vs 119.50 tok/s
@@ -99,13 +102,19 @@ Prefill uses 4-bit expert weights and activations (NVFP4 W4A4,
 default on an `sm_120f` build from `main`) and reads a 512-token prompt at 5,861 tok/s
 against 3,012 for the fork. At 512K context on an RTX PRO 6000 (`sm_120`), `fak`
 decodes FP8 KV at 59.28 tok/s (`1.23×` vs `realugbun` 48.26, `1.72×` vs stock 34.39).
-The [benchmark index](docs/benchmarks/README.md) links the
+
+Published RTX 5080 caveats: 16K `f16` KV hits an `HTTP 500` cache limit above
+19,456 positions (`>16K` coding runs require `fp8` KV auto-selection). A 14-task
+32K `fp8` eval scored `pass@1 = 4/14` (`14/14` hit the 30m tool-time deadline).
+Speculative decode stays opt-in/off by default on `f16` KV (`f32` spec oracle
+reaches 294–326 tok/s). The [benchmark index](docs/benchmarks/README.md) links the
 [512K Blackwell results](docs/benchmarks/published/rtx6000-inkling2-512k-20261128/RESULTS.md),
 [RTX 5080 results](docs/benchmarks/published/rtx5080-inkling2-v060/RESULTS.md),
 and the other comparisons.
 
-A matched HTTP test on one RTX 5080 measured aggregate prefill for uncached
-512-token prompts with one output token per request. Tested with the fixed
+Separately from end-to-end serving throughput, a 1-output-token prefill
+microbenchmark (`max_tokens=1`, leaving visible TTFT unmeasured) on one RTX 5080
+measured aggregate prefill for uncached 512-token prompts. Tested with the fixed
 benchmark profile, `fak` led the `realugbun` `llama.cpp` fork (the faster of the
 two OSS builds tested) in both halves of the ABBA run.
 
@@ -148,4 +157,4 @@ For the version history, see [CHANGELOG.md](CHANGELOG.md).
 
 [Apache-2.0 license](LICENSE)
 
-<!-- readme-verified: 2026-11-28 vs VERSION 0.60.0 + BENCHMARK-AUTHORITY · appeal-verified: 2026-11-28 · process: tools/readme_freshness_audit.py + tools/doc_appeal_scorecard.py + /refresh-readme -->
+<!-- readme-verified: 2026-11-28 vs VERSION 0.61.1 + BENCHMARK-AUTHORITY · appeal-verified: 2026-11-28 · process: tools/readme_freshness_audit.py + tools/doc_appeal_scorecard.py + /refresh-readme -->

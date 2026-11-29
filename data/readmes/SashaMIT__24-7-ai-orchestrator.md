@@ -172,7 +172,7 @@ The docs follow the order you will need them: ideas first, then setup, then runn
 
 **Templates:** [lab.env](templates/lab.env) (every script setting), [STATE.md](templates/STATE.md), [NEXT-UP.md](templates/NEXT-UP.md), [STANDING-BRIEF.md](templates/STANDING-BRIEF.md), [first-prompt.md](templates/first-prompt.md), [spec-template.md](templates/spec-template.md), [builder-preflight.md](templates/builder-preflight.md), [review-prompt.md](templates/review-prompt.md), [claude-settings.json](templates/claude-settings.json), [checks-ledger.md](templates/checks-ledger.md), [grader-prompt.md](templates/grader-prompt.md), [ci-workflow.yml](templates/ci-workflow.yml)
 
-**Scripts (templates to adapt):** [heartbeat-check.sh](scripts/heartbeat-check.sh), [alert-watch.sh](scripts/alert-watch.sh), [idle-alarm.sh](scripts/idle-alarm.sh), [run-build.sh](scripts/run-build.sh), [run-review.sh](scripts/run-review.sh), [on-round-done.sh](scripts/on-round-done.sh), [receipt-remote.sh](scripts/receipt-remote.sh), [queue-lock.sh](scripts/queue-lock.sh), [disk-guard.sh](scripts/disk-guard.sh), [guard-pr.sh](scripts/guard-pr.sh), [push-branch.sh](scripts/push-branch.sh), [lab-ctl.sh](scripts/lab-ctl.sh), [launch.sh](scripts/launch.sh)
+**Scripts (templates to adapt):** [heartbeat-check.sh](scripts/heartbeat-check.sh), [alert-watch.sh](scripts/alert-watch.sh), [idle-alarm.sh](scripts/idle-alarm.sh), [run-build.sh](scripts/run-build.sh), [run-review.sh](scripts/run-review.sh), [on-round-done.sh](scripts/on-round-done.sh), [receipt-remote.sh](scripts/receipt-remote.sh), [queue-lock.sh](scripts/queue-lock.sh), [disk-guard.sh](scripts/disk-guard.sh), [space-keeper.sh](scripts/space-keeper.sh), [guard-pr.sh](scripts/guard-pr.sh), [push-branch.sh](scripts/push-branch.sh), [lab-ctl.sh](scripts/lab-ctl.sh), [launch.sh](scripts/launch.sh)
 
 ```
 24-7-ai-orchestrator/
@@ -223,5 +223,7 @@ Built and run by [@sash__mit](https://x.com/sash__mit). The lab described here b
 This lab is how [Elacity Labs](https://github.com/Elacity) ([elacitylabs.com](https://elacitylabs.com)) builds ElastOS v3, the next version of the [Elastos Runtime](https://github.com/elastos/elastos-runtime): a personal, local-first operating environment where apps and AI agents run as signed capsules on your own machine, with no authority of their own beyond what you grant. The v3 work happens in the open at [Elacity/elastos-agent-host-spike](https://github.com/Elacity/elastos-agent-host-spike).
 
 Local inference by [TensorFold](https://github.com/ashhart/TensorFold), maintained by [ashhart](https://github.com/ashhart). Spark tools: [sparkDash](https://github.com/MiaAI-Lab/sparkDash) and [sparkLimiter](https://github.com/MiaAI-Lab/sparkLimiter).
+
+Thanks to readers who improved it: Aakash ([@aakashH242](https://x.com/aakashH242)) suggested watching for finished steps and repeating lines, not just a quiet log, to catch jobs stuck in a retry loop ([docs/05](docs/05-operations.md)).
 
 Licensed under MIT. See [LICENSE](LICENSE).

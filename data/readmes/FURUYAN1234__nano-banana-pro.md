@@ -3,7 +3,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.2.5** / 現在のソース版: **v8.2.5**
+> Current source version: **v8.2.9** / 現在のソース版: **v8.2.9**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -64,7 +64,15 @@ The API connection dialog shows the usage, OpenAI API and Gemini API manuals in 
 
 ## Introduction video / 紹介動画
 
-**v8.2.2 full introduction / v8.2.2 全体紹介**
+**Full narrated guide, 30 chapters, 12 min 55 sec / ナレーション付き全機能ガイド、全30章・12分55秒**
+
+[![Watch the full guide with Japanese narration and captions / 日本語の音声と字幕で全機能ガイドを再生](docs/assets/expressive-guide-poster.jpg)](https://youtu.be/ctLAW8qb9lA)
+
+Follow a first page from reference materials and STEP2 dialogue through drawing, quality checks, local edits and export. Later chapters cover single-app MCP, books, the five-app workflow, flipped English translation and video tools. / 人物資料と台本を用意し、作画、検査、部分修正、保存まで1ページの流れを追えます。後半では単体MCP、複数ページ、5アプリ連携、左右反転する英訳、漫画の動画化を紹介します。
+
+[4:12 Free layout / 自由なコマ割り](https://www.youtube.com/watch?v=ctLAW8qb9lA&t=252s) · [7:31 Local corrections / 部分修正](https://www.youtube.com/watch?v=ctLAW8qb9lA&t=451s) · [11:17 Five apps and translation / 5アプリ連携と翻訳](https://www.youtube.com/watch?v=ctLAW8qb9lA&t=677s)
+
+**v8.2.2 full introduction (archive) / v8.2.2の全体紹介（旧版）**
 
 https://github.com/user-attachments/assets/34a671b6-45c4-45b7-82fe-f94191a786a4
 
@@ -81,6 +89,8 @@ The left image shows previous-release connection and reference controls; current
 https://github.com/user-attachments/assets/15608ccc-8d86-4b78-9ff3-785201b42629
 
 ## Multipage production through MCP / MCPで複数ページを制作
+
+OpenAI starts a new multi-page comic with automatic panel counts. The outline assigns the story to pages first, then chooses one to eight panels for each automatic page. It records how the focal moment, dialogue, silent beats and page turn informed the choice. For example, a conversation may use several panels and the reveal after the turn may fill a page. An author can fix any page at a specific count, including four. Supplied panel sequences and approved scripts carry through to drawing. / OpenAIで複数ページの漫画を始めると、本文のコマ数は「おまかせ」です。まず物語をページに割り振り、各ページの見せ場・台詞量・無言の間・めくりの位置から1〜8コマを選び、構成案に理由を記録します。例えば会話は数コマで交わし、めくった先の光景は1コマで見せられます。作者は4コマを含む任意の数をページごとに指定できます。持ち込み原稿のコマ割りと承認済みの台本を作画に引き継ぎます。
 
 The production skill presents a complete recommended script with direction suited to each scene. When two approaches have meaningfully different effects, it shows both scripts in full, explains the difference and recommends one with a reason. After approval, it carries the intended reveal, pacing and focus into drawing and checks them on the finished pages. / 制作スキルは、場面の狙いに合わせた演出を織り込んだおすすめ台本を提示します。読後の印象が大きく変わる場合だけ、A案・B案の全文、違いとおすすめの理由を示します。承認後は、見せる順番や間、視線の誘導を作画に引き継ぎ、完成ページで確認します。
 
@@ -227,6 +237,18 @@ In OpenAI free layout, ask for diagonal borders or a distinct inset panel in STE
 
 For MCP production, use the same line in the page script and read back the saved script and drawing prompt before generation. For a local change on a page with diagonal borders or insets, use the free-text editor and identify the panel and change. / MCP制作でもページ台本に同じ行を記し、作画前に保存済み台本と描画指示を読み戻します。斜め枠や差し込みのある完成ページを部分修正するときは「自由入力」で対象コマと変更内容を指定します。
 
+For a curved or open edge, add `borders` to the frame, for example `"borders":{"left":"curved","bottom":"open"}`. An open edge separates scenes through blank space, values or silhouettes. Use `bleed` for artwork that reaches the page edge and choose one treatment per edge. For multiple foreground figures, use a distinct source panel for each entry in `foregrounds`, include those panels in `heroPanels`, and list the figures nearest first. This works with both color and monochrome. / 枠の辺を曲線にしたり枠線を開いたりするには、対象コマに `"borders":{"left":"curved","bottom":"open"}` のように指定します。開いた辺では余白・明暗・輪郭で場面を分けます。絵を用紙の端まで伸ばす断ち切りには `bleed` を使い、同じ辺に両方は指定しません。前景を複数出すときは、異なる元コマを `heroPanels` に入れ、`foregrounds` を手前の人物から順に並べます。カラーと白黒の両方で使えます。
+
+### An action beat in color and ink / カラーと白黒で描く動きの見せ場
+
+In OpenAI free layout, describe who moves, what supports their weight, what comes toward the reader and how the action ends. STEP2 selects the beat that benefits from a large panel. A low, wide view can enlarge a near hand, foot or prop and leave the face small in the distance. The staging follows the script and camera. A pause or a telephoto shot can remain quiet. / OpenAIの自由配置では、誰が何を支えに動くか、何が読者に迫るか、どこで止まるかを題材に書けます。STEP2は大きく見せる場面を台本から選びます。地面に近い広角なら、手前の手足や小道具を大きく、奥の顔を小さく描きます。静かな間や望遠を指定した場面には、その意図を引き継ぎます。
+
+| Manual drawing / 単体画面『旗をつかめ』 | Standalone MCP / 単体MCP『ラスト・リレー』 | Five apps / 5アプリ『まくらの大波』 | English layout / 英訳・左右反転 |
+| --- | --- | --- | --- |
+| [![A flag caught in midair / 旗をつかむ瞬間](docs/assets/expressive-catch-the-flag.jpg)](docs/assets/expressive-catch-the-flag.jpg) | [![A wheel and baton in the foreground / 前輪とバトンが迫る大ゴマ](docs/assets/expressive-last-relay.jpg)](docs/assets/expressive-last-relay.jpg) | [![An inked pillow wave with sound lettering / 描き文字を添えた枕の大波](docs/assets/expressive-pillow-wave-ja.jpg)](docs/assets/expressive-pillow-wave-ja.jpg) | [![The same story read from left to right / 左上から読む英語版](docs/assets/expressive-pillow-wave-en.jpg)](docs/assets/expressive-pillow-wave-en.jpg) |
+
+In the relay, check the support leg, skate, front wheel and baton against the approach of the skater. The adopted page keeps the enlarged front wheel after a local edit removed an extra wheel-shaped arc behind the hip. In the pillow story, the large panel carries the sound of the wave. The alarm and the final quiet line are separate beats. / カラー作例は支持脚からスケート靴、前輪までを目で追い、腰に現れた余分な輪だけを自由入力の部分修正で取り除きました。白黒作例では波の大ゴマの「ザァッ」と、時計に指を置く「あと五分。」を別の場面で読ませます。
+
 STEP2 creates the required panels from the start; STEP3 preserves their count, order, dialogue, styles and camera directions while assembling the image instructions. Four panels can still use large panels, vertical panels, full bleed and a continuous foreground figure extending across boundaries. / STEP2から必要なコマ数で台本を作り、STEP3でコマ数・順番・台詞・画風・カメラを保って画像指示文を組み立てます。4コマでも大コマ・縦長コマ・タチキリ・境界を越える一続きの前景人物を使えます。
 
 | Request / 指定 | Behavior / 扱い |
@@ -285,6 +307,12 @@ Hand-ink cues use pressure variation, entry/lift, slight wobble and dry accents 
 
 ## Visual direction and reading / 演出と読みやすさ
 
+At STEP2, describe the sound source, exact lettering and placement on the same direction line, for example a small 「カチッ」 beside a closing latch. STEP3 carries it outside the dialogue balloons. At STEP4, read the page in order and check both the audible action and silent reactions. Explicit silence takes priority. / STEP2の演出行には、音源・文字・置き場所を一緒に書きます。例は「閉まる掛け金の横に小さく描き文字『カチッ』」。STEP3で吹き出しと区別した作画指示を確認し、STEP4で音のある動作と、無音を指定した反応の両方を読順どおりに確認します。
+
+For moving objects, describe which trailing edge blurs. For a sleeve or a tool, identify the material color that extends along the motion and keep the grip and contact point readable. Describe a diagonal crossing or an inset only when the action calls for it. / 動く紙ならどの後縁をぼかすか、袖や道具ならどの布色・木色を動きに沿って引くかを指定します。握りと接点は明瞭に保ち、斜め枠を越える腕や差し込みの位置は、その動作に必要なときに記します。
+
+In free layout, use the manual input or MCP project brief to specify how to draw the action and ink. For example, place the camera below a character, exaggerate the near hand, and concentrate brush strokes and hatching around the grip. STEP3 carries these directions into the drawing prompt. Check the resulting silhouettes, contact and reading path in STEP4. / 自由配置の手動入力やMCPの制作概要には、動作と線の描き方を記せます。たとえば「床近くから見上げ、手前の手を大きく、筆のかすれとハッチングは握った部分に集める」と書きます。STEP3で描画指示に引き継がれます。STEP4の画像で輪郭と手の接点を確かめ、ページを読順どおりに読みます。
+
 Sound effects are drawn as part of the manga artwork, outside speech balloons. The scenario can place motivated Japanese lettering beside movement, impacts and everyday sounds in any ending mode. The image generator renders it in the selected medium; the app does not overlay typed text afterward. Explicit silence or no-SFX instructions take priority, and dialogue, faces and action contacts remain readable. / 擬音は吹き出しの外に、絵の一部として描きます。どの結末でも、動き・衝撃・生活音に合う描き文字を台本で指定し、画像AIが各画風で描画します。生成後に文字を重ねる処理ではありません。無音・擬音なしの明示指定を優先し、台詞・顔・動作の接触点を隠さないよう指示します。
 
 GEKIGA panels request exaggerated facial relief through dense multidirectional fine pen hatching: deep eye sockets, a projecting nose and carved cheek/jaw planes, including calm or smiling faces. Line density builds the shadows; solid black supports only local occlusions. Color sits under the pen drawing; monochrome remains black and white. Other panel styles retain their own rendering. This is a drawing instruction, not a guarantee; inspect the generated faces. / 劇画コマでは、目のくぼみ・鼻梁・頬骨・顎の彫りを強め、顔や首に細い斜線を何方向にも重ねる濃いカケアミを指定します。影は線の密度で作り、黒ベタは局所を締める補助に留めます。穏やかな顔や笑顔も描き込みを弱めず、年齢や表情は保ちます。カラーはペンの描線の下に着色し、白黒は無彩色を保ちます。他の画風には適用しません。指示どおりになる保証ではなく、生成後の顔を確認してください。
@@ -334,6 +362,8 @@ Automatic camera design / 自動カメラ設計: STEP2 requires a high or low vi
 Camera parsing distinguishes prohibitions such as "no fisheye or eye-level shots" from positive instructions, recognizes face-to-chest framing and long lenses, and preserves upward face/body projection through compression. Inspected API examples show gekiga faces, pale watercolor and chibi differentiation; variation remains and unconfirmed findings are not shown as successful. Automatic direction retains rectilinear wide angles and excludes fisheye. Its six style candidates are normal, gekiga, watercolor, pop art, pencil sketch and chibi, selected for each scene and its acting without a fixed order or frequency. Selected-mode locks and imported styles remain supported. QA requires observed figure construction, linework and paint, not background effects or classification labels alone. / 「魚眼・アイレベルは使わない」などの禁止指定を採用指示と取り違えず、「顔〜胸の寄り」「長焦点」も画角として認識します。短縮後も顔・身体のアオリ投影指示を保持します。API作例では劇画の顔・淡い水彩・ちびキャラ等の描き分けを確認しています。生成ごとの差は残り、未確認項目を成功として表示しません。通常の広角は自動構成に残し、魚眼は自動候補から外しています。画風の自動候補は通常・劇画・水彩・ポップアート・鉛筆スケッチ・ちびキャラの6種類です。コマの内容と演技に応じて選び、順番や回数は固定しません。選択モードの画風固定を守り、取り込んだ台本の既存画風も保持します。画像QAは背景効果や分類名だけで合格にせず、人物の形・線・塗りを確認します。
 
 Relative shooting origins such as a wide view from below a reference surface and the front, rear or diagonal side are recognized as camera placement, including full directional names. Actor or prop height alone and rejected viewpoints do not establish a camera; explicit eye-level permission remains panel-specific. Phrases such as “slightly below eye height, looking up” describe a shallow low-angle shot. Camera text, side, lens, acting and projection strength are preserved. / 基準面より低い位置から前方・後方・斜めに捉える広角など、比較で示した撮影起点と方位を認識します。「右前方」等の表記も扱い、人物・物の高さだけや否定された視点とは区別します。「目の高さよりわずかに低い位置から見上げる」は浅いアオリとして読み取ります。アイレベルの例外は明示されたコマに限り、元のCamera・撮影側・レンズ・演技・投影の強さを保持します。
+
+For a detail panel, the Camera line can specify a close-up from slightly above a workbench on the diagonal right. STEP2 reads the relative height and STEP3 carries both the high viewpoint and the tight framing into the drawing instructions. A close-up without a height or pitch leaves the elevation unspecified. / 手元を見せるコマでは、Camera欄に「作業台の高さより少し上、右斜めからの寄り」と書けます。STEP2で基準面との高低差を読み取り、STEP3で撮影位置と寄りの画角を描画指示へ渡します。高さやレンズの向きが書かれていなければ、「寄り」だけでは上下角は決まりません。
 
 Drawing options: STEP2 mosaic masking starts on. STEP3 watermarking starts off and remembers the manual choice in this browser. The former adds a large-mosaic instruction to scenario and image prompts; disabling the latter removes both footer marks. The settings apply to OpenAI/Gemini API and Web-copy prompts. Rebuild from STEP2 for mosaic changes or STEP3 for watermark changes; toggling alone does not call an API. The mosaic setting lasts until a full reset or reload. Changes apply when you generate a new image. / 描画オプション：STEP2の「版権キャラクターにモザイクをかける」は初期状態でオンです。STEP3の「ウオーターマークを表記する」は初回オフで、手動作画での選択はそのブラウザーに保存します。前者はシナリオ構築と最終画像プロンプトに「版権キャラクターにおおきなモザイクをかける」を追加し、後者をOFFにすると左右のフッターの描画指示を外します。OpenAI／GeminiのAPIとWeb用コピーに共通で反映します。設定変更後はモザイクならSTEP2、ウオーターマークならSTEP3から再作成してください。変更だけでAPIは実行されません。モザイクの選択は全設定リセットまたは再読込まで保持します。設定の変更は次の作画から反映し、対象判断・描画は実画像で確認してください。
 
@@ -439,22 +469,4 @@ The distributed manga skill uses the work’s author credit, watermark preferenc
 
 The editable final prompt is the single document used by ordinary API generation, full/split copy, TXT and Web companion JSON. STEP3 adds reference and rendering instructions before editing; sending or exporting does not append, trim or rewrite them. API size limits still apply. A whole-page image edit identifies the source image separately and saves its original script in the edited PNG. / 最終プロンプトは一つの編集欄です。STEP3で参照・描画指示まで組み立て、編集後の全文を通常のAPI生成・全体／分割コピー・TXT・Web版制作情報JSONへそのまま渡します。送信・保存時に自動追記・削除・書き換えをしません。API文字数上限は維持します。ページ全体の画像修正では修正元を別途記録し、元の台本を修正版のPNGへ引き継ぎます。
 
-For high-resolution OpenAI file uploads, the 32,000-character limit includes multipart line endings and reference descriptions. Automatic repair compacts only repeated application instructions and checks the outgoing length before sending. The approved camera, acting, dialogue and panel composition stay intact. / OpenAIへ高解像度画像をファイルで添付するときは、改行と参照説明を含めた送信時の文字数を32,000文字の上限と照合します。自動修正では、アプリが付ける重複指示を圧縮し、承認済みのカメラ・演技・台詞・構図を保持します。
-
-Ordinary single-page generation downloads one PNG with embedded production metadata to the browser’s download folder. **PNGを保存** also lets you save an individual file in Downloads. MCP saves both single-page and multipage works in a project folder with each page’s PNG and matching JSON. / 通常画面の1ページ生成では、制作情報付きPNGをブラウザーのダウンロード先へ1枚保存します。「PNGを保存」でもダウンロードフォルダー直下などに保存できます。MCPで作った作品は、1ページ・複数ページとも、作品フォルダーに各ページのPNGと同名JSONを保存します。
-
-In STEP4, **Simplify and stylize backgrounds** starts OFF. When ON, establishing, movement and clue scenes retain location landmarks in a few large shapes; reaction and conversation scenes can use bold color fields and geometric abstraction. The direction protects each panel's usual character detail, assigned art style, story props and lettering. The app uses the same editable final prompt for ordinary API generation and Web paste, with no mandatory image-edit stage. Turning it OFF restores the original prompt; a new STEP3 prompt starts OFF. Check the actual result for both background reduction and character detail. / STEP4の「背景を簡略化・デザイン化」は初期OFFです。ONでは場所紹介・移動・手掛かりのコマに必要な目印を少数の形で残し、反応や会話のコマでは大胆な色面・図形まで背景を抽象化するよう指定します。人物はコマ固有の絵柄と通常の描き込みを維持し、物語の道具・文字を保つ指示です。同じ編集可能な最終プロンプトを通常API生成・Web貼り付けに使い、生成後の画像編集は必須にしません。OFFで元の指示へ戻り、STEP3で新しく作るとOFFになります。生成後は背景の省略度と人物の細部を両方確認してください。
-
-During four-panel A4 placement, if fitting the panels edge to edge would create unusually wide gaps, the app fits the whole source page instead and retains its panel spacing. / 4コマをA4に配置するとき、コマを横幅いっぱいに並べると間隔が広がりすぎる場合は、元ページ全体を収めてコマの間隔を保ちます。
-
-### Complete current feature map / 現行機能の全体像
-
-| Area / 領域 | Current behavior / 現在の動作 |
-|---|---|
-| Provider connection / API接続 | Choose Google Gemini or OpenAI, verify the selected provider before work, and keep STEP1–4 on that provider. A ChatGPT subscription and OpenAI API billing are separate. / Google GeminiまたはOpenAIを選択し、処理前に接続を確認します。STEP1～4は選択したプロバイダーへ統一されます。ChatGPTの契約とOpenAI APIの課金は別です。 |
-| STEP1 material recognition / 素材の認識 | Drop character, expression, turnaround, background and prop images together. AI recognizes material roles and identities, with optional later additions or individual removal. Reference-sheet pose, labels and layout are not copied into the manga. / 人物・表情集・三面図・背景・小物をまとめて読み込み、AIが種類と人物の同一性を認識します。後から追加・個別削除でき、参照画像のポーズ・ラベル・紙面構成は漫画へ流用しません。 |
-| Optional style and space / 任意の画風・空間 | Load a style-setting JSON. A 2:1 equirectangular image is separated from character sheets, analyzed as a 360-degree background, assigned a panel camera direction and cropped for generation. / 作風設定JSONを読み込めます。2:1の全天球画像はキャラシートから分離し、360°背景として解析し、コマ別の撮影方向とクロップを生成へ渡します。 |
-| STEP2 topic / 題材 | Use category news search or free input. Free input treats only the supplied subject or successfully retrieved URL text as story material: interface/input-mode labels, news-only search and date rules, internal placeholders, and prior-session topics are excluded. If a model still emits an internal label, the bounded improvement loop compares candidates and keeps the best one, then deterministic cleanup removes only the leaked labels and revalidates the result instead of aborting the scenario. Explicit location and outfit overrides take priority. A short editable SNS explanation and source links are kept outside the manga script. The target date includes its Japanese weekday in parentheses; the seasonal hint appears beside it. / カテゴリニュース検索または自由入力を使えます。自由入力では、入力した題材または取得に成功したURL本文だけを物語材料として扱い、UI・入力モード名、ニュース専用の検索・日付規則、内部プレースホルダー、前回題材を除外します。モデルが内部ラベルを残した場合も、改善ループで候補を比較して最良を保持し、漏れたラベルだけを決定処理で除去して再検査するため、シナリオを打ち切りません。明示した場所・衣装を優先し、編集可能なSNS説明文と出典リンクは漫画台本の外で管理します。対象日付の括弧内に曜日を表示し、右側に季節目安を添えます。 |
-| Story-required guests / 物語上必要な新キャラ | A role character required by the script, such as a merchant or receptionist, is included in the per-panel cast count even without a reference sheet. If that person recurs, identity, adult age, clothing, props, position and action continuity stay fixed; the system must not clone, replace or silently omit the role. / 商店主や受付係など台本上必要な役職人物は、参照画像がなくても各コマの登場人数へ含めます。再登場時は同一人物として、成人年齢、服装、小道具、位置、動作の連続性を保ち、複製・別人化・理由のない省略を防ぎます。 |
-| Ending selection / 結末 | Automatic, Gag automatic, individual gag endings, Serious automatic, individual serious endings, Gag Documentary and Serious Documentary. The compact 10px hint below the menu describes the selected ending. Automatic choice is resolved once and carried into STEP3–4; an incompatible label returned by the text model cannot replace the resolved selection. / 全体おまかせ、ギャグ内おまかせ、個別ギャグ、シリアス内おまかせ、個別シリアス、ギャグ・ドキュメンタリー、シリアス・ドキュメンタリーを選べます。メニュー直下には選択中の結末に対応する説明を、場所の補足と同じ10pxの文字で表示します。自動選択の結果はSTEP3～4へ固定して渡し、文章モデルが返した非互換のオチ名で上書きしません。 |
-| Scenario enhancement / シナリオ強化 | Select expression, body, effects, background, camera, dialogue and story direction independently. The selected model compares each candidate with the original in a separate text API call, checks exact evidence quotes and rejects regressions. At most two candidates are authored; gains, partial gains and retention of the original are shown separately. Extra text API fees apply. The review is not a guarantee of artistic quality; read the comparison and inspect the image. Revert remains available. Documentary direction preserves facts in both tones. / 表情、身体、演出、背景、カメラ、セリフ、物語演出を個別選択します。候補作成後、同じ選択モデルの別の文章API呼出しで元台本と比較し、引用を照合して退行を拒否します。候補作成は最大2回で、改善・一部改善・元台本保持を区別して表示します。追加の文章API料金がかかります。比較判定は絵の品質保証ではないため、比較ログと生成画像を確認してください。強化前へ戻す操作も使えます。ドキュメン
+For high-resolution OpenAI file uploads, the 32,000-character limit includes multipart line endings and reference descriptions. Automatic rep

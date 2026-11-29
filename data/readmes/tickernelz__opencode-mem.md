@@ -427,6 +427,16 @@ Embeddings power similarity search for memories and the user profile. Configure 
 
 **Remote (OpenAI-compatible):** set both `embeddingApiUrl` and `embeddingApiKey`. The plugin then calls `{embeddingApiUrl}/embeddings` with a Bearer token. `embeddingApiKey` accepts the same secret formats as `memoryApiKey` (`literal`, `env://…`, `file://…`).
 
+**Docker / remote-only install size (#525):** `@huggingface/transformers` and `onnxruntime-node` are `optionalDependencies` (still installed by default for local embeddings). Setting `embeddingApiUrl` alone does **not** shrink `node_modules`. After a normal install, prune the unused local stack (~740 MB including transitive `onnxruntime-web`):
+
+```bash
+rm -rf node_modules/@huggingface/transformers \
+  node_modules/onnxruntime-node \
+  node_modules/onnxruntime-web
+```
+
+Do **not** use `install --omit=optional` alone — that also drops Turso's platform-specific native bindings. Reinstall (without pruning) if you later need local embeddings.
+
 | Key                        | Role                                                                                                                                             |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `embeddingModel`           | Hugging Face id (local) or API model name (remote). Default: `Xenova/nomic-embed-text-v1`                                                        |
@@ -474,7 +484,7 @@ Example — local bge-m3 (pooling defaults to CLS via preset; override if needed
 
 Changing `embeddingModel`, dimensions, pooling, or task prefixes can require re-embedding stored memories so store and query vectors stay aligned. Prefer picking a model (and pooling/prefix settings) once and sticking with them for a given data directory.
 
-Remote embeddings bypass the local ONNX runtime on supported hosts. The plugin still needs the local database binding listed under [Prerequisites](#prerequisites).
+Remote embeddings bypass the local ONNX runtime on supported hosts. The plugin still needs the local database binding listed under [Prerequisites](#prerequisites). Pair remote config with the post-install prune above when you want a smaller image.
 
 **Windows + OpenCode/Bun:** Local embeddings run `onnxruntime-node` in a **subprocess** (never inside the OpenCode host) so Bun↔ORT NAPI segfaults cannot take down `opencode serve` ([#518](https://github.com/tickernelz/opencode-mem/issues/518), [oven-sh/bun#28008](https://github.com/oven-sh/bun/issues/28008)). Runtime order: Node.js → Bun on PATH → the OpenCode binary itself via `BUN_BE_BUN=1` (Bun ≥ 1.2.16; no separate Node install required). Or set `embeddingApiUrl` + `embeddingApiKey` for remote embeddings. Override with `OPENCODE_MEM_EMBEDDING_SUBPROCESS=0` (in-process, not recommended on Windows) or `=1` (force subprocess on other OSes). The parent `SIGKILL`s the worker on dispose/idle/timeout and re-spawns after a worker crash.
 
@@ -711,18 +721,36 @@ Manual `memoryProvider` modes:
   "memoryApiKey": "env://STANDARDCOMPUTE_API_KEY",
   ```
   When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://api.stdcmpt.com`.
-- `uberllm`: OpenAI-compatible Chat Completions preset for [UberLLM](https://uberllm.dev). `memoryApiUrl` and `memoryModel` are optional — they default to `https://api.uberllm.dev/v1` and `deepseek/deepseek-v4-flash`. If `memoryApiKey` is omitted, `UBERLLM_API_KEY` from the environment is used (create a key at https://uberllm.dev/signup; API docs: https://uberllm.dev/docs/quickstart). Example:
+- `uberllm`: OpenAI-compatible Chat Completions preset for [MartLLM](https://martllm.com). `memoryApiUrl` and `memoryModel` are optional — they default to `https://api.martllm.com/v1` and `deepseek/deepseek-v4-flash`. If `memoryApiKey` is omitted, `UBERLLM_API_KEY` then `MARTLLM_API_KEY` from the environment are used (create a key at https://martllm.com/signup; API docs: https://martllm.com/docs/quickstart). Example:
   ```jsonc
   "memoryProvider": "uberllm",
-  "memoryApiKey": "env://UBERLLM_API_KEY",
+  "memoryApiKey": "env://MARTLLM_API_KEY",
   ```
-  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://api.uberllm.dev`.
+  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://api.martllm.com`.
 - `aigrow`: OpenAI-compatible Chat Completions preset for [AIGROW](https://aigrow.gg/ai-api). `memoryApiUrl` and `memoryModel` are optional: they default to `https://aigrow.gg/v1` and `claude-haiku-5.5`. If `memoryApiKey` is omitted, `AIGROW_API_KEY` from the environment is used (create a key at https://aigrow.gg/dashboard/api; API docs: https://aigrow.gg/ai-api/guide). Example:
   ```jsonc
   "memoryProvider": "aigrow",
   "memoryApiKey": "env://AIGROW_API_KEY",
   ```
   When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://aigrow.gg`.
+- `teamorouter`: OpenAI-compatible Chat Completions preset for [TeamoRouter](https://teamorouter.com). `memoryApiUrl` and `memoryModel` are optional: they default to `https://api.teamorouter.com/v1` and `deepseek-v4-flash`. If `memoryApiKey` is omitted, `TEAMOROUTER_API_KEY` from the environment is used (create a key at https://teamorouter.com/dashboard?tab=api-keys; API docs: https://teamorouter.com/docs). Example:
+  ```jsonc
+  "memoryProvider": "teamorouter",
+  "memoryApiKey": "env://TEAMOROUTER_API_KEY",
+  ```
+  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://api.teamorouter.com`.
+- `onomeo`: OpenAI-compatible Chat Completions preset for [onomeo](https://onomeo.com). `memoryApiUrl` and `memoryModel` are optional: they default to `https://onomeo.com/v1` and `deepseek-v4.1-flash`. If `memoryApiKey` is omitted, `ONOMEO_API_KEY` from the environment is used (create a key at https://onomeo.com/dashboard; API docs: https://onomeo.com/integrations). Example:
+  ```jsonc
+  "memoryProvider": "onomeo",
+  "memoryApiKey": "env://ONOMEO_API_KEY",
+  ```
+  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://onomeo.com`.
+- `llmtr`: OpenAI-compatible Chat Completions preset for [LLMTR](https://llmtr.com). `memoryApiUrl` and `memoryModel` are optional: they default to `https://llmtr.com/v1` and `qwen/qwen3.8-flash`. If `memoryApiKey` is omitted, `LLMTR_API_KEY` from the environment is used (create a key at https://llmtr.com/dashboard/keys; model list: `GET https://llmtr.com/v1/models`). Example:
+  ```jsonc
+  "memoryProvider": "llmtr",
+  "memoryApiKey": "env://LLMTR_API_KEY",
+  ```
+  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://llmtr.com`.
 
 Troubleshooting:
 
@@ -766,7 +794,7 @@ Troubleshooting:
 - If auto-capture reports that a provider is not connected, confirm the provider name with `opencode providers list` and configure that provider in opencode first.
 - If a proxy or custom provider returns plain text instead of structured/tool output, choose another model/provider or use one of the manual provider modes above.
 - For models that reject `temperature`, add `"memoryTemperature": false` when using manual API configuration.
-- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow`.
+- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `uberllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr`.
 - For `opencodeProvider` / `opencodeModel` (e.g. DeepSeek V4 thinking), OpenCode still sends forced `tool_choice` for structured output. opencode-mem disables thinking on the internal `opencode-mem-structured` agent (and re-applies that in `chat.params` after variant merge) so auto-capture and profile learning can complete. Your interactive chat agent is unchanged. If capture still fails with a thinking/`tool_choice` error, pick a non-thinking model for `opencodeModel` or configure a complete manual fallback (`memoryModel` + `memoryApiUrl`).
 - **`opencode-claude-auth` / Claude Code:** auto-capture uses OpenCode with your authenticated `anthropic` provider. Forced `format: json_schema` often loops with Claude-auth, so opencode-mem uses an auth-preserving **text-JSON** path for `opencodeProvider: "anthropic"` (no forced `StructuredOutput` tools; reply is parsed with Zod). A step watchdog still aborts runaway internal sessions after 2 steps. If capture still fails, configure a complete manual Anthropic API-key fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth cannot be reused outside OpenCode.
 - **Unsupported platforms:** If the plugin fails to load a native binding, check the [native database requirements](#prerequisites). For containers that use musl, use a glibc-based Linux image. MLX is not supported.

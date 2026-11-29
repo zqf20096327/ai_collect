@@ -13,7 +13,7 @@
 
 **在一个工作台里处理代码、资料和多步任务。**
 
-当前版本：2.0.57。Studio 桌面端与移动端共用产品版本；本批平台包、签名及实机验收状态以对应发布记录为准。
+当前版本：2.0.60。Studio 桌面端与移动端共用产品版本；本批平台包、签名及实机验收状态以对应发布记录为准。
 
 KCoder 提供 Studio 图形界面和 CLI/TUI 终端入口。你可以描述目标、附上资料，让助手读取文件、运行工具、搜索网页并推进任务；也可以选择专家、复用工作流，或在原会话中继续已有工作。本机和远程运行目标分别管理模型、工具、文件与历史。
 
@@ -31,8 +31,12 @@ KCoder 提供 Studio 图形界面和 CLI/TUI 终端入口。你可以描述目�
 - **通过通道接入任务**：管理平台连接、核对真实聊天，并将聊天绑定到已有任务。专家是任务的可选配置。
 - **联网核对资料**：搜索相关来源、读取网页及指定章节，并在会话中区分搜索摘要、已读原文和部分读取。
 - **推进长程任务**：将任务拆解给子代理，查看各自进度，在原会话中继续跟进和汇总结果。
+- **用群聊讨论方案**，让多个模型从不同角色出发提出意见、对照方案并形成结论。
+- **让已有会话互相协作**，在会话之间发送消息、核对回执并读取允许访问的对话。
+- **在本机运行模型**，检测硬件并安装推理引擎，从模型市场下载 GGUF 或导入已有权重。
 - **复用工作方法**：在工作流中编排步骤、保存版本；需要定时执行时，选择已保存的工作流或直接描述任务。
 - **积累资料与偏好**：用 Wiki 管理资料和知识页面，用记忆保存经过确认、可跨会话使用的偏好与约定。
+- **让工作方式随反馈改进**，通过自进化整理技能、偏好与项目知识的改进建议。
 - **接续已有工作**：从 Claude Code 或 Codex 发现并迁入受支持的历史会话，核对内容后在 KCoder 中继续。
 - **扩展可用工具**：通过插件、Skills、MCP 和工具设置按需扩展能力；在支持的 Windows 桌面上，经授权后还可使用 Computer Use。
 
@@ -69,6 +73,32 @@ KCoder 提供 Studio 图形界面和 CLI/TUI 终端入口。你可以描述目�
 
 ![连接器](images/readme-connectors.png)
 
+## 群聊
+
+在 Studio 中右键现有会话，选择 **拉群讨论**。以原会话为来源设置议题，再为群聊成员选择模型和角色。你可以查看各成员的发言和讨论结论，将定稿方案转为普通任务执行。
+
+Studio 保持连接时，切出房间或切换工作区后，讨论会继续推进。返回原房间可接着查看进度。连接中断导致房间暂停时，重连后点击 **继续** 即可恢复。
+
+![Studio 群聊房间与最终计划](images/readme-group-chat.png)
+
+## 跨会话通讯
+
+在 Studio 打开 **会话通讯**，按标题查找目标会话，发送补充材料、请求对方反馈，或查看允许读取的对话。发送后可核对排队和写入会话历史的回执。获授权时，可唤醒空闲目标处理来信。
+
+默认读取范围是同一 KCoder 账户。通过已连接且支持该功能的运行目标，可以跨工作区和设备通信。目标账户的权限设置决定实际可读取的范围。
+
+![接收会话显示跨会话消息及来源入口](images/readme-session-messages.png)
+
+## 本地推理引擎管理（Beta）
+
+在 Studio 完整桌面端选择 **当前计算机**，打开 **设置 → 模型与 API → 本地模型**。在这里可以安装 llama.cpp 推理引擎、管理 GGUF 权重，并在会话的模型选择器中使用已登记的本地模型。
+
+- **检测硬件并选择引擎**。查看 CPU、系统内存、独立显存和统一内存。NVIDIA 硬件优先推荐驱动支持的 CUDA 版本，也可以根据检测结果选择 Vulkan 或 CPU 等可用后端。
+- **获取和管理模型**。从模型市场按下载量浏览或搜索 Hugging Face 的公开 GGUF，查看量化版本和文件大小后直接下载。也可以填写 Hugging Face 或魔搭的模型链接、导入已有 GGUF，或更改模型目录。市场查询优先访问 Hugging Face 官方，遇到可重试的网络错误时使用 HF Mirror。
+- **调整推理参数**。根据可用显存或统一内存估算上下文长度。可以在模型详情中调整上下文、CPU 线程和 GPU 卸载层数，再点击 **保存并重启** 应用设置。使用本地模型时请保持 Studio 桌面端运行。
+
+![Studio 模型市场中的 GGUF 搜索结果与量化文件下载](images/readme-model-market.png)
+
 ## 任务与工作流
 
 任务看板集中显示原任务的状态和更新时间。可按 **当天、最近 7 天、最近 30 天、全部** 筛选，默认最近 7 天，每页显示 10 项；也可以搜索标题、筛选状态，再打开原任务查看进度。
@@ -94,6 +124,14 @@ WebSearch 和 WebFetch 的开关仍在 **设置 → 工具** 中，按 KCoder/KW
 **记忆** 保存用户确认的长期偏好和约定。导入资料和模型建议先进入候选，确认并启用后再使用。知识库与记忆在 Wiki 页面中分别管理。
 
 ![Wiki 知识库](images/readme-wiki.png)
+
+## 自进化
+
+在 Studio 打开 **设置 → 自进化**，或在会话中输入 `/evolution`。自进化默认关闭，可按运行目标开启。开启后，可以选择从产出修改、命令与任务结果、对话纠正或评分中学习，改进技能、个人偏好和项目知识。工具使用经验、工作流与子代理模板也可以单独启用。
+
+在 **运行方式** 中可选择只记录反馈、提出修改并等待确认，或自动应用。默认模式会先提出修改供你确认。技能改进支持评测、灰度和回滚，项目知识始终需要确认。
+
+![Studio 自进化设置，包括运行方式、学习对象与反馈采集](images/readme-self-evolution.png)
 
 ## 开始使用
 
@@ -164,6 +202,66 @@ Gateway 接收 Studio、浏览器和手机的请求并验证身份，实际模�
 ### 迁入 Claude Code 或 Codex 会话
 
 在 Studio 的迁移入口选择来源，发现并核对可迁入的历史，再确认保存。受支持的完整历史可创建接续会话，使用目标当前的模型、工具和权限继续工作。历史中的工具调用作为记录保留，不会因为迁移而自动重放；无法识别或不完整的内容会提示检查。
+
+## 开发 Rust 工具插件
+
+在 [Rust SDK](crates/kcoder_plugin_sdk/src/lib.rs) 中，`ToolPlugin::register_tool` 接收带有 `Deserialize` 和 `JsonSchema` 的 Rust 输入类型及异步处理函数。SDK 负责工具 Schema 和 stdio MCP 通讯。最小实现见[词数统计示例](crates/kcoder_plugin_sdk/examples/word_count.rs)。
+
+在运行 KCoder 的目标机器上，从源码目录编译并安装示例。
+
+```bash
+cargo install --path crates/kcoder_plugin_sdk --example kcoder-word-count --locked
+kcoder plugin install --path crates/kcoder_plugin_sdk/example-plugin
+```
+
+使目标端 KCoder 进程的 `PATH` 能找到 `kcoder-word-count`。新建会话后，请助手用 `word_count` 统计 `Rust plugin tools` 的词数，结果为 `3`。开发自己的工具时，复制[插件清单](crates/kcoder_plugin_sdk/example-plugin/plugin.json)和 [MCP 清单](crates/kcoder_plugin_sdk/example-plugin/mcp.json)，再填入你的插件名、版本和可执行文件名。工具调用使用目标端的正常权限检查。
+
+安装开发工具即可生成一个独立的 Cargo 项目。模板包含可调用的 `echo` 工具、插件清单和 MCP 配置。
+
+```bash
+cargo install --path crates/kcoder_plugins --features authoring --bin kcoder-plugin --locked
+kcoder-plugin new ./echo-plugin --name echo-plugin --sdk-path crates/kcoder_plugin_sdk
+kcoder-plugin check ./echo-plugin/plugin
+cargo generate-lockfile --manifest-path ./echo-plugin/Cargo.toml
+cargo build --release --locked --manifest-path ./echo-plugin/Cargo.toml --target x86_64-unknown-linux-gnu
+kcoder-plugin pack ./echo-plugin/plugin --platform linux-x64 \
+  --binary ./echo-plugin/target/x86_64-unknown-linux-gnu/release/kcoder-plugin-tool \
+  --output ./echo-plugin-linux-x64.zip
+```
+
+`pack` 支持 Linux x64、Windows x64 和 macOS arm64，输出安装 ZIP 和 SHA-256。解压后用 `kcoder plugin install --path <解压目录>` 安装。Windows 使用 `x86_64-pc-windows-msvc` 或 `x86_64-pc-windows-gnu` 产物 `kcoder-plugin-tool.exe`，macOS arm64 使用 `aarch64-apple-darwin`。
+
+### 向社区目录提交插件
+
+将各平台 ZIP 解压到你自己的 HTTPS Git 仓库下的 `releases/<版本>/<平台>`，保留 Unix 可执行权限。提交并推送后，在 [社区目录](crates/kcoder_plugins/community/registry.json) 添加插件名称、说明、仓库 URL 和包含完整提交 SHA 的版本记录。版本号与模板的 `Cargo.toml`、`plugin.json` 一致。
+
+```json
+{
+  "name": "echo-plugin",
+  "description": "Return text using a Rust tool.",
+  "repository": "https://example.invalid/developer/echo-plugin.git",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "commit": "1234567890123456789012345678901234567890",
+      "platforms": ["linux-x64", "windows-x64", "macos-arm64"]
+    }
+  ]
+}
+```
+
+运行以下命令刷新三个平台的市场清单，连同目录变更一起提交 PR。后续发布追加更高的 SemVer 版本。校验会保留已收录的仓库地址、提交和版本历史，各平台注册到它支持的最新版本。
+
+```bash
+community=crates/kcoder_plugins/community
+kcoder-plugin catalog check "$community/registry.json"
+for platform in linux-x64 windows-x64 macos-arm64; do
+  kcoder-plugin catalog export "$community/registry.json" --platform "$platform" \
+    --output-dir "$community/$platform"
+done
+```
+
+用户可在运行目标上用 `kcoder marketplace add kcoder-community --path crates/kcoder_plugins/community/linux-x64` 添加市场。将 `linux-x64` 换成该目标的平台，再到 Studio 插件市场安装。社区插件由维护者审核后收录。[跨平台构建和目录校验](.github/workflows/community-plugins.yml)
 
 ## 配置与使用边界
 

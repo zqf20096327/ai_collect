@@ -1,7 +1,10 @@
 <p align="center">
-<img src="https://raw.githubusercontent.com/deoliveirajoshua/torchtangents/main/imgs/logo.png?raw=true" width="700" alt="TorchTangents" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/deoliveirajoshua/torchtangents/main/imgs/logo_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/deoliveirajoshua/torchtangents/main/imgs/logo_light.svg">
+    <img alt="TorchTangents: Neural Tangent Kernels in PyTorch" src="https://raw.githubusercontent.com/deoliveirajoshua/torchtangents/main/imgs/logo_light.svg" width="600">
+  </picture>
 </p>
-
 <p align="center">
   <a href="https://pypi.org/project/torchtangents/"><img src="https://img.shields.io/pypi/v/torchtangents.svg?logo=pypi" alt="PyPI version" /></a>
   <a href="https://pypi.org/project/torchtangents/"><img src="https://img.shields.io/pypi/pyversions/torchtangents.svg?logo=python" alt="Python Versions" /></a>
@@ -11,7 +14,15 @@
 
 > **News:** Accepted for presentation at the **NeurIPS 2026 Workshop on Optimization for Machine Learning (OPT 2026)** — [*TorchTangents: An Accessible Bridge for Architecture-Preconditioned Optimizers*](https://neurips.cc/virtual/2026/161547) ([OpenReview](https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/OPT)).
 
-**TorchTangents** (`torchtangents`) is a **PyTorch-native** library for exact infinite-width NNGP and NTK computation. Designed as an actively maintained PyTorch successor to Google's archived JAX [neural-tangents](https://github.com/google/neural-tangents), it lifts standard `torch.nn.Module` networks into closed-form, autograd-compatible kernels without architectural rewrites. `torchtangents` delivers fast eager-mode or compiled evaluation for both general NTK research and architecture-preconditioned optimization.
+<p align="left">
+  <a href="#installation">Installation</a> |
+  <a href="#30-second-quickstart">Quickstart</a> |
+  <a href="#package-architecture">Architecture</a> |
+  <a href="#core-usage-recipes">Examples</a> |
+  <a href="#performance">Performance</a> 
+</p>
+
+**TorchTangents** (`torchtangents`) is a **PyTorch-native** library for exact infinite-width NNGP and NTK computation. Designed as an actively maintained PyTorch successor to Google's archived JAX [neural-tangents](https://github.com/google/neural-tangents), it lifts standard `torch.nn.Module` networks into closed-form, autograd-compatible kernels without architectural rewrites. `torchtangents` delivers fast eager-mode or compiled evaluation of NTK-driven signals.
 
 ---
 

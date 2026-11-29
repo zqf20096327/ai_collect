@@ -295,6 +295,25 @@ Page-provided WebMCP tools remain discoverable by default and are **outside this
 
 This controls dispatch by tool name, not equivalent actions through other tools: for example, blocking `browser_click` does not prevent a page click through `browser_evaluate`. See the [adoption decision](https://github.com/JustasMonkev/mcp-accessibility-scanner/blob/main/docs/decisions/002-tool-filtering.md).
 
+##### Compact audit-focused MCP setup
+
+Use the [compact audit configuration](https://github.com/JustasMonkev/mcp-accessibility-scanner/blob/main/docs/configs/compact-audit.json) for directly navigable pages on a stateful connection. Save that JSON locally and pass its absolute path to the server:
+
+```sh
+mcp-accessibility-scanner --headless --isolated --config /path/to/compact-audit.json
+```
+
+With no extra capabilities, the profile keeps ten tools: navigation, snapshot and screenshot; Axe and retained findings; site and matrix scans; keyboard, screen-reader and text-spacing audits. It uses `blockedTools` because `allowedTools` adds to the defaults rather than replacing them.
+
+Use the default configuration for sign-in, clicks, typing, dialogs, uploads, scripted keyboard or form scenarios, tab/viewport management, console/network inspection, or session tools over stateless HTTP. This profile is not a security boundary: page-provided WebMCP tools may still appear after navigation.
+
+| Built-in catalog | Tools | Serialized `tools/list` result |
+| --- | ---: | ---: |
+| Default | 37 | 54,049 bytes |
+| Compact | 10 | 24,747 bytes |
+
+Measured over stdio with scanner 5.0.1, before navigation, with no extra `--caps`: UTF-8 bytes of `JSON.stringify(await client.listTools())`. The 54.2% cut is in discovery bytes, not per-turn tokens. Reproduce it with `npm run build && node bench/tool-surface-bench.mjs`.
+
 #### Configuration Options
 
 Relative filesystem paths in a JSON config file resolve from the directory containing that file, not the server's working directory. This applies only to these fields:
@@ -545,7 +564,7 @@ The server also publishes [Agent Skills](https://agentskills.io/specification) a
 
 | Skill | What it covers |
 |-------|----------------|
-| `accessibility-audit` | How to scope, run and report a WCAG audit with this server's tools: single pages, interactive flows and whole sites. Includes a reference list of the success criteria automation cannot check, for the report's "not covered" section. |
+| `accessibility-audit` | How to scope, run and report a WCAG audit with this server's tools: single pages, interactive flows and whole sites. Bundles a copyable Markdown evidence report template (`references/evidence-report-template.md`), a worked local-demo example with real JSON and annotated screenshot artifacts (`references/worked-example/evidence-report.md`), and a reference list of the success criteria automation cannot check (`references/manual-checks.md`). |
 
 The skills are served in every server mode (stdio and HTTP, standalone, `--extension`, `--connect-tool` and `--vscode`) and by `createConnection`. The server declares the extension, with `directoryRead`, next to `tools` and `resources`, and answers:
 
@@ -666,6 +685,7 @@ Crawls and scans multiple internal pages, then aggregates violations across the 
   - **k-median for the rest:** remaining pages minimize the summed tree distance from every listed URL to its nearest scanned one, and the selection is solved exactly under both rules. Below the coverage threshold, k-median weighs groups by how many URLs they hold, so a populous section can take pages that a small one does not get. This optimizes URL coverage, not accessibility coverage: pages with the same template can still differ in content.
   - The selected URLs are queued and reported in listed order; concurrent requests can reach the server in a different order. The rest count as `skippedUrls`. The result says how many listed URLs the selection chose from, and the JSON report and structured content carry `representativeSelection: { candidates, selected, complete }` (`null` in discovery order). Selection work is bounded: when a very long or deeply nested list would exceed that budget, the first `maxPages` URLs are queued in listed order instead, `complete` is `false`, and the result starts the selection line with `WARNING:`. It is rejected for the `links` and `nav` strategies, which only learn their URLs while crawling.
 - To review at least one page for every observed violation rule, use `summary.violationWitnessPages` in the JSON report (or `violationWitnessPages` in structured content). Each step selects the scanned page that adds the most as-yet-unrepresented rule IDs; ties use report page order. Its `newRuleIds` name those rules. This is not necessarily the smallest possible set, does not include incomplete checks, and does not predict findings on unscanned pages. With no observed violations the list is empty.
+- For each rule, `uniqueOccurrences` counts distinct whitespace-normalized HTML across all scanned pages, before node details are capped.
 - Each aggregated violation also reports `similarPatterns`: its unique occurrences grouped by near-identical markup. This is a markup heuristic, not a count of root causes: similar markup often means a shared template, but it does not prove one fix covers every node.
   - **What counts as one pattern:** two nodes can share a pattern only when their root element, its `type` (inputs default to `text`), and its `role` match. Embedded separators in attribute values or text cannot bypass the semantic or token comparisons. Within that, they share one when their HTML differs in under about 30% of its tokens (tag names, attribute names and values, text words). Only the first 48 tokens of each node are compared, so differences past them are not seen.
   - **Order independence:** similarity is not transitive, so each rule's unique occurrences are grouped in a canonical sort order. The count depends only on which occurrences were found, not on crawl order.
@@ -709,7 +729,7 @@ Runs Axe scans on the same page across viewport/media/zoom variants and compares
 
 #### `audit_keyboard`
 Audits real keyboard focus behavior by pressing Tab (and optional Shift+Tab) with practical heuristics.
-- Checks skip links, focus visibility, focus jumps, and possible focus traps
+- Checks skip links, focus visibility, focus jumps, and possible focus traps (repeated focus cycles reported as `Possible focus trap (heuristic focus cycle)`; verify Escape or other keyboard exits and assistive-technology behavior manually)
 - Tabbing past the last control can return focus to the document. The report keeps that stop in the trace but does not flag a missing ring when no element has focus. This also applies to XHTML and standalone SVG. An explicitly focused `<body>` or `<html>` still gets checked.
 - On pages with synchronous focus changes, pass `settleAfterKeyMs: 0` to sample each stop immediately after the keypress and observed page activity. The default uses the server settle timeout (500 ms). Keep it for focus handlers, timers or animations that update the UI after a keypress.
 - Focus stops distinguish individual DOM elements, including controls in open shadow roots. Alternating Tab/Shift+Tab does not count an intentional return as a cycle; a keypress that cannot move focus can still indicate a trap.
@@ -777,19 +797,4 @@ Start from a known page state. Supply `steps`, each with exactly one of `key` or
 }
 ```
 
-**Parameters and bounds:** `steps` accepts 1–20 steps, with 1–10 expectations each. Keys are `Tab`, `Shift+Tab`, `Enter`, `Space`, the four arrow keys, `Escape`, `Home`, `End`, `Backspace`, `Delete` and `ControlOrMeta+A`. A `text` step enters 1–500 characters sequentially into the currently focused editable element. The audit checks that the same element remains focused and editable before and after each character; focus theft, removal or replacement makes the scenario incomplete instead of sending the remaining text elsewhere. Each expectation requires a CSS `selector` and at least one of `focused`, `visible`, `text`, `value`, `expanded`, `checked`, `selected`, `pressed` or `disabled`. Boolean states are exact; `checked` and `pressed` also accept `"mixed"`. Text compares trimmed `textContent`; values compare native form values or `aria-valuenow`. Text/value contents are omitted from reports. Selectors address the main frame and open shadow roots, not iframe contents. The audit compares selector matches before and after the outcome sample. If those matches differ, the step is incomplete. A match that changes and reverts between those checks can be missed. An ambiguous selector or unsupported state is incomplete, not a pass. `visible` checks rendering (content inside a closed `<details>` or `hidden=until-found` is not visible), layout boxes and computed visibility, not opacity or visual occlusion; use `audit_keyboard` separately for focus visibility/obscuration heuristics. `timeoutMs` is the per-step observation window (0–1000 ms, default 300). All outcomes for a step are measured together at the end of that window so a brief focus match before a delayed trap is not accepted immediately; zero samples once without waiting. Changes after the window are not covered. The overall scenario budget is 30 seconds.
-
-This is a **state-changing** tool: a key can submit a form or navigate. It does not undo actions. Use controlled test data and reset the page before repeating a scenario. An assertion mismatch stops the scenario; subsequent steps are not run. An interrupted action or unavailable measurement is not a passing check. JSON reports and structured results distinguish tested outcomes from incomplete work. This supports investigation of WCAG 2.1.1, 2.1.2 and 2.4.3, not certification of keyboard access across the site.
-
-#### `audit_form_validation`
-Exercises one caller-defined invalid-input case: reaches the named text inputs/textarea fields through keyboard navigation, replaces their contents through keyboard input, activates the supplied submit control, and inspects the expected error/status feedback. It does not discover forms, choose invalid values, or submit other forms automatically.
-
-```json
-{
-  "fields": [{ "selector": "#email", "value": "invalid-email" }],
-  "submitSelector": "#submit",
-  "expectedFeedback": [{ "selector": "#email-error", "kind": "error" }]
-}
-```
-
-`interactionMode` defaults to `"keyboard"`: starting from the current focus, it presses Tab to reach each field (up to 50 presses per target), selects existing text with `ControlOrMeta+A`, clears it with Backspace, and enters the supplied value character by character. It then reaches the submit control through Tab and presses Enter. It never calls focus, fill or click in this mode. A target that cannot be reached, focus that moves elsewhere during entry, or a field t
+**Parameters and bounds:** `steps` accepts 1–20 steps, with 1–10 expectations each. Keys are `Tab`, `Shift+Tab`, `Enter`, `Space`, the four arrow keys, `Escape`, `Home`, `End`, `Backspace`, `Delete` and `ControlOrMeta+A`. A `text` step enters 1–500 characters sequentially into the currently focused editable element. The audit checks that the same element remains focused and editable before and after each character; focus theft, removal or replacement makes the scenario incomplete instead of sending the remaining text elsewhere. Each expectation requires a CSS `selector` and at least one of `focused`, `visible`, `text`, `value`, `expanded`, `checked`, `selected`, `pressed` or `disabled`. Boolean states are exact; `checked` and `pressed` also accept `"mixed"`. Text compares trimmed `textContent`; values compare native form values or `aria-valuenow`. Text/value contents are omitted from reports. Selectors address the main frame and open shadow roots, not iframe contents. The audit compares selector matches before and after the outcome sample. If those matches differ, the step is incomplete. A match that changes and reverts between those checks can be missed. An ambiguous selector or unsupported state is incomplete, not a pass. `visible` checks rendering (content inside a closed `<details>` or `hidden=until-found` is not visible), layout boxes and computed visibility, not opacity or visual occlusion; use `audit_keyboard` separately for focu

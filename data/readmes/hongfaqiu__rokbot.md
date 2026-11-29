@@ -27,12 +27,14 @@
 <p align="center">
   <strong>简体中文</strong> ·
   <a href="README.en.md">English</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
   <a href="#功能介绍">功能介绍</a> ·
   <a href="#新方向与路线图">路线图</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#获取客户端">获取客户端</a> ·
   <a href="#与上游的区别">与上游的区别</a> ·
-  <a href="#完整文档">完整文档</a>
+  <a href="#完整文档">完整文档</a> ·
+  <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=gORH354lqrMiX3k04g8qfJKAcWpikn%2Bn%2BFC2gFXSgbvjV2QpYHlCqdU%2F%2F7KKCPKi&busi_data=eyJncm91cENvZGUiOiI3NTA2NTYyODgiLCJ0b2tlbiI6IlQrSjYzME85UnM1THFvNDYwUWdqdnRwMUpoNjJiUjJwUkRLcUFzd1dQRlFndWpoNGNyQU9mc2dKb3R1YTZub0kiLCJ1aW4iOiI5NTEwNDI5MDUifQ%3D%3D&data=gfg-oBITsknPF-YGFRgYXqLusdSEzBcz82-x0usZYd87aXQUHN5MlGAuhy5Hknqk59wKpgzCjjygwwZsPLtpQA&svctype=4&tempid=h5_group_info">交流群</a>
 </p>
 
 ## 功能介绍
@@ -174,28 +176,42 @@
 
 ## 快速开始
 
-<img src="docs/images/icons/rocket.svg" width="22" height="22" alt="" /> 准备一台装有 Docker（含 Compose v2）的 Linux 或 macOS 服务器：
+<img src="docs/images/icons/rocket.svg" width="22" height="22" alt="" /> 准备一台装有 Docker 的 Linux（amd64，ARM 机器见下文「ARM 机器」）或 macOS 服务器（Docker Engine 26.0+、Compose v2.26+），用源码模式部署：从你的 Host 上构建 Host 和执行桌面两个容器，不依赖任何预构建镜像：
 
 ```bash
-echo "$GHCR_TOKEN" | docker login ghcr.io -u <GitHub 用户名> --password-stdin
-gh repo clone hongfaqiu/rokbot rokbot-src
-mkdir rokbot && cd rokbot
-bash ../rokbot-src/host/release/install-images.sh --local
-docker compose --env-file .env -f docker-compose.images.yml exec -T host cat /data/setup-key
+git clone https://github.com/hongfaqiu/rokbot.git rokbot-src
+cd rokbot-src/host
+python3 deploy.py doctor   # 检查 Docker、Compose 版本、架构和桌面兼容性
+python3 deploy.py init     # 写入 ~/rokbot/.env，默认只监听 127.0.0.1:18080
+python3 deploy.py up       # 构建并启动 Host 和执行桌面
+python3 deploy.py setup-key  # 读取一次性初始化密钥
 ```
 
-打开 `http://127.0.0.1:18080/admin`，用初始化密钥设置管理员密码，再到「对话模型」添加模型服务并设为默认路由。
+首次构建会从官方公开来源下载原版文件并严格校验，需要 Python 3.9+（`deploy.py` 在 3.9 上实测可用，官方推荐 3.10+；macOS 自带的 python3 就是 3.9.6）、Docker Engine 26.0+、Compose v2.26+，以及较多可用磁盘空间（由构建缓存和镜像占用，具体量取决于机器）；首次构建耗时会比之后的更新长。构建期间需要能访问原版文件来源；构建完成后的一切都在本机。
 
-也可以用命令行工具 `rokbot` 完成部署、管理员密码设置、环境检查、更新回滚和本地打包：
+架构方面：Linux 上 Host 支持 amd64 和 arm64，执行桌面用的上游 Cursor 官方镜像本身只有 amd64；macOS 支持 Apple Silicon，但执行桌面是在模拟 amd64 下运行，会比原生慢（`deploy.py doctor` 会把这种情形标成 `emulated-amd64`）。ARM64 或 Apple Silicon 的机器请先看下文的「ARM 机器（Apple Silicon / ARM64 服务器）」。
+
+**ARM 机器（Apple Silicon / ARM64 服务器）**
+
+Host 能在 arm64 上原生运行；执行桌面 `box` 基于上游 Cursor 官方镜像（`public.ecr.aws/k0i0n2g5/cursorenvironments/universal`），只有 amd64，所以照上面的命令走会在架构检查这一步停下，除非先把 amd64 支持备好，否则桌面起不来。两条路：
+
+- **同机模拟（省事，实验）**：Linux 先装 `qemu-user-static binfmt-support`，运行 `sudo update-binfmts --enable qemu-x86_64`；Apple Silicon 上启用 Rosetta。再照上面的命令跑 `python3 deploy.py doctor`，只有 `desktop` 显示 `emulated-amd64` 才算就绪，然后 `init`、`up`。这条路标为实验，实际速度取决于具体任务，重的桌面操作会明显变慢。
+- **分开部署（更稳）**：ARM 那台只跑 Host，`doctor` 和 `init` 都加 `--host-only`（`python3 deploy.py --host-only doctor`、`python3 deploy.py --host-only init`），再 `python3 deploy.py up`；执行桌面放在另一台 amd64 Linux 上，按 [`host/README.md`](host/README.md) 的「分开部署执行电脑」一节部署执行节点，再到管理页点「配置节点」填写节点地址和密钥并启用。节点没启用前，管理页能打开、容器也可能显示健康，但聊天核心不会启动。
+
+详细步骤见 [docs/AI-INSTALL.md](docs/AI-INSTALL.md) 和 [docs/faq.md](docs/faq.md)。
+
+打开 `http://127.0.0.1:18080/admin`，用初始化密钥设置管理员密码，再到「对话模型」添加模型服务并设为默认路由。网页版地址是 `http://127.0.0.1:18081/web/`，但网页版界面包不在默认构建里，要先按 [`web/README.md`](web/README.md) 生成界面包并在管理页「网页版」上传（也可以在 `deploy.py up` 时加 `--web-bundle` 直接打进镜像），否则网页版打开是空的。需要局域网或外网访问时，在 `init` 时加 `--public-url`（以及需要的 `--listen`），参数说明见[部署指南](docs/deployment.md)和[部署手册](docs/AI-INSTALL.md)。
+
+也可以直接用命令行工具 `rokbot`，它会帮你 clone 仓库并调用同样的 `host/deploy.py`：
 
 ```bash
-npx rokbot doctor   # 检查 Node、Docker、端口、磁盘和证书
-npx rokbot init     # 向导：选择镜像或源码模式，写入配置
-npx rokbot up       # 启动 Host 和执行桌面
-npx rokbot admin    # 首次设置管理员密码
+npx rokbot doctor                        # 检查 Node、Docker、端口、磁盘和证书
+npx rokbot init --mode source            # 向导：源码模式，写入配置
+npx rokbot up                            # 启动 Host 和执行桌面
+npx rokbot admin                         # 首次设置管理员密码
 ```
 
-也可以 `npm i -g rokbot` 全局安装，或在源码目录运行 `bash scripts/install-cli.sh`，见 [命令行工具](docs/cli.md)。已在用 Grok Bot 的话，部署后按 [从 Grok Bot 迁移](docs/migrate-from-grokbot.md) 把 Bot、记忆和技能搬过来。
+也可以 `npm i -g rokbot` 全局安装，或在源码目录运行 `bash scripts/install-cli.sh`，见 [命令行工具](docs/cli.md)。也可以切到镜像模式，但那需要你自己提供 Host 和 box 两个镜像（本仓库不发布镜像），源码模式不用管这些。已在用 Grok Bot 的话，部署后按 [从 Grok Bot 迁移](docs/migrate-from-grokbot.md) 把 Bot、记忆和技能搬过来。
 
 参数说明、离线安装、源码构建和 AI 助手自动部署见 [部署指南](docs/deployment.md) · [AI 助手部署手册](docs/AGENT_DEPLOY.md) · [高级运维与备份](docs/AI-INSTALL.md)。
 
@@ -211,7 +227,7 @@ npx rokbot admin    # 首次设置管理员密码
 
 | 维度 | 官方版 | ProkBot | prokbot-plus | RokBot |
 | --- | --- | --- | --- | --- |
-| 部署与数据 | 官方云端 | 自托管 Docker | 自托管，支持 ARM64 与备份恢复 | 自托管 + 预构建镜像一键部署 |
+| 部署与数据 | 官方云端 | 自托管 Docker | 自托管，支持 ARM64 与备份恢复 | 自托管 + 源码构建或自备镜像部署 |
 | 模型路由 | 仅官方模型 | 自选模型 | 单 Bot 路由与备用 | 6 个场景路由，每路最多 8 个备用 |
 | 客户端 | 官方各端 | macOS、iOS | 新增 Windows 与网页版 | 六端，新增 Linux 与原生安卓 |
 | 对话与 Bot | 官方云端功能 | 基础对话与云电脑 | 应用目录、Webhook、用量统计 | 输入建议与补全、本地画布、用量报表、Bot 自管理、原生建群 |
@@ -240,6 +256,14 @@ npx rokbot admin    # 首次设置管理员密码
 | [docs/REBRAND_COMPAT.md](docs/REBRAND_COMPAT.md) | 重命名对照与旧环境迁移（英文） |
 | [tests/e2e/README.md](tests/e2e/README.md) | 端到端测试运行方法 |
 | [SECURITY.md](SECURITY.md) | 漏洞报告与部署安全建议 |
+
+## 交流群
+
+欢迎加入 RokBot 交流群（中文 QQ 群），遇到问题可以先在群里问问。
+
+群号：**750656288**
+
+进群链接：[点击加入 rokbot 交流群](https://qun.qq.com/universal-share/share?ac=1&authKey=gORH354lqrMiX3k04g8qfJKAcWpikn%2Bn%2BFC2gFXSgbvjV2QpYHlCqdU%2F%2F7KKCPKi&busi_data=eyJncm91cENvZGUiOiI3NTA2NTYyODgiLCJ0b2tlbiI6IlQrSjYzME85UnM1THFvNDYwUWdqdnRwMUpoNjJiUjJwUkRLcUFzd1dQRlFndWpoNGNyQU9mc2dKb3R1YTZub0kiLCJ1aW4iOiI5NTEwNDI5MDUifQ%3D%3D&data=gfg-oBITsknPF-YGFRgYXqLusdSEzBcz82-x0usZYd87aXQUHN5MlGAuhy5Hknqk59wKpgzCjjygwwZsPLtpQA&svctype=4&tempid=h5_group_info)
 
 ## 许可
 

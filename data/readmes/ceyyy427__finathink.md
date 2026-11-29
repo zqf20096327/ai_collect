@@ -4,6 +4,10 @@
 
 Finathink 将用户提供的数据、证据、因子、量化检验、风险检查、纸面组合和学习记录组织成一条可追溯的研究流程。运行结果保存为结构化记录和可离线打开的 HTML 报告，适合个人研究、量化学习、策略复盘和多代理协作。
 
+## 按问题选择研究工具
+
+首页「研究能力矩阵」收录 7 个领域、26 个研究问题。导入股票和 ETF 的 CSV 或 JSON 行情，可以按动量、低波动和流动性筛选，回看这套排名在后续窗口的表现。从筛选结果带入纸面持仓，可与指定 ETF 比较收益、检查压力损失，并追到每项资产对组合波动的贡献。研究结果可以下载离线 HTML，也可以连同来源实验和冻结行情打包，在另一工作区复算。[能力矩阵与实操指南](docs/RESEARCH_CAPABILITY_MATRIX.md)
+
 ## 研究图册
 
 从首页的「总览」「证据」「因子实验」「研究记录」可以依次追到原始价格、动量公式、实验参数和策略账本。打开一份已发布的股票、ETF 或混合策略，可按观察截止日结算，审核纸面政策提案，并在同一份冻结输入上比较两个版本。[图册与策略结算使用指南](docs/STRATEGY_SETTLEMENT_ATLAS_GUIDE.md)
@@ -149,7 +153,9 @@ Finathink 将用户提供的数据、证据、因子、量化检验、风险检�
 
 ## 快速开始
 
-要求 Python 3.11 或更高版本。
+使用 macOS 或 Linux 可以直接安装发布页的 wheel，访问「第一份研究报告」，选择离线示例、行情 JSON 或自己的数据接口。从网页下载的 HTML 可离线阅读。[发布包安装、升级与首跑指南](docs/INSTALL_FIRST_REPORT.md)
+
+从源码启动需要 Python 3.11 或更高版本。
 
 ```bash
 python3 -m venv .venv
@@ -160,6 +166,7 @@ finathink --offline --db .local-state/app.sqlite3 --port 8765
 
 打开：
 
+- 第一份研究报告：<http://127.0.0.1:8765/start>
 - 首页：<http://127.0.0.1:8765/>
 - 后台研究任务：<http://127.0.0.1:8765/research/jobs>
 - 因子实验：<http://127.0.0.1:8765/research/experiments>
@@ -175,7 +182,7 @@ finathink --offline --db .local-state/app.sqlite3 --port 8765
 - 因子策略工作台：<http://127.0.0.1:8765/workbench>
 - Provider 设置：<http://127.0.0.1:8765/settings/providers>
 
-首次体验：打开“后台研究任务”，显式生成 SAMPLE 快照，选择研究问题模板，保留离线执行配置并提交。完成后打开 HTML 报告，即可保存后离线阅读。
+首次体验从「第一份研究报告」开始。选择数据、核对标的和日期，提交后可在同一页打开或下载报告。
 
 Windows 安装、自有 API 配置、异常处理与备份恢复见[中文快速开始](docs/QUICKSTART.md)。低频数据准备、任务接口与验收说明见[本地研究闭环指南](docs/PHASE5_LOCAL_RESEARCH_GUIDE.md)。
 

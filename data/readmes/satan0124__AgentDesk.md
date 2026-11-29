@@ -56,7 +56,7 @@ Delegated agents follow the chat's mode, so in chat mode the same read-only limi
 
 **Agent collaboration**
 
-- Only Claude Code is enabled by default. Add others under **Add another CLI agent** at the bottom of Settings, where you can also install and sign in. Supported: Codex CLI and Cursor Agent CLI, plus a template for Antigravity CLI (`agy`); any other CLI can be added by setting its command and output format.
+- Only Claude Code is enabled by default. Add others under **Add another CLI agent** at the bottom of Settings, where you can also install and sign in; Claude Code and Codex CLI also have an **Update** button. Supported: Codex CLI and Cursor Agent CLI, plus a template for Antigravity CLI (`agy`); any other CLI can be added by setting its command and output format.
 - When you switch agents, the messages the new one missed are sent along, within a cap you choose in Settings.
 - Claude delegates through built-in tools, and each delegated agent ends with a three-line summary.
 
@@ -68,12 +68,12 @@ Delegated agents follow the chat's mode, so in chat mode the same read-only limi
 
 **Workflow and control**
 
-- Chat mode and work mode per chat (the 💬 / 🛠 button under the input box). AgentDesk asks first if another chat is already running in work mode in the same folder.
+- Chat mode and work mode per chat (the 💬 / 🛠 button under the input box). AgentDesk asks first if another chat is already running in work mode in the same folder, or in a parent or subfolder.
 - Pick the model, effort and permissions per chat from the agent card. Claude asks before edits and commands by default.
 - Each reply shows the tokens it used (and the cost when the CLI reports it); the right panel totals the chat.
 - When an agent asks you to decide, its suggested answers show as buttons, and the first one is in the input box ready for Tab.
 - In work mode Claude can stop and ask you to allow a command or edit.
-- With a Claude API key set, Claude moves to the API when your weekly subscription limit runs out; the card shows the estimated API balance, and one click switches back once the limit resets.
+- With a Claude API key set, Claude moves to the API when your weekly subscription limit runs out; the card shows the estimated API balance, and one click switches back once the limit resets. A daily spending cap ($20 by default) stops and asks you before going further.
 - The right panel shows each agent's status, remaining quota and how much of its context the session uses; at 80% it suggests compressing, which takes one click.
 - **Environment check** in Settings checks Node.js, whether each CLI is installed and signed in, and whether the working folders are writable, with a fix for each problem.
 - An optional "save tokens" rule per agent: no narration, answer at the end, no repetition.
@@ -84,6 +84,7 @@ Delegated agents follow the chat's mode, so in chat mode the same read-only limi
 - Attach files and folders, paste screenshots, drop files, and preview images full screen.
 - Click a Markdown or HTML file in a reply to preview it on the right; the preview refreshes when the file changes.
 - Runs of tool actions fold into one line in replies.
+- **Skills & Agents** in the sidebar lists the skills and agents of Claude Code, Cursor and Codex in your user folder and your chats' folders, marks names that appear more than once and copies that differ, and opens them for preview. It only reads.
 - English, Traditional Chinese and Simplified Chinese UI, following the system language by default.
 
 More detail: [How it works](guide/how-it-works.md).

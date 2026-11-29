@@ -26,6 +26,7 @@ Each guide follows the published notebook or script through setup, data, trainin
 
 | Recipe guide | Method | Environment | Focus | Quick setup |
 |---|---|---|---|---|
+| **[Inkling_2_Min_Thinking](./train_code/guides/inkling-2-min-thinking.md)** | **CoT distillation SFT** | **Colab** | **🚀 (new) Distill DeepSeek-Flash-1017 reasoning into Inkling-2-Mini with 4-bit QLoRA** | **[![Open in Colab](./assets/readme-designs/badges/open-in-colab.svg)](https://colab.research.google.com/github/R6410418/Jackrong-llm-finetuning-guide/blob/main/train_code/Inkling_2_Min_Thinking.ipynb)** |
 | [Qwopus3.8 27B](./train_code/guides/qwen38-27b-colab.md) | SFT | Colab | Qwen3.8 chat template with adjustable reasoning effort | [![Open in Colab](./assets/readme-designs/badges/open-in-colab.svg)](https://colab.research.google.com/github/R6410418/Jackrong-llm-finetuning-guide/blob/main/train_code/Qwen3.8-27B-Colab.ipynb) |
 | [Qwopus3.5 27B](./train_code/guides/qwopus35-27b-colab.md) | SFT | Colab | An end-to-end LoRA example with a companion PDF | [![Open in Colab](./assets/readme-designs/badges/open-in-colab.svg)](https://colab.research.google.com/github/R6410418/Jackrong-llm-finetuning-guide/blob/main/train_code/Qwopus3-5-27b-Colab.ipynb) |
 | [Qwopus3.6 27B](./train_code/guides/qwopus36-27b-gspo.md) | GSPO-style RL | Python | Inspect the dataset schema, reward tests, and export paths | [![Python script](./assets/readme-designs/badges/python.svg)](./train_code/Qwopus3.6-27B-GSPO/qwopus3_6_27b_gspo_training.py) |
@@ -41,10 +42,10 @@ Each guide follows the published notebook or script through setup, data, trainin
 |---|---|---|
 | DeepSeek-V4-Pro-Qwen3.5-9B | Public · reasoning distillation | [Model card](https://huggingface.co/Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B) · [MTP GGUF](https://huggingface.co/Jackrong/DeepSeek-V4-Pro-Qwen3.5-9B-MTP-GGUF) |
 | Qwopus3.8-27B-Coder-Flash | Public · coding and tool use | [Model card](https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash) · [GGUF](https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash-GGUF) |
-| DeepSeek-V4.1-Flash distillation | In preparation | Recipe and release details pending |
+| Inkling_2_Min_Thinking | Recipe available · model release in preparation | [Colab recipe](./train_code/guides/inkling-2-min-thinking.md) · [Notebook](./train_code/Inkling_2_Min_Thinking.ipynb) |
 | Qwopus-9B-Coder-Flash-RL-V2 | In preparation | Standalone GB10 training environment planned |
 
-The [training catalog](./train_code/README.md#planned-recipes) reserves space for Qwopus3.8 scripts and the forthcoming distillation and RL workflows.
+The [training catalog](./train_code/README.md#planned-recipes) reserves space for Qwopus3.8 scripts and forthcoming RL workflows.
 
 ## Field notes
 

@@ -16,15 +16,42 @@ Unifies a customizable **Today Bento Dashboard**, real-time **Windows & macOS Ha
 
 </div>
 
+## macOS: Re-grant access when the signing identity changes
+
+When you move from an ad-hoc release (macOS v3.2.2 or earlier) to the first identity-signed release, grant access once to the new Vitals. Quit Vitals and open **System Settings → Privacy & Security**. In **Screen & System Audio Recording** and **System & App Protection Override**, remove the old Vitals entry and add the current `/Applications/Vitals.app` for each feature you use. Review the keyboard-control grant below before allowing it. Open Vitals again and confirm the permissions in its desktop settings. Updates signed by the same identity can reuse these grants.
+
+### Local builds and public release signing
+
+To build locally with your own identity, run these commands from the repository root.
+
+```sh
+./desktop/scripts/create_signing_identity.sh
+./desktop/scripts/build_macos.sh
+```
+
+The script verifies a non-exportable **Vitals Local Signing** key in the local login keychain with `codesign` as its authorized signer. macOS may ask permission to restrict key access and trust the public certificate for code signing. Grant access once when you switch to your own signer. Set `APPLE_SIGNING_IDENTITY=-` to request an ad-hoc build.
+
+Public macOS releases should be built on the signing Mac with `APPLE_SIGNING_IDENTITY='Vitals Local Signing'`. Save and compare the public certificate's SHA-256 fingerprint across releases. Distribute the signed app and DMG. The embedded public certificate has only the common name `Vitals Local Signing`. The private key remains in the signing Mac's login keychain. Each macOS build checks the Mach-O files and frozen Python payloads for local build paths and the build account name.
+
+Claude Code users can connect the local [quota status line](docs/CLAUDE_QUOTA.md) to show their five-hour and seven-day windows in the AI usage widget.
+
+## Windows peripheral batteries
+
+Vitals reports Bluetooth batteries only for connected devices. Phones are hidden by default. Set `peripherals_include_phones` to `true` in the Hub configuration to include connected phones. Computers and Hands-Free audio gateways stay hidden. Battery rows expire after ten minutes without a fresh observation.
+
+`peripherals_vendor_hid` enables read-only battery queries for supported Logitech HID++ 2.0, Razer and ROG OMNI receivers. Razer support covers the Viper V4 Pro and the Mouse Dock V2 Pro with one connected Basilisk V4 Pro in the first slot and an empty second slot. The dock reports battery level with charging status unavailable. The BlackShark V2 Pro (2023) receiver is outside the query allowlist. Supported devices report under their own model name. Vitals uses shared handles and polls at most once a minute. A sleeping device or busy receiver may temporarily disappear.
+
+If a Logitech device reports only voltage or a battery band, the percentage is shown as unavailable. ROG OMNI queries are limited to models backed by hardware reports: Azoth, Azoth X, Azoth Extreme SE, Strix Morph 96 Wireless and Keris II Ace.
+
 ## macOS keyboard control (advanced, opt-in)
 
-Deck keyboard control starts **off** on each Mac. Only that Mac's Vitals tray or bundled desktop settings can change it. The switch controls Deck shortcuts, presets and text snippets. Opening URLs, keeping the Mac awake and copying to the clipboard work independently.
+Deck keyboard control starts **off** on each Mac. The bundled desktop settings require local consent to enable it, and the tray can turn it off directly. For a standalone agent, use the [local consent command](mac_agent/README.md#macos-键盘控制高级功能需主动开启). The switch controls Deck shortcuts, presets and text snippets. Opening URLs, keeping the Mac awake and copying to the clipboard work independently.
 
 **Understand the grant before enabling it.** A full macOS 27.3 *System & App Protection Override* grant allows an app to read, change, delete and export all data, including data in other accounts, browse websites as you, monitor keystrokes and windows (including background windows), and control Mac settings and apps. Vitals executes keystrokes sent from the Hub. A compromised device with access to the Hub could drive the Mac as you. [Apple’s explanation](https://support.apple.com/en-us/149699)
 
 Enable this only on trusted networks. Use **Tailscale Serve**, never Funnel. Restrict tailnet ACLs or grants to your own devices. Never share the Hub node or pairing token. For Serve-only deployments, bind the Hub to loopback to close direct network access. [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)
 
-To revoke, turn off **Deck Keyboard Control** on that Mac first. Then remove Vitals in **System Settings → Privacy & Security → System & App Protection Override**, or run `tccutil reset PostEvent org.vitals.desktop`. Ad-hoc builds must be granted access again after every update. Keyboard dispatches are recorded in `~/Library/Logs/vitals-input.log` (1 MiB, one rotated copy). Text snippets are represented only by their length.
+To revoke, turn off **Deck Keyboard Control** on that Mac first. Then remove Vitals in **System Settings → Privacy & Security → System & App Protection Override**, or run `tccutil reset PostEvent org.vitals.desktop`. Keyboard dispatches are recorded in `~/Library/Logs/vitals-input.log` (1 MiB, one rotated copy). Text snippets are represented only by their length.
 
 
 ---
@@ -101,6 +128,8 @@ The scripts automatically create `.venv`, install dependencies, copy `config.exa
 tailscale serve --bg 3993
 tailscale serve status
 ```
+
+Open the full HTTPS address printed by Serve, such as `https://<host>.<tailnet>.ts.net/`. Tailscale issues its TLS certificate for the full name. The short MagicDNS name works with plain HTTP, for example `http://<host>:3993/` when the Hub listens on the tailnet interface. [Tailscale HTTPS certificates](https://tailscale.com/docs/how-to/set-up-https-certificates)
 
 </details>
 
