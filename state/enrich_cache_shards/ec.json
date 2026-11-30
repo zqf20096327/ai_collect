@@ -450,11 +450,11 @@
   }
  },
  "SciML/NeuralPDE.jl": {
-  "commit_90d": 58,
-  "commit_7d": 0,
+  "commit_90d": 50,
+  "commit_7d": 4,
   "rel_ver": "v7.5.0",
   "rel_pub": "2026-10-30",
-  "rel_days": 24,
+  "rel_days": 31,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -466,10 +466,10 @@
   "lang": {
    "Julia": 100
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -476,11 +476,11 @@
   }
  },
  "tastyeffectco/sandboxd": {
-  "commit_90d": 326,
-  "commit_7d": 106,
+  "commit_90d": 295,
+  "commit_7d": 3,
   "rel_ver": "v0.3.28",
   "rel_pub": "2026-11-22",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -496,10 +496,10 @@
    "Dockerfile": 1,
    "CSS": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261123",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4958,6 +4958,32 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "GrantonM/loghound": {
+  "rel_ver": "v0.1.0-alpha",
+  "rel_pub": "2026-06-28",
+  "rel_days": 155,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 83,
+   "Python": 16,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

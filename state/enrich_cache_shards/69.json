@@ -1671,16 +1671,16 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 703,
-  "commit_7d": 223
+  "commit_90d": 928,
+  "commit_7d": 63
  },
  "shuakami/mcp-mail": {
   "rel_ver": null,
@@ -4734,6 +4734,52 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "Abhiix0/Spawn": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 2,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "huhuhu301/Cross-View-Semantic-Injection-and-Sparse-Dual-Path-Token-Mixer-for-3-D-Object-Detection": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 92,
+   "Cuda": 5,
+   "C++": 3,
+   "JavaScript": 0,
+   "C": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

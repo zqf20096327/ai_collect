@@ -4742,5 +4742,55 @@
    "contrib": "20261128",
    "lang": "20261128"
   }
+ },
+ "ry-ops/unifi-mcp-server": {
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-11-21",
+  "rel_days": 9,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "srose69/nvfp4effma": {
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-11-07",
+  "rel_days": 23,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Cuda": 70,
+   "Python": 12,
+   "C++": 11,
+   "C": 5,
+   "Makefile": 2
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

@@ -5219,5 +5219,32 @@
    "lang": "20261128"
   }
  },
- "Lemoine08/comfyui-desktop-suite": {}
+ "Lemoine08/comfyui-desktop-suite": {},
+ "ramigb/ramiwebdaw": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 0,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 59,
+   "TypeScript": 37,
+   "CSS": 2,
+   "JavaScript": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ }
 }

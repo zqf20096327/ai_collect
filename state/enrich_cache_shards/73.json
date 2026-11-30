@@ -6416,5 +6416,42 @@
    "contrib": "20261128",
    "lang": "20261128"
   }
+ },
+ "aimacode/aima-glossary": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 14,
+  "lang": {},
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "commit": "20261130",
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "KimDaeHwan99/basalt-nvfp4-2x5060ti": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

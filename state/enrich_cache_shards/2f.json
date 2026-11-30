@@ -4857,12 +4857,12 @@
   }
  },
  "ShiftHackZ/SDAI-KMP": {
-  "commit_90d": 61,
-  "commit_7d": 40,
+  "commit_90d": 101,
+  "commit_7d": 37,
   "rel_ver": "nightly",
   "rel_pub": "2026-06-14",
-  "rel_days": 162,
-  "rel_n90": 1,
+  "rel_days": 169,
+  "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -4877,10 +4877,10 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261109",
    "contrib": "20261109",
    "lang": "20261109"
@@ -5249,11 +5249,11 @@
   }
  },
  "mankidev/antialgorithm": {
-  "commit_90d": 19,
-  "commit_7d": 19,
+  "commit_90d": 84,
+  "commit_7d": 65,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 1,
+  "rel_days": 10,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -5265,10 +5265,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"

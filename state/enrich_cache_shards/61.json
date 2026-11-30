@@ -185,11 +185,11 @@
   }
  },
  "LykosAI/StabilityMatrix": {
-  "commit_7d": 19,
-  "commit_90d": 198,
-  "rel_ver": "v2.16.5",
-  "rel_pub": "2026-10-21",
-  "rel_days": 33,
+  "commit_7d": 21,
+  "commit_90d": 420,
+  "rel_ver": "v2.17.0",
+  "rel_pub": "2026-11-24",
+  "rel_days": 6,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -207,10 +207,10 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

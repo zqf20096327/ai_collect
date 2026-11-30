@@ -4786,11 +4786,11 @@
    "Python": 2,
    "TypeScript": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261130",
   "dim_ts": {
    "commit": "20261128",
    "release": "20261128",
-   "security": "20261031",
+   "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031"
   }

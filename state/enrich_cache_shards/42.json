@@ -395,10 +395,10 @@
   }
  },
  "NVIDIA/cudnn-frontend": {
-  "commit_7d": 165,
-  "commit_90d": 1656,
-  "rel_ver": "v1.34.0.dev84492328",
-  "rel_pub": "2026-11-22",
+  "commit_7d": 70,
+  "commit_90d": 1681,
+  "rel_ver": "v1.34.0.dev86301545",
+  "rel_pub": "2026-11-29",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -415,10 +415,10 @@
    "CMake": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5361,12 +5361,12 @@
   }
  },
  "XinaTian/MROffice": {
-  "commit_90d": 18,
-  "commit_7d": 16,
-  "rel_ver": "v0.1.7",
-  "rel_pub": "2026-11-23",
-  "rel_days": 0,
-  "rel_n90": 9,
+  "commit_90d": 30,
+  "commit_7d": 7,
+  "rel_ver": "v0.1.9",
+  "rel_pub": "2026-11-26",
+  "rel_days": 4,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5380,10 +5380,10 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123"
@@ -5507,6 +5507,29 @@
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
+  }
+ },
+ "itzsu123/Inline": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-10-20",
+  "rel_days": 41,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

@@ -125,11 +125,11 @@
   }
  },
  "liyupi/codefather": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 2,
   "rel_ver": "basic",
   "rel_pub": "2024-10-30",
-  "rel_days": 716,
+  "rel_days": 761,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -145,10 +145,10 @@
    "Stylus": 0,
    "HTML": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

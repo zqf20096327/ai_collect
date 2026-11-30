@@ -1339,16 +1339,16 @@
    "JavaScript": 2,
    "C++": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 613,
-  "commit_7d": 24
+  "commit_90d": 520,
+  "commit_7d": 0
  },
  "Canvixel-Eloweny/ai-bot-groupmate": {
   "rel_ver": "v0.1.9",

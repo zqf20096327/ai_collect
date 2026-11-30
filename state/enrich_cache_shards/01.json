@@ -321,8 +321,8 @@
   }
  },
  "Rishabh-creator601/Books": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -331,10 +331,10 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261121",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5108,6 +5108,28 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "The-Omid/AI-Skills-Not-Awesome": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 59,
+   "Python": 28,
+   "Shell": 9,
+   "HTML": 4
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

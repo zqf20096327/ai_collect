@@ -493,11 +493,11 @@
   }
  },
  "ggml-org/llama.vscode": {
-  "commit_7d": 3,
-  "commit_90d": 43,
+  "commit_7d": 6,
+  "commit_90d": 49,
   "rel_ver": "v0.0.79",
   "rel_pub": "2026-11-20",
-  "rel_days": 1,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -512,10 +512,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4530,11 +4530,11 @@
   }
  },
  "JJJJSTIYYYY/alira": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 75,
+  "commit_7d": 18,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-06-17",
-  "rel_days": 136,
+  "rel_days": 166,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4550,10 +4550,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261031",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261031",
    "contrib": "20261031",
    "lang": "20261031"
@@ -4943,16 +4943,16 @@
    "JavaScript": 7,
    "PowerShell": 4
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261127",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120",
-   "commit": "20261123"
+   "commit": "20261130"
   },
-  "commit_90d": 59,
-  "commit_7d": 59
+  "commit_90d": 201,
+  "commit_7d": 142
  },
  "ngiken/KenEasy-Gemini-MCP-Auto-Helper": {
   "rel_ver": "v0.2.0",

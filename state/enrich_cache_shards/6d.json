@@ -5474,5 +5474,28 @@
    "contrib": "20261129",
    "lang": "20261129"
   }
+ },
+ "Akshaysanthosh/absolute-memory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 83,
+   "CSS": 9,
+   "JavaScript": 6,
+   "PLpgSQL": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

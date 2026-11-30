@@ -260,8 +260,8 @@
   }
  },
  "OpenKore/openkore": {
-  "commit_90d": 116,
-  "commit_7d": 33,
+  "commit_90d": 201,
+  "commit_7d": 85,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -276,10 +276,10 @@
    "C++": 4,
    "PHP": 2
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4656,6 +4656,29 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "vxxqv/model-cost-replay": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-11-29",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

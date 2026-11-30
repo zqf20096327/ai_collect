@@ -532,10 +532,10 @@
  },
  "DrizzleTime/Foxel": {
   "commit_7d": 1,
-  "commit_90d": 92,
+  "commit_90d": 90,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-10-29",
-  "rel_days": 24,
+  "rel_days": 32,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -551,10 +551,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4723,10 +4723,10 @@
   }
  },
  "dodo-labs-ai/mem-forge": {
-  "rel_ver": "memforge-ai-v0.2.0b3",
-  "rel_pub": "2026-10-30",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "rel_ver": "memforge-ai-v0.2.0b5",
+  "rel_pub": "2026-11-19",
+  "rel_days": 11,
+  "rel_n90": 5,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -4741,9 +4741,9 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "release": "20261031",
+   "release": "20261130",
    "security": "20261031",
    "contrib": "20261031",
    "lang": "20261031",

@@ -4828,5 +4828,30 @@
    "contrib": "20261129",
    "lang": "20261129"
   }
+ },
+ "kuangre123/antigravity-chat-importer": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-11-29",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 90,
+   "Shell": 8,
+   "PowerShell": 3
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

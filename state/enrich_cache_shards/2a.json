@@ -4797,13 +4797,16 @@
    "CSS": 3,
    "Shell": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261118",
    "security": "20261118",
    "contrib": "20261118",
-   "lang": "20261118"
-  }
+   "lang": "20261118",
+   "commit": "20261130"
+  },
+  "commit_90d": 2,
+  "commit_7d": 1
  },
  "kobimusic/dettato": {
   "rel_ver": null,
@@ -5116,6 +5119,32 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "Yhoanes/opencode-android": {
+  "rel_ver": "v2.4.2-r1",
+  "rel_pub": "2026-11-26",
+  "rel_days": 4,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 85,
+   "Shell": 7,
+   "JavaScript": 7,
+   "Python": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

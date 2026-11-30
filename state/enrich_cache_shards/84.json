@@ -4897,5 +4897,28 @@
    "contrib": "20261127",
    "lang": "20261127"
   }
+ },
+ "aimacode/aima-julia": {
+  "commit_90d": 14,
+  "commit_7d": 14,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Julia": 88,
+   "Jupyter Notebook": 12
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "commit": "20261130",
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

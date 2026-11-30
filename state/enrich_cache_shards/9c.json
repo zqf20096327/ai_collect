@@ -5174,5 +5174,32 @@
    "contrib": "20261129",
    "lang": "20261129"
   }
+ },
+ "coders-farm-official/domovoi": {
+  "rel_ver": "v1.4.1",
+  "rel_pub": "2026-11-25",
+  "rel_days": 5,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 49,
+   "Swift": 27,
+   "Kotlin": 13,
+   "JavaScript": 5,
+   "Shell": 3
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

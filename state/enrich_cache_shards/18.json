@@ -4916,8 +4916,8 @@
   }
  },
  "sous-labs/songe": {
-  "commit_90d": 38,
-  "commit_7d": 38,
+  "commit_90d": 252,
+  "commit_7d": 170,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4932,10 +4932,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122"
@@ -5250,6 +5250,54 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "dempfi/redpen": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 94,
+   "HTML": 5,
+   "CSS": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "fsferdows/OpenJarvis-Marketing-AI": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-10-29",
+  "rel_days": 32,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 54,
+  "lang": {
+   "JavaScript": 80,
+   "Python": 17,
+   "HTML": 2,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

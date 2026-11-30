@@ -4929,5 +4929,32 @@
    "contrib": "20261127",
    "lang": "20261127"
   }
+ },
+ "Llama-Recipe-Manager/llama-recipe-manager": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-11-17",
+  "rel_days": 13,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Svelte": 46,
+   "Rust": 25,
+   "TypeScript": 24,
+   "Python": 3,
+   "CSS": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

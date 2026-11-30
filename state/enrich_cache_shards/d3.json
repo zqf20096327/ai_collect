@@ -311,11 +311,11 @@
  },
  "FluxML/Zygote.jl": {
   "commit_7d": 5,
-  "commit_90d": 57,
-  "rel_ver": "v0.7.19",
-  "rel_pub": "2026-11-22",
-  "rel_days": 1,
-  "rel_n90": 7,
+  "commit_90d": 59,
+  "rel_ver": "v0.7.21",
+  "rel_pub": "2026-11-26",
+  "rel_days": 4,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -326,10 +326,10 @@
   "lang": {
    "Julia": 100
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4800,6 +4800,29 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "ana-joker/antigravity-uncensored": {
+  "rel_ver": "v1.0.10-uncensored",
+  "rel_pub": "2026-06-19",
+  "rel_days": 164,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

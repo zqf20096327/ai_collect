@@ -1625,15 +1625,15 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 20,
+  "commit_90d": 34,
   "commit_7d": 0
  },
  "invariantlabs-ai/invariant-gateway": {
@@ -5483,6 +5483,57 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "tomlin7/Morsel": {
+  "commit_90d": 676,
+  "commit_7d": 563,
+  "rel_ver": "v3.6.0",
+  "rel_pub": "2026-07-29",
+  "rel_days": 124,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 23,
+  "lang": {
+   "Python": 41,
+   "TypeScript": 36,
+   "JavaScript": 10,
+   "CSS": 5,
+   "Rust": 4
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "commit": "20261130",
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "OpenCognit/OpenCognit": {
+  "rel_ver": "v0.10.1",
+  "rel_pub": "2026-11-29",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

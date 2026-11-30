@@ -88,12 +88,12 @@
   }
  },
  "mangiucugna/json_repair": {
-  "commit_7d": 3,
-  "commit_90d": 64,
+  "commit_7d": 2,
+  "commit_90d": 61,
   "rel_ver": "v0.64.9",
   "rel_pub": "2026-11-10",
-  "rel_days": 13,
-  "rel_n90": 11,
+  "rel_days": 20,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -106,10 +106,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1338,11 +1338,11 @@
   }
  },
  "Roy3838/Observer": {
-  "commit_7d": 0,
-  "commit_90d": 278,
-  "rel_ver": "v3.3.0",
-  "rel_pub": "2026-11-16",
-  "rel_days": 7,
+  "commit_7d": 7,
+  "commit_90d": 277,
+  "rel_ver": "v3.3.2",
+  "rel_pub": "2026-11-26",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1358,10 +1358,10 @@
    "Python": 7,
    "Swift": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261118",
    "contrib": "20261019",
    "lang": "20261019"
@@ -4742,10 +4742,10 @@
   }
  },
  "deusyu/translate-book": {
-  "commit_90d": 21,
-  "commit_7d": 5,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 42,
+  "commit_7d": 21,
+  "rel_ver": "v2.0.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4755,14 +4755,18 @@
    "Python": 96,
    "HTML": 4
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123"
-  }
+  },
+  "rel_pub": "2026-11-27",
+  "rel_days": 3,
+  "rel_n90": 9,
+  "rel_pre": false
  },
  "usnistgov/ai-metrology-submissions": {
   "rel_ver": null,
@@ -4882,6 +4886,25 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "Surajmaurya1/anti-slop-ui": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

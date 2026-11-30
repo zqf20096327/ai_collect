@@ -4483,11 +4483,11 @@
   }
  },
  "modelflare-ai/AnyModelBot": {
-  "commit_90d": 329,
-  "commit_7d": 15,
-  "rel_ver": "v0.1.47",
-  "rel_pub": "2026-11-22",
-  "rel_days": 1,
+  "commit_90d": 333,
+  "commit_7d": 4,
+  "rel_ver": "v0.1.49",
+  "rel_pub": "2026-11-26",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4503,10 +4503,10 @@
    "Astro": 3,
    "HTML": 3
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261102",
    "contrib": "20261102",
    "lang": "20261102"
@@ -5088,6 +5088,57 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "AUB-HTP/AUB-HTP": {
+  "rel_ver": "v1.0.10",
+  "rel_pub": "2026-11-09",
+  "rel_days": 21,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Python": 93,
+   "HTML": 7
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "mooxy3/xuqiongshu": {
+  "rel_ver": "v2.3.21",
+  "rel_pub": "2026-11-30",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 84,
+   "CSS": 10,
+   "HTML": 6,
+   "Shell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

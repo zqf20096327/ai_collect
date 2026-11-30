@@ -256,11 +256,11 @@
   }
  },
  "roncoo/roncoo-education": {
-  "commit_7d": 8,
+  "commit_7d": 0,
   "commit_90d": 14,
   "rel_ver": "v25.0.0-RELEASE",
   "rel_pub": "2025-09-01",
-  "rel_days": 448,
+  "rel_days": 455,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -273,10 +273,10 @@
    "Java": 100,
    "Shell": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5194,6 +5194,29 @@
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
+  }
+ },
+ "stand-out-of-my-sun/diogenes-gemini-suite-mcp": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-10-20",
+  "rel_days": 41,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

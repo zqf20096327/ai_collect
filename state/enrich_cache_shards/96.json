@@ -97,11 +97,11 @@
   }
  },
  "MODSetter/SurfSense": {
-  "commit_7d": 0,
-  "commit_90d": 3145,
-  "rel_ver": "v2.3.1",
-  "rel_pub": "2026-11-03",
-  "rel_days": 20,
+  "commit_7d": 36,
+  "commit_90d": 3465,
+  "rel_ver": "v2.4.0",
+  "rel_pub": "2026-11-24",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -117,10 +117,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5654,6 +5654,33 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "1mrnewton/cutlass": {
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-11-19",
+  "rel_days": 11,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 95,
+   "Kotlin": 2,
+   "Swift": 2,
+   "Python": 1,
+   "C": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

@@ -292,11 +292,11 @@
   }
  },
  "aoci-spec/aoci-code": {
-  "commit_7d": 105,
-  "commit_90d": 474,
-  "rel_ver": "v0.2.0-rc3",
-  "rel_pub": "2026-11-20",
-  "rel_days": 3,
+  "commit_7d": 171,
+  "commit_90d": 619,
+  "rel_ver": "v0.2.0-rc7",
+  "rel_pub": "2026-11-28",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -312,10 +312,10 @@
    "Go Template": 1,
    "Shell": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -484,12 +484,12 @@
   }
  },
  "NeuroTechX/moabb": {
-  "commit_7d": 2,
-  "commit_90d": 182,
+  "commit_7d": 13,
+  "commit_90d": 181,
   "rel_ver": "v1.7.2",
   "rel_pub": "2026-09-14",
-  "rel_days": 70,
-  "rel_n90": 5,
+  "rel_days": 77,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -500,10 +500,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5472,6 +5472,109 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "liyupi/code-nav": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": "0.0.2",
+  "rel_pub": "2021-01-19",
+  "rel_days": 2141,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "JavaScript": 83,
+   "TypeScript": 8,
+   "HTML": 6,
+   "Java": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "commit": "20261130",
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "addozhang/dsh-discord": {
+  "rel_ver": "v0.6.12-rc.1",
+  "rel_pub": "2026-11-27",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 94,
+   "JavaScript": 4,
+   "Shell": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "rasidi3112/helios": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "suryanshranjan/hive": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "Shell": 2,
+   "HTML": 1,
+   "CSS": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

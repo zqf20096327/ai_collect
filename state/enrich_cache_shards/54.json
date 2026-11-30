@@ -4852,11 +4852,11 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261130",
   "dim_ts": {
    "commit": "20261128",
    "release": "20261128",
-   "security": "20261031",
+   "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031"
   }
@@ -5730,6 +5730,28 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "kabilankb/ros2-inkling": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 70,
+   "Shell": 29,
+   "Makefile": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

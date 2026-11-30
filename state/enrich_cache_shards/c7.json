@@ -30,12 +30,12 @@
   }
  },
  "epoko77-ai/im-not-ai": {
-  "commit_90d": 160,
-  "commit_7d": 12,
-  "rel_ver": "v2.4.7",
-  "rel_pub": "2026-11-17",
-  "rel_days": 6,
-  "rel_n90": 8,
+  "commit_90d": 111,
+  "commit_7d": 6,
+  "rel_ver": "v2.4.8",
+  "rel_pub": "2026-11-23",
+  "rel_days": 7,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -47,21 +47,21 @@
    "Python": 94,
    "Shell": 6
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "oh-my-mermaid/oh-my-mermaid": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 6,
+  "commit_7d": 6,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-03-25",
-  "rel_days": 206,
+  "rel_days": 250,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -76,10 +76,10 @@
    "JavaScript": 6,
    "Mermaid": 4
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1336,16 +1336,16 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 58,
-  "commit_7d": 6
+  "commit_90d": 43,
+  "commit_7d": 4
  },
  "Kobshobe/qy_translate": {
   "rel_ver": null,
@@ -2575,16 +2575,16 @@
    "Cuda": 23,
    "Dockerfile": 2
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261121",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 7,
-  "commit_7d": 1
+  "commit_90d": 34,
+  "commit_7d": 13
  },
  "EarthlyAlien/Document-Assistant": {
   "rel_ver": null,
@@ -5384,6 +5384,65 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "life908/china-manufacturing-knowledge-base": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "parth-satija/Project-Unrasterize": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 68,
+   "Rust": 27,
+   "Cuda": 4,
+   "C++": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "Devildonia/HaDeS-Anima-Suite": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 59,
+   "JavaScript": 41
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

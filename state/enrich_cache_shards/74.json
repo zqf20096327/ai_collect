@@ -91,11 +91,11 @@
   }
  },
  "assafelovic/gpt-researcher": {
-  "commit_7d": 99,
-  "commit_90d": 371,
+  "commit_7d": 13,
+  "commit_90d": 381,
   "rel_ver": "v3.8.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -111,10 +111,10 @@
    "CSS": 4,
    "HCL": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

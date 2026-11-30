@@ -1399,11 +1399,11 @@
   }
  },
  "zereight/gitlab-mcp": {
-  "commit_7d": 67,
-  "commit_90d": 1179,
-  "rel_ver": "v2.3.31",
-  "rel_pub": "2026-11-21",
-  "rel_days": 2,
+  "commit_7d": 119,
+  "commit_90d": 1308,
+  "rel_ver": "v3.1.0",
+  "rel_pub": "2026-11-26",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1428,10 +1428,10 @@
    "Python": 0,
    "Nix": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261118",
    "contrib": "20261019",
    "lang": "20261019"
@@ -3426,16 +3426,16 @@
    "HTML": 8,
    "Dockerfile": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261122",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261028"
+   "commit": "20261130"
   },
-  "commit_90d": 242,
-  "commit_7d": 23,
+  "commit_90d": 105,
+  "commit_7d": 2,
   "rel_pub": "2026-10-30",
   "rel_days": 23,
   "rel_n90": 3,
@@ -5348,6 +5348,29 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "Jamailar/AgenMobi": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 71,
+   "TypeScript": 21,
+   "CSS": 4,
+   "Swift": 1,
+   "C++": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

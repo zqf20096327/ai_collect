@@ -4927,12 +4927,12 @@
   }
  },
  "INK-Q/agy-fast": {
-  "commit_90d": 50,
-  "commit_7d": 50,
-  "rel_ver": "v0.2.10",
-  "rel_pub": "2026-11-22",
+  "commit_90d": 194,
+  "commit_7d": 144,
+  "rel_ver": "v0.3.3",
+  "rel_pub": "2026-11-29",
   "rel_days": 1,
-  "rel_n90": 11,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4947,10 +4947,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261123",
    "contrib": "20261123",
    "lang": "20261123"
@@ -5116,6 +5116,28 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "aimacode/aima-csharp": {
+  "commit_90d": 62,
+  "commit_7d": 62,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "C#": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "commit": "20261130",
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

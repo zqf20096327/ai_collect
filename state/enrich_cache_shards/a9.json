@@ -254,10 +254,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1440,7 +1440,7 @@
   "commit_7d": 0,
   "rel_ver": "3.1",
   "rel_pub": "2025-08-18",
-  "rel_days": 426,
+  "rel_days": 469,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1452,10 +1452,10 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5185,6 +5185,32 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "Gusheng-GS/grade-analysis-workbench": {
+  "rel_ver": "0.1.2",
+  "rel_pub": "2026-10-23",
+  "rel_days": 38,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 47,
+   "HTML": 32,
+   "JavaScript": 18,
+   "C#": 3
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

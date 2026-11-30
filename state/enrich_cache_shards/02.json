@@ -312,12 +312,12 @@
   }
  },
  "apioo/fusio": {
-  "commit_90d": 19,
-  "commit_7d": 2,
+  "commit_90d": 20,
+  "commit_7d": 3,
   "rel_ver": "v7.2.1",
   "rel_pub": "2026-10-21",
-  "rel_days": 23,
-  "rel_n90": 3,
+  "rel_days": 40,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -329,10 +329,10 @@
    "PHP": 100,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

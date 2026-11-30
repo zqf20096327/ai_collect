@@ -3642,16 +3642,16 @@
    "Python": 4,
    "TypeScript": 2
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261122",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 347,
-  "commit_7d": 41
+  "commit_90d": 345,
+  "commit_7d": 16
  },
  "icon-lab/MedTrim": {
   "rel_ver": null,

@@ -299,11 +299,11 @@
   }
  },
  "lucidrains/transfusion-pytorch": {
-  "commit_7d": 0,
-  "commit_90d": 13,
+  "commit_7d": 1,
+  "commit_90d": 3,
   "rel_ver": "0.16.3",
   "rel_pub": "2026-01-27",
-  "rel_days": 263,
+  "rel_days": 307,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -315,10 +315,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1491,16 +1491,16 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 777,
-  "commit_7d": 89
+  "commit_90d": 944,
+  "commit_7d": 77
  },
  "codemaestroai/advanced-unity-mcp": {
   "rel_ver": "v1.2.18",
@@ -4698,6 +4698,70 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "aimacode/aima-data": {
+  "commit_90d": 3,
+  "commit_7d": 3,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {},
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "commit": "20261130",
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "Supersynergy/awesome-ai-video-editing": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-06-12",
+  "rel_days": 171,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "Yaro-lu/ruanruan": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 71,
+   "Python": 25,
+   "JavaScript": 3,
+   "PowerShell": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

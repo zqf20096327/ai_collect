@@ -4966,5 +4966,32 @@
    "contrib": "20261127",
    "lang": "20261127"
   }
+ },
+ "MlkBlk-IT/osiris": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 70,
+   "JavaScript": 14,
+   "HTML": 11,
+   "CSS": 3,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

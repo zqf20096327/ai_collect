@@ -4082,11 +4082,11 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261130",
   "dim_ts": {
    "commit": "20261107",
    "release": "20261107",
-   "security": "20261031",
+   "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031"
   }

@@ -4483,5 +4483,58 @@
    "contrib": "20261129",
    "lang": "20261129"
   }
+ },
+ "adam-morina/Direct": {
+  "rel_ver": "v10.4.1",
+  "rel_pub": "2026-11-02",
+  "rel_days": 28,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 98,
+   "C++": 1,
+   "Starlark": 1,
+   "Meson": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
+ },
+ "zliu3250-arch/CET4-Prep1": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-25",
+  "rel_days": 5,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 94,
+   "JavaScript": 5,
+   "HTML": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

@@ -1394,16 +1394,16 @@
    "Python": 98,
    "Just": 2
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 137,
-  "commit_7d": 80
+  "commit_90d": 683,
+  "commit_7d": 44
  },
  "TopSea/Alive": {
   "rel_ver": "v2.6.0",
@@ -5149,6 +5149,33 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "thinksmart-systems/alan": {
+  "rel_ver": "beta",
+  "rel_pub": "2026-11-23",
+  "rel_days": 7,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 97,
+   "Shell": 2,
+   "Python": 1,
+   "TypeScript": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

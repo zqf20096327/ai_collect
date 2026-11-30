@@ -1075,11 +1075,11 @@
   }
  },
  "emlearn/emlearn-micropython": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 3,
   "rel_ver": "0.11.1",
   "rel_pub": "2026-05-03",
-  "rel_days": 168,
+  "rel_days": 211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1095,10 +1095,10 @@
    "TeX": 3,
    "Makefile": 3
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

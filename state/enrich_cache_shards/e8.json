@@ -1595,10 +1595,10 @@
   }
  },
  "microsoft/aspire-skills": {
-  "rel_ver": "v0.0.4",
-  "rel_pub": "2026-10-15",
-  "rel_days": 4,
-  "rel_n90": 3,
+  "rel_ver": "v0.0.6",
+  "rel_pub": "2026-11-17",
+  "rel_days": 13,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1613,13 +1613,16 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261130",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261130"
+  },
+  "commit_90d": 103,
+  "commit_7d": 0
  },
  "fabio-rovai/brain-in-the-fish": {
   "rel_ver": null,
@@ -5345,6 +5348,31 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "smartlegionlab/morse-decoder-neural-network": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 62,
+   "CSS": 19,
+   "HTML": 19
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

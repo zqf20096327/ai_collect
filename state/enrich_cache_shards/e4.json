@@ -5015,5 +5015,30 @@
    "contrib": "20261128",
    "lang": "20261128"
   }
+ },
+ "itsDigvijaysing/AI_Linux_Assistant": {
+  "rel_ver": "v3.1.6",
+  "rel_pub": "2026-11-28",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 97,
+   "Shell": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

@@ -4729,10 +4729,10 @@
  },
  "sugarforever/chat-ollama": {
   "commit_90d": 152,
-  "commit_7d": 2,
+  "commit_7d": 0,
   "rel_ver": "agent-v0.4.0",
   "rel_pub": "2026-09-09",
-  "rel_days": 75,
+  "rel_days": 82,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4748,10 +4748,10 @@
    "JavaScript": 2,
    "SCSS": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261116",
    "lang": "20261116"
@@ -4977,13 +4977,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261124",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261124",
    "security": "20261124",
    "contrib": "20261124",
-   "lang": "20261124"
-  }
+   "lang": "20261124",
+   "commit": "20261130"
+  },
+  "commit_90d": 4,
+  "commit_7d": 0
  },
  "ayazelrico/Old-Version-Of-Milyonus-Agent": {
   "rel_ver": "v5.5.0",
@@ -5153,6 +5156,29 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "whitecircle/whitecircle-python": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

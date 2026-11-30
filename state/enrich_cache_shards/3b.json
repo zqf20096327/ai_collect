@@ -480,11 +480,11 @@
   }
  },
  "ttttonyhe/ouorz-mono": {
-  "commit_7d": 4,
-  "commit_90d": 19,
+  "commit_7d": 2,
+  "commit_90d": 18,
   "rel_ver": "0.0.2",
   "rel_pub": "2021-11-06",
-  "rel_days": 1843,
+  "rel_days": 1850,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -500,10 +500,10 @@
    "CSS": 4,
    "Solidity": 2
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5514,5 +5514,26 @@
   },
   "commit_90d": 17,
   "commit_7d": 17
+ },
+ "MisterCatYes/Project-KAT": {
+  "rel_ver": "Earlyrelease0.3",
+  "rel_pub": "2026-11-29",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
+  }
  }
 }

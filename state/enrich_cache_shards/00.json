@@ -1529,16 +1529,16 @@
    "JavaScript": 9,
    "HTML": 6
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261130",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261031"
+   "commit": "20261130"
   },
-  "commit_90d": 357,
-  "commit_7d": 17
+  "commit_90d": 252,
+  "commit_7d": 0
  },
  "Abruptive/Ankh.md": {
   "rel_ver": null,

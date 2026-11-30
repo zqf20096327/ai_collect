@@ -360,8 +360,8 @@
   }
  },
  "YeonwooSung/llm-architecture-from-scratch": {
-  "commit_7d": 13,
-  "commit_90d": 112,
+  "commit_7d": 4,
+  "commit_90d": 132,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -372,10 +372,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261031",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

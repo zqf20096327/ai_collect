@@ -978,11 +978,11 @@
   }
  },
  "aadya940/autoresume": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-11-24",
-  "rel_days": 328,
+  "rel_days": 371,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -997,10 +997,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5884,6 +5884,31 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "ningengit/il2cppStudio": {
+  "rel_ver": "v2.4.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 2,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C#": 100,
+   "PowerShell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261130",
+  "dim_ts": {
+   "release": "20261130",
+   "security": "20261130",
+   "contrib": "20261130",
+   "lang": "20261130"
   }
  }
 }

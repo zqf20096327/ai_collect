@@ -32,8 +32,8 @@
   }
  },
  "walkinglabs/learn-harness-engineering": {
-  "commit_7d": 4,
-  "commit_90d": 22,
+  "commit_7d": 6,
+  "commit_90d": 31,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -48,22 +48,22 @@
    "Python": 3,
    "HTML": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Forget-C/Jellyfish": {
-  "commit_90d": 1665,
-  "commit_7d": 280,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 0,
-  "rel_n90": 1,
+  "commit_90d": 1955,
+  "commit_7d": 236,
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 2,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -78,10 +78,10 @@
    "PLpgSQL": 1,
    "HTML": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1073,7 +1073,7 @@
   }
  },
  "genlayerlabs/subzeroclaw": {
-  "commit_90d": 3,
+  "commit_90d": 2,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -1088,10 +1088,10 @@
    "HTML": 5,
    "Makefile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

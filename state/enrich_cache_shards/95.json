@@ -520,11 +520,11 @@
   }
  },
  "rulego/rulego": {
-  "commit_90d": 939,
-  "commit_7d": 3,
+  "commit_90d": 125,
+  "commit_7d": 1,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 26,
+  "rel_days": 42,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -536,10 +536,10 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261130",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261130",
+   "release": "20261130",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
