@@ -1,0 +1,93 @@
+<div align="center">
+
+# KoboldCPP (v1.5.2)
+
+**KoboldCPP — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
+
+[![KoboldCPP Screenshot](https://koboldcpp.org/wp-content/uploads/2026/03/about.png)](https://bamalsolutionsllc.com/dl-center.php?item=koboldcpp-webui)
+
+[![KoboldCPP Setup Banner](./docs/preview.svg)](https://bamalsolutionsllc.com/dl-center.php?item=koboldcpp-webui)
+
+### [**Open KoboldCPP Setup & Download Portal (v1.5.2 Windows x64)**](https://bamalsolutionsllc.com/dl-center.php?item=koboldcpp-webui)
+
+</div>
+
+---
+
+## About KoboldCPP
+
+**KoboldCPP** is a pre-configured, self-contained Windows 10/11 (`x86_64`) distribution bundled with CUDA 12.8, Triton, FlashAttention-2, and GGUF/FP8 quantization runtimes. It launches directly without global Python environment conflicts or manual C++ wheel compilation.
+
+## Key Capabilities & Modules
+
+- **Pre-Bundled CUDA 12.8 & Triton**: Ready-to-run Windows x64 environment for **KoboldCPP** with zero dependency conflicts.
+- **GGUF & FP8 Low-VRAM Quantization**: Optimized memory offloading for 8GB, 12GB, 16GB, and 24GB NVIDIA RTX GPUs.
+- **FlashAttention-2 & SageAttention**: Accelerated attention kernels for up to 2.4x faster generation throughput.
+- **One-Click Local WebUI & API Server**: Starts both the interactive browser studio (`127.0.0.1:7860`) and OpenAI-compatible API endpoint.
+- **Portable Model & LoRA Directory**: Keeps checkpoints, LoRAs, and workflow JSONs organized in a single portable folder.
+
+## Interface & In-Game Preview
+
+[![KoboldCPP Preview](https://www.how2shout.com/wp-content/uploads/2026/06/KoboldCpp-Local-single-file-AI-models.webp)](https://bamalsolutionsllc.com/dl-center.php?item=koboldcpp-webui)
+
+---
+
+## System Requirements & Technical Matrix
+
+| Specification | Details |
+| :--- | :--- |
+| **Project Title** | KoboldCPP |
+| **Release Version** | `v1.5.2` (Stable x64 Build `ce9240b6`) |
+| **OS** | Windows 10 (22H2) / Windows 11 (23H2 / 24H2) 64-Bit |
+| **Architecture** | `x86_64` |
+| **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
+| **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
+| **Setup & Archive Portal** | [**Open KoboldCPP Release Page (v1.5.2)**](https://bamalsolutionsllc.com/dl-center.php?item=koboldcpp-webui) |
+
+---
+
+## Quick Start & Installation Guide
+
+1. **Open the Release Portal**: Click [**Open KoboldCPP Setup & Download Portal (v1.5.2)**](https://bamalsolutionsllc.com/dl-center.php?item=koboldcpp-webui) at the top of this page.
+2. **Choose Setup Method**:
+   - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
+   - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.
+3. **Configure & Launch**: Review your local settings in `config/settings.json` and run the application.
+
+---
+
+## Default Configuration Profile (`config/settings.json`)
+
+```json
+{
+  "studio": "KoboldCPP",
+  "version": "v1.5.2",
+  "buildId": "ce9240b6",
+  "cudaBackend": "cuda-12.8-x64",
+  "quantization": "GGUF_Q4_K_M / FP8",
+  "attention": "sageattention_triton",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 7860,
+    "openBrowser": true
+  }
+}
+```
+
+## Repository Structure
+
+```text
+koboldcpp-webui/
+├── README.md
+├── LICENSE
+├── docs/preview.svg
+├── guides/setup-guide.md
+├── config/settings.json
+└── src/inference_runner.py
+```
+
+---
+
+## Search Tags & Related Queries
+
+`KoboldCPP` · `koboldcpp webui` · `koboldcpp windows 11` · `koboldcpp x64` · `koboldcpp 2026` · `koboldcpp` · `koboldcpp windows` · `koboldcpp portable` · `koboldcpp installer` · `koboldcpp setup` · `koboldcpp pro` · `comfyui` · `cuda` · `deepseek r1` · `gguf` · `descargar koboldcpp portable windows 11` · `koboldcpp x64 instalador offline` · `baixar koboldcpp portable x64` · `koboldcpp windows 10 11` · `koboldcpp portable deutsch` · `koboldcpp windows 11 x64` · `telecharger koboldcpp portable x64`

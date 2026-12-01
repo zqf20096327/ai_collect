@@ -261,25 +261,26 @@ Thank you to everyone who has [contributed to rclip](https://github.com/yurijmik
 
 This repository follows the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) standard.
 
-### Running locally from the source code
+### Building from the source code
 
-With [Python](https://www.python.org/downloads/) and [uv](https://docs.astral.sh/uv/) installed, run:
+Building **rclip** needs [Rust](https://rustup.rs/) 1.100.1 or newer, a C/C++ compiler, and [CMake](https://cmake.org/). On Linux, it also needs pkg-config and the OpenSSL development files, which the build uses to download ONNX Runtime (`sudo apt install pkg-config libssl-dev` on Debian and Ubuntu), and glibc 2.38 or newer, which the downloaded ONNX Runtime needs (Ubuntu 24.04 or later, for example).
 
 ```bash
-git clone git@github.com:yurijmikhalevich/rclip.git
+git clone --recurse-submodules git@github.com:yurijmikhalevich/rclip.git
 cd rclip
-uv sync
+cargo build --release
+./target/release/rclip "search query"
 ```
 
-Then use `uv run rclip` in place of `rclip`.
+The build downloads a prebuilt ONNX Runtime and compiles libjpeg-turbo, SQLite, zlib, and [LibRaw](vendor/README.md), which is a git submodule, from source. The prebuilt ONNX Runtime needs a CPU with AVX2 on x86-64. To run on older CPUs, build it from source with `scripts/build_onnxruntime.sh <directory>` on Linux, which also needs [Ninja](https://ninja-build.org/) (`sudo apt install ninja-build` on Debian and Ubuntu) and takes about half an hour, and set `ORT_LIB_LOCATION=<directory>` when building rclip. Run the tests with `cargo test --release`; the end-to-end tests download the model on their first run.
 
 ## Distribution compliance
 
-Self-contained rclip bundles include a `THIRD_PARTY_NOTICES.txt` file and the
-complete licence and patent notices for their redistributed dependencies. Each
-GitHub release also includes CycloneDX SBOMs and corresponding rawpy/LibRaw and
-textual-image source archives. The reviewed dependency and codec policy is
-documented in [`compliance/`](compliance/README.md).
+Every rclip download includes a `THIRD_PARTY_NOTICES.txt` file with the complete
+licence and patent notices of the software compiled into the binary. Each
+GitHub release also includes a CycloneDX SBOM for every platform and the source
+code of the LibRaw version it was built with. The reviewed dependency and codec
+policy is documented in [`compliance/`](compliance/README.md).
 
 The separately downloaded model includes its model card, attribution, and the
 MIT notices for OpenCLIP and the OpenAI CLIP tokenizer and vocabulary.

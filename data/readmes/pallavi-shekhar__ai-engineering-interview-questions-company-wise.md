@@ -229,7 +229,7 @@
 - Design permission-aware retrieval: users must never see content they can't access in the source system.
   - Asked at: [Microsoft](#microsoft), [Databricks](#databricks), [Glean](#glean), [Palantir](#palantir)
 - Compare HNSW, IVF-PQ and flat indexes. How do you pick, and what does recall@k cost in latency?
-  - Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work)
+  - Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work) and [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw)
 - How do you handle tables, figures and multi-column PDFs in a retrieval pipeline?
 - How do you keep an index fresh when the underlying corpus changes continuously?
   - Asked at: [Perplexity](#perplexity), [Cursor](#cursor-anysphere)
@@ -284,7 +284,7 @@
   - Answer: [LoRA - Low-Rank Adaptation of LLMs](https://outcomeschool.com/blog/lora-low-rank-adaptation-of-llms)
 - How does QLoRA achieve its memory reduction, and what are the quantization trade-offs?
   - Asked at: [Hugging Face](#hugging-face)
-  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work)
+  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work) and [How does QLoRA fine-tune on one GPU?](https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora)
 - Compare LoRA, prefix tuning, prompt tuning and full fine-tuning. When would you choose each?
   - Asked at: [Sarvam AI](#sarvam-ai), [Apple](#apple)
   - Answer: [How does fine-tuning work?](https://outcomeschool.com/blog/how-does-fine-tuning-work) and [How does Prefix Tuning work?](https://outcomeschool.com/blog/how-does-prefix-tuning-work)
@@ -1269,6 +1269,4 @@
 
 > **Roles this covers:** AI / ML Engineer (Autopilot, Optimus), Deep Learning Engineer, Computer Vision Engineer, Data Engineer (Autopilot), Inference / Silicon software engineer.
 >
-> **Interview loop, as publicly reported:** Recruiter screen → hiring-manager technical call → onsite: coding (often C++/Python), deep-learning depth focused on vision and training pipelines, a data/infra round, and a hands-on debugging round. Loops are fast and heavy on practical engineering.
-
-#### 
+> **Interview loop, as publicly reported:** Recruiter screen → hiring-manager technical call

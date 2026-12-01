@@ -11,18 +11,18 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.13+-blue.svg" alt="Python"/>
   <img src="https://img.shields.io/badge/MCP-1.0-green.svg" alt="MCP"/>
-  <img src="https://img.shields.io/badge/REST-85-blue.svg" alt="REST"/>
-  <img src="https://img.shields.io/badge/Tools-194-orange.svg" alt="MCP Tools"/>
-  <img src="https://img.shields.io/badge/Endpoints-85-blue.svg" alt="REST Endpoints"/>
+  <img src="https://img.shields.io/badge/REST-90-blue.svg" alt="REST"/>
+  <img src="https://img.shields.io/badge/Tools-195-orange.svg" alt="MCP Tools"/>
+  <img src="https://img.shields.io/badge/Endpoints-90-blue.svg" alt="REST Endpoints"/>
   <img src="https://img.shields.io/badge/License-Apache--2.0-yellow.svg" alt="License"/>
-  <img src="https://img.shields.io/badge/Version-3.9.6-blue.svg" alt="Version"/>
+  <img src="https://img.shields.io/badge/Version-3.11.0-blue.svg" alt="Version"/>
 </p>
 
 ---
 
 ## 项目介绍
 
-tradex-hub 是一个**本地运行的金融数据中台**，把分散在多个数据源（通达信、腾讯财经、东方财富、同花顺、新浪、巨潮、财联社、AKShare 等）的 A 股数据，统一封装成 **194 个 MCP 工具** + **85 个 REST 端点**（2026-11-27 实跑对齐），供 AI Agent（WorkBuddy / Claude Code / Cursor / Dify / LangChain）和前端看板（TradeX）一站式调用。
+tradex-hub 是一个**本地运行的金融数据中台**，把分散在多个数据源（通达信、腾讯财经、东方财富、同花顺、新浪、巨潮、财联社、AKShare 等）的 A 股数据，统一封装成 **195 个 MCP 工具** + **90 个 REST 端点**（2026-11-30 实跑对齐），供 AI Agent（WorkBuddy / Claude Code / Cursor / Dify / LangChain）和前端看板（TradeX）一站式调用。
 
 **核心定位**：让 AI Agent **不用关心数据从哪儿来、怎么反爬、怎么降级** —— 只管调一个统一接口，tradex-hub 自动选最优数据源、自动健康检查、自动故障隔离。
 
@@ -31,7 +31,7 @@ tradex-hub 是一个**本地运行的金融数据中台**，把分散在多个�
 | 能力 | 说明 |
 |------|------|
 | **统一接入** | 一套接口同时服务 MCP 客户端（AI Agent）和 HTTP 客户端（看板/前端），共享同一业务逻辑层 |
-| **多源融合** | 116 个数据类型，161 个数据源注册（80+ 上游），按封禁风险分梯队，自动降级 |
+| **多源融合** | 118 个数据类型，163 个数据源注册（80+ 上游），按封禁风险分梯队，自动降级 |
 | **量化计算** | 技术指标（MACD/KDJ/RSI/BOLL）、绩效指标、多因子分析、条件选股 |
 | **决策支持** | 交易信号生成、综合诊断（个股/市场/技术）、龙虎榜、涨停揭秘 |
 | **实时盯盘** | eltdx 通达信协议常驻连接，五档盘口准实时推送 |
@@ -58,7 +58,7 @@ tradex-hub 是一个**本地运行的金融数据中台**，把分散在多个�
 │  协议层（双协议并存）                                            │
 │  ┌─────────────────────┐    ┌─────────────────────────────┐    │
 │  │  MCP Server         │    │  FastAPI REST               │    │
-│  │  194 个工具         │    │  85 个端点（/api/v1/*）      │    │
+│  │  195 个工具         │    │  90 个端点（/api/v1/*）      │    │
 │  └──────────┬──────────┘    └──────────────┬──────────────┘    │
 │             │                              │                    │
 │             └──────────┬───────────────────┘                    │
@@ -106,8 +106,8 @@ flowchart LR
     end
 
     subgraph Gateway["tradex-hub 网关 (端口 8000)"]
-        B1["MCP Server<br/>194 个工具<br/>JSON-RPC over HTTP"]
-        B2["FastAPI REST<br/>85 个端点<br/>统一包裹响应"]
+        B1["MCP Server<br/>195 个工具<br/>JSON-RPC over HTTP"]
+        B2["FastAPI REST<br/>90 个端点<br/>统一包裹响应"]
         B3["监控看板<br/>/dashboard<br/>Prometheus /metrics"]
         B1 -.共享.- B2
         B2 -.共享.- B3
@@ -118,7 +118,7 @@ flowchart LR
     end
 
     subgraph Router["SmartRouter"]
-        D1["全量路由<br/>116 类型 / 161 源<br/>三梯队降级"]
+        D1["全量路由<br/>118 类型 / 163 源<br/>三梯队降级"]
     end
 
     A1 -->|tools/call| B1
@@ -132,8 +132,8 @@ flowchart LR
 
 | 协议 | 适用场景 | 接口形态 |
 |------|----------|----------|
-| **MCP** | AI Agent 对话式调用（工具描述可被 LLM 理解） | JSON-RPC over HTTP，194 个工具 |
-| **REST** | 看板 / 外部系统 / 自定义脚本 | 标准 HTTP + JSON，85 端点，包裹响应 `{code, data, msg}` |
+| **MCP** | AI Agent 对话式调用（工具描述可被 LLM 理解） | JSON-RPC over HTTP，195 个工具 |
+| **REST** | 看板 / 外部系统 / 自定义脚本 | 标准 HTTP + JSON，90 端点，包裹响应 `{code, data, msg}` |
 
 两个协议返回的数据**完全一致**（仅序列化差异：MCP 返 JSON 字符串、REST 返包裹 dict），契约严格对齐。
 
@@ -243,7 +243,7 @@ TDX_MCP_MIN_INTERVAL=0.8
 
 ---
 
-## MCP 工具清单（194 个）
+## MCP 工具清单（195 个）
 
 完整工具清单详见 [docs/MCP_TOOLS.md](docs/MCP_TOOLS.md)（由 `scripts/generate_tool_docs.py` 从源码 AST 生成，含每个工具的说明）。按业务领域分组：
 
@@ -257,6 +257,7 @@ TDX_MCP_MIN_INTERVAL=0.8
 | 新闻公告 | 14 | `get_stock_news` / `get_company_announcements` / `search_news` / `get_telegraph_news` |
 | 市场总览与资金 | 7 | `get_market_overview` / `get_money_flow` / `get_north_bound_flow` / `get_dragon_tiger` |
 | 宏观与两融 | 10 | `get_macro_gdp` / `get_macro_cpi` / `get_macro_pmi` / `get_bond_yield_curve_official` |
+| 期指升贴水 | 1 | `get_index_futures_basis`（IF/IH/IC/IM 四品种，snapshot/trend/chain/intraday 四视图，7727 独立链路） |
 | 信号数据 | 17 | `get_limit_up_board` / `get_limit_up_insight` / `get_fund_flow_signal` / `get_cb_realtime_data` |
 | eltdx 专有 | 31 | 五档盘口 / 集合竞价 / 逐笔 / 分时 / F10 / 短线指标 / 题材 / 分类行情 等 |
 | 本地数据 | 2 | `get_local_kline` / `get_local_minute`（通达信盘后文件） |
@@ -278,7 +279,7 @@ TDX_MCP_MIN_INTERVAL=0.8
 
 ## REST API
 
-85 个 REST 端点统一挂在 `/api/v1/*` 路径下，与 MCP 工具共享同一 service 层。
+90 个 REST 端点统一挂在 `/api/v1/*` 路径下，与 MCP 工具共享同一 service 层。
 
 ### 快速上手
 
@@ -286,6 +287,10 @@ TDX_MCP_MIN_INTERVAL=0.8
 # 行情
 curl http://127.0.0.1:8000/api/v1/market/overview
 curl "http://127.0.0.1:8000/api/v1/price/quote?symbol=600519"
+
+# 期指升贴水（IF/IH/IC/IM；view=snapshot|trend|chain|intraday）
+curl "http://127.0.0.1:8000/api/v1/futures/basis?view=snapshot"
+curl "http://127.0.0.1:8000/api/v1/futures/basis?view=chain&product=IC"
 
 # 技术指标（自动取 K 线）
 curl "http://127.0.0.1:8000/api/v1/indicator/macd?symbol=600519"
@@ -368,7 +373,7 @@ if resp["code"] == 0:
 | `tradex_data_source_latency_seconds{source}` | Gauge | 数据源最近响应延迟（秒） |
 | `tradex_slow_queries_total` | Counter | 慢查询总数（超过 `TRADEX_SLOW_QUERY_MS` 默认 800ms） |
 | `tradex_gateway_uptime_seconds` | Gauge | 网关运行时长 |
-| `tradex_tools_registered` | Gauge | 已注册 MCP 工具数（194，随工具可见性 profile 变化） |
+| `tradex_tools_registered` | Gauge | 已注册 MCP 工具数（195，随工具可见性 profile 变化） |
 | `tradex_cache_hits_total` / `cache_misses_total` | Counter | 缓存命中 / 未命中 |
 
 ### Dashboard 监控看板
@@ -488,7 +493,7 @@ curl http://your-host:8000/api/v1/market/overview
 ```bash
 # 健康检查
 curl http://127.0.0.1:8000/health
-# 期望: {"status":"ok","service":"tradex-mcp","tools":194}
+# 期望: {"status":"ok","service":"tradex-mcp","tools":195}
 
 # REST 端点
 curl http://127.0.0.1:8000/api/v1/ping
@@ -513,7 +518,7 @@ curl http://127.0.0.1:8000/mcp -X POST \
 | 限流阈值 | 三层令牌桶阈值适用于通用场景；如需调整可通过环境变量 `TRADEX_RATE_LIMIT_GLOBAL` / `TRADEX_RATE_LIMIT_PER_IP` / `TRADEX_RATE_LIMIT_PER_ENDPOINT` 修改 |
 | 问财接入形态 | Web 端点被 TLS 指纹风控（浏览器环境校验），自建 WAP 通道 + hexin-v token（pywencai bundle.js 现生成）；单请求上限 2000 行 |
 | KPL 竞价历史 | 开盘啦竞价历史数据保留期极短（实测次日已查不到），交易日盘中调用价值最高 |
-| 工具可见性 | `config/mcp_tool_profile.json`（黑名单）可精简 MCP 暴露数量；文件不入 git，缺失 = 全量 194 |
+| 工具可见性 | `config/mcp_tool_profile.json`（黑名单）可精简 MCP 暴露数量；文件不入 git，缺失 = 全量 195 |
 
 ---
 
@@ -547,6 +552,8 @@ cat VERSION                    # 最简：发布版本号单一真源
 
 | 版本 | 日期 | 关键里程碑 |
 |------|------|-----------|
+| **v3.11.0** | 2026-12-01 | eltdx 3.3.2→3.3.7 依赖下界提升（DEP-ELTDX-337，MINOR 破坏性变更）：双环境落地 + 33 调用面审计零签名变更 + 三链路 13/13 真实回归；akshare 冻结 1.20.21（声明补 `<1.20.41` 上限）。② **质量卫生批 #63/#64**：F401/F841 全仓清零 + pyflakes 三合门 + `_code6` 同义收敛。③ **FUTBASIS 期指升贴水下沉 hub**（老板方案 B）：新 MCP 工具 `get_index_futures_basis`（**194→195**，IF/IH/IC/IM 四品种 snapshot/trend/chain/intraday 四视图）+ 新 REST `/api/v1/futures/basis`（**89→90**，双入口同源）+ 7727 独立取数层 + 缓存「过期先返旧值 + 单飞后台刷新 + 启动预热」+ `get_stale` 新原语；双端一致性回归脚本 + 黄金样本 fixture 永久保留，两轮真连零差异。全量门 1567→**1799 passed**；看板侧 FUTB-06 改 re-export shim（TradeX 仓 `515be36`，前端零改动） |
+| **v3.10.0** | 2026-11-30 | 境外官方公告源 OFFSRC-00 全量完工 + 月度金融日历：① **七源接入** Fed/SEC EDGAR/MSCI/FTSE/HKEX/BEA（BLS 代码保留、老板 2026-11-30 裁决放弃 Key），MCP 192→194 / REST 83→85 / 类型 115→116；② **月度金融日历 4 REST 端点**（宏观日历 / 财报日历 + 限售解禁 2 端点），REST 85→89 / 类型 116→118 / 注册 161→163；③ 7×24 快讯死域名迁移 awtmt + BEA NIPA 参数修正；④ Fed 公告摘要中文类别前缀 + MSCI 单次自动重试；⑤ **QI-DOC-28** 生成器兼容引用注册（194/194）并挂门。测试 1463→1553 |
 | **v3.9.6** | 2026-11-23 | 质检工单全量施工（qc-20261122 十七票）+ 缓存缺陷修复：① **A①A② MCP 出口收拢全量收官**（全仓工具体上提 + mcp_serve 单点，AST 账本退役）；② eltdx_data 31 工具上提（出口账 181+8+3=192）；③ **37 处已注册源静默空态改抛出**（rule 11 合规化 + 37 处合法空保留点书面化）；④ 缓存出口收拢 get_or_set（试点 7 + 全量 6）+ 三段编排搬 service；⑤ 三新护栏：`run_gate.py` 验证门包装 / pyflakes F821 挂门 / MCP 出口形态机械核验 + `docs/EXEMPTIONS.md` 单一真源；⑥ **QI-BUG-03** 16 处缓存 hit/miss 线上格式统一单编码（TradeX 零消费实证）+ **QI-STD-27** sw_industry 毒缓存修复；⑦ A⑦测试基座收敛 + 双树合并 + A⑧短线 17 端点收拢 + A⑨ akshare 六上游拆分。测试 1285→1463 |
 | **v3.9.5** | 2026-11-19 | 质检整改 qc-20261117 全量处置（32 条，16 commits，1283 passed）：北交所 920 段 secid 回归修复 + znb 载荷形状校验 + 数据正确性 D 组五项（dzh 契约 / 全球指数频控 / 中证成分表头 / 交易日历缓存收拢）+ 护栏三件（README 计数扩捕 / CHANGELOG 双向核验 / teardown flake）+ 架构深化 A 组 6/9（MCP 出口收拢试点 / service 接缝 / 列名翻译下沉 / 副本收敛）。当时 tag/Release 未触发，随 v3.9.6 补发 |
 | **v3.9.4** | 2026-11-14 | 审计批次 D 环境护栏（D2 挂载进回归门自动核验）：确定性检查五件套（依赖双处对比——实抓修复 fastapi 漏声明 / README 计数对齐 / REST 端点计数断言 / CHANGELOG 措辞 vs git log 核验 / import×声明比对护栏）；Issue #2 依赖审计补记：httpx+curl_cffi 补双处声明（传递依赖侥幸防线），基线 1231 |

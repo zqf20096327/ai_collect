@@ -76,7 +76,7 @@ Requires Node.js 22 or later. Every install below downloads the release file fro
 ### Claude Code
 
 ```bash
-claude mcp add agent-reliability-skills -- npx -y https://github.com/trustabl/agent-reliability-skills/releases/download/v0.1.0-rc.3/agent-reliability-skills-0.1.0-rc.3.tgz
+claude mcp add agent-reliability-skills -- npx -y https://github.com/trustabl/agent-reliability-skills/releases/download/v0.1.0-rc.4/agent-reliability-skills-0.1.0-rc.4.tgz
 ```
 
 ### Cursor
@@ -88,7 +88,7 @@ Add to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every pro
   "mcpServers": {
     "agent-reliability-skills": {
       "command": "npx",
-      "args": ["-y", "https://github.com/trustabl/agent-reliability-skills/releases/download/v0.1.0-rc.3/agent-reliability-skills-0.1.0-rc.3.tgz"]
+      "args": ["-y", "https://github.com/trustabl/agent-reliability-skills/releases/download/v0.1.0-rc.4/agent-reliability-skills-0.1.0-rc.4.tgz"]
     }
   }
 }
@@ -132,7 +132,7 @@ guesses from the server's working directory, because some clients start servers 
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TRUSTABL_VERSION` | `v0.1.16` | Analyzer release to run. Unset runs the release this server version pins; set a tag (for example `v0.1.15`, `v0.1.14` or later) or `latest` for the newest release. |
+| `TRUSTABL_VERSION` | `v0.1.17` | Analyzer release to run. Unset runs the release this server version pins; set a tag (for example `v0.1.15`, `v0.1.14` or later) or `latest` for the newest release. |
 | `GITHUB_TOKEN` | unset | Used only to download the analyzer. Avoids GitHub's anonymous limit of 60 requests an hour. |
 | `TRUSTABL_BIN` | unset | Path to a local `trustabl` build to run instead of downloading one. |
 

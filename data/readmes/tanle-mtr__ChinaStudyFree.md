@@ -110,12 +110,12 @@ npm run build:data
 npm run sync:textbooks
 
 # 2.5) 生成互动课程内容（默认版本 + 多版本 + 覆盖缺口，增量+覆盖写，勿通配删除 output/）
-npm run gen:content# = gen-stage-content.mjs（默认版本 40 本）
+npm run gen:content    # = gen-stage-content.mjs（默认版本 40 本）
                                # + gen-version-content.mjs（多版本 10 本）
                                # + gen-coverage-content.mjs（覆盖缺口 54 本）
 npm run gen:version         # 只跑多版本生成器
 npm run gen:coverage        # 只跑覆盖缺口生成器
-npm run validate:quizzes    # 校验全部题目：答案∈选项 / 无重复选项 / 判断题答案合法（约 1.57 万道）
+npm run validate:quizzes    # 校验全部题目：答案∈选项 / 无重复选项 / 判断题答案合法（13450 道）
 npm run coverage            # 教材覆盖矩阵报告（学段 × 年级 × 学科 + 出版社明细）
 
 # 3) 前端开发
@@ -143,26 +143,25 @@ npm run dev:server          # http://localhost:8787
 | 桌面 (Tauri) | `cd apps/desktop && npm i && npx tauri build` | exe + **Windows 安装包**（NSIS `*_x64-setup.exe` + MSI）→ `release/windows/` |
 | 桌面便携包 | `bash scripts/package-desktop.sh` | `release/desktop/`（exe + 内嵌 Node + 服务端 + 启动脚本 + 说明） |
 | 仅重打包安装器（不重编译） | `cd apps/desktop && npx tauri bundle -b nsis,msi` | 同上（复用已编译的 exe） |
-| 安卓 (Capacitor) | `cd apps/mobile && npx cap sync android && cd android && ./gradlew assembleRelease bundleRelease` | **签名 APK + AAB** → `release/android/` |
-| iOS (Capacitor) | `npx cap add ios && npx cap sync && npx cap build ios` | IPA（需 macOS + Xcode + 签名；CI 可产未签名 IPA） |
+| 安卓（纯原生 v3） | `cd apps/native-android && JAVA_HOME=<JDK21> ./gradlew assembleRelease` | **签名 APK**（约 1.7 MB）→ `app/build/outputs/apk/release/`，拷到 `release/android/`；JDK **21** 必需（JDK 25 编不过） |
+| iOS（Capacitor） | `npm run build:web && cd apps/mobile && npx cap sync ios`，再在 Xcode 归档 | IPA（需 macOS + Xcode + 签名；CI 可产未签名 IPA） |
 | 离线包 / Docker | `bash scripts/package-offline.sh` / `docker compose -f docker/docker-compose.yml up --build` | `offline-bundle/` / 容器 `:8787` 提供站点 + AI 后端 |
 | 全平台一键（GitHub Actions） | 推送 tag 或手动触发 `.github/workflows/build-installers.yml` | Windows 安装包 / 安卓 APK+AAB / iOS 未签名 IPA / Linux AppImage+deb / Docker 镜像 tar |
 
 ### 各平台安装包产物一览
 
-| 平台 | 安装包 | 说明 |
+| 平台 | 安装包（latest = v3.5.0） | 说明 |
 | --- | --- | --- |
-| Windows | `release/windows/聪聪学堂-安装程序-0.1.0-x64.exe`（56.4 MB） | NSIS 安装向导：开始菜单 / 桌面快捷方式 / 应用卸载项，安装模式可选仅当前用户或全机；装完即离线可用（已实测静默安装 → 运行 → 卸载零残留） |
-| Windows | `release/windows/聪聪学堂-安装程序-0.1.0-x64.msi`（90.0 MB） | MSI 包（WiX，zh-CN），供组策略 / 企业批量分发 |
-| Windows | `release/windows/聪聪学堂-便携版-0.1.0.zip`（109.0 MB） | 免安装绿色版压缩包（解压即用，含 `web/out` 静态站） |
-| Android | `release/android/聪聪学堂-安卓-release.apk`（43.5 MB） | 发布签名（v1+v2 已校验），可侧载分发 |
-| Android | `release/android/聪聪学堂-安卓-release.aab`（43.4 MB） | App Bundle，用于上架应用商店 |
-| Android | `release/android/聪聪学堂-安卓-debug.apk`（47.6 MB） | 调试包（与 release 签名不同，需先卸载） |
-| iOS / Linux / Docker | 由 CI 工作流产出 | 本机无 macOS / Docker 守护进程，见 `.github/workflows/build-installers.yml` |
+| Windows | `ChinaStudyFree-Desktop-v3.5.0-x64.exe`（59 MB） | NSIS 安装向导：开始菜单 / 桌面快捷方式 / 卸载项；装完即离线可用 |
+| Windows | `ChinaStudyFree-Desktop-v3.5.0-x64.msi`（89 MB） | MSI 包（WiX，zh-CN），供组策略 / 企业批量分发 |
+| Windows | `ChinaStudyFree-Portable-0.1.0.zip`（109 MB） | 免安装绿色版（解压即用，含静态站与内嵌 Node） |
+| Android | `ChinaStudyFree-Android-native-v3.5.0.apk`（1.7 MB） | **纯原生**发布签名（v1+v2 已校验），可侧载；仅申请 `INTERNET` |
+| Android | `ChinaStudyFree-Offline-TTS.zip`（5.1 MB） | 491 段离线朗读音频，装好后断网也能听 |
+| iOS / Linux / Docker | 由 CI 工作流产出（Artifacts + tag 时自动挂到 Release） | 本机无 macOS / Docker 守护进程，见 `.github/workflows/build-installers.yml` |
 
 > 📥 **不想自己构建？** 直接到 [Releases 页面](https://github.com/tanle-mtr/ChinaStudyFree/releases)下载已构建好的安装包 / 便携版 / 安卓 APK / 离线部署包（附 SHA256 校验和）。注意：GitHub 会去除资产文件名中的非 ASCII 字符，故发行资产使用英文名（`ChinaStudyFree-*`），产品名称仍为「聪聪学堂」。
 
-> ⚠️ 安卓发布签名使用仓库内的**演示密钥**（`apps/mobile/android/keystore/` + `keystore.properties`），正式上架请替换为你自己的私钥并妥善备份。
+> ⚠️ 安卓发布签名使用仓库内的**演示密钥**（`apps/native-android/keystore/chinastudyfree-release.jks` + `apps/native-android/keystore.properties`），正式上架请替换为你自己的私钥并妥善备份。
 
 ### 桌面版系统托盘 ✅
 桌面版（Tauri v2 `tray-icon`）启动后常驻系统托盘：
@@ -259,7 +258,7 @@ npm run dev:server          # http://localhost:8787
 
 ## 七、线路图（Roadmap）
 
-> 状态图例：✅ 已完成并已在本地验证 · 🟡 代码就绪但未在本环境跑通（缺工具链）· ⬜ 待做（依赖后端 / AI Key / 人工）
+> 状态图例：✅ 已完成并已验证（本机或 GitHub Actions CI；工具链缺失的项由 CI 补齐）· 🟡 代码就绪但工具链条件暂不具备（如 macOS/Xcode 配额受限）· ⬜ 待做（依赖后端 / AI Key / 人工）
 
 ### 7.1 本工程内部线路图
 
@@ -269,9 +268,9 @@ npm run dev:server          # http://localhost:8787
 | 2 | 嵌套动态路由扁平化（复合 key `book__lesson` 等），解决 Next 15 静态导出报错 | ✅ 已验证 |
 | 3 | 统一 AI 后端 `apps/server`（quiz/explain/story/tts + 托管静态） | ✅ 已验证（health / 静态 / 目录均 200） |
 | 4 | 桌面端 Tauri 封装（内嵌 Node AI 服务 + **系统托盘**） | ✅ 已构建并验证：`china-study-free-desktop.exe`（前端内嵌，约 32 MB）+ 内嵌 Node 启动 `apps/server`，`/api/health` → `{"ok":true}`；托盘菜单 / 左键唤出 / 关闭即最小化到托盘 / 退出回收 AI 子进程；成品在 `release/desktop/` |
-| 5 | 安卓 Capacitor 封装 | ✅ 已构建：`app-debug.apk`（约 34 MB，debug 签名）→ `release/android/聪聪学堂-安卓-debug.apk` |
-| 6 | iOS Capacitor 封装 | 🟡 `apps/mobile/ios` Xcode 工程 + Web 资源已生成；归档 IPA 需 macOS + Xcode（Windows 无法执行） |
-| 7 | Docker 镜像 + compose | 🟡 `docker/Dockerfile` + `docker-compose.yml` 已按多阶段重写（含 `build:data` / `build:web` / `build:server`）；本机无 Docker 守护进程，未执行 `docker build` |
+| 5 | 安卓**纯原生**封装 | ✅ 已构建：`ChinaStudyFree-Android-native-v3.5.0.apk`（1.7 MB，发布签名，zero WebView）→ `release/android/`；已用 apksigner 校验签名、aapt 核对 versionCode 16 / versionName 3.5.0 |
+| 6 | iOS Capacitor 封装 | ✅ 已由 GitHub Actions（`macos-latest` + Xcode）归档成功：`** BUILD SUCCEEDED **`，产出 `聪聪学堂-ios-unsigned.ipa`（34.7 MB，未签名）→ Actions Artifact `ios-ipa`。期间修了两个 CI 工具链坑：换 `macos-latest`（`macos-14` 被系统秒级取消）+ patch Capacitor CLI 6 的 `tar.default.extract` 以兼容安全 override 升上来的 tar 7。本机无 Xcode，但工具链已由 CI 补齐并验证 |
+| 7 | Docker 镜像 + compose | ✅ 已由 GitHub Actions 跑通：`docker build` 成功 → `docker save` 产出 96 MB 镜像 tar → 容器内 `/api/health` 返回 200（证据：`.github/workflows/build-installers.yml` 的 Docker job，`china-study-free-docker.tar` 产物）。本机无 Docker CLI/守护进程，但工具链已在 CI 侧补齐并验证；镜像产物可从 Actions Artifacts 下载 |
 | 8 | **学段框架**：小学/初中/高中/大学 + 年级感知（七/八/九/高一…） | ✅ 已验证（/stage 四学段 + /grade 1-13 全部预渲染，大学走 grade 13） |
 | 9 | **教材中心**：接入 ChinaTextbook 真实目录（1886 本） | ✅ 已验证（`/textbooks` 可浏览，目录 API 200） |
 | 10 | 初中/高中 互动课程数据生成 | ✅ 已完成：`scripts/gen-stage-content.mjs` 生成 46 本教材 / 129 单元 / 1188 道题（含概念题人工编写 + 计算题程序生成，答案由程序计算保证正确），无需 AI Key |
@@ -285,8 +284,14 @@ npm run dev:server          # http://localhost:8787
 | 18 | **年级 × 学科覆盖补齐** | ✅ 已完成：新增 `scripts/gen-coverage-content.mjs`，按课标补齐小学道法 1-6 年级、八年级全科（语文/英语/道法/生物/历史下/地理下）、九年级全科（语文/英语/道法/历史/物理下）、高中高二全科（语文选必、英语选必、化学/生物/历史/地理/政治选必）、语文必修下册、英语必修二，**54 本教材 / 114 单元 / 904 道题** |
 | 19 | **多版本互动课程扩充** | ✅ 已完成：多版本从 10 本扩到 **20 本**，新增初中英语八上（沪教/外研/译林）、初中数学八上（北师大/浙教/苏教）、小学英语三下（沪教/外研/译林/北师大）、高中英语必修一（外研/北师大/译林） |
 | 20 | **学段只选一次**（不再每次点学习都重选） | ✅ 已完成：`ChangeGradeButton` 不再清 `selectedStage`；首页三级自愈 `selectedStage → lastStage → stageOfGrade(grade)`；store v15 新增 `lastStage` 兜底字段（迁移时还会从 `selectedGrade` 反推治愈老档）；`GradePicker` 提供显式「切换学段」入口 |
+| 21 | **先教学、后答题**（不再一进去就答题） | ✅ 已完成：Web 构建期用大纲 `description` + 题目解析为每节课补齐 `knowledge`（含单元挑战的复习卡），覆盖率 **38.6% → 100%**（3412/3412）；原生安卓修复 `prepare-data.mjs` 把对象写成 `"[object Object]"` 的缺陷，`LessonActivity` 新增逐屏教学卡（核心概念 / 规律 / 易错 / 小贴士），翻完才进入第一题 |
+| 22 | **离线语音包可下载**（原站死链 + 镜像全失效） | ✅ 已完成：根因是 Release 里**从未发布** `ChinaStudyFree-Offline-TTS.zip`（写死 v3.2.0）。现用 GitHub 永久链接 `releases/latest/download/...` 免写版本号；新增免费 EdgeTTS 批量脚本 `scripts/tts/generate-edge-audio.mjs`（零 Key，491 条精选音频，5.1MB）并已发布到 v3.4.0 Release；下载器改用 Range GET 识别伪装 200、镜像扩到 7 个；`node scripts/check-tts-sources.mjs` 实测原站 + gh-proxy.com 可用 |
+| 23 | **软件检查更新**（原站 / 镜像自动下载） | ✅ 已完成（安卓）：新增 `UpdateManager.java`，查 GitHub latest Release、按 major.minor.patch 比较版本；命中新包后用 `MirrorDownloader` 原站+镜像测速，系统 `DownloadManager` 后台下载 APK（不申请安装权限），设置页新增「检查更新」卡片，网络失败给 Releases 手动入口 |
+| 24 | **离线语音包 / 检查更新扩展到 Web + 桌面端** | ✅ 已验证：个人中心新增「离线语音包」卡片（GitHub API 解析资产 → 原站+镜像并发测速 → 原生 `DecompressionStream` 解压 zip → 写入 Service Worker 的 `/audio/` 缓存；CORS 不可用时可从本地 zip 安装）与「检查更新」卡片（`lib/update.ts` 比较 latest Release；桌面/手机跳转 Releases 下载安装包），与安卓同功能 |
+| 25 | iOS 端检查更新 + 离线语音包入口 | ✅ 已完成并随 IPA 构建验证：iOS 交付端（Capacitor）`webDir` 从旧 `apps/lite/dist` 切到 `apps/web/out`，与 Web/桌面同源；`cap sync ios` 产物已确认含「离线语音包 / 检查更新」卡片，CI iOS job 同步改用 `build:web` 并已成功归档 IPA。另在 `upstream` 原生工程补了 `UpdateManager.swift` 与设置页入口（该目录被 gitignore，不参与交付构建） |
 
-> 当前数据规模：**148 本教材 / 2820 节课程 / 7946 道题**（小学 64 本 · 初中 50 本 · 高中 29 本 · 大学 5 本；其中多版本书 20 本）。
+> 当前数据规模：**148 本教材 / 3412 节课程 / 13450 道题**（小学 64 本 · 初中 50 本 · 高中 29 本 · 大学 5 本；其中多版本书 20 本）。
+> 数据以 `apps/web/public/data/books/` 实际扫描为准；`index.json` 的 `totalLessons`/`totalQuestions` 是旧值，不用于展示。
 
 ### 7.2 上游 `wuwangzhang1216/ChinaTextbookStudyFree` 未完成项 → 本次处理
 
@@ -297,19 +302,70 @@ npm run dev:server          # http://localhost:8787
 | 道德与法治内容 | 新增 `moral` 学科：年级选择器、学段感知、`/grade/[grade]` 主题（紫色「德」标）、`build-data` 已注入 `道德与法治` 学科；**并已生成初中七年级上册互动课程**（3 单元 / 7 节小课，含单元挑战）。 | ✅ 学科 + 互动题均已就绪 |
 | 持续教师复核、补齐知识讲解与题量 | 新增学段内容均带 `knowledge_summary`（核心概念 / 公式 / 常见错误 / 提示）与单元挑战；1,498 课缺讲解、1,183 课仅 1 题的审计见上游记录，仍需教师复核补齐。 | 🟡 新增内容已带讲解；上游存量待复核 |
 | **离线版 / 校园内网部署包** | `scripts/package-offline.sh` / `scripts/package-offline.ps1`：组合 `apps/web/out` + `apps/server/dist` 为 `offline-bundle/`（含 `start.sh`/`start.ps1`/`README.md`）。**已生成并验证**：`/api/health` 返回 200、未配 Key 时 `llm/tts/image=false` 优雅降级、`/textbooks/` 等深链 SPA 回退 200。 | ✅ 已生成并验证 |
-| 云端学习记录与跨设备同步 | `apps/server` 已具备托管静态与 AI 接口能力，可扩展为记录后端；当前 `progress` 仍存浏览器 localStorage，跨设备同步需加 DB（见第八节）。 | ⬜ 待后端 + 存储 |
-| 老师端与班级学习报告 | 依赖后端账号体系与班级数据聚合，框架预留 `/profile` 等页面；完整端待后端实现。 | ⬜ 待后端 |
-| 多端 App | **桌面（Tauri）与安卓（Capacitor）均已实际构建出可运行软件**：`release/desktop/`（exe + 内嵌 Node + 启动脚本）与 `release/android/聪聪学堂-安卓-debug.apk`；iOS 工程已生成，归档需 macOS。 | ✅ 桌面 / 安卓已产出 · 🟡 iOS 需 macOS |
+| **云端学习记录与跨设备同步** | **Cloudflare Workers + D1 已实现并上线**：`apps/cloud/` 提供 `/api/snapshot` 上传/下载/删除，用户自设「同步码」（服务端只存 SHA-256），与 `BackupEnvelope v1` 完全兼容；上传带 `updatedAt` 乐观锁防旧档覆盖新档。Web 个人中心新增「云端同步」卡片（可选、离线优先）。API 10 项端到端测试全通过。 | ✅ 已上线并验证 |
+| **老师端与班级学习报告** | 同一 Worker 实现 `/api/class`（建班得 6 位班级码）、`/join`、`/mine`、`/report`：只返回**聚合统计**（同步人数/平均 XP/完成课程/累计星星/每日 XP），绝不暴露个人存档明细。Web 个人中心可建班、加入、查看报告。 | ✅ 已上线并验证 |
+| 多端 App | **四端产物均已实际构建**：`release/desktop/`（exe + 内嵌 Node + 启动脚本）、`release/android/ChinaStudyFree-Android-native-v3.5.0.apk`（1.7 MB 发布签名）、`release/ios/ChinaStudyFree-iOS-unsigned.ipa`（CI Xcode 归档，34.7 MB）、Docker 镜像 tar（CI 产出并冒烟通过）。 | ✅ 四端均已产出 |
 
-> 本次「搞定」的不仅是框架：**桌面版与安卓版已是可分发软件**（桌面版含系统托盘）；**互动课程已从小学扩展到初中/高中/大学**（含物理/化学/生物/历史/地理/思想政治/信息技术 7 个新学科）；**教材支持多出版社版本**（沪教版英语等 5 本已产出互动课程，教材中心可按版本筛选 65+ 个版本）；**离线包已生成并冒烟验证**。仍需你自有环境完成：iOS 归档、Docker 镜像构建。（Docker 与 iOS 的具体步骤见第八节。）
+> 本次「搞定」的不仅是框架：**桌面版与安卓版已是可分发软件**（桌面版含系统托盘）；**互动课程已从小学扩展到初中/高中/大学**（含物理/化学/生物/历史/地理/思想政治/信息技术 7 个新学科）；**教材支持多出版社版本**（沪教版英语等 5 本已产出互动课程，教材中心可按版本筛选 65+ 个版本）；**离线包已生成并冒烟验证**；**Docker 镜像与 iOS IPA 均由 CI 构建并验证通过**，四端产物齐备。（Docker 与 iOS 的具体步骤见第八节。）
 
 ---
 
 ## 八、本环境验证范围说明（重要）
 
-本机（Windows）完成了 **Web 构建、AI 后端编译与运行、教材目录抓取、学段/教材中心前端、初中/高中/大学互动课程生成、桌面端 Tauri 构建与打包、安卓 APK 构建、离线包生成** 的验证。以下两项因工具链限制**需在你自己的机器上执行**（配置均已就绪）：
+本机（Windows）完成了 **Web 构建、AI 后端编译与运行、教材目录抓取、学段/教材中心前端、初中/高中/大学互动课程生成、桌面端 Tauri 构建与打包、安卓纯原生 APK 构建（含签名校验）、离线包生成** 的验证；**Docker 镜像与 iOS IPA 由 GitHub Actions 补齐工具链并验证通过**（见 8.1 / 8.2）。第七章所有 ✅ 项均在本机或 CI 跑通，不再有因工具链缺失而挂起的项。
 
-### 8.1 Docker 镜像（本机无 Docker 守护进程）
+### 8.0 云端后端（Cloudflare Workers + D1，已上线）
+
+> ✅ **待做的后端能力已用 Cloudflare 免费额度实现并上线**：
+> - **服务**：`https://api.tanle.cc.cd`（与文档站/App 同站，HttpOnly cookie 才能跨子域生效；走 CF CDN，国内可直连；`*.workers.dev` 在国内常被墙，保留作兜底）
+> - **数据库**：D1 `chinastudyfree-db`，四张表（snapshots / github_users / classes / class_members）
+> - **接口**：
+>   - `/api/health`
+>   - GitHub 登录：`/api/auth/github/start` · `/callback` · `/api/auth/me` · `/logout` · `/bind`
+>   - 存档：`/api/snapshot`（GET/POST/DELETE，带 `updatedAt` 乐观锁）
+>   - 班级：`/api/class` · `/join` · `/mine` · `/report`
+> - **身份**：GitHub 登录优先（cookie 自动带凭据，换设备登录即同步），同步码作匿名兼容/迁移入口
+> - **自动同步**：Web「我的」页开启开关后，进度/积分任一变动防抖 2 秒自动上传；离线失败静默降级
+> - **隐私**：GitHub 只取公开 id/login/avatar，不申请任何 scope、不存 access_token；会话 cookie HttpOnly + HMAC-SHA256 签名；同站（Web/文档站 `*.tanle.cc.cd`）用 `SameSite=Lax + Domain=tanle.cc.cd`，跨站内嵌 Web（桌面 Tauri / 安卓 / iOS Capacitor / 本地开发）用 `SameSite=None; Secure`，确保各端 fetch 都能带上凭据；同步码只存哈希；班级报告只出聚合统计
+> - **离线优先**：全部是可选功能，不登录也不设同步码时 App 100% 离线可用
+>
+> #### 首次启用 GitHub 登录（一次性配置）
+>
+> GitHub OAuth App 不能在命令行创建，需在网页点几下：
+>
+> 1. 打开 https://github.com/settings/developers → **OAuth Apps → New OAuth App**
+> 2. 填写：
+>    - Application name：`ChinaStudyFree Cloud Learning`
+>    - Homepage URL：`https://chinastudy.tanle.cc.cd/`
+>    - Authorization callback URL：`https://api.tanle.cc.cd/api/auth/github/callback`
+>    - 不勾选任何 scope（只取公开资料）
+> 3. 创建后复制 **Client ID**，点 **Generate a new client secret** 复制 **Client secret**
+> 4. 在 `apps/cloud/` 执行（Secret 只进 CF，不入库、不进代码）：
+>
+> ```bash
+> cd apps/cloud
+> wrangler secret put GITHUB_CLIENT_ID      # 粘贴 Client ID
+> wrangler secret put GITHUB_CLIENT_SECRET  # 粘贴 Client secret
+> wrangler deploy
+> ```
+>
+> `SESSION_SECRET` 已生成并配置。`/api/health` 的 `auth.githubConfigured` 变为 `true` 即生效。
+> 若暂不配置，登录按钮会给出提示，同步码功能照常可用。
+>
+> #### 复现部署（新账号）
+>
+> ```bash
+> cd apps/cloud
+> wrangler d1 create chinastudyfree-db      # 把输出的 database_id 填进 wrangler.toml
+> wrangler d1 execute chinastudyfree-db --remote --file=./schema.sql
+> wrangler secret put SESSION_SECRET
+> # 按上面步骤配置 GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET
+> wrangler deploy --domain api.tanle.cc.cd
+> ```
+
+### 8.1 Docker 镜像（CI 已验证，本机无 Docker CLI/守护进程）
+
+> ✅ **工具链已在 CI 补齐**：`.github/workflows/build-installers.yml` 的 Docker job 已跑通全流程——`docker build` 编译成功、`docker save` 产出约 96 MB 的 `china-study-free-docker.tar`、容器内 `/api/health` 返回 200。镜像 tar 作为 Actions Artifact 上传，可从 [工作流页面](https://github.com/tanle-mtr/ChinaStudyFree/actions/workflows/build-installers.yml) 下载。以下命令供你在自己装了 Docker 的机器上复现：
 
 ```bash
 # 在已安装 Docker 的主机（项目根目录执行）
@@ -321,15 +377,21 @@ docker compose -f docker/docker-compose.yml up --build
 
 镜像内已串联 `build:data → build:web → build:server`，并托管静态站与 AI 接口；未配置 Key 时 AI 接口返回 501 优雅降级（不影响课程学习）。
 
-### 8.2 iOS 归档（需 macOS + Xcode）
+### 8.2 iOS 归档（CI 已验证，本机无 Xcode）
+
+> ✅ **工具链已在 CI 补齐**：`.github/workflows/build-installers.yml` 的 iOS job 在 `macos-latest` + Xcode 上 `** BUILD SUCCEEDED **`，产出未签名 `ChinaStudyFree-iOS-unsigned.ipa`（34.7 MB，已落地 `release/ios/`），作为 Actions Artifact `ios-ipa` 上传。期间修了两个 CI 工具链坑：
+> - `macos-14` 在该账号排队阶段被系统秒级取消 → 换 `macos-latest`；
+> - Capacitor CLI 6.2.4 的 `tar.default.extract` 不兼容安全 override 升上来的 tar 7 → iOS job 在 `npm ci` 后 patch 为 `tar_1.extract`（具名导出），不回退到有漏洞的 tar 6。
+>
+> 以下命令供你在 Mac 上复现或做正式签名归档：
 
 ```bash
 cd apps/mobile && npm run sync:ios        # 同步 Web 资源到 ios/App/App/public
 npx cap open ios                          # 用 Xcode 打开，配置签名后 Archive 导出 IPA
 ```
 
-> 说明：Windows 上无法运行 `xcodebuild` / CocoaPods，故 iOS 只能产出「工程 + 资源」。
-> 另：安卓版当前为 **debug 签名** APK（可直接侧载测试）；正式上架请在 `apps/mobile/android` 配置 release keystore 后执行 `./gradlew assembleRelease`。
+> CI 产物为**未签名** IPA（Ad-hoc/App Store 分发需配置 `IOS_CERTIFICATE_BASE64` 等 Secrets）。
+> 另：安卓版现为**纯原生**（`apps/native-android/`），v3.5.0 发布签名 APK 已产出并校验；正式的 release keystore 在 `apps/native-android/keystore/`，上架前请替换为自有私钥。
 
 ---
 
@@ -344,7 +406,7 @@ npx cap open ios                          # 用 Xcode 打开，配置签名后 A
 
 同时感谢所有提交议题（[#18](https://github.com/tanle-mtr/ChinaStudyFree/issues/18)、[#20](https://github.com/tanle-mtr/ChinaStudyFree/issues/20) 等）帮助定位安卓白屏问题的用户，以及上游项目与教材作者（见下方许可证说明）。
 
-完整贡献者名单（含内容与数据致谢）见 **[CONTRIBUTORS.md](CONTRIBUTORS.md)**。两位 PR 贡献者已受邀成为仓库协作者，欢迎一起参与后续迭代。
+完整贡献者名单（含内容与数据致谢）见 **[CONTRIBUTORS.md](CONTRIBUTORS.md)**。
 
 ## 十、许可证
 

@@ -1,5 +1,7 @@
 # Seedance 2.0, 2.5 & 2 Mini ComfyUI Nodes
 
+> **Seedance 3.0 API (Seedance 3 API):** the [Seedance 3.0 API developer guide](https://github.com/Anil-matcha/Seedance-3-API) is the place to follow Seedance 3 access through [MuAPI](https://muapi.ai/seedance-3), which currently lists it as coming soon. Get a MuAPI key at [muapi.ai/access-keys](https://muapi.ai/access-keys). Seedance 3.0 Spicy has not been announced; Seedance 2.5 and 2 work today.
+
 > **Seedance 2.5 ComfyUI and Seedance 2.0 custom nodes** — generate ByteDance Seedance videos directly inside ComfyUI through the [muapi.ai](https://muapi.ai?utm_source=github&utm_medium=readme&utm_campaign=seedance2-comfyui) API.
 > This repository contains the Seedance 2.0 and Seedance 2 Mini nodes. For native **Seedance 2.5 ComfyUI** nodes, use the companion [seedance2.5-comfyui](https://github.com/Anil-matcha/seedance2.5-comfyui) pack.
 > API documentation: [Seedance 2 API](https://github.com/Anil-matcha/Seedance-2-API) · [Seedance 2.5 API](https://github.com/SamurAIGPT/Seedance-2.5-API)
@@ -10,6 +12,21 @@
 [![Seedance 2.5](https://img.shields.io/badge/Model-Seedance%202.5-purple)](https://github.com/Anil-matcha/seedance2.5-comfyui)
 
 ---
+
+<!-- seedance-3-seo -->
+## 🎬 Seedance 3.0 API & Seedance 3.0 Spicy
+
+> **Status:** Seedance 3.0 (Seedance 3) API access through [MuAPI](https://muapi.ai/seedance-3) is being prepared and is listed as coming soon. This repo does not document Seedance 3 endpoints, model IDs, pricing or parameters until MuAPI publishes them. Everything else in this repo works today.
+
+**This repo:** ComfyUI nodes and workflows for Seedance 2.0, 2.5 and 2 Mini.
+
+**Looking for the Seedance 3.0 API?** Follow [Seedance-3-API](https://github.com/Anil-matcha/Seedance-3-API) for the developer guide and SDK as the integration lands, and [awesome-seedance-3-api-prompts](https://github.com/SamurAIGPT/awesome-seedance-3-api-prompts) for Seedance 3 prompts. Get an API key at [muapi.ai/access-keys](https://muapi.ai/access-keys).
+
+**Looking for Seedance 3.0 Spicy (uncensored Seedance 3)?** "Spicy" is MuAPI's relaxed-moderation tier. A Seedance 3.0 Spicy route has not been announced. Until then, relaxed-moderation Seedance is available today as [Seedance 2.5 Spicy](https://github.com/Anil-matcha/Seedance-2.5-Spicy-API) and [Seedance 2 Spicy](https://github.com/Anil-matcha/Seedance-2-Spicy-API). This repo will be updated if a Seedance 3.0 Spicy tier ships.
+
+> ⚠️ **Content policy notice**: "Spicy" means reduced automated content-safety filtering, not an anything-goes endpoint. Output must still comply with MuAPI's and the underlying provider's terms and applicable law. Do not generate content involving minors, non-consensual imagery, or other prohibited material.
+
+<sub>Keywords: Seedance 3.0 API, Seedance 3 API, Seedance 3.0 API key, Seedance 3.0 text to video, Seedance 3.0 image to video, Seedance 3.0 Spicy, Seedance 3.0 Spicy API, uncensored Seedance 3.0.</sub>
 
 ## Seedance 2.5 ComfyUI
 

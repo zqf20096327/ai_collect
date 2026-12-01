@@ -32,9 +32,9 @@
 <p align="center">
   <b>Overview:</b> <a href="#what-is-this">What is this?</a> · <a href="#features">Features</a><br>
   <b>Install:</b> <a href="#quick-start">Quick Start</a> · <a href="#installation">Installation</a> · <a href="#upgrade">Upgrade</a> · <a href="#first-time-admin-portal-access">First-time admin access</a><br>
-  <b>Configure:</b> <a href="#configuration-reference">Reference</a> · <a href="#oauth-21-authorization-server">OAuth 2.1</a> · <a href="#public-url-and-reverse-proxy-deployments">Public URL</a> · <a href="#tls--https">TLS / HTTPS</a> · <a href="#token-budget">Token Budget</a><br>
+  <b>Configure:</b> <a href="#configuration-reference">Reference</a> · <a href="#oauth-21-authorization-server">OAuth 2.1</a> · <a href="#changing-the-configuration-without-a-restart">Reload without restart</a> · <a href="#public-url-and-reverse-proxy-deployments">Public URL</a> · <a href="#tls--https">TLS / HTTPS</a> · <a href="#token-budget">Token Budget</a><br>
   <b>Use:</b> <a href="#client-mcp-wizard-beta">Client Wizard</a> · <a href="#connecting-ai-clients">AI Clients</a> · <a href="#example-prompts">Prompts</a> · <a href="#available-tools">Tools</a> · <a href="#common-parameters-get-methods">Parameters</a> · <a href="#read-it-change-one-thing-write-it-back">Round trip</a> · <a href="#time-zones">Time zones</a> · <a href="#pdf-reports-beta">PDF Reports</a><br>
-  <b>Operate:</b> <a href="#installer-cli">Installer CLI</a> · <a href="#update-notifications">Update notifications</a> · <a href="#zabbix-compatibility">Compatibility</a> · <a href="#the-mcp-server-shipped-with-zabbix-80">Zabbix 8.0 MCP server</a> · <a href="#development">Development</a> · <a href="#related-projects">Related Projects</a> · <a href="#license">License</a>
+  <b>Operate:</b> <a href="#health-check">Health check</a> · <a href="#usage-statistics">Usage statistics</a> · <a href="#installer-cli">Installer CLI</a> · <a href="#update-notifications">Update notifications</a> · <a href="#zabbix-compatibility">Compatibility</a> · <a href="#the-mcp-server-shipped-with-zabbix-80">Zabbix 8.0 MCP server</a> · <a href="#development">Development</a> · <a href="#related-projects">Related Projects</a> · <a href="#license">License</a>
 </p>
 
 <br>
@@ -61,6 +61,9 @@ The server runs as a standalone HTTP service. AI clients connect to it over the 
 - **Honest tool hints** - Every tool says whether it reads, only adds, overwrites or removes, and whether a repeat is harmless (MCP tool annotations), so a client can ask before the right calls
 - **No silent wrong answers** - A parameter the method or the tool does not have is refused with the place the value belongs, `false` for a Zabbix flag is not sent, and a log read with a limit returns its newest rows
 - **Rate limiting** - Per-client call budget (300/min default) to protect Zabbix from flooding
+- **Configuration without a restart** - A change saved in the portal, or `systemctl reload` after editing `config.toml`, is applied to the running server without dropping a client; the few settings that need a restart are named (see [Changing the configuration without a restart](#changing-the-configuration-without-a-restart))
+- **Health of the Zabbix servers** - A background check of every configured Zabbix server (reachability, credentials, response time, API token expiry), on the Dashboard, on `/health` for a token and on `/health/ready` for a readiness probe (see [Health Check](#health-check))
+- **Usage statistics** - Requests per MCP token and tool with failures, durations and a trend, in the portal and as CSV (see [Usage statistics](#usage-statistics))
 - **Auto-reconnect** - Transparent re-authentication on session expiry; a read whose answer was lost is asked again, a write is never sent twice
 - **Production-ready** - systemd service, logrotate, Docker support, security hardening
 - **Generic fallback** - `zabbix_raw_api_call` tool for any API method not explicitly defined
@@ -84,7 +87,7 @@ Done. The server is running on `http://127.0.0.1:8080/mcp`.
 
 ### Requirements
 
-- Linux server with Python 3.10+
+- Linux server with Python 3.10+. The installer looks for one and, where the system has none, installs it when asked (`--install-python`: `dnf` on RHEL and its relatives, `apt` on Debian / Ubuntu, `zypper` on openSUSE / SLES). On Debian and Ubuntu it also installs the `pythonX.Y-venv` package the virtual environment needs.
 - Network access to your Zabbix server(s)
 - A Zabbix **API token** ([User settings > API tokens](https://www.zabbix.com/documentation/current/en/manual/web_interface/frontend_sections/users/api_tokens)). Zabbix 5.0 and 5.2 have no API tokens; for those two releases only, an explicit legacy password login exists - see [Legacy auth](#legacy-auth-zabbix-50-and-52-only) and read the warning there first
 
@@ -375,22 +378,84 @@ sudo systemctl status zabbix-mcp-server
 
 ### Health Check
 
-The server exposes two health check mechanisms:
-
-| Method | Endpoint | Auth required | Returns |
-|--------|----------|---------------|---------|
-| HTTP endpoint | `GET /health` | No | `{"status": "ok"}` — confirms the HTTP server is running |
-| MCP tool | `health_check` | Yes (if auth_token set) | Full connectivity status of each configured Zabbix server |
-
-**Quick check from the command line:**
+| Method | Endpoint | Who may ask | Returns |
+|--------|----------|-------------|---------|
+| Liveness | `GET /health` | anybody | `{"status": "ok"}` and nothing else: the MCP server process answers. Always 200, whatever state Zabbix is in |
+| Liveness with detail | `GET /health` with `Authorization: Bearer <MCP token>` | a valid MCP token (401 for one that is not valid) | the same `"status": "ok"`, plus the health of the Zabbix servers that token may use |
+| Readiness | `GET /health/ready` | whoever may call a tool: an MCP token where authentication is configured, anybody on a server without authentication | the same detail; **200** while at least one Zabbix server works, **503** when none does |
+| MCP tool | `health_check` | an MCP client | a fresh check of each Zabbix server the token may use, with the Zabbix version, the time zone and the tools that release does not have |
+| Admin portal | Dashboard, "Zabbix server health" | a portal user | all servers, with the error messages |
+| Log | `Health: Zabbix server 'x' is unreachable - ...` | the operator | one line when a failure begins, one when it ends |
 
 ```bash
-# Simple HTTP health check (no authentication needed)
 curl http://localhost:8080/health
-# → {"status":"ok"}
+# {"status":"ok"}
+
+curl -H "Authorization: Bearer $MCP_TOKEN" http://localhost:8080/health/ready
 ```
 
-Use the HTTP `/health` endpoint for load balancer probes, uptime monitoring, and container orchestration readiness checks. Use the `health_check` MCP tool for deeper diagnostics including Zabbix server connectivity.
+```json
+{
+  "status": "ready",
+  "health": "degraded",
+  "version": "1.45",
+  "uptime_seconds": 86412,
+  "checked_at": "2026-11-30T21:52:55Z",
+  "check_interval": 60,
+  "zabbix_servers": {
+    "production": {
+      "status": "ok",
+      "checked_at": "2026-11-30T21:52:55Z",
+      "last_ok_at": "2026-11-30T21:52:55Z",
+      "response_ms": 21,
+      "zabbix_version": "7.0.30",
+      "api_token_expires_at": "2026-12-05T21:44:47Z",
+      "api_token_days_left": 4,
+      "warnings": ["the API token expires in 4 day(s)"]
+    },
+    "staging": {
+      "status": "unreachable",
+      "checked_at": "2026-11-30T21:52:55Z",
+      "last_ok_at": "2026-11-30T19:10:02Z",
+      "response_ms": 10002,
+      "reason": "timeout",
+      "reason_text": "no answer within the health check timeout",
+      "failing_since": "2026-11-30T19:11:02Z"
+    }
+  }
+}
+```
+
+- **`health`**: `healthy` (every Zabbix server answers and takes the configured credentials), `degraded` (some do not), `unhealthy` (none does). `/health/ready` answers 503 for `unhealthy`.
+- **`status` of a server**: `ok`, `auth_failed` (the API answers, the credentials are refused), `unreachable`, `error`, and `unknown` until the first check. **`reason`** says what kind of failure it is: `dns`, `refused`, `network`, `timeout`, `tls`, `http`, `not_zabbix`, `auth`, `token_expired`, `api`, with one sentence in `reason_text`. The error message itself is not part of the answer: it can name internal hosts, and the caller may be a read-only token. It is on the Dashboard of the admin portal and in the log.
+- **`api_token_expires_at`**: when the Zabbix API token configured for that server expires, or `"never"`. Zabbix does not say which token a request came with, so the server looks it up among the tokens of the token's own user; where it cannot single it out (two tokens of one user used within the same second, password login, Zabbix before 5.4) the field is left out. From 14 days before the end a `warnings` entry says so, here and on the Dashboard.
+- The checks run **in the background** every `[server].health_check_interval` seconds (default 60, `0` = only when somebody asks) with a timeout of their own (`health_check_timeout`, default 10 s) and their own requests, so a Zabbix that hangs holds up neither a tool call nor the probe.
+- **Nothing is restarted for an outage.** A Zabbix server that is down or a token that expired is reported here, in the log (once per change of state) and in the portal; the MCP server keeps running and the tools of the servers that work keep working.
+- No token value, password or URL credential is ever part of an answer.
+- **With an IP allowlist** (`allowed_hosts`), `/health` and `/health/ready` are for the listed addresses like every other path. The one exception is the bare liveness answer for this machine itself (the container health check): from `127.0.0.1` outside the list, `/health` says `{"status":"ok"}` and looks at no token.
+- One answer of a WAF in front of Zabbix (HTTP 403, 429, 502 to 504) is asked again once before a check counts as failed. A server with password login (`legacy_auth`) is asked through the session the server holds; after a login Zabbix refused, the next one is tried 15 minutes later, so a wrong password does not block the user in Zabbix.
+
+**Which probe for what.** Docker's `HEALTHCHECK`, a `livenessProbe` and a load balancer: `/health` without a token. A Kubernetes `readinessProbe` or a monitoring check of "can this MCP server reach Zabbix": `/health/ready` with a read-only token of its own in `httpHeaders`. In Zabbix itself: an HTTP agent item on `/health/ready` with the `Authorization` header and JSONPath preprocessing (`$.health`, `$.zabbix_servers.production.status`, `$.zabbix_servers.production.api_token_days_left`).
+
+### Usage statistics
+
+Every tool call is counted for the caller it came from and the tool it went to: how many requests, how many failed, how long they took. The admin portal shows it on the **Usage** page.
+
+| On the page | |
+|---|---|
+| Filters | period (last hour to 90 days, or two dates), token, tool |
+| Totals | requests, successful, failed with the share, average and longest time |
+| Requests over time | one bar per hour (per day for a longer period), the failed part in red |
+| By token | one row per MCP token, per OAuth client, and one for requests without authentication on a server that has none, with the time of the last request |
+| By tool | one row per tool |
+| Latest requests | the last 100 requests one by one since the server started: time, token, tool, result, time taken |
+| Export CSV | the hourly counts of the selected period: one row per hour, token and tool |
+
+- **A request is a `tools/call`.** "Failed" means the tool answered with an error: an argument it does not have, a Zabbix error, no permission, the rate limit. A call to a tool name that does not exist is counted as `(unknown tool)`.
+- **What is stored**: the config key and the name of the token (for OAuth the client id), the tool name, counts and milliseconds per hour. **Never** a token value, and never the arguments or the answer of a request.
+- **Where**: one small JSON file per day in `usage/` next to the server log (`/var/log/zabbix-mcp/usage/`; in Docker the `logs` volume), written every 30 seconds and when the server stops, so the numbers survive a restart. Files older than `usage_retention_days` (default 30) are deleted. If the directory cannot be written, the statistics are kept in memory and the page says so.
+- **Switches**: `[server].usage_stats` (default `true`) and `usage_retention_days`, both in Settings and both applied without a restart.
+- **For monitoring**: `GET /api/usage?period=24h` on the portal port returns the same numbers as JSON for a logged-in session (`period` = `1h`, `24h`, `7d`, `30d`, `90d`, or `from` / `to` as dates; `token` and `tool` filter). The token's own page shows its last 30 days and links to its breakdown.
 
 ### Logs
 
@@ -440,10 +505,12 @@ The installer generates an admin password automatically. To reset: `sudo ./deplo
 | Report Templates | Built-in + custom templates, GrapesJS visual editor with Zabbix blocks, HTML code editor, variable picker, server-side Jinja2 preview |
 | Settings | All config.toml sections editable — MCP Server, TLS & Security, Tool Exposure (allowlist + denylist), PDF Reports & Branding, Admin Portal |
 | Audit Log | All admin actions logged (JSON lines), filterable by date/action/user, CSV export |
-| Restart Management | Blikající "Restart needed" badge in header after config changes; click to restart with progress bar polling until MCP is back online |
+| Usage | Requests per MCP token and tool: totals, failures, durations, a trend over time, the latest requests, filters by period / token / tool, CSV export |
+| Zabbix server health | Dashboard card fed by the background health check: status per server, kind of failure, response time, last check, last success, when the Zabbix API token expires |
+| Configuration | A saved change is in effect at once, without a restart. The few settings that cannot change in a running process are marked "restart" in Settings and listed with the running and the saved value; the "Restart needed" badge appears only for those and restarts with a progress bar. A file edited by hand is offered with "Apply now" |
 | Design | initMAX branded, dark/light/auto mode, Rubik font, instant CSS tooltips, responsive mobile layout |
 
-All changes are written back to `config.toml` (preserving comments and formatting via tomlkit). Every config change triggers a "Restart needed" indicator.
+All changes are written back to `config.toml` (preserving comments and formatting via tomlkit) and applied to the running server when they are saved; see [Changing the configuration without a restart](#changing-the-configuration-without-a-restart).
 
 #### Client MCP Wizard (beta)
 
@@ -511,6 +578,13 @@ docker compose up -d --build
 
 ```bash
 docker compose logs -f
+```
+
+**Apply an edited `config.toml` without restarting the container:**
+
+```bash
+docker compose kill -s HUP zabbix-mcp-server
+docker compose logs --tail 5 zabbix-mcp-server    # "Configuration reload (SIGHUP): Applied: ..."
 ```
 
 ### Manual Installation (pip)
@@ -1166,7 +1240,7 @@ All available options with detailed descriptions are in [`config.example.toml`](
 
 <table>
 <tr><th width="130">Section</th><th width="180">Parameter</th><th>Description</th></tr>
-<tr><td rowspan="24"><code>[server]</code></td><td><code>transport</code></td><td><code>"http"</code> (recommended), <code>"sse"</code>, or <code>"stdio"</code></td></tr>
+<tr><td rowspan="28"><code>[server]</code></td><td><code>transport</code></td><td><code>"http"</code> (recommended), <code>"sse"</code>, or <code>"stdio"</code></td></tr>
 <tr><td><code>host</code></td><td>HTTP bind address — <code>127.0.0.1</code> (localhost only) or <code>0.0.0.0</code> (all interfaces)</td></tr>
 <tr><td><code>port</code></td><td>HTTP port, 1–65535 (default: <code>8080</code>)</td></tr>
 <tr><td><code>public_url</code></td><td>External URL clients use to reach the server (e.g. <code>https://mcp.example.com:8080</code>). Used for OAuth discovery (<code>.well-known/oauth-protected-resource</code>) and the Client MCP Wizard. <strong>Required</strong> when <code>host = 0.0.0.0</code> and the server is behind a reverse proxy or exposed via a public DNS name — otherwise the server advertises the literal bind address and remote clients fail to follow the discovery URL. See <a href="#public-url-and-reverse-proxy-deployments">Public URL and reverse-proxy deployments</a> below.</td></tr>
@@ -1189,116 +1263,12 @@ All available options with detailed descriptions are in [`config.example.toml`](
 <tr><td><code>register_write_tools</code></td><td>Register the write tools at all (default: <code>true</code>). <code>false</code> leaves every <code>*_create</code> / <code>*_update</code> / <code>*_delete</code> / mass tool, <code>action_prepare</code> / <code>action_confirm</code> and <code>zabbix_raw_api_call</code> out of the catalog, the set a read-only token never sees. Independent of this switch, a caller whose reachable servers are all <code>read_only</code> does not get the write tools listed (see <a href="#token-budget">Token Budget</a>)</td></tr>
 <tr><td><code>strip_write_params</code></td><td>Drop, before a create / update tool call, the keys the get tool returns but Zabbix refuses on write (read-only properties, nested row identifiers, <code>selectXxx</code> sub-objects), as measured per release (default: <code>true</code>); set to <code>false</code> to send the measured keys as they are. The hand-written rules described in the section below (an action's operation IDs and escalation fields, a script's or a maintenance period's fields by type, a host's select echoes, a filter's <code>formula</code> / <code>formulaid</code>) apply either way. See <a href="#read-it-change-one-thing-write-it-back">Read it, change one thing, write it back</a></td></tr>
 <tr><td><code>response_max_chars</code></td><td>Maximum characters per tool response before truncation (default: <code>50000</code>, min: <code>5000</code>). Increase for template export workflows: <code>200000</code> for medium templates, <code>500000</code> for large built-in templates. See <a href="#token-budget">Token Budget</a></td></tr>
+<tr><td><code>health_check_interval</code></td><td>Seconds between two background checks of every configured Zabbix server (default: <code>60</code>, minimum <code>10</code>, <code>0</code> = off: a server is checked when somebody asks). See <a href="#health-check">Health Check</a></td></tr>
+<tr><td><code>health_check_timeout</code></td><td>Seconds one health check may take before the server is reported as unreachable (default: <code>10</code>)</td></tr>
+<tr><td><code>usage_stats</code></td><td>Count requests per MCP token and tool for the Usage page (default: <code>true</code>). See <a href="#usage-statistics">Usage statistics</a></td></tr>
+<tr><td><code>usage_retention_days</code></td><td>Days the hourly request counts are kept (default: <code>30</code>, 1 to 3650)</td></tr>
 <tr><td><code>timezone</code></td><td>Zone for the <code>&lt;field&gt;_local</code> output fields and for date-times sent without a zone - IANA name (<code>Europe/London</code>), <code>UTC</code> or <code>system</code>. Fallback for every Zabbix server; <code>[zabbix.&lt;name&gt;].timezone</code> and <code>[tokens.&lt;id&gt;].timezone</code> override it. Empty (default) = ask Zabbix. See <a href="#time-zones">Time zones</a></td></tr>
 <tr><td rowspan="8"><code>[zabbix.&lt;name&gt;]</code></td><td><code>url</code></td><td>Zabbix frontend URL (must start with <code>http://</code> or <code>https://</code>)</td></tr>
 <tr><td><code>api_token</code></td><td>API token (supports <code>${ENV_VAR}</code>) — required, except on an entry with <code>legacy_auth = true</code></td></tr>
 <tr><td><code>legacy_auth</code></td><td>Explicit switch for password login on <strong>Zabbix 5.0 / 5.2 only</strong> (no API tokens there). Refused against Zabbix 5.4+, refused together with <code>api_token</code>. Unsupported upstream release and a security risk - see <a href="#legacy-auth-zabbix-50-and-52-only">Legacy auth</a>. Default <code>false</code></td></tr>
-<tr><td><code>username</code> / <code>password</code></td><td>Zabbix login credentials, only honoured when <code>legacy_auth = true</code> (supports <code>${ENV_VAR}</code>)</td></tr>
-<tr><td><code>read_only</code></td><td>Block write operations (default: <code>true</code>)</td></tr>
-<tr><td><code>verify_ssl</code></td><td>Verify TLS certificates (default: <code>true</code>)</td></tr>
-<tr><td><code>skip_version_check</code></td><td>Skip zabbix-utils version compatibility check (default: <code>false</code>)</td></tr>
-<tr><td><code>timezone</code></td><td>Zone for this server's timestamps. Overrides <code>[server].timezone</code>; a token's <code>timezone</code> overrides this. Empty (default) = the zone Zabbix reports for the API user, then the frontend default</td></tr>
-<tr><td rowspan="5"><code>[oauth]</code></td><td><code>enabled</code></td><td>Turn the embedded OAuth 2.1 authorization server on (default: <code>false</code>). Required by ChatGPT custom apps and Claude Desktop remote connectors. Login uses <code>[admin.users.*]</code>; needs <code>[server].public_url</code>. See <a href="#oauth-21-authorization-server">OAuth 2.1 Authorization Server</a></td></tr>
-<tr><td><code>auth_code_ttl_seconds</code></td><td>Lifetime of single-use authorization codes (default: <code>600</code> = 10 min)</td></tr>
-<tr><td><code>access_token_ttl_seconds</code></td><td>Default access-token lifetime (default: <code>3600</code> = 1 h). Per-client override via <code>[oauth_clients.&lt;id&gt;].access_token_ttl_seconds</code></td></tr>
-<tr><td><code>refresh_token_ttl_seconds</code></td><td>Default refresh-token lifetime (default: <code>2592000</code> = 30 days). Per-client override via <code>[oauth_clients.&lt;id&gt;].refresh_token_ttl_seconds</code></td></tr>
-<tr><td><code>dynamic_registration_enabled</code></td><td>Allow RFC 7591 <code>/register</code> calls so clients self-register (default: <code>true</code>). Set <code>false</code> to lock down to manually pre-registered <code>[oauth_clients.*]</code> entries</td></tr>
-<tr><td rowspan="4"><code>[oauth_clients.&lt;id&gt;]</code></td><td><code>scope</code></td><td>RFC 7591 space-separated scope cap (e.g. <code>"monitoring extensions"</code>). Empty = client may request any scope; consent screen still enforces the operator's role cap</td></tr>
-<tr><td><code>allowed_ips</code></td><td>Per-client IP allowlist (CIDR supported). Token rejected at <code>/token</code> if the client's IP is outside the list</td></tr>
-<tr><td><code>access_token_ttl_seconds</code></td><td>Override the global access-token TTL for this client only</td></tr>
-<tr><td><code>refresh_token_ttl_seconds</code></td><td>Override the global refresh-token TTL for this client only</td></tr>
-</table>
-
-## OAuth 2.1 Authorization Server
-
-Since v1.28 the server ships an embedded OAuth 2.1 authorization server. Clients that auto-discover authentication (ChatGPT custom apps, Claude Desktop remote, MCP Inspector, any [MCP 2025-11-25 or 2026-07-28](https://modelcontextprotocol.io/specification) client) can sign in against your Zabbix MCP deployment **without an external IdP, without a hardcoded bearer, and without operators learning OAuth library internals**.
-
-```toml
-[server]
-public_url = "https://mcp.example.com"  # required when OAuth is on
-
-[oauth]
-enabled = true
-```
-
-What you get:
-
-- **Discovery** - RFC 8414 `/.well-known/oauth-authorization-server`, RFC 9728 `/.well-known/oauth-protected-resource`, `WWW-Authenticate: Bearer ... resource_metadata="..."` on 401.
-- **Dynamic client registration** - RFC 7591 `/register`. ChatGPT's "Advanced OAuth settings" auto-detects everything from the discovery documents.
-- **Authorization code + PKCE S256**, refresh-token rotation, RFC 7009 revocation, RFC 8707 audience binding.
-- **Two-step consent screen** (v1.29) - operator credentials check, then per-scope checkbox grant. Wildcard `*` and concrete groups are mutually exclusive. Role caps the grant: `admin` may grant any scope, `operator` is limited to `monitoring / data_collection / alerts / extensions`, `viewer` to `monitoring / extensions`, and a viewer's token is read-only at the server (v1.37.3).
-- **Refresh-token reuse detection** (RFC 6819 §5.2.2.3) - replaying an already-rotated refresh token revokes the entire token family and writes an audit row.
-- **Per-client IP allowlist + TTL override** in `[oauth_clients.<id>]`, editable from the OAuth Clients page in the admin portal.
-- **Login uses the existing admin-portal users** ([admin.users.*], scrypt-hashed) - operators do not maintain a second identity store. Login + consent UI mirrors the admin portal theme.
-- **Audit log integration** - every OAuth event (login_success, consent_granted, token_revoked, ...) lands in `audit.log` for forensic reconstruction.
-- **Legacy bearer mode keeps working alongside OAuth** - existing `[tokens.X]` clients need no migration.
-
-The legacy `[tokens.X]` bearer mode and OAuth coexist; you can run both at once. Full setup, security checklist, ChatGPT / Claude Desktop integration walkthrough, reverse-proxy snippets (Caddy / Nginx / Apache), and troubleshooting in [`docs/OAUTH.md`](docs/OAUTH.md).
-
-## Update notifications
-
-Since v1.24, the admin portal shows an "Update vX.Y available" pill in the top bar when a newer stable release is out. Click the pill to read the release notes.
-
-The GitHub releases API is polled at three triggers:
-
-1. **Once at server boot** (best-effort), so the banner reflects reality even before anyone logs in.
-2. **On every successful admin login**, throttled to one outbound call per 60 seconds. A burst of logins or a reload loop hits the cache, not GitHub.
-3. **On demand via the "Check now" button** in `Settings -> Admin Portal` (under the "Check for updates" toggle) - bypasses the throttle, useful right after an upgrade to confirm the new version registered without waiting out the cache.
-
-Disable in offline / air-gapped environments by setting:
-
-```toml
-[admin]
-update_check_enabled = false
-```
-
-This is the only outbound HTTPS request the admin portal makes. It goes to `https://api.github.com/repos/initMAX/zabbix-mcp-server/releases/latest` and reads only the latest stable tag (pre-releases and drafts are skipped). Failed checks (offline, rate limited, DNS) are silent and reuse the last successful answer cached at `/etc/zabbix-mcp/state/version-cache.json`.
-
-The same toggle is also exposed in the admin portal at `Settings -> Admin Portal -> Check for updates`.
-
-## First-time admin portal access
-
-The installer auto-generates a random admin password during the first `./deploy/install.sh install` and prints it inside a green box on stdout, together with **all detected non-loopback URLs** the portal listens on (since v1.24). The same box also contains the reset command:
-
-```
-sudo ./deploy/install.sh set-admin-password
-```
-
-Run it any time to reset the password if it was lost, or to set a known one for shared environments. The new password is hashed with scrypt before write, so the raw value is never persisted on disk.
-
-If the install output scrolled past, the credentials are also in the systemd unit logs: `journalctl -u zabbix-mcp-server` and (for Docker) `docker logs zabbix-mcp-server | grep -A 5 BOOTSTRAP`.
-
-## Public URL and reverse-proxy deployments
-
-When the server is exposed via a public DNS name, a reverse proxy (nginx, Caddy, Traefik), or runs with `host = "0.0.0.0"`, the bind address differs from the URL clients actually use. The MCP server uses one URL for both **listening** and **OAuth discovery** by default — for `0.0.0.0` deployments that produces a discovery document advertising `https://0.0.0.0:8080/`, which remote MCP clients (Claude Desktop, `mcp-remote`, etc.) cannot follow and bail out with a 404.
-
-`[server].public_url` overrides what the server advertises in the OAuth discovery endpoints (`.well-known/oauth-protected-resource` and `.well-known/oauth-authorization-server`) and what the Client MCP Wizard prints into the snippet and curl quick-test:
-
-```toml
-[server]
-host = "0.0.0.0"                                       # bind on all interfaces
-port = 8080
-public_url = "https://mcp.example.com:8080"            # what clients actually use
-```
-
-**Common deployment patterns:**
-
-| Scenario | `host` | `tls_cert_file` | `public_url` |
-|---|---|---|---|
-| Local development, single-host clients | `127.0.0.1` | unset | unset (auto-derives `http://127.0.0.1:8080`) |
-| Public LAN deployment, native TLS | `0.0.0.0` | set | `https://mcp.example.com:8080` |
-| Public deployment behind a reverse proxy that terminates TLS | `127.0.0.1` | unset | `https://mcp.example.com` (proxy maps :443 -> internal :8080) |
-| Docker exposed via published port + public DNS | `0.0.0.0` | set | `https://mcp.example.com:8443` |
-
-**Validation rules** (enforced both at startup and in the admin portal):
-- Must start with `http://` or `https://`.
-- Must be `https://` when `tls_cert_file` is set.
-- No path / query / fragment — the `/mcp` or `/sse` suffix is appended automatically.
-- Host must not be a wildcard bind address (`0.0.0.0`, `::`).
-
-**How to set it:**
-- Admin portal — `Settings -> MCP Server -> Public URL`. Validation errors surface as a toast in red. Saving requires a server restart (the banner appears automatically).
-- Edit `config.toml` directly and restart the service.
-
-**Detecting a missing override:**
-- Startup banner — the `--- Security status ---` block in the application log shows a `Public URL: 
+<tr><td><code>username</code> / <code>password</code></td><td>Zabbix login credentials, only honoured when <code

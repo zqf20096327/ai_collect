@@ -26,7 +26,7 @@ The programming language used for building Simulator Controller uses some really
 
 #### Automated Installer
 
-Simply download and run [Simulator Controller.exe](https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Simulator+Controller.exe) (you may have to deactivate your Antivirus or Browser download protection). This small application will connect to the version repository and will download and install the latest version automatically for you. If you want to install a version other than the latest one, no problem. As mentioned aboce, this is possible by downloading and installing one of the installation packages below manually, but consult the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#installation) beforehand.
+Simply download and run [Simulator Controller.exe](https://simulatorcontroller.s3.eu-central-1.amazonaws.com/Simulator+Controller.exe) (you may have to deactivate your Antivirus or Browser download protection). This small application will connect to the version repository and will download and install the latest version automatically for you. If you want to install a version other than the latest one, no problem. As mentioned above, this is possible by downloading and installing one of the installation packages below manually, but consult the [documentation](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Installation-&-Configuration#installation) beforehand.
 
 Here is a short video which shows how to configure Simulator Controller for the first time with a few clicks:
 
@@ -46,7 +46,9 @@ Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Contr
 
 #### Current development build
 
-None for the moment...
+[7.4.0.0-beta](https://fileshare.impresion3d.pro/filebrowser/api/public/dl/W7DeeLVD?inline=true) (Test build for 7.4.0. Changes: New ideal line coaching mode, Fixed some commands in Russian grammars, Fixed some errors in Japanese grammars, Fixed some errors in Polish grammars, Added "Internal" compression tool, Fixed race condition in "Session Database" selections.)
+
+Please read the [Release Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Release-Notes#7400) and - sometimes even more important - the release specific [Update Notes](https://github.com/SeriousOldMan/Simulator-Controller/wiki/Update-Notes#release-740) of this version and all the versions you might have skipped, before installing and using this version.
 
 ### Documentation
 
@@ -142,6 +144,8 @@ Beside the quite extensive documentation (more than 900 pages - I know, nobody r
 
 42. [Using the Setup Engineer](https://youtu.be/LlJ-YgZJqFg) - You will learn in this video how to configure and use the new Setup Engineer.
 
+43. [Learning the Ideal Line](https://youtu.be/aTlNVK5sQas) - This video introduces a new capability of the Driving Coach, who now can teach you to position the car perfectly on the track for the best possible corner entry and the best line through a corner.
+
 This list will be extended from time to time to cover new functionalities.
 
 ### Discord Community
@@ -177,6 +181,8 @@ The Driving Coach can even use telemetry data to give you instructions how to im
 [![](https://img.youtube.com/vi/mgfFkNh2_Lw/0.jpg)](https://youtu.be/mgfFkNh2_Lw)
 
 [![](https://img.youtube.com/vi/ADI3DvOu_bw/0.jpg)](https://youtu.be/ADI3DvOu_bw)
+
+[![](https://img.youtube.com/vi/aTlNVK5sQas/0.jpg)](https://youtu.be/aTlNVK5sQas)
 
 The AI Driving Coach can use GPT services of OpenAI, Mistral and alike, but if your PC is powerful enough, you can also use an integrated runtime for a variety of LLM architectures, like Llama, Falcon, Mistral, GPT, and so on, using a local runtime, which comes with Simulator Controller or using tools like Ollama or GPT4All.
 

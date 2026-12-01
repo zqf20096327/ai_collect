@@ -2,244 +2,135 @@
 
 # Arbor
 
-**Explicit Geometric Conditioning for Controllable 3D Asset Generation**
+**Explicit geometric conditioning for controllable 3D asset generation**
 
-<img src="docs/assets/arbor_teaser.jpg" alt="Arbor teaser" width="100%">
+[Project page](https://arbor.jdihlmann.com/) · [Paper](https://arxiv.org/abs/2606.23514) · [Model on Hugging Face](https://huggingface.co/StabilityLabs/arbor) · [Blender add-on](#blender-add-on) · [Citation](#citation)
 
-🌐 [Project Page](https://arbor.jdihlmann.com/) &nbsp;|&nbsp;
-📄 [Paper](https://arbor.jdihlmann.com/downloads/arbor_paper.pdf) &nbsp;|&nbsp;
-🤗 [Hugging Face Model](https://huggingface.co/StabilityLabs/arbor) &nbsp;|&nbsp;
-🔌 [Blender Add-on](#blender-add-on) &nbsp;|&nbsp;
-✍️ [Citation](https://github.com/Stability-AI/arbor#citation)
+<img src="docs/assets/teaser.jpg" width="100%" alt="Left: hull (green), avoidance (red) and touch (yellow) constraint meshes. Middle: three chairs generated from different prompts with the same constraints, once with normals and once coloured where they follow the constraint. Right: the chairs placed in a kitchen scene.">
 
 </div>
 
-## About
+Arbor generates a 3D object from a text prompt **and** constraint meshes you place in 3D:
 
-Arbor is an inference-only release for text-to-3D generation with explicit geometry controls. You provide a prompt and constraint meshes; Arbor generates a 3D asset that follows those constraints while using the TRELLIS mesh decoder for the final output.
+| Constraint | Colour | Meaning |
+|---|---|---|
+| Hull | green | Surfaces the object should cover. At least one is required. |
+| Avoidance | red | Volumes the object must stay out of. |
+| Touch | yellow | Patches the object should reach, e.g. where feet meet the floor. |
 
-The release contains the public inference pipeline, model loading, mesh export, condition metrics, rendering utilities, and curated examples. Training code, dataset construction, benchmark launchers, and internal evaluation wrappers are not included.
+Hull parts can carry a text label ("seat", "handle") that tells the model what that part is. Arbor is built on [TRELLIS](https://github.com/microsoft/TRELLIS) (text-to-3D, XL) and keeps its weights frozen; it adds a geometry router and adapters that read the constraints.
 
-Arbor uses three constraint signals:
+## How it works
 
-| Signal | Color | Meaning |
-| --- | --- | --- |
-| `hull` | green | Geometry should occupy or follow this region. At least one hull mesh is required. |
-| `avoidance` | red | Geometry should avoid this region. |
-| `touch` | yellow | Geometry should stay touchable or contact-compatible here. |
+<img src="docs/assets/pipeline.jpg" width="100%" alt="Arbor pipeline: constraint meshes are voxelised and encoded by the frozen TRELLIS.2 shape and material encoders, routed to the frozen TRELLIS structure model through trainable adapters, and decoded by a TRELLIS mesh decoder with a trainable hull adapter.">
 
-Constraint meshes should be watertight or near-watertight triangle meshes in the same coordinate frame. The examples use PLY files in TRELLIS-style normalized object coordinates.
+1. The constraint meshes are voxelised at 512³ and encoded by the frozen TRELLIS.2 shape and material encoders into 32³ geometry tokens (0–2 in the figure).
+2. A geometric router gives each 4³ block of the 16³ structure grid its nearby tokens plus a global summary (3).
+3. Zero-initialised adapters add this to every block of the frozen TRELLIS-text-xlarge structure model (4).
+4. The frozen TRELLIS SLAT model fills in detail. A mesh decoder with a trainable hull adapter reads the same tokens so the final surface follows the hull at 256³ (5).
 
 ## Installation
 
-The commands below install Arbor, download the public model files, and run a first example. Linux with an NVIDIA GPU is required. The reference setup uses Python 3.10, PyTorch 2.4.0, CUDA 11.8, `spconv`, and the vendored `o_voxel` extension.
-
-### Packages
+Linux with an NVIDIA GPU with at least 16 GB (inference peaks at about 14 GB). The reference setup is Python 3.10, PyTorch 2.4.1 and CUDA 12.1.
 
 ```bash
 git clone https://github.com/Stability-AI/arbor.git
 cd arbor
-
-conda create -n arbor python=3.10 -y
-conda activate arbor
-conda install pytorch==2.4.0 torchvision==0.19.0 pytorch-cuda=11.8 -c pytorch -c nvidia -y
-
-./setup.sh --basic --xformers --spconv
+./setup.sh --new-env --all
 ```
 
-If your system needs a custom OpenSSL runtime, set `LD_LIBRARY_PATH` before running inference.
+`./setup.sh --help` lists the parts (inference only, CUDA extensions, training, demo). The model weights download from Hugging Face on first use.
 
-### Model
-
-Model files are hosted at [StabilityLabs/arbor](https://huggingface.co/StabilityLabs/arbor). Authenticate if the repository is private or gated for your account:
+## Generate
 
 ```bash
-hf auth login
-hf auth whoami
+CHAIR=benchmark/manual/1992d0e786c639b62701b30f258f00e9f6a26a1fc18f4f9b9400d5974a2f3186
+arbor-generate \
+  --prompt "A traditional dark brown wooden rocking chair with curved rockers and five spindles in the backrest." \
+  --hull $CHAIR/hull_000.ply --touch $CHAIR/touch_000.ply --label "chair top=$CHAIR/label_00.ply" \
+  --output-dir outputs/chair --seed 0
 ```
 
-For non-interactive shells, pass a token without saving it in shell history:
+This writes `mesh.ply` (geometry), `mesh.glb` (textured, y-up) and `generation_info.json`.
+Constraint meshes are z-up and must lie inside the cube [-0.5, 0.5]³, the frame TRELLIS uses.
 
-```bash
-read -s HF_TOKEN
-hf auth login --token "$HF_TOKEN"
-unset HF_TOKEN
-hf auth whoami
-```
-
-Download the Arbor model files:
-
-```bash
-python scripts/download_model_from_hf.py \
-  --repo-id StabilityLabs/arbor \
-  --output-dir artifacts/model
-```
-
-The inference CLI also downloads missing default artifacts on first use unless `--no-download` is passed.
-
-### Quick Start
-
-Run a curated example and render the public condition report:
-
-```bash
-python examples/run_manual_example.py \
-  --example chair_080 \
-  --output-root outputs/manual_examples \
-  --steps 50 \
-  --evaluate
-```
-
-Run Arbor directly with your own constraints:
-
-```bash
-arbor-infer \
-  --prompt "A classic red double-decker bus with rounded edges and black rectangular windows." \
-  --hull examples/constraints/bus__bus_013__19cbb410/hull_constraint.ply \
-  --avoidance examples/constraints/bus__bus_013__19cbb410/avoidance_constraint.ply \
-  --touch examples/constraints/bus__bus_013__19cbb410/touchable_constraint.ply \
-  --output-dir outputs/bus_013 \
-  --seed 1 \
-  --steps 50
-```
-
-Use the Python API when you want to integrate Arbor into your own tool:
+From Python:
 
 ```python
-from pathlib import Path
-from arbor import ArborPipeline, ConstraintSet
+from arbor import ArborPipeline, ConstraintSet, PartLabel
 
-pipeline = ArborPipeline(model_dir="artifacts/model")
-result = pipeline.run(
-    prompt="A small red toy piano with a rounded rectangular body.",
+pipe = ArborPipeline("StabilityLabs/arbor")
+result = pipe.run(
+    prompt="A wooden chair with a round seat",
     constraints=ConstraintSet(
-        hull=(Path("examples/constraints/piano__piano_038__8a941e90/hull_constraint.ply"),),
+        hull=["seat.ply", "backrest.ply"],
+        touch=["floor_contacts.ply"],
+        labels=[PartLabel("seat.ply", "seat")],   # optional, up to 3
     ),
-    output_dir="outputs/piano_038",
-    seed=1,
+    output_dir="outputs/chair",
+    seed=0,
 )
-print(result.mesh_path)
+print(result.glb_path)
 ```
 
-Curated examples use the seed stored in `examples/manual_examples.json`. `chair_080` uses seed 5 by default. Pass `--seed` if you want a different sample.
+### Demo
+
+```bash
+python app.py        # http://127.0.0.1:7860
+```
+
+### Blender add-on
+
+Draw constraints in Blender and get the results back into the scene.
+
+1. On the GPU machine: `arbor-bridge-server` (keeps the model loaded, listens on port 8765; use an SSH tunnel for a remote GPU).
+2. Build the add-on with `python scripts/package_blender_addon.py` and install `dist/arbor_blender_bridge.zip` in Blender (Edit → Preferences → Add-ons → Install).
+3. In the sidebar tab **Arbor**: select meshes and mark them Hull, Avoidance or Touch, optionally give hull parts a label, write a prompt, press **Submit To Arbor**. Finished variants are imported into a new collection.
 
 ## Results
 
-Arbor writes standard mesh outputs and optional inspection reports. The reports are meant to make the condition-following behavior easy to inspect without the internal training or benchmark code.
+<img src="docs/assets/comparison.jpg" width="100%" alt="Comparison on hand-made constraint sets: inputs, Arbor, and baselines.">
 
-### Outputs
+Scores on the two benchmark splits (Toys4k objects; 32 hand-made and 128 generated constraint sets). Every term is in [0, 1], higher is better.
+"Paper" is the published table; "This release" is a fresh install of this repository with the released weights.
 
-Each generation run writes:
+| Split | Run | Control Score | Hull covered | Avoid kept | Prompt match | Volume match |
+|---|---|---|---|---|---|---|
+| hand-made | Paper | 0.763 | 0.899 | 1.000 | 0.933 | 0.700 |
+| hand-made | This release | 0.766 | 0.903 | 1.000 | 0.942 | 0.693 |
+| generated | Paper | 0.925 | 0.950 | 0.999 | 0.946 | 0.904 |
+| generated | This release | 0.925 | 0.951 | 0.998 | 0.947 | 0.904 |
 
-- `mesh.ply`: final generated mesh when decoding succeeds.
-- `ss_surface.npz`: generated sparse-structure occupancy grid.
-- `generation_info.json`: prompt, seed, model names, sampler settings, token statistics, and signal statistics.
+What each term means, confidence intervals, touch results and the commands to reproduce: [docs/benchmark.md](docs/benchmark.md).
 
-Reference meshes are not used for generation. They are only used by the evaluator when you want extra comparison metrics.
+## Training
 
-### Examples
+The two trained parts are the structure-model adapters (60k steps) and the hull decoder adapter (12k steps), each on 8× H200.
+Data preparation and training commands: [docs/data.md](docs/data.md), [docs/training.md](docs/training.md).
 
-The release includes four curated examples from the manual constraint set.
+## Repository layout
 
-![Arbor demo examples](docs/assets/demo_examples.png)
+| Folder | Contents |
+|---|---|
+| `arbor/` | Inference pipeline, CLI, Blender bridge server, benchmark metrics |
+| `trellis/` | TRELLIS code with the Arbor models, datasets, constraint generators and trainers |
+| `configs/` | Inference pipeline and the two training configs |
+| `scripts/` | Data preparation, benchmark generation and scoring, add-on packaging |
+| `benchmark/` | The two benchmark splits: prompts, seeds and constraint meshes |
+| `blender/` | Blender add-on source |
+| `third_party/o_voxel` | O-Voxel extension from TRELLIS.2 |
 
-```bash
-python examples/run_manual_example.py --example bus_013 --output-root outputs/manual_examples --evaluate
-python examples/run_manual_example.py --example chair_080 --output-root outputs/manual_examples --evaluate
-python examples/run_manual_example.py --example piano_038 --output-root outputs/manual_examples --evaluate
-python examples/run_manual_example.py --example sink_015 --output-root outputs/manual_examples --evaluate
-```
+## License
 
-Example constraint coverage:
-
-- `bus_013`: hull, avoidance, and touch.
-- `chair_080`: hull and touch.
-- `piano_038`: hull.
-- `sink_015`: hull and avoidance.
-
-### Evaluation
-
-`arbor-evaluate` computes public condition metrics and renders a labeled four-view panel.
-
-```bash
-arbor-evaluate \
-  --prediction outputs/manual_examples/bus_013/mesh.ply \
-  --hull examples/constraints/bus__bus_013__19cbb410/hull_constraint.ply \
-  --avoidance examples/constraints/bus__bus_013__19cbb410/avoidance_constraint.ply \
-  --touch examples/constraints/bus__bus_013__19cbb410/touchable_constraint.ply \
-  --reference-mesh examples/constraints/bus__bus_013__19cbb410/gt_mesh.ply \
-  --sparse-structure outputs/manual_examples/bus_013/ss_surface.npz \
-  --output-dir outputs/manual_examples/bus_013/evaluation
-```
-
-`--reference-mesh` is optional. It adds reference metrics such as Chamfer distance and F-score. It is not required for inference and does not change the generated mesh.
-
-Evaluation writes:
-
-- `metrics.json`: nested condition metrics and command metadata.
-- `metrics_flat.json`: flattened metrics for scripts or spreadsheets.
-- `condition_panel.png`: prediction normals, signal-colored constraints, condition-obedience coloring, and metric summary.
-- `condition_orbit.gif`: optional orbit render when `--save-gif` is passed.
-
-The main metric groups are hull overlap, avoidance violations, touch contact, optional reference metrics, and optional sparse-structure metrics.
-
-## Blender Add-on
-
-Arbor can be used as a CLI, a Python library, or directly from Blender. The Blender workflow ships as part of this repository:
-
-- Downloadable add-on zip: [tools/blender_addons/arbor_blender_bridge.zip](tools/blender_addons/arbor_blender_bridge.zip)
-- Add-on source: [tools/blender_addons/arbor_blender_bridge](tools/blender_addons/arbor_blender_bridge)
-- Bridge server entry point: `arbor-bridge-server`
-
-There is only one canonical Blender install artifact in the repo: `tools/blender_addons/arbor_blender_bridge.zip`. The bridge server is part of Arbor itself and does not require a separate download.
-
-Install the add-on in Blender:
-
-1. Open `Edit > Preferences > Add-ons`.
-2. Click `Install...`.
-3. Select `tools/blender_addons/arbor_blender_bridge.zip`.
-4. Enable `Arbor Blender Bridge`.
-
-Start the matching bridge server from the same Arbor checkout:
-
-```bash
-arbor-bridge-server --host 127.0.0.1 --port 8765
-```
-
-If you prefer to launch it from the repo without installing console scripts:
-
-```bash
-./scripts/start_blender_bridge.sh --host 127.0.0.1 --port 8765
-```
-
-Typical Blender workflow:
-
-1. Assign selected meshes to `Hull`, `Avoidance`, `Touchable`, or `None`.
-2. Enter the prompt, base seed, and number of variants.
-3. Use `Check Server` once to verify the bridge is reachable.
-4. Submit the job.
-5. Completed variants are downloaded and auto-imported into a dedicated Blender collection.
-
-For a simple mesh-only workflow without the add-on, you can still import `outputs/<run>/mesh.ply` manually via `File > Import > Stanford (.ply)`.
-
-### Best Practices
-
-Use normalized object space. Arbor follows constraints inside the normalized TRELLIS object box; it does not generate in metric world units.
-
-TRELLIS has a strong object prior: it tends to center the asset and make the asset use the available box. Treat constraints as relative shape controls inside that box. If one constrained region grows, another part can look smaller because the final object is still normalized to the same space. For example, a taller chair back may require lowering or shrinking the seat region, not only raising the back in absolute space.
-
-Keep constraint meshes simple at first. Start with a hull, add avoidance only where empty space matters, then add touch surfaces where contact is important. Run `arbor-evaluate` after generation to see which constraints were followed and which regions need adjustment.
-
-## License and Attribution
-
-This code and model usage are subject to the Stability AI Community License terms. See `LICENSE` and the Hugging Face model card for details. Arbor builds on TRELLIS and TRELLIS.2 components; retained third-party notices are included under `third_party/o_voxel/`.
+Code and weights: [Stability AI Community License](LICENSE.md). Arbor builds on TRELLIS and TRELLIS.2 (MIT, see `licenses/` and `third_party/o_voxel/`).
 
 ## Citation
 
 ```bibtex
-@misc{dihlmann2026arbor,
-  author = {Dihlmann, Jan-Niklas and Engelhardt, Andreas and Donne, Simon and Lensch, Hendrik and Boss, Mark},
-  title = {Arbor: Explicit Geometric Conditioning for Controllable 3D Asset Generation},
-  booktitle = {Preprint},
-  year = {2026}
+@article{dihlmann2026arbor,
+  title   = {Arbor: Explicit Geometric Conditioning for Controllable 3D Asset Generation},
+  author  = {Dihlmann, Jan-Niklas and Engelhardt, Andreas and Donne, Simon and Lensch, Hendrik and Boss, Mark},
+  journal = {arXiv preprint arXiv:2606.23514},
+  year    = {2026}
 }
 ```

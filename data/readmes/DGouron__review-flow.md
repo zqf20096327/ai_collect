@@ -6,7 +6,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue.svg)](https://www.typescriptlang.org/)
 [![Documentation](https://img.shields.io/badge/Docs-VitePress-646cff.svg)](https://dgouron.github.io/review-flow/)
 
-Automated AI code reviews powered by [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Assign a reviewer on your merge request — Claude reviews the code, tracks progress in real time, and follows up when you push fixes.
+Automated AI code reviews with a provider-agnostic AI engine (**Anthropic**, **OpenAI**, **Google Gemini**, or local **Ollama**). Assign a reviewer on your merge request or pull request — Reviewflow orchestrates specialized audit agents, visualizes live hearings in an interactive 3D Tribunal courtroom, tracks review SLA and dormant PR hygiene, and follows up automatically when you push fixes.
 
 Works with **GitLab** and **GitHub** out of the box.
 
@@ -58,6 +58,8 @@ GitLab/GitHub webhook ──► Review server receives event
 
 Each review runs a configurable set of specialized audit agents — Clean Architecture, SOLID, Testing, DDD, Code Quality, and more. Define your own agents per project to match your team's standards.
 
+Every review ends with a **verdict** (`ready` or `changes`) and **`A`–`E` grades** per dimension, recorded through the `record_verdict` MCP tool. Set `qualityThreshold` in the project config to block approval below a grade. For high-stakes repositories, `review.mode: "orchestrated"` runs a 7-role hearing (clerk, four review lots, contradiction, arbiter) you can watch live in the Tribunal view.
+
 ```json
 {
   "agents": [
@@ -79,6 +81,8 @@ A built-in [Model Context Protocol](https://modelcontextprotocol.io/) server giv
 | `set_phase` | Advance review phases |
 | `get_threads` | Fetch MR/PR discussion threads |
 | `add_action` | Queue thread actions (resolve, reply, comment) |
+| `record_verdict` | Rule the findings and get the verdict, `A`–`E` grades and stats marker |
+| `record_insight` | Store a recurring finding in Ember's per-project memory |
 
 ### Smart Queue
 
@@ -90,38 +94,19 @@ Powered by [p-queue](https://github.com/sindresorhus/p-queue) with:
 - **Memory guard** — auto-kills if RSS exceeds 4 GB
 - **Retry on failure** — failed jobs clear deduplication so they can be re-triggered immediately
 
-### Real-Time Dashboard
+### Provider-Agnostic AI Engine
 
-A WebSocket-powered dashboard shows live review progress:
+Choose the best AI engine per repository without vendor lock-in:
 
-- Phase and agent-level progress bars
-- Running / queued / completed review counts
-- Review history with duration, scores, and error details
-- **Team tab** with developer cards, insights, and AI analysis
-- **Stats section** with canvas charts, score trends, and animated counters
-- Log stream for debugging
-- Auto-reconnection with exponential backoff
+- **Supported providers**: `anthropic` (`sonnet-4`, `opus-4`, `haiku-4-5`), `openai` (`gpt-5`, `gpt-5-mini`, `o3`), `gemini` (`gemini-2.5-pro`, `gemini-2.5-flash`), and `ollama` (`qwen2.5-coder:32b`, `deepseek-coder-v2:16b`, `llama3.3:70b`).
+- **Zero-cost local reviews**: Ollama runs record token usage under `Local (Ollama)` with `$0.00` estimated spend.
+- **Dynamic health probing**: `/api/ai-engine/status` probes the active project's configured provider and surfaces actionable remediation when credentials or local endpoints are missing.
 
-### Developer & Team Insights
+### Command Center Dashboard
 
-The dashboard computes performance insights from your review history — no configuration needed.
+A real-time dashboard built for 100+ pull requests per project, across 5 views: **Reviews** (high-density queue with keyboard triage, review SLA and dormant PR parking), **Tribunal** (live 3D hearing of orchestrated reviews), **Team** (blameless flow diagnostics, no individual scorecards), **Worktrees** and **Monitoring**. An on-demand drawer holds the PR brief and **Ember**, the review assistant; a dedicated stats page charts activity, grades and findings per project. `FR / EN` and text-size toggles included.
 
-**Per-developer analysis** across 4 categories:
-
-| Category | What it measures |
-|----------|-----------------|
-| Quality | Average score, blocking issues ratio |
-| Responsiveness | Review turnaround time vs team average |
-| Code Volume | Additions/deletions per review |
-| Iteration | First-pass quality rate (reviews without blocking issues) |
-
-Each developer gets a **level** (beginner → expert), a **trend** (improving / stable / declining), identified **strengths and weaknesses**, and a title based on their strongest category (Architect, Firefighter, Workhorse, Sentinel, or Balanced).
-
-**Team-level analysis** shows top performer, most improved developer, and actionable tips.
-
-**AI-powered narrative** (optional): click "Generate AI Insights" to have Claude produce a written analysis with per-developer and team recommendations.
-
-Insights are computed from the first 5 reviews onward and persist across sessions.
+See the **[Dashboard guide](https://dgouron.github.io/review-flow/guide/dashboard)** for every view.
 
 ### Follow-Up Reviews
 
@@ -130,7 +115,7 @@ When a developer pushes fixes after a review, Claude automatically:
 1. Re-reads the discussion threads
 2. Checks if blocking issues are resolved
 3. Resolves threads on GitLab/GitHub
-4. Posts a follow-up summary with updated score
+4. Posts a follow-up summary with the updated verdict and grade
 
 This creates an iterative review loop, not just a one-shot check.
 
@@ -233,12 +218,18 @@ For detailed setup, see the **[Quick Start Guide](https://dgouron.github.io/revi
 
 | Command | Description |
 |---------|-------------|
-| `reviewflow init` | Interactive setup wizard |
+| `reviewflow setup` | Guided end-to-end setup: dependencies, Claude sign-in, daemon, project |
+| `reviewflow init` | Interactive setup wizard (configuration only) |
 | `reviewflow start` | Start the review server |
 | `reviewflow stop` | Stop the running daemon |
 | `reviewflow status` | Show server status |
 | `reviewflow logs` | Show daemon logs |
 | `reviewflow validate` | Validate configuration |
+| `reviewflow discover` | Scan and add repositories to the existing config (`--scan-path`, `--max-depth`) |
+| `reviewflow followup-importants` | Trigger follow-ups for pending-approval MRs with Important issues |
+| `reviewflow version` | Print the installed version |
+
+`reviewflow session launch | end | sweep | await` drives the role sessions of an orchestrated review; Reviewflow calls it itself.
 
 | Init Flag | Description |
 |-----------|-------------|
@@ -254,6 +245,7 @@ For detailed setup, see the **[Quick Start Guide](https://dgouron.github.io/revi
 | Topic | Link |
 |-------|------|
 | Quick Start | [guide/quick-start](https://dgouron.github.io/review-flow/guide/quick-start) |
+| Dashboard Guide | [guide/dashboard](https://dgouron.github.io/review-flow/guide/dashboard) |
 | Configuration Reference | [reference/config](https://dgouron.github.io/review-flow/reference/config) |
 | Project Configuration | [guide/project-config](https://dgouron.github.io/review-flow/guide/project-config) |
 | Review Skills Guide | [guide/review-skills](https://dgouron.github.io/review-flow/guide/review-skills) |
@@ -276,8 +268,15 @@ For detailed setup, see the **[Quick Start Guide](https://dgouron.github.io/revi
 | `/webhooks/github` | POST | GitHub webhook receiver |
 | `/api/reviews` | GET | List reviews |
 | `/api/reviews/cancel/:jobId` | POST | Cancel a running review |
-| `/api/insights?path=` | GET | Developer & team insights |
-| `/api/insights/generate` | POST | Generate AI-powered insights via Claude |
+| `/api/ai-engine/status?provider=&projectPath=` | GET | Provider-agnostic AI engine health check |
+| `/api/team-intelligence?path=` | GET | Blameless team intelligence (cycle time, defect patterns, silos, review load) |
+| `/api/team-intelligence/pairings` | PUT | Toggle co-reviewer pairing on a bus-factor-1 scope |
+| `/api/team-intelligence/actions/apply` | POST | Apply a confirmed preventive snippet or max-diff-lines budget |
+| `/api/tribunal?path=` | GET | List orchestrated Tribunal hearings and resolved 7-role personas for a project |
+| `/api/tribunal/:jobId` | GET | Live or replayable 3D Tribunal hearing snapshot with redacted transcript |
+| `/api/mr-tracking/park` | POST | Locally park dormant pull requests (with undo) |
+| `/api/mr-tracking/unpark` | POST | Restore parked pull requests to the active queue |
+| `/api/mr-tracking/close` | POST | Explicitly close selected dormant PRs on GitHub/GitLab with a polite comment |
 | `/api/stats/recalculate` | POST | Recalculate stats with optional diff backfill |
 | `/api/version/check` | GET | Check for updates |
 | `/api/version/update` | POST | Trigger self-update |
@@ -292,8 +291,8 @@ npm run dev          # Dev server with hot reload
 npm test             # Tests in watch mode
 npm run test:ci      # Tests (CI mode)
 npm run typecheck    # TypeScript validation
-npm run lint         # Biome linting
-npm run verify       # All checks (typecheck + lint + test)
+npm run lint         # Oxlint linting
+npm run verify       # All checks (typecheck + lint + format + test)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.

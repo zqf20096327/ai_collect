@@ -239,6 +239,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is chain-of-thought (CoT) prompting, and when should you use it?
   - Answer: [How does Chain-of-Thought (CoT) Prompting work?](https://outcomeschool.com/blog/how-does-chain-of-thought-prompting-work)
 - Explain self-consistency prompting and how it improves reasoning.
+  - Answer: [How does Self-Consistency Prompting work?](https://outcomeschool.com/blog/self-consistency-prompting)
 - What is tree-of-thought prompting?
   - Answer: [How does Tree of Thoughts work?](https://outcomeschool.com/blog/how-does-tree-of-thoughts-work)
 - What is ReAct (Reasoning + Acting) prompting, and how does it work?
@@ -455,7 +456,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is LoRA (Low-Rank Adaptation), and how does it work?
   - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk)
 - What is QLoRA, and how does it enable fine-tuning on consumer hardware?
-  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk)
+  - Answer: Explained in this video: [AI Engineering Explained: LLM, RAG, MCP, Agent, Fine-Tuning, Quantization](https://www.youtube.com/watch?v=lnfWvX66FUk) and [How does QLoRA fine-tune on one GPU?](https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora)
 - How does fine-tuning work?
   - Answer: [How does fine-tuning work?](https://outcomeschool.com/blog/how-does-fine-tuning-work)
 - Explain Prefix Tuning and Prompt Tuning. How are they different from LoRA?
@@ -522,8 +523,10 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work)
 - How does Approximate Nearest Neighbor (ANN) search work?
   - Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work)
+- How does HNSW work?
+  - Answer: [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw)
 - Compare HNSW, IVF, and flat indexes. How do you pick one, and what does recall@k cost in latency?
-  - Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work)
+  - Answer: [How does Approximate Nearest Neighbor (ANN) search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work) and [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw)
 - How does an Embedding Cache work?
   - Answer: [How does an Embedding Cache work?](https://outcomeschool.com/blog/how-does-an-embedding-cache-work)
 - How do you choose the right embedding model for your use case?
@@ -881,6 +884,12 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does voicemail and answering machine detection work?](https://outcomeschool.com/blog/answering-machine-detection)
 - How do you evaluate a voice AI agent? What metrics do you track?
   - Answer: [How do you evaluate a voice AI agent?](https://outcomeschool.com/blog/voice-agent-evaluation) and [What metrics matter for a production voice agent?](https://outcomeschool.com/blog/voice-agent-metrics)
+- How do you implement guardrails in a real-time voice agent without adding latency?
+  - Answer: [How do guardrails keep a voice agent safe on live calls?](https://outcomeschool.com/blog/voice-agent-guardrails)
+- How do you scale a voice agent to handle thousands of concurrent calls?
+  - Answer: [How do you scale a voice AI agent to thousands of concurrent calls?](https://outcomeschool.com/blog/scaling-voice-agents)
+- What drives the cost per minute of a voice agent, and how do you reduce it?
+  - Answer: [What drives the cost per minute of a voice AI agent?](https://outcomeschool.com/blog/voice-agent-cost-per-minute)
 - What is multi-modal RAG, and how does it differ from text-only RAG?
 - How do you build a system that processes both images and text?
   - Answer: [Multimodal AI](https://outcomeschool.com/blog/multimodal-ai)

@@ -2,7 +2,7 @@
   <img src="assets/banner-light.png#gh-light-mode-only" alt="Hush" width="900" />
   <img src="assets/banner-dark.png#gh-dark-mode-only" alt="Hush" width="900" />
   <h1>Hush</h1>
-  <p><strong>Every answer in the shape you choose.</strong></p>
+  <p><strong>One clear, clickable answer at the end: what changed, why, and what to do next.</strong></p>
 </div>
 
 <p align="center"><strong>Available on</strong></p>
@@ -17,11 +17,11 @@
 
 ## What does it do?
 
-Hush is an add-on for Claude Code, the AI assistant that writes code for you. It makes every answer short, clear and the same shape.
+Hush is an add-on for Claude Code, the AI assistant that writes code for you. It folds progress chatter, trims noisy logs without losing errors, and delivers every answer in the shape you choose.
 
-Without it, the answer you need gets lost among the steps.
+Generic terse prompts drop context, skip file links and break under project `CLAUDE.md` rules. Hush trims passing test chatter on the wire while keeping every error intact.
 
-With Hush, you get one clear message at the end: what happened, what failed, and what to do next.
+In the desktop app, progress notes fold into one line. Each final answer opens with the bold outcome, links files and lines, keeps blockers visible, and ends with `Next:`.
 
 <p align="center"><img src="assets/mascot.svg" alt="Ember types under three progress messages and a log. Hush folds the messages into one line, a card offers the shape of the answer, and Ember answers calmly." width="700"></p>
 
@@ -29,23 +29,11 @@ With Hush, you get one clear message at the end: what happened, what failed, and
 
 **You ask:** "The login test fails. Fix it."
 
-**You get:** one message, like this:
+**You get:** one message:
 
-```text
-**The login test passes again. The token check compared text with a number.**
+<p align="center"><img src="assets/example.svg" alt="A chat with Claude when Hush is on. You write: The login test fails. Fix it. Claude answers. In bold: The login test passes again. The token check compared text with a number. Then: verifyToken read the expiry as text, so every token looked expired. I changed one line, the link auth.js:58, to read it as a number. npm test passes: 212 passed, 0 failed, 0 skipped. I did not try a real login in the browser. Last: Next: open the link auth.js:58 and read the one-line change." width="700"></p>
 
----
-
-`verifyToken` read the expiry as text, so every token looked expired.
-I changed one line, auth.js:58, to read it as a number.
-
-`npm test` passes: 212 passed, 0 failed, 0 skipped.
-I did not try a real login in the browser.
-
----
-
-**Next:** open auth.js:58 and read the one-line change.
-```
+*Illustration, not a recording.*
 
 ## Install
 
@@ -67,30 +55,39 @@ To get a new version, follow [Update](docs/knowledge/install.md#update).
 
 ## How to use it
 
-- **Do nothing.** Hush works on its own from the next session.
-- **`/hush:config`** lets you pick how much you read, from `minimal` to `explainer`.
+- **Do nothing.** Hush works from the next session.
+- **`/hush:config`** picks how much you read, from `minimal` to `explainer`.
 - **`/hush:config only the result and the next step`** sets it in your own words.
-- **Say "explain this in depth"** to get one long answer when you need it.
+- **Say "explain this in depth"** for one long answer when you need it.
 - **Send `hush off`** to pause it for this session, and `hush on` to bring it back.
 
 Most people never change a setting. No setting removes a blocker, a pending approval, an unverified claim or anything left unchecked. [Hush settings](docs/knowledge/settings.md) lists all of them.
 
+<details>
+<summary>See three `/hush:config` presets (`minimal`, `standard`, `explainer`)</summary>
+
+<p align="center"><img src="assets/presets.svg" alt="One answer under three Hush presets. Minimal uses 22 words, standard uses 103 words with file cards, and explainer uses 118 words." width="700"></p>
+
+</details>
+
 ## Does it work?
 
-In recorded test sessions on September 28, 2026, Claude Opus 5.5 did nine coding jobs four times each, with and without Hush. Both setups got all 36 jobs right. With Hush, the assistant stayed quiet until the answer in 34 of 36 sessions, against 12 of 36 without it. That older Hush asked for silence while working. Today's Hush does not, so expect short progress notes; the desktop app folds them away.
+In recorded test sessions (Claude Code, November 30, 2026), Opus 5.5 and Sonnet 5.5 ran 180 jobs against no plugin, Chisle, ponytail and caveman. Automatic checks graded each job, and blind reader sessions tested clarity.
 
-<p align="center"><img src="assets/hero.svg" alt="Words of play-by-play before the answer, one spike per session. Without Hush, 36 sessions average 15.4 words. With Hush, 36 sessions average 1.0 word." width="700"></p>
+On Opus 5.5, Hush passed 18 of 18 jobs, wrote 199 words (314 to 439 elsewhere) and cut bills ($0.260 vs $0.271). It led blind reader tests (100.0% and 94.4%) and linked files in 94% to 100% of answers (0% elsewhere).
 
-**Hush cost more.** The average bill per session was 8% higher. The current Hush is not measured yet. Results vary between runs.
+**Chisle cost less on Opus 5.5 ($0.225), and ponytail passed 18 of 18 at $0.097 on Sonnet 5.5 (Hush: 17 of 18, $0.100). Shorter answers kept 77.8% to 79.2% of detail items.**
 
-[Hush benchmarks](docs/knowledge/benchmarks.md) has every batch, the method and every place Hush loses.
+<p align="center"><img src="assets/hero.svg" alt="180 Claude Code sessions on Opus 5.5 and Sonnet 5.5. Compares Hush with ponytail, No plugin, Chisle and caveman on file links, clarity, words and cost." width="700"></p>
+
+Results vary between runs. [Hush benchmarks](docs/knowledge/benchmarks.md) holds every batch, method and loss.
 
 ## Good to know
 
-- **Short can skip a detail.** Ask for more when you need it, and check the result before you act on it.
-- **It does not save money.** Hush adds a little text to every request.
-- **The shape is asked for, not forced.** The assistant follows it most of the time, not always.
-- **It takes the one style slot.** To use another output style, turn Hush off.
+- **Savings come from noisy jobs.** Log trims lower Opus 5.5 bills, while quiet jobs pay a small voice cost.
+- **Short can skip secondary details.** Ask for depth when needed, or open linked files.
+- **The shape is requested, not forced.** The assistant follows it most times.
+- **It takes the one style slot.** Turn Hush off for another style.
 
 [Hush limits](docs/knowledge/limits.md) lists every limit in full.
 

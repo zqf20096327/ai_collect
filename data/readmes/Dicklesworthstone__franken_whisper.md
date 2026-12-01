@@ -363,8 +363,11 @@ cd franken_whisper
 # Existing mismatched sibling directories are never modified.
 scripts/prepare_release_siblings.sh
 
-# default CLI and library
-cargo build --locked --release --bins
+# Stable SIMD, using the pinned sibling checkouts
+cargo build --locked --release --bin fw
+
+# Optional std::simd implementation, using the repository's pinned nightly
+cargo "+$(cat scripts/nightly-toolchain)" build --locked --release --bin fw --features nightly-simd
 
 # with TUI support
 cargo build --release --features tui
@@ -372,18 +375,19 @@ cargo build --release --features tui
 
 The native engine always uses FrankenTorch CPU kernels. On macOS, large eligible
 matrix operations automatically use the target-gated Metal kernel when a Metal
-device is available; `FRANKEN_WHISPER_GPU=0` forces CPU execution. The only
-production Cargo feature is `tui`; `fj-oracle` enables a test-only FrankenJAX
-differential oracle and is not a runtime acceleration backend. The release
-profile uses `opt-level = 3`, full LTO, one codegen unit, `panic = "abort"`, and
+device is available; `FRANKEN_WHISPER_GPU=0` forces CPU execution. Audio preprocessing, the mel FFT and projection, and
+layer normalization use eight-lane `wide` vectors by default. The optional
+`nightly-simd` feature selects `std::simd` for those kernels. The `tui` feature
+enables the terminal UI and `fj-oracle` enables the FrankenJAX test oracle. The release
+profile uses `opt-level = 3`, full LTO, one codegen unit, `panic = "unwind"`, and
 stripped symbols.
 
 ### Prerequisites
 
-- **Rust nightly for source builds** (2024 edition; pinned via `rust-toolchain.toml`).
+- **Rust 1.95.0 or later** for the default source build. The checkout pins 1.95.0 for the CLI, Apple bindings, and serial WebAssembly builds. The optional `nightly-simd` backend and threaded WebAssembly build use the dated nightly in `scripts/nightly-toolchain`. The threaded build also needs that toolchain’s `rust-src` component.
 - **ALSA on Linux.** Version 0.10.0 adds native microphone capture through CPAL. Both Linux executables require the ALSA runtime library `libasound.so.2` at startup, including for file transcription. Install your distribution's ALSA runtime package before using a prebuilt release; source builds also require the ALSA development headers and `pkg-config`. The installer validates both executable names before replacing an existing installation and reports this prerequisite if executable validation fails.
 - **ffmpeg** (optional): needed for video files, exotic codecs `symphonia` cannot decode, batch `transcribe --mic`, and as the fallback live-capture backend when cpal cannot open the device. On Linux x86_64 it is auto-provisioned on first use unless `FRANKEN_WHISPER_AUTO_PROVISION_FFMPEG=0`.
-- **The two native default model packages.** The installer provisions them, or run `fw pull all`. Native Whisper uses the pinned `whisper-large-v3-turbo-f16-v1` GGML f16 release; native diarization uses the pinned four-lane `sortformer-v2.1-f32-v1` package. Both are hash-checked against compiled trust roots. No external backend binary is required for the default pipeline. The native engine's ggml parser accepts f32 and f16 `.bin` models (`hparams.ftype` 0/1); quantized ggml variants are rejected today and remain on the roadmap (see [`docs/PERF_LEDGER.md`](docs/PERF_LEDGER.md) for the measured f16 frontier).
+- **The two native default model packages.** The installer provisions them, or run `fw pull all`. Native Whisper uses the pinned `whisper-large-v3-turbo-f16-v1` GGML f16 release; native diarization uses the pinned four-lane `sortformer-v2.1-f32-v1` package. Both are hash-checked against compiled trust roots. No external backend binary is required for the default pipeline. For an operator-selected `--model` path or short name, native discovery and loading also accept GGML f32, f16, Q4_0, Q4_1, Q8_0, Q5_0, Q5_1, and Q2_K–Q6_K `.bin` files, including versioned quantization headers such as `2007` for Q8_0. On desktop, quantized weights can expand to f32 for inference; file-format support is not a speed, memory, or transcript-quality guarantee. The authenticated default stays f16 (see [`docs/native_engine_contract.md`](docs/native_engine_contract.md#13-model-file-formats) for the format contract and [`docs/PERF_LEDGER.md`](docs/PERF_LEDGER.md) for measured performance).
 - **The pinned ECAPA package** (only for `ecapa` or `ecapa-fused`): `ecapa_tdnn_voxceleb.safetensors`, SHA-256 `9276a840c52cdd2e9afb73cd87a38e15749e12bf494d3ca47b5bc162f237cbcc`, under `$FRANKEN_WHISPER_MODEL_DIR/aux/` or `~/.cache/franken_whisper/models/aux/`. The converted artifact is not published, so `scripts/fetch_aux_models.sh` prints the pinned conversion instructions and expected digest instead of downloading it.
 - **Bridge backend binaries** (optional explicit alternates):
   - `whisper-cli` (from whisper.cpp); override via `FRANKEN_WHISPER_WHISPER_CPP_BIN`
@@ -403,11 +407,11 @@ checkout.
 
 | Crate | Source | Purpose |
 |-------|--------|---------|
-| `asupersync` | crates.io `=0.5.0` | Cancel-correct orchestration primitives |
-| `franken-kernel` | crates.io `=0.5.0` | Budget, TraceId, time utilities |
-| `franken-evidence` | crates.io `=0.5.0` | Evidence ledger primitives |
-| `franken-decision` | crates.io `=0.5.0` | Decision contract framework |
-| `fsqlite` / `fsqlite-types` | crates.io `^0.4.0`; source path `../frankensqlite` | Pure-Rust SQLite persistence and value types |
+| `asupersync` | crates.io `=0.7.0` | Cancel-correct orchestration primitives |
+| `franken-kernel` | crates.io `=0.7.0` | Budget, TraceId, time utilities |
+| `franken-evidence` | crates.io `=0.7.0` | Evidence ledger primitives |
+| `franken-decision` | crates.io `=0.7.0` | Decision contract framework |
+| `fsqlite` / `fsqlite-types` | crates.io `^0.5.1`; source path `../frankensqlite` | Pure-Rust SQLite persistence and value types |
 | `ft-core` / `ft-kernel-cpu` | crates.io `0.1.0`; source path `../frankentorch` | Required tensor types and native Whisper CPU kernels |
 | `ft-kernel-metal` *(macOS)* | crates.io `0.1.0`; source path `../frankentorch` | Automatic Metal compute for eligible large operations |
 | `ftts-kernels` | crates.io `0.1`; source path `../frankentts` | Required FastEnhancer-S denoising kernels |
@@ -890,9 +894,9 @@ robot stream below. `--timeout` bounds each input separately, not the batch: an
 input that runs past it fails on its own and the next input starts with a fresh
 budget (wrap the command in `timeout(1)` for a whole-batch limit). A panic
 inside one input's run fails only that input, with `FW-CONTRACT-VIOLATION`, in
-both commands, in an unwinding build (debug builds, library use); the shipped
-release binary is built with `panic = "abort"`, so there a panic still ends the
-process. `fw robot run` accepts the same flags: each input's `run_start`,
+both commands, including the shipped release binary. The CLI requires panic
+unwinding so its recovery boundaries remain active; library embedders must also
+use unwinding to recover panics. `fw robot run` accepts the same flags: each input's `run_start`,
 `run_complete` and `run_error` carry `"batch":{"index","total","input"}`, and
 the stream ends with a `batch.complete` event, which carries
 `"code":"FW-BATCH-INCOMPLETE"` when an input failed. Ctrl+C stops the batch
@@ -919,6 +923,44 @@ accepted or rejected the same way everywhere; one file named twice (`a.wav`,
 `./a.wav`) is just a repeated input.
 
 ---
+
+### Custom vocabulary for domain phrases
+
+Native transcription and both live interfaces accept a bounded vocabulary
+without adding the phrases to the initial prompt or consuming its token budget:
+
+```bash
+fw transcribe --input interview.wav --custom-vocab 'Kubernetes,café,FrankenWhisper'
+fw transcribe --input first.wav --input second.wav --custom-vocab @domain-terms.txt
+fw robot listen --custom-vocab @domain-terms.txt --custom-vocab-bias 2
+fw tui listen --custom-vocab 'Kubernetes,FrankenWhisper'
+```
+
+An existing UTF-8 file is read once when the request or batch is prepared;
+`@FILE` makes a missing or unreadable file an error. Files accept one phrase
+per line, comma-separated fields, or both. CSV quotes preserve embedded commas
+and doubled quotes. Blank fields are ignored; duplicate phrases are collapsed.
+Limits are 512 phrases, 256 UTF-8 bytes per phrase, and 64 KiB of input.
+The source filename is not stored, but the parsed vocabulary is part of the
+persisted request unless `--no-persist` is set.
+
+`--custom-vocab-bias` defaults to 2 and accepts finite values from 0 through 5.
+The native decoder compiles phrases into model-specific BPE prefixes and boosts
+only continuations of a phrase prefix it has already emitted. Matching is
+case-sensitive and follows the bytes already emitted, including when the
+decoder splits a name or part number differently from the prompt tokenizer.
+For example, after emitting ` Em` it can favor `erson` to complete
+`Emerson`. Emitting the whole name in a single token receives no bonus.
+A whitespace-only prefix cannot start a boost.
+
+Timestamp and suppression rules retain priority, and the model's unbiased
+no-speech estimate gates the preference. Reported confidence and quality gates
+use unbiased model probabilities. The same configuration reaches greedy,
+sampling, and beam decoding, and both fast and quality live lanes. External
+subprocess backends return `FW-UNSUPPORTED` because they cannot honor this
+native logit control. Defaults remain unchanged when no vocabulary is supplied.
+Domain accuracy, silence behavior, and latency still require real-model corpus
+qualification; deterministic tests cover the matching and request contracts.
 
 ## YouTube Ingestion
 
@@ -1098,6 +1140,7 @@ speech_started ──► transcript.delta* ─────► utterance_end ─�
 - **`--policy alignatt` (default).** AlignAtt (Simul-Whisper / SimulStreaming): a segment commits once its tokens' alignment-head cross-attention sits at least `--alignatt-holdback-ms` (default 200 ms) behind the live audio edge. Mid-utterance deltas flow as soon as attention stops attending near the buffer edge. A quality gate holds all commits for steps with high no-speech probability or very low mean log-prob (counted in `policy_holdbacks`) so non-speech audio does not hallucinate committed text.
 - **`--policy endpoint-commit`.** Zero-intelligence baseline: mutable partials every step, one committed delta when the utterance closes. Kept forever as the latency harness's control arm.
 - **`--policy local-agreement`.** LocalAgreement-2 fallback (whisper_streaming, arXiv 2307.14743): commit only the segment-text prefix two consecutive decodes agree on. Model-agnostic insurance (needs no attention tap); never the default.
+- **`--policy local-agreement-word`.** Commit the words that two successive speech hypotheses share, even when their segment breaks differ. The live decoder computes DTW word ends for the audio cut and keeps the last word mutable. When word timings are unavailable, only complete agreed segments preceding the final segment can commit before the utterance closes.
 
 jfk-style single-sentence utterances close before policies can differ; continuous monologues (>12 s single utterance) are where AlignAtt separates from endpoint-commit.
 
@@ -1268,6 +1311,8 @@ franken_whisper transcribe [OPTIONS]
 | `--normalize-segment-text` | `false` | Opt in to rule-based segment-text normalization (sentence-casing + terminal periods); off by default so `segments[].text` stays byte-faithful to the transcript |
 | `--prompt <TEXT>` | — | Initial prompt to guide transcription style |
 | `--carry-initial-prompt` | `false` | Keep the prompt as a prefix of every 30 s window's context, not just the first |
+| `--custom-vocab <FILE_OR_CSV>` | — | Native phrase-continuation bias from a UTF-8 file (`@FILE` requires one) or comma-separated phrases; also supported by `robot listen` and `tui listen` |
+| `--custom-vocab-bias <F>` | 2 | Finite native continuation bias from 0 through 5; requires `--custom-vocab` and does not consume prompt context |
 
 **Audio Windowing (whisper.cpp):**
 
@@ -1499,68 +1544,4 @@ no-clobber rename is reported as
 `public_corpus.output_commit_uncertain`, because the final artifact may already
 exist and is not truncated. An ambiguous rename error uses the same
 commit-uncertain result and conservatively preserves the held inode; only an
-authoritative no-clobber conflict is treated as definitely pre-commit. Bundle
-and evidence files are each published
-atomically, but their two renames are not a cross-file transaction; successful
-evidence publication is the completion signal for the pair. A
-sidecar certification run uses `--stage certification` and must also supply
-`--locked-development-evidence <PATH>`; it evaluates the unfused baseline and
-only the single candidate selected by the exact locked development artifact.
-Both stages parse and hash the complete descriptor and audit its path-free
-cross-split metadata, but materialize WAV, RTTM, and optional word-annotation
-bytes only for the stage's selected split. Certification validates the retained
-development artifact's complete internal contract—including both calibration
-fingerprints and provenance, selected lane, recomputed gates/ranking/disposition,
-and result/accuracy hashes—then binds the current descriptor and protocol before
-opening held-out inputs. This validation does not refit calibration or replay
-development audio. Development and certification
-therefore create distinct split-specific bundle hashes; the shared descriptor
-and protocol hashes are the cross-stage lock.
-Source paths, filenames, recording/speaker identifiers, per-recording
-observations, feature values, audio, and transcripts never enter the aggregate
-study evidence.
-
-### `robot`
-
-Agent-first interface with structured NDJSON output and a stable schema contract.
-
-```bash
-# streaming transcription with stage events
-franken_whisper robot run [TRANSCRIBE_OPTIONS]
-
-# live microphone / pipe streaming (see "Real-Time Streaming" section)
-franken_whisper robot listen [--source mic|stdin-pcm|file-replay ...]
-
-# emit the full JSON schema for every event type
-franken_whisper robot schema
-
-# discover backends and capabilities
-franken_whisper robot backends
-
-# system health diagnostics (backends, ffmpeg, database, resources)
-franken_whisper robot health
-
-# query routing decision history
-franken_whisper robot routing-history [--run-id <ID>] [--limit 20]
-```
-
-**Robot Event Catalog (schema `1.1.0`; the six core `listen.*` / speech-lifecycle events and the optional adaptive-controller event are additive members of the same contract):**
-
-| Event | Description |
-|-------|-------------|
-| `run_start` | Request accepted, pipeline starting |
-| `stage` | Pipeline stage progress (sequenced, timestamped) |
-| `run_complete` | Transcription finished with full result |
-| `run_error` | Pipeline failed with structured error code |
-| `backends.discovery` | Backend availability + per-backend capabilities |
-| `routing_decision` | Backend routing decision: chosen action, calibration score, e-process, fallback state, recommended order |
-| `health.report` | System health (backend / ffmpeg / DB / resource status) |
-| `transcript.partial` | Speculative fast-model partial transcript (immediate) |
-| `transcript.confirm` | Quality model confirms partial (drift within tolerance) |
-| `transcript.retract` | Quality model retracts partial (drift exceeds tolerance) |
-| `transcript.correct` | Quality model correction with corrected segments |
-| `transcript.speculation_stats` | Aggregate speculation pipeline statistics |
-| `listen.session_start` | Live session configuration echo (additive 1.1.0 family; a session never emits `run_start`/`run_complete`) |
-| `speech_started` | VAD opened an utterance (`utterance_id` from 1, never nested) |
-| `transcript.delta` | Append-only committed text for the live driver (concatenating deltas = the utterance transcript) |
-| `utteranc
+authoritative no-clobber conflict is trea

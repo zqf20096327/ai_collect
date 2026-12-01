@@ -179,7 +179,7 @@ For streaming the tokens simply add to the request body `stream: true`.
 | `GET /v1/videos/:id`                            | Poll a video generation job. The id returned by `POST /v1/videos` carries the provider (`elevenlabs:gen_abc123`) and must be sent back verbatim                                                                                                                                                                                                                      |
 | `GET /v1/videos/:id/content`                    | Download the rendered video once the job is `completed`, 404 before that                                                                                                                                                                                                                                                                                             |
 | `POST /v1/metrics`                              | OTLP metrics push. Needs `TELEMETRY_ENABLED` + `TELEMETRY_METRICS_PUSH_ENABLED`                                                                                                                                                                                                                                                                                      |
-| `ANY /proxy/:provider/*path`                    | Passthrough to a provider's native API with the API key injected                                                                                                                                                                                                                                                                                                     |
+| `ANY /proxy/:provider/*path`                    | Passthrough to a provider's native API with the API key injected. Only `Content-Type`, `Accept`, `Accept-Encoding`, `Content-Length` and `User-Agent` are forwarded from the client - `Cookie`, `X-Forwarded-*` and any other header are dropped                                                                                                                     |
 
 All `/v1` endpoints resolve the provider from the `provider/model` prefix, or
 from an explicit `?provider=` query parameter.
@@ -238,8 +238,9 @@ model is synthesized by the gateway itself via llama.cpp's `llama-tts`
 (one-shot, WAV output, supports `reference_audio` voice cloning). With
 `AUDIO_LOCAL_AUTO_DOWNLOAD=true` (default) the binary and GGUF models are
 fetched in the background at startup into the shared `~/.infer` cache
-(`~/.infer/models/tts`, `~/.infer/bin/tools`) - the binary is re-downloaded when
-a newer release supersedes it - requests answer `503` with `Retry-After` until
+(`~/.infer/models/tts`, `~/.infer/bin/tools`) - the binary is pinned to one
+release and sha256 in the gateway source and is replaced only when the cached
+copy does not match that pin - requests answer `503` with `Retry-After` until
 assets are ready:
 
 ```bash
@@ -249,6 +250,13 @@ curl -X POST http://localhost:8080/v1/audio/speech \
     "input": "Ahoy! Welcome aboard the Inference Gateway."
   }' -o speech.wav
 ```
+
+> **Containers**: the published image runs as the distroless `nonroot` user
+> (uid/gid `65532`) with `HOME=/home/nonroot`. The local TTS and lip-sync
+> caches (`~/.infer`) need that `HOME` to be writable when `AUDIO_ENABLED` or
+> `VIDEOS_ENABLED` is on. With `readOnlyRootFilesystem`, mount a volume such as
+> an `emptyDir` at `/home/nonroot` (or point `HOME` at a writable path owned by
+> uid `65532`).
 
 ## Installation
 
@@ -294,9 +302,28 @@ curl -fsSL https://raw.githubusercontent.com/inference-gateway/inference-gateway
 **What the script does:**
 
 - Automatically detects your operating system (Linux/macOS) and architecture (x86_64/arm64/armv7)
-- Downloads the appropriate binary from GitHub releases
+- Downloads the appropriate binary and `checksums.txt` from GitHub releases
+- Verifies the `checksums.txt` Sigstore signature with `cosign` when it is installed (and warns when it is not)
+- Refuses to install when the archive's sha256 does not match `checksums.txt`
 - Extracts and installs to `/usr/local/bin` (or custom directory)
 - Verifies the installation
+
+**Verifying a release manually:**
+
+If you prefer not to pipe a script to bash, download the archive, `checksums.txt` and
+`checksums.txt.sigstore.json` from the
+[release page](https://github.com/inference-gateway/inference-gateway/releases)
+and verify them yourself:
+
+```bash
+cosign verify-blob \
+  --bundle checksums.txt.sigstore.json \
+  --certificate-identity-regexp '^https://github\.com/inference-gateway/inference-gateway/\.github/workflows/release\.yml@' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  checksums.txt
+
+sha256sum -c --ignore-missing checksums.txt  # macOS: shasum -a 256 -c --ignore-missing checksums.txt
+```
 
 > **Windows users**: The install script is a bash script and does not run on Windows
 > natively. Download the Windows binary (`.zip`) directly from the
@@ -621,6 +648,7 @@ metrics. The `a2a_*` series carry only their own labels, listed below.
 | Metric                                                | Type      | Description                                                              |
 | ----------------------------------------------------- | --------- | ------------------------------------------------------------------------ |
 | `gen_ai_client_token_usage`                           | Histogram | Token usage - `gen_ai_token_type` is `input` or `output`                 |
+| `inference_gateway_cost_usd_total`                    | Counter   | Estimated cost in USD - `gen_ai_token_type` is `input` or `output`       |
 | `gen_ai_server_request_duration_seconds`              | Histogram | End-to-end request duration in seconds - `error_type` set only on errors |
 | `gen_ai_execute_tool_duration_seconds`                | Histogram | Tool execution duration in seconds (fed via the push endpoint)           |
 | `gen_ai_client_operation_duration_seconds`            | Histogram | Client-side operation duration (push-only)                               |
@@ -635,8 +663,19 @@ metrics. The `a2a_*` series carry only their own labels, listed below.
 tool metrics add `gen_ai_tool_type` and `gen_ai_tool_name` - token usage adds `gen_ai_token_type` -
 `error_type` (HTTP status string) is present only on errors. `gen_ai_operation_name` is set on the
 token usage and request duration metrics, but not on `inference_gateway_tool_calls_total` or
-`inference_gateway_guardrails_total`. Gateway-recorded series use `team="unknown"` - pushed series
-take the client-supplied `team` attribute.
+`inference_gateway_guardrails_total`. Gateway-recorded series take `team` from the caller's verified
+bearer token: `TELEMETRY_TEAM_FROM_CLAIM` names the claim to read, so one gateway serves many teams and
+each request is labelled with its own. With `TELEMETRY_TEAM_FROM_CLAIM=team` and an identity provider
+that puts `"team": "platform"` into Alice's token and `"team": "data"` into Bob's, their requests land
+under `team="platform"` and `team="data"`. It requires `AUTH_ENABLED` - when it is unset, auth is off,
+or the token lacks the claim or carries a non-string one such as a `groups` array, the request records
+`team="unknown"`. Pushed series take the client-supplied `team` attribute.
+
+`inference_gateway_cost_usd_total` prices each `/v1/chat/completions` response's token usage at the
+model's per-token rates from the bundled models.dev table (`providers/modelsdev/models.json`). Cached
+prompt tokens are priced at the cache-read rate when one is published. Models without a USD per-token
+price - unknown or local models, and subscription-gated models - record no cost, and the estimate
+can drift from the provider's invoice when list prices change between table syncs.
 
 `inference_gateway_guardrails_total` carries `guardrail_phase`, `guardrail_action`, `guardrail_path`,
 `source` and `team`, plus `gen_ai_request_model` when the model is known - it has no
@@ -649,6 +688,12 @@ Tool calls executed by the MCP agent loop and by `POST /mcp` are counted with em
 ```promql
 # Input tokens used by OpenAI models in the last hour
 sum(increase(gen_ai_client_token_usage_sum{gen_ai_provider_name="openai", gen_ai_token_type="input"}[1h])) by (gen_ai_request_model)
+
+# Estimated spend per model in the last 24 hours (USD)
+sum(increase(inference_gateway_cost_usd_total[24h])) by (gen_ai_request_model)
+
+# Estimated spend per team in the last 24 hours (USD) - needs TELEMETRY_TEAM_FROM_CLAIM
+sum(increase(inference_gateway_cost_usd_total[24h])) by (team)
 
 # 95th percentile request latency by provider (seconds)
 histogram_quantile(0.95, sum(rate(gen_ai_server_request_duration_seconds_bucket{gen_ai_provider_name=~"openai|anthropic"}[5m])) by (gen_ai_provider_name, le))

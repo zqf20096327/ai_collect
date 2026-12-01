@@ -10,22 +10,24 @@
 
 </div>
 
-**emmtrix ONNX-to-C Code Generator (emx-onnx-cgen)** compiles ONNX models to portable, deterministic C code for deeply embedded systems. The generated code runs without operating-system services or external runtimes and can be generated fully allocation-free, making it suitable for safety-critical and resource-constrained targets.
+**emmtrix ONNX-to-C Code Generator (emx-onnx-cgen)** compiles ONNX models to portable, deterministic C code: from tiny networks for deeply embedded systems up to **small language models (SLMs) in the billion-parameter range**. The generated code runs without operating-system services or external runtimes and can be generated fully allocation-free (large models such as SLMs keep their buffers on the heap, allocated once at load time), making it suitable for safety-critical and resource-constrained targets. Language models keep their KV cache in persistent state buffers across calls, with a bounded context and a runtime sequence length for prefill and decode.
 
 It now targets **full standard ONNX opset 26 support** based on **ONNX v1.21.0** and supports **nearly all microsoft ONNX operators** based on **ONNX Runtime 1.27.0**.
 
 Key characteristics:
 
-- **Static, compile-time known memory layout** for parameters, activations, and temporaries — every buffer size is known when the code is generated; only the default heap storage of large temporaries needs an allocator (`--large-temp-storage static` or `static-pool` avoids it for static shapes)
-- **Large temporaries off the stack**: temporaries above 1024 bytes are heap-allocated right before their first use and freed right after their last one, so only the temporaries alive at the same time take memory. `--large-temp-storage static` gives allocation-free code for static shapes instead (fixed-size temporaries become `static`), and `static-pool` does so with temporaries whose uses do not overlap sharing memory; `--large-temp-threshold 0`, or compiling the generated code with `-DEMX_LARGE_TEMPS_ON_STACK`, keeps all of them on the stack
+- **Static, compile-time known memory layout** for parameters, activations, and temporaries — every buffer size is known when the code is generated; by default no allocator is needed (`--large-temp-storage auto-pool`), as long as every runtime dimension has an `--input-dim NAME<=N` bound and the temporaries' pool stays below 1 GiB
+- **Large temporaries off the stack**: temporaries above 1024 bytes share one pool at offsets planned at generation time, a `static` array below 1 GiB and a heap buffer from `<model>_load()` above; temporaries whose uses do not overlap share memory, and runtime-sized ones take the room of their `--input-dim` bounds. `--large-temp-storage malloc-scoped` allocates each one on the heap right before its first use and frees it right after its last one instead; `--large-temp-threshold 0`, or compiling the generated code with `-DEMX_LARGE_TEMPS_ON_STACK`, keeps all of them on the stack
+- **Memory report**: `compile` and `verify` print, and the header comment of the generated C file lists, the memory of the weights, the state arrays and the temporaries (heap peak, static, stack) and their total; runtime-sized buffers are counted at the `--input-dim NAME<=N` bounds (see [`docs/output-format.md`](docs/output-format.md))
 - **Deterministic control flow** (explicit loops, no hidden dispatch or callbacks)
 - **No OS dependencies**, using only standard C headers (for example, `stdint.h` and `stddef.h`)
-- **Single-threaded, non-reentrant execution model**: sequence temporaries, Tokenizer buffers, state arrays and, with `--large-temp-storage static` or `static-pool`, large temporaries have `static` storage (with `malloc-pool`, the pool is global as well), so a model function must not be entered again while a call of it is running (threads, interrupts, recursion). Calls of different models are independent. Weights loaded with `<model>_load()` must be loaded before the first call
+- **Single-threaded, non-reentrant execution model**: sequence temporaries, Tokenizer buffers, state arrays and, by default (`--large-temp-storage auto-pool`) and with `static-pool` or `static`, large temporaries have `static` storage (with `malloc-pool`, and with `auto-pool` from 1 GiB on, the pool is global as well), so a model function must not be entered again while a call of it is running (threads, interrupts, recursion). Calls of different models are independent. Weights loaded with `<model>_load()` must be loaded before the first call
 - **Bitwise-stable code generation** for reproducible builds
 - **Readable, auditable C code** suitable for certification and code reviews
 - **Generated C output format spec:** [`docs/output-format.md`](docs/output-format.md)
 - **Operator-specific implementation notes:** [`docs/operator-notes.md`](docs/operator-notes.md)
-- Designed for **bare-metal and RTOS-based systems**
+- Designed for **bare-metal and RTOS-based systems**, up to **embedded Linux and edge devices running SLMs**
+- **Language models**: the KV cache (and recurrent state such as convolution or Mamba states) is one persistent buffer per input/output pair (`--state-pair`), sized for a bounded context and filled one call at a time; prefill and decode run on a runtime sequence length; weights and state go to the heap by themselves once the static data reaches 1 GiB (`--weight-storage auto`, `--state-storage auto`). See [Persistent state (KV cache)](#persistent-state-kv-cache)
 
 Current coverage highlights:
 
@@ -34,6 +36,7 @@ Current coverage highlights:
 - **> 99%** official ONNX backend model coverage in [`ONNX_SUPPORT.md`](ONNX_SUPPORT.md)
 - **> 99%** ONNX Runtime-derived artifact coverage in [`ONNX_SUPPORT.md`](ONNX_SUPPORT.md)
 - Listed on the official [ONNX Backend Scoreboard](https://onnx.ai/backend-scoreboard/)
+- **Ten SLMs from 270M to 1.2B parameters** compile end to end and are checked against ONNX Runtime: Qwen2.5, Qwen3, SmolLM2, Gemma 3, ERNIE 4.5, LFM2, Granite 4.0 H, TinyLlama and Llama 3.2, as 8-bit quantized exports with attention, convolution and Mamba layers (see the [model zoo](model-zoo/llms/README.md))
 
 For PyTorch models, see the related project [`emx-pytorch-cgen`](https://github.com/emmtrix/emx-pytorch-cgen).
 
@@ -43,7 +46,8 @@ For PyTorch models, see the related project [`emx-pytorch-cgen`](https://github.
 - Deterministic and reproducible C code generation.
 - Clean, pass-based compiler architecture (import → normalize → optimize → lower → emit).
 - Minimal C runtime with explicit, predictable data movement.
-- Serve as the correctness-first ONNX front end for the [emmtrix Edge AI Compiler](https://www.emmtrix.com/tools/emmtrix-edge-ai-compiler), which takes this C code and optimizes it for a concrete target (see [Usage Scenario 3](#3-target-optimized-code-generation-with-the-emmtrix-edge-ai-compiler)).
+- Scale from microcontroller networks to small language models in the billion-parameter range with the same guarantees: explicit memory, deterministic code, ONNX Runtime parity.
+- Serve as the correctness-first ONNX front end for the [emmtrix Edge AI Compiler](https://www.emmtrix.com/tools/emmtrix-edge-ai-compiler), which takes this C code and optimizes it for a concrete target (see [Usage Scenario 4](#4-target-optimized-code-generation-with-the-emmtrix-edge-ai-compiler)).
 
 ## Non-goals
 
@@ -60,6 +64,7 @@ For PyTorch models, see the related project [`emx-pytorch-cgen`](https://github.
 - Full standard ONNX opset 26 support on top of ONNX v1.21.0.
 - Auto-generated operator and model coverage tracking (see [`SUPPORT_OPS.md`](SUPPORT_OPS.md), [`ONNX_SUPPORT.md`](ONNX_SUPPORT.md), and [`ONNX_ERRORS.md`](ONNX_ERRORS.md)).
 - Broad support for ONNX Runtime test artifacts beyond the core standard operator set.
+- Model zoo of ten SLMs from Hugging Face (Qwen, Llama, Gemma, Granite, LFM2, ...): [`model-zoo/llms/`](model-zoo/llms/README.md) downloads each at a pinned revision and compiles it with one command, up to its full context.
 - Supported data types:
   - `bfloat16`, `float16`, `float`, `double`
   - `float8e4m3fn`, `float8e4m3fnuz`, `float8e5m2`, `float8e5m2fnuz`, `float8e8m0` (stored as `uint8_t` with manual conversion to/from `float`)
@@ -83,7 +88,7 @@ Typical characteristics:
 
 * No file system or OS required.
 * All weights stored as `static const` arrays in flash/ROM.
-* Deterministic memory usage, with no runtime allocation for static shapes when requested (`--large-temp-storage static` or `static-pool` makes large temporaries `static`; `--large-temp-threshold 0` or defining `EMX_LARGE_TEMPS_ON_STACK` keeps them on the stack).
+* Deterministic memory usage, with no runtime allocation by default for static shapes and bounded runtime dimensions (large temporaries share one `static` pool; `--large-temp-threshold 0` or defining `EMX_LARGE_TEMPS_ON_STACK` keeps them on the stack).
 * Suitable for:
   * Microcontrollers
   * Safety-critical firmware
@@ -107,9 +112,34 @@ Typical characteristics:
 
 This scenario is enabled automatically once the cumulative weight size exceeds `--large-weight-threshold` (default: 102400 bytes).
 
-### 3. Target-Optimized Code Generation with the emmtrix Edge AI Compiler
+### 3. Small Language Models on Edge Devices
 
-In both of the above scenarios, the generated C code can serve as **input to the
+Small language models (SLMs), with up to a few billion parameters, compile to the same kind of C
+code: a model function per step, the weights in a `.bin` file loaded by `<model>_load()`, and
+the KV cache in persistent state buffers that stay valid between calls.
+
+Tested are SLMs from 270M to 1.2B parameters (see the [model zoo](model-zoo/llms/README.md)).
+Larger models are likely to work as well but are untested.
+
+Typical characteristics:
+
+* One call per token (decode) or per chunk of tokens (prefill, `--input-dim "sequence_length<=64"`).
+* The context is a compile-time bound (`--input-dim "past_sequence_length<=N"`); all buffers
+  are sized for it, so memory use is known before the first token.
+* Once weights, static temporaries and state reach 1 GiB, the weights and the state (KV cache and recurrent
+  states) go to the heap (`--weight-storage auto` and `--state-storage auto`, the defaults) and are allocated
+  once by `<model>_load()`; `<model>_state_reset()` starts a new conversation.
+* 8-bit quantized exports (`MatMulInteger`, `MatMulNBits`, `GatherBlockQuantized`) and
+  ONNX Runtime contrib attention (`GroupQueryAttention`, `RotaryEmbedding`) are supported.
+* Suitable for:
+  * Embedded Linux and edge devices with on-device assistants or command interfaces
+  * Hosts that need a self-contained, auditable C implementation of a language model
+
+The [model zoo](model-zoo/llms/README.md) lists the tested models and their compile arguments.
+
+### 4. Target-Optimized Code Generation with the emmtrix Edge AI Compiler
+
+In all of the above scenarios, the generated C code can serve as **input to the
 [emmtrix Edge AI Compiler](https://www.emmtrix.com/tools/emmtrix-edge-ai-compiler)**, our
 source-to-source compiler that specializes portable C for a concrete embedded target while
 preserving functional correctness.
@@ -267,16 +297,20 @@ These options are accepted by both `compile` and `verify`:
 - `--verbose` / `-v`: Enable verbose logging (includes codegen timing).
 - `--truncate-weights-after`: Truncate inline weight initializers after `N` values and insert `...` placeholders.
 - `--large-weight-threshold`: Store weights in a binary file once the cumulative byte size exceeds this threshold (default: `102400`; set to `0` to disable).
+- `--weight-storage`: Storage of the weights in the binary file: `auto` (default), `static` (global arrays) or `malloc` (global pointers to heap buffers that `<model>_load()` allocates and fills and `<model>_unload()` frees, for weights above the 2 GB of static data a Windows executable can hold). `auto` is `static`, or `malloc` once the static data (weights, static temporaries and state) reaches 1 GiB. Weights written into the C source stay `const` arrays. Heap weights exist only after `<model>_load()`; without it the model function returns without computing.
 - `--large-temp-threshold`: Move buffers larger than this byte threshold off the stack: model temporaries are heap-allocated (via `malloc`/`free`) or, with `--large-temp-storage static` or `static-pool`, `static` if their size is fixed; sequence temporaries and testbench input/output buffers become `static`; smaller buffers stay on the stack (default: `1024`; set to `0` to keep all buffers on the stack). The generated code keeps the stack variant of every such buffer behind `#ifdef EMX_LARGE_TEMPS_ON_STACK`, so compiling it with `-DEMX_LARGE_TEMPS_ON_STACK` has the same effect as `--large-temp-threshold 0`.
-- `--large-temp-storage`: Storage of fixed-size model temporaries above `--large-temp-threshold`: `malloc-scoped` (default; every heap temporary, runtime-sized ones included, is allocated right before its first use and freed right after its last one, so the peak is the largest set of temporaries alive at the same time), `malloc` (all of them allocated at the start of every call and released before it returns, so the peak is their sum), `malloc-pool` (one pool, allocated once by `<model>_load()` and freed by `<model>_unload()`; fixed-size temporaries are pointers to offsets in it planned at generation time, and temporaries whose uses do not overlap share memory; runtime-sized ones are handled as in `malloc-scoped`), `static` (reserved for the whole program run, no allocator needed for static shapes) or `static-pool` (like `malloc-pool`, but the pool is a `static` array reserved for the whole program run, so no allocator is needed for static shapes). See `tests/golden/large_temp_<storage>_model.c` for the same model in each storage. Runtime-sized temporaries always use `malloc`; sequence temporaries and testbench buffers stay `static`.
-- `--restrict-arrays` / `--no-restrict-arrays`: Enable or disable `restrict` qualifiers on generated array parameters.
+- `--large-temp-storage`: Storage of model temporaries above `--large-temp-threshold`: `auto-pool` (default; `static-pool`, or `malloc-pool` when the pool reaches 1 GiB, so that large models need no gigabytes of static data; `<model>_unload()` exists either way), `static-pool` (one `static` array reserved for the whole program run, no allocator; temporaries are pointers to offsets in it planned at generation time, temporaries whose uses do not overlap share memory, and a runtime-sized one gets the room of its `--input-dim NAME<=N` bounds), `malloc-pool` (the same pool, allocated once by `<model>_load()` and freed by `<model>_unload()`), `malloc-scoped` (every temporary is allocated right before its first use and freed right after its last one, so the peak is the largest set of temporaries alive at the same time), `malloc` (all of them allocated at the start of every call and released before it returns, so the peak is their sum) or `static` (one `static` array each, no allocator needed for static shapes). See `tests/golden/large_temp_<storage>_model.c` for the same model in each storage. Outside the pools, runtime-sized temporaries above the threshold use `malloc`, measured at their `--input-dim NAME<=N` bounds; without a bound their size is unknown and they always do (with `--large-temp-threshold 0` they stay on the stack as VLAs). Sequence temporaries and testbench buffers stay `static`.
+- `--restrict-arrays` / `--no-restrict-arrays`: Enable or disable `restrict` qualifiers on generated array parameters. What `restrict` promises, what it is worth (about 5x in one TinyLlama decode measurement with gcc; some compilers ignore it) and which compilers act on it: [The restrict Keyword](https://www.emmtrix.com/wiki/The_restrict_Keyword) (emmtrix Wiki).
+- `--share-node-functions identical|off`: `identical` (default) lets nodes whose kernel code is the same (apart from the node comment and the function name) call one shared node function, `off` emits one function per node. See [`docs/node-functions.md`](docs/node-functions.md).
+- `--inline-node-functions auto|always|none|noinline`: whether the node functions are declared `inline` (`always`), without an inline specifier (`none`, the compiler decides) or with `EMX_NOINLINE`, the compiler's noinline attribute (`noinline`), so that gcc does not merge all kernels of a large model into one huge model function. `auto` (default) is `always` below 1000 nodes (the ops of the lowered model, after constant folding and inlined subgraphs) and `noinline` from there on. See [`docs/node-functions.md`](docs/node-functions.md).
 - `--fp32-accumulation-strategy`: Accumulation strategy for float32 inputs (`simple` uses float32, `fp64` uses double; default: `simple`).
 - `--fp16-accumulation-strategy`: Accumulation strategy for float16 inputs (`simple` uses float16, `fp32` uses float; default: `fp32`).
-- `--explicit-padding`: Move the padding of `Conv`, `FusedConv`, `ConvInteger` and `QLinearConv` into an explicit `Pad` in front of the operator, so that the convolution kernel runs on the padded tensor without a bounds check in its innermost loop. The generated code is usually faster (compilers unroll and vectorize the kernel), at the cost of one additional temporary per padded convolution (default: disabled).
+- `--explicit-padding off|internal|all`: Move the padding of `Conv`, `FusedConv`, `ConvInteger` and `QLinearConv` into an explicit `Pad` in front of the operator, so that the convolution kernel runs on the padded tensor without a bounds check in its innermost loop. The generated code is usually faster (compilers unroll and vectorize the kernel), at the cost of one additional temporary per padded convolution. `all` does this for every padded convolution, `internal` only for convolutions whose input the model computes: the padded copy of a graph input is an extra buffer that no later step can avoid, since the caller owns the input. `off` keeps the padding (default).
 - `--replicate-ort-bugs`: Compatibility switch for verification/debugging. Enables emulation of known behavior differences of the ONNX Runtime version pinned in `requirements-ci.txt`.
 - `--sequence-element-shape`: Declare rank and per-axis maxima for sequence inputs with variable element shapes.
 - `--image-decoder-libs`: Comma-separated priority list of decoding libraries backing the `ImageDecoder` operator (default: `stb`). The generated C code detects the image format at runtime via magic bytes and dispatches to the decoder assigned to that format; the first listed library that supports a format wins. Known libraries: `stb` (bundled `stb_image.h`, emitted next to the generated C file; supports `bmp`, `jpeg`, `png`, `pnm`), `libjpeg-turbo` (`jpeg`, bit-exact with the ONNX reference outputs — stb's JPEG decoder is not), `libwebp` (`webp`), `libtiff` (`tiff`), and `openjpeg` (`jpeg2000`). Non-stb libraries require their system development packages and add linker flags to the build (for example `-ljpeg`); `verify` applies them automatically, `compile` reports them. Inputs in a format without a configured decoder produce a zero-filled output tensor at runtime.
-- `--input-dim`: Pin a dynamic input dimension to a fixed value so the generated code uses a static array extent instead of a runtime parameter. Repeatable. Use a dim-parameter name (`--input-dim batch=1`) to fix every axis carrying that name across the graph, or an input position (`--input-dim images:0=1`) to fix a single axis. `--input-dim NAME<=N` keeps a dimension dynamic but declares an upper bound (see [Dynamic shapes](#dynamic-shapes-and-shape-inference-failures)). `--input-dim NAME=EXPRESSION` states that a dimension is an expression of other dynamic input dimensions, e.g. `--input-dim total_sequence_length=past_sequence_length+1` for an ORT GenAI decode step; every axis with that name gets the expression. The CLI prints the model's dynamic input dimensions as part of the model report; a fixed dimension is shown inline as `in0[0]=batch -> 4`.
+- `--input-value NAME=VALUE`: Pin a graph input to a constant (a number, or `[v0,v1,...]` for a static shape), e.g. `--input-value num_logits_to_keep=1` for LFM2, whose logits are sliced by that value. The input gets the value as its ONNX default, so the model function no longer takes it and shapes that depend on it become static; dims named after a pinned integer scalar take its value. `verify` checks that the test data holds the same value. Repeatable.
+- `--input-dim`: Pin a dynamic input dimension to a fixed value so the generated code uses a static array extent instead of a runtime parameter. Repeatable. Use a dim-parameter name (`--input-dim batch=1`) to fix every axis carrying that name across the graph, or an input position (`--input-dim images:0=1`) to fix a single axis. `--input-dim NAME<=N` keeps a dimension dynamic but declares an upper bound (see [Dynamic shapes](#dynamic-shapes-and-shape-inference-failures)). `--input-dim NAME>=N` or `--input-dim N<=NAME<=M` adds a lower bound (e.g. `1<=sequence_length<=64`, so that `hidden[:, -1:]` of a prefill has length 1); the model function returns early below it. `--input-dim NAME=EXPRESSION` states that a dimension is an expression of other dynamic input dimensions, e.g. `--input-dim total_sequence_length=past_sequence_length+1` for an ORT GenAI decode step, or just another dim name (`total_sequence_length=sequence_length` for a prompt without past); every axis with that name gets the expression. The CLI prints the model's dynamic input dimensions as part of the model report; a fixed dimension is shown inline as `in0[0]=batch -> 4`.
 
   Pinning happens immediately after the model is loaded and **before shape inference**, so the fixed value propagates through the rest of the graph. This has three consequences worth knowing:
 
@@ -284,9 +318,9 @@ These options are accepted by both `compile` and `verify`:
   - **Resolving dynamic-shape problems:** if a model otherwise fails to generate static C because an input dimension is symbolic or unknown (`tensor 'X' has dynamic dimensions`), pinning that input makes it concrete and lets shape inference derive the dependent intermediate and output shapes. (This only helps for dimensions *derived from the input dimension*; shapes computed from runtime tensor *values*, e.g. `AffineGrid`'s `size`, are recovered separately and are unaffected by `--input-dim`.)
   - **Possible inconsistencies:** `--input-dim` only checks that the target is a dynamic input dimension; it does not validate that the chosen value is consistent with the rest of the graph. Contradictory or partial pinning can therefore make a model that previously stayed dynamic fail during shape inference or lowering — for example pinning two operands of an `Add` to incompatible extents (`--input-dim a:0=3 --input-dim b:0=5` → "Broadcasting mismatch"), or pinning only one of two axes that an operator requires to be equal. Such failures are reported as a normal error, not a crash. Named `dim_param`s are always pinned graph-wide, so `--input-dim batch=N` stays consistent by construction; the risk is mainly with the positional form on unnamed (`?`) axes.
 
-- `--state-pair INPUT=OUTPUT`: Short-circuit a graph input with a graph output of the same shape and dtype, e.g. a KV cache (`--state-pair past_k_0=new_k_0`). A cache that grows by `Concat` or `com.microsoft.GroupQueryAttention` (`past[..., n, ...] -> present[..., n + 1, ...]`, or `n + s` for a prefill with `--input-dim s<=S`) is supported too when `n` has an upper bound (`--input-dim n<=N`); its buffer then has capacity `N + 1` (`N + S`). Repeatable or comma-separated; replaces the pairs from the model metadata key `emx_onnx_cgen.state_pairs` (same syntax). See [Persistent state (KV cache)](#persistent-state-kv-cache).
+- `--state-pair INPUT=OUTPUT`: Short-circuit a graph input with a graph output of the same shape and dtype, e.g. a KV cache (`--state-pair past_k_0=new_k_0`). A cache that grows by `Concat` or `com.microsoft.GroupQueryAttention` (`past[..., n, ...] -> present[..., n + 1, ...]`, or `n + s` for a prefill with `--input-dim s<=S`) is supported too when `n` has an upper bound (`--input-dim n<=N`); its buffer then has capacity `N + 1` (`N + S`). Repeatable or comma-separated. A pair with `*` is a pattern: `--state-pair "past_key_values.*=present.*"` pairs every graph input that matches with the output that gets the same `*` parts (each `*` matches one or more characters, also dots; `*` is reserved for patterns, a tensor name with a literal `*` cannot be paired), in graph input order. Replaces the pairs from the model metadata key `emx_onnx_cgen.state_pairs` (same syntax). See [Persistent state (KV cache)](#persistent-state-kv-cache).
 - `--no-state-pairs`: Ignore the state pairs declared in the model metadata and keep separate input/output buffers.
-- `--state-storage`: Storage of the state arrays: `static` (default; global arrays) or `malloc` (global pointers to zeroed heap buffers that `<model>_load()` allocates and `<model>_unload()` frees, for states too large for static data, e.g. a KV cache above the 2 GB a Windows executable can hold). See [Persistent state (KV cache)](#persistent-state-kv-cache).
+- `--state-storage`: Storage of the state arrays: `auto` (default), `static` (global arrays) or `malloc` (global pointers to zeroed heap buffers that `<model>_load()` allocates and `<model>_unload()` frees, for states too large for static data, e.g. a KV cache above the 2 GB a Windows executable can hold). `auto` is `static`, or `malloc` once the static data (weights, static temporaries and state) reaches 1 GiB. Heap state exists only after `<model>_load()`; without it the model function returns without computing, also for a model without a weight file. See [Persistent state (KV cache)](#persistent-state-kv-cache).
 - `--state-steps`: Number of consecutive model calls the testbench of a model with state pairs runs (default: `3`). Only affects the testbench.
 
 ### Persistent state (KV cache)
@@ -317,7 +351,7 @@ the Qwen2.5 ONNX exports) gets a buffer with a fixed capacity on the growing
 axis; give the length an upper bound:
 
 ```bash
-emx-onnx-cgen compile model.onnx --input-dim batch_size=1 --input-dim sequence_length=1   --input-dim "past_sequence_length<=255"   --state-pair past_key_values.0.key=present.0.key ...
+emx-onnx-cgen compile model.onnx --input-dim batch_size=1 --input-dim sequence_length=1   --input-dim "past_sequence_length<=255"   --state-pair "past_key_values.*=present.*"
 ```
 
 The caller passes the current length (`int past_sequence_length`) as before;
@@ -329,7 +363,7 @@ ORT GenAI exports (e.g. `onnx-community/Qwen3-0.6B-ONNX`) append in
 state that it is the past length plus the new token:
 
 ```bash
-emx-onnx-cgen compile model.onnx --input-dim batch_size=1 --input-dim sequence_length=1   --input-dim "past_sequence_length<=255"   --input-dim "total_sequence_length=past_sequence_length+1"   --state-pair past_key_values.0.key=present.0.key ...
+emx-onnx-cgen compile model.onnx --input-dim batch_size=1 --input-dim sequence_length=1   --input-dim "past_sequence_length<=255"   --input-dim "total_sequence_length=past_sequence_length+1"   --state-pair "past_key_values.*=present.*"
 ```
 
 For a prefill (several prompt tokens per call), keep `sequence_length` a
@@ -337,8 +371,17 @@ runtime dimension with a bound; the capacity is then the sum of both bounds
 (`[255 + 64]`) and the model function takes `int sequence_length` as well:
 
 ```bash
-emx-onnx-cgen compile model.onnx --input-dim batch_size=1 --input-dim "sequence_length<=64"   --input-dim "past_sequence_length<=255"   --input-dim "total_sequence_length=past_sequence_length+sequence_length"   --state-pair past_key_values.0.key=present.0.key ...
+emx-onnx-cgen compile model.onnx --input-dim batch_size=1 --input-dim "sequence_length<=64"   --input-dim "past_sequence_length<=255"   --input-dim "total_sequence_length=past_sequence_length+sequence_length"   --state-pair "past_key_values.*=present.*"
 ```
+
+Some exports branch between a decode step and a prompt with an
+`If(sequence_length == 1)` (the Mamba layers of Granite 4.0 H). The import keeps
+only the branch that the dims decide: `sequence_length=1` picks decode, a lower
+bound of 2 or more picks the prompt branch. Granite's prompt branch starts from
+an empty state and pads the prompt to chunks of 256, so it is compiled on its own
+with `--input-dim "4<=sequence_length<=256" --input-dim
+total_sequence_length=sequence_length` (within these bounds every padded length
+is 256; from 4 tokens on, the conv state needs no padding).
 
 ```c
 model_state_reset();                    /* start of a sequence */
@@ -347,18 +390,22 @@ for (int64_t pos = 0; pos < n; ++pos) {
 }
 ```
 
-The state arrays are `static` globals by default. A state too large for
-static data (Qwen3-0.6B with its full 40960-token context has 9.4 GB of KV
-cache, more than the 2 GB of static data a Windows executable can hold, even
-with `-mcmodel=large`) goes on the heap with `--state-storage malloc`: each
-state is then a global pointer, indexed like the array,
-`float (*model_state_past_key_values_0_key)[8][40960][128];`, that
+The state arrays are `static` globals unless the static data gets large. A
+state too large for static data (Qwen3-0.6B with its full 40960-token context
+has 9.4 GB of KV cache, more than the 2 GB of static data a Windows executable
+can hold, even with `-mcmodel=large`) goes on the heap: by default
+(`--state-storage auto`) once weights, static temporaries and state together
+reach 1 GiB, or always with `--state-storage malloc`. Each
+state is then a `restrict` global pointer, indexed like the array,
+`float (*restrict model_state_past_key_values_0_key)[8][40960][128];`, that
 `model_load()` points at a zeroed allocation and `model_unload()` frees.
 Call `model_load()` before `model_state_reset()` and the first call; without
 it the model function returns without doing anything. Indexing the state works
 as before, but `sizeof(model_state_x)` is now the size of a pointer; one state
 takes `rows * sizeof(*model_state_x)` bytes, the rows being the first extent of
-the array type that the comment of the declaration gives.
+the array type that the comment of the declaration gives. Because of
+`restrict`, access the state through the global and keep no copy of the
+pointer across calls.
 
 The state has static storage, so a model with state pairs is **not
 reentrant**: one program runs one sequence of it at a time, and calls must not

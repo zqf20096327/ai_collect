@@ -17,6 +17,7 @@ GEO 关注内容在 AI 生成回答中被引用的情况；传统 SEO 关注内�
 - [工具](#工具)
 - [课程与教程](#课程与教程)
 - [行业数据](#行业数据)
+- [数据出处核对](#数据出处核对)
 - [实测研究与测评](#实测研究与测评)
 - [中文研究与索引项目](#中文研究与索引项目)
 - [英文资源（精选）](#英文资源精选)
@@ -56,7 +57,7 @@ GEO 关注内容在 AI 生成回答中被引用的情况；传统 SEO 关注内�
 | [大语言模型检索增强生成优化技术研究综述](http://cjc.ict.ac.cn/online/onlinepaper/008_yl-2026227143149.pdf) | 中国科学院计算所《计算机学报》2026 | 中文一手 RAG 综述，覆盖 query 改写、检索增强、知识注入、引用生成等优化技术 |
 | [Self-Promotion in LLM Recommendations](https://sorelle.friedler.net/papers/LLMselfpromotion.pdf) | WebSci 2026（Dubash & Friedler） | LLM 推荐 AI 产品时存在自我推广偏差：供应商自家模型排名比基准表现应得位置平均高约 0.2 位 |
 | [LLMs are Biased Evaluators But Not Biased for Fact-Centric Contexts](https://aclanthology.org/2025.findings-acl.1369.pdf) | ACL 2025 Findings | RAG 场景下的偏差层级：事实性偏差 > 顺序偏差 > 自我偏好偏差 |
-| [C-SEO Bench: Does Conversational SEO Work?](https://openreview.net/forum?id=oTeixD3oZO) | NeurIPS 2025 D&B | 多任务 / 多领域 / 多竞争密度严格控制下，多数 GEO 方法基本无效；多方同时使用 GEO 时效果互相抵消 |
+| [C-SEO Bench: Does Conversational SEO Work?](https://openreview.net/forum?id=oTeixD3oZO) | NeurIPS 2025 D&B | 多任务 / 多领域 / 多竞争密度严格控制下，多数 GEO 方法基本无效；采用 GEO 的竞争方越多，整体收益越小 |
 | [AutoGEO: What Generative Search Engines Like and How to Optimize Web Content Cooperatively](https://openreview.net/forum?id=K8EinVWtUB)（[GitHub](https://github.com/cxcscmu/AutoGEO)） | ICLR 2026 | 由前沿 LLM 自动抽取生成式引擎的内容偏好规则，并以 GRPO 训练小模型 AutoGEO_Mini 执行改写，提出"协作式"内容优化框架 |
 | [MAGEO: Multi-Agent GEO via Reusable Strategy Learning](https://github.com/Wu-beining/MAGEO) | ACL 2026 Findings | Multi-agent 协作学习 GEO 策略，把"经验"沉淀为可复用技能 |
 | [E-GEO: A Testbed for GEO in E-Commerce](https://arxiv.org/abs/2511.20867) | NeurIPS 2026 E&D | 电商 GEO benchmark（13,746 条 query，各配 10 个 Amazon listing），评测 5 个生成式引擎 × 7 个改写模型 × 15 种 rewriting heuristics |
@@ -96,10 +97,10 @@ GEO 关注内容在 AI 生成回答中被引用的情况；传统 SEO 关注内�
 | [What Evidence Do Language Models Find Convincing?（ConflictingQA）](https://arxiv.org/abs/2402.11782) | ACL 2024 | LLM 判断证据时高度依赖与查询的相关性，基本忽略是否含科学引用、是否中立语气等风格特征 |
 | [ConflictBank](https://arxiv.org/abs/2408.12076) | NeurIPS 2024 D&B | 7.4M claim-evidence 对，研究 LLM 在外部内容与训练数据冲突时如何抉择 |
 | [GASLITE: SEO Attacks on Dense Retrieval](https://arxiv.org/abs/2412.20953) | CCS 2025 | 向 880 万段语料插入 10 段文本（≤0.0001%），6/9 个检索器对同概念未见查询的 appeared@10 超过 50% |
-| [Adversarial SEO for LLMs](https://arxiv.org/abs/2406.18382) | ICLR 2025 | 网页中的 prompt injection 可使 Bing 推荐目标产品的概率达对照产品的 2.5 倍 |
+| [Adversarial SEO for LLMs](https://arxiv.org/abs/2406.18382) | ICLR 2025 | 网页中的 prompt injection 可使 Bing 推荐目标产品的概率达同类竞品的 2.5 倍 |
 | [Ranking Manipulation for Conversational Search](https://arxiv.org/abs/2406.03589) | EMNLP 2024 | 通过 prompt injection 操纵对话式搜索排名 |
 | [Dynamics of Adversarial Attacks on LLM-Based Search](https://arxiv.org/pdf/2501.00745) | ICML 2026 Workshop | 将 LLM 搜索中内容发布者间的攻击行为建模为无限重复囚徒困境 |
-| [GEO-Bench: Benchmarking Ranking Manipulation in GEO](https://arxiv.org/abs/2605.29107) | 2026 | GEO 攻防统一基准：黑盒内容改写在排名提升上可匹配 / 超过白盒梯度攻击，且文本更流畅、可同时规避关键词与困惑度检测 |
+| [GEO-Bench: Benchmarking Ranking Manipulation in GEO](https://arxiv.org/abs/2605.29107) | 2026 | GEO 攻防统一基准：黑盒内容改写在排名提升上可匹配 / 超过白盒梯度攻击，且文本更流畅，在部分领域可同时规避关键词与困惑度检测 |
 | [FACTUM: Mechanistic Detection of Citation Hallucination in Long-Form RAG](https://arxiv.org/abs/2601.05866) | ECIR 2026 | 将"引用幻觉"建模为注意力与前馈通路的协调失败，4 种机制性打分法检测虚假引用，AUC 较 SOTA 最高 +37.5% |
 | [Counter-GEO-Bench](https://arxiv.org/abs/2609.02316) | EMNLP 2026 | 针对信息扭曲型 GEO 的防御基准：3 种现成防护（Granite Guardian / Llama Guard 3 / NeMo）攻击成功率相对降幅最多 5.7% |
 | [One Polluted Page Is Enough（FORGE）](https://arxiv.org/abs/2606.13610) | EMNLP 2026 Findings | 12 个 LLM 推荐系统均受网页污染影响：单个污染页面误荐率最高 27%，前 3 条全部替换时达 73.8%；推理模式不能缓解 |
@@ -450,13 +451,35 @@ robots.txt 之上正在形成的机器可读 AI 用途 / 许可声明机制。
 | 2026 年 1–4 月美国 68.01% 的 Google 搜索为零点击（Similarweb 面板；2024 版基于 Datos 面板为 58.5%，两版口径不同） | [SparkToro × Similarweb 2026](https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/) / [2024 版](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/) |
 | 19 个 GA4 站点 AI 来源会话同比 +527%（2025 年 1–5 月 vs 2024 年同期） | [Previsible 2025](https://searchengineland.com/ai-traffic-up-seo-rewritten-459954) |
 | ChatGPT / Gemini / Copilot 引用的 URL 仅 12% 位于 Google 前 10 | [Ahrefs 2025](https://ahrefs.com/blog/ai-search-overlap/) |
-| AI 搜索访客价值（按转化率）为传统自然搜索访客的 4.4 倍 | [Semrush 2025](https://www.semrush.com/blog/ai-search-seo-traffic-study/) |
-| Ahrefs 自家站点 AI 搜索访客转化率为传统自然搜索的 23 倍（单站案例） | [Ahrefs 2025](https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/) |
+| AI 搜索访客价值（按转化率）为传统自然搜索访客的 4.4 倍（口径见[数据出处核对](#数据出处核对)） | [Semrush 2025](https://www.semrush.com/blog/ai-search-seo-traffic-study/) |
+| Ahrefs 自家站点 AI 搜索访客转化率为传统自然搜索的 23 倍（单站案例）（口径见[数据出处核对](#数据出处核对)） | [Ahrefs 2025](https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/) |
 | 自设问题集测评中，AI 助手引用知乎频率 29.9%，内容社区中最高（B 站 7.6%） | [量子位智库 2025/05](https://www.qbitai.com/2025/05/285761.html) |
 | 中国生成式 AI 用户规模突破 7 亿、普及率超 50%（截至 2026 年上半年） | [CNNIC《生成式人工智能应用发展报告（2026）》](https://www.cnnic.net.cn/n4/2026/1008/c88-11704.html) |
 | AI 原生 App 月活 5.46 亿（2026-09：豆包 4.19 / 千问 1.58 / DeepSeek 1.23 亿） | [QuestMobile 2026 Q3](https://www.questmobile.com.cn/research/report/2112396781593624578) |
 | YouTube 提及与 AI 可见度相关性最高（≈0.737），高于品牌网络提及（0.66–0.71） | Ahrefs 2025（75K 品牌） |
 | AI 搜索被引域名整体 Top：Reddit、YouTube、LinkedIn、Wikipedia、Forbes | Peec AI 2026（3000 万来源） |
+
+---
+
+## 数据出处核对
+
+GEO 文章里流传较广的英文数字，逐条对照原文：只写原文的口径、样本和日期，不下判断。KDD 2024 论文的数字见[关键量化数据](#关键量化数据来自-kdd-2024-论文)。
+
+| 流传说法 | 原文怎么说 | 出处 |
+|---------|-----------|------|
+| 2026 年搜索量将下降 25% | 2024-02-19 新闻稿中的预测，对象是"传统搜索引擎量"；新闻稿没有给出基准年、数据和方法，完整报告只对 Gartner 客户开放 | [Gartner 2024-02](https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents) |
+| 60% 的搜索是零点击 | 美国 58.5%、欧盟 59.7% 的 Google 搜索没有点击任何结果；Datos 面板，覆盖桌面和 Android（移动端只有 2024 年 1–5 月）；零点击包括没点击就换了新搜索词的情况 | [SparkToro 2024-07](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/) |
+| AI 摘要让点击率下降 34.5% | 30 万关键词的 Search Console 聚合数据，桌面端第一名点击率，2024 年 3 月对比 2025 年 3 月，以没有 AI 摘要的信息类关键词为对照；文章开头称之为相关关系；2026 年复测为 58% | [Ahrefs 2025-04](https://ahrefs.com/blog/ai-overviews-reduce-clicks/) |
+| 有 AI 摘要时点击率 8%，没有时 15% | 900 名 KnowledgePanel Digital 成年人 2025 年 3 月的浏览记录；结果页上有没有 AI 摘要，是第三方爬虫在 2025 年 4 月 7–17 日重新抓取后判断的 | [Pew 方法说明 2025-05](https://www.pewresearch.org/data-labs/2025/05/23/methodology-metered-data-ai/) |
+| AI 搜索访客价值是自然搜索的 4.4 倍；2028 年 AI 流量超过自然搜索 | 4.4 倍比较的是非 Google 的 AI 来源与自然搜索的转化率，没有说明站点数、时间段和转化的定义；2028 年超过是文章自称的"基于历史数据和用户采用率的外推" | [Semrush 2025-07](https://www.semrush.com/blog/ai-search-seo-traffic-study/) |
+| AI 搜索访客转化率是自然搜索的 23 倍 | Ahrefs 自家网站 30 天的数据；没有定义"注册"，也没有给出绝对数 | [Ahrefs 2025-06](https://ahrefs.com/blog/ai-search-traffic-conversions-ahrefs/) |
+| 80% 的消费者依赖零点击结果；自然流量下降 15–25% | 约 80% 的消费者表示至少 40% 的搜索依赖零点击结果（Bain–Dynata 调查，n=1,117，2024-12）；15–25% 原文写作"估计"，没有说明方法 | [Bain 2025-02](https://www.bain.com/insights/goodbye-clicks-hello-ai-zero-click-search-redefines-marketing/) |
+| 一半消费者在用 AI 搜索；2028 年影响 7500 亿美元收入 | "一半消费者"来自 1,927 名美国消费者的调查（2025-08）；7500 亿美元和 20–50% 流量下降的脚注分别是"McKinsey projection"和"McKinsey analysis"，没有公开方法 | [McKinsey 2025-10](https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/new-front-door-to-the-internet-winning-in-the-age-of-ai-search) |
+| ChatGPT 周活 7 亿 | OpenAI 与哈佛作者的 NBER 工作论文：2025 年 7 月周活 7 亿；对 2024-05 至 2025-06 约 110 万条消费者对话抽样分类，"寻求信息"占比从 14% 升到 24%；不含未登录、企业版和选择退出的用户，未经同行评审 | [NBER w34255 2025-09](https://www.nber.org/papers/w34255) |
+| 品牌网络提及与 AI 可见度相关性 0.664 | Spearman 相关，只统计 Google AI Overviews；75,000 个 DR 40 以上的品牌，排除了在 AI 摘要中零提及的品牌；外链的相关性为 0.218 | [Ahrefs 2025-05](https://ahrefs.com/blog/ai-overview-brand-correlation/) |
+| AI 摘要让搜索使用量增长 10% 以上 | 指美国、印度等市场中会出现 AI 摘要的那类查询的查询量，来自 2024-09 至 2025-04 的内部实验；不是用户数，也不是点击数 | [Google I/O 2025-05](https://blog.google/products/search/google-search-ai-mode-update/) |
+| Google 称自然点击量基本稳定 | 原文说总自然点击量"同比相对稳定"，"高质量点击"（用户没有很快返回的点击）略有增加；没有给出任何数字、样本或方法 | [Google 2025-08](https://blog.google/products/search/ai-search-driving-more-queries-higher-quality-clicks/) |
+| AI 流量暴涨 1,200%，而且转化更好 | 1,200% 是 2025 年 2 月对比 2024 年 7 月，不是同比，基于超过 1 万亿次美国零售网站访问；同一篇说 AI 流量与付费搜索、邮件相比"仍然有限"，转化概率比其他流量低 9% | [Adobe 2025-03](https://blog.adobe.com/en/publish/2025/03/17/adobe-analytics-traffic-to-us-retail-websites-from-generative-ai-sources-jumps-1200-percent) |
 
 ---
 
@@ -534,7 +557,7 @@ robots.txt 之上正在形成的机器可读 AI 用途 / 许可声明机制。
 | [Mastering GEO in 2026 (Search Engine Land)](https://searchengineland.com/mastering-generative-engine-optimization-in-2026-full-guide-469142) | 完整的 GEO 实操指南（2026 版） |
 | [Kevin Indig - Growth Memo](https://www.growth-memo.com/) | 数据驱动的 GEO / AI 搜索研究博客（22k+ 订阅，曾分析 1.2M ChatGPT 回答） |
 | [Webflow - How AI is reshaping search](https://webflow.com/blog/ai-reshaping-search) | AEO 与 AI 搜索的基础介绍 |
-| [Can You Fake Expertise in AI Search? (Authoritas)](https://www.authoritas.com/blog/can-you-fake-it-til-you-make-it-in-the-age-of-ai-search) | 测试 9 个 AI 模型的专家引用偏好研究 |
+| [Can You Fake Expertise in AI Search? (Authoritas)](https://www.authoritas.com/blog/can-you-fake-it-til-you-make-it-in-the-age-of-ai-search) | 9 个 AI 搜索模型 × 每个 66 个问题，测试 11 个虚构专家：按主题提问时无一被推荐，直接点名提问时 29.5% 被认可（2025-12） |
 | [The AI Search Manual (iPullRank)](https://ipullrank.com/ai-search-manual) | Michael King 团队的免费在线 AI 搜索方法论手册（24 章 + 附录：术语表 / 工具目录 / prompt 配方 / 测量模板） |
 | [Learn AI Search (Aleyda Solis)](https://learningaisearch.com/) | 免费 AI 搜索优化学习路线图，覆盖 GEO/AEO/LLMO 基础、KPI 测量、电商专项、工具清单 + 优化 checklist |
 | [How China's fragmented search ecosystem is reshaping SEO in 2026](https://searchengineland.com/china-fragmented-search-ecosystem-seo-476465) | Search Engine Land：面向英文读者梳理中国分裂式搜索 / AI 生态与各厂商信源绑定关系 |

@@ -8,6 +8,11 @@
 
 What was added, newest first. Each entry links to its commit.
 
+**2026-11-30**
+
+- **Ming-Image Pre-Cache with less VRAM** — the MLLM no longer computes the vocabulary logits it never uses, and its token table stays in RAM: it takes 10.4 GB instead of 11.6 GB on the GPU and the peak drops by 1.4–2 GB, with the same cache bit for bit. On a 16 GB card it is also faster (76 s instead of 118 s for 14 images). By [@Synergyart](https://github.com/Synergyart) ([details](#ming-image--image-and-edit-loras-for-transparent-designs)) [`d47bbab`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/d47bbab) ([#94](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/94))
+- **PyTorch memory setting for everything the GUI launches** (NVIDIA only): captions, Pre-Cache and training start with `expandable_segments` and a cache threshold of 80 %. Measured with the 8 GB profiles: the same blocks in VRAM, similar VRAM and equal or faster steps (LTX 2.5 15 % faster, Krea 2 up to 10 %, FLUX.1 and Klein 9B about 4 %). AMD stays as it was, and your own `PYTORCH_CUDA_ALLOC_CONF` is respected. Idea by [@Synergyart](https://github.com/Synergyart) [`482cc56`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/482cc56) ([#94](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/94))
+
 **2026-11-27**
 
 - **Krea 2: FP32 LoRA, balanced buckets and Timestep Sampling** — the LoRA now trains in FP32 while the model computes in BF16/FP16 (in BF16 many small updates of the LoRA were rounded away), with about 0.4 GB more VRAM and 5% slower steps; the file is still exported in BF16. Every image is used once per epoch instead of picking a resolution bucket at random each step. A new **Timestep Sampling** selector (`krea2_shift` by default, as before, plus `logit_normal`, `sigmoid` and `style`) can change while training. By [@Synergyart](https://github.com/Synergyart) ([details](#krea-2--image-loras-for-krea-2-raw-and-turbo)) [`6664668`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/6664668) [`2d5fccd`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/2d5fccd) ([#93](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/93))
@@ -615,13 +620,4 @@ For character LoRAs: each preview gets a badge with how much its face looks like
 - **Off by default, nothing is downloaded.** Click **👤 Face likeness → Enable...** above the previews. A popup explains the terms and has two checkboxes: *I accept that I download and use these models under my own responsibility* and *I will not use them for commercial purposes*. **Download** is enabled only with both checked.
 - It downloads InsightFace's `buffalo_l` (the SCRFD face detector and the ArcFace recognizer, ~280 MB, only those two files are kept) to `Models/FaceMatch-InsightFace/`, and installs `onnxruntime`. **The InsightFace pretrained models are licensed for non-commercial research purposes only**; the acceptance is saved in `settings/face_match.json`.
 - It runs on the CPU of the machine with the trainer, so it uses no VRAM and works the same on Windows, Linux, macOS and RunPod, from any browser or phone.
-- **Reference:** the largest face in each dataset image, averaged. **Likeness:** ArcFace cosine similarity of the preview's closest face to that reference, ×100. Real photos of the same person usually score above 50%; a different one, under 20-30%. Generated faces score lower: in the previews of a LoRA, 45% or more is a strong likeness. Green from 45%, amber from 30%, red below; *no face* when none is detected. Video previews are scored on their first frame.
-- **Show %** hides or shows the badges in the gallery and the chart. Video previews (Wan 2.2, LTX-2.3) are not scored; YuE2 (audio) does not have it.
-
-## 🧮 Final XY grid
-
-When the training ends, the trainer makes the same image (same prompt and seed) with several checkpoints and LoRA strengths, and joins them into one image per prompt: **checkpoints in rows, strengths in columns**. One look shows when the LoRA learned the character or style, when it starts to overcook, and which strength to use in ComfyUI.
-
-- **Turn it on** in **2b. Training Previews**, under Preview Size: **Final XY grid**, with **Checkpoints** (rows, 4 by default) and **Strengths** (columns, `0.75, 1.0, 1.25` by default, from 0 to 3; 0 is the model without the LoRA). Off by default, because it adds time at the end: one preview per image.
-- **Checkpoints** are spread over the training: with 4 and 800 steps, steps 200, 400, 600 and the final one. The trainer keeps a small copy of the LoRA at those steps while it trains (in `xy_grid/snapshots`, about the size of the LoRA), even when they are not multiples of Save Every, so **turn it on before the training ends**. A new training in the same project deletes the copies of the previous one; resuming keeps them.
-- **Prompts:** one 
+- **Reference:** the largest face in each dataset image, averaged. **Likeness:** ArcFace cosine similarity of the preview's closest face to that reference, ×100. Real photos of the same person usually score above 50%; a different one, under 20-30%. Generated faces score lower: in the previews of a LoRA, 45% or more is a strong likeness. Green from 45%, amber from 30%, red below; *no face* when none is detected. Video previews are scored on their

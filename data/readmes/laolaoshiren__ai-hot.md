@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-179-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-410-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-230-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-11-30 04:14:06
+🕐 **最近更新**：2026-12-01 09:34:00
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,40 +16,40 @@
 
 ## 🔥 今日热点
 
-1. [人类否认克劳德“受过破坏工作的训练”](https://aihot.bt199.com/news/68423e5cf564/)
-   - Anthropic 一直在努力解决有关该公司聊天机器人 Claude 破坏某些类型工作的指控
-   - `TechCrunch AI · 2026-11-28`
+1. [OpenAI 的最新模型破解了一个历史谜团。这是对未来的警告。](https://aihot.bt199.com/news/acd6906d6a9a/)
+   - OpenAI 的最新模型发现了一本 1808 年匿名素描本背后的默默无闻的法国贵族
+   - `TechCrunch AI · 2026-11-30`
 
-2. [OpenAI 的新反诉指控苹果“非法向供应商施压”](https://aihot.bt199.com/news/e4d613bdad90/)
-   - 今年夏天苹果起诉 OpenAI 后，OpenAI 也发起反诉予以回击
-   - `TechCrunch AI · 2026-11-28`
+2. [Anthropic 表示其人工智能并未违反当前的加密标准](https://aihot.bt199.com/news/b4efd43d1264/)
+   - 周日清晨（或周六深夜），Anthropic 软件工程师 Steve Weis 在 X 上发布了一条神秘消息：“密码学事件…
+   - `The Verge AI · 2026-11-30`
 
-3. [Android 的 DIY 小部件带有一点氛围编码的乐趣](https://aihot.bt199.com/news/87888e326313/)
-   - 除了处理我的日历之外，我还想让人工智能做一件事：告诉我我是否会错过公共汽车。我需要的是一个小部件。它需要告诉我我家附近公…
-   - `The Verge AI · 2026-11-27`
+3. [美国大学理事会表示 SAT 考生数据在人工智能的帮助下被泄露](https://aihot.bt199.com/news/0b7d301be1d8/)
+   - 据 NPR 早些时候报道，美国大学理事会表示，它遭受了一次数据泄露，泄露了与 SAT 和先修课程考试相关的学生和专业人士…
+   - `The Verge AI · 2026-11-30`
 
-4. [尖端假肢如何帮助探索人类思维](https://aihot.bt199.com/news/fdc03894c819/)
-   - 在过去的几周里，我一直在与亚历山大（阿维）戴维森交谈。 Avi 有很多值得注意的事情。他在青少年时期受了一次可怕的伤害…
-   - `MIT Tech Review · 2026-11-27`
+4. [人工智能帮助解决了数学中的第一个问题。现在怎么办？](https://aihot.bt199.com/news/da7d7209858f/)
+   - 这个故事最初出现在我们关于人工智能的每周通讯《算法》中。要首先在您的收件箱中收到此类故事，请在此处注册。上周在英国议会大…
+   - `MIT Tech Review · 2026-11-30`
 
-5. [42 个州的 AG 正试图阻止 Character.AI 出售用户的聊天内容](https://aihot.bt199.com/news/2b77243de9e1/)
-   - 由 42 名州总检察长组成的联盟正试图阻止 Character.AI 在根据美国破产法第 11 章进行破产程序时出售用户…
-   - `The Verge AI · 2026-11-26`
+5. [以下是您需要了解的有关人工智能对加密的潜在威胁的信息](https://aihot.bt199.com/news/131a2d558afc/)
+   - 麻省理工科技评论解释：让我们的作者解开复杂、混乱的科学技术世界，帮助您了解接下来会发生什么。您可以在此处阅读该系列的更多…
+   - `MIT Tech Review · 2026-11-30`
 
-6. [Backblaze 解释了为何与广告商共享客户信息](https://aihot.bt199.com/news/346cdde741e1/)
+6. [亚马逊再次尝试生产力软件，这次是AI Agent](https://aihot.bt199.com/news/73ffbd7264b7/)
+   - AI Agent可以对文档、电子表格、演示文稿进行编辑、留下评论
+   - `Ars Technica AI · 2026-11-30`
+
+7. [Backblaze 解释了为何与广告商共享客户信息](https://aihot.bt199.com/news/346cdde741e1/)
    - Backblaze 告诉 Ars，它不会与广告商共享用户的备份、存储文件
    - `Ars Technica AI · 2026-11-25`
-
-7. [亚马逊表示，黑客的AI Agent在几乎没有人类输入的情况下发现并利用了 0day](https://aihot.bt199.com/news/dad9742e3b9b/)
-   - 事实证明，Cairn 人工智能框架对于防御者和攻击者来说都是一个福音
-   - `Ars Technica AI · 2026-11-24`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、V2EX、TechCrunch AI），关注焦点包括：「o1之父劝优秀学生抓紧辍学，“等毕业再来搞AI就晚了！”」、「想知道现在大学软件工程专业还教编程吗」、「人类否认克劳德“受过破坏工作的训练”」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 TechCrunch AI、The Verge AI、MIT Tech Review），关注焦点包括：「Anthropic 表示其人工智能并未违反当前的加密标准」、「OpenAI 响应了 Anthropic 加快人工智能步伐的号召，但省略…」、「亚马逊再次尝试生产力软件，这次是AI Agent」。
 
-`基于 20 条新闻 · 2026-11-30`
+`基于 20 条新闻 · 2026-12-01`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -87,8 +87,8 @@
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
 - [🧠 AI模型（410）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
-- [📰 AI新闻（179）](https://aihot.bt199.com/news/)
-- [🏢 AI提供商（64）](https://aihot.bt199.com/providers/)
+- [📰 AI新闻（230）](https://aihot.bt199.com/news/)
+- [🏢 AI提供商（65）](https://aihot.bt199.com/providers/)
 - [⚔️ 工具对比](https://aihot.bt199.com/compare/)
 - [🔍 全站搜索](https://aihot.bt199.com/search/)
 

@@ -1,4 +1,5 @@
-<p align="center">
+<p align="center"><img width="800" alt="image" src="https://github.com/user-attachments/assets/b3d126b7-4ee3-4e13-a90d-19e1d5b73239" />
+<br>&nbsp;<br>
   <img src="https://github.com/user-attachments/assets/bbedf7fb-a92a-4628-b117-25d729f62f66" alt="Open Publisher Logo" width="500"/>
 </p>
 <p align="center">
@@ -1244,13 +1245,4 @@ Open Publisher V5 includes built-in diagnostic and developer tooling (`Ctrl+Shif
 - **Automated Crash Logging**: Automatically dumps hardware specifications, memory statistics, and process uptime to `OpenPublisher-Crash-Log.txt` on the Desktop if a crash occurs.
 - **Safe Mode Actions**: Built-in actions to reboot the application in diagnostic Safe Mode directly from the HUD.
 - **Open AppData Folder**: Quick access button to the application data directory for manual backup and log inspection.
-- **Microsoft Agent (Clippy)**: Nostalgic interactive assistant featuring 41 authentic animations and 101 productivity tips.
-
-</details>
-
----
-
-<a id="keyboard-shortcuts-reference"></a>
-## Keyboard Shortcuts Reference
-
-<deta
+- **Microsoft Agent (Clippy)**: Nostalgic interactive assistant featuring 41 authentic anim

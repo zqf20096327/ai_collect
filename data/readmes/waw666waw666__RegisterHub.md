@@ -10,8 +10,8 @@
   <a href="DISCLAIMER.zh.md"><img src="https://img.shields.io/badge/Disclaimer-Legal%20Terms-red.svg?style=flat-square" alt="Disclaimer"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776ab.svg?style=flat-square&logo=python&logoColor=white" alt="Python Version"></a>
   <a href="https://playwright.dev/"><img src="https://img.shields.io/badge/Playwright-Engine-2EAD33.svg?style=flat-square&logo=playwright&logoColor=white" alt="Playwright"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/Tests-72%20Passing-brightgreen.svg?style=flat-square" alt="Tests"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v1.3.1-0969da.svg?style=flat-square" alt="Release"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/Tests-103%20Passing-brightgreen.svg?style=flat-square" alt="Tests"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v1.4.0-0969da.svg?style=flat-square" alt="Release"></a>
   <a href="https://waw666waw666.github.io/registerhub-demo/"><img src="https://img.shields.io/badge/Live%20Demo-在线交互演示-10b981.svg?style=flat-square" alt="Live Demo"></a>
   <a href="#开发者社区与交流"><img src="https://img.shields.io/badge/QQ%20交流群-1130324020-12B7F5.svg?style=flat-square&logo=tencentqq&logoColor=white" alt="QQ Group"></a>
   <a href="https://discord.gg/USnVJ9YQX"><img src="https://img.shields.io/badge/Discord-加入社区-5865F2.svg?style=flat-square&logo=discord&logoColor=white" alt="Discord"></a>
@@ -34,11 +34,26 @@
 
 ---
 
+## 赞助支持 (Sponsors)
+
+<p align="center">
+  <a href="https://proxylane.dev/go/registerhub" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsor-proxylane-zh-dark.png">
+      <img alt="ProxyLane：每个新号一个独立住宅 IP，首单 8 折 REGHUB20" src="docs/assets/sponsor-proxylane-zh-light.png" width="100%">
+    </picture>
+  </a>
+</p>
+
+<p align="center"><a href="https://proxylane.dev/go/registerhub" target="_blank" rel="noopener noreferrer">ProxyLane</a> 已内置于「内置代理池 ➔ 动态住宅网关」预设，首次购买输入优惠码 <code>REGHUB20</code> 享 8 折。</p>
+
+---
+
 ## 为什么选择 RegisterHub？
 
 传统自动化脚本往往只有命令行黑框、硬绑死单个网站、或者强依赖一整套 Docker / 第三方收费打码接码平台。**RegisterHub 开源社区版** 把整套生产级工作台做成**零 Docker、零 Node.js、纯 Python 标准库驱动**，开箱即用：
 
-- **零外部依赖的桌面级 Studio 工作台**：双击 `run_web.bat`（macOS/Linux 运行 `./run_web.sh`）或执行 `python main.py --web --open`，服务就绪后自动拉起支持**暗色 / 浅色一键切换**与多套经典配色的全功能控制面板（`http://127.0.0.1:18886`），内置原版 **6 色半透明彩色玻璃视窗标定台**。
+- **零外部依赖的桌面级 Studio 工作台（全量中英双语自适应）**：双击 `run_web.bat`（macOS/Linux 运行 `./run_web.sh`）或执行 `python main.py --web --open`，服务就绪后自动拉起支持**按浏览器语言自动识别中/英文 + 顶栏一键 `中/EN` 热切**、**暗色 / 浅色一键切换**与多套经典配色的全功能控制面板（`http://127.0.0.1:18886`），内置原版 **6 色半透明彩色玻璃视窗标定台**。
 - **独立单屏「Token 消耗」全景看板（`/usage`）与永久小时账本**：
   - 一级导航直达、桌面端锁定单屏零外层滚动，支持 `24h / 近 7 天 / 近 30 天 / 全部`、`按日 / 按时`、`Token 量 / 参考费用 / 调用次数` 与按渠道/模型双向交叉筛选；
   - 内置缓存读 / 直算入 / 缓存写 / 模型输出分层堆叠趋势图、缓存省流测算、**近 12 周 GitHub 风格日历热力图**、模型/渠道/会话多维排行、一键跳转调用日志与 CSV / JSON 导出；
@@ -49,7 +64,7 @@
   - 默认严格遵循 **`AGENTS.md` 三级选型铁律（协议优先 ➔ 无头优先 ➔ 混合取票）** 与五段式高信号交付。
 - **开箱内置加密邮箱池 & 代理池（零 Docker）**：
   - **内置邮箱池**：本地 SQLite WAL + Windows DPAPI 加密保护，支持混合粘贴导入 **Outlook OAuth2（Graph API / IMAP-XOAUTH2 自动切换）**、**iCloud 接码链接** 与通用 IMAP，内置**工业级自包含验证码提取引擎**（多候选置信度打分 + 过滤邮编/地址/页脚误报），支持收件箱全文实时预览与事务租约；
-  - **内置代理池**：支持批量静态 HTTP/HTTPS/SOCKS5、动态住宅 Sticky Session 网关（Smartproxy / IPRoyal / Oxylabs 等）与短效 API 提取源，支持全量并发测活、目标站专项 403/CF 放行探测与 **出口 IP 纯净度 S/A/B/C/D 打分**。
+  - **内置代理池**：支持批量静态 HTTP/HTTPS/SOCKS5、动态住宅 Sticky Session 网关（ProxyLane / Smartproxy / IPRoyal / Oxylabs 等）与短效 API 提取源，支持全量并发测活、目标站专项 403/CF 放行探测与 **出口 IP 纯净度 S/A/B/C/D 打分**。
 - **原生环境自洽 + 离线视觉 + CDP 桥接**：原生 Chrome（`channel="chrome"`）+ 可选 **`patchright`** 零 `Runtime.enable` 自动加速；内置 OpenCV 双通 Canny 滑块求解与三次贝塞尔拟人动力学；无缝桥接 AdsPower / BitBrowser / 本地 Chrome CDP。
 - **全套外部 AI 助手原生规范**：根目录自带 [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md) 与 [SETUP_FOR_AI.md](SETUP_FOR_AI.md)，用 Cursor / Claude Code / Windsurf / Gemini CLI 克隆后发一句话即可全自动配环境、写新站并验收。
 
@@ -225,10 +240,11 @@ RegisterHub/
 ## 内置示范适配器 & 官方独立实战派生矩阵
 
 主仓库保持 **100% 纯净（零商业站点硬编码）**，开箱自带 `demo`（离线 Base64 靶场）、`automation_exercise`（公开多步测试靶场）和 `_template` 标准模板。  
-高频平台的完整实战方案已解耦为 5 个独立开源仓库，开箱即用：
+高频平台的完整实战方案已解耦为 6 个独立开源仓库，开箱即用：
 
 | 独立开源实战项目 | 核心架构与技术特性 | 仓库直达 |
 | :--- | :--- | :--- |
+| **[TokenRouter Register](https://github.com/waw666waw666/tokenrouter-register)** | **100% 纯协议（零浏览器）** · Cap.js PoW + GoCaptcha 纯 Python 求解 + GraphQL/new-api 双鉴权提取 `sk-` 并在线验活 `/v1/models` | [GitHub 仓库](https://github.com/waw666waw666/tokenrouter-register) |
 | **[TokenHarbor Register](https://github.com/waw666waw666/tokenharbor-register)** | **100% 纯协议（零浏览器）** · Next.js Server Action 动态哈希自愈 + 临时邮/IMAP 接码 + 自动解锁 `:free` 路由并在线验活 `thk_live_` Key | [GitHub 仓库](https://github.com/waw666waw666/tokenharbor-register) |
 | **[Deepgram Register](https://github.com/waw666waw666/deepgram-register)** | 官方 **$200 免费额度** · reCAPTCHA v2 穿透 + 纯 REST 协议秒级签发 40 位 API Key | [GitHub 仓库](https://github.com/waw666waw666/deepgram-register) |
 | **[100MilionSeek Register](https://github.com/waw666waw666/100milionseek-register)** | **每日 1 亿 Tokens 免费额度** · Turnstile 穿透 + 免收信秒出 Key + 裂变接力 | [GitHub 仓库](https://github.com/waw666waw666/100milionseek-register) |
@@ -250,7 +266,7 @@ RegisterHub/
 | **失败分诊与软失败回炉** | ❌ 仅黑匣子日志与截图查看 | ✅ **自动区分死号 / 限流软失败，软失败一键原子回炉重跑** |
 | **商业打码 API 协议桥接** | ❌ 仅离线 OpenCV 滑块 + 人工协同 | ✅ **原生集成 CapSolver / 2Captcha / YesCaptcha 自动取票** |
 | **实时告警与下游网关纳管** | ❌ 仅本地台账 + CSV / JSON / Bitwarden 导出 | ✅ **企微 / 飞书 / Telegram / Discord 告警 + One-API / New-API / gpt-load 批量导出** |
-| **多认证栈范本与极速打新** | ✅ 3 个纯净示范基准（另附 5 个独立开源派生仓） | ✅ **3 套核心对抗范本（纯协议 / OpenCV 滑块 / Clerk OTP）+ `_template.py` 标准脚手架** |
+| **多认证栈范本与极速打新** | ✅ 3 个纯净示范基准（另附 6 个独立开源派生仓） | ✅ **3 套核心对抗范本（纯协议 / OpenCV 滑块 / Clerk OTP）+ `_template.py` 标准脚手架** |
 
 > 个人体验与单路开发，直接用本开源社区版即可；如需 **AutoRegister Pro** 演示、授权或站点定制交流，欢迎直接进群：  
 > **QQ 交流群：`1130324020`** ｜ **Discord：[点击加入社区](https://discord.gg/USnVJ9YQX)**
@@ -279,7 +295,7 @@ python main.py --auto-layout                        # 自动生成 6 套跨分�
 python main.py --demo-layouts --demo-sec 8          # 真机轮播巡演 6 套视窗布局
 python main.py --calibrate -c 2                     # 交互式手工微调视窗几何与缩放
 python main.py export --export bitwarden            # 导出资产 (bitwarden / csv / json)
-pytest tests/ -q                                    # 运行全量 72 项单元与回归测试
+pytest tests/ -q                                    # 运行全量 103 项单元与回归测试
 ```
 
 </details>

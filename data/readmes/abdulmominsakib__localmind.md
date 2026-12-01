@@ -169,6 +169,25 @@ fvm flutter run
 
 When running Ollama or LM Studio on your computer, use its LAN IP (for example `http://192.168.1.20:11434`), not `localhost`, and make sure the server listens on all interfaces. For Ollama, set `OLLAMA_HOST=0.0.0.0`. In LM Studio, turn on "Serve on Local Network".
 
+### Connecting an MCP Server
+
+In **MCP Tools**, enable MCP and choose **Import JSON** under **Active Integrations**. Paste a configuration like the one below, replacing the name, URL, and header with your server's values. Leave out `headers` if your server needs no authentication. If you previously added the same server by URL alone, remove that entry before importing it with credentials.
+
+```json
+{
+  "mcpServers": {
+    "my-server": {
+      "url": "https://your-mcp-server.example/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Use a model that supports tool calls and enable MCP in the chat. LocalMind sends the tool arguments supplied by your model to the MCP server.
+
 ## Contributing
 
 Contributions are welcome. Read [AGENTS.md](AGENTS.md) for the project structure, architecture rules, and commit conventions, then open an issue or pull request. Please run `fvm flutter analyze` and `fvm flutter test` before submitting.

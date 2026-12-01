@@ -1,9 +1,13 @@
+<!-- Verified on DartNode: DNOS-0C4EF0E9 -->
+
 <p align="center">  
   <a href="https://youtu.be/WcA7GZuaN0A">
     <img alt="Guru" height="300" src="https://cdn.jsdelivr.net/gh/Guru322/api@Guru/K.jpg">
     <h1 align="center">GURU Ai</h1>
   </a>
 </p>
+
+<!-- Verified on DartNode: DNOS-0C4EF0E9 -->
 
 <p align="center">
   <a href="https://github.com/Guru322">
@@ -88,3 +92,5 @@ Open WhatsApp > Linked Devices > Link a Device > Link with phone number and ente
     <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Guru322/GURU-Ai&type=Date" />
   </picture>
 </a>
+
+[![Powered by DartNode](https://dartnode.com/branding/DN-Open-Source-sm.png)](https://dartnode.com "Powered by DartNode - Free VPS for Open Source")

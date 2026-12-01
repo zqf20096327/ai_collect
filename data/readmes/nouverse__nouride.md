@@ -11,6 +11,9 @@ Chat with them on Telegram, Discord, WhatsApp or right in your browser.
 
 [**Website**](https://nouride.com) · [**Docs**](https://nouride.com/en/docs/start/what-is-nouride/) · [**Getting started**](https://nouride.com/en/docs/start/first-run/) · [**Releases**](https://github.com/nouverse/nouride/releases) · [**Nouride Home**](https://github.com/nouverse/nouride-home)
 
+Asking an AI assistant about Nouride? Give it [nouride.com/llms.txt](https://nouride.com/llms.txt): the manual as plain
+Markdown, every page by name.
+
 [![License: FSL-1.1-ALv2](https://img.shields.io/badge/License-FSL--1.1--ALv2-blue.svg?style=flat-square)](#licence)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/gadingnst)
 [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-29abe0?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/gadingnst)
@@ -193,7 +196,7 @@ An install older than 0.7.28 updates in two steps:
 <br>
 
 Every install carries the Nougate LLM gateway in the same process: model calls answered from inside the daemon, with
-no second container and no network hop. It stays off until you choose **Use Nougate** in setup, or turn it on from the
+no second container and no network hop. It stays off until you choose **Use a subscription you already have → Through Nougate** in setup, or turn it on from the
 dashboard's **LLM Gateway** page; then setup signs in to a Claude, ChatGPT, Copilot, Gemini or Kiro account you
 already have instead of asking for an API key. Off, it costs about 1.3 MB of memory.
 
@@ -208,8 +211,8 @@ base_url = "http://127.0.0.1:18256/openai/v1"   # or /anthropic/v1
 ```
 
 **Coming from the Router edition?** Router is part of Community since 0.8.28. A Router install updates onto
-Community by itself and keeps Nougate on. Until 0.9 the `nouride-router` image still receives each release; change
-`image:` to `ghcr.io/nouverse/nouride` whenever you like before then.
+Community by itself and keeps Nougate on. The `nouride-router` image got its last release with 0.8.51: change
+`image:` to `ghcr.io/nouverse/nouride`, which is the same image.
 
 </details>
 

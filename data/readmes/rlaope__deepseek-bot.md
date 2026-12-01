@@ -42,14 +42,17 @@ dsh
   `dsh` is a fullscreen terminal: answers stream in, tool calls show with their diffs.<br>
   It writes docx, xlsx and pptx, reads links with a headless browser, looks at images, and uses MCP tools.
 
-- **Memory that survives.**<br>
-  Every conversation is a durable session that survives restarts.<br>
-  A persona, what it records about you and the work (`USER.md`, `MEMORY.md`, `memory/`), and a recall index<br>
-  over past conversations come into each turn. Recall stays inside its own channel; not found is an answer.
+- **Memory that survives and evolves.**<br>
+  Every conversation is a durable session that survives restarts, with optional idle/daily auto-resets and pre-reset memory flushes.<br>
+  Persona (`SOUL.md`), semantic facts (`USER.md`, `MEMORY.md` with non-destructive supersession), daily episodic notes (`memory/YYYY-MM-DD.md`),<br>
+  sleep-time `/dream` consolidation (spilling over-budget topic clusters into `memory/topic-*.md`), and an incremental entity-boosted recall index<br>
+  come into each turn. Recall stays inside its own channel; not found is an answer.
 
 - **Where people already talk.**<br>
   Slack, Discord and Telegram: mention it and it answers in the thread, 👀 then progress then the end mark.<br>
-  `stop` ends a turn, `usage` shows tokens, `be quiet` mutes it with a 🫡 until it is named again.
+  Direct slash commands (`/new`, `/model`, `/think`, `/status`, `/memory`, `/recall`, `/skills`, `/s:<name>`, `/compact`, `/dream`, `/watches`, `/help`) work across chat and `dsh` (with bundled starter skills in `.dsh/skills/`);<br>
+  `stop` ends a turn, `usage` shows tokens, `be quiet` mutes it with a 🫡 until it is named again.<br>
+  Opt-in inbound debouncing, proactive `HEARTBEAT.md` checks, authenticated loopback webhooks (`POST /hooks/<id>`), and voice-note transcription.
 
 - **Approvals in the conversation.**<br>
   A command that deletes or overwrites waits for the person who asked: Allow or Deny, in place.
@@ -67,11 +70,10 @@ dsh
 
 **Just type `dsh`, and the agent remembers.**
 
-A real session: it reads a file, saves a fact, recalls it in a new conversation, and asks before deleting.<br>
-<sub>Recorded on the optional OpenGateway route; DeepSeek's own API is the default.</sub>
+Live `dsh` TUI output: editing a file with inline diffs, inspecting `/memory` budgets, checking cache hit ratio in `/stats`, and filtering pinned `/sessions`.
 
 <p align="center">
-  <img src="docs/dsh-demo.gif" alt="dsh: the agent reads todo.md, saves 'I only deploy on Thursdays' to USER.md, recalls it after /new, and asks before rm; the answer is Deny" width="900">
+  <img src="docs/dsh-demo.gif" alt="dsh terminal UI showing live file edit diffs, /memory budgets, /stats cache-hit dashboard, and /sessions picker with pinned conversations, framed with pixel-art DeepSeek whale mascots" width="900">
 </p>
 
 > [!TIP]

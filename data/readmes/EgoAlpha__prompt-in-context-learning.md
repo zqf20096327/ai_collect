@@ -101,59 +101,48 @@ In the future, there will likely be two types of people on Earth (perhaps even o
 
 
 
-### **[2026-11-29]**
+### **[2026-12-01]**
 
-[**LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?**](https://huggingface.co/papers/2611.34821) （**New**）
+[**Reconsolidatable Streaming 3D Reconstruction**](https://huggingface.co/papers/2611.36099) （**New**）
 
-*Published: 2026-11-25*
+*Published: 2026-11-26*
 
-<font color="gray">Zichen Tian, Yudong Lu, Xuansheng Wu, Na Zou, Xia Hu, Guanchu Wang, Qianru Sun - [arXiv]</font>
+<font color="gray">Yihang Chen, Lin-Zhuo Chen, Jian Gao, Jiacheng Dong, Yao Yao, Nan Xue, Xing Zhu, Yujun Shen, Yinghao Xu - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-105-blue)](https://github.com/datamllab/LoopTitan)
-
----
-
-
-[**Non-penetrating World Models**](https://huggingface.co/papers/2611.27963) （**New**）
-
-*Published: 2026-11-20*
-
-<font color="gray">Yuhang Dai, Yinwei Wu, Ziyue Lin, Han Ji, Xingyi Yang - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-75-blue)](https://github.com/yuhangdai427/NoPeWorld)
+[![](https://img.shields.io/badge/GitHub%20Stars-560-blue)](https://github.com/Robbyant/lingbot-map-v2) ![](https://img.shields.io/badge/Citations-1-9cf)
 
 ---
 
 
-[**MMFlash: Faster Speculative Decoding for Vision-Language Models**](https://huggingface.co/papers/2611.18482) （**New**）
+[**SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems**](https://huggingface.co/papers/2611.29912) （**New**）
 
-*Published: 2026-11-13*
+*Published: 2026-11-24*
 
-<font color="gray">Sicheng Feng, Zigeng Chen, Song Wang, Gongfan Fang, Xinchao Wang - [arXiv]</font>
+<font color="gray">Jiarui Guo, Jinkai Zhang, Yuanhong Yu, Yongchen Zai, Futang Zhu, Ruizhen Hu, Sida Peng, Xiaowei Zhou - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-51-blue)](https://github.com/fscdc/MMFlash)
-
----
-
-
-[**BrickWright: Agentic Creation of Physically Feasible Brick Builds**](https://huggingface.co/papers/2610.31651) （**New**）
-
-*Published: 2026-10-22*
-
-<font color="gray">Ava Pun, Kevin Dai, Sally Chen, Maxwell Jones, Ruixuan Liu, Kangle Deng, Changliu Liu, Maneesh Agrawala, Deva Ramanan, Jun-Yan Zhu - [arXiv]</font>
-
-[![](https://img.shields.io/badge/GitHub%20Stars-51-blue)](https://github.com/AvaLovelace1/brickwright)
+[![](https://img.shields.io/badge/GitHub%20Stars-263-blue)](https://github.com/zju3dv/SuperNav/blob/main/SuperNav_v1_5/README.md)
 
 ---
 
 
-[**Holo4D: Holistic 4D Reconstruction as Geometric Control for Video Diffusion**](https://huggingface.co/papers/2610.25276) （**New**）
+[**RoboScope Kit: Unified Interfaces for Fast and Scalable Embodied-AI Evaluation**](https://huggingface.co/papers/2611.03850) （**New**）
 
-*Published: 2026-10-18*
+*Published: 2026-11-21*
 
-<font color="gray">Yushi Lan, Zeren Jiang, Koichi Namekata, Xingang Pan, Chuanxia Zheng, Andrea Vedaldi - [arXiv]</font>
+<font color="gray">Deng-Ke Wu, Yifan Jin, Yida Yang, Lei Qian, Zhaoye Zhou, Hongru Zhang, Kai Ye, Shuyuan Hu, Yiran Mao, Zewei Ye, Bo Zhao - [arXiv]</font>
 
-[![](https://img.shields.io/badge/GitHub%20Stars-50-blue)](https://github.com/NIRVANALAN/Holo4D)
+[![](https://img.shields.io/badge/GitHub%20Stars-96-blue)](https://github.com/MINT-SJTU/RoboScope-Kit)
+
+---
+
+
+[**MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?**](https://huggingface.co/papers/2611.32172) （**New**）
+
+*Published: 2026-11-26*
+
+<font color="gray">Ming Ma, Wenhao Hu, Qichao Wang, Yuhao Wang, Junpeng Zhao, Qiyi Wang, Fangrui Zhang, Zhiqian Lai, Shanxin Guan, Haoyi Pei, Hongan Chen, Rui Gong - [arXiv]</font>
+
+[![](https://img.shields.io/badge/GitHub%20Stars-76-blue)](https://github.com/MediaStorm-Tech/MediaStormBench)
 
 ---
 

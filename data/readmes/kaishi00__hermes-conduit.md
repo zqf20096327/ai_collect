@@ -42,7 +42,7 @@ The app works with any Hermes dashboard on its own. The free [Hermes Conduit Not
 
 **Chat**
 
-- Streaming replies with Markdown, highlighted code, math, Mermaid diagrams and task lists
+- Streaming replies with Markdown, highlighted code, math (inline `$…$` and `\(…\)`, blocks `$$…$$` and `\[…\]`), Mermaid diagrams and task lists
 - Thinking, tool calls and each turn's steps, shown live or folded away; delegated-agent progress
 - Map, place, travel, media, contact and info cards that Hermes draws in the chat, and diff cards for the changes it shows you (a review, a commit, a config): files with their +added −removed counts in the chat, and a sheet with every file's colored lines, line numbers and changed words, and review cards for options easier to see than describe: tap one in the chat, or mark several Approve, Change or Skip with notes, at phone, tablet or desktop width, round after round
 - HTML pages Hermes draws with `::preview` (charts, small dashboards) show in the reply up to 900 points tall, their foot fading when there's more; tap one to open it full screen, where you can touch and scroll it. A page's `window.hermes.send` answers `undelivered`: Conduit doesn't send prompts from a page
@@ -87,7 +87,7 @@ Each is off until you turn it on, and goes only to your own Hermes host, encrypt
 
 **Notifications and control**
 
-- Approve tools and answer questions straight from a notification, end-to-end encrypted between your host and your phone
+- Approve tools and answer questions straight from a notification, end-to-end encrypted between your host and your phone: touch and hold an approval to see the command, then Approve (after unlocking) or Reject without opening Conduit (notifier 0.216 or later; Approve needs end-to-end encryption and Full previews, Reject only otherwise)
 - Notifications say where they come from: the chat, and the project, scheduled job or workstream it belongs to (Chat names, the default, and Full previews)
 - A number on the app icon for the chats waiting on you: unread replies and approvals or questions, or only those in Settings > Notifications > Badge, kept current while Conduit is closed
 - Live Activities on the Lock Screen and in the Dynamic Island while a reply runs
@@ -101,7 +101,7 @@ Each is off until you turn it on, and goes only to your own Hermes host, encrypt
 - Pair a Computer (Settings > Connection): scan the code Conduit for desktop (Mac, Windows or Linux) shows, and the phone sends that computer its saved passwords or session tokens, with a Cloudflare Access service token or extra headers a dashboard needs, sealed so only that computer can read them; both screens then show the same four words to check. A sign-in through a browser stays on the phone, so that computer signs in itself
 - Conduit for desktop (Settings > About, or On this device in the classic Settings): what it is, whether it has used this Hermes, its download link to send to your computer, and Pair a Computer. Chats offers it once, under the last chat, only where it hasn't used this Hermes and this phone never paired a computer, after Conduit has been used on three days (plugin 0.207, which notes which Conduit apps reach a host); sharing the link or closing the card retires it
 - Sign In from Your Computer: on a new phone, scan the code Conduit for desktop shows under Settings > Conduit on iPhone (with the Camera, or Scan Code on the sign-in screen). Once both screens show the same four words, the computer sends the dashboards you pick, sealed so only this phone can read them, and each one asks before it signs in
-- Two chats side by side in a wide window on an iPad or a Mac: touch and hold a chat in the list and pick Open Beside, and the chat you were in stays in a pane next to it, its reply still streaming; Swap in the pane's header trades the two, so either is one tap from the message box, and Open in New Window there gives the chat a window of its own; you can write a quick message in either without swapping
+- Two chats side by side in a wide window on an iPad or a Mac: touch and hold a chat in the list and pick Open Beside, and the chat you were in stays in a pane next to it, its reply still streaming; Swap in the pane's header trades the two, so either is one tap from the message box, and Open in New Window there gives the chat a window of its own, which opens on its chat again after you quit and reopen Conduit; you can write a quick message in either without swapping
 - Keyboard shortcuts on an iPad or a Mac: ⌘N for a new chat, ⌘1 to ⌘5 for the tabs, in the order you gave them, ⌘, for Settings, ⌘F to search, ⌘Return to send, ⌘. to stop a reply, ⌘+ and ⌘− for the chat's text size, and ⌘/ for the full list. On a Mac a chat or room opens ready to type, and ⌘V pastes into its message box after a click in the conversation
 - Face ID or Touch ID lock, credentials in the Keychain
 - Available in English, French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Simplified Chinese, Spanish, Traditional Chinese and Turkish
@@ -236,7 +236,7 @@ Select your team in Signing & Capabilities, then build and run on your device.
 **On a Mac.** Gatekeeper refuses a Conduit that Xcode launches directly on a Mac. `scripts/mac-dev-build.sh` builds a development-signed **Conduit Dev** instead and installs it in /Applications through macOS's iOS App Installer. Conduit Dev runs beside the App Store or TestFlight Conduit, with its own bundle id, sign-in and settings. A rebuild moves the installed Conduit Dev to the Trash first, which asks for an admin password, because iOS App Installer adds a numbered copy instead of replacing it. It has no widgets, extensions, Watch app, push notifications, CarPlay voice or location push, and `conduit://` links keep opening the installed Conduit. It uses the maintainer's team; another team changes `teamID` in `scripts/mac-dev/ExportOptions.plist`, `DEVELOPMENT_TEAM` in the root `project.yml` (which every build uses), and the bundle id `com.milim.relay.dev` in `scripts/mac-dev/project.yml` and `scripts/mac-dev-build.sh`.
 
 **Requirements:**
-- Xcode 27 or later, with the iOS 27 and watchOS 27 SDKs (CI builds with the newest released Xcode on GitHub's `xcode-27` runners)
+- Xcode 27.1 or later, with the iOS 27.1 and watchOS 27 SDKs; the iPhone Duo's fold APIs need iOS 27.1 (CI builds with the newest released Xcode on GitHub's `xcode-27` runners)
 - [xcodegen](https://github.com/yonaskolb/XcodeGen)
 
 ## Releasing

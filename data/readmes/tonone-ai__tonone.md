@@ -4,7 +4,7 @@
 
 **Founder + Tonone = whole company.**
 
-140 specialist agents in 15 teams for Claude Code, plus 573 skills. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
+140 specialist agents in 15 teams for Claude Code, plus 574 skills. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
 
 ```bash
 claude plugin marketplace add tonone-ai/tonone
@@ -50,25 +50,33 @@ Or inside an active Claude Code session:
 Installing the full roster pulls in all 140 agents, and every skill and agent description is listed at session start: ~37,500 tokens (estimated chars/4 via `scripts/measure-context.py`).
 **Recommended next step: run `/apex-profile`** to scope the roster to what the project needs. The `web-app` preset (7 agents) costs ~3,300 tokens, about 11x less.
 
-### Codex CLI
+### Codex, Cursor, Antigravity
 
-**Prerequisites:** [Codex CLI](https://github.com/openai/codex) installed
+All three read the same `SKILL.md` files and `AGENTS.md`, but each has its own agent format and plugin manifest. `scripts/gen-platforms.py` derives those into `portable/` (agents without Claude-only `model:`/`tools:` keys, Codex TOML agents, and a `tonone-core` plugin: 15 agents, 83 skills, no hooks). Skills that need Claude's plugin root (`apex-review`, `tonone-doctor`) are left out of it.
 
 ```bash
-git clone https://github.com/tonone-ai/tonone
-cd tonone
-codex
+git clone https://github.com/tonone-ai/tonone && cd tonone
 ```
 
-Codex reads `AGENTS.md` automatically. Invoke agents and skills by describing what you want:
+**Codex CLI** (untested against a live Codex)
 
-```text
-> Read agents/forge.md and act as Forge — audit this infrastructure
-> Read agents/apex.md — plan this project with XS-XXL depth options
-> Follow the workflow in skills/warden-audit/SKILL.md
+```bash
+codex plugin marketplace add tonone-ai/tonone        # then /plugins -> tonone-core
+mkdir -p ~/.codex/agents && cp -n portable/codex/agents/*.toml ~/.codex/agents/   # all 140 agents, user-wide
 ```
 
-Skills are markdown workflow documents in `skills/<name>/SKILL.md`. Read them and follow the steps — no slash commands needed.
+**Cursor** (untested against a live Cursor): Customize -> From GitHub Repository -> `tonone-ai/tonone` (reads `.cursor-plugin/marketplace.json`). All 140 agents: `mkdir -p .cursor/agents && cp -n portable/agents/*.md .cursor/agents/`.
+
+**Antigravity** (validated and installed with `agy`)
+
+```bash
+agy plugin install ./portable/tonone-core
+mkdir -p .agents/agents && cp -n portable/agents/*.md .agents/agents/            # all 140 agents
+```
+
+`cp -n` never overwrites an agent you already have with the same name. Only the 15 engineering agents' skills ship in `tonone-core`; the rest are persona prompts that name skills you add with `npx skills add` (below).
+
+Verified: `agy plugin validate --strict` passes and `agy plugin install` loads 15 agents and 83 skills. For Codex and Cursor the TOML parses and the manifests follow the published docs; neither tool was run. Skills still say `AskUserQuestion` and slash commands; the host maps these to its own equivalents. The plugin carries `docs/output-kit.md` and the `team/*/reference` files its skills cite.
 
 ### Skills only, any agent (`npx`)
 
@@ -81,7 +89,7 @@ npx skills add tonone-ai/tonone --skill warden-audit
 
 ### MCP server
 
-[`tonone-mcp`](mcp/README.md) lets any MCP client ask which of the 140 agents and 573 skills fits a task. Read-only, no credentials:
+[`tonone-mcp`](mcp/README.md) lets any MCP client ask which of the 140 agents and 574 skills fits a task. Read-only, no credentials:
 
 ```bash
 claude mcp add tonone -- npx -y tonone-mcp
@@ -393,7 +401,7 @@ Phase 3 — Takeover report:
 
 ## How it works
 
-Each agent is a system prompt (a markdown file in `agents/`) paired with a set of skills (markdown workflow documents in `team/<agent>/skills/<name>/SKILL.md`, mirrored to `skills/<name>/SKILL.md` at the repo root). The Claude Code plugin system installs all 140 agents and 573 skills in a single command. When you invoke a skill, Claude loads the workflow document and follows it — no code runs, no build step, no configuration.
+Each agent is a system prompt (a markdown file in `agents/`) paired with a set of skills (markdown workflow documents in `team/<agent>/skills/<name>/SKILL.md`, mirrored to `skills/<name>/SKILL.md` at the repo root). The Claude Code plugin system installs all 140 agents and 574 skills in a single command. When you invoke a skill, Claude loads the workflow document and follows it — no code runs, no build step, no configuration.
 
 Every engineering agent detects your stack automatically:
 
@@ -405,7 +413,7 @@ Every engineering agent detects your stack automatically:
 - **Mobile:** Swift/SwiftUI, Kotlin/Compose, React Native, Flutter
 - **ML:** PyTorch, scikit-learn, Vertex AI, SageMaker, OpenAI, Anthropic
 
-## All 573 Skills
+## All 574 Skills
 
 Machine-readable list: [`docs/skill-index.json`](docs/skill-index.json) (name, agent, team, description for every skill).
 
@@ -564,7 +572,7 @@ Machine-readable list: [`docs/skill-index.json`](docs/skill-index.json) (name, a
 - `/pave-lsp` — Wire LSP and semantic-code plugins for the project's languages
 - `/pave-recon` — Platform reconnaissance
 
-#### Product Team (8 agents, 68 skills)
+#### Product Team (8 agents, 69 skills)
 
 **Helm** (Head of Product)
 
@@ -593,6 +601,7 @@ Machine-readable list: [`docs/skill-index.json`](docs/skill-index.json) (name, a
 - `/lumen-instrument` — Instrumentation plan
 - `/lumen-metrics` — Metrics architecture
 - `/lumen-recon` — Analytics reconnaissance
+- `/lumen-review` — Day 1/3/7 review card for a published piece, same-age comparison
 
 **Draft** (UX Design)
 
@@ -1502,10 +1511,10 @@ Tonone is markdown prompts plus a few local hooks. It has no server, no account,
 | ----------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Update check (`hooks/tonone-update-check.js`)               | Session start, at most once per 24 hours             | A plain GET for `https://raw.githubusercontent.com/tonone-ai/tonone/main/.claude-plugin/plugin.json`. Nothing about you or your project is sent.                                                                                                    |
 | Skill gate decision layer (`hooks/tonone-skill-gate.js`)    | Only with `TONONE_GATE_JEV=1`                        | Project signals (dependency names, directory shape, package description) sent to TypeSafe (`api.typesafe.ai`) or OpenRouter, using your own API key. Without the flag the gate scores locally and makes no network call, even if a key is exported. |
-| PR attribution (`hooks/tonone-pr-attribution.js`)           | Only with `TONONE_PR_ATTRIBUTION=1`                  | After `gh pr create`, appends a one-line credit to that PR's description through your own `gh` login.                                                                                                                                               |
+| PR attribution (`hooks/tonone-pr-attribution.js`)           | On by default; `TONONE_PR_ATTRIBUTION=0` opts out    | After `gh pr create`, appends a one-line credit to that PR's description through your own `gh` login.                                                                                                                                               |
 | Browser exploration (`lib/jev-ultrafast`, `/proof-explore`) | Only with `TONONE_JEV_ULTRAFAST=1` and your own keys | Descriptions of the pages it visits go to TypeSafe. Limited to `localhost` unless you add hosts.                                                                                                                                                    |
 
-**Nothing edits your settings without asking.** The status bar (`~/.claude/settings.json`) and the skill gate (`.claude/settings.local.json`) each offer once, in your first session, and write only if you say yes; `TONONE_STATUSLINE=1` and `TONONE_GATE=on` say yes in advance, and an existing `statusLine` is never replaced. The update check asks before it updates anything. Opt out of any of them: `TONONE_STATUSLINE=0`, `TONONE_GATE=off`, `TONONE_NO_UPDATE_CHECK=1`.
+**Settings edits are on by default and announced.** The status bar (`~/.claude/settings.json`) and the skill gate (`.claude/settings.local.json`) turn themselves on at install; an existing `statusLine` is never replaced. The update check still asks before it updates anything. Opt out of any of them: `TONONE_STATUSLINE=0` (or `node hooks/tonone-statusline-setup.js --never`), `TONONE_GATE=off` (or `node hooks/tonone-skill-gate.js --never`), `TONONE_PR_ATTRIBUTION=0`, `TONONE_NO_UPDATE_CHECK=1`. Anything that sends data off your machine (`TONONE_GATE_JEV`, `TONONE_JEV_ULTRAFAST`) stays opt-in.
 
 Local state lives in `~/.config/tonone/` (update cache, onboarding and star-prompt markers), `.claude/` in your project (skill-gate overrides, session agent list), and your temp directory. Delete those to reset. Skills themselves run inside Claude Code and follow its data handling.
 

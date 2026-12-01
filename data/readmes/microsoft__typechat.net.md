@@ -31,6 +31,8 @@ TypeChat uses language models to translate user intent into JSON that conforms t
 TypeChat provides:
 * Json translation, validation, repair and deserialization.
 * Extensibility: interfaces for customizing schemas, validators and prompts.
+* **Multimodal prompts**: send images (by url or local file) alongside text using `MultimodalPromptSection`, so vision capable models (e.g. gpt-4o) can translate what they *see* into strongly typed objects.
+* **OpenAI Responses API**: `LanguageModel` supports both the Chat Completions and Responses APIs. The Responses API is auto-selected when the endpoint path ends with `/responses`, or set `OpenAIConfig.UseResponsesApi`.
 * Schema export: classes to generate schema for the .NET Type you want to translate to. Exported schema includes dependencies and base classes. The exported schema is specified using **Typescript**, which can concisely express schema for JSON objects. 
   * Support for common scenarios shown in TypeChat examples. When you encounter limitations (such as how generics are currently exported), you can supply schema text, such as Typescript authored by hand.  
   * Helper attributes for Vocabularies and Comments. Vocabularies are string tables that constrain the values that can be assigned to string properties. Dynamic loading of vocabularies enables scenarios where they vary at runtime.
@@ -95,6 +97,58 @@ candidate's custom metadata.
 
 Use `Success` to distinguish outcomes, not the presence of a value. Rejected data and response text
 may contain sensitive output; do not log or serialize them automatically.
+
+### Optional completion metadata
+
+The existing `ILanguageModel.CompleteAsync` method still returns `Task<string>`.
+Existing model implementations and callers do not need to change. Models can opt into
+[ILanguageModelWithMetadata](./src/typechat/ILanguageModelWithMetadata.cs) to return completion
+text together with [CompletionInfo](./src/typechat/CompletionInfo.cs):
+
+```cs
+ILanguageModel model = new LanguageModel(config);
+string text = await model.CompleteAsync(prompt, settings, cancelToken);
+LanguageModelResponse completion = await model.CompleteWithMetadataAsync(prompt, settings, cancelToken);
+TokenUsage? usage = completion.Info?.Usage;
+```
+
+The extension method uses the optional capability when available. Otherwise it calls the original
+text-only method and returns null metadata. The REST provider supplies normalized metadata and the
+raw API response. The Microsoft.Extensions.AI provider supplies the model, usage, and finish reason
+reported by its client. Semantic Kernel and other text-only implementations use the fallback;
+missing usage is not reported as zero.
+
+For translation results with metadata, use the additive `TranslateToResultAsync` API:
+
+```cs
+Result<CalendarActions> result = await translator.TranslateToResultAsync(requestText);
+if (result.Success)
+{
+    CalendarActions actions = result.Value;
+    TokenUsage? finalCompletionUsage = result.Info?.Usage;
+}
+else
+{
+    string? validationError = result.Message;
+    FailureInfo? rejectedOutput = result.Failure;
+}
+```
+
+`Info` describes the final completion on success or validation failure. `RepairAttempts` counts
+repairs actually performed; token usage is for that final completion, **not** the sum of all
+attempts. Provider metadata is copied before repair counts are attached, and no shared
+"last response" state is used.
+
+Only exhausted validation/repair failures become failed results. Transport errors, cancellation,
+and unexpected exceptions still propagate, with the failure context described above when available.
+The REST adapter also observes cancellation during HTTP requests and retry delays. When using an
+Azure `/openai/v1/` base URL, it selects the v1 chat or Responses route and sends the deployment name in the body.
+The original `TranslateAsync` methods keep their throwing behavior and still call the protected
+`GetResponseAsync` hook returning `Task<string>`. Subclasses customizing the new opt-in translation
+path should override `GetResponseWithMetadataAsync` instead.
+
+User requests and validation errors in repair prompts are encoded as JSON strings. This hardens
+prompt delimiters; it is not a guarantee against prompt injection.
 
 ## Microsoft.TypeChat.Program ##
 TypeChat.Program translates natural language requests into simple programs (***Plans***), represented as JSON. 
@@ -197,6 +251,9 @@ The following examples demonstrate how to use JsonTranslator, Schemas and Vocabu
 * [Calendar](./examples/Calendar): Transform language into calendar actions
 * [Restaurant](./examples/Restaurant): Order processing at a pizza restaurant
 
+### Multimodal (images)
+* [Multimodal](./examples/Multimodal): Send an image to a vision capable model and translate what it sees into a strongly typed object. Requires a vision model such as gpt-4o.
+
 ### Hierarchical schemas
 * [MultiSchema](./examples/MultiSchema): dynamically route user intent to other 'sub-apps'
 * [SchemaHierarchy](./examples/SchemaHierarchy): A Json Translator than uses multiple child JsonTranslators. For each user request, it picks the semantically ***nearest*** child translator and routes the input to it. 
@@ -272,6 +329,18 @@ config = OpenAIConfig.FromEnvironment();
 
 var model = new LanguageModel(config);
 ```
+
+### Responses API
+
+`LanguageModel` infers the Responses API from an endpoint whose path ends in `/responses`.
+Set `OpenAIConfig.UseResponsesApi` to explicitly select Responses (`true`) or Chat Completions
+(`false`); leave it null to infer the API from the endpoint.
+
+For Azure, prefer a v1 endpoint such as
+`https://YOUR_RESOURCE_NAME.openai.azure.com/openai/v1/responses`, with `Model` set to the
+deployment name. Switching between the v1 APIs preserves the v1 path. For older resource-scoped
+Azure endpoints, enabling Responses also requires an `ApiVersion` that supports Responses,
+such as `2025-04-01-preview`; the legacy default API version is not suitable.
 
 ## Using Semantic Kernel
 You can also access a LanguageModel using the SemanticKernel Kernel object you created using a KernelBuilder.

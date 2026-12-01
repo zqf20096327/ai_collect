@@ -11,7 +11,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
-![Tests](https://img.shields.io/badge/Tests-1040%20collected-blue)()
+![Tests](https://img.shields.io/badge/Tests-1120%20collected-blue)()
 [![Real-data CI](https://img.shields.io/badge/Real_data_CI-see%20results%2F-lightgrey)](results/)
 [![Model Card](https://img.shields.io/badge/Model_Card-MODEL.md-blue)](MODEL.md)
 [![Docs](https://img.shields.io/badge/Docs-rollroyces.github.io-blue)](https://rollroyces.github.io/deepcatch/)
@@ -40,7 +40,7 @@ What is already in place, so a collaboration starts from a working baseline rath
 
 **What a collaborator contributes**: the cohort (plasma + labels + stage), and the clinical interpretation. **What we contribute**: feature extraction, harmonization, the statistical protocol (DeLong CIs, sens@spec grids, PPV at screening prevalence, leave-one-cohort-out), and the code.
 
-**One measured thing that sharpens the ask.** We have now scored a real hereditary-cancer screening cohort (99 plasma samples, Zenodo 10.5281/zenodo.15109495) and found that its cancer/control labels carry **no class signal in these channels at all**: a model fitted and cross-validated *inside* that cohort reaches AUC 0.5465, CI95 [0.4319, 0.6612] (`results/external_cohort_zenodo_phts.json`). The effect the depositor published is there, but only in the arm with the highest tumour burden (short/long ratio, AUC 0.6455, CI95 [0.5008, 0.7901]). So a low-burden screening cohort is not what this project needs — a cohort with **graded tumour burden** is, because that is the axis the signal actually follows. Every cohort we score now carries the same control, so a null is readable as "the data has no signal" rather than "the model does not transfer".
+**One measured thing that sharpens the ask.** We have now scored a real hereditary-cancer screening cohort (99 plasma samples, Zenodo 10.5281/zenodo.15109495) and found that its cancer/control labels carry **no class signal in these channels at all** (cross-cohort AUC 0.4506, CI95 [0.3343, 0.5669]): a model fitted and cross-validated *inside* that cohort reaches AUC 0.5465, CI95 [0.4319, 0.6612] (`results/external_cohort_zenodo_phts.json`). The effect the depositor published is there, but only in the arm with the highest tumour burden (short/long ratio, AUC 0.6455, CI95 [0.5008, 0.7901]). So a low-burden screening cohort is not what this project needs — a cohort with **graded tumour burden** is, because that is the axis the signal actually follows. Every cohort we score now carries the same control, so a null is readable as "the data has no signal" rather than "the model does not transfer".
 
 Scope that would be useful, in order of what unblocks the most:
 
@@ -323,6 +323,73 @@ bash paper/REPRODUCE.sh --quick   # 3 seeds, scratch output, the repo is untouch
 
 ---
 
+## Bisulfite-free ablation (FRAGMA-inspired)
+
+A methylated CpG is protected from the nuclease that makes cfDNA
+fragments, so a CpG that was *not* methylated is cut and one that
+*was* is cut less. The fragment ends therefore carry a signal that
+methylation leaves behind — and that signal can be read in place of a
+bisulfite assay, which is the translational point: the bisulfite step is
+a chemical conversion of the whole sample, with its own cost and its
+own failure modes, and low-pass WGS is where that cost is felt first.
+
+`src/fragma_ablation/` turns that idea into a pipeline: it counts the
+fragment 5' ends in an 11-nt window around every CpG's cytosine,
+simulates lower sequencing depths by keeping whole fragments, and
+trains a small encoder to predict a CpG's methylation from the cleavage
+profile and its local sequence. The runner then scores three fusion
+modes against each other — **full multi-modal** (explicit bisulfite
+methylation), **bisulfite-free** (cleavage-inferred methylation), and a
+**no-methylation baseline** — at four simulated depths with both
+encoders, under **patient-grouped** folds, with every mode scored on
+the same out-of-fold samples so the comparison between them is paired.
+
+**Engineering benchmarks** (measured on this machine, on the
+repositories' own files; the wall-clock, the throughput and the peak RSS
+are written into the output file so the numbers can be checked):
+
+| cohort | file | build | chrom | fragments | wall clock | throughput | peak RSS |
+|---|---|---|---|---|---|---|---|
+| SAUNA | `SeCT-20_hg38.frag.tsv.bgz` | hg38 | chr21 | 191,846,237 | 41.9 s | 4.58 M frag/s | 845 MiB |
+| PHTS | `CCF00016-01-001.hg19.frag.bed.gz` | hg19 | chr21 | 2,833,699 | 2.5 s | 1.13 M frag/s | 690 MiB |
+
+```bash
+# the cleavage profiles for one chromosome
+python3 -m src.fragma_ablation.cleavage_extractor \
+  --frag-file <fragments>.bed.gz --reference <genome>.fa \
+  --build hg19 --chrom chr21 --out-npz <profiles>.npz
+
+# the depth simulation: whole fragments, seeded, nested across depths
+python3 -m src.fragma_ablation.downsample \
+  --frag-file <fragments>.bed.gz --out-dir <downsampled>/ \
+  --coverage 1.0 0.5 0.2 0.1 --seed 42 --build hg19
+
+# the pipeline's end-to-end check (synthetic; writes nothing to results/)
+python3 -m src.fragma_ablation.run_ablation --smoke-test
+```
+
+**Validation scope and limitations.** The ablation's own AUROC has
+**not** been measured on real data, and nothing above is a result: the
+encoder is supervised, and the only place here where a cleavage profile
+and an explicit methylation exist for the same samples is the 31-sample
+FinaleMe bisulfite cohort, of which 30 samples' raw fragments still
+have to be re-fetched. The cohorts that *are* available are public and
+heterogeneous — different library preparations, depths, cancer types
+and label assignments — and the cleavage signal is sensitive to exactly
+those things. The pipeline is therefore architected for **zero-leakage
+validation on uniformly processed clinical cfDNA datasets** — patient-
+grouped folds, the same out-of-fold samples for every mode, the depth
+matched between channels — and it has **not** been validated on such a
+dataset, because none is available here. What it measures is
+**transfer**, not accuracy: whether a cleavage-inferred methylation
+channel carries the same signal as an explicit one.
+
+Full write-up, including the two conventions that would silently shift
+every number by one base and how the reverse-strand CpG index is
+checked against the repository's own: [`docs/FRAGMA_ABLATION.md`](docs/FRAGMA_ABLATION.md).
+
+---
+
 ## Ultra-early readiness — what's ready today
 
 > **Bottom line:** the **fragmentomics cross-study pipeline is ready** to publish a Stage I vs late-stage honest number on the open-data cohort (n=627, pooled AUC 0.968 ± 0.003 with GC correction, permuted-label null 0.446, true-confound collapse to 0.484) — and it has now been validated externally on publications never used in training (AUC 0.9444 on the held-out WGS publication, 0.708 on a second, [`docs/EXTERNAL_VALIDATION.md`](docs/EXTERNAL_VALIDATION.md)). The **panel-LLR ultra-low-VAF detector is ready** as an *in silico* benchmark at 0.1% ctDNA (AUC 0.921, sens@99% 0.49). The **neural foundation encoder is not** — 0.554 ± 0.005 vs LR baseline 0.910 — but the **fusion layer itself is**: a regularized late fusion reaches 0.9825 ± 0.0094 on the same folds, and the readiness check now reads that artifact rather than a hard-coded number.
@@ -376,6 +443,7 @@ Deep details live in each module's docstrings (e.g. `python -c "import src.fragm
 | `src/ensemble/` | MAML meta-learning | — |
 | `src/synthetic_data/` | MultiModalDataGenerator, TissueAtlas | — |
 | `src/variant_calling/` | Bayesian + contrastive DL (synthetic) | `docs/CADD_FLARE_VALIDATION.md` |
+| `src/fragma_ablation/` | CpG cleavage profiles -> methylation (FRAGMA-style) | `docs/FRAGMA_ABLATION.md` |
 | `src/preprocessing/` | CHIP filter | — |
 
 For the **mutation-informed channel** see `docs/CADD_WEIGHTED_LLR.md`, `docs/CADD_PER_SUBGROUP_LLR.md`, `docs/CADD_GDC_VALIDATION.md`, `docs/CADD_ALPHAMISSENSE_COMBINED.md`, `docs/ALPHAMISSENSE_REAL_LLR.md`. For **tumor-naive + fusion** see `docs/FUSION_ISOTONIC.md` and `docs/CROSS_STUDY_BENCHMARK.md`. For **architecture proposal** (methylation β-value + Apple MPS) see `docs/V3_DESIGN.md`.
@@ -389,7 +457,7 @@ For the **mutation-informed channel** see `docs/CADD_WEIGHTED_LLR.md`, `docs/CAD
 env -u PYTHONPATH ./.venv/bin/python -m pytest \
     test/ src/foundation/test_integration.py \
     -m "not slow" --tb=line -q
-# → 823 passed, 19 skipped, 13 deselected (slow real-data smoke)
+# → 903 passed, 19 skipped, 13 deselected (slow real-data smoke)
 #   Without torch -- the runtime + dev install -- the deep-learning
 #   module is skipped instead: 688 passed, 54 skipped, 2 deselected.
 
@@ -415,8 +483,10 @@ env -u PYTHONPATH ./.venv/bin/python scripts/foundation_real_smoke.py \
 | `test/test_label_control.py` | 17 | ✅ all passing |
 | `test/test_public_tree_has_no_personal_contact.py` | 3 | ✅ all passing |
 | `src/foundation/test_integration.py` | 43 | ✅ all passing |
+| `test/test_ultrasensitive/` | 8 | ✅ all passing |
+| `test/test_methylation/` | 6 | ✅ all passing |
 | Full `src/` discovery | 228 collected | ✅ 217 run, 11 deselected (slow) |
-| **Combined fast-path gate** | **855 collected** | **823 passed + 19 skipped + 13 deselected** |
+| **Combined fast-path gate** | **935 collected** | **903 passed + 19 skipped + 13 deselected** |
 
 The 13 deselected tests are the slow real-data foundation smoke and per-study harmonization checks. Eleven of them live in `src/foundation/test_integration.py` and run in the deep-learning job of `validate.yml`, which does not deselect them. The other two — `test/test_cross_study_per_cancer_integration.py` and `test/test_load5_with_motifs.py` — need the companion repository's extracted feature cache, which CI does not have; they are deselected here and run only where that cache is present.
 
@@ -460,13 +530,14 @@ deepcatch/
 │   ├── ensemble/                 # MAML meta-learning
 │   ├── synthetic_data/           # MultiModalDataGenerator, TissueAtlas
 │   ├── variant_calling/          # Bayesian + contrastive DL
+│   ├── fragma_ablation/         # CpG cleavage -> methylation (FRAGMA-style)
 │   └── preprocessing/            # CHIP filter
 ├── scripts/                      # CLI entry points (cross_study_finallydb.py, etc.)
 ├── validation/                   # Statistical validation suite
 │   ├── py/                       # Python validation modules (11)
 │   ├── tcga/                     # TCGA data loaders + validators
 │   └── *.py                      # Bioinformatics-grade modules
-├── test/                         # 67 test files (812 fast-path tests)
+├── test/                         # 68 test files (892 fast-path tests)
 ├── results/                      # Cached JSON + 4 figures + ablation artifacts
 ├── paper/                        # LaTeX manuscript + REPRODUCE.sh
 ├── docs/                         # 30+ docs + 4 figures + 3 demo WebM/MP4/GIF (real browser_exec recordings) + terminal asciicasts
@@ -479,7 +550,8 @@ deepcatch/
 
 | Commit | What changed |
 |---|---|
-| **after v2.3.0** | **Five further public plasma cohorts** scored with this repository's protocol and a confound control each (ccRCC, a graded tumour-fraction cohort, a screening cohort, an end-motif cohort, a treatment-response cohort) · the preprint route moved to arXiv after bioRxiv's affiliation rule · the JOSS length cut, the PLOS abstract and the candidate paragraphs are prepared and waiting for the author |
+| **v2.5.0** (2026-12-01) | **The bisulfite-free (FRAGMA-style) ablation measured on the real 31 samples** -- the cleavage profiles and the five-channel fragmentomics features extracted for all 31 FinaleMe hg19 samples, then a leave-one-out run with the FRAGMA channel cross-fitted inside every fold: all three fusion modes score an AUROC of **0.9444** * the confound re-attributed to the right quantity: depth-matched, the covered-CpG count is neutralised (**0.5000**) while the observation depth carries the separation (**0.9444**), and the cleavage-inferred channel reproduces the explicit channel's own score without moving * a depth sweep from 1.0x to 0.1x leaves every mode flat, with the features re-extracted per depth so the baseline degrades too * the ablation written into **both** manuscripts, so a DOI can cover it * two fragmentomics CLIs now read the labels file through the header-aware resolver, and one of them could not run at all before * |
+| **v2.4.0** (2026-11-30) | **The bisulfite-free (FRAGMA-style) ablation engineered end to end** -- the CpG cleavage extractor, the seeded depth downsampler and the patient-disjoint split helper, measured on the real cohorts (192 M fragments in 41.9 s at 4.58 M fragments/s, 845 MiB peak) * the CC BY 4.0 notice on the manuscript's first page * the JOSS length cut and a candidate PLOS abstract * the CANCER-SEEK modules ported, with their fourteen tests actually collected * the screening cohort's null, the sequencing-depth control and the graded tumour-fraction cohort in the manuscript * **Five further public plasma cohorts** scored with this repository's protocol and a confound control each (ccRCC, a graded tumour-fraction cohort, a screening cohort, an end-motif cohort, a treatment-response cohort) · the preprint route moved to arXiv after bioRxiv's affiliation rule * |
 | **v2.3.0** (2026-11-23) | **External validation on held-out public publications** (AUC 0.9444 on pub 7 WGS, 0.708 on pub 1, 0.7385 pooled) · leave-one-study-out (0.6805) · regularized late fusion + Bayesian model averaging replace the neural encoder (0.9825 / 0.9650 vs 0.554) · the methylation path runs end to end on real public fragments, and the channel is **measured to be a null** (0.9444 = the coverage baseline; matched-locus difference 0.0, p = 1.0) · CI repaired from 2 red jobs to 8 green |
 | **c782efc** | **GC correction + 4-mer motifs + shuffled null** cross-study (`scripts/cross_study_finallydb.py` extended, 3 new docs + 4 cached JSON results) |
 | `eb9948a` | Fix: refuse to fabricate cross-platform AUC from `synth_*` files |
@@ -491,7 +563,7 @@ deepcatch/
 | `0ad0033` | SensAtSpecLoss, BalancedCE, CalibrationLoss (`src/foundation/losses.py`) |
 | `ec16e0d` | REAL AlphaMissense fix (key construction bug, +0.057 AUC at K=200) |
 
-Full history: `git log --oneline`. What changed in v2.3.0: [`CHANGELOG.md`](CHANGELOG.md). Notes per commit: [`docs/`](docs/).
+Full history: `git log --oneline`. What changed in v2.5.0: [`CHANGELOG.md`](CHANGELOG.md). Notes per commit: [`docs/`](docs/).
 
 ---
 
@@ -501,7 +573,7 @@ Full history: `git log --oneline`. What changed in v2.3.0: [`CHANGELOG.md`](CHAN
 - **[USAGE.md](USAGE.md)** — 30-second TL;DR, install, common workflows, CLI reference, troubleshooting
 - **[TEAM.md](TEAM.md)** — who's involved, open roles, governance
 - **[RESULTS.md](RESULTS.md)** — consolidated research summary (DeepCatch + cfdna-fragmentomics-pipeline sister repo)
-- **[paper/paper.tex](paper/paper.tex)** — research paper (preprint source; the compiled PDF is [paper/biorxiv_submission_v2.3.0.pdf](paper/biorxiv_submission_v2.3.0.pdf))
+- **[paper/paper.tex](paper/paper.tex)** — research paper (preprint source; the compiled PDF is [paper/biorxiv_submission_v2.5.0.pdf](paper/biorxiv_submission_v2.5.0.pdf))
 - **[REVIEWERS.md](REVIEWERS.md)** — review notes for expert reviewers
 - **[docs/](docs/)** — 30+ deep-dive docs (CADD / CROSS_PLATFORM_BENCHMARK / CROSS_STUDY_BENCHMARK* / FUSION_ISOTONIC / V3_DESIGN / etc.)
 - **[ULTRA_EARLY_READINESS.md](ULTRA_EARLY_READINESS.md)** — single-source readiness doc for ultra-early cancer signaling (every claim ties to a `results/*.json` artifact)
@@ -517,7 +589,7 @@ Full history: `git log --oneline`. What changed in v2.3.0: [`CHANGELOG.md`](CHAN
                    for Early Cancer Detection from cfDNA},
   author       = {Yu Ching Lam and DeepCatch Contributors},
   year         = {2026},
-  version      = {2.3.0},
+  version      = {2.5.0},
   url          = {https://github.com/rollroyces/deepcatch},
 }
 ```

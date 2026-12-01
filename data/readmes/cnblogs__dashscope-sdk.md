@@ -124,6 +124,69 @@ await foreach (var chatResponseUpdate in stream)
 }
 ```
 
+#### Web search
+
+Add a `HostedWebSearchTool` to `Tools` to let the model search the web (the `enable_search` parameter, billed per search). The search results come back as `CitationAnnotation`s on the first `TextContent` of the message, on a dedicated `TextContent` when the answer has no text:
+
+```csharp
+var options = new ChatOptions { Tools = [new HostedWebSearchTool()] };
+var response = await chatClient.GetResponseAsync("杭州西湖最近有什么新闻？", options);
+foreach (var citation in response.Messages[0].Contents.OfType<TextContent>().First().Annotations?.OfType<CitationAnnotation>() ?? [])
+{
+    Console.WriteLine($"{citation.Title}: {citation.Url}");
+}
+```
+
+The service returns the sources only when asked (`search_options.enable_source`), so the SDK asks for them unless `SearchOptions.EnableSource` is `false`. To refine the search, pass a `SearchOptions` in the `SearchOptions` additional property of the tool, the way other providers read the settings of a hosted tool; the options are sent as `search_options` (strategy, forced search, sites, time range ...):
+
+```csharp
+var options = new ChatOptions
+{
+    Tools =
+    [
+        new HostedWebSearchTool(new Dictionary<string, object?>
+        {
+            ["SearchOptions"] = new SearchOptions { SearchStrategy = SearchStrategies.Max, ForcedSearch = true }
+        })
+    ]
+};
+```
+
+With `SearchOptions.EnableCitation` on, the model marks the passages it draws from a search result with `[1]` or `[ref_1]` (the `index` of the result), and the citations carry `AnnotatedRegions` pointing at those markers. In the streaming mode the citations arrive with the first update that carries the search results; with `EnableCitation` on they arrive in an update after the last text update instead, because a marker may be split across updates and its position in the answer is only known then.
+
+`HostedWebSearchTool` and its `SearchOptions` are not mapped when the `raw` parameters (see below) are set: the raw parameters are sent as they are.
+
+#### Hosted files
+
+`AsHostedFileClient()` returns an `IHostedFileClient` over the OpenAI compatible file API of DashScope (`/compatible-mode/v1/files`). The hosted file client of `Microsoft.Extensions.AI` is experimental, suppress the `MEAI001` diagnostic to use it:
+
+```csharp
+var fileClient = dashScopeClient.AsHostedFileClient();
+using var stream = File.OpenRead("doc.pdf");
+var file = await fileClient.UploadAsync(stream, "application/pdf", "doc.pdf");
+foreach (var hostedFile in await fileClient.ListFilesAsync(new HostedFileClientOptions { Limit = 10 }))
+{
+    Console.WriteLine($"{hostedFile.FileId}: {hostedFile.Name} ({hostedFile.Purpose})");
+}
+await using var content = await fileClient.DownloadAsync(file.FileId);
+await fileClient.DeleteAsync(file.FileId);
+```
+
+- An upload needs a purpose, `file-extract` is used when `HostedFileClientOptions.Purpose` is left out (the other ones are `batch` and `fine-tune`). The stream passed to `UploadAsync` is left open, and the service detects the type of the file itself: the media type only names the result and the extension of a generated file name.
+- `IHostedFileClient.DownloadAsync` calls `DownloadFileAsync`, which serves every stored file: the result files of batch jobs (`batch_output`) come from the content endpoint, every other file from the download link of its detail (`GetFileAsync`), which the native file API serves in the Beijing region only. The link is a signed url of the file storage, it is requested by an HTTP client of its own that carries no api key (the named client `Cnblogs.DashScope.FileStorage` with ASP.NET Core).
+- DashScope keeps the files of an account in one storage, `HostedFileClientOptions.Scope` has no effect. The storage holds at most 10000 files and 100 GB, files that are not deleted count against both.
+
+Reference an uploaded file in a chat request with a `HostedFileContent`. Only qwen-long and qwen-doc-turbo read a hosted file: the chat client sends the file ids as a system message (`fileid://{id}`) right before the message that carries them, the way the service injects the file into the context. A leading system message (e.g. `ChatOptions.Instructions`) keeps the model from taking the file for its instructions.
+
+```csharp
+var chatClient = dashScopeClient.AsChatClient("qwen-long");
+var response = await chatClient.GetResponseAsync(
+    new ChatMessage(ChatRole.User, [new HostedFileContent(file.FileId), new TextContent("总结这个文件")]),
+    new ChatOptions { Instructions = "You are a helpful assistant." });
+```
+
+The service answers a request of any other model without the file, so the chat client throws a `NotSupportedException` for a `HostedFileContent` in a request that goes to the multimodal API. A PDF passed inline goes to the multimodal API instead, see [PDF understanding](#pdf-understanding); any other document passed inline (a `DataContent` or `UriContent` with anything but an image, a video, an audio or a PDF) throws a `NotSupportedException` on both endpoints: upload it first and pass its id as a `HostedFileContent`. All of them used to be dropped silently.
+
 #### Fallback to raw messages
 
 If you need to use input data or parameters not supported by `Microsoft.Extensions.AI`, you can directly invoke the underlying SDK by passing a raw `TextChatMessage` or `MultimodalMessage` via `RawRepresentation`.
@@ -297,6 +360,7 @@ Client level configuration also applies to the WebSocket API (e.g. CosyVoice), w
   - [PPT Generation (Qwen-doc-turbo)](#ppt-generation-qwen-doc-turbo)
 - [Multimodal](#multimodal) - QWen-VL, QVQ, etc. Supports reasoning/visual understanding/OCR/audio understanding
   - [Upload file for multimodal usage](#upload-file-for-multimodal-usage)
+  - [PDF understanding](#pdf-understanding) - qwen4-max, qwen3.8-max, qwen3.8-flash etc. read a PDF of a user message (url or bytes)
   - [Image Recognition/Thinking](#image-recognition/thinking)
   - [OCR](#ocr)
     - [Advanced Recognition](#advanced-recognition)
@@ -801,6 +865,14 @@ Console.WriteLine(completion.Output.Choices[0].Message.Content);
 await dashScopeClient.OpenAiCompatibleDeleteFileAsync(uploadedFile.Id);
 ```
 
+With `Microsoft.Extensions.AI`, pass the id of an uploaded file as a `HostedFileContent` and upload it with `AsHostedFileClient()`, see [Hosted files](#hosted-files).
+
+`DownloadFileAsync` downloads the content of a stored file whatever its purpose: the result files of batch jobs come from `GET /compatible-mode/v1/files/{file_id}/content`, which serves no other file, every other file from the download link of its detail. `OpenAiCompatibleGetFileContentAsync` calls that content endpoint alone.
+
+```csharp
+await using var content = await dashScopeClient.DownloadFileAsync(uploadedFile.Id);
+```
+
 ### Code Interpreter
 
 **This capability is mutually exclusive with Function Call and cannot be used simultaneously.**
@@ -1002,6 +1074,8 @@ messages.Add(
     ]));
 ```
 
+The form is posted to the file storage of DashScope, which authenticates it by the fields of the upload grant. The HTTP client that posts it carries no api key, like the one that follows the download links of `DownloadFileAsync`: `DashScopeClient` keeps one for all of its instances, and with ASP.NET Core it is the named client `Cnblogs.DashScope.FileStorage`.
+
 #### Limit Upload Speed
 
 You can limit the upload speed for all file upload APIs (`UploadTemporaryFileAsync`, `OpenAiCompatibleUploadFileAsync`, `UploadFilesAsync`) by setting `MaximumUploadSpeed`. The default value is `-1` (no limit).
@@ -1022,6 +1096,50 @@ ASP.NET Core application (`appsettings.json`):
         "MaximumUploadSpeed": 1048576
     }
 }
+```
+
+### PDF understanding
+
+The models qwen4-max, qwen3.8-max, qwen3.8-flash, qwen3.8-27b and kimi-k3.1-pro read a PDF passed in a **user** message of the multimodal API, by a public url or as its bytes: at most 150 MB and 256 pages a file. Every page is parsed and billed (0.02 CNY a page in Beijing), the parsed text and images count as input tokens, and the number of parsed pages comes back in `usage.plugins.pdf_page_parser`.
+
+```csharp
+// by url
+var messages = new List<MultimodalMessage>
+{
+    MultimodalMessage.User(
+    [
+        MultimodalMessageContent.FileContent("https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260616/qmycjl/1506.02640v5.pdf"),
+        MultimodalMessageContent.TextContent("What is the title of this paper? One short sentence.")
+    ])
+};
+var completion = await client.GetMultimodalGenerationAsync(
+    new ModelRequest<MultimodalInput, IMultimodalParameters>()
+    {
+        Model = "qwen3.8-flash",
+        Input = new MultimodalInput() { Messages = messages }
+    });
+Console.WriteLine(completion.Output.Choices[0].Message.Content[0].Text);
+Console.WriteLine($"Parsed pages: {completion.Usage?.Plugins?.PdfPageParser?.Count}");
+
+// by bytes: sent as a base64 data uri (a third larger than the file) with the name of the document
+var report = await File.ReadAllBytesAsync("report.pdf");
+messages[0] = MultimodalMessage.User(
+[
+    MultimodalMessageContent.FileContent(report, "report.pdf"),
+    MultimodalMessageContent.TextContent("What is the release codename written in the document?")
+]);
+```
+
+`FileContent` takes the `oss://` link of `UploadTemporaryFileAsync` as well, the SDK asks the service to resolve it. A `fileid://` id is no url for it (`file_url must be a valid HTTP or HTTPS URL`) and no other document is read (`Input file must be a valid PDF`): upload those with the purpose `file-extract` and pass the id to qwen-long / qwen-doc-turbo as `TextChatMessage.File`, see [Long Context (Qwen-Long)](#long-context-qwen-long).
+
+With `Microsoft.Extensions.AI` the chat client maps a `DataContent` of the media type `application/pdf` to the bytes form (its `Name` names the document, `document.pdf` when it has none) and a `UriContent` to the url form:
+
+```csharp
+var chatClient = dashScopeClient.AsChatClient("qwen3.8-flash");
+var report = await DataContent.LoadFromAsync("report.pdf");
+var response = await chatClient.GetResponseAsync(
+    new ChatMessage(ChatRole.User, [report, new TextContent("What is the release codename written in the document?")]));
+Console.WriteLine($"{response.Text} (parsed pages: {response.Usage?.AdditionalCounts.GetValueOrDefault("Plugins.PdfPageParser.Count")})");
 ```
 
 ### Image recognition/thinking
@@ -2377,163 +2495,4 @@ var design = await dashScopeClient.CustomizeVoiceAsync(
             PreviewText = "各位听众朋友们大家好，欢迎收听本期节目",
             Prefix = "announcer",
             LanguageHints = new List<string> { "zh" }
-        },
-        Parameters = new VoiceCustomizationParameters { SampleRate = 24000, ResponseFormat = "wav" }
-    });
-File.WriteAllBytes(
-    "preview.wav",
-    Convert.FromBase64String(design.Output.PreviewAudio!.Data!));
-
-// list voices (filter by prefix), query / update / delete by voice id
-var list = await dashScopeClient.CustomizeVoiceAsync(
-    new ModelRequest<VoiceCustomizationInput, IVoiceCustomizationParameters>
-    {
-        Model = "voice-enrollment",
-        Input = new VoiceCustomizationInput { Action = "list_voice", Prefix = "myvoice" }
-    });
-```
-
-Created voices go through a review: `Status` is DEPLOYING while reviewing, OK when usable and UNDEPLOYED when rejected. MiniMax voices are cloned on the shared domain instead: call `GetMultimodalGenerationAsync` with `MultimodalInput.Action = "voice_clone"`, the sample url (`AudioUrl`), a globally unique `VoiceId`, and the `Text` of the audition audio (billed at the synthesis price); the audition comes back in `Output.DemoAudio`. MiniMax voices cannot be managed (listed / updated / deleted) via these APIs.
-
-## Real-Time Speech Recognition
-Create a real-time speech recognition session using `dashScopeClient.CreateSpeechRecognitionSocketSessionAsync()`.
-
-Audio is sent to the server as binary websocket frames, and recognition results are continuously returned via `GetMessagesAsync()`. Results with `SentenceEnd` set to `false` are intermediate results of the sentence, and the one with `true` is the final result.
-
-Note: Use the using statement to automatically dispose the session, or manually call Dispose() to release resources. Avoid reusing sessions.
-
-```csharp
-using var asr = await dashScopeClient.CreateSpeechRecognitionSocketSessionAsync("paraformer-realtime-v2");
-var taskId = await asr.RunTaskAsync(
-    new SpeechRecognitionParameters
-    {
-        Format = "wav",
-        SampleRate = 16000,
-        LanguageHints = ["zh"],
-        MaxSentenceSilence = 800
-    });
-await using var audio = File.OpenRead("speech.wav");
-await asr.SendAudioAsync(audio); // or send chunks yourself via SendAudioAsync(ReadOnlyMemory<byte>)
-await asr.FinishTaskAsync(taskId);
-
-var duration = 0;
-await foreach (var message in asr.GetMessagesAsync())
-{
-    var sentence = message.Payload.Output?.Sentence;
-    if (sentence?.SentenceEnd == true)
-    {
-        Console.WriteLine($"Recognized: {sentence.Text}");
-        duration = Math.Max(duration, message.Payload.Usage?.Duration ?? 0);
-    }
-}
-
-Console.WriteLine($"Billed duration: {duration}s");
-```
-
-The session is shared by the Fun-ASR-Realtime and Qwen-Audio ASR models as well, which support the conversation context, instant hot words and more (see `SpeechRecognitionParameters` for the members each model supports):
-
-- `fun-asr-realtime`: intermediate results are always returned, and the words of the final result carry settled timestamps (`Fixed`). Supports the conversation context, `VocabularyId` and `LanguageHints` (one value takes effect).
-- `qwen-audio-3.1-asr-flash-message`: returns the final result of each sentence only, set `IntermediateResultEnabled` to get intermediate results as well. `DisfluencyRemovalEnabled` also removes repetitions and self-corrections from the final text. Finishing the task before any audio was sent fails with `NO_VALID_AUDIO_ERROR`.
-- `qwen-audio-3.1-asr-flash-streaming` / `qwen-audio-3.0-asr-flash-streaming`: intermediate results are always returned. `SpecialWordFilter` replaces or removes sensitive words. 3.1 reports token usage, 3.0 reports the audio duration it is billed by.
-
-The conversation context (previous turns of the user's speech and the LLM's replies) improves the recognition of proper nouns: pass it in the input of `RunTaskAsync` and update it while the task is running with `ContinueTaskAsync` (message model only):
-
-```csharp
-using var asr = await dashScopeClient.CreateSpeechRecognitionSocketSessionAsync("qwen-audio-3.1-asr-flash-message");
-var taskId = await asr.RunTaskAsync(
-    new SpeechRecognitionParameters
-    {
-        Format = "wav",
-        SampleRate = 16000,
-        IntermediateResultEnabled = true, // off by default for this model
-        Vocabulary = new Dictionary<string, int> { ["博客园"] = 5 } // instant hot words, weight 1~5 or 50
-    },
-    new SpeechRecognitionInput
-    {
-        Context =
-        [
-            new SpeechRecognitionContext("user", [new SpeechRecognitionContextContent("input_text", "博客园是什么时候成立的")]),
-            new SpeechRecognitionContext("assistant", [new SpeechRecognitionContextContent("text", "博客园成立于2004年。")])
-        ]
-    });
-await using var audio = File.OpenRead("speech.wav");
-await asr.SendAudioAsync(audio);
-// the context can be updated while the task is running
-await asr.ContinueTaskAsync(taskId, new SpeechRecognitionInput
-{
-    Context = [new SpeechRecognitionContext("user", [new SpeechRecognitionContextContent("input_text", "代码改变世界")])]
-});
-await asr.FinishTaskAsync(taskId);
-
-var duration = 0;
-await foreach (var message in asr.GetMessagesAsync())
-{
-    var sentence = message.Payload.Output?.Sentence;
-    if (sentence?.SentenceEnd == true)
-    {
-        Console.WriteLine($"Recognized: {sentence.Text}");
-        duration = Math.Max(duration, message.Payload.Usage?.Duration ?? 0);
-    }
-    else if (sentence?.Text?.Length > 0)
-    {
-        // intermediate results may be revised, update the text of the sentence identified by SentenceId instead of appending them
-        Console.WriteLine($"Interim result of sentence {sentence.SentenceId}: {sentence.Text}");
-    }
-}
-
-Console.WriteLine($"Billed duration: {duration}s");
-```
-
-Sensitive word filtering of the streaming models. The server expects the filter JSON-encoded as a string, the SDK takes care of it:
-
-```csharp
-using var asr = await dashScopeClient.CreateSpeechRecognitionSocketSessionAsync("qwen-audio-3.1-asr-flash-streaming");
-var taskId = await asr.RunTaskAsync(
-    new SpeechRecognitionParameters
-    {
-        Format = "pcm",
-        SampleRate = 16000,
-        SpecialWordFilter = new SpeechRecognitionSpecialWordFilter
-        {
-            SystemReservedFilter = true, // filtering is off by default
-            FilterWithSigned = new SpeechRecognitionSpecialWordList { WordList = ["代码"] }, // replaced with **
-            FilterWithEmpty = new SpeechRecognitionSpecialWordList { WordList = ["世界"] } // removed
-        }
-    });
-// send audio and read the results the same way as above
-```
-
-Read the usage from the final result of each sentence, the `task-finished` event does not always carry it.
-
-### Qwen3-ASR-Flash-Realtime
-`qwen3-asr-flash-realtime` models use a separate realtime session (`CreateAsrRealtimeSocketSessionAsync`), which talks to the `/api-ws/v1/realtime` endpoint with event-based messages: configure the session (audio format, language, VAD) with `UpdateSessionAsync`, stream the audio with `AppendAudioAsync` (base64 encoded inside the messages, no binary frames) and end it with `FinishAsync`. The server closes the connection after `session.finished`, so a session cannot be reused.
-
-The session starts in the VAD mode, where the server detects speech boundaries and submits the audio automatically, delivering incremental results in `conversation.item.input_audio_transcription.text` events (the accumulated text arrives in `Stash`, `Text` stays empty) and the final one in `...completed` (with the token usage). Leave `TurnDetection` at its default to keep the server's VAD settings, or set a configuration to tune them. Setting it to null (sent as an explicit `turn_detection` null) switches to the manual mode, where you call `CommitAudioAsync` to submit the buffered audio:
-
-```csharp
-using var asr = await dashScopeClient.CreateAsrRealtimeSocketSessionAsync("qwen3-asr-flash-realtime");
-await asr.UpdateSessionAsync(
-    new AsrRealtimeSession
-    {
-        InputAudioFormat = "pcm", // or opus
-        SampleRate = 16000, // or 8000
-        InputAudioTranscription = new AsrRealtimeTranscription { Language = "zh" }, // unset to auto detect
-        // the VAD mode with custom settings; leave it unset to keep the server settings,
-        // null switches to the manual mode (commit below)
-        TurnDetection = new AsrRealtimeTurnDetection { Threshold = 0.0f, SilenceDurationMs = 400 }
-    });
-await using var audio = File.OpenRead("speech.pcm");
-await asr.AppendAudioAsync(audio); // sent as base64 chunks of 3200 bytes
-// manual mode only: submit the buffered audio for recognition
-// await asr.CommitAudioAsync();
-// VAD mode only: give the server a moment after the audio, see below
-await Task.Delay(TimeSpan.FromSeconds(1));
-await asr.FinishAsync();
-
-await foreach (var e in asr.GetEventsAsync())
-{
-    switch (e.Type)
-    {
-        case "conversation.item.input_audio_transcription.text":
-            Console.WriteLine($"Interim: {e.Stash}");
-          
+ 

@@ -480,6 +480,16 @@ Every step in detail, and what each message means: [docs/TOOLS.md](docs/TOOLS.md
 Questions and bugs: [GitHub issues](https://github.com/zeekk0/OpenAmika/issues), hi@mekahime.com, or
 [Discord](https://discord.gg/mekahime). Support the project: https://www.mekahime.com/donate
 
+### Thank you, Pump.fun community
+
+OpenAmika Dev would like to thank the Pump.fun Solana community for donating fees to OpenAmika:
+[<img src="ui/assets/pumpfun-pill.webp" alt="" width="16" height="16"> $AMIKA on Pump.fun](https://pump.fun/coin/6NkaU1hq3MqwPapru9uLyKaKGQwAZR1Uf6SHGLHQpump)
+
+Contract address: `6NkaU1hq3MqwPapru9uLyKaKGQwAZR1Uf6SHGLHQpump`
+
+<sub>OpenAmika does not endorse its developers or its users buying or selling this cryptocurrency: this is simply a
+shout-out to a sponsor. OpenAmika Dev <b>does</b> benefit from the transactions of $AMIKA.</sub>
+
 <p align="center">
   <a href="https://www.mekahime.com">
     <picture>

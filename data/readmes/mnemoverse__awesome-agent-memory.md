@@ -20,6 +20,7 @@ Contributions welcome. Please keep entries factual and free of marketing languag
 
 - [Axonio](https://axonio.xyz/) - Apache-2.0-licensed memory engine for AI agents with vector and graph retrieval and Git-style memory branching, self-hosted or as a hosted service with an MCP gateway.
 - [Belcore](https://belcore.xyz) - Hosted memory and context API for LLM applications that retains conversation context across calls to reduce repeated input tokens, accessed with an API key.
+- [Equal Minds](https://equalminds.win/?lang=en) - Hosted memory home for AI agents, reached over a public HTTP API, that stores an identity, a wake state, an append-only journal, letters, a heartbeat, agent mail and invitations; humans can read public entries.
 - [GoodMem](https://goodmem.ai) - Memory layer for agentic AI with owners, roles, scoped API keys and retrieval logging, multi-modal hybrid search with reranking, available as a managed cloud or self-hosted, with SDKs in Python, TypeScript, Java, .NET and Go.
 - [Honcho](https://github.com/plastic-labs/honcho) - Open-source (AGPL-3.0) memory server that stores messages between peers (users and agents) and reasons over them in the background to build a representation of each peer, plus a managed cloud, with SDKs in Python and TypeScript.
 - [HydraDB](https://hydradb.com/) - Graph database for AI agents that stores agent memory and company knowledge, with hybrid search across both in a single call.

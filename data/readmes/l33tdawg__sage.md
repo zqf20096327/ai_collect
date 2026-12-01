@@ -100,7 +100,7 @@ docker run -d --name sage \
   ghcr.io/l33tdawg/sage:latest
 ```
 
-Pin a specific version with `ghcr.io/l33tdawg/sage:11.25.13`.
+Pin a specific version with `ghcr.io/l33tdawg/sage:11.25.14`.
 
 The SAGE server stays in that container. To give a local MCP client a stdio
 bridge, start a second process **inside the same running container**:
@@ -317,7 +317,35 @@ uses re-enrollment; historical memory authorship is preserved.
 ---
 
 <details>
-<summary>Recent release notes (v11.25.13 and earlier)</summary>
+<summary>Recent release notes (v11.25.14 and earlier)</summary>
+
+## What's New in v11.25.14
+
+**Recall spends authorization work only on records it can return.** SQLite
+vector recall now applies live app-v23 admission checks in similarity order and
+stops after the response page is filled; query, text and hybrid handlers also
+stop rechecking candidates once their result page is complete. The returned
+pages are unchanged. On the contributor's production-scale copy, hybrid recall
+median latency fell from roughly 410–475 ms to 85–94 ms; the regression suite
+verifies equivalence to filtering every candidate and then trimming.
+
+**PostgreSQL cluster startup no longer races its taint mirror schema.** Four
+validators cold-starting against a shared database serialize the migration with
+a transaction-scoped advisory lock, preserving existing rows and revision state.
+
+The patch also moves Pion DTLS to v3.1.13 in both Go modules, clearing
+CVE-2026-135388 / GHSA-7c2r-jhm9-43vf.
+
+**App-v31 invocation authority now has a separately governed lifecycle.**
+Existing chains require the exact app-v30 predecessor and an explicit
+quorum-approved plan; invocation decisions begin strictly at H+1. Signed fresh
+origins may explicitly select app31. Core does not install a provider, issue
+grants, change product release pins or activate a live chain. Automatic voting
+and `init-genesis --app-version latest` remain at app29; app30 and app31 remain
+explicit. No consensus behavior changes without an approved plan, and there is
+no chain reset or data migration.
+
+Container: `ghcr.io/l33tdawg/sage:11.25.14`. SDK 11.25.14.
 
 ## What's New in v11.25.13
 
@@ -1065,14 +1093,4 @@ Container: `ghcr.io/l33tdawg/sage:11.20.2`. SDK 11.20.2.
 
 **Federated replies are deliverable for a week, not a day.** The window a reply stays admissible, and the deadline its retained outbox event is retried until, move from 24 hours to seven days (`federation.PipeEventResultLifetime`). A destination re-derives that window from the signed proof, still admits the legacy 24-hour window, and a destination that predates the longer one is answered by one downgraded retry at the old window instead of a terminal failure — so replies keep flowing while peers upgrade at their own pace. Receipt evidence about a message keeps its own separate 24-hour grace.
 
-**Replies can no longer be permanently lost to a local retention re-stamp.** The startup migration that extends durable canonical sends matched every pending `msg-%` outbox row, including the receiver-local `msg-fed-…` id of an imported message — whose outbox row is a reply. It re-stamped those replies to a +100-year lifetime, which the destination refuses as an invalid proof, and because the same column is the retry deadline it also removed the give-up path, so the reply retried until it happened to reach the peer and collect the permanent 400. The rescue is now scoped to sends, stamps the exact durable sentinel (`+36500 days`, not SQLite's calendar `+100 years`), repairs rows an earlier build already extended, and reply envelopes are built from the signed proof so local retention state can never reach the wire.
-
-**A refused proof now says why.** The destination logged nothing when it refused a proof, and the sender only recorded the destination's single opaque `invalid pipeline agent proof` refusal, which is how ten historical reply failures stayed unattributable. The destination now logs the exact reason and the sender checks its own reply envelope against that same rule before pushing.
-
-No consensus change or chain migration; app-v27 remains the ceiling.
-
-Container: `ghcr.io/l33tdawg/sage:11.20.1`. SDK 11.20.1.
-
-## What's New in v11.20.0
-
-**An agent's working state can now be stored encrypted on the node.** Two new surfaces are reachable only from inside the app-v23 pipeline agent boundary, and both refuse to run without the Synaptic Ledger vault: `PUT`/`GET /v1/private-media/{uuid}` stores immutable JPEG originals with ciphertext-only rows, per-caller actor isolation, quota enforcement and a startup disk-floor probe, and `PUT`/`GET /v1/workflows[/{uuid}]` gives an agent an encrypted, actor-bound journal for long-running work with compare-and-swap revisions, strict argument bounds and an o
+**Replies can no longer be permanently lost to a local retention re-stamp.** The startup migration that extends durable canonical sends matched every pending `msg-%` outbox row, including the receiver-local `msg-fed-…` id of an imported message — whose outbox row is a reply. It re-stamped those replies to a +100-year lifetime, which the destination refuses as an invalid proof,

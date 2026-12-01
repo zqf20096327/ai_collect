@@ -72,6 +72,8 @@ docker compose up -d --build
 docker compose exec coding2api python scripts/create_user.py admin --role admin
 ```
 
+> **macOS / Docker 用户注意**：`docker-compose.yml` 默认把数据放进 **named volume `coding2api-data`**（VM 本地 ext4）。**别改回 `./data:/app/data` bind mount**——macOS 的 virtiofs 共享挂载上放 SQLite 会损坏库（反复 `database disk image is malformed`，最严重时主库头被清零）。详见「[部署注意](#部署注意)」。
+
 拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.15.1`）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
 
 ## 用户与角色
@@ -139,7 +141,7 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 2. **归一键**：剥免费档标记（`-free` / `free` 路径段）与命名空间前缀（含小浣熊 `sn-`）→ slug 化。列表按它判同模型、合并；聚合身份键再**删掉多余的分隔符**（`-` / `_` / `.` / 空白）比较（`hy4flash` = `hy4-flash`、`kimi-k3-1-pro` = `kimi-k3.1-pro`），对外 id 仍保留原写法。
 3. **展示名**：可读文本（`LongCat 2.5 Preview`）；上游给就用，否则从原代号派生，品牌写法从官方。
 
-`GET /v1/models` 的 `id` 全是归一键；转发自动换回原代号，`by_provider.{渠道}.raw_id` 可见。**三种写法都能请求**（少写 / 多写 / 换分隔符也行，`hy4flash` ↔ `hy4-flash`、`kimi-k3-1-pro` ↔ `kimi-k3.1-pro`）；同渠道内归一键重复 → 退回原代号。条目可选带 `cost {input, output, cache_read}`（USD / 百万 token）与 `reasoning_efforts`。上下文 / 输出上限同值双发：本仓字段 `max_input_tokens` / `max_output_tokens` + OpenRouter 风格别名 `context_length` / `max_completion_tokens`（源字段缺省时不发别名）。
+`GET /v1/models` 的 `id` 全是归一键；转发自动换回原代号，`by_provider.{渠道}.raw_id` 可见。**三种写法都能请求**（少写 / 多写 / 换分隔符也行，`hy4flash` ↔ `hy4-flash`、`kimi-k3-1-pro` ↔ `kimi-k3.1-pro`）；同渠道内归一键重复 → 退回原代号。上游按快照日挂 id 的渠道（CodeArts 的 `deepseek-v4.1-flash-1017`）在发现阶段就把展示名收敛到通用名，列表里只有 `deepseek-v4.1-flash` 一条，转发仍发上游那条 id。条目可选带 `cost {input, output, cache_read}`（USD / 百万 token）与 `reasoning_efforts`。上下文 / 输出上限同值双发：本仓字段 `max_input_tokens` / `max_output_tokens` + OpenRouter 风格别名 `context_length` / `max_completion_tokens`（源字段缺省时不发别名）。
 
 - **自定义别名**（`MODEL_ALIASES`，可热更）：`对外名=模型@渠道;对外名2=模型`，`@渠道` 可省。列表与请求解析共用一份，条目带 `custom_alias: true`；撞名 / 目标不存在 / 渠道不持有 → 该段 ERROR 跳过。无别名链。
 - **单模型查询**（`GET /v1/models/{id}`）：三种写法 + 别名都认，大小写不敏感。找不到 / 不在 Key 白名单 → 404（`model_not_found`），不泄露池内容。两个 models 路由都接受 `x-api-key` 与 `Authorization: Bearer`。
@@ -163,11 +165,15 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 
 ### OpenCode Zen（`zen`）
 
-[opencode.ai/zen](https://opencode.ai) 免费模型，免登录。上游清单混付费、无免费标记 → `-free` 后缀收窄 → 逐个探活 → **只剔除确定不可用**（付费 401 / 下线 400 / 区域 403）；`429` / 5xx / 超时**保留**（判活缓存 30 分钟；免费模型 **x0**）。
+[opencode.ai](https://opencode.ai) 免费模型，免登录。清单是**多模态目录**（chat / decision / embedding / image / video / realtime / transcription）→ 只留 `type=chat`；免费判定取「`-free` 后缀 **或** 零价」的并集（2026-12-01 实测 109 条里后缀 10 条、零价 11 条，`big-pickle` 零价无后缀必须认出来）→ 逐个探活 → **只剔除确定不可用**（付费 401 / 下线 400 / 区域 403）；`429` / 5xx / 超时**保留**（判活缓存 30 分钟；免费模型 **x0**）。展示名优先用上游 `name`（109 条全带），缺失才从 id 派生。
 
-**免费层门禁**：上游要伪装官方客户端（UA、会话头、`stream:true`、tools 含门禁工具）→ 自动满足；注入空壳工具，真调用被过滤。门禁是移动靶，全部做成配置（改完重启即换）：`ZEN_USER_AGENT`、`ZEN_API_ROOT`、`ZEN_MODELS_ROOT`、`ZEN_GATE_TOOLS`、`ZEN_CLIENT_PROFILE`（`legacy` 默认 / `v2`）。`v2` 复刻官方 2.x 头集合（4 个 session 副本、`x-opencode-client/project`、`b3`/`traceparent`）并注入 `<env>` 块；2.x 端点拆分时配 `ZEN_API_ROOT=/inference/openai/v1` + `ZEN_MODELS_ROOT=/inference/v1`。付费模型强制 `模型@zen` 也只报不可用。
+**稳定会话**：请求带 `x-opencode-session`，同一对话复用同一个值（`conversation_id` / `conversationId` / `prompt_cache_key` / 会话头 → 哈希成 14 位 base62，时间前缀按 5 分钟取整）。这样上游 prompt cache 才可能命中；无会话线索时回落每次新建（与历史行为一致）。
 
-**付费档（Console 充值 + API Key）**：凭证内容写 `{"api_key": "sk-…"}`（面板「Zen API Key」输入框，或批量导入同名字段）即切付费档——对话走 `/inference/openai/v1`、鉴权 `Bearer <key>`、不再注入门禁工具/`<env>`；模型清单走 `/inference/v1`，**摘掉 `-free` 与零价模型**（这两类带 Key 仍回 429，且那条 429 按账号记，会把付费凭证一起冷却）、不逐个探活。账号没开通任何付费模型时清单为空 → zen 不参与路由（管理台不再显示必撞的免费模型）。zen 是**单槽**渠道：带 Key 导入会更新既有虚拟凭证（不新增第二行），并清掉旧冷却——否则匿名行会先被调度选中、反复撞 429。Key 留空 = 保持匿名免费层。
+**免费层门禁**：上游要伪装官方客户端（UA、会话头、`stream:true`、tools 含门禁工具）→ 自动满足；注入空壳工具，真调用被过滤。门禁是移动靶，全部做成配置（改完重启即换）：`ZEN_USER_AGENT`、`ZEN_API_ROOT`、`ZEN_MODELS_ROOT`、`ZEN_GATE_TOOLS`、`ZEN_CLIENT_PROFILE`（`legacy` 默认 / `v2`）。**模型探活默认关**（`ZEN_PROBE_ENABLED=false`）：探活对每个免费模型真发推理、按请求吃免费额度，开启会把额度打光导致真实对话恒 429；清单带 `type`/`cost` 时按目录判定即可。**免费档必须经 Bun 侧车**（`ZEN_BRIDGE_URL`，默认 `http://127.0.0.1:18799`，镜像内随容器启动 `bridge/zen/bridge.ts`）：2026-12-01 实测上游按**出站 TLS/HTTP 栈指纹**分桶免费层——同 body/header/IP 下 Bun fetch 200、Python(OpenSSL) 恒 `429 FreeUsageLimitError`。侧车负责补齐官方 harness 形态（`stream:true`、`You are an AI agent running in OpenCode` preamble、`bash/glob/grep/read` 四件套 tools、session 头）。`v2` 复刻官方 2.x 头集合（4 个 session 副本、`x-opencode-client/project`、`b3`/`traceparent`）并注入 `<env>` 块；2.x 端点拆分时配 `ZEN_API_ROOT=/inference/openai/v1` + `ZEN_MODELS_ROOT=/inference/v1`。付费模型强制 `模型@zen` 也只报不可用。
+
+> 2026-12-01 实测：`/zen/v1/*` 与 `/inference/*` 是**同一个网关**（清单逐条同 id、假 key 同 401、免费模型同 429），`/zen/v1` 只是别名根；匿名额度耗尽时 `429 FreeUsageLimitError` **在身份校验之前**返回，不带任何门禁头也一样，故门禁伪装暂不是瓶颈。详见 `docs/zen-console-scan-2026-12-01.md`。
+
+**付费档（Console 充值 + API Key）**：凭证内容写 `{"api_key": "sk-…"}`（面板「Zen API Key」输入框，或批量导入同名字段）即切付费档——对话走 `/inference/openai/v1`、鉴权 `Bearer <key>`、不再注入门禁工具/`<env>`；模型清单走 `/inference/v1`，**摘掉 `-free` 与零价模型**（这两类带 Key 仍回 429，且那条 429 按账号记，会把付费凭证一起冷却）、不逐个探活。`401` 按正文分两套语义：匿名档 `Missing API key` → `INVALID`（只是这个模型要付费 key），付费档 `Invalid credential` → `DEAD`（key 真废了，交刷新任务/人工复活）。`usage.cost`（Console 给的真实美元扣费）映射成 `credit`，`opencode.estimated` 为真时标 `≈`。账号没开通任何付费模型时清单为空 → zen 不参与路由（管理台不再显示必撞的免费模型）。zen 是**单槽**渠道：带 Key 导入会更新既有虚拟凭证（不新增第二行），并清掉旧冷却——否则匿名行会先被调度选中、反复撞 429。Key 留空 = 保持匿名免费层。
 
 ### Kilo（`kilo`）
 
@@ -200,6 +206,7 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 - **开通前提**：账号须先在 OfficeAce 客户端登录并兑换邀请码，否则登录「成功」但拿不到模型密钥 → 点名报「账号未开通 OfficeAce 服务」。
 - **两套凭据**：`Basic model_app_key:model_app_secret`（不过期，聊天转发）与临时 AK/SK + `security_token` + `project_id`（约 2 小时，积分查询 / 签到）。混用得 `APIG.0303 app not found`。临时凭据由预刷新续期；`refresh_token` 一次性轮换，绑 `client_id=pdp5_for_agentarts` + DPoP 私钥（与 CodeArts 票不通用）。
 - **重新登录合并**：同 `account_id` 就地更新并解除「需重新登录」，冷却保留，不新增重复账号。
+- **`APIG.1009` 重登救不回来**：模型网关回 `401 AppKey or AppSecret is invalid` 时，OAuth 登录链路里的 `client-permission-validate` 原样下发**同一对** `model_app_key/secret`（实测 2026-12-01 连登三次、每次拿回的都是库里那把已在网关 401 的 key）。故登录落库后会额外用只读 `list_models` 校验聊天凭据：仍被上游判 DEAD 就写回「重登无效、需到 OfficeAce 客户端『模型 → 接入模型』重新接入」，并把该原因回给前端（`warning`）。硬禁用原因也据此区分，不再一律 `session dead`。
 - **三处协议特例**：限流走伪 200（`data:{"error":…}`，`81111/81114` 只冷却「该凭据 × 该模型」）；`81004` / `81009` 业务码先于状态码判定 → 模型级负缓存（成功即撤销）；`max_tokens` = 推理 + 正文总预算（`≥16` 自动加 1024 余量再夹到硬上限，`<16` 原样，未给不补）。
 - **积分即主账**：单位 `officeace_points`，每笔奖励独立到期不合并 → 「逐笔到期」。
 - **签到**：`POST /v1/subscription/bonus/claim`（写操作，body 必须 `{}` 且带 JSON `Content-Type`；上游当日幂等）。收获按剩余量增量算，封账到下个北京时间 0 点。
@@ -220,6 +227,7 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 - **按需登录（可选，默认关）**：凭证行「更多操作 → 账号密码」填手机号与密码（也可在导入 JSON 带 `phone`/`password` / `phone_number`），打开 `RACCOON_AUTO_LOGIN` 后，签到发现「今天没发」就调 `POST /api/web/auth/v1/login_with_password` 换新会话并重核。实测口径：`phone`/`password` 走 **AES-CFB（key `senseraccoon2023`、16 字节随机 IV 前置、Base64）**，密码 ≥8 位，**不需要验证码**。限制：每天每凭证最多一次；上游拒绝（`200004 phone_or_password_verify_error`）→ 标「需重新登录」并停手；`password_status=unset` 的账号填了也登不进。接口 `PUT /api/credentials/{id}/login-secret`（都留空 = 清除），密码加密落库、**不回显**、导出不含。登录成功后调 `devices_current_bind` 绑新会话（不绑则 `trusted=false`、心跳恒 400）；绑定失败不判登录失败。`derive_device_id` ≤64 字符（上游对超长回 `500 value too long for character varying(64)`）。
 - **活跃上报**：`POST /api/web/auth/v1/devices_current_heartbeat`，补 `x-client-*` 头族即 200、幂等。默认关，与 CodeBuddy 共用 `ACTIVITY_REPORT_ENABLED` / `ACTIVITY_REPORT_HOUR`。
 - **并发上限约 5**（第 6 个回 `429 user_model_rate_limited`）→ `RACCOON_MAX_CONCURRENCY` 默认 2，独立节流器。该 429 实为账号×模型频率窗口（恢复中位数 25min），冷却首枪 60s、同链翻倍、封顶 30min。
+- **账号级风控 `200108` / `200109`**（HTTP 429 + `"type":"rate_limit_error"`，但**不是**限流）→ `RESTRICTED`：整号长冷却、跳过整个渠道，同渠道 10 分钟内第二个凭证中招则整渠道暂停 24h。`200108` 的封禁实测全在 24h 内（n=36，中位 388min），故 12h 起步、翻倍封顶 24h；`200109`（「非官方客户端」）按文案「几小时」取 4h 起步。**聊天必须带设备头**（`x-client-device-id` 等），否则上游会把「已绑定设备 + 陌生会话」判成异常调用 —— 这是这两码的主因，不是并发或频率。
 
 ### 灵犀（`lingxi`）
 
@@ -243,6 +251,8 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 GENERIC_API_ENDPOINT=https://api.example.com/v1
 GENERIC_MODELS=gpt-6.2,kimi-k3.1-pro     # 可选：上游没有 /models 时的静态表
 GENERIC_CHAT_MIN_INTERVAL=0               # 可选：压低 RPM
+# 可选：额外实例（多渠道）——每条一个独立渠道 id
+GENERIC_CHANNELS=groq=https://api.groq.com/openai/v1;nvidia=https://integrate.api.nvidia.com/v1
 ```
 
 - **留空 = 不启用**：`GENERIC_API_ENDPOINT` 为空的部署里没有这条渠道（`/v1/models`、凭证页、ToS 提示都不出现）。
@@ -250,7 +260,7 @@ GENERIC_CHAT_MIN_INTERVAL=0               # 可选：压低 RPM
 - **端点校验**：`GENERIC_ALLOWED_ENDPOINTS` 非空只放行名单内；留空放行任意 **https** 端点。`http://` 仅允许回环（`localhost` / `127.0.0.1` / `::1`）——凭证是真实 API key，明文 http 打内网等于把 key 交给同网段任何人。内网自建请配 https（自签可走反代）或只监听回环 + 隧道。任何情况下都拒 `file://` 等非 HTTP scheme。
 - **错误分类与 Zen / Kilo 相反**：那两家无凭证，401 只是「要付费 key」→ 跳过渠道；这里 **401/403 = key 废了 → 硬禁用**；402 → 余额不足，429 → 限流，5xx → 其它。
 - **能力**：聊天、模型列表。无签到 / 成长 / 活跃上报 / 刷新 / 额度查询，对应任务自动跳过。
-- **限制**：一个部署只配一条（渠道 id 固定 `generic`）；要多接几家请拆部署。
+- **多渠道**（`GENERIC_CHANNELS`）：`名字=端点` 用 `;` 分隔，每个实例是一条**独立渠道**——独立统计键、独立节流桶、独立 `@名字` 后缀、独立凭证池、独立 `PROVIDER_PROXIES` 条目。名字即渠道 id，须匹配 `[a-z][a-z0-9_-]*`、不得与内置渠道重名、不得叫 `generic`（内置那条请用 `GENERIC_API_ENDPOINT`）。端点走与内置那条**同一份**白名单校验（`GENERIC_ALLOWED_ENDPOINTS` 对全部实例生效），`GENERIC_MODELS` 静态表也共用。ToS 评级沿用 `generic` 的 green。管理台的导入下拉会列出这些名字（后端 `GET /api/credentials` 的 `generic_providers` 下发，前端不穷举）。
 
 ### CodeBuddy 国际（`codebuddy_intl`）
 
@@ -282,6 +292,7 @@ codex -c "model_providers.coding2api={ name='coding2api', base_url='http://127.0
 
 - **`response_format`**：只放行 `{"type":"text"}`、`{"type":"json_object"}`、`{"type":"json_schema","json_schema":{name, schema, description?, strict?}}`，畸形 / 未知 → 400。Responses `text.format` 共用这段。
 - **`messages[].role` 白名单**：只放行 `system` / `user` / `assistant` / `tool` / `developer`，其余入口就地 400（`messages[i].role must be one of ...`），不发上游、不冷却、不记失败。`developer` 放行后由各渠道出站归一为 `system`（`provider.base.normalize_developer_role`）。非字符串 `role` 保留 `role must be a string`。
+- **入站压缩**：支持 `Content-Encoding: gzip`（不少客户端与反向代理默认压缩请求体），在读取层就地流式解压，并按**解压后**明文量判 16MB / 8KB 上限（此前按压缩后字节算，等于把限额放大成「16MB 压缩体 ≈ 数百 MB 明文」）。`br` / `zstd` 等其余编码回 `415 unsupported_content_encoding` 并说明支持范围；坏 gzip 交给 JSON 解析按 400 处理。
 
 ### Anthropic Messages API（Claude Code）
 
@@ -382,17 +393,20 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 ### 凭证暂停与批量运维
 
-- **暂停** = 摘出对话 + 签到 / 预刷新跳过；其余后台任务（额度探测、成长、活跃上报）照常。适用「不接聊天、积分继续领」。≠「已禁用」（渠道判定会话失效后的系统禁用，需重登后「恢复」）。同一开关 `POST /api/credentials/{id}/toggle`。Zen / Kilo 是虚拟占位行，**暂停是永久停用的唯一方式**；暂停也会把该渠道从模型列表摘掉。
+- **暂停** = 摘出对话 + 签到 / 预刷新跳过；其余后台任务（额度探测、成长、活跃上报）照常。适用「不接聊天、积分继续领」。≠「已禁用」（渠道判定会话失效后的系统禁用）。同一开关 `POST /api/credentials/{id}/toggle`；**`enabled=true` 会一并解除硬禁用**（否则留下 `enabled=1` 且 `disabled=1` 的僵尸态：点了「取消暂停」界面仍显示 session dead）。Zen / Kilo 是虚拟占位行，**暂停是永久停用的唯一方式**；暂停也会把该渠道从模型列表摘掉。
 - **批量**：`POST /api/credentials/batch`，`{action: "probe"|"toggle"|"checkin"|"revive", ids: [...], enabled?, force?}`，一次 ≤200 条，重复 id 去重。
 - **批量导入**：`POST /api/credentials/batch-import`，`{items: [{provider, credential, nickname?, tags?}]}`，一次 ≤100 条；坏条目进 `failed`（带 `index` 与原因），同渠道解密后内容一致进 `skipped`。支持粘贴 JSON 数组 / JSONL 或选文件。
 - **单条导出**：`GET /api/credentials/{id}/export` 返回与导入同形的 JSON（含明文凭证，仅 admin / operator，落 `credential.export` 审计）。
-- **「恢复」≠「取消暂停」**：`revive` 解系统硬禁用（需先重新登录），`toggle enabled=true` 才取消暂停。
+- **「恢复」≠「取消暂停」**：`revive` 解系统硬禁用（需先重新登录），`toggle enabled=true` 才取消暂停（顺带清硬禁用，但不动冷却）。
 - **`revive` 默认保留上游点名的冷却**（限流 / 余额 / 权益 / 风控）：清掉只会立刻再撞一次。强制清除走 `force=true`（前端「强制恢复」）。签到失败回 `ok=false` + 可读 `message`，不 500。审计只记一条汇总，写失败只 warning。
 
 ### 凭证限额与在途
 
 - **限额护栏**（行内「设置限额」，四项独立，全空 = 不受限，判定在选号前）：保留积分（剩余 ≤ 值 → 整号停用，余额未知不猜）、每日 token 上限、每日积分上限、按模型 token 上限（`{模型: 上限}`，只停该模型）。当日 = 北京时间自然日。写入 `PUT /api/credentials/{id}/limits`（整体替换，即时生效，审计 `credential.limits`）。
 - **凭证级模型白名单**（同一对话框）：`allowed_models` = fnmatch glob、逗号分隔，`''` = 不限制，语法与 API Key 的模型白名单一致。**只作用于对话 / 推理选号**：不在列表里的模型不选这个号，但不硬禁用、不写冷却，换个模型立即可用；签到 / 刷新 / 探活 / 额度探测 / 模型列表等后台路径不受限。模型名无法判定（空 / `auto`）时放行，避免把池子摘空。
+- **账号级模型黑名单**（`blocked_models`，同语法同语义，与白名单取**交集**、黑名单优先）：某号被某模型封了（`11102` 负缓存 / `6004` 模型限流）时只摘掉那一个模型，不必整号停用。同样只影响选号、不硬禁用、不写冷却；模型名无法判定时**不摘号**（黑名单 fail open —— 摘错号会直接减少可用容量）。
+- **不可续期标注**：凭证行在剩余时间后追加「不可续期」——该凭证**没有刷新凭据**（手工粘贴的 bearer-only token），到期只能重新粘贴。判定在写入口按凭证结构派生（`refresh_token` / `wps_sid` / `access_token` 任一存在即算可续期），**只在有到期时间时**判定；读路径对老库行按需派生一次。与「刷新令牌已失效」（需重新登录，`disabled_reason`）是两回事：前者是结构性的、重试无意义。
+- **凭证批量导出** `POST /api/credentials/export`（`{ids: [...]}`，≤200 条）：输出 `{credentials: [...], failed: [...]}`，条目与「批量导入」同形，可原样回灌；逐条隔离（解密失败 / 不存在只进 `failed`，带受控原因），与单条 `/export` 同一脱敏（去 `web_cookie` / `password`）、同一 `credential.export` 审计、`no-store`。
 - **并发编辑冲突**：编辑端点带 `expected_updated_at`（列表每行已返回），不匹配回 `409 credential_conflict` 并附当前行快照；管理台提示「已被他人修改，请刷新」。版本号只在**人工编辑**时推进，后台轮询/冷却写入不推进，所以打开着的编辑页不会被自己刷成过期。
 - **在途上限** `MAX_INFLIGHT_PER_CREDENTIAL`（默认 0 = 不限，可热更）：同一凭证并发达到该值后不再参与选号；计数进程内，租约在请求结束时释放，另有 600s TTL 兜底。**兼作负载键**：插在「免费优先」之后、到期额度之前 → 并发自动摊到空闲号。
 - **耗尽语义**：候选全因限额 / 在途跳过 → `no_healthy_credential` 503；模型级冷却 → `model_unavailable`；上游限流 / 额度类冷却统计记 `rate_limit`（对外码仍是 `no_healthy_credential`）。
@@ -446,7 +460,7 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 默认**最近 24 小时**（另有 7 / 30 天、全部、自定义）。自定义 = 两个 `datetime-local`，可只填一边；起点不早于终点 → 整窗作废。端点全收 `until`（epoch 秒，半开 `[since, until)`）。
 
-- **失败类型**（`CONTROLLED_ERROR_TYPES`）：收尾行取**最后一次错误的真实归因**——`model_unavailable` / `rate_limit` / `upstream_timeout` / `network_error`（本机 DNS / 连接失败，不冷却凭证）/ `context_overflow`（11115）/ `model_capability`（CodeArts 001001020）/ `model_not_found`（模型下线，与「请求无效」分开）。只有**一次都没选中凭证**才回落 `no_healthy_credential`。对外码相同，仅统计口径不同。
+- **失败类型**（`CONTROLLED_ERROR_TYPES`）：收尾行取**最后一次错误的真实归因**——`model_unavailable` / `rate_limit` / `upstream_timeout` / `network_error`（本机 DNS / 连接失败，不冷却凭证）/ `context_overflow`（11115）/ `model_capability`（CodeArts 001001020）/ `model_not_found`（模型下线，与「请求无效」分开）/ `truncated_stream`（流正常关闭但没走到终态）/ `empty_output`（上游走到终态却没有任何正文 / 思考 / 工具调用 / 用量——同号重试一次仍空才记失败，零冷却）。只有**一次都没选中凭证**才回落 `no_healthy_credential`。对外码相同，仅统计口径不同。
 - **请求 ID**：响应带 `X-Request-ID`，入站合法沿用否则自生成（`[A-Za-z0-9._:-]`、1–128 字符）；落 `usage_events.request_id`，**不透传上游**。
 - **尝试链响应头**（`EXPOSE_UPSTREAM_HEADERS=true` 才开，默认关）：`X-Upstream-Attempts` = 本次请求实际用过的凭证数，`X-Upstream-Degraded` = 是否走了 `MODEL_FALLBACK_GROUPS` 回退。关闭时中间件主动剥离同名头（含上游或中间盒回传的伪造值）。默认关的原因：这两个头等于把账号池规模、成本与路由指纹递给调用方。流式场景只反映**发响应头之前**的尝试，首帧之后的轮换无法回改已发出的头。
 - **内容拒绝冻结**：上游内容安全拒绝（当前只识别 CodeBuddy `11128`）不换号、不冷却，按发起者（用户名优先，无用户名用 API Key id）记一次。`ACCESS_FREEZE_THRESHOLD=N`（默认 `0` = 只记录）达到后对该「发起者 × 渠道」在发往上游前回 `403 provider_access_frozen`；`GET /api/access-freezes` 看命中与冻结状态，`POST /api/access-freezes/unfreeze` 解冻（operator+，写审计）。命中记录按明细同保留期（90 天）回收，列表在 SQL 侧过滤分页。
@@ -543,7 +557,7 @@ python3 scripts/restore_db.py data/backups/coding2api-20261014-030000.sqlite3 --
 | `ADMIN_USERNAMES` | 空 | 仅引导期（库里还没有活跃 admin）：首次启动提权 `admin`。**代码默认空，但 `.env.example` 与 `docker-compose.yml` 给 `admin`**——bootstrap 要求至少一个活跃 admin，模板留空会让首次启动直接失败 |
 | `USERS_FILE` | `secrets/users.txt` | 仅引导期：老式用户文件，启动导入一次 |
 | `PUBLIC_BASE_URL` | `http://127.0.0.1:8000` | 浏览器可达地址；TRAE 登录回调用；https 下发 HSTS。不决定会话 Cookie 的 `Secure`。配回环 / `0.0.0.0` → 回调基址取当前请求 origin |
-| `DATA_DIR` | `./data` | SQLite 与运行数据目录 |
+| `DATA_DIR` | `./data` | SQLite 与运行数据目录。**裸机跑**才是 `./data`；**Docker 部署用 named volume `coding2api-data`**（容器内仍挂 `/app/data`），禁止 bind mount 宿主目录——见「[部署注意](#部署注意)」，virtiofs 上放 SQLite 会损坏库 |
 | `DEFAULT_MODEL` | `deepseek-v4.1-flash` | 模型为空 / `auto` 时默认 |
 | `QUOTA_PROBE_MINUTES` | `60` | 额度探测周期（下限 1） |
 | `REFRESH_INTERVAL_MINUTES` | `30` | token 预刷新轮询周期（下限 5） |
@@ -605,6 +619,7 @@ python3 scripts/restore_db.py data/backups/coding2api-20261014-030000.sqlite3 --
 | `TRUST_PROXY` | `false` | 是否采信 `X-Forwarded-For`；仅「前恰好一层受信反代」时开 |
 | `TRUSTED_PROXIES` | 空 | `TRUST_PROXY=true` 时只对名单内（IP/CIDR，逗号分隔）的对端解析 XFF；留空 = 任意对端 |
 | `REQUIRE_TRUSTED_PROXIES` | `false` | 置 `true` 后「`TRUST_PROXY=true` 且名单为空/写坏」直接启动失败。默认 `false` 是为了不打断存量「名单留空」的部署，只由 doctor 给 WARN 提示 |
+| `BLOCKED_IPS` | `""` | 全站 IP 黑名单（IP/CIDR，逗号分隔）：命中即 403，拦在鉴权之前、所有路径生效。与 API Key 的 `allowed_ips` 是两层独立策略（那个按 Key 配、空 = 放行；这个全站一层、空 = 不拦）。不替代反代 / 防火墙，读路径 **fail open**；可热更 |
 | `ENABLE_DOCS` | `false` | 暴露 `/docs` 与 `/openapi.json` |
 | `DUMP_REQUEST_BODIES` | `false` | `/v1` 原始请求体落盘（含对话，仅排查）。可热更，目录 0700 / 文件 0600 / ≤200 份且不超 24h；改动进审计 |
 | `GATEWAY_PAUSED` | `false` | 全站暂停（kill switch）：所有 Key 鉴权的 `/v1` 端点返 503（`code=service_paused`），管理台照常。可热更，改动进审计并记 WARNING |
@@ -623,6 +638,9 @@ python3 scripts/restore_db.py data/backups/coding2api-20261014-030000.sqlite3 --
 | `ZEN_CLIENT_PROFILE` | `legacy` | 客户端指纹档位：`legacy`（1.x）/ `v2`（2.x） |
 | `ZEN_GATE_TOOLS` | `bash,read` | 门禁 tools 集合；可切 `bash,glob,grep,read`（v2 实测只需 `read`） |
 | `ZEN_USER_AGENT` | 空 | UA 模板（`{version}` 代入）；空 = legacy `opencode/<version>`、v2 `opencode/latest/<version>/cli` |
+| `ZEN_PROBE_ENABLED` | `false` | 免费档模型探活开关。探活每模型真发一次推理、吃上游免费额度（按请求计），开启会让真实对话恒 429；清单带 `type`/`cost` 时无需探活 |
+| `ZEN_BRIDGE_URL` | `http://127.0.0.1:18799` | 免费档出站桥（Bun 侧车）基址。上游按出站 TLS/HTTP 栈指纹分桶免费层，Python/OpenSSL 恒 429，必须经 Bun 侧车；空 = 免费档直连（仅付费档可用） |
+| `ZEN_BRIDGE_PROXY` | 空 | 侧车出站代理（如 `http://host.docker.internal:7897`）。免费额度还按**出口 IP** 分桶：本机 IP 耗尽时换出口即可继续 |
 | `KILO_API_ENDPOINT` | `https://api.kilo.ai/api/gateway` | Kilo 上游地址 |
 | `KILO_ALLOWED_ENDPOINTS` | `https://api.kilo.ai/api/gateway` | Kilo 白名单 |
 | `QODER_API_ENDPOINT` | `https://openapi.qoder.com.cn` | Qoder openapi（额度 / 登录）；国际站 `https://openapi.qoder.sh` |
@@ -634,6 +652,7 @@ python3 scripts/restore_db.py data/backups/coding2api-20261014-030000.sqlite3 --
 | `OFFICEACE_ALLOWED_ENDPOINTS` | `https://agentarts.cn-southwest-2.myhuaweicloud.com` | 只需控制面（模型网关由上游下发） |
 | `OFFICEACE_CHAT_MIN_INTERVAL` | `0` | OfficeAce 聊天最小间隔；可热更 |
 | `GENERIC_API_ENDPOINT` | `""` | 通用 OpenAI 兼容上游；留空 = 不启用该渠道 |
+| `GENERIC_CHANNELS` | `""` | 额外通用上游实例：`名字=端点;名字2=端点2`。每个实例独立渠道 id（独立统计/节流/`@名字`/凭证池），端点沿用 `GENERIC_ALLOWED_ENDPOINTS` 校验；名字须匹配 `[a-z][a-z0-9_-]*` 且不得重名/叫 `generic` |
 | `GENERIC_ALLOWED_ENDPOINTS` | `""` | 通用上游白名单；留空 = 放行任意 **https**（`http://` 仅回环） |
 | `GENERIC_MODELS` | `""` | 上游无 `/models` 时的静态模型表（逗号分隔） |
 | `GENERIC_USER_AGENT` | `""` | 覆盖出站 UA；空 = 不发自定义 UA |
@@ -641,6 +660,7 @@ python3 scripts/restore_db.py data/backups/coding2api-20261014-030000.sqlite3 --
 | `PROVIDER_PROXIES` | `""` | 按渠道出站代理；启动期项 |
 | `CREDENTIAL_PROXY_POOL` | `""` | 出口 IP 粘性：全局代理池（分号分隔），按凭证 id 稳定哈希分配；启动期项 |
 | `PRIVACY_RULES` | `""` | 出站隐私脱敏规则（连接串 userinfo / 邮箱 / 手机号 / 内网 IP），只改出站副本；`request.raw`、`tool_calls` 参数与 JSON Schema 不动，占位符不还原。`""` = 关闭 |
+| `MODEL_CHAT_MIN_INTERVALS` | `""` | 按 (渠道, 模型) 的事前最小间隔：`渠道:模型=秒`（渠道可省 = 所有渠道，模型支持 glob，`;` 或 `,` 分隔，如 `codebuddy:glm-*=6`）。与下面的渠道/凭证桶正交：上游按模型限速时只拖慢命中的模型。`""` = 关闭；可热更 |
 | `CODEBUDDY_CHAT_MIN_INTERVAL` | `5` | CB 聊天节流（按凭证分桶）；可热更 |
 | `CODEBUDDY_INTL_CHAT_MIN_INTERVAL` | `5` | CB 国际节流，独立；可热更 |
 | `ZEN_CHAT_MIN_INTERVAL` | `0` | Zen 节流；可热更 |
@@ -696,6 +716,9 @@ python3 scripts/restore_db.py data/backups/coding2api-20261014-030000.sqlite3 --
 ## 部署注意
 
 - **平台范围：仅 Linux / macOS**。单实例锁（`src/instance_lock.py`）依赖 `flock`，Windows 直接跑会以可读中文退出；请用 WSL2 / Docker。`data/` 的 `0700` 信任边界在 Windows 下由 `src/security/private_files.py` 改用 `icacls` 收紧 ACL。
+- **同一 `DATA_DIR` 只能一个写者**：宿主进程（`python -m src.main` / launchd）与 Docker 容器若共用 `./data`，**不要同时运行**。macOS virtiofs 挂载下 `flock` 不跨宿主/容器：宿主已持锁时容器照样拿到锁，单实例保护失效，两个进程双写 SQLite 会损坏库（实测 `database disk image is malformed`）。切换部署形态时先停一侧（`launchctl bootout` 或 `docker compose stop`），确认另一侧未运行再启动。容器运行时也不要在宿主删改 `-wal`/`-shm`，否则容器报 `disk I/O error`；维护前先停容器。
+- **Docker 部署：`DATA_DIR` 必须用 named volume，禁止 bind mount 宿主目录**（`./data:/app/data`）。`docker-compose.yml` 默认已是 named volume `coding2api-data`，**别改回 `./data`**。原因：macOS 上 Docker（Docker Desktop / colima，`vmType: vz` + `mountType: virtiofs`）把宿主目录 bind mount 进容器后，容器看到的是 **virtiofs/FUSE 共享文件系统**——SQLite 依赖的 `flock`/POSIX 锁、`mmap`、`fsync`、原子 rename 跨 VM 边界不成立，WAL 写入会被写坏。实测症状：反复 `database disk image is malformed`、`integrity_check` 报索引行缺失，最严重时**主库文件头被整段清零**（`0000...`，库直接打不开），只能从备份抢救。named volume 落在 VM 本地 ext4，锁语义可靠。校验：`docker exec coding2api stat -f -c '%T' /app/data` 应输出 `ext2/ext3` 一类本地 fs，**出现 `fuse` / `virtiofs` 就是错的**。历史数据迁移见 `scripts/migrate-data-to-volume.sh`。
+- **多 checkout / worktree：只在主仓目录部署**。服务实例只有一个是主仓那套（发布到主仓 `.env` 的 `PORT`，数据在主仓项目的 named volume）。`coding2api-data` 卷名带**项目名前缀**（如 `coding2api_coding2api-data`），而各 worktree / checkout 的 compose 项目名不同（由目录名决定），所以它们各自 `up` 会拿到**不同的卷 + 不同的端口**（worktree 常用自己那份 `.env`，如 `PORT=8000`）→ 变成第二个服务实例、数据与主仓分叉，还可能和主仓抢同一个宿主端口。git worktree 只用来跑 PR 测试 / 贡献代码：改完合并进 main，再在**主仓目录** `docker compose up -d --build` 重建唯一的生产容器。不要在 worktree 目录 `up` 长驻服务。
 - **挂载属主**：容器内 uid 1001（`appuser`）→ `mkdir -p data secrets && sudo chown -R 1001:1001 data secrets`。
 - **时区**：镜像默认 `TZ=Asia/Shanghai`；签到 / 额度周期按「今天 9 点」判断 → 必须与宿主一致。
 - **TRAE 回调地址**：`PUBLIC_BASE_URL` 默认只在本机可用，远程 / 容器部署改成浏览器能开的地址。忘改也不会静默失败：基址落回环 / `0.0.0.0` → 回调改用当前请求 origin；「添加凭证」显示实际地址。浏览器侧打不开回调时（NAS / 远程常见「网络错误」），把地址栏整条链接粘回 TRAE 粘贴框即可完成登录。

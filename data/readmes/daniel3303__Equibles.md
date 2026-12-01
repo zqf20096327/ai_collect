@@ -32,7 +32,7 @@ Everything marked **Self-hosted** is scraped, stored, and served by this repo �
 | **Congressional Trading** | House/Senate disclosures | ✅ | ✅ | Securities transactions by members of Congress, including the filed stock, option, bond, or other instrument |
 | **Short Data** | SEC / FINRA | ✅ | ✅ | Fails-to-deliver (SEC), daily short volume and short interest (FINRA) |
 | **Economic Indicators** | FRED (Federal Reserve), Bank of Canada, Statistics Canada | ✅ | ✅ | US and Canadian interest rates, inflation, employment, GDP, yield spreads, and more |
-| **Stock Prices** | Yahoo Finance | ✅ | ✅ | Daily OHLCV prices with technical indicators (SMA, RSI, MACD) |
+| **Stock Prices** | Your [Equibles account](#prices-from-your-equibles-account) | ✅ | ✅ | Daily OHLCV prices with technical indicators (SMA, RSI, MACD) |
 | **European Listings** | ESMA/FCA FIRDS + exchange directories | ✅ | ✅ | Verified share listings on Euronext (Paris, Amsterdam, Brussels, Dublin, Oslo, Milan, Lisbon), Xetra, Nasdaq Stockholm, Helsinki and Copenhagen (main market and First North), BME, GPW and the London Stock Exchange (main market and AIM), keyed by ISIN and venue, with daily prices in the listing's own currency; every market with a directory adapter runs automatically; the price, dividend, financial-statement and fund-holding MCP tools accept them as `MIC:TICKER` (`XPAR:AIR`; see `docs/equity-identity.md`) |
 | **Futures Positioning** | CFTC | ✅ | ✅ | Commitments of Traders (COT) data for 30+ futures contracts |
 | **Market Indicators** | CBOE | ✅ | ✅ | VIX volatility index (1990+) and put/call ratios by category |
@@ -94,7 +94,7 @@ This starts:
 | **db** | 5432 | ParadeDB (PostgreSQL + pgvector + pg_search) |
 | **web** | 8080 | Web portal for browsing data |
 | **mcp** | 8081 | MCP server for AI assistants |
-| **worker** | — | Scrapers (SEC, FINRA, Congress, FRED, Bank of Canada, Statistics Canada, Yahoo, CFTC, CBOE, USAspending, open.canada.ca contracts, FDA, FIRDS, European exchange directories) |
+| **worker** | — | Scrapers (SEC, FINRA, Congress, FRED, Bank of Canada, Statistics Canada, Equibles account prices, CFTC, CBOE, USAspending, open.canada.ca contracts, FDA, FIRDS, European exchange directories) |
 
 Data scraping starts automatically. SEC filings, holdings, insider trades, and congressional trades will begin populating within minutes.
 
@@ -124,6 +124,30 @@ To get a key:
 1. Register at [fred.stlouisfed.org/docs/api/api_key.html](https://fred.stlouisfed.org/docs/api/api_key.html)
 2. Copy the 32-character API key
 3. Set `Fred__ApiKey` in your `.env` file or environment variables
+
+**Prices from your Equibles account:**
+
+The worker reads daily prices, dividends and splits for the tickers you name from your [Equibles](https://equibles.com) account through the Equibles API. A new install has no prices until an account is connected. Every request counts against your account's daily API limit, so name the tickers to sync: a US listing by its ticker, a listing on another exchange as `MIC:TICKER`:
+
+```env
+# .env
+EquiblesApi__Tickers__0=AAPL
+EquiblesApi__Tickers__1=MSFT
+EquiblesApi__Tickers__2=XLON:BP
+```
+
+Then sign the install in, one of two ways:
+
+- **Connect button:** open **Status**, find **Equibles Price Sync** and click **Manage**, then **Connect your Equibles account**. Approve the code it shows on equibles.com. The install gets read-only access, which you can revoke from your Equibles dashboard.
+- **API key:** create a key on equibles.com and set `EquiblesApi__ApiKey=eq_...`.
+
+The first sync of a ticker reads its history back to `Worker__MinSyncDate`; each later sync reads only the last few sessions. Without `EquiblesApi__Tickers`, the sync uses `Worker__TickersToSync`. `EquiblesApi__QuotaReserve` (default 10) keeps that many requests of the daily limit unspent for your own API and AI assistant use. Each company's industry and sector come from your account's stock profile, read about once a month per ticker, share counts come from SEC filings, and market capitalization comes from your account's valuation, read with the profile and moved each day with the latest close. The profile also gives a company's website when its filings and Wikidata name none. A listing on another exchange is stored in the unit it is quoted in (pence for most London lines), and a session its exchange's own trade feed wrote is kept as the feed wrote it.
+
+On the Pro plan, `EquiblesApi__WholeMarket=true` mirrors every US listing of the install instead of the named tickers. Each new session comes from the market's daily file; with a re-read of the last stored session that is about 28 requests a day. A stock whose prices your account adjusted for a split or dividend, about 120 on a typical day, is fetched again whole. Each listing also costs about one request every two days in upkeep: a weekly read of its dividends and splits, and a monthly re-read of its history. The first sync reads each listing's history, about 8 requests a listing, so it spreads over a few days: `EquiblesApi__WholeMarketDailyRequests` (default 20,000) caps what the sync spends in a day. On another plan the install keeps syncing its named tickers.
+
+To mirror other markets as well, name their countries: `EquiblesApi__WholeMarketCountries__0=GB`, `EquiblesApi__WholeMarketCountries__1=JP`, and so on. Every verified listing of each country in the install's catalog is then mirrored the same way, in the unit it is quoted in, from that market's daily file (one request for each 1,000 listings); its last three sessions are read again each day, since some exchanges' closes land a day or two late. A country's first sync costs about 8 requests a listing (Germany has about 3,600 listings, India about 6,800), and it waits each day until the US listings' upkeep is done; once synced, Germany costs about 2,000 requests a day, nearly all of it its listings' upkeep.
+
+A US listing that leaves the install's directory (a delisting, a merger, a ticker change) is read once more for the sessions it traded since the last sync, and its last dividends and splits, from the account's history of that retired listing. While the account still prices the ticker as trading, nothing is written and it is asked again the next day, for up to a month after the listing's last stored session. A listing on another exchange is not read after it leaves.
 
 **Ticker Filtering (optional):**
 
@@ -223,7 +247,7 @@ The MCP server exposes financial data tools for AI assistants (Claude, ChatGPT, 
 - **Fund & Adviser Filings** — Fund portfolio holdings (NPORT), registered-fund operations (N-CEN), exempt offerings (Form D), and SEC-registered and exempt reporting investment-adviser lookup and search (Form ADV)
 - **Short Data** — Daily short volume, market-wide largest daily short volume, bi-monthly short interest, and the latest short-interest snapshot across tickers
 - **Economic Indicators** — FRED, Bank of Canada and Statistics Canada lookup, a latest macro snapshot per country (US or CA), indicator search across categories
-- **Stock Prices** — Daily OHLCV history with adjusted close, latest close across one or more tickers, and on-demand technical indicators (EMA, Stochastic Oscillator, Average True Range, On-Balance Volume, Bollinger Bands)
+- **Stock Prices** — Daily OHLCV history with adjusted close, latest close across one or more tickers, and on-demand technical indicators (28, from moving averages, MACD, ADX and the Ichimoku Cloud to RSI, Williams %R, Bollinger Bands, Keltner Channels, ATR and Money Flow Index)
 - **Futures Positioning** — COT positioning data, latest snapshot across all contracts, contract search
 - **Market Indicators** — VIX historical data, put/call ratios by type (equity, index, total, VIX, ETP)
 - **Government Contracts** — Federal contract awards won by a ticker (awarding agency, amount, period dates) and a ranking of the top public-company contractors by total federal dollars over a date range, for the US (USAspending.gov) or Canada (open.canada.ca proactive publication of contracts since fiscal 2017-2018, in Canadian dollars)
@@ -447,7 +471,7 @@ This self-hosted build exposes 70 tools over MCP. The hosted server at `https://
 - GetStockPrices — daily OHLCV plus the stored auxiliary adjusted close when it differs
 - GetLatestClosingPrices — latest close/change/volume
 - GetDividendHistory — stored cash dividends for an exact stock or ETF listing
-- GetTechnicalIndicators — several technical indicators in one call (SMA, EMA, MACD, RSI, stochastic, Bollinger Bands, ATR, OBV)
+- GetTechnicalIndicators — several of 66 technical indicators in one call (simple, exponential, weighted, Hull, volume-weighted, double, triple, triangular, Kaufman, T3, smoothed and McGinley moving averages, linear regression, MACD, PPO, APO, ADX, Aroon, Vortex, Ichimoku, Parabolic SAR, Supertrend, Chandelier exits, traditional, Fibonacci and Camarilla pivot points, RSI, Connors RSI, stochastics, Williams %R, CCI, CMO, momentum, rate of change, TRIX, KST, Coppock, DPO, TSI, the Fisher transform, other oscillators, balance of power, Bollinger, Keltner and Donchian channels, moving-average envelopes, ATR, normalized ATR, true range, standard deviation, historical volatility, choppiness, the mass index, OBV, the A/D line, price volume trend, the Chaikin oscillator, MFI, CMF, relative volume, the force index, ease of movement, the volume oscillator)
 - ListTechnicalIndicators — every indicator with its parameters and columns
 
 **Government contracts (USAspending, open.canada.ca)**

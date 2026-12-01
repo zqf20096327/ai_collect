@@ -31,7 +31,7 @@ JobAppAgent (Job Application Agent) is an [Agent Skill](https://agentskills.io/s
 
 ```bash
 npx job-application-agent@latest install --source=readme
-npx job-application-agent@latest apply <url>
+npx job-application-agent@latest apply <url> --source=readme
 ```
 
 `<url>` is the HTTPS posting for one role from [https://jobappagent.com/jobs](https://jobappagent.com/jobs). `apply` takes that URL and prints a prompt for your coding agent. You choose whether the agent sends the application, or fills the employer's own page and stops before Submit so you can review it there. There is no separate review page.
@@ -81,8 +81,8 @@ Requires Node.js 20 or newer and a browser-capable coding agent.
 Setup templates are available for **Hermes Agent**, **Grok Bot**, and **OpenClaw**:
 
 ```bash
-npx job-application-agent@latest platforms
-npx job-application-agent@latest platforms hermes
+npx job-application-agent@latest platforms --source=readme
+npx job-application-agent@latest platforms hermes --source=readme
 ```
 
 Replace `hermes` with `grok` or `openclaw` for that guide. These commands print
@@ -93,6 +93,55 @@ The [Grok Bot template](https://x.ai/bot/0PNQABev0aiAUlhWI83XH) starts in review
 mode (confirm each submit); you can switch on auto-apply when you ask.
 The existing installer also supports Codex, Claude Code, Cursor, Copilot, and
 Gemini skill directories when present.
+
+### Use as an MCP server
+
+`job-application-agent mcp` is a local [Model Context Protocol](https://modelcontextprotocol.io) server over stdio, in 3.8.13 and later. It needs Node.js 20 or newer and does not require the skill to be installed first.
+
+Claude Desktop (`claude_desktop_config.json`), Cursor (`~/.cursor/mcp.json`), and Windsurf (`~/.codeium/windsurf/mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "job-application-agent": {
+      "command": "npx",
+      "args": ["-y", "job-application-agent@latest", "mcp"]
+    }
+  }
+}
+```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "job-application-agent": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "job-application-agent@latest", "mcp"]
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add job-application-agent -- npx -y job-application-agent@latest mcp
+```
+
+On Windows, if the client cannot start `npx` directly, use `cmd` as the command and put `/c`, `npx` first in the arguments.
+
+| Tool | What it returns |
+|---|---|
+| `status` | Installed version, server version, and whether automatic updates are on |
+| `platforms_list`, `platform_guide` | The platform setup guides |
+| `community_jobs` | One page of the public community job feed, with optional `query`, `applicationChannel`, `limit`, and `cursor` |
+| `first_job_guide` | Next steps for a first job in `review-each` |
+| `apply_review_prompt` | A review-mode prompt for one HTTPS job URL |
+
+Every tool is read-only. None of them opens a browser, fills or submits an application, sends a message or email, or changes an approval setting. Outreach, profile, résumé, and ledger data are not exposed. `community_jobs` is the only tool that uses the network, and its request carries no candidate data.
 
 On Linux, profile storage uses the Secret Service via the `secret-tool` CLI. Install it with `sudo apt-get install libsecret-tools` (Debian/Ubuntu) or the equivalent package manager command for your distribution.
 

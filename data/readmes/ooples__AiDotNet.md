@@ -32,7 +32,7 @@
 | Neural network architectures | **1,400+** |
 | Classical ML algorithms | **390+** |
 | Computer vision models | **650+** |
-| Language models | **430+** |
+| Language models | **440+** |
 | Audio models | **340+** |
 | Video models | **180+** |
 | Time-series models | **130+** |
@@ -52,6 +52,7 @@ Counts come from the compiled assemblies: a model is a public concrete type with
 [Getting Started](#installation) •
 [Samples](https://github.com/ooples/AiDotNet/tree/master/samples) •
 [Documentation](https://aidotnet.dev/docs) •
+[Pretrained models](catalog/v1/) •
 [API Reference](https://ooples.github.io/AiDotNet/api/) •
 [Contributing](#contributing)
 

@@ -178,6 +178,7 @@ In this step, we will learn the fastest and cheapest way to improve results for 
 - [How does the System Prompt work?](https://outcomeschool.com/blog/system-prompt)
 - [How does In-Context Learning work?](https://outcomeschool.com/blog/in-context-learning)
 - [How does Chain-of-Thought (CoT) Prompting work?](https://outcomeschool.com/blog/how-does-chain-of-thought-prompting-work)
+- [How does Self-Consistency Prompting work?](https://outcomeschool.com/blog/self-consistency-prompting)
 - [How does Prompt Chaining work?](https://outcomeschool.com/blog/how-does-prompt-chaining-work)
 - [How does Tree of Thoughts work?](https://outcomeschool.com/blog/how-does-tree-of-thoughts-work)
 - [What is Context Engineering?](https://outcomeschool.com/blog/context-engineering)
@@ -194,6 +195,7 @@ If you want a quick introduction to RAG before starting, watch: [AI Engineering 
 - [How does an embedding model work?](https://outcomeschool.com/blog/embedding-model)
 - [How does a Vector Database work?](https://outcomeschool.com/blog/how-does-a-vector-database-work)
 - [How does Approximate Nearest Neighbor (ANN) Search work?](https://outcomeschool.com/blog/how-does-approximate-nearest-neighbor-ann-search-work)
+- [How does HNSW work?](https://outcomeschool.com/blog/hierarchical-navigable-small-world-hnsw)
 - [How does Semantic Search work?](https://outcomeschool.com/blog/how-does-semantic-search-work)
 - [How does an Inverted Index work?](https://outcomeschool.com/blog/inverted-index)
 - [How does BM25 work?](https://outcomeschool.com/blog/bm25)
@@ -259,6 +261,7 @@ In this step, we will learn how to measure whether our system is actually doing 
 - [What is LLM as a Judge?](https://outcomeschool.com/blog/llm-as-a-judge)
 - [How to Evaluate AI Agents? Metrics, Methods, and Best Practices](https://outcomeschool.com/blog/ai-agent-evaluation)
 - [What is AI Agent Observability? Traces, Spans, and Metrics Explained](https://outcomeschool.com/blog/ai-agent-observability)
+- [How do data drift and concept drift differ?](https://outcomeschool.com/blog/data-drift-vs-concept-drift)
 
 ### Step 9: AI Safety, Security, and Trust
 
@@ -299,6 +302,7 @@ In this step, we will learn what to do when prompting and RAG are not enough: wh
 - [How does Fine-Tuning work?](https://outcomeschool.com/blog/how-does-fine-tuning-work)
 - [How does Instruction Tuning work?](https://outcomeschool.com/blog/instruction-tuning)
 - [What is LoRA (Low-Rank Adaptation)?](https://outcomeschool.com/blog/lora-low-rank-adaptation-of-llms)
+- [How does QLoRA fine-tune on one GPU?](https://outcomeschool.com/blog/quantized-low-rank-adaptation-qlora)
 - [How does Prefix Tuning work?](https://outcomeschool.com/blog/how-does-prefix-tuning-work)
 - [How does Knowledge Distillation work?](https://outcomeschool.com/blog/how-does-knowledge-distillation-work)
 - [What is Continual Learning in LLMs? Solving Catastrophic Forgetting](https://outcomeschool.com/blog/continual-learning-in-llms)
@@ -368,6 +372,10 @@ In this step, we will see everything come together in one of the most requested 
 - [How do you evaluate a voice AI agent?](https://outcomeschool.com/blog/voice-agent-evaluation)
 - [How do simulated callers test a voice agent automatically?](https://outcomeschool.com/blog/simulated-caller-testing)
 - [What metrics matter for a production voice agent?](https://outcomeschool.com/blog/voice-agent-metrics)
+- [How do you debug a bad voice agent call with traces and recordings?](https://outcomeschool.com/blog/debugging-voice-agent-calls)
+- [How do guardrails keep a voice agent safe on live calls?](https://outcomeschool.com/blog/voice-agent-guardrails)
+- [How do you scale a voice AI agent to thousands of concurrent calls?](https://outcomeschool.com/blog/scaling-voice-agents)
+- [What drives the cost per minute of a voice AI agent?](https://outcomeschool.com/blog/voice-agent-cost-per-minute)
 
 ### Step 14: Prepare for Forward Deployed Engineer Interviews
 

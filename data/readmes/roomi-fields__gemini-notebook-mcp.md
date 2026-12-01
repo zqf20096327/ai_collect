@@ -1,12 +1,12 @@
 <div align="center">
 
-# NotebookLM REST API + MCP server
+# Gemini Notebook (NotebookLM) MCP server + REST API
 
 **Automate Google Gemini Notebook — formerly, and still widely known as, NotebookLM — at scale. 62-endpoint HTTP REST API for n8n / Zapier / Make / curl, an MCP server for Claude Code / Cursor / Codex, a UTCP interface for clients that call the API natively, and Rust and Ruby clients. Citation-backed Q&A, full Studio generation (audio · video · infographic · report · presentation · data table), multi-account rotation with auto-reauth across personal and Google Workspace accounts.**
 
-> v4.12.0 — **Node 22 is now the floor, and the last four open advisories are gone with it.** The declared floor of Node 18 had quietly become fiction: three production dependencies already required Node 20 or newer, and the test matrix kept passing on 18 without exercising them. Raising it also let the third-party file globber go — its dependency chain carried four advisories with no fix upstream — replaced by Node's built-in search, now actually under test. Builds on **4.0.0**, where the HTTP API stopped being open to the network and to any web page ([GHSA-p69m-c5rf-g2c3](https://github.com/roomi-fields/gemini-notebook-mcp/security/advisories/GHSA-p69m-c5rf-g2c3)): it binds loopback, refuses unlisted origins, and takes a bearer token — **remote access and Docker require `NOTEBOOKLM_API_KEY`**, see [Securing the HTTP API](./deployment/docs/15-SECURITY.md). Built on a **dual transport** — the internal `batchexecute` RPC API (10-100× faster than scraping, immune to UI rebrands) with the Playwright browser as an automatic fallback. See the [changelog](./CHANGELOG.md).
+> v4.12.0 — **One command registers the server with your MCP clients.** `npx -y @roomi-fields/notebooklm-mcp setup` finds Claude Code, Codex, Claude Desktop, Cursor, Windsurf, Gemini CLI, VS Code and Cline on your machine and adds the server to each, backing every config file up first. The HTTP API has been closed to the network since **4.0.0** ([GHSA-p69m-c5rf-g2c3](https://github.com/roomi-fields/gemini-notebook-mcp/security/advisories/GHSA-p69m-c5rf-g2c3)): it binds loopback, refuses unlisted origins, and takes a bearer token — **remote access and Docker require `NOTEBOOKLM_API_KEY`**, see [Securing the HTTP API](./deployment/docs/15-SECURITY.md). Built on a **dual transport** — the internal `batchexecute` RPC API (10-100× faster than scraping, immune to UI rebrands) with the Playwright browser as an automatic fallback. See the [changelog](./CHANGELOG.md).
 
-> **Note (July 2026):** Google rebranded **NotebookLM** to **Gemini Notebook**. It is the same product, existing links redirect, and this project drives the same underlying service — the browser path was updated for the new DOM in v2.3.0 and the RPC path in v3.0.0. Package and repository keep the `notebooklm` name.
+> **Note (July 2026):** Google rebranded **NotebookLM** to **Gemini Notebook**. It is the same product, existing links redirect, and this project drives the same underlying service — the browser path was updated for the new DOM in v2.3.0 and the RPC path in v3.0.0. The repository was renamed `gemini-notebook-mcp` in November 2026 (the old address redirects); the npm package keeps its name, `@roomi-fields/notebooklm-mcp`.
 
 <!-- Badges -->
 
@@ -29,6 +29,11 @@
 > They are undocumented, so they can change without notice — when that happens we
 > ship a fix, as we have for every change so far.
 >
+> Google's own [Gemini Notebook API](https://developers.google.com/notebook/docs/mcp)
+> opened in public preview in November 2026. It creates notebooks and adds
+> sources, but does not answer questions or generate Studio content yet —
+> [what it covers, side by side](https://notebooklm.roomi-fields.com/blog/official-gemini-notebook-api).
+>
 > Two practical notes: use a **dedicated Google account** for automation, and
 > expect NotebookLM's own quotas to apply at high volume. See
 > [Disclaimer](#disclaimer) for the full text.
@@ -39,7 +44,7 @@
 
 🔗 **No-code automation pipelines** — The 62-endpoint REST API means NotebookLM becomes a step in n8n, Zapier, Make, or a plain `curl` in cron. No agent, no MCP client, no Node in your stack — just HTTP. This is the half most NotebookLM libraries don't have.
 
-🤖 **Agent tooling** — The same engine over MCP for Claude Code, Cursor and Codex, with a bundled skill that primes the agent on citation formats, the daily-quota-aware batch pattern, and transport selection.
+🤖 **Agent tooling** — The same engine over MCP for Claude Code, Cursor, Codex and five more clients, registered by one `setup` command, with a bundled skill that primes the agent on citation formats, the quota-aware batch pattern, and transport selection.
 
 📚 **Research at volume** — Multi-account rotation with automatic re-authentication, built for overnight runs of 1 000+ questions across several notebooks without babysitting.
 
@@ -62,7 +67,7 @@ NotebookLM is a **grounded** engine: Gemini reads your sources and answers _from
 **Grounded answers with a paper trail**
 
 - **🔍 Citations with the actual source text** — Answers come back with source names _and the quoted excerpts_ they rest on, extracted from the citation panel — so a claim can be checked, not just attributed.
-- **🎓 Literature review at thesis scale** — Batch 100+ research questions across multiple notebooks, rotate accounts as daily quotas run out, and resume where it stopped. Built for, and tested on, exactly this.
+- **🎓 Literature review at thesis scale** — Batch 100+ research questions across multiple notebooks, rotate accounts as usage limits run out, and resume where it stopped. Built for, and tested on, exactly this.
 
 **Get artifacts back out**
 
@@ -76,7 +81,7 @@ Real deployments, not hypotheticals.
 
 - **📚 A doctoral literature review at batch scale** — The project was built for, and is
   continuously tested on, overnight runs of **1 000+ research questions** spread across
-  several notebooks: multi-account rotation picks up when a daily quota runs out, every
+  several notebooks: multi-account rotation picks up when an account reaches its usage limit, every
   answer is written to disk with its citations, and an interrupted run resumes instead of
   starting over. The batch pattern in [`vault_batch`](#features) exists because a thesis
   needed it.
@@ -168,7 +173,7 @@ client reads a tool manual once, then calls this REST API directly, so nothing
 sits between the agent and the endpoint.
 
 ```bash
-# The manual. 56 tools, named the same as the MCP tools.
+# The manual: 62 tools, named after the MCP tools.
 curl -H "X-API-Key: $NOTEBOOKLM_API_KEY" http://localhost:3000/utcp
 ```
 

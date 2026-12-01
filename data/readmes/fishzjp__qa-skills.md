@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/fishzjp/qa-skills/actions/workflows/ci.yml"><img src="https://github.com/fishzjp/qa-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="./skills/"><img src="https://img.shields.io/badge/skills-12-blue" alt="Skills"></a>
+  <a href="./skills/"><img src="https://img.shields.io/badge/skills-13-blue" alt="Skills"></a>
   <a href="https://www.skills.sh/fishzjp/qa-skills"><img src="https://img.shields.io/badge/skills.sh-npx%20skills%20add-black" alt="Install via skills.sh"></a>
   <a href="https://github.com/fishzjp/qa-skills/releases"><img src="https://img.shields.io/badge/release-%E5%A2%9E%E7%9B%8A%E7%9F%A9%E9%98%B5%E5%BF%AB%E7%85%A7-orange" alt="Release gain matrix"></a>
   <a href="https://github.com/fishzjp/qa-skills/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"></a>
@@ -78,37 +78,24 @@ cd qa-skills
 
 </details>
 
-### 固定版本、升级与回退
+### 2. 确认已装载
 
-默认命令跟随 GitHub 源，不等于锁定最新 Release。需要可重复安装时，使用 Git tag（以下 v0.9.0 是已发布的历史版本，不包含 main 后续修复）：
+按宿主要求刷新技能或新开会话，试一句“请使用 test-strategy，为这个需求制定测试策略”。确认方式：直接让 Agent 列出它实际读取的文件路径，核对其中有 `test-strategy/SKILL.md` 及所需 `core/` 文件（宿主提供装载日志时也可从日志核对）。仅目录存在不代表触发已成功。
 
-```bash
-git clone --branch v0.9.0 --depth 1 https://github.com/fishzjp/qa-skills.git qa-skills-stable
-cd qa-skills-stable
-./install.sh --target ~/.agents/skills
-```
-
-切换版本：在完整克隆中 `git fetch --tags`，执行 `git switch --detach <已发布-tag-或完整-commit>`，再重跑安装器；回退同理。先保存本地改动，确认该版本的安装脚本与目标目录归属兼容。旧版没有新安装器的恢复能力。
-
-当前安装器先全量预检、暂存，再替换；可处理的复制/替换失败会恢复原内容和版本标记。**多目录切换不是整组原子操作，安装时请暂停宿主读取**。断电或 SIGKILL 无法触发回滚；出现 `.qa-skills.lock` 或 `.qa-skills.txn.*` 时，先检查其中 pid 是否仍运行，保留事务目录并按 [恢复说明](./RELEASING.md#安装失败恢复--installation-recovery)处理，不要直接删除备份。已有本框架目录会整体替换，本地自定义请在仓库分支维护。
-
-### 2. 检查安装与装载
-
-从克隆仓库运行文件级检查（使用宿主的实际目录，skills.sh 安装也适用）：
+<details>
+<summary><strong>文件级检查（可选，从克隆仓库运行）</strong></summary>
 
 ```bash
 python3 scripts/verify_install.py ~/.agents/skills
 ```
 
-请从与安装版本相同的 tag/commit 运行校验器。该检查验证完整单元、辅助文件与 core 引用，不调用模型，也不能证明宿主已装载或输出质量。
+请从与安装版本相同的 tag/commit 运行校验器：它验证完整单元、辅助文件与 core 引用（安装目标应包含下方[技能清单](#选择-skill)中的目录及 `core/`，例如 `qa/SKILL.md` 与 `core/executability.md`），不调用模型，也不能证明宿主已装载或输出质量。skills.sh 安装不会克隆仓库，需要这一步时另行克隆。**只有仓库 `install.sh` 会额外写入 `qa-skills.VERSION`（版本、commit、安装方式与来源）**，没有该文件不代表其他安装方式失败。
 
-安装目标应包含下方[技能清单](#选择-skill)中的目录及 `core/`，例如 `qa/SKILL.md` 与 `core/executability.md`。**只有仓库 `install.sh` 会额外写入 `qa-skills.VERSION`（版本、commit、安装方式与来源）**，其他方式不能用该文件判断成功与否。
-
-按宿主要求刷新技能或新开会话，试一句“请使用 test-strategy，为这个需求制定测试策略”。从宿主的装载记录确认 `test-strategy/SKILL.md` 及所需 `core/` 文件已读取；没有装载记录时，可要求 Agent 列出实际读取的文件路径。仅目录存在不代表触发已成功。
+</details>
 
 ### 3. 提供输入，开始测试
 
-第一次使用可先走 [会议室预约练习](./examples/first-task/README.md)：无需运行环境，包含完整输入、阶段请求和人工验收清单。
+第一次使用可先走 [会议室预约练习](./examples/first-task/README.md)：无需运行环境，包含完整输入、阶段请求和人工验收清单。想先看它在真实代码上能不能找出 Bug？做 [5 分钟盲测](./examples/first-bug-hunt/README.md)：同一个小模块里埋了若干缺陷，让 Agent 读需求、写用例、跑用例、报缺陷，再对答案钥匙。
 
 在被测项目中对 Agent 说：
 
@@ -122,6 +109,33 @@ python3 scripts/verify_install.py ~/.agents/skills
 需求可以是文字、PRD、接口文档或已有用例。提供代码可补充实现证据；只有文档时会保留待确认项。进入执行阶段前，还需要可访问的测试环境、测试账号与运行工具：Web E2E 使用 Playwright，API 测试使用 Python / pytest 等，压测按需使用 k6。**安装 skill 不会同时安装这些工具或被测系统。**
 
 完整流程会在需求澄清、执行策略、Bug 定性与预算裁决处等待你确认。只需要一步时，直接使用下面对应的请求。
+
+### 4. 固定版本、升级与回退（可选）
+默认命令跟随 GitHub 源，不等于锁定最新 Release。需要可重复安装时，使用已发布的 Git tag（下例为 v0.10.2，其余版本见 [Releases](https://github.com/fishzjp/qa-skills/releases)）：
+
+```bash
+git clone --branch v0.10.2 --depth 1 https://github.com/fishzjp/qa-skills.git qa-skills-stable
+cd qa-skills-stable
+./install.sh --target ~/.agents/skills
+```
+
+需要 `main` 上尚未发版的改动时，完整克隆后固定到具体 commit：
+
+```bash
+git clone https://github.com/fishzjp/qa-skills.git qa-skills-stable
+cd qa-skills-stable
+git switch --detach <main 上的完整 commit>
+./install.sh --target ~/.agents/skills
+```
+
+切换版本：上面的 `--depth 1` 是浅克隆，先 `git fetch --tags --unshallow`；然后执行 `git switch --detach <已发布-tag-或完整-commit>`，再重跑安装器；回退同理。先保存本地改动，确认该版本的安装脚本与目标目录归属兼容。旧版没有新安装器的恢复能力。**重跑安装器会整体替换本框架已有的同名目录**，本地自定义请在仓库分支维护。
+
+<details>
+<summary><strong>安装中断、锁文件与恢复</strong></summary>
+
+当前安装器先全量预检、暂存，再替换；可处理的复制/替换失败会恢复原内容和版本标记。**多目录切换不是整组原子操作，安装时请暂停宿主读取**。断电或 SIGKILL 无法触发回滚；出现 `.qa-skills.lock`（内有 pid）或 `.qa-skills.txn.*` 时，先检查 lock 里的 pid 是否仍运行，保留事务目录并按 [恢复说明](./RELEASING.md#安装失败恢复--installation-recovery)处理，不要直接删除备份。
+
+</details>
 
 ## 选择 skill
 
@@ -154,7 +168,7 @@ PRD / 代码 ──（文档不足时先探索）
    ↓ test-strategy
 测试策略.md + type_scope            ⏸ 预算（触及裁决条件时）
    ↓ test-case-writing → test-case-review
-测试用例_markmap.md + schema.yaml   ⏸ 执行策略
+   测试用例_markmap.md + 测试用例.schema.yaml  ⏸ 执行策略
    ↓ Playwright / API / 手动执行
 执行记录 + 缺陷证据                  ⏸ Bug 定性
    ↓ bug-analysis / regression-testing（按需）
@@ -207,6 +221,8 @@ Bug 条目 / 回归清单 → 测试报告
 以下是**历史实验结果**，并非对当前工作区重新评测，也不代表每个模型、每个宿主都能获得同样提升。数字来自早期 12 任务的注入式 On/Off 对照及后续执行专项复验，具体见逐项口径。同一对照内模型与评测链路相同；裁判类指标采用与生成模型不同源的裁判。各轮样本量与任务范围不同，不能合并计算。
 
 版本对应的证据请看[里程碑 Release 增益矩阵快照](https://github.com/fishzjp/qa-skills/releases)，后续变更与勘误见 [CHANGELOG](./CHANGELOG.md)；[examples/](./examples/) 展示单任务产出。评测 harness、任务池与原始数据在维护者本地维护，不随仓库分发。
+
+最新快照是 v0.9.0（弱档段位全量 27 任务）；v0.9.0 说明里提到的中档段位全量矩阵尚未补齐，进度与阻塞公开跟踪在 [Issue #16](https://github.com/fishzjp/qa-skills/issues/16)。
 
 <details>
 <summary><strong>展开历史指标、成本与适用边界</strong></summary>
@@ -272,6 +288,7 @@ install.sh    仓库安装器（拷贝或软链）
 uninstall.sh  对应卸载器
 index.html    官网落地页源文件
 llms.txt      机器可读产品摘要
+skills.sh.json  skills.sh 仓库页的分组展示配置（不影响安装）
 ```
 
 设计、规划与评测链路（`docs/`、`eval/` 等）由维护者本地维护，不随公开仓库分发。

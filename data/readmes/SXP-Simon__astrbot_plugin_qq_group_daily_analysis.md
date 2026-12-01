@@ -2,7 +2,7 @@
 
 # 群聊日常分析插件
 
-[![Plugin Version](https://img.shields.io/badge/当前版本-v6.0.4-blue.svg?style=for-the-badge&color=76bad9)](https://github.com/SXP-Simon/astrbot_plugin_qq_group_daily_analysis)
+[![Plugin Version](https://img.shields.io/badge/当前版本-v6.0.5-blue.svg?style=for-the-badge&color=76bad9)](https://github.com/SXP-Simon/astrbot_plugin_qq_group_daily_analysis)
 [![AstrBot](https://img.shields.io/badge/AstrBot-插件市场入口-ff69b4?style=for-the-badge)](https://cloud.astrbot.app/plugin/SXP-Simon/astrbot_plugin_qq_group_daily_analysis)
 [![AstrBot Version](https://img.shields.io/badge/AstrBot-%3E%3D4.24.1-orange.svg?style=for-the-badge)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
@@ -444,6 +444,8 @@ _✨ 一个基于 AstrBot 的智能群聊分析插件，支持 **QQ 官方机器
 - `/设置模板`: 查看当前模板和可用模板列表
 - `/设置模板 [序号]`: 切换到指定序号的模板
 - 例如：`/设置模板 1` 或 `/设置模板 scrapbook`
+
+在插件 WebUI 的「配置 → 基础设置 → 随机报告模板」可勾选多个内置或自定义模板。每份报告从兼容当前输出格式和主渲染引擎的候选中随机抽取一个，图片和 HTML 共用抽取结果。没有可用候选时使用「报告模板」的固定值，手动指定模板时优先使用指定值。
 
 发送预览时会自动转为 JPEG 并复用缓存，兼容平台图片接口；WebUI 画廊仍使用 WebP。
 

@@ -402,6 +402,10 @@ _DSH's core composition mechanism: a **profile** stacks bundle patch layers, the
 - [01NGVI-QINGYI/dsh-mistral-pro](https://github.com/01NGVI-QINGYI/dsh-mistral-pro) — Mistral subscription integration for DeepSeek Harness: model routing, multi-account failover and a quota panel in the composer.
 - [huanyu-a/dsh-profile-config-sync](https://github.com/huanyu-a/dsh-profile-config-sync) — DSH multi-device config backup / sync / restore: 12 groups (profiles, prompts, skills, presets, plugin data, workspaces and sessions) to your own Git or WebDAV — one command to switch machines, reinstall or roll back; runs on exit, keeps a copy before overwrite, credentials never stored.
 - [oymy/dsh-local-patches](https://github.com/oymy/dsh-local-patches) — Local bug-fix patches for DSH that survive upstream upgrades, plus read-only probe / switch / rollback scripts (upstream does not accept external PRs).
+- [monta-6969/dsh-composite-preset](https://github.com/monta-6969/dsh-composite-preset) — Composite sub-individual: the Codex operating model as a DeepSeek Harness agent preset, with an editable system prompt and a live Chinese reference translation.
+- [STHgs/relic](https://github.com/STHgs/relic) — Portable agent governance engine: one identity (rules, workflows, persona) across DSH, OpenCode and Codex, compiled to AGENTS.md.
+- [wousp112/dsh-writing-style](https://github.com/wousp112/dsh-writing-style) — Style Card for DSH: learns how you write from your own texts and your every edit, then applies it.
+- [zemyao7/dsh-totonai](https://github.com/zemyao7/dsh-totonai) — A relay station wiring WorkBuddy / DeepSeek Harness into one place — one tap to call GPT, Claude or Gemini.
 
 
 ## Harnesses & Runtimes
@@ -544,8 +548,4 @@ _DeepSeek-native or DeepSeek-first agent harnesses / coding agents, plus runtime
 - [fancr-code/dsh-tray-launcher](https://github.com/fancr-code/dsh-tray-launcher) — Windows desktop tray launcher for DeepSeek Harness: run `dsh web` windowless, shortcut + system tray (open UI / logs / quit-all), one-click install.
 - [hibays/dshl](https://github.com/hibays/dshl) — Minimal desktop shell for DeepSeek Harness: single EXE, <=4MB, launch-and-go; auto-reuses or self-installs/updates local dsh, fully configurable startup; UI layer is destroyed on tray-minimize to keep memory tiny while dsh keeps running as a background service, ready to be recalled anytime.
 - [IoveCelestina/dsh-lifeboat](https://github.com/IoveCelestina/dsh-lifeboat) — Out-of-process safe boot, failure isolation, and recovery UI for DeepSeek Harness profiles.
-- [KYinCode/dsh-hooks-plugin](https://github.com/KYinCode/dsh-hooks-plugin) — Claude Code-style DSH hooks: run shell commands on agent/tool lifecycle events via `.dsh/hooks.json`.
-- [liuwenji007/dsh-muyu](https://github.com/liuwenji007/dsh-muyu) — deepseek-harness, dsh, dsh-plugin (upstream description limited to topic tags).
-- [NelsonLongxiang/dsh-prompt-templates](https://github.com/NelsonLongxiang/dsh-prompt-templates) — dsh-prompt-templates (no further description provided upstream).
-- [hxs996-beep/deepAct](https://github.com/hxs996-beep/deepAct) — Terminal AI coding agent built for DeepSeek that guards every action: ambiguity check, design review, scope control, team mode, parallel sub-agents, and MCP support.
-- [LaplaceYoung/oh-my-dsh](https://github.com/LaplaceYoung/oh-my-dsh) — Large plugin collection
+- [KYinCode/dsh-hooks-plugin](https:

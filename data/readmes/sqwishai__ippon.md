@@ -12,6 +12,22 @@
   <a href="LICENSE"><img alt="Apache-2.0 licence" src="https://img.shields.io/badge/license-Apache--2.0-2a78d6"></a>
 </p>
 
+**TL;DR:**
+- Down to 15 ms for 100 tokens of text, 39 ms audio, 179 ms image and 828 ms video on an M5 Pro
+- 4x faster than the models' own code (up to 41x), 3.4x faster than llama.cpp (up to 24x), 55% faster
+  than oMLX (up to 11x) and 34% faster than Ollama (up to 2.9x), on average over every model and workload we timed
+- The same probabilities as the models' own code, where Ollama drifts up to 16x further
+- 35% less memory than Ollama on average (up to 68% less)
+- On the work agents do all day the lead grows, up to 19x faster than llama.cpp as a chat grows
+- Works inside Claude Code, Codex, Cursor, OpenCode, Pi and Hermes, with an MCP server for the rest, and nothing
+  leaves your Mac
+
+<p align="center">
+  <img alt="Claude Code runs 8 parallel subagents against one local ippon serve Kettei Core server, sorting 4,278 openai/codex issues and 5,991 comments by type, part of Codex and Windows-only bugs (30,807 questions at 70 ms median and 73% cache reuse) while ippon status shows live throughput and a bar for each subagent, then Claude Code ends on a table of the results" src="docs/assets/claude-demo.gif" width="830">
+</p>
+
+<p align="center">Claude Code spinning up 8 subagents on one local Kettei Core server, sorting 4,278 issues and 5,991 comments (30,807 questions, 70 ms median, 73% cache reuse) on a single Mac.</p>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-hero-dark.svg">
@@ -21,15 +37,50 @@
 
 <p align="center">Every runtime answers the same requests on the same model builds. Each model's chart is under <a href="#speed-">Speed</a>.</p>
 
-**Run decision models on your Mac, blazing fast,** down to **51 ms** text (14 ms on cached context), **39 ms** audio, **179 ms** image, and **828 ms** video on M5 Pro, **4x faster** on average than creators' code and **45% less memory** than Ollama (up to 68% less), with no PyTorch, text generation, or cloud API.
-
 ### Try it with your agent
 
-Paste this into Claude Code, Codex, Cursor, OpenCode, Pi or Hermes to install ippon and run **Kettei Core** on your Mac:
+Paste the prompt below into Claude Code, Codex, Cursor, OpenCode, Pi or Hermes. Your agent installs ippon, picks the
+decision model that fits what you want judged and your Mac, and shows it answering.
+
+<details>
+<summary><b>Copy the prompt</b></summary>
 
 ```text
-Install ippon on my Mac (`curl -fsSL https://sqwish.ai/ippon/install.sh | sh`), then run `ippon pull kettei-core --dry-run`. Show me the licence link and ask before downloading with `ippon setup kettei-core --yes --accept-license` (use `kettei-core:q8` or `kettei-dot` if bf16 does not fit this Mac). Then read `ippon skills ippon`, run a sample `ippon decide` call with Kettei Core using `--server`, and show me the probabilities and warm latency.
+Set up ippon on this Mac, the runtime for local decision models at
+https://github.com/sqwishai/ippon.
+1. Install it with: curl -fsSL https://sqwish.ai/ippon/install.sh | sh
+   If that address does not answer, run the same installer from
+   https://raw.githubusercontent.com/sqwishai/ippon/main/install.sh
+2. Help me choose a decision model before you download one. Ask what I want it to judge
+   and what that comes as, text (messages, code, logs, documents), images (screenshots,
+   photos, scans), audio (calls, voice notes), video (clips, a camera) or a mix, and if
+   I am not sure, start with text. Choose the model I name, if I name one. For text
+   only, choose the `start_with` of `ippon recommend text --json`. For one other kind,
+   choose the `start_with` of `ippon recommend images --json` (or audio, or videos),
+   and for a mix, the first model that `ippon recommend` lists for every kind I need.
+   If `start_with` is empty, use the first pick's `smaller` build. Tell me which model
+   you chose, why, and how big its download is.
+3. Start its setup in the background. A model can be 10 GB or more, which can take 20
+   minutes or more, longer than one shell command waits:
+   nohup ippon setup MODEL --yes --use AGENT --every-session > ~/ippon-setup.log 2>&1 &
+   where MODEL is the model you chose and AGENT is claude, codex, opencode, pi or
+   hermes, whichever you are. Check `tail -n 3 ~/ippon-setup.log` every minute and tell
+   me how far the download is, until the log shows the first answer. Setup adds
+   ippon's MCP tools and skill to your settings for every session, and
+   `ippon remove AGENT` takes them out again. In Cursor, run setup with `--use code`
+   and no `--every-session`, then add ippon to ~/.cursor/mcp.json as the stdio command
+   `ippon mcp MODEL`.
+4. Read ippon's skill with `ippon skills ippon`. Then show me a decision on my kind of
+   input, using a file I point you to or a small sample you make. Run
+   `ippon decide MODEL request.json --server` (with `--image`, `--audio` or `--video`
+   for media) and show me the probabilities and how long the answer took. Then write
+   ask.py that uses `from ippon import Decider, YesNo` and
+   `Decider.load(MODEL).decide(...)` with one yes/no question, run it with
+   `uv run --with ippon ask.py`, and show me its answer and how sure it was.
+5. Tell me to restart you, so the new tools load.
 ```
+
+</details>
 
 ## Highlights
 
@@ -60,19 +111,19 @@ curl -fsSL https://sqwish.ai/ippon/install.sh | sh
 
 The installer lists the decision models with whether each fits your Mac, downloads the one you choose and asks it a
 first question. In its list, the left and right arrow keys change a model's precision and show whether its answers
-hold there. Esc goes back a step. A model under an open licence (Apache-2.0, MIT, BSD, the LFM Open License or the
-Fastino Community License) downloads without a question. For any other licence, Kettei's included, ippon shows it
-and asks you once ([licences](docs/architecture.md#pulling-and-licences)).
+hold there. Esc goes back a step.
 
-To upgrade, run the installer again. To remove ippon, run `ippon remove all --models`, then
-`uv tool uninstall ippon`. The first command takes ippon out of your agents' settings and your login items and
-stops its server. It also deletes ippon's settings, its caches, the models it downloaded and the link the installer
-made to the ippon command.
+When you download or run a model, you accept its creator's licence. ippon shows the licence and its link before it
+downloads, and the Licence column under [Models](#models) lists each one.
+
+To update ippon, run `ippon update`. To remove it, run `ippon uninstall`. It takes ippon out of your agents'
+settings and your login items and stops its server. It also deletes ippon's settings, its caches and the models it
+downloaded, and then the ippon command. It asks before it starts.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-ready-dark.png">
-    <img alt="ippon setup opens with Inky, Sqwish's octopus, beside ippon's name, its tagline, its version and this Mac (Apple M5 Pro, 48 GB memory, 37 GB for the GPU), then finds Kettei Core already on this Mac, sees it answer its first question in 38 ms and lists the commands to use it with" src="docs/assets/cli-ready-light.png" width="680">
+    <img alt="ippon setup opens with Inky, Sqwish's octopus, beside ippon's name, its tagline, its version and this Mac (Apple M5 Pro, 48 GB memory, 37 GB for the GPU), then names Kettei Core's licence, finds the model already on this Mac, sees it answer its first question in 38 ms and lists the commands to use it with" src="docs/assets/cli-ready-light.png" width="680">
   </picture>
 </p>
 
@@ -101,32 +152,7 @@ To install from source, first install Rust's [cargo](https://rustup.rs).
 pip install git+https://github.com/sqwishai/ippon
 ```
 
-<details>
-<summary>Or let your coding agent install it</summary>
-
-Paste this into Claude Code, Codex, Cursor, OpenCode, Pi or Hermes.
-
-```text
-Set up ippon on this Mac, the runtime for local decision models at https://github.com/sqwishai/ippon.
-1. Install it with: curl -fsSL https://sqwish.ai/ippon/install.sh | sh
-2. ippon will download Kettei Core, or Kettei Dot on a Mac where Core does not fit as published, under the Kettei Community Model License 1.0 (https://huggingface.co/Sqwish/Kettei-Core). Show me that licence and ask me to accept it.
-   Stop here if I don't.
-3. Once I accept, start the setup in the background, because it downloads about 10 GB, which can take 20 minutes
-   or more, longer than one shell command waits:
-   nohup ippon setup --yes --accept-license --use AGENT --every-session > ~/ippon-setup.log 2>&1 &
-   where AGENT is claude, codex, opencode, pi or hermes, whichever you are. Check `tail -n 3 ~/ippon-setup.log` every minute and
-   tell me how far the download is, until the log shows the first answer. Setup adds ippon's MCP tools and skill to
-   your settings for every session, and `ippon remove AGENT` takes them out again.
-   In Cursor, run setup with `--use code` and no `--every-session`, then add ippon to ~/.cursor/mcp.json as the
-   stdio command `ippon mcp MODEL`, with the model that `ippon status` names.
-4. Read ippon's skill with `ippon skills ippon`. Then show me how my own Python code asks the model directly.
-   Write ask.py that uses `from ippon import Decider, YesNo` and `Decider.load(MODEL).decide(...)`,
-   where MODEL is "kettei-core" or "kettei-dot", whichever `ippon status` names, with one yes/no question about a short
-   customer message. Run it with `uv run --with ippon ask.py`, and show me its answer and how sure it was.
-5. Tell me to restart you, so the new tools load.
-```
-
-</details>
+Or let your coding agent install it, with the prompt under [Try it with your agent](#try-it-with-your-agent).
 
 ## Quick start
 
@@ -165,7 +191,7 @@ To ask from Python, in your own process, load the model with `ippon.Decider`:
 ```python
 from ippon import Choice, Decider, YesNo
 
-with Decider.load("kettei-core:q8", accept_license=True) as model:
+with Decider.load("kettei-core:q8") as model:
     result = model.decide(
         "I was charged twice. Please refund the second charge today.",
         {
@@ -176,17 +202,13 @@ with Decider.load("kettei-core:q8", accept_license=True) as model:
     print(result["refund"].p_yes, result["team"].top)
 ```
 
-`accept_license=True` accepts the Kettei Community Model License, which Kettei asks for once before its first
-download. Every licence but an open one (Apache-2.0, MIT, BSD, the LFM Open License or the Fastino Community License)
-asks the same way: confirm it in the CLI, or pass `accept_license=True` in Python.
-
 To share one model with every app and agent on your Mac, serve it. In a terminal, `ippon serve kettei-core` prints a
 line for each answer it sends, and `ippon start` runs the same server in the background.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-serve-dark.png">
-    <img alt="ippon serve kettei-core shows Inky, Sqwish's octopus, beside Kettei Core, serving at http://127.0.0.1:8000, ready in 1.5 s, then prints a line for each of four answers to a client named support, with the time, 19 to 37 ms, the tokens read and each question's answer, and on the last line 24 tokens kept from an earlier reading" src="docs/assets/cli-serve-light.png" width="680">
+    <img alt="ippon serve kettei-core shows Inky, Sqwish's octopus, beside Kettei Core, serving at http://127.0.0.1:8000, ready in 0.8 s, then prints a line for each of four answers to a client named support, with the time, 21 to 38 ms, the tokens read and each question's answer, and on the last line 24 tokens kept from an earlier reading" src="docs/assets/cli-serve-light.png" width="680">
   </picture>
 </p>
 
@@ -209,7 +231,7 @@ that URL too. In a terminal, `ippon status` watches live throughput, cache reuse
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cli-status-dark.png">
-    <img alt="ippon status shows Inky beside Kettei Core, loaded in 7.6 GB, and its server watched live, 20 ms per decision, 33.5 questions answered a second, 405 answered, 21.6k tokens read with 14% from earlier requests, then 3 clients connected and a bar for each client's decisions, support 318, billing 72 and triage 15" src="docs/assets/cli-status-light.png" width="680">
+    <img alt="ippon status shows Inky beside Kettei Core, loaded in 7.6 GB, and its server watched live, 20 ms per decision, 33 questions a second, 402 answered, 21.4k tokens read with 13% from earlier requests, then 3 clients connected and a bar for each client's decisions, support 315, billing 72 and triage 15" src="docs/assets/cli-status-light.png" width="680">
   </picture>
 </p>
 
@@ -227,10 +249,10 @@ ippon claude              # or ippon codex, ippon opencode, ippon pi, ippon herm
 ```
 
 <p align="center">
-  <img alt="Claude Code runs 8 parallel subagents against one local ippon serve Kettei Core server, sorting 4,278 openai/codex issues and 5,991 comments by type, part of Codex and Windows-only bugs (30,807 questions at 70 ms median and 73% cache reuse) while ippon status shows live throughput and a bar for each subagent, then Claude Code ends on a table of the results" src="docs/assets/claude-demo.gif" width="830">
+  <img alt="Hermes runs 8 subagents against one local ippon serve Kettei Core server, sorting the same 4,278 openai/codex issues (30,807 questions at 74 ms median and 75% cache reuse) while ippon's log shows each answer and its status a bar for each subagent, then Hermes ends on a table of the results" src="docs/assets/hermes-demo.gif" width="830">
 </p>
 
-<p align="center">Claude Code spinning up 8 subagents on one local Kettei Core server, sorting 4,278 issues and 5,991 comments (30,807 questions, 70 ms median, 73% cache reuse) on a single Mac.</p>
+<p align="center">Hermes spinning up 8 subagents on one local Kettei Core server, sorting the same 4,278 issues (30,807 questions, 74 ms median, 75% cache reuse) on a single Mac.</p>
 
 To keep it in every session, add ippon's MCP server.
 
@@ -238,9 +260,7 @@ To keep it in every session, add ippon's MCP server.
 claude mcp add --transport stdio ippon -- ippon mcp kettei-core:q8
 ```
 
-In Cursor, the button below adds the same server.
-
-<a href="https://cursor.com/install-mcp?name=ippon&config=eyJjb21tYW5kIjoiaXBwb24iLCJhcmdzIjpbIm1jcCIsImtldHRlaS1jb3JlOnE4Il19"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cursor.com/deeplink/mcp-install-light.svg"><img alt="Add ippon to Cursor" src="https://cursor.com/deeplink/mcp-install-dark.svg" height="32"></picture></a>
+In Cursor, [add the same server in one click](https://cursor.com/install-mcp?name=ippon&config=eyJjb21tYW5kIjoiaXBwb24iLCJhcmdzIjpbIm1jcCIsImtldHRlaS1jb3JlOnE4Il19).
 
 <!-- mcp-name: io.github.sqwishai/ippon -->
 
@@ -460,21 +480,21 @@ With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 759 m
 </details>
 
 <details>
-<summary><b>Kev-9B</b> ~322 ms, 52% faster than Jared Palmer's server</summary>
+<summary><b>Kev-9B</b> ~322 ms, up to 52% faster than Jared Palmer's server and Ollama</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-kev-9b-dark.svg">
-  <img alt="Kev-9B: ippon beside Jared Palmer's server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-kev-9b-light.svg" width="830">
+  <img alt="Kev-9B: ippon beside Jared Palmer's server and Ollama on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-kev-9b-light.svg" width="830">
 </picture>
 
 </details>
 
 <details>
-<summary><b>Kev-4B</b> ~187 ms, 44% faster than Jared Palmer's server</summary>
+<summary><b>Kev-4B</b> ~187 ms, up to 58% faster than Jared Palmer's server and Ollama</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-kev-4b-dark.svg">
-  <img alt="Kev-4B: ippon beside Jared Palmer's server on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-kev-4b-light.svg" width="830">
+  <img alt="Kev-4B: ippon beside Jared Palmer's server and Ollama on the same builds, for typical call, same context again, context grown and 16 clients at once" src="docs/assets/readme-kev-4b-light.svg" width="830">
 </picture>
 
 </details>
@@ -626,13 +646,13 @@ With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 122 m
 
 ## Memory
 
-A decision model runs beside your agent, its editor and a browser full of tabs. On the same builds, Ollama needs 80%
+A decision model runs beside your agent, its editor and a browser full of tabs. On the same builds, Ollama needs 54%
 more memory than ippon at its peak while answering. oMLX, which runs the same MLX checkpoints as ippon, needs 10% more.
 ippon's peak includes the contexts it keeps to answer the next call sooner.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-memory-dark.svg">
-  <img alt="On average, the most memory used while answering, relative to ippon on the same builds. Ollama needs 80% more" src="docs/assets/readme-memory-light.svg" width="830">
+  <img alt="On average, the most memory used while answering, relative to ippon on the same builds. Ollama needs 54% more" src="docs/assets/readme-memory-light.svg" width="830">
 </picture>
 
 Ollama's bar averages its highest memory on each build it shares with ippon, over the typical, repeat, grow,
@@ -655,6 +675,8 @@ Ollama's bar averages its highest memory on each build it shares with ippon, ove
 
 ## Documentation
 
+- [Examples](examples/) - a quick start, an agent loop that re-sends its conversation, a client of `ippon serve`
+  over HTTP, and images, audio and video in one script.
 - [Choosing and evaluating](docs/evaluating.md) - pick a model and measure it on your own examples.
 - [Models](docs/models.md) - every build, what it reads and what was checked of it.
 - [Agents](docs/agents.md) - MCP, the shared server and the errors an agent can get.
@@ -668,7 +690,8 @@ Ollama's bar averages its highest memory on each build it shares with ippon, ove
 - [Contributing](CONTRIBUTING.md) - prepare, check and measure a change.
 
 ippon is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution and [SECURITY.md](SECURITY.md) to report a
-vulnerability. Model weights keep their creators' licences and are downloaded separately.
+vulnerability. Model weights keep their creators' licences and are downloaded separately. When you download or run a
+model with ippon, you accept its licence.
 
 <br>
 

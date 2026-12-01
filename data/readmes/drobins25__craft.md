@@ -109,36 +109,37 @@ Same machinery, different domain. Point `/craft:become` at the expertise you wis
 
 ## The Mockup Funnel
 
-`/craft:mockup` is the fastest way to feel what craft is. Name something visual and ask:
+Describe the purpose, not the pixels. `/craft:mockup` asks what the page is for and how it should feel, then answers with three live pages you choose from by eye.
 
-> "Can we create a craft mockup of the ecosystem cards?"
+> "Can we create a craft mockup of a slot machine page?"
 
-Three live HTML options open in your browser, at real scale, in real surrounding context. Stances, not variations: at most one may stay inside your current design language, and at least one has to go further than you asked. Three safe layouts in the current palette is a failed round.
+**Three real directions, built around what you're after.** Pick `Let the muse drive` and craft's `muse` digs out the feeling under your ask, then writes three directions to deliver it.
 
-You converge by reacting in plain words. No forms, no pickers.
+For this slot machine, the `muse` named the feeling: "I'm holding my breath on the last reel, and what lands feels earned."
 
-- **Diverge.** Say which one pulls and what's wrong with the others. Hybrids are legal: "B with C's cards."
-- **Refine.** Your pick becomes the base and comes back as variations of it.
-- **Polish.** Micro-adjustments land in the open page while you watch. Try, see, keep or discard, seconds each.
-- **A feeling counts.** "B is close but something's off" is a feeling, and craft riffs the fuzzy reaction into a sharp direction with you before rebuilding, instead of spending a round on a guess.
-- **Acceptance is explicit.** "That's it, ship it." The new design values land in `tokens.yaml` with their provenance before anything downstream exists, so every later story and validator enforces the design you approved in your browser.
-- **Then it graduates on your call.** Tweak it in now, grow it into a story with its CSS ported as-is, or park it as a notebook todo. In the middle of building a story, it can go straight into that story, and the chunks still to build pick up the look.
+The `alchemist` builds all three as live pages in your browser, at real scale, in context. One may play it safe. At least one goes further than you asked.
 
-The same door takes a two-minute tweak:
+<picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/drobins25/craft/assets/readme/mockup-abc-phone.png"><img src="https://raw.githubusercontent.com/drobins25/craft/assets/readme/mockup-abc-wide.png" width="100%" alt="One craft mockup round, three options side by side: A Lanternfall, B Brassworks (picked), C Poster Parade."></picture>
 
-> "Tweak the rim around the Start button - gradient glow, maybe?"
+**Point at what's off.** Pin a note right on the page, "Thicker brass on this frame, with bigger rivets", and the fix lands while you watch.
 
-`/craft:adhoc` makes the change in place, shows you, and records what you said. If the accepted values drift from your tokens or outgrow a lock, craft asks once, at acceptance, whether the new taste becomes the standard. Say yes and it offers a sweep to find the other surfaces that could inherit it.
+<img src="https://raw.githubusercontent.com/drobins25/craft/assets/readme/mockup-pin.png" width="100%" alt="A craft comment pin on the reel frame of the Brassworks option, with the note &quot;Thicker brass on this frame, with bigger rivets&quot; typed into the comment box.">
 
-And when the page is almost there, a notch off:
+Hybrids are fair game: "B with C's cards."
 
-> "Can we dial down the login text and try a different color perhaps?"
+A feeling counts too. "Close, but something's off" is a feeling, and craft riffs the fuzzy reaction into a sharp direction with you before anything is rebuilt.
 
-`/craft:dial` drops A, B, C, D into your running app, in a small panel on the page you were already looking at. You click until one stops bugging you. "Oh I like B." Nothing is written to source. When the pick belongs to a story, what the page showed for it goes into that story as values the build has to match.
+**Your pick becomes the spec.** "B is the one." Accept it and its values land in your design tokens, so every story built after it is held to what you approved in the browser.
 
-Your reactions are recorded word for word along the way. They are the convergence history, and they feed the taste record.
+Or tweak it in now, grow it into a story with its CSS ported as-is, or park it for later.
 
-That's the review. You stopped describing what you wanted and pointed at it.
+Smaller calls get smaller doors.
+
+`/craft:adhoc` makes a two-minute tweak in place ("gradient glow on the Start button, maybe?").
+
+`/craft:dial` drops A, B, C, D into your running app until one stops bugging you, with nothing written to source.
+
+You stop describing what you want and point at it.
 
 ## Annotate
 
@@ -273,6 +274,8 @@ You don't have to type these commands, by the way - say it in your own words ("m
 > Requires Claude Code 2.1 or later. Tested on macOS and Linux; on Windows, WSL is recommended (native + Git Bash should work but is untested).
 >
 > The progress band above the prompt and its `/craft-progress` toggle need Claude Code 2.1.287 or later (the ready row's button needs 2.1.295); everything else in craft works on 2.1.
+>
+> The progress band never runs a command for you: when you press start on a ready story in its chooser, it puts `/craft:story-implement` for that story in your prompt box, and you press Enter to run it. Its `/craft-progress` command shows or hides the band.
 
 Two commands from your terminal, then launch Claude Code - about a minute, start to finish.
 
@@ -318,7 +321,7 @@ With it off, run the command above to update by hand.
 - `CRAFT_ANNOTATE_BOUNDARY_DIR` - moves annotate's marker files
 - `CRAFT_ANNOTATE_GATE_LOG` - logs each annotate check, with the start of your prompt, to a file you name
 - `CRAFT_DEVTOOLS_FAULT` - makes the browser launcher fail on purpose
-- `CRAFT_DEVTOOLS_KEY` - names a session's browser marker file
+- `CRAFT_DEVTOOLS_MARKER` - names a session's browser marker file
 - `CRAFT_DEVTOOLS_PROFILE_DIR` - moves the browser profile
 - `CRAFT_DEVTOOLS_SERVER` - runs a test script as the browser server
 - `CRAFT_DEVTOOLS_STATE_DIR` - moves the browser launcher's marker files
@@ -794,13 +797,12 @@ After initialization, your project will have:
 
 ## Hooks
 
-Craft uses 8 hook events to manage state, enforce permissions, and track progress:
+Craft uses 7 hook events to manage state, enforce permissions, and track progress:
 
 - **SessionStart** - Load context, set status line
 - **PreToolUse** - Gate writes by the session's own write gate (`.craft/.gate/<session id>`; `.craft/`, `.claude/` and `dev_mode` pass), keep craft's planning references, like "Chunk 3" or `cycle.yaml`, out of your code comments wherever craft is installed (in a craft project, say "turn off the citation guard" to turn it off), run the push gate on Bash, and hold tool calls outside a short allowlist while an annotate session is on a page outside the project
 - **PostToolUse** - Track file changes, update progress
 - **PostToolUseFailure** - While a story is being built, log each tool failure, with its full error text, to the cycle's `.craft/` folder, so `/craft:reflect` can turn repeated mistakes into project rules. The log stays on your machine.
-- **PreCompact** - Export progress before context compaction
 - **UserPromptSubmit** - Give Claude craft's context on each prompt: your active cycle and story in a craft project, or, in a folder you haven't set up, a short note on what craft can already do there (mockups, dials, the notebook, the guide, research), and lift the annotate outside-page hold for one turn when you type a message
 - **Stop** - Guard against unclean stops
 - **SessionEnd** - Remove the ending session's write gate

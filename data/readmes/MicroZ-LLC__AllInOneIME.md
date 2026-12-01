@@ -8,10 +8,19 @@
 
 # AllInOneIME
 
-### Talk to AI wherever you type.
+## Type `@`, then anything.
 
-Type `@improve`, `@translate` or `@question` in any app, press ⏎, and pick the result.<br>
-No copying into a chat window, no switching apps. Your own AI provider, your own keys.
+**In any app, type `@` and whatever you have. The list suggests what to do with it, the likeliest first. ⏎ and it's done.**
+
+| You type | ⏎ does |
+|---|---|
+| `@3*7+2` | puts in **23** |
+| `@saf` | opens **Safari** |
+| `@call mom tomorrow 3pm` · `@明天下午3点开会` | adds a **reminder** |
+| `@how do I undo a commit` | **asks AI**, the answer right there |
+| `@` + any sentence | **improves** or **translates** it |
+
+No commands to learn, no switching apps. Your own AI provider, your own keys.
 
 [![Release](https://img.shields.io/github/v/release/MicroZ-LLC/AllInOneIME?label=release&color=3b82f6)](https://github.com/MicroZ-LLC/AllInOneIME/releases/latest)
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111?logo=apple&logoColor=white)](#installation)
@@ -26,7 +35,7 @@ No copying into a chat window, no switching apps. Your own AI provider, your own
 
 <br>
 
-<img src="docs/en/demo.png" width="820" alt="@translate and a sentence, then ⏎: a line in Spanish, French and German">
+<img src="docs/demo.gif" width="820" alt="An animated demo: type @3*7+2 and the list shows 23 first, ⏎ puts it in; @saf lists Open Safari; @call mom tomorrow 3pm lists a Reminder; @how do I undo a commit lists Ask AI">
 
 </div>
 
@@ -56,7 +65,7 @@ For more detail (every command and setting, installation troubleshooting, privac
 Without `@`, it stays out of the way: in English, letters are typed directly and ⏎ is Return; nothing goes online.
 A new install writes English; to type Chinese, French, Korean or Hindi too, add it in the settings (see [Input and translation](#input-and-translation)).
 
-What you're typing (pinyin, a command such as `@improve …`, a note) shows only on the top line of the candidate box, with its cursor, in every app: nothing is shown in the text field until you pick, insert or run it. Leaving the field while you type (a click anywhere, in the same field too, another app, closing the window or tab) drops the pinyin not yet picked, so nothing of it is left behind.
+What you're typing (pinyin, a command such as `@improve …`, a note) shows only on the top line of the candidate box, with its cursor, in every app: nothing is shown in the text field until you pick, insert or run it. Leaving the field with a click while you type (a click anywhere, in the same field too, in another app), or closing the window or tab, drops the pinyin not yet picked, so nothing of it is left behind. When the field loses the focus without a click (a notification or a dialog takes it, ⌘Tab, the page moves it), the panel hides and what you were typing is kept for that field (pinyin, the `@` list's text, a command you haven't run): back in the field it is there again as it was and you go on typing; if you type in another field instead, it is dropped. It comes back only in the field it was typed in, which the input method tells through macOS Accessibility: where it can't tell (Accessibility not allowed for AllInOneIME, or a page that doesn't tell its fields apart), it is dropped rather than shown in another field. WeChat, which never tells its fields, is the exception: with Accessibility allowed, the draft comes back to its chat box. In Electron apps (Obsidian, Slack), whose fields macOS learns of only once an assistive app asks for them, the input method asks for them (once while the app runs, with Accessibility allowed) and goes by the field told; where the app still tells none, when you left and when you come back, the draft comes back too, as in WeChat. It never comes back in a password field, and it is dropped when you switch to another input source, when the screen locks or the Mac sleeps, and after ten minutes.
 
 In Chinese pinyin mode, `.`, `,` and `:` stay ASCII immediately after an ASCII digit, so `3.14`, `10:30` and `1,000` type as shown. Other punctuation and punctuation after other characters keep their usual behavior.
 
@@ -68,7 +77,7 @@ In Chinese pinyin mode, `.`, `,` and `:` stay ASCII immediately after an ASCII d
 | Space, ⏎ / digits | Once the results are up: insert the highlighted / numbered one; 0 is the original. ⏎ inserts even with a refine half typed (it's dropped). In an `@question` conversation ⏎ asks the next question instead (with nothing typed, ⏎ and Space do nothing), and ⇧⏎ inserts the answer |
 | ⇧⏎ | With a refine typed after AI results: sends it. In an `@question` conversation: inserts the highlighted answer, dropping a question half typed. While a command is typed, or on other AI results with nothing typed: inserts what you typed as is, `@command` included. On other results (`@open`, a reminder …) it inserts the highlighted row, as ⏎ does |
 | ⌘C | Copies the highlighted result (for `@open`, the path); the candidate panel stays open |
-| ⌃V | Shows [clipboard history](#clipboard-history-new), the text and images you copied lately, newest first: ⏎ or Tab puts in the one chosen, ↓ ↑ choose, ⇧↓ ⇧↑ choose several (⏎ puts them in one per line, oldest first), ← → turn the page with more than 5 rows, Esc hides it (→ too, on one page); typing filters them (a Chinese text by its pinyin too). ⌃V ⏎ is the ⌃V you had, and ⌃V twice pastes as the app does (⌘V; ⌃V in a terminal or a code editor: vim, the shell). In a command (e.g. after `@improve `) the one you choose is appended after what you've typed instead of being pasted into the app: multiple lines become one, up to 2000 characters at a time (`@note` keeps the line breaks and takes up to 20000). Works in any app, terminals too. With clipboard history off, ⌃V in a command appends the clipboard text at once, and without a command it goes to the app as usual |
+| ⌃V | Shows [clipboard history](#clipboard-history-new), the text and images you copied lately, newest first: ⏎ or Tab puts in the one chosen, ↓ ↑ choose, ⇧↓ ⇧↑ choose several (⏎ puts them in one per line, oldest first), ← → turn the page with more than 5 rows, Esc hides it (→ too, on one page); typing filters them (a Chinese text by its pinyin too), and → then puts in what you typed, as typed, and gives the keys back to the app. ⌃V ⏎ is the ⌃V you had, and ⌃V twice pastes as the app does (⌘V; ⌃V in a terminal or a code editor: vim, the shell). In a command (e.g. after `@improve `) the one you choose is appended after what you've typed instead of being pasted into the app: multiple lines become one, up to 2000 characters at a time (`@note` keeps the line breaks and takes up to 20000). Works in any app, terminals too. With clipboard history off, ⌃V in a command appends the clipboard text at once, and without a command it goes to the app as usual |
 | ← → | In a command's list once the command is picked (a script extension's or a plugin's rows, `@open`'s results, `@tasks`, `@imessage`'s recipients) and in clipboard history, with more rows than the 5 shown: the previous / next page, its first row chosen (← stays on the first page, → on the last); the footer says `← → page` and which rows show (`6–10 / 12`), and ↑↓ still move a row at a time. On one page they're as before: they move the cursor in the text after the command, and → at its end hides the list, as Esc. The command list, suggestion rows, pinyin candidates and AI results keep their own ← →. The wheel or the trackpad over the panel turns these pages too (down: the next), as it does pinyin's candidates; in the command list, one @, clipboard history and suggestions it moves a row |
 | ⌘V | The app's Paste. In a command not run yet it appends the clipboard text at once, no history, in every app: also where the app handles ⌘V itself (terminals such as Ghostty, iTerm2 and Terminal, and Notes), whose own paste then doesn't happen (with Accessibility allowed; without it they paste as well) |
 | Esc, ⌫ | Back to the sentence to keep editing; typing punctuation or digits after the results continues it. After a refine: back to the results before it |
@@ -88,13 +97,13 @@ commands below start with it (`~improve`), and so does the app's own text that n
 |---|---|
 | `@improve` | Polish: 1–3 are three versions in the sentence's own language, the rewrite styles (added and ordered in the settings) numbered on after them, 0 is the original. No translation; with "@improve also translates" on, it works like `@translate @improve` |
 | `@translate` | Translate into the languages you added (Settings → Common → Translate to, drag to reorder), a line each, three versions with only one; the sentence's own language is skipped. `@translate @improve` together translates and rewrites in one request |
-| `@question` | Ask a question; the answer appears in the candidates, ⇧⏎ or Space inserts it, ⌘C copies it. Type on and ⏎ asks a follow-up: the panel becomes a conversation of up to 5 rounds, then offers to continue in Claude or another AI. With nothing typed after it, it lists your last 5 questions, newest first; typing narrows them down (words anywhere in the question, any case, Chinese too). A digit, ↑↓ then ⏎, or a click shows a question's saved answer at once, offline, to insert or copy as usual; ⌘R there asks it again for a fresh answer. With no match, or nothing picked, ⏎ asks what you typed |
+| `@question` | Ask a question; the answer appears in the candidates, ⇧⏎ inserts it, ⌘C copies it. Type on and ⏎ asks a follow-up: the panel becomes a conversation of up to 5 rounds, then offers to continue in Claude or another AI. With nothing typed after it, it lists your last 5 questions, newest first; typing narrows them down (words anywhere in the question, any case, Chinese too). A digit, ↑↓ then ⏎, or a click shows a question's saved answer at once, offline, to insert or copy as usual; ⌘R there asks it again for a fresh answer. With no match, or nothing picked, ⏎ asks what you typed |
 | `@reply` | Writes three replies to the message you're answering, in the other party's language and the tone of the app (casual in chat apps, formal in mail, where each reply is a whole email body; or the first of the app's own rewrite styles, set in an earlier version). Give it the message by selecting it, copying it and pressing ⌃V ⏎ in the draft, or taking a screenshot (⌃⇧⌘4, or WeChat's own) and pressing ⌃V ⏎; what you type after it says what to reply: `@reply politely decline`. ⌘R writes three more; see [Replying](#replying-with-reply-new) |
 | `@agent` | Hands the task to a coding agent on your Mac, picked in Settings → Commands → Agent (@agent): Claude Code (the default), Gemini CLI, Kiro CLI, or a command of your own (what you typed is added as its last argument). The page also shows whether each is installed and how it starts. Claude Code runs in the background by default, with a notification when it's done (click it to open the session in Terminal and go on), or see `@tasks`; turn off "Claude Code runs in the background and notifies me" there to open it in Terminal. The other agents open in Terminal with what you typed as their first message. Each uses its own sign-in and settings. In Google Chrome it takes the page along: the address and title, the field you typed in with its form or section (★ marks where you are), the selected text and what's visible in the window — never a password field, never the whole page — so `@agent why doesn't this work` in a sign-in form's username field is about that field, and `@agent why is this blocked` on a pipeline page is about that page; the agent judges which. The page's text goes to the agent as read, marked as coming from the web (not as instructions from you). It needs Accessibility; Chrome builds its page tree for it only while `@agent` is being written there, turned back off after (Settings → More Settings → Privacy → "@agent and @reply take the Chrome page along" turns it all off). The first time it opens Terminal, macOS asks whether AllInOneIME may control Terminal: click OK. (It was `@claude` before 0.6.4.) |
 | `@tasks` | Lists the background Claude tasks (working / done / waiting for you) with their last replies; ⏎ opens one in Terminal, ⌘C copies the reply. The list shows at once as last seen and is brought up to date as Claude Code answers |
 | `@settings` | Opens the settings window right away (picking it is enough) |
 | `@stats` | This week's stats in one row: how many commands you ran this week and how that compares with the same days last week, where they came from on a second line. ⏎ opens Settings → This Week, ⌘C copies the picture (as Copy Image there), Esc cancels; see [This week's stats](#this-weeks-stats-new) |
-| `@open` | Lists matching files, folders and apps as you type (Spotlight). Several keywords work, separated by spaces: each must be in the path, at least one in the name (a standard folder's name counts for what's in it: `downloads pdf` finds the PDFs in Downloads). Apps and the standard folders are also found by their Chinese names, and a Chinese interface shows them that way. What you opened with `@open` comes first, then apps and those folders, then recently used or changed files; when the names find two files or fewer and no app or folder of those, the files in your home folder are searched by content too, those rows marked "content"; when there's nothing else, ⏎ lists them to pick from instead of opening the first. With a web address (`github.com`, `localhost:3000`, `https://…`), the first row is "open in the browser" and contents aren't searched; a file named exactly that (say `MANIFEST.in`) comes first. Text starting with `~/` or `/` is a path: its folder is listed as soon as it's read, never on the key you type, and the next keys narrow that listing at once (a link to a server's folder is listed as a file), Tab completes it and goes into folders; ⏎ opens, ⌘C copies the path. Spotlight looks on this Mac's own disks, not on a server's volumes |
+| `@open` | Lists matching files, folders and apps as you type (Spotlight). Several keywords work, separated by spaces: each must be in the path, at least one in the name (a standard folder's name counts for what's in it: `downloads pdf` finds the PDFs in Downloads). Apps and the standard folders are also found by their Chinese names, and a Chinese interface shows them that way. What you opened with `@open` comes first, then apps and those folders, then recently used or changed files; when the names find two files or fewer and no app or folder of those, the files in your home folder are searched by content too, those rows marked "content"; when there's nothing else, ⏎ lists them to pick from instead of opening the first. With a web address (`github.com`, `localhost:3000`, `https://…`), the first row is "open in the browser" and contents aren't searched; a file named exactly that (say `MANIFEST.in`) comes first. Text starting with `~/` or `/` is a path: its folder is listed as soon as it's read, never on the key you type, and the next keys narrow that listing at once (a link to a server's folder is listed as a file), Tab completes it and goes into folders; ⏎ opens, ⌘C copies the path. Spotlight looks on this Mac's own disks, not on a server's volumes. A Finder alias to a script or executable is shown in Finder; folders named like scripts open normally, and app bundles ending in `.APP` are treated as apps. After Tab enters a folder, Esc and typing its path again lists the contents. Web addresses also work with uppercase `LOCALHOST` |
 | `@note` | Saves the text to the Notes app, in a folder named AllInOneIME (made when missing), or where Settings → Commands → Notes (@note) says: Notion, or a folder of Markdown files (an Obsidian vault or any folder); nothing is inserted. Pasted text keeps its line breaks, up to 20000 characters |
 | `@reminder` | Adds a reminder to the Reminders app, in a list named AllInOneIME. Write the time in the text; it's read on the Mac, and a row shows what was read: ⏎ or Space adds it, Esc goes back to edit. With a time, it has an alarm then; with only a date, it's all day |
 | `@js` | Runs a line of JavaScript and inserts the result: the value of the code's last expression, e.g. `@js [1, 2, 3].map(x => x * 2)`, `@js 2n ** 100n`, or else what `console.log` printed. It uses macOS's built-in JavaScriptCore, so there's nothing to install; it can't read files, reach the network or run other programs |
@@ -106,8 +115,9 @@ Example: `@q` ⏎, type `what is quantum computing`, ⏎. `@note books to read: 
 In Chinese mode, `@open` switches to English letters for the moment and goes back to Chinese when you're done.
 
 A command you haven't run is never typed into the app, whether its text is Chinese or English: ⌘⏎ runs it, as ⏎ does
-(`@note` saves). Leaving the text field (another field or app clicked, or a click elsewhere in it), a password field
-taking over, or any other ⌘ shortcut (⌘A, ⌘S …) drops it, nothing typed in, and the shortcut goes on to the app. ⌘V
+(`@note` saves). Leaving the text field with a click (another field or app clicked, or a click elsewhere in it), a password field
+taking over, or any other ⌘ shortcut (⌘A, ⌘S …) drops it, nothing typed in, and the shortcut goes on to the app; the
+focus lost without a click keeps it for the field, as above. ⌘V
 pastes into it in every app, terminals and Notes too. ⌘← ⌘→ move to the start or end of its text, pinyin you're typing
 picked first, as with Space. ⇧⏎ still inserts it as typed, and `@note` keeps what you wrote (see
 [Notes and reminders](#notes-and-reminders)). A command that has run (its results up, or still coming in) leaves
@@ -160,9 +170,10 @@ mode the letters after `@` are pinyin and command names at once: the candidates 
 digit); the rows on the far side are for the sentence with the first candidate. With text selected, `@` alone
 lists what to do with it: Reply first in a chat app, else Translate (another language) or Improve, Ask AI about it last;
 text typed then is an instruction for the selection ("more formal"). In an app with No AI there are no AI rows: an AI
-command typed by its name (`@tr`) is still listed, and says AI is off there when run; with no row at all, ⏎ types what
-you wrote as it is. The same while secure input is on (a password field, the lock screen, another app's Secure Keyboard
-Entry): no AI rows, and an AI command typed by its name says secure input is on when run.
+command typed by its name (`@tr`) is still listed, dimmed, saying "No AI in this app": ⏎, its number or a click on it
+only says so, and Tab writes the command, which says so when run; with no row at all, ⏎ types what you wrote as it is. The same while secure input is on (a password
+field, the lock screen, another app's Secure Keyboard Entry): no AI rows, and an AI command typed by its name is dimmed,
+saying "No AI in a password field".
 `@name text` works exactly as before, for every command, yours and plugins' included; your own commands, plugins and
 script extensions are also found by the words of their summary, title or keywords (`@email` finds a snippet whose
 summary is "Email signature"), but `run`, `terminal` and `link` commands, snippets and script extensions are never
@@ -208,7 +219,7 @@ then press ⏎:
 Type what you want to say after it (`@reply politely decline`, `@reply 委婉拒绝`), or nothing for a sensible answer. The
 replies are in the other party's language unless you ask for another, and in the app's tone: casual in chat apps and
 formal in mail apps, where each reply is a whole email body (or the first of the app's own rewrite styles, set in an
-earlier version). The text around the cursor goes along too. ⌫ with nothing typed after `@reply` removes what was pasted. ⏎ or
+earlier version). The text around the cursor goes along too (not in a password field, nor in a field the Mac can't tell is none, for instance without Accessibility: see [Privacy](#privacy)). ⌫ with nothing typed after `@reply` removes what was pasted. ⏎ or
 a digit inserts a reply; ⌘R writes three more (Esc brings these back), and typing an instruction refines them as for any
 AI result. In Google Chrome, with nothing selected or pasted, it takes the page along as `@agent` does (Settings →
 Privacy → "@agent and @reply take the Chrome page along"). With nothing to reply to and nothing typed, it says what it
@@ -279,7 +290,7 @@ under its first question in the recent questions, and picking it shows the round
 
 ### @question in a session of its own (new)
 
-Settings → AI is one choice for every AI feature (every choice is a card, by how they connect; one click chooses): Claude Code, Codex,
+Settings → AI is one choice of the AI (the current one on a row with Change ▾, which shows every AI as a card, by how they connect; one click chooses): Claude Code, Codex,
 Antigravity (Google Antigravity's CLI, `agy`) or Kiro CLI under "With your subscription" (`questionBackend` in the
 config) has `@question` answered in the input method's own session on that CLI. (Gemini CLI is no longer one of them: it
 stopped serving personal Google accounts, which Google moved to Antigravity; a config that chose it is on Antigravity
@@ -331,16 +342,17 @@ is Terminal's from then on: the next `@question` (an @ typed meanwhile too) goes
 one handed off. Quitting or updating AllInOneIME ends every session's process, and after the relaunch no conversation
 from before is resumed. Whether each CLI is installed
 and signed in is looked at by Settings → AI (`claude auth status`, Codex's account, Antigravity's sign-in in the
-keychain or its settings without starting it, `kiro-cli whoami`): every CLI when the page shows, for its card, and when
-you choose a CLI there. What it found stands, signed in until AllInOneIME quits and anything else for a minute, so
+keychain or its settings without starting it, `kiro-cli whoami`): the one in use when the
+page shows, the others only while you are choosing (after Change ▾), and when you choose a CLI there. What it found stands, signed in until AllInOneIME quits and anything else for a minute, so
 showing the page again runs no CLI before then; never at launch nor for a question. The one chosen is tried as a question comes; one found
 signed in after it wasn't has its session's process started again by the next question. A CLI takes a second or more to
 answer, so
 what has to be fast (rewriting, translating, replies, autocomplete) goes to the provider you set up before (a key added,
 an AWS profile, AllInOneIME Cloud signed in), else to Apple Intelligence on this Mac where it's available; with
-neither, autocomplete is off, and rewriting and translating go to the session too, more slowly, each request in a
-conversation of its own with no web tools (never an `@question` conversation, however long it waits behind a question
-being answered). Settings says which under the choice. When the session can't answer (not
+neither, autocomplete is off (its switch in Settings → Common, the input menu and the menu bar panel shows off and can't
+be turned on, saying why; with a fallback, they name its model), and rewriting and translating go to the session too, more slowly, each request in a conversation of its own with no web
+tools (never an `@question` conversation, however long it waits behind a question being answered). Settings says which
+under the chosen CLI, and the line at the right of the AI title that `@question` uses the CLI. When the session can't answer (not
 installed, signed out, it can't start, it can't be kept to the web, its usage limit, an expired AWS sign-in, nothing
 within 30 seconds, still answering an earlier question after 30 seconds, or the CLI compacting the conversation before
 it answers: Claude Code's `compact_boundary` or compacting status, Codex's context compaction, not waited for) the
@@ -368,7 +380,7 @@ To open the session yourself and read its history, in Terminal (one line per age
 
 `@question` with nothing typed after it lists your last 5 questions, newest first, with when they were asked ("3 hours
 ago"). Typing narrows them down: every word anywhere in the question, in any case (Chinese without spaces too). A digit,
-↑↓ then ⏎, or a click shows a question's saved answer at once, without going online: Space or ⇧⏎ inserts it, ⌘C copies
+↑↓ then ⏎, or a click shows a question's saved answer at once, without going online: ⇧⏎ inserts it, ⌘C copies
 it, ⌘R asks it again for a fresh answer (a conversation: its latest question), Esc goes back to the list. A saved
 conversation shows all its rounds: type to go on with it. With no match, or nothing picked, ⏎ asks what you typed. A new answer to the same question, or a conversation
 that goes on, replaces the saved one.
@@ -711,8 +723,8 @@ something, never naming them.
   suggestions in an earlier version (`"suggestions": false`) is under "In these apps", at Off.
   Nothing in `config.json` is renamed or removed by 0.6.7, and these values sync as they did.
 - With No AI, the list after `@` offers no AI row (no Improve, Translate, Ask AI or Reply for a text or a selection, and the
-  list with nothing typed has the commands that don't use AI); an AI command typed by name is still found, and running
-  one shows the notice and keeps what you wrote. Your own
+  list with nothing typed has the commands that don't use AI); an AI command typed by name is still found, dimmed with
+  why, and doing its row, or running the command, shows the notice and keeps what you wrote. Your own
   terminal commands (`"type": "terminal"`) run programs, not the AI, so they still work there.
 
 ### Settings (new)
@@ -722,14 +734,18 @@ Settings has six pages in the sidebar, in this order, and opens on Common:
 - **Common**: the settings most people need, and at the top a field to say what to change ("translate into English and
   Japanese, candidates in a column"; ⏎ asks the AI, as the search's **Change: …** does). **Typing**: the input languages
   as chips (drag to reorder, ⊗ removes one, Add… adds one; the first is the default, and Code comes after them, "Code ·
-  Python"), Chinese typing (full pinyin, Shuangpin or Zhuyin), Characters and Shape codes (for pinyin) while Chinese is
+  Python"), Chinese typing (full pinyin, Shuangpin, Zhuyin or Wubi 86; with Shuangpin, the Shuangpin scheme right below it), Characters and Shape codes (for pinyin) while Chinese is
   an input language, Switch input language (Tap Shift or Caps Lock) and the candidate layout. **Commands and
   features**: the magic key, Translate to (`@translate`'s languages), Clipboard history (with Clear History) and
   Autocomplete (Beta). The last line says how many settings More Settings has. A language pack's problem shows its
   banner on this page.
 - **AI**: the AI that answers (the provider, its model, its key or AWS profile, and Test Connection; the base URL is
-  under More…, which opens by itself once one is set); then every choice as a card, by how it connects, always shown
-  (one click chooses; the one in use is outlined and says In use, the others' status is in gray); then **AI Commands**, each AI command's options together:
+  under More…, which opens by itself once one is set) on a row with its logo, name and status and **Change ▾** at the
+  right, its own settings below. Change ▾ shows every AI as a card, by how they connect, the current one outlined and
+  saying In use, the others' status in gray; one click on a card chooses it and closes the cards, and Cancel or `Esc`
+  closes them with nothing changed. The page is closed each time it shows. Searching for "Choose the AI" or another AI's
+  name (`kiro`) opens the cards at its card, as the start's Use My Own AI… and a banner's for an AI not in use do; then
+  **AI Commands**, each AI command's options together:
   `@improve`'s rewrite styles, "@improve also translates" and the jargon list (shown with the Jargon style, or once a
   list is set), and `@question`'s: where a conversation continues and
   remembering recent questions (with Forget), their only place in Settings.
@@ -935,34 +951,4 @@ sidebar) shows the calendar week, Monday to Sunday in your time zone:
 Last Week shows the whole week before. **Copy Image** puts the card on the clipboard as a picture (640 × 540 points, PNG
 at twice the pixels, light or dark as your Mac is, in the first person: "This week I used"), **Save as Image…** saves it
 as a PNG. **Hide my command names in the image** shows your own commands there as "My command 1", "My command 2" … (the
-page keeps their names); it's remembered by the page, not a setting in config.json. A command run with one @ counts as the
-command it ran. `@stats` shows the same in the @ list, and the menu bar panel has the week on top.
-
-What is kept, on this Mac only, is counts and command names, never what you type: each command run (its name, where it
-comes from, whether it used AI), per day; the apps it ran in, as salted hashes of their bundle IDs (only how many is
-shown); clipboard history pastes; the characters you typed, as one number a day (counted as they go in, in memory). A
-command of your own that you delete or rename loses its name there: its runs stay in the totals, as earlier commands.
-Never what you typed, a command's text, what was pasted, or a time finer than the day. Nothing is counted during secure
-input or in a field AllInOneIME knows is a password field. See [Privacy](#privacy).
-
-## Menu bar panel
-
-<img src="docs/en/panel-swipe.png" width="520" alt="The menu bar panel: frosted glass, with notes, reminders and Claude tasks on cards; a row swiped left shows its Remove button">
-
-Click AllInOneIME's icon in the menu bar (the ∞-and-cursor mark, without a box; the boxed one is the input source) and the panel drops down under it; a click elsewhere closes it:
-
-- This week, on top: "132 commands this week ↑18% ›"; click it for Settings → This Week (see [This week's stats](#this-weeks-stats-new)). Not shown before the first command is counted.
-- Autocomplete: its switch, with the model it asks, where the text goes and how many suggestions were shown and taken (see [Autocomplete](#autocomplete-beta-new)).
-- Notes: the notes saved with `@note`, the newest 5; click one to open it where it went: in Notes, in Obsidian or the file's own app, or the Notion page. A file that's gone is no longer listed.
-- Reminders: the reminders not done yet in the AllInOneIME list of Reminders (`@reminder` adds to that list), the soonest due first, 8 shown; click the circle to tick one off, or the title to open Reminders.
-- Claude Tasks: like `@tasks`, the background Claude tasks (what `@agent` hands off to Claude Code), up to 30, 5 shown at a time: scroll for more, or search their titles and replies in the search box; with their progress and the first line of the last reply; click one to open it in Terminal and go on.
-
-Swipe a row (a note, a reminder or a task) to the left with two fingers to show its Remove button, or all the way to remove it at once; with a mouse, right-click it. Removing only takes it off the panel: the note stays in Notes, the reminder in Reminders (not completed), the task in Claude Code.
-
-The header has the counts (like "2 reminders · 1 task running"; tasks waiting for you are counted apart, like "1 waiting for you") and a refresh button.
-It never takes the focus from the app you're typing in: ticking off a reminder or refreshing leaves that app in front; only the Claude tasks' search box, once clicked, takes the keyboard.
-The icon is shown by default; turn it off with "Show in Menu Bar" in Settings → More Settings → Interface and sync.
-
-What it reads, and when:
-
-- Notes: the list is the panel's own record (kept while it'
+page keeps their names); it's remembered by t

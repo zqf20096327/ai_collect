@@ -1,4 +1,4 @@
-# `aima-data`
+# aima-data [![license](https://img.shields.io/github/license/aimacode/aima-data)](LICENSE.md)
 
 Data files for the algorithms of the book *[Artificial Intelligence: A Modern Approach](https://aima.cs.berkeley.edu)*.
 The idea is that the same data files can be used with any of the implementations: `aima-java`, `aima-python`, `aima-lisp`, or eventually `aima-javascript`.
@@ -58,6 +58,10 @@ We'll list the source files for each of the four:
     zebra.cnf           The Zebra (Einstein) puzzle encoded in CNF (DIMACS-style header
                         with symbolic clauses), for SAT-based solving
 ```
+
+## Authors
+
+In order of the lines they wrote in the current files: Tamer Tas, Lucas Moura, Anthony Marakis, SnShine; see also [all the contributors](https://github.com/aimacode/aima-data/graphs/contributors).
 
 ## Other aimacode projects
 

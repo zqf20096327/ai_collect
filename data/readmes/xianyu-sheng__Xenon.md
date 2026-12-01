@@ -27,7 +27,8 @@
   <a href="#kernel-architecture">Architecture</a> ·
   <a href="#evidence-and-failure-semantics">Evidence</a> ·
   <a href="#benchmark">Benchmark</a> ·
-  <a href="docs/GUIDE.md">Docs</a> ·
+  <a href="docs/README.md">Docs</a> ·
+  <a href="docs/ROADMAP_1.2.md">Roadmap 1.2</a> ·
   <a href="https://github.com/xianyu-sheng/Xenon/issues">Issues</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -118,7 +119,7 @@ whether it becomes a permanent delivery. Two questions govern every action.
 These mechanisms are exercised end-to-end in
 [`docs/evidence/component-matrix`](docs/evidence/component-matrix/) (nine
 real-task scenarios, **54/54** assertions) and audited in
-[`docs/EXTERNAL_AUDIT.md`](docs/EXTERNAL_AUDIT.md).
+[`docs/reference/EXTERNAL_AUDIT.md`](docs/reference/EXTERNAL_AUDIT.md).
 
 ## How is this different from Claude Code
 
@@ -133,6 +134,26 @@ Xenon targets a different question — **what entitles it to say "done"**:
 - **Hard rules are never negotiated.** Writes outside the workspace, writes in read-only mode, and capability/effect mismatches are refused *without* asking; `git push` and destructive commands require an explicit human approval (denied fail-closed when nobody can answer); anything else beyond the current policy goes through a one-shot grant that is revoked after a single call.
 
 One line: **Claude Code makes you faster; Xenon tries to make "done" checkable.**
+
+### And it can audit the other agents
+
+The same split works on someone else's session. Point Xenon at a Claude Code,
+Codex or DeepSeek Harness log and it separates **what the log claims** from
+**what the worktree shows**:
+
+```
+$ xenon audit-external ~/.dsh/sessions/<ws>/<id>/session.v4.jsonl.zstd --workspace ~/repo
+**❌ 声明与工作区冲突**
+**日志声明：** 改动 3 个文件 · 命令 1 条；声明只是声明，不是证据。
+**工作区实测：** 相对基线变动 2 个文件
+## 与工作区冲突（1）
+- `CHANGELOG.md` — 日志声称改过，工作区没有对应改动
+```
+
+A new agent is an adapter — one record reader plus a tool-semantics table — not
+a new pipeline; the contract is pinned by a test that runs every adapter. Where
+this is heading, and what it deliberately does not do, is in
+[DIRECTION](docs/DIRECTION.md).
 
 > This is a **research beta**: mechanisms are in place and exercised on a limited set of real tasks (`docs/evidence/`), but the kernel path has not been re-benchmarked. Do not run it in production.
 
@@ -161,7 +182,7 @@ cd frontend && npm ci && npm run build:release && cd ..
 
 ## As an MCP server
 
-Xenon exposes "run a task / read the evidence / audit someone else's transcript" to other agents:
+Xenon exposes one way to run a task and four ways to answer "does that claim count?" for other agents:
 
 ```bash
 xenon mcp-serve --workspace /path/to/repo --permission read-only
@@ -175,12 +196,14 @@ claude mcp add xenon -- xenon mcp-serve --workspace /path/to/repo --permission r
 | Tool | What it does |
 |---|---|
 | `xenon_run_task` | runs one kernel turn in the workspace; returns the ledger pointer and evidence |
+| `xenon_verify` | did these file changes actually happen? per claim `matched` / `contradicted` / `out_of_scope`, plus changes nobody claimed |
 | `xenon_evidence` | reads a ledger: phase, evidence, claims ↔ receipts, calls actually made |
+| `xenon_blocking_reason` | why this turn did not deliver, and what to do next (at most five decisive facts) |
 | `xenon_audit` | audits another agent's transcript; separates contradictions from unverifiable claims |
 
 Read-only and **fail-closed** by default: without an interactive approval channel, a call that
 needs approval fails with a reason instead of hanging. The full install / register / permission /
-troubleshooting manual is [MCP_SERVER](docs/MCP_SERVER.md); the real Claude Code handshake is
+troubleshooting manual is [MCP_SERVER](docs/reference/MCP_SERVER.md); the real Claude Code handshake is
 recorded in [docs/evidence/mcp-claude-integration](docs/evidence/mcp-claude-integration/).
 
 ## Kernel architecture
@@ -243,12 +266,14 @@ TaskSpec
 
 ## Documentation
 
+- [Direction (定位与不做清单)](docs/DIRECTION.md) · [Roadmap 1.2](docs/ROADMAP_1.2.md)
 - [Operation guide (English quick start)](docs/GUIDE.md) · [完整手册](docs/OPERATION_GUIDE.md)
 - [Architecture](docs/ARCHITECTURE.en.md) · [ADR 0001](docs/adr/0001-single-loop-kernel.md)
-- [Harness](docs/HARNESS.md) · [MCP server](docs/MCP_SERVER.md) · [External audit](docs/EXTERNAL_AUDIT.md)
+- [Harness](docs/reference/HARNESS.md) · [MCP server](docs/reference/MCP_SERVER.md) · [External audit](docs/reference/EXTERNAL_AUDIT.md)
 - [Component matrix (real tasks, per-scenario ledgers)](docs/evidence/component-matrix/) · [Dashboard design](docs/design/dashboard.md)
 - [Extending](docs/EXTENDING.en.md)
-- [Evaluation](docs/XENON_EVAL_PROTOCOL.md) · [Results](docs/EVAL_RESULTS.md)
+- [Evaluation](docs/eval/XENON_EVAL_PROTOCOL.md) · [Results](docs/notes/EVAL_RESULTS.md)
+- [Contributing](CONTRIBUTING.md) — where a change belongs, the three seams, claimable tasks
 - [Changelog](CHANGELOG.md)
 
 ## Honest boundaries

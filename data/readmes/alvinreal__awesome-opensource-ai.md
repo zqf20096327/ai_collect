@@ -188,6 +188,7 @@ Good entries should have a clear reason to exist. They should help people build,
 #### Data Labeling & Annotation
 
 - [OpenRefine](https://github.com/OpenRefine/OpenRefine) - Free, open-source power tool for working with messy data. Clean, transform, and extend data with web services. Formerly Google Refine. BSD-3-Clause licensed. ![GitHub stars](https://img.shields.io/github/stars/OpenRefine/OpenRefine?style=social)
+- [LLM Agents for Image Annotation](https://github.com/microtaro/llm-agents-for-image-annotation) - Local image annotation app in which a Claude Code or Codex agent writes the annotation plan and draws boxes, polygons and read values, checking zoomed crops and its own overlays, with a person approving each run and COCO JSON export. Apache 2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/microtaro/llm-agents-for-image-annotation?style=social)
 
 #### AutoML & Hyperparameter Optimization
 
@@ -405,6 +406,7 @@ Good entries should have a clear reason to exist. They should help people build,
 - [OpenAmer](https://github.com/openamer/openamer) - Open-source Windows-native agent that runs its cognition in-process (five native tools: think, learn, remember, trigger, heartbeat) and operates the real desktop locally — filesystem, terminal, GUI and browser over the Chrome DevTools Protocol. A single 10-subsystem heartbeat replaces 84 cron entries, and an A2A mesh routes work peer-to-peer between instances. Apache 2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/openamer/openamer?style=social)
 - [CUGA](https://github.com/cuga-project/cuga-agent) - IBM Research generalist agent harness built on LangGraph that runs tasks over APIs (OpenAPI, MCP, LangChain tools) and the web, with configurable policies and human-in-the-loop tool approval. ![GitHub stars](https://img.shields.io/github/stars/cuga-project/cuga-agent?style=social)
 - [Cognipeer Agent SDK](https://github.com/Cognipeer/agent-sdk) - Message-first TypeScript agent runtime with planning, sub-agents, human-in-the-loop tool approvals, MCP tools, and OpenTelemetry tracing, calling OpenAI, Anthropic, Azure, Bedrock, Vertex, and OpenAI-compatible providers directly without LangChain. MIT licensed. ![GitHub stars](https://img.shields.io/github/stars/Cognipeer/agent-sdk?style=social)
+- [Ailoy](https://github.com/brekkylab/ailoy) - Agent SDK for Python, Node.js and Rust that runs each agent's commands and file tools inside its own Linux microVM, with optional host GPU access through Vulkan. Apache 2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/brekkylab/ailoy?style=social)
 
 #### Multi-Agent Orchestration
 
@@ -467,6 +469,4 @@ Good entries should have a clear reason to exist. They should help people build,
 
 #### Agent Protocols & Standards
 
-- [Agent Gateway](https://github.com/agentgateway/agentgateway) - Next-generation proxy and routing layer for AI agents and MCP servers, with Kubernetes-native transport, protocol interoperability, and service-mesh-style isolation for reliable agent infrastructure. Apache 2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/agentgateway/agentgateway?style=social)
-- [Microsandbox](https://github.com/superradcompany/microsandbox) - Fast, local-first microVM runtime and library for isolated execution of AI agents and untrusted workloads. Apache 2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/superradcompany/microsandbox?style=social)
-- [Agent Substrate](https://github.com/agent-substrate/substrate) - Kubernetes-native execution runtime for high-density, stateful AI-agent sandboxes with actor lifecycle management, suspend/resume, and
+- [Agent Gateway](https://github.com/agentgateway/agentgateway) - Next-generation proxy and rout

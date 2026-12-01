@@ -128,8 +128,10 @@ ChatGPT sign-in and shows how to check what Codex can read.
 
 - The box mounts one folder: your project. Your home folder, SSH keys, cloud logins and other repos
   aren't in it.
-- Secret files like `.env` stay on your computer, and the box cannot read their contents.
-  `coop check-secrets` finds secrets inside your other files, and `.coopignore` hides more paths.
+- The box can't read `.env`, private keys or the files you list in `.coopignore`.
+  `coop secrets find` catches secrets left in your code.
+- [`coop secrets add`](https://coop.dryga.com/secrets.html#api-secrets) gives the box a decoy for
+  each API token your app uses. co:op swaps in the real token only on requests you approve.
 - Networking is filtered by default: the box reaches your AI provider and the domains you approve.
   Everything else is blocked, so your code can't go anywhere you haven't approved.
 - Each repository has its own agent history and settings, so the box can't see your other projects'
@@ -232,14 +234,14 @@ To compare agents on your code, [turn a bug you’ve fixed into a repeatable tes
   Makefile. An [isolated fork](https://coop.dryga.com/forks.html#isolated-write-forks) keeps your
   checkout and its Git history out of reach.
 - Secrets are hidden by file name, so a key inside an ordinary file stays readable.
-  `coop check-secrets` finds those.
+  `coop secrets find` looks for those.
 - Whatever the agent can read can go to your AI provider and to any domain you approve.
 - A compromised agent can keep using the account it runs on, which costs you subscription limits
   or API charges. A hook it adds to its own settings runs again in later boxes for the same
   repository.
 - Filtered networking needs Docker and reaches IPv4 addresses only. A secret file you add while a
   box is running can stay readable until that box restarts.
-  [eBPF protection](https://coop.dryga.com/box.html#hiding-secrets) hides a new file at once when its
+  [eBPF protection](https://coop.dryga.com/secrets.html#how-hiding-works) hides a new file at once when its
   name is on the built-in list, such as `.env` or `*.pem`.
 - co:op relies on your container runtime for isolation, so it can't protect you from a bug in that
   runtime or the kernel.

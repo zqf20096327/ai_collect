@@ -22,6 +22,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Fine-tuning](#fine-tuning)
 - [Frameworks](#frameworks)
 - [Agentic AI](#agentic-ai)
+- [Workflow Automation with n8n](#workflow-automation-with-n8n)
 - [MLOps and GenAIOps](#mlops-and-genaiops)
 - [Security](#security)
 - [Google Cloud AI and ML](#google-cloud-ai-and-ml)
@@ -30,7 +31,9 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [AI Tools for Productivity](#ai-tools-for-productivity)
 - [Quantum Computing and PQC](#quantum-computing-and-pqc)
 - [AI Augmented SDLC](#ai-augmented-sdlc)
+- [Web Development Basics](#web-development-basics)
 - [Coming Innovations in LLMs](#coming-innovations-in-llms)
+- [Release Notes](#release-notes)
 - [Courses](#courses)
 - [Certifications](#certifications)
 - [Books](#books)
@@ -51,6 +54,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Unsupervised Learning](https://cloud.google.com/discover/what-is-unsupervised-learning) — Google Cloud's explainer on unsupervised learning techniques
 - [Reinforcement Learning](https://spinningup.openai.com/en/latest/user/introduction.html) — OpenAI Spinning Up's introduction to reinforcement learning concepts
 - [Deep Learning](https://www.datacamp.com/tutorial/tutorial-deep-learning-tutorial) — DataCamp tutorial covering deep learning fundamentals
+- [Neural Networks Series – 3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) — Grant Sanderson's animated series that builds intuition from neural network basics, gradient descent and backpropagation to LLMs, transformers, attention and how LLMs store facts
 - [Natural Language Processing (NLP)](https://medium.com/@ageitgey/natural-language-processing-is-fun-9a0bff37854e) — Beginner-friendly introduction to natural language processing
 - [Computer Vision](https://www.geeksforgeeks.org/computer-vision/) — GeeksforGeeks overview of computer vision fundamentals
 - [Generative Adversarial Networks (GANs)](https://aws.amazon.com/what-is/gan/) — AWS explainer on how generative adversarial networks work
@@ -142,9 +146,11 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 
 - [Andrej Karpathy – How I Use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw) — Andrej Karpathy's walkthrough of his personal LLM workflow
 - [Andrej Karpathy – Intro to Large Language Models (1hr)](https://www.youtube.com/watch?v=zjkBMFhNj_g) — Andrej Karpathy's hour-long introduction to large language models
+- [Andrej Karpathy – Deep Dive into LLMs like ChatGPT (3.5hr)](https://www.youtube.com/watch?v=7xTGNNLPyMI) — General-audience deep dive into the full LLM training stack, how to think about a model's 'psychology', and how to get the best out of LLMs in practice; the follow-up to his Intro to LLMs talk
 
 **Visual Explainers:**
 
+- [Large Language Models Explained Briefly – 3Blue1Brown](https://www.youtube.com/watch?v=LPZh9BOjkQs) — 8-minute animated intro to how LLMs and chatbots work, covering next-word prediction, pretraining and transformers; part of the Neural Networks series
 - [The Illustrated Transformer – Jay Alammar](http://jalammar.github.io/illustrated-transformer/) — Definitive visual guide to the Transformer architecture
 - [3D Visualization of LLMs – Brendan Bycroft](http://bbycroft.net/llm) — Step-by-step 3D walkthrough of transformer execution
 
@@ -193,6 +199,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [ChatGPT Prompt Engineering for Developers – DeepLearning.AI](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/) — DeepLearning.AI short course on prompt engineering with ChatGPT
 - [Google Prompting Essentials](https://grow.google/prompting-essentials/) — Google's free course on prompting essentials
 - [Tips to Write Prompts for Gemini – Google Workspace](https://support.google.com/a/users/answer/14200040?hl=en) — Google's short guide to prompting Gemini in Workspace: use natural language, be clear and concise, give context, use specific keywords and split complex tasks, with before-and-after examples
+- [Prompts for Gemini in Docs, Sheets, Slides, Vids & Forms – Google](https://support.google.com/docs/answer/15013615?hl=en) — Google's guide to workplace prompting in Workspace apps: the four parts of a good prompt (role, task, context and format) with sample prompts for each app
 - [The Prompt Report: A Systematic Survey of Prompting Techniques](https://arxiv.org/abs/2406.06608) — Comprehensive survey of 58 LLM prompting techniques with a unified taxonomy and vocabulary
 - [Anthropic Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) — Hands-on Jupyter notebook tutorial covering prompt engineering techniques for Claude
 - [OpenAI Tokenizer](https://platform.openai.com/tokenizer) — Interactive tool to visualize how text is tokenized and count tokens for OpenAI models
@@ -266,14 +273,14 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [HyperFrames – Open-Source AI Video Editor by HeyGen](https://github.com/heygen-com/hyperframes) — Apache-2.0 framework that renders HTML, CSS and JavaScript into deterministic MP4s, with skills for Claude Code, Codex and Cursor plus a free Studio app to create, edit or remake videos by prompt
 - [Motion Skills – Motion Graphics Skills for AI Coding Agents](https://github.com/iart-ai/motion-skills) — MIT collection of 56 skills in 19 installable packs that teach Claude Code, Codex, Cursor and other agents to make kinetic typography, data-viz animations, explainers, short-form video, WebGL and Manim, with a render-and-check loop to verify output; by iart.ai
 - [Three.js Skills for Claude Code](https://github.com/CloudAI-X/threejs-skills) — MIT set of 13 skills that give Claude Code current three.js r186 knowledge (scenes, materials, shaders, WebGPU/TSL, React Three Fiber, glTF pipelines, performance) plus a Common Mistakes list of outdated APIs models still reach for
+- [papercraft – Pop-Up Papercraft Style Agent Skill](https://github.com/xikhar/papercraft) — MIT agent skill for Claude Code, Codex, Cursor and others that builds games, three.js scenes, web pages, animations and MP4 videos in a handcrafted pop-up paper style, with reusable paper, hinge, lighting and lens code and a measure-and-critique loop
+- [Apple Design Skill – HIG Design Reviewer for Coding Agents](https://github.com/dickwu/apple-design-skill) — MIT agent skill that reviews and improves mobile and desktop UI against 123 pages of Apple's Human Interface Guidelines, translating them for Flutter, React Native, Tauri, Electron, SwiftUI, UIKit and AppKit; works with Claude Code, Cursor and Codex
 - [Introduction to Agent2Agent (A2A) Protocol – Google Cloud](https://www.youtube.com/watch?v=Fbr_Solax1w) — Google Cloud video introducing the Agent2Agent protocol for agent interoperability
 - [AI Agents Series – FuturMinds (YouTube Playlist)](https://www.youtube.com/playlist?list=PL51gEhIbWzJESLuGJUGkG2VZzrPO0H0Rc) — YouTube playlist covering AI agent concepts and tutorials
 - [AI Agents for Beginners – Microsoft](https://github.com/microsoft/ai-agents-for-beginners) — Free MIT course from Microsoft with 18 lessons, each with text, code and a short video, covering agent design patterns (tool use, planning, multi-agent, metacognition), agentic RAG, MCP and A2A, context engineering, memory, computer use, security and production deployment
 - [AI Agents Course – Hugging Face](https://huggingface.co/learn/agents-course/en/unit0/introduction) — Free Hugging Face course on agent fundamentals and building agents with smolagents, LlamaIndex and LangGraph, with use-case assignments, a final challenge, bonus units on function-calling fine-tuning and agent observability, and an optional certificate
+- [Building Effective AI Agents – Anthropic](https://www.anthropic.com/research/building-effective-agents) — Anthropic's practical guide to agent design, from simple composable workflow patterns to fully autonomous agents, and when the extra complexity is worth it
 - [Evaluating AI Agents – DeepLearning.AI](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/) — DeepLearning.AI short course on evaluating AI agent performance
-- [AI Agent Node – n8n Docs](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent) — Reference for building an AI agent in n8n workflows: connect a chat model and tool sub-nodes (including MCP servers) and the LangChain-based agent decides which tools to call; links to templates and common issues
-- [How to Debug AI Agent Failures – n8n Blog](https://blog.n8n.io/how-to-debug-failures-or-missteps-in-ai-agent-behavior/) — Three-level approach to debugging agents that fail silently or hallucinate: tag and filter executions, trace the decision chain from input to output, then tweak LLM parameters or compare models; also covers when to move from debugging to evaluation
-- [Why Test AI Workflows: Evaluations – n8n Docs](https://docs.n8n.io/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test) — Explains why LLM workflows need evaluation, comparing light pre-deployment checks on a few hand-picked cases with metric-based post-deployment evaluation and regression testing on datasets built from production runs
 - [LLMs as Operating Systems: Agent Memory – DeepLearning.AI](https://www.deeplearning.ai/short-courses/llms-as-operating-systems-agent-memory/) — DeepLearning.AI short course on agent memory architectures
 - [AI Agents in LangGraph – DeepLearning.AI](https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/) — DeepLearning.AI short course on building agents with LangGraph
 - [AI Agentic Design Patterns with AutoGen – DeepLearning.AI](https://www.deeplearning.ai/short-courses/ai-agentic-design-patterns-with-autogen/) — DeepLearning.AI short course on agentic design patterns using AutoGen
@@ -287,6 +294,23 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 
 ---
 
+## Workflow Automation with n8n
+
+- [Build Your First Workflow – n8n Docs](https://docs.n8n.io/build-your-first-workflow) — Official step-by-step tutorial for creating a first n8n workflow and learning its key concepts
+- [Understand n8n's Data Structure – n8n Docs](https://docs.n8n.io/build/work-with-data/understand-n8ns-data-structure) — How n8n passes data between nodes as arrays of items, and how that data flows through a workflow
+- [Expressions versus Data Nodes – n8n Docs](https://docs.n8n.io/build/work-with-data/expressions-versus-data-nodes) — When to transform data with expressions, the Code node, the AI Transform node or dedicated data nodes
+- [HTTP Request Node – n8n Docs](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest) — Reference for calling any REST API from a workflow, including services without a built-in n8n node
+- [Handle Errors Gracefully – n8n Docs](https://docs.n8n.io/build/flow-logic/handle-errors-gracefully) — Set up an error workflow, see what data it receives, and fail a run on purpose with the Stop and Error node
+- [Throttling vs. Rate Limiting: Backoff Strategies – n8n Blog](https://blog.n8n.io/throttling-vs-rate-limiting/) — Guide to handling API limits with Retry-After, exponential backoff and jitter, with retry patterns for n8n workflows; useful for working around LLM API 429 errors
+- [API Versioning Strategies for Stable Workflows – n8n Blog](https://blog.n8n.io/api-versioning-strategies/) — Compares URI, header and date-based API versioning, and how to handle a provider's deprecation without breaking integrations
+- [AI Agent Node – n8n Docs](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent) — Reference for building an AI agent in n8n workflows: connect a chat model and tool sub-nodes (including MCP servers) and the LangChain-based agent decides which tools to call; links to templates and common issues
+- [Human-in-the-Loop for Tools – n8n Docs](https://docs.n8n.io/build/integrate-ai/ai-examples/human-in-the-loop-for-tools) — Require human approval before an AI Agent runs specific tools, such as sending email or changing records
+- [How to Debug AI Agent Failures – n8n Blog](https://blog.n8n.io/how-to-debug-failures-or-missteps-in-ai-agent-behavior/) — Three-level approach to debugging agents that fail silently or hallucinate: tag and filter executions, trace the decision chain from input to output, then tweak LLM parameters or compare models; also covers when to move from debugging to evaluation
+- [Why Test AI Workflows: Evaluations – n8n Docs](https://docs.n8n.io/build/integrate-ai/test-and-improve-ai-workflows/understand-why-to-test) — Explains why LLM workflows need evaluation, comparing light pre-deployment checks on a few hand-picked cases with metric-based post-deployment evaluation and regression testing on datasets built from production runs
+- [Self-Hosted AI Starter Kit – n8n Docs](https://docs.n8n.io/deploy/host-n8n/deploy-with-the-ai-starter-kit) — n8n's curated self-hosted bundle of n8n and local AI components for building private AI workflows quickly
+
+---
+
 ## MLOps and GenAIOps
 
 - [MLOps for Generative AI – Google Cloud Skill Boost](https://www.cloudskillsboost.google/course_templates/927) — Google Cloud Skills Boost course on MLOps for generative AI
@@ -294,7 +318,6 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [MLOps.org](https://ml-ops.org/) — Community resource hub for MLOps best practices
 - [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — Course on building and deploying production ML systems
 - [Systems & Networking for AI Engineers – PixelBank](https://pixelbank.dev/systems) — PixelBank course on systems and networking fundamentals for AI engineers
-- [Throttling vs. Rate Limiting: Backoff Strategies – n8n Blog](https://blog.n8n.io/throttling-vs-rate-limiting/) — Guide to handling API limits with Retry-After, exponential backoff and jitter, with retry patterns for n8n workflows; useful for working around LLM API 429 errors
 
 ---
 
@@ -345,9 +368,14 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Google AI Professional Certificate – Coursera](https://www.coursera.org/professional-certificates/google-ai) — Google's professional certificate covering practical AI skills
 - [Microsoft 365 Copilot for Productivity – Coursera (Microsoft)](https://www.coursera.org/professional-certificates/microsoft-365-copilot-for-productivity) — Microsoft's Coursera course on using Copilot in Microsoft 365
 - [Claude 101 – Claude Academy](https://academy.claude.com/courses/claude-101) — Anthropic's 13-lesson course on using Claude for everyday work: first conversations, effective prompting, projects, artifacts, skills and connected tools, with a quiz and completion badge
+- [Using Claude Opus 5.5 for Knowledge Work – Anthropic](https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work) — Anthropic's guide to choosing a Claude model for everyday knowledge work and briefing it well: say what done looks like up front, start at medium effort, drop 'think hard' lines, and name styles to avoid
 - [ChatGPT Capabilities Overview – OpenAI Help Center](https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview) — OpenAI's overview of what ChatGPT can do: web search, deep research, image and file input, data analysis, voice mode, memory, projects, scheduled tasks and custom GPTs, noting which depend on your plan
 - [Data Analysis with ChatGPT – OpenAI Help Center](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt) — OpenAI's guide to analyzing uploaded spreadsheets and files in ChatGPT: preparing data, building tables and interactive charts, reviewing the Python code behind results, plus file limits and sandbox constraints
 - [Turn a Forecast Spreadsheet into a Planning Tool – ChatGPT Work (YouTube)](https://www.youtube.com/watch?v=TryfaGZwvIE) — 2-minute OpenAI demo of turning a forecast spreadsheet into an interactive scenario-planning dashboard with ChatGPT Work, without writing code
+- [What You Need to Sign In to Gemini Apps – Google](https://support.google.com/gemini/answer/13278668?hl=en) — Which features work without signing in, the personal, work and school accounts that can use Gemini Apps, and age and availability requirements
+- [Add Sources to Gemini Notebook – Google](https://support.google.com/gemininotebook/answer/16215270?hl=en) — Which documents, slides, sheets, audio, images, ebooks and notes you can add as notebook sources, and their size limits
+- [Use Chat in Gemini Notebook – Google](https://support.google.com/gemininotebook/answer/16179559?hl=en) — Ask questions about your own sources and get answers with clickable citations that jump to the quoted passage, and choose which sources each answer uses
+- [SIFT: The Four Moves – Mike Caulfield](https://hapgood.us/2019/06/19/sift-the-four-moves/) — Simple method for checking information online: Stop, Investigate the source, Find better coverage, Trace claims to their origin; useful for verifying AI-generated answers
 
 ---
 
@@ -364,12 +392,30 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [AI-Powered Software Development – Coursera](https://www.coursera.org/specializations/ai-powered-software-development-certification) — Coursera specialization on AI-powered software development practices
 - [GitHub Copilot Fundamentals – Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/copilot/) — Microsoft Learn path covering GitHub Copilot fundamentals
 - [Learn 99% of Claude Code in One Video – Tech With Tim](https://www.youtube.com/watch?v=3TwbE7gv6qo) — 48-minute walkthrough of setting up and using Claude Code well: models and effort, permission and plan modes, CLAUDE.md, memory, settings, skills, subagents, MCP, hooks, plugins, context management, parallel sessions and code review
+- [Best Practices for Claude Code – Claude Code Docs](https://code.claude.com/docs/en/best-practices) — Official guide to steering Claude Code: telling it what it can't see, giving it checks to run, enforcing must-follow rules, steering sessions and letting it run unattended
+
+---
+
+## Web Development Basics
+
+- [Your First Website – MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website) — MDN's beginner module: gather assets, write the HTML, CSS and JavaScript for a simple page, then publish it online
+- [Foundations – The Odin Project](https://www.theodinproject.com/paths/foundations/courses/foundations) — Free, community-run foundations course for aspiring web developers, learning together through hands-on projects
+- [Web Development for Beginners – Microsoft](https://github.com/microsoft/Web-Dev-For-Beginners) — Free MIT 12-week, 24-lesson course from Microsoft teaching JavaScript, HTML and CSS through projects like a typing game, browser extension, space game and banking app
 
 ---
 
 ## Coming Innovations in LLMs
 
 - [Google DeepMind Blog](https://deepmind.google/discover/blog/) — Latest research and announcements from Google DeepMind
+
+---
+
+## Release Notes
+
+- [ChatGPT Release Notes – OpenAI](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) — Official log of new ChatGPT features and changes
+- [Claude Release Notes – Anthropic](https://support.claude.com/en/articles/12138966-release-notes) — Official log of new features and changes across the Claude apps
+- [Gemini Apps Release Notes – Google](https://gemini.google/release-notes/) — Official log of updates to the Gemini apps, including new capabilities and wider access
+- [n8n Changelog – n8n Docs](https://docs.n8n.io/changelog) — Curated summary of the most important new n8n features as they roll out
 
 ---
 
@@ -385,6 +431,8 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [NLP with Deep Learning – Stanford CS224n](https://www.youtube.com/watch?v=rmVRLeJRkl4&list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4) — Stanford's CS224n course on deep learning for NLP
 - [Practical Deep Learning for Coders – fast.ai](https://course.fast.ai/) — fast.ai's hands-on deep learning course for coders
 - [CV, LLM, VLM Courses – PixelBank](https://pixelbank.dev) — PixelBank's course collection on CV, LLMs, and VLMs
+- [Generative AI for Beginners – Microsoft](https://github.com/microsoft/generative-ai-for-beginners) — Free MIT course from Microsoft with 21 lessons on building generative AI apps: prompting, chat and search apps, function calling, RAG and vector databases, AI agents, fine-tuning and security
+- [Data Science for Beginners – Microsoft](https://github.com/microsoft/Data-Science-For-Beginners) — Free MIT 10-week, 20-lesson course from Microsoft covering data ethics, statistics, relational and NoSQL data, Python, data preparation, visualization and the data science lifecycle
 
 ---
 
@@ -442,6 +490,9 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Can I Run AI?](https://www.canirun.ai/) — Check if your hardware can run AI models locally
 - [Ollama Quickstart](https://docs.ollama.com/quickstart) — Official guide to running open models locally or in Ollama Cloud on macOS, Windows and Linux, connecting them to Claude Code, Codex and OpenCode with ollama launch, and calling the API from your own apps
 - [Tool Calling – Ollama Docs](https://docs.ollama.com/capabilities/tool-calling) — Official guide to function calling with Ollama models in Python, JavaScript and cURL: single and parallel tool calls, multi-turn agent loops, streaming with tools, and passing Python functions directly as tools
+- [Learn Local AI in 30 Minutes – Dave Ebbelaar (YouTube)](https://www.youtube.com/watch?v=OSnAd5SuT_k) — 30-minute follow-along on running LLMs locally with Ollama, how local models work, the Ollama API, and building a local chat app
+- [Local AI Chat App: Written Walkthrough – Datalumina](https://learn.datalumina.com/docs/local-chat) — Written guide to the video: run models with Ollama, learn what makes them fast, then connect them to a desktop app with a ChatGPT-style chat and a coding agent
+- [local-chat – Dave Ebbelaar](https://github.com/daveebbelaar/local-chat) — Code for the walkthrough: a local ChatGPT and Claude Code-style desktop app built with Tauri, Ollama and the Pi coding agent that runs fully on your computer
 
 ---
 

@@ -1,6 +1,6 @@
 # Cyber Pantry
 
-Cyber Pantry — a Cyber Resource library of 325+ free cybersecurity resources, by SudoChef. Laid out step by step, from beginner to advanced.
+Cyber Pantry — a Cyber Resource library of 350+ free cybersecurity resources, by SudoChef. Laid out step by step, from beginner to advanced.
 
 🌐 **Live site:** https://cyberpantry.org
 

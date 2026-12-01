@@ -142,7 +142,7 @@
 
 <a name="category-2"></a>
 
-<h2>通用助手与智能搜索 <sub>(103)</sub></h2>
+<h2>通用助手与智能搜索 <sub>(105)</sub></h2>
 
 <table>
     <thead>
@@ -595,6 +595,16 @@
         <td>🔑 </td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ea1eea1cb44fe0de2d6aaf9e.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://www.xiao-he-ai.com/">小贺AI</a></td>
+        <td>🆕面向中文用户的第三方网页 AI 对话服务，使用站内账号登录，提供付费套餐。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/02d87fb5acdd5cc1f45ff52d.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://getoffgridai.co/">Off Grid AI Desktop</a></td>
+        <td>🆕支持 macOS、Windows 和 Linux 的个人 AI 助手，可在设备上运行本地模型，提供对话、文件搜索和语音转写等功能。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/ce3267d3be43cf45dc7c0200.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://whizi.io/">Whizi</a></td>
         <td>🆕多模型 AI 对话平台，可切换模型并处理文档，提供图像生成等功能，采用订阅付费。</td>
@@ -671,7 +681,7 @@
 
 <a name="category-3"></a>
 
-<h2>Agent 与自动化 <sub>(25)</sub></h2>
+<h2>Agent 与自动化 <sub>(26)</sub></h2>
 
 <table>
     <thead>
@@ -754,6 +764,11 @@
         <td>Codex 应用专为多代理工作流程而设计，是代理编码的指挥中心。</td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/dde35db41c1554b799ddfe1b.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://getconcord.ai/">Concord</a></td>
+        <td>🆕为多个编程智能体提供共享协作空间，可互发消息、认领任务、共享上下文并交接工作，提供开源组件和托管服务。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/664a332c3406e1d7820462bc.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://remio.ai/">remio</a></td>
         <td>🆕面向知识工作的桌面 AI 智能体，可搜索和利用文件、网页、会议、邮件等资料，并生成可编辑的 Word 文档、Excel 表格和 PowerPoint 演示文稿。</td>
@@ -810,7 +825,7 @@
 
 <a name="category-4"></a>
 
-<h2>模型、API 与算力 <sub>(37)</sub></h2>
+<h2>模型、API 与算力 <sub>(38)</sub></h2>
 
 <table>
     <thead>
@@ -896,6 +911,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b4035038d1be9bcf9dbb5a82.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://huggingface.co/spaces/AUST001/ChatGPT">huggingface.co</a></td>
         <td>😄</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/3604b30ccd437c73d9780d84.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://bikapi.net/">比克 API（BIKAPI）</a></td>
+        <td>🆕面向办公工具的第三方多模型 API 接入服务，按用量计费，官网提供 WorkBuddy、Cherry Studio 等客户端的接入指导。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/c935d5d2450ac9d2df2e5b9e.png" alt="" width="32" height="32"></td>
@@ -1203,7 +1223,7 @@
 
 <a name="category-6"></a>
 
-<h2>图像、设计与视觉创作 <sub>(31)</sub></h2>
+<h2>图像、设计与视觉创作 <sub>(32)</sub></h2>
 
 <table>
     <thead>
@@ -1301,6 +1321,11 @@
         <td>🔑AI对话、文生图、文字生成PPT</td>
     </tr>
     <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/7fdbfbe4f3d042247235c2a5.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://kite.new/">Kite</a></td>
+        <td>🆕供团队与 AI 智能体共同编辑的设计画布，支持组件、自动布局和可编辑图层，可与 Figma 交换设计内容。</td>
+    </tr>
+    <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/25f77e3ef568f0d8351bd35e.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://image2ai.cloud/zh">Image2AI</a></td>
         <td>🆕在线 AI 图像生成与图片编辑工具，支持多模型选择，按积分使用，并提供图片处理工具。</td>
@@ -1372,7 +1397,7 @@
 
 <a name="category-7"></a>
 
-<h2>音频、视频与数字人 <sub>(19)</sub></h2>
+<h2>音频、视频与数字人 <sub>(22)</sub></h2>
 
 <table>
     <thead>
@@ -1408,6 +1433,21 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/b211bd64b96bafb2b198a199.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://ai.yunyan.chat/chat">云衍AI</a></td>
         <td>🔑3.5模型永久免费。对接官网全部GPTS应用，无需自己再写提示词，一站式AI应用，AI对话，AI绘画，AI音乐，AI视频，一套全搞定！！</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/171c1c9428cddf0256003af4.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://live-face-swap.net/">Live Face Swap</a></td>
+        <td>🆕浏览器端视频创作工具，可预览摄像头画面，并试用实时换脸、画面风格转换和虚拟试衣。AI 处理按积分使用。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/a1959bd9a4b0fef28c9ecd03.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://sunochecker.com/zh">Suno Checker</a></td>
+        <td>🆕在线 AI 音乐检测工具，可分析音频文件或录制的声音，呈现疑似 AI 生成信号，并提供可能的生成工具及版本推测。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/05bff86e782a57463b81ae04.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://music.qipaoai.com/">气泡AI音乐工作台</a></td>
+        <td>🆕在线 AI 音乐创作与后期工具，支持歌词创作、按描述生成歌曲、中文发音优化，以及智能母带和人声伴奏分轨。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/f94b73e2df52c70c6afc9c5f.png" alt="" width="32" height="32"></td>
@@ -1650,7 +1690,7 @@
 
 <a name="category-9"></a>
 
-<h2>学习、教育与科研 <sub>(11)</sub></h2>
+<h2>学习、教育与科研 <sub>(12)</sub></h2>
 
 <table>
     <thead>
@@ -1676,6 +1716,11 @@
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0a11254d6ef8e7fe4dfe6240.png" alt="" width="32" height="32"></td>
         <td width="180"><a href="https://yagc.tahriver.online/">YAGC</a></td>
         <td> YAGC是一个动态的移动学习平台，提供多样化的教育资源，支持用户随时随地进行学习，促进灵活的教育方式。</td>
+    </tr>
+    <tr>
+        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/2291aee8ab5a0a1654042bca.png" alt="" width="32" height="32"></td>
+        <td width="180"><a href="https://theoremos.top/">TheoremOS</a></td>
+        <td>🆕面向数学研究与学习的 Lean 4 工作台，提供公开证明档案、回放和浏览器练习。托管版实时运行需内测权限和兼容的模型密钥。</td>
     </tr>
     <tr>
         <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/4083214a742fd32e09957e6f.png" alt="" width="32" height="32"></td>
@@ -1762,60 +1807,4 @@
         <td>🆕面向中文自媒体创作的 AI 提示词库，按平台与创作环节整理带变量槽位的结构化模板。</td>
     </tr>
     <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/e87b0861f351f54daa7f53c6.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.xingyunzuo.cn/ai-system-connector">星云业务通</a></td>
-        <td>🆕连接 AI 工作入口与企业 ERP、CRM、OA 系统，支持自然语言查询、分析与业务办理，并提供授权、人工确认和审计。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/0e8be5ae9c8ad56ba1fb88dc.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://geo.speedai.com/">奇荐GEO</a></td>
-        <td>🆕面向企业的 AI 搜索品牌监测与 GEO 分析工具，追踪品牌提及、竞品表现及引用来源，并保留回答与页面快照。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/5afa862a099972002d404f58.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://socialecho.cn/">SocialEcho</a></td>
-        <td>面向出海企业和营销团队的全社媒 AI 工作台，支持内容、发布、客服、监听、分析与自动化。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/be760179f4ffaf66175a80be.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://beepop.ai/">Beepop</a></td>
-        <td>将单张 SKU 图片生成 Amazon 商品详情内容和可销售的商品图片。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/7edd1c1ae850a34749ef0dac.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://twt.com/">TWTchat智能客服</a></td>
-        <td>集成在线客服、工单、群聊、远程协助、音视频与 AI 的全球化智能服务协作平台。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/416852eabb6e7a63dc6af686.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.jasper.ai/">Jasper.AI</a></td>
-        <td>面向企业营销团队的 AI 副驾驶</td>
-    </tr>
-    </tbody>
-</table>
-
-[返回分类导航](#categories)
-
-<a name="category-11"></a>
-
-<h2>垂直应用与生活娱乐 <sub>(10)</sub></h2>
-
-<table>
-    <thead>
-        <tr><th align="center" width="48">图标</th><th align="left" width="180">站点</th><th align="left">简介</th></tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/07111096cf40df0ee76cf101.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://www.polybuzz.ai/">PolyBuzz</a></td>
-        <td>🆕AI 角色对话与角色创作。</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/163baeb053cbe3ccc84aded9.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://character.ai/">Character.AI</a></td>
-        <td>😀</td>
-    </tr>
-    <tr>
-        <td align="center" width="48"><img src="https://ai55.cc/catalog-icons/00857a6a1429517e3582a3da.png" alt="" width="32" height="32"></td>
-        <td width="180"><a href="https://sammiai.app/">Sammi: AI Girlfriend</a></td>
-        <td>🆕安
+     

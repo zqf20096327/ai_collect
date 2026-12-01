@@ -1,17 +1,10 @@
-<h1 align="center">
-  <a href="https://kition.ai"><img src="docs/readme/kition-logo.png" alt="Kition logo" width="64" valign="middle" /></a> Kition
-</h1>
+<div align="center">
 
-<p align="center">
-  <strong>English</strong> ·
-  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
-  <a href="docs/readme/README.ru-RU.md">Русский</a> ·
-  <a href="docs/readme/README.ja-JP.md">日本語</a> ·
-  <a href="docs/readme/README.vi-VN.md">Tiếng Việt</a> ·
-  <a href="docs/readme/README.fr-FR.md">Français</a> ·
-  <a href="docs/readme/README.de-DE.md">Deutsch</a> ·
-  <a href="docs/readme/README.es-ES.md">Español</a>
-</p>
+<a href="https://kition.ai"><img src="docs/readme/kition-logo.png" alt="Kition logo" width="64" /></a>
+
+# Kition
+
+</div>
 
 <p align="center">
   <strong>Kition: the open pro suite for AI.</strong><br />
@@ -53,7 +46,7 @@ The agent does not paste text back at you. It reads the file through the kit, ch
 kit's commands, previews the result, and runs the kit's checks. You see every change, and you can
 let it work in a draft that you review before anything changes.
 
-> Kition 0.1.1 is in beta. Keep backups of important workspaces.
+> Kition is in beta. Keep backups of important workspaces.
 
 ## What you can do
 
@@ -87,18 +80,17 @@ Every kit is open source in its own repository, and the packages Kition ships ar
 | Office | [Board](https://github.com/KitionAI/kition-board) | An infinite whiteboard for diagrams, mind maps and sketches | `.kboard` | `.kboard` |
 | Office | [Doc](https://github.com/KitionAI/kition-doc) | Word-processing documents | `.docx` `.html` `.htm` | `.docx` |
 | Office | [Sheet](https://github.com/KitionAI/kition-sheet) | Spreadsheets with formulas | `.xlsx` `.xlsm` `.xltx` `.xltm` `.xls` `.xlt` `.et` `.ett` `.xlsb` `.ods` `.csv` | `.xlsx` |
-| Office | [Slide](https://github.com/KitionAI/kition-slide) | Slides, including `.pptx` files | `.kslide` `.pptx` | `.kslide` |
+| Office | [Slide](https://github.com/KitionAI/kition-slide) | Slides, including `.pptx` files | `.kslide` `.pptx` | `.pptx` `.kslide` |
 | Office | [PDF](https://github.com/KitionAI/kition-pdf) | Read and edit PDF files | `.pdf` | `.pdf` |
-| Office | [HTML](https://github.com/KitionAI/kition-html) (Preview) | HTML pages, with a live preview | `.html` `.htm` | `.html` |
+| Office | [HTML](https://github.com/KitionAI/kition-html) | HTML pages, with a live preview | `.html` `.htm` | `.html` |
 | Design | [Photo](https://github.com/KitionAI/kition-photo) | Layered images, including `.psd` files | `.psd` `.psb` `.kphoto` | `.psd` |
 | Design | [Vector](https://github.com/KitionAI/kition-vector) | Vector graphics | `.kvector` `.svg` `.ai` `.eps` | `.kvector` |
 | Design | [Layout](https://github.com/KitionAI/kition-layout) | Page layouts: flyers, posters and books | `.klayout` `.idml` | `.klayout` |
-| Design | [Design](https://github.com/KitionAI/kition-design) (Preview) | Interface and screen designs | `.kdesign` `.fig` `.sketch` | `.kdesign` |
+| Design | [Design](https://github.com/KitionAI/kition-design) | Interface and screen designs | `.kdesign` `.fig` `.sketch` | `.kdesign` |
 | Engineering | [CAD](https://github.com/KitionAI/kition-cad) | 2D CAD drawings | `.dxf` | `.dxf` |
-| Engineering | [Scene](https://github.com/KitionAI/kition-scene) (Preview) | 3D scenes | `.kscene` | `.kscene` |
+| Engineering | [Scene](https://github.com/KitionAI/kition-scene) | 3D scenes | `.kscene` | `.kscene` |
 
-Kits marked Preview are early: expect gaps. To embed a kit in your own app or give it to your own
-agent, see the [Kition SDK](https://github.com/KitionAI/kition-sdk) and
+To embed a kit in your own app or give it to your own agent, see the [Kition SDK](https://github.com/KitionAI/kition-sdk) and
 [developer.kition.ai](https://developer.kition.ai).
 
 ### Give the kits to your agent
@@ -121,7 +113,7 @@ More in the SDK's [`kition` guide](https://github.com/KitionAI/kition-sdk/blob/m
 
 ## Install
 
-Desktop builds of Kition 0.1.1 for macOS, Windows and Linux will be published on
+Desktop builds of Kition for macOS, Windows and Linux will be published on
 [GitHub Releases](https://github.com/KitionAI/kition/releases). Until then, Kition runs from
 source: see [CONTRIBUTING.md](.github/CONTRIBUTING.md#run-from-source).
 
@@ -136,18 +128,48 @@ Everything that makes up the Kition desktop app:
 - the runtime contracts (`contracts/runtime/`), mocks, fixtures and tests;
 - the kit pins (`kits/`) and the packaging and release workflows.
 
+## Privacy
+
+Kition Desktop collects and sends no usage analytics: it records no product events, and there is no
+setting that turns them on.
+
 ## Contributing
 
-Issues and pull requests are welcome. How to run Kition from source, the repository layout and the
-technology it uses are in [CONTRIBUTING.md](.github/CONTRIBUTING.md); the rules every change
-follows are in the [Kition Development Standard](docs/development-standard.md). Report security
-issues through [SECURITY.md](.github/SECURITY.md), not a public issue.
+Issues and pull requests are welcome. How to run Kition from source, the repository layout, the
+technology it uses and the rules every change follows are in
+[CONTRIBUTING.md](.github/CONTRIBUTING.md). Report security issues through
+[SECURITY.md](.github/SECURITY.md), not a public issue.
 
 ## Sponsors
 
 Kition is made by one developer; sponsoring helps keep it going.
 [Sponsor Kition on GitHub](https://github.com/sponsors/KitionAI) with any amount, once or monthly.
 There are no ads in Kition's software: not in the desktop app, the kits or the Kition SDK.
+
+<!-- kition-family:begin (generated by kition-sdk from templates/community/repositories.json, its family; edit the data there, not this text) -->
+## The Kition family
+
+Kition is the open pro suite for AI: 16 kits, editors that people and AI agents use on the same files, and the products around them ([all repositories](https://github.com/KitionAI)).
+
+| Product | What it is | Links |
+| --- | --- | --- |
+| **Kition Desktop** | The open pro suite for AI: 16 editors and an agent in one desktop app | [GitHub](https://github.com/KitionAI/kition) · [kition.ai](https://kition.ai) |
+| Kition Showcase | Sample files for every kit | [GitHub](https://github.com/KitionAI/kition-showcase) · [kition.ai/showcase](https://kition.ai/showcase) |
+| Kition SDK | Put Kition's editors in your product, and give the same files to your AI agent | [GitHub](https://github.com/KitionAI/kition-sdk) · [developer.kition.ai](https://developer.kition.ai) |
+| `kition` command line | Install kits on demand and run them for your agent: `npx @kition/cli` | [developer.kition.ai](https://developer.kition.ai) · [Guide](https://github.com/KitionAI/kition-sdk/blob/main/docs/sdk/cli.md) |
+| Kition One | A self-hosted team workspace built on Kition's kits, with real-time co-editing | [one.kition.ai](https://one.kition.ai) |
+| Kit Harness Protocol (KHP) | The open protocol between a kit and its host | [GitHub](https://github.com/kitharness/kitharness) · [kitharness.org](https://kitharness.org) |
+| Kition Tessera | The design system for kits | [GitHub](https://github.com/KitionAI/kition-tessera) · [tessera.kition.ai](https://tessera.kition.ai) |
+| Kition Universe | A 3D map of the kits and what they make | [GitHub](https://github.com/KitionAI/kition-universe) · [universe.kition.ai](https://universe.kition.ai) |
+| Kition Fonts | The open fonts the editors use | [GitHub](https://github.com/KitionAI/kition-fonts) |
+
+| Product line | Kits |
+| --- | --- |
+| Office | [Note](https://github.com/KitionAI/kition-note) · [Table](https://github.com/KitionAI/kition-table) · [Board](https://github.com/KitionAI/kition-board) · [Doc](https://github.com/KitionAI/kition-doc) · [Sheet](https://github.com/KitionAI/kition-sheet) · [Slide](https://github.com/KitionAI/kition-slide) · [PDF](https://github.com/KitionAI/kition-pdf) · [HTML](https://github.com/KitionAI/kition-html) |
+| Design | [Photo](https://github.com/KitionAI/kition-photo) · [Vector](https://github.com/KitionAI/kition-vector) · [Layout](https://github.com/KitionAI/kition-layout) · [Design](https://github.com/KitionAI/kition-design) |
+| Media | [Film](https://github.com/KitionAI/kition-film) · [Motion](https://github.com/KitionAI/kition-motion) |
+| Engineering | [CAD](https://github.com/KitionAI/kition-cad) · [Scene](https://github.com/KitionAI/kition-scene) |
+<!-- kition-family:end -->
 
 ## License
 

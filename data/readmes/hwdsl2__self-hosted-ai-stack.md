@@ -519,11 +519,13 @@ curl -s http://localhost:3000/mcp \
 
 Self-Hosted AI Stack uses anonymous, aggregate GitHub release asset download counts to help understand usage and prioritize future improvements. It does not send a telemetry payload or use a private collector.
 
-To disable usage counts when starting the stack:
+Run the following command to disable the stack’s own usage counts.
 
 ```bash
 AI_STACK_DISABLE_USAGE_COUNTS=1 docker compose up -d
 ```
+
+Bundled services have separate opt-out settings. See each service’s README under [Customization](#customization) for its setting.
 
 ## Customization
 

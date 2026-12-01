@@ -2,18 +2,80 @@
 
 [English](README.md) | [한국어](README.ko.md)
 
-> A plugin marketplace I built from what I needed while using Claude Code.
+> Personal plugins and skills I built from what I needed while using coding agents.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Claude Code Plugin Marketplace](https://img.shields.io/badge/Claude_Code-Plugin_Marketplace-orange)](https://github.com/LeeJuOh/claude-code-zero)
+[![Agent Plugins & Skills](https://img.shields.io/badge/Agent-Plugins_%26_Skills-orange)](https://github.com/LeeJuOh/claude-code-zero)
 
 https://github.com/user-attachments/assets/ed8ac080-06c1-41f3-a70d-1800d3fa5713
 
-## Install
+## Featured plugins
 
-### Option A — Plugin Marketplace (recommended)
+### [pr-for-humans](plugins/pr-for-humans/README.md)
 
-Full install: skills, hooks, agents, MCP servers, scripts — everything the plugin ships.
+When agents write more code, PRs grow and human review becomes the bottleneck. `open-pr` writes a short PR or MR description covering why the change exists, what it affects, how to undo it, and what was checked. `explain-pr` collects the decisions a human still needs to judge beside the code that shows them, on one local page.
+
+Skills · `open-pr` · `explain-pr` (Claude Code, Codex, and Antigravity)
+
+### [codex-advisor](plugins/codex-advisor/README.md)
+
+An agent reviewing its own patch already knows what it meant to write. Run `/codex-review` to get a second opinion from Codex. A fresh verifier without the author's conversation then checks each finding against the code to separate real issues from bad citations.
+
+Skills · `codex-review` · `codex-adversarial` · `codex-rescue` · `codex-verify` · `codex-research` · `codex-transfer` · `codex-status` · `codex-result` · `codex-cancel` · `codex-setup`
+
+### [worktree-plus](plugins/worktree-plus/README.md)
+
+Git worktrees skip gitignored files such as `.env`, so every new worktree starts missing local config. Use `/worktree-setup` to copy those files automatically and symlink large ignored directories instead of duplicating them. When you remove a worktree, a hook blocks cleanup if uncommitted changes or unpushed commits remain.
+
+Skills · `worktree-setup`
+
+### [vision-powers](plugins/vision-powers/README.md)
+
+A raw diff shows changed lines, not the surrounding system that calls them. `diff-visual` traces that call path and walks through the change beside the actual code. You can also turn a plugin or a Markdown document into a diagram report with `plugin-visual` and `doc-visual`, then verify its claims against the codebase with `fact-check`.
+
+Skills · `diff-visual` · `plugin-visual` · `doc-visual` · `fact-check` · `report-manager`
+
+### [skill-creator-pro](plugins/skill-creator-pro/README.md)
+
+A skill can load for the right request and still produce weak output. Test your skill description against sample prompts to catch missed or unwanted triggers. Then run the same task with and without the skill and compare the results side by side.
+
+Skills · `skill-creator-pro` · `auto-optimize`
+
+## Other tools
+
+### [toolbox](plugins/toolbox/README.md)
+
+`handoff` writes down decisions, open questions, and the files to read first so the next session can continue right away. The other skills move hardcoded secrets into a gitignored env file, extract URLs from a sitemap, and pull updates across local reference repositories.
+
+Skills · `fetch-sitemap` · `handoff` · `secret-setup` · `sync-references`
+
+### [notebooklm-connector](plugins/notebooklm-connector/README.md)
+
+Query a NotebookLM notebook without leaving Claude Code. The connector sends your question through Chrome and returns the answer with citations you can inspect. When the first answer leaves gaps, it runs follow-up queries in the same notebook.
+
+Skills · `notebooklm-manager`
+
+## Deprecated plugins
+
+Still installable, but no longer actively maintained.
+
+| Plugin | What it does |
+| --- | --- |
+| [claw-mo](plugins/claw-mo/README.md) | Preview Markdown files in a browser as Claude edits them. |
+| [claw-mux](plugins/claw-mux/README.md) | Run commands and read output in other cmux terminal panes. |
+| [vibeproxy-kit](plugins/vibeproxy-kit/README.md) | Configure VibeProxy aliases and verify which backend answers. |
+| [rubber-duck-tutor](plugins/rubber-duck-tutor/README.md) | Answer questions about your code before you commit or push. |
+
+## How to install
+
+| Method | Installs | When to use it |
+| --- | --- | --- |
+| Plugin marketplace | Skills, hooks, agents, MCP servers, and scripts | Recommended. Choose the marketplace for a full install, including plugins that need hooks or agents. |
+| `npx skills` | Skills only | Choose `npx skills` when you only need skills, without plugin hooks or agents. |
+
+### Install from the plugin marketplace
+
+Run these commands in Claude Code to add the marketplace once and install a plugin.
 
 ```shell
 # 1. Add the marketplace (once)
@@ -23,78 +85,25 @@ Full install: skills, hooks, agents, MCP servers, scripts — everything the plu
 /plugin install <plugin-name>@claude-code-zero
 ```
 
-Or from the terminal:
+To install from your terminal instead, run this command.
 
 ```shell
-claude plugin add <plugin-name>@claude-code-zero
+claude plugin install <plugin-name>@claude-code-zero
 ```
 
-### Option B — npx skills (skills only)
+To verify the install, run `/plugin` and check the **Installed** tab.
 
-Use the [skills CLI](https://github.com/vercel-labs/skills) to install skills on their own. For features that need plugin hooks or agents, use the marketplace installation above.
+### Install skills only with `npx skills`
+
+To install skills without plugin hooks or agents, run the [skills CLI](https://github.com/vercel-labs/skills) command.
 
 ```shell
 npx skills add LeeJuOh/claude-code-zero
 ```
 
-### Verify
+Plugins that also support Codex or Antigravity include those install commands in their own README.
 
-Run `/plugin` and check the **Installed** tab.
-
-## Featured plugins
-
-### [codex-advisor](plugins/codex-advisor/README.md)
-
-When an agent reviews its own patch, it already knows what the author meant. Ask Codex for a second review, then have a fresh verifier check its findings against the code. Start with `/codex-review` to see which findings hold up.
-
-Skills · `codex-review` · `codex-adversarial` · `codex-rescue` · `codex-verify` · `codex-research` · `codex-transfer` · `codex-status` · `codex-result` · `codex-cancel` · `codex-setup`
-
-### [one-minute-pr](plugins/one-minute-pr/README.md)
-
-Agent-written pull requests and merge requests were so long that I struggled to find what I needed to review. I built `one-minute-pr` to keep the description short and show why the change matters, what it affects, and how it was checked.
-
-Skills · `one-minute-pr`
-
-### [worktree-plus](plugins/worktree-plus/README.md)
-
-A new worktree has your branch's code, but it may still need a local `.env` file before the app can start. Choose which files to copy and which caches to share. When you remove the worktree, the hook checks for work you still need to save or push.
-
-Skills · `worktree-setup`
-
-### [vision-powers](plugins/vision-powers/README.md)
-
-A diff shows which lines changed. To review an unfamiliar system, you may first need to see who calls the changed code. `diff-visual` traces that path and explains the patch alongside the actual code. You can also turn a plugin or a Markdown document into a report with diagrams.
-
-Skills · `diff-visual` · `plugin-visual` · `doc-visual` · `fact-check` · `report-manager`
-
-### [skill-creator-pro](plugins/skill-creator-pro/README.md)
-
-Does the agent pick your skill for the right request? Does the skill improve the result? Test the description against sample requests, then run the same task with and without the skill and compare the outputs side by side.
-
-Skills · `skill-creator-pro` · `auto-optimize`
-
-## Other tools
-
-### [toolbox](plugins/toolbox/README.md)
-
-When you resume work in a new session, `handoff` records the decisions, open questions, and files to read first. The other tools move secrets out of configuration files, list URLs from a sitemap, and update local reference repositories.
-
-Skills · `fetch-sitemap` · `handoff` · `secret-setup` · `sync-references`
-
-### [notebooklm-connector](plugins/notebooklm-connector/README.md)
-
-Ask a question about a NotebookLM notebook while you work in Claude Code. The connector opens the notebook in Chrome and brings the answer and its citations back to the conversation, so you can check a source without copying the exchange between apps.
-
-Skills · `notebooklm-manager`
-
-## Experimental plugins
-
-- [claw-mo](plugins/claw-mo/README.md) · Preview Markdown files as Claude edits them.
-- [claw-mux](plugins/claw-mux/README.md) · Run commands and read output in other cmux panes.
-- [vibeproxy-kit](plugins/vibeproxy-kit/README.md) · Set up VibeProxy aliases and check which backend answers.
-- [rubber-duck-tutor](plugins/rubber-duck-tutor/README.md) · Answer questions about the code you are about to ship.
-
-## Plugin Management
+## Manage installed plugins
 
 ```shell
 /plugin disable <plugin-name>@claude-code-zero    # Disable

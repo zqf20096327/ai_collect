@@ -8,7 +8,7 @@
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Branch: remi](https://img.shields.io/badge/branch-remi-8A2BE2)](https://github.com/beautifulrem/forge-neo-remi/tree/remi)
+[![Latest release](https://img.shields.io/github/v/release/beautifulrem/forge-neo-remi?label=release&color=8A2BE2)](https://github.com/beautifulrem/forge-neo-remi/releases/latest)
 [![Upstream: Forge Neo](https://img.shields.io/badge/upstream-Forge%20Neo-2ea44f)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 
 <img src="docs/images/readme/hero-en.webp" alt="The Generate view of Forge Neo Remi with a generated Forge Remi logo" width="100%">
@@ -55,12 +55,14 @@ The [usage guide](docs/remi-webui/usage.md#the-remi-webui) describes every page.
 **Linux and macOS**
 
 ```bash
-git clone --branch remi https://github.com/beautifulrem/forge-neo-remi.git
+git clone --branch stable https://github.com/beautifulrem/forge-neo-remi.git
 cd forge-neo-remi
 ./webui.sh
 ```
 
 **Windows**: clone the repository the same way, then run `webui-user.bat`.
+
+The `stable` branch is the latest [release](https://github.com/beautifulrem/forge-neo-remi/releases) (the 0.0.x *alpha* series; changes are listed in the [CHANGELOG](CHANGELOG.md)); update it with `git pull`. **Nightly** prereleases are built from every push to `remi` that passes the checks, and the `remi` branch itself is the development line. Before a new version first opens your data, Remi saves a snapshot of `remi-data/`, so you can roll back. See [Updating and Rolling Back](docs/remi-webui/usage.md#updating-and-rolling-back).
 
 The first launch creates a virtual environment, installs the Python dependencies, builds the web interface, and serves it at `http://127.0.0.1:7860/`. Put checkpoints, VAEs, and text encoders under `models/` (or point Remi at an existing installation with `--forge-ref-a1111-home`), then pick them in the model bar at the top of the page.
 
@@ -72,7 +74,7 @@ The usage guide covers [other install methods](docs/remi-webui/usage.md#quick-st
 
 | Family | Notes |
 | --- | --- |
-| **Anima, Anima Edit** | 2B, 2.9B, and 3.8B (the 3.8B needs its extra text encoder); LoRA and ControlNet-LLLite remapped across sizes; Control-LoRA; [Anima RGBA](https://huggingface.co/localai0301/Anima-RGBA) ([details](docs/remi-webui/usage.md#anima-29b-and-38b-checkpoints)) |
+| **Anima, Anima Edit** | 2B, 2.9B, and 3.8B (the 3.8B needs its extra text encoder; bf16, MXFP8 or GGUF, and v1 with its progressive adapter); LoRA and ControlNet-LLLite remapped across sizes; Control-LoRA; [Anima RGBA](https://huggingface.co/localai0301/Anima-RGBA) ([details](docs/remi-webui/usage.md#anima-29b-and-38b-checkpoints)) |
 | **Qwen-Image, Qwen-Image 2.1, Qwen-Image Edit** | Base and 8-step Turbo; RGBA editing; `Qwen-Image-2.1-Fun-Controlnet-Union` |
 | **FLUX.3, FLUX.2, FLUX.1 Kontext** | Multi-reference editing; layout boxes in JSON Builder |
 | **Z-Image, ERNIE-Image** | Z-Image Base and Turbo; ERNIE-Image 8B; `Z-Image-Turbo-Fun-Controlnet-Union` |
@@ -82,22 +84,25 @@ The usage guide covers [other install methods](docs/remi-webui/usage.md#quick-st
 | **Bria FIBO, Fibo-Edit** | FIBO 1.0, 6-step FIBO 1.5 and 8-step Fibo-lite; Fibo-Edit 1.0 and 1.5 (base, 4-step Turbo) edit the img2img image, with an inpaint mask (**[FIBO Edit] Enable Reference**); 1.5 also takes ImageStitch references; Diffusers folders and single files; VGL JSON prompts *(weights are CC BY-NC 4.0, non-commercial only)* |
 | **Classic and video** | SD 1.x, SDXL and its variants, PiD 1.5, Mugen, Lumina Image 2, Chroma, Wan 2.2 14B (T2V / I2V; the 5B TI2V model is not supported) |
 
+Models that are not supported yet, image and video, are listed in the [roadmap](ROADMAP.md).
+
 **Formats and speed-ups**: Diffusers folders and single files, GGUF, FP8, INT8-ConvRot, NVFP4, and SVDQuant; per-block `torch.compile` for Anima, MOSS-Image, Krea 2, FLUX.3, Qwen-Image 2.1, Z-Image, and ERNIE-Image; Spectrum step forecasting (Chebyshev, TaylorSeer, MagCache). See [DiT families and acceleration](docs/remi-webui/usage.md#dit-families-controlnet-union--acceleration); download links are in the upstream [model guide](https://github.com/Haoming02/sd-webui-forge-classic/wiki/Download-Models).
 
 ## Documentation
 
 | Read | For |
 | --- | --- |
-| [Usage guide](docs/remi-webui/usage.md) | Every page, installation, launch options, data, shortcuts, migration, troubleshooting |
+| [Usage guide](docs/remi-webui/usage.md) | Every page, installation, updating and rolling back, launch options, data, shortcuts, migration, troubleshooting |
 | [Anima generation guide](docs/remi-anima-generation-guide.zh-CN.md) (中文) | Presets, samplers, guidance, regional tools, LoRA scheduling, which options conflict |
 | [API guide](docs/remi-webui/api.md) | REST `/api/v2`, WebSocket events, `/sdapi/v1`, examples |
 | [Security](docs/remi-webui/security.md) · [Docker](docker/README.md) | Running on a network, login and TLS, NVIDIA and ROCm images |
 | [Extension guide](docs/remi-webui/extension-guide.md) · [Architecture](docs/remi-webui/architecture.md) | Writing and porting extensions, how the server is built |
+| [CHANGELOG](CHANGELOG.md) · [Releasing](docs/remi-webui/releasing.md) | What changed in each release; how releases and Nightlies are published |
 | [All documentation](docs/remi-webui/README.md) | Full index, including testing and upstream sync |
 
 ## Contributing
 
-Bug reports go to the [issue tracker](https://github.com/beautifulrem/forge-neo-remi/issues). Reproduce the bug on the latest `remi` branch with third-party extensions disabled, and include the commit hash, OS, GPU, Python and PyTorch versions, the model and its format, your launch options, and the console output. Report security problems privately as described in [SECURITY.md](SECURITY.md). Please don't send Remi issues or pull requests to the upstream projects.
+Bug reports go to the [issue tracker](https://github.com/beautifulrem/forge-neo-remi/issues). Reproduce the bug on the latest release or the `remi` branch with third-party extensions disabled, and include the version line Remi prints at startup (also on **Settings → Server and models**, e.g. `0.0.1 (alpha), stable 1a2b3c4d5`), OS, GPU, Python and PyTorch versions, the model and its format, your launch options, and the console output. Report security problems privately as described in [SECURITY.md](SECURITY.md). Please don't send Remi issues or pull requests to the upstream projects.
 
 To contribute code, read [CONTRIBUTING.md](CONTRIBUTING.md) and run `tools/check.sh` before opening a pull request.
 

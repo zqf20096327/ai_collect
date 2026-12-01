@@ -10,9 +10,11 @@
 
 <p align="center">
   <a href="https://github.com/LSUDOKO/Phone-Senses/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/LSUDOKO/Phone-Senses/actions/workflows/tests.yml/badge.svg"></a>
-  <img alt="210 tests" src="https://img.shields.io/badge/tests-210%20passing-1F2BFF">
+  <a href="https://github.com/LSUDOKO/Phone-Senses/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/LSUDOKO/Phone-Senses?style=flat&color=1F2BFF"></a>
+  <a href="https://github.com/LSUDOKO/Phone-Senses/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/LSUDOKO/Phone-Senses?color=1F2BFF"></a>
   <img alt="26 tools" src="https://img.shields.io/badge/tools-26-1F2BFF">
   <img alt="Hermes Agent 0.23+" src="https://img.shields.io/badge/Hermes%20Agent-0.23%2B-050507">
+  <a href="https://pypi.org/project/phone-senses/"><img alt="PyPI" src="https://img.shields.io/pypi/v/phone-senses?color=1F2BFF"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-050507">
   <img alt="stdlib only" src="https://img.shields.io/badge/runtime%20deps-none-050507">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-9AA0B4"></a>
@@ -34,6 +36,24 @@
   an OTP and money leaving, then warns you out loud on the phone. [How it works ↓](#scam-tripwire)
 
 > *phone-harness gives Hermes hands on your phone. Phone Senses gives it the phone's senses.*
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [See it work](#see-it-work)
+- [Scam tripwire](#scam-tripwire)
+- [What you can ask](#what-you-can-ask)
+- [Tools](#tools)
+- [How it works](#how-it-works)
+- [Tested on a real phone](#tested-on-a-real-phone)
+- [Requirements](#requirements) · [Setup](#setup) · [Settings](#settings) · [Choosing a model](#choosing-a-model) · [Alerts on a schedule](#alerts-on-a-schedule-cron)
+- [Use with Claude](#use-with-claude-claude-code-claude-desktop-any-mcp-client)
+- [Try it without a phone](#try-it-without-a-phone)
+- [Privacy and disclosures](#privacy-and-disclosures)
+- [Limitations](#limitations)
+- [FAQ](#faq)
+- [Development](#development) · [Contributing](#contributing) · [Acknowledgements](#acknowledgements)
+</details>
 
 ## See it work
 Every clip is a **real Hermes Agent session**, step by step. Left: Hermes exactly as it looked in the
@@ -60,6 +80,10 @@ The "AnyDesk installed" signal is staged (a labelled test notification); the pho
 <img src="site/media/feature-upi.gif" alt="UPI money received this week (amounts blurred)" width="100%">
 
 ### Scam texts and one-time codes
+Scam scoring covers the English/Indian patterns (fake KYC, UPI refunds, parcel re-delivery fees)
+and the Chinese ones (impersonating police, "safe account", deposit-before-refund, screen sharing,
+task/rebate and loan bait); links on carrier, bank and government domains are not treated as
+phishing, and official anti-fraud advisories are not reported as scams.
 <img src="site/media/feature-scam.gif" alt="Is this SMS a scam: high risk, with the reasons" width="100%">
 <img src="site/media/feature-otp.gif" alt="The OTP stays hidden: revealing it needs approval, nobody approved, so it stayed hidden" width="100%">
 
@@ -210,6 +234,7 @@ Every tool was run end to end on a **moto g34 5G (Android 15)** with **Hermes Ag
    pkg install -y python termux-api git
    git clone https://github.com/LSUDOKO/Phone-Senses.git && cd Phone-Senses
    python phone_helper/helper.py --pair        # prints your pairing code once
+   # or: pip install phone-senses && phone-senses-helper --pair
    ```
 3. Android permissions for **Termux:API**: SMS, Phone, Call logs, Contacts, Location and Camera.
    Also turn on **Notification access** for Termux:API.
@@ -271,6 +296,61 @@ hermes cron create "every 1d at 08:00" "Give me my phone brief with phone_brief"
 ```
 Sending tools are never auto-approved in cron runs. With nobody there to approve, Hermes refuses them.
 
+## Use with Claude (Claude Code, Claude Desktop, any MCP client)
+The same 26 tools also run as an MCP server (`mcp_server/server.py`, standard library only), with the
+same OTP masking and scam scoring. Set up the phone first ([Setup, step 1](#setup)).
+
+**Claude Code** (plugin with the MCP server and the skill):
+```
+/plugin marketplace add LSUDOKO/Phone-Senses
+/plugin install phone-senses@phone-senses
+```
+Claude Code asks for the **Phone helper URL** and the **Pairing code** when you enable it.
+Then ask *"what's my phone battery?"*.
+
+**Claude Desktop or another MCP client:** clone the repo and add to the client's MCP config
+(`claude_desktop_config.json` for Claude Desktop):
+```json
+{
+  "mcpServers": {
+    "phone-senses": {
+      "command": "python3",
+      "args": ["/path/to/Phone-Senses/mcp_server/server.py"],
+      "env": { "PHONE_SENSES_URL": "http://<phone-ip>:8765", "PHONE_SENSES_TOKEN": "<pairing code>" }
+    }
+  }
+}
+```
+**Approvals:** `phone_sms_send`, `phone_call`, `phone_photo` and `phone_otp_reveal` never run silently.
+If the client supports MCP elicitation, the server shows you the exact number and text and waits for
+*Allow*. Otherwise the client's own permission prompt is the approval: these tools are marked
+destructive, so do not add them to an allow list if you want to be asked each time.
+Money and watch data go to `~/.phone-senses-mcp/` (change it with `PHONE_SENSES_DATA`).
+
+### Remote: claude.ai, the Claude apps, any remote MCP client
+Run the MCP server on the phone itself and give it an HTTPS address with a free
+[Cloudflare quick tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/)
+(no Cloudflare account needed). In Termux, from the Phone-Senses folder:
+```bash
+pkg install cloudflared
+bash scripts/phone-remote.sh                  # read-only tools
+bash scripts/phone-remote.sh --allow-actions  # also SMS send, call, photo, OTP reveal
+```
+It prints a connector URL like `https://<random>.trycloudflare.com/mcp/<key>`. In claude.ai or the
+Claude app open **Settings → Connectors → Add custom connector** and paste it. In Claude Code:
+`claude mcp add --transport http phone-senses <url>`. Try it on a laptop first with
+`PS_HELPER_ARGS=--mock bash scripts/phone-remote.sh`.
+
+- **The URL is the password.** Anyone holding it can read your phone. The key lives in
+  `~/.phone-senses/mcp-key`; delete that file to get a new key on the next start.
+  `Authorization: Bearer <key>` against `/mcp` works too.
+- **Action tools are off by default** in remote mode: they appear only with `--allow-actions`, and
+  then the client's own tool-approval prompt is the only check, so keep "ask every time" on for them.
+- **What leaves the phone:** there is no Phone Senses server in the middle. The tunnel runs on
+  Cloudflare's network, which carries the traffic (HTTPS to the phone ends at Cloudflare's edge), and
+  the tool results go to whichever Claude client you connected. The quick-tunnel URL changes on every
+  start; for a fixed address use a named tunnel on your own Cloudflare account.
+
 ## Try it without a phone
 ```bash
 python phone_helper/helper.py --pair --secret-file /tmp/ps-secret
@@ -279,6 +359,13 @@ PHONE_SENSES_SECRET=/tmp/ps-secret python scripts/try_tool.py /phone money week
 PHONE_SENSES_SECRET=/tmp/ps-secret python scripts/try_tool.py phone_notifications limit=5
 ```
 All mock data is synthetic: fake names and +91 9000000xxx numbers.
+
+Or run the mock helper from the [container image](https://github.com/LSUDOKO/Phone-Senses/pkgs/container/phone-senses-mock)
+(amd64 and arm64). The first start prints a pairing code for the `helper_token` setting:
+```bash
+docker run -d --name phone-senses-mock -p 8765:8765 -v phone-senses:/home/ps/.phone-senses ghcr.io/lsudoko/phone-senses-mock
+docker logs phone-senses-mock          # pairing code
+```
 
 ## Privacy and disclosures
 **What Phone Senses does on your devices**
@@ -312,7 +399,34 @@ Threat model: [`docs/10-security-and-privacy.md`](docs/10-security-and-privacy.m
 - Some phone brands kill background apps. Turn off battery optimisation for Termux.
 - Bank SMS formats vary. The money parser covers the common Indian bank, card and UPI formats.
   Unknown formats are skipped, never guessed.
-- Scam detection is rule-based. It is a warning, not a guarantee.
+- Scam detection is rule-based. It covers English/Indian and Chinese scam patterns.
+  It is a warning, not a guarantee.
+
+## FAQ
+**Does it work on iPhone?**
+No. It needs Termux and Termux:API, which exist only on Android.
+
+**Does my phone need root?**
+No. Termux:API uses normal Android permissions that you grant once.
+
+**Does my SMS go to some server?**
+The plugin talks only to the helper on your own phone. Nothing goes to a third-party service. Your
+model provider sees the tool results Hermes sends it, as with any Hermes tool. OTPs are hidden first.
+
+**Can Hermes send a text or place a call on its own?**
+No. `phone_sms_send`, `phone_call`, `phone_photo` and `phone_otp_reveal` always go through Hermes's
+approval prompt, which shows the exact number and text. In unattended cron runs they are refused.
+
+**Do the phone and the laptop need to be on the same Wi-Fi?**
+Either the same Wi-Fi, or both on [Tailscale](https://tailscale.com) (works from anywhere), or USB with
+`adb forward`. See [Setup](#setup).
+
+**My bank's SMS is not picked up. What now?**
+Unknown formats are skipped, never guessed. Open an issue with a **made-up** example in the same
+format (never paste a real message), or add a parser and a test: see [Contributing](#contributing).
+
+**Can I try it without a phone?**
+Yes. The helper has a `--mock` mode with synthetic data: [Try it without a phone](#try-it-without-a-phone).
 
 ## Why APIs instead of the screen
 Research on mobile agents ([Gu et al., 2026, "Beyond the GUI Paradigm"](https://www.alphaxiv.org/abs/2606.19388))
@@ -322,7 +436,7 @@ Phone Senses is that API layer for Hermes. It pairs well with screen-driving plu
 
 ## Development
 ```bash
-python -m pytest -q                                  # 210 tests, no phone needed, about 2 seconds
+python -m pytest -q                                  # no phone needed, about 2 seconds
 hermes plugins validate plugin --install-deps        # catalog checks
 ```
 Repository layout: `plugin/` (the Hermes plugin, catalog `subdir`), `phone_helper/` (runs on the phone),
@@ -334,6 +448,25 @@ Repository layout: `plugin/` (the Hermes plugin, catalog `subdir`), `phone_helpe
 Ultramarine `#1F2BFF`, Ink `#050507`, Paper `#F1F1EE`, a chrome gradient for the wordmark;
 [Archivo](https://fonts.google.com/specimen/Archivo) for display and text, [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) for labels.
 The mark is a phone frame built from blocks whose top corner breaks away as a sensing pixel (`brand/mark.svg`).
+
+## Contributing
+Bug reports, new parsers (banks, regions, languages) and phone test reports are welcome.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled
+[`good first issue`](https://github.com/LSUDOKO/Phone-Senses/labels/good%20first%20issue).
+Security problems go through [SECURITY.md](SECURITY.md), not public issues.
+
+<a href="https://github.com/LSUDOKO/Phone-Senses/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=LSUDOKO/Phone-Senses" alt="Contributors">
+</a>
+
+If Phone Senses is useful to you, a star helps other Hermes users find it.
+
+[![Star history](https://api.star-history.com/svg?repos=LSUDOKO/Phone-Senses&type=Date)](https://star-history.com/#LSUDOKO/Phone-Senses&Date)
+
+## Acknowledgements
+- [Hermes Agent](https://hermes-agent.nousresearch.com) by Nous Research, the agent this plugin extends.
+- [Termux](https://termux.dev) and [Termux:API](https://wiki.termux.com/wiki/Termux:API), which make the phone's APIs reachable.
+- Everyone who sends parsers, test reports and fixes: see the [contributors](https://github.com/LSUDOKO/Phone-Senses/graphs/contributors).
 
 ## License
 MIT © 2026 Arpit Singh

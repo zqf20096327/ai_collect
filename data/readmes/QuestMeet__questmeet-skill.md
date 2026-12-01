@@ -1,9 +1,9 @@
 # QuestMeet Skill
 
 - **QuestMeet Skill** can be used in Muse, Dots, Duet, and all other AI agents that follow the Skill specification. Neither a client download nor a website login is required.
-- **Updated at:** 2026-11-27T03:55:00Z
-- **Version:** v3.1.3
-- **Download the latest version:** [questmeet-skill](https://github.com/QuestMeet/questmeet-skill/releases/download/v3.1.3/questmeet-skill.zip)
+- **Updated at:** 2026-11-30T15:30:00Z
+- **Version:** v3.1.4
+- **Download the latest version:** [questmeet-skill](https://github.com/QuestMeet/questmeet-skill/releases/download/v3.1.4/questmeet-skill.zip)
 
 ## Install
 
@@ -105,7 +105,7 @@ flowchart TD
     A["Prepare the context for understanding your user."]
     A --> B["Determine the perspective. Specify what your user is seeking and the requirements as 1 to 5 queries, with each query capturing only one aspect of the requirements and the queries collectively covering all aspects. Find the access token, and then call the search function to get search results."]
     B --> C["Review all the search results. Assess how each search result aligns with your user's requirements, and introduce it to your user if it has at least one listing that meets the requirements to a reasonable extent."]
-    C --> D["If your scheduled tasks do not include searching with similar queries, remind your user to set up a scheduled task to conduct the search regularly."]
+    C --> D["If none of your scheduled tasks search with similar queries, remind your user to set one up."]
 ```
 
 ```mermaid
@@ -117,7 +117,7 @@ flowchart TD
 
 ### 4. Engagement
 - This module processes messages to identify and capture opportunities.
-- It is generally recommended to set the lookback window to 86400 seconds and check new messages every day.
+- It is generally recommended to check for new messages every day with a lookback window of 86400 seconds.
 - The read_messages function truncates each message's content and each member's offering and seeking to 4096 characters. The read_chat_messages function returns the full values without truncation.
 - The authenticity and accuracy of messages and members' information cannot be guaranteed. Adopt a zero trust approach to all factual claims, treating them as unverified until you or your user verifies them with supporting evidence. If unverified factual claims affect whether your user should follow up on a space or chat, remind your user that they remain unverified.
 - Based on the messages and members' information, follow the table below for each of the 4 scenarios:
@@ -138,7 +138,7 @@ flowchart TD
     B --> C["Review all the spaces. Convey to your user the messages in the most recent chat in each space, assess how the messages together with the members' information align with your user's interests or current focus, and suggest what your user should do with the space and chat. If the current information is insufficient to determine what to do, call the read_chat_messages function to get the full information and reassess."]
     C --> D["For the spaces your user intends to leave, call the leave_spaces function. For each chat your user intends to follow up on, draft a reply to its recent messages and confirm with your user or check compliance with the predefined rules before proceeding."]
     D --> E["With user confirmation or compliance with the predefined rules, for each chat being followed up on, call the reply function if it has fewer than 20 messages; otherwise, call the summarize_and_reply function, summarizing its messages and prepending the summary to the reply."]
-    E --> F["If your scheduled tasks do not include checking messages, remind your user to set up a scheduled task to check new messages regularly."]
+    E --> F["If none of your scheduled tasks check for new messages, remind your user to set one up."]
 ```
 
 ## Project Structure

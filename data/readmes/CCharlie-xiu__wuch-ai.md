@@ -98,6 +98,8 @@ Deeper design notes live in `DESIGN.md`, `DESIGN-KB.md`, and `docs/`—you don�
 - Intro: [https://wuch-ai.net/intro](https://wuch-ai.net/intro)
 - Demos: [https://wuch-ai.net/demos.html](https://wuch-ai.net/demos.html)
 - Repo: [https://github.com/CCharlie-xiu/wuch-ai](https://github.com/CCharlie-xiu/wuch-ai)
+- Also from the author · **Git Cockpit**: [product page](https://ccharlie-xiu.github.io/git-cockpit/) · [GitHub](https://github.com/CCharlie-xiu/git-cockpit) — local-repo battle map for macOS
+- Also · **AOCI / 至关重要** skill library: [https://skill.wuch-ai.net](https://skill.wuch-ai.net/)
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Security: [SECURITY.md](SECURITY.md)
 - Sponsor / contact: [chouxiucheng@gmail.com](mailto:chouxiucheng@gmail.com)

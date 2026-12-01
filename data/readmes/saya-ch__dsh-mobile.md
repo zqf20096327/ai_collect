@@ -28,15 +28,15 @@
   <a href="#兼容性">兼容性</a> ·
   <a href="docs/README.md">文档</a> ·
   <a href="#贡献者">贡献者</a> ·
-  <a href="https://github.com/saya-ch/dsh-mobile/releases/tag/v0.9.3">更新记录</a> ·
+  <a href="https://github.com/saya-ch/dsh-mobile/releases/tag/v0.9.4">更新记录</a> ·
   <a href="README.en.md">English</a>
 </p>
 
 > DSH Mobile 是 DeepSeek Harness 社区插件，原生 App 目前正式支持 Android；另有 **Windows 客户端（alpha 预览）**，支持 Windows 10 / 11 x64：[下载安装包](https://github.com/saya-ch/dsh-mobile/releases/download/windows-v0.1.3-alpha/dsh-mobile-windows-v0.1.3-alpha-win-x64-setup.exe) · [使用说明](apps/windows/README.md)。**使用 iPhone 或 iPad？** 可以用 Safari 访问，或[添加到主屏幕作为 Web App（PWA）使用](<#iphone-与-ipad主屏幕-web-apppwa>)，无需下载原生 iOS App。
 >
-> **当前正式版本：0.9.3**。插件界面与诊断文案扩展到八种语言（在原有中、英、意之外新增日、韩、西、法、德），Web Push 通知与诊断面板的数字和日期格式跟随所选语言；发布门禁补齐占位符与复数校验，并按目录枚举全部 Android 语言。Android App 为 0.8.5。[插件更新与下载](https://github.com/saya-ch/dsh-mobile/releases/tag/v0.9.3) · [完整更新记录](CHANGELOG.md)。
+> **当前正式版本：0.9.4**。「移动访问」面板改为居中模态，与 DSH 宿主设置面板同一种形态；关闭方式不变（Esc、外部点击、再点一次触发按钮都能关），窄屏仍保留原有可用宽度。另修正若干日语文案措辞。Android App 为 0.8.5。[插件更新与下载](https://github.com/saya-ch/dsh-mobile/releases/tag/v0.9.4) · [完整更新记录](CHANGELOG.md)。
 >
-> **版本说明**：自插件 **0.6.2** 起，Android App 与插件改为独立发布（当时 App 仍为 0.6.1）；App 自 0.6.2 起使用独立编号，版本号无需一致；插件升级不代表 App 需要同步升级。App 图标可在设置中更换，不影响版本与配对。[兼容说明](#兼容性)。
+> **不知道选哪个远程通道？** 看[按场景的通道选择指南](https://github.com/saya-ch/dsh-mobile/discussions/479)——从「什么都不想配」到「有域名和反向代理」，各档的推荐、代价和平台限制都在里面。
 >
 > **国内 AtomGit 托管**：[saya-ch/dsh-mobile](https://atomgit.com/saya-ch/dsh-mobile)。代码、标签与发布页（含 APK 等安装包）由 GitHub 主仓自动同步，下载入口见其 Releases。
 
@@ -60,6 +60,23 @@ DSH Mobile 是一个 DeepSeek Harness 插件，让手机浏览器或 Android App
 
 它还能在 DSH 对话里用 `/mobile <需求>` 定制手机端。
 
+### 赞助商 Sponsors
+
+<table>
+  <tr>
+    <td width="640">
+      <a href="https://www.infistar.cc/register?aff=BU7LK7UG&ref_source=link">
+        <img src="assets/sponsors/infistar-banner-zh.jpg" alt="Infistar 无限星河AI" width="100%">
+      </a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://www.infistar.cc/register?aff=BU7LK7UG&ref_source=link"><b>Infistar 无限星河AI</b></a>
+      <br>
+      <sub>一个 Key 调用 Claude、GPT、Gemini、DeepSeek 等 200+ 模型，官方价零头，dsh-mobile 用户注册送 ¥5</sub>
+    </td>
+  </tr>
+</table>
+
 ## 能做什么
 
 - **在手机上继续电脑端的工作**：同一份会话、工作区、消息和工具，实时同步。
@@ -75,8 +92,6 @@ DSH Mobile 是一个 DeepSeek Harness 插件，让手机浏览器或 Android App
 - **纵深安全**：局域网固定私有 CA，公开远程入口使用受信任 HTTPS；自签 FRP 入口由 0.4.6 App 固定远程 CA。凭据存 Keystore，设备令牌只发往精确 Origin，第三方 WS 默认拦截。
 
 配对设备可以操作电脑上的 DSH，应视为完全受信任的设备。局域网只在可信网络开启；远程访问应使用可靠的 HTTPS 通道。手机丢失时，请立即从电脑端撤销设备。
-
-> **不知道选哪个远程通道？** 看[按场景的通道选择指南](https://github.com/saya-ch/dsh-mobile/discussions/479)——从「什么都不想配」到「有域名和反向代理」，各档的推荐、代价和平台限制都在里面。
 
 ## 快速开始
 
@@ -482,6 +497,8 @@ flowchart LR
 
 ## 兼容性
 
+自插件 **0.6.2** 起，Android App 与插件改为独立发布，两者版本号无需一致，插件升级不代表 App 需要同步升级；App 图标可在设置中更换，不影响版本与配对。
+
 插件保留 DSH 宿主依赖声明，但不会仅凭 DSH 版本号拦截安装或启动。升级 DSH 后若遇到移动端异常，请先更新插件并核对下方验证范围；版本号可安装不等于所有功能自动兼容。历史更新见 [CHANGELOG.md](CHANGELOG.md)。
 
 ### 系统支持矩阵
@@ -613,6 +630,21 @@ npm run verify
 文档快速检查使用 `npm run check:docs`。按改动选择的浏览器测试、隔离 DSH 打包验收、截图和正式发布流程见 [CONTRIBUTING.md](https://github.com/saya-ch/dsh-mobile/blob/main/CONTRIBUTING.md)；合并权限、版本号、范围判定与三条发布轨道的决策归属见 [GOVERNANCE.md](https://github.com/saya-ch/dsh-mobile/blob/main/GOVERNANCE.md)；Android 构建见 [App 手册](apps/mobile/README.zh-CN.md#构建)。不要用真实用户配置或正式 App 数据替代测试资料。
 
 ## 赞助与支持
+
+<table>
+  <tr>
+    <td width="640">
+      <a href="https://mozhenzhen.com/go/dsh-mobile">
+        <img src="assets/sponsors/mozhenzhen-banner-zh.jpg" alt="模真真" width="100%">
+      </a>
+    </td>
+    <td align="center" width="200">
+      <a href="https://mozhenzhen.com/go/dsh-mobile"><b>模真真</b></a>
+      <br>
+      <sub>买 AI 别花冤枉钱！比价、验真、查降智，免费查 mozhenzhen.com</sub>
+    </td>
+  </tr>
+</table>
 
 - **打赏支持**：如果这个项目对你有帮助，欢迎通过 [爱发电](https://afdian.com/a/saya-ch) 或 [Buy Me a Tokens](https://buymeatokens.com/saya-ch) 支持维护。
 - **商务合作与赞助位**：欢迎云服务、AI API 及开发工具赞助展示，联系邮箱：`2065586050@qq.com`。

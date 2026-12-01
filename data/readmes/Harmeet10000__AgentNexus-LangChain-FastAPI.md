@@ -5,7 +5,7 @@ messy real-world contracts into canonical, versioned chunks, retrieves evidence 
 server-derived authorization, and produces grounded findings — every claim carried by a
 verified evidence handle, every terminal state typed, nothing answered from memory.
 
-📚 **Documentation:** Mintlify site in [`docs-site/`](docs-site/README.md) — `cd docs-site` and run `npx mintlify dev` locally.
+📚 **Documentation:** Mintlify site in [`apps/docs/`](apps/docs/README.md) — `cd apps/docs` and run `npx mintlify dev` locally.
 
 ![CI](https://github.com/Harmeet10000/AgentNexus-LangChain-FastAPI/actions/workflows/test.yml/badge.svg)
 [![Greptile: The War on Bugs](https://www.greptile.com/badge.svg)](https://www.greptile.com/?utm_source=oss_badge&utm_medium=readme&utm_campaign=greptile_for_open_source)
@@ -33,7 +33,7 @@ indemnity, unlimited liability), deadline tracking, template comparison, stamp-d
 jurisdiction sanity checks, "is this clause enforceable in India?"
 
 Time is a symptom. Risk and uncertainty are the disease. The same principle governs how
-*we* build this project: agents should remove avoidable strain and the quiet dread of
+_we_ build this project: agents should remove avoidable strain and the quiet dread of
 "what if I chose wrong" — lifting invisible weight off people, not adding a new layer
 of it.
 
@@ -44,7 +44,7 @@ of it.
   `page_no`, `document_version`, `pipeline_version`. Terminal states are truthful:
   `completed`, `completed_with_warnings`, or `failed` — never a silent partial.
 - **Scoped hybrid retrieval** — BM25/pg_trgm + pgvector fusion under
-  `allowed_doc_ids` and `contract_index` scoping, with Graphiti as an *optional*
+  `allowed_doc_ids` and `contract_index` scoping, with Graphiti as an _optional_
   relationship backend and coverage signal.
 - **Evidence-handle security** — search returns server-issued, TTL-scoped handles;
   `read_evidence_by_id` re-authorizes on every call (run, thread, checkpoint,
@@ -61,6 +61,31 @@ of it.
 
 ## How Saul reasons
 
+### Frontend toolchain
+
+The static console in `apps/console/` uses Bun 1.4.4. Install and verify it with the
+checked-in lockfile before changing frontend dependencies:
+
+```bash
+cd apps/console
+bun install --frozen-lockfile
+bun check --threads 4
+bun run lint
+bun fmt --check
+bun run build
+```
+
+The Bun version is pinned in `apps/console/.bun-version` and `apps/console/package.json`; CI uses
+the same version and `bun ci`. Bun 1.4.4 provides the built-in TypeScript
+checker and formatter. Its pinned CLI does not provide the newer native lint
+command, so this project retains ESLint for linting. Python tooling continues
+to use `uv`.
+
+CI caches Bun's package cache against `apps/console/bun.lock`. For an offline or
+prewarmed install, run `bun pm fetch` before `bun ci`; to move the exact cache
+entries for this lockfile, use `bun pm cache pack <archive>` and
+`bun pm cache unpack <archive>`.
+
 Saul is a stateful, resumable, memory-aware reasoning pipeline: a distributed,
 resumable, schema-driven cognitive workflow engine with controlled reasoning surfaces,
 built on three layers:
@@ -75,8 +100,8 @@ The mental model underneath:
 - **State is the source of truth** (`LegalAgentState` and its projections).
 - **Memory is indexed projections of state** — advisory surfaces, never the record.
 
-The deepest design constraint: *if your system cannot deterministically replay a run,
-you do not control your agent.* Hence the shape:
+The deepest design constraint: _if your system cannot deterministically replay a run,
+you do not control your agent._ Hence the shape:
 
 ```text
 Plan -> deterministic execution -> validated output -> persisted state
@@ -132,21 +157,21 @@ inside node bodies. The graph behaves like infrastructure, not improvisation.
 
 ## Architecture
 
-| | |
-|---|---|
-| ![Agent Saul full architecture](docs/diagrams/agent_saul_full_architecture.svg) | ![Deployment topology](docs/diagrams/agent_saul_deployment_topology.svg) |
-| **Orchestration** — LangGraph with HITL interrupts, server-owned authorization, TTL evidence handles, mandatory grounding. | **Topology** — Caddy → FastAPI → role-separated Celery pools → Timescale/Postgres, RabbitMQ, Redis, Neo4j, MongoDB, R2. |
-| ![Hybrid query pipeline](docs/diagrams/hybrid_query_pipeline.svg) | ![Memory stack](docs/diagrams/memory_stack_architecture.svg) |
+|                                                                                                                                      |                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Agent Saul full architecture](docs/diagrams/agent_saul_full_architecture.svg)                                                      | ![Deployment topology](docs/diagrams/agent_saul_deployment_topology.svg)                                                                    |
+| **Orchestration** — LangGraph with HITL interrupts, server-owned authorization, TTL evidence handles, mandatory grounding.           | **Topology** — Caddy → FastAPI → role-separated Celery pools → Timescale/Postgres, RabbitMQ, Redis, Neo4j, MongoDB, R2.                     |
+| ![Hybrid query pipeline](docs/diagrams/hybrid_query_pipeline.svg)                                                                    | ![Memory stack](docs/diagrams/memory_stack_architecture.svg)                                                                                |
 | **Query path** — deterministic scoping → hybrid fusion → optional Graphiti enrichment → answers that disclose their evidence policy. | **Memory** — durable workflow state (checkpointer, handle store) vs advisory memory (Graphiti, cognee), surfaced through a coverage signal. |
-| ![Search system overview](docs/diagrams/search_system_architecture_overview.svg) | |
-| **Documents system** — bounded upload → canonical ingestion → versioned persistence → evaluation as a first-class subsystem. | |
+| ![Search system overview](docs/diagrams/search_system_architecture_overview.svg)                                                     |                                                                                                                                             |
+| **Documents system** — bounded upload → canonical ingestion → versioned persistence → evaluation as a first-class subsystem.         |                                                                                                                                             |
 
 ## Honest status
 
 What is real today: the ingestion pipeline with truthful terminal states and bounded
 validation; the evidence-handle service; the Saul orchestration graph with HITL and a
 grounding gate; the evaluation corpus and its CI gates (64 release-tier cases; 41
-await human SME adjudication — the corpus is designated *candidate*, not gold, until
+await human SME adjudication — the corpus is designated _candidate_, not gold, until
 adjudication completes). What is pending: SME adjudication of judgment-dependent
 labels (typed relationship edges landed with the retired plan's Phase D — the
 [archived plan](openspec/changes/archive/2026-10-31-plan-bulletproof-ingestion.md)
@@ -154,6 +179,29 @@ carries the completion audit), retrieval unification
 ([mount-retrieval-graph](openspec/changes/mount-retrieval-graph/proposal.md)) and the
 portfolio tool layer (see
 [PLAN-agent-tools.md](openspec/changes/archive/PLAN-agent-tools.md)).
+
+Agent Saul also has a default-off AG-UI run API at
+`POST /api/v2/agent-saul/agui/runs`, with owner-scoped session and transcript
+reads at `GET /api/v2/agent-saul/sessions` and
+`GET /api/v2/agent-saul/sessions/{session_id}/transcript`. The same-origin
+`/console` client remains behind `AGENT_CONSOLE_ENABLED`. Locally, FastAPI can
+serve `apps/console/dist` when the bundle is present; production Compose serves
+the independently tagged console image behind Caddy. Its Agent Saul
+`RunProvider` uses the AG-UI `HttpAgent` directly; no Copilot Runtime service
+is deployed. Each human interrupt terminates one run, and the client resumes by posting a new
+run for the same `threadId`. The console is served only when the corresponding
+feature flag is on. Its SPA document uses a restrictive same-origin CSP and
+revalidation; hashed assets are cached immutably. The production
+bundle still needs its build-under-CSP acceptance. The GCP Cloud Run request
+timeout is 2,100 seconds above the 1,800-second run budget. Other deployment
+proxies must disable buffering and allow a read timeout longer than the run;
+Uvicorn trusts forwarded scheme/client headers only from the configured
+`UVICORN_FORWARDED_ALLOW_IPS` peers (loopback by default). The Cloud Run
+Terraform service explicitly sets `*` because managed ingress is the only path
+to its container. Caddy deployments must set the setting to the exact Caddy
+peer address or a tightly scoped proxy subnet; never use `*` on a host or
+container deployment. The existing WebSocket interface remains compatible and
+is deprecated for new clients.
 
 ## Security model
 
@@ -198,7 +246,7 @@ cp .env.example .env.development        # fill in providers + infra credentials
 
 docker compose up -d rabbitmq timescale # local RabbitMQ + PostgreSQL/Timescale
 uv sync --extra dev
-uv run alembic upgrade head             # see caveat below
+uv run alembic -c apps/api/alembic.ini upgrade head             # see caveat below
 
 make backend
 make celery-ingestion                   # separate terminal — ingest your uploads
@@ -206,11 +254,16 @@ make celery-ingestion                   # separate terminal — ingest your uplo
 
 **Migration caveat:** the Alembic chain assumes the provisioned lineage. A brand-new
 database stops at revisions whose tables predate the chain (documented in
-`src/alembic/versions/0012_*` and `0014_*`). If `upgrade head` fails past the
+`apps/api/src/alembic/versions/0012_*` and `0014_*`). If `upgrade head` fails past the
 extensions, you are past what a fresh database can reach — use a provisioned snapshot.
+Compose does not mount a Postgres entrypoint init script: the referenced
+`scripts/init-db.sql` does not exist, and the Alembic revisions are the existing
+source of truth for extension and schema setup. Postgres entrypoint scripts run
+only while initializing an empty data directory, so they cannot replace the
+one-shot migration step for an existing volume.
 
 **Tenancy note:** new users need a personal tenant before tenant-scoped routes work
-(`scripts/migrate_personal_tenants.py` backfills; registration-based provisioning is
+(`tools/operations/migrate_personal_tenants.py` backfills; registration-based provisioning is
 tracked in [docs/server-smoke-2026-10-28.md](docs/server-smoke-2026-10-28.md) F4).
 
 The app also runs against fully managed infrastructure (Timescale Cloud, Redis Cloud,
@@ -221,10 +274,12 @@ MongoDB Atlas, Cloudflare R2, Railway RabbitMQ) — set the `POSTGRES_*`, `REDIS
 
 ```bash
 uv run ruff check --fix && uv run ruff format   # lint + format
-uv run ty check src/                            # types
+uv run ty check apps/api/src/                            # types
 uv run pytest                                   # unit suite (integration excluded by default)
 uv run pytest -m integration                    # integration (needs live services)
-ast-grep scan src/                              # structural rules
+make perf-gate                                  # measured RRF fusion budget (also in make selfcheck)
+make coverage                                   # measured coverage gate (also in make selfcheck)
+ast-grep scan apps/api/src/                              # structural rules
 
 # worker role profiles — queue, pool, concurrency and child-recycle are
 # owned by the role definition; do not add a second -Q or process-shape flag
@@ -244,7 +299,7 @@ make celery-beat         # periodic scheduler
 ## Project structure
 
 ```
-src/app/
+apps/api/src/app/
 ├── api/                 # v1/v2 routers, strict response envelopes
 ├── ai/                  # LLM clients, embeddings, tools registry, evaluation
 │   └── evaluation/      # gold-set schema, provenance validator, experiment harness
@@ -263,7 +318,7 @@ src/app/
 └── worker/              # Celery role profiles, task catalog, beat schedule
 evals/                   # golden corpus, provenance manifest, annotations, reports
 docs/                    # diagrams, runbooks, architecture.md, smoke-test findings
-docs-site/               # Mintlify documentation site
+apps/docs/               # Mintlify documentation site
 ```
 
 The modular-monolith / hexagonal-slice standard — dependency rule, the five
@@ -272,7 +327,7 @@ import-linter contracts, per-feature disposition — is recorded in
 
 ## Documentation
 
-- [`docs-site/`](docs-site/README.md) — Mintlify documentation site
+- [`apps/docs/`](apps/docs/README.md) — Mintlify documentation site
 - [`docs/diagrams/`](docs/diagrams/) — architecture SVGs (this README embeds them)
 - [`docs/server-smoke-2026-10-28.md`](docs/server-smoke-2026-10-28.md) — latest
   end-to-end server verification, with ranked open defects

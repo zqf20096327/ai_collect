@@ -211,36 +211,67 @@ Why TokenSafe agents ship working code on the first pass without burning quotas 
 
 Deeper mechanics (language matrix, AST syntax trees, cache tiers, governor) live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Reads, ingress, recovery, and host coverage
+
+Compaction is the most expensive event in a long session, and a full re-read after every edit is the most common one. TokenSafe now handles both explicitly.
+
+| Feature | Surface | What it does |
+|---|---|---|
+| **Diff-on-change reads** | `smart_read_file(path, diff_since=<mtime\|sha256>)` | A changed file returns only bounded unified-diff hunks (≤5 hunks, ≤40% of the file); a rewrite falls back to a normal read. A session-scoped raw baseline makes the diff possible. |
+| **Post-compaction recovery** | Claude Code `PreCompact` / `PostCompact`; fallback detector on every host with a transcript | Reinjects a small digest: goal, last state, next focus, and up to five ranked pointers to the turns the compaction dropped. Each pointer expands with `tokensafe recall --id <session>:<index>`. |
+| **Transcript recall** | CLI `tokensafe recall '<query>' [--sessions this\|project\|all]`, MCP `session_context(action='recall_transcript')` | BM25F search over prior Claude/Codex/Kimi/ZCode/Cursor/Antigravity transcripts. No index copy; snippets are secret-redacted and output is budget-capped. |
+| **Lossless ingress staging** | `TOKENSAFE_INGRESS_THRESHOLD` (default 8000 tokens), MCP `session_context(action='ingress_show')`, CLI `tokensafe ingress show` | A long prompt is stored redacted with a recovery handle; the model gets a TOCP summary plus a section index and reads exact sections on demand. `tokensafe ingress stats` reports the fetch rate. |
+| **Blast-radius hint** | `apply_edits` result | After a successful edit on a warm graph, one advisory line names direct importers and static callers; no crawl, no mandatory follow-up call. |
+| **Out-of-context compute** | `run_helper(action='compute')` | A restricted Python program runs over repository files (AST import/name allowlist, repo path jail, rlimits, 5 s budget) and returns only its JSON result. Inputs never enter the context. |
+| **Image peek** | `smart_read_file(path='shot.png', include_image=true)` | Returns a downscaled (≤1024 px, ≤512 KiB base64) MCP image block plus one metadata line; hosts without vision keep the text. |
+| **Zero-token statusline** | Claude Code | `tokensafe statusline` renders today's measured savings in the host status bar. The line never enters the conversation. |
+| **Claude Code plugin** | `/plugin marketplace add <owner>/tokensafe` then `/plugin install tokensafe@tokensafe` | Marketplace manifest, nine lifecycle hooks (including compact events), and an MCP entry. The plugin fails open if the Python engine is absent. |
+| **Host capability matrix** | `tokensafe doctor` | States exactly which host supports hooks, compact events, context injection, statusline, and transcript parsing, so partial coverage is never sold as full. |
+
+Only hosts with a context-injection surface receive hook-injected digests (Claude Code, ZCode, Kimi Code, Antigravity). Cursor, Codex, Claude Desktop, Windsurf, Cline/Roo, and Copilot get the MCP tools, rules, transcript recall, and the fallback compaction detector; their host contracts expose no equivalent injection point today.
+
 ## What happens on the first prompt
 
 You install TokenSafe, open a project in your agent, and the first turn does the wiring:
 
-1. **Detect** the stack (React/Vue/Solid/Angular + Vite, FastAPI, Flask, Django, Go/Gin|Chi, Node/Express|Fastify, Next.js, Elysia on Bun, ASP.NET Core, Spring, Laravel/Symfony, or nothing supported).
+1. **Detect** the stack (React/Vue/Solid/Angular + Vite, FastAPI, Flask, Django, Go/Gin|Chi, Node/Express|Fastify, Next.js, Elysia on Bun, ASP.NET Core, Spring, Laravel/Symfony, or nothing supported) — every supported app in a monorepo, not just the first.
 2. **Activate** the adapters:
    * frontend — `tokensafe dev` serves OUMV from an inline Vite config; **no file in the
      repository changes**;
    * FastAPI — a global `~/.tokensafe/pyhooks/sitecustomize.py` mounts `mount_tokensafe(app)`
      when the server runs through `tokensafe run-backend uvicorn ...`;
    * Go — one `AutoMount()` line between `tokensafe:oumv` markers, byte-exact backup in
-     `~/.tokensafe/inject/`, `go build` validated, `tokensafe inject --revert` restores it;
+     `~/.tokensafe/inject/`, `go build` validated; `--revert` restores the entrypoint and
+     `go.mod`/`go.sum` when they were not edited after inject (net/http gets a printed
+     manual recipe instead, and Echo is reported as planned);
    * Node (Express/Fastify) — one `mountTokensafe(app)` / `registerTokensafe(app)` line, same
      markers and byte-exact revert; ASP.NET Core — one `AddTokensafe()`/`UseTokensafe()` pair;
    * Next.js (App Router) — three generated files: `app/api/tokensafe/route.ts`
      (`createNextRouteHandlers`, bridge on), `app/api/tokensafe/bridge/route.ts` (the
      browser bridge) and `instrumentation-client.ts` (`installNextBridge`, Next ≥ 15.3);
      older Next gets the two route files plus a manual snippet. `--revert` deletes
-     exactly the files it created;
+     exactly the files it created and restores a pre-existing v1 route it upgraded;
    * Elysia (Bun) — one `app.use(oumv())` line before `app.listen()`
-     (`tokensafe-backend-node/elysia`), same markers and byte-exact revert.
+     (`tokensafe-backend-node/elysia`), same markers and byte-exact revert;
+   * Flask / Django — certified WSGI adapters mounted explicitly: `mount_tokensafe(app)` in the
+     app factory (wraps `app.wsgi_app`) or `mount_tokensafe(application)` in `wsgi.py`;
+     `tokensafe inject --status` prints the recipe and writes nothing, because the WSGI
+     application is yours to wrap.
 3. **Brief the agent** — a short routing block (hook context and MCP `instructions`) says which
    stack is worked through OUMV and which through the TokenSafe tools. Nothing is written into
    the repository by the brief.
 
+Without a live runtime `oumv` stays useful and says what it did: `observe`/`understand`/`index`
+answer from the static graph, `verify` answers a labelled static subset (`OFFLINE_STATIC_VERIFY`:
+file exists, syntax, OCC version, symbol/route presence) instead of failing, and `observe` on a
+file at L1+ returns the same skeleton a read would and seeds the read cache — a later
+`smart_read_file` on that file returns a pointer instead of the body again.
+
 ```bash
 tokensafe inject --status     # what would be wired, and where
 tokensafe inject --dry-run    # same, but explicit
-tokensafe inject              # apply the safe parts (config + Python autoload + Go line)
-tokensafe inject --revert     # restore the Go entrypoint byte-for-byte
+tokensafe inject              # apply every detected app (config + Python autoload + adapter lines)
+tokensafe inject --revert     # undo every patch: Go entrypoint/modules, .NET csproj, Next files, Python hook, config
 tokensafe create shop --template react-fastapi   # greenfield with everything pre-wired
 tokensafe oumv doctor         # readiness: adapter installed? runtime live? blocking reasons
 ```
@@ -254,7 +285,7 @@ Full matrix and details: [docs/OUMV.md](docs/OUMV.md).
 Real 12-assertion oracle re-run after every step; tokens and cost from the provider's `usage`
 payload. `baseline` = file/search/command tools, `tokensafe` = this product's MCP server
 (`smart_read_file(endpoint="POST /api/…")` in one call → `apply_edits` with the hunk and inline
-`verify="auto"`), `oumv` = the OUMV runtime on wire 1.7.0 (`observe L3` returns the handler, its
+`verify="auto"`), `oumv` = the OUMV runtime measured in November 2026 (`observe L3` returns the handler, its
 version and the same-package callees; `applyEdit mode=patch` carries an inline `verify` probe and
 an actionable `-32009`). The Go sandbox is the benchmark module plus **200 generated service
 files**; the React sandbox is a TaskManager store + component whose declared `npm test` is the
@@ -334,7 +365,7 @@ TokenSafe combines two multiplicative savings layers rather than relying on AST 
 
 ### Real-Repository Benchmark (measured on live clones)
 
-No modeling: fifteen popular repositories across 10 languages (Python, TypeScript, JavaScript, Go, Rust, Java, Ruby, PHP, C#, Swift, C) cloned at HEAD, scenarios **pre-registered before measurement** ([`src/bench_scenarios.json`](src/bench_scenarios.json)), every token counted on real bytes, and deterministic zero-loss gates that disqualify any scenario they fail. Curated rows (all rows in [docs/BENCHMARK_REAL.md](docs/BENCHMARK_REAL.md)):
+No modeling: fifteen popular repositories across 10 languages (Python, TypeScript, JavaScript, Go, Rust, Java, Ruby, PHP, C#, Swift, C) cloned at HEAD, scenarios **pre-registered before measurement** ([`tokensafe/bench_scenarios.json`](tokensafe/bench_scenarios.json)), every token counted on real bytes, and deterministic zero-loss gates that disqualify any scenario they fail. Curated rows (all rows in [docs/BENCHMARK_REAL.md](docs/BENCHMARK_REAL.md)):
 
 | Repo (language) | Scenario | Baseline tok | TokenSafe tok | Reduction | Gates |
 |---|---|---:|---:|---:|:---|
@@ -621,7 +652,7 @@ TokenSafe integrates with the [OUMV Protocol](https://github.com/tokensafe-dev/o
   - **Frontend**: `tokensafe-ui/react`, `tokensafe-ui/vue`, and the zero-footprint Vite bridge (`tokensafe-ui/vite`) that also serves Solid (`--framework solid`) and Angular (`--framework angular`, Vite/Analog dev server), with a session token stored in the per-workspace descriptor (`~/.tokensafe/runtimes/<hash>.json`, mode 0600).
   - **Backend**: Go (`gin`, `chi`, `stdhttp`), Node (`express`, `fastify`, `next`, `elysia`), Python (`fastapi`, `starlette`, `flask`, `django`), ASP.NET Core and the JDK/PHP sidecars in [`tokensafe-backend`](https://github.com/tokensafe-dev/tokensafe-backend) — eighteen manifests in the [OUMV adapter matrix](https://github.com/tokensafe-dev/oumv/blob/main/docs/ADAPTERS.md), every claim backed by a committed certificate.
 - **Guarded Mutations, Enabled by Default**: `oumv_mutate` works out of the box on Solo and above and guards every write — mandatory OCC `expectedVersion`, workspace path jail, syntax pre-flight, backup of previous bytes. Opt out with `permissions.mutate: false` in `.tokensafe/oumv.json`.
-- **Automatic Wiring CLI**: `tokensafe inject` activates adapters with zero repository footprint (Vite wrapper, Python autoload, one marker-delimited Go line), `tokensafe inject --revert` restores it, and `tokensafe oumv doctor` reports readiness with blocking reasons.
+- **Automatic Wiring CLI**: `tokensafe inject` activates every detected app (Vite wrapper, Python autoload, marker-delimited Go/.NET lines), `tokensafe inject --revert` undoes every patch and restores pre-existing files, and `tokensafe oumv doctor` reports readiness with blocking reasons.
 - **Greenfield Recipes**: `tokensafe create <name> --template react-fastapi|react-go|vue-gin|fastapi|gin` generates a normal project in your stack with OUMV already wired.
 
 More documentation: [docs/OUMV.md](docs/OUMV.md) · [docs/AGENT_SETUP.md](docs/AGENT_SETUP.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/API.md](docs/API.md) · [METRICS.md](METRICS.md)

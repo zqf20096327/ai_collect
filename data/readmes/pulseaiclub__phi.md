@@ -1,16 +1,21 @@
 <p align="center">
   <img src="assets/pixel-text-PHI.png" alt="phi" width="220" style="image-rendering: pixelated; image-rendering: crisp-edges;">
 </p>
+<p align="center">Lean, high-performance AI coding agent for your terminal.</p>
 
 <p align="center">
   <a href="https://pulseaiclub.github.io/"><img alt="Docs" src="https://img.shields.io/badge/docs-58A6FF?style=flat&colorA=222222&colorB=58A6FF" /></a>
   <a href="https://discord.gg/UnyHB3tvRk"><img alt="Discord" src="https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white" /></a>
-  <a href="README.zh-CN.md"><img alt="中文" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-58A6FF?style=flat&colorA=222222&colorB=58A6FF" /></a>
-  <a href="README.tr.md"><img alt="Türkçe" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-58A6FF?style=flat&colorA=222222&colorB=58A6FF" /></a>
   <a href="https://github.com/pulseaiclub/phi/blob/main/LICENSE"><img src="https://img.shields.io/github/license/pulseaiclub/phi?style=flat&colorA=222222&colorB=58A6FF" alt="License"></a>
   <a href="https://github.com/pulseaiclub/phi/actions"><img src="https://img.shields.io/github/actions/workflow/status/pulseaiclub/phi/ci.yml?style=flat&colorA=222222&colorB=3FB950" alt="CI"></a>
   <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.26-00ADD8?style=flat&colorA=222222&logo=go&logoColor=white" alt="Go"></a>
   <a href="https://github.com/pulseaiclub/phi/releases"><img src="https://img.shields.io/github/v/release/pulseaiclub/phi?style=flat&colorA=222222&colorB=8957E5" alt="Release"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> |
+  <a href="README.zh-CN.md">简体中文</a> |
+  <a href="README.tr.md">Türkçe</a>
 </p>
 
 - 15 MB · ~31 ms  · sub-agents · anchored sloppy edits · progressive MCP · PXB extensions · native diff review & code selection · OpenAI / Anthropic / Gemini
@@ -307,27 +312,17 @@ is active, and the match counter (`2/5`) while a search is live.
 
 ## Branch switching
 
-`/branch` opens the branch picker for the working directory. Two columns: the
-branch name, and its most recent commit. A `●` marks the branch HEAD is on. Rows
-are ordered where you are, where you came from (git reflog), the other local
-branches, then remote-tracking branches.
+`/branch` opens a picker with two columns: branch name and last commit. `●`
+marks the branch HEAD is on; rows run current, recent (reflog), other local,
+then remote-tracking. `Enter` switches without freezing the UI; a remote row
+checks out its tracking local branch. `Ctrl+X` confirms, then deletes the local
+branch, merged or not, and refreshes; the current branch and branches used by
+another worktree are refused. `/branch <name>` switches, or creates the branch
+from HEAD when the name is new.
 
-Enter runs `git switch` on the selected row — off the UI goroutine, so a slow
-checkout does not freeze the composer. Picking a remote row checks out the local
-branch that tracks it, the same thing `git switch feat` does for `origin/feat`.
-
-`Ctrl+X` asks to delete the selected local branch. Confirming deletes it whether
-or not it has been merged, then refreshes the list. Current branches and branches
-in use by another worktree cannot be deleted.
-
-`/branch <name>` skips the picker: it switches to that branch, or creates it
-from HEAD when no branch carries the name yet. Naming is the whole "new branch"
-flow — three characters typed beat a form.
-
-Uncommitted work is never touched: git refuses rather than lose it, and its
-reason is toasted verbatim. Switching is blocked while a reply or command is
-running, and while a merge, rebase, cherry-pick, revert, or bisect is
-unfinished.
+Uncommitted work is never lost: git refuses and shows why. Switching is blocked
+while a reply or command runs, or during an unfinished merge, rebase,
+cherry-pick, revert, or bisect.
 
 ## Commands
 
@@ -424,6 +419,11 @@ Roots are searched in order — `skill_path` first, then `~/.agents/skills`, the
 the project directories — and the first root wins when two of them define the
 same skill name. A leading `~` in `skill_path` or `PHI_SKILL_PATH` expands to
 your home directory.
+
+The catalog and `/skill` selections give the agent a URL such as
+`skills://My%20Skill`. `read` opens `SKILL.md` at that URL, or a bundled file
+at a URL such as `skills://My%20Skill/scripts/check.sh`. For shell commands,
+use the filesystem path shown by `read`, not the URL.
 
 > **Security:** skill files are workspace content, not trusted input — a
 > project `.agents/skills/` is picked up without confirmation. Review skills

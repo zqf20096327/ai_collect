@@ -76,6 +76,36 @@ links and [local gallery](docs/showcase.html) remain available for local viewing
 The three most recent dated entries are listed here, regardless of gaps between dates. See the [changelog](CHANGELOG.md#daily-update-archive) for older entries and [release history](CHANGELOG.md).
 
 <details>
+<summary>2026-12-01</summary>
+
+- **Idea presets.** Choose Music video or Product demo in New idea. Kiteva adds the preset's guidance to the idea and the music prompt when the build starts, and leaves it out when you edit the project again. MCP lists the presets through `get_idea_options` and accepts `preset` in the idea settings.
+
+- **Cursor SDK.** The Cursor SDK switch is saved in your browser, and each project keeps the SDK it started with. Every Cursor stage returns its result through a `submit_result` tool that checks it against the stage's schema. A preToolUse hook refuses file and shell calls outside the job workspace, and the model carries on, as it does with Claude. See the [Cursor setup guide](src/server/agents/cursor/README.md).
+
+- **Long Cursor sessions.** Each Cursor session has its own store. Kiteva saves each checkpoint as its own file and appends each run's events to that run's own file. A session resumed through a preview and several builds no longer stalls rewriting a 194 MB file. Older stores are split the first time they are used.
+
+- **Credentials.** Codex and Cursor shell commands no longer receive Kiteva's credential environment variables.
+
+- **Sung lyrics.** On-screen lyrics come from the final `generate_song` call, so the screen shows exactly what is sung. Clearing the idea text now empties the editor instead of restoring the old text.
+
+</details>
+
+<details>
+<summary>2026-11-30</summary>
+
+- **Style guides and prompts.** All 199 styles share the same core section titles. Manga and Manga Production Theatre add character and consistency sections. Replay Telestrator and Cross-Source Investigation add sections for their evidence and annotation needs. Kiteva's style, motion, planning and build instructions use direct wording.
+
+- **Cursor SDK.** Choose Cursor from Room Settings to run compatible models with an API key or browser sign-in. Native SDKs remain the default. See the [Cursor setup guide](src/server/agents/cursor/README.md).
+
+- **Music vocals.** Choose instrumental music or a sung song, and add lyrics if you have them. Kiteva checks whether Audio Studio supports song generation before it selects the audio tool.
+
+- **MCP uploads.** Use `request_upload` and `confirm_upload` for every attachment. Changes to a different draft leave the target draft's upload valid. See the [upload guide](docs/agent-mcp.md#import-and-attach-files).
+
+- **Build reliability.** Some preparation steps retry on the main model when the fast model exhausts its structured-output retries. Activity shows live render progress on the corresponding step. Renderer checks use project-local paths and the pinned browser.
+
+</details>
+
+<details>
 <summary>2026-11-28</summary>
 
 - **HTML pages through MCP.** Pass `settings.outputType: "page"` to `create_idea` to save an interactive page draft. Start it with `start_idea`. See the [MCP page guide](docs/agent-mcp.md#build-an-html-page).
@@ -83,34 +113,6 @@ The three most recent dated entries are listed here, regardless of gaps between 
 - **Gemini CLI.** Kiteva queues CLI turns that share a conversation database and retries startup if Antigravity returns an empty conversation ID.
 - **Video refinement.** Removed the unused refinement form. Playwright now checks image attachments and revision history in Creative Room.
 - **Browser tests.** The style-guide check waits for Motion Graphics search to be ready before continuing.
-
-</details>
-
-<details>
-<summary>2026-11-26</summary>
-
-- **Motion Graphics:** Added 56 styles and replaced every style prompt with an 11-section guide. Open “Style guide” in any Motion Graphic’s details to read its summary and all 11 sections. Project settings supply the exact delivery, audio and subtitle requirements. The library includes 2.5D Pixel Art, with flat pixel sprites in a lit 3D scene. The 56 new styles use example swatches from their own previews. Kiteva builds previews and full videos from the 11-section guide and inserts the exact settings before authoring. The new guides cover materials, colour, lettering, motion, framing, sound, implementation and review checks.
-
-- **Music styles:** Search 50 grouped styles and add them to your editable music prompt. MCP lists the same choices through `get_idea_options`.
-
-- **Three.js:** The browser bundler now accepts project-local Three.js. Node-only packages stay out of browser bundles.
-
-- **Desktop launcher:** Run `npm run electron:prod` to open the built Kiteva UI in an Electron window with a macOS menu bar or Windows tray icon.
-
-- **Multiplane:** Updated the trial renderer to 0.3.16. Waiting on an exited render now ends even if the operating system reused its process ID. Kiteva’s shot guidance explains how to keep instant caption changes and stepped effects crisp under motion blur.
-
-- **MCP renderer:** New ideas use HyperFrames by default. You can still choose Multiplane.
-
-- **MCP drafts:** Save another idea while New idea is occupied. Open saved drafts in the Assistant’s conversation dropdown and remove the selected draft with the trash icon. MCP starts the selected draft by ID. Files can be detached while the idea text is blank.
-
-</details>
-
-<details>
-<summary>2026-11-25</summary>
-
-- **Remote MCP uploads:** Request a scoped link with `request_upload`, send the file to Kiteva, then attach it with `confirm_upload`. The one-use link expires after five minutes. Kiteva applies the web app's attachment rules when it confirms the file. See the [MCP upload guide](docs/agent-mcp.md#import-and-attach-files).
-- **Gemini authoring (beta):** Select Gemini 4 Neon or Carbon in project settings or through MCP. Kiteva uses the Antigravity CLI login or the configured Gemini API. Governance records Gemini usage and shows cost estimates when rates are available. [Setup and limits](src/server/agents/gemini/README.md)
-- **Website sign-in:** Cancelling a sign-in hands browser shutdown to the process that owns it, so the cancelled request can return without waiting on the closing browser.
 
 </details>
 

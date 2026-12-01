@@ -2,6 +2,8 @@
 
 k8s-aibom makes the AI identity of every workload a Kubernetes-native fact, derived rather than declared: which model, runtime, agent framework and provider each inference service, agent stack, RAG pipeline, training job or evaluation harness runs, read from the workload itself with the evidence and a confidence grade on every attribute. An unprivileged controller serves that fact as a [CycloneDX 1.6 ML-BOM][cyclonedx-ml] document per workload, and a status summary on the `AIBOM` resource; Prometheus series follow in v1.8. No labels required, no pods touched.
 
+Runs on any conformant Kubernetes cluster: GKE, EKS, AKS, OpenShift and on-prem. Nothing in the controller depends on Google Cloud; the Cloud Storage sink is optional.
+
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![CycloneDX 1.6 ML-BOM](https://img.shields.io/badge/CycloneDX-1.6%20ML--BOM-success.svg)](https://cyclonedx.org/capabilities/mlbom/)
 [![Static Analysis](https://github.com/GoogleCloudPlatform/k8s-aibom/actions/workflows/static-analysis.yml/badge.svg)](https://github.com/GoogleCloudPlatform/k8s-aibom/actions/workflows/static-analysis.yml)
@@ -146,7 +148,7 @@ kubectl aibom view <aibom-name> -n prod-jobs        # decoded, pretty-printed BO
 kubectl aibom verify <aibom-name> -n prod-jobs      # recompute sha256 vs the published digest; non-zero exit on mismatch
 ```
 
-`find` is the incident command — "where is this runtime / model / image / digest serving right now?" — with filters that AND together; zero matches prints `0 matches` and exits 0 so scripts can tell "none found" from "plugin broke". Zero matches is never proof of absence: namespaces that are not opted in, images not on the detection allowlist, and unresolved digests are invisible by design, and rows whose document lives in an external sink are shown (not excluded) under image/digest filters, with a warning. `--runtime` matches every runtime in a workload's document; for a row whose document is not inline it can only check the summary runtime, and says so on stderr. `summary` includes per-model signature state, and `verify` prints signature facts (since v1.5.0, Design 002). The plugin is distributed via [krew](https://krew.sigs.k8s.io/) as `aibom`, with attested binaries on each release.
+`find` is the incident command — "where is this runtime / model / image / digest serving right now?" — with filters that AND together; zero matches prints `0 matches` and exits 0 so scripts can tell "none found" from "plugin broke". Zero matches is never proof of absence: namespaces that are not opted in, images not on the detection allowlist, and unresolved digests are invisible by design, and rows whose document lives in an external sink are shown (not excluded) under image/digest filters, with a warning. `--runtime` matches every runtime in a workload's `status.summary.runtimes` and document; for a row whose document is not inline and whose status was written by a controller older than `status.summary.runtimes`, it can only check the single summary runtime, and says so on stderr. `summary` includes per-model signature state, and `verify` prints signature facts (since v1.5.0, Design 002). The plugin is distributed via [krew](https://krew.sigs.k8s.io/) as `aibom`, with attested binaries on each release.
 
 ### Verify the supply chain (optional)
 

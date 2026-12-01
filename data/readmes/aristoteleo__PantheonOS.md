@@ -137,6 +137,20 @@ After startup, copy the displayed connection URL to your browser and start using
 
 For detailed Docker usage, deployment modes, and configuration options, see the [Docker documentation](https://github.com/aristoteleo/PantheonOS/tree/main/pantheon-agents/docker).
 
+### Repository layout
+
+| Directory | What |
+| --- | --- |
+| `os/` | The PantheonOS core, in Go: node, controller, broker and relay, App runtime and gateway, the `pantheon` binary. |
+| `os/python/pantheonos/` | The platform's Python side, beside the Go core: the App framework and hosting (`appkit`), the General Team the platform sets up (`general_team`), the local product's owner, the Store client, model access, and the infrastructure the platform and its Apps share. |
+| `apps/` | The first-party Apps, one directory each (manifest and implementation). |
+| `apps/agent/` | Pantheon-Agent, one of those Apps. Its Python package, `pantheon`, is the agent loop, conversations, teams, templates, memory and tasks. |
+| `docs/` | The documentation site (`docs/source`), and design notes by part: `docs/os`, `docs/apps`, `docs/agent`. |
+
+`pantheonos` never imports `pantheon` (`tests/test_package_boundary.py`): the
+platform runs with the Agent stopped or uninstalled. Code that names a
+platform module by its former `pantheon.*` name still gets the same module.
+
 ## `4` [Usage](#4-usage)
 
 ### CLI Mode

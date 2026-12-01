@@ -25,16 +25,28 @@ browserclaw is just the eyes and hands. Call `snapshot()` and get an AI-readable
 import { BrowserClaw } from 'browserclaw';
 
 const browser = await BrowserClaw.launch({ url: 'https://demo.playwright.dev/todomvc' });
-const page = await browser.currentPage(); // reuse the tab opened by launch; open() adds a tab
+try {
+  const page = await browser.currentPage();
+  await page.waitFor({ text: 'todos' });
+  const { snapshot, refs } = await page.snapshot({ interactive: true });
+  console.log(snapshot);
+  const input = Object.entries(refs).find(
+    ([, element]) => element.role === 'textbox' && element.name === 'What needs to be done?',
+  );
+  if (!input) throw new Error('Could not find the new to-do textbox');
+  await page.type(input[0], 'Buy groceries', { submit: true });
+} finally {
+  await browser.stop();
+}
+```
 
-// Snapshot — the core feature
-const { snapshot, refs } = await page.snapshot();
-// snapshot: AI-readable text tree
-// refs: { "e1": { role: "textbox", name: "What needs to be done?" }, "e2": { role: "link", name: "Playwright" } }
+The snapshot is the text your model reads. Each `[ref=…]` in it is a key in `refs`, such as `e6: { role: 'textbox', name: 'What needs to be done?' }`:
 
-await page.type('e1', 'Buy groceries', { submit: true }); // Type by ref
-await page.click('e2'); // Click by ref
-await browser.stop();
+```text
+- link "real TodoMVC app." [ref=e3] [cursor=pointer]:
+- textbox "What needs to be done?" [active] [ref=e6]
+  - link "Remo H. Jansen" [ref=e10] [cursor=pointer]:
+  - link "TodoMVC" [ref=e12] [cursor=pointer]:
 ```
 
 ### Use it from your coding agent
@@ -245,9 +257,11 @@ When a launch fails because Chrome reports the profile is in use by another proc
 
 **Secure by default.** browserclaw validates navigation URLs and DNS answers, blocking private and loopback addresses — `127.0.0.1`, RFC 1918 ranges, link-local, the RFC 2544 range, IPv6 ULA, and cloud metadata endpoints like `169.254.169.254` unless an applicable policy exemption permits them. Explicit hostname denials take precedence over exemptions.
 
+CDP discovery forwards the configured bearer token, URL credentials and query parameters only to the same authority. A gateway advertising a different WebSocket authority can supply that endpoint’s own credentials in its URL.
+
 CDP HTTP and WebSocket connections use direct sockets with the validated DNS lookup for the actual dial. They do not use `HTTP_PROXY`, `HTTPS_PROXY`, or `ALL_PROXY`; remote CDP endpoints must be directly reachable. Chrome page-navigation proxy settings are separate. Chrome resolves page-navigation hostnames independently, so those navigation checks alone cannot eliminate DNS rebinding. Set `ssrfPolicy.requireAllowlistedHostnames: true` to reject unlisted DNS hostnames; names admitted through `allowedHostnames` or `hostnameAllowlist` must still be trusted. This gate does not apply when private-network access is enabled, and `hostnameAllowlist` alone never grants a private-network exemption.
 
-The policy follows the tab, not just the URL you pass. Every redirect hop is checked before its request is sent. Once browserclaw has navigated or interacted with a tab (`goto`, `reload`, `goBack`, `goForward`, a click, a keypress), a document the page asks for on its own between your actions — a script redirect, a meta refresh, an iframe — is stopped when it points at a blocked address, leaving the current page in place. Tabs the page opens — `window.open`, `target="_blank"` links and forms, Ctrl/Cmd-, middle- and Shift-clicks — follow the same policy from their first request, redirects and iframes included: a tab that would open onto a blocked address is closed, and the action that opened it fails with `InvalidBrowserNavigationUrlError` (between actions, the tab is closed with a warning). If several pages request new tabs at the same time and Chromium omits their opener IDs, browserclaw closes tabs whose opener it cannot identify. To catch tabs opened by modifier clicks, browserclaw briefly holds every page load in the browser while it has a tab under the policy; in a browser you also use yourself through `connect()`, page loads wait while your Node process is paused (for example at a breakpoint) and continue when browserclaw disconnects. A tab you attached to and have only read from (snapshot, screenshot, text) is not intercepted until then, and neither are the tabs it opens; tabs opened by another CDP client or by a person using a headed browser are not intercepted either, and neither is a page that reaches through `window.opener` into a tab browserclaw is not intercepting. Each read still validates the tab's current URL. Subresources and CORS preflights are left to the browser.
+The policy follows the tab, not just the URL you pass. Every redirect hop is checked before its request is sent. Once browserclaw has navigated or interacted with a tab (`goto`, `reload`, `goBack`, `goForward`, a click, a keypress), a document the page asks for on its own between your actions — a script redirect, a meta refresh, an iframe — is stopped when it points at a blocked address, leaving the current page in place. Tabs the page opens — `window.open`, `target="_blank"` links and forms, Ctrl/Cmd-, middle- and Shift-clicks — follow the same policy from their first request, redirects and iframes included: a tab that would open onto a blocked address is closed, and the action that opened it fails with `InvalidBrowserNavigationUrlError` (between actions, the tab is closed with a warning). If several pages request new tabs at the same time and Chromium omits their opener IDs, browserclaw closes tabs whose opener it cannot identify. To catch tabs opened by modifier clicks, browserclaw briefly holds every page load in the browser while it has a tab under the policy; in a browser you also use yourself through `connect()`, page loads wait while your Node process is paused (for example at a breakpoint) and continue when browserclaw disconnects. A tab you attached to and have only read from (snapshot, screenshot, text) is not intercepted until then, and neither are the tabs it opens; tabs opened by another CDP client or by a person using a headed browser are not intercepted either, and neither is a page that reaches through `window.opener` into a tab browserclaw is not intercepting. Each read validates the tab’s current URL. Frame-scoped role snapshots also validate the selected frame and its ancestors. Whole-page AI snapshots, screenshots and PDFs check the network addresses of embedded documents. Captures support inline frames, document blobs, Chromium’s failed-load frames, and extension frames such as the built-in PDF viewer. Subresources and CORS preflights are left to the browser.
 
 To reach private or loopback hosts on purpose (local development, a dev tunnel, an internal dashboard), opt out explicitly:
 
@@ -418,7 +432,7 @@ A snapshot taken while a click's navigation commits retries once on the new docu
 
 > **Security:** All snapshot results include `untrusted: true` to signal that the content originates from an external web page. AI agents consuming snapshots should treat this content as potentially adversarial (e.g. prompt injection via page text).
 
-> **Secrets stay out of snapshots:** the value of a password, one-time-code or card field (`type="password"`, or `autocomplete` of `current-password`, `new-password`, `one-time-code`, `cc-number`, `cc-csc`) is printed as `[redacted]` in every snapshot format, so the field you just filled does not hand the secret to the model or your logs. `[redacted]` as a field's value means the field holds one. The options of a sensitive `<select>` are masked whether or not one is chosen. In text snapshots, `[selected]` marks a chosen option. Text the page renders elsewhere is not masked.
+> **Secrets stay out of snapshots:** the value of a password, one-time-code or card field (`type="password"`, or `autocomplete` of `current-password`, `new-password`, `one-time-code`, `cc-number`, `cc-csc`) is printed as `[redacted]` in every snapshot format, so the field you just filled does not hand the secret to the model or your logs. `[redacted]` as a field's value means the field holds one. The options of a sensitive `<select>` are masked whether or not one is chosen. In text snapshots, `[selected]` marks a chosen option. Text the page renders elsewhere is not masked. If a form changes a field’s sensitivity during capture, the AI snapshot masks field values and native role and ARIA snapshots ask you to retry.
 
 ### Actions
 
@@ -430,7 +444,7 @@ Actions that accept an abort `signal` stop waiting during page selection and bef
 
 > **Default timeouts:** 8000 ms for actions (click, type, fill, select, drag), 20000 ms for waits and navigation.
 
-Actions return as soon as the browser has handled the input: there is no fixed pause after a click, and a click that starts a navigation returns once the new page commits. A selector, text or role that matches nothing fails in about a second with `TargetNotFoundError` once the page is idle (no DOM changes, no requests in flight) instead of waiting out the timeout; `waitFor` an element a timer or a slow response adds later. When a click is covered, the error names the covering element by tag, `id`, `role`, `aria-label`, `aria-modal` and `title`, never its text or other attributes.
+After a click, BrowserClaw checks whether the input requested navigation. If it did, BrowserClaw waits up to 250 ms for that navigation to settle. When your next action needs the destination, use `await page.waitFor({ url: '**/dashboard' })` with the expected URL. A selector, text or role that matches nothing fails in about a second with `TargetNotFoundError` once the page is idle (no DOM changes, no requests in flight) instead of waiting out the timeout; `waitFor` an element a timer or a slow response adds later. When a click is covered, the error names the covering element by tag, `id`, `role`, `aria-label`, `aria-modal` and `title`, never its text or other attributes.
 
 Input actions resolve to an `ActionReceipt` of what the browser showed while they ran: tabs they opened (`popups`, including those an iframe opened), JavaScript `dialogs` and how they were answered, and file choosers opened with no upload armed (`fileChoosers`; nothing is uploaded and no system dialog appears). A receipt is `{}` when nothing happened:
 
@@ -534,7 +548,7 @@ await page.highlight('e1'); // Playwright built-in highlight
 
 #### File Upload
 
-Upload paths are confined to a sandboxed directory: `$TMPDIR/browserclaw/uploads` (e.g. `/tmp/browserclaw/uploads` on Linux). Files must exist inside this directory before uploading — paths outside it are rejected. Stage the file first, then reference it by path:
+Stage files under the exported `DEFAULT_UPLOAD_DIR` before uploading. Starting in 0.21.3, BrowserClaw uses a private per-user staging root on Unix. If your integration hard-coded the old `/tmp/browserclaw/uploads` path, switch to the exported path and restage files from their original sources.
 
 ```typescript
 import { DEFAULT_UPLOAD_DIR } from 'browserclaw';
@@ -637,7 +651,7 @@ const { buffer, labels, skipped } = await page.screenshotWithLabels(['e1', 'e2',
 
 In headed Chrome, screenshots capture background tabs while the user's active tab keeps focus. In detected headless Chrome, screenshots activate the target tab to render it.
 
-Both `screenshot()` and `pdf()` return a `Buffer`. Write to file with `fs.writeFileSync('out.png', screenshot)`.
+Screenshots and PDFs tolerate ads and other allowed child frames refreshing. If the main document navigates during capture, they discard the result and raise `NavigationRaceError`. You can retry on the new document. Both `screenshot()` and `pdf()` return a `Buffer`. Write to file with `fs.writeFileSync('out.png', screenshot)`.
 
 #### Trace Recording
 
@@ -676,7 +690,7 @@ console.log(req.responseBody); // '{"id":123}'
 // { url, method, postData?, status, ok, responseBody?, truncated? }
 ```
 
-Options: `method` (filter by HTTP method), `timeoutMs` (default 30 s), `maxChars` (truncate response body).
+Use `method` to filter by HTTP method and `maxChars` to truncate the response body. The `timeoutMs` budget (default 30 s) includes reading the body.
 
 ### Visible Page Text
 
@@ -718,6 +732,8 @@ await page.storageClear('session');
 
 ### Downloads
 
+When BrowserClaw runs in WSL2 and connects directly to Windows Chrome over loopback, it uses `wslpath` to translate Playwright’s temporary download directory for Chrome. This includes Chrome’s user-approved `/devtools/browser` socket. Pass your usual WSL paths to `download` and `waitForDownload`. BrowserClaw keeps the original path if discovery or the WebSocket connection redirects, if the advertised socket differs in port or TLS from the configured endpoint, or if Chromium’s native metadata cannot identify Windows.
+
 ```typescript
 // Click a download link and save the file
 const result = await page.download('e7', '/tmp/report.pdf');
@@ -756,9 +772,11 @@ await page.setTimezone('Europe/Paris');
 // Network
 await page.setOffline(true);
 await page.setExtraHeaders({ 'X-Custom': 'value' });
-await page.setHttpCredentials({ username: 'admin', password: 'secret' });
+await page.setHttpCredentials({ origin: 'https://example.com', username: 'admin', password: 'secret' });
 await page.setHttpCredentials({ clear: true }); // remove
 ```
+
+HTTP credentials apply to one origin (scheme, host and port). You can omit `origin` on an HTTP(S) page to use its current origin. Pass `origin` explicitly when setting credentials on a blank tab before navigation.
 
 ### Evaluate
 
@@ -834,7 +852,7 @@ console.log(browser.telemetry());
 
 See the [`examples/`](./examples) directory for runnable demos:
 
-- **[basic.ts](./examples/basic.ts)** — Navigate, snapshot, click a ref
+- **[basic.ts](./examples/basic.ts)** — Navigate, snapshot, and add a to-do by ref
 - **[form-fill.ts](./examples/form-fill.ts)** — Fill a multi-field form using refs
 - **[ai-agent.ts](./examples/ai-agent.ts)** — AI agent loop pattern with Claude/GPT
 

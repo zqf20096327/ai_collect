@@ -415,6 +415,7 @@ HOST=0.0.0.0
 PORT=8001
 LOG_LEVEL=INFO
 TRAINING_SCHEDULER_ENABLED=true           # run per-index scheduled query-boost retrains on this instance
+REINDEX_SCHEDULER_ENABLED=true            # run per-index scheduled reindexes (Connector tab) on this instance
 
 # ── Secrets provider ──────────────────────────────────────────────────────────
 # "env"   → read secrets directly from this file (default, no extra setup)
@@ -555,6 +556,7 @@ Telemetry is also skipped automatically under CI and tests. The API log states o
 - [Analytics-Driven Learning](docs/analyticsDataLearning.md)
 - [Sitemap Indexing](docs/sitemapIndexingDetails.md)
 - [Google Sheets Connector](docs/gsheet-connector.md)
+- [Site Builder](sitebuilder/README.md) — build and publish storefront search pages on an index (sidebar → Site Builder)
 
 ### Operations & security
 - [Secrets Strategy](docs/secrets-strategy.md) — `SECRET_PROVIDER=env|vault|aws`, Vault ↔ AWS migration

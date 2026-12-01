@@ -15,7 +15,7 @@ unchanged from production binaries (cuBLAS, Strata, SGLang), and answers
 HTTP/SSE requests with tokenization, batching and GPU launch all on one core.
 
 Give it a GPU, on bare metal or in a KVM guest with the GPU passed through,
-and boot it.
+and boot it. It is designed for OS-level RSI (recursive self-improvement).
 
 <p align="center">
   <img src="docs/architecture.svg" alt="ModelOS architecture" width="860">

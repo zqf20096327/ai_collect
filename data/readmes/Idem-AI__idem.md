@@ -14,12 +14,11 @@ This repository is the monorepo that contains every IDEM application and shared 
 |---|---|---|---|
 | API | [`apps/api`](apps/api/README.md) | Express, TypeScript, MongoDB, Redis, MinIO | Authentication, projects, AI generation, PDFs, billing and payments |
 | Console | [`apps/main-dashboard`](apps/main-dashboard/README.md) | Angular 20 | The signed-in application (`console.idem.africa`) |
-| Landing | [`apps/landing`](apps/landing/README.md) | Angular 20, prerendered, EN/FR | Public site (`idem.africa`) |
+| Landing | `apps/landing` | Angular 20, prerendered, EN/FR | Public site (`idem.africa`) |
 | Simulator | [`apps/simulation`](apps/simulation/README.md) | Angular 22 | Business stress tests and scenarios |
 | AppGen | [`apps/appgen`](apps/appgen/README.md) | React/Vite + Express | Application generator running in the browser |
 | iDeploy API | [`apps/ideploy-api`](apps/ideploy-api/README.md) | Express, TypeScript, PostgreSQL, BullMQ | Deployment platform back end |
 | iDeploy web | [`apps/ideploy-web`](apps/ideploy-web/README.md) | Angular 20 | Deployment platform front end |
-| Chart | [`apps/chart`](apps/chart/README.md) | SvelteKit | Mermaid diagram editor |
 
 Shared packages (`packages/`): design system, models and pricing, loader, product tours, trusted-by logos. See [docs/PACKAGES.md](docs/PACKAGES.md).
 
@@ -63,4 +62,4 @@ Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.
 
 ## License
 
-[Apache License 2.0 with Commons Clause](LICENSE): you may use, study, modify and self-host IDEM, but you may not sell it, or offer it as a paid hosted service or paid support. For commercial licensing, contact the maintainers. The brand typeface and forked components keep their own licences (see [NOTICE](NOTICE), `apps/appgen/LICENSE`, `apps/chart/LICENSE`, `packages/shared-styles/fonts/OFL.txt`).
+[Apache License 2.0 with Commons Clause](LICENSE): you may use, study, modify and self-host IDEM, but you may not sell it, or offer it as a paid hosted service or paid support. For commercial licensing, contact the maintainers. The brand typeface and forked components keep their own licences (see [NOTICE](NOTICE), `apps/appgen/LICENSE`, `packages/shared-styles/fonts/OFL.txt`).

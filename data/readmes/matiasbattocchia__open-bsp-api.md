@@ -212,7 +212,7 @@ The same from any terminal, script or agent with a shell, without Claude Code:
 ```bash
 npx @openbsp/cli login
 openbsp inbox
-openbsp reply <conversation> "Sí, nos queda uno."
+openbsp reply <conversation> "Yes, we have one left."
 openbsp api "/rest/v1/conversations?select=id,name&limit=5"
 ```
 
@@ -327,6 +327,8 @@ Available tools:
 | `connect`          | A link that connects WhatsApp Business, Instagram or TikTok; a WhatsApp Web pairing code |
 | `inbox`            | What arrived since the last check, every service; opens one conversation                 |
 | `reply`            | Sends a text in a conversation, on its service                                           |
+| `publish`          | Publishes a post on Instagram or TikTok, now or at a time                                |
+| `metrics`          | How the Instagram and TikTok accounts and their posts do: totals, days, audience, posts  |
 | `query`            | Reads anything in the API (PostgREST, Edge Functions)                                    |
 | `change`           | Creates, updates or deletes through the API                                              |
 | `api_reference`    | Tables, PostgREST syntax and endpoints, for `query` and `change`                         |
@@ -354,8 +356,8 @@ configured in the app use:
 | `fetch_template`     | Fetch details of a specific template                          |
 
 A key narrowed by `Allowed-Contacts` or `Allowed-Accounts` sees only those in
-`inbox` and `reply`, and gets no `query`, `change` or `api_reference`: no rule
-could keep a raw API call to them.
+`inbox` and `reply`, and gets no `publish`, `metrics`, `query`, `change` or
+`api_reference`: no rule could keep them to those.
 
 ## Hosted version
 
@@ -683,6 +685,12 @@ Step 4: Configure the WhatsApp Business Account webhook
    - `smb_app_state_sync`
    - `smb_message_echoes`
    - `user_id_update`
+   - `message_template_status_update`
+   - `message_template_components_update`
+   - `template_category_update`
+
+   The three template fields keep the organizations' copies of their templates
+   current, which template messages are checked against and rendered from.
 
 > Optionally, test the configuration so far. In the `messages` subscription
 > section, click **Test**. You should see the request in Supabase > Project >
@@ -770,6 +778,11 @@ insert into public.organizations_addresses (
 
 ## Instagram integration
 
+OpenBSP connects Instagram professional accounts: DMs arrive in the inbox;
+comments on the account's posts arrive in each post's publication and in the
+commenter's chat, where they are answered in public or, once, with a DM; and the
+account publishes posts, reels and stories, now or scheduled.
+
 To connect your OpenBSP project to the Instagram API, you'll need to setup a
 Meta App with the Instagram product and configure the following Edge Functions
 secrets.
@@ -844,6 +857,7 @@ Configure the Instagram app
      - `instagram_business_basic`
      - `instagram_business_manage_messages`
      - `instagram_business_manage_comments`
+     - `instagram_business_content_publish`
 3. App review > Requests > Click **Next**
 
 ### Allowed usage
@@ -932,8 +946,10 @@ https://github.com/user-attachments/assets/b7232324-8769-4914-87c2-8b8db804147a
 OpenBSP connects TikTok Business Accounts through TikTok's Business Messaging
 API, part of TikTok API for Business: customers' direct messages arrive in the
 inbox, and the team or an AI agent answers them. Comments on the account's posts
-arrive too, in the commenter's conversation, and the team answers them in
-public, under the comment; AI agents leave comments alone.
+arrive too, each in its post's publication and in the commenter's chat, and the
+team answers them in public, under the comment, or comments on the post; AI
+agents leave comments alone. The account also publishes videos and photos, now
+or scheduled.
 
 > [!IMPORTANT]
 > TikTok reviews the Business Messaging API separately from the app itself. Only
@@ -951,6 +967,12 @@ public, under the comment; AI agents leave comments alone.
 Configure the TikTok app
 </summary>
 
+TikTok takes three kinds of setup: steps in its developer portal, one step
+through its API (the portal has no screen for it), and what OpenBSP sets up on
+its own.
+
+### In the developer portal
+
 1. Create an app in the
    [TikTok API for Business developer portal](https://business-api.tiktok.com/portal)
 2. Copy the following values from the app's basic information:
@@ -965,7 +987,33 @@ Configure the TikTok app
 5. Copy the scopes in the portal's **TikTok account holder authorization URL**
    into `SCOPES` in `supabase/functions/_shared/tiktok.ts`
 
-### The webhooks
+### Through TikTok's API: the domain posts come from
+
+Only publishing needs it. TikTok fetches a post's file only from a domain the
+app verified it owns, and Storage's links are on Supabase's domain. The UI
+([open-bsp-ui](https://github.com/matiasbattocchia/open-bsp-ui), on Cloudflare
+Pages) serves them from its own, `{PUBLIC_URL}/media`, which the functions build
+from the **APP_URL** secret (default `https://web.openbsp.dev`). Verify that
+domain once, or its base domain, which covers its subdomains, with the app's id
+and secret:
+
+1. Register the domain:
+
+   ```bash
+   curl -X POST 'https://business-api.tiktok.com/open_api/v1.3/business/property/add/' \
+     -H 'Content-Type: application/json' \
+     -d '{"app_id": "{TIKTOK_APP_ID}", "secret": "{TIKTOK_APP_SECRET}", "url_property_meta": {"property_type": 1, "url": "{DOMAIN}"}}'
+   ```
+
+   The answer's `signature` (`tiktok-developers-site-verification=…`) is the
+   content of a DNS record.
+
+2. Add a TXT record on the domain with that content, and keep it.
+3. Once the record is published, verify it: the same request to
+   `/business/property/verify/`. A `property_status` of 1 is verified.
+   `GET /business/property/list/?app_id=…&secret=…` lists the app's domains.
+
+### Set up by OpenBSP: the webhooks
 
 TikTok has two webhooks per app, not per account: one for direct messages, one
 for comments. They need no setup: the first account connected points them at

@@ -1,13 +1,20 @@
-# FlyDSL (<span style="color:#2f81f7"><strong>F</strong></span>lexible <span style="color:#2f81f7"><strong>l</strong></span>ayout p<span style="color:#2f81f7"><strong>y</strong></span>thon DSL)
+<div align="center" id="logo">
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ROCm/FlyDSL/main/docs/assets/flydsl_logo_dark.png">
+  <img src="docs/assets/flydsl_logo.png" alt="FlyDSL" width="400">
+</picture>
 
-<div align="center" id="badges">
-
-[![CI](https://github.com/ROCm/FlyDSL/actions/workflows/ci.yaml/badge.svg)](https://github.com/ROCm/FlyDSL/actions/workflows/ci.yaml)
+[![ATOM mono](https://img.shields.io/github/check-runs/ROCm/FlyDSL/main?nameFilter=atom-mono%20unit%20tests&label=ATOM%20mono)](https://github.com/ROCm/FlyDSL/actions/workflows/flydsl.yaml?query=branch%3Amain)
+[![sgl-amd-mono](https://img.shields.io/github/check-runs/ROCm/FlyDSL/main?nameFilter=sgl-amd-mono%20unit%20tests&label=sgl-amd-mono)](https://github.com/ROCm/FlyDSL/actions/workflows/flydsl.yaml?query=branch%3Amain)
 [![Benchmark](https://github.com/ROCm/FlyDSL/actions/workflows/flydsl.yaml/badge.svg)](https://github.com/ROCm/FlyDSL/actions/workflows/flydsl.yaml)
 [![Dashboard](https://img.shields.io/badge/Performance-Dashboard-blue)](https://rocm.github.io/FlyDSL/ci-dashboard/)
 [![Docs](https://img.shields.io/badge/Docs-rocm.github.io%2FFlyDSL-blue)](https://rocm.github.io/FlyDSL)
 
 </div>
+
+--------------------------------------------------------------------------------
+
+## FlyDSL (Flexible layout python DSL)
 
 > A Python DSL and a MLIR stack for authoring high‑performance GPU kernels with explicit layouts and tiling.
 

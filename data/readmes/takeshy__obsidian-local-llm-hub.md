@@ -136,6 +136,8 @@ Streaming chat with your local LLM. Thinking display, file attachments, `@` ment
 
 To discuss a note, type `@` and select it, or enter `[[Note]]` / `[[folder/Note.md]]`. Selecting a file inserts a visible wikilink. Sent chat messages retain the original references, including paths with spaces and multiple files. Only the model request adds type and byte size beside each tool-readable reference; file contents and reading instructions are not added to the displayed message. Manually typed `@folder/Note.md` is also supported (use the full vault-relative path). With Vault tools enabled, references are sent as exact vault-relative paths and the model is instructed to use `read_note` to fetch their contents; this requires a model that supports tool calling. The request includes file type and byte size without reading the body. Avoiding automatic full-file expansion prevents large files from consuming excessive tokens; the model can choose partial reads where supported. With Vault tools disabled, or when using AnythingLLM, the referenced text is included directly instead. References do not appear as attachment chips. To supply a note's text directly regardless of Vault tool settings, use the attachment button. PDF text is extracted when available.
 
+With Ollama, directly attached PDFs contribute their extractable text and images are sent as images. Both remain available for follow-up questions while their original message is in the chat history sent to the model. Scanned pages need a text layer for PDF text extraction.
+
 The header includes an expand/shrink control for the sidebar and a **Save as note** action. Manual exports use `YYYYMMDD-HHmmss_Chat title.md`, contain compact conversation content without history metadata, and overwrite the same chat's export when saved again.
 
 ![Chat with RAG](docs/images/chat_with_rag.png)
@@ -166,23 +168,25 @@ Models with function calling support (Qwen, Llama 3.1+, Mistral) can directly in
 
 For large text files, `read_note` supports inclusive, 1-based `startLine` / `endLine` ranges, for example `{"path":"Notes/Large.md","startLine":100,"endLine":150}`. The result includes the selected range and total line count so the model can request more lines as needed, without sending the entire file to the model. Omitting `startLine` starts at line 1; omitting `endLine` reads to the end. With both omitted, the full text is returned. For PDFs, use `startPage` / `endPage` instead; line and page ranges cannot be combined.
 
-Three modes — **All**, **No Discovery**, **Off** — selectable from the input area.
+Open the Vault menu next to the chat input to choose **All**, **No discovery**, **Read only**, or **Off**.
 
 In **Settings -> Workspace -> LLM vault tool folders**, you can restrict LLM vault tools and LLM-triggered skill workflows to selected vault-relative folders. Leave it empty to allow the whole vault. This setting is separate from the RAG index folders setting and does not restrict RAG, manual attachments, `@note` mentions, MCP tools, or scripts.
 
-The chat input's Vault tool menu controls only the model's built-in Vault tools. **Vault: no discovery** disables `search_notes` and `list_notes`, avoiding slow, token-heavy Vault exploration while keeping direct access to explicitly referenced/current notes. It does not disable RAG; use the separate RAG toggle to control retrieval from the RAG index.
+The selected Vault mode controls the model's built-in Vault tools. **Vault: no discovery** disables `search_notes` and `list_notes`, avoiding slow, token-heavy Vault exploration while keeping direct access to explicitly referenced/current notes. It does not disable RAG; use the separate RAG toggle to control retrieval from the RAG index.
 
-![Tool Settings](docs/images/chat_tool_setting.png)
+<img src="docs/images/vault.png" width="504" alt="Vault menu with the four access modes, read-aloud checkbox and previous message count">
 
 **Vault: read only** allows search and reading while blocking built-in tools that create, edit, delete, or rename files and folders. Select it in the chat Vault tool menu or a slash command. External MCP and skill tools retain their own permissions.
 
 ### MCP Servers
 
+Click **+** in the chat row with the sparkles icon to choose skills and MCP servers. Filter by **All**, **Skills** or **MCP**. Checked items stay enabled when you switch filters.
+
+<img src="docs/images/mcp_skills.png" width="490" alt="Skill and MCP selector with All, Skills and MCP filters and the obsidian-markdown skill checked">
+
 Connect local [MCP](https://modelcontextprotocol.io/) servers to extend the AI with external tools. MCP tools are merged with vault tools and routed via function calling — all running as **local child processes**.
 
 Agent Plugins can contribute stdio MCP servers alongside namespaced skills. A tested plugin-managed server stays disabled normally and is started only for a chat turn where a skill from the same enabled package is active.
-
-![Chat with MCP](docs/images/chat_with_mcp.png)
 
 ### RAG (Local Embeddings)
 

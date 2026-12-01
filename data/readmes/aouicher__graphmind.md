@@ -57,7 +57,7 @@ Download the `.dmg` from [Releases](https://github.com/aouicher/graphmind/releas
 curl -fsSL https://raw.githubusercontent.com/aouicher/graphmind/main/scripts/install.sh | bash
 ```
 
-Then run `graphmind setup` once to configure Claude Code, hooks, and skill.
+The script downloads over https only and checks the binary against the release's `SHA256SUMS` before installing it (a guard against a corrupted or swapped download, not against a compromised release). Then run `graphmind setup` once to configure Claude Code, hooks, and skill.
 
 ### Homebrew (macOS/Linux)
 
@@ -244,6 +244,20 @@ Built-in intelligence:
 - **Cache deduplication** — identical searches within 3 minutes are skipped (0 tokens cost)
 - **Pattern extraction** — extracts meaningful search terms from grep, find, fd, rg commands and Agent prompts
 
+**Optional prompt guard.** Claude Code runs `UserPromptSubmit` hooks side by side, so a guard hook that blocks a prompt (secrets, names that must not leave the machine) doesn't stop the graphmind hook, and its code search sends the prompt's words to the embedding provider. To make the graphmind hook skip such prompts, put an executable at `~/.graphmind/prompt-guard` (consulted in graphmind-registered projects only):
+- It gets the hook's input (JSON) on stdin.
+- Printing `{"decision":"block"}` on stdout skips the prompt: no memories, no code search. Empty output allows it.
+- A non-zero exit, output that isn't valid JSON, `{"continue":false}`, or a file that isn't executable also skips the prompt.
+- Keep it fast: the hook's 30 s limit is the only timeout. Its stderr is discarded.
+- If the same script is also registered as your own `UserPromptSubmit` hook, it runs twice per prompt.
+
+```bash
+#!/bin/sh
+# ~/.graphmind/prompt-guard (chmod +x)
+grep -qiE 'BEGIN [A-Z ]*PRIVATE KEY|api[_-]?key' && echo '{"decision":"block"}'
+exit 0
+```
+
 #### Claude Code skill
 
 ```bash
@@ -285,6 +299,13 @@ conventions, bugs) is shared by all of them: it is repo-wide knowledge.
 - **Nested worktrees**: checkouts inside the main one — Claude Code's
   `.claude/worktrees/<name>` — resolve to themselves, never to the main
   checkout's graph.
+- **Opting a repo out**: `graphmind link-worktrees off` (in the repo, or
+  `--slug <project>`) stops new worktrees of that repo being registered, so
+  nothing of theirs is built or embedded; `on` turns it back on and
+  `graphmind link-worktrees` prints the setting. It is repo-wide and leaves
+  worktrees registered before in place (`graphmind unregister <slug>` drops
+  one). In an opted-out worktree, graphmind commands, MCP tools and the Claude
+  Code hooks find no project, so they give no memory or code context there.
 - **Fast first build**: a new worktree's graph is copied from the main
   checkout's, then updated incrementally in the background. Only the files
   that differ between the two checkouts get parsed.
@@ -642,7 +663,7 @@ graphmind exposes 27 tools via MCP (Model Context Protocol):
 | `gm_search` | Hybrid search (FTS + semantic + graph) |
 | `gm_listeners` | Find event listeners by event name |
 | `gm_outline` | Hierarchical file structure with qualified names |
-| `gm_file` | Raw source content of a file |
+| `gm_file` | Raw source content of a file, in pages of about 10k tokens (`offset`/`limit` for line ranges, `column` inside a very long line) |
 | `gm_who_calls_chain` | Transitive caller chain (BFS) |
 | `gm_dead_code` | Find symbols with no incoming edges |
 | `gm_export` | Export subgraph as Mermaid/DOT |

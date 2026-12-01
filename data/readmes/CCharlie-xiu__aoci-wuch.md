@@ -112,7 +112,9 @@ Details: [`follow/update-skills.md`](follow/update-skills.md).
 - Site: [https://skill.wuch-ai.net](https://skill.wuch-ai.net/)
 - Auth / PRO: [https://skill.wuch-ai.net/auth.html](https://skill.wuch-ai.net/auth.html)
 - Repo: [https://github.com/CCharlie-xiu/aoci-wuch](https://github.com/CCharlie-xiu/aoci-wuch)
-- Related product: [wuch-ai](https://github.com/CCharlie-xiu/wuch-ai) · [https://wuch-ai.net](https://wuch-ai.net)
+- Related products:
+  - [wuch-ai](https://github.com/CCharlie-xiu/wuch-ai) · [https://wuch-ai.net](https://wuch-ai.net) — natural-language UI canvas
+  - [Git Cockpit](https://github.com/CCharlie-xiu/git-cockpit) · [product page](https://ccharlie-xiu.github.io/git-cockpit/) — local-repo battle map for macOS
 - Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Security: [SECURITY.md](SECURITY.md)
 - Contact: [1453346832@qq.com](mailto:1453346832@qq.com) · [chouxiucheng@gmail.com](mailto:chouxiucheng@gmail.com)

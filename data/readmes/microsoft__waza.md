@@ -17,24 +17,32 @@ Function key in the browser. See [scope, privacy, and integration handoff](site/
 → [CI regression gates](site/src/content/docs/guides/ci-cd.mdx).
 Mock success checks the harness, not agent quality or live service safety.
 
-**Version boundary (November 21, 2026):** the published standalone CLI is
-`v0.42.0` ([release](https://github.com/microsoft/waza/releases/tag/v0.42.0)). Scenario authoring, preflight, selected-file evidence,
+**Version boundary (November 30, 2026):** the latest published standalone CLI is
+`v0.42.1` ([release](https://github.com/microsoft/waza/releases/tag/v0.42.1),
+tag `9375fbd6e56d723da9a23adc1a67a20a99ba06b0`). Scenario authoring, preflight, selected-file evidence,
 assurance profiles, controlled release policies, recorded reliability, and the
 opt-in dashboard Lab were introduced in `v0.39.0` and remain included.
 Install the published binary or run `waza update`; a source build is optional.
 Platform, explicit opt-in, evidence, and paid-call restrictions still apply. See the
 [feature/platform matrix](site/src/content/docs/reference/releases.mdx#feature-availability).
 
-**v0.42.0 adds** execution
-provenance, component inventories, post-run telemetry, resource-budget and
-isolation contracts, portable external adapters, and an operator assurance
-package. It also includes opt-out product usage telemetry and evaluation fixes.
-Read the [v0.42.0 release notes and migration limits](https://microsoft.github.io/waza/releases/v0-42-0/),
-[changelog](CHANGELOG.md#0420---2026-11-21) and
+**v0.42.1 adds** task-generation and scaffold fixes, corrected token-format
+errors, scaffolded trigger reporting, release-pinned generated CI, and the
+Copilot SDK v2 migration with its protocol-4 and optional billing-field
+compatibility limits. Read the
+[v0.42.1 release notes and migration limits](https://microsoft.github.io/waza/releases/v0-42-1/),
+[changelog](CHANGELOG.md#0421---2026-11-30) and
 [release reference](site/src/content/docs/reference/releases.mdx).
+Publication of the standalone CLI does not publish the separately versioned
+azd extension or update its registry; those remain independent release steps.
+
+**v0.42.0 added** execution provenance, component inventories, post-run
+telemetry, resource-budget and isolation contracts, portable external adapters,
+and an operator assurance package. It also includes opt-out product usage
+telemetry and evaluation fixes. Read the
+[v0.42.0 release notes and migration limits](https://microsoft.github.io/waza/releases/v0-42-0/).
 Native sandbox providers (#544/#545) are not included; local signing and host
-capabilities retain explicit unavailable states. Extension registry availability
-follows the separate registry-sync pull request.
+capabilities retain explicit unavailable states.
 
 Released in v0.41.0, the [logical execution-attempt embedding API](docs/EXECUTION_ATTEMPTS.md)
 adds immutable reservations and explicit verified reuse without changing
@@ -112,21 +120,21 @@ Requires Go 1.26+, Git LFS, Make, Node.js 22.23.4+ on the 22.x line or Node.js 2
 Note: due to the use of LFS artifacts you cannot install waza using `go install`. To install waza outside of a normal release, clone the repository:
 
 ```bash
-git clone --branch v0.42.0 https://github.com/microsoft/waza.git
+git clone --branch v0.42.1 https://github.com/microsoft/waza.git
 cd waza
 
 # ensure git LFS-based artifacts are available (for embedded copilot binaries)
 git lfs install
 git lfs pull
 
-make build VERSION=0.42.0
+make build VERSION=0.42.1
 ./waza <waza command line>
 ```
 
-The `v0.42.0` tag carries `0.42.0` in `version.txt` and `extension.yaml`,
+The `v0.42.1` tag carries `0.42.1` in `version.txt` and `extension.yaml`,
 unlike the historical v0.40.1 tags. The previous verified `v0.41.0` tag resolves
 to `d537bf00d4d442a1935ceba2fbc664b9ccb497b2`.
-`make build` defaults to `VERSION=0.0.0-dev`, so pass `VERSION=0.42.0` explicitly
+`make build` defaults to `VERSION=0.0.0-dev`, so pass `VERSION=0.42.1` explicitly
 when building this tag. Official release builds inject the version from the
 tag with linker flags. A locally stamped binary is not a verified release asset,
 and does not prove extension registry synchronization.
@@ -151,13 +159,21 @@ azd waza --help
 The extension has its own version and artifact history; a command prefix does
 not establish parity with standalone main. Check `azd waza --version` and
 `azd waza --help` before following examples. The registry currently lists
-through `0.42.0`, matching the
-[separately published v0.42.0 extension](https://github.com/microsoft/waza/releases/tag/azd-ext-microsoft-azd-waza_0.42.0).
-The source URL above follows `main`. The v0.42.0 registry update is tracked in
+through `0.42.1`, matching the
+[separately published v0.42.1 extension](https://github.com/microsoft/waza/releases/tag/azd-ext-microsoft-azd-waza_0.42.1).
+The source URL above follows `main`. The v0.42.1 registry update is tracked in
+[release-sync PR #1137](https://github.com/microsoft/waza/pull/1137).
+The previous v0.42.0 registry update is tracked in
 [release-sync PR #1104](https://github.com/microsoft/waza/pull/1104).
 The registry's six URLs and SHA-256 values match the published archives; this
 does not prove execution on all platforms. Publication and registry
 synchronization are separate gates; check the installed version.
+
+The [v0.42.1 hotfix candidate](site/src/content/docs/releases/v0-42-1.mdx)
+addresses dogfood reports around task generation, explicit scaffold destinations,
+token formats, trigger reports and generated CI. The
+[repository blog post](docs/blog/v0.42.1-hotfix.md) explains the upgrade
+considerations. It is not yet a publication record.
 For supported commands, for example:
 
 ```bash
@@ -616,6 +632,8 @@ Inspect eval setup **offline and agent-free** before execution:
 waza preflight eval.yaml
 waza preflight eval.yaml --format json > preflight.json
 waza preflight eval.yaml --strict
+waza preflight --workspace
+waza preflight --workspace --evals-dir evals --eval-file eval.yaml
 ```
 
 Checks schemas, discovered task IDs, local resources/instructions, grader
@@ -624,6 +642,39 @@ and static executor capabilities. It does not initialize an engine, execute
 graders/hooks, launch subprocesses or mock/live servers, fetch dependencies, or
 contact services (including update checks). Credentials and external resulting
 state remain unresolved.
+`--workspace` discovers each skill and resolves its evaluation using the
+project's configured paths, native layout conventions, and filename precedence.
+It also inspects target-free evaluations, such as scenarios, stored directly
+in the evaluations directory or one of its immediate subdirectories.
+Relative configured paths resolve from the project configuration directory;
+`--skills-dir`, `--evals-dir`, and `--eval-file` override the corresponding
+settings in workspace mode. `--skills-dir` also selects the root used to inspect
+required skills when discovery is enabled and no eval-level directories are
+specified; it does not change the configuration used by a later `waza run`.
+If neither skills nor evals are discovered, workspace preflight exits 2 with
+`workspace.empty` and the discovery root. JSON mode writes an empty report
+array to stdout and the structured diagnostic to stderr. A discovered skill
+without an eval retains the empty-report success behavior.
+Implicit `.github/skills` discovery starts at the invocation directory, not
+the configuration root. When a nested invocation would miss a skill candidate
+in the configuration root's `.github/skills`, preflight exits 2 and names that
+root; run from the project root or preflight an explicit eval. Empty directories
+and unrelated resources do not trigger this error.
+Workspace preflight exits 2 for unavailable symlinks encountered during
+discovery rather than reporting an empty inventory. Configured eval filenames
+take precedence over `eval.yaml`; an unselected dangling fallback is ignored,
+including in child suites. Native workspace discovery
+does not follow symlinked skill-scan roots or skill directories; preflight
+reports those unsupported paths. Resolvable resource links without discoverable
+skills and resolvable eval symlinks remain supported. On a discovery error,
+reports for independently discovered evaluations still appear on stdout; the
+error appears on stderr.
+During workspace discovery, linked-directory probes inspect definition
+metadata without reading it. On supported Unix hosts, Waza requests a
+nonblocking open and checks the opened definition is regular. Windows and
+other hosts cannot guarantee a nonblocking open if a path is replaced
+concurrently. These checks do not authenticate paths, guarantee stable
+content, or protect later skill loads.
 Eager schema matchers are guarded before decoding; external schema prerequisites
 remain unresolved and leave the affected inventory incomplete.
 This also covers grader schema files and MCP tool input schemas encountered
@@ -683,6 +734,18 @@ child processes.
 
 Initialize a waza project workspace with separated `skills/` and `evals/` directories. Idempotent — creates only missing files.
 
+When generating a workflow, existing `.waza.yaml` skill and eval paths take
+precedence over discovery; symlinks in those paths must be relative and stay
+inside the project. A symlinked skills root, including an in-project relative
+link, causes generated CI preflight to exit 2; use a regular directory.
+On Windows,
+macOS, and Linux, project and missing-eval
+scaffold writes use a rooted handle to reject symlink escapes; filesystem mounts
+and the separate `new skill` flow are not constrained by this. A failed scaffold
+can leave partial output. In-project eval roots get a `.gitkeep` even when
+populated; commit it (unignore or force-add it if necessary) unless another
+tracked file preserves the directory.
+
 | Flag | Description |
 |------|-------------|
 | `--no-skill` | Skip the first-skill creation prompt |
@@ -690,9 +753,15 @@ Initialize a waza project workspace with separated `skills/` and `evals/` direct
 Creates:
 - `skills/` — Skill definitions directory
 - `evals/` — Evaluation suites directory
-- `.github/workflows/eval.yml` — CI/CD pipeline for running evals on PR
+- `.github/workflows/eval.yml` — CI/CD pipeline for offline preflight on PRs
 - `.gitignore` — Waza-specific exclusions
 - `README.md` — Getting started guide for your project
+
+Before enabling generated live CI, review the
+[credential and artifact warning](https://microsoft.github.io/waza/guides/ci-cd/):
+eval code inherits the Copilot credential, and uploaded results are not
+secret-redacted. Create and verify the protected `waza-agent` environment before
+adding its secret; the workflow's ref condition does not configure that protection.
 
 **Example:**
 ```bash
@@ -838,7 +907,7 @@ Run a prompt through Copilot and generate a task YAML with inferred validators b
 | `--tags <a,b,...>` | Comma-separated tags to attach to the generated task |
 | `--timeout <duration>` | Max time for prompt execution (default: `5m`) |
 | `--overwrite` | Overwrite the output task file if it already exists |
-| `--root <dir>` | Root directory used for skill discovery (default: `.`) |
+| `--root <dir>` | Root directory used for skill discovery (default: `.`). `.waza.yaml` is still located from the working directory, and its configured skill paths stay relative to that file. |
 
 **Example:**
 ```bash
@@ -1932,71 +2001,4 @@ mcp_mocks:
               issues: []
 
 graders:
-  - ref: github.com/waza-evals/fact#factuality@v1.0.0
-    name: factuality_strict
-    weight: 2.0
-    config:
-      threshold: 0.9
-
-  - type: text
-    name: pattern_check
-    config:
-      regex_match: ["\\d+ tests passed"]
-
-  - type: behavior
-    name: efficiency
-    config:
-      max_tool_calls: 20
-      max_duration_ms: 300000
-
-  - type: action_sequence
-    name: workflow_check
-    config:
-      matching_mode: in_order_match
-      expected_actions: ["bash", "edit", "report_progress"]
-
-# Task definitions: glob patterns or CSV dataset
-tasks:
-  - "tasks/*.yaml"
-
-# Optional: Generate tasks from CSV dataset
-# tasks_from: ./test-cases.csv
-# range: [1, 10]  # Include 1-based data rows 1-10 (header excluded)
-```
-
-Pin `reasoning_effort` and `judge_reasoning_effort` to `low`, `medium`, `high`, `xhigh`, or `max` when benchmarking model-and-effort combinations. Both settings require `executor: copilot-sdk`. Omit either setting to preserve the Copilot SDK/model default. A `prompt` grader can override the judge default with `graders[].config.reasoning_effort`, including task/checkpoint graders and graders with `continue_session: true`, which resume the task session with the overridden or default judge effort. Agent effort remains eval-level, not per-task.
-
-With explicit effort, choose a concrete model from `waza models`. Waza checks the runtime's supported-effort metadata before creating or resuming hosted Copilot sessions; unknown models, unavailable metadata, and unsupported efforts produce actionable errors instead of silently using a different effort. Custom-provider efforts are forwarded directly because the hosted catalog does not describe those models. Result setup metadata and cache keys include both eval-level effort settings; regrading replaces the judge effort, including clearing a previously pinned value when omitted.
-
-`schemaVersion` uses `MAJOR.MINOR` format. Missing versions in legacy eval/result inputs continue to default to `1.4`; task YAML has no independent version field. Evaluations and regrades from current source emit results `1.9`, separately from their input version; published v0.39.1 writes `1.7`. Readers preserve historical declared versions and do not invent absent reliability metadata. Legacy readers allow same-major minor additions with warnings for unknown fields, but reject different majors with a hint to run `waza migrate <file>`.
-
-Standalone v0.40.0 writes results `1.8`; this does not change legacy eval/result
-reader defaults, task YAML, or the independent runner request/terminal version `1.0`.
-
-Scenario-bearing **evals only** explicitly select `schemaVersion: "2.0"` and
-`scenario: <workflow-name>`. Only this exact scenario version is supported;
-older executables reject it before running. Results and tasks remain `1.x`,
-so existing result readers and the dashboard keep working. Optional `skill:`
-retains existing skill/custom-agent context and discovery precedence. Without
-a target or explicit skill directories, scenarios disable ambient skill loading.
-Disabling the last eval-level directory also leaves target-free discovery disabled.
-Whitespace-only optional `skill` values do not opt into workspace-default or
-ambient discovery. Scenario `required_skills` checks search enabled directories
-only; disabled paths, `["*"]` or `none` cannot satisfy a required skill.
-An explicit empty task `skill_directories: []` disables discovery for that task;
-`--no-skills` overrides every task. Legacy suites keep their existing defaults.
-Native YAML/JSON parsing checks whether `scenario` is present: null, non-string
-values and blank strings are rejected. This intentionally corrects earlier
-versionless/`1.x` null acceptance and numeric/boolean coercion. Remove the field
-for legacy behavior, or provide a nonblank string with exact `2.0` for a scenario;
-truly absent scenario fields retain legacy defaults.
-Legacy JSON-schema authoring requires `skill` when `scenario` is absent.
-The historical native loader/model validation used by `waza run` is not full
-JSON-schema validation: legacy default/`1.0`-`1.4` data can still load without
-a target and retain existing discovery behavior. That compatibility is not
-a recommended authoring workflow; use a named legacy target or scenario `2.0`.
-Schema `skill` uses a length-only constraint, so whitespace passes that check
-but is not a meaningful target. JSON-RPC `eval.validate` reports schema errors;
-separate preflight checks are not a universal runtime target-enforcement gate.
-Scenario `2.0` requires a nonblank `scenario` and may omit `skill`.
-Scenario `2.0` bypasses result cachi
+  - ref: github.com/

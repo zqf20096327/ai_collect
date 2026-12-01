@@ -1781,6 +1781,93 @@ Let's get started: [What metrics matter for a production voice agent?](https://o
 
 ---
 
+## How do you debug a bad voice agent call with traces and recordings?
+
+In this blog, we will learn about how to debug a bad voice agent call with traces and recordings. We will also see what makes a call bad, what a recording and a trace are, what we must save at each step and how to add it in code, how to line up the recording with the trace, how to find the real cause of common bad calls, and how to turn a bad call into a test so that it does not happen again.
+
+We will cover the following:
+
+- What is a bad voice agent call?
+- Why is debugging a voice agent hard?
+- What is a call recording?
+- What is a trace?
+- What must we save in each step?
+- How do we add tracing in code?
+- How do we line up the recording with the trace?
+- Step-by-step debugging of a bad call
+- Common bad calls and what the trace shows
+- Turning a bad call into a test
+
+Let's get started: [How do you debug a bad voice agent call with traces and recordings?](https://outcomeschool.com/blog/debugging-voice-agent-calls)
+
+---
+
+## How do guardrails keep a voice agent safe on live calls?
+
+In this blog, we will learn about how guardrails keep a voice agent safe on live calls. We will also see why a live call is harder to protect than a chat, where the guardrails sit in the voice pipeline, how input, output, and action guardrails work, how they stay fast enough for a real conversation, and what the agent does when a guardrail stops something.
+
+We will cover the following:
+
+- What are guardrails in a voice agent?
+- Why is a live call harder to protect?
+- Where do guardrails sit in the voice pipeline?
+- Input guardrails
+- Output guardrails
+- Action guardrails
+- How do guardrails stay fast?
+- What happens when a guardrail stops something?
+- Guardrails in code
+
+Let's get started: [How do guardrails keep a voice agent safe on live calls?](https://outcomeschool.com/blog/voice-agent-guardrails)
+
+---
+
+## How do you scale a voice AI agent to thousands of concurrent calls?
+
+In this blog, we will learn about how we scale a voice AI agent to thousands of concurrent calls. We will also see why a voice call is different from a normal web request, how one worker handles a few calls, how a dispatcher sends each new call to the right worker, how we add and remove workers without dropping live calls, why the STT, LLM, and TTS services often become the limit, and how we test the whole system before real users arrive.
+
+We will cover the following:
+
+- What are concurrent calls?
+- Why is a voice call different from a web request?
+- The building block: a worker
+- How many calls can one worker handle?
+- The dispatcher: sending each call to the right worker
+- Scaling the workers up and down
+- Removing a worker without dropping live calls
+- The limits of STT, LLM, and TTS
+- Phone lines also have a limit
+- Keeping the call state outside the worker
+- Running in more than one region
+- Load testing before real users arrive
+
+Let's get started: [How do you scale a voice AI agent to thousands of concurrent calls?](https://outcomeschool.com/blog/scaling-voice-agents)
+
+---
+
+## What drives the cost per minute of a voice AI agent?
+
+In this blog, we will learn about what drives the cost per minute of a voice AI agent. We will also see how a voice AI agent handles one call, how the five parts are charged and added up for one minute, why a longer call costs more per minute, which hidden things add to the bill, how speech-to-speech models are charged, and how to reduce the cost per minute.
+
+We will cover the following:
+
+- What is the cost per minute of a voice AI agent?
+- How does a voice AI agent handle a call?
+- Cost 1: The phone line
+- Cost 2: Speech-to-Text
+- Cost 3: The LLM
+- Cost 4: Text-to-Speech
+- Cost 5: Orchestration and hosting
+- How much does one minute cost?
+- Why does a longer call cost more per minute?
+- The hidden drivers of cost
+- What about speech-to-speech models?
+- How to reduce the cost per minute
+
+Let's get started: [What drives the cost per minute of a voice AI agent?](https://outcomeschool.com/blog/voice-agent-cost-per-minute)
+
+---
+
 ## More blogs and videos coming soon!
 
 ### License

@@ -26,7 +26,7 @@ it can run in the background to take work off your plate. Built on
 - **Goals**: tracks each user's goals and works in the background to advance them
 - **Dreaming**: runs a nightly job to clean up and consolidate memory
 - **Playbooks**: give it the workflows and organizational knowledge you want your team to adopt
-- **Watch mode**: reads every message in channels and speaks up only when it can help
+- **Channel threads**: @mention it in a channel and it follows that thread, speaking up only when it can help
 - **Background work**: runs research and review subagents asynchronously
 - **Integrations**: uses LangSmith Tool Gateway to access tools such as Gmail, GitHub, Slack, and Linear
 - **Browser use**: interacts with websites through a browser
@@ -404,8 +404,8 @@ succeeds using the caller’s connected account (or the public documentation ser
 deployment. The LangSmith key authenticates deployment; the hosted runtime manages its own
 platform authentication. You do not need to keep the terminal running after deployment.
 
-Once DMs work, add the bot to a channel if you want shared conversations. This template uses
-watch mode there: it reads messages and stays quiet when it has nothing useful to add.
+Once DMs work, add the bot to a channel if you want shared conversations. @mention it to
+start; it then follows that thread and stays quiet when it has nothing useful to add.
 
 ## Model options
 
@@ -525,7 +525,7 @@ another key for this walkthrough.
 | "After every meeting, send me an action item summary" | Summarizes action items from available meeting notes or transcripts and sends them to you. |
 | `!clear` | Forgets everything about you and cancels your schedules. |
 
-Add it to a channel and it stays quiet unless it can help. Mention it to ask directly.
+Add it to a channel and @mention it to start a thread. It follows the thread and stays quiet unless it can help.
 
 **Fun Slack reactions:** The built-in Slack connection includes an emoji search tool.
 Connect Slack and add its emoji search and reaction tools to your kit so your agent can

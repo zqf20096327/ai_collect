@@ -39,7 +39,7 @@
 </p>
 
 <p align="center">
-  <a href="README.zh.md">中文</a> · <a href="#built-in-modes">Modes</a> · <a href="#getting-started">Getting started</a> · <a href="#projects-30">Projects</a>
+  <a href="README.zh.md">中文</a> · <a href="#built-in-modes">Modes</a> · <a href="#getting-started">Getting started</a> · <a href="#projects-30">Projects</a> · <a href="#pneuma-base">Pneuma Base</a>
 </p>
 
 <p align="center">
@@ -61,6 +61,21 @@ When humans and code agents co-create content, they need more than a chat window
 | **Continuous Learning** | Persistent preferences carry your aesthetics, collaboration style and mode habits across sessions. Evolution Agent proposes evidence-backed additions and removals to skill guidance for your review |
 | **Distribution** | Build custom modes with AI via Mode Maker, publish to the marketplace, share with `pneuma mode add` |
 
+## Pneuma Base
+
+**Pneuma Base is our pick for the best place to keep the things your agents make.** For *Letters from the Moon*, Codex made a six-slide exhibition pitch, two websites and three looping animations across four Skills sessions. In Base they share one project folder. A week later you can find the slide you want to change, see who made it and pick up the conversation that produced it.
+
+1. **Choose what to collect.** In Base, open **Settings → Pneuma Skills**. Follow a project to collect its existing work and new sessions, or pick a single session. Each library starts with collection off.
+2. **Browse the work in place.** Select the pitch to flip through all six slides. Select a website to switch between the two sites and their pages, or select the animation set to play each loop.
+
+![Pneuma Base showing the exhibition project and an archived slide, with the control for reopening the original Skills session](docs/images/base-project-preview.webp)
+
+3. **Go from a slide back to its authoring session.** Hover over the toolbar icons. **Continue in Pneuma Skills** reopens the deck in its original session. For a Codex-backed work with a recorded thread, **Open the original conversation in Codex** takes you to that conversation. Edits saved in Skills are collected while the Base library is open.
+
+![The exhibition deck reopened in its original Pneuma Skills session with Codex](docs/images/skills-original-session.webp)
+
+[Get Pneuma Base on GitHub](https://github.com/pandazki/pneuma-base)
+
 ## Built-in Modes
 
 | Mode | What it does |
@@ -72,7 +87,7 @@ When humans and code agents co-create content, they need more than a chat window
 | **doc** | Markdown documents with live preview — the simplest mode, a minimal example of the mode system |
 | **draw** | Diagrams and visual thinking on an [Excalidraw](https://excalidraw.com) canvas |
 | **diagram** | Professional [draw.io](https://www.drawio.com) diagrams — flowcharts, architecture, UML, ER, with streaming render and sketch style |
-| **illustrate** | AI illustration studio — generate and curate visual assets on a row-based canvas with content sets |
+| **illustrate** | AI illustration studio — generate and curate images on a row-based canvas, or compare mascot candidates with consistent framing |
 | **brand** | Brand visual systems — define identity rules, core assets (including scalable SVG icon sets and simple marks) and representative application examples; export a paginated PDF or PNG brand book, share or deploy it for downstream makers |
 | **remotion** | Code-driven video composition on [Remotion](https://www.remotion.dev) — live preview, frame-perfect animation, MP4/WebM export via WebCodecs |
 | **gridboard** | Interactive dashboards — draggable tile grid on a fixed canvas, JIT-compiled React tiles via `defineTile()`, agent-driven redesign on resize |
@@ -115,6 +130,8 @@ Prefer to set things up by hand? The Create Project dialog's chevron menu offers
 Session windows and browser tabs display the current session title and project name; detached chat windows are marked “Chat”. Titles refresh after refinements or renames, preserving manually chosen names.
 
 Viewer links that open a new window use your system browser, including local preview URLs. Session, project, and export controls keep their desktop windows; closing a preview link does not stop the conversation.
+
+A `pneuma://session/<key>.<createdAt>` link opens its registered Skills session on this computer. If the session is running, its window comes to the front. [Session link format](docs/reference/project-guide.md#desktop-window-navigation)
 
 Download the latest release for your platform:
 

@@ -89,6 +89,17 @@ On startup, the Agent safely checks `.env` readiness (`--check-env`), reads your
 | **Mode A · Direct-Design** | Brief/document + optional background template | Skip full-slide blueprint → plan layout → generate component sheets → assemble PPTX → render QA | Fast everyday decks, architecture slides, KPI reports |
 | **Mode B · Master Blueprint-Replica** | Brief + optional style refs / reference PPTX, or existing flat slide | Generate 1–2 editorial full-slide blueprints first via `generate_blueprint.py` (with template lock & photo slot avoidance) to approve taste → split & extract components → reconstruct 1:1 in native PPTX with image slots → render QA | Executive keynotes, editorial layouts, converting flat AI decks into editable PPTX |
 
+### Interactive Blueprint Canvas Studio (`canvas_studio.py` · Annotate & 1-Click Copy to Agent)
+
+Right after **Mode B** generates full-slide blueprints, launch the built-in zero-dependency frosted-glass local canvas (`canvas_studio.py`):
+- **Visual markup instead of vague text prompts**: Draw numbered annotation boxes (`① ② ③`), smooth freehand brush loops, directional arrows, direct text/image overlays, or eyedropper cover patches — with smart direct drag/resize in place.
+- **1-click Copy to Clipboard for Agent**: Click the bottom-right **"Copy Annotated Slide to Agent"** button (`Ctrl+Shift+C`) to place the full-resolution marked-up PNG straight onto the OS clipboard (native Browser Clipboard API + Windows/macOS/Linux server-side fallback), then hit `Ctrl+V` / `⌘V` directly in your Agent chat box.
+- **In-page refinement & rollback**: Optionally trigger dual-image visual-guided refinement via `edit_blueprint.py`, inspect edits with a Before/After compare slider, or roll back to any previous version in one click.
+
+<p align="center">
+  <img src="docs/assets/canvas-studio.jpg" alt="SlideForge Canvas: interactive blueprint annotation studio" width="1160" />
+</p>
+
 ### End-to-end photo & illustration slots (`slots` → `add_image_slot`)
 
 For real photos, product screenshots, certificates, or custom illustrations that should never be hallucinated by an image model:

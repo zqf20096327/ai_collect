@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/codeleveler-app-icon.svg" width="88" alt="CodeLeveler logo">
+  <img src="assets/brand/codeleveler-app-icon-512.png" width="88" alt="CodeLeveler logo">
 </p>
 
 <h1 align="center">CodeLeveler</h1>
@@ -8,6 +8,10 @@
 <p align="center"><a href="README.zh-CN.md">中文</a> · <a href="LICENSE-APACHE">Apache 2.0</a></p>
 
 CodeLeveler reads code, edits files, and runs tests in your local workspace. Inspect tool output and diffs in the terminal, reopen a session later, or run a task directly from the CLI. Choose BigModel, DeepSeek, Moonshot/Kimi, OpenAI, Anthropic, or another OpenAI-compatible provider.
+
+## Product quality goals
+
+CodeLeveler pursues four long-term qualities together: **reliability** (execution, state, persistence and delivery evidence match the facts), **continuity** (conversations, tasks, context, memory and capabilities flow naturally), **autonomy** (the model understands, plans, discovers capabilities and finishes work on its own) and **efficiency** (less wasted work without lowering quality, security or context completeness). The model owns semantic understanding and execution decisions; the harness provides a reliable environment for facts, permissions, security and persistence. See [Product quality goals](docs/PRODUCT_QUALITY.md) for the full definition and acceptance dimensions.
 
 ## Install
 

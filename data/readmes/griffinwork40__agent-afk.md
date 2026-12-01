@@ -1,8 +1,10 @@
 # Agent AFK
 
-**Start a task and walk away.** AFK builds the feature, verifies its own work, and texts you when it's done. You come back to a receipt of every step, every decision, and what's waiting on you.
+**This is an autonomous coding agent.** I built this because I was frustrated with Claude and all of the mainstream AI agents. Agent AFK allows you to achieve things you don't actually know how to do. This has been proven quite a few times at this point. You have to actually **want** this in your life, or at least be curious in order to try it.
 
-Open source. Runs locally. Works with any model provider, including local models. Your keys, your machine, your rules.
+**Start a task and walk away.** AFK builds the feature, verifies its own work, and can text you when it's done. You come back to a receipt of every step, every decision, and what's waiting on you.
+
+Open source. Runs locally. Works with any subscription, any model provider, including local models. Your keys, your machine, your rules.
 
 [![npm version](https://img.shields.io/npm/v/agent-afk.svg)](https://www.npmjs.com/package/agent-afk)
 [![CI](https://github.com/griffinwork40/agent-afk/actions/workflows/ci.yml/badge.svg)](https://github.com/griffinwork40/agent-afk/actions/workflows/ci.yml)
@@ -21,22 +23,12 @@ Open source. Runs locally. Works with any model provider, including local models
 
 ```bash
 npm install -g agent-afk    # Node 22.22.2–22.x, 24.15–24.x, or 26+ (23.x and 25.x excluded)
-afk login                   # authenticate (auto-detects Claude Code / Codex creds)
-afk chat "hello"            # first real conversation
-```
-
-Never used a terminal? Start here: [docs.agentafk.com/terminal-basics](https://docs.agentafk.com/terminal-basics)
-
-Optional next steps:
-
-```bash
-afk doctor
-
-# Preview a behaviour change before applying it
-afk whatif --append "Always ask a clarifying question before using tools." --verify
+afk                   # start the program (auto-detects Claude Code / Codex account if already logged in. If not, DO THAT FIRST ;))
 ```
 
 That's it. You're in.
+
+Never used a terminal? Start here: [docs.agentafk.com/terminal-basics](https://docs.agentafk.com/terminal-basics)
 
 **Using pnpm?** `pnpm add -g agent-afk` works, but pnpm 10 and later block build scripts by default and skips `postinstall` (with an easy-to-miss warning — see [#2199](https://github.com/griffinwork40/agent-afk/issues/2199)). Run `pnpm approve-builds -g` after install to approve the hook, or use `npm install -g agent-afk` instead. If an `afk daemon` is already running and pnpm skipped the hook, restart it manually with `afk service restart daemon` — on macOS the hook restarts the daemon automatically when it runs, but on Linux you must always run this command after an upgrade even when the hook ran. If you have a manually-started Telegram bot, also run `afk telegram restart`.
 

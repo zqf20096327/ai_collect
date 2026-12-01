@@ -7,7 +7,8 @@
 <p align="center">
   <b>Forgot the command? Just ask.</b><br>
   A Linux command assistant that runs on your own machine:<br>
-  no Ollama, no Docker, no root, no API key, no cloud, no account.
+  no Ollama, no Docker, no root, no API key, no cloud, no account.<br>
+  With an optional offline cybersecurity version — <b>lxask sec</b>, a curated 177-tool security catalogue, one <code>--install</code> away.
 </p>
 
 <p align="center">
@@ -15,6 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence"></a>
   <a href="docs/install.md#platforms"><img src="https://img.shields.io/badge/linux-x86__64%20%7C%20arm64-lightgrey" alt="Linux x86_64 and arm64"></a>
   <img src="https://img.shields.io/badge/after%20install-no%20network-brightgreen" alt="no network after installing">
+  <img src="https://img.shields.io/badge/cybersecurity-lxask%20sec%20(opt--in)-red" alt="optional cybersecurity assistant: lxask sec">
   <a href="https://huggingface.co/arxhr007/lxask"><img src="https://img.shields.io/badge/%F0%9F%A4%97-model%20on%20Hugging%20Face-yellow" alt="model on Hugging Face"></a>
 </p>
 
@@ -42,6 +44,7 @@ $ du -h --max-depth=1 . | sort -hr
 - ✅ **Checks its own work.** Commands are checked against the man pages and tldr and parsed for shell syntax, then — where there is enough to go wrong — looked at once more against the docs they were written from. The checks flag undocumented parts and known mistakes; passing them does not prove a command will work or do what you meant ([what it can't tell you](docs/how-it-works.md#what-the-check-cannot-tell-you)).
 - ⌨️ **Right on your prompt.** Type what you want, press **Ctrl+G**, and the line becomes the command.
 - 💾 **Runs on very little RAM.** About 1.3 GB at its peak, measured while answering questions.
+- 🛡️ **A cybersecurity version, if you want it.** `lxask sec` uses the same offline model. `lxask sec --install` adds about 310 KiB of tool documentation, not the tools themselves.
 
 ## Quick start
 
@@ -50,6 +53,14 @@ curl -fsSLO https://github.com/arxhr007/lxask/releases/latest/download/install.s
 sh install.sh                                   # about 1.1 GB, once; no root needed
 
 lxask "find files bigger than 1GB in my home folder"
+```
+
+For cybersecurity work only, add the optional security catalogue (about 310 KiB;
+everyone else needs nothing more):
+
+```sh
+lxask sec --install
+lxask sec "scan my network for open ports"
 ```
 
 With Nix instead: `nix run github:arxhr007/lxask -- "…"` tries it without installing
@@ -97,14 +108,44 @@ release checksums first.
    echo "serve = auto" > ~/.local/share/lxask/settings   # optional: keeps it loaded, ~2 s answers
    ```
 
+   SecAsk too? `secask-pack.json` is one more optional download into the same folder
+   (or skip it and let `lxask sec --install` fetch it later).
+
 Already downloaded the files? `sh install.sh --from DIR` does steps 2 and 3 from that
 folder, without the network.
 
-## What it can do
+## SecAsk: cybersecurity version
 
-Explains every part of a command, handles several steps in one request, keeps restrictions
-like "without lsof", asks back when a request is vague, and flags what it can't confirm.
-Real answers, mistakes included: [docs/examples.md](docs/examples.md).
+`lxask sec` is an offline assistant for security tooling — scanning, web testing, password
+auditing, reverse engineering, forensics, network analysis, wireless, OSINT. It answers
+from its own curated documentation of 177 Kali/Parrot-era tools, detects which of them
+your machine actually has, explains flags, and never runs anything.
+
+The security knowledge is **not** part of lxask — not everyone installing a command
+assistant wants security documentation along with it. It is a separate download, once,
+for the people who do:
+
+```sh
+lxask sec --install      # downloads secask-pack.json, validates it, done
+```
+
+(Air-gapped? Copy the file over by any means and `lxask sec --install --from FILE` instead.)
+
+```console
+$ lxask sec "scan this network for open ports and identify running services"
+nmap -sV -sC -oN scan.txt 192.168.1.0/24
+  nmap — network exploration and port scanner
+  -sV — probe open ports to determine service and version info
+  -sC — run the default set of safe scripts
+  -oN — write normal output to a file
+note: only run this against systems you own or are authorized to test
+
+$ lxask sec --list-tools --category forensics
+$ lxask sec --explain "nmap -sS -sV"
+$ lxask sec --tool hashcat
+```
+
+The full list: [docs/secask-tools.md](docs/secask-tools.md). See [secask/README.md](secask/README.md) for how it works and how the catalogue is written.
 
 ## How good is it
 
@@ -228,4 +269,3 @@ Ubuntu installation, each under its own licence. Commands are also checked again
 man pages installed on your machine, where it has them.
 
 Details for each part: [NOTICE](NOTICE).
-

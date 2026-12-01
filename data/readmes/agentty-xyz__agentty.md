@@ -197,6 +197,10 @@ agentty --version    # Show the installed Agentty version
   mode runs shell commands in the operating system's sandbox where available (Seatbelt
   on macOS, Bubblewrap on Linux), and warns when they run without it. See
   [Harness agent](https://agentty.xyz/docs/agents/backends/#backends-harness).
+- **Headless runs**: `agentty run --project <path> --model <id> --prompt <text>` runs
+  one session, on the harness or with `--agent` on an agent CLI, without the terminal UI
+  and exits with a code for its outcome. See
+  [Headless Runs](https://agentty.xyz/docs/usage/headless-runs/).
 - **Tracing**: disabled unless `--otlp-endpoint` supplies a complete OTLP HTTP/protobuf
   traces URL. A URL ending in `/v1/traces` also sends usage events as OTLP log records
   to the sibling `/v1/logs` URL, even when telemetry is disabled. See
@@ -213,10 +217,10 @@ submitting attempts, and explicitly accepting outcomes. See the
 [task contract](https://agentty.xyz/docs/core-components/durable-components/task/) for
 session ownership, concurrency, and current limits.
 
-It also supports explicit static execution graphs with isolated task conversations,
-exact output acceptance, and shared execution limits. See
-[execution graphs](https://agentty.xyz/docs/architecture/execution-graphs/) for
-supported profiles and lifecycle limits.
+It also supports explicit execution graphs with isolated task conversations, exact
+output acceptance, and shared execution limits. See
+[execution graphs](https://agentty.xyz/docs/core-components/durable-components/execution-graph/)
+for their records and lifecycle.
 
 Documentation for installation and workflows is available at
 [agentty.xyz/docs](https://agentty.xyz/docs/).

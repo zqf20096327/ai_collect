@@ -533,6 +533,8 @@ Recent chats and pins appear as soon as the first page arrives. Older chats load
 in the background and join search as they become available. Background polls and
 runtime notifications refresh the latest history page, reusing older loaded sessions
 for up to five minutes. Explicit refreshes reconcile the full saved history immediately.
+During sustained session activity, Herm batches sidebar refreshes and gives chat opens
+and history reads priority over background session lists.
 One Hermes request loads recent chats for all bots. Switching to a bot shows its
 conversations at once: the list Herm last showed for that bot, or on a first visit
 its rows from that all-bot request. Hermes is then re-read quietly in the
@@ -547,6 +549,8 @@ memory. The opening preview includes bot replies received while you were away.
 Herm starts warming pinned and recent chats as soon as the recent list appears.
 A complete, already-read preload can show immediately on the first visit while
 Hermes confirms the session.
+When scrolling back, Herm requests the next stored page before it needs to mount
+older messages, leaving the current reading position in place.
 If Hermes times out while opening a stored chat, Herm can still show its history
 read-only, including older messages as you scroll. Retry loading the conversation
 to respond. A conversation timeout does not make the session list unavailable.
@@ -869,6 +873,4 @@ Selected pull request and issue cards use a themed fill and outline. Wide pull r
 - The pull request detail uses a ChatGPT-inspired open reading layout: Summary, Changes with line totals, and Reviews tabs; description and activity in the main column; and changes, reviewers, checks, readiness, and metadata on the right. Narrow panes stack the columns. The header separates the tabs from a labeled pull request actions row, which wraps in narrow panes. Compact tabs omit line totals, which remain in the summary. Expand Changes for file categories and partial-coverage notices. The Merge dropdown opens protected landing controls from the toolbar.
 - On the standalone Pull Requests page, a floating bottom-right **Chat** panel uses the session chat’s composer, message bubbles, activity, and reply actions. Minimized and expanded chat float over the page without reserving a bottom strip. PR content remains visible around the panel in Summary, Changes, and Reviews. Each PR links to its own Hermes session under the default bot profile; reopening the PR, including after restarting Herm, resumes that conversation. PR context accompanies messages, and the selected workspace conversation and attachments stay separate. Minimize the panel or open its linked conversation in the workspace.
 - Session **PRs** and **Issues** tabs appear when the session's local working directory belongs to a Git repository or worktree. They use the existing session chat instead of a floating panel. **Attach to chat** adds the PR as a removable context chip without sending, switching sessions, or replacing your draft. Reattaching refreshes the chip. On the standalone Pull Requests page and the repository overview, the **Attach to chat** icon offers a new chat or a recent one.
-- Session PR and issue lists clear the previous repository's rows and selection when switching repositories. If a refresh fails for the same repository, retained rows are labeled as last loaded and can be refreshed again.
-- Attached context appears once in the composer’s removable chip tray. PRs, browser pages, files, and other context no longer also insert a copy into your message text. Existing inline context moves to the tray without losing its contents.
-- Min
+- Session PR and issue lists clear the previous repository's rows and selection when switching repositories. If a refresh fails for the same repository, retained rows are labeled

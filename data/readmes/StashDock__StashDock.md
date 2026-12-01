@@ -28,6 +28,10 @@
   <a href="https://github.com/StashDock/StashDock/issues">Feedback</a>
 </p>
 
+<p align="center">
+  <a href="https://betterlaunch.app/p/stashdock" target="_blank" rel="noopener noreferrer"><img src="https://betterlaunch.app/api/badges/stashdock?kind=weekly&amp;theme=light&amp;v=4" alt="BetterLaunch #2 of the week" width="196" height="72" /></a>
+</p>
+
 [![StashDock website](assets/readme/website.jpg)](https://stashdock.app)
 
 ## Keep useful context within reach
@@ -143,3 +147,12 @@ StashDock is licensed under GNU AGPL v3.
 
 [GNU AGPL v3 license](LICENSE) · [Licensing details](LICENSING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) ·
 [Privacy](https://stashdock.app/privacy)
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=stashdock%2Fstashdock&amp;type=date&amp;legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=StashDock/StashDock&amp;type=date&amp;legend=top-left&amp;theme=dark" />
+    <img alt="StashDock Star History" src="https://api.star-history.com/chart?repos=StashDock/StashDock&amp;type=date&amp;legend=top-left" />
+  </picture>
+</a>

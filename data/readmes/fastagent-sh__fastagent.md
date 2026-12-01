@@ -2,15 +2,15 @@
   <a href="https://github.com/fastagent-sh/fastagent"><img src="https://raw.githubusercontent.com/fastagent-sh/fastagent/main/assets/hero.png" alt="FastAgent — The TypeScript runtime for production AI agents." width="860"></a>
 </p>
 
-<h3 align="center">The TypeScript runtime for production AI agents.</h3>
+<h3 align="center">Take AI agents from folder to production in minutes.</h3>
 
 <p align="center">
   <strong>English</strong> · <a href="https://github.com/fastagent-sh/fastagent/blob/main/README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  Write agents in <strong>Markdown (<code>SYSTEM.md</code>, <code>skills/</code>), typed TypeScript tools, and MCP</strong> — built for engineers and coding agents.<br>
-  Package as an <strong>npm artifact</strong>, <strong>embed</strong> in Next.js, Hono, Express, or Fastify, <strong>self-host</strong> with Docker, or <strong>deploy</strong> to Fly.io, Railway, and AWS.
+  Crash-proof sessions, resumable streaming, and isolated sandboxes inside <strong>Node &amp; Postgres</strong> or <strong>scale-to-zero on any cloud</strong>.<br>
+  Author with open standards (<code>AGENTS.md</code>, <code>SKILL.md</code>, <code>.mcp.json</code>, TypeScript tools) — connect from any UI or backend with <strong><code>@fastagent-sh/client</code></strong>.
 </p>
 
 <p align="center">
@@ -53,20 +53,20 @@ Modern teams build with both **engineers and coding agents**. Visual canvases an
 
 ## Quickstart
 
-Requires **Node ≥ 22.22** (Node 24/26 LTS recommended) or **Bun ≥ 1.4.4**. Client SDK (`@fastagent-sh/client`) supports Node 22+, modern browsers, edge runtimes, and Bun.
+Requires **Node ≥ 22.22** (Node 24/26 LTS recommended) or **Bun ≥ 1.4.4**. Calling a deployed agent from a browser, React app, Edge Worker, or microservice requires **only `npm i @fastagent-sh/client`** (zero Node.js dependencies; never install `@fastagent-sh/fastagent` on callers).
 
 ```bash
-npm i -g @fastagent-sh/fastagent
-fastagent init my-agent && cd my-agent
-fastagent dev                 # local server with hot reload & SQLite persistence
-fastagent invoke "hello"      # send a message through the Agent API
+npm create fastagent@latest my-agent   # or: pnpm create fastagent / bun create fastagent
+cd my-agent
+npm run dev                            # local server with hot reload & SQLite persistence
+npx @fastagent-sh/fastagent invoke "hello"
 ```
 
 **Using a coding agent?** Paste this into Claude Code, Codex, Cursor, or Pi:
 
 > Read https://raw.githubusercontent.com/fastagent-sh/fastagent/main/docs/ai-start.md and build an agent in this project.
 
-> **Tip:** Without a global install, run `npx @fastagent-sh/fastagent <command>` (never `npx fastagent`, which is an unrelated package). See the full [Quickstart](https://github.com/fastagent-sh/fastagent/blob/main/docs/quickstart.md).
+> **Tip:** Prefer a global CLI? Install `npm i -g @fastagent-sh/fastagent` to run `fastagent dev`, `fastagent invoke`, and `fastagent build` directly (never run `npx fastagent`, which is an unrelated package). See the full [Quickstart](https://github.com/fastagent-sh/fastagent/blob/main/docs/quickstart.md).
 
 ## Write once in Markdown & TypeScript
 
@@ -110,7 +110,7 @@ export default defineAgent({
 # In CI (non-interactive, deterministic exit codes 0 / 1 / 2)
 npm exec -- fastagent info --json
 npm exec -- fastagent build --json          # type-checks and emits immutable dist/ npm package
-npm exec -- fastagent deploy check --json   # blocks builds if .secrets/, .env*, or .state/ would leak
+npm exec -- fastagent deploy check --json   # blocks builds if .env*, .fastagent/, or .state/ would leak
 
 # Publish to your private registry (or consume in a monorepo workspace)
 npm publish ./dist --access restricted
@@ -118,11 +118,11 @@ npm publish ./dist --access restricted
 
 Upgrading or rolling back an agent is a standard SemVer version change (`npm i @acme/saas-copilot@1.4.2`), and platform teams can host multiple teams' compiled npm agent packages inside one Node.js host with unified auth and observability. See [Packaging, Distribution & CI/CD](https://github.com/fastagent-sh/fastagent/blob/main/docs/packaging-and-ci.md).
 
-## Embed, self-host, or call over HTTP
+## Two paths to production
 
-Use the same compiled agent package across every runtime shape with zero code rewrites.
+Use the same agent folder or compiled npm package across every runtime shape with zero code rewrites.
 
-### Embed in your Node.js app (Next.js, Hono, Express, Fastify)
+### Path 1: Embed in your Node/Bun & Postgres backend (`openAgent`)
 
 Keep your own authentication, tenancy rules, and PostgreSQL pool:
 
@@ -146,40 +146,40 @@ for await (const event of agent.messages.stream({ sessionId: session.id, content
 }
 ```
 
-### Self-host with Docker or deploy to your cloud
+### Path 2: Deploy scale-to-zero containers & sandboxes (`POST /v1/invoke`)
 
 ```bash
 # Targets: docker | compose | fly | railway
 fastagent deploy init fly
 fastagent deploy check
 
-# Optional: kernel-enforced OS sandboxing (sandbox-exec / bwrap / Landlock)
-fastagent dev --harness dsh --sandbox read-only
+# Optional: local OS sandboxing (sandbox-exec / bwrap / Landlock) on either harness
+fastagent dev --sandbox read-only
 ```
 
-### Call from webhooks, cron jobs, CI, or edge workers
+### Client-only integration (React `useChat`, AG-UI, A2A, Edge Workers, Webhooks)
 
-`@fastagent-sh/client` has zero Node.js dependencies and runs anywhere `fetch` exists:
+Remote callers install **only `npm i @fastagent-sh/client`** (zero Node.js dependencies, runs anywhere `fetch` exists):
 
 ```ts
 import { connectAgent } from "@fastagent-sh/client";
+import { uiMessageStreamHandler } from "@fastagent-sh/client/ui-stream";
 
 const agent = connectAgent("https://agent.example.com", {
   apiKey: process.env.AGENT_API_KEY!,
 });
 
-// Wakes a sleeping container (up to 600s wait), deduplicates retries, and steers if already running
+// 1. Single-call scale-to-zero invocation (wakes sleeping containers, deduplicates retries, steers if busy)
 const reply = await agent.invoke(
-  {
-    conversation: "incident:inc-415",
-    idempotencyKey: webhookEventId,
-    whenBusy: "steer",
-    content: alertSummary,
-  },
+  { conversation: "incident:inc-415", idempotencyKey: webhookEventId, whenBusy: "steer", content: alertSummary },
   { wait: 300 },
 );
-console.log(reply.status, reply.answer?.text);
+
+// 2. Or expose directly to @ai-sdk/react useChat() from any Next.js / Edge route (also: /ag-ui and /a2a)
+export const POST = uiMessageStreamHandler(agent);
 ```
+
+> **Open standards boundary:** Authoring (`AGENTS.md`, `SKILL.md`, `.mcp.json`) and wire projections (`A2A 1.0`, `AG-UI 1.0`, `UIMessageStream` v1) follow open standards; TypeScript tool parameters use Standard JSON Schema v1; `SandboxProvider` decouples coding tools from local OS or commercial cloud microVMs (`@fastagent-sh/sandboxes`); `fastagent build` emits a standard Node.js SemVer ESM package (`dist/`).
 
 ## Cost & scale
 
@@ -189,7 +189,7 @@ Pick the hosting topology that matches your workload and budget without changing
 | --- | --- | --- | --- |
 | **1–20 background agents**<br>(PR review, AI SRE, daily briefs) | Always-on containers sit idle 95%+ of the day | **Sleep when idle** on Fly.io (`suspend`) or Railway (App Sleeping) woken via `POST /v1/invoke` | **~98% less idle compute** vs 24/7 containers (20 runs/day × 1 min ≈ 10 active hrs/mo vs 720 always-on hrs/mo) |
 | **100–1,000+ SaaS tenants**<br>(embedded product copilot) | Per-tenant services, 1,000 DB pools, or lease heartbeats overload Postgres | **Embed in your backend** via `openAgent()` + shared `openPostgresDatabase({ url }, { max: 20 })` (`codingTools: false`) | **0 extra services**; **1 fixed 20-connection pool** with **batched lease renewals (up to 500 tenants/query)** and cooperative idle handoff across replicas |
-| **Per-user isolated cloud workspaces**<br>(per-user coding & shell assistants) | Always-on VMs burn compute and lose history on recycle | **Ephemeral sandboxed containers** (`--harness dsh`) + **shared PostgreSQL** (`FASTAGENT_DATABASE_URL`) | **0 always-on idle compute**; containers suspend or recycle cleanly while durable sessions and leases persist in 1 shared PostgreSQL cluster |
+| **Per-user isolated cloud workspaces**<br>(per-user coding & shell assistants) | Always-on VMs burn compute and lose history on recycle | **Ephemeral sandboxed containers** (`--sandbox workspace` or custom `SandboxProvider`) + **shared PostgreSQL** (`FASTAGENT_DATABASE_URL`) | **0 always-on idle compute**; containers suspend or recycle cleanly while durable sessions and leases persist in 1 shared PostgreSQL cluster |
 
 <sub>Single-writer fencing guarantees one active owner per instance (default limits: `inFlightPerProcess: 100`, `queuedPerSession: 20`). Scale horizontally across instances with cooperative idle lease handoff across replicas.</sub>
 
@@ -247,11 +247,13 @@ Callers (CLI · openAgent · @fastagent-sh/client · Webhooks / Edge / UI Client
 
 | Package | Role | Runtime baseline |
 | --- | --- | --- |
-| [`@fastagent-sh/fastagent`](https://www.npmjs.com/package/@fastagent-sh/fastagent) | Cloud runtime, `openAgent`, `defineTool`, `openPostgresDatabase`, `HarnessProvider` SDK, HTTP server, CLI | Node ≥ 22.22 (24/26 LTS recommended) or Bun ≥ 1.4.4 |
-| [`@fastagent-sh/client`](https://github.com/fastagent-sh/fastagent/blob/main/packages/client/README.md) | Zero-Node-dep HTTP Agent API (`connectAgent`) & remote Auth (`./auth`) client | Node 22+, Browsers, Edge, Bun (ES2024) |
-| [`@fastagent-sh/harness-dsh`](https://github.com/fastagent-sh/fastagent/blob/main/packages/harness-dsh/README.md) | Optional DeepSeek Harness (`@deepseek-ai/dsh`) server adapter with kernel OS sandboxing (experimental) | Node ≥ 22.22 (24/26 LTS recommended) or Bun ≥ 1.4.4 |
+| [`create-fastagent`](https://github.com/fastagent-sh/fastagent/blob/main/packages/create-fastagent/README.md) | One-command project scaffolder (`npm create fastagent@latest`) | Node ≥ 22.22 or Bun ≥ 1.4.4 |
+| [`@fastagent-sh/fastagent`](https://www.npmjs.com/package/@fastagent-sh/fastagent) | Cloud runtime, `openAgent`, `defineTool`, `openPostgresDatabase`, `HarnessProvider` & `SandboxProvider` SDKs, HTTP server, CLI | Node ≥ 22.22 (24/26 LTS recommended) or Bun ≥ 1.4.4 |
+| [`@fastagent-sh/client`](https://github.com/fastagent-sh/fastagent/blob/main/packages/client/README.md) | Zero-Node-dep Agent API client (`connectAgent`, `./auth`) & stateless protocol projections (`./ui-stream`, `./ag-ui`, `./a2a`) | Node 22+, Browsers, Edge, Bun (ES2024) |
+| [`@fastagent-sh/harness-dsh`](https://github.com/fastagent-sh/fastagent/blob/main/packages/harness-dsh/README.md) | Optional DeepSeek Harness (`@deepseek-ai/dsh`) server adapter over the shared `SandboxProvider` contract (experimental) | Node ≥ 22.22 (24/26 LTS recommended) or Bun ≥ 1.4.4 |
 | [`@fastagent-sh/agentcore`](https://github.com/fastagent-sh/fastagent/blob/main/packages/agentcore/README.md) | Amazon Bedrock AgentCore MicroVM server adapter (`serveAgentCore`, `agentCoreHandler`) over PostgreSQL | Node ≥ 22.22 (24/26 LTS recommended) or Bun ≥ 1.4.4 |
 | [`@fastagent-sh/client-agentcore`](https://github.com/fastagent-sh/fastagent/blob/main/packages/client-agentcore/README.md) | Zero-Node-dep Amazon Bedrock AgentCore SigV4 client (`connectAgentCore`, `./auth`) | Node 22+, Browsers, Edge, Bun (ES2024) |
+| [`@fastagent-sh/sandboxes`](https://github.com/fastagent-sh/fastagent/blob/main/packages/sandboxes/README.md) | Optional commercial cloud `SandboxProvider` adapters via subpath exports (`./e2b`, `./vercel`; optional vendor peer deps) | Node ≥ 22.22 or Bun ≥ 1.4.4 |
 
 **Documentation ([docs/](https://github.com/fastagent-sh/fastagent/blob/main/docs/README.md)):**
 [Overview](https://github.com/fastagent-sh/fastagent/blob/main/docs/overview.md) · [Quickstart](https://github.com/fastagent-sh/fastagent/blob/main/docs/quickstart.md) · [Packaging & CI](https://github.com/fastagent-sh/fastagent/blob/main/docs/packaging-and-ci.md) · [AI Guide](https://github.com/fastagent-sh/fastagent/blob/main/docs/ai-start.md) · [Architecture](https://github.com/fastagent-sh/fastagent/blob/main/docs/architecture.md) · [Agent API](https://github.com/fastagent-sh/fastagent/blob/main/docs/agent-api.md) · [Configuration](https://github.com/fastagent-sh/fastagent/blob/main/docs/configuration.md) · [MCP](https://github.com/fastagent-sh/fastagent/blob/main/docs/mcp.md) · [Embedding](https://github.com/fastagent-sh/fastagent/blob/main/docs/embedding.md) · [Deploy](https://github.com/fastagent-sh/fastagent/blob/main/docs/deploy.md) · [Remotes](https://github.com/fastagent-sh/fastagent/blob/main/docs/remotes.md) · [CLI](https://github.com/fastagent-sh/fastagent/blob/main/docs/cli.md) · [API Reference](https://github.com/fastagent-sh/fastagent/blob/main/docs/api-reference.md) · [Troubleshooting](https://github.com/fastagent-sh/fastagent/blob/main/docs/troubleshooting.md)

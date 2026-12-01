@@ -80,7 +80,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [🗣️ Voice & Multimodal Agents](#️-voice--multimodal-agents) | Voice-enabled conversational AI | 25+ |
 | [📱 Personal AI Agents](#-personal-ai-agents) | Productivity and daily life assistants | 20+ |
 | [📱 Mobile Agents](#-mobile-agents) | Phone-control agents (Android / iOS) | 10+ |
-| [🏢 Enterprise Platforms](#-enterprise-agent-platforms) | Enterprise-grade agent deployment | 30+ |
+| [🏢 Enterprise Platforms](#-enterprise-agent-platforms) | Enterprise-grade agent deployment | 35+ |
 | [📊 Evaluation & Observability](#-agent-evaluation--observability) | Testing, monitoring, and benchmarking | 30+ |
 | [🔬 AI Research Tools](#-ai-research-tools) | Tools for AI/ML research and experimentation | 15+ |
 | [📚 Learning Resources](#-learning-resources) | Papers, courses, and tutorials | 25+ |

@@ -25,7 +25,7 @@ Harness 一词意为“驾驭”，原指骑手驾驭烈马所用的缰绳和鞍
 本书面向具备 AI Agent 基础的工程师、架构师和技术决策者。跟做 MiniHarness 需要 Python 编程经验。
 
 - **理解系统设计** · 从[通用参考架构](https://yeasy.gitbook.io/harness_engineering_guide/di-yi-bu-fen-harness-gong-cheng-ji-chu/02_architecture/2.1_reference_architecture)看清各层职责，再追踪[智能体循环](https://yeasy.gitbook.io/harness_engineering_guide/di-er-bu-fen-harness-he-xin-zi-xi-tong/04_runtime/4.1_agent_loop)中的消息、模型与工具调用。
-- **在本地运行 MiniHarness** · 按[实战项目的快速开始](https://github.com/yeasy/harness_engineering_guide/blob/main/lab/README.md#快速开始)安装依赖并运行示例，再按[附录 D · MiniHarness 实战项目](https://yeasy.gitbook.io/harness_engineering_guide/fu-lu/appendix/miniharness_index)对照章节与代码。
+- **在本地运行 MiniHarness** · 按[实战项目的快速开始](https://github.com/yeasy/harness_engineering_guide/blob/main/lab/README.md#快速开始)安装依赖并运行示例，再按[附录 D · MiniHarness 实战项目](https://yeasy.gitbook.io/harness_engineering_guide/fu-lu/appendix/miniharness_index)对照章节与代码。[模块与章节对照表](https://github.com/yeasy/harness_engineering_guide/blob/main/lab/README.md#章节对照)列出了每一阶段的实现位置，可从第 4 章的运行时引擎跟到第 5 章的工具调用。
 - **把原型带入生产** · 从[生产级 Harness 构建](https://yeasy.gitbook.io/harness_engineering_guide/di-san-bu-fen-xi-tong-ji-cheng-yu-gong-cheng-shi-jian/10_production)着手，再读[容错与可靠性工程](https://yeasy.gitbook.io/harness_engineering_guide/di-san-bu-fen-xi-tong-ji-cheng-yu-gong-cheng-shi-jian/11_reliability)、[Harness 安全体系](https://yeasy.gitbook.io/harness_engineering_guide/di-si-bu-fen-an-quan-ping-gu-yu-yan-jin/12_security)和[评估与质量保障](https://yeasy.gitbook.io/harness_engineering_guide/di-si-bu-fen-an-quan-ping-gu-yu-yan-jin/13_evaluation)。
 
 <details>
@@ -75,7 +75,7 @@ MiniHarness 从第一章介绍、第二章搭建脚手架开始，每章在前�
 | 维度 | Codex（性能型） | Claude Code（任务型） | OpenClaw（自驱型） |
 |------|--------------------|-----------------------|--------------------|
 | 核心实现 | Rust | 以官方发布形态为准 | TypeScript/Gateway 架构 |
-| 触发方式 | 用户指令驱动 | 用户指令驱动 | Heartbeat 自主唤醒 + 定时任务 |
+| 触发方式 | 本地 CLI 接收用户指令 | 本地 CLI 接收用户指令，[云端任务](https://code.claude.com/docs/en/routines)可由定时计划、API 调用或 GitHub 事件触发 | Heartbeat 自主唤醒 + 定时任务 |
 | 运行模式 | 按需启动、完成即停 | 按需启动、完成即停 | 持续后台运行 |
 | 工具生态 | skills + core-skills 模块 + MCP | 内置工具 + MCP + skills 扩展 | ClawHub skills/plugins 注册中心 |
 | 记忆模型 | state 模块会话管理 | 公开记忆/compact/hooks 机制 | `MEMORY.md` + 每日记忆文件 |

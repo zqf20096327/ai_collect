@@ -516,13 +516,23 @@ The session-end hook also saves each message you type of 3 or more words, as you
 
 Hippo accepts Slack Events API webhooks at `POST /v1/connectors/slack/events`. Configure `SLACK_SIGNING_SECRET` (validated on every request) and point Slack at `https://<your-host>/v1/connectors/slack/events`. Messages land as `kind='raw'` memories with `slack://team/channel/ts` provenance and a `slack:public:Cxxx` or `slack:private:Cxxx` scope. Source deletions are honored (GDPR). To rotate the secret, put the new one in `SLACK_SIGNING_SECRET` and the old one in `SLACK_SIGNING_SECRET_PREVIOUS`, and set `SLACK_SIGNING_SECRET_PREVIOUS_UNTIL` to an ISO date (`2026-12-01` means 00:00 UTC that day) or timestamp. From then on requests signed with the old secret are refused, with one warning in the log. Left unset, the old secret works for as long as it stays in the environment.
 
-Backfill an existing channel: `SLACK_BOT_TOKEN=xoxb-... hippo slack backfill --channel C0000`. Inspect malformed events: `hippo slack dlq list`.
+Backfill an existing channel: `SLACK_BOT_TOKEN=xoxb-... hippo slack backfill --channel C0000 [--since 2026-01-01]`. The token needs `channels:read` and `channels:history` (`groups:read` and `groups:history` for a private channel, `im:read` and `im:history` for a DM, `mpim:read` and `mpim:history` for a group DM). The backfill reads the channel's privacy from `conversations.info` and imports only when Slack answers. It starts at the later of `--since` and the saved cursor. Inspect malformed events: `hippo slack dlq list`. List rows with no tenant with `HIPPO_TENANT=__unroutable__ hippo slack dlq list`.
 
 Multi-workspace deployments populate `slack_workspaces (team_id, tenant_id)` to route events per tenant; single-workspace falls back to `HIPPO_TENANT`.
 
-GitHub webhooks land the same way at `POST /v1/connectors/github/events`. Backfill a repository's issues and comments with `hippo github backfill --repo <owner/name>`. Every memory carries `kind`, `scope`, `owner` and `artifact_ref`, and one API call deletes a memory. For GitHub Enterprise Server, set `GITHUB_ENTERPRISE_URL=https://<host>`, using the host name the server is configured with. Backfill then calls `https://<host>/api/v3`, and refs, `repo:` tags, scopes and cursors carry the host, as in `github://<host>/<owner/name>/issue/<n>`; github.com refs do not change. GHES webhooks keep working unchanged while `GITHUB_ENTERPRISE_URL` is unset. Once you set it, new rows carry the host in their scope and `repo:` tag, and older rows keep the bare form. If the store took GHES webhooks before you set it and never took github.com ones, also set `GITHUB_ENTERPRISE_BARE_REFS_HOST` to the same host, so a deletion archives the older copy and a backfill skips items those webhooks stored; without it hippo never treats a row with no host as a GHES row. `hippo github dlq replay` checks the server the payload names for every row, whatever its bucket. It also routes each row again from its installation and repository, as the webhook does; a row that matches no tenant stays parked as `unroutable` on an install with route rows, unless `GITHUB_ALLOW_UNKNOWN_INSTALLATION_FALLBACK` is set. Grant member keys the host form too, query both scopes, and set the variable before you replay any `host_mismatch` row. Once the variable is set, every github.com delivery parks as `host_mismatch`, so a store that takes both github.com and GHES hooks must keep the variable unset or split to two servers.
+GitHub webhooks land the same way at `POST /v1/connectors/github/events`. Backfill a repository's issues and comments with `hippo github backfill --repo <owner/name>`. Every memory carries `kind`, `scope`, `owner` and `artifact_ref`, and one API call deletes a memory. For GitHub Enterprise Server, set `GITHUB_ENTERPRISE_URL=https://<host>`, using the host name the server is configured with. Backfill then calls `https://<host>/api/v3`, and refs, `repo:` tags, scopes and cursors carry the host, as in `github://<host>/<owner/name>/issue/<n>`; github.com refs do not change. GHES webhooks keep working unchanged while `GITHUB_ENTERPRISE_URL` is unset. Once you set it, new rows carry the host in their scope and `repo:` tag, and older rows keep the bare form. If the store took GHES webhooks before you set it and never took github.com ones, also set `GITHUB_ENTERPRISE_BARE_REFS_HOST` to the same host, so a deletion archives the older copy and a backfill skips items those webhooks stored; without it hippo never treats a row with no host as a GHES row. `hippo github dlq replay` checks the server the payload names for every row, whatever its bucket. It also routes each row again from its installation and repository, as the webhook does; a row that matches no tenant stays parked as `unroutable` on an install with route rows, unless `GITHUB_ALLOW_UNKNOWN_INSTALLATION_FALLBACK` is set. On an install with route rows the webhook also parks an event it does not handle, or a body it cannot use, in the tenant its installation or repository routes to; one that routes nowhere, or is not JSON, parks with no tenant, unless `GITHUB_ALLOW_UNKNOWN_INSTALLATION_FALLBACK` is set. List rows with no tenant with `HIPPO_TENANT=__unroutable__ hippo github dlq list`. Grant member keys the host form too, and set the variable before you replay any `host_mismatch` row. Recall over `GET /v1/memories` and `hippo_recall` with no scope named then reads both forms; a query that names a scope names one form at a time. Once the variable is set, every github.com delivery parks as `host_mismatch`, so a store that takes both github.com and GHES hooks must keep the variable unset or split to two servers.
+
+Each signed delivery is taken once. Hippo holds its signature, for a day on Slack and for good on GitHub. The built-in SQLite store commits the hold in the same transaction as the rows the delivery writes. A store without `heldWrites` takes the hold before the write and frees it when the write fails; so does the lesson write of a GitHub push, on any store. A copy of a delivery already taken writes nothing: Slack gets `duplicate` and GitHub gets 409. On the built-in SQLite store a failed write leaves no hold, so a retry or a redelivery goes through.
 
 A GitHub issue, comment or pull request is held for admin review (`hippo quarantine`) when its `author_association` is not OWNER, MEMBER or COLLABORATOR. GitHub's docs say "By default, your organization membership visibility is set to private.", and such a teammate can read as CONTRIBUTOR or NONE. Make the membership public ([GitHub's steps](https://docs.github.com/en/account-and-profile/how-tos/organization-membership/publicizing-or-hiding-organization-membership)), or list the teammate's numeric GitHub user id: `GITHUB_TRUSTED_USER_IDS=1234567,7654321`. Get an id with `gh api users/<login> --jq .id`. A bot such as Dependabot or your own CI app also reads as NONE, so its items are held too; list its id the same way (`gh api 'users/dependabot[bot]' --jq .id`). A login is refused, because GitHub lets anyone claim a login its owner gives up; an entry that is not a number stops `hippo serve` from starting. Set the list on the server, in the shell that runs `hippo github backfill`, and in the shell that runs `hippo github dlq replay`. Each reads its own environment, and a replay uses the list as it is when you replay. A listed id skips only this rule; a flagged instruction is still held. The list applies only to items from the configured server, github.com, or the `GITHUB_ENTERPRISE_URL` host once it is set, so a GHES item with the variable unset is still held. Changing the list does not release items already held: approve them with `hippo quarantine approve <id>`.
+
+`hippo github backfill` signs in with a personal access token in `GITHUB_TOKEN`, or as a GitHub App. For an App, set `GITHUB_APP_ID` (the App ID or the client ID) and `GITHUB_APP_PRIVATE_KEY_FILE` (the path to its `.pem` file). The key stays in that file and never goes in env. `GITHUB_APP_INSTALLATION_ID` is optional; without it, hippo looks up the installation for the repository. Hippo trades a short-lived signed token for an installation token limited to that repository, and mints a new one before the old one expires, so a long backfill can run past one hour. A fully set App wins over `GITHUB_TOKEN`. The webhook route and `hippo github dlq replay` make no GitHub API call, so they need no token.
+
+Subscribe the GitHub webhook to Pushes. A push to the default branch writes one memory for each revert or reapply it carries, and a push to any other branch writes none. A revert of a revert is a reapply. Each memory holds the original title, the reason from the message body when there is one, a link to the commit, and a link to the original commit or pull request when the message names it. A subject-only revert, such as `Revert "X"` with no body, has no Original link. A revert PR merged with its title as the message leaves two commits for one revert, and a push carries no parent count to tell a merge commit. So the webhook drops one commit: the push head (the commit named by `after`, the only place a PR merge commit can sit), when the push holds more than one commit, its subject ends in ` (#N)`, it names no reverted sha, and another commit in the push names one, or has the same action and original title and names no other pull request. It never drops any other commit. A multi-commit push whose head is an unrelated squash revert with only a `Reverts` pull request line matches that rule too; `--lessons` backfill learns that revert. Commits that name the same reverted sha give one memory, whatever pull request line they carry. Hippo reads at most the first 1,000 characters of a commit subject and peels at most 10 nested `Revert "` wrappers; a subject nested deeper keeps the wrappers beyond the tenth in its title, and a subject cut at 1,000 characters is read from the cut text. A push lesson links to the server its `repository.html_url` names when that URL is https and its path is the repository; otherwise it links to github.com, or to the server `GITHUB_ENTERPRISE_URL` names. A push to any branch also adds one delivery hold row, kept for 100 years. The webhook refuses a body over 1 MiB with a 413 and writes no lesson for it; backfill with `--lessons` still finds that commit.
+
+Run `hippo github backfill --repo <owner/name> --lessons` to read the default branch for the same reverts and reapplies, and for CODEOWNERS changes. It reads from `--since` on every run, else from 30 days ago, and the token needs Contents read. It checks `.github/CODEOWNERS`, `CODEOWNERS` and `docs/CODEOWNERS`, and one lesson per commit lists the owner lines each of them added and removed. Only backfill writes CODEOWNERS lessons, because a push carries no diff. `hippo github dlq replay` writes the revert lessons of a parked push.
+
+Backfill skips a merge commit by its parent count, because the revert commit on its branch holds that lesson; the webhook skips it by the head rule above. Both read revert commits on the default branch, one revert per commit subject. Backfill reads at most 1,000 commits for reverts, 100 commits for each CODEOWNERS path, and 10 pages of files for one commit. Each cap writes a warning to the log when it stops the read. A commit gives one lesson whichever path reads it first, and that path sets its scope: a webhook push uses the visibility the payload names, and a backfill treats the repository as private. Each title, reason, owner line and file name in a memory is cut to 200 characters, and each side of a CODEOWNERS memory lists at most 40 owner lines.
 
 ### Active task snapshots
 
@@ -975,85 +985,4 @@ The `--repos` flag accepts comma-separated paths. Hippo scans each repo's git lo
 
 Ideal for a weekly cron:
 
-```bash
-hippo learn --git --repos "~/repo1,~/repo2" --days 7
-hippo sleep
-```
-
----
-
-### Watch mode
-
-Wrap any command with `hippo watch` to auto-learn from failures:
-
-```bash
-hippo watch -- npm run build
-# if it fails, Hippo captures the error automatically
-# next time an agent asks about build issues, the memory is there
-```
-
-The command runs with no shell, so each argument reaches the program as written. To run a shell line with pipes or `&&`, name the shell: `hippo watch -- sh -c "npm test && npm run build"`.
-
----
-
-## CLI Reference
-
-| Command | What it does |
-|---------|-------------|
-| `hippo init` | Create `.hippo/`, install agent hooks and the daily run ([what it changes](#what-hippo-init-changes)) |
-| `hippo init --global` | Create global store at `~/.hippo/` |
-| `hippo init --no-hooks` | Create `.hippo/` without auto-installing hooks |
-| `hippo setup` | Detect installed AI tools, install their hooks and import each agent's user-level memories |
-| `hippo remember "<text>"` | Store a memory |
-| `hippo remember "<text>" --tag <t>` | Store with tag (repeatable) |
-| `hippo remember "<text>" --error` | Store as error (2x half-life) |
-| `hippo remember "<text>" --pin` | Store with no decay |
-| `hippo remember "<text>" --verified` | Set confidence: verified (default) |
-| `hippo remember "<text>" --observed` | Set confidence: observed |
-| `hippo remember "<text>" --inferred` | Set confidence: inferred |
-| `hippo remember "<text>" --global` | Store in global `~/.hippo/` store |
-| `hippo remember "<text>" --lead-in "<text>"` | Save the conversation text just before the memory; recall shows it above the memory |
-| `hippo supersede <id> "<text>"` | Replace a memory with a new version; the old one leaves recall and points at it |
-| `hippo recall "<query>"` | Retrieve relevant memories (local + global) |
-| `hippo recall "<query>" --budget <n>` | Recall within token limit (default: 4000) |
-| `hippo recall "<query>" --limit <n>` | Cap result count |
-| `hippo recall "<query>" --why` | Show match reasons and source buckets |
-| `hippo recall "<query>" --hops <n>` | Also surface memories N hops away in the entity/relation graph (0..3, default off) |
-| `hippo recall "<query>" --json` | Output as JSON |
-| `hippo recall "<query>" --as-of <date>` | Return the memories that were current on that date |
-| `hippo context --auto` | Smart context injection (auto-detects task from git) |
-| `hippo context "<query>" --budget <n>` | Context injection with explicit query (default: 1500) |
-| `hippo context --limit <n>` | Cap memory count in context |
-| `hippo context --budget 0` | Skip entirely (zero token cost) |
-| `hippo context --framing <mode>` | Framing: observe (default), suggest, assert |
-| `hippo context --format <fmt>` | Output format: markdown (default) or json |
-| `hippo import --chatgpt <path>` | Import from ChatGPT memory export (JSON or txt) |
-| `hippo import --claude <path>` | Import from CLAUDE.md or Claude memory.json |
-| `hippo import --cursor <path>` | Import from .cursorrules or .cursor/rules |
-| `hippo import --markdown <path>` | Import from structured markdown (headings -> tags) |
-| `hippo import --file <path>` | Import from any text file |
-| `hippo import --dry-run` | Preview import without writing |
-| `hippo import --global` | Write imported memories to `~/.hippo/` |
-| `hippo import --agents [--dry-run]` | Bring in every coding agent's own memories now ([Agent memories](#agent-memories)) |
-| `hippo export [file] [--format markdown]` | Export all memories as JSON (default) or markdown |
-| `hippo capture --stdin` | Extract memories from piped conversation text |
-| `hippo capture --file <path>` | Extract memories from a file |
-| `hippo capture --dry-run` | Preview extraction without writing |
-| `hippo sleep` | Run consolidation (decay + merge) |
-| `hippo sleep --dry-run` | Preview consolidation without writing |
-| `hippo status` | Memory health: counts, strengths, last sleep |
-| `hippo outcome --good` | Strengthen last recalled memories |
-| `hippo outcome --bad` | Weaken last recalled memories |
-| `hippo outcome --id <id> --good` | Target a specific memory |
-| `hippo inspect <id>` | Full detail on one memory |
-| `hippo forget <id>` | Force remove a memory |
-| `hippo reject <id> --reason "<why>"` | Stop a value coming back: it refuses re-ingestion (`hippo rejections` lists them) |
-| `hippo dormant [<query>]` | List faded memories sleep kept instead of deleting |
-| `hippo dormant restore <id>` | Bring a dormant memory back to active memory |
-| `hippo dormant forget <id>` | Delete a dormant memory permanently |
-| `hippo quarantine [--all] [--json]` | List memories pending review: connector or member text held for review |
-| `hippo quarantine approve <id>` | Release a held memory under its original scope (admin) |
-| `hippo quarantine reject <id>` | Keep a held memory hidden for good (admin) |
-| `hippo quarantine edit <id> "<text>"` | Approve a held memory with your cleaned text (admin). The text is checked again, the new memory lists the held one in `parents`, and the successor keeps the lead-in of the held row the edit read. A reject drops the whole item, lead-in included. HTTP: `POST /v1/quarantine/:id/edit` |
-| `hippo doctor [--json]` | Check the install: Node, store, schema, sleep, agent hooks; each problem names its fix. It never changes `hippo.db`, though SQLite may leave empty `hippo.db-wal` and `hippo.db-shm` files beside it |
-| `hipp
+`

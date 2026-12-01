@@ -75,7 +75,7 @@ Get a **homepage hero slot**, a **pinned deal** with a Sponsored badge, and a me
 
 | **Name** | **Description** | **Deal details** | **Validity** | **Latest** |
 | :- | :- | :- | :- | :- |
-| [GreatFrontEnd Interviews](https://greatfrontend.com/?ref=bfcm&gnrs=bfcm) | Complete front end interview prep platform built by ex-FAANG engineers. 500+ practice questions across coding, UI, system design with detailed solutions. By the author of Blind 75 | 30% off all plans with code **BF30**, on top of the lifetime and bundle discounts already on the site (bundle: 51% off list price) | Ends Nov 29 | ✅ |
+| [GreatFrontEnd Interviews](https://greatfrontend.com/?ref=bfcm&gnrs=bfcm) | Complete front end interview prep platform built by ex-FAANG engineers. 500+ practice questions across coding, UI, system design with detailed solutions. By the author of Blind 75 | 30% off all plans with code **CM30** for Cyber Monday, on top of the lifetime and bundle discounts already on the site (bundle: 51% off list price) | Ends Dec 1 | ✅ |
 | [Design Gurus](https://www.designgurus.io/?aff=kJSIoU) | One-stop portal For tech interviews. By the creators of Grokking the System Design Interview | Thanksgiving Sale: 70% off everything, 90% off the All Courses bundle | Ends about Nov 27 | ✅ |
 | [Educative](https://www.educative.io/?aff=x23W) | Offers interactive text-based courses on coding interviews, system design, and software engineering | Up to 60% off; Unlimited annual plans 55% off | - | ✅ |
 | [ByteByteGo](https://bytebytego.com/?fpr=techinterviewhandbook) | Visual system design, coding and ML interview courses by Alex Xu | 50% off launch sale: lifetime $499 (was $999), one year $189 (was $399) | - | ✅ |
@@ -90,11 +90,11 @@ Get a **homepage hero slot**, a **pinned deal** with a Sponsored badge, and a me
 
 | **Name** | **Description** | **Deal details** | **Validity** | **Latest** |
 | :- | :- | :- | :- | :- |
-| [GreatFrontEnd Interviews](https://greatfrontend.com/?ref=bfcm&gnrs=bfcm) | Complete front end interview prep platform built by ex-FAANG engineers. 500+ practice questions across coding, UI, system design with detailed solutions. By the author of Blind 75 | 30% off all plans with code **BF30**, on top of the lifetime and bundle discounts already on the site (bundle: 51% off list price) | Ends Nov 29 | ✅ |
+| [GreatFrontEnd Interviews](https://greatfrontend.com/?ref=bfcm&gnrs=bfcm) | Complete front end interview prep platform built by ex-FAANG engineers. 500+ practice questions across coding, UI, system design with detailed solutions. By the author of Blind 75 | 30% off all plans with code **CM30** for Cyber Monday, on top of the lifetime and bundle discounts already on the site (bundle: 51% off list price) | Ends Dec 1 | ✅ |
 | [Design Gurus](https://www.designgurus.io/?aff=kJSIoU) | One-stop portal For tech interviews. By the creators of Grokking the System Design Interview | Thanksgiving Sale: 70% off everything, 90% off the All Courses bundle | Ends about Nov 27 | ✅ |
 | [Educative](https://www.educative.io/?aff=x23W) | Offers interactive text-based courses on coding interviews, system design, and software engineering | Up to 60% off; Unlimited annual plans 55% off | - | ✅ |
 | [ByteByteGo](https://bytebytego.com/?fpr=techinterviewhandbook) | Visual system design, coding and ML interview courses by Alex Xu | 50% off launch sale: lifetime $499 (was $999), one year $189 (was $399) | - | ✅ |
-| [GreatFrontEnd Projects](https://greatfrontend.com/projects?ref=bfcm&gnrs=bfcm) | A platform to build high quality project challenges with beautiful & modular designs, guided by ex-FAANG senior engineers and an active community | Extra 30% off all Projects plans with code **BF30**, on top of the existing plan and bundle discounts | Ends Nov 29 | ✅ |
+| [GreatFrontEnd Projects](https://greatfrontend.com/projects?ref=bfcm&gnrs=bfcm) | A platform to build high quality project challenges with beautiful & modular designs, guided by ex-FAANG senior engineers and an active community | Extra 30% off all Projects plans with code **CM30** for Cyber Monday, on top of the existing plan and bundle discounts | Ends Dec 1 | ✅ |
 
 <!-- category-link -->
 [View all Developer courses deals](https://ctrlfriday.com/?category=developer-courses&year=2026#deals)
@@ -104,7 +104,7 @@ Get a **homepage hero slot**, a **pinned deal** with a Sponsored badge, and a me
 | **Name** | **Description** | **Deal details** | **Validity** | **Latest** |
 | :- | :- | :- | :- | :- |
 | [BucketMate](https://bucketmate.app/pricing?ref=greatfrontend) | A Finder-style S3-compatible manager for macOS. | **BF2026** - 40% off lifetime licenses | Nov 2 to Dec 1, 2026 | ✅ |
-| [GitKraken](https://www.gitkraken.com/pricing) | Devtools that simplify & supercharge Git | **BLACKFRIDAY2026** - 60% off the first year | - | ✅ |
+| [GitKraken](https://www.gitkraken.com/cyber-monday-exp-2026) | Devtools that simplify & supercharge Git | 60% off eligible new seats for existing Pro, Advanced, or Business organizations. The discount applies when you add seats through the offer page. | Ends Dec 1, 2026 at 11:59 p.m. MST | ✅ |
 | [LocalCan](https://www.localcan.com/) | Develop apps with Public URLs and .local domains | 50% off the first year of Solo or Pro with **BF50**, or Lifetime for $69 (was $99) with **LIFETIME69** | Ends Dec 1 | ✅ |
 | [Proxyman](https://proxyman.com/) | Best-in-class native macOS app to capture, decrypt, and mock your HTTP(s) requests/ responses with powerful debugging tools | 30% off all plans with code **BF2026** | Nov 19 to Dec 3, 2026 | ✅ |
 | [RunJS](https://runjs.app/) | The JavaScript playground for your desktop | **BLACKFRIDAY2026** - 30% off | Ends about Dec 2 | ✅ |
@@ -144,7 +144,7 @@ Get a **homepage hero slot**, a **pinned deal** with a Sponsored badge, and a me
 
 | **Name** | **Description** | **Deal details** | **Validity** | **Latest** |
 | :- | :- | :- | :- | :- |
-| [LabEx](https://labex.io/learn) | Learn Linux, DevOps & Cybersecurity with Hands-on Labs | Black Friday 2026: **2026BF30** - 30% off or **2026BF50** - 50% off | Ends about Nov 28 | ✅ |
+| [LabEx](https://labex.io/pricing) | Learn Linux, DevOps & Cybersecurity with Hands-on Labs | One year of Pro is $69.90 instead of $99 with code **2026BF30**. Two years of Pro is $99.90 instead of $199 with code **2026BF50**. | Limited-time offer | ✅ |
 | [Nil Coalescing Swift and SwiftUI books](https://nilcoalescing.com/black-friday) | In-depth ebooks on SwiftUI, Swift Charts and the Swift language by Natalia Panferova, plus the SwiftFairy code review tool. | 30% off all books ($35 to $25 each), SwiftFairy and apps | Nov 18 to Dec 2 | ✅ |
 | [macOS Apps Step by Step and Escape from Tutorial Hell](https://troz.net/post/2026/black_friday_2026/) | Self-published Swift and macOS development books by Sarah Reichelt, with lifetime updates. | 30% off both books | Until Dec 3 | ✅ |
 | [Exploring Java Libraries: A Developer's Guide (Volume 1)](https://leanpub.com/java-libraries-guide-1/c/BLACKFRIDAY50) | Practical guide covering 250 Java libraries for Core Systems, NIO, Concurrency, and JVM internals. | 50% off ($19.99 to $10.00) with code **BLACKFRIDAY50** (auto-applied on Leanpub, also on Gumroad) | Nov 25 to Dec 10, 2026 | ✅ |

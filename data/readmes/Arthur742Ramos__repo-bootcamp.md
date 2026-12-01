@@ -497,6 +497,10 @@ bootcamp ./path/to/local/repo --no-clone
 
 `<repo-url>` can be a GitHub, GitLab, or Bitbucket repository URL.
 
+For local paths, Bootcamp analyzes the current working tree, not the branch
+named by `--branch`. To inspect a different branch, pass a checkout of that
+branch. Bootcamp does not switch branches in your local checkout.
+
 ### Fast Mode
 
 ```bash
@@ -612,6 +616,9 @@ bootcamp docs ./my-repo --fix --check
 bootcamp docs ./my-repo --check
 ```
 
+If no readable, nonempty README is available, drift cannot be checked and
+`--check` exits nonzero. `--fix` does not create a README.
+
 Flags version mismatches, undocumented frameworks/prerequisites, CLI drift, and
 broken badges. Pair `--check` with `--fix` to apply available repairs, then fail
 the gate only if issues remain. `--fix` requires a local checkout so repairs are
@@ -671,7 +678,14 @@ accepts finite values from 0 to 100 (default 0). Use `--min-score 0` when only t
 regression gate is wanted.
 
 JSON reports include `metadata` (schema version, analyzer release version, scan
-limit) and add `comparison` when a baseline is supplied. Each compared score has
+limit) and `scanTruncated`. If the scan omits files because of `--max-files`,
+scores are provisional, `--check` exits nonzero, and a requested baseline
+comparison exits nonzero without reporting deltas. Exactly reaching the limit
+does not count as truncation if no files were omitted. Raise the limit for both
+scans and regenerate the baseline if necessary. Legacy snapshots at the limit
+without `scanTruncated` cannot establish completeness and are rejected.
+
+A completed baseline comparison adds `comparison`. Each compared score has
 `before`, `after`, signed `delta`, nonnegative `regression` and
 `exceedsTolerance`; `comparison.regressed` summarizes the regression gate, not the
 absolute floor. `comparison.readinessRegressed` reports whether any readiness
@@ -788,9 +802,12 @@ bootcamp security ./my-repo
 # Machine-readable output (findings, protections, deps, score)
 bootcamp security ./my-repo --json
 
-# CI gate: exit non-zero when the security score is below the minimum (default 70)
+# CI gate: fail on a partial scan or a score below the minimum (default 70)
 bootcamp security ./my-repo --check --min-score 80
 ```
+
+When the scan exceeds `--max-files`, the score is provisional and JSON sets
+`scanTruncated` to `true`. Increase the file cap before relying on the report.
 
 ### Dependency Report
 
@@ -1009,6 +1026,8 @@ go-task `Taskfile`, `docker-compose`, `pyproject.toml` (poetry / PEP 621), and
 `composer.json`, plus qualifying `Cargo.toml` build/test conventions — then groups the results by category and suggests a
 first-session sequence (install → build → test → dev/run). `--subdir` uses the same
 contained directory selection as onboarding; invalid or missing selections fail.
+A category-filtered report omits the getting-started sequence;
+with `--json`, `gettingStarted` is an empty array.
 Scoped JSON includes the selected `subdir`, while unscoped output retains its shape.
 Standalone discovery reads supported task-definition files directly and retains its
 own parser limits; onboarding `--exclude` and `--max-files` do not filter this report.

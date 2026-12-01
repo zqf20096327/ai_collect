@@ -14,7 +14,7 @@ Tools, agents, MCP and local models are built in. Object-oriented, functional an
   <a href="https://scan.coverity.com/projects/objeck"><img src="https://scan.coverity.com/projects/10314/badge.svg" alt="Coverity Scan Build Status"></a>
   <a href="https://github.com/objeck/objeck-lang/actions/workflows/ci-build.yml"><img src="https://github.com/objeck/objeck-lang/actions/workflows/ci-build.yml/badge.svg" alt="CI Build"></a>
   <a href="https://github.com/objeck/objeck-lang/actions/workflows/release-build.yml"><img src="https://github.com/objeck/objeck-lang/actions/workflows/release-build.yml/badge.svg" alt="Release Build"></a>
-  <a href="https://github.com/objeck/objeck-lang/releases"><img src="https://img.shields.io/badge/release-v2026.11.3-blue" alt="Latest Release"></a>
+  <a href="https://github.com/objeck/objeck-lang/releases"><img src="https://img.shields.io/badge/release-v2026.11.4-blue" alt="Latest Release"></a>
 </p>
 
 <p align="center">
@@ -93,12 +93,12 @@ AI/ML prototyping • Computer vision • Web services • Real-time application
 
 ```bash
 # Ubuntu and Debian: one package (-arm64 for ARM)
-curl -LO https://github.com/objeck/objeck-lang/releases/download/v2026.11.3/objeck-ubuntu24.04-x64_2026.11.3.deb
-sudo apt install ./objeck-ubuntu24.04-x64_2026.11.3.deb
+curl -LO https://github.com/objeck/objeck-lang/releases/download/v2026.11.4/objeck-ubuntu24.04-x64_2026.11.4.deb
+sudo apt install ./objeck-ubuntu24.04-x64_2026.11.4.deb
 
 # Other Linux (see Platform support below), or macOS: the archive
-curl -LO https://github.com/objeck/objeck-lang/releases/download/v2026.11.3/objeck-linux-x64_2026.11.3.tgz
-tar xzf objeck-linux-x64_2026.11.3.tgz
+curl -LO https://github.com/objeck/objeck-lang/releases/download/v2026.11.4/objeck-linux-x64_2026.11.4.tgz
+tar xzf objeck-linux-x64_2026.11.4.tgz
 # Linux, optional: the system libraries the SDL2/OpenGL, OpenCV, ODBC and
 # LAME bindings use. Everything else runs without it. --check only reports.
 ./objeck-lang/install_deps.sh
@@ -538,13 +538,13 @@ More: [all the guides](docs/guides/README.md), the 53 numbered programs in [`pro
 
 Full details for every release are in the [CHANGELOG](CHANGELOG.md).
 
-### v2026.11.4
+### v2026.11.4 ✅
   * **A toolkit for AI agents** &mdash; `API.Agent` is a provider-neutral tool-use loop for Claude, OpenAI, Gemini and Ollama with cancellation, budgets, bounded tool calls and a trace; `mcp` is a Model Context Protocol server and client over stdio and streamable HTTP; `System.Actor` adds actors with supervision; and `llm_util`, `rag` and `System.Telemetry` add prompt templates and JSON Schema checks, a retrieval-augmented generation kit and inference timing, all in Objeck.
   * **Functions become MCP tools** &mdash; a `@tool`, `@resource` or `@prompt` line in a function's doc comment is the whole declaration: the compiler writes the name, the JSON Schema and the argument checks. `obr --mcp prog.obe` serves it on standard input and output and `obr --mcp-http=8080 prog.obe` over HTTP. `mcp_stubs` writes a typed client and `--check` fails the build when a server's tools change, and the `@readonly` and `@destructive` hints tell an agent which calls to ask about. See the [MCP walkthrough](docs/MCP_WALKTHROUGH.md).
   * **Scoped agent limits** &mdash; `AgentScope->Run(scope, Work() ~ Nil)` applies one step, token, tool-call and time budget, a cancel switch and a trace to every agent run in the block; a run that finds nothing left is not started.
   * **Agents and prompts as syntax** &mdash; `agent Name(parameters) { backend : ...; instructions : ...; tools : ...; budget { steps : 8; } }` declares an agent in one place, `prompt "Summarise {text} in {count : Int} bullets."` is a prompt whose holes the compiler checks, and `class Weather : json { ... }` turns a model's answer into a typed object.
   * **Smaller programs** &mdash; `json{"n": 3, "tags": [a, b]}` and `{"a": 1, "b": 2}` literals, `match` and `select` as values (an enum `match` must cover the enum), `if(value is Type name)`, `x := E ?? return V;`, `spawn { ... }` for a thread, `using(w := E) { ... }` and `assert E : "label";`, type arguments inferred where a generic class is constructed, and a method reference written `Class->Function`.
-  * **Behavior changes to check** &mdash; a postfix update in a loop condition (`while(i-- > 0)`) now takes effect right after the test, as in C and Java; `Char[]` reads store whole characters; `SymbolicLink->Location` returns a `String`; the WebSocket clients refuse a reply that is not a valid RFC 6455 handshake; `.obe` and `.obl` files made by an earlier build of 2026.11.4 must be rebuilt. The [CHANGELOG](CHANGELOG.md) has the details and examples.
+  * **Behavior changes to check** &mdash; a postfix update in a loop condition (`while(i-- > 0)`) now takes effect right after the test, as in C and Java; `Char[]` reads store whole characters; `SymbolicLink->Location` returns a `String`; a unary `-` before a parenthesis negates only the parenthesis (`-(2) + x` was `-(2 + x)`) and `-x->Abs()` on a name makes the call before the negation; bitwise `not` takes only its own operand; a Float operand of `and`, `or`, `xor`, `<<` or `>>` is a compile error; the right operand of a binary operator is evaluated first; the WebSocket clients refuse a reply that is not a valid RFC 6455 handshake; `.obe` and `.obl` files made by an earlier build of 2026.11.4 must be rebuilt. The [CHANGELOG](CHANGELOG.md) has the details and examples.
   * **A stricter loader** &mdash; the VM refuses a program file whose operand stack, traps, function values or classes are not what the compiler wrote (a file changed after it was compiled), and a library whose magic number is from an earlier build. The [security model](docs/SECURITY_MODEL.md) lists what this does and does not cover.
   * **Agents on a local model** &mdash; `OllamaBackend` runs the same agent loop on a model served by Ollama (tried with `qwen3:8b`): no API key, and no data leaves the machine. Requires a local Ollama server. See [Local models with Ollama](docs/AI.md#local-models-with-ollama).
   * **OpenAI tool calls** &mdash; `Completion->CompleteWithTools` sends a `tools` array to Chat Completions and `Choice->GetToolCalls()` returns the calls the model asked for, so the OpenAI client takes part in the same tool loop as the other providers.
@@ -609,7 +609,7 @@ result := agent->Run("What is 17 plus 25? Use the add tool.");
 
 ## Downloads
 
-**Latest Release:** [v2026.11.3](https://github.com/objeck/objeck-lang/releases/latest)
+**Latest Release:** [v2026.11.4](https://github.com/objeck/objeck-lang/releases/latest)
 
 | Platform | Architecture | Download |
 |----------|--------------|----------|

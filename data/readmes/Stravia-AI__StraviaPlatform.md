@@ -17,7 +17,7 @@ and live request observability in a desktop app or single binary.
 [![CI](https://img.shields.io/github/actions/workflow/status/Stravia-AI/StraviaPlatform/ci.yml?style=flat-square&label=CI)](https://github.com/Stravia-AI/StraviaPlatform/actions/workflows/ci.yml)
 [![Rust](https://img.shields.io/badge/rust-toolchain-f97316?style=flat-square)](rust-toolchain.toml)
 
-[Website](https://www.stravia.cn/) · [Docs](https://docs.stravia.cn/) · [Quick Start](#quick-start) · [Features](#features) · [Deployment](#desktop-vs-server) · [Community](#community) · [Releases](https://github.com/Stravia-AI/StraviaPlatform/releases) · [Changelog](CHANGELOG.md) · [中文文档](README_CN.md)
+[Website](https://www.stravia.cn/) · [Docs](https://docs.stravia.cn/) · [Quick Start](#quick-start) · [Features](#features) · [Deployment](#desktop-vs-server) · [Community](#community) · [Releases](https://github.com/Stravia-AI/StraviaPlatform/releases) · [中文文档](README_CN.md)
 
 </div>
 
@@ -142,7 +142,7 @@ Expose platform tools over `POST /mcp`, or inject them transparently per API key
 | Capability | What It Does | Details & Caveats |
 | --- | --- | --- |
 | **`StraviaRead`** | One unified `path` (+ `:` selectors & optional `body`) tool for files, webpages, Office docs (`DOCX/XLSX/PPTX/DOC/XLS/PPT` → Markdown), images, research, and background tool results with automatic paging | [Agent Core & StraviaRead](docs/design/agent-core.md#straviaread-统一读取契约) |
-| **Web Search & Fetch** | Bind an External Search Route backed by a capable Vendor plugin, or run the Local Agent loop with host-registered external Web Providers | No built-in local browser engine in the OSS core ([Web Search](docs/design/web-search.md) · [Web Providers](docs/design/web-access-providers.md)) |
+| **Web Search & Fetch** | Bind an External Search Route backed by a capable Vendor plugin for Web Search, and register external Web Providers on the host for Web Fetch | No built-in local browser engine in the OSS core ([Web Search](docs/design/web-search.md) · [Web Providers](docs/design/web-access-providers.md)) |
 | **Media Understanding** | Describe images (`JPEG/PNG/WebP`), extract text, or answer questions over Office documents with your chosen vision model | [Media Understanding](docs/design/media-understanding.md) |
 | **Media Generation** | Generate or edit images through a saved `image_generation` Route and reuse the resulting Artifact reference in later tools | Subject to upstream account/model support; size hints are not guaranteed exact; retries may consume quota ([Media Generation](docs/design/media-generation.md)) |
 | **History Recall** | Let a Key's transparent `StraviaRead` browse and search that Key's prior conversations as read-only transcripts | **Off by default; never exposed over MCP.** Everyone sharing the same Key can see each other's retained history ([History Recall](docs/design/history-recall.md)) |
@@ -209,7 +209,7 @@ Both editions share the exact same Rust core and embedded Svelte 5 WebUI on a si
 | [Architecture Decisions (`docs/adr/`)](docs/adr/README.md) | Active ADRs explaining key engineering trade-offs |
 | [Database Schemas](docs/database/) | Generated reference schemas: [SQLite](docs/database/sqlite.sql) · [PostgreSQL](docs/database/postgres.sql) |
 | [Releasing & Signing](docs/releasing.md) | Release pipeline, Desktop updater signing, macOS notes & plugin catalog publishing |
-| [Changelog](CHANGELOG.md) | Version history and release notes |
+| [Releases & Changelog](https://github.com/Stravia-AI/StraviaPlatform/releases) | Version history and bilingual user-facing release notes |
 
 ---
 

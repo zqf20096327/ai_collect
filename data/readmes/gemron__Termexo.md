@@ -158,7 +158,7 @@ Keep the token private. Closing Termexo or stopping the PC ends the running proc
 
 ## Latest release
 
-**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. The [v0.18.2 preview notes](docs/releases/v0.18.2.md) cover the expanded HUD, per-terminal token sparklines, edge docking and updates to OpenCode and Grok Build telemetry.
+**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. The [v0.18.7 release notes](docs/releases/v0.18.7.md) cover resumable Antigravity (`agy`) updates and the Windows post-update reopen fix.
 [Full changelog](CHANGELOG.md).
 
 If Termexo helps your workflow, a **Star on this repository** helps other developers discover it.
@@ -505,7 +505,12 @@ identifiers still use a legacy name. This does not affect the Termexo product na
 | V0.17.2 | Remote terminal flicker fix, per-task MCP settings and OpenCode prompt retry | Released |
 | V0.18.0 | 3D interactive floating HUD, live token telemetry, cross-agent session recovery, and proxy-aware updates | Released |
 | V0.18.1 | Refined floating HUD rotor thermal curve and restrained overdrive glow | Released |
-| V0.18.2 | Floating HUD active-agent & matched-quota flight deck, per-terminal token sparklines, edge docking, and OpenCode v2 / Grok Build live token telemetry | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
+| V0.18.2 | Floating HUD active-agent & matched-quota flight deck, per-terminal token sparklines, edge docking, and OpenCode v2 / Grok Build live token telemetry | Released |
+| V0.18.3 | Remote terminal re-initialization & focus-fight fixes, mobile `/` slash-command suggestions, and restored mobile Work Status drawer access | Released |
+| V0.18.4 | Linux terminal IME commit fix and headless `termexo --version` | Released |
+| V0.18.5 | First-click Codex session restore, persistent workspace tool switches, and the Windows HUD edge fix | Released |
+| V0.18.6 | Live agent install/update output, no automatic timeout, and manual stop & retry | Released |
+| V0.18.7 | Resumable direct Antigravity (`agy`) downloads with live progress and Windows post-update reopen fix | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
 | V1.0 | Stability, security hardening, and recovery experience | Planned |
 
 See [open issues](https://github.com/gemron/Termexo/issues) for ongoing work and

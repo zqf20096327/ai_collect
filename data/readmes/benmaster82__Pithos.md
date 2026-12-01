@@ -1056,8 +1056,16 @@ Built-in tools, run by the server:
 | `calculator`, `get_current_datetime` | exact arithmetic, local date and time |
 
 The server starts with a 16k-token context, because tool results take space. The agent system prompt
-and the tool list (~1,200 tokens) stay cached after the first request, so each later step only
-processes the new result.
+and the tool list (about 1,400 tokens with the built-in tools, more with MCP servers) are the same in
+every conversation:
+
+- **Prepared in advance:** as soon as the tools are ready, Pandora sends them once with an empty
+  message (the **Agent** button shows "preparing N%"), and the server keeps them in memory and on
+  disk ([Prompt reuse](#prompt-reuse)). The first message reuses them, also after a server restart:
+  on the 24B with a 4 GB laptop GPU, about 4 s instead of over a minute.
+- **The same every day:** the date goes into the first message of a conversation, not into the
+  system prompt, so the prefix does not change from one day to the next.
+- **Each later step** only processes the new result.
 
 ### Terminal agent
 `pithos --agent` starts an agent session in the current folder: you give it a task, it works through
@@ -1071,9 +1079,21 @@ pithos --auto                          autonomous mode: it works on its own unti
 pithos --auto -p "make the tests pass" one task, then exit
 ```
 
-At start-up, while the model loads, it shows the Pandora mark and the Pithos name in 24-bit color.
-It also shows the operating system, the folder and the mode. Under 80 columns only the name is
+At start-up, while the model loads, it shows the Pandora mark in white with the Pithos name, the
+version, the operating system, the folder and the mode beside it. Under 63 columns only the text is
 shown, and plain text is printed when the output is not a terminal.
+
+While you write the first task, the agent processes its system prompt and the tool schemas, which are
+the same in every session and every folder (the date and the working folder go into the first task of
+a conversation). The first task then only processes itself, and the prefix stays on disk for the next
+sessions: with Inkling 2 Mini, 2,900 tokens reused in another folder after a restart.
+
+**Your language, your names.** The agent's own notes (date, folder, mode) go before your words, and
+the names in a task that look like files, paths or functions (`somma.ps1`, `docs/note.md`,
+`saluta(nome)`) are repeated in a note to be used exactly as written: models that think in English
+otherwise answer in English and translate them while restating the task (`somma.ps1` became
+`sum.ps1`). With LFM2.5-24B and 8B, tasks written in Italian now get Italian answers and the files
+keep their names. Pandora does the same in agent mode.
 
 **Modes.**
 - **Safe** (default): each tool call is shown before it runs. You answer **y** (run it), **n**
@@ -1099,6 +1119,7 @@ quotes behave. On Linux, bash syntax applies and `sudo` cannot ask for a passwor
 | `read_process` | status (running / exit code), elapsed time and new output. Can wait for the end or for a text such as `listening on` |
 | `stop_process`, `list_processes` | stop a background process (and its children), list them |
 | `edit_file` | replaces an exact piece of text in a file (must be unique, CRLF files work too) |
+| `write_file` | writes PowerShell scripts (`.ps1`, `.psm1`, `.psd1`) with accented text as UTF-8 with BOM, so Windows PowerShell 5.1 prints `è` and not `Ã¨` |
 
 These come on top of the file and web tools. Commands run without a terminal and without input,
 so a program waiting for an answer sees end of input instead of hanging. Pagers and colors are
@@ -1108,7 +1129,13 @@ and its end.
 When a command fails, the model sees the exit code and the error and corrects itself. If it repeats
 the exact same failing call three times, it is told to change approach. **Ctrl+C** stops the current
 generation or command and gives the prompt back. During a session: `/auto`, `/safe`, `/reset`,
-`/tools`, `/help`, `/exit`.
+`/tools`, `/reasoning`, `/help`, `/exit`.
+
+**Reasoning.** While the model reasons, a counter shows the tokens and the seconds
+(`thinking... 85 tokens, 18 s`); `--show-think` streams the reasoning instead. `/reasoning
+high|medium|low|off` (or `--reasoning` at start-up) sets how much the model reasons before it acts,
+for every model: with Inkling 2 Mini, `low` halved the reasoning of a short task (208 tokens and
+37 s, then 99 tokens and 20 s).
 
 The shell tools are also available to Pandora with `pithos --server --shell`, behind the usual
 Allow / Deny cards. Pandora receives the same system information and shell rules (`GET /v1/tools`
@@ -1200,6 +1227,10 @@ checkpoint and only processes the rest:
 - **On disk:** conversations are saved to `MODEL.gguf.pithos-cache/` (KV + checkpoints,
   ~20 KB per token) and reloaded when a request continues one. This works after a server restart
   too, and when switching between chats.
+  - A file always keeps the checkpoint at the end of the first message (the system prompt and the
+    tools, shared by every conversation) and the last one, so a new conversation reuses that
+    prefix after a restart too. A request that adds fewer than 64 tokens to a stored conversation
+    (such as the agent warm-up) writes no new file.
   - `--cache-mb` sets the budget (default 4 GB); the least recent conversations are deleted first.
   - `--no-cache` keeps reuse in memory only.
 
@@ -1487,36 +1518,3 @@ for each of the 30 convolution layers.
   `modeling_lfm3.py`, on the same dequantized weights: 4.45 vs 4.39 with 256-token windows, 3.65
   vs 3.62 with 1024 (sliding window active). The gap is the int8 activations and the f16 KV cache.
   On the GPU, token by token (`--ppl -b 1`): 4.390 / 3.622 with the f32 kernels, the reference's
-  4.390 / 3.621; 4.408 / 3.626 with the int8 (dp4a) ones.
-- LFM2.5-8B-A1B: tokenizer identical to `llama-tokenize` (10,599 tokens of this README);
-  perplexity against `llama-perplexity` b12179 on 3,825 tokens of this README (512-token windows,
-  CPU): 30.52 vs 30.34, a gap like LFM3-1.7B's on the same text (16.15 vs 16.00). On short texts
-  (about 1,000 tokens) MoE perplexity moves by ±2% with rounding alone (scalar against AVX2
-  kernels), so compare on longer ones.
-- d1-2B: the [d1-2B section](#d1-2b-decisions-experimental). `build\test_values.exe CASES.json`
-  against `python tests/values_ref.py parsing.py CASES.json` (the same lines); `python
-  tests/image_ref.py build\test_image.exe FOLDER [W H ...]`: every picture of a folder decoded and
-  resized against PIL; `python tests/test_systemone.py pithos.exe d1-2B.gguf REQUEST.json...`:
-  `/v1/systemone` (which it starts) against `--decide`, and its refusals.
-- `python tests/test_server.py` (with the server running): template against Jinja2, answers,
-  streaming, prompt reuse across turns, tool calls, completions, stop strings, errors.
-- `python tests/versus.py [ROUNDS] [llama.cpp|llama.cpp-cuda]`: head-to-head with llama-server
-  (the paths of the llama.cpp builds are at the top of the script).
-- `build\test_shell.exe` (from an empty folder): shell tools without the model, covering exit codes,
-  stderr, timeouts, working folder, background processes, `edit_file` and destructive-command checks.
-- `python tests/test_tools.py` (server started with `--mcp tests/mcp_test.json`): built-in tools,
-  workspace isolation, web, MCP client (pagination, errors, `readOnlyHint`) with the test MCP server
-  `tests/mcp_test_server.py`.
-
-## Diagnostic environment variables
-| Variable | Effect |
-|---|---|
-| `PITHOS_COLOR=1` / `0` | colors even when the output is a pipe (e.g. `less -R`) / never |
-| `PITHOS_PF=N` | rows of software prefetch (default 4) |
-| `PITHOS_GPU_PROFILE=1` | GPU kernel timings |
-| `PITHOS_GPU_SYNC=1` | sync after every kernel (debug) |
-| `PITHOS_GPU_NODP4A=1` | force the f32 path |
-| `PITHOS_GPU_DOT=ptx`, `khr`, `emu`, `f32` | OpenCL: the int8 dot product (default: the best the driver offers) |
-| `PITHOS_GPU_LPR=N` | OpenCL: lanes per matrix row, 8 to 64 (default 8) |
-| `PITHOS_GPU_MVWG=N` | OpenCL: matrix-vector work-group size, 64 to 256 (default 256, 128 on Intel) |
-| `PITHOS_GPU_INTELMV=0` / `1` | OpenCL: Intel matrix-vector kernels off / on (

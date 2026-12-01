@@ -8,7 +8,7 @@
 
 ## Run Your Entire Company with Claude Code
 
-**15 AI Agents + 5 Production Skills + Approval Pipeline. One-person company, mostly run by automation.**
+**15 AI Agents + 6 Production Skills + Approval Pipeline. One-person company, mostly run by automation.**
 
 ---
 
@@ -23,7 +23,7 @@ AI-CEO Framework runs a real company. These are the figures we can check, as of 
 | Scheduled jobs | **32** | Active `launchd` agents |
 | Departments managed | **11** | Dev, Marketing, Sales, Finance, Legal, CS, HR, Publishing, Growth, Consulting, BizDev |
 | AI agents shipped here | **15** | Files in `agents/` |
-| Reusable skills shipped here | **5** | Directories in `skills/` |
+| Reusable skills shipped here | **6** | Directories in `skills/` |
 
 The running cost is a Claude Code Max plan plus metered usage for headless runs. The metered part is not fixed: it grew as we added automation.
 
@@ -59,7 +59,7 @@ Each agent has a defined persona, expertise, workflows, output templates, and qu
 | **Morning Digest** | Daily Briefing | Collects all department states, generates CEO morning digest |
 | **Setup Wizard** | Onboarding | Interview-based setup, generates all initial config files |
 
-### 5 Skills (`skills/`)
+### 6 Skills (`skills/`)
 
 Reusable, invocable skill definitions that agents call to execute specific tasks.
 
@@ -70,6 +70,7 @@ Reusable, invocable skill definitions that agents call to execute specific tasks
 | `polish-content` | Content editing and quality improvement for blog posts |
 | `upgrade-automation` | Detect new Claude Code features and upgrade your automation |
 | `generate-cover` | Book cover image generation using HTML+CSS+Playwright |
+| `ai-ceo-command-execution` | Step-by-step flows for `/ai-ceo:init`, `morning`, `status`, `approve`, `reject` (kept out of `CLAUDE.md` so they load only when used) |
 
 ### Orchestrator (`CLAUDE.md`)
 
@@ -100,6 +101,19 @@ Let departments work without you in the loop, with guardrails:
 - **Audit log:** every run and verdict goes to `.company/scripts/logs/events.jsonl`
 
 Run `scripts/run-department.sh` from cron or launchd. Requires Python 3 with PyYAML. Details: `org/README.md`, `steering/daily-plan.md`.
+
+### Office Screen (`office/`) — optional
+
+A live 3D office that shows what each department is doing: working, waiting for permission, done or error. Claude Code hooks drive it, and it tails `.company/scripts/logs/events.jsonl`, so unattended runs and quality-gate verdicts (a check or a send-back) appear as they happen. A read-only **Today** panel shows today's plan and pending approvals.
+
+```bash
+node office/server.mjs          # http://localhost:4317
+node office/server.mjs --demo   # fake events, no Claude needed
+```
+
+![Office screen](docs/office.png)
+
+One Node file, no dependencies, localhost only by default. Setup and hooks: [`office/README.md`](office/README.md).
 
 ### Setup Script (`setup.sh`)
 
@@ -150,6 +164,27 @@ Every external-facing action (emails, social posts, invoices, deployments) goes 
 
 This prevents AI from sending embarrassing emails or deploying broken code to production.
 
+### Unattended Work with a Quality Gate (optional)
+
+```mermaid
+flowchart LR
+    P["Morning plan"] --> R["run-department.sh"] --> W["Agent works the task"] --> G{"Quality gate\n(separate read-only agent)"}
+    G -->|pass| D["done"]
+    G -->|reject| F1["First reject:\nback to todo with the reason"] --> W
+    G -->|reject again| F2["Second reject:\nfailed"]
+```
+
+1. **A plan** in `.company/daily-plan/YYYY-MM-DD.md` lists 0-3 tasks per department, each with a "done when" condition
+2. **`scripts/run-department.sh <dept>`** (from cron/launchd) gives the department its next task and runs its agent with the model, tools and time limit from `org/<dept>.yaml`
+3. **A separate agent** that never saw the worker's conversation checks the real deliverable against the condition and the department's `quality_gate`
+4. **Rows can depend on each other:** `(after: #3)` waits for row #3
+
+Example cron entry (every 10 minutes, Engineering):
+
+```
+*/10 9-18 * * * cd /path/to/your-project && .company/scripts/run-department.sh dev
+```
+
 ### Hypothesis Validation Gate
 
 Before any new product, ad channel, or significant investment:
@@ -171,26 +206,25 @@ Max 2 retries. If it fails twice, a retreat report is generated. This prevents b
 ### 1. Clone and setup
 
 ```bash
-# Copy the framework to your project
-cp -r ai-ceo-framework-pack/.claude/ your-project/.claude/
-cp ai-ceo-framework-pack/CLAUDE.md your-project/CLAUDE.md
+git clone https://github.com/JOINCLASS/ai-ceo-framework.git
 
-# Run the setup script
+# Run the setup script from your project directory (not inside the framework repo)
 cd your-project
-bash .claude/setup.sh
+bash ../ai-ceo-framework/setup.sh
 ```
+
+The script copies `CLAUDE.md`, `.claude/agents/`, `.claude/skills/` and `.company/` (steering, department definitions, scripts) into your project.
 
 ### 2. Answer setup questions
 
 The script will ask you:
-- Company name
-- Your name (CEO)
-- Business description
-- Products you're building
-- Tech stack
-- External tools (accounting, CRM, etc.)
-- Which departments to prioritize
-- AI budget
+- Company name and your name (required)
+- Monthly AI budget and auto-approve limit per item
+- Accounting, marketing and analytics tools
+- Content paths, publishing platform and target audience
+
+Every question except the first two has a default; press Enter to accept it.
+Then open Claude Code and run `/ai-ceo:init`: it interviews you about your business and products and generates `VISION.md`, `STATE.md`, `ROADMAP.md` and the department and product state files.
 
 ### 3. Start using it
 
@@ -231,7 +265,7 @@ your-project/
       cmo-agent.md
       ...
     skills/
-      validate-hypothesis/SKILL.md         # 5 skill definitions
+      validate-hypothesis/SKILL.md         # 6 skill definitions
       write-blog/SKILL.md
       ...
   .company/
@@ -244,6 +278,7 @@ your-project/
       policies.md                    # Company policies
       brand.md                       # Brand guidelines
       tech-stack.md                  # Tech stack conventions
+      daily-plan.md                  # Daily plan rules
     products/
       {product-name}/
         STATE.md                     # Per-product state
@@ -259,6 +294,15 @@ your-project/
       consulting/STATE.md
     decisions/
       {YYYY-MM}.md                   # CEO decision log
+    org/                             # Department definitions (agent, model, tools, quality gate)
+      dev.yaml
+      sales.yaml
+      ...
+    scripts/                         # Unattended runner and quality gate
+      run-department.sh
+      lib/
+    daily-plan/
+      {YYYY-MM-DD}.md                # Today's plan
 ```
 
 ---
@@ -287,7 +331,7 @@ A: All data stays in your local `.company/` directory. Nothing is sent anywhere 
 A: The framework was designed for one-person companies but works for small teams too. The approval pipeline naturally supports a single decision-maker (CEO). For larger teams, you may want to customize the approval flow.
 
 **Q: What if an agent fails?**
-A: Built-in error handling: retry up to 3 times with feedback, then escalate to the CEO via the approval queue. Error logs are written to each department's error-log.md.
+A: Built-in error handling: retry up to 3 times with feedback, then escalate to the CEO via the approval queue. Error logs are written to each department's error-log.md. For unattended runs, a run that exceeds `max_minutes` is stopped and marked failed, and work marked done is checked by the quality gate before it counts.
 
 ---
 

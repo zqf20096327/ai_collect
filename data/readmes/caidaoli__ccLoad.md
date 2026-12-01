@@ -113,7 +113,7 @@ Open `http://localhost:8080/web/` and sign in with the `CCLOAD_PASS` from step 1
 Go to **Channels** and click **Add Channel**:
 
 - **API-key upstreams** (official APIs, relay services): the easiest way is **Auto-fill channel configuration**. Paste the address and key your provider gave you (for example `OPENAI_BASE_URL=https://api.example.com` and `OPENAI_API_KEY=sk-...`); ccLoad checks the connection and fetches the model list. When filling the form by hand, enter only the base URL, without `/v1` or an endpoint path. OpenCode Zen / Zen Go have their own entry that prefills the address, so you only add the key.
-- **Subscription accounts** (Codex/ChatGPT, Claude, Antigravity, xAI, CodeBuddy, Accio, Qoder, Loomy, Z.ai Coding Plan, Cursor): choose the account type in Channels and follow the prompts to authorize in the browser or import credentials. Accio supports browser authorization or credential JSON; Qoder also accepts a PAT. Select the matching China or international region for both. Loomy uses SMS sign-in and supports daily check-in.
+- **Subscription accounts** (Codex/ChatGPT, Claude, Antigravity, xAI, CodeBuddy, Accio, Qoder, Loomy, Z.ai Coding Plan, Cursor): choose the account type in Channels and follow the prompts to authorize in the browser or import credentials. Accio supports browser authorization or credential JSON; Qoder also accepts a PAT. Select the matching China or international region for both. Loomy uses SMS sign-in and supports daily check-in. For Antigravity accounts with Google’s AICode scope and an eligible license, select the v1alpha endpoint in the [configuration guide](docs/guide/configuration.md).
 - **Google Vertex AI**: import a Google Cloud service account key (JSON); ccLoad exchanges it for access tokens and serves Gemini models.
 
 **The model list decides whether a channel is used.** ccLoad picks channels by the model name the client requests: if the client asks for `claude-sonnet-4-6`, some channel must list `claude-sonnet-4-6`. Add models with **Fetch Models** or **Common Models**; when the upstream uses a different name, put the upstream name in **Redirect Target**.
@@ -259,12 +259,12 @@ Most turns of a coding agent read files, run commands or make small edits and ne
 
 - **Transparent to clients**: Claude Code, Codex and other clients need no changes. The chosen level is written into the thinking parameters of the protocol actually sent upstream (Anthropic `thinking`, OpenAI/Codex `reasoning.effort`, Gemini `thinkingLevel`) and clamped to the levels the model supports; `max` is offered only when the model's catalog lists it.
 - **Several decision providers**: System One (Jev, vllm-sr), Alibaba Cloud, Gemini Decisions and OpenAI Decisions. Built-in prompts are tuned per provider and matched automatically, and the instructions and five-level criteria can be edited in Settings.
-- **Decision channels fail over too**: Configure one decision model on several decision channels; they are routed by priority, health and cooldown and retried within the shared decision timeout (2 s by default, 0.1–10 s).
+- **Decision channels fail over too**: Configure one decision model on several decision channels, even across providers: the decision channel presets map `decision-auto` to each provider's model, so setting `decision_model` to `decision-auto` fails over between them; they are routed by priority, health and cooldown and retried within the shared decision timeout (2 s by default, 0.1–10 s).
 - **Failures never hold up the request**: On a timeout, error or low-confidence answer, the session keeps its previous level, or the request is sent as is. Explicit client levels such as `model(high)`, `(none)` or a numeric budget skip the judge.
 - **Observable**: Request logs show each decision's suggested level, confidence, the difference from the client's level, and the cost of the decision call.
 - **Opt-in per model**: Pick the covered request models in Settings; changes apply immediately without a restart.
 
-Decision models are recognized by name prefix, which selects the native API and built-in prompt:
+Decision models are recognized by the name prefix of the actual upstream model after channel redirects, which selects the native API and built-in prompt:
 
 | Decision model | Provider | Upstream API |
 | --- | --- | --- |

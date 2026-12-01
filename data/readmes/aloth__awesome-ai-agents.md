@@ -1,4 +1,4 @@
-# Awesome AI Agents [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+# <img src="docs/assets/logo.svg" alt="" width="34" align="absmiddle"> Awesome AI Agents [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24043107.svg)](https://doi.org/10.5281/zenodo.24043107)
@@ -34,6 +34,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [AgentField](https://github.com/Agent-Field/agentfield) — Open-source control plane that makes AI agents callable as microservices. Routing, coordination, memory, async execution, and cryptographic audit trails. Supports Python, Go, and TypeScript.
 - [AgentScope](https://github.com/agentscope-ai/agentscope) — Alibaba's production-ready agent framework with essential abstractions, built-in fine-tuning support, and a visual drag-and-drop interface.
 - [Agno](https://github.com/agno-agi/agno) — Programming language for agentic software. Build and manage multi-agent systems at scale.
+- [Alook](https://github.com/alookai/alook) — Open-source group chat where people and coding agents collaborate in shared rooms.
 - [AutoGen](https://github.com/microsoft/autogen) — Microsoft's multi-agent conversation framework. Supports complex agent topologies.
 - [CAMEL](https://github.com/camel-ai/camel) — Communicative agents for role-playing and multi-agent cooperation. First LLM multi-agent framework.
 - [CopilotKit](https://github.com/CopilotKit/CopilotKit) — Frontend stack for building agent-powered apps with Generative UI. React, Angular, and mobile support; creators of the AG-UI Protocol (adopted by Google, LangChain, AWS, Microsoft, Mastra, and PydanticAI). MIT.
@@ -46,7 +47,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Harmonist](https://github.com/GammaLabTechnologies/harmonist) — Portable AI agent orchestration with mechanical protocol enforcement. 186 agents, zero runtime dependencies.
 - [LangGraph](https://github.com/langchain-ai/langgraph) — Stateful agent workflows as graphs. Part of the LangChain ecosystem.
 - [LightAgent](https://github.com/wanxingai/LightAgent) — Lightweight Python agent framework with tools, memory, MCP/SSE, Skills, workflows, and LightSwarm.
-- [LumiBot](https://github.com/Lumiwealth/lumibot) — Python framework for AI trading agents: research agents hand findings to one trading agent, with
+- [LumiBot](https://github.com/Lumiwealth/lumibot) — Python framework for AI trading agents where research agents hand findings to one trading agent across backtests and live trading on 12 brokers.
 - [Markus](https://github.com/markus-global/markus) — Open-source AI workforce platform for building and running teams of AI agents.
 - [Mastra](https://github.com/mastra-ai/mastra) — TypeScript-first AI agent framework with workflows, RAG, and integrations.
 - [MetaGPT](https://github.com/FoundationAgents/MetaGPT) — Multi-agent framework that mimics a software company with roles (PM, architect, engineer).
@@ -126,6 +127,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Mika](https://github.com/wangzan101/Mika) — On-device Android agent that operates apps and the web on a hidden background screen while you keep using the phone. Apache-2.0.
 - [nanobot](https://github.com/HKUDS/nanobot) — HKU Data Science Lab's ultra-lightweight personal AI agent. Keeps the core small and readable while shipping a full workbench: WebUI, sustained goals, MCP, image generation, multi-channel (Telegram, Signal, Matrix), and multi-provider model routing. Released v0.2.1 (June 2026).
 - [Octop](https://github.com/TencentCloud/Octop) — Tencent Cloud's self-hosted, multi-user AI assistant for households and small teams. Each user gets a personal team of specialist agents behind one process: web dashboard, CLI, desktop apps, cron, and IM channels (Telegram, Discord, Feishu, DingTalk, WeChat, WeCom, QQ). MCP connectors, ACP delegation to Claude Code or OpenCode, tool approval, shell guardrails, and PII redaction. MIT, beta.
+- [Off Grid AI Desktop](https://github.com/off-grid-ai/OGAD) — On-device personal AI assistant for macOS, Windows and Linux that chats with local models, calls MCP tools and serves an OpenAI-compatible API. AGPL-3.0.
 - [OneBox](https://github.com/wangzhishou/OneBox) — Open-source Android personal AI agent driving 90+ in-app tools via natural language. Apache-2.0.
 - [OpenClaw](https://github.com/openclaw/openclaw) — Open-source personal AI agent with tool use, browser control, messaging integration, and persistent memory.
 - [OpenHuman](https://github.com/tinyhumansai/openhuman) — Local-first personal AI agent with 118 OAuth integrations, hierarchical memory tree, and TokenJuice compression. Runs entirely on-device.
@@ -153,7 +155,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 ## Platforms & Low-Code
 
 - [Activepieces](https://github.com/activepieces/activepieces) — Open-source AI workflow automation with 400+ MCP servers for agents.
-- [Agent Barn](https://github.com/aai-labs/agent-barn) — Open-source (Apache-2.0) control plane for AI agents: teams talk to agents in Slack, Teams, Telegram
+- [Agent Barn](https://github.com/aai-labs/agent-barn) — Open-source (Apache-2.0) control plane for AI agents on Kubernetes, connecting teams via Slack, Teams, Telegram, Discord, or email with full audit and cost tracking.
 - [Amazon Bedrock Agents](https://aws.amazon.com/bedrock/agents/) — AWS managed agent service.
 - [Anthropic Claude + Tool Use](https://docs.anthropic.com/en/docs/build-with-claude/tool-use) — Claude's function calling and agent capabilities.
 - [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) — All-in-one desktop & Docker AI app with built-in RAG, agents, and MCP.
@@ -215,7 +217,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Screenpipe](https://github.com/screenpipe/screenpipe) — Local computer history that gives AI agents searchable screen and audio context.
 - [Superpowers](https://github.com/obra/superpowers) — Agentic skills framework and software development methodology for coding agents. Enforces design-before-code, tests-before-features workflows. Works with Claude Code, Codex, Gemini CLI, OpenCode, Cursor, and GitHub Copilot.
 - [Tapetide MCP](https://github.com/Tapetide-hq/nse-bse-indian-stock-market-data-mcp) — MCP server giving agents Indian stock market data for about 8,200 NSE and BSE stocks.
-- [ViralForge](https://github.com/fendouai/ViralForge) - Open-source CLI and MCP tools for local short-video structure analysis, editable VFML projects, and costed
+- [ViralForge](https://github.com/fendouai/ViralForge) — Open-source CLI and MCP tools for local short-video structure analysis, editable VFML projects, and costed variant scripts.
 - [Xquik](https://github.com/Xquik-dev/x-twitter-scraper) — Agent skill and MCP server for X data workflows.
 
 ### Memory & State
@@ -381,6 +383,8 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 ## License
 
 [![CC0](https://licensebuttons.net/p/zero/1.0/88x31.png)](https://creativecommons.org/publicdomain/zero/1.0/)
+
+Project name and brand assets: [All Rights Reserved](docs/assets/LICENSE.md).
 
 ---
 
