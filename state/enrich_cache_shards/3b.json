@@ -5535,5 +5535,29 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "Fikri-20/ai-engineering-field-map": {
+  "rel_ver": "v4.4.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 66,
+   "Python": 34
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

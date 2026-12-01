@@ -4993,5 +4993,22 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "adelinecaviezel-blip/coregold-usdt-vcc-idle-compute-heavy-scripts-cost-control-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

@@ -4841,13 +4841,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
    "release": "20261124",
    "security": "20261124",
    "contrib": "20261124",
-   "lang": "20261124"
-  }
+   "lang": "20261124",
+   "commit": "20261201"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "Tencent-Hunyuan/Hy-MT3": {
   "rel_ver": null,
@@ -5088,6 +5091,29 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "codeWithNitish01/OpenUltron": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 84,
+   "Rust": 7,
+   "TypeScript": 7,
+   "Shell": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

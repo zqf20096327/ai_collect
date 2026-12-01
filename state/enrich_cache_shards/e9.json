@@ -4162,8 +4162,8 @@
   }
  },
  "erensrtky/cogit": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v1.5.3",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4175,16 +4175,20 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "release": "20261101",
+   "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
    "commit": "20261111"
   },
   "commit_90d": 426,
-  "commit_7d": 116
+  "commit_7d": 116,
+  "rel_pub": "2026-11-25",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": false
  },
  "Alpha-Park/genpark-personal-agent-longevity-biomarker-velocity-skill": {
   "rel_ver": null,

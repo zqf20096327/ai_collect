@@ -5753,5 +5753,51 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "SeojunRoth/facefusion-3-1-studio-x64": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "GEEKOMOfficial/geekom-a9-mega-local-llm-benchmarks": {
+  "rel_ver": "v1.0",
+  "rel_pub": "2026-10-26",
+  "rel_days": 36,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 79,
+   "Shell": 21
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

@@ -5393,5 +5393,46 @@
    "contrib": "20261129",
    "lang": "20261129"
   }
+ },
+ "sprucevise47/sageattention-2-windows-local-ai": {
+  "commit_90d": 10,
+  "commit_7d": 10,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "Tencent-Hunyuan/ORAV-Bench": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

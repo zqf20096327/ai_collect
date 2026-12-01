@@ -384,11 +384,11 @@
  },
  "cloudflare/sandbox-sdk": {
   "commit_7d": 0,
-  "commit_90d": 221,
+  "commit_90d": 213,
   "rel_ver": "@cloudflare/sandbox@1.0.3",
   "rel_pub": "2026-10-22",
-  "rel_days": 23,
-  "rel_n90": 11,
+  "rel_days": 40,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -405,10 +405,10 @@
    "Dockerfile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5333,6 +5333,28 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "jamcourtyard386/browser-use-ai-portable": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

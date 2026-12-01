@@ -5531,5 +5531,117 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "aimacode/old-links": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "elfrontend-org/video-wizard": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 83,
+   "JavaScript": 10,
+   "Python": 6,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "logeshkannan19/DropShipping-AI-Agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 97,
+   "Shell": 2,
+   "Jupyter Notebook": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "Occams-Shaver-Group/Katra-Portable-Agentic-Memory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "TypeScript": 81,
+   "Python": 11,
+   "JavaScript": 3,
+   "Shell": 2,
+   "HTML": 2
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "DJTOMATO/GarlicDiffusion": {
+  "rel_ver": "v1.17",
+  "rel_pub": "2026-11-27",
+  "rel_days": 4,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 94,
+   "HTML": 5,
+   "Python": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

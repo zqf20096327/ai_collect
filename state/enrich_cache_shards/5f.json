@@ -1774,13 +1774,16 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261019",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261201",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261201"
+  },
+  "commit_90d": 3,
+  "commit_7d": 1
  },
  "Samopal88/ai-platform": {
   "rel_ver": null,
@@ -5680,6 +5683,50 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "closure5573/facefusion-fp8": {
+  "commit_90d": 8,
+  "commit_7d": 8,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "syscall737/applio-rvc-v3-voice-cloning-studio-portable-x64": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

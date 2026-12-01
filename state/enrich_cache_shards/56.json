@@ -4362,11 +4362,11 @@
   }
  },
  "microsoft/copilot-sdk": {
-  "commit_90d": 272,
-  "commit_7d": 10,
-  "rel_ver": "v2.0.2-preview.7",
-  "rel_pub": "2026-11-23",
-  "rel_days": 1,
+  "commit_90d": 250,
+  "commit_7d": 16,
+  "rel_ver": "v2.0.5-preview.3",
+  "rel_pub": "2026-12-01",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4382,10 +4382,10 @@
    "Go": 15,
    "Python": 14
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261117",
    "contrib": "20261117",
    "lang": "20261117"
@@ -4774,6 +4774,51 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "GHuyHuynh/openllm-web": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 98,
+   "CSS": 2,
+   "HTML": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "dcherrera/Foundry": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 93,
+   "Cuda": 3,
+   "Shell": 1,
+   "Python": 1,
+   "M": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

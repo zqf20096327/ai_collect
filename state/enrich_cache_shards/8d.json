@@ -4830,11 +4830,11 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261101",
+  "enriched_at": "20261201",
   "dim_ts": {
    "commit": "20261101",
    "release": "20261101",
-   "security": "20261101",
+   "security": "20261201",
    "contrib": "20261101",
    "lang": "20261101"
   }
@@ -5557,6 +5557,116 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "screedelta61/uvr5-local-ai": {
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "fastai/docker-containers": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "Shell": 85,
+   "Ruby": 6,
+   "Python": 5,
+   "Dockerfile": 4
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "vazquez508/comfyui-inpaint-workflow-cuda": {
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "snyder678/wan-2-1-video-ai-local": {
+  "commit_90d": 5,
+  "commit_7d": 5,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "subarasi520/cmh-skills": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

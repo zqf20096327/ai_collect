@@ -2667,8 +2667,8 @@
   }
  },
  "diivi/aseprite-mcp": {
-  "commit_90d": 11,
-  "commit_7d": 0,
+  "commit_90d": 13,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -2682,10 +2682,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261121",
    "contrib": "20261022",
    "lang": "20261022"
@@ -5195,6 +5195,27 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "fortalbrz/llmopenfinance": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Makefile": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

@@ -181,11 +181,11 @@
   }
  },
  "microsoft/hummingbird": {
-  "commit_7d": 0,
-  "commit_90d": 1,
+  "commit_7d": 3,
+  "commit_90d": 4,
   "rel_ver": "v0.4.12",
   "rel_pub": "2024-10-24",
-  "rel_days": 722,
+  "rel_days": 768,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -201,10 +201,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2903,8 +2903,8 @@
  "PythonnotJava/RemindAI": {
   "rel_ver": "V1.0.5",
   "rel_pub": "2026-07-29",
-  "rel_days": 86,
-  "rel_n90": 1,
+  "rel_days": 125,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2919,9 +2919,9 @@
    "C++": 1,
    "Python": 1
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "release": "20261023",
+   "release": "20261201",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",

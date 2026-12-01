@@ -1472,16 +1472,16 @@
    "CSS": 3,
    "JavaScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261201",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261101"
+   "commit": "20261201"
   },
-  "commit_90d": 721,
-  "commit_7d": 380,
+  "commit_90d": 782,
+  "commit_7d": 25,
   "rel_pub": "2026-10-30",
   "rel_days": 19,
   "rel_n90": 4,
@@ -4984,6 +4984,33 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "orailnoor/orchard": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 91,
+   "Objective-C++": 4,
+   "Shell": 2,
+   "Python": 2,
+   "Objective-C": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

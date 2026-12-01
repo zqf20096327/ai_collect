@@ -4087,8 +4087,8 @@
   }
  },
  "Corebrum/corebrum-synapse": {
-  "commit_90d": 126,
-  "commit_7d": 8,
+  "commit_90d": 82,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4103,10 +4103,10 @@
    "TypeScript": 15,
    "Python": 6
   },
-  "enriched_at": "20261101",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261101",
-   "release": "20261101",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101"
@@ -4826,13 +4826,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
    "release": "20261124",
    "security": "20261124",
    "contrib": "20261124",
-   "lang": "20261124"
-  }
+   "lang": "20261124",
+   "commit": "20261201"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "Students-of-Local/smoothstone": {
   "rel_ver": null,
@@ -4930,6 +4933,58 @@
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
+  }
+ },
+ "farena-ai/noetrel": {
+  "rel_ver": "v3.71.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 67,
+   "JavaScript": 23,
+   "HTML": 2,
+   "CSS": 2,
+   "C++": 2
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "Pipedream-cell/EchoQuill": {
+  "rel_ver": "v1.54",
+  "rel_pub": "2026-12-01",
+  "rel_days": 0,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "PowerShell": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

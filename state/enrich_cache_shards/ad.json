@@ -5179,11 +5179,11 @@
   }
  },
  "AhmadHassan-BTed/Jantt": {
-  "commit_90d": 223,
-  "commit_7d": 25,
+  "commit_90d": 183,
+  "commit_7d": 19,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-11-02",
-  "rel_days": 22,
+  "rel_days": 29,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -5199,10 +5199,10 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124"

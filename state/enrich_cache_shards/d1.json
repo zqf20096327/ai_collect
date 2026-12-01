@@ -5529,11 +5529,11 @@
   }
  },
  "HKUDS/TokenWise": {
-  "commit_90d": 6,
-  "commit_7d": 6,
+  "commit_90d": 9,
+  "commit_7d": 2,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-02-25",
-  "rel_days": 272,
+  "rel_days": 279,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -5549,10 +5549,10 @@
    "HTML": 4,
    "Shell": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124"
@@ -5698,6 +5698,27 @@
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
+  }
+ },
+ "microsoft/github-advisory-mcp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 97,
+   "Shell": 3,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

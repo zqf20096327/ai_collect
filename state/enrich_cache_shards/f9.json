@@ -90,11 +90,11 @@
   }
  },
  "tmoroney/auto-subs": {
-  "commit_90d": 226,
-  "commit_7d": 0,
+  "commit_90d": 325,
+  "commit_7d": 45,
   "rel_ver": "v3.11.0",
   "rel_pub": "2026-09-29",
-  "rel_days": 56,
+  "rel_days": 63,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -110,10 +110,10 @@
    "C++": 9,
    "CMake": 2
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4957,6 +4957,53 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "datamllab/pyodds": {
+  "commit_90d": 2,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "ikunboy982688/ggchat": {
+  "rel_ver": "v1.0.3",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 99,
+   "GLSL": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

@@ -283,12 +283,12 @@
   }
  },
  "HG-ha/MTools": {
-  "commit_7d": 0,
-  "commit_90d": 16,
+  "commit_7d": 8,
+  "commit_90d": 21,
   "rel_ver": "v0.2.4",
   "rel_pub": "2026-10-08",
-  "rel_days": 9,
-  "rel_n90": 3,
+  "rel_days": 54,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -300,10 +300,10 @@
    "Python": 100,
    "Dart": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4456,10 +4456,10 @@
   }
  },
  "vercel-labs/ui": {
-  "commit_90d": 734,
-  "commit_7d": 165,
-  "rel_ver": "@ui-sdk/web@0.1.0-beta.16",
-  "rel_pub": "2026-11-23",
+  "commit_90d": 1018,
+  "commit_7d": 284,
+  "rel_ver": "@ui-sdk/web@0.1.0-beta.23",
+  "rel_pub": "2026-11-30",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -4476,10 +4476,10 @@
    "CSS": 2,
    "Vue": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261117",
    "contrib": "20261117",
    "lang": "20261117"
@@ -4811,6 +4811,29 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "pHEnoMEnoN-Cheng/deslop": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

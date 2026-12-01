@@ -83,10 +83,10 @@
  },
  "any4ai/AnyCrawl": {
   "commit_7d": 2,
-  "commit_90d": 85,
+  "commit_90d": 87,
   "rel_ver": "v1.2.1",
   "rel_pub": "2026-09-19",
-  "rel_days": 55,
+  "rel_days": 73,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -102,10 +102,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -333,10 +333,10 @@
  },
  "i365dev/free4chat": {
   "commit_7d": 0,
-  "commit_90d": 854,
+  "commit_90d": 547,
   "rel_ver": "agent-v0.5.62",
   "rel_pub": "2026-10-21",
-  "rel_days": 28,
+  "rel_days": 41,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -352,10 +352,10 @@
    "Shell": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -4852,5 +4852,58 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "secureagentics/Adrian-OSS": {
+  "commit_90d": 4,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 11,
+  "lang": {
+   "Python": 60,
+   "Go": 21,
+   "TypeScript": 18,
+   "Shell": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "easyshell-ai/easyshell": {
+  "rel_ver": "v2.0.2",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Java": 65,
+   "TypeScript": 28,
+   "CSS": 2,
+   "Go": 2,
+   "Python": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

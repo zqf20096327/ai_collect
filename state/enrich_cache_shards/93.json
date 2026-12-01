@@ -245,11 +245,11 @@
  },
  "ggml-org/llama.vim": {
   "commit_7d": 0,
-  "commit_90d": 15,
+  "commit_90d": 3,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-08-24",
-  "rel_days": 54,
-  "rel_n90": 1,
+  "rel_days": 99,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -261,10 +261,10 @@
    "Vim Script": 90,
    "Shell": 10
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5188,13 +5188,16 @@
    "JavaScript": 0,
    "Inno Setup": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261201",
   "dim_ts": {
    "release": "20261123",
    "security": "20261123",
    "contrib": "20261123",
-   "lang": "20261123"
-  }
+   "lang": "20261123",
+   "commit": "20261201"
+  },
+  "commit_90d": 10,
+  "commit_7d": 7
  },
  "SomeoneUnlicensed/anal": {
   "rel_ver": "v0.3.0",
@@ -5355,6 +5358,87 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "Minglink/Writer": {
+  "rel_ver": "v0.1.8",
+  "rel_pub": "2026-11-28",
+  "rel_days": 3,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 86,
+   "Vue": 11,
+   "JavaScript": 2,
+   "CSS": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "Konakonai/lanner": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 94,
+   "Python": 4,
+   "CSS": 1,
+   "Nix": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "legatolabs/legato": {
+  "rel_ver": "v0.3.6",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 82,
+   "Swift": 11,
+   "CSS": 2,
+   "JavaScript": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

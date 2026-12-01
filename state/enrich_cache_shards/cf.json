@@ -172,8 +172,8 @@
   }
  },
  "microsoft/TypeChat": {
-  "commit_90d": 72,
-  "commit_7d": 4,
+  "commit_90d": 84,
+  "commit_7d": 12,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -188,10 +188,10 @@
    "Jupyter Notebook": 5,
    "Nunjucks": 2
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

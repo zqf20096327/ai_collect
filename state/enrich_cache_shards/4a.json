@@ -4792,5 +4792,31 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "brainfish-ai/webcrawl": {
+  "rel_ver": "v1.4.8",
+  "rel_pub": "2026-11-15",
+  "rel_days": 16,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 95,
+   "JavaScript": 2,
+   "HTML": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

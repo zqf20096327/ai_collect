@@ -472,11 +472,11 @@
   }
  },
  "inkeep/agents": {
-  "commit_90d": 58,
-  "commit_7d": 3,
+  "commit_90d": 57,
+  "commit_7d": 2,
   "rel_ver": "v0.68.4",
   "rel_pub": "2026-04-15",
-  "rel_days": 220,
+  "rel_days": 230,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -492,10 +492,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4189,10 +4189,10 @@
   }
  },
  "YanQuan-dozzy/Boss-Claw": {
-  "rel_ver": "v2.6.0",
-  "rel_pub": "2026-10-22",
-  "rel_days": 5,
-  "rel_n90": 6,
+  "rel_ver": "v2.6.4",
+  "rel_pub": "2026-11-20",
+  "rel_days": 11,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4207,13 +4207,16 @@
    "CSS": 5,
    "Batchfile": 0
   },
-  "enriched_at": "20261027",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "release": "20261027",
+   "release": "20261201",
    "security": "20261027",
    "contrib": "20261027",
-   "lang": "20261027"
-  }
+   "lang": "20261027",
+   "commit": "20261201"
+  },
+  "commit_90d": 151,
+  "commit_7d": 1
  },
  "reacherwu/PharmaCore": {
   "rel_ver": null,
@@ -5163,6 +5166,75 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "Alexintosh/Frankengine": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 50,
+   "Cuda": 33,
+   "Python": 12,
+   "Shell": 3,
+   "CMake": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "JohnnyGroissl/EvoCiv-Preview": {
+  "rel_ver": "v0.3.0-preview.1",
+  "rel_pub": "2026-11-29",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "Swift": 37,
+   "Shell": 3
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "nunodonato/tinyleague": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 96,
+   "Python": 4,
+   "CSS": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

@@ -234,7 +234,7 @@
   "commit_7d": 0,
   "rel_ver": "1.18.0",
   "rel_pub": "2026-02-18",
-  "rel_days": 257,
+  "rel_days": 286,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -246,10 +246,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5056,6 +5056,30 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "linkedin/TE2Rules": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 95,
+   "Jupyter Notebook": 5
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

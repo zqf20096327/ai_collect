@@ -253,11 +253,11 @@
   }
  },
  "microsoft/vscode-jupyter": {
-  "commit_7d": 0,
-  "commit_90d": 18,
+  "commit_7d": 3,
+  "commit_90d": 21,
   "rel_ver": "v2025.9.1",
   "rel_pub": "2025-10-13",
-  "rel_days": 407,
+  "rel_days": 414,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -276,10 +276,10 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4859,6 +4859,28 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "stefany-cn/DL_final_project": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 61,
+   "Jupyter Notebook": 36,
+   "TeX": 3,
+   "Makefile": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

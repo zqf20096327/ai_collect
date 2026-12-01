@@ -145,11 +145,11 @@
   }
  },
  "tensorflow/datasets": {
-  "commit_7d": 3,
+  "commit_7d": 0,
   "commit_90d": 22,
   "rel_ver": "v4.9.10",
   "rel_pub": "2026-05-08",
-  "rel_days": 189,
+  "rel_days": 207,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -165,10 +165,10 @@
    "NewLisp": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4944,6 +4944,28 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "tartmutex68/udio-ai-cuda": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

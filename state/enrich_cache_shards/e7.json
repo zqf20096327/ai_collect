@@ -1623,9 +1623,9 @@
   }
  },
  "embedded-society/altium-designer-mcp": {
-  "rel_ver": "v1.2.2",
-  "rel_pub": "2026-10-09",
-  "rel_days": 10,
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-11-02",
+  "rel_days": 29,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1644,13 +1644,16 @@
    "Python": 1,
    "Shell": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261201",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261201"
+  },
+  "commit_90d": 262,
+  "commit_7d": 0
  },
  "get-Lucid/Lucid": {
   "rel_ver": null,
@@ -3870,11 +3873,11 @@
    "Shell": 1,
    "C++": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261201",
   "dim_ts": {
    "commit": "20261126",
    "release": "20261126",
-   "security": "20261101",
+   "security": "20261201",
    "contrib": "20261101",
    "lang": "20261101"
   }

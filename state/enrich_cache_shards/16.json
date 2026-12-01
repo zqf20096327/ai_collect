@@ -4921,5 +4921,59 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "qianhaoq/dota2.ai": {
+  "rel_ver": "dsh-v0.2.99",
+  "rel_pub": "2026-12-01",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 54,
+   "JavaScript": 43,
+   "CSS": 3,
+   "Python": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "abcubed3/okf": {
+  "rel_ver": "v1.0.16",
+  "rel_pub": "2026-12-01",
+  "rel_days": 0,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 82,
+   "JavaScript": 13,
+   "CSS": 2,
+   "HTML": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

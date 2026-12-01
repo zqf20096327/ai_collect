@@ -142,12 +142,12 @@
   }
  },
  "Nixtla/neuralforecast": {
-  "commit_90d": 60,
-  "commit_7d": 10,
-  "rel_ver": "v3.3.1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 14,
-  "rel_n90": 3,
+  "commit_90d": 66,
+  "commit_7d": 9,
+  "rel_ver": "v3.4.0",
+  "rel_pub": "2026-11-24",
+  "rel_days": 7,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -161,10 +161,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4760,6 +4760,28 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "sophiaharden384/smooth-workflow-local-ai": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

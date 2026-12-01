@@ -4277,10 +4277,10 @@
   }
  },
  "Xpropel/Pi-Remote": {
-  "commit_90d": 29,
-  "commit_7d": 29,
-  "rel_ver": "v2.1.10",
-  "rel_pub": "2026-10-31",
+  "commit_90d": 61,
+  "commit_7d": 9,
+  "rel_ver": "v2.2.2",
+  "rel_pub": "2026-11-30",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4297,10 +4297,10 @@
    "Shell": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261101",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261101",
-   "release": "20261101",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101"
@@ -5211,6 +5211,58 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "lobu-ai/lobu": {
+  "commit_90d": 1816,
+  "commit_7d": 129,
+  "rel_ver": "lobu-v25.0.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 42,
+  "lang": {
+   "TypeScript": 94,
+   "Shell": 2,
+   "PLpgSQL": 2,
+   "JavaScript": 2,
+   "Go Template": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "brettr2301/hunyuan3d-2-webui": {
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

@@ -141,11 +141,11 @@
   }
  },
  "atomicstrata/llm-wiki-compiler": {
-  "commit_90d": 123,
-  "commit_7d": 8,
+  "commit_90d": 126,
+  "commit_7d": 2,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 36,
+  "rel_days": 43,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -161,10 +161,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -316,8 +316,8 @@
   }
  },
  "atlassian/atlassian-mcp-server": {
-  "commit_90d": 34,
-  "commit_7d": 0,
+  "commit_90d": 32,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -329,10 +329,10 @@
    "JavaScript": 74,
    "Python": 26
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

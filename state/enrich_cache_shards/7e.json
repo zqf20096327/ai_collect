@@ -254,11 +254,11 @@
   }
  },
  "jeshraghian/snntorch": {
-  "commit_7d": 2,
-  "commit_90d": 105,
+  "commit_7d": 4,
+  "commit_90d": 81,
   "rel_ver": "v0.8.1",
   "rel_pub": "2024-03-17",
-  "rel_days": 958,
+  "rel_days": 989,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "Jupyter Notebook": 34,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

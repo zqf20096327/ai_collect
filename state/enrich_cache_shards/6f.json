@@ -282,11 +282,11 @@
   }
  },
  "google-github-actions/run-gemini-cli": {
-  "commit_90d": 1,
+  "commit_90d": 2,
   "commit_7d": 1,
   "rel_ver": "v0.1.22",
   "rel_pub": "2026-04-24",
-  "rel_days": 211,
+  "rel_days": 221,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -302,10 +302,10 @@
    "Shell": 34,
    "JavaScript": 14
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5070,6 +5070,95 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "cooperstruct/liveportrait-ai-face-animator-portable-webui-x64": {
+  "commit_90d": 8,
+  "commit_7d": 8,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "illien-dev/sharur": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 58,
+   "TypeScript": 24,
+   "JavaScript": 16,
+   "Shell": 3
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "outerreaches/moonshine": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 41,
+   "Cuda": 37,
+   "Python": 17,
+   "C++": 3,
+   "Makefile": 2
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "hideaway007/bigfish-stage": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 50,
+   "TypeScript": 42,
+   "CSS": 7,
+   "HTML": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

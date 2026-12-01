@@ -29,11 +29,11 @@
   }
  },
  "Trusted-AI/adversarial-robustness-toolbox": {
-  "commit_7d": 1,
-  "commit_90d": 152,
+  "commit_7d": 0,
+  "commit_90d": 156,
   "rel_ver": "1.20.1",
   "rel_pub": "2025-07-07",
-  "rel_days": 505,
+  "rel_days": 512,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -48,10 +48,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -73,10 +73,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4225,21 +4225,21 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261201",
   "dim_ts": {
    "commit": "20261126",
    "release": "20261126",
-   "security": "20261101",
+   "security": "20261201",
    "contrib": "20261101",
    "lang": "20261101"
   }
  },
  "matthewprice/JobFinderOS": {
   "commit_90d": 18,
-  "commit_7d": 5,
+  "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-31",
-  "rel_days": 1,
+  "rel_days": 31,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4253,10 +4253,10 @@
    "Shell": 5,
    "PowerShell": 1
   },
-  "enriched_at": "20261101",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261101",
-   "release": "20261101",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101"
@@ -5026,13 +5026,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261121",
+  "enriched_at": "20261201",
   "dim_ts": {
    "release": "20261121",
    "security": "20261121",
    "contrib": "20261121",
-   "lang": "20261121"
-  }
+   "lang": "20261121",
+   "commit": "20261201"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "memengine/memory-api": {
   "rel_ver": null,
@@ -5217,6 +5220,88 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "pdovhomilja/nextcrm-app": {
+  "commit_90d": 650,
+  "commit_7d": 47,
+  "rel_ver": "v0.47.2",
+  "rel_pub": "2026-12-01",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 14,
+  "sec_worst": "critical",
+  "sec_last": "2026-11-27",
+  "sec_ids": [
+   "GHSA-28xm-x343-cwrj(-,medium)",
+   "GHSA-68wm-f6c9-3mjj(-,medium)",
+   "GHSA-r7f5-r6gv-p5q7(-,high)",
+   "GHSA-vw33-xvhq-6vvp(-,high)",
+   "GHSA-f9m7-8q85-88p8(-,medium)",
+   "GHSA-qrjv-7g95-8c7r(-,high)",
+   "GHSA-q96c-2vj9-8v7f(-,medium)",
+   "GHSA-vq6p-3qj5-p666(CVE-2026-102347,high)"
+  ],
+  "contrib_n": 17,
+  "lang": {
+   "TypeScript": 93,
+   "MDX": 5,
+   "PLpgSQL": 1,
+   "JavaScript": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "DenisVlahos/fooocus-ai-webui-x64": {
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "LearningNodes/Elen": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 85,
+   "JavaScript": 14,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

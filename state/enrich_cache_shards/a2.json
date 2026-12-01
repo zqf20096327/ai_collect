@@ -369,12 +369,12 @@
   }
  },
  "test-zeus-ai/testzeus-hercules": {
-  "commit_7d": 6,
-  "commit_90d": 22,
-  "rel_ver": "2.0.1",
-  "rel_pub": "2026-11-23",
+  "commit_7d": 2,
+  "commit_90d": 24,
+  "rel_ver": "2.0.2",
+  "rel_pub": "2026-11-30",
   "rel_days": 1,
-  "rel_n90": 2,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -389,10 +389,10 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5287,6 +5287,44 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "lidambrunel309-ship-it/coregold-usdt-vcc-ai-coding-multiple-subscriptions-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "gorkemio/siper": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 98,
+   "CSS": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

@@ -111,11 +111,11 @@
  },
  "lynote-ai/humanize-text": {
   "commit_7d": 1,
-  "commit_90d": 36,
+  "commit_90d": 27,
   "rel_ver": "v1.5.2",
   "rel_pub": "2026-08-05",
-  "rel_days": 80,
-  "rel_n90": 1,
+  "rel_days": 118,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -130,10 +130,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261024",
-   "release": "20261024",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -166,11 +166,11 @@
   }
  },
  "GoogleCloudPlatform/asl-ml-immersion": {
-  "commit_7d": 1,
-  "commit_90d": 35,
+  "commit_7d": 4,
+  "commit_90d": 34,
   "rel_ver": "keras3",
   "rel_pub": "2026-01-14",
-  "rel_days": 314,
+  "rel_days": 321,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -186,10 +186,10 @@
    "HTML": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4669,6 +4669,26 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "langchain-ai/lca-langsmith-essentials": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 89,
+   "HTML": 11
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

@@ -438,7 +438,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.6.5",
   "rel_pub": "2026-05-19",
-  "rel_days": 152,
+  "rel_days": 196,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -451,10 +451,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4415,6 +4415,28 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "cooperpetrel/comfyui-desktop-cuda": {
+  "commit_90d": 8,
+  "commit_7d": 8,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

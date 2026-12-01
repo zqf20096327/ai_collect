@@ -724,7 +724,7 @@
   "commit_7d": 0,
   "rel_ver": "3.0.2",
   "rel_pub": "2024-10-18",
-  "rel_days": 730,
+  "rel_days": 774,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -740,10 +740,10 @@
    "HTML": 1,
    "Groovy": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4886,6 +4886,53 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "kite-cursor/devin-ai-local-session-manager-x64": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "tereno-xyz/nami": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 90,
+   "Python": 10,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

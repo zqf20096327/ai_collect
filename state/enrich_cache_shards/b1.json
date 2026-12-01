@@ -86,12 +86,12 @@
   }
  },
  "potpie-ai/potpie": {
-  "commit_90d": 28,
+  "commit_90d": 23,
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-08-31",
-  "rel_days": 85,
-  "rel_n90": 1,
+  "rel_days": 92,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -106,10 +106,10 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4900,6 +4900,31 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "mishafyi/OpenFigma-MCP": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 49,
+   "TypeScript": 43,
+   "HTML": 8
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

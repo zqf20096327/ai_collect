@@ -4781,5 +4781,58 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "JackYBT/zero-gradient-chess": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 41,
+   "HTML": 27,
+   "C++": 26,
+   "C": 3,
+   "TeX": 2
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "wanghuayu666/LycheePro": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 89,
+   "HTML": 7,
+   "JavaScript": 2,
+   "CSS": 2
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
  }
 }

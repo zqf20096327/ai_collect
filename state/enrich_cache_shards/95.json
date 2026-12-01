@@ -106,11 +106,11 @@
   }
  },
  "ramitsurana/awesome-kubernetes": {
-  "commit_7d": 3,
-  "commit_90d": 6,
+  "commit_7d": 2,
+  "commit_90d": 8,
   "rel_ver": "v5.0",
   "rel_pub": "2020-01-02",
-  "rel_days": 2495,
+  "rel_days": 2525,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -124,10 +124,10 @@
    "Makefile": 26,
    "Dockerfile": 22
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261101",
-   "release": "20261101",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6507,6 +6507,48 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "Viktorooos/turnout": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 97,
+   "JavaScript": 3,
+   "Python": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "Ann-Diana/neurontrail": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

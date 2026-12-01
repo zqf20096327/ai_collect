@@ -106,11 +106,11 @@
   }
  },
  "Lightning-AI/pytorch-lightning": {
-  "commit_7d": 8,
-  "commit_90d": 21,
+  "commit_7d": 65,
+  "commit_90d": 85,
   "rel_ver": "2.6.6",
   "rel_pub": "2026-09-10",
-  "rel_days": 75,
+  "rel_days": 82,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -126,10 +126,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -480,12 +480,12 @@
   }
  },
  "Kc1t/alethe-agents": {
-  "commit_90d": 538,
-  "commit_7d": 21,
+  "commit_90d": 421,
+  "commit_7d": 3,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-09-20",
-  "rel_days": 51,
-  "rel_n90": 2,
+  "rel_days": 72,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -500,10 +500,10 @@
    "JavaScript": 1,
    "Python": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261110",
-   "release": "20261110",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5016,6 +5016,32 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "WTHH031230/VASP": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "JavaScript": 0,
+   "Shell": 0,
+   "TypeScript": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

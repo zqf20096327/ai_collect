@@ -352,11 +352,11 @@
   }
  },
  "Lightning-AI/torchmetrics": {
-  "commit_7d": 3,
-  "commit_90d": 16,
+  "commit_7d": 33,
+  "commit_90d": 57,
   "rel_ver": "v1.9.0",
   "rel_pub": "2026-03-09",
-  "rel_days": 260,
+  "rel_days": 267,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -370,10 +370,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1012,7 +1012,7 @@
   }
  },
  "margelo/react-native-skills": {
-  "commit_7d": 0,
+  "commit_7d": 2,
   "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
@@ -1022,10 +1022,10 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

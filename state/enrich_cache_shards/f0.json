@@ -540,11 +540,11 @@
   }
  },
  "lucidrains/BS-RoFormer": {
-  "commit_7d": 2,
-  "commit_90d": 3,
+  "commit_7d": 1,
+  "commit_90d": 4,
   "rel_ver": "1.1.0",
   "rel_pub": "2026-02-01",
-  "rel_days": 282,
+  "rel_days": 303,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -556,21 +556,21 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261110",
-   "release": "20261110",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "rome-os/rome": {
-  "commit_7d": 211,
-  "commit_90d": 1387,
-  "rel_ver": "v1.1.199",
-  "rel_pub": "2026-11-16",
-  "rel_days": 0,
+  "commit_7d": 207,
+  "commit_90d": 1740,
+  "rel_ver": "v1.1.233",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -586,11 +586,11 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
-   "security": "20261017",
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -4777,6 +4777,25 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "aniketcodes/flowmap-cli": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

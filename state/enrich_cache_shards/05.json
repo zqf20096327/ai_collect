@@ -546,7 +546,7 @@
   }
  },
  "SeekingDream/Static-to-Dynamic-LLMEval": {
-  "commit_7d": 0,
+  "commit_7d": 2,
   "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
@@ -556,10 +556,10 @@
   "sec_ids": [],
   "contrib_n": 11,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1450,13 +1450,16 @@
    "Dockerfile": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261201",
   "dim_ts": {
    "release": "20261019",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261201"
+  },
+  "commit_90d": 8,
+  "commit_7d": 0
  },
  "vigorlee/eidra-agent": {
   "rel_ver": null,
@@ -5489,6 +5492,53 @@
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
+  }
+ },
+ "ryokent2832/gmgn-ai-bullx-neo-fast-trench-sniper-bot": {
+  "commit_90d": 11,
+  "commit_7d": 11,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 61,
+   "Python": 39
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "commit": "20261201",
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
+  }
+ },
+ "adamski93/fuel-gauge-for-orca": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 0,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 88,
+   "Shell": 12
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

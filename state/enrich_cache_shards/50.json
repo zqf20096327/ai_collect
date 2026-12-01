@@ -328,11 +328,11 @@
   }
  },
  "Guru322/GURU-Ai": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 4,
+  "commit_7d": 4,
   "rel_ver": "GuruBot",
   "rel_pub": "2023-09-27",
-  "rel_days": 1116,
+  "rel_days": 1161,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -346,10 +346,10 @@
    "HTML": 5,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4778,6 +4778,27 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "nobodywho-ooo/acmdthat": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 78,
+   "Nix": 19,
+   "Just": 3
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

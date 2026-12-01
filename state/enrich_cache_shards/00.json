@@ -155,10 +155,10 @@
   }
  },
  "s2b-dev/smart-second-brain": {
-  "commit_90d": 233,
-  "commit_7d": 27,
-  "rel_ver": "2.6.0",
-  "rel_pub": "2026-11-20",
+  "commit_90d": 158,
+  "commit_7d": 19,
+  "rel_ver": "2.7.2",
+  "rel_pub": "2026-11-27",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
@@ -175,10 +175,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5256,6 +5256,27 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "mertmmercan/yapay-zeka-yazilim-ofisi": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 92,
+   "HTML": 6,
+   "CSS": 2
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

@@ -112,12 +112,12 @@
   }
  },
  "meizhong986/WhisperJAV": {
-  "commit_7d": 0,
-  "commit_90d": 1672,
-  "rel_ver": "v1.10.2",
-  "rel_pub": "2026-11-15",
-  "rel_days": 9,
-  "rel_n90": 7,
+  "commit_7d": 12,
+  "commit_90d": 1772,
+  "rel_ver": "v1.10.3",
+  "rel_pub": "2026-11-27",
+  "rel_days": 4,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -132,10 +132,10 @@
    "Batchfile": 2,
    "HTML": 2
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5602,6 +5602,32 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "mahakammoonlightstudio-beep/Kertomus": {
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-11-16",
+  "rel_days": 15,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 66,
+   "JavaScript": 26,
+   "CSS": 8,
+   "HTML": 0
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

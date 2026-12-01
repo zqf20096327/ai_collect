@@ -1267,9 +1267,9 @@
   "commit_7d": 0
  },
  "YosefLab/scib-metrics": {
-  "rel_ver": "v0.6.1",
-  "rel_pub": "2026-09-10",
-  "rel_days": 39,
+  "rel_ver": "v0.6.2",
+  "rel_pub": "2026-11-01",
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1281,13 +1281,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261201",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261201"
+  },
+  "commit_90d": 27,
+  "commit_7d": 2
  },
  "google-deepmind/gemma_penzai": {
   "rel_ver": null,
@@ -3309,16 +3312,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261123",
+  "enriched_at": "20261201",
   "dim_ts": {
    "release": "20261123",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261101"
+   "commit": "20261201"
   },
-  "commit_90d": 236,
-  "commit_7d": 1
+  "commit_90d": 252,
+  "commit_7d": 15
  },
  "zaharenok/omp-skill": {
   "rel_ver": "v1.0.0",

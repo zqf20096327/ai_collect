@@ -316,11 +316,11 @@
   }
  },
  "patterns-ai-core/langchainrb": {
-  "commit_90d": 64,
-  "commit_7d": 10,
+  "commit_90d": 53,
+  "commit_7d": 2,
   "rel_ver": "0.19.5",
   "rel_pub": "2025-05-01",
-  "rel_days": 541,
+  "rel_days": 579,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -335,10 +335,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261024",
-   "release": "20261024",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4692,6 +4692,31 @@
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
+  }
+ },
+ "byenzinoai/ComfyUI-Enzino-Video2Prompt": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-21",
+  "rel_days": 10,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 56,
+   "HTML": 23,
+   "JavaScript": 21
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

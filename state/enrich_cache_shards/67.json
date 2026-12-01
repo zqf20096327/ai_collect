@@ -236,8 +236,8 @@
   }
  },
  "zjunlp/LLMAgentPapers": {
-  "commit_90d": 36,
-  "commit_7d": 5,
+  "commit_90d": 38,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -246,10 +246,10 @@
   "sec_ids": [],
   "contrib_n": 45,
   "lang": {},
-  "enriched_at": "20261121",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

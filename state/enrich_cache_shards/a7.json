@@ -148,11 +148,11 @@
   }
  },
  "NVIDIAGameWorks/kaolin": {
-  "commit_90d": 6,
-  "commit_7d": 4,
+  "commit_90d": 7,
+  "commit_7d": 1,
   "rel_ver": "v0.18.0",
   "rel_pub": "2025-08-08",
-  "rel_days": 473,
+  "rel_days": 480,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -168,10 +168,10 @@
    "Groovy": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4265,13 +4265,16 @@
    "Python": 99,
    "Just": 1
   },
-  "enriched_at": "20261104",
+  "enriched_at": "20261201",
   "dim_ts": {
    "release": "20261104",
    "security": "20261104",
    "contrib": "20261104",
-   "lang": "20261104"
-  }
+   "lang": "20261104",
+   "commit": "20261201"
+  },
+  "commit_90d": 14,
+  "commit_7d": 0
  },
  "akustikrausch/amigent": {
   "rel_ver": "v1.1.1",
