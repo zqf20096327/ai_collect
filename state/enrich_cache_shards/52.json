@@ -5388,13 +5388,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261202",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261202"
+  },
+  "commit_90d": 5,
+  "commit_7d": 5
  },
  "nimbus-agent/Nimbus": {
   "rel_ver": "v11.24.0",
@@ -5444,6 +5447,33 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "HiCubeBot/tesseract": {
+  "rel_ver": "v1.35.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 55,
+   "Svelte": 40,
+   "TypeScript": 3,
+   "JavaScript": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

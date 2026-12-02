@@ -522,12 +522,12 @@
   }
  },
  "mantisfury/ArkhamMirror": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "2.1.0",
-  "rel_pub": "2026-01-18",
-  "rel_days": 273,
-  "rel_n90": 0,
+  "commit_7d": 71,
+  "commit_90d": 71,
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -542,10 +542,10 @@
    "PLpgSQL": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4892,6 +4892,163 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "eidonix-ai/go-llm-proxy": {
+  "rel_ver": "v0.8.3",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Go": 100,
+   "Dockerfile": 0,
+   "JavaScript": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "bzdvdn/speckeep": {
+  "rel_ver": "v1.4.1",
+  "rel_pub": "2026-11-22",
+  "rel_days": 10,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 95,
+   "Shell": 2,
+   "PowerShell": 1,
+   "JavaScript": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "matthewsinclair/intent": {
+  "rel_ver": "v3.6.1",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 71,
+   "Shell": 27,
+   "Swift": 1,
+   "HTML": 0,
+   "Tree-sitter Query": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Itay-guttman/ERP4": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 84,
+   "PLpgSQL": 7,
+   "HTML": 6,
+   "JavaScript": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "bihanikeshav/selects": {
+  "rel_ver": "v0.1.21",
+  "rel_pub": "2026-10-20",
+  "rel_days": 43,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 68,
+   "TypeScript": 24,
+   "CSS": 8,
+   "JavaScript": 0,
+   "Mako": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "wetwaferworks/NanoTensorStreamEngine-o2": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C": 81,
+   "Python": 16,
+   "PowerShell": 1,
+   "Shell": 1,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

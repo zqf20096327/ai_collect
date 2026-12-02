@@ -5384,5 +5384,59 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "surfine/AI-System-6": {
+  "rel_ver": "v2.0.0-beta.4",
+  "rel_pub": "2026-11-28",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 89,
+   "CSS": 8,
+   "HTML": 2,
+   "Swift": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "ttadev24/VNeGov": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-05",
+  "rel_days": 27,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 86,
+   "CSS": 6,
+   "PLpgSQL": 3,
+   "Python": 2,
+   "MDX": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

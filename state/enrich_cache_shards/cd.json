@@ -130,7 +130,7 @@
  },
  "MathFoundationRL/Book-Mathematical-Foundation-of-Reinforcement-Learning": {
   "commit_7d": 2,
-  "commit_90d": 19,
+  "commit_90d": 21,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -142,10 +142,10 @@
    "MATLAB": 55,
    "Python": 45
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5215,6 +5215,71 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "petrelfuse/gonzalomo-sdxl-workflows-local-ai": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Spemakqy10k/Schemagate": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 80,
+   "HTML": 19,
+   "Shell": 1,
+   "HCL": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "cosimo-curri/low-light-enhancement-cross-dataset": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 92,
+   "Jupyter Notebook": 8
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

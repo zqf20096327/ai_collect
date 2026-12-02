@@ -3700,9 +3700,9 @@
   }
  },
  "1337Xcode/aimbuddy": {
-  "rel_ver": "v0.3.5-beta.2",
-  "rel_pub": "2026-10-29",
-  "rel_days": 1,
+  "rel_ver": "v0.3.5-beta.3",
+  "rel_pub": "2026-11-05",
+  "rel_days": 27,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -3718,13 +3718,16 @@
    "Python": 2,
    "CMake": 1
   },
-  "enriched_at": "20261030",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "release": "20261030",
+   "release": "20261202",
    "security": "20261030",
    "contrib": "20261030",
-   "lang": "20261030"
-  }
+   "lang": "20261030",
+   "commit": "20261202"
+  },
+  "commit_90d": 394,
+  "commit_7d": 23
  },
  "alphaparkinc/openclaw-genpark-envoy": {
   "rel_ver": null,
@@ -4904,6 +4907,81 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "TkgJamuKeliling/opencode-hop": {
+  "commit_90d": 13,
+  "commit_7d": 6,
+  "rel_ver": "v2.3.5",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 52,
+   "PowerShell": 42,
+   "Batchfile": 6
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "NVIDIA/GeoNeMo": {
+  "commit_90d": 3,
+  "commit_7d": 3,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 81,
+   "TypeScript": 16,
+   "Shell": 2,
+   "JavaScript": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Nikhil-creat/neuroloft": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 87,
+   "Python": 9,
+   "JavaScript": 4
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

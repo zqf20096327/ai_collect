@@ -162,12 +162,12 @@
   }
  },
  "robert-mcdermott/ai-knowledge-graph": {
-  "commit_90d": 24,
-  "commit_7d": 0,
-  "rel_ver": "v0.8.0",
-  "rel_pub": "2026-09-12",
-  "rel_days": 35,
-  "rel_n90": 2,
+  "commit_90d": 71,
+  "commit_7d": 46,
+  "rel_ver": "v0.12.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -179,10 +179,10 @@
    "Python": 82,
    "Jinja": 18
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5240,6 +5240,50 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "CalettiGabriele/CUE-2350_MIC": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Swift": 67,
+   "Python": 15,
+   "HTML": 10,
+   "Astro": 4,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Nikhil-creat/visionanalyst": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 52,
+   "HTML": 47,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

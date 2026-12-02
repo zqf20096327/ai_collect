@@ -410,7 +410,7 @@
  },
  "Tencent-Hunyuan/Hy-MT2": {
   "commit_90d": 1,
-  "commit_7d": 0,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -422,10 +422,10 @@
    "Python": 82,
    "Shell": 18
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5216,6 +5216,26 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "SLAI-wanxiang-automl/Wanxiang": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

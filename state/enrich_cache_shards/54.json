@@ -418,8 +418,8 @@
   }
  },
  "datawhalechina/zero-to-sglang": {
-  "commit_90d": 220,
-  "commit_7d": 2,
+  "commit_90d": 190,
+  "commit_7d": 0,
   "rel_ver": "pdf-2026-11-12",
   "rel_none": false,
   "sec_n": 0,
@@ -430,16 +430,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-11-12",
-  "rel_days": 9,
+  "rel_days": 20,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -5798,6 +5798,103 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "rchrp/Blame": {
+  "rel_ver": "v1.3.5-beta.8",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 76,
+   "Rust": 13,
+   "JavaScript": 9,
+   "CSS": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Pomilon/MC-CIV": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "JavaScript": 37,
+   "HTML": 2,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "nihen/ah": {
+  "rel_ver": "v0.10.1",
+  "rel_pub": "2026-11-29",
+  "rel_days": 3,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 99,
+   "Python": 1,
+   "Shell": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Nikhil-creat/synthetic-data-pipeline": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "Dockerfile": 2,
+   "Shell": 1,
+   "Makefile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

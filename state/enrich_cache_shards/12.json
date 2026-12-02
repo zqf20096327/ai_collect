@@ -4,7 +4,7 @@
   "commit_90d": 0,
   "rel_ver": "task-master-ai@0.43.1",
   "rel_pub": "2026-03-31",
-  "rel_days": 199,
+  "rel_days": 246,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1,7 +1,7 @@
 {
  "microsoft/ai-agents-for-beginners": {
-  "commit_7d": 5,
-  "commit_90d": 280,
+  "commit_7d": 4,
+  "commit_90d": 264,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5122,6 +5122,76 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "RGU-Computing/clood": {
+  "rel_ver": "v2.1.0",
+  "rel_pub": "2026-05-01",
+  "rel_days": 215,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "Python": 53,
+   "HTML": 23,
+   "JavaScript": 20,
+   "CSS": 3,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "mkpoli/gmail-mcp": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-10-17",
+  "rel_days": 46,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 98,
+   "Python": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "thatREAguy/Maslow": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

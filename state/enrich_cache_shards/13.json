@@ -1525,10 +1525,10 @@
   }
  },
  "muyexiuluo/ComfyUI-Muye-nodes": {
-  "rel_ver": "1.0.17",
-  "rel_pub": "2026-10-09",
-  "rel_days": 10,
-  "rel_n90": 6,
+  "rel_ver": "1.0.18",
+  "rel_pub": "2026-10-27",
+  "rel_days": 36,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1539,13 +1539,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261202",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261202"
+  },
+  "commit_90d": 8,
+  "commit_7d": 0
  },
  "alanarazi7/TabSTAR": {
   "rel_ver": null,

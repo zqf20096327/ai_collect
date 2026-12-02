@@ -4926,5 +4926,28 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "wwhitehead/aamt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 87,
+   "Python": 5,
+   "C++": 5,
+   "JavaScript": 2,
+   "C": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

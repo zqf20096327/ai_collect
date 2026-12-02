@@ -512,7 +512,7 @@
  },
  "jakobdylanc/llmcord": {
   "commit_90d": 1,
-  "commit_7d": 0,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -524,10 +524,10 @@
    "Python": 99,
    "Dockerfile": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2213,10 +2213,10 @@
   }
  },
  "NVIDIA/cosmos-data-factory": {
-  "rel_ver": "paidf-26.10",
-  "rel_pub": "2026-10-19",
-  "rel_days": 2,
-  "rel_n90": 1,
+  "rel_ver": "cdf-1.2",
+  "rel_pub": "2026-10-30",
+  "rel_days": 33,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2225,13 +2225,16 @@
   "sec_ids": [],
   "contrib_n": 6,
   "lang": {},
-  "enriched_at": "20261021",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261202",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261202"
+  },
+  "commit_90d": 9,
+  "commit_7d": 0
  },
  "NotYuSheng/MeetMemo": {
   "rel_ver": "v2.1.2",
@@ -5305,6 +5308,54 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "AmberWandDiscover/ai-skill": {
+  "rel_ver": "AI-SKILLS-INSTALLER",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 90,
+   "C++": 10
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "nandometzger/bourbon": {
+  "rel_ver": "v1.1",
+  "rel_pub": "2026-01-05",
+  "rel_days": 331,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "Shell": 3
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

@@ -5277,5 +5277,55 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "ershui2500/UniRoboGui": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-09-03",
+  "rel_days": 90,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 49,
+   "JavaScript": 23,
+   "CSS": 10,
+   "Shell": 7,
+   "Python": 7
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Nikhil-creat/lyricforge-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 51,
+   "Python": 25,
+   "JavaScript": 22,
+   "CSS": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

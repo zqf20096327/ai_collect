@@ -300,11 +300,11 @@
   }
  },
  "Source-Robotics/PAROL6-Desktop-robot-arm": {
-  "commit_7d": 7,
-  "commit_90d": 51,
+  "commit_7d": 2,
+  "commit_90d": 52,
   "rel_ver": "V1.1",
   "rel_pub": "2026-11-04",
-  "rel_days": 19,
+  "rel_days": 28,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -320,10 +320,10 @@
    "CSS": 1,
    "C": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

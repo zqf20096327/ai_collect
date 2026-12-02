@@ -405,12 +405,12 @@
   }
  },
  "QwenAudio/Fun-ASR": {
-  "commit_90d": 34,
-  "commit_7d": 2,
+  "commit_90d": 22,
+  "commit_7d": 4,
   "rel_ver": "runtime-llamacpp-v0.1.10",
   "rel_pub": "2026-09-05",
-  "rel_days": 77,
-  "rel_n90": 2,
+  "rel_days": 88,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -425,10 +425,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5323,6 +5323,76 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "tencentmusic/jugg": {
+  "commit_90d": 411,
+  "commit_7d": 14,
+  "rel_ver": "3.6.10",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Java": 56,
+   "Kotlin": 40,
+   "C++": 2,
+   "Python": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Irsyadmr354/Limen": {
+  "commit_90d": 94,
+  "commit_7d": 37,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {},
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "theelderemo/HeartLib-Google-Colab": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 63,
+   "Python": 37
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

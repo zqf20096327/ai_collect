@@ -5119,5 +5119,29 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "Maximo101/Local-LLM-Benchmark": {
+  "rel_ver": "v2.4.1",
+  "rel_pub": "2026-11-20",
+  "rel_days": 12,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 58,
+   "Python": 42
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

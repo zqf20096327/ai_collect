@@ -183,7 +183,7 @@
   "commit_7d": 0,
   "rel_ver": "v2026.10",
   "rel_pub": "2026-10-04",
-  "rel_days": 12,
+  "rel_days": 59,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -198,10 +198,10 @@
    "HTML": 13,
    "Ruby": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5487,13 +5487,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261202",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261202"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "EtanHey/brainlayer": {
   "rel_ver": "v1.6.13",
@@ -5567,6 +5570,26 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "Nikhil-creat/amith": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

@@ -94,11 +94,11 @@
  },
  "spinabot/brigade": {
   "commit_7d": 0,
-  "commit_90d": 180,
+  "commit_90d": 46,
   "rel_ver": "brigade-v1.39.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 10,
-  "rel_n90": 12,
+  "rel_days": 28,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -113,10 +113,10 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5692,6 +5692,31 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "ProjectMIKA/GachaSwipe": {
+  "rel_ver": "v2.7.94",
+  "rel_pub": "2026-11-27",
+  "rel_days": 5,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 71,
+   "HTML": 28,
+   "CSS": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

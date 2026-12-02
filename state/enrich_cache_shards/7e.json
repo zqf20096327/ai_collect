@@ -4749,5 +4749,31 @@
    "contrib": "20261128",
    "lang": "20261128"
   }
+ },
+ "lanlan0811/dsh-lan-canvas": {
+  "rel_ver": "v1.1.8",
+  "rel_pub": "2026-11-30",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 45,
+   "TypeScript": 44,
+   "CSS": 6,
+   "HTML": 6
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

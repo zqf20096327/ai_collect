@@ -4836,5 +4836,28 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "Brown3037/enterprise-copilot-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 68,
+   "JavaScript": 20,
+   "Python": 6,
+   "CSS": 4,
+   "HTML": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

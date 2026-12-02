@@ -4800,5 +4800,54 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "relaychisel/msty-ai-studio-cuda": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "fox1245/NeoGraph": {
+  "rel_ver": "v0.16.0",
+  "rel_pub": "2026-10-20",
+  "rel_days": 43,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 85,
+   "Python": 12,
+   "JavaScript": 1,
+   "CMake": 1,
+   "C": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

@@ -526,12 +526,12 @@
   }
  },
  "NVlabs/sionna": {
-  "commit_90d": 5,
-  "commit_7d": 0,
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-09-29",
-  "rel_days": 25,
-  "rel_n90": 2,
+  "commit_90d": 3,
+  "commit_7d": 1,
+  "rel_ver": "v2.2.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -545,10 +545,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261024",
-   "release": "20261024",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2461,10 +2461,10 @@
   }
  },
  "X-Lucifer/X.SuperResolution": {
-  "rel_ver": "v1.0.9745.22",
-  "rel_pub": "2026-09-05",
-  "rel_days": 45,
-  "rel_n90": 3,
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2478,13 +2478,16 @@
    "PowerShell": 15,
    "NSIS": 6
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261202",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261202"
+  },
+  "commit_90d": 12,
+  "commit_7d": 5
  },
  "guoxun/AgenticRec": {
   "rel_ver": null,

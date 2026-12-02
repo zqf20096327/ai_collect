@@ -79,12 +79,12 @@
   }
  },
  "anthropics/sandbox-runtime": {
-  "commit_90d": 201,
-  "commit_7d": 6,
+  "commit_90d": 188,
+  "commit_7d": 0,
   "rel_ver": "v0.0.83",
   "rel_pub": "2026-11-13",
-  "rel_days": 0,
-  "rel_n90": 10,
+  "rel_days": 19,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -99,10 +99,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5081,6 +5081,60 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "myroster-ai/roster": {
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "JavaScript": 4,
+   "PLpgSQL": 1,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "ryasrk/llm.asm": {
+  "rel_ver": "v0.1.0-gpu",
+  "rel_pub": "2026-11-30",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 12,
+  "lang": {
+   "Assembly": 57,
+   "Python": 28,
+   "C": 9,
+   "Shell": 3,
+   "TypeScript": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

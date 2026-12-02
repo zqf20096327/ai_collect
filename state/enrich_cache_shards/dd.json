@@ -171,11 +171,11 @@
   }
  },
  "sierra-research/tau2-bench": {
-  "commit_90d": 176,
-  "commit_7d": 18,
+  "commit_90d": 192,
+  "commit_7d": 10,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-10-20",
-  "rel_days": 33,
+  "rel_days": 43,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -191,10 +191,10 @@
    "CSS": 4,
    "Makefile": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5291,6 +5291,58 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "KyaniteLabs/Epoch": {
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-11-10",
+  "rel_days": 22,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 72,
+   "JavaScript": 13,
+   "Python": 11,
+   "HTML": 2,
+   "Shell": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "byjameson/atom-zero": {
+  "rel_ver": "v4.1.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

@@ -367,8 +367,8 @@
   }
  },
  "fangvv/UAV-DDPG": {
-  "commit_90d": 2,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -379,10 +379,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5464,6 +5464,33 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "RicterZ/Momoi": {
+  "rel_ver": "v1.1.10",
+  "rel_pub": "2026-11-18",
+  "rel_days": 14,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "JavaScript": 7,
+   "C#": 4,
+   "CSS": 3,
+   "C": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

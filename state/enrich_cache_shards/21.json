@@ -4583,5 +4583,61 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "different-ai/openwork": {
+  "commit_90d": 2729,
+  "commit_7d": 181,
+  "rel_ver": "v0.18.75",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 80,
+  "lang": {
+   "TypeScript": 84,
+   "JavaScript": 9,
+   "MDX": 2,
+   "Swift": 2,
+   "HCL": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "patrick-kidger/torchcde": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": "v0.2.3",
+  "rel_pub": "2021-07-21",
+  "rel_days": 1960,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

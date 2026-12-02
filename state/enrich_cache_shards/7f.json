@@ -194,7 +194,7 @@
   "commit_90d": 0,
   "rel_ver": "v1.4.3",
   "rel_pub": "2026-01-21",
-  "rel_days": 285,
+  "rel_days": 315,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -206,10 +206,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -301,11 +301,11 @@
   }
  },
  "jjang-ai/mlxstudio": {
-  "commit_7d": 0,
-  "commit_90d": 53,
-  "rel_ver": "v1.6.84",
-  "rel_pub": "2026-11-07",
-  "rel_days": 9,
+  "commit_7d": 4,
+  "commit_90d": 38,
+  "rel_ver": "v1.6.88",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -315,11 +315,11 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
-   "security": "20261017",
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -4951,6 +4951,48 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "blorpleapp/PocketLLM": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Dart": 59,
+   "Python": 25,
+   "TypeScript": 12,
+   "C++": 1,
+   "CMake": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "lavine888/CourtCast-Showcase": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

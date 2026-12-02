@@ -1,7 +1,7 @@
 {
  "anthropics/skills": {
   "commit_7d": 1,
-  "commit_90d": 12,
+  "commit_90d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -15,10 +15,10 @@
    "JavaScript": 8,
    "Shell": 1
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5829,6 +5829,27 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "Nikhil-creat/exomind-x": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 65,
+   "Python": 34,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

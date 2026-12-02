@@ -4588,7 +4588,7 @@
   }
  },
  "OpenMontageInc/OpenMontage": {
-  "commit_90d": 277,
+  "commit_90d": 261,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -4604,10 +4604,10 @@
    "TypeScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261109",
    "contrib": "20261109",
    "lang": "20261109"
@@ -5334,6 +5334,54 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "yincongcyincong/VA": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 83,
+   "Python": 6,
+   "Swift": 4,
+   "C#": 4,
+   "HTML": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "samdev5338/chipformer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 99,
+   "CSS": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

@@ -307,11 +307,11 @@
   }
  },
  "alfredfrancis/ai-chatbot-framework": {
-  "commit_90d": 132,
-  "commit_7d": 29,
+  "commit_90d": 131,
+  "commit_7d": 0,
   "rel_ver": "v2.0.0-beta.1",
   "rel_pub": "2026-11-12",
-  "rel_days": 10,
+  "rel_days": 20,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -327,10 +327,10 @@
    "CSS": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4792,6 +4792,34 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "langchain4j/langchain4j-community": {
+  "commit_90d": 128,
+  "commit_7d": 7,
+  "rel_ver": "1.24.0-beta34",
+  "rel_pub": "2026-11-22",
+  "rel_days": 10,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 74,
+  "lang": {
+   "Java": 100,
+   "Cypher": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

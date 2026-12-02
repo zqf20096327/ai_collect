@@ -433,10 +433,10 @@
  },
  "zyx0814/FilePress": {
   "commit_7d": 3,
-  "commit_90d": 6,
+  "commit_90d": 7,
   "rel_ver": "3.0.1",
   "rel_pub": "2026-07-08",
-  "rel_days": 115,
+  "rel_days": 147,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -452,10 +452,10 @@
    "CSS": 3,
    "Java": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

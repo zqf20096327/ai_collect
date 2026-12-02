@@ -5303,5 +5303,86 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "tinjakr/mometal": {
+  "rel_ver": "v1.5",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Objective-C++": 54,
+   "Metal": 26,
+   "C++": 17,
+   "Python": 3,
+   "CMake": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Ac1d1x/paradise": {
+  "rel_ver": "v1.0.4",
+  "rel_pub": "2026-10-13",
+  "rel_days": 50,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Dart": 96,
+   "Kotlin": 2,
+   "Rust": 1,
+   "Python": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "SwampertR/hanyue-insight": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 51,
+   "Python": 29,
+   "CSS": 18,
+   "JavaScript": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

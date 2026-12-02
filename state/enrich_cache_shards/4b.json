@@ -4509,5 +4509,32 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "gugujiao953-ship-it/banbu-gomoku": {
+  "rel_ver": "v1.2.2",
+  "rel_pub": "2026-11-30",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 54,
+   "JavaScript": 35,
+   "CSS": 5,
+   "HTML": 5,
+   "Java": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

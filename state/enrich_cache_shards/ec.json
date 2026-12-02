@@ -242,11 +242,11 @@
   }
  },
  "stochasticai/xTuring": {
-  "commit_90d": 25,
+  "commit_90d": 8,
   "commit_7d": 0,
   "rel_ver": "v0.1.8",
   "rel_pub": "2023-09-07",
-  "rel_days": 1157,
+  "rel_days": 1182,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -258,10 +258,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4920,6 +4920,58 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "InviscidAI/OpenReynolds": {
+  "commit_90d": 761,
+  "commit_7d": 55,
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Python": 87,
+   "C++": 12,
+   "JavaScript": 0,
+   "Shell": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "xunxingyuan/Colab-Studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 68,
+   "TypeScript": 32,
+   "HTML": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

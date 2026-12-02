@@ -5484,5 +5484,57 @@
    "contrib": "20261130",
    "lang": "20261130"
   }
+ },
+ "boquila/boquilahub": {
+  "commit_90d": 28,
+  "commit_7d": 1,
+  "rel_ver": "v0.5",
+  "rel_pub": "2026-05-26",
+  "rel_days": 190,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Rust": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "VuDZ/RoslynMcpServer": {
+  "rel_ver": "v1.7.1",
+  "rel_pub": "2026-11-27",
+  "rel_days": 5,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C#": 92,
+   "PowerShell": 5,
+   "Python": 3,
+   "Shell": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

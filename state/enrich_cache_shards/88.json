@@ -4797,11 +4797,11 @@
   "commit_7d": 27
  },
  "VainF/Torch-Pruning": {
-  "commit_90d": 4,
-  "commit_7d": 4,
+  "commit_90d": 7,
+  "commit_7d": 3,
   "rel_ver": "v1.6.1",
   "rel_pub": "2025-09-07",
-  "rel_days": 434,
+  "rel_days": 451,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4814,10 +4814,10 @@
    "Python": 92,
    "Shell": 8
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261115",
-   "release": "20261115",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261115",
    "lang": "20261115"
@@ -5433,6 +5433,95 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "neuroneural/brainchop-core": {
+  "rel_ver": "v1.1.3",
+  "rel_pub": "2026-11-27",
+  "rel_days": 5,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "C": 33,
+   "JavaScript": 23,
+   "C++": 19,
+   "Python": 14,
+   "Makefile": 4
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "iammrduncan/the-colonel": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 94,
+   "TeX": 6,
+   "Shell": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "zyeonheenim/kaomoji-picker-mcp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 99,
+   "HTML": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "lattiezhao-a11y/kit-study-assistant": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

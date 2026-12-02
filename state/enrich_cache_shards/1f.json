@@ -1,10 +1,10 @@
 {
  "mrexodia/ida-pro-mcp": {
-  "commit_7d": 2,
-  "commit_90d": 28,
+  "commit_7d": 3,
+  "commit_90d": 26,
   "rel_ver": "1.4.0",
   "rel_pub": "2025-10-06",
-  "rel_days": 403,
+  "rel_days": 422,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -18,10 +18,10 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4793,6 +4793,82 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "margrop/wrong-notebook": {
+  "commit_90d": 724,
+  "commit_7d": 52,
+  "rel_ver": "v2026.12.2-1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 12,
+  "lang": {
+   "TypeScript": 96,
+   "JavaScript": 2,
+   "Java": 1,
+   "Shell": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "hazukieq/DSH-Mobile-with-Termux": {
+  "rel_ver": "v3.1-fix-2",
+  "rel_pub": "2026-11-19",
+  "rel_days": 13,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Kotlin": 67,
+   "Shell": 15,
+   "JavaScript": 8,
+   "Python": 7,
+   "C": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "llocuscompany/openkestrel": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

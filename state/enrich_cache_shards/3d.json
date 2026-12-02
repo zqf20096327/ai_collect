@@ -218,11 +218,11 @@
  },
  "samber/cc-skills-golang": {
   "commit_7d": 1,
-  "commit_90d": 23,
+  "commit_90d": 10,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-08-20",
-  "rel_days": 83,
-  "rel_n90": 1,
+  "rel_days": 104,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -235,10 +235,10 @@
    "Makefile": 15,
    "Shell": 6
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -486,11 +486,11 @@
   }
  },
  "ctxrs/ctx": {
-  "commit_7d": 48,
-  "commit_90d": 550,
+  "commit_7d": 182,
+  "commit_90d": 434,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 1,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -506,10 +506,10 @@
    "Shell": 3,
    "TypeScript": 2
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5413,6 +5413,73 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "banitsriram/reelevance": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "ontomato-ai/OntoPlato": {
+  "rel_ver": "v5.0.0-preview.6",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 54,
+   "Java": 25,
+   "JavaScript": 11,
+   "Vue": 7,
+   "HTML": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Nikhil-creat/sealmind-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 68,
+   "HTML": 31,
+   "PLpgSQL": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

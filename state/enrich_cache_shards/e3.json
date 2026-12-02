@@ -5061,13 +5061,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261202",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261202"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "squarewulf/ComfyUI-ModelFrisk": {
   "rel_ver": "v1.0.0",

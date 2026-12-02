@@ -100,11 +100,11 @@
   }
  },
  "Eventual-Inc/Daft": {
-  "commit_7d": 8,
-  "commit_90d": 87,
+  "commit_7d": 0,
+  "commit_90d": 78,
   "rel_ver": "v0.8.0-rc.1",
   "rel_pub": "2026-11-04",
-  "rel_days": 9,
+  "rel_days": 28,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -120,22 +120,22 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "0xsline/OpenChatCut": {
-  "commit_7d": 2,
-  "commit_90d": 513,
+  "commit_7d": 55,
+  "commit_90d": 377,
   "rel_ver": "v0.2.17",
   "rel_pub": "2026-10-15",
-  "rel_days": 30,
-  "rel_n90": 12,
+  "rel_days": 48,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -150,10 +150,10 @@
    "GLSL": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4550,6 +4550,56 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "patil-shubham-dev/AgenticStudio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 97,
+   "CSS": 2,
+   "Swift": 1,
+   "C++": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "OpenRootdev/Lysis": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-11-15",
+  "rel_days": 17,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 51,
+   "TypeScript": 48,
+   "CSS": 1,
+   "JavaScript": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

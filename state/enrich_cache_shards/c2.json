@@ -2578,8 +2578,8 @@
   }
  },
  "deepseek-ai/DeepInfer": {
-  "commit_90d": 6,
-  "commit_7d": 0,
+  "commit_90d": 8,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -2593,10 +2593,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021"
@@ -5637,6 +5637,51 @@
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
+  }
+ },
+ "sawmatrix/ultimate-vocal-remover-uvr5-local-ai": {
+  "commit_90d": 6,
+  "commit_7d": 6,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "Nikhil-creat/visionforge": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 52,
+   "TypeScript": 43,
+   "CSS": 3,
+   "Dockerfile": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

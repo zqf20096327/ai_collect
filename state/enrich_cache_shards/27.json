@@ -4948,5 +4948,28 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "Gheubj/Adaptive": {
+  "rel_ver": "v0.2.0a1",
+  "rel_pub": "2026-11-19",
+  "rel_days": 13,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

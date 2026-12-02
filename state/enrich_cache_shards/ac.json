@@ -4786,5 +4786,55 @@
    "contrib": "20261127",
    "lang": "20261127"
   }
+ },
+ "hao-ai-lab/rsipod": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 92,
+   "JavaScript": 3,
+   "HTML": 3,
+   "CSS": 2,
+   "TLA": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "ToBeSuperior/Graph-Me-Maybe": {
+  "rel_ver": "v0.2.15",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 80,
+   "TypeScript": 18,
+   "Shell": 0,
+   "PowerShell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

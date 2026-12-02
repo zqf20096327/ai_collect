@@ -259,10 +259,10 @@
    "Python": 96,
    "JavaScript": 4
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5719,6 +5719,29 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "VladLerkin/job-filter": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 61,
+   "JavaScript": 26,
+   "HTML": 13,
+   "Shell": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

@@ -4967,5 +4967,32 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "yuluod/AllSessions": {
+  "rel_ver": "v0.4.4",
+  "rel_pub": "2026-11-25",
+  "rel_days": 7,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 54,
+   "JavaScript": 32,
+   "CSS": 7,
+   "HTML": 6,
+   "Shell": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

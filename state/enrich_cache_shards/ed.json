@@ -675,21 +675,26 @@
   }
  },
  "mozilla-ai/otari": {
-  "commit_7d": 260,
-  "commit_90d": 1904,
-  "rel_ver": "v0.47.0",
-  "rel_pub": "2026-11-13",
-  "rel_days": 3,
+  "commit_7d": 136,
+  "commit_90d": 2126,
+  "rel_ver": "v0.61.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 3,
+  "sec_n": 17,
   "sec_worst": "critical",
-  "sec_last": "2026-10-09",
+  "sec_last": "2026-12-01",
   "sec_ids": [
-   "GHSA-9hhv-84wv-7cx2(-,high)",
-   "GHSA-mqm8-7pw3-98h5(-,high)",
-   "GHSA-gm3g-r8p7-q3rw(-,critical)"
+   "GHSA-54hx-q43p-hjqg(-,medium)",
+   "GHSA-vhjg-47r9-54cc(-,high)",
+   "GHSA-px9g-c699-59wp(-,medium)",
+   "GHSA-xpjx-gxx9-ccq4(-,high)",
+   "GHSA-gqph-wh78-rqmf(-,low)",
+   "GHSA-wpc8-j462-f353(-,high)",
+   "GHSA-qhcg-982r-27rv(-,high)",
+   "GHSA-mcmh-5r28-4h9r(-,high)"
   ],
   "contrib_n": 40,
   "lang": {
@@ -699,11 +704,11 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
-   "security": "20261017",
+   "commit": "20261202",
+   "release": "20261202",
+   "security": "20261202",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -5179,6 +5184,102 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "QuoteMem/QuoteMem": {
+  "rel_ver": "v0.3.5",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 71,
+   "JavaScript": 29,
+   "Shell": 0
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "nodemode-dev/formAT": {
+  "rel_ver": "v0.33.1",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 42,
+   "Python": 28,
+   "TypeScript": 19,
+   "CSS": 7,
+   "Rust": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "risingjerry/jianying-agent-cli": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-10-25",
+  "rel_days": 38,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 82,
+   "Shell": 16,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
+ },
+ "ericenyan/dsh-yubagu": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }

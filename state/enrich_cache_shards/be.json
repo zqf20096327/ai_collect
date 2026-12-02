@@ -4828,13 +4828,16 @@
    "Python": 58,
    "JavaScript": 42
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261202",
   "dim_ts": {
    "release": "20261115",
    "security": "20261115",
    "contrib": "20261115",
-   "lang": "20261115"
-  }
+   "lang": "20261115",
+   "commit": "20261202"
+  },
+  "commit_90d": 18,
+  "commit_7d": 3
  },
  "abodeahsz00az-cmd/ai--manus2.0": {
   "rel_ver": null,

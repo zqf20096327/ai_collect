@@ -852,8 +852,8 @@
   }
  },
  "ninjahawk/Subtext": {
-  "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_7d": 6,
+  "commit_90d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -866,10 +866,10 @@
    "Python": 24,
    "Batchfile": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5231,6 +5231,30 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "banitsriram/git-coord": {
+  "rel_ver": "v3.1.2",
+  "rel_pub": "2026-12-01",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "Batchfile": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
   }
  }
 }
