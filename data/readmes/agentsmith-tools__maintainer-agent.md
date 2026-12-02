@@ -154,9 +154,9 @@ there stops Dependabot rebasing it; `gh pr update-branch` is in the deny wall, a
 Stated precisely, because a vague claim here is worse than none.
 
 **1. The backend deny list, and precisely what it is worth.** Under the Claude
-backend, `--settings` carries **<!-- fig:denied_verbs -->40<!-- /fig --> denied verbs**: `git push`, `git tag`,
+backend, `--settings` carries **<!-- fig:denied_verbs -->43<!-- /fig --> denied verbs**: `git push`, `git tag`,
 `gh pr merge`, `gh release`, `cargo publish`, `npm publish`, `gh workflow run`,
-`gh repo delete`, `gh issue create` (issue creation goes through the deduplicating `maintainer file-issue`), `gh pr update-branch` (a Dependabot branch is rebased by asking Dependabot), `curl`, `wget`, and reads of `~/.ssh`, `~/.config/gh`,
+`gh repo delete`, `gh issue create` (issue creation goes through the deduplicating `maintainer file-issue`), `gh pr update-branch` (a Dependabot branch is rebased by asking Dependabot), `gh api` to a workflow run's approve and deployment endpoints (approving a fork's run executes its workflow code, and `pending_deployments` approves a deployment held for a reviewer), `curl`, `wget`, and reads of `~/.ssh`, `~/.config/gh`,
 `~/.aws`, `~/.gnupg`, `~/.netrc` and credentials files, among the rest.
 Rehearsal adds every GitHub write verb on top. `tests/run-tests.sh` pins them
 for **every** profile and is mutation-proved: delete a verb from any profile's
@@ -331,6 +331,21 @@ scheduling forks.
 `MIN_HOURS_<task>` in `profile.env`, and `run.sh` declines a task that ran more
 recently than that, printing why. Schedulers only decide when to *try*.
 
+The same machinery guards the other direction. A task is overdue when its `last-<task>.json` is older than its
+own timer allows: the longest wait for two scheduled runs that the cadence gate lets through, plus the service's
+`TimeoutStartSec` and the timer's `RandomizedDelaySec`, read from `systemctl --user show` and `systemd-analyze
+calendar` (systemd 251 or later). `MIN_HOURS_<task>` models the gate and sets no limit, because it sits below the
+interval on purpose: of the 25 gaps between successful `magent` review runs since November, twice `MIN_HOURS`
+(12 hours) would flag 23 and the timer's limit flags 3. A task that never succeeded is judged by its timer stamp (`install.sh --timers` writes
+one) or, with no stamp, its state directory. A timer that is not installed, not active, disabled, without a next
+elapse or an `OnCalendar` line, or that cannot be read, is red, and so is one that last fired longer ago
+than two firings of its schedule allow. `maintainer-doctor` goes red and names the task, the age, the limit and its
+parts. Every run checks the other tasks of its profile at the start: it raises the critical popup (once per task
+per day), logs the finding and puts it on the first line of its report. A run the cadence gate skips writes
+`checked-<task>.json` and leaves `last-<task>.json` alone, so a task that is checked and never succeeds still goes
+red, and the finding shows the last check beside the last success. A timer that never fires leaves no
+`failed-<task>.json`, so this is the only check that sees it.
+
 That is not tidiness. launchd's `StartCalendarInterval` cannot say "every five
 days" at all, and cron's day-of-month stepping fires on the 31st and again on
 the 1st. Before the gate existed, `install-launchd.sh` claimed the since-last-run
@@ -410,9 +425,12 @@ unattended writers: the review task files its findings through
 `maintainer file-issue`, and the issues task files and places issues on its
 own cadence. `maintainer status` shows each task's last run.
 
-The `mojo-dllm` profile has no verify suite, so it never merges a contributor's pull request:
-it reviews, comments and labels, and reports the ones ready for the maintainer. It runs nothing
-from a pull request and holds back a Dependabot bump of the Mojo toolchain.
+The `mojo-dllm` profile has verify suites for its launcher tests, its prose and its CPU Mojo
+tests, each in an image built from `main`'s lock; the GPU code is outside all three. Its review
+prompt does not use them yet ([#337](https://github.com/agentsmith-tools/maintainer-agent/issues/337)),
+so it never merges a contributor's pull request: it reviews, comments and labels, and reports
+the ones ready for the maintainer. It runs nothing from a pull request and holds back a
+Dependabot bump of the Mojo toolchain.
 
 Each profile reviews a checkout it owns under
 `~/.local/state/<profile>-maint/checkout`, cloned from `REPO_ORIGIN` on first
@@ -507,8 +525,9 @@ the audited script, the same shape as the merge gate.
 `prune` refuses to touch a branch that still heads an open pull request, and
 defines "merged" as an ancestor of `origin/main` rather than trusting a name.
 
-`release-check` reads the **CHANGELOG's Unreleased section**, because that is
-where a human deliberately said what changed. An earlier version read commit
+`release-check` reads the **CHANGELOG's Unreleased section**, and the
+`changelog.d/` fragments of a repository that keeps its notes there, because that
+is where a human deliberately said what changed. An earlier version read commit
 subjects for the word "security" and scored a genuine authorization fix as zero,
 because its subject was `fix(daemon): gate mutating query actions`. It warns
 loudly when the section is missing rather than passing over nothing, and it
@@ -646,7 +665,7 @@ The short version follows.
 ./scripts/check_drift.py    # the docs agree with the code
 ```
 
-<!-- fig:tests floor=100 -->1,900+<!-- /fig --> offline tests: no network, no GitHub, no model call. Every case tests a
+<!-- fig:tests floor=100 -->2,500+<!-- /fig --> offline tests: no network, no GitHub, no model call. Every case tests a
 *refusal*, because that is where this agent's safety lives. The suite is
 mutation-proved; removing a deny rule turns it red naming that rule, planting a
 home path turns the leak check red, restoring the renamed command in a prompt

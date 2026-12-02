@@ -9,14 +9,14 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-3B82F6?style=flat-square)](LICENSE)
 
 
-**v2.6.0 - a production-hardened, pure-Rust multi-agent coding workspace closing the ChukarAI ecosystem triangle: Vibe Local zero-cost inference (127.0.0.1:20129) and LAN Pocket Workers (UDP :20131) are discovered, merged into the Liquid Glass model menu, and driven directly when the router is offline, with live tok/s and backend telemetry. Computer Use Phases 1–2 add a native Win32 click-through yellow cursor overlay with Per-Monitor v2 DPI mapping, eased motion, pre-click ring, click squash, fading ribbon trail, reduced-motion support, zero-idle redraws, and an `Esc` kill-switch. The overlay is visual-only: it performs no mouse or keyboard input injection.**
+**v2.7.0 - a production-hardened, pure-Rust multi-agent coding workspace closing the ChukarAI ecosystem triangle: Vibe Local zero-cost inference (127.0.0.1:20129) and LAN Pocket Workers (UDP :20131) are discovered, merged into the Liquid Glass model menu, and driven directly when the router is offline, with live tok/s and backend telemetry. Computer Use Phases 1–2 add a native Win32 click-through yellow cursor overlay with Per-Monitor v2 DPI mapping, eased motion, pre-click ring, click squash, fading ribbon trail, reduced-motion support, zero-idle redraws, and an `Esc` kill-switch. Phases 3–4 (v2.7.0) add the cross-platform action protocol and fail-closed safety policy core in `va-harness` — dry-run only: no mouse or keyboard input injection exists yet (live `SendInput` is planned for v2.8.0).**
 
 Vibe Assembly lets small, focused agents build and maintain large software
 projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 323 tests passing, clippy clean with `-D warnings`, both
+**Current status:** 411 tests passing, clippy clean with `-D warnings`, both
 release binaries build. GitHub Actions runs the full workspace on Windows and
 the core/harness/CLI crates on headless Linux. There is no browser runtime,
 webview, or Node/npm toolchain.
@@ -59,7 +59,7 @@ both desktop surfaces also expose a live context meter.
 | Debug | Repairs a failed verification from pinned diagnostics |
 | Judge | Deterministic anti-slop gate, independent of the coding model |
 | Chat | Answers questions without writing files |
-| Hermes | Documentation and release notes, written from disk evidence |
+| Agent | Documentation and release notes, written from disk evidence |
 
 The live loop is:
 
@@ -90,12 +90,12 @@ cargo install --path crates/va-cli
 
 The release binaries are:
 
-- Windows desktop: `Vibe Assembly.exe`
-- Windows CLI: `vibe-assembly.exe`
-- Linux CLI (x86_64, headless): `Vibe Assembly Linux`
+- Windows desktop — **Vibe Assembly**: `Vibe Assembly.exe`
+- Windows CLI — **Vibe Assembly CLI**: `vibe-assembly.exe`
+- Linux CLI (x86_64, headless) — **Vibe Assembly CLI**: `Vibe Assembly CLI`
 
-Linux currently ships the headless CLI only. The GPUI desktop and Win32
-computer-use overlay remain Windows-only.
+Linux currently ships the headless Vibe Assembly CLI only. The GPUI desktop
+(Vibe Assembly) and Win32 computer-use overlay remain Windows-only.
 
 Both CLIs support `--version` and `--help` without starting an interactive
 runtime. Desktop also supports `-V` / `-h`, rejects unknown options, and lists
@@ -154,9 +154,38 @@ the Session, Changes, Editor, and History drawer on hover. Opening a section
 never pins it; only the drawer header's Pin chip (or its keyboard handler)
 keeps it open. The drawer runs to the bottom of the window and card text stops
 clear of the nav capsule, so counts, chevrons, and inline links stay readable
-and clickable. The model pill opens a small model menu, and the circular 52px
-context indicator shows the used window at a glance. Router `daily-free` and
+and clickable. The model pill opens a small model menu, and the context arc at the foot of
+the nav blade — which expands into a full ring with a percentage label on
+hover — shows the used window at a glance. Router `daily-free` and
 `free` combos appear first as Daily Free with honest `$0` chain labels.
+
+The rail also carries **Workspaces**: named project containers, each bound to
+one or more source folders with a colour from an eight-colour palette, created
+from the New Workspace sheet (name, folders, colour, optional file index).
+Activating a workspace retargets the repository snapshot to its first folder,
+scopes the chat list to that workspace's chats, and shows the workspace name
+in the status bar; chats with no workspace live under **Quick Tasks**, for
+no-setup work. Deleting a workspace never deletes its chats — they become
+quick tasks. Switching workspaces plays a pixel dot-dissolve over the
+conversation region, tinted with the destination workspace's colour: a single
+canvas element, timer-stepped at ~30 steps per second for 700 ms with the
+content swapping at peak coverage, and skipped entirely when reduced motion
+is on. The optional index is a bounded scan (skips `.git` / `target` /
+`node_modules`, capped at 2,000 files) whose count shows in the rail footer.
+
+The model menu's **+** opens **Add Provider**. Thirteen presets with real
+brand icons (OpenAI, Anthropic, DeepSeek, OpenRouter, Google Gemini, xAI,
+Mistral, Groq, Ollama, LM Studio, plus the Vibe Router, 9Router, and
+OmniRoute routers) prefill the provider name and base URL; one form takes
+name, base URL, API key (always masked), and model ID, plus the thinking
+levels the model supports. A segmented protocol toggle selects the OpenAI or
+Anthropic wire format, with smart detection from the URL or key prefix
+(`anthropic.com` or an `sk-ant-` key means Anthropic) that never overrides a
+manual choice. Custom providers persist in `preferences.conf` and run live:
+`http` endpoints directly, and `https` endpoints on Windows through the
+operating system's WinHTTP TLS stack (other platforms fail closed to the
+offline mock). The Anthropic format speaks the native Messages API
+(`x-api-key` + `anthropic-version`), not a compatibility shim.
 
 The titlebar sun/moon toggle rewrites the palette across the canvas, panes,
 drawer, composer, nav, and shadows. The choice is stored in
@@ -193,9 +222,61 @@ are capped at 60 fps and idle state burns zero frames. Windows reduced-motion pr
 `Esc` or the shared atomic kill-switch aborts immediately.
 
 This phase is **visual-only**. It contains no `SendInput`, mouse synthesis, or
-keyboard synthesis. Phases 3–5 (action protocol/input injection, per-app
-approval and takeover gates, and screenshot transcript stream) are not
-implemented.
+keyboard synthesis. The Phase 3–4 protocol and safety foundation ships in
+v2.7.0 (next section, dry-run only); live input injection and the Phase 5
+screenshot transcript stream are not implemented yet.
+
+### Computer Use action protocol & safety core (Phases 3–4, dry-run only)
+
+`va-harness::computer_use` implements the Computer Use action protocol and
+fail-closed safety policy from `DEEP_RESEARCH_COMPUTER_USE.md` as pure,
+cross-platform Rust — no OS calls, no new dependencies:
+
+- **Protocol:** an ordered `ComputerAction` batch (`screenshot`, `move`,
+  `click`, `double_click`, `drag`, `scroll`, `keypress`, `type`, `wait`,
+  `takeover`) with screenshot-space coordinates treated as untrusted and
+  converted by `to_physical` (`round((point - origin) * scale)`, fail-closed
+  on non-finite, negative, or out-of-bounds values). Read-only actions
+  (`screenshot`/`move`/`wait`) are tiered separately from mutating ones.
+- **Safety policy:** per-app approval modes (`ask_every_time` default,
+  `auto_run`, `disabled`), app/domain allowlists that deny unknown targets,
+  a hard takeover block for credential/payment fields (never auto-run, never
+  screenshotted during takeover), whole-batch pre-flight gating, step /
+  duration / cost budgets, and a shared kill-switch checked before every
+  action. Screen content can never widen the policy: runners take
+  `&SafetyPolicy`, never `&mut`.
+- **Verification & audit:** mutating actions are bracketed by screenshots and
+  only count as verified when the after-capture succeeds; every attempt is
+  recorded as a structured `AuditEntry` (JSONL, `.ai/computer_use_audit.jsonl`).
+
+Try it without touching the OS:
+
+```bash
+# Print the default safety policy
+vibe-assembly computer-use policy --json
+
+# Validate + simulate a plan through the policy and the DryRunDriver
+vibe-assembly computer-use dry-run plan.json --json
+```
+
+A plan is either a bare array of actions, or an object with `target`,
+`actions`, `approved`, `scale`, `bounds`, and optional `policy` overrides
+(`allowed_apps`, `allowed_domains`, `app_modes`):
+
+```json
+{
+  "target": { "app_name": "TestApp", "window_title": "Doc", "domain": null,
+              "field_hint": null, "is_password_or_payment": false },
+  "policy": { "allowed_apps": ["TestApp"] },
+  "approved": false,
+  "actions": [{ "type": "screenshot" }, { "type": "wait", "ms": 250 }]
+}
+```
+
+Verdicts are `allowed`, `needs_approval`, `takeover_required`, or `denied`.
+The same dry-run is exposed to other agents as the read-only MCP tool
+`vibe_assembly_computer_use_dry_run`. Live OS input injection (`SendInput`)
+and a Win32 capture driver remain planned for v2.8.0.
 
 ### Paper & Ink editor workbench
 
@@ -256,6 +337,8 @@ Chat / Architect remains a hard read-only boundary.
 | `patch` | Apply a hash-anchored patch by block hash |
 | `blocks` | List block hashes in a file |
 | `harness inspect` | Show the c1..c8 surfaces, per-task overlays, and EXPERIENCE.md lessons |
+| `computer-use policy` | Print the default Computer Use safety policy (dry-run core) |
+| `computer-use dry-run <plan.json>` | Validate and simulate a Computer Use action batch against the safety policy without touching the OS |
 
 `--root <path>` is a global option. Commands that support machine-readable
 output list `--json` in their `--help` (for example `up`, `repomap`, `diagnose`,
@@ -263,13 +346,20 @@ output list `--json` in their `--help` (for example `up`, `repomap`, `diagnose`,
 
 ## Thinking effort
 
-`run` and `prompt` accept `--effort auto|low|medium|high|xhigh` (default
-`auto`). The Liquid Glass thinking ladder maps to the same levels
-(Auto/Fast/Balanced/Deep/Max) and persists per model in
+`run` and `prompt` accept `--effort auto|minimal|low|medium|high|xhigh`
+(default `auto`). In Liquid Glass, the model menu's thinking control is a
+stepped slider with an Auto orb, and the ladder it offers is per model:
+`va-core`'s supported ladder for that model family (Minimal through Max), so
+a model with no thinking support shows no slider at all. Capability data
+wins over the built-in table, in this order: the levels declared for a
+custom provider, then the Router's per-model `effort_levels` from
+`/v1/models`, then — for Router combos — the intersection of the member
+models' ladders. The choice persists per model in
 `%APPDATA%\Vibe Assembly\preferences.conf`. Unsupported levels coerce down
 honestly: fast-tier models (mini/nano/flash/...) omit `reasoning_effort`
-entirely, and Max falls back to Deep unless the model class supports it. The
-model pill shows the coerced effective level.
+entirely, Minimal rises to Fast outside the newest OpenAI families, and Max
+falls back to Deep unless the model class supports it. The model pill shows
+the coerced effective level.
 
 ## Language lens
 
@@ -315,6 +405,7 @@ live in `.ai/EXPERIENCE.md`; the trajectory DAG lives in `.ai/session.jsonl`.
 | `components` | The eight modular harness surfaces (`c1..c8`) loaded from `va-core::prompts`, with per-task overlays in `.ai/harness_overlays/<task_id>/` and strict reset-to-base isolation |
 | `recursive` | `Propose -> Probe -> Compose` contrastive loop: zero-overhead fast path, failure/opt-in probing, two-branch DAG fork, and evidence-scored merge |
 | `live_planner` | Real `POST /v1/chat/completions` Boss -> Code -> Verify -> Debug -> Judge loop with Vibe-Link headers and telemetry |
+| `computer_use` | Computer Use action protocol + fail-closed safety policy core: coordinate validation, per-app approval, allowlists, credential/payment takeover, budgets + kill-switch, `DesktopDriver`/`DryRunDriver`, post-action screenshot verification, JSONL audit log (dry-run only, no OS input injection) |
 | `engine` | Orchestration with auto-compaction, read-only enforcement, stagnation detection, and judge-verified hashes |
 
 Useful harness commands:
@@ -359,6 +450,10 @@ latency are read from `X-Vibe-Router-Cost-Micros` / `X-VR-Cost-Micros` and the
 matching latency headers, then recorded in the session DAG. Vibe Local turns
 also report `X-Vibe-Local-Tok-Per-Sec` and `X-Vibe-Local-Backend`
 (`vulkan|cuda|cpu`) with zero cost.
+
+The Router's capability annotations are consumed, not just its model ids:
+the per-model `effort_levels` and combo member lists advertised on
+`/v1/models` feed the desktop's thinking ladders (see Thinking effort).
 
 Credential discovery is environment-first. If no environment credential is
 configured, Assembly still checks legacy local token-file locations for
@@ -461,7 +556,7 @@ and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`, and
 `va-cli` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **323 tests passing**, clippy clean, both release binaries
+Current workspace: **411 tests passing**, clippy clean, both release binaries
 built. GitHub Actions verifies the Windows workspace and the headless Linux
 core/harness/CLI crates. The live HTTP planner is tested against a local mock
 OpenAI-compatible TCP server; unit tests cover compaction, think-trace eviction,
@@ -472,8 +567,11 @@ pre-click/click timing, trail cap/decay/reduced motion/idle, kill-switch,
 premultiplied BGRA invariant, cursor/ring/trail emission), and the desktop
 workbench (real block hashes, mode/language/model cycling, read-only Chat, dock
 toggles, composer submission, curated and dictionary-backed prompt typo
-detection, persisted theme preferences, search filtering/ranking, and drawer
-reveal math).
+detection, persisted theme preferences, search filtering/ranking, drawer
+reveal math, workspace switching with per-context chat filtering,
+workspace-index search and editor wiring, console-free subprocess
+spawning, custom-provider presets with protocol detection, Anthropic/OpenAI
+direct-endpoint wire formats, and the pixel-dissolve wave math).
 
 ## Troubleshooting
 

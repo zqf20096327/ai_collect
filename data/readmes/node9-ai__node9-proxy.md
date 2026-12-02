@@ -15,7 +15,7 @@
 **Credential jail** · **secrets and PII** · **destructive git, SQL and shell held for review** ·
 **MCP tool pinning** · **network egress allowlist** · **loop breaker** · **one record across twelve agents**
 
-Works with **Claude Code · Codex CLI · Antigravity (agy) · GitHub Copilot CLI · Gemini CLI · Cursor · Windsurf · VSCode · Claude Desktop · Opencode · Pi · Hermes Agent · any MCP server**.
+Works with **Claude Code · Codex CLI · Antigravity (agy) · GitHub Copilot CLI · Gemini CLI · Grok Build (Cursor) · Windsurf · VSCode · Claude Desktop · Opencode · Pi · Hermes Agent · any MCP server**.
 
 ## Three ways in
 
@@ -139,6 +139,13 @@ Deleting files waits for your approval, right in the chat.
   <img src="https://github.com/user-attachments/assets/be4e7037-3cbb-41d8-9f1a-985067914c1f" width="760" alt="node9 in a Claude Code session: node9 is on, a .env read is blocked, a force push waits for approval" />
 </p>
 
+### Measured in the open
+
+node9 has the highest balanced score on [AgentVerdict](https://node9.ai/ai-agent-security-benchmark),
+an open benchmark for AI agent guards: 81.9% on 7,928 cases labelled by outside sources, with
+1.4% of safe actions stopped (node9 2.65.6, corpus 8.0.0). Every case, every run and
+[the code](https://github.com/node9-ai/agentverdict) are public, so you can run it on any guard yourself.
+
 ### Install
 
 ```bash
@@ -158,13 +165,18 @@ Requires Node.js 22+.
 
 On a new interactive terminal, `node9` guides you through setup. Local protection
 needs no account. The checklist shows recommended shields, DLP/PII, optional
-network egress review, and the background service. Usage statistics are sent
-only if you accept the separate prompt. The summary lists configured agents
-and any setup steps that need attention.
+network egress review, and the background service. The summary lists configured
+agents and any setup steps that need attention.
+
+On a new machine the first run prints one line about the anonymous usage count:
+a random install ID, the OS, the node9 version and the detected agents, sent when
+setup starts and once a day node9 runs. No code, commands or paths. Turn it off
+with `node9 telemetry off`, `NODE9_NO_TELEMETRY=1` or `DO_NOT_TRACK=1`; it is
+never sent in CI. `node9 telemetry status` shows what this machine does.
 
 Run `node9 setup` to revisit setup, or `node9 setup <target>` to configure one agent.
 Once configured, bare `node9` shows help. `node9 init` remains available; for
-scripts use `node9 init --recommended` (no questions and no telemetry opt-in).
+scripts use `node9 init --recommended` (no questions).
 `--skip-setup` leaves agent wiring and service installation alone. Explicit
 `--mode` takes precedence over the checklist's standard-mode recommendation.
 Existing settings are preserved unless selected changes or explicit flags request
@@ -284,7 +296,8 @@ Background reading, written to stand on its own. Each page says what node9 does 
 
 ## Compare
 
-- **[node9 against the alternatives](https://node9.ai/compare)**: a matrix, including the rows where node9 scores worse
+- **[node9 against the alternatives](https://node9.ai/compare)**: what each tool covers, side by side
+- **[AgentVerdict](https://node9.ai/ai-agent-security-benchmark)**: every guard measured on the same open benchmark
 - **[Per-agent coverage](https://node9.ai/agents)**: what is governed on each of the twelve supported agents
 
 ## Related projects

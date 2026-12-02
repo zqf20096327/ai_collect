@@ -14,6 +14,8 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Fair%20Source-blue" alt="License: Fair Source"></a>
   <a href="https://github.com/makushingu/harness-maxxing/releases"><img src="https://img.shields.io/github/v/release/makushingu/harness-maxxing?include_prereleases&label=version&color=2974F3" alt="Latest version"></a>
+  <a href="https://github.com/makushingu/harness-maxxing/commits/beta"><img src="https://img.shields.io/github/commit-activity/m/makushingu/harness-maxxing/beta?label=commit%20activity&color=2974F3" alt="Commit activity"></a>
+  <a href="https://github.com/makushingu/harness-maxxing/commits/stable"><img src="https://img.shields.io/github/last-commit/makushingu/harness-maxxing/stable?label=last%20commit&color=2974F3" alt="Last commit"></a>
   <a href="#install"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fapi.harness-maxxing.com%2Fv1%2Fbadge%2Finstalls" alt="Installs"></a>
   <a href="https://discord.com/invite/jnSDSdvyQ2"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
   <a href="https://github.com/makushingu/harness-maxxing/stargazers"><img src="https://img.shields.io/github/stars/makushingu/harness-maxxing?style=social" alt="GitHub stars"></a>
@@ -107,6 +109,11 @@ _Screenshots from the [live demo](https://harness-maxxing.com/demo/) (fake data)
 - **Devices** (optional) - Claude uses your own computers (Windows, Mac, Linux) and Android phones through the
   Harness Link app: screen, clicks, typing, apps; View only or Control per device, chosen projects and agents, watched
   live (take over, hand back); Claude asks you for passwords and codes (`maxxing devices`).
+- **Engines** - one coding agent runs the whole of Harness: Claude Code by default, Codex, OpenCode, Kimi Code, DeepSeek Harness, Qwen Code, GitHub Copilot CLI, Mistral Vibe, Grok Build or Antigravity (beta) with
+  a ChatGPT subscription or a provider's key (OpenRouter, Anthropic, OpenAI); a capability matrix says what each engine
+  does, what it cannot do is greyed and refused with the reason; Harness runs each engine as it is and declares what differs;
+  skills and MCP servers are shared, and the rules of a beta engine hold inside the Sandbox (`maxxing engines`; adapters: `docs/dev/ENGINES.md`);
+  several subscription accounts per engine, with an optional automatic switch at the usage limit.
 - **Jarvis** (optional) - one assistant to talk to who runs Harness: it creates projects and topics, hands work to
   sessions and agents, gets their answers back by itself (work board), gives a morning brief and tidies its memory
   every night (`maxxing jarvis`).

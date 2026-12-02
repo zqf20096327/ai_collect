@@ -35,7 +35,7 @@ arxiv-to-prompt 2303.08774 --no-comments --no-appendix
 arxiv-to-prompt 2303.08774 --copy # or -c
 ```
 
-You can use either the arXiv ID (e.g., `2303.08774`) or the full URL (e.g., `https://arxiv.org/abs/2303.08774`). It will automatically download the most recent version of the paper, so you don't need to specify the version. Downloaded papers are cached locally, so subsequent runs for the same paper will use the cached version without re-downloading.
+You can use either the arXiv ID (e.g., `2303.08774`) or the full URL (e.g., `https://arxiv.org/abs/2303.08774`). It will automatically download the most recent version of the paper, so you don't need to specify the version (to get a specific one, append it to the ID, e.g. `2303.08774v2`). Downloaded papers are cached locally, so subsequent runs for the same paper will use the cached version without re-downloading.
 
 ### Advanced Options
 
@@ -83,6 +83,13 @@ arxiv-to-prompt 2303.08774 --abstract
 # Expand \newcommand and related macro definitions inline
 arxiv-to-prompt 2303.08774 --expand-macros
 
+# Get a specific version instead of the most recent one
+arxiv-to-prompt 1706.03762v1
+
+# Show what changed between two versions of a paper as a unified diff
+# (use --diff-context N to change the lines of context around each change, default 3)
+arxiv-to-prompt 1706.03762 --diff v6 v7
+
 # Print token count (requires pip install 'arxiv-to-prompt[tokens]')
 arxiv-to-prompt 2303.08774 --token-count
 # 33332
@@ -93,6 +100,14 @@ arxiv-to-prompt 2303.08774 --no-comments --no-appendix --token-count
 
 # Combine with the `llm` library from https://github.com/simonw/llm to chat about the paper
 arxiv-to-prompt 1706.03762 | llm -s "explain this paper"
+
+# Or pipe a version diff to ask what changed
+arxiv-to-prompt 1706.03762 --diff v6 v7 | llm -m openrouter/openai/gpt-6.1-terra -s "what changed between these two paper versions of arXiv?"
+# Example response:
+#   In v7, the strikethrough was removed from all eight authors' email addresses.
+#   The addresses themselves did not change. The now-unused LaTeX `ulem` package,
+#   which provided the strikethrough formatting, was also removed. No changes to
+#   the paper's research content appear in the provided diff.
 ```
 
 ### Python API
@@ -128,6 +143,11 @@ abstract = process_latex_source("2303.08774", abstract_only=True)
 
 # Expand custom macro definitions inline
 latex_source = process_latex_source("2303.08774", expand_macros_flag=True)
+
+# Get a unified diff between two versions of a paper
+# (accepts the same text-processing options as process_latex_source)
+from arxiv_to_prompt import diff_versions
+diff = diff_versions("1706.03762", "v6", "v7", keep_comments=False)
 
 # Count tokens (requires pip install 'arxiv-to-prompt[tokens]')
 from arxiv_to_prompt import count_tokens

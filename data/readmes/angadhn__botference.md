@@ -681,6 +681,20 @@ Load unpacked → `frontends/plugin/extension`. Highlight a passage on any
 article and leave a comment. Done — the terminal council is a separate
 thing you never have to run.
 
+- **Comment order:** in Comments, turn **Order numbers** on to show matching
+  numbers beside each highlight's last line and on its thread. Drag a numbered
+  handle or use ↑/↓ to save a custom order; **Creation order** restores the
+  sequence of first messages. This view includes resolved threads. Switching
+  numbering off returns to the usual grouped view without undoing the order.
+  New comments append after a custom order. Ordering alone publishes nothing.
+- **Publish several threads together:** use the plane on the last relevant
+  unpublished thread, then **Publish this thread and the threads above**.
+  If an earlier published post is offered, choose **Publish as a new post** to
+  expose this bulk option. It includes eligible unpublished threads in saved
+  order; adding to an existing published post currently accepts one new thread
+  at a time. Agent conversations and already-published threads are not swept
+  into the bulk selection.
+
 - **Hub** (`/hub` on the companion): one console for your blygs. A feed of the
   blygs you follow (import a blogroll), the responses to your own posts from your
   own inbox, and a Background for what should not interrupt reading. Read-only:
@@ -1826,30 +1840,4 @@ Default write scope:
 This means:
 
 - `plan` and `research-plan` may write anywhere under `botference/`
-- `build` may write anywhere under `botference/`
-- the rest of the project stays read-only, because this file names narrower
-  roots (with no `write_roots` for a mode, the whole project is writable)
-- anything outside declared `write_roots` is blocked at runtime and by post-run audit
-
-In practice, this gives you two common workflows:
-
-- greenfield work happens naturally inside `botference/`, where planning can
-  create notes, exports, scratch files, and plan artifacts without
-  touching the project tree yet
-- brownfield work keeps the existing project read-only by default; actual
-  project-file edits happen only if you explicitly widen `write_roots`,
-  typically for `build`, or if you make the edits manually yourself
-
-If you want to opt into another Botference-owned writable area later, add it
-explicitly. For example:
-
-```json
-{
-  "write_roots": {
-    "plan": ["botference"],
-    "build": ["botference", "assets/generated"]
-  }
-}
-```
-
-If you want a narrower
+- `build` may wr

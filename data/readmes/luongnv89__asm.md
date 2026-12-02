@@ -112,6 +112,8 @@ Search installed and catalog skills:
 asm search "code review" --json
 ```
 
+Catalog rows carry `score`, `grade`, `tokenCount` and `verified` (`token_count` under `--machine`). Equally relevant matches rank by eval score, then token count, then name. `--limit <n>` caps the catalog rows (default 20; `0` also means 20). Without `--available`, catalog rows that match an installed skill by name are removed before the cap; `--available` does not scan installed skills, so it removes nothing and an installed skill can take a row.
+
 Alternative install: `curl -sSL https://raw.githubusercontent.com/luongnv89/asm/main/install.sh | bash`
 
 Node.js 22+ required. git 2.20+ required; git 2.28+ for folder-level `asm outdated` checks (older git falls back to commit comparison, and `asm doctor` warns). Optional TUI: run `asm` with no arguments.
@@ -135,6 +137,7 @@ Node.js 22+ required. git 2.20+ required; git 2.28+ for folder-level `asm outdat
 | Install a bundle              | `asm bundle install frontend-dev --yes`          |
 | Tag an installed skill        | `asm tag add code-review testing`                |
 | Filter inventory by tags      | `asm list --tag cli,testing`                     |
+| Push skills over SSH          | `asm sync devbox`                                |
 
 Full command reference, flags, and examples: [CLI Commands](#cli-commands). Catalog UI and bundles: [luongnv.com/asm](https://luongnv.com/asm/) (use **Tags** / `TagFilter`, AND match, `?tag=`).
 
@@ -348,6 +351,73 @@ a cutoff older than the longest expected live run and inspect `--dry-run`
 output first. ASM returns a neutral canonical path and does not promise that a
 foreign provider will rescan its skill catalog in the middle of a session.
 
+### Sync skills to another machine
+
+`asm sync <host>` compares this machine's global skills with another machine
+you reach over SSH, then installs the ones you pick there.
+
+```
+$ asm sync devbox
+Comparing this machine with devbox (asm v2.27.0 here, v2.27.0 on devbox)
+
+  Only here (3)
+    + code-review  2.10.0
+    + comment-audit  1.0.0
+    + verify-setup  1.0.0
+  Newer here (1)
+    ↑ seo-ai-optimizer  1.10.2  (devbox: 1.10.0)
+  Newer on devbox (1)
+    ↓ skill-creator  2.2.2  (devbox: 2.2.3)
+  Only on devbox (2)
+      docker-patterns  1.0.0
+      my-notes  0.1.0
+  Same (41)
+
+Select skills to install on devbox  (space toggles, a toggles all, enter confirms)
+> [*] code-review  2.10.0  only here
+  [*] comment-audit  1.0.0  only here
+  [*] seo-ai-optimizer  1.10.2  newer here (devbox: 1.10.0)
+  [ ] skill-creator  2.2.2  older than devbox's 2.2.3
+  [*] verify-setup  1.0.0  only here
+```
+
+- **Your SSH setup, nothing else.** `<host>` is anything `ssh` accepts: an
+  alias from `~/.ssh/config` (with its `User`, `Port`, `IdentityFile`,
+  `ProxyJump`), a host name, or `user@host`. asm runs the system `ssh`
+  non-interactively (`BatchMode=yes`, `StrictHostKeyChecking=yes`,
+  `UpdateHostKeys=no`, a connect timeout); it never asks for, stores or
+  generates a password or key and never writes to `~/.ssh`. If SSH
+  would need a prompt (unknown host key, password), the command stops and
+  tells you to run `ssh <host>` once first.
+- **Compare first.** Every global skill lands in one group: only here, newer
+  here, newer on the remote, only on the remote, or the same (by content
+  digest; "newer" compares versions, then the latest edit). `--dry-run`
+  changes nothing on either machine; `--json` prints the comparison and
+  results for scripts (shape in `asm sync --help`).
+- **Pick.** In a terminal a checklist ticks "only here" and "newer here".
+  Without one, use `--skills a,b` or `--all` (the same default picks) and
+  `-y`.
+- **Installed by the remote asm.** A skill installed here from GitHub is
+  installed there from the same source and ref; any other skill is copied
+  over SSH into a temp folder on the remote (removed afterwards) and installed
+  from it. Either way the remote's security audit runs and its lockfile
+  records the source. Edits made here to a GitHub-installed skill are not
+  carried over: the comparison, checklist and confirmation mark those
+  `from github:… — edits here are not carried`, and one whose only change is
+  such an edit is not ticked. Only regular files inside a skill folder are
+  copied: a skill with a link leaving its folder, a dangling or looping link,
+  a FIFO, socket or device, a folder or file asm cannot read, or more than
+  64 MiB of files is reported as not copied, with the reason. A skill that
+  changed on the remote between the comparison and the install is skipped,
+  not replaced.
+  Ctrl-C during a push removes the remote temp folder before exiting. Results are reported per skill: installed, skipped or
+  failed with the reason.
+
+asm must already be installed on the remote (`npm install -g
+agent-skill-manager`) and recent enough to support `asm export --digest`;
+otherwise `asm sync` says so and prints the command. Push only, one host,
+global scope.
+
 ## FAQ
 
 **Is it free?**
@@ -493,9 +563,11 @@ Requires [`gh` CLI](https://cli.github.com) authenticated with `gh auth login`.
 <details>
 <summary><strong>Skill verification and quality eval</strong></summary>
 
-Indexed skills are evaluated automatically. Skills passing all criteria get a **verified** badge in the catalog.
+Indexed skills are checked automatically. Skills passing all criteria get a **basic checks** badge in the catalog and `[basic checks]` in `asm search` / `asm index search`. It means the `SKILL.md` has a name and description, at least 20 characters of body text, and no known malicious pattern; it is not a quality review or curation (see the score below). The index and `--json` field keeps the name `verified`.
 
-**Verification criteria (all required):**
+A skill author can retire a skill by setting `metadata.deprecated: true` in its `SKILL.md`, optionally naming the replacement with `metadata.superseded-by: github:owner/repo[#ref][:path]` (the `installUrl` form; any other value is dropped and the skill stays deprecated without a replacement). The index carries both fields; `asm outdated`, `asm search`, `asm index search` and `asm inspect` show `deprecated → <replacement>`, search ranks a deprecated skill below an equally relevant one, the catalog badges it, and `asm audit residency` lists it first. Skills without the fields are unchanged, and `--json` adds `deprecated` / `supersededBy` only to deprecated skills.
+
+**Basic checks (all required):**
 
 1. Valid frontmatter with `name` and `description`
 2. Body content with at least 20 characters of instruction text
@@ -510,7 +582,7 @@ asm index ingest github:your-user/your-repo
 asm index search "your-skill" --json
 ```
 
-**Quality scoring** (`asm eval`) runs a rubric over structure, clarity, safety, and naming:
+**Quality scoring** (`asm eval`) runs a rubric over structure, clarity, safety, and naming. The score is a static rubric over the skill's text, not a behavioural test: no prompt is run. `asm eval` also counts the cases in the skill's own `evals/evals.json` (`evalCases` in `--json`; evals kept outside the skill folder, such as `meta/<n>/evals`, are not seen), how many cases declare the optional `expected_loads` and how many of the skill's on-demand files they name (`evalCases.routing`, `filesCovered`, `filesTotal`), and warns (`missing-expected-load`) for an `expected_loads` file that is not in the folder, and (`ships-mcp-config`) for each MCP server the skill ships. None of this changes the score:
 
 ```bash
 asm eval ./my-skill
@@ -532,11 +604,21 @@ Gate skills in CI with inclusive floors: `--min-score N` (0–100) fails a skill
 asm eval ./skills/ --min-score 86 --min-category 8
 ```
 
+`asm eval` also runs the advisory `procedure` provider, which warns when a skill's procedure lacks numbered steps, a way to check each step, or an error-recovery table with real fixes (codes such as `step-verification`, with the step and line in each warning). It is report-only: it changes no score, no gate and no index entry.
+
+The advisory `portability` provider likewise warns on a fixed `/tmp/<name>` path (`shared-temp-file`), a path under one user's home directory (`machine-specific-path`) and a script's `while true` loop that sleeps with no timeout (`polling-without-timeout`), naming the file and line of each.
+
 ```bash
 asm eval-providers list
 ```
 
-See [`docs/eval-providers.md`](./docs/eval-providers.md) for the provider model.
+`asm eval trace` reads what one agent run actually did from its local transcript (Claude Code today): the skills it loaded, the files it read inside each skill's folder, tool calls and errors, turns, tokens and duration. With `--case <evals.json>#<id>` it grades the run against that case's `expected_loads`, one PASS/FAIL line per constraint (right skill loaded, no other skill, each file read, each `avoid` fragment absent; a negative-trigger case passes only when the skill did not load). It prints only counts, names and paths, never transcript text, reads only the files named, and writes nothing. It measures routing; whether the skill improves the output (lift) is measured by skill-creator's eval loop:
+
+```bash
+asm eval trace ~/.claude/projects/<dir>/<session>.jsonl --case skills/my-skill/evals/evals.json#3
+```
+
+See [`docs/eval-providers.md`](./docs/eval-providers.md) for the provider model and for routing versus lift.
 
 </details>
 
@@ -607,7 +689,7 @@ asm install github:anthropics/skills --all
 <details>
 <summary><strong>Supported agent tools</strong></summary>
 
-21 built-in providers, all enabled by default. Disable via `asm config edit`.
+21 built-in providers, all enabled by default. Disable via `asm config edit`. `-p all` installs only to enabled providers whose agent is installed, meaning the folder holding its global skills dir exists (`~/.claude` for `~/.claude/skills`), and names the ones it skipped; add `--all-enabled` to install to every enabled provider. `asm doctor` lists detected and absent providers.
 
 | Tool                                       | Global Path                       | Project Path            |
 | ------------------------------------------ | --------------------------------- | ----------------------- |
@@ -659,6 +741,7 @@ Multiple `asm` binaries on `PATH` can shadow a fresh upgrade.
 | `asm search <query>` | Search by name/description/provider |
 | `asm search <query> --fuzzy` | Fuzzy-find installed skills in global dirs; `--root <dir>` adds projects under `<dir>` |
 | `asm tag add\|remove` | Edit local tags on an installed skill |
+| `asm papercut add\|list\|draft` | Record friction with a skill locally and print an issue draft (see [Papercuts](#papercuts)) |
 | `asm inspect <skill-name\|path>` | Show detailed info for an installed skill or a skill folder |
 | `asm get <skill>` | Print a skill's body, install nothing — `--path` borrows the full directory |
 | `asm cleanup <path>` | Remove a directory borrowed by `asm get --path` |
@@ -672,6 +755,7 @@ Multiple `asm` binaries on `PATH` can shadow a fresh upgrade.
 | `asm audit security <name\|path\|source>` | Security audit (installed, local folder, or GitHub) |
 | `asm audit residency` | Rank skills that do not earn residency |
 | `asm eval <skill>` | Score skill quality |
+| `asm eval trace <file.jsonl>` | Skill routing and tool use from an agent transcript |
 | `asm eval-providers list` | List eval providers |
 | `asm stats` | Aggregate installed skill metrics |
 | `asm stats repo <repo>` | Per-repo indexed skill stats |
@@ -683,10 +767,12 @@ Multiple `asm` binaries on `PATH` can shadow a fresh upgrade.
 | `asm library list` | List local library skills |
 | `asm library update <skill>` | Update one local library skill |
 | `asm library update --all` | Update all local library skills |
-| `asm export` | Export inventory as JSON |
+| `asm export` | Export inventory as JSON; `--digest` adds each skill's content digest and last edit time |
 | `asm import <file>` | Import skills from exported manifest |
-| `asm outdated` | Show outdated skills, with `metadata.version` for GitHub sources; a commit outside the skill's folder does not count, and a skill whose SKILL.md is gone upstream is `removed-upstream`. The table output exits 1 when any skill is outdated, removed upstream, or could not be checked (`error`, e.g. an unreachable source) |
+| `asm sync <host>` | Compare global skills with another machine over SSH and install the ones you pick there through its asm (`--dry-run`, `--skills`, `--all`, `-y`, `--json`) |
+| `asm outdated` | Show outdated skills, with `metadata.version` for GitHub sources; a commit outside the skill's folder does not count, a skill whose SKILL.md is gone upstream is `removed-upstream`, and one whose latest SKILL.md sets `metadata.deprecated: true` shows `deprecated → <replacement>` beside its status. The table output exits 1 when any skill is outdated, removed upstream, or could not be checked (`error`, e.g. an unreachable source) |
 | `asm update [name...]` | Update outdated skills; keeps the installed copy when the incoming folder has no SKILL.md (or is reached through a symlink) and reports it as failed. A skill whose source cannot be checked (e.g. unreachable) is reported as failed with the error. Any failed skill makes every output mode (table, `--json`, `--machine`) exit 1 |
+| `asm update <name> --rollback` | Reinstall the commit the last update replaced (see [Roll back and canary updates](#roll-back-and-canary-updates)) |
 | `asm disable <target>` | Disable skill(s) without uninstalling |
 | `asm enable <target>` | Re-enable disabled skill(s) |
 | `asm index ingest <repo>` | Index a skill repo; `--exclude <name>` (repeatable or comma-separated) leaves skills out and lists any name that matched no skill |
@@ -706,6 +792,105 @@ Multiple `asm` binaries on `PATH` can shadow a fresh upgrade.
 | `asm config reset` | Reset to defaults |
 | `asm config edit` | Open config in `$EDITOR` |
 | `asm doctor` | Run environment health checks and diagnostics |
+
+### Roll back and canary updates
+
+Every successful `asm update` records the commit it replaced as
+`previousCommitHash` in the lock file. `asm update <name> --rollback`
+reinstalls that commit through the same path as an update: the incoming folder
+must still hold a regular `SKILL.md` (no symlinked folder on the way), the
+security audit runs on that commit, a `warning` or `caution` verdict needs
+`--yes`, and a `dangerous` one is blocked even with `--yes`. The installed
+folder is moved aside to `<dir>.bak-<timestamp>`, the commit is copied into
+place, and then the lock entry is written. If the lock write fails, the new copy
+is removed and the backup restored (a skill folder that did not exist before is
+just removed); the backup is deleted only after the lock write succeeds. If the
+restore itself fails, the backup is kept and its path is reported. The lock then
+records the commit you rolled back from as the previous one, so a second
+`--rollback` returns to it. A skill that was never updated has no previous commit, and
+`--rollback` fails with `No previous commit recorded` and exits 1.
+
+```bash
+asm update code-review             # records the replaced commit
+asm update code-review --rollback  # back to it, byte for byte
+```
+
+A rolled-back skill that tracks a branch is outdated again, so the next plain
+`asm update` moves it forward. While you keep it back, update the other skills
+by name.
+
+**Canary a new commit before every session gets it.** Keep the global install
+on the current commit and try the new one in a few sessions first:
+
+1. Do not run `asm update` for the skill; if it already moved, run
+   `asm update <name> --rollback`.
+2. Borrow the new commit without installing it:
+   `asm get --path 'github:owner/repo#<commit>:<skill-path>'` prints a
+   directory holding that commit's skill, after the same security scan
+   `asm install` runs. Point the canary sessions at it, compare the results
+   with the global copy, then `asm cleanup <path>`.
+3. Promote the commit you tested. A plain `asm update <name>` installs the
+   branch tip at the time you run it, so first run `asm outdated --json` and
+   check that the skill's `latest` (a 7-character short hash) is the commit
+   you canaried; if the branch has moved on, canary the new commit (step 2)
+   instead. Then run `asm update <name>`, which prints
+   `<name> <old> → <new>`. If `<new>` is not the tested commit (the branch
+   moved between the check and the update), run
+   `asm update <name> --rollback` and canary again. If it regresses after it
+   ships, `asm update <name> --rollback` returns every session to the old
+   commit.
+
+Do not canary by installing the same skill name in project scope: the lock keeps
+one entry per name, so a project install replaces the global skill's entry and
+its previous commit. Project-scoped activation of a library copy (install the
+new commit with `--library`, then `asm activate` it in the canary project) is
+the planned route once [#800](https://github.com/luongnv89/asm/issues/800) and
+[#801](https://github.com/luongnv89/asm/issues/801) land.
+
+### Papercuts
+
+`asm papercut` records what went wrong with a skill and lists the reports
+grouped by skill, so its owner can fix them. It is local only: no command makes a network call,
+runs `git` or `gh`, or posts anything.
+
+```bash
+asm papercut add code-review --tried "review a 2k-line diff" \
+  --expected "a summary" --happened "it timed out" --fix "stream the output"
+asm papercut list --by-skill     # grouped and counted, most reported first
+asm papercut draft code-review   # Markdown issue body on stdout
+```
+
+`add` appends one JSON line to `<config dir>/papercuts.jsonl` (file mode
+`0600`). A line holds exactly these keys:
+
+| Key                             | Value                                              |
+| ------------------------------- | -------------------------------------------------- |
+| `v`                             | Schema version, `1`                                |
+| `id`                            | Short random hex id                                |
+| `ts`                            | ISO-8601 time of the report                        |
+| `skill`                         | Skill name, up to 128 characters                   |
+| `version`                       | Declared version of the installed skill, or `null` |
+| `commit`                        | Lock `commitHash`, or `null`                       |
+| `source`                        | Lock `source`, or `null`                           |
+| `tried`, `expected`, `happened` | Required text, up to 2000 characters each          |
+| `fix`                           | Optional text, or `null`                           |
+
+Before saving, the current home directory (`HOME`, `USERPROFILE` and its real
+path) is replaced with `~` wherever it appears outside a URL, and so is any
+other `/Users/<name>`, `/home/<name>` or `C:\Users\<name>` path that starts a
+path (not one inside a longer path such as `/mnt/c/Users/<name>`). A URL runs
+from `scheme://host` to the next whitespace, quote, `<`, `>`, backtick or
+comma, so a home after it in the same text is still replaced. Another user's
+home whose name holds a space (`/Users/John Smith`) is replaced only up to the
+space (`~ Smith`); the current home is always replaced in full outside URLs. Other absolute paths (`/tmp`, `/opt`) are kept,
+so leave them out of the text if they are private. No working directory, host
+name, user name or prompt text is stored.
+
+`draft <skill>` puts each report's text in a code fence, so pasting it renders
+no Markdown and notifies no `@` handle. For a GitHub source it names the
+repository's `issues/new` page on stderr; copy the body there yourself. All
+three subcommands accept `--json` and `--machine`, and work for skills that are
+not installed.
 
 ### Global options
 

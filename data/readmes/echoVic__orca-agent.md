@@ -138,8 +138,10 @@ Full Access on resume. Headless `exec` and shared daemons default to `auto-edit`
   they do not change the default mode in your config.
 - **Background work.** `/tasks` shows the tasks dock under the conversation,
   where background turns, subagents, commands, monitors, and workflow children
-  appear. In `/agents`, press `Enter` to read an in-process subagent's live or
-  finished conversation, or `s` to stop it while it runs. Other tasks offer
+  appear. In `/agents`, press `Enter` to open an in-process subagent's
+  conversation. While it runs, `Enter` queues a message for it and
+  `Ctrl+Enter` tries to steer its current turn. Finished conversations are
+  read-only. Press `s` in `/agents` to stop a running subagent. Other tasks offer
   a transcript and controls such as resume or retry when available. Orca
   can continue with background subagent results while you are idle.
   `/workflows` keeps the workflow run tree.
@@ -185,6 +187,35 @@ Automatic project memory is on for recorded sessions; use `/remember` for
 explicit user or project facts. See [Memory](docs/memory.md) for capture,
 recall, storage, privacy, and deletion.
 
+### Alarms
+
+Send Orca a message like “Check this CI run in 10 minutes.” The main agent uses
+its `alarm` tool to set a one-time reminder for itself with a note and a time
+from 1 minute to 7 days ahead. A conversation can have up to 20 pending alarms.
+
+When an alarm wakes an idle conversation, you see an `Alarm due` row and the
+agent is asked to say first which alarm fired. During a running turn, the agent
+gets the alarm at its next step. Alarms run only in conversations open in the
+terminal UI. If you quit or switch conversations with alarms pending, Orca shows
+how many it paused. When you resume, an overdue alarm wakes the conversation
+after its history appears. If you open it by title at startup, it waits for your
+first message.
+
+The tasks dock shows the next alarm, for example `◷ 14:32 · note · 2 more`.
+Open `/schedule` to list alarms, type to search, or use `Ctrl+D` to cancel one
+with confirmation. After 20 alarm wakes in a row without a message from you,
+Orca holds alarms until you send a message or press `Enter` in `/schedule`.
+Interrupting a turn with `Esc` also makes due alarms wait for your next message.
+Pressing `Enter` in `/schedule` can release that hold too. Notifications for the
+20-wake limit follow your existing settings.
+
+Subagents and side conversations cannot set alarms. While a side conversation
+is open, alarms cannot start a new main turn. A main turn already running can
+still receive them. Alarms are unavailable in `orca exec`, the app server, ACP,
+and the daemon. Orca 0.5.25 through 0.5.30 can open conversations saved with
+alarms and ignore the alarms. Older versions refuse to open them because they
+were saved by a newer version.
+
 ### Use Orca from Pilion Browser
 
 [Pilion Browser](https://github.com/echoVic/pilion-browser) is a desktop browser that works as an ACP client. Choose **Orca** in its Agent panel: Pilion launches `orca --mode=acp`, forwards `DEEPSEEK_API_KEY`, and exposes its own tabs to Orca as MCP tools (`browser_snapshot`, `browser_screenshot`, navigate, click, type) with approval-before-action and human takeover. Installers for macOS, Windows and Linux are on the [Pilion releases page](https://github.com/echoVic/pilion-browser/releases).
@@ -228,9 +259,10 @@ recall, storage, privacy, and deletion.
   accepted overflow queues without creating a worker, and parents waiting for
   children yield their lease before re-entering the fair queue.
 - Keeps up to four active child summaries visible in the conversation and up to
-  eight durable activity entries per child. `/agents` opens live and read-only
-  subagent conversations, `s` stops one while it runs, and other tasks offer
-  resume, retry, or a follow-up where they support it.
+  eight durable activity entries per child. `/agents` opens live subagent
+  conversations where you can queue or steer messages, and read-only
+  conversations for finished subagents. `s` stops one while it runs. Other
+  tasks offer resume, retry, or a follow-up where they support it.
 - Learns a bounded set of durable project facts after successfully committed
   turns and retrieves only prompt-relevant facts on later turns.
 - Runs with no implicit turn ceiling; optional `[budget]` limits

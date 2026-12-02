@@ -33,7 +33,7 @@ In your project (a git repository, git 2.29 or newer), with its environment acti
 Claude Code, Codex or OpenCode installed:
 
 ```bash
-pip install git+https://github.com/awslabs/AutoHelix.git
+pip install autohelix
 ```
 
 **1. Set up.**
@@ -162,7 +162,7 @@ The goal can be anything that can be checked, either with a script or with an ag
 
 | | Pass or fail | Better or worse |
 |---|---|---|
-| **Checked by a script** | Fix a failing test, finish a Lean proof | Speed up code, raise a model's accuracy, cut an agent's cost ([sorting](examples/sorting), [AlgoTune](examples/algotune), [KernelBench](examples/kernelbench), [posttrain](examples/posttrain), [autoresearch](examples/autoresearch), [workflow-optimization](examples/workflow-optimization)) |
+| **Checked by a script** | Fix a failing test, finish a Lean proof ([lean](examples/lean)) | Speed up code, raise a model's accuracy, cut an agent's cost ([sorting](examples/sorting), [AlgoTune](examples/algotune), [KernelBench](examples/kernelbench), [posttrain](examples/posttrain), [autoresearch](examples/autoresearch), [workflow-optimization](examples/workflow-optimization)) |
 | **Checked by an agent** | Implement every item of a spec, with a reviewer tracking what's missing ([task-queue](examples/task-queue)) | Improve research or writing, with a reviewer saying what to improve next ([research](examples/research), [writing](examples/writing)) |
 
 The agent proposes changes toward the goal. Gates are the constraints the result must meet

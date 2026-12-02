@@ -25,17 +25,12 @@
 
 # Cruxible
 
-**The state layer that lets agents earn autonomy.**
+**Let agents learn your world and earn autonomy.**
 
-Cruxible is a **local-first, Git-backed state engine** (CLI, MCP server, and
-Python SDK) that splits ongoing work into a **fast path** and a **slow path**,
-letting your agents treat domain knowledge like what they're trained for:
-typed, reviewable code. Your code, docs, APIs, and databases stay the sources
-of truth: typed claims hold the settled facts with pointers and retained
-Captures of whatever evidence they rest on (code, Markdown, API responses,
-scanner runs, sensor streams, or model outputs), reasoning stays in plain
-Markdown to read and grep, and deterministic Python pipelines keep that state
-aligned with reality.
+Cruxible is a **local-first, Git-backed state engine** for AI agents (CLI, MCP
+server, and Python SDK). Supplement text memory with typed, cited claims and
+deterministic Python pipelines, and graduate proven workflows from review to
+unattended execution.
 
 <p align="center">
   <a href="https://cruxible.ai">
@@ -43,20 +38,23 @@ aligned with reality.
   </a>
 </p>
 
-- **Fast path at zero LLM tokens:** deterministic Python Lines capture live
-  observations from APIs, scanners, sensors, experiments, or custom models
-  (keeping high-rate telemetry in an exhaust journal outside the ledger), mark
-  failed sources `unknown` instead of "none", and graduate from `observe` to
-  `propose` to `settle` under scoped, expiring mandates.
-- **Slow path that amortizes compute:** people and parallel agents investigate
-  once and propose narrow, typed judgments backed by cited pointers or retained
-  Captures into a signed Git ledger (no silent overwrites, no two-page essays
-  to audit). Future runs inherit settled truth instead of re-paying to
-  rediscover it from prose, so spending compute permanently improves your state.
-- **Falsifiable and valid until inputs move:** every judgment pins its cited
-  passages, retained Captures, and upstream premises. When one is overturned by
-  new data, a file edit, or a smarter model, only the claims and dependent work
-  resting on it wake back up on the slow path; everything else stays current.
+- **Fast path at zero LLM tokens:** compile repeatable retrieval, analysis,
+  simulations, or custom models into deterministic Python Lines (keeping
+  high-rate telemetry in an exhaust journal outside the ledger), mark failed
+  sources `unknown` instead of "none", and graduate from `observe` to `propose`
+  to `settle` under scoped, expiring mandates.
+- **Slow path that stays coherent and amortizes compute:** your code, docs,
+  APIs, and databases stay the sources of truth. People and parallel agents
+  investigate once and propose narrow, typed claims backed by file pointers or
+  retained Captures of any evidence (no Markdown sprawl, no two-page essays to
+  audit), while long-form notes stay in plain Markdown and future runs inherit
+  settled truth.
+- **Passive attention, falsifiable until inputs move:** instead of agents
+  actively polling files and feeds every session, every judgment pins its cited
+  pointers, retained Captures, and upstream premises. When one is overturned by
+  new data, a file edit, or a smarter model, `cruxible next` (and the optional
+  `SessionStart` hook) wakes only the claims and dependent work resting on it
+  back up on the slow path, staying silent when everything else is current.
 
 No LLM runs inside Cruxible. Try it on your own repo in ~60 seconds below, ask
 your agent to run `/survey`, and open `cruxible console` to inspect a live,
@@ -72,24 +70,28 @@ uv tool install cruxible             # or: pip install cruxible
 cd your-project
 cruxible init --principal-id owner
 cruxible skills install              # offline (.agents/skills/; add --claude for .claude/skills/), or: npx skills add cruxible-ai/cruxible
-cruxible console                     # inspect the live State graph in your browser
 ```
 
 `cruxible init` starts a local daemon if none is running and creates this
-project's instance. Ask your agent to run `/survey` to design a minimal
-vocabulary and seed your first cited State graph, or install a ready-made
-starter kit with `cruxible kit add project-state --commit` (or `security`,
-`iot-fleet`), then `cruxible orient && cruxible next`. To inject compact state
-context automatically when a Claude Code session starts, run
+project's instance. Install a ready-made starter kit with
+`cruxible kit add project-state --commit` (or `security`, `iot-fleet`), or ask
+your agent to run `/survey` to design a minimal vocabulary and seed your first
+cited claims, then run `cruxible orient && cruxible next` and open
+`cruxible console` to inspect the live State graph in your browser. To inject
+compact state context automatically when a Claude Code session starts, run
 `cruxible hook install`.
 
-As you hand off higher-stakes work, add two-principal **cosign** (so a second
-agent or human must approve every proposal before it counts), and graduate
-repeatable checks into deterministic Lines:
+For a **new** repository where higher-stakes work requires two-principal
+**cosign** (so a second agent or human must approve every proposal before it
+counts), pass `--require-independent-approval` to `init` in place of the first
+command:
 
 ```bash
 cruxible init --principal-id owner --require-independent-approval
 ```
+
+On an already-initialized repository, register a reviewer and submit an
+approval policy as shown in [Review and governance](docs/review-and-governance.md).
 
 Follow the [Quickstart](docs/quickstart.md) to watch drift detection and
 dependency cascades catch a live edit.
@@ -110,8 +112,12 @@ One automated pipeline reads the app's dependency list and pulls those three
 feeds (OSV advisories, CISA's known-exploited catalog, and EPSS exploit
 scores). Because pulling declared feeds is mechanical, these Lines hold
 explicit, expiring `settle` mandates and record both matches and verified
-absences (only marking "not actively exploited" when the full catalog loaded).
-Out of 181 findings, only the 7 high-risk unjudged exposures wake the slow path:
+absences (only marking "absent from the CISA KEV catalog" when the full catalog
+loaded). In this excerpt (with `--param min_epss=0.05`; the walkthrough's
+recorded run at the default `0.1` threshold pages 0 items because the highest
+EPSS score was `0.0624`, while all 181 findings stay queryable in
+`security.urgent_exposures`), only the 7 exposures crossing the threshold wake
+the slow path:
 
 ```console
 $ cruxible runbook run security.start
@@ -239,13 +245,10 @@ drift silently, and authority is all-or-nothing:
   typed claims hold the single current truth, answer exact set queries
   (`NOT EXISTS`, counts), and wake up when cited pointers, Captures, or
   upstream claims move.
-- **A database or CSV + Python stores what was written; Cruxible tracks whether
-  it still holds.** For a straightforward table or script, SQLite, Postgres, or
-  CSV is plenty (Cruxible itself indexes into SQLite). Once agents and teams
-  rely on conclusions across sessions, you end up building the same layer
-  around it: citation-drift checks, cascades when upstream premises move,
-  verified *none* vs. *unknown*, proposal review, and versioned history.
-  Cruxible provides that layer out of the box behind one typed interface.
+- **A database stores what was written; Cruxible tracks whether it still
+  holds.** Cruxible indexes into SQLite internally; on top of that, it tracks
+  which claims cite a changed passage or Capture, which work depends on a
+  revised premise, and what needs review before it counts.
 
 Cruxible gives agents and teams:
 

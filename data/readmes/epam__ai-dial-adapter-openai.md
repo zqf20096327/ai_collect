@@ -67,6 +67,10 @@
     - [OpenAI Platform Responses API](#openai-platform-responses-api)
     - [Amazon Bedrock OpenAI Responses API](#amazon-bedrock-openai-responses-api)
     - [Alibaba Cloud Model Studio Responses API](#alibaba-cloud-model-studio-responses-api)
+- [Decisions API deployments](#decisions-api-deployments)
+  - [Supported upstream Decisions APIs](#supported-upstream-decisions-apis)
+    - [Azure OpenAI Decisions API](#azure-openai-decisions-api)
+    - [OpenAI Platform Decisions API](#openai-platform-decisions-api)
 - [Embedding deployments](#embedding-deployments)
   - [Supported upstream embedding APIs](#supported-upstream-embedding-apis)
     - [Azure OpenAI Embeddings API](#azure-openai-embeddings-api)
@@ -90,6 +94,7 @@
   - [Azure AI Foundry](#azure-ai-foundry)
   - [Alibaba Cloud Model Studio](#alibaba-cloud-model-studio)
   - [Anthropic](#anthropic)
+  - [Decisions API](#decisions-api)
 - [API versioning](#api-versioning)
 - [Server performance configuration](#server-performance-configuration)
   - [Keep-alive timeout](#keep-alive-timeout)
@@ -1793,6 +1798,91 @@ The `extra_data.vendor` field is required to enable the [prompt caching](#alibab
 
 ---
 
+## Decisions API deployments
+
+**Since:** `ai-dial-adapter-openai:0.47.0`
+
+The adapter is able to proxy requests to models supporting [Decisions API](https://developers.openai.com/api/reference/resources/decisions/methods/create). Requests and successful (`200`) response bodies are relayed as is. Upstream errors keep their status code and `error` fields, but the error body is re-serialized by the adapter, so key order and whitespace may differ from the upstream's.
+
+The following Decisions API endpoint is exposed by the adapter:
+
+```text
+POST ${ADAPTER_ORIGIN}/openai/v1/decisions
+```
+
+Current limitations:
+
+1. Only the v1 API is supported. The dated form of the Azure OpenAI API *(`/openai/decisions?api-version=${API_VERSION}`)* isn't exposed by the adapter, and a dated Azure OpenAI upstream endpoint is rejected with `502`.
+2. Only the OpenAI Platform and Azure OpenAI upstreams are supported.
+
+### Supported upstream Decisions APIs
+
+A DIAL deployment becomes callable via the Decisions API once the `openaiDecisions` [interface](https://github.com/epam/ai-dial-core/blob/development/docs/dynamic-settings/models.md#modelsmodel_nameinterfaces) is declared for it in the DIAL Core config.
+
+#### Azure OpenAI Decisions API
+
+Both `https://${AZURE_OPENAI_SERVICE_NAME}.openai.azure.com` and `https://${AZURE_OPENAI_SERVICE_NAME}.cognitiveservices.azure.com` upstreams are supported. The `overrideName` is the Azure OpenAI deployment name. The `key` is optional; when it's missing, the adapter uses an Entra ID token.
+
+<details><summary>DIAL Core Config</summary>
+
+```json
+{
+  "models": {
+    "${DIAL_DEPLOYMENT_ID}": {
+      "type": "chat",
+      "overrideName": "${AZURE_OPENAI_DEPLOYMENT_ID}",
+      "baseUrl": "${ADAPTER_ORIGIN}",
+      "interfaces": {
+        "openaiDecisions": { "mode": "passthrough" }
+      },
+      "upstreams": [
+        {
+          "baseUrl": "https://${AZURE_OPENAI_SERVICE_NAME}.openai.azure.com",
+          "key": "${OPTIONAL_API_KEY}"
+        }
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+#### OpenAI Platform Decisions API
+
+The `key` is required; the adapter returns `401` without it.
+
+<details><summary>DIAL Core Config</summary>
+
+```json
+{
+  "models": {
+    "${DIAL_DEPLOYMENT_ID}": {
+      "type": "chat",
+      "overrideName": "gpt-6-luna",
+      "baseUrl": "${ADAPTER_ORIGIN}",
+      "interfaces": {
+        "openaiDecisions": { "mode": "passthrough" }
+      },
+      "upstreams": [
+        {
+          "interfaces": {
+            "openaiDecisions": {
+              "endpoint": "https://api.openai.com/v1/decisions",
+              "key": "${API_KEY}"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+---
+
 ## Embedding deployments
 
 The adapter is able to convert certain upstream APIs to the [DIAL Embeddings API](https://dialx.ai/dial_api#operation/sendEmbeddingsRequest) *(which is an extension of Azure [OpenAI Embeddings API](https://platform.openai.com/docs/api-reference/embeddings/create))*.
@@ -2362,6 +2452,18 @@ In the [Responses API](#alibaba-cloud-model-studio-responses-api) deployments, t
 
 See [Automatic prompt caching](#automatic-prompt-caching) and [Explicit prompt caching](#explicit-prompt-caching) in the [Anthropic Messages API](#anthropic-messages-api) section.
 
+### Decisions API
+
+The [Decisions API](#decisions-api-deployments) upstreams cache the shared `input` prefix automatically. The `autoCachingSupported` flag in the DIAL Core config enables the DIAL caching headers for the deployment:
+
+```json
+{
+  "features": {
+    "autoCachingSupported": true
+  }
+}
+```
+
 ---
 
 ## API versioning
@@ -2401,49 +2503,4 @@ Given that the API largely evolves in a backward-compatible way, we introduced `
    ```txt
    DIAL Client:
      client = AsyncAzureOpenAI(api_version="", ...)
-     response = await client.chat.completions.create(...)
-
-   OpenAI Adapter:
-     API_VERSIONS_MAPPING={"":"2025-06-01"}
-   ```
-
-Keeping the mapping current is the DIAL operations team’s responsibility, not the application developer’s.
-
-> [!NOTE]
-> API version is irrelevant for the upstreams that use Response API or v1 Chat Completions API, since these APIs aren't versioned.
-
----
-
-## Server performance configuration
-
-There are two environment variables that control how the server utilizes CPU:
-
-1. `WEB_CONCURRENCY` *(default = 1)* — the number of worker processes spawned by [uvicorn](https://www.uvicorn.org/deployment/#running-from-the-command-line). Workers run independently; the parent uvicorn process handles load balancing across them. The OS schedules workers on different CPU cores, enabling true parallelism. This matters when the server performs CPU-intensive work, primarily request/response [tokenization](#tokenization-of-chat-completion-requestsresponses). For full CPU utilization, set this to the number of **logical CPUs**. However, the default of 1 is fine if you don’t expect much CPU load (see [minimizing tokenization](#how-to-minimize-adapter-side-tokenization)).
-
-2. `THREAD_POOL_SIZE` *(default = logical CPUs + 4)* — the size of the thread pool used for CPU-heavy tasks (currently, only request/response [tokenization](#tokenization-of-chat-completion-requestsresponses)). This effectively caps how many CPU-bound tasks can run simultaneously: no more than `THREAD_POOL_SIZE` at a time. Note that this does not block requests without CPU-heavy work (e.g., health checks or embeddings requests).
-
-### Keep-alive timeout
-
-`TIMEOUT_KEEP_ALIVE` *(default = 70)* is passed to uvicorn as [`--timeout-keep-alive`](https://www.uvicorn.org/settings/#timeouts). It sets how long, in seconds, the adapter keeps an idle HTTP keep-alive connection open before closing it.
-
-The caller must give up on an idle connection *before* the adapter closes it. On the DIAL Core side the matching setting is `client.keepAliveTimeout` — the [Vert.x HTTP client option](https://vertx.io/docs/apidocs/io/vertx/core/http/HttpClientOptions.html) that controls how long Core keeps an idle connection in its pool. It is also expressed in seconds and defaults to **60**.
-
-**Keep `TIMEOUT_KEEP_ALIVE` at DIAL Core's `client.keepAliveTimeout` plus 10 seconds:**
-
-|DIAL Core `client.keepAliveTimeout`|`TIMEOUT_KEEP_ALIVE`|
-|---|---|
-|60 _(default)_|70 _(default)_|
-
-The default of 70 already covers an unmodified DIAL Core, so change it only if you have changed `client.keepAliveTimeout`.
-
-Note that uvicorn's own default of 5 seconds is **not** safe here. The adapter would close idle connections long before Core expires them; Core would eventually hand a request to a connection the adapter had already closed; and that request — written into a half-closed socket and never read — would fail with `Connection was closed`. The 10 second margin keeps Core the side that always closes first, which removes the race.
-
----
-
-## Deployment
-
-### Private CAs and self-signed certificates
-
-The Docker container supports trusting private Certificate Authorities (CAs) and self-signed certificates for all outbound TLS connections.
-
-To enable this, provide your CA certificates at runtime and opt in via `USE_SYSTE
+     response = await client.cha

@@ -65,6 +65,7 @@ ecosystem; the bridge skeleton lives in
 - [How it works](#how-it-works)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
+- [The web console](#the-web-console)
 - [Command line](#command-line)
 - [Configuration](#configuration)
 - [HTTP API](#http-api)
@@ -219,7 +220,7 @@ The name also gives the product a vocabulary instead of a feature list:
 | Runtime dependencies | 0 (stdlib only) |
 | Test suite | 289 tests, 14 optional integration tests skipped locally |
 | Coverage | 87% (gate: 80%) |
-| Schema | v7 (`memory_embeddings`, tenancy, jobs, idempotency) |
+| Schema | v8 on SQLite (`outbox`, `outbox_consumers`, `memory_embeddings`, tenancy, jobs, idempotency); Postgres keeps its own list at v7 |
 | CompanionBench | v0 + v1 PASS |
 | Lint | `ruff check .` clean |
 
@@ -432,6 +433,28 @@ python3 -m lares serve --port 8787
 Retries, a secondary provider, and embeddings are configured separately; see
 [Configuration](#configuration).
 
+## The web console
+
+`lares/web/` is a no-build console served by the service itself:
+
+```bash
+python3 -m lares serve --port 8787
+# open http://127.0.0.1:8787/
+```
+
+The design is a lararium: characters sit in wall niches around one room, and
+opening a niche turns it into the room for that character — the conversation,
+the memories with their branch and provenance, the relationship state, and a
+relic ribbon where a memory can be pinned, corrected or rolled back. It uses
+the same `/v1` routes the CLI uses, including branch, rollback, pin and
+proactive decisions.
+
+When `LARES_TOKEN` is set, a same-origin deployment can inject the bearer token
+at its proxy and the browser never sees it; otherwise the page asks once and
+keeps the token in the tab, with an opt-in to remember it on the device. The
+console sends `default-src 'self'`, loads nothing from another origin, is
+keyboard-navigable, holds at 375 px and respects `prefers-reduced-motion`.
+
 ## Command line
 
 | Command | What it does |
@@ -446,6 +469,13 @@ Retries, a secondary provider, and embeddings are configured separately; see
 | `lares maintain` | decay, consolidate, backfill embeddings, prune retention |
 | `lares db check` | print schema version and row counts |
 | `lares db migrate` | apply pending migrations (idempotent) |
+| `lares usage report --tenant ...` | aggregate ledger spend by model, day, or character |
+| `lares usage price list\|set` | inspect or publish effective-dated model price cards |
+| `lares usage export --customers ...` | write Stripe meter events or a finance CSV |
+| `lares audit usage` | per-tenant spend, unbilled attempts, and estimate exposure |
+| `lares trace show <conversation>:<turn>` | read one turn's redacted provenance trace |
+| `lares audit traces` | span coverage, missing spans, orphans, retention lag |
+| `lares audit retrieval --turn <id>` | exact score breakdown for one turn's citations |
 
 `make help` lists every target. `make ci` runs lint, tests, CompanionBench, and
 the coverage gate.
@@ -460,7 +490,7 @@ set. A complete commented template lives in [`.env.example`](.env.example).
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `LARES_HOST` | `127.0.0.1` | bind address |
+| `LARES_HOST` | `127.0.0.1` | bind address; a non-loopback host requires auth or `--allow-unauthenticated-public` |
 | `LARES_PORT` | `8787` | bind port |
 | `LARES_DATABASE_URL` | `sqlite:///lares.db` | `memory`, a path, `sqlite:///path`, or `postgresql://...` |
 | `LARES_LOG_LEVEL` | `INFO` | log level |
@@ -499,6 +529,8 @@ set. A complete commented template lives in [`.env.example`](.env.example).
 | `LARES_MODEL_FALLBACK_BASE_URL` | unset | secondary provider base URL |
 | `LARES_MODEL_FALLBACK_API_KEY` | unset | secondary provider key |
 | `LARES_MODEL_FALLBACK_NAME` | unset | secondary model id |
+| `LARES_STREAM_INCLUDE_USAGE` | `true` | ask streaming providers for the final usage chunk |
+| `LARES_USAGE_LEDGER` | `false` | record one usage/cost row per provider attempt |
 | `LARES_EMBEDDING_BASE_URL` | unset | OpenAI-compatible embeddings endpoint |
 | `LARES_EMBEDDING_API_KEY` | unset | embeddings API key |
 | `LARES_EMBEDDING_MODEL` | unset | embeddings model id |
@@ -510,20 +542,36 @@ set. A complete commented template lives in [`.env.example`](.env.example).
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `LARES_ASYNC_EXTRACTION` | `false` | extraction runs on a background worker |
+| `LARES_TRACE_ENABLED` | `true` | write bounded local turn-provenance traces |
+| `LARES_OTLP_ENDPOINT` | unset | mirror traces to an OTLP/HTTP collector |
+| `LARES_TRACE_SAMPLE_RATE` | `1.0` | export/sample rate; errors and slow spans always export |
+| `LARES_TRACE_REDACT_PATTERNS` | unset | extra PII regexes for span attributes |
 | `LARES_HISTORY_MAX_CHARS` | `2400` | conversation history budget |
 | `LARES_MAINTENANCE_INTERVAL` | `21600` | recurring maintenance interval, seconds |
 | `LARES_CONSOLIDATION_MIN_AGE_DAYS` | `14` | minimum relic age before consolidation |
 | `LARES_RETENTION_DAYS` | `90` | prune old events/jobs; `0` disables |
 
 > **Auth is disabled** when neither `LARES_TOKEN` nor `LARES_AUTH_SECRET` is set.
-> That is safe for loopback development only; never expose it to a network you do
-> not control.
+> `lares serve` therefore refuses to bind a non-loopback host (including
+> `0.0.0.0`, `::`, or an empty resolved host) in that mode: it would expose
+> `/v1/dsar/{user_id}/export|erase` for any `user_id` with no credentials.
+> Pass `--token`/`LARES_TOKEN`/`LARES_AUTH_SECRET`, or accept the exposure
+> explicitly with `--allow-unauthenticated-public` (startup then prints one
+> warning line naming the host and the open endpoints).
 
 ## HTTP API
 
 `lares serve` exposes the engine as one HTTP contract. It is dependency-free,
 uses SQLite by default, and binds loopback by default. Optional auth, rate
 limiting, idempotency, SSE, and Prometheus metrics are built in.
+
+The bind host is judged by its resolved addresses, not by its spelling: only
+hosts whose every address is `127.0.0.0/8` count as loopback (`::ffff:127.0.0.1`
+is normalised to `127.0.0.1`), so `localhost` is loopback while a name resolving
+off-box is not. An empty resolved host is refused before resolution and failures
+fail closed. IPv6 binds are not supported yet (`address_family` stays `AF_INET`):
+an IPv6-only host is refused explicitly with rc 2 and a message naming it,
+instead of a socket traceback.
 
 ```bash
 curl -s http://127.0.0.1:8787/health

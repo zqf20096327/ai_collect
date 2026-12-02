@@ -100,7 +100,7 @@ Graph 由 Agent 根据任务生成，不需要事先写固定流程。临时子 
 | 浏览器与终端 | 多标签浏览器预览、桌面端交互式终端，可与任务并排查看 |
 | 产出预览 | 查看图片、PDF、网页、音视频、文本文件，以及 Word、PPT、Excel 文档 |
 | 画布 | 在画布中编排图像、视频与音频生成卡及其连线，运行生成、截取视频帧、导出时间线成片；Agent 可新建、读取、修改与运行画布，也可以在会话中直接生成图像、视频与音频。生成模型可配置在自行添加的模型服务下，登录 QyWork 账号后也可直接使用云端提供的生成模型 |
-| Office 文档 | Agent 读取、制作与修改 Word、PPT、Excel，查看渲染后的页面；PPT 的表格与图表使用原生对象，整页为图片的 PPT 可保留版式，重建为可编辑的 PPT。Office 工具需要 Python 与 Office 文档库，可在“运行环境”中安装；Agent 查看渲染页面依赖本机的 Word 或 WPS，仅支持 Windows，工作台的产出预览不依赖办公软件 |
+| Office 文档 | Agent 读取、制作与修改 Word、PPT、Excel，查看渲染后的页面；PPT 的表格与图表使用原生对象，整页为图片的 PPT 可保留版式，重建为可编辑的 PPT。Office 工具需要 Python 与 Office 文档库，可在“运行环境”中安装；Agent 查看的页面由桌面端以与预览相同的引擎绘制，三个系统相同；公式重算、目录页码回填与导出 PDF 依赖本机的 Word 或 WPS，仅支持 Windows |
 | 运行与用量 | 查看逐次模型请求、token、缓存、费用和停止原因；汇总内置子 Agent 用量 |
 
 支持明暗主题与个性化、可调整侧栏与多标签面板；浏览器或 WebView 支持语音识别时，输入区提供语音输入。流式回复采用增量 Markdown 渲染，
@@ -130,7 +130,7 @@ Graph 由 Agent 根据任务生成，不需要事先写固定流程。临时子 
 
 ## 快速开始
 
-1. 从 [GitHub Releases](https://github.com/qingxueyanshang/qywork-qingyan-harness/releases/latest) 下载对应系统与架构的安装包：Windows x64 `.exe`、macOS Intel / Apple Silicon `.dmg`、Linux x64 `.deb` 或 `.AppImage`。
+1. 从 [GitHub Releases](https://github.com/qingxueyanshang/qywork-qingyan-harness/releases/latest) 下载对应系统与架构的安装包：Windows x64 `.exe`、macOS `.dmg`（Intel 与 Apple 芯片通用）、Linux x64 `.deb` 或 `.AppImage`。
 2. 首次启动时登录 QyWork 账号即可使用内置模型；也可选择“使用自己的 API key”，在“系统设置”中填写接口地址、API Key 和模型名称。
 3. 点击“新建 work”，选择项目目录，输入任务。
 
@@ -143,8 +143,9 @@ Release 中各平台的 `SHA256SUMS-*.txt` 可用于校验文件完整性。
 
 ## Linux 与 macOS
 
-Releases 同时提供 Linux x86_64 的 `.deb`、`.AppImage` 与 macOS Intel / Apple Silicon 的 `.dmg`，
-均由[发布工作流](.github/workflows/)构建。应用内自动安装更新目前仅支持 Windows；macOS 与 Linux 需下载新安装包进行更新。
+Releases 同时提供 Linux x86_64 的 `.deb`、`.AppImage` 与 macOS 的 `.dmg`（Intel 与 Apple 芯片通用），
+均由[发布工作流](.github/workflows/)构建。三个系统都支持应用内安装更新：macOS 上应用须位于「应用程序」文件夹，
+从下载位置或磁盘映像中直接打开时无法替换应用；Linux 上 AppImage 原地替换文件，deb 安装时由系统提示输入管理员密码。
 
 - **deb**：依赖已写入包内（`at-spi2-core`，推荐 PipeWire 与 `xdg-desktop-portal`），
   `sudo apt install ./qywork_*.deb` 会一并安装。
@@ -153,8 +154,21 @@ Releases 同时提供 Linux x86_64 的 `.deb`、`.AppImage` 与 macOS Intel / Ap
 - **内置浏览器**：在“运行环境”中安装内置浏览器（专用的 Chromium，约 200 MB，安装时下载，不在安装包中）后，
   受控页面显示在右侧面板中，远程访问时同样可用；未安装时使用本机已安装的 Chrome、Edge 或 Chromium，
   受控页面在浏览器的独立窗口中打开。
-- **电脑控制（macOS）**：需在系统设置中授予“辅助功能”权限，截图另需“屏幕录制”权限。
-- **macOS 签名**：当前未进行 Apple Developer ID 签名与公证，Gatekeeper 可能阻止直接打开；更新包签名不替代 Apple 代码签名。
+- **电脑控制（macOS）**：需要“辅助功能”权限，截图另需“屏幕录制”权限，授权步骤见下文。
+- **macOS 签名**：安装包以 QyWork 的固定证书签名，更新后授权保留；未进行 Apple Developer ID 签名与公证，
+  Gatekeeper 可能阻止直接打开。更新包签名不替代 Apple 代码签名。
+
+### macOS 电脑控制的授权
+
+1. 在 QyWork 中打开「设置 › 权限」，「电脑控制」一栏列出缺少的授权，点击该行的「打开系统设置」。
+   也可以在系统设置中打开「隐私与安全性」，选择「辅助功能」或屏幕录制一项。
+2. 在列表中打开 QyWork 的开关。列表中没有 QyWork 时，点击列表下方的「+」，在「应用程序」文件夹中选择 QyWork。
+3. 授予屏幕录制权限后，按系统提示退出并重新打开 QyWork。
+4. 回到「设置 › 权限」，「电脑控制」的「状态」显示「已就绪」即完成。
+
+系统按授权时安装包的签名识别 QyWork。从未以固定证书签名的版本更新后，原授权失效：「状态」显示「系统未授权」，
+而系统设置中 QyWork 仍显示为允许。此时在列表中选中 QyWork，点击「−」删除（有多项 QyWork 时全部删除），再按第 2 步重新添加；
+“辅助功能”与“屏幕录制”分别处理。此后的更新不需要再次授权。
 
 ## 从源码启动
 

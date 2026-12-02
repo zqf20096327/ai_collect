@@ -7,24 +7,24 @@
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
 [![Pull Requests Welcome](https://img.shields.io/badge/Pull%20Requests-welcome-brightgreen.svg?logo=github)](#-contributing)
 [![Link Check](https://github.com/janosh/awesome-normalizing-flows/actions/workflows/link-check.yml/badge.svg)](https://github.com/janosh/awesome-normalizing-flows/actions/workflows/link-check.yml)
-[![DOI](https://zenodo.org/badge/227366838.svg)](https://zenodo.org/badge/latestdoi/227366838)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.8170086.svg)](https://doi.org/10.5281/zenodo.8170086)
 
 </h4>
 
 A list of awesome resources for understanding and applying normalizing flows (NF): a relatively simple yet powerful new tool in statistics for constructing expressive probability distributions from simple base distributions using a chain (flow) of trainable smooth bijective transformations (diffeomorphisms).
 
-<a href="https://github.com/janosh/diagrams/tree/main/assets/normalizing-flow">
+<a href="https://github.com/janosh/diagrams/tree/main/assets/normalizing-flows">
    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/janosh/diagrams/main/assets/normalizing-flow/normalizing-flow-white.svg">
-      <img alt="Diagram of the slow (sequential) forward pass of a Masked Autoregressive Flow (MAF) layer" src="https://raw.githubusercontent.com/janosh/diagrams/main/assets/normalizing-flow/normalizing-flow.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/janosh/diagrams/main/assets/normalizing-flows/normalizing-flows-dark.avif">
+      <img alt="Diagram of a normalizing flow composing invertible transformations of a simple base density" src="https://raw.githubusercontent.com/janosh/diagrams/main/assets/normalizing-flows/normalizing-flows.svg">
    </picture>
 </a>
 
-<sup>_Figure inspired by [Lilian Weng](https://lilianweng.github.io/lil-log/2018/10/13/flow-based-deep-generative-models). Created in [CeTZ](https://cetz-package.github.io). [View source](https://github.com/janosh/diagrams/blob/main/assets/normalizing-flow/normalizing-flow.typ)._</sup>
+<sup>_Figure inspired by [Lilian Weng](https://lilianweng.github.io/lil-log/2018/10/13/flow-based-deep-generative-models). Created in [CeTZ](https://cetz-package.github.io). [View source](https://github.com/janosh/diagrams/blob/main/assets/normalizing-flows/normalizing-flows.typ)._</sup>
 
 <br>
 
-## <img src="assets/toc.svg" alt="Contents" height="18px"> &nbsp;Table of Contents
+## <img src="data/assets/toc.svg" alt="Contents" height="18px"> &nbsp;Table of Contents
 
 1. [Table of Contents](#-table-of-contents)
 1. [📝 Publications (60)](#-publications-60)
@@ -206,28 +206,14 @@ A list of awesome resources for understanding and applying normalizing flows (NF
 1. 2017-05-19 - [Masked Autoregressive Flow for Density Estimation](https://arxiv.org/abs/1705.07057) by Papamakarios, Pavlakou et al.<br>
    Introduces MAF, a stack of autoregressive models forming a normalizing flow suitable for fast density estimation but slow at sampling. Analogous to Inverse Autoregressive Flow (IAF) except the forward and inverse passes are exchanged. Generalization of RNVP.
 
-   <a href="https://github.com/janosh/diagrams/tree/main/assets/masked-autoregressive-flow">
-     <picture>
-       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/janosh/diagrams/main/assets/masked-autoregressive-flow/masked-autoregressive-flow-white.svg">
-       <img alt="Diagram of the slow (sequential) forward pass of a Masked Autoregressive Flow (MAF) layer" src="https://raw.githubusercontent.com/janosh/diagrams/main/assets/masked-autoregressive-flow/masked-autoregressive-flow.svg">
-     </picture>
-   </a>
-
 1. 2017-03-06 - [Multiplicative Normalizing Flows for Variational Bayesian Neural Networks](https://arxiv.org/abs/1703.01961) by Louizos, Welling<br>
-   They introduce a new type of variational Bayesian neural network that uses flows to generate auxiliary random variables which boost the flexibility of the variational family by multiplying the means of a fully-factorized Gaussian posterior over network parameters. This turns the usual diagonal covariance Gaussian into something that allows for multimodality and non-linear dependencies between network parameters.
+   They introduce a new type of variational Bayesian neural network that uses flows to generate auxiliary random variables which boost the flexibility of the variational family by multiplying the means of a fully-factorized Gaussian posterior over network parameters. This turns the usual diagonal covariance Gaussian into something that allows for multimodality and non-linear dependencies between network parameters. [[Code](https://github.com/janosh/awesome-normalizing-flows/tree/main/examples/torch-mnf)]
 
 1. 2016-06-15 - [Improving Variational Inference with Inverse Autoregressive Flow](https://arxiv.org/abs/1606.04934) by Kingma, Salimans et al.<br>
    Introduces inverse autoregressive flow (IAF), a new type of flow which scales well to high-dimensional latent spaces. [[Code](https://github.com/openai/iaf)]
 
 1. 2016-05-27 - [Density estimation using Real NVP](https://arxiv.org/abs/1605.08803) by Dinh, Sohl-Dickstein et al.<br>
    They introduce the affine coupling layer (RNVP), a major improvement in terms of flexibility over the additive coupling layer (NICE) with unit Jacobian while keeping a single-pass forward and inverse transformation for fast sampling and density estimation, respectively.
-
-   <a href="https://github.com/janosh/diagrams/tree/main/assets/rnvp-affine-coupling-layer">
-     <picture>
-       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/janosh/diagrams/main/assets/rnvp-affine-coupling-layer/rnvp-affine-coupling-layer-white.svg">
-       <img alt="Diagram of real-valued non-volume preserving (RNVP) coupling layer" src="https://raw.githubusercontent.com/janosh/diagrams/main/assets/rnvp-affine-coupling-layer/rnvp-affine-coupling-layer.svg">
-     </picture>
-   </a>
 
 1. 2015-05-21 - [Variational Inference with Normalizing Flows](https://arxiv.org/abs/1505.05770) by Rezende, Mohamed<br>
    They show how to go beyond mean-field variational inference by using flows to increase the flexibility of the variational family.
@@ -239,7 +225,7 @@ A list of awesome resources for understanding and applying normalizing flows (NF
 
    <a href="https://github.com/janosh/diagrams/tree/main/assets/made">
      <picture>
-       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/janosh/diagrams/main/assets/made/made-white.svg">
+       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/janosh/diagrams/main/assets/made/made-dark.avif">
        <img alt="Masked Autoencoder for Distribution Estimation" src="https://raw.githubusercontent.com/janosh/diagrams/main/assets/made/made.svg">
      </picture>
    </a>
@@ -254,7 +240,7 @@ A list of awesome resources for understanding and applying normalizing flows (NF
 
 ## 🛠️ Applications <small>(8)</small>
 
-1. 2020-12-06 - [Normalizing Kalman Filters for Multivariate Time Series Analysis](https://assets.amazon.science/ea/0c/88b7bdd54eae8c08983fa4cc3e06/normalizing-kalman-filters-for-multivariate-time-series-analysis.pdf) by Bézenac, Rangapuram et al.<br>
+1. 2020-12-06 - [Normalizing Kalman Filters for Multivariate Time Series Analysis](https://www.amazon.science/publications/normalizing-kalman-filters-for-multivariate-time-series-analysis) by Bézenac, Rangapuram et al.<br>
    Augments state space models with normalizing flows and thereby mitigates imprecisions stemming from idealized assumptions. Aimed at forecasting real-world data and handling varying levels of missing data. (Also available at [Amazon Science](https://amazon.science/publications/normalizing-kalman-filters-for-multivariate-time-series-analysis).)
 
 1. 2020-11-02 - [On the Sentence Embeddings from Pre-trained Language Models](https://aclweb.org/anthology/2020.emnlp-main.733) by Li, Zhou et al.<br>
@@ -286,7 +272,7 @@ A list of awesome resources for understanding and applying normalizing flows (NF
    A comprehensive tutorial on flows explaining the challenges addressed by this class of algorithm. Provides intuition on how to address those challenges, and explains the underlying mathematics using a simple step by step approach.
 
 1. 2020-12-07 - [Normalizing Flows](https://youtu.be/7TOvhz93G9o) by [Marc Deisenroth](https://mml-book.github.io/slopes-expectations.html)<br>
-   Part of a NeurIPS 2020 tutorial series titled "There and Back Again: A Tale of Slopes and Expectations". Link to [full series](https://youtube.com/playlist?list=PL93aLKqThq4h7UpgeNhkOtEeCnX3DMseS).
+   Part of a NeurIPS 2020 tutorial series titled "There and Back Again: A Tale of Slopes and Expectations". Link to [full series](https://www.youtube.com/playlist?list=PL93aLKqThq4h7UpgeNhkOtEeCnX3DMseS).
 
 1. 2020-11-23 - [Introduction to Normalizing Flows](https://youtu.be/u3vVyFVU_lI) by [Marcus Brubaker](https://mbrubake.github.io)<br>
    A great introduction to normalizing flows by one of the creators of [Stan](https://mc-stan.org) presented at ECCV 2020. The tutorial also provides an excellent review of various practical implementations.
@@ -312,7 +298,7 @@ A list of awesome resources for understanding and applying normalizing flows (NF
 
 <br>
 
-### <img src="assets/pytorch.svg" alt="PyTorch" height="20px"> &nbsp;PyTorch Packages
+### <img src="data/assets/pytorch.svg" alt="PyTorch" height="20px"> &nbsp;PyTorch Packages
 
 1. 2022-05-21 - [Zuko](https://github.com/francois-rozet/zuko) by [François Rozet](https://francois-rozet.github.io)
 &ensp;
@@ -348,7 +334,7 @@ Zuko is used in [LAMPE](https://github.com/francois-rozet/lampe) to enable Likel
 
 <br>
 
-### <img src="assets/tensorflow.svg" alt="TensorFlow" height="20px"> &nbsp;TensorFlow Packages
+### <img src="data/assets/tensorflow.svg" alt="TensorFlow" height="20px"> &nbsp;TensorFlow Packages
 
 1. 2018-06-22 - [TensorFlow Probability](https://github.com/tensorflow/probability) by [Google](https://tensorflow.org/probability)
 &ensp;
@@ -357,9 +343,9 @@ Zuko is used in [LAMPE](https://github.com/francois-rozet/lampe) to enable Likel
 
 <br>
 
-### <img src="assets/jax.svg" alt="JAX" height="20px"> &nbsp;JAX Packages
+### <img src="data/assets/jax.svg" alt="JAX" height="20px"> &nbsp;JAX Packages
 
-1. 2024-07-05 - [GWKokab](https://github.com/gwkokab/gwkokab) by [Meesum Qazalbash](https://github.com/Qazalbash), [Muhammad Zeeshan](https://ccrg.rit.edu/user/muhammad.zeeshan) et al.
+1. 2024-07-05 - [GWKokab](https://github.com/gwkokab/gwkokab) by [Meesum Qazalbash](https://github.com/Qazalbash), Muhammad Zeeshan et al.
 &ensp;
 <img src="https://img.shields.io/github/stars/gwkokab/gwkokab" alt="GitHub repo stars" valign="middle" /><br>
    A JAX-based gravitational-wave population inference toolkit for parametric models [[Docs](https://gwkokab.readthedocs.io)]
@@ -386,14 +372,14 @@ Zuko is used in [LAMPE](https://github.com/francois-rozet/lampe) to enable Likel
 
 <br>
 
-### <img src="assets/julia.svg" alt="Julia" height="20px"> &nbsp;Julia Packages
+### <img src="data/assets/julia.svg" alt="Julia" height="20px"> &nbsp;Julia Packages
 
 1. 2021-11-07 - [ContinuousNormalizingFlows.jl](https://github.com/impICNF/ContinuousNormalizingFlows.jl) by [Hossein Pourbozorg](https://github.com/prbzrg)
 &ensp;
 <img src="https://img.shields.io/github/stars/impICNF/ContinuousNormalizingFlows.jl" alt="GitHub repo stars" valign="middle" /><br>
    Implementations of Infinitesimal Continuous Normalizing Flows Algorithms in Julia. [[Docs](https://impicnf.github.io/ContinuousNormalizingFlows.jl)]
 
-1. 2020-02-07 - [InvertibleNetworks.jl](https://github.com/slimgroup/InvertibleNetworks.jl) by [SLIM](https://slim.gatech.edu)
+1. 2020-02-07 - [InvertibleNetworks.jl](https://github.com/slimgroup/InvertibleNetworks.jl) by [SLIM](https://github.com/slimgroup)
 &ensp;
 <img src="https://img.shields.io/github/stars/slimgroup/InvertibleNetworks.jl" alt="GitHub repo stars" valign="middle" /><br>
    A Flux compatible library implementing invertible neural networks and normalizing flows using memory-efficient backpropagation. Uses manually implemented gradients to take advantage of the invertibility of building blocks, which allows for scaling to large-scale problem sizes.
@@ -404,7 +390,7 @@ Zuko is used in [LAMPE](https://github.com/francois-rozet/lampe) to enable Likel
 
 <br>
 
-### <img src="assets/pytorch.svg" alt="PyTorch" height="20px"> &nbsp;PyTorch Repos
+### <img src="data/assets/pytorch.svg" alt="PyTorch" height="20px"> &nbsp;PyTorch Repos
 
 1. 2021-09-27 - [DeeProb-kit](https://github.com/deeprob-org/deeprob-kit) by [Lorenzo Loconte](https://github.com/loreloc)
 &ensp;
@@ -420,7 +406,9 @@ Implements flows such as MAF, RealNVP and NICE.
 1. 2020-07-19 - [Normalizing Flows - Introduction (Part 1)](https://pyro.ai/examples/normalizing_flows_i) by [pyro.ai](https://pyro.ai)<br>
    A tutorial about how to use the `pyro-ppl` library (based on PyTorch) to use Normalizing flows. They provide some SOTA methods including NSF and MAF. [Parts 2 and 3 coming later](https://github.com/pyro-ppl/pyro/issues/1992).
 
-1. 2020-07-03 - [Density Estimation with Neural ODEs and Density Estimation with FFJORDs](https://git.io/JiWaG) by [torchdyn](https://torchdyn.readthedocs.io)<br>
+1. 2020-07-03 - [Density Estimation with Neural ODEs and Density Estimation with FFJORDs](https://github.com/DiffEqML/torchdyn/blob/349fbae0576a38bdb138633cfea4483706e11dd0/docs/tutorials/07a_continuous_normalizing_flows.ipynb) by [torchdyn](https://torchdyn.readthedocs.io)
+&ensp;
+<img src="https://img.shields.io/github/stars/DiffEqML/torchdyn" alt="GitHub repo stars" valign="middle" /><br>
    Example of how to use FFJORD as a continuous normalizing flow (CNF). Based on the PyTorch suite `torchdyn` which offers continuous neural architectures.
 
 1. 2020-05-26 - [StyleFlow](https://github.com/RameenAbdal/StyleFlow) by [Rameen Abdal](https://twitter.com/AbdalRameen)
@@ -460,7 +448,7 @@ Implements flows such as MAF, RealNVP and NICE.
 
 <br>
 
-### <img src="assets/tensorflow.svg" alt="TensorFlow" height="20px"> &nbsp;TensorFlow Repos
+### <img src="data/assets/tensorflow.svg" alt="TensorFlow" height="20px"> &nbsp;TensorFlow Repos
 
 1. 2020-11-02 - [Variational Inference using Normalizing Flows (VINF)](https://github.com/pierresegonne/VINF) by Pierre Segonne
 &ensp;
@@ -479,14 +467,14 @@ Implements flows such as MAF, RealNVP and NICE.
 
 <br>
 
-### <img src="assets/jax.svg" alt="JAX" height="20px"> &nbsp;JAX Repos
+### <img src="data/assets/jax.svg" alt="JAX" height="20px"> &nbsp;JAX Repos
 
 1. 2020-06-12 - [Neural Transport](https://pyro.ai/numpyro/examples/neutra) by [numpyro](https://num.pyro.ai)<br>
    Features an example of how Normalizing flows can be used to get more robust posteriors from Monte Carlo methods. Uses the `numpyro` library which is a PPL with JAX as the backend. The NF implementations include the basic ones like IAF and BNAF.
 
 <br>
 
-### <img src="assets/other.svg" alt="Other" height="20px"> &nbsp;Other Repos
+### <img src="data/assets/other.svg" alt="Other" height="20px"> &nbsp;Other Repos
 
 1. 2018-06-11 - [Destructive Deep Learning (ddl)](https://github.com/davidinouye/destructive-deep-learning) by [David Inouye](https://davidinouye.com)
 &ensp;

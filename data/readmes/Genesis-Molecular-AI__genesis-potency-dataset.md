@@ -7,6 +7,8 @@
 
 **5.4 million public protein–ligand potency and activity measurements, with full upstream provenance.**
 
+[Blog](https://www.genesis.ml/news/introducing-ruby-state-of-the-art-potency-prediction-across-discovery-regimes) ·
+[Paper](https://arxiv.org/abs/2611.27015) ·
 [Data on Hugging Face](https://huggingface.co/datasets/genesisml/GenesisPotency) ·
 [Docs and examples on GitHub](https://github.com/genesistherapeutics/genesispotency) ·
 [Genesis Molecular AI](https://genesis.ml)
@@ -357,26 +359,18 @@ redistribute or adapt this dataset.
 
 ## Citation
 
-If you use this dataset, cite the accompanying technical report and the dataset, and the
+If you use this dataset, cite the accompanying [paper](https://arxiv.org/abs/2611.27015) and the
 upstream sources listed in [NOTICE.md](NOTICE.md).
 
 ```bibtex
-@techreport{genesis2026ruby,
-  title       = {{Ruby}: State-of-the-Art Potency Prediction across Discovery Regimes Using Learned
-                 Structural Representations},
-  author      = {{Genesis Research Team}},
-  institution = {Genesis Molecular AI},
-  type        = {Technical Report},
-  year        = {2026},
-  month       = nov
-}
-
-@misc{genesispotency2026,
-  title        = {{GenesisPotency-2026}: public protein--ligand potency data with upstream provenance},
-  author       = {{Genesis Molecular AI}},
-  year         = {2026},
-  howpublished = {\url{https://huggingface.co/datasets/genesisml/GenesisPotency}},
-  note         = {Release v2026}
+@misc{atkin2026rubystateoftheartpotencyprediction,
+      title={Ruby: State-of-the-Art Potency Prediction across Discovery Regimes Using Learned Structural Representations},
+      author={Michael Atkin and Dominique Beaini and Jules Berman and Rebecca Boiarsky and Jamin Chen and Alejandro Dobles and Sergey Edunov and Evan Feinberg and Nate Gruver and Will Harvey and Deidre Johns and Nina Jovic and Steven Kearnes and Allison Keys and Rohit Kundu and Ken Leidal and Gerald Lelais and Michael V. Levine and Indrawan McAlpine and Gabriel Monteiro da Silva and Igor Morozov and Pranav Murugan and Adi Nagle and Frank Pickard and Wesley Wei Qian and Gianluca Scarpellini and Ansh Sharma and Richard Strong Bowen and Wojtek Swiderski and Laura Tapias and Carl Tilbury and Cyr Vetcher and Han Wang and William Wang and David Charles Williams and Drausin Wulsin and Han Wool Yoon},
+      year={2026},
+      eprint={2611.27015},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2611.27015},
 }
 ```
 

@@ -30,6 +30,9 @@ models, and one OpenAI- and Anthropic-compatible endpoint on top.
 · [Quick start](#quick-start) · [Documentation](#documentation) ·
 [Discussions](https://github.com/dakotacookson/Llama-RPC-Farm/discussions)
 
+**Companion apps:** [Android + desktop clients for the Assistant](https://github.com/dakotacookson/llama-farm-chat-companion)
+· [Companion releases](https://github.com/dakotacookson/llama-farm-chat-companion/releases)
+
 ## What it does
 
 - **Pool machines into one cluster** — pick which GPUs (and RAM) each box
@@ -47,6 +50,31 @@ models, and one OpenAI- and Anthropic-compatible endpoint on top.
   per-model flag editor, one-click generated launch scripts, auto-tuner.
 
   ![Cluster dashboard: live per-machine GPU/VRAM/temp status](docs/img/dashboard-2026b.png)
+
+- **Farm Addons: MCP, Skills, Memory, Terminals** — host MCP servers behind
+  one keyed endpoint, serve Agent Skills to any client from a scoped catalog,
+  run a RAG/memory stack (Docker-managed Qdrant, Obsidian graph, live
+  Points/Brain visualizer), and give each user a Docker-managed Open Terminal
+  sandbox. Access is per-key. See [MCP addons](docs/mcp-addons.md),
+  [Skills addons](docs/skills-addons.md), [Memory addons](docs/memory-addons.md),
+  and [Terminals](docs/terminals.md).
+
+- **Chat assistant** — one per-user chat across chat, vision, audio dictation,
+  document memory, and tools. Pick which Skills and MCP servers the model may
+  use, optionally enable the per-user terminal sandbox, and watch the tool
+  calls it makes. Settings and history stay scoped to the signed-in user.
+  See [Assistant](docs/assistant.md) and the
+  [Android/desktop companion apps](https://github.com/dakotacookson/llama-farm-chat-companion).
+
+  <p align="center">
+    <img src="docs/img/assistant-chat.png" alt="Chat assistant with tools, memory, and sub-agents" width="90%">
+  </p>
+  <p align="center">
+    <img src="docs/img/assistant-panels.png" alt="Assistant Tools & Skills panel and Agents cards" width="80%">
+  </p>
+  <p align="center">
+    <img src="docs/img/assistant-cloud.png" alt="Assistant settings: optional Ollama Cloud provider" width="65%">
+  </p>
 
 - **Watch the cluster think** — the Flow Visualizer shows real per-tensor
   device assignment straight from llama.cpp's scheduler: which GPU on
@@ -143,6 +171,11 @@ login and include the embedded gateway.
 ./farmctl status                       # headless CLI over the same API
 ./farmctl start                       # start llama-swap (loads on demand)
 ./farmctl launch --model my-model     # warm ONE model
+./farmctl tune my-model --start --wait # estimate, benchmark, save winner
+./farmctl assistant --config          # Assistant models/tools/memory
+./farmctl ask "Summarize this" --model my-model  # stream one reply
+./farmctl terminal --status           # Open Terminal addon
+./farmctl addons --compatibility      # Linux/macOS/Windows/ARM support
 ./farmctl doctor                      # readiness checklist
 ```
 
@@ -186,8 +219,11 @@ This repo ships an agent playbook (`AGENTS.md`). Tell your coding agent:
 
 Point any OpenAI- or Anthropic-compatible client at the gateway (`:8090`)
 or llama-swap directly (`:8080`). The in-app **Connect** tab generates
-copyable configs and can test the endpoint. Keys, per-user model grants,
-optional daily/weekly/monthly request limits, and client configs:
+copyable configs and can test the endpoint. **User → Client config** shows
+every system that identity can actually use (models, Qdrant proxy, MCP,
+Skills, Obsidian, Terminal, Assistant) with per-system copy/download cards
+and an all-in-one AI setup config. Keys, per-user model grants, optional
+daily/weekly/monthly request limits, and client configs:
 **[docs/access.md](docs/access.md)**.
 
 ```bash
@@ -295,6 +331,9 @@ control over where every layer runs. More:
 | [docs/model-loading.md](docs/model-loading.md) | **How a model can load**: single machine, remote-local, RPC split, load-balanced replicas |
 | [docs/topologies.md](docs/topologies.md) | Single-box, RPC, peer-local, custom, MLX; recipes and anti-patterns |
 | [docs/access.md](docs/access.md) | Users, API keys, per-key model grants, gateway, client config |
+| [docs/mcp-addons.md](docs/mcp-addons.md) | MCP host: one keyed `/mcp` endpoint, per-key server grants, client configs |
+| [docs/skills-addons.md](docs/skills-addons.md) | Skills host: catalog, export zip, scoped tokens, OpenCode sync |
+| [docs/memory-addons.md](docs/memory-addons.md) | Memory tab: Qdrant RAG, Obsidian graph, visualizer, per-key pools |
 | [docs/benchmarks.md](docs/benchmarks.md) | Real measured runs, reproduction, submit your numbers |
 | [docs/testing.md](docs/testing.md) | Test bench (chat/vision/audio/embeddings/decision) and test suite |
 | [docs/faq.md](docs/faq.md) | RPC speed, matching GPUs, Windows, security, and common questions |
@@ -302,6 +341,11 @@ control over where every layer runs. More:
 | [docs/rpc-model.md](docs/rpc-model.md) | RPC numbering, device tokens, ports, generated scripts |
 | [docs/configuration.md](docs/configuration.md) | Every config file, what owns it — incl. `storage_mode` / model sync and engine selection |
 | [docs/api.md](docs/api.md) | Full HTTP/WebSocket endpoint reference |
+| [docs/assistant.md](docs/assistant.md) | Chat assistant tab (under User): per-user chat, dictation, memory, selected Skills/MCP tools, optional terminal sandbox, agentic memory and document context |
+| [docs/terminals.md](docs/terminals.md) | All terminal surfaces: admin Agent PTY (Linux/macOS) and per-user Open Terminal Docker sandbox, artifacts, platform limits |
+| [docs/cli.md](docs/cli.md) | `farmctl` commands for tune, assistant/ask, terminal, addons, machines and groups |
+| [docs/addons-compatibility.md](docs/addons-compatibility.md) | Addon support matrix for Linux, macOS, Windows, ARM/Raspberry Pi |
+| [docs/tuner-internals.md](docs/tuner-internals.md) | Exact tuner phases and TPS/PP search stages |
 | [docs/distribution.md](docs/distribution.md) | Docker/GHCR, Homebrew, winget, Proxmox, Unraid, CasaOS |
 | [docs/reverse-proxy.md](docs/reverse-proxy.md) | nginx TLS, trusted proxy headers, public exposure rules |
 | [docs/public-api.md](docs/public-api.md) | Tailscale or public 443 API setup (one-command nginx installer) |

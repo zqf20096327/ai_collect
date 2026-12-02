@@ -212,7 +212,7 @@ way. Only MCP tool calls go through `mcpd`, on `127.0.0.1`, with a bearer token 
 and requests with an `Origin` header are rejected so web pages cannot reach it.
 
 **Linux? Windows?** Linux works too: secrets go to the Secret Service (`secret-tool`), mcpd runs
-as a `systemd --user` unit, and links open with `xdg-open`. turno itself does not run on Windows,
+as a `systemd --user` unit, and links open with `xdg-open` (without a display, turno prints them). turno itself does not run on Windows,
 but turno-browser does, on its own: `npm install --global turno-browser` (see
 [Get started](https://turno.wimo.dev/docs/browser/get-started#on-windows)).
 
@@ -380,7 +380,9 @@ languages and locale fixed (`turno browser show|set <id>`).
 - **Fewer round trips.** `browser_batch` runs up to 20 actions in one call, and an action that
   fails says which element covers the target, or that it is hidden, disabled or gone.
 - **Smaller snapshots.** Page snapshots keep every element the agent acts on and drop the rest of
-  the markup: 40 to 70% fewer tokens, and a table of contents for a very long page, read by part.
+  the markup (48 to 69% fewer tokens on three public pages, measured on 2026-11-25 in
+  [#175](https://github.com/wimo-dev/turno/pull/175)), and a table of contents for a very long page,
+  read by part.
 - **Sign-ins the agent never sees.** `turno browser vault add` keeps a username, a password and
   an optional TOTP secret per site in the OS secret store, and the `browser_login` tool fills
   them into that site's sign-in page; results are redacted and values are bound to the site.

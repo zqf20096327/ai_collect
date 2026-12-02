@@ -100,11 +100,10 @@ The core plugin is dependency-free. Heavier optional extras (embedding model, PD
 
 ```
 /rtfm:install-embeddings    # FastEmbed ONNX (~85 MB), semantic + hybrid search
-/rtfm:install-pdf           # pdftext only (~50 MB), fast text extraction
-/rtfm:install-pdf-full      # + marker-pdf + CPU-only torch (~1.5 GB), complex layouts
+/rtfm:install-gpu           # optional, NVIDIA card: faster indexing (~2.5 GB)
+/rtfm:install-pdf           # pdftext + pdfplumber (~60 MB), text and ruled tables
+/rtfm:install-reader        # optional, NVIDIA card: scans and tables without rules (~10 GB)
 ```
-
-The `pdf-full` install uses PyTorch's CPU-only index (no CUDA, no GPU needed) to stay around 1.5 GB instead of 5 GB.
 
 Restart Claude Code after install for the extras to be picked up.
 
@@ -267,7 +266,7 @@ RTFM works anywhere your project isn't just code:
 
 ### Search & retrieval
 - **FTS5 full-text search** — instant, zero-config, works out of the box
-- **Semantic search** — optional embeddings (FastEmbed/ONNX, no GPU needed)
+- **Semantic search** — optional embeddings (FastEmbed/ONNX, no GPU needed; an NVIDIA card is used for indexing if the GPU extra is installed)
 - **Hybrid mode** — combine both, rank by relevance score
 - **Metadata-first** — results return file paths + scores (~300 tokens), not content dumps
 - **Progressive disclosure** — agent expands only the chunks it actually needs
@@ -283,7 +282,7 @@ RTFM works anywhere your project isn't just code:
 - **Native Claude Code plugin** — `/plugin install rtfm@roomi-fields/rtfm`, auto-init per project
 - **Pure-Python MCP server** — 0 external deps, no `mcp` SDK / `pydantic` / native binaries
 - **Cross-platform** — Linux, macOS, Windows, WSL (only requires Python ≥ 3.10 on PATH)
-- **14 MCP tools** — search, context, expand, graph, history, sync, tags, ...
+- **15 MCP tools** — search, context, expand, graph, history, sync, tags, ...
 - **Manual install fallback** — `pip install rtfm-ai` for Cursor, Codex, Claude Desktop chat, any other MCP client
 - **CLI + Python API** — scriptable for pipelines
 - **Non-invasive** — doesn't touch your code, doesn't replace your editor
@@ -371,6 +370,7 @@ See [JSON schema mappings](docs/json-mappings.md) for the full reference, and [R
 | `rtfm_tag_chunks` | Add tags to specific chunks                           |
 | `rtfm_remove`     | Remove a file from the index                          |
 | `rtfm_graph`      | Show dependency graph for a source (imports, links)   |
+| `rtfm_verify`     | Check a quotation stands word for word on its page    |
 | `rtfm_history`    | File version history and memory snapshots             |
 | `rtfm_coverage`   | What the index holds against what is on disk          |
 

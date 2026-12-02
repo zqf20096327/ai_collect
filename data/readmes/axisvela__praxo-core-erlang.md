@@ -1,6 +1,6 @@
 # PRAXO-CORE for Erlang
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Erlang Core with source tag `erlang/v0.10.1`. It passes all eleven shared vector groups on Erlang/OTP 29 and includes the native agent loop, memory store, checkpoint allowlist, lexical path policy, context compaction, event sinks, middleware helpers, tool selection, and human-in-the-loop interrupt decisions. It does not call Go or another Core.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Erlang Core with source tag `erlang/v0.11.0`. It passes all eleven shared vector groups on Erlang/OTP 29 and includes the native agent loop, memory store, checkpoint allowlist, lexical path policy, context compaction, event sinks, middleware helpers, tool selection, and human-in-the-loop interrupt decisions. It does not call Go or another Core.
 
 ## At a glance
 
@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo_core_erlang` |
 | Registry | [Hex](https://hex.pm/packages/praxo_core_erlang/0.10.1) |
 | Install | `{praxo_core, "0.10.1", {pkg, praxo_core_erlang}}` |
-| Source version | `0.10.1` |
+| Source version | `0.11.0` |
 | Published version | `0.10.1` |
-| Publication status | published |
-| Canonical source tag | [`erlang/v0.10.1`](https://github.com/axisvela/praxo-core/tree/erlang/v0.10.1) |
+| Publication status | published 0.10.1 on Hex; source tag erlang/v0.11.0 |
+| Canonical source tag | [`erlang/v0.11.0`](https://github.com/axisvela/praxo-core/tree/erlang/v0.11.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/erlang/ |

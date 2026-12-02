@@ -10,10 +10,10 @@ C, C++, and other languages through the C ABI. The public header includes the
 Arrow C Data and C Stream structures it needs, so a C program does not need the
 Arrow C++ library, Rust, or CMake to use a prebuilt package.
 
-> **Status:** pre-1.0 preview releases (`v0.1.0-preview.*`). The C binding has
-> its own version line, independent of the pinned `lancedb` Rust crate. Before
-> 1.0 the C ABI may change; recompile C and C++ callers against the published
-> header. See [Versioning and ABI](docs/versioning.rst).
+> The C binding has its own version line. Before 1.0, a breaking C API or ABI
+> change bumps the binding's minor version. Recompile C and C++ callers against
+> the published header when moving to a new minor version. See
+> [Versioning and ABI](docs/versioning.rst).
 
 Capabilities include embedded/local and remote/cloud connections, Arrow C Data
 Interface and Arrow IPC interchange, vector, full-text and hybrid search, scalar
@@ -64,6 +64,8 @@ Each release lists one archive per target from the table above, a sibling
 have the form `lancedb-c-<commit>-<target>.tar.gz`, where `<commit>` is the
 packaged commit shown on the release page. The release notes and the
 `manifest.json` in each archive record the exact version, commit and target.
+Current packages also record the locked crates.io SDK and Lance dependencies,
+including their crate checksums.
 
 Download the archive for your target and its sibling `.sha256` file, then
 verify and extract it. This example uses `linux-amd64`; set `tag` to the release
@@ -378,8 +380,9 @@ threads. See [Threading and unwinding](docs/threading.rst).
 
 ### Versioning
 
-The release version comes from the Git tag; the Cargo package version stays
-`0.0.0`. The installed header exposes `LANCEDB_VERSION_MAJOR`,
+The release version comes from the Git tag. The Cargo package version stays
+`0.0.0`, and the Rust SDK follows the newest stable `lancedb` crate on crates.io
+with an exact version pin. The installed header exposes `LANCEDB_VERSION_MAJOR`,
 `LANCEDB_VERSION_MINOR`, `LANCEDB_VERSION_PATCH` and `LANCEDB_VERSION_STRING`;
 `lancedb_version()` returns the runtime version from the loaded library. The
 checked-in header reports `0.0.0-dev`.

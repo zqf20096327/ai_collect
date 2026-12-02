@@ -23,7 +23,7 @@
 <a href="https://slashsci.com/"><b>官网</b></a> ·
 <a href="https://slashsci.com/#demo"><b>在线试用</b></a> ·
 <a href="#下载与安装"><b>下载</b></a> ·
-<a href="#内测社区"><b>内测社区</b></a> ·
+<a href="#交流社区"><b>交流社区</b></a> ·
 <a href="../../issues"><b>问题反馈</b></a>
 </p>
 
@@ -149,7 +149,7 @@ index.sqlite            可重建
 > [!TIP]
 > 你的文献保存在本机的 `SlashSci-Library` 文件夹里。建议隔一段时间在「设置 → 文献库 → 导出整个文献库」备份一次。
 
-## 内测社区
+## 交流社区
 
 **加入内测，一起打磨 Library**。第一时间获取新版本，直接向开发者反馈问题与建议。
 

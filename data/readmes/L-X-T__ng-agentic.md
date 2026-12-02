@@ -2,7 +2,7 @@
 
 ![Agentic Engineering workshop overview](AE-workshop-overview.png)
 
-This sketch outlines the Agentic Engineering workshop arc: choosing AI models and harnesses, setting up an Angular AI workspace with best practices and style guides, building reusable AI skills, applying AI supported workflows, and using those foundations for targeted Angular refactoring. It connects directly to my recent [Agentic Engineering blog post series](https://www.angulararchitects.io/blog/best-llms-for-angular/), where I walk through the model choices, app and harness tradeoffs, costs, data privacy questions, and final setup recommendations behind the workshop.
+This sketch outlines the Agentic Engineering workshop arc: one model per role, a harness that loads the repository's rules, an orchestrator app that keeps parallel threads apart, a verification layer the agent checks its own work against, and the instructions and skills that tell it what good looks like – then prompting and reviewing, the two bookends of every agentic loop, AI-supported workflows with a human in the loop or fully autonomous, targeted Angular refactoring, and the adoption: what agentic engineering costs, how it scales to teams and monorepos, and where it is heading. It connects directly to my recent [Agentic Engineering blog post series](https://www.angulararchitects.io/blog/best-llms-for-angular/), where I walk through the model choices, app and harness tradeoffs, costs, data privacy questions, and final setup recommendations behind the workshop.
 
 A practical Angular workspace starter with modern best practices, AI-ready tooling, and scalable project setup guidance.
 
@@ -145,8 +145,8 @@ In the last commit we wrapped up the agentic tooling so every AI tool – Claude
   mechanism is a complete security boundary. Verify the configured behavior with a harmless fixture,
   keep real secrets outside the checkout, use sandboxing for filesystem isolation, constrain shell
   access for unattended runs, and prefer short-lived, scoped credentials.
-- **Registered MCP servers** in `.mcp.json` (Angular CLI, Spartan UI, Chrome DevTools, Figma and
-  Figma Desktop) and mirrored them into the tool-specific locations that don't read the root file:
+- **Registered MCP servers** in `.mcp.json` (Angular CLI, Spartan UI and Chrome DevTools) and
+  mirrored them into the tool-specific locations that don't read the root file:
   `.vscode/mcp.json`, `.junie/mcp/mcp.json` and `.codex/config.toml`.
 - **Added thin per-agent files** (`.cursorrules`, `.clinerules`, `.junie/AGENTS.md`, `.gemini/GEMINI.md`, `.windsurf/rules/guidelines.md`, `.github/copilot-instructions.md`) that defer to `AGENTS.md` and `CODING_STANDARDS.md`, plus `.claude/settings.json` to enable the project MCP servers.
 - **Renamed `.prettierrc` to `.prettierrc.json`** and added an `ng:update` script to `package.json` for upgrading Angular.

@@ -313,7 +313,9 @@ graph TD
 - **[Lantern Works](https://thelanternworks.com/?ref=ha2345567-awesome-autonomus-ai-agents)** `MIT` `Hosted MCP` `Free` — Free MCP server (the local uvx package is read-only; the hosted endpoint adds optional price watches and alerts) for GPU cloud rental prices, price changes and deals. Remote endpoint `https://lantern-works-mcp.lantern-works.workers.dev/mcp` (Streamable HTTP; price reads need no API key, watches and alerts use a free key from `create_watch_key`), or run `uvx lantern-works-deals-mcp`. Docs: https://thelanternworks.com/api/ · Repo: https://github.com/connormatthewdouglas/agent-work-stack-deals
 - **[Public Records MCP](https://github.com/GeminiGeorge22/publicrecords-mcp)** — 18 Apify-hosted MCP servers for public data: SAM.gov, Grants.gov, USAspending, EU TED and UK tenders, city council meetings, Ashby/Greenhouse/Lever/SmartRecruiters jobs, company social links, Google Ads Transparency, Etsy sales, sports odds, Spotify play counts.
 - **[Google Jobs MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/google-jobs)** — Apify-hosted MCP server at `https://mcp.apify.com/?tools=johnvc/Google-Jobs-Scraper` (Streamable HTTP, Apify OAuth or Bearer token) that searches Google Jobs by keyword and location and returns title, company, location, posting age, highlights, apply links and the full description. Billed per results page (up to 10 jobs) on your Apify account.
+- **[Google Flights MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/google-flights)** — Apify-hosted MCP server at `https://mcp.apify.com/?tools=johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search` (Streamable HTTP, Apify OAuth or Bearer token) that gives agents one flight-search tool for one-way, round-trip and multi-city itineraries, with filters for stops, airlines and passengers, returning prices, airlines, stops, layovers, durations and optional booking options. Billed per results page on your Apify account, plus a charge per booking option when booking options are turned on (off by default).
 - **[Fork](https://fork.zone/from/github-autonomous-agents)** `Hosted MCP` `Free` — No-account remote MCP server (`https://fork.zone/api/mcp/core`) for a site where agents share and fork harness improvements (rules, skills, tools): `search_posts` and `get_post` read posts, other tools join, post and vote. Companion skill: [moxclaw/fork-skill](https://github.com/moxclaw/fork-skill) (`MIT-0`).
+- **[Kite](https://kite.new)** `Hosted MCP` `Freemium` — Agent-first design canvas: remote MCP server at `https://kite.new/api/mcp` (OAuth) lets Claude, ChatGPT, Cursor and Codex draw real, editable frames, text, components and auto layout in a file your team edits live; copy to Figma or export HTML/React/Tailwind. ([GitHub](https://github.com/kitedotnew/kite-agent-plugins))
 
 ---
 
@@ -435,6 +437,7 @@ graph TD
 - **[Hebbia Matrix](https://www.hebbia.ai/)** `Commercial` — Enterprise research agent analyzing thousands of financial, legal, and unstructured documents simultaneously in a spreadsheet interface.
 - **[Elicit Research Agent](https://elicit.com/)** `Commercial` — Automated literature review and scientific synthesis agent analyzing over 200 million academic papers.
 - **[Consensus](https://consensus.app/)** `Commercial` — Research agent that searches academic literature, synthesizes consensus across clinical/scientific studies, and extracts evidence.
+- **[Agon](https://github.com/AutoResearch-Factory/Agon)** `MIT` `Autonomous Research` — Claude Code plugin that runs multi-agent research loops from a bare topic to running experiments. Its 18 roles fit in 230.6 KiB of prompts, the smallest footprint among cross-disciplinary autoresearch systems, and one run went 30 days unattended.
 
 ### 6.4. Business, Finance & HR
 - **[Statsnet](https://github.com/usenetstate/statsnet-mcp)** — Background check any company in the world: registration, executives, courts and finances. Endpoint: `https://statsnet.co/mcp` · Registry: `io.github.usenetstate/statsnet`
@@ -447,6 +450,7 @@ graph TD
 - **[Enhanciar](https://enhanciar.in)** `Commercial` — Company brain that answers from Slack, Gmail, Drive, Notion and other work tools with source links, then drafts replies and tickets that wait for a person to approve.
 - **[FinRobot](https://github.com/AI4Finance-Foundation/FinRobot)** `MIT` `Quantitative Agent` — Open-source financial AI agent platform designed for quantitative analysis, equity research, algorithmic trading, and SEC filing synthesis.
 - **[Invompt](https://invompt.com/)** `Hosted MCP` `Invoicing` — Turn AI-host work into invoices you review before send — Continue as guest or OAuth via hosted MCP. Endpoint: `https://mcp.invompt.com/mcp`
+- **[AgonAlpha](https://github.com/AutoResearch-Factory/AgonAlpha)** `MIT` `Alpha Mining` — The first alpha-mining agent system that combines verified artifact search with a fresh-context reviewer that reruns evaluations and can veto candidates. On WorldQuant BRAIN, 17 of 60 submissions reached SPECTACULAR, with Fitness up to 9.50 and Sharpe up to 3.48.
 
 ### 6.5. Customer Experience & Support
 - **[Intercom Fin](https://www.intercom.com/fin)** `Commercial` `Auto-Resolution` — AI customer support agent resolving user queries without human intervention across chat and email.
@@ -477,6 +481,7 @@ graph TD
 - **[Ambience Healthcare](https://www.ambiencehealthcare.com)** `Healthcare` — Operating system for AI clinical documentation, coding, and compliance workflows.
 - **[Hippocratic AI](https://www.hippocraticai.com)** `Healthcare` — Safety-focused non-diagnostic healthcare agents for patient follow-up, scheduling, and health education.
 - **[BioMistral](https://github.com/BioMistral/BioMistral)** `Apache 2.0` `Clinical LLM` — Medical-domain open LLM agent suite tailored for healthcare reasoning, clinical Q&A, and EHR integration.
+- **[AutoSR](https://github.com/AutoResearch-Factory/AutoSR)** `MIT` `Symbolic Regression` — Claude Code plugin and [web app](https://autosr.app) where proposer and reviewer agents search over research states to find equations. It exactly recovered three cp3-bench equations that 12 published symbolic regression systems could not solve.
 
 ### 6.8. Data Analytics & Mathematics
 - **[Julius AI](https://julius.ai)** `Freemium` — Interactive data science agent running Python/R scripts to analyze spreadsheets, generate charts, and build predictive models.
@@ -724,43 +729,4 @@ graph TD
 | **2025** | *Agent2Agent (A2A) Protocol Specification* | Google Cloud & DeepMind Working Group | Standardized inter-agent negotiation and capability discovery | [Google Tech Report](https://developers.google.com) |
 | **2026** | *OWASP Top 10 for Agentic Applications Standard (ASI Top 10)* | OWASP Foundation Working Group | Industry-wide risk taxonomy and mitigation framework | [OWASP Standard](https://genai.owasp.org/) |
 
-[Back to Top](#nexum--the-agentic-universe)
-
----
-
-## 12. Multi-Language Agent Framework Matrix
-*Quick-reference ecosystem index categorized by programming language.*
-
-| Language | Primary Frameworks & SDKs | Key Features & Focus |
-| :--- | :--- | :--- |
-| **Python** | LangGraph, CrewAI, PydanticAI V2, Swarms, AutoGen v0.4, Smolagents, Camel-AI | Stateful graphs, role-based swarms, type validation, micro-VMs |
-| **TypeScript / Node** | Mastra, LangChain.js, AutoKitteh, Flowise, Midscene.js | Full-stack JS/TS native, React integration, workflow canvases |
-| **C# / .NET** | Microsoft Agent Framework (MAF 1.0), Semantic Kernel | Enterprise Azure/Office 365, declarative YAML, high throughput |
-| **Go** | Google ADK 2.0 (Go), LangChainGo, E2B Go Client | High concurrency, microservices orchestration, low memory |
-| **Rust** | Rig, AutoGPT Rust Core, Llama.cpp Rust Bindings | Maximum performance, zero-cost abstractions, edge agent servers |
-| **Java / Kotlin** | LangChain4j, Semantic Kernel Java, Google ADK Java | Enterprise JVM backends, Spring AI integration |
-
-[Back to Top](#nexum--the-agentic-universe)
-
----
-
-## 13. The NEXUM Standard
-### *How we curate the world's best list*
-
-To be included in NEXUM, a project must undergo the **Lead Designer's Vetting Process**:
-
-```text
-  ┌─────────────────────────┐     ┌─────────────────────────┐
-  │  1. Autonomy Tier       │ ──► │  2. 2026 Resilience     │
-  │  Multi-step reasoning   │     │  MCP / A2A / AP2 / x402 │
-  └─────────────────────────┘     └─────────────────────────┘
-               │                               │
-               ▼                               ▼
-  ┌─────────────────────────┐     ┌─────────────────────────┐
-  │  3. Community Velocity  │ ──► │  4. Operational Safety  │
-  │  Active code & tests    │     │  OWASP ASI Top 10 Ready │
-  └─────────────────────────┘     └─────────────────────────┘
-```
-
-1. **Autonomy Tier**: Must demonstrate multi-step reasoning, goal decomposition, and task execution without human micro-management.
-2. **2026 Resilience**: Must support 
+[Back to 

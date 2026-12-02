@@ -7,7 +7,7 @@
 <!-- mcp-name: io.github.gal-a/qikly -->
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-qikly%20--install--skill-7e22ce)](https://github.com/gal-a/qikly/blob/main/docs/skill.md)
-[![2,800+ tests](https://img.shields.io/github/actions/workflow/status/gal-a/qikly/ci.yml?branch=main&event=push&label=2%2C800%2B%20tests)](https://github.com/gal-a/qikly/actions/workflows/ci.yml)
+[![3,000+ tests](https://img.shields.io/github/actions/workflow/status/gal-a/qikly/ci.yml?branch=main&event=push&label=3%2C000%2B%20tests)](https://github.com/gal-a/qikly/actions/workflows/ci.yml)
 [![pypi](https://img.shields.io/pypi/v/qikly?color=blue)](https://pypi.org/project/qikly/)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://pypi.org/project/qikly/)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/gal-a/qikly/blob/main/LICENSE)
@@ -39,7 +39,7 @@ of all three steps on the bundled pricing example, with English subtitles.
 
 **Then close the gaps: your AI writes both the code and its tests. How do you know the tests are really valid?**
 
-[![qikly: one spec in, code and tests out, written by a coding agent and a test agent that are kept apart](https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/qikly_hero.png)](https://qikly.com)
+[![qikly: the coder never sees the answer key, because its tests come from criteria it was never shown](https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/qikly_hero.png)](https://qikly.com)
 
 *A worked example from one logged run. The test agent wrote a test, from the
 spec's acceptance criteria alone, that a rate may not exceed 100. The coding
@@ -147,8 +147,8 @@ qikly --tasks my_module.py       # 3. the run                      a cent or so
    and shows each short answer as the criterion it becomes.
 3. **`--tasks` runs it**, which needs an API key (Google Gemini, Anthropic or
    OpenAI). A test agent writes tests from your criteria before any code is
-   shown to it, and a separate coding agent, which never sees them, repairs a
-   copy of your code until they pass. Your files are never edited. It ends by
+   shown to it, and a separate coding agent, which never sees your criteria, repairs a
+   copy of your code until the tests pass. Your files are never edited. It ends by
    pointing at **`qikly --take-tests my_module.py`**, which copies the new
    tests into your own tests folder, under `qikly_generated/`, rewritten to
    import your module rather than qikly's copy, and runs them on your code. A
@@ -198,6 +198,9 @@ implementation of the same interface.
   that cannot run beside a copy of themselves, because they share a file, a
   port or a database, are noticed before anything is planted, and then the
   faults go one at a time, with a line saying so.
+- On a branch, `--changed-since origin/main` plants faults only on the lines
+  you changed. With `--json` and `--max-missed`, it also runs on each pull
+  request: see [scoring pull requests](https://github.com/gal-a/qikly/blob/main/docs/SCORE_PULL_REQUESTS.md).
 - `--demo` works in a throwaway `demo/throwaway_<timestamp>/` folder it expects you to
   delete. It is for watching, not for building in. `--example` and `--scaffold`
   create a real project in the directory you are standing in, and those are the
@@ -340,8 +343,8 @@ identically and every test passes first try, which proves nothing.
 **Purple is what the coding agent can see. Teal is what the standard is
 written from.** They never touch. A run that never converges is still worth having: it exits
 non-zero, names the blocking tests, and keeps the same complete record. The purple arrows are the repair loop, and that is where
-almost all of a run happens: a failing suite sends the agent the failure text
-and nothing else, it produces a FIX and a PATCH, and the suite runs again,
+almost all of a run happens: a failing suite sends the agent pytest's output for the failing test,
+including its source, it produces a FIX and a PATCH, and the suite runs again,
 until the stage passes or the retry budget runs out. It never sees the criteria
 themselves, so it cannot write code shaped to a bar it was handed.
 `tests/test_withholding.py` fails the build if any call site lets one through.
@@ -363,7 +366,7 @@ A run works through three stages, `integration` then `system` then `unit`:
    silently break something that already passed.
 
 
-Every arrow back into **FIX** carries the pytest error text and nothing else,
+Every arrow back into **FIX** carries pytest's output for the failing test and nothing else,
 which means the failing tests and not the specification they came from.
 Unit tests come last because they are the only ones that need to name real
 functions, which makes them the only stage allowed to read the implementation.
@@ -796,6 +799,8 @@ Accepting an edited input is not a bug by itself, so with no reference the repor
 calls nothing a bug. Give a `reference`, a trusted implementation of the same rules,
 and the inputs it rejects and your code accepts are listed as candidates to check by
 hand. A target that accepts almost everything gets a notice instead of a long list.
+Four parser pairs are ready to run from a clone, in
+[docs/bad_input_pairs/](https://github.com/gal-a/qikly/tree/main/docs/bad_input_pairs).
 
 | Key | Meaning |
 |---|---|
@@ -871,6 +876,9 @@ runs on demand, and
 [`qikly-pr-example.yml`](https://github.com/gal-a/qikly/blob/main/.github/workflows/qikly-pr-example.yml)
 comments the result on a pull request.
 
+To check a pull request's tests without a model or a key, use
+[`qikly --score` on the changed lines](https://github.com/gal-a/qikly/blob/main/docs/SCORE_PULL_REQUESTS.md).
+
 Three things worth knowing before you wire it up.
 
 **It does not fail your build by default.** A run that does not converge is a
@@ -885,7 +893,7 @@ a run.
 
 **Two ways to pin, and the choice is yours.** `@v0` is a moving alias that
 this project repoints at every release, so you receive fixes without receiving
-a breaking change. `@v0.6.7` is an exact pin that never moves, so nothing
+a breaking change. `@v0.6.8` is an exact pin that never moves, so nothing
 changes under you and nothing reaches you either. The templates use `@v0`
 because most people want the fixes; use the exact form if your policy requires
 it.
@@ -939,7 +947,7 @@ left holding afterwards.
 | **Fixture proposals** | A separate agent names the criteria no input row can trigger and proposes the smallest row that would. It never edits your data |
 | **Convergence trends** | `--trends` shows each task's rate over time from summaries already on disk, marking any period where the model or settings changed |
 | **Did editing a prompt help?** | `--compare-prompts TASK` groups that task's runs by the prompts that produced them and prints both arms. Free, and reads what is already on disk. `--repeats N` runs N more of each arm first, alternating. Counts and ranges only, and it declines to compare arms too small to mean anything |
-| **Machine-readable output** | `--json` on `--explain` and `--validate` |
+| **Machine-readable output** | `--json` on `--explain`, `--validate`, `--trends`, `--compare-criteria` and `--score` |
 
 ### What you keep
 
@@ -951,7 +959,7 @@ left holding afterwards.
 | **Cost forecast** | Printed before a run starts, from your own history when you have any, labelled as a projection rather than a price |
 | **PR comments** | `--pr-comment` renders the latest run as markdown; the template workflow updates one comment in place rather than adding many |
 | **Pre-commit hook** | `qikly-validate`, the free check, so a hook never bills you for typing `git commit` |
-| **GitHub Action** | `gal-a/qikly@v0.6.7`, uploading the suite, the code and the JUnit XML |
+| **GitHub Action** | `gal-a/qikly@v0.6.8`, uploading the suite, the code and the JUnit XML |
 
 ## Where it fits today
 

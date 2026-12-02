@@ -1,7 +1,10 @@
-# Agent Arsenal
+<h1 align="center">Agent Arsenal</h1>
 
-> **Equip the right skill, not the whole armory.**  
-> A curated, bloat-free reference for selecting, installing, and using AI agent skills across **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **GitHub Copilot**, and **local LLMs**. 
+[![M8ven Score](https://m8ven.ai/badge/mcp/devkumar005-agent-arsenal-utkfcz?v=d9f9e8a07cd8b9d74505d85ef0bccc2e)](https://m8ven.ai/mcp/devkumar005-agent-arsenal-utkfcz?s=readme)
+
+**Equip the right skill, not the whole armory.**  
+
+A curated, bloat-free reference for selecting, installing, and using AI agent skills across **Antigravity**, **Claude Code**, **OpenAI Codex CLI**, **Cursor**, **GitHub Copilot**, and **local LLMs**. 
 
 ---
 

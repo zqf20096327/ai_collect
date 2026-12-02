@@ -46,14 +46,19 @@
 
 <table>
 <tr>
-<td width="25%">
-  <a href="https://cubence.com/signup?code=SCW29JP9">
-    <img src="assets/sponsor-cubence.jpeg" alt="Cubence — 专业 AI API 网关，稳定高效的 API 中转服务，支持 Claude Code、Codex、Gemini 等多种模型" width="100%">
+<td width="25%" align="center" valign="middle">
+  <a href="https://modelgo.ai/?utm_source=agency-agents-zh&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=agency-agents-zh&amp;ad_group_id=readme">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/modelgo-white.svg">
+      <img src="assets/sponsors/modelgo-black.svg" alt="ModelGo" width="200">
+    </picture>
   </a>
 </td>
 <td width="75%" valign="middle">
 
-感谢 [Cubence](https://cubence.com/signup?code=SCW29JP9) 对本项目的支持。Cubence 是一家致力为客户提供稳定、高效的 API 中转服务商。从 25 年 9 月运营至今，提供了 Claude Code、Codex、Gemini 等多种模型支持。🎁 **通过[此链接](https://cubence.com/signup?code=SCW29JP9)注册的用户，首次购买时填写专属优惠码 `AGENCY` 即可享受 9 折优惠！**
+[ModelGo](https://modelgo.ai/?utm_source=agency-agents-zh&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-agents-zh&ad_group_id=readme) 是稳定的企业级 AI 大模型 API 平台，一个 API Key 即可调用 Claude、GPT、Gemini、DeepSeek 等最新主流模型，兼容 OpenAI 与 Anthropic 协议。调用费用逐笔可查，提供可视化看板，支持预算与消费上限管理。
+
+🎁 **[注册](https://modelgo.ai/?utm_source=agency-agents-zh&utm_medium=sponsorship&utm_content=readme&campaign_id=agency-agents-zh&ad_group_id=readme)即享 6 折 DeepSeek V4.1 Flash，首次充值可享 25 美元奖励。**
 
 </td>
 </tr>
@@ -62,13 +67,13 @@
 <table>
 <tr>
 <td width="25%">
-  <a href="https://www.shengsuanyun.com/?from=CH_QKH696UI">
-    <img src="assets/sponsor-shengsuanyun.jpeg" alt="胜算云 — 面向 AI 原生团队的模型 API 聚合平台，汇集 Claude / ChatGPT / Gemini 等海内外大模型，提供企业级定制网关" width="100%">
+  <a href="https://cubence.com/signup?code=SCW29JP9">
+    <img src="assets/sponsor-cubence.jpeg" alt="Cubence — 专业 AI API 网关，稳定高效的 API 中转服务，支持 Claude Code、Codex、Gemini 等多种模型" width="100%">
   </a>
 </td>
 <td width="75%" valign="middle">
 
-感谢[胜算云](https://www.shengsuanyun.com/?from=CH_QKH696UI)对本项目的赞助！胜算云是面向 AI 原生团队的模型 API 聚合平台，汇集 Claude、ChatGPT、Gemini 等海内外大语言模型及多媒体模型，支持统一接入与按量调用。平台坚持合规 API 服务，杜绝逆向工程和资源稀释。此外平台提供企业级定制网关，包括团队成本与权限管理、智能路由、安全防护及 BYOK 密钥托管，并提供发票服务。🎁 **新用户通过[此链接](https://www.shengsuanyun.com/?from=CH_QKH696UI)注册，即可领取 5 元 Token 体验额度！**
+感谢 [Cubence](https://cubence.com/signup?code=SCW29JP9) 对本项目的支持。Cubence 是一家致力为客户提供稳定、高效的 API 中转服务商。从 25 年 9 月运营至今，提供了 Claude Code、Codex、Gemini 等多种模型支持。🎁 **通过[此链接](https://cubence.com/signup?code=SCW29JP9)注册的用户，首次购买时填写专属优惠码 `AGENCY` 即可享受 9 折优惠！**
 
 </td>
 </tr>
@@ -85,7 +90,9 @@
 </td>
 <td width="75%" valign="middle">
 
-感谢 [星图 AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh) 赞助本项目！星图 AstraFlow 由 UCloud 上市公司出品，聚合 MiniMax-H3、Seedance-2.5 等主流视频生成模型，文案生成与视频生成一个平台全搞定，无需多端注册、多处对接。支持 DeepSeek V4.1、Kimi K3、Qwen 3.8 Max、GLM 5.3、GPT-6、Claude 等 200+ 主流大模型，新模型上线当天即可接入。按 Key 级别计费，调用明细全程可查，费用透明可控。🎁 **新用户通过[专属链接](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh)注册，即可领取 50 元算力金，开箱即用！**
+感谢 [星图 AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh) 赞助本项目！星图 AstraFlow 由 UCloud 上市公司出品，聚合 MiniMax-H3、Seedance-2.5 等主流视频生成模型，文案生成与视频生成一个平台全搞定，无需多端注册、多处对接。支持 DeepSeek V4.1、Kimi K3、Qwen 3.8 Max、GLM 5.3、GPT-6、Claude 等 200+ 主流大模型，新模型上线当天即可接入。按 Key 级别计费，调用明细全程可查，费用透明可控。🎁 **新用户通过[专属链接](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh)注册，即可领取 25 元算力金，开箱即用！**
+
+**企业接入｜**完成企业认证后，如有前沿模型接入需求，可联系平台咨询具体事项。
 
 </td>
 </tr>

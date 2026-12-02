@@ -1,19 +1,27 @@
 # Local AI Harness: the fastest local LLM engine for your hardware, set up for coding
 
-**One command** finds your GPU, installs the fastest engine and best-fitting model, and tunes your coding agent
-([pi](https://github.com/earendil-works/pi)) to match: context, output limit, compaction, thinking levels, vision.
+**One command** detects your GPU, installs the fastest engine and best-fitting model, and tunes your coding agent
+([pi](https://github.com/earendil-works/pi)) to match. No API key, and it asks before installing anything.
 
-Runs on **NVIDIA, AMD, Intel Arc, Apple Silicon**; tuned and measured on Strix Halo (Ryzen AI Max+ 395).
-Asks before installing. No API key. Cloud models optional ([what reaches the internet](#daily-use)).
+Measured on Strix Halo (Ryzen AI Max+ 395) under Linux. NVIDIA, AMD, Intel Arc and Apple Silicon connect to an engine
+you run; the status column shows how far each is tested. Cloud models are optional ([what reaches the internet](#daily-use)).
 
 ## What you get
 
-| Your hardware | What runs |
+| Your hardware | What runs | Status |
+|---|---|---|
+| **Strix Halo, 128 GB** | halogen: Qwen3.8 Flash-Next, CIRU: Inkling 2 Mini, or [osmos](docs/ENGINES.md#osmos-deepseek-v41-flash-from-the-ssd-1m-context-strix-halo): DeepSeek-V4.1-Flash (1M context) | verified: measured here |
+| **Strix Halo, 64 GB** | CIRU: Inkling 2 Mini, context sized to fit | experimental: sized for 64 GB, not yet run on one |
+| **NVIDIA RTX 20-50**, **AMD RX 7000/9000** | Strata: Inkling 2 Mini; Flash-Next w/ 128 GB VRAM | community-tested via Strata ([its reports](https://github.com/Niko1221/Strata/blob/main/docs/COMMUNITY_BENCHMARKS.md)); no harness run yet |
+| Intel Arc, Apple Silicon, other | Strata, Ollama, LM Studio, vLLM or llama.cpp; you start it, setup connects | experimental: connect only |
+
+| OS | Status |
 |---|---|
-| **Strix Halo, 128 GB** | halogen: Qwen3.8 Flash-Next, CIRU: Inkling 2 Mini, or [osmos](docs/ENGINES.md#osmos-deepseek-v41-flash-from-the-ssd-1m-context-strix-halo): DeepSeek-V4.1-Flash (1M context) |
-| **Strix Halo, 64 GB** | CIRU: Inkling 2 Mini, context sized to fit |
-| **NVIDIA RTX 20-50**, **AMD RX 7000/9000** | Strata: Inkling 2 Mini; Flash-Next w/ 128 GB VRAM ([community reports](https://github.com/Niko1221/Strata/blob/main/docs/COMMUNITY_BENCHMARKS.md)) |
-| Intel Arc, Apple Silicon, other | Strata, Ollama, LM Studio, vLLM or llama.cpp; you start it, setup connects |
+| Linux | verified: `./harness setup` installs, starts, upgrades and rolls back the engines |
+| Windows | beta: `setup.ps1` wires pi to a Strata you run. Tested on a Windows 11 VM against a stub engine; no `./harness` wizard or engine launchers |
+| macOS | experimental: connect to an engine you run (`./setup.sh --strata <url>`); the launchers are Linux only |
+
+Native launchers for Windows and macOS: pull requests welcome ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 Measured on Strix Halo 128 GB ([benchmarks](docs/BENCHMARKS.md#engines-on-strix-halo)):
 
@@ -21,7 +29,11 @@ Measured on Strix Halo 128 GB ([benchmarks](docs/BENCHMARKS.md#engines-on-strix-
 - Inkling 2 Mini: **95.6 t/s**, 1M context
 - DeepSeek-V4.1-Flash: **36.9 t/s**, 1M context, from SSD, ~520 GB free
 
-Other hardware: not measured here.
+<!-- community-bench:start -->
+Community-reported, not verified here ([all results](docs/COMMUNITY-RESULTS.md); `./harness bench --share` adds yours):
+
+- Strix Halo, 128 GB unified: 89.9 t/s decode on code, CIRU v1.7.0 · ciru-inkling-2-mini (n=1)
+<!-- community-bench:end -->
 
 **Inkling 2 Mini** is the default on most hardware. Vendor-published scores (Thinking Machines) put it ahead of Qwen3.8-27B
 on all four coding tests and three of four agentic tests, behind on terminal v2.1 and both knowledge tests
@@ -58,7 +70,7 @@ scores it 20 on its Intelligence Index, level with Qwen3.8-27B; Plotly's data-an
 
 - **Switch engines in one command.** `./harness use <engine>`, or a menu of ten engines and cloud models. The agent re-tunes itself each time.
 - **Stays fast.** Engine upgrades test themselves and roll back on failure; slowdowns over 5% get flagged.
-- **Abliterated weights, one menu switch.** Refusal-removed Flash-Next, Qwen3.8-27B and DeepSeek-V4.1-Flash for security
+- **Abliterated weights, one menu switch.** Refusal-removed Flash-Next, Qwen3.8-27B, DeepSeek-V4.1-Flash and Inkling 2 Mini (CIRU, osmos) for security
   work and blunt copy that cautious models decline. `taint-gate` still asks before risky commands ([details](docs/ENGINES.md#abliterated-models)).
 - **Faster turns, better answers.** Cold turns 44% faster, no waiting on compaction, 94% fewer tokens to read a function
   ([details](#faster-more-accurate-fewer-tokens)).
@@ -73,6 +85,7 @@ scores it 20 on its Intelligence Index, level with Qwen3.8-27B; Plotly's data-an
 [Install](#install-on-linux-and-windows) •
 [Daily use](#daily-use) •
 [Models](#other-models-and-engines) •
+[Other agents](#use-the-engine-with-another-agent) •
 [Faster](#faster-more-accurate-fewer-tokens) •
 [Docs](#documentation)
 
@@ -93,7 +106,7 @@ Keep what you already run: Ollama, LM Studio, vLLM and llama.cpp are engines you
 ## Install on Linux and Windows
 
 Needs [pi](https://pi.dev) (`curl -fsSL https://pi.dev/install.sh | sh`) and [uv](https://docs.astral.sh/uv) for search.
-Optional, for the symbol tools: `uv tool install -p 3.13 serena-agent`.
+Optional, for the symbol tools: `uv tool install -p 3.13 serena-agent`. `./setup.sh` offers to install pi and Serena when they're missing (asks [y/N]; `--install-tools` does it without asking, for scripted runs). Docker and the engines are always manual.
 
 ```sh
 git clone https://github.com/aic0d3r/local-ai-harness && cd local-ai-harness
@@ -141,6 +154,28 @@ gets a warning.
 it off), the engine release check if you enable it, and downloads you confirm. Nothing else. Cloud models are optional:
 [hybrid setup](docs/ENGINES.md#cloud-models-are-a-supported-hybrid).
 
+## Use the engine with another agent
+
+The engine picker, upgrades and rollbacks work without pi. Run `./harness setup` and pick no agent (or `./setup.sh --no-pi`), then:
+
+```sh
+./harness serve                          # start the saved engine, print its URL and token budget, run the bridge (Ctrl-C stops it)
+eval "$(./harness serve --export-env)"   # in the client's shell: OPENAI_*, ANTHROPIC_*, CLAUDE_CODE_MAX_*, HARNESS_MODEL, HARNESS_CTX
+```
+
+| client | how it connects |
+|---|---|
+| Claude Code | the bridge on 127.0.0.1:8788 speaks Anthropic Messages; `eval` the env above, then run `claude` |
+| Codex CLI | the bridge speaks the Responses API; `serve` prints the five-line `~/.codex/config.toml` provider block |
+| OpenCode, Aider, Continue | straight to the engine's OpenAI-compatible URL; Aider: `aider --model openai/$HARNESS_MODEL` |
+| Gemini CLI | not supported: it talks to Gemini models only |
+
+Most of the engines here speak only chat completions (osmos answers 404 to `/v1/messages` and `/v1/responses`), so the
+bridge translates text, images, tool calls and streaming. It drops reasoning and server-side tools such as web search.
+Measured on osmos with Inkling 2 Mini: Claude Code 2.1.332 wrote a file and ran `cat` (Write and Bash tools, 30 s); Codex
+0.172.0 ran shell commands and edited a file with `apply_patch` (12 s). The `eval` sets `ANTHROPIC_*` for that shell only,
+so run it in a shell you keep for the local model. After `./harness config` switches the engine or model, run `serve` again.
+
 ## Other models and engines
 
 On Strix Halo, setup asks which model you want and picks its fastest engine. Off halogen, you lose the NPU tools
@@ -148,9 +183,13 @@ On Strix Halo, setup asks which model you want and picks its fastest engine. Off
 
 | model | engine on Strix Halo, measured here | abliterated |
 |---|---|---|
-| Inkling 2 Mini | CIRU: 95.6 t/s decode, 2,168 t/s prefill (osmos 46.8 / 1,107) | no |
-| Qwen3.8 Flash-Next 125B | halogen 71.6 t/s; among open-source engines Strata decodes faster, gufo prefills faster | yes |
+| Inkling 2 Mini | CIRU: 95.6 t/s decode, 2,168 t/s prefill (osmos 46.8 / 1,107; gufo ~47-59 reported) | yes (CIRU, osmos) |
+| Tess 4.5 26B-A3B (an Inkling 2 Mini fine-tune) | CIRU, 96.6 t/s decode, 2,149 t/s prefill | no |
+| Inkling 2 Small | osmos, 256K context from SSD, ~30 t/s (maintainer's report; osmos's README: 22.5) | no |
+| Qwen3.8 Flash-Next 125B | halogen 71.6 t/s; among open-source engines Strata decodes faster, gufo prefills faster; osmos's 512K pack is listed after them (~51.5 t/s reported, not measured here) | yes |
+| Ornith-1.5-35B-A3B (Qwen3.6 tuned for coding) | strix-llama.cpp, ~59 t/s reported, not measured here | no |
 | Qwen3.6-35B-A3B | strix-llama.cpp, 85.3 t/s | no |
+| Flint 40B A2.5B (Recursive, built for coding agents) | strix-llama.cpp, ~53.6 t/s reported, not measured here | no |
 | Qwen3.8-27B | gufo | yes |
 | DeepSeek-V4.1-Flash (~768B) | osmos, 1M context from SSD, 36.9 t/s | yes |
 
@@ -201,9 +240,11 @@ tasks). Every run: [BENCHMARKS.md](docs/BENCHMARKS.md#efficiency-levers); the st
 
 ## Contributing
 
-Only Strix Halo is measured so far. Run `./harness bench` on an NVIDIA or AMD desktop GPU, or Apple Silicon, and
-post the result in [Discussions](https://github.com/aic0d3r/local-ai-harness/discussions): it turns a "not measured here" into a
-number. Bug reports and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
+Only Strix Halo is measured here. `./harness bench --share` takes about 45 seconds and prints one table row: prefill at
+16k tokens, decode on code and on prose, decode at depth, plus GPU, memory, CPU and OS (no hostname or user name). It
+runs against any OpenAI-compatible server with no setup, e.g. Ollama: `./harness bench --share --url http://127.0.0.1:11434`.
+Say yes when it asks and the row becomes a GitHub issue that an Action adds to the
+[community results](docs/COMMUNITY-RESULTS.md) and the hardware list above. How the run works: [COMMUNITY-BENCH.md](docs/COMMUNITY-BENCH.md). Bug reports and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 If the harness saved you time, a star helps other local-model users find it.
 

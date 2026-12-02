@@ -37,10 +37,10 @@ Four agents, orchestrated with **Strands Agents**, run on Claude and Amazon Nova
 - **Fine-tuning:** **QLoRA** fine-tuning of an open model (Qwen2.5-3B) on **Amazon SageMaker** raised accuracy on unseen wording from **65% to 88%** and cut missed claim denials from **17 to zero**, for about 40 US cents of training.
 - **Agents or one AI call:** when all the facts are in the claim itself, a single call was just as accurate at about one fiftieth of the cost. Agents pay off mainly when facts must be looked up, such as past claims or a garage's history.
 
-We built the whole system on **Amazon Web Services (AWS)** around three decisions:
+We built the whole system on **Amazon Web Services (AWS)**. Key design decisions:
 
-- **Rules make the recommendation, not the AI,** so every result can be traced.
-- **A person approves every claim** and stays accountable for it.
+- **Rules make the recommendation, not the AI,** because payments must be exact, the same facts must give the same result, and every step must be traceable.
+- **A person approves every claim,** because a wrong approval or denial has real consequences and someone must be accountable.
 - **Model choice by evidence.** A prompted managed model still scored higher (98%) and costs less to run at this volume, so it stays in the live system.
 
 **See it in action:** [interactive demo](https://anandapurva55.github.io/agentic-claims-adjudication-aws/) (AI agents are switched off there to save cost).
@@ -894,6 +894,4 @@ Policy wording (rules and **knowledge base**), fetched at setup and not redistri
 
 Damage photographs: [Coco Car Damage Detection Dataset](https://www.kaggle.com/datasets/lplenka/coco-car-damage-detection-dataset) on **Kaggle**, licence CC0 1.0.
 
-Generated data: claim packets, policy schedules and narratives come from [scripts/generate_data.py](scripts/generate_data.py), seeded for reproducibility.
-
-Models and methods: [Qwen2.5-3B-Instruct](https://hug
+Generated data: claim packets, policy schedules and narratives come from

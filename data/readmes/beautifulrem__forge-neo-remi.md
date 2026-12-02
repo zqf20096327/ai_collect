@@ -74,19 +74,21 @@ The usage guide covers [other install methods](docs/remi-webui/usage.md#quick-st
 
 | Family | Notes |
 | --- | --- |
-| **Anima, Anima Edit** | 2B, 2.9B, and 3.8B (the 3.8B needs its extra text encoder; bf16, MXFP8 or GGUF, and v1 with its progressive adapter); LoRA and ControlNet-LLLite remapped across sizes; Control-LoRA; [Anima RGBA](https://huggingface.co/localai0301/Anima-RGBA) ([details](docs/remi-webui/usage.md#anima-29b-and-38b-checkpoints)) |
-| **Qwen-Image, Qwen-Image 2.1, Qwen-Image Edit** | Base and 8-step Turbo; RGBA editing; `Qwen-Image-2.1-Fun-Controlnet-Union` |
+| **Anima, Anima Edit** | 2B, 2.9B, and 3.8B (the 3.8B needs its extra text encoder; bf16, MXFP8 or GGUF, and v1 with its progressive adapter); LoRA and ControlNet-LLLite remapped across sizes; Control-LoRA and reference control-LoRA (Scribble+Canny); [Anima RGBA](https://huggingface.co/localai0301/Anima-RGBA) ([details](docs/remi-webui/usage.md#anima-29b-and-38b-checkpoints)) |
+| **Qwen-Image, Qwen-Image 2.1, Qwen-Image Edit** | Base and 8-step Turbo; Edit 2509 and 2511 (up to 3 images; single files or Diffusers folders) and their Lightning LoRAs ([details](docs/remi-webui/usage.md#dit-families-controlnet-union--acceleration)); RGBA editing; `Qwen-Image-2.1-Fun-Controlnet-Union` |
 | **FLUX.3, FLUX.2, FLUX.1 Kontext** | Multi-reference editing; layout boxes in JSON Builder |
+| **FLUX.1 Fill, Depth, Canny** | Fill inpaints the img2img image and mask, and outpaints with Resize and Fill; Depth and Canny (full models, or the Depth / Canny LoRA on FLUX.1 [dev]) take a ControlNet unit's image with Model "None"; they load as single files, GGUF or Diffusers folders ([details](docs/remi-webui/usage.md#dit-families-controlnet-union--acceleration)) *(FLUX.1 [dev] Non-Commercial licence)* |
 | **Z-Image, ERNIE-Image** | Z-Image Base and Turbo; ERNIE-Image 8B; `Z-Image-Turbo-Fun-Controlnet-Union` |
 | **MOSS-Image, Kromoss** | Structured layouts in JSON Builder; 8-step DMD2 LoRA advice |
 | **Krea 2, Identity Edit** | Reference editing with an Edit LoRA (**[Krea2] Enable Reference**) |
 | **Bria Fibo 2.0** | 8.1B Dev and 4-step Edit Turbo; VGL 2.0 JSON prompts *(weights are CC BY-NC 4.0, non-commercial only)* |
 | **Bria FIBO, Fibo-Edit** | FIBO 1.0, 6-step FIBO 1.5 and 8-step Fibo-lite; Fibo-Edit 1.0 and 1.5 (base, 4-step Turbo) edit the img2img image, with an inpaint mask (**[FIBO Edit] Enable Reference**); 1.5 also takes ImageStitch references; Diffusers folders and single files; VGL JSON prompts *(weights are CC BY-NC 4.0, non-commercial only)* |
+| **Stable Diffusion 3.5, SD3** | SD 3.5 Large, 4-step Large Turbo, 3.5 Medium (with its Skip Layer Guidance) and SD3 Medium; single files with or without bundled text encoders, separate `clip_l` / `clip_g` / `t5xxl` (fp16 or fp8, T5 optional), Diffusers folders, FP8 and GGUF *(Stability AI Community License)* |
 | **Classic and video** | SD 1.x, SDXL and its variants, PiD 1.5, Mugen, Lumina Image 2, Chroma, Wan 2.2 14B (T2V / I2V; the 5B TI2V model is not supported) |
 
 Models that are not supported yet, image and video, are listed in the [roadmap](ROADMAP.md).
 
-**Formats and speed-ups**: Diffusers folders and single files, GGUF, FP8, INT8-ConvRot, NVFP4, and SVDQuant; per-block `torch.compile` for Anima, MOSS-Image, Krea 2, FLUX.3, Qwen-Image 2.1, Z-Image, and ERNIE-Image; Spectrum step forecasting (Chebyshev, TaylorSeer, MagCache). See [DiT families and acceleration](docs/remi-webui/usage.md#dit-families-controlnet-union--acceleration); download links are in the upstream [model guide](https://github.com/Haoming02/sd-webui-forge-classic/wiki/Download-Models).
+**Formats and speed-ups**: Diffusers folders and single files, GGUF, FP8, INT8-ConvRot, NVFP4, and SVDQuant (launch with `--nunchaku`, which needs the CUDA 13.0 PyTorch: NVIDIA driver 580+); per-block `torch.compile` for Anima, MOSS-Image, Krea 2, FLUX.3, Qwen-Image 2.1, Z-Image, and ERNIE-Image (a few percent on Anima, Krea 2, Qwen-Image 2.1 and Z-Image, where matrix multiplications and attention take most of the time; on Qwen-Image 2.1 and Z-Image a whole-model compile gains no more); Spectrum step forecasting (Chebyshev, TaylorSeer, MagCache: about 1.35x on 30 Anima steps, close to the image without it but not identical); Sparse Attention for large images (1.1-1.25x from 1536²). See [DiT families and acceleration](docs/remi-webui/usage.md#dit-families-controlnet-union--acceleration); download links are in the upstream [model guide](https://github.com/Haoming02/sd-webui-forge-classic/wiki/Download-Models).
 
 ## Documentation
 

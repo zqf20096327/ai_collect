@@ -10,8 +10,8 @@ Easy, fast, and cheap ASR serving for everyone
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue.svg"></a>
-  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue.svg">
-  <img alt="CUDA 11.8+" src="https://img.shields.io/badge/CUDA-11.8%2B-76B900.svg">
+  <img alt="Python 3.10–3.13" src="https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg">
+  <img alt="CUDA 13" src="https://img.shields.io/badge/CUDA-13-76B900.svg">
   <a href="https://github.com/chiendb97/oasr/actions/workflows/lint.yml"><img alt="lint" src="https://github.com/chiendb97/oasr/actions/workflows/lint.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/chiendb97/oasr/actions/workflows/test-cpu.yml"><img alt="test-cpu" src="https://github.com/chiendb97/oasr/actions/workflows/test-cpu.yml/badge.svg?branch=main"></a>
 </p>
@@ -102,10 +102,8 @@ Conformer. See [`docs/models.md`](docs/models.md) for the decode-family matrix, 
 ## Quick Start
 
 ```bash
-# 1. Install from source (the CUDA kernels JIT-compile on first use)
-git clone https://github.com/chiendb97/oasr.git && cd oasr
-git submodule update --init
-pip install -e ".[all]"
+# 1. Install (the CUDA kernels compile for your GPU on first use)
+pip install "oasr-server[all]"
 
 # 2. Serve a model straight from the Hugging Face Hub
 oasr-server --ckpt-dir openai/whisper-tiny --service-mode offline
@@ -116,23 +114,38 @@ curl -sS http://127.0.0.1:8080/v1/audio/transcriptions -F file=@meeting.mp3 -F m
 ```
 
 > [!IMPORTANT]
-> OASR installs from source. Its package is named `oasr-server` and imports as `oasr`. The
-> `oasr` package on PyPI is an **unrelated project**: `pip install oasr` does not install
-> this engine, and it replaces the `oasr` command.
+> The package is named `oasr-server` and imports as `oasr`. The `oasr` package on PyPI is an
+> **unrelated project**: `pip install oasr` does not install this engine, and it replaces the
+> `oasr` command.
 
 Questions about GPUs, models, streaming or alternatives are answered in the [FAQ](docs/faq.md).
 
 ### Requirements
 
-- NVIDIA GPU with compute capability 7.5 or newer (Turing through Blackwell)
-- CUDA ≥ 11.8
-- Python ≥ 3.10
-- CMake ≥ 3.18
-- Rust toolchain + `protobuf-compiler`
+- Linux on x86_64.
+- An NVIDIA GPU of compute capability 7.5 or newer, Turing through Blackwell. What each
+  generation gets is in the [FAQ](docs/faq.md#which-gpus-does-oasr-support).
+- An NVIDIA driver that supports CUDA 13: R580 or newer.
+- Python 3.10 to 3.13, and PyTorch 2.12, which `pip` installs as a dependency.
+- A **CUDA 13 toolkit** (`nvcc`, found through `CUDA_HOME` or `PATH`) and a C++ compiler. OASR
+  compiles its CUDA kernels for your GPU the first time each one is used, which takes from
+  seconds to a few minutes per kernel family, and caches them in `~/.cache/oasr/jit`
+  (`OASR_JIT_DIR` moves it).
+- To build from source, also CMake ≥ 3.18, a Rust toolchain and `protobuf-compiler`.
 
 ### Install
 
 ```bash
+pip install oasr-server              # the engine, the server and the CLI
+pip install "oasr-server[all]"       # + audio, Hub, tokenizers, fused attention, client libs
+```
+
+From source, for development (or from the `oasr-X.Y.Z-src.tar.gz` attached to each
+[release](https://github.com/chiendb97/oasr/releases), which includes the CUTLASS headers that
+GitHub's own source archives leave out):
+
+```bash
+git clone https://github.com/chiendb97/oasr.git && cd oasr
 git submodule update --init     # provides 3rdparty/cutlass
 
 # Editable install — kernels are JIT-compiled on first use
@@ -143,7 +156,8 @@ CUDA_ARCHITECTURES="80;86;90" pip install -e .
 
 # Optional extras
 pip install -e ".[all]"         # audio + hub + tokenizers + attention + serving
-pip install -e ".[audio]"       # torchaudio, soundfile, librosa, kaldifeat
+pip install -e ".[audio]"       # soundfile, soxr, librosa
+pip install -e ".[kaldifeat]"   # the opt-in kaldifeat feature backend (compiles from source)
 pip install -e ".[hub]"         # Hub download + native-checkpoint I/O
 pip install -e ".[tokenizers]"  # sentencepiece + tokenizers
 pip install -e ".[attention]"   # CuTeDSL fused attention (SDPA fallback without it)
@@ -157,13 +171,27 @@ cd rust && cargo build --release
 ### Docker
 
 ```bash
-docker build -f docker/Dockerfile -t oasr .
-docker run --gpus all --rm -p 8080:8080 -v /path/to/models:/models oasr \
-    oasr-server --ckpt-dir /models/whisper-tiny --service-mode offline
+docker pull ghcr.io/chiendb97/oasr:0.1.0
+docker run --gpus all --rm -p 8080:8080 -p 50051:50051 -v oasr-cache:/cache \
+    ghcr.io/chiendb97/oasr:0.1.0 --ckpt-dir openai/whisper-tiny --service-mode offline
 ```
 
-The image builds OASR from source, including the k2-backed WFST decoder, and puts `oasr-server` on
-`PATH`.
+The image runs `oasr-server`: arguments after the image name are its flags, and with none it
+prints its help. It needs an NVIDIA driver that supports CUDA 13 (R580 or newer) and the
+[NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/).
+
+- **Keep `/cache`.** Kernels compile the first time each is used and checkpoints download on
+  first start; both land in `/cache`, so a named volume (`-v oasr-cache:/cache`) makes every start
+  after the first fast. The image is built on the CUDA *devel* image because of that compiler.
+- **Local checkpoints**: mount them read-only and point `--ckpt-dir` at the mount,
+  `-v /path/to/models:/models:ro … --ckpt-dir /models/whisper-tiny`.
+- **Health**: the image's health check polls `/readyz` on port 8080, so it assumes the default
+  `--http-bind`. The server runs as UID 1000, not root.
+
+To build it yourself: `docker build -t oasr docker/` installs the latest release from PyPI
+(`--build-arg OASR_VERSION=0.1.0` pins one). `docker/Dockerfile.dev` is the development image: an
+editable install of this checkout, with the k2-backed WFST decoder
+(`docker build -f docker/Dockerfile.dev -t oasr-dev .`).
 
 ---
 

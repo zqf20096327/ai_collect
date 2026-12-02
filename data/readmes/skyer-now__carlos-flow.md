@@ -1,7 +1,7 @@
 # Carlos 工作流 (Carlos-Flow)
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/skyer-now/carlos-flow)
-[![Version](https://img.shields.io/badge/version-3.4.4-blue)](https://www.npmjs.com/package/carlos-flow)
+[![Version](https://img.shields.io/badge/version-3.4.10-blue)](https://www.npmjs.com/package/carlos-flow)
 [![Glama](https://glama.ai/mcp/servers/skyer-now/carlos-flow/badge)](https://glama.ai/mcp/servers/skyer-now/carlos-flow)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -26,21 +26,55 @@
 
 ---
 
-## 🌟 核心特性与亮点 (v3.4.4)
+## 🌟 核心特性与亮点 (v3.4.10)
 
-### 1. 情绪与怀疑度感知引擎 (v3.3.0 ~ v3.3.2)
+### v3.4.10 修复与生效边界澄清
+* **已有卡时的接续提示**：`flow_trigger_check` 在本轮达标但会话已有任务卡、不再重新开卡时，额外返回 `resume_required`；插件仅在 `should_trigger` 为真时追加**一次**简短接续提示，引导先查状态、区分续接与新需求。不清卡、不覆盖旧卡、不自动重验。
+* **生效范围（未宣称已在普通会话生效）**：Cindy 0.1.150 的 `will-user-message` 只询问 `source ∈ {desktop,shared,plugin}` 且 `orcaRole` 为空的会话，因此 **Orca Lead / Worker 会话确定不会被询问**。普通非 Orca 会话是否真正送达**尚未验收通过**（专用验收会话的一次普通发送未收到提示，原因待查）；本版不把普通会话写成已生效，也不声称 Orca 会话下可用。`will-start-turn` 是控制节点，仅任务「前置检查」显式选定本插件时才触发。
+* **预算不变**：插件侧 800ms 预算保持不变（fail-open）；本版**不提供**冷启动耗时或成功率承诺。
+
+### 1. 返回载荷轻量化治理与长对话 Token 优化 (v3.4.2 ~ v3.4.6)
+* **P0/P1/P2 前瞻治理深度落地**：
+  * **P0 核心审计与遥测分流**：`isTelemetryEvent` 分离心跳/遥测日志，核心防篡改哈希链 100% 保持轻量与独立；
+  * **P0 紧凑错误信封**：报错响应仅提供单行极简修复示例，Schema 与原始参数下沉至 `structuredContent`；
+  * **P1 标准 MCP 资源 URI**：支持 `carlos://state/current`、`carlos://rules/standards` 与 `carlos://audit/recent`；
+  * **P2 复合主键与路径长名规范化**：消除 Windows 8.3 路径歧义，平滑降级兼容旧会话目录。
+* **第三/四梯队渐进式加载与批处理**：
+  * **渐进式 Schema 加载 (`schema_detail`)**：四门面初始 Schema 税削减 **-68.4%**，按需动态下钻；
+  * **受控沙箱 Code Mode 批处理 (`pipeline_execute`)**：单请求按序执行多步骤管道，通信开销降低 **-57.3%**，带原子短路保护。
+* **大对象工件句柄化与按需切片 (`flow_read_artifact`)**：针对 ACM 2026 论文提出的 $(o_1-o_2)n^2/2$ 累积成本二次方爆炸模型，将测试、构建或 Diff 产生的大输出写入私有工件，上下文仅返回元数据与句柄；新增 `carlos_verify(action:"read_artifact")` 支持 **Range Fetch 按行切片读取**，500 行日志场景下单次分词降幅达 **-97.1%**。
+* **响应字段投影与树状代数剪枝 (`_fields` / `fields`)**：借鉴 GraphQL / JMESPath 思想，在 `carlos_manage(status)` 与 `carlos_review(audit)` 原生支持 `fields` 字段投影参数，Server 侧自动代数剪枝未请求属性；状态接口投影降幅达 **-89.9%**，审计接口投影降幅达 **-97.5%**。
+* **审计流水默认限额 20 条**：`flow_audit` 默认返回最新 20 条事件并带翻页与截断元信息，支持 `offset` / `all: true`；**`verifyChain` 保持无限额全量哈希链验证**，单次审计返回分词降幅达 **-84.6%**（20,283 → 3,119 tokens）。
+* **状态默认摘要化**：`flow_status` 默认精简摘要输出，完整保留全部核心门禁判据字段（`verdict` / `verdict_role` / `verify_passed` / `verify_state` / `wizard` / `axes_ready` / `activation_pending` / `card_ts`），支持 `detail: 'full'` 按需拉取完整原文，单次状态查询分词降幅达 **-42.8%**。
+* **大 JSON 紧凑输出**：序列化去除冗余空隙，全量返回体降低 **-18.8%**。
+* **真实负向用例兜底**：严格补齐 executor 自 PASS 角色拦截与占位卡未补齐拒派发真实负向用例，形成完整正反对照。
+* **真实证据绑定与离线核验**：声明项 `evidence_ref` 支持 `path:line` 离线校验与 URL 外部溯源；两轴证据高度雷同自动拦截防敷衍；支持 canary 已知缺陷注入核验。
+
+### 2. 高阶复合门面工具与双向平台配装 (v3.4.0)
+* **两类安装顺序自适应**：平台先装或 Carlos 先装均支持，`carlos-flow init --discover` 一键只读探活 13 种主流客户端配置。
+* **四大高阶复合门面工具 (High-Level Facades)**：
+  * **`carlos_task`**：聚合管理任务的留痕、开卡、角色认领、复合派发与结果保存 (`submit` / `claim` / `dispatch` / `start` / `pipeline_start` / `protocol` / `add_user_msg` / `save_result`)；
+  * **`carlos_verify`**：聚合管理真实验证执行、反向负对照证伪、越界自查与触发检查 (`run` / `falsify` / `check_scope` / `trigger_check` / `diff_hunks`)；
+  * **`carlos_review`**：聚合管理双轴独立审查、审查结论提交、最终裁定与调研互审 (`axes` / `submit` / `guard` / `verdict` / `audit` / `advisory_axes` / `advisory_submit` / `advisory_guard`)；
+  * **`carlos_manage`**：聚合管理状态查询、一键人话撤销、回滚计划与存储度量 (`status` / `cancel` / `revert` / `stats` / `bypass` / `mode`)。
+
+### 3. 专用 MCP 服务端启动入口与多平台规范配置 (v3.3.3)
+* **专用 MCP 服务端启动入口 (`carlos-flow-server`)**：在 `package.json` 的 `bin` 中增加 `"carlos-flow-server": "src/index.js"`，注入 node shebang，支持 Smithery / Glama / npx 直接无交互拉起。
+* **第三方 MCP 平台规范配置**：根目录集成规范的 `smithery.yaml` 与 `glama.json`，补充 `docs/MCP_REGISTRIES_GUIDE.md` 注册表申报指南。
+
+### 4. 情绪与怀疑度感知引擎 (v3.3.0 ~ v3.3.2)
 * **多维度态度捕获与中英双语对齐**：灵敏识别用户强烈否定、不满质问、反问句式（*“你不是说改好了吗？为什么代码没变？”*）、中英夹杂（*“You told me it was fixed, 但根本不对！”*）以及连续标点（`???`/`!!!`）；
 * **严格否定与只读探讨防误触**：内置最高优先级的 `STRICT_NEGATION_PATTERNS` 模式拦截（*“先别改代码/不用启动工作流/千万不要瞎改/Don't touch the code yet”*），用户明确要求不改动时 100% 绝对静默；精准区分纯原理探讨与代码改动质问；
 * **自适应动态降阈值**：在检测到怀疑或疲劳质问上下文时，自动降低 20% 激活阈值，主动踩刹车守护代码安全。
 
-### 2. 机械级防撞护栏与范围安全 (Fail-Closed 加固)
+### 5. 机械级防撞护栏与范围安全 (Fail-Closed 加固)
 * **全域越界硬拦截**：`enforceScope` 深度扫描工作区已跟踪改动、**暂存区已跟踪改动 (`--cached`)** 与未跟踪新文件；彻底消除 AI 执行 `git add` 后门禁失效的漏洞；
 * **Git 异常严格退化**：底层 Git 命令执行失败或超时时，一律执行 Fail-Closed 拒绝放行，绝不将环境异常误判为“零改动通过”；
 * **真实验证命令驱动**：真实调用 `spawn` 执行项目测试，没有真实的通过证据绝不允许宣布完工；
 * **写改分离与独立复核**：写代码的角色不能自己审批自己的作业，必须由独立复核角色验收；
 * **快照任务生命周期隔离**：快照 manifest 自动绑定 `card_ts` 任务卡标识，确保任务取消后重新开始时还原计划绝不混入历史任务文件。
 
-### 3. 通信优化与传输防护
+### 6. 通信优化与传输防护 (v3.2.0)
 * **P1 输出保护与工件落盘**：
   * **4KB 单流 UTF-8 摘要折叠**：自动拦截超大 stdout/stderr 输出，按 Unicode 字符安全截断，彻底消除大文本打爆通道与上下文的现象；
   * **私有工件落盘与自动清理**：完整日志安全落盘至本地私有目录（POSIX 0700/0600，Windows 剥离继承设置独立 ACL），自动执行 **30 份 / 7 天** 生命周期轮转清理；
@@ -54,28 +88,11 @@
   * **严格阶段短路拦截**：前序步骤校验不通过立即中断，不产生后续未授权状态；
   * **分步回执快照与恢复指引**：派发阶段受阻时结构化保留前序成功快照，并提示无需重提任务卡。
 
-### 4. 会话身份自动继承 (session_context)
-* **无缝会话追踪**：支持宿主环境自动注入 `carlosContext.session_id`，调用方未手填时自动补位，彻底消除状态落到 `unknown` 导致任务卡与审计记录互不可见的问题；显式指定优先。
-
-### 5. 调研与方案轻量互审体系 (Advisory Review)
+### 7. 调研与方案轻量互审体系与会话身份自动继承 (v3.1.0 ~ v3.2.1)
 * **Evidence 调研轴**：复核是否真的执行了查询、引用来源是否真实支撑结论、声明与证据是否一一对应。
 * **Feasibility 方案轴**：复核方案合理性、技术可行性、影响面评估以及可执行的回滚方案。
 * **纯规则轻量触发决策引擎**：支持中英双语语义识别，常规查询（`none`）静默不打扰，时效/排障问题单轴（`single`），高风险架构/发布方案决策双轴（`dual`）。
-
-### 6. 返回载荷轻量化治理与长对话 Token 优化 (v3.4.2 ~ v3.4.3)
-* **大对象工件句柄化与按需切片 (`flow_read_artifact`)**：针对 ACM 2026 论文提出的 $(o_1-o_2)n^2/2$ 累积成本二次方爆炸模型，将测试、构建或 Diff 产生的大输出写入私有工件，上下文仅返回元数据与句柄；新增 `carlos_verify(action:"read_artifact")` 支持 **Range Fetch 按行切片读取**，500 行日志场景下单次分词降幅达 **-97.1%**。
-* **响应字段投影与树状代数剪枝 (`_fields` / `fields`)**：借鉴 GraphQL / JMESPath 思想，在 `carlos_manage(status)` 与 `carlos_review(audit)` 原生支持 `fields` 字段投影参数，Server 侧自动代数剪枝未请求属性；状态接口投影降幅达 **-89.9%**，审计接口投影降幅达 **-97.5%**。
-* **审计流水默认限额 20 条**：`flow_audit` 默认返回最新 20 条事件并带翻页与截断元信息，支持 `offset` / `all: true`；**`verifyChain` 保持无限额全量哈希链验证**，单次审计返回分词降幅达 **-84.6%**（20,283 → 3,119 tokens）。
-* **状态默认摘要化**：`flow_status` 默认精简摘要输出，完整保留全部核心门禁判据字段（`verdict` / `verdict_role` / `verify_passed` / `verify_state` / `wizard` / `axes_ready` / `activation_pending` / `card_ts`），支持 `detail: 'full'` 按需拉取完整原文，单次状态查询分词降幅达 **-42.8%**。
-* **大 JSON 紧凑输出**：序列化去除冗余空隙，全量返回体降低 **-18.8%**。
-* **真实负向用例兜底**：严格补齐 executor 自 PASS 角色拦截与占位卡未补齐拒派发真实负向用例，形成完整正反对照。
-* **真实证据绑定与离线核验**：声明项 `evidence_ref` 支持 `path:line` 离线校验与 URL 外部溯源；两轴证据高度雷同自动拦截防敷衍；支持 canary 已知缺陷注入核验。
-
-### 6. 四大高阶复合门面工具 (High-Level Facades)
-* **`carlos_task`**：聚合管理任务的留痕、开卡、角色认领、复合派发与结果保存 (`submit` / `claim` / `dispatch` / `start` / `pipeline_start` / `protocol` / `add_user_msg` / `save_result`)；
-* **`carlos_verify`**：聚合管理真实验证执行、反向负对照证伪、越界自查与触发检查 (`run` / `falsify` / `check_scope` / `trigger_check` / `diff_hunks`)；
-* **`carlos_review`**：聚合管理双轴独立审查、审查结论提交、最终裁定与调研互审 (`axes` / `submit` / `guard` / `verdict` / `audit` / `advisory_axes` / `advisory_submit` / `advisory_guard`)；
-* **`carlos_manage`**：聚合管理状态查询、一键人话撤销、回滚计划与存储度量 (`status` / `cancel` / `revert` / `stats` / `bypass` / `mode`)。
+* **会话身份自动继承 (session_context)**：支持宿主环境自动注入 `carlosContext.session_id`，调用方未手填时自动补位，彻底消除状态落到 `unknown` 导致任务卡与审计记录互不可见的问题；显式指定优先。
 
 ---
 

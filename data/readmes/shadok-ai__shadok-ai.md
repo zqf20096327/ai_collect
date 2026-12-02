@@ -319,7 +319,10 @@ Enter to skip; you can add it later from the web UI).
   sit indented under it, and the ▾ count on its tab folds them away (folded, it
   carries the mood of what it hides — a child waiting for an answer still
   shows). Nothing is arranged by hand and nothing is stored: the tree follows
-  the link. It never overrides where you filed an agent, though — a child you
+  the link. An agent launched by another is **born beside it** — in its folder,
+  and in its group where groups are only an arrangement (on a multi-tenant
+  instance the group stays the isolation policy's choice) — so it shows up under
+  its parent instead of at the bottom of the list. It never overrides where you filed an agent, though — a child you
   put in another folder or group stays there, and when a parent is closed its
   children simply move up a level.
 - **Quota gauges + pace guard** — 5h and 7d subscription usage, with an
@@ -465,10 +468,11 @@ Enter to skip; you can add it later from the web UI).
   never a message. Older `#agent=<session>&msg=<id>` links still open. A message
   older than the history shown, or a conversation that was closed, says so
   instead of opening somewhere else.
-- **Who wrote each message** — every bubble opens with a round chip instead of
-  a written name: the person's initials on their own colour (stable across
-  devices, the palette the agent tabs use), the Shadok for the agent and for the
-  cockpit's own messages. Hover it for the full name ("Ada · telegram"). Your
+- **Who wrote each message** — every bubble opens with a round chip: the
+  person's initials on their own colour (stable across devices, the palette the
+  agent tabs use), the Shadok for the agent and for the cockpit's own messages.
+  On the left (the agent, other people) the written name follows the chip
+  ("Ada · telegram"); your own prompts, on the right, show the chip alone. Your
   own chip uses your account's name, or a plain silhouette in a cockpit with no
   accounts.
 - **Run the command an agent asks you to** — when an agent writes `! cmd` for
@@ -1094,6 +1098,155 @@ from the phone's *Linked devices* list too.
   reconnects. The same happens when a stored session finds no library at boot,
   because nothing is ever installed without an admin's click.
 
+### Web widget (optional): a chat box on your site, one agent per visitor
+
+A website adds one script tag; a chat box appears; a visitor who writes in it
+gets an agent of their own in an **External** group of this instance — the
+WhatsApp door's idea, for the plain web. Customer support on a public site, or
+an assistant inside a product.
+
+**Set it up** from the External group's settings (the gear beside the group):
+*Add a web widget*, pick the profile visitors' agents run on, list the sites
+allowed to show the box, switch it on, and paste the snippet on the site:
+
+```html
+<script async src="https://your-cockpit.example/widget.js?id=wg_…"></script>
+```
+
+An instance holds as many widgets as you create. Several may open into one
+group, and then share its ceiling.
+
+**Who a visitor is.** Anonymous, and recognised by their browser: the
+conversation continues on that browser and that site, nowhere else. The site
+may pass a little context before the box opens —
+
+```js
+window.shadokWidget = { context: { email: "ada@example.org", name: "Ada", plan: "team" } };
+```
+
+— which is handed to the agent as what the site **claims**, never as an
+identity: a value in a page's JavaScript proves nothing.
+
+**What it costs, and its limits.** Nothing is created until the visitor sends
+a first message; then their conversation gets its own system account, like any
+conversation of an External group. Each widget has a ceiling — conversations
+held at once (200), new ones per hour (30), new ones per hour from one address
+(3) — and a refused visitor is told to come back later. Listing a site stops
+other sites from showing the box; it does not stop a program from writing to
+it, which is what the ceiling is for. There is no captcha: a program that
+changes address can fill an hour's allowance.
+
+**What a visitor sees and can do.** The agent's answers, and a question the
+agent asks on purpose (as buttons). Never a tool call, never what a member
+types to the agent from the cockpit, and never a permission prompt — those are
+declined for them. A message that starts with a command name reaches the agent
+as text. No attachments yet.
+
+Each message carries its time, in the visitor's own locale and time zone, with
+a line where the conversation changes day. A message exchanged live is stamped
+by the visitor's clock; a conversation that is replayed after a reload shows
+the instants the instance recorded. While the agent works, three dots move in
+its place (they only fade for a visitor whose system asks for reduced motion).
+The box takes its colours from the widget's accent.
+
+**What the box cannot reach.** It is served by the cockpit's own host, so its
+page is sandboxed into an origin of its own: no cockpit cookie, no cockpit
+storage, and a socket that is not the cockpit's. The visitor's token is kept
+by the site's page — so a script running on that site can read that visitor's
+conversation, the same trust the site already has over what they type there.
+
+Needs the multi-tenant deployment (External groups do), and HTTPS on the sites
+that embed it.
+
+### Cockpit prompt (optional): start a group's agents without shadok's own instructions
+
+Every agent is started with the cockpit's own prompt: how the cockpit renders
+an answer, what the `⟦platform · time · who⟧` line opening each message means,
+how to hand over a file, how to work with sibling agents — and the ledger
+reflex when the instance has it on. That is written for an agent working for
+the people of the cockpit. An agent answering strangers on a door may be better
+served by a role that says only what the door needs.
+
+In an external group's settings, an admin can tick **Do not send the cockpit
+prompt to this group's agents**. Those agents then receive the role of their
+profile, the instance context and the names of their secrets, and nothing else
+from shadok.
+
+- **The role has to carry what is dropped.** Messages still open with the
+  `⟦…⟧` line (a widget visitor's unverified name is in it), and nothing tells
+  the agent what it is any more unless the profile does.
+- It applies to an agent **started from then on**. One already running has to
+  be reloaded to follow, and the cockpit does that by itself once the agent is
+  idle (`SHADOK_AUTO_RELOAD=0` leaves it to the tab's reload button).
+- External groups only, admin only, from the browser.
+- `SHADOK_PILOT_PROMPT=0` is the instance-wide switch for the pilot prompt;
+  this is the per-group one.
+
+### First-run script (optional): prepare a guest's account before its agent's first message
+
+An **External** group can carry a shell script that runs once for each new
+conversation — a new WhatsApp number, Telegram user or site visitor — once
+that person's agent exists and before it is given their first message. Use it
+for whatever the agent should find in place: a folder layout, a file fetched
+from another service, an account reserved for this person, a daily schedule or
+a webhook of its own. The agent's first turn is then only its answer.
+
+Write it in the External group's settings (*First-run script*). It runs with
+`sh`, as that conversation's own Unix user, in its own folder, with the secrets
+of the door's profile, and it is given:
+
+| Variable | Value |
+|---|---|
+| `SHADOK_GUEST_KEY` | the conversation: `wa-<number>`, `tg-<id>`, `web-<visitor>` |
+| `SHADOK_GUEST_DOOR` | `whatsapp`, `telegram`, `widget`, or `agent` |
+| `SHADOK_GUEST_DIR` | the conversation's folder (also the working directory) |
+| `SHADOK_GROUP_ID` | the group |
+| `SHADOK_SESSION_ID`, `SHADOK_SESSION_KEY`, `SHADOK_PORT` | the agent being prepared: what the scheduler and webhook scripts read |
+
+The key is that agent's own and reaches nothing else: the script can schedule
+a prompt or open a webhook **for its agent**, the way the agent would — with
+the scheduler skill's `schedule.mjs` / `webhook.mjs`, or `POST /crons` and
+`POST /webhooks` with the `x-shadok-session-key` header. It cannot store
+secrets for the conversation.
+
+- The person's first message waits for it: 60 seconds at most.
+- **A non-zero exit or a timeout closes the agent.** Whatever the script
+  scheduled or opened goes with it, the account is erased, the person is asked
+  to write again, and the script runs again at their next message. The panel shows the last run and why it failed; the
+  server log has a `guests: first-run script FAILED` line.
+- **The last 20 runs are kept**, whatever text they ran: date, exit code,
+  duration and the last few lines of stderr — on a success too, because a
+  script that exits 0 after printing "skipped" prepared nothing. Values the
+  script held (the profile's secrets, its agent's key) are blanked from those
+  lines. stdout is not kept: have the script say what matters on stderr.
+- **Every write keeps the text it replaces** (the last 10, with who wrote each
+  and when). The panel lists them under *Earlier versions*; *Load* puts one
+  back in the box.
+- It applies to **new** conversations only. People already talking when you
+  add or change the script are not affected.
+- An agent you start yourself in the group runs it too (door `agent`) — the
+  way to try a script without a phone.
+- What the script reserves in another service is not released when the
+  conversation is erased.
+
+**An agent maintaining the first-run script.** The script is read and written
+by an admin. In the browser that is a person; from an agent it is an
+**admin-scope peer** (`pilotctl --peer`), for a group that peer is a member
+of. An agent's own session key is refused, and so is a member or restricted
+peer — neither can even read it.
+
+```bash
+pilotctl group-script get <groupId> --peer B              # the text, who wrote it, the last run
+pilotctl group-script runs <groupId> --peer B             # the last 20 runs
+pilotctl group-script set <groupId> --file setup.sh --peer B   # or --stdin; an empty text removes it
+pilotctl group-script history <groupId> --peer B          # the earlier texts, newest first
+pilotctl group-script restore <groupId> 1 --peer B        # put the previous one back
+```
+
+Over HTTP: `GET /groups/init?group=<id>` (add `&history=1` for the earlier
+texts) and `PUT /groups/init {group, script}`, under `x-shadok-peer`. The
+answer carries the script and its runs, never a secret.
+
 ### Running in Docker
 
 > Putting one instance online for someone else, on its own machine, behind a
@@ -1325,141 +1478,4 @@ know before opening it up:
       as soon as a second admin approves; you, the asker or any admin can cancel
       it meanwhile.
     Making or unmaking an admin also needs a second admin's approval. A device
-    code for someone who has no passkey yet is still one admin's act. Every
-    session opened before a recovery stops working — including one on the lost
-    device; removing a passkey or demoting an admin does the same.
-  - While it is on, inviting, deleting an account and changing a role also ask
-    the admin for their passkey.
-  - **Security panel** (🛡 in the header, a badge when something is new): what
-    was done to your account — invited, made admin, reset, a passkey added or
-    removed, a recovery asked about you — and, for admins, the whole log, the
-    requests waiting for their approval, and their own requests with the link or
-    code to hand over once done. On anything you don't recognise,
-    **This wasn't me** ends your other sessions, removes a passkey you did not
-    add, and flags it to every admin. There is no mail yet: this panel is the
-    channel, so keep an eye on its badge.
-  - While it is on, the instance password (`admin`) **cannot sign in to the
-    browser** — no one could reset it (and agents started before it was removed
-    from their environment still hold it); use a named account. Agents, Telegram and peers keep working (they never use
-    the login), but account and two-factor management is reserved to a signed-in
-    person: an agent's key can no longer create or reset accounts.
-  - Passkeys need a **secure context**: `https://` (see "Behind TLS") or
-    `localhost`. They are bound to the hostname — one made on
-    `cockpit.example.com` does not work on `localhost`.
-  - **Break-glass**, if every admin loses everything at once: on the machine,
-    remove the instance's entry under `twoFactor` in `~/.shadok-ai/config.json`
-    and restart. Whoever has that shell could read every secret anyway.
-  - What it protects against: a leaked password used over the network, and every
-    session issued before it was switched on (they stop working). What it does
-    not: anything already running as the machine's user — same soft isolation as
-    profiles.
-- **An agent is not the admin.** An agent authenticates to its own cockpit with
-  `SHADOK_SESSION_KEY`, and that key makes it **that agent**: a member of its own
-  channel's group, never an admin. It can drive its siblings (in multi-tenant:
-  the agents of its own group plus public ones), schedule prompts on its
-  channel, store a secret it obtained, record in the ledger, send you files,
-  reload itself — and is refused (`403`) on account, peer, Telegram, backend and
-  the other admin routes, and on every **browser-only** route (guardrails, shell
-  mode, uploads…), which now require a signed-in person's session rather than
-  an `Origin` header. Agents are no longer handed the admin's cookie
-  (`SHADOK_AUTH`) nor the instance password (`SHADOK_GUI_PASSWORD`). An agent
-  that a restricted peer spawned stays in that peer's box.
-  **Upgrading:** the first start of this version signs out whoever is signed in
-  with the instance password (once). Agents spawned before it still hold the
-  password in their environment — **change the password** (`--password` /
-  `SHADOK_GUI_PASSWORD`) and **reload those agents** (version menu → *Restart all
-  agents*) to take it away from them.
-- Once people are named, **a prompt carries its sender**: the agent sees who
-  asked, and the other browsers show the name above the message instead of
-  "pilot (elsewhere)". The server takes that name from the session, never from
-  what the browser claims.
-- **In Docker**, `SHADOK_HOST=0.0.0.0` is the only value that works (the
-  container's own loopback isn't reachable from the host). Publish the port on
-  the host's loopback: `-p 127.0.0.1:3789:3789`. Plain `-p 3789:3789` publishes
-  on every host interface **and bypasses ufw/firewalld**, because Docker inserts
-  its own iptables rules upstream of them.
-
-Browsers may only talk to the cockpit from its own origin — a WebSocket ignores
-the same-origin policy, so without that check any page you happen to visit could
-drive your agents. Behind a reverse proxy that rewrites `Host`, list the public
-origin in `SHADOK_ORIGINS`.
-
-**Which host names it answers (DNS rebinding).** A page on `evil.com` can
-re-point its own name at `127.0.0.1`; its requests then carry `Origin` *and*
-`Host` `evil.com:3789` and look same-origin. So the server also checks the
-`Host` header, on every request and on the WebSocket upgrade:
-
-- **No password** (the local default): only `localhost` / `*.localhost`, any IP
-  address, and this machine's own name (`hostname`, `hostname.local`) are
-  answered, on any port. Anything else gets `403 host not allowed` and one log
-  line. If you really reach a password-less cockpit through another name (an
-  `/etc/hosts` alias, a same-host proxy), add it to `SHADOK_ALLOWED_HOSTS`.
-- **With a password**: every `Host` is answered, as before — a rebound page
-  holds no cookie for your cockpit, so it is a stranger at the login page. This
-  is what keeps a container behind nginx/Cloudflare on its own domain working
-  with no change. Setting `SHADOK_ALLOWED_HOSTS` tightens it to that list
-  (loopback names and IPs always stay allowed — agents call `127.0.0.1`).
-
-`SHADOK_ALLOWED_HOSTS` is comma-separated: names, `host:port` or whole origins
-(the port is ignored), `.example.com` for a domain and its subdomains, `*` to
-switch the check off. The hosts in `SHADOK_ORIGINS` are accepted too.
-
-**Sign-in attempts are limited.** A failed `POST /login` is counted against the
-caller's address (10 per 15 minutes) and against the account (20 per 15
-minutes, from all addresses together); past that the answer is `429` with a
-`Retry-After`, before any password is checked. Enrollment codes are counted the
-same way. An unknown user name costs the server exactly what a real one does,
-so the timing says nothing about which accounts exist. The counters live in
-memory: a restart clears them. Behind a proxy the address is the one the proxy
-appended last to `X-Forwarded-For` — trusted only when the proxy connects from
-this machine or a private range (the Docker bridge); a proxy that sends no
-`X-Forwarded-For` puts every visitor in one address bucket, so ten wrong
-passwords from anyone lock the login for everyone for 15 minutes.
-
-### Behind TLS (nginx, Caddy…)
-
-Serving the cockpit over HTTPS works, with one requirement: **the proxy must
-forward the WebSocket upgrade**. Everything live — the channel list included —
-travels over `/ws`, and the page itself is static HTML, so a proxy that drops
-`Upgrade`/`Connection` produces a cockpit that loads perfectly and then never
-connects. In nginx:
-
-```nginx
-# The WebSocket — the ONLY path that upgrades, and the only one that may wait.
-location = /ws {
-    proxy_pass http://127.0.0.1:3789;
-    proxy_http_version 1.1;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "upgrade";
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;  # see below
-    proxy_set_header X-Forwarded-Proto $scheme;                   # Secure cookies
-    # proxy_read_timeout 3600s;   # optional, and ONLY here — see "Idle timeout"
-}
-
-# Everything else: ordinary requests, ordinary (default, 60s) read timeout.
-location / {
-    proxy_pass http://127.0.0.1:3789;
-    proxy_http_version 1.1;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;  # see below
-    proxy_set_header X-Forwarded-Proto $scheme;                   # Secure cookies
-    client_max_body_size 50m;   # match the server's paste limit
-}
-```
-
-Two locations, because the two kinds of traffic want opposite things from the
-proxy: `/ws` is one long-lived socket that may legitimately stay quiet, and
-everything under `/` is a short request that should fail fast when the server
-does not answer. `/ws` is the only WebSocket path the server has, so the
-`Upgrade`/`Connection` headers — and any long timeout — belong there and nowhere
-else. Both locations carry the `Host` / `X-Forwarded-*` lines on purpose: each
-`location` is configured on its own, and the server needs the client address
-and scheme on the socket as much as on a plain request.
-
-**Forward the client address.** An agent authenticates to its own server with a
-session key that never expires, so the server accepts that key **only from this
-machine, directly** — never from the network, where a key leaked by a
-prompt-injected agent would otherwise be permanent admin. A proxy on the same
-host connects from `127.0.0.1` too; the `X-Forwarded-For` line is what tells the
-server the request was relayed. Without it, requests through a same-
+    code for 

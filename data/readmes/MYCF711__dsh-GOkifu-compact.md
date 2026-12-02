@@ -3,7 +3,7 @@
 <img src="assets/icon-180.png" width="88" height="88" alt="">
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.20.0-green.svg)](https://github.com/MYCF711/dsh-GOkifu-compact/releases)
+[![Version](https://img.shields.io/badge/version-1.20.1-green.svg)](https://github.com/MYCF711/dsh-GOkifu-compact/releases)
 [![npm](https://img.shields.io/npm/v/dsh-gokifu-compact.svg)](https://www.npmjs.com/package/dsh-gokifu-compact)
 [![dsh](https://img.shields.io/badge/DeepSeek%20Harness-plugin-orange.svg)](https://github.com/topics/dsh-plugin)
 
@@ -237,7 +237,7 @@ npm run gate                             # 9 判分门 + 5 条参考门（发版
 
 | 质量基线 | 值 |
 |---|---|
-| 全量测试 | `node test/run.mjs` → **2597 passed**（当次输出 2026-11-09；实测时刻见 `test/counts-baseline.json` 的 `passedAt`；**必须串行**，否则会出现四种不同的计数） |
+| 全量测试 | `node test/run.mjs` → **2608 passed**（当次输出 2026-11-09；实测时刻见 `test/counts-baseline.json` 的 `passedAt`；**必须串行**，否则会出现四种不同的计数） |
 | 越界审计 | **0 条**（扫 26 个 `src/**/*.mjs` · **6 条规则** · 豁免 1 条） |
 | 文档索引 | **148 个文件 · 未索引 0** |
 | 文档数字同步 | **9 份文档 / 20 处锚点**全一致 |
@@ -251,7 +251,7 @@ npm run gate                             # 9 判分门 + 5 条参考门（发版
 ```bash
 npm run status                            # 一条命令看完：门禁/测试/doctor/面板/补账/真机基准
 npx dsh-gokifu-compact doctor             # 体检：装没装上 / 模型能不能解析 / 最近的压缩 / 棋谱健康
-npx dsh-gokifu-compact config             # 打印配置总表（31 项，由 schema 生成）
+npx dsh-gokifu-compact config             # 打印配置总表（34 项，由 schema 生成）
 node scripts/handoff-check.mjs            # 交接门禁（16 项判据，FAIL 必须 0）
 node scripts/privacy-audit.mjs --changed  # 日常：只扫相对 HEAD 的新增行与未跟踪文件
 node scripts/privacy-audit.mjs --pack     # 发布前：扫完整 npm packlist
@@ -371,7 +371,7 @@ dsh plugin --profile <p> add dsh-gokifu-compact@1.17.6   # 换成你要的版本
 - [`docs/压缩的职责边界.md`](docs/压缩的职责边界.md) —— 压缩只做什么、不做什么
 - [`docs/压缩的重注入契约.md`](docs/压缩的重注入契约.md) —— 热清单 / facts 注入契约 + 逐行对应测试
 - [`docs/落盘与回滚不变量.md`](docs/落盘与回滚不变量.md) —— 三份产物 + 6 条不变量
-- [`docs/配置总表.md`](docs/配置总表.md) —— **由 schema 生成**（31 项），手改会被测试打回
+- [`docs/配置总表.md`](https://github.com/MYCF711/dsh-GOkifu-compact/blob/main/docs/配置总表.md) —— **由 schema 生成**（34 项），手改会被测试打回；**`docs/` 不随 npm 包发布**，需要看文档请到仓库
 - [`docs/架构-房间契约.md`](docs/架构-房间契约.md) —— 房间依赖方向与边界（R-A..R-F）
 
 **证据与调研**：

@@ -20,7 +20,7 @@ agent kernel.
 
 <p align="center">▶ <a href="docs/assets/pibot-intro-60s.mp4">Watch the 60-second video</a> · <a href="https://pibot.space">Download</a> · <a href="docs/guide/README.md">User guide</a> · <a href="https://pibot.space/en/guides/">Online docs</a></p>
 
-[English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md)
+[English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md)
 
 Pi Bot is a desktop app in which a team of named Bots works on your own computer. You chat with a
 Bot directly or put several in a group chat, give them a working folder, and they plan, run
@@ -29,6 +29,18 @@ The "brain" runs on your machine too: chats, files, memory and keys stay local, 
 model provider you choose sees the prompts you send.
 
 Website and downloads: <https://pibot.space> · User guide: [docs/guide](docs/guide/README.md) · Online docs: <https://pibot.space/en/guides/>
+
+## Sponsors
+
+<a href="https://modelgo.ai/?utm_source=pibot&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=pibot&amp;ad_group_id=readme" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/modelgo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/sponsors/modelgo-light.svg" />
+    <img src="docs/assets/sponsors/modelgo-light.svg" alt="ModelGo" height="36" />
+  </picture>
+</a>
+
+One API key, every model.
 
 ## What's new in v0.1.0
 
@@ -133,11 +145,22 @@ Thank you to everyone who has contributed to Pi Bot. See the
 [contribution activity](https://github.com/w01fb0ss/PiBot/graphs/contributors) on GitHub.
 
 <!-- CONTRIBUTORS:START -->
-- [@w01fb0ss](https://github.com/w01fb0ss)
-- [@agooll](https://github.com/agooll)
-- [@rajnishmanitiwari](https://github.com/rajnishmanitiwari)
-- [@juemimgcd](https://github.com/juemimgcd)
-- [@eltociear](https://github.com/eltociear)
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top"><a href="https://github.com/w01fb0ss"><img src="https://github.com/w01fb0ss.png?size=96" width="64" height="64" alt="@w01fb0ss" /><br /><sub><b>@w01fb0ss</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/agooll"><img src="https://github.com/agooll.png?size=96" width="64" height="64" alt="@agooll" /><br /><sub><b>@agooll</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/rajnishmanitiwari"><img src="https://github.com/rajnishmanitiwari.png?size=96" width="64" height="64" alt="@rajnishmanitiwari" /><br /><sub><b>@rajnishmanitiwari</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/juemimgcd"><img src="https://github.com/juemimgcd.png?size=96" width="64" height="64" alt="@juemimgcd" /><br /><sub><b>@juemimgcd</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/Burakceliks"><img src="https://github.com/Burakceliks.png?size=96" width="64" height="64" alt="@Burakceliks" /><br /><sub><b>@Burakceliks</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/eltociear"><img src="https://github.com/eltociear.png?size=96" width="64" height="64" alt="@eltociear" /><br /><sub><b>@eltociear</b></sub></a></td>
+    </tr>
+    <tr>
+      <td align="center" valign="top"><a href="https://github.com/coolpope"><img src="https://github.com/coolpope.png?size=96" width="64" height="64" alt="@coolpope" /><br /><sub><b>@coolpope</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/KGKallasmaa"><img src="https://github.com/KGKallasmaa.png?size=96" width="64" height="64" alt="@KGKallasmaa" /><br /><sub><b>@KGKallasmaa</b></sub></a></td>
+    </tr>
+  </tbody>
+</table>
 <!-- CONTRIBUTORS:END -->
 
 ## Star History

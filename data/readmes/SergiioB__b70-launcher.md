@@ -56,6 +56,75 @@ b70 usage                    # tokens per agent, today and all time
 b70 stop                     # stop the model
 ```
 
+## Requirements
+
+- Linux, an Intel Arc Pro B70 (PCI ID `8086:e223`, any board partner) and the
+  `xe` kernel driver; your user in the `render` and `video` groups.
+- Python 3.9+ for the launcher itself (standard library only, nothing to pip
+  install).
+- **Docker** for every container engine (vLLM XPU, llama.cpp SYCL, OpenVINO,
+  EXL3). **Docker 20.10 or newer**: every container the launcher starts is run
+  with `--pull=never`, so an image that is missing at run time fails the run
+  instead of being downloaded behind your back (`docker run --pull` exists
+  since 20.10). Each recipe pins one engine image and pulls that exact digest,
+  never a
+  floating tag. The image is never downloaded without a yes, and the question
+  states the registry's compressed size, the space it takes unpacked (an
+  estimate, about four times the download: 4.0 GiB → 16.1 GiB for the llama.cpp
+  image, 7.2 GiB → 31.8 GiB for EXL3) and the free space of the Docker store
+  that will receive it. A copy out of the main store is not an estimate: it is
+  costed by the unpacked layers Docker itself reports, because with the
+  containerd image store (Docker 29's default) `docker image inspect`'s `Size`
+  is only the compressed content — 7.2 GiB of an image whose copy writes 22.4 GiB.
+  A pull or copy that would leave that store under 10 GiB or under 10% of the
+  disk free is refused with the shortfall named; `--pull-anyway` overrides it. EXL3 keeps its images in a second Docker daemon under
+  `exl3_data_root`, and an image the main Docker store already holds is copied
+  there instead of downloaded again — verified layer by layer, and tagged
+  `b70-local/<image>:<digest prefix>` on that daemon, because a copy keeps no
+  digest and `docker run` on the pinned reference would download it again. A
+  tag alone proves nothing (anyone can `docker tag` anything into that
+  namespace): before a launch runs one, the copy's layers and config are
+  checked again — against the pinned image while the main store still has it,
+  otherwise against the identity the launcher recorded when it proved the copy.
+- **Passwordless sudo** for the EXL3 daemon commands (`sudo -n`), only if you
+  launch EXL3 recipes.
+
+## What is new in 0.6.37
+
+- **An engine image that is already on this computer is copied, not downloaded again — and the copy is proved before it runs.** An EXL3 recipe runs on its own Docker daemon with a store of its own, which cannot see an image the main store holds: the launch now says where it is, copies it (`docker save | docker load`) under the same yes, and proves the copy by its layers and image config, because `save | load` keeps neither the digest nor the image id. The copy gets a launcher-local tag (`b70-local/<image>:<digest prefix>`) that later launches run, so Docker cannot quietly download the image again; the tag is checked again on every launch (its layers and config against the pinned image, or against what the launcher recorded when it proved the copy), a copy that does not match is removed, and a reference that pins no digest is refused instead of copied. What a copy writes is its unpacked layers, which on a containerd-store source is *not* the size that store advertises: the store type comes from `docker info`'s `DriverStatus` (`io.containerd.snapshotter.v1`), and on the containerd store the unpacked size is read from the Engine API's `GET /images/<ref>/json?manifests=1` over that daemon's unix socket (`Manifests[].ImageData.Size.Unpacked`: on the reference EXL3 image, 7.78 GB compressed but 22.3 GiB unpacked). `docker image inspect` cannot answer it — the CLI never prints `Manifests` — and when the figure cannot be read (no socket, a remote `DOCKER_HOST`, an API that will not answer) the disk check falls back to the four-times estimate, said out loud: one store's compressed size is never passed off as the space a copy takes. No `docker run` the launcher builds relies on Docker's default pull: every one of them carries `--pull=never`, so a missing image fails the run instead of downloading (Docker 20.10+). A copy that fails never becomes a download: the launch stops and offers `--pull` as the download it is, and a main store that cannot export the image is reported with save's own error, not as a network problem. The question says "size unknown" when the registry cannot be asked, and a hung registry probe is remembered instead of making every request wait again.
+- **A card that drives the desktop is no longer the default launch card (F4).** The default for a single-card recipe is the first free B70 that does not drive the display; the desktop card is used only when it is the only free one. One choice in `hardware.default_launch_gpus` feeds the CLI default, the interactive picker, `/api/build` when no `gpus` are sent, and the app's preselected card — the two copies of the rule (in `cli.py` and `builders/common.py`) are now one. Found on a 2× B70 desktop: GPU 0 drove the desktop (5,213 MiB), `b70 launch inkling2-mini -e vllm -g 0` capped the budget at 0.81 but kept the 90,112-token context, and vLLM refused after 54 s (7.5 GiB KV needed, 4.07 GiB available); the same recipe on the free card loaded in 99 s.
+- **A launch on a display card says so before it starts.** When the desktop reserve leaves less VRAM than the recipe's own `gmu` budget, the plan warning, `b70` and the app name the desktop VRAM in use, say the recipe's context may not fit, and name the free card to use instead (`-g 1`). The step-down itself is unchanged, and an explicit `--ctx` is never lowered. Multi-card recipes are untouched.
+
+## What is new in 0.6.37
+
+- **A context that does not fit says so (#39).** When vLLM cannot fit the context in GPU memory, the launch names the cause: the KV cache the context needs, what is left on the card, and the largest context vLLM estimates will fit. The next steps are ready to paste: a smaller `--ctx`, a free card that does not drive the desktop, or `--kv fp8` when the recipe offers it. The log excerpt shows the worker's own error, not the parent's frames.
+- **Launches avoid the card that drives your screen (#37).** With no `--gpus`, a launch picks a free B70 that does not drive the desktop. A launch on that card says before it starts how much memory the desktop holds and what it leaves for the context.
+- **Reasoning stays out of the answer (#36).** Qwen and Nemotron recipes pass vLLM's reasoning parser, so agents receive the reasoning separately instead of `<think>` text inside the reply.
+- **Stop and status tell the truth (#35, #41, #44).** `b70 stop` waits until the engine and its child processes are gone and only then says `stopped`; an engine that will not stop keeps its port and card blocked and says so. `b70 status` answers in well under a second even when a Docker daemon hangs. A native engine's worker processes are no longer listed as an outside program on the card.
+- **Engine images are never downloaded or copied without a yes (#38, #40, #42, #45).** Every container starts with `--pull=never`, so a missing image stops the launch instead of downloading. For the EXL3 daemon, an image already in your main Docker store is copied, checked layer by layer, and never downloaded. The question shows what the copy writes on disk (the unpacked size, read from Docker) and is refused when it would leave less free space than the launcher keeps; `--pull-anyway` overrides. A launch's load time no longer counts the download.
+- **llama.cpp containers report healthy (#43).** The server listens where the image's own health check looks, so `docker ps` no longer shows `(unhealthy)` for a server that answers.
+
+## What is new in 0.6.36
+
+- **Every launch failure says what happened and what to do (#34).** Docker not installed, not running or refusing your user; a port already taken (with the program using it and a free port to use instead); a busy, missing or inaccessible GPU; an engine that stops while loading (the last useful log lines, and the cause only when the log or exit status states it: out of memory, killed, a rejected option, a missing file); a load that takes longer than usual. The CLI and the app show the same title, sentence and next steps.
+- **Engine images are never downloaded without a yes.** A missing image stops the launch before anything starts and names it. `b70 launch … --pull`, a yes to the CLI's question, or the app's confirm downloads the pinned version with visible progress; Stop cancels it.
+- **A cleaner model picker in the terminal (#32).** `b70 launch` with no model lists models by family with a status and one line on who should pick each, asks for the engine only when there is a choice, then launches after one summary line (`Enter` = launch, `o` = options, `q` = quit). `b70 list` is grouped by family; engines on disk read `✓`, held ones `(held)`. `--json` output only gained a `status` field.
+- **The test suite gives the same result on any computer (#33).** It runs on a fake two-B70 machine instead of reading this computer's GPUs, `/proc` and user folders. `b70 doctor` and `b70 serve` name the token file of the daemon actually in use.
+
+## What is new in 0.6.35
+
+- **Downloads show their source before anything is saved (#28).** `b70 download` and the app list the Hugging Face link pinned to one commit, the publisher, license, access, file count, destination and free disk before and after, then ask "Download from this link?". `--yes` skips only the question. The transfer fetches exactly the commit you confirmed; if a newer upload lands in between, the launcher asks again.
+- **Every downloaded file is hash-checked.** A file is kept only when it matches the SHA-256 (or git blob hash) Hugging Face lists for it; a bad copy is deleted. Verified on a 2× B70 desktop: Caveling 2 Mini, 19 of 19 files.
+- **Clear download errors.** No internet, timeouts, dropped connections, a full disk, no write permission, 404, rate limits and server errors each print a title, one sentence and the command to try again. Running `b70 download` again re-attaches to a running download, `--cancel` stops it, and partial files resume.
+- **Half-downloaded models no longer look launchable.** A folder counts as a model only when its weights are complete (no `.part`, every indexed shard present). A Hugging Face cache with only config files used to show "On disk" with Launch enabled.
+- **A cleaner model screen (#29).** Context and GPUs up front; port, target app, KV cache, prefix cache, speculative decoding and vision fold under "More options" with a one-line summary. Settings appear once the model is on disk, there is one Download button, and a recipe that still needs a setting shows "Finish setup" instead of a Launch that would fail.
+- **Where each engine runs (#30).** The app and CLI say "Runs in a container" or "Runs on this PC · no container" (Inkling 2, Caveling 2, XeStrata, llama.cpp with `llama_bin`). Containers separate Python and the GPU runtime; the kernel and GPU driver are always your system's.
+- **Model families and a plain "why" per recipe (#31).** The library groups variants by family, and each recipe carries one plain line on who should pick it. Qwen3.8-Flash-Next on XeStrata now starts at its native 262,144-token context; 350K stays available as the maximum.
+
+## What is new in 0.6.34
+
+- **Caveling 2 Mini verified Inkling 2 drop-in recipe (#27):** adds `caveman-so/caveling-2-mini@682ec7d2` (concise-reasoning fine-tune; 168 BF16 attention tensors updated, NVFP4/MXFP8 experts and DSpark `mtp.safetensors` byte-identical to Inkling 2 Mini) to `recipes.json` and `HF_APPROVED_REPOS`, and generalizes `_is_inkling2_recipe()` so Inkling derivatives auto-arm `INK2_HYBRID_PREFIX_SDPA=1`, `INK2_ESIMD_DECODE_ATTN=1`, and single-slot ring prefix cache without leaking to non-Inkling recipes. Verified live on 1× B70 (`230 W`, display-sharing card, `mbt=1024`, FP8 KV, CUTLASS Xe2 + ESIMD + Hybrid SDPA + DSpark `k=7`): `92.7 / 86.0 / 67.2 / 71.2 tok/s` across `0 / 8K / 32K / 64K` at `effort=0.9` (`10/12` finished answers in 2,048 cap), `97.8 / 102.1 tok/s` at `effort=0.2` (`TTFA 16.5 / 23.2 s`), `8/8` quality/tool/32K+64K needle/Vision OCR PASS.
+
 ## What is new in 0.6.33
 
 - **Inkling 2 Mini exact-tail single-slot ring prefix cache (#26):** auto-arms `INK2_RING_PREFIX_CACHE=1` on Inkling 2 `vllm-native` launches when prefix caching is explicitly enabled (`--cache on`), `slots == 1`, and one `site-packages` dir carries both `vllm_inkling2_xpu/ring_prefix_worker.py` and the patched `vllm/v1/core/kv_cache_manager.py` hook (zero leakage to non-Inkling native recipes, clean `=0` opt-out, split-install & editable warnings, and default remains `--no-enable-prefix-caching`). Updated Cookbook `v1.22.0` perf notes (`5.35→0.05 s` @ 18K, `25.4→0.14 s` @ 75K, `49.6→0.21 s` @ 128K resends; `0.35–0.38 s` 5-turn `75K` warm TTFT).
@@ -147,7 +216,7 @@ b70 stop                     # stop the model
 
 - **Interactive CLI GPU, context, and port selection + `--headless` flag.** Interactive CLI launches (`b70-launcher --headless` / `b70 launch`, with `--no-open` and `--cli` kept as aliases) now prompt for target GPU(s) (`0`, `1`, or `0,1`), context size (`8K..256K` presets or `64K` shorthand), and port (auto-picking the first free port starting at `8000`). Single-card launches automatically default to the first free B70 card (e.g. GPU 1 when GPU 0 is busy), and choosing a busy GPU offers to stop the blocking workload before launching. `-g`/`--gpus` and `K`-suffixed `--ctx` (e.g. `-c 64K`) work on CLI invocations too.
 - **Fixed EXL3 isolated `dockerd` startup when `/etc/docker/daemon.json` defines `data-root`.** `exl3_stack.py` now passes an isolated `--config-file` to `dockerd` so host-level `/etc/docker/daemon.json` settings cannot conflict with the EXL3 `--data-root` flag.
-- **Interactive CLI picker hides held recipes.** Models and engine routes on `operator_hold` (such as `qwen38-27b-fp8-tp2`) are hidden from the interactive CLI picker so only launchable routes appear, and `★` badges only mark recommended routes (not `RESEARCH HOLD` or `LEGACY` badges). `b70 list` and `b70 show` explicitly mark held routes.
+- **Interactive CLI picker hides held recipes.** Models and engine routes on `operator_hold` (such as `qwen38-27b-fp8-tp2`) are hidden from the interactive CLI picker so only launchable routes appear. `b70 list` and `b70 show` explicitly mark held routes.
 - **External GPU workloads shown in CLI status and stoppable via `b70 stop`.** GPU containers and processes started outside the launcher (e.g. `bolt-vllm-tp2`) are attributed from DRM render-node clients + Docker cgroups, displayed in `b70 status` / `b70 monitor` / the interactive picker header, and can be stopped directly via `b70 stop <name>` (`b70 stop --all` or `'s'` in the interactive picker).
 
 
@@ -335,7 +404,7 @@ B70 Launcher is open source under the [MIT License](LICENSE); the repository liv
 Every recipe the windowed app can launch also launches from `b70`, a stdlib-only CLI installed beside it (`~/.local/bin/b70`). It drives the same localhost daemon — no display, no WebKit, fully scriptable on headless hosts and over SSH:
 
 ```sh
-b70 list                          # models × engines, detected artifacts
+b70 list                          # models by family: status, context, engines (✓ = on disk), why
 b70 launch qwen36-35b -e vllm     # launch + wait for the endpoint (or --dry-run / --no-wait)
 b70 launch ./model.gguf           # any artifact under a scan root
 b70 status · b70 monitor          # GPUs, engines, tok/s
@@ -415,11 +484,11 @@ curl -fsSL https://xecores.com/downloads/get.sh | sh
 
 Or inspect-first, manually:
 
-1. Verify the archive with the separately supplied SHA256 checksum: `sha256sum -c b70-launcher-0.6.33-linux-source.tar.gz.sha256`.
-2. Extract it: `tar -xzf b70-launcher-0.6.33-linux-source.tar.gz`.
+1. Verify the archive with the separately supplied SHA256 checksum: `sha256sum -c b70-launcher-0.6.37-linux-source.tar.gz.sha256`.
+2. Extract it: `tar -xzf b70-launcher-0.6.37-linux-source.tar.gz`.
 3. Inspect `launcher.py`, `cli.py`, `b70launcher/`, `webwindow.py`, `recipes.json`, `settings.json`, and `packaging/install.sh`; run `sh b70-launcher-0.6.29-linux-source/packaging/install.sh` if satisfied. Installer copies the inspectable source to `~/.local/share/b70-launcher`, adds `~/.local/bin/b70-launcher` and `~/.local/bin/b70`, and a desktop entry in `~/.local/share/applications` (XDG_DATA_HOME is honored for the app and entry). No root access or global system changes. Start from your application menu or run `~/.local/bin/b70-launcher`; headless use starts with `b70 list`.
 
-Python 3.9+ is required for the UI; `python3-gi` with a WebKitGTK typelib (`gir1.2-webkit2-4.1`, `gir1.2-webkit2-4.0`, or GTK4 `webkit-6.0`) enables the native app window; without it the UI opens in your default browser. To actually launch a GPU engine, install a compatible Linux Intel GPU driver, accessible DRM render nodes, Docker daemon/CLI with Intel GPU support and permission to use it, adequate disk/VRAM, and a valid model artifact. Docker access is effectively root-equivalent; do not grant it to untrusted users. Docker is required by the launch preflight even for the native `llama_bin` path — no Docker CLI and accessible local socket, no launch. The UI shows render-node identification, per-card VRAM/power and basic blockers before launch. A preflight success does **not** certify an engine, quantization, context size, power budget, or card topology. No engine starts at installation or first opening. The launcher never pulls engine images: a launch whose pinned image is missing stops with the exact `docker pull` command to run after you check free disk space (for Strata's locally built image, the `docker build` command instead). Containers see only the selected card(s). Some recipe images use mutable tags.
+Python 3.9+ is required for the UI; `python3-gi` with a WebKitGTK typelib (`gir1.2-webkit2-4.1`, `gir1.2-webkit2-4.0`, or GTK4 `webkit-6.0`) enables the native app window; without it the UI opens in your default browser. To actually launch a GPU engine, install a compatible Linux Intel GPU driver, accessible DRM render nodes, Docker daemon/CLI with Intel GPU support and permission to use it, adequate disk/VRAM, and a valid model artifact. Docker access is effectively root-equivalent; do not grant it to untrusted users. Docker is required by the launch preflight even for the native `llama_bin` path — no Docker CLI and accessible local socket, no launch. The UI shows render-node identification, per-card VRAM/power and basic blockers before launch. A preflight success does **not** certify an engine, quantization, context size, power budget, or card topology. No engine starts at installation or first opening. A missing engine image is never downloaded unasked: the launch stops and names the image; `b70 launch … --pull`, a yes to the CLI's question, or the app's confirm downloads the pinned digest (never another), shown as a `pulling image` state with Docker's progress and the free space on Docker's disk, and Stop / `b70 stop` cancels it; a failed download ends in one message with the fix. A locally built image (Strata) is not pulled: the launch stops with the `docker build` command instead. Every other way a launch can fail — Docker missing, not running or refusing the user, a port taken, a busy or missing card, an engine that stops while loading, a load that outlives the wait — ends the same way: a title, one plain sentence, and the next steps, identical in the CLI and the app. Containers see only the selected card(s). Some recipe images use mutable tags.
 
 The installer does not overwrite system files but does replace an existing user-level B70 Launcher installation. Model downloads write into `~/models` or `~/models/ovms-repo`; inspect repository and model license before requesting them. Automatic download is limited to a fixed allow-list of recipe-pinned Hugging Face repositories (`HF_APPROVED_REPOS` in `b70launcher/downloads.py`) after an explicit in-app confirmation; other recipes require manual artifact acquisition. A pinned repository is **not** a content signature: upstream `main` may change, and equal-sized existing files are reused without cryptographic verification; mismatched/unknown existing artifacts are never overwritten automatically. Do not treat model weights as trusted code; some engines may execute model-defined custom code. No automatic power cap is applied and no generic power-cap command is supplied; identify a board-safe cap and exact GPU node yourself if needed.
 

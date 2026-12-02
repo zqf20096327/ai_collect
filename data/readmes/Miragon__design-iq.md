@@ -100,8 +100,10 @@ Docker Desktop on macOS needs nothing ([the image](docs/on-prem/README.md#the-im
 repo: the host says so at boot and clones `GITHUB_REPO` instead, which is where a made-up
 label then fails.)
 
-A real login is your OIDC identity provider plus a GitHub App for authorization. The
-15-minute path ships a Keycloak: [docs/on-prem/idp-quickstart.md](docs/on-prem/idp-quickstart.md).
+A real login is your OIDC identity provider plus a git connection for authorization: a
+GitHub App, a GitLab (self-managed or gitlab.com), or both. The 15-minute path ships a
+Keycloak: [docs/on-prem/idp-quickstart.md](docs/on-prem/idp-quickstart.md); GitLab:
+[docs/on-prem/gitlab-setup.md](docs/on-prem/gitlab-setup.md).
 
 From source (Node >= 23.6; TypeScript runs directly via type stripping, no build step):
 
@@ -111,6 +113,7 @@ pnpm --filter @designiq/web build  # the Live Host serves apps/web/dist
 LIVE_AUTH=none pnpm live-host    # sync + API + web app on http://localhost:8301, no login
 #   with a login: the IdP quickstart (docs/on-prem/idp-quickstart.md) + your GitHub App
 #   (one-time vendor step): GITHUB_REPO=<owner>/<repo> pnpm --filter @designiq/live-host create-app
+#   or a GitLab (docs/on-prem/gitlab-setup.md): GITLAB_URL + GITLAB_TOKEN
 ```
 
 More entry points: `pnpm web:dev` (web client with hot reload, proxies to the Live Host),
@@ -157,7 +160,7 @@ but the cell mode it drives is. The code you read here is the code the SaaS runs
 | ------------------------ | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/live-host/`        | `@designiq/live-host`          | The platform server: Hocuspocus (Yjs) sync + REST API + web app on **one port**. Multi-repo, per-(user,repo) authz, release-as-PR. Published as `ghcr.io/miragon/designiq-live-host`.                                                                                                                                            |
 | `apps/web/`              | `@designiq/web`                | Collaborative web client: visual modelers (bpmn-js, dmn-js, the Miragon renderers), the board (`@miragon/board-renderer`, every model on it in its own editor), the rendered Markdown view (Mermaid fences drawn as diagrams) + Monaco on a shared Y.Text, repo overview, and the MCP-App widgets.                               |
-| `apps/vscode/`           | `design-iq`                    | VS Code extension: opens `designiq://` model documents synced through the Live Host, a board read-only; signs in through the host's own login (editor sign-in).                                                                                                                                                                  |
+| `apps/vscode/`           | `design-iq`                    | VS Code extension (Developer Preview, a `.vsix` with each release): opens `designiq://` model documents synced through the Live Host, a board read-only; signs in through the host's own login (editor sign-in).                                                                                                                 |
 | `apps/beluga/`           | `@designiq/beluga`             | Beluga, a prototype: a desktop app (Electron) that hears a meeting on the facilitator's machine and transcribes it locally into a text file an assistant reads along, or drives it over MCP. Not part of the platform or its image.                                                                                              |
 | `packages/mcp/`          | `@miragon/design-iq-mcp`       | Read-only MCP server exposing a content repo's models of every notation (discovered from `designiq.yml`; the process views derived from BPMN), over stdio + Streamable HTTP, `npx @miragon/design-iq-mcp --root <path>`. Read-only, against a checkout; the live, writable MCP endpoint lives in the Live Host (`/mcp`).         |
 | `packages/notations/`    | `@designiq/notations`          | Notation registry + model analysis: one descriptor per notation (extensions, editor language), `extract` (file→graph), `derive` (graph→view, incl. the rich process and decision views), `codecs` (a board's JSON lines), and the `designiq.yml` content discovery (legacy `bpmiq.yml` still read).                              |
@@ -170,15 +173,15 @@ but the cell mode it drives is. The code you read here is the code the SaaS runs
 ## Self-hosting
 
 Everything the hosted SaaS runs, on your infrastructure: the GHCR image (or your own build),
-the Compose reference under `deploy/`, GitHub App setup, reverse-proxy/WebSocket notes, and
-persistence. Start at [docs/on-prem/](docs/on-prem/). Coming from 4.x (before the rename to
+the Compose reference under `deploy/`, GitHub App and GitLab setup, sizing, reverse-proxy and
+WebSocket notes, persistence, backups and upgrades. Start at [docs/on-prem/](docs/on-prem/). Coming from 4.x (before the rename to
 designIQ)? Read [docs/upgrading-to-5.md](docs/upgrading-to-5.md) first.
 
 ## Extending
 
 The provider layer is a pair of ports (`apps/live-host/src/ports/git-provider.ts` and
-`apps/live-host/src/ports/connection-source.ts`), so a GitLab connector is a new
-`adapters/gitlab/` folder against existing contracts, not a fork. Session issuance has the
+`apps/live-host/src/ports/connection-source.ts`): the GitLab connection is the folder
+`adapters/gitlab/` against them, and another git host is one more such folder, not a fork. Session issuance has the
 same seam for SSO. Boundaries are CI-enforced
 ([ADR 0003](docs/adr/0003-module-architecture-and-shared-packages.md)); guides live in
 [docs/extending/](docs/extending/).

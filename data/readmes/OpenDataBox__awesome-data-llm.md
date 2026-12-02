@@ -1205,6 +1205,8 @@ Synthesize reasoning steps using, e.g., CoT.
 #### Statistical Provenance
 
 1. **A Watermark for Large Language Models** [[Paper](https://arxiv.org/abs/2301.10226)]
+2. **ReCaLL: Membership Inference via Relative Conditional Log-Likelihoods**
+   Roy Xie, Junlin Wang, Ruomin Huang, et al. *EMNLP 2024*. [[Paper](https://aclanthology.org/2024.emnlp-main.493/)] [[Code](https://github.com/ruoyuxie/recall)]
 
 #### Agent Execution Tracing and Replay
 
@@ -1427,6 +1429,4 @@ Synthesize reasoning steps using, e.g., CoT.
    Di Wu, Wasi Uddin Ahmad, Dejiao Zhang, et al. *ICML 2024.* [[Paper](https://dl.acm.org/doi/abs/10.5555/3692070.3694253)]
 2.  **Large Language Models are Few-Shot Summarizers: Multi-Intent Comment Generation via In-Context Learning**
    Mingyang Geng, Shangwen Wang, Dezun Dong, et al. *ICSE 2024.* [[Paper](https://doi.org/10.1145/3597503.3608134)]
-3.  **Automatic Semantic Augmentation of Language Model Prompts (for Code Summarization)**
-   Toufique Ahmed, Kunal Suresh Pai, Premkumar Devanbu, Earl Barr. *ICSE 2024.* [[Paper](https://doi.org/10.1145/3597503.3639183)]
-4.  **CoCoMIC: Code Completion by Jointly Modeling In-file and 
+3.  **Automatic Semantic Augmentation of Langu

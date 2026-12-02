@@ -6,6 +6,8 @@
 
 [![Latest release](https://img.shields.io/github/v/release/seko121/oktobot-releases)](https://github.com/seko121/oktobot-releases/releases/latest) [![Downloads](https://img.shields.io/github/downloads/seko121/oktobot-releases/total)](https://github.com/seko121/oktobot-releases/releases) [![Stars](https://img.shields.io/github/stars/seko121/oktobot-releases)](https://github.com/seko121/oktobot-releases/stargazers)
 
+[English](#oktobot) · [中文说明](#中文说明)
+
 ⭐ **If Oktobot is useful to you, please star this repo** — it genuinely helps other people discover the project.
 
 - **Phone control, your way:** Accessibility, or Shizuku / ADB for faster and more robust control, plus a separate small screen where the agent works while you keep using your phone.
@@ -13,6 +15,19 @@
 - **Private by design:** no account and no server of ours; conversations and memory stay on your device.
 
 > **Oktobot is closed-source.** This repository only hosts signed release builds, release notes and documentation. License: proprietary, all rights reserved.
+
+## 中文说明
+
+**Oktobot 是一款真正能动手干活的 Android AI 智能体，不只是聊天。** 给它一个目标，它会自己搜索、浏览网页、打开应用，一步步操作你的手机，直到任务完成。模型由你选：自己的云端 API 密钥、ChatGPT / Claude 订阅，或者完全在手机本地运行的模型。
+
+- **手机控制：** 通过无障碍服务（Accessibility）打开应用、点击、滑动、输入、读取屏幕；也可以用 Shizuku / ADB 控制，更快更稳。还有一块独立的小屏幕，智能体在上面干活，你同时照常用手机。
+- **一个智能体搞定一切：** 语音和视频通话、AI 浏览器、图片生成与编辑、记忆、MCP 服务器、Agent Skills（Claude / OpenClaw 格式）、定时任务，还有沙盒化的 Linux 终端（Ubuntu / Alpine）。
+- **本地模型：** 支持在手机上直接运行模型，无需密钥也能用。
+- **隐私优先：** 无需注册账号，没有我们的服务器；对话和记忆都留在你的设备上。
+
+**下载：** [Google Play](https://play.google.com/store/apps/details?id=com.oktobot.app)，或从 [Releases 页面](../../releases/latest) 下载签名 APK。
+
+⭐ 如果 Oktobot 对你有用，请给这个仓库点个 Star，帮助更多人发现它。
 
 ## What it does
 

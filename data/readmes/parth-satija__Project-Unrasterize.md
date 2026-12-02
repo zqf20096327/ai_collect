@@ -24,6 +24,8 @@ pose). Everything they produce is a **G-buffer** for a new camera: `rgb`, world-
 | Model 2 (Texture + Geometry): training, export, Rust runtime | Trained and exported (checkpoint `u_s50k_a60_r1`); evaluation, runtime benchmark and parity check **work in progress** |
 | **Model 3 (Signature, primary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation, diagnostics and the inference side are in development |
 | Dedicated benchmark section (multi-seed, three-model comparison, generalisation gap) | **Work in progress** (12.8) |
+| Scene mode: render-on-demand, sprite cache, pass budget, per-object LOD (9.3.1) | Implemented; not yet benchmarked (12.6) |
+| Scene mode: DLSS Super Resolution (`sr_plan.rs`, `dlss/`) | **Work in progress**: planning logic and Streamline backend exist, not wired into scene mode, disabled by default (9.3.1) |
 | Figures | **Work in progress** |
 
 Section 12 holds the results available today: the two current checkpoints and the benchmark timings of all three architectures. This is an active research project: **no component is considered final**, and work to improve the data pipeline, all three models, the inference engine and the GUI is ongoing. Everything not yet measured is marked **WIP**. The full list is in 13.
@@ -120,8 +122,9 @@ D:\project
 ├── glbs/                                       source meshes (git-ignored)
 └── impostor_trt/                               Rust + TensorRT + CUDA runtime (section 10)
     ├── Cargo.toml  build.rs  csrc/trt_shim.cpp
-    ├── src/{main,gui,prep,settings,session,viewer,scene,pipeline,asset,geom,trt,tools}.rs  src/kernels.cu
-    ├── src/gui/scene_ui.rs  src/pipeline/scene_gpu.rs
+    ├── src/{main,gui,prep,settings,session,viewer,scene,sr_plan,pipeline,asset,geom,trt,tools}.rs  src/kernels.cu
+    ├── src/gui/scene_ui.rs  src/pipeline/scene_gpu.rs      scene mode: world + planning (scene.rs) and its GPU side (9.3.1)
+    ├── src/dlss/                               optional DLSS Super Resolution backend (`--features dlss`, Windows + RTX; **WIP**, 9.3.1)
     ├── tools/{export_onnx,archs,inspect_ckpt,dump_reference,bisect_trt}.py
     ├── engines/                                ONNX files, TensorRT engines, <name>.meta.json (cache, regenerable)
     ├── refs/frame0/                            a frozen PyTorch frame for `check`
@@ -865,20 +868,71 @@ The window title shows fps, GPU ms per frame and the source views in use.
 
 ### 9.3 Scene mode ("4 Scene")
 
-Walk through a 3D world and place neural assets in it. **Every object is drawn by the network** (warp plus engine, once per visible object per frame); the floor, sky and light blocks are ray-traced analytically in the same CUDA pass.
+Walk through a 3D world and place neural assets in it. **Every object is drawn by the network** (warp plus engine); the floor, sky and light blocks are ray-traced analytically in the same CUDA pass.
+The network does not run for every object on every frame: a frame is only rendered when something changed, an object's network output is cached and re-used while it still looks right, and the passes that are needed are prioritised, budgeted and sized by how big the object is on screen. These optimisations are described in 9.3.1.
 
 * **Player:** first-person capsule (eye 1.7 m, radius 0.3, height 1.8; walk 3.2 m/s, sprint 6.5 m/s, jump 6.5 m/s, gravity 20 m/s^2), WASD + mouse look, collision with placed assets (cylinders).
 * **Placing:** pick an asset in the panel (or `1`-`9` / wheel; slot 1 is the light block), aim at the floor, left click to place, right click or `X` to remove. `Q`/`E` rotate, `R`/`F` scale, `G` snaps to a 0.5 m grid, `F5` / `F9` save / load `scene.json`. A translucent ghost shows the landing spot (red = blocked). Reach 12 m, pick reach 16 m, draw distance 120 m.
 * **Light blocks** (up to 64 placed, 8 shading a frame): glowing cubes whose Lambert light uses **the network's predicted normals**; colour, intensity and range are adjustable; lower *ambient* for night.
 * **How an object is drawn:** a "sprite camera" sits exactly at the player's eye, looks at the object and is expressed in the object's local frame as the target camera of the unchanged warp / network. Far objects use a virtual camera within 4 R and the sprite is zoomed back to size. The network's rgb / normal / alpha / depth are z-buffer composited (`k_sprite`),
-  alpha-weighted so transparent texels do not bleed. Up to **8 different assets** stay resident in VRAM; the 64 nearest visible objects are drawn; off-screen objects skip their network run.
+  alpha-weighted so transparent texels do not bleed. Up to **8 different assets** stay resident in VRAM; the **256 nearest** visible objects are drawn (`MAX_OBJ`; nothing beyond 120 m); off-screen objects skip their network run.
 * **Per-object LOD** (*Per-object resolution (LOD)*, default on for multires + dynamic engines): each object runs the network at a size matching its screen size (steps 32, 48, 64, 96, 128, 192, 256, 384, 512), with a *LOD quality* slider. See `DYNAMIC_RESOLUTION.md`.
-* **Limitations:** no shadows, perspective of far objects is a billboard approximation, standing right next to an object is outside the 1.6-4 R range the models trained on.
+* **Limitations:** no shadows, perspective of far objects is a billboard approximation, standing right next to an object is outside the 1.6-4 R range the models trained on. A cached sprite can lag the camera slightly (by at most the reuse tolerance), and under load a new object can appear a few frames after it comes into view (9.3.1).
+
+#### 9.3.1 Scene workload optimisations
+
+A scene frame has a fixed cost (sky, floor, light cubes, compositing, read-back) plus one network pass per object that needs one. The optimisations below cut the number and the size of those passes, and skip frames that would be identical. None of them changes the network, the warp maths or the orbit viewer (which keeps its CUDA graph); scene frames are issued eagerly because the object list changes every frame (`render_scene` in `pipeline/scene_gpu.rs`).
+
+| Optimisation | What it does | Where |
+|---|---|---|
+| **Render only when needed** | `Session::render_scene_on_demand` hashes everything that decides the image (window size, K, resolution, LOD settings and ladder, and `SceneState::fingerprint()`: player pose, FOV, ambient, fog, every object and light, the placement ghost and its settings, the crosshair target and what it hits, the resident assets). If the hash equals the last submitted frame's and the `dirty` flag is not raised, **nothing is submitted**: the GPU idles and the last frame is only flushed to the window. The player pose and aim point are quantised (1 um / 1 urad) so float jitter from collision push-out never causes a redraw. egui is asked to repaint only after a submitted frame, while the benchmark checkbox (*continuous*) is on, or to hide the on-screen message; otherwise it wakes on input events by itself | `session.rs`, `scene.rs::fingerprint`, `gui/scene_ui.rs` |
+| **Sprite cache** (re-use) | An object's network output (fp16 rgb, normal, alpha, depth) stays in a GPU **sprite slot**. The sprite camera sits at the player's eye, so turning the head, changing lights, fog, ambient or the crosshair highlight never changes what the network would produce: those frames only composite. A cached sprite is re-used while all of these hold: same asset and placement, the same K source views selected, the virtual sprite camera moved by less than the **sprite reuse** tolerance (default 0.5 deg, relative to its distance), and the cached resolution is between 1x and 2x of what is needed now (more than 2x would alias without mip-maps). A re-used sprite is composited with the *current* camera, framed by its own crop and virtual distance, so walking toward a far object just rescales it (far objects use a virtual camera clamped to 1.6-4 R, so only a change of bearing makes them stale). Any change of model, K, resolution list or LOD quality invalidates every sprite (`cache_cfg`). The placement ghost has one fixed cache entry of its own, because it moves every frame | `scene.rs::SpriteCache`, `SpriteEntry::reusable` |
+| **Re-render priority and budget** | Walking moves many sprite cameras at once, and turning brings new objects into view; re-rendering them all in one frame is what makes movement stutter. Stale sprites are ranked: the placement ghost first, then objects with no sprite at all (largest on screen first), then stale ones by how far past the tolerance they are times their size on screen. Passes are taken from the top while they fit **both** the count limit (*re-render budget / frame*, default 8, 0 = no limit) and the cost limit (below); at least one pass always runs, so there is progress. The rest keep their slightly older sprite (composited with the current camera). A new object that gets no pass is not drawn until it does. While anything is deferred the frame is repeated even if the view stands still | `scene.rs::build_frame` (pass 2) |
+| **Frame-time governor** | Each pass has a relative cost `pass_weight(res) = 1 + (res / 64)^2` (a fixed launch part plus a part that grows with the pixels). `frame_ms_target` (default 25 ms, 0 = off) is a **ceiling, not a target**: the measured frame time (CPU work plus the wait for the GPU, smoothed, not vsync or UI) steers an adaptive weight budget `pass_budget_w` (start 16, range 2 to 600). When a frame runs over the ceiling the budget is cut in proportion to the overshoot (at most halved per frame); it only grows back, by about 5% per frame, while frames are under 70% of the ceiling and sprites are waiting. Short frames are never padded, so the frame rate is not pinned at 1000 / ceiling. The fixed per-frame cost cannot be cut this way; that is what the render scale is for | `scene.rs::adapt_pass_budget`, `pass_weight` |
+| **Visibility culling** | `object_view` skips an object that is beyond 120 m, entirely behind the eye, or whose screen rectangle is empty after clipping: **no warp and no network run**. The sprite window is clipped against the near plane before it is projected, so an object beside you whose window reaches behind the eye is culled instead of drawn full screen. An object that is big but mostly off screen still gets the resolution its full frame needs. Compositing (`k_sprite`) is launched only over the object's screen rectangle | `scene.rs::object_view` |
+| **Per-object LOD** | Each object picks the smallest resolution of the ladder that gives about one network pixel per screen pixel of its sprite frame (`pick_res`, scaled by *LOD quality*). The ladder of a dynamic engine is `32, 48, 64, 96, 128, 192, 256, 384, 512` limited to its range; for static engines it is the resolutions that have an engine. The warp's hole-closing iterations follow the crop and resolution of each object (2 to 12) | `scene.rs::pick_res`, `session.rs::scene_ladder` |
+| **Passes grouped by resolution** | The passes of a frame are sorted by resolution before they run, because on a dynamic engine every change of resolution re-binds all tensor shapes and costs more than a small pass. Compositing still goes far to near | `pipeline/scene_gpu.rs` |
+| **Sprite slots** | 256 slots (one per drawable object), allocated lazily, 16 bytes per pixel (rgb 3 + normal 3 + alpha 1 + depth 1, fp16). A slot starts at 128 x 128 pixels and, the first time an object needs more, jumps straight to the full source resolution, so a slot is re-allocated at most once instead of at every LOD step (an allocation synchronises the stream). A re-used sprite keeps its slot, a stale one overwrites its own, a new one takes a free slot or the least recently used slot whose owner is not drawn this frame | `scene_gpu.rs::sprite_ptrs`, `scene.rs::build_frame` (slots) |
+| **Resident assets without copies** | Up to 8 assets live in VRAM at once. Rendering an object only re-points the pipeline's cached device pointers at that asset's buffers (restored after the frame, so the orbit viewer's graph stays valid): no copies and no engine re-binding | `scene_gpu.rs::add_resident` |
+| **Warm-up** | On entering scene mode every resolution of the LOD ladder gets one eager pass, so the first frame that picks a size does not stall on TensorRT's lazy initialisation | `Pipeline::warm_resolutions` |
+| **Render scale and light limit** | The scene is rendered at *render scale* (default 0.6) of the window, at most 1920 x 1080, and upscaled by the GUI: the main knob for the fixed cost. Only the 8 nearest light blocks (of up to 64) shade a frame, plus the placement ghost | `gui/scene_ui.rs`, `settings.rs` |
+
+**One scene frame**
+
+```
+CPU  build_frame   cull + plan every object  ->  LOD resolution  ->  K source views
+                   ->  look up the sprite cache (re-usable? how stale?)  ->  pick the stale sprites that get a pass now
+                   ->  draw list far to near, one sprite slot per object
+GPU  upload the scene block + per-object parameters (pinned, double-buffered)
+     k_scene_base                                              sky, floor, light cubes, z
+     for each object that needs a pass, sorted by resolution:  warp kernels + TensorRT, then k_copy_u16 x4 into its sprite slot
+     for each object, far to near:                              k_sprite  (fresh or cached sprite, current camera)
+     k_scene_present  ->  pinned read-back; the window shows frame N-1
+CPU  commit_sprites (what the GPU now holds)  ->  adapt_pass_budget (frame time)  ->  dirty = (deferred sprites remain)
+```
+
+**Scene knobs** (Scene panel). Only *render scale*, the scene file and `vsync` are saved in `impostor_gui.json`; the others are per session.
+
+| Control | Default | Range | Effect |
+|---|---|---|---|
+| Render scale | 0.6 | 0.25 to 1.0 | internal resolution as a fraction of the window |
+| Sprite reuse (deg) | 0.5 | 0 to 3 | how far a sprite camera may move before the object is re-rendered; 0 = only when exactly unchanged |
+| Max frame time (ms) | 25 | 0 to 100 | frame-time ceiling for the governor; 0 = off |
+| Re-render budget / frame | 8 | 0 to 64 | most network passes per frame; 0 = no limit. It applies together with the frame-time ceiling (the stricter one wins) |
+| Per-object resolution (LOD) | on | multires models only | on = each object picks its size; off = one resolution for all |
+| LOD quality | 1.0 | 0.5 to 2.0 | network pixels per screen pixel; lower = faster and softer |
+| Populate | 5 / 10 / 50 / 100 objects in 4-10 / 10-25 / 25-60 / 60-115 m, 6 assets | | scatters a reproducible (seeded) population to stress these paths |
+
+**Reading the HUD.** The overlay shows `N objects drawn [counts x resolution], R network passes (D deferred), work ms / max ms`. `R` close to `N` while you stand still means sprites are being re-rendered needlessly (raise *sprite reuse*); a `D` that stays above 0 means the budget or frame-time ceiling is what limits you.
+
+**Super resolution (work in progress, not active).** `sr_plan.rs` plans per-object NVIDIA DLSS Super Resolution: an object would use it only when its sprite needs more pixels than the top of the LOD ladder (render at the ladder cap, upscale up to 3x per axis), with hysteresis (enter above 1.15x, leave below 1.05x of the cap) and a budget of the 4 nearest objects. The planning logic is unit-tested, and a Streamline 2.14 backend (`--features dlss`, Windows + RTX, commands `dlss-info` and `dlss-selftest`) exists, but **neither is wired into scene mode yet** and `SrCfg` defaults to disabled. Scene mode currently magnifies a sprite beyond the cap with the plain bilinear sprite sampler.
+
+No scene-mode benchmark has been measured yet (12.6 is WIP): the optimisations above are described from the code, not from timings.
 
 ### 9.4 Settings (`impostor_gui.json`)
 
 `python / use_wsl / wsl_distro / python_wsl` (how to start Python), `ckpt, weights (ema / raw), precision (fp16 / fp32), k (3 / 6)`, `opt_level` (TensorRT 0-5, default 5), `workspace_mb` (4096), `cache_dir, data_root, calib_dir, engines_dir`,
-`use_graph`, `smooth`, `auto_tile / tile`, `wanted_res`, `dynamic_res / dynamic_min`, `scene_scale` (internal render scale as a fraction of the window), `scene_file`, `vsync` (off by default so the scene is not capped at the monitor refresh; takes effect on restart).
+`use_graph`, `smooth`, `auto_tile / tile`, `wanted_res`, `dynamic_res / dynamic_min`, `scene_scale` (internal render scale as a fraction of the window, default 0.6, at most 1920 x 1080), `scene_file`, `vsync` (off by default so the scene is not capped at the monitor refresh; takes effect on restart).
 Saved values override defaults key by key, so new settings appear with sensible defaults in old files.
 
 ### 9.5 Source layout
@@ -889,9 +943,10 @@ Saved values override defaults key by key, so new settings appear with sensible 
 | `gui.rs`, `gui/scene_ui.rs` | the egui application. The **GPU session lives on the UI thread** (CUDA context + CUDA graph); Python, TensorRT builds and file dialogs run on worker threads and report through channels |
 | `prep.rs` | everything between a checkpoint and an engine: running helper Python (native or WSL), the engine cache and its staleness stamps, the background export + build job with log / progress / cancel |
 | `settings.rs` | `Paths::detect()` (finds the crate by looking for `tools/export_onnx.py`; the project root is its parent) and the persisted `Settings` |
-| `session.rs` | one model + one asset + camera / display state + frame pipelining; knows nothing about windows. Also scene-mode glue (`MAX_RESIDENT = 8`, LOD ladder) |
+| `session.rs` | one model + one asset + camera / display state + frame pipelining; knows nothing about windows. Also scene-mode glue (`MAX_RESIDENT = 8`, LOD ladder, `render_scene_on_demand`, populate) |
 | `viewer.rs` | the lightweight `impostor_trt run` window (winit + softbuffer) |
-| `scene.rs`, `pipeline/scene_gpu.rs` | scene world (objects, lights, player, collision, picking, per-frame draw planning) and its GPU side |
+| `scene.rs`, `pipeline/scene_gpu.rs` | scene world (objects, lights, player, collision, picking, per-frame draw planning, sprite cache, pass budget) and its GPU side (resident assets, sprite slots, passes, compositing). See 9.3.1 |
+| `sr_plan.rs`, `dlss/` | per-object DLSS Super Resolution planning and the optional Streamline backend (`--features dlss`); **work in progress**, not yet wired into scene mode |
 
 ---
 
@@ -935,6 +990,7 @@ D2H copy into the pinned slot (2 slots, double-buffered)  ──►  the window 
 * **Memory.** All device buffers are allocated **once**, sized for the largest asset (`max_views` = the maximum over the cache) and the largest target resolution, so an asset or resolution switch never invalidates the graph. The output buffer holds up to `3 * 2 * 1024 * 1024` pixels.
 * **Graph lifecycle.** The first frame runs eagerly (TensorRT initialises lazily on its first enqueue), then the stream is captured (`THREAD_LOCAL` capture mode). The graph is re-captured when the target resolution, hole-closing iterations (2 to 16) or display layout change (a few ms), and after scene mode re-binds a dynamic engine's shapes.
 * **Timing.** Each slot records start / end / done events; the GPU time shown in the title is `elapsed(start, end)`.
+* **Scene mode** does not use this graph: its frames are issued eagerly (one warp + network pass per stale object, then one composite per object), and only when something changed. See 9.3.1.
 
 ### 10.3 The CUDA kernels (`src/kernels.cu`)
 
@@ -950,6 +1006,7 @@ NVRTC compiles the file at start-up for the GPU's own `compute_<major><minor>`, 
 | `k_warp` | `Wt*Wt` | backward sampling, visibility, all 13 + 5 feature channels |
 | `k_compose` | 16x16 tiles over the output | panels, heat-maps, upscaling |
 | `k_scene_base`, `k_sprite`, `k_scene_present` | per screen pixel / per object rectangle | scene mode: analytic sky / checker floor / light cubes, z-buffered alpha-weighted compositing of each neural sprite with Lambert lighting from the network normals, float to packed RGB |
+| `k_copy_u16` | 1-D | scene mode: copies an object's fp16 network output (rgb, normal, alpha, depth) into its sprite slot, so later frames can re-composite it without running the network (9.3.1) |
 
 ### 10.4 The TensorRT shim (`csrc/trt_shim.cpp`, `src/trt.rs`)
 
@@ -1106,162 +1163,4 @@ Settings stored in both checkpoints (identical except where noted):
 | Output folder (both runs) | `runs/t1_s50k_a60` |
 | Training hardware / software | RTX 5070 Laptop GPU (sm_120, 8 GiB), WSL2, Python 3.14, PyTorch 2.15.0+cu132 (CUDA 13.2 build), Triton 3.9 |
 | Runtime hardware / software (Windows) | same GPU, driver 610.74 (CUDA UMD 13.3), Python 3.14.3, PyTorch 2.12.0+cu132, `rustc` / `cargo` 1.99.1, CUDA 12.8 (as reported by the environment check), TensorRT 10.16.1 (from the engine metadata) |
-| Git commit | `09b94e977693207a0009dae8bb32d629551ed362` (recorded when the runtime benchmark was run; the training runs may predate it) |
-
-### 12.2 Quality on held-out assets (EMA weights, K = 3, full-frame validation)
-
-**Model 1, `s50k_a60_r2`: final log row (`train_step` 50000), the last validation of the run**
-
-| Metric | Value |
-|---|---|
-| `val_psnr_fg` (foreground PSNR, the selection metric) | **26.03 dB** |
-| `val_psnr` (full composited image) | 33.02 dB |
-| `val_iou` (alpha vs mask) | 0.976 |
-| `val_depth_l1` | 0.0087 R |
-| `val_normal_deg` | 3.87 deg |
-| `val_blend_psnr_fg` (non-learned warp-blend baseline on the same views) | 21.95 dB |
-| Gain of the network over the warp-blend baseline (`psnr_fg`) | +4.09 dB |
-
-**Both checkpoints**
-
-| Model | Checkpoint | Steps | Params | Best `val_psnr_fg` during training | `val_psnr_fg` at step 50,000 |
-|---|---|---|---|---|---|
-| Baseline: warp blend (non-learned) | n/a | n/a | n/a | n/a | 21.95 dB |
-| Baseline: nearest source (non-learned) | n/a | n/a | n/a | n/a | WIP |
-| Model 1: Impostor (multires) | `s50k_a60_r2.pt` | 50,000 | 0.42 M | 26.49 dB | 26.03 dB |
-| Model 2: Texture + Geometry (multires) | `u_s50k_a60_r1.pt` | 50,000 | 0.92 M | 25.56 dB | WIP |
-| Model 3: Signature | work in progress | | 49.77 M | | |
-
-**How to read the two PSNR columns.** The `best` stored in a checkpoint (and shown as `best_val_psnr` in the engine metadata and the GUI) is the **best value seen at any validation during the run**.
-Both checkpoints are at `step = 50000` while `best` differs from the final validation (Model 1: 26.49 vs 26.03), which is consistent with these being the **final-step weights, not the best-step weights**.
-So 26.49 / 25.56 dB overstate the quality of the stored weights by the drift since the best step. Use the step-50,000 values when comparing; Model 2's step-50,000 row is WIP.
-The baseline comes from the Model 1 run's validation; Model 2 used the same split and seed (0), so the same held-out views, which its own log will confirm (WIP).
-
-**Final training-loss terms, Model 1 (log row at step 50,000, window mean)**
-
-| `loss` | `comp` | `fg` | `alpha` | `depth` | `normal` | `grad` | `lpips` | `lr` |
-|---|---|---|---|---|---|---|---|---|
-| 0.0917 | 0.00615 | 0.0204 | 0.0569 | 0.0117 | 0.0345 | 0.0109 | 0.0203 | 4.0e-6 |
-
-The final `lr` of 4e-6 is the cosine schedule's floor (2% of 2e-4). These are multires training losses (random target resolutions with tight crops), so they are not directly comparable to the full-frame validation numbers above.
-
-### 12.3 Generalisation gap and three-model comparison
-
-**Work in progress.** A like-for-like comparison of the three models (and train-versus-held-out gaps) is planned as part of the dedicated benchmark section (12.8). Model 3 is not trained yet.
-
-| Model | Train metric | Held-out metric | Gap |
-|---|---|---|---|
-| Model 1 | WIP | 26.03 dB (`psnr_fg`, step 50,000) | WIP |
-| Model 2 | WIP | WIP | WIP |
-| Model 3 | WIP | WIP | WIP |
-
-### 12.4 Signature diagnostics (Model 3), work in progress
-
-No signature model has been trained to completion yet, so there are no diagnostics. Planned measurements (see 6.3 and 6.5): `sig_div` and `material` over training, baked-signature decode versus encode-then-decode, signature swap and interpolation, and the held-out gap.
-
-### 12.5 Training cost
-
-**Real training run, Model 1 (`s50k_a60_r2`), from the final log row:** 161.0 img/s, peak VRAM 2.80 GB, **2,551.6 s (about 42.5 min) for 50,000 steps**
-(the log's `time_s` column; 50,000 steps x batch 8 / 161 img/s agrees). Multires with random target resolutions, so it is faster than the fixed-256 bench below. Model 2's real-run speed: WIP.
-
-**`--mode bench`, all three architectures.** Same settings: batch 8, K = 3, 256 px, bf16 autocast, `--compile`, WSL2, RTX 5070 Laptop GPU, PyTorch 2.15.0+cu132. Bench uses **synthetic data** and a fixed 256 px target (no multires), so `--data_mode` has no effect;
-run A used `--data_mode gpuzstd` and run B did not, which makes them two repeat measurements and gives a feel for run-to-run noise.
-
-| Model | Params (breakdown) | Run | Train step | Samples/s | Peak VRAM | Phase breakdown (ms) |
-|---|---|---|---|---|---|---|
-| 1 Impostor | 0.42 M | A | 54 ms | 147.7 | 2.16 GiB | warp 5.4, forward 15.6, loss 2.5, backward 33.5, optim 0.3 |
-| 1 Impostor | | B | 54 ms | 147.0 | 2.16 GiB | warp 6.1, forward 15.4, loss 1.7, backward 33.6, optim 0.3 |
-| 2 Texture + Geometry | 0.92 M (encoder 0.35, view + cond 0.15, texture 0.21, geometry 0.21) | A | 74 ms | 108.2 | 2.41 GiB | warp 5.4, forward 26.1, loss 1.8, backward 43.4, optim 0.5 |
-| 2 Texture + Geometry | | B | 73 ms | 109.8 | 2.41 GiB | warp 6.2, forward 25.8, loss 2.6, backward 44.2, optim 0.4 |
-| 3 Signature (WIP) | 49.77 M (encoder 9.23, texture 19.97, geometry 20.12, upscaler 0.45) | A | 63 ms | 126.2 | 1.73 GiB | inputs 0.5, forward 22.1, loss 2.4, backward 39.3, optim 4.6 |
-| 3 Signature (WIP) | | B | 64 ms | 124.1 | 1.73 GiB | inputs 0.5, forward 22.2, loss 2.4, backward 41.5, optim 4.7 |
-
-The parameter counts and breakdowns match the hand-derived values in 5.1 to 5.3. Observations: Model 3 has about 50 times the parameters of Model 2 but a cheaper training step and the lowest VRAM, because it has no warp and its decoders run at 64 px;
-its optimiser step is about 10x longer (4.6 ms vs 0.3 to 0.5 ms) because of the parameter count.
-
-**Inference in PyTorch eager (batch 1, bf16).** These are **not** the deployed numbers: the Rust + TensorRT engine is much faster (12.6).
-
-| Model | Run A | Run B |
-|---|---|---|
-| 1 Impostor | warp 2.9 + net 6.5 = 9.4 ms | warp 3.7 + net 4.5 = 8.2 ms |
-| 2 Texture + Geometry | warp 2.6 + net 7.0 = 9.6 ms | warp 2.8 + net 8.1 = 10.8 ms |
-| 3 Signature (WIP) | encode 3 views 2.5 ms (once per asset), decode one view 10.3 ms | encode 3.1 ms, decode 11.2 ms |
-
-The benches' own budget line is 20 ms per frame. Eager timings at batch 1 are launch-bound and noisy (about +-1 ms between runs above), so treat differences smaller than that as noise.
-
-### 12.6 Runtime (Rust + TensorRT)
-
-Measured with `impostor_trt bench` on the Impostor model (Model 1) as a dynamic-resolution fp16 engine. The `check` parity run, Model 2 and scene-mode numbers are work in progress. Build times are from the engine metadata (RTX 5070 Laptop GPU, TensorRT 10.16.1, optimisation level 5):
-
-| Engine | Precision | Resolution | Wall fps | GPU ms / frame | `clear / splat / close / warp / network / compose` (ms) | Engine build time | `check` PSNR |
-|---|---|---|---|---|---|---|---|
-| Impostor (`s50k_a60_r2`), dynamic engine, run at 256 px | fp16 | 32 to 256 (256 shown) | 404 (rgb panel) | 2.25 | see below | 17 s | WIP |
-| Texture + Geometry (`u_s50k_a60_r1`), static | fp16 | 256 | WIP | WIP | WIP | 33 s | WIP |
-| Scene (N objects) | fp16 | LOD | WIP | WIP | | | |
-| Model 3 (signature) | | | work in progress, no runtime | | | | |
-
-**`impostor_trt bench`, Model 1** (`ema_k3_fp16_rdyn.engine`: EMA weights, fp16, K = 3, FOV 54.8 deg, dynamic 32 to 256 px, depth taken from the warp; asset `asset17`, 118 views, a held-out validation asset; CUDA graph on; 256 px target, 256 px source).
-The asset loaded in 446 ms. The model was exported with the multires target list 256 / 32 to 248 in steps of 8.
-
-| Layout | Window size | Wall ms / frame | Wall fps | GPU ms / frame |
-|---|---|---|---|---|
-| rgb, neural | 768 x 768 | 2.477 | 404 | 2.249 |
-| rgb + normals, neural | 1536 x 768 | 2.685 | 372 | 2.290 |
-| rgb + normals + depth, neural | 2304 x 768 | 2.938 | 340 | 2.378 |
-| rgb + normals, error view | 2304 x 1536 | 3.602 | 278 | 2.546 |
-
-Per-stage GPU time (eager launches, rgb / neural, 200-frame mean; graph replay removes the launch gaps, so wall and GPU times above are lower):
-
-| Stage | ms | Share |
-|---|---|---|
-| clear | 0.009 | 0.4% |
-| splat | 0.016 | 0.7% |
-| close | 0.019 | 0.8% |
-| warp | 0.040 | 1.6% |
-| network (TensorRT) | 2.301 | 94.7% |
-| compose | 0.046 | 1.9% |
-| **total** | **2.431** | |
-
-**Reading the numbers.** The TensorRT network is 95% of the frame; the whole CUDA warp (clear + splat + close + warp) costs 0.084 ms. For comparison with the PyTorch eager inference in 12.5 (warp 2.9 to 3.7 ms + network 4.5 to 6.5 ms = 8.2 to 9.4 ms per frame):
-the full frame here is about 3.3 to 3.8 times faster (2.48 ms wall, which also includes the panel composition and the pipelined read-back), the warp stage alone roughly 35 to 45 times faster, and the network about 2 to 3 times faster.
-The PyTorch figures were measured on a different software stack (WSL2, PyTorch 2.15) and without the compose stage, so treat the ratios as indicative. Larger windows and the error view cost mostly in compose and read-back (GPU time rises only 2.25 to 2.55 ms).
-
-### 12.7 Figures and qualitative results
-
-Work in progress (figures will be added). Planned sources: validation montages in `runs/t1_s50k_a60/samples/stepNNNNNN.png` (rows: ground truth, prediction, nearest, blend, predicted normals, ground-truth normals), GUI error views, orbit sequences of held-out assets.
-**Caution:** both current runs used the same `--out_dir`, so the Model 2 run's montages overwrote Model 1's at the same step numbers; only the last writer's images survive for each step. Regenerate Model 1's from its checkpoint or use the GUI.
-Signature interpolation figures: work in progress.
-
-### 12.8 Dedicated benchmark section (work in progress)
-
-A proper, reproducible benchmark is planned. It will replace the single-run numbers above and is expected to cover:
-
-* a like-for-like comparison of the three models on identical held-out views, against the non-learned nearest-source and warp-blend baselines;
-* multiple seeds and, because only three assets are held out, several train / validation splits, with confidence intervals;
-* per-asset results and the train-versus-held-out generalisation gap;
-* ablations for the signature model (`--w_material`, `--signature_dim`, `--low_res`, K) and its signature swap / interpolation tests (6.5);
-* training cost under a fixed protocol (data mode, CUDA graph, multires) and runtime cost of every supported engine (static, dynamic, scene mode), with `check` parity results;
-* the software and hardware versions and the git commit for every table.
-
----
-
-## 13. Status, limitations and repository hygiene
-
-**Working today (all components are still being improved)**
-
-* Data generation, calibration, the three loading modes and the `.gzc` cache (converter self-checks and the training-time bit-exactness test).
-* Training of Models 1 and 2 with the shared pipeline (Model 3's training script exists and benchmarks, but its training is work in progress); Models 1 and 2 have been exported and built into TensorRT engines on an RTX 5070 Laptop GPU with TensorRT 10.16.1 (the engine metadata records the build), including a dynamic-resolution engine.
-
-**Known limitations**
-
-* **Model 3 (signature) is work in progress**: no trained checkpoint yet, no runtime besides PyTorch (6.6), no diagnostics yet.
-* The runtime's own notes (`impostor_trt/README.md`, `DYNAMIC_RESOLUTION.md`) were written before the first GPU run and still carry "not executed on a GPU" disclaimers. The existing engines show the build path works; **run `check` after any change** rather than relying on those notes.
-* Scene mode: no shadows, billboard approximation for far objects, collision cylinders.
-* `render_rotation.py` and `diagnose_render.py` are stale (5.9).
-* TensorRT engines are tied to the GPU and TensorRT version.
-* The scripts' default `--data_root` points at `renders\`, not `assets2\` (7.3).
-
-**Work in progress / roadmap**
-
-* Signature model (Model 3, primary direction): complete training, evaluation, diagnostics (`sig_div`, `material`, bake-versus-encode consistency, signature swap and interpolation) and the inference side (baked-signature runtime, 6.6).
-* Dedicated benchmark section (12.8), three-model comparison and generalisatio
+| Git commit | `09b

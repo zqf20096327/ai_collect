@@ -2,6 +2,10 @@
 
 <img src="assets/logo.png" alt="PEBBLE-AGENT" width="720">
 
+<p>
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a>
+</p>
+
 **A light, extensible desktop AI agent with tools, skills, MCP servers, a self-maintained code knowledge base, and cross-session memory.**
 
 <p>
@@ -30,9 +34,27 @@
 > - **macOS:** Verified and running cleanly in **Web UI mode** (`start_backend.sh` + Vite frontend). Desktop shell bundling is currently Windows-only because sidecar management relies on Win32 APIs.
 > - **Linux:** Uses the same Python + Node Web UI workflow (untested).
 
+---
+
+## Changelog
+
+**Current Version: `v1.4.8`** — View full release notes in [CHANGELOG.md](CHANGELOG.md).
+
+`v1.4.8` fixes **MCP session persistence visibility on restart** (`cli/src/mcp.rs`) by resolving Pebble's active project via `project.list` whenever `pebble_run_task` omits `cwd` (instead of inheriting the MCP host's binary directory), so conversations initiated from external agents stay visible in the desktop sidebar after restart—and updates the Windows NSIS installer/uninstaller hooks (`hooks.nsh`) to stop running `pebble.exe` MCP processes cleanly before overwriting files during upgrades.
+
+<details>
+<summary>Previous release summary (<code>v1.4.7</code>)</summary>
+
+`v1.4.7` makes **MCP single-session continuity** the default (`cli/src/mcp.rs`, `cli/src/ops.rs`): `pebble_run_task` automatically remembers and resumes the active Pebble session across turns when external agents omit `session_id` (falling back to creating a new one if deleted or busy), and exposes a `new_session: true` parameter only when an isolated fresh conversation is genuinely needed or explicitly requested—while keeping CLI `pebble run` invocations isolated per run unless `-s/--session` is passed. Also fixes CI `ruff` linting and adds automatic `pebble.exe` builds on fresh checkouts in `tests/test_cli_e2e.py`.
+
+</details>
+
+---
+
 ## Features
 
 - **Code Knowledge Base (CKB).** The agent indexes your repository into a chaptered knowledge base, verifies it against the source, and keeps it in sync as the project evolves.
+- **External agent orchestration (CLI & MCP Server).** Ships with a lightweight standalone `pebble.exe` (~517 KB) so other AI clients (Claude Desktop, Claude Code, DSH, Codex, Antigravity, etc.), scripts, and automation workflows can delegate tasks to Pebble Agent. Supports both a console CLI (`pebble run --cwd ... --permission-mode read-only|auto --json|--stream-json`, `daemon`, `sessions`, `path-install`) and a standard MCP stdio server (`pebble mcp`) exposing 7 self-describing tools (`pebble_run_task`, `pebble_status`, `pebble_list_agents`, `pebble_list_models`, `pebble_list_sessions`, `pebble_get_session`, `pebble_interrupt_session`) — automatically attaching to an open Pebble desktop window for live UI visibility and built-in browser access, or spawning the backend headlessly when the app is closed.
 - **Cross-session experience ledger.** Corrections, constraints, and preferences you express during work become evidence-backed entries in a local SQLite ledger. Later turns recall the relevant ones by full-text relevance plus tool and path context, and superseded entries are retired automatically. Capture and recall run on rules, not extra model calls.
 - **Snapshot & rollback.** Every write is snapshotted before it happens; diffs are tracked per file, and you can roll back a single file or an entire change set — with an undo for the rollback itself.
 - **Permission & audit system.** Three permission modes (manual, auto, read-only), rule sets with `tool:pattern` matching, a path whitelist, fail-closed checks, and a tamper-evident audit log (chained checksums) for every sensitive operation.

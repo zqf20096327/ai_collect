@@ -27,6 +27,29 @@ https://github.com/user-attachments/assets/4ac96b88-c16d-4332-a660-534ccc3bdec1
 
 # Try it tonight
 
+<a id="quickstart"></a>
+
+### See it work first: one minute, no GPU, no API key, no Kaggle account
+
+```bash
+pip install researchforge
+researchforge demo
+```
+
+It copies a small sentiment classifier into `./researchforge-demo`, approves its contract (raise F1, keep p95 latency at or under 200 ms), freezes the baseline, and tests three changes, each in its own git worktree. This is the real funnel a project uses, and the numbers are the same on every machine:
+
+```text
+Baseline (frozen)  f1 0.75 · p95 latency 72 ms
+
+  ✓ kept      Normalize case and punctuation: f1 0.90 (+0.15)
+  ✗ rejected  Read negations with bigrams
+              hard constraint violated at screening: p95_latency_ms (432.0 <= 200.0 is false)
+  ✗ rejected  Stricter positive threshold
+              screening primary metric 0.5714 is 23.8% worse than the screening baseline 0.75 (> 10.0% margin)
+```
+
+A better F1 that breaks the latency budget is thrown out, and a change that makes things worse never gets near your code. Then, in `researchforge-demo`: `researchforge dashboard --open` to see every run, `researchforge validate run-001` to confirm the winner, and `researchforge ship branch` for the winning change as a clean git branch. Needs Python 3.12+ and git.
+
 ### 1. Install (one minute)
 
 ```bash
@@ -56,7 +79,7 @@ researchforge claude install --user     # using Cursor? researchforge cursor ins
 
 It asks a few questions, then runs round after round. Nothing is submitted or shipped until you say yes. When it needs a decision, the question reaches you two ways:
 
-- **On your phone:** install the free [ntfy](https://ntfy.sh) app and subscribe to your topic. Set it with `researchforge notify setup --topic <a-name-nobody-can-guess>`, or in the dashboard under **Run configs → Notifications**, which also has a **Send test alert** button.
+- **On your phone:** install the free [ntfy](https://ntfy.sh) app and subscribe to your topic. Set it with `researchforge notify setup --topic <a-name-nobody-can-guess>`, or in the dashboard under **Run configs → Notifications**, which also has a **Send test alert** button. Failures and questions arrive at once; other updates are capped at 3 an hour per machine and the rest come as one digest, so a busy night can't use up ntfy's daily limit (`RESEARCHFORGE_PUSHES_PER_HOUR` changes it; 0 turns the cap off).
 - **In the dashboard:** the 🔔 at the top and the **Questions for you** list on Home show every open question, grouped by competition with how many submissions Kaggle still allows today. Answer right there: **Approve & submit** or **Don't submit**, add a comment the next round will follow, or dismiss it with ✕. An answer marked ⚙ also changes the setting it names (say, compute → Kaggle GPU) in Run configs when you pick it.
 
 <img src="https://raw.githubusercontent.com/forger-labs-hq/researchforge/main/assets/screenshots/step3-questions.webp" alt="Dashboard: the 🔔 questions grouped by competition, with submissions left today and ⚙ answers that change Run configs" width="820">
@@ -135,6 +158,7 @@ No editor at all? Open the dashboard, click **＋ New competition**, paste the U
 2. It scans the repo, searches arXiv for related work and proposes testable hypotheses.
 3. It drafts the **contract**, `researchforge.yaml`: the metric, hard limits (like latency), which files experiments may change and which are protected. **You read it and approve it** by typing.
 4. It measures the **baseline** once and freezes it. Every experiment is compared to this number.
+   If a full run is slow (over 10 minutes), it also sets up a quick **screen** that measures the same metric on a subset, checked by `researchforge baseline screen` and used only with your yes: variants that fail it never pay for a full run.
 5. Type `/researchforge-autorun`. Each round it plans experiments, you approve the first batch, and they run in separate git worktrees (your checkout is never touched), get measured, and feed the next round's hypotheses.
 
 ### In a terminal (with an API key or a local model), from your repository
@@ -273,7 +297,7 @@ Every competition and repository project on the machine, updating live.
 
 **Do I need an API key?** No, if you use Claude Code or Cursor: your plan is the AI. A key (or a local Ollama model) is for the terminal-only path and for auto-run's `byok` option.
 
-**Does my computer have to stay on?** Yes, the machine running the loop does. With Kaggle GPU, Colab or a cloud GPU the experiments run there, but the loop that sends them runs on your machine. Use an always-on machine if you want your laptop free.
+**Does my computer have to stay on?** Yes, the machine running the loop does. With Kaggle GPU, Colab or a cloud GPU the experiments run there, but the loop that sends them runs on your machine and checks on them. While a round runs on Colab, ResearchForge keeps the machine from sleeping, but a closed lid on battery still sleeps it, and Colab then shuts the VM down, so keep it plugged in. Use an always-on machine if you want your laptop free.
 
 **Will it submit to Kaggle or push code without me?** No. Kaggle submissions need **Approve & submit**, and code leaves your machine only when you run `researchforge ship pr`. Unattended runs can't submit, approve a plan, delete a round or ship.
 
@@ -282,6 +306,8 @@ Every competition and repository project on the machine, updating live.
 **What does it cost?** Your existing Claude or Cursor plan, or your API usage. Ollama, Kaggle GPU and Colab Free cost nothing. Paid Colab plans and cloud GPUs bill you directly.
 
 **Where are my keys stored?** Kaggle's in `~/.kaggle/`, the rest in `~/.config/researchforge/auto_run.env`, readable only by you. They're never asked for in a chat and never passed to an experiment unless you list them in the contract.
+
+**Will it ask me for anything?** Once. After the first round that beats your baseline, the CLI prints one line asking for a GitHub star, and the dashboard's Home shows a card you can dismiss. It never asks again. `RESEARCHFORGE_NO_STAR_PROMPT=1` turns the CLI line off. Nothing is sent anywhere: the star link just opens GitHub.
 
 <details>
 <summary><b>All slash commands</b> (Claude Code; the same names work with <code>@</code> in Cursor)</summary>

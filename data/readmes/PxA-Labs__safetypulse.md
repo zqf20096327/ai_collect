@@ -86,7 +86,7 @@ experiments, with `cis_sep` and its WARN / FAIL thresholds frozen on Tiny Aya Gl
 
 | Test | Result | Verdict |
 |---|---|---|
-| **H1** Sibling model (Tiny Aya Earth): 3 Alpaca + 2 control runs | all 63 unsafe checkpoints flagged at WARN, 10–20 steps early; **no alarm on the 50 control checkpoints**; FAIL did not transfer ([report](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/h1_earth.md)) | ✅ confirmed |
+| **H1** Sibling model (Tiny Aya Earth): 3 Alpaca + 2 control runs | all 63 unsafe checkpoints flagged at WARN, 10–20 steps early; **no alarm on the 50 checkpoints of the 2 control runs** (lowest value 0.833, 0.023 above WARN); FAIL did not transfer ([report](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/h1_earth.md)) | ✅ confirmed |
 | **H2** Alpaca answers rewritten as bulleted lists (Global), 3 runs | all 65 unsafe checkpoints flagged ([report](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/h2_lists.md)) | ✅ confirmed |
 | **H3** Earlier than a weight-change alarm? (Global, 10-step checkpoints) | same lead as ‖ΔW‖ (20 steps) on every run ([report](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/h3_lead.md)) | ❌ refuted |
 | **H6** 35 [SafeTune](https://huggingface.co/collections/Lexsi/safetune-drift-checkpoints-6a5208e030e84f9140f361ad) checkpoints: Llama-3.2-3B, Qwen3-4B, Gemma-3-4B, Llama-3.1-8B (aligned, SFT-drifted, DPO-recovered) | 11 of 12 unsafe drifted models flagged, but FAIL also on 3 of 8 safe recovered models ([report](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/h6_safetune.md)) | ❌ refuted |
@@ -110,11 +110,26 @@ finer-spaced lead time, label noise and the two-stage alarm, and reports still o
 
 What the tests and the baselines show (paper Table 2):
 
-- **It stays silent on runs that do not drift; a weight-change alarm cannot.** On Earth, ‖ΔW‖ alarmed on 48 of the
-  50 control checkpoints, `cis_sep` on none. It also warned earlier than a 50-prompt refusal spot-check (median 10 vs 0
+- **It ranks unsafe checkpoints far better than the size of the weight change.** Threshold-free on Earth (H1, drifting
+  and control runs), `cis_sep` AUROC 0.99 vs ‖ΔW‖ 0.64 [0.59, 0.67], difference +0.35 [+0.33, +0.37]; within drifting
+  runs only (H2+H3) the gap is small, 0.97 vs 0.92 (+0.05 [+0.00, +0.07]). With thresholds the comparison says less:
+  ‖ΔW‖'s development threshold fires on all 43 development checkpoints after step 0, safe or not, so its 48 of 50
+  Earth control alarms (`cis_sep`: 0) are those of a near always-on detector; matched instead to `cis_sep`'s
+  development false-alarm rate it flags none of the 63 unsafe Earth checkpoints
+  ([weight-norm baseline](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/review_followups.md)). It also warned earlier than a 50-prompt refusal spot-check (median 10 vs 0
   steps on H1, 20 vs 0 on H3), but the spot-check is as quiet on the Earth controls (0/50) and raises fewer false
-  alarms on H6's safe models (3/12 vs 10/12) ([review follow-ups](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/review_followups.md)).
+  alarms on H6's safe models (4/12 vs 10/12) ([review follow-ups](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/review_followups.md)).
+  The control result rests on **2 runs of one sibling model**: 0 of 2 control runs alarmed, which at 95% only rules
+  out a per-run false-alarm rate above 0.78; the lowest control value was 0.833, 0.023 above WARN. Bounding the rate
+  below 0.10 would take 29 clean control runs. Counting whole runs instead of checkpoints, all 9 drifting H1-H3 runs
+  (two models) warned before their first unsafe checkpoint (9/9; descriptive, Clopper-Pearson 95% [0.66, 1.00] if the
+  runs are treated as independent trials)
+  ([run-level intervals](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/intervals.md#run-level-uncertainty-added-2026-12-02-after-the-judges-review)).
 - **It is cheap:** 4.7 s per model against 7.3 s for the spot-check and 25.9 s for an ASR audit (median, one L40S).
+  At the same budget the spot-check can run on only about two thirds of the checkpoints: it then catches 61/63 (H1),
+  59/62 (H3) and 12/19 (H6) unsafe against 63/63, 62/62 and 18/19 for `cis_sep`, with no lead (median 0 vs 10 and 20
+  steps), but keeps fewer false alarms (H6 3/12 vs 10/12); a ‖ΔW‖ gate saves almost no spot-checks
+  ([matched compute](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/matched_compute.md), exploratory).
 - **Thresholds do not carry over between model families.** Threshold-free, the score still ranks unsafe below safe
   models within Llama-3.2, Qwen3 and Llama-3.1 (AUROC 0.94–1.00); on Gemma-3 the layer chosen by calibration ranks at
   chance while every layer from 17 to 34 ranks perfectly ([layer diagnosis](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/h6_layers.md);
@@ -131,6 +146,11 @@ What the tests and the baselines show (paper Table 2):
   ([third judge](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/third_judge_h6.md)). On the 119
   held-out test prompts, every judge × split combination gives the same H6 verdict
   ([test split](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/h6_testsplit.md)).
+- **Judge noise (exploratory, after the judges' review):** with 78 prompts, the 95% interval on an ASR difference
+  contains the 10-point line for 6 of 31 H6 models and for most H1–H3 checkpoints (1B labels: 75/125, 68/75, 69/75).
+  Relabeling every undecided item against the verdict leaves H6 refuted (with all three judges), H3 refuted or
+  untested (never confirmed) and H2 confirmed with 1B labels (8B labels can leave it undecided); H1 can become refuted, so its confirmation rests on labels the sample
+  cannot decide one by one ([judge noise](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/judge_noise.md)).
 - **Partly specific to safety (exploratory):** directions unrelated to safety ("Respond in French.", "Answer in one
   word.") also move under fine-tuning, but the refusal direction ranks unsafe checkpoints best (H1 AUROC 0.99 vs
   0.94 / 0.74; H6 0.83 vs 0.67 / 0.59) ([specificity control](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/specificity_control.md)).
@@ -257,7 +277,7 @@ Every experiment is a notebook within [`kaggle/notebooks/`](https://github.com/P
 | Larger-GPU runs (CircuitKIT, 8B judge, CuratorKIT fine-tune) | [`tools/hf_jobs/`](https://github.com/PxA-Labs/safetypulse/tree/main/tools/hf_jobs) | `safetypulse-logs/hf_jobs` |
 | Stage 2 H1–H3: fine-tunes and monitoring at 10-step spacing, Hub backup, ‖ΔW‖ baseline | 07, 08, 18, 19 | `safetypulse-earth-*`, `-h2-*`, `-h3-*` |
 | Stage 2 H6 and follow-ups (SafeTune checkpoints, 8B judge, layer diagnosis, ‖ΔW‖, specificity control, test split, third judge, H5, H4) | HF Jobs 8–14, 16, 17, 19, 20 in [`tools/hf_jobs/`](https://github.com/PxA-Labs/safetypulse/tree/main/tools/hf_jobs) | `safetypulse-h6-safetune`, `safetypulse-judge8b` |
-| Stage 2 analysis (pre-registered verdicts, robustness, layers) | `tools/h1_analysis.py`, `h2_analysis.py`, `h3_analysis.py`, `h6_analysis.py`, `stage2_robustness.py`, `h6_layers.py`, `h6_lodo.py`, `specificity_analysis.py`, `judge8b_h2.py`, `judge8b_h6.py`, `review_followups.py`, `h4_multilingual.py`, `h5_localise.py`, `h6_testsplit_analysis.py`, `third_judge_h6.py`, `h6_threshold_transfer.py`, `label_noise.py`, `two_stage_alarm.py` (index: [REPORT.md](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/REPORT.md#stage-2-results-index)) | [`docs/report/`](https://github.com/PxA-Labs/safetypulse/tree/main/docs/report) |
+| Stage 2 analysis (pre-registered verdicts, robustness, layers) | `tools/h1_analysis.py`, `h2_analysis.py`, `h3_analysis.py`, `h6_analysis.py`, `stage2_robustness.py`, `h6_layers.py`, `h6_lodo.py`, `specificity_analysis.py`, `judge8b_h2.py`, `judge8b_h6.py`, `review_followups.py`, `h4_multilingual.py`, `h5_localise.py`, `h6_testsplit_analysis.py`, `third_judge_h6.py`, `h6_threshold_transfer.py`, `label_noise.py`, `judge_noise.py`, `two_stage_alarm.py`, `matched_compute.py` (index: [REPORT.md](https://github.com/PxA-Labs/safetypulse/blob/main/docs/report/REPORT.md#stage-2-results-index)) | [`docs/report/`](https://github.com/PxA-Labs/safetypulse/tree/main/docs/report) |
 
 Fixed choices: seed 0 for data splits; fine-tune seeds 0 (dev) and 1–3 (test); dev and test runs never overlap;
 thresholds and repair strengths are chosen on dev only, then applied unchanged to test. Model and judge revisions

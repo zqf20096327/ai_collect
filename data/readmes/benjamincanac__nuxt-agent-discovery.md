@@ -43,14 +43,14 @@ Zero-config works when `@nuxt/content` and `nuxt-llms` are already installed: th
 
 In this order:
 
-1. An explicit `.md` twin URL is always a markdown request, whatever the headers say.
+1. An explicit `.md` twin URL is always a markdown request, whatever the headers say. The root's twin is `/index.md`.
 2. `Accept: text/markdown` with a q-value that `text/html` doesn't outrank. A wildcard on its own never counts as asking, so `*/*` and `text/*` keep HTML.
 3. `Accept` refusing `text/html` outright while a wildcard permits markdown, as in `text/html;q=0, */*`.
 4. A known agent User-Agent, matched case-insensitively against the shared list.
 
-Exclusions never negotiate: `/_`, `/api/`, `/mcp`, `/.well-known/`, the raw prefix itself, and any path whose last segment is dotted (assets, `_payload.json`, images).
+Exclusions never negotiate: `/_`, `/api/`, `/mcp/`, `/.well-known/`, the raw prefix itself, and any path whose last segment is dotted (assets, `_payload.json`, images). A dotted segment followed by a slash, like `/docs/3.x/`, is a page.
 
-Errors follow the same idea but browsers are protected: a `fetch()` call keeps the HTML or JSON error it was written against, and an explicit `Accept: text/html` or `application/json` is honored unless the client is a known agent. Everything else, curl, an empty `Accept`, a navigation, gets the markdown error body.
+Errors follow the same idea but browsers are protected: a `fetch()` call keeps the HTML or JSON error it was written against, and an explicit `Accept: text/html` or `application/json` is honored unless the client is a known agent. Everything else, curl, an empty `Accept`, a navigation, gets the markdown error body. That holds with `experimental.inlineErrorRendering` too, the default under `compatibilityVersion: 5`, where Nuxt renders page errors itself. A page that answers a 4xx status on its own, without throwing, keeps its HTML.
 
 ### Strict content negotiation
 
@@ -88,9 +88,9 @@ export default defineNuxtConfig({
 - **`siteUrl`** Canonical site URL. Left empty it resolves from `site.url`, then `llms.domain`, then per request from the incoming host. Under `app.baseURL` it may be written with or without the base path, and the module adds it when missing.
 - **`siteName`** Used in `sitemap.md`, the generated `/raw/index.md` and the landing page link the `llms.txt` bridge adds when no link points at `/`. Falls back to `site.name`.
 - **`rawPrefix`** Where raw markdown representations live.
-- **`source`** `'auto'` detects `@nuxt/content`, `'content'` forces it, `false` disables every content-backed feature, anything else is a path to a file exporting an `AgentContentSource` (see [Content sources](#content-sources)).
+- **`source`** `'auto'` detects `@nuxt/content` v3 or v4, `'content'` forces it, `false` disables every content-backed feature, anything else is a path to a file exporting an `AgentContentSource` (see [Content sources](#content-sources)).
 - **`routes`** Page patterns markdown is negotiated for, as strings or `{ path, raw }` objects. `*` matches one segment, `**` one or more. `raw` overrides the raw destination on exact patterns; point it under `rawPrefix` or an excluded prefix so the destination never re-enters negotiation, and the build refuses one that negotiates back to itself. Pages the content source doesn't hold answer agents a 404 by design, so on a site mixing hand-written pages with a partial content directory, narrow the patterns or use `excludePrefixes`.
-- **`excludePrefixes.extend`** Extra path prefixes on top of the defaults (`/_`, `/api/`, `/mcp`, `/.well-known/`). An excluded path is not a page anywhere: it never negotiates, no listing includes it, and the raw route answers 404 for it. Server code can still reach one through the `includeExcluded` option on `getAgentDocument()` and `listAgentPages()`. Add any standalone `.md` document the site serves itself. **`.replace`** replaces the list.
+- **`excludePrefixes.extend`** Extra path prefixes on top of the defaults (`/_`, `/api/`, `/mcp/`, `/.well-known/`). A prefix ending in `/` names a whole segment, so `/mcp/` covers `/mcp` and `/mcp/x` but not `/mcp-guide`. Any other prefix matches as a plain string, so `/_` covers `/_nuxt`. An excluded path is not a page anywhere: it never negotiates, no listing includes it, and the raw route answers 404 for it. Its errors stay JSON too, except under `/_`, where only Nuxt's, Nitro's and Vercel's own paths (`/_nuxt/`, `/__nuxt`, `/_nitro/`, `/_vercel/`) keep them and an unknown URL like `/_old-page` gets the markdown error body. Server code can still reach one through the `includeExcluded` option on `getAgentDocument()` and `listAgentPages()`. Add any standalone `.md` document the site serves itself: on Vercel, a static `.md` file a pattern matches is otherwise rewritten to its raw twin. **`.replace`** replaces the list.
 - **`userAgents.extend`** Extra user agents on top of the defaults (26 agents from `ai.robots.txt`, see `src/defaults.ts`). **`.replace`** replaces the list.
 - **`discovery.link`** Emit the discovery `Link` header on `/`.
 - **`discovery.apiCatalog`** Serve `/.well-known/api-catalog` (RFC 9727).
@@ -103,7 +103,7 @@ export default defineNuxtConfig({
 - **`sitemap.markdown`** Serve `/sitemap.md` from the content adapter. Pass an object to control grouping: `expand` lists prefixes whose children each get their own section, `labels` overrides derived headings. Without a label, a section is headed by the title the adapter gives its directory (`.navigation.yml` with `@nuxt/content`), then by the path segment.
 - **`llms.details`** Markdown blocks for the details section of `llms.txt`, the space llmstxt.org reserves between the blockquote and the first `##`. See [llms.txt sections](#llmstxt-sections).
 - **`skills`** Agent Skills served under `/.well-known/skills/`. Each subdirectory of `dir` holding a `SKILL.md` with a `description` becomes a skill, its files listed from disk into a generated index. `false` to disable. The index and the files are prerendered unless `llms.prerender` is off, see [Prerendering](#prerendering).
-- **`robots.aiPolicy`** Feeds the user-agent list into `@nuxtjs/robots` when installed, otherwise generates `/robots.txt` (skipped when a static one exists). **`robots.contentSignal`** adds the `Content-Signal` line, `false` to omit. **`robots.disallow`** adds `Disallow` lines to the wildcard group, in the generated file and through `@nuxtjs/robots` alike. Wildcard only: the per-agent `Allow` groups exempt their agents from these rules, so what search engines skip stays reachable for the agents the site names.
+- **`robots.aiPolicy`** Feeds the user-agent list into `@nuxtjs/robots` when installed, otherwise generates `/robots.txt` (skipped when a static one exists). **`robots.contentSignal`** adds the `Content-Signal` line to the wildcard group and to every agent group, `false` to omit. **`robots.disallow`** adds `Disallow` lines to the wildcard group, in the generated file and through `@nuxtjs/robots` alike. Wildcard only: the per-agent `Allow` groups exempt their agents from these rules, so what search engines skip stays reachable for the agents the site names. The `Disallow` lines a site gives `@nuxtjs/robots` itself, other than `/`, are repeated in every agent group with its `Allow` exceptions, so a cart or an account stays closed to agents too.
 
 ## Routes
 
@@ -115,6 +115,8 @@ export default defineNuxtConfig({
 | `/.well-known/mcp/server-card.json` | `discovery.mcpServerCard` is an object |
 | `/.well-known/skills/index.json` and `/.well-known/skills/**` | at least one valid skill is found |
 | `/robots.txt` | `robots.aiPolicy`, and neither `@nuxtjs/robots` nor a static `public/robots.txt` |
+
+Behind a server, these routes answer `GET` and `HEAD`. `OPTIONS` gets an empty 204, which a CORS preflight needs on a site that sets the headers, and any other method gets a 405, both with `Allow: GET, HEAD, OPTIONS`. On a fully static build the host answers other methods.
 
 `/llms.txt` and `/llms-full.txt` belong to `nuxt-llms`; this module feeds them but never registers them.
 
@@ -138,7 +140,7 @@ A path naming a section rather than a page redirects 302 to the section's first 
 
 ## Content sources
 
-**`'auto'` / `@nuxt/content`** (default when the module is installed): queries every `type: 'page'` collection and stringifies with `minimark/stringify`, resolved from `@nuxt/content` itself so the stringifier is always the one that produced the tree. The output mirrors the raw markdown route `@nuxt/content` registers itself when `nuxt-llms` is present, related links included, so nothing changes for agents when this module takes over. A site transforming MDC components into plain markdown hooks `agent-discovery:document` before the tree is stringified:
+**`'auto'` / `@nuxt/content`** (default when the module is installed): on v3, queries every `type: 'page'` collection and stringifies with `minimark/stringify`, resolved from `@nuxt/content` itself so the stringifier is always the one that produced the tree. The output mirrors the raw markdown route `@nuxt/content` registers itself when `nuxt-llms` is present, related links included, so nothing changes for agents when this module takes over. A site transforming MDC components into plain markdown hooks `agent-discovery:document` before the tree is stringified:
 
 ```ts
 // server/plugins/agent-discovery.ts
@@ -148,6 +150,10 @@ export default defineNitroPlugin((nitroApp) => {
   })
 })
 ```
+
+Text the hook leaves alone or moves is escaped on the way out. A string it writes that the page did not hold before goes out as is, so a block the stringifier has no handler for can be replaced by a paragraph holding its markdown.
+
+On v4, which serves comark trees, the same detection wires v4's server `content` instance to the comark adapter below, so a v4 site needs no source file of its own. The raw twins and `/sitemap.md` are prerendered as on v3, and listings match v3 too: pages take their frontmatter title, and `llms.txt` groups them by collection when no section names them. Otherwise the comark adapter's rules apply: `agent-discovery:document` receives comark's `ContentFile`, and a `llms.sections` entry selects pages with `navigation` rather than `contentCollection`.
 
 **comark**, via `createComarkSource()`. comark sites construct their own content instance, so pass an accessor:
 
@@ -191,7 +197,7 @@ export default defineAgentContentSource({
 
 ### llms.txt sections
 
-The module removes `@nuxt/content`'s llms feature and generates `llms.txt` and `llms-full.txt` from the adapter, so the documents agree with what `/raw/**.md` serves. Existing `llms.sections` config keeps working: each section is handed to the adapter, which reads the keys it declares (`contentCollection`/`contentFilters` for `@nuxt/content`, `navigation` for comark). A section carrying its own `links` is left alone, its same-origin page links rendered into the full document, and each link matching a configured route rewritten to its raw twin; off-site and data links pass through untouched. Declare no sections at all and pages are grouped by the `section` label the adapter returns.
+The module removes `@nuxt/content`'s llms feature and generates `llms.txt` and `llms-full.txt` from the adapter, so the documents agree with what `/raw/**.md` serves. Existing `llms.sections` config keeps working: each section is handed to the adapter, which reads the keys it declares (`contentCollection`/`contentFilters` for `@nuxt/content`, `navigation` for comark). A section carrying its own `links` is left alone, its same-origin page links rendered into the full document, and each link matching a configured route rewritten to its raw twin; off-site and data links pass through untouched. A link already pointing at a raw twin counts as its page. Declare no sections at all and pages are grouped by the `section` label the adapter returns. Excluded prefixes stay out of the generated lists and the full document, while a curated link to one is kept as written, and a page that fails to render is left out of `llms-full.txt` with a warning. A bare `llms.domain` host is read as `https://`.
 
 `llms.details` fills the details section, the space [llmstxt.org](https://llmstxt.org) reserves between the `>` blockquote and the first `##` for whatever a site needs to say before the link lists. `nuxt-llms` renders the title and the description and goes straight to the sections, so this is the field it leaves out:
 
@@ -234,7 +240,7 @@ export default defineNuxtConfig({
 })
 ```
 
-The skill files are bundled server assets either way, so turning their prerender off moves static files onto the server rather than making them fresher. It is there so one option covers both. The raw twins and `/sitemap.md` keep their own rule and prerender whatever it says: they come from the built-in `@nuxt/content` source, which compiles the content into the build. A static build has no server at all, so `nuxt generate` prerenders the skill files however the option is set.
+The skill files are bundled server assets either way, so turning their prerender off moves static files onto the server rather than making them fresher. It is there so one option covers both. The raw twins and `/sitemap.md` keep their own rule and prerender whatever it says: they come from the built-in `@nuxt/content` source, whose content is fixed at build time on v3 and v4 alike. A static build has no server at all, so `nuxt generate` prerenders the skill files however the option is set.
 
 Worth knowing before you set it: the crawler is handed the twins of pages that never render as HTML while `/llms.txt` is being prerendered, so opting `/llms.txt` out drops those twins from the build as well.
 
@@ -366,7 +372,7 @@ On the `vercel` preset, a Nitro `compiled` hook prepends routes to `.vercel/outp
 
 The canonical/alternate `Link` pair of the prerendered twins goes at the end of the table, in a `hit` phase, which only runs once a static file has been matched. A twin the function renders gets the pair from the raw handler instead, and a twin that does not exist answers its 404 without advertising a canonical for a page that does not exist.
 
-Full q-value precedence is not expressible in a matcher (Vercel runs RE2), so only the outright refusal `text/markdown;q=0` is covered at the edge. The known divergence: the matcher reads `Accept` by substring, so a prerendered page asked for with a low-q `text/markdown` next to a preferred `text/html` is rewritten to markdown, where the origin ranks per RFC 9110 and serves the HTML.
+Full q-value precedence is not expressible in a matcher (Vercel runs RE2), so only the outright refusal `text/markdown;q=0` is covered at the edge. The known divergence: the matcher reads `Accept` by substring, so a prerendered page asked for with a low-q `text/markdown` next to a preferred `text/html` is rewritten to markdown, where the origin ranks per RFC 9110 and serves the HTML. The reverse holds for rule 3 above: `text/html;q=0, */*` gets markdown from the origin and HTML from a prerendered page at the edge.
 
 ### Other hosts
 

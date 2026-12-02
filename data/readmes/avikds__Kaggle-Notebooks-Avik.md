@@ -1,5 +1,6 @@
 # Kaggle Notebooks
 
+- [Electrochemical Degradation, Anomaly Detection & Remaining Useful Life Prognostics in Energy Storage Cells](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/pinn-eis-liion-anomaly-rul-prognostics.ipynb)
 - [Multimodal Fusion of In-Process Sensor Telemetry, Infrared Thermography & Optical Macro-Imaging](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/multimodal-spot-weld-telemetry-imaging.ipynb)
 - [Jet Flavour Identification on LHC: Deep Attentive Architectures for Multi-Class Hadron Tagging](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/lhc-jet-flavour-tagging-transformer.ipynb)
 - [Constitutive Modeling for Structural Material Selection in Electric Vehicle Chassis Design](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/constitutive-modeling-material-selection.ipynb)
@@ -172,6 +173,7 @@
 
 # Competition Notebooks
 
+- [Employee Attrition Risk Modeling: A Multi-Paradigm Statistical, Dynamical, and Deep Tabular Framework](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/employee-attrition-psychometric-gbdt-deep-tabular.ipynb)
 - [Physics-Informed Neural Network Design Optimization of a Low-Friction Tilting-Pad Thrust Bearing](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/%20hydrodynamic-thrust-bearing-pinn-fvm-optimization.ipynb)
 - [Quantitative Granulometry from Surface Photographs: Scale-Calibrated Multi-Modal Learning for Soil Grain Size Distribution Prediction](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/wasserstein1-soil-granulometry-dual-scale-mil.ipynb)
 - [Quantifying the Marginal Predictive Value of External ERA5 Atmospheric and Soil Modalities in MESOGEOS HandoffLSTM](https://github.com/avikds/Kaggle-Notebooks-Avik/blob/main/era5-fire-weather-ablation-mesogeos-handoff-lstm.ipynb)

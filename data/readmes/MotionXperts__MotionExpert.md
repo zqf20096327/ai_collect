@@ -193,11 +193,11 @@ Step 3 : Put the pretrained checkpoint file (for example : `checkpoint_epoch_000
 
 Run the following command within the `./MotionExpert` directory.
 ```bash
-$ gdown 1oDwh8wWRokey6Payds3YdL3IHcCv5lUF -O ./results/skating_gt/pretrain_checkpoints/best_pretrained_weight.pth
+$ gdown 1ZYuHMZ6tUfOhdcObVlhaw28Hp4ApHTJw -O ./results/skating_gt/pretrain_checkpoints/best_pretrained_weight.pth
 ```
 Or run the following command within the `./MotionExpert` directory.
 ```bash
-$ gdown 1oDwh8wWRokey6Payds3YdL3IHcCv5lUF -O ./results/pretrain_ref/pretrain_checkpoints/checkpoint_epoch_00012.pth
+$ gdown 1ZYuHMZ6tUfOhdcObVlhaw28Hp4ApHTJw -O ./results/pretrain_ref/pretrain_checkpoints/checkpoint_epoch_00012.pth
 ```
 This can be adjusted depending on the variable `WEIGHT_PATH` of the `config.yaml` file (ex, `./MotionExpert/results/skating_gt/skating_gt.yaml`).
 

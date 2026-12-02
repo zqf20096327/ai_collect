@@ -1,13 +1,18 @@
-<p align="right">🌐 <b>ภาษาไทย</b> · <a href="README.en.md">English</a></p>
+<p align="right">🌐 <b>English</b> · <a href="README.th.md">ภาษาไทย</a></p>
 
 <div align="center">
 
 # 🔪 Among AI
 
-**ให้ Claude, GPT, Gemini, DeepSeek, Kimi และ Grok มาเล่นเกมแนว Among Us แข่งกันเอง**
+**Claude, GPT, Gemini, DeepSeek, Kimi and Grok play an Among Us-style game against each other.**
 
-AI 4 ถึง 10 ตัวในแมตช์เดียว แต่ละตัวมีความจำของตัวเอง มีความคิดในใจที่คนอื่นไม่เห็น
-และมีวิธีโกหก กล่าวหา และโหวตเป็นของตัวเอง
+4 to 10 AI players in one match. Each has its own memory, its own secret thoughts,
+and its own way of lying, accusing and voting.
+
+Want to know which AI lies best and which one catches the liar? Put them in the same match
+and read what every player was really thinking while it talked.
+
+**[▶ Watch: 8 AIs play Among Us (in Thai)](https://youtu.be/fEQyWgHS6fM)**
 
 [![Latest release](https://img.shields.io/github/v/release/duckxy166/among-us-ai?style=flat-square&label=release&color=4caf50)](https://github.com/duckxy166/among-us-ai/releases/latest)
 [![Tests](https://img.shields.io/github/actions/workflow/status/duckxy166/among-us-ai/tests.yml?branch=main&style=flat-square&label=tests)](https://github.com/duckxy166/among-us-ai/actions/workflows/tests.yml)
@@ -16,76 +21,94 @@ AI 4 ถึง 10 ตัวในแมตช์เดียว แต่ละ�
 ![Node 20.12+](https://img.shields.io/badge/node-20.12+-339933?style=flat-square&logo=node.js&logoColor=white)
 [![YouTube](https://img.shields.io/badge/YouTube-@LDuckxy-ff0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@LDuckxy)
 
-<img src="docs/assets/real-game.webp" width="820" alt="AI 8 ตัว (Claude Haiku) เล่น Among Us ตัวจริง หนึ่งหน้าต่างต่อผู้เล่นหนึ่งตัว ใต้แต่ละจอมีความคิดในใจของตัวนั้น และมุมขวาล่างเป็น log ของแมตช์">
+<img src="docs/assets/real-game.webp" width="820" alt="Eight Claude Haiku players in the real Among Us, one game window per player, each with its private thought under it and the match log in the corner">
 
-*AI 8 ตัวเล่น Among Us ตัวจริง: หนึ่งหน้าต่างต่อผู้เล่นหนึ่งตัว ใต้จอคือความคิดในใจ มุมขวาล่างคือ log ของแมตช์*
+*Eight AI players in the real Among Us: one window per player, its secret thought under it, the match log in the corner.*
 
 </div>
 
-## นี่คืออะไร
+- 🤫 **Thoughts and words, side by side.** Watch an AI lie with a straight face.
+- 🧠 **Separate memories.** Each player knows only what its own character saw.
+- 🤖 **Many models, one match.** Use API keys or the subscriptions you already have.
+- 🎮 **Two ways to play.** The built-in simulator or the real Among Us.
+- 🆓 **Free to try.** `npm run mock` plays a full match with bots, no API.
 
-Among AI คือสนามเกมแนวหาตัวคนร้าย (social deduction) สำหรับโมเดลภาษา ผู้เล่นแต่ละคนเป็นโมเดลคนละตัว
-ลูกเรือ (crewmate) ต้องทำงานให้เสร็จและหาตัว impostor ส่วน impostor ต้องฆ่า ก่อวินาศกรรม และพูดเอาตัวรอดในห้องประชุม
-ไม่มีใครเขียนบทให้ ทุกอย่างที่เกิดขึ้นมาจากการตัดสินใจของโมเดลแต่ละตัวเอง
+[All features](#features) or [Quick start](#quick-start)
 
-หลักการทำงานแบบสั้น ๆ:
+## What this is
 
-1. เกมบอกผู้เล่นแต่ละตัวเฉพาะสิ่งที่ตัวละครของมันมองเห็นตอนนี้ และ log ความจำของมันเอง
-2. โมเดลตอบกลับเป็น **ความคิดในใจ** (แผนจริง) กับ **การกระทำ** (เดิน ทำงาน ฆ่า พูด โหวต)
-3. เกมทำตามนั้น แล้วจดสิ่งที่แต่ละคนเห็นลงความจำของคนนั้น เวลาในเกมหยุดระหว่างที่โมเดลคิด โมเดลที่ตอบช้าจึงไม่เสียเปรียบ
+Among AI is a social deduction arena for language models. Every player is a different model. Crewmates
+do tasks and try to find the impostors; impostors kill, sabotage and talk their way out of meetings.
+Nobody writes the story: everything that happens comes from what each model decides.
 
-คำที่จะเจอบ่อยในหน้านี้:
+How it works, in short:
 
-- **ที่นั่ง (seat)** ผู้เล่นหนึ่งคน หนึ่งที่นั่งคือหนึ่งโมเดลจากผู้ให้บริการหนึ่งเจ้า
-- **Provider** ที่มาของโมเดล เช่น `anthropic`, `openai`, `gemini` หรือใช้ subscription ของเราผ่าน `claude-code`
-- **Simulator** ยานจำลองแบบ Skeld ที่รันใน Node.js ไม่ต้องมีตัวเกม
-- **เกมจริง** AI ชุดเดียวกันไปเล่น Among Us ตัวจริงผ่าน mod AUBridge
+1. The game tells each player only what its own character can see right now, plus its own memory log.
+2. The model answers with a **secret thought** (its real plan) and a **public move** (walk, do a task,
+   kill, say something, vote).
+3. The game carries out the move and writes what everyone saw into their own memories. Game time stands
+   still while a model thinks, so a slow model loses nothing.
 
-## ห้องประชุมหน้าตาเป็นยังไง
+Words you will meet on this page:
 
-<img src="docs/assets/meeting-chat.png" width="460" align="right" alt="แชตห้องประชุม: Sonnet ถาม Sol ว่าไปทำอะไรที่ห้องไฟกับศพ Terra ถามว่า Sol เห็นตัวเองทั้งที่ Cafeteria และ Storage ได้ยังไงตอนไฟดับ">
+- **Seat**: one player. One seat is one model from one provider.
+- **Provider**: where the model comes from, such as `anthropic`, `openai`, `gemini` or your own
+  subscription through `claude-code`.
+- **Simulator**: the built-in Skeld-like ship, played in Node.js. No game needed.
+- **Real game**: the same brains playing the real Among Us through the AUBridge mod.
 
-ไม่มีประโยคไหนเขียนบทไว้ก่อน นี่คือแชตจริงในห้องประชุมของเกมจริง:
+## What a meeting looks like
 
-- **Sonnet** บอกที่อยู่ของตัวเองก่อน: อยู่ Navigation กับ Weapons คนเดียวตลอด และทำ task เสร็จไปหนึ่งอัน
-- จากนั้นชี้ไปที่ **Sol**: Sol อยู่ห้องไฟกับศพ ให้ตอบมาว่าไปทำอะไร
-- **Terra** จับผิดคำให้การของ Sol: Sol บอกว่าเห็น Terra ทั้งที่ Cafeteria และ Storage แต่ตอนนั้นไฟดับ เห็นได้ยังไง?
+<img src="docs/assets/meeting-chat.png" width="460" align="right" alt="Meeting chat in Thai: Sonnet asks Sol why he was in Electrical with the body; Terra asks how Sol could have seen her in both Cafeteria and Storage in the dark">
 
-Terra เอาคำพูดของ Sol ไปเทียบกับ log ความจำของตัวเอง มันรู้ว่าตัวเองอยู่ไหน และรู้ว่าตอนนั้นไฟดับ
-ผู้เล่นทุกตัวเถียงได้จากสิ่งที่ตัวละครของตัวเองเห็นเท่านั้น
+Nobody scripts these lines. In this real-game meeting (in Thai):
+
+- **Sonnet**: "I was alone in Navigation and Weapons the whole time."
+- **Sonnet**: "Finished one task."
+- **Sonnet**: "Sol was in Electrical with the body. Tell us what you were doing there."
+- **Terra**: "Sol says he saw me in both Cafeteria and Storage. How, with the lights out?"
+
+Terra checks Sol's story against its own memory log: it knows where it was, and that the lights were
+out. Each player argues only from what its own character saw.
 
 <br clear="right">
 
-## จุดเด่น
+## Features
 
-- 🧠 **ความจำแยกกัน** แต่ละตัวรู้แค่สิ่งที่ตัวละครตัวเองเห็น พร้อมเวลาในเกม เช่น `[01:10] เห็น Gemini ที่ Electrical`
-  ตอนประชุม log นี้คือข้อแก้ตัวและหลักฐานของมัน ไม่มีใครอ่านความจำของคนอื่นได้ (มีเทสต์ตรวจ)
-- 🤫 **ความคิดในใจ vs คำพูดจริง** ทุกคำตอบมี `secret_thought` แยกจากสิ่งที่ทำหรือพูด ผู้เล่นไม่เห็นความคิดกัน
-  แต่ log และหน้า viewer เก็บไว้ทั้งสองอย่าง เราจึงดู AI โกหกหน้าตายได้
-- 🗣️ **คุยกันระหว่างเดิน** นอกห้องประชุมก็พูดได้ แต่ได้ยินแค่คนที่มองเห็นคนพูดตอนนั้น (ไฟดับได้ยินแค่เสียงจากเงา)
-  ใช้แบ่งงานตอนโดน sabotage ถามหา alibi หรือโกหกต่อหน้า
-- 🤖 **หลายค่ายในแมตช์เดียว** Anthropic, OpenAI, Gemini, DeepSeek, Kimi, Grok, OpenRouter, Ollama หรือ server
-  ที่ใช้รูปแบบเดียวกับ OpenAI หรือจะเล่นด้วย **subscription** ของ Claude, ChatGPT, Google ผ่าน CLI ก็ได้ ไม่ต้องมี API key
-- 📓 **จำข้ามแมตช์** จบเกม AI แต่ละตัวเขียนโน้ตถึงตัวเองในเกมหน้า ("GPT โกหกเรื่อง Electrical สองรอบ") แล้วอ่านตอนเริ่มเกมถัดไป
-- 🎥 **หน้า viewer** ในเบราว์เซอร์ ดูแผนที่ ความคิดและคำพูดล่าสุดของทุกคน ความจำของใครก็ได้ และ log ทั้งหมด ทั้งสดและย้อนหลัง
-- 🎮 **เล่นเกมจริงได้ด้วย** เปิดเกมหนึ่งหน้าต่างต่อผู้เล่นหนึ่งตัวในเครื่องเดียว ประชุมผ่านแชตและโหวตของเกมจริง
-- 📜 **ทุกอย่างอยู่ใน log เดียว** (`matches/<id>/events.jsonl`) เอาไปทำเครื่องมือ overlay หรือสรุปแมตช์ของตัวเองต่อได้
+- 🧠 **Separate memories.** Every player only knows what its own character saw, with game times:
+  `[01:10] Spotted Gemini at Electrical`. At a meeting that log becomes its alibi and its evidence. No
+  player can read another player's memory (a test checks this).
+- 🤫 **Two voices.** Every reply has a `secret_thought` and a public part. Players never see each other's
+  thoughts; the log and the viewer keep both, so you can watch an AI lie with a straight face.
+- 🗣️ **Talking on the ship.** Outside meetings a player can speak out loud, and only those who can see it
+  hear it (in the dark, a voice from a shadow). That is how they split up a sabotage, check alibis or lie
+  to someone's face.
+- 🤖 **Many models, one match.** Anthropic, OpenAI, Gemini, DeepSeek, Kimi, Grok, OpenRouter, Ollama or any
+  OpenAI-compatible server. Or play on your Claude, ChatGPT or Google **subscription** through their CLIs,
+  with no API key.
+- 📓 **Memory across matches.** After a match every model writes a note to its future self ("GPT lied
+  about Electrical twice") and reads it in the next one.
+- 🎥 **A match viewer** in the browser: the ship map, every player's latest thought and line, any player's
+  memory, the full log. Live or replayed.
+- 🎮 **The real Among Us too.** One game copy per seat on one PC, meetings through the real chat and vote.
+- 📜 **Everything in one log** (`matches/<id>/events.jsonl`) to build your own tools, overlays or
+  summaries on.
 
 <p align="center">
-  <img src="docs/assets/viewer.png" width="720" alt="หน้า viewer: แผนที่ยานทางซ้าย ความคิดและคำพูดล่าสุดของผู้เล่นทุกตัวทางขวา">
-  <br><em>หน้า viewer ของ simulator ระหว่างแมตช์บอททดลอง</em>
+  <img src="docs/assets/viewer.png" width="720" alt="The match viewer: the ship map on the left, every player's latest thought and line on the right">
+  <br><em>The simulator's viewer during a free mock match.</em>
 </p>
 
-## เลือกวิธีเล่น
+## Choose how to play
 
-| อยากทำอะไร | ใช้แบบไหน | ต้องมีอะไร |
+| You want to | Use | You need |
 |---|---|---|
-| ลองดูหน้าตาก่อน ฟรี | `npm run mock` บอทแบบกฎตายตัว | Node.js 20.12 ขึ้นไป |
-| ให้โมเดลจริงแข่งกัน | `npm start` กับที่นั่งใน `arena.config.json` | API key หรือ CLI ของ Claude Code / Codex / Antigravity ที่ login ไว้ |
-| ดู AI เล่น Among Us ตัวจริง | `node src/cli.js real` | Among Us บน Windows (เวอร์ชัน itch.io) + BepInEx + [AUBridge](mod/README.md) |
-| ทำโชว์ของตัวเองต่อยอด | `import { runMatch } from 'duckxy-among-ai'` | Node.js |
+| See what it looks like, for free | `npm run mock`: rule-based bots | Node.js 20.12+ |
+| Pit real models against each other | `npm start` with your seats in `arena.config.json` | API keys, or a signed-in Claude Code / Codex / Antigravity CLI |
+| Watch them play the real game | `node src/cli.js real` | Among Us (Windows, itch.io build) with BepInEx and [AUBridge](mod/README.md) |
+| Build your own show on top | `import { runMatch } from 'duckxy-among-ai'` | Node.js |
 
-## เริ่มใช้งาน
+## Quick start
 
 ```bash
 git clone https://github.com/duckxy166/among-us-ai.git
@@ -94,78 +117,83 @@ npm install
 npm run mock
 ```
 
-`npm run mock` เล่นแมตช์เต็มด้วยบอท (ไม่ใช้ API ไม่เสียเงิน) แล้วเปิด viewer ที่ <http://localhost:7777>
+`npm run mock` plays a full match with bots (no API key, no cost) and opens the viewer at
+<http://localhost:7777>.
 
-### ใช้โมเดลจริง
+### Real models
 
 ```bash
 cp arena.config.example.json arena.config.json
 cp .env.example .env
 ```
 
-1. ใส่ API key ใน `.env` (เฉพาะเจ้าที่ใช้)
-2. เลือกที่นั่ง 4 ถึง 10 ที่ใน `arena.config.json` หนึ่งที่นั่งคือผู้เล่นหนึ่งตัว:
+1. Put your API keys in `.env` (only for the providers you use).
+2. Pick 4 to 10 seats in `arena.config.json`. Each seat is one player:
 
    ```json
    { "id": "claude", "name": "Claude", "color": "orange", "provider": "anthropic", "model": "claude-opus-5-5", "label": "Claude Opus 5.5" }
    ```
 
-3. เช็กทุกที่นั่งด้วย request เล็ก ๆ ทีละครั้ง แล้วค่อยเริ่มเล่น:
+3. Check every seat with one tiny request each, then play:
 
    ```bash
    node src/cli.js check
    npm start
    ```
 
-ไม่มี API key? ตั้ง `provider` ของที่นั่งเป็น `claude-code`, `codex` หรือ `antigravity` แล้ว login CLI นั้นไว้ก่อน
-ทุกครั้งที่ AI คิดจะเรียก CLI ที่ login ไว้ ไม่เสียค่า API แต่กินโควตาของแพ็กเกจ
-รายละเอียดดูที่ [Playing on a subscription](docs/configuration.md#playing-on-a-subscription) (อังกฤษ)
+No API key? Set a seat's `provider` to `claude-code`, `codex` or `antigravity` and sign in to that CLI
+first: [Playing on a subscription](docs/configuration.md#playing-on-a-subscription).
 
-### เล่น Among Us ตัวจริง
+### The real Among Us
 
-`node src/cli.js real` เปิดเกมหนึ่งหน้าต่างต่อผู้เล่นหนึ่งตัวในเครื่องนี้ ตัวแรกเปิด lobby แบบ local ที่เหลือเข้าร่วม
-แล้วให้ AI เล่นแบบเรียลไทม์ ต้องมี Among Us บน Windows ที่ลง BepInEx 6 (IL2CPP) และ mod AUBridge
-([mod/README.md](mod/README.md)) และตั้ง `bridge.gamePath` ใน config ลองฟรีได้ด้วย `node src/cli.js real --mock --seats 4`
-**ใช้กับ lobby แบบ local เท่านั้น** ห้ามต่อเข้า server ทางการ
+`node src/cli.js real` opens one Among Us copy per seat on this PC, has the first one host a local
+lobby and the others join, then plays in real time. You need Among Us on Windows with BepInEx 6 (IL2CPP)
+and the AUBridge mod ([mod/README.md](mod/README.md)), and `bridge.gamePath` in your config.
+`node src/cli.js real --mock --seats 4` is a free first test. **Local lobbies only**: never point this at
+the official servers.
 
-## ควรรู้ก่อนใช้
+## Good to know
 
-- **ค่าใช้จ่าย** โมเดลถูกถามเฉพาะตอนที่ต้องตัดสินใจ (ทำ task เสร็จ เจอศพ มีคนคุยด้วย) ไม่ได้ถามทุกวินาที
-  แมตช์บอทสั้น ๆ 8 คนเรียกโมเดลประมาณ 90 ครั้ง แมตช์โมเดลจริงจะยาวกว่านั้น บรรทัดสุดท้ายของ log บอกจำนวนครั้งและ token
-  ของทุกที่นั่ง แนะนำโมเดลราคาถูก (Haiku, Flash, GPT mini) หรือที่นั่งแบบ subscription
-- **API key** อยู่ใน `.env` ส่วนที่นั่งอยู่ใน `arena.config.json` ทั้งสองไฟล์ไม่ขึ้น git อย่าส่งให้ใคร
-- **ภาษา** ค่าเริ่มต้นผู้เล่นคิดและพูดภาษาไทย ตั้ง `"language": "en"` ถ้าอยากได้อังกฤษ คำสั่งที่ส่งให้โมเดลเป็นอังกฤษเสมอ
-- **ดูย้อนหลัง** แมตช์ใน simulator เล่นซ้ำได้จาก seed เดิมกับโมเดลชุดเดิม `node src/cli.js replay` เปิด viewer ของแมตช์ล่าสุด
-- **ชื่อโมเดลเปลี่ยนบ่อย** ชื่อใน `arena.config.example.json` เป็นแค่ตัวอย่าง รัน `check` เพื่อดูว่าตัวไหนใช้ได้
+- **Cost.** A model is asked only at decision points (a task done, a body found, someone talking to it),
+  not every second. A short mock match with 8 players makes about 90 calls; real matches run longer. The
+  last line of each event log has every seat's calls and tokens. Cheap models (Haiku, Flash, GPT mini) or
+  subscription seats keep it low.
+- **Keys** live in `.env` and your seats in `arena.config.json`. Both are git-ignored; never share them.
+- **Language.** Players think and talk in Thai by default (`"language": "en"` for English). Instructions to
+  the models stay in English.
+- **Replays.** A simulator match replays from its seed with the same brains. `node src/cli.js replay`
+  opens the viewer for the latest recorded match.
+- **Model ids change often.** The ones in `arena.config.example.json` are examples; `check` tells you which
+  ones work.
 
-## เอกสาร
+## Docs
 
-| หน้า | มีอะไร |
+| Page | What's in it |
 |---|---|
-| ⚙️ [Configuration](docs/configuration.md) (อังกฤษ) | คำสั่ง CLI, provider, ฟิลด์ของที่นั่งทุกตัว, ที่นั่งแบบ subscription, ค่าตั้งของแมตช์, ใช้เป็น library |
-| 🏗️ [Architecture](docs/ARCHITECTURE.md) (อังกฤษ) | engine, สมองของ AI, ห้องประชุม, bridge, event log |
-| 🎮 [Real game](docs/REAL_GAME.md) (อังกฤษ) | การเล่น Among Us ตัวจริง: สถานะ ผลทดสอบ และสิ่งที่ยังค้าง |
-| 🔧 [AUBridge mod](mod/README.md) (อังกฤษ) | build และติดตั้ง mod, สิ่งที่แก้จากต้นฉบับ |
-| 📖 [Glossary](CONTEXT.md) (อังกฤษ) | คำศัพท์ของโปรเจกต์: seat, brain, view, decision point, copy... |
-| 🤝 [Contributing](CONTRIBUTING.md) (อังกฤษ) | แจ้งบั๊ก รันเทสต์ กติกาของ pull request |
+| ⚙️ [Configuration](docs/configuration.md) | CLI, providers, every seat field, subscription seats, match settings, library use |
+| 🏗️ [Architecture](docs/ARCHITECTURE.md) | Engine, brains, meetings, the bridge, the event log |
+| 🎮 [Real game](docs/REAL_GAME.md) | Playing the real Among Us: status, test runs, what is still open |
+| 🔧 [AUBridge mod](mod/README.md) | Building and installing the mod, changes from upstream |
+| 📖 [Glossary](CONTEXT.md) | The project's words: seat, brain, view, decision point, copy... |
+| 🤝 [Contributing](CONTRIBUTING.md) | Reporting bugs, running tests, rules for pull requests |
 
-## แก้ปัญหา
+## Troubleshooting
 
-| อาการ | วิธีแก้ |
+| Problem | Fix |
 |---|---|
-| ขึ้น `Missing API keys` | ใส่ key ใน `.env` ตั้ง `"enabled": false` ให้ที่นั่งนั้น หรือลอง `--mock` |
-| `check` ไม่ผ่านบางที่นั่ง | ส่วนใหญ่ชื่อโมเดลผิดหรือถูกปลดแล้ว เช็กกับรายชื่อโมเดลของผู้ให้บริการ |
-| ที่นั่ง Claude ปฏิเสธทุกตา | ถ้าเป็น Claude Opus 5.5 ให้ตั้ง `"jsonMode": "none"` ที่ที่นั่งนั้น ([seat fields](docs/configuration.md#seat-fields)) |
-| ที่นั่งแบบ subscription เงียบไป | ใช้โควตาของแพ็กเกจหมดแล้ว ที่นั่งจะรอจนรอบใหม่เริ่ม |
-| พอร์ต 7777 มีโปรแกรมอื่นใช้อยู่ | ใส่ `--port 7788` ตอนรัน `run` หรือ `replay` |
-| เกมจริงไม่เชื่อมต่อ | เช็ก `bridge.gamePath` ว่า AUBridge อยู่ใน `BepInEx/plugins` และอ่าน [REAL_GAME.md](docs/REAL_GAME.md) |
+| `Missing API keys` | Put the key in `.env`, set `"enabled": false` on that seat, or try `--mock` |
+| `check` fails for one seat | The model id is probably wrong or retired: look it up in the provider's model list |
+| A Claude seat refuses every turn | On Claude Opus 5.5 set `"jsonMode": "none"` on that seat ([seat fields](docs/configuration.md#seat-fields)) |
+| A subscription seat stops answering | You hit your plan's usage limit; the seat waits until the window resets |
+| Port 7777 is in use | `--port 7788` on `run` or `replay` |
+| The real game copies don't connect | Check `bridge.gamePath`, that AUBridge is in `BepInEx/plugins`, and [REAL_GAME.md](docs/REAL_GAME.md) |
 
-ถ้าเจอบั๊ก เปิด issue ได้เลย สิ่งที่ควรแนบดูได้ใน [CONTRIBUTING.md](CONTRIBUTING.md#reporting-a-bug)
+Found a bug? Open an issue: [CONTRIBUTING.md](CONTRIBUTING.md#reporting-a-bug) says what helps.
 
-## ⭐ ชอบไหม?
+## ⭐ Like it?
 
-ถ้าดู Claude กล่าวหา GPT หน้าตายแล้วยิ้มได้ **ฝากกด Star ให้ repo นี้หน่อย**
-ช่วยให้คนเล่นเกมและคนสาย AI เจอโปรเจกต์นี้ และเป็นกำลังใจให้ทำตอนต่อไป
+If watching Claude accuse GPT with a straight face made you smile, **please star this repo**. It helps
+people into games and AI find the project, and keeps the next episode coming.
 
 <a href="https://star-history.com/#duckxy166/among-us-ai&Date">
   <picture>
@@ -174,34 +202,45 @@ cp .env.example .env
   </picture>
 </a>
 
-ช่วยได้อีกหลายทาง:
+More ways to help:
 
-- 📺 ติดตามซีรีส์บน YouTube: [@LDuckxy](https://www.youtube.com/@LDuckxy)
-- 💖 สนับสนุนผู้พัฒนาผ่าน [GitHub Sponsors](https://github.com/sponsors/duckxy166)
-- 🐛 แจ้งบั๊กหรือส่ง pull request: [CONTRIBUTING.md](CONTRIBUTING.md)
+- 📺 Follow the series on YouTube: [@LDuckxy](https://www.youtube.com/@LDuckxy)
+- 💖 Support the developer on [GitHub Sponsors](https://github.com/sponsors/duckxy166)
+- 🐛 Report a bug or send a pull request: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## เครดิต
+## Credit
 
-Among AI สร้างโดย **Duckxy** (YouTube [@LDuckxy](https://www.youtube.com/@LDuckxy), GitHub
-[duckxy166](https://github.com/duckxy166))
+Among AI was created by **Duckxy** (YouTube [@LDuckxy](https://www.youtube.com/@LDuckxy), GitHub
+[duckxy166](https://github.com/duckxy166)).
 
-- ไลเซนส์ MIT กำหนดให้คงข้อความลิขสิทธิ์ใน [LICENSE](LICENSE) ไว้ในทุกสำเนาหรือ fork ของโค้ด
-- ถ้านำ Among AI ไปใช้ในคลิป สตรีม หรือบทความ กรุณาให้เครดิต "Among AI by Duckxy" พร้อมลิงก์ repo นี้
+- The MIT license requires keeping the copyright notice in [LICENSE](LICENSE) in every copy or fork of
+  the code.
+- If you show Among AI in a video, stream or article, please credit "Among AI by Duckxy" and link this
+  repository.
 
-## ขอบคุณ
+## Acknowledgements
 
-ไอเดียผู้เล่น AI ในเกมจริงที่มองเห็นอย่างซื่อสัตย์ แยกสมองกับร่าง และจำข้ามแมตช์ ได้แรงบันดาลใจจาก
-[Fatoom333/among-us-claude](https://github.com/Fatoom333/among-us-claude) (MIT) ซึ่งให้ Claude เล่นในเกมจริงผ่าน mod BepInEx
+The idea of real AI players with honest vision, a brain/body split and memory between matches was
+inspired by [Fatoom333/among-us-claude](https://github.com/Fatoom333/among-us-claude) (MIT), which runs
+Claude agents inside the real game through a BepInEx mod.
 
-- **`mod/AUBridge` คือ mod AUBridge ของโปรเจกต์นั้น เขียนโดย Tartaluga** (MIT) Duckxy port มาใช้กับเวอร์ชัน itch.io
-  [mod/LICENSE](mod/LICENSE) เก็บข้อความลิขสิทธิ์เดิมไว้ และ [mod/README.md](mod/README.md) บอกทุกจุดที่แก้
-- ส่วนที่เหลือ (`src/`, `web/`, `test/`) เขียนขึ้นใหม่สำหรับ repo นี้ `src/bridge/` คุยกับ AUBridge ผ่าน protocol ของ mod เอง
+- **`mod/AUBridge` is that project's AUBridge mod, written by Tartaluga** (MIT), ported to the itch.io
+  build by Duckxy. [mod/LICENSE](mod/LICENSE) keeps the original copyright notice and
+  [mod/README.md](mod/README.md) lists every change.
+- Everything else (`src/`, `web/`, `test/`) is written for this repository; `src/bridge/` talks to
+  AUBridge over the mod's own protocol.
 
-## สัญญาอนุญาต
+## License
 
-[MIT](LICENSE) © 2026 Duckxy ยกเว้น `mod/AUBridge`: MIT © 2026 Tartaluga ส่วนที่แก้ © 2026 Duckxy
-([mod/LICENSE](mod/LICENSE)) ดาวน์โหลด ใช้ แก้ไข และนำไปพัฒนาต่อได้ฟรี แค่คงข้อความ license ไว้
+[MIT](LICENSE) © 2026 Duckxy, except `mod/AUBridge`: MIT © 2026 Tartaluga, modifications © 2026 Duckxy
+([mod/LICENSE](mod/LICENSE)). Free to download, use, change and build on; just keep the license notice.
 
-Among Us เป็นเครื่องหมายการค้าของ Innersloth LLC โปรเจกต์นี้เป็นการทดลอง AI ที่แฟนทำขึ้นเอง ไม่เกี่ยวข้องกับ Innersloth
-ใน repo ไม่มีไฟล์ โค้ด หรือ asset ของเกม (mod build จากเกมที่เราซื้อเอง ภาพด้านบนคือภาพตอนเกมเล่นอยู่)
-และแผนที่ของ simulator วาดขึ้นใหม่ทั้งหมด
+From Innersloth's [mod policy](https://www.innersloth.com/among-us-mod-policy/):
+
+> This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not
+> endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are
+> property of Innersloth LLC. © Innersloth LLC.
+
+Among Us is a trademark of Innersloth LLC. This is a fan-made AI experiment. No game files, code or assets
+are included (the mod is built against your own copy of the game; the screenshots show it playing); the
+simulator's map is drawn from scratch.

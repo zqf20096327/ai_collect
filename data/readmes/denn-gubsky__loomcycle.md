@@ -22,7 +22,7 @@
 
 ---
 
-> 🌳 **Stable and in production.** loomcycle is past v1.0 (currently v1.175) — feature-complete, hardened, and distribution-ready (Homebrew, multi-arch Docker, a Claude Code plugin, TS + Python adapters, a TrueNAS app). **Validated by two months of continuous production operation at JobEmber.ai** under real user load, with multi-replica HA on Postgres. Development since v1.0 has been new primitives plus hardening — see [`REVISIONS.md`](REVISIONS.md) for recent releases and [the releases page](https://github.com/denn-gubsky/loomcycle/releases) for the full history. Apache-2.0. We welcome bug reports, security disclosures, feature contributions, downstream consumers, and forks. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+> 🌳 **Stable and in production.** loomcycle is past v1.0 (currently v1.177) — feature-complete, hardened, and distribution-ready (Homebrew, multi-arch Docker, a Claude Code plugin, TS + Python adapters, a TrueNAS app). **Validated by two months of continuous production operation at JobEmber.ai** under real user load, with multi-replica HA on Postgres. Development since v1.0 has been new primitives plus hardening — see [`REVISIONS.md`](REVISIONS.md) for recent releases and [the releases page](https://github.com/denn-gubsky/loomcycle/releases) for the full history. Apache-2.0. We welcome bug reports, security disclosures, feature contributions, downstream consumers, and forks. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
@@ -214,17 +214,21 @@ been primitives plus hardening: memory, documents, teams, sandboxing, retention
 and erasure. The agentic-memory subsystem and the document surfaces built on it
 remain the main direction.
 
-The most recent line (v1.175.0) takes the Docker socket away from the
-workspace worker: a built-in filter (`loomcycle worker --role
-docker-filter`) holds it and forwards only what the container engine
-sends, and every shipped compose uses it. `WebSearch` can narrow a search
-by vertical, country, language, date and domain on all five providers,
-returns dated results, and takes provider options and operator defaults.
-A framed workspace page now shows in the browser, and an ontology can
-declare its own measures.
+The most recent line (v1.177.0) closes gaps found building a news
+collector: `HTTP` and `WebFetch` decode a page by its declared charset,
+`WebFetch` marks a non-2xx answer with `[status N]` and can fail on it,
+and an operator ceiling (`LOOMCYCLE_HTTP_MAX_RESPONSE_BYTES`) lets an
+agent that asks read a larger body. A code agent calls every Agent op as
+a method, a caller can label untrusted blocks `x-<name>`, AgentDef
+`create` can retire the name's other versions, and the schedules list
+shows when a schedule's token is retired.
 
-Before it, v1.174.0 lets a workspace worker report any toolchain its
-image carries and shows a workspace's page in a sandboxed, leased iframe;
+Before it, v1.176.0 lets an application read and write SQL Memory
+without starting a run (four routes and `client.sql`);
+v1.175.0 takes the Docker socket away from the workspace
+worker and lets `WebSearch` narrow a search on all five providers;
+v1.174.0 lets a workspace worker report any toolchain its image carries
+and shows a workspace's page in a sandboxed, leased iframe;
 v1.173.0 gives the knowledge-base ontologist a separate cap per section;
 and v1.172.0 removes the `Bash` tool, Bashbox, the
 gbash sandbox, `shell_credentials` and the sandbox sidecar: an agent runs

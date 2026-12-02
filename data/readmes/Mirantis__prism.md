@@ -66,7 +66,7 @@ irm https://raw.githubusercontent.com/Mirantis/prism/main/install.ps1 | iex
 Start the agent and boot into terminal ui:
 
 ```bash
-docker run -it -p 3003:3003 -v prism-data:/data -e AWS_BEARER_TOKEN_BEDROCK ghcr.io/mirantis/prism:latest /bin/sh -c './start.sh > /dev/null 2>&1 & exec prism'
+docker run -it -p 3003:3003 -v prism-data:/home/node -e AWS_BEARER_TOKEN_BEDROCK ghcr.io/mirantis/prism:latest /bin/sh -c './start.sh > /dev/null 2>&1 & exec prism'
 ```
 
 ### Using Mirantis Agent Platform
@@ -200,3 +200,13 @@ Apache License 2.0. See [LICENSE](LICENSE).
 
 Some files are copied or adapted from third-party projects. See
 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
+
+## Star History
+
+<a href="https://www.star-history.com/#mirantis/prism&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=mirantis/prism&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=mirantis/prism&type=Date" />
+    <img alt="Star history chart for Mirantis/prism" src="https://api.star-history.com/svg?repos=mirantis/prism&type=Date" />
+  </picture>
+</a>

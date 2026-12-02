@@ -6,8 +6,8 @@
 
 <p align="center">
   <strong>The Local Execution Layer for AI</strong><br>
-  Persistent, rollback-safe execution for web AI, local LLMs, and MCP agents, on your own machine.<br>
-  <i>Action Ledger WAL · Checkpoint Rollback · Persistent Tasks · Token Guardrail · 3 Meta-Tools · 332 Canonical Capabilities · User-Controlled Security</i>
+  Persistent execution with checkpoints and rollback for web AI, local LLMs, and MCP agents, on your own machine.<br>
+  <i>Action Ledger WAL · Checkpoint Rollback · Persistent Tasks · Token Guardrail · 3 Meta-Tools · 330 Canonical Capabilities · User-Controlled Security</i>
 </p>
 
 <p align="center">
@@ -16,12 +16,12 @@
 </p>
 
 <p align="center">
-  <a href="https://m8ven.ai/mcp/ysunyang4-nexus-9j6zw4?s=readme"><img src="https://img.shields.io/badge/M8ven-Verified-2563EB?labelColor=1E40AF&amp;style=flat-square" height="20" alt="M8ven Verified"></a>
+  <a href="https://m8ven.ai/mcp/ysunyang4-nexus-9j6zw4?s=readme"><img src="https://m8ven.ai/badge/mcp/ysunyang4-nexus-9j6zw4?variant=verified&v=1e0eb455a089a7be305d42fcbb972652" alt="M8ven Verified" height="20"></a>
   <img src="https://img.shields.io/badge/Action_Ledger-WAL-2563EB?labelColor=1E40AF&amp;style=flat-square" height="20" alt="Action Ledger WAL">
   <img src="https://img.shields.io/badge/Checkpoint-Rollback-2563EB?labelColor=1E40AF&amp;style=flat-square" height="20" alt="Checkpoint Rollback">
-  <img src="https://img.shields.io/badge/MCP_Tools-332_Canonical-2563EB?labelColor=1E40AF&amp;style=flat-square" height="20" alt="332 MCP Tools">
+  <img src="https://img.shields.io/badge/MCP_Tools-330_Canonical-2563EB?labelColor=1E40AF&amp;style=flat-square" height="20" alt="330 MCP Tools">
   <img src="https://img.shields.io/badge/Meta--Tools-3_Universal-2563EB?labelColor=1E40AF&amp;style=flat-square" height="20" alt="3 Universal Meta-Tools">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-2563EB?labelColor=1E40AF&amp;style=flat-square" height="20" alt="License AGPL-3.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-2563EB?labelColor=1E40AF&amp;style=flat-square" height="20" alt="License AGPL-3.0"></a>
 </p>
 <p align="center">
   <a href="https://trendshift.io/repositories/358532?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-358532" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/358532/daily?language=TypeScript" alt="ysunyang4%2FNexus | Trendshift" width="250" height="55"/></a>
@@ -49,20 +49,22 @@ Nexus brings together four complementary layers:
 
 | AI / Client | Integration Method | Notes |
 | :--- | :--- | :--- |
-| **ChatGPT** | WebAgent / MCP Connector | Streamable HTTP & OAuth 2.0 |
+| **ChatGPT** | MCP Tunnel (built into Nexus) | OpenAI tunnel, outbound only; see [ChatGPT setup](#chatgpt-mcp-tunnel) |
 | **Google AI Studio** | WebAgent | Direct local workspace & script execution |
 | **Gemini** | WebAgent | Supported browser workflows |
-| **DeepSeek / Kimi / Qwen** | WebAgent | Browser-to-local execution |
+| **DeepSeek / Kimi / Qwen / Z.ai / Duck.ai** | WebAgent | Browser-to-local execution |
 | **OpenCode** | Streamable HTTP MCP | Cloud models and local Ollama / LM Studio models |
 | **Claude Code** | Streamable HTTP MCP | One-line `claude mcp add` setup |
 | **Cursor / Windsurf / Antigravity / Codex CLI** | Streamable HTTP MCP | Standard `mcpServers` JSON or CLI setup |
 | **Local Open-Source LLMs** | Compatible MCP Clients | Connect Ollama, LM Studio, or vLLM via OpenCode, Cline, or Roo Code |
 
+Integration notes are based on each client's documented MCP support; not every client listed has been tested end to end.
+
 ---
 
 ## 3. Quick Start
 
-**First, pick your way in** — the options below are three doors into the same local runtime: **Option A** installs the desktop app (Nexus Control Center), **Option B** connects your AI client (web AI via WebAgent, or MCP clients such as OpenCode and Claude Code), and **Option C** builds from source. Choose the one that matches how you work, then follow its steps.
+**First, pick your way in** — the options below are three doors into the same local runtime: **Option A** installs the desktop app (Nexus Control Center), **Option B** connects your AI client (ChatGPT via the built-in MCP tunnel, other web AIs via WebAgent, or MCP clients such as OpenCode and Claude Code), and **Option C** builds from source. Choose the one that matches how you work, then follow its steps.
 
 ### Option A: Desktop Installer
 1. Download the latest installer from **[GitHub Releases](https://github.com/ysunyang4/Nexus/releases/latest)** (`.exe` for Windows, `.dmg` for macOS, `.deb` / `.AppImage` for Linux).
@@ -71,6 +73,8 @@ Nexus brings together four complementary layers:
 ### Option B: Connect Your AI Client
 
 > **Security Tip**: Start with **`Read-Only` (default)** when testing a new client or lightweight local model. Verify your workspace boundaries before enabling `Read & Write` or `Full Control`.
+>
+> **Access rules for `/mcp` (since v1.5.1)**: a request may omit the token only when it comes from this machine (loopback address, no tunnel or proxy forwarding headers, loopback `Host`) and its browser origin, if any, is the WebAgent extension, the desktop app, a loopback page or a supported AI site. WebAgent uses this path. Everything else needs a token. `lb_` token scopes are enforced on both `8787` and `18080`: a Read-Only token cannot call write tools, and a Read & Write token cannot run scripts or commands. Requests without a token are not scope-limited, so any program on your machine, or a script on a supported AI site if that site were compromised, can use Nexus fully while it runs. Details: [HTTP_ROUTES.md](docs/HTTP_ROUTES.md#mcp-access-rules-since-v151).
 
 1. **Authorize a workspace**: In **Nexus Control Center → Workspace → Projects**, click **Authorize Project** and select your folder (start with `read-only` to test).
 2. **Copy your local token**: Go to **Settings → AI Connections**, select **`Read-Only (Default)`** (or `Read & Write` / `Full Control` once verified), and copy the `lb_...` token.
@@ -104,11 +108,23 @@ claude mcp list
 
 **WebAgent 2.0 (Browser AI)**:
 
-**WebAgent** is the companion browser extension that connects web AI chats to Nexus. Install it in Chrome / Edge, open a supported web AI — ChatGPT, AI Studio, DeepSeek, Kimi, Qwen, and more — and the extension links that chat to your local Nexus runtime at `http://127.0.0.1:8787`, so the AI can work in the workspace you authorized. Nexus runs on your machine and does not upload your files itself; WebAgent is only the bridge between the chat and the runtime. The AI service you chat with still receives whatever content the model reads or returns. The full, up-to-date list of supported sites lives in the [WebAgent repository](https://github.com/ysunyang4/webagent).
+**WebAgent** is the companion browser extension that connects web AI chats to Nexus. Install it in Chrome / Edge, open a supported web AI — DeepSeek, Gemini, AI Studio, Kimi, Qwen, Z.ai or Duck.ai — and the extension links that chat to your local Nexus runtime at `http://127.0.0.1:8787`, so the AI can work in the workspace you authorized. Nexus runs on your machine and does not upload your files itself; WebAgent is only the bridge between the chat and the runtime. The AI service you chat with still receives whatever content the model reads or returns. The full, up-to-date list of supported sites lives in the [WebAgent repository](https://github.com/ysunyang4/webagent). ChatGPT does not use WebAgent; see below.
 
-1. Install **[WebAgent v2.0.1](https://github.com/ysunyang4/webagent/releases/latest)** in Chrome / Edge.
+1. Install **[WebAgent](https://github.com/ysunyang4/webagent/releases/latest)** in Chrome / Edge.
 2. Confirm the endpoint in WebAgent settings is `http://127.0.0.1:8787`, then open your web AI tab.
 3. **Verify the connection**: ask the web AI to list the files in your authorized workspace folder. If it answers with the real listing, you are connected.
+
+<a id="chatgpt-mcp-tunnel"></a>
+**ChatGPT (MCP Tunnel)**:
+
+ChatGPT connects to Nexus directly, without WebAgent. The desktop app ships OpenAI's tunnel client, which makes only outbound connections to OpenAI's tunnel service; you do not expose a port to the internet and do not need ngrok or cloudflared. Full guide with screenshots: [Tutorial 05, section 6](https://blog.ycu.de5.net/2026/11/30/nexus-tutorial-05-pro-clients/).
+
+1. At OpenAI, create an API key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) and a tunnel at [platform.openai.com/settings/organization/tunnels](https://platform.openai.com/settings/organization/tunnels) (you get a Tunnel ID starting with `tunnel_`).
+2. In Nexus, open **Settings → AI Connections → ChatGPT & Tunnel**, pick token scopes (start with **Read-Only**), and click **Auto-Generate Token & Save to DPAPI**.
+3. Click **Configure Tunnel**, enter the Tunnel ID and the API key as **Runtime API Key**, click **Save & Connect**, then **Test Readiness** until it shows **ChatGPT Ready**. If you need a proxy, pick **System Proxy** or **Custom Proxy** under Outbound Network.
+4. In ChatGPT, open **Plugins → Add → Add custom MCP server**, name it `Nexus`, choose **Tunnel** and your tunnel, set **Authentication** to **No authentication**, accept the warning and click **Create as a plugin**.
+
+Security: ChatGPT can reach Nexus only through the tunnel in your own OpenAI organization. From v1.5.1, a request that arrives through a tunnel or proxy must carry a valid token: without one it gets `401 MISSING_TOKEN` (or `403 ORIGIN_NOT_ALLOWED` if it does not come from an allowed origin or the ChatGPT connector), with an unknown one `401 TOKEN_NOT_FOUND`. A request with an `lb_` token is limited to that token's scopes; for example, a Read-Only token calling a write tool gets `403` with `MCP_SCOPE_DENIED`. While a **Full Control (Extended)** session is active (the session mode, not the Full Control token preset), the token temporarily has full permissions. Anyone who can use your ChatGPT account can call these tools within the token's scopes. The Runtime API Key and the token are stored with Windows DPAPI and passed only to the tunnel client. **Stop Tunnel** stops it on its own; closing the Nexus main window shuts down Nexus and the tunnel. On Windows 11 with a 1.5.0 build (December 2, 2026), ChatGPT discovered tools, listed projects and ran actions through the tunnel, and every forwarded request carried the `lb_` token. Requests with any `X-Forwarded-*` header count as forwarded and need a token.
 
 ### Try Your First Nexus Task
 
@@ -123,10 +139,12 @@ This exercises local scripting, filesystem operations, command execution, SHA-25
 ### Troubleshooting
 
 - **Unauthorized / `403` / scope errors (`lb_...` token)**: Confirm the bearer token is active in the Desktop Control Center and that its authorized workspace and capability scopes include the target folder or action.
-- **Port `8787` or `18080` already in use**: `8787` is the external MCP Gateway / WebAgent port and `18080` is the internal Core Server port. Stop any lingering instance or override `NEXUS_BRIDGE_PORT` / `CORE_URL` before launching.
+- **Port `8787` or `18080` already in use**: `8787` is the external MCP Gateway / WebAgent port and `18080` is the internal Core Server port. Stop any lingering instance or override `NEXUS_BRIDGE_PORT` / `NEXUS_CORE_URL` before launching.
+- **WebAgent settings show `18080` as the default**: the label in WebAgent 2.0.2 and earlier is wrong. The default Nexus address is `http://127.0.0.1:8787`; keep it. (`18080` is the internal Core Server.)
+- **The ChatGPT tunnel page shows a Local Endpoint on `18080`**: that is the address the tunnel client uses inside your machine. All other clients keep using `http://127.0.0.1:8787/mcp`.
 - **Client cannot reach `http://127.0.0.1:8787/mcp`**: Verify the Nexus desktop app or local runner is running, and ensure local firewall rules or proxy settings are not blocking `127.0.0.1` loopback traffic.
 - **macOS says Nexus can't be opened on first launch**: The macOS builds are not notarized yet. Right-click (or Control-click) **Nexus** in Applications and choose **Open**, then confirm. You only need to do this once.
-- **Blank window on Linux (AppImage)**: Fixed for the reported Wayland setup in v1.4.3 ([#7](https://github.com/ysunyang4/Nexus/issues/7)). If you still see it, open an issue with your distro, desktop session and startup log.
+- **Blank window on Linux (AppImage)**: Fixed for the reported Wayland setup ([#7](https://github.com/ysunyang4/Nexus/issues/7)). If you still see it, open an issue with your distro, desktop session and startup log.
 
 ### Option C: Build & Run from Source
 Prerequisites: **Node.js >= 24**, **pnpm >= 10**, **Rust stable**.
@@ -146,7 +164,7 @@ pnpm --filter @localbridge/desktop dev
 
 https://github.com/user-attachments/assets/cc99a4f3-3c26-4562-b285-9a2b3e52339e
 
-- **ChatGPT Web → Live Local VS Code Workspace**:
+- **ChatGPT Web → Live Local VS Code Workspace** *(recorded with the WebAgent extension, before ChatGPT moved to the MCP tunnel)*:
 
 https://github.com/user-attachments/assets/98ad56b1-cb68-4e2f-99e4-72da59f9c7ba
 
@@ -168,7 +186,7 @@ https://github.com/user-attachments/assets/03b8ed20-e98a-4847-a789-442e8bcc199a
     <tr>
       <td width="50%">
         <img src="docs/assets/showcase/ai-connections-chatgpt.png" alt="AI Connections & DPAPI Token Scopes" />
-        <p align="center"><b>AI Connections & Token Scopes</b><br>DPAPI-secured local tokens with Read-Only, Write-Only, and Full Control presets.</p>
+        <p align="center"><b>AI Connections & Token Scopes</b><br>DPAPI-secured local tokens with Read-Only, Read & Write, and Full Control presets.</p>
       </td>
       <td width="50%">
         <img src="docs/assets/showcase/skills-center.png" alt="Skills Center & Hot-Reload Engine" />
@@ -178,7 +196,7 @@ https://github.com/user-attachments/assets/03b8ed20-e98a-4847-a789-442e8bcc199a
     <tr>
       <td width="50%">
         <img src="docs/assets/showcase/ai-connections-webagent.png" alt="WebAgent Browser Extension Bridge" />
-        <p align="center"><b>WebAgent Browser Bridge</b><br>Connect ChatGPT, AI Studio, and DeepSeek web tabs to your local workstation.</p>
+        <p align="center"><b>WebAgent Browser Bridge</b><br>Connect Gemini, AI Studio, and DeepSeek web tabs to your local workstation.</p>
       </td>
       <td width="50%">
         <img src="docs/assets/showcase/mcp-plugin-center.png" alt="MCP Plugin Center & Ecosystem" />
@@ -192,7 +210,7 @@ https://github.com/user-attachments/assets/03b8ed20-e98a-4847-a789-442e8bcc199a
 
 ## 5. Built for Context-Efficient AI Agents
 
-More tools should not mean more context overhead. Nexus exposes 332 capabilities through **three universal meta-tools**:
+More tools should not mean more context overhead. Nexus exposes 330 capabilities through **three universal meta-tools**:
 
 | Meta-Tool | Purpose |
 | :--- | :--- |
@@ -218,7 +236,7 @@ AI evaluates result
 ```
 
 ### Observed Single-Task Example (with Scope & Conditions)
-- **T13 paired comparison (Antigravity + Gemini 4 Hydrogen Medium, Windows 11)**: Same model, run against Nexus v1.4.3 in two separate clean sandbox subdirectories (`t13_native` vs `t13_nex`). Measured on v1.4.3; v1.4.4 changed how `nexus_run_script` locates the Node runtime (#10) and has not been re-measured.
+- **T13 paired comparison (Antigravity + Gemini 4 Hydrogen Medium, Windows 11)**: Same model, run against Nexus v1.4.3 in two separate clean sandbox subdirectories (`t13_native` vs `t13_nex`). Measured on v1.4.3. Later releases changed the script runner; these numbers have not been re-measured on the latest version.
   - **Task (T13)**: Create 5 files (`f1.txt`–`f5.txt`) with 1 line each, read all 5 files, count total lines, and write `summary.txt`.
   - **Native mode (`t13_native`)**: 11 tool calls, 252 returned characters.
   - **Nexus mode (`t13_nex`, `nexus_run_script`)**: 1 tool call, 19 returned characters.
@@ -287,10 +305,11 @@ AI evaluates result
 - **`nx-xxxxxxxx`**: Short handle prefix generated by `nexus_session_handoff` for cross-session resumption.
 
 ### Key Engineering Safeguards
-- **Schema-Validated Execution**: 332 canonical tools defined in `@localbridge/protocol` with strict input schemas and behavior hints.
+- **Schema-Validated Execution**: 330 canonical tools defined in `@localbridge/protocol` with strict input schemas and behavior hints.
 - **WAL-Based Action Ledger & Recovery**: Pre-execution logging for crash recovery, idempotent replay, `localbridge_file_restore`, and checkpoints.
 - **Persistent Intelligence & Secret Redaction**: SQLite memory with automatic, pattern-based credential redaction before disk persistence (pattern matching does not guarantee detection of every credential format), plus `nx-xxxxxxxx` handoff handles.
 - **Command Risk & Path Sandboxing**: AST command classification (`SAFE`, `CAUTION`, `DANGEROUS`), Windows Job Objects, `fs.realpathSync.native` canonical containment, symlink/junction escape prevention, and sensitive file masking (`.env*`, `*.pem`, `*.key`).
+- **Local HTTP Routes**: Some local routes do not require a token and are protected by origin and Host checks instead. See [HTTP_ROUTES.md](docs/HTTP_ROUTES.md) and [THREAT_MODEL.md](docs/THREAT_MODEL.md), and check that **Global MCP Safety** shows **PROTECTED** on the **MCP Servers** page of the desktop app.
 
 ### Architecture
 
@@ -298,6 +317,8 @@ AI evaluates result
   Web AI (WebAgent)   |   Local Open-Source LLMs   |   Native MCP Clients (OpenCode / Claude Code / Cursor)
                                           │
                                           │ Streamable HTTP (http://127.0.0.1:8787/mcp)
+                                          │
+                                          │      ChatGPT ── OpenAI tunnel (outbound only) ──► 127.0.0.1:18080/mcp
                                           ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │                   Nexus Desktop Control Center (Tauri 2)               │
@@ -307,7 +328,7 @@ AI evaluates result
                                    ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │                   Nexus Local Runner Daemon                            │
-│  332 Canonical Tools · Action Ledger WAL · Worktrees · LSP · Skills    │
+│  330 Canonical Tools · Action Ledger WAL · Worktrees · LSP · Skills    │
 │  Windows Computer Use · Browser Engine · External MCP Providers        │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -320,11 +341,11 @@ AI evaluates result
 Nexus/
 ├── apps/
 │   ├── desktop/          # Tauri 2 + React + Vite Desktop Control Center
-│   ├── runner/           # Local execution daemon (332 tools, Action Ledger, Computer Use)
+│   ├── runner/           # Local execution daemon (330 tools, Action Ledger, Computer Use)
 │   ├── server/           # Fastify Core Server (18080) & MCP Gateway (8787)
 │   └── bridge/           # Nexus MCP Bridge & 3-meta-tool gateway
 ├── packages/
-│   ├── protocol/         # Protocol types, 332 Canonical tool definitions, RPC schemas
+│   ├── protocol/         # Protocol types, 330 Canonical tool definitions, RPC schemas
 │   ├── security/         # Sandboxing, path verification, and command risk engine
 │   └── shared/           # Structured logger (Pino), config loader, crypto utilities
 ├── tests/                # Compliance, contract, and runtime test suites
@@ -343,14 +364,14 @@ Nexus/
 
 | Capability | Windows | macOS | Linux |
 | :--- | :---: | :---: | :---: |
-| **MCP Gateway & 3 Meta-Tools** | Supported | Supported | Supported |
-| **Local Runner & Filesystem / Git / LSP** | Supported | Supported | Supported |
-| **Persistent Memory & Session Handoff** | Supported | Supported | Supported |
+| **MCP Gateway & 3 Meta-Tools** | Supported | Builds published (reported working by users) | Builds published (reported working by users) |
+| **Local Runner & Filesystem / Git / LSP** | Supported | Builds published (reported working by users) | Builds published (reported working by users) |
+| **Persistent Memory & Session Handoff** | Supported | Builds published (reported working by users) | Builds published (reported working by users) |
 | **Windows UI Automation & WinRT OCR** | Supported | N/A | N/A |
 | **DPAPI Credential Vault** | Supported | N/A | N/A |
 | **Blender / Unity MCP** | Plugin-dependent | Plugin-dependent | Plugin-dependent |
 
-macOS and Linux builds are published on the Releases page and are in community use — issues reported by community users have been fixed. The author's own end-to-end verification is on Windows 11, as noted above.
+macOS and Linux builds are published on the Releases page and are in community use. Reported issues are tracked on [GitHub Issues](https://github.com/ysunyang4/Nexus/issues). The author's own end-to-end verification is on Windows 11, as noted above.
 
 ---
 
@@ -400,8 +421,18 @@ If **Nexus** has accelerated your workflow, voluntary donations help sustain ope
 ## 12. License & Security Disclaimer
 
 - **License ([GNU AGPL-3.0](LICENSE))**: Nexus is distributed under the GNU Affero General Public License v3.0 (`AGPL-3.0-only`). See [Brand Guidelines](BRAND_GUIDELINES.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for branding and dependency notices.
-- **Security ([SECURITY.md](SECURITY.md))**: Nexus defaults to `read-only` sandboxing and `safe-only` command filtering. If you explicitly enable `read-write`, `project-code`, or Unrestricted Mode, you assume responsibility for commands executed and files modified.
+- **WebAgent ([GPL-3.0](https://github.com/ysunyang4/webagent/blob/main/LICENSE))**: WebAgent, the browser extension, is a separate project licensed under GPL-3.0; see [its repository](https://github.com/ysunyang4/webagent).
+- **Security ([SECURITY.md](SECURITY.md))**: Nexus defaults to `read-only` access with command execution `disabled`; `safe-only` mode runs only inspection commands and SAFE tests, and `project-code` runs most toolchain commands, including shells, without per-command approval (see [THREAT_MODEL](docs/THREAT_MODEL.md)). If you explicitly enable `read-write`, `project-code`, or Unrestricted Mode, you assume responsibility for commands executed and files modified.
 
-<p align="center">
-  <a href="https://m8ven.ai/mcp/ysunyang4-nexus-9j6zw4?s=readme"><img src="https://m8ven.ai/badge/mcp/ysunyang4-nexus-9j6zw4?variant=verified&v=1e0eb455a089a7be305d42fcbb972652" alt="M8ven Verified" height="20"></a>
-</p>
+### Commercial Licensing
+
+Nexus is dual licensed.
+
+- **AGPL-3.0 (free):** anyone, including companies, can use Nexus for personal or commercial purposes at no cost. If you modify Nexus and distribute it, or let users interact with a modified version over a network, the AGPL-3.0 requires you to make the source of that modified version available to those users under the same license.
+- **Commercial license (paid):** for companies that want to build Nexus into a closed-source or proprietary product, or keep their modifications private, without the AGPL-3.0 source-sharing obligations. Terms are agreed case by case. Contact the author at `ysunyang4@gmail.com`.
+
+Dual licensing is possible because the author holds the copyright to the Nexus code. Outside contributions may require a Contributor License Agreement (CLA) before they can be merged, so that the project can continue to offer both licenses.
+
+If Nexus is useful to you, you can support its development on [Ko-fi](https://ko-fi.com/ryansun).
+
+This section is general information only. It does not set prices or terms and is not legal advice.

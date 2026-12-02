@@ -28,7 +28,7 @@ Otoroshi LLM Extension is set of [Otoroshi](https://github.com/MAIF/otoroshi) pl
 
 ## Supported LLM providers
 
-All supported providers are available [here](https://cloud-apim.github.io/otoroshi-llm-extension/docs/providers/providers-list)
+All supported providers are available [here](https://cloud-apim.github.io/otoroshi-llm-extension/docs/llm-gateway/providers)
 
 * Anthropic
 * Azure OpenAI
@@ -47,7 +47,7 @@ All supported providers are available [here](https://cloud-apim.github.io/otoros
 * Scaleway 🇫🇷 🇪🇺
 * X.ai
 
-And 38 more including Abliteration, AI/ML API, Apertis, Arkane Cloud, AssemblyAI, Cerebras, Chutes, CometAPI, CompactifAI, DeepInfra, Empower, Featherless AI, Fireworks AI, Friendli AI, Galadriel, GMI, Helicone, Hyperbolic, Lambda AI, LlamaGate, Meta Llama API, Minimax, Morph, Nano GPT, Nebius AI Studio, Novita AI, Nscale, Nvidia NIM, OpenRouter, Perplexity, Poe, SambaNova, Sarvam, Synthetic, Together AI, Venice AI, Xiaomi Mimo, Z.AI
+And 39 more including Abliteration, AI/ML API, Apertis, Arkane Cloud, AssemblyAI, Cerebras, Chutes, CometAPI, CompactifAI, DeepInfra, Empower, Featherless AI, Fireworks AI, Friendli AI, Galadriel, GMI, Helicone, Hetzner, Hyperbolic, Lambda AI, LlamaGate, Meta Llama API, Minimax, Morph, Nano GPT, Nebius AI Studio, Novita AI, Nscale, Nvidia NIM, OpenRouter, Perplexity, Poe, SambaNova, Sarvam, Synthetic, Together AI, Venice AI, Xiaomi Mimo, Z.AI
 
 ## Supported Moderation models
 
@@ -89,6 +89,8 @@ And 38 more including Abliteration, AI/ML API, Apertis, Arkane Cloud, AssemblyAI
 * Cohere
 * Deepseek
 * Gemini
+* Hetzner 🇩🇪 🇪🇺
+  * BAAI/bge-m3
 * Huggingface 🇫🇷 🇪🇺
 * Mistral 🇫🇷 🇪🇺
   * mistral-embed
@@ -131,5 +133,16 @@ And 38 more including Abliteration, AI/ML API, Apertis, Arkane Cloud, AssemblyAI
 ## Requirements
 
 **You have to run it on JDK17+**
+
+## Development
+
+The tools (JDK 17, sbt, node) and the tasks of the project are declared in [`mise.toml`](./mise.toml), for [mise](https://mise.jdx.dev):
+
+```sh
+mise install              # the tools
+mise tasks                # every task
+mise run test:offline     # the test suites that need no provider key
+mise run rebuild          # the studio fronts and the fat jar
+```
 
 

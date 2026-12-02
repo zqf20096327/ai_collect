@@ -167,6 +167,40 @@ Headless Claude on a Codex host records duration only. For OpenAI steps on eithe
 
 Legacy-only comparisons retain their result with a scope warning. A comparison that mixes verified and legacy figures refuses a savings verdict. Provider, model and tier groups describe the enclosing dispatch. Capture accepts Claude Code 2.1.311 or later. The 2.1.311 format rests on documented record shapes and sanitized replay fixtures, not on a retained live capture. An interactive launcher session launches each step in the background, so the collector settles the step from its stop, completion and transcript records and counts the step agent's requests that have no transcript entry. A later release that changes the record shape reports its figures as unavailable instead of wrong. A complete interactive Claude-hosted pipeline with the launcher on Claude Code 2.1.323 ended with verified figures for every step (2026-11-23); a headless run is not recorded. S-20 separately tracks the full host and mode qualification matrix. [Claude capture acceptance](context/archive/2026-11-19-claude-token-figures-default/evidence/acceptance.md) · [Accounting evidence](context/archive/2026-11-18-delegated-token-accounting/evidence/accounting.md#manual-acceptance-outstanding) · [S-20 qualification](context/foundation/roadmap.md#s-20-recorded-support-across-all-agreed-configurations)
 
+## Scheduled live KPI runs
+
+The **Live KPI runs** workflow measures a complete headless pipeline on a disposable slug fixture. Each run starts at lean rigor with the shipped router budget. The Monday 04:17 UTC schedule runs 10x and OpenSpec on Claude. The schedule at 05:43 UTC on the first of the month adds Codex and split routing for both chains. Claude Code hosts every configuration. Codex-only step routing therefore uses both provider credentials.
+
+Before enabling the schedule, complete these steps on the default branch.
+
+1. Provision dedicated Anthropic and OpenAI credentials. Verify an **enforced USD 100 spend stop** on each credential or its isolated billing scope. A budget alert only sends a notification. Leave the workflow disabled if the provider cannot enforce the cap. Store the keys as Actions secrets `ANTHROPIC_API_KEY` and `OPENAI_API_KEY`.
+2. Store the private toolkit's `owner/repo` and a fine-grained token with read-only Contents access to that repository alone as Actions secrets `KPI_10X_TOOLKIT_REPOSITORY` and `KPI_10X_TOOLKIT_TOKEN`. The toolkit keeps each skill under `.claude/skills/<name>` for Claude and `.ai/skills/<name>` for Codex. Each 10x job checks out the toolkit's `main`, so a toolkit push reaches the next measurement. Its `main` must provide the four required 10x skill directories under `skills/`, each with its own `SKILL.md` and support files. The launcher installs them in a disposable user home. The public KPI identifies the checked-out commit by its SHA-256 fingerprint.
+3. On the **Variables** tab, not Secrets, set the repository variable `KPI_RUNS_ENABLED` to `true`. In **Actions → Live KPI runs → Run workflow**, select the default branch and dispatch `weekly`, then `monthly`. A dispatch can narrow the matrix with `chain` (`both`, `10x` or `openspec`) and `provider_mode` (`cadence`, `all`, `claude`, `codex` or `split`). `cadence` keeps the set of the selected cadence. Tick `dry_run` to check setup at no model cost: each job installs the CLIs, checks out the toolkit, runs the fixture tests and checks that the API key secrets exist, then stops before it launches Claude. It uploads a record with `failureStage: "dry-run"` and writes nothing to `kpi-history`. Schedules always run their full set, never as a dry run. The outer `claude -p` session runs on Sonnet at medium effort, in schedules and by default in a dispatch. A dispatch can change it with `host_model` (`opus` or `sonnet`) and `host_effort` (`low` to `max`); `default` keeps the CLI default. The summary shows the orchestrator and the session's cost by model. To repeat a whole matrix, select **Re-run all jobs**. Each attempt has its own history keys. Each measurement job adds its row to the run's summary page, with the names of any tools the session was denied and the headers of any questions it asked (never their inputs or question text). The history job adds a table of the whole matrix that marks missing or rejected configurations. Both are built from the validated records only. The `codex` and `split` modes run only while the repository variable `KPI_CODEX_ENABLED` is `true`. Otherwise every set measures only `claude`, and a dispatch that asks for `codex` or `split` fails before anything is billed ([issue #314](https://github.com/xycu/agent-smith/issues/314)). Unset the variable to disable future measurements.
+
+On a fresh GitHub-hosted runner the fixture must pass `node --test` before launch. The live change collapses repeated dashes, so the baseline's `slugify("a---b")` changes from `"a---b"` to `"a-b"`. The 150-minute host deadline leaves 30 minutes of job time for settlement and reporting. After settlement, the launcher runs the tests and the independent acceptance example in the linked worktree without provider credentials.
+
+Each configuration uploads one validated `record.json`. Inspect its router outcome, acceptance result, step walls and token coverage together. A partial token subtotal covers only the reported steps. Claude's result-event cost covers its host session. Separately billed Codex step processes and routing-rate estimates have their own scopes. A separate hosted job appends the artifact bytes to `runs/<run-id>/<attempt>/<chain>-<provider-mode>.json` on `kpi-history`. Failed configurations can still supply records. The publisher flags gaps from loss or cancellation and preserves successfully uploaded artifacts when history publication fails. [Hosted KPI decision](docs/ADR/ADR-025-hosted-live-kpi-runs.md)
+
+Each measurement job summary also lists every step with its provider, model, effort, wall time, tokens and token source, and the run's versions, evidence, router outcome, token coverage, costs, retries and interactions.
+
+The repository is public, so raw evidence leaves the runner only encrypted. To keep it, create an RSA keypair once on your own machine and keep the private key there:
+
+```bash
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out kpi-diagnostics.pem
+```
+
+```bash
+openssl pkey -in kpi-diagnostics.pem -pubout -out kpi-diagnostics.pub.pem
+```
+
+Paste the content of `kpi-diagnostics.pub.pem` into the repository variable `KPI_DIAGNOSTICS_PUBLIC_KEY` (Variables tab; a public key is not a secret). Each measurement then uploads `kpi-diag-<run>-<attempt>-<chain>-<mode>` for 14 days. It holds the command trace with caught errors, the host stream and stderr from a `--debug` launch, the Claude and Codex session transcripts and debug logs, the router run folder, and the fixture's Git log, status and diff. API key values are replaced before encryption. Download the artifact, unzip it and decrypt it into a new folder:
+
+```bash
+node tools/live-kpi-diagnostics.mjs decrypt diagnostics.json kpi-diagnostics.pem kpi-diag-out
+```
+
+Without the variable, or with a key under 3072 bits, the job summary says so and the measurement runs as before.
+
 ## 📚 More
 
 - [`docs/REFERENCE.md`](docs/REFERENCE.md): every rule, threshold and edge case.

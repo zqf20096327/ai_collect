@@ -47,7 +47,7 @@
 
 ## 🔍 Selected Proof — Public and Clickable
 
-Runnable projects and architecture references. Results below summarize the latest available local records reviewed on November 14, 2026, with validation scope noted where available. Coverage, test pass rates and evaluation accuracy measure different things; prototype results do not establish production business impact. Checks were not rerun for this profile update.
+Runnable projects and architecture references. Results below summarize the latest available local records reviewed on November 14, 2026, with validation scope noted where available. Coverage, test pass rates and evaluation accuracy measure different things; prototype results do not establish production business impact. Checks were not rerun for this profile update. CH-AI-Inte-Fabric was reviewed separately on November 30, 2026.
 
 | Project | What it demonstrates | Results & Validation |
 |---|---|---|
@@ -55,6 +55,7 @@ Runnable projects and architecture references. Results below summarize the lates
 | **[Agentic Ops Services Platform](https://github.com/MrKyaw/Agentic-Ops-Services-Platform)** | Multi-tenant agentic AI foundation: MCP-governed API boundaries, ReAct/ReWOO orchestration, Python/FastAPI, Angular, graph and hierarchical retrieval, and AWS Terraform definitions | 91% backend line coverage · 136 backend tests passed · local validation; production-scale testing pending |
 | **[Agentic Project Management Advisor](https://github.com/MrKyaw/Agentic-Project-Agnostic-Management-Advisor)** | CrewAI + local Ollama agents for planning, estimation, resource allocation, and forecasting | Previously reported: 42% faster planning · 91% structured-output compliance; supporting local benchmark record not located |
 | **[Agentic Usage Billing Engine](https://github.com/MrKyaw/Agentic-Usage-Billing-Engine)** | Event-driven, idempotent usage-based billing: ingest → rate → aggregate → reconcile → MCP; serverless on AWS | 100% line and branch coverage · 291 gating + 3 performance tests passed |
+| **[CH-AI-Inte-Fabric](https://github.com/MrKyaw/CH-AI-Inte-Fabric)** | Typed Python SDK, CLI and FastAPI integration fabric: tenant-scoped ingestion, vector retrieval, cited RAG, historical feature access, LangChain/LlamaIndex adapters, and Kafka/n8n integration | 63 tests passed, zero skipped · 95.95% combined line/branch coverage · real database, Kafka and n8n checks passed · local prototype and Linux CI validation |
 | **[CognitiveMirror-Jev-MCP](https://github.com/MrKyaw/CognitiveMirror-Jev-MCP)** | Cognitive middleware for personal and enterprise agents: 14 MCP tools, REST API, memory, guardrails, approval workflows | 100% statement and branch coverage · 62 unit tests passed · live PostgreSQL and container checks recorded |
 | **[ConversaFlow AI](https://github.com/MrKyaw/ConversaFlow-AI)** | Tenant-aware conversational runtime: calibrated intent classification, explicit dialogue graphs, typed tools, cited knowledge retrieval, REST/WebSocket APIs, and a TypeScript SDK | 94.44% intent accuracy · 94.50% macro F1 (72 synthetic held-out examples) · 171 tests passed |
 | **[Enterprise AI Reference Architecture](https://github.com/MrKyaw/Enterprise-AI-Reference-Architecture)** | Vendor-neutral architecture knowledge base: AI/ML lifecycle gates, reference designs, reusable patterns, security controls, standards, and architecture decision records | 72 starter-kit smoke tests passed · 171 Markdown files and 62 diagrams checked; architecture guidance, no measured business-impact percentage |
@@ -68,14 +69,16 @@ Runnable projects and architecture references. Results below summarize the lates
 ---
 
 
+
 ## 💻 Community Contributions
 
 | Project | Upstream contribution | Status |
 |---|---|---|
+| [**ClickHouse**](https://github.com/ClickHouse/ClickHouse) | [Fork](https://github.com/MrKyaw/ClickHouse) prepared · upstream PR in progress | 🟡 In progress |
 | [**DeepEval**](https://github.com/confident-ai/deepeval) | [#3390](https://github.com/confident-ai/deepeval/pull/3390) — five LLM-free production metrics<br>[#3411](https://github.com/confident-ai/deepeval/pull/3411) — retrieval, streaming, security, agent & text evaluation metrics<br>[#3653](https://github.com/confident-ai/deepeval/pull/3653) — Agent-as-a-Judge | 🟡 3 open PRs · awaiting review<br>Tests + documentation included |
 | [**promptfoo**](https://github.com/promptfoo/promptfoo) | [Fork](https://github.com/MrKyaw/promptfoo) prepared · upstream PR in progress | 🟡 In progress |
-| [**vLLM**](https://github.com/vllm-project/vllm) | [Fork](https://github.com/MrKyaw/vllm) prepared · upstream PR in progress | 🟡 In progress |
 | [**REA**](https://github.com/morluto/rea) | Contribution in progress | 🟡 In progress |
+| [**vLLM**](https://github.com/vllm-project/vllm) | [Fork](https://github.com/MrKyaw/vllm) prepared · upstream PR in progress | 🟡 In progress |
 
 ---
 
@@ -220,7 +223,7 @@ Selected delivery outcomes and implementation checks. Test-gate results are iden
 
 ## 🧑‍🏫 Teaching, Mentoring & Community
 
-- **Part-Time Lecturer:** University of London · Murdoch University (Kaplan) · Metis · MAGES Institute · Lithan
+- **Part-Time Lecturer:** University of London · Murdoch University (Kaplan) · Metis · MAGES Institute · Lithan · Nanyang Technological University 
 - **Upskilled 200+ professionals** in AI/ML and data science development and deployment
 - **Project Advisor:** National Science and Technology Development Agency (2022–Aug 2024)
 - **Mentor:** AI Saturdays · DataKind · Omdena

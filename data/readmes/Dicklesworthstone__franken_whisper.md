@@ -148,8 +148,8 @@ franken_whisper transcribe --input meeting.mp3 \
 franken_whisper transcribe --input meeting.mp3 \
   --diarization-engine ecapa-fused --json
 
-# TinyDiarize: whisper.cpp's built-in speaker-turn detection (no HF token needed)
-franken_whisper transcribe --input meeting.mp3 --tiny-diarize --json
+# TinyDiarize: speaker-turn hints from a TinyDiarize-trained model (no HF token needed)
+franken_whisper transcribe --input meeting.mp3 --model ./ggml-small.en-tdrz.bin --tiny-diarize --json
 
 # Discover available backends and their capabilities
 franken_whisper robot backends
@@ -1095,7 +1095,16 @@ franken_whisper deliberately downloads with the forgiving `bestaudio/best` forma
 
 ## Real-Time Streaming (`fw robot listen`)
 
-`fw robot listen` is **true live streaming**: speak into a microphone (or pipe raw PCM / replay a WAV) and act on transcript events while the speaker is still talking. It is a separate driver from batch `robot run`, not a flag on it: batch robot mode streams sequenced *stage* events, but those events are buffered per stage and only reach stdout when each stage completes — time-to-first-text equals full-file latency. The live driver calls the native engine directly in a bounded rolling-buffer loop (capture → resample → VAD → step decode → emission policy → NDJSON), bypassing the 10-stage pipeline whose path-typed stages and fixed wall-clock budgets are structurally wrong for an unbounded session.
+`fw robot listen` is **true live streaming**: speak into a microphone (or pipe raw PCM / replay a WAV) and act on transcript events while the speaker is still talking. It calls the native engine directly in a bounded rolling-buffer loop (capture → resample → VAD → step decode → emission policy → NDJSON), with utterance boundaries and fast/quality model lanes designed for an unbounded session.
+
+For an existing recording, ordinary `fw robot run` also delivers text during
+native inference: completed ASR windows produce sequenced `stage` events with
+`code: "transcript.partial"`. The native diarization backend delivers this text
+with `speaker: null` while speaker assignment is still pending. It uses the normal
+file pipeline and one ASR model, with no `--speculative` flag required. The final `run_complete`
+contains the authoritative transcript after alignment and speaker processing.
+External backends that only return a completed batch deliver previews after that
+batch finishes. See the robot interface below for the preview and retry contract.
 
 ### Quickstart
 
@@ -1109,7 +1118,26 @@ ffmpeg -i stream.mp3 -f s16le -ar 16000 -ac 1 - | fw robot listen --source stdin
 
 # Deterministic replay of a WAV through the identical event contract
 fw robot listen --source file-replay --input meeting.wav --realtime-pace
+
+# Add a session-continuous speaker timeline from the installed Sortformer package
+fw pull sortformer
+fw robot listen --diarize --quality-model none
 ```
+
+WAV replay reads frames on demand, so opening a long recording does not load
+the whole waveform into memory. It accepts 8-, 16-, 24-, and 32-bit integer
+PCM and finite 32-bit float PCM, preserving channel order for the shared
+resampler/downmixer. Truncated frames and non-finite samples produce explicit
+input errors after any complete preceding frames have been delivered. Stopping
+replay closes the reader immediately. Other containers can use the PCM pipe
+shown above.
+
+With live persistence enabled, the session retains only newly closed utterance
+text awaiting a successful transaction; the durable transcript stays in SQLite.
+A failed flush retains its pending text, segments, and events for an atomic
+retry. Quality corrections rebuild the authoritative history, and closing the
+session combines the stored prefix with any remaining suffix. Those correction
+and terminal operations still temporarily materialize the full transcript.
 
 ### The event contract (schema `1.1.0`)
 
@@ -1123,6 +1151,7 @@ One JSON object per line on stdout, explicitly flushed. Every event carries `sch
 | `transcript.partial` | Mutable preview of the uncommitted tail (suppress with `--no-partials`; the first remedy for slow consumers) |
 | `utterance_end` | The "act now" signal: full committed `text` (32 KiB cap with `text_truncated` flag; deltas always carry the full text), `delta_count`, close `reason` = `endpoint` \| `timeout` \| `max_len` \| `session_end` |
 | `transcript.confirm` / `transcript.correct` | Quality-lane verdicts keyed by `utterance_id`; may arrive **after** their `utterance_end` (async confirm lane; never blocks the live lane) |
+| `diarization.update` | Opt-in finalized speaker activity over a contiguous session-time interval; four anonymous lanes, overlapping turns supported, independent of text deltas |
 | `listen.warning` | Structured non-fatal degradation: `silent_input`, `capture_overrun`, `fallback_capture_backend`, `fast_model_fallback`, `quality_model_unavailable`, `confirm_lag`, `forced_trim`, `decode_behind`, `persist_degraded`, `endpoint_flush_timeout`, … |
 | `listen.session_stats` | Liveness heartbeat (default every 30 s, silence included) and terminal stats: `ttft_ms`, `mean/p95_step_latency_ms`, `deltas`, `utterances`, `capture_overruns`, `policy_holdbacks`, confirm-lag p50/p95/max |
 | `listen.controller` | Default-off `--adaptive` decision evidence: bounded cadence/holdback transition, Brier calibration, observation count, and deterministic-fallback status |
@@ -1163,6 +1192,9 @@ jfk-style single-sentence utterances close before policies can differ; continuou
 | `--no-context` / `--capture-buffer-sec` | off / 30 | disable prompt carry; capture ring capacity |
 | `--no-vad`, `--vad-gate-db`, `--vad-min-speech-ms`, `--vad-endpoint-ms` | off, 9, 250, 600 | VAD gating and tuning |
 | `--quality-model`, `--confirm-drain-sec`, `--confirm-queue-bound` | auto, 10, 4 | confirm-lane controls (above) |
+| `--diarize` | off | retain native Sortformer speaker state throughout the session and emit `diarization.update` |
+| `--diarization-receipt` / `--diarization-package` | verified cache | paired explicit artifacts for `--diarize`; authenticated before capture starts |
+| `--diarization-drain-sec` | 10 | maximum wait for pending speaker activity at session end |
 | `--db` / `--no-persist` | `.franken_whisper/storage.sqlite3` / off | persistence store; disable persistence |
 | `--stdin-rate` / `--stdin-channels` / `--stdin-format` | 16000 / 1 / s16le | stdin-pcm format |
 
@@ -1174,9 +1206,70 @@ The fast lane runs a small resident model: `tiny.en` when `--language en`, multi
 
 The confirm lane re-transcribes each closed utterance with a quality model in a background thread. `--quality-model auto` (default) enables it iff the large-v3-turbo package is installed AND the fast lane did not fall back to turbo (self-confirmation is meaningless); `none` disables it; an explicit spec is honored unless it names the effective fast model. Verdicts reuse the batch CorrectionTracker and surface as `transcript.confirm`/`transcript.correct`. The live lane never blocks on the quality lane: more than `--confirm-queue-bound` (default 4) unconfirmed utterances drops the oldest with a `confirm_lag` warning, and session end waits at most `--confirm-drain-sec` (default 10) before a `confirm_drain_timeout` warning.
 
+### Optional live speaker activity
+
+`--diarize` runs the native Sortformer model on a background lane with one
+continuous frontend and one speaker-cache/FIFO state for the entire session.
+Utterance boundaries, VAD silence, and quality-model text corrections do not
+reset its anonymous speaker lanes. The model is authenticated and loaded before
+capture starts; missing or invalid requested artifacts fail startup. The normal
+verified cache comes from `fw pull sortformer`; explicit receipt/package paths
+must be supplied together.
+
+The speaker lane clamps its copied finite PCM to `[-1, 1]`, including ordinary
+FIR resampling overshoot, without changing the sample count or the audio used
+by ASR and the integrity hash. Session metadata records that normalization.
+
+The fixed model profile uses 27.2-second central blocks and 3.2 seconds of right
+context. The first full update therefore needs about 30.4 seconds of input,
+followed by inference time; later updates advance coverage by 27.2 seconds.
+Session end flushes a shorter final tail. This is delayed speaker attribution
+alongside the fast text stream. It is not a measured low-latency speaker-recognition
+claim, and the new incremental frontend remains development-uncertified.
+
+Each `diarization.update` has a monotonic `revision`, exact `start_sample` and
+`end_sample` coordinates at 16 kHz, equivalent `t0_sec`/`t1_sec` fields, and a
+`turns` array. A turn carries the same sample/time coordinates plus `speaker`
+(`SPEAKER_00` through `SPEAKER_03`). Coverage is finalized, contiguous, and
+append-only; turns are clipped to that update's interval and may overlap. An
+empty turns array means no speaker activity was detected in that covered
+interval. Audio after the coverage frontier remains pending or unknown.
+These labels identify model lanes within this session, not named people or
+biometric identities; four lanes do not establish that only four people spoke.
+
+Consumers join this independent timeline to transcript timestamps, including
+the session-absolute timestamps in later quality corrections. A text delta may
+span several speakers, so speaker updates do not rewrite deltas or assign a
+single label to all their words. The TUI shows recent speaker intervals
+separately. Speaker events are retained in the session event log; the ordinary
+saved transcript segment rows remain unlabeled.
+
+The speaker lane keeps at most 60 seconds of queued PCM and eight queued result
+messages. Unlimited unpaced WAV replay waits for queue space, publishes results
+while submitting audio, and drains all accepted speaker work at normal EOF.
+This preserves the speaker timeline when file reading outruns inference while
+keeping both queues bounded. Microphone, stdin, paced replay, and sessions with
+an explicit `--max-seconds` retain nonblocking submission and a bounded final
+drain. Capture gaps, queue overrun in those sessions, worker failure, or a drain
+timeout produce explicit warnings with the last completed coverage boundary.
+The lane stops attributing new audio instead of silently dropping context and
+reusing speaker labels. Plan memory for this additional model;
+`--quality-model none` keeps a separate quality ASR model out of that session
+when it is not needed.
+
 ### Persistence
 
-Sessions persist to SQLite by default (`--db`, default `.franken_whisper/storage.sqlite3`; disable with `--no-persist`) as ONE run row with backend `native-listen`, durability advancing at UTTERANCE granularity inside savepoint transactions. Mutable `transcript.partial` previews are deliberately NOT persisted (unlike batch, where every event is kept). A crashed session is recognizable as a listen run lacking its session-end marker; `runs.finished_at` is bumped at each flush as "last known alive".
+Sessions persist to SQLite by default (`--db`, default `.franken_whisper/storage.sqlite3`; disable with `--no-persist`) as ONE run row with backend `native-listen`. Completed utterances, quality corrections, and speaker updates advance durability inside savepoint transactions. Mutable `transcript.partial` previews are deliberately NOT persisted (unlike batch, where every event is kept). A crashed session is recognizable as a listen run lacking its session-end marker; `runs.finished_at` is bumped at each flush as "last known alive".
+
+Quality corrections replace the affected utterance in saved transcript history
+and segment rows, with the correction event committed in the same transaction.
+Replacement can change the number of segments and can arrive after later
+utterances. Reconstruction uses the exact delta events and utterance IDs, so a
+capped `utterance_end.text` cannot truncate saved text. Original emitted deltas
+remain in the audit log. Correction timestamps use the session clock, and
+failed writes retain their pending batch for retry or final close. This initial
+correctness path replays transcript history for each correction; its work grows
+with session history even though the live speaker buffers remain bounded.
 
 ### Latency expectations (measured, not aspirational)
 
@@ -1189,7 +1282,9 @@ From the first streaming latency campaign (`examples/listen_latency_ab.rs`, rele
 
 Honesty note: that campaign's A/A nulls missed the pre-declared band (host load), so it banks NO cross-policy comparison — quiet-host reruns can. Do not quote these rows as comparative wins; they are self-relative observations under load.
 
-Live sessions transcribe only: speaker diarization is not part of the live driver (attribution stays a batch/post-hoc feature), and the fast lane decodes greedy-only (AlignAtt requires the attention tap, which fails requests with beam > 1).
+Live speaker activity requires `--diarize`; the default live session transcribes
+without it. The fast lane decodes greedy-only (AlignAtt requires the attention
+tap, which fails requests with beam > 1).
 
 ### Agent integration
 
@@ -1290,9 +1385,9 @@ franken_whisper transcribe [OPTIONS]
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--threads <N>` | `RAYON_NUM_THREADS`, else every logical CPU on a host with at most 32, else the physical core count but at least 32 | Compute threads: the whole run (model load, mel, encoder/decoder kernels, diarization) computes on one pool of exactly N workers, reused across a batch's inputs; the process adds at most 12 fixed non-compute threads (6 in a plain single-input run). An N above the CPUs the process may use (affinity mask, cgroup CPU quota) is clamped to that count, with a `warning:` line on stderr (robot mode: an `orchestration.threads_clamped` stage event and a `run_complete` warning) |
+| `--threads <N>` | `RAYON_NUM_THREADS`, else every logical CPU on a host with at most 32, else the physical core count but at least 32 | Compute threads: the whole run (model load, mel, encoder/decoder kernels, diarization) computes on one pool of the effective width, reused across a batch's inputs; the process adds at most 12 fixed non-compute threads (6 in a plain single-input run). All width sources, including environment and direct library calls, are clamped to the CPUs the process may use (affinity mask, cgroup CPU quota). An explicit oversized N emits a `warning:` on stderr (robot mode: an `orchestration.threads_clamped` stage event and a `run_complete` warning). Completed runs retain at most one idle pool per width and four idle pools in total; active runs keep their isolated workers |
 | `--processors <N>` | 1 | Parallel processors |
-| `--no-gpu` | `false` | Force CPU-only |
+| `--no-gpu` | `false` | Force CPU-only native inference, including native source separation and speaker diarization; preserve the existing bridge flag behavior |
 | `--beam-size <N>` | 5 | Beam search width |
 | `--best-of <N>` | 5 | Sampling candidates |
 | `--temperature <F>` | 0.0 | Sampling temperature |
@@ -1318,8 +1413,8 @@ franken_whisper transcribe [OPTIONS]
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--offset-ms <N>` | 0 | Start transcription at offset (ms); honored by every native backend (PCM sliced before decode) and the whisper.cpp bridge (`-ot`). Emitted timestamps stay in source-file time; VAD and diarization still cover the whole clip |
-| `--duration-ms <N>` | — | Transcribe only this duration (ms); wall-clock scales with the slice. Bridges that cannot honor the window (insanely-fast-whisper, whisper-diarization) record it in `warnings` |
+| `--offset-ms <N>` | 0 | Start transcription at offset (ms); honored by every native backend, the whisper.cpp bridge (`-ot`), and both lanes of speculative mode. Emitted timestamps stay in source-file time; VAD and diarization still cover the whole clip |
+| `--duration-ms <N>` | — | Transcribe only this duration (ms); zero means the remaining audio. Speculative mode schedules only the selected interval and applies the window once. Non-speculative bridges that cannot honor the window (insanely-fast-whisper, whisper-diarization) record it in `warnings` |
 | `--audio-ctx <N>` | — | Encoder audio context in frames (0 = full 30 s window); the native engine maps N > 0 to a fixed encoder context |
 | `--word-threshold <F>` | — | Per-word confidence threshold (drop words below) |
 | `--suppress-regex <REGEX>` | — | Suppress tokens matching regex |
@@ -1456,92 +1551,4 @@ WAV EOF may be clipped when it overruns EOF by at most 100 ms. The preparation
 receipt and bundle retain clipped-turn and clipped-millisecond counts; larger
 overruns and turns beginning at EOF fail closed.
 
-`compare-models` is a development-only, diagnostic comparison of
-`native_acoustic`, `native_ecapa`, `native_ecapa_fused`, `native_sortformer`,
-and `external_sortformer`. It infers speaker count, fixes native and Sortformer CPU
-worker counts at eight, and applies the same frozen 1800-second attempt timeout
-to every lane. The application downloads neither the ECAPA
-package nor the external Sortformer adapter/model; the native Sortformer lane
-uses the release-bound cache installed by the installer or `fw pull sortformer`. Absent
-components become typed lane skips. Protocol v6 pins the complete effective native request
-for each lane, its ordered payload-free outcome taxonomy, and its own canonical
-digest. Any change to those bindings requires a new version-and-digest pair.
-
-The comparison evidence is aggregate-only and cannot authorize a superiority
-or production-routing claim. Every lane/observation runs in a fresh process
-under the balanced Williams order. The worker rechecks the executable, audio,
-normalized PCM, reference, scorer, protocol, and applicable model artifact
-identities. Parent-observed wall time includes process launch, bounded IPC,
-worker identity validation, audio decode, model load, inference, output
-validation, scoring, parent-side post-run identity validation, and the native
-platform resource probe. The parent kills the complete descendant process
-group on cancellation or timeout, records a live recursive-descendant
-cancellation probe through the same bounded observer path used by real lanes.
-Cancellation, timeout, and output-limit checks run before observation. On Unix,
-cleanup reaps the root and verifies that the owned process group is absent;
-cleanup failure overrides a nominal success, cancellation, or timeout. An
-initial group-signal error is accepted only when the subsequent absence probe
-still certifies that the complete group is gone. Before
-reading its request, the worker opens an inherited kernel-pipe capability bound
-to its direct parent and starts a liveness watcher. Abrupt parent death closes
-the sole write end, causing the worker to terminate its complete process group;
-unsupported platforms fail before launching an observed worker. The RSS
-field is an approximate sampled maximum of the concurrent process-group sum,
-including nested subprocess adapters. Sample starts are no closer than 50 ms,
-and each platform probe has its own fixed bound; this is not an exact process
-high-water mark or a promise of exactly 50 ms between samples. A worker that
-exits before any sample is explicitly unavailable, while repeated disappearance
-of a still-live group fails the resource probe. The platform scan checks both
-cancellation and the enclosing attempt deadline. A matched live Linux group
-member cannot be silently omitted: every such member must expose a valid RSS
-field. A complete zero-only scan is treated as a missing sample, never as a
-measured zero, and repeated zero-only observations fail closed. Wall time, RTF,
-sampled whole-tree RSS, and cancellation latency carry explicit scope,
-authority, and cap dispositions rather than zero or shared-process estimates.
-The companion path-free public bundle is record-level scorer input and therefore
-retains opaque public recording/speaker IDs and reference timestamps, but no
-source path, filename, audio, or transcript.
-
-`verify_public_model_comparison_bundle_identity_pair` validates both retained
-artifacts and proves that their corpus, source, descriptor, bundle, split, and
-recording-count identities agree. Because the evidence is aggregate-only, this
-API does not derive its observation-set commitment or metrics from the bundle;
-that stronger proof still requires source reconstruction and a fresh run.
-
-All path arguments must be absolute. Entire output file names must use lowercase
-ASCII letters, digits, period, underscore, and hyphen and end in the exact
-suffix `.json`; a handle-relative preflight also rejects an existing
-ASCII-case-fold sibling, making ordinary case-sensitive and case-insensitive
-collisions fail consistently. Exact-name no-clobber publication remains the
-atomic creation guard. Input data must
-remain outside the checkout, and bundle/evidence parents must be outside both
-the checkout and input root. Outputs use create-new semantics and are never overwritten. On
-Linux, Android, and Apple platforms, complete JSON is privately staged relative
-to an identity-bound directory handle and atomically published with no-clobber
-semantics. The terminal parent may not be a symlink; it must be owned by the
-effective user and not group/world writable. This protects handle-relative
-directory contents while treating the effective user as trusted, because that
-user can also alter a final artifact afterward. Requested and canonical
-terminal-directory identities are checked throughout. Ancestor rename
-authority, ACLs, privileged mount changes, and arbitrary mount aliases of a
-checkout/input descendant are outside this boundary; use a privately controlled
-output path and filesystem without broader ACL access. Other platforms fail
-closed for this public-artifact path. Add
-`--maximum-recording-duration-ms <N>` to freeze a deterministic prefix. A
-pre-publication failure creates no final-name artifact and never modifies an
-existing final-name entry. After permission verification, later failures
-truncate and synchronize the private staging inode to a zero-length mode-0600
-marker; this is not a secure block erase. Creation is followed by an explicit
-mode-0600 permission operation and verification that the inode is a regular
-file owned by the effective user with exactly those access bits; failure is
-reported before payload serialization. POSIX/NFSv4 ACLs and mount policies
-that grant access beyond Unix mode bits are outside this writer's authority, so
-public-artifact output directories must reside on a filesystem where such
-broader access is absent. A permission-establishment failure leaves an empty
-marker but makes no mode claim. A storage failure during a payload scrub reports
-`public_corpus.output_cleanup_uncertain`. An error after the
-no-clobber rename is reported as
-`public_corpus.output_commit_uncertain`, because the final artifact may already
-exist and is not truncated. An ambiguous rename error uses the same
-commit-uncertain result and conservatively preserves the held inode; only an
-authoritative no-clobber conflict is trea
+`compare-models` is a development-only,

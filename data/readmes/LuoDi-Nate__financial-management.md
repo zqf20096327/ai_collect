@@ -94,11 +94,11 @@
 
 ## 近期更新 · Releases
 
-**[v1.44.0](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.44.0) · 期货账户与滚贴水账本**
-期货账户可登记初始资金、多组滚贴水仓位、换月与提前平仓，也可确认采用券商结算权益。填报页和仪表盘都能刷新全家资产，包含期货行情。见 [PRD](prd/v1.44.md)与[技术设计](tech-design/v1.44.md)。
+**[v1.44.3](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.44.3) · 持仓截图导入失败恢复**
+识别失败后可保留原图补传、重试或放弃。确认失败时保留比对草稿，可返回上传区更换截图。
 
-**[v1.43.0](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.43.0) · 退休资金净额**
-新建退休计划默认以扣除全家负债后的资金看进度，已有计划保留原口径。同一账面数据下切换口径不改变资金缺口与预计月份，无数据库迁移。见 [PRD](prd/v1.43.md)与[技术设计](tech-design/v1.43.md)。
+**[v1.44.2](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.44.2) · 滚贴水历史持仓补录**
+新建或已有期货账户都能补录早于账本起算日的成交，合约可按历史交易日查询。累计策略收益覆盖已录入的历史成交，已有账本仍从原起算日核对权益。
 
 > 完整发布记录与截图见 [Releases](https://github.com/LuoDi-Nate/financial-management/releases)(本段每版只留 2–4 行,细节不搬过来)。
 
@@ -133,7 +133,7 @@
 | 前端 | Thymeleaf + HTMX 1.9 + Chart.js 4 + ECharts(无 SPA、无构建管线) |
 | 认证 | Spring Security + bcrypt + Session Cookie |
 | 部署 | **Docker compose 一键(v0.7,推荐)** · 或 Linux systemd + nginx 反代 :80 → :20000 · macOS launchd(可选)直连 :20000 |
-| 测试 | JUnit 5 · **1663 单元** / 45 条浏览器主线(真浏览器 + 真 DB,真实模型流程默认跳过)/ **1163 黑盒回归**护栏(含 v1.44 滚贴水专项守护)。见 [QA case 库](docs/qa-cases.md) |
+| 测试 | JUnit 5 · **1665 单元** / 45 条浏览器主线(真浏览器 + 真 DB,真实模型流程默认跳过)/ **1163 黑盒回归**护栏(含 v1.44 滚贴水专项守护)。见 [QA case 库](docs/qa-cases.md) |
 
 ## 快速开始(自托管部署)
 
@@ -341,7 +341,7 @@ mvn spring-boot:run
 测试:
 
 ```bash
-mvn test                       # JUnit 单元测试(1662)
+mvn test                       # JUnit 单元测试(1665)
 bash scripts/qa-run.sh         # 黑盒 endpoint + 模板渲染(见 README 上方测试行的黑盒回归数)
 bash scripts/qa-run.sh --static-v139 # v1.39 只读守护,不写数据库、不调模型
 node scripts/e2e/run.cjs       # 真 e2e:Playwright 开浏览器按用户路径点(失败自动截图)

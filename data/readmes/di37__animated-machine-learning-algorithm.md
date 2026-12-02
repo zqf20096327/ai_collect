@@ -5,8 +5,8 @@ then watch it explain every prediction it makes.</b></p>
 
 <p align="center">
   <a href="https://di37.github.io/animated-machine-learning-algorithm/"><img src="https://img.shields.io/badge/▶%20watch-the%20website-0b8f9c" alt="Watch on the website"></a>
-  <img src="https://img.shields.io/badge/videos-76-1557d6" alt="76 videos">
-  <img src="https://img.shields.io/badge/models-21-0f2541" alt="21 models">
+  <img src="https://img.shields.io/badge/videos-91-1557d6" alt="91 videos">
+  <img src="https://img.shields.io/badge/models-30-0f2541" alt="30 models">
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/matplotlib%20%2B%20Manim-11557c" alt="matplotlib and Manim">
@@ -14,30 +14,30 @@ then watch it explain every prediction it makes.</b></p>
 </p>
 
 <p align="center">
-  <a href="#-california-housing-regression"><img src="docs/hero.webp" width="100%" alt="Four of the 76 videos: a decision tree growing, gradient boosting explaining a Titanic passenger, a narrated lesson's 3-D view, and four models learning who survived"></a>
+  <a href="#-california-housing-regression"><img src="docs/hero.webp" width="100%" alt="Four of the 91 videos: a decision tree growing, gradient boosting explaining a Titanic passenger, a narrated lesson's 3-D view, and four models learning who survived"></a>
 </p>
 
-<p align="center"><sub>21 scikit-learn models · 2 classic datasets · 76 videos · every frame a real model state · every prediction checked ✅</sub></p>
+<p align="center"><sub>30 models · 3 real datasets · 91 videos · every frame a real model state · every prediction checked ✅</sub></p>
 
-<p align="center">🌐 <b><a href="https://di37.github.io/animated-machine-learning-algorithm/">Watch all 76 videos in your browser on the website →</a></b></p>
+<p align="center">🌐 <b><a href="https://di37.github.io/animated-machine-learning-algorithm/">Watch all 91 videos in your browser on the website →</a></b></p>
 
-> 🔍 **The black box, opened.** Watch scikit-learn models **learn** two classic datasets, frame by frame, then
+> 🔍 **The black box, opened.** Watch 30 models **learn** three real datasets, frame by frame, then
 > **predict** on data they have never seen. You see what each model stores, how it combines its
 > inputs, and exactly why it gave *this* answer for *this* example, worked through and checked
 > against the model's own output.
 
 > ⭐ **If an algorithm finally clicks for you here, star the repo and share it with someone learning ML.**
 
-Two classic datasets, two renderers, **76 videos**:
+Three real datasets, two renderers, **91 videos**:
 
-| | 🏠 California Housing | 🚢 Titanic |
-|---|---|---|
-| **Task** | regression: a district's median house value | classification: who survived |
-| **Data** | 20,640 districts, 8 features | 1,309 passengers (OpenML `titanic`) |
-| **📊 Live dashboards** | 9 regressors × training + inference | 9 classifiers × training + inference |
-| **🏁 Comparison scenes** | The Algorithm Race · Watch the model learn California | The Algorithm Race · Who survives? |
-| **🎓 Narrated lessons** | 9 lessons, matplotlib + voiced Manim 🔊 | 9 lessons, matplotlib + voiced Manim 🔊 |
-| **🎞️ Videos** | 38 | 38 |
+| | 🏠 California Housing | 🚢 Titanic | 🛒 Wholesale customers |
+|---|---|---|---|
+| **Task** | regression: a district's median house value | classification: who survived | clustering: customer segments, with no answer to learn from |
+| **Data** | 20,640 districts, 8 features | 1,309 passengers (OpenML `titanic`) | 440 customers, 6 kinds of spending (UCI, CC BY 4.0) |
+| **📊 Live dashboards** | 9 regressors × training + inference | 9 classifiers × training + inference | none |
+| **🏁 Comparison scenes** | The Algorithm Race · Watch the model learn California | The Algorithm Race · Who survives? | none |
+| **🎓 Narrated lessons** | 9 lessons, matplotlib + voiced Manim 🔊 | 9 lessons, matplotlib + voiced Manim 🔊 | 9 lessons, voiced Manim 🔊 |
+| **🎞️ Videos** | 40 | 40 | 11 |
 
 > [!TIP]
 > Every picture below is a live loop of the real video, and the lessons play as a 9-second
@@ -50,7 +50,7 @@ Most explainers show you an *idea* of an algorithm. This shows you **the algorit
 | 📺 Most ML explainers | 🎬 Here |
 |---|---|
 | 🎨 Hand-animated or idealised curves, drawn to look right | 🔁 Every frame is a snapshot of a real scikit-learn model, taken during real training |
-| 🧸 Synthetic blobs, generated to behave for the demo | 📚 Two classic datasets of real records, familiar on purpose: 20,640 California census districts and 1,309 Titanic passengers. You already know the data, so all your attention goes to the algorithm |
+| 🧸 Synthetic blobs, generated to behave for the demo | 📚 Real records only: 20,640 California census districts, 1,309 Titanic passengers and 440 wholesale customers. The first two are classics you already know, so all your attention goes to the algorithm |
 | 🏁 The finished model only | 🎞️ A model's whole life: data → first guess → training → final model → inference → test exam |
 | 📉 A loss curve and an accuracy number | 🔍 The internals themselves: weights, splits, votes, support vectors, bell curves, activations |
 | 🪄 "The model says 0.82", taken on trust | ✅ The prediction worked out step by step, and checked against the model's own `predict` before it may show ✓ |
@@ -78,6 +78,7 @@ Most explainers show you an *idea* of an algorithm. This shows you **the algorit
 - [👀 How well training and inference are visualised](#-how-well-training-and-inference-are-visualised)
 - [🏠 California Housing: regression](#-california-housing-regression)
 - [🚢 Titanic: classification](#-titanic-classification)
+- [🛒 Wholesale customers: market segmentation](#-wholesale-customers-market-segmentation)
 - [🏆 Scoreboard](#-scoreboard)
 - [📂 Project layout](#-project-layout)
 - [🚀 Quick start](#-quick-start)
@@ -169,7 +170,10 @@ unseen example → final exam → 3-D view → more features → takeaway.**
   still ends on exactly the matplotlib picture.
 - 🔊 The Manim versions have a voice-over: a narrator reads each chapter's own captions, with every
   symbol and abbreviation said in words (θ₀ as "theta zero", MLP as "multi-layer perceptron"). Where
-  a chapter's voice runs long, its last frame holds, so a voiced lesson runs about 2½ minutes.
+  a chapter's voice runs long, its last frame holds, so a voiced lesson runs about 2½ to 3 minutes.
+- The customer-segment lessons keep the same ten chapters with no answer to learn from: the
+  "prediction" is a customer the fitted model has never seen, placed in a segment, and the exam compares
+  the algorithm's groups with a label that no model was shown.
 
 ## 🏠 California Housing: regression
 
@@ -526,6 +530,60 @@ Code: [`titanic_manim_lessons/`](titanic_manim_lessons/README.md).
 </table>
 
 
+## 🛒 Wholesale customers: market segmentation
+
+UCI's **Wholesale customers** (OpenML data id 1511): what 440 customers of a wholesale distributor spent in
+a year on six kinds of products. There is **no target**: nobody tells an algorithm which segment a customer
+belongs to. Spending is used as log10, and the customers are split 60/20/20 (seed 42).
+Data: Cardoso, M. (2013), *Wholesale customers*, UCI Machine Learning Repository,
+[doi.org/10.24432/C5030X](https://doi.org/10.24432/C5030X), CC BY 4.0.
+Code: [`customer_segments_animations/`](customer_segments_animations/README.md).
+
+One label does exist: each customer's sales **channel** (hotel, restaurant or café; or retail). It is hidden
+from every model, split and choice, and only checks the finished result: on the 88 test customers, how far
+do an algorithm's groups agree with it? The measure is the adjusted Rand index, where random segments
+score 0 and the same grouping scores 1.
+
+### 🎞️ Voiced lessons (Manim) 🔊
+
+Nine unsupervised algorithms, one lesson each, played with Manim, with a voice-over: turn the sound on.
+A lesson runs the same ten chapters as the supervised ones: the data, where the algorithm starts, its real
+steps, the finished segments, one customer it never saw, a final exam against the hidden channel, a 3-D
+view of what the algorithm measures, the same algorithm given all six kinds of spending, and the takeaway.
+The lessons plot **grocery** against **detergents and paper**; the UMAP lesson plots the map it makes of
+all six. The playlist opens with an introduction (who it is for, and what is real in what you see) and
+closes with a conclusion. Code: [`customer_segments_manim_lessons/`](customer_segments_manim_lessons/README.md).
+
+<table>
+  <tr>
+    <td width="50%"><b>👋 Introduction</b><br><sub>who the series is for, the data and its one hidden label, the nine algorithms and how a lesson runs</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/series_voiced/introduction.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/series_voiced/introduction.webp" width="100%" alt="introduction preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/series_voiced/introduction.mp4">Watch the introduction (2:40) 🔊</a> · <code>introduction.mp4</code></td>
+    <td width="50%"><b>🎓 Conclusion</b><br><sub>how far each algorithm's groups agree with the hidden label, and three lessons the numbers support</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/series_voiced/conclusion.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/series_voiced/conclusion.webp" width="100%" alt="conclusion preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/series_voiced/conclusion.mp4">Watch the conclusion (1:28) 🔊</a> · <code>conclusion.mp4</code></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><b>🎯 k-means</b><br><sub>centres moved by Lloyd's algorithm until no customer changes segment; k chosen by silhouette</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/kmeans_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/kmeans_lesson.webp" width="100%" alt="kmeans_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/kmeans_lesson.mp4">Watch the full voiced lesson (2:37) 🔊</a> · <code>kmeans_lesson.mp4</code></td>
+    <td width="50%"><b>🗂️ Hierarchical clustering</b><br><sub>Ward's merges replayed into a tree, then cut into segments where the silhouette is best</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/hierarchical_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/hierarchical_lesson.webp" width="100%" alt="hierarchical_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/hierarchical_lesson.mp4">Watch the full voiced lesson (3:12) 🔊</a> · <code>hierarchical_lesson.mp4</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>🔔 Gaussian mixture</b><br><sub>bell-shaped groups stretched by expectation–maximisation, every customer shared between them</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/gaussian_mixture_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/gaussian_mixture_lesson.webp" width="100%" alt="gaussian_mixture_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/gaussian_mixture_lesson.mp4">Watch the full voiced lesson (3:07) 🔊</a> · <code>gaussian_mixture_lesson.mp4</code></td>
+    <td width="50%"><b>🏙️ DBSCAN</b><br><sub>density-based spatial clustering of applications with noise: crowded regions grow from core customer to core customer, and the rest is left as noise</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/dbscan_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/dbscan_lesson.webp" width="100%" alt="dbscan_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/dbscan_lesson.mp4">Watch the full voiced lesson (3:12) 🔊</a> · <code>dbscan_lesson.mp4</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>⛰️ Mean shift</b><br><sub>a seed on every customer drifts to where customers crowd; nearby spots merge into peaks</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/mean_shift_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/mean_shift_lesson.webp" width="100%" alt="mean_shift_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/mean_shift_lesson.mp4">Watch the full voiced lesson (3:04) 🔊</a> · <code>mean_shift_lesson.mp4</code></td>
+    <td width="50%"><b>🕸️ Spectral clustering</b><br><sub>a nearest-neighbour graph, laid out in its own coordinates, then cut</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/spectral_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/spectral_lesson.webp" width="100%" alt="spectral_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/spectral_lesson.mp4">Watch the full voiced lesson (3:06) 🔊</a> · <code>spectral_lesson.mp4</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>📐 Principal component analysis (PCA)</b><br><sub>one line through the customers squeezes two inputs into one number, which k-means then cuts</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/pca_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/pca_lesson.webp" width="100%" alt="pca_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/pca_lesson.mp4">Watch the full voiced lesson (2:58) 🔊</a> · <code>pca_lesson.mp4</code></td>
+    <td width="50%"><b>🗺️ UMAP</b><br><sub>uniform manifold approximation and projection: a map of all six kinds of spending settles over 500 recorded epochs, then k-means cuts it</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/umap_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/umap_lesson.webp" width="100%" alt="umap_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/umap_lesson.mp4">Watch the full voiced lesson (2:40) 🔊</a> · <code>umap_lesson.mp4</code></td>
+  </tr>
+  <tr>
+    <td width="50%"><b>🌲 Isolation forest</b><br><sub>a forest of random cuts, grown from 1 to 100 trees, flags the customers easiest to isolate</sub><br><a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/isolation_forest_lesson.mp4"><img src="docs/previews/customer_segments_manim_lessons/outputs/wholesale_customers/lessons/isolation_forest_lesson.webp" width="100%" alt="isolation_forest_lesson preview"></a><br>▶️ <a href="https://cdn.jsdelivr.net/gh/di37/animated-machine-learning-algorithm@main/customer_segments_manim_lessons/outputs/wholesale_customers/lessons_voiced/isolation_forest_lesson.mp4">Watch the full voiced lesson (3:01) 🔊</a> · <code>isolation_forest_lesson.mp4</code></td>
+  </tr>
+</table>
+
+
 ## 🏆 Scoreboard
 
 Test-set results from the live dashboards (all 8 features). The lessons use one or three features on
@@ -546,6 +604,27 @@ purpose, so each picture tells one story; their scores are in each lessons folde
 The decision trees are reported at the end of their depth sweeps, which over-fit on purpose: that is
 the lesson their videos teach.
 
+### 🛒 Customer segments: agreement with the hidden channel
+
+No algorithm was shown the customers' sales channel, so it can judge them all. This is the adjusted Rand
+index between each lesson's groups and the channel on the 88 test customers (random segments score 0,
+the same grouping scores 1), read from the lessons' own `lessons_summary.csv`.
+
+| 🛒 Algorithm | Agreement |
+|---|---:|
+| 🕸️ Spectral clustering | 0.52 |
+| 🎯 k-means | 0.40 |
+| 📐 Principal component analysis (PCA) | 0.39 |
+| 🗂️ Hierarchical clustering | 0.37 |
+| 🗺️ UMAP | 0.34 |
+| ⛰️ Mean shift | 0.30 |
+| 🔔 Gaussian mixture | 0.26 |
+| 🌲 Isolation forest | −0.03 |
+| 🏙️ DBSCAN | −0.07 |
+
+A low agreement is not a failed lesson. DBSCAN finds one crowded mass and tells you who is unusual, and
+the isolation forest's flags have nothing to do with the channel: both videos say so.
+
 ## 📂 Project layout
 
 Each dataset lives in its own folder; anything shared lives in a dataset-neutral kit.
@@ -558,7 +637,9 @@ animated-machine-learning-algorithm/
 ├── titanic_animations/         🚢 titanic_anim: classifier dashboards, scenes and lessons
 ├── manim_lesson_kit/           🎞️ manimkit: plays any lesson with Manim instead of matplotlib
 ├── house_price_manim_lessons/  🏠 the house-price lessons, played with Manim
-└── titanic_manim_lessons/      🚢 the Titanic lessons, played with Manim
+├── titanic_manim_lessons/      🚢 the Titanic lessons, played with Manim
+├── customer_segments_animations/     🛒 segments_anim: clustering lessons (unsupervised)
+└── customer_segments_manim_lessons/  🛒 the customer-segment lessons, played with Manim
 ```
 
 | Folder | README |
@@ -569,6 +650,8 @@ animated-machine-learning-algorithm/
 | `manim_lesson_kit/` | [shared Manim player](manim_lesson_kit/README.md) |
 | `house_price_manim_lessons/` | [house-price lessons in Manim](house_price_manim_lessons/README.md) |
 | `titanic_manim_lessons/` | [Titanic lessons in Manim](titanic_manim_lessons/README.md) |
+| `customer_segments_animations/` | [clustering lessons](customer_segments_animations/README.md) |
+| `customer_segments_manim_lessons/` | [customer-segment lessons in Manim](customer_segments_manim_lessons/README.md) |
 
 ## 🚀 Quick start
 
@@ -602,6 +685,14 @@ python animate_titanic.py --scene landscape       # Who survives?
 python animate_titanic_lessons.py --model knn
 ```
 
+🛒 **Customer segments** (the matplotlib render is the quick look; the published videos are the Manim ones)
+
+```bash
+cd customer_segments_animations
+pip install -r requirements.txt
+python animate_segment_lessons.py --model kmeans
+```
+
 🎞️ **Manim lessons** (set up `manim_lesson_kit/.venv` first; its README shows how)
 
 ```bash
@@ -630,6 +721,8 @@ These are enforced by the test suites, not just promised:
 - 🧪 **No leakage.** Scalers and imputation are fitted on training rows only; test rows appear only at
   inference and in the final exam.
 - 🎯 **Honest labels.** Margin models (SVM, perceptron) show a signed score, never a "probability".
+- 🙈 **Hidden labels stay hidden.** In the customer-segment lessons no model, split or choice reads the
+  sales channel; it only scores the finished groups on the test customers.
 - ⚖️ **Honest verdicts.** "Better" or "worse" is claimed only when a paired bootstrap or exact McNemar
   test supports it.
 - ⏱️ **Honest timing.** Fit and predict times count only the model's own work.

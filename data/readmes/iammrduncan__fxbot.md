@@ -32,7 +32,7 @@ Records live in Postgres, and so do libfx's sessions, each chat's. No Next.js, a
 
 ## Phases
 
-In order of execution priority. Checked phases are built. Each is marked **core** or **plugin** ([Core or plugin](CONVENTIONS.md#core-or-plugin)). A core seam is a part of the core that plugins plug into. Built phases link to their phase docs in `docs/_completed/phases/`. The rest are one-page stubs in `docs/phases/` until they're planned, as Coding, Claude's own API, Distribution, Mac support, hc, Embedded links, Chat rooms v2, and Local voice are.
+In order of execution priority. Checked phases are built. Each is marked **core** or **plugin** ([Core or plugin](CONVENTIONS.md#core-or-plugin)). A core seam is a part of the core that plugins plug into. Built phases link to their phase docs in `docs/_completed/phases/`. The rest are one-page stubs in `docs/phases/` until they're planned, as Coding, Claude's own API, Distribution, hc, Embedded links, Chat rooms v2, and Local voice are.
 
 - [x] [v1](docs/_completed/v1-plan.md) (core): bot profiles and a streaming chat
 - [x] [Provider logins](docs/_completed/phases/provider-logins.md) (core): ChatGPT, Grok, and Vercel accounts, API keys, and local model servers
@@ -91,14 +91,14 @@ In order of execution priority. Checked phases are built. Each is marked **core*
 - [x] [Phone v3](docs/_completed/phases/phone-v3.md) (plugin, with pills in core; 0.12.0): a call is a side conversation, with its own chat that can do anything the main chat can, and starts from a recap of it. At the end the bot writes its summary into a pill in the middle of the main chat, **Phone call · 4 min**. The pill is part of the history the model is sent, and opens the call on the right. Room calls work the same. The bot is a sidekick: it speaks first and hands longer work to subagents. ElevenLabs v3 and v4 voices too
 - [x] [Web tooling](docs/_completed/phases/web-tooling.md) (plugin, with a small addition to the computer, and a fix in core's skill names; 0.12.0): bots search, read, and research the web through providers added on the providers page, Keiro (BrowserFoundry), Firecrawl, Tavily, Exa, Brave, Parallel, Perplexity, Jina, Linkup, and SearXNG, or Parallel's free search with no key. fxbot reads a page itself, keeping off the machine and its network, or in the bot's own browser on its computer. Each added provider brings a skill, and it replaces a web MCP server. Web is one of the Essentials. Nous Portal's tools wait on a test with the owner's key
 - [x] [Input Markdown](docs/_completed/phases/input-markdown.md) (core, in the page, with Messages 0.3.0 and Chat rooms; 0.12.0): the message box formats as you type, as Slack's does, with its keys and a format bar, and sends standard Markdown; what the owner sent shows formatted. Every box, Messages' and a room's too, through one copy of ProseMirror the app shares with plugins
+- [x] [Mac support](docs/_completed/phases/mac-support.md) (core; 0.14.0): one line installs fxbot on a Mac, Linux, or Windows (in WSL 2) with no containers, and `fxbot` starts it: Node, Postgres, and the embedder in one archive, in the browser and installable as an app. The computer runs in a Lima VM on a Mac and on the machine itself on Linux and in WSL 2, with podman inside that the owner never sees. The install says why where the computer can't run, and the site shows the install for each OS. Checked on a real Mac and on Windows
 - [ ] [Chat rooms v2](docs/phases/chat-rooms-v2.md) (plugin, chat-rooms and phone, with small additions to what core gives plugins; planned): a room looks and works like a bot's chat with several bots, its replies with their steps, the chat's box with skills and files, a side panel, and plugins' places, and a room's call works like one bot's, hanging up on goodbye
 - [ ] [Local voice](docs/phases/local-voice.md) (plugin, phone's listener, with a container in the release install as the embedder is; planned): phone hears the owner on their own machine as they talk, with transcribe.cpp's streaming models and SAVA for turns, as Hex does
 - [ ] [Coding](docs/phases/coding.md) (plugin, with a door on the machine; planned): bots take coding projects, each task on a branch of its own, held to the project's checks, which the plugin runs itself, with a diff the user reads and lands with a click. Where the code is worked on is the user's choice: the bot's own computer, the machine fxbot runs on, another machine over SSH, or one of the user's own agents through herdr
 - [ ] [Claude's own API](docs/phases/claude-messages.md) (core; on hold until libfx is checked again): Claude by key over Anthropic's Messages API, with prompt caching, thinking at a bot's effort, cache counts in a turn's usage, and cache keys for the providers that want one ([#18](https://github.com/iammrduncan/fxbot/issues/18)). Meanwhile, Claude by key caches through AI Gateway
 - [ ] [Gateways](docs/phases/gateways.md) (plugins, with a small core hook): talk to bots from the chat apps you already use, as the owner, in the same conversation the app shows
 - [ ] [Telegram and Discord](docs/phases/telegram-and-discord.md) (plugins): the first two gateways
-- [ ] [Distribution](docs/phases/distribution.md) (core; planned, not scheduled): the main install, one download for Linux, macOS, and Windows that brings its own Postgres and embedder and a Linux machine for the computer, and later the desktop app; the container release is for hosting
-- [ ] [Mac support](docs/phases/mac-support.md) (core; planned, not scheduled): one line installs fxbot on a Mac, as Distribution's macOS download built first, with only the computer in a Lima VM, and a handoff to check it on a real Mac
+- [ ] [Distribution](docs/phases/distribution.md) (core; replaced by Mac support): fxbot as one download per OS with a desktop app; its Mac, Linux, and Windows parts moved to Mac support, and the desktop app is dropped
 - [ ] [Triggers](docs/phases/triggers.md) (plugins): webhooks and new email start a bot's turn
 - [ ] [Context management](docs/phases/context-management.md) (core): one never-ending chat that fits the model's context window, past the compaction libfx does
 - [ ] [Past sessions](docs/phases/past-sessions.md) (core): earlier conversations stay browsable
@@ -118,15 +118,34 @@ The previous design and spike are in [archive/](archive/README.md). The git host
 
 ## Install
 
-On Linux with systemd, `setup.sh` installs the newest release, or the one you name: on Debian, Ubuntu, Fedora, AlmaLinux and the other RHEL rebuilds, openSUSE, Arch, and the distros built on them, through apt, dnf, zypper, or pacman.
+On your own computer, one line installs fxbot as an app, as you, with no containers to learn: on a Mac with macOS 15 or newer, on Linux with glibc 2.36 or newer (Debian 12, Ubuntu 24.04, Fedora 37, or newer), or on Windows 10 or 11, in WSL 2's Ubuntu.
+
+```sh
+curl -fsSL https://fxbot.sh/install.sh | sh
+```
+
+It unpacks the newest release into `~/.fxbot`, checked against the release's `SHA256SUMS`: Node, fxbot, Postgres 17 with pgvector, and llama.cpp's embedder for memory search. It puts `fxbot` on your PATH, starts fxbot as your own service, which comes back at login, and opens it in your browser at `http://127.0.0.1:8787`, where it installs as an app. On Linux and in WSL 2, it asks once whether to set up the computer, which needs your password. On a Mac, the computer runs in a Linux VM that fxbot makes with Lima, with no password. [Install fxbot on your computer](https://fxbot.sh/docs/how-to/install-on-your-computer/) has each OS's steps.
+
+| Command | What it does |
+| --- | --- |
+| `fxbot` | Starts fxbot in the background, and opens it in the browser |
+| `fxbot stop`, `fxbot status`, `fxbot logs` | Stops it until the next `fxbot`, says whether it runs, and follows its log |
+| `fxbot update [<version>]` | Moves to the newest release, or the one named, as Settings' **Update** does, and goes back when the new one doesn't start |
+| `fxbot backup [<folder>]` and `fxbot restore <folder>` | Backs up the database, the plugins' files, and the key into `~/fxbot-backups`, and puts a backup back, the container release's too |
+| `fxbot computer on\|off` | Sets up the computer's engine, or takes it away |
+| `fxbot uninstall [--purge]` | Takes fxbot off your computer, keeping a backup unless `--purge` |
+
+Or ask your AI agent to set it up: `Set up fxbot on this computer for me: follow https://fxbot.sh/agent-setup.txt`. [Set up with your AI agent](https://fxbot.sh/docs/tutorials/set-up-with-an-agent/) has that, and all the docs as plain text.
+
+### On a server, with containers
+
+For a server, or a machine that's always on, `setup.sh` installs the newest release as containers, or the one you name, as root, on Linux with systemd: on Debian, Ubuntu, Fedora, AlmaLinux and the other RHEL rebuilds, openSUSE, Arch, and the distros built on them, through apt, dnf, zypper, or pacman. It runs on Linux older than the app needs too, such as Ubuntu 22.04 and RHEL 9. [Host fxbot on a server](https://fxbot.sh/docs/how-to/host-on-a-server/) walks through it.
 
 ```sh
 curl -fsSL https://fxbot.sh/setup.sh | sudo bash
 curl -fsSL https://fxbot.sh/setup.sh | sudo bash -s -- v0.3.0
 curl -fsSL https://fxbot.sh/setup.sh | sudo FXBOT_PORT=8780 bash   # another port than 8787
 ```
-
-Or ask your AI agent to set it up: `Set up fxbot on this computer for me: follow https://fxbot.sh/agent-setup.txt`. [Set up with your AI agent](https://fxbot.sh/docs/tutorials/set-up-with-an-agent/) has that, and all the docs as plain text.
 
 fxbot runs as containers: the app, its database in pgvector's Postgres image, and the local embedder for memory search, from one compose file. `setup.sh` checks the machine first, and stops with what to do before it changes anything when it can't install there ([Fix an install that stopped](https://fxbot.sh/docs/how-to/fix-an-install/)). Then it reads the versions the machine has and sets up what's missing: the engine that's there, a Docker that's running or podman, or else podman from the distro, or Docker's own `docker-ce` where that podman is too old, and Compose 2.26 or newer, from the distro or from Compose's own release. Each package it installs is listed in `/etc/fxbot/packages`. Then:
 - the `fxbot` user, and a key in `/etc/fxbot/secret.key` that only `fxbot` reads
@@ -296,7 +315,7 @@ The [release workflow](.github/workflows/release.yml) runs only on `main`. Relea
 
 The [Phases](#phases) list marks what's built, each linked to its phase doc in `docs/_completed/phases/`, which records what was planned, what was built, and what was checked. Each release's changes are in the [changelog](CHANGELOG.md).
 
-Nearly everything was checked against mock servers, stubbed sign-in services, and Chromium, not with real accounts, models, or phones. Phone's calls were also made on a real SignalWire account, to a real phone. Each phase doc lists what only a person can check.
+Nearly everything was checked against mock servers, stubbed sign-in services, and Chromium, not with real accounts, models, or phones. The app's install has its checks, on Linux, a Mac, and Windows, in its phase doc, [Mac support](docs/_completed/phases/mac-support.md). Phone's calls were also made on a real SignalWire account, to a real phone. Each phase doc lists what only a person can check.
 
 ## License
 

@@ -25,6 +25,7 @@ MorphoStain is an unsupervised, physics-guided deep learning framework that reso
 ## 📂 Repository Structure
 
     MorphoStain/
+    ├── assets/                      # Qualitative multi-panel figures & visual assets for documentation
     ├── dataDownloader.py            # Phase 0A: Streams SEA-AD WSIs from public AWS S3 bucket & runs QC
     ├── dataPatchifier.py            # Phase 0B: Level-0 512x512 tiling & flat-field background calibration
     ├── dataSplitter.py              # Phase 0C: Strict donor-isolated Train / Val / Test splitting
@@ -175,11 +176,44 @@ Evaluated across ***N* = 9,908 held-out test patches** from the SEA-AD cohort (B
 - **Uncertainty Calibration:** Expected Calibration Error (**ECE**) of **0.0125**.
 
 ---
+
+## 🔬 Zero-Shot Cross-Tissue & Biomarker Generalization
+
+Without any fine-tuning, **MorphoStain** generalizes seamlessly across unseen organs, staining protocols, and morphological subcellular targets (nuclear vs. membranous markers) across external pathology cohorts: [Human Protein Atlas (HPA)](https://www.proteinatlas.org/); Uhlén *et al.*, *Science*, 2015; [LYON19 Challenge](https://lyon19.grand-challenge.org/); Swiderska-Chadaj *et al.*, *Medical Image Analysis*, 2019; [DeepLIIF](https://zenodo.org/records/4751737); Ghahremani *et al.*, *Nature Machine Intelligence*, 2022). 
+
+Each 4-panel visualization illustrates: **(1)** Input IHC RGB patch, **(2)** Separated Hematoxylin nuclei channel (*C*<sub>HTX</sub>), **(3)** Separated DAB biomarker channel (*C*<sub>DAB</sub>), and **(4)** Calibrated epistemic uncertainty map (*u*<sub>var</sub>).
+
+### Nuclear & Membranous Stain Decomposition Examples
+
+- **Nuclear Proliferation Marker — Ki67 (HPA | Bone Marrow)**
+  ![Ki67 HPA Unmixing](assets/hpa_Ki67_Ki67_BM_10_x2048_y1536.png)
+
+- **Membranous Lymphocyte Marker — CD3/CD8 (LYON19 | Lymph Node)**
+  ![CD3 CD8 LYON19 Unmixing](assets/lyon19_CD3_CD8_ROI_110_x512_y0.png)
+
+- **Plasma Cell Membranous Marker — CD138 (HPA | Bone Marrow)**
+  ![CD138 HPA Unmixing](assets/hpa_CD138_CD138_BM_05_x1536_y1024.png)
+
+- **CD30 (HPA | Bone Marrow)**
+  ![CD30 HPA Unmixing](assets/hpa_CD30_CD30_BM_01_x2560_y1536.png)
+
+- **CD34 (HPA | Bone Marrow)**
+  ![CD34 HPA Unmixing](assets/hpa_CD34_CD34_BM_01_x1024_y2048.png)
+
+- **CD8 (HPA | Bone Marrow)**
+  ![CD8 HPA Unmixing](assets/hpa_CD8_CD8_BM_03_x1024_y1536.png)
+
+- **Ki67 (DeepLIIF | Breast Cancer Validation)**
+  ![Ki67 DeepLIIF Unmixing](assets/deepliif_Ki67_BC-DeepLIIF_Validation_Set_31_4.png)
+
+---
+
 ## 🙏 Acknowledgments & Data Availability
 
 Whole-slide neuropathological imaging data were provided by the **Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD)** consortium (accessible via the [SEA-AD Data Portal](https://portal.brain-map.org/explore/seattle-alzheimers-disease) and the AWS Open Data Registry at `s3://sea-ad-quantitative-neuropathology/`; Gabitto et al., 2024). We obtained external breast cancer HER2 IHC validation data from the **Breast Cancer Immunohistochemical Image Generation (BCI) Challenge** benchmark dataset (available at [bci.grand-challenge.org](http://bci.grand-challenge.org/); Liu et al., 2022).
 
 ---
+
 ## 📖 Citation
 
 If you find MorphoStain useful in your research, please cite our paper:
@@ -192,5 +226,5 @@ If you find MorphoStain useful in your research, please cite our paper:
   year         = {2026},
   elocation-id = {2026.11.15.26368147},
   doi          = {10.64898/2026.11.15.26368147},
-  url          = {https://doi.org/10.64898/2026.11.15.26368147}
+  url          = {[https://doi.org/10.64898/2026.11.15.26368147](https://doi.org/10.64898/2026.11.15.26368147)}
 }

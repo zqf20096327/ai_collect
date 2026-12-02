@@ -25,7 +25,7 @@ The codebase is generic - the bot's identity (name, persona, labels) lives in th
 - **macOS first.** It is developed and run on a Mac. These parts are Mac-only:
   - **desktop control** (`bin/desktop.ts`, `bin/mac-ui.js`: `osascript` and the Accessibility permission, see [Desktop access](#desktop-access));
   - **Keychain token key mode** (`TOKEN_KEY_SOURCE=keychain`; the default `file` mode works anywhere);
-  - **restart via launchd**: `bin/jarvis-restart.sh` asks the running bot to exit once idle and relies on a supervisor to start it again. On a Mac the repo ships a LaunchAgent template (`launchd/com.example.jarvis.plist`) that runs the release supervisor `bin/jarvis-release.sh` instead of `bun` directly: each restart is built and checked in its own per-commit folder, health-checked after the start and rolled back by itself, with `jarvis-release.sh rollback` as the way back that needs neither the bot nor CI (see `docs/releases.md`, including the one-time manual install). Elsewhere use anything that restarts the process on exit (systemd `Restart=always`, a container restart policy, ...); `jarvis-restart.sh` then checks the checkout in place, as before.
+  - **restart via launchd**: `bin/jarvis-restart.sh` asks the running bot to exit once idle and relies on a supervisor to start it again (signed with the dashboard secret; with no secret file yet, i.e. a bot from before it, the request goes unsigned once, see [Dashboard](#dashboard)). On a Mac the repo ships a LaunchAgent template (`launchd/com.example.jarvis.plist`) that runs the release supervisor `bin/jarvis-release.sh` instead of `bun` directly: each restart is built and checked in its own per-commit folder, health-checked after the start and rolled back by itself, with `jarvis-release.sh rollback` as the way back that needs neither the bot nor CI (see `docs/releases.md`, including the one-time manual install). Elsewhere use anything that restarts the process on exit (systemd `Restart=always`, a container restart policy, ...); `jarvis-restart.sh` then checks the checkout in place, as before.
 - **On Linux** everything else runs (Slack, memory, dashboard, commands, GitHub App, reviews). Desktop control is unavailable, keychain mode is unavailable (stay on `file`), and restarts need your own supervisor.
 - **Orca is optional.** It is the multi-agent IDE the owner's turns use for background workers; with it missing or stopped, turns get no `ORCA_TERMINAL_HANDLE` and fall back to the Agent tool. Turn it off with `ORCA_TERMINAL_WORKTREE=off`.
 
@@ -49,7 +49,7 @@ Before deploying beyond a trusted, sandboxed machine:
 
 - keep `owner` and any role you grant `tools:full-access` tiny and trusted (the owner cannot be removed); give everyone else a sandboxed role (`pal`/`executer`, or a custom one)
 - run in a container / low-privilege user with a scoped filesystem and limited network egress
-- keep the dashboard on loopback (default) and the token secret
+- keep the dashboard on loopback (default) and the token secret; its admin endpoints also need the dashboard secret (see [Dashboard](#dashboard)), so another local process, a sandboxed turn included, cannot call them
 - rotate any tokens that have appeared in logs or chat
 
 ## Stack
@@ -92,6 +92,7 @@ Required / notable env (see `.env.example`):
 | `COMMAND_PREFIX` | message command trigger (default `//bot`; legacy `!` always works) |
 | `SLASH_COMMAND` | Slack slash command to register (default `/bot`) |
 | `OWNER_SLACK_ID` | the owner, cannot be removed |
+| `OWNER_INTERRUPT` | `on` (default): the owner's own message into a thread whose turn the owner typed ends that turn (same stop as the stop button) so the message is read at once; `off` queues it behind the turn |
 | `RESTART_TURN_BUDGET_MS` | while a restart waits, new messages still run, each turn on this budget (default `120000`); past it the thread is told to hold on and the turn is cut, then picked up again on the same session after the restart |
 | `DRAIN_NOTICE_CHANNEL` | channel for the one restart notice listing waiting threads (unset: silent); also where the inner child logs voice drift unless `inner_child_drift_channel` is set, and where a press on Slack's stop button is reported (the stopped thread is not told) |
 | `OFFLINE_ALARM_CHANNEL` | channel told when the host loses its connection, via a Slack scheduled message kept armed; a channel id, not a name (unset: no alarm) |
@@ -109,7 +110,8 @@ Required / notable env (see `.env.example`):
 | `MERGE_GATE_REQUIRED_CHECKS` | checks that must be green on the head sha, comma list (default `checks,gitleaks`) |
 | `MERGE_GATE_ATTESTERS` | accounts whose `[review round N]` / `[verify]` words count, comma list; required for runtime code (default empty: nobody's count, so no runtime PR merges; the repo is public and "anyone but the author" would let any GitHub user vouch) |
 | `MERGE_GATE_FLOW_AUDIT` | `on`: the gate also needs the full-flow audit (see [Auditing the review flow](#auditing-the-review-flow)): the latest `[flow-audit]` comment of an attester carries `HEAD: <the head sha>` and ends `VERDICT: clean`; `off` (default) changes nothing |
-| `MERGE_GATE_APP_VERDICTS` | `on`: a review, verify or flow-audit counts only from an account GitHub types as a Bot (a human login is rejected outright) and the verifier and flow auditor must be two accounts; the author and the app itself still never count. **Keep `off` until per-role tickets ship**: the bot refuses to start with it `on` unless `MERGE_GATE_ROLE_TICKETS=on` (default `off`), because an app comment alone cannot tell a writer's from a reviewer's |
+| `MERGE_GATE_ROLE_TICKETS` | `on`: `worker-ticket <owner/repo> <dispatch> role:reviewer\|verifier\|flow-auditor` can be minted and used (a comment-only ticket bound to one dispatch, one role per dispatch, never the writer's), and the bot stamps and audits every comment such a ticket posts (see [Verdict identity](#verdict-identity-role-tickets)); `off` (default): no role can be minted or used and nothing changes. Safe to turn on first: with `MERGE_GATE_APP_VERDICTS` off the stamp is an audit trail and merging is unchanged |
+| `MERGE_GATE_APP_VERDICTS` | `on`: a review, verify or flow-audit counts only as a role-stamped comment of the app whose stamp matches the bot's own audit row and names the head (a human login, an unstamped app comment, a writer's comment, a stamp on another sha, the wrong role and the writer's own dispatch never count); the attester list is not used for those three. Needs `MERGE_GATE_ROLE_TICKETS=on` (the bot refuses to start otherwise) and only matters with `MERGE_GATE=on`; default `off`. See [Verdict identity](#verdict-identity-role-tickets) for when to turn it on |
 | `SELF_PR_AUTHOR` / `SELF_PR_REVIEWER` | gh logins for the bot's own PRs: the author opens the PR and answers reviews, the reviewer posts its reviews (request changes or approve) and merges. Both or neither, and not the same login (otherwise: one account) |
 | `ACCEPTED_BOT_IDS` | Slack bot ids, comma list, whose messages are answered as the person they post for. A bot that posts with a person's user token carries both a `bot_id` and that person's `user`; with its id listed the message is handled as that user speaking, authorized through the normal access check (exactly that person's role, never more). A bot message without a `user` is still ignored, and after 3 accepted-bot turns in a row in one thread with no person writing, the bot stops answering bots there until a person does. The turn's context marks such a message `via bot` next to the person. Default empty: every bot message is ignored |
 | `REVIEW_ROUNDS_MAX` | review rounds a PR is followed for, the review that was asked for included (default `5`; `0` turns following off). See [Review rounds](#review-rounds) |
@@ -121,7 +123,8 @@ Required / notable env (see `.env.example`):
 | `WHISPER_BIN`, `WHISPER_MODEL_PATH`, `FFMPEG_BIN`, `WHISPER_TIMEOUT_MS` | voice messages are transcribed locally (ffmpeg, then whisper.cpp's `whisper-cli`, language auto-detected). Defaults: `/opt/homebrew/bin/whisper-cli`, `~/.local/share/whisper-models/ggml-large-v3-turbo-q5_0.bin`, `/opt/homebrew/bin/ffmpeg`, 120000 ms per step. A missing binary or model never drops the clip: the turn starts with a note that it could not be transcribed |
 | `WORKER_ROLE_MCP_DENY` | servers kept out of one role's Orca workers on top of `WORKER_MCP_DENY`, `role=names` pairs split by `;` (`reviewer=pg-prod,ch-ro;investigator=pg-prod`; roles `writer`, `reviewer`, `verifier`, `investigator`). Default empty. See "Tools by worker role" |
 | `WORKER_HOME_DIR` | the shared worker home; each role's workers start in `<it>-<role>` (`--worktree path:<it>-<role>`), made next to it; the MCP exclusion and the role's tool rules are written there and never into a folder you work in. Default `~/.jarvis/worker-home`, created at boot and registered with Orca (as a plain folder) the first time a worker is about to start. See "Keeping MCP servers out of workers" |
-| `DASHBOARD_PORT` | dashboard port (local, loopback-only, no auth) |
+| `DASHBOARD_PORT` | dashboard port (loopback-only; the admin endpoints need the secret below) |
+| `DASHBOARD_SECRET_PATH` | the dashboard's admin secret file (default `~/.config/jarvis/dashboard-secret`). The bot makes it, mode 0600, on first boot (until then `bin/jarvis-restart.sh` sends its restart request unsigned, which only a pre-auth bot accepts); if it cannot read or make it, every admin endpoint refuses (boot log: `REFUSING every admin endpoint`) while turns and `/health` keep working. Open the UI with `bin/dashboard-open.sh` |
 | `DASHBOARD_ALLOWED_ORIGINS` | extra browser origins allowed to POST (proxy/tunnel access) |
 | `DATABASE_PATH` | the live sqlite file (default `data/bot.db`). Put it **outside the git checkout**, `~/` works, e.g. `~/.jarvis/data/bot.db` - see [Where the database lives](#where-the-database-lives) |
 | `DATABASE_MIGRATE_FROM` | one-time move: when `DATABASE_PATH` does not exist and this file does, the first boot fills it with a consistent snapshot of this one (the old file is only read). Unset: nothing |
@@ -209,7 +212,7 @@ Every command is gated by its own `command:<name>` grant, and its sub-actions by
 | `workflow <task>` / `workflow stop [<thread-link>]` / `workflow status` (alias `wf`) | executer, admin | start a long task in this thread and keep talking to it (see [Workflows](#workflows)) |
 | `limit [@user] [n\|default]` (alias `quota`) | pal, executer, admin (setting: `settings:manage`) | show command allowance; `settings:manage` sets someone's |
 | `mindful [hours]` / `mindful continue\|reply <thread-link>` (aliases `mind`, `whatsup`) | admin | everything it is doing: stuck turns (a failed last turn; one a person stopped is not stuck), Orca tasks whose worker is gone and quiet PRs on its own repo (each with the thread that started it), what is running and waiting, and what it cost - see [Stuck work](#stuck-work) |
-| `watch [pr\|checks\|reply\|url\|worker <target>] [--every 1m] [--until 45m\|2h\|30d] [--critical [--of <id>]] <what to do>` / `watch list` / `watch cancel [<id>]` / `watch done <id>` | pal (a raw `-- <shell>` check: executer) | wait outside any turn, then carry on in the thread by itself. `--critical` (owner only) is for a watch that must never stop silently: if the turn it fired fails or ends without setting the next critical watch, the watch is armed again (slower each time, 5 min to 1 h) and the owner is DMed once, tagged, held until quiet hours end (the next watch is set with `--critical --of <id>`, the id the fired turn is told; an expired watch or a broken check is not re-armed, but the owner is DMed once that it gave up); `watch done <id>` says the job is finished |
+| `watch [pr\|checks\|reply\|url\|worker <target>] [--every 1m] [--until 45m\|2h\|30d] [--critical [--of <id>]] <what to do>` / `watch list` / `watch cancel [<id>]` / `watch done <id>` | pal (a raw `-- <shell>` check: executer) | wait outside any turn, then carry on in the thread by itself. `watch reply` fires the moment the reply is posted (the Slack message event, even in a muted thread; never on the bot's own post) and re-polls only as a fallback every 5 minutes; `watch reply ... --after <ts>` (the ts the fired hand-back names) starts after the message that fired the last one. `--critical` (owner only) is for a watch that must never stop silently: if the turn it fired fails or ends without setting the next critical watch, the watch is armed again (slower each time, 5 min to 1 h) and the owner is DMed once, tagged, held until quiet hours end (the next watch is set with `--critical --of <id>`, the id the fired turn is told; an expired watch or a broken check is not re-armed, but the owner is DMed once that it gave up); `watch done <id>` says the job is finished |
 | `loop every <monday 9am\|day at 18:00\|6h\|week> [--name "PR board"] <prompt>` / `loop list` / `loop rename <id> <name>` / `loop cancel <id>` | admin | run a prompt on a schedule, as a real turn, with nobody present. Every loop has a name: `--name "PR board"` (or `--name board`, `--name=board`) between the schedule and the prompt, else the first four words of the prompt (the command, for a shell loop); `loop rename <id> <name>` changes it later (yours, or the owner's), so `loop rename 3 PR board` fixes a loop that was only ever `loop #3`. A name is plain words: Slack's escapes and links are read first (`&amp;` is `&`, `<url|label>` is `label`), then markup, `<>`, `&` and `|` are stripped and it is clipped to 40 characters; an apostrophe inside a single-quoted name is fine (`--name 'Kai's board'`). The name shows wherever the loop is mentioned: the fire header (`🔁 PR board - loop #3, every 1h · created here`, posted only with a run's reply, where `created here` links to the message that created the loop - a thread reply links into its thread; loops made before that was kept link to their thread, or show no link), `loop list` (the same link per loop), the confirmation, cancel and rename replies, the failure / stopped notices and the settled approval text; the approval DM shows the turn-chosen name on its own line, never in the headline. A shell loop is never typed (not even by the owner): ask me in plain words and I write the script, post the exact command and schedule to the owner's DM and only run it after the owner presses Approve (Reject, or 24h with no answer, deletes it; `loop list` shows it as pending meanwhile). Times are the host's clock, like `remind`; a prompt loop is at most hourly (`every 1h` at the fastest) and a shell loop `every 5m`. Each fire runs on Sonnet (`model:loop`), not the creator's role model. A loop is **silent unless it has something to say**: each fire runs the turn as the creator (prefixed `[loop <id>]`, told nobody is watching and to post nothing in Slack unless the loop's own task asks to send/post/report something or something needs a person, else to reply with exactly `NO_REPLY`), and a run that answers `NO_REPLY` (or ends in it) leaves nothing in Slack, not even a header - except that a run that sets a watch posts its header alone, as the thread the watch reports into. A run that does answer posts one top-level message in the creator's **DM** with the bot - the header line, then the reply - and a reply under it continues the same session; nothing is posted in the channel or thread the loop was created in, which only gets a short confirmation. Want a post every time (`every day send me a fun fact`)? Say so in the prompt. A shell loop runs no turn and spends no tokens; only a failure (non-zero exit or timeout) sends one short line to the creator's DM, and the loop carries on. A run missed while the bot was down happens once on startup, never a backlog. Ten loops per person. `loop help` for the card |
 | `promote @user [role]` / `demote @user [role]` | none (owner only until granted) | change role: to the named one, else to the highest role below owner / the least-privileged one |
 | `role list` / `show <role>` / `perms [filter]` / `create <name> [from <role>] [description]` / `grant <role> <perm...>` / `revoke <role> <perm...>` / `delete <role>` / `rename <old> <new>` / `rank <role> <n>` / `describe <role> <text>` / `on\|off <role>` / `default <role>` / `denytools <role> <pattern...\|none>` (alias `roles`) | *owner* | see and edit roles and the permissions they grant - see [Roles & tool access](#roles--tool-access) |
@@ -464,9 +467,11 @@ run it with the role first and to start the worker in that folder.
 | Role | Cannot | Can |
 |---|---|---|
 | `writer` | merge by hand (`gh pr merge`, `github-app.sh pr-merge`, a merge through `gh api`) | edit, commit, push its branch, open the PR, land it with `bin/merge-when-green.sh` |
-| `reviewer` | edit, commit, push, merge, open or edit a PR, any github-app action but `comment` | read the PR (`gh pr view` / `diff` / `checks`, `gh api` for reviews and comments), post a review, cut its own `git worktree` to run the checks |
-| `verifier` | the same as the reviewer, and no review | run the change in a worktree of its own, comment its verdict |
+| `reviewer` | edit, commit, push, merge, open or edit a PR, any github-app action but `comment` | read the PR (`gh pr view` / `diff` / `checks`, `gh api` for reviews and comments), post a review, cut a checkout of the PR head with `bin/worker-checkout.sh` to run the checks |
+| `verifier` | the same as the reviewer, and no review | run the change in a checkout of the PR head cut with `bin/worker-checkout.sh`, run a prompt or skill change live with `bin/verify-prompt-run.ts` (never raw `claude`), comment its verdict |
 | `investigator` | edit or write a file, commit, push, merge, comment, any write to GitHub | read the repository and GitHub |
+
+A reviewer or verifier cannot reach the repository with git at all (it starts in its own home: `git -C` is denied, and `cd` out of the home, so `cd <repo> && git ...` too, is not allowed), so an allow rule for `git fetch` or `git worktree add` would never have helped. `bin/worker-checkout.sh add <pr> [sha]` (allowed to those two roles, with `remove <pr>`) fetches `pull/<pr>/head` itself, refuses a head that is not `sha`, cuts a detached checkout at `<home>/checkouts/pr-<pr>`, runs `bun install` (and in `web/`) there and prints `CHECKOUT=<folder>`: inside the home the worker can `cd`, `bun test` and `bun bin/...`. It commits, pushes and merges nothing, and the verifier brief (`bin/verify-brief.ts`) names its absolute path. A verifier proves a prompt, guide or skill change by what the model DOES (`prompt.2`), and a bare nested `claude -p` is refused in its sandbox, so `bun <repo>/bin/verify-prompt-run.ts --system-file <rendered rules> --message <text> --out <trace>` (optionally `--settings-file`, `--model`) runs one headless `claude -p` in a throwaway cwd with the host's existing login (real HOME, no token passed on, PATH/HOME/USER/TERM/TMPDIR/locale only: no GitHub or Slack token, no ticket file, no `BOT_*`/`JARVIS_*`), CLAUDE.md files, user settings, MCP, skills and auto-memory off, settings carried over are `model` and `permissions.deny`/`ask` only, tools asked for and denied (an `allow` would run for real with the host's logins), keeps the stream-json trace in `--out`, prints one line per `tool_use`, exits non-zero on a failed run, an error result or an empty stream and removes the folder. The verifier's allow rule names its own `checkouts/pr-*` and the repository (`bun bin/worker-mcp-trim.ts --role verifier` writes it); it is documentation in a worker with prompts off, and the role also allows `bun run:*`, so the rules are a convenience and not a boundary: the safety is in the helper itself (no secrets in its env, nested tools denied, a temp cwd). The network is not narrowed (claude reaches the model API).
 
 Deny rules are enforced by the session before a tool runs, whatever its permission mode (checked on Claude Code 2.1.285 against `git push`, `gh pr merge` and a merge through `gh api`, also behind a `GH_TOKEN=$(...)` assignment and through `cd <repo> && git ...`, which is how a worker reaches the repository: `git -C` is not allowed). The allow list only
 matters in a permission mode that asks: there a command in neither list asks for
@@ -984,8 +989,8 @@ The ticket lives in the spawned CLI's **environment**, not its prompt. That is
 not a detail: a thread holds one long-lived session, so every system prompt it
 was ever handed is still in its context. A ticket printed there is one the model
 will eventually retype from memory - expired by then, since tickets have a TTL,
-a use count, and die with a restart. When that happens every command in the
-thread comes back `that ticket is not valid any more` and nothing said inside
+a use count, end with their turn, and die with a restart. When that happens every command in the
+thread comes back `that ticket is not valid any more` (or `that ticket belonged to a turn that has already ended`) and nothing said inside
 the conversation can fix it.
 
 It also closed a worse door. A remembered ticket belonged to whoever was
@@ -1065,14 +1070,14 @@ gets a read-only ticket for the length of each check.
 Reads are not channel-scoped, so a turn in a public channel can still read a
 private conversation the bot is in and write it into that channel (the token
 allowed the same before). A full-access turn is still the host user: it can read `.env` and the token files
-off disk, and the dashboard's loopback API has no authentication, so it can reach
-the console routes (`/api/slack/post`, ...) with `curl` and act as the bot in any
-channel. Closing those is a separate decision about what a full-access turn may
-read and call.
+off disk, and the dashboard secret with them (the admin routes such as `/api/slack/post`
+answer 401 without it, so a process that cannot read the file cannot act as the bot in
+any channel; one that can, can). What a full-access turn may read and call is a
+separate decision.
 
 ## Seatbelt
 
-> **Not ready to switch on.** The final review of this change confirmed holes that are still open (Claude's shell snapshots and other repos under `~/Workspaces` can be planted, some home dot-files and other repos' `.env` files can be read, package caches are writable, the dashboard's other endpoints have no authentication). Merging it is safe because it is off by default and changes nothing then. The list and the fixes are in `CLAUDE.md`, the "Seatbelt" entry.
+> **Not switched on yet.** The final review (round 5) confirmed five holes. A-D (Claude's shell snapshots, other repos under `~/Workspaces`, stray home dot-files and `.env` files, shared package caches) are closed by this change. E (the dashboard's other endpoints had no authentication) is closed by the dashboard secret (see [Dashboard](#dashboard)): all five are closed. It stays off by default and changes nothing until you switch it on. The list is in `CLAUDE.md`, the "Seatbelt" entry.
 
 Every turn, every Orca worker and the bot are one macOS user, so a worker's shell could read the GitHub App key and run `gh auth token`. The seatbelt takes those credentials out of reach of anything the bot or Orca *starts*, with no second user and no sudo. It is **off by default**: until you switch it on, nothing changes.
 
@@ -1084,61 +1089,6 @@ What runs under it is cut off from the keychain, `~/.config/gh`, `~/.config/jarv
 2. In Orca: Settings, Agents, `claude`, command override: `<checkout>/bin/sandboxed-claude.sh`. This is what wraps every Orca worker, including one a worker starts itself.
 3. In `.env`: `SEATBELT=on`. Restart the bot.
 4. A reviewer or verifier posts with a ticket that carries `comment` (a proxied review is a comment; approvals are not available inside).
-5. Run `bin/sandbox-selftest.sh` (macOS) to see every escape refused. Switch off: `SEATBELT=off` and clear the Orca override.
+5. Run `bin/sandbox-selftest.sh` (macOS) to see every escape refused, A-D included. Switch off: `SEATBELT=off` and clear the Orca override.
 
-Inside, the home folder is closed by default (reads and writes) with an allowlist; `ps` cannot run; ssh remotes and `gh auth token` do not work, so push over https with a `push` ticket. Before you rely on it, run `bin/sandboxed-claude.sh -p hi` once with the token file in place: a turn through the OAuth token was not exercised end to end here. Limits, honestly: outside the checkout and the home's dot-entries the profile is a denylist, so another repo's `.git/config` is still writable; gh writes through the proxy are authored by the host's gh login (use `bin/github-app.sh` for the app's name); git metadata of a worker's own worktree stays writable (run unsandboxed git there with `-c core.fsmonitor=false -c core.hooksPath=/dev/null`); a wrapped worker's agent-hook status reports no longer reach Orca; the dashboard's other endpoints have no authentication and loopback stays reachable (the proxy needs it), so a sandboxed process can still call them until a separate decision closes that; a push-grant ticket's token is held inside; `git push -u` cannot write the shared `.git/config` (push with an explicit branch); a process outside the sandbox (your own terminal, the host's `gh` login) still holds the credentials;  owner turns lose the claude.ai connectors and desktop control while it is on. The real fix is a separate macOS user for the keys (not built here).
-
-## Stopping a turn
-
-A chat turn can run for the better part of an hour, so there is a way to end one
-that is going the wrong way instead of waiting it out.
-
-Send anything while a turn is running and the thread says nothing: the message
-queues silently and runs when its turn comes. There is no "still working on ...
-yours is next" notice. To end the running turn, press Slack's own stop button on
-the session, or use `//bot stop`. Both follow one rule: your own turn, or an admin
-or the owner for someone else's. Anyone else's press is ignored (they get a
-private notice) and the turn keeps going.
-
-`//bot stop` ends the turn from a thread without needing a new message: a turn
-going wrong while you have nothing to add.
-It also ends the background agents the thread's turns started outside their
-own process - `claude --bg` sessions and Orca workers, from this turn or an
-earlier one - and says what it stopped ("stopped the turn, and 1 background
-agent it started"). They are found from the thread's tool log (the launch
-command and the id it printed) and stopped with `claude stop` /
-`orca orchestration worker-stop`, never by killing processes, so nobody
-else's session is touched. Background agents started with the Agent tool run
-inside the turn and end with it.
-
-Your own turn is yours to stop. Stopping someone else's takes an admin, because
-a turn is their work and - with per-user tokens - their money. A button that
-outlived its run says so rather than failing: it sat in the channel while the
-work finished on its own.
-
-A stopped turn is **not** reported as a failure. It is killed the same way a
-timeout kills one, so without care it would come back as "ran past my time
-limit"; whoever stopped it already knows, and the thread has been told.
-
-## Orca workers' questions
-
-An owner turn that starts an Orca worker (`orca orchestration worker-start`; no other role may) is that
-worker's coordinator, through the bot's own Orca terminal - a bare shell, so
-nobody would see a question the worker asks, and it would wait forever. The
-bot links every worker to the Slack thread whose turn started it (chat or
-workflow; a GitHub App turn has no thread and is not linked), reads each such
-Run's mailbox every 30 seconds, and puts any question still waiting to that
-thread as a turn opening with `[orca question]`. The turn answers it with
-`orca orchestration reply` from what the thread knows, or picks the safe
-option and says so; it never waits on the thread. Each question is delivered
-once, a delivery a restart cut is retried while the question is still open,
-and an answered question or a finished worker gets no turn. In a workflow
-thread the question goes to the workflow's worker session, not the front,
-since only the worker can run `orca`.
-
-## What an Orca worker cost
-
-Orca keeps no tokens, cost or session id for a worker, so the bot reads them
-from the worker's own Claude Code transcript: `worker-read --source
-transcript` gives one of its message ids, and that id is the `uuid` of a line
-in `~/.claude/projects/<worker folde
+**What is left for you before switching on:** follow the Dashboard section's owner steps for the admin secret (hole E is closed in code); do steps 1-3; r

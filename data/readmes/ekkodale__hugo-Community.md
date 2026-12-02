@@ -1,165 +1,101 @@
-# 🏢 hugo - Your Complete On-Premise AI Solution
+# hugo Community
 
-> **Transform your organization with a secure, scalable, and fully customizable AI platform that keeps your data where it belongs - within your company.**
+> An AI assistant for your company's knowledge that runs on your own infrastructure. Version 2026.07.
 
 [![Open WebUI](https://img.shields.io/badge/Powered%20by-Open%20WebUI-blue?style=for-the-badge)](https://openwebui.com/)
 [![LiteLLM](https://img.shields.io/badge/AI%20Gateway-LiteLLM-green?style=for-the-badge)](https://litellm.ai/)
-[![Docker](https://img.shields.io/badge/Deployment-Docker-2496ED?style=for-the-badge&logo=docker)](https://docker.com/)
+[![Docker](https://img.shields.io/badge/Runs%20on-Docker-2496ED?style=for-the-badge&logo=docker)](https://docker.com/)
 
----
+hugo brings a chat interface and your documents together. It reads your sources (SharePoint, BookStack, Markdown files), turns them into a searchable knowledge base and answers questions with references to the original documents. Everything runs in containers you operate, and the language model is reached through a gateway you configure, so you decide which provider sees which data.
 
-## **Why hugo?**
+## What is inside
 
-In today's AI-driven world, **data ownership** and **security** aren't just preferences—they're business imperatives. While cloud-based AI solutions expose your sensitive information to external providers, **hugo** ensures your company's knowledge remains **100% internal** and **fully under your control**—as a fully on-premise solution running inside your infrastructure.
+| Feature | What it does |
+|---|---|
+| Chat | Open WebUI with Postgres, Redis and SeaweedFS as S3 file storage, plus Open Terminal |
+| Knowledge search over MCP | hugoMCP offers `search_knowledge` to Open WebUI and to any other MCP client, protected by an API key or Keycloak |
+| Data ingestion | Airflow pipelines for SharePoint, BookStack and local Markdown files: Docling converts documents, chunks are embedded and stored in Qdrant |
+| Document upload | Files dropped into the chat are converted by Docling |
+| Sign-in | Keycloak with a ready realm for Open WebUI, BookStack and hugoMCP |
+| Model gateway | LiteLLM in front of Azure OpenAI, Google Gemini or any other provider LiteLLM supports |
+| Observability | Langfuse with an OpenTelemetry collector traces every model call |
+| Wiki | BookStack as a ready knowledge source |
+| Workflows | n8n for automations around the assistant |
+| Local models | Hugging Face Text Embeddings Inference for embedding and reranking on your own hardware |
 
-```mermaid
-graph TB
-    A[Your Company Data] --> B[Internal AI Stack]
-    B --> C[Secure Knowledge Base]
-    B --> D[Custom AI Models]
-    B --> E[Company-Specific Tools]
+## Quick start
 
-    F[External Cloud AI] -.->|❌ Data Exposure| G[Third-Party Servers]
+You need Docker with Docker Compose v2 and an API key for a model provider. All commands run in `_docker/`. Image versions are pinned to the state of July 2026.
 
-    style A fill:#e1f5fe
-    style B fill:#c8e6c9
-    style C fill:#c8e6c9
-    style D fill:#c8e6c9
-    style E fill:#c8e6c9
-    style F fill:#ffcdd2
-    style G fill:#ffcdd2
-```
+1. Copy the example configuration. Replace every `CHANGE_ME_` and `SET_TO_` value and enter your model provider in `.env.base` and `config/litellm-config.yaml`.
 
----
+   ```bash
+   cd _docker
+   cp env-examples/.env.base.example .env.base
+   ```
 
-## **What Makes This Special?**
+2. Set the passwords and client secrets in `keycloak/realm-export.json/realm-export.json`. Keycloak imports this realm on its first start.
 
-### **Complete Data Sovereignty**
+3. Add `127.0.0.1 keycloak` to your hosts file, so your browser and the containers reach Keycloak under the same name.
 
--   **Zero external data exposure** - Your conversations, documents, and insights never leave your infrastructure
--   **Air-gapped deployment options** for maximum security
--   **GDPR and HIPAA compliant** architecture ready
+4. Start the base stack.
 
-### **Your Company's Knowledge, AI-Powered**
+   ```bash
+   docker compose --env-file .env.base -f docker-compose.base.yml up -d
+   ```
 
-Transform your organization's collective knowledge into an intelligent, queryable system:
+5. Open http://localhost:3000 and sign in with a user of the `hugo` realm.
 
--   **Document intelligence** - Upload PDFs, Word docs, presentations, and more
--   **Institutional memory** - Capture and preserve company expertise
--   **Instant knowledge retrieval** - Ask questions about your company data in natural language
+Langfuse issues its API keys in its own interface at http://localhost:3001. Enter them as `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_OTEL_AUTH_HEADER` in `.env.base` and start the base stack again.
 
-### **Built on Battle-Tested Technology**
-
-**Open WebUI** - The world's fastest-growing AI platform:
-
--   Effortless Setup
--   OpenAI API Integration
--   Granular Permissions and User Groups
--   Responsive Design
--   Supports: Document Extraction, WebSearch, Image Generation
--   Trusted by: NASA, Canadian & Dutch Governments, IBM, LG, Alibaba, Top academic institutions
-
-**LiteLLM** - Universal AI gateway supporting 100+ AI providers:
-
--   Seamless model switching
--   Cost optimization
--   Rate limiting & monitoring
--   Unified API interface
-
----
-
-## **Architecture Overview**
-
-![See _docu/project/software_architecture-community.svg](_docu/project/software_architecture-community.svg)
-
----
-
-## **Extensibility & Custom Integration**
-
-### **Unlimited Customization**
-
--   **Custom AI pipelines** - Build company-specific AI workflows
--   **Tool integration** - Connect to your existing systems (CRM, ERP, databases)
--   **Custom authentication** - LDAP, SSO, Active Directory integration
-
-### **Real-World Use Cases**
-
--   **Construction Standards & Compliance:** Semantic retrieval across building acts, laws and norms.
--   **Template-Based Expert Report Generation:** Structured inspection / assessment reports from predefined templates.
--   **Sales Enablement:** Product specs, pricing, and competitive intelligence (e.g., for bidding and project acquisition).
--   **Technical Documentation:** Code repositories, API docs, and system knowledge (e.g., equipment manuals, BIM standards)
--   **HR Assistant:** Employee handbook, policies, and procedure queries.
-
----
-
-## 🚀 **Quick Start**
-
-Get your enterprise AI stack running in minutes:
-
-### Prerequisites
-
--   Docker and Docker Compose installed
--   Git (for cloning the repository)
--   At least one AI provider API key (Azure OpenAI, Google Gemini, or Hugging Face) OR a pc with sufficient specs, including a strong GPU for locally hosted LLMs
-
-### Estimated Minimum System Requirements
-
-Estimated minimum requirements vary depending on your deployment configuration.
-
-| Configuration                                 | RAM  | Storage | CPU      | GPU VRAM | GPU            | CUDA |
-| --------------------------------------------- | ---- | ------- | -------- | -------- | -------------- | ---- |
-| **LiteLLM + Open WebUI (Cloud Models)**       | 2GB  | 14GB    | Moderate | —        | —              | —    |
-| **LiteLLM + Open WebUI (Self Hosted Models)** | 26GB | 54GB    | Good     | 12GB     | Nvidia Turing+ | ✓    |
-| **All Services (Cloud Models)**               | 6GB  | 40GB    | Good     | —        | —              | —    |
-| **All Services (Self-Hosted Models)**         | 30GB | 54GB+   | Good     | 12GB     | Nvidia Turing+ | ✓    |
-
-### Setup & Deployment
-
-**Quick setup:**
-
-1. Clone the repository:
+The local embedding and reranking models start on request. They need a GPU or plenty of memory: the embedding model alone takes more than 20 GB on a CPU.
 
 ```bash
-git clone https://github.com/ekkodale/hugo-Community
-cd hugo/_docker
+docker compose --env-file .env.base -f docker-compose.base.yml --profile local-models up -d
 ```
 
-2. Follow the [Docker Deployment Guide](./_docker/README.md)
+### Data ingestion
 
-3. Access your AI platform at: `http://localhost:3000`
+```bash
+cp env-examples/.env.data-ingestion.example .env.data-ingestion
+docker compose --env-file .env.data-ingestion -f docker-compose.data-ingestion.yml up -d --build
+```
 
----
+Fill in the variables of the source you want to ingest. The pipelines appear in Airflow at http://localhost:8088.
 
-## **Ready to Transform Your Organization?**
+### hugoMCP
 
-### **Try It Now**
+```bash
+cp env-examples/.env.mcp.example .env.mcp
+docker compose --env-file .env.mcp -f docker-compose.mcp.yml up -d --build
+```
 
-1. **Quick Demo**: Follow our [Docker Deployment Guide](./_docker/README.md) and have your AI stack running in 15 minutes
-2. **Upload your documents** and start querying your company knowledge immediately
-3. **Experience the power** of having your own ChatGPT-like interface with your data
+Set `QDRANT_COLLECTION_NAME` in `.env.mcp` to the collection the data ingestion writes to. Then connect Open WebUI in the Admin Panel under **Settings → Tools → Manage Tool Servers**: type `MCP Streamable HTTP`, URL `http://local-hugo-mcp:8090/mcp`, auth `Bearer` with your `MCP_API_KEY`. Models call the tool once their **Function Calling** setting is `Native`.
 
-### **Documentation**
+### Services
 
-Comprehensive guides are available to help you get the most out of hugo:
+| Service | Address |
+|---|---|
+| Open WebUI | http://localhost:3000 |
+| LiteLLM | http://localhost:4000 |
+| Keycloak | http://localhost:7080 |
+| Langfuse | http://localhost:3001 |
+| BookStack | http://localhost:6875 |
+| n8n | http://localhost:5678 |
+| Airflow | http://localhost:8088 |
+| hugoMCP | http://localhost:8090/mcp |
 
--   **[Admin Guide](./_docu/user/admin_guide/admin_guide.md)**: Configure settings, manage users, and control system features
--   **[User Guide](./_docu/user/user_guide/user_guide.md)**: Learn how to use hugo effectively for your daily tasks
--   **[Docker Deployment Guide](./_docker/README.md)**: Detailed setup and configuration instructions
+## Documentation
 
-Guides are available in multiple languages (English and German).
+The [start guide](./_docker/README.md) covers configuration, start and troubleshooting in detail. The [documentation index](./_docu/README.md) lists the user guide and the admin guide in English and German, the setup of SharePoint and BookStack as sources, the hugoMCP reference and the Langfuse instrumentation guide.
 
-### **Need Enterprise-Grade Support?**
+## License
 
-For **production deployments**, **custom integrations**, or **enterprise consulting**, our AI experts are here to help:
+hugo Community is licensed under the Apache License 2.0, see [LICENSE](./LICENSE) and [NOTICE](./NOTICE). The stack pulls third-party images and libraries under their own licenses, listed in [the license overview](./_docu/licenses/license_overview.md) with their license texts next to it.
 
--   ✅ **Production-ready deployments** with high availability
--   ✅ **Integration with your existing systems** (CRM, ERP, databases)
--   ✅ **Training and change management** for your teams
--   ✅ **Ongoing support** and maintenance
+## Contact
 
-**Ready to discuss your enterprise AI strategy?**
-
-**Contact us:** ✉️ [contact@ekkodale.com](mailto:contact@ekkodale.com) 🌎[ekkodale GmbH](https://www.ekkodale.com/)
+Questions, feedback or interest in hugo for your organization: [contact@ekkodale.com](mailto:contact@ekkodale.com)
 
 ---
 

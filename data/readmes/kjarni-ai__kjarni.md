@@ -233,7 +233,7 @@ same input gives byte-identical output in all of them, which the tests check.
 | Reranking | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Indexing and hybrid search | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Chat and streaming | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Speech to text (Whisper, Qwen3-ASR) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
+| Speech to text (Whisper, Qwen3-ASR, Kyutai) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Summarization | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Translation | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
 | Image search by description (CLIP) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | |
@@ -278,7 +278,7 @@ A request picks its model by Kjarni name, and each model loads on its first requ
 
 ## For AI agents (MCP)
 
-`kjarni mcp` serves Kjarni's capabilities to any MCP client (Claude Code, Cursor, Claude Desktop, VS Code) as tools that run on your machine: `search_folder` (semantic and hybrid search over a folder of documents or code, indexed on first use and kept up to date), `list_indexes` and `forget_folder` (see and delete those indexes), `search_images` (find photos in a folder by describing them, with CLIP), `transcribe`, `classify`, `rerank` and `similarity`.
+`kjarni mcp` serves Kjarni's capabilities to any MCP client (Claude Code, Cursor, Claude Desktop, VS Code) as tools that run on your machine: `search_folder` (semantic and hybrid search over a folder of documents, PDFs or code, indexed on first use and kept up to date, with the page for a PDF), `list_indexes` and `forget_folder` (see and delete those indexes), `search_images` (find photos in a folder by describing them, with CLIP), `transcribe` (a timed transcript, or SRT or WebVTT subtitles), `write_subtitles` (saves an `.srt` or `.vtt` next to the audio), `summarize` (a long text, text file or PDF, split into parts when it is longer than the model reads), `classify`, `rerank` and `similarity`.
 
 ```bash
 claude mcp add kjarni -- kjarni mcp          # Claude Code
@@ -291,6 +291,10 @@ For Cursor, Claude Desktop and other clients, add it to the client's MCP configu
 ```
 
 Nothing leaves your machine, there is no API key, and models load once per session. Indexes are kept in Kjarni's cache, never in your folders; build output, dependencies and hidden folders are skipped.
+
+The server is listed in the [Glama MCP directory](https://glama.ai/mcp/servers/kjarni-ai/kjarni):
+
+[![kjarni-ai/kjarni MCP server](https://glama.ai/mcp/servers/kjarni-ai/kjarni/badges/card.svg)](https://glama.ai/mcp/servers/kjarni-ai/kjarni)
 
 ## Why Kjarni exists
 
@@ -495,8 +499,9 @@ Referenced by short name; the underlying HuggingFace model is listed for searcha
 | Emotion (28-class) | `roberta-emotions` | `SamLowe/roberta-base-go_emotions` | 125 MB |
 | Speech-to-text | `whisper-small` | `openai/whisper-small` | 244 MB |
 | Speech-to-text | `whisper-large-v3` | `openai/whisper-large-v3` | 3.1 GB |
-| Speech-to-text (30 languages, CPU) | `qwen3-asr-0.6b` | `Qwen/Qwen3-ASR-0.6B-hf` | 1.6 GB |
-| Speech-to-text (30 languages, CPU) | `qwen3-asr-1.7b` | `Qwen/Qwen3-ASR-1.7B-hf` | 4.1 GB |
+| Speech-to-text (30 languages) | `qwen3-asr-0.6b` | `Qwen/Qwen3-ASR-0.6B-hf` | 1.6 GB |
+| Speech-to-text (30 languages) | `qwen3-asr-1.7b` | `Qwen/Qwen3-ASR-1.7B-hf` | 4.1 GB |
+| Speech-to-text (English, French), streaming | `kyutai-stt-1b-en-fr` | `kyutai/stt-1b-en_fr` | 2.4 GB |
 | Summarization | `distilbart-cnn` | `sshleifer/distilbart-cnn-12-6` \* | 306 MB |
 | Summarization | `bart-large-cnn` | `facebook/bart-large-cnn` | 406 MB |
 | Translation (English to German) | `opus-mt-en-de` | `Helsinki-NLP/opus-mt-en-de` \* | 285 MB |
@@ -510,7 +515,7 @@ Referenced by short name; the underlying HuggingFace model is listed for searcha
 
 ### Models from the Hugging Face Hub
 
-Any folder in the Hugging Face layout loads with `--model-path` in the CLI, `model_path` in Rust, Python and C, `modelPath` in C# and `WithModelPath` in Go: sentence encoders and classifiers (BERT, RoBERTa, XLM-RoBERTa, DistilBERT, MPNet), cross-encoders, token classifiers for named entities, decoder chat models (Llama, Qwen2, Qwen 3.5, Mistral, Phi-3, GPT-2), BART and T5 for summarization, Marian (`Helsinki-NLP/opus-mt-*`) and T5 for translation, and Whisper or Qwen3-ASR for speech. Weights can be safetensors or `pytorch_model.bin`, and the tokenizer can be `tokenizer.json` or the files the Python tokenizer reads (`vocab.txt`, `vocab.json` with `merges.txt`, or a SentencePiece model).
+Any folder in the Hugging Face layout loads with `--model-path` in the CLI, `model_path` in Rust, Python and C, `modelPath` in C# and `WithModelPath` in Go: sentence encoders and classifiers (BERT, RoBERTa, XLM-RoBERTa, DistilBERT, MPNet), cross-encoders, token classifiers for named entities, decoder chat models (Llama, Qwen2, Qwen 3.5, Mistral, Phi-3, GPT-2), BART and T5 for summarization, Marian (`Helsinki-NLP/opus-mt-*`) and T5 for translation, Whisper or Qwen3-ASR for speech, and a Kyutai STT folder, with Kyutai's `config.json` or as its server reads it (`config-moshi-server.toml`). Weights can be safetensors or `pytorch_model.bin`, and the tokenizer can be `tokenizer.json` or the files the Python tokenizer reads (`vocab.txt`, `vocab.json` with `merges.txt`, or a SentencePiece model).
 
 ```bash
 kjarni translate --model-path ./opus-mt-is-en --src is --dst en -i "Veðrið er gott í dag."
@@ -530,7 +535,7 @@ Yes. Models are downloaded once and cached on disk; after that, nothing touches 
 
 ### Is a GPU required?
 
-No. Every capability runs on CPU with hand-tuned SIMD kernels (AVX2/FMA on x86, NEON on ARM). GPU acceleration is optional and uses WebGPU — Vulkan on Linux, DX12 or Vulkan on Windows, Metal on macOS. CUDA is not required and not used. On the GPU, embeddings, classification, reranking and chat give the same results as on the CPU; speech to text gives the same transcript on the test clips. It is faster for batches, generation and transcription, not for one short text. Translation and Qwen3-ASR run on the CPU only for now.
+No. Every capability runs on CPU with hand-tuned SIMD kernels (AVX2/FMA on x86, NEON on ARM). GPU acceleration is optional and uses WebGPU — Vulkan on Linux, DX12 or Vulkan on Windows, Metal on macOS. CUDA is not required and not used. On the GPU, embeddings, classification, reranking and chat give the same results as on the CPU; speech to text gives the same transcript on the test clips. It is faster for batches, generation and transcription, not for one short text. Translation runs on the CPU only for now.
 
 ### How does it compare to ONNX Runtime?
 

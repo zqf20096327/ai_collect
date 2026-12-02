@@ -39,7 +39,9 @@ Several enhancements have been introduced for optimal efficiency:
 - **Vectorized Operations**: Many functions leverage vectorized operations using the `ndarray` crate to maximize performance in Rust.
 
 All-measure scalar and bootstrap requests share compatible preparation:
-Spearman and Hoeffding reuse one pair of average-rank arrays, while NMI and JSD
+Spearman and Hoeffding reuse one pair of average-rank arrays. The same
+dominance-count sweep computes Hoeffding's joint ranks and Kendall's exact
+concordant, discordant, and tied pair counts. NMI and JSD
 reuse discretized labels and marginal statistics. Single-measure requests keep
 their scalar paths. The shared work preserves metric-specific random streams,
 logical observation order, undefined-value conventions, and bootstrap summaries
@@ -599,6 +601,705 @@ still takes quadratic work. Applying a pairwise method separately to blocks
 from `SimilarityIndexReader` computes only pairs within each block; it does
 not include pairs across blocks.
 
+#### Complete pairwise output when the corpus exceeds memory
+
+`PairwiseFileTiles` computes a complete pairwise matrix directly from a saved
+prepared index, including pairs that cross input-block boundaries. It retains
+bounded query and candidate blocks, their metric preparation, and one output
+tile. Each iteration yields `(row_offset, column_offset, values)`, where
+`values` is a nested list with at most `block_rows` rows and columns. The default
+block size is 128 rows. Only the upper triangle of the block grid is emitted,
+in row-major block order; diagonal tiles are already symmetric. Mirror each
+off-diagonal tile by transposing it to fill the lower triangle.
+
+The following example writes a disk-backed distance matrix and publishes it
+only after the complete input has validated:
+
+```python
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import numpy as np
+import fast_vector_similarity as fvs
+
+destination = Path("distances.f64")
+with TemporaryDirectory(dir=destination.parent) as temporary:
+    staged = Path(temporary) / "distances.f64"
+    with fvs.PairwiseFileTiles(
+        "embeddings.fvs", block_rows=128, seed=42, distances=True,
+    ) as tiles:
+        row_count = tiles.total_rows
+        if row_count == 0:
+            staged.write_bytes(b"")  # A zero-length file cannot be memory-mapped.
+        else:
+            output = np.memmap(
+                staged, mode="w+", dtype=np.float64,
+                shape=(row_count, row_count),
+            )
+            try:
+                for row, column, values in tiles:
+                    block = np.asarray(values, dtype=np.float64)
+                    height, width = block.shape
+                    output[row:row + height, column:column + width] = block
+                    if row != column:
+                        output[column:column + width, row:row + height] = block.T
+                output.flush()
+            finally:
+                del output
+    os.replace(staged, destination)
+```
+
+Omit `distances=True` to obtain similarities. With the same explicit seed, the
+assembled output is bit-identical to `pairwise_similarity` or
+`pairwise_distances` on the original corpus, independently of block size and
+worker count. An omitted seed is selected once per iterator. Similarity
+diagonals contain the actual self-statistics, distance diagonals are exactly
+zero, and undefined off-diagonal scores remain `NaN`. Distances retain the
+score-complement interpretation and limitations described above. All nine
+measures and legacy Hoeffding snapshots are supported.
+
+The iterator keeps one source file open and uses independent logical read
+positions for query and candidate passes. Replacing its pathname does not
+switch later passes to the replacement. The source contents must remain
+unchanged: complete passes verify the checksum and exact EOF, and their
+checksums must agree. Earlier tiles are provisional; the final tile is withheld
+until validation succeeds. A read, decoding, or checksum error closes the
+source, raises an exception, and permanently ends iteration. Stage output as
+above so an error cannot publish a partial matrix.
+
+`finish()` validates unfinished input with bounded memory and **skips remaining
+pair calculations**. It closes the iterator and is idempotent after success.
+`close()` and abandonment release the source without validation. A normal
+context-manager exit calls `finish()`; an exceptional exit closes without
+masking the original exception. An explicit early close followed by a normal
+context exit raises `ValueError`, preserving the context's validation promise.
+The read-only properties are `total_rows`, `dimensions`, `similarity_measure`,
+`block_rows`, `distances`, `closed`, and `validated`. No collection length hint
+is derived from untrusted file headers. Returned tiles remain usable after
+closure, and the iterator does not retain previous output tiles.
+
+For `n` rows, `d` dimensions, and a block size `b`, resident corpus and output
+storage is O(b × d + b²), plus metric working storage and Python object
+overhead. Kendall ordering and full distance-correlation query preparation are
+retained across candidate blocks. Full distance-correlation tiles also share
+candidate marginals when multiple nonconstant queries can reuse them. These
+caches remain bounded by the active blocks. Candidate data is rescanned for
+each query block; larger blocks
+reduce repeated input decoding at the cost of more memory. Exhaustive pairwise
+scoring and a complete matrix on disk still require quadratic work and output
+space. File I/O and numerical work release the GIL; use separate iterators for
+concurrent consumers.
+
+Rust exposes `PairwiseFileTiles::open(path, seed, block_rows, distances)` and
+an iterator of `io::Result<(usize, usize, Array2<f64>)>`. Its metadata, `finish`,
+`close`, `is_closed`, and `is_validated` follow the same contracts. The iterator
+is fused after exhaustion or error and retains no borrowed caller data.
+
+#### Resuming and partitioning file-backed pairwise jobs
+
+`PairwiseFileTiles` accepts `start_tile=0` and `stop_tile=None` to select a
+half-open range of tile positions in the complete upper-triangle traversal.
+These positions count tiles, not vector rows or individual pairs. A range can
+start or end in the middle of a block-grid row. Skipped input is decoded with
+bounded memory without scoring the preceding tiles, so an interrupted job can
+restart at its next tile and independent workers can process disjoint ranges.
+
+```python
+import fast_vector_similarity as fvs
+
+# Use the same immutable snapshot contents and block size for every partition.
+with fvs.PairwiseFileTiles("embeddings.fvs", block_rows=128, seed=42) as plan:
+    total_tiles = plan.total_tiles
+    actual_seed = plan.seed
+    # Context exit validates the source without computing the tile matrix.
+
+worker_count = 4
+worker_number = 2
+start = total_tiles * worker_number // worker_count
+stop = total_tiles * (worker_number + 1) // worker_count
+with fvs.PairwiseFileTiles(
+    "embeddings.fvs", block_rows=128, seed=actual_seed,
+    start_tile=start, stop_tile=stop,
+) as tiles:
+    for row, column, values in tiles:
+        write_tile(row, column, values)  # Your staged output sink.
+        next_tile_to_save = tiles.tile_offset
+```
+
+The read-only `tile_offset` is the next actual tile position. Save it only after
+durably writing that tile's output, together with `block_rows`, `distances`,
+`seed`, and the immutable source version. Resuming with the saved seed also
+reproduces a run that originally omitted `seed`: the chosen root seed is now
+available through the property. A successful explicit `finish()` validates
+input and skips omitted calculations; it does not advance `tile_offset` over
+uncomputed work.
+
+`start_tile` and `stop_tile` expose the chosen range, while `total_tiles` always
+describes the whole source. For `m = ceil(total_rows / block_rows)` blocks,
+there are `m * (m + 1) / 2` tiles. Rust uses `u128` tile positions and Python
+uses integers, so valid positions do not overflow a machine-sized row index.
+The mapping from tile positions to row/column offsets uses integer arithmetic.
+Ranges must satisfy `0 <= start_tile <= stop_tile <= total_tiles`.
+
+The final selected tile is withheld until the entire source validates, including
+unselected prefixes and suffixes. An empty range performs validation and yields
+no tiles. Each partition must complete successfully before its staged output
+is published, and output from separate runs must refer to the same immutable
+source contents. The existing lifetime, corruption, and no-allocation-hint
+contracts apply to ranged traversal too.
+
+Rust provides `PairwiseFileTiles::open_range(path, seed, block_rows, distances,
+range)`, accepting standard `RangeBounds<u128>`, including `start..stop`,
+`start..`, and `..`. Existing `open` calls still traverse the complete source.
+
+#### Exact neighbor graphs from corpora larger than memory
+
+`pairwise_top_k_file` builds a complete exact nearest-neighbor graph directly
+from a saved prepared index. It uses the snapshot's stored measure and row
+order, including all nine metrics and legacy Hoeffding snapshots. The corpus
+does not have to fit in RAM, and no complete pairwise matrix is allocated or
+written to disk.
+
+```python
+import fast_vector_similarity as fvs
+
+neighbors = fvs.pairwise_top_k_file(
+    "embeddings.fvs", 20, seed=42, block_rows=128, min_score=0.0,
+)
+for row_id, matches in enumerate(neighbors):
+    # Each match is (original_neighbor_row_id, similarity).
+    store_neighbors(row_id, matches)  # Your graph or database sink.
+```
+
+With the same explicit seed, results exactly match `pairwise_top_k` on the
+original corpus, independently of block size and worker count. Every distinct
+unordered pair is evaluated once and considered at both endpoints. Self-pairs
+and undefined scores are excluded; duplicate vectors in different rows remain
+eligible. The optional finite `min_score` is inclusive. Neighbors are ordered
+by decreasing score, with smaller original row IDs winning exact ties, and
+each row independently retains at most `min(k, rows - 1)` matches.
+
+Input memory is bounded by two prepared blocks and one score tile. For `n`
+rows, `d` coordinates, and block size `b`, resident storage is
+O(b × d + b² + n × (1 + min(k, n - 1))), plus metric working storage and
+Python objects. **The returned graph must fit in memory**, even though its
+source corpus need not. Asking for every neighbor makes the result quadratic.
+The exact scan still takes quadratic scoring work and rescans candidate data
+for each query block. Larger blocks reduce repeated decoding at the cost of
+more temporary memory.
+
+The function pins one open source file throughout the computation. Keep its
+contents unchanged in place; atomic pathname replacement does not switch the
+scan to another snapshot. No graph is returned unless all source scans pass
+checksum, exact-EOF, and consistency validation. A damaged or truncated file
+raises an error without exposing a partial graph. `k=0`, empty indexes,
+singletons, and zero-width rows still validate the full input; they skip
+unnecessary scoring and return the corresponding empty neighbor lists.
+Python accepts strings, bytes, and `os.PathLike` paths and releases the GIL
+during I/O and numerical work.
+
+Rust exposes `pairwise_top_k_file(path, k, seed, block_rows, min_score)` returning
+`std::io::Result<Vec<Vec<SimilarityMatch>>>`. Invalid sizes and thresholds
+report `InvalidInput`, malformed snapshots retain their I/O error categories,
+and output allocation failures report `OutOfMemory`. The existing in-memory
+and saved-file APIs share score preparation, pair seeds, and ranking rules.
+
+#### Streaming graph rows when the neighbor lists exceed memory
+
+Use `PairwiseFileTopK` to write the strongest neighbors for each row of a
+saved index. Each batch contains a starting row ID and complete neighbor lists
+for up to `block_rows` consecutive rows. Neighbor IDs refer to the entire
+corpus. With an explicit seed, the lists match `index.pairwise_top_k` for
+every supported measure, regardless of block size. Self-pairs and undefined
+scores are omitted. Equal scores favor the smaller row ID, and `min_score`
+includes the threshold itself.
+
+This example writes one JSON line per row and publishes the graph after the
+snapshot passes validation.
+
+```python
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import fast_vector_similarity as fvs
+
+destination = Path("neighbors.jsonl")
+with TemporaryDirectory(dir=destination.parent) as tmp:
+    staged = Path(tmp) / "neighbors.jsonl"
+    with staged.open("w", encoding="utf-8") as output:
+        with fvs.PairwiseFileTopK(
+            "embeddings.fvs", k=10, block_rows=128, seed=42,
+        ) as graph:
+            for offset, neighbors in graph:
+                for row_id, matches in enumerate(neighbors, start=offset):
+                    print(json.dumps([row_id, matches]), file=output)
+    os.replace(staged, destination)
+```
+
+For block size `b`, row width `d`, and corpus size `n`, working storage
+is O(b × d + b² + b × min(k, n − 1)), plus per-worker metric workspace.
+Each query block scans the file, so cross-block pairs can be evaluated twice.
+Total scoring work remains quadratic in the row count. A zero `k` returns
+empty lists while still validating the input. Snapshot pinning, `finish()`,
+`close()`, and context-manager behavior follow `PairwiseFileTiles`.
+
+Rust exposes `PairwiseFileTopK::open(path, k, seed, block_rows, min_score)`.
+Its iterator yields `io::Result<(usize, Vec<Vec<SimilarityMatch>>)>`.
+
+An omitted seed is chosen once per graph iterator. Read `graph.seed` and save
+it with the immutable source identity to reproduce the graph in another run.
+The existing `k`, `min_score`, schema, block-size, and lifecycle properties remain
+available. Exhaust the iterator before publishing a complete graph; `finish()`
+validates unread input while omitting any uncomputed neighbor batches.
+
+To resume at a saved row or split the graph between workers, pass
+`start_row` (inclusive) and `stop_row` (exclusive). Omitting `stop_row`
+continues through the last row. Each requested row still searches the entire
+corpus and emits global neighbor IDs. Use the same snapshot and explicit seed
+for every partition. For example, `PairwiseFileTopK(path, 10, seed=42,
+start_row=4000, stop_row=6000)` returns the same neighbor lists as rows
+4000 through 5999 of the full graph. Complete query blocks outside the range
+incur no pair scoring. Exhaustion and `finish()` validate the full snapshot,
+including for an empty range. In Rust, pass a range such as `4000..6000`
+or `4000..` as the final argument to `PairwiseFileTopK::open_range`.
+
+#### Grouping duplicates by threshold connectivity
+
+`connected_components_file` turns a saved index into native similarity groups
+without materializing its full score matrix or edge graph. Two distinct rows
+are connected when their finite pairwise similarity meets an inclusive
+threshold. The result contains one integer label per original row; each label
+is the smallest row ID in that connected component.
+
+```python
+import fast_vector_similarity as fvs
+
+labels = fvs.connected_components_file(
+    "embeddings.fvs", min_score=0.9, seed=42, block_rows=128,
+)
+
+# Keep the first original row from each connected group.
+representative_rows = [row for row, label in enumerate(labels) if row == label]
+duplicate_count = len(labels) - len(representative_rows)
+```
+
+Connectivity is transitive, also called single linkage. If A matches B and B
+matches C, all three receive the same label even when A's direct similarity
+to C is below the threshold. For example, labels `[0, 0, 0, 3, 3, 5]` describe
+groups `{0, 1, 2}`, `{3, 4}`, and `{5}`. Labels follow snapshot row order and
+need not be consecutive. Isolated rows, including rows with only undefined
+similarities, label themselves; an empty snapshot returns an empty list.
+
+All nine similarity measures and legacy Hoeffding snapshots are supported.
+The threshold must be finite and uses the selected metric's score scale.
+Pass an explicit seed to reproduce sampled pairwise statistics across runs
+and block sizes. The result matches connected components of
+`index.pairwise_similarity(seed=seed)` after applying the same finite, inclusive
+threshold. `block_rows` defaults to 128 and must be positive.
+
+The native implementation streams bounded edge chunks into a union-find
+structure. With `n` rows, `d` coordinates, and block size `b`, storage is
+O(n + b × d + b²), plus metric scratch space and Python object overhead. The
+returned labels and component state must fit in memory, while the complete
+corpus and graph may exceed it. General-case scoring is still quadratic. Once
+every row belongs to one component, remaining scores cannot change the labels,
+so the implementation skips those calculations and validates the remaining
+input directly.
+
+Labels are returned only after the complete pinned snapshot passes checksum,
+exact EOF, and consistency checks. Corrupt inputs raise an error without
+returning partial groups. Component storage grows from decoded edges, and the
+final label allocation occurs after validation. File I/O, numerical work, and
+component construction release the GIL. The labels can be passed directly to
+the saved-index silhouette functions when the resulting grouping meets their
+cluster-count and finite-distance requirements.
+
+Rust exposes `connected_components_file(path, min_score, seed, block_rows)`
+with an `io::Result<Vec<usize>>` result and the same semantics.
+`dbscan_file(..., min_samples=1)` uses this same component scan, then remaps
+representative IDs to its usual consecutive cluster labels.
+
+#### Streaming complete similarity-threshold graphs
+
+`PairwiseFileEdges` emits **every** unordered pair whose finite similarity
+meets an inclusive threshold. It supports duplicate detection and similarity
+graphs where different rows can have very different neighbor counts. There is
+no per-row top-k limit. Each qualifying pair appears exactly once as
+`(row_id, column_id, score)`, with `row_id < column_id`; self pairs and undefined
+scores are omitted.
+
+```python
+import csv
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import fast_vector_similarity as fvs
+
+destination = Path("similarity_edges.csv")
+with TemporaryDirectory(dir=destination.parent) as temporary:
+    staged = Path(temporary) / "edges.csv"
+    with staged.open("w", newline="", encoding="utf-8") as output:
+        writer = csv.writer(output)
+        writer.writerow(["row", "column", "similarity"])
+        with fvs.PairwiseFileEdges(
+            "embeddings.fvs", min_score=0.9, seed=42,
+            block_rows=128, chunk_size=4096,
+        ) as edges:
+            for chunk in edges:
+                writer.writerows(chunk)
+    os.replace(staged, destination)
+```
+
+The threshold must be a finite real number in the selected metric's score
+scale. All nine metrics and legacy Hoeffding snapshots are supported. With a
+fixed seed, scores exactly match the strict upper triangle of
+`index.pairwise_similarity(seed=seed)`, independently of block and chunk sizes.
+Traversal follows the upper-triangle tile order and then row order inside
+each tile. Changing `block_rows` can change edge order, while preserving the
+same pairs and scores. Output chunks are nonempty and contain at most
+`chunk_size` edges; both size parameters must be positive.
+
+The source, a score tile, and the current edge chunk are bounded in memory.
+For block size `b`, dimension `d`, and chunk size `e`, resident storage is
+O(b × d + b² + e), plus metric working storage and Python object overhead.
+The complete corpus and graph may both exceed memory. The threshold reduces
+the emitted output, while exhaustive pair scoring still takes quadratic work.
+Consume or write each chunk before requesting the next to bound retained
+output as well.
+
+Use `start_tile` and `stop_tile` to process a half-open range of the same tile
+ordinals exposed by `PairwiseFileTiles`. Separate consumers can handle disjoint
+tile ranges with the same immutable source, `block_rows`, threshold, and seed.
+These bounds select tiles, not edge offsets; a tile can produce several chunks
+or no edges. Complete each selected range before publishing its output.
+
+Earlier chunks remain provisional until validation completes. The final
+matching chunk is withheld until the whole snapshot validates, even when
+trailing tiles contain no matches. Empty ranges and graphs still validate
+the source. File identity stays pinned across scans. `finish()` validates
+unread input while skipping remaining edge calculations; `close()` releases
+the source without validation. Normal context exit finishes and exceptional
+exit closes. A decoding or I/O error is raised once and permanently ends
+iteration. File I/O and numerical work release the GIL.
+
+Read-only metadata includes `total_rows`, `dimensions`, `similarity_measure`,
+`block_rows`, `chunk_size`, `min_score`, `seed`, `total_tiles`, `start_tile`,
+`stop_tile`, `closed`, and `validated`. Rust exposes
+`PairwiseFileEdges::open(path, min_score, seed, block_rows, chunk_size)` and
+`open_range` with a final `RangeBounds<u128>` argument. Items are
+`io::Result<Vec<SimilarityEdge>>`; each edge has `row`, `column`, and `score`
+fields with the same conventions.
+
+### Complete threshold joins between saved corpora
+
+`ScoreFileEdges` streams every finite query-to-candidate score at or above a
+chosen inclusive threshold. Use it for record linkage, catalog matching, or
+cross-corpus similarity joins when both inputs and the matching output can
+exceed memory. It retains bounded input blocks, one score tile, and one output
+chunk. There is no per-query `k` limit.
+
+```python
+import fast_vector_similarity as fvs
+
+with fvs.ScoreFileEdges(
+    "queries.fvs", "candidates.fvs", min_score=0.85, seed=42,
+    query_block_rows=64, candidate_block_rows=512, chunk_size=4096,
+) as matches:
+    for chunk in matches:
+        # Each tuple is (original_query_id, original_candidate_id, score).
+        write_staged_matches(chunk)
+# Publish the staged output only after the context exits successfully.
+```
+
+Each nonempty chunk contains at most `chunk_size` tuples; defaults are 128 rows
+for both input block sizes and 4096 matches per chunk. The inputs must share
+their measure and dimensions. Undefined scores are omitted. Equal IDs remain
+eligible because query and candidate row numbers belong to independent
+corpora, including when both paths refer to the same file. Every directed
+qualifying matrix cell is emitted once. `PairwiseFileEdges` instead emits
+canonical unordered pairs within one corpus.
+
+Scores match `candidates.scores_index(queries, seed=seed)` exactly. An omitted
+seed is selected once and exposed for replay. Global candidate IDs preserve
+random streams across input and output chunk sizes; pairwise random streams
+are not substituted. Order is query-block outer, candidate-block inner, then
+row-major inside each tile. Changing block sizes can change output order.
+
+Optional `start_tile` and `stop_tile` select the same half-open rectangular
+tile range as `ScoreFileTiles`. Adjacent ranges partition the complete join
+when snapshots, seed, threshold, and both block sizes are identical. A tile
+may yield many chunks or none, so a chunk boundary is not a tile checkpoint.
+Even empty ranges validate both complete inputs.
+
+Both files stay pinned. Earlier chunks are provisional, and the final chunk
+is withheld until both full inputs validate, including trailing tiles with
+no qualifying scores. Normal context exit and `finish()` validate unread input
+while discarding unreturned matches without scoring additional tiles;
+`close()` and exceptional context exit abandon traversal without validation.
+Errors close the iterator and are returned once. File I/O and numerical work
+release the GIL; retained chunks own their data independently.
+
+With block sizes `q` and `c`, dimensions `d`, and chunk size `e`, storage is
+O((q + c) × d + q × c + e), plus metric working storage and Python objects.
+Chunk allocations grow with discovered matches instead of reserving the
+requested maximum up front. Thresholding reduces the output size; exhaustive
+scoring still visits every pair in the selected tiles.
+
+Read-only properties expose `query_rows`, `candidate_rows`, `dimensions`,
+`similarity_measure`, `query_block_rows`, `candidate_block_rows`, `chunk_size`,
+`min_score`, `seed`, `total_tiles`, `start_tile`, `stop_tile`, `closed`, and
+`validated`. Rust exposes `ScoreFileEdges::open` and `open_range`, yielding
+`io::Result<Vec<SimilarityEdge>>`; each edge has `row`, `column`, and `score`.
+
+### Streaming full score matrices between saved corpora
+
+`ScoreFileTiles` produces every score between a saved query corpus and a saved
+candidate corpus while bounding both inputs and the output buffer. It yields
+`(query_offset, candidate_offset, values)` in query-block outer order and
+candidate-block inner order. Each tile has at most `query_block_rows` rows and
+`candidate_block_rows` columns; both defaults are 128. The two snapshots must
+use the same measure and dimensions, while their row counts may differ.
+
+With an explicit seed, the complete result is exactly
+`candidates.scores_index(queries, seed=seed)`. Original global candidate IDs
+determine random streams across all blocks. This matters for sampled metrics:
+calling `scores_index` separately on candidate blocks would restart their row
+IDs at zero and change those streams. Every matrix cell is scored, including
+diagonal cells when both paths refer to the same file. This API preserves
+directed query-to-corpus semantics; `PairwiseFileTiles` separately provides
+symmetric unordered-pair semantics. Undefined scores remain `NaN`.
+
+For a complete matrix on disk, write a NumPy file directly. Both native writers
+return the seed used and publish the destination after validating the inputs and
+syncing the output. NumPy can open the result as a memory map, including its
+shape and dtype, without loading the complete matrix into RAM.
+
+```python
+import numpy as np
+import fast_vector_similarity as fvs
+
+seed = fvs.write_score_matrix_npy(
+    "queries.fvs", "candidates.fvs", "scores.npy",
+    query_block_rows=64, candidate_block_rows=512, seed=42,
+)
+scores = np.load("scores.npy", mmap_mode="r")
+first_ten = scores[0, :10]
+
+# For symmetric pairwise distances within one corpus:
+fvs.write_pairwise_matrix_npy(
+    "candidates.fvs", "distances.npy", block_rows=128, seed=seed, distances=True,
+)
+```
+
+The output is a row-major little-endian float64 array and occupies eight bytes
+per cell plus a small header. Both functions accept a new or existing output
+path distinct from the input. Empty axes retain their shape. For symmetric
+similarities, omit `distances=True`. Rust exposes the same two functions.
+
+Query scorers are prepared once per query block and reused for every candidate
+block, including Kendall ordering and full-data distance-correlation caches.
+For full distance correlation, a tile with at least two nonconstant queries
+also prepares candidate normalization and marginal statistics once per
+candidate block. The pair-dependent scoring step reuses both sets of marginals;
+the additional cache is linear in the candidate block's size.
+The candidate file is rescanned for each query block. With query block size
+`q`, candidate block size `c`, and vector dimension `d`, resident storage is
+O((q + c) × d + q × c), plus metric working storage and Python object overhead.
+The complete output still contains `query_rows * candidate_rows` values; write
+or consume each tile before requesting the next to keep output buffers bounded.
+
+Both open file handles are retained throughout traversal, and input contents
+must stay unchanged. Every completed candidate pass validates its checksum
+and exact EOF and must agree with earlier passes. The final tile is withheld
+until both complete inputs validate. Empty query or candidate corpora yield
+no tiles but still validate both sources, including on normal context exit.
+`finish()` validates unread input without computing omitted scores; `close()`
+and exceptional context exits release resources without validation. Earlier
+tiles remain provisional, so publish staged output only after successful
+completion. The native NumPy writers handle staging and publication automatically.
+Errors close and permanently end the iterator.
+
+Read-only properties expose `query_rows`, `candidate_rows`, `dimensions`,
+`similarity_measure`, both block sizes, `seed`, `total_tiles`, `start_tile`,
+`stop_tile`, `tile_offset`, `closed`, and `validated`.
+An omitted seed is chosen once and exposed for replay. File I/O, preparation,
+and scoring release the GIL. Returned tiles own their data, and no collection
+length hint is derived from input headers. Rust exposes
+`ScoreFileTiles::open(query_path, candidate_path, seed, query_block_rows,
+candidate_block_rows)` with the same metadata and lifecycle contracts and
+items of type `io::Result<(usize, usize, Array2<f64>)>`.
+
+#### Resuming and partitioning rectangular score jobs
+
+`start_tile` and `stop_tile` select a half-open range of rectangular tile
+ordinals. The default range covers the complete matrix. If there are `C`
+candidate blocks, ordinal `t` selects query block `t // C` and candidate block
+`t % C`, in the same order as an uninterrupted scan. The block sizes determine
+this grid, so retain both sizes along with the immutable query/candidate
+snapshots and `seed` when resuming or assigning partitions.
+
+```python
+# resume_tile is the next ordinal after the last durably staged output tile.
+with fvs.ScoreFileTiles(
+    "queries.fvs", "candidates.fvs", seed=saved_seed,
+    query_block_rows=64, candidate_block_rows=512,
+    start_tile=resume_tile, stop_tile=partition_stop,
+) as tiles:
+    for query, candidate, values in tiles:
+        write_staged_tile(query, candidate, values)
+        save_progress(tiles.seed, tiles.tile_offset)
+```
+
+Independent adjacent ranges produce exactly the same tiles and scores as the
+complete traversal, including random measures and partial blocks at either
+matrix edge. Omit `stop_tile` to continue to `total_tiles`. Positions are exact
+integers, including grids larger than the platform's addressable memory.
+`tile_offset` advances only when a tile is successfully returned; `finish()`
+validates unread input without claiming that omitted tiles were computed.
+
+Range scans skip preceding score calculations while still decoding skipped
+input in bounded batches. They save numerical work, not the I/O required to
+validate both complete snapshots. Every range, including an empty range,
+validates both files. The selected final tile is withheld until this succeeds;
+earlier tiles remain provisional. Continue to stage output until successful
+completion, and keep both input files unchanged across all partitions.
+In Rust, use `ScoreFileTiles::open_range(query_path, candidate_path, seed,
+query_block_rows, candidate_block_rows, start..stop)` or `start..`.
+
+#### Exporting condensed distances from a saved index
+
+`write_pairwise_condensed_npy` writes a one-dimensional float64 NumPy file in
+SciPy condensed order. For `n` rows it stores exactly `n * (n - 1) / 2` values.
+The writer reads the prepared corpus in bounded blocks and writes strict
+upper-triangle row segments directly into their final positions. It validates
+the snapshot before publishing the file. Empty and singleton snapshots produce
+shape `(0,)`.
+
+```python
+import fast_vector_similarity as fvs
+import numpy as np
+from scipy.cluster.hierarchy import linkage
+
+seed = fvs.write_pairwise_condensed_npy("vectors.fvs", "distances.npy", block_rows=128)
+distances = np.load("distances.npy", mmap_mode="r")
+clusters = linkage(distances, method="average")
+```
+
+The default stores distances. Pass `distances=False` for similarities or pass
+the returned `seed` to replay sampled statistics. As with the in-memory
+condensed calculation, undefined statistics yield NaN. SciPy linkage requires
+finite distances and has its own working-memory requirements.
+
+### Density clustering a saved corpus
+
+`dbscan_file` returns one integer cluster label per saved row. Pass an inclusive
+similarity cutoff and the minimum neighborhood size, which includes the row
+itself. Finite pair scores at or above the cutoff define neighbors. A label
+of `-1` identifies noise. With `min_samples=1`, the labels identify connected
+components of the threshold graph, including isolated rows.
+
+```python
+labels = fvs.dbscan_file("embeddings.fvs", min_score=0.88, min_samples=5,
+                         seed=42, block_rows=128)
+```
+
+Clusters are numbered by their smallest core row ID. A border row adjacent
+to multiple core components joins the lowest-numbered one. The algorithm
+retains O(rows) clustering state and one bounded score tile. It can rescan
+the pinned snapshot to resolve core membership and border assignments without
+storing all matching edges. Reuse a seed for repeatable sampled similarities.
+Rust exposes `dbscan_file` with the same threshold and labeling rules.
+
+### Evaluating a clustering from a saved index
+
+`silhouette_score_file` gives the mean silhouette for cluster labels in snapshot
+row order. `silhouette_samples_file` returns each row's coefficient for inspecting
+poorly assigned points. Both functions use the index's pairwise distance
+semantics and accumulate cluster totals directly from bounded tiles.
+
+```python
+import fast_vector_similarity as fvs
+
+# One label for each row of the saved index.
+labels = ["blue", "blue", "green", "green", "green"]
+score = fvs.silhouette_score_file("candidates.fvs", labels, block_rows=128, seed=42)
+samples = fvs.silhouette_samples_file("candidates.fvs", labels, block_rows=128, seed=42)
+```
+
+A row compares its mean distance within its cluster with the smallest mean
+distance to another cluster. Singleton clusters and rows with zero distance
+to both clusters receive 0. Supply at least two clusters and fewer clusters
+than rows. An undefined pairwise distance raises an error identifying its row
+IDs. Both functions validate the snapshot before returning a result.
+
+With `n` rows, `c` clusters, and a block size of `b`, the calculation retains
+O(n + b × c + b²) labels, sums, and scores, plus the prepared input blocks and
+metric working storage. Every row is compared with every other row. An explicit
+seed reproduces sampled distances across block sizes. Rust exposes the same
+functions and accepts a slice of integer labels.
+
+To compare candidate clusterings, supply their label sequences together. Each
+distance tile contributes to every clustering before it is released. Sampled
+metrics use the same draws for every assignment, and scores are returned in
+input order. Working cluster totals grow with the sum of the cluster counts.
+
+```python
+means = fvs.silhouette_scores_file(
+    "candidates.fvs", [labels_k2, labels_k3, labels_k4], seed=42, block_rows=128,
+)
+best_k = [2, 3, 4][max(range(len(means)), key=means.__getitem__)]
+```
+
+#### Sampling rows for large-corpus silhouette evaluation
+
+Pass `sample_indices` to evaluate selected original rows against **all members
+of the original clusters**. Each returned coefficient matches the same row in
+a full evaluation, including its seeded pairwise distances. This reduces score
+work from O(n²) to O(m × n) for `m` distinct selected rows; it does not redefine
+clusters using only the sample.
+
+```python
+import random
+
+# Sample original row IDs uniformly without replacement, independently of
+# the optional seed controlling randomized similarity measures.
+sample = random.Random(42).sample(range(len(labels)), min(1000, len(labels)))
+estimated_mean = fvs.silhouette_score_file(
+    "candidates.fvs", labels, sample_indices=sample, block_rows=128, seed=42,
+)
+selected_coefficients = fvs.silhouette_samples_file(
+    "candidates.fvs", labels, sample_indices=sample, block_rows=128, seed=42,
+)
+```
+
+Supply the complete label sequence and IDs from the original saved corpus.
+Returned coefficients follow `sample_indices` order. Repeated IDs appear in
+the output repeatedly, but their distances are computed once; repeated IDs
+also receive repeated weight in the selected mean. Use a sample without
+replacement to avoid that weighting. A one-row selection is valid when the
+full labeling has enough clusters. An empty selection returns no coefficients;
+the mean function requires at least one selected row. Omitting `sample_indices`
+or passing `None` retains complete evaluation. IDs must be nonnegative integers;
+NumPy integer arrays, including strided arrays, are supported.
+
+The mean over selected rows estimates the complete mean; its accuracy depends
+on which rows are selected and how many. The selected coefficients themselves
+use the full cluster denominators and original pairwise scoring order. Only
+anchor-to-corpus distances are evaluated, so undefined distances exclusively
+between unselected rows do not block the selected result. An undefined distance
+involving a selected row raises an error with the original row IDs.
+
+All source records, checksums, and end-of-file are validated, even for an empty
+selection. Repeated scans retain the same opened file identity and reject
+in-place changes. Input memory stays bounded by the source block size, plus
+O(n + m + block_rows × cluster_count) label, selection, and accumulation
+storage and metric preparation. Candidate data is reread for each source block
+containing selected rows; storage bandwidth can therefore remain significant
+even when pair scoring is greatly reduced. Rust exposes
+`silhouette_samples_file_selected(path, labels, sample_indices, seed, block_rows)`;
+average its returned coefficients for a selected mean.
+
 ### Reusable cosine index and native array inputs
 
 For repeated queries over the same embeddings, construct a `CosineIndex` once.
@@ -683,6 +1384,168 @@ after building the release extension and installing NumPy. The benchmark uses
 the bundled Shakespeare embeddings and a seeded synthetic corpus, verifies
 rankings against both the existing API and NumPy, and reports index construction
 separately from query latency. Its preencoded JSON baseline excludes serialization.
+
+### Approximate nearest-neighbor retrieval for cosine embeddings
+
+For repeated queries against a large cosine corpus, `CosineLshIndex` builds
+random-hyperplane hash tables over an existing prepared index. Queries visit
+selected buckets and deduplicate the original row IDs. The final ranking uses
+exact cosine scores within that shortlist. A true nearest neighbor can fall
+outside it.
+
+```python
+cosine = fvs.CosineIndex.load("embeddings.fvs")
+lookup = fvs.CosineLshIndex(cosine, tables=8, bits=12, seed=42)
+neighbors = lookup.top_k(query, 10, probes_per_table=4)
+neighbor_batches = lookup.top_k_many(queries, 10, probes_per_table=16)
+
+# Reuse the candidate IDs to rerank with a different measure on the same rows.
+shortlists = lookup.candidates_many(queries, probes_per_table=4)
+ranked = spearman_index.top_k_many(queries, 10, candidate_indices_by_query=shortlists)
+```
+
+One probe visits the matching bucket in each table. Additional probes cross
+combinations of hyperplane boundaries, ordered by the sum of squared query
+projection margins. A bounded best-first search visits each signature at most
+once; it does not construct all possible bit combinations. Increasing probes
+on a fixed index can only add candidates. The maximum is `min(2**bits, 65536)`,
+also available as `lookup.max_probes_per_table`. With at most 16 bits, probing
+all `2**bits` buckets recovers the exact cosine ranking. The probe budget counts
+empty buckets as well as occupied ones, and larger budgets require more work.
+More bits generally make individual buckets smaller. More tables cost build
+time and memory but give neighbors more opportunities to collide. Use exhaustive
+`CosineIndex.top_k` to measure recall on representative queries.
+
+The default is 8 tables of 12 bits with seed 0. Rust exposes
+`CosineLshIndex::from_index`, `candidates`, `candidates_many`, `top_k`, and
+`top_k_many`. Batched ranking preserves query order, accepts an inclusive
+`min_score` and one optional original row ID per query in `exclude_indices`,
+and matches independent single-query calls. Active shortlists are limited to
+the worker count and discarded after each query is ranked, so ranking a batch
+does not retain a complete query-by-corpus score matrix or all its shortlists.
+Python releases the GIL during retrieval and ranking; NumPy arrays and ordinary
+sequences follow the same logical row order and input validation as exact search.
+The index shares the prepared cosine coordinates and stores the hyperplanes
+plus one signature and row ID per valid row per table. Zero or nonfinite rows
+have no postings.
+
+#### Metadata filters for approximate search
+
+Apply the same original-row metadata selections used by exact search directly
+to LSH ranking. `candidate_indices` accepts a sequence of row IDs or a reusable
+`CandidateSelection`. The filter is intersected with the probed buckets before
+deduplication and ranking, so ineligible rows do not occupy the shortlist or
+consume its top-k slots.
+
+```python
+eligible = fvs.CandidateSelection(allowed_row_ids, corpus_size=len(lookup))
+neighbors = lookup.top_k(
+    query, 10, probes_per_table=16, candidate_indices=eligible,
+    min_score=0.6,
+)
+neighbor_batches = lookup.top_k_many(
+    queries, 10, probes_per_table=16,
+    candidate_indices_by_query=[allowed_for_first_query, allowed_for_second_query],
+    exclude_indices=[first_query_source_row, None],
+)
+```
+
+For a batch, use either one shared `candidate_indices` selection or one entry
+per query in `candidate_indices_by_query`. Each entry may be a sequence, a
+`CandidateSelection`, or `None` to allow all rows; an empty selection allows
+none. A shared `exclude_index` and per-query `exclude_indices` both apply.
+Scores, tie ordering, and the inclusive `min_score` use the original corpus
+IDs. All selections, bounds, query counts, and probe budgets are validated even
+for `k=0` or empty inputs. Selection objects can be reused across concurrent
+searches and restored LSH snapshots with the same row numbering.
+
+Filtering does not expand the probe budget or make retrieval exhaustive. A
+selective filter may yield fewer than `k` matches even if other eligible rows
+exist outside the visited buckets. Increase probes for wider retrieval, or use
+the exact index for an exhaustive filtered search. Rust exposes
+`top_k_filtered`, `top_k_many_filtered`, and `top_k_many_with_options`, using
+the existing `SearchOptions` and `CandidateSelection` types.
+
+#### Prepared queries and approximate neighbor graphs
+
+Query an angular index with a saved cosine query corpus using `top_k_index`.
+Both `CosineIndex` and cosine `SimilarityIndex` queries are accepted. Their
+stored coordinates and norms are reused, so the original query vectors are
+unnecessary and normalization is not repeated. Contiguous rows are borrowed;
+strided rows may need a temporary row copy during scoring. The query index
+must have the same dimension and cosine measure, but may have a different
+number of rows.
+
+```python
+queries = fvs.CosineIndex.load("queries.fvs")
+lookup = fvs.CosineLshIndex.load("embeddings.fvslsh")
+matches = lookup.top_k_index(queries, 10, probes_per_table=16)
+shortlists = lookup.candidates_index(queries, probes_per_table=16)
+
+# Build a directed neighbor graph from the stored corpus itself.
+graph = lookup.pairwise_top_k(10, probes_per_table=16, min_score=0.6)
+```
+
+`top_k_index` accepts the same shared and per-query selections, exclusions,
+threshold, and probe budget as `top_k_many`. Results retain query order and
+original candidate row IDs, and match searches using the original raw queries.
+It retains one active shortlist per worker rather than all shortlists at once.
+`candidates_index` returns reusable selections for reranking with another index.
+
+`pairwise_top_k` searches the stored corpus rows and excludes each row's own
+ID. Distinct rows containing the same vector remain eligible, and undefined
+rows have empty neighbor lists. The result contains one list per original row.
+Each edge uses the same canonical lower-ID scoring order as the exact pairwise
+API, preserving its score bits, inclusive threshold behavior, and tie ordering.
+Exhausting all buckets with at most 16 bits therefore reproduces the exact
+cosine neighbor graph. At smaller probe budgets, true neighbors can be missed
+and retrieved edges need not be symmetric.
+
+The approximate graph scores retrieved candidates instead of requiring every
+pair. It keeps the existing index, worker-local shortlists and top-k heaps, plus
+O(rows × min(k, rows - 1)) graph output; it never creates a dense score matrix.
+Large buckets or exhaustive probing can still require quadratic scoring.
+Python releases the GIL for both prepared search and graph construction, and
+both work after restoring a complete LSH snapshot. Rust exposes
+`candidates_index`, `top_k_index`, `top_k_index_filtered`,
+`top_k_index_with_options`, and `pairwise_top_k`.
+
+#### Saving an approximate search index
+
+Save the complete LSH index to retain its actual hyperplanes and bucket entries
+across process restarts. The snapshot includes the prepared cosine corpus, so
+loading it does not need the original embedding matrix or a separate index file:
+
+```python
+lookup.save("embeddings.fvslsh")
+restored = fvs.CosineLshIndex.load("embeddings.fvslsh")
+neighbors = restored.top_k_many(queries, 10, probes_per_table=16)
+
+# The same self-contained format can be stored in a database or object store.
+snapshot = lookup.to_bytes()
+restored = fvs.CosineLshIndex.from_bytes(snapshot)
+```
+
+Rust provides `save`, `load`, `write_to`, and `read_from`. The versioned
+little-endian format stores the exact prepared coordinates, norms, hyperplane
+float bits, sorted postings, and configuration. Loading uses the saved planes;
+it does not regenerate them from the seed or sort the buckets again. Query
+results and candidate IDs are preserved for the same execution platform.
+
+The loader checks both the embedded corpus and the complete LSH checksum,
+rejects inconsistent lengths, invalid configurations, malformed planes,
+duplicate or incorrect postings, truncation, and trailing bytes, and allocates
+storage only after reading its data. It verifies each posting against the
+stored corpus and planes, so load validation costs
+`O(tables * bits * dimensions * valid_rows)`. Checksums detect accidental
+corruption; they do not authenticate a snapshot.
+
+`save` writes and syncs a private sibling temporary file before atomically
+replacing the destination; failures preserve the previous file. Existing file
+permissions are retained, and new Unix files use mode `0600`. String, bytes,
+and `os.PathLike` paths are accepted. LSH snapshots use a separate `FVSLSH`
+format: restore them with `CosineLshIndex`, while ordinary `.fvs` prepared-corpus
+snapshots continue to use `CosineIndex` or `SimilarityIndex`.
 
 ### Reusable indexes for every similarity measure
 
@@ -838,6 +1701,29 @@ seed argument, matching its existing deterministic API. These return
 `SearchError::IndexMeasureMismatch`. Existing saved-index formats are unchanged.
 
 
+For batched reranking, pass `candidate_indices_by_query` to `top_k_many`
+or `top_k_index`. Supply one shortlist per query. Each entry can be a
+sequence of original candidate IDs, a reusable `CandidateSelection`, or
+`None` to search the full index. An empty shortlist yields no matches for
+that query. This lets a first retrieval stage pass distinct candidates to an
+exact scoring stage without first scoring their union.
+
+```python
+index = fvs.CosineIndex([[1, 0], [0, 1], [-1, 0], [1, 0]])
+matches = index.top_k_many(
+    [[1, 0], [-1, 0], [0, 1]], k=2,
+    candidate_indices_by_query=[[3, 0, 3], [1, 2], []],
+)
+assert matches == [[(0, 1.0), (3, 1.0)], [(2, 1.0), (1, 0.0)], []]
+```
+
+Use either `candidate_indices_by_query` or the shared `candidate_indices`.
+Shared and per-query exclusions and the inclusive score threshold still apply.
+Scores, seeded sampling, and tie ordering refer to the original row IDs.
+Rust exposes `SimilarityIndex::top_k_many_with_options` for raw queries and
+`SimilarityIndex::top_k_index_with_options` for prepared queries. Pass a slice
+of `SearchOptions` in query order and the optional per-query exclusions.
+
 ### Saving and restoring prepared indexes
 
 Save a prepared `SimilarityIndex` or `CosineIndex` once and restore it in another
@@ -978,9 +1864,12 @@ the saved row order, dimensions, undefined rows, and cached preparation. The
 offset identifies each batch's rows in the complete file. A returned index owns
 its data and remains usable after the reader closes.
 
-This lets a large saved query corpus search a large candidate file while both
-inputs are processed in bounded batches. The example stages JSON Lines output
-and publishes it only after both input validation and all searches succeed:
+For exact top-k retrieval across two saved indexes, `ScoreFileTopK` reads
+a batch of queries, scans the candidate file, and emits
+`(first_query_row, match_lists)`. Each list holds up to `k` pairs of global
+candidate ID and similarity. Higher scores rank first, exact ties favor the
+smaller ID, and `min_score` is inclusive. Matching query and candidate IDs
+are eligible by default, including when the same snapshot supplies both inputs.
 
 ```python
 import json
@@ -993,11 +1882,12 @@ destination = Path("neighbors.jsonl")
 with TemporaryDirectory(dir=destination.parent) as staging:
     pending = Path(staging) / "neighbors.jsonl"
     with pending.open("w", encoding="utf-8") as output:
-        with fvs.SimilarityIndexReader("queries.fvs", chunk_rows=128) as reader:
-            for offset, queries in reader:
-                search = fvs.StreamingTopKMany.from_index(queries, 10, seed=42)
-                search.add_file("candidates.fvs", chunk_rows=2048)
-                for local_row, matches in enumerate(search.matches()):
+        with fvs.ScoreFileTopK(
+            "queries.fvs", "candidates.fvs", 10, seed=42,
+            query_block_rows=128, candidate_block_rows=2048,
+        ) as neighbors:
+            for offset, rows in neighbors:
+                for local_row, matches in enumerate(rows):
                     output.write(json.dumps({
                         "query_index": offset + local_row,
                         "matches": matches,
@@ -1005,11 +1895,56 @@ with TemporaryDirectory(dir=destination.parent) as staging:
     os.replace(pending, destination)
 ```
 
-Each query batch scans the candidate file again. Memory is bounded by the
-current query and candidate batches, their prepared query state, and retained
-top-k results; it does not require loading either complete corpus. When querying
-a file against itself, global self exclusions can be formed from
-`range(offset, offset + len(queries))` and supplied to `add_file`.
+Both block sizes default to 128. Memory depends on the active query and
+candidate blocks, the per-query top-k results, and the metric's work space.
+The iterator pins both open files and validates the complete snapshots on
+exhaustion or successful `finish()`. The example publishes staged output
+after validation. Set `start_row` and `stop_row` to partition or resume work
+on a half-open range of query IDs. Each selected query searches every
+eligible candidate. Reuse the iterator's `seed` to reproduce randomized scores across
+partitions. Rust exposes the same traversal through `ScoreFileTopK::open`
+and `ScoreFileTopK::open_range`.
+
+#### Filtering saved-file top-k searches
+
+`ScoreFileTopK` accepts `candidate_indices`, `exclude_index`, and
+`exclude_self=False` alongside `min_score`. Candidate IDs refer to the entire
+saved candidate corpus, even when `start_row` resumes inside a query block.
+A selection may be an integer sequence, a NumPy integer array, or a reusable
+`CandidateSelection`. It is validated, sorted, deduplicated, and owned by the
+iterator; the caller can release its original filter after construction.
+
+```python
+with fvs.ScoreFileTopK(
+    "queries.fvs", "candidates.fvs", 10, seed=42,
+    candidate_indices=eligible_candidate_ids,
+    exclude_index=blocked_candidate_id, min_score=0.75,
+    exclude_self=True, start_row=resume_query_row,
+    query_block_rows=64, candidate_block_rows=512,
+) as neighbors:
+    for offset, rows in neighbors:
+        write_staged_neighbor_rows(offset, rows)
+```
+
+`exclude_index` removes one candidate for every query. With `exclude_self=True`,
+original query row `i` excludes candidate row `i`, regardless of the two paths;
+use it when those ID spaces identify the same entities. A query ID beyond the
+candidate count excludes nothing. Different rows containing identical vectors
+remain eligible. By default matching IDs are included, preserving existing
+directed retrieval behavior.
+
+All filters combine before ranking. Returned IDs and sampled streams remain
+global across sparse gaps, candidate blocks, and resumed query ranges. The
+owned selection occupies O(m) IDs for m unique selected rows; additional filter
+storage is bounded by the active query and candidate blocks. Unselected data
+still passes schema, checksum, and EOF validation. Empty selections, `k=0`,
+and empty query ranges preserve that validation contract and all argument
+checks. No full score matrix is allocated.
+
+The iterator also exposes read-only `exclude_index` and `exclude_self`.
+Rust adds `ScoreFileTopK::open_filtered` and `open_range_filtered`, accepting
+a `SearchOptions` value and an explicit `exclude_self` boolean. Existing Rust
+constructors retain their signatures and behavior.
 
 The reader exposes `total_rows`, `rows_read`, `dimensions`, `similarity_measure`,
 `chunk_rows`, `closed`, and `validated`. `rows_read` counts successfully decoded
@@ -1046,971 +1981,4 @@ Rust exposes `SimilarityIndexReader::open(path, chunk_rows)` for files and
 `SimilarityIndexReader::new(reader, chunk_rows)` for any `Read`, including
 nonseekable streams. Its iterator yields `io::Result<(usize, SimilarityIndex)>`.
 It provides the same metadata and lifecycle methods; Rust callers explicitly
-exhaust the iterator or call `finish()` to validate the complete source.
-
-### Prepared Spearman search
-
-For repeated rank-correlation searches, select `"spearman_rho"` when building the
-index. Tied coordinates receive average ranks, and each row's centered ranks and
-norm are computed once. Queries are ranked once per search, then compared with
-the cached corpus using dot products. The scalar, raw batch, and prepared-index
-paths share the same rank and scoring kernels, preserving exact score bits and
-ranking ties.
-
-```python
-index = fvs.SimilarityIndex(
-    [[10, 20, 20, 40], [4, 3, 3, 1], [7, 7, 7, 7]],
-    "spearman_rho",
-)
-scores = index.scores([1, 2, 2, 4])  # approximately [1, -1, nan]
-matches = index.top_k([1, 2, 2, 4], 2, min_score=0.0)
-assert [row for row, score in matches] == [0]
-```
-
-For `R` rows and `D` coordinates, construction costs `O(R D log D)`. Each later
-query costs `O(D log D + R D)` for scoring, plus any top-k selection work; a sparse
-candidate selection replaces `R` with its selected-row count. Raw batch searches
-also reuse query ranks, but still rank each candidate. Constant vectors and
-vectors with fewer than two observations remain undefined, and all array layouts
-retain logical coordinate order. The index replaces its owned coordinates with
-ranks and stores one norm per row, without retaining a second corpus copy.
-
-`examples/benchmark_spearman_index.rs` compares the native Rust raw-batch and
-prepared-index paths in the same process, verifies identical outputs before
-timing, and reports construction separately from repeated query latency. It
-accepts corpus size, dimensionality, query count, repetitions, and worker count;
-run it through the repository's DSR quality workflow.
-
-### Reusable Kendall query preparation
-
-Kendall tau-b searches prepare each query's sorted observation order, equal-value
-groups, and exact marginal pair count once. Each candidate is gathered in that
-saved order, with sorting restricted to groups where the query has ties, before
-counting discordant pairs. Untied queries avoid the complete lexicographic pair
-sort for every candidate. Pair counts remain integers until the final score
-calculation, preserving the scalar statistic and its tie correction.
-
-This preparation is shared by batch scoring, single/many-query index methods,
-streaming searches across raw and saved blocks, and active pairwise source rows.
-Kendall indexes continue to retain raw candidate coordinates and use their
-existing snapshot encoding. Candidate inversion counting remains `O(D log D)`;
-the cache removes repeated query work and pair-tuple allocation without changing
-the metric's scoring or undefined-input contracts.
-
-`examples/benchmark_kendall_search.rs` checks exact scalar score bits, then
-compares repeated scalar, batch, and indexed scans for deterministic untied and
-tied inputs with one worker. Run it in release mode through DSR to measure the
-effect on the current runtime; index construction is reported separately.
-
-### Prepared NMI and JSD search
-
-Indexes for `"normalized_mutual_information"` and
-`"jensen_shannon_dependency_measure"` prepare the fixed 20-bin discretization
-once per corpus row. Each query is binned once, and comparisons reuse the
-candidate labels, marginal probabilities, and entropy.
-
-```python
-corpus = [[0, 1, 2, 3, 4, 5], [5, 4, 3, 2, 1, 0], [0, 0, 1, 1, 2, 2]]
-query = [0, 1, 1, 2, 3, 5]
-
-nmi = fvs.SimilarityIndex(corpus, "normalized_mutual_information")
-scores = nmi.scores(query)
-matches = nmi.top_k(query, 2, candidate_indices=[0, 2])
-
-jsd = fvs.SimilarityIndex(corpus, "jensen_shannon_dependency_measure")
-replayed = jsd.top_k_many(
-    corpus, 2, seed=42, exclude_indices=list(range(len(corpus))),
-)
-assert replayed == jsd.top_k_many(
-    corpus, 2, seed=42, exclude_indices=list(range(len(corpus))),
-)
-```
-
-The persistent coordinate payload falls from eight-byte floats to **one-byte bin
-labels**, plus 20 marginal probabilities, one entropy, and container metadata
-per valid row. The original floating-point corpus is released after construction;
-it is not retained alongside the prepared data. Construction temporarily holds
-the input matrix and the growing prepared representation. Total memory savings
-depend on dimensionality because each row also has fixed metadata.
-
-NMI comparisons need one fixed 400-cell joint histogram. JSD uses a fixed joint
-histogram and a fresh copy of the candidate's compact labels for its shuffled
-baseline. Cached labels and marginals are immutable, so searches can share the
-same index concurrently. Preparation and scoring preserve the existing bin
-boundaries, entropy/divergence arithmetic order, constant-vector conventions,
-and seeded results. In particular, a filtered row keeps its original batch
-stream, followed by the same JSD stream used by scalar dispatch; filtering or
-regrouping queries does not alter its seeded score.
-
-Raw batch searches reuse the prepared query too, while preparing each raw
-candidate on demand. Scalar NMI retains a streaming path with fixed-size
-histograms and no per-observation label allocation; it shares entropy and
-normalization with the prepared kernel. Empty or non-finite Rust rows remain at their original positions with
-undefined scores; Python still rejects non-finite input. Constant rows are valid
-prepared data: NMI is undefined when both vectors have zero entropy, while JSD
-retains its existing zero-dependence convention.
-
-`examples/benchmark_histogram_index.rs` compares native Rust raw batch scoring
-with prepared NMI/JSD indexes, reports construction separately, and checks exact
-score bits before timing. Its default workload uses 512 rows, 1,536 coordinates,
-four queries, seven alternating repetitions, and two workers. Run it through
-the repository's DSR quality workflow.
-
-### Streaming exact top-k for large corpora
-
-`StreamingTopK` searches successive candidate blocks without retaining the
-complete corpus. It prepares the query once, scans each block, and merges that
-block's best matches into a bounded running result. All supported metrics use the
-same scoring kernels as the existing batch and index APIs.
-
-```python
-import fast_vector_similarity as fvs
-
-search = fvs.StreamingTopK([1.0, 0.0], 3, "cosine_similarity", seed=42)
-search.add_block([[1.0, 0.0], [0.0, 1.0]])
-search.add_block([])  # empty blocks are valid and do not consume row IDs
-search.add_block([[2.0, 0.0], [-1.0, 0.0]])
-
-assert search.rows_seen == 4
-assert search.matches() == [(0, 1.0), (2, 1.0), (1, 0.0)]
-```
-
-For an existing NumPy file, a memory-mapped array can supply blocks without
-loading the entire candidate matrix into application memory:
-
-```python
-import numpy as np
-
-query = np.load("query.npy")
-candidates = np.load("embeddings.npy", mmap_mode="r")
-search = fvs.StreamingTopK(query, 20, "cosine_similarity")
-for start in range(0, len(candidates), 8192):
-    search.add_block(candidates[start:start + 8192])
-neighbors = search.matches()
-```
-
-Blocks form one corpus in append order. Returned IDs are global row positions
-in that concatenation; empty blocks add no rows, while rows with undefined
-scores still consume their original positions. Scores are ranked descending,
-with lower global IDs winning exact ties. For deterministic metrics or an
-explicit seed, arbitrary block boundaries produce the same results as a
-single full-corpus search. Randomized metrics derive their streams from global
-row IDs, not positions within a block.
-
-`matches()` returns the best results seen so far and can be called after any
-append. The query, measure, seed, and `k` remain fixed for the accumulator.
-Append blocks sequentially to an instance; independent accumulators can run
-concurrently. A dimension or input-validation error leaves its existing result
-and row count unchanged, including when `k=0`. Python uses the same finite
-real-number sequence and NumPy-buffer validation as the index APIs, snapshots
-each block before releasing the GIL, and does not retain that block afterward.
-
-Persistent accumulator storage is O(query dimensions + k). Processing a block
-adds O(workers × min(k, block rows)) selection storage and the metric's working
-storage; Python also owns the converted block during that call. Only the best
-matches are retained between calls. Applications control candidate memory by
-choosing their block size.
-
-Rust exposes `StreamingTopK` and `StreamingSearchError` directly:
-
-```rust
-use fast_vector_similarity::{StreamingTopK, SimilarityMeasure};
-use ndarray::array;
-
-let mut search = StreamingTopK::new(
-    array![1.0, 0.0], 2, SimilarityMeasure::CosineSimilarity, Some(42),
-);
-search.add_block(&array![[1.0, 0.0], [0.0, 1.0]]).unwrap();
-search.add_block(&array![[2.0, 0.0], [-1.0, 0.0]]).unwrap();
-assert_eq!(search.rows_seen(), 4);
-let matches = search.into_matches();
-assert_eq!(matches.iter().map(|entry| entry.index).collect::<Vec<_>>(), [0, 2]);
-```
-
-The Rust accumulator takes ownership of the query and borrows each candidate
-block. It accepts all logical ndarray layouts, preserves NaN/undefined-score
-semantics, and rejects dimension mismatches or row-count overflow before
-changing its state.
-
-#### Filtering streamed candidate blocks
-
-Apply metadata eligibility, self-neighbor exclusion, or a score threshold while
-adding each block. Filters run before top-k selection, so ineligible high-scoring
-rows cannot displace eligible results. `candidate_indices` and `exclude_index`
-refer to positions **within the supplied block**; returned matches and seeded
-random streams keep their global row IDs. Every supplied row advances
-`rows_seen`, including filtered-out and undefined rows.
-
-```python
-search = fvs.StreamingTopK([1.0, 0.0], 2, seed=42)
-search.add_block(
-    [[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0]],
-    candidate_indices=[1, 2],  # metadata permits only these block-local rows
-    min_score=0.0,
-)
-search.add_block(
-    [[2.0, 0.0], [1.0, 0.0]],
-    exclude_index=0,  # skip this block's first row (global row 3)
-    min_score=0.0,
-)
-assert search.rows_seen == 5
-assert search.matches() == [(4, 1.0), (1, 0.0)]
-```
-
-A `CandidateSelection` can replace the index sequence; its `corpus_size` must
-equal the current block's row count. Duplicate indices are deduplicated, an
-absent selection admits every row, and an empty selection admits none. Sparse
-selections skip metric evaluation for unselected rows. The finite `min_score`
-threshold is inclusive. Options affect only the block being added; use the
-same threshold on every block to apply it throughout the stream. Invalid
-filters leave both results and progress unchanged, even for `k=0`, empty
-selections, or undefined queries. Python still validates all supplied coordinates.
-
-Rust callers use `add_block_filtered(&block, SearchOptions { ... })` with the
-same block-local convention, reusing `CandidateSelection` and `SearchOptions`
-from in-memory search. Filter failures return `StreamingSearchError::InvalidFilter`
-containing the underlying `SearchError`. The existing `add_block(&block)` method
-continues to search every row.
-
-### Streaming many queries in one corpus pass
-
-Use `StreamingTopKMany` to search a fixed matrix of queries over a corpus that
-does not fit in memory. Every block is converted from Python once and shared
-across the query batch. For cosine, Spearman, NMI, and JSD, multiple queries also
-share one prepared representation of that block, avoiding repeated candidate
-scaling, ranking, or binning. Each query retains its own best matches as the
-scan progresses.
-
-```python
-import fast_vector_similarity as fvs
-
-search = fvs.StreamingTopKMany([[1.0, 0.0], [-1.0, 0.0]], 2)
-search.add_block([[1.0, 0.0], [0.0, 0.0]])
-search.add_block([[2.0, 0.0], [-1.0, 0.0]])
-
-assert len(search) == 2  # number of queries
-assert search.rows_seen == 4  # number of corpus rows consumed
-assert search.matches() == [
-    [(0, 1.0), (2, 1.0)],
-    [(3, 1.0), (0, -1.0)],
-]
-```
-
-For example, retrieve neighbors for a query matrix while making one pass over
-a memory-mapped embedding file:
-
-```python
-import numpy as np
-
-queries = np.load("queries.npy")
-candidates = np.load("embeddings.npy", mmap_mode="r")
-search = fvs.StreamingTopKMany(queries, 20, "spearman_rho", seed=42)
-for start in range(0, len(candidates), 8192):
-    search.add_block(candidates[start:start + 8192])
-neighbors_by_query = search.matches()
-```
-
-`matches()` returns a new list for every query in its original order, containing
-up to `k` `(original_row_id, score)` pairs. It can be called after any block;
-earlier result snapshots do not change when new blocks arrive. Undefined scores
-are omitted independently for each query. Exact ties prefer the smaller global
-row ID. All similarity measures are supported; omitting the measure or
-passing `None` selects cosine.
-
-A fixed seed gives each query the same scores as a separate `StreamingTopK` or
-full-corpus batch search using that seed. Query regrouping or reordering and
-candidate block boundaries do not change those results. Randomized measures
-without an explicit seed retain their usual nondeterminism. One-query batches
-use the single-query scanning path without preparing a separate candidate
-corpus for one use.
-
-Query arrays and candidate blocks accept the same finite numeric sequences and
-float32/float64 buffers as the other native APIs, including strided, reversed,
-Fortran, and read-only arrays. Construction snapshots the query matrix; each
-`add_block` snapshots that block. Python validation finishes before processing,
-so an invalid block changes neither the row count nor any query's matches.
-Validation and row counting still apply with `k=0` or no query rows. For an empty
-query list, use `StreamingTopKMany([], k, dimensions=d)` to retain a width of `d`;
-a two-dimensional empty array already carries its width. A zero-dimensional
-query row is retained with an empty match list. `dimensions`, `k`,
-`similarity_measure`, and `rows_seen` are read-only properties.
-
-With `Q` queries and `D` coordinates, persistent storage is
-`O(Q * (D + k))`, independent of the total corpus size. Each call additionally
-holds the supplied candidate block, its shared preparation when applicable,
-bounded selection heaps, and metric working storage. No full query-by-corpus
-score matrix is allocated. Choose the candidate block size to control that
-temporary storage; split a large query matrix into groups if needed to bound
-query and result storage. Numerical work releases the GIL. Append blocks
-sequentially to each accumulator; independent accumulators can run concurrently.
-
-Rust provides `StreamingTopKMany::new(queries, k, measure, seed)` with the same
-`add_block`, `matches`, `into_matches`, `rows_seen`, `dimensions`, `k`, and
-`measure` methods as `StreamingTopK`, plus `len` and `is_empty` for the query
-count. It owns the query matrix and borrows each candidate block for that call.
-Dimension mismatches and cumulative row-count overflow return
-`StreamingSearchError` before any query's results are changed.
-
-#### Filtering a query batch and excluding each query's own row
-
-`StreamingTopKMany.add_block` accepts shared metadata eligibility and a separate
-self-neighbor exclusion for each query. Filtering happens before bounded top-k
-selection, so ineligible high scores cannot displace eligible neighbors.
-
-| Option | Row numbering and behavior |
-| --- | --- |
-| `candidate_indices` | Positions within the current block, or a `CandidateSelection` created for that block's row count. `None` admits every row; `[]` admits none. Duplicate indices are removed. |
-| `exclude_index` | One position within the current block to omit for every query. |
-| `exclude_indices` | One **global corpus row ID** or `None` per query. IDs outside the current block are ignored, so the same self IDs can be passed on every append. |
-| `min_score` | A shared finite, inclusive lower score bound for this block. |
-
-The common options use the same block-local convention as `StreamingTopK`.
-Per-query self IDs refer to the concatenation of all supplied blocks, matching
-the IDs returned in results. Both exclusions apply together, and all supplied
-rows advance `rows_seen`, even when filtered out or undefined. Duplicate vectors
-in other corpus rows remain eligible when a query's own row is excluded.
-
-```python
-search = fvs.StreamingTopKMany([[1.0, 0.0], [-1.0, 0.0]], 2)
-self_ids = [0, 3]  # the queries' positions in the complete streamed corpus
-search.add_block(
-    [[1.0, 0.0], [0.0, 1.0]],
-    exclude_indices=self_ids, min_score=0.0,
-)
-search.add_block(
-    [[2.0, 0.0], [-1.0, 0.0], [0.0, 0.0]],
-    candidate_indices=[0, 1],  # this block's positions, global rows 2 and 3
-    exclude_indices=self_ids, min_score=0.0,
-)
-assert search.rows_seen == 5
-assert search.matches() == [[(2, 1.0), (1, 0.0)], [(1, 0.0)]]
-```
-
-Filters apply only while adding the current block; they never remove earlier
-matches retroactively. Pass the same self IDs and threshold on every block for
-stream-wide exclusion and thresholding. Global self IDs may refer to future
-rows because the eventual corpus size need not be known when streaming starts.
-The exclusion list must always contain one entry per query, including when
-`k=0`, the selection is empty, or all queries have undefined scores. Invalid
-filters, dimensions, and coordinates leave every query's results and progress
-unchanged. Python validates the complete supplied block and converts it once,
-including rows that will be filtered out.
-
-Rust exposes
-`add_block_filtered(&block, SearchOptions { ... }, Some(&self_ids))`, where
-`self_ids` is a slice of `Option<usize>` global row IDs in query order. The
-existing `add_block(&block)` delegates to unrestricted filtering. Filter and
-exclusion-count errors use `StreamingSearchError::InvalidFilter` with the
-underlying `SearchError`; memory remains bounded by the query batch, its retained
-matches, and the current block.
-
-### Streaming saved prepared index shards
-
-Both `StreamingTopK` and `StreamingTopKMany` accept `add_index(index)` to search
-a prepared `SimilarityIndex` or `CosineIndex` as the next candidate block. This
-connects saved indexes with bounded-memory retrieval: prepare and save corpus
-shards once, then load and search one shard at a time for each query batch.
-Cached cosine/Pearson norms, Spearman/Hoeffding ranks, and NMI/JSD histograms are used directly.
-Adding an index does not reconstruct or copy its whole corpus, or repeat its
-cached preparation. Metrics that retain raw coordinates still use their usual
-per-comparison working allocations.
-
-```python
-import fast_vector_similarity as fvs
-
-# Prepare shards once. These can be written by a separate indexing process.
-fvs.SimilarityIndex([[1.0, 0.0], [0.0, 0.0]]).save("shard-0.fvs")
-fvs.SimilarityIndex([[2.0, 0.0], [-1.0, 0.0]]).save("shard-1.fvs")
-
-search = fvs.StreamingTopKMany([[1.0, 0.0], [-1.0, 0.0]], 2, seed=42)
-for path in ["shard-0.fvs", "shard-1.fvs"]:
-    shard = fvs.SimilarityIndex.load(path)
-    search.add_index(shard)
-    del shard  # the accumulator retains only its query state and best matches
-
-assert search.rows_seen == 4
-assert search.matches() == [
-    [(0, 1.0), (2, 1.0)],
-    [(3, 1.0), (0, -1.0)],
-]
-```
-
-Raw `add_block` calls and prepared `add_index` calls can be interleaved. Every
-row advances the global corpus position, including filtered-out or undefined
-rows. With deterministic measures or an explicit seed, the results match
-searching the concatenated original corpus, regardless of shard boundaries.
-In particular, randomized metrics use the **global row ID**, so searching
-separate indexes and simply merging their local results is not an equivalent
-way to preserve seeded scores.
-
-`add_index` accepts the same keyword filters as `add_block`: `candidate_indices`
-and `exclude_index` are local to the supplied shard, and `min_score` is inclusive.
-The many-query version also accepts `exclude_indices`, with one global self ID
-or `None` per query. Filters apply only to this append. The shard must have the
-stream's fixed similarity measure and dimensions; mismatches and invalid filters
-leave progress and results unchanged, even for an empty shard, `k=0`, or an
-empty query batch. A `CosineIndex` is accepted only by a cosine stream.
-
-The index remains immutable and can be shared between independent concurrent
-accumulators. Python borrows its owned Rust representation and releases the GIL
-during scoring. One append retains no reference to its shard afterward. Storage
-is the current prepared shard plus the existing query state, bounded selection
-heaps, and metric working memory; the stream never assembles the whole corpus.
-Loading a shard still reads and validates that shard's complete saved payload.
-
-Rust exposes `add_index(&SimilarityIndex)` and
-`add_index_filtered(&SimilarityIndex, SearchOptions { ... })` on `StreamingTopK`.
-The many-query filtered method also takes the optional slice of global self IDs.
-Use `cosine_index.as_ref()` to borrow a `CosineIndex` as a `SimilarityIndex`.
-Metric mismatches return `StreamingSearchError::IndexMeasureMismatch`; dimension,
-filter, and row-count errors keep the existing streaming error types.
-
-### Starting a stream from prepared query indexes
-
-`StreamingTopKMany.from_index` starts a search from the rows of a prepared
-query index. `StreamingTopK.from_index` selects one query row, defaulting to
-row zero. The query index determines the measure and dimensions. This lets
-saved query corpora search candidate files or shards without reconstructing
-the original query vectors or loading all candidates together.
-
-```python
-import fast_vector_similarity as fvs
-
-queries = fvs.SimilarityIndex.load("queries.fvs")
-search = fvs.StreamingTopKMany.from_index(queries, 10, seed=42)
-
-for path in ["candidates-0.fvs", "candidates-1.fvs"]:
-    search.add_file(path, chunk_rows=512)
-
-matches_by_query = search.matches()
-
-# Select a single row from the same prepared query corpus.
-single = fvs.StreamingTopK.from_index(queries, 10, query_row=0, seed=42)
-single.add_file("candidates-0.fvs", chunk_rows=512)
-```
-
-Both constructors accept `SimilarityIndex` and `CosineIndex`. They copy cached
-query coordinates/ranks or histogram labels and marginals directly into owned
-stream state, without repeating the cached preparation. The source index can
-then be released; the stream is independent of its lifetime. Raw-only index
-representations use the usual query preparation, including the full-data
-distance-correlation cache. Storage depends on the query batch and retained
-top-k matches, plus the current candidate block.
-
-All existing raw-block, prepared-index, file, filtering, and global row-ID
-contracts continue to apply. With a deterministic measure or explicit seed,
-results match a stream constructed from the original raw query rows. A
-many-query source may have zero rows while retaining its declared dimension;
-a single-query source must contain the selected row, even when `k=0`.
-
-Rust exposes `StreamingTopKMany::from_index(&queries, k, seed)` and
-`StreamingTopK::from_index(&queries, query_row, k, seed)`. The single-query
-constructor returns `Result<_, SearchError>` for an out-of-bounds query row.
-
-### Searching saved indexes with bounded memory
-
-`StreamingTopK.add_file(path)` and `StreamingTopKMany.add_file(path)` search a
-saved `SimilarityIndex` or `CosineIndex` directly. The file can be larger than
-available memory: rows are decoded and scored in chunks, using their saved
-preparation, without loading the whole snapshot or reconstructing raw vectors.
-
-```python
-import fast_vector_similarity as fvs
-
-# A previously prepared snapshot can be much larger than this query batch.
-search = fvs.StreamingTopKMany(queries, 10, "spearman_rho", seed=42)
-search.add_file("corpus.fvs", chunk_rows=2048)
-neighbors = search.matches()
-
-# More files and in-memory blocks continue the same global row sequence.
-search.add_file("new-corpus.fvs", chunk_rows=2048)
-```
-
-`chunk_rows` is a positive maximum number of resident candidate rows; omission
-or `None` uses 4096. Working storage includes that prepared chunk, query state,
-top-k selection heaps, staged best matches, and each metric's working memory.
-It does not grow with the number of rows in the saved file. Use
-`SimilarityIndexWriter` to construct new snapshots from bounded input batches
-as well.
-
-The same filters are available as with `add_index`. `candidate_indices` and
-`exclude_index` refer to positions within the **whole file**, independent of
-chunk boundaries. The many-query `exclude_indices` values are **global** self
-IDs, including rows in preceding blocks or files. `min_score` is inclusive.
-Every saved row consumes a global ID, including filtered or undefined rows.
-For an explicit seed, changing `chunk_rows` preserves scores and ordering.
-
-Each append is transactional. The stream stages its best matches while reading
-and adopts them only after validating all saved rows, the checksum, and the end
-of the file. A truncated, corrupt, incompatible, or unreadable snapshot leaves
-both `rows_seen` and every query's matches unchanged. An empty selection,
-`k=0`, or an empty query batch still requires a valid complete snapshot.
-Filters and the metric/dimension schema are validated before scoring. Files
-must remain unchanged while they are being read.
-
-Python accepts strings, bytes, and `os.PathLike` paths. File I/O and numerical
-work release the GIL; separate accumulators can read the same file concurrently.
-The file is closed before the call returns. Invalid snapshots and arguments
-raise `ValueError`; filesystem failures retain their `OSError` subclasses.
-
-Rust provides `add_file(path, chunk_rows)` and
-`add_reader(reader: impl std::io::Read, chunk_rows)` on both streaming types.
-Their `*_filtered` variants take `SearchOptions`, with optional global
-per-query exclusions on `StreamingTopKMany`. Reader methods support sources
-that cannot seek, including decompression adapters and network streams.
-All return `std::io::Result<()>`; invalid arguments use `InvalidInput`,
-invalid payloads use `InvalidData` or `UnexpectedEof`, and reader errors
-propagate without publishing partial search results.
-
-
-### Filtered retrieval and self-neighbor exclusion
-
-Search an eligible subset of an existing corpus without copying its rows or
-rebuilding the index. Both native index classes accept these keyword options on
-`top_k` and `top_k_many`:
-
-| Option | Behavior |
-| --- | --- |
-| `candidate_indices` | Original corpus row IDs to consider, or a reusable `CandidateSelection`. `None` considers every row; `[]` considers none. Duplicates are removed. |
-| `exclude_index` | One original corpus row to omit. On `top_k_many`, this exclusion applies to every query. |
-| `exclude_indices` | On `top_k_many`, one row ID or `None` per query. These exclusions combine with `exclude_index`. |
-| `min_score` | A finite, inclusive lower score bound. `None` applies no threshold. |
-
-```python
-import fast_vector_similarity as fvs
-
-corpus = [[2.0, 0.0], [0.0, 1.0], [1.0, 0.0], [-1.0, 0.0]]
-index = fvs.SimilarityIndex(corpus)
-
-# Reuse a metadata filter across queries. IDs retain their corpus positions.
-eligible = fvs.CandidateSelection([3, 2, 0, 2], corpus_size=len(index))
-assert eligible.indices == [0, 2, 3]
-matches = index.top_k(
-    corpus[0], 10,
-    candidate_indices=eligible,
-    exclude_index=0,
-    min_score=0.0,
-)
-assert matches == [(2, 1.0)]
-
-# Build nearest-neighbor lists for corpus rows, excluding each row itself.
-# Distinct rows containing the same vector remain eligible neighbors.
-neighbors = index.top_k_many(
-    corpus, 2, exclude_indices=list(range(len(corpus))),
-)
-assert neighbors[0] == [(2, 1.0), (1, 0.0)]
-
-# Queries can arrive in any order; provide the corresponding source row IDs.
-reordered = index.top_k_many(
-    [corpus[3], corpus[0]], 2, exclude_indices=[3, 0],
-)
-assert reordered == [neighbors[3], neighbors[0]]
-```
-
-Selections contain only row IDs and are immutable snapshots. Their constructor
-validates bounds, sorts IDs, and removes duplicates once; reusing the object
-avoids repeating that work. A selection may be shared by concurrent callers.
-Its `corpus_size` must match the searched corpus, and its IDs must describe that
-corpus's original row order. Plain integer sequences and one-dimensional NumPy
-integer arrays are accepted directly as `candidate_indices` too.
-
-Filtering happens **before scoring**, so a sparse selection scans only its
-eligible rows. The bounded top-k heaps retain original IDs and use the same
-score ordering and tie-breaking as unrestricted searches. With an explicit
-seed, filtering leaves each retained candidate's randomized score unchanged;
-it does not renumber the rows or their random streams. These options apply to every metric. Undefined scores remain excluded, and the result can contain
-fewer than `k` matches after exclusions and thresholding. The minimum score is
-interpreted in the selected metric's own scale.
-
-Invalid IDs, mismatched selection sizes, non-finite thresholds, and a wrong
-number of per-query exclusions raise `ValueError`, including when `k=0`, the
-selection is empty, or no queries are supplied. Boolean and floating-point row
-IDs are rejected. `None` in `exclude_indices` means that query has no additional
-row exclusion.
-
-The JSON batch function accepts `candidate_indices`, `exclude_index`, and
-`min_score` together with `top_k`, using the same semantics. Supplying a non-null
-filter without `top_k` raises `ValueError`; full-score output continues to
-represent every corpus row. `number_of_candidates` always reports the complete
-input corpus size, and match indices always refer to that original corpus.
-
-Rust exposes reusable selections and fallible filtered methods while retaining
-the existing unfiltered methods:
-
-```rust
-use fast_vector_similarity::{CandidateSelection, SearchOptions, SimilarityIndex,
-                             SimilarityMeasure};
-use ndarray::array;
-
-let index = SimilarityIndex::new(
-    array![[2.0, 0.0], [0.0, 1.0], [1.0, 0.0], [-1.0, 0.0]],
-    SimilarityMeasure::CosineSimilarity,
-);
-let eligible = CandidateSelection::new(index.len(), [3, 2, 0, 2]).unwrap();
-let options = SearchOptions {
-    selection: Some(&eligible),
-    exclude_index: Some(0),
-    min_score: Some(0.0),
-};
-let matches = index.top_k_filtered(&array![1.0, 0.0], 10, None, options).unwrap();
-assert_eq!(matches[0].index, 2);
-
-let exclusions = [Some(0), Some(3)];
-let neighbors = index.top_k_many_filtered(
-    &array![[1.0, 0.0], [-1.0, 0.0]], 2, None,
-    SearchOptions::default(), Some(&exclusions),
-).unwrap();
-assert_eq!(neighbors[0][0].index, 2);
-```
-
-`top_k_similarity_filtered` provides the same options for a one-shot matrix
-search. `CosineIndex::top_k_filtered` and `top_k_many_filtered` use the same core
-without a seed parameter. New filtered Rust methods return `SearchError` for
-invalid dimensions or options; existing methods retain their dimension-assertion
-behavior. Selection storage is proportional to the selected row count, with no
-additional corpus matrix or query-by-corpus score matrix.
-
-### Native Python pairwise and bootstrap statistics
-
-Pairwise and bootstrap computations accept ordinary Python sequences and
-one-dimensional NumPy arrays directly. These entry points return dictionaries,
-so applications do not need to convert vectors to JSON or parse response text.
-
-```python
-import numpy as np
-import fast_vector_similarity as fvs
-
-x = np.array([-2.0, -1.0, 0.0, 1.0, 2.0], dtype=np.float64)
-y = x ** 2
-
-pair = fvs.compute_vector_similarity_stats(x, y, "distance_correlation")
-score = pair["distance_correlation"]
-
-bootstrap = fvs.compute_bootstrapped_similarity_stats(
-    x, y,
-    sample_size=len(x),
-    number_of_bootstraps=500,
-    similarity_measure="distance_correlation",
-    seed=42,
-    confidence_level=0.95,
-)
-interval = bootstrap["bootstrap_intervals"]["distance_correlation"]
-
-# Omit the measure, pass None, or use "all" to evaluate every supported metric.
-all_stats = fvs.compute_vector_similarity_stats(x, y, seed=42)
-```
-
-| Entry point | Return value |
-| --- | --- |
-| `compute_vector_similarity_stats(vector_1, vector_2, similarity_measure=None, *, seed=None)` | Pairwise statistics and input-dimension metadata |
-| `compute_bootstrapped_similarity_stats(x, y, sample_size, number_of_bootstraps, similarity_measure=None, *, seed=None, confidence_level=None)` | Trimmed bootstrap means and standard deviations, plus percentile intervals when requested |
-
-The dictionary keys and values match the existing JSON APIs for identical
-inputs and an explicit seed, including `None` for undefined statistics.
-The `py_compute_...` JSON functions remain available. All supported measures work
-through both interfaces.
-
-Native float32/float64 buffers are copied in logical order before computation;
-strided, reversed, and nonnative-endian arrays are supported. Other real numeric
-sequences use element conversion. NumPy is optional for using the package.
-Python-owned storage is read while the GIL is held, and the numerical computation
-releases the GIL. Both vectors must have equal lengths and finite real values;
-boolean and complex values are rejected. Bootstrap sizes must be positive
-integers, seeds must fit an unsigned 64-bit integer, and an optional confidence
-level must be finite and strictly between zero and one.
-
-Bootstrap evaluation runs at most one outer chunk per Rayon worker and reuses
-one sampled vector pair in each chunk. Temporary resample storage is therefore
-O(workers × sample_size), in addition to metric working storage and the
-O(number_of_bootstraps × selected_measures) score matrix. The replicate index
-continues to determine its random streams, so changing chunk boundaries or
-worker counts preserves seeded results. Percentile intervals retain the
-existing full-distribution and undefined-replicate rules described below.
-
-### Pearson correlation
-
-Use `pearson_correlation` to compare how two rows vary around their own means.
-Adding a constant or multiplying by a positive factor preserves the coefficient
-when the transformed input values retain their variation. A negative factor
-reverses its sign. Constant vectors and inputs with fewer than two observations
-have undefined correlation.
-
-```python
-import fast_vector_similarity as fvs
-
-rows = [[10., 11., 12., 13.], [13., 12., 11., 10.], [2., 2., 2., 2.]]
-query = [0., 1., 2., 3.]
-index = fvs.SimilarityIndex(rows, "pearson_correlation")
-# Scores are approximately +1, -1, and NaN. Ranking excludes the constant row.
-neighbors = index.top_k(query, 3)
-```
-
-Rust exposes `pearson_correlation(&[f64], &[f64])` and
-`SimilarityMeasure::PearsonCorrelation`. The metric also participates in
-`all` statistics, bootstrap intervals, and every pairwise and retrieval API.
-The implementation range-scales each vector before centering, then computes
-the correlation with compensated sums. A reusable index centers each corpus
-row once and saves its coordinates and norm, so each prepared comparison
-costs one linear dot product.
-
-### Full-data distance correlation
-
-`distance_correlation` computes the biased sample distance-correlation statistic
-using every paired coordinate. Its sorted distance sums and weighted Fenwick
-sweep require **O(n log n) time and O(n) working storage**, with no sampling cap
-and no dense distance matrices. High/low floating-point intermediates preserve
-rounding residuals through the cancellation-sensitive centering calculation.
-Here, full-data or exact means no subsampling; arithmetic still has finite
-precision. Inputs are independently normalized using the same scale-safe range
-handling as the existing numerical APIs.
-
-| Measure | Observations used | Randomness | Working cost |
-| --- | --- | --- | --- |
-| `distance_correlation` | All `n` paired coordinates | None | O(n log n) time; O(n) storage |
-| `approximate_distance_correlation` | At most `m = min(n, 1000)` paired coordinates | Seeded sampling above the cap | O(n + m log m) time; O(m) storage |
-
-Both measure statistical dependence and return values in `[0, 1]`. They do not
-measure vector direction: reversing an affine relationship can still score `1`.
-For directional embedding retrieval, cosine has the signed-angle interpretation.
-A constant marginal or singleton sample has distance correlation `0`; empty or
-non-finite Rust input is undefined. Python boundaries reject non-finite input,
-and JSON represents undefined scores as `null`. Both complete input vectors
-are checked before any constant-input shortcut.
-
-```python
-import json
-import fast_vector_similarity as fvs
-
-result = json.loads(fvs.py_compute_vector_similarity_stats(json.dumps({
-    "vector_1": [-2, -1, 0, 1, 2],
-    "vector_2": [4, 1, 0, 1, 4],
-    "similarity_measure": "distance_correlation",
-})))
-score = result["distance_correlation"]
-
-# The same metric works with native corpus reuse and many-query top-k:
-index = fvs.SimilarityIndex(
-    [[4, 1, 0, 1, 4], [2, 1, 0, -1, -2]],
-    "distance_correlation",
-)
-matches = index.top_k([-2, -1, 0, 1, 2], 2)
-```
-
-Rust exposes `distance_correlation(&x, &y)` and
-`SimilarityMeasure::DistanceCorrelation`. The metric is integrated into typed
-scoring, selected and `"all"` JSON statistics, paired bootstrapping, optional
-bootstrap percentile intervals, batch scoring, and both reusable-index query
-methods. A seed does not change the scalar full-data score; it still determines
-which paired observations are drawn by a bootstrap. Existing approximate
-sampling behavior and named random streams are unchanged.
-
-Batch scoring, index searches, and streaming searches prepare each full-data
-distance-correlation query once. The cached query contains normalized values,
-sorted coordinate order, marginal distance sums, and centered variance. Each
-candidate still needs its own preparation and the pair-dependent mixed-distance
-sweep. Equal query values require sorting candidate values within those tied
-groups; queries without ties reuse their sorted order directly. The overall
-per-comparison bounds remain `O(D log D)` time and `O(D)` working storage.
-
-Streaming searches retain this query preparation across raw blocks, prepared
-indexes, and saved-file chunks. Many-query searches bound active preparation by
-their worker count; streaming query batches retain one cache per query. Pairwise
-APIs reuse it across each active source row's comparisons. Distance-correlation
-indexes continue to store raw candidate coordinates, so their existing snapshot
-format and memory representation are unchanged. Scalar and sampled APIs use
-the same numerical kernel and retain their score and sampling contracts.
-
-`examples/benchmark_dependence_search.rs` compares repeated scalar, batch, and
-indexed searches for both Hoeffding and full-data distance correlation. It
-checks exact score bits before timing, uses one worker and deterministic tied
-and untied corpora, and reports median scan latency separately from index
-construction. Run the release-mode example through DSR, following the
-repository's validation policy. Timings depend on the workload and machine.
-
-The approximate metric evaluates its selected observations with the same fast
-kernel as the full-data metric. It retains the 1,000-observation cap, reservoir
-sampling, and caller-owned RNG continuation. Scores may differ in their last
-floating-point bits from the previous quadratic evaluator, but they estimate
-the same biased statistic on the same paired sample. With at most 1,000 input
-observations, both APIs evaluate all observations and return the same score.
-This also removes quadratic pair scans from approximate-distance bootstrap
-replicates and corpus comparisons. The DSR workload can run
-`cargo run --release --example benchmark_sampled_distance` to compare with an
-independent dense reference and measure selected/all-metric bootstrap workloads.
-
-### Reproducible random sampling
-
-Pass an optional `seed` (an unsigned 64-bit integer, including zero) to the pairwise or
-bootstrap Python JSON function to reproduce the complete calculation:
-
-```python
-params = {
-    "x": x.tolist(),
-    "y": y.tolist(),
-    "sample_size": 1000,
-    "number_of_bootstraps": 200,
-    "similarity_measure": "all",
-    "seed": 42,
-}
-result = json.loads(fvs.py_compute_bootstrapped_similarity_stats(json.dumps(params)))
-```
-
-The seed controls paired bootstrap resampling, distance-correlation subsampling,
-and the Jensen-Shannon shuffled baseline. Each replicate and measure has an
-independent random stream. Selecting one measure produces the same score and
-bootstrap summary as selecting `"all"` with that seed. Results are independent of
-Rayon worker count and concurrent Python calls for the same library build.
-Identical streams across dependency upgrades or different floating-point platforms
-are not guaranteed. Omit `seed` (or set it to `null`) for fresh random sampling.
-
-Rust callers can use `compute_vector_similarity_stats_seeded` and
-`compute_bootstrapped_similarity_stats_seeded`, which take the same arguments as
-the original functions followed by a `u64` seed. `SimilarityMeasure` and
-`score_similarity` provide typed selection without a JSON round trip; the two
-randomized scalar measures also expose `_with_rng` variants for caller-owned RNGs.
-The original Rust signatures and result keys remain available. Selecting `"all"`
-includes `cosine_similarity` and `distance_correlation`, together with their
-bootstrap standard deviations and any requested percentile intervals.
-
-Bootstrap computation keeps numerical scores until the final summary rather than
-allocating a JSON object per replicate. The Python wrappers release the GIL while
-Rust computes, allowing other Python threads to progress. Pairwise and bootstrap
-selectors must name a supported measure or `"all"`; unknown names and non-string
-selectors raise `ValueError`. For those functions, an absent or `null` selector
-continues to mean all measures; the batch function defaults to cosine.
-
-### Bootstrap percentile intervals
-
-Add `confidence_level` to a bootstrap request to return percentile bounds and
-replicate counts alongside the existing trimmed mean and standard deviation:
-
-```python
-import json
-import fast_vector_similarity as fvs
-
-x = [float(i + 1) for i in range(40)]
-y = [float(i + 1 + (i * 7) % 11) for i in range(40)]
-params = {
-    "x": x,
-    "y": y,
-    "sample_size": len(x),
-    "number_of_bootstraps": 499,
-    "similarity_measure": "cosine_similarity",
-    "seed": 42,
-    "confidence_level": 0.95,
-}
-result = json.loads(fvs.py_compute_bootstrapped_similarity_stats(json.dumps(params)))
-interval = result["bootstrap_intervals"]["cosine_similarity"]
-print(interval["lower"], interval["upper"])
-print(interval["finite_replicates"], interval["undefined_replicates"])
-```
-
-The confidence level must be a finite number strictly between zero and one.
-Omitting it, or setting it to `null`, preserves the existing response format.
-With intervals enabled, the response adds `confidence_level` and
-`bootstrap_intervals`, containing one entry per selected measure:
-
-| Interval field | Meaning |
-| --- | --- |
-| `lower` | Lower percentile bound, or `null` when undefined |
-| `upper` | Upper percentile bound, or `null` when undefined |
-| `finite_replicates` | Number of finite bootstrap scores |
-| `undefined_replicates` | Number of undefined bootstrap scores |
-
-For confidence `0.95`, the bounds are the 2.5th and 97.5th percentiles of the
-**complete, untrimmed** bootstrap distribution. Quantiles use linear interpolation
-at positions `p * (B - 1)` in the sorted scores. The existing mean and population
-standard deviation still describe the scores retained after removing
-`floor(B / 4)` from each tail. All outputs use the same paired resamples and metric
-streams, so enabling intervals or changing confidence does not change seeded
-scores. Each replicate is evaluated once.
-
-Any undefined replicate makes both interval bounds `null`; undefined scores are
-counted and never silently discarded. Fewer than two replicates also produce
-`null` bounds and summaries. One requested replicate is evaluated to provide
-accurate counts. Empty source vectors treat every requested replicate as
-undefined without evaluation. Python retains its existing requirement for
-positive sample sizes and bootstrap counts.
-
-For an ordinary n-out-of-n bootstrap, use `sample_size == len(x)`. Another size
-describes the statistic at that resample size and requires separate calibration
-for inference. These percentile bounds describe the sampled statistic;
-the trimmed summary is a separate quantity. Nominal confidence does not
-guarantee coverage, especially with small or degenerate samples, few replicates,
-dependent observations, or randomness inside approximate measures.
-
-Rust callers can use
-`compute_bootstrapped_similarity_stats_with_intervals(x, y, sample_size,
-number_of_bootstraps, similarity_measure, seed, confidence_level)`, where `seed`
-is `Option<u64>`. It returns `Result<Value, BootstrapIntervalError>` and preserves
-the equal-length assertion of the existing APIs. Invalid source values or a zero
-sample size mark all requested replicates undefined; zero requested replicates
-return zero counts. The original Rust bootstrap functions retain their signatures
-and result fields.
-
-### Non-finite and undefined values
-
-Input vectors must have equal lengths; the Rust APIs assert this precondition, and
-the Python wrappers raise `ValueError` when it is violated. The Rust scalar
-similarity functions return
-`f64::NAN` if either vector is empty or contains `NaN`, positive infinity, or negative
-infinity. They do not discard, replace, or rank non-finite observations. Validation
-covers the complete vectors before distance-correlation subsampling or bootstrapping.
-
-The Rust JSON statistics functions represent undefined scores as `null`, while
-preserving the requested measure names and metadata. For bootstrap results, an
-invalid source vector or any undefined replicate makes both the corresponding
-average and `stdev_<measure>` value `null`; undefined replicates are not silently
-removed or trimmed away. Empty inputs, zero-sized bootstrap samples, and fewer than
-two bootstrap replicates also produce `null` summaries.
-
-Finite inputs can still yield an undefined statistic. Spearman's rho and Kendall's
-tau-b are undefined when either vector is constant or there are fewer than two
-observations. Hoeffding's D requires at least five observations, including within
-each bootstrap sample. NMI is undefined when both vectors are constant because
-their total marginal entropy is zero. Cosine is undefined when either vector has
-zero norm or no coordinates. These results are `NaN` directly and `null`
-through the JSON APIs, including bootstrapping. Sampling with replacement can create a
-constant replicate even from nonconstant source vectors.
-
-The Python wrappers accept JSON arrays of finite numbers. They raise `ValueError`
-for malformed JSON (including `NaN`, `Infinity`, and out-of-range numeric literals),
-missing or non-array vectors, `null` or nonnumeric vector elements, unequal lengths,
-and non-positive or invalid bootstrap counts/sizes. Undefined results from valid
-finite inputs are returned as JSON `null`, which `json.loads` converts to `None`.
-
-### Finite scales and array layouts
-
-NMI and the Jensen-Shannon dependency measure use the same equal-width binning
-rule. Constant vectors occupy one bin; nonconstant vectors are normalized by
-their actual range. This preserves tiny and subnormal differences and handles
-opposite-sign finite extremes without adding a fixed epsilon to the range.
-
-The approximate distance-correlation function normalizes each sampled vector
-independently before evaluating distance moments. Translation and scaling preserve
-the statistic, while bounded coordinates keep the distance variances stable
-across tiny and huge overall scales. Sorted distance sums and a weighted Fenwick
-sweep evaluate the biased centered-distance estimate without enumerating every
-pair. High/low floating-point intermediates retain rounding residuals through
-centering, including the diagonal contributions. The existing convention of
-zero distance correlation for a constant sample is preserved.
-
-All Rust entry points taking `Array1<f64>` support reversed and strided owned
-arrays. Computation follows logical element order, preserving observation pairs
-and ignoring unused backing-storage elements. Contiguous data is borrowed when a
-rank function needs a slice; other layouts are copied in logical order.
-
-JSON float parsing uses Serde's `float_roundtrip` mode so serialized `f64` values
-retain their distinctions, including adjacent representable values. This matters
-for both rank ties and finite-range normalization at the Python boundary.
-
----
-
-## Detailed Overview of Similarity Measures
-
-### 1. **Spearman's Rank-Order Correlation (`spearman_rho`)**
-
-Spearman’s Rank-Order Correlation is a non-parametric measure of the strength and direction of the monotonic relationship between two variables. Unlike Pearson's correlation, which measures linear relationships, Spearman's correlation can capture non-linear monotonic relationships. This makes it useful in many real-world applications where variables have complex relationships but still follow a consistent directional trend.
-
-**How It Works**:
-- First, both input vectors are converted into ranks, where the lowest value is assigned rank 1, the second-lowest rank 2, and so on. If ties ar
+exhau

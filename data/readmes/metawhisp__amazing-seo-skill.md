@@ -1,7 +1,7 @@
 # Amazing SEO Skill — SEO + AEO + GEO Audit for Claude Code
 
 The most comprehensive SEO skill for Claude Code: traditional SEO audit, AI
-Overviews readiness (GEO), live LLM citation tracking (AEO), Schema.org
+Overviews readiness (GEO), AI-answer citation checks with live web search (AEO), Schema.org
 validation, real-browser Core Web Vitals, internal link graph analysis, and
 data-driven growth opportunities — all from a single Claude Code prompt.
 
@@ -41,12 +41,14 @@ data-driven growth opportunities — all from a single Claude Code prompt.
 - **Redirect chains** — per-hop trace, HTTP→HTTPS upgrade, 301/302 mix, loop detection, canonical alignment
 
 ### AI search optimization (the new layer)
-- **AI Visibility Score** via `scripts/ai_visibility_score.py` — composite 0-100 across 6 components (AI crawler accessibility, SSR completeness, schema, llms.txt, hreflang, live Gemini citations)
-- **AEO — Answer Engine Optimization.** Live citation testing: query 5 LLM
-  surfaces (ChatGPT, Claude, Perplexity, Grok, **and Gemini with Google
-  Search grounding** — the closest publicly-available proxy for Google AI
-  Overviews / AI Mode) for your target queries and report which providers
-  cite your domain.
+- **AI Visibility Score** via `scripts/ai_visibility_score.py` — composite 0-100 across 6 components (AI crawler accessibility, SSR completeness, schema, llms.txt, hreflang, share of AI answers citing the site)
+- **AEO — Answer Engine Optimization.** `scripts/aeo_citations.py` asks
+  ChatGPT, Claude, Perplexity, Gemini and Grok your questions through their
+  **web-search** APIs and records, per provider and question: the full
+  answer, whether the model searched, every source, the pages the answer
+  cites, whether your site is among them, whether your domain or brand is
+  named, and which other domains were cited. A failed call is reported as an
+  error, never as "not cited".
 - **GEO — Generative Engine Optimization.** Optimize for Google AI Overviews,
   ChatGPT search, Perplexity search, and other generative answer engines.
 - **`llms.txt` validation** — checks existence, structure, AEO-language
@@ -75,7 +77,7 @@ data-driven growth opportunities — all from a single Claude Code prompt.
 | Findings per audit | 5–20 high-level | 50+ specific, actionable |
 | Real Core Web Vitals | Often missing | ✓ Playwright in-browser |
 | Schema recommended fields | "X missing" | Names every missing field |
-| Live LLM citation testing | ✗ | ✓ ChatGPT + Perplexity + Claude + Grok |
+| AI-answer citations with live search | ✗ | ✓ ChatGPT, Claude, Perplexity, Gemini, Grok |
 | Internal link graph | ✗ | ✓ true-orphan detection |
 | Multi-page audit | Premium tier | ✓ free, scriptable |
 | Industry templates | Generic | 6 templates: SaaS, e-com, local, publisher, agency, generic |
@@ -89,9 +91,9 @@ data-driven growth opportunities — all from a single Claude Code prompt.
 |-------|--------|---------|
 | L0 | Claude reasoning + WebFetch | Analysis, prioritization, recommendations |
 | L1 | Python scripts (~29 deterministic checkers) | Reproducible verdicts on robots, sitemap, redirects, security headers, broken links, images, hreflang, schema, llms.txt, internal links, CWV, CMS detection, JS rendering, content quality, local SEO, log analysis, AI visibility |
-| L2 | Local CLI engines (configurable) | Real-browser CWV, 251-rule deep audit, live AEO citations |
+| L2 | Local CLI engine (configurable) | Real-browser CWV, 251-rule deep audit |
 | L3 | External APIs (Ahrefs, GSC) | Backlink data, real keyword performance |
-| L4 | Multi-LLM ensemble (Anthropic, OpenAI, Perplexity, xAI, Google Gemini-with-Search) | Live AEO citation testing across all major AI surfaces |
+| L4 | AI assistants with live web search (OpenAI, Anthropic, Perplexity, Google Gemini, xAI) | Which pages each assistant cites for your questions |
 
 Each finding carries a confidence label: **Confirmed** (data-backed),
 **Likely** (data + reasoning), **Hypothesis** (reasoning fallback).
@@ -131,21 +133,18 @@ cd ~/.claude/skills/amazing-seo-skill
 # Set engine package identifiers (your choice — installer is engine-agnostic)
 DEEP_AUDIT_ENGINE_PKG="<npm-pkg-for-deep-audit>" \
 DEEP_AUDIT_ENGINE_BIN_NAME="<bin-name>" \
-AEO_CITATIONS_ENGINE_PKG_SPEC="<pip-spec-for-aeo>" \
-AEO_CITATIONS_ENGINE_BIN_NAME="<bin-name>" \
-AEO_CITATIONS_ENGINE_CONFIG_FILENAME="<config-filename>" \
 ./install.sh
 ```
 
-For live AEO citation testing across 5 LLM surfaces, store API keys in
-macOS Keychain:
+For AI-answer citation checks, store the keys of the assistants you care
+about in macOS Keychain (or the provider's environment variable):
 
 ```bash
 security add-generic-password -s anthropic-api-key      -a $USER -w
 security add-generic-password -s openai-api-key         -a $USER -w
 security add-generic-password -s perplexity-api-key     -a $USER -w
 security add-generic-password -s x.ai-api-key           -a $USER -w
-security add-generic-password -s google-gemini-api-key  -a $USER -w  # Gemini + Google Search grounding (AI Overviews proxy)
+security add-generic-password -s google-gemini-api-key  -a $USER -w  # Gemini with Google Search (closest to AI Overviews)
 ```
 
 For real Core Web Vitals via PageSpeed Insights API (improves rate limit
@@ -166,7 +165,7 @@ page https://example.com/blog/post               — single-page deep analysis
 technical https://example.com                    — technical SEO only
 schema https://example.com                       — Schema.org validation
 geo https://example.com                          — AI Overviews readiness
-aeo https://example.com "best email tool"        — live LLM citation check
+aeo https://example.com "best email tool"        — AI answers + cited pages (live search)
 hreflang https://example.com                     — i18n / hreflang validation
 growth https://example.com                       — competitor gap + opportunities
 plan saas                                        — strategic planning
@@ -218,9 +217,9 @@ amazing-seo-skill/
 ├── README.md           # this file
 ├── install.sh          # full-mode installer (engine-agnostic)
 ├── skills/             # 13 sub-skill modules — each works standalone too
-├── agents/             # parallel sub-agents (growth-finder)
+├── agents/             # specialist briefs for audits: _contract + technical, content, schema, sitemap, performance, visual, traffic, growth, serp-fit, ai-visibility
 ├── scripts/            # Python deterministic checkers
-├── tools/              # user-facing wrappers (cwv-checker, aeo-citations, ...)
+├── tools/              # user-facing wrappers (crawl, site_audit, onboarding, ...)
 ├── .bin/               # internal engine wrappers (env-driven, brand-neutral)
 ├── integrations/       # Ahrefs, GSC integration guides
 ├── references/         # CWV thresholds, E-E-A-T, quality gates, schema types
@@ -232,13 +231,30 @@ amazing-seo-skill/
 
 ## Status
 
-Active development. v0.7 series — 29 deterministic checkers + 6 orchestrator
-tools, all verified end-to-end on production sites. See [releases](https://github.com/metawhisp/amazing-seo-skill/releases) for changelog.
+Active development. v0.10 — the full audit is built around Search Console
+clicks and checks itself:
+
+- **Why clicks are lost.** Each losing page's change is split exactly into
+  demand, position, same-position CTR and gone queries, with the day the drop
+  started and the Google updates near it.
+- **Root causes first.** The report opens with the few causes behind many
+  findings: who fixes it, the one change, the clicks on the pages it covers.
+- **Every serious finding re-checked.** Each P0/P1 is reproduced by three
+  independent methods, each first run on a control page; what nobody can
+  reproduce leaves the report.
+- **Fail-closed validation.** The report is not built while a finding lacks
+  timed evidence, a Confirmed lacks a raw file, an estimate lacks its method,
+  or a ready-to-paste file holds a placeholder.
+- **AI answers with live search.** ChatGPT, Claude and Perplexity are asked
+  through their web-search APIs; citations, sources and brand mentions are
+  recorded, errors stay errors.
+
+See [releases](https://github.com/metawhisp/amazing-seo-skill/releases) for the changelog.
 
 ## Contributing
 
 Issues and pull requests welcome. The skill is intentionally **engine-
-agnostic**: deep-audit and AEO-citations engines are configured per-environment,
+agnostic**: the deep-audit engine is configured per-environment,
 so you can swap implementations without forking.
 
 ## License

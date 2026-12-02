@@ -56,6 +56,7 @@ This isn't a chat UI with plugins, prompt-based automation, or a bare agent runt
 - **Workflows** — the visual **Chain Engine** turns multi-step logic into no-code pipelines.
 - **Diagrams in chat** — the agent writes Mermaid, the chat renders it live: flowcharts, sequence, class, ER, Gantt, state, mind maps, and more (12+ types). No render server, no export detour — a built-in skill keeps the syntax and layout clean.
 - **Files as artifacts, not walls of text** — when an agent reads or writes a file, a card appears; one click opens it in a side panel with edit/preview, conflict-safe saving, and a built-in PDF and image viewer. Every code block in an answer carries a pencil: revise it in the panel and save it as a file. The agent stops repeating file contents in its answers and quotes only what it discusses — which also saves a substantial number of tokens.
+- **Chats you find again** — a full-text search across all your chats jumps straight to the message; new chats get a short title from the first answer. A "/" menu in the composer puts prompt templates, prompt improvement and chat actions one keystroke away.
 - **Scheduling** — run recurring or one-time jobs automatically, including jobs that resume an existing chat where it left off.
 - **Webhook triggers** — any system that can send an HTTP request can start an agent or a chain: a mail watcher, a document system, a sensor, a monitoring tool. Each trigger has its own address and token, a rate limit and its own approval setting, and calls that arrive during a run wait in a queue. The received JSON reaches the agent through placeholders and is marked as data, not as instructions. Chats created by a trigger can be filed under a project, so a busy trigger does not flood the chat list.
 - **Inbox for unattended work** — runs nobody is watching, from triggers and schedules, report here: results, errors, and tool calls waiting for approval. Approve once, for the whole run, or deny — at the desk or on the phone. Nothing that needs a decision happens without you, which is what makes it safe to let outside events drive agents. A run that reaches its tool-call or time limit still delivers what it has done and what is left open, instead of failing silently.
@@ -120,6 +121,8 @@ Everything that matters — chat history, memory, skills, workflows, schedules, 
 | **curl** | any | For health checks |
 | **jq** | any | For JSON parsing (`apt install jq`) |
 
+The guided install takes about five minutes plus your answers, most of it pulling the images (about 4 GB on disk, including the PostgreSQL and Flyway images).
+
 At least one AI provider API key is required to chat (e.g. Anthropic, OpenAI, or a local Ollama instance). Memory/RAG features additionally require an embedding-capable provider.
 
 ---
@@ -132,7 +135,7 @@ At least one AI provider API key is required to chat (e.g. Anthropic, OpenAI, or
 curl -fsSL https://get.ontheia.ai | bash
 ```
 
-This downloads Ontheia to `~/ontheia` and runs the installer, which handles `.env` creation, secret generation, Docker builds, database migrations, and bootstraps the first admin account.
+This downloads Ontheia to `~/ontheia` and runs the installer, which handles `.env` creation, secret generation, pulling the prebuilt images of the latest release, database migrations, and bootstraps the first admin account. Add `--build` to build the images locally instead.
 
 Prefer to inspect the script first? Clone and run it from the repository:
 
@@ -147,7 +150,8 @@ bash scripts/install.sh
 ```bash
 git clone https://github.com/Ontheia/ontheia.git
 cd ontheia
-cp .env.example .env    # Edit .env — set FLYWAY_PASSWORD, ONTHEIA_APP_PASSWORD, ADMIN_EMAIL
+git checkout v0.11.0    # latest release
+cp .env.example .env    # Edit .env — set FLYWAY_PASSWORD, ONTHEIA_APP_PASSWORD, ADMIN_EMAIL, ONTHEIA_VERSION=0.11.0
 docker compose up -d
 ```
 
@@ -159,7 +163,7 @@ Full installation guide: [docs.ontheia.ai/en/getting-started/02_installation](ht
 
 **Update:**
 
-`scripts/update.sh` pulls the latest version, rebuilds the containers, applies database migrations, and brings the stack back up — in one step. Your data, configuration, and `.env` stay untouched:
+`scripts/update.sh` switches to the latest release, pulls its images, applies database migrations, and brings the stack back up — in one step. Your data, configuration, and `.env` stay untouched:
 
 ```bash
 bash scripts/update.sh

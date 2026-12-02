@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="The Tunnel v4.11.3 — 3D AI Autopilot &amp; Coprocessor for Google Antigravity" width="100%" />
+  <img src="assets/banner.svg" alt="The Tunnel v4.12.2 — 3D AI Autopilot &amp; Coprocessor for Google Antigravity" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-v4.11.3-f04848?style=flat-square&labelColor=121316" alt="Release v4.11.3" />
-  <img src="https://img.shields.io/badge/node-%3E%3D22_ESM_(0_deps)-3fb950?style=flat-square&labelColor=121316" alt="Node 22 ESM Zero Dependencies" />
-  <img src="https://img.shields.io/badge/guardrails-59_active-f3f4f6?style=flat-square&labelColor=121316" alt="59 Guardrails" />
-  <img src="https://img.shields.io/badge/skills-15_built--in-e09f3e?style=flat-square&labelColor=121316" alt="15 Built-in Skills" />
-  <img src="https://img.shields.io/badge/tests-82_suites-3fb950?style=flat-square&labelColor=121316" alt="82 Test Suites" />
-  <img src="https://img.shields.io/badge/UI-EN_%2F_RU-f04848?style=flat-square&labelColor=121316" alt="Bilingual EN and RU" />
+  <img src="https://img.shields.io/badge/release-v4.12.2-2dd4bf?style=flat-square&labelColor=121316" alt="Release v4.12.2" />
+  <img src="https://img.shields.io/badge/node-%3E%3D22_ESM_(0_deps)-38b2ac?style=flat-square&labelColor=121316" alt="Node 22 ESM Zero Dependencies" />
+  <img src="https://img.shields.io/badge/guardrails-59_active-e5e7eb?style=flat-square&labelColor=121316" alt="59 Guardrails" />
+  <img src="https://img.shields.io/badge/skills-16_built--in-d48c57?style=flat-square&labelColor=121316" alt="16 Built-in Skills" />
+  <img src="https://img.shields.io/badge/tests-109_suites-2dd4bf?style=flat-square&labelColor=121316" alt="109 Test Suites" />
+  <img src="https://img.shields.io/badge/UI-EN_%2F_RU-3b82f6?style=flat-square&labelColor=121316" alt="Bilingual EN and RU" />
 </p>
 
-# The Tunnel `v4.11.3` — 3D AI Autopilot & Model Router
+# The Tunnel `v4.12.2` — 3D AI Autopilot & Model Router
 
 > **Zero-dependency (`Node.js >=22` ESM) engineering cockpit for Google Antigravity:** 3D model routing (`Breadth × Depth × Risk`), Interactive Project Map (`WebGL2`), modular In-RAM MCP (`4–32 GB`), multi-core CPU coprocessor, optional local Ollama GPU (`0` cloud tokens), and **59 active guardrails**.
 
@@ -52,10 +52,10 @@ Explore real architecture, transitive impact waves, dependency cycles, and AST s
 
 ---
 
-## 🎛️ 7-Tab Crimson Rail Cockpit & Smart Composer 2.0 (`EN / RU`)
+## 🎛️ 7-Tab Swiss Monochrome Cockpit & Smart Composer 2.0 (`EN / RU`)
 
 <p align="center">
-  <img src="docs/media/cockpit-showcase.png" alt="The Tunnel v4.11.3 — 7-Tab Crimson Rail Control Panel (Live Capture)" width="100%" />
+  <img src="docs/media/cockpit-showcase.png" alt="The Tunnel v4.12.2 — 7-Tab Swiss Monochrome Control Panel (Live Capture)" width="100%" />
 </p>
 
 - **7-Tab Modular Cockpit & Lite Mode:** Dedicated tabs (`cockpit / behavior / economy / hardware / bugs / memory / settings`), adaptive UI scaling (`90%–130%`), live `EN ↔ RU` switching, built-in **What's New** changelog modal, and safe 1-click **GitHub Plugin Updater**.
@@ -76,7 +76,7 @@ Explore real architecture, transitive impact waves, dependency cycles, and AST s
 ### 3D Routing (`Breadth × Depth × Risk`) + Gemini 4 Smart-Synergy
 | Task Grade | Recommended Power | How The Tunnel Optimizes It |
 | :--- | :--- | :--- |
-| **`S / M` Routine** | `Hydrogen · Medium` | Direct `1–3` file edits, zero planner overhead, `Flash 3.8` for micro-tasks |
+| **`S / M` Routine** | `Hydrogen · Medium` | Direct `1–3` file edits, zero planner overhead, fast `1M` context execution |
 | **`L` Multi-File** | `Orchestrator (Neon · High)` | **Smart-Synergy** (`-24%` quota vs standalone heavy models), **Auto-Spec** (`thinking \| chat`), **Grill-Me Frontier** |
 | **`XL` / Critical-Blast** | `Carbon · High` + **Adaptive Swarm** | Isolated git worktrees (`workspace: "share"`), auto-attached `@verifier`, **QuotaPacer v2** (`5h` rolling window) & failover |
 
@@ -91,16 +91,16 @@ Explore real architecture, transitive impact waves, dependency cycles, and AST s
 
 ---
 
-## 🛡️ 59 Guardrails, Time-Machine & 15 Built-in Skills
+## 🛡️ 59 Guardrails, Time-Machine & 16 Built-in Skills
 
 - **Atomic Turn Time-Machine & Shadow Worktrees:** Turn-bound rollback (`core/shadow-guard.mjs`) and detached git sandboxes (`core/shadow-worktree.mjs`) for safe experimentation.
 - **Verification & Deep Diagnostics:** `LSP Bridge` (`core/lsp-bridge.mjs`), `Runtime Wiretap` (`±6`-line crash frames + `git_bisect_auto`), `Completion Gates` (`GATES.md`), `Shortcut Debt Ledger`, and **SQLite 3-Layer Episodic Memory + Headroom CCR**.
 - **Security & Privacy First:** Local-only loopback binding (`127.0.0.1`), `AsyncLocalStorage` request isolation, `.agentignore` + secret redaction (`core/security-guard.mjs`), and `AgentShield` MCP/skill audits.
 
 <details>
-<summary><b>🧩 All 15 built-in specialized skills (<code>skills/</code>)</b></summary>
+<summary><b>🧩 All 16 built-in specialized skills (<code>skills/</code>)</b></summary>
 
-`model-router` · `context-fork` · `deep-stress-auditor` · `ui-ux-design-system` · `ast-codemod-refactor` · `program-slicer-ocd` · `delta-bug-minimizer` · `skill-architect` · `github-publish-guard` · `cli-anything-harness` · `playwright-cli` · `game-systems-architect` · `binary-app-localizer` · `programmatic-video-studio` · `vj-video-fx-studio`
+`model-router` · `context-fork` · `deep-stress-auditor` · `ui-ux-design-system` · `ast-codemod-refactor` · `program-slicer-ocd` · `delta-bug-minimizer` · `skill-architect` · `github-publish-guard` · `cli-anything-harness` · `playwright-cli` · `rd-innovation-harvester` · `game-systems-architect` · `binary-app-localizer` · `programmatic-video-studio` · `vj-video-fx-studio`
 
 </details>
 
@@ -117,7 +117,7 @@ node install.js
 Restart **Google Antigravity** (or reload the sidecar panel) to activate hooks, In-RAM MCP, and **The Tunnel** HUD.
 
 ### Option 2 — Windows 1-Click Installer (`Setup.exe`) & Portable `.zip`
-- Download `The-Tunnel-v4.11.3-Setup.exe` or `The-Tunnel-v4.11.3.zip` from [GitHub Releases](https://github.com/vaszuevvas-coder/antigravity-model-router/releases/latest).
+- Download `The-Tunnel-v4.12.2-Setup.exe` or `The-Tunnel-v4.12.2.zip` from [GitHub Releases](https://github.com/vaszuevvas-coder/antigravity-model-router/releases/latest).
 - Auto-detects OS locale (`en` / `ru`, overridable via `--lang=en|ru` or `TUNNEL_LANG`). `Setup.exe` supports both GUI and silent flags (`--silent` / `/S`, `--uninstall`).
 - Portable `.zip` includes `install.bat` / `uninstall.bat` (and `Установить плагин.bat` / `Удалить плагин.bat`) on Windows and `./install.sh` on macOS / Linux.
 - **Safe Upgrades:** `install.js` preserves your live `router-state.json` (with automatic backup), cleans orphaned files without touching `.cache`, updates `mcp_config.json`, and migrates vector caches to `i8bin-v2`.
@@ -128,15 +128,15 @@ Restart **Google Antigravity** (or reload the sidecar panel) to activate hooks, 
 
 ```text
 antigravity-model-router/
-├── plugin.json                # Plugin manifest (The Tunnel v4.11.3)
+├── plugin.json                # Plugin manifest (The Tunnel v4.12.2)
 ├── package.json               # Scripts: test, audit, audit:mega, audit:github, lint:skills, pack
 ├── router-state.json          # Clean portable default router & guardrail template
 ├── hooks.json / mcp_config.json
 ├── install.js                 # Cross-platform safe installer & i8bin-v2 migrator
 ├── core/                      # 60 core / 73 total ESM modules (gpu/, progress/, ram/)
 ├── sidecars/panel/            # 7-tab Crimson Rail Control Panel & Project Map
-├── skills/                    # 15 built-in skills & deterministic scripts
-├── tests/                     # 85 automated test suites (node:test)
+├── skills/                    # 16 built-in skills & deterministic scripts
+├── tests/                     # 109 automated test suites (node:test)
 ├── docs/                      # Real engine media captures & interactive HTML5 demo
 └── rules/ / agents/           # Autopilot rules (AGENTS.md) & @verifier agent
 ```
@@ -146,8 +146,8 @@ antigravity-model-router/
 
 ```bash
 # Verification & release build
-npm test                     # Run all 85 automated test suites (node:test)
-npm run lint:skills          # Strict validation of all 15 built-in skills
+npm test                     # Run all 107 automated test suites (node:test)
+npm run lint:skills          # Strict validation of all 16 built-in skills
 npm run audit:github         # Pre-publish privacy, policy & metadata parity audit
 npm run pack                 # Build Setup.exe + portable .zip + SHA256SUMS.txt in dist/
 

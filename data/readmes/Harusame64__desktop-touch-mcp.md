@@ -31,7 +31,7 @@ npx -y @harusame64/desktop-touch-mcp
 - **Reactive Perception Graph** — Register a `lensId` for a window or browser tab, pass it to action tools, and get guard-checked `post.perception` feedback after each action. It reduces repeated `screenshot` / `desktop_state` calls and prevents wrong-window typing or stale-coordinate clicks.
 - **Full CJK support** — Uses Win32 `GetWindowTextW` for window titles, avoiding nut-js garbling. IME bypass input supported for Japanese/Chinese/Korean environments.
 - **3-tier token reduction** — `detail="image"` (~443 tok) / `detail="text"` (~100–300 tok) / `diffMode=true` (~160 tok). Send pixels only when you actually need to see them.
-- **1:1 coordinate mode** — `dotByDot=true` captures at native resolution (WebP). Image pixel = screen coordinate — no scale math needed. With `origin`+`scale` passed to `mouse_click`, the server converts coords for you — eliminating off-by-one / scale bugs.
+- **1:1 coordinate mode** — `dotByDot=true` captures at native resolution (WebP). Image pixel = screen coordinate — no scale math needed. Pass the screenshot's `captureId` (or `origin`+`scale`) to `mouse_click`, and the server converts coords for you — eliminating off-by-one / scale bugs; with `captureId` it also follows the window if it moved.
 - **Browser capture data reduction** — `grayscale=true` (~50% size), `dotByDotMaxDimension=1280` (auto-scaled with coord preservation), and `windowTitle + region` sub-crops help exclude browser chrome and other irrelevant pixels. Typical reduction for heavy captures: 50–70%.
 - **Chromium smart fallback** — `detail="text"` on Chrome/Edge/Brave auto-skips UIA (prohibitively slow there) and runs Windows OCR. `hints.chromiumGuard` + `hints.ocrFallbackFired` flag the path taken.
 - **UIA element extraction** — `detail="text"` returns button names and `clickAt` coords as JSON. Claude can click the right element without ever looking at a screenshot.
@@ -221,7 +221,7 @@ On an Apple Silicon Mac (macOS 14 or later) the same `npx` command starts a macO
 | Tool | Description |
 |---|---|
 | `keyboard` | Send keyboard input. Supports background input (WM_CHAR) and IME-safe clipboard bypass. |
-| `mouse_click` / `mouse_drag` | Precision coordinate-based interaction with homing and force-focus protection. |
+| `mouse_click` / `mouse_drag` | Precision coordinate-based interaction with homing and force-focus protection. `mouse_click` can also click an OCR label by its text, or a screenshot's numbered mark. |
 | `scroll` | Multi-strategy: `raw` (notches), `to_element`, `smart` (virtual lists), and `capture` (stitch). |
 | `click_element` | Legacy UIA-based click by name/ID (fallback when entities are unavailable). |
 
@@ -268,7 +268,9 @@ Clicking — priority order:
 browser_click(selector)               → Chrome / Edge (CDP, stable across repaints)
 desktop_act(lease, action='click')    → native / dialog / visual (entity-based; use after desktop_discover)
 click_element(name | automationId)    → native UIA fallback if desktop_act returns ok:false (not for list/tree/grid items)
-mouse_click(x, y, origin?, scale?)    → pixel last resort; origin+scale from dotByDot screenshots only
+mouse_click(windowTitle, text, nth?) → a label read now by OCR, for windows UIA cannot see into (games, Ruffle)
+mouse_click(captureId, element) → an element of a screenshot(detail='som') reply, by its number
+mouse_click(x, y, captureId? | origin?+scale?) → pixel last resort; captureId / origin+scale from dotByDot screenshots only
 ```
 
 Recovery hints for each refusal, and how leases expire: [Guide → Recovery hints and leases](docs/guide.md#recovery-hints-and-leases).
@@ -305,7 +307,7 @@ The details live in the [guide](docs/guide.md):
 | Games / video players may return black or hang in PrintWindow capture | DirectX fullscreen apps may not redraw under `PW_RENDERFULLCONTENT`. Window-targeted `screenshot(detail='image')` already falls back to BitBlt automatically when PrintWindow returns no data or an all-black + zero-variance frame, but DirectX surfaces that hang the call don't surface as fallback. | Retry with `screenshot({mode:'background', fullContent:false})` to switch to the legacy PrintWindow flag; if still black, the BitBlt fallback path (default `mode='normal'`) will at least return the on-screen rect — `hints.captureFallbackReason` will say `printwindow-all-black` |
 | UIA call overhead | ~2 ms (focus) / ~100 ms (tree) via Rust native engine; ~300 ms via PowerShell fallback | Rust engine loads automatically; `workspace_snapshot` uses a 2 s timeout internally |
 | `screenshot(detail='text')` returns few UIA elements on Chrome / WinUI3 | That read stays shallow on Chromium (`desktop_discover` reads the page's controls since 2.1) | `screenshot(detail='text')` auto-detects Chromium and falls back to Windows OCR (`hints.chromiumGuard=true`). Use `desktop_discover` for the page's controls, or `browser_open` + `browser_locate` for DOM access |
-| Chromium title-regex misses when sites rewrite `document.title` | Guard relies on the ` - Google Chrome` suffix being present; some sites push it off the end of a long title | Title is treated as plain Chrome (UIA runs). OCR path is still reachable via `ocrFallback='always'` or when UIA returns `<5` elements (`uiaSparse`) |
+| Chromium title-regex misses when sites rewrite `document.title` | Guard relies on the ` - Google Chrome` suffix being present; some sites push it off the end of a long title | Title is treated as plain Chrome (UIA runs). OCR path is still reachable via `ocrFallback='always'` or when UIA returns no actionable elements, `<5` elements, nothing but the window's title bar, or the title bar and one element with no name and no pattern (a drawn canvas) (`uiaSparse`) |
 | `browser_*` CDP tools need Chrome launched with `--remote-debugging-port` | If Chrome is already running on the default profile without the flag, `browser_open` fails. The CDP E2E suite (`tests/e2e/browser-cdp.test.ts`) will also fail in that state | Close Chrome first, then `browser_open({launch:{}})` will relaunch it in debug mode, or start Chrome manually with `--remote-debugging-port=9222 --user-data-dir=C:\tmp\cdp` |
 | Layer buffer TTL | Buffer auto-clears after 90s of inactivity → next `diffMode` becomes an I-frame | After long waits, call `workspace_snapshot` to explicitly reset the buffer |
 | `keyboard(action='type')` / `keyboard(action='press')` follow focus | When `window_dock(action='dock')(pin=true)` keeps another window on top (e.g. Claude CLI), keystrokes may be absorbed by that window | Call `focus_window(title=...)` first and verify `isActive=true` via `screenshot(detail='meta')` before sending keys |

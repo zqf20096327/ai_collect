@@ -4,7 +4,7 @@ Machine learning tools to accelerate and compress high-dimensional plasma turbul
 
 - <img src="pages/imgs/gyroswin_icon.png" alt="GyroSwin Icon" height="12px"> <strong>[GyroSwin](https://arxiv.org/abs/2510.07314)</strong>: a 5D neural surrogate for nonlinear gyrokinetics. [blogpost](https://ml-jku.github.io/blog/2025/gyroswin/)
 - <img src="pages/imgs/pinc_icon.png" alt="PINC Icon" height="12px"> <strong>[PINC](https://arxiv.org/abs/2602.04758)</strong>: physics-informed neural compression of plasma data. [blogpost](https://ml-jku.github.io/blog/2026/pinc/)
-- <img src="pages/imgs/gyrosplat_icon.png" alt="GyroSplat Icon" height="12px"> <strong>[GyroSplat](https://openreview.net/forum?id=xZMuTU83eC)</strong>: 5D snapshots as Gaussian and Gabor splats, with the potential and the heat flux computed from the stored splats. [code](neugk/gyrosplat)
+- <img src="pages/imgs/gyrosplat_icon.png" alt="GyroSplat Icon" height="12px"> <strong>[GyroSplat](https://representations-physical-sciences.github.io/workshop-2026/papers/paper-133.html)</strong>: 5D snapshots as Gaussian and Gabor splats, with the potential and the heat flux computed from the stored splats. [blogpost](https://gyrosplat.github.io/) | [code](neugk/gyrosplat) | [dataset](https://huggingface.co/datasets/CakeMixCore/gyrosplat-dataset-gkw)
 - <img src="pages/imgs/gyroflow_icon.png" alt="GyroFlow Icon" height="12px"> <strong>[GyroFlow](https://arxiv.org/abs/2607.13022)</strong>: latent flow matching that samples statistically steady 5D turbulence without simulating the transient. [code](neugk/diffusion)
 - <strong>[gyaradax](https://arxiv.org/abs/2604.06085)</strong>: a differentiable JAX gyrokinetic solver. [repo](https://github.com/gerkone/gyaradax) · [blogpost](https://gerkone.github.io/blog/gyaradax.html)
 
@@ -23,7 +23,7 @@ snapshot_download("gerkone/cbc-gyroswin-256traj", repo_type="dataset",
                   allow_patterns=["id/*", "ood/*"], local_dir="data/preprocessed_kvikio")
 ```
 
-For GyroSplat the per-snapshot result rows behind its tables are in [`neugk/gyrosplat/results`](neugk/gyrosplat/results). Checkpoints might be added later.
+The GyroSplat evaluation snapshots and the stored codes of every method are at [gyrosplat-dataset-gkw](https://huggingface.co/datasets/CakeMixCore/gyrosplat-dataset-gkw). The per-snapshot result rows behind its tables are in [`neugk/gyrosplat/results`](neugk/gyrosplat/results).
 
 ## Reproducing GyroSwin
 With the evaluation sets downloaded as above, from the repository root:
@@ -35,7 +35,7 @@ This rolls out the hub checkpoint (`--ckpt`, small / medium / large) on the 6 in
 ## Reproducing GyroSplat
 The notebooks in `notebooks/gyrosplat` rebuild every table and figure from prior calculated results. To fit a single snapshot run something like:
 ```
-python -m neugk.gyrosplat fit --dataset gkw --config configs/gyrosplat/recipe/gkw_302x.yaml data.root=<snapshots> data.trajectory=iteration_13 data.timestep=100
+python -m neugk.gyrosplat fit --dataset gkw --config configs/gyrosplat/recipe/gkw_302x.yaml data.trajectory=iteration_13 data.timestep=100
 ```
 `scripts/gyrosplat/reproduce_gkw.sh <snapshots> <results_dir>` runs GyroSplat and the baselines on the 39 evaluation snapshots at both file sizes. See the [GyroSplat README](neugk/gyrosplat/README.md).
 

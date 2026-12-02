@@ -15,6 +15,7 @@
   <a href="#lfm25-350m-the-compact-model"><img alt="Model LFM2.5-350M BF16" src="https://img.shields.io/badge/model-LFM2.5--350M%20BF16-8b5cf6"></a>
   <img alt="AVX2 and FMA, up to 16 CPUs" src="https://img.shields.io/badge/SIMD-AVX2%20%7C%20FMA%2C%20up%20to%2016%20CPUs-14b8a6">
   <a href="#console-and-commands"><img alt="Console with Unicode, colour emoji and 13 keyboard layouts" src="https://img.shields.io/badge/console-Unicode%2C%20colour%20emoji%2C%2013%20layouts-6b7280"></a>
+  <a href="#openai-compatible-api-server"><img alt="OpenAI-compatible API, also on bare metal over Ethernet" src="https://img.shields.io/badge/API-OpenAI--compatible%2C%20also%20bare%20metal-0ea5e9"></a>
   <a href="#verification"><img alt="Verified against Transformers" src="https://img.shields.io/badge/verified-against%20Transformers-2ea043"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea043"></a>
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/benmaster82/Pith_OS?color=3b82f6">
@@ -26,6 +27,7 @@
   <a href="#console-and-commands">Console</a> ·
   <a href="#boot-options-and-limits">Options and limits</a> ·
   <a href="#keyboard-layouts">Keyboard layouts</a> ·
+  <a href="#openai-compatible-api-server">API server</a> ·
   <a href="#performance">Performance</a> ·
   <a href="lfm3/README.md">LFM3 internals</a> ·
   <a href="README.it.md">Italiano</a>
@@ -33,7 +35,7 @@
 
 ![Pithos CORE running LFM3-1.7B: chat with Chinese, Japanese, Korean and colour emoji](docs/screenshots/pithos-core-chat.png)
 
-Pithos CORE runs LiquidAI LFM3-1.7B, the main model, from its Q4_K_M GGUF, and LFM2.5-350M, the compact model, from its official BF16 weights. Each model has a Linux executable and a standalone kernel that boots from BIOS or UEFI, from CD or a USB stick, uses up to 16 CPUs and offers a Unicode graphical console and a serial port. The BPE tokenizer, AVX2/FMA kernels, parallel workers, block prefill, sampling and chat commands are shared. The runtime needs neither libc nor Python. An independent project, inspired by llm.asm, not a fork.
+Pithos CORE runs LiquidAI LFM3-1.7B, the main model, from its Q4_K_M GGUF, and LFM2.5-350M, the compact model, from its official BF16 weights. Each model has a Linux executable and a standalone kernel that boots from BIOS or UEFI, from CD or a USB stick, uses up to 16 CPUs and offers a Unicode graphical console and a serial port. LFM3 also answers over an OpenAI-compatible HTTP API, from Linux or from bare metal over Ethernet. The BPE tokenizer, AVX2/FMA kernels, parallel workers, block prefill, sampling and chat commands are shared. The runtime needs neither libc nor Python. An independent project, inspired by llm.asm, not a fork.
 
 ## LFM3-1.7B: the main model
 
@@ -51,7 +53,7 @@ make lfm3 LFM3_MODEL=weights/LFM3-1.7B-Q4_K_M.gguf LFM3_TOKENIZER=lfm3-ref/token
 ./build/lfm3/lfm3-next weights/LFM3-1.7B-Q4_K_M.gguf --text 128 "Write two sentences about Turin."
 ~~~
 
-The options are `--chat [N]`, `--text N "prompt"`, `--generate N ID ...`, `--encode` and `--decode`; `LFM_THREADS` selects 1 to 16 threads and `LFM_CONTEXT` 1 to 32,768 positions. The `build/lfm3/tokenizer.bin` tables must stay next to the executable.
+The options are `--chat [N]`, `--text N "prompt"`, `--server [[HOST:]PORT]` ([API server](#openai-compatible-api-server)), `--generate N ID ...`, `--encode` and `--decode`; `LFM_THREADS` selects 1 to 16 threads and `LFM_CONTEXT` 1 to 32,768 positions. The `build/lfm3/tokenizer.bin` tables must stay next to the executable.
 
 ### Pithos CORE in QEMU, from CD or USB
 
@@ -63,11 +65,15 @@ python3 os/run.py --iso build/lfm3/pithos-core.iso --uefi --usb --cpus 4 --displ
 
 `build/lfm3/pithos-core.iso`, about 1.13 GB, is a hybrid GRUB image for BIOS and UEFI that can be written raw to a USB stick. It holds the kernel, the unchanged GGUF and the tokenizer tables; after boot the kernel works entirely in RAM. The image opens the chat with 1,024 tokens per answer, an 8,192-position context and up to six CPUs ([options and limits](#boot-options-and-limits)); `OS_KEYMAP` sets the default keyboard layout. It needs 2 GiB of RAM below 4 GiB and a CPU with AVX2, FMA and F16C; Secure Boot must be disabled.
 
+At boot a menu with the Pithos mark offers the local chat, which starts after 10 seconds (`OS_MENU_TIMEOUT`), and the [API server](#openai-compatible-api-server). GRUB then reads the model in twenty pieces, and a bar under the mark advances after each one; the kernel joins the pieces, which GRUB places one after another in memory. The console uses a deep black page with ice-white text.
+
+![Boot menu: the Pithos mark, the chat and the API server](docs/screenshots/pithos-core-menu.png)
+
 #### Booting a real PC
 
 Pithos CORE has booted on a real laptop, in UEFI mode from a USB stick, with the built-in keyboard working. To write the stick on Windows, open the ISO in [Rufus](https://rufus.ie), press Start and, when Rufus detects an ISOHybrid image, choose **Write in DD Image mode**: ISO mode rebuilds the boot files with Rufus's own and may not start. On Linux, `sudo dd if=build/lfm3/pithos-core.iso of=/dev/sdX bs=4M conv=fsync status=progress`, where `/dev/sdX` is the whole stick, not a partition; everything on it is erased.
 
-On the target machine, disable Secure Boot and pick the stick from the firmware boot menu (often F12, F11, F8 or Esc). Loading the 1.1 GB module takes a while before the console appears. The keyboard is read through the PS/2 controller: laptop keyboards are usually wired that way, while USB keyboards need the firmware's legacy USB emulation (often "USB Legacy Support" or CSM). Without it the chat still appears but does not accept keys.
+On the target machine, disable Secure Boot and pick the stick from the firmware boot menu (often F12, F11, F8 or Esc). Loading the 1.1 GB model from the stick takes up to a minute; the bar shows how far it has got. The keyboard is read through the PS/2 controller: laptop keyboards are usually wired that way, while USB keyboards need the firmware's legacy USB emulation (often "USB Legacy Support" or CSM). Without it the chat still appears but does not accept keys.
 
 ### Boot options and limits
 
@@ -138,6 +144,73 @@ The console shows the Pithos mark, the model, the conversation with word wrappin
 ![Sampling settings, an answer and the command list, with live statistics in the status line](docs/screenshots/pithos-core-commands.png)
 
 ![Reasoning mode: the model's reasoning appears dim before the answer](docs/screenshots/pithos-core-reasoning.png)
+
+### OpenAI-compatible API server
+
+The LFM3 Linux executable and the API server entry of the LFM3 image serve the model through an OpenAI-compatible HTTP API, written in assembly like the rest: `POST /v1/chat/completions`, streamed or not, and `GET /v1/models`. Existing clients work unchanged: the official `openai` Python package, curl and chat front ends that accept a custom base URL. The server is available for LFM3 only; the LFM2.5-350M executable and image offer the chat.
+
+~~~sh
+./build/lfm3/lfm3-next weights/LFM3-1.7B-Q4_K_M.gguf --server
+LFM_API_KEY=secret ./build/lfm3/lfm3-next weights/LFM3-1.7B-Q4_K_M.gguf --server 0.0.0.0:8080
+~~~
+
+`--server [[HOST:]PORT]` listens on 127.0.0.1:8080 unless told otherwise. The context defaults to 8,192 positions (`LFM_CONTEXT`) and answers to at most 2,048 tokens, fewer if the request asks. With `LFM_API_KEY` set, every request must carry `Authorization: Bearer KEY`.
+
+~~~sh
+curl http://127.0.0.1:8080/v1/chat/completions \
+  -d '{"messages":[{"role":"user","content":"What is the capital of France?"}]}'
+~~~
+
+~~~python
+from openai import OpenAI
+client = OpenAI(base_url="http://127.0.0.1:8080/v1", api_key="secret")
+stream = client.chat.completions.create(model="LFM3-1.7B", stream=True,
+    messages=[{"role": "user", "content": "Write a haiku about the sea."}])
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)
+~~~
+
+The server reads `messages` (roles system, developer, user and assistant; content as a string or a list of text parts), `stream`, `max_tokens` or `max_completion_tokens`, `temperature`, `top_p`, `top_k`, `min_p`, `repetition_penalty` and `seed`, and ignores the other fields. Without a temperature it decodes greedily, like the console. Every response reports `usage`, including `prompt_tokens_details.cached_tokens`.
+
+Requests are served one at a time; the others wait. Each request carries the whole conversation, and when it extends the one already in the cache, as a chat client's next turn does, only the new messages are computed: the earlier tokens appear as `cached_tokens`. Reasoning stays off. There is no TLS, so keep the server on a trusted network and set an API key when others share it.
+
+#### Pithos CORE server: the API on bare metal
+
+~~~sh
+make lfm3-os-image LFM3_MODEL=weights/LFM3-1.7B-Q4_K_M.gguf LFM3_TOKENIZER=lfm3-ref/tokenizer.json OS_APIKEY=secret
+~~~
+
+The second entry of the `build/lfm3/pithos-core.iso` menu boots a kernel that keeps the UEFI firmware running. Its Ethernet driver (the Simple Network Protocol) moves the frames; the kernel brings its own ARP, IPv4, ping, DHCP and TCP, and keeps every CPU for the model. The screen shows the address to use, for example `http://192.168.1.18:8080/v1`, then each request and its answer as it is written; Esc stops an answer.
+
+![Pithos CORE server: requests from the network and their answers on the console, in QEMU](docs/screenshots/pithos-core-server.png)
+
+| Option | Make variable | Default | Meaning |
+| --- | --- | --- | --- |
+| `port=` | `OS_PORT` | 8080 | TCP port |
+| `apikey=` | `OS_APIKEY` | none | bearer key required by every request |
+| `ip=` | `OS_IP` | DHCP | fixed IPv4 address instead of DHCP |
+
+`tokens=`, `context=`, `threads=` and `keymap=` work as in the [table above](#boot-options-and-limits); `tokens=` is the default answer length.
+
+- It needs a UEFI boot with Secure Boot disabled and wired Ethernet with a firmware driver, which most onboard Intel and Realtek controllers have. If the screen says that the firmware exposes no Ethernet interface, enable the network driver in the firmware setup, as [described below](#firmware-settings-for-the-network). Wi-Fi is not supported.
+- Booted in BIOS mode, or without a network, the image falls back to the local chat.
+- The keyboard is read through the firmware, so USB keyboards work too, with the US layout.
+- The DHCP lease is not renewed; home routers usually grant at least a day.
+- Verified in QEMU with OVMF on emulated Intel e1000e and virtio-net cards: the official `openai` client, streaming, multi-turn cache reuse and a 4,000-token prompt, at 20-21 tokens/s on four cores. On a real laptop, a Dell with Intel Ethernet on a home network, the image took its address by DHCP and served ping, the model list, whole and streamed answers, the `openai` client's multi-turn conversation with cache reuse and a 4,000-token prompt to another PC on the LAN.
+
+##### Firmware settings for the network
+
+The server uses the Ethernet driver that the PC's UEFI firmware loads for network boot. Most machines load it by default; when the screen reports no Ethernet interface, enable it in the firmware setup (usually F2 or Del at power-on). The menu names differ between vendors; these are the usual ones:
+
+| Vendor | Where to look |
+| --- | --- |
+| Dell | System Configuration › Integrated NIC: *Enabled w/PXE*; on recent models also *UEFI Network Stack* |
+| Lenovo ThinkPad | Config › Network › *UEFI IPv4 Network Stack*: Enabled |
+| HP | Advanced › Boot Options › *Network (PXE) Boot*; Advanced › Built-In Device Options › *Embedded LAN Controller* |
+| ASUS, MSI, Gigabyte boards | Advanced › *Network Stack* (or Network Stack Configuration): Enabled, with *IPv4 PXE Support* |
+
+Also check that the machine boots in UEFI mode (CSM or Legacy off) with Secure Boot disabled, and turn off *Fast Boot* if the interface still does not appear: some firmwares skip the network driver to start faster. Connect the cable before switching on. The network is not needed for the chat entry.
 
 ### Performance
 
@@ -262,7 +335,7 @@ python3 os/run.py --iso build/lfm-os.iso --uefi --display gtk
 python3 os/run.py --iso build/lfm-os.iso --uefi --usb --display gtk
 ~~~
 
-`build/lfm-os.iso` is a hybrid GRUB image of about 729 MB holding the kernel, the tokenizer and the unchanged BF16 checkpoint. It can be written raw to a USB stick to boot an x86-64 machine with BIOS or UEFI. The build only creates the ISO file and never writes to physical devices. GRUB reads the data from the medium and hands it to the kernel; after boot the kernel works entirely in RAM and does not access the filesystem.
+`build/lfm-os.iso` boots straight into the chat, with the same Pithos screen and loading bar as the LFM3 image but no menu: the API server is not available for LFM2.5. It is a hybrid GRUB image of about 729 MB holding the kernel, the tokenizer and the unchanged BF16 checkpoint. It can be written raw to a USB stick to boot an x86-64 machine with BIOS or UEFI. The build only creates the ISO file and never writes to physical devices. GRUB reads the data from the medium and hands it to the kernel; after boot the kernel works entirely in RAM and does not access the filesystem.
 
 The image starts the chat with 512 tokens per answer, a 4,096-position context and at most six active CPUs. The parameters are embedded in `grub.cfg`; the launcher can change virtual CPUs and RAM but rejects kernel parameters that could not change the image. For an image with different limits:
 
@@ -369,6 +442,7 @@ SHA-256 of the verified checkpoint
 - threads.asm implements the worker pool with the clone and futex system calls. Each worker computes whole matrix rows. A short spin precedes the futex wait, and the process ends all workers through exit_group.
 - tokenizer.asm implements Unicode pre-tokenization, added-token matching, BPE merges and streaming UTF-8 decoding. The tokenizer runs on the main thread between inference jobs and uses read-only tables.
 - chat.asm handles line input, chat commands, recovery from input errors and cache allocation through the platform backend.
+- server.asm implements the OpenAI-compatible HTTP server: request parsing, a JSON reader and writer, server-sent events and the reuse of the cached conversation. platform_linux.asm gives it sockets; os/net.asm gives it Ethernet frames through the UEFI firmware, with ARP, IPv4, ping, DHCP and TCP, and os/efi.asm calls the firmware.
 
 The AVX2 matrix-vector products expand BF16 to FP32 exactly and use four independent FMA accumulators. Kernel selection also checks operating-system support for the YMM registers through XGETBV. RoPE rotations are computed once per position and reused by the 144 query/key heads of the six attention layers. RMSNorm computes a single division per vector.
 

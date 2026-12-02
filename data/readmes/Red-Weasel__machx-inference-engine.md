@@ -78,6 +78,7 @@ Dream looks for the engine at `~/machx-inference-engine`; clone both repositorie
 
 **Latest**
 
+- **v0.2.54 — the 27B draft head remembers context, Inkling 2 Mini uses less VRAM, and Ling-3.2-air runs:** [Qwen3.8-27B](#new-in-v0254) goes from 45.3 to 57.3 tok/s greedy on two cards with the same tested replies. Inkling saves about 1.04 GiB across the two cards at the same lane capacities. Ling serves text and tool calls from its original FP8 model folder, one request at a time.
 - **v0.2.53, November 29 — more requests at once on the 27B, Inkling 2 Mini reads prompts faster and guards its tool calls:** [Qwen3.8-27B Q8_0 with four and five requests at once](#new-in-v0253) runs 111.5 and 120.2 tok/s together (88.6 and 104.0), two at once 75.4 (63.0). Inkling 2 Mini reads a prompt at 889 tok/s on one card (690) at the same precision, gets a tool-call guard that honours `tool_choice`, and its main-lane card no longer idles for clients that never ask for it.
 - **v0.2.52, November 28 — the tool-call grammar is enforced on every sampled token of the Qwen request lanes, without losing the drafts:** the grammar was [not applied inside the 27B's draft rounds](#new-in-v0252); it is now, row by row, and in ordinary text the few invalid tokens are ruled out on the card instead of moving the whole logits row to the CPU. A 27B request with a tools list runs at the same 36 tok/s as one without.
 - **v0.2.51, November 28 — Qwen3.8-27B: drafts now pay on the K-quant files, and two requests share each draft round:** with `--spec`, one request on a Q6_K / Q5_K / Q4_K file runs at [50 / 50 / 58 tok/s](#new-in-v0251) (36 / 36 / 39 in v0.2.50, where the drafts gained nothing over plain decoding), and two requests at once run 52 → 63 tok/s on Q8_0 and 60 → 73 on Q6_K, with identical replies.
@@ -286,6 +287,53 @@ class ([New in v0.2.6](#new-in-v026)).
 - **DeepSeek-V4.1.** `IE_DS41_MISS_WAIT_PROFILE=1` reports the remaining upload, disk-reader and CPU-worker waits per layer, plus any pending exchange or prefetch wait on one-row decode with a layer split. The diagnostic synchronizes the compute queue. Use a separate uninstrumented run for serving latency. Expert prefetch remains off by default. In a four-token run at 265000 context with host pinning capped at 96 GiB, the 95th-percentile layer waits were 16.06 ms for disk, 0.75 ms for demand uploads and 0.81 ms for CPU work (160 samples). An earlier run at the automatic 196.8 GiB cap encountered severe host paging and was stopped. These measurements do not establish an optimal pin cap.
 
 On the two-card 27B preset, Q8_0 and Q6_K each made 8/8 expected tool calls with two requests in flight. Both also honored a named tool choice on a solo sampled request. In three greedy coding tasks with reasoning off, both passed the retry decorator and failed the same reversed-range and rollback-DSU tests. Median per-request decode across those three coding answers was 32.4 tok/s for Q8_0 and 38.1 for Q6_K. (Those two figures are from before v0.2.52, when a request with tools ran without draft rounds.) With reasoning enabled at seed 19, each passed an additional tool call. On the range fix, Q8_0 exhausted its 3,072-token budget before producing code. Q6_K finished in 1,237 tokens and still failed the reversed-range check. These small samples support a speed-oriented Q6_K choice for cached conversations.
+
+<a id="new-in-v0254"></a>
+## Serving updates on main (after v0.2.54)
+
+- **Qwen3.8-27B Q8_0, two Arc Pro B70s:** six sequential greedy requests of 160 output tokens each measured **27.3 tok/s end to end** with plain tensor-parallel decode vs **54.9 tok/s** at a fixed four-row speculative verification width, with identical replies on those fixtures. These are single-chat rates, not four-chat aggregate. A bounded draft window and removal of an unused draft prediction also improve the serial speculative path. See [server controls](SERVER_CONTROLS.md) for long-context attention, opt-in exact grouped projection and bounded host prefix recovery.
+- **Shared cache and lanes:** guarded lane admission, iterative deep-prefix cleanup and copy-lifetime fencing; a [live eviction regression](tools/q27_cache_lifetime.py) verifies that a continuing reply survives replacement of its cached prefix.
+- **Inkling 2 Mini:** a [serving review](docs/inkling2/SERVING_REVIEW.md) measures one-chat and concurrent performance and identifies a missed prefix-reuse opportunity. No Inkling runtime or default change is included in this update.
+
+## 🆕 New in v0.2.54
+
+### Qwen3.8-27B: the draft head remembers the conversation
+
+With `--spec`, the model's draft head proposes tokens for the full model to check. It used to start each round with an empty attention cache. Now each request lane keeps up to **1,024 recent positions** for the head (4 MiB per lane). The head picks up the last 64 positions of a freshly read prompt chunk and adds accepted positions as the reply grows. When only one lane is active, the engine chooses how many tokens to check together (2–6 positions) based on how well the drafts have been doing; grouped rounds still check three positions per lane. The engine no longer generates an extra draft that it won't check, and single-lane rounds avoid the matrix path that could cut replies short at `--spec-k 6` or higher.
+
+Measured on two Arc Pro B70s with Q8_0, `IE_QWEN35_TP=1`, `--ctx 222222 --parallel 8 --spec`. For one active request at a time across six 300-token replies, greedy decode went from **45.3 → 51.3 tok/s** with context and fixed three-position rounds, then to **57.3 tok/s** with adaptive rounds. At temperature 0.7 it went from **45.1 → 59.1 tok/s**; the new build measured **55.8 tok/s** at temperature 1.0. All six greedy replies were byte-identical, the quiz scored 45/45 and forced tool choice passed 10/10 checks.
+
+| Simultaneous requests | Before, total tok/s | After, total tok/s |
+|---:|---:|---:|
+| 2 | 73.6 | 77.4 |
+| 3 | 92.9 | 99.8 |
+| 4 | 111.7 | 120.8 |
+| 5 | 127.3 | 139.7 |
+
+With Unsloth UD-Q5_K_XL, one request went from **50.8 → 65.6 tok/s**, and two went from **63.4 → 83.6 tok/s** combined (quiz 45/45). These are small benchmark sets, not expected rates for every workload. `IE_QWEN35_MTP_WINDOW=0` turns off the new context window. Explicit `--parallel 1` and command-line generation still start each draft round without that window; when the server restores a saved prompt, the window starts empty and fills during generation.
+
+### Inkling 2 Mini: lower memory use without shrinking request lanes
+
+Thanks to [Marian Ichimuta (@iki007)](https://github.com/iki007) for [PR #5](https://github.com/Red-Weasel/machx-inference-engine/pull/5). Inkling now shares working buffers for its short convolutions and saves rewind points instead of keeping a full copy of the state at every position. This works with a large main lane and a smaller lane on the same card, even when the cards read prompts in differently sized chunks.
+
+On two Arc Pro B70s at fixed lane capacities (256,000 + 59,392 positions on card 0, four lanes of 59,392 on card 1), model-reported GPU allocations fell by **0.41 GiB on card 0** and **0.63 GiB on card 1**. A short before/after check matched all **47** next-token score fingerprints and the sampled full scores, including interleaved requests and rewinding to continue down a different branch. Six concurrent requests, main-lane prompt reuse and two image requests also passed. This is a memory measurement, not a throughput claim. Reusing an old prefix can mean rereading up to 31 tokens to get back to a saved point, or rereading the prompt if that point is no longer available. Lane capacity is unchanged.
+
+### Ling-3.2-air: FP8 text serving on two cards
+
+Serve the publisher's FP8 safetensors folder directly, without conversion. The port supports text chat, prompt reuse and automatic tool calls, but not images. Requests take turns on a single lane. The tested configuration used **two Arc Pro B70s**, **32,768 tokens of context capacity** and **112.5 GiB of pinned system RAM for expert weights**, in addition to other memory used by the server.
+
+```sh
+ie serve /path/to/Ling-3.2-air --gpus 2 --ctx 32768 --parallel 1 --thinking off
+```
+
+Measured with fixed prompts at that capacity (rates in tokens/s; **32K is the capacity, not the prompt length**):
+
+| Input tokens | Prompt reading, before → after | Reply generation, before → after |
+|---:|---:|---:|
+| 1,447 | 180 → 253 | 29.7 → 35–36.6 |
+| 12,296 | 195 → 808 | 19.0 → 33.55 |
+
+On one 33-token fixture, the final GPU implementation and the float32 CPU reference agreed on the highest-scoring token and all **40 greedy continuation tokens** (next-token score cosine similarity **0.999863**). This is a check on one fixture, not a model quality estimate. In live HTTP tests, a repeated chat prompt reused 43 of 44 tokens. With automatic tool choice, the server returned a structured invoice lookup and used the returned tool result in its reply. Forced and required tool choice and streaming were not covered by that check. A separate 15.5K-token chat correctly looked up a record in a synthetic ledger; another long prompt missed an exact-output requirement.
 
 <a id="new-in-v0253"></a>
 ## 🆕 New in v0.2.53
@@ -760,63 +808,4 @@ Measured on 2 × Arc Pro B70, UD-Q4_K_XL, `--gpus 2 --ctx 262000 --parallel 4 --
 | decode, greedy | 37.3 tok/s | **46.2 tok/s** |
 | decode, temperature 1.0 | 36.6 tok/s | **44.9 tok/s** |
 | a plain step | 29.1 ms | 26.9 ms |
-| a 4-row speculative round | 73.2 ms | 59.6 ms |
-| the 33.4K-token prompt, read cold | 37.0 s | 33.1 s |
-| ~1K new tokens a turn | 333 tok/s | 396 tok/s |
-| expert slots a layer at the load (card 0 / card 1) | 221 / 185 | 304 / 280 |
-| free memory on the cards while serving | ~2.2 GiB (of a nominal 4) | ~1.0–1.6 GiB |
-| one lane (`--parallel 1`), decode | 38.2 tok/s | 45.9 tok/s |
-
-A profile came first. Flash-Next has 512 experts a layer and two 32 GB cards hold about 40 % of them, so a decode step missed ~36 experts and a 4-row speculative round ~141, each a 3 MiB upload at the PCIe rate; a quarter of a round was the card waiting for those uploads. Attention does not matter here: its cost is the same at 3K and at 39K tokens.
-
-- **Cached experts compute while missed ones upload.** The kernels of the experts already in the cache are launched first; the uploads stream beside them and only the missed experts' jobs wait. A first version that merely reordered the launches gained nothing — the small job table's upload sat behind the expert uploads on the copy engine and held everything back. `IE_Q4E_HITS_FIRST=0` = the old order. **+8 %.**
-- **The speculation guard re-tries after 6 plain steps, not 48** (`IE_Q4E_MTP_OFF_STEPS=N`). With rounds cheaper, the text passes the break-even again long before 48 steps are over. **+6 %**, on the request lanes and on one lane.
-- **The token embedding lives in system RAM.** The 1.2 GiB table sat on both cards (the second only embeds the draft head's 1–3 tokens a round). Rows are now gathered on the host and uploaded, 5 KiB each: 17 more expert slots a layer on each card. Costs 1.2 GiB of RAM for each stage that embeds. `IE_Q4E_HOST_EMBED=0` keeps it on the cards. **+2.7 %.**
-- **Lane 0's context grows with its conversation.** The lane that holds the whole `--ctx` (lane 0 with `--parallel N`, the only lane at `--parallel 1`) took 4.3 GiB on card 0 and 4.8 GiB on card 1 from the first token. They now start at 16,384 tokens and grow in 32,768-token steps before a longer prompt is read (rows saved to RAM, slots taken from the expert cache, buffers remade, rows restored: about a second a step at 100K tokens). The cache keeps what the conversation does not use yet. Gated on a conversation from 83K to 123K tokens with a history edit and a second conversation beside it, and the same on one lane: identical replies. `IE_Q4E_ELASTIC_CTX=0` = allocated whole. **+3.8 %** at 33–39K, less as a conversation nears the full context.
-
-- **The cards are filled to a real margin.** The expert cache used to be sized before several workspaces existed, against an estimate plus a 4 GiB reserve; in practice ~2.2 GiB stayed free, and with the elastic context ~3.8 GiB. The cache is now sized last, against the memory really left, with a 1 GiB reserve (`IE_Q4E_RESERVE_GIB=N.N`) plus the image encoder's scratch on its card. Probed through a load, a 33K read, a 1024 × 1024 image, a second lane's wake and a context growth: nothing after the load took more than 0.25 GiB. **A guard** checks free memory at every request's start and has the cache give slots back below 384 MiB (another process, the driver's own growth), so an over-committed card — where the driver starts moving device memory and decode falls to a fraction of a token a second — is not reached silently. `IE_Q4E_VRAM_GUARD=0` = off.
-
-### Several agents at once
-
-The same launch with C conversations decoding at once (short 4K-token conversations, 300 tokens each, greedy; `--parallel 4` for up to 4, `--parallel 8 --slot-ctx 32768` for 8, `--parallel 16 --slot-ctx 16384` for 16). Tokens a second of all conversations together:
-
-| conversations at once | v0.2.39 | v0.2.40 | each, v0.2.40 |
-|---|---|---|---|
-| 1 | 35.3 | 44.8 | 44.8 tok/s |
-| 2 | 55.7 | 66.7 | 33.3 |
-| 4 | 59.8 | **90.0** | 22.5 |
-| 8 | 65.0 | **110.8** | 13.8 |
-| 16 | 47.6 | **109.2** | 6.8 |
-
-v0.2.39 lost ground past 8 conversations (every awake lane took expert slots from a cache that was already short); v0.2.40 holds its ceiling of about 110 tok/s from 8 on.
-
-### Flash-Next always reads images
-
-The image encoder is part of the load at every lane count: its weights go up before the expert cache of its card is sized and its scratch is reserved, so the first picture allocates nothing. Without an mmproj file beside the model (or `--mmproj`) the model loads text-only and says so; `IE_VISION_REQUIRED=1` makes that load fail instead, naming the files to add (v0.2.40 failed it always; v0.2.41 made that a choice).
-
-### Measuring it
-
-- `ie-qwen4exp-profile <gguf> [gpu] [ctx] [depth]`: a plain step against 2- and 4-row verify forwards, kernel by kernel, at any depth, with miss counts; with `IE_QUEUE_PROFILING=1` or without (true wall time).
-- Counters, all off by default: `IE_Q4E_FWD_STATS=1` (forwards by kind: wall, expert accesses, misses, evictions), `IE_LANES_ROUND_STATS=1` (plain steps and rounds: tokens, pipe / draft / sampling ms), `IE_Q4E_MTP_STATS=1` (the draft head's step), `IE_ALLOC_LOG_MIB=N` (every device allocation of N MiB or more).
-- `tests/unit/fill_overlap_bench`: does a cache fill run beside a compute kernel on this card, alone and in a 24-layer stage in miniature.
-
-### Tried and left off
-
-- The per-layer router copy and job table as compute-queue kernels (`IE_Q4E_KCOPY`): 3.7 % slower / no change.
-- The existing segmented-LRU eviction (`IE_Q4E_ECACHE_SLRU=1`): more misses than the default on real traffic.
-
-### What is still slow, and not checked
-
-- The draft head costs 9 ms of a 60 ms round, and its expert bank holds 2.4 GiB of card 1.
-- A ~1K-token tool result still reads at ~370 tok/s: each chunk streams most of the expert bank across PCIe.
-
----
-
-<a id="new-in-v0239"></a>
-## 🆕 New in v0.2.39
-
-### Long conversations stop re-reading themselves (Flash-Next, request lanes)
-
-With `--parallel N` a lane's prompt cache was all or nothing: one changed token anywhere in the history re-read the whole prompt. In one 37-hour session at `--parallel 4 --spec`, ctx 262000, that happened 53 times and cost 7,711 seconds — the worst single read took 332 s for 215,566 tokens.
-
-- **Restart points on every lane.** While a prompt is read, every stage k
+| 

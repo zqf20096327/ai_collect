@@ -18,6 +18,7 @@ Inkling 2 Mini (`ink2`, exact): **~97 tok/s writing · ~100 tok/s Koda edits · 
 ![CUDA 12 · sm_60](https://img.shields.io/badge/CUDA-12.x%20%C2%B7%20sm__60-76b900)
 ![Context 512k](https://img.shields.io/badge/context-524%2C288%20tokens-orange)
 ![API: OpenAI-compatible](https://img.shields.io/badge/API-OpenAI--compatible-412991)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support%20the%20work-ff5e5b?logo=kofi&logoColor=white)](https://ko-fi.com/megla123)
 
 [🦑 **Inkling 2 engine**](#-inkling-2-mini-an-engine-of-its-own) · [Quick start](#-quick-start) · [Speed](#-speed) · [Models](#-models) · [2× M40 test build](#-test-build-two-tesla-m40-24-gb) · [Hy4 test build](#-test-build-tencent-hy4-flash) · [How it works](#-how-it-works) · [Full guide](docs/GUIDE.md)
 
@@ -112,6 +113,7 @@ built from this repository's 17 Nov sources (`e56c3f60`, before the 18 Nov switc
 | **Flash-Next IQ3_S** (ISTA-DASLab GSQ-RCO) | 512k | 96 GB | **66.5** | **110.7 / 115.8** | **1,012** |
 | Flash-Next IQ3_S, 64 GB mode ¹ | 256k | 64 GB (55.6 GiB) | 63.8 | 93.6 / 99.2 | 807 |
 | Flash-Next UD-Q4_K_XL (Unsloth) ² | 512k | 96 GB | 52.3 | 60.2 / 63.6 | 963 |
+| Flash-Next UD-Q4_K_XL, **30 Nov** settings ³ | 512k | 96 GB | 55.5 | **67.6 / 71.5** | 958 |
 | Flash-Next UD-Q4_K_XL, **64 GB mode** ⁶ | 512k | 64 GB (55.5 GiB) | 37.6 | 38.9 / 42.8 | 429 |
 | Flash-Next UD-Q4_K_XL, **Coder** experts ⁷ | 512k | 96 GB | 59.3 | 100.6 / 91.8 | 802 |
 | Flash-Next UD-Q4_K_XL, **Coder** experts, **32 GB mode** ⁷ | 512k | 32 GB (22.5 GiB) | 50.1 | 73.6 / 63.4 | 987 |
@@ -125,6 +127,10 @@ the most RAM the engine used in these tests (page-locked and its own memory, not
 profile; its long read is 36,424 tokens on a freshly loaded engine with the lookup table in the page cache, as it
 mostly is in use (a 29,700-token read in our production on the night of 18 Nov: 974 tok/s). `bench.py` on 16 Nov, before the switch:
 50.9, 62.5 / 63.7 and 795, its read the first after a load with the page cache emptied, so it waits for the disk.<br>
+³ With 30 Nov's settings (`FNX_CLOCK_K=3`, every expert on the cards dynamic, `FNX_QSA_STAGE=1`): our own test chain on
+30 Nov at 185 W a card, interleaved with the settings before them (54.7, 61.5 / 64.6, 963), the means of two runs each; the
+same first-token logits (KL 0). Writing after a 510k read 37.9 tok/s against 34.2. See
+[Faster writing for UD-Q4_K_XL](docs/GUIDE.md#faster-writing-for-ud-q4_k_xl-30-nov).<br>
 ⁴ Our own test chain on 18-19 Nov, not `bench.py`, in the same window as the exact UD-Q4_K_XL row ².
 Answers are worded differently from the exact profile, see [Fast UD-Q4_K_XL](docs/GUIDE.md#fast-ud-q4_k_xl).<br>
 ⁵ Our own test chain on 19 Nov in a 28 GiB memory cgroup on our 96 GB server (we have no 32 GB machine), the model files
@@ -345,6 +351,43 @@ Our scripts and docs refer to sections as *(README, "Section")*. Those sections 
 
 ## 📰 News
 
+- **2 Dec 2026 (later):** 🦑 ⚠️ **Inkling 2 Mini can read long prompts 9-15 % faster: an opt-in, lossy.**
+  `INK2_READ_EXPERTS=3,3,8` reads a prompt with 3 instead of 8 experts a token in the first two of the loop's three passes.
+  The third pass, the prompt's last 2,048 tokens and every written token stay full.
+  - On our two P100 at 125 W a card (512k): a 4k prompt is read at 916 tok/s instead of 840, a 30k prompt at 856 instead of
+    747, a 120k prompt at 530 instead of 480. Writing is the same.
+  - **Off by default.** Without the switch the build gives the same tokens as before (56 of 56 prompts) and the same logits
+    after 4k, 30k and 120k prompts. With it, every prompt of up to 2,048 tokens still gives the same tokens.
+  - With it, a paragraph and a function came back word for word from a 30k prompt, six of six needles were found up to 128k,
+    and 107 of our tasks scored the same (93). After a long prompt the wording can differ.
+    [Details](docs/INKLING2.md#lighter-reading-an-opt-in-long-prompts-read-9-15--faster-p84-2-dec).
+
+- **2 Dec 2026:** ⚡ **Short reads in the exact UD-Q4_K_XL are up to 20 % faster, the same bits.** A read of fewer than
+  768 new tokens, such as a chat's next turn or a tool's result, now copies in only the experts its tokens pick, after
+  each layer's router (`FNX_PF_STAGE_USED=768` in the two UD-Q4_K_XL templates).
+  - On our two P100 at 125 W a card (512k): 404 new tokens are read in 2.41 s instead of 2.91 (+20.5 %), and 512 in
+    2.46 s instead of 2.79 (+13.2 %). From 768 tokens on, copying all of a layer's experts ahead is faster, so that stays.
+  - Writing is the same (+0.5 %). The first-token logits are the same in 42 of 42 requests (KL 0), and so are the greedy
+    answers. [Details](docs/GUIDE.md#short-reads-copy-only-the-experts-they-pick-2-dec).
+
+- **30 Nov 2026:** ⚡ **The exact UD-Q4_K_XL writes up to 11 % faster, the same bits.** The expert cache on the cards now
+  counts how often each expert is used (`FNX_CLOCK_K=3`) and uses every VRAM slot it has (`FNX_EXPERT_DYN_GIB=20.16`).
+  Deep in a chat, a new kernel stages the indexer's keys in shared memory (`FNX_QSA_STAGE=1`).
+  - Against the build before, run in turn on our two P100 at 185 W a card (512k): code edits went from 61.5 to
+    **67.6 tok/s** (+9.9 %) and Markdown edits from 64.6 to **71.5** (+10.6 %). Writing after a 510k read went from 34.2
+    to **37.9** (+10.8 %), after a 134k read from 45.8 to 48.9.
+  - Fresh writing +1.4 % (within the noise); reading the same.
+  - The first-token logits are the same in 23 of 23 requests (KL 0). The cost is 1.2 GiB more page-locked RAM.
+  - Only the two UD-Q4_K_XL templates set the new switches; every other profile and mode keeps its settings. With the
+    switches off, the engine does exactly what it did before.
+  - Also new, off by default: `FNX_NUMA_RING` (no gain on our server). [Details](docs/GUIDE.md#faster-writing-for-ud-q4_k_xl-30-nov).
+  - **Later the same day:** Keoian's learned stop rule `FNX_DRAFT_STOP_ISO` (#13) is now on by default in the UD-Q4_K_XL
+    templates. On top of the above, at 125 W a card: fresh writing +2.5 %, sampled writing +3-4 %, writing after long
+    reads +4-7 %, the same first-token logits (45 of 45) and greedy answers.
+    [Details](docs/GUIDE.md#keoians-learned-stop-rule-on-by-default-30-nov-later).
+
+  [![Exact UD-Q4_K_XL, 30 Nov: code edits 61.5 to 67.6 tok/s, writing 510k deep 34.2 to 37.9, the same first-token logits](docs/flashnext-fn3.jpg)](docs/GUIDE.md#faster-writing-for-ud-q4_k_xl-30-nov)
+
 - **29 Nov 2026:** 🦑 **Both engines are on `main` now.** Inkling 2 Mini's own engine `ink2` (`engine-inkling2/`, the guide in
   [docs/INKLING2.md](docs/INKLING2.md)) moved here from branch `inkling2`, next to the Flash-Next engine (`engine/`). One clone
   has both: `git clone https://github.com/Megla123/Scream-P100.git`. Each engine keeps its own `build.sh`, `setup.sh` and
@@ -534,6 +577,12 @@ Our scripts and docs refer to sections as *(README, "Section")*. Those sections 
   (the benchmark's cold read +4 %).
 - **14-15 Nov 2026:** Edge0-145B support: its latent experts in NVFP4, with D and U split by group across the cards.
 - **13 Nov 2026:** UD-Q4_K_XL kernels (Q4_K, Q5_K, Q5_1, Q8_0), the 64 GB mode and the Coder expert mask.
+
+## ☕ Support
+
+Scream P100 is built and measured in spare time on one home server with two second-hand Tesla P100s.
+If it saved you a GPU, or just some tokens per second, you can support the work on
+**[Ko-fi](https://ko-fi.com/megla123)**. Nothing here requires it, and all of it stays MIT.
 
 ## 🙏 Credits
 

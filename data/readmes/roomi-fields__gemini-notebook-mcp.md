@@ -4,7 +4,7 @@
 
 **Automate Google Gemini Notebook — formerly, and still widely known as, NotebookLM — at scale. 62-endpoint HTTP REST API for n8n / Zapier / Make / curl, an MCP server for Claude Code / Cursor / Codex, a UTCP interface for clients that call the API natively, and Rust and Ruby clients. Citation-backed Q&A, full Studio generation (audio · video · infographic · report · presentation · data table), multi-account rotation with auto-reauth across personal and Google Workspace accounts.**
 
-> v4.12.0 — **One command registers the server with your MCP clients.** `npx -y @roomi-fields/notebooklm-mcp setup` finds Claude Code, Codex, Claude Desktop, Cursor, Windsurf, Gemini CLI, VS Code and Cline on your machine and adds the server to each, backing every config file up first. The HTTP API has been closed to the network since **4.0.0** ([GHSA-p69m-c5rf-g2c3](https://github.com/roomi-fields/gemini-notebook-mcp/security/advisories/GHSA-p69m-c5rf-g2c3)): it binds loopback, refuses unlisted origins, and takes a bearer token — **remote access and Docker require `NOTEBOOKLM_API_KEY`**, see [Securing the HTTP API](./deployment/docs/15-SECURITY.md). Built on a **dual transport** — the internal `batchexecute` RPC API (10-100× faster than scraping, immune to UI rebrands) with the Playwright browser as an automatic fallback. See the [changelog](./CHANGELOG.md).
+> v4.13.0 — **Speaks the 2026-07-28 MCP protocol, and still the 2025 one**, over stdio and HTTP `/mcp`: the client picks, existing setups change nothing. Since 4.12.0, `npx -y @roomi-fields/notebooklm-mcp setup` registers the server with Claude Code, Codex, Claude Desktop, Cursor, Windsurf, Gemini CLI, VS Code and Cline in one command. The HTTP API has been closed to the network since **4.0.0** ([GHSA-p69m-c5rf-g2c3](https://github.com/roomi-fields/gemini-notebook-mcp/security/advisories/GHSA-p69m-c5rf-g2c3)): it binds loopback, refuses unlisted origins, and takes a bearer token — **remote access and Docker require `NOTEBOOKLM_API_KEY`**, see [Securing the HTTP API](./deployment/docs/15-SECURITY.md). Built on a **dual transport** — the internal `batchexecute` RPC API (10-100× faster than scraping, immune to UI rebrands) with the Playwright browser as an automatic fallback. See the [changelog](./CHANGELOG.md).
 
 > **Note (July 2026):** Google rebranded **NotebookLM** to **Gemini Notebook**. It is the same product, existing links redirect, and this project drives the same underlying service — the browser path was updated for the new DOM in v2.3.0 and the RPC path in v3.0.0. The repository was renamed `gemini-notebook-mcp` in November 2026 (the old address redirects); the npm package keeps its name, `@roomi-fields/notebooklm-mcp`.
 
@@ -403,6 +403,7 @@ See [ROADMAP.md](./ROADMAP.md) for planned features and version history.
 
 <!-- releases:start — generated from CHANGELOG.md by scripts/sync-facts.mjs; do not edit by hand -->
 
+- **v4.13.0** (2026-12-01) — Speaks the 2026-07-28 MCP protocol, and still the 2025 one
 - **v4.12.0** (2026-11-28) — One command registers the server with your MCP clients
 - **v4.11.2** (2026-11-20) — Security — the Docker noVNC console needed no password
 - **v4.11.1** (2026-11-17) — Copying, checked on a live account · Audio and image sources
@@ -412,7 +413,6 @@ See [ROADMAP.md](./ROADMAP.md) for planned features and version history.
 - **v4.8.0** (2026-11-09) — The live compute-meter quota, read with one call
 - **v4.7.0** (2026-11-07) — The published specification was invalid, and nothing checked · The Rust client covers the whole API, and is generated · and more
 - **v4.6.0** (2026-11-06) — Retry a failed generation without losing its id · A UTCP interface, and 56 named operations · and more
-- **v4.5.0** (2026-10-30) — Search the sources without paying for an answer
 
 <!-- releases:end -->
 

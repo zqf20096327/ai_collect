@@ -8,7 +8,7 @@
 
 <a href="https://github.com/sindresorhus/awesome"><img src="https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg" alt="Awesome" height="18"></a>
 
-A curated list of awesome AI-Driven development tools, frameworks, and resources. Currently featuring **612 tools** to enhance your AI-powered development workflow. Inspired by [AI駆動開発(AI-Driven Development)](https://www.ai-driven.dev/).
+A curated list of awesome AI-Driven development tools, frameworks, and resources. Currently featuring **615 tools** to enhance your AI-powered development workflow. Inspired by [AI駆動開発(AI-Driven Development)](https://www.ai-driven.dev/).
 
 ## Contents
 
@@ -255,6 +255,8 @@ Frameworks and tools for orchestrating and managing multiple AI agents in develo
 - [agent-manager](https://github.com/YoanWai/agent-manager) - Terminal UI that runs Claude Code, Codex, OpenCode, Gemini CLI, and other coding-agent CLIs side by side in persistent tmux sessions, with live status, diff review, and a built-in MCP server that lets one agent spawn, message, and wait on another session. Built with Go + Bubble Tea, Apache-2.0.
 - [OpenBitFun](https://github.com/GCWing/OpenBitFun) - Open-source desktop agent workspace with a Rust agent runtime. Four Agent Harness modes (Minimal, Standard, Ultimate, Creative), multi-agent sessions, remote workspaces over SSH, remote control from a phone, MCP, Skills, and Hooks. Core code is MIT.
 - [pando](https://github.com/xseman/pando) - Terminal workspace that runs Claude Code, Codex, Gemini CLI, OpenCode or any shell side by side, each session in its own Git worktree. A daemon keeps agents running when the TUI closes and resumes their conversations after a restart; diffs are reviewed and committed in the TUI, and a CLI with blocking waits lets scripts or other agents drive sessions. Built with Go + Bubble Tea, Apache-2.0.
+- [Octuo](https://www.tutuo.ai/en/octuo/) - A macOS/iOS coordinator and unified entry point for the AI agents you already use: state a goal, it prepares the work, delegates each part to the right agent (Claude Code, Codex, MCP tools), and follows up until it is done; especially good at long tasks.
+- [Viberglass](https://github.com/Ilities/viberglass) - Self-hosted internal tool builder where coding agents (Claude Code, Codex, OpenCode, Qwen Code, Kimi Code, Mistral Vibe, Pi, Antigravity) write the apps and Viberglass runs them with sign-in, backups, previews and rollback
 - [Codeman](https://github.com/Ark0N/Codeman) - Self-hosted web dashboard that runs Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI and other coding-agent CLIs in persistent tmux sessions and streams the real terminals to any browser or phone, with a tile grid, alerts when an agent needs input, automatic resume after usage limits, and a skill and MCP server that let one agent start and steer other sessions. TypeScript, MIT.
 
 ## Code Generation & Automation
@@ -573,6 +575,7 @@ Tools for analyzing, searching, and understanding codebases.
 - [Kong: The Agentic Reverse Engineer](https://github.com/amruth-sn/kong) - The world's first agentic reverse engineer.
 - [skillreaper](https://github.com/thousandflowers/skillreaper) - A 100% local CLI that scans your AI coding agent's session transcripts (Claude Code, Codex, etc.) to find skills, MCP servers, and agents that load into context but never fire, quantifies the wasted tokens/cost, and prunes the dead weight reversibly. Single Go binary, zero telemetry.
 - [cocoindex-code](https://github.com/cocoindex-io/cocoindex-code) - AST/tree-sitter code search engine and MCP server that indexes a codebase and returns compact, relevant snippets to reduce coding-agent context usage
+- [Pheebs](https://github.com/Eversynced/pheebs) - Open-source, local-first telemetry for Claude Code by Eversynced. Records how sessions are structured (tool use, subagents, context compaction, test runs, commits) through hooks, without capturing code or prompt text, and prints an insights report in the terminal
 
 ## Domain-Specific Tools
 
@@ -668,8 +671,4 @@ Frameworks, libraries, and configurations for building and enhancing AI coding a
 - [RA.Aid](https://github.com/ai-christianson/RA.Aid) - A powerful AI-driven command-line tool that integrates aider within a LangChain ReAct agent loop
 - [ManasAI](https://github.com/yashpokar/ManasAI) - It aims to automate tasks, improve code quality, and boost productivity
 - [Noema-Declarative-AI](https://github.com/AlbanPerli/Noema-Declarative-AI) - A declarative way to control LLMs
-- [DeepEvolve](https://github.com/liugangcode/deepevolve) - a research and coding agent for new algorithm discovery in different science domains with Deep Research and AlphaEvolve.
-- [cursorrules 「v5」](https://github.com/kinopeee/cursorrules) - Custom instructions optimised for Cursor Agent
-- [.windsurfrules 'v5'](https://github.com/kinopeee/windsurfrules) - custom instruction files (.windsurfrules) for Windsurf. It's an optimized adaptation of cursorrules for Windsurf Cascade.
-- [> CLAUDER](https://github.com/blueraai/clauder) - a supercharged toolkit and a safety-first configuration for Claude Code, designed to provide a robust foundation for AI-assisted development — while remaining easily configurable and extensible to any project or workflow.
-- [Claude Code Subagents Collection](https://github.com/wshobson/agents) - A comprehensive collection of specialized AI subagents for Claude Code, designed to enhance development workflows with domain-specific
+- [DeepEvolve](https://github.com/liugangcode/deepevolve) - a research and

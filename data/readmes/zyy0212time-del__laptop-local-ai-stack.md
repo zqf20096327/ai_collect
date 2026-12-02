@@ -338,6 +338,14 @@ in the report used by the judge); this is documented in the scorebook caveats.
 LoRA variants are research-only. Three packing formats (PTQ1_0/PQ2_0/Q2_0) were
 checked with 8 deterministic probes (6/8 identical), not full Formal C runs.
 
+Inkling 2 Mini Unbound v3.1 IQ3_M was tested as a possible second model in 2026-11-30.
+Its Formal C run scored 753.5/800 under a single-round independent blind review, 13.5 points
+above Bonsai R84's 740/800 in the same anonymous batch, but its decode speed was only
+18.32–18.50 tok/s (roughly 1/4–1/5 of Bonsai). No stable new optimization was found. It remains
+a research reserve only and is not connected to the daily launcher.
+
 Full materials: `reports/BONSAI-2-VS-2.5-COMPARATIVE-REPORT.md`,
+`reports/INKLING-SECOND-ROUND-FINAL-RECOMMENDATION.md`,
+`reports/INKLING-OPTIMIZATION-REPORT.md`, `reports/INKLING-FORMAL-C-REPORT.md`,
 `reports/FINAL-MODEL-DECISION.md`, `results/`, `audit/`.
 No GGUF weights, API keys, tokens, or private identity mapping are included.

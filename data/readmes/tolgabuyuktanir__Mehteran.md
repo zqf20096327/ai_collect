@@ -102,6 +102,7 @@ The three papers are read at the same time. Claude writes the synthesis with sou
 - 📄 **Real documents in and out.** Results open formatted, with tables and with graphs that Mehteran draws itself. Edit a result, compare two runs, and download it in the format that you need.
 - ⏳ **Usage limits do not break a run.** A step waits for the limit to reset, or continues with the next model of your order.
 - 🔎 **Searches sites for you.** Find home or car listings, or a hotel for your dates, compared in one table with links. A read-only browser does it; it never books or contacts anyone.
+- 💬 **Chat with any of your models.** The Chat tab keeps your conversations on this computer. Change the model on any message: the new model gets the earlier messages too. A shared memory gives every model the facts about you that you keep there, and a message can be sent on a schedule. With "Team" on, the model you chose becomes the Mehterbaşı: it plans tasks for your other models, and nothing runs until you start the plan.
 - 🗂️ **Every run is kept.** Watch it live, stop and resume it, run it again with the same values.
 - 🌍 **Your language.** The interface has 18 languages, and the AI answers in the language that you choose.
 
@@ -129,6 +130,14 @@ The three papers are read at the same time. Claude writes the synthesis with sou
 <tr>
 <td align="center"><sub>Every step shows live, and you approve before anything is saved…</sub></td>
 <td align="center"><sub>…and the result opens formatted, ready as Word, HTML or Markdown.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/assets/readme/en-chat.jpg" alt="The Chat tab: Claude Code answers with a table of risks and suggests a fact for the memory; Codex CLI gives a second opinion in the same conversation"></td>
+<td width="50%"><img src="docs/assets/readme/en-memory.jpg" alt="The Memory drawer: five saved facts and one fact that a model suggested, waiting for Save"></td>
+</tr>
+<tr>
+<td align="center"><sub>Chat with Claude Code, then ask Codex for a second opinion in the same conversation…</sub></td>
+<td align="center"><sub>…and keep the facts about you in one memory that every model gets.</sub></td>
 </tr>
 </table>
 
@@ -327,6 +336,9 @@ The book translation app is no longer part of Mehteran. A computer that used it 
 
 ## What's new
 
+- **December 1, 2026:** team mode in the Chat tab: a lead model plans tasks for your other models, and nothing runs until you start the plan.
+- **December 1, 2026:** the memory also reaches the AI steps of your workflows; with "Edit a folder", Claude Code changes files only inside that folder.
+- **November 30, 2026:** the Chat tab: conversations that any of your models can continue, a shared memory, and messages sent on a schedule.
 - **November 26, 2026:** describe a change to any workflow, and see the new steps before you save; one click from a template card to the visual editor.
 - **November 25, 2026:** graphs and figures in results, drawn by Mehteran; hard exam practice sets with graphs; text defaults in the language of the interface (thanks to [@Daytonrad](https://github.com/Daytonrad), [#12](https://github.com/tolgabuyuktanir/Mehteran/pull/12)).
 - **November 24, 2026:** version 0.2.0: setup in one question and one sign-in button, the Çini colours, all 18 interface languages complete, `mehter doctor` and `mehter eval`.
@@ -335,6 +347,7 @@ The book translation app is no longer part of Mehteran. A computer that used it 
 <details>
 <summary>Each update in full, and earlier ones</summary>
 
+- **November 30, 2026: the Chat tab.** A fourth tab holds your conversations with the models. Mehteran keeps each conversation itself, so you can change the model on any message, and the new model gets the earlier messages too. **Memory** holds facts about you that every model you chat with receives; you can add, edit, turn off and delete them, and a model can save a fact when you allow it. The clock in the composer sends a message to the conversation on a schedule: on days at a time, every few hours, or once. A scheduled message follows the same rule as a scheduled run: it uses a subscription only when you allowed that on the Setup tab. With Claude Code and Antigravity CLI, a conversation can also read or edit one folder that you choose; Codex CLI, Gemini CLI and local models chat without access to a folder. A deleted conversation is removed at once: Trash, **Delete old runs…** and the storage limit do not cover conversations. [Chat, the memory and scheduled messages](docs/mehteran.md#chat-the-memory-and-scheduled-messages)
 - **November 26, 2026: describe a change.** On a workflow's **Instructions** tab, write in a sentence what should change. A model writes the workflow again from its file and your sentence. The new steps show first, marked "New" and "Changed", with the removed steps named; nothing is saved until you choose **Save the change** (your own workflow) or **Save as my copy** (a built-in template, which never changes). A change keeps what you did not ask to change: every step keeps its model, the instructions keep their language and the canvas keeps its layout. The template cards have a **Visual editor** button. A step that waits for a usage limit now writes the reason to its log first.
 - **November 25, 2026: figures in results.** A model can describe a graph or a geometric figure as data, and Mehteran draws it, in the page and in the HTML export; the model writes no drawing code. The exam practice set writes hard questions with graphs, solves each one without the answer key and fixes the questions where the two disagree. Text inputs can have a default per language. Thanks to [@Daytonrad](https://github.com/Daytonrad).
 - **November 24, 2026: version 0.2.0.** The Setup tab starts with one question, **Which AI account do you have?**, and one sign-in button. New colours, after İznik tiles. All 18 interface languages are complete (16 of them were translated with AI tools; [help review yours](ROADMAP.md)). `mehter doctor` checks the installed AI tools without a model call, and `mehter eval` runs an evaluation set. The tests run on Windows too.

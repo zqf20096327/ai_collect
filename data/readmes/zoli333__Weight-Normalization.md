@@ -1,59 +1,63 @@
-# Weight-Normalization
+# Weight Normalization in PyTorch (CIFAR-10)
 
-This is a complete Pytorch implementation of Weight Normalization:
+PyTorch implementation of [Weight Normalization: A Simple Reparameterization to Accelerate Training of Deep Neural Networks](https://arxiv.org/abs/1602.07868) (Salimans & Kingma, 2016), written after the paper and the official Lasagne code ([TimSalimans/weight_norm](https://github.com/TimSalimans/weight_norm)). The CIFAR-10 experiment of the paper is reproduced with the network of its appendix (3x3 convs, two network-in-network 1x1 layers, global average pooling).
 
-A Simple Reparameterization to Accelerate Training of Deep Neural Networks article
-https://arxiv.org/pdf/1602.07868.pdf
+**What is implemented**
 
-Version: Pytorch 2.1.1+cu118
+- `w = g * v / ||v||`, one `(g, v)` pair per output filter (`WNConv2d`); NIN layers and the output layer are 1x1 convs.
+- Data-dependent initialization (sec. 3): `g = 1/sigma`, `b = -mu/sigma` from one batch of 500 images.
+- Mean-only batch norm (sec. 4), plus full batch norm and a "normal" parametrization as baselines.
+- Modes: `wn_mobn` (WN + mean-only BN), `wn`, `bn`, `none_fixg` (Lasagne `InitLayer` baseline: `w = g*v` with fixed `g`), `none` (`w` trained directly).
+- ZCA whitening as in the official code (`zca.py`), exact Lasagne-style Adam (`lasagne_adam.py`, optional).
 
-The following methods are implemented and can be runned jointly or separately
+**Protocol** (as in the paper / official `train.py`): Adam, batch 100, 200 epochs; epochs 1-100 constant lr and beta1 = 0.9, then beta1 = 0.5 and lr decaying linearly; additive Gaussian input noise (sigma = 0.15), dropout 0.5, leaky ReLU 0.1; inputs scaled to [-1, 1], ZCA (reg 1e-5), no augmentation.
 
-       - no normalization (default reference model)
-       - Weight normalization with initialization
-       - Weight normalization without initalization
-       - Weight normalization with mean only batch normalization
-       - Weight normalization with mean only batch normalization (with initialization)
-       - Batch normalization (without initialization)
+## Run
+The training scripts has been run with `2` seeds each (`--seed 1` and `--seed 2`)
 
-# Results
+### Baseline
+Run the baseline model with different configurations if `--w-init` is not specified then the default initialization
+of the weights will be `N(0,0.05)`
+```
+python train.py --mode none_fixg --lr 0.0003 --zca --w-init glorot
+python train.py --mode none_fixg --lr 0.001  --zca --w-init glorot
+python train.py --mode none_fixg --lr 0.001  --zca
+```
 
-![train_plot.png](https://github.com/zoli333/Weight-Normalization/blob/master/train_plot.png)
+### Final after Baseline's best
+```
+python train.py --mode wn_mobn --lr 0.003 --zca
+python train.py --mode wn      --lr 0.003 --zca
+python train.py --mode bn      --lr 0.003 --zca
+python train.py --mode none_fixg --lr 0.001 --zca --w-init glorot   # baseline
+python plot_results.py --runs runs --out figures
+```
 
-![test_plot.png](https://github.com/zoli333/Weight-Normalization/blob/master/test_plot.png)
+Results are written to `runs/*.csv`. Tests: `python test_wn.py`, `python test_zca.py` (the WN layer matches `torch.nn.utils.parametrizations.weight_norm` in forward and gradients up to float32 rounding; after the init every layer has zero mean / unit variance pre-activations).
 
-The "no normalization" model, trained with learning rate 0.003 got unstable behaviours during training.
-For this the learning rate was reduced to 0.0003 to train "no normalization" model.
+## Results (ZCA, 2 seeds)
 
-The weight normalization methods without initialization converged the fastest along with batch normalization.
-However the best results achieved with weight normalization combined with mean only batch normalization and with initialization as per the article.
-Overall, the models without initialization trained/optimized faster but the same models with initialization got the better accuracy.
-- The training with weight normalization alone or mean only batchnorm combined with weight normalization were stable for different learning rates.
-- Also less overfitting occured with weight normalization or weight normalization combined with mean only batch normalization during training.
+Test accuracy = mean of the last 5 evaluations (epochs 180, 185, ..., 200), then mean over seeds.
 
-Note: Mean only batch normalization without weight normalization omitted from the results since it became unstable at learning rate 0.003 similarly to the reference model (the reference model got unstable with learning rate 0.003 as well).
-In this experiment mean only batch normalization without weight normalization applied before this layer like: MeanOnlyBatchNormLayer(...nn.Conv2d()...) for all layers that had trainable parameters: Linear, Conv2d, NINLayer.
+| mode | seed 1 | seed 2 | mean acc. | mean error | paper error |
+|---|---|---|---|---|---|
+| WN + mean-only BN | 92.20% | 92.39% | 92.29% | 7.71% | 7.31% |
+| BN | 91.67% | 91.75% | 91.71% | 8.29% | 8.05% |
+| WN | 91.30% | 91.80% | 91.55% | 8.45% | 8.46% |
+| Normal (fixed g, Glorot, lr 1e-3) | 91.11% | 90.97% | 91.04% | 8.96% | 8.43% |
 
-# Model
-The model was identical with the article's model, except ZCA whitening was not applied, just a default transform at the beginning by moving the image pixel range to [-1, 1]
+![training loss](figures/train_loss.png)
+![test accuracy](figures/test_accuracy.png)
+![training accuracy](figures/train_accuracy.png)
 
-# Training
-The deterministic behaviour was kept during training, generating the same examples in the same order during training and if initialization was present then the initial batch
-of examples were deterministic during the initialization time.
-The training was done with the command below in google colab for 100 epochs for each model:
+## Findings
 
-!CUBLAS_WORKSPACE_CONFIG=:4096:8 python train.py
+- **WN + mean-only BN is the best** in both seeds (+0.5 to +1.4 points over the others). BN and WN cannot be told apart (the sign of their difference flips between seeds); the two seeds of a mode differ by 0.07-0.5 points.
+- **ZCA matters most.** Without it every mode is 3.5-4 points worse (seed 1: `wn_mobn` 88.26% -> 92.20%, `bn` 87.81% -> 91.67%, `wn` 87.79% -> 91.30%, normal 86.27% -> 90.27%). The official code applies the input noise (sigma = 0.15) to whitened inputs.
+- **The baseline needs care.** With the Lasagne-style fixed `g`, Glorot init (what the official `no_norm` layer keeps) and lr 1e-3 it reaches 91.11% vs 90.27% for N(0, 0.05) init and lr 3e-4 (seed 1; the two changes give 90.98% / 90.86% separately). Its configuration was picked on test accuracy among 4 tried, the other modes got a single lr, so the comparison slightly favours the baseline.
+- **Data-dependent init** changes the final accuracy only slightly (seed 1, ZCA: `wn` 91.30% vs 90.85% without, `wn_mobn` 92.20% vs 92.01%).
+- Adam with the epsilon inside the square root (official code) made no difference (`wn_mobn`, no ZCA: 88.20% vs 88.26%).
 
-# References:
+## Reproducibility
 
--  https://github.com/victorcampos7/weightnorm-init/tree/master
--  https://gist.github.com/rtqichen/b22a9c6bfc4f36e605a7b3ac1ab4122f
--  https://pytorch.org/docs/stable/_modules/torch/nn/utils/weight_norm.html#weight_norm
--  https://github.com/TimSalimans/weight_norm
--  https://github.com/openai/weightnorm
-----------------------------------------
-Gaussian noise layer taken from:
-- https://discuss.pytorch.org/t/writing-a-simple-gaussian-noise-layer-in-pytorch/4694/2
-
-NINLayer rewritten from (lasagne):
-- https://github.com/Lasagne/Lasagne/blob/master/lasagne/layers/dense.py#L127-L226
+`train.py` seeds Python/NumPy/PyTorch, uses separate generators for the data order and the init batch, and enables deterministic cuDNN / `use_deterministic_algorithms`. Bit-identical results need the same GPU type and PyTorch version. A run takes about 1.7-2 hours on a Kaggle GPU.

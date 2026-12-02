@@ -1,41 +1,77 @@
-<img width="1360" height="497" alt="Skärmavbild 2025-11-20 kl  09 01 01" src="https://github.com/user-attachments/assets/2d1daf29-80f0-4404-b01a-4cc3705bcf69" />
+<img width="1360" height="497" alt="Riksdag & Regering MCP" src="https://github.com/user-attachments/assets/2d1daf29-80f0-4404-b01a-4cc3705bcf69" />
 
-# Riksdag & Regering MCP-server
+# Riksdag & Regering MCP
 
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-Published-brightgreen)](https://registry.modelcontextprotocol.io/servers/io.github.isakskogstad/Riksdag-Regering-MCP)
-[![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26-green)](https://modelcontextprotocol.io/)
+[![CI](https://github.com/isakskogstad/Riksdag-Regering-MCP/actions/workflows/ci.yml/badge.svg)](https://github.com/isakskogstad/Riksdag-Regering-MCP/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@isak.skogstad/riksdag-regering-mcp)](https://www.npmjs.com/package/@isak.skogstad/riksdag-regering-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-🇺🇸 Open-source MCP-server for local self-hosting. Enables LLMs to query and retrieve real-time open data, documents, protocols, and records from accessible API:s and open databases from the Parliament and Government Offices of Sweden.
+En MCP-server som låter AI-assistenter söka och läsa öppna data från Sveriges riksdag och regering: motioner, propositioner, betänkanden, voteringar, anföranden, ledamöter, kalender, pressmeddelanden, SOU:er och remisser.
 
-🇸🇪 MCP-server som ger LLMs möjlighet att söka, hitta och extrahera öppen data och information från Riksdagen och Regeringskansliet. Ansluten till samtliga öppna API:er från Riksdagen och nyttjar g0v.se för att tillgå data från Regeringskansliet.
+_An MCP server that gives AI assistants access to open data from the Swedish Parliament (Riksdagen) and the Government Offices of Sweden. Tool names and descriptions are in Swedish._
 
----
+Servern behöver inga API-nycklar och läser bara – den ändrar ingenting.
 
-## 📊 Översikt
+## Kom igång
 
-### Totalt antal tools: **32**
+Det finns två sätt att använda servern: anslut till den färdiga, hostade servern (inget att installera) eller kör den själv på din dator.
 
-MCP-servern exponerar 32 specialiserade verktyg för att hämta data och underlag, som exempelvis:
+### Hostad server
 
-- **Ledamöter** – Information, aktiviteter, uppdrag m.m.
-- **Riksdagsdokument** – Motioner, skriftliga frågor m.m.
-- **Anföranden** – Följ vad som sagts i kammaren m.m.
-- **Voteringar** – Så röstar ledamöterna
-- **Regeringsdokument** – Ex. SOU, propositioner, pressmeddelanden
+```
+https://riksdag-regering-ai.onrender.com/mcp
+```
 
-### Datakällor
+Adressen fungerar i alla klienter som stöder fjärrservrar över Streamable HTTP. Ingen inloggning eller API-nyckel behövs – välj "ingen autentisering" om klienten frågar.
 
-- **Riksdagen:** [data.riksdagen.se](https://data.riksdagen.se) - Officiellt öppet API
-- **Regeringen:** [g0v.se](https://g0v.se) - Öppen data från Regeringskansliet
+**Claude (webb, dator och mobil)** – öppna Inställningar → Kopplingar (_Connectors_) → Lägg till anpassad koppling (_Add custom connector_). Ange ett namn, klistra in adressen och spara. Slå sedan på kopplingen i en chatt via verktygsmenyn.
 
----
+**ChatGPT** – gå till [chatgpt.com/plugins](https://chatgpt.com/plugins) på webben, välj plusknappen → **Add custom MCP server**. Ange ett namn, klistra in adressen som **Server URL**, välj **No authentication** och skapa pluginet. Installera det och anropa det i en chatt med `@`. Se [OpenAIs guide](https://developers.openai.com/api/docs/guides/developer-mode) om menyerna har ändrats.
 
-## Snabbstart
+**Claude Code**
 
-### 📦 Alternativ 1: npm (rekommenderat)
+```bash
+claude mcp add --transport http riksdag-regering https://riksdag-regering-ai.onrender.com/mcp
+```
 
-Lägg till följande i din Claude Desktop-config (`~/Library/Application Support/Claude/claude_desktop_config.json` på macOS):
+**Codex CLI**
+
+```bash
+codex mcp add riksdag-regering --url https://riksdag-regering-ai.onrender.com/mcp
+```
+
+**Cursor** – i `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "riksdag-regering": {
+      "url": "https://riksdag-regering-ai.onrender.com/mcp"
+    }
+  }
+}
+```
+
+**VS Code** – i `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "riksdag-regering": {
+      "type": "http",
+      "url": "https://riksdag-regering-ai.onrender.com/mcp"
+    }
+  }
+}
+```
+
+Den hostade servern är gratis och drivs utan garantier. Efter en stunds inaktivitet somnar den, och första anropet kan då ta upp till en minut. Behöver du stabil drift – kör servern själv enligt nedan.
+
+### Lokalt med npx
+
+Kräver [Node.js](https://nodejs.org) 22 eller senare.
+
+**Claude Desktop** – lägg till i `claude_desktop_config.json` (Inställningar → Utvecklare → Redigera konfiguration) och starta om appen:
 
 ```json
 {
@@ -48,89 +84,122 @@ Lägg till följande i din Claude Desktop-config (`~/Library/Application Support
 }
 ```
 
-Starta om Claude Desktop. `npx` hämtar och kör senaste versionen automatiskt.
-
----
-
-### 💻 Alternativ 2: Installation från källkod
+**Claude Code**
 
 ```bash
-# Klona repository
+claude mcp add riksdag-regering -- npx -y @isak.skogstad/riksdag-regering-mcp
+```
+
+**Cursor, VS Code och andra MCP-klienter** – använd samma kommando (`npx`) och argument (`-y @isak.skogstad/riksdag-regering-mcp`) i klientens MCP-inställningar.
+
+## Exempel på frågor
+
+- Vilka motioner om kärnkraft lämnade Moderaterna in under riksmötet 2025/26?
+- Hur röstade partierna om statsbudgeten för 2025?
+- Vad har regeringen skrivit om skolan den senaste månaden?
+- Vilka sitter i finansutskottet, och vad är på gång i kammaren den här veckan?
+- Hur många propositioner lämnade varje departement under 2025?
+- Vad hände med utredningen om förbättrat stöd i skolan – blev den en proposition och ett riksdagsbeslut?
+- Vilka ärenden tog Finansdepartementet upp på regeringssammanträdet förra veckan?
+
+## Verktyg
+
+Arbetsgången är densamma överallt: sök först, hämta sedan detaljer med id:t från sökresultatet.
+
+### Riksdagen
+
+| Verktyg             | Vad det gör                                                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search_dokument`   | Söker riksdagsdokument med fritext och filter: typ, riksmöte, utskott, parti, ledamot, datum.                                                           |
+| `get_dokument`      | Hämtar ett dokument med text, undertecknare, motionsyrkanden och beslut, utskottets förslagspunkter med `votering_id`, bilagor och relaterade dokument. |
+| `search_ledamoter`  | Söker ledamöter på namn, parti, valkrets eller utskott. Nuvarande ledamöter som standard.                                                               |
+| `get_ledamot`       | Hämtar en ledamots profil, biografi och uppdrag.                                                                                                        |
+| `search_anforanden` | Listar anföranden i kammaren per riksmöte, parti eller talare.                                                                                          |
+| `get_anforande`     | Hämtar hela texten till ett anförande.                                                                                                                  |
+| `search_voteringar` | Söker röster i voteringar, enskilda eller summerade per parti, valkrets, ledamot eller votering.                                                        |
+| `get_votering`      | Hämtar resultatet av en votering: utfall, totalsiffror och röster per parti.                                                                            |
+| `get_kalender`      | Visar kommande debatter, beslut, frågestunder och utskottssammanträden.                                                                                 |
+
+### Regeringen
+
+| Verktyg                   | Vad det gör                                                                                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `search_regering`         | Söker bland regeringens dokument och nyheter: pressmeddelanden, propositioner, SOU, Ds, kommittédirektiv, remisser, regeringsuppdrag, tal m.m. Filter på typ, departement och datum. |
+| `get_regering_dokument`   | Hämtar en sida från regeringen.se som Markdown.                                                                                                                                      |
+| `regering_statistik`      | Räknar dokument per departement, typ, månad eller år.                                                                                                                                |
+| `get_lagstiftningskedja`  | Följer ett lagstiftningsärende: kommittédirektiv → SOU/Ds → remiss → lagrådsremiss → proposition → riksdagsbeslut → SFS, samt EU-steg.                                               |
+| `search_regeringsarenden` | Söker enskilda ärenden från regeringssammanträdena (från hösten 2024) på rubrik, departement, statsråd, diarienummer och datum.                                                      |
+
+### Gemensamt
+
+| Verktyg            | Vad det gör                                                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `get_referensdata` | Slår upp koder för dokumenttyper, utskott, partier, kalender och departement, samt dagens datum och aktuellt riksmöte. |
+
+Långa texter levereras i delar. Finns `next_offset` i svaret skickar assistenten det som `offset` för att läsa vidare.
+
+## Datakällor och begränsningar
+
+- **Riksdagen:** [data.riksdagen.se](https://data.riksdagen.se), riksdagens officiella öppna API. Hämtas direkt vid varje fråga.
+- **Regeringen:** Regeringskansliet har inget eget API. Servern använder [g0v.se](https://g0v.se), som speglar regeringen.se och uppdateras en gång per dygn. Dagsfärska sidor kan därför saknas.
+
+Bra att känna till:
+
+- Riksdagens API har ingen fritextsökning i anföranden. Sök i stället i protokollen: `search_dokument` med `doktyp=["prot"]`.
+- Sökningen i regeringens dokument är ordagrann och görs i titel, beteckning (t.ex. "Prop. 2025/26:195") och sammanfattning, inte i hela texten.
+- Lagstiftningskedjorna sammanställs av g0v.se och finns inte för alla dokument. Träffar som ingår i en kedja markeras med `har_lagstiftningskedja`.
+- Regeringsärendena innehåller rubriker och diarienummer, inte själva besluten.
+- Kalendern innehåller planerade händelser och ungefär en månad bakåt.
+
+## Köra som HTTP-server
+
+Servern kan också köras över Streamable HTTP, till exempel för att dela den inom en organisation:
+
+```bash
+npx -y @isak.skogstad/riksdag-regering-mcp --http
+# lyssnar på http://127.0.0.1:3000/mcp
+```
+
+| Miljövariabel   | Standard    | Beskrivning                                           |
+| --------------- | ----------- | ----------------------------------------------------- |
+| `PORT`          | `3000`      | Port.                                                 |
+| `HOST`          | `127.0.0.1` | Adress att lyssna på. Sätt `0.0.0.0` i en container.  |
+| `ALLOWED_HOSTS` | –           | Kommaseparerade värdnamn som godtas i `Host`-headern. |
+
+Med Docker:
+
+```bash
+docker build -t riksdag-regering-mcp .
+docker run -p 3000:3000 -e ALLOWED_HOSTS=mcp.example.se riksdag-regering-mcp
+```
+
+HTTP-läget är tillståndslöst och har ingen autentisering. Läs [SECURITY.md](SECURITY.md) före publik drift.
+
+## Utveckling
+
+```bash
 git clone https://github.com/isakskogstad/Riksdag-Regering-MCP.git
 cd Riksdag-Regering-MCP
-
-# Installera dependencies
-npm run mcp:install
-
-# Bygg servern
-npm run mcp:build
+npm ci
+npm test          # enhetstester, utan nätverk
+npm run build
+npm run smoke     # anropar alla verktyg mot de riktiga API:erna
 ```
 
-Konfiguration:
+Projektets struktur och konventioner beskrivs i [AGENTS.md](AGENTS.md). Testa verktygen interaktivt med MCP Inspector:
 
-```json
-{
-  "mcpServers": {
-    "riksdag-regering": {
-      "command": "node",
-      "args": ["/absolut/sökväg/till/Riksdag-Regering-MCP/mcp/dist/index.js"]
-    }
-  }
-}
+```bash
+npx @modelcontextprotocol/inspector node dist/index.js
 ```
 
----
+## Uppgradera från 2.x
 
-## 📖 Användningsområden
+Version 3 är en omskrivning med 13 verktyg i stället för 32. Flera verktyg har slagits ihop och några har bytt namn eller parametrar. Se [CHANGELOG.md](CHANGELOG.md) för en fullständig lista.
 
-### För policynörden
+## Tack
 
-- Spåra voteringsmönster över partier
-- Analysera ledamöters aktivitet och engagemang
-
-### För den nyfikkne
-
-- Korsreferera riksdags- och regeringsdokument
-- Hitta relevanta anföranden och debatter
-
-### För konspiratören
-
-- Tidsserieanalys av parlamentarisk aktivitet
-- Partijämförelser och koalitionsanalys
-
-### För vibekodaren
-
-- Utöka LLM:er med svensk politisk data
-- Bygg konversationsgränssnitt för medborgardata
-
----
-
-### Teknisk Stack
-
-- **Runtime:** Node.js 20+ med ESM
-- **Språk:** TypeScript 5.0+
-- **MCP SDK:** @modelcontextprotocol/sdk ^0.5.0
-- **HTTP Server:** Express.js 4.x
-- **Datakällor:** Riksdagens öppna API + g0v.se
-- **Validering:** Zod 3.x
-- **Logging:** Winston 3.x
-
----
+Tack till Pierre som driver [g0v.se](https://g0v.se) – utan den tjänsten hade regeringens dokument inte gått att nå.
 
 ## Licens
 
-MIT License - Se [LICENSE](LICENSE) för detaljer.
-
----
-
-## Erkännanden
-
-- **g0v.se** - Tack till Pierre för din insats med [g0v.se](https://g0v.se/)
-
----
-
-## 📞Support
-
-### Kontakt
-
-- **Email:** [isak.skogstad@me.com](mailto:isak.skogstad@me.com)
+[MIT](LICENSE)

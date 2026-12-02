@@ -25,7 +25,7 @@ This repository's root Go module is the reference implementation:
 `github.com/axisvela/praxo-core/v2`.
 
 ```bash
-go get github.com/axisvela/praxo-core/v2@v2.12.0
+go get github.com/axisvela/praxo-core/v2@v2.13.0
 ```
 
 The Go Core provides the agent loop, policy hooks, tool contracts, memory,
@@ -93,7 +93,7 @@ Go is the reference implementation; use the language table above for other
 runtimes.
 
 ```bash
-go get github.com/axisvela/praxo-core/v2@v2.12.0
+go get github.com/axisvela/praxo-core/v2@v2.13.0
 ```
 
 First verify the [independent Go consumer](docs/getting-started/consumer-go.md):
@@ -277,9 +277,9 @@ or [optional AxisVela integrations](docs/integrations/ecosystem.md). See the
 
 ## Releases and Contributing
 
-Core `2.12.0` is the current release. Source tag `v2.12.0` adds opt-in local VFS
-limits, callback-safe scheduler control, and middleware replacement and retry
-cancellation fixes. The Go module path remains
+Core `2.13.0` is the current source release. Source tag `v2.13.0` binds human
+approval to executed tool arguments, tightens provider redirect and plugin-frame
+boundaries, and hardens release mirrors. The Go module path remains
 `github.com/axisvela/praxo-core/v2`. The GitHub release includes the source
 archive, SBOM, release manifest, and checksums.
 
@@ -289,8 +289,8 @@ assistant-written memory records carry `source` and `trust` metadata. That relea
 added two-run regressions without changing the exported `pkg/...` API or wire
 shape. Optional adapters and Core implementations are versioned independently.
 
-- [Current release notes](docs/releases/2.12.0.md)
-- [Previous release notes](docs/releases/2.11.3.md)
+- [Current release notes](docs/releases/2.13.0.md)
+- [Previous release notes](docs/releases/2.12.0.md)
 - [Release history](docs/releases/index.md)
 - [Language Release Index](docs/languages/registry-status.md)
 - [Compatibility policy](docs/project/status/compatibility-policy.md)

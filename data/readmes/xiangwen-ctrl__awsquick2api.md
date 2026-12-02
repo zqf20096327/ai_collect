@@ -67,6 +67,7 @@ docker compose logs -f
 
 > - 首次启动会在 `./storage/` 自动生成 `config.json`、`auths/` 与 `data/`，无需提前手工创建文件；若省略 `PUID`/`PGID`，容器默认以 `10001:10001` 运行（需先执行 `sudo chown -R 10001:10001 storage`）。
 > - 默认仅映射宿主机 `127.0.0.1:8045`，避免服务意外暴露到公网；如需局域网直接访问可修改 `docker-compose.yml` 中的端口映射。
+> - 本项目将 Compose 停止宽限期设为 45 秒。程序默认用 30 秒排空 HTTP 请求（包括 SSE），随后等待 OAuth 回调关闭（最多 2 秒），再进入最多 5 秒的收尾阶段。其中最多等待请求结算和后台任务退出 3 秒，预留 2 秒刷写凭据、密钥用量及账号池状态。结算超时会告警，并尽力保存已结算的数据。最后关闭日志。若修改 `server.shutdown_timeout_seconds`，请同步调整 `stop_grace_period`，为回调、刷盘和日志收尾留出时间。
 > - 如需 Linux `systemd` 原生常驻部署，请参阅 [Linux 部署指南](./docs/LINUX.md)。
 
 ---
@@ -166,12 +167,16 @@ curl http://127.0.0.1:8045/v1/chat/completions \
 ### 多访问密钥管理（Scoped API Keys）
 按客户端或使用者分发独立子密钥，支持限制可用模型、过期时间、每日请求数与总 Token 上限；明文仅在创建瞬间展示一次，磁盘仅留存 SHA-256 哈希与掩码：
 
+每日请求次数按 UTC 完成日结算，进行中的推理会占用当日可用名额。总 Token 采用软限制，网关按估算预留并发预算，按 Amazon Quick 已报告的用量结算，实际累计值可能超过上限。部分输出后中断计一次请求，Token 只累计已收到的用量。
+
 ![访问密钥管理](./docs/images/panel-keys.png)
 
 ### 常用配置快捷表单与 JSON 热生效
 高频项（出站代理、默认模型、思考策略与强度、选号策略、反代信任 Host、CORS 白名单、线程复用与默认联网搜索）提供可视化表单，保存即热生效，并与下方完整 JSON 编辑器实时同步：
 
 ![常用配置快捷表单](./docs/images/panel-config.png)
+
+快捷表单只保存修改过的字段。完整 JSON 编辑器保存时检查读取版本，遇到冲突会保留草稿，便于复制需要重新应用的修改。直接调用管理 API 时，先读取 `GET /panel/api/config` 返回的 `ETag`，再随 `PUT` 通过 `If-Match` 提交。过期版本返回 `412`，缺少版本返回 `428`。
 
 ### 请求元数据统计（无对话内容留存）
 仅记录时间、入口协议、请求/实际模型、归属密钥、调度账号、状态码、TTFB/总耗时与 Token 用量，**绝不记录任何提示词或回复正文**；同时支持在「运行日志」页一键导出全量脱敏日志 ZIP：
@@ -213,6 +218,8 @@ curl http://127.0.0.1:8045/v1/chat/completions \
 | `GET` | `/healthz` | 服务与账号池健康探针（供 Docker / 监控调用） | 无 |
 | `GET` | `/panel/` | 内嵌 Web 管理面板（接口位于 `/panel/api/*`） | 仅 `admin_key` |
 
+Anthropic Messages 支持 `output_config.format` 的 `json_schema` 类型。网关将 Schema 加入 Amazon Quick 的提示，并在返回最终文本前本地校验。流式请求也会等校验通过再发送文本。Schema 无效时返回 `400`，最终文本不匹配时返回 `502`。工具调用回合仍使用 `tool_use`。Amazon Quick 的生成过程采用提示约束。
+
 ### 内置模型映射
 
 支持在模型名后追加 `-off` / `-low` / `-medium` / `-high` 控制思考强度（如 `amazon-smart-high`），并自动剥离 `aws-quick/` 与 `qw/` 前缀：
@@ -225,7 +232,7 @@ curl http://127.0.0.1:8045/v1/chat/completions \
 | `amazon-auto` | `auto` | `auto`, `qw-auto`, `aws-quick/auto` | 由 Amazon Quick 自动选择档位 |
 | `amazon-advanced` | `advanced` | `advanced`, `qw-advanced`, `aws-quick/advanced` | 仅在池中至少有一个开通 Advanced 的账号时可见；否则请求返回 `400` |
 
-> 三个推理入口均校验输出上限（`max_tokens` / `max_completion_tokens` / `max_output_tokens`，允许省略或 `null`）。流式输出保持实时推送与 SSE 心跳保活；超过请求上限时会保留已生成内容并以各协议的长度截断状态结束。图片支持符合大小限制的 base64 PNG / JPEG / GIF / WebP（需开启附件且账号支持）。
+> 三个推理入口接受并校验 `max_tokens` / `max_completion_tokens` / `max_output_tokens`（允许省略或 `null`）。当前 Amazon Quick 接口没有已验证的逐请求输出 Token 硬上限，该值可用于子密钥的用量预估。流式和非流式响应都可能超过请求值。网关按上游实际完成状态结束响应，并以 Amazon Quick 报告的用量结算。图片支持符合大小限制的 base64 PNG / JPEG / GIF / WebP（需开启附件且账号支持）。
 
 ---
 
@@ -241,7 +248,7 @@ curl http://127.0.0.1:8045/v1/chat/completions \
 | --- | --- | --- |
 | `upstream.proxy_url` | `""` | 可选出站代理（支持 `http://`、`https://`、`socks5://`、`socks5h://`），日志自动脱敏代理凭据 |
 | `upstream.web_search` | `false` | 全局默认是否开启 Amazon Quick 联网搜索（即使关闭，`/v1/responses` 与 `/v1/messages` 声明 `web_search*` 工具时也会按请求动态开启） |
-| `upstream.single_client_thread_reuse` | `false` | 单一可信客户端专用实例可开启，配合 `X-Aws-Quick-Conversation` 请求头复用上游会话线程 |
+| `upstream.single_client_thread_reuse` | `true` | 默认开启；仅对携带显式会话标识（`X-Aws-Quick-Conversation` / `Session-Id` / `metadata.user_id` / `prompt_cache_key`）的请求按「API 密钥 + 会话 ID + 完整历史前缀」隔离复用上游线程，显著提升 Claude Code / Codex 多轮缓存命中率并降低 TTFB；多人共用同一主密钥且客户端写死同一 `user_id` 时可关闭 |
 | `upstream.max_frame_bytes` | `63000` | 单帧最大字节数（最小 `8192`），用于上下文拟合与超限重试 |
 | `pool.selection_strategy` | `"weighted"` | 多账号选号策略：`weighted`（按剩余额度加权）/ `round_robin`（轮询）/ `sequential`（顺序优先） |
 | `features.strict_privacy_dlp` | `true` | 严格隐私脱敏，防止共享推理密钥时泄露上游账号身份 |
@@ -315,6 +322,13 @@ curl http://127.0.0.1:8045/v1/chat/completions \
 <summary><strong>4. 顶栏出现「上游劣化」提示或调用异常怎么排查？</strong></summary>
 
 顶栏会在最近 5 分钟样本慢响应或 5xx 偏高时自动预警。可先点击顶栏 **「在线测试」** 验证单账号与模型是否正常；需要反馈排查时，可在「运行日志」页点击 **「导出脱敏日志 (ZIP)」** 获取已自动脱敏的诊断日志包。
+</details>
+
+<details>
+<summary><strong>5. 某些 Agent 客户端报 400 <code>content_filter</code>（<code>That content did not pass our automated check</code>）或 <code>attachment_dlp_blocked</code>？</strong></summary>
+
+- **`content_filter`（上游安全护栏拦截）**：部分 Agent 客户端（如 `dsh-go` 等）会在请求中注入大段权限/工具指令，Amazon Quick 上游防提示词注入护栏在 `thinking_effort` 为 `off` / `low` 时更容易触发误拦。可在客户端将思考等级调至 **`medium` / `high`**，或在管理面板将 `thinking.policy` 设为 `gateway` 且 `thinking.default_effort` 设为 `medium`（热生效）。
+- **`attachment_dlp_blocked`（附件 DLP 拦截）**：请求带图片或超 63KB 历史触发附件上传时，Amazon Quick DLP 扫描返回 `WARN` 或 `BLOCK`。若报错为 `(WARN)` 可按需关闭 `features.strict_privacy_dlp`，或新开会话缩短上下文；若为 `(BLOCK)` 则需移除触发内容或关闭 `upstream.attachments` 走内联裁剪。
 </details>
 
 ---

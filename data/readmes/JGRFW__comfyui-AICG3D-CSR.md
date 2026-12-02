@@ -1,329 +1,217 @@
-<img width="1768" height="843" alt="屏幕截图 2026-11-05 125824" src="https://github.com/user-attachments/assets/5832ea62-6063-45ca-a0eb-7b7bbb473cb8" />
-# comfyui-AICG3D-CSR
+# comfyui-AICG3D-CSR · H3 人物 / 场景替换（单链五节点）
 
-> 一条线，把裁切、分段、替换、断点续跑、二采、音轨后封装和接缝修复，组织成可恢复的视频生产流水线。
+把一段现成视频里的**人物**换成新角色、**场景**换成新环境，动作、运镜、节奏原样保留。
+底模是 **MiniMax H3**，整条流程只有**四个节点、一条直线**，界面标题全部中文。
 
-`comfyui-AICG3D-CSR` 是面向 ComfyUI 与 MiniMax H3 的独立人物、场景、物品和产品替换节点包。它把长视频替换里最容易断裂的环节连成一条单线工作流，并让每一段生成结果都能立即保存、检查和续跑。
-
-## 为什么是 CSR
-
-- **一条线走完整条链**：模型包 -> 视频任务包 -> 素材任务包 -> 分段结果 -> 可选二采 -> 合并 -> SaveVideo。
-- **分段即保存**：每段生成后立即落盘，中断后只补未完成部分，不把昂贵任务全部重做。
-- **音频完全独立**：源视频上传后先剥离完整音轨，所有生成分段保持静音，最终视频完成后再封装音频。
-- **接缝处理针对生成问题**：跨段曝光锁定、段首低频光影匹配、加性亮度过渡、同镜头运动桥接和硬切保护，不是简单交叉淡化。
-- **二采按需开启**：默认直接透传；需要时展开 3D Latent 放大、模型、LoRA、采样器、步数、denoise 和独立断点续跑。
-- **本地提示词优化**：在 `CSR ③` 内接入 Ollama、LM Studio、llama.cpp 等 OpenAI 兼容 API，也可选本地 GGUF，并提供背景强制替换与失败修复方案。
-- **视觉分析可选**：默认只发送文字；主动开启后可读取目标段首/中/尾帧与少量参考图，API 可单独选择视觉模型，本地 GGUF 可选配套 `mmproj`。
-- **第三方加速可桥接**：加载器保留原始 `MODEL` 输出，视频裁剪节点提供可选 `model_patch`，可在不改动主任务包的情况下接 Sage、FlashAttention、TorchCompile 等兼容模型补丁。
-- **分辨率真正可控**：支持 360P、480P、540P、720P、1080P 和自定义尺寸，并实时显示最终模型画布。
-- **素材库默认更轻**：默认显示两个替换物、背景和参考帧四张卡，最多扩展到七个替换物，全部图片参考控制在 H3 的九图上限内。
-- **开源兼容边界清楚**：节点、前端扩展和路由使用独立命名空间，不全局修改 ComfyUI 采样器、注意力后端或画布行为。
-
-> 以上是 CSR 的组合式差异化亮点，不等同于“全球唯一”或市场排他声明。开源生态和第三方模型持续变化，能力与兼容性以当前版本和测试结果为准。
-
-## 功能详解
-
-- 中文完整功能、技术细节、适用场景和能力边界：[docs/features.zh-CN.md](docs/features.zh-CN.md)
-- 安装、FFmpeg/ffprobe 与故障排查：[docs/install-and-troubleshooting.md](docs/install-and-troubleshooting.md)
-- 第三方模型加速接入：[docs/acceleration.md](docs/acceleration.md)
-- 四大专用替换 Skill：[skills/README.md](skills/README.md)
-- 替换提示词模板：[docs/replacement-prompts.md](docs/replacement-prompts.md)
-- 本地提示词优化器：[docs/prompt-optimizer.md](docs/prompt-optimizer.md)
-- 法律声明与可接受使用：[LEGAL.md](LEGAL.md)
-- 隐私说明：[PRIVACY.md](PRIVACY.md)
-- 安全策略：[SECURITY.md](SECURITY.md)
-- 第三方代码与模型声明：[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
-- MIT 许可证：[LICENSE](LICENSE)
-
-## 安装前必看：FFmpeg 与 ffprobe
-
-如果 `MiniMax H3 Aicg 视频裁剪 · CSR独立版` 提示“需要与 FFmpeg 配套的 ffprobe，请把二者加入 PATH”，请先确认系统同时提供 `ffmpeg` 和 `ffprobe`，且二者来自同一个 FFmpeg 构建的 `bin` 目录。
-
-```powershell
-where.exe ffmpeg
-where.exe ffprobe
-ffmpeg -version
-ffprobe -version
+```
+① 模型与 LoRA  ──▶  ② 素材载入  ──▶  ③ 提示词·参考绑定·生成设置  ──▶  ④ 采样合成与输出
+                     （参考视频+参考图）  （含预览图与进度条）              （含进度条与剩余时间）
 ```
 
-四条命令都必须成功。修改 `PATH` 后必须完全退出并重新启动 ComfyUI，正在运行的旧进程不会自动读取新的环境变量。`imageio-ffmpeg` 不能替代独立的 ffprobe。Windows、macOS、Linux、Docker 安装步骤和提示词优化配置请看：[安装与故障排查](docs/install-and-troubleshooting.md)。
+每两个节点之间只有一根线（自定义类型 `H3_ONEWIRE` 数据包），没有分支线，节点总数不超过 4。
 
-## 提示词优化器
+---
 
-`CSR ③` 的“提示词优化”支持 Ollama、LM Studio、llama.cpp server 等 OpenAI 兼容 API，也支持可选 `llama-cpp-python` 本地 GGUF。视觉分析默认关闭，未选择 API 视觉模型或本地 `mmproj` 时只处理文字，不读取素材。详细配置、模型目录、隐私边界和视觉模型说明见 [docs/prompt-optimizer.md](docs/prompt-optimizer.md)。
+## 1. 文件位置
 
-## 重要使用边界
-
-本项目是独立的开源技术工具，与 MiniMax、ComfyUI、AICG3D、nkxx188、模型或 LoRA 作者不存在隶属或背书关系。模型权重不随仓库提供。使用真实人物素材时必须取得必要授权；不得用于未经同意的私密或性化内容、冒充、诈骗、骚扰、未成年人剥削、虚假新闻、非法监控或其他违法用途。生成式 AI 输出不保证真实、准确、合法或适合特定目的。
-
-## Technical Overview (English)
-
-AICG3D-CSR is a ComfyUI custom-node pack for free-range person/scene replacement. It was designed from the existing AICG3D person/scene action-transfer workflow without modifying that reference workflow.
-
-
-The current release uses a single-wire standalone chain and does not import nodes from the original `comfyui-AICG3D` plugin:
-
-`MiniMax H3 Aicg 加载器 -> MiniMax H3 Aicg 视频裁剪 -> MiniMax H3 Aicg资源库 -> CSR ③ -> CSR ③B 二采（可选） -> CSR ④ -> SaveVideo`
-
-
-
-
-
-
-## Scene Replacement
-
-Background replacement is bound directly to its uploaded `<Picture N>` instead of a person subject. The prompt explicitly removes the original walls, floor, ceiling, furniture, décor and room structure rather than merely recolouring them.
-
-If `参考/首帧` is also uploaded, it is automatically ignored as an environment lock and first-frame guide while a replacement background is present, because the old frame would otherwise force the original scene back into the result.
-
-## FFmpeg and ffprobe
-
-This plugin requires both `ffmpeg` and `ffprobe`. Install them from the same complete FFmpeg build, add that build's `bin` directory to `PATH`, open a new terminal, and verify `ffmpeg -version` and `ffprobe -version` before restarting ComfyUI. `imageio-ffmpeg` does not provide a separate `ffprobe`. Full instructions: [Install and troubleshooting](docs/install-and-troubleshooting.md).
-
-## Optional Third-Party Model Acceleration
-
-The model loader exposes both the CSR task bundle and a raw `MODEL` output. Pass that `MODEL` through compatible third-party acceleration nodes, then connect the final patched `MODEL` to the video-crop `model_patch` input. Leaving `model_patch` unconnected preserves the original single-bundle behavior. See [docs/acceleration.md](docs/acceleration.md).
-
-## Prompt Optimizer
-
-The prompt optimizer inside `CSR ③` supports local OpenAI-compatible APIs and optional local GGUF models through `llama-cpp-python`. Vision analysis is opt-in and remains text-only unless a vision model or matching `mmproj` is selected. See [docs/prompt-optimizer.md](docs/prompt-optimizer.md) for API setup, model directories, visual-model behavior, VRAM handling and privacy boundaries.
-
-## Replacement Prompt Tags
-
-The prompt optimizer has an opt-in vision mode. It stays off by default, so the optimizer sends text only and never reads uploaded media. When enabled, CSR samples up to three low-resolution frames from the current target segment and up to three resource-library images, validates every path against ComfyUI's `input`, `output` and `temp` roots, and sends at most six compressed images. API mode accepts a separate vision model ID; local GGUF mode requires a matching `mmproj` projector.
-
-
-`CSR ③` includes a replacement-tag menu for person, scene/background, object/product, and their combinations. Selecting a tag only records the task category; clicking `应用模板` writes that tag's full prompt into the existing `description` field. This prevents accidental loss of a hand-edited prompt when switching tags.
-
-The full prompt set and slot-type rules are in [docs/replacement-prompts.md](docs/replacement-prompts.md). Mark replacement slots as `人物` or `物品/产品` before running. A background replacement belongs in the dedicated `背景替换` slot, not in a person slot.
-
-## What It Does
-
-- Upload the source video, target timeline and segment plan inside `MiniMax H3 Aicg 视频裁剪`.
-- The uploaded video preview automatically expands to its real aspect ratio, shows the complete frame and hides the empty-upload copy.
-- The resource library opens with four cards: two generic replacement-object slots, one background slot and one reference/first-frame slot. Additional object slots can be added up to seven; each object slot can be marked as a person, product, prop or backpack.
-- Choose default short-edge sizing, exact 480P, 720P, 1080P delivery, or custom width and height in the video-crop node.
-- The model loader uses a native scrollable LoRA selector. Each LoRA has a persistent enabled switch that disables it without clearing the selected file or strength.
-- Extract the complete source audio immediately into a standalone 48 kHz stereo PCM WAV file.
-- Choose any target length such as 10 or 15 seconds, then move that window with a slider to select the exact replacement range.
-- Generate each segment independently and save its MP4 immediately.
-- Optionally run a per-segment second pass that upscales the H3 video latent, rebuilds prompt/reference conditioning at the new size, resamples with independent model/sampler settings, and saves resumable refined segments.
-- Resume completed segments after an interruption.
-- Merge the completed video-only segments into one CFR 24 fps timeline, then mux the standalone audio as the final step.
-- Re-encode the final timeline as one continuous video instead of relying on stream-copy concatenation.
-- Match the exposure baseline and low-frequency opening grade at each segment boundary, suppressing short brightness flashes without dissolving real hard cuts.
-
-The output ranges are exact. Internal overlap context is read from the previous segment but is not duplicated in the final video.
-
-## Optional Second Pass
-
-`CSR ③B 二采放大` sits between `CSR ③` and `CSR ④`. It is disabled by default and passes the first-pass segment files through unchanged. When enabled, its compact switch expands the full second-pass parameter panel.
-
-- One video in and one video bundle out; no additional graph branches.
-- Optional H3 main model and LoRA override, or `沿用一采模型`.
-- Neural 3D latent upscale with `models/latent_upscale_models`, configurable scale, device, precision, and temporal chunking.
-- Independent sampler, scheduler, steps, denoise, and seed.
-- Rebuilds reference conditioning at the second-pass resolution instead of stretching the first-pass condition.
-- Saves each refined segment separately and supports checkpoint resume.
-- Uses the same standalone audio track only after all refined segments are merged in `CSR ④`.
-
-Starting preset used by the bundled workflow: `1.5x`, `4` steps, `er_sde + beta`, `denoise 0.3`, `fp16`, CUDA latent upscale, temporal chunking on.
-
-![Optional second pass collapsed](docs/second-pass-closed-v210.png)
-
-![Optional second pass expanded](docs/second-pass-open-v210.png)
-
-
-## Separate Audio Pipeline
-
-Audio is not encoded into any generated segment.
-
-1. `MiniMax H3 Aicg 视频裁剪` probes the source and applies its audio/video start offset.
-2. The complete soundtrack is extracted to `source_audio.wav` at 48 kHz, stereo, PCM 16-bit.
-3. The normalized video and every generated segment use `-an` and contain no audio stream.
-4. H3 sampling uses only one structural audio placeholder token; no real waveform is sampled.
-5. `CSR ④` first creates the complete silent video timeline, then muxes the extracted WAV with AAC.
-
-This avoids extracting, decoding, generating, encoding and re-concatenating audio once per segment.
-
-## Output Resolution
-
-`MiniMax H3 Aicg 视频裁剪` presents exact resolution and aspect-ratio controls on one horizontal row. Resolution choices are `360P`, `480P`, `540P`, `720P`, `1080P`, and custom width/height; aspect choices are source ratio, `16:9`, `16:10`, `9:16`, `1:1`, `4:3`, `3:4`, and `21:9`.
-
-Resolution means the short edge. For example, `540P + 16:9` delivers `960x540`, while `540P + 9:16` delivers `540x960`. When the requested ratio differs from the source, the normalized source is scaled to fill and center-cropped, so the image is never stretched.
-
-H3's internal model canvas is rounded upward to the next 32-pixel block and is always shown below the controls. For example, `960x540` uses a `960x544` model canvas and is delivered as exact `960x540` in the final encode. The model canvas can never be smaller than the requested delivery frame.
-
-
-## Live Segment Preview
-
-`CSR ③` now has a monitor panel directly under the node. It reports the current segment, sampling step, overall progress, elapsed time and estimated remaining time. It can decode intermediate sampler predictions into live JPEG previews and automatically switches to the saved segment MP4 when that segment finishes.
-
-
-`live_preview` controls intermediate frame decoding. `preview_every_steps` controls its frequency, and `preview_resolution` limits the preview image size. Progress and saved-segment previews remain available even when intermediate live decoding is disabled.
-The default live preview resolution is `512`; `768` gives a sharper intermediate preview at additional decoding cost. Intermediate sampler previews remain approximate until the node switches to the saved segment MP4.
-
-Measured on the local RTX 5070 Ti test case (2.25 s, two segments, 704x384, 4 steps): runtime dropped from 52.8 s to 48.3 s. Both generated segment files were verified to have no audio stream; only the completed 54-frame final video contained audio.
-
-## Nodes
-
-| Node | Purpose |
+| 内容 | 路径 |
 |---|---|
-| `MiniMax H3 Aicg 加载器` | Standalone FL2VA/REF2VA model loader, text encoder, video/audio VAE, 8 LoRA slots, plus `model_bundle` and raw `MODEL` outputs |
-| `MiniMax H3 Aicg 视频裁剪` | Source video, target-duration slider, optional sub-segmentation, exact output resolution and optional third-party `model_patch`; outputs one video bundle |
-| `MiniMax H3 Aicg资源库` | Two visible replacement-object slots by default, expandable to seven, plus background and reference upload; outputs one task bundle |
-| `CSR ③ 逐段替换 · 自动保存 · 断点续跑 · 实时预览` | H3 Ref2VA sampling, live step preview, segment video preview, checkpoint resume, face anchor, continuity context and boundary blending |
-| `CSR ③B 二采放大 · 可选 · 断点续跑` | Optional pass-through/refine stage; latent upscale, independent H3 model/LoRA, sampler schedule, denoise, seed, live preview and resumable refined segments |
-| `CSR ④ 无缝合并 · 后置封装音轨` | Unified silent video encode, standalone audio mux, frame-count and boundary verification |
+| 插件本体 | `H:\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI\custom_nodes\comfyui-AICG3D-CSR\` |
+| 工作流（界面用） | `custom_nodes\comfyui-AICG3D-CSR\workflows\AICG3D-CSR_人物场景替换_单链四节点.json` |
+| 工作流（API 用） | `...\workflows\AICG3D-CSR_人物场景替换_单链四节点_API.json`（POST `/prompt`） |
+| 前端扩展（预览/进度） | `custom_nodes\comfyui-AICG3D-CSR\web\aicg3d_csr.js` |
+| 成片输出 | `...\ComfyUI\output\AICG3D-CSR\` |
 
-The merge node enables `跨段曝光锁定` by default. This is not a cross-fade: it samples only the opening frames of a new segment and matches their broad exposure/colour baseline to the saved previous tail. A structural hard-cut detector skips the repair across intentional camera or scene cuts.
+要求 ComfyUI ≥ 0.46（原生 MiniMax H3 节点 `comfy_extras\nodes_minimax_h3.py` 必须存在）。
+**改过 web 扩展后必须重启 ComfyUI**，前端扩展才会被加载；页面没刷新就按 `Ctrl+R`。
 
-## Installation
+旧名字 `ComfyUI-H3-OneWire-Swap` 已改名为 `comfyui-AICG3D-CSR`，旧插件目录已删除（备份在 `K:\Strata\backup_H3OneWire`）。
 
-Requirements: Python 3.10 or newer, a ComfyUI build that provides MiniMax H3 core nodes, the core `SaveVideo` node, and a complete FFmpeg build containing both `ffmpeg` and `ffprobe`. The plugin imports only ComfyUI core modules; it does not import or depend on `comfyui-AICG3D` or any third-party attention-patch plugin.
+---
 
-1. Copy or link this folder into `ComfyUI/custom_nodes/comfyui-AICG3D-CSR`, or clone it from the repository root:
+## 2. 每个节点现在管什么
 
-```powershell
-cd ComfyUI\custom_nodes
-git clone https://github.com/JGRFW/comfyui-AICG3D-CSR.git
-```
+### ① 模型与 LoRA（单链）
+H3 底模、权重精度、文本编码器、编码器类型、视频 VAE、音频 VAE、LoRA 1~4 与各自强度、视频/音频 sigma 偏移。
+**LoRA 加载区面板**（老工作流样式）：节点①中部的 LoRA 区域是一个面板，每行 = 「LoRA 下拉框 + 强度框 + 圆形开关」，强度横向一排放完、不占节点纵向空间。**圆形开关只临时停用**——下拉框选中的文件与强度都保留，随时点回启用；想彻底卸载就把下拉框改回「（不使用）」。停用后控制台会打印「未挂载：xxx（已停用）」。原生的 4 组「LoRA/强度/启用」控件已隐藏为数据载体（随工作流保存），面板上的修改直接写回这些控件。
+载入过程分四段上报进度（底模 → 文本编码器 → VAE → LoRA/SigmaShift），节点上能看到"已用多久"。
 
-2. Install requirements in the ComfyUI Python environment:
+**加速模型接口**：节点①第二个输出（MODEL）。想提速时，在 ①→② 之间插任意「模型进→模型出」的第三方加速节点（量化、注意力优化、模型替换类都行）：`① 加速模型接口 → 第三方加速 → ② 加速/替换模型（可选）`；不插或删掉则自动用数据包原模型，随时增删不影响运行。
 
-```powershell
-python -m pip install -r requirements.txt
-```
+### ② 素材载入（参考视频 + 参考图）
+**只有素材和画面基本参数**，其他设置全部挪到节点③。图像与视频的**路径下拉框已全部隐藏**（仅作数据载体），界面全部改成点击操作：
 
-3. Install a complete FFmpeg build and add its `bin` directory to the system `PATH`. Both binaries must work from a newly opened terminal:
+| 控件 | 说明 |
+|---|---|
+| 参考视频（原片） | **点击视频区直接上传**，点右上角 **✕** 删除；选中后节点上直接预览 |
+| 裁切起点（秒） | 从第几秒开始取 |
+| 替换时长（秒） | 按成片 24fps 时间轴精确换算并裁齐，参考视频源帧率不再改变成片时长；模型内部生成长度会自动向上补齐到 H3 合法帧数（17k+5） |
+| 替换分段数 | 把替换时长切分成 N 段，**逐段替换后无缝合并**成一个成片（默认 1 = 不切分）。**只给 15 秒以上的长视频用**：15 秒内（362 帧）请直接单段生成。每段必须 ≥124 帧（5.2 秒训练下限），分段数超出会自动下调——分段太碎会出现段间人物漂回原人物、画面拼凑感。30 秒填 3~5，60 秒填 6~10 |
+| 分段衔接帧（上下文） | 多段替换时每段参考视频向前多取的上下文帧数，并把**上一段生成尾帧钉进本段开头**，防止段间背景/人物位置/曝光漂移（默认 22 = 一个完整引导片段；0 = 关闭衔接）。代价是每段生成长度略微增加 |
+| 宽度 / 高度 | 必须是 32 的倍数，默认 736 × 416 |
+| 九宫格（图像 1~9） | **共 9 格**，点击空格直接上传图片，点格子右上角 **✕** 删除；默认展开 **3 格**，用「＋加一格 / －减一格」增减（填了图的格子会自动展开） |
+| 场景图槽位（高级） | 指定哪一格算**场景参考**，默认 `图像3`（九宫格里橙色标注）；只换人时选 `无`，所有格子都算角色/物品图 |
 
-```powershell
-where.exe ffmpeg
-where.exe ffprobe
-ffmpeg -version
-ffprobe -version
-```
+节点里还有两块前端能力（由 `web\aicg3d_csr.js` 提供）：
 
-`imageio-ffmpeg` may supply the ffmpeg executable, but it cannot replace the separate `ffprobe` requirement. See [Install and troubleshooting](docs/install-and-troubleshooting.md) for Windows, macOS, Linux and Docker instructions.
+- **九宫格点击上传**：不用再找下拉框选文件名——点格子→选文件→直接上传并显示缩略图，选错点 ✕ 换一张。视频区同理。
+- **格子增删**：默认只展开 3 格（图像1、图像2、图像3），节点不又高又长；要更多点「＋加一格」（最多 9 格），多余的点「－减一格」收起（格里还有图会提示先删）。
 
-4. Fully quit and restart ComfyUI. Existing processes do not automatically receive newly added `PATH` entries. Then load:
+绑定关系不变：**角色/物品图在前、场景图在后**，所以默认配置里 `<Picture 1>`、`<Picture 2>` 是图像1/图像2（角色/物品），`<Picture 3>` 是图像3（场景）、`<Video 1>` 是参考视频（节点③的预览图会把这套对应关系写出来）。
 
-```text
-workflows/AICG3D-CSR_视频裁剪_资源库_单线.json
-```
+### ③ 提示词 · 参考绑定 · 生成设置
+除素材外的**全部设置**都在这里：
 
-## Required H3 Assets
+> **三种替换模式的正确路线（多轮同种子实测结论，先读这个再跑）**
+>
+> | 你想做的事 | 推荐链路 | 为什么 |
+> |---|---|---|
+> | 只换人物（保留原场景） | ①→②→③→④ 直连，模式选「只换人物」 | character_swap LoRA 的目标（人物重绘+环境保持）与参考视频环境先验**同向**，最稳，已验证可完整替换 |
+> | 只换场景（保留原人物） | H3 路线：③选「只换场景」+ **官方叙事式**模板，并**关闭 character_swap LoRA**；要 100% 像素级保真则走 LoadVideo → ⑤场景合成器 | 官方叙事式实测：场景图核心元素（书法挂画/木墙/白床）全片稳定，不再时有时无；但场景图未交代的区域（如窗户）会沿用源视频。⑤合成器则人物保留原始像素、场景 100% 替换、无需采样 |
+> | 换人+换场景 | ③选「换人+换场景」+ **官方叙事式**模板（默认）：人物图+场景图**同时注入**，环境描述先行 | 叙事式同种子实测：人物=参考角色、场景=参考图核心元素，双达成（`叙事式换人换景_00002_.mp4`）。六段式/平铺模板下仍自动按**人物优先**降级（场景图不注入，④输出=只换人物，换景接⑤）。自定义提示词模式不自动干预 |
+>
+> 提示词格式演进结论：命令式模板（Replace/Delete/Mandatory 锁）在换景任务上与 character_swap LoRA 的"保留源环境"训练目标对打，场景段内漂移（实测 f220 无→f300 有→f340 无）；**官方叙事式**（Viggle Remake PROMPTING.md：描述成片而非下指令、retention_analysis 只写要保留的）实测场景全程稳定，是目前换景/组合模式的默认推荐。节点③运行时会按当前模式打印路线建议与 LoRA 冲突警告。
 
-The bundled workflow uses these local models:
+| 控件 | 默认 | 说明 |
+|---|---|---|
+| 替换模式 | 换人+换场景 | 另有：只换人物(保留原场景) / 只换场景(保留原人物) / 只重绘风格与光线 |
+| 提示词方式 | 自动模板(推荐) | 按实际给的参考数量自动写 `<Picture i>` / `<Video 1>`，不会写错标号 |
+| 自定义提示词 | 内置示例 | 只有选“自定义提示词”时生效 |
+| 补充提示词 | 空 | 追加到模板后面，触发词（如 `r34l1sm`）写这里 |
+| 引导帧 | 不使用引导帧 | 可用参考视频的首帧或尾帧钉住构图 |
+| 音频处理 | 保留源音轨(推荐) | 保留源音轨=原声直通（音画严格对齐）/ 重新生成音频 / 静音 |
+| 参考图尺寸 | match | `max` 用 2048 短边，身份还原更好但明显更慢 |
+| 参考视频缩放到画布 | 开 | 关掉会按原始像素编码（慢、吃显存） |
+| 缩放算法 | lanczos | 高级项 |
+| 采样步数 | 8 | 挂 turbo 时 6~12；不挂 turbo 用 20~30 |
+| 采样器 / 调度器 | er_sde / beta | H3 常用组合 |
+| 去噪强度 | 1.0 | 高级项 |
+| 随机种子 | 2608102201 | 高级项 |
 
-```text
-models/diffusion_models/MiniMax/DasiwaMinimaxH3_dasiwaREF2VAHybridV1_0.safetensors
-models/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors
-models/vae/minimax_h3_video_vae_int8_convrot.safetensors
-models/vae/minimax_h3_audio_vae_fp32.safetensors
-models/latent_upscale_models/minimax_h3_latent_upscaler_3d_fp16_V2.safetensors
-models/loras/minimax/h3_character_swap_pro4500_1000.safetensors
-models/loras/minimax/minimax_h3_turbo_v4_step600_ema_DasiwaREF2VAHybridV1_0_curveproj1025_compat_v001.safetensors
-```
+节点里还有一块前端能力：**替换模式状态行**（由 `web\aicg3d_csr.js` 提供，固定一行高度，不会把节点撑长）——切换「替换模式」或改动节点②的参考图，状态行即时显示当前模式和参考数量；「自定义提示词」输入框只在「提示词方式 = 自定义提示词」时显示（自动模板运行时按实际参考数量拼英文提示词，完整内容见控制台日志）。
 
-Change the loaders in the workflow if your folder names differ.
+节点**最下方两块新的可见反馈**：
 
-Optional face anchoring expects one of:
+1. **参考绑定预览图**（执行到这一步就出现）：把「参考视频首帧 / 尾帧 + 每张角色·物品图 + 每张场景图」拼成一张对照表，标注每张图对应的标签（例如 `角色/物品 1 = <Picture 1>`、`场景 1 = <Picture 3>`），顶上写清楚模式、尺寸、帧数、步数、种子。绑定对不对，看这张图就知道——这才是“替换有没有真的作用在正确的东西上”的判断依据。
+2. **进度条**：显示百分比、已用时间、预计还需多久（编码参考素材是慢活，能看到进度很关键）。
 
-```text
-models/ultralytics/bbox/face_yolov8m.pt
-models/ultralytics/face_yolov8m.pt
-models/ultralytics/bbox/face_yolov8n.pt
-```
+### ④ 采样合成与输出
+保存路径前缀（默认 `AICG3D-CSR/人物场景替换`）、封装格式、编码器、导出质量、编码预设、**采样实时预览**、是否保存、分块解码与各分块参数。
+节点上同样有**进度条**：准备 → 采样 x/y 步（百分比 + 已用 + 预计剩余）→ 画面解码 → 音轨解码 → 保存，最后一行日志给出总耗时。
+**采样实时预览**（默认开）：采样过程中节点下方用**单张大画面循环播放**当前生成的画面——视频式实时预览，约每 1.2 秒推 10 帧小样按 ~6fps 循环，左上角角标显示当前步数（第 x/y 步），不再是原来那条又小又占地方的多帧横条。预览要用 VAE 解码中间结果，会略微增加耗时与显存；显存紧张或追求速度可关闭。预览出错会自动停用，不影响正常出片。
+**分段替换**（节点②「替换分段数」>1 时自动生效）：逐段采样、逐段解码，然后把所有段的画面按帧序拼接、音轨按采样点拼接，**无缝合并成一个成片**。各段按精确帧数切分、首尾无缝覆盖全段（结尾不再留没替换的零头）。
+**分段纪律（重要）**：① 15 秒内（≤362 帧）直接单段生成，不要分段；② 每段必须 ≥124 帧（5.2 秒训练下限），分段数超出会**自动下调**并在控制台提示——每段 56 帧那种碎分段，衔接帧一结束就会漂回原人物，这是"段间人物回跳/画面拼凑"的第一大原因；③ 分段模式下采样步数低于 8 会**自动提升到 8**（质量保护，控制台有提示），替换 LoRA 之外不要叠 flex/风格类 LoRA。
+**替换强度模板锁**（自动模板内置，移植自旧版 CSR 并加固）：身份锁（原人物彻底删除+参考图永远优先）、人数锁（N 换 N，不合并/不漏换）、场景锁（场景图是唯一强制环境来源，原场景的墙/地板/家具/材质必须整体删除，换人与换景是同时强制的编辑）、首帧服从锁（生成的第一帧就必须已完成替换，不许出现原人物或原背景）。
+**提示词格式**（节点③「提示词格式」选项，同种子 A/B 实测结论）：① **六段式**（默认，Viggle-Remake PROMPTING.md 规范：subject_definitions / summary / retention_analysis / detailed_description / overall_soundscape / non_diegetic_music，指令最系统）——**必须 ≥16 步**，实测 8 步时开头第一秒会保留原人物（节点④会自动提升并提示）；② **平铺**（早期版本同款结构）——8 步即可从第 0 帧完成替换，速度最快。两种格式都内置身份锁（原人物彻底删除+参考图永远优先）、人数锁（N 换 N）、场景锁（场景图是唯一强制环境来源，原场景必须整体删除）、首帧服从锁（第一帧就必须已完成替换）。想快：平铺+8 步；求稳：六段式+16 步。
+**段间衔接（防漂移）**（借鉴旧版 CSR 的两层一致性方案）：① 生成期——每段参考视频向前多取「分段衔接帧」（默认 22，即一个完整 H3 引导片段）的上下文，并把**上一段生成结果的尾帧经 AddGuide 钉进本段开头**（每一处边界都会注入，仅当**原视频相邻帧**判定该边界是原片自身的硬切时才跳过，尊重原片剪辑），从源头锁定段间的人物位置、背景与曝光；② 合并期——`SequenceSeamMatcher` 逐段做全段亮度锁定（±0.04）、开场调色匹配（前 12 帧低频色彩向后段尾帧靠拢）、开场亮度渐变与运动桥接，控制台会打印每处接缝的修复记录（是否跳过修复同样只由原片相邻帧判定，两段生成结果不同恰恰是要修复的对象）。各段使用同一种子（噪声模式一致），段间风格更稳。衔接帧设 0 可完全关闭（回到各段独立模式）。
+**RelayVSR 放大**（默认关）：打开「RelayVSR 放大」开关 → 选择模型（`reayvsr\relayvsr_x2…` = 2 倍、`relayvsr_x4…` = 4 倍，配套 x2/x4 VAE 自动匹配）→ 合并后的画面先超分放大，再保存输出。关掉开关就直接保存。放大模型按需加载，加载前会自动释放 H3 模型显存；「RelayVSR 细节强度」(高级) 调低可减弱锐化感。
+输出是原生 VIDEO（画布上可直接看片）+ 保存路径字符串，自己写盘，所以不需要第五个保存节点。
 
-## Recommended First Run
+### ⑤ 场景合成器（换景兜底，强烈推荐接上）
+**为什么需要它**：H3 Ref2VA 的 `<Video 1>` 参考携带完整外观含环境，124 帧原环境 token 会碾压单张场景图——同种子五组实测证明，**单次生成无法可靠地把场景换成上传的场景图**（人物能换、场景漂回原房间，只换场景模式同样受限）。所以换景走**两步走**：④ 先生成"人物正确"的成片（保持人物/姿态/机位原样），⑤ 再用节点⑤把背景**逐帧抠像后合成**到场景图上——场景 100% 是你的图，人物完全保留。
 
-- Short edge `480`
-- A target window around `5–10` seconds
-- `er_sde` + `beta`
-- 8 steps with Turbo LoRA
-- Character Swap LoRA `1.0` for a single character
-- Source reference scale `1.0`
-- Face anchor off first, then try it if a single character is not being replaced
-- Keep `resume_completed` enabled
+**接线**：`④ 成片(VIDEO)` → `⑤ 前景成片`；`场景图(IMAGE)`（或 LoadImage）→ `⑤ 场景图`。节点内部完成：逐帧抠像 → 时序平滑 → 场景图 cover 裁切 → 人物缩放/定位 → 接触阴影 + 光晕融合 → 合成并写盘，输出 VIDEO（可直接预览/续接）+ 保存路径。
 
-Use `test_seconds` in `MiniMax H3 Aicg 视频裁剪` while checking the pipeline before processing the entire video.
+**参数说明**：
+- **抠像模型**：默认 `BiRefNet-RMBG2.0(高精度·推荐)`（模型已缓存在 `models/RMBG/RMBG-2.0/`，特写/发丝边缘最稳）；`u2net_human_seg` 更快但人脸怼满画面时边缘易残留；isnet 系首次使用自动下载（约 170MB）。
+- **人物缩放 / 水平位置 / 底部锚点**：人物在场景中的大小与站位（默认 1.0 / 0.5 / 1.0 即贴底居中，与原片机位一致）。
+- **边缘羽化**（默认 1.5px）：抠像边缘柔化。
+- **光晕融合**（默认 0.25）：人物边缘向场景渗入一层柔光，消除"贴纸感"。
+- **接触阴影**（默认 0.3）：人物脚下压出椭圆软阴影，落地感。
+- **时序平滑**（默认 3，奇数窗）：遮罩逐帧中值滤波，抑制边缘闪烁；设 1 关闭。
+- **保留音轨**（默认开）：音轨原样直通（真实链路已验证 aac 无损传递）。
 
-## Segment Rules
+**实测数据**：124 帧 / 736×416 约 35 秒（BiRefNet，RTX 5070 Ti）；505 帧 / 1280×720 约 2 分 40 秒。宽景镜头效果最佳；人脸怼满整屏的特写镜头本身几乎没有背景可换，属正常现象。
 
-- Set the target duration, then use the position slider to move that window anywhere in the source video.
-- The target window may start after `0` and may end before the video end.
-- Inside the target window, every next sub-segment starts exactly where the previous one ends.
-- Do not put overlaps or gaps in the UI. The node internally reads context frames and then excludes them from the output range.
-- The editor provides quick 5/10/15-second targets, arbitrary duration input, a move slider, `按3.75秒`, equal division and add/remove controls.
+> H3 用 BasicGuider：**没有 negative、没有 CFG**，界面上找不到这两个是正常的。
 
-## Seam Handling
-The old combined `MiniMax H3 Aicg资源库（旧版合并）` node remains registered for compatibility with the previous single-node workflow. New work should use the split video-crop and resource-library nodes.
+---
 
+## 3. 底模是怎么选出来的（16GB RTX 5070 Ti）
 
-Seams are controlled at four levels:
+默认 `MiniMax\DasiwaMinimaxH3_V4_int8文戏  对话  情绪特写  中等动态叙事.safetensors`（20.97GB），三条理由：
 
-1. The next segment uses the saved tail of the previous segment as sampling context.
-2. An optional short boundary blend smooths the first few generated frames before export.
-3. `CSR ④` locks the exposure baseline across segments, matches only the opening low-frequency lighting, and writes a per-seam diagnostic record. The bounded correction targets H3's one- or two-frame brightness flash while preserving local contrast and intentional lighting changes.
-4. The repaired frames are streamed into one fixed-CFR 24 fps encode, the exact frame count is verified, and the independently extracted audio is muxed only after the complete video timeline is built.
+1. **Ref2VA / Ref2VA-Hybrid 血统**：替换的本质是“参考视频 + 参考图 → 新视频”，只有 ref2va 血统能吃参考视频（fl2va 不接受参考视频，替换会退化成重画）。
+2. **int8 量化刚好放得进 16GB**（`minimax_h3_ref2va_bf16` 会直接爆显存）。
+3. 强项是文戏、对话、情绪特写，正是人物替换最常见的画面，身份漂移最少。
 
-A structural hard-cut guard skips spatial mixing when the adjacent segments belong to different shots. `CSR ④` also has a `跨段曝光锁定` switch: leave it on for normal shots and turn it off only when an intentional exposure jump must remain untouched. The repair cannot guarantee identical identity or motion when the generative model itself fails at a cut; those remain model-quality variables.
+备选（都在你机器上验证存在）：
 
-## Multiple People
+| 想做的事 | 换成 |
+|---|---|
+| 更强的人物一致性 / 动作搬运 | `MiniMax\minimax_h3_ref2va_viggle_pruned_int8_convrot.safetensors` |
+| 高动态动作、打斗、特效 | `MiniMax\Minimax-h3_Singularity_ref2va_v2_int8高动态动作特效.safetensors`（34GB，慢、吃内存） |
+| 审查宽松内容 | `MiniMax\Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_int8_convrot_pruned参考一致性.safetensors` |
+| 极限速度 | `MiniMax\minimax_h3_ref2va_hyperflow_flash_int8_convrot.safetensors`（配它自己的 T8 流程） |
+| 只做首帧/文生视频 | `MiniMax\minimax_h3_fl2va_int8_convrot.safetensors`（不接参考视频） |
 
-The resource library exposes two replacement-object slots by default and can expand to seven. Background and reference/first-frame cards occupy the remaining two image slots, so a full library remains exactly within H3's nine-image limit. More references still increase VRAM use, sampling time and identity competition; the most reliable route for many people is to split them across sequential `CSR ③` passes.
+> **兼容性建议，不是插件限制**：插件不会按文件名过滤或封锁底模与 LoRA。`models\diffusion_models` 和 `models\loras` 中的文件都会完整出现在下拉框，你可以换用自己验证过效果更好的 H3 底模和 LoRA。Ref2VA 底模配 Ref2VA LoRA 通常更稳，混搭时替换效果与稳定性由模型兼容性决定。
 
-## Open-Source Compatibility
+文本编码器是唯一必须满足 H3 条件编码结构的模型：需要 Qwen3-VL-32B 截断到 50 层，并带 DeepStack 视觉层。推荐 `qwen3vl_32b_minimax_h3_nvfp4_awq`（15.7GB）或 `qwen3vl_32b_minimax_h3_int8_convrot`。普通 Qwen3-VL 8B、H3 视频 VAE 不能用于这个输入。节点①会在加载前只读 safetensors header 检查结构，选错时自动切换到结构合法的 H3 文本编码器并打印提示。视频 VAE 只有 `minimax_h3_lynnreal_light_vae_int8_convrot` 能被 VAELoader 正常载入，音频 VAE 用 `minimax_h3_audio_vae_fp32`。
 
+---
 
-- Every public node class starts with `CSR`; no class name is shared with the original AICG3D plugin.
-- All frontend extensions use the `AICG3D.CSR.*` namespace and only wrap the lifecycle methods of their own node types.
-- Every HTTP route uses the `/aicg3d_csr/` namespace; the video-info and prompt-optimizer routes do not reuse the original AICG3D endpoints.
-- Uploaded media paths are restricted to ComfyUI `input`, `output`, and `temp` directories.
-- No global ComfyUI node, sampler, attention backend, or canvas behavior is patched.
-- The optional acceleration bridge only passes a user-connected `MODEL` back into the CSR bundle; it does not import or hard-code third-party acceleration plugins.
-- Legacy canvas mode and Nodes 2.0 both receive the measured DOM-widget height. The resource library and video-crop nodes no longer leak content outside their node bodies when Nodes 2.0 is disabled.
-- `Pillow`, `numpy` and `filelock` are declared consistently in `pyproject.toml` and `requirements.txt`.
-- The optional 3D latent upscaler helper is bundled from the MIT-licensed MiniMax H3 Easy project, with attribution in `THIRD_PARTY_NOTICES.md`.
+## 4. LoRA 是怎么搭配的
 
-## Outputs
+| 槽位 | LoRA | 强度 | 为什么 |
+|---|---|---|---|
+| LoRA 1 | `minimax\minimax_h3_turbo_v4_step600_ema_DasiwaREF2VAHybridV1_0_curveproj1025_compat_v001.safetensors` | 1.0 | 名字里就写着 Dasiwa REF2VA Hybrid，与默认底模同族；挂上才能 8 步出片 |
+| LoRA 2 | `minimax\h3_character_swap_v1.5角色替换.safetensors` | 1.0 | 主替换引擎，ref2va 训练；v1.5 比 v1.0_r64、pro4500 更稳、残留更少 |
+| LoRA 3 | `minimax\Motion_Repair_V2.safetensors` | 0.6 | 补替换后的动作衔接与闪烁；满权重会糊细节，所以 0.6 |
+| LoRA 4 | 空 | — | 按下面补一个 |
 
-Each run writes to:
+LoRA 4 建议（别贪多）：`minimax_h3_style_transfer_v1.0_r64`（场景风格统一 0.6~0.8）、`h3-realism-people…r34l1sm`（照片级真人，**触发词 `r34l1sm` 写进节点③“补充提示词”**）、`minimax_h3_facial-realism-closeup-cp2000`（面部特写皮肤）、`minimax_h3_head_swap_v1.0_r32`（只换头，此时把 LoRA 2 降到 0.6）、`minimax_h3_motion_adapter_pilot_r16`（动作更利落，0.4~0.6）。
 
-```text
-ComfyUI/output/AICG3D-CSR/job_<digest>/
-source_<digest>/
-  source_audio.wav
-  normalized.mp4
-  plan.json
-job_<digest>/
-  second_pass/
-    job_<second_digest>/segments/
-      segment_00000.mp4
-      segment_00000.json
-  segments/
-    segment_00000.mp4
-    segment_00000.json
-    segment_00001.mp4
-    segment_00001.json
-  progress.json
-  run_report.json
-  second_pass_report.json
-  merge_report.json
-  final_seamless.mp4
-```
+两个旧版替换 LoRA（v1.0_r64、pro4500）**不要和 v1.5 叠用**。不挂 turbo 时把采样步数调到 20~30，sigma 偏移保持 12 / 3。
 
-## Validation
+---
 
-```powershell
-python -m unittest discover -s tests -v
-node --check web/csr_model_loader.js
-node --check web/csr_video_crop.js
-node --check web/csr_media_assets.js
-node --check web/csr_media_library.js
-node --check web/csr_segment_preview.js
-node --check web/csr_second_pass.js
-```
+## 5. 三条硬规则
 
-The reference workflow is not modified or copied into this plugin.
+1. **帧数**：成片固定 24fps，节点②会把任意源帧率统一到 24fps 时间轴并按设定秒数精确裁齐；内部模型生成长度仍按 `n % 17 == 5` 向上补齐，训练区间 **124~362 帧（约 5.2~15 秒）**。参考视频不够长会自动缩短并在控制台提示。
+2. **分辨率**：宽高必须是 **32 的倍数**；736×416 是 16GB 的舒适区，更高清用 768×432 / 1024×576（更慢更吃显存，务必保持分块解码）。
+3. **参考素材**：参考视频要求 2~15 秒；九宫格图像的绑定顺序是**角色/物品图在前、场景图在后**，由「场景图槽位」（默认 `图像3`）决定哪格是场景，所以默认配置里 `<Picture 1..2>` 是图像1/图像2（角色/物品）、`<Picture 3>` 是图像3（场景）、`<Video 1>` 是参考视频（节点③的预览图会把这套对应关系写出来）。
+
+---
+
+## 6. 常见问题
+
+| 现象 | 处理 |
+|---|---|
+| 切换工作流标签回来后素材面板空了 | 新版扩展会把素材值存进节点属性快照，切回时自动恢复（配置后多次延迟重试 + 排队执行前兜底）；若旧节点仍未恢复，重建一个节点②即可 |
+| 参考图没有缩略图 / 没有九宫格 | web 扩展没生效：重启 ComfyUI，再 `Ctrl+R` 刷新；确认 `custom_nodes\comfyui-AICG3D-CSR\web\aicg3d_csr.js` 存在 |
+| 进度条不显示 | 同上；进度只在**真正执行到该节点时**才有数值，排队与载入模型阶段会显示“正在准备” |
+| 人几乎没换 / 衣服残留 | 确认 LoRA 2 是角色替换 LoRA 且强度 1.0；替换模式选对；角色图给 2 张（正脸 + 全身） |
+| 脸崩、每帧身份漂移 | 参考图尺寸改 `max`；换更高分辨率设定图；补面部写实 LoRA |
+| 节点③预览里某张参考图是纯白 | 该图带 alpha 透明通道（截图、部分导出 PNG）被刷成白底。已在 2026-11-29 版修复（合成方向写反），更新后完全重启 ComfyUI 即可；旧版临时绕过：把图另存为 JPG 再上传 |
+| 场景中途换回去（首帧对了后面漂） | 这是 ref2va 的时序漂移：参考视频的原环境每帧都在施压。① 保持 2026-11-29 版新模板（"只换环境、人物钉死"措辞）；② 「参考图尺寸」改 `max`；③ 采样步数 8→12；④ 换种子多抽几次；⑤ 底模换 `Minimax-h3_Singularity_ref2va_v2_int8高动态复杂特效` 对比 |
+| 动作姿势跟原片对不上 | ① 采样步数 8→12；② 不要开「引导帧」（它钉的是原画面，且和换场景冲突）；③ 检查参考视频时长别超过 15 秒（超出训练区间动作遵循度下降） |
+| 多人替换（视频里 2 人 + 2 张角色图 + 1 张场景图） | 自动模板会生成顺序映射：`person 1 -> <Picture 1>, person 2 -> <Picture 2>`，角色图按九宫格从左到右的顺序对应原片人物出场顺序。如果换反了，把两张角色图在九宫格里对调即可 |
+| 换人+换场景推荐参数 | 底模 Dasiwa V4 或 Singularity v2；LoRA：turbo_v4_step600@1.0 + character_swap_v1.5@1.0 + character_swap_pro4500@0.5（Motion_Repair@0.6 可留可去）；参考图尺寸 `max`（场景必换时）；步数 10~12；分辨率 480p~720p；引导帧关闭 |
+| H3 底模选型（本机已下载） | 日常人物替换：Dasiwa V4 int8（文戏/情绪，20GB）；场景大改/特效：Singularity ref2va v2 int8（31.7GB，显存压力大）；快速迭代：ref2va_hyperflow_flash int8（15.2GB，最快）；原版对齐：ref2va_bf16（61.7GB，需 48G+ 显存） |
+| 换物品（包、衣服、车） | 把物品图上传到九宫格任意空格子；「场景图槽位」别选到它；补充提示词里写清要保持什么 |
+| 闪烁、肢体断裂、拖影 | `Motion_Repair_V2` 升到 0.8；不挂 turbo 时步数升到 20~24 |
+| 爆显存 | 分块解码开、分块大小 256、时间分块帧数 32；分辨率降一档；音频处理选静音 |
+| RelayVSR 放大报错 | ① 模型在 `models\diffusion_models\reayvsr`，确认下拉框里选得到；② 配套 VAE 在 `models\vae\ae\relayvsr`（x2 模型配 x2 VAE、x4 配 x4，自动匹配）；③ 显存不够时降分辨率或改用 x2；④ 分段数别把每段压到 5 秒以下，否则段数多、放大也慢 |
+| 节点③报 `Cannot copy out of meta tensor` | 文本编码器选错了，不是底模或 LoRA 受限。H3 必须使用 `qwen3vl_32b_minimax_h3_*`；`sol\minimax_h3_sol_vae_*` 是视频 VAE，不能填在“文本编码器”。新版节点①会按结构自动回退 |
+| 没声音 / 口型不对 | 保留源音轨需要参考视频本身带音轨；重新生成音频 = 模型自己配音，口型可能对不上 |
+| 拖 JSON 进画布提示「无法在 xxx 中找到工作流」 | 十有八九是**插件刚改名/更新过，正在运行的 ComfyUI 里还没有这四个节点**。请**完全退出 ComfyUI 再启动**（只刷新页面不行），然后在左侧搜索里确认能搜到 `AICG3D-CSR/人物场景替换` 分类下的四个节点，再拖入。仍失败就按 `F12` 打开控制台看红色报错，把它发我。应急做法：手动新建这四个节点（搜中文名①②③④），自己连三根线即可。 |
+| 加载工作流提示节点缺失 | ComfyUI 需 ≥0.46；节点类型已改名为 `AICG3DModelStage / AICG3DMediaStage / AICG3DPromptStage / AICG3DSynthStage`，旧版 JSON 请改用新的工作流文件 |
+| 想批量换多段 | 用 `_API.json` 改参数批量提交，或整组复制四节点（每组仍是四节点一条线） |
+
+---
+
+## 7. 第一条片子建议这样跑
+
+节点①全默认；节点②：视频区点击上传参考视频、`裁切起点=0`、`替换时长=5.2`、`736×416`，图像1、图像2 传角色设定图，图像3 传场景图（默认场景槽位就是图像3）；节点③：`换人+换场景` + `自动模板` + `不使用引导帧` + `保留源音轨` + `8 步 / er_sde / beta` + 固定种子；节点④全默认。
+跑完先看节点③底部的绑定预览图对不对，再看片；不对就按 §6 调，别一上来就改 LoRA 强度。
+
+---
+
+## 8. 已经验证过什么
+
+- 四个节点改名后的 schema 定义、导入、注册全部通过；**所有输入都有中文显示名**（脚本自动检查，缺一个就报错）。
+- 工作流 JSON 结构校验通过：4 节点、3 根线、每对节点之间只有 1 根线、线型只有 `H3_ONEWIRE`（节点④另有 VIDEO / STRING 输出）、控件数量与 schema 完全一致。
+- 真实素材离线干跑通过：节点②读视频得到 124 帧、音轨裁切 5.2 秒；节点③把参考视频缩放到 736×416、参数与 `ref_video_audio_1` 配对正确、**成功生成节点③的绑定预览图**；节点④按 8 步收到 8 次采样回调、进度从 3% 推到 100%、mp4 导出正常（自检产物已删除）。
+- 前端扩展 JS 语法检查通过（`node --check`）。
+- **没有**做真机大模型采样跑测（要一次加载 20.97GB 底模 + 15.7GB 文本编码器）；第一次跑加载很慢是正常现象，进度条会显示“正在准备”。

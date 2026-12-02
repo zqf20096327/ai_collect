@@ -323,8 +323,8 @@ npm install -g @qwen-code/qwen-code@latest
 </details>
 
 <details>
-  <summary>Install in Codex CLI</summary>
-  1. Install Codex CLI.
+  <summary>Install in Codex (CLI and desktop app)</summary>
+  1. Install Codex CLI, or skip this step if you use the Codex desktop app.
 
 ```shell
 npm install -g @openai/codex
@@ -339,10 +339,13 @@ args=[
   "windows-mcp",
   "serve"
 ]
+startup_timeout_sec=60
 ```
 *Note: To run from source, replace the command with `uv` and args with `["--directory", "<path>", "run", "windows-mcp", "serve"]`.*
 
-  4. Restart Codex CLI.
+*Note: The Codex CLI, desktop app and IDE extension share this configuration, so one setup covers all of them. Codex waits only 10 seconds for a server to start by default, and the first `uvx` launch downloads dependencies, so keep `startup_timeout_sec`.*
+
+  4. Restart Codex CLI or the desktop app.
 </details>
 
 <details>
@@ -621,24 +624,28 @@ openssl req -x509 -newkey rsa:4096 \
 
 ### Tool description language
 
-The server instructions and tool descriptions follow the Windows display language when
-a translation for it ships with Windows-MCP, and stay in English otherwise. Window
-titles, buttons and other screen text always come from Windows in its own language.
+The server instructions, tool descriptions and the two on-screen prompts (the
+"AI is controlling this computer" notice and the takeover dialog) are in English by default.
+Set `language` to `auto` to follow the Windows display language when a translation for it
+ships with Windows-MCP, or to a tag such as `zh-CN`; anything not translated stays in English.
+Window titles, buttons and other screen text always come from Windows in its own language.
 
 ```toml
 [server]
-language = "auto"   # default: the Windows display language; or a tag such as "en" or "zh-CN"
+language = "auto"   # default is "en"; "auto" follows the Windows display language, or use a tag such as "zh-CN"
 ```
 
 Also available as the `WINDOWS_MCP_LANGUAGE` environment variable, the `--language` flag,
 and the "Tool Description Language" setting of the Claude Desktop extension. The flag wins
 over the variable, and the variable over `config.toml`; an empty variable counts as unset.
-Use `language = "en"` to keep English on a non-English system.
+English stays the default until the translations have been reviewed by native speakers (only Chinese has been so far).
 
 Translations live in `src/windows_mcp/language/`, one JSON file per language named by
 the language part of the tag (`en.json`, `zh.json`). Each file lists `variants`; a
-variant names the Windows tags it serves and holds `instructions` and `tools` (a tool's
-`description`, and `params` for parameter descriptions). `"*"` serves every tag of the
+variant names the Windows tags it serves and holds `instructions`, `tools` (a tool's
+`description`, and `params` for parameter descriptions) and, optionally, the on-screen
+prompts (the takeover notice and dialog; anything it leaves out stays in English).
+`"*"` serves every tag of the
 language that no variant lists, so `en.json` covers en-US, en-GB and the rest:
 
 ```json
@@ -880,7 +887,7 @@ sampling filters transient readings but cannot distinguish persistent query fail
 
 | Variable | Default | Description |
 |---|---|---|
-| `WINDOWS_MCP_LANGUAGE` | `auto` | Language of the tool descriptions and server instructions: `auto` follows the Windows display language, or a tag such as `en` or `zh-CN`. Missing translations fall back to English. Overrides `[server] language` in `config.toml`; `--language` overrides it, and an empty value counts as unset. Restart required. |
+| `WINDOWS_MCP_LANGUAGE` | `en` | Language of the tool descriptions, server instructions and on-screen prompts: `en` keeps English, `auto` follows the Windows display language, or use a tag such as `zh-CN`. Missing translations fall back to English. Overrides `[server] language` in `config.toml`; `--language` overrides it, and an empty value counts as unset. Restart required. |
 
 ### WatchDog
 

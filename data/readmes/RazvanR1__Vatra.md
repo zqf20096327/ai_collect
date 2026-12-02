@@ -1,10 +1,11 @@
 # 🔥 Vatra – the local brain for Home Assistant
 
 [![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FRazvanR1%2FVatra)
-![Version](https://img.shields.io/badge/version-2.10.0-blue)
+![Version](https://img.shields.io/badge/version-2.11.3-blue)
 ![Supports amd64](https://img.shields.io/badge/amd64-yes-green)
 ![Supports aarch64](https://img.shields.io/badge/aarch64-yes-green)
 ![Local only](https://img.shields.io/badge/cloud-none-success)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FRazvanR1%2FVatra%2Fstats%2Fbadge-installs.json)](https://analytics.home-assistant.io/addons)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/razvanr1)
 
@@ -107,8 +108,9 @@ minutes instead of weeks. Habits keep improving as more days accumulate.
 
 Talk to Jarvis from the Home Assistant app, a watch or a voice satellite:
 
-1. **HACS → ⋮ → Custom repositories** → add `https://github.com/RazvanR1/Vatra`, category **Integration**, and
-   download **Vatra (voice / Assist)**. Restart Home Assistant.
+1. In **HACS**, search for **Vatra** and download **Vatra (voice / Assist)** – it's in the default HACS list.
+   [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RazvanR1&repository=Vatra&category=integration)
+   Restart Home Assistant.
 2. **Settings → Devices & services**: *Vatra* is discovered by itself – press **Configure**.
 3. **Settings → Voice assistants** → your assistant → **Conversation agent: Vatra Jarvis**.
 

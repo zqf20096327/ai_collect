@@ -1,0 +1,64 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/icons/sign-dark.svg">
+    <img src="assets/icons/sign.svg" alt="Janus" width="160">
+  </picture>
+</p>
+
+<h1 align="center">Janus</h1>
+
+<p align="center">Desktop agent built on a rebuilt-frame context architecture: bounded context, lossless history, no compaction.</p>
+
+<p align="center"><b>English</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/rust-1.85%2B%20%C2%B7%20edition%202024-orange?style=flat-square&logo=rust" alt="Rust 1.85+, edition 2024">
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey?style=flat-square" alt="Platform: macOS | Windows | Linux">
+  <img src="https://img.shields.io/badge/GUI-egui%20%2F%20eframe%200.31-5c6bc0?style=flat-square" alt="GUI: egui / eframe 0.31">
+  <img src="https://img.shields.io/badge/version-1.0.1-green?style=flat-square" alt="Version 1.0.1">
+  <a href="https://linux.do"><img src="https://img.shields.io/badge/LINUX-DO-FFB003?style=flat-square&logo=data:image/svg%2bxml;base64,DQo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPjxwYXRoIGQ9Ik00Ni44Mi0uMDU1aDYuMjVxMjMuOTY5IDIuMDYyIDM4IDIxLjQyNmM1LjI1OCA3LjY3NiA4LjIxNSAxNi4xNTYgOC44NzUgMjUuNDV2Ni4yNXEtMi4wNjQgMjMuOTY4LTIxLjQzIDM4LTExLjUxMiA3Ljg4NS0yNS40NDUgOC44NzRoLTYuMjVxLTIzLjk3LTIuMDY0LTM4LjAwNC0yMS40M1EuOTcxIDY3LjA1Ni0uMDU0IDUzLjE4di02LjQ3M0MxLjM2MiAzMC43ODEgOC41MDMgMTguMTQ4IDIxLjM3IDguODE3IDI5LjA0NyAzLjU2MiAzNy41MjcuNjA0IDQ2LjgyMS0uMDU2IiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZWNlY2VjO2ZpbGwtb3BhY2l0eToxIi8+PHBhdGggZD0iTTQ3LjI2NiAyLjk1N3EyMi41My0uNjUgMzcuNzc3IDE1LjczOGE0OS43IDQ5LjcgMCAwIDEgNi44NjcgMTAuMTU3cS00MS45NjQuMjIyLTgzLjkzIDAgOS43NS0xOC42MTYgMzAuMDI0LTI0LjM4N2E2MSA2MSAwIDAgMSA5LjI2Mi0xLjUwOCIgc3R5bGU9InN0cm9rZTpub25lO2ZpbGwtcnVsZTpldmVub2RkO2ZpbGw6IzE5MTkxOTtmaWxsLW9wYWNpdHk6MSIvPjxwYXRoIGQ9Ik03Ljk4IDcwLjkyNmMyNy45NzctLjAzNSA1NS45NTQgMCA4My45My4xMTNRODMuNDI2IDg3LjQ3MyA2Ni4xMyA5NC4wODZxLTE4LjgxIDYuNTQ0LTM2LjgzMi0xLjg5OC0xNC4yMDMtNy4wOS0yMS4zMTctMjEuMjYyIiBzdHlsZT0ic3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZjlhZjAwO2ZpbGwtb3BhY2l0eToxIi8+PC9zdmc+" alt="LINUX DO"></a>
+</p>
+
+## Highlights
+
+- **Rebuilt, not appended**: the model never sees an ever-growing transcript. Before every call it gets a freshly assembled, bounded frame: the current request, the last two exchanges, an index of earlier requests, and this request's tool rounds.
+- **No compaction, nothing dropped**: earlier requests, replies and tool results are kept verbatim on your machine. When the frame would overflow, only the oldest rounds fold into one-line labels; no summary ever replaces the original.
+- **One `recall` reaches everything**: fetch the original by reference (`tool:N`, `request:N`, `request:N/tool:M`), or search the whole history line by line.
+- **Rules stated once stay in force**: earlier requests remain in the index nearly verbatim, so rules and preferences are not truncated or forgotten.
+- **Cache-friendly**: within a request the fold point only moves forward, keeping the prefix stable; with a per-conversation cache key, consecutive rounds hit the provider's prompt cache.
+
+## Install and build
+
+Installers for macOS, Windows and Linux are on the [Releases](https://github.com/1in0511/janus-ai/releases/latest) page.
+
+Run from source (Rust 1.85+):
+
+```sh
+cargo run --locked --bin janus
+```
+
+Build an installer (macOS `.dmg`, Windows `.msi`, Linux `.deb`):
+
+```sh
+cargo build --locked --release --bins -p janus
+python3 script/package_desktop.py
+```
+
+During development, point `JANUS_DATA_DIR` at a separate directory so your everyday data stays untouched:
+
+```sh
+JANUS_DATA_DIR=/tmp/janus-dev cargo run --locked --bin janus
+```
+
+## Data location
+
+Conversations, settings and API keys are stored locally in `state.sqlite3` (keys in plain text); attachments live in `attachments/` next to it:
+
+- macOS: `~/Library/Application Support/Janus`
+- Windows: `%LOCALAPPDATA%\Janus`
+- Linux: `$XDG_DATA_HOME/janus`
+
+## License
+
+[Apache License 2.0](LICENSE). Third-party notices are in [`NOTICE`](NOTICE).

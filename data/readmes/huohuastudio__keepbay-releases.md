@@ -164,3 +164,9 @@ sudo docker logs keepbay    # 日志中有首次设置的令牌
 ## 安全问题
 
 发现安全漏洞时，请不要提交公开的 Issue，请发邮件到 support@huohuastudio.com。
+
+## 许可协议
+
+Keepbay 依据[《Keepbay 软件许可协议》](https://huohuastudio.com/products/keepbay/license)授权使用。
+
+Copyright © 合肥市蜀山区火花网络科技工作室（Spark Studio）。保留所有权利。

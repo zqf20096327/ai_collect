@@ -20,10 +20,13 @@
 <a href="https://github.com/topics/mcp"><img src="assets/readme/tag-tools.svg" alt="tools: MCP · Skills"></a>
 <a href="https://github.com/topics/openai-compatible"><img src="assets/readme/tag-api.svg" alt="API: OpenAI-compatible"></a>
 <a href="https://github.com/topics/rsi"><img src="assets/readme/tag-rsi.svg" alt="research: RSI"></a>
+<img src="https://raw.githubusercontent.com/Master-Norna/yan/readme-contributions/assets/readme/downloads.svg" alt="累计下载与 Clone 次数" height="22">
 
 [下载](https://github.com/Master-Norna/yan/releases/latest) · [文档](docs/README.md) · [English](README.en.md)
 
 </div>
+
+## <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/seal-yan.svg"><img src="assets/readme/seal-yan.gif" width="56" height="56" align="middle" alt=""></picture> 言
 
 言将对话、研究、开发与任务执行置于同一环境。模型由用户选择，任务在本地目录中持续推进，执行过程与交付成果可查。对谈中绑定目录，即可带着已有上下文进入执行。
 
@@ -52,7 +55,7 @@
 </tr>
 </table>
 
-## <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/seal-capabilities.svg"><img src="assets/readme/seal-capabilities.gif" width="56" height="56" align="middle" alt=""></picture> 产品能力
+## <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/seal-yan.svg"><img src="assets/readme/seal-yan.gif" width="56" height="56" align="middle" alt=""></picture> 产品能力
 
 | 对话与创作 | 检索与研究 |
 | --- | --- |
@@ -119,7 +122,7 @@ npm start
 
 ## <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/seal-contributions.svg"><img src="assets/readme/seal-contributions.gif" width="56" height="56" align="middle" alt=""></picture> 开源贡献
 
-言在真实的开源协作中持续成长。以下为言参与的上游贡献。
+言在真实的开源协作中持续成长。以下为言参与的贡献。
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Master-Norna/yan/readme-contributions/assets/readme/contributions.svg" alt="开源贡献" width="100%">

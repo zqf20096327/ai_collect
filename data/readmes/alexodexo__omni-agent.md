@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-22d3ee?style=flat-square"></a>
-  <img alt="Version 1.3.0" src="https://img.shields.io/badge/Version-1.3.0-a78bfa?style=flat-square">
+  <img alt="Version 1.5.0" src="https://img.shields.io/badge/Version-1.5.0-a78bfa?style=flat-square">
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="Claude Code Plugin" src="https://img.shields.io/badge/Claude_Code-Plugin-d97757?style=flat-square">
   <img alt="Platforms" src="https://img.shields.io/badge/macOS_%C2%B7_Linux_%C2%B7_WSL-grey?style=flat-square">
@@ -32,8 +32,10 @@
 
 - **Parallel instead of sequential.** Research, comparison, a second opinion or a draft run in the background while your main Claude keeps working. When the run ends, you get a notification.
 - **The right model for the job.** Cheap and fast with DeepSeek, local and private with Ollama, EU-hosted with EUrouter, a second opinion from Codex or from another Claude account with its own quota.
-- **Claude decides on its own.** The subagent `omni-agent:worker` is described so that Claude calls it by itself, also inside a `/goal`. Claude never picks a third-party provider without asking.
-- **Built to be safe.** Clean environment per run, only the one key it needs, no shell by default, a secrets block in review. Keys live in a file with mode 600 and never pass through the chat.
+- **Full agents, like subagents.** A run has the shell and every CLI, your MCP servers, skills, hooks and CLAUDE.md. Say "Omni hpos" and Claude starts it, several in parallel, next to normal subagents.
+- **Survives the network.** A hung run is continued in the same session, `omni-agent continue` picks up stopped runs, runs on a remote host keep going while your Wi-Fi switches.
+- **Images from your ChatGPT subscription.** `omni-agent image "…"` uses the ChatGPT image model through the Codex sign-in, no API key.
+- **Keys stay safe.** Only the one key a run needs, a secrets block in review, keys in a file with mode 600 that never passes through the chat.
 - **Zero dependencies.** Python standard library, one plugin, no server, no database.
 
 ## What it looks like
@@ -67,7 +69,11 @@ needs-work, one critical finding
 | **Delegation by itself** | The subagent `omni-agent:worker` takes on well-bounded subtasks; `/omni-agent:run` starts it on request |
 | **Background runs** | Detached processes, `status`, `result`, `cancel`, a notification at the end, assignment to the Claude session |
 | **Review with a second opinion** | Git diff to another model or account, fixed report schema, `adversarial-review` challenges the solution |
-| **Project mode** | The agent works in the real project folder, read-only or with `--write`, without commit or push |
+| **Full agent** | Shell, every CLI, your MCP servers, skills, hooks and CLAUDE.md; `--tools -shell` switches the shell off for one run |
+| **"Omni hpos" is enough** | A prompt hook gives Claude the exact command as soon as you name Omni-Agent; normal subagents stay available |
+| **Project mode** | The agent works in the real project folder, read-only or with `--write` (tests, builds, commits when the task says so) |
+| **Continue** | `omni-agent continue RUN` picks up a stopped, failed or hung run in the same session; a hung run continues by itself |
+| **Images** | `omni-agent image "…"`: ChatGPT image model through the Codex sign-in, billed to the subscription |
 | **Review gate** | Optional (off): a second model checks unreviewed changes before a session ends |
 | **Any number of Claude accounts** | Each with a name, a key and its own quota, with a usage display (`/omni-agent:accounts`) |
 | **Swappable agent CLI** | Claude Code, opencode, codex, dsh. Omni-Agent checks which CLI fits which provider |
@@ -142,11 +148,20 @@ These files in the plugin define **how** Claude deals with Omni-Agent (there is 
 | `skills/omni-agent-runtime` | Internal contract of the subagent: exact command syntax, wait loop, project mode |
 | `skills/omni-agent-task` | Internal guide for writing a task (goal, context, done criterion, limits) |
 | `skills/omni-agent-results` | Internal rules for passing results on (findings first, guesses marked, stop after a review, no invented substitute on errors) |
-| `hooks/hooks.json` | Assigns runs to a Claude session, cleans up on exit, optional review gate |
+| `skills/omni-agent-use` | How the main session starts runs itself (Bash in the background, one call per package), continues them and generates images |
+| `hooks/hooks.json` | Assigns runs to a Claude session; when your prompt names Omni-Agent or asks for an image, it adds the exact command for Claude; cleans up on exit; optional review gate |
 
 **Runs belong to the session.** `status`, `result`, `cancel` and the question "resume or start new?" refer first to runs of the current Claude session. When the session ends, its still-running runs are stopped (not on `/clear`); reports stay in place.
 
-**Project mode.** `--project` lets the agent work in the project folder (read-only; `--write` allows changes, without commit and push). This works with every provider; with third-party providers, the files read go to their data location. The report is the agent's final answer; no report file is left behind in the project.
+**Full agent.** A run is equal to a normal subagent: shell and every CLI on the machine, your MCP servers, skills, plugins, hooks and CLAUDE.md, no permission prompts. `--tools -shell` (or `-web_search`, `-write`) switches a tool off for one run. Third-party providers get everything except your MCP servers, because MCP results would go to them; `--mcp` adds them.
+
+**"Omni hpos".** When your prompt contains "Omni" or "Omni-Agent", a hook hands Claude the command card (your accounts, the exact syntax). Claude then starts one background Bash call per package and is notified at the end; the output ends with the report. Work you give to a normal subagent stays a normal subagent.
+
+**Continue after a break.** A run stores its session as soon as it starts. `omni-agent continue RUN` continues a stopped, crashed or hung run with its full history. A run without output for 45 minutes (`--stall`) counts as hung and continues by itself, at most twice. Claude runs retry API errors 20 times, so a switch from Wi-Fi to hotspot does not end them. No run starts with less than 1 GB free disk.
+
+**Images.** `omni-agent image "a red cube on white" --out cube.png [--input ref.png]` creates the image with the ChatGPT image model through your Codex sign-in, billed to the ChatGPT subscription. "Generate an image of …" in the chat is enough: the hook tells Claude the command.
+
+**Project mode.** `--project` lets the agent work in the project folder (read-only with shell for `git log` and the like; `--write` allows changes, tests and builds, commits only when the task says so). This works with every provider; with third-party providers, the files read go to their data location. The report is the agent's final answer; no report file is left behind in the project.
 
 **Review gate (off until you switch it on).** `/omni-agent:setup --review-gate on`: before a Claude session ends, the default account checks every new state of unreviewed changes and can hold the exit once. Without changes no model is called; the same diff is never checked twice, at most three blocks per session, and with secrets in the diff or on errors it lets the session through. This costs usage, and the diff leaves your machine.
 
@@ -163,6 +178,9 @@ omni-agent review --account fbs --base main --adversarial   # second opinion on 
 omni-agent run --background --account felipe --text "…"   # start detached, the run name comes back at once
 omni-agent wait --max 540                                 # wait for the run, then state or report
 omni-agent run --project --account fbs --text "Why does the login hang?"   # in the current project, read-only
+omni-agent run --account hpos --project ../wt-a --write --text "Build package A, run the tests, commit"
+omni-agent continue 20261201-1200-claude-hpos              # continue a stopped or hung run
+omni-agent image "a lighthouse at dusk, flat illustration" --out docs/lighthouse.png
 ```
 
 **Review:** `omni-agent review` sends the git diff (all changes against HEAD; with a clean working tree, the branch against the main branch; or `--base main`) to another model or account and returns a verdict (`approve` or `needs-work`), findings by severity with file, line and confidence, and next steps. `--adversarial` additionally challenges the chosen solution; free text after it sets the focus. The diff leaves your machine: `--preview` shows beforehand what would be sent. If the diff contains possible secrets or `.env` files, **nothing** is sent (only `--force` overrides this). Lock files and diffs over 400 KB are excluded. The reviewer changes nothing in the code; findings are hints, not truth.
@@ -186,7 +204,7 @@ deepseek         Balance 9.18 USD (topped up 9.18)
 | DeepSeek, Kimi, OpenRouter, EUrouter | Balance query of the provider | Balance with currency |
 | Ollama, Nvidia, custom providers | – | explicitly says "no query known" or "runs locally" |
 
-The key goes only to the provider it belongs to. Live tested: Claude accounts, Codex, DeepSeek, EUrouter (glm-5.3) and OpenRouter (glm-5.3-flash). Kimi is built from their documentation. With `--host mini` you query the accounts and logins on another machine.
+The key goes only to the provider it belongs to. Live tested: Claude accounts, Codex, DeepSeek, EUrouter (glm-5.3) and OpenRouter (deepseek-v4.1-flash). Kimi is built from their documentation. With `--host mini` you query the accounts and logins on another machine.
 
 ## Running on other machines
 
@@ -231,7 +249,7 @@ Keys live in `~/.omni-agent/env` (line `NAME=value`, mode 600) or in an environm
 | Provider | Format | Data location | Live tested | Key |
 |---|---|---|---|---|
 | **deepseek** | Anthropic | **China**, training intended | yes | `DEEPSEEK_API_KEY` |
-| **openrouter** | Anthropic | not documented | yes (glm-5.3-flash) | `OPENROUTER_API_KEY` |
+| **openrouter** | Anthropic | not documented | yes (deepseek-v4.1-flash) | `OPENROUTER_API_KEY` |
 | **kimi** | Anthropic | not documented | no | `MOONSHOT_API_KEY` |
 | **ollama** | Anthropic | **local**, stays on the machine | no | none |
 | **eurouter** | Anthropic and OpenAI | EU (per provider) | yes (glm-5.3) | `EUROUTER_API_KEY` |
@@ -246,8 +264,9 @@ Keys live in `~/.omni-agent/env` (line `NAME=value`, mode 600) or in an environm
 
 `--provider codex` uses **the login of the Codex CLI itself**, that is your ChatGPT account or your OpenAI key from `codex login`. Omni-Agent stores nothing for it. Requirement: `codex` is installed and logged in; `omni-agent doctor` shows it as logged in. If it does not find `codex` in the PATH, it looks in the ChatGPT app (`/Applications/ChatGPT.app/…/codex-cli`); with `OMNI_AGENT_CODEX=/path/to/codex` you set the location yourself.
 
-- **Only** the login applies, not your personal `config.toml` and your rules (`--ignore-user-config --ignore-rules`). You give model and effort: `--model small|default|strong` or a model name, `--effort low|medium|high`.
-- Codex runs in its sandbox (`workspace-write`): it writes only in the run folder, and shell commands have no network. Its shell is therefore always there and is listed in the tools line.
+- Your login and your `config.toml` (MCP servers, rules) apply like in a normal Codex session. You give model and effort: `--model small|default|strong` or a model name, `--effort low|medium|high`.
+- Codex runs in its sandbox: read-only in a project, `workspace-write` with network in the run folder. With `--project --write` it runs without sandbox like a Claude run, so tests, installs and commits work. Its shell is always there and is listed in the tools line.
+- `omni-agent image` uses the image tool of Codex: the ChatGPT image model, billed to your ChatGPT subscription.
 - Your Codex quota counts too. With `luna` (`--model small`) and `--effort low` it stays cheap.
 - Codex with a **third-party provider** (e.g. EUrouter over the Responses API) is built but not live tested.
 
@@ -296,12 +315,12 @@ Only needed if Claude Code should run against a pure OpenAI provider. Usually `-
 |---|---|
 | Clean environment (`env -i` plus the bare minimum) | Your login and your base URL do not leak into the third-party agent |
 | Only the one key needed | No other provider key reaches the run |
-| Claude runner: `--setting-sources project`, `--strict-mcp-config`, `dontAsk`, empty working folder. The session is stored (for `--resume`) and contains the task, never keys | No foreign hooks or MCP servers |
-| Codex runner: `--ignore-user-config --ignore-rules`, sandbox `workspace-write` | Your Codex settings and rules have no effect; writing only in the run folder |
+| Claude runner: your settings, skills, hooks and CLAUDE.md load like in a normal session, permissions are bypassed, switched-off tools are forbidden (`--disallowed-tools`). MCP servers only for Claude accounts, or with `--mcp` | A run can do what a subagent can; MCP data does not go to third-party providers unasked |
+| Codex runner: your config.toml (MCP, rules) loads; sandbox read-only in a project, `workspace-write` with network in the run folder, none with `--project --write` | Installs, web lookups and commits work like in a Claude run |
 | Review: block on secrets and `.env` in the diff, preview, size limit, read and write only | Nothing leaves that you have not seen |
-| Default **without shell** | Web search can return third-party text that steers the agent. `--tools +shell` only deliberately |
+| Shell **on by default**, like a subagent | The agent can run anything your user can, including reading files outside the project. Web content may try to steer it: give runs that only read the web `--tools -shell` |
 | Keys are redacted in `log.jsonl` and `error.log` | No key in the log |
-| Timeout (900 s) and turn limit | A hanging run is ended together with its child processes |
+| Timeout (4 h), turn limit (300) and stall guard (45 min without output) | A hanging run is ended together with its child processes and continued once in the same session |
 
 A run is **done when `report.md` exists**. The exit code of the runner is only an additional signal. Omni-Agent exit codes: 0 done, 1 error in the run, 2 configuration, 3 endpoint unreachable, 124 timeout.
 

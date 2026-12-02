@@ -6,6 +6,7 @@
 
 > **The Full-Stack Mobile & Remote Companion for Google Antigravity AI Agent.**  
 > 随时随地，在 iPhone、iPhone Duo、iPad、Android 或手机浏览器上实时对话、审批决策、调度多智能体工作流，并掌握上下文水位与配额消耗。  
+> 🔒 **本机官方直连 · 零凭据提取**：本地 Go 网关通过官方本地 **ConnectRPC** 协议直连你电脑上运行的正版 Antigravity，**绝不提取 Google OAuth 凭据、非第三方 API 转发**；远程链路强制 `mgy-e2ee-v1` 零知识端到端加密，可选多账号备用额度仅按需懒加载、不后台轮询。  
 > 
 > *代码仓库保持为 `antigravity-mobile`，产品对外正式品牌命名为 **Multigravity**，全局命令行工具为 **`mgy`**。*
 
@@ -60,7 +61,7 @@ irm https://ghfast.top/https://raw.githubusercontent.com/GHSaiMo/antigravity-mob
 
 **让 AI Agent 帮你自动安装（Antigravity / Claude Code / Cursor / Codex）：**
 ```text
-Read https://multigravity.app/install.md and install & start Multigravity (mgy) on this machine for me.
+Read https://multigravity.app/install.md, install Multigravity (mgy) as a background service on this machine, and show me the pairing QR code or link.
 ```
 <sub>也可直接使用仓库内置 Skill：[`skills/multigravity-setup/SKILL.md`](skills/multigravity-setup/SKILL.md)</sub>
 
@@ -205,7 +206,7 @@ mgy help             # 查看完整命令与启动参数
 
 - **默认配置目录**：`~/.multigravity/.env`（自动兼容迁移旧版 `~/.antigravity-mobile/`）。
 - **核心环境变量**：`MULTIGRAVITY_PORT` (`58900`)、`CF_TUNNEL_ENABLED` (`1`)、`APNS_ENABLED` (`1`)、`MGY_PREVENT_SLEEP` (`1` 任务期按需防休眠)、`MGY_LANG` (`zh` / `zh-Hant` / `en` / `ja` 自适应)、`MULTIGRAVITY_LOG_LEVEL` (`info`)。
-- **进阶文档**：完整目录见 [文档中心](docs/README.md)——含 [自建中继节点（BYO-Relay）配置指南](docs/self_hosted_relay_guide.md)、[IPv6 直连配置指南](docs/ipv6_direct_guide.md)、[多机聚合 Hub 接入指南](docs/hub_guide.md)、[安装与运维指南](docs/installation_and_testing_guide.md)、[iOS 本地构建指南](docs/ios_build_guide.md) 与 [language_server RPC 说明](docs/ls_rpc_integration_notes.md)。
+- **进阶文档**：完整目录见 [文档中心](docs/README.md)——含 [Antigravity CLI (`agy`) 接入与排查指南](docs/agy_cli_guide.md)、[自建中继节点（BYO-Relay）配置指南](docs/self_hosted_relay_guide.md)、[IPv6 直连配置指南](docs/ipv6_direct_guide.md)、[多机聚合 Hub 接入指南](docs/hub_guide.md)、[安装与运维指南](docs/installation_and_testing_guide.md)、[iOS 本地构建指南](docs/ios_build_guide.md) 与 [language_server RPC 说明](docs/ls_rpc_integration_notes.md)。
 
 <details>
 <summary>🗑️ 彻底卸载网关与清理配置</summary>

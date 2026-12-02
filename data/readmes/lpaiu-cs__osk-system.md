@@ -29,6 +29,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/GETTING-STARTED.md">Getting started</a> ·
   <a href="#how-knowledge-grows">How it grows</a> ·
+  <a href="#benchmarks-and-measured-evidence">Benchmarks</a> ·
   <a href="docs/SETUP.md">Setup guide</a> ·
   <a href="#governance">Design &amp; governance</a>
 </p>
@@ -76,9 +77,9 @@ The constitution defines the system in its first sentence:
 
 | What you need | How osk-system does it |
 |---|---|
-| Context that carries into the next conversation | Each session starts with the project's shared memory loaded; the agent searches and reads nodes as needed |
+| Context that carries into the next conversation | Each session starts with the project's shared memory and an adaptive knowledge map (MOC); the agent searches and reads nodes as needed |
 | Knowledge that grows instead of scattering | The same claim updates its existing node; new knowledge grows by connecting to what is already there |
-| Recall you can trace | From a node to its source nodes and to specific conversation rounds |
+| Recall you can trace | From a node to its source nodes and to specific conversation rounds, via lexical BM25 or opt-in local hybrid semantic search |
 | Memory people can read and edit | Local Markdown files, an Obsidian graph, and optional Git synchronization |
 
 ## How knowledge grows
@@ -96,7 +97,7 @@ hooks prompt it.
    which it holds in context, together with the shared memory and distills what
    will last into nodes. It cites only the turns a node needs as evidence: the
    engine copies your words from the transcript into `_cited/`, and the node's
-   `derived-from` points to that round. A conversation that ends before its
+   `# 관측` (observation) section points to that round. A conversation that ends before its
    review is picked up later by the batch growth run, which reads only its
    unreviewed turns from the transcript on this device.
 3. **Connect and organize.** A node about the same claim is updated, not
@@ -104,8 +105,9 @@ hooks prompt it.
    afterwards and splits into branches as the topic grows. Knowledge used beyond
    one project is distilled again into Domain (by a scheduled run or on request).
 4. **Recall.** When the next session starts, the project's shared memory (scope
-   memory) is loaded into context, and the agent searches and reads nodes and
-   their evidence.
+   memory) and an adaptive knowledge map (MOC) are loaded into context, and the
+   agent searches (lexical BM25, or hybrid with opt-in local `bge-m3` vectors)
+   and reads nodes and their evidence.
 5. **Recheck.** When evidence changes, the nodes that cite it become recheck
    candidates, and the effect spreads along the citations.
 
@@ -155,10 +157,15 @@ not knowledge the system organizes.
 
 ## The stack
 
-A Python engine exposes MCP tools over stdio, stores knowledge in Markdown,
-and retrieves it with BM25. Obsidian is an optional way to explore the graph;
-Git synchronization is opt-in. Capture and periodic-review adapters currently
-support **Codex, Claude Code, Kiro and Antigravity**. See the
+A Python engine exposes 13 MCP tools over stdio and stores knowledge in plain
+Markdown files. Retrieval uses **character-bigram BM25** (weighted by recency,
+dependency centrality, and scope locality) by default, with **opt-in local
+hybrid semantic search** (`osk search-index` via local Ollama `bge-m3:latest`,
+1024-dim vectors cached in `.osk/search-vectors.sqlite3`, RRF fusion with a
+`0.42` cosine floor and automatic lexical fallback — zero external API calls).
+Obsidian is an optional way to explore the graph; Git synchronization is opt-in.
+Capture and periodic-review adapters currently support **Codex, Claude Code,
+Kiro and Antigravity**. See the
 [runtime dependencies](_governance/_engine/requirements.txt).
 
 ## Quick start
@@ -194,7 +201,7 @@ release tag rather than `main` (newer tags are on the
 [releases page](https://github.com/lpaiu-cs/osk-system/releases)):
 
 ```bash
-git clone --branch v6.1.5 https://github.com/lpaiu-cs/osk-system.git my-osk-vault
+git clone --branch v6.2.0 https://github.com/lpaiu-cs/osk-system.git my-osk-vault
 cd my-osk-vault
 git switch -c main
 python _governance/_engine/scripts/setup.py --interactive
@@ -254,18 +261,18 @@ PYTHONPATH=_governance/_engine .venv/bin/python -m osk.cli search "project decis
 ## Harness coverage
 
 Automatic capture and periodic integration currently have adapters for **Codex and
-Claude Code (Grade A)**, **Kiro (Grade B)**, and **Antigravity (Grade C)**.
-Subscription-backed background forks with KV-cache reuse are for Codex and Claude
-Code only; Kiro and Antigravity integrate in-session at turns 9 and 15. Antigravity
-is rated Grade C because it lacks cache-preserving background forks (in-session review
-adds latency to the active ~340k–470k context, while a cold side branch incurs ~64k–470k
-uncached input) and rejects spaced/special-character paths on Windows `cmd /c`.
+Claude Code (Grade A)**, and **Kiro and Antigravity (Grade B)**.
+KV-cache-preserving background subscription forks are for Codex and Claude Code only.
+Antigravity runs isolated fresh-session background conversation review via `agy` CLI in v6.2
+(without parent KV-cache inheritance, avoiding active-session context pollution) and falls back
+to in-session integration at turns 9 and 15 when `agy` is unavailable or fails version, source-model,
+or containment checks; it also has a Windows `cmd /c` path-quoting constraint. Kiro integrates in-session at turns 9 and 15.
 Being able to call MCP tools from another client does not mean session hooks or
 autonomous knowledge growth are connected.
 
 | Runtime conditions | Conversation review path |
 |---|---|
-| Supported hooks and subscription CLI; authentication and version checks pass | A background fork using the same harness and model after every **9 successful final-answer Stop events** |
+| Supported hooks and subscription CLI; authentication, version, and containment checks pass | A background review using the same harness and model after every **9 successful final-answer Stop events** (fork on Codex/Claude; isolated fresh session on Antigravity) |
 | CLI unavailable or unconfigured; login, subscription, version, or permission checks fail; Codex task directory is neither a Git worktree nor a trusted Codex project; the last two fork reviews did not finish (the fork is tried again a day later) | A **review warning** and in-session integration at **input turns 9 and 15** (UserPromptSubmit; PreInvocation on Antigravity) |
 | Harness without an adapter | No guarantee of automatic capture, counting, or fallback; integration and verification are still required |
 
@@ -298,6 +305,18 @@ execution, and failure fallbacks.
 
 </details>
 
+## Benchmarks and measured evidence
+
+Reproducible scripts and recorded measurements live in [benchmarks/README.md](benchmarks/README.md).
+All figures below are self-measured under stated scope limits:
+
+- **5-arm comparative memory benchmark** ([`benchmarks/compare_memory.py`](benchmarks/compare_memory.py), [`results/compare-memory-20261202.json`](benchmarks/results/compare-memory-20261202.json), 720 runs across Claude Code `sonnet-5-5` and Codex `gpt-5.6-sol`, 28 vs. 214 nodes, identical local `bge-m3:latest`): at 214 nodes, `basic-memory` (`1.0.0`), `osk-bm25`, and `osk-hybrid` all reached **36/36 (100%, 0 stale harm)** on both hosts vs. `33/36` for 200-line-capped `native`; on Claude at 214 nodes, `native` cost jumped 2.8× to `$4.05` (`$0.1226/pass`) while `osk-bm25` (`$1.89`, `$0.0525/pass`) and `osk-hybrid` (`$1.92`, `$0.0534/pass`, lowest tokens at `56,570 tok/pass`, `-22%` vs. `basic-memory`) led efficiency (at 28 nodes `native` was cheapest on Claude, and on Codex `small` `osk-bm25`/`osk-hybrid` missed `3`/`1` commit-ending runs when skipping `read_node`; Codex USD is unreported).
+- **Cross-lingual & paraphrase hybrid search** ([`benchmarks/search_paraphrase.py`](benchmarks/search_paraphrase.py), [`results/search-paraphrase-20261202.json`](benchmarks/results/search-paraphrase-20261202.json)): on the 26-node Korean harbor fixture, opt-in local `bge-m3` hybrid search lifted cross-lingual English queries from `0/2` (BM25) to `2/2` at rank 1 while keeping all `3/3` unrelated negative controls at `0` hits (warm MCP latency `35–92 ms`).
+- **Fixed-task surface baseline** ([`benchmarks/task_baseline.py`](benchmarks/task_baseline.py), [v6.1 milestones](docs/v6.1-milestones.md)): `20/21` completion across 7 fixed tasks (`15/15` write runs cited turns via `cite_round`; `24/26` on unprompted convention recall, dropping to `0/3` after 30 unrelated prelude turns when the agent stopped calling `search`).
+- **Live-vault shadow recall** ([`benchmarks/recall_shadow.py`](benchmarks/recall_shadow.py), 376 Claude Code transcripts, 2,431 nodes): agent-issued searches hit **69.4%** within top 8 (**60%** rank 1, **85%** top 3, **97%** top 300), vs. **25.0%** (`30.9%` with preceding reply) for raw user utterances on first-used nodes.
+- **Index latency** ([`docs/performance-index.md`](docs/performance-index.md), [`results/index-20260922.csv`](benchmarks/results/index-20260922.csv)): at 5,000 / 25,000 synthetic nodes, warm `read_node` takes `16.8 / 74.1 ms` and warm `search` takes `32.9 / 179.5 ms`; cold first-search BM25 build remains `1.97 / 14.70 s` per process.
+- **Not yet measured**: external standard benchmarks (LoCoMo, LongMemEval, MemDev-Bench), comparative benchmarks at 5,000+ nodes or against server-DB memory systems (Graphiti, Mem0) on a shared multi-month coding corpus, and long-term autonomous growth impact ([issue #19](https://github.com/lpaiu-cs/osk-system/issues/19), follow-up to closed [#20](https://github.com/lpaiu-cs/osk-system/issues/20)).
+
 ## Known limitations
 
 - **Folders outside Git share by name.** The session key is the repository
@@ -307,11 +326,14 @@ execution, and failure fallbacks.
   instead, so it neither receives nor writes the other's Scope memory. Folders
   outside Git, repositories without commits and shallow clones have no identity
   and still share by folder name.
-- **Background reviews inherit the source session's permissions.** A
+- **Codex and Claude fork reviews inherit the source session's permissions.** A
   subscription fork review runs unattended with the reviewed session's own
-  Claude Code permission mode, or Codex approval and sandbox policy. This is by
+  Claude Code permission mode, or Codex approval and sandbox policy (non-OSK
+  tool calls are blocked by `PreToolUse` hooks and post-hoc auditing). This is by
   design. The fork carries that conversation as its context, including any
-  untrusted text it contains.
+  untrusted text it contains. Antigravity `agy` background reviews run in an
+  isolated fresh session under `request-review` + a `PreToolUse` gate restricted
+  to OSK MCP tools.
 - **Node bodies are not secret-filtered.** This is by design. The secret filter
   covers cited records, Scope memory, and writes distilled from cited records.
   Keep secrets out of notes: they are committed and synchronized.
@@ -323,8 +345,12 @@ execution, and failure fallbacks.
   refuses such a path before writing anything; `--harness` connects the other
   hosts.
 - **Autonomous growth is experimental.** Its effect is still being measured
-  ([issue #20](https://github.com/lpaiu-cs/osk-system/issues/20)).
-- **The governing documents are in Korean only.**
+  ([issue #19](https://github.com/lpaiu-cs/osk-system/issues/19) and
+  [#178](https://github.com/lpaiu-cs/osk-system/issues/178); initial lever
+  measurement in closed [#20](https://github.com/lpaiu-cs/osk-system/issues/20)).
+- **The governing documents are in Korean only.** ([docs/FORMAT.md](docs/FORMAT.md)
+  provides an English non-normative commentary covering the on-disk layout, node
+  contract, ledgers, approval store, and MCP surface.)
 
 ## Governance
 
@@ -396,8 +422,14 @@ v6.0.0 adds no feature — it restructures the engine ([plan and record](docs/v6
 The tools and commands are unchanged; only scripts that call engine functions directly need a fix
 ([upgrading](docs/UPGRADING.md)). v6.1.0 cuts what the engine spends: write responses carry only what the
 call changed, and the organization review runs in the daily run and looks only at scopes with a signal
-([plan and counts](docs/v6.1-milestones.md)). What comes after — a measurement baseline, recall, cost, then
-simplification — is in the [v6 roadmap](docs/v6-roadmap.md) (in Korean).
+([plan and counts](docs/v6.1-milestones.md)). v6.2.0 adds opt-in local semantic search
+(`osk search-index`), an adaptive session-start knowledge map (MOC) and hub link previews,
+node and sub-cluster rename (`rename_node`, `move_cluster`) with semi-automatic hub link cleanup,
+engine-aligned observation dates, fork-copy deduplication, routine worker metrics, MCP surface
+ergonomics improvements, and Antigravity background conversation review via `agy` CLI
+([upgrading](docs/UPGRADING.md)). Remaining work — simplification and governance
+trimming, cross-project reuse, persistent lexical indexing, and external recall
+validation — is tracked in the [v6 roadmap](docs/v6-roadmap.md) (in Korean).
 
 ## License
 

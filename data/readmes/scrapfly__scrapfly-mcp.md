@@ -25,7 +25,7 @@
 |---|---|
 | **Remote server** | `https://mcp.scrapfly.io/mcp` (streamable HTTP, nothing to install) |
 | **Self-hosted** | Go binary (stdio or `-http`) or the Docker image of this repo, see Self-Hosted below |
-| **stdio-only clients** | `npx mcp-remote https://mcp.scrapfly.io/mcp` |
+| **stdio-only clients** | `npx mcp-remote https://mcp.scrapfly.io/mcp`, or from the release after 1.6.0 `npx -y scrapfly-mcp` (the same remote server over stdio: `SCRAPFLY_API_KEY` for an API key, else OAuth sign-in) |
 | **Authentication** | OAuth2 sign-in on the remote server, or a Scrapfly API key (`SCRAPFLY_API_KEY`, `Authorization: Bearer <key>`) |
 | **Hosted tools** | **65**: web scraping, account, Cloud Browser sessions, page interaction, WebMCP, credential vaults, alerts, monitoring, and documentation search. See the [MCP Cloud tool catalog](https://scrapfly.io/.well-known/mcp.json). |
 
@@ -111,6 +111,7 @@ Click one of the buttons below to install the MCP server in your preferred IDE:
 [![Install in VS Code Insiders](https://img.shields.io/badge/Install_in-VS_Code_Insiders-24bfa5?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=scrapfly&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.scrapfly.io%2Fmcp%22%7D&quality=insiders)
 [![Install in Visual Studio](https://img.shields.io/badge/Install_in-Visual_Studio-C16FDE?style=for-the-badge&logo=visualstudio&logoColor=white)](https://vs-open.link/mcp-install?%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.scrapfly.io%2Fmcp%22%7D)
 [![Install in Cursor](https://img.shields.io/badge/Install_in-Cursor-000000?style=for-the-badge&logoColor=white)](https://cursor.com/en/install-mcp?name=scrapfly&config=eyJuYW1lIjoic2NyYXBmbHkiLCJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vbWNwLnNjcmFwZmx5LmlvL21jcCJ9)
+[![Add to Kiro](https://img.shields.io/badge/Install_in-Kiro-7F43F6?style=for-the-badge&logoColor=white)](https://kiro.dev/launch/mcp/add?name=scrapfly&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.scrapfly.io%2Fmcp%22%7D)
 
 ---
 
@@ -590,6 +591,7 @@ Scrapfly MCP also works with AI frameworks and automation tools:
 
 - 📖 [Scrapfly Documentation](https://scrapfly.io/docs)
 - 📧 [Contact Support](https://scrapfly.io/docs/support)
+- 🔒 [Privacy Policy](https://scrapfly.io/privacy-policy)
 - 🌐 [Model Context Protocol](https://modelcontextprotocol.io)
 
 ---

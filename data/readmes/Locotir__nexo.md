@@ -6,13 +6,13 @@
 
 ### The coding agent that doesn't run out of context.
 
-**No compaction. No summaries. The whole history stays on disk.**
+**Fewer steps. A fraction of the tokens. Nothing summarized away.**
 
 <img src="docs/img/hero-tui.png" width="880" alt="A real nexo session, unedited, in a terminal window: deepseek/deepseek-flash runs the failing tests of a small invoice module, fixes two bugs in src/invoice.js (the diff is on screen) and replies with a table of each function, its bug and the fix. The status bar shows the context tokens and the session cost, 0.0020 dollars; the turn line shows 3 steps and a 93% cache hit">
 
 <sub>A real session, unedited: deepseek-flash runs the tests of a small invoice module, fixes the two bugs and answers with a table. 3 steps, 93% cache hit, $0.0020 for the whole session (<code>[ui] detail = "full"</code>).</sub>
 
-[**Install**](#install) · [**Proof**](#proof) · [**How it works**](#how-it-works) · [**Providers**](#providers) · [**Full guide**](nexo/README.md)
+[**Meet RACE**](#meet-race) · [**Install**](#install) · [**Proof**](#proof) · [**How it works**](#how-it-works) · [**Providers**](#providers) · [**Full guide**](nexo/README.md)
 
 [![CI](https://github.com/Locotir/nexo/actions/workflows/ci.yml/badge.svg)](https://github.com/Locotir/nexo/actions/workflows/ci.yml)
 [![Rust 1.89+](https://img.shields.io/badge/Rust-1.89%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
@@ -27,15 +27,30 @@
 curl -fsSL https://raw.githubusercontent.com/Locotir/nexo/main/install.sh | sh    # Linux and macOS; Windows and source below
 ```
 
-nexo is a terminal coding agent written in Rust, for any model provider. Its RACE (Relation-Aware Context Engine) keeps long sessions
-small without summaries: the whole history stays on disk, and the model is sent only what the next step needs.
+nexo is a terminal coding agent written in Rust, for any model provider. At its core is **RACE, the Relation Algorithm Context Engine**.
+Most agents drag their whole history into each call until the window fills, then squash it into a summary.
+RACE keeps the whole history on disk and sends the model a small, cache-friendly view with exactly what the next step needs.
+The result: work gets done in fewer steps, and your subscription or API credit goes 1.3x to 4.6x further.
 It runs as a full-screen TUI, headless for scripts and CI, or inside editors over the Agent Client Protocol (ACP).
 
 | | An agent that compacts | nexo |
 | --- | --- | --- |
 | The window fills up | a summary replaces the work | nothing is summarized, the history stays on disk |
 | The exact error line from early in the session | gone with the summary | comes back by itself when a step names it |
-| The provider's prompt cache | restarts after each compaction | keeps hitting: the view is rewritten only at an epoch |
+| The provider's prompt cache | restarts after each compaction | keeps hitting: the view is rewritten only when it pays |
+| Something you said an hour ago | buried, or contradicted by a tool | pinned, and any conflict is flagged |
+| Your quota | burns through it | 2.7x to 4.6x more work per dollar on Claude and Gemini |
+
+## Meet RACE
+
+<p align="center"><img src="docs/img/race-engine.svg" width="900" alt="How RACE works: the full history stays on disk; the engine squeezes logs, masks old tool output into stubs that can be recalled by id, remembers files, facts, conflicts and open failures, and rewrites the cached prefix only when it pays. The model sees a locked first message, a byte-stable cached prefix and one fresh tail with the evidence for this step. 11 steps against 24 to 28, 6x smaller peak context, 3.2x more Claude and 4.6x more Gemini per dollar, zero summaries."></p>
+
+1. **Squeeze.** Build logs and test output are folded the moment they arrive. Repeated lines collapse, nothing is guessed or paraphrased.
+2. **Mask.** Once a tool result is old, the model sees a one-line stub with its id, size and path. One `recall` brings back every byte.
+3. **Remember.** RACE tracks the files you are editing, the facts you stated, and the failures still open. When a tool contradicts you, the model sees a `[CONFLICT]` line instead of silently picking one.
+4. **Pay-off gate.** Rewriting the prompt breaks the provider's cache, so RACE only does it when the savings beat the rewrite at your provider's real prices. On Gemini, where cached tokens still cost a quarter of the price, it trims hard. On DeepSeek and Codex, where cached reads are almost free, it mostly leaves the cache alone.
+
+Each call then gets one fresh tail at the very end: the exact lines from hidden history that this step needs, quoted word for word. The prefix in front of it stays byte-identical, so the cache keeps hitting at 90% and up.
 
 ## Install
 
@@ -78,12 +93,35 @@ nexo --provider ollama --model qwen3:8b       # no key: a local model. --provide
 The status bar shows context use and cost, and you can click it. The screen stays quiet by default;
 `[ui] detail = "full"` brings back every figure and key hint. Each session reopens on its own provider and model.
 Pick a policy in `~/.nexo/config.toml`: `[context] policy = "race"` (`auto | plain | compact | race`).
+`[ui] tab_progress = "auto" | true | false` shows the turn (and the to-do count) as progress in the terminal tab or taskbar (OSC 9;4; auto: Windows Terminal, WezTerm, Ghostty 1.2+, iTerm2 3.6.6+, ConEmu). Shift+Enter is a new line where the terminal speaks the kitty keyboard protocol.
 
 ## Proof
 
-<a href="#proof"><img src="docs/img/hero.svg" width="880" alt="Measured on the same model, 2026-11-10. Against Claude Code, 5 tasks, 3 runs each: 40% fewer tokens (3.65M against 6.04M), every task completed (100% of runs against 93%), lower cost in every run (2.48 dollars against 3.97 in total). Against Codex CLI, one 10-turn session, one run: 41% fewer input tokens (3.86M against 6.53M), 0 compactions, 27 calls against 42; Codex CLI compacted twice and did not solve it"></a>
+<p align="center"><a href="#proof"><img src="docs/img/hero.svg" width="900" alt="Proof summary: RACE engine replay (2026-11-30, 8bedf33) achieves 3.15x Claude 5m quota, 4.65x Gemini quota, 11 steps against 24 to 28 on a 20k window, and 42k peak context against 249k plain. Live runs on the same model (2026-11-10, bf57ed4): 40% fewer tokens and 100% completion against Claude Code; 41% fewer input tokens and 0 compactions against Codex CLI."></a></p>
 
-Same model, same tasks. Each chart has its date, and what it does not show is one click under it.
+Engine benchmarks on current main (2026-11-30) and live head-to-head runs on the same model (2026-11-09 to 2026-11-10). Every chart carries its date and commit, and the setup and limits sit one click under it.
+
+### The engine, head to head
+
+**Same 122-call session, five context strategies. RACE never rereads a file, never touches your first message, and costs a third of plain on Claude.**
+
+<p align="center"><img src="docs/img/race-bench.svg" width="900" alt="Same 122-call session at list prices. Claude 5 minute cache: 7.97 dollars plain, 2.53 with RACE, 3.15x. Claude 1 hour cache: 8.55 against 3.14, 2.72x. Gemini: 7.34 against 1.58, 4.65x. Codex and DeepSeek: 1.08 against 0.85, 1.27x. Peak context: plain 249k, masking 199k, autocompact 169k, RACE 42k."></p>
+
+On a tight 20k window, with tasks that need a detail buried in hidden history:
+
+| Strategy | Tasks solved | Steps | Fixes an error in one step |
+| --- | --- | --- | --- |
+| Plain | 0 of 8 (37 overflows) | 36 | 0 of 2 |
+| Autocompact | 6 of 8 | 28 | 0 of 2 |
+| Simple observation masking | 8 of 8 | 24 | 0 of 2 |
+| **RACE** | **8 of 8** | **11** | **2 of 2** |
+
+<details>
+<summary>Setup and limits</summary>
+
+`race_bench` replays scripted sessions through each strategy with the same oracle and each provider's published input, cache read and cache write prices, including the 200k long-context tier. It is deterministic and runs offline, so anyone gets the same numbers: `cargo run -p nexo-race --example race_bench`. It measures the context engine, not a live model: wall time and steps come from the replay, not from real API calls. The live comparisons against other agents are below.
+
+</details>
 
 ### vs Claude Code
 
@@ -91,13 +129,13 @@ Same model, same tasks. Each chart has its date, and what it does not show is on
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/bench-claude-code-dark.svg">
-  <img alt="Index of calls, tokens and cost, 1.00 is best: nexo 1.00, Claude Code 1.47. Calls 126 against 164, tokens 3.65M against 6.04M, cost 2.48 dollars against 3.97 dollars" src="docs/img/bench-claude-code.svg" width="760">
+  <img alt="Index of calls, tokens and cost, 1.00 is best: nexo 1.00, Claude Code 1.47. Calls 126 against 164, tokens 3.65M against 6.04M, cost 2.48 dollars against 3.97 dollars" src="docs/img/bench-claude-code.svg" width="860">
 </picture>
 
 <details>
 <summary>Setup and limits</summary>
 
-2026-11-10, `claude-sonnet-5-5`, nexo `bf57ed4`, 5 tasks, 3 runs each, plan published before the run. nexo completed all of its runs; Claude Code missed one. The sessions were short, so this does not measure eviction against compaction, and the blind vote on page quality was not held. [Plan](docs/bench/PLAN.md), [results](docs/bench/RESULTS.md).
+2026-11-10, `claude-sonnet-5-5`, nexo `bf57ed4` (prior engine, before the 2026-11-30 prefix-stable RACE upgrade), 5 tasks, 3 runs each, plan published before the run. nexo completed all of its runs; Claude Code missed one. The sessions were short, so this does not measure eviction against compaction, and the blind vote on page quality was not held. [Plan](docs/bench/PLAN.md), [results](docs/bench/RESULTS.md).
 
 </details>
 
@@ -107,13 +145,13 @@ Same model, same tasks. Each chart has its date, and what it does not show is on
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/bench-codex-dark.svg">
-  <img alt="Long session, nexo against Codex CLI: nexo solved it, Codex CLI did not. Calls 27 against 42, input tokens 3.86M against 6.53M, list price 0.204 dollars against 0.272 dollars" src="docs/img/bench-codex.svg" width="760">
+  <img alt="Long session, nexo against Codex CLI: nexo solved it, Codex CLI did not. Calls 27 against 42, input tokens 3.86M against 6.53M, list price 0.204 dollars against 0.272 dollars" src="docs/img/bench-codex.svg" width="860">
 </picture>
 
 <details>
 <summary>Setup and limits</summary>
 
-2026-11-10, `gpt-5.6-luna`, one session of 10 turns. Codex CLI compacted twice and lost five values the user had given early on. nexo took 27 model calls against 42. One run per tool is a demonstration, not a statistic, and on short tasks the two tie. [Results](docs/bench/CODEX.md).
+2026-11-10, `gpt-5.6-luna`, nexo `bf57ed4` (prior engine, before the 2026-11-30 prefix-stable RACE upgrade), one session of 10 turns. Codex CLI compacted twice and lost five values the user had given early on. nexo took 27 model calls against 42. One run per tool is a demonstration, not a statistic, and on short tasks the two tie. [Results](docs/bench/CODEX.md).
 
 </details>
 
@@ -123,13 +161,13 @@ Same model, same tasks. Each chart has its date, and what it does not show is on
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/race-dark.svg">
-  <img alt="Five harnesses on the tasks all of them solved, leaving out tasks where an agent downloaded the benchmark's own solutions, index of steps, tokens and cost, 1.00 is best. Round A, 5 tasks: nexo 1.05, Codex 1.15, dsh 1.30, Claude Code 1.88, Hermes 2.88. Round B, 131k window, 6 tasks: nexo 1.04, Codex 1.12, Claude Code 1.72, Hermes 1.75, dsh 1.97" src="docs/img/race.svg" width="760">
+  <img alt="Five harnesses on the tasks all of them solved, leaving out tasks where an agent downloaded the benchmark's own solutions, index of steps, tokens and cost, 1.00 is best. Round A, 5 tasks: nexo 1.05, Codex 1.15, dsh 1.30, Claude Code 1.88, Hermes 2.88. Round B, 131k window, 6 tasks: nexo 1.04, Codex 1.12, Claude Code 1.72, Hermes 1.75, dsh 1.97" src="docs/img/race.svg" width="860">
 </picture>
 
 <details>
 <summary>Setup and limits</summary>
 
-2026-11-09, `deepseek-flash`, nexo `b99d96c`, one attempt per task, 16 Terminal-Bench tasks. The combined index is 1.05 and 1.04, where 1.00 would mean best on all three. nexo is not the lowest in every column: in round A dsh costs less in dollars. Every harness solved 11 to 14 of 16 tasks, a tie within noise, and in round B RACE never acted. Tasks where any agent downloaded the benchmark's own solutions are left out for all. Correction 2026-11-10: the Hermes run of circuit-fibsqrt in round A ended with an error and recorded no usage, so it was counted as zero; its usage is now read from the agent's own log. [Details](docs/results.md#harness-race-2026-11-09).
+2026-11-09, `deepseek-flash`, nexo `b99d96c` (prior engine, before the 2026-11-30 prefix-stable RACE upgrade), one attempt per task, 16 Terminal-Bench tasks. The combined index is 1.05 and 1.04, where 1.00 would mean best on all three. nexo is not the lowest in every column: in round A dsh costs less in dollars. Every harness solved 11 to 14 of 16 tasks, a tie within noise, and in round B RACE never acted. Tasks where any agent downloaded the benchmark's own solutions are left out for all. Correction 2026-11-10: the Hermes run of circuit-fibsqrt in round A ended with an error and recorded no usage, so it was counted as zero; its usage is now read from the agent's own log. [Details](docs/results.md#harness-race-2026-11-09).
 
 </details>
 
@@ -137,15 +175,17 @@ Same model, same tasks. Each chart has its date, and what it does not show is on
 
 ## How it works
 
-Every agent re-sends its whole history on each call, and when the window fills it compacts: a summary replaces the work,
-the exact error line is gone, and the prompt cache restarts. nexo keeps the whole history on disk and sends a curated view
-built for the next step. The view is rewritten only at an epoch, so the provider's cache keeps hitting; what a request names
-comes back by itself; your rules stay pinned; a resumed session gets the same view.
+Every call splits cleanly across the provider's prompt-cache breakpoint. Before the breakpoint sits a byte-stable prefix:
+system prompt, Project block, your locked first message (`m0`), masked one-line stubs for old tool results, and verbatim user and assistant prose.
+After the breakpoint sits a single ephemeral tail rebuilt for this step: active files, `[CONFLICT]` flags when a tool disagrees with you,
+open failures from the current turn, and verbatim lines pulled from hidden history. Resuming a session replays the exact same view, byte for byte.
 
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/flow-dark.svg">
-  <img alt="Where RACE sits: the whole history on disk, RACE, and the view the model gets: prompt, Project block, anchor, a view that only grows between epochs, and a tail built for each call" src="docs/img/flow.svg" width="760">
+  <img alt="Where RACE sits: full history stays on disk; RACE squeezes logs at birth, masks old tool output into recallable stubs while keeping m0 and prose untouched, gates prefix rewrites by provider cache math and the 200k long-context tier, maintains working state for files, facts, conflicts and failures, and places persistent TurnEvidence in a single ephemeral tail after the cache breakpoint" src="docs/img/flow.svg" width="900">
 </picture>
+</p>
 
 Engine and every setting: [`docs/how-it-works.md`](docs/how-it-works.md). What the marks on each tool card mean: [reading the screen](docs/how-it-works.md#reading-the-screen-the-mark-on-each-tool-card). Diagrams: [`docs/race.md`](docs/race.md). Policy `compact` exists if you prefer it.
 

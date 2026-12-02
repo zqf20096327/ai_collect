@@ -31,6 +31,17 @@ Your shop is live and every test passed. Then a paid order shows "unpaid", the e
 
 <a id="quick-start"></a>
 
+## Quick start for humans (no AI needed)
+
+ecommerce-cia audits transactional shops (checkout, payments, stock, refunds) and guides first-time setup of Taiwan payment gateways. The doctrine is plain Markdown (`SKILL.md`, `references/`); the scripts in `tools/` run without an agent.
+
+- **Prerequisites:** Python 3.12+, git, PHP 8.2 (fixtures and probes), Node 22 (Node fixture only).
+- **Install on this machine:** one real folder, `S:\ai\skills\ecommerce-cia`, junctioned into the agent skill folders by `pwsh -File S:\ai\skills\skills-hub\hub.ps1 doctor -Fix`. Do not copy it. Other machines: see Install below.
+- **Run without an AI:** `python tools/newebpay/detect.py <project-folder>` (also `ecpay`, `linepay`, `payuni`, `stripe`) tells you which gateway a project uses; `python tools/explain_error.py MPG02003` explains a gateway error code. Read `SKILL.md` as the checklist.
+- **Test:** `python tests/test_cli_help.py` (5 s); the full ordered gate is in `MAINTAINING.md`.
+- **Where to look first:** `SKILL.md`, `MAINTAINING.md` (section "Map of references/"), `tools/README.md`, `tests/README.md`.
+- **Changing it:** `MAINTAINING.md`. A doctrine change must be measured by a scored run.
+
 ## Quick start｜快速開始
 
 **1. 安裝 Install**（其他方式見 [Install](#install)）

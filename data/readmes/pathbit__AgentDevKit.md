@@ -36,7 +36,7 @@ registry. Informe o número para repetir a instalação com a mesma versão.
 
 ```console
 npx --yes @pathbit/agentdevkit@latest init --lang pt --purpose agents
-npx --yes @pathbit/agentdevkit@0.0.44 init --lang pt --purpose agents
+npx --yes @pathbit/agentdevkit@0.0.45 init --lang pt --purpose agents
 ```
 
 No assistente, use as setas para navegar e **Espaço** para marcar cada
@@ -85,7 +85,7 @@ a origem indicada. No npm 11 ou anterior, omita `--allow-remote=root` ou
 <!-- markdownlint-disable MD013 -->
 
 ```console
-npx --yes --allow-remote=root https://github.com/pathbit/AgentDevKit/releases/download/v0.0.44/agentdevkit-0.0.44.tgz init --lang pt --purpose agents
+npx --yes --allow-remote=root https://github.com/pathbit/AgentDevKit/releases/download/v0.0.45/agentdevkit-0.0.45.tgz init --lang pt --purpose agents
 ```
 
 <!-- markdownlint-enable MD013 -->
@@ -135,6 +135,7 @@ explica de onde partir em cada caso.
 | Quero… | Ler |
 | --- | --- |
 | Entender os conceitos e navegar pelos guias | [Documentação](docs/README.md) |
+| Adicionar, editar e sincronizar servidores MCP no projeto | [MCP no projeto](.pbai4devs/mcp/README.md) |
 | Evoluir documentos existentes | [Inventário e complementos](docs/guides/documentation.md) |
 | Criar uma skill ou comando | [Recursos](docs/guides/resources.md) |
 | Entender agentes, skills e comandos | [Recursos na prática](docs/guides/recursos-na-pratica.md) |

@@ -25,7 +25,7 @@ These are patterns I built for my own daily work and generalized for anyone to u
 | Skill | Commands | What it solves |
 |-------|----------|---------------|
 | [Session Management](session-management/) | `/start`, `/end`, `/update`, `/today` | Claude Code has no memory between sessions — this adds it |
-| [Code Review](code-review/) | `/code-review` | Single-pass reviews miss architectural P0s — this orchestrates Copilot + parallel subagents |
+| [Code Review](code-review/) | `/code-review` | Single-pass, same-model reviews miss architectural P0s — this sizes review to risk, adds an independent reviewer and binds every review to a commit |
 | [Eval Integrity](eval-integrity/) | `/eval-integrity` | Benchmark numbers get dismissed in review — this audits an eval repo across 7 credibility dimensions |
 | [Reconcile](reconcile/) | `/reconcile` | Parallel sessions cause state drift — this detects it |
 | [SSOT Check](ssot-check/) | `/ssot-check` | Facts hand-copied across docs drift — this tracks the canonical value and audits every copy |
@@ -33,13 +33,15 @@ These are patterns I built for my own daily work and generalized for anyone to u
 | [Skill Creator](skill-creator/) | `/skill-creator` | Skill generators rot and skip invocation/context decisions — this scaffolds against the live spec |
 | [Guest Circuit](guest-circuit/) | `/guest-circuit` | Pitching a podcast guest blind re-asks what three other shows asked — this maps their circuit and finds the unclaimed angle |
 | [Angel Diligence](angel-diligence/) | `/angel-diligence` | Startup diligence is ad hoc and easy to hallucinate; this produces a cited deal memo with a verdict scaffold, not a recommendation |
-| [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) ↗ | `/clean-ai-writing` | AI writing has tells — 74 pattern categories across vocabulary, structure, rhythm |
+| [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) ↗ | `/clean-ai-writing` | AI writing has tells — 77 pattern categories across vocabulary, structure, rhythm |
 | [grokkable-output](https://github.com/conorbronsdon/grokkable-output) ↗ | `"what did you find?"` | Agent reports bury the verdict under headers and arrow chains — this puts the answer in sentence one, with detail layered so you can stop reading anywhere |
 | [demo-gif-skill](https://github.com/conorbronsdon/demo-gif-skill) ↗ | `"add a demo gif"` | Demo GIFs rot the moment a tool's output changes — this scripts a reproducible one (vhs/Playwright) into any README |
 | [repo-audit](https://github.com/conorbronsdon/repo-audit) ↗ | `"audit this repo"` | A README claims something is blocked; nothing blocks it — this finds the mechanism behind every claim and grades it Enforced, Advisory, or Guidance |
 | [agent-memory-kit](https://github.com/conorbronsdon/agent-memory-kit) ↗ | `/dream rot`, `/dream lint` | Agent memory accumulates and never forgets — this adds the curation pass that catches rot and contradictions before the agent is confidently wrong |
 | [agent-workspace](https://github.com/conorbronsdon/agent-workspace) ↗ | Same commands, packaged | Standalone package of Session Management, Reconcile, and Recover above, with a configurable state layout (`workspace.yaml`) |
 | [agent-skill-builder](https://github.com/conorbronsdon/agent-skill-builder) ↗ | Same command, hardened | Standalone home of Skill Creator above — adds a machine-checkable validator and weekly spec-drift CI |
+| [merge-evidence](https://github.com/conorbronsdon/merge-evidence) ↗ | `python merge_evidence.py --repo NAME --root PATH` | "Tests pass locally" doesn't say which commit — this runs a repo's checks on one exact commit and writes a receipt bound to it |
+| [backlink-ledger](https://github.com/conorbronsdon/backlink-ledger) ↗ | `python backlink_ledger.py check` | Someone promised to link you and you never checked — this keeps a promised / live / lost ledger and fetches each page to verify |
 | [eunuch-mode](https://github.com/conorbronsdon/eunuch-mode) ↗ | `/eunuch-mode` | A deliberately silly palace-adviser persona: courtly flattery, candid counsel, and an explicit exit |
 
 Rows marked ↗ live in their own repo. Everything else installs from this one. An ↗ row that repackages a skill listed above runs those same commands, so no command is listed twice.
@@ -111,7 +113,7 @@ Includes setup guide with the required file structure and minimal starter templa
 
 ### [Code Review](code-review/)
 
-Multi-agent orchestrator for code-PR review. Spawns Copilot plus parallel subagents (adversarial, operational, reference-comparison) sized to PR risk, with stale-finding triage and a hard 2-round iteration cap. Built because line-level review consistently misses architectural failures (Vercel `maxDuration`, persistent-replay vectors, missing retry budgets) that only surface when a reviewer is asked the right operational question.
+Risk-tiered orchestrator for code-PR review. Sets a tier from what the PR changes, then runs an independent reviewer from a different model family alongside Copilot and parallel subagents (adversarial, operational, reference-comparison). Findings are verified against the files, every review is bound to the commit it saw, and Copilot is capped at two rounds. Built because line-level review consistently misses architectural failures (Vercel `maxDuration`, persistent-replay vectors, missing retry budgets) that only surface when a reviewer is asked the right operational question.
 
 Use for: high-stakes PRs touching auth, payment, crypto, deploy configs, or external SDK integrations. Skip for typos and trivial changes.
 
@@ -204,7 +206,7 @@ Skills built standalone:
 
 - **[repo-audit](https://github.com/conorbronsdon/repo-audit)** — Check a repo's claims against its own code, or get it ready to open-source
 - **[agent-memory-kit](https://github.com/conorbronsdon/agent-memory-kit)** — Capture, recall, and a read-only curator that finds rot in agent memory
-- **[avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)** — Catch and fix AI writing patterns (74 pattern categories)
+- **[avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)** — Catch and fix AI writing patterns (77 pattern categories)
 - **[demo-gif-skill](https://github.com/conorbronsdon/demo-gif-skill)** — Add a reproducible demo GIF to any repo's README
 
 Elsewhere:

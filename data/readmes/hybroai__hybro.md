@@ -340,7 +340,10 @@ curl --header "Authorization: Bearer $HYBRO_TOKEN" \
 `state` goes from `working` to `completed`, and `history` holds the agent's
 `reply`. The session also appears under **Inbox** in the app. When an agent
 or a check rule needs your approval, `state` is `waiting_on_owner` and you
-answer it there. A
+answer it there. A Session a client opened with `agent_questions: "client"`
+shows `waiting_on_client` and lists the agent's questions in `questions`
+instead; the client passes each one on to you with
+`POST .../questions/<question_id>/pass-on`. A
 client you allowed to answer permission questions (**Can answer** under
 **Access**, **Clients**) also gets the question in `question`, and answers it
 with `POST /api/v1/sessions/<session_id>/questions/<question_id>/answer` and
@@ -351,10 +354,16 @@ To continue a session, send again with its `session_id` and a new
 and the steps of one session run at once. `GET /api/v1/sessions/<session_id>/steps/<step_id>`
 reads one step, and `POST /api/v1/sessions/<session_id>/steps/<step_id>/cancel`
 cancels it while the session's other steps keep running.
+`POST /api/v1/sessions` with a `client_request_id` and an optional `title`
+opens a session before its first step; it reads `open` until then.
+`DELETE /api/v1/sessions/<session_id>` closes a session and permanently
+deletes it and all its data; while a step is still stopping it returns 503
+`session_delete_incomplete`, and Hybro finishes the delete.
 
 From an MCP client, the same loop is three tools: `discover_agents`,
-`send_message`, and `check_session`; `cancel_step` cancels one step, and a
-client with the grant answers with `answer_question`.
+`send_message`, and `check_session`; `cancel_step` cancels one step,
+`delete_session` deletes a session, and a client with the grant answers with
+`answer_question`.
 
 A new install requires a client token on these calls: without one they are
 refused with 401 `client_token_required`. An install that already had data when

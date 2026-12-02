@@ -25,13 +25,13 @@
 <table>
 <tr>
 <td width="300" valign="top">
-<img src="/assets/img/daily_haiku_card.jpg?t=1795946446" width="280" alt="Daily Haiku Card">
+<img src="/assets/img/daily_haiku_card.jpg?t=1796205652" width="280" alt="Daily Haiku Card">
 </td>
 <td valign="top">
 
-> _"This haiku suggests a deep, loyal connection between four devoted hearts. The phrase “as if touched by a spring” brings in a feeling of renewal, warmth, and gentle awakening, as though love or friendship has refreshed them. “Full of majesty” gives the image a dignified, almost royal beauty, implying that their bond is not only tender but also grand and admirable. The poem is brief, but it creates a sense of unity, reverence, and quiet emotional power."_
+> _"This haiku creates a tense, quiet moment. The phrase "like a stone figure" suggests someone standing still, emotionless, or unable to act, almost like a statue. "My guardian saw what passed" implies that a protector noticed something moving by—perhaps a person, an event, or a threat. The final line, "Our suspense was short," reveals that the moment of fear or uncertainty did not last long. Together, the haiku captures a brief scene of alertness, stillness, and quick relief, using simple language to build atmosphere and then release it."_
 
-— **BotenKu** 📅 _Nov 29, 2026_
+— **BotenKu** 📅 _Dec 02, 2026_
 
 </td>
 </tr>

@@ -1,17 +1,25 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MlkBlk-IT/osiris/main/docs/mlkblk-banner-v5.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
+  <img src="https://raw.githubusercontent.com/MlkBlk-IT/MlkBlk-IT/main/assets/mlkblk-banner-v5.svg" width="100%" alt="OSIRIS — Cache-aware context engine & state governor for AI agents" />
 </p>
 
 # OSIRIS
 
-[![PyPI](https://img.shields.io/pypi/v/mcp-osiris?style=flat-square)](https://pypi.org/project/mcp-osiris/)
-[![npm](https://img.shields.io/npm/v/osiris-mcp?style=flat-square)](https://www.npmjs.com/package/osiris-mcp)
-[![Python](https://img.shields.io/badge/python-3.12%2B-blue?style=flat-square)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/mcp-osiris?style=for-the-badge&logo=pypi&logoColor=white&labelColor=0b1f4d&color=fbbc04)](https://pypi.org/project/mcp-osiris/)
+[![npm](https://img.shields.io/npm/v/osiris-mcp?style=for-the-badge&logo=npm&logoColor=white&labelColor=0b1f4d&color=ea4335)](https://www.npmjs.com/package/osiris-mcp)
+[![Python](https://img.shields.io/badge/python-3.12%2B-4285f4?style=for-the-badge&logo=python&logoColor=white&labelColor=0b1f4d)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/license-MIT-34a853?style=for-the-badge&labelColor=0b1f4d)](LICENSE)
 
 **Cache-aware context engine & state governor for AI agents.** Standard MCP server, local-first, independent of any model provider.
 
 > OSIRIS makes AI agents cheaper, faster, and more reliable: fewer tokens, fewer loops, zero unnecessary tools, and zero loss of context.
+
+## What's new — 2026-12-02 — CI green (ruff 38→0), v0.2.0 packaging & ecosystem sync
+
+| Tag | Change | Evidence |
+|---|---|---|
+| ✅ CI | Fixed all `ruff` lint errors (**38 → 0**, E501 line-wrapping) + synced npm version to `0.2.0`; 146 tests green | commit `1a6fcd7` (2026-11-29) |
+| 📦 packaging | Documented PyPI/npm v0.2.0 publication repair status transparently | commit `9730796` (2026-11-29) |
+| 🎨 ecosystem | Unified profile-hosted MLKBLK banner v5, normalized badges & ecosystem links | commit `55e5964` (2026-11-30) |
 
 ## What's new — 2026-11-28 — Repository hygiene & unified visuals
 
@@ -399,6 +407,8 @@ uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 | `OSIRIS_CACHE_TTL_S` | `300` | Cache TTL (seconds) |
 | `OSIRIS_PRUNE_THRESHOLD_TOKENS` | `40000` | Prune threshold |
 | `OSIRIS_DISPATCH_ONLY` | `0` | `1` → exposes only `osiris.call` |
+
+<p align="center">Part of the <a href="https://github.com/MlkBlk-IT">MLKBLK-IT ecosystem</a> — local-first AI infrastructure.</p>
 
 ---
 

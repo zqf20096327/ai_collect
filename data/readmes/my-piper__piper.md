@@ -1,7 +1,5 @@
 # Piper – Visual AI Pipeline Builder & Beyond ✨
 
-We're currently in Beta 🧪
-
 **Design AI Workflows Visually, Deploy Instantly ⚡**
 
 Build and automate AI pipelines with an intuitive visual editor.
@@ -81,10 +79,10 @@ Backend test implementation is planned in the [backend testing plan](docs/backen
 
 ### Setup
 
-#### Clone repo with ❗️ sub-modules
+#### Clone repo
 
 ```shell
-git clone --recurse-submodules git@github.com:my-piper/piper.git
+git clone git@github.com:my-piper/piper.git
 ```
 
 #### Install libs
@@ -185,7 +183,7 @@ make schemas
 #### Add admin user
 
 ```shell
-npm --prefix backend run cli users add admin admin@piper.my admin123 admin
+npm --prefix backend run cli users add admin@piper.my admin123 admin
 ```
 
 ## CLI
@@ -199,7 +197,7 @@ npm --prefix backend run cli env
 ### Set variable
 
 ```shell
-npm --prefix backend run cli env set XXX xyzXYZ
+npm --silent --prefix backend run cli env set XXX xyzXYZ
 ```
 
 ### Remove variable

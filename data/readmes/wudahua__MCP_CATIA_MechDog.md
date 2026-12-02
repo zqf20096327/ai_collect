@@ -1,8 +1,8 @@
-# MCP_CATIA_MechDog 0.3.165
+# MCP_CATIA_MechDog 0.3.169
 
-![version](https://img.shields.io/badge/version-0.3.165-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![CATIA](https://img.shields.io/badge/CATIA-V5%20R30%20(B30)-orange) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20http-purple)
+![version](https://img.shields.io/badge/version-0.3.169-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![CATIA](https://img.shields.io/badge/CATIA-V5%20R30%20(B30)-orange) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20http-purple)
 
-当前正式版 **0.3.165**——2026-11-23 的报告在本版上做了一次回归验收：上一轮 3 个 P0 全部关闭，新发现 1 个 P1 与 2 个 P2，全部在本机复现后修掉。**P1-N1「返回成功但量的是旧件」**：`catia_move_body` 把实体搬进新 body 之后，会话的 active body 还是**源 body**，于是紧接着的 `catia_get_inertia` 回答的是**搬家前**的几何（重心 x=10，而不是 60），`catia_list_bodies` 又把隐藏的源 body 算进总量（6000+6000=12000）。现在 move 成功后**把 active body 切到新 body 并回读**（回执写明 read back 的两个读数与旧行为的代价），`list_bodies` 每件带 `visible` 并分列 `visible_volume_mm3` / `hidden_volume_mm3`（`total_volume_mm3` 语义不变），隐藏件体积非零时给出说明；`get_inertia` 新增 `body_visible` 与 `body_visible_note`，`document=` 路线也不再固定读 MainBody，而是与不带参数时读**同一个** body。**P2-N2 `left` 与 `reply` 互相矛盾**：`_FRAME` 脚手架住在 `body.HybridShapes`，而删除查找只进 `part.HybridBodies`，于是 4 个名字「列得出来、删不掉」（实测：`Deleted 0 element(s) … No feature, sketch, GSD element or body named 'T5_Empty_FRAME.O'`，而 4 个元素就在树里）。现在两个容器都查；批量删除**先删平面再删它的三个点**（合成一次选择会让 update 失败），平面后面强制一次 update；`<sketch>_FRAME` 在它支撑的草图还在时**拒绝删除**（`FRAME_DATUM_IN_USE` 并指名该删哪张草图）；`frame_scaffolding` 标出 `sketch_present` 与 `orphans`，不再让读者以为草图还在。**P2-N3** `reorder_feature` 的建议改成三分叉（改深度 / 有下游就删了重画 + `insert_after` / 没下游才 `move_body`），并写明 `move_body` 的代价是死实体。另加 README 一节「本机做不到的四件事」。  · [变更日志](CHANGELOG.md) · [Releases](https://github.com/wudahua/MCP_CATIA_MechDog/releases)
+当前正式版 **0.3.169**——这一版修的是**读数**，不是几何。报告 §3.2 说混凸凹那组 `0.00x` 误导，但它后面还有一句错的：一块板上一批「2 条顶棱 + 1 条槽底棱」的 R5 只建成 1 条，回执拿**这一条的 203.8717** 去比**三条的 611.6152**，答 `0.33x`，再补一句「这是 MIXED SIGNS」——而实际只有一条棱有符号。现在预算按**建成的棱**算（实测 `1.00x`），`MIXED SIGNS` 只在**每条都建成**时才说，有逐条读数时**逐条印**（`Edge.1 removed … (1.11x), Edge.6 added … (0.89x)`），体积那句挪到 `Rejected:` **之前**，`NOT FINAL` 前面也不再是两个句号。另：报告 §3.3 的面积差我在他重建的那份 P01 副本上核对过——体积 74383.8845、面积 17846.1164、50 面全部复现，桶级面数平面 11=11、圆柱 30=30；差的 12 面与 −1146 mm² 是**同一批面**被 CATIA 并进了相邻的圆角面，而「R3 面应当 10 mm」是我那块 58×34×39 板上的数，不是他源件的——他源件自己的 892 mm² / 14 面平均就有 13.5 mm。  · [变更日志](CHANGELOG.md) · [Releases](https://github.com/wudahua/MCP_CATIA_MechDog/releases)
 
 > 让 AI 客户端通过 MCP，在 CATIA V5 里建**原生可编辑的实体特征**——并且每一步都能量回来。
 
@@ -18,9 +18,16 @@ MCP_CATIA_MechDog 是运行在你自己 Windows 电脑上的本地 MCP 服务（
 - **建模即校验**：`pad` / `pocket` / `hole` / `shaft` / `groove` / `circ_pattern` 每次都在回执里报移动前后的体积，静默失效的特征当场可见；装配的 `catia_get_inertia` 递归聚合子件体积、面积与世界重心（9 件装配实测 0.009 mm），并展开子装配、给出 `complete` / `incomplete_because`。
 - **边有指纹，不是索引**：`catia_list_edges` 返回 `L17.6112|Pad.6;2|Sketch.7;2`，`fillet` / `chamfer` 在调用时解析它，所以多圆角脚本扛得住自己后续的编辑。
 - **草图可回改**：`catia_sketch_edit` 重开已关闭的草图，`catia_sketch_delete_element` 删掉画错的一条，零件随之重建——错一条线不必整件重做。
+- **切多了会自己退回来**：圆角/倒角建完立刻读体积，与其边长能支撑的解析值比对；超过 3 倍就回滚、逐条点名并回 `FILLET_OVERCUT`，不会把「切掉 8.6 倍」写成成功（2026-12-02 报告的 P01：165.5690 对 19.3142）。
+- **顺序能救，但必须反过来（2026-12-02 实测，B30）**：58×34×39 的板、38 宽 25 深的槽（天花板在 25，R15 在 z=10 与壁相切，棱正好 10.0000 mm）。先 R15 再 R3：**149.1615 mm3 对解析 19.3142，7.72x，回滚**。先 R3（那时棱是 25.0000 mm，1.00x）再 R15：两个 R15 都建成，R3 面被截到 **47.124 mm2**（= 4.712 × 10，正好 10 mm 弧长），R15 面 **659.734 mm2**（= 23.562 × 28，正好停在两条 R3 之间）。所以 P01 那 4 条 10 mm 棱不是建不出来，是**建得太晚**：R3 要在 R15（`倒圆角.6-9`）之前建；已经建成的零件不能重排，只能按这个顺序重建。
+- **被拒的棱不是终点**：`UpdateObject` 失败是**拓扑**问题，不是几何问题——后续特征把这条棱裁短或移动后，同一次调用就能成立。2026-12-02 报告实测：4 条顶面棱在一批里 2 条被拒（31.0000 mm），R15 把它们裁到 19.0000 mm 后同样两条 **2/2、0.99x**。回执现在在被拒边后面给出「NOT FINAL」+ 指纹，不必重扫。
+- **混合凹凸的一组没有比值**：凸圆角削料、凹圆角补料，一组里两种都有时，净值不能当圆角大小看。B30 实测 4 条（2 凸 2 凹）：`net removed 7.7257 mm3 (2 edge(s) removed 73.3938, 1 edge(s) added 65.6682); per edge: Edge.13 removed 73.3938 (1.00x), Edge.18 added 65.6682 (0.89x); no ratio`，过切判定仍逐条做。
+  这条只在**回退路径**（批量重建失败、逐条重试）上有逐条读数；一次重建就成功时没有逐条数，回执会说 `MIXED SIGNS` 并提示「一条一调用才有逐条数」。
+- **预算按建成的棱算，不按请求的棱算**：一批里有的棱根本没建时，拿净值去除**全部**请求棱的余量会得到一个假的小比值。B30 实测（板 58×34×39、槽 38×26 深 14，一次 R5 选 2 条顶棱 + 1 条槽底棱，只有槽底那条建成）：修前 `added 203.8717 … 611.6152 - 0.33x`，修后 `added 203.8717 … 203.8717 - 1.00x`。
+- **面普查一次调用**：`catia_list_faces(group_by='radius')` 给「平面 / 圆柱按半径 / 环面 / 球面 / 锥面 / 其他」，每桶带面数与面积。跨内核比**桶**不比总数：CATIA 会合并相切面（同一零件 50 面 vs 源件 62 面，平面 11=11、圆柱 30=30）。
 - **量不到就说量不到**：超范围、超能力或读数失败时，回执以 `UNVERIFIED:` 开头并说明哪一个测量失败，不会把失败写成成功。
 - **能力可发现**：诊断文字旁边给一行能直接粘贴的调用；「有工具但没人知道怎么调」和「没有这个工具」一样是缺陷。
-- **离线可测**：**2484** 个测试不需要 CATIA，`pytest` 在本机就能跑全绿；真机验收脚本在 `scripts/b30_*`。
+- **离线可测**：**2669** 个测试不需要 CATIA，`pytest` 在本机就能跑全绿；真机验收脚本在 `scripts/b30_*`。
 
 ## 环境要求
 
@@ -80,6 +87,32 @@ python -m venv .venv
 
 远端 Agent 用 `catia-mcp --http`，在 `/mcp` 提供 Streamable HTTP，见 [docs/remote-access.md](docs/remote-access.md)。
 
+## 如果服务器起不来
+
+2026-12-02 的报告里，MCP 客户端**一个工具都没有**（158 个全不见），服务器日志从四天前就没有新行，而没有任何提示指向真正的原因：`.venv\pyvenv.cfg` 的 `home` 指向一个**已经不存在的** Python——WorkBuddy 升级把自带的解释器搬走了，而 `.venv\Scripts\catia-mcp.exe` 只是个重定向器，它按 `home` 去找 `<home>\python.exe`，找不到就**在 Python 启动之前**退出：整个进程只留一行 `did not find executable at '<path>'`、退出码 103，任何 Python 代码——包括下面那条自检——都一行不会执行。
+
+先跑这一条，它不需要任何 MCP 客户端：
+
+```bash
+.venv\Scripts\python.exe -m catia_mcp --doctor
+```
+
+**它有两种失败，指向两个不同的根因：**
+
+- **只有一行、Python 根本没跑起来**：`did not find executable at '<path>'`，退出码 103。那个 `<path>` 就是 `pyvenv.cfg` 里失效的 `home`——这也解释了为什么日志里一行都没有（自检代码压根没机会执行）。直接跳到下面改 `pyvenv.cfg`。
+- **跑起来了**：它打印版本、python、`executable`、`prefix`、`base_prefix`、venv 状态，并逐个 import `mcp` / `jsonschema` / `win32com.client`；**`venv` 那一行报 `MISMATCH` 就是根因**：`pyvenv.cfg` 的 `home` 与真正在跑的 `sys.base_prefix` 不是同一个目录。修法是把它改成当前的基础解释器（`home` 与 `executable` 两行都要）：
+
+```ini
+home = <当前基础解释器的目录，里面有 python.exe>
+executable = <同一个目录>\python.exe
+```
+
+或者更干净：删掉 `.venv` 重建（`python -m venv .venv` 再 `pip install -e .`）。
+
+每次启动也会把同样一行写进 `catia_mcp.log`（先于任何重依赖的 import）。于是「日志里今天一行都没有」从此是个诊断——**进程根本没起来**——而不是沉默：这正是当初必须靠人推才能得出的那个结论。
+
+如果 `--doctor` 说 `OK` 而客户端仍然没有工具，那就是客户端启动了**另一个**解释器：检查它配置里的 `command`。
+
 ## 快速开始
 
 计划是数据，不是对话。下面这份计划建一个 40×20×10 的方块，并把它量回来：
@@ -115,11 +148,11 @@ python -m venv .venv
 | Generative Shape Design | 41 | 线框与曲面、提取、边界、缝合、曲面圆角、脊线、旋转/平移/环形阵列、法向平面、角度平面、旋转曲面与封闭、`catia_surface_engrave`、`catia_solid_tube`、`catia_gsd_splines`、`catia_solid_sweep_variable`（半径表扫掠，站点可为椭圆）、`catia_measure_deviation`、`catia_surface_probe`（沿给定方向求曲面高度，先自校准再出数） |
 | Assembly | 14 | 新建、加件、列举、约束、组件位姿读写（两种矩阵约定互报偏差与正交性）、重命名、复制、替换 |
 | Appearance | 3 | 装配按实例、零件按节点上色；写颜色会 flush 零件（不 `Update()` 不上屏） |
-| Measurement | 8 | 惯性、距离、包围盒、参数、曲面检查、形状审计 |
+| Measurement | 8 | 惯性、距离、包围盒（顶点盒装不下实体时改走网格并说明）、参数、曲面检查、形状审计 |
 | Export | 4 | STEP / STL / IGES 交付 |
 | Knowledge | 6 | 参数、公式、关系、设计表；长度列不带单位会按**米**读，回执会说明 |
 | Drawing | 13 | 新建图纸、生成视图（平面/面/实体）、投影、剖视、局部放大、文字、表格、自动与手动标注、图幅、图框与标题栏 |
-| Planner | 2 | `catia_run_plan`（含断言与回滚）、`catia_measure_topology` |
+| Planner | 2 | `catia_run_plan`（含断言与回滚）、`catia_measure_topology`（面/棱/顶点计数 + 按解析面类型与半径分组的 `faces_by_type`，跨内核可比） |
 | Diagnostics | 3 | `catia_diagnose`（工厂、类型库、能力边界全探针）、`catia_server_info`（版本、工具数、CATIA 版本，不连接）、`catia_probe_assembly_constraints`（一次性判定这台机器能不能建装配约束，临时文档即用即关、不碰你的模型） |
 | Blueprint | 2 | `catia_read_drawing`（DXF/SVG/矢量 PDF → 轮廓，离线）、`catia_import_drawing`（1:1 画进草图，支持多视图与样条模式） |
 | Sheet Metal | 2 | 钣金参数读写（厚度、折弯半径、K 因子、止裂槽）、新建带参数的零件；**几何不在其中**：没有壁、翻边、折弯、展开，因为 `SheetMetalFactory` 不提供 `AddNew*` |
@@ -147,6 +180,19 @@ python -m venv .venv
 2. **特征方向不可改** —— `catia_edit_pad` 只改深度；`Pad.Direction` / `Reversed` / `Symmetric` / `FirstLimit.Type` 在本机全部 raise。方向错了只能删了重建（`insert_after` 可以把新特征插回原位）。
 3. **特征不可重排** —— `catia_reorder_feature` 拒绝，并给出位置与替代方案：改深度用 `edit_pad`；位置错且下游还有特征 → 删了重画 + `insert_after`；位置错且没有下游 → `catia_move_body`（代价是**死实体**）。`insert_after` 只管**新建**特征的位置。
 4. **包围盒没有精确解** —— `Measurable.GetBox` / `GetBoundingBox` / `CenterOfGravity` / `MomentsOfInertia` / `GetPlane` / `GetAxisSystem` 在整体与单个面上**全部 raise**，`Part`/`Body`/`SPAWorkbench` 也没有 bbox 成员。曲面极值只能来自 STL 网格（0.5–0.7 % 下界），`method='exact'` 不是这套 API 能给的东西。
+
+5. **圆角没有「只这条棱」这个模式** —— CATIA 的 `CatFilletEdgePropagation` 只有两个值（`catMinimalFilletEdgePropagation = 0`、`catTangencyFilletEdgePropagation = 1`，从 `PartTypeLib.tlb` 读出），传 2 直接被工厂拒绝（E_INVALIDARG）。0 叫「最小」不是「不用传播」：棱的端点落在切向接缝上时，CATIA 找不到收尾依据就继续走——实测 10 mm 棱、R3 切掉 165.5690 mm³（85.7 mm 的棱），而 `tangency` 在同一条棱上是 496.4937 mm³。所以工具改成**建完就量**：超过解析值 3 倍即回滚并回 `FILLET_OVERCUT`；确实要整条链就传 `allow_overcut=true`，回执里的 `chain_mm` 会告诉你它到底走了多长。接缝收尾的根治办法是在草图里把圆角画出来，或者把整条链一次选进来。
+
+### 装配约束不可用时，怎么验证纯位姿装配
+
+B30 上装配约束建不起来（见上面第 1 条），但**纯位姿装配完全够用**，而且能回读：2026-12-02 的报告用 `catia_set_component_transform` 的 `placements` 一次摆完 19 个实例，回读最大偏差 **6.18×10⁻⁷ mm**。可复用的四步：
+
+1. **摆**：`placements=[{"component_name": "<1-based index>", "rotation_rows": [[...]]x3, "translation": [x,y,z]}]`。`component_name` 接受名字、**1-based 序号字符串**，或 `{"part_number": ..., "occurrence": n}`；序号就是 `catia_list_components` 回执里的 `index`。
+2. **回读**：`catia_get_component_transform` 拿回 13 元组，`rotation_rows` 与 `translation` 逐项比对——这一步比"图看起来对"值钱，因为它能抓到手算矩阵时的转置错误。
+3. **验形状**：`catia_get_bounding_box(method='auto')` 在装配上按**每个不同零件**走网格（不是每个实例），配合 `catia_get_inertia` 的世界体积/重心；位姿错一件，重心就会挪。
+4. **记账**：把每步的偏差写进 `catia_run_plan` 的 `expect`，下一次回归就不用靠眼睛。
+
+> 注意 §5 那条旧坑已经修了：装配里每件的 `local_dimensions` 现在不会再把"顶点盒装不下实体"当成尺寸发给你（那种情况会改走网格并标 `bounds_code: mesh_vertex_box_short`）。
 
 
 - **平面不等于 datum，就像「南边」不等于一个门牌号。** `frame` 平面是无限的，两个草图落在同一平面上不代表它们踩在同一个基准上：实测 z=0 上相距 50 mm 的两个 datum 报出相同 H/V、不同原点，删其一的基准对面另一个毫无影响。判「谁还站在这个 datum 上」要比完原点与两个方向；退化成比平面会把 P06 这类多轮位零件全部误拒。另记一条同源的坑：**`getattr` 成功不代表成员存在**——`Sketch.Reference` / `.Support` / `.Plane` 都会返回一个占位对象，真去用就报 `'NoneType' object has no attribute 'Name'`，所以「能不能读」必须靠用一次来判断。

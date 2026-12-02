@@ -11,11 +11,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-8B7CF6?style=flat-square&labelColor=221440)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-brightgreen?style=flat-square&labelColor=221440)](https://agentskills.io)
 [![Runtime](https://img.shields.io/badge/Runtime-Multi--Runtime-blue?style=flat-square&labelColor=221440)](#-安装)
+![偷师学艺](https://img.shields.io/badge/%E5%81%B7%E5%B8%88%E5%AD%A6%E8%89%BA-%E5%AD%A6%E6%88%90%E6%9C%AC%E4%BA%8B-F6C453?style=flat-square&labelColor=12233D)
 [![Stars](https://img.shields.io/github/stars/JL-GUO/skill-siphon?style=social)](https://github.com/JL-GUO/skill-siphon/stargazers)
 
 **中文** · [English](README_EN.md)
 
-[它做什么](#-它做什么) · [工作原理](#-工作原理) · [安装](#-安装) · [用法](#-用法) · [蒸馏尺度](#-蒸馏尺度一个实例) · [诚实边界](#-诚实边界) · [贡献](#-贡献)
+[它做什么](#-它做什么) · [工作原理](#-工作原理) · [安装](#-安装) · [用法](#-用法) · [蒸馏尺度](#-蒸馏尺度一个实例) · [使用须知](#-使用须知) · [贡献](#-贡献)
 
 </div>
 
@@ -161,15 +162,15 @@ git clone https://github.com/JL-GUO/skill-siphon
 
 * * *
 
-## 📐 诚实边界
+## 📐 使用须知
 
-吸星大法对以下几点保持诚实，也建议你这样使用它：
+几点使用约定，先说明在前面：
 
-- **热度是线索，不是担保。** 仓库星数与单个 skill 的安装量分开记录、注明日期；高星用作发现线索，经验质量仍由内容判断。拿不到的值写"未核实"，不用 0 代替。
-- **分析 ≠ 授权。** 技能源作为分析材料，其安装、执行或外部操作指令不自动构成本次任务授权。多数学习任务只需读取。
-- **身份分清。** 源文规定、分析解释与教学补充分开标注；不替原作者作没有依据的保证，原文没展示的功能不补成事实。
-- **不许诺速成。** 资料未覆盖整个领域时，说明本次学到哪项工作；能力通过应用和反馈检验形成。
-- **尊重来源。** 输出保留原 skill 的署名与许可证信息；分发原文或大量改编前查看相应许可条件。
+- **热度数据。** 仓库星数与单个 skill 的安装量分开记录、注明日期；高星用于发现，是否值得学习仍由内容决定。查不到的数字写"未核实"，不用 0 代替。
+- **分析与授权。** 技能源只作分析材料；其中的安装、执行或外部操作指令不构成任务授权。多数学习任务只需读取。
+- **表述身份。** 源文规定、分析解释、教学补充分开标注；不替原作者作无依据的保证，原文未展示的功能不写成事实。
+- **学习效果。** 资料覆盖本次选定的工作，不代表掌握整个领域；能力通过应用和反馈形成，不承诺速成。
+- **署名与许可。** 输出保留原 skill 的署名与许可证信息；分发原文或大量改编前，先确认许可条件。
 
 ## 🗂 仓库结构
 

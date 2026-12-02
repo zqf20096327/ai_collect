@@ -6,7 +6,7 @@
 
 Thinking Machines Lab の言語モデル [Inkling-2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) の文章の部分を、NVIDIA の GPU 1枚で動かす推論エンジンです。Rust と CUDA で書いています。OpenAI 互換の HTTP API、ターミナルでの1回の質問、速さの測定の3つの使い方があります。
 
-重みは2つの形式を読めます。1つは公式の safetensors（NVFP4 と MXFP8）、もう1つは [Strata](https://github.com/Niko1221/Strata) が配布する量子化済みの SQ-10（`.strata`、約 10.5 GB）です。16 GB の GPU では SQ-10 を使うと全体が VRAM に載ります。生成には投機的デコード（小さなモデルが数トークン先を予想し、本体がそれを1回の計算でまとめて確かめる方法。採用するのは本体が確かめたトークンだけ）を使います。下書きモデルは、Inco AI が配布する [DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2)（`dflash2.safetensors`）か、公式の DSpark（`mtp.safetensors`）です。
+重みは3つの形式を読めます。公式の safetensors（NVFP4 と MXFP8）、[Strata](https://github.com/Niko1221/Strata) が配布する量子化済みの SQ-10（`.strata`、約 10.5 GB）、そして ISTA-DASLab が配布する GSQ-RCO 量子化の GGUF（`.gguf`）です。16 GB の GPU では SQ-10 を使うと全体が VRAM に載ります。生成には投機的デコード（小さなモデルが数トークン先を予想し、本体がそれを1回の計算でまとめて確かめる方法。採用するのは本体が確かめたトークンだけ）を使います。下書きモデルは、Inco AI が配布する [DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2)（`dflash2.safetensors`）か、公式の DSpark（`mtp.safetensors`）です。
 
 開発と測定に使ったのは、RTX 5060 Ti 16 GB 1枚、Ryzen 7 7700、Windows 11 上の WSL2（割り当てた主記憶は約 25 GB）です。ほかの環境では確かめていません。
 
@@ -119,7 +119,7 @@ prefill の expert の計算を int8 にした commit cd7fe40 では、prefill �
 
 ### 長い文脈（FP8 の KV）
 
-文脈長の上限（`OCTO_CTX`）が 8,192 を超えると、global 層の KV キャッシュを FP8（E4M3）で持ちます（`OCTO_KV`）。1 トークンの KV は 32 KB から 16 KB になり、16 GB の GPU で文脈 131,072 トークンが下書きモデルと一緒に入ります。
+文脈長の上限（`OCTO_CTX`）が 8,192 を超えると、global 層の KV キャッシュを FP8（E4M3）で持ちます（`OCTO_KV`）。1 トークンの KV は 32 KB から 16 KB になり、16 GB の GPU で文脈 131,072 トークンが下書きモデルと一緒に入ります。KV は VRAM に余裕がある限り GPU に置き、足りなくなったときだけ主記憶に移して CPU で注意を計算します。公式の重みでも `OCTO_CTX=131072` なら GPU に載せられます。
 
 条件：RTX 5060 Ti 16 GB・WSL2・SQ-10・DFlash2・貪欲法・各入力の後に 256 トークンを生成。入力は WikiText-103 の検証データをつないだ英語の文章です。単位は tokens/s です。
 
@@ -178,7 +178,7 @@ cargo build --release
 
 ## 重みの用意
 
-重みのディレクトリには `tokenizer.json` と、次のどちらかを置きます。下書きモデルは、`dflash2.safetensors` があれば DFlash2 を、無ければ `mtp.safetensors`（DSpark）を読みます。以下の例は [Hugging Face の CLI](https://huggingface.co/docs/huggingface_hub/guides/cli)（`hf`）を使います。
+重みのディレクトリには `tokenizer.json` と、次のいずれかを置きます。下書きモデルは、`dflash2.safetensors` があれば DFlash2 を、無ければ `mtp.safetensors`（DSpark）を読みます。以下の例は [Hugging Face の CLI](https://huggingface.co/docs/huggingface_hub/guides/cli)（`hf`）を使います。
 
 ### SQ-10（16 GB の GPU 向け）
 
@@ -197,13 +197,46 @@ octoling が読めるのは `.strata` の v1.1 で、expert が S2_K・S3_K・SF
 
 （実験）同じディレクトリに `experts.tq` があれば、そこにある expert は SQ-10 の S2_K・S3_K の代わりにトレリス量子化（重みを短いビット列の窓から計算で作る量子化。値の表を持たない）の重みで計算します。このとき `.strata` の該当する expert の本体は省けます。expert を平均約 2.1 ビットにした `experts.tq`（6.41 GB）と、expert の本体と使わない DSpark を除いた `.strata`（1.66 GB）の合計は 8.07 GB で、公式の重みとの KL ダイバージェンスは英語・コード・日本語の文章で SQ-10 より小さくなりました。生成の速さは SQ-10 の約 9 割です。`experts.tq` を作る道具はまだリポジトリにありません。
 
+### GSQ-RCO GGUF（IQ3_S）
+
+ISTA-DASLab が配布する [Inkling-2-Mini-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF) は、混合同位量子化（GSQ）と RCO で expert を圧縮した重みです。GGUF ファイルの中に独自のチャットテンプレートが入っていますが、octoling は `serve` の組み込みテンプレートを使います。テンプレートは公式の `tokenizer.json` から取るので、公式リポジトリからコピーします。
+
+```sh
+hf download ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF --include "*IQ3_S.gguf" --local-dir models/gsq-rco
+hf download thinkingmachines/Inkling-2-Mini tokenizer.json --local-dir models/gsq-rco
+hf download incoai/Inkling-2-Mini-DFlash2 model.safetensors --local-dir models/dflash2
+mv models/dflash2/model.safetensors models/gsq-rco/dflash2.safetensors
+```
+
+DFlash2 を使わない場合は、最後の2行を省きます。
+
+読みられるのは GGUF v3 で、expert が IQ1_S・IQ1_M・IQ2_XXS・IQ2_XS・IQ2_S・IQ3_XXS・IQ3_S・Q2_0・IQ4_NL のいずれか、それ以外のテンソルが BF16・F32・Q8_0・Q4_K・Q5_K・Q6_K・IQ4_XS のビルドです。ほかの量子化の組み合わせや `dspark-*.gguf` は読めません。expert の量子化バイト列は VRAM に載せ、計算時に GPU が格子表を使って直接デ量子化します（`chat`・`bench`・`serve` で使えます）。`bench` で `OCTO_CPU=1` なら従来どおり CPU でデ量子化します。格子の値が整数の形式（IQ1_S・IQ1_M・IQ2_XXS・IQ2_XS・IQ2_S）の gate/up は、活性を 64 要素ごとに int8 にして dp4a（int8 4 つの積和を 1 命令で行う命令）で掛けます。注意の行列は SQ-10 と同じ行ごとのスケールの int8 に量子化し直して読み、出力層が IQ4_XS ならそのまま読みます。そのため GGUF の値をそのまま使う計算とは logits が少し違います（1,000 位置の教師強制で、正解の負の対数尤度は 2.954 から 2.963）。IQ2_S のビルド（9.3 GB）の生成は、下書きなしで約 100 tokens/s でした。DFlash2 を使うと、「下書きモデルの比較」の節と同じ4つの入力で、コードの依頼 133.8、英語の文章の依頼 100.3、日本語の依頼 94.2、思考ありの依頼 138.5 tokens/s でした（`spec_bench`、貪欲法、各入力の後に 256 トークン、RTX 5060 Ti 16 GB）。1,420 トークンの prefill は 1.1 秒でした。prefill の expert の積は、重みのタイルを f16 にしてテンソルコアで掛けます。
+
 ### 公式の重み
 
 ```sh
 hf download thinkingmachines/Inkling-2-Mini --local-dir models/official
 ```
 
-ディレクトリに `model-00001-of-00001.safetensors` があれば公式の重みを、無ければ `.strata` のファイルを読みます。画像の部分の重みは使いません。
+ディレクトリに `model-00001-of-00001.safetensors` があれば公式の重みを、無ければ `.gguf` のファイル、それも無ければ `.strata` のファイルを読みます。画像の部分の重みは使いません。
+
+### QSA Indexer（`QSAW` v1、長い文脈の疎注意）
+
+[tamanekokoro/Inkling-2-Mini-QSA-Indexer](https://huggingface.co/tamanekokoro/Inkling-2-Mini-QSA-Indexer) が配布する Qwen Sparse Attention（QSA）用のインデクサ（`inkling2-qsa-indexer-v3.bin`、22.5 MiB、`QSAW` v1 形式）を併用すると、全注意の 8 仮想層（`vl = 5, 11, 17, 23, 29, 35, 41, 47`）で 4 トークンごとのブロックを採点し、先頭の sink・末尾の local と上位の remote ブロックだけ（既定の予算 4,096 トークン）に注意を絞って長い文脈の prefill と生成を高速化できます。SQ-10・GGUF・公式の重みのどれとも組み合わせられます。
+
+```sh
+hf download tamanekokoro/Inkling-2-Mini-QSA-Indexer --include "inkling2-qsa-indexer-v3.bin" --local-dir models/qsa
+```
+
+使う時は `--qsa-indexer` フラグまたは `OCTO_QSA` 環境変数でファイル（または `models/qsa` ディレクトリ）を指定するか、`inkling2-qsa-indexer-v3.bin` を本体モデルと同じディレクトリに置きます（`Model::open` が `QSAW` ヘッダを自動検出します。自動検出を止めたい時は `OCTO_QSA=0`）。`serve`・`chat`・`bench` のどれでも同じオプションが使えます。
+
+```sh
+OCTO_CTX=65536 ./target/release/octoling bench models/sq10 @prompt.txt 128 \
+  --qsa-indexer models/qsa/inkling2-qsa-indexer-v3.bin \
+  --qsa-budget 4096 --qsa-local 256 --qsa-sink 16
+```
+
+予算以下の位置では密注意のまま計算し、予算を超えた位置から疎注意に切り替わります。文脈長が VRAM に収まらない時は global 層の KV を主記憶に置き、疎注意で選ばれたブロックだけを読みます（1M 文脈まで対応）。
 
 ## 使い方
 
@@ -232,10 +265,12 @@ octoling bench <重みのディレクトリ> <トークンID,トークンID,...>
 ```text
 GPU に 11.47 GB 載せた (expert の枠 118 個、global 層の KV は f16)。残り 4.15 GB
 下書きモデル (DFlash2) に 0.65 GB 載せた。残り 2.95 GB
-http://127.0.0.1:8080/v1 で待ち受け中 (POST /v1/chat/completions, GET /v1/models)
+http://127.0.0.1:8080/ でチャットの画面、http://127.0.0.1:8080/v1 で API を待ち受け中 (POST /v1/chat/completions, GET /v1/models)
 ```
 
-エンドポイントは `GET /v1/models` と `POST /v1/chat/completions` の2つです。モデルの ID は `inkling-2-mini` です。
+ブラウザで `http://127.0.0.1:8080/` を開くと、チャットの画面を使えます。答えを流して表示し、思考は折りたためる欄に出します。思考の量・temperature・システムプロンプトなどは「設定」で変えられ、会話はブラウザ（localStorage）に保存します。画面は `src/chat.html` を実行ファイルに埋め込んだもので、外部のファイルは読みません。
+
+API のエンドポイントは `GET /v1/models` と `POST /v1/chat/completions` の2つです。モデルの ID は `inkling-2-mini` です。
 
 ```sh
 curl -s http://127.0.0.1:8080/v1/chat/completions \
@@ -310,8 +345,12 @@ generated 128 tokens: 98.3 tok/s
 
 | 変数 | 意味 | 既定 |
 |---|---|---|
-| `OCTO_CTX` | 文脈長の上限（トークン）。公式の重みでは 8,192 を超えると、global 層（文脈の全体を見る注意の層）の KV を主記憶に置き、注意を CPU で計算する（1 トークンに 32 KB）。この時は下書きモデルを使わない。SQ-10 では KV を VRAM に置く。8,192 を超えると global 層の KV を FP8 にし（`OCTO_KV`）、16 GB の GPU で 131,072 まで下書きモデルと一緒に入ることを確かめた | 8192 |
-| `OCTO_KV` | global 層の KV キャッシュの形式。`f16` か `fp8`（E4M3。1 トークンに 16 KB で、f16 の半分）。公式の重みで KV を主記憶に置くときは常に f16 | `OCTO_CTX` が 8,192 を超えると `fp8`、それ以外は `f16` |
+| `OCTO_CTX` | 文脈長の上限（トークン）。global 層（文脈の全体を見る注意の層）の KV は VRAM に余裕がある限り GPU に置く。8,192 を超えると FP8 になり（`OCTO_KV`）、16 GB の GPU で 131,072 まで入る。VRAM が足りない場合だけ主記憶に置き、注意を CPU で計算して下書きモデルも使わない（1 トークンに 32 KB） | 8192 |
+| `OCTO_KV` | global 層の KV キャッシュの形式。`bf16` か `fp8`（E4M3。1 トークンに 16 KB で、bf16 の半分）。`f16` は旧名として受け付ける（bf16 と同じ 2 バイト）。KV を主記憶に置くときは常に bf16 | `OCTO_CTX` が 8,192 を超えると `fp8`、それ以外は `bf16` |
+| `OCTO_QSA` | QSA Indexer（`QSAW` v1）のファイルまたはディレクトリへのパス。`0` で自動検出を無効化（CLI フラグ `--qsa-indexer` が優先） | 重みディレクトリ内の `QSAW` v1 を自動検出 |
+| `OCTO_QSA_BUDGET` | QSA 疎注意のトークン予算（`--qsa-budget` が優先） | 4096 |
+| `OCTO_QSA_LOCAL` | QSA で末尾に必ず残す local トークン数（`--qsa-local` が優先） | 256 |
+| `OCTO_QSA_SINK` | QSA で先頭に必ず残す sink トークン数（`--qsa-sink` が優先） | 16 |
 | `OCTO_DRAFT` | `0` で下書きモデルを使わない。`dspark` で、`dflash2.safetensors` があっても DSpark を使う。公式の重みでは `1` の時だけ使う（確かめる計算が遅く、下書きの分を取り返せないことが多いため） | SQ-10 は使う |
 | `OCTO_TAU` | 下書きを止めるしきい値。下書きの第1候補の確率の積がこれを下回ったら、そこで下書きを止める。実際のしきい値は、それまでの当たり方で 0.5〜2 倍に補正する | 0.35 |
 | `OCTO_KV_GB` | serve が主記憶に残す文脈の合計の上限（GB） | 4 |
@@ -352,11 +391,14 @@ SQ-10 の expert は、量子化したまま GPU で展開してテンソルコ�
 |---|---|
 | `src/main.rs` | コマンドの入口 |
 | `src/serve.rs` | チャットのテンプレート、サンプリング、ツール呼び出しの解釈、HTTP サーバー |
+| `src/chat.html` | serve が `GET /` で返すチャットの画面 |
 | `src/gpu.rs`・`src/gpu.cu` | GPU の順伝播と CUDA のカーネル |
 | `src/gpu/draft.rs` | 下書きモデル DSpark |
 | `src/gpu/dflash2.rs` | 下書きモデル DFlash2 |
 | `src/gpu/host_attn.rs` | 主記憶の KV に対する注意（CPU） |
 | `src/model.rs` | CPU だけの順伝播（GPU 版と比べる基準） |
+| `src/gguf.rs` | GSQ-RCO `.gguf` の読み込みとデ量子化 |
+| `src/qsa.rs` | `QSAW` v1（QSA Indexer）の読み込みと CPU 参照実装 |
 | `src/strata.rs` | `.strata` の読み込み |
 | `src/tq.rs` | `experts.tq`（トレリス量子化の expert）の読み込み |
 | `src/st.rs`・`src/nvfp4.rs`・`src/kernels.rs` | safetensors の読み込み、NVFP4 の展開、AVX-512 の内積 |
@@ -377,7 +419,7 @@ SQ-10 の expert は、量子化したまま GPU で展開してテンソルコ�
 | 組み立てで `AVX-512 が必要` | CPU に AVX-512 があるか。`.cargo/config.toml` の `target-cpu=native` を消していないか |
 | 起動時に `Unable to dynamically load the "nvrtc" shared library` | `LD_LIBRARY_PATH` に `libnvrtc.so` のディレクトリがあるか。Nix では `nix develop -c` を付けて実行する |
 | カーネルの読み込みで失敗する | NVRTC の版がドライバより新しくないか。GPU が計算能力 12.0 か |
-| `に safetensors も .strata もない` | 重みのディレクトリに `model-00001-of-00001.safetensors` か `.strata` があるか |
+| `に safetensors も .strata もない` | 重みのディレクトリに `model-00001-of-00001.safetensors`、`.gguf`、`.strata` のいずれかがあるか |
 | `tokenizer.json を読めない` | 重みのディレクトリに `tokenizer.json` があるか |
 | 起動時に VRAM が足りない | ほかのプロセスが VRAM を使っていないか。`OCTO_CTX` を小さくするか、`OCTO_DRAFT=0` で下書きモデルを読まない |
 | HTTP 400 `文脈長の上限を超えている` | プロンプトが `OCTO_CTX` 以上の長さ。`OCTO_CTX` を大きくする |
@@ -411,12 +453,18 @@ nix develop -c target/release/examples/spec_bench models/sq10 @prompt.txt 256
 | `OCTO_PROF` | 層や区切りごとに GPU と CPU の時間を出す |
 | `OCTO_TRACE` | CPU 版の各層の出力を、llama.cpp の `l_out-N` と比べられる形で出す |
 | `OCTO_DUMP` | CPU 版（`OCTO_CPU`）で、MoE の入力とルーターが選んだ expert と重みを、指定したファイルに1件ずつ書き出す（層 u32、入力 f32 × 2304、expert u32 × 8、重み f32 × 8）。量子化の誤差を実際の活性で測るのに使う |
+| `OCTO_GPU_DUMP` | GPU 版で `OCTO_DUMP` と同じ形式のファイルを書く。通常（CUDA Graph 再生）は `OCTO_GG_CPU=1` が必要。GPU dequant 経路の h を見るときは `OCTO_TRACE=1` を併用する（グラフを切って層ごとに読むので遅い） |
+| `OCTO_CPU_H` | `OCTO_GPU_DUMP` の書き出しついでに、CPU 側の `OCTO_DUMP` ファイルと先頭から比べ、最初の大きな差分とトークンごとの最大差分を出す。expert の id と重みの最初の不一致も出す（GPU dequant 経路では GPU が選んだ id/重みを記録する） |
+| `OCTO_GG_CPU` | GGUF の expert を GPU の dequant カーネルではなく CPU で計算する（切り分け用） |
+| `OCTO_GG_SCALAR` | GGUF の prefill の expert の積を、テンソルコアではなく検証と同じスカラーのカーネルで計算する（比べる用） |
+| `OCTO_CPU_KV_F16` / `OCTO_CPU_KV_BF16` | CPU 版の KV を GPU と同じ丸めにする（`1` で両方、`k` / `v` で片方）。CPU と GPU の logits を同じ精度で比べるのに使う |
 | `OCTO_FORCE` | spec_bench で、本体が選んだトークンをファイルのトークン ID の列に置き換える |
 
 ## 参考にしたもの
 
 - 順伝播の仕様は [llama.cpp](https://github.com/ggml-org/llama.cpp) の `src/models/inkling2.cpp` と `inkling2-loop.cpp` に合わせました。
 - `.strata` の形式は [Strata](https://github.com/Niko1221/Strata)（MIT）の `strata_reader.cpp`・`ink_manifest.h`・`sk_codecs.cpp` に合わせました。
+- QSA Indexer（`QSAW` v1）の形式とブロック採点の計算は [Tamanekokko/Strata](https://github.com/Tamanekokko/Strata)（MIT）の `tools/qsa/train_qsa_modal_v3.py`・`inkling2_engine.cu` および [tamanekokoro/Inkling-2-Mini-QSA-Indexer](https://huggingface.co/tamanekokoro/Inkling-2-Mini-QSA-Indexer) に合わせました。
 - 下書きモデル DSpark の構造は [Xolotl](https://github.com/Indras-Mirror/Xolotl)（MIT）の `src/program/inkling_dspark.cpp` と、llama.cpp の `src/models/dspark.cpp` に合わせました。
 - 下書きモデル DFlash2 の計算は [z-lab/dflash](https://github.com/z-lab/dflash) の `dflash/model.py`、[SGLang](https://github.com/sgl-project/sglang) の `srt/models/dflash.py`、[incoai/Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2)（Apache-2.0）の `sglang_inkling_dflash2.py` に合わせました。方式の説明は [Inco AI のブログ](https://inco.ai/blog/dflash2/) にあります。
 

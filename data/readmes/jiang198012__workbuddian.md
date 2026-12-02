@@ -18,7 +18,7 @@ project: Workbuddian
 domain: Obsidian 插件 / AI 聊天 / 本地 AI agent / Hermes Agent / CodeBuddy CLI / WorkBuddy
 audience: Obsidian 桌面端用户（Windows / macOS），中文为主
 runtime: Obsidian 1.7.2+；CodeBuddy CLI、WorkBuddy 桌面端或 Hermes Agent
-status: stable (2.7.1)
+status: stable (2.7.3)
 license: MIT
 -->
 
@@ -120,6 +120,8 @@ Windows 上的 Hermes 后端尚未在维护者的测试机上实机验证（自�
 1. 点左侧功能区的 Workbuddian 图标（小猪头像，提示「Workbuddian 聊天」），或在命令面板运行「打开聊天面板」。想要全宽面板，运行「在主编辑区打开大面板」。
 2. 输入消息，**Enter** 发送，**Shift + Enter** 换行。
 3. 模型列表加载后，可以在输入框工具栏切换模型。
+
+首次安装或更新后，如果插件确认连不上 AI 应用，输入框上方会出现一行灰色小字，点开可以看登录或设置步骤。连上后它会自动消失；点 × 后，这个版本不再显示。关闭记录只保存在这台电脑上，CodeBuddy 和 Hermes 分开记录。想再看步骤，在设置的「后端连接」里点「登录方法」旁的「查看」。
 
 ## 使用方法
 
@@ -232,6 +234,7 @@ agent 需要你做选择时，会在回复里弹出提问卡。一次可以有�
 | --- | --- | --- | --- |
 | 通用 | 界面语言 | Auto（跟随 Obsidian；Obsidian 没设语言时跟随系统）/ 中文 / English | Auto |
 | 后端连接 | 后端 | CodeBuddy 或 Hermes | CodeBuddy |
+| | 登录方法 | 查看 CodeBuddy CLI、WorkBuddy 和 Hermes 怎样登录或设置 | — |
 | | 运行模式 | 仅 Hermes：显示 ACP 完整版或 HTTP 轻量版，检测中显示「正在检测运行模式…」 | — |
 | | Hermes CLI 路径 | 仅 Hermes，留空自动发现 | 自动 |
 | | Gateway 地址 | 仅 Hermes，在「高级」折叠区；留空时自动发现，并始终按本机处理；填其他电脑的地址会直接使用轻量模式 | 自动 |
@@ -358,7 +361,7 @@ WorkBuddy 很可能以管理员身份运行，而 Obsidian 不是。完全退出
 
 ## 最新版本
 
-**2.7.1**：修复权限、停止按钮、会话显示和数据保存等问题。本机 Hermes CLI 无法使用时，要你确认才会改用不弹批准卡的轻量版；停止按钮只停对应的会话，停止后可以马上继续发送；关闭 Obsidian 窗口时，会结束插件启动的官方 CodeBuddy CLI。
+**2.7.3**：修复 Windows 上用 `.cmd` 或 `.bat` 启动 CLI 的问题。路径里有空格、括号等符号时也能启动，自定义代理的内容能完整传给 CLI（太长时除外，见更新记录）。还修复了两处安全问题：插件名或自定义代理里的特殊字符，以前可能被当成命令执行。如果你在 Windows 上这样启动 CLI，请尽快更新。
 
 完整的版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 

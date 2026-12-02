@@ -12,7 +12,6 @@
   <a href="https://github.com/useagenthq/useagent/releases"><img src="https://img.shields.io/badge/status-alpha-orange.svg" alt="Status: alpha"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-purple.svg" alt="License: AGPL-3.0"></a>
   <a href="https://github.com/useagenthq/useagent/stargazers"><img src="https://img.shields.io/github/stars/useagenthq/useagent?style=flat" alt="GitHub stars"></a>
-  <a href="https://github.com/useagenthq/useagent/issues?q=is%3Aopen+label%3Ahacktoberfest"><img src="https://img.shields.io/badge/Hacktoberfest-2026-ff8ae2.svg" alt="Hacktoberfest 2026"></a>
   <a href="https://useagent.org/docs/"><img src="https://img.shields.io/badge/docs-useagent.org-blue.svg" alt="Documentation"></a>
 </p>
 
@@ -21,7 +20,7 @@
   <a href="#self-hosting"><b>Self-host</b></a> ·
   <a href="https://useagent.org/#demo"><b>Watch the demo</b></a> ·
   <a href="https://useagent.org/docs/"><b>Docs</b></a> ·
-  <a href="#hacktoberfest-2026"><b>Contribute</b></a>
+  <a href="#contributing"><b>Contribute</b></a>
 </p>
 
 UseAgent gives Claude Code, Codex, OpenCode and Pi a shared workspace with
@@ -29,9 +28,18 @@ repositories, a terminal, a browser and your team's tools. Ask for research, a
 website, a spreadsheet or a code change from the web app, Slack or the API.
 Follow the work live, step in when you need to, and keep the files it makes.
 
+<!-- Excerpts from https://useagent.org/demos/: research 5.8-21.5s and routine 23.5-41.5s of
+     main-demo-neutral-4k60.mp4; app from card1, card3 and card4.mp4; bot 24.7-41s and
+     workspace 48.8-63s of product-tour.mp4. Sped up 1.2-1.5x. The research GIF is 960px
+     at 10fps; the rest are 800px at 8fps with JPEG fallbacks. Edited footage, not a speed benchmark. -->
+
 <p align="center">
   <a href="https://useagent.org/#demo">
-    <img src="docs/media/app-session.png" alt="An agent session in UseAgent: a live timeline, terminal and workspace panes" width="960">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/app-session.png">
+      <source srcset="docs/media/demo-research.gif" type="image/gif">
+      <img src="docs/media/app-session.png" alt="A research question goes into UseAgent, the agent reads primary sources in its own browser, and a brief with a dated source list lands in the thread" width="960">
+    </picture>
   </a>
 </p>
 
@@ -39,6 +47,78 @@ Follow the work live, step in when you need to, and keep the files it makes.
   <a href="https://useagent.org/#demo"><b>Watch the 63-second product tour →</b></a><br>
   <sub>Real product footage. No sign-in required.</sub>
 </p>
+
+## See it work
+
+<table>
+<tr>
+<td width="50%" valign="top">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demo-app.jpg">
+    <source srcset="docs/media/demo-app.gif" type="image/gif">
+    <img src="docs/media/demo-app.jpg" alt="A one-line request for a habit tracker, the agent's report with its files and demo video, and the finished app running in the agent's browser" width="100%">
+  </picture>
+
+**Build an app.** Asked for a habit tracker and a demo of it working, the
+agent wrote the app, ran it in its own browser and saved a demo video.
+
+</td>
+<td width="50%" valign="top">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demo-routine.jpg">
+    <source srcset="docs/media/demo-routine.gif" type="image/gif">
+    <img src="docs/media/demo-routine.jpg" alt="Creating a support bot with standing rules, running it on this week's cases, and putting the handoff on a Monday routine" width="100%">
+  </picture>
+
+**Hand off a weekly job.** A support bot reads the week's cases, drafts
+Monday's handoff with a case ID beside every claim, then runs every Monday at 9.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demo-bot.jpg">
+    <source srcset="docs/media/demo-bot.gif" type="image/gif">
+    <img src="docs/media/demo-bot.jpg" alt="Messaging a finance bot in its own thread and getting a three-point answer back" width="100%">
+  </picture>
+
+**Ask a bot like a coworker.** Each bot keeps one thread with its own context.
+Message it and it answers in its own voice.
+
+</td>
+<td width="50%" valign="top">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demo-workspace.jpg">
+    <source srcset="docs/media/demo-workspace.gif" type="image/gif">
+    <img src="docs/media/demo-workspace.jpg" alt="The sidebar with threads, projects and bots, and the library of artifacts, tasks, memory and secrets" width="100%">
+  </picture>
+
+**Keep it all in one place.** Threads, projects and bots share one rail. The
+library holds artifacts, tasks, memory and secrets.
+
+</td>
+</tr>
+</table>
+
+## Quick start
+
+**Use the hosted app.** Sign up at [app.useagent.org](https://app.useagent.org),
+start a thread and pick a free model. [Step by step →](#use-the-hosted-app)
+
+**Run it yourself.** One machine with Docker:
+
+```bash
+git clone https://github.com/useagenthq/useagent.git && cd useagent
+cp deploy/compose/env.example .env.compose   # fill in every placeholder
+docker compose --env-file .env.compose -f compose.local.yaml up --build
+```
+
+Then open http://localhost:3400. Before you start, set the secrets, a Daytona
+key, a gateway URL your sandboxes can reach and how people sign in. The
+[Compose guide](docs/operations/compose-releases.md) covers each setting;
+[Get started](#get-started) runs it from source and [Self-hosting](#self-hosting)
+puts it on a server.
 
 ## Why teams pick UseAgent
 
@@ -109,6 +189,60 @@ No install, no credit card. Start here:
 
 Watch the agent work in its browser and terminal, answer it when it asks, and
 open the files it makes.
+
+## Ideas to try
+
+Paste one into a new thread and change the details to fit your work.
+
+**Research a decision.** You get a brief in the thread with a dated source list.
+
+```text
+Should a five-person startup use Postgres full-text search or a hosted search
+service? Read the official docs and pricing pages, cite each claim with a link
+and the date you checked it, and end with a recommendation.
+```
+
+**Build a small website.** You get the site running in the agent's browser,
+screenshots and the source files.
+
+```text
+Build a one-page website for a neighborhood bakery with opening hours, a menu
+with prices and a contact form. Run it, check it at phone width, and send me
+screenshots and the source files.
+```
+
+**Make a spreadsheet from your data.** Attach a CSV first. You get a
+spreadsheet file to open or download.
+
+```text
+Turn the attached CSV of last month's orders into a spreadsheet with revenue by
+week and by product, a chart of the weekly totals, and a tab that lists rows
+that look wrong.
+```
+
+**Fix a bug and open a pull request.** Pick the repository under **Choose
+project** first. You get a pull request with the fix and a test.
+
+```text
+The signup form accepts an empty email address. Find the cause, fix it, add a
+test that fails without the fix, and open a pull request.
+```
+
+**Run a job every week.** Make a bot for your repository, then use **Add
+routine** in its details with this prompt, set to Mondays at 9. Each run posts
+in the bot's thread.
+
+```text
+Read last week's merged pull requests and post a short changelog: what
+shipped, what changed for users, and who to thank.
+```
+
+**Ask from Slack.** In a channel where UseAgent is installed, mention it. The
+answer comes back in the Slack thread.
+
+```text
+@UseAgent what changed in the billing service this week? Link the pull requests.
+```
 
 ## Features
 
@@ -188,14 +322,8 @@ recalled facts, correct them, and keep personal and organization memory separate
 - **[Files you can use](https://useagent.org/docs/product/artifacts/)** - documents,
   spreadsheets, presentations, PDFs, images, and videos. Supported workpieces
   have revisioned edits and native exports.
-- **[Work from Slack](https://useagent.org/docs/channels/slack/)** - mention an
-  agent, send attachments, and receive artifacts in the thread.
-- **[Recurring work](https://useagent.org/docs/product/automations/)** - schedule
-  tasks, inspect their history, or run one immediately.
 - **[Approval controls](https://useagent.org/docs/concepts/gateway-tools-and-approvals/)** -
   gated tools pause for a decision and resume with a one-shot, argument-bound capability.
-- **[Durable sessions](https://useagent.org/docs/concepts/events-and-streaming/)** -
-  Postgres stores the event timeline; recovery re-probes live sessions after a restart.
 
 
 ## Supported agents
@@ -212,11 +340,10 @@ your configuration. See the [engine guide](https://useagent.org/docs/concepts/en
 
 | Surface | What's connected |
 |---|---|
-| **Where work starts** | Web app, Slack, email, REST API, CLI and MCP, schedules. Every channel enters through the same run door |
-| **Native** | Slack (mentions, threads, delivery), GitHub (App auth, clones, PRs) |
+| **Where work starts** | Web app, [Slack](https://useagent.org/docs/channels/slack/) (mention an agent, send attachments, get files back in the thread), email, REST API, CLI and MCP, and [schedules](https://useagent.org/docs/product/automations/) you can inspect or run now. Every channel enters through the same run door |
+| **Code** | GitHub (App auth, clones, pull requests) |
 | **Via connectors** | Gmail, Linear, Notion, HubSpot. OAuth runs through the broker and tokens stay sealed on the server |
-| **Workspace** | Knowledge base, team memory, skills and playbooks, scheduled automations |
-| **Open for contributors** | [Discord, Telegram, Microsoft Teams, webhooks, a GitHub Action](https://github.com/useagenthq/useagent/issues?q=is%3Aopen+label%3Ahacktoberfest) |
+| **Open for contributors** | [Discord, Telegram, Microsoft Teams, webhooks, a GitHub Action](https://github.com/useagenthq/useagent/issues?q=is%3Aopen+label%3A%22help+wanted%22) |
 
 ## Get started
 
@@ -279,7 +406,8 @@ Three properties do the heavy lifting:
 1. **The engine is a plug.** Every engine speaks one event format through its
    adapter, so you can swap engines and keep your threads, files and memory.
 2. **Every run is an event log.** Postgres is the source of truth: runs survive
-   backend restarts, replay exactly and stay inspectable afterwards.
+   backend restarts, replay exactly and stay inspectable afterwards
+   ([events and streaming](https://useagent.org/docs/concepts/events-and-streaming/)).
 3. **Credentials never enter the sandbox.** The agent's computer is isolated.
    Every integration call crosses the trusted gateway as a typed tool, and the
    keys stay on your control plane.
@@ -296,19 +424,19 @@ Three properties do the heavy lifting:
 More in the [documentation](https://useagent.org/docs/) and the interactive
 [request-flow diagram](docs/architecture/request-flow.html).
 
-## Hacktoberfest 2026
+## Contributing
 
-UseAgent is in [Hacktoberfest](https://hacktoberfest.com). Pick an issue with
-the [`hacktoberfest`](https://github.com/useagenthq/useagent/issues?q=is%3Aopen+label%3Ahacktoberfest)
-label, comment that you're taking it, and open a pull request.
+Pull requests are welcome. Comment on an issue to take it, then open a pull request.
 
-- **New here?** Start with [`good first issue`](https://github.com/useagenthq/useagent/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
-- **Want something bigger?** The channel issues (Discord, Telegram, Microsoft Teams)
-  build on the existing connector framework, with the email connector as a worked example.
-- **How it counts:** merged, approved or `hacktoberfest-accepted` pull requests count.
-  Low-effort pull requests are closed.
+- **New here?** Start with a [`good first issue`](https://github.com/useagenthq/useagent/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+- **Want something bigger?** Pick a [`help wanted`](https://github.com/useagenthq/useagent/issues?q=is%3Aopen+label%3A%22help+wanted%22)
+  issue. The new channels build on the connector framework, with the email connector as a worked example.
+- **Before your first pull request,** read [CONTRIBUTING.md](CONTRIBUTING.md).
+  Contributions are accepted under the [CLA](CLA.md), and every merged pull request gets a thank-you from the maintainers.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first pull request.
+<a href="https://github.com/useagenthq/useagent/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=useagenthq/useagent&amp;columns=24" width="720" alt="People who have contributed to UseAgent">
+</a>
 
 ## Community
 

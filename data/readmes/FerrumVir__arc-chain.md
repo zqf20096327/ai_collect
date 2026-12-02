@@ -13,21 +13,57 @@ ARC's protocol and product code are developed in this repository. Reviewed
 upstream components vendored for reproducibility are identified under
 `vendor/`; they are not represented as ARC-authored code.
 
-## v0.8.27 release status and quickstart
+## v0.8.29 release status and quickstart
 
-**Published update:** v0.8.27 ships under the `desktop-update-existing-validators-v1`
-release profile while validators remain on v0.8.26. It recovers overdue desktop
-update checks and retries, and adds automatic headless partial-shard selection.
-Eligible workers receive layer assignments automatically. Hosts that fail the
-memory and model checks keep the whole-model fallback; explicit `full` mode
-persists across updates. See the [headless guide](docs/HEADLESS_INSTALL.md) for
-mode choices and upgrade steps.
+**Published update:** v0.8.29 remains the latest published modern release
+(non-global `Latest`); it shipped under the
+`desktop-update-existing-validators-v1` release profile against an attested
+validator baseline of v0.8.26 at publication, and the global `Latest` legacy
+bridge v0.7.15 still pins v0.8.29 with an unchanged `install.sh` SHA-256. It
+enrolls eligible desktop
+and headless installations without a saved compute opt-out by default, prepares
+and verifies the pinned canonical model under bounded recovery and admission
+checks, selects partial-shard worker mode when eligible, and guards model-free
+observer launches with `--no-model-autodiscovery` and scrubbed inherited
+environment variables. Explicit compute opt-outs, manual-stop state, explicit
+`--worker-mode full`, and admission boundaries remain preserved; failed
+automatic model preparation or shard admission stays observer without falling
+back to whole-model execution. See the [headless guide](docs/HEADLESS_INSTALL.md)
+for mode choices, `--observer-only` / `--enable-compute` controls, and upgrade steps.
 
-Partial-worker readiness and submitted shard steps are not whole jobs
-or rewards. Multi-worker partial-shard rewards remain disabled. Publication
-alone does not establish six-range community coverage or 100 active operators.
+**Release and deployment status (2026-12-01):** All six live production
+validators upgraded and independently finalized on exact v0.8.31
+(`08b2a272e130c4c96ee00332c6e797e74dca21c0`, binary SHA-256
+`62cb44b2bf6fb5ec6f35db28995349652616f24482bb0092e57a7f674708d6a9`; preflight
+run `46690258921/1` passed all 22 jobs, independent six-host quorum and handoff
+run `46745228108/1` passed with artifact `15537759924`, and all six post-soak
+live cryptographic qualification proofs verified), so live validators no longer
+run v0.8.26 or v0.8.30. However, modern v0.8.31 was not published: explicit
+release run `46745638867/1` (`release-quality` job `142994948004`) failed the
+`sdks/typescript` dev audit on `minimatch` `11.0.1` (`GHSA-cf2h-pxjq-68xw` high
+and `GHSA-c859-jr93-m5j4` moderate) before any release was published (separate
+from default tag-push run `46745623678`, which failed closed as expected
+without workflow_dispatch inputs); no v0.8.31 release was published, and the
+immutable v0.8.31 tag remains fixed and not published. Earlier immutable tag
+v0.8.30 (`d7752d719dc4c4678ffc6b39f3c46adb23c352be`, explicit release run
+`46677060581` failed on `sdks/typescript` devDependency `cross-spawn` `7.0.6` /
+`GHSA-ghv9-86vm-4v8m`) also remains fixed and not published. Legacy bridge
+v0.7.16 has not been repinned, qualified, or published. Candidate v0.8.32 is
+checked in on this branch (pinning `minimatch` `11.0.8` with no runtime source
+changes beyond version) and is not published, signed, or deployed. Keep install
+commands pinned to v0.8.29 until a new release is actually published.
 
-The v0.8.27 update profile refuses legacy v0.7 migration. A separately qualified cutover release with authentic cutover and retirement evidence is required.
+As observed on 2026-12-01 (timestamp `1796158474.6879742` UTC), live community
+inventory is 8 registered identities (5 eligible whole workers, 1 ready partial
+worker covering only range `[0,6)` with 5 ranges missing, and 2 relays); the
+independent physical operator count is unknown, and validators, fixtures,
+simulations, temporary VMs/downloads, and historical 12-temporary-worker
+benchmarks are not operators. Partial-worker readiness and submitted shard steps are not whole jobs
+or rewards. Multi-worker partial-shard rewards remain disabled. Release
+qualification and publication are not live fleet-adoption proof and do not
+establish six-range community coverage, unbounded scaling, or 100 active operators.
+
+The v0.8.29 update profile refuses legacy v0.7 migration. A separately qualified cutover release with authentic cutover and retirement evidence is required.
 The dated v0.8.16 observation below remains a historical record.
 
 <!-- ARC_PUBLIC_TRUTH_BEGIN -->
@@ -48,30 +84,38 @@ The dated v0.8.16 observation below remains a historical record.
 This README does not use the moving `latest` release as an install source. The
 immutable v0.8.x release is intentionally not promoted to GitHub's global
 `latest` channel while unsigned v0.7 updaters remain in the field. The
-legacy updater is not a supported migration mechanism. This release uses
-`desktop-update-existing-validators-v1`, while validators remain on v0.8.26, and
-refuses legacy migration; an exact tag does not change that release profile.
+legacy updater is not a supported migration mechanism. The published v0.8.29 release uses
+`desktop-update-existing-validators-v1` (which attested a v0.8.26 validator
+baseline at publication) and refuses legacy migration; an exact tag does not
+change that release profile. As of 2026-12-01, all six live validators run
+deployed-but-unpublished v0.8.31 (publication blocked before release), the
+v0.7.15 global `Latest` legacy bridge still pins v0.8.29 (legacy bridge v0.7.16
+has not been repinned, qualified, or published), and candidate v0.8.32
+is not published, signed, or deployed.
 
-The protected v0.8.0 tag has no published assets. The current release is
-v0.8.27. The
-[exact v0.8.27 release](https://github.com/FerrumVir/arc-chain/releases/tag/v0.8.27)
+The protected v0.8.0 tag has no published assets, and both immutable v0.8.30
+and v0.8.31 tags have no published release. The latest published modern release
+is v0.8.29. The
+[exact v0.8.29 release](https://github.com/FerrumVir/arc-chain/releases/tag/v0.8.29)
 carries the signed release assets, `SHA256SUMS`, and `SHA256SUMS.sig`, so an
-SSH/EC2/VPS operator can run this observer/router quickstart (add a verified
-`--model` path to execute inference):
+SSH/EC2/VPS operator can run this quickstart (eligible hosts enroll in bounded
+canonical model preparation and partial-shard admission by default; pass
+`--observer-only` for a guarded model-free observer or `--worker-mode full --model ...`
+for explicit whole-model execution):
 
 ```bash
-curl -fsSLO --proto '=https' --proto-redir '=https' --tlsv1.2 https://raw.githubusercontent.com/FerrumVir/arc-chain/v0.8.27/install.sh
-ARC_INSTALL_SHA256=3ff9c530ad3585a5916d84098fd05984b0d454355a3751dba8a05df54b5b3c22
+curl -fsSLO --proto '=https' --proto-redir '=https' --tlsv1.2 https://raw.githubusercontent.com/FerrumVir/arc-chain/v0.8.29/install.sh
+ARC_INSTALL_SHA256=dad2d2499dc707ee15bb578d6cad7ace68ba3fc9d56fe8ac7ef7a7e09d361e44
 if command -v sha256sum >/dev/null 2>&1; then
   printf '%s  %s\n' "$ARC_INSTALL_SHA256" install.sh | sha256sum -c -
 else
   printf '%s  %s\n' "$ARC_INSTALL_SHA256" install.sh | shasum -a 256 -c -
 fi
-bash install.sh --version 0.8.27
+bash install.sh --version 0.8.29
 ```
 
-Expected `install.sh` SHA-256 for v0.8.27:
-`3ff9c530ad3585a5916d84098fd05984b0d454355a3751dba8a05df54b5b3c22`.
+Expected `install.sh` SHA-256 for v0.8.29:
+`dad2d2499dc707ee15bb578d6cad7ace68ba3fc9d56fe8ac7ef7a7e09d361e44`.
 
 The unified release contract restores headless Linux amd64 and arm64, Intel
 and Apple Silicon macOS, Windows CLI binaries, signed desktop-updater payloads,
@@ -182,15 +226,15 @@ trade, not a better prover.
 
 ### Desktop GUI (requires a screen)
 
-| Desktop build target | Normalized v0.8.27 asset |
+| Desktop build target | Normalized v0.8.29 asset |
 |---|---|
-| **macOS — Apple Silicon** (built/packaged on macOS 15) | [DMG](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.27/arc-desktop-macos-arm64.dmg) |
-| **macOS — Intel** (built/packaged on macOS 15 Intel) | [DMG](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.27/arc-desktop-macos-x86_64.dmg) |
-| **Windows — x86_64** (built/packaged on GitHub `windows-latest`) | [NSIS installer](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.27/arc-desktop-windows-x86_64-setup.exe) · [MSI](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.27/arc-desktop-windows-x86_64.msi) |
-| **Linux desktop — x86_64** (built/packaged on Ubuntu 24.04) | [AppImage](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.27/arc-desktop-linux-x86_64.AppImage) · [.deb](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.27/arc-desktop-linux-x86_64.deb) · [.rpm](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.27/arc-desktop-linux-x86_64.rpm) |
+| **macOS — Apple Silicon** (built/packaged on macOS 15) | [DMG](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.29/arc-desktop-macos-arm64.dmg) |
+| **macOS — Intel** (built/packaged on macOS 15 Intel) | [DMG](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.29/arc-desktop-macos-x86_64.dmg) |
+| **Windows — x86_64** (built/packaged on GitHub `windows-latest`) | [NSIS installer](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.29/arc-desktop-windows-x86_64-setup.exe) · [MSI](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.29/arc-desktop-windows-x86_64.msi) |
+| **Linux desktop — x86_64** (built/packaged on Ubuntu 24.04) | [AppImage](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.29/arc-desktop-linux-x86_64.AppImage) · [.deb](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.29/arc-desktop-linux-x86_64.deb) · [.rpm](https://github.com/FerrumVir/arc-chain/releases/download/v0.8.29/arc-desktop-linux-x86_64.rpm) |
 
-These stable names are generated by the unified v0.8.27 release pipeline, and
-the links point at the published v0.8.27 release.
+These stable names are generated by the unified v0.8.29 release pipeline, and
+the links point at the published v0.8.29 release.
 The macOS package metadata declares 11.0 as its minimum, but CI currently runs
 the package only on macOS 15; no older-macOS or Windows-version runtime floor is
 claimed until those exact versions receive a release-blocking test.
@@ -202,11 +246,16 @@ The public v0.7.11 desktop could manually check, verify, and install a signed
 update from Settings, but its saved automatic-update preference never started
 a scheduler. v0.8 desktops check the signed manifest shortly after startup and
 on a recurring schedule when **Check for app updates automatically** is on. In
-v0.8.27, native ticks recover overdue startup, periodic, failed-check retry,
+v0.8.28, native ticks recover overdue startup, periodic, failed-check retry,
 auto-install, and shutdown-reconciliation waits when webview timers suspend—including
 manual shutdown reconciliation while automatic checks are disabled—and one
 deadline wrapper prevents cancelled or replaced callbacks from running stale
-checks. Since
+checks. In v0.8.29, eligible existing installations without a saved compute
+opt-out enroll automatically without the earlier upgrade opt-in dialog, share
+one managed shutdown boundary across Quit, tray Quit, and window close without
+a tray, scrub inherited `ARC_COMMUNITY_RPC_URLS` and `ARC_MODEL_URL`, and
+require `--no-community --no-model-autodiscovery` on ordinary observer launches
+while preserving explicit opt-outs and manual-stop state. Since
 v0.8.14, **Install signed app updates automatically when idle** is also on by
 default: ARC downloads a signed update in the background, installs it when no
 jobs are running, and restarts. v0.8.14 turned it on once for desktops that
@@ -226,10 +275,10 @@ and FAQ.
 
 ### Headless / server node (no GUI or display required)
 
-The v0.8.27 headless assets target Linux x86_64/amd64 and ARM64, macOS Apple
+The v0.8.29 headless assets target Linux x86_64/amd64 and ARM64, macOS Apple
 Silicon and Intel, and Windows x86_64. The installer supports Linux and macOS;
 Windows Server operators download the two `.exe` assets and `SHA256SUMS`
-manually from the exact v0.8.27 release. The Linux x86_64/amd64 artifact is
+manually from the exact v0.8.29 release. The Linux x86_64/amd64 artifact is
 built on Ubuntu 22.04 and must boot with `DISPLAY` unset on Ubuntu 22.04,
 24.04, and 26.04 before publication; the ARM64 artifact has the same GUI-free
 runtime gate on Ubuntu 24.04 and 26.04. The macOS binaries boot on macOS 15
@@ -237,22 +286,22 @@ Apple-Silicon and Intel runners, and the Windows x86_64 binary boots on GitHub's
 `windows-latest` runner; those gates do not establish older OS-version floors.
 
 The following recovery command is intentionally pinned to the complete
-`v0.8.27` release. The moving `latest` alias is never used by the initial
+`v0.8.29` release. The moving `latest` alias is never used by the initial
 install command.
 
 ```bash
-curl -fsSLO --proto '=https' --proto-redir '=https' --tlsv1.2 https://raw.githubusercontent.com/FerrumVir/arc-chain/v0.8.27/install.sh
-ARC_INSTALL_SHA256=3ff9c530ad3585a5916d84098fd05984b0d454355a3751dba8a05df54b5b3c22
+curl -fsSLO --proto '=https' --proto-redir '=https' --tlsv1.2 https://raw.githubusercontent.com/FerrumVir/arc-chain/v0.8.29/install.sh
+ARC_INSTALL_SHA256=dad2d2499dc707ee15bb578d6cad7ace68ba3fc9d56fe8ac7ef7a7e09d361e44
 if command -v sha256sum >/dev/null 2>&1; then
   printf '%s  %s\n' "$ARC_INSTALL_SHA256" install.sh | sha256sum -c -
 else
   printf '%s  %s\n' "$ARC_INSTALL_SHA256" install.sh | shasum -a 256 -c -
 fi
-bash install.sh --version 0.8.27
+bash install.sh --version 0.8.29
 ```
 
 Expected `install.sh` SHA-256:
-`3ff9c530ad3585a5916d84098fd05984b0d454355a3751dba8a05df54b5b3c22`.
+`dad2d2499dc707ee15bb578d6cad7ace68ba3fc9d56fe8ac7ef7a7e09d361e44`.
 
 The bootstrap installer comes from the owner-created protected source tag.
 It resolves an exact immutable, non-draft release, requires GitHub to identify
@@ -351,32 +400,38 @@ Choose one setup after downloading and verifying the installer above.
 Use custom ports and a dedicated data volume:
 
 ```bash
-bash install.sh --version 0.8.27 \
+bash install.sh --version 0.8.29 \
   --port 19090 --p2p-port 19091 --data-dir /srv/arc-data
 ```
 
 Install files without starting a service or scheduling updates:
 
 ```bash
-bash install.sh --version 0.8.27 --no-service --no-auto-update
+bash install.sh --version 0.8.29 --no-service --no-auto-update
+```
+
+Keep the node explicitly in guarded observer-only mode (persists compute off and launches with `--no-model-autodiscovery`):
+
+```bash
+bash install.sh --version 0.8.29 --observer-only
 ```
 
 Provide a verified model and let automatic mode choose the worker role:
 
 ```bash
-bash install.sh --version 0.8.27 --model /absolute/path/to/model.gguf
+bash install.sh --version 0.8.29 --model /absolute/path/to/model.gguf
 ```
 
 Keep whole-model execution explicitly:
 
 ```bash
-bash install.sh --version 0.8.27 --worker-mode full --model /absolute/path/to/model.gguf
+bash install.sh --version 0.8.29 --worker-mode full --model /absolute/path/to/model.gguf
 ```
 
 Require partial-shard qualification before changing an existing service:
 
 ```bash
-bash install.sh --version 0.8.27 --worker-mode shard --model /absolute/path/to/model.gguf
+bash install.sh --version 0.8.29 --worker-mode shard --model /absolute/path/to/model.gguf
 ```
 
 For an install that kept the scheduled updater, choose the command matching
@@ -396,9 +451,11 @@ sudo /var/lib/arc-chain/bin/arc-installer --update-only --install-dir /var/lib/a
 
 Update mode intentionally resolves the newest immutable, non-draft release,
 requires the complete bundle for the installed platform, verifies its signed
-manifest, and refuses any downgrade; do not add `--version 0.8.27` when the goal
-is to discover a later safe update. Same-version `--update-only` reconciles missing or stale `worker-policy.conf` launcher policy
-and can promote an `auto` whole-model fallback to `shard` when qualification now
+manifest, and refuses any downgrade; do not add `--version 0.8.29` when the goal
+is to discover a later safe update. Same-version `--update-only` reconciles
+missing or stale `worker-policy.conf`, retries pending canonical model
+preparation, reconciles pre-guard observer or pre-scrub runners, and can
+promote an `auto` whole-model fallback to `shard` when qualification now
 passes; an already reconciled unchanged policy exits as a no-op (`Already up to
 date`). Older scheduled installers first update the node and replace
 `arc-installer` with the signed new installer, then reconcile launcher policy on
@@ -416,15 +473,25 @@ updater and treats TERM-only process death as retirement evidence, never as a
 graceful-drain claim; the signed cutover and offline receipt govern whether
 v0.8 may start.
 
-Without `--model`, the node resolves to observer/router mode and will not
-execute local model inference. It still joins with `--stake 0 --community-mode`;
-stake-zero is the safe community posture, but rewards and work assignment are
-determined by the network and are not guaranteed by the installer. See
+In v0.8.29, omitting `--model` enrolls eligible hosts in compute by default:
+the installer verifies a reusable pinned canonical model or prepares the pinned
+download before replacing the service, then runs memory and six-layer
+partial-shard admission. Failed automatic preparation or admission stays in
+guarded observer mode (`--stake 0 --community-mode --no-model-autodiscovery`)
+without falling back to whole-model execution, and later updater runs retry
+pending preparation. Pass `--observer-only` to persist compute off (observer
+installs enforce release `>= 0.8.29` and pass `--no-model-autodiscovery`), or
+`--enable-compute` to reenable automatic preparation; `run-arc-node` scrubs
+inherited `ARC_COMMUNITY_RPC_URLS` and `ARC_MODEL_URL` across all modes, and
+stopped or disabled services retain their prior state. Stake-zero remains the
+safe community posture, and rewards and work assignment are determined by the
+network rather than guaranteed by the installer. See
 [`docs/HEADLESS_INSTALL.md`](docs/HEADLESS_INSTALL.md) for service commands,
 firewall notes, upgrade behavior, and Windows verification. The short operator
 demo is [`docs/COMMUNITY-NODE-WALKTHROUGH.md`](docs/COMMUNITY-NODE-WALKTHROUGH.md).
 
-With `--model`, `--worker-mode` defaults to `auto` and persists configured mode,
+With an explicit `--model` (kept separate from the automatically managed
+model), `--worker-mode` defaults to `auto` and persists configured mode,
 resolved mode, model path, policy revision, and the running installer SHA-256 in
 `worker-policy.conf` (which rolls back atomically with the service). `auto`
 qualifies pinned partial-shard mode (`--community-shard-worker`) only when the
@@ -997,7 +1064,7 @@ See `docs/HOW-SHARDING-WORKS.md` for the wire protocol.
 **Superseded.** This section is the dated record from the 2026-08-31 source
 freeze, kept for history. It was written before v0.8.16 was released on
 2026-10-27 and no longer describes the network. For the current status, see
-[v0.8.27 release status and quickstart](#v0827-release-status-and-quickstart).
+[v0.8.29 release status and quickstart](#v0829-release-status-and-quickstart).
 
 > **Source-freeze snapshot (2026-08-31; tag-stable):** At this commit's review
 > cutoff, v0.8.0 / protocol v3 was not published or deployed, and GitHub

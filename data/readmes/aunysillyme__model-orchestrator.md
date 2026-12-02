@@ -67,6 +67,7 @@ aunx --help
 | [lean-computer-use](https://github.com/aunysillyme/lean-computer-use) | Background Mac computer control for AI agents: desk tools, a fresh runner subagent, retry guards and a transcript token meter, installed with one command |
 | [decompose](https://github.com/aunysillyme-dev/aunx-decompose) | Task planner and wave checker for AI coding agents: splits prompts into checkable units and parallel waves, rejecting cycles and overlapping writes |
 | [aunx-skills](https://github.com/aunysillyme-dev/aunx-skills) | Ten standalone agent skills for Claude Code, Codex, Cursor and Gemini CLI: full output keeper, number guard, docs fetch ladder, rename sweep and more |
+| [stack](https://github.com/aunysillyme-dev/stack) | AI tools list for everything you build with AI: curated stacks of tools, models and workflows as open JSON. Video and design live, more coming. |
 <!-- set:end -->
 
 ## Model routing and request-level proxies
@@ -96,7 +97,7 @@ The installer detects your AI tools, shows the proposed setup and asks **Write t
 |---|---|---|
 | Claude Code | `claude-code` | Anthropic's terminal agent; project rules, subagents and routing hooks when main |
 | Codex | `codex` | OpenAI's terminal agent; read-only filesystem sandbox for `--audit`, project rules when main |
-| Antigravity | `agy` | Google's terminal agent; project rules and custom agents when main |
+| Gemini (via Antigravity CLI) | `agy` | Google's terminal agent; project rules and custom agents when main |
 | Grok | `grok` | xAI's terminal agent on a subscription |
 | Hermes | `hermes` | A free terminal agent using the providers you authenticate |
 | Qwen Code | `qwen` | A terminal agent using your provider key; project rules when main |
@@ -190,7 +191,7 @@ Use `--tools codecalc,reliquary-tc,context7` to select them. Without a companion
 
 ### What is a model router for coding agents?
 
-It helps an agent match a task to a model, effort level and toolset. Run `npx model-orchestrator` to install editable rules, subagents and a CLI runner for your setup; your agent makes the routing decision.
+A model router helps an AI coding agent match each task to a model tier, effort level and toolset. Run `npx model-orchestrator` to install editable routing rules, subagents and a CLI runner for your setup; your agent makes the routing decision.
 
 ### How do I use Claude Code and Codex together?
 
@@ -206,11 +207,11 @@ Install routing rules with `npx model-orchestrator`, so your agent has guidance 
 
 Use `aunx route "rename this file"` for a keyword-based suggestion, then apply your installed `ORCHESTRATOR.md` at level 1, or `ROUTING.md` and `TIERS.md` at level 2 and up, to the actual task. Role selects the job, complexity sets effort, and the consequences of a mistake affect the model and reviewer.
 
-### How does this work with an AI gateway or LLM router?
+### How does model-orchestrator work with an AI gateway or LLM router?
 
-It coordinates multi-agent work at task level; a proxy such as LiteLLM or OpenRouter can route the API requests underneath it. `npx model-orchestrator --level 3` includes gateway templates when you want that setup.
+model-orchestrator coordinates multi-agent work at the task level, while a proxy such as LiteLLM or OpenRouter routes API requests underneath it. `npx model-orchestrator --level 3` includes gateway templates when you want that setup.
 
-### How does an agent install and run it headlessly?
+### How does an agent install and run model-orchestrator headlessly?
 
 Pass `--yes --level 2 --ais claude-code,codex --project . --dir ./ai-orchestrator` to `npx model-orchestrator`; add `--dry-run` to preview. Existing edits are preserved by default, and `--update-docs` refreshes files whose installed hashes still match.
 
@@ -262,7 +263,7 @@ The lane wiring and the output judges were written against these versions, which
 | `grok` | xAI | 1.0.5 | `test/fixtures/grok-1.0.5.json`, a recorded run |
 | `hermes` | Nous Research | 0.20.0 | `test/fixtures/hermes-0.20.0.txt`, a recorded run |
 | `qwen` | Alibaba | 0.22.3 | `test/fixtures/qwen-0.22.3-nokey.json`, a recorded run |
-| `ollama` | Ollama | 0.40.16 | the pinned image the level 3 box runs, `ollama/ollama:0.40.16@sha256:a372a1c0d1e15b68e9521189785c3ca17795c26c2356f8b1b10122cfb59ed0d7` |
+| `ollama` | Ollama | 0.40.19 | the pinned image the level 3 box runs, `ollama/ollama:0.40.19@sha256:937b59fe25ffdcc9da5bb392243d72f18b2b8e5ddfdd7a29f015ef8e79fb5ba3` |
 
 Generated from `src/catalog.js` by `npm run gen:catalog`; `npm test` fails if this table and the catalog disagree. Original vendor fixtures were captured 2026-09-06; [fixture provenance](test/fixtures/README.md) records later captures and remaining gaps.
 

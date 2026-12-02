@@ -122,4 +122,4 @@ eai-rk3588/
 
 ## License
 
-MIT License
+This project is [MIT](./LICENSE) licensed.

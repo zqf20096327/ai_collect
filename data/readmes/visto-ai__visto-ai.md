@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://demo.visto-ai.com"><strong>Live demo</strong></a> ·
   <a href="https://visto-ai.com">Website</a> ·
   <a href="https://visto-ai.com/docs">Documentation</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -33,6 +34,14 @@ Visto AI reviews every pull request on your GitHub repositories and answers two 
 2. **Which parts need a human, and why?** Every changed block gets a score from 0% to 100% for how much it needs a person's judgement. Blocks at or above your threshold are listed for a reviewer, with the exact lines and the reason.
 
 Reviewers read only what is risky. Low-risk pull requests can be approved automatically and merge without waiting. And it all runs on your servers, with the model you choose.
+
+## Live demo
+
+**[demo.visto-ai.com](https://demo.visto-ai.com)** runs Visto AI on every pull request of this repository, on a free model. Sign in with any GitHub account and look around as a viewer: the overview, the activity, every review with its scores and findings, the repositories and the memory.
+
+**Try it on your own change.** Open a pull request to this repository (not a draft): the demo reviews only pull requests opened here, not ones inside a fork. The quickest way is to edit any file on GitHub: it makes the fork for you and offers the pull request. The review starts as soon as it is opened: watch it move through its stages under **In review now** on the demo's Activity page, then read it on your pull request, usually within a few minutes. Push again and it reviews the new commits. A pull request from a fork is never approved automatically.
+
+The same reviews are on GitHub, where developers see them: [#63](https://github.com/visto-ai/visto-ai/pull/63) was approved automatically, and [#61](https://github.com/visto-ai/visto-ai/pull/61) had two blocks sent to a person and two findings on their lines.
 
 ## What a review looks like
 
@@ -99,6 +108,17 @@ Then:
 
 The [Quick start guide](https://visto-ai.com/docs/quick-start/) walks through every step, including the web UI and putting the service behind HTTPS. If you already run Postgres, you can [use plain `docker run`](https://visto-ai.com/docs/quick-start/#run-it-with-docker-run-instead) without Compose. To build from source, clone the repository and run `docker compose up -d --build --wait`.
 
+### Review on your machine
+
+To try it without setting up the service, the `visto-ai` command runs the same review locally and prints it, on open pull requests or on a branch before you open its pull request. It needs Node 26 and a config file that names your model:
+
+```bash
+npx visto-ai review --base origin/dev
+GITHUB_TOKEN=$(gh auth token) npx visto-ai review acme/shop#123
+```
+
+Nothing is posted. See [Review on your machine](https://visto-ai.com/docs/local-review/).
+
 ## How it works
 
 ```mermaid
@@ -146,9 +166,9 @@ The full guide is at **[visto-ai.com/docs](https://visto-ai.com/docs)**, and its
 |---|---|---|
 | [Introduction](https://visto-ai.com/docs/) | [The score](https://visto-ai.com/docs/the-score/) | [Automatic approval](https://visto-ai.com/docs/automatic-approval/) |
 | [Quick start](https://visto-ai.com/docs/quick-start/) | [How a review runs](https://visto-ai.com/docs/how-a-review-runs/) | [The merge gate](https://visto-ai.com/docs/merge-gate/) |
-| [Create the GitHub App](https://visto-ai.com/docs/create-the-github-app/) | [Scores across reviews](https://visto-ai.com/docs/scores-across-reviews/) | [Inline notes](https://visto-ai.com/docs/inline-notes/) |
-| [Leave dry run](https://visto-ai.com/docs/leave-dry-run/) | | [Memory](https://visto-ai.com/docs/memory/) |
-| | | [Lessons and reverts](https://visto-ai.com/docs/lessons-and-reverts/) |
+| [Review on your machine](https://visto-ai.com/docs/local-review/) | [Scores across reviews](https://visto-ai.com/docs/scores-across-reviews/) | [Inline notes](https://visto-ai.com/docs/inline-notes/) |
+| [Create the GitHub App](https://visto-ai.com/docs/create-the-github-app/) | | [Memory](https://visto-ai.com/docs/memory/) |
+| [Leave dry run](https://visto-ai.com/docs/leave-dry-run/) | | [Lessons and reverts](https://visto-ai.com/docs/lessons-and-reverts/) |
 | | | [A second scorer](https://visto-ai.com/docs/second-scorer/) |
 | | | [The UI](https://visto-ai.com/docs/the-ui/) |
 

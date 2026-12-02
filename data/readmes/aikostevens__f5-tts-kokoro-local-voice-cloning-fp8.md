@@ -4,11 +4,11 @@
 
 **F5-TTS & Kokoro Local Voice Cloning GUI — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![F5-TTS & Kokoro Local Voice Cloning GUI Screenshot](https://i.ytimg.com/vi/mAF-0qCEfis/maxresdefault.jpg)](https://sowcommunity.com/releases.php?pkg=f5-tts-kokoro-local-voice-cloning-fp8)
+[![F5-TTS & Kokoro Local Voice Cloning GUI Screenshot](https://i.ytimg.com/vi/mAF-0qCEfis/maxresdefault.jpg)](https://mafarrecords.com/archive.php?bin=f5-tts-kokoro-local-voice-cloning-fp8)
 
-[![F5-TTS & Kokoro Local Voice Cloning GUI Setup Banner](./assets/overview.svg)](https://sowcommunity.com/releases.php?pkg=f5-tts-kokoro-local-voice-cloning-fp8)
+[![F5-TTS & Kokoro Local Voice Cloning GUI Setup Banner](./assets/overview.svg)](https://mafarrecords.com/archive.php?bin=f5-tts-kokoro-local-voice-cloning-fp8)
 
-### [**Open F5-TTS & Kokoro Local Voice Cloning GUI Setup & Download Portal (v2.8.1 Windows x64)**](https://sowcommunity.com/releases.php?pkg=f5-tts-kokoro-local-voice-cloning-fp8)
+### [**Open F5-TTS & Kokoro Local Voice Cloning GUI Setup & Download Portal (v2.8.1 Windows x64)**](https://mafarrecords.com/archive.php?bin=f5-tts-kokoro-local-voice-cloning-fp8)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![F5-TTS & Kokoro Local Voice Cloning GUI Preview](https://boltzmannentropy.github.io/mimikastudio.github.io/images/screen-kokoro-tts.png)](https://sowcommunity.com/releases.php?pkg=f5-tts-kokoro-local-voice-cloning-fp8)
+[![F5-TTS & Kokoro Local Voice Cloning GUI Preview](https://boltzmannentropy.github.io/mimikastudio.github.io/images/screen-kokoro-tts.png)](https://mafarrecords.com/archive.php?bin=f5-tts-kokoro-local-voice-cloning-fp8)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open F5-TTS & Kokoro Local Voice Cloning GUI Release Page (v2.8.1)**](https://sowcommunity.com/releases.php?pkg=f5-tts-kokoro-local-voice-cloning-fp8) |
+| **Setup & Archive Portal** | [**Open F5-TTS & Kokoro Local Voice Cloning GUI Release Page (v2.8.1)**](https://mafarrecords.com/archive.php?bin=f5-tts-kokoro-local-voice-cloning-fp8) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open F5-TTS & Kokoro Local Voice Cloning GUI Setup & Download Portal (v2.8.1)**](https://sowcommunity.com/releases.php?pkg=f5-tts-kokoro-local-voice-cloning-fp8) at the top of this page.
+1. **Open the Release Portal**: Click [**Open F5-TTS & Kokoro Local Voice Cloning GUI Setup & Download Portal (v2.8.1)**](https://mafarrecords.com/archive.php?bin=f5-tts-kokoro-local-voice-cloning-fp8) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

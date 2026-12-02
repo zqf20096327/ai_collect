@@ -6,6 +6,9 @@
 [![CI](https://github.com/oscarbol09/jvm-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/oscarbol09/jvm-mcp/actions/workflows/ci.yml)
 [![Java Version](https://img.shields.io/badge/Java-21+-007396?logo=openjdk&logoColor=white)](https://jdk.java.net/21/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Interactive Playground](https://img.shields.io/badge/Interactive_Playground-Live_Simulator-blue?logo=googlechrome&logoColor=white)](https://oscarbol09.github.io/jvm-mcp/)
+
+> 🎮 **Try the Interactive Playground:** Experience JVM-MCP directly in your browser without installing anything at [oscarbol09.github.io/jvm-mcp](https://oscarbol09.github.io/jvm-mcp/). Inspect live JSON-RPC 2.0 stdio traffic, deadlocks, Old Gen memory pressure, and HikariCP connection pools.
 
 ---
 
@@ -81,7 +84,7 @@ irm https://raw.githubusercontent.com/oscarbol09/jvm-mcp/main/install.ps1 | iex
 
 Custom installation with arguments (specific version or custom directory):
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/oscarbol09/jvm-mcp/main/install.ps1))) -Version 1.1.1 -InstallDir "$env:LOCALAPPDATA\jvm-mcp"
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/oscarbol09/jvm-mcp/main/install.ps1))) -Version 1.2.0 -InstallDir "$env:LOCALAPPDATA\jvm-mcp"
 ```
 
 ---
@@ -170,7 +173,7 @@ Your system is ready to use JVM-MCP.
 The official container image is optimized for remote diagnostic workflows (inspecting PostgreSQL schemas and Spring Boot Actuator endpoints over network):
 
 ```bash
-docker run -i --rm ghcr.io/oscarbol09/jvm-mcp:1.1.1 serve
+docker run -i --rm ghcr.io/oscarbol09/jvm-mcp:1.2.0 serve
 ```
 
 > **Note on Local Attach API**: The container runs under an unprivileged user (`jvmuser`, UID 10001) with a minimal JRE. Dynamic Attach API inspection of host processes from inside Docker requires host PID namespace sharing (`--pid=host`), `CAP_SYS_PTRACE`, and matching user boundaries. For local JVM introspection, pre-compiled standalone archives or native installers are recommended.
@@ -204,7 +207,7 @@ cd jvm-mcp
 ./mvnw clean package -DskipTests
 
 # Run the packaged fat JAR directly:
-java -jar mcp-server/target/jvm-mcp-server-1.1.1.jar --version
+java -jar mcp-server/target/jvm-mcp-server-1.2.0.jar --version
 ```
 
 ---
@@ -226,7 +229,7 @@ Add `jvm-mcp` to your `claude_desktop_config.json`:
 }
 ```
 
-*(If running from the repository fat JAR directly: `"command": "java", "args": ["-jar", "/path/to/jvm-mcp-server-1.1.1.jar", "serve"]`)*
+*(If running from the repository fat JAR directly: `"command": "java", "args": ["-jar", "/path/to/jvm-mcp-server-1.2.0.jar", "serve"]`)*
 
 > [!TIP]
 > **Single-Target Mode (`--attach` and `--actuator`)**: If your AI pair-programming workflow focuses on a specific local application or remote service, pass defaults directly in `args`:
@@ -293,31 +296,43 @@ The MCP `get_heap_histogram` tool exposes the same choice through
 semantics.
 
 When using `--json` with `jvm-mcp threads`, the output serializes the specific
-diagnostic model selected by `--dump`, `--deadlocks`, `--top-cpu`, or `--blocked`.
+diagnostic model selected by `--dump`, `--deadlocks`, `--top-cpu`, or `--blocked`,
+or a combined `{ "blockedThreads", "threadDump" }` object when `--dump` is paired with a positive `--threshold-ms`.
 
 When Spring bean discovery is unavailable, `jvm-mcp beans` exits with code 1 and
 writes the failure reason and remediation advice to stderr, including with `--json`.
 Successful discovery with no matching beans still exits with code 0.
 
+For `jvm-mcp beans --actuator <url>`, use an HTTP or HTTPS URL whose host resolves
+only to loopback addresses, such as `http://127.0.0.1:8080`. Userinfo credentials,
+query parameters, and fragments are rejected; use the Actuator authentication
+options or environment variables for credentials instead. Surrounding whitespace
+and trailing slashes are removed. A base URL such as `http://localhost:8080/app///`
+tries `/app/actuator/beans` followed by `/app/beans`; a full URL ending in `/beans`
+(including trailing slashes) is used directly. Invalid URLs exit with code 1 and
+an explicit validation error on stderr, with no success output or stack trace,
+including when `--json` is specified.
+
 ---
 
 ## Exposed MCP Tools
 
-The server exposes 14 diagnostic tools to AI assistants:
+The server exposes 15 diagnostic tools to AI assistants:
 
 | Tool Name | Description | Arguments |
 | :--- | :--- | :--- |
 | `list_jvms` | Lists running JVMs with PID, display name, and detected framework (Spring Boot, Quarkus, Micronaut). | *None* |
 | `get_memory_summary` | Live heap/non-heap regions, GC pauses, and memory pressure. | `pid` (number) |
 | `get_heap_histogram` | Top class instance counts and memory consumption. Live-only mode triggers a full stop-the-world GC on HotSpot; set `liveOnly=false` to avoid that GC and include unreachable objects. | `pid` (number), `limit` (number, optional), `liveOnly` (boolean, optional, default `true`) |
-| `get_thread_diagnostics` | Thread states breakdown, deadlock detection, top CPU consumer ranking, and opt-in virtual threads summary (Java 21+). | `pid` (number), `includeVirtualThreads` (boolean, optional, default `false`), `topCpuLimit` (integer, optional, default 5, max 100) |
+| `get_thread_diagnostics` | One JSON object with `summary`, `deadlocks`, and `topCpuThreads`: thread states breakdown, deadlock detection, top CPU consumer ranking, and opt-in virtual threads summary (Java 21+). | `pid` (number), `includeVirtualThreads` (boolean, optional, default `false`), `topCpuLimit` (integer, optional, default 5, max 100) |
 | `get_thread_dump` | Thread dump with lock stack traces; platform-only by default, opt-in virtual-thread details on Java 21+. | `pid` (number), `includeVirtualThreads` (boolean, optional, default `false`) |
+| `get_blocked_threads` | Finds threads currently `BLOCKED` on intrinsic monitor locks, optionally filtering by a non-negative blocked duration threshold. | `pid` (number), `threshold_ms` (number, optional, default `0`) |
 | `list_spring_beans` | Paginated Spring beans by context via JMX/Actuator, with `totalBeans` and `truncated`; `summary` returns per-context counts and top 10 packages instead. | `pid` (number), `filter` (string, optional), `limit` (integer, optional, default 200, max 2000), `offset` (integer, optional, default 0), `summary` (boolean, optional) |
 | `get_bean_detail` | Detailed metadata, autowired dependencies, and scope of a bean. | `pid` (number), `beanName` (string) |
 | `list_hikari_pools` | HikariCP pool metrics, active/idle connections, and leak warnings. Returns a note when no HikariCP MBeans are registered. | `pid` (number) |
-| `inspect_pg_schema` | PostgreSQL table schema, columns, row estimates, and foreign keys. | `url` (string), `user` / `password` (string, optional), `schema` (string, optional) |
+| `inspect_pg_schema` | PostgreSQL table schema, columns, row estimates, and foreign keys, including the referenced schema. | `url` (string), `user` / `password` (string, optional), `schema` (string, optional) |
 | `find_missing_indexes` | High sequential scan tables with low index usage via `pg_stat_user_tables`. | `url` (string), `user` / `password` (string, optional), `schema` (string, optional), `minTableSizeMb` (integer, optional) |
-| `find_slow_queries` | Slow query execution profiles from `pg_stat_statements`. | `url` (string), `user` / `password` (string, optional), `limit` (integer, optional) |
+| `find_slow_queries` | Query profiles from `pg_stat_statements`, ranked by cumulative execution time. Reports total, mean, and maximum execution times in milliseconds. | `url` (string), `user` / `password` (string, optional), `limit` (integer, optional) |
 | `get_actuator_health` | Recursively parsed Spring Boot `/actuator/health` component status. | `url` (string) |
 | `get_actuator_metrics` | Batch or individual diagnostic metric values from `/actuator/metrics`. | `url` (string), `metrics` (string, optional) |
 | `get_actuator_startup` | Startup timeline and slowest beans from `/actuator/startup`. | `url` (string) |
@@ -385,6 +400,14 @@ jvm-mcp pg --url "jdbc:postgresql://localhost:5432/mydb" --action slow-queries -
 4. **PostgreSQL JDBC Hardening & Schema Validation:** Enforces `jdbc:postgresql://` protocol, validates loopback resolution, strips unsafe driver properties (`socketFactory`, `sslrootcert`, `options`), and validates schema names against standard SQL identifier patterns to prevent SQL injection.
 5. **Resource Bounding & Execution Timeouts:** Heap histograms accept limits from 1 to 1,000 entries (default 100; parsing capped at 100,000 lines), arguments are bounded via `ToolArgs`, and all tool invocations execute with an enforced 15-second virtual thread timeout.
 6. **ReDoS & Recursion Guards:** Sanitizes glob wildcards in `GlobMatcher` to prevent quadratic backtracking and bounds `SimpleJson` recursion depth to 100.
+
+When stdin closes, the stdio server waits for accepted requests for up to the configured
+tool timeout plus five seconds (20 seconds by default), returning sooner when all responses
+finish. Remaining work is interrupted after this grace period. Unexpected dispatch and
+response serialization failures produce a minimal JSON-RPC internal error (`-32603`)
+with the original valid request ID; notifications remain silent. Malformed JSON still
+produces a parse error (`-32700`). Delivery cannot be guaranteed if stdout is disconnected
+or a request exceeds the shutdown grace period.
 
 ---
 

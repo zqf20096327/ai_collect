@@ -18,9 +18,9 @@ Map the application. Test across account roles. Review the requests, responses, 
 
 VERDICT combines model-guided investigation with deterministic probes and evidence review. The Windows app includes the runtime and runs the assessment service locally; no Node.js installation or separate server setup is required.
 
-<p align="center"><img src="assets/desktop-assessment.png" alt="Current VERDICT desktop showing a local Juice Shop assessment, site tree, check status, and findings" width="1200" /></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=po5YxU9XJPY"><img src="https://img.youtube.com/vi/po5YxU9XJPY/maxresdefault.jpg" alt="VERDICT demo video — a live assessment of OWASP Juice Shop in the Windows desktop app" width="920" /></a></p>
 
-*A bounded local live assessment of OWASP Juice Shop in the current Electron interface, captured on November 16, 2026. Unfinished checks remain visible; Burp scanning and OOB callbacks were disabled for this run. These screenshots illustrate the workflow, rather than an exhaustive benchmark.*
+*[Watch the demo video](https://www.youtube.com/watch?v=po5YxU9XJPY): a bounded local live assessment of OWASP Juice Shop in the Windows desktop app. The recording illustrates the workflow — mapping, role-based diagnosis, and evidence review — rather than an exhaustive benchmark.*
 
 Use VERDICT on systems you own or are explicitly authorized to test. Automated probes enforce the configured scope. See [SECURITY.md](SECURITY.md).
 
@@ -46,7 +46,7 @@ Download [the latest Windows installer](https://github.com/vvts-alpha/VERDICT/re
 
 You need **Chrome or Edge** for automated browsing and PDF generation, plus your own LLM credentials or an authenticated Windows `claude` command. The embedded browser for manual login is included.
 
-The installer is unsigned; Windows may display an unknown-publisher or SmartScreen warning. Automatic updates are not included. Windows x64 is the distributed installer; Linux/macOS packaging configuration remains available to source developers.
+The installer is unsigned; Windows may display an unknown-publisher or SmartScreen warning. Verify the installer hash against `SHA256SUMS.txt` in the release before running it — the quickstart included in each release walks through the check. Automatic updates are not included. Windows x64 is the distributed installer; Linux/macOS packaging configuration remains available to source developers.
 
 ### 2. Set up a model
 

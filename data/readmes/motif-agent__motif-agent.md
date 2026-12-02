@@ -1,0 +1,97 @@
+<p align="right"><a href="https://github.com/motif-agent/motif-agent/blob/main/README.ko.md">한국어</a></p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/motif-agent/motif-agent/main/.github/assets/banner.svg" alt="Motif — Mediate every call. Release what passes." width="100%">
+</p>
+
+# Motif
+
+A Python agent runtime that authorizes managed model and tool calls before they run and verifies results before your app sends them.
+
+[![CI](https://github.com/motif-agent/motif-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/motif-agent/motif-agent/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/motif-agent)](https://pypi.org/project/motif-agent/)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://pypi.org/project/motif-agent/)
+[![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/motif-agent/motif-agent/blob/main/LICENSE)
+
+[**Quick Start**](#quick-start) · [Developer docs](https://motif-agent.github.io/motif-doc/#getting-started) · [CLI demo](#cli-demo)
+
+## CLI demo
+
+Release a sourced answer, block an unsupported one, then inspect the run.
+
+<img src="https://raw.githubusercontent.com/motif-agent/motif-agent/main/.github/assets/demo.gif" alt="Earlier CLI recording showing a sourced answer released, an answer without a source blocked, and the blocked run inspected with trace and the viewer." width="100%">
+
+## Quick Start
+
+```bash
+python -m pip install motif-agent==0.2.0
+```
+
+Save as `first_run.py` and run `python first_run.py`. No API key needed.
+
+```python
+import asyncio
+import json
+from collections.abc import Sequence
+
+from motif.agent.sdk import Runtime, Snapshot, Verdict, VerificationResult, verifier
+
+
+async def draft_quote(request: dict) -> dict:
+    return {"quote": "Refunds are available for 30 days."}
+
+
+@verifier("quote.in_source", verifier_id="exact-quote")
+def exact_quote(
+    candidate: Snapshot, evidence: Sequence[Snapshot]
+) -> VerificationResult:
+    quote = json.loads(candidate.content)["quote"]
+    found = any(quote in json.loads(source.content) for source in evidence)
+    return VerificationResult(Verdict.PASS if quote and found else Verdict.FAIL)
+
+
+async def main() -> None:
+    runtime = Runtime.development(
+        models={"draft": draft_quote},
+        verifiers=[exact_quote],
+        require=["quote.in_source"],
+    )
+    try:
+        async with runtime.run("refund-policy") as ctx:
+            draft = await ctx.model("draft", {"question": "What is the refund window?"})
+            for source in ("Refunds are available for 30 days.", "All sales are final."):
+                result = await ctx.release(draft, evidence=[source])
+                print(result.decision.value, result.value)
+    finally:
+        await runtime.aclose()
+
+
+asyncio.run(main())
+```
+
+```text
+release {'quote': 'Refunds are available for 30 days.'}
+block None
+```
+
+Same draft, different evidence. Motif withholds the quote when the source doesn’t contain it.
+
+## Add Motif to your agent
+
+Start with `OutputGate` for existing outputs. Use the run context or a configured SDK bridge for calls you want Motif to authorize. Your app owns delivery and direct SDK calls. [Integration](https://motif-agent.github.io/motif-doc/#a1) · [Runtime boundaries](https://motif-agent.github.io/motif-doc/#c1) · [Production setup](https://motif-agent.github.io/motif-doc/#quickstart)
+
+<details>
+<summary>Runtime architecture (light and dark)</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/motif-agent/motif-agent/main/.github/assets/architecture-dark.svg">
+  <img src="https://raw.githubusercontent.com/motif-agent/motif-agent/main/.github/assets/architecture.svg" alt="Motif runtime architecture showing call mediation, verification, release and audit." width="100%">
+</picture>
+
+</details>
+
+## Get involved
+
+[Star Motif](https://github.com/motif-agent/motif-agent) · [Open an issue](https://github.com/motif-agent/motif-agent/issues) · [Changelog](https://github.com/motif-agent/motif-agent/blob/main/CHANGELOG.md)
+
+Contributing code? Run `make quality` before opening a pull request.

@@ -5,8 +5,6 @@
   SuperTag
 </h1>
 
-English · [中文](docs/readme/README.zh-CN.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md) · [Français](docs/readme/README.fr.md) · [Português](docs/readme/README.pt.md) · [Türkçe](docs/readme/README.tr.md) · [Русский](docs/readme/README.ru.md)
-
 **Open infrastructure for persistent, proactive, multiplayer AI actors.**
 
 Run your own Devin Bots, OpenAI dots, or Grok Bot, for engineering, marketing, sales, or any
@@ -277,15 +275,15 @@ sales, customer support, finance operations, recruiting, or research.
 
 SuperTag is also the base for a product of your own, such as your own alternative to Devin Bots,
 OpenAI dots, or Grok Bot. Put your own interface on top: the Control Plane's gRPC API lets your application
-create and direct Tags, send them work, and inspect their progress, with generated Go,
-TypeScript, and Python bindings in the repository. [Explore the API](docs/reference/control-plane-api.md)
+create and direct Tags, send them work, and inspect their progress, with generated
+TypeScript and Python bindings in the repository. [Explore the API](docs/reference/control-plane-api.md)
 To run another agent system underneath, write a **harness adapter**; the built-in Python and
 TypeScript adapters are working examples. The TypeScript SDK, `supertag-ai` on npm, and the
 Python SDK, `supertag` on PyPI, connect your application or adapter to SuperTag:
 
 ```sh
 npm install supertag-ai
-python -m pip install 'supertag==0.3.16'
+python -m pip install 'supertag==0.3.19'
 ```
 
 [Write a harness adapter](docs/guides/harness-adapters.md) · [Connect your own collaboration surface](docs/reference/connector-contract.md) · [Check API stability](docs/reference/api-stability.md)
@@ -296,7 +294,7 @@ python -m pip install 'supertag==0.3.16'
 | --- | --- |
 | **Coding agents** | Claude Code · Codex · Cursor · OpenCode · OpenAI Agents · [your own harness adapter](docs/guides/harness-adapters.md) |
 | **Where you talk to Tags** | Terminal · [Slack](docs/surfaces/slack.md) · [GitHub](docs/surfaces/github.md) · [Linear](docs/surfaces/linear.md) · [Lark/Feishu](docs/surfaces/lark.md) · [Microsoft Teams](docs/surfaces/teams.md) |
-| **Where work runs** | Laptops · servers · CI runners · cloud VMs · [Modal and E2B sandboxes](docs/guides/workers.md#run-a-harness-in-a-sandbox) for short jobs |
+| **Where work runs** | Laptops · servers · CI runners · cloud VMs · [Modal sandboxes](docs/guides/workers.md#run-a-harness-in-a-sandbox) for short jobs |
 
 ## When to choose SuperTag
 

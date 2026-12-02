@@ -317,7 +317,6 @@ Schedule Horizon with **GitHub Actions** using the [daily workflow template](.gi
 | **Twitter / X** | User timelines + keyword searches (Apify) | Yes (top N replies) |
 | **GitHub** | User events & repo releases | — |
 | **OpenBB** | Financial company news by watchlist/provider | — |
-| **OSS Insight** | Trending open-source repositories | — |
 | **GDELT** | News matching a search query | — |
 | **Google News** | News search via RSS | — |
 
@@ -368,6 +367,13 @@ Join the Horizon user and developer QQ group to share sources, profiles, and dep
   <strong>QQ group: 1106121909</strong><br />
   Scan with QQ or search the group number to join.
 </p>
+
+### Community Projects
+
+Projects built around Horizon by its users, maintained by their own authors.
+
+- [MastHead](https://github.com/ianewsfr-a11y/masthead): a local web console for Horizon. Create and edit domains, run the pipeline stage by stage, and see why each story was kept, merged or dropped.
+- [Hovq](https://github.com/DEGSOL/HorizonManager): an Android companion for self-hosted Horizon. Connects to your VPS over SSH, installs Horizon on Ubuntu Server 24.04 LTS or Debian 12, manages sources and schedules, and notifies you when a new digest is ready.
 
 ## Contributing
 

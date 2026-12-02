@@ -14,11 +14,11 @@ unless you choose a hosted model.
 ```console
 $ brok init
 [1/6] Workspace        ✓ Created .brokspace
-[2/6] Agent            ✓ Installed brok-agent 0.1.0
+[2/6] Agent            ✓ Installed brok-agent 0.6.0
 [3/6] Semantic search  ✓ Embedding model ready
 [4/6] Local LLM        ✓ Found Ollama with 3 model(s): brok ask will use qwen2.5-coder:7b
 [5/6] Index            ✓ Indexed 1 284 files (9 912 chunks)
-[6/6] Coding agents    ✓ Claude Code: MCP server registered in .mcp.json, 20 skills in .claude/skills
+[6/6] Coding agents    ✓ Claude Code: MCP server registered in .mcp.json, 21 skills in .claude/skills
 
 $ brok search "where do we validate jwt tokens"
 0.97 services/auth/src/jwt.rs:42-77 function validate_token
@@ -37,8 +37,16 @@ $ brok search "where do we validate jwt tokens"
   your workspaces) and found with your code.
 - **Linked workspaces.** Working on the `user` service? Link the `checkout`
   service it calls, on disk or as a git URL: answers know about both.
+- **A Meta Workspace for many repositories.** Register them as members, even
+  folders you must not write to, search across them and hand the whole setup
+  to the next engineer.
+- **Client work kept apart.** Isolate a workspace so nothing personal or from
+  another project reaches it. Files that hold credentials are never indexed.
 - **A local LLM in one step.** `brok setup llm` sizes a model to your machine
-  and wires up Ollama or LM Studio. Hosted models work too.
+  and wires up Ollama or LM Studio. Hosted models work too, and when one runs
+  out of quota the local one can answer instead.
+- **Checks you approve.** `brok verify` runs your project's own format, lint
+  and test commands, on everything or on what changed.
 - **Shards: build your own integrations.** Small event-driven programs that
   react to your workspace (a change, a question, a review) with only the
   permissions they declare. Scaffold one with `brok shard new`.
@@ -68,6 +76,10 @@ the default agent, `brew install brokspace/brok/brok-agent`.
 **APT** (Debian and Ubuntu): add the repository as shown in
 [Getting started](docs/getting-started.md#1-install-brok), then
 `sudo apt install brok brok-agent`.
+
+On Windows both programs need the
+[Microsoft Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)
+(x64). Most machines have it, and the script says when it is missing.
 
 Managed (corporate) Windows machines often block downloaded scripts. Then
 install by hand: download `brok-windows-x86_64.exe` and
@@ -125,6 +137,9 @@ your workspaces, so `brok init` in the next project takes seconds.
 | `brok review [--staged \| --base main]` | Code review of your changes with the `code-review` skill |
 | `brok commit [--yes \| --print]` | Commit message for the staged changes, then commit |
 | `brok start` / `stop` / `restart` / `logs -f` | The background daemon (bus, live indexing, agent) |
+| `brok isolate` | Keep this workspace apart: no global memories or Obsidian vault in it |
+| `brok workspace export` | A handover document: repositories, shared memories, skills and shards |
+| `brok verify` | Your project's checks from `brok.yml`, run after you approve them |
 | `brok status` / `brok doctor` | What is indexed and running / health check with fixes |
 | `brok stats [--days N]` | Local metrics: search and answer latency, indexing, recent errors |
 | `brok storage [--json]` | Disk used per kind of data and partition, and what is left over (read only) |
@@ -150,6 +165,7 @@ your workspaces, so `brok init` in the next project takes seconds.
 | [Concepts](docs/concepts.md) | Meta Workspace vs monorepo, providers, local-first isolation, what is available and planned |
 | [Meta Workspace](docs/meta-workspace.md) | Coordinate several repositories: members, relationships, scoped search |
 | [Local LLM setup](docs/local-llm.md) | Ollama / LM Studio, which model fits your machine |
+| [Installing without internet](docs/offline.md) | Copy and check the files, then work with no network |
 | [Memory and linked workspaces](docs/memory.md) | What Brokspace remembers, and the workspaces yours depends on |
 | [Obsidian](docs/obsidian.md) | Use an Obsidian vault (local or cloud-synced) as memory and second brain |
 | [Integrations](docs/integrations.md) | Coding agents (MCP + skills), LLMs, storage |
@@ -173,12 +189,12 @@ your workspaces, so `brok init` in the next project takes seconds.
    │  hot/cold partitions    review · RAG · skills     declared topics)    │
    └──────┬──────────────────────────┬───────────────────────────────────────┘
           ▼                          ▼
-   .brokspace/databases       Ollama / LM Studio / hosted LLM
+   ~/.brokspace (index)       Ollama / LM Studio / hosted LLM
 ```
 
 Code is chunked along its syntax tree, embedded locally
-(`nomic-embed-text-v1.5` on ONNX Runtime) and stored in LanceDB or
-memory-mapped Arrow files next to a BM25 index; search fuses both rankings.
+(`nomic-embed-text-v1.5` on ONNX Runtime) and stored in memory-mapped Arrow files
+(LanceDB for older indexes, in a build that has it) next to a BM25 index; search fuses both rankings.
 Each git submodule is its own small *hot* database, so changes stay cheap and
 searches favour the code you are working in. Details in
 [docs/architecture.md](docs/architecture.md).
@@ -191,6 +207,7 @@ searches favour the code you are working in. Details in
 | [`brok-sdk`](https://github.com/brokspace/brok-sdk) | Protocol, `shard.json` schema and client library for shards |
 | [`brok-agent`](https://github.com/brokspace/brok-agent) | The default shard: change tracking, review, answers, skills |
 | [`vscode`](https://github.com/brokspace/vscode) | Brokspace for VS Code and compatible editors |
+| [`brok-fde`](https://github.com/brokspace/brok-fde) | Skills for Forward Deployed Engineers: discovery, contract drift, security review drafts |
 | [`brok-shard-template`](https://github.com/brokspace/brok-shard-template) | Template for your own shard |
 | [`example-nestjs`](https://github.com/brokspace/example-nestjs) | A NestJS project set up with Brokspace, to try it in minutes |
 
@@ -214,3 +231,5 @@ implementation and review. Start with [CONTRIBUTING.md](CONTRIBUTING.md),
 
 Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at
 your option.
+
+The [VS Code extension](https://github.com/brokspace/vscode) is licensed under MIT only.

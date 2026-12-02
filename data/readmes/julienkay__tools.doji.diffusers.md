@@ -1,110 +1,78 @@
-> 🚧 Experimental! – This package is in an early, exploratory stage and not production-ready. Expect sharp edges, breaking changes, and general chaos.
-
-<a href="https://www.doji-tech.com/">
-  <img src="https://www.doji-tech.com/assets/favicon.ico" alt="doji logo" title="Doji" align="right" height="70" />
-</a>
-
 # Diffusers
-A Unity package to run pretrained diffusion models with Unity Sentis
 
-[OpenUPM] · [Documentation (coming soon)] · [Feedback/Questions]
+A Unity port of Hugging Face [diffusers](https://github.com/huggingface/diffusers). Generate images with Stable Diffusion, SDXL and FLUX, and estimate depth with Marigold, on-device with Unity Inference Engine.
 
-## About
+[OpenUPM](https://openupm.com/packages/tools.doji.diffusers/) · [Documentation](https://docs.doji-tech.com/tools.doji.diffusers/) · [Changelog](tools.doji.diffusers/CHANGELOG.md) · [Discussion](https://discussions.unity.com/t/stable-diffusion-diffusers-transformers-package/332701) · [More packages](https://www.doji-tech.com/)
 
-This is essentially a port of Hugging Face’s [diffusers] library.
+![Five images generated with FLUX.3 [klein] in Unity](docs/images/flux3-klein-gallery.webp)
 
-As of today only a limited number of pipelines and schedulers are supported (see below).
+<sub>FLUX.3 [klein], 1024 × 1024, 16 steps. Generated in Unity on an RTX 3060.</sub>
 
-### Installation
+## Installation
 
 <details>
-  <summary> via OpenUPM </summary>
-  
- 1. In `Edit -> Project Settings -> Package Manager`, add a new scoped registry:
+<summary>Install from OpenUPM</summary>
 
-        Name: Doji
-        URL: https://package.openupm.com
-        Scope(s): tools.doji
- 
-  4. In the Package Manager install `tools.doji.diffusers` either by name or select it in the list under `Package Manager -> My Registries`
+1. In **Edit > Project Settings > Package Manager**, add a scoped registry:
+   - Name: `OpenUPM`
+   - URL: `https://package.openupm.com`
+   - Scope: `tools.doji`
+2. In **Window > Package Manager**, open **My Registries** and install **Diffusers**.
+
+Or, with the [OpenUPM CLI](https://openupm.com/docs/getting-started-cli.html): `openupm add tools.doji.diffusers`
 
 </details>
 
-### Models
-
-Models are delivered by [AI Model Hub] (`tools.doji.model-hub`), which is installed with this package.
-
-- The package declares no model. Add the models you use to the project's manifest in `Project Settings > Doji > AI > AI Model Hub`, then download them there or in `Window > AI Model Hub`. One entry per model is enough, for example the default model [julienkay/sd-turbo]:
-
-  ```json
-  { "id": "julienkay/sd-turbo", "revision": "3c071e3da77c6e88ec2f174a185ce76ddd801c2a" }
-  ```
-
-  Without `files`, AI Model Hub takes every file of the repository. Pin a commit as `revision` for reproducible builds.
-- Each part of a pipeline, for example `unet`, is `{part}/model.sentis` or `{part}/model.onnx`. Prefer repositories with `.sentis` files, such as [julienkay/FLUX.2-klein-4B-sentis-uint8]: they load as they are. AI Model Hub converts `.onnx` files once, which takes time and memory. When the project has both files of a part, the pipeline loads the `.sentis` file.
-- List `files` only when the repository holds more than the pipeline reads, for example PyTorch weights, both `.onnx` and `.sentis` files, or components such as `safety_checker`. The pipelines read `model_index.json`, `scheduler/scheduler_config.json`, the `tokenizer/` files, and the model files and configs of `text_encoder`, `unet` (FLUX.2: `transformer`), `vae_decoder` and (for img2img) `vae_encoder`; SDXL also `tokenizer_2/` and `text_encoder_2/`.
-- Builds bundle the models, or download them at runtime, as the AI Model Hub project settings say.
-
-Review each model's license on Hugging Face before you use it.
-
-### Usage
+## Usage
 
 ```csharp
 using Doji.AI.Diffusers;
 
-// Works on every platform. Models set to download at runtime are fetched on first use.
-var pipeline = await DiffusionPipeline.FromPretrainedAsync("julienkay/sd-turbo", progress: progress);
-var image = await pipeline.GenerateAsync("a cat", numInferenceSteps: 1, guidanceScale: 0f);
+using var pipe = await Flux3KleinPipeline.FromSingleFileAsync("AtomicChat/FLUX-3-Image-Klein-GGUF",
+    "FLUX-3-Image-Klein-Q8_0.gguf", "text_encoders/Qwen3-VL-4B-Instruct-Q8_0.gguf", "vae/ae.safetensors");
+pipe.EnableModelCpuOffload();
 
-// High-level wrapper with txt2img and img2img, rendering to a RenderTexture.
-using var sd = await StableDiffusion.FromPretrainedAsync("julienkay/sd-turbo");
+using var output = await pipe.GenerateAsync(new Text2ImageParameters {
+    Prompt = "Stylized low-poly village at dusk, warm lit windows, a stone bridge over a river",
+});
+output.SaveAsPng("village.png");
 ```
 
-`FromPretrained` (without `Async`) loads without waiting. It works in the Editor and for bundled or already downloaded models on Windows, macOS, Linux and iOS.
+Models come from the Hugging Face Hub. In the Editor, [AI Model Hub](https://docs.doji-tech.com/tools.doji.model-hub/) downloads them on first use. [Loading models](docs/manual/loading-models.md) covers pipeline repositories, single-file checkpoints and GGUF files.
 
-### Features/Roadmap
-Some things that might be worked on next are:
-- [x] add/fix classifier-free guidance
-- [ ] support more models
-  - [x] SD 1.5
-  - [x] SD 2.1
-  - [x] SDXL
-  - [x] SD-Turbo
-  - [x] SDXL-Turbo
-  - [x] FLUX.2 [klein] (txt2img)
-  - [ ] LoRA models
-- [ ] more scheduler implementations
-  - [x] PNDM
-  - [x] DDIM
-  - [x] EulerDiscrete
-  - [x] EulerAncestralDiscrete
-  - [x] FlowMatchEulerDiscrete
-  - [ ] LCM
-  - [ ] DDPM
-  - [ ] KDPM2Discrete
-  - [ ] KDPM2AncestralDiscrete
-- [ ] more pipeline/model types
-  - [x] txt2img
-  - [x] img2img,
-  - [ ] inpaint,
-  - [ ] upscale,
-  - [ ] depth2img
-  - [ ] marigold
-- [x] async pipeline methods (sliced inference)
-- [ ] support multiple images per prompt
-- [ ] write some documentation
+## More than text to image
 
-### Dependencies
-- [AI Model Hub] (`tools.doji.model-hub`)
-- [tools.doji.transformers]
-- [tools.doji.pngcs]
+![A canny edge map of the village, restyled by SDXL with ControlNet as a watercolor and as a winter scene](docs/images/sdxl-controlnet-canny.webp)
 
-[OpenUPM]: https://openupm.com/packages/tools.doji.diffusers
-[Documentation (coming soon)]: https://github.com/julienkay/tools.doji.diffusers
-[Feedback/Questions]: https://discussions.unity.com/t/stable-diffusion-diffusers-transformers-package/332701?u=julienkay
-[diffusers]: https://github.com/huggingface/diffusers
-[tools.doji.transformers]: https://github.com/julienkay/tools.doji.transformers
-[tools.doji.pngcs]: https://github.com/julienkay/tools.doji.pngcs
-[AI Model Hub]: https://docs.doji-tech.com/tools.doji.model-hub
-[julienkay/sd-turbo]: https://huggingface.co/julienkay/sd-turbo
-[julienkay/FLUX.2-klein-4B-sentis-uint8]: https://huggingface.co/julienkay/FLUX.2-klein-4B-sentis-uint8
+<sub>SDXL with ControlNet keeps the edges of an image and changes everything else.</sub>
+
+![The village and its Marigold depth map and uncertainty](docs/images/marigold-depth.webp)
+
+<sub>Marigold estimates depth, and its uncertainty from an ensemble of five predictions.</sub>
+
+## Performance
+
+For example, square FLUX.3 [klein] images on an RTX 3060 12 GB, with Q8_0 weights, 16 steps and flash attention. CPU offload (`EnableModelCpuOffload`) keeps only the active model on the GPU, which halves the memory it needs.
+
+| Size | CPU offload | Time per image | GPU memory |
+|---|:-:|--:|--:|
+| 512 px | | 36–48 s | 11.0 GB |
+| 512 px | ✓ | 47 s | 5.5 GB |
+| 768 px | ✓ | 95 s | 5.8 GB |
+| 1024 px | ✓ | 172 s | 7.3–8.3 GB |
+
+<sub>Unity 6000.3.8f1, Direct3D 11, Inference Engine 2.6.1, November 2026. GPU memory is the peak above idle.</sub>
+
+## Development
+
+Open `projects/Diffusers` in Unity. It references the package in `tools.doji.diffusers/`, and its EditMode tests compare each pipeline with diffusers on tiny models. The Python scripts in `tools/` export models and generate the reference data.
+
+## Acknowledgements
+
+- [Hugging Face diffusers](https://github.com/huggingface/diffusers), whose pipelines, schedulers and API this package follows. See [Third Party Notices](tools.doji.diffusers/Third%20Party%20Notices.md).
+- The model authors: [Stability AI](https://huggingface.co/stabilityai) for Stable Diffusion, [Black Forest Labs](https://huggingface.co/black-forest-labs) for FLUX, [Lvmin Zhang](https://github.com/lllyasviel/ControlNet) for ControlNet, and [PRS-ETH](https://github.com/prs-eth/Marigold) for Marigold.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) for the GGUF format, and [Unsloth](https://huggingface.co/unsloth) and [AtomicChat](https://huggingface.co/AtomicChat) for their quantized FLUX models.
+
+---
+
+<sub>Made by [Doji Technologies](https://www.doji-tech.com/)</sub>

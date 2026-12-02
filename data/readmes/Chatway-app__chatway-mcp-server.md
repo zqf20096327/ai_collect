@@ -115,6 +115,7 @@ While the [Chatway MCP Server](https://mcp.chatway.app/mcp) gives AI agents acce
 | [**Customer Context**](skills/chatway-customer-context/SKILL.md) | Retrieve customer conversation history, identify previous issues, and summarize important details before responding. |
 | [**Support Insights**](skills/chatway-support-insights/SKILL.md) | Analyze support conversations, identify recurring customer issues, and discover opportunities to improve your knowledge base and support workflows. |
 | [**Install Chatway**](skills/chatway-install/SKILL.md) | Install Chatway live chat and AI chatbot on a website: detects the framework or platform (Next.js, React, Vue, Shopify, Wix, WordPress, Webflow and more), adds the script once, and verifies it. |
+| [**Connect Channels**](skills/chatway-connect-channels/SKILL.md) | Connect WhatsApp Business, Facebook Messenger, Instagram and email to your Chatway inbox: checks what's already connected, guides you through each channel's sign-in, and confirms it with a test message. |
 
 ### Install Chatway Agent Skills
 
@@ -148,6 +149,7 @@ Once installed, ask your AI agent:
 - "Summarize this customer's previous conversations and outstanding issues."
 - "Analyze this week's support conversations and identify the most common customer problems."
 - "Install Chatway live chat and AI chatbot on my website."
+- "Connect my WhatsApp Business number and Instagram account to Chatway."
 
 **Why use Chatway Agent Skills?**
 
@@ -199,6 +201,22 @@ Here's how it works:
 - "Summarize the conversation with jane@example.com and add a private note with next steps."
 - "Tag this visitor as `vip` and resolve the conversation."
 - "Install Chatway on this website."
+- "Which messaging channels are connected to my Chatway account?"
+
+## Connect WhatsApp, Messenger, Instagram and email with your agent
+
+Ask your agent to help connect messaging channels to your Chatway inbox with the
+[Connect Channels skill](skills/chatway-connect-channels/SKILL.md):
+
+```bash
+npx skills add Chatway-app/chatway-mcp-server --skill chatway-connect-channels
+```
+
+The agent checks which channels are already connected with `get-installation-status`, explains each
+channel's requirements, and tells you exactly what to click. You complete the Meta or Instagram
+sign-in, or set up email forwarding, yourself in the Chatway dashboard; the agent never needs your
+passwords. It then confirms the connection and helps you check it with a test message. See
+[Connect channels with AI agents](https://developers.chatway.app/mcp/guides.mcp_connect_channels).
 
 ## Install Chatway on your website with a coding agent
 

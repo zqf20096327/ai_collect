@@ -1,6 +1,6 @@
 # PRAXO-CORE for Objective-C
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. Objective-C is a native Core implementation with source tag `objc/v0.8.0`. It passes all eleven shared vector groups and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool selection, tool-call parsing, argument-aware policy, and opt-in PII redaction, structured output validation, call limits, and human-in-the-loop interrupts. Vector coverage does not establish full Core parity or production readiness.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. Objective-C is a native Core implementation with source tag `objc/v0.9.0`. It passes all eleven shared vector groups and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool selection, tool-call parsing, argument-aware policy, and opt-in PII redaction, structured output validation, call limits, and human-in-the-loop interrupts. Vector coverage does not establish full Core parity or production readiness.
 
 ## At a glance
 
@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-objc` |
 | Registry | Source |
 | Build | See README/SETUP.md |
-| Source version | `0.8.0` |
+| Source version | `0.9.0` |
 | Published version | not published |
 | Publication status | source-only |
-| Canonical source tag | [`objc/v0.8.0`](https://github.com/axisvela/praxo-core/tree/objc/v0.8.0) |
+| Canonical source tag | [`objc/v0.9.0`](https://github.com/axisvela/praxo-core/tree/objc/v0.9.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/objc/ |

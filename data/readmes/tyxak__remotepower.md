@@ -21,7 +21,7 @@ listens on the managed host.
 [![Docker](https://img.shields.io/badge/ghcr.io-remotepower-blue.svg)](docs/install.md#docker-one-liner-alternative)
 [![Nginx](https://img.shields.io/badge/server-Nginx-green.svg)](https://nginx.org)
 [![Python](https://img.shields.io/badge/python-3.10+-yellow.svg)](https://python.org)
-[![Version](https://img.shields.io/badge/version-8.0.0-blue.svg)](https://github.com/tyxak/remotepower/releases)
+[![Version](https://img.shields.io/badge/version-8.0.2-blue.svg)](https://github.com/tyxak/remotepower/releases)
 [![Wiki](https://img.shields.io/badge/docs-wiki-blue.svg)](https://github.com/tyxak/remotepower/wiki)
 [![Discussions](https://img.shields.io/badge/community-discussions-blueviolet.svg)](https://github.com/tyxak/remotepower/discussions)
 
@@ -91,7 +91,7 @@ triage an alert through a bounded read-only investigation and write a verdict
 with its evidence.
 
 Each host runs a small Python agent that polls the server over outbound HTTPS.
-Nothing opens on the client. Enrolment is a 6-digit PIN. The agent runs
+Nothing opens on the client. Enrolment uses a token made for one host or for as many as you set, or a 6-digit PIN. The agent runs
 supervised on every platform: a systemd service on Linux, a launchd agent on
 macOS, and a Windows service that auto-restarts, installed by one elevated
 command. See [docs/windows-client.md](docs/windows-client.md) for the Windows
@@ -132,7 +132,7 @@ On the box, manage the stack with `rp`: `rp status`, the live `rp tui`
 dashboard, and `sudo rp doctor` for a one-shot health check. See
 [docs/cli.md](docs/cli.md).
 
-**Add a host — one line.** Take the command from *Add host → Quick install
+**Add a host — one line.** Take the command from *Enroll host → Quick install
 command* in the dashboard, then run it on the target host:
 
 ```bash
@@ -142,7 +142,9 @@ wget -qO- "https://your-server/install?t=<token>" | sudo sh
 The host appears in the dashboard within about 60 seconds, which is the default
 poll interval. For several hosts at once,
 `install.sh agent push --server <url> --token <token> user@h1 user@h2 …` pushes
-the agent over your own SSH. A token enrols one host, so mint one per host.
+the agent over your own SSH. A token enrols one host unless you make it for
+more (**Hosts that can use it** in the Enroll window), so mint one per host or
+one for all of them.
 
 **Upgrading.** `git pull origin main && sudo bash install.sh update` handles
 both a plain code update and a conversion from a pre-6.1.0 install. Windows and
@@ -205,6 +207,22 @@ recipes → [docs/cookbook.md](docs/cookbook.md).
 
 ### Recent releases
 
+- **v8.0.2 "C0verMatters"** — what was missing from pages you already use. One enrolment token can enrol many hosts, passwords can be
+  remembered and can age, and each person chooses how dates and the clock are written. Windows and macOS hosts send the software installed
+  on them, and Windows hosts also report their build, file shares and TPM, take a registry value as a check, feed the event log to log rules
+  and list what starts by itself. A Linux host can refresh its package lists on request and says what its agent can see, and a CVE scan says
+  which packages it checked and matches the kernel against the one the host runs. The Patches page shows how long patching takes, the Data
+  Explorer lists hosts by their hardware and their BIOS, and software metering can carry what a licence costs. A security news watch names the
+  hosts that run what a critical item is about, reports can be Excel or PDF, new hosts can wait for your approval, every host lists the extensions
+  in its browsers, and a Windows host says which updates are pending and which SQL Server it runs. It also closes a flaw that let a tenant
+  administrator set another tenant's password and download every tenant's data, and one that let an API key with a host scope reach hosts
+  outside it. Update the agents.
+- **v8.0.1 "L0gMatters"** — what Threat Intel tells you and what it does about it. Clear empties the table even with the
+  Edge blocklist on. A service that does not answer is no longer counted against your daily limits, each service can have
+  limits of its own, a **Request log** shows what RemotePower sent to AbuseIPDB and SniffCat, what each answered and what your
+  hosts' sensors sent, and an address that fail2ban, CrowdSec or a honeypot has already banned can be blocked without a
+  reputation score, if you tick one box. The CVE scan checks Debian and Ubuntu hosts by source package, so their libraries,
+  SSH server and kernel are covered, and shows RPM and Alpine hosts the findings that an epoch or a revision used to hide.
 - **v8.0.0 "Pil0tMatters"** — the first release of a new major version, about what you can adjust and what
   the agent finds on its own. You can set the text size from 80% to 300%, show a long page as tabs or as one
   page, and keep up to eight named layouts for Home. Ten setup tasks have a wizard: a host, a notification
@@ -242,18 +260,9 @@ recipes → [docs/cookbook.md](docs/cookbook.md).
   were started, checks run from a host's own agent, a backup copy to an S3-compatible bucket that a
   server can be restored from, the CPU time split into I/O wait, steal and the rest, drawn over two days, and named time periods that quiet hours,
   after-hours detection, the ticket SLA clock and maintenance windows share. Update the agents.
-- **v7.4.8 "Hon3stMatters"** — three screens that said something untrue. A Problems row
-  that read "never" under Updated shows when its host last reported. A sensor limit that is
-  not a temperature (an NVMe drive with no threshold reported 65,261.8 °C) is no limit. A
-  Debian or Ubuntu host with a package apt keeps back, a new kernel image for one, reads as
-  having updates pending and not as fully patched.
-- **v7.4.7 "0nceMatters"** — each problem once: Monitoring → Problems joins an alert, a Needs
-  attention item and a failing check for the same trouble on a host into one row, with its state
-  (an alert you resolved while the host still reports the problem reads "resolved, still failing"),
-  its history and the actions that apply, and Alerts, Needs attention and Checks show the same
-  state. A switch counts only the CVE findings an update can fix, the Thermal page charts any
-  sensor, a btrfs volume is one disk and not seven, and the page no longer sits under the
-  sidebar while alerts are open.
+
+Older releases are in the [changelog](CHANGELOG.md), and the notes of the last three
+are in [docs/](docs/README.md).
 
 ## Security
 

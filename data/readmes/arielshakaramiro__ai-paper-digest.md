@@ -7,17 +7,17 @@ The archive grows into a searchable record of what the field is publishing, plus
 ## Latest digest
 
 <!-- LATEST_DIGEST_START -->
-### 📅 2026-11-26
+### 📅 2026-12-02
 
-1. [Tracking Any Point with Agentic Visual Reasoning](https://arxiv.org/abs/2611.34943)
-2. [AliceAI-Foundation-80B-A3B-Base](https://arxiv.org/abs/2611.34529)
-3. [RoboEvo$^2$: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution](https://arxiv.org/abs/2611.34675)
-4. [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](https://arxiv.org/abs/2611.34907)
-5. [TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination](https://arxiv.org/abs/2611.34762)
+1. [OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory](https://arxiv.org/abs/2611.41580)
+2. [Vision in the Era of Agents: Toward Recursive Self-Improvement](https://arxiv.org/abs/2611.41879)
+3. [RoMA: VLM as Universal Robot Policy via Environment Scaling](https://arxiv.org/abs/2611.41797)
+4. [AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks](https://arxiv.org/abs/2611.41434)
+5. [Dynamics-Claw: Harnessing Streaming Video in the Physical 4D World](https://arxiv.org/abs/2611.41695)
 
-➡️ 🇬🇧 [Read the full digest](digests/2026/11/2026-11-26.md) · 🇮🇩 [Baca digest lengkap](digests/2026/11/2026-11-26.id.md)
+➡️ 🇬🇧 [Read the full digest](digests/2026/12/2026-12-02.md) · 🇮🇩 [Baca digest lengkap](digests/2026/12/2026-12-02.id.md)
 
-**Stats:** 36 digests · 360 papers archived · last updated 2026-11-26
+**Stats:** 38 digests · 380 papers archived · last updated 2026-12-02
 <!-- LATEST_DIGEST_END -->
 
 ## How it works

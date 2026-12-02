@@ -198,6 +198,13 @@ A huge thank you to every developer who took the time to improve this extension 
 
 ## Version History
 
+### Version 320.0
+- New opt-in setting *Settings → Native mode → Open file links in the default Windows program for*: chat file links to the listed types (for example .sql, .html, .pdf) open in their Windows program, such as SSMS or the browser, instead of Visual Studio.
+- Thanks to [@lpowca](https://github.com/lpowca) for reporting (#271).
+
+### Version 319.0
+- The Claude Usage window now accepts claude.ai's cookie banner automatically, in any language, so after signing out the login page is ready to use right away.
+
 ### Version 318.0
 - *Pull from git before sending* now runs again on the first prompt of every new AI session (agent start, provider switch, New chat, new chat tab), not only once per solution.
 
@@ -1535,21 +1542,4 @@ Native mode now in beta phase
 - File attachment chips moved to free up toolbar space.
 - Removed the 5-file attachment limit — now unlimited.
 
-### Version 9.5
-- Fixed image / file not found by AI (consolidated temp folder).
-
-### Version 9.4
-- Fixed prompt paste failing when text was selected in the terminal.
-
-### Version 9.3
-- **Change Account** option in the Claude model menu.
-
-### Version 9.2
-- Terminal hidden from taskbar.
-- Terminal layout refreshes on solution load.
-
-### Version 9.1
-- Added Windows Terminal install command to the "Not Found" dialog.
-
-### Version 9.0
-- F5 / Ctrl+F5 / Shift+F5 forwarded from the embedded terminal to Visual Studio debug command
+### V

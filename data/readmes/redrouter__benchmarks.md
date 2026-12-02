@@ -86,3 +86,5 @@ uv run python tests/validate_data.py out/demo
 ## Licence
 
 Licensing: code Apache-2.0, published results CC BY 4.0. See the [code licence](LICENSE) and [data licence](site/data/LICENSE.txt); attribute RedRouter Benchmarks with the methodology version and observation period.
+
+[Blue Bench](https://benchmarks.redrouter.org/blue-bench/) studies refusals and report correctness on authorized synthetic work orders. The task corpus, offline verifier, and release notices are available in the [Blue Bench repository](https://github.com/redrouter/blue-bench).

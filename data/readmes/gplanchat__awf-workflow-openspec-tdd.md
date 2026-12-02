@@ -204,7 +204,7 @@ awf init    # once per project: creates .awf/, which awf workflow install requir
 awf workflow install gplanchat/awf-workflow-openspec-tdd
 ```
 
-Add `--global` to install it for every project, or `@0.11.0` to pin a version. Then check the installation:
+Add `--global` to install it for every project, or `@0.12.1` to pin a version. Then check the installation:
 
 ```bash
 awf workflow info openspec-tdd
@@ -460,6 +460,24 @@ If an item is missing, Claude Code shows a message. Run `/flow:setup` to install
 1. Add an entry to `.awf/languages.yaml` with the commands of your toolchain.
 2. Point its `workflow` at an existing `tdd-slice-*` workflow, or add one to the pack with its prompts in `prompts/`
    and its skill in `skills/`.
+
+## Take over a legacy project
+
+A legacy project has no `openspec/specs/` to start from. Two skills of the pack cover that case. No workflow calls
+them yet: in an interactive session, for example during `/flow:explore`, ask your agent to read
+`skills/legacy-discovery/SKILL.md` or `skills/legacy-refactoring/SKILL.md` in the pack. With the pack installed in
+your project (`awf workflow install` run from the project, which writes `.awf/workflow-packs/openspec-tdd/`), the
+files sit inside the project, where an agent confined to it can read them.
+
+- `legacy-discovery` recovers use cases, aggregates and bounded contexts from the code, from the output of tools
+  first. Each finding carries a location, a source and a confidence. Its sheets in
+  `skills/legacy-discovery/references/frameworks/` say where Symfony 5 to 7, Magento 1 and 2, OroPlatform, OroCRM,
+  OroCommerce and Marello declare entry points, services, events and data, and which commands list them.
+- `legacy-refactoring` orders the refactoring: a golden master before any move, seams, strangler fig, branch by
+  abstraction, Mikado, and the choice of where to start.
+
+The workflows `characterize` and `flow-recover` follow in later versions; `docs/design/legacy-recovery.md`
+describes them.
 
 ## Known limitations
 

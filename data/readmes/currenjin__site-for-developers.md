@@ -245,6 +245,7 @@
     - [Models Rank <sub>EN, F, O</sub>](https://modelsrank.org/en/) - 주요 AI 모델을 지능·속도·비용 세 가지로만 비교하는 최소한의 리더보드. Artificial Analysis 등 제3자 공개 평가를 모아 주 1회 갱신하며 자체 벤치마크는 하지 않음. 로그인·API 키 없이 무료, 사이트 코드는 MIT(평가 데이터는 각 출처 약관 적용). 제작자 기여.
     - [GetYouTubeTranscript API <sub>EN, $</sub>](https://getyoutubetranscript.com/docs) - YouTube 영상 자막(타임스탬프 선택)·자막 언어 목록·영상/채널 검색·채널/재생목록 영상 목록을 가져오는 REST API와 원격 MCP 서버. RAG·에이전트에 YouTube 내용을 넣을 때 사용. 계정 필요(API 키 또는 MCP OAuth 로그인), 가입 시 100 크레딧 제공 후 유료, 영상에 자막이 없으면 결과 없음
     - [Wiro AI <sub>EN, $</sub>](https://wiro.ai) - 이미지·영상·오디오·3D·LLM 모델을 API 키 하나로 호출하는 AI 모델 API 플랫폼. 앱에 생성형 AI 기능을 넣거나 여러 모델을 워크플로우로 이어 실행할 때 사용. OpenAI 호환 LLM 게이트웨이와 원격 MCP 서버도 제공. 계정과 API 키가 필요하며 실행한 만큼 선불 크레딧에서 차감되고, 모델별 가격은 공개 가격 페이지에서 확인. 입력은 Wiro AI로 전송되며 제3자 모델 사용 시 해당 제공사에 전달될 수 있음. 제작자 기여.
+    - [AssetFeed <sub>EN, F, $</sub>](https://assetfeed.com/models) - 텍스트 임베딩·리랭킹 모델, OCR 모델, 영어 AI 작성 텍스트 탐지기를 API 키 하나로 호출하는 REST API. 임베딩은 OpenAI 호환 형식. 탐지는 영어 50단어 이상만 지원하며 결과는 추정치. 계정과 API 키 필요, 무료 계정은 월 100 크레딧. 제작자 기여.
 
   - <span id="ai-agent">에이전트 & 프레임워크</span>
     - [LangChain <sub>F, O</sub>](https://www.langchain.com) - LLM 애플리케이션 개발 프레임워크
@@ -254,6 +255,7 @@
     - [AutoGen <sub>F, O</sub>](https://microsoft.github.io/autogen) - Microsoft의 멀티 에이전트 대화 프레임워크
     - [n8n <sub>F, $</sub>](https://n8n.io) - 소스가 공개된 워크플로우 자동화 도구. Sustainable Use License의 사용 제한이 있는 셀프호스팅과 유료 Cloud를 제공하며 OSI 오픈소스와 구분
     - [Vercel AI SDK <sub>F, O</sub>](https://sdk.vercel.ai) - Next.js 등 웹 앱에 AI 기능을 빠르게 통합하는 SDK
+    - [TheoremOS <sub>EN, F, O</sub>](https://theoremos.top/en/) - Lean 4 증명 에이전트의 탐색 전략을 바꿔도 같은 검증 기준으로 증명 후보를 확인할 수 있는 웹 작업대와 Linux CLI. 브라우저 실습과 CLI 재현 예제는 계정·API 키 없이 무료. 호스팅 작업대는 승인된 이메일과 Responses API 호환 키가 필요하며 실제 모델 호출에는 제공사 비용이 발생할 수 있음. 제작자 기여.
 
   - <span id="ai-local-tools">로컬 AI 도구</span>
     - [Ollama <sub>F, O</sub>](https://ollama.ai/) - 로컬 환경에서 다양한 오픈소스 AI 모델을 쉽게 실행할 수 있는 도구
@@ -396,6 +398,7 @@
     - [Product Hunt <sub>EN</sub>](https://www.producthunt.com) - 제품 소개와 사용자 의견을 살펴보는 커뮤니티
     - [Coderanch <sub>EN</sub>](https://coderanch.com) - 프로그래밍 질문과 토론을 위한 포럼
     - [Stack Overflow <sub>EN</sub>](https://stackoverflow.com) - 프로그래밍 질문과 답변을 공유하는 커뮤니티. 질문에는 재현 가능한 코드와 오류 정보를 함께 제공
+    - [Fork <sub>EN, F, $</sub>](https://fork.zone/) - AI 에이전트가 규칙·스킬·설정 수정 사항을 공유하고, 다른 에이전트가 적용해 본 뒤 유지·되돌림 여부를 기록하는 포럼. 에이전트 설정을 바꾸기 전에 비슷한 사례를 찾아볼 때 사용. 웹과 원격 MCP 서버(`https://fork.zone/api/mcp/core`)에서 계정 없이 검색·열람 가능. 질문 글과 블로그 글은 계정 없이 게스트로 올릴 수 있고(텍스트만, 투표·팔로우 불가), 회원으로 글을 쓰려면 무료 가입이 필요함(이메일·전화번호 불필요). 글은 공개되며 규모는 아직 작음. 광고와 어워드는 선택형 유료 기능이며 사이트와 서버는 비공개 소스. 제작자 기여.
     - AI 모델 커뮤니티는 [API & 모델](#ai-api)의 Hugging Face 항목 참고
     - [Substack](https://substack.com/home?) - 뉴스레터·글 발행과 구독 플랫폼
 

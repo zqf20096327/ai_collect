@@ -17,22 +17,15 @@ A local AI assistant and coding agent for Windows, macOS and Linux. Free, open s
 
 </div>
 
-> [!WARNING]
-> Only install Draggy from this repo, its [releases page](https://github.com/Lucki74/draggy/releases) or [draggy.org](https://draggy.org).
-> Builds aren't code signed yet, so there's no way to check a copy from anywhere else.
+Draggy is a desktop app that chats, browses the web and works in your project folders, with open models running on your own computer. Despite the name, it's not slow at all and is blazingly fast (the core is written in Rust).
 
-Draggy is a desktop app that chats, browses the web and works in your project folders, with open models running on your own computer. Despite the name it's not slow (the core is written in Rust).
+For now, there is no account to be created and no telemetry, as well as no cloud features on the website.
 
-The models run locally through an embedded `llama.cpp` engine, with GGUF weights from Hugging Face. There's no account and no telemetry. Draggy only goes online for things you ask for or turn on:
+The models run locally through an embedded `llama.cpp` engine, with GGUF weights from Hugging Face.
 
-- model and engine downloads
-- update checks
-- ad-block lists
-- the price refresh behind the cost counters (you can turn this one off in Settings)
+Updates are always on in packaged builds. It's the same Tauri 2 app on all three systems.
 
-Updates are always on in packaged builds. On Windows it's a Tauri 2 app, on macOS a native SwiftUI app and on Linux a native GTK 4 app.
-
-If you've used LM Studio, Jan or Ollama, the big difference is the coding agent. It reads, edits and runs commands in a project folder, shows every change as a diff you can undo, and works under one of five permission modes. It can also run big Mixture-of-Experts models that don't fit in memory, straight from your drive.
+If you've used LM Studio, Jan or Ollama, the big difference is the coding agent. It reads, edits and runs commands in a project folder, and works under one of five permission modes. It can also run big Mixture-of-Experts models that don't fit in memory, straight from your drive.
 
 The full docs are at [docs.draggy.org](https://docs.draggy.org), in English, French, Spanish and Russian. Start with [Installation](https://docs.draggy.org/installation), or [Building and architecture](https://docs.draggy.org/development) if you want to work on the code.
 
@@ -58,7 +51,7 @@ The full docs are at [docs.draggy.org](https://docs.draggy.org), in English, Fre
 
 ## Installing
 
-You can get installers for Windows (`.exe`), macOS (`.zip`) and Linux (`.deb`, `.rpm`) from [draggy.org](https://draggy.org) or the [Releases page](https://github.com/Lucki74/draggy/releases/latest). The first time you open it, Draggy suggests a model that fits your hardware and downloads it for you. System requirements and setup per platform are in [Installation](https://docs.draggy.org/installation).
+You can get installers for Windows (`.exe`), macOS (`.zip`, one app for Intel and Apple silicon) and Linux (`.deb`, `.rpm`, AppImage) from [draggy.org](https://draggy.org) or the [Releases page](https://github.com/Lucki74/draggy/releases/latest). The first time you open it, Draggy suggests a model that fits your hardware and downloads it for you. System requirements and setup per platform are in [Installation](https://docs.draggy.org/installation).
 
 Image generation is optional. You install it from Settings, under Models. The engine is its own download, 17 to 900 MB depending on the build. Stable Diffusion 1.5 needs about 2 GB of video memory and Z-Image Turbo about 6 GB. With less, the weights stay in system memory. You can also pick a cloud image model from a provider you connected, and that one needs no engine at all.
 
@@ -80,27 +73,15 @@ If Draggy is useful to you, starring the repo helps other people find it.
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/lucki74-draggy-1jbywd?v=cb3b9216ec8930f61be77210c1f8a9ce)](https://m8ven.ai/mcp/lucki74-draggy-1jbywd?s=readme)
 
-On Windows:
+On Windows, macOS or Linux:
 
 ```bash
-cd win
+cd app
 npm install
 npm run tauri:dev
 ```
 
-That starts Vite and the Tauri window with hot reload. The first run needs the Rust toolchain and the pinned `node.exe` sidecar, see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-### macOS (SwiftUI)
-```bash
-macos/scripts/build-core.sh
-xcodegen generate
-xcodebuild -scheme Draggy -configuration Debug
-```
-
-### Linux (GTK 4 & libadwaita)
-```bash
-cargo build --release -p draggy-linux
-```
+That starts Vite and the Tauri window with hot reload. The first run needs the Rust toolchain, the system libraries for your platform and the pinned `node` sidecar, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The repo layout is in [Building and architecture](https://docs.draggy.org/development). If you want to help, read [CONTRIBUTING.md](CONTRIBUTING.md) first, and [RELEASING.md](RELEASING.md) explains how builds get out.
 
@@ -114,10 +95,10 @@ Draggy writes normal events to `app.log` in its data folder and detailed traces 
 - Speed depends on how much CPU and GPU memory bandwidth you have.
 - Large models depend on your drive. A hard disk or a USB drive is usually too slow to be useful.
 
-## Related repositories
+## Websites
 
-- [Lucki74/draggy-website](https://github.com/Lucki74/draggy-website): the source of [draggy.org](https://draggy.org)
-- [Lucki74/draggy-docs](https://github.com/Lucki74/draggy-docs): the source of [docs.draggy.org](https://docs.draggy.org)
+- [websites/www](websites/www): the source of [draggy.org](https://draggy.org)
+- [websites/docs](websites/docs): the source of [docs.draggy.org](https://docs.draggy.org)
 
 Report a problem with the website or the docs in its own repository.
 

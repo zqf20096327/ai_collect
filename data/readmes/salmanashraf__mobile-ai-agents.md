@@ -48,6 +48,24 @@ Use the full product loop or call a specialist directly for Figma handoff, API p
 
 With Claude Code or Codex installed and signed in, run this from your app folder:
 
+Check the selected AI client and Mobile MCP configuration first (optional):
+
+```bash
+npx mobile-ai-agents build --check --client codex
+```
+
+This read-only check does not start a build or send your brief. It does not verify authentication, model access, platform SDKs, or a running device. Use `--json` for structured output.
+
+Then start the app-building conversation:
+
+Returning to an app with saved tasks or project memory? Start a new AI session that continues the project:
+
+```bash
+npx mobile-ai-agents build --resume --client codex
+```
+
+Run it from the app folder containing `TASKS.md` or `MOBILE_MEMORY.md`. The harness reads saved decisions, checks the current code, and continues the next unfinished task. This resumes project context, not the AI client's previous chat. Add `--preview` to inspect the handoff without launching the client.
+
 ```bash
 npx mobile-ai-agents build "Build a habit tracker" --client claude
 ```

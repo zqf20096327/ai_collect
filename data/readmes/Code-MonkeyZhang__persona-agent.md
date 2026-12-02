@@ -6,16 +6,20 @@
 
 <img src="assets/logo-rounded.png" width="150" height="150" alt="Persona Agent" />
 
+# Persona Agent
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-informational)
 [![Release](https://img.shields.io/github/v/release/Code-MonkeyZhang/persona-agent?include_prereleases)](https://github.com/Code-MonkeyZhang/persona-agent/releases)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
 
----
+**Persona Agent 是一款结合AI角色扮演和Personal Agent的应用，支持 macOS、Windows、iOS 和 Android 全平台客户端。**
 
-**Persona Agent** 是一款结合AI角色扮演和Personal Agent的 AI聊天软件，提供 macOS、Windows、iOS 和 Android 全平台原生客户端。
+[🌐 官网](https://code-monkeyzhang.github.io/persona-agent/) · [📥 桌面端下载](https://github.com/Code-MonkeyZhang/persona-agent/releases) · [📱 手机端下载](#-移动端) · [🛒 Agent 商城](https://github.com/Code-MonkeyZhang/persona-agent-marketplace) · [🐛 报告 Bug](https://github.com/Code-MonkeyZhang/persona-agent/issues)
 
 </div>
+
+---
 
 ## 📷 实机画面展示
 
@@ -45,20 +49,6 @@
 - **手机远程连接，即便出门在外也可以让TA伴你左右**：提供原生 iOS（App Store）和 Android（APK）客户端，扫码即可配对你的桌面端，不受局域网限制。无论通勤、逛街还是出差，掏出手机就能随时接着聊，消息和状态多端实时同步。
 - **支持长期记忆和自动上下文管理，久聊不崩人设**：采用独立的人设上下文和长期记忆系统，配有可视化记忆管理页，可以随时编辑记忆。即使对话变长触发上下文自动压缩，也只会整理冗余聊天记录，不会冲掉角色原本的性格，也不会忘掉你是谁以及之前发生过什么。
 - **真正能干活的扩展工具生态，让TA介入你的日常，**：除了正常聊天，角色还能直接介入日常事务，接入网易云音乐给你放歌切歌、连接 Notion 和 GitHub 处理笔记与代码。内置 Agent 商城涵盖角色模板、Skill、MCP 工具和 Agent App，全部支持一键安装、按需分配，不用手动改配置文件。
-
-## 🧭 核心架构与技术能力
-
-| 模块 | 技术实现与核心能力 |
-| --- | --- |
-| **全平台架构** | **桌面端**：基于 **Electron + React + TypeScript**，。<br>**移动端**：基于 **React Native + TypeScript**。 |
-| **远程通信** | 内置 **Cloudflare Tunnel** 实现扫码一键配对与跨网穿透，支持多设备管理、设备在线状态实时探测与运行状态跨端广播，联网后自动增量同步会话与资产。 |
-| **多 Agent 与会话隔离** | 每个 Agent 独立持有专属人设、立绘声线、长期记忆及按角色分配的 MCP / Skill / App；单个 Agent 下支持多 Session 并行管理，|
-| **记忆管理** | 采用独立人设上下文隔离 + **常驻记忆 / 触发记忆** 双轨架构，会话结束后自动总结并沉淀至长期记忆，配有独立可视化记忆管理页随时查看与编辑。 |
-| **上下文管理** | 内置 **上下文自动压缩** 与 Token 占用余量实时监控，接近窗口上限时自动整理冗余对话历史，在保证长对话连贯性的同时防止核心人设与关键记忆被覆盖。 |
-| **扩展协议与插件生态** | 基于开源目录 `persona-agent-marketplace` 实现一键拉取与按 Agent 粒度独立分配。原生支持 **MCP** 及 **OAuth 授权流程**；支持 **Agent Skill** ，以及 **Agent App** 独立交互面板与事件通知机制。 |
-| **LLM 调度与多模态运行时** | 底层基于 **pi-ai** 统一多供应商 LLM 调用接口。支持多模态图片与文件直发；|
-| **双界面与陪伴演出引擎** | 支持「经典聊天界面」与「陪伴界面」动态切换，集成 `lobe-icons` 品牌图标与统一设计系统。内置陪伴演出引擎，支持多情绪立绘与背景资源管理。 |
-| **语音合成流水线** | 接入 **MiniMax TTS** 引擎，支持预设音色调用、基于音频上传/录制的自定义声音克隆、克隆音色管理、双语试听以及 TTS 多语言翻译链路。 |                                    |
 
 ## 🚀 快速开始
 

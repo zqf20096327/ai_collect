@@ -7,7 +7,7 @@
 Pre-boot UEFI Tensor Core unlocker for NVIDIA RTX 40 (Ada), RTX 30 (Ampere) & RTX 20 (Turing) GPUs.
 
 [![GitHub Release](https://img.shields.io/github/v/release/BrightRaider/universal-gpu-unlock?color=blue&logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)
-[![Release Version](https://img.shields.io/badge/Release-v2.1.3-blue?logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/tag/v2.1.3)
+[![Release Version](https://img.shields.io/badge/Release-v2.1.4-blue?logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases/tag/v2.1.4)
 [![Downloads](https://img.shields.io/github/downloads/BrightRaider/universal-gpu-unlock/total?color=green&logo=github)](https://github.com/BrightRaider/universal-gpu-unlock/releases)
 [![Stars](https://img.shields.io/github/stars/BrightRaider/universal-gpu-unlock?style=social)](https://github.com/BrightRaider/universal-gpu-unlock)
 [![Safety](https://img.shields.io/badge/Safety-RAM--Only-success.svg)](#safety--anti-cheat)
@@ -27,9 +27,9 @@ I built Universal GPU Unlock as a PC gamer who runs local AI workloads on the sa
 
 ## Quick Start
 
-Version v2.1.3 adds safer USB setup and boot safeguards, typed confirmation for persistent `[I]` / `[R]` actions, and expanded DXE dispatch diagnostics. See the [changelog](CHANGELOG.md#v213---2026-11-30) and the [MSI Z790 diagnostic guide](docs/OPERATIONS_AND_PERSISTENCE.md#dxe-dispatch-diagnostics-issue-27).
+Version v2.1.4 fixes the USB drive-root directory creation error during `Setup.bat` (`#30`), adds direct in-place `[I]` DXE upgrades (`AdaUnlockDxe1..9.efi`), and fixes false `[OK] FULLY UNLOCKED` Turing verdicts on stock RTX 2080 Ti cards without a current-boot log (`#31`). See the [changelog](CHANGELOG.md#v214---2026-12-02) and the [MSI Z790 diagnostic guide](docs/OPERATIONS_AND_PERSISTENCE.md#dxe-dispatch-diagnostics-issue-27).
 
-1. **Prepare (`Setup.bat`):** Download and extract **[Universal_GPU_Unlock_v2.1.3.zip](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)**, plug in a FAT32 USB flash drive, and run `Setup.bat`:
+1. **Prepare (`Setup.bat`):** Download and extract **[Universal_GPU_Unlock_v2.1.4.zip](https://github.com/BrightRaider/universal-gpu-unlock/releases/latest)**, plug in a FAT32 USB flash drive, and run `Setup.bat`:
    - `[1]` **New USB setup** *(runs BitLocker / Secure Boot / S0ix / BIOS CSM & ReBAR pre-flight checks)*
    - `[2]` **Update existing USB** *(updates binaries/tools and re-checks BIOS CSM & ReBAR)*
    - `[3]` **Create hidden `512 MB` `GPU_UNLOCK` partition** *(optional — enables stickless boot on `100 MB` Windows ESPs)*
@@ -41,7 +41,9 @@ Version v2.1.3 adds safer USB setup and boot safeguards, typed confirmation for 
    - `[R]` **Remove DXE Driver:** Cleanly removes `[I]` from UEFI NVRAM and internal partitions.
    - `[S]` **Stock Windows:** Boots Windows stock. The menu uses read-only GPU and ReBAR information.
 
-   **v2.1.3 confirmation:** After `[I]`, type `INSTALL` and press Enter. After `[R]`, type `REMOVE` and press Enter. Esc or 30 seconds in the confirmation prompt returns to the menu. The main countdown still boots Stock Windows.
+   **Confirmation (`[I]` / `[R]`):** After `[I]`, type `INSTALL` and press Enter. After `[R]`, type `REMOVE` and press Enter. Esc or 30 seconds in the confirmation prompt returns to the menu. The main countdown still boots Stock Windows.
+
+   **Upgrading an existing Stickless installation?** Boot from the updated `v2.1.4` USB, select `[I]`, type `INSTALL`, and press Enter to stage and switch in place while preserving the previous driver binary — or run `[R]` (`REMOVE`) first if assets changed or all update slots are full (`v2.1.3` USB builds required `[R]` before `[I]`).
 
    <details>
    <summary><b>Preview: Scaled UEFI Boot Menu (<code>[L] EN / 中文 / DE</code>, Live CSM &amp; Resizable BAR Check)</b></summary>
@@ -81,8 +83,8 @@ Version v2.1.3 adds safer USB setup and boot safeguards, typed confirmation for 
 
 | Generation | Architecture | Supported Graphics Cards | Device IDs |
 | :--- | :--- | :--- | :--- |
-| **RTX 40 Series** | **Ada Lovelace** | RTX 4090 / 4090D, RTX 4080 / SUPER, RTX 4070 Ti SUPER / Ti / SUPER / 4070, RTX 4060 Ti (8GB/16GB) / 4060, RTX 4090 / 4080 / 4070 / 4060 Laptop | `0x2684`, `0x2685`, `0x2702`, `0x2703`, `0x2704`, `0x2705`, `0x2717`, `0x2757`, `0x2782`, `0x2783`, `0x2786`, `0x27a0`, `0x27e0`, `0x2803`, `0x2805`, `0x2807`, `0x2820`, `0x2860`, `0x2882`, `0x28a0`, `0x28e0` |
-| **RTX 30 Series** | **Ampere** | RTX 3090, RTX 3090 Ti, RTX 3080 Ti, RTX 3080 / 3080 Laptop, RTX 3070 Ti, RTX 3070 / 3070 Laptop, RTX 3060 Ti, RTX 3060, RTX 3050 Ti Laptop, RTX 3050 (8GB/6GB/Laptop), RTX 2050 Mobile, CMP 90HX | `0x2204`, `0x2208`, `0x2206`, `0x220a`, `0x2216`, `0x2207`, `0x2482`, `0x2484`, `0x2487`, `0x2488`, `0x2489`, `0x249c`, `0x249d`, `0x2503`, `0x2504`, `0x2507`, `0x2508`, `0x2544`, `0x2520`, `0x2560`, `0x2582`, `0x2584`, `0x25a0`, `0x25a2`, `0x25a5`, `0x25ec`, `0x25ed` |
+| **RTX 40 Series** | **Ada Lovelace** | RTX 4090 / 4090D, RTX 4080 / SUPER, RTX 4070 Ti SUPER / Ti / SUPER / 4070, RTX 4060 Ti (8GB/16GB) / 4060, RTX 4090 / 4080 / 4070 / 4060 Laptop | `0x2684`, `0x2685`, `0x2702`, `0x2703`, `0x2704`, `0x2705`, `0x2717`, `0x2757`, `0x2782`, `0x2783`, `0x2786`, `0x27a0`, `0x27e0`, `0x2803`, `0x2805`, `0x2807`, `0x2808`, `0x2820`, `0x2860`, `0x2882`, `0x28a0`, `0x28e0` |
+| **RTX 30 Series** | **Ampere** | RTX 3090, RTX 3090 Ti, RTX 3080 Ti, RTX 3080 / 3080 Laptop, RTX 3070 Ti, RTX 3070 / 3070 Laptop, RTX 3060 Ti, RTX 3060, RTX 3050 Ti Laptop, RTX 3050 (8GB/6GB/Laptop), RTX 2050 Mobile, CMP 90HX | `0x2204`, `0x2208`, `0x2206`, `0x220a`, `0x2216`, `0x2207`, `0x2482`, `0x2484`, `0x2487`, `0x2488`, `0x2489`, `0x249c`, `0x249d`, `0x24dc`, `0x2503`, `0x2504`, `0x2507`, `0x2508`, `0x2544`, `0x2520`, `0x2560`, `0x2582`, `0x2584`, `0x25a0`, `0x25a2`, `0x25a5`, `0x25e2`, `0x25ec`, `0x25ed` |
 | **RTX 20 Series** | **Turing** (`TU102` / `TU104` / `TU106`, [#15](https://github.com/BrightRaider/universal-gpu-unlock/issues/15), [#18](https://github.com/BrightRaider/universal-gpu-unlock/issues/18)) | RTX 2080 Ti, TITAN RTX, RTX 2080 / SUPER, RTX 2070 / SUPER, RTX 2060 / SUPER / Mobile & Max-Q, CMP 50HX, CMP 40HX, Quadro RTX | `0x1E04`, `0x1E07`, `0x1E02`, `0x1E81`, `0x1E82`, `0x1E87`, `0x1E84`, `0x1E89`, `0x1F02`, `0x1F07`, `0x1F06`, `0x1F0B`, `0x1F47`, `0x1F03`, `0x1F08`, `0x1F12`, `0x1F15`, `0x1F36`, `0x1E09`, `0x1EB0`, `0x1EB1`, `0x1E30`, `0x1E35` |
 
 - **Platforms & Multi-GPU:** Works across Founders Edition / AIB cards, Intel (`Z390`–`Z890`) & AMD (`AM4`/`AM5`), multi-drive / VeraCrypt UEFI systems, and **Multi-GPU / Headless Compute** (display on iGPU, discrete GPU compute-only).

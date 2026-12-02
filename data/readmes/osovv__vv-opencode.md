@@ -176,7 +176,7 @@ The server plugins run inside the OpenCode server process; **ContextTuiPlugin** 
 | **GuardianPlugin** | Keeps long or AFK runs moving by auto-approving routine low-risk permission requests; anything risky stays in OpenCode's normal manual approval flow. The assessment uses the captured `fast` auxiliary model by default, or an opt-in provider-neutral System One decision provider. |
 | **HashlineEditPlugin** | Routes each model to exactly one native edit tool (host `edit` for GLM/Qwen/Kimi, host `apply_patch` for GPT, `str_replace_editor` for DeepSeek, `hashline_edit` for unmatched models) and hides the other edit tools per session. |
 | **SystemContextInjectionPlugin** | Projects shared primary guidance from the canonical controller template and adds missing controller sections without duplicating the host-supplied template. The active controller policy is added at the request tail; existing subagent exclusions and the explore-specific exception apply. Skill discovery is registered by `vvoc install`/`sync` through the native `skills` config. |
-| **SecretsRedactionPlugin** | Redacts tokens, keys, emails, and other sensitive values before messages reach the model, restoring them only where local execution needs the originals. |
+| **SecretsRedactionPlugin** | Redacts credentials before messages reach the model, restoring them only where local execution needs the originals. Defaults cover known credential formats plus `Authorization: Bearer` values and JWTs; privacy masking (emails, UUIDs, IPs) and broad generic-token heuristics are opt-in builtins. Base64/data-URL media in tool payloads is preserved byte-for-byte, and a tool whose secret reference no longer resolves fails with an actionable error before running. |
 | **WebToolsPlugin** | Two provider-neutral tools — `web_search` and `web_fetch` — over Exa, Brave, Z.AI, DeepSeek, native retrieval, or Spider, with permission checks and normalized output. |
 | **ToolHistoryCompactionPlugin** | Shrinks the context replayed to the model by compacting old tool outputs non-destructively, without touching on-disk history. |
 | **AnalyticsPlugin** | Local-only token and cache telemetry per model step, a live `cache NN%` indicator in the TUI, and `vvoc analytics cache-hit-rate` for retrospective comparison. |
@@ -237,6 +237,7 @@ Skills are discovered by OpenCode through the native `skills` string array in `o
 | `vvoc launch` | Launch OpenCode with deterministic runtime and vvoc config sources after a host-window preflight |
 | `vvoc status` | Show current installation state, including the installed OpenCode version against the supported window and combined-package registration |
 | `vvoc doctor` | Diagnose OpenCode version/window/runtime/vvoc setup problems and warn about stale managed prompts/skills, duplicate skills roots, and deprecated permission actions (exits non-zero on problems) |
+| `vvoc lint` | Lint `.vvoc` spec-package XML artifacts (spec, plan, design-context) with lifecycle-aware severity; exits non-zero on errors |
 | `vvoc config validate` | Validate canonical `vvoc.json` |
 | `vvoc role list\|set\|unset` | Manage model role assignments |
 | `vvoc preset list\|show\|<name>` | Inspect or apply named presets |
@@ -246,6 +247,7 @@ Skills are discovered by OpenCode through the native `skills` string array in `o
 | `vvoc plugin enable\|disable` | Toggle a vvoc-managed plugin on or off |
 | `vvoc patch-provider stepfun-ai\|codex\|deepseek\|alibaba\|zai\|xiaomi\|all` | Patch OpenCode providers; `codex` adds real gpt-5.5/5.6/6 models with effort variants (also accepts `openai`), `deepseek`/`alibaba`/`zai`/`xiaomi` add `#variant` suffixes on real models, `stepfun-ai` sets the StepFun `.ai` baseURL, `all` patches every provider at once |
 | `vvoc completion` | Install shell completions |
+| `vvoc telegram status\|log` | Diagnose the Telegram bridge (config, token, topics) and print the tail of its plugin log |
 | `vvoc upgrade` | Upgrade the global package and run follow-up sync; sync failure or an out-of-window host exits non-zero with best-effort method-aware host guidance |
 | `vvoc analytics cache-hit-rate` | Aggregate persisted cache hit rate by day, week, month, session, model, provider, project, vvoc version, or OpenCode version |
 | `vvoc version` | Print installed version |
@@ -563,6 +565,39 @@ Routing changes require an OpenCode restart, like other runtime plugin settings.
 
 Native `str_replace_editor` calls targeting the same canonical path are serialized across sessions in one process, including the read, freshness check, mutation, and cache update; calls for different files remain independent. Native reads and editor views share session-isolated canonical freshness records, so aliases cannot bypass an existing observation. Writes stage and verify the complete UTF-8 payload before atomic publication instead of truncating the destination, preserving ordinary file modes, POSIX ownership, and existing symlink targets. Multi-hardlink targets and files with setuid, setgid, or sticky mode bits are refused; inability to preserve uid/gid also fails without changing the original file. Publication requires a writable parent directory and does not preserve extended ACLs or xattrs. Removing a restrictive ACL can widen effective access: use a metadata-preserving editor for files with extended ACLs. Separate calls are not an all-or-nothing batch: a rejected replacement does not undo earlier successful calls. This coordination does not lock out other editing tools or external processes, and it does not add support for arbitrary text encodings.
 
+### Secrets redaction
+
+`SecretsRedactionPlugin` keeps credentials out of provider-bound model requests and restores them only where local tool execution needs the originals. Redaction and restoration are family-scoped, in-memory, and bounded (TTL and a mapping cap); the mapping secret comes from `secretsRedaction.secret` (commonly `${VVOC_SECRET}`) and a random per-process fallback is used with a startup warning when it is unset.
+
+**Credentials-first defaults.** The default builtin list covers known credential formats — `openai_key`, `anthropic_key`, `github_token`, `aws_access_key`, `stripe_key`, `syn_key` — plus two context-scoped patterns: `bearer_auth` (the token after an `Authorization: Bearer` prefix; only the token is redacted, the prefix stays) and `jwt` (compact JWS). Ordinary long identifiers stay usable: directory names, dated slugs, module IDs, environment-variable names, checksums, UUIDs, IPs, MACs, and emails are **not** redacted by default.
+
+**Opt-in builtins.** Every legacy builtin keeps its exact prior semantics and can be listed under `secretsRedaction.patterns.builtin`: `email`, `uuid`, `ipv4`, `mac` (privacy masking) and `bearer_token`, `bearer_dot`, `hex_token` (broad generic-token heuristics that match any sufficiently long identifier-shaped string — and therefore also ordinary filenames and directories). Enable them explicitly if your threat model wants privacy masking or aggressive token matching.
+
+```json
+"secretsRedaction": {
+  "secret": "${VVOC_SECRET}",
+  "ttlMs": 3600000,
+  "maxMappings": 10000,
+  "patterns": {
+    "keywords": [{ "value": "${MY_API_KEY}", "category": "WEB_API_KEY", "caseSensitive": true }],
+    "regex": [],
+    "builtin": ["openai_key", "anthropic_key", "github_token", "aws_access_key", "stripe_key", "syn_key", "bearer_auth", "jwt"],
+    "exclude": []
+  },
+  "debug": false
+}
+```
+
+**Upgrading an existing installation.** A config that already persists a `patterns.builtin` array keeps exactly the list it stored — the new defaults do not silently replace or repair it (existing behavior is never clobbered). Freshly generated configs get the new list. If your stored list still contains `bearer_token`/`bearer_dot`/`email`/`uuid`/`ipv4`/`mac`/`hex_token`, those patterns keep masking identifiers until you edit the list yourself.
+
+**Keyword rules.** `keywords` are substring rules; they are case-insensitive unless `"caseSensitive": true`. Auto-generated rules from the web tools' configured `apiKey` values are always exact and case-sensitive. Regex rules compile as user-provided patterns; the exclude list is case-insensitive.
+
+**Media integrity.** Structured tool-call inputs and tool-result values preserve opaque media leaves byte-for-byte: `data:image/*`, `data:application/pdf`, `data:audio/*`, `data:video/*` base64 URLs and bare base64/base64url blobs of 512+ characters are never rewritten into placeholders, so image/PDF/audio payloads survive every subsequent provider request. Textual leaves, small values, and metadata still redact. Honest limits: long base64-encoded secrets hidden inside media-like payloads are not scanned, and media content itself is not OCR-scanned for secrets.
+
+**Strict restoration.** Placeholders flow back into tool arguments before local execution (read/write/edit, shell, nested MCP calls, Code Mode). If a tool argument still contains a well-formed placeholder with no mapping in the session's family — expired, evicted, from another session family, or invented by the model — the plugin refuses the tool with a `SECRETS_REFERENCE_UNRESOLVED` error naming the tool, session, and the safe placeholder token before any side effect. There is no fuzzy matching and no borrowing of another family's mappings. To write about placeholders literally (docs, tests), use a single leading underscore: `_VVOC_SECRET_…__` never matches the reference grammar and passes through untouched. Text that merely contains the prefix also passes; only full well-formed references are treated as credentials.
+
+**Policy errors.** `SECRETS_POLICY_UNBOUND` means no trustworthy policy is bound to the session's family and provider-bound requests are refused (fail-closed). The error names the reason — an unresolvable settings lineage or a configuration load failure — and recovery guidance (`vvoc doctor`, config repair + restart, or an explicit plugin disable for the scope). Disabling the plugin via `vvoc plugin disable secrets-redaction` is the supported explicit bypass.
+
 ### Tool history compaction
 
 `ToolHistoryCompactionPlugin` shrinks the context replayed to the model on every turn without touching on-disk storage. It rewrites only the in-memory provider-context copy the model is about to receive, through the native session `context` hook and gated per bound session family by its captured policy, and only the `output` of old completed tool parts — `input` and part structure (callID/type/order) are never changed, so provider tool_use/tool_result stitching stays intact.
@@ -777,52 +812,4 @@ Unrelated MCP search or reader tools are not removed automatically; disable thos
 
 ### System One decision backend
 
-Guardian can derive its bounded low-risk assessment either from the captured `fast` auxiliary model (the default) or from a provider-neutral System One decision provider that speaks the de-facto `POST /v1/systemone` protocol (`noul`, `choice`, and `score` questions returning typed probabilities instead of generated text). The client is vendor-neutral: any compliant endpoint — a hosted provider, a gateway, or a local server — is selected by `baseUrl` and `model` alone, and no hosted endpoint is assumed.
-
-```json
-"systemone": {
-  "enabled": true,
-  "baseUrl": "http://localhost:8790",
-  "model": "example",
-  "apiKey": "${SYSTEMONE_API_KEY}",
-  "timeoutMs": 5000,
-  "maxRetries": 1
-},
-"guardian": {
-  "decisionBackend": "systemone",
-  "systemone": { "lowRiskThreshold": 0.95 }
-}
-```
-
-- `decisionBackend` is `"fast"` (default) or `"systemone"`; the default keeps today's behavior unchanged.
-- With `"systemone"`, Guardian asks one `noul` ("the action is low-risk") and one `score` (risk rubric) over the same bounded review input and reuses the existing `risk_level === "low" && risk_score < approvalRiskThreshold` rule. `lowRiskThreshold` is the noul probability gate.
-- Fail-closed: an unavailable, unreachable, timed-out, or malformed provider defers to manual approval and never auto-approves from a provider answer. A disabled section, a disabled `systemone` plugin toggle, or an unresolved `${VAR}` key keeps the `fast` backend.
-- The `systemone` plugin toggle is a kill switch: `vvoc plugin disable systemone` constructs no provider and forces the fast backend.
-- `apiKey` may be a literal or a `${VAR}` placeholder resolved from the OpenCode process environment at startup, like web provider credentials. The resolved value is never logged or written to persisted config snapshots.
-
-Switching between a hosted endpoint and a local endpoint is a `baseUrl` and `model` change only, with no code change. OpenAI Decisions API and other vendor products that do not speak `/v1/systemone` are out of scope.
-
-### `/context` inspector
-
-Run `/context` inside an active session. Its bounded host-owned dialog has three tabs: **Overview**, **Tools**, and **MCP**. Use left/right arrows or `1`, `2`, and `3` to switch tabs and up/down to scroll long detail; the measured header remains visible on every tab. Top-line used/remaining values come from the latest assistant turn's provider-reported input, cache-read, and output token counts when OpenCode exposes them.
-
-Overview category rows are provider-neutral estimates derived from observable native state: system instructions, skill catalog, loaded skills, tool schemas, user and assistant messages, tool calls and results, files, and the latest compaction summary. Percentages are always `estimated tokens / current model contextLimit`; if OpenCode does not expose a positive current limit, the percentage is shown as an em dash rather than using another denominator. Numeric percentages may exceed 100% when estimates drift, while visual bars clamp only their fill at 100%.
-
-The Tools tab separates each observable current tool's persistent **schema** estimate from its active **history** estimate, call count, combined total, source, and percentages. When a schema catalog is unavailable, the row says `schema unavailable` and labels the history-only subtotal as `known total` rather than presenting a false zero. History includes only tool parts in the active context: the latest compaction summary and subsequent turns. The `skill` tool remains visible in detail, but its history belongs to Overview's `Loaded skill results` category so it is not double-counted.
-
-The MCP tab lists the native MCP server inventory exactly as the host reports it — server name, `connected`/`pending`/`disabled`/`failed` status, and any server error — and groups registered external or plugin tools without a known owner under **Other external/plugin tools**. Tool namespace is only a registration hint, not authoritative MCP server provenance: instead of guessing ownership from names, vvoc discloses the registered tool catalog as `unavailable` or `partial` (with warnings) when the host cannot expose it, and unattributed tools stay unattributed.
-
-The plugin does **not** claim to reconstruct the exact final provider request or provide provider-exact tokenization. Hidden provider transformations, plugin-added data, or otherwise unattributable content appears as `Unknown/provider-only`; when visible estimates exceed provider usage, the dialog reports estimation drift instead of forcing totals to match. Collection reads the selected session's location-scoped native state (messages, agents, skills, MCP server list, model metadata, compaction summaries) plus one read-only, versioned context-inspection RPC for the registered tool catalog and allowlisted policy, marks failed or mismatched reads explicitly as unavailable instead of empty, and issues no extra MCP requests.
-
-The `context` vvoc plugin toggle defaults to enabled. Disable it with `vvoc plugin disable context`, then restart OpenCode.
-
----
-
-## Local development
-
-```bash
-bun install                  # Install dependencies
-bun run check                # Typecheck + lint + format check + GRACE markup + tool-contract check + test
-bun run fmt                  # Auto-format source files
-bun run contracts:check      # Read-only nine-tool contract completeness gate
-bun run contracts:generate   # Regenerate the on-dem
+Guardian can derive its bounded low-risk assessment either from the captured `fast` auxiliary model (the default) or from a provider-neutral System One decision provider that speaks the de-facto `POST /v1/systemone` protocol (`noul`, `choice`, and `score` questions returning typed probabilities instead of generated text). The client is vendor-neutral: any compliant endpoint 

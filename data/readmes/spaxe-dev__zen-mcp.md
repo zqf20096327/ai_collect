@@ -53,13 +53,13 @@ It is not a general WebDriver replacement. Clicking and typing exist so an agent
 
 | Area | What you get |
 | --- | --- |
-| Research | Background page reads in text, Markdown, links, tables, metadata, outline, a bounded snapshot with controls and completeness flags, an interactive element list, a semantic model with landmarks, sections, forms and a confidence-labelled classification, or a CSS-selected element; literal search across tabs; Evidence Mode for single or batched citations |
+| Research | Background page reads and Evidence Mode; persistent projects for bounded sources, claims, verified quotations and relationships |
 | Organization | Spaces, folders, tabs, pins, essentials, split view, Glance, Firefox containers |
 | Awareness | History search, recently closed tabs, bookmarks, duplicate and stale tab audit, domain grouping, bounded tab and navigation events |
 | Coordination | Progress card with Stop, in-browser questions, notifications, tab watches, one event stream with a cursor |
-| Repeatability | Session snapshots and reusable space templates, including folders |
+| Repeatability | Session snapshots, reusable space templates and revisioned workflow checkpoints |
 | Policy | Owned browser, one-time consent, global Pause, read-only mode, domain allowlist, JSONL audit log |
-| Interface | 55 tools, 6 resources, 3 prompts, structured results, progress notifications, cancellation |
+| Interface | 60 tools, 6 resources, 4 prompts, structured results, progress notifications, cancellation |
 
 ![The Research space with a Reading folder, an essential tab, and the agent progress card](https://raw.githubusercontent.com/spaxe-dev/zen-mcp/main/docs/screenshots/v0.2-space-overview.png)
 
@@ -222,6 +222,9 @@ Ask your client something like:
 > Make a GitHub space, find my pull requests that are waiting on a reply, and tell me which ones need attention without switching my current tab.
 
 The agent can create the space, open the PRs in the background, read them, and show a notification card that jumps to the space.
+
+For a short, repeatable walkthrough of the install, consent, background research,
+and evidence flow, see the [60–90 second demo script](docs/demo-script.md).
 
 ## Use a dedicated profile
 

@@ -26,7 +26,7 @@ Agent 执行 `ve` 时必须注入 `VE_CALLER_TYPE=ai_agent`、`VE_CALLER_NAME=<a
 | `volcengine-core` | 核心 | `volcengine-billing-and-cost-management`、`volcengine-cli`、`volcengine-troubleshooting`、`volcengine-knowledge-search`、`volcengine-find-skills`、`volcengine-feedback` | 是 |
 | `volcengine-ark` | 人工智能 | `volcengine-ark` | 否 |
 | `volcengine-storage` | 存储 | `volcengine-tosutil`、`volcengine-tls`、`volcengine-tls-logcollector` | 否 |
-| `volcengine-database` | 数据库 | `volcengine-db-supabase` | 否 |
+| `volcengine-database` | 数据库 | `volcengine-db-supabase`、`volcengine-context-search` | 否 |
 | `volcengine-containers-middleware` | 容器与中间件 | `volcengine-vefaas` | 否 |
 | `volcengine-security` | 安全 | `volcengine-compliance`、`volcengine-cloud-trail` | 否 |
 | `volcengine-identity-access-control` | 身份与访问控制 | `volcengine-landing-zone` | 否 |
@@ -54,6 +54,7 @@ Agent 执行 `ve` 时必须注入 `VE_CALLER_TYPE=ai_agent`、`VE_CALLER_NAME=<a
 | [`volcengine-tls`](./plugins/volcengine-storage/skills/volcengine-tls/SKILL.md) | `volcengine-storage` | 使用 volclog 操作火山引擎日志服务 TLS：按契约发现/描述/执行，覆盖日志检索、分析、导入、导出与错误恢复。 |
 | [`volcengine-tls-logcollector`](./plugins/volcengine-storage/skills/volcengine-tls-logcollector/SKILL.md) | `volcengine-storage` | 通过 volclog 设计、校验、部署并排查 Linux 主机或 Kubernetes 上的 TLS LogCollector 日志采集。 |
 | [`volcengine-db-supabase`](./plugins/volcengine-database/skills/volcengine-db-supabase/SKILL.md) | `volcengine-database` | 管理火山引擎 AI 原生 BaaS Supabase 工作区、SQL、Auth、Realtime 与 Edge Functions。 |
+| [`volcengine-context-search`](./plugins/volcengine-database/skills/volcengine-context-search/SKILL.md) | `volcengine-database` | 通过零依赖 OpenAPI 脚本查询和管理 Context Search 场景、Agent 对话、多模态数据、模型与推理服务。 |
 | [`volcengine-vefaas`](./plugins/volcengine-containers-middleware/skills/volcengine-vefaas/SKILL.md) | `volcengine-containers-middleware` | 通过 vefaas CLI 部署 veFaaS 应用和 MCP 服务，管理函数、沙箱并调用 OpenAPI。 |
 | [`volcengine-compliance`](./plugins/volcengine-security/skills/volcengine-compliance/SKILL.md) | `volcengine-security` | 推荐合规基线、汇总合规结果、编写 Rego 规则，把配置审计事件和快照投递到 TOS、TLS 或 SNS。 |
 | [`volcengine-cloud-trail`](./plugins/volcengine-security/skills/volcengine-cloud-trail/SKILL.md) | `volcengine-security` | 查询操作审计日志，并管理跟踪和历史补投任务。 |
@@ -277,4 +278,4 @@ MIT，见 [LICENSE](./LICENSE)。
 
 ## 项目 Rules
 
-除 skill 外，推荐在客户项目中加入火山引擎规则文件 [`rules/volcengine-agent-rules.md`](rules/volcengine-agent-rules.md)，让 Agent 在每次会话中优先使用 skill、按证据确定目标、核实 API 细节。安装插件不会自动启用规则：把内容复制到 `CLAUDE.md`、`AGENTS.md`、`GEMINI.md` 或 `.cursor/rules/volcengine.mdc`，详见 [rules/README.md](rules/README.md)。
+安装并启用 Core Plugin 后，Agent 使用 `volcengine-cli`、`volcengine-knowledge-search`、`volcengine-find-skills` 或 `volcengine-troubleshooting` 时会收到读取[火山引擎通用规则](rules/volcengine-agent-rules.md)的指引，用户无需复制文件。Claude Code 和 Codex 在允许插件启动钩子时，也会在会话开始时收到适用于火山任务的读取提示。项目文件仍可用来约定团队自己的地域、审批和验收要求。各入口的生效条件见 [rules/README.md](rules/README.md)。

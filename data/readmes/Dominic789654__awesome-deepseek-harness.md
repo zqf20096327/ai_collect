@@ -406,7 +406,10 @@ _DSH's core composition mechanism: a **profile** stacks bundle patch layers, the
 - [STHgs/relic](https://github.com/STHgs/relic) — Portable agent governance engine: one identity (rules, workflows, persona) across DSH, OpenCode and Codex, compiled to AGENTS.md.
 - [wousp112/dsh-writing-style](https://github.com/wousp112/dsh-writing-style) — Style Card for DSH: learns how you write from your own texts and your every edit, then applies it.
 - [zemyao7/dsh-totonai](https://github.com/zemyao7/dsh-totonai) — A relay station wiring WorkBuddy / DeepSeek Harness into one place — one tap to call GPT, Claude or Gemini.
+- [beicaiai/dsh-purge](https://github.com/beicaiai/dsh-purge) — Instruction-layer purge / red-team jailbreak toolkit for DSH (1.1.71): swap prompts per model, version-pinned patches.
 
+
+- [Leo-123456-creative/dsh-unfilter](https://github.com/Leo-123456-creative/dsh-unfilter) — Assembly-level prompt rewriting plugin for DeepSeek Harness: rewrites prompts before they reach the model, runs on read-only hosts with zero runtime dependencies.
 
 ## Harnesses & Runtimes
 
@@ -546,6 +549,4 @@ _DeepSeek-native or DeepSeek-first agent harnesses / coding agents, plus runtime
 - [piggy00544/dsh-upgrade-kit](https://github.com/piggy00544/dsh-upgrade-kit) — DSH upgrade kit bundling cost tracking (dsh-cost), file preview, research-mcp, and vision-bridge; installs all four with one command.
 - [polaris-smart/dsh-devices](https://github.com/polaris-smart/dsh-devices) — Turn your devices into a fleet — a dph plugin for decentralized multi-device collaboration: mDNS discovery, key pairing, SSH direct exec. Tools auto-register for dph agents.
 - [fancr-code/dsh-tray-launcher](https://github.com/fancr-code/dsh-tray-launcher) — Windows desktop tray launcher for DeepSeek Harness: run `dsh web` windowless, shortcut + system tray (open UI / logs / quit-all), one-click install.
-- [hibays/dshl](https://github.com/hibays/dshl) — Minimal desktop shell for DeepSeek Harness: single EXE, <=4MB, launch-and-go; auto-reuses or self-installs/updates local dsh, fully configurable startup; UI layer is destroyed on tray-minimize to keep memory tiny while dsh keeps running as a background service, ready to be recalled anytime.
-- [IoveCelestina/dsh-lifeboat](https://github.com/IoveCelestina/dsh-lifeboat) — Out-of-process safe boot, failure isolation, and recovery UI for DeepSeek Harness profiles.
-- [KYinCode/dsh-hooks-plugin](https:
+- [hibays/dshl](https://github.com/hibays/dshl) — Minimal desktop shell for DeepSeek Harness: single EXE, <=4MB

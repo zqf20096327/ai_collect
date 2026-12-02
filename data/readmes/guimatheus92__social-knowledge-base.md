@@ -27,7 +27,7 @@ The image bundles **Node 24 + Python + gallery-dl + yt-dlp + ffmpeg**; the app c
 cd app && npm install && npm run dev                        # → http://localhost:3000
 ```
 
-In the app: point to your `cookies.txt`, **add a profile** (or paste a **video link** → downloads just that one) and hit **Download** (live progress). Toggle PT/EN at the top. Once the profile shows **Done**, follow **[Using the app — step by step](#using-the-app--step-by-step)**.
+In the app: point to your `cookies.txt`, **add a profile** (or paste a **video link** → downloads just that one) and hit **Download** (live progress). Toggle PT/EN and light/dark at the top. Once the profile shows **Done**, follow **[Using the app — step by step](#using-the-app--step-by-step)**.
 
 ## How it works
 
@@ -91,8 +91,9 @@ npm run test                           # Vitest (engine/parsers)
 - **Single app** (no Python backend): Node calls `gallery-dl`/`yt-dlp`/`ffmpeg` via `child_process`. Runs as a **Node server** (`next dev`/`next start`, node runtime).
 - **What works:** add multiple profiles; **download a single video by link** (the owner profile is created automatically); choose media (image/video); **Play → live progress (SSE)** with size/time; native Windows folder picker; auto-detected cookies; **library** (thumbnail grid + search/filters/sort, opens in the system player) with **select-all, bulk delete, and "free up space"** — delete the video but keep the note as a readable **note-only** item, **re-downloadable** on demand; **per-profile categories + a category filter**; **note generation via Claude Code** (per video + per profile, language picker, live progress); **LLM reading config** (Whisper model/language/detail/OCR → written to `.mcp.json`); disk management; tooltips and confirmation on sensitive actions.
 - **Bilingual UI (PT/EN)** — language toggle at the top (lightweight i18n, no extra dependency).
+- **Light/dark theme** — sun/moon button at the top of every page. Starts dark and remembers your choice (no flash on reload).
 - **Multi-network:** profiles are grouped under their network, each with its own route (e.g. `/instagram`, which a profile's library returns to); a `SourceProvider` abstraction (Instagram + TikTok; YouTube via yt-dlp in progress) keeps the knowledge pipeline network-agnostic.
-- **Theme:** "Media Cinematic" (dark, glassy, coral→magenta→violet accent) — see [DESIGN.md](DESIGN.md).
+- **Theme:** "Media Cinematic" (dark by default + an opt-in light twin, glassy, coral→magenta→violet accent) — see [DESIGN.md](DESIGN.md).
 - **Manifest:** per-account **SQLite** in `manifests/<account>.db` (via `node:sqlite`) + a versionless JSON export `manifests/<account>.json`. Migration: `cd app && npx tsx src/server/migrate/importManifest.ts` (reconciles with the disk).
 
 ### Using the app — step by step
@@ -102,11 +103,11 @@ Each profile card (on `/instagram`), in order:
 | # | Where | What it does |
 |---|---|---|
 | 1 | **Download** button | Downloads everything still missing and **resumes** an interrupted run (skips what's on disk) — safe to click again. Card turns **Done**. |
-| 2 | **① Transcribe (N)** — card section *After downloading* | Bulk GPU transcription (runs `scripts/transcribe_gpu.py`), resumable; one profile at a time (others show *Queued*). Same thing from a terminal: `py scripts/transcribe_gpu.py <profile>`. Needs Python + faster-whisper on this machine — not in the Docker image, where the card shows *Transcription not set up* and ② stays available. |
-| 3 | **② Generate missing notes (N)** | Runs Claude Code headless, **one video at a time**, for videos without a note (uses your Claude plan). **Locked until ① is done** — without a transcript each note would fall back to the MCP's slower, weaker Whisper. The selector beside it sets the note language. |
+| 2 | **① Transcribe (N)** — card section *After downloading* | Bulk GPU transcription (runs `scripts/transcribe_gpu.py`), resumable; one profile at a time (others show *Queued*). Same thing from a terminal: `py scripts/transcribe_gpu.py <profile>`. Needs Python + faster-whisper on this machine — not in the Docker image, where the card shows *Transcription not set up* and ② stays available. Videos a run fails on (corrupt/missing file) are remembered in the profile's manifest, even across restarts: ① then reads *✓ All transcribed · ⚠ N failed* with a **Retry**. |
+| 3 | **② Generate missing notes (N)** | Runs Claude Code headless — **one session per video, several at once** — for videos without a note (uses your Claude plan). **Locked until ① is done** — i.e. while any video without a transcript isn't a known failure — because without a transcript a note would fall back to the MCP's slower, weaker Whisper. The selector beside it sets the note language. **Not on the GPU:** each note is a Claude Code session (your logged-in plan, not a paid API key) on **Sonnet** (`NOTES_MODEL` to change), loading only this project's settings and MCP; the MCP extracts frames + OCR on the CPU and reuses the `.vtt`. Notes run in parallel — `NOTES_CONCURRENCY` in `app/.env.local` (default 3; the CPU, busy with OCR, is the limit). Measured at 6 in parallel: **~26 s and ~0.23M input tokens per video** (mostly cache reads) → 242 videos in ~1h45. If the plan's usage limit hits mid-batch, the remaining videos error out; click again later — it skips notes already written. |
 | 4 | Claude Code / terminal | Overview: `prompts/synthesize-overview.md`. Search: `py scripts/index_transcripts.py <profile>` → `py scripts/query.py "…"`. |
 
-The **Bulk** row has the same order: **① Transcribe all** → **② Generate all notes**. Other buttons: **New posts** — later on, fetch only what's new at the top (stops at the first item you already have; to finish an interrupted download use **Download**). **Count** — estimate the profile size (extra requests, downloads nothing). **Library** — browse what's downloaded. When a download includes both the Posts and Reels tabs, reels land only in `reels/` (the Posts tab skips them).
+The **Bulk** row has the same order: **① Transcribe all** → **② Generate all notes**. *Transcribe all* stays clickable while a profile transcribes — it queues the profiles with new videos that aren't already in line (each run takes all of a profile's untranscribed videos, so its earlier failures are retried too; a profile with only failures is retried from its card) and lists any that couldn't start. Other buttons: **New posts** — later on, fetch only what's new at the top (stops at the first item you already have; to finish an interrupted download use **Download**). **Count** — estimate the profile size (extra requests, downloads nothing). **Library** — browse what's downloaded. When a download includes both the Posts and Reels tabs, reels land only in `reels/` (the Posts tab skips them).
 
 ### Troubleshooting (Windows)
 

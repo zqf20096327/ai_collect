@@ -34,6 +34,7 @@ Romancy is a Go port of [Edda](https://github.com/i2y/edda) (Python), providing 
 - 📅 **Schedules**: Start workflow runs on cron or interval times, with overlap policies, catch-up, pause and trigger
 - 📮 **Requests and Values**: Send a running workflow a request and wait for its answer; read the values it publishes
 - 🔄 **Recur Pattern**: Erlang-style tail recursion for long-running workflows
+- 🩹 **Patching**: Change a workflow's code while instances of it are running, with `romancy.Patched`
 - 🧩 **Actor OS Primitives**: Names, monitors, capabilities and sealed channels, tasks, an actor filesystem and supervision trees, shared with Edda and Shikibu
 - 📡 **PostgreSQL LISTEN/NOTIFY**: Real-time event delivery without polling
 - 🤖 **LLM Integration**: Durable LLM calls via bucephalus with automatic caching for replay
@@ -273,6 +274,20 @@ Romancy ensures workflow progress is never lost through **deterministic replay**
 - Workflows can survive **arbitrary crashes**
 - No manual checkpoint management required
 
+### Patching
+
+To change a workflow's code while instances of it are running, keep both paths behind `romancy.Patched`:
+
+```go
+if romancy.Patched(ctx, "send-receipt") {
+    if _, err := sendReceipt.Execute(ctx, order); err != nil {
+        return "", err
+    }
+}
+```
+
+The first time an instance reaches the call, it takes the new code and records a marker. An instance whose earlier run had already gone past the call keeps the old code; replays answer the same. Once every instance that was running at the deploy has ended or recurred, delete the old branch and the call.
+
 ### Compensation (Saga Pattern)
 
 When a workflow fails, Romancy can execute compensation functions for already-executed activities in reverse order:
@@ -304,7 +319,7 @@ app := romancy.NewApp(
 
 **Features**:
 - Each workflow instance runs on only one worker at a time
-- Automatic stale lock cleanup (5-minute timeout)
+- Automatic stale lock cleanup: a crashed worker's locks expire when their lease runs out (5 minutes by default, `WithStaleLockTimeout`)
 - Crashed workflows automatically resume on any available worker
 
 ### Transactional Outbox
@@ -498,7 +513,7 @@ err := romancy.CreateSchedule(ctx, app, romancy.Schedule{
     Input:    ReportInput{Tenant: "example"},
     Cron:     "0 2 * * *",           // or Every: 10 * time.Minute
     TimeZone: "Asia/Tokyo",
-    Overlap:  romancy.OverlapSkip,   // or OverlapBufferOne, OverlapAllowAll
+    Overlap:  romancy.OverlapSkip,   // or OverlapBufferOne, OverlapAllowAll, OverlapCancelOther
 })
 
 romancy.PauseSchedule(ctx, app, "nightly-report", "maintenance window")

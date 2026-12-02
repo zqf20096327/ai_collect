@@ -13,7 +13,7 @@ Lets an MCP client — Claude, Open WebUI backed by a local model, or any client
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6E56CF)](https://modelcontextprotocol.io/specification/2026-07-28)
-[![Wazuh 4.8.0–4.14.7](https://img.shields.io/badge/Wazuh-4.8.0–4.14.7-005792?logo=wazuh&logoColor=white)](WAZUH_COMPATIBILITY.md)
+[![Wazuh 4.8.0–4.14.11](https://img.shields.io/badge/Wazuh-4.8.0–4.14.11-005792?logo=wazuh&logoColor=white)](WAZUH_COMPATIBILITY.md)
 [![GHCR image](https://img.shields.io/badge/ghcr.io-image-2496ED?logo=docker&logoColor=white)](https://github.com/gensecaihq/Wazuh-MCP-Server/pkgs/container/wazuh-mcp-server)
 
 [Quick Start](#quick-start) · [Clients](#connecting-clients) · [Tools](#tools) · [Security](#security-model) · [Configuration](#configuration) · [Docs](#documentation) · [Changelog](CHANGELOG.md) · [Upgrading](UPGRADING.md)
@@ -31,13 +31,21 @@ Lets an MCP client — Claude, Open WebUI backed by a local model, or any client
 - **Deployment:** Docker Compose or a published multi-arch image; optional Redis for multi-instance sessions; optional multi-cluster routing.
 - **Local models:** a vLLM + Open WebUI stack (`compose.local-llm.yml`) and toolset filtering for small models. The only tool that calls a service outside your Wazuh deployment is the optional `search_external_context` (You.com), which can be disabled on its own.
 
-Supported Wazuh versions: 4.8.0 through 4.14.7. Alert, vulnerability and alert-backed compliance tools need the Wazuh Indexer. See [WAZUH_COMPATIBILITY.md](WAZUH_COMPATIBILITY.md).
+### Wazuh compatibility
+
+| Wazuh version | Status |
+|---|---|
+| 4.8.0 – 4.14.11 | Supported. Alert, vulnerability and alert-backed compliance tools need the Wazuh Indexer |
+| 5.x | Not supported |
+| 4.7 and earlier | Not supported |
+
+What was checked, differences between versions, and the API permissions needed: [WAZUH_COMPATIBILITY.md](WAZUH_COMPATIBILITY.md).
 
 ---
 
 ## Quick Start
 
-Requires Docker with Compose v2 and a Wazuh Manager API user.
+Requires Docker with Compose v2, Wazuh 4.8.0 – 4.14.11 and a Manager API user.
 
 ```bash
 git clone https://github.com/gensecaihq/Wazuh-MCP-Server.git
@@ -94,10 +102,10 @@ Multi-arch images (amd64, arm64) are published to GitHub Container Registry and 
 
 ```bash
 docker pull ghcr.io/gensecaihq/wazuh-mcp-server:latest   # tracks main
-docker pull ghcr.io/gensecaihq/wazuh-mcp-server:5.0.0    # latest tagged release
+docker pull ghcr.io/gensecaihq/wazuh-mcp-server:5.1.1    # latest tagged release
 ```
 
-`latest` is built from `main` and may include changes listed under *Unreleased* in the [changelog](CHANGELOG.md). Release images are tagged `5.0.0`, `5.0` and `v5.0.0` (4.3.0 and earlier have no `v`-prefixed tag). Upgrading from 4.x: read [UPGRADING.md](UPGRADING.md) first.
+`latest` is built from `main` and may include changes listed under *Unreleased* in the [changelog](CHANGELOG.md). Release images are tagged `5.1.1`, `5.1` and `v5.1.1` (4.3.0 and earlier have no `v`-prefixed tag). Upgrading from 4.x: read [UPGRADING.md](UPGRADING.md) first.
 
 ```bash
 docker run -d --name wazuh-mcp-server --env-file .env -e MCP_HOST=0.0.0.0 -e ENVIRONMENT=production \
@@ -190,6 +198,7 @@ Per-tool parameters: [API documentation](docs/api/).
 | **Input validation** | Typed validation of agent IDs, IPs, paths and command names; Indexer queries are built as Query DSL, not by string interpolation. |
 | **Rate limiting** | Sliding window, default 100 requests per 60 s (`RATE_LIMIT_REQUESTS`, `RATE_LIMIT_WINDOW`): per principal and client IP on `/mcp` and `/`, per client IP on other endpoints except the probe endpoints (`/health`, `/ready`, `/metrics` and their `/healthz`, `/readyz`, `/live`, `/livez` aliases). Failed authentication is rate limited by client IP. Set `TRUSTED_PROXIES` when running behind a proxy. |
 | **Resource bounds** | Circuit breaker on Wazuh calls: opens after 5 consecutive failures, retries after 60 s. Oversized tool results are truncated with a note (`MAX_TOOL_RESPONSE_CHARS`). `limit` on `get_wazuh_alerts` and `search_security_events` is capped at `MAX_ALERTS_PER_QUERY` (default 1000). The in-memory session store is capped at `MAX_SESSIONS` (1000) and `MAX_SESSIONS_PER_PRINCIPAL` (100), and stored client metadata is truncated. |
+| **Operational endpoints** | `/health`, `/ready`, `/metrics` and the API docs can be limited to monitoring hosts (`OPS_ALLOWED_IPS`, checked against the connection address, not forwarded headers); the API docs are off in production unless `API_DOCS_ENABLED=true`. |
 | **Container** | Runs as UID 1000; `compose.yml` sets a read-only root filesystem, `cap_drop: ALL` and `no-new-privileges`. The runtime image does not include pip. |
 
 There is no built-in TLS listener; terminate TLS at a reverse proxy or load balancer. Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
@@ -220,6 +229,8 @@ All settings are environment variables (usually via `.env`). The ones most deplo
 | `ALLOWED_ORIGINS` | `https://claude.ai,http://localhost:3000` | CORS allow-list (exact match) |
 | `WAZUH_TOOLSETS`, `WAZUH_DISABLED_TOOLS` | all enabled | Limit the exposed tools |
 | `REDIS_URL` | — | Shared session store for multi-instance deployments |
+| `OPS_ALLOWED_IPS` | — | IPs/CIDRs allowed to call `/health`, `/ready`, `/metrics` and the API docs; unset means any client |
+| `API_DOCS_ENABLED` | off in production | Serve `/docs`, `/redoc`, `/openapi.json` |
 | `WAZUH_CLUSTERS_FILE` | `./config/clusters.json` | Multi-cluster topology; single-cluster mode when absent |
 | `RESPONSE_FORMAT` | `json` | `gcf` encodes alert, event and vulnerability collections in the compact GCF format (lossless; falls back to JSON if the encoder is unavailable) |
 | `YDC_API_KEY` | — | Enables `search_external_context` |
@@ -253,7 +264,7 @@ Requires Python 3.11 or later.
 | `/.well-known/oauth-authorization-server` | GET | OAuth metadata (RFC 8414), `AUTH_MODE=oauth` only |
 | `/.well-known/oauth-protected-resource` | GET | Protected-resource metadata (RFC 9728), `AUTH_MODE=oauth` only |
 | `/oauth/authorize`, `/oauth/token`, `/oauth/revoke`, `/oauth/register`, `/oauth/callback` | GET/POST | OAuth endpoints, `AUTH_MODE=oauth` only (`/oauth/register` requires `OAUTH_ENABLE_DCR=true` and no `OAUTH_IDP_ISSUER`; `/oauth/callback` is the OpenID Connect redirect URI and needs `OAUTH_IDP_ISSUER`) |
-| `/docs`, `/redoc`, `/openapi.json` | GET | OpenAPI documentation |
+| `/docs`, `/redoc`, `/openapi.json` | GET | OpenAPI documentation; off in production unless `API_DOCS_ENABLED=true` |
 
 ---
 
@@ -294,7 +305,7 @@ src/wazuh_mcp_server/
 | [API Reference](docs/api/) | Per-tool parameters |
 | [Security Hardening](docs/security/) | Hardening guidance |
 | [MCP Compliance](MCP_COMPLIANCE_VERIFICATION.md) | Protocol conformance notes |
-| [Wazuh Compatibility](WAZUH_COMPATIBILITY.md) | Supported Wazuh versions |
+| [Wazuh Compatibility](WAZUH_COMPATIBILITY.md) | Supported Wazuh versions, differences between them, endpoints and permissions |
 | [Upgrading](UPGRADING.md) · [Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md) | Release notes and policies |
 
 Related project: [Wazuh Autopilot](https://github.com/gensecaihq/Wazuh-Autopilot) builds automated SOC workflows on top of this server.
@@ -361,6 +372,7 @@ Thanks to everyone who has contributed code, reviews, bug reports and design fee
 | <img src="https://github.com/kanylbullen.png" width="40" height="40" style="border-radius: 50%"/> | [@kanylbullen](https://github.com/kanylbullen) | 💻 Code, 🔀 PRs |
 | <img src="https://github.com/lucascruzb.png" width="40" height="40" style="border-radius: 50%"/> | [@lucascruzb](https://github.com/lucascruzb) | 💻 Code, 🔀 PRs |
 | <img src="https://github.com/lwsinclair.png" width="40" height="40" style="border-radius: 50%"/> | [@lwsinclair](https://github.com/lwsinclair) | 💻 Code, 🔀 PRs |
+| <img src="https://github.com/markeclaudio.png" width="40" height="40" style="border-radius: 50%"/> | [@markeclaudio](https://github.com/markeclaudio) | 💻 Code, 🔀 PRs |
 | <img src="https://github.com/mouse-value-add.png" width="40" height="40" style="border-radius: 50%"/> | [@mouse-value-add](https://github.com/mouse-value-add) | 💻 Code, 🔀 PRs |
 | <img src="https://github.com/SiM22.png" width="40" height="40" style="border-radius: 50%"/> | [@SiM22](https://github.com/SiM22) | 💻 Code, 🔀 PRs |
 | <img src="https://github.com/DrRSatzteil.png" width="40" height="40" style="border-radius: 50%"/> | [@DrRSatzteil](https://github.com/DrRSatzteil) | 🔀 PRs |

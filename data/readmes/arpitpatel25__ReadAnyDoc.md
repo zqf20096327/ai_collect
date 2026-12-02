@@ -2,10 +2,14 @@
 
 <!-- mcp-name: io.github.arpitpatel25/readanydoc -->
 
-[![GitHub stars](https://img.shields.io/github/stars/arpitpatel25/ReadAnyDoc?style=social)](https://github.com/arpitpatel25/ReadAnyDoc) [![PyPI](https://img.shields.io/pypi/v/readanydoc)](https://pypi.org/project/readanydoc/) [![Downloads](https://img.shields.io/pypi/dm/readanydoc)](https://pepy.tech/project/readanydoc) [![Tests](https://github.com/arpitpatel25/ReadAnyDoc/actions/workflows/ci.yml/badge.svg)](https://github.com/arpitpatel25/ReadAnyDoc/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/LICENSE) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arpitpatel25/ReadAnyDoc/blob/main/examples/quickstart.ipynb)
+[![GitHub stars](https://img.shields.io/github/stars/arpitpatel25/ReadAnyDoc?style=social)](https://github.com/arpitpatel25/ReadAnyDoc) [![PyPI](https://img.shields.io/pypi/v/readanydoc)](https://pypi.org/project/readanydoc/) [![Downloads](https://img.shields.io/pypi/dm/readanydoc)](https://pepy.tech/project/readanydoc) [![Tests](https://github.com/arpitpatel25/ReadAnyDoc/actions/workflows/ci.yml/badge.svg)](https://github.com/arpitpatel25/ReadAnyDoc/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/LICENSE) [![arpitpatel25/ReadAnyDoc MCP server](https://glama.ai/mcp/servers/arpitpatel25/ReadAnyDoc/badges/score.svg)](https://glama.ai/mcp/servers/arpitpatel25/ReadAnyDoc) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arpitpatel25/ReadAnyDoc/blob/main/examples/quickstart.ipynb) [![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to/)
 
-Parse and extract documents with vision models, on your own machine and your own model account.
-Open source, Reducto-compatible, built by Unmute. Website: https://arpitpatel25.github.io/ReadAnyDoc/
+**Reducto, but open source.** ReadAnyDoc is open-source document parsing for LLMs, a Reducto alternative:
+parse and extract documents with vision models, on your own machine and your own model account.
+Reducto-compatible, built by Unmute. Website: https://readanydoc.com/
+
+Head to head: [ReadAnyDoc vs Reducto](https://readanydoc.com/docs/compare/reducto/) (85.4 against 80.9 on olmOCR-bench,
+about a third of the price, and where Reducto still wins).
 
 ReadAnyDoc reads every page of a PDF, scan, photo or Office file with a vision model (Claude Haiku 5.5 by default)
 and returns typed blocks, tables, Markdown, or the fields of your schema, each with the place on the page it came
@@ -27,6 +31,20 @@ All 11 fields are right, and every box is a citation ReadAnyDoc returned. A yes/
 word is marked low confidence instead of pretending. A faded 1904 invoice is in the same folder:
 [examples/showcase](https://github.com/arpitpatel25/ReadAnyDoc/tree/main/examples/showcase/). If it looks useful, ⭐ star the repo.
 
+## Is it better than Reducto?
+
+On accuracy and price, yes on most of what we measured; on speed, no.
+
+- **Ahead:** reading text (olmOCR-bench 85.4 against 80.9; OmniDocBench text error 0.050 against 0.095), multi-column
+  pages, small print, and long documents (long reports: 56% of table rows found against 9%; 10-Q filings: 79% of
+  values against 49%).
+- **Level:** tables (88.84 against 88.85 on Reducto's own table benchmark), forms, invoices, headers and footers.
+- **Behind:** speed (20-50 s a page against about 5 s), formulas, and page layout by about 1 point.
+- **Price:** about $0.003-0.005 a page on your own model account against $0.010.
+
+Same documents and same requests to both, scored by each benchmark's own grader. Full head-to-head:
+[ReadAnyDoc vs Reducto](https://readanydoc.com/docs/compare/reducto/).
+
 ## Results
 
 ReadAnyDoc against Reducto on public benchmarks (olmOCR-bench with 0.4.7, OmniDocBench with 0.4.8, the others with 0.4.5), same documents and same requests, every score from the
@@ -39,7 +57,7 @@ benchmark's own grader or from code (no AI judge). Details, per-document scores 
 |---|---|---|
 | olmOCR-bench, overall (1,403 pages) | 80.9 | **85.4** |
 | OmniDocBench, text error, lower is better (1,651 pages) | 0.095 | **0.050** |
-| OmniDocBench, layout: block types right | **84.6%** | 79.0% |
+| OmniDocBench, layout: block types right | **84.6%** | 83.4% |
 | RD-TableBench (1,000 tables) | 88.85 | 88.84 |
 | FUNSD, form question/answer pairs (199 forms) | **78.6** | 77.4 |
 | Cost per page | $0.010 | $0.003-0.005 |
@@ -55,7 +73,7 @@ benchmark's own grader or from code (no AI judge). Details, per-document scores 
 | Invoices: photos, scans, handwriting (20) | 99.8%, $0.027 | 99.8%, $0.0045 |
 | Commercial contracts (CUAD, 10) | not run | 86.5%, $0.026 |
 
-Where Reducto is ahead: page layout (about 1 point), formulas, header and footer removal, precision on 10-Q
+Where Reducto is ahead: page layout (about 1 point), formulas, precision on 10-Q
 filings (ReadAnyDoc writes more values than the answer key holds), and speed (seconds a page against 20-50 s here).
 
 ## Install
@@ -112,7 +130,7 @@ out.citations["total"]        # [Citation(content="1,575.00", bbox=BoundingBox(p
 The result holds your fields and nothing else; the model writes only those, so a large schema costs what the
 answer costs. Opt-in: `review=True` lists values to check (not printed as returned, ambiguous dates, crossed out,
 lists shorter than their table; found by code, no model call), `alternatives=True` returns other values the document
-gives for a field (a special term that changes a price). See [Extract](https://arpitpatel25.github.io/ReadAnyDoc/docs/guides/extract/#extras).
+gives for a field (a special term that changes a price). See [Extract](https://readanydoc.com/docs/guides/extract/#extras).
 
 A JSON Schema dict works as well as a pydantic class. `instructions=` is the system prompt for the extraction
 model; `array_extract=True` processes long documents in parts and merges their lists.
@@ -168,7 +186,7 @@ result = client.parse.run(input=upload.file_id)
 ```
 
 Parse, extract, split, classify, edit, async jobs, webhooks and citations are implemented. Configuration,
-security settings and a route-by-route compatibility table: [the documentation](https://arpitpatel25.github.io/ReadAnyDoc/docs/deploy/configuration/).
+security settings and a route-by-route compatibility table: [the documentation](https://readanydoc.com/docs/deploy/configuration/).
 
 ### Inside Claude, Cursor and other assistants (MCP)
 
@@ -181,7 +199,7 @@ In Claude Code you can install the plugin instead (server plus a skill): `/plugi
 then `/plugin install readanydoc@readanydoc`.
 
 Gives the assistant two tools, `parse_document` and `extract_fields` (with citations), on files on your computer.
-Setup for Claude Desktop, Cursor and others: [MCP guide](https://arpitpatel25.github.io/ReadAnyDoc/docs/get-started/mcp/).
+Setup for Claude Desktop, Cursor and others: [MCP guide](https://readanydoc.com/docs/get-started/mcp/).
 
 ### LangChain and LlamaIndex
 
@@ -190,7 +208,7 @@ from readanydoc.integrations.langchain import ReadAnyDocLoader     # pip install
 from readanydoc.integrations.llamaindex import ReadAnyDocReader    # pip install "readanydoc[engine,llamaindex]"
 ```
 
-One Markdown document per page with its page number. [Guide](https://arpitpatel25.github.io/ReadAnyDoc/docs/guides/integrations/).
+One Markdown document per page with its page number. [Guide](https://readanydoc.com/docs/guides/integrations/).
 
 ### Test it against what you use now
 
@@ -201,7 +219,7 @@ readanydoc bench mine ./my_docs --schema schema.json --answers ./answer_keys   #
 ```
 
 Your own keys, a cost estimate before anything runs, scoring by code against answer keys, and an HTML report with
-every system's citations on the page. [Guide](https://arpitpatel25.github.io/ReadAnyDoc/docs/guides/testing/).
+every system's citations on the page. [Guide](https://readanydoc.com/docs/guides/testing/).
 
 ## How it works
 
@@ -215,11 +233,34 @@ independent evidence. Design decisions and their reasons: [docs/decisions.md](ht
 ## Limits
 
 - Slower than Reducto: 20-50 s per page here against about 5 s.
-- About 1.5-3% of pages in large public benchmarks are declined by the model provider (content filtering). Those
+- About 1% of pages in large public benchmarks are declined by the model provider (content filtering). Those
   pages fall back to plain OCR text at `low` confidence, or to a second model if you set
   `READANYDOC_REFUSAL_READER`; the response says so in `warnings`.
 - Confidence is a tier from how a value was found on the page; for extracted values the score is measured on
   benchmarks (10-Qs: values marked high 94% right, low 79%), not a guarantee for other document kinds.
+
+## Comparisons and guides
+
+Compared with other tools (measured where we ran it, labelled where we did not):
+[Reducto](https://readanydoc.com/docs/compare/reducto/) ·
+[LlamaParse](https://readanydoc.com/docs/compare/llamaparse/) ·
+[Docling, Marker and MinerU](https://readanydoc.com/docs/compare/open-source-parsers/) ·
+[Mistral OCR](https://readanydoc.com/docs/compare/mistral-ocr/) ·
+[Unstructured](https://readanydoc.com/docs/compare/unstructured/) ·
+[Textract, Azure and Google Document AI](https://readanydoc.com/docs/compare/cloud-document-ai/) ·
+[Unsiloed AI](https://readanydoc.com/docs/compare/unsiloed/) ·
+[Claude on its own](https://readanydoc.com/docs/compare/claude-vs-reducto/) ·
+[MCP servers for PDFs](https://readanydoc.com/docs/compare/pdf-mcp-servers/) ·
+[Chunkr alternatives](https://readanydoc.com/docs/compare/chunkr-alternatives/) ·
+[all comparisons](https://readanydoc.com/docs/compare/)
+
+How-to guides with working Python:
+[scanned invoices to JSON](https://readanydoc.com/docs/use-cases/scanned-invoices-to-json/) ·
+[bank statements to JSON](https://readanydoc.com/docs/use-cases/bank-statements-to-json/) ·
+[check extracted numbers before saving](https://readanydoc.com/docs/use-cases/check-extracted-numbers/) ·
+[show where a value came from on the page](https://readanydoc.com/docs/use-cases/show-source-on-page/) ·
+[scanned documents and handwriting](https://readanydoc.com/docs/use-cases/scanned-documents/) ·
+[pricing and licence](https://readanydoc.com/docs/resources/pricing/)
 
 ## Documentation
 
@@ -230,7 +271,7 @@ independent evidence. Design decisions and their reasons: [docs/decisions.md](ht
 | [docs/research/journey.md](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/docs/research/journey.md) | the parser research record: every stage, every experiment, what was kept and dropped and why |
 | [docs/research/extraction.md](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/docs/research/extraction.md) | the extraction research record: structured output, caching, page parts, citations, one stage |
 | [docs/decisions.md](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/docs/decisions.md) | every design decision with its reason |
-| [Documentation](https://arpitpatel25.github.io/ReadAnyDoc/docs/) | guides, API reference, configuration, migrating from Reducto |
+| [Documentation](https://readanydoc.com/docs/) | guides, API reference, configuration, migrating from Reducto |
 | [examples/](https://github.com/arpitpatel25/ReadAnyDoc/tree/main/examples/) | runnable scripts |
 | [AGENTS.md](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/AGENTS.md), [llms.txt](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/llms.txt) | a map of the repo for AI agents; point your agent at it to ask questions |
 

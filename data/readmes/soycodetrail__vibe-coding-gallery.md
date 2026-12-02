@@ -4,13 +4,13 @@
 >
 > 👈 **返回主站对应模块**：[Vibe Coding 作品展](https://soycodetrail.top/vibe-coding)  ·  🏠 全站：[https://soycodetrail.top](https://soycodetrail.top)
 >
-> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-11-28 22:51:01 UTC
+> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-01 00:57:22 UTC
 
 ## 📚 系列展示站（更多精选内容，互相导流）
 
 - [DeepSeek Harness 插件库](https://github.com/soycodetrail/deepseek-harness-plugins) · [主站模块 ↗](https://soycodetrail.top/dsh-plugins) · [在线浏览 ↗](https://soycodetrail.github.io/deepseek-harness-plugins/)
 
-## 📑 内容导航（853 个条目 / 15 个分类）
+## 📑 内容导航（869 个条目 / 15 个分类）
 
 - [📁 Web 应用](#cat-web-应用)
 - [📁 AI 工具](#cat-ai-工具)
@@ -100,6 +100,8 @@
   标签：PH 日榜#2 / 324 票 / YC 孵化 / 对话式建站 / Vibe Coding
 - [Tripmojo - 让同游伙伴都在看同一份计划的旅行 Agent](https://tripmojo.ai/) — 把散落在预订邮件里的机票、酒店信息收进共享行程，再在群聊里投票、查地点、跟踪航班变化与分摊费用——解决「旅程已经开始了，大家还没看同一份计划」的真实痛点；2026-11 周 Product Hunt 榜第 9（303 票）。  
   标签：PH 周榜#9 / 303 票 / 共享行程 / 群聊规划 / 费用分摊
+- [exact - Expo 官方 Agent Native 跨端构建框架](https://github.com/expo/exact) — Expo 官方出品的 Agent Native 应用构建框架，基于 Rust、一次编写覆盖 Web / iOS / macOS / Android / Linux，高性能且专为编码 Agent 优化；GitHub 5,403 星（2026-12-01 实测），新建 30 天内冲上 5 千星的新锐基础设施。  
+  标签：5.4K 星 / Expo官方 / 跨端框架 / Rust / 开源
 
 <a id="cat-ai-工具" name="cat-ai-工具"></a>
 
@@ -381,6 +383,8 @@
   标签：8.6K Star / 3天涨4895 / Rust 迁移 / 行为回放 / AI 编码
 - [Kolbo.AI - 一个订阅聚合 100 多种 AI 模型的创作工作台](https://kolbo.ai) — 用 Lovable、Cursor 与 Claude Code 打造的「AI 模型超市」，把 GPT、Claude、Midjourney、Suno、Kling、Veo、Flux、ElevenLabs 等 100+ 模型装进同一共享积分池；截至 2026-11-21 月经常性收入 48,223 美元、748 个付费订阅、累计营收 446,995 美元，经 Stripe / TrustMRR 验证，是 MissumAI 榜单上收入最高的 vibe coding 作品。  
   标签：$48K MRR / Stripe 验证 / 748 订阅 / 100+ 模型 / AI 聚合
+- [llm.asm - 12 KB 裸机跑 Qwen3 的极限汇编](https://github.com/alesha-pro/llm.asm) — 把 Qwen3-0.6B 推理压缩进 12 KB，还附带 22 KB 可裸机启动的操作系统，纯汇编手写、直接在 bare-metal 上跑大模型，极致硬核的 AI 推理实验；GitHub 4,139 星（2026-12-01 实测），5 天涨约 4 千星登上 GitHub 增速榜。  
+  标签：4.1K 星 / 裸机推理 / 12KB / 汇编 / 开源
 
 <a id="cat-agent" name="cat-agent"></a>
 
@@ -612,6 +616,12 @@
   标签：10.1K 星 / 100 行代码 / SWE-bench 74% / 极简 Agent / MIT
 - [nod - n8n 官方开源「有自己的电脑」的个人 Agent](https://github.com/n8n-io/nod) — n8n 官方出品的开源个人 Agent，拥有自己的电脑：能在真实网站上追发票、准备会议、取消试用，动手前会先征询你的同意，数据跑在自己机器上、模型随便选；GitHub 4,797 星（2026-11-28 实测，9 月建仓），本周增长 46% 登 GitHub Trending。  
   标签：4.8K 星 / n8n 官方 / 个人 Agent / 本地运行 / 开源
+- [deer-flow - 字节跳动开源的长程 SuperAgent 框架](https://github.com/bytedance/deer-flow) — 字节跳动开源的超级 Agent 框架，用沙箱、记忆、工具、技能、子 Agent 与消息网关编排数分钟到数小时的长程任务，research / coding / 创作一把抓；GitHub 85,957 星（2026-11-30 实测），2.0 重写版发布即登顶 GitHub Trending 日榜。  
+  标签：86K 星 / 字节跳动 / SuperAgent / Trending榜首 / 开源
+- [agent-autoloop - 让命令行 Agent 在后台自己接活](https://github.com/KKKKhazix/agent-autoloop) — 让你的命令行 Agent 在后台自己接活、自己跟进到底，平时不打扰，遇到拿不准的事才发卡片请你拍板，把 AI 变成不摸鱼的编外员工；GitHub 6,912 星（2026-12-01 实测），国产新锐项目、周增长榜前列。  
+  标签：6.9K 星 / 后台自动 / 人在回路 / 命令行Agent / 开源
+- [Linger - 完全跑在本机的开源个人 Agent](https://github.com/simplexai-labs/linger) — 完全跑在自己电脑上的开源个人 Agent，用模型与框架协同设计把 125B 大模型塞进 12GB 显卡（45.5 tokens/s），邮件、聊天、会议自动沉淀成私有记忆、还能组建 Agent 团队替你干活，本地推理零 token 费用；GitHub 5,571 星（2026-12-01 实测）。  
+  标签：5.6K 星 / 本地Agent / 125B模型 / 零token费 / 开源
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
@@ -839,6 +849,8 @@
   标签：4.7K 星 / 116 倍提速 / Rust 热点移植 / MCP / 开源
 - [mobile-agent-testers - 20 个 AI 测试员同时在 20 台手机上找 Bug](https://github.com/pierridotite/mobile-agent-testers) — 用 GitHub 免费 runner，让 20 个 Claude Code Agent 在 iOS 模拟器和 Android 模拟器上并行上手 20 台手机，自动发现流程断裂、翻译错误、布局错乱和无障碍问题，把移动端 QA 成本打下来；GitHub 2,700 星（2026-11-28 实测），11 月中旬建仓即登开源热榜。  
   标签：2.7K 星 / 20 台手机并行 / 移动 QA / Claude Code / 开源
+- [PhoneBox - 把旧安卓手机变成桌面控制台](https://github.com/ersinkoc/phonebox) — 把闲置安卓手机变成 Windows / macOS / Linux 的桌面副屏与触控控制台，124 个小组件、30 套模板覆盖系统监控、AI 编码、媒体与自动化，USB 或 Wi-Fi 连接、无需云端；GitHub 9,409 星（2026-12-01 实测），本周 GitHub 飙升榜热门效率神器。  
+  标签：9.4K 星 / 旧手机改造 / 桌面控制台 / 124小组件 / 开源
 
 <a id="cat-游戏" name="cat-游戏"></a>
 
@@ -1020,6 +1032,10 @@
   标签：PH 日榜#1 / 500 票 / AI 游戏引擎 / 字节+米哈游团队 / 一键发布
 - [PokeBonk - 一人用 AI 两周搓出的 3D 宝可梦割草爆款](https://pokebonk.com/) — 西班牙独立开发者 Charcher 借助 Blender + Claude Opus 生成 3D 资产、AI 辅助写代码，两周独自完成的 3D 宝可梦幸存者游戏：关都 151 只宝可梦、进化链、属性克制、多人联机一应俱全；2026-10-14 上线后预告片吸引 100 万人围观、注册玩家突破 50.4 万、数日内总玩家破 100 万，服务器被挤爆紧急扩容，登顶国内外游戏热榜。  
   标签：100 万+玩家 / 一人开发 / 两周完成 / 3D 割草 / 宝可梦
+- [VIctory - 在 Windows 上原生运行 GTA VI 的开源项目](https://github.com/Marvisak/VIctory) — 让玩家自备游戏文件，在 Windows 上原生跑 Xbox Series X|S 版的《GTA VI》，游戏 x86-64 代码原封不动在其进程内运行、底层由项目补齐并提前转换着色器与管线；GitHub 14,381 星（2026-11-30 实测），建仓即冲上 GitHub 新项目榜前列，是本月话题度最高的硬核逆向工程项目。  
+  标签：14.4K 星 / GTA VI / 原生运行 / 逆向工程 / 开源
+- [PortWatch VI - GTA VI 到底能不能在 PC 上跑](https://github.com/4lwayz/portwatch-vi) — 实时追踪「GTA VI 到底能不能在 PC 上跑」的社区移植进展，把全球玩家的逆向、重编译与模拟努力汇总成一个页面，话题性拉满；GitHub 7,907 星（2026-12-01 实测），单周暴涨约 7,450 星、登顶 GitHub 飙升榜第 6。  
+  标签：7.9K 星 / GTA VI / 周涨7450 / 硬件追踪 / 开源
 
 <a id="cat-金融财经" name="cat-金融财经"></a>
 
@@ -1075,34 +1091,11 @@
   标签：50 万用户 / 45 天 / 估值工具 / 非技术创始人
 - [TheBold - 用创业执行记录换取投资人会面的 AI 融资台](https://thebold.vc) — 把融资准备变成可验证的门槛：跟踪并验证创业团队的真实进展与 traction、按投资人标准做针对性 AI 模拟面试，达标后才解锁配对投资人的日历直接预约；2026-11-17 登 Product Hunt 当日榜 #3（424 票、75 评论），把「找人引荐」改写成「先展示你做成了什么」。  
   标签：PH 日榜#3 / 424 票 / 融资 Agent / AI 模拟面试 / 执行验证
+- [8Raise - AI 帮你找投资人，两个创始人 + Claude Code](https://8raise.com) — 描述你的融资需求，AI Agent 自动全网匹配投资人并给出邮箱、LinkedIn 与可查的背书理由，还能直接装进 Claude / ChatGPT / Gemini；€14,511 MRR、3,800+ 基金经理与创始人使用，两个创始人 + Claude Code 做成的金融垂直爆款。  
+  标签：€14.5K MRR / 融资Agent / 3800+用户 / Claude Code / 金融
 
 <a id="cat-ai办公" name="cat-ai办公"></a>
 
 ### 📁 AI办公
 
-- [秒哒 - 百度无代码 AI 应用](https://miaoda.baidu.com/) — 百度出品的对话式无代码平台，用自然语言一句话生成可交互应用，已积累 1000 万+ 用户，普通人也能把想法变成小程序。  
-  标签：无代码 / 百度 / 1000万用户 / 应用生成
-- [腾讯吐司](https://tusi.qq.com/) — 腾讯内部孵化的探索型 Vibe Coding 产品，自然语言描述即可自动拆解需求、生成原型并一键打包成安卓 App，内置「灵感广场」可复刻他人作品。  
-  标签：腾讯 / 一句话生成App / 灵感广场 / Vibe Coding
-- [蚂蚁灵光](https://www.lingguang.com/) — 蚂蚁集团全模态通用 AI 助手，首创「30 秒用自然语言生成闪应用」，可编辑、可交互、可分享，已上线 App Store、安卓与网页版。  
-  标签：蚂蚁 / 闪应用 / 多模态 / 30秒生成
-- [Jupid - AI 会计助手](https://jupid.com) — 面向自由职业者与 LLC 的 AI 会计，基于 Claude Code MCP 自动归类收支，分类准确率 96%、平均帮用户找回 $1,249/年漏报抵扣；Product Hunt 2026-03-31 当日 #1（500+ upvotes）。  
-  标签：AI 会计 / Product Hunt #1 / Claude Code MCP / 自由职业
-- [Nautis 创始人 AI 操作系统](https://getnautis.com) — 面向创始人（0→A 轮）的 AI 原生操作系统：把融资、财务、文档、会议、CRM、招聘与日常运营整合进一个共享 AI 大脑的协作空间。Product Hunt 当日 #2、当周 #4（510 upvotes），早期即获 1700+ 候补名单与 250+ 活跃用户。  
-  标签：创始人 OS / PH #2 / 1700+ 候补
-- [AI-Job-Search - 失业物理学家用 Claude Code 写的求职框架](https://github.com/MadsLorentzen/ai-job-search) — 被裁的地球物理学家用 Claude Code 写的本地求职操作系统：自动搜岗、按匹配度评估、起草定制 CV/求职信、模拟面试。GitHub 28.8k Star、登顶 Trending #1，作者靠它 69 份申请拿下 20 个面试、最终入职 AI 工程师。MIT 开源。  
-  标签：求职 / 28.8k Star / Trending #1 / MIT
-- [Claude Cowork - Anthropic 的桌面级 AI 同事](https://claude.com/product/cowork) — Anthropic 2026 年 1 月推出的「代理型」AI 办公助手：授权文件夹后自主读/改/建文件、跑定时任务、跨 Telegram/Discord 远程派活，把 Claude 从聊天框变成能真正干活的数字化同事。Product Hunt 当日 835 票，从 Max 订阅扩展到 Pro/Team/Enterprise。  
-  标签：PH 835票 / Anthropic 官方 / 代理型办公 / 定时任务
-- [Hey Noah - 创始人专属主动式 AI 行政助理](https://www.heynoah.io) — 创始人专属的主动式 AI 行政助理：Claude 与你对话，Noah 替你对外联络，常住短信自动管日程、人脉与跟进。Product Hunt 当日 #1（2026-08-04，571 票），已处理 30 万+ 任务，从「你问它答」跨到「它主动干活」。  
-  标签：PH 当日 #1 / 571 票 / AI 行政助理 / 30万+ 任务
-- [Bond - AI 首席参谋](https://bondapp.io) — YC 系 AI 首席参谋（Chief of Staff）：连接 Slack/邮件/日历/文档，把散落的待办自动排成优先级清单、起草跟进、识别风险。Product Hunt 当日 #1（665 票，Garry Tan 亲猎），YC Spring 2025、$3M 种子轮，让创始人把「列清单」变成「执行清单」。  
-  标签：PH 当日 #1 / 665 票 / YC 系 / AI 参谋
-- [OpenWork - 开源版 Claude Cowork](https://openworklabs.com) — Different AI 出品的开源版 Claude Cowork：基于 OpenCode 构建的桌面 AI 协作工作台，支持多 Agent 并行协作、工作流编排、团队一键共享技能与 MCP。本地优先、MIT 开源，GitHub 23k+ Star，是 Cowork/Codex 最具竞争力的开源替代。  
-  标签：开源 / 23k Star / Claude Cowork 替代 / 工作流共享
-- [Consile](https://consile.app) — 一体化人事运营平台，整合 HR、薪酬与任务管理，并接入 MCP AI 代理。  
-  标签：HR SaaS / 薪酬管理 / AI Agent
-- [Kalyvox](https://kalyvox.ai) — 为中小企业接听和甄别来电的 AI 语音代理，自动处理入站电话。  
-  标签：语音代理 / 电话客服 / 中小企业
-- [Hi-Ai](https://hi-ai.live) — 每月 5 美元的 AI 服务合集站，提供视频、音乐、图像生成及搜索、报告等功能。  
-  标
+- [秒哒 - 百度无代码 AI 应用](https://miaod

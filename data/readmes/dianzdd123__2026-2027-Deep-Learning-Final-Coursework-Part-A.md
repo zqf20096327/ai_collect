@@ -7,9 +7,18 @@ Build and compare models for **ten-class shape classification** and **3D force e
 
 **Individual coursework · 60 marks · Due 13 December 2026, 23:59 GMT on Canvas**
 
+## Final project handbooks
+
+| Edition | When to use it |
+|---|---|
+| [Simplified handbook (9-page PDF)](resources/DL_Simplified_Handbook_2026-27.pdf) | Start here for requirements, deadlines and submission checklists. |
+| [Full final project handbook (20-page PDF)](resources/2026_2027_DL_Final_Project_Handbook_Shared.pdf) | Consult the assessment specifications, marking criteria and peer-moderation policy. |
+
+The full handbook takes precedence if the editions differ. Check Canvas for official clarifications and submission links.
+
 ## Start here
 
-1. Read the [simplified handbook](docs/COURSEWORK_GUIDE.md).
+1. Read the [Part A implementation guide](docs/COURSEWORK_GUIDE.md).
 2. [Download Tactile_DL_2027.zip](https://github.com/dianzdd123/2026-2027-Deep-Learning-Final-Coursework-Part-A/releases/download/v1.0.2/Tactile_DL_2027.zip) (37.44 MB). The images are in this archive, not **Code → Download ZIP**.
 3. Open the [Colab notebook](https://colab.research.google.com/github/dianzdd123/2026-2027-Deep-Learning-Final-Coursework-Part-A/blob/main/notebooks/01_explore_dataset.ipynb) or follow [setup instructions](docs/GETTING_STARTED.md).
 4. Train, evaluate and package your models using the [submission interface](example_submission/README.md).
@@ -28,7 +37,7 @@ Use only the released tactile data for Part A. Split force data by `contact_id`;
 
 [Dataset labels](docs/DATASET_CARD.md)
 
-Submit assessed work on **Canvas**. Check Canvas for announcements and the current simplified handbook.
+Submit assessed work on **Canvas**.
 
 Questions: `d.zhang17@imperial.ac.uk` or `l.wei24@imperial.ac.uk`.  
 Email subject: `[2026-Deep-Learning-Inquiry]-[Name]`.

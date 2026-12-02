@@ -3,7 +3,7 @@
   <h1>Tidings RSS</h1>
   <p><strong>RSS lets you subscribe to sources you choose, bringing quality news, blogs, WeChat articles, YouTube updates, and podcasts into one reader without platform-inserted feed ads; in an age of algorithmic filter bubbles, it puts you in control of what you follow and which perspectives you explore.</strong></p>
   <p><strong>High-quality feeds, organized into OPML bundles you can import directly.</strong></p>
-  <p>Start with the Top 200, then use topic bundles or the 718-source directory when you want more. Catalog last checked: 2026-11-03.</p>
+  <p>Start with the Top 200, then use topic bundles or the 718-source directory when you want more. Catalog last checked: 2026-12-02.</p>
   <p><a href="README.zh-CN.md">简体中文</a> · <a href="#downloads">Download OPML</a> · <a href="RSS-GUIDE.md">RSS guide</a> · <a href="#complete-source-directory">Browse every source</a> · <a href="CONTRIBUTING.md">Suggest a feed</a> · <a href="https://tidings.info/">Get Tidings</a></p>
   <p>
     <a href="https://github.com/fuxiaoai/tidings-rss/actions/workflows/validate.yml"><img alt="Catalog validation" src="https://github.com/fuxiaoai/tidings-rss/actions/workflows/validate.yml/badge.svg"></a>
@@ -122,9 +122,9 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | [Apple Machine Learning Research](https://machinelearning.apple.com) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://machinelearning.apple.com/rss.xml) | ai, all, company-tech, engineering, research, top200 |
 | [Artificial Intelligence](https://aws.amazon.com/blogs/machine-learning/) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://aws.amazon.com/blogs/amazon-ai/feed/) | ai, all, company-tech, engineering, top200 |
 | [cs.AI updates on arXiv.org](http://rss.arxiv.org/rss/cs.AI) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://rss.arxiv.org/rss/cs.AI) | ai, all, engineering, research |
-| [cs.CL updates on arXiv.org](http://rss.arxiv.org/rss/cs.CL) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://export.arxiv.org/rss/cs.CL) | ai, all, engineering, research, top200 |
-| [cs.CV updates on arXiv.org](http://rss.arxiv.org/rss/cs.CV) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://export.arxiv.org/rss/cs.CV) | ai, all, chinese, engineering, research |
-| [cs.LG updates on arXiv.org](http://rss.arxiv.org/rss/cs.LG) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://export.arxiv.org/rss/cs.LG) | ai, all, chinese, engineering, research |
+| [cs.CL updates on arXiv.org](https://arxiv.org/list/cs.CL/recent) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://rss.arxiv.org/rss/cs.CL) | ai, all, engineering, research, top200 |
+| [cs.CV updates on arXiv.org](https://arxiv.org/list/cs.CV/recent) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://rss.arxiv.org/rss/cs.CV) | ai, all, chinese, engineering, research |
+| [cs.LG updates on arXiv.org](https://arxiv.org/list/cs.LG/recent) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://rss.arxiv.org/rss/cs.LG) | ai, all, chinese, engineering, research |
 | [DeepSeek](https://wechat2rss.bestblogs.dev/feed/1709da4f538d4ce4fb6d7a8ba1a5a1c297919601.xml) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://wechat2rss.bestblogs.dev/feed/1709da4f538d4ce4fb6d7a8ba1a5a1c297919601.xml) | ai, all, chinese, company-tech, engineering, top200, wechat |
 | [Google DeepMind News](https://deepmind.google/blog/) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://deepmind.com/blog/feed/basic/) | ai, all, company-tech, engineering, top200 |
 | [Hacker News - Newest: "AI"](https://news.ycombinator.com/newest) | Artificial intelligence feed. | Artificial Intelligence | [RSS](https://hnrss.org/newest?q=AI) | ai, all, engineering |
@@ -184,7 +184,7 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | [Bboysoul's Blog](https://www.bboy.app/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.bboy.app/atom.xml) | all, blogs, chinese, engineering, top200 |
 | [Bensz](https://blognas.hwb0307.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://blognas.hwb0307.com/feed/) | all, blogs, chinese, engineering |
 | [Blog \| Phodal - A Growth Engineer](http://www.phodal.com/blog/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.phodal.com/blog/feeds/rss/) | all, blogs, chinese, engineering |
-| [Blog — Philo Li](https://philoli.com/) | Chinese independent blog. | Engineering & Technology | [RSS](http://lulalap.com/atom.xml) | all, blogs, chinese, engineering |
+| [Blog — Philo Li](https://philoli.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://philoli.com/rss.xml) | all, blogs, chinese, engineering |
 | [Canva - Engineering Blog](https://www.canva.dev/blog/engineering/) | Engineering and technology feed. | Engineering & Technology | [RSS](https://www.canva.dev/blog/engineering/feed.xml) | all, company-tech, engineering, top200 |
 | [CatCoding](http://catcoding.me/atom.xml) | Chinese independent blog. | Engineering & Technology | [RSS](https://catcoding.me/atom.xml) | all, blogs, chinese, engineering |
 | [CHEGVA](https://chegva.com) | Chinese independent blog. | Engineering & Technology | [RSS](https://chegva.com/feed/) | all, blogs, chinese, engineering |
@@ -216,7 +216,7 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | [for_the_zero的个人博客](https://ftz.is-a.dev) | Chinese independent blog. | Engineering & Technology | [RSS](https://ftz.is-a.dev/rss.xml) | ai, all, blogs, chinese, engineering |
 | [forecho's Blog](https://blog.forecho.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://blog.forecho.com/atom.xml) | all, blogs, chinese, engineering |
 | [freeCodeCamp Programming Tutorials: Python, JavaScript, Git & More](https://www.freecodecamp.org/news/) | Engineering and technology feed. | Engineering & Technology | [RSS](https://www.freecodecamp.org/news/rss/) | all, engineering, top200 |
-| [Frytea](https://frytea.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.frytea.com/index.xml) | all, blogs, chinese, engineering |
+| [Frytea](https://blog.frytea.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://blog.frytea.com/feed) | all, blogs, chinese, engineering |
 | [GamerNoTitle](https://bili33.top) | Chinese independent blog. | Engineering & Technology | [RSS](https://bili33.top/atom.xml) | all, blogs, chinese, engineering |
 | [GISerlab · 地理空间](https://blog.giserlab.cn) | Chinese independent blog. | Engineering & Technology | [RSS](https://blog.giserlab.cn/feed.xml) | all, blogs, chinese, engineering |
 | [Good Good Good](https://www.goodgoodgood.co) | Engineering and technology feed. | Engineering & Technology | [RSS](https://www.goodgoodgood.co/articles/rss.xml) | all, engineering |
@@ -224,7 +224,7 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | [HCLonely Blog](https://blog.hclonely.com/atom.xml) | Chinese independent blog. | Engineering & Technology | [RSS](https://blog.hclonely.com/atom.xml) | all, blogs, chinese, engineering |
 | [Henry Z's blog](https://changchen.me/) | Chinese independent blog. | Engineering & Technology | [RSS](https://changchen.me/atom.xml) | all, blogs, chinese, engineering |
 | [hsfzxjy 的博客](https://i.hsfzxjy.site/) | Chinese independent blog. | Engineering & Technology | [RSS](https://i.hsfzxjy.site/rss.xml) | all, blogs, chinese, engineering |
-| [https://blog.fivest.one/feed](https://blog.fivest.one) | Chinese independent blog. | Engineering & Technology | [RSS](http://blog.fivest.one/feed) | all, blogs, chinese, engineering |
+| [https://blog.fivest.one/feed](https://blog.fivest.one) | Chinese independent blog. | Engineering & Technology | [RSS](https://blog.fivest.one/feed) | all, blogs, chinese, engineering |
 | [I'm OWenT](https://owent.net/) | Chinese independent blog. | Engineering & Technology | [RSS](https://owent.net/index.xml) | all, blogs, chinese, engineering |
 | [icodex \| 前端技术博客 \| 专注 React、TypeScript、AI 与性能优化 Blog](https://icodex.me/) | Chinese independent blog. | Engineering & Technology | [RSS](https://icodex.me/atom.xml) | all, blogs, chinese, engineering, top200 |
 | [idealclover](https://idealclover.top/) | Chinese independent blog. | Engineering & Technology | [RSS](https://idealclover.top/feed) | all, blogs, chinese, engineering |
@@ -236,7 +236,7 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | [iTimothy](https://xiaozhou.net/atom.xml) | Chinese independent blog. | Engineering & Technology | [RSS](https://xiaozhou.net/atom.xml) | all, blogs, chinese, engineering |
 | [Jack Pu's Blog (蒲小花的博客－ポーのブログ)](https://www.jackpu.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.jackpu.com/rss/) | all, blogs, chinese, engineering |
 | [Jacky Wong](https://jw1.ai/atom.xml) | Chinese independent blog. | Engineering & Technology | [RSS](https://jw1.dev/atom.xml) | all, blogs, chinese, engineering |
-| [jdjwzx233的博客](https://jdjwzx233.cn) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.jdjwzx233.cn/atom.xml) | all, blogs, chinese, engineering |
+| [jdjwzx233的博客](https://jdjwzx233.cn) | Chinese independent blog. | Engineering & Technology | [RSS](https://jdjwzx233.cn/rss.xml) | all, blogs, chinese, engineering |
 | [Jimmy Song – Jimmy Song's Blog](https://jimmysong.io/) | Chinese independent blog. | Engineering & Technology | [RSS](https://jimmysong.io/index.xml) | all, blogs, chinese, engineering |
 | [Josherich’s Blog](https://josherich.me/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.josherich.me/feed.xml) | all, blogs, chinese, engineering |
 | [keggin's blog](https://keggin.tech) | Chinese independent blog. | Engineering & Technology | [RSS](https://keggin.tech/rss.xml) | all, blogs, chinese, engineering |
@@ -277,12 +277,12 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | [NYT > Climate and Environment](https://www.nytimes.com/section/climate) | Engineering and technology feed. | Engineering & Technology | [RSS](https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml) | all, engineering |
 | [obaby 𝐢‍𝐧⃝ void](https://zhongxiaojie.cn/) | Chinese independent blog. | Engineering & Technology | [RSS](https://h4ck.org.cn/feed/) | ai, all, blogs, chinese, engineering, top200 |
 | [oldj's blog](https://oldj.net) | Chinese independent blog. | Engineering & Technology | [RSS](https://oldj.net/feed) | all, blogs, chinese, engineering |
-| [OneCoder](https://www.coderli.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.coderli.com/feed.xml) | all, blogs, chinese, engineering |
+| [OneCoder](https://www.coderli.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.coderli.com/rss.xml) | all, blogs, chinese, engineering |
 | [OneV's Den](https://onevcat.com) | Chinese independent blog. | Engineering & Technology | [RSS](https://onevcat.com/feed.xml) | all, blogs, chinese, engineering, top200 |
 | [OnionTalk](https://hateonion.me/) | Chinese independent blog. | Engineering & Technology | [RSS](https://hateonion.me/index.xml) | all, blogs, chinese, engineering |
 | [Oragekk&apos;s Blog](https://oragekk.me/) | Chinese independent blog. | Engineering & Technology | [RSS](https://oragekk.me/rss.xml) | all, blogs, chinese, engineering |
 | [Origin](https://blog.singee.me/atom.xml) | Chinese independent blog. | Engineering & Technology | [RSS](https://blog.singee.me/atom.xml) | all, blogs, chinese, engineering |
-| [Panda Home](https://old-panda.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://old-panda.com/feed/) | all, blogs, chinese, engineering |
+| [Panda Home](https://old-panda.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://old-panda.com/atom.xml) | all, blogs, chinese, engineering |
 | [Peng's Blog](https://pengs.top/atom.xml) | Chinese independent blog. | Engineering & Technology | [RSS](https://pengs.top/atom.xml) | all, blogs, chinese, engineering |
 | [piglei](https://www.piglei.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.piglei.com/feeds/latest/) | all, blogs, chinese, engineering |
 | [Prakati India](https://prakati.in/) | Engineering and technology feed. | Engineering & Technology | [RSS](https://www.prakati.in/feed/) | all, engineering |
@@ -364,7 +364,7 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | [YangXuan's Blog](https://yangxuan.ai) | Chinese independent blog. | Engineering & Technology | [RSS](https://yangxuan.ai/feed/) | ai, all, blogs, chinese, engineering |
 | [yCENzh's Blog](https://fuwari.oh1.top/) | Chinese independent blog. | Engineering & Technology | [RSS](https://fuwari.oh1.top/rss.xml) | all, blogs, chinese, engineering |
 | [YeungYeah's Context](https://scottyeung.top/) | Chinese independent blog. | Engineering & Technology | [RSS](http://scottyeung.top/atom.xml) | all, blogs, chinese, engineering |
-| [Yi's Blog](https://ycao.net/) | Chinese independent blog. | Engineering & Technology | [RSS](https://ycao.top/feed.xml) | all, blogs, chinese, engineering |
+| [Yi's Blog](https://ycao.net/) | Chinese independent blog. | Engineering & Technology | [RSS](https://ycao.net/atom.xml) | all, blogs, chinese, engineering |
 | [Yiran's Blog](https://zdyxry.github.io/) | Chinese independent blog. | Engineering & Technology | [RSS](https://zdyxry.github.io/atom.xml) | all, blogs, chinese, engineering, top200 |
 | [YOLO Blog](https://www.yolo.blue/blog) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.yolo.blue/blog/rss.xml) | all, blogs, chinese, engineering |
 | [ypingcn](https://blog.ypingcn.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://blog.ypingcn.com/feed.xml) | all, blogs, chinese, engineering |
@@ -484,7 +484,7 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | [蒙需](https://jiangcl.com) | Chinese independent blog. | Engineering & Technology | [RSS](https://jiangcl.com/feed) | all, blogs, chinese, engineering |
 | [虹墨空间站](https://www.imaegoo.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.imaegoo.com/atom.xml) | all, blogs, chinese, engineering, top200 |
 | [蚊子的前端博客](https://www.xiabingbao.com) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.xiabingbao.com/atom.xml) | all, blogs, chinese, engineering |
-| [謝懿Shine](https://www.futseyi.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://xieyi.org/rss.xml) | ai, all, blogs, chinese, engineering |
+| [謝懿Shine](https://www.futseyi.com/) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.futseyi.com/rss.xml) | ai, all, blogs, chinese, engineering |
 | [豌豆花下猫](https://pythoncat.top/) | Chinese independent blog. | Engineering & Technology | [RSS](https://pythoncat.top/rss.xml) | all, blogs, chinese, engineering, top200 |
 | [路由器评测](https://wechat2rss.xlab.app/feed/2fa034e4b97f23d870d5b8e749e805d508761a41.xml) | WeChat article feed covering 网络设备与家庭网络. | Engineering & Technology | [RSS](https://wechat2rss.xlab.app/feed/2fa034e4b97f23d870d5b8e749e805d508761a41.xml) | all, chinese, engineering, wechat |
 | [轶哥博客](https://www.wyr.me) | Chinese independent blog. | Engineering & Technology | [RSS](https://www.wyr.me/rss.xml) | all, blogs, chinese, engineering |
@@ -653,4 +653,4 @@ All 718 feeds in the complete collection are listed below with their primary cat
 | --- | --- | --- | --- | --- |
 | [ABB00717](https://blog.abb00717.com) | Chinese independent blog. | Personal Blogs | [RSS](https://blog.abb00717.com/index.xml) | all, blogs, chinese, top200 |
 | [Another Dayu](https://anotherdayu.com/) | Chinese independent blog. | Personal Blogs | [RSS](https://anotherdayu.com/feed/) | all, blogs, chinese, top200 |
-| [Blog \| Lyunvy](https://blog.lyunvy.top/) | Chinese independent
+| [Blog \| Lyunvy](https://blog.lyunvy.top/) | Chinese 

@@ -63,14 +63,15 @@ Void currently comes in two builds that behave the same and share one config fil
 - **Tabbed buffers** — Open multiple files, switch between them with `gt`/`gT` or `:tabn`/`:tabp`
 - **Integrated terminal** — `Ctrl+T` opens your shell in a pane under the text: a real terminal with colours, full-screen programs and job control (Nim build)
 - **File finder** — Browse folders from a side panel with `Ctrl+F`, or press `/` to fuzzy-find any file in the project (Nim build)
-- **Arwen, a local coding agent** — `Ctrl+A` opens her panel. She sees your open buffers live; her edits arrive as changes you accept or reject (`A` `Y` `r` `R` `S` `Q`), and after a rejection she asks what you want instead. Her model runs on your machine (Nim build, [details](docs/arwen.md))
+- **Arwen, a local coding agent** — `Ctrl+A` opens her panel. She sees your open buffers live; her edits arrive as changes you accept or reject (`A` `Y` `r` `R` `S` `Q`), and after a rejection she asks what you want instead. She runs a model on your machine, and you bring it: Void ships no model and has no model setting (`:arwen model <name>` picks one from her own config). With no model everything else still works; she simply doesn't answer (Nim build, [details](docs/arwen.md))
 - **Mouse** — Click to place the cursor, wheel to scroll text and panes (Nim build)
 - **Search and replace** — regex `/` and `?` with incremental highlighting, `ignorecase`/`smartcase`, `:s/pat/rep/gc` with ranges (`:%s`, `:'<,'>s`, `:3,7s`), and the quick `/find/replace/g` form
 - **Crash recovery** — unsaved edits are journaled; after a crash `:recover` brings them back
 - **Files changed outside Void** — detected and reloaded (undoable), or you're asked if you changed them too
 - **Your own keybinds** — `[keys.normal]` etc. in `config.toml`, including `ex:` commands and insert mappings like `jk`
 - **Themes** — `void` and `void-light`, and any colour overridable in `[colors]` (Nim build)
-- **Syntax highlighting** — Token-based highlighting for Python, C++, C, Rust and JavaScript (more languages to come)
+- **Syntax highlighting** — Token-based highlighting for 29 languages: Python, C, C++, Rust, JavaScript, TypeScript, Nim, Java, C#, Go, SQL, PHP, Kotlin, Swift, Ruby, R, Dart, Lua, shell (bash/zsh/fish), HTML/XML, CSS/SCSS, Scala, Perl, Haskell, Zig, Elixir, JSON, TOML and YAML
+- **Themes** — 13 built in (Void, Void Light and gwen-swarm's Moonsilk, Graphite, Parchment, Dark, Neon, Stardrift, Nullroute, Phosphor, Fernlight, Spiderman, Widow); `Ctrl-T` cycles them, `:theme NAME` picks one, and Void follows your system theme
 - **Auto-indentation** — Smart indent that respects Python block structures
 - **Auto-pairing** — Brackets, braces, parentheses, and quotes auto-close in Insert mode
 - **Undo/Redo** — Undo tree with `u` and `Ctrl+R`; optional undo history that survives restarts
@@ -85,9 +86,38 @@ Void currently comes in two builds that behave the same and share one config fil
 - **Fast** — the Nim build opens a 100 MB file faster than Vim and uses less memory doing it ([numbers](spike/REPORT.md))
 - **Private by design** — no telemetry, no network calls; everything Void keeps about you lives owner-only in `$XDG_STATE_HOME/void/`, and files like `.env` or keys are never copied anywhere automatically (`sensitive_paths`). [What Void stores, and how to check](docs/privacy.md)
 
-![Editor Screenshot](assets/VOID11.png)
+## Screenshots
 
-![Editor Screenshot](assets/VOID5.png)
+Every shot is a real frame of the Nim build at 160 × 40 cells (see
+[`tools/screenshots/`](tools/screenshots/) to regenerate them).
+
+**The start screen**: keybinds and your recent files (Moonsilk theme)
+
+![Void's start screen](assets/screenshots/01-splash.png)
+
+**Nim, six tabs and the file finder** (Widow theme)
+
+![Nim code with the file finder open](assets/screenshots/02-nim-finder.png)
+
+**Rust with a search highlighted**: every match, the current one in its own colour (Moonsilk)
+
+![Rust code with search matches](assets/screenshots/03-rust-search.png)
+
+**TypeScript with your shell in a pane** (`Ctrl-/`; Stardrift)
+
+![TypeScript code with the shell pane open](assets/screenshots/04-typescript-terminal.png)
+
+**Go with a visual-line selection** (Nullroute)
+
+![Go code with a visual selection](assets/screenshots/05-go-visual.png)
+
+**SQL in the light theme** (Parchment)
+
+![SQL code in the Parchment theme](assets/screenshots/06-sql-light.png)
+
+**One file, four themes**: Void, Graphite, Phosphor, Spiderman (`Ctrl-T` cycles all 13)
+
+![The same Python file in four themes](assets/screenshots/07-themes.png)
 
 ## Installation
 
@@ -136,7 +166,8 @@ Every key, command and mouse action is in **[docs/keys.md](docs/keys.md)**; work
 ```
 GLOBAL                                   NORMAL: MOVE
 Ctrl-A  Arwen's panel (start / focus)    h j k l      left down up right
-Ctrl-T  shell pane (show / focus / hide) w b e        word start, back, end
+Ctrl-/  shell pane (show / focus / hide) w b e        word start, back, end
+Ctrl-T  next colour theme
 Ctrl-F  file finder (/ = fuzzy)          0 ^ $        line start, first char, end
 F9      push-to-talk with Arwen          gg G  5G     first, last, line 5
                                          f{c} t{c}    find / till char; ; , repeat
@@ -180,7 +211,7 @@ Void/
 ├── spike/               The Nim prototypes and the report behind the rope design
 ├── packaging/           Distribution packaging (Arch PKGBUILD)
 ├── tools/agent_eval/    Test harness for local LLMs (dev tool, not installed)
-└── assets/              Logo images and demo GIF
+└── assets/              Logo images, demo GIF, screenshots/ (README shots)
 ```
 
 How it fits together: [docs/architecture.md](docs/architecture.md).

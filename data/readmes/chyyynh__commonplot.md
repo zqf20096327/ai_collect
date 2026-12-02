@@ -24,10 +24,10 @@ Claude and ChatGPT.
 
 | Input | How it is acquired |
 | --- | --- |
-| Web page | Fetch, follow redirects, extract the article as Markdown; a PDF response goes to the PDF parser |
+| Web page | Fetch, follow redirects, extract the article as its document tree; a PDF response goes to the PDF parser |
 | PDF (link or upload) | Zotero document worker (a Cloudflare Container) for text, figures and bibliography; first-page identifiers resolved through OpenAlex or Crossref |
 | Paper | DOI, arXiv or OpenAlex identity → OpenAlex metadata and open-access full text; references searched on Crossref |
-| X / Twitter | twitterapi.io: post or article, media, and the link it shares |
+| X / Twitter | FxTwitter: post or article, media, and the link it shares |
 | YouTube | Video metadata, transcript and chapters |
 | Hacker News | Story and ranked comments; the linked article becomes its own Resource |
 | LessWrong | GraphQL post as Markdown |
@@ -56,7 +56,7 @@ flowchart LR
   pg[("Postgres")]
   queue["resource-search-sync<br/>Queue + DLQ"]
   vec[("Vectorize<br/>bge-m3")]
-  tr["ResourceTranslationV2Workflow"]
+  tr["ResourceDerivationWorkflow"]
   app["Web: file the Resource<br/>for the user who asked"]
 
   sweep["same cron:<br/>stalled requests,<br/>due derivations,<br/>entity matching"]
@@ -97,11 +97,12 @@ flowchart LR
 ```
 src/
 ├── contracts/   schemas and pure rules: resource identity, kinds, languages, Markdown
-├── services/    external systems: AI Gateway, Crossref, Images, Zotero, YouTube captions
+├── services/    external systems: AI Gateway, Jev, Crossref, Images, Zotero, YouTube captions
+├── judge/       what Jev is asked about a document: what it is, its language, its quality
 ├── adapters/    one file per platform, acquisition only, no database
-├── store/       all SQL: requests, resources, derivations, references, monitors
+├── store/       all SQL: requests, resources, derivations, translations, entities, references, monitors
+├── workflows/   processing, derivation, translation, entities, references, paper pages, request intake
 ├── monitors/    feed and X monitors and their runner
-├── workflows/   processing, derivation, translation, references, request intake
 ├── search/      corpus vectors, the Queue consumer, retrieval, backfill
 └── index.ts     service RPC, cron and Queue entrypoints
 ```
@@ -129,7 +130,7 @@ the commonplot app, which is not published.
    ```
 2. **Secrets**
    ```bash
-   pnpm exec cf workers secrets update <NAME> --worker newsence-core --text <value>
+   pnpm exec cf workers secrets update <NAME> --worker newsence-core --type secret_text --text <value>
    ```
 3. **Deploy.** Workflows, the Queue and the container are created from
    `cloudflare.config.ts`.
@@ -142,7 +143,6 @@ Run locally with `pnpm dev`, then `curl "localhost:8787/__scheduled?cron=*/5+*+*
 
 | Secret | Used for |
 | --- | --- |
-| `KAITO_API_KEY` | X / Twitter (twitterapi.io) |
 | `YOUTUBE_API_KEY` | YouTube metadata and channel monitors |
 | `OPENALEX_API_KEY` | Paper metadata and open-access full text |
 | `FASTINO_API_KEY` | Entity extraction |
@@ -150,7 +150,7 @@ Run locally with `pnpm dev`, then `curl "localhost:8787/__scheduled?cron=*/5+*+*
 | Binding | Purpose |
 | --- | --- |
 | `HYPERDRIVE` | Postgres |
-| `R2` | Uploaded PDFs, parsed documents and figure crops |
+| `R2` | Uploaded and fetched PDFs and their parsed documents |
 | `AI` | AI Gateway (summaries, translations) and Workers AI embeddings |
 | `IMAGES` | Hosted previews and avatars |
 | `CORPUS_VECTORS` | Vectorize index for search and related Resources ([runbook](CORPUS_VECTORS_RUNBOOK.md)) |

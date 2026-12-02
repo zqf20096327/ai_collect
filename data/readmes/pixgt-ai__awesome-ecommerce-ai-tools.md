@@ -96,6 +96,7 @@
 
 - **[Canva 可画](https://www.canva.cn/)** — 全球化设计平台,AI 能力持续集成,模板生态最大。
 - **[美间 AI](https://www.meijian.com/)** — 侧重家居软装场景的设计工具。
+- **[Nor Canvas](https://norcanvas.com/)** — 托管的 AI 无限画布工作台，可在同一画布上生成并组合图片、文本和短视频；面向通用创作，不是电商专用套图工具。
 
 ## 云厂商 API 与开发者方案
 
@@ -104,6 +105,7 @@
 - **[阿里云百炼](https://bailian.console.aliyun.com/)** — 模型服务平台,可调用通义系视觉模型。
 - **[腾讯云 MPS](https://cloud.tencent.com/product/mps)** — 媒体处理服务,含 AI 商品套图相关能力。
 - **[火山引擎](https://www.volcengine.com/)** — 字节云服务,提供视觉生成模型 API。
+- **[FutureWood AI Studio](https://apify.com/futurewood)** — 基于 Apify 的电商商品图处理 API 套件，支持批量去促销贴纸水印、4K 超分白底抠图与保留原商品标签的场景图生成，按张计费，支持表格与工作流接入；仅面向静态商品图，不含模特换装与视频生成。
 
 ## 通用生图模型
 

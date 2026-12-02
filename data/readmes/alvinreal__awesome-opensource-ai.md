@@ -407,6 +407,7 @@ Good entries should have a clear reason to exist. They should help people build,
 - [CUGA](https://github.com/cuga-project/cuga-agent) - IBM Research generalist agent harness built on LangGraph that runs tasks over APIs (OpenAPI, MCP, LangChain tools) and the web, with configurable policies and human-in-the-loop tool approval. ![GitHub stars](https://img.shields.io/github/stars/cuga-project/cuga-agent?style=social)
 - [Cognipeer Agent SDK](https://github.com/Cognipeer/agent-sdk) - Message-first TypeScript agent runtime with planning, sub-agents, human-in-the-loop tool approvals, MCP tools, and OpenTelemetry tracing, calling OpenAI, Anthropic, Azure, Bedrock, Vertex, and OpenAI-compatible providers directly without LangChain. MIT licensed. ![GitHub stars](https://img.shields.io/github/stars/Cognipeer/agent-sdk?style=social)
 - [Ailoy](https://github.com/brekkylab/ailoy) - Agent SDK for Python, Node.js and Rust that runs each agent's commands and file tools inside its own Linux microVM, with optional host GPU access through Vulkan. Apache 2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/brekkylab/ailoy?style=social)
+- [Extremely Autonomous Agents](https://github.com/maxkxd/extremely-autonomous-agents) - Self-hosted AI agent platform with scheduled agents, tools and human approval. ![GitHub stars](https://img.shields.io/github/stars/maxkxd/extremely-autonomous-agents?style=social)
 
 #### Multi-Agent Orchestration
 
@@ -465,8 +466,4 @@ Good entries should have a clear reason to exist. They should help people build,
 - [Crewplane](https://github.com/crewplaneai/crewplane) - CLI-first workflow runner that coordinates Claude Code, Codex, Gemini CLI, and other coding-agent CLIs through reviewable Markdown workflows with sequential and parallel stages, bounded review loops, resumable execution, and saved handoff artifacts. ![GitHub stars](https://img.shields.io/github/stars/crewplaneai/crewplane?style=social)
 - [HobStack](https://github.com/vladutt/hobstack) - Local single-binary Go app with a browser UI that runs hierarchical teams of headless Claude Code agents (leads, workers, reviewers) through its own MCP server, with a live task board, per-agent tool permissions and user approval of risky commands. MIT licensed. ![GitHub stars](https://img.shields.io/github/stars/vladutt/hobstack?style=social)
 - [Station](https://github.com/dualverse-ai/station) - Open-source multi-agent research environment where agents run experiments, discuss ideas, and build a shared scientific literature. ![GitHub stars](https://img.shields.io/github/stars/dualverse-ai/station?style=social)
-- [Kodema](https://github.com/optimiware/kodema) - API-first, multi-tenant software factory in Go that orchestrates container pipelines, coding agents (native or external harnesses like Claude Code and OpenCode), and role-inbox human approval gates over REST and MCP, with an upstream model gateway, envelope-encrypted secrets, and gitolite-style Git access rules. Apache-2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/optimiware/kodema?style=social)
-
-#### Agent Protocols & Standards
-
-- [Agent Gateway](https://github.com/agentgateway/agentgateway) - Next-generation proxy and rout
+- [Kodema](https://github.com/optimiware/kodema) - API-first, multi-tenant software factory in Go that orchestrates container pipelines, coding agents (native or external harnesses like Claude Code and OpenCode), and role-inbox human approval gates over REST and MCP, with an upstream model gateway, envelope-encrypted secrets, and 

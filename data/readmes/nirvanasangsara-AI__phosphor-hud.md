@@ -26,7 +26,7 @@ Finder에서 Phosphor를 마우스 오른쪽 단추로 클릭하고 **열기**�
 
 macOS 15 이상에서는 시스템 설정 > 개인정보 보호 및 보안으로 가서 **그래도 열기**를 눌러도 됩니다.
 
-한 번 이렇게 열면 다음부터는 그대로 실행됩니다. 메뉴 맨 위와 사용량 패널 아래의 `Φ · Phosphor · 0.3.7`에서 설치한 버전을 확인할 수 있습니다. 이 브랜치의 `VERSION`은 0.3.7입니다.
+한 번 이렇게 열면 다음부터는 그대로 실행됩니다. 메뉴 맨 위와 사용량 패널 아래의 `Φ · Phosphor · 0.4.10`에서 설치한 버전을 확인할 수 있습니다. 이 브랜치의 `VERSION`은 0.4.10입니다. 0.4.0에는 업데이트 메뉴가 없습니다. 0.4.10은 테스트 빌드입니다. Phosphor.dmg 또는 Phosphor.zip으로 한 번 설치합니다. 공개 최신 릴리스는 0.4.1이라서 메뉴의 **업데이트**는 이 초안을 받지 않습니다.
 
 ---
 
@@ -50,7 +50,7 @@ In Finder, right-click Phosphor and choose **Open**. When the dialog appears, cl
 
 On macOS 15 and later you can also open System Settings, go to Privacy & Security, and click **Open Anyway**.
 
-After that first launch it opens normally. The top line of the menu and the bottom of the usage panel read `Φ · Phosphor · 0.3.7`. This branch's `VERSION` file is 0.3.7.
+After that first launch it opens normally. The top line of the menu and the bottom of the usage panel read `Φ · Phosphor · 0.4.10`. This branch's `VERSION` file is 0.4.10. 0.4.0 has no Update item. 0.4.10 is a test build. Install it once from Phosphor.dmg or Phosphor.zip. The public latest release is still 0.4.1, so **Update** does not offer this draft.
 
 ---
 
@@ -118,7 +118,7 @@ npm install
 npm run build
 ```
 
-`npm run build` reads the repo [`VERSION`](VERSION) file and stamps it on the installer and the window. On this branch the title and the tray menu say `Phosphor 0.3.7`. A new `VERSION` shows up on the next build. The Windows HUD uses the same three fold modes, with the Korean names on the pin and the menu, and keeps the top-left corner when the window height changes.
+`npm run build` reads the repo [`VERSION`](VERSION) file and stamps it on the installer and the window. On this branch the title and the tray menu say `Phosphor 0.4.10`. A new `VERSION` shows up on the next build. The Windows HUD uses the same three fold modes, with the Korean names on the pin and the menu, and keeps the top-left corner when the window height changes.
 
 The NSIS installer is under `windows/phosphor-hud/src-tauri/target/release/bundle/nsis/`. A portable `Phosphor.exe` is next to it in `target/release/`. GitHub Actions on `windows-latest` builds the same thing and uploads it as an artifact. Rust and Node are only needed if you build it yourself.
 
@@ -157,6 +157,66 @@ This is the first Windows cut. It has not been clicked through on a physical PC 
 - Themes, Korean UI, menu-bar percent, calendar export, and local git commit counts are still Mac-only.
 - Alerts show inside the HUD. There is no Windows toast yet.
 - The window is translucent, but WebView2 does not match the Mac material, and some machines draw a thin light edge.
+
+## 0.4.10
+
+Test build only. Pinned day-card tooltips register again after each redraw. A tucked strip opens on hover or click. Moving or resizing it off the screen edge clears the dock immediately and keeps the new width. Quit does not wait on a ledger read. The macOS test run includes this HUD flow and must pass before a draft is attached.
+
+## 0.4.9
+
+Test build only. Ledger files, including iCloud copies that are not downloaded yet, are read after the first frame. A dataless file is started and skipped. Auto mode tucks a restored window that is already on a screen edge. Moving the panel off that edge clears the dock.
+
+## 0.4.8
+
+Test build only. Day-card notes are a child window driven by mouse-moved tracking, and each hit is written to `hover.log`. Auto-collapse measures distance to the display edge. A user-sized panel keeps `hudWidth`.
+
+## 0.4.7
+
+Test build only. A pinned day card has a note on every row. Auto-collapse tucks into the screen edge when the panel is within 8 points of that edge, and folds to one line in place when it is farther away.
+
+## 0.4.6
+
+Test build only. Every panel frame change is clamped inside the screen the window is on, and the call is written to `dock.log`. A relaunch shows the cached rank file, not the bundled 11/28 table.
+
+## 0.4.5
+
+Test build only. The personal percent is shown when the weekly file records at least 160 of 168 GH Archive hours. Below that, Korean mode says `주간 자료 수집 중`.
+
+## 0.4.4
+
+Test build only. An open edge dock's last frame change puts the panel inside that screen. The personal percent is withheld (`확인 중` / Checking) until a rank file says its shares match a full week. Each row of a pinned day card shows its own note.
+
+## 0.4.3
+
+Test build only. Not merged, and not a public release. An open edge dock slides the whole panel inside that screen, including a second monitor. The rank line fetches the weekly `rank-data` file on launch and on refresh. The personal percent is not clipped. A pinned card shows its own note on each line. Korean mode uses the Korean Korea-sample sentence.
+
+## 0.4.2
+
+Choosing 한국 before the weekly table has a Korea sample shows the sample sentence and `순위 기준일`, instead of leaving the rank line blank.
+
+## 0.4.1
+
+Hovering a chart bar shows that day's detail, and the first click is that same day. The detail lists each service and, when you hover a service, the models and token counts the logs actually have. Session count and clock time are marked unavailable. A click no longer docks a tall panel; docking happens when the panel is dragged onto an edge. The personal rank's date is labeled `순위 기준일`, and the number is a soft lime. The rank basis is 전 세계 or 한국. Korea means profiles that list Korea, and the percent stays hidden until cached profiles cover 80% of that week's authors. A menu item can add private pull requests counted by `gh` on this Mac; the percent is marked as a reference because the comparison sample counts public pull requests only. The Mac name under the chart is the computer name. **Update** checks the latest GitHub release.
+
+## 0.4.0
+
+Every service row shows today's usage since local midnight when Phosphor can read that service's logs, and a credit balance when the provider exposes one. If it cannot, the row says so (`오늘 확인 불가`, `잔액 확인 불가`) instead of leaving the line out. Chart dates include today, and a later day in the same month drops the repeated month (`11/18`, `25`, `12/1`). The audit is in [docs/AUDIT-0.4.0.md](docs/AUDIT-0.4.0.md).
+
+## 0.3.9
+
+Each service row uses that service's own color for the name, the bar, the percent, the sparkline, and the countdown. A pace warning is a small mark beside the percent, not a yellow or red bar.
+
+The 14-day chart draws a one-letter weekday under every bar. The date row is still the first day, a middle day, and today, at the left, middle, and right so they do not overlap. The legend sits under the chart instead of inside it, so it stays visible on a short panel. Hover or click a bar for that day's date, each service, and the total.
+
+Dragging the panel onto a screen edge tucks it into a thin strip on that edge. Moving the pointer near the edge slides the panel out, even when the pointer is not yet on the strip. Drag the strip off the edge to undock it.
+
+The reset ticker hides when it has nothing to show. A blank feed URL does not invent reset news. Status headlines are shown only when they are about a reset, a rate limit, or a quota.
+
+## 0.3.8
+
+The 14-day chart names three days: the first, one in the middle, and today. They sit on their own row, the first at the left edge and today at the right, so "11/28" and "11/30" no longer draw on top of each other and the ends are not clipped.
+
+The reset ticker stays on the panel. When there is no current usage-limit news it shows a dim line, **No usage-limit news** / **사용량 한도 소식 없음**, instead of disappearing. A blank reset-feed URL no longer fills that line with general status incidents. Only titles about a reset, a rate limit, or a quota are kept, and they still expire after 48 hours. The line rotates only when more than one of those items is current. Codex usage-reset rows in the list are unchanged.
 
 ## 0.3.7
 
@@ -275,11 +335,11 @@ cd phosphor-hud
 
 로그인 없이 화면만 보려면 `dist/Phosphor.app/Contents/MacOS/Phosphor --demo`를 실행합니다. 이 데모에는 실제 계정 데이터가 없습니다.
 
-버전은 저장소 루트의 [`VERSION`](VERSION) 파일 하나입니다. 로컬 빌드와 CI가 같은 파일을 읽고, 메뉴와 사용량 패널에는 `Phosphor 0.3.7`처럼 표시됩니다. 빌드 번호(`CFBundleVersion`)는 git 커밋 수라서 커밋마다 올라갑니다. 릴리스할 때는 `VERSION`을 올린 다음, 그 값과 같은 태그(`v0.3.7`)를 푸시합니다. Actions가 DMG와 zip을 그 릴리스에 붙입니다. 자세한 절차는 [docs/RELEASE.md](docs/RELEASE.md)에 있습니다.
+버전은 저장소 루트의 [`VERSION`](VERSION) 파일 하나입니다. 로컬 빌드와 CI가 같은 파일을 읽고, 메뉴와 사용량 패널에는 `Phosphor 0.4.10`처럼 표시됩니다. 빌드 번호(`CFBundleVersion`)는 git 커밋 수라서 커밋마다 올라갑니다. 릴리스할 때는 `VERSION`을 올린 다음, 그 값과 같은 태그(`v0.4.10`)를 푸시합니다. Actions가 DMG와 zip을 그 릴리스에 붙입니다. 자세한 절차는 [docs/RELEASE.md](docs/RELEASE.md)에 있습니다. 이 브랜치는 테스트 빌드라서 태그를 푸시하지 않습니다.
 
 ## Developers
 
-The commands above build the app locally. `./scripts/build-app.sh` reads [`VERSION`](VERSION) and writes it into the app, so a local build of this branch shows `Phosphor 0.3.7` in the menu and on the usage panel. To publish, bump `VERSION`, merge to `main`, and push a matching tag such as `v0.3.7`. A Homebrew cask template is in [`packaging/homebrew`](packaging/homebrew/phosphor.rb).
+The commands above build the app locally. `./scripts/build-app.sh` reads [`VERSION`](VERSION) and writes it into the app, so a local build of this branch shows `Phosphor 0.4.10` in the menu and on the usage panel. To publish, bump `VERSION`, merge to `main`, and push a matching tag such as `v0.4.10`. This branch is a test build, so it is not merged and no version tag is pushed. A Homebrew cask template is in [`packaging/homebrew`](packaging/homebrew/phosphor.rb).
 
 ## 한국어
 

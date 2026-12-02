@@ -1,0 +1,143 @@
+<p align="center">
+  <img src="assets/logo.svg" width="108" height="108" alt="CleanJepa logo" />
+</p>
+
+<h1 align="center">CleanJepa</h1>
+
+<p align="center">
+  <strong>Readable, hackable JEPAs and latent world models in plain PyTorch.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/HappyFox001/CleanJepa/actions/workflows/ci.yml"><img src="https://github.com/HappyFox001/CleanJepa/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/pytorch-2.1%2B-ee4c2c" alt="PyTorch 2.1+" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT" /></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#methods">Methods</a> ·
+  <a href="#use-it-as-a-library">Library</a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+---
+
+A JEPA learns by predicting the representation of what it cannot see, instead of reconstructing
+pixels. JEPA world models go one step further: they predict the next latent state from an action,
+then plan by searching for actions whose predicted future matches a goal image.
+
+CleanJepa implements this family in plain PyTorch, in the spirit of
+[nanoGPT](https://github.com/karpathy/nanoGPT) and [CleanRL](https://github.com/vwxyzjn/cleanrl).
+The library is about 2,000 lines with `torch` as its only dependency, and every training script is
+a single file you can read top to bottom.
+
+- **Plain PyTorch.** No trainer classes, config systems, or custom runtimes between you and the
+  math.
+- **Reusable blocks.** Encoders, predictors, anti-collapse regularizers, planners, and evaluation
+  tools import on their own, with tensor shapes documented on every public function.
+- **One file per recipe.** Each recipe keeps its training loop in view, from data to
+  `loss.backward()` and `optimizer.step()`.
+- **Fast without magic.** Flash attention through SDPA, `torch.compile`, mixed precision, fused
+  AdamW, and multi-GPU training with `torchrun`.
+
+## Quick start
+
+```bash
+git clone https://github.com/HappyFox001/CleanJepa.git && cd CleanJepa
+pip install -e .
+
+# Train a small LeWM-style world model on synthetic moving squares (no download needed)
+python recipes/train_wm.py --synthetic --epochs 2
+```
+
+See what it learns: this trains a model with and without SIGReg and plots their latent spaces side
+by side.
+
+```bash
+pip install -e ".[viz]"
+python recipes/demo_manifold.py --epochs 40 --out manifold.png
+```
+
+Train on real data, in the LeWM HDF5 format (for example
+[`quentinll/lewm-pusht`](https://huggingface.co/datasets/quentinll/lewm-pusht)), then probe what the
+latents encode:
+
+```bash
+pip install -e ".[wm]"
+python recipes/train_wm.py --data pusht_expert_train.h5 --amp bf16 --save-dir runs/pusht
+python recipes/probe_wm.py --ckpt runs/pusht/epoch_10.pt --data pusht_expert_train.h5 --targets proprio
+```
+
+## Methods
+
+| Method | Paper | Run it | Built from |
+|---|---|---|---|
+| LeWM | [LeWorldModel](https://arxiv.org/abs/2603.19312) | `train_wm.py --reg sigreg` | `ViTEncoder`, `ARPredictor`, `SIGReg` ([LeJEPA](https://arxiv.org/abs/2511.08544)) |
+| Token world model | — | `train_wm.py --rep patches --head residual` | `TokenPredictor` (joint or factorized attention) |
+| LpWM | [LpWM](https://arxiv.org/abs/2608.22764) | `train_wm.py --reg rdmreg` | `RDMReg` ([Rectified LpJEPA](https://arxiv.org/abs/2602.01456)) |
+| DINO-WM-style | [DINO-WM](https://arxiv.org/abs/2411.04983) | `train_wm.py --encoder dinov2 --rep patches --pool 1 --no-projector --embed-dim 384 --reg none` | `FrozenDINOv2Encoder` |
+| VICReg world model | [VICReg](https://arxiv.org/abs/2105.04906) | `train_wm.py --reg vicreg` | `VICReg` |
+| I-JEPA | [I-JEPA](https://arxiv.org/abs/2301.08243) | `train_ijepa.py` | `ViTEncoder`, `EMAEncoder` |
+| V-JEPA | [V-JEPA](https://arxiv.org/abs/2404.08471) | `train_vjepa.py` | `VideoViTEncoder`, `EMAEncoder` |
+
+World models plan with `CEMSolver`, `MPPISolver`, or `GradientPlanner`. Each recipe lists its
+differences from the official code in its docstring.
+
+## Use it as a library
+
+```python
+import torch
+from cleanjepa import CEMSolver, JEPAWorldModel, SIGReg, ViTEncoder
+
+encoder = ViTEncoder(img_size=224, patch_size=14, embed_dim=192, depth=12, heads=3)
+model = JEPAWorldModel(encoder, action_dim=10, embed_dim=192, history_size=3)
+sigreg = SIGReg()
+
+pixels = torch.randn(8, 4, 3, 224, 224)  # (B, T, C, H, W)
+actions = torch.randn(8, 4, 10)          # (B, T, A)
+
+emb = model.encode_pixels(pixels)        # (B, T, D)
+pred = model.predict(emb[:, :3], model.encode_actions(actions)[:, :3])
+loss = (pred - emb[:, 1:]).pow(2).mean() + 0.09 * sigreg(emb)
+loss.backward()
+
+# Plan 5 action blocks that move the last frame towards a goal image.
+planner = CEMSolver(model, horizon=5, num_samples=300, topk=30)
+plan = planner.plan(pixels[:, :1], pixels[:, 3:], action_dim=10)  # (B, 5, A)
+```
+
+## Repository layout
+
+```text
+cleanjepa/     The library: models, regularizers, planners, data, evaluation (torch only)
+recipes/       One script per task: training, probing, planning evaluation, benchmarking
+tests/         Fast CPU tests, one file per area
+```
+
+## Learn more
+
+- [ROADMAP.md](ROADMAP.md): goals and directions
+- [CONTRIBUTING.md](CONTRIBUTING.md): adding a method and reporting results
+
+## Citation
+
+```bibtex
+@software{cleanjepa,
+  title  = {CleanJepa: Readable JEPAs and Latent World Models in PyTorch},
+  author = {{CleanJepa contributors}},
+  url    = {https://github.com/HappyFox001/CleanJepa},
+  year   = {2026}
+}
+```
+
+## Acknowledgements
+
+CleanJepa builds on the papers and official code of LeWM, LeJEPA, DINO-WM, LpWM, Rectified LpJEPA,
+I-JEPA, V-JEPA, and VICReg, and on the design of nanoGPT and CleanRL.
+
+## License
+
+[MIT](LICENSE)

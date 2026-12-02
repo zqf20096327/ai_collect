@@ -5,7 +5,7 @@
 [![Gitee Stars](https://gitee.com/super_rgh/jargus/badge/star.svg?theme=dark)](https://gitee.com/super_rgh/jargus)
 [![GitHub Stars](https://img.shields.io/github/stars/vfaner/jargus?style=flat)](https://github.com/vfaner/jargus)
 [![AtomGit Mirror](https://img.shields.io/badge/AtomGit-mirror-1f6feb)](https://gitcode.com/vfaner/jargus)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/vfaner/jargus?label=release)](https://github.com/vfaner/jargus/releases)
 
 > 开箱即用的 Java 代码质量评审平台：本地静态分析引擎 + 可选 AI 深度评审 + SonarQube 式五级评分与质量门禁 + CI/CD 全链路联动 + 扫描报告邮件推送。
@@ -112,7 +112,7 @@ JArgus 据此以**一个 JAR / 一个容器**交付「扫描 → 评分 → 门�
 | CI/CD | Webhook + 状态回写 + MR/PR 评论 | 需插件对接 | 需自写脚本 | 限 GitHub 生态 |
 | 报告邮件 | 自动发 HTML 摘要 + PDF 附件 | 需自行集成 | 不含 | 不含 |
 | 信创数据库 | 达梦 / 金仓 / openGauss 等驱动内置 | 仅主流数据库 | 不适用 | 不适用 |
-| 授权 | MIT | 社区免费、企业付费 | 免费 | 私有仓库需付费 GHAS |
+| 授权 | Apache-2.0 | 社区免费、企业付费 | 免费 | 私有仓库需付费 GHAS |
 | 语言覆盖 | Java | 多语言 | Java 为主 | 多语言 |
 
 > 对比基于 2026 年 9 月各产品官方公开文档整理，仅供选型参考，不构成对任何产品的评价或背书；如有疏漏欢迎 Issue / PR 指正。
@@ -170,7 +170,16 @@ java -jar target/jargus.jar
 
 ### 方式三：Docker（推荐生产环境）
 
-**docker compose 一键起：**
+**官方镜像（Docker Hub / GHCR，amd64 + arm64）：**
+
+```bash
+docker pull vfaner/jargus:2.0.7          # 国内网络不畅时改用 ghcr.io/vfaner/jargus:2.0.7
+docker compose -f docker-compose.release.yml up -d
+```
+
+发布 tag 时由 `.github/workflows/docker-release.yml` 构建双架构镜像；GHCR 包首次推送后需在 Packages 设置里改为 Public 才能匿名拉取。升级请改镜像 tag 后重建容器——**容器内的「一键更新」会被拒绝并提示改用 `docker pull`**（应用在容器里是 PID 1，自更新会停掉容器且随重建丢失）。
+
+**本地构建 · docker compose 一键起：**
 
 ```bash
 # 可选：复制 .env.example 为 .env，修改 JWT 与 AES 密钥
@@ -183,10 +192,10 @@ docker compose logs -f     # 跟踪日志
 **docker 命令方式：**
 
 ```bash
-# 构建镜像（多阶段：Maven 打包 → JRE 运行时）
-./scripts/docker-build.sh 2.0.6
+# 构建镜像（多阶段：Maven 打包 → JRE 运行时；版本号自动读 pom.xml）
+./scripts/docker-build.sh
 # 国内网络环境可用镜像站加速构建：
-./scripts/docker-build-cn.sh 2.0.6
+./scripts/docker-build-cn.sh
 
 # 运行（数据卷持久化）
 docker run -d --name jargus \
@@ -197,7 +206,7 @@ docker run -d --name jargus \
   -v jargus-lib:/app/lib \
   -e APP_CRYPTO_KEY="your-16-char-key" \
   --restart unless-stopped \
-  jargus:2.0.6
+  jargus:latest
 ```
 
 健康检查：`curl http://localhost:8080/actuator/health` → `{"status":"UP"}`
@@ -301,4 +310,4 @@ curl -X POST "<Webhook地址>/upload" \
 
 ## 📄 开源协议
 
-本项目基于 [MIT License](LICENSE) 开源，可自由使用、修改与商用。
+本项目基于 [Apache License 2.0](LICENSE) 开源，可自由使用、修改与商用；再分发时请保留版权声明、LICENSE 与 NOTICE。v2.0.7 及更早的发布版本仍按 MIT 许可提供。

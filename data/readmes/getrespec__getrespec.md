@@ -3,8 +3,8 @@
 [![Latest release](https://img.shields.io/github/v/release/getrespec/getrespec?label=release)](https://github.com/getrespec/getrespec/releases)
 [![Tests](https://github.com/getrespec/getrespec/actions/workflows/ci.yml/badge.svg)](https://github.com/getrespec/getrespec/actions/workflows/ci.yml)
 [![Node.js 20 or later](https://img.shields.io/badge/node-%3E%3D20-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![Works with Claude Code, Codex, and Cursor](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-2f45c8)](#getting-started)
-[![License: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-2f45c8)](LICENSE.md)
+[![Works with Claude Code, Codex, and Cursor](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-3b3aa8)](#getting-started)
+[![License: FSL-1.1-ALv2](https://img.shields.io/badge/license-FSL--1.1--ALv2-3b3aa8)](LICENSE.md)
 
 **English** · [Türkçe](README.tr.md)
 
@@ -35,7 +35,8 @@ agent  You know: consuming REST APIs, streaming UI state, TypeScript.
        Partly: tokens and context, prompt design. Not yet: tool use, RAG, evals.
 
 you    /respec role
-agent  Three roles fit you, with the job-posting data behind each one …
+agent  Building LLM applications fits you best: you like shipping what users see.
+       In that family: AI Engineer, AI Product Engineer, AI Agent Engineer …
 you    Applied AI Engineer.
 
 you    /respec plan
@@ -64,7 +65,7 @@ Optionally drop your CV into `learner/cv/` first (PDF or Markdown). Without one,
 ## How it works
 
 1. **Profile** – reads your CV or asks you a few questions, then runs a short placement assessment.
-2. **Role discovery** – recommends 2–3 roles that fit you, based on current job-market data (`data/market/roles.md`). Undecided? It gives you a 1–2 week trial module.
+2. **Role discovery** – first helps you pick a direction, a family of roles: your current role made AI-fluent, building LLM applications, working with customers, platform and data, or quality and security. Then it compares the roles inside that family using current job-market data (`data/market/roles.md`). Undecided? It gives you a 1–2 week trial module.
 3. **Curriculum** – asks how you want to learn (your goal, how deep to go, which project or domain the examples should come from), maps every skill of the role, and builds a curriculum that skips what you already know. It starts with a role map: what people in that role actually do, and where each module fits.
 4. **The loop** – every module goes: lesson (opening with a real situation from your chosen project or domain) → scenario-based quiz → re-teaching of gaps with fresh examples → hands-on assignment → evaluation. The goal is knowing *what to use, where, and when*.
 5. **Dashboard** – a local web app with your progress, weak spots, and level (Apprentice → Journeyman → Master). Click a module to read its lesson, review your quiz answers, browse your assignment code, and see how it was evaluated.
@@ -90,6 +91,7 @@ Optionally drop your CV into `learner/cv/` first (PDF or Markdown). Without one,
 | `/respec plan` | Asks a few questions and builds a curriculum for your chosen role (or refines the one you have) |
 | `/respec next` | Runs the next step (lesson, quiz, review, assignment) |
 | `/respec submit` | Evaluates your assignment |
+| `/respec customer` | Meets the virtual customer in a customer-facing capstone: the discovery call, then the demo |
 | `/respec dossier` | Turns a passed assignment into an interview dossier for job applications |
 | `/respec dashboard` | Opens the dashboard app in your browser |
 | `/respec update-trends` | Refreshes role and job-market data from the web |
@@ -121,6 +123,8 @@ node scripts/serve.mjs --open      # http://127.0.0.1:4747
 A read-only app that follows your progress live. The overview shows your level, next step, curriculum, skill map, weak spots, and LLM usage; each module page shows the lesson (with a table of contents and its interactive diagram), quiz history, assignment, your work in `work/`, and the evaluation with evidence linked to the exact line of your code. The server only listens on your own machine and never serves your CV or `.env`.
 
 The app is prebuilt in `dashboard/dist`. To work on it: `cd dashboard && npm install && npm run dev`.
+
+**In the terminal:** `node scripts/tui.mjs` (Node 22 or later) is the dashboard as a terminal app. Keep it in a second terminal or a split pane next to your agent; it updates whenever your agent records progress. Tabs for the overview, the curriculum, reviews and activity (`1`–`4`); move with the arrow keys and press `enter` to open a module's lesson, quiz, assignment, evaluation and files. `/` searches, `f` filters by status, `c` copies your next command, `o` opens the page in the web dashboard, `e` opens the file, `q` quits. `--once` prints the overview once and exits.
 
 ## LLM usage logging
 

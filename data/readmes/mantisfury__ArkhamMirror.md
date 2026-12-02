@@ -15,6 +15,8 @@
 
 </div>
 
+**Recommended deployment.** Use the default Docker installation for one investigator on a trusted machine. Shared and internet-facing deployments remain experimental. Existing accounts retain their data, with access restrictions for older features. [Known limitations and test results](docs/known-limitations.md) · [Upgrade instructions](STARTUP.md#upgrading-existing-docker-installations)
+
 <details>
 <summary><strong>Screenshots</strong> (click to expand)</summary>
 
@@ -192,7 +194,7 @@ SHATTERED uses the **Voltron** architectural philosophy: a modular, plug-and-pla
 | Stage | Capabilities |
 |-------|-------------|
 | **Ingest** | Multi-format support (PDF, DOCX, images, HTML, TXT), batch processing, duplicate detection, job queue management |
-| **OCR** | PaddleOCR for standard OCR, Vision LLM for complex documents (supports local Qwen-VL or cloud APIs like GPT-4o), language detection, confidence scoring |
+| **OCR** | Local Tesseract for standard OCR, Vision LLM for complex documents (supports local Qwen-VL or cloud APIs like GPT-4o), language detection, confidence scoring |
 | **Parse** | 8 chunking strategies, metadata extraction, relations extraction, table detection |
 | **Embed** | Multiple embedding models, batch processing, incremental updates |
 | **Entity Extraction** | spaCy-powered NER (PERSON, ORG, GPE, DATE, etc.), relationship detection, duplicate merging |
@@ -264,7 +266,7 @@ The Frame provides 17 core services available to all shards:
 | **Documents** | Document management | CRUD operations, content access, metadata, batch operations |
 | **Parse** | Document parsing | 8 chunking strategies, relations extraction, table detection |
 | **Embed** | Vector embeddings | Multiple models, batch processing, incremental updates |
-| **OCR** | Text extraction | PaddleOCR, Vision LLM (local or cloud), language detection, confidence scoring |
+| **OCR** | Text extraction | Tesseract, optional PaddleOCR, Vision LLM (local or cloud), language detection, confidence scoring |
 | **Entities** | Entity management | NER extraction, relationships, deduplication, type management |
 
 ### Search (1 shard)
@@ -304,6 +306,8 @@ The Frame provides 17 core services available to all shards:
 | **Packets** | Investigation bundles | Versioning, sharing, access control |
 | **Templates** | Template management | Jinja2 syntax, versioning, validation |
 
+For the permissions, export changes and recovery procedure in the document security update, see the [Reports and Letters upgrade guide](docs/document-security-upgrade.md).
+
 ---
 
 ## Tech Stack
@@ -314,7 +318,7 @@ The Frame provides 17 core services available to all shards:
 |-----------|------------|
 | **Runtime** | Python 3.10+ |
 | **API Framework** | FastAPI with async/await |
-| **Database** | PostgreSQL 14+ with pgvector extension |
+| **Database** | PostgreSQL 15+ with pgvector extension |
 | **Job Queue** | PostgreSQL (SKIP LOCKED pattern) |
 | **Vector Store** | pgvector (PostgreSQL extension) |
 
@@ -336,9 +340,9 @@ The Frame provides 17 core services available to all shards:
 |-----------|---------|
 | **LLM Inference** | LM Studio, Ollama, vLLM, OpenAI API |
 | **NER** | spaCy (en_core_web_sm/lg/trf) |
-| **OCR** | PaddleOCR, Vision LLM (Qwen-VL local, or cloud GPT-4o/Claude) |
+| **OCR** | Tesseract, optional PaddleOCR, Vision LLM (Qwen-VL local, or cloud GPT-4o/Claude) |
 | **Embeddings** | sentence-transformers, OpenAI |
-| **Reverse Image Search** | TinEye, Google Vision, SerpAPI (optional APIs for Media Forensics) |
+| **Reverse Image Search** | TinEye and Google Vision (optional APIs for Media Forensics) |
 
 ---
 
@@ -347,15 +351,15 @@ The Frame provides 17 core services available to all shards:
 ### Prerequisites
 
 - Python 3.10+
-- Node.js 18+ (for local UI development only)
-- PostgreSQL 14+ with pgvector extension
+- Node.js 22+ (for local UI development only)
+- PostgreSQL 15+ with pgvector extension
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/SHATTERED.git
-cd SHATTERED
+git clone https://github.com/mantisfury/ArkhamMirror.git
+cd ArkhamMirror
 
 # Install the Frame
 cd packages/arkham-frame
@@ -422,22 +426,30 @@ npm run dev
 ### Docker Deployment (Recommended)
 
 ```bash
-# Copy environment template
+# On a fresh installation, copy the environment template
 cp .env.example .env
 
 # Generate a secure auth key
 python -c "import secrets; print('AUTH_SECRET_KEY=' + secrets.token_urlsafe(32))"
 # Add the output to your .env file
 
-# Start all services (PostgreSQL + App)
-docker compose up -d
+# Start and obtain the first owner token
+docker compose up -d --build --wait
+docker compose exec app python -m arkham_frame.auth.bootstrap
 
 # Access the application
 open http://localhost:8100
 ```
 
+Docker publishes the app on 127.0.0.1 and keeps the database inside the Compose network. Open http://localhost:8100, enter the locally issued setup token, and create your owner account. Existing installations follow the [upgrade and backup instructions](STARTUP.md#upgrading-existing-docker-installations).
+
+**Upgrading saved templates:** Back up PostgreSQL before upgrading. Templates and
+versions without a recorded organization stay in the database and are hidden until
+the operator confirms ownership. See [recovering saved templates](packages/arkham-shard-templates/README.md#recover-templates-after-upgrading).
+Scripts that use the Templates API must send an existing user's bearer token.
+
 The Docker setup includes:
-- PostgreSQL 14 with pgvector extension pre-installed
+- PostgreSQL 15 with pgvector extension pre-installed
 - All shards and the UI bundled in a single container
 - Automatic database migrations on startup
 - No external dependencies (Redis, Qdrant not required)
@@ -506,18 +518,18 @@ View the audit log at **Settings → Audit Log** (admin only).
 
 ## Production Deployment
 
-For production deployments with HTTPS, SHATTERED includes Traefik integration.
+The Traefik configuration below is retained for development. Shared or internet-facing hosting is outside the qualified deployment scope of this revision.
 
 ### Prerequisites
 
 1. A domain name pointing to your server
 2. Ports 80 and 443 open for Let's Encrypt verification
-3. Docker and Docker Compose installed
+3. Docker Engine 28+ and Docker Compose 2.24.4+ for the supplied HTTPS overlay
 
 ### Setup
 
 ```bash
-# 1. Configure environment
+# 1. Configure a fresh environment (upgrades use the existing .env)
 cp .env.example .env
 
 # Edit .env and set:
@@ -533,6 +545,11 @@ chmod 600 traefik/acme.json
 # 3. Start with HTTPS
 docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d
 ```
+
+The overlay publishes ports 80 and 443. The application and PostgreSQL stay on the Docker network. Traefik reads its startup settings from the overlay and its TLS and security-header settings from `traefik/dynamic/security.yml`.
+
+If you customized the older `traefik/traefik.yml`, transfer your static settings
+to the Compose overlay before upgrading. Keep your existing `traefik/acme.json`.
 
 ### What Traefik Provides
 
@@ -557,17 +574,19 @@ curl -I https://your-domain.com | grep -i "strict-transport"
 
 ### Traefik Dashboard (Optional)
 
-To enable the Traefik dashboard:
+Set both dashboard variables to publish the dashboard. With either setting absent, the proxy publishes only the application.
 
 ```bash
 # Generate password hash
-htpasswd -nb admin your-password
+htpasswd -nB admin
 
 # Add to .env
 TRAEFIK_DASHBOARD=true
-TRAEFIK_DASHBOARD_AUTH=admin:$apr1$...  # output from htpasswd
+TRAEFIK_DASHBOARD_AUTH='admin:$2y$...'  # paste the complete htpasswd output in single quotes
 
-# Access at https://traefik.your-domain.com
+# Point the dashboard hostname at the same server, then recreate the proxy.
+docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d traefik
+# Access at https://traefik.your-domain.com/dashboard/
 ```
 
 ---
@@ -578,7 +597,7 @@ SHATTERED is **100% air-gap capable** when configured correctly. Deploy in isola
 
 ### Requirements
 
-- PostgreSQL 14+ with pgvector extension
+- PostgreSQL 15+ with pgvector extension
 - Local LLM server (LM Studio, Ollama, or vLLM)
 - Pre-cached embedding models
 
@@ -632,7 +651,7 @@ VLM_ENDPOINT=http://localhost:1234/v1
 | Feature | Air-Gap Status | Notes |
 |---------|----------------|-------|
 | Document Processing | Full | PDF, DOCX, images, etc. |
-| OCR | Full | PaddleOCR works offline |
+| OCR | Full | Tesseract works offline with bundled English language data |
 | Vision LLM OCR | Full | Requires local VLM (e.g., Qwen-VL) |
 | Embeddings | Full | Pre-cache models first |
 | Semantic Search | Full | pgvector is fully local |

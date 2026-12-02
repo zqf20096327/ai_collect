@@ -129,14 +129,14 @@ install` re-resolves dependencies. Building from source needs a recent stable
 
 **Lean core or full build.** The default build is what an agent needs: the hook,
 the MCP server, the index, the symbol graph (`symbols`, `callers`, `callees`,
-`impact`, `flow`, `blast`, `modules`, `deps`, `graph`, `tokenmap`, `pack`), the
-output filters, `scan-secrets` and `install-hook --tool claude-code`. Release
+`flow`, `blast`, `modules`, `deps`, `tokenmap`, `pack`), the
+output filters and `install-hook --tool claude-code`. Release
 binaries are built with `--features full`. Cargo features add the rest:
 
 | Feature | Adds |
 |---|---|
 | `tui` | The terminal dashboard (bare `tokenix`). Implies `forensics` and `authoring` |
-| `forensics` | `usage`, `discover`, `facts`, `conversation-audit`, `prompt-audit`, `session-audit`, `egress-audit`, `benchmark` |
+| `forensics` | `usage`, `discover`, `facts`, `conversation-audit`, `prompt-audit`, `session-audit`, `benchmark` |
 | `authoring` | `filter generate` and `filter record` |
 | `agents-extra` | `install-hook` / `remove-hook` for Copilot, Codex, OpenCode, Antigravity and `mcp` |
 | `full` | All of the above |
@@ -191,7 +191,7 @@ fn apply_tax(amount: u32) -> u32 {
 | See a big file's structure | `tokenix read src/billing.rs` |
 | Read exactly one function | `tokenix read src/billing.rs --symbol apply_tax` |
 | Find who calls something, and what it calls | `tokenix callers apply_tax` · `tokenix callees main` |
-| See everything a change could break | `tokenix impact apply_tax` · `tokenix flow main` |
+| Follow what an entry point runs | `tokenix flow main` |
 | Hand a budgeted bundle to a tool without hooks | `tokenix pack --budget 8000 > context.md` |
 
 ### 3. Review a change before you push
@@ -223,7 +223,7 @@ $ tokenix blast            # vs HEAD; use --since origin/main for a branch
 - **Draw it.** Every graph command takes `--format mermaid|dot|json` (and
   `html` for call graphs), so an answer can go straight into a PR description,
   a doc or a Graphviz render: `tokenix blast --format mermaid`,
-  `tokenix modules --format mermaid`, `tokenix impact SYMBOL --format html -o impact.html`.
+  `tokenix modules --format mermaid`, `tokenix callers SYMBOL --format html -o callers.html`.
 
 ### 5. When you need the raw output
 
@@ -250,7 +250,6 @@ silently ignored.
 exclude = ["fixtures", "vendor"]   # extra directories to skip
 extensions = ["proto"]             # extra extensions to index
 data_files = false                 # index .json/.yaml/.yml too
-redact_secrets = true              # mask secret-shaped strings in stored chunks
 max_file_bytes = 1500000           # files above this are skipped whole
 ```
 
@@ -276,12 +275,12 @@ format.
 
 | Agent | Install | Integration | Guide |
 |---|---|---|---|
-| **Claude Code** | `tokenix install-hook --tool claude-code` | `PreToolUse` + `PostToolUse` secret-redaction hooks in `settings.json` | [docs/agents/claude-code.md](docs/agents/claude-code.md) |
+| **Claude Code** | `tokenix install-hook --tool claude-code` | `PreToolUse` + `PostToolUse` hooks in `settings.json` | [docs/agents/claude-code.md](docs/agents/claude-code.md) |
 | **OpenAI Codex CLI** | `tokenix install-hook --tool codex` | `PreToolUse` + `PostToolUse` hooks + `tx-read`/`tx-symbols` helpers | [docs/agents/codex.md](docs/agents/codex.md) |
 | **GitHub Copilot** | `tokenix install-hook --tool copilot` | `PreToolUse` + `PostToolUse` hooks; `--local` commits them to `.github/` | [docs/agents/copilot.md](docs/agents/copilot.md) |
 | **Antigravity** | `tokenix install-hook --tool antigravity` | Native plugin | [docs/agents/antigravity.md](docs/agents/antigravity.md) |
 | **OpenCode** | `tokenix install-hook --tool opencode` | Dual V2 `setup` + V1 `server` plugin (`plugins/tokenix.ts`) + `mcp.servers.tokenix` (global or `--local`) | [docs/agents/opencode.md](docs/agents/opencode.md) |
-| **Any MCP client** | `tokenix mcp` | MCP server with six structure tools: `tokenix_symbols`, `tokenix_graph` (callers · callees · impact · flow), `tokenix_blast`, `tokenix_modules`, `tokenix_deps`, `tokenix_tokenmap`. They return locations and diagrams, never code, and never search contents |
+| **Any MCP client** | `tokenix mcp` | MCP server with six structure tools: `tokenix_symbols`, `tokenix_graph` (callers · callees · flow), `tokenix_blast`, `tokenix_modules`, `tokenix_deps`, `tokenix_tokenmap`. They return locations and diagrams, never code, and never search contents |
 
 `tokenix install-hook --tool all` wires every agent globally (use `--local` with
 Copilot or OpenCode to install into the current repository instead).
@@ -291,13 +290,13 @@ Copilot or OpenCode to install into the current repository instead).
 
 ## 🖥 Dashboard
 
-Run bare `tokenix` (a build with the `tui` feature, which the release binaries have) for a terminal dashboard with sixteen tabs and no flags,
+Run bare `tokenix` (a build with the `tui` feature, which the release binaries have) for a terminal dashboard with fourteen tabs and no flags,
 grouped in four sections: **1·Overview**, **2·Code**, **3·Savings**, **4·Health**.
 `1`–`4` jump to a section, `←`/`→` walk the tabs, `↑`/`↓` move, `?` lists the keys
 of the current tab, `y` copies a report tab's text to the clipboard, `q` quits.
 
 On a terminal, a report command opens its own tab: `tokenix doctor` lands on
-Doctor, `tokenix scan-secrets` on Secrets. Piping, `--json`, `--statusline`,
+Doctor, `tokenix gain` on Gain. Piping, `--json`, `--statusline`,
 `--format`, `--output` and `--no-tui` (or `TOKENIX_NO_TUI=1`) keep plain text
 output. Agent-facing commands (`hook`, `run`, `mcp`, `read`, `pack`) never
 open a UI.
@@ -313,8 +312,6 @@ open a UI.
 | **Usage** | Absolute token spend and ≈USD cost from agent transcripts. `s` cycles daily · model · 5-hour blocks · project · session |
 | **Filters** | All 534 bundled filters by tool, with a live input → output preview and a per-filter token gauge |
 | **Studio** | Record → preview → generate filters. Ranks the biggest unfiltered token sinks first (`⚠`), marks filtered commands (`✓`) and recordings (`●`) |
-| **Secrets** | Credentials found in agent transcripts, grouped by rule, attributed to repo + branch. `v` reveal · `c` copy · `x` redact |
-| **Egress** | External DNS/IP destinations in transcripts, checked against local reputation lists |
 | **Graph** | Repo-wide symbol graph: god nodes, bottlenecks, blast-radius leaders |
 | **Tokenmap** | The repository as a tree weighted by token count, heaviest paths first |
 | **Discover** | Replays the current filters over past agent output: savings you could have had, plus commands no filter covers |
@@ -328,7 +325,7 @@ open a UI.
 </tr>
 <tr>
 <td><img src=".github/prints/filters.png" alt="Filters tab" /></td>
-<td><img src=".github/prints/secrets.png" alt="Secrets tab" /></td>
+<td><img src=".github/prints/blast.png" alt="Blast tab" /></td>
 </tr>
 <tr>
 <td><img src=".github/prints/symbols.png" alt="Symbols tab" /></td>
@@ -405,9 +402,7 @@ has the full evidence review.
 | `tokenix callers SYMBOL` | Symbols that call or reference a symbol (`--format text\|json\|mermaid\|dot\|html`) |
 | `tokenix callees SYMBOL` | Symbols a symbol calls or references |
 | `tokenix deps FILE` | File-level import dependencies (`--reverse`, `--transitive`, `--format text\|json\|mermaid\|dot`) |
-| `tokenix impact SYMBOL` | Bidirectional impact graph (`--format text\|json\|mermaid\|dot\|html`) |
 | `tokenix flow SYMBOL` | Forward call-flow trace (`--depth`, `--format text\|json\|mermaid\|dot\|html`) |
-| `tokenix graph` | Repo-wide symbol-graph overview: god nodes, bottlenecks, blast-radius leaders, modules (`--format text\|json\|dot\|mermaid`, `--top N`; includes circular dependencies) |
 | `tokenix modules` | Functional modules found by community detection over the symbol graph (`--top`, `--format text\|json\|mermaid\|dot`) |
 | `tokenix blast` | Blast radius of the current diff: changed symbols and everything that calls them (`--since REF`, `--depth`, `--json`) |
 | `tokenix pack` | Budgeted repo pack for tools without hooks (`--mode/--profile`, `--changed`, `--token-map`) |
@@ -436,8 +431,6 @@ has the full evidence review.
 | `tokenix prompt-audit` | Audit MCP/tool token weight across agents (`--agent`, `--recommend`, `--profile-impact`, `--json`) |
 | `tokenix session-audit` | Health check: index, hook events, MCP/tool weight, cache hygiene |
 | `tokenix conversation-audit` | Scan local conversation histories for token-waste patterns (`--generate` prints ready-to-run filter commands) |
-| `tokenix scan-secrets` | Scan agent transcripts for exposed credentials, attributed to repo + branch (`--group`, `--reveal`, `--json`) |
-| `tokenix egress-audit` | Scan agent transcripts for external DNS/IP destinations, checked against local reputation lists |
 | `tokenix artifacts list\|show` | Context artifacts from `.tokenix/artifacts.json` |
 | `tokenix generate-ignores` | Write `.gitignore` entries for tokenix artifacts |
 
@@ -455,9 +448,9 @@ Checks are skipped in CI, piped commands, hooks, and agent-facing commands. Set
 | Command | Description |
 |---|---|
 | `tokenix hook` | `PreToolUse` handler: caps unbounded Grep output and filters noisy commands (never touches `Read`) |
-| `tokenix hook-post` | `PostToolUse` handler: redacts secrets and compresses tool output (agents whose install wires it, see the [agent guides](#-agent-guides)) |
+| `tokenix hook-post` | `PostToolUse` handler: compresses tool output (agents whose install wires it, see the [agent guides](#-agent-guides)) |
 | `tokenix run "CMD"` | Run a command and compress its output (`--shell`, `--path/-p`, `--raw`) |
-| `tokenix mcp` | MCP server with six structure tools: `tokenix_symbols`, `tokenix_graph` (callers · callees · impact · flow), `tokenix_blast`, `tokenix_modules`, `tokenix_deps`, `tokenix_tokenmap`. They return locations and diagrams, never code, and never search contents |
+| `tokenix mcp` | MCP server with six structure tools: `tokenix_symbols`, `tokenix_graph` (callers · callees · flow), `tokenix_blast`, `tokenix_modules`, `tokenix_deps`, `tokenix_tokenmap`. They return locations and diagrams, never code, and never search contents |
 | `tokenix mcp-proxy -- CMD` | Wrap another stdio MCP server and compress only its `tools/call` text results |
 
 <details>
@@ -494,15 +487,13 @@ default).
 
 **`tokenix deps`:** `--reverse`, `--transitive`, `--json`, `--path/-p`
 
-**Graph output:** `callers`, `callees`, `impact`, `flow`, `deps`, `graph`, `blast`
+**Graph output:** `callers`, `callees`, `flow`, `deps`, `blast`
 and `modules` share `--format` and `--output/-o` (write to a file). `text` is the
 default, `--json` is the old shorthand for `--format json`, and a format a command
 cannot draw is an error listing the ones it can. `mermaid` prints a fenced block
 ready for Markdown; `dot` is Graphviz; `html` is a standalone page for call
 graphs. `modules --format mermaid` draws the modules with the number of calls
 between them, and `blast --format mermaid` draws the hop layers of a diff.
-
-**`tokenix impact`:** `--depth/-d` (2), `--limit/-l` (50), `--path/-p`
 
 **`tokenix flow`:** `--depth/-d` (3), `--limit/-l` (50)
 
@@ -518,19 +509,6 @@ between them, and `blast --format mermaid` draws the hop layers of a diff.
 **`tokenix install-hook` / `remove-hook`:**
 `--tool <claude-code|copilot|codex|mcp|opencode|antigravity|all>` (default `all`),
 `--local`
-
-**`tokenix scan-secrets`:** `--agent <claude|gemini|copilot|antigravity|all>`,
-`--filter <substr>`, `--group <none|value|rule|agent|file|repo>`, `--reveal`,
-`--json`. Output is redacted by default, and the exit code is `1` when findings
-exist. Rules are TOML `[[rules]]` (`id`, `pattern`, optional `capture` /
-`min_entropy`). Bundled defaults live in `assets/secret-rules/`.
-`~/.tokenix/secret-rules/*.toml` may add or override rules. A repo's
-`<repo>/.tokenix/secret-rules/*.toml` loads only after `tokenix trust` and may only
-*add*: an id that collides with a bundled rule is dropped with a warning.
-
-**`tokenix egress-audit`:** `--agent`, `--filter`, `--group <host|rule|agent|file>`,
-`--safe`, `--json`. Local reputation lists live in `~/.tokenix/safe-hosts.toml` and
-`~/.tokenix/dangerous-hosts.toml`.
 
 **`tokenix conversation-audit`:** `--agent`, `--min-chars N` (5000), `--limit N`
 (30), `--json`, `--generate`
@@ -647,17 +625,20 @@ truncated.
   - `tokenix filter generate`, which sends your recorded (redacted) output to an AI
     CLI **you** have installed, and asks before it re-runs any command.
 - **Repositories are untrusted by default.** A repo's `.tokenix/filters`,
-  `.tokenix/secret-rules`, `.tokenix/egress-rules`, `.mcp.json`, `opencode.json`,
+  `.mcp.json`, `opencode.json`,
   `opencode.jsonc` and `.vscode/mcp.json` are ignored until `tokenix trust` pins their SHA-256, and any
-  edit revokes that trust. A cloned repo cannot change what your agent sees, blind
-  the secret scanner or make `prompt-audit` spawn a server of its choosing.
+  edit revokes that trust. A cloned repo cannot change what your agent sees or make `prompt-audit` spawn a server of its choosing.
   User-scoped configs (`~/.claude.json`, `~/.codex/`, `~/.config/opencode/`) are yours and are not gated.
 - **Credentials are masked before anything is saved.** The hook log, the failure
   tee and recordings go through one redactor, and `~/.tokenix` is owner-only (`0600`). The recall stash is the deliberate exception:
   `tokenix retrieve` must return the exact original bytes, so it relies on file
   permissions alone.
+- **Looking for leaked credentials?** Scanning agent transcripts for secrets and
+  outbound hosts (`scan-secrets`, `egress-audit`) moved to
+  [egrix](https://github.com/juninmd/egrix). tokenix no longer rewrites tool
+  results to mask credentials.
 - **Secrets are not indexed.** `.env`, `.pem`, keystores and similar files are
-  excluded, and `tokenix scan-secrets` redacts its output by default.
+  excluded.
 - **Supply chain:** releases publish `sha256sums.txt` and SLSA provenance.
   Workflows are SHA-pinned and checked by `cargo-deny`, `zizmor` and OpenSSF
   Scorecard. See [SECURITY.md](SECURITY.md).

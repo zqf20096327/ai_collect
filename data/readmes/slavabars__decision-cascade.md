@@ -21,7 +21,7 @@ Machine-native система принятия решений в духе **Jev 
 
 Вместо того чтобы заставлять LLM генерировать текст ответа, модель **решает**: state-состояние превращается в признаки, а головы решений возвращают **типизированные, вероятностные и калибруемые** ответы — Noul (да/нет), Choice (выбор из опций) и Score (оценка на шкале) — без единого токена генерации.
 
-**Статус: stable (1.9.0).** Контракт API (`schema_version = "1"`), формат паков и смысл переменных `DECISION_*` не ломаются: изменения — только в major, с окном депрекации в две минорные версии. Что именно обещает `1.x`, какие поверхности остаются beta и как объявляется депрекация — в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md).
+**Статус: stable (1.12.0).** Контракт API (`schema_version = "1"`), формат паков и смысл переменных `DECISION_*` не ломаются: изменения — только в major, с окном депрекации в две минорные версии. Что именно обещает `1.x`, какие поверхности остаются beta и как объявляется депрекация — в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md).
 
 ## Демо: две игры
 
@@ -244,17 +244,16 @@ python -m uvicorn api.server.main:app --host 127.0.0.1 --port 8000
 ## Установка окружения
 
 ```bash
-bash scripts/bootstrap-user.sh        # uv, pyenv, venv, зависимости, gh
+bash scripts/bootstrap-user.sh        # uv, Python 3.11, .venv из lock, gh
 
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-# или через uv (быстрее):
-uv pip install --python .venv/bin/python -r requirements.txt
+# или вручную, если uv уже есть:
+uv python install 3.11
+uv sync --frozen
 ```
 
 Версии зависимостей зафиксированы в `uv.lock`: `uv sync --frozen` ставит ровно их, а CI проверяет актуальность lockfile через `uv lock --check`.
 
-`bootstrap-user.sh` работает без `sudo`: ставит `uv`/`pyenv` в `~/.local` и `~/.pyenv`, создаёт `.venv`, ставит зависимости и кладёт `gh` в `~/.local/bin`.
+`bootstrap-user.sh` работает без `sudo`: ставит `uv` по версионному URL и Python 3.11 в `~/.local`, создаёт `.venv` из `uv.lock`, кладёт `gh` в `~/.local/bin` (архив сверяется по sha256).
 
 Проект упакован как дистрибутив `decision-cascade` (`pyproject.toml`), поэтому его можно поставить и редактируемо:
 
@@ -263,6 +262,8 @@ uv pip install --python .venv/bin/python -e .
 ```
 
 ## Запуск сервера
+
+После установки пакета сервис можно поднять через `decision serve --host 127.0.0.1 --port 8000`. `decision --help` показывает остальные команды, а `decision serve --dry-run` печатает применённую конфигурацию (`DECISION_*`, энкодер, устройство, каталог паков) без загрузки модели и без обращения в сеть. `decision doctor` проверяет Python, torch/transformers, устройство, паки и хэши кэша Хаба, права на журнал, медиа-корень, порт и прокси; строка `FAIL` печатается с подсказкой, `--json` даёт машинный отчёт без секретов. `decision pack install/verify/list/update/rollback` управляет кэшем паков без ручного `snapshot_download`. `decision feedback stats` показывает события журнала обратной связи. `decision pack init --from feedback.jsonl --question refund --out checkpoints/packs/refund` собирает новый пак из 10–50 размеченных примеров, калибрует температуру и при провале гейта «не навреди» не создаёт каталог. Для `pack init` строка — `{"state": ..., "labels": {"refund": 1}}`; на 10–20 примерах температура часто остаётся 1.0 — это честно видно в `temperature.json` и `metadata.json`. `decision batch --in in.jsonl --out out.jsonl --shard 0/4 --resume` гоняет JSONL через запущенный сервис и продолжает после падения. `decision mcp --stdio` поднимает локальный MCP-сервер для агентов (decide, feedback, capabilities, calibrate); входящих соединений он не принимает, а исходящие HTTP-вызовы делает только при `DECISION_BACKEND=http|cascade`. Подключение клиента: `{"command": "decision", "args": ["mcp", "--stdio"]}`. HTTP — opt-in: `decision mcp --http` (только loopback, `DECISION_MCP_TOKEN` и лимит тела); подробнее — [docs/mcp.md](https://github.com/slavabars/decision-cascade/blob/main/docs/mcp.md). Строка входа — `{"id", "state", "questions"}` (`id` приводится к строке, общие вопросы можно вынести в `--questions`), строка выхода — `{"id", "result"}`.
 
 ### Вариант 1 — без сети / для мгновенной проверки (hash-энкодер)
 
@@ -341,10 +342,13 @@ DECISION_MODEL_ID=google/gemma-4-12B \
 | `DECISION_CASCADE_RISK_BUDGET` | бюджет ошибок для risk-aware каскада (0–1); включает режим | — (порог) |
 | `DECISION_RISK_MODEL_PATH` | файл обученного оценщика `P(ошибка)` | `<checkpoint>/risk.json` |
 | `DECISION_RISK_FEW_SHOT_N` | примеров до переобучения риск-модели под вопрос (`>= 2`; `0`/`1` — выключено) | `10` |
+| `DECISION_DRIFT_ECE` | порог ECE, выше которого `/v1/stats` помечает вопрос как дрейфующий | `0.15` |
+| `DECISION_DRIFT_MIN_EXAMPLES` | минимум накопленных примеров вопроса для флага `drift` | `20` |
 | `DECISION_RISK_GATE_DELTA` | допуск к сертификату hard gate (`> 0` ослабляет, `< 0` ужесточает) | `0.0` |
 | `DECISION_CASCADE_POLICY` | политика эскалации: `""`/`threshold`/`confidence`, `benefit`, `conformal` | `""` (порог) |
 | `DECISION_CONFORMAL_PATH` | файл conformal-сертификата (порог с гарантией доли ошибок) | `<checkpoint>/conformal.json` |
 | `DECISION_FEEDBACK_PATH` | файл журнала обратной связи (JSONL): примеры few-shot и счётчики `q` переживают рестарт | пусто — только память |
+| `DECISION_FEEDBACK_BACKEND` | бэкенд журнала обратной связи: `jsonl` или `sqlite` (WAL, дедуп, ретенция) | `jsonl` |
 | `DECISION_DECISION_LOG` | файл аудит-журнала решений (JSONL); `DELETE /v1/decisions/{id}` | пусто — выключен |
 | `DECISION_DECISION_LOG_STATE` | писать `state` в аудит (явный opt-in, PII) | `0` |
 | `DECISION_DECISION_LOG_TTL_HOURS` | TTL записей аудита | `168` |
@@ -356,6 +360,8 @@ DECISION_MODEL_ID=google/gemma-4-12B \
 | `DECISION_MAX_LATENCY_MS` | серверный потолок `policy.latency_ms` | `5000` |
 | `DECISION_PACK_REPO` | паки с Hugging Face: `owner/name@revision` (beta); взаимоисключающе с `DECISION_CHECKPOINT_DIR` | — (локальные паки) |
 | `DECISION_PACK_CACHE` | кэш скачанных паков | `~/.cache/decision-cascade/packs` |
+| `DECISION_QUESTION_ROUTER` | роутер парафраз имени вопроса: `off`/`exact`/`embedding` | `off` |
+| `DECISION_QUESTION_ROUTER_THRESHOLD` | порог косинуса для `embedding` | `0.9` |
 | `DECISION_CASCADE_EXPLORE` | доля исследовательских эскалаций: решения, которые политика оставила бы локально, уходят наружу ради честной оценки `q` (0–1) | `0` |
 | `DECISION_CASCADE_EXPLORE_SEED` | зерно генератора исследовательских эскалаций | — (случайное) |
 | `DECISION_VISION_MODEL_ID` | CLIP/SigLIP для локальных `images` | — (без vision) |
@@ -510,7 +516,7 @@ curl -s -X POST http://127.0.0.1:8000/v1/feedback -H 'Content-Type: application/
 #                    "retrained": false, "remote_accuracy": 0.9577, ...}]}
 ```
 
-`retrained = false` — модель не переобучается, меняется только оценка качества внешней модели; новое `q` сразу применяется к следующим решениям. `W` — это сколько наблюдений нужно, чтобы сдвинуть оценку: 50 (по умолчанию) — поток фидбэка меняет политику за десятки ответов, пара случайных — нет. Счётчики ответов сохраняются в журнале `DECISION_FEEDBACK_PATH` и поднимаются при старте, поэтому рестарт не откатывает `q` к срезу, снятому при развёртывании. А вот журнал отпечатков выданных решений живёт в памяти процесса: фидбэк по эскалациям действует в пределах жизни процесса, и после рестарта новые отпечатки начинают копиться заново.
+`retrained = false` — модель не переобучается, меняется только оценка качества внешней модели; новое `q` сразу применяется к следующим решениям. `W` — это сколько наблюдений нужно, чтобы сдвинуть оценку: 50 (по умолчанию) — поток фидбэка меняет политику за десятки ответов, пара случайных — нет. Счётчики ответов сохраняются в журнале `DECISION_FEEDBACK_PATH` и поднимаются при старте, поэтому рестарт не откатывает `q` к срезу, снятому при развёртывании. Журнал можно держать в SQLite: `DECISION_FEEDBACK_BACKEND=sqlite` включает WAL, дедуп одинаковых событий и ретенцию; JSONL остаётся дефолтом, старый файл автоматически не мигрирует и остаётся архивом. А вот журнал отпечатков выданных решений живёт в памяти процесса: фидбэк по эскалациям действует в пределах жизни процесса, и после рестарта новые отпечатки начинают копиться заново.
 
 **Смещение оценки `q`.** Фидбэк приходит по ответам, которые ушли наружу, то есть по трудным случаям; если трудность коррелирует с качеством внешней модели, `q` оценивается по смещённой выборке, порог уезжает и цикл замыкается. Симуляция (`python -m eval.feedback.run`) показывает, что без исследования оценка уходит на 21 п.п., случайная подвыборка без весов не спасает, а исследовательские эскалации с IPS-весами при 5% возвращают оценку в ±0.005 и снижают потерю полезности с 0.068 до 0.017. Включается `DECISION_CASCADE_EXPLORE=0.05` (по умолчанию 0 — поведение не меняется); замер, ограничения и как это устроено — [`docs/exploration.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/exploration.md).
 
@@ -621,7 +627,9 @@ ss -ltn | grep ':8000 ' || echo "порт 8000 свободен"
 - `POST /v1/systemone` — стандартный протокол Jev/SystemOne, совместимый с Clef/Clef-Flash/Perplexity Decider (поле `model`, ответы в `answers`, `usage`, необязательные `images`/`videos`);
 - `POST /v1/feedback` — обратная связь: размеченные примеры решений или `items` по `decision_id`, которые сервис применяет для подстройки под новый вопрос;
 - `DELETE /v1/decisions/{decision_id}` — удалить запись аудит-журнала;
-- `GET /v1/stats` — агрегаты процесса: решения, отказы, маршруты, фидбэк, кэш паков;
+- `GET /v1/stats` — агрегаты процесса: решения, отказы, маршруты, фидбэк, кэш паков, статус калибровки и дрейф (accuracy/ECE) по вопросам;
+- `GET /v1/questions` — каталог вопросов из паков: имя, тип, подпись, паки, число примеров, ECE и гейт; без `state` и путей;
+- `POST /decisions` с `explain=true` — вероятности вариантов, ближайшие размеченные примеры (метка, расстояние) и калибровка; без `state` и текстов примеров;
 - `GET /health` — liveness: процесс жив и отвечает; зависимости не проверяются;
 - `GET /ready` — readiness: энкодер загружен, головы читаемы (при `DECISION_UNTRAINED=refuse` — есть хотя бы один пак); у каскада недоступный fallback виден как `degraded`, но инстанс остаётся готовым. `503`, пока сервис не готов, — для балансировщиков и systemd;
 - `GET /info` — конфигурация сервиса: бэкенд, модальности, устройство и статус загруженных голов (`trained`, `source`);
@@ -1068,11 +1076,11 @@ uv build --wheel && scripts/smoke_wheel.sh          # smoke установлен
 sudo bash deploy/ubuntu/install.sh      # Ubuntu — apt, venv, systemd-юнит
 sudo bash deploy/centos/install.sh      # CentOS/RHEL — dnf, venv, systemd-юнит
 sudo bash deploy/upgrade.sh /opt/decision-model   # обновление с авто-откатом
-sudo bash deploy/backup.sh /opt/decision-model    # .env + паки + risk.json
+sudo bash deploy/backup.sh /opt/decision-model    # .env + паки + risk.json + data
 systemctl status decision-api@api.service
 ```
 
-Обе сборки используют общий `deploy/lib/common.sh`: детект дистрибутива по `/etc/os-release`, установка пакетов, `ensure_venv`, рендер юнита `decision-api@.service` под фактический каталог и пользователя (uvicorn, порт 8080, автозапуск, graceful shutdown по `SIGTERM`). Установщик разворачивает закоммиченное состояние в `/opt/decision-model` (`DECISION_INSTALL_DIR`) и создаёт системного пользователя `decision` (`DECISION_SERVICE_USER`).
+Обе сборки используют общий `deploy/lib/common.sh`: детект дистрибутива по `/etc/os-release`, установка пакетов, `ensure_venv`, рендер юнита `decision-api@.service` под фактический каталог и пользователя (uvicorn, порт 8080, автозапуск, graceful shutdown по `SIGTERM`). Установщик разворачивает закоммиченное состояние в `/opt/decision-model` (`DECISION_INSTALL_DIR`) и создаёт системного пользователя `decision` (`DECISION_SERVICE_USER`). Юнит включает systemd-hardening (`NoNewPrivileges`, `ProtectSystem=strict`, `ProtectHome`, `ReadWritePaths`, `MemoryMax`), а сервис никогда не работает под `root`.
 
 Обновление, откат и состав бэкапа — [`docs/deploy.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/deploy.md). Типовые ошибки (`UNTRAINED_HEADS`, `MODALITY_NOT_SUPPORTED`, `/ready` 503) — [`docs/troubleshooting.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/troubleshooting.md).
 
@@ -1104,11 +1112,11 @@ eval/           — калибровка (calibration/, вкл. selective-мет
                   (latency/), датасеты (datasets/, вкл. публичные AG News и
                   RouterBench), офлайн-бенчмарк (benchmark/), отчёт
                   untrained-vs-trained (report/), сравнение каскадов (risk/),
-                  перенос вариантов выбора (option_transfer/) и
+                  перенос вариантов выбора (option_transfer/), tool-routing (tool_routing/) и
                   конкурентов (competitors/)
 deploy/         — Ubuntu/CentOS + systemd
 docs/           — методика бенчмарков (competitor-benchmark.md, routerbench.md,
-                  risk-aware-cascade.md, option-scoring.md)
+                  risk-aware-cascade.md, option-scoring.md, tool-routing.md)
 examples/       — готовые примеры (см. examples/README.md: quickstart, батчи,
                   SystemOne, каскады, vision, интеграции, эксплуатация, игры)
 tests/          — pytest-набор (856 тестов + opt-in GPU/модель)

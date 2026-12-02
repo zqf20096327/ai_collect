@@ -20,7 +20,9 @@
   <a href="https://glama.ai/mcp/servers/hatchlight/hatchlight"><img src="https://glama.ai/mcp/servers/hatchlight/hatchlight/badges/score.svg" alt="Hatchlight MCP server on Glama"></a>
 </p>
 
-![Hatchlight: one prompt sent to SDXL Turbo and Stable Diffusion XL on this computer, both pictures forming side by side, each with its time (the wait is sped up 7×, as the video says)](.github/assets/compare.gif)
+![Hatchlight: one prompt sent to SDXL Turbo, FLUX.1 schnell and Z-Image Turbo on this computer: each waits as an egg, cracks as it is made, and opens on its picture](.github/assets/compare.gif)
+
+_Three local models on one RTX 4070 SUPER, in 5.8, 19.5 and 16.4 seconds. The waits are sped up 6×; the eggs hatch at their own speed._
 
 Make pictures and videos with many AI models, side by side. Run them on your
 own graphics card for free, or use the services you already pay for with your
@@ -29,9 +31,10 @@ own keys. Open source, no account, no telemetry.
 - **Compare models side by side.** One prompt goes to several models, and each
   result shows its time and cost.
 - **Learn which model you prefer.** Pick the best result of a comparison,
-  blind if you like, and Hatchlight ranks the models by your picks, with the
-  median time and cost on your computer. Share the ranking as an image or
-  Markdown.
+  blind if you like, in the app or with `hatchlight rank`, and Hatchlight ranks
+  the models by your picks, with the median time and cost on your computer.
+  Your favourite, or the model you set with `hatchlight prefer`, is used when
+  you name none. Share the ranking as an image or Markdown.
 - **Saved characters and styles.** Keep a character's pictures, LoRAs and
   words, or a style, and use them by name in the app, the chat, the terminal
   and other apps.
@@ -79,7 +82,8 @@ or depth map, and through fal it makes the map from any photo. Models that
 follow given pictures, such as FLUX.2 klein, keep the person from a
 reference in new scenes.
 
-**Your own styles.** Load LoRAs and your own SDXL or SD 1.5 checkpoints, or
+**Your own styles.** Load LoRAs for SDXL, SD 1.5, FLUX.1, FLUX.2 klein 4B and
+Z-Image, and your own SDXL or SD 1.5 checkpoints, or
 train an SDXL LoRA from your pictures: Hatchlight writes the captions, shows
 sample pictures while it learns, and lets you keep an earlier step. Already
 have models in ComfyUI, AUTOMATIC1111, Forge, Forge Neo, SwarmUI or Stability Matrix? Point
@@ -99,12 +103,12 @@ shows the same session with every setting. It asks before anything paid and
 keeps to a spend limit. Write in your own language: each model gets the prompt
 in the words it understands, and **Improve prompt** turns a short idea into a
 detailed one. The language models that do this on your computer are chosen
-in **Settings**, as cards to install: Qwen3 4B writes, and Qwen2.5-VL or
+in **Settings**, as a list to install from: Qwen3 4B writes, and Qwen2.5-VL or
 Qwen3-VL (4B or 8B) look at pictures.
 
-![Hatchlight: a chat with the assistant, showing three takes of a fox in the snow from three models on this computer](.github/assets/chat.webp)
+![Hatchlight: a chat with the assistant, where the assistant on this computer compares three takes of a fox in the snow and says which it recommends](.github/assets/chat.webp)
 
-![The Advanced view: next-prompt settings on the left, results per model in the middle, the chosen picture on the right](.github/assets/advanced.webp)
+![The Advanced view: one prompt, three models side by side, and the chosen picture with what to do next](.github/assets/advanced.webp)
 
 **A gallery.** Every result is saved on your computer with the prompt and
 settings that made it, and you can search it.
@@ -172,7 +176,8 @@ bun run start
 
 This opens `http://localhost:4096`. `bun run start --help` lists the options.
 Keys can also come from the environment: `FAL_KEY`, `OPENAI_API_KEY`,
-`GEMINI_API_KEY`, `REPLICATE_API_TOKEN`, `OPENROUTER_API_KEY`.
+`GEMINI_API_KEY`, `REPLICATE_API_TOKEN`, `OPENROUTER_API_KEY`. Export them,
+or save them in the app: the desktop app does not read a `.env` file.
 
 **As a server** for the people of your home or a small team, on a home
 server or NAS with an NVIDIA card: run the Docker image, with accounts and a
@@ -186,13 +191,16 @@ Claude Code or Claude Desktop, use your models. With [Bun](https://bun.sh)
 installed:
 
 ```sh
+bunx hatchlight setup   # a model, keys, agents and a first picture, step by step
 bunx hatchlight generate "a lighthouse at dusk" -m local/sdxl-turbo -o out/
 claude mcp add hatchlight -- bunx hatchlight mcp
 ```
 
-In the app, **Settings > Use with AI agents** connects Claude Desktop for you.
+In the app, **Settings > AI agents** connects Claude Desktop, Claude
+Code, Cursor and Codex, or shows what to run or paste, as it does for VS Code.
 [Command line and agents](docs/command-line.md) covers every command, setting
-up from the terminal, and spending limits for agents.
+up from the terminal, using a server with accounts, and spending limits for
+agents.
 
 `hatchlight check ast_… --like ast_…` and the agents' `check_consistency`
 tool score how much a picture shows the same character as earlier ones, and

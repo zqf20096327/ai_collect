@@ -58,20 +58,20 @@ git clone https://github.com/nocobase/NocoCRM.git
 cd NocoCRM
 pnpm install
 pnpm nocobase config init --dialect sqlite
-pnpm dev
+APP_SAMPLE_DATA=true pnpm dev
 ```
+
+`APP_SAMPLE_DATA=true` adds the sample data on the first start: a sales team with customers, deals, tasks, approvals, mail and conversations, in the installation's default language: Simplified Chinese when that language is Chinese, English otherwise. It is added once, and later starts leave it as it is; start without it when you start for real, on a new database.
+
+The default language is English. To make it Simplified Chinese, set `i18n.defaultLocale: zh-CN` in `config.yml` before the first start; putting `APP_DEFAULT_LOCALE=zh-CN` before the command does the same for that start only. Each person can also switch their own language in the account menu.
 
 ### 2. Sign in
 
 Open the `Local:` address `pnpm dev` prints, normally `http://127.0.0.1:13000/main/`, and sign in as `nocobase` with the password `admin123`.
 
-### 3. Import the demo data
+### 3. Set up an AI model
 
-The banner at the top offers it, or open **Settings → Demo data**. It brings a sales team with customers, deals, tasks, approvals, mail and conversations; remove it there when you start for real.
-
-### 4. Set up an AI model
-
-Add a model service with its key on **Agent team → Models**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen. The assistant and the agents need it; everything else works without it.
+Add a model service with its key in **Settings → AI → Model services**, such as DeepSeek, OpenAI, Claude, Gemini or Qwen. The assistant and the agents need it; everything else works without it.
 
 The [guide](docs/guide.md) covers the first steps, the demo accounts, roles, configuration (AI, mail, WhatsApp, databases), deployment and development.
 

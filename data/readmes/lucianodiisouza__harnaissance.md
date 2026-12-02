@@ -1,0 +1,311 @@
+# Harnaissance
+
+**harness + renaissance.** An open source, self-hosted orchestrator for coding agents, in the spirit of Coolify: one command installs it on a VPS or runs it locally. A planner splits work into tasks and dispatches them to workers that run Claude Code, Codex and friends in isolated git worktrees. Every task has an executable definition of done, context is packed to save tokens, and memory lives outside the worker.
+
+This repo starts from a hand-written seed. From here on, the seed builds the rest of Harnaissance.
+
+## Status: the seed (`harn run`)
+
+```sh
+harn run "add a --max-attempts flag to harn run"
+```
+
+What it does:
+
+1. Creates a git worktree for the task on a new branch, `harn/<slug>`, under `.harn/worktrees/`.
+2. Packs a small context: the repo's rules file (`AGENTS.md`, `CLAUDE.md`, `INDEX.md` or `index.md`), a generated map of the repository (updated for the task's worktree and capped at 32 KiB), plus any file named in the task.
+3. Runs the official Claude Code CLI in the worktree: `claude -p --output-format json --append-system-prompt <context>`.
+4. Runs the checks from `harn.toml` (by default `cargo build`, `cargo clippy -- -D warnings`, `cargo test`).
+5. If a check fails, sends the agent only the compressed errors (not the whole log), resuming the same session, up to `max_attempts` (default 3).
+6. Commits each verified step on the task branch and prints attempts, tokens and cost read from Claude's JSON.
+7. Logs every run as JSONL in `.harn/runs/`, the seed of an evaluation suite.
+
+The result stays on the branch for you to review and merge. A failed run leaves its last changes uncommitted in the worktree.
+
+Not yet here, on purpose: queue, planner, VPS mode.
+
+## Requirements
+
+- Rust (stable) and git.
+- [Claude Code](https://docs.claude.com/en/docs/claude-code) installed and logged in by you (`claude auth login`). harn only starts the `claude` binary; it never reads, stores or forwards your Claude credentials, and does not use the Agent SDK.
+
+## Install and run
+
+```sh
+cargo install --git https://github.com/lucianodiisouza/harnaissance harn
+cd your-repo
+harn run "fix the failing test in src/parser.rs"
+```
+
+Or from a checkout: `cargo run -- run "task"`.
+
+`--max-attempts <N>` (at least 1) overrides `max_attempts` from `harn.toml` for a single run.
+
+`--base <REV>` starts the task branch from `<REV>` instead of `HEAD`. `REV` is resolved with `git rev-parse`, so any commit, branch or tag works; an unknown revision fails before a worktree is created.
+
+## `harn.toml`
+
+Optional, at the repo root. Defaults shown:
+
+```toml
+checks = ["cargo build", "cargo clippy -- -D warnings", "cargo test"]
+fixes = ["cargo fmt"]   # run before the checks on every attempt; failures ignored
+max_attempts = 3
+
+[agent]
+command = "claude"
+# model = "sonnet"
+permission_mode = "acceptEdits"
+allowed_tools = ["Bash(cargo *)", "Bash(git status *)", "Bash(git diff *)"]
+sandbox = false # see below
+extra_args = []
+keep_env = []   # see below
+```
+
+Checks run with `sh -c` inside the worktree and stop at the first failure. Any command works, so non-Rust repos just list their own (`npm test`, `make check`…).
+
+Rules you allow from a card's blocked-command list go to `.harn/allow.toml` (same shape: `[agent] allowed_tools`, `[agents.<name>] allowed_tools`), a local file that is not committed and is added to the lists in harn.toml.
+
+With `sandbox = true` the agent's shell runs in Claude Code's sandbox, passed with `--settings`: writes only in the card's worktree and the cargo and npm caches, network only to crates.io, registry.npmjs.org, github.com and api.anthropic.com. Sandboxed commands run without an `allowed_tools` rule, so chained commands (`cd web && npx tsc | tail`) work too. The built-in reviewer and planner never use it, since they only read. When the sandbox cannot start (macOS needs `sandbox-exec`, Linux `bwrap` and `socat`), the card says so and the agent runs with `allowed_tools` alone.
+
+`permission_mode = "auto"` lets Claude Code's classifier decide each action instead of a list of rules; it works headless with `claude -p`. A refused call shows on the card with the classifier's reason, and allowing its rule lets it through next time. Models without the classifier (haiku) start in `default` instead, and the card says so.
+
+When `harn` itself runs inside a Claude Code session (`CLAUDECODE` is set), it removes `CLAUDECODE` and every `CLAUDE_*` variable from the agent's environment, so `claude` starts the way it does in your terminal instead of inheriting the parent session's ids, messaging socket or bare mode. `ANTHROPIC_*` is left alone. List any `CLAUDE_*` you need to keep in `keep_env`.
+
+## Run log
+
+Each run writes `.harn/runs/<unix-ms>-<slug>.jsonl` with `run_start`, one `attempt` per try (agent usage and cost, each check's result and compressed errors, commit) and `run_end` (the summary). `.harn/` is added to `.git/info/exclude`, so it never shows up in `git status`.
+
+Each attempt's agent result also carries `tools` (every tool call the agent made, with the model turn that made it, a one-line detail and whether it failed) and `turns` (one entry per model turn, with its token usage and how many tool calls it made), so you can see where turns and tokens go. The run's summary prints a `tools:` line with call counts by name, most used first.
+
+## `harn eval`
+
+```sh
+harn eval
+```
+
+Replays a versioned suite of tasks through `harn run` and reports attempts, tokens and cost per case, so changes to harn can be measured against a fixed baseline. The suite defaults to `evals/suite.toml` (override with `--suite <PATH>`):
+
+```toml
+[[case]]
+name = "max-attempts-flag"        # unique, used in output
+base = "05061bf"                  # revision the case starts from
+task = "Add a --max-attempts ..." # the task text
+# checks = ["cargo test"]         # optional; overrides harn.toml's checks for this case
+```
+
+`--case <NAME>` (repeatable) runs only the named cases. `--max-attempts <N>` works as in `harn run`. `--keep` leaves each case's worktree and branch in place instead of removing them when the case finishes.
+
+Each case writes one line to `.harn/evals/<unix-ms>.jsonl`; the command exits 1 if any case did not pass.
+
+## `harn index`
+
+```sh
+harn index
+```
+
+Builds or updates a hash index of the repository at `.harn/index.json`: for every tracked file plus untracked, non-ignored file (skipping binaries and files over 1 MiB), the git blob hash, size, line count and a list of symbols found by simple line-based patterns (Rust, TypeScript/JavaScript, Python, Go). Updating is incremental — a file whose hash hasn't changed since the last run keeps its stored entry instead of being re-read.
+
+It also renders a compact markdown map from that index to `.harn/index.md`, one line per file (path, line count and symbols, test helpers under `mod tests` dropped, capped at 40 symbols). `harn run` regenerates this map for the task's worktree before the first attempt and includes it in the context pack right after the rules files, so the agent stops exploring the repo with `cat`, `ls` and `grep` to find things the map already shows.
+
+## Board (`harn serve` + `web/`)
+
+The web app is where you organize and run the work. `harn serve` manages several projects (git repositories); each has its own kanban board, and an "All projects" board shows every card together.
+
+**Adding a project** starts from the git repositories harn finds in the usual code folders (`~/code`, `~/dev`, `~/Developer`, `~/projects`, `~/Documents/projects` and the like, two levels deep), most recently touched first. Search them, browse folders, paste a path, or drop a folder from the Finder; a dropped folder is matched by name, since browsers don't hand over its path. Picking one looks inside before anything is written: the stacks it can check (Rust, Node, Python and Go, at the root or one folder down, with the package manager from the lockfile), the rules files agents will read (`AGENTS.md`, `CLAUDE.md`, `INDEX.md`), and the number of files. Without a `harn.toml` it proposes one with those checks, which you edit before adding; a repository's own `harn.toml` is kept as it is. Adding writes it and builds the repository map (`.harn/index.md`), so the first card doesn't wait for it. No model is called.
+
+| Column | What happens |
+|---|---|
+| Backlog | Drafts. Edit, reorder, nothing runs. |
+| Ready | The queue. A worker takes cards by priority, then from the top, up to `maxParallel` agents at once across all projects (Settings, default 2). |
+| Running | `harn run` on the card's title and details. The card shows the agent's latest action; open it for the live feed. |
+| Review | Checks passed. Open the card for the diff, then Merge (into the branch checked out in the repo) or Discard back to the backlog. |
+| Failed | Out of attempts, agent error, or the server stopped. Edit and Retry, or Discard. |
+| Done | Merged. |
+
+Drag cards between Backlog and Ready and within them; the other moves happen on their own or through the card's buttons. Each project also has a Config tab (its `harn.toml`) and an Evals tab.
+
+**Keeping track of the team.** Every card has a number that never changes (`#12`, or `WEB-12` with `[board] prefix = "WEB"` in `harn.toml`, also set in Config), shown on the card and used in its link (`#/p/<project>/t/12`). A card has a priority, P0 (urgent) to P3 (low), P2 by default: Ready and autopilot's Backlog planning go by priority first, then by the board's order, and a card dragged among cards of another priority takes theirs. A card can be an **epic**: it never runs and is not planned, it groups the cards whose parent it is (the planner's split-off cards stay under their card, so epic > task > subtask), shows how many are done, and moves to Done with its last card. The bar above the board searches by text or number, filters by priority, agent and epic, sorts by priority, newest or recently updated, and groups each column by epic. The **Team** view shows each agent and its load, what is running with its latest step, what comes next in Ready, what waits for you in Review, what failed, and each epic's progress.
+
+Each card is a conversation. It holds your messages, the planner's spec, a summary of each run, the reviewer's comments and every status change, and shows what the agent is doing while it runs. What you type goes to whoever holds the card:
+
+| Column | Your message |
+|---|---|
+| Backlog | Goes to the planner, which rewrites the card. |
+| Ready | Is added to the card's details. |
+| Review | Is a change request: the agent continues on the same branch. |
+| Failed | Tells the agent what to fix, on the same branch. |
+
+On a phone the board shows one column at a time, and a card opens full screen.
+
+Each project also has a **Chat** tab: conversations with harn about that board. It sees every card (what is running and its latest action, what failed and why, what it cost) and reads the repository, read-only. Ask what is going on, or describe work and it writes the cards. It can create, edit, queue and plan cards; it cannot merge, discard or delete, and it never edits code. Conversations are kept in `.harn/chat/`, and a reply resumes the same `claude` session.
+
+```sh
+cargo run -q -- serve            # API + worker on 127.0.0.1:7778
+cd web && npm install && npm run dev   # board on http://localhost:7777
+```
+
+Or build the web app once and let harn serve it: `cd web && npm run build`, then `harn serve --web web/dist` and open http://127.0.0.1:7778.
+
+Projects live in `~/.harn/projects.json` (`HARN_HOME` overrides). Each project's cards are JSON files in its own `.harn/board/` (with one `.chat.jsonl` per card), never committed.
+
+**Pause, update and restart** (Settings → Server, and Pause on the board): Pause stops the worker from starting new cards while running ones finish, and stays paused across restarts. When harn runs from its own source checkout (`target/debug/harn` or `target/release/harn`), Update and restart pulls (fast-forward only), builds harn with the same profile, rebuilds the web app when `--web` is that checkout's `web/dist` (running `npm ci` when its packages changed), then restarts in place with the same arguments once no agent, planner or chat reply is working. New cards wait meanwhile. If a step fails, the server keeps running and Settings shows the error. Restart does only the last step.
+
+## Autopilot and limits
+
+By default every card stops at a person twice: someone queues it, and someone merges it. A project can hand both to harn:
+
+```toml
+max_cost_usd = 3          # stop a card once its runs cost this much (0: no cap)
+
+[autopilot]
+queue = true              # cards the planner wrote, and their subtasks, go straight to Ready
+plan = true               # when Ready runs dry, plan the next Backlog card by priority (one at a time; needs queue; never an epic)
+land = "merge"            # merge a card on its own once checks pass and the reviewer approves
+
+[review]
+enabled = true            # required by land = "merge": harn merges only what the reviewer approved
+
+[agent]
+timeout_minutes = 45      # stop one agent call after this long (0: never)
+idle_minutes = 10         # stop it when it prints nothing for this long: stuck
+```
+
+With `plan = true` the Backlog is the to-do list: whenever a worker slot is free and Ready is empty, the planner takes the top Backlog card that nobody touched yet (no runs, no error, not split off another card), one card at a time across all projects, and queues it. Planning keeps pace with the work instead of planning everything up front, so reorder the Backlog to set the priority. A card the planner fails on keeps its error and is skipped; write to it to plan it again.
+
+`land = "merge"` merges into the branch checked out in the repository. To review the night's work in the morning, check out an integration branch (say `harn/integration`) before you leave and merge that one yourself.
+
+Limits that keep it safe to leave running:
+
+- **Budget for 24 hours** (Settings): once agents spent this much across all projects, no new card starts until older spending rolls off. Running cards finish. Spending is recorded in `~/.harn/spend.jsonl`.
+- **Usage limits**: when the `claude` CLI reports the plan's usage or rate limit, the card goes back to Ready (it was not its fault) and the worker starts nothing until the reset, or backs off 15, 30, then 60 minutes when the reset time is unknown. The board shows the pause and a Resume now button.
+- **Restarts**: on autopilot, a card that was running when the server stopped goes back to Ready; otherwise it goes to Failed for a person to look at.
+
+The board shows an Autopilot chip on projects that have it, and whatever is holding the worker back.
+
+## Running `harn serve` as a service
+
+```sh
+harn service install    # start now, and on every login/boot; restarts on crash
+harn service uninstall  # stop it and remove the unit
+```
+
+On macOS this writes `~/Library/LaunchAgents/com.harnaissance.harn.plist` (`RunAtLoad` and `KeepAlive` both true) and loads it with `launchctl`. Check it with:
+
+```sh
+launchctl list | grep harn
+```
+
+On Linux this writes a systemd **user** unit at `~/.config/systemd/user/harn.service` (`Restart=on-failure`) and enables it with `systemctl --user`. Check it with:
+
+```sh
+systemctl --user status harn
+```
+
+Either way `harn serve`'s output goes to `~/.harn/serve.log` (override the data directory with `HARN_HOME`, which moves the log with it); on Linux you can also use `journalctl --user -u harn`. `harn service install` uses whichever `harn` binary is currently running and a `PATH` wide enough to find `claude` (your shell's `PATH` plus the common install locations), so install it by running the same `harn` you use from the terminal. `harn service uninstall` stops the process and removes the unit file; it leaves `~/.harn` and your projects untouched.
+
+## VPS mode: Docker Compose and Postgres
+
+For a hosted `harn serve` on a VPS, `Registry` (projects, settings, spend — everything else in `~/.harn`) can live in Postgres instead of flat files: set `DATABASE_URL` and it connects there, creating its tables itself (`CREATE TABLE IF NOT EXISTS`) on every connection. Unset, it behaves exactly as described above, local files under `HARN_HOME`. Per-project boards and chat (`harn.toml`, `.harn/board/`, `.harn/chat/`) always stay on the filesystem next to each repository — only the cross-project registry moves.
+
+The schema is also kept as a plain file, `packaging/postgres/schema.sql`, for applying by hand or for tools that expect a migration file:
+
+```sh
+psql "$DATABASE_URL" -f packaging/postgres/schema.sql
+```
+
+### Running with Docker Compose
+
+```sh
+docker compose up -d --build
+```
+
+This builds the web app and `harn` (`Dockerfile`), and starts two services (`docker-compose.yml`):
+
+- `postgres`: Postgres 16, with a named volume (`harn-postgres`) so projects/settings/spend survive a restart.
+- `harn`: `harn serve --web /app/web/dist`, on `0.0.0.0:7778` (published to the host as `7778:7778`), with `DATABASE_URL` already pointing at the `postgres` service and `HARN_HOME=/data` (a second named volume, `harn-data`, for the local `paused` flag and logs).
+
+Open `http://<vps-address>:7778` for the board. Before anything can run, Claude Code itself needs to be logged in **inside the container** — `harn` only starts the `claude` CLI it finds, same as a local install:
+
+```sh
+docker compose run --rm harn claude auth login
+```
+
+`docker-compose.yml` bind-mounts `~/.claude` into the container so that login persists across restarts without repeating it.
+
+The worker also needs to reach the git repositories it manages. Bind-mount the folder holding them (`HARN_PROJECTS_DIR`, default `./projects`, mounted at `/projects`) — one mount for a folder of repos, or add more mounts for repositories that live elsewhere — then add each one from the board's "Add project" dialog using its path *inside the container* (e.g. `/projects/my-app`), not the path on the host.
+
+Environment variables the `harn` service reads:
+
+| Variable | Default (in `docker-compose.yml`) | Purpose |
+|---|---|---|
+| `DATABASE_URL` | `postgres://harn:harn@postgres:5432/harn` | Selects the Postgres registry backend. |
+| `HARN_HOME` | `/data` | Where the local `paused` flag and `serve.log` live. |
+| `HARN_PROJECTS_DIR` | `./projects` (host) | Folder bind-mounted at `/projects`, holding the repositories to register. |
+
+Change the Postgres credentials and `DATABASE_URL` together if you edit `docker-compose.yml`; the default `harn`/`harn` pair is meant for a VPS where the database is not reachable from outside the Compose network.
+
+### Testing the Postgres backend
+
+`crates/harn/src/projects.rs` mirrors its three `Registry` unit tests against Postgres, `#[ignore]`d so a plain `cargo test` never needs a database. Run them against a real one with:
+
+```sh
+docker run --rm -d --name harn-test-pg -p 55432:5432 -e POSTGRES_PASSWORD=harn -e POSTGRES_DB=harn postgres:16-alpine
+DATABASE_URL=postgres://postgres:harn@localhost:55432/harn cargo test -p harn --lib projects:: -- --ignored
+docker stop harn-test-pg
+```
+
+Each test truncates the registry's tables first, so the same database can be reused between runs.
+
+## Agents
+
+A card can be given a role. Roles are profiles in `harn.toml`; each one changes what the agent gets and may do, not how it talks:
+
+```toml
+[agents.web]
+description = "Frontend: React, the design tokens"
+prompt = "Use the tokens in web/src/styles.css; no new colors."
+skills = ["docs/web.md"]          # files added to its context
+checks = ["cd web && npx tsc --noEmit"]
+paths = ["web/**"]                # auto-picked when a card names a file under here
+model = "sonnet"
+
+[review]
+enabled = true                    # a reviewer reads the diff after the checks pass
+max_rounds = 1
+```
+
+A profile can also set its own environment variables, which override the
+same-named ones from `[agent.env]`. This is the supported way to route a
+profile's tasks through a different Anthropic-compatible provider or tier,
+such as a cheap OpenRouter-routed model for low-stakes work, without harn
+knowing anything about the provider:
+
+```toml
+[agents.cheap]
+description = "Cheap tasks, routed through OpenRouter"
+model = "openrouter/some-cheap-model"
+
+[agents.cheap.env]
+ANTHROPIC_BASE_URL = "https://openrouter.ai/api/v1"
+ANTHROPIC_AUTH_TOKEN = "sk-or-..."
+```
+
+Two roles are built in:
+
+- **planner**: "Plan with planner" on a Backlog card. It reads the repo (read-only), rewrites the card as a spec with a done criterion, picks a role, and splits big requests into subtasks.
+- **reviewer**: with `[review] enabled`, after the checks pass it reads the diff and approves or sends comments back to the implementer, up to `max_rounds`. Its verdict shows on the card in Review.
+
+From Review you can also send the card back with a comment; the agent continues on the same branch. On the command line: `harn run --agent web "task"`.
+
+## Development
+
+```sh
+cargo fmt --check && cargo build && cargo clippy --all-targets -- -D warnings && cargo test
+```
+
+Commits are small: one logical change each, every one building and passing tests.
+
+## License
+
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), at your option.

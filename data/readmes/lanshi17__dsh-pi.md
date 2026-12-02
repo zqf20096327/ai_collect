@@ -1,670 +1,390 @@
 # dsh-pi
 
-An oh-my-pi-styled terminal UI and host extension for
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), built on
-[dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI)'s rendering shell.
+The original [oh-my-pi](https://omp.sh) terminal and command-line interface
+for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
+`dsh-pi` runs `omp` for the editor, display and CLI. DSH still runs the agent,
+selects the model, executes tools under its own policies, and saves sessions.
 
-`dsh-pi` is a Pi-profile, oh-my-pi working style, and model toolset for DeepSeek
-Harness. It does not modify your existing `dsh-tui` profile. It composes
-dsh-TUI as the terminal renderer and adds the omp visual shell plus the dsh-pi
-capabilities, including durable rules and agent-curated memory. On screen the
-profile brands itself **DeepSeek Harness** (the full DSH name); the package,
-profile id, and `/pi` commands stay `dsh-pi`.
-
-| Surface | What you get |
-| --- | --- |
-| **omp theme** | `omp` (dark, default) and `omp-paper` (light), full-key runtime themes taken from oh-my-pi's palette; the violet `pi` / `pi-paper` pair and the high-contrast `pi-contrast` / `pi-paper-contrast` pair stay selectable. |
-| **Brand (omp shell)** | The DeepSeek Harness welcome card: the pink→violet→cyan gradient block mark beside the two-line `DeepSeek Harness` wordmark, the version and a rotating tip, straight composer rules and the one-row omp status bar. |
-| **omp welcome** | No dsh-TUI launchpad; `dsh --profile dsh-pi` opens directly on the omp welcome card and an empty transcript. |
-| **omp transcript** | Full-width padded user bands, plain markdown assistant text, and dsh-TUI's native tool cards (header args, output, diffs, folds) on the omp tool surfaces. |
-| **Pi Hub** | A side panel listing the live activity line, subagents, background jobs, pending attention, and the session goal/todo progress. |
-| **Pi stats** | A full-screen dashboard with mode, model/effort, workspace/branch, tokens, context occupancy/breakdown, backend cost, last-turn outcome/usage/retries/duration, compaction progress, agents/jobs, goal/budget and todos. |
-| **Pi settings** | A `dsh-pi` page in `/settings` with host and TUI sections. |
-| **Working style** | A terse, evidence-first system-prompt section derived from omp's house style. |
-| **Magic keywords** | `ultrathink`, `chillax`, `orchestrate`, `workflowz`, and `jevify` inject hidden per-turn notices, like oh-my-pi; the ones that need a capability are tool-gated. |
-| **Durable rules** | Project and user rules in the system prompt; `/pi rule`, `/pi rule --remove`, and the `pi_rule` tool. |
-| **Curated memory** | Project and user memory the agent saves across sessions; `<dsh-pi-memory>` prompt section, `/pi memory`, and the `pi_memory` tool. |
-| **Skills** | `pi-workflow`, plus adapted `system-prompts`, `semantic-compression`, and `tool-prompt-optimization` skills; `/pi skills` lists the bundled set and the host's discovered catalog. |
-| **`/pi` command** | Status, diagnostics, rule and memory management, Pi Hub access, persona display, skill inventory, and the review/commit/handoff workflows. |
-| **`/pi` completion** | Structured subcommand rows in the slash menu, with Chinese descriptions. |
-| **Pi stats scene** | A full-screen, read-only session dashboard (`/pi stats`): model, effort, workspace/branch, tokens, context, cost, last turn (outcome/usage/retries/duration), agents/jobs, goal and todos. |
-| **Pi workflows** | `/pi review`, `/pi commit`, and `/pi handoff` queue one structured user turn each, so the normal tools and approval policy do the work. |
-| **Subagent controls** | `/pi-agents list`, `send`, and `interrupt` give a human the Agent Hub actions the panel API cannot: roster, steer, cancel. |
-| **Prompt commands** | Markdown files in `.dsh-pi/commands` and `~/.dsh-pi/commands` become `/pi-<name>` commands that queue their expanded template as the next user turn. |
-| **`pi_rule` tool** | The model can add, list, remove, or clear rules without a human command. |
-| **`dsh-pi doctor`** | Checks node, dsh, the profile bundles, the dsh-TUI version, the brand patch, package files, dependencies, the build, and the plugin link. |
-
-The visual language follows oh-my-pi (omp): near-black page, amber accent,
-blue borders, the gradient block mark and the two-line `DeepSeek Harness`
-wordmark, a tip under the lockup, the native rich tool cards on the omp
-surfaces, padded user bands, and a one-row status bar that
-packs model · effort, folder, branch, tokens, cost and context occupancy. The
-earendil-works/pi violet palette remains available as `pi` / `pi-paper`. The
-terminal engine, transcript, editor, sessions and backend stay dsh-TUI's; the
-omp shell is applied by `scripts/patch-dsh-tui.mjs` to the installed package.
-
-## 中文速览
-
-`dsh-pi` 是一个基于 dsh-TUI 渲染外壳、按 oh-my-pi（omp）视觉复刻的 TUI，
-拥有独立的 `dsh-pi` profile，不会改你现有的 `dsh-tui` profile。默认使用 omp
-的琥珀强调色、蓝边框、渐变方块标志 + 两行「DeepSeek Harness」字标、带轮换
-提示的居中欢迎卡、尖角工具卡、全宽用户消息带，以及单行 model/effort、目录、
-分支、tokens、cost、context 状态栏；另有 Pi Hub（含 goal/todo 进度）、可实时编辑的
-`/settings` 页、`/pi` 子命令补全，以及 oh-my-pi 风格的人格、规则、技能、
-`ultrathink`/`chillax`/`orchestrate`/`workflowz`/`jevify` 魔法关键词、`pi_rule`
-与 `pi_memory` 工具，以及跨会话的规则和记忆。`dsh-pi doctor` 可一键
-检查安装状态。
+The DSH plugin also provides durable rules, curated memory, bundled skills,
+magic keywords, prompt commands and the `/pi` control surface. The previous
+in-tree interface remains available as `dsh-pi legacy`.
 
 ## Install
 
-Requirements: Node `^22.19 || >=24`, DSH `>=0.2.0-rc.1 <0.3.0`, and a terminal.
+Requirements: Node `^22.19 || >=24`, DSH `>=0.2.2-rc.5 <0.3.0`, `pnpm` for
+profile installation, and [OMP](https://omp.sh) on `PATH` (verified with
+OMP 19.4.0). See [npm](https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi)
+for the latest release. `DSH_PI_OMP` and `DSH_PI_DSH` can point to other
+executables.
 
 ```sh
-cd /mnt/data/Projects/OpenSource/Admin/dsh-pi
-pnpm install
-pnpm build
-```
-
-Create the `dsh-pi` TUI profile and install both bundles:
-`dsh-TUI` (the renderer/app) and this package (the omp visual shell plus
-dsh-pi capabilities):
-
-```sh
-dsh-pi setup
-```
-
-`setup` installs dependencies and builds the package when either is missing,
-then runs both `dsh plugin` commands:
-
-```sh
-pnpm install
-pnpm build
-dsh plugin --profile dsh-pi add @deepseek-harness-tui/dsh-tui
-dsh plugin --profile dsh-pi add .
-```
-
-If `~/.dsh/profiles/dsh-pi` already exists from another app (for example a Web
-profile), remove it first or use a new profile name; a profile should not
-compose both a Web app and the TUI app.
-
-Check the result before launching:
-
-```sh
-dsh-pi doctor
-```
-
-It prints one PASS/WARN/FAIL line per check — node, dsh, profile, dsh-TUI
-version, brand patch, package files, dependencies, build, and plugin link —
-plus INFO rows for the user rule and memory paths, and exits non-zero on a
-failure. `dsh-pi doctor --json` emits the same checks as one
-JSON object for CI. `dsh-pi --version` prints the package version; `dsh-pi
---help` lists the launcher commands.
-
-Start with the launcher. It applies the omp brand patch, then sets
-`DSH_TUI_BRAND=pi` for this process only. The brand maps to `omp`/`omp-paper`,
-and a `/theme` choice still wins on the next launch:
-
-```sh
+npm install -g pnpm@11 @deepseek-ai/dsh @deepseek-harness-pi/dsh-pi
 dsh-pi
 ```
 
-The launcher is `bin/dsh-pi`, a Node entry (not a shell script) so npm's
-Windows shim and the POSIX bin behave the same. When the package is linked
-globally it installs a `dsh-pi` bin, and this checkout also has it linked at
-`~/.local/bin/dsh-pi`. Any argument the launcher does not own is passed through
-to the profile app (`dsh-pi --resume <session>`).
+The first launch creates `$DSH_HOME/profiles/dsh-pi` (`~/.dsh/profiles/dsh-pi`
+by default) from `@deepseek-ai/dsh-base` and this bundle. `dsh-pi setup` does
+this explicitly; `dsh-pi doctor` checks both runtimes and the profile.
 
-`dsh --profile dsh-pi` also gets the omp brand: the package's `postinstall`
-applies the patch once, and the patched dsh-TUI defaults the DSH backend to the
-`pi` brand. If a dsh-TUI reinstall replaces the patch, run the launcher once or
-`node scripts/patch-dsh-tui.mjs` again. `node scripts/patch-dsh-tui.mjs --check`
-reports the patch state without writing.
-
-First run:
-
-```text
-/pi rule Run the failing test before editing the implementation
-/pi rule --remove 1
-/pi doctor
-/pi hub
-ultrathink check the migration for failure modes before editing
-```
-
-The startup screen matches omp's empty TUI: the gradient mark and the two-line
-`DeepSeek Harness` wordmark, the version and a rotating tip, a blank composer
-between straight rules, and the one-row model/path/branch/tokens/cost/context
-status bar. There is no `π` footer cell in omp parity mode.
-
-
-## Startup screen
-
-```text
-                             ████████████
-                                ██  ██
-                                ██  ██       DeepSeek
-                                ▒▒  ██       Harness
-                                    ██       v0.10.0
-
-        Tip: Press ctrl+o for the full startup help; / opens every command.
-
-  ────────────────────────────────────────────────────────────────────────────────
-
-  ────────────────────────────────────────────────────────────────────────────────
-  ⬢ model · max > 📁 /path/to/project > ⑂ main      🪙 26k  2.6%/1.0M (auto)
-```
-
-## What follows oh-my-pi
-
-- **Palette**: omp dark (amber accent, blue borders, near-black page) and omp
-  light, both full-key runtime themes; the violet Pi pair and two high-contrast
-  variants remain selectable.
-- **Brand**: the pink→violet→cyan gradient block mark beside the two-line
-  `DeepSeek Harness` wordmark, with the version and a rotating tip; the
-  terminal title uses `✦ DeepSeek Harness`. No giant `DEEPSEEK` / `HARNESS`
-  splash and no dsh-TUI launchpad.
-- **Composer**: straight full-width rules instead of the rounded dsh-TUI input
-  card; session/effort/expand glyphs are hidden in omp mode.
-- **Footer**: one omp status bar — model and effort on the left; folder, branch,
-  token total, cost and context occupancy on the right.
-- **Transcript**: user turns are full-width warm bands with one row of padding;
-  tool cards keep dsh-TUI's rich renderer (header args, output, diffs, folds)
-  over the omp tool surfaces.
-- **Pi Hub**: a plugin side panel over dsh-TUI's existing subagent/job snapshot,
-  extended with the host's live activity line (`⏵ read src/index.ts · 4 tools`),
-  the live goal, and todo progress. Live rows sort first; long
-  rosters fold to eight rows each, todos to five, and section rules separate the
-  goal, todo, agent and job blocks, and its footer names the live rule and
-  memory counts plus the `/agents` dashboard hint (both counts share one
-  short-TTL cache, invalidated by command and directory changes). The panel windows long content and scrolls with ↑/↓,
-  PgUp/PgDn, Home/End, or the mouse wheel.
-- **Settings**: a dedicated `dsh-pi` tab; host fields and TUI fields live in two
-  namespaces so each row owns its config. Every field on the page is a live
-  DSH volatile setting, with English labels and Chinese translations, grouped
-  under inline Prompt / Magic keywords / Rule files headers.
-- **Completion**: `/pi ` lists its subcommands in the slash menu with Chinese
-  descriptions, driven by dsh-TUI's command-tree service.
-- **Voice**: the working-style prompt section and `pi-workflow` skill carry the
-  evidence-first, terse omp voice; `ultrathink` / `chillax` add per-turn depth
-  control without polluting the transcript.
-
-dsh-TUI's transcript, editor, model picker, sessions, and keybindings remain
-the engine. The omp shell (welcome card, no launchpad, straight composer rules,
-one-row status bar, tool cards, user band) is a version-guarded text patch over
-the installed dsh-TUI 0.20.x package; it does not fork the renderer.
-
-## Brand patch
-
-`scripts/patch-dsh-tui.mjs` adds the omp shell to the **installed** dsh-TUI
-package in the `dsh-pi` profile (`~/.dsh/profiles/dsh-pi/node_modules/...`):
-
-- adds the `pi` value to the brand setting and pairs it with `omp` / `omp-paper`;
-- defaults the DSH backend's auto brand to Pi (the internal brand id), so direct
-  profile launches match the launcher;
-- replaces the launchpad with the omp welcome card: the gradient mark, the
-  two-line `DeepSeek Harness` wordmark, `v…` and a rotating tip;
-- replaces the rounded composer with straight rules and hides dsh-TUI's
-  session/effort/expand glyphs in omp mode;
-- replaces the segmented status line with the one-row omp status bar, and pads
-  the user band.
-
-The script is idempotent, runs as `postinstall`, runs before every `dsh-pi`
-launch, and refuses to patch a dsh-TUI version other than `0.20.x` (it then
-leaves the TUI running with the stock launchpad). After a dsh-TUI update, run
-it again:
+Already installed? Upgrade the launcher and confirm the installed version:
 
 ```sh
-node scripts/patch-dsh-tui.mjs
+npm install -g @deepseek-harness-pi/dsh-pi@latest
+dsh-pi --version
 ```
 
-The patch only touches that profile's installed package; your existing
-`dsh-tui` profile and its node_modules are not changed.
+### Credentials
 
-## Copy & paste
+Starting with `0.12.1`, if the selected DeepSeek API route has no key, the OMP
+terminal shows setup instructions before you send a prompt. Enter `/login`
+to view the DSH instructions instead of opening OMP's account picker. For the
+default route, set `DEEPSEEK_API_KEY` in the launch environment, or run `dsh web`
+and save the key on the **Models** page. If you configured a different
+credential reference for the route, use the variable named in the terminal.
+Restart `dsh-pi` after setup. Never paste credentials into the chat.
 
-Pi-style clipboard behavior in the fullscreen TUI:
+## Use the OMP frontend
 
-- drag-select text and release to copy it; the same path works while the
-  transcript is scrolled (the selection keeps the rows that scrolled off the
-  viewport), and the highlight stays until Esc/typing clears it;
-- `Ctrl+C` copies the active mouse/input selection instead of clearing it;
-- `Ctrl+X` copies the active selection, or the last assistant message when
-  there is no selection;
-- `Ctrl+V` / `Alt+V` pastes text, file paths, or images (the terminal-native
-  bracketed paste remains available with `Ctrl+Shift+V`);
-- writes go to OSC 52 and the platform clipboard (`wl-copy`, `xclip`, `xsel`,
-  PowerShell, `pbcopy`/`osascript`), including tmux passthrough, so copy/paste
-  works across terminal windows and SSH sessions without a GUI clipboard.
+```sh
+dsh-pi                                 # original OMP interactive terminal
+dsh-pi -p 'Summarize this repository'    # one-shot answer on stdout
+git diff | dsh-pi -p                    # prompt from stdin
+dsh-pi --mode json 'Explain this module' # OMP newline-delimited events
+dsh-pi --resume <dsh-session-id>         # continue a DSH session
+dsh-pi legacy                           # previous in-tree interface
+```
 
-With `fullscreen: false`, mouse selection is left to the terminal emulator's
-native scrollback and clipboard.
+In the terminal, type `/` to browse both terminal commands and commands from
+the active DSH profile. Enter runs the selected command; Tab inserts it so
+you can add arguments. `/help` shows the common actions. `/model` opens the
+DSH route picker (arrow keys move the highlight, Enter commits it) and
+`/model [provider/]model` selects a route directly; both switch the route the
+next model request uses. `/providers` checks the active route, registered
+providers and whether the DeepSeek API key was configured at launch. None of
+them calls a model. `/models` keeps working for scripts and habit, but it is a
+hidden compatibility alias of `/model` and is never offered by completion.
+Use `/login` for credential setup. If the launcher reports an incompatible DSH version,
+install `@deepseek-ai/dsh@0.2.2-rc.5` and confirm that `dsh --version` uses it.
 
-## Commands
+In the OMP terminal, `/dsh-session` shows the DSH session ID and
+`/pi status` or `/plan` runs the DSH command directly. `/dsh /` still browses
+only DSH commands, and `/dsh /pi status` still works in the terminal and CLI. `/dsh /login`
+is equivalent to `/login` for the DSH credential instructions. Use DSH profile
+configuration for providers, credentials and permissions; `/model` can only
+switch between the routes that profile advertises. OMP does not save a second
+conversation.
+Start `dsh-pi` again for a fresh session, or pass `--resume` with the DSH
+ID to reopen it in its saved workspace; `/dsh-session` shows recent history
+on a resumed session. Running `dsh --profile dsh-pi` still uses the legacy row.
+Tool status, approval prompts and questions come from DSH. Text and reasoning are
+shown when DSH commits a model step, so discarded attempts never appear as
+part of the answer. Print and JSON mode cannot answer interactive prompts.
 
-| Command | Behavior |
+## In-tree terminal (`dsh-pi legacy`)
+
+| Surface | What you get |
 | --- | --- |
-| `/pi` | Status: files, counts, magic keywords, enabled surfaces. |
-| `/pi config` | Show the effective host-row and TUI-row settings. |
-| `/pi context` | Show injected persona/rule/memory/skill sizes, prompt-section count, prompt commands, and live keyword gating. |
-| `/pi reload` | Re-read `.dsh-pi/commands` + user commands and refresh the discovered skill catalog. |
-| `/pi rules` | List project and user rules with indices (max 50 per scope), plus prompt-budget and unreadable-file notes. |
-| `/pi rule <text>` | Append a project rule. |
-| `/pi rule --user <text>` | Append a user rule. |
-| `/pi rule --remove <n>` | Delete rule n (`--user` for the user file). |
-| `/pi rule --edit <n> <text>` | Replace rule n (`--user` for the user file). |
-| `/pi clear [project\|user\|all]` | Remove rules from one scope, or both. |
-| `/pi memory` | Memory status: counts, paths and prompt budget. |
-| `/pi memory list [project\|user]` | List entries newest first with per-scope indices. |
-| `/pi memory add [--user] <text>` | Append one memory entry (secrets redacted). |
-| `/pi memory search [--user] <query>` | Case-insensitive search; every whitespace-separated term must match. |
-| `/pi memory remove <n> [--user]` | Delete entry n (newest-first index). |
-| `/pi memory edit <n> [--user] <text>` | Replace entry n, keeping its timestamp. |
-| `/pi memory clear [project\|user\|all]` | Remove entries from one scope, or both. |
-| `/pi memory export [project\|user\|all] [path]` | Write a portable Markdown snapshot (default `.dsh-pi/memory-export.md`). |
-| `/pi memory import <path> [--user]` | Merge a snapshot (Markdown or native JSONL/JSON array), deduplicating and preserving timestamps. |
-| `/pi review [target]` | Queue a prioritized P0–P3 code review of the working tree or a target; a clean tree with no target is refused. |
-| `/pi commit [--execute] [note]` | Queue an atomic-commit plan; `--execute` applies it; a clean tree is refused. |
-| `/pi handoff [note]` | Queue writing `.dsh-pi/handoff.md` for the next agent. |
-| `/pi-agents` | List the recursive subagent roster with activity, mode and depth; `list --live` shows only running children. |
-| `/pi-agents send <name\|id> <text>` | Steer a worker; starts an idle one. |
-| `/pi-agents interrupt <name\|id>` | Cancel a worker's current run under ancestor authority. |
-| `/pi-agents interrupt --all` | Cancel every running child and report the count. |
-| `/pi-agents show <name\|id>` | Print one roster row in detail (id, path, label, mode, activity, depth, children). |
-| `/pi hub` | Open the Pi Hub panel. |
-| `/pi stats` | Open the full-screen Pi session dashboard. |
-| `/pi skills` | List the four bundled skills, how many registered, and the discovered host catalog with provider/source labels. |
-| `/pi skills <name>` | Show one skill's description, source, path, invocation policy, and bundled marker. |
-| `/pi persona` | Print the effective working style and its source. |
-| `/pi keywords` | List the magic keywords and whether their delegation tools are visible. |
-| `/pi doctor` | Diagnose node, dsh, the running profile/bundles, the installed dsh-TUI and Pi patch, the TUI services and registered contributions, skill registration, and the rule and memory files. |
-| `/pi help` | Usage. |
+| Transcript | Markdown responses, reasoning blocks, padded user turns, and tool cards following each tool's `presentCall` / `presentResult` intent (terminal, diff and generic cards). A landed compaction checkpoint adds one dim marker where the model stopped seeing the history instead of erasing it. |
+| Screen | Fullscreen by default: the terminal owns the alternate screen for the session (oh-my-pi's `fullscreen` screen mode), so the transcript viewport takes the whole window and the shell's scrollback stays untouched; on exit the conversation is written back into scrollback. `fullscreen: false` in the `tui` row keeps the inline mode, where frames stay in the terminal's own history. |
+| Editor | Multiline editing with history, `@file` completion over the session workspace, slash-command and `/skill:` completion, hint-driven argument completion (`/pi ` including nested `/pi memory`/`/pi rule` arguments, `/details `, `/goal `, `/plan `, `/permission` presets, `/find --role` values, `/save` flags), and bracketed paste. Submitting while the agent runs steers the turn; `Ctrl+C` or `Esc` cancels it, and `Ctrl+C` on an idle prompt clears the buffer together with any open completion list. |
+| Scrolling | The wheel (three lines per notch), `PgUp`/`PgDn` (single-line input, or whenever the view is already scrolled), `Ctrl+Home`/`Ctrl+End` (top/bottom) or `/scroll up|down|top|bottom` review older transcript rows in a pinned window; the editor and footer stay put, an indicator shows how many rows remain below, and submitting a prompt returns to the live bottom. Fullscreen owns the alternate screen, which has no scrollback of its own, so the app enables mouse reporting and routes the wheel itself; most terminals keep text selection on `Shift`+drag. Arrow keys stay with prompt history. |
+| Status line | Turn phase, elapsed time, running step total and the steering queue above the editor; the footer packs model · effort, cwd, git branch, tokens, cache-hit rate and context occupancy. |
+| Model picker | `/model` lists the advisory `ctx.llm` catalog with a filter box; `Tab` completes a known `provider/model` route from the same cached catalog; `Shift+Tab` cycles the focused model's advertised reasoning efforts. A new session starts on the host's stored default (`agent-default-model`), and selecting a route persists it as that default, so a restart keeps it. |
+| Sessions | `/resume` scans persisted sessions in the current workspace or across workspaces, using the projection cache when the profile mounts it. `Ctrl+P` opens a preview of the highlighted session's last messages (each row stamped with its local `MM-DD HH:MM` time); `PgUp`/`PgDn` page further back, `Ctrl+E` returns to the newest messages, `Ctrl+R` forces a fresh read, the heading shows the visible range (and the workspace in all-workspaces scope), and previews are cached (15 s TTL, 10 sessions) while the picker is open. `/new` starts a fresh conversation in the same workspace in-process: the app creates the agent/session through the same factory the loop uses at boot, checkpoints the conversation it is leaving, swaps the mounted transcript to the new one, and the previous conversation stays in `/resume`. A session that is still live in this process (the boot conversation, or one a previous `/new` left behind) is adopted in place instead of restarting. Hidden aliases are listed at the bottom of `/help`: `/search`, `/hist`, `/cls`; `/hotkeys` shows every keybinding. `/title <text>` pins a session title. |
+| Questions | `ask_user_question` renders inline between the transcript and the editor with numbered options, descriptions and paging. |
+| History | `/history [query]` or `Ctrl+P` opens a searchable list of submitted prompts, seeded from the session log and `.dsh-pi/history.jsonl` (redacted, capped at 100); `Enter` inserts the full prompt into the editor (including original line breaks), and `r` runs the selected prompt immediately. New prompts append asynchronously, so a read-only workspace never blocks a submission. `/history --clear` asks for confirmation and removes the persisted file; Row numbers are positions in the full history, so a filtered view still agrees with `/history --delete <n>`; `--delete` removes that entry from both the picker and disk, and `d`/Delete removes the selected row inside the panel. |
+| Search | `/find [--role you\|assistant\|tool\|result] [text]` (or `Ctrl+F`) scans prompts, assistant replies, tool calls and tool results, then opens a scrollable match list with turn numbers, occurrence counts (`×N`), one-line snippets and underlined hits (`↑`/`↓`, `PgUp`/`PgDn`, `Home`/`End`, `Esc`). With no argument it opens a search box; the editor draft is preserved. Matches are selectable: `Enter` opens that turn through `/view`, scrolls to the hit and underlines the matched text (whole-line fallback when the phrase wraps). |
+| Turn view | `/view <turn>` rebuilds the transcript around one past turn (with a `viewing turn N` banner and `/view all` to return live); live output stays out of the frozen view until it is closed. Inspection commands (`/scroll`, `/theme`, `/details`, `/find`, `/save`, `/status`, `/title`, `/help`, `/model`) keep the view; prompts and workflow commands return live. |
+| Diagnostics | `/status` opens a scrollable point-in-time panel (summary fields, system prompt, registered tools); `/status print` appends the same text to the transcript; `/details` cycles tool-card and reasoning visibility. |
+| Tool cards | `/tool [all\|running\|ok\|failed\|hidden] [query]` (or `Ctrl+T` for all) opens a selectable card list grouped under `— turn N —` headers, showing each card's title, running/ok/failed status and (for failures) a one-line cause; the panel title summarizes total/running/failed/hidden counts; a query filters titles, tool names and failure causes (prefix `title:`, `name:`, `error:` or `turn:` narrows the field; `turn:` matches exactly and rejects non-numeric values), and a bare word searches all three. `Enter` expands/collapses the selected card in place (a hidden card reopens expanded), `h` hides/restores it, and the panel stays open for more actions; a title that differs from the tool name is shown as `title [name]`; `Esc` closes. It does not change the global `/details` mode. |
+| Clipboard | `/copy [n\|code [n\|lang]]` sends the nth newest settled assistant reply, the nth newest fenced code block, or the newest block of a language through OSC 52, so copying works over SSH when the client terminal supports clipboard writes. |
+| Save | `/save [--turn <n> \| --view] [--json \| --json-doc] [--code[:<n>\|<lang>]] [--force] [path]` writes the complete session, one turn, or the turn currently open through `/view` as Markdown, raw JSONL (`--json`) or one JSON document (`--json-doc`), independent of `/clear`; the default goes to a new `.dsh-pi/exports/<session>-<time>.*` file; explicit paths support `~/`, directories are rejected and an existing file asks for confirmation (`--force` skips the prompt). Tab completes the path argument. |
+| Plan mode | DSH's `dsh-plan-mode` owns the mode: `/plan [message]` enters it, `/plan off` leaves, and `exit_plan_mode` presents the plan for approval through the question panel. The terminal shows a strip above the prompt, and `/status`, Pi Hub and Pi stats report the mode. |
+| LSP | The model-callable `lsp` tool: hover, definition, references and published diagnostics from a language server started per workspace/language and reused; servers come from `~/.dsh-pi/lsp.json` over built-in defaults, never from the repository. |
+| DAP | The model-callable `dap` tool: launch a configured adapter, set breakpoints, continue/step, inspect threads/stack/scopes/variables and evaluate; one session per workspace and adapter, disposed on unload. |
+| Security | `/security plan\|scan [scanner]\|list\|show [id]` runs local scanners, normalizes their JSON into one finding shape, stores each run under `.dsh-pi/security/` and renders severity-ordered findings; scanner commands come from `~/.dsh-pi/security.json`. |
+| Browser | The model-callable `browser` tool: open an http(s) URL in a local Chrome over CDP, snapshot the title/URL/visible text, click, type, evaluate JavaScript and capture a PNG; one session per process, closed on unload. |
+| Collab | `/collab view\|status\|stop` starts a loopback-only HTTP server and prints a tokenized link; viewers watch the rendered transcript over Server-Sent Events. Read-only by construction: no inbound prompt, steer or approval path. `/join [<url>]` checks that a shared link is reachable and is a dsh-pi viewer, then opens it in the browser (bare shows the local link). |
+| Pi Hub | `/pi hub` overlays the roster of live agents, background jobs, the durable goal and the current plan. |
+| Pi stats | `/pi stats` overlays the session dashboard: model and effort, workspace and branch, token buckets and cache-hit rate, context occupancy, event/turn/step/tool counters, created/last times, goal and plan. |
+| Welcome | The oh-my-pi welcome card: a 12×5 gradient block mark beside the two-line DeepSeek Harness wordmark, the version and one rotating tip (a configured `welcome` line stands in until a session title exists). |
+| Colors | The default `omp` palette pins oh-my-pi's accent and status hues (dark and light); `ansi` follows the terminal's own 16 colors; `nord`, `solarized` and `gruvbox` are named palettes with dark/light variants. Body text stays the terminal's foreground. `/theme` opens a picker with the current flavor preselected (`/theme <flavor>` selects directly), `/color #rrggbb` overrides the accent for the session, and the profile's `theme.palette` keeps a choice across launches. |
 
-Model-callable `pi_rule`:
+Feature-by-feature parity with the community `dsh-TUI` terminal is tracked in
+[`docs/PARITY-DSH-TUI.md`](docs/PARITY-DSH-TUI.md) with phases and host-owned gaps.
+oh-my-pi parity is tracked in [`docs/PARITY.md`](docs/PARITY.md) with a
+one-page snapshot in [`docs/PARITY-STATUS.md`](docs/PARITY-STATUS.md), and the
+completion plan for every remaining oh-my-pi surface is
+[`docs/OMP-PARITY-PLAN.md`](docs/OMP-PARITY-PLAN.md).
 
-| Action | Arguments | Effect |
-| --- | --- | --- |
-| `add` | `text`, `scope: project\|user` | Append one rule; duplicates are a no-op. |
-| `list` | — | Return the current rules with per-scope indices. |
-| `remove` | `index`, `scope: project\|user` | Delete one rule by its 1-based index. |
-| `edit` | `index`, `text`, `scope: project\|user` | Replace one rule by its 1-based index. |
-| `clear` | `scope: project\|user\|all` | Remove rules from one or both files. |
+The front door is a port of DeepSeek Harness's former official terminal
+application; see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-Model-callable `pi_memory`:
+## In-tree terminal commands
 
-| Action | Arguments | Effect |
-| --- | --- | --- |
-| `add` | `text`, `scope: project\|user` | Append one entry; identical text is a no-op. |
-| `list` | `scope?: project\|user` | Return entries newest first with per-scope indices. |
-| `search` | `query`, `scope?` | Case-insensitive text filter. |
-| `remove` | `index`, `scope` | Delete one entry by its newest-first index. |
-| `edit` | `index`, `text`, `scope` | Replace one entry, keeping its capture timestamp. |
-| `clear` | `scope: project\|user\|all` | Remove entries from one or both files. |
+| Command | Meaning |
+| --- | --- |
+| `/help [command\|text]` | List every registered command, grouped by Terminal, dsh-pi, Skills and Host; `/help <command>` describes one command, and `/help <text>` searches names, descriptions and argument hints. |
+| `/model [model\|provider/model]` | Open the model picker, or select directly; Tab completes advertised routes. |
+| `/new` | Start a new conversation in this workspace without leaving the terminal: a fresh agent/session is created in-process, the current one is checkpointed and stays resumable, and the transcript swaps to the new conversation. |
+| `/fork [title]` | Copy this conversation into a new session (seeded from the turn-closed log, `parentSession` recorded) and switch to it in-process; the source stays resumable. |
+| `/rewind [turn]` | Fork the log up to just before a chosen turn and switch to it; with no argument, lists the rewindable turns. The current session is untouched. |
+| `/tree` | Show this session's lineage — ancestors, the current session, and its forks — in a scrollable panel. |
+| `/resume` | Pick a persisted session to resume; `Ctrl+P` previews its last messages. Enter reopens the chosen session in its own workspace: the launcher restarts the app there and the transcript comes back with its model route. |
+| `/pin [id]`, `/unpin [id]` | Keep a session at the top of `/resume` (the current session when no id is given); pinned rows carry a `★` marker, and `Alt+P` toggles the highlighted row inside the picker. Stored in `~/.dsh-pi/pins.json`. |
+| `/title [text]` | Show the session title, or pin a new one for this session. |
+| `/rename <text>` | Alias of `/title` for the dsh-TUI habit; empty prints the current title. |
+| `/save [--turn <n> \| --view] [--json \| --json-doc] [--code[:<n>\|<lang>]] [--force] [path]` | Write the full session, one turn, the current `/view` turn as Markdown, JSONL or JSON, or a code block with `--code[:<n>|<lang>]` (default under `.dsh-pi/exports/`, code files include the language in the name; existing explicit paths prompt for confirmation; `--force` skips it); Tab completes paths. |
+| `/export [path]` | Save this session as Markdown (alias of `/save`). |
+| `/copy [n\|code [n\|lang]]` | Copy an assistant reply or code block (by position or language) via OSC 52. |
+| `/dump` | Copy the whole transcript as Markdown via OSC 52 (reports lines, bytes and any size truncation). |
+| `/open [link\|url]` | Open the newest http(s) link this session mentioned in the browser; non-http schemes are refused. |
+| `/local [name]` | Edit a Markdown file under `.dsh-pi/` in `$VISUAL`/`$EDITOR` (a missing name opens a picker; naming a new file creates it). The TUI hands the terminal over and repaints on return; the command requires an idle agent. |
+| `/status [panel\|print]` | Open a scrollable diagnostics panel, or append the same fields/prompt/tools to the transcript with `print`. |
+| `/details [collapsed\|expanded\|hidden] [reasoning on\|off]` | Cycle global tool-card and reasoning visibility. |
+| `/tool [all\|running\|ok\|failed\|hidden] [query]` | Filter/query tool cards (`name:`, `title:`, `error:`, `turn:` prefixes) and pick one to expand/collapse (`Ctrl+T` opens all). |
+| `/history [--clear\|--delete <n>\|<query>]` | Search/insert a previous prompt (`Ctrl+P`); `--delete <n>` removes one record, `--clear` removes the persisted file after confirmation. |
+| `/find [--role <role>] [text]` | Search this session's transcript, optionally only one speaker bucket; no argument opens a search box prefilled with the last query. `Ctrl+F` does the same, and `Enter` on a match opens its turn. |
+| `/theme [omp\|ansi\|nord\|solarized\|gruvbox]` | Open a palette picker, or switch directly for this session. |
+| `/color [#rrggbb\|reset]` | Override the accent color for this session (read at paint time, so the repaint is instant), or reset it to the active flavor. |
+| `/tokens` | Show this session's token usage (input/output, cache read/write and hit rate) and context occupancy. |
+| `/context` | Open the context panel: window occupancy, the provider/estimate anchor, system-vs-conversation composition, cache and session totals, and the six heaviest surface messages with a one-line preview. |
+| `/git [status\|diff [--staged] [path]\|log [n]]` | Read-only repository panel: branch and divergence, staged/unstaged/untracked entries, a stat plus tone-colored patch, or the recent log. Never stages, discards or commits. |
+| `/commit [message]` | Stage everything and create one commit after confirmation; without a message the current route drafts a Conventional Commit subject from the diff (no push, no changelog edits). |
+| `/todo` | Show the agent's current todo list (the latest `todo/write` snapshot of this turn; the host resets it at each turn boundary): counts plus one line per entry. Read-only; the model owns the list. |
+| `/changelog [full\|last [N]]` | Show this package's release entries: the last release by default, the last N, or the whole changelog, rendered in a panel. |
+| `/wt` (alias `/worktree`) `[list\|add [branch]\|switch <target>\|remove <target>]` | Managed git worktrees: create one on a new branch under `~/.dsh-pi/worktrees/`, list them, move the session into one through the launcher handoff, or remove one after confirmation (git refuses a dirty worktree). Uncommitted changes stay in the source checkout. |
+| `/trace` | Open the tail of this session's event log — seq, local time, event type — in a scrollable panel. |
+| `/tips` | Print the rotating keyboard and workflow tips. |
+| `/recap` | Queue a bounded recap turn over the conversation so far (decisions, files, checks, next step). |
+| `/btw <question>` | Ask the current model a side question outside the transcript: one tool-free `ctx.llm.stream()` call carrying a bounded conversation tail, answered in a panel with its token usage. |
+| `/retry` | Re-queue the prompt that started the last failed turn (`error` or `interrupted`); completed, cancelled, blocked and token-limited turns are refused with the reason. |
+| `/init` | Queue a turn that reads the workspace and writes or merges `AGENTS.md`. |
+| `/agents` | Open the Pi Hub: live agent roster, background jobs, goal and plan. |
+| `/jobs` | List this session's background jobs with status, progress and failure detail. |
+| `/timeline [turn]` | Open the turn index (number, time, prompt); `Enter` opens that turn via `/view`, or pass a turn number to jump directly. |
+| `/panel [on\|off]` | Toggle the right-hand session panel (`Ctrl+B`): model, cwd, tokens, cache, context, goal and jobs beside the transcript. |
+| `/agentview` | Open the session picker across all workspaces (`Tab` narrows to this one). |
+| `/activity [ohm\|dots\|braille]` | Switch the working-indicator glyph preset; persisted in `~/.dsh-pi/settings.json`. |
+| `/home`, `/workspace` | List workspaces with session counts; resuming a session switches there. |
+| `/add-dir` | Show the resolved sandbox scope (mode, workspace root, extra writable roots). |
+| `/dirs` | List the session workspace and the sandbox's mode, root and extra writable roots. |
+| `/setup` | Readiness checklist: registered provider routes and the selected model, workspace/branch/sandbox, `$VISUAL`/`$EDITOR`, terminal color/hyperlink/image capabilities, command and skill counts, session store and plan mode — with the fix for every missing piece. |
+| `/lang [en\|zh]` | Switch the terminal interface language and save it to `~/.dsh-pi/settings.json`; `/help`, `/setup`, `/settings`, panel names, the `/resume` and model pickers, the find prompt, the question dialog, the command notices (`/collab`, `/security`, `/local`, `/open`, `/save`, `/copy`, `/theme`, `/dump`), `/setup`'s values and next-step hints and short values (on/off, shown/hidden) render in the chosen language, and a Chinese `LANG` selects it on first launch. |
+| `/move <directory>` | Reopen this conversation in another workspace: the target is validated (exists, is a directory, not the current one, `~` expands), the session is checkpointed, and the launcher restarts there. |
+| `/bg [list\|tail <id>\|restart <id>\|stop <id>\|<command>]` | Run a shell command detached with its output appended to `~/.dsh-pi/bg/<id>.log`, list tracked commands, show the last 20 log lines, restart one, or stop one by id; the terminal gets one notice when it exits. |
+| `/collab [view\|status\|stop]` | Loopback HTTP/SSE server with a tokenized read-only viewer link. |
+| `/join [<url>]` | Check a shared collab link (http(s) + viewer markup) and open it in the browser; bare shows the local link. |
+| `/security plan\|scan [scanner]\|list\|show [id]` | Plan, run, list or show local scanner runs (semgrep/trivy); config in `~/.dsh-pi/security.json`. |
+| `/cost` | Estimate this session's spend: sums the logged usage buckets, applies `~/.dsh-pi/pricing.json` (`provider/model` → USD per million tokens) and adds a per-turn breakdown; without an entry it names the missing key instead of guessing. |
+| `/team [on\|off]` | Show the root session's Team mode and durable task board (task id, status, subject, owner), or switch the mode; the agent-team service is mounted by `dsh-base`. |
+| `/balance` | Show the DeepSeek account state and, when signed in, recharge/bonus wallet balances (5 s query bound; failures and timeouts are reported, never guessed). |
+| `/settings` | Toggle fullscreen, exit replay, reasoning, palette, cursor, Vim keybindings and completion notifications; saved to `~/.dsh-pi/settings.json` and re-applied on launch. |
+| `/vim [on\|off]` | Toggle Vim normal/insert handling in the editor (motions, inserts, `dd`/`x`/`D`, counts, `u`); persisted in `~/.dsh-pi/settings.json`. |
+| Markdown | Responses render Mermaid `flowchart`/`graph` blocks as Unicode text diagrams (boxed chains, node/edge lists for branches), `$…$` math as Unicode, and standalone `![alt](path)` images through Kitty/Sixel with a text fallback. |
+| `/provider [add ...]`, `/mcp`, `/plugin`, `/preset`, `/login` | Host status panels: LLM adapters, MCP servers, Loader entries, agent presets, stored credential records (addresses/kinds only). `/provider add <name> --base-url <url> --model <id> [--api <protocol>] [--api-key-env <ENV>] [--display <name>] [--context <n>] [--max-tokens <n>] [--default]` validates the route, confirms it and writes it into the `llm-pi-ai` user settings, so the next request can use it without a restart (`--default` also makes it the new-session default); `/provider remove <name>` unsets it after confirmation (and warns when it was the new-session default). Unmounted services say so. |
+| `/hooks [status\|trust\|untrust]` | `.dsh-pi/hooks.json` shell hooks: show the project/user files and trust state, record the current file hashes, or revoke them. Editing a file requires trusting it again. |
+| `/tools [list\|status\|trust\|untrust\|reload]` | `.dsh-pi/tools/*.js` custom tools: `list` shows every tool the agent can call (`✚` marks custom ones); each module default-exports one tool object (or an array) with `name`, `description`, `parameters`, `output.schema`/`output.render` and `execute`; hash-bound trust, config `customTools`, and `/tools reload` after an edit. |
+| `/marketplace [list\|indexes\|add <url>\|remove <url>\|search <text>\|install <package>\|remove <package>]` | The profile's npm packages: list declared dependencies and bundles, browse the plugin market indexes configured through the experimental market bundle (`search`, `indexes`, `add <url>`, `remove <url>`), or confirm-then-run `dsh plugin --profile dsh-pi add|remove <spec>`. Restart to load a change; install/remove without a catalog, upgrade is not ported. |
+| `/update`, `/migrate`, `/terminal-setup` | Guidance: how to update, import status, and the terminal capabilities this front door expects. |
+| `/effort [id]` | List the current model's reasoning levels, or set one; the choice persists as the default. |
+| `/palette` | Print every color and attribute role with its SGR pair. |
+| `/view [all\|<turn>]` | Show only one past turn; `all` restores the live transcript. |
+| `/scroll [top\|bottom\|up [n]\|down [n]]` | Scroll the transcript; no argument returns to the live bottom. `PgUp`/`PgDn` do the same on a single-line input. |
+| `/clear` | Clear the transcript view. Session history is unchanged, the clear survives later theme/reasoning rebuilds, and `/find` still searches everything. |
+| `/reload` | EXPERIMENTAL (dev): re-read the loader config files and apply the diff; requires an idle agent. |
+| `/exit` | Leave the terminal. |
+| `/q`, `/quit` | Aliases of `/exit`. |
+| `/pi …` | dsh-pi's own control surface (below). |
+| `/pi-<name>` | A Markdown prompt command (below). |
+| `/hotkeys` | Every keyboard shortcut this terminal binds, grouped by editing, transcript, panels and session; `/keys` is its hidden alias. |
+| `/queue <message>` | Queue a message as a follow-up turn instead of steering the running one; the driver runs it when the current turn ends. |
+| `/stats [view\|stop]` | Whole-session summary from the durable log: turns, steps, user/assistant messages, tool calls, elapsed wall time and the token buckets the footer tracks. `view` serves the same numbers as a loopback dashboard page (`stop` ends it). |
+| `/record [start\|stop\|status]` | Toggle an asciinema v2 cast of this screen under `~/.dsh-pi/recordings/`; replay with `asciinema play <file>`. |
+| `/search`, `/hist`, `/cls` | Hidden aliases for `/find`, `/history`, `/clear`. |
 
-Rules:
+### `/pi`
 
-```markdown
-# dsh-pi rules
+`/pi` reports status and manages dsh-pi's durable state:
 
-- Run the failing test before editing the implementation.
-- Never narrate token budgets or effort estimates.
-```
+| Subcommand | Meaning |
+| --- | --- |
+| `/pi` or `/pi status` | Working style, rules, memory, skills, keywords, tools and terminal status. |
+| `/pi config` | Effective configuration. |
+| `/pi context` | The prompt sections dsh-pi injects, with sizes. |
+| `/pi advisor [on\|off\|status]` | Second-model reviewer: reviews each finished turn and injects the review at the next step. |
+| `/pi rules` | List project and user rules, and their budget. |
+| `/pi rule <text>` | Add a rule. |
+| `/pi rule --remove <id>` | Remove a rule. |
+| `/pi clear` | Clear the project rule file. |
+| `/pi memory` | List curated memory entries. |
+| `/pi skills` | Bundled skills plus the host's discovered catalog. |
+| `/pi hub` | Open the Pi Hub overlay. |
+| `/pi stats` | Open the Pi stats overlay. |
+| `/pi persona` | The working-style prompt actually in use. |
+| `/pi keywords` | Magic keyword state and tool-gated availability. |
+| `/pi doctor` | Diagnostics for the host row, profile and package. |
+| `/pi review`, `/pi commit`, `/pi handoff` | Queue one structured user turn for that workflow. |
+| `/pi help` | Full usage. |
 
-| Scope | Default file | Applies to |
-| --- | --- | --- |
-| Project | `<session cwd>/.dsh-pi/rules.md` | The current workspace |
-| User | `~/.dsh-pi/rules.md` | Every session |
+`/pi-agents list|send|interrupt` exposes the Agent Hub actions a terminal alone
+cannot: roster, steer and cancel subagents. Tab completes `/pi` subcommands and
+their own arguments (memory verbs and scopes, rule flags, workflow targets,
+`skills <name>` from the invocable catalog), and completes live subagent names
+after `send`, `show` and `interrupt` (plus `--live` after `list`).
 
-A rule may carry a conditional gate:
+## Working style, rules, memory
 
-```markdown
-- [when: deploy|release] Run the release checklist before tagging.
-```
+- **Working style** — a terse, evidence-first persona section derived from
+  oh-my-pi's house style (`prompts/persona.md`, or `personaText`).
+- **Durable rules** — project `.dsh-pi/rules.md` and user `~/.dsh-pi/rules.md`
+  injected as a dynamic system-prompt section, edited by `/pi rule` or the
+  model's `pi_rule` tool. A bullet starting with `[when: a|b]` is injected as a
+  per-step hidden notice only when the prompt contains one of the terms.
+- **Curated memory** — project and user `memory.jsonl` stores injected as a
+  `<dsh-pi-memory>` section, edited by `/pi memory` and the `pi_memory` tool.
+  Newest-first caps, 500-entry pruning, and secret redaction on write.
 
-Conditional rules stay out of the always-on prompt section. On each step,
-dsh-pi injects a hidden user-attributed notice when the admitted prompt text
-contains one of the `|`-separated terms (case-insensitive, plain substring, no
-regex). This keeps large rulebooks cheap while still surfacing the rule when it
-matters.
+## Skills and magic keywords
 
-The prompt section keeps at most 200 unconditional rules / 24 KB and names the
-number it omitted; `/pi rules` shows 50 per scope (markers included) and notes
-the budget overflow (the file itself is untouched). Writes are atomic and
-preserve comments and prose. AGENTS.md / CLAUDE.md files stay owned by DSH's own
-workspace-instruction loader; dsh-pi rules are a separate, explicit store.
+Bundled skills: `pi-workflow`, `system-prompts`, `semantic-compression` and
+`tool-prompt-optimization`. They merge with the host's discovered catalog, and
+`/pi skills <name>` prints details.
+
+Magic keywords inject a hidden per-turn notice on `agent/pre-step`:
+`ultrathink`, `chillax`, `orchestrate`, `workflowz`, `jevify`. The ones that
+need a capability (`orchestrate`, `workflowz`, `jevify`) are tool-gated;
+`chillax` cancels `ultrathink`. Matching masks code fences, inline code and
+HTML/XML elements, and respects identifier and path boundaries, so a keyword in
+code never triggers a notice.
 
 ## Prompt commands
 
-Drop `<name>.md` into `.dsh-pi/commands` (project) or `~/.dsh-pi/commands`
-(user) and restart to get a `/pi-<name>` command. The file is prompt text, not
-code, so normal tools and approval policy still apply:
-
-```markdown
----
-description: Review a pull request
----
-
-Review $ARGUMENTS. Focus first on $1, then the rest of the diff.
-```
-
-```text
-/pi-review-pr 1428
-/pi-review-pr --staged
-```
-
-- `$ARGUMENTS`, `{{args}}`, and `{{arguments}}` expand to the whole argument
-  string; `$1`…`$9` expand to whitespace-separated positions.
-- Without a placeholder, non-empty arguments are appended as an
-  `Arguments: …` line.
-- The base name must be lowercase letters, digits, `-` or `_` (or set `name:`
-  in frontmatter); the command is always prefixed `pi-`.
-- A project file shadows a user file with the same name. Files are sorted,
-  capped at 32 commands / 64 KB each / 32 KB of body text, and malformed files
-  are skipped with a log line.
-- Discovery runs when the first session starts, using that session's
-  directory; `/pi reload` re-reads both directories after edits (no restart,
-  and the skill catalog is refreshed too).
-
-## Subagents
-
-The Pi Hub can show the roster, but dsh-TUI's panel API is read-only. For the
-Agent Hub actions, use the human command surface:
-
-```text
-/pi-agents
-/pi-agents list --live
-/pi-agents send reviewer narrow the scope to the auth module
-/pi-agents interrupt reviewer
-/pi-agents interrupt --all
-```
-
-`list` walks `ctx.subagents.listDescendants` for this session's tree and shows
-each child's name/path, mode, activity and depth; `list --live` filters to
-running children. `send` resolves a name such as `reviewer/checker` through
-`resolveName` and delivers one text message via `sendMessage`; `interrupt`
-cancels the exact target with ancestor authority, and `interrupt --all`
-cancels every running child in one command.
-A composition without `ctx.subagents` gets a clear error instead of a silent
-no-op.
-
-## Workflows
-
-`/pi review`, `/pi commit`, and `/pi handoff` do not reimplement the work inside
-the command. They queue one structured user turn on the calling agent, so the
-normal tool surface and approval policy still apply and the expanded
-instructions are visible in the transcript:
-
-- `/pi review [target]` — review the working tree, a revision range, or a path;
-  report only verified findings as P0–P3 with `file:line`, then a ship verdict.
-  With no target and a clean tree, the command refuses before spending a turn.
-- `/pi commit [--execute] [note]` — draft atomic commits in dependency order.
-  The default is plan-only; `--execute` applies the plan (never amend, never
-  push). A clean tree or a directory outside any repository is refused; a
-  missing `git` is treated as unknown and queued.
-- `/pi handoff [note]` — write `.dsh-pi/handoff.md` with the objective, state,
-  decisions, verification, remaining work, and the next file or command.
-
-The command result says what was queued; the prompt itself is a normal user
-turn, so it survives resume and can be steered or interrupted like any other
-message. `agent.followup` is required; a read-only headless client gets a clear
-error instead of a silent no-op.
-
-## Context budget
-
-`/pi context` reports what dsh-pi actually contributes to a prompt: persona
-bytes and source, rule/memory entry counts and bytes against their limits, the
-registered bundled/discovered skill counts, the number of prompt sections and
-`/pi-<name>` commands, and which tool-gated magic keywords are ready versus
-gated in the current session.
-
-## Memory
-
-Memory is agent-curated context, separate from rules: rules are constraints a
-human writes; memory is facts and lessons the agent saves across sessions. It
-lives in one JSONL file per scope, so an entry is always one line with a
-timestamp.
-
-| Scope | Default file | Applies to |
-| --- | --- | --- |
-| Project | `<session cwd>/.dsh-pi/memory.jsonl` | The current workspace |
-| User | `~/.dsh-pi/memory.jsonl` | Every session |
-
-```text
-/pi memory add The build uses pnpm workspaces
-/pi memory add --user Prefer terse answers
-/pi memory search pnpm repo
-/pi memory list
-```
-
-`/pi memory export` writes a Markdown snapshot with per-scope sections and
-timestamps; `/pi memory import` merges one back (deduplicating, redacting, and
-keeping original capture times); it also accepts a native JSONL file or a JSON
-array of `{at,text,scope?}` records for migration. A `--user` import targets
-the user store. Markdown text that starts with a bracket keeps it unless the
-bracket parses as a timestamp.
-`/pi memory search` requires every whitespace-separated term (in any order,
-case-insensitive). The prompt section injects the newest entries first, capped
-at 100 entries / 12 KB, and names what it omitted. Entries longer than 1,000 characters are
-rejected and each file keeps at most 500 entries (the oldest is pruned).
-Common secret shapes — private keys, `sk-`/`rk-` and Stripe `sk_live_`/`sk_test_`
-keys, GitHub/GitLab/npm/Hugging Face/PyPI/SendGrid/Slack/Twilio/DigitalOcean
-tokens, Google `AIza`/`ya29.` credentials, webhook secrets, JWTs, AWS access
-keys and Bearer tokens — are redacted before a write and again when a
-hand-edited file is read. The section tells the model memory
-is heuristic: current repository state, user instructions and verified evidence
-win over it.
-
-## Magic keywords
-
-A standalone lowercase prose word opts the turn into a mode without changing
-the visible prompt. dsh-pi reads the step's admitted user messages and appends
-one hidden, user-attributed notice:
-
-| Keyword | Effect |
-| --- | --- |
-| `ultrathink` | Restate the goal, enumerate failure modes, compare approaches, then act; verify before claiming. |
-| `chillax` | Keep reasoning brief and the change minimal; do not widen scope or narrate effort. Cancels `ultrathink` for the turn. |
-| `orchestrate` | Scope the whole task, delegate independent slices to subagent/workflow tools in parallel, verify each phase. Only fires when such a tool is visible. |
-| `workflowz` | Script a deterministic multi-phase workflow with the workflow tool, not ad-hoc calls. Only fires when that tool is visible. |
-| `jevify` | Freeze a question and rubric, judge homogeneous items in one batch, then read only the flagged items. Only fires when a batch or delegation tool is visible. |
-
-`chillax` cancels `ultrathink` when both appear, but `orchestrate`,
-`workflowz`, and `jevify` still apply. Fenced code, inline code spans, and
-HTML/XML sections do not trigger (`ultrathink.ts`, `foo::ultrathink`,
-`ultrathink()`, `<div>chillax</div>` stay ordinary prose). Each keyword can be
-disabled globally or individually in `/settings → dsh-pi`; `/pi keywords`
-shows the live gating.
-The notice is a `notice`-form context message, not a normal user prompt, so it is not attributed to the user's
-transcript row.
+Markdown files in `.dsh-pi/commands/*.md` and `~/.dsh-pi/commands/*.md` become
+`/pi-<name>` commands. `$ARGUMENTS` and `$1`…`$9` expand from the typed
+arguments; project commands shadow user commands with the same name. The
+command queues its expanded template as the next user turn.
 
 ## Configuration
 
-The `/settings` → **dsh-pi** page edits both namespaces. The profile rows also
-accept config directly.
+The `dsh-pi` row in `cordis.patch.yml` accepts:
 
-Host row (`dsh-pi`):
-
-| Key | Default | Effect |
+| Key | Default | Meaning |
 | --- | --- | --- |
-| `persona` | `true` | Inject the working style into the system prompt. |
-| `personaText` | `""` | Override the packaged `prompts/persona.md`. |
+| `persona` | `true` | Inject the working-style prompt section. |
+| `personaText` | packaged | Override the persona text; empty uses `prompts/persona.md`. |
 | `rules` | `true` | Inject project and user rules. |
+| `memory` | `true` | Inject curated memory and register `pi_memory`. |
 | `skills` | `true` | Register the bundled skills. |
-| `memory` | `true` | Inject project and user memory; also gates the `pi_memory` tool. |
-| `commands` | `true` | Register `/pi-<name>` prompt commands from the command dirs. |
-| `magicKeywords` | `true` | Inject magic-keyword notices. |
-| `magicKeywordsUltrathink` | `true` | Recognize `ultrathink`. |
-| `magicKeywordsChillax` | `true` | Recognize `chillax`. |
-| `magicKeywordsOrchestrate` | `true` | Recognize `orchestrate` when a subagent/workflow tool is visible. |
-| `magicKeywordsWorkflowz` | `true` | Recognize `workflowz` when the workflow tool is visible. |
-| `magicKeywordsJevify` | `true` | Recognize `jevify` when `run_code`, `subagent`, or `workflow` is visible. |
-| `projectRulesPath` | `.dsh-pi/rules.md` | Relative to the session directory. |
-| `userRulesPath` | `~/.dsh-pi/rules.md` | A leading `~` expands to `$HOME`. |
-| `projectMemoryPath` | `.dsh-pi/memory.jsonl` | Relative to the session directory. |
-| `userMemoryPath` | `~/.dsh-pi/memory.jsonl` | A leading `~` expands to `$HOME`. |
-| `projectCommandsDir` | `.dsh-pi/commands` | Relative to the session directory. |
-| `userCommandsDir` | `~/.dsh-pi/commands` | A leading `~` expands to `$HOME`. |
+| `advisor` | `false` | Start with the second-model reviewer enabled; `/pi advisor on\|off` toggles it at runtime. |
+| `hooks` | `false` | Install the `.dsh-pi/hooks.json` shell-hook listeners; files still need `/hooks trust`. |
+| `customTools` | `false` | Load `.dsh-pi/tools/*.js` modules; files still need `/tools trust`. |
+| `lsp` | `false` | Register the `lsp` tool (hover, definition, references, diagnostics) over `~/.dsh-pi/lsp.json` servers merged with built-in TypeScript/Python/Rust/Go defaults. |
+| `dap` | `false` | Register the `dap` tool (launch, breakpoints, stepping, stack, variables, evaluate) over `~/.dsh-pi/dap.json` adapters. |
+| `security` | `false` | Enable `/security` scanner runs over `~/.dsh-pi/security.json` scanners (semgrep and trivy by default). |
+| `browser` | `false` | Register the `browser` tool (CDP endpoint from `~/.dsh-pi/browser.json` or `DSH_BROWSER_ENDPOINT`). |
+| `collab` | `false` | Enable `/collab`: a loopback HTTP/SSE server that streams this session read-only to a browser link. |
+| `background` | `false` | Enable `/bg` background shell commands. |
+| `magicKeywords` | `true` | Install the `agent/pre-step` keyword listener. |
+| `magicKeywordsUltrathink`, `magicKeywordsChillax`, `magicKeywordsOrchestrate`, `magicKeywordsWorkflowz`, `magicKeywordsJevify` | `true` | Per-keyword toggles. |
+| `projectRulesPath` / `userRulesPath` | `.dsh-pi/rules.md` / `~/.dsh-pi/rules.md` | Rule files. |
+| `projectMemoryPath` / `userMemoryPath` | `.dsh-pi/memory.jsonl` / `~/.dsh-pi/memory.jsonl` | Memory stores. |
+| `projectCommandsDir` / `userCommandsDir` | `.dsh-pi/commands` / `~/.dsh-pi/commands` | Prompt-command directories. |
+| `commands` | `true` | Load prompt commands. |
 
-TUI row (`dsh-pi-tui`):
+The legacy `tui` row accepts the terminal settings from
+[`src/terminal/config.ts`](src/terminal/config.ts): `sessionId`, `welcome`,
+`showReasoning`, `maxToolOutputLines`, dialog sizes, `color`, `title` and the
+`theme` prompt templates.
 
-| Key | Default | Effect |
-| --- | --- | --- |
-| `theme` | `true` | Register `omp`, `omp-paper`, `pi`, `pi-paper`, `pi-contrast`, and `pi-paper-contrast`. |
-| `statusField` | `true` | Show the `π` footer cell; its detail names the rule and memory counts. |
-| `hubPanel` | `true` | Register the Pi Hub panel. |
-| `commandTree` | `true` | Add `/pi` subcommand completion. |
-| `settingsSection` | `true` | Register the `dsh-pi` settings page. |
-| `statsScene` | `true` | Register the `/pi stats` full-screen scene. |
+`fullscreen` (default `true`) owns the terminal's alternate screen, so the
+session fills the window and the shell's scrollback is untouched until exit;
+`fullscreen: false` draws inline into that scrollback instead.
+`fullscreenExitTranscript` (default `true`) replays the conversation into the
+normal screen when a fullscreen session exits, so it stays visible after the
+process ends.
 
-The settings page deliberately does not expose `settingsSection` itself.
-Every exposed field is a DSH volatile setting: prompt, rules, memory, keyword
-and path edits apply on the next turn. Fields that own a registration
-(`skills`, `memory`'s tool, `theme`, `statusField`, `hubPanel`, `commandTree`)
-are saved immediately and take effect on the next start; the page says so in
-the field hint.
+`theme.palette` selects `omp` (default) or `ansi`; `/theme` changes it for the
+running session only. Edit either row in the profile's `cordis.patch.yml`, or
+through the DSH settings surface where one is mounted.
 
 ## Architecture
 
-```
-dsh-pi row (host)                         dsh-pi-tui row (dsh-TUI)
-├─ systemPrompt.section ─ persona          ├─ tuiThemes.register ───── omp, omp-paper
-│                        rules             ├─ tuiStatus.setField ──── optional π field (off)
-│                        memory
-├─ agent/pre-step ────── magic keywords    ├─ tuiPanels.register ──── Pi Hub
-├─ skills.register ───── 4 SKILL.md        ├─ tuiCommandTrees ─────── /pi subcommands
-├─ commands.register ─── /pi, /pi-agents   └─ tuiSettingsSections ── 2 sections
-│                        /pi-<name> prompts
-├─ tools.register ────── pi_rule, pi_memory
-└─ emits dsh-pi/* ────────────────────────▶ listens: refresh, open hub, track cwd
-```
+The `dsh-pi` profile is `dsh-base` plus this bundle. By default `dsh-pi` runs
+OMP with a bundled extension; the extension runs the DSH profile with an
+overlay that replaces the in-tree terminal with a stdio bridge. The DSH
+agent, model, tools, policies, and durable session store are unchanged.
 
-- The host row loads in every DSH profile; the TUI row declares `inject` for the
-  four required dsh-TUI services, so it activates only after the TUI host is
-  mounted. `tuiCommandTrees` is optional and soft-probed, so an older host
-  still gets the themes, footer, Hub and settings.
-- Service calls from the TUI row are made from its own live activation; this is
-  what dsh-TUI's caller-bound registration checks require.
-- Resolved config is a live view: volatile config references are unwrapped on
-  every read, so `/settings` edits reach the next prompt assembly, rule read,
-  or keyword match without a re-activation.
-- Rules are read with `readFileSync` inside the prompt provider; missing files
-  contribute nothing. Writes are atomic and preserve comments/prose. Memory is
-  one JSONL record per entry, rewritten atomically and redacted on write and
-  read.
-- Magic-keyword listener: the dsh-pi listener calls `next()` first, then appends
-  one `notice`-form user message per recognized keyword, so it composes with
-  DSH's own pre-step providers instead of replacing them.
-- `pi_rule` and `pi_memory` are plain DSH tool definitions; the plugin does not
-  import the host tool runtime.
-- `/pi review`, `/pi commit` and `/pi handoff` queue one structured user turn on
-  the calling agent through `agent.followup`; the command itself never edits,
-  commits or writes the handoff file.
-- `/pi-agents` is a separate command backed by the optional `ctx.subagents`
-  seam; a composition without it still registers the command and answers with
-  an explicit unavailable error.
-- Prompt commands are discovered once from the project and user command dirs at
-  activation; each handler expands its Markdown template and queues one user
-  turn through `agent.followup`.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the row map and the
+package invariants.
 
-## Verification
+## Development
 
 ```sh
-pnpm check
-dsh-pi doctor
+pnpm install
+pnpm run check          # build + test type-check + manifest + package + tests
+node scripts/doctor.mjs
 ```
 
-- `tsc` over `src/` and `test/`;
-- `node scripts/check-manifest.mjs` (Community v0.15 field shapes);
-- The magic-keyword path was also verified end-to-end in a real DSH turn: a
-  prompt naming `ultrathink` produced a persisted `user/message` whose
-  `source.kind` is `dsh-pi-magic-keyword`, and the model answered the turn.
-- PTY smokes launched the real `dsh-pi` TUI: `/pi help`, `/pi memory`,
-  `/pi keywords`, `/pi-agents list|help`, and `/pi skills` ran (the last showed
-  `Discovered skills (4)` and `/pi doctor` reported `catalog 4 discovered`;
-  `/pi skills pi-workflow` printed its path and bundled marker; `/pi-agents
-  show reviewer` reported no match); a project memory entry went 0 → 1 → 0,
-  with `search pnpm repo` matching and `search pnpm missing` reporting no
-  match, then exported to `backup.md`, cleared, and imported back; and a temporary
-  `.dsh-pi/commands/smoke.md` appeared in the slash menu as `/pi-smoke` with its
-  description.
-- 133 unit/integration tests: config volatility and the live view, rule
-  add/remove/edit/clear plus prompt caps and budget warnings, memory
-  add/dedupe/remove/edit/clear/redaction/budget/pruning, workflow-command
-  prompts/queueing/refusals, subagent roster/steer/interrupt/live-filter/bulk-cancel, stats-scene
-  formatting/registration, memory export/import round-trip (Markdown/JSONL), conditional-rule
-  parsing/matching/injection,
-  count-cache
-  TTL/invalidation, bounded keyword masking, clean-tree/non-repo workflow preflight,
-  tool error paths, launcher theme precedence and persisted-choice passthrough,
-  discovered-skill catalog refresh
-  and detail, prompt-command discovery/expansion/queueing, magic-keyword
-  matching and tool gating, full semantic theme-key coverage, Hub activity/roster
-  ordering/folding/windowing, WCAG contrast for every semantic palette color,
-  the full `/pi` command surface, a real-Cordis magic-keyword waterfall, the
-  profile/patch probe, contribution-state refusal handling for themes, hub,
-  footer, settings and completion,
-  prompt-section/skill/tool registration reporting, unreadable rule paths,
-  package/manifest/file-list consistency, the real-Cordis
-  host composition, and a fake dsh-TUI service set that registers the theme,
-  footer, Pi Hub, settings, `/pi` completion tree, event-driven refreshes, and
-  the Node launcher's `--version` / `--help`.
-
-Build and package:
+Compose the profile against a throwaway DSH home without touching your own:
 
 ```sh
-pnpm build
-pnpm run check:package   # asserts the packed tarball's required/forbidden files
-npm pack --dry-run
+DSH_HOME=/tmp/dshpi dsh plugin --profile dsh-pi add "$PWD"
+DSH_HOME=/tmp/dshpi dsh --profile dsh-pi --dump-config
 ```
-
-`pnpm check` builds first and then runs the type checks, the manifest check,
-the package-integrity gate, and the test suite. CI
-(`.github/workflows/ci.yml`) runs the same command on Node 22.19 and 24 with a
-frozen lockfile.
 
 ## Layout
 
 ```
-src/index.ts             host row: persona, rules, memory, skills, keywords, /pi, tools
-src/tui-entry.ts         TUI row: omp themes, footer, Hub, settings, completion
-src/config.ts            volatile schema + live resolved view
-src/rules.ts             rule files, parsing, add/remove/edit, prompt caps
-src/memory.ts            memory JSONL store, redaction, prompt caps
-src/memory-tool.ts       pi_memory
-src/persona.ts           system-prompt sections
-src/magic-keywords.ts    keyword matching and pre-step notices
-src/profile.ts           profile/dsh-TUI/patch probe for /pi doctor
-src/registry-state.ts    what the TUI row actually registered
-src/skills.ts            bundled skill loading
-src/command.ts           /pi
-src/tool.ts              pi_rule
-src/workflow-commands.ts /pi review, /pi commit, /pi handoff prompts
-src/agents-command.ts    /pi-agents roster, steer, interrupt
-src/tui/counts.ts        TTL-cached rule/memory counts
-src/custom-commands.ts   /pi-<name> Markdown prompt commands
-src/events.ts            host↔TUI and agent pre-step contracts
-src/services.ts          soft probe + deferred service read
-src/tui/theme.ts         omp / omp-paper (+ violet pi pair)
-src/tui/status.ts        optional π field (disabled in Pi profile)
-src/tui/panel.ts         Pi Hub (agents, jobs, goal, todos)
-src/tui/settings.ts      two /settings sections
-src/tui/command-tree.ts  /pi subcommand completion
-skills/                  four packaged SKILL.md bodies
-prompts/persona.md       the working style
-scripts/check-manifest.mjs
-scripts/doctor.mjs       dsh-pi doctor
-scripts/patch-dsh-tui.mjs  omp brand patch for installed dsh-TUI
-bin/dsh-pi               launcher: help, version, setup, doctor, patch, boot
-test/                    unit + real-Cordis + fake-dsh-TUI tests
+bin/dsh-pi             launcher and profile bootstrap
+cordis.patch.yml       bundle patch (agent, terminal, host row)
+omp/                   original OMP extension and host overlay
+src/                   host extension (persona, rules, memory, skills, /pi)
+src/terminal/          in-tree terminal front door
+prompts/               packaged persona
+skills/                bundled skills
+scripts/               manifest, package and doctor checks
+test/                  node:test suites (test/pty.test.ts and test/app-boot.test.ts drive real PTYs under script)
 ```
 
-## oh-my-pi parity
+## 中文速览
 
-[`docs/PARITY.md`](docs/PARITY.md) records the port item by item: every dsh-pi-owned surface is
-shipped, and the remaining oh-my-pi surfaces are host-owned — native tools,
-provider routing, approval policy, shell hooks, browser/desktop transports,
-Hub panel buttons, the bottom status line, custom tools, and pre-stream
-course-correction. Node 22.19 and 24 both pass `pnpm check`.
+`dsh-pi` 默认以原版 OMP 作为 DSH 的终端和命令行界面。模型、工具、权限和会话仍由
+DSH 管理。`dsh-pi -p '问题'` 单次输出，`dsh-pi --mode json '问题'` 输出原版 OMP 的
+JSON 事件。界面中 `/dsh-session` 查看 DSH 会话 ID，`/dsh /pi status` 调用 DSH 命令；
+`dsh-pi --resume <id>` 继续该会话。以下界面和命令适用于 `dsh-pi legacy`。
+
+编辑器里 Tab 会补全命令名、`/pi`/`/details`/`/goal`/`/plan` 等命令的参数、
+`@file` 和 `/skill:` 名称；`/help` 按来源分组列出命令，`/help <command>`
+查看单条命令，输错命令、`/pi` 子命令或技能名时会给出最接近的建议。
+`PgUp`/`PgDn`（单行输入时）或 `/scroll up|down|top|bottom` 可在应用内翻看历史，
+编辑器与状态栏保持固定；`/tool [all|running|ok|failed|hidden] [query]`（或 `Ctrl+T`）可筛选并单独展开/折叠某张工具卡片，支持 `name:`/`title:`/`error:`/`turn:` 前缀；
+`/copy [n|code [n|lang]]` 通过 OSC 52 复制第 n 条最新助手回复、第 n 个最新代码块或指定语言的最新代码块（SSH 下也可用，需终端支持剪贴板写入）；`/open` 用系统浏览器打开本会话最近提到的 http(s) 链接（拒绝非 http(s) scheme）；`/retry` 重新排队最后一个失败轮（`error`/`interrupted`）的起始提示，完成/取消/阻塞/超限的轮会说明原因并拒绝，`/btw <问题>` 用当前模型在会话之外做一次无工具的旁问（带截断的对话上下文，答案在面板中显示并报告 token），`/marketplace [list|search <文字>|install <pkg>|remove <pkg>]` 管理 profile 的 npm 包（`search` 读取实验性市场 bundle 配置的索引）（确认后经 `dsh plugin --profile dsh-pi add|remove` 安装，重启生效），`/cost` 按 `~/.dsh-pi/pricing.json`（`provider/model` → 每百万 token 美元价）估算本会话花费（无条目时指出缺哪个 key），`/bg [list|stop <id>|<命令>]` 在后台运行 shell 命令（输出写到 `~/.dsh-pi/bg/`，退出时提示一次），`/collab view|status|stop` 生成只读观看链接（仅回环地址 + 随机 token，SSE 推送渲染后的 transcript，没有反向输入通道），`browser` 工具（CDP 驱动本地 Chrome：打开/快照/点击/输入/求值/截图，端点配置在 `~/.dsh-pi/browser.json`），`/security plan|scan [scanner]|list|show [id]` 跑本地扫描器（semgrep/trivy，配置在 `~/.dsh-pi/security.json`）、归一化 findings 并存到 `.dsh-pi/security/`，`dap` 工具（launch/断点/单步/栈/变量/求值，适配器配置在 `~/.dsh-pi/dap.json`），`lsp` 工具（hover/definition/references/diagnostics，按工作区+语言懒启动语言服务器并复用，服务器配置在 `~/.dsh-pi/lsp.json`），`/tools` 管理 `.dsh-pi/tools/*.js` 自定义工具（模块默认导出一个工具对象或数组，信任绑定文件哈希，改文件需重新 `/tools trust`，`/tools reload` 重新加载），`/hooks` 管理 `.dsh-pi/hooks.json` 的 shell 钩子（session-start / pre-tool / post-tool / turn-end，pre-tool 退出码 2 拒绝调用；信任绑定文件哈希，改文件需重新 `/hooks trust`），`/color #rrggbb|reset` 会话级 accent 覆盖（绘制时读取，立即重绘），`/theme` 支持 `omp|ansi|nord|solarized|gruvbox` 命名调色板，`/move <目录>` 把当前会话迁到另一个工作区（校验目录、checkpoint 后经 launcher 重启过去），`/lang [en|zh]` 切换终端界面语言并持久化（`/help`、`/setup`、`/settings` 的标题与标签，中文 `LANG` 首次启动自动选中文），`/setup` 打开就绪检查（路由/模型、工作区/分支/沙箱、编辑器、终端能力、命令与技能计数、会话存储、plan mode，缺什么给什么修法），`/dump` 把整段会话以 Markdown 写入 OSC 52 剪贴板（报告行数、字节数与截断），`/dirs` 列出当前工作区与沙箱目录；`/local [name]` 用 `$VISUAL`/`$EDITOR` 编辑 `.dsh-pi/` 下的 Markdown（不给名字则弹出选择器，新名字会创建文件，需在空闲时使用）；
+`/save [--turn <n> | --view] [--json | --json-doc] [--code[:<n>|<lang>]] [--force] [path]`（`--code` 将指定代码块写入文件） 可把完整会话、指定轮或当前 `/view` 轮导出为 Markdown、JSONL 或单 JSON 文档（覆盖已有文件会先确认），`/title <text>` 可给当前会话命名，`/new` 在当前工作区直接开新会话（进程内创建新 agent/session 并切换，不重启；旧会话先落盘，之后仍可在 `/resume` 里找回），`/resume` 里按 `Ctrl+P` 可预览选中会话的最后几条消息，预览内用 `PgUp`/`PgDn` 翻页、`Ctrl+E` 回到最新；
+`/pin [id]`、`/unpin [id]` 把会话固定在 `/resume` 列表顶部（省略 id 即当前会话，置顶行带 `★`，选择器里按 `Alt+P` 直接切换），`/fork [标题]` 复制当前会话为新分支并原地切换，`/rewind [turn]` 回退到某轮之前（当前会话保留），`/tree` 查看会话谱系；`/tokens` 查看本会话 token 与上下文占用，`/context` 打开上下文面板（窗口占用、来源、system 与对话占比、缓存与会话合计、最重的六条消息及预览），`/git [status|diff [--staged] [path]|log [n]]` 只读查看仓库状态、diff 与最近提交（不会暂存、丢弃或提交），`/wt [list|add [branch]|switch <target>|remove <target>]` 管理 git worktree（在 `~/.dsh-pi/worktrees/` 下建新分支工作树、列出、经 launcher 切过去、确认后删除；未提交改动留在原工作区），`/trace` 查看事件轨迹，`/tips` 看快捷提示，`/recap` 生成阶段小结，`/init` 生成 AGENTS.md，`/rename`、`/export`、`/q` 分别是 `/title`、`/save`、`/exit` 的别名；
+`/theme` 打开配色选择器（或 `/theme omp|ansi` 直接切换），`/palette` 查看每个颜色角色；
+`/model` 后按 Tab 可补全已注册的 `provider/model` 路由；`/find <text>`（或 `Ctrl+F`）
+搜索本次会话的提问、回复、工具调用和结果（可用 `--role` 限定角色），并在可滚动面板中查看命中片段；选中后进入该轮并高亮命中行。
+
+先安装 [oh-my-pi](https://omp.sh)，确保 `omp` 在 `PATH` 中，再安装 DSH 和插件：
+
+```sh
+npm install -g pnpm@11 @deepseek-ai/dsh @deepseek-harness-pi/dsh-pi
+dsh-pi
+```
+
+首次启动会创建 `~/.dsh/profiles/dsh-pi`（`dsh-base` + 本包）并进入原版 OMP。
+`dsh-pi setup` 显式创建配置，`dsh-pi doctor` 检查安装状态。
+
+已安装的用户可运行 `npm install -g @deepseek-harness-pi/dsh-pi@latest` 升级，并用
+`dsh-pi --version` 确认版本。自 `0.12.1` 起，当前 DeepSeek API 路由缺少密钥时，
+会在第一次提问前显示配置指引。`/login`（或 `/dsh /login`）可重新查看指引，
+不会打开 OMP 的账户选择器。默认路由可在启动环境中设置 `DEEPSEEK_API_KEY`，
+或运行 `dsh web` 后在 **Models** 页面保存密钥。配置后重启 `dsh-pi`，不要把密钥粘贴到聊天里。
 
 ## License
 
-MIT. The adapted skills are derived from oh-my-pi (MIT); see
-[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+MIT. Bundled skills and visual ideas are adapted from MIT-licensed oh-my-pi;
+the terminal front door is adapted from DeepSeek Harness's MIT-licensed former
+terminal application. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

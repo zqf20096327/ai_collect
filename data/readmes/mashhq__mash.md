@@ -103,6 +103,15 @@ curl -fsSL https://raw.githubusercontent.com/mashhq/mash/main/install.sh | sh -s
 
 Open the link the installer shows you and leave the terminal open.
 
+Prefer a package manager? Mash is also on
+[Homebrew](docs/install-methods.md#homebrew-macos-or-linux),
+[apt](docs/install-methods.md#apt-debian-or-ubuntu),
+[Scoop](docs/install-methods.md#scoop-windows),
+[mise](docs/install-methods.md#mise) and
+[cargo-binstall](docs/install-methods.md#cargo-binstall). A package installs
+Mash without starting setup, so [start the search service and finish setup](docs/installation.md#start-the-local-search-service)
+afterwards.
+
 ### Choose what Mash reads
 
 Setup lists the agent histories it found on this machine. Pick the agents,
@@ -209,8 +218,8 @@ command lists the decisions and notes Mash remembers.
 
 ![Mash in Raycast: a search for “customers” lists matching chats under Today and This week, each with its agent’s tile, project and age](raycast/metadata/mash-1.png)
 
-The extension is waiting for review in the Raycast Store. Until it is
-listed, you can [run it from this repository](raycast/README.md#development).
+[Install it from the Raycast Store](https://www.raycast.com/james_ko/mash), or read
+[what it does](raycast/README.md).
 
 ## Privacy
 

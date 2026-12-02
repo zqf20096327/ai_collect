@@ -6,8 +6,8 @@
       <a href="https://www.florian.bruniaux.com/about/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=claude-code-ultimate-guide"><img src="https://cc.bruniaux.com/author.png" width="56" height="56" alt="Florian Bruniaux" /></a>
     </td>
     <td>
-      <strong><a href="https://www.florian.bruniaux.com/about/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=claude-code-ultimate-guide">Florian BRUNIAUX</a></strong> &middot; Hands-on Fractional Chief AI Officer (CAIO)<br />
-      Around 15 years in software, including 8 to 10 in technical leadership &middot; <a href="https://www.florian.bruniaux.com/blog/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=claude-code-ultimate-guide">Blog &#8599;</a> &middot; <a href="https://www.florian.bruniaux.com/projects/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=claude-code-ultimate-guide">Projects &#8599;</a>
+      <strong><a href="https://www.florian.bruniaux.com/about/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=claude-code-ultimate-guide">Florian BRUNIAUX</a></strong> &middot; Harness engineering expert<br />
+      Around 15 years in software, including 10 in technical leadership &middot; <a href="https://www.florian.bruniaux.com/blog/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=claude-code-ultimate-guide">Blog &#8599;</a> &middot; <a href="https://www.florian.bruniaux.com/projects/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=claude-code-ultimate-guide">Projects &#8599;</a>
       <br /><strong><a href="https://clauders.com/leaders/florian-bruniaux/">Official Claude Community Ambassador &middot; Paris &#8599;</a></strong>
     </td>
   </tr>
@@ -18,8 +18,8 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Guide-v3.46.0-brightgreen?style=flat-square" alt="Guide version 3.46.0" /></a>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Updated-Nov_25,_2026_·_v3.46.0-brightgreen?style=flat-square" alt="Updated Nov 23, 2026, guide version 3.46.0" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Guide-v3.47.0-brightgreen?style=flat-square" alt="Guide version 3.47.0" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Updated-Dec_1,_2026_·_v3.47.0-brightgreen?style=flat-square" alt="Updated Dec 1, 2026, guide version 3.47.0" /></a>
   <a href="https://creativecommons.org/licenses/by-sa/4.0/"><img src="https://img.shields.io/badge/Guide-CC_BY--SA_4.0-blue?style=flat-square" alt="Guide license: CC BY-SA 4.0" /></a>
   <a href="https://cc.bruniaux.com/mcp/"><img src="https://img.shields.io/badge/MCP-npx_ready-blueviolet?style=flat-square" alt="MCP server available through npx" /></a>
   <a href="https://deepwiki.com/FlorianBruniaux/claude-code-ultimate-guide"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
@@ -206,6 +206,7 @@ Use the [MCP or CLI decision guide](./guide/ecosystem/mcp-vs-cli.md) and the [tr
 |---|---|---|
 | Permissions and prompt injection | [Security Hardening](./guide/security/security-hardening.md) | [Permissions Audit](./tools/permissions-audit-prompt.md) |
 | Isolation of untrusted execution | [Sandbox Isolation](./guide/security/sandbox-isolation.md) | [Native Sandbox](./guide/security/sandbox-native.md) |
+| Approved local file playbooks | [Deterministic Playbook Runner](https://github.com/FlorianBruniaux/deterministic-playbook-runner) | Experimental macOS runner with confined workers, broker-controlled operations and authenticated receipts |
 | Production changes and rollback | [Production Safety](./guide/security/production-safety.md) | [Production Reliability](./guide/workflows/production-reliability.md) |
 | Sensitive data and retention | [Data Privacy](./guide/security/data-privacy.md) | [Enterprise Governance](./guide/security/enterprise-governance.md) |
 | Active testing of authorized applications | [Agentic Pentesting](./guide/security/agentic-pentesting.md) | [DarkMoon and Strix Evaluation](./docs/resource-evaluations/darkmoon-strix-agentic-pentesting.md) |
@@ -260,8 +261,8 @@ The economics pages separate observed costs from estimates and scenarios. Recalc
 Install the guide as a stdio MCP server and query it from Claude Code, Codex, Cursor, VS Code, or another MCP client.
 
 ```bash
-claude mcp add --scope user claude-code-guide -- npx -y claude-code-ultimate-guide-mcp@1.3.8
-codex mcp add claude-code-guide -- npx -y claude-code-ultimate-guide-mcp@1.3.8
+claude mcp add --scope user claude-code-guide -- npx -y claude-code-ultimate-guide-mcp@1.3.9
+codex mcp add claude-code-guide -- npx -y claude-code-ultimate-guide-mcp@1.3.9
 ```
 
 Project-scoped Claude Code configuration belongs in `.mcp.json`:
@@ -272,7 +273,7 @@ Project-scoped Claude Code configuration belongs in `.mcp.json`:
     "claude-code-guide": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "claude-code-ultimate-guide-mcp@1.3.8"]
+      "args": ["-y", "claude-code-ultimate-guide-mcp@1.3.9"]
     }
   }
 }
@@ -424,4 +425,4 @@ Watch [GitHub Releases](https://github.com/FlorianBruniaux/claude-code-ultimate-
 
 ---
 
-*Version 3.46.0 | Updated daily · Nov 25, 2026*
+*Version 3.47.0 | Updated daily · Dec 1, 2026*

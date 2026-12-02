@@ -26,7 +26,7 @@
 </tr>
 </table>
 
-v1.0.419 makes the summary rules a separate Skill that the Primary Admin and each chat can adjust, rewrites all Agent tool descriptions, shortens the command help, and lets an auto-reply pick one of several replies separated by `；` at random. Since v1.0.395 the app updates itself: a new version downloads in the background and installs when the app is idle, then the app reopens. Older versions update once with the app's **Check for updates**. See the [v1.0.415 → v1.0.419 release notes](docs/releases/v1.0.419.md) for the changes, and the [v1.0.415 release notes](docs/releases/v1.0.415.md) for the previous version.
+v1.0.464 lets the app answer the Agent's permission requests from the asker's permissions (Claude and Codex), adds /權限 multi-select, a localized [System] prefix on app messages, task drift reminders with Jev, and the LINE /ver (/版本) command. Since v1.0.395 the app updates itself: a new version downloads in the background and installs when the app is idle, then the app reopens. Older versions update once with the app's **Check for updates**. See the [v1.0.457 → v1.0.464 release notes](docs/releases/v1.0.464.md) for the changes, and the [v1.0.457 release notes](docs/releases/v1.0.457.md) for the previous version.
 
 ## Installation
 

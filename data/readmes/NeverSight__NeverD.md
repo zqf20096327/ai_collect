@@ -26,6 +26,16 @@ PE · ELF · Mach-O · EVM · Solana SBF &nbsp;|&nbsp; x86-64 · i386 · AArch64
 
 > GitHub always shows this English `README.md` on the repository homepage. Use the language links above for localized versions.
 
+<!-- i18n-section: acceptable-use -->
+
+## Acceptable use
+
+AI-assisted reverse engineering can now reconstruct client protections well enough for someone to publish a reproducible break. Once that material is public, the people who still maintain those clients have a harder defense. For the sake of the client-security ecosystem, do not use NeverD to publish methods, code, or write-ups that break, disable, or destroy client protections.
+
+When the work concerns security, use NeverD only for malware analysis. Do not use it to break into a system, disrupt or destroy a service, steal data or credentials, or otherwise harm network security. You must follow the laws that apply to you and bear the consequences of misuse. The authors and contributors do not bear those consequences.
+
+NeverD is released under the [GNU AGPL version 3](LICENSE). That license disclaims warranty and limits liability. This notice does not change it.
+
 <!-- i18n-section: overview -->
 
 ## Overview
@@ -73,8 +83,8 @@ structured C, LLVM IR and LLVM-derived C for these profiles.
 
 | Target | Qualified ELF profiles |
 |---|---|
-| RISC-V | Little-endian RV32 (ILP32, ILP32D) and RV64 (LP64, LP64D). ELF evidence selects M, A and integer C, or the individual Zmmul, Zaamo, Zalrsc and Zca extensions. The ELF ISA attribute also enables Zba 1.0, Zbb 1.0, Zbs 1.0 and Zicond 1.0. Zicntr 2.0 enables `rdcycle`, `rdtime` and `rdinstret`, plus their high-half reads on RV32. Zbkb 1.0 enables `pack`, `packh` and `brev8` on both widths, `packw` on RV64, and `zip` and `unzip` on RV32. Zbkb also enables `andn`, `orn`, `xnor`, `rev8` and the rotates shared with Zbb, including the RV64 word forms. Zcb 1.0 adds compressed integer loads, stores and arithmetic. |
-| PowerPC | Big- and little-endian PPC32 System V and PPC64 ELFv1/ELFv2. PPC32 supports cross-module calls through secure PLTs and the classic BSS-PLT. Both PPC64 ABIs support cross-module PLT calls and TOC switches. ELFv1 uses function descriptors and ELFv2 supports global and local entries. The scalar subset covers signed and unsigned division, high-word multiplication and overflow-reporting multiplication, including their CR0 and XER effects. PPC64 also lifts POWER10 prefixed integer addition, loads and stores. VMX `vaddubm`, `vadduhm` and `vadduwm` add unsigned byte, halfword and word lanes with wraparound. The corresponding modulo subtractions are `vsububm`, `vsubuhm` and `vsubuwm`. `vaddcuw` and `vsubcuw` return the carry-out of unsigned word addition and subtraction. The VMX logical instructions are `vand`, `vandc`, `vor`, `vxor` and `vnor`. VMX also supports signed and unsigned byte, halfword and word minima and maxima. |
+| RISC-V | Little-endian RV32 (ILP32, ILP32D) and RV64 (LP64, LP64D). ELF evidence selects M, A and integer C, or the individual Zmmul, Zaamo, Zalrsc and Zca extensions. The ELF ISA attribute also enables Zba 1.0, Zbb 1.0, Zbs 1.0 and Zicond 1.0. Zicntr 2.0 enables `rdcycle`, `rdtime` and `rdinstret`, plus their high-half reads on RV32. Zbkb 1.0 enables `pack`, `packh` and `brev8` on both widths, `packw` on RV64, and `zip` and `unzip` on RV32. Zbkb also enables `andn`, `orn`, `xnor`, `rev8` and the rotates shared with Zbb, including the RV64 word forms. Zcb 1.0 adds compressed integer loads, stores and arithmetic. Zihpm 2.0 enables `hpmcounter3` through `hpmcounter31` and their high halves on RV32. |
+| PowerPC | Big- and little-endian PPC32 System V and PPC64 ELFv1/ELFv2. PPC32 supports cross-module calls through secure PLTs and the classic BSS-PLT. Both PPC64 ABIs support cross-module PLT calls and TOC switches. ELFv1 uses function descriptors and ELFv2 supports global and local entries. The scalar subset covers signed and unsigned division, high-word multiplication and overflow-reporting multiplication, including their CR0 and XER effects. PPC64 also lifts POWER10 prefixed integer addition, loads and stores. VMX `vaddubm`, `vadduhm` and `vadduwm` add unsigned byte, halfword and word lanes with wraparound. The corresponding modulo subtractions are `vsububm`, `vsubuhm` and `vsubuwm`. `vaddcuw` and `vsubcuw` return the carry-out of unsigned word addition and subtraction. The VMX logical instructions are `vand`, `vandc`, `vor`, `vxor` and `vnor`. VMX also supports signed and unsigned byte, halfword and word minima and maxima. POWER8 VMX adds `vaddudm`, `vsubudm`, `vminud`, `vmaxud`, `vminsd` and `vmaxsd` for 64-bit lanes. |
 
 Native rewriting remains open for these profiles. See [RISC-V and PowerPC coverage](docs/riscv-powerpc.md).
 
@@ -157,6 +167,9 @@ cmake --build build
 ./build/bin/neverd decompile --language=source -o out.rs rust-binary
 ./build/bin/neverd decompile --language=cpp -o out.cpp cpp-binary
 ./build/bin/neverd decompile --language=go --func main.main go-binary
+
+# Fast pseudocode for reading (a separate command: not recompilable)
+./build/bin/neverd fast-decompile -o fast.c binary
 
 # Optional transformations for one native function (ordinary HighC skips them)
 ./build/bin/neverd decompile --func main --symbolic-simplify -o enhanced.c binary

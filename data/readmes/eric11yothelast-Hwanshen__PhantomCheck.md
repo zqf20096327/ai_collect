@@ -51,6 +51,32 @@ Before use, please read the [Privacy Policy (PRIVACY.md)](PRIVACY.md) and [Discl
 
 For the complete changelog, see [CHANGELOG.md](CHANGELOG.md).
 
+### v6.0.3 Release Highlights (versionCode 74, Desktop 0.13.3, 2026-12-02)
+
+- **Compact LIST Bento Row (#680)**: the home 2×2 Bento summary (~184dp) is now a single row of four compact cards (~70dp), handing back ~114dp of message-list viewport; cards use a 64dp minimum height, 16dp corners and a 22dp icon container, automatically fall back to a two-row `FlowRow` below 360dp width or at fontScale ≥ 1.3, and keep the previous subtitle meaning inside `contentDescription`.
+- **Compose BOM 2026.11.01 & compileSdk 37.1 (#682)**: Compose BOM moved from 2026.09.00 to 2026.11.01 with compileSdk aligned to 37.1; `CenterFocusCardStack` migrates to the official `LazyColumn(cacheWindow = …)` parameter API and drops the redundant `@OptIn`, with stack geometry and feel untouched.
+- **Event-driven Read/Star Sync (#681)**: every phone-side mark-read and star toggle (mark-all-read, swipe, batch, AI command) now pushes to the desktop event-driven with zero cost while disconnected; the desktop reconciles unread counts from the phone-authoritative `STATS_SNAPSHOT` when a page is not loaded, so unread counts no longer under-report.
+- **Desktop 0.13.3 (#681)**: `CHAT_STREAM_CHUNK` / `CHAT_STREAM_END` now carry session guards so switching sessions cannot inject bubbles; date dividers and schedule parsing moved to constant `java.time` formatters and pre-compiled regexes for hot-path performance.
+- **中文摘要**：訊息頁 LIST 模式 Bento 由 2×2 大卡改為單列 4 格緊湊卡，清單可視高度增加約 114dp，窄幅／大字體自動退回兩行且無障礙語意保留；Compose BOM 升 2026.11.01、compileSdk 37.1，中央堆疊快取視窗遷移官方參數版 API、手感零變動；手機已讀／星標改事件驅動即時同步桌面，桌面未載入分頁以權威統計快照收斂，AI 串流補會話隔離；本版 `versionCode` 74、`versionName` 6.0.3、桌面端 `0.13.3`，為測試版（pre-release）。
+
+### v6.0.2 Release Highlights (versionCode 73, Desktop 0.13.2, 2026-12-02)
+
+- **CENTER "Mark All Read" Restored (#673)**: the 44dp mini summary strip in CENTER stack mode now carries a compact `TextButton` at the end of the row (shown only when unread > 0) that shares the exact `onMarkAllRead` path with LIST mode.
+- **Duplicate Assistant Name/Avatar Fixed (#674)**: the legacy avatar + name row ahead of `ChatWorkbenchAiBlock` was removed, so regular and proactive AI chatrooms each render one header; the default assistant shows `chat_s_8dd976` (same resolution as the top bar) and the model pill now uses >= 0.9 opacity background.
+- **Readability & WCAG 2.2 AA Contrast (#676)**: chat timestamps go from 10sp to 11sp with high-contrast solid colour; `BentoStatusCard`, `BentoMetricCard` and unselected tab text were corrected across Light / Dark / high-contrast themes, with a re-runnable contrast JVM test.
+- **Desktop 0.13.2 (#676)**: metadata contrast under the CYAN accent fixed, and desktop unread stats refresh instantly after a cross-device "mark all read".
+- **Tests (#675)**: `AppNavigationSmokeTest.smoke01` now follows the four-tab contract (`notes_s_7dff4f`, `memory_s_c425e2`, `common_partner` + `common_stats`, `bento_link_title`), fixing scheduled E2E run #8, plus a new CENTER mark-all-read smoke.
+- **中文摘要**：CENTER 堆疊模式補回「全部標已讀」（44dp 迷你條不變、與 LIST 共用實作）；AI 聊天室移除重複的助手頭像＋名稱列，模型膠囊底色不透明度提升；聊天時間戳 10sp→11sp 且三主題達 WCAG 2.2 AA；桌面 0.13.2 修復 CYAN 強調色下 metadata 對比並讓跨端「全部標已讀」即時刷新；E2E 導覽 smoke 對齊四分頁契約（修復排程 run #8）。本版 `versionCode` 73、`versionName` 6.0.2，為測試版（pre-release）。
+
+### v6.0.0 Release Highlights (versionCode 71, Desktop 0.13.0, 2026-12-01)
+
+- **Quote-to-AI Everywhere (#657)**: quote any message to the AI conversation from the center stacked card long-press / action menu, the conversation page (single long-press, top bar menu and multi-select batch bar), the App-group menu ("quote latest message") and the message detail page, all reusing the existing `quoteMessagesToAi` pipeline with the `MAX_QUOTES` limit prompt.
+- **Gemini-style Scheduled Actions (#659)**: create daily / weekly / monthly / one-off tasks in natural language (strict intent gate + confirmation card), manage up to 10 schedules, and receive results through the existing proactive pipeline; network access is on by default and can be turned off globally, and schedule contents never leave the device.
+- **Scheduled Replies & 5-Second Undo Buffer (#660)**: schedule a reply (default 08:30 next morning) from quick replies, cancel it before it fires, and undo AutoReply / notification one-tap replies within 5 seconds; OTP / banking keyword drafts require a second confirmation.
+- **Stable / Beta Update Channels (#661)**: switch between stable and beta channels on both phone and desktop, with `release.yml` now publishing prereleases.
+- **Fixes**: unread list / counter single source of truth (#658), natural-language schedule intent gate regression (#665), `release.yml` `workflow_dispatch` checkout ref (#665).
+- **中文摘要**：引用至 AI 對話入口全面鋪設（中央堆疊、對話頁、多選批次、App 群組、詳情頁）；Gemini 式排程任務（自然語言建立＋確認卡、上限 10、聯網可關）；排程回覆與 5 秒撤回緩衝；正式／測試雙更新通道；並修復未讀清單與統計不一致、排程閘門誤攔閒聊、`release.yml` 手動觸發 checkout ref。本版 `versionCode` 71、`versionName` 6.0.0、桌面端 `0.13.0`，可直接覆蓋 5.6.4 升級。
+
 ### v5.6.4 Release Highlights (versionCode 70, Desktop 0.12.1, 2026-11-30)
 
 - **Startup Crash Fix for DB `user_version` 28 (#654, PR #655)**: devices left at Room `user_version` 28 by v6.0.0 crashed on every launch after rolling back to 5.x; `DbDowngradeHelper` now also covers 28→25, dropping the #641 `anchorWeekday` / `anchorMonthDay` columns, with all user messages, notes and to-dos preserved.
@@ -431,47 +457,4 @@ For the complete changelog, see [CHANGELOG.md](CHANGELOG.md).
 
 ### v1.13.1 Release Highlights (versionCode 16)
 
-- **AI Chat Stability & Multi-Action Fixes (#122, #123)**: Added `HTTP 413`-specific error messages in `AiClient` with halved-limit auto-retry in chat (min 25) and quota refund on deep analysis `413`; `ChatScreen` supports multi-action parsing, merged checkable `whitelist` confirmation cards, and honest error reporting without raw JSON fallback.
-- **In-Chat Numeric Adjustment & Settings Navigation (#124, #125)**: Added `setting_adjust` slider confirmation cards for RAG limit, daily AI quota, and same-key throttle; added `open_setting` navigation to target Settings cards, full settings catalog summary in system prompt to prevent fabricated UI paths, and fixed unknown-setting fallback and non-toggle candidate buttons.
-
-### v1.13.0 Release Highlights (versionCode 15)
-
-- **Comprehensive AI Chat Enhancements (#114, #116, #118, #119)**: `PhantomMarkdownText` completed tables (alignment + horizontal scroll), italics, strikethrough, links, blockquotes, rules, task lists, and nested lists; added per-turn RAG limit slider (50–800, default 400, 100 in token-saver); direct boolean setting toggles in chat (`SettingsCatalog`); RAG defaults to Today + Yesterday with sender filter, plus confirmation-gated quick reply, open app, delete message (scam protected), and tag message actions.
-- **Structured Whitelist & Model Preset Updates (#115, #117)**: Updated default provider model presets (Mistral `mistral-small-2603`, OpenAI `gpt-6.1-terra`, Groq `openai/gpt-oss-120b`, Gemini `gemini-4-hydrogen`, etc.); upgraded Room to v9 (`MIGRATION_8_9`) for sender/single-message structured whitelist that marks safe and skips subsequent analysis, alerts, and intel pre-checks.
-- **Comprehensive Settings Search Audit (#120)**: Aligned `SettingsCatalog` with actual UI card by card, adding daily summary notification and Liquid Glass effect entries and verifying local/AI dual search paths.
-
-### v1.12.1 Release Highlights (versionCode 14)
-
-- **Settings Search Catalog Fixes & Direct Page Launch (#109)**: Fixed 5 misrouted settings search cards (including routing SMS Auto-Reply to AI card), added "Scam Alert Center" and "Filter Keyword Rules & Hit Actions" entries, added "Go" direct page launch in AI navigation banner (Auto-Reply, Scam Center, Tag Management, API Key Settings), and added home-screen widget instructions in Data Management.
-
-### v1.12.0 Release Highlights (versionCode 13)
-
-- **Settings Search & Notification Ingestion Fixes (#99, #101)**: Split "Same-Key Duplicate Throttle" in settings search to Notifications card and aligned subtitle; messaging notifications with updated `postTime` capture consecutive identical-content messages (`dedupCache` only blocks reconnect replays; non-messaging keeps throttling).
-- **Data Integrity & Security Hardening (#100, #102, #103, #104)**: Retention cleanup directly excludes scam evidence and cleans orphan tags; `NotifIds` centralizes mutually exclusive IDs; `AiClient.sanitizeForPrompt` protects 4 AI prompt-injection points; SMS auto-reply adds 4h cooldown, 3/day cap, and template self-echo guard.
-- **Technical Debt Cleanup & Performance Optimization (#105)**: Immediate boot delivery for overdue reminders, `UPDATE` policy for `HeartbeatPolicy`/`WeeklySummaryPolicy`, 30s cache + layer decoupling for `PhantomPrefs` throttle map, 7-day/hourly SQL aggregation, and shared widget icon `LruCache`.
-
-### v1.11.0 Release Highlights
-
-- **Consecutive Message Fix & Custom Throttling (#96)**: Implemented content-aware same-key throttling, stacked message tail extraction, DB-windowed replay dedup, and multi-tier title fallback; added "Treat digit micro-changes as same update" toggle and per-app throttle seconds override.
-- **AI Assistant Response Truncation Fix (#95)**: Raised `chatAssistant` `maxTokens` to `4096` with relaxed chat timeouts (`read 120s / callTimeout 180s`), honestly annotating truncation when `finish_reason == "length"`.
-- **Watchdog & Hot-Path Battery Optimization (#94)**: Switched `ShizukuWatchdogService` to 5-min / 60s adaptive backoff, conditionalized `requestRebind` on `!isConnected`, and added `appLabelCache` (`LruCache(64)`) and 30s TTL rule caches on the notification hot path.
-
----
-
-## Installation Guide (No Compilation Required)
-
-1. **Download APK from GitHub Releases (Official Release)**
-   - Go to the **Releases** page on the right side of this repository, select the latest version (e.g., `v4.3.0`), and download the attached `.apk` file.
-
-2. **Or Download Latest Dev APK from GitHub Actions**
-   - Open the GitHub repository page and click the **Actions** tab at the top.
-   - Select **Android Build Check** on the left, and click the latest passing (✓) run on the `main` branch.
-   - Scroll down to **Artifacts**, download `phantomcheck-debug-<number>`, and extract `app-debug.apk`.
-
-3. **Install APK on Your Android Device**
-   - Transfer the APK to your Android phone and tap to install; if prompted about unknown sources, follow the guide to enable "Allow from this source".
-
-4. **Grant Notification Access & Configure API Key**
-   - Follow the in-app onboarding to grant "Notification Access", and enter any supported AI Provider Key in "Settings → API Key Settings" (keys are encrypted locally only).
-
-5. **Enter Google Safe Br
+- **AI Chat Stability & Multi-Action Fixes (#122, #123)**: Added `HTTP 413`-specific error messages in `AiClient` with halved-limit auto-retry in chat (min 25) and quota refund on deep analysis `413`; `ChatScreen` supports multi-action parsing, merged checkable `whitelist` confirmation cards, and honest error reporting 

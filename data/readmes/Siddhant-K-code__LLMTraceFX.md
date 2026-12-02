@@ -688,6 +688,28 @@ an aggregated server, and note that with sampling and `best_of` above `n` a
 span holds the candidate that finished the request. The span does not name
 the model, so `--model` is required.
 
+Every import also runs conformance rules: checks across the whole run for a
+file whose fields are each well formed but that cannot describe what the tool
+claims to have measured. A rule that trips does not refuse the import. The
+artifact gets a `conformance` section with status `inconclusive` and the
+rule's message, `import` prints it, and `gate` leaves the run out. A rule
+runs only when the file states what it needs; the section lists the rules
+that ran (`pass` when none tripped, `not_checked` when none applied).
+Artifacts written before the rules existed have no section and are read as
+before.
+
+| Rule | Tools | Trips when | Upstream report |
+| --- | --- | --- | --- |
+| `request-count-mismatch` | `vllm-bench`, `aiperf`, `aiperf-records`, `guidellm` | completed, failed and incomplete requests do not add up to the request count the run declares (AIPerf's profiling `requests` or `request_count`), or add up to more than a cap (vLLM's `num_prompts`, GuideLLM's `max_requests`; a dataset shorter than the cap ends those runs early). Runs that a duration, session count, fixed schedule, trace dataset or warmup and cooldown window could stop early are not checked | [kubernetes-sigs/inference-perf#913](https://github.com/kubernetes-sigs/inference-perf/issues/913) |
+| `first-token-after-end` | `vllm-bench`, `sglang-bench`, `trtllm-bench`, `guidellm`, `aiperf`, `aiperf-records` | a TTFT statistic is later than the same end-to-end latency statistic, beyond 0.1% plus 1 ms of rounding. When TTFT may cover fewer requests than latency (GuideLLM, AIPerf summaries) only the maximums are compared; `aiperf-records` checks each record | |
+| `warmup-prompt-reuse` | `aiperf-records` | a profiling record re-sends a warmup record's `conversation_id`, so the server's prefix cache already holds the prompt. Checked when every record has a `conversation_id` and there is a warmup phase | [ai-dynamo/aiperf#1656](https://github.com/ai-dynamo/aiperf/issues/1656) |
+| `timestamps-out-of-order` | `aiperf-records` | a successful profiling record's `request_ack_ns` is before its `request_start_ns` or after its `request_end_ns` | |
+
+The cases under
+[`tests/optimizer/fixtures/conformance`](tests/optimizer/fixtures/conformance/cases.json)
+pair each rule with a file that trips it and clean files that do not, so
+another harness can run the same corpus against its own parser.
+
 Imported artifacts work with `gate` only. Gate N baseline imports against N
 candidate imports from the same tool, model, endpoint and load, naming a metric
 and statistic:
@@ -1099,6 +1121,13 @@ shape. Different or unknown settings remain separate. System identity retains
 model and revision, provider, runtime and backend, accelerator, quantization,
 reasoning settings, endpoint route, decode mode, and collection configuration.
 
+The collection configuration is `command.config_hash` in each `record.json`.
+The `collect-mlx`, `native-mtp collect`, `collect-ollama` and `collect-api`
+collectors also write the exact settings they hash as `command.config`,
+including defaults that never appear in `argv`, so a reader can name the
+setting two differing hashes disagree on. Records written before this carry
+only the hash.
+
 The report can carry pass rate, quality, total latency, client or local
 first-token timing, correct cases per minute, provider-reported usage, and
 estimated cost metrics where those values exist. It does not:
@@ -1109,6 +1138,11 @@ estimated cost metrics where those values exist. It does not:
 - combine objectives into a blended score;
 - choose a winner when the evidence is tied, within noise, or limited to one
   system.
+
+A hosted run whose stream tripped a timing rule (`reasoning-in-content` or
+`buffered-stream`, see [Stream conformance](#stream-conformance)) keeps its
+other metrics, but its time to first content is left out and the reason is
+listed under the system's missing evidence.
 
 Cost objectives require `--pricing` with a versioned manifest. No rates are
 built in or fetched. Every monetary result is estimated from provider-reported
@@ -1125,6 +1159,399 @@ See the synthetic, non-benchmark
 `examples/optimizer/compare-report-example.json` and the example policies
 `compare-policy-local-vs-api-latency.json` and
 `compare-policy-cost-per-correct-case.json`.
+
+#### Paired A/B
+
+`compare-ab` answers a narrower question than `compare`: two sets of runs, A
+and B, were meant to differ only in the settings you name. Did they, and did
+the change move pass rate, total latency or time to first token?
+
+```bash
+uv run llmtracefx-optimizer compare-ab \
+  --a artifacts/q4/rep-1 artifacts/q4/rep-2 \
+  --b artifacts/q8/rep-1 artifacts/q8/rep-2 \
+  --vary quantization \
+  --accept-difference runtime_version \
+  --output artifacts/q4-vs-q8.json
+```
+
+Runs pair on the task alone: workload id, version, prompt hash and context
+tier. Everything else is checked, not keyed on. The pre-check compares every
+recorded identity field, every leaf of `command.config` and every recorded
+server-side engine setting across the sides and gives one of four results:
+
+| Pre-check | Meaning | Exit |
+|---|---|---|
+| `clean` | Only `--vary` and `--accept-difference` settings differ, and each `--vary` setting differs in every pair | 0 |
+| `unvaried` | A `--vary` setting is the same on both sides in some pair | 2 |
+| `unverifiable` | A difference cannot be ruled out: a field is recorded on only some runs, the configuration hashes differ and some run has no `command.config` to show why, or engine settings were captured for some runs and not others | 2 |
+| `confounded` | An undeclared setting differs between or within the sides | 2 |
+
+Invalid input exits 1. Metric verdicts are `inconclusive` unless the
+pre-check is `clean`, because a difference could come from the undeclared
+setting. With no `--vary`, a `clean` result is an A/A drift check: nothing
+recorded differs, so any verdict is run-to-run noise or unrecorded drift.
+
+A name is either a recorded field (`model_id`, `model_revision`,
+`tokenizer_revision`, `quantization`, `model_family`, `provider`, `endpoint`,
+`reasoning_effort`, `thinking_type`, `runtime_name`, `runtime_version`,
+`runtime_backend`, `runtime_git_revision`, `accelerator`, `os_name`,
+`os_version`, `architecture`, `cpu_model`, `total_memory_gb`, `decode_mode`,
+`speculative_method`, `speculative_depth`, `seed`, `max_output_tokens`,
+`temperature`, `top_p`, `request_shape`, `quality_metric`) or
+`config.<path>` into `command.config`, such as
+`config.request_parameters.temperature` or `config.prefill_step_size`, or
+`engine.<setting>` for a server-side engine setting (below). A config path
+that records a named setting belongs to it, so declaring either declares
+both. A key one side's payload lacks shows as `(absent)` and counts
+as a difference. The per-request `provider_extensions.request_id` is ignored.
+Runs collected before `command.config` was recorded can only be checked by
+their named fields; accept `execution_config_hash` to rely on those alone.
+
+Each metric gets an exact two-sided sign test over pairs, at `--alpha`
+(default 0.05) split evenly across the metrics that have data, plus the
+logprob test when both sides recorded logprobs (see "Per-token logprobs"
+below), two tests with `--speculative` (see "Speculative decoding"
+below) and three with `--kv-cache` (see "KV cache" below). A pair counts
+once however many runs it has, and each side contributes the same number of
+runs to it (extra runs are dropped in a fixed order and counted in the
+report). The output states the fewest pairs that can reach significance;
+with three metrics at 0.05 that is 7. Pass rate reports the mean difference
+B minus A, with a paired Newcombe interval when every pair has one run per
+side. Latency and time to first token report the median B/A ratio, below 1
+when B is faster, with a distribution-free interval.
+
+Limits:
+
+- A collector failure the record describes counts as a pass-rate fail.
+  Latency and time to first token use only runs without an error, so a side
+  that fails its slow requests looks faster than it is. Read them together
+  with pass rate.
+- Local prefill and hosted time to first content are different quantities.
+  When the sides mix them, time to first token is not measured.
+- Only recorded settings are checked. A server-side setting that neither
+  the engine probe nor `--engine-config` records is invisible here.
+
+##### Server-side engine settings
+
+`command.config` holds what the client sent. How the server was launched
+(KV block size, prefix caching, chunked prefill, KV cache dtype, memory
+fraction, parallelism) never appears in a request, yet it moves latency as
+much as any request setting. `workloads run-api` can record it in each row's
+`final_record.json`, under `engine`:
+
+```bash
+uv run llmtracefx-optimizer workloads run-api \
+  --matrix output/matrix/manifest.json \
+  --output-dir output/a \
+  --provider local-vllm \
+  --endpoint http://127.0.0.1:8000/v1/chat/completions \
+  --model-id my-model \
+  --api-key-env VLLM_API_KEY \
+  --engine-probe vllm \
+  --engine-config engine.json
+```
+
+- `--engine-probe vllm` reads the `vllm:cache_config_info` metric from
+  `/metrics` beside the endpoint (block size, cache dtype, prefix caching,
+  GPU memory utilization, CPU offload, swap space, sliding window and the
+  other `CacheConfig` choices) and the version from `/version`. vLLM drops
+  the metric when launched with `--disable-log-stats`. It does not publish
+  tensor parallelism or chunked prefill there; declare those.
+- `--engine-probe sglang` reads `/server_info`, or `/get_server_info` on
+  older releases, and keeps an allowlist of its server arguments:
+  scheduling and memory, parallelism, dtype and quantization, attention and
+  sampling backends, CUDA graphs, speculative decoding, LoRA and version.
+  Model and draft paths keep only their last component.
+- `--engine-config FILE` declares settings yourself, for any engine or for
+  a setting the probe does not read. It is a JSON object; nested objects
+  become dotted keys, so `{"scheduler": {"policy": "fcfs"}}` records
+  `scheduler.policy`. Values are strings, numbers, booleans, null or lists
+  of them. Keys that name a credential, and values holding the API key or a
+  bearer token, are refused. With a probe, a declared value that disagrees
+  with the probed one fails that row's capture.
+
+Only an allowlist is kept, so launch commands, paths and keys an engine
+reports never reach a record. Values the engine works out at startup, such
+as how many KV blocks fit, go under `engine.observed` and are never
+compared. The probe sends GET requests with the run's credential to the
+endpoint's origin just before each row's request, so every record carries
+the settings its request was served under. If the first of those fails,
+the run exits 1 before sending any request. A later failure is written to
+that row's `engine.error` and the row still runs. Rows that resume or are
+unsupported send nothing, so they are never probed.
+
+Engine settings are not part of the configuration hash. A resumed row keeps
+the capture it was collected with, so adding `--engine-probe` to a finished
+run records nothing until you rerun it with `--no-resume`. Behind a load
+balancer the probe can reach a different replica than the request did;
+probe one replica directly, or declare the settings when replicas could
+differ.
+
+`compare-ab` reads each setting as `engine.<setting>`:
+
+- An undeclared setting that differs confounds the result. Name it with
+  `--vary engine.block_size`, or `--vary engine` for every engine setting;
+  a prefix such as `engine.scheduler` names every setting under it.
+- A setting recorded by some captured runs and missing from others makes
+  the result `unverifiable`, for example when the sides probed different
+  engines. Accept the settings that do not matter.
+- Once any run has a capture, a pair with a run that was not probed, or
+  whose capture failed, makes the result `unverifiable`: that run could
+  have been served differently. `--accept-difference engine_capture`
+  relies on the runs that were captured.
+- When no run has a capture, the result is unchanged and the report notes
+  that server settings were not checked.
+
+Engine settings stand apart from the named fields: declaring `quantization`
+does not declare `engine.quantization`, and each is checked on its own.
+
+##### Per-token logprobs
+
+`workloads run-api --top-logprobs K` asks the server for each generated
+token's log probability and its top K alternatives (1 to 20) and records
+them in each row's `api_evidence.json`, under `logprobs`. They are the
+input for comparing two sides token by token, such as a quantized model
+against its full-precision reference; `compare-ab` compares them (below).
+
+- The flag is part of the request and its hash, so rows collected without
+  it are sent again rather than resumed.
+- A missing or malformed block never fails a row. It is recorded as
+  `logprobs.error` with no positions.
+- Positions that stream with reasoning deltas are counted as
+  `reasoning_positions_skipped` and never recorded, because their tokens
+  spell the reasoning text. Positions on a chunk with no text, which SGLang
+  sends when a parser holds text back, go with the next chunk that has text,
+  or with the last one at the end of the stream.
+- The section ends with an error, rather than record positions out of line
+  with the answer, when a chunk mixes reasoning and answer text, or when an
+  answer chunk without positions follows a reasoning chunk with some. SGLang
+  puts all of a decode step's positions on its first chunk, so the answer's
+  first tokens can arrive with the end of the reasoning.
+- Values are clamped to [-9999, 0], the floor vLLM uses for `-inf`. At most
+  8192 positions or 16 MiB of token text are kept; `positions_seen` counts
+  the rest.
+- If the tokens spell the API key, or a cut or capped section ends partway
+  into it, every position is withheld.
+- vLLM reports logprobs before temperature and penalties are applied unless
+  launched with `--logprobs-mode processed_logprobs`. Launch both sides the
+  same way.
+
+When both sides recorded logprobs, `compare-ab` compares them. Two answers
+condition on the same text up to and including their first differing token,
+so those positions are compared and nothing after them is. For each pair of
+runs (A's first against B's first, and so on) it reports:
+
+- top-1 agreement: how often both sides rank the same token first;
+- a lower bound on the KL divergence per token from A to B, over the tokens
+  both sides reported plus one bucket for everything else. Merging tokens
+  can only lower KL, so the divergence of the reported distributions is at
+  least this. `shared_mass` is how much of A's probability the shared
+  tokens cover;
+- first divergence at 16, 64 and 256 tokens: whether the answers were still
+  the same that far in (`survived`), had split (`diverged`), or stopped
+  being observed first (`censored`, such as at a length cap).
+
+Two runs of one system differ too, so these numbers alone cannot say B is
+different. The noise-floor test asks, unit by unit, whether B's second run
+sits further from A's first run than A's second run does, over the
+positions both comparisons share and can both score. Taking the second run on each side keeps
+both in the same place in their side's sequence. It needs two runs of each
+unit per side, such as two results directories per side as in the example
+above. An exact two-sided sign test over the units gives:
+
+| Verdict | Meaning |
+|---|---|
+| `departs` | B is further from A's first run than A's repeat is, in significantly more units |
+| `b_closer` | A's repeat is further, in significantly more units. The runs are not interchangeable, so check how each side was collected |
+| `no_departure_detected` | Neither direction is significant. This does not show the distributions match |
+| `no_noise_floor` | No unit has two usable runs on each side; the figures are descriptive only |
+| `unsupported` | No unit has a usable run on both sides |
+| `inconclusive` | The pre-check is not `clean` |
+
+The test joins the `--alpha` split when both sides asked for logprobs on
+some paired run, whatever came back, so the split is fixed before anything
+is compared. Its verdict never changes the exit code. With no logprobs on
+either side, the report's `logprobs` is `null`.
+
+A run is not compared when its section records an error, when it produced
+hidden reasoning (its answer conditions on text that was never recorded),
+when its tokens do not spell its `response.txt` from the start, or when its
+artifact set changed after it loaded. The report counts each case per side.
+Positions after the text runs out, such as an end token, are not compared.
+A run ends naturally only when its text was used up, the server said
+`stop` and no position went unrecorded; otherwise the rest of the answer is
+treated as unobserved.
+
+Limits:
+
+- Tokens are matched by their text. The pre-check is what shows both sides
+  serve the same model, and so the same tokenizer. Tokens that render to
+  the same text cannot be told apart.
+- Sides that asked for different K are compared at the smaller one.
+- The bound is on the reported numbers. Engines that report logprobs before
+  or after temperature, or round them, differ for that reason alone. The
+  pre-check catches it when the setting that causes it is recorded.
+- `departs` means the token probabilities differ, not that B answers worse.
+  Read it with pass rate.
+- Sampled decoding makes answers split sooner, so fewer positions are
+  compared. Compare at temperature 0 to see further.
+
+##### Speculative decoding
+
+`compare-ab --speculative` asks whether a change in draft acceptance bought
+a faster decode. The two can part ways: a deeper draft accepts more tokens
+per step but costs more to verify, and a larger draft model accepts more but
+drafts slower. Both are tested on the same runs:
+
+- time per output token (`tpot`): the decode time over N - 1 output tokens,
+  as a median B/A ratio with the same sign test as the other metrics. Below
+  1 means B decodes faster per token;
+- the draft acceptance rate: accepted over drafted tokens, pooled per unit
+  and side, as the median B minus A difference with a sign test.
+
+The decode time is:
+
+- for `workloads run-api`, the client-observed span from the first
+  generated event to the last (`statistics.generation_window_ms`). It is
+  used only when the collector also wrote
+  `provider_completion_tokens_per_second`, which it does only when the
+  window spans every counted token, reasoning included, and never when the
+  stream tripped a timing rule. A stream that sends several tokens in its
+  first event makes the value coarse; both sides of a pair share that, so
+  the ratio still compares them;
+- for `collect-mlx`, `timing.decode`, from the first token to the end.
+
+Sides that mix the two get no `tpot` verdict. Draft counts come from the
+server's own report (`server_reported.normalized.draft_tokens` and
+`accepted_draft_tokens`, from vLLM or SGLang; see "Server-side view of the
+same request") or, for local runs, `speculative.proposed_tokens` and
+`accepted_tokens`. mlx-lm records how many draft tokens it accepted but not
+how many it drafted, so its acceptance rate cannot be computed and the
+report says so.
+
+Both tests use one set of runs. When some unit has runs with a decode time
+and usable counters on both sides, only such runs are used (`joint`), so an
+acceptance change is never set against a speed change measured on other
+runs. Otherwise the test whose evidence some unit has on both sides runs
+alone (`tpot_only` or `acceptance_only`), and with neither nothing is tested
+(`none`). Each side contributes the same number of runs per unit, as for
+the other metrics.
+
+The flag (`speculative.flag`) combines the two. X is the side whose
+acceptance rate is significantly higher (`speculative.flag_side`):
+
+| Flag | Meaning |
+|---|---|
+| `speedup` | X accepts more and decodes faster per token |
+| `acceptance_with_slowdown` | X accepts more but decodes slower per token |
+| `acceptance_without_speedup` | X accepts more, `tpot` shows no difference, and its interval rules out a per-token speedup for X of `--min-speedup` (default 0.05) or more |
+| `speedup_not_established` | X accepts more, and a speedup of that size is neither shown nor ruled out. More units would settle it |
+| `no_acceptance_difference` | Neither side accepts significantly more |
+| `acceptance_unknown` | Acceptance cannot be compared, for example because only one side recorded counters. The `tpot` verdict still says which side decodes faster |
+| `inconclusive` | The pre-check is not `clean` |
+
+`--speculative` adds both tests to the `--alpha` split whether or not the
+runs carry the evidence, so the split is fixed before anything is compared.
+With three metrics at 0.05, each of the five tests gets 0.01 and a verdict
+needs at least 8 pairs. The flag never changes the exit code. Without
+`--speculative` the report's `speculative` is `null`, and its `notes` say
+when the paired runs show speculative decoding.
+
+For each side the report also describes every paired run, tested or not:
+how many show speculation on, off or unknown, why decode times or counters
+could not be used, the pooled acceptance rate, the accepted share (accepted
+draft tokens over all output tokens, so how much of the answer the draft
+wrote) and the median time per output token.
+
+Limits:
+
+- Time per output token leaves out time to first token, so a change that
+  slows prefill and speeds decode shows only the second half here. Read it
+  with total latency and time to first token.
+- A hosted window is client-observed, so it includes network delivery
+  between events.
+- Acceptance rate and accepted share answer different questions. A deeper
+  draft can raise the share while lowering the rate.
+
+##### KV cache
+
+`compare-ab --kv-cache` asks whether a change moved the first run of a
+prompt, the runs after it, or both. A prefix cache makes the second request
+for a prompt cheaper than the first, so a unit that ran several times per
+side mixes two populations. Pooling them hides a change that leaves the
+first run alone and speeds every later one, such as a larger cache or a
+host memory tier.
+
+Each unit's runs on a side are ordered by their recorded start time. The
+earliest is the first sight; the rest are repeats. Three tests follow:
+
+- `first_ttft`: time to first token on the first sight, as a median B/A
+  ratio with the same sign test as the other metrics;
+- `repeat_ttft`: the same on the repeats. Repeats are matched by position
+  before any run is filtered. With three runs of a unit on A and two on B,
+  only the second run on each side is compared and A's third counts as
+  dropped to balance. A later run never stands in for a failed one;
+- `repeat_reuse`: the share of the prompt the server reported as cached
+  (`cached_prompt_tokens` over `prompt_tokens`), pooled over the matched
+  repeats of each unit and side, as the median B minus A difference.
+
+| `repeat_reuse` verdict | Meaning |
+|---|---|
+| `a_higher`, `b_higher` | That side's repeats reuse a significantly larger share of the prompt |
+| `no_difference_detected` | Neither direction is significant |
+| `unsupported` | No unit has a repeat with both counts on both sides; `runs_not_usable` says why, per side |
+| `inconclusive` | The pre-check is not `clean` |
+
+The reuse sign test keeps tied units. Two sides often reuse exactly the
+same share, and dropping those ties would test a different question: 8
+units up and 24 unchanged have a median difference of zero, yet 8 of 8 is
+significant on its own.
+
+Only the start time orders runs. The run id and the results directory never
+break a tie, since neither says which request reached the server first. A
+unit is left out of all three tests, and named in `notes`, when a start or
+end time on either side has no time zone or cannot be read, when two of its
+runs started at the same instant, or when one started before another ended.
+A failed run keeps its place: it may still have shown the server the
+prompt, so the run after it is a repeat.
+
+`--kv-cache` adds the three tests to the `--alpha` split whether or not the
+runs carry the evidence, so the split is fixed before anything is compared.
+With three metrics at 0.05, each of the six tests gets 0.05/6 and a verdict
+needs at least 8 pairs; with `--speculative` as well, 9. The verdicts never
+change the exit code. Without `--kv-cache` the report's `kv_cache` is
+`null`, and its `notes` say when some unit ran more than once and reported
+cached tokens.
+
+For each side the report also describes the first-sight and repeat runs:
+how many failed, the median time to first token, the pooled cached share,
+and the median over units of repeat over first-sight time to first token.
+SGLang with HiCache reports where cached tokens came from
+(`cached_tokens_details`); the report sums them over the repeats by tier
+(`device`, `host`, `storage`) and names the storage backend.
+
+First sight is not the same as a cold cache. Nothing recorded shows the
+cache was empty, so the strata are named for the order the runs came in.
+To make the first sight cold:
+
+1. Reset the cache before each side: restart the server, or call
+   `POST /flush_cache` on SGLang or `POST /reset_prefix_cache` on vLLM
+   (started with `VLLM_SERVER_DEV_MODE=1`).
+2. Run each side as one block, A then B, one request at a time. The report
+   notes every endpoint where A's runs and B's runs overlap in time, since
+   one side may have warmed the cache for the other.
+
+Limits:
+
+- Units that share a cache are not independent. A common system prompt
+  cached by one unit speeds the next. Read p-values as conditional on the
+  workload and the order it ran in.
+- Hosted APIs report cached tokens on their own terms. A provider that
+  caches only long prefixes reports zero for short prompts on both sides.
+- A unit that ran once per side has a first sight and no repeats, so
+  `repeat_ttft` and `repeat_reuse` need two or more runs of each unit per
+  side.
 
 ### Optimize an approved path
 
@@ -1348,495 +1775,21 @@ sends nothing leaves nothing. See
 [Per-request server numbers](docs/load-sweeps.md#per-request-server-numbers)
 for the field mapping and the pinned upstream sources.
 
-#### Viewing a run as a trace
+#### Stream conformance
 
-```bash
-uv run llmtracefx-optimizer export perfetto \
-  --record output/local-vllm/record.json \
-  --api-evidence output/local-vllm/api_evidence.json \
-  --server-metrics output/local-vllm/server_metrics_evidence.json \
-  --output output/local-vllm/trace.json
-```
+`collect-api` checks each stream for three server or proxy behaviours that
+leave a run looking healthy while its timing or tool calls are wrong. A rule
+that trips does not fail the run. `api_evidence.json` gets a
+`stream_conformance` section with status `inconclusive` and the rule's
+message, and `collect-api` prints it. A rule runs only when the stream gives
+it something to judge; the section lists the rules that ran (`pass` when none
+tripped, `not_checked` when none applied). Messages never quote the answer.
 
-Open `trace.json` in [ui.perfetto.dev](https://ui.perfetto.dev). Swap
-`perfetto` for `otlp` to get OTLP/JSON instead.
-
-`export perfetto-proto` writes the same run as a native Perfetto protobuf
-trace (TracePacket and TrackEvent), which also holds tracks the Chrome JSON
-format cannot:
-
-```bash
-uv run llmtracefx-optimizer export perfetto-proto \
-  --record output/local-vllm/record.json \
-  --api-evidence output/local-vllm/api_evidence.json \
-  --gpu-energy output/local-vllm/gpu_energy_evidence.json \
-  --output output/local-vllm/trace.pftrace
-
-uv run llmtracefx-optimizer export perfetto-proto \
-  --sweep output/sweep/ --gpu-energy output/sweep/gpu_energy_evidence.json \
-  --output output/sweep/sweep.pftrace
-```
-
-- One run: the spans, the SSE events as instants, the cumulative output
-  characters as a counter, and one power counter in watts per GPU from the
-  `--gpu-energy` samples.
-- A sweep (`sweep.json` or its directory): one slice per point, one slice per
-  request on shared lanes so overlapping requests stay visible, a flow from
-  each request's scheduled time to its dispatch (so dispatch lag is a drawn
-  arrow), a first token instant, a derived requests in flight counter, and
-  the power counters on the same clock.
-
-Power is drawn only when the evidence window holds the whole run (its
-`started_at` to `ended_at`) or the whole sweep.
-Samples are placed by the evidence's alignment assumption, which is in each
-power track's description. Anything left out is listed as
-`Not exported: ...`. No dependency is added; the encoder is pure Python and
-was checked against the Perfetto protos and `trace_processor` v59.1. The JSON
-`export perfetto` stays as the fallback for tools that only read Chrome
-traces.
-
-#### Exporting GenAI metrics
-
-```bash
-uv run llmtracefx-optimizer export otlp-metrics output/ \
-  --output output/genai-metrics.jsonl
-```
-
-Pass record files or directories. Directories are searched for `record.json`,
-and `api_evidence.json` and `server_metrics_evidence.json` next to each record
-are used when present. All runs go into one cumulative histogram per metric
-and attribute set. Each point carries `llmtracefx.provenance` and
-`llmtracefx.source`, so values measured in different ways stay apart, and each
-run is linked to its `export otlp` trace through an exemplar. Local runs are
-skipped. Every value that is left out is listed as `Not exported: ...`.
-
-| Metric | Derived from | Left out when |
+| Rule | Trips when | Effect |
 | --- | --- | --- |
-| `gen_ai.client.inference.duration` | `record.timing.total` | no total in ms |
-| `gen_ai.client.inference.time_to_first_chunk` | first reasoning or content event in the API timeline | not streamed, no chunk arrived, or the run ended in tool calls |
-| `gen_ai.client.inference.time_per_output_chunk` | gaps between consecutive reasoning or content events | as above, or fewer than two chunks, or the event list was truncated |
-| `gen_ai.client.inference.operation.input_tokens`, `.output_tokens` | `record.tokens` | token counts are estimated or have no provenance |
-| `gen_ai.server.time_to_first_token` | vLLM or SGLang TTFT histogram | the server window is not attributable, holds more than one request, or the run failed |
-| `gen_ai.server.time_per_output_token` | vLLM or SGLang TPOT histogram | as above; vLLM records 0 for one-token replies, and TGI's per-token mean includes prefill, so neither is mapped |
-| `gen_ai.server.request.duration` | vLLM, SGLang or TGI end to end latency histogram | as above |
-| `llmtracefx.gpu.energy`, `llmtracefx.gpu.power.average` | `gpu_energy_evidence.json` next to the record | the evidence is refused, its window is shared with another run, or the run failed |
-| `hw.energy` | per GPU energy in `gpu_energy_evidence.json` | as above, or the GPU has no UUID, or its window overlaps another window on the same GPU |
+| `reasoning-in-content` | the answer opens with a `<think>` block, holds a `</think>` with no opening tag (a chat template that prefills it), or opens with harmony channel markup (`<\|channel\|>`, `<\|start\|>`, or `analysis...assistantfinal` once the special tokens are stripped). The server's reasoning parser is off or wrong, so the first content token is really the first reasoning token. An empty `<think></think>` is ignored | `compare` leaves out the run's time to first content |
+| `buffered-stream` | 16 or more content, reasoning or tool call events arrived at 8 or more events per network read on average. An unbuffered server sends each event as its own HTTP chunk and each read returns at most one chunk, so a healthy stream averages close to one. Only a server or proxy that holds the stream back (nginx `proxy_buffering on`, a gateway that batches) packs that many into each read, and the client saw them late | `compare` leaves out the run's time to first content |
+| `tool-call-in-content` | tools were offered, no structured `tool_calls` arrived, and the answer holds a tool call marker (Hermes `<tool_call>`, `<\|tool_call\|>`, Mistral `[TOOL_CALLS]`, Llama `<\|python_tag\|>`, DeepSeek `<｜tool▁calls▁begin｜>`). The server's tool parser is off | the run is inconclusive; timing stands |
 
-`hw.energy` follows the hardware semantic conventions at
-[`open-telemetry/semantic-conventions@fb30ca1` (v1.45.0)](https://github.com/open-telemetry/semantic-conventions/blob/fb30ca17193b551473b1f43c315482918ab6987c/model/hardware/common-metrics.yaml#L4-L16):
-a monotonic sum in J with `hw.type` set to `gpu`, `hw.id`, and `hw.name`. There
-is one point per GPU per evidence window. `hw.id` is the SHA-256 of the GPU
-UUID, so it stays the same across runs and hosts, and a GPU with no UUID is
-left out. The points use delta temporality, since the windows of different
-runs leave gaps that a cumulative total would hide. To get a running total in
-Prometheus, put the Collector `delta_to_cumulative` processor before the
-`prometheus` exporter. Without it, the exporter in Collector contrib 0.165.0
-only adds a window that starts exactly where the previous one ended, and
-otherwise keeps just the latest window. The observation count does not
-include these points, since they repeat the `llmtracefx.gpu.energy` values.
-
-### Ollama native API
-
-```bash
-uv run llmtracefx-optimizer collect-ollama \
-  --run-id ollama-baseline \
-  --model qwen3:0.6b \
-  --prompt-file examples/optimizer/api-smoke-prompt.txt \
-  --output-dir output/ollama-baseline \
-  --max-output-tokens 64
-```
-
-`--endpoint` defaults to `http://127.0.0.1:11434` and `--api` to `chat`.
-The record's `timing.model_load`, `timing.prefill` and `timing.decode` come
-from Ollama's `load_duration`, `prompt_eval_duration` and `eval_duration`,
-labelled `provider_reported`. `ollama_evidence.json` keeps the raw
-nanosecond fields and the client TTFT. Add `--dry-run` to write the request
-plan without sending anything. See
-[`docs/load-sweeps.md`](docs/load-sweeps.md#sweep-ollama) for the field
-mapping and `sweep-ollama`.
-
-### Trace replay
-
-`replay` sends a published arrival trace to an OpenAI-compatible endpoint at
-the times the trace records. Eight formats are read, each named with
-`--format` and never guessed from the file:
-
-- `mooncake`: Mooncake JSONL with `timestamp` (ms), `input_length`,
-  `output_length` and `hash_ids` (one id per 512-token block by default, see
-  `--block-size`).
-- `burstgpt`: the BurstGPT CSV (`Timestamp`, `Model`, `Request tokens`,
-  `Response tokens`, `Total tokens`, `Log Type`). Rows with zero tokens are
-  refused unless `--exclude-failed` drops and counts them.
-- `burstgpt-sessions`: the v2.0 `BurstGPT_3.csv` files
-  ([README at d895a53](https://github.com/HPMLL/BurstGPT/blob/d895a53bb7b8ec137d0d2fe203b335835a78c10a/README.md#schema)),
-  replayed as sessions. Rows with the same `Session ID` form one session; a
-  row with an empty `Session ID` (every API log row) is a session of one
-  request. `Timestamp` plus `Elapsed time` is a request's recorded end.
-  `--model` and `--log-type` must keep whole sessions: some conversations
-  switch between ChatGPT and GPT-4, so a filter that keeps part of one is
-  refused. BurstGPT records no cached tokens and does not say whether
-  `Request tokens` includes earlier turns, so both are recorded as unresolved
-  and turns share no prompt prefix.
-- `aiperf-single-turn`: AIPerf `single_turn` JSONL with `timestamp` (ms),
-  `text` and `output_length`. This covers ShareGPT-style prompts with arrival
-  times.
-- `aiperf-multi-turn`: AIPerf `multi_turn` JSONL. Lines with the same
-  `session_id` form one session. A session's first turn is sent at its
-  `timestamp`; each later turn waits for the previous one to complete, then
-  for its `delay` or until its `timestamp`. Its prompt resends the earlier
-  turns, with synthetic answers whose length is each turn's `output_length`.
-  Select with `--max-sessions`; `--max-requests` is refused because it would
-  cut a session. Mooncake has no multi-turn format, so its conversation trace
-  is read with `mooncake`.
-- `weka`: Weka's Claude Code session traces
-  ([spec](https://github.com/callanjfox/agentic-coding-analysis/blob/15e88f72f902c7852c330caf2cc11722e5dbc1aa/docs/TRACE_FORMAT.md)),
-  one conversation per line with its `block_size` and a `requests` list of
-  `t` (s), `in`, `out`, `hash_ids` and `api_time`. A conversation is a session.
-  Its `hash_ids` name blocks within that conversation only, so the same id on
-  two lines is two different texts. Every conversation in these traces starts
-  near `t` 0, so pick a few with `--max-sessions`. Subagent entries, a
-  `hash_id_scope` other than `local`, and a `block_size` that differs between
-  lines are refused; `--block-size` is refused because the file declares it.
-- `otel-genai`: OTLP/JSON trace exports, one `TracesData` per line, read with
-  the GenAI semantic conventions
-  ([pinned](https://github.com/open-telemetry/semantic-conventions-genai/tree/76e0c19e7fe11dc693fe258642363a438af4d3aa)).
-  Each `chat`, `text_completion` or `generate_content` span is one request,
-  with `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` as its
-  lengths and its start time as its arrival. Spans of one `traceId` form a
-  session. Agent, tool and embedding spans are skipped and counted, and a span
-  with token usage but no `gen_ai.operation.name` is refused as ambiguous.
-  Deprecated `gen_ai.usage.prompt_tokens` and `completion_tokens` are used
-  only when the current name is absent. Failed spans (status `ERROR` or an
-  `error.type`) are refused unless `--exclude-failed` drops and counts them.
-  Prompt and message attributes are never read.
-- `azure-copilot-agent`: the GitHub Copilot coding agent traces in
-  `Azure/AzurePublicDataset`
-  ([spec at 6ada330](https://github.com/Azure/AzurePublicDataset/blob/6ada3303f998fabc0ce5f7dca2c7cb568e4e77d0/GitHubCopilotCodingAgentDataset2026.md)),
-  one session per line with `session_id`, `date` and `turns`. Every LLM call
-  in a session's turns is one request, with `tokens.prompt` and
-  `tokens.completion` as its lengths. `timestamp` is read as the call's end
-  and `timestamp` minus `duration_ms` as its start. The spec does not say
-  which it is and the upstream `trace_loader.py` adds the duration instead,
-  but read that way 104,758 of 335,594 later calls in the 2026-06-06 day
-  overlap the previous call of their session, against 10 read as the end. The per-call `tokens.cached`
-  count is kept next to each request as `recorded_cached_prompt_tokens`
-  (`trace_declared`) and reported next to the provider's own cached count
-  after a run. Calls whose `result` is not `Success`, calls with no token
-  counts and calls with zero prompt or completion tokens are refused unless
-  `--exclude-failed` drops and counts them. Tool batches are counted, not
-  replayed. A day is published as `date.YYYY-MM-DD.tar.gz` holding gzipped
-  shards; extract it, then decompress the shards into one file
-  (`tar -xzf date.2026-06-06.tar.gz && gunzip -c date=2026-06-06/shard-*.jsonl.gz > day.jsonl`).
-  Piping the tar stream straight into `gunzip` stops after the first shards
-  and reads a partial day. Some
-  sessions in a day file start months before its `date`, and `--start-s`
-  windows by session start, so `validate` reports how many do.
-- `bailian`: the Qwen Bailian usage traces in
-  `alibaba-edu/qwen-bailian-usagetraces-anon`
-  ([spec at 5f7439c](https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon/blob/5f7439c51ec248a0c585f7d90a41a6f57773b912/README.md#data-specification-of-the-traces)),
-  one request per line with `chat_id`, `parent_chat_id`, `timestamp` (s),
-  `input_length`, `output_length`, `type`, `turn` and `hash_ids` (one id per
-  16-token block). A request whose `parent_chat_id` is -1 starts a session;
-  each other request follows the request it names, which must come earlier in
-  the file, sit one `turn` before it and have no other follow-up.
-  `input_length` already includes the earlier turns, so each request is one
-  prompt of that length. Bailian hashes each block's content alone, so the
-  same id can appear at different positions; only leading ids whose whole
-  prefix was seen earlier count as reusable. The trace records no request end
-  and no cached tokens, so a later turn waits for the previous one and its
-  own recorded start, and both are recorded as unresolved. `type` is counted,
-  not filtered. Leave `--block-size` out or pass 16. The files are Git LFS
-  objects, so download them from `media.githubusercontent.com`, not
-  `raw.githubusercontent.com`.
-
-```bash
-# No network: check the file, then write the schedule.
-uv run llmtracefx-optimizer replay validate trace.jsonl --format mooncake
-uv run llmtracefx-optimizer replay plan trace.jsonl --format mooncake \
-  --time-scale 0.5 --max-requests 1000 --output-dir replay-plan
-
-# Send it to a local server.
-export LOCAL_KEY=unused
-uv run llmtracefx-optimizer replay run trace.jsonl --format mooncake \
-  --time-scale 0.5 --max-requests 1000 \
-  --endpoint http://127.0.0.1:8000/v1/chat/completions \
-  --model-id my-model --api-key-env LOCAL_KEY --output-dir replay-run \
-  --server-metrics-url http://127.0.0.1:8000/metrics
-```
-
-Mooncake, BurstGPT, Weka, OTel, the Copilot agent and Bailian traces give
-lengths, not text, so prompts are synthetic. One
-word stands in for one token, so the planned prompt length is labelled
-`estimated` and the provider's `prompt_tokens` is recorded next to it. Every
-Mooncake hash block becomes the same text wherever it appears, so requests
-that share leading `hash_ids` share a byte-identical prefix. Prompt text
-comes from a salt that is random per run unless `--prompt-salt` is given, so
-a replay never hits cache entries left by an earlier one. Prompt text is never
-written to disk; only its sha256 is.
-
-In `weka`, `otel-genai`, `burstgpt-sessions`, `azure-copilot-agent` and
-`bailian` traces a session's first
-request is sent at its recorded start. Each later request waits until the
-previous one completes, then for the idle gap the trace recorded between the
-previous request's end (`t` plus `api_time`, the span's end, `Timestamp`
-plus `Elapsed time`, or a Copilot call's `timestamp`) and its own start. When the trace has
-no end for the previous request, or it overlapped this one, the request waits
-for the previous one and its own recorded start instead. AIPerf's Weka reader
-sends such a request at once; waiting for the recorded start keeps the trace's
-spacing. `validate` counts how many requests used each rule. None of these
-formats resends earlier turns: each request is one prompt of its recorded input
-length. Weka prompts are built from hash blocks like Mooncake's, so requests
-in a conversation share their recorded prefix; leftover tokens past the last
-hashed block are text unique to that request. Bailian prompts are built
-the same way from its 16-token blocks, with ids shared across the whole file,
-so a later turn starts with its earlier turns' text. OTel spans carry no block ids,
-so their prompts share nothing, and neither do BurstGPT or Copilot agent
-turns. The Copilot agent traces record cached tokens but not which text was
-cached, so prefix sharing is recorded as unresolved. Concurrent spans of one trace, such as
-parallel subagent calls, are sent one after another.
-
-`export otlp` writes one line per run, so exported runs replay as they are.
-Each run becomes a session of one request:
-
-```bash
-uv run llmtracefx-optimizer export otlp --record run1/record.json \
-  --api-evidence run1/api_evidence.json --output run1.otlp.json
-cat run1.otlp.json run2.otlp.json > runs.jsonl
-uv run llmtracefx-optimizer replay plan runs.jsonl --format otel-genai \
-  --output-dir replay-plan
-```
-
-Raw session ids, `traceId`s and conversation ids are never written; sessions
-are numbered by first arrival.
-
-Cache read, cache write and reasoning token attributes are read too, including
-the older `gen_ai.usage.cache_creation.input_tokens` name. The conventions
-count them inside the input and output totals, so a span whose parts exceed
-its total is refused. Their sums are recorded under
-`source.details.recorded_usage_parts`; request sizes still come from the
-input and output totals.
-
-`--tokenizer` makes synthetic lengths exact. It takes a Hugging Face repo id
-(`--tokenizer-revision` pins a branch, tag or commit), a `tokenizer.json`
-file, or a directory holding one, and needs the optional extra
-(`uv sync --extra tokenizer`). Prompts then use only words that are one token
-each, and every prompt is encoded and checked: it must be exactly the trace's
-length, one token per word, so Mooncake block boundaries fall on token
-boundaries. A merge between words refuses the plan instead of padding or
-trimming. Lengths are labelled `tokenizer_exact` and count the prompt text
-only; the chat template and special tokens the server adds are not counted,
-and the result reports provider `prompt_tokens` minus the tokenizer count.
-The schedule records the tokenizer name, tokenizer.json sha256, revision and
-resolved commit. For multi-turn traces each synthetic answer is checked the
-same way, and a turn's count is the sum of its messages, each encoded on its
-own.
-
-`--time-scale` multiplies every gap between arrivals. `--start-s`, `--end-s`
-and `--max-requests` choose a window. `max_tokens` is the trace's output
-length; `--ignore-eos` asks vLLM and SGLang to generate all of it. `run`
-refuses a non-loopback endpoint unless `--allow-remote-load` is given, because
-it can send thousands of requests.
-
-`run` writes `replay_schedule.json`, `replay_requests.jsonl` (one line per
-request, with its scheduled, sent and completed offsets, TTFT, E2E and token
-counts) and `replay_result.json`. The result records the trace sha256, the
-selection and scaling, dispatch lag percentiles, and a fidelity verdict:
-`faithful` when every request was sent and p99 dispatch lag is within
-`--max-dispatch-lag-s` (0.05 s by default), `lagged` when lag went over it,
-and `incomplete` when Ctrl-C stopped the run early. The exit code is 0 when
-faithful, 2 when lagged or incomplete, and 1 on errors or when every request
-failed.
-
-### Apple Instruments and Metal
-
-Check support before recording:
-
-```bash
-uv run llmtracefx-optimizer instruments capability
-
-uv run llmtracefx-optimizer instruments plan \
-  --output-trace output/metal.trace \
-  --output-dir output/metal \
-  --time-limit 30s \
-  -- /path/to/local-command --its-argument
-```
-
-`plan` prints the exact `xctrace` invocation and runs no target command. The
-recording path uses `record` in place of `plan`. Current parsing supports the
-`metal-gpu-intervals` table and reports interval counts, duration sums, and
-wall spans. It does not infer GPU utilization, occupancy, bandwidth, power, or
-energy from those intervals.
-
-A public, reproducible Apple Silicon example with a deterministic Metal
-workload, sanitized measured evidence, integrity hashes, and charts lives in
-[`examples/metal_evidence/`](examples/metal_evidence/README.md). Raw trace
-bundles and XML exports are excluded by design.
-
-### NVIDIA GPU energy (NVML)
-
-Install the optional extra and check support:
-
-```bash
-uv sync --locked --extra nvml
-uv run llmtracefx-optimizer gpu-energy capability
-
-uv run llmtracefx-optimizer gpu-energy record \
-  --output output/gpu-energy.json \
-  -- python my_inference.py
-```
-
-`record` reads the NVML energy counter on each GPU before and after the
-command and polls power every 100 ms while it runs. The evidence keeps two
-energy figures apart:
-
-- `energy` is the energy counter delta, labelled `measured_native`.
-- `sampled_power_integral` is a trapezoid over the power samples, labelled
-  `estimated`.
-
-Power is read from `NVML_FI_DEV_POWER_INSTANT`, which carries the driver's
-own timestamp, so the trapezoid uses driver time and repeated readings count
-once. When the driver or binding cannot give a timestamped instant reading,
-the GPU falls back to `nvmlDeviceGetPowerUsage` (a 1 s average on recent
-GPUs) for the whole window, and `power_samples.instant_fallback_reason` says
-why.
-
-Both are device wide, so they include idle power and anything else on the
-GPU. On every tick, `record` also asks NVML which processes use the selected
-GPUs. A process that is not the command or one of its children makes the
-window `contaminated`. Each tick also reads
-`nvmlDeviceGetProcessUtilization` from the last sample seen, which reports
-processes that used the GPU between two process lists. Those samples are
-kept in `process_utilization`, and a PID seen only there is classified like a
-listed one. When utilization cannot be read, the attribution reason says so.
-When this cannot be checked, for example from inside a
-container's PID namespace or with MIG enabled, the window is `unverifiable`.
-Totals are only highlighted for an attributable window. To measure an
-inference server that the command calls, pass its PID with `--gpu-pid`, for
-example around `collect-api`. Exit codes: 0 attributable, 2 written but not
-attributable, 1 on error or when the command fails, 3 when NVML is
-unavailable.
-
-To attach the energy to a record, save the evidence as
-`gpu_energy_evidence.json` next to its `record.json`. `gate` and
-`export otlp-metrics` read it from there, and `export otlp`, `perfetto` or
-`perfetto-proto` take it with `--gpu-energy FILE`. The record file is never rewritten. Only an
-attributable window that exited 0 and contains the whole run fills
-`power.energy` (the counter delta) and `power.average_power`; anything else is
-refused with a reason in `power.source.refused_reason`. The sampled power
-integral is never used. Runs that share one window, or whose windows overlap
-another run, are refused too.
-
-To read a running [dcgm-exporter](https://github.com/NVIDIA/dcgm-exporter)
-instead, pass `--source dcgm-exporter --dcgm-exporter-url
-http://HOST:9400/metrics` to `capability` or `record`. No extra is needed.
-`record` scrapes `/metrics` until the energy counter
-(`DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION` in mJ, or
-`DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL` in J from 4.9.0) changes before the
-command, and again after it exits. The exporter adds no timestamps and
-refreshes every `--collect-interval` (30 s by default), so the delta covers
-more than the command. The evidence records the shortest and longest span the
-delta can cover, and refuses `energy` with `bracket_too_wide` when the command
-is less than `--min-run-share` (0.9) of the longest span. Run the exporter
-with a short interval, for example `-c 1000`, and long commands. The exporter
-does not report its interval, so `power_sampling.collect_interval` records the
-value used and its `basis`: `--dcgm-collect-interval-ms`, the gap between
-counter changes the scrapes saw, both when they agree, or the 30 s default.
-Each bracket states `expected_max_overhead_ms` (one collect interval plus two
-scrapes) and `min_command_ms_for_required_share`, and a refusal prints how
-long the command would have to run. Power is
-listed per scrape but not integrated, and the window is `unverifiable`
-because the exporter has no process list. In a record, its evidence fills
-only `power.energy`, and only with `--assume-isolated`.
-
-### AMD GPU energy (amdsmi)
-
-On Linux bare metal with ROCm, pass `--source amdsmi` to `capability` or
-`record`. Install the `amdsmi` package that ships with ROCm, or the PyPI
-release that matches your ROCm version:
-
-```bash
-uv pip install /opt/rocm/share/amd_smi
-uv run llmtracefx-optimizer gpu-energy capability --source amdsmi
-
-uv run llmtracefx-optimizer gpu-energy record --source amdsmi \
-  --output output/gpu-energy.json \
-  -- python my_inference.py
-```
-
-`record` reads `amdsmi_get_energy_count` on each GPU before the command,
-every `--power-sample-interval-ms` while it runs, and after it exits.
-`energy` is the sum of the accumulator deltas times the
-`counter_resolution` the library reports, labelled `measured_native`, and
-`average_power` divides it by the span of the driver timestamps. Every read
-is kept in `energy_counter`. ROCm SMI reports 15.3 uJ per count while the
-kernel documents 2^-16 J, so the energy can read about 0.27% high.
-
-Some GPUs keep a 32 bit counter. A step that goes backwards counts as one
-wrap only when the power it implies stays under twice the power cap (3000 W
-when the cap is unknown); otherwise `energy` is refused as `counter_reset`.
-An interval long enough to hide a whole wrap is refused as
-`step_could_hide_wrap`. There are no power samples, so
-`sampled_power_integral` is always `null`.
-
-Each tick also reads `amdsmi_get_gpu_process_list`, and a process that is
-not the command or one of its children makes the window `contaminated`.
-amdsmi has no per process samples between lists, so a short process that
-starts and exits between two ticks is not seen, and the attribution reason
-says so. With compute partitioning (anything but SPX) the window is
-`unverifiable`. The evidence fills a record the same way as NVML evidence.
-Exit codes match NVML, with 3 when amdsmi is unavailable.
-
-## Verify, tune, and optimize
-
-Generate a matrix for an existing model:
-
-```bash
-uv run llmtracefx-optimizer workloads generate-matrix \
-  --model-id organization/model \
-  --model-family qwen3_next \
-  --target-model-path /existing/local/mlx/model \
-  --output-dir output/matrix
-```
-
-Inspect execution without loading the model:
-
-```bash
-uv run llmtracefx-optimizer workloads run \
-  --matrix output/matrix/manifest.json \
-  --model-path /existing/local/mlx/model \
-  --output-dir output/results \
-  --mode autoregressive \
-  --dry-run
-```
-
-Remove `--dry-run` to execute the selected MLX rows. Re-running the same command
-resumes complete hash-matching rows. Pass `--no-resume` only when a deliberate
-rerun is required.
-
-### Your own workloads
-
-The built-in catalog has three small workloads. To measure prompts that look
-like your traffic, write a JSON workload pack and pass it to
-`generate-matrix`. Start from
-[`examples/optimizer/workload-pack-support-triage.json`](examples/optimizer/workload-pack-support-triage.json),
-or from
-[`examples/optimizer/workload-pack-provider-audit.json`](examples/optimizer/workload-pack-provider-audit.json)
-to check that a provider keeps the whole context, returns schema-valid JSON
-and makes well-formed function calls:
-
-```bash
-uv run llmtracefx-optimizer workloads validate-pack my-pack.json
-uv run llmtracefx-optimizer workloads generate-matrix \
-  --model-id organization/model \
-  --model-family qwen3_next \
-  --target-model-path /existing/local/mlx/model \
-  --workload-pack my-pack.json \
-  --output-dir output/matrix
-```
-
-Each workload uses one of five graders, all of which only read the answer:
-
-- `structured_json`: the answer must contain a JSON object with every
-  `required_fields` key, and each key named in `field_types` must have that
-  type (`str`, `int`, `float`, `bool`, `list` or `dict`).
-- `prose_reasoning`: `expected_answer_
+The cases under
+[`tests/optimizer/fixtures/conf

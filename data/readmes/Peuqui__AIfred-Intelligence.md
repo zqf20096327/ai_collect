@@ -71,17 +71,17 @@ No fixed limit decides what AIfred may see: how much fits in one step follows th
 
 ### 🧠 Autonomous Agent & Tools
 
-The LLM decides on its own which tools to use — OpenAI-compatible function calling, up to 100 tool calls per request, every tool delivered by a plugin:
+The LLM decides on its own which tools to use — OpenAI-compatible function calling, up to 100 tool calls per request, most tools delivered by a plugin (the files of the documents folder, describing pictures and the memory are core, there with every plugin off):
 
 - **E-mail** — read, send and search across all folders, parts of words and attachments included (own local index), via IMAP/SMTP; sending needs explicit confirmation (draft → review → confirm). A second private mailbox can be connected strictly read-only: mails stay unread. AIfred lists unread mail, leaves out its own, reads several mails in one call and works through attachments: PDF, Office, text and calendar invitations as text, scans and images through the vision model, into the document index on request. See [E-mail](docs/en/guides/plugins/email.md)
 - **Nextcloud** — calendar, tasks, contacts, notes and files over CalDAV, CardDAV and WebDAV, with off, read or write per module; shares from your account are found by their plain name. Searches report the real total. See [Nextcloud](docs/en/guides/plugins/nextcloud.md)
 - **Google Suite** — Calendar, Contacts, Drive and Tasks via OAuth 2.0; agents work in one dedicated Drive folder (setting `GOOGLE_DRIVE_AGENT_FOLDER`) and nowhere else, the documents page shows your whole Drive
 - **EssentialPIM** — full read/write access to the [EssentialPIM](https://www.essentialpim.com/) database: appointments, contacts, notes, to-dos, password entries; name-to-ID resolution and anti-hallucination guards
-- **Workspace (files & documents)** — upload PDF, Word, Excel, PowerPoint, LibreOffice, TXT, MD, CSV; AIfred browses, reads (PDFs page by page), writes, patches, renames, copies, moves and deletes files, indexes them in ChromaDB (**bge-m3**, token-accurate chunking, uploads by themselves) and searches every passage by meaning and exact words at once, with folder filter and neighbour-chunk context. Document Manager UI with preview, bulk folder indexing and orphan cleanup; **Google Drive** appears there as a second, live source (browse, search, download, upload — no local mirror)
+- **Documents (files & search, core)** — upload PDF, Word, Excel, PowerPoint, LibreOffice, TXT, MD, CSV; AIfred browses, reads (PDFs page by page), writes, patches, renames, copies, moves and deletes files, indexes them in ChromaDB (**bge-m3**, token-accurate chunking, uploads by themselves) and searches every passage by meaning and exact words at once, with folder filter and neighbour-chunk context. Document Manager UI with preview, bulk folder indexing and orphan cleanup; **Google Drive** appears there as a second, live source (browse, search, download, upload — no local mirror)
 - **Sandboxed code execution** — Python in an isolated subprocess (numpy, pandas, matplotlib, plotly, scipy, sklearn, …); interactive HTML/JS results (Plotly 3D, canvas games, simulations) right in the chat, verified by a headless-browser screenshot
 - **Web research** — the agent decides when to search: SearXNG (self-hosted) plus optional Tavily and Brave, LLM-based URL ranking, parallel scraping incl. PDFs; every research runs fresh, no result cache. Modes and pipeline: [Research Pipeline](docs/en/architecture/research-pipeline.md)
 - **Long-term memory** — per-agent memory in ChromaDB, recalled before every answer; agents read, store, update and delete entries themselves. Memory Browser for inspection, incognito mode 🔒
-- **Scheduler** — the LLM creates cron, interval and one-shot jobs; results arrive as notification, channel message or webhook. See [Scheduler](docs/en/architecture/scheduler.md)
+- **Scheduler** — the LLM creates cron, interval and one-shot jobs; results arrive as notification, channel message or webhook; core, not a plugin, with a "Horarium paused" switch on the Jobs page. See [Horarium](docs/en/guides/horarium.md) · [Scheduler](docs/en/architecture/scheduler.md)
 - **More plugins** — **Audio Player** (library search, folders, seek, speed, resume), **System Monitor** (CPU, RAM, GPU, disk, temperatures), **Printer** (CUPS: `print_file` with copies, page range and duplex, `printer_status` with supply levels — a scheduler job can poll it and notify on any channel), **Translator** (DeepL, 30+ languages), **Narrator** (whole documents → one MP3, multi-voice audio dramas via `[SPEAKER]:` markers), **Bible** and **Judaica** (exact passages + thematic vector search over Tanakh, Talmud, Mishnah, Midrash, Halacha, commentaries), **Calculator**
 - **Tool-output cap** — a single tool result is trimmed so that system + history + memory + result stay within 75 % of the context; JSON-aware, the model still sees structured data
 
@@ -150,16 +150,16 @@ Setup: [Telegram](docs/en/guides/telegram-setup.md) · [Discord](docs/en/guides/
 
 **Image analysis in chat** — drop several images per message (limit: `MAX_IMAGES_PER_MESSAGE` in `config.py`, crop dialog included), follow-up questions on the same image, a dedicated vision LLM (Qwen3-VL, DeepSeek-OCR, Ministral, any llama.cpp model with `--mmproj`) hands structured JSON to the main LLM.
 
-**Vigilantia — camera surveillance.** The vision pipeline's watch mode turns AIfred into a continuous monitoring agent:
+**Vigilantia — camera surveillance.** The camera plugin Vigilantia turns AIfred into a continuous monitoring agent:
 
 - **Sources** — webcams (V4L2/MJPEG) and RTSP/IP cameras; credentials only via the credential broker, never logged or shown to the LLM
 - **Watchers per camera** — motion detection with zone masks (ignore / GDPR black-out / region of interest, painted over the live stream), face recognition (InsightFace) against the **Personarium** identity database, own YOLO confirmation for AI cameras' person/vehicle/animal events
 - **Named, aggregated alerts** — one alert per happening, every recognised person named, unknowns and vehicles counted
 - **Casus event browser** — filters, slideshow, VLM analysis per event or in bulk, near-duplicate clustering (pHash); nightly auto-describe so the chronicle is complete by morning
-- **Vision tools for the LLM** — snapshot, analyse, enrol faces, start/stop watches, query events
+- **Tools for the LLM** (`vigilantia_*`) — snapshot, analyse, enrol faces, start/stop watches, query events
 - **Side-channel GPU** — the VLM gets its measured VRAM on a separate card, calibrated alongside the main LLM
 
-Details: [Vision / Vigilantia plugin](docs/en/guides/plugins/vision.md).
+Details: [Vigilantia plugin](docs/en/guides/plugins/vigilantia.md).
 
 ### ⚙️ Local LLM Infrastructure
 
@@ -208,7 +208,7 @@ cd AIfred-Intelligence
 ./scripts/install-all.sh
 ```
 
-The interactive installer handles system packages (apt, dnf, pacman, brew), the Python venv and requirements, the Playwright browser, the interface (built with Node.js, `scripts/build-frontend.sh`), `.env`, ChromaDB + SearXNG, the two speech services, each cloned next to AIfred and set up by its own scripts — the [TTS-Suite](https://github.com/Peuqui/TTS-Suite) (spoken output: service on port 5090, optionally as system unit with the polkit rule so AIfred can start it) and the [STT-Suite](https://github.com/Peuqui/STT-Suite) (speech recognition: container on port 5080, on a machine without an NVIDIA GPU with its CPU compose file), then [GPU-Orc](https://github.com/Peuqui/GPU-Orc) (clears the cards before a model loads: service on port 5070, optionally as system unit with the polkit rule), Ollama (offered via its official `curl | sh` installer, default yes) with the bge-m3 embedding model, a first whitelist user and the systemd services. Every step verifies itself and the run ends with a summary of what is missing.
+The interactive installer handles system packages (apt, dnf, pacman, brew), the Python venv and requirements, the interface (built with Node.js, `scripts/build-frontend.sh`), `.env`, ChromaDB, the two speech services, each cloned next to AIfred and set up by its own scripts — the [TTS-Suite](https://github.com/Peuqui/TTS-Suite) (spoken output: service on port 5090, optionally as system unit with the polkit rule so AIfred can start it) and the [STT-Suite](https://github.com/Peuqui/STT-Suite) (speech recognition: container on port 5080, on a machine without an NVIDIA GPU with its CPU compose file), then [GPU-Orc](https://github.com/Peuqui/GPU-Orc) (clears the cards before a model loads: service on port 5070, optionally as system unit with the polkit rule), Ollama (offered via its official `curl | sh` installer, default yes) with the bge-m3 embedding model, every plugin's own parts (each brings them in its folder: Python packages, system packages, containers such as the web search's SearXNG, checks), a first whitelist user and the systemd services. Every step verifies itself and the run ends with a summary of what is missing.
 
 Tested end to end on a fresh Ubuntu 24.04 (container with GPU passthrough, October 2026; without a GPU and with every question answered by Enter, GPU-Orc included, 25 October 2026). Every question can be answered in advance for an unattended install, e.g. `AIFRED_INSTALL_SYSTEMD=y AIFRED_INSTALL_USER=alice ./scripts/install-all.sh` — all variables: [Unattended install](docs/en/guides/deployment.md#unattended-install).
 

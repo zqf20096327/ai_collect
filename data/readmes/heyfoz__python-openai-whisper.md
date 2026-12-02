@@ -1,10 +1,12 @@
 # Python Whisper transcription
 
-Turn an audio recording into a transcript or a subtitle file. By default the script runs Whisper on your CPU. Your audio stays on your computer. You can also explicitly select OpenAI for hosted transcription.
+Transcribe audio on your own CPU with OpenAI's open-source Whisper models. The script detects the spoken language and outputs plain text, WebVTT (`.vtt`), or SubRip (`.srt`). Local transcription keeps your audio on your computer and requires no API key. To upload a recording to the OpenAI API, select `--backend openai`.
 
 ## Transcribe a file locally
 
-Choose your setup for [Windows](#windows), [Linux](#linux), or [macOS](#macos). Each uses Python 3.12 and runs Whisper on your CPU. At the audio file prompt, paste the full path to your recording. Press Enter at the format prompt for plain text, or enter `vtt` or `srt` for captions.
+Choose your setup for [Windows](#windows), [Linux](#linux), or [macOS](#macos). Each uses Python 3.12. The pip command installs faster-whisper, the engine this script uses to run Whisper, and its audio decoder. The first time you transcribe, the engine downloads the multilingual `small` model from Hugging Face and caches it for reuse. [Whisper models](https://github.com/openai/whisper#available-models-and-languages) · [faster-whisper](https://github.com/SYSTRAN/faster-whisper)
+
+At the audio file prompt, paste the full path to your recording. Press Enter at the format prompt for plain text, or enter `vtt` or `srt` for captions.
 
 ### Windows
 
@@ -70,16 +72,31 @@ python whisper_local.py
 
 In a new terminal, return to the project folder and repeat the activation command for your platform, or use the PowerShell executable above. You can pass a recording directly to skip the prompts. Quote paths containing spaces, for example `python whisper_local.py "meeting notes.m4a" -o meeting.srt`.
 
-The first local run downloads the multilingual `small` model. Only the selected model is downloaded. Choose `tiny` for a quick draft, or try `large-v3` when you can spend more time and memory on accuracy. Inference uses [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and needs no API key.
+To use a different model, pass its name with `--model`. Only the selected model is downloaded. Choose `tiny` for a quick draft, or try `large-v3` when you can spend more time and memory on accuracy.
 
 ```sh
 python whisper_local.py recording.m4a --model tiny
-python whisper_local.py recording.m4a -o subtitles.vtt
-python whisper_local.py recording.m4a --model small --offline -o subtitles.srt
-python whisper_local.py recording.m4a --model /path/to/faster-whisper-model --offline
 ```
 
-For offline use, download the chosen model once or supply a complete CTranslate2 Whisper directory including its tokenizer. The script detects the spoken language. A local run always processes audio on this computer, including when a model download fails.
+### Download a model for offline use
+
+To prepare before you have a recording, run this once while online in the Python environment you set up above. It downloads the same `small` model the script uses by default and prints its location. You can skip this step if you have already used that model on this computer.
+
+```sh
+python -c "from faster_whisper import download_model; print(download_model('small'))"
+```
+
+Once the model is cached, use `--offline` to transcribe with downloads disabled. Replace `recording.m4a` with your audio file.
+
+```sh
+python whisper_local.py recording.m4a --model small --offline -o subtitles.srt
+```
+
+To use a model copied from another computer, pass the path to its complete CTranslate2 model directory, including `tokenizer.json`.
+
+```sh
+python whisper_local.py recording.m4a --model "/path/to/faster-whisper-model" --offline
+```
 
 ## Save or pipe the result
 

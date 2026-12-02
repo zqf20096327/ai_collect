@@ -107,6 +107,15 @@ var chatClient = dashScopeClient.AsChatClient(
     new DashScopeChatClientOptions(AutoSyncModelList: true));
 ```
 
+#### Telemetry
+
+The chat client and the embedding generator describe themselves to the M.E.AI telemetry and logging pipelines with a `ChatClientMetadata` / `EmbeddingGeneratorMetadata`: the provider name `dashscope`, the endpoint of the client, the default model and, for embeddings, the default dimensions. They are also returned by `GetService<ChatClientMetadata>()` / `GetService<EmbeddingGeneratorMetadata>()`. A pipeline built with `UseOpenTelemetry()` reports them as `gen_ai.provider.name`, `gen_ai.request.model`, `server.address` and `server.port` (plus `gen_ai.embeddings.dimension.count` for embeddings):
+
+```csharp
+var chatClient = client.AsChatClient("qwen-plus").AsBuilder().UseOpenTelemetry().Build();
+var generator = client.AsEmbeddingGenerator("text-embedding-v4", 1024).AsBuilder().UseOpenTelemetry().Build();
+```
+
 #### ToolCall
 
 ```csharp
@@ -186,6 +195,20 @@ var response = await chatClient.GetResponseAsync(
 ```
 
 The service answers a request of any other model without the file, so the chat client throws a `NotSupportedException` for a `HostedFileContent` in a request that goes to the multimodal API. A PDF passed inline goes to the multimodal API instead, see [PDF understanding](#pdf-understanding); any other document passed inline (a `DataContent` or `UriContent` with anything but an image, a video, an audio or a PDF) throws a `NotSupportedException` on both endpoints: upload it first and pass its id as a `HostedFileContent`. All of them used to be dropped silently.
+
+#### Message roles and author names
+
+The chat client sends the roles `system`, `user`, `assistant` and `tool`, which the DashScope API matches case sensitively. A message of the developer role (`new ChatRole("developer")`, the role OpenAI's reasoning models read in place of a system message, which Microsoft.Extensions.AI passes on as a custom role) is sent as a system message. A message of any other role throws a `NotSupportedException` instead of being dropped silently, which is what used to happen to the developer message.
+
+```csharp
+var response = await chatClient.GetResponseAsync(
+[
+    new ChatMessage(new ChatRole("developer"), "You are a professional translator."),
+    new ChatMessage(ChatRole.User, "hello")
+]);
+```
+
+The `AuthorName` of a message is not sent: the DashScope API has no name for a message. The service answers a `name` field without an error, but the documentation does not list it and the model does not see it (the prompt tokens are the same with and without it), so the field is ignored like any unknown one and the chat client leaves it out. Put a name into the text of the message when the model is meant to know it.
 
 #### Fallback to raw messages
 
@@ -2449,50 +2472,4 @@ await tts.SynthesizeAsync(
 The qwen3-tts-*-realtime models (e.g. `qwen3-tts-flash-realtime`) use a different realtime API (`CreateTtsRealtimeSocketSessionAsync`): the connection is established and `session.created` awaited before the session is returned, configure it with `UpdateSessionAsync` (voice, output format, and the `server_commit` / `commit` interaction mode), append text with `AppendTextAsync`, force the synthesis with `CommitTextAsync` and end it with `FinishAsync`. The audio is delivered as base64 chunks inside `response.audio.delta` events and exposed decoded via `GetAudioAsync()`, the raw events (including `response.done` with the billing usage) via `GetEventsAsync()`. Unlike the speech synthesizer session, the server closes the connection after `session.finished`, so a realtime session cannot be reused for a second run:
 ```csharp
 using var tts = await dashScopeClient.CreateTtsRealtimeSocketSessionAsync("qwen3-tts-flash-realtime");
-await tts.UpdateSessionAsync(new TtsRealtimeSession { Voice = "Cherry", ResponseFormat = "mp3", SampleRate = 24000 });
-await tts.AppendTextAsync("你好，我是千问。");
-await tts.CommitTextAsync();
-await tts.FinishAsync();
-var file = new FileInfo("tts-realtime.mp3");
-using var stream = file.OpenWrite();
-await foreach (var b in tts.GetAudioAsync())
-{
-    stream.WriteByte(b);
-}
-```
-
-### Voice Cloning and Designing
-
-Custom voices are managed with `CustomizeVoiceAsync` (model `voice-enrollment`, same workspace domain as the qwen-audio-tts HTTP API): clone a voice from a sample audio or design one from a text description (`Action = "create_voice"`), then list / query / update / delete voices. Which `VoiceCustomizationInput` members are required depends on the action; the preview audio of a designed voice comes back as base64 in `Output.PreviewAudio`:
-
-```csharp
-// clone a voice from a sample audio (public url or base64 data uri)
-var clone = await dashScopeClient.CustomizeVoiceAsync(
-    new ModelRequest<VoiceCustomizationInput, IVoiceCustomizationParameters>
-    {
-        Model = "voice-enrollment",
-        Input = new VoiceCustomizationInput
-        {
-            Action = "create_voice",
-            TargetModel = "qwen-audio-3.0-tts-flash",
-            Prefix = "myvoice",
-            Audio = "https://your-audio-url.wav",
-            LanguageHints = new List<string> { "zh" }
-        }
-    });
-var clonedVoiceId = clone.Output.VoiceId; // use it as the voice of synthesis requests
-
-// design a voice from a text description, the preview audio comes back as base64 wav
-var design = await dashScopeClient.CustomizeVoiceAsync(
-    new ModelRequest<VoiceCustomizationInput, IVoiceCustomizationParameters>
-    {
-        Model = "voice-enrollment",
-        Input = new VoiceCustomizationInput
-        {
-            Action = "create_voice",
-            TargetModel = "cosyvoice-v3.5-plus",
-            VoicePrompt = "沉稳的中年男性，音色低沉浑厚",
-            PreviewText = "各位听众朋友们大家好，欢迎收听本期节目",
-            Prefix = "announcer",
-            LanguageHints = new List<string> { "zh" }
- 
+await tts.UpdateSessionAsync(new TtsRealtimeSession { Voice = "Cherry", ResponseForm

@@ -1,4 +1,11 @@
-# AcademiaSD LoRAlab Trainer Studio
+<h1 align="center">AcademiaSD LoRAlab Trainer Studio</h1>
+
+<p align="center">
+  <sub><b>LoRA trainer for</b><br>
+  <b>Image:</b> Qwen-Image 2.1 · Qwen-Image 2512 / Edit 2511 · Krea 2 · Z-Image · FLUX.1 Dev · FLUX.2 Klein 9B · FLUX.3 Image Klein · Fibo 2.0 · Ideogram 4 · MOSS-Image · ERNIE-Image · Ming-Image · Boogu Image Edit 0.1 · MiniMax-H3 Image · Anima · Anima 2.9B · SDXL<br>
+  <b>Video:</b> LTX 2.5 · LTX-2.3 · Wan 2.2 T2V-A14B · MiniMax-H3<br>
+  <b>Music:</b> YuE2-3B</sub>
+</p>
 
 <p align="center">
   <img src="assets/launcher_LoRAlab.jpg" alt="AcademiaSD LoRAlab Trainer Studio" width="900">
@@ -7,6 +14,16 @@
 ## 📅 Changelog
 
 What was added, newest first. Each entry links to its commit.
+
+**2026-12-02**
+
+- **MOSS-Image Pre-Cache faster on 16 GB** — the token table of the Qwen3.5-9B text encoder (~1.9 GB) stays in RAM, and so does the vision encoder when it is not needed: on a 16 GB card the whole encoder now fits on the GPU for image LoRAs, and the Pre-Cache takes 29 s instead of 68 s (63 s instead of 72 s for edit LoRAs), with the same cache bit for bit. **BF16** no longer fills a 16 GB card: what does not fit runs from RAM, like BF16 CPU Offload. By [@Synergyart](https://github.com/Synergyart) ([details](#moss-image--image-and-edit-loras-for-moss-image-base-and-sft)) [`e35de04`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/e35de04) ([#97](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/97))
+- **Custom Prompts on the GPU with the memory setting** — the process that encodes the Custom Prompts on the GPU now gets the same PyTorch memory setting as every other process the GUI launches (NVIDIA only). By [@Synergyart](https://github.com/Synergyart) [`88895cb`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/88895cb) ([#98](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/98))
+
+**2026-12-01**
+
+- **Wan 2.2 Pre-Cache with less VRAM** — the token table of the UMT5-XXL text encoder (~2 GB) stays in RAM: the encoder takes 8.6 GB instead of 10.6 GB on the GPU (3.8 GB instead of 5.7 GB in NF4, below 14 GB of VRAM), and the Pre-Cache peak drops from 11.7 to 9.6 GB, with the same cache bit for bit. By [@Synergyart](https://github.com/Synergyart) ([details](#wan-22-t2v-a14b--video-and-image-loras-high--low-noise)) [`c30f21d`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/c30f21d) [`e6ec082`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/e6ec082) ([#95](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/95))
+- **Ming-Image Pre-Cache without the 17 GB spike** — loading the MLLM reserved 17.1 GB for a moment, more than a 16 GB card has: it now peaks at 11.0 GB for image LoRAs and 12.3 GB for edit LoRAs, and image LoRAs also go faster (74 s instead of 93 s for 14 images), with the same cache bit for bit. The vision encoder waits in RAM when it is not needed. By [@Synergyart](https://github.com/Synergyart) ([details](#ming-image--image-and-edit-loras-for-transparent-designs)) [`5bd9acc`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/5bd9acc) ([#96](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/96))
 
 **2026-11-30**
 
@@ -593,31 +610,4 @@ Keep every `{marker}` of the English text, in the same order when it has no name
 
 ## 🖼️ Sharp previews in ComfyUI
 
-Some of these models are slow to generate, so it pays to see where an image is going early on, while it is still sampling, and cancel it if it is not working. That needs a good preview, and ComfyUI's default one for Qwen-Image 2.1, Krea 2 and FLUX.2 is Latent2RGB, a blurry, blocky color projection.
-
-My recommendation: **kijai's KJNodes** plus **AcademiaSD's tiny decoders (TAE)**. They show a real image at every step, in milliseconds and without loading the full VAE:
-
-| Model | TAE | File |
-| :--- | :--- | :--- |
-| Qwen-Image 2.1 | [AcademiaSD/TAE-Qwen-Image-2.1](https://huggingface.co/AcademiaSD/TAE-Qwen-Image-2.1) | `TAEQwenImage21_AcademiaSD.safetensors` |
-| Krea 2 | [AcademiaSD/TAE-Krea-2](https://huggingface.co/AcademiaSD/TAE-Krea-2) | `TAE_Krea2_AcademiaSD.safetensors` |
-| FLUX.2 and Ideogram4 | [AcademiaSD/TAE_Flux2_AcademiaSD](https://huggingface.co/AcademiaSD/TAE_Flux2_AcademiaSD) | `TAE_Flux2_AcademiaSD.safetensors` |
-
-1. Download the file to `ComfyUI/models/vae_approx/`.
-2. Install [ComfyUI-KJNodes](https://github.com/kijai/ComfyUI-KJNodes) by kijai.
-3. Add the **Model Preview Override** node between the model (with your LoRA) and the sampler, and pick the TAE in its `tiny_vae` input.
-
-ComfyUI's built-in TAESD preview method does not load these files: use the KJNodes node. They are for previews only; the final image is still decoded with the real VAE.
-
-## 👤 Face likeness in the previews
-
-<p align="center">
-  <img src="assets/likeness.jpg" alt="Face likeness on the training previews" width="900">
-</p>
-
-For character LoRAs: each preview gets a badge with how much its face looks like the person in the dataset, so you can see from which step the LoRA has learned the face and whether later steps keep it. The same % appears above each preview circle on the training chart, in 2D and 3D.
-
-- **Off by default, nothing is downloaded.** Click **👤 Face likeness → Enable...** above the previews. A popup explains the terms and has two checkboxes: *I accept that I download and use these models under my own responsibility* and *I will not use them for commercial purposes*. **Download** is enabled only with both checked.
-- It downloads InsightFace's `buffalo_l` (the SCRFD face detector and the ArcFace recognizer, ~280 MB, only those two files are kept) to `Models/FaceMatch-InsightFace/`, and installs `onnxruntime`. **The InsightFace pretrained models are licensed for non-commercial research purposes only**; the acceptance is saved in `settings/face_match.json`.
-- It runs on the CPU of the machine with the trainer, so it uses no VRAM and works the same on Windows, Linux, macOS and RunPod, from any browser or phone.
-- **Reference:** the largest face in each dataset image, averaged. **Likeness:** ArcFace cosine similarity of the preview's closest face to that reference, ×100. Real photos of the same person usually score above 50%; a different one, under 20-30%. Generated faces score lower: in the previews of a LoRA, 45% or more is a strong likeness. Green from 45%, amber from 30%, red below; *no face* when none is detected. Video previews are scored on their
+Some of these models are slow to generate, so it pays to see where an image is going early on, while it is still samp

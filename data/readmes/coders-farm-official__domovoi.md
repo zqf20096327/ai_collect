@@ -15,9 +15,9 @@
   <a href="https://github.com/coders-farm-official/domovoi/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/coders-farm-official/domovoi?display_name=tag&sort=semver&label=latest%20release&color=2EA043&style=flat-square&labelColor=1F1A14"></a>
   <a href="docs/LINUX_HOST.md#release-channels"><img alt="server, Windows and rooms: the version on stable" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcoders-farm-official%2Fdomovoi%2Fstable%2Fpyproject.toml&query=%24.project.version&prefix=v&label=server%20%C2%B7%20Windows%20%C2%B7%20rooms&color=2EA043&style=flat-square&labelColor=1F1A14"></a>
   <a href="https://play.google.com/store/apps/details?id=com.domovoi.app"><img alt="Android app: the version on stable" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcoders-farm-official%2Fdomovoi%2Fstable%2Fandroid%2Frelease.json&query=%24.release.version_name&prefix=v&label=Android%20app&color=2EA043&style=flat-square&labelColor=1F1A14"></a>
-  <img alt="iPhone app: coming soon" src="https://img.shields.io/badge/iPhone%20app-coming%20soon-8B8178?style=flat-square&labelColor=1F1A14">
+  <a href="ios/README.md#install-it-on-your-own-iphone"><img alt="iPhone app: build it yourself" src="https://img.shields.io/badge/iPhone%20app-build%20it%20yourself-F2A618?style=flat-square&labelColor=1F1A14"></a>
   <br>
-  <a href="docs/CONTRIBUTING.md#running-the-tests"><img alt="tests: 30,500+ (server and rooms, Android app, Windows)" src="https://img.shields.io/badge/tests-30%2C500%2B-2EA043?style=flat-square&labelColor=1F1A14"></a>
+  <a href="docs/CONTRIBUTING.md#running-the-tests"><img alt="tests: 40,300+ (server and rooms, Android app, Windows)" src="https://img.shields.io/badge/tests-40%2C300%2B-2EA043?style=flat-square&labelColor=1F1A14"></a>
   <a href="https://github.com/coders-farm-official/domovoi/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/coders-farm-official/domovoi/ci.yml?branch=main&label=CI&style=flat-square&labelColor=1F1A14"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/coders-farm-official/domovoi"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/coders-farm-official/domovoi?label=OpenSSF%20Scorecard&style=flat-square&labelColor=1F1A14"></a>
   <a href="https://www.bestpractices.dev/projects/16748"><img alt="OpenSSF Best Practices: passing" src="https://img.shields.io/cii/level/16748?label=OpenSSF%20Best%20Practices&style=flat-square&labelColor=1F1A14"></a>
@@ -56,15 +56,16 @@ speech recognition (Whisper, on a GPU or the CPU), language models (Ollama),
 and text-to-speech all run locally. The AI is your choice: setup asks whether
 to include AI chat and questions, and Settings → Chat & AI → Models turns them
 off or on later; with them off, voice commands for music, timers and the rest
-keep working. When your internet goes out, Domovoi keeps working: every skill
-declares up front whether it needs the network, and anything that can run
+keep working, and so do the same commands typed in a chat. When your
+internet goes out, Domovoi keeps working: every skill declares up front whether it needs the network, and anything that can run
 offline does. Whether it uses the internet at all is your choice:
 [Will your Domovoi have internet?](docs/INTERNET.md)
 
 Out of the box it handles music and your media library, videos, audiobooks and
 podcasts, files and documents (with printing and scanning on network
 printers), internet radio (via the bundled [radio plugin](plugins/radio)),
-then timers and reminders, room-to-room intercom and drop-in, voice notes,
+household games on the dashboard's Play page (the bundled
+[games](plugins/games) and [cards](plugins/cards) plugins), then timers and reminders, room-to-room intercom and drop-in, voice notes,
 per-person voice profiles, news briefings, song lyrics, a calendar, and a text
 chat that can read pictures and documents. Everything else is a plugin away —
 installed from the dashboard as a zip upload or a GitHub URL.
@@ -101,7 +102,7 @@ The full picture, with ports and containers, is in
 [How the pieces fit together](#how-the-pieces-fit-together).
 
 > **Status: released and maintained.** 1.0.0 shipped in October 2026 and
-> the current release is **1.4.1**. The USB stick for old PCs has been
+> the current release is **1.5.0**. The USB stick for old PCs has been
 > tested in virtual machines only: see
 > [Status and roadmap](#status-and-roadmap). Ask questions in
 > [Discussions](https://github.com/coders-farm-official/domovoi/discussions).
@@ -194,7 +195,7 @@ changed when is in the [release notes](docs/RELEASE_NOTES.md).
   [security and privacy](docs/SECURITY_PRIVACY.md)).
 - **Optional AI:** a chat that reads documents and photographed letters,
   writes letters and looks things up only with your permission; one switch
-  turns it off and voice commands keep working
+  turns it off and house commands, spoken or typed, keep working
   ([chat and help](scripts/manual/manual.md#chat-and-help) ·
   [documents and letters](scripts/manual/manual.md#documents-and-letters)).
 - **Its own help desk:** ask how to do something, by voice or in chat, and
@@ -222,34 +223,38 @@ changed when is in the [release notes](docs/RELEASE_NOTES.md).
   machines; real computers are next
   ([old computers](docs/SPARE_DEVICE_SATELLITES.md#old-computers-usb-stick)).
 
-**This release: Domovoi v1.4.1**
+**This release: Domovoi v1.5.0**
 
-Version 1.4.1 follows [v1.4.0](https://github.com/coders-farm-official/domovoi/releases/tag/v1.4.0).
+Version 1.5.0 follows [v1.4.1](https://github.com/coders-farm-official/domovoi/releases/tag/v1.4.1).
 It is the server, the Android app, a Windows Setup (with the Windows
 satellite Setup beside it) and the Mac server's installer, with one
 `SHA256SUMS` for every file, software bills of materials, and GitHub build
 provenance for each file
 ([verifying a release](SECURITY.md#verifying-a-release)), published as
 described in [Releasing](docs/CONTRIBUTING.md#releasing). `stable` points
-at 1.4.1, and new installs follow it. A plain-language summary is in
-[docs/release/v1.4.1.md](docs/release/v1.4.1.md); every change is in the
-[release notes](docs/RELEASE_NOTES.md). Since 1.4.0: chat lookups that
-reach the web when the offline library has nothing relevant; weather
-answers for a new Home location, and holiday questions answered offline;
-music that comes back after every question; Friend Houses open to the
-whole household and by voice; "print this" on a picture or file in a
-chat; a chime before announcements; microphone presets for XVF3800
-rooms; and many tighter security checks and limits.
+at 1.5.0, and new installs follow it. A plain-language summary is in
+[docs/release/v1.5.0.md](docs/release/v1.5.0.md); every change is in the
+[release notes](docs/RELEASE_NOTES.md). Since 1.4.1: chat with your house
+from the phone when you're away (over the house's own Tor connection, no
+cloud); a phone that listens along to a room's music; typed chat that does
+house commands, with AI off too; rooms with more than one satellite, every
+speaker playing together; finding photos and videos by what's in them;
+games and cards on the dashboard's Play page; installing and updating with
+no internet from an offline kit; and the fixes from another security
+review.
 
-**Coming in 1.5.0**
+**Coming in the next release**
 
-Rooms with more than one satellite, and moving a satellite to another
-room, are on the way: see the 1.5.0 entries in the
-[release notes](docs/RELEASE_NOTES.md).
+Smaller follow-ups to this release: listening along from Home's room
+cards, a reminder offered when you say "remember to …", and fixes from
+testing this release in real houses. New changes are listed as "(unreleased)" in the
+[release notes](docs/RELEASE_NOTES.md) as they reach `main`.
 
 What's planned is in the [roadmap](docs/ROADMAP.md), grouped Now / Next /
-Later: an iPhone app, the Android app on F-Droid, the Windows installer
-code-signed, and a few wishes beyond those.
+Later: the iPhone app on the App Store (you can
+[build and install it yourself](ios/README.md#install-it-on-your-own-iphone)
+now), the Android app on F-Droid, the Windows installer code-signed, and a
+few wishes beyond those.
 
 **How it's built.** Domovoi is written with AI coding agents and held to the
 same bar Coders Farm teaches: automated tests, review, and a written
@@ -777,6 +782,11 @@ own, shown only when Coders Farm's Radio or image plugin is installed
 Coders Farm, MIT) is the reference example — internet radio and FM via
 RTL-SDR, with station search, favorites, live tuning, and passive song
 detection that feeds the media-acquisition queue.
+The bundled **[games](plugins/games)** hub and **[cards](plugins/cards)**
+(Coders Farm, MIT) add the Play page: device-only player profiles, rooms
+with a join code, and Countdown, Go Fish and Spades. Like radio they are
+on by default and can be removed on the Plugins page. Playing with a
+friend house stays off until an admin turns it on for that friend.
 
 Installing (dashboard → Plugins, admin login required):
 

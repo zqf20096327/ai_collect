@@ -14,16 +14,35 @@ I could say that I was covering the first three with decent experience before ev
 - betting and esports industry
 - bookstore retail
 - meat industry
+
 Besides that, sports and physics are domains I have always been interested in.
 
-TBD:
-- jack or many trades, master of few
-- why I see AIEng as FOMO... podcasts!
-- what I like: OR, R&D from scratch, understanding existing business
-- no real production exp, by wish and design xD -> gamedev
-- why not using this 1 year for my own thing? time with kids + its easier said then done (lowkey life)... gamedev is way more fun, then making some dashboard/app just to make it... and if I would have something successful I would not update this portfolio & look for job :)
+**One thing I'm not: an AI Engineer**. I think a big part of the AI Engineer role boom is FOMO, and the role itself is not for me. I tried it and didn't like it. I'm happy to set up Cursor (or any other agentic tool) harnesses for my projects and build RAGs, but fine-tuning LLMs and validating them after deployment? Hard pass. If you need an AI Engineer rather than a Data Scientist, let's spare each other the time.
 
-**One thing I'm not: an AI Engineer**. I think a big part of the AI Enginner role boom is FOMO, and the role itself is not for me. I tried it and didn't like it. I'm happy to set up Cursor (or any other agentic tool) harnesses for my projects and build RAGs, but fine-tuning LLMs and validating them after deployment? Hard pass. If you need an AI Engineer rather than a Data Scientist, let's spare each other the time.
+**Now let's focus on who I am!** As I was told at my current job, I am a jack of all trades - I would rephrase that to **jack of many trades, master of few**. I must say that I really enjoyed the OR part of my job at Volur, where I became an expert, and I will use that in my games too. I think my mastery lies in an analytical, critical and data-driven approach to any problem that has some data collected. I like starting new projects from scratch, to experiment with something few or no one have ever done before. However, I also thrive when thrown into the fire to understand an existing business and its complex systems.
+
+On the other hand, my Data Science experience so far never gave me true deployment/production experience. I could say it was by my wish and design - there was always someone like an MLOps or ML Engineer who would handle that. But above all - my two full-time jobs were high-risk start-ups that did not really meet expectations, so not many things ended up in production. That's why I started with game development - it's fun and nobody can stop me from deploying things to production :)
+
+Finally, you might say - but Milos, your 2026 looks empty, why is that so? Well, I needed a few months' break due to burnout. Then a shift happened in the job market that I did not expect, and most DS jobs became AI Engineering ones. I tried to adapt, but it felt more like FOMO than something I want to do. And why do I not bite on the AI hype? I will quote people smarter and more successful than me in this field. First, from ["Why AlphaFold Didn't Solve Protein Folding"](https://www.youtube.com/watch?v=NufiHZfMwaw), where they say several things:
+
+- "we will just optimize the model and that is broken"
+- "so it's not just about big data it's about good data"
+- "I'm lazy so I'm going to work with what's available"
+- "we think about solutions in a very religious way"
+
+and from ["How to Raise Kids Who Won't Be Replaced by AI"](https://www.youtube.com/watch?v=DYm87BG4mkE):
+
+- "It feels like you know what it's telling you, but you really don't."
+- "if you don't understand why it's doing it, then you can't really participate"
+- "they want to make you happy, and they want to keep you engaged"
+
+We, engineers, need to rethink whether we are actually helping business and society together.
+
+Then one may say that I could build something of my own with agents, if I am as good with them as I claim. This is easier said than done. I am an easy-going person with a lowkey lifestyle, so by design there are not many problems in my life to solve - and solving your own problem is the most common reason why start-ups succeed. I also wanted this year for time with my kids. And building some dashboard or app just for the portfolio's sake? Gamedev is way more fun. And if I had something bigger of my own, I would not be asking for a job :)
+
+## New blogs (WIP)
+
+Stay tuned, they are coming soon...ish ;)
 
 ## Work experience
 
@@ -31,7 +50,7 @@ Currently I am working as Business Analyst at *Intens*, where I am a data-driven
 
 ### Volur (2021-2025)
 
-As Senior Data Scientist / AI Researcher I spent four years helping meat plants decide how to cut, sort, and schedule animals so they make more money and still fill orders. I started with reinforcement learning and ended up mostly shipping MIP, constraint programming, and network flow models, plus the yield statistics they need. [Click here](/work-exp/volur.html) for more details.
+As Senior Data Scientist / AI Researcher I spent four years helping meat plants decide how to cut, sort, and schedule animals so they get more value from each carcass, or fill the same orders with fewer animals. I started with reinforcement learning and ended up mostly building MIP, constraint programming, and network flow models, plus the yield statistics they need, and presenting those to stakeholders. [Click here](/work-exp/volur.html) for more details.
 
 ### WIN.gg (2019-2022)
 
@@ -39,9 +58,9 @@ My first real data job, as a Machine Learning consultant for an esports media an
 
 ### Hyperplane (2021-2022)
 
-Mostly recommender systems, for a bookstore chain and a magazine distributor. I built hybrid recommenders (collaborative plus text and product features), handled cold start for new customers, books and shops, and shipped all three query types: what to show a user, who to email about a book, and "because you liked this". [Click here](/work-exp/hyperplane.html) for more details.
+Mostly recommender systems, for a bookstore chain and a magazine distributor. I built hybrid recommenders (collaborative plus text and product features), handled cold start for new customers, books and shops, and built all three query types: what to show a user, who to email about a book, and "because you liked this". [Click here](/work-exp/hyperplane.html) for more details.
 
-### Freelance gigs (2018-Now)
+### Freelance gigs (2018-2020)
 
 Side jobs and consulting next to my full-time roles. The largest was half a year of power-market analysis for a Balkan energy trader in 2018. Then came shorter gigs: trading-pattern recognition, mass-spectrometry data for a pharma company, and live CS:GO betting odds. [Click here](/work-exp/freelance.html) for more details.
 
@@ -69,7 +88,9 @@ My three-year passion project next to the PhD: with a handful of fellow fusion P
 
 ### Podcasts
 
-Most of my "keeping up" happens with headphones on, while biking or doing dishes. For AI/ML I follow the long-form research talks (**Dwarkesh Podcast**, **Lex Fridman Podcast**, **Interconnects** by Nathan Lambert, **Building 32** from MIT CSAIL), the history behind it all (**Machine Learning: How Did We Get Here?** and **How We Got Here with NLW**), and the news/industry side (**The AI Daily Brief**, **Latent Space: The AI Engineer Podcast**, **Hard Fork**). Yes, I listen to the AI Engineer podcast too - it is a big part of why I think a lot of that role boom is FOMO :) For a wider science angle there is **Sean Carroll's Mindscape**, and for how I work, **Cortex**. The game dev ones (Jonas Tyroller, Thomas Brush, Scope Creepers) are a story for the [GameDev page](/my-projects/gamedev.html).
+Most of my "keeping up" happens with headphones on, while biking or doing dishes. For AI/ML I follow the long-form research talks (**Dwarkesh Podcast**, **Lex Fridman Podcast**, **Interconnects** by Nathan Lambert, **Building 32** from MIT CSAIL), the history behind it all (**Machine Learning: How Did We Get Here?** and **How We Got Here with NLW**), and the news/industry side (**The AI Daily Brief**, **Latent Space: The AI Engineer Podcast**, **Hard Fork**). Yes, I listen to the AI Engineer podcast too - it is a big part of why I think a lot of that role boom is FOMO ;)
+
+For a wider science angle there is **Sean Carroll's Mindscape**, and for how I work, **Cortex**. The game dev ones (Jonas Tyroller, Thomas Brush, Scope Creepers) are a story for the [GameDev page](/my-projects/gamedev.html).
 
 ## Old blogs
 

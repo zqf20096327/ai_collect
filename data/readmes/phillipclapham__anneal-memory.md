@@ -86,6 +86,7 @@ WRAP_TOKEN=$(anneal-memory wrap-token-current)
 anneal-memory save-continuity memory.md --session-id me --wrap-token "$WRAP_TOKEN"
 
 anneal-memory continuity        # print the current memory file
+anneal-memory stale             # its lines past their date and still looking forward (--today YYYY-MM-DD reads it as of another day)
 anneal-memory history           # the wraps so far
 anneal-memory diff              # how recent wraps changed the file
 ```
@@ -176,6 +177,7 @@ The CLI and the MCP server are thin adapters over the library. All three call th
 | **Record** | `store.record(content, type)` | `record "..." --type T` | `record` |
 | **Recall** | `store.recall(keyword=...)` | `search "..."` | `recall` |
 | **Read the memory file** | `store.load_continuity()` | `continuity` | `read_continuity` |
+| **Lines past their date** | `find_stale(text, today)` | `stale` | `stale` |
 | **Open a step** | `prepare_wrap(store)` | `prepare-wrap` | `prepare_wrap` |
 | **Keep the reply** | `validated_save_continuity(store, text, wrap_token=...)` | `save-continuity FILE` | `save_continuity` |
 | **Best for** | Frameworks, custom agents | Agents with a shell, operators | MCP-enabled editors |
@@ -279,14 +281,15 @@ Reading needs nothing special. To put a fact back, record it again as a new epis
 | `record` | Something happened that would change a later decision: a choice, an observation, a tension, a question, an outcome, a context change. Takes `content` and `episode_type`; optional `source`, `supersedes`, `state_key`, `derived_from`, `trust`, `metadata` |
 | `recall` | Before a decision that may have prior context. Filter by time (`since`, `until`), `episode_type`, `source` or `keyword`. A multi-word keyword is matched as an exact phrase first, then word by word when the phrase misses |
 | `read_continuity` | At session start: returns the current memory file, or a note that there is none yet |
+| `stale` | Between wraps, to check the memory file: lists the lines past their date that still look forward. Optional `today` |
 | `prepare_wrap` | At a session boundary: opens one step, returns the token and the prompt to run in a fresh context. Optional `max_chars`, `tz` |
 | `save_continuity` | With the model's whole reply as `text` and the token as `wrap_token` (both required). The limit is the step's, so leave `max_chars` out |
 | `wrap_cancel` | Abandon an open wrap that will not be finished. Optional `wrap_token`, `session_id`, `partial`, `force` |
-| `delete_episode` | Remove content that should not exist (PII, secrets). The text is overwritten in the database file (`secure_delete`) and the WAL is emptied afterwards; the tombstone and audit events keep a hash keyed by a per-store salt. Backups, the migration's `.bak` copy and text already carried into the memory file are not reached; the CHANGELOG says exactly what is and is not erased |
+| `delete_episode` | Remove content that should not exist (PII, secrets). The text is overwritten in the database file (`secure_delete`) and the WAL is emptied afterwards; the tombstone and audit events keep a hash keyed by a per-store salt. Backups, the migration's `.bak` copy and text already carried into the memory file are not reached; the CHANGELOG says exactly what is and is not erased. In Claude Code (2.1.199 or later) this tool is marked to ask the person on every call, even in bypass-permissions mode, and a plain unattended `claude -p` run is refused; an Agent SDK app can still approve the call, other clients are untested, and the CLI `anneal-memory delete <id> --force` and direct writes to the database file are not prompted by this mark |
 | `status` | Memory health: episode counts, wraps, file size, whether a wrap is open, audit health |
 | `spore_*`, `intention_*` | The prospective layer: `add`, `list`, `surface`, `get`, `update`, `touch`, and `descend`/`ascend` (`close`/`promote`) |
 
-The server registers **24 tools total**, counting each `spore_*` and `intention_*` name once. It also exposes the resource `anneal://continuity` (the current memory file) and `anneal://integrity/manifest` (SHA-256 hashes of the tool descriptions).
+The server registers **25 tools total**, counting each `spore_*` and `intention_*` name once. It also exposes the resource `anneal://continuity` (the current memory file) and `anneal://integrity/manifest` (SHA-256 hashes of the tool definitions: description, input schema and flags).
 
 ## Compliance and audit
 
@@ -326,7 +329,7 @@ The CLI equivalents are `anneal-memory verify`, `audit --since 7d` and `audit-re
 
 anneal-memory has not been tested against published memory-poisoning attacks, and none of the above stops a determined one.
 
-**Tool description integrity.** Tool descriptions can be changed without changing what a tool does, which alters how a model uses it. Two checks: a build-time manifest (`tool-integrity.json`, SHA-256 hashes of every tool description, shipped with the package and checked at server start), and the same hashes as the MCP resource `anneal://integrity/manifest`, so a host can compare the definitions it received from `tools/list` against the server's own.
+**Tool description integrity.** Tool descriptions can be changed without changing what a tool does, which alters how a model uses it. Two checks: a build-time manifest (`tool-integrity.json`, SHA-256 hashes of every tool definition, shipped with the package and checked at server start), and the same hashes as the MCP resource `anneal://integrity/manifest`, so a host can compare the definitions it received from `tools/list` against the server's own. Each hash covers the tool's description and input schema, plus its `_meta` when it has one (the resource's `covers` and `canonicalization` lines give the exact recipe, including that non-ASCII characters are hashed as lowercase `\uXXXX` escapes, and a character above U+FFFF as its UTF-16 surrogate pair).
 
 ```bash
 anneal-memory serve --generate-integrity   # regenerate the manifest after changing descriptions

@@ -6,7 +6,7 @@
 [![version](https://img.shields.io/github/v/release/lektohq/lekto?label=version&color=0d6b6b)](https://github.com/lektohq/lekto/releases)
 [![ghcr.io](https://img.shields.io/badge/ghcr.io-lektohq%2Flekto-0d6b6b)](https://github.com/lektohq/lekto/pkgs/container/lekto)
 [![license](https://img.shields.io/badge/license-GPL--3.0-0d6b6b)](LICENSE)
-[![python](https://img.shields.io/badge/python-3.13-0d6b6b)](backend/README.md)
+[![python](https://img.shields.io/badge/python-3.14-0d6b6b)](backend/README.md)
 
 # Lekto DMS
 
@@ -74,6 +74,9 @@ Development in the devcontainer: [.devcontainer/README.md](.devcontainer/README.
 - **Configuration.** Environment variables with the prefix `LEKTO_`, secrets also as files.
 
 ## Documentation
+
+The pages of `docs/` are also on [docs.lekto.dev](https://docs.lekto.dev/), for the latest
+release.
 
 | Document | Content |
 | --- | --- |

@@ -28,6 +28,16 @@ Codex: add `[mcp_servers.entry]` with `command = 'npx'`, `args = ['-y', 'entry-o
 
 > 가장 쉬운 방법: Claude Code나 Codex에게 **"https://github.com/l2l2l4/entry-offline-mcp 이 MCP 설치해줘"** 라고 부탁하세요. 설치 후에는 새 대화(세션)를 열어야 엔트리 도구가 보입니다.
 
+### 명령어 없이: Claude 데스크톱 확장 (가장 쉬움)
+터미널이 어렵다면 이 방법을 쓰세요. Node.js도 따로 설치할 필요가 없습니다(Claude 데스크톱에 들어 있음).
+1. [최신 릴리스](https://github.com/l2l2l4/entry-offline-mcp/releases/latest)에서 `entry-offline-mcp-<버전>.mcpb` 파일을 받습니다.
+2. 받은 파일을 **Claude 데스크톱 창에 끌어다 놓고** 설치를 누릅니다.
+   (또는 Claude 데스크톱 → 설정 → 확장 → 고급 설정 → 확장 설치에서 파일 선택. Windows에서 파일을 더블클릭하면 "열 앱 선택" 창이 뜰 수 있으니 끌어다 놓기를 권장해요.)
+3. 채팅에서 새 대화를 열고 "엔트리로 ○○ 만들어줘"라고 부탁하세요.
+
+엔트리가 기본 위치가 아닌 곳에 있으면 확장 설정에서 실행 파일을 골라 주세요. Claude 데스크톱 전용이라 Claude Code·Codex는 아래 방법을 쓰세요.
+
+### 명령어로 설치 (Claude Code · Codex 등)
 npm에 올라가 있어서 패키지 이름(`entry-offline-mcp`)만으로 설치됩니다.
 
 ### Claude Code
@@ -107,7 +117,7 @@ Codex는 `config.toml`에 `command = 'node'`, `args = ['<받은 폴더>\src\inde
 - "엔트리파이썬으로 레이캐스팅 3D 미로 만들어줘"
 - "방금 만든 작품 실행해서 테스트하고 저장해줘"
 
-에이전트는 먼저 `entry_guide` 도구로 사용 설명서([GUIDE.md](GUIDE.md))를 읽고 작업합니다.
+에이전트는 먼저 `entry_guide` 도구로 사용 설명서([GUIDE.md](GUIDE.md))를 읽고 작업합니다. 새 작품을 만들거나 연출을 다듬을 때는 사람이 만든 작품 30개를 분석한 스타일 지침([GUIDE_STYLE.md](GUIDE_STYLE.md), `entry_guide`의 `topic:"style"`)도 읽습니다. 프롬프트를 지원하는 앱에서는 `human_style` 프롬프트로 직접 부를 수 있습니다.
 
 - MCP가 엔트리를 **원격 디버깅 포트를 켠 상태로** 실행해야 조작할 수 있습니다. 엔트리를 직접 켜 둔 상태라면 `entry_launch(restart=true)`로 다시 실행합니다(저장 안 된 작업은 미리 저장하세요).
 - 작업하는 동안 엔트리 창을 직접 클릭/편집하면 서로 꼬일 수 있으니 지켜보기만 하세요.
@@ -134,7 +144,7 @@ Codex는 `config.toml`에 `command = 'node'`, `args = ['<받은 폴더>\src\inde
 예: `claude mcp add -s user entry -e ENTRY_PATH="D:\Entry\Entry.exe" -- cmd /c npx -y entry-offline-mcp`
 
 ## 생성형 AI 사용 표시 (워터마크)
-이 MCP로 만들거나 고친 작품에는 생성형 AI가 사용되었다는 표시가 **눈에 띄지 않게** 자동으로 들어갑니다.
+이 MCP로 만들거나 고친 작품에는 생성형 AI가 사용되었다는 표시가 **눈에 띄지 않게** 자동으로 들어갑니다. 이 표시는 작품을 보는 사람에게는 보이지 않으니, **공유할 때는 작품 설명 맨 위처럼 잘 보이는 곳에 AI를 활용했다고 밝혀 주세요.** 저장할 때 AI가 예시 문구와 함께 안내합니다.
 1. **숨김 변수**: 작품에 `AI_생성_표시` 변수(무대에 안 보임)가 생기고, 처음·최근 편집 날짜가 기록됩니다.
 2. **ID 패턴**: MCP가 만든 블록·오브젝트·변수·리스트·신호·모양의 ID가 보이지 않는 규칙(6글자, 문자 코드 합 % 31 = 7)을 따릅니다. 엔트리가 직접 만드는 ID는 4글자라 겹치지 않고, 저장·불러오기·블록 이동 후에도 유지됩니다.
 

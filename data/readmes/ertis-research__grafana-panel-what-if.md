@@ -27,6 +27,7 @@ Also we have made every effort to design the panel to be abstract and intuitive,
       - [Tag filtering and sorting](#tag-filtering-and-sorting)
       - [Interval behaviour](#interval-behaviour)
       - [Understanding the comparative graph](#understanding-the-comparative-graph)
+      - [Working with time series models](#working-with-time-series-models)
       - [Extra information about models](#extra-information-about-models)
       - [Extra calculation using models](#extra-calculation-using-models)
       - [CSV import/export](#csv-importexport)
@@ -34,6 +35,7 @@ Also we have made every effort to design the panel to be abstract and intuitive,
    - [Configuration](#configuration)
       - [Basic options](#basic-options)
       - [Models](#models)
+      - [Import / export models](#import--export-models)
       - [Formats](#formats)
       - [Data import queries](#data-import-queries)
       - [Extra information](#extra-information)
@@ -41,6 +43,7 @@ Also we have made every effort to design the panel to be abstract and intuitive,
 - [Build from source](#build-from-source)
   - [Development mode](#development-mode)
   - [Production mode](#production-mode)
+  - [Releasing a new version](#releasing-a-new-version)
 
 ## Requirements
 
@@ -52,7 +55,7 @@ To install the plugin, first place the compiled code in the [Grafana plugins dir
 
 ### Local
 
-You must first download the zip file of the [latest release](https://github.com/ertis-research/grafana-panel-what-if/releases/tag/latest). If you prefer or need to make modifications, you can also built it yourself by following the instructions in the [related section](#build-from-source). Then access the Grafana folder on your PC. In this folder you have to find the [Grafana configuration file](https://grafana.com/docs/grafana/v9.5/setup-grafana/configure-grafana). Follow the [Grafana documentation](https://grafana.com/docs/grafana/v9.5/setup-grafana/configure-grafana/#configuration-file-location) to know its location, the name of the file and how to modify it. When you have it, modify the appropriate file by uncommenting and adding the following:
+You must first download the zip file of the [latest release](https://github.com/ertis-research/grafana-panel-what-if/releases/latest). If you prefer or need to make modifications, you can also built it yourself by following the instructions in the [related section](#build-from-source). Then access the Grafana folder on your PC. In this folder you have to find the [Grafana configuration file](https://grafana.com/docs/grafana/v9.5/setup-grafana/configure-grafana). Follow the [Grafana documentation](https://grafana.com/docs/grafana/v9.5/setup-grafana/configure-grafana/#configuration-file-location) to know its location, the name of the file and how to modify it. When you have it, modify the appropriate file by uncommenting and adding the following:
 
 ```ini
 [plugins]
@@ -91,7 +94,7 @@ extraInitContainers:
       set -euo pipefail
       mkdir -p /grafana-storage/plugins
       cd /grafana-storage/plugins
-      wget --no-check-certificate -O ertis-whatif-panel.zip https://github.com/ertis-research/grafana-panel-what-if/releases/download/latest/ertis-whatif-panel.zip
+      wget --no-check-certificate -O ertis-whatif-panel.zip https://github.com/ertis-research/grafana-panel-what-if/releases/latest/download/ertis-whatif-panel.zip
       unzip -o ertis-whatif-panel.zip
       rm ertis-whatif-panel.zip
   volumeMounts:
@@ -130,11 +133,13 @@ To begin, the AI/ML model to be used to perform the analysis must be selected. O
 
 #### Step 2: Import data
 
-Several options are provided for entering model tag data. You can select a **specific date and time**, **upload a CSV file**, or **use a variable from the Grafana dashboard** (in particular, [*from* and *to*](https://grafana.com/docs/grafana/latest/dashboards/variables/add-template-variables/#__from-and-__to)). Adding data in any of these ways will create a new collection in the drop-down menu and display the imported values in their respective tags. It is possible to add multiple collections of data (no limit set), even if they correspond to the same datetime.
+Several options are provided for entering model tag data. You can select a **specific date and time**, **upload a CSV file**, or **use a variable from the Grafana dashboard** (in particular, [*from* and *to*](https://grafana.com/docs/grafana/latest/dashboards/variables/add-template-variables/#__from-and-__to)). Adding data in any of these ways will create a new collection in the drop-down menu and display the imported values in their respective tags. It is possible to add multiple collections of data (no limit set), even if they correspond to the same datetime. By default the date pickers stop at today; models with the _Allow future dates_ option enabled also accept future days, up to the optional _Max future time_ (e.g. `11M`, counted from today).
 
 #### Step 3: Modify data
 
-At this point, it is possible to modify the values of the tags whose variation is to be analysed. To accomplish this, there are 3 options available:
+At this point, it is possible to modify the values of the tags whose variation is to be analysed. How you do it depends on the type of the selected model: _single instant_ models (the default) are explained right below, while _time series_ models are explained [at the end of this step](#step3-time-series).
+
+For **single instant models**, there are 3 options available:
 
 - **Modify values directly:** Each tag consists of two fields: the left one shows the value obtained when importing the data, while the right one is initially empty. If the right field is filled in, the prediction will consider this as the new value of the tag. We can modify as many tags as we want in this way and **the prediction will be done jointly**, i.e. assuming the change of all of them at the same time in the same prediction. In case you are working with a model that receives a list of values, the left field will show the mean of all of them and the new value entered will be considered the new mean. The tool will automatically obtain a new list of values with respect to the new mean according to the weight that each value had in the original mean.
 
@@ -143,6 +148,14 @@ At this point, it is possible to modify the values of the tags whose variation i
 - **Merging other two options:** If modifications are made directly to some values and a interval is applied to other tags, the prediction modified by the **direct values shall be considered as the basis for the application of the interval**. This means that the modified values of the tags will be taken into account instead of the original values during the analysis of each tag with respect to the indicated interval. On the other hand, if a new value is assigned to a tag and at the same time it is selected for analysis with respect to the interval, the new value will not be taken into account in no case.
 
 In addition, a series of [filters](#tag-filtering-and-sorting) have been enabled to facilitate the search and modification of the desired tags.
+
+<a id="step3-time-series"></a>For **time series models**, this step shows a chart instead of the tag fields: each tag is a line over time, and the line selected in the legend is the one you can edit. There are 3 ways to modify it, which can be combined:
+
+- **Drag the points:** Move any point of the active line up or down to change its value (the time stays the same). Modified points are highlighted, and a double click on one of them restores its original value.
+- **Edit the list:** The *List* view shows the modified points of the active line with their original and new values, so you can type an exact value. You can also search for any date to add or edit that point.
+- **Apply modifiers:** The *Modifier* button applies an operation (add, subtract, multiply, divide, percentage or set a value) to the whole line or to a time range, for example multiplying all its values by 2. Modifiers can be chained and removed at any time.
+
+The prediction will consider all the changes of all the lines together. See [working with time series models](#working-with-time-series-models) for more details.
 
 #### Step 4: Predict result
 
@@ -187,7 +200,7 @@ When modifying data ([step 3](#step-3-modify-data)) the list of tags can be filt
 - **Order and distinction by category:** In the configuration of the tags used by the model, it is possible to define a category and a priority for each tag. The distribution and order of the tags will depend on the *Show categories* switch.
   - If *enabled*, tags will be grouped by category and ordered within each group from highest to lowest priority. 
   - If *deactivated*, tags will not be grouped and will be sorted from highest to lowest priority taking into account all tags.
-- **Search by text:** Just below the range definition, there is a search field where it is possible to enter text. When you do so, the tags displayed will be automatically filtered by **those whose identifier or description contains this text without distinguishing between upper and lower case**.
+- **Search by text:** Just below the range definition, there is a search field where it is possible to enter text. When you do so, the tags displayed will be automatically filtered by **those whose identifier or name contains this text without distinguishing between upper and lower case**.
 
 #### Interval behaviour
 
@@ -226,6 +239,19 @@ You can also interact with the graph through the tools provided by [Plotly](http
 - **Autoscale**: Modifies the view to show all points on the graph.
 - **Reset axes**: Returns the graph to its original view.
 - **Download plot as png**: Allows you to download the graph in PNG format. Clicking the button will open a new tab with the generated image. To download it, right click on the image and select *Save image as*.
+
+#### Working with time series models
+
+When the selected model is a [time series model](#adding-a-new-model), the steps work with a whole series instead of one instant. Interval analysis and extra calculations are not available.
+
+- **Import ([step 2](#step-2-import-data)):** the series is loaded from the range query (using the selected start/stop, or the dashboard time range) or from a [CSV file](#time-series-csv-schema). One collection is created per import. If the range is shorter than the _Minimum range_ configured in the [range query](#data-import-queries), the import is blocked and a warning is shown.
+- **Modify data ([step 3](#step-3-modify-data)):** all the lines of the collection are drawn over the time axis. A hint with the available interactions is shown in the ⓘ tooltip. The chips above the chart select the **active line**: only that line is editable and the rest are dimmed. The original series of the active line is drawn dashed as reference. Tags marked as read only cannot be edited.
+  - **Drag** a point of the active line vertically to modify it (the time of the point never changes). Modified points are marked with a bigger marker. **Double click** a modified point to restore its original value.
+  - The **list view** shows a table with the time, original and new value of the modified points. The new value can be typed directly, each point can be reset individually, and the _Find or add a point_ search lets you locate a date or add a modification at it.
+  - _Reset line_ restores the whole active line and _Reset all_ restores every line.
+  - **Zoom and pan:** drag on an empty area of the chart or use the mouse wheel to zoom, and use the zoom out/reset buttons to go back. Hold Shift while dragging or using the wheel, or use the ◀ ▶ buttons, to pan. Hovering a point shows a floating tooltip with its date and time.
+- **Predict result ([step 4](#step-4-predict-result)):** the model is executed for the original data and, if there are modifications, for the modified data too, on every connection. The chart shows for each connection the prediction with the **original data** (dashed) and with the **modified data** (solid), so the effect of the changes is visible at a glance. With several connections they can be shown or hidden individually. The _Input:_ chips toggle the input lines, which are hidden by default.
+- **Export ([step 5](#step-5-export-data-optional)):** the data and results are exported with the [time series CSV schema](#time-series-csv-schema).
 
 #### Extra information about models
 
@@ -269,6 +295,18 @@ The *_INTERVAL* row marks the tags that have been selected for interval analysis
 
 Finally, the *_RESULT* column **will only appear if the data with the results are downloaded**. It will indicate the result of the prediction for the row data.
 
+##### Time series CSV schema
+
+The CSV of a [time series](#working-with-time-series-models) collection is in wide format. The first block contains the input and the header must start with `TIME` (ISO 8601 or any date readable by the panel), followed by one column per tag. Modified values are stored in `<tag>_NEW` columns (only written if there are modifications; an empty cell means not modified):
+
+```
+TIME,TagA,TagB,TagA_NEW,TagB_NEW
+2026-01-01T00:00:00.000Z,264,10.27,270,
+2026-01-02T00:00:00.000Z,263.1,10.31,,
+```
+
+When exporting results, a blank line and a second block are added with one `<connection>_DEFAULT` (original data) and `<connection>_NEW` (modified data) column per connection (prefixed by the connection name when there are several models), on the sorted union of the timestamps of the predicted series. On import only the first block is read and empty cells are filled with the neighbouring value.
+
 ##### Export
 
 To export the data as CSV, simply click on the download button in [step 5](#step-5-export-data-optional). This will return more or less information depending on which step the application is in.
@@ -284,7 +322,7 @@ By clicking on the *Add data* button the file will be processed and its data wil
 
 #### Lack of data
 
-After importing data from [step 2](#step-2-import-data), it is possible that data for some tags may be missing. Tags with no original value will be marked with the description in red. In order to predict the data collection, it **will be mandatory to fill in the new value field for these tags**. Once the field is filled in, the description of the tag will change to its default colour.
+After importing data from [step 2](#step-2-import-data), it is possible that data for some tags may be missing. Tags with no original value will be marked with the name in red. In order to predict the data collection, it **will be mandatory to fill in the new value field for these tags**. Once the field is filled in, the name of the tag will change to its default colour.
 
 In case of missing data is **not corrected** for all tags, when predicting, a message will appear in the upper right corner indicating the affected tags and the identifier of the collection that contains them.
 
@@ -311,9 +349,10 @@ The basic configuration of the model has the following fields:
 - **ID** (required): Identifier of the model.
 - **Name** (optional): Display name of the model (it will be shown as main text in the selector of [step 1](#step-1-select-model)).
 - **Description** (optional): Description of the model to facilitate its identification by the users (it will be shown under the identifier in the selector of [step 1](#step-1-select-model)).
+- **Type**: Kind of model. _Single instant_ (default): the model receives the values of the tags at one moment (or a list of values per tag) and returns one prediction per scenario. _Time series_: the model receives a multivariate time series (one value per tag for each instant of a time range) and returns a series of predictions over time.
 - **Format** (required): Formats used by the model to process its input and output data. The available options will be those configured in the [corresponding section](#formats).
 - **Decimals:** Defines the number of decimals to which the prediction results will be rounded. This rounding will not be applied for the prediction or export, but will only be visual when displaying the results both individually and in the graph.
-- **Extra calculation**: Identifier for an additional calculation that can be executed using model data to obtain information that enhances the analysis. Refer to the [corresponding section](#extra-calculation) for more information.
+- **Extra calculation** (not available for time series models): Identifier for an additional calculation that can be executed using model data to obtain information that enhances the analysis. Refer to the [corresponding section](#extra-calculation) for more information.
 
 Next, you will be able to configure the model queries, which will allow you to add data directly from Grafana. Check their configuration in the [corresponding section](#data-import-queries).
 
@@ -360,6 +399,17 @@ If you want to **delete the model**, click on the red button with the bin icon.
 When you press it, a confirmation will appear allowing you to cancel this action (_Cancel_ button, the model will not be deleted) or to confirm it (_Delete_ button, the model will be deleted). 
 **If the panel is deleted and saved, this action cannot be undone**.
 
+##### Import / export models
+
+A model can be moved between panels, dashboards or Grafana instances as a JSON file (one model per file):
+
+- **Export**: the button with a download icon, next to the copy button, downloads the saved model as `<model id>.whatif-model.json`. The file contains a small envelope (`kind: "ertis-whatif-model"`, `version`, `exportedAt`) and the model, with its connections, tags, preprocess, scaler, format and extra calculations. **Credentials (Basic auth) are never exported.**
+- **Import**: inside _Add new model_, the _Import JSON_ button loads a file and **pre-fills the creation form**; nothing is saved until you click _Add model_. A bare model object (for instance copied from the dashboard JSON) is also accepted.
+
+Because queries, datasources and dashboard variables are specific to each panel, any of them that does not exist in the target panel is cleared and listed in a warning above the form, so you can select valid ones before saving. Connection identifiers are regenerated, credentials must be entered again, and a warning is shown if the model ID is already in use.
+
+The format and extra calculations of the model are linked by ID to the ones in the panel if they exist; otherwise the imported ones are kept in the model and automatically added to the _Formats_ / _Extra calculation_ sections once the model is saved.
+
 ##### Connections
 You can add model connections by clicking the _Add connection_ button. For each connection, the following general fields are available:
 
@@ -391,14 +441,17 @@ Each tag can have the following information:
 - **ID** (required): Identifier of the tag.
 - **Category** (optional): Category of the tag. It allows to group the different tags in categories to find them easily when modifying ([step 3](#step-3-modify-data)). This field is case sensitive. The same text must be entered in those tags that will belong to the same category. The default category is default.
 - **Priority** (optional): Numeric field indicating the importance of the tag. It is used to order the tags according to the user's preference, taking into account that the tags will be displayed from highest to lowest priority. This order is only visual, **when sending the data to the model they will keep the position given in the configuration**.
-- **Description** (optional): Description of the tag. It is shown next to the identifier in [step 3](#step-3-modify-data) and allows to describe the tag with a more natural name.
+- **Name** (optional): Readable name of the tag. It is shown next to the identifier in [step 3](#step-3-modify-data) and allows to describe the tag with a more natural name. In time series models, lines are labelled with the name, or with the ID if there is no name.
+- **Description** (optional): Longer text about the tag. It is only shown when hovering the tag.
+
+> Tags saved before the *Name* field existed used *Description* as their name. A tag **without** a `name` key is read as an old tag: its description is shown as the name (and converted when the model is saved). When writing the JSON by hand, always include `name` (even as `""`) if the tag has a description that is not its name.
 
 ##### Pre-processing and scaling of input data
 
 Before sending the data to the model, it is possible to apply some [pre-processing](https://scikit-learn.org/stable/modules/preprocessing.html#preprocessing-data) to it. In particular, it is supported to apply a JavaScript code block and to apply scaling. **Neither is required and if both are defined, the JavaScript code will be applied first, followed by the scaling**.
 
 The JavaScript code must be included in the _Pre-process_ field and allows you to **perform preprocessing before sending the data to the model**. For example, it can be useful if one of the inputs of the model is the sum of several tags or if you want to modify the order of the list.
-This block will be executed in an sandbox and will receive as input a JSON object called _data_ whose key-value pairs will correspond to the identifier of each tag and the list of its values to send to the model respectively. The output of the code should also be a _data_ object following the same scheme. For example, if the model had 3 tags and used 2 values for each tag, the _data_ object both as input and output could correspond to:
+This block will be executed in an sandbox and will receive as input a JSON object called _data_ whose key-value pairs will correspond to the identifier of each tag and the list of its values to send to the model respectively. The output of the code should also be a _data_ object following the same scheme. For time series models the code also receives a _timestamps_ array (epoch milliseconds) with the time axis of the series. For example, if the model had 3 tags and used 2 values for each tag, the _data_ object both as input and output could correspond to:
 
 ```json
 {
@@ -439,10 +492,18 @@ The _Formats_ tab shows the list of defined formats (if any) and a section with 
 
 In case of an already configured format, editing and deleting will be allowed following the [same logic as the model creation form](#delete-and-edit-models).
 
-This form consists of 3 fields:
+This form consists of 4 fields:
 - **ID** (required): A unique, human-readable identifier for the format (e.g., "TensorFlow-v1-JSON"). This ID will appear in the model configuration's format selector.
 - **Input** (required): A template that defines the structure of the request sent to the model.
 - **Output** (required): A template that defines how to extract the prediction results from the model's response.
+- **Time format** (optional): Only used by time series models. It defines how the timestamps are serialized when they are sent to the model (`$timestamps` and `$time`):
+
+  | Time format | Result |
+  | :--- | :--- |
+  | `ISO 8601` (default) | `2026-01-01T00:00:00.000Z` |
+  | `Epoch (seconds)` | `1767225600` (number) |
+  | `Epoch (milliseconds)` | `1767225600000` (number) |
+  | Custom pattern | A [moment](https://momentjs.com/docs/#/displaying/format/) pattern rendered in UTC, e.g. `YYYY-MM-DD HH:mm:ssZ` gives `2026-01-01 00:00:00+00:00` |
 
 An example of a configured format is as follows:
 
@@ -455,10 +516,12 @@ The **Input** field can correspond to any text, although typically it will be a 
 
 | Keyword | What It Does |
 | :--- | :--- |
-| **`$input`** | The main placeholder for data. Its meaning changes based on where it's used. |
-| **`$each`** <br> **`$end-each`** | Defines a block that repeats for *every* collection (dataset) being predicted. |
-| **`$tag-each`** <br> **`$tag-end-each`** | A nested loop (must go inside `$each`). It repeats for *every tag* in that collection. |
+| **`$input`** | The main placeholder for data. Its meaning changes based on where it's used. For time series models it is one row per instant, with the values of the tags in the order of the model tag list: `[[f1, ..., fM], [f1, ..., fM], ...]`. |
+| **`$each`** <br> **`$end-each`** | Defines a block that repeats for *every* collection (dataset) being predicted. For time series models it repeats once per *instant* instead (items joined by commas), and `$input` inside it is the row of values of that instant (without brackets). |
+| **`$tag-each`** <br> **`$tag-end-each`** | A nested loop (must go inside `$each`). It repeats for *every tag* in that collection (for time series models, in that instant, where `$input` is the value of the tag at the instant). |
 | **`$tag`** | Only works inside `$tag-each`. It is replaced with the *name of the tag* (e.g., `"TagA"`). |
+| **`$timestamps`** <br> _(time series only)_ | JSON array with all the timestamps of the series, serialized with the _Time format_ of the format. |
+| **`$time`** <br> _(time series only)_ | Only works inside `$each`. It is replaced with the timestamp of the instant, serialized with the _Time format_. |
 
 ###### Simple example
 
@@ -516,6 +579,34 @@ To build this, you would use this Input template:
 ```
 **How It Works:** The panel runs the `$each` loop for every collection (e.g., Collection 1, then Collection 2). Inside each loop, the `$tag-each` loop runs for every series, replacing `$tag` with the tag name (like "TagA") and `$input` with its values (like 1, 2). The panel automatically adds the commas between tags and between collections, building the complete JSON object list required by the instances array.
 
+###### Time series example
+
+Time series models receive the whole series of the collection instead of one instant, so the placeholders behave differently (see the table above). If the format has no input template, `[$input, $timestamps]` is used. The data of a time series is sent in **one request per scenario and per connection** (see [connections](#connections)): one with the original data and, if at least one point was modified, another with the modified data.
+
+With the template `[$input, $timestamps]` and the time format `YYYY-MM-DD HH:mm:ssZ`, the body sent is a list of rows (one per instant) followed by the list of timestamps:
+
+```json
+[
+  [[264.0, 10.27, ...], ..., [270.5, 9.84, ...]],
+  ["2026-01-01 00:00:00+00:00", ..., "2026-01-07 00:00:00+00:00"]
+]
+```
+
+With `$each` and `$tag-each` you can send one object per instant:
+
+```
+{ "data": [ $each { "time": $time, $tag-each $tag : $input $tag-end-each } $end-each ] }
+```
+
+```json
+{ "data": [
+  { "time": "2026-01-01T00:00:00.000Z", "TagA": 264.0, "TagB": 10.27 },
+  { "time": "2026-01-02T00:00:00.000Z", "TagA": 263.1, "TagB": 10.31 }
+] }
+```
+
+Before building the body, the model/connection [pre-processing and scaling](#pre-processing-and-scaling-of-input-data) are applied as usual.
+
 ##### Output format
 
 The Output field can correspond to any text, although it will typically be a JSON object. When processing the received response, the corresponding part of the message will be extracted and this text will be separated by commas in case more than one prediction has been requested. From these texts, the numerical value they contain will be extracted, which will be the results of the predictions requested.
@@ -523,6 +614,7 @@ The Output field can correspond to any text, although it will typically be a JSO
 | Keyword | What It Does |
 | :--- | :--- |
 | **`$output`** | Marks where the prediction value(s) are located in the response. |
+| **`$output-time`** <br> _(time series only)_ | Marks where the timestamps of the predicted values are (optional). Strings (any date format readable as a date) and numbers (seconds or milliseconds) are accepted. |
 
 ###### Example
 
@@ -540,6 +632,26 @@ Your Output template must be a "stencil" that matches this structure. You only w
 
 **How It Works:** The panel removes the prefix `{ "model_id": "v2", "predictions": [` and the suffix `] }` from the response. The remaining string, `0.75, 0.82,` is then split by the comma and parsed into the numeric results `[0.75, 0.82]`.
 
+###### Time series example
+
+For [time series models](#adding-a-new-model) the output template is a JSON "stencil" that is matched against the JSON response (no text cutting is involved, so any layout works). If the format has no output template, `[$output, $output-time]` is used. For example, the template `[$output, $output-time]` for this response:
+
+```json
+[
+  [-2658.39, -2640.12, ...],
+  ["2026-01-08T00:00:00Z", "2026-01-09T00:00:00Z", ...]
+]
+```
+
+When the template contains a **single element** with placeholders inside an array, it is a **repeated pattern** applied to every element of the response array. This allows responses made of tuples or objects:
+
+| Response | Output template |
+| :--- | :--- |
+| `[["2026-01-08T00:00:00Z", -2658.39], ["2026-01-09T00:00:00Z", -2640.12]]` | `[[$output-time, $output]]` |
+| `{"forecast": [{"t": "2026-01-08T00:00:00Z", "v": -2658.39}, {"t": "2026-01-09T00:00:00Z", "v": -2640.12}]}` | `{"forecast": [{"t": $output-time, "v": $output}]}` |
+
+If the template does not contain `$output-time`, the K predicted values are aligned with the **last K input timestamps** (typical for forecast models with a lookback window). If there are more predicted values than input timestamps, the position index is used instead. An error is shown if the response is not valid JSON or does not match the template.
+
 #### Data import queries
 
 The values of the tags of the model can be imported directly from one of the data sources configured in Grafana. To do this, a query must be constructed which, taking into account the list of tags in the model, performs the necessary calculations to obtain the input values at a specific time instant. This must return a table that relates each tag with to at least one value. For example, a possible result would be:
@@ -556,6 +668,8 @@ On the other hand, in order to extract the query data, the name of the column co
 
 - **Query** (required): Query that allows importing the values of the tags used by the model. This must be configured in its corresponding tab.
 - **Select date only** (optional): If enabled, the time field will be hidden during data import in Step 2. Only the date will be selectable, and the previously configured time variable will automatically be filled in ISO format without the time component (e.g., 2023-03-01).
+- **Allow future dates** (optional): If enabled, the date pickers of Step 2 accept future days (by default they stop at today). The query must return data for those dates, otherwise the import fails with the usual no-data error. It only affects the date pickers (not the dashboard time range or CSV import) and applies to both model types.
+- **Max future time** (optional, only shown when _Allow future dates_ is enabled): Furthest future day the date pickers accept, counted from today, written like the minimum range (`30d`, `2w`, `11M`, `1y`; `M` is months and `m` is minutes). Months and years are calendar based (2 Dec + `11M` = 2 Nov) and the whole last day is included, so `12h` allows the full day in which those 12 hours fall. Empty means no limit. If it is invalid the editor shows an error and no limit is applied.
 - **Tags column** (required): Name of the column containing the tag identifier.
 - **Values column** (required): Name of the column containing the values.
 - **Returns a list of values** (required): If checked, indicates that the model requires more than one column other than tags. If unchecked, it indicates that only one column is used. If it indicates that only one is required and the query returns more than one column, the first column other than tags will be taken and the rest will be discarded.
@@ -572,6 +686,15 @@ Optionally, we can enable data import using a time range. This does not replace 
 - **Query** (required): Query that allows importing the values of the tags used by the model. This must be configured in its corresponding tab. For this case, it is desirable to allow data to be extracted from a range. 
 - **Start datetime variable** (required): Table variable to be replaced by the time instant in ISO 8601 UTC (e.g. 2023-03-01T13:46:58Z) selected by the user during the data import ([step 2](#step-2-import-data)) from date and time (_Set datetime_). Within the query, this variable must be added as the start datetime to extract the data. The variable previously configured as _variable time_ should be used as the stop datetime.
 - **Select date only** (optional): If enabled, the time field will be hidden during data import in Step 2. Only the date will be selectable, and the previously configured variables (_start datetime_ and _time variable_) will automatically be filled in ISO format without the time component (e.g., 2023-03-01).
+- **Minimum range** (optional): Minimum time span (stop - start) that a range import must cover, as a Grafana duration (e.g. `17d`, `12h`, `2w`). If the selected range (or the dashboard range) is shorter, the import is blocked and a warning is shown. It applies to range imports of any model type. Empty means no limit.
+
+For **time series models** the range query is mandatory, since it is the one that loads the series. The _Start datetime variable_ is required and must be different from the time variable (which is used as the stop datetime). The layout of the query result is selected with these fields:
+- **Time column** (optional): Name of the time column of the query. If empty, the first time field of the result is used.
+- **Tags column** and **Values column**:
+  - **Long format** (Tags column filled): one row per `(time, tag, value)`. The Values column is optional; if empty, the first numeric field is used.
+  - **Wide format** (Tags column empty): one column per tag, named exactly as the tag ID.
+
+Only the tags defined in the model are kept. All tags share a single time axis (the sorted union of all timestamps) and gaps are filled with the previous value (leading gaps with the first known value), so every line has the same length.
 
 With this configuration, the tool will be able to replace the value of the dashboard variables with the appropriate ones and extract the information returned by the data source to be entered as original data in the tag list of the modification section ([step 3](#step-3-modify-data)).
 
@@ -707,3 +830,12 @@ As output, a folder called *dist* will be generated in the root of the project, 
 
 Once these steps are completed, the plugin will be available for selection when adding a new panel to a dashboard.
 
+#### Releasing a new version
+
+Releases are published by a [GitHub workflow](.github/workflows/release.yml) when the version in _package.json_ is raised:
+
+1. In _CHANGELOG.md_, check the section of the new version and replace `(Unreleased)` with the date. This section becomes the release text; without it, the list of commits is used.
+2. Change `version` in _package.json_ by hand, in `X.Y.Z` format. Avoid running `yarn version` on its own, since it creates its own commit and tag.
+3. Push both changes to `master`.
+
+If the checks and the build pass, the tag and the release are created and marked as latest. The text can be edited later on GitHub. If it fails for a temporary reason, run the workflow again from the _Actions_ tab.

@@ -42,28 +42,25 @@ Each numbered folder is a **self-contained, end-to-end project** — its own env
 results and README, plus the Hub repos it owns. They read in order but stand alone.
 
 <!-- BEGIN:projects -->
-| # | Project | What you get | Envs | Frameworks | Deployed | Status |
-|---|---|---|:--:|:--:|:--:|---|
-| **00** | **[RL Environments 101](./00-environments-101/)** | Three environments, six frameworks, side by side. | 3 | 6 | 8 | ✅ stable |
-| **01** | **[LaTeX OCR](./01-latex-ocr/)** | Train Qwen3-VL-2B to read math images into LaTeX, with a verifiable reward. | 1 | 1 | 1 | ✅ stable |
-| **02** | **[Watercolour](./02-watercolour/)** | Train Qwen3.5-35B-A3B to paint watercolours by writing p5.brush sketches, rewarded by an aesthetic preference model. | 1 | 1 | 0 | ✅ trained |
-| **03** | **[GeoGuesser](./03-geoguesser/)** | Drop a VLM at a random street corner on Earth and score it on kilometres of error. | 1 | 1 | 1 | ✅ stable |
-| **04** | **[SmolDataEnvs](./04-smoldataenvs/)** | Data-analysis tasks, verified SFT traces and a single-turn GRPO tutorial on HF Jobs. | 1 | 1 | 0 | 🚧 wip |
-| **05** | **[SmolDataEnvs: multi-harness RL](./05-multi-harness-rl/)** | Train on SmolDataEnvs with SETA, native OpenCode or Harbor, using HF Jobs or Slurm. | 3 | 1 | 0 | 🚧 wip |
-| **06** | **[Multilingual](./06-multilingual/)** | Document OCR over a million pages in 22 languages and speech recognition over 102, each behind one OpenEnv server, and Gemma 4 trained to read and hear Kannada. | 2 | 1 | 2 | ✅ trained |
-| **07** | **[PortSimEnv v1](./07-simulation-environments/portsim-v1/)**<br><sub>by [Adithya S Kolavi](https://github.com/adithya-s-k) (Hugging Face)</sub><br><sub>`agentenv` port by [Edgar Arakelyan](https://github.com/earakely-scale) (Scale AI)</sub> | Re-plan a broken week of container-ship dockings at the Port of Barcelona, graded against a proven optimum. | 1 | 2 | 1 | 🚧 wip |
-| **07** | **[PortSimEnv v2–v5: live, marine, wind and lines](./07-simulation-environments/portsim-live/)**<br><sub>by [Edgar Arakelyan](https://github.com/earakely-scale) (Scale AI)</sub> | Run a Port of Barcelona quay through a week as it unfolds, with live news, pilots and tugs, real wind and shipping lines that answer back. | 1 | 1 | 0 | 🚧 wip |
-| **07** | **[AirOpsEnv v1–v3: the storm day, the ops control center and its passengers](./07-simulation-environments/airopsenv/)**<br><sub>by [Edgar Arakelyan](https://github.com/earakely-scale) (Scale AI)</sub> | Run JetBlue through a real storm day, from one hub's desk to the whole network's control center, where two desks talk, then three with the passengers on board. | 1 | 1 | 0 | 🚧 wip |
-| **08** | **[openai/math: research-level Lean proofs](./08-math-environments/openai-math/)**<br><sub>by [Adithya S Kolavi](https://github.com/adithya-s-k) (Hugging Face)</sub> | OpenAI's Comparator challenges as Harbor tasks: prove a research result in Lean 4, graded by Comparator in a separate sandbox. | 1 | 1 | 0 | 🚧 wip |
-| **08** | **[FineProofEnvs: olympiad proofs with a rubric judge](./08-math-environments/fineproof/)**<br><sub>by [Adithya S Kolavi](https://github.com/adithya-s-k) (Hugging Face)</sub> | Write a natural-language proof of an olympiad problem; an LLM judge grades it 0–7 against the problem's rubric, as in the QED-Nano recipe. | 1 | 1 | 0 | ✅ trained |
-| **08** | **[Scott Wu Math: the card game](./08-math-environments/scott-wu-math/)**<br><sub>by [Adithya S Kolavi](https://github.com/adithya-s-k) (Hugging Face)</sub> | Make the target from every card once with + − × ÷: the 24 game, then the current year from eight cards, then any four-digit number from nine. | 1 | 1 | 1 | ✅ stable |
-| **09** | **[RetroEnv](./09-retroenv/)**<br><sub>by [Anindyadeep Sannigrahi](https://github.com/Anindyadeep), [Adithya S Kolavi](https://github.com/adithya-s-k) (Hugging Face)</sub> | Plan retrosyntheses back to purchasable molecules, scored step by step against a frozen reaction library, and Qwen3.8-27B trained to do it. | 1 | 1 | 1 | ✅ trained |
+| # | Project | What you get | Status |
+|:--:|:--:|---|---|
+| **00** | <a href="./00-environments-101/"><img src="./00-environments-101/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[RL Environments 101](./00-environments-101/)** | Three environments, six frameworks, side by side. | ✅ stable |
+| **01** | <a href="./01-latex-ocr/"><img src="./01-latex-ocr/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[LaTeX OCR](./01-latex-ocr/)** | Train Qwen3-VL-2B to read math images into LaTeX, with a verifiable reward. | ✅ stable |
+| **02** | <a href="./02-watercolour/"><img src="./02-watercolour/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[Watercolour](./02-watercolour/)** | Train Qwen3.5-35B-A3B to paint watercolours by writing p5.brush sketches, rewarded by an aesthetic preference model. | ✅ trained |
+| **03** | <a href="./03-geoguesser/"><img src="./03-geoguesser/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[GeoGuesser](./03-geoguesser/)** | Drop a VLM at a random street corner on Earth and score it on kilometres of error. | ✅ stable |
+| **04** | <a href="./04-smoldataenvs/"><img src="./04-smoldataenvs/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[SmolDataEnvs](./04-smoldataenvs/)** | Data-analysis tasks, verified SFT traces and a single-turn GRPO tutorial on HF Jobs. | ✅ stable |
+| **05** | <a href="./05-multi-harness-rl/"><img src="./05-multi-harness-rl/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[SmolDataEnvs: multi-harness RL](./05-multi-harness-rl/)** | Train on SmolDataEnvs with SETA, native OpenCode or Harbor, using HF Jobs or Slurm. | ✅ trained |
+| **06** | <a href="./06-multilingual/"><img src="./06-multilingual/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[Multilingual](./06-multilingual/)** | Document OCR over a million pages in 22 languages and speech recognition over 102, each behind one OpenEnv server, and Gemma 4 trained to read and hear Kannada. | ✅ trained |
+| **07** | <a href="./07-simulation-environments/"><img src="./07-simulation-environments/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[Simulation environments](./07-simulation-environments/)** | Real operations rebuilt from their own records (Port of Barcelona dockings, a live port week, an airline storm day), graded against a proven optimum. | ✅ stable |
+| **08** | <a href="./08-math-environments/"><img src="./08-math-environments/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[Math environments](./08-math-environments/)** | Three ways to grade maths: an exact arithmetic answer, a kernel-checked Lean proof and a rubric-graded olympiad proof; a 2B prover trained 0.22 → 0.41. | ✅ trained |
+| **09** | <a href="./09-retroenv/"><img src="./09-retroenv/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[RetroEnv](./09-retroenv/)**<br><sub>by [Anindyadeep Sannigrahi](https://github.com/Anindyadeep), [Adithya S Kolavi](https://github.com/adithya-s-k) (Hugging Face)</sub> | Plan retrosyntheses back to purchasable molecules, scored step by step against a frozen reaction library, and Qwen3.8-27B trained to do it. | ✅ trained |
+| **10** | <a href="./10-design-world/"><img src="./10-design-world/assets/brand/icon-256.png" alt="" width="56" height="56"></a><br>**[DesignWorld](./10-design-world/)**<br><sub>by [Adithya S Kolavi](https://github.com/adithya-s-k) (Hugging Face)</sub> | Rebuild real graphic designs by computer use in six replica editors and the real Inkscape and Penpot (on Daytona), and Qwen3.6-35B-A3B trained to do it: 4.1 → 35.6 (SFT) → 41.7 (RL), 200-screenshot protocol. | ✅ trained |
 <!-- END:projects -->
 
 <sub>Generated from each project's `project.yaml` by `tools/build_index.py`. Adding a project means
 editing that manifest, not this table.</sub>
 
-### [00 · RL Environments 101](./00-environments-101/) &nbsp;<sub>3 environments · 6 frameworks · 8 live Spaces</sub>
+### <img src="./00-environments-101/assets/brand/icon-256.png" alt="" height="30" align="center"> [00 · RL Environments 101](./00-environments-101/) &nbsp;<sub>3 environments · 6 frameworks · 8 live Spaces</sub>
 
 **One env, six ways.** Three environments, each implemented six times — same logic, six framework
 dialects. Diff any two `server.py` files and the differences *are* the lesson.
@@ -77,7 +74,7 @@ dialects. Diff any two `server.py` files and the differences *are* the lesson.
 Across `openenv` · `ors` · `nemo_gym` · `verifiers` · `skyrl_gym` · `gem` — 18 implementations, 8 of
 them deployed as Spaces you can hit right now.
 
-### [01 · LaTeX OCR](./01-latex-ocr/) &nbsp;<sub>train a VLM against a served reward</sub>
+### <img src="./01-latex-ocr/assets/brand/icon-256.png" alt="" height="30" align="center"> [01 · LaTeX OCR](./01-latex-ocr/) &nbsp;<sub>train a VLM against a served reward</sub>
 
 **The full loop.** Project 00 shows you what an environment *is*; this one takes a single environment
 all the way to a trained model.
@@ -90,7 +87,7 @@ GPU you spin up in [one command](#quickstart); no cluster, no local GPU. The [en
 [HF Jobs scripts](./01-latex-ocr/train/) live together with reproducible smoke tests.
 Browse the [LaTeX OCR collection](https://huggingface.co/collections/FineEnvs/latex-ocr-6aa7ed8498b3ffd222ad1c8c) for the environment, model, dashboards, and run data.
 
-### [02 · Watercolour](./02-watercolour/) &nbsp;<sub>train against an aesthetic reward</sub>
+### <img src="./02-watercolour/assets/brand/icon-256.png" alt="" height="30" align="center"> [02 · Watercolour](./02-watercolour/) &nbsp;<sub>train against an aesthetic reward</sub>
 
 **RL over taste.** Project 01 trains against a verifiable reward. This one asks what happens when
 there is no correct answer at all.
@@ -102,7 +99,7 @@ hand-rated reference pool, so the reward is somebody's taste. Three reward mixes
 compared, every artifact published, and the full story in
 [the blog post](https://huggingface.co/blog/train-to-paint-with-code).
 
-### [03 · GeoGuesser](./03-geoguesser/) &nbsp;<sub>train a VLM to place itself on Earth</sub>
+### <img src="./03-geoguesser/assets/brand/icon-256.png" alt="" height="30" align="center"> [03 · GeoGuesser](./03-geoguesser/) &nbsp;<sub>train a VLM to place itself on Earth</sub>
 
 **A game as an environment.** Projects 01 and 02 score one shot. This one is multi-turn: the agent
 looks around, walks down the road, zooms on a sign, pins a candidate, and commits.
@@ -115,7 +112,7 @@ Ten hours on four A100s, or one GPU if you are in no hurry. Three training runs,
 redesigned once, and every measurement bug written down in
 [the article](https://huggingface.co/spaces/FineEnvs/geoguesser-article).
 
-### [04 · SmolDataEnvs](./04-smoldataenvs/) &nbsp;<sub>5.5K+ RL tasks in code and data science</sub>
+### <img src="./04-smoldataenvs/assets/brand/icon-256.png" alt="" height="30" align="center"> [04 · SmolDataEnvs](./04-smoldataenvs/) &nbsp;<sub>5.5K+ RL tasks in code and data science</sub>
 
 **A dataset, not a single run.** The first three projects each train one model against one
 environment. This one ships the environments: **5,394 verified data-analysis tasks** built from real
@@ -134,7 +131,7 @@ Browse the tasks in the
 [Harbor Visualiser](https://huggingface.co/spaces/HuggingFaceH4/harbor-visualiser?dataset=FineEnvs/SmolDataEnvs-harbor-train),
 or the whole [SmolDataEnvs collection](https://huggingface.co/collections/FineEnvs/smoldataenvs).
 
-### [05 · SmolDataEnvs: multi-harness RL](./05-multi-harness-rl/) &nbsp;<sub>one model, three ways to run the tool loop</sub>
+### <img src="./05-multi-harness-rl/assets/brand/icon-256.png" alt="" height="30" align="center"> [05 · SmolDataEnvs: multi-harness RL](./05-multi-harness-rl/) &nbsp;<sub>one model, three ways to run the tool loop</sub>
 
 **Same tasks, different harness.** Project 04 ships the tasks. This one trains on them while changing
 who runs the agent loop: TRL calling Python tools directly, native OpenCode in a sandbox, or Harbor
@@ -146,7 +143,7 @@ walks through the experiments, and the
 [collection](https://huggingface.co/collections/FineEnvs/smoldataenvs-multi-harness-rl-6abdfaaa8d74dacd481d5212)
 holds the Spaces, datasets and trained models.
 
-### [06 · Multilingual](./06-multilingual/) &nbsp;<sub>reading and hearing many languages, two servers</sub>
+### <img src="./06-multilingual/assets/brand/icon-256.png" alt="" height="30" align="center"> [06 · Multilingual](./06-multilingual/) &nbsp;<sub>reading and hearing many languages, two servers</sub>
 
 **Two corpora as environments.** [`ocr/`](./06-multilingual/ocr/) serves a million scanned pages in
 22 languages from a bucket as 11 million tasks, with Sarvam Indic OCR Bench beside them as evaluation
@@ -159,7 +156,7 @@ clips it never saw, but only once the trainer actually fed it the audio: TRL dro
 forward pass its loss comes from, and the project shows the fix and the numbers. Part of the
 [Multilingual Multimodal Envs](https://huggingface.co/collections/FineEnvs/multilingual-multimodal-envs-6ac0c27c137f93e0799603e4) collection.
 
-### [07 · Simulation environments](./07-simulation-environments/) &nbsp;<sub>a catalog of simulation environments and their evals</sub>
+### <img src="./07-simulation-environments/assets/brand/icon-256.png" alt="" height="30" align="center"> [07 · Simulation environments](./07-simulation-environments/) &nbsp;<sub>a catalog of simulation environments and their evals</sub>
 
 **Real-world work as an environment.** Each environment rebuilds one real job from the records it leaves
 behind and grades the agent once, deterministically, against an answer that can be proven best. The
@@ -184,7 +181,7 @@ Everything is in the [Simulation RL Envs collection](https://huggingface.co/coll
 and [the article](https://huggingface.co/spaces/FineEnvs/simulation-rl-environments) covers all of it.
 Built a simulation environment? [Add it to the catalog](./07-simulation-environments/#add-your-environment).
 
-### [08 · Math environments](./08-math-environments/) &nbsp;<sub>from mental arithmetic to research-level proofs</sub>
+### <img src="./08-math-environments/assets/brand/icon-256.png" alt="" height="30" align="center"> [08 · Math environments](./08-math-environments/) &nbsp;<sub>from mental arithmetic to research-level proofs</sub>
 
 **Three ways to grade maths.** A catalog of math environments, each explicit about how it grades:
 - [Scott Wu Math](./08-math-environments/scott-wu-math/) checks one arithmetic expression exactly.
@@ -199,7 +196,7 @@ Providers and a bucket. Reading the proofs shows new key ideas, and also that bo
 around a correct argument. The [blog post](https://huggingface.co/blog/FineEnvs/fineproofenvs-rl-2b-prover) tells the story. The model, the tasks, every eval attempt and the training logs are in the
 [Math Environments collection](https://huggingface.co/collections/FineEnvs/math-environments-6af40312bf237e3c32912840).
 
-### [09 · RetroEnv](./09-retroenv/) &nbsp;<sub>plan a synthesis back to molecules you can buy</sub>
+### <img src="./09-retroenv/assets/brand/icon-256.png" alt="" height="30" align="center"> [09 · RetroEnv](./09-retroenv/) &nbsp;<sub>plan a synthesis back to molecules you can buy</sub>
 
 **A verifier that does not hold the answer.** Given a target molecule, the agent works backwards
 through nine tools until every leaf is something a supplier sells. Each proposed reaction is checked
@@ -216,6 +213,19 @@ against the base model's 4. Both mixed-pool runs peak and then decline, and
 with RDKit, the reward breakdown, and all fifteen models side by side on the same molecule. Models,
 adapters, datasets and 174 GB of runs are in the
 [RetroEnv collection](https://huggingface.co/collections/FineEnvs/retroenv-6b0584ffc015c651084dc6ea).
+
+### <img src="./10-design-world/assets/brand/icon-256.png" alt="" height="30" align="center"> [10 · DesignWorld](./10-design-world/) &nbsp;<sub>rebuild a real design in a real editor</sub>
+
+**Computer use on design software, scored on the layers.** The agent gets a target design and its parts and rebuilds
+it by mouse and keyboard in one of eight editors: six browser replicas of common design tools, and the real Inkscape
+and Penpot, run in [Daytona](https://www.daytona.io) sandboxes. On submit the env reads the editor's own document
+back and scores it against the design's layers. About 2k designs, adapted from the corpus introduced with CanvasVAE (Yamaguchi, ICCV 2021).
+
+Qwen3.6-35B-A3B fully fine-tuned and then trained with GRPO in the replicas goes from 4.1 to 35.6 (SFT) to **41.7**
+(RL) on 30 held-out designs across 14 editors, with the 200-screenshot history it was trained on; RL trained only in the replicas still adds +5.3 in the real apps. The env runs at
+[FineEnvs/designworld-env](https://huggingface.co/spaces/FineEnvs/designworld-env); models, data and the benchmark
+are in the [DesignWorld collection](https://huggingface.co/collections/FineEnvs/designworld-6b0d2eaea75522cac763304d)
+and linked from the [project README](./10-design-world/).
 
 > **More coming.** Each new project is another end-to-end recipe: an environment, a training run, and
 > the artifacts on the Hub. [Proposals and contributions welcome →](./CONTRIBUTING.md)
@@ -235,140 +245,92 @@ Apps for exploring and evaluating RL environments, in [`tooling/`](./tooling/):
 
 ## Articles &amp; talks
 
-Long-form writing and conference talks. Sources live in [`content/`](./content/); each one ships to the
-Hub as a Space.
+Long-form writing and conference talks, each one live on the Hub as a Space or blog post. Sources live in
+[`content/`](./content/).
+
+<div align="center">
+
+**5** articles&nbsp; · &nbsp;**4** talks
+
+</div>
 
 <table>
 <tr>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/spaces/FineEnvs/geoguesser-article"><img src="./assets/content/geoguesser.png" alt="How to turn a game into an RL environment: the technical intuition"></a>
-
-#### [How to turn a game into an RL environment](https://huggingface.co/spaces/FineEnvs/geoguesser-article)
-
-![Article](https://img.shields.io/badge/-article-4F46E5) ![Live](https://img.shields.io/badge/-live%20space-FFD21E)
-
-The technical intuition, worked end to end: curating the data, designing the environment, shipping it
-with OpenEnv, and training a 4B against it with TRL until it outscored `gpt-5.4-mini` at GeoGuessr.
-
-<sub>📂 [`content/articles/geoguesser/`](./content/articles/geoguesser/) · project [`03-geoguesser/`](./03-geoguesser/)</sub>
-
+<td width="33%" valign="top">
+<a href="https://huggingface.co/blog/FineEnvs/fineproofenvs-rl-2b-prover"><img src="./assets/content/fineproofenvs-blog.png" alt="FineProofEnvs: RL training a 2B math prover" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/article-HF%20blog-FFD21E?style=flat-square&labelColor=1a1a1a" alt="article · HF blog">
+<h4><a href="https://huggingface.co/blog/FineEnvs/fineproofenvs-rl-2b-prover">FineProofEnvs: RL training a 2B math prover</a></h4>
+<p>Qwen3.5-2B trained with RL from the base model to write olympiad proofs, through a ~280-line Harbor harness: <b>0.22 → 0.41</b> on held-out proofs.</p>
+<sub>📂 <a href="https://huggingface.co/blog/FineEnvs/fineproofenvs-rl-2b-prover">blog</a> · <a href="./08-math-environments/fineproof/">project 08</a></sub>
 </td>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/spaces/AdithyaSK/rl-environments-guide"><img src="./assets/content/guide.png" alt="The ultimate guide to RL environments: building and scaling them in the LLM era"></a>
-
-#### [The Ultimate Guide to RL Environments](https://huggingface.co/spaces/AdithyaSK/rl-environments-guide)
-
-![Article](https://img.shields.io/badge/-article-4F46E5) ![Live](https://img.shields.io/badge/-live%20space-FFD21E)
-
-Building and scaling RL environments in the LLM era — how frameworks are built, how rewards are
-wired, and how they scale to thousands of concurrent sessions.
-
-<sub>📂 [`content/articles/rl-environments-guide/`](./content/articles/rl-environments-guide/)</sub>
-
+<td width="33%" valign="top">
+<a href="https://huggingface.co/spaces/FineEnvs/simulation-rl-environments"><img src="./assets/content/simulation-rl-environments.png" alt="Simulation RL Environments" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/article-HF%20Space-4F46E5?style=flat-square&labelColor=1a1a1a" alt="article · HF Space">
+<h4><a href="https://huggingface.co/spaces/FineEnvs/simulation-rl-environments">Simulation RL Environments</a></h4>
+<p>Real operations as RL environments: PortSimEnv from the Port of Barcelona's 2024 records, plus the community's v2–v5 and RailSimEnv.</p>
+<sub>📂 <a href="./content/articles/simulation-rl-environments/">source</a> · <a href="./07-simulation-environments/">project 07</a></sub>
 </td>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/spaces/AdithyaSK/rl-environments-101-slides"><img src="./assets/content/rl-environments-101.png" alt="RL Environments 101 — from what is an env to training your own"></a>
-
-#### [RL Environments 101](https://huggingface.co/spaces/AdithyaSK/rl-environments-101-slides)
-
-![Talk](https://img.shields.io/badge/-talk-10B981) ![Live](https://img.shields.io/badge/-live%20space-FFD21E)
-
-From "what is an env?" to training your own. RL fundamentals → environment anatomy → OpenEnv →
-training with TRL. The original 30-minute talk.
-
-<sub>📂 [`content/slides/rl-environments-101/`](./content/slides/rl-environments-101/)</sub>
-
-</td>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/spaces/AdithyaSK/scaling-rl-for-llms-amd-ai-dev-day"><img src="./assets/content/scaling-rl.png" alt="Scaling RL for LLMs — RL environments and RL training, AMD AI Dev Day"></a>
-
-#### [Scaling RL for LLMs](https://huggingface.co/spaces/AdithyaSK/scaling-rl-for-llms-amd-ai-dev-day)
-
-![Talk](https://img.shields.io/badge/-talk-10B981) ![Live](https://img.shields.io/badge/-live%20space-FFD21E) ![AMD AI Dev Day](https://img.shields.io/badge/-AMD%20AI%20Dev%20Day-ED1C24)
-
-What an environment actually is, how reward hacking happens, and how to build and train against your
-own. The 20-minute cut, for AMD AI Dev Day.
-
-<sub>📂 [`content/slides/scaling-rl-amd/`](./content/slides/scaling-rl-amd/)</sub>
-
+<td width="33%" valign="top">
+<a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl"><img src="./assets/content/multi-harness-rl.png" alt="The Ultimate Guide to Multi-Harness RL" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/article-HF%20Space-4F46E5?style=flat-square&labelColor=1a1a1a" alt="article · HF Space">
+<h4><a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl">The Ultimate Guide to Multi-Harness RL</a></h4>
+<p>Train open models with RL inside real agent harnesses: one set of data tasks, trained through TRL's own tools, native OpenCode and Harbor.</p>
+<sub>📂 <a href="./content/articles/multi-harness-rl/">source</a> · <a href="./05-multi-harness-rl/">project 05</a></sub>
 </td>
 </tr>
 <tr>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/spaces/AdithyaSK/multi-harness-training-slides"><img src="./assets/content/multi-harness-training.png" alt="Multi-Harness Training — OpenEnv and Harbor"></a>
-
-#### [Multi-Harness Training](https://huggingface.co/spaces/AdithyaSK/multi-harness-training-slides)
-
-![Talk](https://img.shields.io/badge/-talk-10B981) ![Live](https://img.shields.io/badge/-live%20space-FFD21E)
-
-OpenEnv × Harbor — why an environment's failure model decides whether it can be trained against:
-in-process agent loops vs. an HTTP boundary, and what it takes to capture trainable tokens.
-
-<sub>📂 [`content/slides/multi-harness-training/`](./content/slides/multi-harness-training/)</sub>
-
+<td width="33%" valign="top">
+<a href="https://huggingface.co/spaces/FineEnvs/geoguesser-article"><img src="./assets/content/geoguesser.png" alt="How to turn a game into an RL environment" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/article-HF%20Space-4F46E5?style=flat-square&labelColor=1a1a1a" alt="article · HF Space">
+<h4><a href="https://huggingface.co/spaces/FineEnvs/geoguesser-article">How to turn a game into an RL environment</a></h4>
+<p>Curate the data, design the env, ship it with OpenEnv, then train a 4B with TRL until it outscores <code>gpt-5.4-mini</code> at GeoGuessr.</p>
+<sub>📂 <a href="./content/articles/geoguesser/">source</a> · <a href="./03-geoguesser/">project 03</a></sub>
 </td>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl"><img src="./05-multi-harness-rl/assets/banner.svg" alt="The ultimate guide to multi-harness RL"></a>
-
-#### [The Ultimate Guide to Multi-Harness RL](https://huggingface.co/spaces/FineEnvs/multi-harness-rl)
-
-![Article](https://img.shields.io/badge/-article-4F46E5) ![Live](https://img.shields.io/badge/-live%20space-FFD21E)
-
-Train open models with RL inside real agent harnesses: one set of data tasks, trained through TRL's own
-tools, native OpenCode and Harbor, and evaluated in each.
-
-<sub>📂 [`content/articles/multi-harness-rl/`](./content/articles/multi-harness-rl/) · project [`05-multi-harness-rl/`](./05-multi-harness-rl/)</sub>
-
+<td width="33%" valign="top">
+<a href="https://huggingface.co/spaces/AdithyaSK/rl-environments-guide"><img src="./assets/content/guide.png" alt="The Ultimate Guide to RL Environments" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/article-HF%20Space-4F46E5?style=flat-square&labelColor=1a1a1a" alt="article · HF Space">
+<h4><a href="https://huggingface.co/spaces/AdithyaSK/rl-environments-guide">The Ultimate Guide to RL Environments</a></h4>
+<p>Building and scaling RL environments in the LLM era: how frameworks are built, how rewards are wired, and how they scale to thousands of sessions.</p>
+<sub>📂 <a href="./content/articles/rl-environments-guide/">source</a></sub>
 </td>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/spaces/FineEnvs/simulation-rl-environments"><img src="./07-simulation-environments/portsim-v1/assets/banner.jpg" alt="Simulation RL Environments, part 1: PortSimEnv v1"></a>
-
-#### [Simulation RL Environments](https://huggingface.co/spaces/FineEnvs/simulation-rl-environments)
-
-![Article](https://img.shields.io/badge/-article-4F46E5) ![Live](https://img.shields.io/badge/-live%20space-FFD21E)
-
-Turning real-world work into RL environments. Part 1 builds PortSimEnv from the Port of Barcelona's
-2024 records; the community has since added v2–v5 and RailSimEnv.
-
-<sub>📂 [`content/articles/simulation-rl-environments/`](./content/articles/simulation-rl-environments/) · project [`07-simulation-environments/`](./07-simulation-environments/)</sub>
-
-</td>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl-slides"><img src="./assets/content/multi-harness-rl-talk.png" alt="Training a coding agent through a harness you did not write"></a>
-
-#### [Training a Coding Agent Through a Harness You Did Not Write](https://huggingface.co/spaces/FineEnvs/multi-harness-rl-slides)
-
-![Talk](https://img.shields.io/badge/-talk-10B981) ![Live](https://img.shields.io/badge/-live%20space-FFD21E) ![Kernel Panic](https://img.shields.io/badge/-Kernel%20Panic%20Madrid-7C3AED)
-
-The multi-harness RL talk: one small model trained with GRPO inside four unmodified coding agents
-(OpenCode, Claude Code, Codex, Mini-SWE-Agent), and what changes when you do. PDF and PPTX in the Space.
-
-<sub>📂 [source in the Space](https://huggingface.co/spaces/FineEnvs/multi-harness-rl-slides/tree/main/source) · project [`05-multi-harness-rl/`](./05-multi-harness-rl/)</sub>
-
+<td width="33%" valign="top">
+<a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl-slides"><img src="./assets/content/multi-harness-rl-talk.png" alt="Training a Coding Agent Through a Harness You Did Not Write" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/talk-Kernel%20Panic%20Madrid-7C3AED?style=flat-square&labelColor=1a1a1a" alt="talk · Kernel Panic Madrid">
+<h4><a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl-slides">Training a Coding Agent Through a Harness You Did Not Write</a></h4>
+<p>One small model trained with GRPO inside four unmodified coding agents: OpenCode, Claude Code, Codex and Mini-SWE-Agent.</p>
+<sub>📂 <a href="https://huggingface.co/spaces/FineEnvs/multi-harness-rl-slides/tree/main/source">source</a> · <a href="./05-multi-harness-rl/">project 05</a></sub>
 </td>
 </tr>
 <tr>
-<td width="25%" valign="top">
-
-<a href="https://huggingface.co/blog/FineEnvs/fineproofenvs-rl-2b-prover"><img src="./assets/content/fineproofenvs-blog.png" alt="FineProofEnvs: RL training a 2B math prover with a custom harness"></a>
-
-#### [FineProofEnvs: RL Training a 2B Math Prover with a Custom Harness](https://huggingface.co/blog/FineEnvs/fineproofenvs-rl-2b-prover)
-
-![Article](https://img.shields.io/badge/-article-4F46E5) ![HF blog](https://img.shields.io/badge/-hf%20blog-FFD21E)
-
-Qwen3.5-2B trained with RL from the base model to write olympiad proofs, through a ~280-line Harbor
-harness and all on Hugging Face: 0.22 → 0.41 on held-out proofs.
-
-<sub>📝 [the blog post](https://huggingface.co/blog/FineEnvs/fineproofenvs-rl-2b-prover) · project [`08-math-environments/fineproof/`](./08-math-environments/fineproof/)</sub>
-
+<td width="33%" valign="top">
+<a href="https://huggingface.co/spaces/AdithyaSK/multi-harness-training-slides"><img src="./assets/content/multi-harness-training.png" alt="Multi-Harness Training" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/talk-OpenEnv%20×%20Harbor-10B981?style=flat-square&labelColor=1a1a1a" alt="talk · OpenEnv × Harbor">
+<h4><a href="https://huggingface.co/spaces/AdithyaSK/multi-harness-training-slides">Multi-Harness Training</a></h4>
+<p>Why an environment's failure model decides whether you can train against it, and how to capture trainable tokens across an HTTP boundary.</p>
+<sub>📂 <a href="./content/slides/multi-harness-training/">source</a></sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://huggingface.co/spaces/AdithyaSK/scaling-rl-for-llms-amd-ai-dev-day"><img src="./assets/content/scaling-rl.png" alt="Scaling RL for LLMs" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/talk-AMD%20AI%20Dev%20Day-ED1C24?style=flat-square&labelColor=1a1a1a" alt="talk · AMD AI Dev Day">
+<h4><a href="https://huggingface.co/spaces/AdithyaSK/scaling-rl-for-llms-amd-ai-dev-day">Scaling RL for LLMs</a></h4>
+<p>What an environment actually is, how reward hacking happens, and how to build and train against your own. The 20-minute cut.</p>
+<sub>📂 <a href="./content/slides/scaling-rl-amd/">source</a></sub>
+</td>
+<td width="33%" valign="top">
+<a href="https://huggingface.co/spaces/AdithyaSK/rl-environments-101-slides"><img src="./assets/content/rl-environments-101.png" alt="RL Environments 101" width="100%"></a>
+<br>
+<img src="https://img.shields.io/badge/talk-30%20min-10B981?style=flat-square&labelColor=1a1a1a" alt="talk · 30 min">
+<h4><a href="https://huggingface.co/spaces/AdithyaSK/rl-environments-101-slides">RL Environments 101</a></h4>
+<p>From "what is an env?" to training your own: RL fundamentals → environment anatomy → OpenEnv → training with TRL. The original talk.</p>
+<sub>📂 <a href="./content/slides/rl-environments-101/">source</a></sub>
 </td>
 </tr>
 </table>
@@ -435,6 +397,7 @@ FineEnvs/
 ├── 07-simulation-environments/  a catalog of simulation environments: PortSimEnv v1–v5 and more
 ├── 08-math-environments/    math environments graded exactly, by Lean, or by a rubric judge
 ├── 09-retroenv/             retrosynthesis graded against a frozen reaction library
+├── 10-design-world/         rebuild real designs by computer use in replica and real design editors
 ├── content/
 │   ├── articles/            long-form sources (Astro → Docker Space)
 │   └── slides/              talk decks (Vite → static Space)

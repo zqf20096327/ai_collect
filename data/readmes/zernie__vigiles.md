@@ -123,7 +123,7 @@ vigiles[^name] checks your harness is _real_, not just well-formed — Claude Co
 npx vigiles audit
 ```
 
-It's free and open-source, runs entirely on your machine, and never bills per token. (`eval` is the only step that calls a model — on your own Claude subscription.) Here's what it caught on plugins people actually ship. ↓
+It's free and open-source, runs entirely on your machine, and never bills per token. Needs Node 22.12 or newer. (`eval` is the only step that calls a model — on your own Claude subscription.) Here's what it caught on plugins people actually ship. ↓
 
 ## What it caught
 
@@ -283,4 +283,4 @@ Targets Claude Code and Codex out of the box, or [your own harness](docs/authori
 
 [^name]: **vigiles** — the watchmen of ancient Rome, who guarded the city (and fought its fires) by night. _Quis custodiet ipsos custodes?_ — "who watches the watchmen?" (Juvenal, _Satire VI_).
 
-[^audit]: `audit` reads only by default. Two deeper checks — live MCP connections and skill-firing — are opt-in and ask before they run.
+[^audit]: `audit` changes nothing you commit: its only write is its own report, in `.vigiles/report/`, which git ignores. Two deeper checks — live MCP connections and skill-firing — are opt-in and ask before they run.

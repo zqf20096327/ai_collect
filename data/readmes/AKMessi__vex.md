@@ -847,6 +847,59 @@ vex place-media <asset-id> --project <project-id> --mode insert --at 8 --source-
 vex production-cut --project <project-id> --commit <preview-cut-id>
 ```
 
+### Keep alternate cuts in one project
+
+Save a named cut from **Cut versions** before making a shorter edit, trying a new
+direction, or sending a version for review. Compare two cuts side by side with
+one playhead and choose which audio to hear. Open a saved cut for editing to
+pick up where you left off. Vex saves an unnamed outgoing cut before switching.
+
+Choose an editable named cut in **Delivery** to export it while you keep editing the
+working cut. A project archive carries the named cuts, their edit histories,
+and the shared media bin.
+
+```bash
+vex cut-version --project <project-id> --save "Client cut"
+vex cut-version --project <project-id>
+vex cut-version --project <project-id> --restore "Client cut"
+vex deliver ./approved.zip --project <project-id> --version "Client cut"
+```
+
+### Resume a draft and add chapters
+
+Live timeline edits are saved as a draft after each successful change. Reopen
+the live timeline after a reload to continue, or choose **Open draft** in
+**Saved drafts** to return to the cut it was based on. Select **Review and
+save** to turn those edits into a verified revision.
+
+Open **Chapters** on the live timeline to name the current playhead position.
+Click a chapter to jump to it, and use the same controls to rename or remove
+it. Saved chapter markers become a WebVTT chapter track in delivery packages.
+
+```bash
+vex draft --project <project-id>
+vex draft --project <project-id> --reopen <draft-id>
+vex draft --project <project-id> --review
+```
+
+### Mix and master audio
+
+Click a waveform clip on the **Live timeline** to edit clip volume, track
+volume, and fades. Listen to the saved draft and use **Review and save** when
+it sounds right. If the picture is unchanged and has a verified H.264 master,
+Vex renders the mix and copies the existing picture packets into the revision.
+
+In **Delivery**, choose **Original mix**, **Web** (−16 LUFS, −1.5 dBTP ceiling),
+or **Broadcast target** (−23 LUFS, −1 dBTP ceiling). Vex measures the selected
+range, masters it once, and checks the encoded audio. Clean and captioned
+versions share the mastered track. The delivery manifest records the
+measurements and whether the audio reached its target. Very short or silent
+ranges can have no measurable integrated loudness.
+
+```bash
+vex deliver ./launch.zip --project <project-id> --audio-profile web --captions both
+```
+
 ### Publish a cut
 
 Open **Delivery** in Studio to package your saved cut or a clip. Set start and

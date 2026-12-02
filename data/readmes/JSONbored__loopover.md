@@ -19,10 +19,10 @@ LoopOver automates the entire development lifecycle — write, review, merge, le
 
 - **For maintainers (self-hosted):** an autonomous review agent works the PR queue end-to-end — AI review grounded in finished CI status, full post-change file content, and codebase RAG — then gates, approves, requests changes, merges, or closes on its own, governed by dry-run / pause / freeze / kill-switch controls.
 - **For contributors:** the [`@loopover/mcp`](https://www.npmjs.com/package/@loopover/mcp) copilot brings predicted gate verdicts, branch preflight, duplicate detection, and cross-repo opportunity discovery into your own AI harness; the autonomous miner runtime (`@loopover/miner`) runs unattended across a fleet of repos, respecting each target repo's `.loopover-miner.yml` goal spec.
-- **With proof:** merge/close decisions are outcome-confirmed (merged / reopened / reverted), published with coverage and confidence intervals on the live [fairness report](https://loopover.ai/fairness), and backed by a certified close-precision guarantee that self-tightens as data grows. The backtest corpus behind the published numbers is checksummed and [replayable by anyone](https://loopover.ai/docs/verify-this-review).
+- **With proof:** merge/close decisions are outcome-confirmed (merged / reopened / reverted), published with coverage and confidence intervals on the [fairness report](https://loopover.ai/fairness) (the last figures the hosted service published, kept as a snapshot), and backed by a certified close-precision guarantee that self-tightens as data grows. The backtest corpus behind the published numbers is checksummed and [replayable by anyone](https://loopover.ai/docs/verify-this-review).
 - **Gittensor-native intelligence built in:** for Bittensor SN74 miners the same engine adds scoreability previews, registry economics, and the cross-repo duplicate graph — while keeping wallet, hotkey, and raw trust-score context out of public GitHub output.
 
-Self-hosting the whole stack is the path available today — and it doubles as the trust story: audit the algorithm, run it on your own infra, replay the published numbers yourself. A hosted plane is in open development on the public milestones (ORB Cloud Readiness, Rent-a-Loop): rentable, metered loops you point at a repo — and, further out, at nothing more than an idea.
+Self-hosting the whole stack is the only way to run it — and it doubles as the trust story: audit the algorithm, run it on your own infra, replay the published numbers yourself. The hosted service at `api.loopover.ai` was retired on 2026-11-30.
 
 It is the single converged home of the native review system; the legacy separate reviewbot repo/runtime is not part of the active architecture described here.
 
@@ -55,8 +55,9 @@ Each surface is controlled separately, and they differ in who holds the switch:
 - **Local CLI** (`@loopover/mcp`) — **opt-in, OFF by default.** Nothing is recorded unless you have run
   `loopover-mcp telemetry enable`; an API key alone is not enough. `loopover-mcp telemetry status` reports the
   current state, and `disable` removes the flag entirely.
-- **Hosted / remote MCP** — a **deployment** setting, not a per-user one: it records when the operator configures
-  `POSTHOG_API_KEY`, which the hosted service does. A self-hosted deployment that leaves it unset records nothing.
+- **Remote MCP** — a **deployment** setting, not a per-user one: it records only when the operator configures
+  `POSTHOG_API_KEY`. A self-hosted deployment that leaves it unset records nothing. (The hosted service at
+  `api.loopover.ai` was retired on 2026-11-30.)
 
 See [Privacy and security](https://loopover.ai/docs/privacy-security) for the full boundary.
 
@@ -97,17 +98,22 @@ See [Tuning your reviews](https://loopover.ai/docs/tuning) for the full flag, se
 | MCP package    | [@loopover/mcp](https://www.npmjs.com/package/@loopover/mcp)                                                         |
 | Engine package | [`@loopover/engine`](packages/loopover-engine/README.md) — shared deterministic logic for the review stack and miner |
 | Miner package  | [`@loopover/miner`](packages/loopover-miner/README.md) — local foundation CLI for the autonomous miner runtime       |
-| API            | [API browser](https://loopover.ai/api) and [OpenAPI JSON](https://api.loopover.ai/openapi.json)                      |
+| API            | [API browser](https://loopover.ai/api) and [OpenAPI JSON](https://loopover.ai/openapi.json)                          |
 | GitHub App     | [Setup docs](https://loopover.ai/docs/github-app) — self-hosting is the only currently available path                |
 
 ## MCP Install
 
 ```sh
 npm install -g @loopover/mcp@latest
+export LOOPOVER_API_URL=https://reviews.example.com  # your self-hosted instance
 loopover-mcp login
 loopover-mcp doctor
 loopover-mcp --stdio
 ```
+
+`LOOPOVER_API_URL` is required: the hosted API at `api.loopover.ai` was retired on 2026-11-30. The next
+`@loopover/mcp` release has no default API URL and says so when none is set; the release on npm today still
+falls back to the retired host, so set the variable either way.
 
 Print editor/client snippets:
 
@@ -131,9 +137,6 @@ loopover-mcp agent status <run-id> --json
 
 ```sh
 npm install
-npm run cf-typegen
-npm run db:migrate:local
-npm run dev
 ```
 
 ```sh
@@ -162,7 +165,7 @@ npm run ui:build
   </a>
 </p>
 
-Refreshed weekly by [`.github/workflows/gittensor-impact.yml`](.github/workflows/gittensor-impact.yml).
+Generated by [`.github/workflows/gittensor-impact.yml`](.github/workflows/gittensor-impact.yml). That workflow is disabled, so the card shows its last refresh.
 
 ## Project Links
 

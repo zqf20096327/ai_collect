@@ -17,9 +17,11 @@
 - ⚡ **Warm Claude process per topic**: the first message starts it, the next ones go straight in.
 - 📨 **Message while Claude works**: extra messages are fed into the running task, no waiting.
 - 🖼️ **Photos and files both ways**: send screenshots, albums or documents to Claude; ask Claude to send images or files back.
+- ❓ **Claude's questions as buttons, as in VS Code**: when Claude asks you to choose (AskUserQuestion), it waits mid-task; tap an option (or tick several, then Send), or type your own answer, and it goes on.
 - 🔔 **Claude keeps going on its own** when a background job (tests, build, agent) finishes.
 - ⏳ **Live progress**: one message is edited to show Claude's latest steps.
 - 🧠 **Session-size warnings** (tokens and message count), with a one-tap `/new`.
+- 📦 **Auto-compact**: near `AUTO_COMPACT_TOKENS` (600k) Claude summarizes its own context and keeps going, even mid-task, so each message stays cheap.
 - 🎛️ **Per-topic model** with `/model` buttons.
 - 🔌 **Per-topic API server** (IP/domain, port, token) with connection test and `/enable-api` `/disable-api`: `/api`.
 - 🧩 **Per-project skills** with `/skills` buttons: pick Ponytail or ClaudeKit skills to copy into the project.
@@ -64,6 +66,7 @@ Bot:   Fixed 2 tests in tests/api.test.ts …
 | --- | --- |
 | Give a task | Just write it: "add a logout button to the header" |
 | Add details mid-task | Write again, no need to wait. The bot says "📨 sent into the running task"; Claude reads it at its next step |
+| Answer a question Claude asks | Tap an option under the ❓ question (several: tick them, then 📨 Send), or type your own answer. Claude waits, then goes on |
 | Show a bug or a design | Send a photo (or album, or file) with a caption: "the layout breaks like this, fix it" |
 | Get an image or file back | "take a screenshot of the home page and send it to me", "send me the report you made" |
 | Change model | `/model` and tap a button, or `/model opus` |
@@ -102,6 +105,8 @@ Claude is told to write a line `📎 <path>` (optionally `📎 <path> | caption`
 
 Photos and files you send are saved in `data/inbox/` (deleted after 7 days) and their paths are given to Claude to read.
 
+Reply (Telegram's Reply) to a message, photo or file, and Claude gets that message too: its text quoted as context (not as a new instruction) and its photo or file to read. Quote part of the message and Claude gets just that part. Replying to a message of another topic or chat works too, but Telegram passes on only its photo / file and the quoted part, never its full text.
+
 ## Commands
 
 | Command | What it does |
@@ -135,6 +140,7 @@ Photos and files you send are saved in `data/inbox/` (deleted after 7 days) and 
 | `STALE_MESSAGE_MINUTES` | `10` | Messages older than this when the bot starts are skipped |
 | `CONTEXT_WARN_TOKENS` | `200000` | Warn when the session context passes this (`0` = off) |
 | `SESSION_WARN_MESSAGES` | `20` | Warn when the session passes this many messages (`0` = off) |
+| `AUTO_COMPACT_TOKENS` | `600000` | Claude compacts the session's context near this size, also on 1M-context models; it overrides Claude Code's own `autoCompactWindow` setting (`0` = leave it to Claude Code; else at least `100000`) |
 | `ROUTER_DATA_DIR` | `./data` | Where state, inbox and lock file live |
 
 ## Security

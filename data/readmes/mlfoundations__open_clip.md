@@ -139,7 +139,7 @@ You can also load checkpoints from huggingface this way. To do so, download the 
 
 ```python
 # pretrained also accepts local paths
-model, _, preprocess = open_clip.create_model_and_transforms('ViT-B-32', pretrained='laion2b_s34b_b79k') 
+model, _, preprocess = open_clip.create_model_and_transforms('ViT-B-32', pretrained='/path/to/my/b32.pt')
 ```
 
 ### Audio-text models (CLAP 2)
@@ -325,13 +325,16 @@ torchrun --nproc_per_node 4 -m open_clip_train.main \
 
 #### Multi-Node
 
-The same script above works, so long as users include information about the number
-of nodes and host node.
+Run the following command on both nodes for a job with four GPUs per node.
+On each node, set `HOST_NODE_ADDR` to the same reachable rendezvous endpoint
+(e.g. `node1.example.com:29400`) and `JOB_ID` to the same unique ID for this run.
 
 ```bash
 cd open_clip/src
-torchrun --nproc_per_node=4 \
-    --rdzv_endpoint=$HOSTE_NODE_ADDR \
+torchrun --nnodes=2 --nproc-per-node=4 \
+    --rdzv-backend=c10d \
+    --rdzv-endpoint="$HOST_NODE_ADDR" \
+    --rdzv-id="$JOB_ID" \
     -m open_clip_train.main \
     --train-data '/data/cc12m/cc12m-train-{0000..2175}.tar' \
     --train-num-samples 10968539 \
@@ -447,7 +450,7 @@ future_df = {"filepath":[], "title":[]}
 for img in imgs:
     caps = coco.imgToAnns[img["id"]]
     for cap in caps:
-        future_df["filepath"].append(img["file_name"])
+        future_df["filepath"].append(os.path.join(ds.root, img["file_name"]))
         future_df["title"].append(cap["caption"])
 pd.DataFrame.from_dict(future_df).to_csv(
   os.path.join(root_path, "train2014.csv"), index=False, sep="\t"
@@ -465,19 +468,19 @@ python -m open_clip_train.main \
     --epochs 1 \
     --workers 3 \
     --model "coca_ViT-L-14" \
+    --pretrained laion2b_s13b_b90k \
     --report-to "wandb" \
     --coca-contrastive-loss-weight 0 \
     --coca-caption-loss-weight 1 \
     --log-every-n-steps 100
 ```
 
-This is a general setting, open_clip has very parameters that can be set, ```python -m open_clip_train.main --help``` should show them. The only relevant change compared to pre-training are the two arguments
+The loss weights enable the captioning objective and disable the contrastive objective during fine-tuning.
 
 ```bash
 --coca-contrastive-loss-weight 0
 --coca-caption-loss-weight 1
 ```
-which make the model only train the generative side.
 
 ### Training with pre-trained language models as text encoder:
 

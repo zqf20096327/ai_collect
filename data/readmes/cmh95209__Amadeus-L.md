@@ -4,7 +4,7 @@
 
 # Amadeus-L
 
-**Latest version: v3.3.0 in [`releases section`](https://github.com/cmh95209/Amadeus-L/releases)** 
+**Latest version: v3.4.0 in [`releases section`](https://github.com/cmh95209/Amadeus-L/releases)** 
 
 **Join Discord for support and discussions:** [![](https://dcbadge.limes.pink/api/server/qSYmSYkpuA)](https://discord.gg/qSYmSYkpuA)
 
@@ -111,7 +111,7 @@ run the line above again.
 Made for Ubuntu 22.04 / 24.04 and Debian 12 (and Linux versions based on
 them, like Linux Mint and Pop!_OS) on a 64-bit Intel/AMD PC. Other Linux
 versions should work, but are not tested yet - if something fails, please
-send the install log (`~/Amadeus/install_linux.log`).
+send the install log (`~/Amadeus/install_log.txt`).
 
 1. Open a **terminal** (the installer never asks for your sudo password:
    everything lands in your home folder).

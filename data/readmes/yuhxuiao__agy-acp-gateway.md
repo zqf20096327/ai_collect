@@ -24,7 +24,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.26+" />
   <img src="https://img.shields.io/badge/API-Anthropic_%7C_OpenAI_%7C_Gemini-0856F5?style=flat-square" alt="APIs" />
-  <img src="https://img.shields.io/badge/Models-11_Chat_%2B_Image-7C3AED?style=flat-square" alt="12 Models" />
+  <img src="https://img.shields.io/badge/Models-8_Chat_%2B_Image-7C3AED?style=flat-square" alt="9 Models" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -33,7 +33,7 @@
 The gateway serves AI APIs on `:18890` and a web admin console on `:18891`. All upstream traffic goes directly through the official `agy` client:
 
 - **Multi-Protocol APIs (`:18890`)**: Anthropic `/v1/messages`, OpenAI `/v1/chat/completions` and `/v1/responses`, OpenAI `/v1/images/*`, and Google Gemini `/v1beta`.
-- **12 Models**: 11 chat models (Gemini 4 family, `gemini-3.8-flash`, Claude Opus/Sonnet 5.5, `gpt-oss-120b-medium`, `gemini-pro-orchestrator` series) plus `gemini-3.1-flash-image` for image generation and editing.
+- **9 Active Models**: 8 chat models (Gemini 4 Carbon / Neon / Hydrogen, Claude Opus/Sonnet 5.5, `gemini-pro-orchestrator` series) plus `gemini-3.1-flash-image` for image generation and editing (retired `gemini-3.8-flash`, `gemini-4-argon`, and `gpt-oss-120b-medium` are aliased cleanly).
 - **Multi-Account Pool (`:18891`)**: Manage multiple Google accounts in one place, with per-account HTTP/SOCKS5 proxies, model allowlists, restricted API keys, and standby failover.
 - **Single Binary, Low RAM**: One static binary with the web UI built in and zero runtime dependencies. Idle workers hibernate automatically so a 6 GB server can run ~20 concurrent `Claude Code` or `Codex` sessions.
 
@@ -53,7 +53,7 @@ The gateway serves AI APIs on `:18890` and a web admin console on `:18891`. All 
 ### Requirements
 
 - OS: Linux (`linux_amd64` / `linux_arm64`), macOS (`darwin_amd64` / `darwin_arm64`), or Windows with WSL2.
-- Official `agy` CLI installed at `~/.local/bin/agy`. Both **`1.5.16`** (Custom Agent 1x) and **`>=1.5.19`** (Default Agent 1x under `AGY_ACP_AGENT_MODE=auto`) run at **1.0x** quota; `1.5.17` and `1.5.18` are blocked by default.
+- Official `agy` CLI installed at `~/.local/bin/agy`. Both **`1.5.16`** and **`>=1.5.19`** run at **1.0x** quota; `AGY_ACP_AGENT_MODE=auto` defaults to custom pure context (`--agent ws-bridge`) now that upstream reverted 4x billing, with a 1-click live toggle on the `:18891` Dashboard to official default mode (`PreToolUse` safety hooks). `1.5.17` and `1.5.18` remain blocked by default.
 - Python `3.10+` to apply the `900K` context patch; download `agy-acp-gateway` from [Releases](https://github.com/yuhxuiao/agy-acp-gateway/releases) or build from source with Go `1.26+`.
 
 ### 1. Prepare Binaries
@@ -78,7 +78,7 @@ python3 tools/agy_extra_patch.py --binary bin/agy-acp-900k --in-place
 
 ```bash
 cp .env.example deploy/.env
-# Edit deploy/.env and set AGY_API_KEYS (plus AGY_UPSTREAM_PROXY if needed)
+# Edit deploy/.env and set AGY_API_KEYS (plus AGY_DASHBOARD_PASSWORD and AGY_UPSTREAM_PROXY if needed)
 docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
@@ -94,7 +94,7 @@ docker compose -f deploy/docker-compose.yml up -d --build
 
 ```bash
 cp .env.example .env
-# Edit .env and set AGY_API_KEYS (plus AGY_UPSTREAM_PROXY if needed)
+# Edit .env and set AGY_API_KEYS (plus AGY_DASHBOARD_PASSWORD and AGY_UPSTREAM_PROXY if needed)
 ./scripts/gw.sh start
 ```
 
@@ -107,9 +107,9 @@ curl -fsS http://127.0.0.1:18890/healthz
 
 ### 3. Sign In with Google
 
-Open `http://127.0.0.1:18891/` in your browser (enter any username and your `AGY_API_KEYS` key as the password; note that console labels are currently in Chinese), then click **账号** (Accounts) in the top bar:
+Open `http://127.0.0.1:18891/` in your browser (enter any username and your `AGY_DASHBOARD_PASSWORD` as the password, falling back to `AGY_API_KEYS` when unset; note that console labels are currently in Chinese), then click **账号** (Accounts) in the top bar:
 
-- **Browser OAuth link** (recommended on Linux / WSL2 / Docker; on native `darwin_arm64`, use the two methods below): Click **新增账号槽位** (Add Account), pick a proxy, and save. Click **生成 Google 授权链接** (Generate OAuth URL) and sign in locally. When redirected to `http://localhost:.../?code=...` (a connection error page is expected), paste that full localhost URL back into the dialog and submit.
+- **Browser OAuth link** (supported natively across Linux, macOS `darwin_arm64` / `darwin_amd64`, WSL2, and Docker): Click **新增账号槽位** (Add Account), pick a proxy, and save. Click **生成 Google 授权链接** (Generate OAuth URL) and sign in locally. When redirected to `http://localhost:.../?code=...` (a connection error page is expected), paste that full localhost URL back into the dialog and submit.
 - **Import Token JSON**: Paste an existing `antigravity-oauth-token` JSON object directly into the OAuth dialog.
 - **CLI Login** (primary account only): Run `./bin/agy-acp-900k login` (or `docker exec -it agy-acp-gateway /app/bin/agy-acp-900k login`).
 
@@ -120,7 +120,7 @@ curl -sS http://127.0.0.1:18890/v1/chat/completions \
   -H "Authorization: Bearer sk-your-master-key" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gemini-3.8-flash",
+    "model": "gemini-4-hydrogen",
     "reasoning_effort": "low",
     "messages": [{"role": "user", "content": "Reply with READY"}]
   }'
@@ -146,7 +146,7 @@ curl -sS http://127.0.0.1:18890/v1/chat/completions \
 export ANTHROPIC_BASE_URL="http://127.0.0.1:18890"
 export ANTHROPIC_API_KEY="sk-your-master-key"
 export ANTHROPIC_MODEL="gemini-4-carbon-medium"
-export ANTHROPIC_SMALL_FAST_MODEL="gemini-3.8-flash-low"
+export ANTHROPIC_SMALL_FAST_MODEL="gemini-4-hydrogen-low"
 claude
 ```
 
@@ -206,17 +206,15 @@ curl -sS "http://127.0.0.1:18890/v1beta/models/gemini-4-hydrogen:generateContent
 | :--- | :--- | :--- | :--- | :--- |
 | **`gemini-4-carbon`** *(default)* | Gemini | `1M` (`<=900K` recommended) | `low`, `medium`, `high` | `carbon` |
 | **`gemini-4-neon`** | Gemini | `1M` (`<=900K` recommended) | `low`, `medium`, `high`, `xhigh` | `neon` |
-| **`gemini-4-argon`** | Gemini / Argon | `1M` (`<=900K` recommended) | `low`, `medium`, `high` | `argon` |
-| **`gemini-4-hydrogen`** | Gemini | `1M` (`<=900K` recommended) | `low`, `medium`, `high`, `xhigh` | `hydrogen` |
-| **`gemini-3.8-flash`** | Gemini | `1M` (`<=900K` recommended) | `low`, `medium`, `high` | `gemini-flash`, `gemini-2.5-flash*` |
+| **`gemini-4-hydrogen`** | Gemini | `1M` (`<=900K` recommended) | `low`, `medium`, `high`, `xhigh` | `hydrogen`, `gemini-flash`, `gemini-2.5-flash*` |
 | **`claude-opus-5-5`** | Claude / GPT | `1M` (`<=900K` recommended) | `low`, `medium`, `high` | `agy-opus` |
 | **`claude-sonnet-5-5`** | Claude / GPT | `1M` (`<=900K` recommended) | `low`, `medium`, `high` | `agy-sonnet` |
-| **`gpt-oss-120b-medium`** | Claude / GPT | `128K` | Fixed `medium` | `gpt-oss`, `gpt-oss-120b` |
 | **`gemini-pro-orchestrator`** | Gemini | `1M` (`<=900K` recommended) | Fixed `high` | `gemini-pro-orchestrator*` |
 | **`gemini-pro-orchestrator-neon`** | Gemini | `1M` (`<=900K` recommended) | Fixed `high` | `gemini-pro-orchestrator-neon*` |
 | **`gemini-pro-orchestrator-argon`** | Gemini | `1M` (`<=900K` recommended) | Fixed `high` | `gemini-pro-orchestrator-g1-pro` |
 | **`gemini-3.1-flash-image`** | Gemini | Image gen / edit | None | `gemini-3.1-flash-image-preview` |
 
+- **Retired model aliases**: Upstream-retired `gemini-3.8-flash`, `gemini-4-argon`, and `gpt-oss-120b-medium` are hidden from `/v1/models` and `/v1beta/models` but remain cleanly aliased to active models so existing client configs keep working.
 - **Thinking levels**: Defaults to `medium`. Set via request fields (`reasoning_effort`, `thinking.budget_tokens`, `output_config.effort`, `thinkingLevel`) or append `-low`, `-medium`, `-high`, `-xhigh` to the model name.
 - **Model catalog & structured JSON**: `GET /v1/models` and `GET /v1beta/models` return allowed models for the caller's key along with `max_input_tokens`. JSON Schema output works across all chat endpoints (`response_format`, `output_config.format`, `responseJsonSchema`).
 - **Standard Claude model names**: Set `AGY_ROUTE_CLAUDE_NAMES=1` in `.env` if your client hardcodes `claude-sonnet-*` or `claude-opus-*`.
@@ -305,14 +303,15 @@ Add multiple Google accounts in `:18891` -> **账号** (Accounts). Pro, Ultra 5x
 
 ### Routing Modes & Targeting
 
-Switch routing modes from the top bar: `round-robin` (default), `fill-first`, `weighted-rr`, `least-load`, or `manual-active`. Set backup accounts to `Standby` so they stay idle until primary accounts are full or rate-limited.
+Switch routing modes from the top bar: `round-robin` (default), `fill-first`, `weighted-rr`, `least-load`, or `manual-active`, and live-toggle **Agent Mode** in 1 click between custom pure context (`--agent ws-bridge`, default) and official default mode (`PreToolUse` hooks). Set backup accounts to `Standby` so they stay idle until primary accounts are full or rate-limited.
 
 | Use Case | Credential / Header | Notes |
 | :--- | :--- | :--- |
 | **Use global pool** | `Bearer <master_key>` | Picks a healthy account using the active routing mode |
 | **Target one account** | `Bearer <master_key>@acct:<id>` | Or send header `X-Agy-Account: <id>` |
 | **Target an account group** | `Bearer <master_key>@group:<id>` | Or send header `X-Agy-Group: <id>` |
-| **Downstream restricted key** | `Bearer <bound_key>` | Created per account or group in `:18891`; cannot open the `:18891` admin UI |
+| **Dashboard-issued client key** | `Bearer agy-ck-...` | Issued in `:18891` (SHA-256 hashed in `client_keys.json`), scoped to global pool, group, or account with optional model allowlist; strictly `401` on `:18891` |
+| **Downstream restricted key** | `Bearer <bound_key>` | Per-account or per-group bound key in `:18891`; cannot open the `:18891` admin UI |
 
 ### Routing Behavior
 
@@ -337,16 +336,17 @@ Switch routing modes from the top bar: `round-robin` (default), `fill-first`, `w
 | `:18890` | `POST /v1/chat/completions`, `/v1/responses` | OpenAI Chat & Responses APIs |
 | `:18890` | `POST /v1/images/generations`, `/v1/images/edits` | OpenAI Image Generation & Edit APIs |
 | `:18890` | `POST /v1beta/models/{model}:generateContent` / `:streamGenerateContent` | Google Gemini REST API |
-| `:18891` | `GET /`, `/api/dashboard`, `/api/accounts*`, `/api/upgrade*` | Web console & account APIs (master key only) |
-| `:18891` | `GET /metrics` | Prometheus metrics (master key only) |
+| `:18891` | `GET /`, `/api/dashboard`, `/api/accounts*`, `/api/client-keys*`, `/api/upgrade*` | Web console, account & client-key APIs (`AGY_DASHBOARD_PASSWORD`, or master key when unset) |
+| `:18891` | `GET /metrics` | Prometheus metrics (`AGY_DASHBOARD_PASSWORD`, or master key when unset) |
 
 ### Common `.env` Settings
 
-Most setups only edit the first four variables. Full list is in [`.env.example`](.env.example):
+Most setups only edit the first five variables. Full list is in [`.env.example`](.env.example):
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `AGY_API_KEYS` | *(optional on `127.0.0.1`)* | Comma-separated master keys for `:18890` APIs and `:18891` login |
+| `AGY_DASHBOARD_PASSWORD` | *(empty -> `AGY_API_KEYS` fallback)* | Dedicated admin password (plaintext or `sha256:<64-hex>`) for `:18891` only; rejects master and client keys on `:18891` when set |
+| `AGY_API_KEYS` | *(optional on `127.0.0.1`)* | Comma-separated master keys for `:18890` APIs (and `:18891` login fallback when `AGY_DASHBOARD_PASSWORD` is unset) |
 | `AGY_LISTEN_HOST` | `127.0.0.1` | Bind address (`0.0.0.0` in Docker Compose) |
 | `AGY_GW_PORT` / `AGY_DASH_PORT` | `18890` / `18891` | AI API port / Web console port |
 | `AGY_UPSTREAM_PROXY` | *(empty)* | Default proxy for primary account (secondary accounts are set in `:18891`) |
@@ -364,6 +364,7 @@ Most setups only edit the first four variables. Full list is in [`.env.example`]
 
 | Variable | Default | Purpose |
 | :--- | :--- | :--- |
+| `AGY_DASHBOARD_PASSWORD_FILE` / `AGY_CLIENT_KEYS_FILE` | *(optional)* | File path for `:18891` admin password(s)/`sha256:` digests and SHA-256 client key store (defaults to `client_keys.json` next to `accounts.json`) |
 | `AGY_DASHBOARD_PEERS` | *(empty)* | View remote gateway nodes in one `:18891` panel (`id\|label\|url\|key;...`) |
 | `AGY_PROXY_PRESETS_FILE` / `AGY_RESIN_HOST` / `AGY_RESIN_PROXY_TOKEN` | *(optional)* | Named static proxy presets for `:18891` |
 | `AGY_MEM_PRESSURE_WARN_PCT` / `HIGH_PCT` | `70` / `80` | Container RAM warning and high-pressure eviction thresholds (%) |
@@ -372,9 +373,9 @@ Most setups only edit the first four variables. Full list is in [`.env.example`]
 | `AGY_MEDIA_RELAY_MAX_BYTES` / `MAX_FILES` | `20971520` / `3` | Per-file byte limit (`20 MiB` default) and max files per request for Media Relay |
 | `AGY_CONV_KEEP_DAYS` / `AGY_ACP_LOG_MAX_MB` | `4` *(Compose)* / `64` | Conversation retention days and per-account worker log size cap (MiB) |
 | `AGY_CONV_MAX_MB` | `1536` | Per-account conversation disk budget (MiB); prunes oldest inactive conversation data and orphan artifacts when exceeded |
-| `AGY_ACP_AGENT_MODE` | `auto` | ACP agent mode: `auto` (`<=1.5.16` -> `custom` 1x, `>=1.5.19` -> `default` 1x + `PreToolUse` hook), `custom`, or `default` |
-| `AGY_ACP_SHADOW_BUILTIN_SKILLS` | `0` | Set `1` in Default Agent mode to shadow built-in `<skills>` stubs (`-4.1 KB` system prompt) |
-| `AGY_BLOCKED_VERSIONS` | `1.5.17,1.5.18` | Mode-aware blocked `agy` versions (`1.5.17` & `1.5.18` blocked by default; `>=1.5.17` also blocked when `AGY_ACP_AGENT_MODE=custom`; `1.5.16` kept as rollback anchor) |
+| `AGY_ACP_AGENT_MODE` | `auto` | ACP agent mode: `auto` (defaults to `custom` pure context `--agent ws-bridge` now that upstream reverted 4x), `custom`, or `default` (official default Agent + `PreToolUse` hook); toggleable live with 1 click on the `:18891` Dashboard |
+| `AGY_ACP_SHADOW_BUILTIN_SKILLS` | `0` | Set `1` in official `default` Agent mode to shadow built-in `<skills>` stubs (`-4.1 KB` system prompt) |
+| `AGY_BLOCKED_VERSIONS` | `1.5.17,1.5.18` | Blocked `agy` versions (`1.5.17` & `1.5.18` blocked by default across all modes; `1.5.16` and `>=1.5.19` run at 1.0x with `1.5.16` kept as rollback anchor) |
 
 #### Upgrading `agy` & Running Tests
 
@@ -442,6 +443,11 @@ Text PDFs work out of the box on all models. Scanned PDFs, audio, and video requ
 
 ## Recent Releases
 
+- **`v2.4.6` (2026-12-02)**: Updated Gemini 4 Carbon (`gemini-4-carbon` / `gemini-pro-orchestrator`) pricing to the official December 1, 2026 standard rate (`$4.00` input / `$0.20` implicit cached read / `$20.00` output per 1M tokens, flat across the 1M context window) with era-aware `PricingAt` / `PriceUsageAt` cutover at `2026-12-01T16:00:00Z` so historical pre-cutover steps preserve the `$2.00 / $0.10 / $10.00` launch introductory rate across per-step queries, SQLite `allTime` rollups, cache-miss resend cost, and gateway turn logs; updated `DefaultGeminiPricing`, safety-monitor Carbon estimation, and Carbon `LruProtectionWeight` (`8.0`, matching Opus 5.5) while keeping Neon (`$1/$0.05/$5`), Hydrogen (`$0.50/$0.025/$2.50`), and retired Argon (`$2/$0.10/$10`) unchanged.
+- **`v2.4.5` (2026-12-01)**: Added dual-window quota capacity inference (`impliedCap5hUsd` / `impliedCapWeeklyUsd`, real-time sliding `Δ5h/Δ7d` ratio) and root-cause diagnostic alerts (`weekly_cap_shrink` & `cap_or_price_shift`) on the `:18891` Dashboard; hid disabled primary accounts from the main dashboard and federated metrics whenever active accounts exist; hardened `PreToolUse` `hooks.json` lifecycle across `GlobalEngine` and `ws-media` boot/stop transitions (`RequiresDefaultAgentHooks()` + fail-closed `ws-media` Default sandbox check), tightened `POST /api/accounts/agent-mode` CSRF/JSON/child guards, accelerated post-turn mode-switch drain, eliminated child-worker `auto` mode split-brain & boot sync races, prevented retired 3p/Argon IDs from widening `allowedModels` ACLs, and preserved retired-model historical pricing in dashboard telemetry.
+- **`v2.4.4` (2026-12-01)**: Switched `AGY_ACP_AGENT_MODE=auto` default back to custom pure context (`--agent ws-bridge`) now that upstream reverted 4x billing, added a 1-click live Agent Mode toggle (`custom` pure context vs. official `default` mode with `PreToolUse` hooks) on the `:18891` Dashboard, unblocked `agy >=1.5.19` in `custom` mode while keeping `1.5.17` & `1.5.18` blocked, and retired `gemini-3.8-flash`, `gemini-4-argon`, and `gpt-oss-120b-medium` from the active catalog (8 active chat models + `gemini-3.1-flash-image`) with clean aliasing and `gemini-4-hydrogen` probes.
+- **`v2.4.3` (2026-11-30)**: Separated `:18891` admin auth (`AGY_DASHBOARD_PASSWORD` / `sha256:<64-hex>`) from `:18890` data-plane auth with dashboard-issued SHA-256 client API keys (`agy-ck-...` on `/api/client-keys*`) and a loopback `probe.token` for zero-exec upgrader verification; added native macOS (`darwin_arm64` / `darwin_amd64`) PTY OAuth login and Keychain isolation, regional `/usage` eligibility classification, same-session parked tool-result image handoff, and anchored `verification_required` soft-error detection (PR #12).
+- **`v2.4.2` (2026-11-29)**: Added `AGY_PROMPT_THOUGHT_IDLE_TIMEOUT_SEC=480` for extended thinking phases, Default Agent 1x prompt coherence refinements, fast account rollover on `agy 1.5.20` `-32002` errors, and `systemd-run` cgroup-isolated `hot_deploy.sh` cutovers.
 - **`v2.4.1` (2026-11-29)**: Mode-aware `>=1.5.19` Default Agent 1x version policy (`1.5.17` & `1.5.18` blocked by default, `1.5.16` rollback anchor preserved), per-account `AGY_CONV_MAX_MB=1536` disk budget and orphan cleanup, Gemini schema enum sanitization, durable `fsync` atomic file writes, and detached `hot_deploy.sh` with `prev-gw-<sha12>` rollback tagging.
 - **`v2.4.0` (2026-11-29)**: Added Default Agent 1x mode (`AGY_ACP_AGENT_MODE=auto`) with `PreToolUse` safety hooks for `agy >=1.5.19` at 1.0x quota, reversible `1.5.16` / latest switching in the upgrader, and single-process `ws-media` (`-121 MiB` RAM).
 - **`v2.3.27` (2026-11-28)**: Zero-copy streaming for `/v1/images/*` and `ReadAt` SQLite image extraction, isolated image-gen cooldowns from chat pools, and stream-idle / worker admission fixes.

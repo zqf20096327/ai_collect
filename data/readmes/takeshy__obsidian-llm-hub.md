@@ -783,10 +783,15 @@ OpenCode [recommends WSL](https://opencode.ai/docs/ja/windows-wsl) on Windows fo
 2. Authenticate with `agy`
 3. Click "Verify" in Antigravity CLI section
 
+Chat requires an `agy` version that supports `--input-format stream-json`. The first turn sends the selected number of previous messages. While Antigravity answered the last turn, the next one resumes its own conversation and sends only the new message with the current instructions. After another provider's reply, a failed turn, or with chat routing on, it starts a new conversation from the history instead. In chats with automatic saving disabled after Google Search, the earlier conversation is not sent, because the CLI keeps its own transcripts. Text attachments are included inline. Other files are copied to a temporary workspace that the CLI can read for that request, and removed afterwards. The CLI and model determine which file formats they can interpret. Earlier attachments share a 16 MiB base64 budget, newest first.
+
 **Claude CLI:**
 1. Install [Claude Code](https://github.com/anthropics/claude-code): `npm install -g @anthropic-ai/claude-code`
 2. Authenticate with `claude`
 3. Click "Verify" in Claude CLI section
+4. Select **Claude CLI** in the chat model picker. Messages use `claude -p` and replies appear in the regular chat.
+
+Print chat uses the vault as its working directory. LLM Hub pre-approves reads under the vault. Additional working directories explicitly configured in Claude Code follow its permission settings. Current attachments are sent in full. Earlier images, PDFs and text files share a 16 MiB base64 replay budget, with the newest files considered first.
 
 **Codex CLI:**
 1. Install [Codex CLI](https://github.com/openai/codex): `npm install -g @openai/codex`
@@ -795,7 +800,7 @@ OpenCode [recommends WSL](https://opencode.ai/docs/ja/windows-wsl) on Windows fo
 
 **CLI Limitations:** No vault tool support, no web search, desktop only
 
-**TTY terminal:** Run “LLM Hub: Open CLI terminal” from the command palette to open an in-Obsidian CLI terminal view. In desktop environments where `node-pty` and `@xterm/xterm` are available, the view starts a full TTY session for Antigravity / Claude / Codex with the vault root as the working directory.
+**Interactive Claude terminal:** Open **LLM Hub: Open CLI terminal** from the command palette for a separate Claude Code session in the vault directory.
 
 > [!NOTE]
 > **CLI-only usage:** You can use CLI mode without any API key. Just install and verify a CLI tool.
@@ -830,7 +835,7 @@ If detection fails, specify the CLI executable path directly (e.g., `~/.local/bi
 </details>
 
 > [!TIP]
-> **Claude CLI tip:** Chat sessions from LLM Hub are stored locally. You can continue conversations outside of Obsidian by running `claude --resume` in your vault directory to see and resume past sessions.
+> **Claude CLI history:** Print chat keeps the current turn in memory. Use LLM Hub’s chat history to reopen conversations saved by the plugin.
 
 ### Workspace Settings
 - **Workspace Folder** - Chat history and settings location

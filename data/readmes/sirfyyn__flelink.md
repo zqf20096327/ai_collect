@@ -82,7 +82,7 @@ Toolkit on the host; not tested yet). Built and smoke-tested with every release 
 
 | Model | Size | Measured | Notes |
 |---|---|---|---|
-| [Kate - Qwen 27B - GGUF - SpedUp - Abliterated](https://huggingface.co/sirfyyn/Kate-Qwen-27B-GGUF-SpedUp-Abliterated) | dense 27B, IQ4_XS 15.48 GB + DSpine head 1.26 GB | decode **152.6 tok/s** on agent tasks, 153.6 on code; full speed from 20 GB | `flelink run kate-27b-dspine`; Katy with the refusal direction removed (OR-Bench hard 88 → 1 of 100, clearly harmful prompts still refused 70 of 100); v2 (0.1.17 and newer): the quant healed block by block, KL divergence −4.0 %, same size and speed; speed measured with FLE engine v1.3.0 (dense line), one 32 GB RTX PRO 4500 (Nov 2026), FLE Link installs v1.3.1; [report as video](https://youtu.be/Bye6WPpkxA4) |
+| [Kate - Qwen 27B - GGUF - SpedUp - Abliterated](https://huggingface.co/sirfyyn/Kate-Qwen-27B-GGUF-SpedUp-Abliterated) | dense 27B, IQ4_XS 15.48 GB + DSpine head 1.26 GB | decode **164.8 tok/s** with FLE Link on agent tasks; all 66 layers on the card from 20 GB | `flelink run kate-27b-dspine`; Katy with the refusal direction removed (OR-Bench hard 88 → 1 of 100, clearly harmful prompts still refused 70 of 100); v2 (built in from 0.1.18; 0.1.16 and 0.1.17 did not ship the recipe): the quant healed block by block, KL divergence −4.0 %, same size and speed; speed measured through FLE Link 0.1.19 with the engine it installs (v1.4.0) and the recipe's settings (135.7 with 0.1.18 and v1.3.1), one 32 GB RTX PRO 4500 with 128 GB RAM, temperature 1.0, 23 agent tasks with 2 seeds each (1 Dec 2026); [report as video](https://youtu.be/Bye6WPpkxA4), [v2 as video](https://youtu.be/C-rdeBlBsNo), [why it writes 160 tok/s](https://youtu.be/6BXT-xaonhU) |
 | [Qwen3.8-Flash-Next · FLE](https://huggingface.co/sirfyyn/Qwen3.8-Flash-Next-FLE-GGUF) | 125B MoE, 88.9 GB | decode **91 tok/s** (Strata 74, llama.cpp 36) | one 32 GB RTX PRO 4500, 128 GB RAM, same machine for all three (6 Oct 2026); smaller than Unsloth IQ4_XS at the same KL divergence |
 | [DeepSeek-V4.1-Flash-1017 · ISTA-DASLab GSQ-RCO](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF) | 763B MoE, IQ2_XXS 232 GiB | with the [DSpark draft](https://huggingface.co/sirfyyn/DeepSeek-V4.1-Flash-1017-DSpark-FLE-GGUF): **about 50 tok/s** (the draft does not change the output at temperature 0: same answer every run); 37.6 without it by hand, 37.2 through FLE Link | `flelink run deepseek-v41-ista-dspark` / `deepseek-v41-ista`; one 32 GB RTX PRO 4500, 128 GB RAM (an expert store in RAM of about 90 GB, an unlimited memlock limit), Ryzen 9 9950X3D, Linux, FLE engine v1.2.5 (5 Nov 2026). `deepseek-v41-ista-iq1m`: the IQ1_M quant for speed, less exact |
 | [Rin - Deepseek V4.1 Flash 1017](https://huggingface.co/sirfyyn/Rin-Deepseek-V4.1-Flash-1017-FLE-GGUF) | 763B MoE, 2-bit, split hot/cold | `flelink run rin-deepseek-v41-dspark`: 53.4 tok/s (about +6 % over ISTA IQ2_XXS), KL divergence 0.29 against the original (ISTA IQ2_XXS 0.25); needs FLE v1.2.6 or newer | built from ISTA DASLab's GSQ-RCO quants: the hot half stays on the GPU, the cold half is served from RAM; lossy, see the model card |
@@ -288,6 +288,10 @@ with `--arg=--lora`.
 
 ## Licence
 
-MIT. No telemetry and no account of ours. FLE Link talks to the internet when you download (engine from GitHub, models
-from Hugging Face), once a day for the update check (api.github.com; switchable in Settings), and for what you connect
-yourself: an account under Settings, web search or a web MCP server. [Privacy](https://flelink.run/privacy.html).
+MIT. No account of ours and no tracking. FLE Link talks to the internet when you download (engine from GitHub, models
+from Hugging Face), once a day for the update check (api.github.com; switchable in Settings), once on its first start
+for an anonymous count, and for what you connect yourself: an account under Settings, web search or a web MCP server.
+The count is one request to flelink.run with the version, the operating system, the processor family and whether the
+app or the terminal program started: no ID, no cookie, and the server does not log the address. It goes out once per
+data folder (marked in the file `first-start`) and never with `DO_NOT_TRACK=1` or `FLE_NO_COUNT=1`, in CI or from a
+debug build ([count.rs](crates/flelink-core/src/count.rs)). [Privacy](https://flelink.run/privacy.html).

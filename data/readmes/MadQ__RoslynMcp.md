@@ -8,7 +8,7 @@
 **Give your AI agent a C# compiler instead of grep.**
 ([first battle-test results: 38-69% token savings, bugs found, lessons learned](docs/battle-test-results.md) · [shared workspace architecture](docs/plans/multi-instance-architecture.md) · [help wanted](#help-wanted))
 
-RoslynMcp is a [Model Context Protocol](https://modelcontextprotocol.io/) server that gives AI coding agents real Roslyn compiler semantics: type resolution, cross-file references, semantic rename, diagnostics, and 51 MCP tools (50 public + 1 debug-only). Not string matching. Not regex. Actual compiler-level understanding of your C# code.
+RoslynMcp is a [Model Context Protocol](https://modelcontextprotocol.io/) server that gives AI coding agents real Roslyn compiler semantics: type resolution, cross-file references, semantic rename, diagnostics, and 52 MCP tools (51 public + 1 debug-only). Not string matching. Not regex. Actual compiler-level understanding of your C# code.
 
 ```
 Agent: "Rename OrderStatus.Pending to OrderStatus.AwaitingApproval"
@@ -19,7 +19,7 @@ With RoslynMcp:     roslyn_preview_rename -> reviews diff across 3 projects -> r
 
 Works with any MCP-compatible client: Claude Code, GitHub Copilot, Claude Desktop, Cline, Cursor, Windsurf, Roo Code, Continue, and more.
 
-> **Security Note:** RoslynMcp runs with your user permissions. File access is bounded to the resolved workspace tree — project/solution root plus referenced projects ([#9](https://github.com/MadQ/RoslynMcp/issues/9)) — but `projectPath` can still target any project you can read, so only use with trusted agents and on projects you control.
+> **Security Note:** RoslynMcp runs with your user permissions. File access is bounded to the resolved workspace tree — project/solution root plus referenced projects ([#9](https://github.com/MadQ/RoslynMcp/issues/9)), and single files the build uses from outside them (a linked source file, the nearest `Directory.Build.*` above a project) — but `projectPath` can still target any project you can read, so only use with trusted agents and on projects you control.
 
 > [!IMPORTANT]
 > **Breaking change (pre-1.0): the tool identity was namespaced under `MadQ`.** To avoid a hard clash with the unrelated [`RoslynMcp`](https://www.nuget.org/packages/RoslynMcp) package already on NuGet, the package id, its `dotnet tool` command, and the MCP server key all changed:
@@ -63,7 +63,7 @@ manual JSON in step 2 below.
 
 > [!IMPORTANT]
 > **Tell your agent to use RoslynMcp.** Agents default to grep and file reads unless you explicitly instruct them. Add a few lines to your project's `CLAUDE.md` or `AGENTS.md` — see [Agent Instructions](#agent-instructions) for a quick example, or [docs/AGENT-INSTRUCTIONS.md](docs/AGENT-INSTRUCTIONS.md) for complete copy-paste instructions covering every tool. Having trouble getting your agent to comply? See [#99](https://github.com/MadQ/RoslynMcp/issues/99).
-> `madq-roslynmcp setup` also installs a hook for Claude Code, and `madq-roslynmcp setup-project` one for Copilot CLI, that reminds the agent of the matching `roslyn_*` tools when it reaches for a built-in file tool on a `.cs` file. It never blocks. See [Tool-use hooks](INSTALLATION.md#tool-use-hooks).
+> `madq-roslynmcp setup` also installs a hook for Claude Code, and `madq-roslynmcp setup-project` one for Copilot CLI, that reminds the agent of the matching `roslyn_*` tools when it reaches for a built-in file tool on a `.cs` file, or for `grep`, `sed` or `dotnet build` in the shell. It never blocks. The Copilot CLI hook is experimental: it has not been run under Copilot CLI itself. See [Tool-use hooks](INSTALLATION.md#tool-use-hooks).
 
 **Option B — Download and extract** (simplest, no SDK required):
 
@@ -114,7 +114,7 @@ This installs your local build as the `madq-roslynmcp` command, exactly like Opt
 
 See [INSTALLATION.md](INSTALLATION.md) for Claude Desktop, Cursor, Windsurf, Cline, Continue, Roo Code, Zed, and direct CLI usage.
 
-**3. Start using it.** Every tool accepts a `projectPath` parameter pointing at your `.csproj`, `.sln`, or project directory. Your agent handles this automatically.
+**3. Start using it.** Every tool that works on code accepts a `projectPath` parameter pointing at your `.csproj`, `.sln`, or project directory. Omitted, it is the default workspace: the solution or project found from the directory given with `--root` (`"args": ["--root", "/absolute/path/to/your/repo"]`) or `ROSLYNMCP_ROOT`, else from the server's working directory. Your agent handles this automatically.
 
 ```
 "What does the ProcessOrder method do?"
@@ -144,7 +144,7 @@ AI agents working on C# through file reads and regex have a structural problem: 
 
 ## Tool Catalog
 
-51 total MCP tools: 50 public tools organized by what you need to do below, plus 1 debug-only tool: `roslyn_debug_attach`. All tools work in-process using Roslyn APIs unless noted.
+53 total MCP tools: 52 public tools organized by what you need to do below, plus 1 debug-only tool: `roslyn_debug_attach`. All tools work in-process using Roslyn APIs unless noted.
 
 ### Discovery
 
@@ -153,6 +153,7 @@ AI agents working on C# through file reads and regex have a structural problem: 
 | `roslyn_search_files` | Regex search across workspace files with paging |
 | `roslyn_semantic_search` | Context-aware C# search -- filter by comments, strings, identifiers, xmldocs |
 | `roslyn_find_string_literal` | Search C# string literals with glob or regex; returns each literal's line and decoded value |
+| `roslyn_search_metadata` | Search the type and member names of referenced packages and assemblies; signatures, package and version, doc summaries |
 | `roslyn_list_files` | Glob-based file enumeration (fast, no content) |
 | `roslyn_list_types` | All types in the project with namespace/kind filters |
 
@@ -227,9 +228,10 @@ AI agents working on C# through file reads and regex have a structural problem: 
 
 | Tool | What it does |
 |------|--------------|
-| `roslyn_check_drift` | Workspace health probe on three axes: source drift (files changed without the workspace noticing), load health (projects that loaded with no metadata references, or with an MSBuild failure on their project file), and pending reload (a change not yet applied — the only signal that can account for a brand-new file) |
-| `roslyn_info` | Server version, PID, uptime, MSBuild discovery, log markers |
-| `roslyn_reload` | Unloads every workspace the server holds, so the next call loads from disk as a freshly started server would — the remedy for a workspace that loaded badly and no reload repaired. The server keeps running, so it works in every client. Settings and the configuration file are not read again: for those, restart the server from the client |
+| `roslyn_check_drift` | Workspace health probe on three axes: source drift (files changed without the workspace noticing), load health (projects that loaded with no metadata references, with package assemblies missing, never restored, or with an MSBuild failure on their project file), and pending reload (a change not yet applied — the only signal that can account for a brand-new file) |
+| `roslyn_info` | Server version, PID, uptime, MSBuild discovery, log markers; the default workspace, the workspaces held, and the code-action provider sources |
+| `roslyn_reload` | Unloads every workspace the server holds, so the next call loads from disk as a freshly started server would — the remedy for a workspace that loaded badly and no reload repaired. The server keeps running, so it works in every client. The server's settings are not read again: for those, restart the server from the client |
+| `roslyn_ignore` | The directories the server stays out of: `list` shows every rule with its source (built-in, config file, command line, `.gitignore`, a linked worktree), `list` with a `path` says whether one directory is hidden and by which rules, and `add` / `remove` save an entry (`generated`, `docs/api`, `samples/*`, `!Packages/Wanted`) to the `ignore` list of `.madq_roslynmcp.json`, in effect at once. For when the user asks to ignore a directory or cannot see one |
 
 ---
 
@@ -302,11 +304,11 @@ See [Workspace Modes Reference](docs/reference/WORKSPACE_MODES.md) for details.
 
 ## Help Wanted
 
-RoslynMcp works. We use it daily for C# development with AI agents. But it is alpha software and there are areas where outside perspectives would make a real difference.
+RoslynMcp works. We use it daily for C# development with AI agents. But it is still `0.x` and there are areas where outside perspectives would make a real difference.
 
 **First-call latency.** Loading an MSBuild workspace takes ~10 seconds on first tool call as the solution is parsed and compiled. Subsequent calls are fast (the workspace is cached and incrementally updated). Adding a new `.cs` file also triggers a full workspace reload (~8-10 seconds on next tool call) because Roslyn's `MSBuildWorkspace` doesn't support in-place document addition for SDK-style projects ([dotnet/roslyn#36781](https://github.com/dotnet/roslyn/issues/36781)). The cold start pays back quickly: once loaded, `roslyn_get_diagnostics` runs in-process in milliseconds — [18× faster than `dotnet build`](docs/battle-test-results.md) in our battle-testing. On very large solutions (Orleans with 235 compiled projects hit 7+ minutes), `--workspace adhoc` cuts cold start to ~22 seconds when full NuGet resolution isn't needed. If you have ideas for improving cold-start or reload time -- lazy compilation, workspace preloading, partial loading strategies -- we would like to hear them.
 
-**Platform testing.** RoslynMcp is developed and tested on Windows. It should work on Linux and macOS (Roslyn and MSBuild are cross-platform), but it has not been validated. If you run it on a non-Windows platform, your experience report is valuable whether it works perfectly or fails completely.
+**Platform testing.** RoslynMcp is developed on Windows. Its test suite runs on Linux for every pull request, and on Windows, Linux and macOS every night and before every release. What that does not cover is daily use on Linux and macOS: if you run it there, your experience report is valuable whether it works perfectly or fails completely.
 
 **Large solution testing.** The tool catalog has been tested against small and medium projects. If you have a large real-world codebase (50+ projects, 500K+ lines), we want to know how it performs: load times, memory usage, pagination behavior, anything that breaks.
 
@@ -340,9 +342,26 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide and [CODE_OF_CONDUCT.m
 
 ---
 
+## Stability before 1.0
+
+RoslynMcp is still `0.x`, but from `0.9.0` on, what you configure once and forget does not break without notice:
+
+- the tool names, their parameters, and the values a parameter accepts by name (an `action`, a `mode`, a `severity` level): a word keeps its meaning;
+- the command-line flags and the `ROSLYNMCP_*` environment variables documented in [INSTALLATION.md](INSTALLATION.md);
+- the package id `MadQ.RoslynMcp`, the `madq-roslynmcp` command and its subcommands `setup`, `setup-project`, `hook`, `list`, `verify` and `update` (`setup` and `setup-project` write the `hook` command line into your client's settings, so that command line stays, also where what the hook does is experimental);
+- the format of `.madq_roslynmcp.json` and of the user config `config.json`.
+
+A patch release changes none of these. A minor release may remove or rename one only after the previous minor release deprecated it: the changelog lists it under *Deprecated*, the tool or parameter description says so, and where it can, the old name keeps working until it is removed. New tools, parameters, flags and keys can come in any release.
+
+Free to change in any release, noted in the changelog: the shape of the answers, including error codes and hints; parameter defaults; the log format, the backup store and page and preview tokens; the experimental parts (`roslyn_get_trivia`, the Copilot CLI hook) and the debug-only `roslyn_debug_attach`; the supported .NET versions.
+
+One exception: a fix to the security boundary may break anything above when nothing else closes the hole. The changelog says so.
+
+---
+
 ## Requirements
 
-- .NET 10 SDK to build from source (`net11.0` is auto-added when a .NET 11 SDK is detected)
+- To build from source: the .NET 10 SDK pinned in `global.json` (`10.0.302` or a later `10.0` feature band)
 
 ---
 

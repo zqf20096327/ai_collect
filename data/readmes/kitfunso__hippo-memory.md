@@ -70,7 +70,7 @@ Installing the package alone captures nothing, and what runs after init depends 
 | **Recall** | Keyword search with no model or network call, and `--why` shows the match. | `hippo recall "why did the deploy break" --why` |
 | **Outcomes** | A bad mark weakens a memory, and each recall keeps it longer. | `hippo outcome --bad` |
 | **Mirror** | A markdown copy of every memory to grep, commit and review. | `.hippo/` |
-| **Dashboard** | Memory health by project, on localhost. | `hippo dashboard` |
+| **Dashboard** | Memory health by project and a Lessons tab, on localhost. | `hippo dashboard` |
 | **Git history** | Learns from the last 30 days of commits, then each day's. | `hippo learn --git` |
 | **Sleep** | Merges related memories and stores faded ones, ready to restore. | `hippo sleep` |
 | **Import** | Brings in the notes your agents already keep, unchanged. | `hippo import --agents` |
@@ -177,7 +177,14 @@ You, your team and your platform lead read the same store.
 | Grok Bot, Muse app | a key and an HTTPS tunnel: [integrations/grok-bot-and-muse.md](integrations/grok-bot-and-muse.md) |
 | Any MCP client | `hippo mcp`, 13 tools |
 
-`hippo dashboard` opens a local page with each project's memory health.
+`hippo dashboard` opens a local page with each project's memory
+health, and a Lessons tab: what your agents learned this week, where
+each lesson came from, how often it was recalled, and buttons to
+pin or forget it.
+
+To browse the markdown copy, open the `.hippo/` folder as a vault in
+Obsidian. Each memory's fields show as properties. Hippo rewrites
+these files, so an edit in Obsidian does not reach the store.
 
 ---
 
@@ -976,13 +983,3 @@ hippo learn --git
 
 # Learn from the last 30 days
 hippo learn --git --days 30
-
-# Scan multiple repos in one pass
-hippo learn --git --repos "~/project-a,~/project-b,~/project-c"
-```
-
-The `--repos` flag accepts comma-separated paths. Hippo scans each repo's git log, extracts fix/revert/bug lessons, deduplicates against existing memories, and stores new ones. Pair with `hippo sleep` afterwards to consolidate.
-
-Ideal for a weekly cron:
-
-`

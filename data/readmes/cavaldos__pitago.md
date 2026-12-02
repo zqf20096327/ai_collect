@@ -110,7 +110,7 @@ RPC; extension/prompt/skill commands come from pi's `get_commands` and run serve
 | Key                                     | Action                                                                                                                                                                      |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Enter`                                 | Send (idle) / steer (while running)                                                                                                                                         |
-| `Esc×2`                                 | Cancel running turn (double-press within 3s — 1st press only arms). Before the model answers, the prompt is taken back: it returns to the input and the model never sees it |
+| `Esc`                                   | Cancel the running turn. Before the model answers, the prompt can be taken back into the input |
 | `Ctrl+C`                                | Clear the input — text, a recalled message, the image tray; on an empty input, quit (press twice within 3s)                                                                 |
 | `Ctrl+N`                                | New session                                                                                                                                                                 |
 | `Ctrl+P` / `Ctrl+R` / `Alt+1…5`         | Cycle model · recent-models picker · jump to a recent model                                                                                                                 |
@@ -137,7 +137,17 @@ Click the menu bar, sidebar rows, or prompt (to place the cursor). Right-click f
 
 Type `!` on an **empty** input to switch the editor into a local shell: `Enter` runs the line, `Esc`
 leaves the mode and kills the process. Nothing typed in shell mode ever reaches pi — no turn, no
-session entry — so the command is yours, not the model's. (`!cmd` still goes to pi, unchanged.)
+session entry — so the command is yours, not the model's. (`!cmd` still goes to pi.)
+
+The editor footer shows the local shell's name and PID even between commands, and shows active Pi
+shell commands. Click a **Shells** row next to the task list above the editor to see its source,
+status, PID when available, and full command (enable the mouse with `Alt+M` if needed). The right
+sidebar also lists all active shells. Run `/shells` and press Enter on a row to open its details
+from the keyboard. In the details, press `s` or click **[s] Stop** to stop the selected shell. For an
+Agent shell, press `y` to confirm cancelling the entire Agent turn.
+When Pitago quits, it stops the local shell tree and asks its own Pi process to shut
+down before forcing it to exit. External Pi sessions and jobs that detach from the managed shell tree
+are not controlled by Pitago.
 
 | Key               | Action                                                                                            |
 | ----------------- | ------------------------------------------------------------------------------------------------- |

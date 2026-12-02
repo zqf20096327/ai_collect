@@ -56,11 +56,21 @@ On another platform, or to build from source, you need a Rust toolchain:
 cargo install --git https://github.com/yamafaktory/formal formal-cli
 ```
 
-`formal setup` installs [elan](https://github.com/leanprover/elan) and the pinned Lean
-version. Then it downloads Mathlib's prebuilt oleans (compiled Lean modules, several GB
-the first time), and builds the [Lean REPL](https://github.com/leanprover-community/repl)
-that keeps Mathlib loaded. It asks before the large download. You can run it again
-safely: it skips every step that is already done.
+`formal setup` installs [elan](https://github.com/leanprover/elan), the pinned Lean
+version and [Plausible](https://github.com/leanprover-community/plausible), which
+searches for counterexamples. It needs `git`. That is enough for a spec and proofs in
+core Lean, like the [worked example](#a-worked-example).
+
+A spec or a proof that imports Mathlib needs one more step:
+
+```sh
+formal setup --mathlib
+```
+
+It downloads Mathlib's prebuilt oleans (compiled Lean modules, several GB), and builds
+the [Lean REPL](https://github.com/leanprover-community/repl) that keeps Mathlib loaded.
+Restart a running server afterwards, so that it uses the REPL. You can run both commands
+again safely: they skip the steps that are already done.
 
 The binary carries its own Lean project and creates it under `~/.local/share/formal`. You
 do not need to clone this repository. A binary built from a clone keeps its Lean project
@@ -225,29 +235,35 @@ input.
 
 ### Tell your agent about it
 
-For Claude Code, add this to `CLAUDE.md`. For other agents, use their equivalent file.
+formal ships an [agent skill](https://agentskills.io): `skills/formal/SKILL.md`, in the
+open format that many agents read. Install it in your project with the GitHub CLI:
 
-````markdown
+```sh
+gh skill install yamafaktory/formal formal --agent <agent>
+```
+
+It needs a recent GitHub CLI: version 2.106 works. `gh skill install --help` lists the
+agents. Codex, Cursor, Gemini CLI and others share
+`.agents/skills/`.
+
+For an agent that does not read skills, add this to its instructions file, such as
+`AGENTS.md`. `formal guide` prints the same skill:
+
+```markdown
 ## Formal verification
 
-After writing or changing non-trivial pure logic — calculations, transformations,
-validations, business rules — verify it with formal:
+After you write or change non-trivial pure logic, run `formal guide` and follow it.
+Skip it for I/O, wiring, configuration and tests.
+```
 
-1. `formal serve --background` (safe to run every time; no-op if already up)
-2. `curl -s localhost:1337/guide` and follow the workflow it returns
-
-Skip it for I/O, controller wiring, configuration and tests.
-
-Properties live in `formal.properties.json` and are committed. Read the preconditions
-and assumptions before trusting a result: if they do not match what you intended, the
-proof is not evidence about your code. A `stale` id means the function changed and its
-property needs rewriting.
-````
+`formal guide machines` explains how to specify a state machine.
 
 ### The loop
 
-formal serves its instructions in stages. An agent reads the Lean conventions only once it
-starts to write Lean.
+`formal serve` offers the checks over HTTP, for a long session. It also reads the JSON
+[spec file](#the-spec-file), where it reports a `stale` id when a function changed. Start it
+with `formal serve --background`. The server gives its instructions in stages. An agent
+reads the Lean conventions only once it starts to write Lean.
 
 ```
 GET  /guide                      the workflow and the spec file schema
@@ -289,9 +305,9 @@ exit code is:
 
 - 0 when everything holds.
 - 1 when something does not.
-- 2 when formal cannot run the check: it cannot read the spec or the answers, the answers
-  name a function the spec does not compare or have the wrong count, or formal cannot run
-  Lean.
+- 2 when formal cannot run the check: it cannot read the spec or the answers, Lean rejects
+  the spec, the answers name a function the spec does not compare or have the wrong count,
+  or formal cannot run Lean.
 
 On the spec of the [worked example](#a-worked-example), before any proof or answer:
 
@@ -335,9 +351,10 @@ runs it on `spec/` like this:
 Another repository uses `yamafaktory/formal@<tag>` in place of `./`, and leaves
 out `formal` so that the action installs a release.
 
-The action installs formal and Lean, then checks each spec. It caches Lean and
-Mathlib between runs, keyed on the formal version, so only the first run of a version
-downloads them. formal never runs your
+The action installs formal and Lean, then checks each spec. When your specs or proofs
+import Mathlib, set `mathlib: true` so that the action installs it too. The action caches
+what it installs between runs, keyed on the formal version, so only the first run of a
+version downloads it. formal never runs your
 code. For a spec that compares functions with the code, the action runs the
 `answers` command you give. That command reads the inputs formal writes to
 `$FORMAL_INPUTS`, runs your code on them, and writes the answers to
@@ -545,6 +562,57 @@ The library proves its own rules:
 - `Temporal.eventually_of_leadsTo` gives `eventually q` from `leadsTo p q` when `init`
   satisfies `p`.
 
+Reachability guards against a machine that is too strict to do anything, whose invariants
+then hold for nothing. `Temporal.reachable init step p` says that some run reaches a state
+where `p` holds:
+
+```lean
+def some_one_holds : Prop := Temporal.reachable init step (fun s => s.holder = some 1)
+```
+
+formal looks for such a state on the walk it already does. When it finds one, `formal check`
+shows the shortest trace and tries to prove the property from it. When the walk reached every state with
+every constructor as an action, and no state satisfies `p`, formal refutes the property.
+Otherwise it says how far it looked. It gives no answer when `p` is not decidable, or when the
+state has no `DecidableEq`. Write `p` as a `fun` in parentheses: a named one becomes an
+invariant.
+
+formal also names each action that changes no state the walk reached, such as a guard that no
+state satisfies. That line is advice, and fails nothing.
+
+### Invariants without a proof
+
+`formal check` proves the invariants of a machine on its own. It inducts on the list of
+actions, with all the invariants together, by case on the action. When Lean rejects the initial state
+or a step of one, formal drops it and tries the rest, until they hold together. A tactic in core
+Lean, `formal_ground`, instantiates the hypotheses that quantify, and then `grind` closes the
+case. There is no solver to install, and Lean's kernel checks each proof.
+
+An invariant that is not inductive needs others beside it. formal learns them: it reads from
+`step` which positions hold the same kind of value, finds the clauses that are true in each
+state a small instance reaches, and picks those that block the bad steps. When those do not
+suffice, it also learns clauses that say that some value satisfies a relation. Lean then proves
+them together with the invariant, so a wrong guess can cost time, and never a wrong `✓`. The
+learned invariants are part of the proof, and formal prints them on the run that learns them.
+A check starts no new learning after one minute. An unsettled search is tried again after an
+hour.
+
+The learner runs as a native program. formal compiles the spec and the learner with the C
+compiler that Lean ships, so there is nothing to install. The program runs where Lean runs:
+in the sandbox, or outside it on a machine without bubblewrap, macOS included. When a spec
+does not compile, formal runs the learner in Lean's interpreter, which is slower. The program
+only guesses clauses. Lean still proves each clause that formal uses.
+
+A relation over any number of nodes is a function such as `Nat → Bool`. For an invariant
+that formal neither proves nor explores, it searches a small instance of the machine, where
+`Nat` stands for a few values. It covers actions over `Nat`, `Int`, `Bool`, `Fin`, options,
+pairs and the types the spec defines. A type that a guard compares needs
+`deriving DecidableEq`. The search may be wrong about the real machine, so formal
+reports a trace only when Lean proves that the invariant breaks on it. When it finds none, it
+shows up to how many actions, at most 10, it could
+prove the invariant, whatever their arguments. The invariant may hold for longer. `tests/fixtures/machines/` holds protocols from other
+tools, with what formal finds on each one.
+
 The library is core Lean, in `rust/formal-core/lean/Temporal.lean`. To compile a spec
 without formal, paste the file in place of the import. formal refuses any other `Formal.`
 import, and leaves out a `Formal.` or `Spec.` import that a proof repeats.
@@ -671,7 +739,16 @@ checked. formal closes both gaps:
 - **It refuses proofs that can run code.** Code that runs during a check could print a
   fake verdict. formal refuses `#eval`, `#exit`, `#guard_msgs`, `run_cmd` and the other
   `run_` commands, `elab`, `macro`, `syntax`, `initialize`, `unsafe`, `implemented_by`,
-  `extern`, and the `IO` and `Lean` namespaces. It ignores these words inside comments.
+  `extern`, `simproc`, `println!`, `timeit`, the `IO`, `Lean` and `Meta` namespaces, and the
+  attributes that register code, such as `@[init]`. It blanks the comments first, and Lean
+  reads the same blanked text. From the first text that can be read two ways, formal keeps the
+  comments and reads them as code. An interpolated string, a raw string, an `«escaped name»`
+  and a `--` without a space before it are such texts.
+- **It refuses a spec that ends inside a comment or a string.** What formal adds after the
+  spec would not be read.
+- **It refuses a spec that Lean rejects.** `POST /session` answers 400 with Lean's first error
+  and its line, as `formal check` does. A spec may use what its proofs import, so formal
+  refuses it only when Lean also rejects it after `import Mathlib`.
 - **It audits the axiomatic dependencies of every declaration.** The audit is a Lean
   module, `FormalAudit`, that formal compiles on first use. Each check imports it, so
   Lean elaborates the audit before it reads the proof, and nothing the proof declares,
@@ -689,6 +766,20 @@ checked. formal closes both gaps:
   cannot know. If no report comes back, the check fails. This happens when elaboration
   stops before the end of the file, for example at an unclosed comment. A file that ends
   in `... in` fails before Lean runs, because the `in` would apply to the audit.
+- **It checks every passing proof again, in a Lean that runs none of its code.** The check
+  ends with `#formal_export`, which writes the declarations of the file as text. A second
+  Lean reads the spec alone, then that text, with `#formal_recheck` from the module
+  `FormalCheck`:
+  - A name that the spec defines means what the spec says, whatever the check reported.
+  - The kernel checks every other declaration against the spec.
+  - `<id>.holds` must state the property, and rest only on the three axioms above.
+
+  Code that runs in the first Lean can print any verdict, but it cannot make the second
+  Lean accept a false proof. A proof without a spec gives the second Lean no statement to
+  compare. For such a proof, the second Lean replays the declarations that the first check
+  reports, and reads their axioms. Code in the first Lean can leave a declaration out of that
+  report, so without a spec the second check does not stop such code. A warm Lean, apart from the one that checks proofs, does the second check
+  of a Mathlib proof in about 0.15 s. Cold, it takes about as long as the first check.
 
 The audit takes imported Mathlib declarations as built, the same trust Lean extends to
 them. formal compiles the audit once for each version of formal and of Lean, which takes about
@@ -732,9 +823,14 @@ is not the property you meant.
   equality. IEEE 754 rounding and reference semantics fall outside the model.
 - **It does not replace tests.** formal establishes a property for all inputs that
   satisfy the stated assumptions. It does not replace integration or end-to-end tests.
+- **The refused words are a list.** Lean and Mathlib can be extended in many ways, and the
+  list cannot name every one. Code that gets past the list runs in the first Lean, inside the
+  sandbox. The second check stops it from passing a false proof of a spec property. A proof
+  without a spec has no statement to compare, so there such code can change what a theorem
+  states, or declare nothing at all.
 - **Complex proofs can time out.** Raise `LEAN_TIMEOUT` if they do.
-- **The first install is large.** Mathlib's prebuilt oleans take several GB and a few
-  minutes, once, during `formal setup`.
+- **Mathlib is large.** Its prebuilt oleans take several GB and a few minutes, once,
+  during `formal setup --mathlib`.
 
 ## API reference
 
@@ -820,7 +916,7 @@ Three processes kept all three warm (0.12 s or less).
   replaces it after 1,000 checks.
 
 `formal status` shows whether warm checking is on. Without the REPL, formal says so once
-and checks everything cold. `formal setup` builds the REPL. For a Lean project that an
+and checks everything cold. `formal setup --mathlib` builds the REPL. For a Lean project that an
 older formal created, setup first adds the REPL to `lakefile.toml`, at the tag that
 matches the project's `lean-toolchain`. It changes nothing else and downloads nothing from
 Mathlib.
@@ -844,9 +940,11 @@ That choice has a cost: two callers can agree on a statement but model it differ
 So a cache hit reports the description and assumptions recorded with the proof. Read them. If that model is not yours, change the
 `formal` statement so that it says what you mean.
 
-formal caches only proofs that Lean accepted and the audit passed. It never caches a
-failure, a proof that contains `sorry`, or a proof it refused. Cache entries from before
-the axiom audit are not trusted: formal checks each one again on first use.
+formal caches only proofs that Lean accepted and the audit passed. A proof that someone sent
+must also pass the second check. It never caches a failure, a proof that contains `sorry`, or a
+proof it refused.
+Cache entries from before the axiom audit or the second check are not trusted: formal checks
+each one again on first use.
 
 The cache holds one JSON file per entry under `PROOF_CACHE_DIR`. The next save deletes
 entries older than `PROOF_CACHE_TTL_DAYS`. The cache only saves time: when a write fails,
@@ -861,16 +959,18 @@ input written by a model. So formal also runs Lean inside
 - **No network,** so a proof cannot send out anything it reads.
 - **No home directory.** A temporary file system hides it, so `~/.claude`, `~/.ssh` and
   `~/.aws` stay invisible.
+- **No sockets of the machine.** A temporary file system hides `/run` too.
 - **A read only root,** with the Lean toolchain mounted read only.
-- **One writable directory,** `lean_project/`.
+- **No writable directory.** The project and the modules that Lean trusts stay read only.
+  While formal compiles a native program, the build writes only in a fresh folder.
 
 Install bubblewrap (`pacman -S bubblewrap`, `apt install bubblewrap`) to turn it on.
 Without it, Lean runs outside a sandbox and formal warns once per run.
 `FORMAL_SANDBOX=bwrap` makes a missing bubblewrap an error, and `off` turns the sandbox
 off without a warning. `formal status` shows which one applies.
 
-bubblewrap exists only on Linux. On macOS, Lean always runs outside a sandbox, formal
-warns once per run, and `FORMAL_SANDBOX=bwrap` refuses to start Lean. Do not let an
+bubblewrap exists only on Linux. On macOS, Lean and the native learner always run outside a
+sandbox, formal warns once per run, and `FORMAL_SANDBOX=bwrap` refuses to start Lean. Do not let an
 untrusted agent send proofs to formal on macOS.
 
 The sandbox costs nothing measurable: 3.19 s with it and 3.31 s without, for a cold proof
@@ -890,7 +990,8 @@ cargo test                     # test
 ```
 
 The code uses Rust edition 2024. The tests that need Lean skip themselves when there is
-none, so `cargo test` is quick without Lean and thorough with it. Five suites need Lean:
+none, so `cargo test` is quick without Lean and thorough with it. They need Mathlib too, which
+`formal setup --mathlib` installs. Five suites need Lean:
 
 ```sh
 cargo test -p formal-lean --test lean          # a true theorem, a false one, a hole, a batch
@@ -916,8 +1017,8 @@ See `CLAUDE.md` for how to change them.
 
 `lean_project/lake-manifest.json` pins the exact commit of Mathlib and of everything it
 pulls in. `lakefile.toml` names a revision only for the direct dependencies, so the
-manifest is what pins the rest. `formal setup` skips `lake update` whenever the manifest
-exists.
+manifest is what pins the rest. `formal setup --mathlib` skips `lake update` whenever the
+manifest exists.
 
 To move to a newer Mathlib:
 

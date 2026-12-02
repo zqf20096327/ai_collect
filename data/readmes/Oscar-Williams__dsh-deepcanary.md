@@ -1,55 +1,94 @@
-<h1 align="center">DeepCanary</h1>
+<div align="center">
 
-<p align="center">A task inbox and local notifications for DeepSeek Harness.</p>
+# DeepCanary
 
-<p align="center">
-  <a href="https://www.npmjs.com/package/dsh-deepcanary"><img src="https://img.shields.io/npm/v/dsh-deepcanary/latest?label=npm&amp;color=2563eb" alt="npm version"></a>
-  <a href="https://github.com/Oscar-Williams/dsh-deepcanary/actions/workflows/ci.yml"><img src="https://github.com/Oscar-Williams/dsh-deepcanary/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/DSH-RC5%20%7C%20alpha.3%2B-2563eb" alt="DSH compatibility"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb" alt="MIT license"></a>
+**Native task inbox, real-time local notifications, and away-from-desk webhook alerts for DeepSeek Harness.**
+
+<p>
+  <a href="https://www.npmjs.com/package/dsh-deepcanary"><img src="https://img.shields.io/npm/v/dsh-deepcanary/latest?label=npm&amp;style=flat&amp;color=2563eb" alt="npm version"></a>
+  <a href="https://github.com/Oscar-Williams/dsh-deepcanary/actions/workflows/ci.yml"><img src="https://github.com/Oscar-Williams/dsh-deepcanary/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/DSH-%3E%3D0.2.2--rc.5-2563eb?style=flat" alt="DSH compatibility"></a>
+  <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/Node-%3E%3D24.9.0-2563eb?style=flat" alt="Node.js requirement"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-16a34a?style=flat" alt="MIT License"></a>
 </p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="docs/README.md">Documentation</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/Oscar-Williams/dsh-deepcanary/releases">Releases</a></p>
+<p>
+  <strong>English</strong> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/Oscar-Williams/dsh-deepcanary/releases">Releases</a> ·
+  <a href="https://www.npmjs.com/package/dsh-deepcanary">npm</a>
+</p>
 
-DeepCanary groups task updates in **Pending**, **Snoozed**, and **Activity**. It reminds you when DSH needs an answer or approval, keeps routine completions in Activity, and returns you to the corresponding session.
+</div>
 
-<p align="center"><img src="assets/deepcanary-panel-en.png" width="880" alt="DeepCanary inbox with task list and details"></p>
+DeepCanary monitors running sessions, subagents, user questions, and background jobs in DeepSeek Harness so you do not have to poll tabs manually. Blocking approvals and questions surface immediately in a native DSH workspace, highlight the affected session in the sidebar, send local notifications, and optionally escalate unhandled alerts to an external webhook while keeping prompts and credentials strictly on your machine.
 
-[Install](#install) · [Use](#use) · [Notifications](#notifications) · [Update or remove](#update-or-remove) · [Compatibility](#compatibility) · [Troubleshooting](#troubleshooting) · [Security](#security-and-privacy) · [Contributing](#contributing) · [Acknowledgments](#acknowledgments) · [License](#license)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Oscar-Williams/dsh-deepcanary/main/assets/deepcanary-panel-en.png" width="900" alt="DeepCanary native workspace view showing Pending tasks, session jump action, and decision details">
+</p>
+
+<p align="center">
+  <a href="#key-capabilities">Capabilities</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#workflow">Workflow</a> ·
+  <a href="#notifications-and-webhooks">Notifications &amp; Webhooks</a> ·
+  <a href="#for-developers">For Developers</a> ·
+  <a href="#update-and-uninstall">Update</a> ·
+  <a href="#compatibility">Compatibility</a> ·
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="#privacy-and-security">Privacy &amp; Security</a>
+</p>
+
+---
+
+## Key Capabilities
+
+| Area | What DeepCanary Does |
+| --- | --- |
+| **Deterministic Triage** | Classifies every session signal into **C3** blocking waits, **C2** failures or stalls, **C1** routine activity, and **C0** healthy execution using public DSH runtime facts. |
+| **Native DSH Workspace** | Integrates directly into DSH `0.2.2+` via a two-column `main` panel, a footer quick-peek drawer, sidebar session dots, hover summaries, and a right-click context menu action. |
+| **Real-Time Multi-Tab Sync** | Streams revision deltas over Server-Sent Events at `GET /api/dsh-deepcanary/events` with ETag fallback, keeping open tabs synchronized without polling lag. |
+| **Quiet Hours & Budgets** | Enforces IANA time-zone quiet hours and rolling hourly C2 interrupt caps while allowing authoritative C3 approvals and questions through immediately. |
+| **Away-from-Desk Webhooks** | Escalates unhandled C3 or C2+ alerts after a configurable delay to Generic JSON, Feishu, DingTalk, WeCom, Bark, or ntfy with optional HMAC-SHA256 signing. |
+| **Local-First Privacy** | Never persists or transmits prompts, conversation text, tool arguments, raw error output, or credentials. |
+
+---
 
 ## Install
 
-DeepCanary **0.1.9-rc.1** requires DSH `0.2.1-rc.5` or `0.2.2-alpha.3` and later. Check the [Node.js requirements for WebUI](#compatibility) before installing. Windows Desktop includes its own runtime. [Install DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness#readme).
+DeepCanary **0.2.0-rc.3** ships as one package for both **Windows Desktop** and **WebUI**, targeting DeepSeek Harness `>=0.2.2-rc.5`. WebUI requires Node.js `>=24.9.0`; Windows Desktop bundles its own runtime. See the [DeepSeek Harness installation guide](https://github.com/deepseek-ai/deepseek-harness#readme) if you have not installed DSH yet.
 
 ### Windows Desktop
 
-1. Open **Plugins → Add plugin → Install a third-party plugin**.
-2. Enter `dsh-deepcanary@0.1.9-rc.1` under **Package name or address** and choose **Install**.
-3. Follow any restart prompt, then open **DeepCanary** from the left sidebar.
+1. Open **Plugins → Add Plugin → Install Third-Party Plugin**.
+2. Enter `dsh-deepcanary@0.2.0-rc.3` and click **Install**.
+3. Restart DeepSeek Harness when prompted, then open **DeepCanary** from the left navigation bar or the footer quick-peek icon.
 
 ### WebUI
 
-Stop the running DSH WebUI server. Run these commands in your terminal.
+Stop any running DSH WebUI process, install the plugin, and start WebUI:
 
 ```sh
-dsh plugin --profile web add dsh-deepcanary@0.1.9-rc.1 --registry=https://registry.npmjs.org/
+dsh plugin --profile web add dsh-deepcanary@0.2.0-rc.3 --registry=https://registry.npmjs.org/
 dsh web
 ```
 
-Open **DeepCanary** from the sidebar once WebUI starts.
+After WebUI opens, click **DeepCanary** in the left navigation bar.
 
 <details>
-<summary>Use a custom DSH data directory or profile</summary>
+<summary>Custom DSH_HOME or non-default profile name</summary>
 
-If you start DSH with another profile, replace `web` in both commands with that name. If your launch command sets `DSH_HOME`, set it to the same directory in your terminal before installing, updating, or removing the plugin.
+Replace `web` with your profile name if you use a custom profile. When running DSH with a custom `DSH_HOME`, set the same `DSH_HOME` variable in your shell before running `dsh plugin` commands.
 
-PowerShell
+PowerShell:
 
 ```powershell
 $env:DSH_HOME = "<existing DSH data directory>"
 ```
 
-Bash or Zsh
+Bash or Zsh:
 
 ```sh
 export DSH_HOME="<existing DSH data directory>"
@@ -58,110 +97,233 @@ export DSH_HOME="<existing DSH data directory>"
 </details>
 
 <details>
-<summary>Install from a downloaded package</summary>
+<summary>Offline install from a GitHub Release archive</summary>
 
-Download the tgz and `SHA256SUMS` from the [GitHub release](https://github.com/Oscar-Williams/dsh-deepcanary/releases/tag/v0.1.9-rc.1). Run one of these commands from the download directory and compare the result with the package entry in `SHA256SUMS`.
+Download `dsh-deepcanary-0.2.0-rc.3.tgz` and `SHA256SUMS` from the [GitHub Release page](https://github.com/Oscar-Williams/dsh-deepcanary/releases/tag/v0.2.0-rc.3), then verify the checksum before installing:
 
 ```powershell
-Get-FileHash ./dsh-deepcanary-0.1.9-rc.1.tgz -Algorithm SHA256
+Get-FileHash ./dsh-deepcanary-0.2.0-rc.3.tgz -Algorithm SHA256
 ```
 
 ```sh
-shasum -a 256 ./dsh-deepcanary-0.1.9-rc.1.tgz
+shasum -a 256 ./dsh-deepcanary-0.2.0-rc.3.tgz
 ```
 
-For WebUI, stop the server and run the commands below from the download directory. The package manager may still download dependencies from npm.
+For WebUI, stop DSH and run:
 
 ```sh
-dsh plugin --profile web add ./dsh-deepcanary-0.1.9-rc.1.tgz --registry=https://registry.npmjs.org/
+dsh plugin --profile web add ./dsh-deepcanary-0.2.0-rc.3.tgz --registry=https://registry.npmjs.org/
 dsh web
 ```
 
-For Windows Desktop, open DSH once to initialize its profile, then choose **Application → Quit**. Open PowerShell in `resources/runtime/cli/bin` under the application directory. If you use a custom `DSH_HOME`, set it as shown above. Replace the placeholder with the full path to the downloaded package, run the command, and reopen DSH.
+For Windows Desktop, launch the app once to initialize its profile and quit cleanly via **App → Quit**. Open PowerShell in `resources/runtime/cli/bin` under your DSH installation directory, set `DSH_HOME` if customized, and run:
 
 ```powershell
-.\dsh.cmd plugin --profile desktop add "<full path to dsh-deepcanary-0.1.9-rc.1.tgz>" --registry=https://registry.npmjs.org/
+.\dsh.cmd plugin --profile desktop add "<full path to dsh-deepcanary-0.2.0-rc.3.tgz>" --registry=https://registry.npmjs.org/
 ```
 
 </details>
 
-## Use
+---
 
-| View | What you'll find |
+## Workflow
+
+### Inbox Views & Attention Levels
+
+DeepCanary separates active tasks from historical noise using three views and four deterministic levels:
+
+| View | Contents |
 | --- | --- |
-| **Pending** | Questions, approvals, and task updates that need attention |
-| **Snoozed** | Reminders scheduled for later |
-| **Activity** | Routine completions, context compaction, and tasks you stopped |
+| **Pending** | Blocking approvals, unanswered user questions, repeated tool failures, stalled runs, and unhandled execution errors |
+| **Scheduled** | Items you explicitly snoozed for a later reminder |
+| **Activity** | Routine completions, context compactions, and tasks cancelled by the user |
 
-Select a reminder to see its details. Use the DSH button to open the session and reply or approve there. Choose **More actions → Acknowledge** to clear the reminder from Pending, or **Snooze** to schedule it for later.
+| Level | Trigger Criteria | Default Delivery |
+| --- | --- | --- |
+| **C3 · Blocking** | Authoritative pending approval or unanswered blocking question from DSH | Immediate inbox highlight, local notification, optional webhook escalation |
+| **C2 · Issue** | Repeated tool failure loop, stalled active turn, or unexpected failure | Inbox highlight, subject to hourly interrupt budget and quiet hours |
+| **C1 · Activity** | Normal turn completion, compaction, timed question continuation, or user abort | Quietly recorded in Activity without interrupting |
+| **C0 · Healthy** | Ongoing healthy execution | No alert created |
 
-Drag the title bar to move the panel and drag any edge or corner to resize it. Drag the divider to adjust the list width. The **Layout** menu lets you dock, expand, restore, or reset the panel. DeepCanary remembers the layout on this device. In narrow windows, the list keeps its scroll position when you return from a reminder.
+### Sidebar Integration & Quick-Peek Drawer
 
-For keyboard control, choose move or resize from **Layout**. Use the arrow keys to adjust the panel, hold Shift for larger steps, press Enter to confirm, or press Escape to cancel.
+You can stay inside an active conversation and still monitor background sessions:
 
-## Notifications
+- **Quick-peek drawer**: Click the DeepCanary badge in the sidebar footer to inspect or act on pending items without switching away from your current chat.
+- **Ambient session row indicators**: Non-blank sessions with pending C3 or C2 alerts display a colored status dot in the sidebar, a hover summary, and an **Inspect in DeepCanary** right-click menu item.
+- **Direct session return**: Click the primary action button on any item to jump straight back to the exact DSH session.
 
-Open **Alert settings** from the inbox. Set the minimum alert level, quiet hours, and the hourly limit for C2 interruptions. C3 reminders can still appear during quiet hours and after the C2 limit is reached.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Oscar-Williams/dsh-deepcanary/main/assets/deepcanary-drawer-dark-en.png" width="900" alt="DeepCanary quick-peek drawer in dark theme hovering over a DSH chat workspace">
+</p>
 
-| Level | Meaning |
+### Keyboard Shortcuts
+
+Keyboard shortcuts work in the main DeepCanary workspace and automatically pause whenever a modal dialog or form input is focused:
+
+| Key | Action |
 | --- | --- |
-| **C3** | DSH is waiting for an answer or approval before it can continue |
-| **C2** | An error or unusual task state needs checking |
-| **C1** | A routine update is available in Activity |
+| `J` / `K` | Move to the next or previous item |
+| `Enter` | Open the associated DSH session |
+| `E` | Mark the selected item done |
+| `S` | Snooze the selected item |
+| `M` | Mute or unmute the selected item for 1 hour |
+| `/` | Focus the search input |
+| `Esc` | Close the quick-peek drawer and restore focus |
 
-In WebUI, allow notifications for your DSH site and leave a DSH tab open. In Windows, allow notifications from your browser or DeepSeek Harness. The desktop app can receive notifications while minimized or hidden if it is still running.
+---
 
-Click a notification to return to the reminder and session. Respond to questions and approvals in DSH to continue the task.
+## Notifications and Webhooks
 
-## Update or remove
+Open **Settings → DeepCanary** or click the gear icon in the DeepCanary header to choose a preset or configure delivery rules. All settings save atomically through DSH's native `ConfigForm` with optimistic concurrency protection across browser tabs.
 
-To replace an earlier version on Windows Desktop, uninstall DeepCanary from **Plugins**, then add `dsh-deepcanary@0.1.9-rc.1` in the same DSH app. Follow any restart prompts. To remove the plugin, stop after uninstalling.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Oscar-Williams/dsh-deepcanary/main/assets/deepcanary-settings-en.png" width="900" alt="DeepCanary native settings panel showing time-zone quiet hours and away-from-desk webhook escalation">
+</p>
 
-For WebUI, stop the server and repeat the [installation commands](#webui). Use the same DSH data directory and profile to keep your settings and reminders.
+### Built-in Presets
 
-To remove DeepCanary from WebUI, stop the server, run the following command, then restart WebUI. Replace `web` if you use another profile.
+| Preset | Alert Threshold | Hourly C2 Cap | Stall Check | Intended Use |
+| --- | --- | --- | --- | --- |
+| **Focus** | C3 only | `0` | 8 min | Deep coding sessions where only blocking waits should interrupt |
+| **Balanced** | C2 and C3 | `3` | 5 min | Everyday multi-session work with bounded failure alerts |
+| **Unattended** | C2 and C3 | `6` | 3 min | Long background runs paired with away-from-desk webhook escalation |
+
+### Time-Zone Quiet Hours
+
+Set a start time, end time, and optional IANA time zone such as `Asia/Shanghai` or `America/New_York`. Leave the time zone blank to follow the host machine's local time. During quiet hours, C2 items stay in the inbox digest while C3 blocking waits remain active.
+
+### Away-from-Desk Webhook Escalation
+
+When an eligible C3 or C2+ alert stays unhandled past your configured delay, DeepCanary dispatches a single metadata-only webhook request. If you open, acknowledge, snooze, or resolve the task in DSH before the delay expires, the scheduled escalation is cancelled automatically.
+
+| Channel Format | Delivery Notes |
+| --- | --- |
+| **Generic JSON** | Structured JSON payload suitable for custom automation endpoints or Slack/Discord bridges |
+| **Feishu / Lark** | Compatible with custom bot webhook URLs (`msg_type: "text"`) |
+| **DingTalk** | Compatible with custom robot webhook URLs |
+| **WeCom** | Compatible with group bot webhook URLs |
+| **Bark** | iOS push notifications via Bark server endpoints |
+| **ntfy** | Self-hosted or public ntfy topic notifications |
+
+Optional **HMAC-SHA256** signing adds an `X-DeepCanary-Signature-256: sha256=<hex>` header. Use the built-in **Send Test Payload** button in Settings to verify connectivity immediately.
+
+<details>
+<summary>Example metadata-only Generic JSON webhook payload</summary>
+
+```json
+{
+  "schemaVersion": 4,
+  "source": "dsh-deepcanary",
+  "event": "attention.escalation",
+  "level": "C3",
+  "reasonCode": "HUMAN_APPROVAL_REQUIRED",
+  "title": "DeepCanary · Approval required",
+  "summary": "A session requires explicit approval before continuing.",
+  "waitSeconds": 180,
+  "itemId": "att-9f4c2a1b",
+  "occurredAt": "2026-12-01T10:15:00.000Z"
+}
+```
+
+Prompts, chat messages, tool arguments, raw stderr output, file contents, and credentials are never included.
+
+</details>
+
+---
+
+## For Developers
+
+### Authenticated Host API Surface
+
+All endpoints are registered through DSH's authenticated `connection.fetch` host boundary with same-origin enforcement and protocol version 4 fencing:
+
+| Method & Path | Purpose |
+| --- | --- |
+| `GET /api/dsh-deepcanary/state` | Returns the current inbox snapshot with weak `ETag` support (`304 Not Modified`) |
+| `GET /api/dsh-deepcanary/events` | Real-time SSE stream emitting `connected` and `delta` revision events |
+| `POST /api/dsh-deepcanary/action` | Executes idempotent state transitions (`seen`, `acknowledge`, `snooze`, `unsnooze`, `mute`, `unmute`, `clear-activity`, `notification-claim`) with `expectedRevision` checks |
+| `GET /api/dsh-deepcanary/settings` | Returns effective normalized settings with secrets redacted |
+| `POST /api/dsh-deepcanary/webhook/test` | Sends a sanitized test payload to verify an HTTPS or loopback webhook endpoint |
+| `GET /api/dsh-deepcanary/health` | Returns plugin version, revision, and host adapter health status |
+| `GET /api/dsh-deepcanary/explain?id=...` | Returns the structured decision trace for a specific inbox item |
+| `POST /api/dsh-deepcanary/dry-run` | Evaluates attention classification rules without mutating persisted state |
+
+### Local Development & Verification
+
+```sh
+git clone https://github.com/Oscar-Williams/dsh-deepcanary.git
+cd dsh-deepcanary
+npm ci
+npm test
+npm run build
+npm run verify:docs
+npm run verify:distribution
+```
+
+To run the complete 12-check candidate verifier including all five real DSH host contracts:
+
+```sh
+npm run verify:candidate -- --runtime /absolute/path/to/dsh-0.2.2-rc.5
+```
+
+See the full developer guides in [docs/README.md](docs/README.md): [Architecture](docs/architecture.md), [Public DSH Interfaces](docs/dsh-surface-audit.md), [Development Guide](docs/development.md), [Web & Desktop Testing](docs/dual-host-acceptance.md), and [Contributing](CONTRIBUTING.md).
+
+---
+
+## Update and Uninstall
+
+- **Update in Windows Desktop**: Open **Plugins → Add Plugin → Install Third-Party Plugin**, enter `dsh-deepcanary@0.2.0-rc.3`, install, and restart DSH.
+- **Update in WebUI**:
+
+```sh
+dsh plugin --profile web add dsh-deepcanary@0.2.0-rc.3 --registry=https://registry.npmjs.org/
+```
+
+- **Uninstall in WebUI**:
 
 ```sh
 dsh plugin --profile web remove dsh-deepcanary
 ```
 
+- **Uninstall in Windows Desktop**: Open **Plugins**, select **DeepCanary**, and click **Uninstall**.
+
+---
+
 ## Compatibility
 
-| Tested DSH version | Platforms | Node.js for WebUI |
-| --- | --- | --- |
-| `0.2.1-rc.5` | WebUI and Windows Desktop | `^22.19.0 \|\| >=24.0.0` |
-| `0.2.2-alpha.3` | WebUI and Windows Desktop | `>=24.9.0` |
+| DSH Version | WebUI | Windows Desktop | Node.js for WebUI |
+| --- | --- | --- | --- |
+| `0.2.2-rc.5` | Verified | Official app verified | `>=24.9.0` |
+| `>=0.2.3-alpha.3` | Forward-compatible API surface | Planned after `0.2.3-rc.1` desktop release | `>=24.19.0` |
 
-Later DSH versions can install this package. Check the Node.js requirement for your DSH version. [Compatibility details](docs/compatibility.md).
+DeepCanary declares `engines.dsh = ">=0.2.2-rc.5"` and omits `@deepseek-ai/dsh-client-ui-settings-plugins` removed in DSH `0.2.3-alpha.3` so future host upgrades stay smooth. See [Compatibility](docs/compatibility.md) and [Roadmap](docs/roadmap.md).
+
+---
 
 ## Troubleshooting
 
-| Problem | What to check |
+| Symptom | Cause & Fix |
 | --- | --- |
-| DeepCanary is missing | Check **Plugins** in the DSH app you use. For WebUI, confirm the data directory and profile match your launch command. Restart if prompted. |
-| DSH installs an older version | Enter `dsh-deepcanary@0.1.9-rc.1` and use the official npm registry, `https://registry.npmjs.org/`. |
-| Installation is rejected | Check the DSH and Node.js versions in [Compatibility](#compatibility). |
-| No system banner appears | Check that DSH is running, then check browser permission, Windows Do Not Disturb, and [alert settings](#notifications). |
-| A session cannot be opened | Check whether the session still appears in your current DSH app. You can still read the reminder in the inbox. |
-| The panel is hard to reach | Select **Layout → Reset layout**. |
-| Reminder state cannot be saved | Click **Refresh status** in the inbox to retry. If it fails again, check that the account running DSH can write to its profile directory. |
+| **No local notifications appear** | Check browser or OS notification permission for the DSH origin, verify system Do Not Disturb is off, and check whether quiet hours or the hourly C2 interrupt cap downgraded the item to the inbox. |
+| **Settings show a conflict banner** | Another tab or process updated settings concurrently. Your unsaved draft is preserved; review the values and click **Save Changes** again or **Discard**. |
+| **Persistence warning banner appears** | Confirm the user account running DSH can write to `profiles/<profile>/state/deepcanary/`, then click **Refresh**. Local notification claims pause while disk writes fail. |
+| **Webhook test fails** | Ensure the URL uses `https://` or loopback `http://`, contains no embedded credentials, and responds within 5 seconds. |
 
-For ordinary bugs, include your DSH and DeepCanary versions, operating system, and steps to reproduce. Remove private content before posting. [Report an issue](https://github.com/Oscar-Williams/dsh-deepcanary/issues).
+---
 
-## Security and privacy
+## Privacy and Security
 
-DeepCanary saves reminder metadata in your DSH data directory and uses local rules to decide when to notify you. Read about the files it saves and how notifications use them. [Data and privacy](docs/security.md).
+DeepCanary stores only compact operational metadata under `profiles/<profile>/state/deepcanary/` inside your DSH data directory. Session titles and short workspace names are read in browser memory only and never written to `inbox.json`. Prompts, replies, tool arguments, raw errors, and secrets never enter plugin state, local notifications, or outbound webhooks.
 
-Use the private reporting channel for vulnerabilities. [Security policy](SECURITY.md).
+Read [Data and Privacy](docs/security.md) for storage details and [Security Policy](SECURITY.md) for vulnerability reporting.
 
-## Contributing
-
-See how to set up the project, run tests, and submit a change. [Contributing](CONTRIBUTING.md) · [Documentation](docs/README.md).
+---
 
 ## Acknowledgments
 
-Thanks to the DeepSeek Harness team for the plugin APIs, and to the community directories that list DeepCanary. [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) · [dsh.works plugin directory](https://github.com/dshworks/awesome-dsh-plugins) · [Awesome DeepSeek Harness Plugins](https://github.com/jqueryscript/awesome-dsh-plugins).
+Built for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and the [Cordis](https://github.com/shigma/cordis) plugin ecosystem.
 
 ## License
 
-Licensed under the [MIT License](LICENSE). Copyright © 2026 Oscar Williams.
+[MIT](LICENSE)

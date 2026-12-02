@@ -17,29 +17,55 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start"><strong>Quick start</strong></a>
+  <a href="#try-it"><strong>Try it</strong></a>
   · <a href="#results-and-receipts">Results and receipts</a>
   · <a href="docs/integrations/kubernetes-install.mdx">Run it on your GPU cluster</a>
   · <a href="https://docs.infercrane.com">Documentation</a>
 </p>
 
-InferCrane is the platform for running the AI you own: start an open model in your own cloud,
-serve it with less compute on the same GPUs, prove every change on your own traffic, and keep it
-that way as models, engines and GPUs change.
+InferCrane runs open-weight models in your own cloud and proves every serving change on your own
+GPUs and traffic before your users see it.
 
-Use it when you serve open-weight models on GPUs you control, or want to leave a closed API for
-them, and every change to the model, engine or settings has to be shown safe before your users see
-it.
+## Try it
+
+Sign in to the hosted service and get a starting setup for your workload. Planning starts no
+machine and reserves no capacity.
+
+```bash
+brew install infercrane/tap/infercrane
+infercrane login
+infercrane start
+```
+
+With no flags, `start` plans for chat traffic, 8 requests at once, about 1,024 tokens in and 256
+out, and names each default it used. Set your own with `--peak`, `--input-tokens`,
+`--output-tokens` and `--budget` ([Start from your workload](docs/start.mdx)). In a browser, use
+[console.infercrane.com](https://console.infercrane.com). To try it with no sign-in, run the
+[local tour](#quick-start).
+
+## The receipt
+
+Through the product's migration Proof, Qwen3-4B passed against Qwen3-8B on 500 GSM8K items: the
+95% interval for the drop was −1.53% to +3.65%, inside the default 5% margin. The run checked
+answer quality only; speed and cost were not compared
+([receipt](docs/testing/qwen3-8b-to-4b-migration-l4-2026-11-29.md)). Every other result, with its
+disclosures, is under [Results and receipts](#results-and-receipts).
 
 ## What it does
 
+InferCrane is the platform for running the AI you own: start an open model in your own cloud,
+serve it with less compute on the same GPUs, prove every change on your own traffic, and keep it
+that way as models, engines and GPUs change. Use it when you serve open-weight models on GPUs you
+control, or want to leave a closed API for them, and every change to the model, engine or settings
+has to be shown safe before your users see it.
+
 | Job | Works today | Planned |
 |---|---|---|
-| **[Start](docs/start.mdx)**: run an open model in your own cloud | Describe your workload, latency target and budget with `infercrane start` and get a starting setup that names the source of every number; deploy vLLM, SGLang or your own image on Kubernetes, AWS, GCP or RunPod behind one OpenAI-compatible endpoint; or connect a server you already run | |
+| **[Start](docs/start.mdx)**: run an open model in your own cloud | Describe your workload, latency target and budget with `infercrane start` and get a starting setup that names the source of every number; deploy vLLM, SGLang or your own image on Kubernetes, AWS, RunPod or GCP (self-hosted control plane) behind one OpenAI-compatible endpoint; or connect a server you already run | |
 | **[Optimize](docs/features/optimization.mdx)**: serve it with less compute | Engine settings, the model's own speculation, and FP8 weights and KV cache, proposed for your measured bottleneck | Drafts trained on your traffic and load-adaptive speculation (lab-proven); tuned MoE kernels (in testing) |
 | **[Prove](docs/features/proof-report.mdx)**: show a change holds before it ships | Each setup on its own server beside a copy of your current one, a gain measured again on fresh servers, answers checked on your eval set, refusals recorded, and a signed Proof Report | |
 | **[Operate](docs/features/release-guard.md)**: change it safely | Rollout with your current server as the fallback and automatic rollback, a proof gate on pull requests, re-checks with Stay optimized, and [upgrade Proofs](docs/features/upgrade-proof.mdx) for a new engine release or another model | |
-| **[Own](docs/features/migration.mdx)**: keep the model, data and evals yours | Leave a closed API with a migration Proof and a 5% canary, or check a smaller open model against the one you serve; build [eval sets from your own traffic](docs/features/evals-from-your-traffic.mdx) or bring your own, and fine-tuned weights; keep prompts in your cluster with the agent | Right-sizing to a smaller model, and a named offline mode ([what works offline today](docs/offline.mdx)) |
+| **[Own](docs/features/migration.mdx)**: keep the model, data and evals yours | Leave a closed API with a migration Proof and a 5% canary, or check a smaller open model against the one you serve; build [eval sets from your own traffic](docs/features/evals-from-your-traffic.mdx) or bring your own, and fine-tuned weights; keep prompts in your cluster with the agent | Automatic right-sizing proposals, and a named offline mode ([what works offline today](docs/offline.mdx)) |
 
 InferCrane doesn't replace your engine or your serving stack. It runs
 [vLLM](https://github.com/vllm-project/vllm) and [SGLang](https://github.com/sgl-project/sglang) as
@@ -49,7 +75,7 @@ they are, drives load with [AIPerf](https://github.com/ai-dynamo/aiperf), and si
 
 ## Quick start
 
-No GPU, cloud account or sign-in. Three commands start a local control plane with a fake engine,
+The local tour needs no GPU, cloud account or sign-in. Three commands start a local control plane with a fake engine,
 send a request through it, have Release Guard refuse an unready candidate, check that production
 traffic didn't move, and remove everything:
 
@@ -80,7 +106,7 @@ quality.
 <p align="center">
   <img alt="InferCrane plans a model deployment and persists its durable operation" src="docs/images/product/github-product-demo.gif" width="960">
   <br>
-  <sub>Measure side by side · confirm on fresh servers · check the answers · roll out with a fallback</sub>
+  <sub>Each setup on its own server · confirm on fresh servers · check the answers · roll out with a fallback</sub>
 </p>
 
 ## Results and receipts
@@ -95,7 +121,7 @@ server's results.
 | The model publisher's documented speculation setting served **32.1% more output** than its plain command at 32 requests at once, and **33.1% more** on two fresh servers. A copy of the current setup measured −0.1% and was rejected as no measurable difference. p95 time to first token was 31.4% worse on the fresh servers. ([receipt](docs/testing/qwen38-27b-fp8-h100-campaign-2026-11-23.md)) | Qwen3.8-27B FP8, one NVIDIA H100 per setup, short real-text chat; 23 Nov 2026 | Measured by the product's judge; proposed, not activated |
 | FP8 weights with an FP8 KV cache served **62% to 159% more output** than vLLM's defaults, but scored 85.07% against 86.17% on 1,000 graded tasks (−1.10 points, interval −2.20 to −0.002), so the change was **refused**. ([receipt](docs/testing/qwen3-8b-fp8-l4-confirmation-2026-11-26.md); published FP8 checkpoints: [receipt](docs/testing/qwen3-8b-fp8-checkpoints-l4-2026-11-26.md)) | Qwen3-8B on NVIDIA L4, three fresh servers per setup; vLLM 0.34.0; 26 Nov 2026 | Refused by the run's rules, written before it started; InferCrane's 1-point rule reads it the same way |
 | Qwen3-4B passed the migration Proof against Qwen3-8B on 500 GSM8K items. Answer quality only: speed and cost were not compared. ([receipt](docs/testing/qwen3-8b-to-4b-migration-l4-2026-11-29.md)) | Qwen3-8B and Qwen3-4B on NVIDIA L4, one server each; vLLM 0.34.0; 29 Nov 2026 | Passed under the run's rules, written before it started; one task set |
-| A September screen measured **1.72×** from one speculation setting, on synthetic prompts that repeat one sentence. Re-run on real text with three fresh servers per setup, the same change ranged from 22% slower to 68% faster, and the publisher's documented setup was faster than September's in every case. ([receipt](docs/testing/qwen38-27b-fp8-h200-rerun-2026-11-23.md)) | Qwen3.8-27B FP8 on NVIDIA H200; vLLM 0.34.0 and SGLang 0.5.20; 23 Nov 2026 | **Withdrawn** and re-measured |
+| A September screen of one speculation setting, on synthetic prompts that repeat one sentence, is withdrawn. Re-run on real text with three fresh servers per setup, the same change ranged from 22% slower to 68% faster, and the publisher's documented setup was faster than September's in every case. ([receipt](docs/testing/qwen38-27b-fp8-h200-rerun-2026-11-23.md)) | Qwen3.8-27B FP8 on NVIDIA H200; vLLM 0.34.0 and SGLang 0.5.20; 23 Nov 2026 | **Withdrawn** and re-measured |
 
 What the trained-draft result does and doesn't cover:
 - Each speedup is the smaller of two H100s' measurements, each beyond a measured noise floor under
@@ -146,24 +172,49 @@ dials out only, and keeps prompts and answers in your network
 
 ## Install
 
-Install the `v2.2.0` CLI with Homebrew, or the SDKs from the release:
+Install the `v2.3.1` CLI with Homebrew, or the SDKs from the release:
 
 ```bash
 brew install infercrane/tap/infercrane
-python -m pip install \
-  'https://github.com/infercrane/infercrane/releases/download/v2.2.0/infercrane-2.2.0-py3-none-any.whl'
-npm install '@infercrane/sdk@2.2.0'
+python3 -m venv .venv
+.venv/bin/python -m pip install \
+  'https://github.com/infercrane/infercrane/releases/download/v2.3.1/infercrane-2.3.1-py3-none-any.whl'
+npm install '@infercrane/sdk@2.3.1'
 ```
 
+The Python SDK goes into a virtual environment: macOS has no `python` command, and Homebrew's
+`python3` refuses `pip install` outside one. Run your code with `.venv/bin/python`, or
+`source .venv/bin/activate` first.
+
+Then sign in. With nothing configured, `infercrane login` uses the hosted service,
+`https://api.infercrane.com`, and you approve the sign-in at
+[console.infercrane.com](https://console.infercrane.com):
+
+```bash
+infercrane login
+infercrane doctor
+```
+
+The SDKs read the control plane from `INFERCRANE_URL`. Set it with a key from the dashboard
+(Settings → Keys):
+
+```bash
+export INFERCRANE_URL=https://api.infercrane.com
+export INFERCRANE_API_KEY=YOUR_CONTROL_API_KEY
+```
+
+For your own control plane, use `infercrane login --url https://YOUR_CONTROL_PLANE` and set
+`INFERCRANE_URL` to that address. See [Sign in the CLI](docs/features/cli-login.mdx).
+
 Release archives and Terraform provider binaries are on the
-[`v2.2.0` release](https://github.com/infercrane/infercrane/releases/tag/v2.2.0). Other interfaces:
+[`v2.3.1` release](https://github.com/infercrane/infercrane/releases/tag/v2.3.1). Other interfaces:
 the control API, a [GitHub Action](docs/integrations/github-actions.mdx), a
 [Terraform provider](docs/integrations/terraform.mdx), and a read-only [MCP server](docs/integrations/mcp.mdx).
 `main` holds work for the next release; the hosted documentation follows `main`.
 
 ## Status
 
-`v2.2.0` is the current stable release. Every model, engine, GPU and provider combination has its own
+`v2.3.1` is the current stable release. Every model, engine, GPU and provider combination has its own
 qualification state, and absence from the evidence means unqualified, not incompatible:
 
 - Local race, PostgreSQL, fault-injection, Docker, Kind, KWOK, package, migration, security, and

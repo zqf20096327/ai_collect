@@ -48,7 +48,7 @@ Download the latest zip from the [releases page](https://github.com/sheldonrrr/a
 - **KoboldCpp** — https://github.com/LostRuins/koboldcpp (local)
 - **Custom (OpenAI Compatible)** — any Chat Completions API (`/chat/completions`)
 
-**Nvidia AI (Free)** and **Nvidia AI** are separate providers. The free one needs no signup. Default model: `nvidia/nemotron-3.5-lightning-30b-a3b`. Your own key talks to Nvidia directly (`https://integrate.api.nvidia.com/v1`). Default model: `nvidia/nemotron-3-nano-30b-a3b`.
+**Nvidia AI (Free)** and **Nvidia AI** are separate providers. The free one needs no signup. Default model: `nvidia/nemotron-3.5-lightning-30b-a3b`. Your own key talks to Nvidia directly (`https://integrate.api.nvidia.com/v1`) and uses the same default model.
 
 ## Configure an AI
 

@@ -825,6 +825,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [Multimodal AI](https://outcomeschool.com/blog/multimodal-ai)
 - How do vision-language models process images?
   - Answer: [Multimodal AI](https://outcomeschool.com/blog/multimodal-ai) and [How does a Vision-Language Model (VLM) work?](https://outcomeschool.com/blog/vision-language-model-vlm)
+- How do LLMs process audio or speech input?
+  - Answer: [How does an LLM learn to understand speech with an audio encoder and adapter?](https://outcomeschool.com/blog/audio-encoder-and-adapter)
 - How do Image Embeddings work?
   - Answer: [How do Image Embeddings work?](https://outcomeschool.com/blog/how-do-image-embeddings-work)
 - How does CLIP work, and why is it important for multi-modal AI?
@@ -904,6 +906,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What are the latency and cost considerations for multi-modal AI in production?
 - How do you handle multi-modal content moderation?
 - What is text-to-video generation, and what are the current state-of-the-art approaches?
+  - Answer: [How does text-to-video generation work?](https://outcomeschool.com/blog/text-to-video-generation)
 - Explain Multimodal Fusion Techniques: Early Fusion vs Late Fusion.
 - Your vision-language model generates factually incorrect image descriptions. How do you fix it?
 - Your VLM answers single-image questions but fails on multi-page documents. How do you fix it?

@@ -86,7 +86,7 @@ Requires .NET 8 or later (the package targets net8.0 and net10.0).
 dotnet add package Topwater --prerelease
 ```
 
-This installs `0.1.0-preview.8`; [CHANGELOG.md](CHANGELOG.md) says what changed.
+This installs `0.1.0-preview.10`; [CHANGELOG.md](CHANGELOG.md) says what changed.
 
 ```csharp
 using Topwater;
@@ -231,12 +231,12 @@ Adapters do this wiring for common agent frameworks:
 
 | | Frameworks | How |
 |---|---|---|
-| **.NET** | Microsoft Agent Framework | The framework's own shell tool and file tools over `TopwaterShellExecutor` and `TopwaterFileStore` from the `Topwater.Agents` package (experimental), or `shell.AsAIFunction()` below. [Details](docs/integrations.md#microsoft-agent-framework) |
+| **.NET** | Microsoft Agent Framework | The framework's own shell tool and file tools over `TopwaterShellExecutor` and `TopwaterFileStore` from the `Topwater.Agents` package (experimental), or `shell.AsAIFunction()` below. Agent Skills scripts run in the shell through `TopwaterSkillScriptRunner` ([Agent Skills](docs/agent-skills.md)). [Details](docs/integrations.md#microsoft-agent-framework) |
 | **.NET** | Microsoft.Extensions.AI, Semantic Kernel, the OpenAI and Anthropic SDKs | `shell.AsAIFunction()` from the `Topwater.AI` package. [Details](docs/integrations.md#microsoftextensionsai) |
 | **Python** | LangChain and LangGraph, LlamaIndex, OpenAI Agents SDK, Claude Agent SDK, Pydantic AI, CrewAI, smolagents, Google ADK | `bash_tool(shell)` from `topwater.integrations.<framework>`. [Details](python/README.md#agent-frameworks) |
 | **TypeScript** | Vercel AI SDK, OpenAI Agents, LangChain.js and LangGraph.js, Mastra, Claude Agent SDK | `bashTool(shell)` from `topwater/<framework>`. [Details](typescript/README.md#agent-frameworks) |
 | **Any MCP client** | Claude Desktop, Claude Code, Cursor, VS Code | [`topwater mcp`](docs/cli.md#mcp-server), no code |
-| **MCP over HTTP** | Copilot Studio, hosted agents, a team's shared endpoint | `AddTopwaterMcpServer()` from `Topwater.Mcp.Server` (experimental, not yet on NuGet): one machine per caller. [Details](docs/mcp-server.md) |
+| **MCP over HTTP** | hosted agents, a team's shared endpoint; Copilot Studio is a target but not tried yet | `AddTopwaterMcpServer()` from `Topwater.Mcp.Server` (experimental): one machine per caller. [Details](docs/mcp-server.md) |
 
 The Claude Agent SDK ships Claude Code's own tools, and its `Bash` runs on your computer. Use `bash_options(shell)`
 (Python) or `bashOptions(shell)` (TypeScript): they return options whose only tool is the Topwater shell, with the
@@ -393,9 +393,9 @@ TypeScript packages are frozen at their current features and still get fixes. [C
 
 | | Where | State |
 |---|---|---|
-| **.NET** | NuGet: [Topwater](https://www.nuget.org/packages/Topwater), [Topwater.Mcp](https://www.nuget.org/packages/Topwater.Mcp), [Topwater.AI](https://www.nuget.org/packages/Topwater.AI), [Topwater.Agents](https://www.nuget.org/packages/Topwater.Agents), [Topwater.Containers](https://www.nuget.org/packages/Topwater.Containers), [Topwater.Replay](https://www.nuget.org/packages/Topwater.Replay), [Topwater.Cli](https://www.nuget.org/packages/Topwater.Cli) | `0.1.0-preview.8` |
-| **Python** | PyPI: [topwater](https://pypi.org/project/topwater/) | `0.1.0a8` (`pip install --pre topwater`) |
-| **TypeScript** | npm: [topwater](https://www.npmjs.com/package/topwater) | `0.1.0-preview.8` (`npm install topwater@next`) |
+| **.NET** | NuGet: [Topwater](https://www.nuget.org/packages/Topwater), [Topwater.Mcp](https://www.nuget.org/packages/Topwater.Mcp), [Topwater.AI](https://www.nuget.org/packages/Topwater.AI), [Topwater.Agents](https://www.nuget.org/packages/Topwater.Agents), [Topwater.Containers](https://www.nuget.org/packages/Topwater.Containers), [Topwater.Replay](https://www.nuget.org/packages/Topwater.Replay), [Topwater.Cli](https://www.nuget.org/packages/Topwater.Cli), [Topwater.Mcp.Server](https://www.nuget.org/packages/Topwater.Mcp.Server), [Topwater.Python](https://www.nuget.org/packages/Topwater.Python), [Topwater.Sqlite](https://www.nuget.org/packages/Topwater.Sqlite), [Topwater.PowerShell](https://www.nuget.org/packages/Topwater.PowerShell) | `0.1.0-preview.10` |
+| **Python** | PyPI: [topwater](https://pypi.org/project/topwater/) | `0.1.0a10` (`pip install --pre topwater`) |
+| **TypeScript** | npm: [topwater](https://www.npmjs.com/package/topwater) | `0.1.0-preview.10` (`npm install topwater@next`) |
 | **Browser** | [demo](https://gr-ant.github.io/Topwater/), [`typescript/`](typescript/README.md#in-the-browser) | the TypeScript build in a Web Worker |
 
 The `bc` calculator is in .NET only, and the tables above show what Python and TypeScript do not have yet.
@@ -404,10 +404,11 @@ The `bc` calculator is in .NET only, and the tables above show what Python and T
 
 - [docs/](docs/README.md): [the machine](docs/machine.md), [your programs](docs/programs.md),
   [web access](docs/web.md), [mounted sources](docs/mounts.md), [a web page as files](docs/browser.md),
-  [connecting to a model](docs/integrations.md),
+  [connecting to a model](docs/integrations.md), [Python in the machine](docs/python.md),
   [command line and MCP server](docs/cli.md), [HTTP MCP server](docs/mcp-server.md),
   [snapshots and recordings](docs/snapshots-and-recordings.md),
-  [containers](docs/containers.md), [audit trail](docs/audit.md) and [limits and safety](docs/limits.md). Samples use the .NET API.
+  [containers](docs/containers.md), [audit trail](docs/audit.md), [output overflow](docs/output-overflow.md) and
+  [limits and safety](docs/limits.md). Samples use the .NET API.
 - [Python](python/README.md) and [TypeScript](typescript/README.md): each package's API, its framework adapters and
   where it differs.
 - [Command spec](spec/README.md) and [shared test corpus](tests/corpus/README.md): the one list of commands,
@@ -431,6 +432,9 @@ Without `URL`, WebShell listens on all network interfaces.
 | `examples/OfficeAgent` | an agent that writes a Word document with the real OfficeCLI | a Gemini API key |
 | `examples/DuckDbAgent` | an agent that answers questions over CSV files with the real DuckDB | a Gemini API key |
 | `examples/AgentFrameworkAgent` | the shell in a Microsoft Agent Framework agent | `OPENAI_API_KEY` |
+| `examples/AgentSkills` | an Agent Framework agent whose Agent Skills scripts run in the shell (`TopwaterSkillScriptRunner`) | nothing (runs a script directly); `OPENAI_API_KEY` for an agent |
+| `examples/Python` | `python3` in the machine: a CSV turned into JSON, and what the program can't reach (`Topwater.Python`) | nothing |
+| `examples/SessionMachines` | one machine per Agent Framework session, back after the session is serialized and deserialized (`TopwaterSessionMachines`) | nothing (a scripted model) |
 | [`examples/AspireAgent`](examples/AspireAgent/README.md) | an Agent Framework agent on `TopwaterShellExecutor`, its spans and metrics in the Aspire dashboard | nothing (a scripted model); `OPENAI_API_KEY` for a real one |
 | `examples/BrowserMount` | a live website mounted at `/web`, driven by a bash script or a model | Chromium (installed on first run); an OpenRouter API key for a model |
 | `examples/Harness` | six everyday tasks under different wordings of the tool description | a Gemini or OpenRouter API key |

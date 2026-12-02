@@ -448,7 +448,8 @@ Options:
 
 - `--cc`: Explicit C compiler command for building the testbench binary.
 - `--sanitize`: Enable sanitizer instrumentation when compiling the verification binary (`-fsanitize=address,undefined`). If `EMX_ENABLE_SANITIZE` is set, it overrides this flag.
-- `--per-node-accuracy`: Also compare intermediate tensor outputs and print max error per node.
+- `--per-node-accuracy`: Also compare intermediate tensor outputs and print max error per node. Failing rounding-sensitive nodes (quantization, rounding, comparisons) are listed separately: there a small input difference can change the result.
+- `--verification global|segmented|local`: `global` (default) compares the model outputs with the reference runtime. `segmented` runs the model in ONNX Runtime but takes the generated code's values at the outputs of rounding-sensitive nodes (e.g. `DynamicQuantizeLinear`), so a rounding that flips does not travel on; it compares the inputs of these nodes and the model outputs, and checks each such node on its own. `local` runs every node on its own in ONNX Runtime, fed with the values the generated code computed for its inputs, and compares only that node's outputs. A difference from earlier nodes does not count again, so an int8 rounding that flips early (common in quantized language models) no longer fails the whole model; an integer off by one at a rounding-sensitive node counts as a tie, and a float `MatMul` within the error bound of its sums as a different accumulation order. When a `global` comparison fails, verify names the rounding-sensitive nodes in front of the worst output. See [`docs/verification.md`](docs/verification.md).
 - `--test-data-dir`: Seed verification inputs from `input_*.pb` files instead of generating random testbench inputs.
 - `--test-data-inputs-only`: Read only `input_*.pb` from `--test-data-dir` and still compare outputs against the selected runtime.
 - `--max-ulp`: Maximum allowed ULP distance for floating outputs (default: `100`).
@@ -470,14 +471,17 @@ How verification works:
 3. **Run runtime backend**: the JSON inputs from the testbench are fed to the
    selected runtime (`onnxruntime` or `onnx-reference`) using the same model.
    The compiler no longer ships a Python runtime evaluator.
-4. **Compare outputs**: floating outputs are compared by maximum ULP distance.
+4. **Compare outputs**: `float16`, `bfloat16`, `float32` and `float64` outputs
+   are compared by maximum ULP distance in their own type.
    Floating-point verification first ignores very small differences up to
    **--atol-eps × [machine epsilon](https://en.wikipedia.org/wiki/Machine_epsilon) of
    the evaluated floating-point type**, treating such values as equal. For
    values with a larger absolute difference, the ULP distance is computed, and
-   the maximum ULP distance is reported; non-floating outputs must match
-   exactly.
+   the maximum ULP distance is reported; other outputs (including float8/float4)
+   must match exactly.
    Missing outputs or mismatches are treated as failures.
+   The modes, `--per-node-accuracy` and the rounding-sensitive operators are
+   described in [`docs/verification.md`](docs/verification.md).
 5. **ORT unsupported models**: when using `onnxruntime`, if ORT reports
    `NOT_IMPLEMENTED`, verification is skipped with a warning (exit code 0).
 

@@ -11,6 +11,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/gemron/Termexo/actions/workflows/release.yml"><img alt="Release build status" src="https://github.com/gemron/Termexo/actions/workflows/release.yml/badge.svg?event=push"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/gemron/Termexo"></a>
   <a href="https://github.com/gemron/Termexo/releases/latest"><img alt="Latest stable release" src="https://img.shields.io/github/v/release/gemron/Termexo?label=stable%20release&amp;color=58c7a0"></a>
   <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-0078D4?logo=windows">
   <img alt="macOS" src="https://img.shields.io/badge/platform-macOS-222222?logo=apple">
@@ -21,6 +23,9 @@
 
 <p align="center">
   <a href="https://www.termexo.com">Website</a> ·
+  <a href="https://www.termexo.com/demo/">Try the live demo</a> ·
+  <a href="https://www.termexo.com/#demo-highlights">Feature demos</a> ·
+  <a href="./CONTRIBUTING.md">Contribute</a> ·
   <a href="https://github.com/gemron/Termexo/releases/latest">Download</a> ·
   <a href="https://www.npmjs.com/package/termexo">npm</a>
 </p>
@@ -33,6 +38,8 @@
   <img src="website/assets/agent-grok.svg" alt="Grok Build" title="Grok Build" width="26" height="26">
   <img src="website/assets/agent-pi.svg" alt="Pi Agent" title="Pi Agent" width="26" height="26">
 </p>
+
+In the [browser demo](https://www.termexo.com/demo/), click a sample terminal, type `help`, then try `git status`. Both commands use simulated output.
 
 **Use MCP to let AI operate Claude Code, Codex, OpenCode, Pi Agent, Grok Build, and Antigravity terminals.**
 
@@ -158,7 +165,7 @@ Keep the token private. Closing Termexo or stopping the PC ends the running proc
 
 ## Latest release
 
-**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. The [v0.18.7 release notes](docs/releases/v0.18.7.md) cover resumable Antigravity (`agy`) updates and the Windows post-update reopen fix.
+**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. The [v0.19.0 release notes](docs/releases/v0.19.0.md) cover four color themes, interface typography and per-session Antigravity status lines.
 [Full changelog](CHANGELOG.md).
 
 If Termexo helps your workflow, a **Star on this repository** helps other developers discover it.
@@ -510,6 +517,7 @@ identifiers still use a legacy name. This does not affect the Termexo product na
 | V0.18.4 | Linux terminal IME commit fix and headless `termexo --version` | Released |
 | V0.18.5 | First-click Codex session restore, persistent workspace tool switches, and the Windows HUD edge fix | Released |
 | V0.18.6 | Live agent install/update output, no automatic timeout, and manual stop & retry | Released |
+| V0.19.0 | Four color themes, interface typography and per-session Antigravity status lines | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
 | V0.18.7 | Resumable direct Antigravity (`agy`) downloads with live progress and Windows post-update reopen fix | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
 | V1.0 | Stability, security hardening, and recovery experience | Planned |
 
@@ -547,9 +555,7 @@ npm run capture:readme
 
 ## Contributing
 
-Use [Issues](https://github.com/gemron/Termexo/issues) to report bugs, discuss design
-decisions, or propose features. Before submitting code, make sure the change fits the
-current release scope and add tests for behavior changes.
+Start with the [contributor guide](CONTRIBUTING.md) for a browser-only setup, checks for each part of the project, and the pull request workflow. [Find an open good first issue](https://github.com/gemron/Termexo/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22).
 
 ## Code signing policy
 

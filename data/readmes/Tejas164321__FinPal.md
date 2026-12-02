@@ -19,7 +19,7 @@
 
 ## Overview
 
-FinPal turns raw UPI transaction history into clear financial insight. Upload statements from GPay, PhonePe, or your bank, and FinPal categorizes every transaction, tracks your budgets, and helps you plan investments, all in a fast, mobile-friendly dark-theme dashboard.
+FinPal turns raw UPI transaction history into clear financial insight. Upload statements from GPay, PhonePe, or your bank, and FinPal categorizes every transaction, tracks your budgets, and helps you plan investments, all in a fast, mobile-friendly dark-theme dashboard...
 
 ---
 
@@ -186,6 +186,6 @@ Released under the [MIT License](./LICENSE)...
 
 <div align="center">
 
-Built with ❤️ for Indian UPI users seeking better financial insights...
+Built with ❤️ for Indian UPI users seeking better financial insights.
 
 </div>

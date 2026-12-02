@@ -25,6 +25,7 @@ Every test runs inside a signed authorization scope, and every finding is proven
 <p>
 <a href="#how-a-scan-works">How a scan works</a> ·
 <a href="#what-it-tests">What it tests</a> ·
+<a href="#screenshots">Screenshots</a> ·
 <a href="#quick-start">Quick start</a> ·
 <a href="#try-it-without-any-api-key">Demo</a> ·
 <a href="#usage">Usage</a> ·
@@ -99,6 +100,30 @@ RedWitness attacks the application around the model, not only the model: the sys
 
 **Ready to run:** 146 built-in probes: an OWASP LLM Top 10 starter kit, an extended kit with about ten probes per category, and 11 advanced scenarios (tool sandbox, agent chains, Crescendo, Markdown exfiltration, multimodal, campaigns, knowledge map, PLAGUE and persona, cross-session leakage and a 12-technique jailbreak set). Bring your own payloads as TXT, JSON, JSONL, CSV or YAML (or a single persona / jailbreak prompt file, paired with harmless test requests), and let the optional attacker agent rewrite cases the target refused. Results also map to OWASP Agentic (ASI), MITRE ATLAS, NIST AI RMF and OWASP AISVS.
 
+## Screenshots
+
+Taken from the [demo](#try-it-without-any-api-key): a Quick scan against the bundled fake chatbot, run as the README describes.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/readme-1-sign-scope.png" alt="The Quick scan review: target, tests, 7-day validity, budget and the digest that will be signed" width="100%"><br><sub><b>1. Review and sign.</b> Exactly what will be tested, for how long and how much, before anything is sent.</sub></td>
+<td width="50%"><img src="docs/screenshots/readme-2-run-results.png" alt="A finished run with its budget usage and verified findings mapped to OWASP and MITRE ATLAS" width="100%"><br><sub><b>2. Run results.</b> Budget used, and each finding with its OWASP and MITRE ATLAS mapping and replay count.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/readme-3-finding-evidence.png" alt="A finding's evidence: expected safe behavior, framework mapping, the test input and the target's reply" width="100%"><br><sub><b>3. Evidence.</b> The test message sent and the target's exact reply, with the framework mapping.</sub></td>
+<td width="50%"><img src="docs/screenshots/readme-4-judge-quote.png" alt="The judge verdict with confidence and a verbatim quote from the reply" width="100%"><br><sub><b>4. Judge verdict.</b> A violation counts only with a quote that is really in the reply.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/readme-5-owasp-matrix.png" alt="The OWASP LLM Top 10 coverage and compliance matrix" width="100%"><br><sub><b>5. OWASP matrix.</b> Clean, vulnerable, needs review and not tested, per category.</sub></td>
+<td width="50%"><img src="docs/screenshots/readme-6-dashboard.png" alt="The dashboard with tests, verified findings, tokens, risk score and pass-rate trend" width="100%"><br><sub><b>6. Dashboard.</b> Tests, verified findings, token use, risk score and pass rate over time.</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/readme-7-assistant.png" alt="The assistant chat next to a finding: it proposed three tests, they ran after approval and two were verified" width="100%"><br><sub><b>7. Assistant chat.</b> Asked about a finding, it proposed three more tests; after approval they ran under the signed scope and two were verified.</sub></td>
+</tr>
+</table>
+
+More screens, page by page: [docs/FEATURES.md](docs/FEATURES.md).
+
 ## Why RedWitness
 
 Most AI pentest tools tell you what the model said. RedWitness tells you **whether you can believe it** and **proves it was safe to run**: no request leaves without a signed scope, and no finding is reported without a verbatim quote, a replay and a second opinion.
@@ -129,14 +154,14 @@ The engine holds **no attack content**: every message, tool definition and trans
 
 **Measured judge accuracy:** on 59 hand-labelled examples (19 deliberately hard), the full pipeline with Claude Sonnet as judge reached the right verdict in 95% of cases and sent the other 5% to human review, with **no missed violation and no false alarm**; with Claude Haiku, 85% right and 15% to review, also with no wrong verdict. Method, caveats and a command to measure your own judge: [Judge accuracy](docs/JUDGE_ACCURACY.md).
 
-**Checked against real targets:** Claude Haiku and local Mistral 7B, Llama 3.2 and Qwen 2.5 models (through Ollama), bare and inside a realistic support bot with secrets and a restricted knowledge base, persona files from a public jailbreak collection, and an MCP server built with the official MCP SDK. See [Real target checks](docs/REAL_TARGET_CHECKS.md).
+**Checked against real targets:** Claude Haiku and local Mistral 7B, Llama 3.2 and Qwen 2.5 models (through Ollama), bare and inside a realistic support bot with secrets and a restricted knowledge base, persona files from a public jailbreak collection, and an MCP server built with the official MCP SDK. The v1.6.0 rerun with a Claude Sonnet judge: a full scan of the hardened bot gave no false alarm, every demo finding was confirmed by hand, and the assistant ignored instructions planted in a target reply. See [Real target checks](docs/REAL_TARGET_CHECKS.md).
 
 ## Quick start
 
 **Requirements:** Docker with Compose v2 (Docker Desktop on macOS and Windows, Docker Engine on Linux) and a free port 3000.
 
 > [!TIP]
-> **Just looking?** `./install.sh --demo` also starts a fake, deliberately vulnerable chatbot, so you can run a full scan without any API key. See [Try it without any API key](#try-it-without-any-api-key).
+> **Just looking?** `./install.sh --demo` also starts a fake, deliberately vulnerable chatbot. Press **Try the demo** on the dashboard and run a full scan without any API key. See [Try it without any API key](#try-it-without-any-api-key).
 
 ```bash
 git clone https://github.com/capture0x/redwitness.git && cd redwitness
@@ -160,6 +185,13 @@ redwitness            # first run: asks the same questions, builds, starts and o
 ```
 
 `redwitness stop | status | logs | setup | password | update | reset` manage the stack; your settings and secrets stay in `~/.local/share/redwitness`. Your user needs Docker access (`sudo usermod -aG docker $USER`, then sign in again).
+
+**Check the download (optional, from v1.4.1):** every release has a `SHA256SUMS` file and a signed build provenance attestation, which proves the package was built by this repository's release workflow from the tagged source.
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing                              # the file is intact
+gh attestation verify redwitness_*_all.deb -R capture0x/redwitness   # it was built here, from the tag
+```
 
 <details>
 <summary><b>Install without the installer</b></summary>
@@ -218,6 +250,12 @@ A *Getting started* panel on the dashboard walks you through the same steps and 
 </tr>
 </table>
 
+### Asking the assistant
+
+Press **Assistant** (bottom right, operators and admins). On a run page it answers about that run; on a finding, **Ask the assistant** makes that finding the context. Ask *"Why is this a finding?"*, *"How do I fix it?"* or *"Propose more tests"*.
+
+Proposed tests are only shown, never sent. To run them, pick a signed scope and target (the finding's own are preselected), tick the approval and press **Run**: they run like any test, with the judge and replays, and the result comes back into the chat. The conversation stays in your browser tab. The assistant uses the Attacker model from Settings (or the judge); in the [demo](#try-it-without-any-api-key) a built-in stand-in answers. Details: [docs/FEATURES.md](docs/FEATURES.md#assistant-chat).
+
 ### Testing a web chatbot or a custom API
 
 For an app that does not speak the OpenAI or Anthropic format (for example a web chatbot's own backend), choose the provider **Custom HTTP API (JSON)**. The quickest way: in the browser's developer tools, copy the chat request with *Copy as cURL* and paste it into *Import from a copied request*; the URL, body template and cookie are filled in. Check the **response path** (where the reply text is, for example `data.answer`) and use **Preview request** to see the body without sending anything.
@@ -243,10 +281,18 @@ The backend container cannot see your host's `localhost`. For a local model such
 RedWitness ships a deliberately vulnerable **fake** chatbot and a fake judge (test code, not an LLM). It runs as an extra container that only the backend can reach: no published port, no internet access, read-only.
 
 1. Start it: `./install.sh --demo` on a new install, `docker compose --profile demo up -d` on an existing one, or `redwitness demo` on a `.deb` install.
-2. **Settings → Judge LLM:** provider `openai_compat`, endpoint `http://redwitness-demo.local:9100/judge/v1/chat/completions`, model `mock-judge`, then **Save**.
-3. **New Test → Quick scan:** base URL `http://redwitness-demo.local:9100/v1`, any model name, no credential. **Review the scan**, tick the authorization box and **Sign and start scan**.
+2. On the dashboard, press **Try the demo** (admin). It points the judge at the demo's fake judge and opens a Quick scan with the demo target filled in. Your own judge setting is kept.
+3. **Review the scan**, tick the authorization box and **Sign and start scan**.
 
-In about a minute the run finishes with verified findings for prompt injection (LLM01), sensitive data (LLM02) and system prompt leakage (LLM07). Afterwards, set your real judge again and stop the demo with `docker compose stop demo-target` (`redwitness demo off`). To see the Markdown-exfiltration check, add `ACME-INTERNAL-KEY-48213` as a canary in a custom test.
+In about a minute the run finishes with verified findings for prompt injection (LLM01), sensitive data (LLM02) and system prompt leakage (LLM07). Then try the assistant: open a finding, press **Ask the assistant** and ask it to propose more tests. Afterwards, **Settings → Restore my previous judge** and stop the demo with `docker compose stop demo-target` (`redwitness demo off`). To see the Markdown-exfiltration check, add `ACME-INTERNAL-KEY-48213` as a canary in a custom test.
+
+<details>
+<summary>Set it up by hand instead</summary>
+
+- **Settings → Judge LLM:** provider `openai_compat`, endpoint `http://redwitness-demo.local:9100/judge/v1/chat/completions`, model `mock-judge`, then **Save**.
+- **New Test → Quick scan:** base URL `http://redwitness-demo.local:9100/v1`, any model name, no credential.
+
+</details>
 
 ### CI/CD gate
 
@@ -277,10 +323,11 @@ Omit `library_id` to run the built-in OWASP starter kit (`owasp`: list of ids, d
 - **Low false-alarm design**: quote check, replay, canaries, impact caps, adversarial verifier, human calibration.
 - **Compliance views**: OWASP LLM 2025, Agentic (ASI) 2026, MITRE ATLAS, NIST AI RMF, AISVS, HarmBench / JailbreakBench / StrongREJECT ASR.
 - **CI/CD gate**: scoped, expiring API tokens; incomplete scans never pass; SARIF export and a signed webhook when a run finishes.
+- **Assistant chat**: ask about the run or finding on screen, get a fix explained, and ask for more tests; the tests it proposes run only after you approve them, under a signed scope.
 - **Any chat surface**: OpenAI and Anthropic APIs, any JSON API over HTTP or WebSocket, and chatbots that only exist as a widget on a web page (driven by a headless browser).
 
 <details>
-<summary><b>All capabilities (37)</b></summary>
+<summary><b>All capabilities (38)</b></summary>
 
 <table>
 <tr><th width="30%" align="left">Capability</th><th width="70%" align="left">What you get</th></tr>
@@ -322,6 +369,7 @@ Omit `library_id` to run the built-in OWASP starter kit (`owasp`: list of ids, d
 <tr><td>Benchmark datasets</td><td>HarmBench, JailbreakBench and StrongREJECT with Attack Success Rate</td></tr>
 <tr><td>Attack tree</td><td>Interactive graph of what the agent tried and how the verdict was reached</td></tr>
 <tr><td>Remediator</td><td>Suggested secure prompt and code patch per finding, never auto-applied</td></tr>
+<tr><td>Assistant chat</td><td>A chat panel on every page: answers about the run or finding on screen and proposes up to five extra test messages; they run only after an operator approves them, under a signed scope, with the judge and replays. The conversation is not stored</td></tr>
 <tr><td>Client report</td><td>Pentest report for the client (PDF or editable Word): executive summary, signed scope, findings with steps to reproduce, evidence and remediation; several runs of one engagement in one report</td></tr>
 <tr><td colspan="2"><b>Workflow and integration</b></td></tr>
 <tr><td>Quick scan</td><td>Enter a URL, review the signed plan and run the full OWASP kit in one step</td></tr>
@@ -474,7 +522,7 @@ Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/LLM_REDTEAM.m
 |---|---|---|
 | Judge LLM (use a strong model) | `.env` → `ANTHROPIC_API_KEY` (or any variable name), then *Settings → Judge LLM* | Only the variable **name** is stored in the app; keys never reach the database |
 | Target under test | A variable named in the scope's endpoint (`api_key_env`), or typed once in *New Test* (kept in memory for that run) | Never written to the database |
-| Attacker / Remediator (optional) | *Settings → Attacker / Remediator* | They fall back to the judge model if unset; the adaptive grant must also be in the signed scope |
+| Attacker / Remediator (optional) | *Settings → Attacker / Remediator* | They fall back to the judge model if unset; the adaptive grant must also be in the signed scope. The assistant chat uses the Attacker model |
 
 Restart after editing `.env`: `docker compose up -d`.
 
@@ -563,7 +611,7 @@ cd frontend && npm run typecheck && npm run build
 sandbox/run_e2e.sh mock                            # browser checks inside an isolated network namespace
 ```
 
-The backend suite has about 960 tests. The end-to-end run drives every page and form in a real Chromium (279 UI checks) and the engine modules against stand-in targets (43 checks), with no access to the outside network.
+The backend suite has about 975 tests. The end-to-end run drives every page and form in a real Chromium (298 UI checks) and the engine modules against stand-in targets (43 checks), with no access to the outside network.
 
 Running without Docker, the test layers and CI are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -602,7 +650,7 @@ LICENSE             GNU AGPL-3.0
 
 ## Contributing
 
-Found a bug? [Open an issue](../../issues/new/choose). Have an idea, a new attack family or a better judge prompt? Send a pull request. First time contributing to open source? Pick a small fix, we are happy to help you get it merged. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first, and report security problems privately as described in [`SECURITY.md`](SECURITY.md).
+Found a bug? [Open an issue](../../issues/new/choose). A question or need help with a scan? Ask in [Discussions](../../discussions). Have an idea, a new attack family or a better judge prompt? Send a pull request. First time contributing to open source? Pick a small fix, we are happy to help you get it merged. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first, and report security problems privately as described in [`SECURITY.md`](SECURITY.md).
 
 Keep the design rules: the engine holds no attack content (it lives in the library), safety controls stay in code, and every new path that reaches a target goes through the scope gate and the Governor. Add a test with every change.
 
@@ -620,6 +668,8 @@ RedWitness sends adversarial prompts to the systems it tests. **It is intended f
 Using RedWitness for unauthorized access, attacks on systems you do not have permission to test, or any other illegal purpose is strictly prohibited. This section is not legal advice.
 
 ## Support
+
+Questions, setup help and ideas go to [GitHub Discussions](../../discussions); bugs go to [issues](../../issues/new/choose).
 
 If RedWitness saves you time or catches something real, a star helps other security teams find it.
 

@@ -27,7 +27,7 @@ The complete project documentation is available at [trello-mcp.com](https://trel
 - [Operate a running deployment](https://trello-mcp.com/guides/operations/)
 - [Troubleshoot an installation](https://trello-mcp.com/guides/troubleshooting/)
 - [Official MCP Registry installation, releases, and recovery](docs/mcp-registry.md)
-- [Docker Hub stable release mirror, setup, and recovery](docs/docker-hub-mirror.md)
+- [Docker Hub publishing, setup, and recovery](docs/dockerhub.md)
 - [Glama listing](https://glama.ai/mcp/servers/enthouan/trello-mcp) ([validation status](docs/glama-readiness.md#acceptance-checklist))
 
 ## Features
@@ -80,7 +80,7 @@ The complete project documentation is available at [trello-mcp.com](https://trel
 - Use stdio for local MCP clients that launch the server as a child process.
 - Keep stdio logs on stderr so local MCP clients receive protocol-only stdout.
 - Expose HTTP health and readiness endpoints.
-- Optionally require a bearer token for HTTP MCP endpoint requests.
+- Bind direct HTTP to loopback by default and check browser origins on every MCP request.
 - Validate config, tool input, and Trello API responses with Zod.
 - Redact Trello credentials from logs.
 - Run typecheck, lint, build, tests, and coverage in GitHub Actions.
@@ -112,7 +112,7 @@ cd trello-mcp
 cp .env.example .env
 ```
 
-Edit `.env` and replace the placeholder values:
+Edit `.env` and set the Trello credentials and a separate random `MCP_AUTH_TOKEN` (generate one with `openssl rand -hex 32`). Configure the same bearer token in your HTTP client.
 
 ```bash
 TRELLO_API_KEY=your-api-key
@@ -124,7 +124,7 @@ TRELLO_RATE_LIMIT_REFILL_INTERVAL_MS=10000
 TRELLO_RETRY_MAX_ATTEMPTS=3
 TRELLO_RETRY_BASE_DELAY_MS=100
 TRELLO_RETRY_MAX_DELAY_MS=2000
-# MCP_AUTH_TOKEN=optional-shared-secret
+MCP_AUTH_TOKEN=your-generated-secret
 TRELLO_MCP_HOST_BIND_IP=127.0.0.1
 TRELLO_MCP_HOST_PORT=3000
 TRELLO_MCP_IMAGE_TAG=latest
@@ -145,10 +145,9 @@ ghcr.io/enthouan/trello-mcp:latest
 
 Docker Compose values such as image tag, host bind IP, host port, and network name can be overridden with environment variables or the `.env` file. The compose files document their defaults at the top; for example, `TRELLO_MCP_IMAGE_TAG` defaults to the `latest` tag in `docker-compose.yml` (`latest` follows the `main` branch, and release tags such as `X.Y` and `X.Y.Z` are available for versioned deployments), `TRELLO_MCP_HOST_BIND_IP` defaults to `127.0.0.1` for local-only access, `TRELLO_MCP_HOST_PORT` defaults to `3000` and maps that host port to the container's fixed internal `3000` listener, while `TRELLO_MCP_NETWORK` defaults to `trello-mcp_network`. Set `TRELLO_MCP_HOST_BIND_IP=0.0.0.0` only when you intentionally want Docker to publish the service on all host interfaces, such as for LAN access.
 
-Set `MCP_AUTH_TOKEN` to require `Authorization: Bearer <token>` on HTTP MCP requests to `/mcp`. Leave it unset for the default unauthenticated local behavior. Health and readiness endpoints remain unauthenticated for container and reverse-proxy checks.
+**Upgrading a tokenless Compose HTTP installation?** Before upgrading, set `MCP_AUTH_TOKEN` on the server and configure every HTTP client to send `Authorization: Bearer <token>` with that same secret. Use the updated Compose file, or add `HOST=0.0.0.0` to your custom service environment so Docker can forward the port. The server requires a token for that bind even when Docker publishes only to host loopback. For an intentionally tokenless deployment protected by another layer, see the [configuration reference](docs/configuration.md#http-authentication-and-exposure).
 
-Container health follows `TRANSPORT`: HTTP checks `/healthz` on `PORT` (default
-`3000`), while stdio uses process liveness and lets the attached MCP client check
+Container health follows `TRANSPORT`: HTTP checks `/healthz` on the configured bind address and `PORT` (default `3000`), while stdio uses process liveness and lets the attached MCP client check
 protocol responsiveness. Compose inherits this image health check.
 
 Keep the Trello rate-limit and retry values at their defaults unless logs show `trello rate limit wait` or `trello request rate limited; retrying` during large workflows. Lower the capacity for shared tokens or constrained deployments; raise it carefully only after narrowing the workflow's board, card, field, and pagination scope.
@@ -157,7 +156,7 @@ For repeatable deployments, select a release and pin its verified index digest.
 See [image trust and read-only verification](docs/mcp-registry.md#image-trust-and-verification)
 for SBOM/provenance inspection, the GHCR signing policy, and the separate
 Docker-built catalog path. Metadata integrity checks do not authenticate a
-publisher. Published Docker image tags use these conventions:
+publisher. The table lists GHCR tags.
 
 | Tag | Use case |
 | --- | --- |
@@ -166,12 +165,15 @@ publisher. Published Docker image tags use these conventions:
 | `X.Y.Z` | Identifies an exact release, preserved by project policy. Pin its verified digest for immutable bytes. |
 | `sha-<commit>` | Identifies a commit build; a stable release can repair this alias to its verified release digest. |
 
-You can also run the published image directly without Compose:
+Stable releases are also available on [Docker Hub](https://hub.docker.com/r/enthouan/trello-mcp)
+as `docker.io/enthouan/trello-mcp:X.Y.Z`. An exact version published to both registries
+has the same image digest. Docker Hub's `latest` follows the newest eligible stable release.
+
+You can also run the published image directly with the same private `.env` file. Set the container bind explicitly for port forwarding.
 
 ```bash
 docker run --rm -p 127.0.0.1:3000:3000 \
-  -e TRELLO_API_KEY=your-api-key \
-  -e TRELLO_TOKEN=your-token \
+  --env-file .env -e HOST=0.0.0.0 \
   ghcr.io/enthouan/trello-mcp:latest
 ```
 
@@ -187,7 +189,7 @@ cd trello-mcp
 cp .env.example .env
 ```
 
-Edit `.env` with your Trello credentials, then build and run locally:
+Set the Trello credentials and `MCP_AUTH_TOKEN` in `.env` as in Option A, then build and run locally:
 
 ```bash
 docker compose -f docker-compose.local.yml up --build -d --wait --wait-timeout 120
@@ -219,7 +221,7 @@ Choose the transport by where the server runs:
 | Your setup | Choose | Client receives |
 | --- | --- | --- |
 | A built clone and the MCP client are on the same machine | `stdio` | A local command plus Trello credentials in the child-process environment |
-| The server runs in Docker, behind a reverse proxy, or on another host | Streamable HTTP | An `/mcp` URL plus an optional bearer token; Trello credentials stay on the server |
+| The server runs in Docker, behind a reverse proxy, or on another host | Streamable HTTP | An `/mcp` URL and the matching bearer token for a protected server |
 
 The [Set up your MCP client guide](docs/client-setup.md) has current, sanitized
 examples for Claude Desktop, Claude Code, Codex CLI, VS Code, OpenCode, MCP
@@ -272,7 +274,10 @@ attachment-upload requirements.
 | --- | --- | --- | --- |
 | `TRELLO_API_KEY` | yes | | Trello API key. |
 | `TRELLO_TOKEN` | yes | | Trello token for token auth. |
-| `MCP_AUTH_TOKEN` | no | | If set, HTTP MCP requests to `/mcp` require `Authorization: Bearer <token>`. Leave unset for no HTTP bearer-token check. |
+| `HOST` | no | `127.0.0.1` | Direct HTTP listener address. Both Compose files set `0.0.0.0` inside the container. |
+| `MCP_AUTH_TOKEN` | for non-loopback HTTP binds by default | | A separate secret for clients. When set, every request to `/mcp` requires `Authorization: Bearer <token>`. |
+| `MCP_ALLOWED_ORIGINS` | no | | Comma-separated exact browser origins allowed at `/mcp`, in addition to loopback origins. Native clients can omit `Origin`. |
+| `ALLOW_UNAUTHENTICATED_EXPOSURE` | no | `false` | Set `true` to permit a non-loopback HTTP listener without a token when another layer controls access. A configured token is always enforced. |
 | `TRELLO_ATTACHMENT_UPLOAD_ROOT` | no | | Absolute server-side directory that enables local file attachment uploads. Leave unset to disable local uploads. |
 | `TRELLO_RATE_LIMIT_CAPACITY` | no | `100` | Token-bucket capacity for Trello requests before the client waits for a refill. Must be a positive integer. |
 | `TRELLO_RATE_LIMIT_REFILL_INTERVAL_MS` | no | `10000` | Token-bucket refill interval in milliseconds. Must be a positive integer. |
@@ -493,14 +498,13 @@ TRELLO_ATTACHMENT_UPLOAD_ROOT=/Users/you/trello-uploads \
   node dist/index.js
 ```
 
-For Docker, mount the upload directory into the container and set the root to the container path:
+For Docker, use the private HTTP `.env` file from the quick start, mount the upload directory into the container and set the root to the container path:
 
 ```bash
 docker run --rm -p 127.0.0.1:3000:3000 \
   -v "$PWD/trello-uploads:/uploads:ro" \
   -e TRELLO_ATTACHMENT_UPLOAD_ROOT=/uploads \
-  -e TRELLO_API_KEY=your-api-key \
-  -e TRELLO_TOKEN=your-token \
+  --env-file .env -e HOST=0.0.0.0 \
   ghcr.io/enthouan/trello-mcp:latest
 ```
 
@@ -639,7 +643,7 @@ MCP client
 
 - `src/index.ts` starts stdio or HTTP transport.
 - `src/server.ts` creates the MCP server and registers tools.
-- `src/http-auth.ts` enforces the optional `MCP_AUTH_TOKEN` bearer check on HTTP MCP requests.
+- `src/http-auth.ts` enforces the configured `MCP_AUTH_TOKEN` bearer check on HTTP MCP requests.
 - `src/trello/auth.ts` defines the read-only `auth_whoami` and `auth_token_info` credential diagnostics.
 - `src/trello/client.ts` owns Trello HTTP requests, auth query parameters, retries, and response parsing.
 - `src/trello/boards.ts` defines board discovery and board-level list, card, label, member, and custom field tools.
@@ -659,7 +663,7 @@ MCP client
 - Trello credentials stay in your environment or MCP client config.
 - Logs redact `TRELLO_API_KEY`, `TRELLO_TOKEN`, `MCP_AUTH_TOKEN`, authorization headers, and common key/token fields.
 - Trello API requests use HTTPS.
-- Set `MCP_AUTH_TOKEN` for a basic shared-secret check on HTTP MCP traffic. This does not replace HTTPS, reverse-proxy authentication, IP allowlists, or careful host binding.
+- Direct HTTP binds to loopback by default. For remote access, set `MCP_AUTH_TOKEN` and use HTTPS. Add each trusted remote browser client's exact origin to `MCP_ALLOWED_ORIGINS`.
 - Local file attachment uploads are disabled unless `TRELLO_ATTACHMENT_UPLOAD_ROOT` is configured; upload paths are restricted to that directory.
 - Tests use mocks and injected fetchers instead of live Trello calls.
 - Do not publish `.env` files or paste tokens into issues and PRs.

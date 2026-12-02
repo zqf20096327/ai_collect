@@ -1,32 +1,21 @@
-<p align="center"><img src="docs/banner.svg" alt="AI Auto Resume" width="100%"></p>
+# AI 自动生成简历
 
-<h1 align="center">AI 自动生成简历</h1>
+把旧简历、项目笔记或几行个人情况放进文件夹，发一句话，就能拿到排好版的中文 PDF 简历和可编辑 TeX。默认一页 A4。
 
-手里有旧简历、项目笔记，或者几行个人情况，就能开始。把材料放进文件夹，发一句话，拿到排好版的 **PDF 简历和可编辑 TeX**。AI 会从零散记录里梳理你的分工，把具体做法和有依据的成果写进简历。
-
-**[开始使用](#开始使用)** · [打开样例 PDF](docs/preview.pdf) · [查看样例材料](examples/materials.md) · [English](docs/README.en.md)
-
-<p align="center">
-  <a href="https://github.com/Kidding-Ma/ai-auto-resume/actions/workflows/check.yml"><img src="https://github.com/Kidding-Ma/ai-auto-resume/actions/workflows/check.yml/badge.svg?branch=main" alt="项目检查"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-2563eb" alt="Code license: MIT"></a>
-</p>
-
-这份简历由 Codex 读取虚构材料后生成，库存导入的数据来自可复跑的模拟实验。[实测记录](docs/validation.md)
-
-[![用虚构材料生成的后端简历，包含库存导入和配送账单对账经历。](docs/preview.png)](docs/preview.pdf)
+**[开始使用](#开始使用)** · [看样例 PDF](docs/preview.pdf) · [下载 PDF](https://github.com/Kidding-Ma/ai-auto-resume/raw/refs/heads/main/docs/preview.pdf?download=1) · [对应材料](examples/materials.md) · [English](docs/README.en.md)
 
 ## 开始使用
 
-**1. 把现有材料放进 AI 助手打开的文件夹。** 旧简历、项目笔记、代码和招聘要求都可以直接放。第一次写简历，就在 `个人情况.txt` 里写几行教育、做过的事、本人负责的部分和用过的技能。有多少写多少。
-
-**2. 复制这句话发给 AI。**
+用 **VS Code + Codex** 打开材料所在的文件夹，复制下面这句话。手边没有文档，就在 `个人情况.txt` 里写几行教育经历、做过的事和自己负责的部分。
 
 ```text
 按 https://github.com/Kidding-Ma/ai-auto-resume 的最新 AGENTS.md，用当前文件夹的材料生成排版好的 PDF 简历和可编辑 TeX。
 ```
 
-推荐 **VS Code + Codex**。OpenCode + DeepSeek、DeepSeek Harness 或其他能读写本地文件、运行命令的助手也可以。已有 XeLaTeX、编辑器和插件直接用，缺哪项再补。[使用帮助](docs/help.md)
+[![用虚构材料生成的单页后端简历，点击查看 PDF。](docs/preview.png)](docs/preview.pdf)
 
-打开原文件夹 `output/` 里的成品，投递前核对事实和联系方式。项目脚本只在本地运行，云端 AI 读取材料时由所用服务处理。
+虚构的实习笔记里有一句“原型起初逐条查商品是否存在”。成稿用实验结果说明了这个改动。在本地 SQLite 内存库导入同一批 10,000 条合成记录，每 500 行查一次，商品表查询从 10,000 次降到 20 次，两版最终库存逐条一致。[样例 TeX](templates/resume.tex) · [复跑这项实验](examples/check_inventory.py)
 
-[模板与写作参考](THIRD_PARTY_NOTICES.md) · [验证记录](docs/validation.md) · [反馈问题](https://github.com/Kidding-Ma/ai-auto-resume/issues/new/choose)
+成品在原文件夹的 `output/` 里，投递前核对联系方式和经历。有想投的岗位，可以把招聘要求和材料放在一起。想要英文简历，在提示词里说明即可。OpenCode + DeepSeek、DeepSeek Harness 等能读写文件、运行命令的助手也可以使用。
+
+已有 XeLaTeX 可以直接用。脚本在本机运行，云端助手读到的材料由所选服务处理。[使用帮助](docs/help.md) · [验证记录](docs/validation.md) · [模板来源](THIRD_PARTY_NOTICES.md) · [反馈问题](https://github.com/Kidding-Ma/ai-auto-resume/issues/new/choose)

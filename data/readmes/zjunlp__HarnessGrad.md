@@ -4,9 +4,9 @@
 
 <h1 align="center">HarnessGrad: Harness as A Continual Learner</h1>
 
-<p align="center"><strong>Build agent harnesses that improve with feedback.</strong><br>Run reproducible experiments, build for a new domain, or turn corrections into changes to your own harness.</p>
+<p align="center"><strong>Run experiments and customize agent harnesses.</strong><br>Compare harness changes on benchmarks. Build a harness for your domain and refine it from feedback during use.</p>
 
-<p align="center">🧭 <a href="#table-of-contents">Contents</a> · 🧪 <a href="#run-experiments">Experiments</a> · 🛠️ <a href="#customize-harness">Customize</a> · 🌱 <a href="#evolve-personal-harness">Evolve</a> · 📚 <a href="docs/README.md">Docs</a> · 💬 <a href="https://github.com/Xubqpanda/HarnessGrad-Community">Community</a> · 📖 <a href="#citation">Citation</a></p>
+<p align="center">🧭 <a href="#table-of-contents">Contents</a> · 🧪 <a href="#run-experiments">Experiments</a> · 🛠️ <a href="#customize-harness">Customize</a> · 📚 <a href="docs/README.md">Docs</a> · 💬 <a href="https://github.com/Xubqpanda/HarnessGrad-Community">Community</a> · 📖 <a href="#citation">Citation</a></p>
 
 <p align="center">
   <a href="https://github.com/zjunlp/HarnessGrad/actions/workflows/quality.yml"><img src="https://github.com/zjunlp/HarnessGrad/actions/workflows/quality.yml/badge.svg" alt="Quality checks"></a>
@@ -28,23 +28,17 @@
 
 <table>
   <tr>
-    <td align="center" width="33%">
+    <td align="center" width="50%">
       <a href="#run-experiments"><img src=".github/assets/showcase/experiments-preview.png" alt="ScienceWorld experiment curve" width="245"></a>
       <br><strong>🧪 Run experiments</strong>
       <br>Follow how a harness changes across rounds.
       <br><a href="#run-experiments">Open experiments →</a>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="50%">
       <a href="#customize-harness"><img src=".github/assets/showcase/ocean-preview.png" alt="Ocean Harness showing research evidence" width="245"></a>
       <br><strong>🛠️ Customize a harness</strong>
-      <br>See a domain harness collect evidence and answer.
-      <br><a href="#customize-harness">Open customization →</a>
-    </td>
-    <td align="center" width="33%">
-      <a href="#evolve-personal-harness"><img src=".github/assets/showcase/xiaolv-preview.png" alt="Xiao Lü desktop assistant alongside a chat" width="245"></a>
-      <br><strong>🌱 Evolve your harness</strong>
-      <br>Turn a correction into a proposed change.
-      <br><a href="#evolve-personal-harness">Open personal evolution →</a>
+      <br>Build for a domain or refine a harness from session feedback.
+      <br><a href="#domain-customization">Domain customization</a> · <a href="#test-time-evolving">Test-time evolving</a>
     </td>
   </tr>
 </table>
@@ -58,12 +52,11 @@
   - [Experiment integrations](#what-you-can-run) · [Where to start](#where-to-start)
   - [Execution and comparison](#why-one-command-is-enough) · [Installation](#installation)
   - [Dataset storage](#dataset-storage)
-  - [Experiment workbench](#the-workbench) · [Contributors](#contributors)
+  - [Experiment workbench](#the-workbench)
 - [🛠️ Customize a harness](#customize-harness)
-  - [Installation](#customize-installation) · [Quick start](#customize-quick-start)
-  - [Customization workbench](#customize-workbench)
-- [🌱 Evolve your personal harness](#evolve-personal-harness)
-  - [Installation](#personal-installation) · [Quick start](#personal-quick-start)
+  - [Domain customization](#domain-customization) · [Installation](#customize-installation) · [Quick start](#customize-quick-start)
+  - [From a benchmark harness to an interactive agent](#interactive-agent) · [Customization workbench](#customize-workbench)
+  - [Test-time evolving](#test-time-evolving) · [Start the local workspace](#personal-quick-start)
 - [💬 Community](https://github.com/Xubqpanda/HarnessGrad-Community)
 - [📚 Documentation](docs/README.md)
 - [📖 Citation](#citation)
@@ -78,7 +71,7 @@
 
 <a id="run-experiments"></a>
 
-Track how a harness performs as an improvement method edits it over successive rounds. The charts below show runs on three benchmarks.
+Track how a harness performs as an improvement method edits it over successive rounds. Click a chart to enlarge it.
 
 <table>
   <tr>
@@ -91,9 +84,17 @@ Track how a harness performs as an improvement method edits it over successive r
     <td><a href=".github/assets/showcase/appworld-panel-1.png"><img src=".github/assets/showcase/appworld-panel-1.png" width="266" alt="appworld panel-1 curve"></a><br><a href=".github/assets/showcase/appworld-panel-2.png"><img src=".github/assets/showcase/appworld-panel-2.png" width="266" alt="appworld panel-2 curve"></a></td>
     <td><a href=".github/assets/showcase/scienceworld-training.png"><img src=".github/assets/showcase/scienceworld-training.png" width="266" alt="scienceworld training curve"></a><br><a href=".github/assets/showcase/scienceworld-validation.png"><img src=".github/assets/showcase/scienceworld-validation.png" width="266" alt="scienceworld validation curve"></a></td>
   </tr>
+  <tr>
+    <th><a href="https://huggingface.co/datasets/Xubqpanda/HarnessGrad/tree/4e9389a984d2b562040cc3742ca1983d89c9fdb1/Experiments/PersonaMem-v2/qwen3.5-9b_loop/dsh-deepseek-v4.1-flash-1017">PersonaMem-v2</a></th>
+    <th><a href="https://huggingface.co/datasets/Xubqpanda/HarnessGrad/tree/d9154a52ec054adf48fd0dbb202d78510e36bb14/Experiments/WTM-Bench/qwen3.5-9b_loop/dsh-deepseek-v4.1-flash-1017">WTM-Bench</a></th>
+    <th><a href="https://huggingface.co/datasets/Xubqpanda/HarnessGrad/tree/66150a0cc31e3ba46bf19e3405f67ce2643d7d69/Experiments/RoboCasa365/qwen3.5-9b_loop/dsh-deepseek-v4.1-flash-1017">RoboCasa365</a></th>
+  </tr>
+  <tr>
+    <td><a href=".github/assets/showcase/personamem-v2-training.png"><img src=".github/assets/showcase/personamem-v2-training.png" width="266" alt="PersonaMem-v2 training question accuracy by round"></a><br><a href=".github/assets/showcase/personamem-v2-validation.png"><img src=".github/assets/showcase/personamem-v2-validation.png" width="266" alt="PersonaMem-v2 validation question accuracy by round"></a></td>
+    <td><a href=".github/assets/showcase/wtm-bench-training.png"><img src=".github/assets/showcase/wtm-bench-training.png" width="266" alt="WTM-Bench training mean workbook score by round"></a><br><a href=".github/assets/showcase/wtm-bench-validation.png"><img src=".github/assets/showcase/wtm-bench-validation.png" width="266" alt="WTM-Bench validation mean workbook score by round"></a></td>
+    <td><a href=".github/assets/showcase/robocasa365-training.png"><img src=".github/assets/showcase/robocasa365-training.png" width="266" alt="RoboCasa365 training task success rate by round"></a><br><a href=".github/assets/showcase/robocasa365-validation.png"><img src=".github/assets/showcase/robocasa365-validation.png" width="266" alt="RoboCasa365 validation task success rate by round"></a></td>
+  </tr>
 </table>
-
-[PersonaMem-v2 training results](https://huggingface.co/datasets/Xubqpanda/HarnessGrad/tree/main/Experiments/PersonaMem-v2/qwen3.5-9b_loop/dsh-deepseek-v4.1-flash-1017) include H0–R20 curves and text-free task traces for seven methods.
 
 <a id="quick-start"></a>
 
@@ -113,10 +114,6 @@ Open `runs/gsm8k-dgm-study/end-summary.md` to compare the two rounds. For a repe
 
 <p align="center"><img src=".github/assets/learning-loop.svg" width="720" alt="Learning loop: tasks lead to feedback, editing the harness and evaluation, which returns to tasks."></p>
 
-**PTC-Bench** covers single-turn tool use, recovery from scheduled API failures, and follow-up requests over shared simulated state. The [adapter guide](data/datasets/ptc_bench/README.md) covers preparation and the [80/80/80 research split](experiments/splits/ptc-bench/README.md) defines checkpoint selection and held-out evaluation.
-
-**WTM-Bench** evaluates spreadsheet editing across three levels of instruction specificity. The [100/100/100 research split](experiments/splits/wtm-bench/README.md) uses 300 distinct tasks and keeps related workbooks together. See the [adapter guide](data/datasets/wtm_bench/README.md) for preparation and the curated evaluation.
-
 <a id="what-you-can-run"></a>
 
 ### 🧩 Experiment integrations
@@ -133,9 +130,9 @@ The table records the inventory at this README revision; the benchmark row is ch
 
 | axis | what ships | where |
 | --- | --- | --- |
-| **harnesses** | 9: `loop`, `loop-vision`, `codex`, `opencode`, `deepseek-harness`, `openclaw`, `miniagent`, `miniswe`, `oracle` | `base_harness/<name>/` |
-| **RSI methods** | 19: `dgm`, `rrsi`, `adas`, `ahe`, `ace`, `skillopt`, `evoprompt`, `evo_harness`, `opro`, `tthe`, `dream_rsi`, `sica_ci`, `gepa`, `darwinx`, `arbor`, `hyperagents`, `meta_harness`, `harnessx`, `modular_rsi` | `experiments/method-<name>.json` |
-| **benchmarks** | 59 declared adapters; preparation and runtime prerequisites vary — every one listed: `agentdojo`, `aime`, `alfworld`, `appworld`, `authored_example_fix_bug`, `bbeh`, `bfcl_v3`, `bird_minidev`, `browsecomp`, `chessbench_puzzles`, `cooperbench`, `costbench`, `costbench_dynamic`, `deepsearchqa`, `deepswe`, `ds1000`, `fever`, `gaia`, `gsm8k`, `harvey_lab`, `hle`, `hotpotqa`, `jericho`, `jobbench`, `kumo`, `livecodebench`, `livemathbench`, `locomo`, `math`, `math500`, `memoryagentbench`, `musique`, `nq`, `officeqa_pro`, `personamem_v2`, `physicsquestions`, `ptc_bench`, `reasoning_gym`, `robocasa365`, `scienceworld`, `searchqa`, `sportsunderstanding`, `spreadsheetbench`, `spreadsheetbench2`, `strategyqa`, `strongreject`, `supergpqa`, `swe_bench`, `swe_bench_pro`, `tau2_bench`, `tau3_bench`, `tau_bench`, `terminal_bench`, `travelplanner`, `triviaqa`, `twowikimultihopqa`, `widesearch`, `workbench`, `wtm_bench` | `data/datasets/`, detail in [`DATASETS.md`](DATASETS.md) |
+| **harnesses** | 11: `loop`, `codex`, `opencode`, `deepseek-harness`, `openclaw`, `claude-code`, `pi`, `oh-my-pi`, `hermes-agent`, `miniswe`, `oracle` | `base_harness/<name>/` |
+| **RSI methods** | 9: `dgm`, `rrsi`, `ahe`, `tthe`, `dream_rsi`, `sica_ci`, `hyperagents`, `meta_harness`, `harnessx` | `experiments/method-<name>.json` |
+| **benchmarks** | 43 declared adapters; preparation and runtime prerequisites vary — every one listed: `agentdojo`, `aime`, `alfworld`, `appworld`, `authored_example_fix_bug`, `bfcl_v3`, `bird_minidev`, `chessbench_puzzles`, `cooperbench`, `costbench`, `costbench_dynamic`, `deepswe`, `ds1000`, `fever`, `gaia`, `gsm8k`, `hotpotqa`, `jericho`, `jobbench`, `kumo`, `livecodebench`, `locomo`, `memoryagentbench`, `musique`, `personamem_v2`, `physicsquestions`, `ptc_bench`, `reasoning_gym`, `robocasa365`, `scienceworld`, `sportsunderstanding`, `spreadsheetbench`, `spreadsheetbench2`, `strategyqa`, `strongreject`, `swe_bench_pro`, `tau2_bench`, `tau3_bench`, `tau_bench`, `terminal_bench`, `triviaqa`, `twowikimultihopqa`, `wtm_bench` | `data/datasets/`, detail in [`DATASETS.md`](DATASETS.md) |
 
 </details>
 
@@ -144,6 +141,7 @@ The table records the inventory at this README revision; the benchmark row is ch
 ### Where to start
 
 - **Bring a harness:** supply a directory with `harness.json` and an entrypoint accepting `--task` and `--workdir`. See [bring your own harness](docs/bring-your-own-harness.md).
+- **Edit a native Harness:** version its supported instructions, skills, hooks, tools, plugins and behavior settings, or candidate-owned Python source. See [editable resources and qualification evidence](docs/harness-editable-surfaces.md).
 - **Bring a method:** supply a program that reads a trajectory and writes a candidate tree. See [bring your own method](docs/bring-your-own-method.md).
 - **Bring a benchmark:** write an adapter that materialises tasks and runs its official scorer. See [dataset onboarding](docs/dataset-onboarding.md).
 
@@ -215,32 +213,22 @@ Open [http://127.0.0.1:4460/](http://127.0.0.1:4460/) from the repository root, 
   </tr>
 </table>
 
-<a id="contributors"></a>
-
-### 🌱 Contributors
-
-Thank you to everyone who contributes harnesses, methods, benchmarks, and improvements to HarnessGrad! The three charts show the most recent 30 days; each line includes contributions made before that window.
-
-Want to join? [Bring a harness](docs/bring-your-own-harness.md), [add a method](docs/bring-your-own-method.md), or [onboard a benchmark](docs/dataset-onboarding.md), then open a pull request. We will add your name to the relevant contributor chart.
-
-<!-- BEGIN contributors (generated by tools/contributors.py --write) -->
-![Harnesses: who contributed, by day](.github/assets/contributors-harness.svg)
-
-![RSI methods: who contributed, by day](.github/assets/contributors-method.svg)
-
-![Benchmarks: who contributed, by day](.github/assets/contributors-benchmark.svg)
-<!-- END contributors -->
-
 </details>
 
 <details>
-<summary><strong>🛠️ Customize a harness</strong> — build for a model, environment or task</summary>
+<summary><strong>🛠️ Customize a harness</strong> — build for a domain and refine the harness during use</summary>
 
 <a id="customize-harness"></a>
 
+The workflow starts with a domain task. Develop a harness on examples you can train on, give people an interface to its useful capabilities, then use their feedback to refine it.
+
+<a id="domain-customization"></a>
+
+### Domain customization
+
 <p align="center"><a href=".github/assets/showcase/ocean.gif"><img src=".github/assets/showcase/ocean.gif" alt="Ocean Harness assembles research evidence and returns a sourced answer" width="800"></a></p>
 
-Ocean Harness is one example built with HarnessGrad. It combines domain sources, research tools, and an answer workflow to answer ocean questions with citations. Build a harness for your own domain using the workflow below.
+If a domain benchmark supplies only a test set, reserve it for the final evaluation. Use separate domain sources to construct training and validation questions. The domain workflow evaluates a baseline, edits candidate source and checks candidate changes against validation tasks. Compatible harnesses can also install versioned plugins from the library. [Domain workflow](docs/domain-customization.md) · [Plugin library and supported formats](docs/harness-plugins.md)
 
 <a id="customize-installation"></a>
 
@@ -254,20 +242,20 @@ python -m pip install .
 
 <a id="customize-current"></a>
 
-### Current capabilities
-
-**Choose a starting harness → Edit a candidate → Inspect the diff → Try it on tasks.**
-
-Start from a base or saved candidate, edit its files with an assistant and evaluate the result. See [bring your own harness](docs/bring-your-own-harness.md). The [customization proposal command](docs/customization.md) can also generate an unevaluated candidate from explicitly supplied feedback and text, with options to refine instructions from failure feedback, propose memory-backed skills and export a source-checked patch for review.
-
-> [!TIP]
-> Already have a harness? Run `harnessgrad customize inspect --root ./my-harness` to see the components declared in its manifest, or see [bring your own harness](docs/bring-your-own-harness.md) for the entrypoint and manifest format.
+If you already have a harness, `harnessgrad customize inspect --root ./my-harness` lists its declared components. You can also propose a single change to selected text files with the example below. [Harness manifest and entrypoint](docs/bring-your-own-harness.md)
 
 <a id="customize-quick-start"></a>
 
 ### 🚀 Quick start
 
-[Install HarnessGrad](docs/getting-started.md) and configure an OpenAI-compatible editor endpoint as described in the [customization guide](docs/customization.md). Choose the files and feedback you want to share with that endpoint; for example, put the following in `feedback.json`:
+Prepare a task configuration with your domain sources and validation criteria using the [domain workflow guide](docs/domain-customization.md#start-a-run). Keep the run directory outside the checkout. List the available plugins and start development with:
+
+```bash
+harnessgrad customize plugins list
+harnessgrad customize workflow run --config /path/to/task.json --run-dir /path/to/domain-run --env-file /path/to/.env
+```
+
+For a single text edit, configure an editor endpoint using the [customization guide](docs/customization.md) and choose the feedback and files you want it to see. For example, put the following in `feedback.json`.
 
 ```json
 [{"id": "review-1", "kind": "failure", "text": "The task ended without running the project tests."}]
@@ -275,53 +263,47 @@ Start from a base or saved candidate, edit its files with an assistant and evalu
 
 ```bash
 harnessgrad customize collect --root ./my-harness --skill skills/main.md --feedback ./feedback.json > request.json
-harnessgrad customize propose --request request.json --max-calls 8 > proposal.json
+harnessgrad customize propose --request request.json --stage text-edit-v1 --max-calls 8 > proposal.json
 harnessgrad customize review --request request.json --proposal proposal.json --root ./my-harness
 ```
 
 Replace `./my-harness` and `skills/main.md` with your own selected paths. The proposal includes candidate text and a diff for review; use the [guide](docs/customization.md#export-a-patch) to export a patch and test it on a copy.
 
 <a id="customize-workbench"></a>
+<a id="interactive-agent"></a>
 
-### Customization workbench
+### From a benchmark harness to an interactive agent
 
-The same Console used to inspect experiments also provides a workspace for editing harness candidates. See the [workbench guide](console/WORKBENCH.md) for setup and sessions.
+Choose a task that shows what the harness does well, then expose the inputs, evidence and result a user needs. In the Ocean Harness demo above, a user asks an ocean-science question and can inspect the sources behind the answer. A browser workbench can present a domain-specific interaction like this. The Console also provides an editor for the harness itself. [Browser workbench plugins](docs/harness-plugins.md) · [Console editor](console/WORKBENCH.md)
 
 <p align="center"><a href=".github/assets/console-gallery/editor.png"><img src=".github/assets/console-gallery/editor.png" alt="Harness editor view" width="720"></a><br><strong>Harness editor</strong></p>
 
-</details>
-
-<details>
-<summary><strong>🌱 Evolve your harness</strong> — turn feedback into improvements to your own harness</summary>
-
 <a id="evolve-personal-harness"></a>
+<a id="test-time-evolving"></a>
+
+### 🌱 Test-time evolving
+
+Use feedback from a session to adapt a harness you already use. Select a correction and the project instructions it concerns. The local workspace freezes those inputs, generates a proposed edit and shows its diff. For a supported instruction check, it can also compare the baseline and candidate and retain both run records for review. [Offline review guide](docs/personal-evolution-review.md)
+
+Today this path uses an adapter for the selected project instructions. Extending it to a newly evolved harness requires discovering which parts can be edited and how to check the resulting behavior.
 
 <p align="center"><a href=".github/assets/showcase/xiaolv.gif"><img src=".github/assets/showcase/xiaolv.gif" alt="Xiao Lü demonstrates turning personal feedback into a proposed change" width="760"></a></p>
 
-Xiao Lü is one example of personal Harness evolution built with HarnessGrad. The desktop assistant shows how a correction from a session can become a scoped change proposal for review.
-
 <a id="personal-installation"></a>
-
-### 📦 Installation
-
-Use Python 3.12+ and install from the HarnessGrad checkout. To build the native desktop shell, follow the [desktop setup guide](desktop/personal/README.md).
-
-```bash
-python -m pip install .
-```
+Xiao Lü demonstrates the workflow in a desktop assistant. The local service uses the same [HarnessGrad installation](#customize-installation). To build the native shell, follow the [desktop setup guide](desktop/personal/README.md).
 
 <a id="personal-quick-start"></a>
 
-### 🚀 Quick start
+#### Start the local workspace
 
 Open the local personal workspace with a synthetic session. Choose an existing project directory and a separate state directory outside the checkout and project.
 
 ```bash
-harnessgrad personal demo --state-root /path/to/state --project /path/to/project
-harnessgrad personal serve --state-root /path/to/state
+harnessgrad customize test-time demo --state-root /path/to/state --project /path/to/project
+harnessgrad customize test-time serve --state-root /path/to/state
 ```
 
-Open the printed local URL and select the service's `connection.json` in the browser. This example previews the workspace without model calls. For the desktop workflow shown above, see the [personal evolution guide](docs/personal-evolution.md) and the [proposal preview in PR #64](https://github.com/zjunlp/HarnessGrad/pull/64).
+Open the printed local URL and select the service's `connection.json` in the browser. The demo uses a synthetic session and makes no model calls. Existing `harnessgrad personal` commands use the same local service. [Test-time evolving guide](docs/personal-evolution.md)
 
 </details>
 
@@ -349,13 +331,6 @@ If the platform, the measurement protocol or a curve produced here is useful in 
   <table>
     <tr>
       <td align="center" width="150">
-        <a href="https://github.com/RUC-NLPIR/FlashRSI">
-          <img src="https://avatars.githubusercontent.com/u/139615285?v=4&s=200" width="80" style="border-radius:50%" alt="FlashRSI"/>
-          <br />
-          <sub><b>FlashRSI</b></sub>
-        </a>
-      </td>
-      <td align="center" width="150">
         <a href="https://github.com/simple-agent-lab/RSIHub">
           <img src="https://avatars.githubusercontent.com/u/283423986?v=4&s=200" width="80" style="border-radius:50%" alt="RSIHub"/>
           <br />
@@ -364,9 +339,16 @@ If the platform, the measurement protocol or a curve produced here is useful in 
       </td>
       <td align="center" width="150">
         <a href="https://github.com/Prism-Shadow/penguin-harness">
-          <img src="https://avatars.githubusercontent.com/u/236323912?v=4&s=200" width="80" style="border-radius:50%" alt="PenguinHarness"/>
+          <img src="https://avatars.githubusercontent.com/u/236323912?v=4&s=200" width="80" style="border-radius:50%" alt="Prism-Shadow"/>
           <br />
           <sub><b>PenguinHarness</b></sub>
+        </a>
+      </td>
+      <td align="center" width="150">
+        <a href="https://github.com/RUC-NLPIR/FlashRSI" title="Compare recursive self-improvement methods across agent harnesses and benchmarks">
+          <img src="https://avatars.githubusercontent.com/u/139615285?v=4&amp;s=200" width="80" style="border-radius:50%" alt="RUC-NLPIR"/>
+          <br />
+          <sub><b>FlashRSI</b></sub>
         </a>
       </td>
     </tr>

@@ -4,11 +4,11 @@
 
 > **LLMs / coding agents:** canonical training contract for the whole redb ecosystem → <https://redbase.app/llms.txt>
 
-redb.Route is the .NET equivalent of [Apache Camel](https://camel.apache.org/) — a fluent C# DSL that connects Kafka, RabbitMQ, Redis, SQL, HTTP, gRPC, SFTP, MQTT, S3, and more through `From → Process → To` pipelines. No XML, no message-bus lock-in, no per-endpoint license fees.
+redb.Route is the .NET equivalent of [Apache Camel](https://camel.apache.org/) — a fluent C# DSL that connects Kafka, RabbitMQ, Redis, SQL, HTTP, gRPC, SFTP, MQTT, S3, and more through `From → Process → To` pipelines. C# DSL or XML routes, no message-bus lock-in, no per-endpoint license fees.
 
 [![NuGet](https://img.shields.io/nuget/v/redb.Route?label=NuGet&color=blue)](https://www.nuget.org/packages/redb.Route)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010-purple)](https://dotnet.microsoft.com)
+[![.NET](https://img.shields.io/badge/.NET-10%20%7C%2011-purple)](https://dotnet.microsoft.com)
 [![Website](https://img.shields.io/badge/docs-redbase.app-orange)](https://redbase.app)
 
 <a href="https://ec.europa.eu/digital-building-blocks/sites/spaces/DIGITAL/pages/721846393/eDelivery+AS4+v1.x+conformant+products"><img src="https://raw.githubusercontent.com/redbase-app/redb-route/main/redb.Route.As4/images/as4-ec-conformance-certificate.png" width="340" alt="Certificate of the eDelivery AS4 conformance tests passed by redb.Route.As4 4.6.1"></a>
@@ -33,7 +33,7 @@ From("kafka://orders?groupId=svc&brokers=localhost:9092")
 
 ## Highlights
 
-- **29 external transports + 5 built-in components** (Direct, SEDA, Timer, Mock, Log). One of them — `llm:` — is a first-class LLM connector with a universal OpenAI-compatible provider (14 APIs) and a native Anthropic Messages API provider, plus `.AsLlmTool()` to expose any of the other 28 transports as an LLM-callable tool with zero connector changes. Token-by-token streaming runs end-to-end: `?stream=true` on an `llm://` step lands on the wire as Server-Sent Events through `redb.Route.Http` (with an `event: done` summary trailer) or as one `Text` frame per token through `redb.Route.WebSocket`.
+- **30 external transports + 11 built-in components** (Direct, Direct-VM, VM, SEDA, Timer, Mock, Log, Bean, ControlBus, Validator, XSLT). With the further components the packages carry (HTTPS, WSS, IMAP / POP3 / SMTP, SNS, cron, LLM embeddings, knowledge and speech-to-text, Firebase messaging and storage, Cache) that is 53 components, 57 URI schemes with the TLS and alias names (`as2s`, `as4s`, `soaps`, `es`). One of the transports — `llm:` — is a first-class LLM connector with a universal OpenAI-compatible provider (14 APIs) and a native Anthropic Messages API provider, plus `.AsLlmTool()` to expose any of the other transports as an LLM-callable tool with zero connector changes. Token-by-token streaming runs end-to-end: `?stream=true` on an `llm://` step lands on the wire as Server-Sent Events through `redb.Route.Http` (with an `event: done` summary trailer) or as one `Text` frame per token through `redb.Route.WebSocket`.
 - **MCP client connector — `mcp:` URI.** `redb.Route.Llm.Mcp` spawns external **Model Context Protocol** servers (stdio or HTTP+SSE), runs `initialize` + `tools/list` on startup and registers every remote tool into `IToolDescriptorRegistry` as a first-class `ILlmToolDescriptor`. The agent picks them up like any native tool — full audit (`ToolSetHash`), governance (`Safety`), observability and approval flow inherited automatically. Cancellation is threaded all the way through: an aborted agent iteration emits a JSON-RPC `notifications/cancelled` and the in-flight `tools/call` unwinds. One package = the entire community MCP ecosystem (Serena, filesystem, git, fetch, github, sqlite, …) becomes callable from a redb agent.
 - **30+ EIP patterns** — Splitter, Aggregator, CBR, WireTap, Saga, Circuit Breaker, Idempotent Consumer, Claim Check, Throttle, Resequencer, Scatter-Gather, and more.
 - **Compiled expression engine** — `${header.x}`, `${header.x++}`, arithmetic, JSONPath, XPath compile to `Func<IExchange, T>` via `System.Linq.Expressions`. No interpreter overhead.
@@ -61,7 +61,7 @@ From("kafka://orders?groupId=svc&brokers=localhost:9092")
 - [Request-Response (InOut)](#request-response-inout)
 - [Concurrency & Parallelism](#concurrency--parallelism) — `.Threads(N)` EIP, consumer-level knobs, [full guide](CONCURRENCY.md)
 - [Transactions](TRANSACTIONS.md) — `.Transacted()`, commit order (database, sends, acknowledgement), `Retry`, idempotent consumer
-- [Behaviour Guarantees](#behaviour-guarantees) — stop and `DoFinally`, Out→In merge, Split properties, `now()` and `delay`
+- [Behaviour Guarantees](#behaviour-guarantees) — stop and `DoFinally`, a stop across `direct-vm:` and `Enrich`, Out→In merge, Split properties, `now()` and `delay`
 - [Reliability](#reliability) — RabbitMQ confirms, Kafka EOS, persistent IdempotentConsumer, Outbox via Sql polling
 - [Validation](#validation)
 - [Testing with Mock](#testing-with-mock)
@@ -177,8 +177,8 @@ context.AddRoutes(typeof(OrderRoutes).Assembly);
 
 Four things you do not get together in any other .NET integration framework:
 
-- **29 transports out of the box, including a full LLM connector.** Kafka, RabbitMQ, Redis, SQL, HTTP, gRPC, SOAP, AS2, SFTP, MQTT, S3, Amazon SQS + SNS, IBM MQ, AMQP 1.0, Azure Service Bus, Elasticsearch, Firebase, LDAP, Mail, TCP, WebSocket, SignalR, Telegram, FTP, Quartz, File, **Exec** (local-process execution), **`llm:`** (OpenAI-compatible universal provider for 14 vendors + native Anthropic Messages API), and **`mcp:`** (Model Context Protocol client — the whole community MCP ecosystem as callable tools) — **plus `.AsLlmTool()` that turns any of the other 28 transports into an LLM tool with zero connector changes**. MassTransit ships 5, Wolverine 4, NServiceBus 7. The competitors expect you to use only message brokers; redb.Route treats files, mailboxes, FTP servers, SQL polling, local processes and LLM endpoints as first-class transports — and any of them can become an LLM-callable tool.
-- **Compiled expression engine.** `${header.x}`, `${header.x++}`, arithmetic, JSONPath, XPath are translated to `Func<IExchange, T>` via `System.Linq.Expressions` at route-build time. No interpreter, no per-message parsing, results cached per route. Apache Camel's Simple Language is interpreted; MassTransit / Wolverine / NServiceBus have no expression engine at all.
+- **30 transports out of the box, including a full LLM connector.** Kafka, RabbitMQ, Redis, SQL, HTTP, gRPC, SOAP, AS2, AS4, SFTP, MQTT, S3, Amazon SQS + SNS, IBM MQ, AMQP 1.0, Azure Service Bus, Elasticsearch, Firebase, LDAP, Mail, TCP, WebSocket, SignalR, Telegram, FTP, Quartz, File, **Exec** (local-process execution), **`llm:`** (OpenAI-compatible universal provider for 14 vendors + native Anthropic Messages API), and **`mcp:`** (Model Context Protocol client — the whole community MCP ecosystem as callable tools) — **plus `.AsLlmTool()` that turns any of the other 29 transports into an LLM tool with zero connector changes**. MassTransit ships 5, Wolverine 4, NServiceBus 7. The competitors expect you to use only message brokers; redb.Route treats files, mailboxes, FTP servers, SQL polling, local processes and LLM endpoints as first-class transports — and any of them can become an LLM-callable tool.
+- **Compiled expression engine.** `${header.x}`, `${header.x++}`, arithmetic, JSONPath, XPath are translated to `Func<IExchange, T>` via `System.Linq.Expressions` at route-build time. No interpreter, no per-message parsing, the compiled delegates are cached. Apache Camel's Simple language is parsed once into an expression tree and evaluated at run time; MassTransit / Wolverine / NServiceBus have no expression engine at all.
 - **30+ EIP patterns as first-class DSL.** Filter, Choice, Splitter, Aggregator, Multicast, WireTap, Recipient List, Dynamic Router, Resequencer, Scatter-Gather, Claim Check, Idempotent Consumer, Saga, Circuit Breaker, Throttle, Retry, Dead Letter, Loop, Delay, Debounce, Enrich, Timeout, TryCatch, Transacted, Control Bus, Process, Validate. The .NET competitors give you Saga + Request/Response + Outbox; everything else you write yourself.
 - **Apache 2.0 licensed, no per-endpoint pricing.** NServiceBus is commercial after 2 endpoints. redb.Route is unrestricted for any use, any scale.
 
@@ -336,7 +336,7 @@ credentials accepts `connectionFactory=<name>`, resolved from the route registry
 carries no secret at all, so there is nothing to mask on the happy path:
 
 ```csharp
-context.AddToRegistry("honest-ldap", new LdapConnectionFactory
+context.AddToRegistry("corp-ldap", new LdapConnectionFactory
 {
     Server = "ldap.corp.local",
     Port = 636,
@@ -345,7 +345,7 @@ context.AddToRegistry("honest-ldap", new LdapConnectionFactory
     BindPassword = Environment.GetEnvironmentVariable("LDAP_BIND_PASSWORD")
 });
 
-From("ldap://SEARCH:dc=corp,dc=local?connectionFactory=honest-ldap&filter=(objectClass=user)")
+From("ldap://SEARCH:dc=corp,dc=local?connectionFactory=corp-ldap&filter=(objectClass=user)")
 ```
 
 A value written inline in the URI always wins over the factory, so existing routes keep working; a
@@ -374,7 +374,9 @@ stays on as a backstop, `userinfo` passwords in `scheme://user:pass@host` are ma
 secrets are replaced with a constant `****` — never a partial prefix.
 
 To register a credential parameter that is not an annotated option, call
-`EndpointUri.AddSensitiveKeys("myCustomToken")` at startup.
+`EndpointUri.AddSensitiveKeys("myCustomToken")` at startup. A `[Sensitive]` member of an option group (`[OptionGroup]`,
+options written `group.member=value` as Camel's prefixed options, such as mail's `searchTerm.subject`) is masked as
+`group.member`.
 
 The same values are masked inside the error, warning and refusal texts an endpoint records: every `[Sensitive]`
 option and every secret URI parameter of the endpoint is replaced wherever it appears, plain or URL-escaped. This
@@ -413,12 +415,66 @@ var capped = SafeXml.Parse(text, maxCharacters: 1_000_000);
 ```csharp
 builder.Services.Configure<RouteEngineOptions>(o =>
 {
-    o.EnableTelemetry      = true;   // OpenTelemetry Activities
-    o.EnableMetrics        = true;   // OpenTelemetry Meters
-    o.DefaultRetryAttempts = 3;
-    o.DefaultErrorMode     = ErrorMode.DeadLetter;
+    o.EnableTelemetry  = true;                      // OpenTelemetry Activities
+    o.EnableMetrics    = true;                      // OpenTelemetry Meters
+    o.ShutdownTimeout  = TimeSpan.FromSeconds(30);  // drain window on stop
+    o.DefaultProcessingTimeout = TimeSpan.FromMinutes(5);
+    o.ConsumerStartRetry.MaxAttempts = 0;           // start retry of a failed consumer, see below
 });
 ```
+
+#### A consumer that fails to start
+
+A consumer whose `Start` throws while the context starts (a broker, database or server not up yet, a listener port
+still taken) does not stop the context: its route is marked `Errored` and the other routes start. The context then
+starts that consumer again in the background, first after `Delay`, the pause growing by `Multiplier` up to
+`MaxDelay`, until it starts or `MaxAttempts` runs out (`0` = until the context stops). While it waits the route stays
+`Errored`, so `RouteHealthCheck` reports it unhealthy; once the consumer starts the route is `Started` and the
+lifecycle listeners get `OnRouteStarted`. Each failed retry logs a Warning with the next pause, and the start-up log
+names the `Errored` routes instead of reporting every endpoint operational.
+
+| `ConsumerStartRetry` | Default |
+|---|---|
+| `Enabled` | `true` |
+| `Delay` | 2 s |
+| `Multiplier` | 2 |
+| `MaxDelay` | 1 min |
+| `MaxAttempts` | `0` (no limit) |
+| `UnhealthyOnRestarting` | `true`: an `Errored` route waiting for a retry is Unhealthy; `false` reports it Degraded |
+| `UnhealthyOnExhausted` | `true`: an `Errored` route no retry waits for (retries ran out, retry off, a policy refused) is Unhealthy; `false` reports it Degraded |
+
+Routes with `AutoStart(false)` and routes a route policy starts (a clustered route waits for its lock) are left to
+whoever starts them, and a route started, stopped or resumed by hand leaves the retry. Only the start is supervised:
+a consumer that loses its connection later reconnects through its transport.
+
+This is the back-off of Apache Camel's supervising route controller (`camel.routecontroller.*`), with two
+differences. It is on by default: without the supervisor Camel fails the whole context start, so a missing broker
+is loud, whereas redb.Route starts the other routes, and an `Errored` route nobody restarts would go unnoticed. And the
+pause grows (Camel's `backOffMultiplier` defaults to 1, with no maximum delay), so a long outage writes a Warning a
+minute rather than every two seconds. Camel's `initialDelay`, `backOffMaxElapsedTime` and include / exclude route
+patterns have no counterpart; `AutoStart(false)` keeps a route out. `UnhealthyOnRestarting` and
+`UnhealthyOnExhausted` are Camel's switches of the same names, with Camel's defaults since 4.7 (`true`, DOWN). A host
+where one broker that is down must not take the node out of its load balancer sets both to `false`: the route is then
+Degraded, which a readiness probe passes unless it fails on Degraded.
+
+#### What `RouteHealthCheck` reports
+
+`services.AddHealthChecks().AddRedbRouteCheck()` registers a check over the context's routes and the endpoints they
+send to:
+
+| Result | When |
+|---|---|
+| Unhealthy | a route is `Errored` (unless `UnhealthyOnRestarting` / `UnhealthyOnExhausted` is `false` for its phase), or a route's source endpoint is `Critical` or `Failed` |
+| Degraded | a route is stopped or suspended, an `Errored` route those switches set to Degraded, a source endpoint has a `Warning`, or an endpoint the routes send to is `Critical` or `Failed` |
+| Healthy | otherwise |
+
+An endpoint the routes send to counts when it knows it cannot send: a RabbitMQ endpoint is `Critical` while the
+broker blocks its publishing connection (a memory or disk alarm), with the broker's reason, and returns to its
+computed status by itself when the broker unblocks; any endpoint is `Critical` at a high recent error rate. Such
+endpoints are listed under `endpoints` in the result's data, by URI with secrets masked, at most ten, the rest
+counted in `endpointsNotListed`. They make the result Degraded and never Unhealthy, so a broker alarm does not
+read as a dead process; a readiness probe that fails on Degraded (Tsak's `Tsak:Health:DegradedNotReady=true`)
+takes the node out of readiness while it lasts.
 
 ---
 
@@ -428,13 +484,13 @@ builder.Services.Configure<RouteEngineOptions>(o =>
 
 | | Apache Camel | MassTransit | NServiceBus | Wolverine | **redb.Route** |
 |--|--|--|--|--|--|
-| Platform | JVM | .NET | .NET | .NET | **.NET 8/9/10** |
+| Platform | JVM | .NET | .NET | .NET | **.NET 10/11** |
 | License | Apache 2.0 | Apache 2.0 | **Commercial** | MIT | **Apache 2.0** |
 | Focus | EIP routing | Pub/sub + message bus | Message bus | Mediator + message bus | **Enterprise Service Bus (.NET)** |
-| Transports | 300+ | 5 | 7 | 4 | **29 + 5 built-in** |
+| Transports | 300+ | 5 | 7 | 4 | **30 + 11 built-in** |
 | EIP patterns | 80+ | Saga, R/R, Outbox | Saga, R/R | Saga, R/R, Outbox | **30+** |
-| Expression engine | Simple Language (interpreted) | None | None | None | **Compiled (Linq.Expressions)** |
-| Configuration | XML or Java DSL | C# fluent | C# fluent | C# fluent | **C# fluent only** |
+| Expression engine | Simple (expression tree, evaluated at run time) | None | None | None | **Compiled to delegates (System.Linq.Expressions) at route build** |
+| Configuration | XML or Java DSL | C# fluent | C# fluent | C# fluent | **C# fluent DSL or XML** |
 | Saga persistence | Yes | **Yes (DB-backed)** | **Yes (DB-backed)** | **Yes (Marten)** | Compensating steps + persistent `IdempotentConsumer` (redb RTTI storage / SQL) for dedup; no built-in state machine |
 | Outbox | Plugin | **Yes** | **Yes** | **Yes** | Polling outbox via `Sql.Poll(...).OnSuccess(...).Transacted()` + persistent `IdempotentConsumer` |
 | Publisher confirms / EOS | Yes | Yes | Yes | Yes | **Yes** — RabbitMQ publisher confirms (`MaxOutstandingConfirms`), Kafka transactional producer + `Acks=All` |
@@ -451,15 +507,15 @@ If you know Camel, you know redb.Route — same EIP patterns, same `from → pro
 | In-memory async queue | `seda:` | `seda:` |
 | Periodic trigger | `timer:` | `timer:` |
 | Message object | `Exchange` + `Message` | `IExchange` + `IMessage` |
-| Expression language | Simple Language (interpreted) | StringExpression (compiled) |
+| Expression language | Simple (expression tree, evaluated at run time) | StringExpression (compiled to delegates with System.Linq.Expressions at route build) |
 | EIP patterns | 80+ | 30+ (Filter, Choice, Splitter, Aggregator, Multicast, WireTap, Recipient List, Dynamic Router, Resequencer, Scatter-Gather, Claim Check, Idempotent Consumer, Saga, Circuit Breaker, Throttle, Retry, Dead Letter, Loop, Delay, Debounce, Enrich, Timeout, TryCatch, Transacted, …) |
-| Components | 300+ | 29 transports + 5 built-in |
-| Configuration | XML DSL or Java DSL | C# fluent DSL only |
+| Components | 300+ | 53: 30 transports + 11 built-in + the rest of the package components (Cache, Cron, LLM embeddings, knowledge, speech-to-text, …) |
+| Configuration | XML DSL or Java DSL | C# fluent DSL or XML |
 | Runtime / orchestration | Camel K / JBoss Fuse | [redb.Tsak](#running-routes-in-production--redbtsak) |
-| Platform | JVM | .NET 8 / 9 / 10 |
+| Platform | JVM | .NET 10 / 11 |
 
-4.7 is the last release that targets .NET 8 and .NET 9 (Microsoft's support for both ends on 10 November 2026); from
-4.8 the packages target .NET 10 and later.
+The packages target .NET 10 and .NET 11. The 4.7 line stays on .NET 8, 9 and 10 for applications that cannot move
+yet (Microsoft's support for .NET 8 and .NET 9 ended on 10 November 2026).
 
 What redb.Route does differently from Camel:
 
@@ -470,6 +526,26 @@ What redb.Route does differently from Camel:
 - **Compiled expressions.** `${header.x++}`, arithmetic, JSONPath, XPath compile to `Func<IExchange, T>` — not interpreted.
 - **Transactional routes.** `.Transacted()` via `TransactionScope`.
 - **.NET-specific transports.** SignalR, ASP.NET Kestrel server-side consumers.
+
+#### Exchange ids across a hop
+
+An exchange that goes on as an exchange of its own gets a new `ExchangeId`, by Camel's table
+(`ExchangeHelper.createCorrelatedCopy`):
+
+| Step | The copy's `ExchangeId` | Its `CamelCorrelationId` property |
+|---|---|---|
+| `seda:`, `vm:`, `Multicast`, `RecipientList`, `ScatterGather`, `Split`, `Enrich`, `OnCompletion` | new | the id of the exchange it was copied from |
+| `WireTap`, `PollEnrich` | new | none |
+| `direct:`, `direct-vm:`, `Threads`, `Loop` (with `copy`) | the same | unchanged |
+
+After two hops the correlation id is the immediate parent's, as in Camel, and the original keeps its own id and its
+own correlation id when a fan-out merges back. Each copy is an in-flight exchange of its own, in the route it runs in.
+`IExchange.Clone()` stays the copy that keeps the id; `CorrelatedCopy()` makes the correlated one.
+
+Differences from Camel that remain: a `seda:` producer does not hand the exchange's on-completions over to the copy
+(the original completes when the copy is queued) and does not wait for a reply (`waitForTaskToComplete`); and the
+copy carries no trace context over the queue, so the consumer's span starts a trace of its own, joined to the sender's
+by the `redb.correlation.id` tag.
 
 #### Migrating from Apache Camel
 
@@ -500,10 +576,10 @@ A 200-line Camel `RouteBuilder.configure()` typically becomes a 200-line C# `Rou
 
 | Aspect | MassTransit | redb.Route |
 |--------|-------------|------------|
-| Focus | Reliable message bus + Saga | Enterprise Service Bus — 29 transports, 30+ EIP (Enterprise Integration Patterns), transactional pipelines |
+| Focus | Reliable message bus + Saga | Enterprise Service Bus — 30 transports, 30+ EIP (Enterprise Integration Patterns), transactional pipelines |
 | Routing model | Consumer classes | Route pipelines (`From → Process → To`) |
 | EIP patterns | Saga, Request/Response, Outbox | 30+ EIP patterns |
-| Transports | 5 (RabbitMQ, Kafka, SQS, Azure SB, gRPC) | 29 (+ File, SFTP, SQL, MQTT, TCP, HTTP, FTP, LDAP, IBM MQ, S3, SOAP, AS2, `llm:`, `mcp:`, …) |
+| Transports | 5 (RabbitMQ, Kafka, SQS, Azure SB, gRPC) | 30 (+ File, SFTP, SQL, MQTT, TCP, HTTP, FTP, LDAP, IBM MQ, S3, SOAP, AS2, AS4, `llm:`, `mcp:`, …) |
 | Saga | State machine + **persistent state** (DB-backed) | Compensating steps (forward + reverse) with persistent dedup via `IdempotentConsumer` (redb RTTI storage / SQL backends, two-phase commit) — no built-in state machine |
 | Outbox | Yes (transactional outbox pattern) | Polling outbox via `Sql.Poll(...).OnSuccess(...).Transacted()` + persistent `IdempotentConsumer` (de-facto outbox) |
 | Publisher reliability | Yes (RabbitMQ confirms, Kafka EOS) | **Yes** — RabbitMQ publisher confirms, mandatory flag, transacted channels, automatic recovery; Kafka transactional producer + `Acks=All` + `IsolationLevel=ReadCommitted` |
@@ -511,37 +587,37 @@ A 200-line Camel `RouteBuilder.configure()` typically becomes a 200-line C# `Rou
 | Transactional routes | No | Yes — `.Transacted()` via `TransactionScope` |
 | License | Apache 2.0 | Apache 2.0 |
 
-Use MassTransit for **state-machine sagas with DB persistence** and a built-in transactional outbox table per consumer. Use redb.Route for enterprise integration end-to-end: 30+ EIP patterns, 29 transports, transactional pipelines (`ITransactedAction`), protocol bridging, file processing, and multi-transport pipelines — reliability primitives (publisher confirms, EOS, persistent dedup, polling outbox) composed from DSL building blocks.
+Use MassTransit for **state-machine sagas with DB persistence** and a built-in transactional outbox table per consumer. Use redb.Route for enterprise integration end-to-end: 30+ EIP patterns, 30 transports, transactional pipelines (`ITransactedAction`), protocol bridging, file processing, and multi-transport pipelines — reliability primitives (publisher confirms, EOS, persistent dedup, polling outbox) composed from DSL building blocks.
 
 ### vs NServiceBus
 
 | Aspect | NServiceBus | redb.Route |
 |--------|-------------|------------|
-| Focus | Message bus (reliable delivery + Saga) | Enterprise Service Bus — 29 transports, 30+ EIP (Enterprise Integration Patterns), transactional pipelines |
+| Focus | Message bus (reliable delivery + Saga) | Enterprise Service Bus — 30 transports, 30+ EIP (Enterprise Integration Patterns), transactional pipelines |
 | Routing model | Message handler classes | Route pipelines |
 | EIP patterns | Saga (persistent), Request/Response | 30+ EIP patterns |
-| Transports | 7 (RabbitMQ, Kafka, SQS, Azure SB, SQL, MSMQ, Learning) | 22 (+ File, SFTP, MQTT, TCP, HTTP, gRPC, FTP, LDAP, IBM MQ, S3, …) |
+| Transports | 7 (RabbitMQ, Kafka, SQS, Azure SB, SQL, MSMQ, Learning) | 30 (+ File, SFTP, MQTT, TCP, HTTP, gRPC, FTP, LDAP, IBM MQ, S3, …) |
 | Expressions | None | Compiled expression engine |
 | Transactional routes | No | Yes — `.Transacted()` via `TransactionScope` |
 | Monitoring | ServicePulse / ServiceInsight (commercial) | OpenTelemetry + redb.Tsak Web UI |
 | License | **Commercial** (free up to 2 endpoints/app) | Apache 2.0 |
 
-NServiceBus is mature and focused on guaranteed delivery and durable saga. redb.Route is Apache-2.0–licensed and covers enterprise integration end-to-end: 30+ EIP patterns, 29 transports, transactional pipelines (`ITransactedAction`), and a full runtime (redb.Tsak) with clustering, hot-reload, and OTel.
+NServiceBus is mature and focused on guaranteed delivery and durable saga. redb.Route is Apache-2.0–licensed and covers enterprise integration end-to-end: 30+ EIP patterns, 30 transports, transactional pipelines (`ITransactedAction`), and a full runtime (redb.Tsak) with clustering, hot-reload, and OTel.
 
 ### vs Wolverine
 
 | Aspect | Wolverine | redb.Route |
 |--------|-----------|------------|
-| Focus | Mediator + message bus + Saga | Enterprise Service Bus — 29 transports, 30+ EIP (Enterprise Integration Patterns), transactional pipelines |
+| Focus | Mediator + message bus + Saga | Enterprise Service Bus — 30 transports, 30+ EIP (Enterprise Integration Patterns), transactional pipelines |
 | Routing model | Handler discovery + middleware | Route pipelines (`From → Process → To`) |
 | EIP patterns | Saga, Outbox, Request/Response | 30+ EIP patterns |
-| Transports | 4 (RabbitMQ, Kafka, Azure SB, SQS) | 22 (+ File, SFTP, SQL, MQTT, HTTP, gRPC, FTP, LDAP, IBM MQ, S3, …) |
+| Transports | 4 (RabbitMQ, Kafka, Azure SB, SQS) | 30 (+ File, SFTP, SQL, MQTT, HTTP, gRPC, FTP, LDAP, IBM MQ, S3, …) |
 | Saga storage | Marten / EF Core | In-memory compensating steps |
 | Expressions | None | Compiled expression engine |
 | Transactional routes | Outbox-based | `.Transacted()` via `TransactionScope` |
 | License | MIT | Apache 2.0 |
 
-Wolverine is excellent at handler-style messaging with Marten-backed sagas. redb.Route covers enterprise integration end-to-end: 30+ EIP patterns, 29 transports, in-process mediator (`RedbController`), pub/sub (SEDA), transactional pipelines, and a full production runtime (redb.Tsak).
+Wolverine is excellent at handler-style messaging with Marten-backed sagas. redb.Route covers enterprise integration end-to-end: 30+ EIP patterns, 30 transports, in-process mediator (`RedbController`), pub/sub (SEDA), transactional pipelines, and a full production runtime (redb.Tsak).
 
 ---
 
@@ -863,6 +939,18 @@ public class PaymentRoutes : RouteBuilder
 
 Resolution when several handlers match: the nearest exception type wins among the route's `OnException`, its route configurations' and its builder's — on a tie the route's own, then the configuration's; a failure none of them took goes to the context's handlers and `DeadLetterChannel`, and otherwise stays unhandled (logged and propagated).
 
+A failure with causes is matched as Apache Camel's `DefaultExceptionPolicyStrategy` matches it: every exception of the chain, from the innermost cause up to the one that was thrown, finds its nearest handler, and the handler with the smallest distance over the whole chain wins. The innermost cause only breaks a tie, and an exact type ends the search. So a cause does not win just because it is a cause:
+
+```csharp
+// UniqueViolationException : Exception, thrown with a driver exception inside:
+//   UniqueViolationException -> PostgresException : NpgsqlException : DbException
+OnException<DbException>().Handled().SetHeader("HttpStatus", 409);
+OnException<Exception>().Handled().SetHeader("HttpStatus", 500);
+// 500: the thrown exception is one step from Exception, its cause two steps from DbException.
+```
+
+To have such a failure taken by the specific handler, add a handler for the exception that is thrown (`OnException<UniqueViolationException>()`), or give the wide one an `OnWhen` that leaves it alone.
+
 ---
 
 ## Message Transformation
@@ -945,7 +1033,7 @@ transport.
 
 ## Expression Language
 
-redb.Route has a compiled expression engine. Templates and predicates compile to `Func<IExchange, T>` via `System.Linq.Expressions` — no interpreter overhead, results cached per route.
+redb.Route has a compiled expression engine. Templates and predicates compile to `Func<IExchange, T>` via `System.Linq.Expressions` — no interpreter overhead, the compiled delegates are cached.
 
 ### Helpers
 
@@ -1103,6 +1191,72 @@ context.RegisterPrefixResolver("order.", (exchange, path) => orders.Read(exchang
 })
 ```
 
+### A Wire Tap runs on a bounded pool
+
+Each `WireTap` runs its copies on a pool of its own, built from a thread pool profile as Apache Camel builds one per
+EIP: at most `MaxConcurrency` copies at a time (20 by default), at most `MaxQueueSize` waiting (1000), and a copy
+that finds both full is handled by `RejectedPolicy`:
+
+| `RejectedPolicy` | What happens |
+|---|---|
+| `CallerRuns` (default) | the route's own thread runs the copy before it goes on: nothing is lost, the source slows down |
+| `Discard` | the copy is dropped, counted and logged; the route goes on at once |
+| `Abort` | the step fails with `RejectedExecutionException`, which the route can handle |
+
+A copy the caller runs is still detached: it runs outside the caller's transaction and without its deferred sends,
+on the clone, and its failure never fails the route. A tap whose target is slow (an audit store, a remote sink)
+therefore costs the route's own threads once its pool is full, instead of an unbounded pile of background work;
+`redb.route.pool.caller_runs` shows when that starts.
+
+```csharp
+// The default profile for every tap that names none
+var context = new RouteContext(options: new RouteEngineOptions
+{
+    DefaultThreadPoolProfile = { MaxConcurrency = 20, MaxQueueSize = 1000 },
+});
+
+// A named profile, picked by executorService
+context.AddThreadPoolProfile("audit", new ThreadPoolProfile
+{
+    MaxConcurrency = 50,
+    MaxQueueSize = 5000,
+    RejectedPolicy = ThreadPoolRejectedPolicy.Discard,   // an audit copy may be lost under overload
+});
+
+From("direct://orders")
+    .WireTap("seda://audit", executorService: "audit")
+    .To("direct://process");
+```
+
+Named profiles also come from configuration (`RedbRoute:ThreadPoolProfiles:<name>`, and
+`RedbRoute:DefaultThreadPoolProfile`). A module that builds its routes in code registers its profile with
+`AddThreadPoolProfile` before its routes start; registering a name again with other bounds throws, and a tap that
+names an unknown profile fails when its route is built. When the context stops, the copies still running or waiting
+get the shutdown timeout to finish; what is left is counted (`redb.route.pool.not_drained`) and logged.
+
+Metrics, tagged with `profile`, `step` and `route`: `redb.route.pool.active`, `redb.route.pool.queued`,
+`redb.route.pool.caller_runs`, `redb.route.pool.rejected`, `redb.route.pool.failed`, `redb.route.pool.not_drained`.
+
+### Where an OnCompletion block runs
+
+As in Apache Camel, an `OnCompletion` block runs in the caller once the route has finished, and the caller waits for
+it before it gets the exchange back. `ParallelProcessing()` runs the block on a bounded pool of its own instead (the
+default thread pool profile), and `ExecutorService("name")` on one built from a named profile; the caller then goes on
+at once, and the context waits for running blocks when it stops. `ModeBeforeConsumer()` runs the block before the
+consumer writes its reply.
+
+```csharp
+From("direct://orders")
+    .OnCompletion().OnCompleteOnly().To("direct://audit").EndOnCompletion()                       // the caller waits
+    .OnCompletion().ParallelProcessing().To("seda://notify").EndOnCompletion()                    // the caller does not
+    .To("direct://process");
+```
+
+In every mode the block gets a copy of the exchange and never changes the route's result: a block that fails is
+logged and counted (`redb.route.oncompletion.failed`). A block after the consumer runs outside the caller's
+transaction and without its deferred sends, and it never gets the caller's cancellation token: an aborted request
+does not cut an audit or a cleanup half way.
+
 ---
 
 ## Bean References
@@ -1210,6 +1364,40 @@ still runs, because it is the C# `finally` of `TryCatchProcessor`: the body is a
 the finally runs on the way out. A failure and a cancellation behave the same way. `DoCatch` / `DoFinally` therefore
 give you a cleanup hook that fires whatever happened inside the try.
 
+### A stop in a route called over `direct-vm:`
+
+A plain `direct-vm:` call runs the called route on the caller's own exchange. A `Stop()` in the called route therefore
+ends the caller's route too, and an HTTP consumer further up the chain answers with what the called route left on the
+exchange: its body, its `redbHttp.ResponseCode` and its headers. The calling route does not get control back:
+
+- a check after `.To("direct-vm:...")` does not run, because the caller's route is stopped;
+- a `DoTry` / `DoCatch` around the call does not catch anything when the called route marked its exception handled
+  (`ExceptionHandled = true`), since no exception is thrown;
+- `headerFilterStrategy=#name` on the call runs the called route on a linked copy, but the copy hands the stop back
+  with the body, the reply headers, the properties and the exception, so the caller stops the same way.
+
+To answer on its own terms, the caller uses `Enrich`. It calls on a linked copy, the stop stays on that copy, and the
+merge function decides what comes back: the body and the headers of the exchange it returns are written to the
+original, and so is its exception. Return the original from the merge:
+
+```csharp
+From("http://0.0.0.0:8080/parties/find-user")
+    .Enrich("direct-vm:auth.check", (original, call) =>
+    {
+        var reply = call.HasOut ? call.Out! : call.In;
+        if (reply.Headers.TryGetValue("redbHttp.ResponseCode", out var code) && Convert.ToInt32(code) >= 400)
+        {
+            original.In.Body = "{\"code\":\"parties.not_allowed\"}";
+            original.In.Headers["redbHttp.ResponseCode"] = 403;
+            original.In.Headers["redbHttp.ResponseContentType"] = "application/json";
+            original.Properties["refused"] = true;
+        }
+        else original.In.Body = reply.Body;
+        return original;
+    })
+    // the steps after Enrich run in both cases; ${property.refused} tells them apart
+```
+
 ### The Out → In merge between pipeline steps
 
 When a step writes `exchange.Out`, the pipeline merges it into `In` before the next step: the body and every header of
@@ -1219,8 +1407,13 @@ in place for an InOut caller.
 
 ### Properties in a Split branch
 
-A `Split` branch is a child exchange. It gets the part as its body, a copy of the parent's In headers plus
-`CamelSplitIndex`, `CamelSplitSize` and `CamelSplitComplete`, and the parent's properties: the property dictionary is
+A `Split` branch is a child exchange, as in Apache Camel. A part that is an `IMessage` (a record of a batch consumer,
+for example) becomes the branch's message: a copy with its own body, headers and content type, without the parent's
+headers. Any other part becomes the body under a copy of the parent's In headers. The split metadata are exchange
+properties of the branch, not headers: `CamelSplitIndex`, `CamelSplitSize`, `CamelSplitComplete`, and
+`CamelCorrelationId` (the parent's exchange id); read them as `${property.CamelSplitIndex}` or
+`exchange.GetProperty<int>(ExchangePropertyKeys.SplitIndex)`. A streaming split knows the size only at its end: the
+last part and the parent carry `CamelSplitSize`. The branch inherits the parent's properties: the property dictionary is
 inherited, and the values are shared, not deep-copied. Writing a property on a branch does not reach the parent; the
 aggregation strategy decides what goes back.
 
@@ -1243,14 +1436,14 @@ The RabbitMQ producer uses publisher confirms by default with broker-side flow c
 ```csharp
 .To(Rabbit.Queue("orders")
     .Host("rabbit.local")
-    .MaxOutstandingConfirms(2048)        // in-flight publishes throttled by ThrottlingRateLimiter
+    .ConfirmTimeout(5000)                // a send the broker does not confirm in 5 s fails (RabbitMQPublishTimeoutException)
     .Mandatory()                         // unroutable messages surface as exceptions (BasicReturn)
     .Transacted(false)                   // or use AMQP transactions instead of confirms
     .AutomaticRecovery(true)             // reconnect + re-declare topology on broker restart
     .TopologyRecoveryEnabled(true))
 ```
 
-Every `BasicPublishAsync` call awaits broker confirmation; producer back-pressure kicks in when `MaxOutstandingConfirms` is reached. `Mandatory(true)` surfaces `BasicReturn` events as exchange exceptions — routing failures fail loudly.
+Every `BasicPublishAsync` call awaits broker confirmation, at most `confirmTimeout` milliseconds, so a broker that blocks its publishers under a memory or disk alarm fails the send instead of holding it; producer back-pressure kicks in when `maxOutstandingConfirms` (a URI parameter, 2048 by default) is reached. `Mandatory(true)` surfaces `BasicReturn` events as exchange exceptions — routing failures fail loudly.
 
 ### Deferred Ack — `ITransactedAction` (RabbitMQ, AMQP, IBM MQ, Kafka)
 
@@ -1258,7 +1451,7 @@ The deferred send pattern is implemented uniformly across the brokers. When `.Tr
 
 | Transport | Unit of work succeeded | Unit of work failed |
 |-----------|--------|----------|
-| **RabbitMQ** consumer | `TxCommit` + `BasicAck(deliveryTag)` | `TxRollback` + `BasicNack(requeue=true)` |
+| **RabbitMQ** consumer | `TxCommit` + `BasicAck(deliveryTag)` | tried again up to `maximumRetryAttempts`, then `BasicReject(requeue=false)` to the dead letter exchange (`rejectAndDontRequeue=false`: `BasicNack(requeue=true)`) |
 | **RabbitMQ** producer | `BasicPublishAsync` fires | message dropped |
 | **AMQP 1.0** consumer | `receiver.Accept(msg)` | `receiver.Release(msg)` |
 | **AMQP 1.0** producer | `sender.Send(msg)` fires | message dropped |
@@ -1276,7 +1469,7 @@ From(Rabbit.Queue("orders").Transacted(true))
     .Process(async (e, ct) => await SaveToDb(e, ct))
     .To(Rabbit.Queue("processed").Transacted(true));
 // Commit: the database, then BasicPublish(processed), then BasicAck(orders)
-// Rollback: BasicNack(orders, requeue=true) + send dropped
+// Rollback: send dropped; the delivery is tried again, then rejected to the dead letter exchange
 
 From("wmq://ORDERS.IN?transacted=true")
     .Transacted()
@@ -1623,7 +1816,7 @@ Mqtt.Subscribe("sensors/+/temperature").Broker("mqtt.local").Port(1883).Qos(1).C
 Mqtt.Publish("alerts/temperature").Broker("mqtt.local").Retain()
 
 // AMQP 1.0
-Amqp.Address("orders").Host("amqp.local").Port(5672).Username("admin").Password("admin")
+AmqpDsl.Address("orders").Host("amqp.local").Port(5672).User("admin").Password("admin")
 
 // Email
 Smtp.Send("smtp.gmail.com").Port(587).Username("user").Password("pass").Security("StartTls")
@@ -1701,13 +1894,13 @@ flowchart TB
         Tx[TransactionScope]
     end
 
-    subgraph Transports["redb.Route.* — 29 transports"]
+    subgraph Transports["redb.Route.* — 30 transports"]
         Msg["Messaging\nKafka · RabbitMQ · Redis · AzureSB · IbmMq · Amqp"]
         Data["Data stores\nSql · Elasticsearch · Firebase · S3 · Ldap"]
         Net["Network\nHttp · Grpc · WebSocket · SignalR · Tcp"]
         Files["Files\nFile · Ftp · Sftp"]
-        Proto["Protocols / Schedule\nMail · MqttNet · Quartz"]
-        AI["AI / Process\nLlm · Exec"]
+        Proto["Protocols / Schedule\nMail · MqttNet · Quartz · As2 · As4"]
+        AI["AI / Process\nLlm · Mcp · Exec"]
         Sup["Support\nControllers · GenericFile · Validation.Adapters"]
     end
 
@@ -1744,205 +1937,4 @@ flowchart TB
 | `Quartz` | `Quartz.NET` | Cron schedules, interval timers, persistent jobs |
 | `Exec` | `System.Diagnostics.Process` | Local-process execution; allowlist, working-directory pin, timeout, output caps |
 | `Llm` | `HttpClient` (OpenAI-compat + Anthropic Messages) | LLM connector with universal OpenAI-compat provider (14 vendors) and native Anthropic provider; tool-loop agent engine; **token-by-token streaming** (`?stream=true` → `IAsyncEnumerable<string>` surfaced as SSE over `redb.Route.Http` with an `event: done` summary trailer / one `Text` frame per token over `redb.Route.WebSocket`) |
-| `Mcp` | JSON-RPC 2.0 over stdio / HTTP+SSE | Model Context Protocol client. Spawns external MCP servers, runs `initialize` + `tools/list`, projects every remote tool into `IToolDescriptorRegistry` as `McpToolDescriptor`. Producer-only (`mcp://server/tool`). Cancellation forwarded as `notifications/cancelled`. |
-
-### Saga rollback flow
-
-```mermaid
-sequenceDiagram
-    participant R as Route
-    participant S1 as Step 1: Reserve
-    participant S2 as Step 2: Charge
-    participant S3 as Step 3: Ship
-    R->>S1: action()
-    S1-->>R: ok
-    R->>S2: action()
-    S2-->>R: ok
-    R->>S3: action()
-    S3--xR: throw
-    Note over R: rollback in reverse
-    R->>S2: compensate()
-    R->>S1: compensate()
-```
-
----
-
-## DSL Reference
-
-Quick reference for `IRouteDefinition` methods. All of them return `IRouteDefinition` for chaining unless noted otherwise.
-
-**Transform / Enrich**: `SetBody` (×4: static, lambda, `IExpression`, `StringExpression`), `Transform` (×3: lambda, `IExpression`, string), `SetHeader` (×4), `SetProperty` (×4), `RemoveHeader`, `RemoveProperty`, `RemoveBody`, `Marshal`, `Unmarshal`
-
-**Filtering**: `Filter` (×3: lambda, `IPredicate`, string expression)
-
-**Processing**: `Process` (×4: async, async + `CancellationToken`, sync, `IProcessor`)
-
-**Content-Based Routing**: `Choice()`, `When` (×3: lambda, `IPredicate`, string), `Otherwise()`, `EndChoice()`
-
-**Multicast / WireTap**: `Multicast` (simple + full params), `WireTap`, `RecipientList`, `DynamicRouter`
-
-**Split / Aggregate**: `Split` (lambda or `IExpression`, scope or sub-route), `EndSplit()`, `Aggregate`
-
-**Loop / Delay**: `Loop` (count or predicate, scope or sub-route), `Delay` (`TimeSpan` or lambda), `DelayExpression`
-
-**Error Handling**: `DoTry()`, `DoCatch<T>()`, `DoFinally()`, `OnException<T>()`, `EndOnException()`, `Retry`, `DeadLetterChannel`, `ThrowException` (×5)
-
-**Redelivery Config**: `MaximumRedeliveries`, `RedeliveryDelay`, `BackOffMultiplier`, `UseExponentialBackOff`, `Handled`, `ExceptionHandled`
-
-**Logging**: `Log` (template / lambda / scope), `EndLog()`
-
-**Validation**: `Validate`, `ValidateJsonSchema` (×2), `ValidateXsd` (×3), `ValidateXsdFile`, `ValidateFluent`, `ValidateAnnotations`
-
-**Lifecycle**: `Transacted`, `RollbackAll`, `Respond`, `SetPattern`, `Stop`
-
-**Telemetry**: `Traced` (scope or inline), `EndTraced()`, `Metered` (scope or inline), `EndMetered()`
-
-**Advanced EIP**: `Saga`, `IdempotentConsumer`, `Throttle`, `CircuitBreaker`, `Resequence`, `Enrich`, `PollEnrich`
-
-**Scope**: `End()` — universal scope closer
-
----
-
-## XML Route Tools
-
-Routes can also be written as XML: [redb.Route.Xml](redb.Route.Xml/README.md) loads `*.route.xml`
-documents into the same route definitions the C# DSL produces. [XmlDemo](demo/XmlDemo/README.md) is a
-worked example. Two developer tools ship with it; neither is needed on a server.
-
-**`redb-route-xml`**, a .NET tool (package `redb.Route.Xml.CodeGen`, runs on .NET 8, 9 and 10):
-
-```bash
-dotnet tool install -g redb.Route.Xml.CodeGen
-
-redb-route-xml xsd bin/Debug/net10.0 --out schema                  # the schema editors validate against
-redb-route-xml csharp routes/main.route.xml --namespace My.Routes  # the fluent C# the XML parses into
-redb-route-xml mermaid routes/main.route.xml --bin bin/Debug/net10.0  # a flowchart of the routes
-redb-route-xml new MyRoutes                                        # scaffold a route project
-redb-route-xml check .                                             # validate a route project
-redb-route-xml pack . --version 1.0.0                              # package it for a worker
-```
-
-`--bin` gives `mermaid` the project's build output: a route that names its own types (`<unmarshal
-target=>`) or package elements (`<redbSave>`, `<cache>`) needs it, a plain one does not. Schemas and other
-`file=` references resolve in `csharp`, `mermaid` and `check` alike: under the project's `resources/` first
-(`file="order.xsd"`), then from the project root (`file="resources/order.xsd"`), as they do in the package.
-
-Keep the tool on the same version as the runtime. Whenever it reads a bin directory (`xsd`, `elements`,
-`catalog`, `check`, `pack`, `mermaid --bin`) it compares its own `redb.Route.Xml` with the one there and refuses to run on
-a mismatch: a tool of another version would read their types as nothing at all.
-Upgrade it together with the packages: `dotnet tool update -g redb.Route.Xml.CodeGen --version <version>`.
-
-**VS Code extension**: completion, validation and enum hints from the XSD, a route tree in the Explorer
-and a graph editor over the XML text. Source and details: [vscode-redb-route](vscode-redb-route/README.md).
-The packaged `.vsix` is attached to the [GitHub release](https://github.com/redbase-app/redb-route/releases)
-of every version; install it with `Extensions: Install from VSIX...`.
-
----
-
-## URI Scheme Reference
-
-| Scheme | Package | Entry point |
-|--------|---------|-------------|
-| `direct:` | redb.Route | `Direct.Endpoint("name")` |
-| `seda:` | redb.Route | `Seda.Consume("name")` / `Seda.Send("name")` |
-| `timer:` | redb.Route | `TimerDsl.Every("name")` / `TimerDsl.Once("name")` |
-| `log:` | redb.Route | `LogDsl.Info("name")` |
-| `mock:` | redb.Route | `MockDsl.Endpoint("name")` |
-| `kafka:` | redb.Route.Kafka | `Kafka.Topic("name")` |
-| `rabbitmq:` | redb.Route.RabbitMQ | `Rabbit.Queue("name")` |
-| `redis:` | redb.Route.Redis | `Redis.Subscribe("ch")` / `Redis.Set("key")` / … |
-| `sql:` | redb.Route.Sql | `Sql.Poll("query")` / `Sql.Execute("stmt")` / `Sql.Procedure("sp")` |
-| `http:` / `https:` | redb.Route.Http | `Http.Get("path")` / `Http.Listen("path")` / … |
-| `as2:` / `as2s:` | redb.Route.As2 | `As2.Receive("path")` / `As2.Send("url")` / `As2.ReceiveMdn("path")` |
-| `grpc:` | redb.Route.Grpc | `GrpcDsl.Call("host:port")` / `GrpcDsl.Listen("host:port")` |
-| `soap:` / `soaps:` | redb.Route.Soap | `Soap.Call("url")` / `Soap.Listen("path")` |
-| `file:` | redb.Route.File | `FileDsl.Read("dir")` / `FileDsl.Write("dir")` |
-| `sftp:` | redb.Route.Sftp | `Sftp.Directory("path")` |
-| `mqtt:` | redb.Route.MqttNet | `Mqtt.Subscribe("topic")` / `Mqtt.Publish("topic")` |
-| `amqp:` | redb.Route.Amqp | `Amqp.Address("name")` |
-| `mail:` | redb.Route.Mail | `Smtp.Send("host")` / `Imap.Read("host")` / `Pop3.Read("host")` |
-| `tcp:` | redb.Route.Tcp | `TcpDsl.Listen("host:port")` / `TcpDsl.Connect("host:port")` |
-| `websocket:` | redb.Route.WebSocket | `Ws.Listen("host:port/path")` / `Ws.Connect("host:port/path")` |
-| `cron:` / `qtimer:` | redb.Route.Quartz | `Cron.Schedule("name", "expr")` / `QTimer.Every("name")` |
-| `exec:` | redb.Route.Exec | `ExecDsl.Run()` (producer) / `ExecDsl.Run(...).Schedule("5m")` (scheduled consumer) |
-| `llm:` | redb.Route.Llm | `Llm.Factory("haiku")` / `Llm.Factory("openai")` / `Llm.Factory("groq")` / … |
-| `mcp:` | redb.Route.Llm.Mcp | `mcp://serverName/toolName` — auto-registered from MCP `tools/list` |
-| `asb:` | redb.Route.AzureServiceBus | `Asb.Queue("name")` / `Asb.Topic("name", "sub")` |
-| `es:` | redb.Route.Elasticsearch | `Es.Index("name")` |
-| `fstore:` / `fbstorage:` / `fcm:` | redb.Route.Firebase | `Firestore.Collection("name")` / `FirebaseStorage.Bucket("b")` / `Fcm.Token("t")` |
-| `ftp:` / `ftps:` | redb.Route.Ftp | `Ftp.Directory("/path")` |
-| `wmq:` | redb.Route.IbmMq | `Wmq.Queue("name")` / `Wmq.Topic("name")` |
-| `ldap:` / `ldaps:` | redb.Route.Ldap | `LdapDsl.Search("baseDn")` |
-| `s3:` | redb.Route.S3 | `S3.Bucket("name")` |
-| `sqs:` / `sns:` | redb.Route.Sqs | `Sqs.Queue("name")` / `Sns.Topic("name")` |
-| `telegram:` | redb.Route.Telegram | `Tg.Receive(token)` / `Tg.Send(token)` |
-| `signalr:` | redb.Route.SignalR | `SignalR.Hub("/hub")` |
-| `cache:` | redb.Route.Cache | `.Cache("key", ttl) … .EndCache()` (scope) / `To("cache:region?action=get&key=…")` |
-
-> **Note.** There is no `quartz:` URI scheme by design. Quartz scheduling integrates via the
-> Worker host (`ConfigureQuartz`) and triggers routes through `cron:` (Cron expressions) or
-> `qtimer:` (interval timers). A `quartz:` URI would conflate scheduling configuration with
-> route addressing.
-
----
-
-## Transport Capability Matrix
-
-What each transport can do as a source (`From`) and as a sink (`To`), and which advanced features it supports.
-
-| Transport | Consumer (`From`) | Producer (`To`) | Request-Response (InOut) | Transactions | Streaming | Notes |
-|-----------|:--:|:--:|:--:|:--:|:--:|-------|
-| Direct | Yes | Yes | Yes | — | — | In-process synchronous |
-| SEDA | Yes | Yes | — | — | Yes | In-memory bounded queue, multi-consumer |
-| Timer | Yes | — | — | — | — | Periodic / once-off trigger |
-| Mock | Yes | Yes | — | — | — | Test-only, records messages |
-| Log | — | Yes | — | — | — | Sink for logging |
-| Kafka | Yes | Yes | — | Yes | Yes | EOS: transactional producer, `Acks=All`, `IsolationLevel=ReadCommitted`, manual commits |
-| RabbitMQ | Yes | Yes | Yes | Yes | — | Publisher confirms (`MaxOutstandingConfirms`), `Mandatory` flag, transacted channels, automatic recovery, RPC |
-| Redis | Yes | Yes | — | — | Yes | Pub/Sub + Streams + KV ops |
-| AzureServiceBus | Yes | Yes | Yes | Yes | — | Sessions, scheduled, RPC |
-| IbmMq | Yes | Yes | Yes | Yes | — | Queues + topics + RPC |
-| Amqp | Yes | Yes | Yes | — | — | AMQP 1.0; RPC via `ReplyTo`/`CorrelationId`, `ExchangePattern.InOut` auto-detected. Connects to Amazon MQ (ActiveMQ/RabbitMQ flavour), Azure Service Bus, Apache Artemis |
-| Sql | Yes (poll) | Yes | — | Yes | — | Polling source, batch sink, stored procs |
-| Elasticsearch | — | Yes | — | — | — | Index, search, CRUD |
-| Firebase | Yes (Firestore) | Yes | — | — | Yes | Firestore, Cloud Storage, FCM |
-| S3 | Yes (poll) | Yes | — | — | Yes | Multipart upload/download |
-| SQS | Yes (poll) | Yes | — | Yes | — | Amazon SQS — long-poll, `ConcurrentConsumers(N)`, FIFO, visibility timeout + heartbeat, transacted ack |
-| SNS | — | Yes | — | — | — | Amazon SNS — topic publish, FIFO, SNS→SQS fan-out |
-| Telegram | Yes (long-poll) | Yes | — | — | — | Bot API — send/document/photo/edit/delete/answer, 429 `retry_after`, inline/reply keyboards, webhook unpack; at-most-once |
-| Ldap | — | Yes | — | — | — | Search and CRUD |
-| Http | Yes (Listen) | Yes | Yes | — | Yes | Kestrel server + HttpClient |
-| Grpc | Yes (Listen) | Yes | Yes | — | Yes | Unary + streaming |
-| Soap | Yes (Listen) | Yes | Yes | — | — | SOAP 1.1/1.2, WS-Security (UsernameToken, XML-Signature, XML-Encryption), MTOM, `?wsdl`; shares the Kestrel host with `Http` |
-| WebSocket | Yes | Yes | — | — | Yes | Text/binary frames |
-| SignalR | Yes (Hub) | Yes | — | — | Yes | Hub server + client broadcast |
-| Tcp | Yes | Yes | — | — | Yes | Text-line and length-prefixed |
-| File | Yes (poll) | Yes | — | — | — | Atomic writes, file locking |
-| Ftp | Yes (poll) | Yes | — | — | — | FTP/FTPS |
-| Sftp | Yes (poll) | Yes | — | — | — | SSH key auth, proxy |
-| Mail | Yes (IMAP/POP3) | Yes (SMTP) | — | — | — | IDLE push for IMAP |
-| MqttNet | Yes | Yes | — | — | Yes | MQTT 5.0, shared subscriptions |
-| Quartz | Yes | — | — | — | — | Cron / interval triggers |
-| Exec | Yes (scheduled) | Yes | Yes | — | — | Local processes; `AllowedCommands` allowlist, `WorkingDirectory` pin, `TimeoutMs`, byte caps; primary use as `.AsLlmTool("shell")` |
-| Llm | — | Yes | Yes | — | Yes | LLM connector — universal OpenAI-compat (14 vendors) + native Anthropic Messages API; tool-loop agent engine; persistent conversation/approval/budget/idempotency stores via `AddRedbLlmStorage()` |
-| Mcp | — | Yes | — | — | — | MCP-client connector — spawns external MCP servers (stdio + HTTP/SSE), auto-discovers tools via `tools/list` and registers them as `ILlmToolDescriptor`. Cancellation forwarded as `notifications/cancelled`; auto-restart on transport failure |
-
-Legend: Yes supported · — not applicable.
-
-For transports that support transactions, combine with `.Transacted()` to wrap pipeline steps in a `TransactionScope`. For InOut transports, use `From(...InOut()).Process(...).Respond()` to return a response to the caller.
-
----
-
-## Packages
-
-| Package | NuGet | Description |
-|---------|-------|-------------|
-| `redb.Route` | [![NuGet](https://img.shields.io/nuget/v/redb.Route?label=)](https://www.nuget.org/packages/redb.Route) | Core engine: DSL, processors, expressions, telemetry |
-| `redb.Route.Kafka` | [![NuGet](https://img.shields.io/nuget/v/redb.Route.Kafka?label=)](https://www.nuget.org/packages/redb.Route.Kafka) | Apache Kafka (Confluent) |
-| `redb.Route.RabbitMQ` | [![NuGet](https://img.shields.io/nuget/v/redb.Route.RabbitMQ?label=)](https://www.nuget.org/packages/redb.Route.RabbitMQ) | RabbitMQ (official client 7.x) |
-| `redb.Route.Redis` | [![NuGet](https://img.shields.io/nuget/v/redb.Route.Redis?label=)](https://www.nuget.org/packages/redb.Route.Redis) | Redis (StackExchange) — Pub/Sub, Streams, KV, Lists |
-| `redb.Route.Sql` | [![NuGet](https://img.shields.io/nuget/v/redb.Route.Sql?label=)](https://www.nuget.org/packages/redb.Route.Sql) | SQL databases (ADO.NET) — Poll, Execute, Procedures |
-| `redb.Route.Http` | [![NuGet](https://img.shields.io/nuget/v/redb.Route.Http?label=)](https://www.nuget.org/packages/redb.Route.Http) | HTTP/HTTPS — client and Kestrel server |
-| `redb.Route.Http.Hosting` | [![NuGet](https://img.shields.io/nuget/v/redb.Route.Http.Hosting?label=)](https://www.nuget.org/packages/redb.Route.Http.Hosting) | Shared Kestrel host (`SharedHttpServerManager`) reused by HTTP-based transports |
-| `redb.Route.As2` | [![NuGet](https://img.shields.io/nuget/v/redb.Route.As2?label=)](https://www.nuget.org/packages/redb.Route.As2) | AS2 (RFC 4130) B2B/EDI — signed/encrypted S/MIME + MDN (sync/async/signed), interop-validated vs OpenAS2 |
-| `redb.Route.Grpc` | [![NuGet](https://img.shields.io/nuget/v/redb.Route.Grpc?label=)](https://www.nuget.org/packages/redb.Route.Grpc) | gRPC — 
+| `Mcp` | JSON-RPC 2.0 over stdio / HTTP+SSE | Model Context Protocol client. Spawns external MCP servers, runs `initialize` + `tools/list`

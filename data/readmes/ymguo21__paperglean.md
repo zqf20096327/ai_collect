@@ -1,0 +1,217 @@
+# PaperGlean
+
+[![CI](https://github.com/ymguo21/paperglean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ymguo21/paperglean/actions/workflows/ci.yml)
+
+**Hundreds of new papers a day. PaperGlean finds the few that matter to *your* research, screens
+them past the abstract, and hands the best to your coding agent for a deep read.**
+
+Keeping up with a field is a second job. Keyword alerts can't tell your topic from its neighbours,
+abstracts oversell, recommenders won't say why they picked a paper, and reading one properly means
+juggling PDFs, chats and notes. PaperGlean turns that into one loop that runs on its own every
+morning and that you shape just by talking to your coding agent. Your paper pool, ratings and
+notes stay on your machine.
+
+## One loop, end to end
+
+![How PaperGlean works](docs/how-it-works.png)
+
+1. **Collect.** New arXiv preprints arrive every day in the categories you choose. Accepted papers
+   from conferences (ICLR, NeurIPS, ICML, COLT) and journals (JMLR, Nature Machine Intelligence)
+   join the same local pool whenever you ask.
+2. **Rank.** Each research topic learns your taste from its seed papers and then from your
+   ratings. An **Explore** queue looks beyond your topics: it maps the pool into weekly research
+   clusters and draws from each, favouring clusters near your topics and those you rate highly.
+3. **Screen.** PaperGlean fetches the full text, reads the introduction and conclusion, and writes
+   a one-line gist, a **Problem / Idea / Contribution** breakdown and a **1–5 quality score** with
+   its reasons, judged against your own quality preferences.
+4. **Read and rate.** Cards appear on a local reading page. Rate interest and quality, mark what
+   you've read, and click a score to see why a paper was recommended. Every rating trains
+   tomorrow's ranking and sharpens your quality bar.
+5. **Deep-read and keep.** Mark a card **Deep read** and your agent opens a full-paper
+   conversation that explains the paper, checks its main claim, answers your questions and audits
+   the evidence when you ask. Say *"Archive this"* to save the explanation, your discussion notes
+   and any idea it sparked as a Markdown note, and in your own Notion workspace once you set one up
+   ([how](#deep-reading-and-archiving)).
+
+Along the way, your agent can also search Semantic Scholar, OpenAlex, OpenReview and arXiv, follow
+citations and fetch any paper's full text and figures with the same tools.
+
+## Make it yours
+
+Tell your agent what you want and it edits your profile and settings, showing each change for
+your approval first. No YAML by hand.
+
+| Shape | What you can change |
+|---|---|
+| **What you follow** | Topics, each defined by a description and seed papers the agent finds and verifies with you; constraints for work you never want to see; arXiv categories |
+| **How much you see** | Cards per topic and per venue across arXiv, conferences and journals; Explore on or off; extra rounds on demand |
+| **What counts as good** | Your quality bar and written preferences, calibrated against your own ratings |
+| **Your field** | A machine-learning rubric by default, an AI4Science profile as a plugin, or your own rubric |
+| **Your sources** | Any conference or journal, other daily feeds, full-text sources and search indexes, each a small plugin |
+| **Your stack** | Your LLM provider, the Gemini embedding model, Markdown notes with or without your Notion workspace, your own deep-read and archive skills, English or Chinese output, and the daily time and timezone |
+
+Not sure where to start? Ask *"What settings can I tune?"*, or *"Find emerging interests"* to
+turn the clusters you keep rating highly into new topics.
+
+## Quick start
+
+You need [uv](https://docs.astral.sh/uv/), which installs the Python PaperGlean runs on (3.12) for
+you, an LLM provider that supports the OpenAI Responses API, and a Gemini
+API key for embeddings. Other LLM protocols are covered under
+[Extending PaperGlean](#extending-paperglean).
+
+```sh
+git clone https://github.com/ymguo21/paperglean.git && cd paperglean
+uv sync
+cp user/shared/.env.example user/shared/.env
+uv run paperglean user add alice
+```
+
+Replace `alice` with your user ID, or have the agent create the user during
+setup. Fill in `user/shared/.env`. The template provides an example LLM model
+ID, endpoint defaults, and an embedding model.
+
+| Variable | Value |
+|---|---|
+| `LLM_API_KEY` | Required. Key for your LLM provider |
+| `LLM_MODEL` | Required. Model ID from your LLM provider |
+| `LLM_BASE_URL` | Required. Responses API base URL for your LLM provider; the template has the OpenAI API |
+| `EMBED_API_KEY` | Required. Gemini key from [Google AI Studio](https://aistudio.google.com/apikey) |
+| `EMBED_MODEL` | Optional. Gemini embedding model; the template has `gemini-embedding-001`. Changing it re-embeds your paper pool over the next runs |
+| `EMBED_BASE_URL` | Optional. Gemini API base URL, or a relay for it; the template has Google's endpoint |
+| `OPENREVIEW_USERNAME`, `OPENREVIEW_PASSWORD` | Optional. Your [OpenReview](https://openreview.net) account for conference ingest and PDF downloads during screening and deep reading |
+| `S2_API_KEY` | Optional. Raises the [Semantic Scholar](https://www.semanticscholar.org/product/api) limit for `paperglean paper` and seed title resolution |
+| `OPENALEX_API_KEY` | Optional. [OpenAlex](https://openalex.org) API key used for OpenAlex search and when looking up open-access PDFs |
+
+Then open your coding agent in the repository and say **"Set up PaperGlean."**
+The agent checks your setup, researches seed papers and builds your research
+profile with you, runs the first batch, and installs the daily schedule.
+
+After an interactive OpenReview login, PaperGlean refreshes the access token
+automatically while OpenReview accepts the cached refresh token. `paperglean
+check` reports the cached expiry times and tells you when to sign in again.
+
+### Platform support
+
+PaperGlean runs on Linux and macOS. On Windows, use
+[WSL](https://learn.microsoft.com/windows/wsl/): PaperGlean relies on `fcntl` file locks, which
+Windows lacks, and schedules the daily run with a systemd user timer on Linux or a launchd agent
+on macOS. Under WSL, enable systemd before running `paperglean schedule install`.
+
+## Working with your agent
+
+You operate PaperGlean by talking to your coding agent. It follows the
+[playbooks](playbooks/) and shows a diff for your confirmation before editing
+`user/<user_id>/profile.yaml`.
+
+| What you want to do | What to say to your agent | What happens |
+|---|---|---|
+| **Read today's cards** | *"Show me today's cards."* | Opens the card page and summarizes today's batch by topic and queue in chat. |
+| **Deep-read marked papers** | *"Deep-read the papers I marked today."* | Starts a separate conversation for each marked paper so you can ask follow-up questions. |
+| **Archive a deep read** | *"Archive this."* in the paper's deep-read conversation | Saves the explanation verbatim with your discussion notes and any idea card as a Markdown note, and as a Notion page once you set one up, under one of your profile's topics. |
+| **Get another round today** | *"Give me another round of papers today."* / *"Add two more rounds today."* | Runs `paperglean daily --extra` to screen fresh papers from the pool and append new cards to today's page. The daily schedule is unaffected. |
+| **Add venues to the pool** | *"Add ICLR 2026 to my pool."* / *"Refresh JMLR."* | Ingests accepted conference papers (one of the latest editions) or journal articles, maps decisions to tiers, and embeds them. Other venues can be added as small plugins. |
+| **Find emerging interests** | *"Find emerging interests."* | Groups the cards you liked or marked for deep reading outside your topics into candidate topics, shows what each would bring, and helps turn one into a topic. |
+| **Manage research topics** | *"Add a topic on model merging."* / *"Refine my in-context learning topic."* / *"Retire this topic."* | Researches and verifies seed papers, then updates your profile after your confirmation. |
+| **Calibrate quality screening** | *"Calibrate the quality scores."* | Compares the LLM's quality scores with yours, lists disagreements, and suggests a `tau_q` threshold or preference changes. |
+| **Understand or tune settings** | *"What settings can I tune?"* / *"Show more arXiv papers and raise the quality bar."* | Explains your quotas, quality bar, and ranking settings, and applies the edits you confirm. |
+
+### Deep reading and archiving
+
+Deep-read conversations use the two skills that ship in `.claude/skills/`: `paperglean-explainer`
+explains the paper and checks its main claim, and `paperglean-archiver` keeps it. Saying
+*"Archive this"* saves a Markdown note in `user/<user_id>/archive/`, named after the paper's title:
+the explanation verbatim, your discussion notes and any idea card, with the figures drawn in the
+conversation saved beside it. The note is filed under one topic from your profile. When none fits,
+the agent proposes a new topic, which joins your profile unfollowed (`active: false`) once you
+accept it, so your daily cards do not change.
+
+To file deep reads in your own Notion workspace as well:
+
+1. Create an internal integration at
+   [notion.so/profile/integrations](https://www.notion.so/profile/integrations) that can read,
+   update and insert content.
+2. Save its token in `user/<user_id>/notion.json` as `{"token": "<token>"}` and run
+   `chmod 600 user/<user_id>/notion.json`. Keep the token out of chat: the agent never asks for it
+   or prints it.
+3. Tell your agent *"Set up Notion archiving."* It lists the archive and topics databases to
+   create; once you share them with the integration, it finds them and records their IDs in the
+   same file.
+
+From then on, *"Archive this"* also creates a Notion page. To explain or archive with other skills,
+name them under `deep_read` in `user/<user_id>/settings.yaml`.
+
+### Using the reading page directly
+
+- Open the page with `uv run paperglean --user alice web`, adding `--date YYYY-MM-DD` for another day.
+- On a remote machine, look up the user's port with `uv run paperglean user list`, forward it with `ssh -L PORT:127.0.0.1:PORT user@host`, and open the printed URL locally.
+
+### Deploy the paper tools as an MCP server
+
+PaperGlean's paper commands work locally as soon as it is installed. To give
+other agents and cloud chats the same tools, export them as **paper-server**, a
+standalone MCP project with its own deployment guide:
+
+```sh
+uv run paperglean mcp export ~/paper-server
+```
+
+Copy the directory to your server, open your coding agent in it and say
+**"Deploy paper-server."** The agent follows the exported `AGENTS.md`: it
+installs the environment, checks the tools against a known paper, connects the
+server to an access path you choose (an authenticated reverse proxy, a private
+network or an SSH tunnel), installs a systemd service and gives you the endpoint
+to register. To update, export to the same directory again; `.env` and `state/`
+are kept.
+
+## Data and configuration
+
+PaperGlean stores local files under `user/` by default. Set `PAPERGLEAN_HOME` to
+use another directory. Git tracks the templates in `user/` and ignores
+the local files.
+
+- `user/<user_id>/` contains your `profile.yaml`, optional `settings.yaml`
+  including the web port, seed proposals, `archive/` for deep-read notes, an
+  optional `notion.json` for Notion archiving, and `data/` for the database, gate
+  reports, and logs.
+- `user/shared/` holds provider credentials in `.env`, the OpenReview token
+  cache, the embedding cache, shared pacing locks for paper sources, and
+  `plugins/` for your own plugins.
+
+Select a user with `--user <user_id>` or set `PAPERGLEAN_USER`. The option takes
+precedence, and PaperGlean selects the only user automatically when neither is
+set. Users sharing one OS account can access each other's directories and data.
+See [AGENTS.md](AGENTS.md) for the CLI reference and playbook map.
+
+## Extending PaperGlean
+
+PaperGlean's sources and providers are registered extension points. A plugin is a Python file in
+`user/shared/plugins/`, or an installed package that advertises the `paperglean.plugins`
+entry-point group; [docs/plugins.md](docs/plugins.md) is the author's guide.
+
+| To add | Write | Guide |
+|---|---|---|
+| A conference or journal | A venue plugin, often two lines for OpenReview, PMLR or Crossref venues | [Plugins](docs/plugins.md) |
+| A source collected every day, like arXiv | A feed plugin | [Plugins](docs/plugins.md#feeds) |
+| Another place to find a paper's PDF or text | A full-text fetcher | [Plugins](docs/plugins.md) |
+| Another index for `paperglean paper search` | A search source; PubMed ships as the optional plugin `pubmed_search.py` | [Plugins](docs/plugins.md#search-sources) |
+| An LLM provider that does not speak the Responses API | An LLM backend | [LLM backends](docs/llm-backends.md) |
+| Scoring guidance for another field | A contribution profile or a whole rubric | [Screening rubrics](docs/rubrics.md) |
+
+Screening scores papers with a machine-learning rubric by default. An AI4Science profile ships as
+[`paperglean/resources/plugins/ai4science.py`](paperglean/resources/plugins/ai4science.py); copy it
+into `user/shared/plugins/` and add it to `screening.profiles` to use it.
+
+A plugin is ordinary Python that runs with your privileges and can read your credentials. Install
+only plugins whose code you have read or whose authors you trust. `paperglean check` lists every
+loaded plugin, what it registered, and any credential it declares that is not set.
+
+## Contributing
+
+Contributions are welcome, from venue plugins to playbooks and core features. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, tests and where each kind of change
+goes, and [SECURITY.md](SECURITY.md) to report a vulnerability.
+
+## License
+
+PaperGlean is available under the [MIT License](LICENSE).

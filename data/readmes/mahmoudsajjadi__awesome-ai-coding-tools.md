@@ -107,6 +107,7 @@ Use these questions to narrow down the right tool for your setup:
 - [Kiro](https://kiro.dev/) — Next-generation agentic IDE featuring real-time collaborative agents and multi-file intent parsing.
 - [PearAI](https://trypear.ai/) — Open-source alternative to Cursor built on VS Code with transparent model routing and customizable backends.
 - [Trae](https://www.trae.ai/) — Adaptive AI-powered IDE by ByteDance featuring Claude 3.5 Sonnet / GPT-4o integration, workspace-wide context indexing, and agentic code transformation.
+- [Verboo Code](https://github.com/verbeux-ai/verboo-code-v2) — MIT-licensed Tauri desktop coding agent for local project workspaces. Model inference uses a Verboo account and cloud-hosted models.
 - [Volt](https://github.com/LeulAria/volt) — Open-source (MIT) agentic IDE built on the VS Code core that drives Claude Code and Codex agent CLIs over ACP and supports local LLMs via Ollama, with hunk-level review of agent edits and Git checkpoints.
 - [Windsurf](https://windsurf.com/) — Agentic IDE by Codeium featuring "Flows" that track real-time developer context and synchronized multi-step edits.
 - [Zed](https://zed.dev/) — Lightning-fast, GPU-accelerated code editor written in Rust with deep model integration and multi-model assistant panels.
@@ -124,6 +125,7 @@ Use these questions to narrow down the right tool for your setup:
 - [Avante.nvim](https://github.com/yetone/avante.nvim) — Neovim plugin designed to emulate Cursor AI's multi-file editing capabilities natively in Lua.
 - [Claude Code](https://code.claude.com/docs) — Agentic command-line tool capable of autonomous directory indexing, running bash commands, handling git diffs, and orchestrating complex multi-file refactors.
 - [Cline](https://github.com/cline/cline) — Autonomous coding agent extension for VS Code that executes terminal commands, inspects local browser previews, and requests human-in-the-loop permission.
+- [Codex Desk](https://github.com/blucca/codex-desk) — Free, MIT-licensed local browser workbench for existing Codex CLI conversations: search saved decisions, read original history, prepare follow-ups, and explicitly continue the same native thread. Uses the installed CLI and current provider settings; model usage costs and local-model availability follow that Codex configuration.
 - [Codewhale](https://github.com/codewhale-hq/Codewhale) — Open-source (MIT) terminal coding agent written in Rust that supports any model and splits tasks across multiple agents.
 - [Codex CLI](https://github.com/openai/codex) — Command-line interface for OpenAI's coding models optimized for fast in-terminal code modifications and script execution.
 - [DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix) — Open-source (MIT) coding agent for software engineering tasks.
@@ -134,8 +136,11 @@ Use these questions to narrow down the right tool for your setup:
 - [jcode](https://github.com/1jehuang/jcode) — Open-source (MIT) Rust coding agent harness built for multi-agent development workflows.
 - [Kilo Code](https://github.com/Kilo-Org/kilocode) — Open-source terminal-based developer coding assistant engineered for low latency workflows.
 - [Mentat](https://github.com/AbanteAI/archive-old-cli-mentat) — Open-source AI tool capable of coordinating git workflows directly in the terminal (historical CLI archived; team pivoted to MentatBot).
+- [Mercury CLI](https://github.com/Whq02/MercuryCLI) — Open-source (Apache-2.0) terminal coding CLI with a built-in debugger (bundled Python/JS adapters), 57-language syntax-tree search and rewrite, and cloud or local LLMs (Ollama, vLLM, llama.cpp).
 - [OMK](https://github.com/dmae97/omk) — Open-source multi-agent coding CLI for the terminal (TypeScript, MIT). Switch models mid-session; finish goals only when your test passes.
+- [Open Max](https://github.com/Max17190/open-max) — Open-source (MIT) high-performance, self-extensible terminal coding agent harness in Rust, optimized for prompt caching. Writes new tools and skills as files and calls them on its next step; works with OpenAI-compatible, Anthropic, and local models (Ollama, vLLM, llama.cpp).
 - [OpenCode](https://github.com/anomalyco/opencode) — Provider-agnostic open-source terminal coding agent harness supporting custom agent loops, local model routing, and unified diff execution.
+- [Open Interpreter](https://github.com/openinterpreter/openinterpreter) — Open-source (Apache-2.0) terminal coding agent that runs code locally and supports open-weight models.
 - [Qwen Code](https://github.com/QwenLM/qwen-code) — Open-source AI coding agent CLI by QwenLM for terminal-based code editing, debugging, and repository workflows.
 - [Roo Code](https://github.com/RooVetGit/Roo-Code) — Community-driven autonomous coding assistant extension for VS Code (repository archived May 2026).
 - [RTK (Rust Token Killer)](https://github.com/rtk-ai/rtk) — Single-binary Rust CLI proxy that reduces LLM token consumption on common developer commands with zero external dependencies.
@@ -179,6 +184,7 @@ Use these questions to narrow down the right tool for your setup:
 - [ReMCP](https://github.com/getremcp/remcp) — Hosted OAuth MCP for terminal, file, and browser actions on explicitly paired computers; actions may change device state.
 - [Serena](https://github.com/oraios/serena) — MCP toolkit for coding agents providing semantic symbol retrieval and code editing capabilities.
 - [sqlite-graph-memory](https://github.com/tonydzi/sqlite-graph-memory) — Local stdio MCP server and CLI that lets Claude Code, Cursor or Codex recall from a markdown or Obsidian notes folder, combining vector search with hops along `[[wikilinks]]` in a single SQLite file; embeddings run locally via ONNX. MIT.
+- [Taskhold](https://taskhold.com/) — Hosted remote MCP server (Streamable HTTP, OAuth connect) that gives Claude Code, Cursor and Codex a shared task list: agents plan steps, report live progress and block with a question you answer from a live board. Paid ($12/month, 7-day trial); a task list, not a model, so local-LLM support depends on the client. Docs: https://taskhold.com/docs.
 
 ### Top Open-Weight Coding Models
 
@@ -205,6 +211,7 @@ Use these questions to narrow down the right tool for your setup:
 - [code-review-graph](https://github.com/tirth8205/code-review-graph) — Local-first code intelligence graph for MCP and CLI that builds a persistent codebase map so AI coding tools read only relevant context during reviews.
 - [CodeRabbit](https://coderabbit.ai/) — AI-driven pull request reviewer providing line-by-line feedback, sequence diagrams, and security vulnerability checks.
 - [Cover-Agent](https://github.com/Codium-ai/cover-agent) — Open-source generative testing tool that iteratively generates unit tests until target coverage is met.
+- [Enhanciar](https://enhanciar.in) — Paid web app that reviews GitHub pull requests with the whole codebase as context, and answers code questions with source links over a hosted MCP server. Uses your own AI key.
 - [Keploy](https://github.com/keploy/keploy) — Open-source zero-code test generator that captures real network calls and creates automated regression test suites.
 - [Qodo (CodiumAI)](https://www.qodo.ai/) — Comprehensive code integrity platform analyzing PRs, writing regression tests, and enforcing code standards.
 - [Semgrep Assistant](https://semgrep.dev/) — Combines deterministic static analysis (AST rules) with LLM explanations to eliminate false-positive security findings.

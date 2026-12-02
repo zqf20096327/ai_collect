@@ -33,7 +33,7 @@ The central idea is simple: **an agent should have its own place on your desktop
 
 The repository contains both the Slate runtime and the SlateOS desktop configuration. You can start with the conversational shell or deploy the integrated desktop.
 
-> **Project status:** Pre-alpha · current version **0.1.1**. The core workflow runs end to end on the development system. Hardware and application compatibility are still being expanded; a live/installer image builds from the flake and is being tested. See [project status](#project-status) for current boundaries.
+> **Project status:** Pre-alpha · current version **0.3.0**. The core workflow runs end to end on the development system. Hardware and application compatibility are still being expanded; the live image installs SlateOS with a graphical installer, tested in virtual machines (x86_64 and aarch64), not yet on real hardware. See [project status](#project-status) for current boundaries.
 
 ## Why SlateOS
 
@@ -45,7 +45,7 @@ For applications that require the user's seat, Slate provides an explicit fallba
 
 ### Your agent, integrated into the system
 
-Slate launches the official **Claude Code** or **Codex** CLI and integrates through their headless interfaces and available extension points. Authentication and model access remain with your chosen backend; Slate does not call model APIs directly. Switch backends from the shell or Settings → AI.
+Slate launches the official **Claude Code** or **Codex** CLI and integrates through their headless interfaces and available extension points. With a subscription, authentication and model access remain with your chosen backend. You can also connect **an API key of your own**, in OpenAI's or Anthropic's format (an address, a key, a model): Claude Code then talks to a gateway on your machine, which holds the key and reaches your service, and approvals, audit and undo work the same. The installer and the first login ask which; Settings → AI changes it. SlateOS's image contains neither CLI: each computer downloads them when it is installed, or later from Settings → AI. See [connecting the agent](docs/agent-connection.md).
 
 ### A shell for both intent and commands
 
@@ -102,7 +102,9 @@ For backend options and shell behavior, see the [slash reference](crates/slash/R
 
 ### Run the SlateOS desktop
 
-The integrated desktop is distributed as a **NixOS flake module**, with package outputs for `x86_64-linux` and `aarch64-linux`. Use an existing NixOS machine or VM.
+To install SlateOS on an empty disk or in a virtual machine, download the image attached to the [latest release](https://github.com/BenchGrid-dev/slate/releases/latest) (two parts; the release notes say how to join them), start from it and choose **Install SlateOS**. An installed system then updates itself.
+
+The integrated desktop is also distributed as a **NixOS flake module**, with package outputs for `x86_64-linux` and `aarch64-linux`, for an existing NixOS machine or VM.
 
 Add the Slate input to your system's existing `flake.nix`:
 
@@ -123,7 +125,7 @@ slate.nixosModules.default
 }
 ```
 
-Rebuild using your usual NixOS workflow and log in to the sway session. This enables the SlateOS desktop profile, installs the runtime and default Claude Code backend, starts the user services, and sets `slash` as the selected user's login shell. Sign in to the backend from **Settings → AI**, then press **Super+s**.
+Rebuild using your usual NixOS workflow and log in to the sway session. This enables the SlateOS desktop profile, installs the runtime and the default Claude Code backend (an unfree package: your configuration allows it, or sets `services.slate.agents`), starts the user services, and sets `slash` as the selected user's login shell. Sign in to the backend from **Settings → AI**, then press **Super+s**.
 
 The module links the bundled OS Skills for Claude Code at every login and again after each upgrade (the `slate-skills` user service), selected according to the tools and distribution available on the machine. Outside the module, link them from within `slash`:
 
@@ -167,6 +169,7 @@ Terminal                         Desktop prompt
 | [`slate`](crates/slate) | Management CLI, agent hooks, MCP tools, and OS Skills installation. |
 | [`slate-desktop`](crates/slate-desktop) | Wayland seat ownership, window capture, input, window management, and desktop MCP tools. |
 | [`slate-proto`](crates/slate-proto) | Shared protocol types for local process communication. |
+| [`slate-update`](crates/slate-update) | `slateos-update`: finds a newer release, builds it beside the running system, starts it once on trial. |
 | [`skills/base`](skills/base) | Thirteen task guides: audio, brightness, displays, windows and applications, networking, services, system configuration, undo, office documents, mail and calendar, PDFs, media playback, text editing. |
 | [`distro`](distro) | NixOS module, sway profile, panel, launcher, notifications, the application suite, and Python/GTK4 prompt and settings applications. |
 
@@ -182,7 +185,7 @@ With Claude Code and `slated` connected, tool calls are classified into three po
 | **Reversible** | Attempt a task snapshot, then allow the operation. |
 | **Confirm** | Request approval before proceeding, unless approval has already been granted or bypassed. |
 
-Rules can be customized in `~/.config/slate/policy.toml`; unknown tools default to Confirm. Tool checks and results are recorded through the Claude Code hooks. Codex currently uses its configured sandbox with task-level records in `slated`; this repository does not yet provide equivalent per-tool approvals, auditing, or automatic snapshots for that backend.
+Rules can be customized in `~/.config/slate/policy.toml`; unknown tools default to Confirm. Tool checks and results are recorded through the agent's hooks: Claude Code's, given for each run, and Codex's, installed for the system (`/etc/codex/hooks.json`, which SlateOS writes). Codex additionally starts inside its own sandbox (no network, no root, writes only under the current directory); Settings, AI lifts it.
 
 **Undo restores local files within a recorded task's scope.** It requires a successful snapshot of a user-owned btrfs subvolume, normally the home directory or `SLATE_SNAPSHOT_ROOT`. It does not reverse remote actions, messages, or arbitrary application state. Recovery compares scoped directories with the snapshot, so later edits in those directories may also appear in the plan; use `/undo --preview` first.
 
@@ -192,16 +195,16 @@ Read the [policy reference](docs/policy.md) and [snapshot design](docs/decisions
 
 ## Project status
 
-The current development baseline is **NixOS 26.05 with sway 1.12**. The repository includes unit tests and real-desktop end-to-end suites; automated CI runs Rust formatting, Clippy, builds, and unit tests. Desktop and agent integration tests require a configured machine and are run separately.
+The current development baseline is **NixOS 26.05 with sway 1.12**. The repository includes unit tests and real-desktop end-to-end suites; automated CI runs Rust formatting, Clippy, builds, and unit tests, and evaluates both images; before a minor release it also installs the x86_64 image in a virtual machine, boots the result and updates it. Desktop and agent integration tests require a configured machine and are run separately.
 
 | Area | Available today | Next steps |
 | --- | --- | --- |
-| Agent interface | Claude Code and Codex adapters; terminal and desktop prompt; session resume within a running shell. | Conversation history across prompt sessions. |
-| Desktop control | Dedicated agent seat with its own background screen, accessibility-tree elements and actions (AT-SPI2), per-window capture, Unicode input, focus verification, window arrangement, and user-seat fallback. | Ghost cursor, compositor seat filtering, broader app coverage (Qt, Chromium, Flatpak). |
-| Task controls | Claude Code approval broker and tool audit, task records, memories, btrfs snapshots, scoped undo, and consented root (sudo asks the person through a dialog). | Codex approval integration, agent identity isolation, a polkit agent for GUI privilege requests. |
-| Distribution | NixOS module, desktop profile, application suite, settings app, SlateOS system commands, live/installer image (`nix build .#iso`) with `slateos-install`. | Image testing on real hardware, graphical installer, first-run agent sign-in. |
+| Agent interface | Claude Code and Codex adapters; a Claude subscription or an API key of your own (OpenAI or Anthropic format); terminal and desktop prompt; session resume within a running shell. | Conversation history across prompt sessions. |
+| Desktop control | Dedicated agent seat with its own background screen, accessibility-tree elements and actions (AT-SPI2), per-window capture, Unicode input, focus verification, window arrangement, and user-seat fallback. | Ghost cursor, compositor seat filtering, broader app coverage (Qt). |
+| Task controls | Approval broker and tool audit for Claude Code and Codex, task records, memories, btrfs snapshots, scoped undo, and consented root (sudo and polkit ask the person through a dialog). | Agent identity isolation. |
+| Distribution | NixOS module, desktop profile, application suite, settings app, SlateOS system commands, live/installer image (attached to each [release](https://github.com/BenchGrid-dev/slate/releases/latest), or `nix build .#iso`) with a graphical installer and `slateos-install`, agent setup and a tutorial at installation and first login, software update with a trial start and a way back, from a binary cache. | Image testing on real hardware. |
 
-**Application compatibility matters.** The agent seat has been verified with foot, Firefox, and GTK3/Thunar when the seat exists before the application starts. Tested GTK4/libadwaita applications require the user-seat fallback. Qt, Chromium/Electron, and Flatpak coverage is still being investigated. The current desktop integration targets sway and its required Wayland protocols; it is not a drop-in GNOME, KDE, or X11 integration.
+**Application compatibility matters.** The agent seat has been verified with foot, Firefox, GTK3 (Thunar), and GTK4/libadwaita applications when the seat exists before the application starts. Electron and Chromium applications bind a single seat: the agent's when it opens them in the background, yours otherwise, where element actions or the user-seat fallback remain. Flatpak applications behave as their toolkit does. Applications without an accessibility tree (WeChat) are driven through screenshots and the pointer. Qt is untested. The current desktop integration targets sway and its required Wayland protocols; it is not a drop-in GNOME, KDE, or X11 integration.
 
 The next milestones focus on compatibility, execution boundaries, accessibility, and installation. See the [full roadmap](docs/roadmap.md), [toolkit compatibility notes](crates/slate-desktop/README.md#toolkit-compatibility), and [changelog](CHANGELOG.md).
 
@@ -233,6 +236,8 @@ Changes affecting the shell, daemon, or desktop also need the [end-to-end tests]
 | Guide | Contents |
 | --- | --- |
 | [NixOS setup](distro/README.md) | Installation, module options, desktop configuration, and system tools. |
+| [Connecting the agent](docs/agent-connection.md) | A subscription or an API key of your own, the provider file, and what differs. |
+| [Software update](docs/software-update.md) | How an installed system moves to a new release, the trial start, going back. |
 | [Shell reference](crates/slash/README.md) | Backend configuration, shell escapes, and session behavior. |
 | [Desktop reference](crates/slate-desktop/README.md) | MCP tools, Wayland requirements, and toolkit compatibility. |
 | [Policy reference](docs/policy.md) | Approval tiers and rule overrides. |

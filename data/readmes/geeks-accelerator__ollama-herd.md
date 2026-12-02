@@ -279,6 +279,17 @@ Two CLI entry points, one Python package:
 | [Docker](docs/guides/docker.md) | The container image: the router anywhere, nodes on Linux, never Mac or Windows nodes |
 | [Changelog](CHANGELOG.md) | What's new in each release |
 
+Guides on the website:
+
+| Guide | Description |
+|-------|-------------|
+| [Multi-machine benchmark](https://ollamaherd.com/guides/ollama-multi-machine-benchmark) | Herd against round-robin on the same machines, with the raw data |
+| [Ollama load balancing](https://ollamaherd.com/guides/ollama-load-balancing) | HAProxy, nginx, purpose-built balancers and Herd, side by side |
+| [Concurrent requests](https://ollamaherd.com/guides/ollama-concurrent-requests) | `OLLAMA_NUM_PARALLEL`, what it costs in memory, and when a second machine is better |
+| [Mac cluster](https://ollamaherd.com/guides/mac-mini-cluster) | Routing across Macs versus sharding one model over them |
+| [Open WebUI with several Ollama servers](https://ollamaherd.com/guides/open-webui-multiple-ollama-servers) | One connection for the whole fleet |
+| [Claude Code](https://ollamaherd.com/guides/claude-code) and [Codex](https://ollamaherd.com/guides/codex) | Running both agent CLIs on local models |
+
 ## Optimize Ollama for Your Hardware
 
 Ollama's defaults are conservative. On machines with lots of memory, set these to actually use the hardware you paid for:
@@ -287,7 +298,7 @@ Ollama's defaults are conservative. On machines with lots of memory, set these t
 |---------|---------|-------------|-----|
 | `OLLAMA_KEEP_ALIVE` | `5m` | `-1` (forever) | Don't unload models when you have RAM to spare. `-1` **is** valid here. |
 | `OLLAMA_MAX_LOADED_MODELS` | auto | a positive integer, e.g. `10` | Let several models stay hot. **Do not use `-1`** — it is parsed as unsigned, fails, and silently falls back to a 3-model cap. Ollama's `-1` semantics differ per variable. |
-| `OLLAMA_NUM_PARALLEL` | auto | `2`–`4` | Becomes llama-server's `-np`. Also **multiplies** the context — see the next row. |
+| `OLLAMA_NUM_PARALLEL` | `1` (MLX on Apple Silicon picks its own since Ollama 0.40.17) | `2`–`4` | Becomes llama-server's `-np`, and from Ollama 0.40.17 the MLX engine's slot count. Also **multiplies** the context — see the next row. Set it explicitly on Macs: herd can't see MLX's own choice. |
 | `OLLAMA_CONTEXT_LENGTH` | auto (by VRAM) | the largest per-slot context you need | Ollama launches llama-server with `-c NumCtx × OLLAMA_NUM_PARALLEL`. Setting this *below* what a model needs silently shrinks its context even when a client asks for more — which collapses prefix caching. Measured cost: TTFT 1.0s → 6.3s with decode throughput unchanged, so every throughput metric stays green while latency doubles. |
 
 Set via `launchctl setenv` (macOS), `systemctl edit ollama` (Linux), or system environment variables (Windows). On macOS, applying a change means quitting the Ollama **app**, not just `ollama serve` — the app inherited the old values and re-passes them to every child it respawns. Always re-check `curl -s localhost:11434/api/version` afterwards: a reboot self-updates the app, and anything that binds `:11434` first is served transparently.
@@ -304,7 +315,7 @@ uv run herd                          # start router
 uv run herd-node                     # start node agent
 
 uv sync --extra dev                  # install test deps
-uv run pytest                        # run all 2880 tests (~26s)
+uv run pytest                        # run all 2900 tests (~26s)
 uv run ruff check src/               # lint
 uv run ruff format src/              # format
 ```

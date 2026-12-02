@@ -171,9 +171,14 @@ To start playing:
 
 1. Visit the [Releases page](https://github.com/MacWulf/neuronia/releases).
 2. Download `Neuronia-Windows-x64.zip`.
-3. Extract the entire ZIP archive into a folder of your choice.
-4. Launch the Neuronia executable.
+3. Extract the entire ZIP archive into a folder of your choice. Do not run the game directly from the ZIP archive.
+4. Launch **Neuronia.exe** from the extracted folder.
 5. Start a new adventure and watch your adventurer learn.
+
+> [!IMPORTANT]
+> Always start the game using **Neuronia.exe**, not `NeuroniaGame.exe`.
+>
+> Launching `NeuroniaGame.exe` directly may prevent the neural networks and save/load services from initializing correctly. This can cause the adventurer to remain inactive during combat, prevent learning, and make saving or loading unavailable.
 
 ### System requirements
 
@@ -194,3 +199,14 @@ To start playing:
 All neural inference and training run locally on your computer.
 
 Your adventurer's progress and learned behaviour are saved locally, allowing it to continue learning across multiple gameplay sessions.
+
+## Community
+
+- [Discussions](https://github.com/MacWulf/neuronia/discussions) — discuss the game, ask questions, and share feedback.
+- [Report a bug](https://github.com/MacWulf/neuronia/issues/new?template=bug_report.yml) — report a reproducible problem.
+- [Request a feature](https://github.com/MacWulf/neuronia/issues/new?template=feature_request.yml) — suggest improvements.
+
+## Changelog
+
+- [Changelog](CHANGELOG.md) — published version history.
+- [GitHub Releases](https://github.com/MacWulf/neuronia/releases) — downloads and release notes.

@@ -7,11 +7,11 @@ Oura, Withings, Hevy, openGym and Alpha Progression, stores it persistently, vis
 it through a web dashboard with freely configurable correlations, and exposes it
 as an MCP server for LLMs.
 
-> **FreeReps for iOS 2.3 is available in the
-> [App Store](https://apps.apple.com/us/app/freereps/id6760661354).** It signs
-> in to a server that uses application login, so the server no longer has to
-> be reached through Tailscale. Sign-in needs a FreeReps server 2.3; a server
-> reached through Tailscale works as before. See [iOS app](#ios-app).
+> **FreeReps for iOS 2.4 is available in the
+> [App Store](https://apps.apple.com/us/app/freereps/id6760661354).** It syncs
+> nutrition from food loggers such as Yazio and running dynamics, and the
+> server address takes a port. Daily nutrition totals need a FreeReps server
+> 2.4; the app works with server 2.3.1 and later. See [iOS app](#ios-app).
 
 ## Dashboard Features
 
@@ -66,14 +66,14 @@ Apple Health data straight to your server:
   the last sync, or the Shortcuts action "Sync Health Data" for Siri, the Action
   button and personal automations. There is no background sync: HealthKit is
   unreadable while the iPhone is locked.
-- **A fixed set of data** — 38 HealthKit types covering activity, body, vitals,
-  sleep, workouts with routes, blood pressure and state of mind. Diagnoses,
+- **A fixed set of data** — 61 HealthKit types covering activity, body, vitals,
+  nutrition, sleep, workouts with routes, blood pressure and state of mind. Diagnoses,
   clinical records, prescriptions and symptoms are not read.
 - **Your server decides** — metrics switched off in **Settings → Ingest** are
   skipped before the app reads HealthKit.
 
-Version 2.3 needs iOS 27; Sign In and the record counts on the sync dashboard
-need a FreeReps server 2.3. Setup, the Shortcuts
+Version 2.4 needs iOS 27 and a FreeReps server 2.3.1 or later; daily nutrition
+totals need a server 2.4. Setup, the Shortcuts
 triggers that work and the developer notes are in [`app/README.md`](app/README.md).
 
 ## Why FreeReps?
@@ -817,6 +817,10 @@ an identity, so a health check needs no credentials.
 | [`server/specs/`](server/specs/) | Wire formats and payload shapes of the ingest sources. |
 | [`app/README.md`](app/README.md) | The iOS companion app. |
 | [`docs/mcp-server.md`](docs/mcp-server.md) | The MCP server in detail. |
+
+## Support
+
+FreeReps is free and stays free. If it is useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/meltforce) or [Buy Me a Coffee](https://buymeacoffee.com/meltforce).
 
 ## License
 

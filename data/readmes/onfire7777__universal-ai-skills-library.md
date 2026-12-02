@@ -10,14 +10,14 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0f172a"></a>
-  <img alt="Skills: 1,795" src="https://img.shields.io/badge/skills-1,795-2563eb">
+  <img alt="Skills: 1,796" src="https://img.shields.io/badge/skills-1,796-2563eb">
   <img alt="Router-first" src="https://img.shields.io/badge/architecture-router--first-0891b2">
   <img alt="Public safe" src="https://img.shields.io/badge/release-public--safe-059669">
 </p>
 
 Universal AI Skills Library is a router-first skill system for local and CLI AI
 tools. It lets Codex, Claude, Cursor, Hermes, Paperclip, OpenCode, Kimi, Qwen,
-Gemini, OpenHands, and other agents search, preflight-route, and load 1,795
+Gemini, OpenHands, and other agents search, preflight-route, and load 1,796
 skills on demand from one shared corpus without copying thousands of files into
 every client.
 
@@ -26,6 +26,14 @@ agentic workflows, memory-aware local AI stacks, and long-running development
 sessions. The full corpus stays in `skills/`; each AI client gets compact
 instructions or a tiny wrapper that calls `skill-router` only when a real user
 prompt needs a matching skill.
+
+## Automatic Skills.sh routing in v2.6.0
+
+A fresh installation searches Skills.sh alongside local skills. The router sends short topic queries to Skills.sh and fetches supported text bundles from public GitHub repositories. It checks source hashes and screens the content before caching it. Set `SKILL_ROUTER_SKILLS_SH=0` for offline CLI use, or set `"skills_sh": {"enabled": false}` in config.json to disable discovery for the installation and its managed Codex hook.
+
+Use `skill-router auto "Write a pattern matching function in Gleam."` to route and load one skill. For a multi-part task, `skill-router skills workflow plan` considers local and remote skills together, including multiple contributors to the same stage. Skill loads describe recognized account requirements. Use `skill-router skills check-auth --kind cli --name vercel --check` for the current session.
+
+Standalone binaries include a small starter catalog. A configured checkout supplies the full local catalog. Public remote bundles are pinned in the user cache. Executable assets and packages that fail screening require separate review.
 
 ## Why It Exists
 
@@ -38,7 +46,7 @@ prompt needs a matching skill.
 
 ## What It Provides
 
-- 1,795 canonical skills in `skills/`
+- 1,796 canonical skills in `skills/`
 - `skill-router`, a Go CLI for search, preflight routing, validation, and skill
   loading — **decoupled from the corpus**: it resolves skills only through the
   generated manifest interface via env/config-driven paths, with no hardcoded
@@ -70,7 +78,7 @@ Three layers with a clean separation of concerns:
    generated manifest and a config/env-driven path resolver
    (`SKILL_ROUTER_REPO_DIR`, `SKILL_ROUTER_SKILLS_DIR`, `SKILL_ROUTER_MANIFEST`,
    …), so the router and the library evolve independently.
-2. **Corpus** — `skills/`, the single source-of-truth set of 1,795 canonical
+2. **Corpus** — `skills/`, the single source-of-truth set of 1,796 canonical
    skill directories.
 3. **Registry** — generated from the corpus by `scripts/registry/`. One
    generator emits the CLI-first registry artifacts (`manifest.json`,

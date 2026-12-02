@@ -21,13 +21,14 @@ YOLO26 · PyTorch · FastAPI · Vue 3 · WebSocket · Docker
 
 </div>
 
-AI SOP Monitor is an open-source, end-to-end reference application for real-time SOP compliance monitoring. It combines YOLO26 object detection, configurable rules, a timeout-aware state machine, multi-level alerts, audit history, and a live Vue dashboard. It ships with mock mode and Docker support so you can explore the full workflow without specialized hardware.
+AI SOP Monitor is an open-source, end-to-end reference application for real-time SOP compliance monitoring. It combines USB/RTSP camera sources, YOLO26 object detection, configurable rules, a timeout-aware state machine, per-camera runtime isolation, multi-level alerts, audit history, and a live Vue dashboard. It also exposes runtime metrics, signed webhooks, MQTT events, and a video benchmark CLI.
 
 > **Building an assembly, inspection, training, or industrial vision workflow?** Fork it, replace the demo SOP, and adapt the rules to your process.
 
 ## Why Developers Star and Fork It
 
 - **A complete vertical slice, not another model demo** — camera capture, inference, event rules, SOP state, alerts, screenshots, SQLite records, REST API, WebSocket, and UI are already connected.
+- **Field-oriented runtime** — RTSP/HTTP sources, reconnects, camera-scoped SOP state, timeout supervision, health metrics, and external event sinks are built in.
 - **Try it without a camera or GPU** — mock detection mode and Docker Compose support let you start the full application without specialized hardware.
 - **Fork-friendly extension points** — replace models, add SOP YAML rules, connect more cameras, or integrate your own alerting and storage.
 - **A practical computer vision reference** — FastAPI + Vue 3 + PyTorch + OpenCV in one deployable project.
@@ -57,16 +58,32 @@ If that sounds useful, a star helps more builders discover the project, and a fo
 ## Features
 
 ### Core Capabilities
-- **Real-time Video Stream** — MJPEG camera feed with YOLO detection overlays
-- **SOP State Machine** — Automatically tracks SOP step progress with timeout detection
+- **Flexible Camera Sources** — USB device index, RTSP/HTTP stream URL, or local video file through `SOP_CAMERA_DEVICE`
+- **Real-time Video Stream** — MJPEG camera feed with YOLO detection overlays and authenticated browser streaming
+- **Per-Camera Runtime Isolation** — Each camera owns its detector, SOP state, alerts, screenshots, records, and WebSocket events
+- **Explicit Camera/SOP Bindings** — Persist which SOP runs on each camera instead of starting every SOP everywhere
+- **RTSP Reconnect Supervision** — Interrupted streams reopen with bounded exponential backoff
+- **SOP Lifecycle Control** — Start and stop SOP instances from the API or dashboard
+- **SOP State Machine** — Tracks progress, strict ordering, hit-frame confirmation, and terminal timeout transitions
+- **Timeout Supervisor** — Background sweep creates timeout events, alerts, records, and WebSocket updates
 - **Hit Frame Confirmation** — Requires N consecutive frames of target detection to confirm step completion, preventing single-frame false triggers
 - **Rule Engine** — Configurable detection rules (object types, confidence thresholds, quantity requirements)
-- **Alert System** — Multi-level alerts (info/warning/error/critical) with escalation mechanism and audio notifications
+- **Alert System** — Thread-safe multi-level alerts (info/warning/error/critical) with escalation, deduplication, and audio notifications
+
+### Observability & Integration
+- **Runtime Metrics** — `GET /health` exposes uptime, camera count, inference throughput, per-camera latency, reconnects, and SOP event counts
+- **Video Benchmark CLI** — Reproducible latency and throughput reports from recorded video
+- **Signed Webhooks** — HMAC-SHA256 signed event delivery with `X-AI-SOP-Signature`
+- **MQTT Events** — Optional MQTT publishing for MES, PLC bridges, or external automation
+- **Non-Blocking Event Delivery** — One bounded queue per sink keeps slow Webhooks/MQTT away from camera inference
+- **Retry and Dead-Letter Accounting** — Exponential retry, dropped-event counts, queue depth, and dead-letter metrics
+- **Durable Dead-Letter Replay** — Failed events persist to JSONL and can be inspected, replayed, or deleted
 
 ### AI Recognition
 - **YOLO26 Object Detection** — Default real-time detector for 80 object classes, with legacy YOLOv8 model support and mock mode for testing
 - **MediaPipe Hand Landmarks** — Extracts 21 hand landmarks × 2 hands (126-dimensional feature vector)
 - **LSTM Temporal Classifier** — Temporal action recognition based on YOLO + hand features
+- **Live Temporal Runtime** — Per-camera feature buffers feed the trained temporal model during monitoring
 - **Multi-scale Window Voting** — Prediction fusion across multiple window lengths (16/32/48 frames) to reduce recognition jitter
 - **Top-3 Candidate Display** — Dashboard shows top 3 most likely steps with confidence scores in real-time
 
@@ -97,13 +114,64 @@ If that sounds useful, a star helps more builders discover the project, and a fo
 
 ## System Requirements
 
-| Component | Requirement |
-|-----------|------------|
-| Python | 3.10+ |
-| Node.js | 18+ |
-| Camera | USB camera (/dev/video0), or use mock mode |
-| Operating System | Windows 10/11 + WSL2 or Ubuntu 22.04 |
-| GPU | Optional (automatically uses GPU inference if CUDA available) |
+> This project is a pilot/reference implementation. The production section
+> below is a deployment target baseline, not a claim of industrial
+> certification or safety approval.
+
+### Development and Demo
+
+| Component | Current baseline |
+|-----------|------------------|
+| Python | 3.10+ supported by the current test suite; 3.12 recommended for new development |
+| Node.js | 20+ currently verified; 22 LTS recommended for new builds |
+| Operating System | Windows 11 + WSL2, Ubuntu 22.04+, or the Docker development workflow |
+| Camera | USB device, RTSP/HTTP stream, video file, or mock mode |
+| GPU | Optional for development; production hardware must be benchmarked |
+
+### Production Deployment Baseline
+
+These are target requirements for a validated pilot. They do not mean the
+current repository is already certified for 24/7 regulated production.
+
+- **Operating system**: Ubuntu 24.04 LTS, Windows 11 IoT Enterprise LTSC, or an
+  equivalent supported industrial OS. Avoid Windows 10 and WSL2 as a
+  production runtime.
+- **Runtime packaging**: run a digest-pinned container or signed application
+  package. Do not install Node.js on the production host.
+- **Runtime images**: the current Dockerfile still uses Python 3.10 and Node.js
+  20 build images. Upgrade to supported runtimes and revalidate before a
+  production release.
+- **Compute**: fanless or industrial PC, UPS-backed power, sufficient SSD for
+  screenshots and logs, thermal validation, and 24/7 burn-in testing. CPU, GPU,
+  NPU, memory, and concurrent camera limits must be measured per deployment.
+- **Cameras**: GigE Vision, USB3 Vision, RTSP, or vendor SDK. Prefer PoE and
+  hardware trigger support when synchronization matters. RTSP-only monitoring
+  may not meet high-cycle-time action verification.
+- **Network**: dedicated VLAN, NTP, firewall rules, offline model/package
+  installation, and recovery after network loss.
+- **Storage**: PostgreSQL for multi-user or multi-line deployments. SQLite is
+  acceptable only for single-node pilots with WAL, backup, retention, and
+  disk-full handling.
+- **Integration**: OPC UA, Modbus TCP, PLC, MES, and MQTT gateways must be
+  validated for the specific plant. MQTT/Webhook support alone is not a PLC
+  safety interface.
+- **Security**: TLS, unique admin credentials, external secret management,
+  least-privilege roles, audit retention, and signed updates.
+- **Acceptance**: define camera resolution/FPS, end-to-end P95 latency,
+  concurrent camera count, step accuracy, missed-step rate, false-alarm rate,
+  and 24/7 stability targets before acceptance.
+
+### Deployment Tiers
+
+| Tier | Typical use | Current project status |
+|------|-------------|------------------------|
+| Development/demo | Single machine, offline video, prototype | Supported |
+| Edge pilot | 1 workstation, 1-4 cameras, local network | Partially supported; harden OS, storage, UPS, and acceptance metrics |
+| Production line | Multiple workstations, PLC/MES integration, audit | Not yet complete; PostgreSQL, RBAC, OPC UA/Modbus, and validation remain |
+| Multi-site | Central management, HA, remote operations | Not yet supported |
+
+This project must not be used as a safety interlock or as the sole basis for
+regulatory/quality decisions without independent validation and human review.
 
 ## Quick Start
 
@@ -111,12 +179,11 @@ If that sounds useful, a star helps more builders discover the project, and a fo
 
 ```bash
 # Python dependencies
-pip install fastapi uvicorn opencv-python numpy pydantic pydantic-settings \
-    aiofiles python-multipart pyyaml sqlalchemy ultralytics mediapipe torch
+pip install -r requirements.txt
 
-# Node.js dependencies (install nvm first)
-source ~/.nvm/nvm.sh && nvm use 18
-cd frontend && npm install
+# Node.js dependencies
+source ~/.nvm/nvm.sh && nvm use 22
+cd frontend && npm ci
 ```
 
 ### 2. Start Services
@@ -145,7 +212,8 @@ docker compose up --build
 |-----|-------------|
 | http://localhost:8000 | Full application (frontend + API + WebSocket) |
 | http://localhost:8000/docs | Swagger API documentation |
-| http://localhost:8000/video/stream | MJPEG video stream |
+| `http://localhost:8000/health` | Runtime and integration metrics |
+| `http://localhost:8000/video/stream?token=<JWT>` | Authenticated MJPEG video stream |
 
 **Development Mode:**
 
@@ -163,6 +231,7 @@ sop-monitor/
 │   ├── config.py                   # Pydantic Settings configuration
 │   ├── camera/
 │   │   ├── capture.py              # OpenCV camera capture thread
+│   │   ├── source.py               # Device/RTSP/file source parsing + credential-safe labels
 │   │   ├── multi_camera.py         # Multi-camera manager
 │   │   └── preprocessor.py         # Image preprocessing (resize, ROI, JPEG)
 │   ├── inference/
@@ -172,6 +241,7 @@ sop-monitor/
 │   │   ├── feature_fusion.py       # YOLO + hand feature fusion
 │   │   ├── lstm_classifier.py      # LSTM classifier + multi-scale voting
 │   │   ├── lstm_trainer.py         # LSTM model trainer
+│   │   ├── temporal_runtime.py     # Per-camera live temporal inference
 │   │   ├── mock_data.py            # Synthetic training data generator
 │   │   └── models/
 │   │       └── hand_landmarker.task # MediaPipe hand detection model
@@ -181,9 +251,17 @@ sop-monitor/
 │   ├── sop/
 │   │   ├── schema.py               # SOP Pydantic models (with confirm_frames)
 │   │   ├── state_machine.py        # SOP state machine (hit-frame confirmation)
-│   │   └── sop_manager.py          # SOP YAML file CRUD
+│   │   ├── sop_manager.py          # SOP YAML file CRUD
+│   │   └── bindings.py             # Persistent camera/SOP bindings
 │   ├── alert/
 │   │   └── manager.py              # Alert management (deduplication, escalation, rules)
+│   ├── observability/
+│   │   └── metrics.py              # Thread-safe runtime metrics
+│   ├── evaluation/
+│   │   └── benchmark.py            # Reproducible video benchmark
+│   ├── integrations/
+│   │   ├── events.py               # Async signed webhook + MQTT sinks
+│   │   └── dead_letter.py          # Durable failed-event JSONL store
 │   ├── training/
 │   │   ├── session.py              # Training recording session
 │   │   └── analyzer.py             # Step auto-recognition algorithm
@@ -192,6 +270,8 @@ sop-monitor/
 │   │   ├── ws.py                   # WebSocket real-time push
 │   │   ├── sop.py                  # SOP REST API + templates
 │   │   ├── monitor.py              # Monitor data + records query + CSV export + candidates
+│   │   ├── bindings.py             # Camera/SOP binding CRUD
+│   │   ├── integrations.py         # Dead-letter list/replay/delete
 │   │   ├── video.py                # MJPEG stream + snapshots + multi-camera
 │   │   ├── video_analysis.py       # Video file upload analysis
 │   │   ├── alert_config.py         # Alert rule CRUD
@@ -228,8 +308,8 @@ sop-monitor/
 ├── sop_definitions/
 │   ├── example_assembly.yaml       # Example SOP
 │   └── templates/                  # 4 pre-built templates
-├── tests/                          # 161 test cases
-├── scripts/                        # Startup scripts
+├── tests/                          # 207 test cases
+├── scripts/                        # Startup + benchmark scripts
 ├── Dockerfile                      # Multi-stage build (frontend + backend)
 ├── docker-compose.yml              # Docker Compose service definition
 └── requirements.txt                # Python dependency list
@@ -252,6 +332,7 @@ steps:
       min_confidence: 0.6
       required_count: 1
       confirm_frames: 3    # Consecutive frames required for confirmation
+      expected_actions: ["pick_up"]  # Optional temporal-model gate
 ```
 
 ## API Endpoints
@@ -275,27 +356,44 @@ steps:
 ### Monitor Data
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/api/monitor/status` | Current active SOP statuses |
-| POST | `/api/monitor/start/{sop_id}` | Start monitoring a SOP instance |
-| POST | `/api/monitor/stop/{sop_id}` | Stop a running SOP instance |
-| GET | `/api/monitor/sop/{sop_id}/state` | Get one SOP instance state |
-| GET | `/api/monitor/detection/candidates` | Top-3 candidate steps |
+| GET | `/api/monitor/status?camera_id=` | Current SOP statuses, optionally filtered by camera |
+| POST | `/api/monitor/start/{sop_id}?camera_id=default` | Start a SOP instance on one camera |
+| POST | `/api/monitor/stop/{sop_id}?camera_id=` | Stop one camera instance, or all instances when omitted |
+| GET | `/api/monitor/sop/{sop_id}/state?camera_id=default` | Get one camera's SOP state |
+| GET | `/api/monitor/detection/candidates?camera_id=` | Top-3 candidates, globally or for one camera |
+| GET | `/api/monitor/detection/temporal?camera_id=` | Latest temporal prediction per camera |
 | GET | `/api/monitor/records` | Operation records query |
 | GET | `/api/monitor/records/export` | CSV export |
 | GET | `/api/monitor/alerts` | Recent alerts list |
 | POST | `/api/monitor/alerts/{alert_id}/acknowledge` | Acknowledge an alert |
 
+### Camera/SOP Bindings
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/bindings/` | List persistent camera/SOP bindings |
+| POST | `/api/bindings/` | Create or update a binding |
+| DELETE | `/api/bindings/{camera_id}/{sop_id}` | Delete a binding |
+
+### Dead Letters
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/integrations/dead-letters` | List persisted failed events |
+| POST | `/api/integrations/dead-letters/{id}/replay` | Replay through the original named sink |
+| DELETE | `/api/integrations/dead-letters/{id}` | Delete a dead-letter record |
+
 ### Video
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/video/stream` | MJPEG video stream |
-| GET | `/video/snapshot` | Single JPEG snapshot |
-| GET | `/screenshots/{filename}` | Get screenshot file (Bearer token required) |
-| GET | `/video/cameras` | List active cameras |
-| GET | `/video/stream/{camera_id}` | Specific camera MJPEG stream |
+| GET | `/video/stream?token=` | MJPEG video stream using Bearer header or query token |
+| GET | `/video/snapshot?token=` | Single JPEG snapshot using Bearer header or query token |
+| GET | `/screenshots/{filename}` | Get screenshot file (Bearer or query token required) |
+| GET | `/video/cameras` | List active camera IDs and display-safe source labels |
+| GET | `/video/stream/{camera_id}?token=` | Specific camera MJPEG stream |
 | POST | `/api/video/analyze` | Upload video file for analysis |
 
-Live `/video/*` endpoints are public so browser `<img>` tags can render the stream. Screenshot files are authenticated.
+Live video endpoints accept either `Authorization: Bearer <JWT>` or `?token=<JWT>`.
+The frontend uses the query token because browser `<img>` tags cannot attach an
+Authorization header.
 
 ### Training
 | Method | Path | Description |
@@ -342,24 +440,49 @@ Live `/video/*` endpoints are public so browser `<img>` tags can render the stre
 | DELETE | `/api/alerts/rules/{sop_id}/{step_id}` | Delete alert rule |
 | POST | `/api/alerts/acknowledge-all` | Acknowledge all alerts |
 
+### Health
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/health` | Camera count, inference throughput, latency, reconnect and event metrics |
+
 ## Configuration
 
 Configure via environment variables or `.env` file (prefix `SOP_`):
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `SOP_CAMERA_DEVICE` | 0 | Camera device index |
-| `SOP_CAMERA_DEVICES` | "" | Multi-camera device IDs (comma-separated, e.g., "0,1,2") |
+| `SOP_CAMERA_DEVICE` | 0 | Local camera index, RTSP/HTTP stream URL, or video file path |
+| `SOP_CAMERA_DEVICES` | "" | Multi-camera sources (comma-separated device indices or stream URLs) |
 | `SOP_CAMERA_FPS` | 15 | Capture frame rate |
+| `SOP_CAMERA_READ_FAILURES_BEFORE_RECONNECT` | 10 | Consecutive reads before reconnect |
+| `SOP_CAMERA_RECONNECT_INITIAL_SECONDS` | 1 | Initial reconnect delay |
+| `SOP_CAMERA_RECONNECT_MAX_SECONDS` | 30 | Maximum reconnect delay |
 | `SOP_MODEL_PATH` | models/yolo26n.pt | YOLO model path |
 | `SOP_CONFIDENCE_THRESHOLD` | 0.5 | Detection confidence threshold |
 | `SOP_INFERENCE_INTERVAL` | 0.5 | Inference interval (seconds) |
+| `SOP_LSTM_MODEL_PATH` | backend/inference/models/lstm_step_classifier.pt | Temporal model path |
+| `SOP_LSTM_MIN_CONFIDENCE` | 0.5 | Minimum temporal-model action confidence |
 | `SOP_DEFAULT_CONFIRM_FRAMES` | 3 | Default hit-frame confirmation count |
 | `SOP_STRICT_ORDER` | false | Strict order mode (disallow step skipping) |
 | `SOP_ALERT_COOLDOWN` | 30 | Alert deduplication cooldown (seconds) |
+| `SOP_TIMEOUT_CHECK_INTERVAL` | 2 | Seconds between timeout supervisor sweeps |
 | `SOP_SECRET_KEY` | Auto-generated if unset | JWT signing key (set a stable random value in production) |
 | `SOP_TOKEN_EXPIRE_MINUTES` | 480 | Token expiration (minutes) |
 | `SOP_DEFAULT_ADMIN_PASSWORD` | admin123 | Default admin password |
+| `SOP_BINDINGS_PATH` | sop_bindings.yaml | Persistent camera/SOP binding file |
+| `SOP_WEBHOOK_URL` | "" | Optional signed event webhook URL |
+| `SOP_WEBHOOK_SECRET` | "" | HMAC secret for webhook signatures |
+| `SOP_MQTT_BROKER` | "" | Optional MQTT broker hostname |
+| `SOP_MQTT_PORT` | 1883 | MQTT broker port |
+| `SOP_MQTT_TOPIC` | ai-sop/events | MQTT event topic |
+| `SOP_MQTT_USERNAME` | "" | MQTT username |
+| `SOP_MQTT_PASSWORD` | "" | MQTT password |
+| `SOP_EVENT_QUEUE_SIZE` | 1000 | Maximum queued events per external sink |
+| `SOP_EVENT_MAX_ATTEMPTS` | 3 | Delivery attempts before dead-lettering |
+| `SOP_EVENT_RETRY_BASE_SECONDS` | 1 | Initial exponential-backoff delay |
+| `SOP_EVENT_RETRY_MAX_SECONDS` | 30 | Maximum retry delay |
+| `SOP_EVENT_SHUTDOWN_FLUSH_SECONDS` | 5 | Graceful shutdown flush timeout |
+| `SOP_DEAD_LETTER_PATH` | dead_letters.jsonl | Durable failed-event store |
 
 ## Testing
 
@@ -367,7 +490,31 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 python3 -m pytest -q
 ```
 
-161 tests cover SOP schema, state machine (hit-frame confirmation, strict order, timeout transitions), rule engine, concurrency-safe alert management, detector, SOP management, training, LSTM classification, multi-camera, JWT auth, WebSocket transport, security regressions, and API endpoints.
+The backend test suite covers SOP schema, state machine (hit-frame
+confirmation, strict order, timeout transitions), rule engine, concurrency-safe
+alert management, detector, SOP management, training, LSTM classification,
+camera/SOP bindings, RTSP reconnect, live temporal inference, per-camera
+isolation, runtime metrics, async event sinks, dead-letter replay, JWT auth,
+WebSocket transport, security regressions, and API endpoints.
+
+## Runtime Metrics and Benchmark
+
+`GET /health` reports camera count, average inference throughput, uptime,
+per-camera inference latency, reconnect count, SOP event counts, and
+per-sink queue/delivery/dead-letter metrics.
+
+Run a reproducible benchmark on a recorded video:
+
+```bash
+python3 scripts/benchmark.py sample.mp4 \
+  --model models/yolo26n.pt \
+  --sample-fps 2 \
+  --max-frames 500 \
+  --output benchmark.json
+```
+
+The JSON result includes processed FPS, wall time, detection totals, and
+latency mean/p50/p95/max.
 
 ## Default Account
 
@@ -382,7 +529,7 @@ Admin account auto-created on first launch:
 ## Data Flow
 
 ```
-Camera(s) → CameraCapture (thread) → ImagePreprocessor → YOLO26 Detector
+Camera(s) → CameraSource → CameraCapture (thread) → ImagePreprocessor → YOLO26 Detector
                                                           ↓
                                                    MediaPipe HandExtractor
                                                           ↓
@@ -396,8 +543,8 @@ Camera(s) → CameraCapture (thread) → ImagePreprocessor → YOLO26 Detector
                                                           ↓
                                         ┌─────────────────┼─────────────────┐
                                    AlertManager      DB Record (SQLite)    WebSocket → Frontend
-                                        ↓
-                                   Screenshot saved
+                                        ↓                   ↓                    ↓
+                                  Timeout Sweep      Webhook / MQTT       Runtime Metrics
 ```
 
 ## Backend Architecture
@@ -409,6 +556,9 @@ Camera(s) → CameraCapture (thread) → ImagePreprocessor → YOLO26 Detector
 - **extractor/** — Detection→SOP event mapping via rule engine
 - **sop/** — SOP YAML CRUD, state machine with hit-frame confirmation
 - **alert/** — Alert deduplication, escalation, rule-based management
+- **observability/** — Runtime latency, throughput, reconnect, and event metrics
+- **evaluation/** — Recorded-video benchmark pipeline
+- **integrations/** — Signed webhook and MQTT event delivery
 - **training/** — Training recording sessions, step auto-recognition
 - **api/** — REST API routes (auth, SOP, monitor, video, training, YOLO labeling)
 - **models/** — SQLite database, ORM models (User, OperationRecord)
@@ -427,9 +577,11 @@ Camera(s) → CameraCapture (thread) → ImagePreprocessor → YOLO26 Detector
 2. **Category Mapping Layer** — SOP semantic names (board, tool, solder) → configurable COCO detectable class mapping
 3. **Hit-Frame Confirmation** — Requires `confirm_frames` (default 3) consecutive detections to advance steps, preventing false triggers
 4. **Strict Order Mode** — Optional `strict_order` configuration to reject non-current step events
-5. **Multi-Camera Support** — Each camera runs independent capture+inference pipeline with unified callback
+5. **Per-Camera Isolation** — Each camera owns its detector, SOP state, alerts, screenshots, records, and WebSocket events
 6. **Feature Fusion** — YOLO features (80 classes × count+confidence = 160-dim) + MediaPipe hand landmarks (126-dim) = 286-dim fusion vector
 7. **Dual Delivery** — FastAPI serves both REST API and built Vue SPA (catch-all route)
+8. **Runtime Supervision** — Background timeout sweeps create terminal events without blocking camera inference
+9. **Fault-Isolated Integrations** — Webhook/MQTT delivery failures are counted and never propagate into monitoring
 
 ## Contributing
 

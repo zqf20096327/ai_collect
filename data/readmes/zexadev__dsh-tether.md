@@ -46,17 +46,6 @@ Reaching your own dev machine from a phone usually asks for one of two things: b
 
 If you only use your phone on the same Wi-Fi as your machine, you don't need any of this — a LAN setup is simpler.
 
-### Compared with similar projects
-
-The two projects most often compared with this one are [liguobao/ds-harness-remote](https://github.com/liguobao/ds-harness-remote) and [chokwinlee/deepseek-harness-desktop](https://github.com/chokwinlee/deepseek-harness-desktop). Going by their READMEs:
-
-| | DSH Tether | ds-harness-remote | DSH Desktop |
-| --- | --- | --- | --- |
-| Connection | Direct first (iroh hole-punching), relay only as fallback and it sees ciphertext only; no account, no server to run | Sign in to its service, then LAN → P2P → TURN → Relay in turn; a self-hosted relay is supported | Same Wi-Fi, or a Tailscale network you set up yourself |
-| No machine around | Android local mode: DSH runs on the phone | — | — (its README states it runs no agent on the phone) |
-| Clients | Android; iOS beta (an unsigned IPA you sign yourself) | PC, Android, Web; no native iOS app | Desktop, Android, and iPhone through a public TestFlight beta |
-| License | MIT | No license file in the repository | MIT |
-
 ## Download and install
 
 | Where | Download | How |
@@ -81,7 +70,7 @@ dsh plugin --profile web add .
 
 ## Pair
 
-Start `dsh web` as you normally would, then click **Connect phone** at the bottom of the sidebar. You get a QR code and one line to copy:
+Start `dsh web` as you normally would, then open **Settings → Phone remote**. You get a QR code and one line to copy:
 
 On the phone, open DSH Tether → **Add computer** → scan the QR code or paste that whole line → name the computer → connect.
 
@@ -116,7 +105,7 @@ The Termux route still works if you prefer it: install dsh and this plugin insid
   <tr>
     <td width="50%" valign="top">
       <h3>Several machines</h3>
-      <p>The <em>Computers</em> tab in the app keeps every machine you have paired: switch, rename, remove, or add another. Changing machines never means re-entering credentials, and <em>Connect phone</em> on the computer mints a fresh code any time.</p>
+      <p>The <em>Computers</em> tab in the app keeps every machine you have paired: switch, rename, remove, or add another. Changing machines never means re-entering credentials, and <em>Phone remote</em> in the computer's Settings mints a fresh code any time.</p>
     </td>
     <td width="50%" valign="top">
       <h3>Approval notifications</h3>
@@ -215,10 +204,6 @@ Fixed in 0.1.24. Older system WebViews (Huawei and others still ship Chromium 11
 ### After sitting idle the app is stuck on "Reconnecting"
 
 Fixed in 0.1.24 ([#19](https://github.com/zexadev/dsh-tether/issues/19)): a dead link was never reported and the phone-side proxy port was not released. Upgrade to 0.1.24 or later.
-
-### How is this different from ds-harness-remote or DSH Desktop?
-
-See the table under [The case it solves](#compared-with-similar-projects). In short: no account and no server here, direct first with a ciphertext-only relay as fallback, Android local mode, MIT; ds-harness-remote signs in to its service and offers PC / Android / Web; DSH Desktop expects the same Wi-Fi or a Tailscale network you set up.
 
 ### Is this an official DeepSeek project?
 

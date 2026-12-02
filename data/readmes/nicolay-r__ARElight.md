@@ -47,8 +47,6 @@ Pass in-memory rows to `iter_opinions`. Each row has an `id` and a `text`.
 from dotenv import load_dotenv
 
 from arelight.api import iter_opinions
-from arelight.predict.provider import IntPredictProvider
-from arelight.run.infer import create_sentence_parser
 
 load_dotenv()  # API_TOKEN in .env is read by the inference pipeline
 
@@ -60,10 +58,12 @@ iter_opinions = iter_opinions(
     sampling_args={
         "terms_per_context": 50,
         "docs_limit": 1,
-        "sentence_parser": create_sentence_parser(framework="nltk", language="english"),
+        "parser": {
+            "provider": ("demo/nltk_provider.py", {"language": "english"}),
+        },
+        "collection_target_func": lambda data_type: f"./output/test_samples-{data_type.name.lower()}",
     },
-    predict_table_name="bulk_chain",
-    collection_target_func=lambda data_type: f"./output/test_samples-{data_type.name.lower()}",
+    predict_filepath="./output/test_samples-test.tsv.gz",
     # Translate the document text. These kwargs are forwarded to the translator.
     translator_args={
         "provider": "demo/googletrans_402.py",
@@ -87,8 +87,7 @@ iter_opinions = iter_opinions(
         },
     },
     writer_args={
-        "writer": "sqlite3",
-        "provider": IntPredictProvider,
+        "writer": "tsv",
     },
     batch_size=1,
 )
@@ -116,7 +115,7 @@ python3 -m arelight.run.infer \
     --ner-types "ORG|PERSON|LOC|GPE" \
     --inference-filename "demo/replicate_104.py" \
     --inference-model-name "meta/meta-llama-3-70b-instruct" \
-    --inference-writer "sqlite3" \
+    --inference-writer "tsv" \
     --log-file "arelight.log.txt" \
     -o "output" 
 ```
@@ -143,7 +142,7 @@ Parameters:
         * `csv-column` -- name of the column in CSV file.
     * `collection-name` -- name of the result files based on sampled documents.
     * `terms-per-context` -- total amount of words for a single sample.
-    * `sentence-parser` -- parser utilized for document split into sentences. `nltk` is provided by [demo/nltk.py](demo/nltk.py) and passed into the sampling arguments as a callable.
+    * `sentence-parser` -- `nltk:english` or `nltk:russian`. This loads [demo/nltk_provider.py](demo/nltk_provider.py). In the API the same splitter is a `parser` provider, and `parse` returns the list of sentences.
     * `synonyms-filepath` -- text file with listed synonymous entries, grouped by lines. [[example]](https://github.com/nicolay-r/RuSentRel/blob/master/synonyms.txt).
     * `stemmer` -- for words lemmatization (optional); we support [[PyMystem]](https://pypi.org/project/pymystem3/).
     * NER parameters:  
@@ -161,7 +160,7 @@ Parameters:
     * `API_TOKEN` in `.env` -- API key, loaded with `python-dotenv` inside the inference pipeline. It is not an `inference_args` field.
     * `inference-filename` -- Inference implementation filename. Together with `inference-model-name` this is the `(path, kwargs)` model pair. We use `replicate_104.py` from [nlp-thirdgate](https://github.com/nicolay-r/nlp-thirdgate/blob/master/llm/replicate_104.py) by default
     * `inference-model-name` -- Name of the model, passed as `model_name` inside that pair. For the Replicate provider we use: `meta/meta-llama-3-70b-instruct`
-    * `inference-writer` -- How to save the output results; by default we use `sqlite3` for storing classified results.
+    * `inference-writer` -- How to save the classified results; `tsv` writes a gzipped table.
 * `-o` -- output folder for result collections and demo.
 
 Framework parameters mentioned above as well as their related setups might be omitted.

@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: November 29, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: December 1, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: November 29, 2026
+- **Last Updated**: December 1, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -191,6 +191,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[ThumbnailSnap](https://thumbnailsnap.com/youtube-thumbnail-maker)** 🆕🔄 - AI YouTube, Shorts and TikTok thumbnails with an editable text layer
 - **[ArchitecturesAI](https://architecturesai.com)** 🔄 - AI architecture renders from prompts, sketches, floor plans or photos; 1 free render
 - **[The Tattoo Generator](https://thetattoogenerator.com)** 🔄 - Tattoo design references in about a minute. First preview free, no subscription.
+- **[Pet Tarot Cards](https://pettarotcards.com/)** 🔄 - Paints a 78-card tarot deck from your pet's photo. First card free, then $39 once.
 
 #### 📱 Browser/Extension Tools
 - **[Canva AI](https://canva.com)** 🔄 - Integrated design platform with Dream Lab
@@ -303,6 +304,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Upword](https://www.upword.ai/)** 🔄 - Research and reading companion
 - **[Quino](https://quino.ai)** 🔄 - Academic paper summarizer
 - **[PDF Summarizer](https://bestlatestapps.com/ai/pdf-summarizer/)** 🆓 - Summarizes PDFs in the browser, with an optional on-device AI model; no upload
+- **[PdfWord](https://pdfwordtools.pages.dev)** 🆓 - Browser PDF toolkit with AI summarize and extract (Gemini); most tools run client-side
 
 #### 🌐 Web & General Content
 - **[Recall](https://www.getrecall.ai/)** 🔄 - Summarize anything, forget nothing
@@ -592,6 +594,9 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[BeatMV](https://beatmv.ai)** 🔄 - AI music video generator that turns any song into a beat-synced music video
 - **[iArt](https://www.iart.ai)** 🔄 - Creates motion graphics from prompts and refines them through chat
 - **[SubtitleGenerator](https://subtitlegenerator.app)** 🔄 - Subtitle one video up to 10 minutes free, no signup. Your video stays on your device
+- **[CutVoke](https://github.com/frankShan001/CutVoke)** 🆕🆓 - Open-source local-first video editor; Claude Code or any MCP client edits the timeline
+- **[HyperFrames Studio](https://hyperframes.studio)** 🔄 - AI video editor by HeyGen: say the edit and its agent cuts and captions your footage
+- **[APIXO AI](https://apixo.ai)** 💰 - Generate videos from text or images in a web playground or through an API
 
 #### 🆕 Emerging Platforms
 - **[Haiper AI](https://haiper.ai)** 🆕🔄 - Fast video generation
@@ -728,6 +733,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[MusicGen](https://huggingface.co/facebook/musicgen)** 🆓 - Meta's open-source model
 - **[Riffusion](https://riffusion.com)** 🆓 - AI music generation from text
 - **[AIVA](https://aiva.ai)** 🔄 - AI music composition
+- **[Make Me Rap](https://makemerap.com)** 🔄 - Turns portraits and lyrics into lip-synced AI rap videos in the browser
 
 #### 🎧 Focus & Ambient
 - **[Brain.fm](https://brain.fm)** 🔄 - Focus-enhancing music
@@ -852,6 +858,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Klaruvo](https://www.powersoftware.app/en-US/product/detail/klaruvo)** 🔄 - Local offline AI image editor: watermark & object removal, cutout, upscaling
 - **[RoomLab.app](https://roomlab.app)** 🔄 - Virtual staging, decluttering and restyling for room and property photos
 - **[October](https://www.october-ai.com)** 🔄 - iPhone app: a guided walk through a home becomes listing photos and a walkthrough video
+- **[Pinin](https://pinin.ai)** 🔄 - Restores damaged, faded and blurry old photos and colorizes black-and-white shots
 
   
 ## Chrome AI Extensions
@@ -882,6 +889,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 > Tools to detect AI-generated content
 
 #### 🔍 Content Detection
+- **[AssetFeed AI Detector](https://assetfeed.com/ai-content-detector)** 🔄 - Free estimate of how much English text (50+ words) reads as AI-written; API and MCP
 - **[GPTZero](https://gptzero.me)** 🔄 - AI content detection for educators
 - **[Originality.ai](https://originality.ai)** 💰 - AI content and plagiarism detector
 - **[Copyleaks](https://copyleaks.com)** 🔄 - AI content detection platform

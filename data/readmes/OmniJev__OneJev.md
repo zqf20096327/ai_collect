@@ -27,7 +27,8 @@ typed questions about screenshots, photos, videos and text in a single forward p
 
 ## 🔥 News
 
-- 🔥 **2026-10-17** We released OneJev 1.6 on [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16) and [ModelScope](https://modelscope.ai/organization/OmniJev). Welcome to have a try.
+- 🔥 **2026-11-26** We released [OneJev 1.7g-31B](https://huggingface.co/collections/OmniJev/onejev17), built on Gemma 4 31B, with GGUF files for llama.cpp. Welcome to have a try.
+- **2026-10-17** We released OneJev 1.6 on [Hugging Face](https://huggingface.co/collections/OmniJev/onejev16) and [ModelScope](https://modelscope.ai/organization/OmniJev). Welcome to have a try.
 - **2026-10-13** We released [OneJev 1.5](https://huggingface.co/collections/OmniJev/onejev15). Welcome to have a try.
 - **2026-09-28** We released the online demo, 👉 [Click me](https://huggingface.co/spaces/BradNLP/OneJev).
 - **2026-09-27** We released [OneJev](https://huggingface.co/collections/OmniJev/onejev) and the [OneJev dataset](https://huggingface.co/datasets/OmniJev/OneJev-Data).
@@ -95,20 +96,18 @@ qev serve --gguf mradermacher/OneJev1.6-0.8B-GGUF:Q8_0 --port 8000
 
 ### Option C: Docker
 
-The repo ships a Compose stack that detects your hardware and starts one backend.
-The llama.cpp profiles download `mradermacher/OneJev1.6-0.8B-GGUF:Q8_0` on first start; set `QEV_GGUF` in `docker/.env`
-for another size or quant.
+For NVIDIA GPUs; the host needs only the driver. The [Flide image](https://hub.docker.com/r/omnijev/flide)
+downloads the model into your Hugging Face cache on first start.
 
 ```bash
-cp docker/.env.example docker/.env   # set HF_TOKEN for gated/private repos
-./docker/start.sh                    # auto-detect (Windows: .\docker\start.ps1)
-./docker/start.sh logs               # follow logs
-./docker/start.sh down               # stop every profile
+mkdir -p ~/.cache/huggingface
+docker run --gpus all -p 8000:8000 \
+  --user $(id -u):$(id -g) \
+  -v ~/.cache/huggingface:/data/hf \
+  omnijev/flide serve --model OmniJev/OneJev1.6-0.8B
 ```
 
-Force a backend with `./docker/start.sh <torch|rocm|vulkan|gguf|gguf-rocm|cpu>`
-(add `--build` to rebuild). Every profile serves the API and the playground on :8000.
-On Windows only `torch` (NVIDIA) and `cpu` are available.
+Older NVIDIA drivers need the `cu126` tag. For AMD GPUs and Apptainer, see the [Flide install guide](https://docs.flide.org/install/#docker).
 
 ### Send a request
 

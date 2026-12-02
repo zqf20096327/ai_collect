@@ -722,6 +722,8 @@ In this repository, you will find many articles related to Software Design
 
 * [Code Smell 322 - Request Data in Long-Lived Variables (PHP Vulnerability)](/Articles/Code%20Smells/Code%20Smell%20322%20-%20Request%20Data%20in%20Long-Lived%20Variables%20%28PHP%20Vulnerability%29/readme.md)
 
+* [Code Smell 323 - Harness-Driven Superclass](/Articles/Code%20Smells/Code%20Smell%20323%20-%20Harness-Driven%20Superclass/readme.md)
+
 ### Blogging
 
 * [Content Structure: The Do's and Dont's of Content Creation](/Articles/Blogging/68%20-%20Content%20Structure%20The%20Do%27s%20and%20Dont%27s%20of%20Content%20Creation/readme.md)
@@ -1081,4 +1083,8 @@ In this repository, you will find many articles related to Software Design
 * [AI Coding Tip 040 - Make the AI Audit Your Own Contradictions](/Articles/AI%20Coding%20Tips/AI%20Coding%20Tip%20040%20-%20Make%20the%20AI%20Audit%20Your%20Own%20Contradictions/readme.md)
 
 * [AI Coding Tip 041 - Turn Every Review Finding Into a Rule](/Articles/AI%20Coding%20Tips/AI%20Coding%20Tip%20041%20-%20Turn%20Every%20Review%20Finding%20Into%20a%20Rule/readme.md)
+
+* [AI Coding Tip 042 - Stop AI Cowboy Vibe Coding](/Articles/AI%20Coding%20Tips/AI%20Coding%20Tip%20042%20-%20Stop%20AI%20Cowboy%20Vibe%20Coding/readme.md)
+
+* [AI Coding Tip 043 - Stop Speeding Up the Wrong Step](/Articles/AI%20Coding%20Tips/AI%20Coding%20Tip%20043%20-%20Stop%20Speeding%20Up%20the%20Wrong%20Step/readme.md)
 

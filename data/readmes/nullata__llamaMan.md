@@ -1,31 +1,134 @@
 <p align="center">
-  <img src="docs/llamaman-logo.png" alt="llamaMan" width="1000">
+  <img src="docs/llamaman-logo.svg" alt="llamaMan" width="720">
 </p>
 
-# <img src="static/images/logo.svg" alt="logo" width="24"> llamaMan
+<h3 align="center">One endpoint for all your local models.</h3>
 
-**English** · [简体中文](docs/zh-CN/README.md) · [日本語](docs/ja/README.md) · [Deutsch](docs/de/README.md) · [Français](docs/fr/README.md) · [Español](docs/es/README.md) · [Português](docs/pt-BR/README.md) · [Русский](docs/ru/README.md) · [Български](docs/bg/README.md)
+<p align="center">
+  Launch, sleep, wake and evict <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> and <a href="docs/en/STRATA.md">Strata</a> containers on one machine or a whole cluster,<br>
+  behind a single Ollama- and OpenAI-compatible API, driven from a browser UI.
+</p>
 
-llamaMan is an orchestration engine for local inference servers. It launches, sleeps, wakes and evicts [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Strata](docs/en/STRATA.md) containers on one machine or several, and puts them all behind one Ollama- and OpenAI-compatible endpoint — driven from a browser UI and a REST API. A ready-built Docker image is published on Docker Hub: **[nullata/llamaman](https://hub.docker.com/r/nullata/llamaman)**.
+<p align="center">
+  <a href="https://github.com/nullata/llamaMan/releases"><img src="https://img.shields.io/github/v/release/nullata/llamaMan?style=flat-square&color=10b981&label=release" alt="Release"></a>
+  <a href="https://hub.docker.com/r/nullata/llamaman"><img src="https://img.shields.io/docker/pulls/nullata/llamaman?style=flat-square&color=10b981&logo=docker&logoColor=white" alt="Docker pulls"></a>
+  <a href="https://github.com/nullata/llamaMan/pkgs/container/llamaman"><img src="https://img.shields.io/badge/ghcr.io-nullata%2Fllamaman-10b981?style=flat-square&logo=github" alt="GHCR"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Elastic%202.0-10b981?style=flat-square" alt="License"></a>
+  <a href="https://github.com/nullata/llamaMan/stargazers"><img src="https://img.shields.io/github/stars/nullata/llamaMan?style=flat-square&color=10b981" alt="Stars"></a>
+</p>
 
-It has no inference code and no GPU dependency of its own: engines run as sibling containers over the Docker socket, so upgrading llama.cpp means pulling a newer `server` image. Requests for a model that isn't running start or wake it on demand, and when you hit your limit on concurrently loaded models, the one idle longest is evicted to make room. With clustering turned on, nodes share state through a common database and heartbeats, and a request for a queue group goes to the least-loaded awake member on any node — if its local queue backs up, it moves to a peer with free capacity.
+<p align="center">
+  <a href="#-quick-start"><b>Quick start</b></a> ·
+  <a href="#-documentation"><b>Docs</b></a> ·
+  <a href="https://hub.docker.com/r/nullata/llamaman"><b>Docker Hub</b></a> ·
+  <a href="https://github.com/nullata/llamaMan/releases"><b>Releases</b></a>
+</p>
+
+<p align="center">
+  <sub><b>English</b> · <a href="docs/zh-CN/README.md">简体中文</a> · <a href="docs/ja/README.md">日本語</a> · <a href="docs/de/README.md">Deutsch</a> · <a href="docs/fr/README.md">Français</a> · <a href="docs/es/README.md">Español</a> · <a href="docs/pt-BR/README.md">Português</a> · <a href="docs/ru/README.md">Русский</a> · <a href="docs/bg/README.md">Български</a></sub>
+</p>
+
+<p align="center">
+  <img src="docs/images/dashboard.png" alt="llamaMan dashboard: systems, GPUs and a running instance" width="900">
+</p>
+
+## 🦙 What it is
+
+llamaMan is an orchestration engine for local inference servers. It has no inference code and no GPU dependency of its own: engines run as sibling containers over the Docker socket, so upgrading llama.cpp means pulling a newer `server` image.
+
+Requests for a model that isn't running start or wake it on demand, and when you hit your limit on concurrently loaded models, the one idle longest is evicted to make room. With clustering turned on, nodes share state through a common database, and a request for a queue group goes to the least-loaded awake member on any node.
 
 > llama-server flag semantics are the source of truth on llama.cpp's side: **[server CLI reference](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md)**.
 
-## Features
+## ✨ Features
 
-- **Universal GPU image** - one flow for NVIDIA, AMD (ROCm), Intel Arc, CPU; vendor auto-detected (Vulkan is opt-in via `GPU_TYPE=vulkan`)
-- **Model library + downloader** - HuggingFace pulls with speed limits, resume, auto-retry, republish detection with atomic re-pull
-- **One-click launch + presets** - every llama.cpp knob (spec-decoding, MoE offload, KV quant, mmproj, PDF input…) is a first-class UI field, with live preset updates for fields that don't need a relaunch
-- **Ollama + OpenAI proxy on `:42069`** - Open WebUI drops in; models auto-start on demand and LRU-evict once `LLAMAMAN_MAX_MODELS` is hit
-- **Image & PDF input** - vision models with `--mmproj`; PDFs rasterized page-by-page
-- **Instance monitoring** - per-GPU VRAM, container CPU/RAM, per-instance TTFT / throughput / latency
-- **Auth** - user accounts, API keys (bearer tokens), per-endpoint auth toggle
-- **Multi-node clustering** *(opt-in)* - heterogeneous nodes as one logical cluster; aggregated dashboard; shared-queue load balancing
-- 🆕 **Strata engine** *(opt-in, NVIDIA or AMD)* - launch [Strata](https://github.com/Niko1221/Strata) instances next to llama.cpp ones
-- 🆕 **Knowledge base + MCP server** *(opt-in, MariaDB backend)* - store documents as topics, search them by meaning with your own embedding model, and expose the whole thing to any MCP client — all local
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Requirements
+**🎛️ Universal GPU image**<br>
+NVIDIA, AMD (ROCm), Intel Arc or CPU, detected automatically. Vulkan is opt-in in Settings.
+
+</td>
+<td width="50%" valign="top">
+
+**🔌 Ollama + OpenAI proxy on `:42069`**<br>
+Open WebUI drops in. Models auto-start on demand and LRU-evict once the model limit is hit.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**📚 Model library + downloader**<br>
+Hugging Face pulls with speed limits, resume, auto-retry, and republish detection with atomic re-pull.
+
+</td>
+<td valign="top">
+
+**🚀 One-click launch + presets**<br>
+Every llama.cpp knob (spec decoding, MoE offload, KV quant, mmproj, PDF input…) is a form field, with live preset updates.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**📈 Monitoring + request log**<br>
+Per-GPU VRAM, container CPU/RAM, per-instance throughput and latency, and recorded conversations.
+
+</td>
+<td valign="top">
+
+**🖼️ Image & PDF input**<br>
+Vision models with `--mmproj`; PDFs rasterized page by page.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🌐 Multi-node clustering** <sub>opt-in</sub><br>
+Mixed machines as one cluster: aggregated dashboard and shared-queue load balancing.
+
+</td>
+<td valign="top">
+
+**🔐 Auth**<br>
+User accounts, API keys (bearer tokens) and a per-endpoint auth toggle.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**⚡ Strata engine** <sub>opt-in · NVIDIA or AMD</sub><br>
+Launch <a href="https://github.com/Niko1221/Strata">Strata</a> instances next to llama.cpp ones.
+
+</td>
+<td valign="top">
+
+**🧠 Knowledge base + MCP server** <sub>opt-in · MariaDB</sub><br>
+Store documents as topics, search them by meaning with your own embedding model, and expose them to any MCP client.
+
+</td>
+</tr>
+</table>
+
+## 📸 Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/models.png" alt="Models page with the library and downloads"><p align="center"><sub><b>Models</b>: library, quants, capabilities and downloads</sub></p></td>
+<td width="50%"><img src="docs/images/launcher.png" alt="Launcher with model library and launch settings"><p align="center"><sub><b>Launcher</b>: pick a model, set every llama.cpp option</sub></p></td>
+</tr>
+<tr>
+<td><img src="docs/images/logging.png" alt="Request logging overview and conversations"><p align="center"><sub><b>Logging</b>: throughput, latency, tokens and conversations</sub></p></td>
+<td><img src="docs/images/settings.png" alt="Settings, Node and limits"><p align="center"><sub><b>Settings</b>: per-node hardware and limits, cluster-wide timeouts</sub></p></td>
+</tr>
+</table>
+
+## 📋 Requirements
 
 - Docker with access to `/var/run/docker.sock`
 - **One** of:
@@ -34,43 +137,48 @@ It has no inference code and no GPU dependency of its own: engines run as siblin
   - Intel Arc with `/dev/dri` access
   - CPU-only
 
-## Quick Start
+## 🚀 Quick Start
 
 Edit `docker-compose.yml` first:
 
 - Set `HOST_MODELS_DIR` / `HOST_LOGS_DIR` to the **real host paths** that back your volume mounts (llamaMan passes them to the Docker daemon when spawning sibling containers).
 - `LLAMAMAN_NODE_NAME` (`srv1` in the sample compose; there is **no built-in default** - the app refuses to start without it) is **required for every install** - it's the partition key for this deployment's stored state. Pick once, keep it (changing later orphans stored state).
 
-Pull the llama.cpp image for your GPU and start:
-
-| GPU | `LLAMA_IMAGE` |
-|---|---|
-| NVIDIA | `ghcr.io/ggml-org/llama.cpp:server-cuda` |
-| AMD (ROCm) | `ghcr.io/ggml-org/llama.cpp:server-rocm` |
-| Intel Arc | `ghcr.io/ggml-org/llama.cpp:server-sycl` |
-| Vulkan (AMD/Intel fallback) | `ghcr.io/ggml-org/llama.cpp:server-vulkan` (set `GPU_TYPE=vulkan`) |
-| CPU only | `ghcr.io/ggml-org/llama.cpp:server` |
+Start it:
 
 ```bash
-docker pull <LLAMA_IMAGE>          # from the table above
-# For non-CUDA: also set LLAMA_IMAGE=... in docker-compose.yml
 docker compose up --build
 ```
+
+llamaMan detects the GPU and picks the matching llama.cpp image (CUDA, ROCm, SYCL or CPU). To pin another image, or to use Vulkan, set it in **Settings → Docker Images** and **Settings → Node & limits** - no compose change needed.
 
 For NVIDIA native VRAM monitoring, also uncomment `deploy.resources.reservations` in `docker-compose.yml`.
 
 - **Management UI**: <http://localhost:5000> (create admin on `/setup`)
 - **Ollama-compatible API**: <http://localhost:42069>
-- **llama-server instance ports**: 8000-8020
+- **llama-server instance ports**: 8000-8020 (instances behind llamaMan's proxy are reached on host ports 18000-18020 with the sample compose)
 
 > **Security note:** the mounted `/var/run/docker.sock` gives the container full control of Docker on the host. Standard Docker-socket-access implications apply.
 
 Running bare-metal (dev, WSL)? See [Running bare-metal](docs/en/CONFIGURATION.md#running-bare-metal).
 
-## Your first model
+## 🧩 Minimum compose config
 
-1. **Get a model.** Either drop a `.gguf` into your models directory, or open the UI, pick a HuggingFace repo under **Downloads**, and let llamaMan pull it.
-2. **Launch it.** Select the model in the sidebar, click **Launch**. llamaMan spawns a llama-server container and the instance appears with a status badge. Defaults (4096 ctx, auto GPU layers) work for most models; **Save Preset** remembers your settings. Every launch field is documented in [Launch settings](docs/en/LAUNCH-SETTINGS.md).
+Three variables are required; everything else has a default or is set in the app:
+
+| Variable | Description |
+|---|---|
+| `LLAMAMAN_NODE_NAME` | Unique, stable name for this deployment - pick once, keep it |
+| `HOST_MODELS_DIR` / `HOST_LOGS_DIR` | Real host paths behind the models and logs volumes (the Docker daemon mounts them into llama-server containers) |
+
+Optional: `DATABASE_URL` (MariaDB instead of JSON files), `SECRET_KEY`, and `CLUSTER_ENABLED` / `CLUSTER_SECRET` / `CLUSTER_ADVERTISE_URL` for clustering. The Docker network and the archive volume are detected from the container.
+
+The model limit, timeouts, GPU type and devices, default images and Strata options moved to **Settings → Node & limits** and **Settings → Docker Images**. Their old environment variables still apply until a value is saved in Settings, but are deprecated - the UI and the startup log list any that are still in use. Full reference: [Environment Variables](docs/en/CONFIGURATION.md#environment-variables).
+
+## 🏁 Your first model
+
+1. **Get a model.** Either drop a `.gguf` into your models directory, or open **Models → Download** in the UI, pick a Hugging Face repo, and let llamaMan pull it.
+2. **Launch it.** Click **Launch** on the dashboard, pick the model in the library, and launch. llamaMan spawns a llama-server container and the instance appears with a status badge. Defaults (4096 ctx, auto GPU layers) work for most models; **Save Preset** remembers your settings. Every launch field is documented in [Launch settings](docs/en/LAUNCH-SETTINGS.md).
 3. **Create an API key.** Under **API Keys**, create one (`llm-xxxxxxxxxx`). Model endpoints require a bearer token by default.
 4. **Point your client at it.** Any OpenAI or Ollama client works against `:42069`. For Open WebUI:
 
@@ -84,11 +192,11 @@ open-webui:
 
 Open WebUI lists your models via `/api/tags` (by GGUF filename stem unless you set a **Display Name**); picking one auto-starts it, waits until healthy, then proxies. Set a per-model **Display Name** to show a friendly name instead of the raw quant filename.
 
-> **Cap caveat:** the sample compose ships `LLAMAMAN_MAX_MODELS=1`. With a cap set, the Ollama connection evicts the LRU model when full, but the OpenAI connection (`OPENAI_API_BASE_URLS`) returns **503** by default - pick one path or raise the cap. Rules: [Model Eviction](docs/en/MODELS.md#model-eviction).
+> **Cap caveat:** the model limit defaults to 1 (**Settings → Node & limits**). With a cap set, the Ollama connection evicts the LRU model when full, but the OpenAI connection (`OPENAI_API_BASE_URLS`) returns **503** by default - pick one path or raise the cap. Rules: [Model Eviction](docs/en/MODELS.md#model-eviction).
 
-If something goes wrong, [Troubleshooting](#troubleshooting) below covers the common first-run failures.
+If something goes wrong, [Troubleshooting](#-troubleshooting) below covers the common first-run failures.
 
-## Authentication
+## 🔐 Authentication
 
 Two credential types:
 
@@ -97,12 +205,12 @@ Two credential types:
 
 The **"Require authentication for all endpoints"** toggle (on by default) controls whether model-serving endpoints demand a bearer token. Details: [Authentication](docs/en/CONFIGURATION.md#authentication-detail).
 
-## Architecture
+## 🏗️ Architecture
 
 llamaMan is a small Python app that never touches llama.cpp code directly. It spawns each `llama-server` as a sibling container over the Docker socket, monitors the fleet, and hands out an OpenAI/Ollama front door.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'ui-sans-serif, system-ui, sans-serif', 'fontSize': '14px', 'primaryColor': '#eef2ff', 'primaryBorderColor': '#6366f1', 'primaryTextColor': '#1e1b4b', 'lineColor': '#64748b', 'clusterBkg': '#f8fafc', 'clusterBorder': '#cbd5e1', 'edgeLabelBackground': '#f8fafc'}, 'flowchart': {'curve': 'basis', 'nodeSpacing': 40, 'rankSpacing': 60}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'ui-sans-serif, system-ui, sans-serif', 'fontSize': '14px', 'primaryColor': '#ecfdf5', 'primaryBorderColor': '#10b981', 'primaryTextColor': '#064e3b', 'lineColor': '#64748b', 'clusterBkg': '#f8fafc', 'clusterBorder': '#cbd5e1', 'edgeLabelBackground': '#f8fafc'}, 'flowchart': {'curve': 'basis', 'nodeSpacing': 40, 'rankSpacing': 60}}}%%
 flowchart LR
   client[Client<br/>Open WebUI / any OpenAI or Ollama client]
 
@@ -133,8 +241,8 @@ flowchart LR
   lmA <-.-> db
   lmB <-.-> db
 
-  classDef core fill:#4f46e5,stroke:#312e81,color:#fff
-  classDef worker fill:#0d9488,stroke:#134e4a,color:#fff
+  classDef core fill:#059669,stroke:#064e3b,color:#fff
+  classDef worker fill:#0891b2,stroke:#164e63,color:#fff
   classDef ext fill:#64748b,stroke:#334155,color:#fff
   class lmA,lmB core
   class wA1,wA2,wB1,wB2 worker
@@ -145,32 +253,20 @@ The single-node picture (default) is just the top half - one llamaman container,
 
 How it works in depth - request flow, queue-aware dispatch, failure behavior, design trade-offs: [Architecture](docs/en/ARCHITECTURE.md).
 
-## Documentation
+## 📖 Documentation
 
 | Guide | What's in it |
 |---|---|
 | [Launch settings](docs/en/LAUNCH-SETTINGS.md) | Every launch-form field and its llama-server flag: ctx, KV cache, GPU layers, MoE offload, spec decoding, sampling overrides, concurrency & queueing, live preset updates, [Image & PDF input](docs/en/LAUNCH-SETTINGS.md#image--pdf-input), [Anti-Loop](docs/en/LAUNCH-SETTINGS.md#anti-loop), per-instance proxy, idle timeout |
 | [Models](docs/en/MODELS.md) | Display names, model updates, [Decision Models](docs/en/MODELS.md#decision-models) (`/v1/systemone`), [Model Eviction](docs/en/MODELS.md#model-eviction), download settings, Docker image management, model archive, backup & restore, cleanup |
-| [Configuration & storage](docs/en/CONFIGURATION.md) | Bare-metal installs, auth detail, GPU stats, request recording, JSON vs MariaDB backends, [surviving a DB outage](docs/en/CONFIGURATION.md#surviving-a-database-outage-local-mirror), and the full [Environment Variables](docs/en/CONFIGURATION.md#environment-variables) reference |
+| [Configuration & storage](docs/en/CONFIGURATION.md) | Bare-metal installs, auth detail, GPU stats, request recording, JSON vs MariaDB backends, [surviving a DB outage](docs/en/CONFIGURATION.md#surviving-a-database-outage-local-mirror), and the full [Environment Variables](docs/en/CONFIGURATION.md#environment-variables) reference (including which ones moved to Settings) |
 | [Clustering](docs/en/CLUSTERING.md) | Multi-node setup: shared DB, heartbeats, shared-queue load balancing, waking under load, routing errors |
 | [Knowledge Base & MCP](docs/en/KNOWLEDGE-BASE.md) | Topics, embeddings, MCP endpoint, access modes |
 | [Strata](docs/en/STRATA.md) | The second inference engine: setup, catalogue, limits, design notes |
 | [REST API](docs/en/API.md) | Core endpoints: instances, downloads, presets, settings, request log, launch-body quirks |
 | [Troubleshooting](docs/en/TROUBLESHOOTING.md) | The full symptom → fix table |
 
-## Environment Variables
-
-The ones you'll touch on day one (full reference: [Environment Variables](docs/en/CONFIGURATION.md#environment-variables)):
-
-| Variable | Default | Description |
-|---|---|---|
-| `LLAMAMAN_NODE_NAME` | *(required)* | Unique stable identity - pick once, keep it |
-| `HOST_MODELS_DIR` / `HOST_LOGS_DIR` | *(= container paths)* | Real host paths behind the volume mounts |
-| `LLAMA_IMAGE` | *(auto)* | llama.cpp image; auto-selected from GPU vendor, set to pin. The sample compose pins `server-cuda` - change it for non-NVIDIA GPUs |
-| `LLAMAMAN_MAX_MODELS` | `0` | Max concurrent chat models via the proxy (LRU eviction; 0 = unlimited). The sample compose sets `1` |
-| `DATABASE_URL` | *(unset)* | MariaDB/MySQL connection string. Unset = JSON files |
-
-## Troubleshooting
+## 🩺 Troubleshooting
 
 | Symptom | Fix |
 |---|---|
@@ -181,16 +277,16 @@ The ones you'll touch on day one (full reference: [Environment Variables](docs/e
 | GPU stats unavailable | NVIDIA: uncomment the `deploy.resources.reservations` block. AMD/Intel: ensure `/sys/class/drm:ro` is mounted |
 | Model not showing in OpenWebUI | Ensure `OLLAMA_BASE_URL=http://llamaman:42069`. Check `/api/tags` returns models |
 | OpenWebUI gets 401 | `require_auth` is on (default). Create an API key and set `OPENAI_API_KEYS` in OpenWebUI |
-| OpenAI client gets 503 when models are full | `LLAMAMAN_MAX_MODELS` cap reached and the OpenAI API can't evict by default. Raise the cap or enable the eviction toggles: [Model Eviction](docs/en/MODELS.md#model-eviction) |
+| OpenAI client gets 503 when models are full | Model limit reached and the OpenAI API can't evict by default. Raise the cap or enable the eviction toggles: [Model Eviction](docs/en/MODELS.md#model-eviction) |
 | Port conflict | The form auto-suggests an unused port; adjust if needed |
 
 Full table: [Troubleshooting](docs/en/TROUBLESHOOTING.md).
 
-## Credits
+## 🙏 Credits
 
-This work would not be possible without [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp).
+This work would not be possible without [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) and [Strata](https://github.com/Niko1221/Strata).
 
-## License
+## 📄 License
 
 llamaMan is licensed under the [Elastic License 2.0](LICENSE). You may use, copy, distribute, and modify the software, subject to:
 

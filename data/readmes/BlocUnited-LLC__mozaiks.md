@@ -244,7 +244,7 @@ for you:
 | Port | Contract | Ships with |
 |---|---|---|
 | `EntitlementPort` | is this capability granted for this scope? | no-op + config-driven adapters |
-| `ArtifactStore` | read/write named artifact blobs | local filesystem + S3 |
+| `ArtifactContentStore` | read/write build bundle bytes | local filesystem + MongoDB GridFS |
 | `AppBackendPort` | runtime to backend request/emit/health | generic HTTP adapter |
 | `SandboxPort` | isolated execution sessions | Docker adapter |
 
@@ -257,10 +257,14 @@ workflows, data contracts - is backed by a strict typed model and validated
 before it becomes active. A contract that cannot be generated repeatably and
 validated deterministically is not treated as a contract.
 
-### Execution that survives a crash
+### Execution boundaries you can reason about
 
-The workflow queue uses leases with fencing tokens, bounded retry, and
-dead-lettering, so a worker dying mid-run does not strand or duplicate work.
+Chat sessions and their messages are stored in MongoDB and survive a restart.
+In-flight runs are held in process memory, so a restart interrupts any run
+active on that instance (see
+[Deploying a New Version](https://github.com/BlocUnited-LLC/mozaiks/blob/main/docs/operations/zero-downtime-deploy.md)).
+With database persistence enabled, a MongoDB lease lets only one instance
+start, resume, or restart a given chat at a time.
 Module dispatch requires an explicit authority object rather than trusting the
 caller. Tenant isolation goes through one canonical scope filter instead of each
 query hand-rolling its own.
@@ -344,8 +348,10 @@ new contributors whose authored commits are recognized on `main`.
   <a href="https://github.com/elCaptnCode" title="elCaptnCode"><img src="https://github.com/elCaptnCode.png?size=80" width="64" height="64" alt="elCaptnCode" /></a>
   <a href="https://github.com/hammadfarooq-ai" title="hammadfarooq-ai"><img src="https://github.com/hammadfarooq-ai.png?size=80" width="64" height="64" alt="hammadfarooq-ai" /></a>
   <a href="https://github.com/itsnevu" title="itsnevu"><img src="https://github.com/itsnevu.png?size=80" width="64" height="64" alt="itsnevu" /></a>
+  <a href="https://github.com/marklysze" title="marklysze"><img src="https://github.com/marklysze.png?size=80" width="64" height="64" alt="marklysze" /></a>
   <a href="https://github.com/sarthak-here" title="sarthak-here"><img src="https://github.com/sarthak-here.png?size=80" width="64" height="64" alt="sarthak-here" /></a>
   <a href="https://github.com/TianHengZhuang" title="TianHengZhuang"><img src="https://github.com/TianHengZhuang.png?size=80" width="64" height="64" alt="TianHengZhuang" /></a>
+  <a href="https://github.com/vidhuUC" title="vidhuUC"><img src="https://github.com/vidhuUC.png?size=80" width="64" height="64" alt="vidhuUC" /></a>
   <a href="https://github.com/Xayar145" title="Xayar145"><img src="https://github.com/Xayar145.png?size=80" width="64" height="64" alt="Xayar145" /></a>
   <a href="https://github.com/Youssef-AMARZOU" title="Youssef-AMARZOU"><img src="https://github.com/Youssef-AMARZOU.png?size=80" width="64" height="64" alt="Youssef-AMARZOU" /></a>
 </p>

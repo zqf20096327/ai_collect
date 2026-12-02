@@ -1,6 +1,6 @@
 <div align="center">
 
-https://github.com/user-attachments/assets/38986f38-9953-40eb-94f1-a4c4c3fa1bac
+https://github.com/user-attachments/assets/9d627f5e-53c1-442c-b279-6b4614b6c4fd
 
 <br />
 
@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/38986f38-9953-40eb-94f1-a4c4c3fa1bac
 
 A spring-animated **dynamic-island notch** and a dock replace the Windows 10 and
 Windows 11 taskbar: solid, frosted or liquid glass, or a Material You palette;
-snow, ivy, autumn leaves or blossom on every edge; Claude, ChatGPT and Gemini
+snow, ivy, autumn leaves or blossom on every edge; seven AI providers
 inside the notch. When a game goes fullscreen, all of it steps aside at the OS
 level and boosts the game instead of competing with it.
 
@@ -29,13 +29,13 @@ level and boosts the game instead of competing with it.
 
 <br />
 
-<sub><b>Free and open source</b> under GPLv3 · <b>no telemetry, no account, no analytics</b> · every feature ships to everyone, sponsored or not</sub>
+<sub><b>Free and open source</b> under GPLv3 · <b>no telemetry, no account, no analytics</b> · the core is free for everyone; premium themes and pets are optional one-time purchases</sub>
 
 </div>
 
 <img src="docs/screenshots/season-winter.webp" alt="Kiro's notch, dock and Control Center with the Snow &amp; Ice seasonal effect over a fullscreen game" />
 
-<div align="center"><sub>Snow &amp; Ice on the notch rim and the dock edge — one of four seasonal effects, each with its own rim decoration and falling particles. Go fullscreen and it all steps aside at the OS level, so the game keeps its direct-to-screen flip.</sub></div>
+<div align="center"><sub>Snow &amp; Ice on the notch rim and the dock edge — one of twelve seasonal themes, each with its own rim decoration, falling particles and pet. Go fullscreen and it all steps aside at the OS level, so the game keeps its direct-to-screen flip.</sub></div>
 
 ## Why Kiro
 
@@ -49,11 +49,12 @@ out of the way the moment a game goes fullscreen.
   battery, weather, calendar and timers live in the notch.
 - **A dock that behaves like a dock.** Real icons, real window previews, pinned
   apps, running apps and notification dots, without the taskbar.
-- **Dressed for the season.** Four seasonal effects curl around the notch and dock
+- **Dressed for the season.** Twelve seasonal themes curl around the notch and dock
   edges, four surface styles go from solid to liquid glass, and the accent, presets,
   opacity and mascot are yours.
-- **AI without a browser tab.** Claude, ChatGPT and Gemini answer inside the notch,
-  screenshots included, and a long answer can be stopped mid-sentence.
+- **AI without a browser tab.** Seven assistants answer inside the notch —
+  Claude, ChatGPT, Gemini, OpenRouter, Groq, DeepSeek and Mistral — screenshots
+  included, and a long answer can be stopped mid-sentence.
 - **Frames when they matter.** Kiro stops its own work, hides its windows and
   boosts the game while you play, then puts everything back.
 
@@ -64,7 +65,7 @@ out of the way the moment a game goes fullscreen.
 | **A notch that does things** | Music, a Control Center you arrange yourself, status, a calendar and a file shelf in one spring-animated island. |
 | **A dock that replaces your taskbar** | Mirrors your real taskbar, same pinned apps and order, with real icons and names, and a dot on apps that want your attention. |
 | **Themes and seasons** | Solid, Frosted Glass, Liquid Glass or Material You; Snow &amp; Ice, Rain Ivy, Autumn or Blossom on every edge; nine colour presets, your own accent and your own mascot picture. |
-| **Ask AI from the notch** | Ask Claude, ChatGPT or Gemini a question, with up to four screenshots attached. The panel shows elapsed time and can be stopped at any moment. |
+| **Ask AI from the notch** | Seven providers — Claude, ChatGPT, Gemini, OpenRouter, Groq, DeepSeek, Mistral — with up to four screenshots attached. The panel shows elapsed time and can be stopped at any moment. |
 | **A calendar that knows your day** | Day, week, month and agenda views, plus real events from Google, iCloud, Outlook, Proton, Nextcloud or any ICS/CalDAV feed. |
 | **Native where it counts** | The tray opens the real Windows flyout, and Quit ends an app like Task Manager's End task. |
 | **Out of your way** | Fixed, Smart or Peek modes, and both stay hidden over fullscreen games. |
@@ -73,14 +74,19 @@ out of the way the moment a game goes fullscreen.
 | **Notes with pictures** | A small notebook in the dock: name a note, give it a colour, attach up to six pictures and export it as text. Pictures are downscaled so the notebook stays light. |
 | **Automatic Performance Mode** | When a fullscreen game or app is in front, Kiro stops capturing previews/icons, slows background polling, disables blur and animation work, stops trimming memory, and hides its always-on-top windows at the OS level so the game keeps direct-to-screen flip. Everything returns on exit. |
 
-<div align="center"><sub>Kiro is free and has no paid tier. If it earns a place on your desktop, <a href="#support">sponsoring</a> or a star keeps the weekly releases coming.</sub></div>
+<div align="center"><sub>Kiro's core is free and open source. Optional premium themes and pets are sold as one-time purchases; sponsoring or a star keeps the weekly releases coming.</sub></div>
 
 ## Themes and seasons
 
-Kiro ships four surfaces and four seasonal effects that work together. Everything
+Kiro ships four surfaces and twelve seasonal themes that work together. Everything
 lives in **Settings › Appearance**, behind a live preview of the notch and dock.
 
-<img src="docs/screenshots/season-blossom.webp" width="360" alt="The notch with the Blossom seasonal effect" />
+<div align="center">
+<img src="docs/screenshots/season-blossom.webp" height="104" alt="The notch with the Blossom seasonal effect" />
+<img src="docs/screenshots/season-wave.webp" height="104" alt="The notch with the Great Wave seasonal effect and its crab pet" />
+<img src="docs/screenshots/season-tentacle.webp" height="104" alt="The notch with the Black Tentacles seasonal effect and its octopus pet" />
+<img src="docs/screenshots/season-eclipse.webp" height="104" alt="The notch with the Black Eclipse seasonal effect and its owl pet" />
+</div>
 
 **Surfaces.** Solid, Frosted Glass, Liquid Glass and Material You. The two glass
 styles can show a blurred copy of your wallpaper — and of the window behind the
@@ -95,9 +101,12 @@ and brightness sliders. Screen corners and a UI &amp; font scale round it out.
 **Seasons.** **Snow &amp; Ice** frosts the rim and hangs icicles you can break —
 they shatter into shards and slowly grow back. **Rain Ivy** grows stems,
 dew and wet leaves. **Autumn** hangs leaves and berries. **Blossom** adds petals
-and closed buds. **Automatic** follows the calendar month, or pin one effect, or
-turn the layer off. The effect is about twenty composited spans per window — no
-canvas, no timers, no per-frame React work — so it costs no measurable memory, and
+and closed buds. Free alongside them: **Marble Ivy**, **Gilded**, **Black
+Eclipse**, **Solar Halo** and **Great Wave**; the store adds Venom, Blood and
+Black Tentacles. Each theme brings its own pet. **Automatic** follows the
+calendar month, or pin one effect, or turn the layer off. The effect is about
+twenty composited spans per window — no canvas, no timers, no per-frame React
+work — so it costs no measurable memory, and
 it stops during Automatic Performance Mode or when Windows' reduced-motion
 setting is on.
 
@@ -105,12 +114,53 @@ setting is on.
 square and scaled down automatically, then appears on the notch, the dock, the
 splash and Settings at once.
 
+## Premium themes and pets
+
+Kiro ships with nine free seasonal themes (Snow &amp; Ice, Rain Ivy, Autumn,
+Blossom, Marble Ivy, Gilded, Black Eclipse, Solar Halo, Great Wave). The store
+adds three more, sold individually or as one lifetime bundle:
+
+- **Venom** — toxic green, spider pet
+- **Blood** — deep crimson, raven pet
+- **Black Tentacles** — dark violet, octopus pet
+
+Pets are their own pack: **Kiro Pets** (₺75) unlocks every pet on both the dock
+and the notch — the snowman, rabbit, cat, crab, frog, spider, raven, octopus and
+anything added later, including new pet features and interactions at no extra
+cost. The theme decides which one walks the edge.
+
+**Kiro Themes Lifetime** — ₺129 unlocks every
+premium theme *and* every pet, including everything released later, plus
+**Kiro Boost+** (the forced GPU profile, Game DVR off and a higher process
+priority while you play). Single themes are ₺49 each and the pets pack is ₺75.
+Prices follow your region: ₺49 / ₺75 / ₺129 in Türkiye, $2.99 / $4.49 / $8.99
+everywhere else. Keys are issued by Polar and pasted in Settings → Store.
+
+A key is activated on the machine it is pasted on: Kiro asks Polar for a
+device activation, keeps the verified record in the system keychain
+(Credential Manager on Windows, Secret Service on Linux), and re-checks it
+against Polar. Remove the key in Settings → Store to free the slot before
+moving to another computer.
+
+Everything is a one-time payment through [Polar](https://polar.sh), which acts
+as the merchant of record and handles the invoice and taxes. Refunds, the right
+of withdrawal and what a key covers are set out in [TERMS.md](TERMS.md).
+
+The themes and pets built into this repository are part of the GPLv3 build and
+stay free to read, change and rebuild. Theme packs released separately from here
+on are a different, separately licensed work: [THEME-LICENSE.md](THEME-LICENSE.md).
+
+Rolling snow and shaking a ball off the dock's edge stays free for everyone;
+the snowman only builds itself once the pets pack or the lifetime bundle is
+unlocked.
+
 ## AI in the notch
 
 Open Control Center from the notch, press the AI button, and ask. Kiro supports
-Claude, ChatGPT and Gemini, keeps the last working model warm, shows how long a
-request has been running, and lets you stop it at any time. Attach up to four
-screenshots or images with the paperclip, or paste one straight into the panel.
+Claude, ChatGPT, Gemini, OpenRouter, Groq, DeepSeek and Mistral, keeps the last
+working model warm, shows how long a request has been running, and lets you stop
+it at any time. Attach up to four screenshots or images with the paperclip, or
+paste one straight into the panel.
 
 Claude is the one that can need no key at all: if you already have the Claude Code
 CLI installed and logged in, Kiro asks it directly. Add an API key and it uses the
@@ -174,13 +224,6 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 <img src="docs/screenshots/notes.webp" width="560" alt="Notes" />
 <br />
 <sub><b>Notes</b> — a small notebook with colours, pictures and export.</sub>
-
-<br />
-<br />
-
-<img src="docs/screenshots/game.webp" width="560" alt="Kiro with the Autumn seasonal effect over a fullscreen game" />
-<br />
-<sub><b>Autumn</b> — leaves, berries and a media card, over the game.</sub>
 
 <br />
 <br />
@@ -393,11 +436,15 @@ under its own name and its own icon, and the mascot stays here. That is what
 [TRADEMARK.md](TRADEMARK.md) is for, and it applies to forks that are sold as
 much as to ones that are free.
 
-There is no paid edition of Kiro and no plan to make one. Every feature ships to
-everyone in the GPLv3 build. The [commercial licence](COMMERCIAL.md) is not a
-different product: it exists for the cases the GPLv3 cannot serve, such as
-embedding Kiro's code in something closed source, or shipping it under a venue's
-own brand.
+Kiro's core is free and open source under GPLv3. Premium themes and pets are
+optional one-time purchases sold through the in-app store; they are not a
+different product or a paywall on the core. The [commercial licence](COMMERCIAL.md)
+exists for the cases the GPLv3 cannot serve, such as embedding Kiro's code in
+something closed source, or shipping it under a venue's own brand.
+
+A fork may carry the GPLv3 code, but not the theme packs released separately from
+it: those are licensed under [THEME-LICENSE.md](THEME-LICENSE.md) and are not part
+of the GPLv3 work.
 
 If you fork it and it turns out well, open an issue and say so — a good fork is
 worth linking from here.

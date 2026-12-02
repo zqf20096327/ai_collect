@@ -8,18 +8,9 @@ Bilgisayar, kamera, capture card ya da başka bir cihaz gerekmez. PS5 HDMI ile T
 
 > GTA 5 Türkçe altyazı · GTA 6 Türkçe yama · PS5 Türkçe çeviri · LG TV oyun çevirmeni · yapay zekâ ile anlık altyazı
 
-![GTA 5'te TranslateOS ile Türkçe altyazı: tekne görevi](docs/screenshots/gta5-turkce-altyazi-tekne.jpg)
+![GTA 5'te TranslateOS ile Türkçe altyazı: sarı Türkçe, önceki cümle üstte soluk](docs/screenshots/gta5-turkce-altyazi-sari.jpg)
 
-<p align="center">
-  <img src="docs/screenshots/gta5-turkce-altyazi-otoyol.jpg" width="49%" alt="GTA 5 Türkçe altyazı: otoyolda takip">
-  <img src="docs/screenshots/gta5-turkce-altyazi-kopru.jpg" width="49%" alt="GTA 5 Türkçe altyazı: köprüde konuşma">
-</p>
-<p align="center">
-  <img src="docs/screenshots/gta5-turkce-altyazi-sokak.jpg" width="49%" alt="GTA 5 Türkçe altyazı: sokakta görev">
-  <img src="docs/screenshots/gta5-turkce-altyazi-1.jpg" width="49%" alt="GTA 5 Türkçe altyazı: gece telefon görüşmesi">
-</p>
-
-*Ekran görüntüleri doğrudan TV'den alınmıştır: PS5'te GTA V, LG QNED TV, TranslateOS açık. Türkçe altyazı, oyunun İngilizce altyazısının tam üstüne yazılıyor.*
+*Ekran görüntüsü doğrudan TV'den alınmıştır: PS5'te GTA V, LG QNED TV, TranslateOS açık. Sarı Türkçe İngilizce altyazının yerine yazılıyor; bir önceki cümle üstte küçük ve soluk kalıyor. Varsayılan düzende Türkçe ekranın en altında, sinema altyazısı gibi durur ve İngilizceyi örtmez; Sarı tuşla İngilizcenin üstüne ya da yerine alınabilir.*
 
 ### Canlı test sonucu
 
@@ -39,14 +30,15 @@ GTA V'te 10 dakika kesintisiz oynanıp TV'den alınan 570 kare tek tek incelendi
 - 🎮 **Oyun TV'de, altyazı Türkçe.** PS5'te her zamanki gibi oynarsın; İngilizce altyazının yerinde Türkçesi görünür.
 - 🧠 **Yapay zekâ ile okuma ve çeviri.** Altyazı bölgesi Google Gemini'ye gider; model tek istekte hem okur hem çevirir.
 - 🔥 **Sansürsüz, doğal çeviri.** Sokak ağzı, argo ve küfür yumuşatılmadan, oyundaki sertliğiyle Türkçeye aktarılır. Çeviri yalnızca Türkçedir.
-- ⚡ **Hızlı.** Altyazı göründükten yaklaşık 1–2 saniye sonra Türkçesi gelir. Aynı cümle ikinci kez çevrilmez, hafızadan gelir.
-- 🕶️ **Okunaklı çeviri ekranı.** Türkçe, İngilizcenin hemen üstünde sabit bir kutuda durur; harfler karışmaz. Hızlı konuşmada 3 cümleye kadar alt alta yığılır: en yenisi parlak, öncekiler soluk.
-- 🗣️ **Hızlı konuşmada da eksiksiz.** Cümleler çeviriden hızlı akarsa Türkçe biraz geriden ama sırayla gelir; hiçbir cümle silinmez. Tek kelimelik ünlemler ve alttaki görev yazıları da çevrilir.
+- ⚡ **Hızlı.** Altyazı göründükten yaklaşık 1–1,5 saniye sonra Türkçesi gelir. Daha önce herhangi bir oyuncunun gördüğü cümleler, yazının şeklinden tanınıp Gemini'ye sorulmadan anında gösterilir.
+- 🕶️ **Okunaklı çeviri ekranı.** Türkçe sarı ve ekranın en altında, geniş tek satır; İngilizceyi örtmez, beyaz İngilizceden bir bakışta ayrılır. Bir önceki cümle üstte küçük ve soluk durur, kaçırdığın cümleyi orada bulursun. Sarı tuşla Türkçeyi İngilizcenin üstüne ya da yerine alabilirsin.
+- 🎭 **Kim konuşuyor belli.** Oyunda konuşmacı adları açıksa Türkçe de adıyla gelir: "Jason: Ne dedi lan?".
+- 🗣️ **Hızlı konuşmada da eksiksiz.** Cümleler çeviriden hızlı akarsa Türkçe biraz geriden ama sırayla gelir; hiçbir cümle silinmez. Tek kelimelik ünlemler, iki kişinin aynı anda görünen satırları ve görev yazıları da çevrilir.
 - 🔑 **Anahtar gerekmez.** Çeviri TranslateOS sunucusu üzerinden yapılır; isteyen Mavi tuşla kendi ücretsiz Gemini anahtarını girip günlük sınırsız kullanabilir.
 - ⏱️ **Okunabilir süre.** Her Türkçe altyazı, uzunluğuna göre en az 2,5–7 saniye ekranda kalır.
 - 💾 **Cümle hafızası.** Çevrilen her cümle TV'de saklanır; aynı cümle her zaman aynı Türkçeyle çıkar.
 - 🌍 **Ortak hafıza.** Bir oyuncunun çevirdiği cümle herkese anında ve ücretsiz gelir; oyuncu arttıkça çeviri hızlanır, Gemini kullanımı azalır. Sunucuya resim gitmez, sadece İngilizce cümle ve Türkçesi; isim, e-posta ya da IP saklanmaz.
-- 📺 **Kumanda ile kontrol.** OK ya da Yeşil: menü · Mavi: kendi Gemini anahtarını gir · 1–4: HDMI girişi · Geri: çıkış.
+- 📺 **Kumanda ile kontrol.** OK ya da Yeşil: menü · Sarı: Türkçenin yeri (en altta / üstte / yerine) · Mavi: kendi Gemini anahtarını gir · 1–4: HDMI girişi · Geri: çıkış.
 - 🔌 **Doğru HDMI girişi kendiliğinden seçilir.** PS5 hangi girişe bağlıysa TranslateOS onu açar; rakam tuşlarıyla seçilen giriş hatırlanır.
 - 🔌 **Sadece açınca çalışır.** TV açılınca kendiliğinden başlamaz. Geri tuşuyla tamamen kapanır, arka planda çalışmaz ve TV normal HDMI görüntüsüne döner.
 - 🔁 **Developer Mode süresi kendiliğinden uzar.**
@@ -54,9 +46,10 @@ GTA V'te 10 dakika kesintisiz oynanıp TV'den alınan 570 kare tek tek incelendi
 
 ## TV menüsü
 
-Yeşil tuşla açılır, 10 saniyede kendiliğinden kapanır: tuşlar ve bağlantılar.
+OK (ya da Yeşil) tuşuyla açılır, 10 saniyede kendiliğinden kapanır: çevirinin yeri, tuşlar ve bağlantılar.
 
 ![TranslateOS TV menüsü](docs/screenshots/translateos-menu.jpg)
+
 
 ## GTA 5 ve GTA 6
 
@@ -81,11 +74,14 @@ Teknik ayrıntılar, ölçümler ve araştırma notları: [docs/ARASTIRMA.md](do
 
 | TV | webOS | Durum |
 |---|---|---|
-| LG 55QNED7EB3C | webOS 26 (11.2.0) | ✅ Test edildi, çalışıyor |
-| Diğer LG webOS TV'ler | 23 / 24 / 25 | 🟡 Henüz denenmedi |
-| Eski LG webOS TV'ler | 4.x – 22 | 🟡 Henüz denenmedi |
+| LG 55QNED7EB3C | webOS 11.2 | ✅ Geliştiricinin TV'si, her sürümde test ediliyor |
+| LG OLED C3 / C5, LG UT91 | webOS 10.3 – 11.2 | ✅ Kullanıcılar çalıştığını bildirdi |
+| LG UN81 (2020) | webOS 5.6 | ✅ Bir kullanıcı çalıştığını bildirdi |
+| Diğer eski LG webOS TV'ler | 4.x – 6.x | 🟡 Eski TV uyumluluğu iyileştirildi, geri bildirim bekleniyor |
 
-Senin TV'n listede yoksa dene ve sonucu [issue olarak bildir](../../issues). Liste senin bildirimlerinle büyüyecek.
+📋 **Canlı uyumluluk listesi:** [translateos.translate-os.workers.dev/uyumluluk](https://translateos.translate-os.workers.dev/uyumluluk). TranslateOS kurulan her TV, ilk açılışta modelini, webOS sürümünü ve ekran okumanın çalışıp çalışmadığını anonim olarak bildirir (seri numarası, IP ya da görüntü gönderilmez). Liste bu bildirimlerle kendiliğinden büyür.
+
+TV'ni kendin de [buradan bildirebilirsin](../../issues/new?template=tv-uyumluluk.yml).
 
 ## Kurulum
 
@@ -94,6 +90,7 @@ Senin TV'n listede yoksa dene ve sonucu [issue olarak bildir](../../issues). Lis
 Kısaca:
 1. TV'de **Developer Mode**'u aç (ücretsiz LG geliştirici hesabıyla), **Key Server**'ı da aç.
 2. Kurulum programını aç:
+   - **Android telefon (bilgisayar gerekmez):** [son sürümden](https://github.com/emrah-aydin/TranslateOS/releases/latest) `TranslateOS.apk` dosyasını telefona indir ve kur.
    - **Mac:** Terminal'e yapıştır: `curl -fsSL https://raw.githubusercontent.com/emrah-aydin/TranslateOS/main/install.sh | sh`
    - **Windows:** [son sürümden](https://github.com/emrah-aydin/TranslateOS/releases/latest) `TranslateOS-Kurulum.exe` dosyasını indir ve aç.
 3. Programı aç. TV'ni kendisi bulur; TV'deki 6 haneli kodu yaz, **Kur**'a bas. TranslateOS TV'de açılır.
@@ -115,6 +112,7 @@ Geliştirme sırasında anahtar ve test ayarları `service/config.local.json` do
 ## Yol haritası
 
 - [x] Windows ve Mac için tek tıklık kurulum programı
+- [x] Android telefondan kurulum (bilgisayarsız)
 - [x] Developer Mode süresini kendiliğinden uzatma
 - [x] İsteğe bağlı: kendi Gemini anahtarını TV'de QR kodla girme
 - [x] Ortak çeviri hafızası: bir kişinin çevirdiği cümle herkese anında ve ücretsiz gelsin
@@ -134,6 +132,10 @@ TranslateOS **geliştirmeye açık**. Kod, test, çeviri kalitesi, yeni TV model
 ## Geliştirici
 
 **Emrah AYDIN** · Instagram: [@emrahaydin.es](https://instagram.com/emrahaydin.es)
+
+## Teşekkürler
+
+- **Tolga Kurtuluş**: Eski webOS (4/5) TV'ler için uyumluluk düzeltmeleri [tos-subs](https://github.com/tolgakurtuluss/tos-subs) fork'undan bu projeye alındı: eski Node.js sürümüyle çalışma, ekran görüntüsünü boyut belirterek ve eski webOS servisleriyle alma, eski TV tarayıcısında arayüz düzeltmesi. TranslateOS'u [awesome-webos](https://github.com/tolgakurtuluss/awesome-webos) listesine de ekledi. Teşekkürler! 🙏
 
 ## Lisans
 

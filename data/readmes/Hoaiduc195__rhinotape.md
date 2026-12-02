@@ -225,6 +225,7 @@ rhinotape pricing --filter claude
 # Auto-generate pytest regression tests & run A/B model migration reports
 rhinotape gen-test tests/tapes/agent.tape.json -o tests/test_agent_generated.py
 rhinotape compare tapes_gpt4o/ tapes_gpt41_mini/ --markdown --min-similarity 0.85 --fail-on-tool-drift
+rhinotape compare tapes_gpt4o/ tapes_gpt41_mini/ --json -o artifacts/comparison.json
 
 # CI verification, secret/PII/staleness/deprecation gates & regression diffs
 rhinotape verify tests/tapes --check-secrets --check-pii --max-age 30d --warn-deprecated-models
@@ -297,3 +298,14 @@ uv run pytest -v -W error
 - **Security Policy:** See [SECURITY.md](https://github.com/Hoaiduc195/rhinotape/blob/master/SECURITY.md) for responsible disclosure and built-in scrubbing/decompression guarantees.
 - **Changelog:** See [CHANGELOG.md](https://github.com/Hoaiduc195/rhinotape/blob/master/CHANGELOG.md).
 - **License:** Released under the [MIT License](https://github.com/Hoaiduc195/rhinotape/blob/master/LICENSE).
+
+### Store resource lifetimes
+
+`HTTPCassetteStore`, `S3CassetteStore`, and `TieredCassetteStore` support
+`with ... as store:`. HTTP and S3 stores close their internal HTTP client
+on normal or exceptional exit without suppressing the body exception.
+A tiered store's `close()` (also called on context exit) closes both backends
+when they expose `close`, including the remote backend if local cleanup
+fails. Repeated tiered cleanup is harmless, and a backend used for both
+tiers is closed only once. Use separate store instances if another caller
+needs to retain ownership beyond the context.

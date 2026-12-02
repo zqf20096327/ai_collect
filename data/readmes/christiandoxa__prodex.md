@@ -179,7 +179,7 @@ The four installed, compatible coding tools are selected automatically; Presidio
 <details>
 <summary>Install and verify the Super tools</summary>
 
-RTK (latest stable `1.2.1`, externally managed):
+RTK (latest stable `1.3.0`, externally managed):
 
 ```bash
 brew install rtk
@@ -187,9 +187,9 @@ brew install rtk
 rtk_dir="$(mktemp -d)"
 trap 'rm -rf "$rtk_dir"' EXIT
 curl -fsSLo "$rtk_dir/checksums.txt" \
-  https://github.com/rtk-ai/rtk/releases/download/v1.2.1/checksums.txt
+  https://github.com/rtk-ai/rtk/releases/download/v1.3.0/checksums.txt
 curl -fsSLo "$rtk_dir/rtk-x86_64-unknown-linux-musl.tar.gz" \
-  https://github.com/rtk-ai/rtk/releases/download/v1.2.1/rtk-x86_64-unknown-linux-musl.tar.gz
+  https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz
 (cd "$rtk_dir" && grep '  rtk-x86_64-unknown-linux-musl.tar.gz$' checksums.txt | sha256sum --check)
 tar -xzf "$rtk_dir/rtk-x86_64-unknown-linux-musl.tar.gz" -C "$rtk_dir"
 install -m 0755 "$rtk_dir/rtk" "$HOME/.local/bin/rtk"
@@ -201,7 +201,7 @@ prodex doctor --install
 
 The full RTK distribution includes a BUSL-1.1 engine; the separately published
 `rtk-oss` edition is Apache-2.0-only. Choose the distribution deliberately.
-Use the matching archive and checksum row from the official v1.2.1 release on
+Use the matching archive and checksum row from the official v1.3.0 release on
 other architectures. Finish any process using the old executable before an
 explicit upgrade; Prodex never replaces RTK during startup.
 
@@ -752,8 +752,6 @@ Detached memory traffic carries `thread_source: "memory_consolidation"` in `x-co
 
 `--respect-system-proxy` enables Codex's `[features.respect_system_proxy]` config when the official upstream Codex supports it. Codex 0.148.0 routes auth, model, plugin, MCP, remote-exec, and Responses traffic through its shared proxy-aware HTTP client path so supported system proxy, PAC, WPAD, static proxy, and bypass decisions can be honored. `--no-respect-system-proxy` renders an explicit false override for sessions that need the upstream default direct/env-proxy behavior.
 
-These runtime feature overrides require a Prodex build with `mojo-core`; builds without it reject the requested overrides during launch planning.
-
 Codex `multiAgentMode` is an app-server/thread setting, not a normal TUI `config.toml` launch override. Prodex therefore does not invent a competing CLI config flag. Launch `prodex app-server` or `prodex run app-server` and pass upstream `multiAgentMode` values (`none`, `explicitRequestOnly`, or `proactive`) through the Codex app-server API.
 
 `prodex mcp-server`, `prodex app-server`, and `prodex exec-server` preserve Codex command-server stdio and protocol arguments. Prodex performs runtime preparation silently: it selects the profile `CODEX_HOME` and routes model HTTP traffic through the same runtime proxy when rotation, pressure controls, or governance require it, without writing launch notices into the protocol stream. The JSON-RPC-aware app-server broker remains an explicit opt-in for validating the stdio frames themselves.
@@ -926,15 +924,11 @@ Prodex's third-party Google Gemini OAuth login and Code Assist credential reuse 
 
 The Gemini bridge also maps native Gemini `computerUse`, code execution, grounding/citation/URL-context metadata, generated images, video metadata, multimodal file inputs, log-probability metadata, tool-use and cached-token accounting, safety metadata, and Gemini finish reasons into Codex-compatible request, response, and SSE shapes. Citations are emitted as a separate completed output item after Gemini supplies a finish reason. Assistant followups retain native Gemini code, media, video, cache, and thought-signature parts without replaying citation display text as model history.
 
-`@path` and bounded `read_many_files` context honor default binary/build/dependency exclusions plus ordered root `.gitignore`, `.geminiignore`, and custom ignore files, including later negation overrides. Large tool outputs are masked before replaying them into Gemini history and are written to `PRODEX_GEMINI_TOOL_OUTPUT_DIR` or the OS temp directory; set `PRODEX_GEMINI_TOOL_OUTPUT_MASK_THRESHOLD=0` to disable this guard. Codex `/responses/compact` requests use a tool-free unary semantic-compaction turn and return Codex replacement history. If semantic compaction fails before commit, Prodex preserves HTTP 200 continuity with a bounded lossy local summary and marks it with `x-prodex-compact-mode: local-fallback`, provider, degraded, and bounded reason headers. Semantic success uses `x-prodex-compact-mode: semantic`. Prometheus output counts both modes and bounded fallback reasons. Invalid pre-commit Gemini streams are retried with bounded backoff before model fallback.
+Codex `/responses/compact` requests use a tool-free unary semantic-compaction turn and return Codex replacement history. If semantic compaction fails before commit, Prodex preserves HTTP 200 continuity with a bounded lossy local summary and marks it with `x-prodex-compact-mode: local-fallback`, provider, degraded, and bounded reason headers. Semantic success uses `x-prodex-compact-mode: semantic`. Prometheus output counts both modes and bounded fallback reasons. Invalid pre-commit Gemini streams are retried with bounded backoff before model fallback.
 
-Gemini CLI compatibility helpers accept inline `gemini_memory` / `gemini_policy` / `gemini_session` request metadata, file-based `gemini_*_file` imports, and `PRODEX_GEMINI_SESSION_FILE` or `PRODEX_GEMINI_CHECKPOINT_FILE` import paths. Gemini memory is loaded by default from `~/.gemini/GEMINI.md`, ancestor `GEMINI.md` files, `.gemini/memory/MEMORY.md`, and `.gemini/memory/INBOX.md`; set `PRODEX_GEMINI_DISABLE_MEMORY=1`, `PRODEX_GEMINI_DISABLE_CONTEXT_FILES=1`, or request metadata `gemini_load_memory=false` to opt out. Host-file imports are local-CLI-only: gateway and in-process gateway requests cannot read request-selected or implicit Gemini files from the service host. Gemini settings are read in CLI precedence order from system defaults, global, ancestor project, cwd-local, and system override settings, honoring `GEMINI_CLI_HOME`, `GEMINI_CLI_SYSTEM_SETTINGS_PATH`, and `GEMINI_CLI_SYSTEM_DEFAULTS_PATH`; extension manifests and extension policy TOML files are also read when present to apply Gemini tool allow/exclude, hard command-specific tool-call blocking, and `defaultApprovalMode` behavior.
+`prodex doctor --runtime` recognizes provider bridge and Gemini markers such as `local_rewrite_provider_model_fallback`, `local_rewrite_gemini_quota_rotate`, and `local_rewrite_gemini_invalid_stream_retry`.
 
-Before Codex launches, the Gemini provider projects Gemini CLI settings and extension surfaces into the active `CODEX_HOME`: system/global/project `mcpServers` and extension `mcpServers` become generated Codex `[mcp_servers.gemini_*]` entries with settings taking precedence over extension servers of the same Gemini name; system/global/project and extension command hooks are merged into `hooks.json` for Codex `/hooks` review; `~/.gemini/commands`, project `.gemini/commands`, and extension `commands/*.toml` become Codex custom prompts with Gemini command aliases preserved where possible; extension `skills/*/SKILL.md` are copied into generated Codex skill folders under `.agents/skills`; and extension `agents/*.md` become generated Codex custom agents under `agents/*.toml`. Generated files use exact Prodex ownership markers, normalized name collisions receive deterministic numeric suffixes, and rejected existing user files are preserved. Built-in `/prompts:gemini-refresh`, `/prompts:gemini-memory-show`, `/prompts:gemini-memory-refresh`, `/prompts:gemini-memory-inbox`, `/prompts:gemini-remember`, `/prompts:gemini-checkpoint-create`, `/prompts:gemini-checkpoint-restore`, `/prompts:gemini-checkpoint-export`, and `/prompts:gemini-rewind` cover reload/admin, memory, and checkpoint workflows. Generated helper scripts in `CODEX_HOME/bin` include `prodex-gemini-refresh`, `prodex-gemini-checkpoint-create`, and `prodex-gemini-checkpoint-restore`; workspace checkpoints include staged, unstaged, and untracked non-ignored files while excluding the checkpoint directory itself. Set `PRODEX_GEMINI_EXTENSIONS=none` or an allow-list of extension names to control extension loading, `PRODEX_GEMINI_EXTENSION_DIRS` to add extension roots, or `PRODEX_GEMINI_DISABLE_CLI_COMPAT=1` to skip the launch-time Codex surface projection.
-
-Gemini Live realtime websocket translation remains available for anonymous/personal compatible callers, authenticated gateway virtual keys, and credentialed adapter tests, mapping Codex audio, transcript, text, function-call, function-result, interruption, cancellation, housekeeping, and turn-completion events to and from Gemini `BidiGenerateContent`. One governed Gemini auth/profile is selected before upgrade and remains fixed for the bounded session; virtual-key usage is reserved, accounted per text frame, and reconciled when the session ends. Codex 0.140.0 removed the upstream TUI voice controls, so this bridge should not be treated as a normal Codex TUI voice feature. `PRODEX_GEMINI_LIVE_MODEL` overrides the default Live model, while `PRODEX_GEMINI_LIVE_URL` is available for a custom or test Live endpoint. `prodex doctor --runtime` recognizes provider bridge and Gemini markers such as `local_rewrite_provider_model_fallback`, `local_rewrite_gemini_quota_rotate`, `local_rewrite_gemini_invalid_stream_retry`, and `local_rewrite_gemini_live_error`.
-
-Run `cargo test --locked -q -p prodex-provider-core gemini_provider_core_ && cargo test --locked -q -p prodex-app --lib gemini_` after changing Gemini request, response, SSE, semantic compact, exact-output, tool-schema, or Live translation. Run `PRODEX_LIVE_GEMINI=1 node scripts/ci/gemini-live-smoke.mjs` for a credentialed end-to-end Gemini adapter smoke request; set `PRODEX_BIN` or `PRODEX_LIVE_GEMINI_MODEL` to override the binary or model. Add `PRODEX_LIVE_GEMINI_EXTENDED=1` for command-output-only, file edit, `apply_patch`, reference-repo clone/inspection, optional-tool update discipline, semantic compact, and explicit `exec resume` checks. Add `PRODEX_LIVE_GEMINI_MCP=1` and/or `PRODEX_LIVE_GEMINI_MULTIMODAL=1` when the local environment should also exercise MCP and image-input paths.
+Run `cargo test --locked -q -p prodex-provider-core gemini_provider_core_ && cargo test --locked -q -p prodex-app --lib gemini_` after changing Gemini request or response translation, SSE, semantic compact, exact-output handling, or tool schemas. Run `PRODEX_LIVE_GEMINI=1 node scripts/ci/gemini-live-smoke.mjs` for a credentialed end-to-end Gemini adapter smoke request. Set `PRODEX_BIN` or `PRODEX_LIVE_GEMINI_MODEL` to override the binary or model. Add `PRODEX_LIVE_GEMINI_EXTENDED=1` for command-output-only, file edit, `apply_patch`, reference-repo clone/inspection, optional-tool update discipline, semantic compact, and explicit `exec resume` checks. Add `PRODEX_LIVE_GEMINI_MCP=1` and/or `PRODEX_LIVE_GEMINI_MULTIMODAL=1` when the local environment should also exercise MCP and image-input paths.
 
 </details>
 

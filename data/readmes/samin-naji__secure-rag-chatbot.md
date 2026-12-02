@@ -214,18 +214,85 @@ These checks are examples, **not a complete automated regression or penetration 
 - The demo is intended for local development and learning. Production use would require further security reviews, automated tests, deployment hardening, secrets management, monitoring, and backup/recovery planning.
 
 
-## Project layout
+## Project Layout
 
 ```text
-app/
-  core/                 # Configuration, database, security, dependencies
-  models/               # Users, documents, chunks, permissions, audit logs
-  routers/              # Authentication, documents, chat, admin API
-  schemas/              # API request/response models
-  services/             # Extraction, embeddings, retrieval, PII, LLM, audit
-scripts/                # Embedding backfill and retrieval checks
-tests/                  # Test scripts, fixtures, optional manual SQL checks
-requirements.txt        # Direct dependencies
-requirements-lock.txt   # Pinned installed environment
+secure-rag-chatbot/
+├── app/
+│   ├── core/                 # Configuration, database, security, dependencies
+│   ├── models/               # Users, documents, chunks, permissions, audit logs
+│   ├── routers/              # Authentication, documents, chat, admin API
+│   ├── schemas/              # API request/response models
+│   ├── services/             # Extraction, embeddings, retrieval, PII, LLM, audit
+│   └── create_db.py          # Database table initialization
+│
+├── scripts/                  # Embedding backfill and retrieval checks
+├── tests/                    # Security test fixtures and SQL verification queries
+│
+├── docker/
+│   └── init/
+│       └── 01-vector.sql     # Enable pgvector extension
+│
+├── Dockerfile                # FastAPI container image
+├── compose.yaml              # FastAPI and PostgreSQL/pgvector services
+├── .dockerignore             # Files excluded from Docker builds
+├── .gitignore                # Files excluded from Git
+├── .env.example              # Environment variable template
+│
+├── requirements.txt          # Direct Python dependencies
+├── requirements-lock.txt     # Pinned Python dependencies
+├── README.md                 # Project documentation
+└── LICENSE                   # MIT License
 ```
 
+
+## Running with Docker
+
+The project supports containerized execution using Docker Compose, with two services:
+
+- **API:** FastAPI application with local sentence embeddings and GapGPT integration.
+- **Database:** PostgreSQL with the pgvector extension.
+
+### Prerequisites
+
+- Docker Desktop
+- Docker Compose
+- A valid GapGPT API key
+
+### Setup
+
+1. Clone the repository and navigate to the project directory.
+2. Configure the required environment variables using `.env.example` as a reference.
+3. Build and start the containers:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+4. Initialize the database tables:
+
+   ```bash
+   docker compose exec api python -m app.create_db
+   ```
+
+5. Open the Swagger UI:
+
+   `http://localhost:8000/docs`
+
+### Useful Commands
+
+```bash
+# Check running containers
+docker compose ps
+
+# View application logs
+docker compose logs -f api
+
+# Stop the containers
+docker compose down
+
+# Rebuild and restart
+docker compose up --build -d
+```
+
+**Note:** Docker uses a separate PostgreSQL database stored in a persistent Docker volume. Existing local PostgreSQL data is not automatically transferred into the containerized environment.

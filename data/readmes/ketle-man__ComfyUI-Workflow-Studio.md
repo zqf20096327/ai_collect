@@ -23,7 +23,7 @@ A comprehensive workflow, asset management, and generation UI plugin for [ComfyU
 - Built-in AI tools (translation and more)
 
 ![Workflow Studio](https://img.shields.io/badge/ComfyUI-Custom_Node-blue)
-![Version](https://img.shields.io/badge/version-0.10.5-green)
+![Version](https://img.shields.io/badge/version-0.10.6-green)
 
 ## Screenshots
 
@@ -440,7 +440,7 @@ An experimental batch generator: runs the workflow currently loaded in GenerateU
 </details>
 
 <details>
-<summary><h3>Game Tab (v0.10.0 – v0.10.5, experimental)</h3></summary>
+<summary><h3>Game Tab (v0.10.0 – v0.10.6, experimental)</h3></summary>
 
 - **Game list and How to play** — the left pane lists the game titles; the selected game's overview, controls and image timing are in a collapsible "About" section at the top of the Result tab
 - **Play, then generate** — a tab for mini games that end in image generation. The games come from a separate pack, [ComfyUI-WFS-Games](https://github.com/ketle-man/ComfyUI-WFS-Games); the tab appears only when the pack is installed (Workflow Studio checks `/wfs_games/manifest` on start), so without it nothing changes
@@ -452,4 +452,4 @@ An experimental batch generator: runs the workflow currently loaded in GenerateU
 - **Shutter Heart** (seventh game, pack v0.5.0) — a photographer game: the framing you set with the viewfinder (zoom, tilt, camera height), the shooting spot you pick and Yui's random pose and expression become the image prompt. Time the shutter to her biorhythm for a BEST SHOT; the best photo you pick and the worst photo of the stage are both generated
 - **Dungeon Heart** (eighth game, pack v0.5.0, built with three.js) — a first-person 3D dungeon RPG with turn-based command battles and magic. Sera explores 5 floors with hidden walls, pitfalls, spinning floors and Mimics; equipment (bikini armors, robes, weapons, accessories) is put on automatically and changes her pixel portrait and the generated picture, and gear that suits the floor raises the critical chance. Save at fountains, retry from the last save
 - **Variant Heart** (ninth game, pack v0.6.0) — an all-direction shooter where the transforming mech, enemies, bosses and scenery are all drawn with voxel sprite stacking. Tsubasa's XV-7 Swallow switches between fighter mode (fast, steered with ← → only; machine gun and lock-on homing missiles) and robot mode (slow but sturdy; piercing beam rifle and a 3-hit beam saber that cuts bullets), morphing part by part. 5 stages from the sea to orbit, where enemies rise from deep space and the flagship fires giant beams fore and aft. The stage image includes the weapon that finished the boss; continue from the stage on game over
-- **Knight Heart** (sixth game, pack v0.4.0) — a 1980s-style side-scrolling action game built around steps and speed. Apprentice knight Kanon runs, jumps and throws her weapon through 5 stages with bosses: momentum that carries after a downhill run, slopes that speed you up or slow you down, a slide that ploughs through small enemies, ramps, armor that breaks on the first hit and a VITA ga
+- **Tarot Heart** (tenth game, pack v0.7.0) — a 1990s arcade-style one-on-one fighting game with all 22 Major Arcana as fighters, each with weapons, magic and special moves tied to their card. The fighters are pixel-art chibi sprites drawn with ComfyUI (41 poses each). Arcade (6 opponents, then your Reversed self), Versus (CPU or 2 players on one keyboard) and Practice modes; 1-3 rounds to

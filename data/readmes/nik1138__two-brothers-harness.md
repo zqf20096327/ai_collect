@@ -52,9 +52,12 @@ node dist/cli.js serve --port 8600              # → http://127.0.0.1:8600
 node dist/cli.js tui --provider mock
 ```
 
-The `run` transcript shows the whole conversation: `[user]`, `[senior -> junior]
-consult`, `[junior -> senior] proposal`, `[senior -> junior] review`,
-`[senior -> user] decision`. More: [Quickstart](docs/quickstart.md).
+The `run` transcript shows the cooperation conversation: `[user]`,
+`[senior -> junior] consult`, `[junior -> senior] proposal`,
+`[senior -> junior] review`, and `[senior -> user] decision` on acceptance.
+The required fail-safe branch ends in terminal failure rather than a forced
+decision after a final reject or max-rounds revise (see the cycle below). More:
+[Quickstart](docs/quickstart.md).
 
 ## How it works
 
@@ -67,7 +70,10 @@ user → CLI → cooperation state machine (TypeScript package)
                 └── Junior (model B, system prompt B)
                 │        │ proposal / deliverable (workspace + MCP tools in delegation mode)
                 │        ▼
-                Senior: verify (workspace checks, work mode) → review → decision (final)
+                Senior: verify (workspace checks, work mode) → review
+                         ├─ accept → decision (final)
+                         ├─ revise + rounds left → junior revise → review
+                         └─ terminal reject / max-rounds revise → failure (required)
                          │
                          ▼
                 SharedContext (one shared append-only log)
@@ -79,9 +85,40 @@ Protocol in brief (full contract: [PROTOCOL.md](PROTOCOL.md), JSON Schema:
 - **Envelope**: `{v, id, seq, ts, from, to, kind, payload}`.
 - **Kinds**: `consult`, `proposal`, `delegation`, `deliverable`, `review`,
   `decision`, `message`.
-- **Cycle**: consult → proposal → review → (revise)* → decision.
+- **Cycle**: consult → proposal → review → (revise → review)* → decision on
+  acceptance; terminal reject or max-rounds revise must fail rather than force
+  a decision. The fail-safe lane implements that contract; executable-work
+  artifact verification is independently accepted at `835dd18` and integrated
+  with bounded input, fail-closed configuration and process-tree cleanup.
 
 Why this is cooperation, not subagents: [DESIGN.md](DESIGN.md).
+
+## Product thesis: asymmetric models
+
+Two Brothers is not a claim that two calls are better. It is a harness for
+testing and using **asymmetric model cooperation**: a capable frontier model
+as the senior arbiter, plus a smaller, local, or task-adapted model as the
+junior consultant or bounded worker.
+
+The roles are functional, not thematic. A junior earns its place by adding
+verified domain evidence, retrieval or codebase context, an independent
+challenge, or cheaper execution. It may be a general small model or a model
+you fine-tune on your own data; Two Brothers supplies the cooperation
+protocol, not model training. Each role can use a different endpoint, adapter,
+and model. In `auto` mode, the senior can also choose `solo` when cooperation
+has no expected marginal value.
+
+The second brother's benefit is an empirical question. The
+[distribution-readiness plan](docs/distribution-readiness.md) proposes a
+solo-versus-cooperation benchmark, equal budgets, and verified outcomes as the
+gate for claiming improved decisions. A fresh six-arm `lfm3-1.7b` smoke produced
+one correct `auto→solo` run and no cooperative run; marginal value remains
+unproven without a capable frontier or larger local model.
+
+**Data boundary:** both roles currently share one append-only context. Anything
+retrieved or produced by the junior is visible to the senior, and the junior
+sees the same task context. Do not connect an external frontier model to
+sensitive local data until that visibility is acceptable for both providers.
 
 ## Highlights
 
@@ -118,7 +155,7 @@ Installed globally the command is `two-brothers`; from a checkout it is
 
 | Command | Purpose |
 |---|---|
-| `run "<task>"` | one call: task → cooperation → decision |
+| `run "<task>"` | one cooperation cycle: decision or terminal failure |
 | `chat` | REPL: many tasks in one session |
 | `tui [task]` | full-screen terminal workspace |
 | `sessions` | show, search, export, fork, rewind, undo, migrate |
@@ -137,9 +174,25 @@ Full flags and per-command detail: [docs/cli-reference.md](docs/cli-reference.md
 
 ## Status
 
-The package passes its full offline gate suite (typecheck, build, unit + spawn
-runners, hermetic CLI E2E, supply-chain checks). What's covered where:
-[docs/testing.md](docs/testing.md); contributor gates:
+Deterministic harness validation is not real-model benchmark evidence; the
+real-model marginal-value gate remains pending. The engineering hardening and
+integrated offline/release gates are complete at validation candidate `1dd28f4`:
+
+- Windows release rehearsal: 7/7 steps, clean before and after.
+- `npm test` and `npm run test:spawn`: each 3052 total / 3039 pass / 0 fail /
+  13 skip; typecheck, build, selftest and dependency checks passed.
+- Hermetic CLI E2E: source 19/19 and dist 19/19; loopback fault injection: 7/7;
+  hermetic server E2E: 4/4.
+- Independent browser gate: freshness 14/14, skip registry 6/6, browser matrix
+  44 pass / 0 fail / 1 expected real-model skip.
+- WSL Ubuntu-24.04 on Node 22 and 24: each 3052 package tests / 3048 pass /
+  0 fail / 4 Windows-only skips; reference tests 35/35 on each.
+- Tarball smoke: 7/7; publint and attw packaging checks passed.
+
+All gate worktrees remained clean. These results establish executable safety and
+benchmark infrastructure, not real-model marginal cooperation value or publish
+approval. See [Distribution readiness](docs/distribution-readiness.md) for the
+exact evidence and residual gaps. Contributor gates remain in
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Repository layout
@@ -160,7 +213,7 @@ runners, hermetic CLI E2E, supply-chain checks). What's covered where:
 
 - Start here: [Quickstart](docs/quickstart.md), [CLI reference](docs/cli-reference.md)
 - Extend: [Plugins](docs/plugins.md), [Testing](docs/testing.md)
-- Project: [Backlog](docs/backlog.md), [Design review](docs/design-review.md), [Release runbook](docs/release.md)
+- Project: [Distribution readiness](docs/distribution-readiness.md), [Backlog](docs/backlog.md), [Design review](docs/design-review.md), [Release runbook](docs/release.md)
 - Contracts: [Protocol](PROTOCOL.md), [Design](DESIGN.md), [JSON Schema](shared/protocol.schema.json)
 - Full index: [docs/README.md](docs/README.md)
 

@@ -9,6 +9,8 @@ Use it when an existing Ruby application needs a governed model/tool loop
 without adding a sidecar in another language. It is not an HTTP user agent,
 crawler, hosted agent service, or model provider.
 
+PRAXO-CORE (also written praxocore) provides an embeddable, MIT-licensed agent framework for Ruby, with tool calling, policy hooks, human-in-the-loop approval, checkpoints, and execution events. Use the language-specific scope and verification evidence below; a package listing does not establish Go feature parity or production readiness.
+
 ## Features
 
 - A native, dependency-free Ruby agent loop with tool registration and dispatch.
@@ -22,7 +24,7 @@ crawler, hosted agent service, or model provider.
   limits.
 - An MIT-licensed embedding boundary with no hosted service or provider SDK.
 
-The normative contract is [`spec/`](https://github.com/axisvela/praxo-core/blob/main/spec/README.md); Go remains the
+The normative contract is [`spec/`](../../spec/README.md); Go remains the
 reference implementation.
 
 ## Get started
@@ -30,7 +32,7 @@ reference implementation.
 Install the published package:
 
 ```bash
-gem install praxo-core -v 0.10.2
+gem install praxo-core -v 0.11.0
 ```
 
 Then run the smallest deterministic example:
@@ -89,7 +91,7 @@ Index: [language/ruby/Tutorial](https://github.com/axisvela/praxo-core/tree/main
 | --- | --- |
 | [Rails commerce copilot](https://github.com/axisvela/praxo-core/tree/main/language/ruby/application) | Source implementation; acceptance pending |
 
-See the [reference application portfolio](https://github.com/axisvela/praxo-core/blob/main/docs/project/roadmap.md#reference-application-portfolio)
+See the [reference application portfolio](https://github.com/axisvela/praxo-core/blob/main/docs/project/planning/roadmap.md#reference-application-portfolio)
 for acceptance criteria and current limits.
 
 Planning context: [Tutorial Plan](https://axisvela.github.io/praxo-core/getting-started/tutorial-plan/), [100 candidate agent scenarios](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), and [Tutorial Catalog](https://axisvela.github.io/praxo-core/getting-started/tutorial-catalog/). Chinese: [教程计划](https://axisvela.github.io/praxo-core/zh-CN/getting-started/tutorial-plan/), [候选场景](https://axisvela.github.io/praxo-core/zh-CN/getting-started/agent-scenarios/), [教程目录](https://axisvela.github.io/praxo-core/zh-CN/getting-started/tutorial-catalog/).
@@ -110,29 +112,32 @@ Planning context: [Tutorial Plan](https://axisvela.github.io/praxo-core/getting-
 
 ## Registry and Coding-Agent Entry
 
+- Get started, prerequisites, and installation: [language documentation](https://axisvela.github.io/praxo-core/languages/ruby/)
+- [Examples](https://github.com/axisvela/praxo-core/tree/main/language/ruby/examples): runnable language-specific examples; see each README for prerequisites and verification.
+- [Scenario tutorials](https://github.com/axisvela/praxo-core/tree/main/language/ruby/Tutorial): read the scope and validation status; source is not portfolio acceptance.
+- [Reference applications](https://github.com/axisvela/praxo-core/tree/main/language/ruby/application): read the scope and validation status; source is not portfolio acceptance.
 - Registry introduction: [REGISTRY.md](https://github.com/axisvela/praxo-core/blob/main/language/ruby/REGISTRY.md)
 - Machine-readable entry: [llms.txt](https://github.com/axisvela/praxo-core/blob/main/language/ruby/llms.txt) and [llms.md](https://github.com/axisvela/praxo-core/blob/main/language/ruby/llms.md)
-- [Examples](https://github.com/axisvela/praxo-core/tree/main/language/ruby/examples): runnable language-specific examples.
 - Coding-agent contract: [docs/getting-started/coding-agents.md](https://github.com/axisvela/praxo-core/blob/main/docs/getting-started/coding-agents.md)
-- Registry: [RubyGems](https://rubygems.org/gems/praxo-core/versions/0.10.2)
+- Registry: [RubyGems](https://rubygems.org/gems/praxo-core/versions/0.11.0)
 - Community: [X](https://x.com/axisvela) · [Weibo](https://weibo.com/u/1936025761) · [LinkedIn](https://www.linkedin.com/company/axisvela/) · [Facebook](https://www.facebook.com/profile.php?id=61596905732406) · [YouTube](https://www.youtube.com/@axisvela) · [Discord](https://discord.com/channels/1575163993767809064/1575164343148875977) · [GitHub Discussions](https://github.com/axisvela/praxo-core/discussions) · [GitHub Issues](https://github.com/axisvela/praxo-core/issues) · [Documentation](https://axisvela.github.io/praxo-core/) · [Architect](https://axisvela.architect.pub)
 
 ## Package
 
 - `SPEC_VERSION`: `0.2.0`
-- Core version: `0.10.2`
+- Core version: `0.12.0`
 - Tier: core
 - License: MIT
 - Dependencies: Ruby standard library only
 - Ruby source repository: https://github.com/axisvela/praxo-core-ruby
-- The latest RubyGems package is `praxo-core@0.10.2`
+- The latest RubyGems package is `praxo-core@0.11.0`
 - `0.9.2` refreshes the RubyGems README and gem description; `0.9.1` fixed
   Ruby 3.4 Bundler loading by removing the undeclared `base64` dependency
 
 ## Install
 
 ```bash
-gem install praxo-core -v 0.10.2
+gem install praxo-core -v 0.11.0
 ```
 
 ## Scope
@@ -260,6 +265,6 @@ cooperative cancel, and typed call errors.
 
 ## Release
 
-Tag shape: `ruby/v0.10.2`. The tag targets `SPEC_VERSION` `0.2.0`. See
+Tag shape: `ruby/v0.11.0`. The tag targets `SPEC_VERSION` `0.2.0`. See
 [CHANGELOG.md](CHANGELOG.md) for per-release changes and compatibility notes.
 

@@ -1,112 +1,70 @@
 # Realtime Interview Copilot
 
-Desktop app for live interview assistance. It captures system audio, transcribes speech in real time, and can answer questions using text or screenshots.
+Desktop app for live interview assistance. Captures system audio, transcribes speech in real time, and answers questions from live transcripts or screenshots using your own local API keys.
 
-## About
+## Privacy & Local Keys
 
-I’m Ved Gupta. I built this project to make live interview support faster and less distracting.
+All AI and speech-to-text requests run directly from your computer to your chosen provider. Your API keys are encrypted locally on disk and never leave your machine to our servers.
 
-Contact: [vedgupta@protonmail.com](mailto:vedgupta@protonmail.com)
-
-If you find the project useful, please star the repo on GitHub.
+The backend handles only sign-in, account approval, optional cloud notes/context, and anonymized usage counts.
 
 ## Install
 
-macOS:
+**macOS (Homebrew)**
 
 ```bash
 brew tap innovatorved/tap
 brew install --cask realtime-interview-copilot
 ```
 
-If an older version is already present in `/Applications`, run with `--force`:
+Update or reinstall:
 
 ```bash
-brew install --cask --force realtime-interview-copilot
+brew update && brew upgrade --cask realtime-interview-copilot
 ```
 
-To update an existing Homebrew install:
-
-```bash
-brew update
-brew upgrade --cask realtime-interview-copilot
-```
-
-If the upgrade fails, reinstall:
-
-```bash
-brew reinstall --cask realtime-interview-copilot
-```
-
-Homebrew-managed installs should use `brew upgrade` rather than the in-app updater.
-
-Windows (WinGet, one command):
+**Windows (WinGet)**
 
 ```powershell
 irm https://raw.githubusercontent.com/innovatorved/winget/main/install-realtime-interview-copilot.ps1 | iex
 ```
 
-To update an existing WinGet install, re-run the same command.
+Re-run the same command to update. Manual downloads are available on [GitHub Releases](https://github.com/innovatorved/realtime-interview-copilot/releases/latest).
 
-To uninstall:
+## Quick Setup
 
-```powershell
-winget uninstall -e --id Innovatorved.RealtimeInterviewCopilot
-```
+Open Settings (⌥S on macOS or Alt+S on Windows) and configure:
 
-WinGet-managed installs should use the install script above rather than the in-app updater. Windows builds are unsigned; SmartScreen may prompt on first launch (**More info → Run anyway**).
+- **LLM** — Choose OpenAI or OpenAI-Compatible (works with any OpenAI-format API or local runtime), enter your key and model, then click Save and Test.
+- **Speech-to-Text** — Choose OpenAI / Compatible (reuses your LLM key if you want) or Deepgram for live streaming transcription.
 
-Manual downloads are also on the [GitHub Releases](https://github.com/innovatorved/realtime-interview-copilot/releases/latest) page.
+See the [Provider Setup Guide](./docs/providers.md) for OpenAI-compatible examples and free-tier options.
 
-## Features
+## Key Features
 
-- Live transcription of system audio (no virtual audio driver required on macOS)
-- AI answers from transcript, typed questions, or screenshots
-- **Compact mode** — picture-in-picture overlay with click-through; toolbar stays interactive while empty space passes clicks to apps behind
-- **Backdrop slider** — Title bar **− / +** controls window transparency (full mode dims the whole UI; compact mode dims only the title bar and toolbar strip)
-- Hidden from normal screen sharing (`contentProtection` + macOS sharing settings)
-- In-app **Check for updates** (Title bar download icon); Homebrew and WinGet installs should use their package manager instead
-- Keyboard shortcuts (see below)
+- **Hands-Free Auto-Answer** — Toggle Auto in Copilot or Compact mode to detect when the interviewer finishes speaking and answer the latest question automatically, or click Answer this on any transcript line.
+- **Smart Conversation Memory** — Keeps your resume/notes pinned, summarizes older history automatically, lets you browse past answers with Prev / Next, and focuses on the latest unanswered question.
+- **System Audio & Push-to-Talk** — Captures system audio directly (no virtual audio driver needed on macOS) plus Spacebar dictation in Ask AI.
+- **Compact Overlay** — Picture-in-picture floating bar with click-through empty space, transparency controls, and screen-share hiding.
 
-### Keyboard shortcuts
+## Shortcuts
 
-| Action                         | macOS                             | Windows               |
-| ------------------------------ | --------------------------------- | --------------------- |
-| Switch tab (full mode)         | ⌥C Copilot · ⌥A Ask AI · ⌥N Notes | Alt+C / A / N         |
-| Generate Copilot answer        | ⌘Enter                            | Ctrl+Enter            |
-| Summarize transcript           | ⌘⇧Enter                           | Ctrl+Shift+Enter      |
-| Toggle Ask drawer (compact)    | ⌥A                                | Alt+A                 |
-| New Ask chat                   | ⌘⇧N                               | Ctrl+Shift+N          |
-| Push-to-talk mic (empty input) | Space (hold)                      | Space (hold)          |
-| Attach screenshot              | ⌘⇧1 (global)                      | Ctrl+Shift+1 (global) |
-| Cancel mic / close drawer      | Esc                               | Esc                   |
-
-
-On first launch, macOS may prompt for **Screen Recording** (system audio) and **Microphone** (Ask AI dictation). In compact mode, a small **Screen access** chip opens System Settings without blocking the overlay.
-
-## Development
-
-```bash
-git clone https://github.com/innovatorved/realtime-interview-copilot.git
-cd realtime-interview-copilot
-bun install
-bun run electron:dev
-```
-
-Build installers with:
-
-```bash
-bun run electron:build
-```
-
-## Requirements
-
-Node 22+ and Bun 1.3+
+| Action | macOS | Windows |
+| --- | --- | --- |
+| Switch tabs | ⌥C · ⌥A · ⌥N · ⌥S | Alt+C · A · N · S |
+| Generate answer | ⌘Enter | Ctrl+Enter |
+| Summarize | ⌘⇧Enter | Ctrl+Shift+Enter |
+| Attach screenshot | ⌘⇧1 (global) | Ctrl+Shift+1 (global) |
+| Push-to-talk mic | Space (hold) | Space (hold) |
+| Toggle Ask drawer (compact) | ⌥A | Alt+A |
+| Cancel / close | Esc | Esc |
 
 ## Links
 
 - [Releases](https://github.com/innovatorved/realtime-interview-copilot/releases/latest)
 - [Contributing](./CONTRIBUTING.md)
-- [License](./LICENSE)
+- [Terms of Service](./TERMS.md)
 - [Privacy Policy](./PRIVACY.md)
+- [License](./LICENSE)
 - [Issues](https://github.com/innovatorved/realtime-interview-copilot/issues)
+- Contact: [contact@vedgupta.in](mailto:contact@vedgupta.in)

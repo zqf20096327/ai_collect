@@ -56,7 +56,7 @@ Firefox under the hood, a quiet sidebar, nothing to sign up for, nothing to swit
 
 ## Level 3, the Lab (experimental)
 
-Off by default; turn it on in Settings › Agent › Usage level, after reading what it exposes. Its protections have known limits, listed in [SECURITY.md](SECURITY.md).
+Off by default; turn it on in Settings › Agent › Usage level, after reading what it exposes. Its protections have known limits, listed in [docs/security/limits.md](docs/security/limits.md#tier-3-labo-experimental).
 
 - **Workshop**: the agent gets a shell, to build and run project apps.
 - **Workflows** and **watches**, and **actions** you launch from <kbd>⌘T</kbd>, with code the agent writes.
@@ -73,7 +73,7 @@ Off by default; turn it on in Settings › Agent › Usage level, after reading 
     <td width="50%"><img src="docs/images/site-app.jpg" alt="A site app in its own window"><br><sub>A site app in its own window</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/home-en.jpg" alt="Home, its widgets and the spaces at the foot of the sidebar"><br><sub>Home, its widgets and the spaces at the foot of the sidebar</sub></td>
+    <td width="50%"><img src="docs/images/home-en.jpg" alt="Your day on the home page: what your widgets found, in one view"><br><sub>Your day on the home page: what your widgets found, in one view</sub></td>
     <td width="50%"><img src="docs/images/call-bar.jpg" alt="The call bar at the foot of the sidebar"><br><sub>The call bar at the foot of the sidebar</sub></td>
   </tr>
 </table>

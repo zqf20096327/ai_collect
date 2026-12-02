@@ -4,6 +4,72 @@ AI-JOB 是一个面向求职场景的应用，涵盖求职画像、简历管理�
 
 本文以 Windows PowerShell 本地开发为例，命令默认从项目根目录执行。
 
+## 功能界面
+
+以下截图展示本地运行的项目界面，红框标出了部分功能入口。
+
+### 求职画像
+
+维护求职目标与偏好，查看从简历确认的技能。
+
+![求职画像编辑与技能概况](docs/readme-images/job-seeker-profile.png)
+
+### 简历中心
+
+管理简历文件及版本，并核对解析结果。
+
+![上传简历、切换版本与核对解析结果](docs/readme-images/resume-center.png)
+
+### 智能简历优化
+
+选择已确认的简历版本，查看五维评分、优势和改进建议。
+
+![简历分析报告与五维评分](docs/readme-images/resume-assessment.png)
+
+### 岗位推荐与投递
+
+按关键词与条件搜索岗位，也可管理个人 JD 和匹配结果。
+
+![按关键词和条件搜索岗位](docs/readme-images/job-search.png)
+
+![新建并管理个人 JD](docs/readme-images/personal-jd.png)
+
+![选择简历版本和目标岗位发起匹配](docs/readme-images/job-match-selection.png)
+
+![查看简历与岗位要求的逐项对比](docs/readme-images/job-match-result.png)
+
+### 专项训练
+
+创建训练计划，查看训练单元与完成进度。
+
+![专项训练计划与训练进度](docs/readme-images/training-plan.png)
+
+![选择岗位和简历创建训练计划](docs/readme-images/training-create-plan.png)
+
+### 项目实战
+
+按技术栈和求职方向查找开源项目，并在「我的计划」中查看实战计划。
+
+![项目实战推荐入口](docs/readme-images/project-recommendation.png)
+
+![设置项目推荐的技术栈、来源和周期](docs/readme-images/project-recommendation-settings.png)
+
+![项目推荐结果、开源仓库详情与技术栈核验证据](docs/readme-images/project-recommendation-result.png)
+
+![我的项目实战计划](docs/readme-images/project-practice-plan.png)
+
+### 模拟面试
+
+基于已确认的简历和已分析的岗位，准备文字或语音面试。
+
+![模拟面试题目、回答区与语音面试入口](docs/readme-images/mock-interview.png)
+
+### 任务中心
+
+查看 AI 任务的处理进度、结果和失败原因。
+
+![任务中心的任务状态与结果](docs/readme-images/task-center.png)
+
 ## 项目结构
 
 ```text

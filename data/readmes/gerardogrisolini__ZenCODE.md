@@ -69,7 +69,7 @@ ZenCODE supports several ways to run the model, all selected with `zen --setup`:
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install.sh" \
-  | bash -s -- --ref v6.2.5
+  | bash -s -- --ref v6.3.2
 ```
 
 `--ref` pins the source checkout to the release tag. Replace it with the latest
@@ -93,7 +93,7 @@ requirements; confirm the selected compiler with `swift --version`.
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install-linux.sh" \
-  | bash -s -- --ref v6.2.5
+  | bash -s -- --ref v6.3.2
 ```
 
 For a development build from the moving `main` branch:
@@ -207,8 +207,7 @@ implement. The [Planner guide](Docs/planner.md#saving-and-loading-plans)
 describes the complete handoff flow.
 
 `/voice on` starts voice mode with any agent: each utterance becomes a prompt
-after a short pause, or by holding F5 while you speak and releasing it, and
-every final answer is read aloud; `Esc` stops the
+after a short pause and every final answer is read aloud; `Esc` stops the
 reading, `/voice` pauses or resumes, `/voice off` stops. macOS needs nothing
 more than the microphone and speech recognition permissions; on Linux, first
 download the speech files (about 580 MB) from `zen --setup` > **Voice mode**. The

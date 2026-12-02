@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
-  <a href="https://github.com/easyshell-ai/easyshell/releases/tag/v2.0.2"><img src="https://img.shields.io/badge/release-v2.0.2-2ea44f.svg" alt="Release v2.0.2" /></a>
+  <a href="https://github.com/easyshell-ai/easyshell/releases/tag/v2.0.3"><img src="https://img.shields.io/badge/release-v2.0.3-2ea44f.svg" alt="Release v2.0.3" /></a>
   <a href="https://docs.easyshell.ai"><img src="https://img.shields.io/badge/docs-docs.easyshell.ai-green.svg" alt="Documentation" /></a>
   <a href="https://discord.gg/akQqRgNB6t"><img src="https://img.shields.io/badge/Discord-Join%20Us-7289da?logo=discord&logoColor=white" alt="Discord" /></a>
 </p>
@@ -52,17 +52,23 @@ curl -fsSL https://easyshell.ai/install.sh | bash
 
 The installer prepares Docker when needed, pulls the verified 2.0 release, creates the private secrets volume, starts the stack, and prints the setup URL.
 
-Open the setup page and create the first account:
+Open the setup page and create the first account. Read the one-time setup token with:
+
+```bash
+easyshell token
+```
+
+Then open the setup page and enter your own username/password:
 
 ```text
 http://localhost:18880/setup
 ```
 
-There is no default account. Follow the [setup instructions](https://docs.easyshell.ai/getting-started/quick-start/) to retrieve your private setup token. Connect a test host, configure an AI model, then select the host and try this prompt in **Plan** mode:
+There is no default account. If the CLI is not available yet, use `docker exec easyshell-server cat /secrets/setup_token`. Connect a test host, configure an AI model, then select the host and try this prompt in **Plan** mode:
 
 > Show the latest disk usage for the selected host. Flag filesystems above 85%. Do not make any changes.
 
-**Requirements:** Ubuntu 22.04–26.04, Debian 12/13 and derivatives (Linux Mint, Pop!_OS, Kali, Raspbian); RHEL/Rocky/Alma/Oracle 8/9/10, CentOS Stream 9/10, Fedora, Amazon Linux 2/2023; openSUSE Leap 15.6/16, SLES 15/16; Alpine 3.20+; Arch/Manjaro; x86_64 or aarch64; 2 GB RAM; 5 GB free disk. The installer can install Docker Engine 24+ (current 28/29 recommended) and Compose v2.20+ on supported package managers; other distributions need Docker pre-installed. CentOS 7/8 and other end-of-life releases are best-effort because their upstream mirrors may be unavailable. On Alpine, install `bash`, `curl` and `ca-certificates` first (`apk add --no-cache bash curl ca-certificates`).
+**Requirements:** Ubuntu 22.04–26.04, Debian 12/13 and derivatives (Linux Mint, Pop!_OS, Kali, Raspbian); RHEL/Rocky/Alma/Oracle 8/9/10, CentOS Stream 9/10, Fedora, Amazon Linux 2/2023; openSUSE Leap 15.6/16, SLES 15/16; Alpine 3.20+; Arch/Manjaro; x86_64 or aarch64; 2 GB RAM recommended; 5 GB free disk. The installer can install Docker Engine 24+ (current 28/29 recommended) and Compose v2.20+ on supported package managers; other distributions need Docker pre-installed. CentOS 7/8 and other end-of-life releases are best-effort because their upstream mirrors may be unavailable. On Alpine, install `bash`, `curl` and `ca-certificates` first (`apk add --no-cache bash curl ca-certificates`). Below 2 GB RAM the installer warns but continues; reduce `JAVA_OPTS` and `EASHELL_CODE_MEMORY` for smaller hosts.
 
 ---
 
@@ -204,15 +210,29 @@ The one-line installer is the recommended path. It downloads the release bundle,
 curl -fsSL https://easyshell.ai/install.sh | bash
 ```
 
-Useful commands after installation:
+The installer registers an `easyshell` command (`/usr/local/bin/easyshell`, or
+`~/.local/bin/easyshell` for a non-root install):
+
+```bash
+easyshell --help
+easyshell status
+easyshell start
+easyshell stop
+easyshell restart
+easyshell logs
+easyshell update --maintenance-confirmed    # backed-up update
+easyshell uninstall                         # remove containers, data, images and installation
+easyshell uninstall --keep-data             # remove containers only; keep data and installation
+```
+
+The installer is resumable: if a first install is interrupted, rerun the same
+command and it reuses the partial bundle/volumes and continues instead of
+refusing. From a source tree, the equivalent entry point is:
 
 ```bash
 cd ~/easyshell
-./install.sh --dry-run                          # read-only preflight and plan
-./install.sh update --maintenance-confirmed    # backed-up update
-./install.sh status                            # containers and health
-./install.sh uninstall                         # stop everything; keep data volumes
-./install.sh --build                           # build from this source tree
+./install.sh --dry-run
+./install.sh --build
 ```
 
 For production, terminate TLS in an operator-managed reverse proxy, expose only the TLS port, and keep MySQL, Redis, and the backend port on loopback. Set `PROVISION_SERVER_URL` or `server.external-url` so agents can reach the web endpoint.

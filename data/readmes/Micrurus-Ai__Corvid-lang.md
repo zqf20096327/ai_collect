@@ -192,6 +192,7 @@ Each entry has a runnable tour, a specification and tests. The [full catalog](do
 | AI-Native Ergonomics | [Embeddings That Know Their Model](./docs/reference/invention-catalog.md#embeddings-that-know-their-model) | `corvid tour --topic embeddings` |
 | AI-Native Ergonomics | [Transcripts That Cannot Give Orders](./docs/reference/invention-catalog.md#transcripts-that-cannot-give-orders) | `corvid tour --topic speech-to-text` |
 | AI-Native Ergonomics | [Fan Out Within a Written Limit](./docs/reference/invention-catalog.md#fan-out-within-a-written-limit) | `corvid tour --topic dynamic-fan-out` |
+| AI-Native Ergonomics | [Overnight AI Work, Paid For Once](./docs/reference/invention-catalog.md#overnight-ai-work-paid-for-once) | `corvid tour --topic batch-requests` |
 | AI-Native Ergonomics | [Replay And Receipts](./docs/reference/invention-catalog.md#replay-and-receipts) | `corvid tour --topic replay-receipts` |
 | AI-Native Ergonomics | [Effect-Audited Skills](./docs/reference/invention-catalog.md#effect-audited-skills) | — |
 | AI-Native Ergonomics | [Typed MCP In One Command](./docs/reference/invention-catalog.md#typed-mcp-in-one-command) | — |
@@ -206,6 +207,7 @@ Each entry has a runnable tour, a specification and tests. The [full catalog](do
 | Adaptive Routing | [Jurisdiction And Privacy Routing](./docs/reference/invention-catalog.md#jurisdiction-and-privacy-routing) | `corvid tour --topic privacy-routing` |
 | Streaming | [Streaming Effects](./docs/reference/invention-catalog.md#streaming-effects) | `corvid tour --topic streaming-effects` |
 | Streaming | [Progressive Structured Streams](./docs/reference/invention-catalog.md#progressive-structured-streams) | `corvid tour --topic partial-streams` |
+| Streaming | [Typed Items As The Model Writes Them](./docs/reference/invention-catalog.md#typed-items-as-the-model-writes-them) | `corvid tour --topic typed-item-streams` |
 | Streaming | [Typed Stream Resumption](./docs/reference/invention-catalog.md#typed-stream-resumption) | `corvid tour --topic stream-resume` |
 | Streaming | [Declarative Fan-Out / Fan-In](./docs/reference/invention-catalog.md#declarative-fan-out--fan-in) | `corvid tour --topic stream-fanout` |
 | Verification | [Proof-Carrying Dimension Registry](./docs/reference/invention-catalog.md#proof-carrying-dimension-registry) | `corvid tour --topic effect-registry` |
@@ -214,7 +216,7 @@ Each entry has a runnable tour, a specification and tests. The [full catalog](do
 | Verification | [Declared HTTP Client](./docs/reference/invention-catalog.md#declared-http-client) | `corvid tour --topic http-client` |
 | Verification | [Executing SQLite Surface](./docs/reference/invention-catalog.md#executing-sqlite-surface) | `corvid tour --topic sqlite` |
 | Verification | [Executing JSON Surface (Opaque + Typed)](./docs/reference/invention-catalog.md#executing-json-surface-opaque--typed) | `corvid tour --topic json` |
-| Verification | [Governed Retrieval](./docs/reference/invention-catalog.md#governed-retrieval) | `corvid tour --topic governed-retrieval` |
+| Verification | [Governed Retrieval](./docs/reference/invention-catalog.md#governed-retrieval) (retired: use typed tables) | `corvid tour --topic governed-retrieval` |
 | Verification | [MCP With Governance](./docs/reference/invention-catalog.md#mcp-with-governance) | — |
 | Verification | [Governed Concurrency](./docs/reference/invention-catalog.md#governed-concurrency) | — |
 | Verification | [Executing Time & Randomness Surface](./docs/reference/invention-catalog.md#executing-time--randomness-surface) | `corvid tour --topic deterministic-time` |

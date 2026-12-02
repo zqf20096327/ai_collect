@@ -203,6 +203,15 @@ protection.
 their provenance; `--apply` writes it. It only touches Level A notes and never a
 `pinned` one.
 
+A note is stale when its sources changed. `scan` and `ingest` record `src_hash`
+(sha256 of the sources' bytes, concatenated in order) next to `src_mtime`, so a
+`touch` or a checkout that keeps the bytes no longer flags a note; a missing
+source never counts as a change. Older notes with only `src_mtime` keep the
+mtime check. `soou provenance --apply` also seals `src_hash` into those older
+notes, but only when their sources have not changed since `src_mtime`, all of
+them exist and the note is not `pinned`; `lint` shows how many could be sealed.
+Without `--apply` nothing is written.
+
 ## The harness
 
 ### Whatever agent you already use
@@ -335,6 +344,23 @@ to the brain. `soou trace` lists recent runs; `soou trace RUN_ID` shows each
 attempt with agent, model, state, error code, duration and why soou moved to
 the next agent.
 
+**Everything visible while it happens.** Each run writes an event bus
+(`runs/eventos/RUN_ID.jsonl`): classification, the context it sent (which notes,
+how much of the budget, how many stayed out), the plan, every agent start, a
+heartbeat, the agent's own output as it arrives (for Claude, each tool it uses),
+tokens and cost when the agent reports them, fallbacks, validation, the branch
+and your decision. `run` shows it live. `soou watch` follows any run, including
+the ones started in the background by MCP or the interface. While you work in
+Claude Code, the recall hook shows running runs and announces finished ones once.
+`soou receipt RUN` is the full record: context per step, which delivered notes
+the answer mentions, tokens, cost, attempts and verdict. `soou review RUN` puts
+the receipt next to the diff; `--ai` asks an agent that did not write the change
+to review it; `--accept` merges into the run's own repo (a conflicting merge is
+aborted, nothing changes) and `--discard` drops it. `soou consultas` shows what the
+hook, MCP and runs asked the brain and which notes they got, and `log.md` keeps a
+plain, append-only chronology (`## [date] run | ...`) of runs, decisions,
+distillation, ingest and lint.
+
 **Plans.** `run --plan` splits a complex task into ordered steps and runs them
 in one worktree, with a checkpoint per step. The state lives in
 `.soou-plan.json`: when the budget runs out or something stops it, `run --resume
@@ -357,6 +383,10 @@ python soou.py run "implement the change" --write
 python soou.py run --resume PATH_TO_WORKTREE
 python soou.py run "task" --dry            # the decision without running anything
 python soou.py trace                       # recent runs and their attempts
+python soou.py watch                       # follow the active run live (or: watch --list)
+python soou.py receipt RUN                 # context, notes mentioned, tokens, cost, verdict
+python soou.py review RUN [--ai] [--accept | --discard]
+python soou.py consultas                   # what agents asked the brain
 ```
 
 ## Commands

@@ -89,7 +89,7 @@ extra, for instance `pip install "tsseg[torch]"`, or all of them at once with
 
 | Extra | Adds | For |
 | --- | --- | --- |
-| `tsseg[accelerators]` | Numba, Cython | AutoPlait, CLaP, ClaSP and E-Agglo (required); Gaussian HMM, HDP-HSMM, PELT, DynP, BinSeg, BottomUp, Window and Seeded BinSeg (speed-up) |
+| `tsseg[accelerators]` | Numba | AutoPlait, CLaP, ClaSP, ClaSS and E-Agglo (required); Gaussian HMM, HDP-HSMM, PELT, DynP, BinSeg, BottomUp, Window and Seeded BinSeg (speed-up) |
 | `tsseg[aeon]` | aeon's time series classifiers | `ClapDetector` |
 | `tsseg[torch]` | PyTorch | `TireDetector`, `Time2StateDetector`, `E2USDDetector` |
 | `tsseg[tglad]` | PyTorch, NetworkX | `TGLADDetector` |
@@ -98,7 +98,7 @@ extra, for instance `pip install "tsseg[torch]"`, or all of them at once with
 | `tsseg[prophet]` | Prophet | `ProphetDetector` |
 | `tsseg[beast]` | Rbeast | `BeastDetector` |
 | `tsseg[changeforest]` | changeforest | `ChangeForestDetector` |
-| `tsseg[fluss]` | stumpy | `FLUSSDetector` |
+| `tsseg[fluss]` | stumpy | `FLUSSDetector`, `FLOSSDetector` |
 | `tsseg[l1tf]` | OSQP | `TrendFilteringDetector` |
 | `tsseg[docs]` | Sphinx toolchain | building the documentation |
 | `tsseg[all]` | everything above | |
@@ -228,10 +228,13 @@ homogeneous, with filters and search.
 | [BottomUp](https://fchavelli.github.io/tsseg/detectors/bottomup.html)<br>`BottomUpDetector` | greedy bottom-up merging | ✓ | ✓ | Keogh et al. (2001), ICDM |
 | [changeforest](https://fchavelli.github.io/tsseg/detectors/changeforest.html) 📦<br>`ChangeForestDetector` | random forest classifier between segments | ✓ | ✓ | Londschien et al. (2023), JMLR |
 | [ChangeFinder](https://fchavelli.github.io/tsseg/detectors/changefinder.html)<br>`ChangeFinderDetector` | two-stage autoregressive outlier scores | ✓ | ✓ | Takeuchi & Yamanishi (2006), TKDE |
+| [ChangeFinder online](https://fchavelli.github.io/tsseg/detectors/changefinder_online.html)<br>`ChangeFinderOnlineDetector` | online alarms on the two-stage autoregressive outlier score (`update` API) | ✓ | | Takeuchi & Yamanishi (2006), TKDE |
 | [ClaSP](https://fchavelli.github.io/tsseg/detectors/clasp.html) 📦<br>`ClaspDetector` | classification score profile | ✓ | ✓ | Ermshaus et al. (2023), DMKD |
+| [ClaSS](https://fchavelli.github.io/tsseg/detectors/class.html) 📦<br>`ClaSSDetector` | online classification score stream (`update` API) | ✓ | | Ermshaus et al. (2024), PVLDB |
 | [DynP](https://fchavelli.github.io/tsseg/detectors/dynp.html)<br>`DynpDetector` | exact dynamic programming | | ✓ | Auger & Lawrence (1989) |
 | [E-Agglo](https://fchavelli.github.io/tsseg/detectors/eagglo.html) 📦<br>`EAggloDetector` | agglomerative, energy distance | ✓ | | Matteson & James (2014), JASA |
 | [ESPRESSO](https://fchavelli.github.io/tsseg/detectors/espresso.html)<br>`EspressoDetector` | entropy and shape of the matrix profile | | ✓ | Deldari et al. (2020), UbiComp |
+| [FLOSS](https://fchavelli.github.io/tsseg/detectors/floss.html) 📦<br>`FLOSSDetector` | online arc curve of the matrix profile (`update` API) | ✓ | | Gharghabi et al. (2017), ICDM |
 | [FLUSS](https://fchavelli.github.io/tsseg/detectors/fluss.html) 📦<br>`FLUSSDetector` | arc curve of the matrix profile | ✓ | ✓ | Gharghabi et al. (2017), ICDM |
 | [GGS](https://fchavelli.github.io/tsseg/detectors/ggs.html)<br>`GreedyGaussianDetector` | greedy Gaussian likelihood | ✓ | ✓ | Hallac et al. (2019), ADAC |
 | [iCID](https://fchavelli.github.io/tsseg/detectors/icid.html)<br>`ICIDDetector` | isolation distributional kernel | ✓ | | Cao et al. (2024), JAIR |
@@ -326,9 +329,12 @@ make lint                                # ruff check + ruff format --check, as 
 make docs                                # build the documentation, as in CI (needs tsseg[docs])
 ```
 
-The [contributing guide](https://fchavelli.github.io/tsseg/guides/contributing.html)
-covers the development setup, the code style and the tests a new detector must
-pass.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow and the
+[development guide](https://fchavelli.github.io/tsseg/guides/contributing.html)
+for the setup, code style and tests a new detector must pass. Participation
+follows the [Code of Conduct](CODE_OF_CONDUCT.md). For help, see
+[Support](SUPPORT.md); report vulnerabilities privately using the
+[security policy](SECURITY.md).
 
 ## Citation
 
@@ -403,6 +409,7 @@ Several algorithms bundle adapted or vendored code under their own licenses.
 | `bocd/` | MIT | [hildensia/bayesian_changepoint_detection](https://github.com/hildensia/bayesian_changepoint_detection) |
 | `beast/` (wraps Rbeast, not bundled) | GPL-2.0-or-later | [zhaokg/Rbeast](https://github.com/zhaokg/Rbeast) |
 | `clap/` (ClaSP / CLaP) | BSD-3 | [ermshaua/claspy](https://github.com/ermshaua/claspy) |
+| `class_streaming/` (ClaSS) | BSD-3 | [ermshaua/claspy](https://github.com/ermshaua/claspy) (`claspy/streaming`, 0.2.8) |
 | `ggs/` (adapted from aeon, itself from the authors' code) | BSD-3 and BSD-2 | [aeon-toolkit/aeon](https://github.com/aeon-toolkit/aeon); [cvxgrp/GGS](https://github.com/cvxgrp/GGS) |
 | `icid/` | GPLv3 | [IsolationKernel/iCID](https://github.com/IsolationKernel/iCID) |
 | `laplacian/` (recurrence and diagonal median filter from librosa; Louvain from NetworkX) | ISC; BSD-3 | [librosa/librosa](https://github.com/librosa/librosa); [networkx/networkx](https://github.com/networkx/networkx) |

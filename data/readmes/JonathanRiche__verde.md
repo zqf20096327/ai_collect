@@ -256,9 +256,13 @@ revive = "attach_or_create"
 hooks = true
 ```
 
+### Review, ship, and rewind
+
+The **Changes** panel shows which chat changed which file. Commit a chat's changes, push, and open a pull request, then watch its checks, send failures back to the chat, and merge without leaving the desktop app (GitHub only, through the `gh` CLI). Start a chat from a GitHub issue with **Start from GitHub issue…**, rewind a Claude chat and the files it changed to one of your earlier messages, and see your Claude and Codex plan limits in **Settings → Usage**.
+
 ### Headless session daemon
 
-Chat turns and terminal sessions live in a **session daemon**, not in the window. The GUI, CLI, MCP bridge, web client and mobile apps all attach to it as clients. If you close the window, agent turns keep running and their results are saved. When a new Verde version starts, the daemon finishes its current work and upgrades itself. Drafts, image attachments and transcripts persist across restarts.
+Chat turns and terminal sessions live in a **session daemon**, not in the window. The GUI, CLI, MCP bridge, web client and mobile apps all attach to it as clients. If you close the window, agent turns keep running and their results are saved. When a newer Verde starts, it replaces an older daemon as soon as that daemon has no running terminal sessions, chat turns or managed processes. Until then Verde keeps working with the old daemon, shows a notice, and leaves out the features that need the new one. **Restart now** in that notice, or `verde daemon restart --force`, ends those terminals and turns and upgrades right away. Drafts, image attachments and transcripts persist across restarts.
 
 ### Companion
 
@@ -278,6 +282,12 @@ verde open http://localhost:3000
 ```
 
 Agents get the same chat surface over MCP (`verde mcp`). They can open panes, send prompts, read transcripts and queue follow-ups mid-turn. These calls go straight to the daemon, so they never steal focus or touch your composer.
+
+To teach Claude Code, Codex, Cursor or OpenCode how to drive Verde (delegation, leased builds, processes, the browser and schedules), install the agent skill:
+
+```bash
+npx skills add JonathanRiche/verde --skill verde
+```
 
 → Full surface: [CLI reference](https://verdeai.dev/docs/cli)
 

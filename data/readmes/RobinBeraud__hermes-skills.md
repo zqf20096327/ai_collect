@@ -2,15 +2,23 @@
 
 <p align="center">
   <h1 align="center">hermes-skills</h1>
-  <p align="center">Open-source skills library for <a href="https://github.com/NousResearch/hermes-agent">Hermes AI Agent</a> — plug-and-play integrations for finance, web, marketing and more.</p>
+  <p align="center">Open-source skills for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>. One command to install, every skill validated in CI, MIT licensed.</p>
 </p>
 
 <p align="center">
   <a href="https://github.com/RobinBeraud/hermes-skills/stargazers"><img src="https://img.shields.io/github/stars/RobinBeraud/hermes-skills?style=flat-square" alt="Stars"></a>
   <a href="https://dev.to/robinberaud"><img src="https://img.shields.io/badge/Dev.to-articles-0a0a0a?style=flat-square&logo=devdotto" alt="Dev.to"></a>
-  <img src="https://img.shields.io/badge/skills-111-blue?style=flat-square" alt="Skills count">
-  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License">
+  <a href="https://github.com/RobinBeraud/hermes-skills/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/RobinBeraud/hermes-skills/validate.yml?branch=main&style=flat-square&label=validate" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/skills-90-blue?style=flat-square" alt="Skills count">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs welcome"></a>
 </p>
+
+```bash
+hermes skills install RobinBeraud/hermes-skills/security/env-secrets-scanner
+```
+
+<p align="center"><sub>Swap the last part for any <code>category/skill</code> below. The skill count covers installable skills only: the 26 guides bundled inside <code>seo/seo-suite</code> are not counted.</sub></p>
 
 ---
 
@@ -39,6 +47,11 @@ Skills are Markdown files that give Hermes contextual knowledge and reusable cod
 | Skill | Description | Added |
 |-------|-------------|-------|
 <!-- LATEST -->
+| [http-security-headers-check](security/http-security-headers-check/SKILL.md) | Inspect a URL's HTTP response headers for common security headers and report gaps with suggested values (contributed by [Vamsi-2581](https://github.com/Vamsi-2581)) | 2026-12-02 |
+| [face-thumbnail](media/face-thumbnail/SKILL.md) | Article and video thumbnails with the same face every time and a big title: generated from reference photos, checked by a vision model, with fallbacks | 2026-12-02 |
+| [readability-check](content-creation/readability-check/SKILL.md) | Measure how easy a caption, post, newsletter or script is to read, then point at the long sentences, heavy words and dense paragraphs to fix | 2026-12-02 |
+| [voice-consistency-check](content-creation/voice-consistency-check/SKILL.md) | Compare a new draft (post, caption, newsletter) to your own past writing and flag where the tone drifts, plus any phrases you never want to  | 2026-12-01 |
+| [script-timing-check](content-creation/script-timing-check/SKILL.md) | Estimate how long a video, Reel, Short or podcast script takes to say out loud, compare it to a target length, and flag sentences too long t | 2026-11-30 |
 | [alt-text-audit](content-creation/alt-text-audit/SKILL.md) | Finds images with missing or poor alt text in Markdown or HTML posts, then writes clear, useful alt text for each one. Use before publishing | 2026-11-29 |
 | [linkedin-post-reviewer](content-creation/linkedin-post-reviewer/SKILL.md) | Reviews a LinkedIn (or similar) post draft for hook, layout, readability, link and hashtag use and call to action, using countable checks pl | 2026-11-28 |
 | [newsletter-subject-tester](marketing/newsletter-subject-tester/SKILL.md) | Generate several honest subject-line options for a newsletter issue, score them against explicit written criteria, and flag misleading or pu | 2026-11-27 |
@@ -99,6 +112,7 @@ Twenty roles for your Hermes agent, each with documented use cases and, for 13 o
 ### 🎨 Media
 | Skill | Description | Requires |
 |-------|-------------|----------|
+| [Face Thumbnail](media/face-thumbnail/SKILL.md) | 1200x675 thumbnails with your face in a scene and a three-line title; works offline from your own photo, or generates and vision-checks the photo | Pillow (PhotoGPT + OpenAI keys for generation) |
 | [Note Visual](media/note-visual/SKILL.md) | Hand-drawn style diagrams (compare, 2x2 matrix, funnel, steps) as PNG for Substack Notes / LinkedIn posts, exact text, no image model | Pillow |
 
 ### 💹 Finance
@@ -110,11 +124,6 @@ Twenty roles for your Hermes agent, each with documented use cases and, for 13 o
 | Skill | Description | Requires |
 |-------|-------------|----------|
 | [Firecrawl](web/firecrawl/SKILL.md) | Scrape any URL to clean Markdown, web search, full-site crawl, dynamic page interaction (clicks/forms), structured JSON extraction | `FIRECRAWL_API_KEY` |
-
-### 📱 WhatsApp
-| Skill | Description | Requires |
-|-------|-------------|----------|
-| [WBizTool](whatsapp/wbiztool/SKILL.md) | Contact lookup and management — find a number by name, identify unknown numbers, stats by country | WhatsApp bridge running |
 
 ### 🔍 SEO
 | Skill | Description | Requires |
@@ -149,19 +158,25 @@ hermes gateway restart
 Then ask Hermes naturally:
 - *"What's the current price of Apple stock?"*
 - *"Scrape https://example.com and summarize it"*
-- *"What's the number of [contact name]?"*
+- *"Scan this project for leaked secrets before I commit"*
 
 ## Contributing
 
-PRs welcome! Skills should:
+New skills, fixes, tests and "this skill no longer works" reports are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the [skill template](docs/skill-template.md).
+
+In short, a skill should:
 - Use environment variables for all credentials (never hardcode keys)
-- Include working Python code examples
-- Follow the SKILL.md format (see any existing skill)
+- Say clearly when to use it, and what it does not do
+- Pass `python3 tools/validate_skills.py`, the same check that runs in CI
 
-## Auto-publishing
+Found a security problem? See [SECURITY.md](SECURITY.md).
 
-New skills are automatically published as Dev.to articles via GitHub Actions on each push. Follow [dev.to/YOUR_DEVTO](https://dev.to/YOUR_DEVTO) for updates.
+## How this library is maintained
+
+Part of the catalogue is drafted by a scheduled job that proposes one skill a day through a pull request. Every skill passes the validator (structure, secrets, syntax) before it is merged. Fixes and skills from people who use them in real work take priority over that job.
+
+Each new skill also gets a short write-up on [dev.to/robinberaud](https://dev.to/robinberaud).
 
 ## License
 
-MIT
+[MIT](LICENSE). The `seo/seo-suite` skill is a port of [claude-seo](https://github.com/AgricIDaniel/claude-seo) and keeps the MIT licence of its original author in its own folder.

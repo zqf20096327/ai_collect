@@ -243,6 +243,9 @@ On the client (`client/src/app/quinn/`):
 - **The pane only shows the conversation.**  It sends the conversation so far to
   `POST /api/agent/chat` and appends the answer; the server keeps no chat state.  Quinn exists only
   while someone is signed in, so signing out discards the conversation.
+- **Today is the user's date.**  Each question also sends the browser's time zone (`timeZone`, such
+  as `America/Los_Angeles`), and the server works out the date there for Quinn.  See
+  [Dates](https://github.com/Breeze/temphire.server#dates) in the server's README.
 - **Answers stream.**  The server answers with newline-delimited JSON; the client reads the pieces
   from `HttpClient`'s download progress events, so the request still goes through the usual
   interceptors.  While tools run, nothing streams and the pane shows its typing indicator.
@@ -315,6 +318,12 @@ ID token, and the server issues none to this client: plain OAuth, no `openid` sc
   expires with the refresh token, and `auth.interceptor.ts` attaches it to the server's requests.
   The tokens are kept in session storage, so each tab signs in on its own, but the server's cookie
   makes that a quick round trip without the sign-in page.
+- **When the server can't be reached**, the guards show a page that says so, with a Try again
+  button (`server-unreachable/`), in place of the page the user asked for.  The address stays the
+  same, so reloading the browser tries again too.  The tokens are kept: only an answer from the
+  server ends a session, so an outage doesn't sign anyone out.  `isServerUnreachable` recognizes
+  such a failure in the forms that `HttpClient`, Breeze and oidc-client-ts report it, and the
+  global error handler uses it too, for requests that fail while the app is open.
 - **Signing out** forgets the tokens and goes through `connect/logout`, which returns to the app,
   and so to the sign-in page.
 - **Roles.**  `AuthService` gets the user's roles from `api/account/me` after signing in or
@@ -407,6 +416,7 @@ temphire.angular/
         │   │                      #   Repository, UnitOfWorkManager<T>, toolbar, dialogs, auth
         │   └── dialogs/
         ├── auth-callback/         # where the sign-in page returns to (code → tokens)
+        ├── server-unreachable/    # shown in place of a page when the server can't be reached
         ├── home/                  # ← ViewModels/HomeViewModel.cs
         ├── resource-mgt/          # ← ViewModels/StaffingResource/
         │   └── sections/          # the four detail tabs
@@ -651,14 +661,19 @@ are in [its README](https://github.com/Breeze/temphire.server#configuration).
 ## Known gaps
 
 - **No end-to-end tests.** The original had no tests at all; the conversion has unit tests on both
-  tiers, over 100 in the client (`ng test`, Vitest) and over 60 on the server (`dotnet test` in
+  tiers, about 180 in the client (`ng test`, Vitest) and about 300 on the server (`dotnet test` in
   `server/`).  The client's cover:
+  - the shell and its toolbar, and signing out;
   - the services: the sign-in guard and token handling, the dialogs, the global
     error handler, the save handler and the staffing resource repository;
+  - a server that can't be reached: the page that says so, and staying signed in;
+  - the data: loading the metadata, the units of work and their manager, and dates in different
+    time zones;
   - validation: the server's rules as the client runs them, the field bindings and display names;
-  - Resource Management: the search box, the grid's selection, the summary, the address list, the
-    tabs' error marks and the "Not saved" message;
-  - Quinn's links to people, and the usage page.
+  - Resource Management: the search box, the grid's selection, the summary, the address list,
+    address suggestions, formatting phone numbers, the tabs' error marks and the "Not saved"
+    message;
+  - Quinn's conversation, a tool's questions and links to people, and the usage page.
 
   The server's are listed in [its README](https://github.com/Breeze/temphire.server#tests).  The
   screens themselves were checked by hand in a browser.

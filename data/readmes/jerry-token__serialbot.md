@@ -8,6 +8,7 @@
 
 [![CI](https://github.com/jerry-token/serialbot/actions/workflows/ci.yml/badge.svg)](https://github.com/jerry-token/serialbot/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/jerry-token/serialbot?include_prereleases&label=release&color=orange)](https://github.com/jerry-token/serialbot/releases)
+[![Downloads](https://img.shields.io/github/downloads/jerry-token/serialbot/total?label=downloads&color=brightgreen)](https://github.com/jerry-token/serialbot/releases)
 ![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%28x64%2C%20arm64%29-blue)
 [![License](https://img.shields.io/badge/license-GPL--3.0-green)](LICENSE)
 
@@ -40,6 +41,15 @@ You stay in charge. Every change to a port needs your approval, and every line t
 
 **SerialBot only moves the data; your skills bring the knowledge.** SerialBot passes raw bytes between the device and the model, with timestamps, markers and waits, and nothing more. What to run, in which order, and what a log line means depends on the chip, the board and the project: datasheets, boot sequences, error codes, house rules. That knowledge belongs in your repository, as skills (for example Claude Code skills or a `CLAUDE.md`), where you can version it and share it with your team.
 
+## 🏅 What sets it apart
+
+- 🪙 **Fewer tokens.** The waiting and searching happen in SerialBot, not in the model's context: `io.wait_for` returns the matching line, `log.query` only the lines that match, `io.send_and_expect` the reply. Waiting for `boot ok` after a 400-line boot log costs the agent **52 bytes instead of 28 KB** ([measured below](#-fewer-tokens-measured)).
+- 👀 **You see what the agent does.** Agents work on the same sessions you see in the window. Every line they send is tagged AI, and any change to a port waits for your OK.
+- 🔗 **One engine, three ways in.** The app, the command-line `serialbot-cli` and the MCP server share one core, so a test script, command group or protocol file made in one works in the other two.
+- 🧰 **A complete serial tool, even without AI**: live plots, test sequences and XMODEM / YMODEM transfers; decoding for Modbus, SLCAN and your own protocols; a terminal mode for logging in to Linux shells; and a command-line version, `serialbot-cli`, whose keys work like minicom's.
+- 🪶 **Small and native**: built with Rust and the system's own web view, with a 4.5 MB Windows installer and no runtime to install. It runs on Windows, macOS, Linux and the Raspberry Pi.
+- 🔒 **Local and off by default**: no account; the MCP server stays off until you turn it on, listens on this computer only and needs a token.
+
 ## ✨ Features
 
 **Light and everywhere**
@@ -67,10 +77,11 @@ You stay in charge. Every change to a port needs your approval, and every line t
 - 🧮 Checksums appended to HEX data: CRC-8, CRC-16 (Modbus, CCITT), CRC-32, XOR, SUM8, LRC.
 - ⏲️ Timed send, 📋 saved command lists (click to send, or run a group in order; ⧉ opens them in their own window with its own target port), and 📄 file send: in chunks, or with XMODEM (128 / 1K) and YMODEM to an MCU bootloader (`/send-file --ymodem fw.bin` in the terminal, `serialbot-cli send <port> --file fw.bin --protocol ymodem`).
 - 🧩 **Frames window** (the ▤ button above the log): what a port sent and received, decoded as **Modbus RTU** or **SLCAN** (CAN adapters), one message per row: function, slave, registers by address, CAN ID and data, with the CRC checked. A row opens its fields and the bytes each one takes; any number field can be plotted as a curve. Choosing a protocol later still decodes what came before. **Your own protocols** are a small TOML file (header, length, checksum, fields with names, units and scaling), written in the built-in editor with a live preview of pasted bytes: see [docs/protocols.md](docs/protocols.md).
+- 🛠️ **Build frames** (*Build frame…* in the frames window): pick your protocol or a template (Modbus requests and four others), fill in the fields, and SerialBot works out the length, counts and checksum, shows how the frame decodes and sends it. `serialbot-cli send <port> --frame <protocol> --field name=value` does the same in the terminal.
 - 🧪 **Test sequences** (🔁 above the log): a script of `send`, `expect` (a regex the reply must match in time), `wait`, `dtr` / `rts` and `mark` steps, run N times or until stopped, for soak tests and production checks. It counts passed and failed runs, shows run times and the failed steps, and copies a plain-text report; a command group can be turned into a script with one click. The same scripts run in the terminal: `serialbot-cli run <port> test.txt --runs 100`.
 
 **AI agents, under your control**
-- 🤖 A built-in MCP server lets Claude Code, Claude Desktop and other agents list and open ports, send data, wait for replies and drive DTR / RTS, on the same sessions you see in the window. Agents can read traffic already decoded (`io.read` with `decode`: Modbus RTU, SLCAN or your own protocol files), so they see fields and checksums instead of counting bytes.
+- 🤖 A built-in MCP server lets Claude Code, Claude Desktop and other agents list and open ports, send data, wait for replies and drive DTR / RTS, on the same sessions you see in the window. Agents can read traffic already decoded (`io.read` with `decode`: Modbus RTU, SLCAN or your own protocol files), so they see fields and checksums instead of counting bytes. They can also build a frame from field values (`io.write` with `frame`) instead of working out a CRC.
 - ✅ Before an agent sends data, toggles a line or opens, closes or reconfigures a port, SerialBot asks you: **allow once**, **allow for the session**, or **deny** (unanswered requests are refused after 60 s).
 - 🟣 Everything an agent did is tagged **AI** in the log; **AI access** in the status bar keeps a session away from agents.
 - 🔒 The server is off until you turn it on, listens on `127.0.0.1` by default and always needs a token. It can also serve the local network (`0.0.0.0`) when you choose to.
@@ -84,29 +95,44 @@ You stay in charge. Every change to a port needs your approval, and every line t
 
 | Dark | Light |
 |:---:|:---:|
-| <img src="docs/images/terminal-dark.png" alt="Terminal in the dark theme: an agent's commands tagged AI next to a command sent from the list, line numbers, Δt, a bookmarked line and the command list; the gps tab's blue dot marks new data"> | <img src="docs/images/terminal-light.png" alt="The same terminal in the light theme"> |
+| <img src="docs/images/terminal-dark.png" alt="Terminal in the dark theme: an agent's commands tagged AI next to a command sent from the command list, line numbers, Δt, highlighted keywords and the Demo board command group"> | <img src="docs/images/terminal-light.png" alt="The same terminal in the light theme"> |
+
+| 🧩 Frames window | ✏️ Your own protocol |
+|:---:|:---:|
+| <img src="docs/images/frames-dark.png" alt="Frames window: Modbus RTU requests and replies one per row, a reply with a bad CRC marked, the fields of the selected reply and its two registers plotted as curves"> | <img src="docs/images/protocol-editor-dark.png" alt="Protocol editor: a TOML description on the left, and on the right two pasted frames decoded live, one with a right and one with a wrong checksum"> |
+| **🧪 Test sequence** | **📈 Plot** |
+| <img src="docs/images/sequence-dark.png" alt="Test sequence panel: a send / expect script running 200 times, run 59 of 200, 58 passed, none failed, with run times"> | <img src="docs/images/plot-dark.png" alt="Temperature and humidity from the log drawn as live curves, each on its own scale, with the values under the cursor"> |
+
+**🛠️ Build frames**: fill in the fields of your protocol or a template, and SerialBot works out the length and CRC; the device's replies show up below as they arrive.
+
+<img src="docs/images/frame-builder-dark.png" alt="Frame builder: a Modbus read request built from slave, function, register and count, its bytes and fields, and below it the requests and replies, one per row">
 
 **🪟 Several ports side by side**: double-click a tab to move that port into a window of its own.
 
 <img src="docs/images/windows.png" alt="The main window showing a GPS port, and esp32 in a window of its own with its log, toolbar and send box">
 
-| 📈 Plot | 🖥️ Terminal mode |
+| 🖥️ Terminal mode | 📋 Command list in its own window |
 |:---:|:---:|
-| <img src="docs/images/plot-dark.png" alt="Temperature, humidity and pressure from the log drawn as live curves, each on its own scale, with the values under the cursor"> | <img src="docs/images/tty-dark.png" alt="Terminal mode: vim editing a Zephyr main.c on a board's shell"> |
-| **📋 Command list in its own window** | **❓ Help page** |
-| <img src="docs/images/command-window.png" alt="The main window next to the command window, which sends the Demo board commands to esp32"> | <img src="docs/images/help-dark.png" alt="Help page: what SerialBot is for, getting started, and what each control does"> |
+| <img src="docs/images/tty-dark.png" alt="Terminal mode: vim editing a Zephyr main.c on a board's shell"> | <img src="docs/images/command-window.png" alt="The main window next to the command window, which sends the Demo board commands to esp32"> |
 
 <details>
 <summary>✅ Approving what an AI agent wants to do</summary>
 
-<img src="docs/images/approval.png" width="800" alt="Dialog: an AI agent wants to write version to /tmp/ttyA; Allow, Allow for this session, Deny">
+<img src="docs/images/approval.png" width="800" alt="Dialog in the light theme: an AI agent wants to send version to /tmp/ttyESP and wait for the firmware version; Allow, Allow for this session, Deny">
 
 </details>
 
 <details>
 <summary>🤖 AI page: MCP server settings</summary>
 
-<img src="docs/images/ai-dark.png" width="800" alt="AI page with the MCP server enabled, the confirmation setting, Reachable from set to this computer only, and the Claude Code and Claude Desktop snippets">
+<img src="docs/images/ai-dark.png" width="800" alt="AI page with the MCP server enabled, the confirmation setting, Reachable from set to this computer only, the Claude Code command, and Claude Desktop picked under Connect a client with its default file and the settings to copy">
+
+</details>
+
+<details>
+<summary>❓ Help page</summary>
+
+<img src="docs/images/help-dark.png" width="800" alt="Help page: what SerialBot is for, getting started, and what each control does">
 
 </details>
 
@@ -191,6 +217,18 @@ On Windows the command is the path of `serialbot.exe` (installed or portable); o
 | `log.mark` / `log.query` | Set a named marker; summarize or search what happened after it |
 | `command.list` / `command.call` | Further commands: rename, auto-reconnect, send BREAK |
 
+### 🪙 Fewer tokens, measured
+
+An agent that reads the whole log to find one line pays for every byte of it. SerialBot's tools do the waiting and the searching themselves and return only the result. Sizes of the tools' JSON replies, on a simulated board with a 401-line (27 KB) boot log (about 4 bytes per token):
+
+| The agent wants to… | Reading everything (`io.read`) | With the right tool |
+|---|---|---|
+| know when the board printed `boot ok` | 28,143 bytes (~7,000 tokens), 3 calls | `io.wait_for`: **52 bytes**, 1 call |
+| find the 3 error lines in that log | 28,143 bytes | `log.query` with a pattern: **787 bytes** |
+| send `version` and get the firmware version | `io.write`, then read until it arrives | `io.send_and_expect`: **53 bytes**, 1 call |
+
+Every read also returns a cursor, so the next one picks up where the last stopped instead of starting over. Decoded frames (`io.read` with `decode`) are the exception: field names and values take more room than hex (20 Modbus polls: 4 KB as hex, 23 KB decoded). They cost more tokens and save the model from counting bytes and computing CRCs, where it is most likely to go wrong.
+
 ## ⌨️ In the terminal: serialbot-cli
 
 `serialbot-cli` is SerialBot without a window, for SSH sessions, scripts and CI. It is a separate download from [Releases](https://github.com/jerry-token/serialbot/releases) (the app's installers do not include it):
@@ -209,16 +247,32 @@ serialbot-cli ports                                   # list ports (--json too)
 serialbot-cli send /dev/ttyUSB0 AT --expect OK       # send, wait for the reply; exit code 1 on timeout
 serialbot-cli monitor /dev/ttyUSB0 --until 'boot ok'  # receive only (text, --hex or --json lines)
 serialbot-cli monitor /dev/ttyUSB0 --decode modbus-rtu # one line per message (slcan, or your .toml)
+serialbot-cli send /dev/ttyUSB0 --frame template:modbus-requests --field slave=1 --field function=3 --field register=0 --field 'count or value=2'  # build a frame, CRC worked out
 serialbot-cli signal /dev/ttyUSB0 dtr=0 100ms dtr=1   # DTR/RTS steps, BREAK
+serialbot-cli monitor app:COM3                        # a port the app has open, through the app
 serialbot-cli run /dev/ttyUSB0 boot.txt               # a script: send, expect, wait, dtr, rts, mark …
 serialbot-cli run /dev/ttyUSB0 boot.txt --runs 100  # 100 runs, then the tally (--keep-going)
-serialbot-cli open /dev/ttyUSB0 -b 921600             # interactive terminal, minicom keys (Ctrl+A Z)
+serialbot-cli open /dev/ttyUSB0 -b 921600             # interactive terminal with minicom's keys (Ctrl+A Z lists them)
 serialbot-cli tui /dev/ttyUSB0 /dev/ttyUSB1           # full screen: several ports, waveform, AI panel
 serialbot-cli mcp serve                               # MCP server without the app; asks in the terminal
 ```
 
-- **`open`** replaces minicom/picocom: the same `Ctrl+A` letters (`X` quit, `L` log, `S` send a file, `1`/`2` DTR/RTS …), an input box with history and Ctrl+R, `/` commands with Tab completion, raw mode for shells and vim, and reconnecting when the device comes back. Piped, it turns into a plain pipe.
+| `tui`: two ports, one with its waveform | `tui --mcp`: an agent's work in the AI panel |
+|:---:|:---:|
+| <img src="docs/images/cli-tui.png" alt="serialbot-cli tui: the session list, an esp32 board's log above a waveform of temperature and humidity, and a GPS port's NMEA sentences in a second pane"> | <img src="docs/images/cli-tui-ai.png" alt="serialbot-cli tui --mcp: the AI panel lists two allowed send_and_expect calls and asks about a write of reboot; the commands appear in the log tagged AI"> |
+| **`monitor --decode modbus-rtu`** | **`run --runs 5`** |
+| <img src="docs/images/cli-monitor-decode.png" alt="serialbot-cli monitor with --decode modbus-rtu: one line per Modbus message with function, slave, registers and the raw bytes, a bad CRC marked with a cross"> | <img src="docs/images/cli-run.png" alt="serialbot-cli run with --runs 5: each step of each run with its time, then runs 5, passed 5, failed 0 and the run times"> |
+
+<details>
+<summary>⌨️ <code>open</code>: the interactive terminal</summary>
+
+<img src="docs/images/cli-open.png" width="800" alt="serialbot-cli open with --time: a board's boot log and replies with timestamps, the commands typed in the input box shown with arrows, and the status line">
+
+</details>
+
+- **`open`** replaces minicom/picocom: the same `Ctrl+A` letters (`X` quit, `L` log, `S` send a file, `1`/`2` DTR/RTS …), an input box with history and Ctrl+R, `/` commands with Tab completion (`/frame` builds a frame from field values), raw mode for shells and vim, and reconnecting when the device comes back. When its input or output is piped, it acts as a plain pipe.
 - **`tui`** shows up to four sessions side by side or stacked (`Ctrl+A |`, `Ctrl+A -`, `Ctrl+A ←/→`, mouse), with a session list and scrollback. `Ctrl+A V` draws a waveform of the numbers in the data (`name=value`, number columns, `--plot 'temp=([0-9.]+)'`, or `--plot justfloat` for VOFA+ frames), up to six curves told apart by color *and* point shape. `--mcp` adds the AI panel, where an agent's changes are allowed with `y`/`s` or refused with `n`. `/groups <file>` shows the app's exported command groups.
+- **`app:` ports** reach a port the app has open: `serialbot-cli monitor app:COM3` (or `app:<alias>`) goes through the app's MCP server, so the app keeps the port and its log while scripts send and read. The app needs its MCP server on, and it asks before each change, as it does for an AI agent.
 - **`mcp serve`** keeps its token in `cli.json` next to the app's settings; `mcp stdio` is the bridge for Claude Desktop, to `mcp serve` or, if it is not running, the app.
 - Exit codes for scripts: 0 ok, 1 timeout, 2 bad arguments, 3 port busy or missing, 4 device gone.
 - Messages follow the system language (English or Chinese). `serialbot-cli completions bash|zsh|fish|powershell` prints completions.
@@ -237,6 +291,7 @@ serialbot-cli mcp serve                               # MCP server without the a
 - [x] Waveform plots of received numbers
 - [x] Test sequences: send / expect scripts run N times, with a report
 - [x] Frame decoding: Modbus RTU, SLCAN and your own protocols in TOML
+- [x] Frame building from field values, in the app, the terminal and for AI
 - [ ] Built-in AI assistant "Bo"
 - [ ] JS scripts
 - [ ] BLE

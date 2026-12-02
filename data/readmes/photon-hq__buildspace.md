@@ -616,9 +616,12 @@ Local validation: `node --test test/package-*.test.mjs test/release-version.test
   is updated on every push and removed when the PR no longer changes a package.
   A change to crates alone posts nothing unless some service uses them, even
   when some services could not be checked.
-  It only informs and should not be a required check: a failed read of
-  application-manifest or a missing App secret fails the job and leaves the
-  previous comment as it was.
+  It only informs, so an error does not fail it: an organization ruleset
+  requires it on the repositories that publish packages. A failed read of
+  application-manifest or a missing App secret shows as a failed step and
+  leaves the previous comment as it was; only a timed-out job fails. Runs of a
+  PR queue rather than cancel each other, and a merge queue or a public
+  repository runs it without reading anything.
 - A changed package is the innermost one owning a changed file: an `@photon-hq/*`
   npm package that is not `private`, a library crate, or a buf module named
   `buf.build/photon-hq/<module>`, whose SDKs are `@buf/photon-hq_<module>.*`.
@@ -643,6 +646,12 @@ Local validation: `node --test test/package-*.test.mjs test/release-version.test
 - Never runs the caller's code. `APP_ID`/`APP_PRIVATE_KEY` mint a token with
   only `contents: read` across the owner's repositories; the comment is written
   with the job token.
+- To add a repository, add it to the organization ruleset that requires
+  `.github/workflows/package-consumers.yml` from `photon-hq/buildspace`, and
+  remove its own caller if it has one. The organization secrets `APP_ID` and
+  `APP_PRIVATE_KEY` must be available to it: without them the check still
+  passes but never comments. A repository not in the ruleset can call it
+  instead:
 
 ```yaml
 on:
@@ -1978,21 +1987,4 @@ Use optional `commit-user-name` and `commit-user-email` inputs to change the Git
 | `changed-packages` | string | Yes | — | JSON array from `detect-changed-packages` output |
 | `commit-user-name` | string | No | `photon-release[bot]` | Git user name for release commits |
 | `commit-user-email` | string | No | `photon-release[bot]@users.noreply.github.com` | Git user email for release commits |
-| `service-name` | string | Yes | — | Service name for commit messages |
-| `prerelease` | boolean | No | `false` | Append `-rc.N` suffix to versions |
-| `openai-api-key` | secret | Yes | — | OpenAI API key |
-| `github-token` | secret | Yes | — | GitHub token (fallback) |
-| `app-id` | secret | No | `""` | GitHub App ID (for protected branches) |
-| `app-private-key` | secret | No | `""` | GitHub App private key |
-
-#### Outputs
-
-| Output | Type | Description |
-|--------|------|-------------|
-| `versions` | JSON | Object mapping package names to new versions |
-| `release-notes` | string | Combined AI-generated release notes |
-
-#### Usage
-
-```yaml
-- uses: photon-hq/builds
+| `service-name` | string | Yes | — | Service nam

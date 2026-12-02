@@ -426,7 +426,7 @@ At equal residency, int8 changes prefill speed by a few percent, and int4 slows 
 weight bytes [HW sweep 2026-11-21]. The models are Llama-3.2-3B-Instruct, Ministral-3-3B-Instruct,
 Ministral-3-8B-Instruct and Qwen3.5-9B. On Gemma-4-12B, where resident fp16 places 94% of the
 weights, int8 places all of them and runs at 1.11-1.19x resident fp16 at pp2048. Resident
-group-wise int4 runs Gemma-4-12B at 0.28x resident fp16 at pp512 [HW sweep 2026-11-22].
+group-wise int4 runs Gemma-4-12B at 0.34x resident fp16 at pp512 [HW sweep 2026-11-30, 927.5 MHz].
 
 **Conditions:** as the matmul table above. llama.cpp b11539, F16 GGUFs, `llama-bench -n 0 -r 3
 -t 8` unpinned at the default `-b` and `-ub`, pp512 and pp2048 unless stated. The int8 weights
@@ -444,8 +444,13 @@ streams resident weights at 10.4-10.8 GB/s, fp16 and int8 alike. Three cores, ea
 its own process, stream 30.0-30.2 GB/s at fp16 and 27.5-29.3 GB/s at int8 [HW sweep 2026-11-21].
 The CPU decode of llama.cpp streams ~22-27 GB/s on the four A76 cores, so the NPU's stream is
 1.0-1.4x the CPU's [host-computed]. Each NPU call adds a dispatch, a fence, a de-tile and a pad
-of M to 4. Decode on the NPU end to end is not characterized, and the frontends keep it on the
-CPU.
+of M to 4, 0.21-0.28 ms a call at Llama-3.2-3B's shapes.
+
+One Llama-3.2-3B decode token's matmuls on resident weights take 237-238 ms in fp16 and 140-141 ms
+in int8 [HW sweep 2026-11-23]. Q, K and V run as one call, and the FFN's two input projections as another.
+On the same board llama.cpp b11539 decodes a whole token in 242 ms at F16 and 130 ms at Q8_0. At
+equal bytes a weight, the NPU's matmuls alone take as long as the CPU's whole token. The
+frontends keep decode on the CPU.
 
 A Whisper decoder step with every matmul on the NPU, at M 4 with resident fp16 weights, runs
 1.8-2.2x slower than whisper.cpp's 4-thread CPU step. It uses about 40% of that step's CPU time
@@ -454,7 +459,9 @@ A Whisper decoder step with every matmul on the NPU, at M 4 with resident fp16 w
 **Conditions:** as the matmul table above. The stream rates are `tests/gemv_bw_probe.c` at K 4096
 and N 4096. The Whisper step is `tests/whisper_decode_step_probe.c` on three workers, pinned to
 cores 4-7. The CPU baselines ran on another RK1: llama.cpp b11539 at `taskset 0xf0 -t 4`
-(2026-11-01) and whisper.cpp v1.9.4 on 4 threads (2026-10-10).
+(2026-11-01) and whisper.cpp v1.9.4 on 4 threads (2026-10-10). The decode token is
+`tests/llm_decode_replay_probe.c` on three workers, against llama.cpp b11539's `tg128` at
+`taskset 0xf0 -t 4` on the same board (2026-11-23).
 
 ## Capabilities and limitations
 
@@ -473,9 +480,9 @@ limits:
   characterized.
 - **Quantization mainly reduces memory.** At equal residency, int8 changes prefill speed by a
   few percent and int4 slows it ([Quantization and prefill speed](#quantization-and-prefill-speed)).
-- **Decode (M=1 GEMV) is not characterized on the NPU end to end.** With SPLL programmed, the
-  NPU's three-core weight stream is 1.0-1.4x the CPU decoder's. Each call adds a dispatch, a
-  de-tile and a pad to M 4 ([Decode](#decode)).
+- **Decode (M=1 GEMV) does not run faster on the NPU.** At equal bytes a weight, one token's
+  matmuls on resident weights take as long as llama.cpp's whole F16 token, and 1.08x its Q8_0
+  token ([Decode](#decode)).
 - **Weights are packed on the host.** No register converts a layout, because the datapath
   has no transpose or RUBIK engine. A matmul's activation and output need no packing. A
   stride-only register form reads A and writes C as plain rows, exact at fp16 and int8
@@ -510,8 +517,10 @@ cmake --install build --prefix /usr/local            # export the rocketnpu::roc
 ctest --test-dir build                               # correctness tests (skip off-device)
 ```
 
-The default is `-O2`. `-DROCKETNPU_OPT_FLAGS="-O3;-mcpu=native;-DNDEBUG"` overrides it. On
-the matmul path, which is memory-bound and gather-bound, those flags are flat within ±3%.
+The default is `-O3`, with no CPU named, so one build runs on both parts. Against `-O2` it
+raises Llama-3.2-3B's prefill 1.01-1.02x at pp2048, where the flash attention runs, and leaves
+pp512 level. `-mcpu=cortex-a76` on top is level at both [HW sweep 2026-11-30].
+`-DROCKETNPU_OPT_FLAGS` appends flags.
 
 Off-device the full build compiles on x86, with a portable `_Float16` and the NEON readback
 intrinsics behind `__aarch64__`. The NEON microbenchmarks build only where the AArch64

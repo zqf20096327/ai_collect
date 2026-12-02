@@ -1,4 +1,4 @@
-<p align="center"><img width="800" alt="image" src="https://github.com/user-attachments/assets/b3d126b7-4ee3-4e13-a90d-19e1d5b73239" />
+<p align="center">
 <br>&nbsp;<br>
   <img src="https://github.com/user-attachments/assets/bbedf7fb-a92a-4628-b117-25d729f62f66" alt="Open Publisher Logo" width="500"/>
 </p>
@@ -25,7 +25,7 @@
   <a href="https://www.facebook.com/people/OpenPublisher-Free-Desktop-Publishing/61595980781121/"><img src="https://openpublisher.app/ui/icons/facebook.png?v=5.24.8" alt="Facebook Page" height="28"/></a>
 </p>
 
-<p align="center">
+<p align="center"><a href="https://www.patreon.com/OpenPublisher/posts/5-16-11-5-26-14-176994492"><img width="500" alt="P_Button" src="https://github.com/user-attachments/assets/e6329491-22e3-420a-936d-2134d4601bf7" /><br>
   <a href="#download"><strong>Download</strong></a> &nbsp;·&nbsp;
   <a href="#features-at-a-glance">Features</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
@@ -1245,4 +1245,4 @@ Open Publisher V5 includes built-in diagnostic and developer tooling (`Ctrl+Shif
 - **Automated Crash Logging**: Automatically dumps hardware specifications, memory statistics, and process uptime to `OpenPublisher-Crash-Log.txt` on the Desktop if a crash occurs.
 - **Safe Mode Actions**: Built-in actions to reboot the application in diagnostic Safe Mode directly from the HUD.
 - **Open AppData Folder**: Quick access button to the application data directory for manual backup and log inspection.
-- **Microsoft Agent (Clippy)**: Nostalgic interactive assistant featuring 41 authentic anim
+- **

@@ -1,0 +1,217 @@
+<div align="center">
+
+<img src="logo.png" width="88" alt="DSH Mobile Agent logo" />
+
+# DSH Mobile Agent
+
+**让 AI Agent 真正接管你的安卓手机——教一次，它就会自己操作。**
+
+<img alt="Apache License 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue" />
+<img alt="Node 22+" src="https://img.shields.io/badge/node-v22-blue" />
+<img alt="DSH 0.1.0+" src="https://img.shields.io/badge/dsh-v0.1.0-blue" />
+<img alt="Android" src="https://img.shields.io/badge/Android-10-blue" />
+
+[English](./README.en.md) · [日本語](./README.ja.md) · 中文
+
+</div>
+
+---
+
+## 📥 下载安卓 APP（v0.8.1 正式签名版）
+
+**[⬇️ 点击下载 APK 安装包](https://github.com/msz-legend/dsh-mobile-agent/releases/download/v0.8.1/dsh-mobile-agent-v0.8.1.apk)**（Android 10+，14 MB）
+
+安装步骤：
+1. 用手机下载上面的 APK 并点击安装；系统提示「未知来源」时选择**允许**（首次安装需在设置里开启「安装未知应用」权限）。
+2. 打开 APP，勾选知情同意，并**手动开启无障碍服务**（系统不允许程序代开）。
+3. 在电脑 DSH → 设置 → DSH Mobile Agent 获取绑定密码或扫码，完成配对即可使用。
+
+> 全部历史版本与校验信息见 [Releases](https://github.com/msz-legend/dsh-mobile-agent/releases)。APK 使用本项目自签名密钥，非 Google Play 上架版本。
+
+---
+
+> 🤖 **Agent 操作手机**：16 项原子能力 + 规划执行 + 强制人工审批，让 DSH 的 AI 安全地点亮你的手机屏幕。
+> 🧠 **教一次就会**：录制式示范 → 校验 → 复用，Agent 自己沉淀每个 App 的操作配方。
+> 🔐 **安全可控**：每一条操作都要经过你的确认，高危动作永不允许自动放行。
+> 🆕 **v0.8.1**：新增 `observe` 截图 / 本地 OCR / SoM 感知、配方 v2 页面签名召回、通知点击直达对应会话；APP 顶栏改为通道 chip + 软刷新，并修复多根 UI 树识别。
+
+如果这个项目对你有帮助，欢迎点一个 ⭐ **[Star](https://github.com/msz-legend/dsh-mobile-agent)**——这是作者持续维护的最大动力。
+
+---
+
+
+## ✨ 为什么是 DSH Mobile Agent
+
+DSH Desktop 的 Web 界面只监听 `127.0.0.1`，手机无法直接访问。本项目在两者之间架一道**边缘网关（edge）**：手机经它加载的仍是桌面同一份 Web UI（同源 WebSocket、同源 RPC、流式输出全部原样复用）——**功能零残缺，也不用维护第二套前端**。在此之上，它把 DSH 的 Agent 从「只会打字」升级为「会操作你的手机」：
+
+### 🤖 Agent 操作手机
+- **16 项原子能力 + 规划执行**：点击 / 输入 / 滑动 / 启动应用 / 返回 / 返回主页 / 最近任务 / 等待 UI / UI 树读取 / 截图 / 设备状态 / 亮度 / 音量 / 拨号 / 短信 / 系统通知……由 Android 无障碍服务执行；复杂任务交给 `run_plan` 编排多步执行。
+- **6 个 Agent 工具**：`phone_profile`（能力画像）/ `phone_control`（原子操作 + 规划）/ `run_plan` / `app_memory`（配方读写）/ `phone_learn`（录制与校验）/ `vision_locate`（视觉定位），均通过 MCP 工具注册对 DSH Agent 可见。
+- **强制人工审批闸门**：每条操作先在电脑弹出确认卡（用途 / 风险 / 选项一目了然），可选「仅本次 / 始终允许 / 拒绝」；超时与离线一律 fail-closed。
+- **AI 控制手机模式（会话级）**：对话输入框旁一个开关，只对**当前会话**生效——Agent 立即切换为「所有任务走手机控制通道」，审批倒计时降到 5 秒，流畅不卡顿。换个会话就是另一份独立开关，互不影响；子代理/派生会话不继承。
+- **状态持久化与双端同步**：开关写入 `~/.dsh/dsh-mobile-bridge/phone-mode.json`，重启 DSH 后仍保留；桌面与 APP 通过 SSE `/events` 的 `phone-mode` 事件实时同步状态灯，另有 15 秒轮询兜底。
+- **会话身份来自宿主**：开关与审批都以宿主 `agent.id` 为会话 ID，不再接受模型自填 `sessionId`，避免跨会话越权。
+
+### 🧠 应用自主学习（AppMemory）
+- **录制式示范**：你手动操作一遍，Agent 记录每一步（目标控件 / 动作 / 页面指纹）。
+- **VerifyLoop 校验**：用宿主侧证据（UI 树、系统状态、截图）验证动作是否真的生效，杜绝「模型自以为成功」。
+- **配方沉淀与复用**：校验通过后升级为「已验证配方」，下次遇到同一个 App、同一个页面直接复用——**教一次，以后都会**。
+- **视觉兜底**：无语义的自绘界面 / 游戏 / WebView 用视觉定位补位，坐标可归一化；识别走**当前会话引用的视觉模型**，不依赖任何外部识图网关。
+
+> 这套「宿主取证 + 混合感知 + 配方记忆」的思路与 2026 年的 Coati 论文同构（AndroidWorld 116 项任务 86.5% 成功率）。
+
+### 📱 Android APP 顶栏
+- **两维状态灯**：左上角圆点 + 文案同时表达「连接状态 × 可操作状态」，例如「已连接 · 可操作手机」/「已连接 · 无障碍未开启」/「正在重新连接…」，不再只显示一个笼统的「已连接」。
+- **无障碍提示**：无障碍未开启时黄色 banner 直接给「点这里去开启」入口；右上角不再有扩展菜单，设置页常驻 Star / issue 入口。
+
+### 💬 Star 与反馈入口
+- **欢迎卡节奏**：首次安装展示 1 次；若未点 Star，第 3 天再补展示 1 次，之后不再打扰；点 Star 或「不再提醒」立即停止。
+- **配置页常驻入口**：Mobile Agent 设置页顶部常驻「★ 点个 Star」与「提个 issue」链接（点击走 DmbNative / 系统浏览器，失败有可见提示），可一键折叠隐藏。
+
+### 🌐 随时随地接入
+- **双公网通道**：Cloudflare 命名隧道 + Tailscale 同时配置，设置面板手动切换，失败自动容灾。
+- **移动网络**：Wi-Fi ↔ 4G/5G 切换由 `NetworkMonitor` 触发 WS + SSE 立即重连，心跳 20s，纯流量可用。
+- **多端**：手机浏览器 / PWA 输绑定密码即用；Android APP 扫码配对；APP 1 台 + Web 3 台配额。
+- **审批外推**：ntfy / Bark / 企业微信自建应用 / 企业微信消息推送 / 飞书群机器人 / 钉钉群机器人 / 通用 Webhook，审批卡与任务结束态锁屏可见。
+
+---
+
+## 🚀 快速开始（开箱即用）
+
+### 1. 环境要求
+
+| 项目 | 要求 | 用途 |
+|---|---|---|
+| Node.js | **≥ 22** | 插件宿主运行时 |
+| DSH Desktop | **≥ 0.1.0** | 插件宿主 |
+| npm / pnpm | 任一 | 安装依赖（脚本自动识别） |
+| cloudflared / frpc / Tailscale | 可选 | 公网隧道（按需） |
+| JDK 21 + Android SDK 35 | 可选 | 仅构建 Android APP 时需要 |
+
+### 2. 安装依赖（缺依赖时脚本兜底）
+
+运行只依赖 `ws` 与 `qrcode` 两个 npm 包。在仓库根目录执行：
+
+```sh
+node scripts/install-deps.mjs        # Windows 可双击 scripts\install-deps.bat
+node scripts/install-deps.mjs --check-only   # 只检查不改动
+```
+
+脚本自动检查 Node 版本与依赖，缺失时调用检测到的包管理器安装；cloudflared / frpc / Tailscale 只提示不强装。手工等价：`npm install ws qrcode`。
+
+### 3. 安装插件
+
+```
+plugin_manager action=install_bundle target=<本目录绝对路径>
+```
+
+重启 Desktop，边缘网关自动拉起（默认 `tunnelEnabled: false`，先走局域网）。
+
+### 4. 绑定手机
+
+1. 桌面 **设置 → DSH Mobile Agent** 查看绑定密码（可复制 / 重新生成）。
+2. 手机浏览器打开访问地址，输入绑定密码即完成绑定，长期免登录。
+3. Android APP：设置页点「扫码连接」，扫 PC 生成的 `dshmobile://pair/` 二维码一键配对；首次需勾选知情同意并手动开启无障碍服务（系统不允许程序代开）。
+
+---
+
+## ⚙️ 配置
+
+```yaml
+- id: dsh-mobile-bridge
+  name: 'dsh-mobile-bridge'
+  config:
+    enabled: true
+    edgeHost: '127.0.0.1'        # 'auto' 自动选 LAN + loopback
+    edgePort: 8787
+    publicBase: ''               # 对外地址；留空自动探测
+    tunnelEnabled: false
+    tunnelMode: 'quick'          # quick | token | sakura
+    enableLan: true
+    maxDevices: 5
+    maxAppDevices: 1
+    maxWebDevices: 3
+    approvalTimeoutMs: 60000
+    approvalTimeoutRemoteMs: 30000
+    approvalTimeoutAutoAllow: true   # 开启手机模式的会话里自动降到 5s
+    # 会话级开关落盘 <storeDir>/phone-mode.json；Star 卡节奏落盘 <storeDir>/onboarding.json
+    taskNotifyEnabled: true
+    storeDir: ''                 # 默认 ~/.dsh/dsh-mobile-bridge
+```
+
+### 公网地址（`publicBase`）怎么填
+
+`publicBase` 是**你自己电脑**的入口地址，不是公共中继。请按场景选择；下面的示例域名只用于说明格式，务必替换成自己的地址。
+
+| 场景 | `tunnelMode` | `publicBase` 示例 | 说明 |
+| --- | --- | --- | --- |
+| 同 WiFi / 本机 | `quick`（可关闭隧道） | `''` | 留空自动探测 LAN/loopback |
+| 临时公网 | `quick` | `''` | 启动后从桌面「设置 → DSH Mobile Agent」读取随机 `*.trycloudflare.com` 地址 |
+| 固定域名 | `token` | `https://dsh.example.com` | 自己的 Cloudflare 命名隧道 Public Hostname；`tunnelToken` 只存本机 |
+| Tailscale 私网 | — | `https://<machine>.<tailnet>.ts.net` | 自己的 tailnet 固定地址 |
+| SakuraFrp | `sakura` | `''` 或自己的域名 | 留空自动识别节点地址 |
+
+- 不要把别人的域名写成默认值或样例：指向别人的实例会导致手机连不上（没有对方的绑定密码）；若对方分享了密码，则等于把 owner 级控制权交出去。
+- 实际地址以桌面 **设置 → DSH Mobile Agent** 显示为准；`dsh.example.com` 只是占位示例，不代表任何真实服务。
+- `tunnelToken`、绑定密码、设备令牌只存本机 `0600` 文件，不要提交到仓库。
+
+### 审批通知通道怎么选
+
+在桌面 **设置 → DSH Mobile Agent → 外部推送通道** 里配置；每条通道展开后都有官方后台的逐项回填步骤。
+
+- 首选：ntfy（随机主题名，公共服务器无隐私保证）、Bark（仅 iOS）、企业微信自建应用（微信服务通知，需可信 IP + 可见范围）。
+- 群通知：飞书群机器人 / 钉钉群机器人 / 企业微信群机器人（新版叫「消息推送」）。飞书/钉钉若开启「签名校验」或「自定义关键词」，把 secret / 关键词填进对应字段；插件会按官方文档生成签名并把关键词拼到消息里。
+- 高级逃生舱：通用 Webhook，自己提供 HTTPS 接收端与 Bearer 鉴权，不是开箱即用服务。
+- 已移除：Telegram（大陆网络不可达，社区普遍需代理/VPS）和企业微信智能机器人长连接（BotID/Secret + chatid 获取 + 常驻 WebSocket，配置与运维门槛过高）。
+
+---
+
+## 🔐 安全设计
+
+- 已绑定设备等同 **owner 权限**；公网暴露 ≈ 远程 shell，只绑自己的设备。
+- 四道防线：设备令牌闸门 → 绑定密码 → 按 IP 限流熔断 → 强制审批（fail-closed）。
+- **高危动作**（解锁 / 关机 / 恢复出厂 / 清除数据 / 支付 / 删除等）双层黑名单，禁止自动放行——即使在 5 秒自动放行的手机模式下也绝不越过。
+- 令牌、密码、隧道 token 只存本机 `0600` 文件，不进仓库。
+- 视觉定位的截图会作为 DSH 附件落盘；不涉及 stdio 边界、绝不拼进提示词文本。
+
+---
+
+## ❓ FAQ
+
+- **重启后手机显示 Cloudflare 报错**：临时隧道地址变了，改用固定入口（命名隧道 / Tailscale）。
+- **连不上**：确认 edge 8787 可访问、通道地址正确、已绑定；手机端看无障碍服务是否开启。
+- **APP 构建失败**：确认 JDK 21 + SDK 35 与 `ANDROID_HOME`，用 `cd android && ./gradlew assembleDebug`。
+- **视觉定位报错「模型不支持图像」**：在会话里切换到支持 image 输入的模型。
+- **教不会某个 App**：敏感页（支付 / 密码 / 通讯录等）被刻意列入禁学区，属预期行为。
+- **桌面和 APP 开关不同步**：确认两端连的是同一 DSH 实例与同一会话；SSE 事件会即时推送，15 秒内也会轮询对齐。
+- **重启后开关还在吗**：会，会话开关落盘保存；换会话则是独立开关。
+- **点「应用自动学习」没反应**：先在侧边栏展开设置面板；窄屏下设置入口收在侧边栏里。
+
+---
+
+## 📂 目录结构
+
+```
+index.js / client.js        宿主入口 / 浏览器半身
+lib/                        边缘网关、控制面、审批、会话级开关(phone-mode-store)、Star 节奏(star-cadence)、学习、视觉桥接等
+locale/{en,zh}.json         多语言文案
+android/                    Android 瘦客户端（Gradle wrapper + Kotlin）
+scripts/install-deps.mjs    依赖安装 / 检查脚本
+test/                       Node 单元测试
+```
+
+---
+
+## 📄 License
+
+本项目采用 **Apache License 2.0**（SPDX：`Apache-2.0`，详见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）。可自由使用、修改和分发，包括商用；分发时需保留许可证与 NOTICE，修改文件需标注变更。专利授权与商标限制以 LICENSE 原文为准。
+
+---
+
+<div align="center">
+
+**让 AI 学会操作你的手机，而不是只会聊天。** ⭐ [Star 一下](https://github.com/msz-legend/dsh-mobile-agent)
+
+Issues / Discussions: <https://github.com/msz-legend/dsh-mobile-agent>
+
+</div>

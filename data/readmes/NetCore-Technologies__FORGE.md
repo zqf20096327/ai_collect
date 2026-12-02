@@ -1,141 +1,148 @@
+<p align="center">
+  <img src="assets/forge-banner.svg" alt="FORGE: Verify it. Prove it. Ship it." width="100%">
+</p>
+
 <div align="center">
 
-<img src="assets/forge-mark.svg" alt="FORGE mark" width="112" />
 
-# FORGE
+[![Status](https://img.shields.io/badge/status-beta-f59e0b?style=flat-square&labelColor=0f172a)](https://github.com/NetCore-Technologies/FORGE)
+[![Version](https://img.shields.io/badge/version-v0.0.1-beta-1-f59e0b?style=flat-square&labelColor=0f172a)](https://github.com/NetCore-Technologies/FORGE/releases)
+[![License](https://img.shields.io/badge/license-MIT-7c3aed?style=flat-square&labelColor=0f172a)](docs/LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-22.14%2B-339933?style=flat-square&labelColor=0f172a&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Local first](https://img.shields.io/badge/local--first-yes-22c55e?style=flat-square&labelColor=0f172a)](#security-model)
 
-**A forge for your developer workflow.**
 
-A local-first developer workbench for project verification, automation guardrails, webhook signature validation and execution evidence.
-
-[Website](https://netcore-technologies.github.io/FORGE/) · [CLI reference](docs/CLI.md) · [Security model](docs/SECURITY_MODEL.md) · [Roadmap](https://netcore-technologies.github.io/FORGE/roadmap.html) · [Community](https://github.com/NetCore-Technologies/FORGE/discussions)
-
-[![CI](https://github.com/NetCore-Technologies/FORGE/actions/workflows/ci.yml/badge.svg)](https://github.com/NetCore-Technologies/FORGE/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/NetCore-Technologies/FORGE?style=flat-square&color=ff9248)](https://github.com/NetCore-Technologies/FORGE/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/NetCore-Technologies/FORGE?style=flat-square&color=75d8bd)](https://github.com/NetCore-Technologies/FORGE/forks)
-[![License: MIT](https://img.shields.io/badge/license-MIT-8be0c0?style=flat-square)](LICENSE)
-[![Node.js 22.14+](https://img.shields.io/badge/node-%3E%3D22.14-ff9a5a?style=flat-square)](https://nodejs.org/)
+**[Website](https://netcore-technologies.github.io/FORGE/)** ·
+**[Platform](https://netcore-technologies.github.io/FORGE/platform.html)** ·
+**[CLI](https://netcore-technologies.github.io/FORGE/cli.html)** ·
+**[Downloads](https://netcore-technologies.github.io/FORGE/install.html)** ·
+**[Roadmap](https://netcore-technologies.github.io/FORGE/roadmap.html)**
 
 </div>
+
+<p align="center">
+  <b>If FORGE looks useful, a ⭐ on the repo helps more people find it.</b>
+</p>
 
 ---
 
-FORGE is a local-first developer workbench for small teams and maintainers who want dependable project checks, visible repository health and clearer automation boundaries without adopting another hosted control plane.
+## Why FORGE?
 
-Start with a static repository inspection, then run real project checks. Keep access decisions explicit, validate webhook signatures and inspect the local evidence that the commands create.
+A green build doesn't mean a change is ready to ship. Test coverage, tool permissions, automation policy, webhook authenticity, container provenance and release artifacts all matter, and today they live in separate tools and hosted services.
 
-> **Inspect the project. Verify the work. Keep the evidence.**
+**FORGE puts them in one place, on your machine.** It checks your repo, runs your project's own verification, makes automation decisions inspectable, validates signed data and records what happened. It works next to your current languages, build systems and CI. No hosted control plane, and your code never leaves your laptop.
 
-<div align="center">
-  <img src="Website/assets/social-card.svg" alt="FORGE — local-first developer workbench" width="100%" />
-</div>
+<p align="center">
+  <img src="assets/forge-capabilities.svg" alt="FORGE capabilities" width="100%">
+</p>
 
-## Current capabilities
+## Highlights
 
-| Command | What it does | Status |
-| --- | --- | --- |
-| `forge init` | Creates `.forge/config.json`, a default-deny policy and local JSONL event log. | Available in source |
-| `forge doctor` | Checks Node.js, Git, project manifests and FORGE config/policy validity. | Available in source |
-| `forge inspect .` | Audits open-source repository readiness without executing project scripts or making network calls. | Available in source |
-| `forge verify .` | Runs discovered `lint`, `typecheck`, `test` and `build` scripts in npm, pnpm, Yarn or Bun projects. | Available in source |
-| `forge guard check --tool NAME` | Evaluates a tool name against explicit allow/deny lists; deny takes precedence. | Available in source |
-| `forge hooks verify FILE` | Verifies a raw webhook payload using HMAC-SHA256 and an environment-provided secret. | Available in source |
-| `forge trace list` | Displays recent local verification, guard and webhook events. | Available in source |
+- **Local-first.** Analysis, verification, policy, webhook checks and evidence all run on your machine.
+- **Works with your stack.** Uses project-native tooling for JavaScript and TypeScript, Python, Go, Rust and Java. It never silently installs compilers or rewrites your config.
+- **Default-deny policy.** Every tool decision is explicit and explainable, and deny always overrides allow.
+- **Evidence, not vibes.** Structured events with correlation IDs, bounded retention and machine-readable export. No secrets or child-process output are stored.
+- **Release integrity built in.** Signed tags, artifact bundles, provenance, immutable container digests and rollback evidence.
+- **Honest by design.** FORGE documents what it does not do, including that it is not a sandbox.
 
-The CLI is intentionally dependency-free at runtime. It requires Node.js 22.14 or later.
+## Quick start
 
-## Install and run
-
-The package metadata and npm release workflow are configured. The public npm release is not yet published; use the repository source until a release is announced.
+FORGE is pre-release and not yet published to npm, so run it from source. You need **Node.js 22.14 or later**.
 
 ```bash
 git clone https://github.com/NetCore-Technologies/FORGE.git
 cd FORGE
-npm install
-npm link
-
-forge --help
-forge init
-forge doctor
-forge verify .
+npm start
 ```
 
-Once published, the intended install command is:
+`npm start` launches the Control Center, an authenticated workspace that listens on loopback only.
+
+Prefer the command line? Plan and run verification for the current project:
 
 ```bash
-npm install --global @netcore-technologies/forge
+node bin/forge.js engine plan
+node bin/forge.js engine run
 ```
 
-## Example workflows
-
-### Verify a Node.js project
+Run the full project check suite:
 
 ```bash
-forge verify .
-forge trace list --limit 10
-```
-
-`forge verify` discovers only the supported scripts that exist in `package.json`, in the order `lint`, `typecheck`, `test`, `build`. It does not install dependencies. **Review a project's package scripts before running verification:** those scripts are executable code and are run because you explicitly invoked the command.
-
-### Make tool access explicit
-
-```bash
-forge init
-forge guard check --tool filesystem.read   # denied by default
-forge guard allow filesystem.read
-forge guard check --tool filesystem.read   # allowed
-forge guard deny filesystem.read
-forge guard check --tool filesystem.read   # denied; explicit deny wins
-```
-
-The guard command is a policy decision evaluator. It does not yet intercept agent tool calls, sandbox processes or enforce operating-system permissions. Do not use it as a standalone security boundary.
-
-### Validate a webhook signature
-
-```bash
-export FORGE_WEBHOOK_SECRET='replace-with-a-long-random-secret'
-forge hooks verify ./event.json \
-  --secret-env FORGE_WEBHOOK_SECRET \
-  --signature 'sha256=<hex-digest>'
-```
-
-The verifier checks the exact bytes in the payload file. It limits payload size to 5 MiB, compares digests in constant time and never writes the payload or secret into the event log.
-
-## Local project data
-
-`forge init` creates a `.forge/` directory:
-
-```text
-.forge/
-├── config.json       # local project settings
-├── policy.json       # default-deny tool policy
-└── events.jsonl      # structured outcomes; no raw command output
-```
-
-Keep this directory under the same access controls as the project. It may contain project names, timestamps and tool identifiers. Decide whether it belongs in version control based on your team's needs; do not commit secrets.
-
-## Development
-
-```bash
-npm install
 npm run check
-npm pack --dry-run
 ```
 
-The check suite validates JavaScript syntax, website page/link consistency and CLI behaviour. Pull requests should include tests and documentation for user-facing changes. See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) and the [FORGE growth playbook](docs/GROWTH_PLAYBOOK.md).
+## How it works
 
-## Architecture and direction
+<p align="center">
+  <img src="assets/forge-architecture.svg" alt="FORGE architecture diagram" width="100%">
+</p>
 
-The current CLI is the first executable foundation. The visual Control Center, webhook listener/replay, enforceable agent execution boundaries, broader language adapters and team services are planned work—not current features. See the [public roadmap](https://netcore-technologies.github.io/FORGE/roadmap.html).
+| Component | Job |
+| --- | --- |
+| **Command interface** | Entry point for inspection, verification, policy, webhooks and releases. |
+| **Backend adapters** | Detect each ecosystem and build a verification plan, separate from process execution. |
+| **Execution coordinator** | Runs checks with consistent timeouts, retries, cancellation and result reporting. |
+| **Policy evaluator** | Turns tool access requests into explicit allow or deny decisions. |
+| **Evidence journal** | Stores bounded event metadata and outcomes. |
+| **Control Center** | Local workspace for readiness, approved execution, traces, guarded edits, policy and release preflight. |
+| **Supply-chain controls** | Check identities, signatures, checksums, attestations and container digests before promotion. |
 
-## Security
+## Supported ecosystems
 
-Read [SECURITY.md](SECURITY.md) for private vulnerability reporting and [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md) for the current feature boundaries. FORGE is early development and is not certified or represented as production security enforcement.
+| Ecosystem | What FORGE coordinates |
+| --- | --- |
+| **JavaScript and TypeScript** | Package-manager scripts and local TypeScript compiler config |
+| **Python** | Syntax validation, test discovery and configured static analysis |
+| **Go** | Package tests, vetting and race-enabled release checks |
+| **Rust** | Cargo tests, formatting validation and release linting |
+| **Java** | Maven verification and Gradle checks, wrappers preferred |
 
-## Community
+Checks run with your user's permissions using tools already in your environment.
 
-FORGE welcomes focused bug reports, feature proposals, documentation improvements and tested pull requests. When FORGE is useful to your work, a GitHub star helps other developers discover it; please only star projects you genuinely want to follow. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) and [Accessibility statement](ACCESSIBILITY.md) before contributing.
+## Security model
+
+FORGE is local-first by design, and its limits are part of the product:
+
+| FORGE does | FORGE does not |
+| --- | --- |
+| Run analysis, verification and evidence storage on your machine | Send repository contents to a FORGE service |
+| Keep the Control Center on loopback | Expose a hosted workspace |
+| Report policy decisions | Intercept external agent tools |
+| Record operational history | Claim tamper-proof proof of execution |
+| Run checks as the current OS user | Act as a sandbox |
+
+Read the full [security model](docs/SECURITY_MODEL.md). To report a vulnerability, see [SECURITY.md](docs/SECURITY.md).
+
+## Project status
+
+FORGE is in **active pre-release development**. Stable release assets, npm publication and the public APT repository are held behind release-authorization, signing and deployment gates, and a configured package is never treated as a published release.
+
+The development container channel publishes Linux AMD64 and ARM64 images. The [compatibility record](docs/COMPATIBILITY.md) and release history are the source of truth for platform and distribution status. See the [roadmap](docs/ROADMAP.md) for what's next.
+
+## Documentation
+
+| Guide | What's inside |
+| --- | --- |
+| [CLI reference](docs/CLI.md) | Commands and supported operations |
+| [Control Center](docs/GUI.md) | Local interface and access model |
+| [Installation](docs/INSTALLATION.md) | Runtimes, platforms and distribution |
+| [Compatibility](docs/COMPATIBILITY.md) | Platform validation evidence |
+| [Language backends](docs/BACKENDS.md) | Adapter architecture |
+| [Releases](docs/RELEASES.md) and [Rollback](docs/ROLLBACK.md) | Authorization, signing and recovery |
+| [Roadmap](docs/ROADMAP.md) | Scope and implementation status |
+
+## Contributing
+
+Contributions are welcome. Read the [contribution policy](docs/CONTRIBUTING.md) first, then open an issue or pull request. Before you push, run:
+
+```bash
+npm run check
+```
 
 ## License
 
-FORGE is released under the [MIT License](LICENSE).
+FORGE is open source under the [MIT License](docs/LICENSE), maintained by **[NetCore Technologies](https://github.com/NetCore-Technologies)**.
+
+<p align="center">
+  <img src="assets/forge-logo.svg" alt="FORGE" width="56" height="56"><br>
+  <sub>Verify it. Prove it. Ship it.</sub>
+</p>

@@ -2,48 +2,82 @@
 
 <p align="center"><b>Play poker with language models. Give them a strategy. See how they play.</b></p>
 
-<p align="center"><a href="https://songhaifan.github.io/frankie-poker/">Introduction</a> · <a href="https://poker.songhai.site">Open app</a> · <a href="docs/guide.md">Guide</a> · <a href="README.zh-CN.md">中文</a></p>
+<p align="center">和语言模型一起打扑克。给它们策略，看看它们如何出牌。</p>
 
-<p align="center"><img src="docs/readme/assets/current-mobile.png" width="320" alt="Frankie Poker — actual application interface"></p>
+<p align="center"><a href="https://songhaifan.github.io/frankie-poker/">Introduction / 项目介绍</a> · <a href="https://poker.songhai.site">Open app / 打开应用</a> · <a href="https://github.com/SonghaiFan/frankie-poker/issues">Issues</a></p>
 
-## What it does
+<p align="center"><img src="docs/images/gameplay-desktop.gif" width="760" alt="Frankie Poker — live desktop gameplay recording"></p>
 
-- Try a key-free Local Practice table or choose opponents through OpenRouter.
-- Give each opponent a model, play style and strategy prompt.
-- Preview decisions for sample hands and extend the available poker information with plugins.
+## Quick Start / 本地运行
 
-## Run locally
+Requires Node.js 22+ and npm. **Local Practice** runs offline with no API key. For OpenRouter model venues or headless CLI tournaments, copy [`.env.example`](.env.example) to `.env.local` and set `OPENROUTER_API_KEY` (local development only—never deploy a build containing an embedded key).
 
-Use Node.js 22+ and npm.
+需要 Node.js 22+ 与 npm。**Local Practice** 可完全离线运行，无需 API key。如需连接 OpenRouter 模型场馆或运行命令行锦标赛，请复制 [`.env.example`](.env.example) 为 `.env.local` 并填入 `OPENROUTER_API_KEY`（仅限本地开发，切勿部署包含内嵌密钥的构建产物）。
 
 ```sh
+git clone https://github.com/SonghaiFan/frankie-poker.git
+cd frankie-poker
 npm ci
 npm run dev
 ```
 
-Open the Vite URL and choose **Local Practice** to start without an API key. OpenRouter setup is in the project guide.
+## Architecture & Structure / 技术栈与目录结构
 
-## Before you start
+Built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS 4**, **Framer Motion**, **Matter.js**, **Lucide React**, and **LobeHub Icons**.
 
-Chips are virtual. Local Practice uses offline rules; other venues make model calls using your OpenRouter balance. This is an experimental playground, not a solved GTO engine or a controlled benchmark.
+基于 **React 19**、**TypeScript**、**Vite 6**、**Tailwind CSS 4**、**Framer Motion**、**Matter.js**、**Lucide React** 与 **LobeHub Icons** 构建。
 
-## For developers
+- `App.tsx`, `constants.ts`, `types.ts` — Application entry, venue presets, and core poker domain types<br>应用主入口、牌室预设与核心德州扑克类型定义
+- `components/` — Table UI, prompt editor, street preview, lobby, and AI connection settings<br>牌桌界面、提示词编辑器、逐街预览、大厅与 AI 连接配置组件
+- `services/` — Poker rules engine, prompt preview builder, OpenRouter provider clients, and bankroll storage<br>扑克引擎、请求预览构造、OpenRouter 模型适配与本地资金存储
+- `plugins/` — Extensible poker formula and algorithm plugins ([plugins/AGENTS.md](plugins/AGENTS.md))<br>可扩展的扑克变量公式与算法插件系统
+- `scripts/` — Local practice tests, variable plugin checks, AI connection test, tournament runner, and site build script<br>本地练习测试、变量插件测试、连接检测、锦标赛脚本与介绍页构建脚本
+- `docs/` — [Agent guide](docs/agent-guide.md), [plugin guides](docs/algorithm-plugins.md), and [project guide](docs/guide.md) (also read [AGENTS.md](AGENTS.md))<br>[Agent 指南](docs/agent-guide.md)、[插件文档](docs/algorithm-plugins.md)与[项目指南](docs/guide.md)（同时参阅 [AGENTS.md](AGENTS.md)）
 
-```sh
-npm run test:local
-npm run build
-```
+## Development & Testing / 开发与测试
 
-Read [AGENTS.md](AGENTS.md), the [agent guide](docs/agent-guide.md), and the plugin instructions before changing strategy variables or algorithms.
+| Command / 命令 | Description / 说明 |
+| --- | --- |
+| `npm run dev` | Start Vite dev server / 启动 Vite 开发服务器 |
+| `npm run build` | Build production bundle (`vite build`) / 构建生产版本 |
+| `npm run preview` | Preview production build locally / 本地预览生产构建 |
+| `npm run test:local` | Run offline Local Practice engine check / 运行离线本地练习引擎测试 |
+| `npm run test:variables` | Verify poker variables and formula plugins / 校验扑克变量与公式插件 |
+| `npm run test:connection` | Test OpenRouter model connection / 测试 OpenRouter 模型连接 |
+| `npm run tournament` | Run headless CLI tournament with `.env.local` / 使用 `.env.local` 运行无头锦标赛 |
 
-[Project guide](docs/guide.md) · [Artwork](docs/readme/README.md)
+## Contributing / 参与贡献
+
+1. Fork the repo and create a branch from `main`; read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) before changing strategy variables or plugins.<br>Fork 本仓库并从 `main` 创建分支；修改策略变量或插件前请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [AGENTS.md](AGENTS.md)。
+2. Verify your changes with `npm run test:local`, `npm run test:variables`, and `npm run build`.<br>运行 `npm run test:local`、`npm run test:variables` 与 `npm run build` 验证改动。
+3. Open a Pull Request describing your changes and test output.<br>提交 Pull Request，说明改动内容与测试结果。
+
+## License / 许可证
+
+Licensed under the [MIT License](LICENSE). Third-party assets and attributions are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+本项目采用 [MIT 许可证](LICENSE)，第三方素材与致谢见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ---
 
 <!-- series-footer:start -->
 
 <p align="center">
-<a href="https://songhaifan.github.io/frankie-brain/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-brain.svg" width="32" height="32" alt="Frankie Brain" title="Frankie Brain"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-cards/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-cards.svg" width="32" height="32" alt="Frankie Cards" title="Frankie Cards"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-dictionary/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-dictionary.svg" width="32" height="32" alt="Blue Dictionary" title="Blue Dictionary"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-generative-art/"><picture data-monochrome="frankie-generative-art"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-generative-art-dark.svg"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-generative-art.svg" width="32" height="32" alt="Frankie Generative Art Gallery" title="Frankie Generative Art Gallery"></picture></a> &nbsp; <a href="https://songhaifan.github.io/frankie-goal/"><picture data-monochrome="frankie-goal"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-goal-dark.svg"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-goal.svg" width="32" height="32" alt="Frankie Goal" title="Frankie Goal"></picture></a> &nbsp; <a href="https://songhaifan.github.io/frankie-guitar/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-guitar.svg" width="32" height="32" alt="Frankie Guitar" title="Frankie Guitar"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-list/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-list.svg" width="32" height="32" alt="Frank’s Life List" title="Frank’s Life List"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-mbti/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-mbti.svg" width="32" height="32" alt="Frankie MBTI" title="Frankie MBTI"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-onitama/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-onitama.svg" width="32" height="32" alt="Frankie Onitama" title="Frankie Onitama"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-owspace-api/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-owspace-api-badge.svg" width="32" height="32" alt="OWSPACE Archive" title="OWSPACE Archive · API"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-poker/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-poker.svg" width="32" height="32" alt="Frankie Poker" title="Frankie Poker"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-stocks/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-stocks.svg" width="32" height="32" alt="Frankie Stocks" title="Frankie Stocks"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-tarot/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-tarot.svg" width="32" height="32" alt="Frankie Tarot" title="Frankie Tarot"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-tarot-api/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-tarot-api.svg" width="32" height="32" alt="Frankie Tarot API" title="Frankie Tarot · API"></a> &nbsp; <a href="https://songhaifan.github.io/frankie-werewolf/"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-werewolf.svg" width="32" height="32" alt="Werewolf Local" title="Werewolf Local"></a>
+<a href="https://github.com/SonghaiFan/frankie-dictionary"><picture data-monochrome="frankie-dictionary"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-dictionary-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-dictionary.png" width="32" height="32" alt="Blue Dictionary" title="Blue Dictionary" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-mbti"><picture data-monochrome="frankie-mbti"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-mbti-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-mbti.png" width="32" height="32" alt="Frankie MBTI" title="Frankie MBTI" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-cards"><picture data-monochrome="frankie-cards"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-cards-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-cards.png" width="32" height="32" alt="Frankie Cards" title="Frankie Cards" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-onitama"><picture data-monochrome="frankie-onitama"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-onitama-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-onitama.png" width="32" height="32" alt="Frankie Onitama" title="Frankie Onitama" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-tarot"><picture data-monochrome="frankie-tarot"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-tarot-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-tarot.png" width="32" height="32" alt="Frankie Tarot" title="Frankie Tarot" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-owspace-api"><picture data-monochrome="frankie-owspace-api"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-owspace-api-badge-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-owspace-api-badge.png" width="32" height="32" alt="OWSPACE Archive" title="OWSPACE Archive · API" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-poker"><picture data-monochrome="frankie-poker"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-poker-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-poker.png" width="32" height="32" alt="Frankie Poker" title="Frankie Poker" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-werewolf"><picture data-monochrome="frankie-werewolf"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-werewolf-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-werewolf.png" width="32" height="32" alt="Werewolf Local" title="Werewolf Local" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-guitar"><picture data-monochrome="frankie-guitar"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-guitar-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-guitar.png" width="32" height="32" alt="Frankie Guitar" title="Frankie Guitar" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-generative-art"><picture data-monochrome="frankie-generative-art"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-generative-art-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-generative-art.png" width="32" height="32" alt="Frankie Generative Art Gallery" title="Frankie Generative Art Gallery" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-brain"><picture data-monochrome="frankie-brain"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-brain-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-brain.png" width="32" height="32" alt="Frankie Brain" title="Frankie Brain" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-list"><picture data-monochrome="frankie-list"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-list-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-list.png" width="32" height="32" alt="Frank’s Life List" title="Frank’s Life List" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-stocks"><picture data-monochrome="frankie-stocks"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-stocks-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-stocks.png" width="32" height="32" alt="Frankie Stocks" title="Frankie Stocks" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-tarot-api"><picture data-monochrome="frankie-tarot-api"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-tarot-api-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-tarot-api.png" width="32" height="32" alt="Frankie Tarot API" title="Frankie Tarot · API" /></picture></a>&nbsp;
+  <a href="https://github.com/SonghaiFan/frankie-goal"><picture data-monochrome="frankie-goal"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-goal-dark.png"><img src="https://raw.githubusercontent.com/SonghaiFan/SonghaiFan/main/assets/series/frankie-goal.png" width="32" height="32" alt="Frankie Goal" title="Frankie Goal" /></picture></a>
 </p>
 
 <p align="center"><sub>Frankie series · Made by <a href="https://github.com/SonghaiFan">Songhai Fan</a></sub></p>

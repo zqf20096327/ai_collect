@@ -23,11 +23,11 @@
 | iPhone  | [App Store](https://apps.apple.com/app/id6819869442)                                                 | iOS 15+                      |
 | Android | [APK](https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/android/Brevia-android.apk) | Android 7+                   |
 
-[download-mac]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-WebKit-2.1.2-arm64.dmg
-[download-windows]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.2-x64-setup.exe
-[download-windows-cuda]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.2-x64-cuda-setup.exe
-[download-linux-cpu]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.2-amd64-cpu.deb
-[download-linux-cuda]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.2-amd64-cuda.deb
+[download-mac]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-WebKit-2.1.3-arm64.dmg
+[download-windows]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.3-x64-setup.exe
+[download-windows-cuda]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.3-x64-cuda-setup.exe
+[download-linux-cpu]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.3-amd64-cpu.deb
+[download-linux-cuda]: https://modelscope.cn/models/zyaztec/brevia-release/resolve/master/Brevia-2.1.3-amd64-cuda.deb
 
 Ubuntu 24.04 x86-64 桌面版提供 CPU 和 NVIDIA CUDA 两种 deb 构建，见 [Linux 安装与打包说明](DEVELOPMENT.md#linux-桌面开发与打包)。
 
@@ -46,6 +46,8 @@ Mac 版安装包约 **43 MiB**（45.5 MB），Windows 版约 **38 MB**。首次�
 ### 会议纪要与鱼骨图
 
 较长的中英文会议可按业务议题生成纪要，并逐项核对原话；其他情况保留七章结构。在右侧原因图核对字幕原话并回听录音。纪要和原因分析可以分别导出。逐字稿支持按说话人筛选，也可以一次修改该说话人在本场会议中的名字。
+
+可在 AI 设置中独立选择纪要语言，包括阿拉伯语。本地纪要支持按需下载 Gemma 4 E4B。
 
 ![会议回看：左侧是纪要，右侧鱼骨图展开了结论对应的发言](docs/assets/showcase/desktop/zh/summary.gif)
 

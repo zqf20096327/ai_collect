@@ -62,6 +62,7 @@ A huge list of great stuff you can get for free!
 | [Cube](https://cube.dev) | Cube helps data engineers and application developers access data from modern data stores, organize it into consistent definitions, and deliver it to every application. The fastest way to use Cube is with Cube Cloud, which has a free-tier with 1GB of data pass through each month. |
 | [CurlHub](https://curlhub.io) | Proxy service for inspecting and debugging API calls. Free plan includes 10,000 requests per month. |
 | [CurrencyScoop](https://currencyscoop.com) | Real-time currency data API for Fintech apps. Free plan includes 5000 calls per month. |
+| [Datacircle](https://api.datacircle.dev/v1) | Find the best GTM APIs. Our API needs no key: list every API, see who is best for each and search every plan. |
 | [Data Fetcher](https://datafetcher.com) | Connect Airtable to any application or API with no-code. Postman-like interface for running API requests in Airtable. Pre-built integrations with dozens of apps. The free plan includes 100 runs per month. |
 | [Dataimporter.io](https://www.dataimporter.io) | Tool for connecting, cleaning, and importing data into Salesforce. Free Plan includes up to 20,000 records per month. |
 | [Data Miner](https://dataminer.io) | A browser extension (Google Chrome, MS Edge) for data extraction from web pages CSV or Excel. The free plan gives you 500 pages/month. |
@@ -191,6 +192,7 @@ A huge list of great stuff you can get for free!
 | [Neovim](https://neovim.io) | Modern, open-source fork of the Vim text editor, designed to maximize extensibility, usability, and performance. |
 | [Notepad++](https://notepad-plus-plus.org) | A free and open-source text and source code editor for use with Microsoft Windows. |
 | [OnlineGDB](https://www.onlinegdb.com) | Online compiler and debugger for C/C++ and other languages. |
+| [Positron](https://positron.posit.co) | Positron is a free IDE for data science built by Posit PBC (the creators of RStudio). |
 | [Project IDX](https://idx.dev) | An online code editor made by Google for developers which incorporates AI. |
 | [Pulsar](https://pulsar-edit.dev) | Free, open-source, community-driven text editor, forked from GitHub's discontinued Atom editor. |
 | [Sublime Text](https://www.sublimetext.com) | A shareware text and source code editor available for Windows, macOS, and Linux. |
@@ -295,9 +297,11 @@ A huge list of great stuff you can get for free!
 | [Color Hunt](https://colorhunt.co) | Discover the newest hand-picked color palettes of Color Hunt. Get color inspiration for your design and art projects. |
 | [ColorKit](https://colorkit.co) | Create color palettes online or get inspiration from top palettes. |
 | [Colour Blindness Simulator](https://alltoolsverse.com/tools/color-blindness-simulator) | Simulate how a selected color appears across eight color vision deficiencies, with adjustable severity and downloadable results. |
+| [CoolColor Space Gradient Generator](https://coolcolor.space/gradient) | Free CSS gradient generator (linear, radial, conic) that also downloads the gradient as a PNG, JPG or SVG image in Full HD, 4K, phone or custom size. No signup. |
 | [CoverNice KDP Cover Calculator](https://covernice.com/kdp-cover-calculator) | Free KDP cover calculator and full-wrap builder: enter trim size, page count and paper stock to get spine width, full wrap size and 300 dpi pixel dimensions, then export a print-ready PDF template with bleed, safe area and barcode guides. Runs in the browser, no account needed. |
 | [CSS Gradient Generator](https://www.css-gradient.com) | Free tool to easily generate custom cross-browser CSS gradients. In RGB and HEX format. |
 | [Design Details](https://designdetails.io) | A free curated library of live websites with great motion, sorted by sections like hero, navigation and footer, and filterable by type and color. |
+| [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio) | FREE desktop design studio for macOS, Windows and Linux. Opens and saves .fig files, and your own AI agent (Claude Code, Codex, Gemini CLI) can edit them through 39 MCP tools. Source-available (PolyForm Shield), no account needed. |
 | [Dribbble](https://dribbble.com) | A designer community for showcasing work and gaining inspiration. |
 | [Eggradients](https://www.eggradients.com) | Ready to use collection of gradients which can be used in UI designs and elements |
 | [Emote Resizer](https://emoteresize.com) | Free browser-based emote resizer for Twitch, Discord, 7TV, Slack, and custom sizes, with batch ZIP downloads and animated GIF support. Files are processed locally without an account. |
@@ -358,6 +362,7 @@ A huge list of great stuff you can get for free!
 | [Gmail](https://gmail.com) | Free personal email and calendar. |
 | [ImprovMX](https://improvmx.com) | Free email forwarding. |
 | [inboxkitten](https://inboxkitten.com) | Free temporary/disposable email inbox, with up to 3-day email auto-deletes. Open sourced, and can be self-hosted. |
+| [InboxSetup](https://inboxsetup.org) | Free SPF, DKIM and DMARC checker for your domain with a plain-English fix list, record generators and a bounce-error decoder. No signup. |
 | [Mail7](https://www.mail7.io) | Free temporary email address for QA Developers. Create email addresses instantly using Web Interface or API. |
 | [Mailazy](https://mailazy.com) | Mailazy is the only simple transactional email service you'll need. 10500 emails/month free forever (350 emails/day sending limit). |
 | [Mailchimp](https://mailchimp.com) | 2,000 subscribers and 12,000 emails/month free. |
@@ -439,6 +444,7 @@ A huge list of great stuff you can get for free!
 | [Formgong](https://formgong.com) | Form backend for HTML, static and AI-built sites. Free plan includes email and Telegram notifications for every submission, webhooks and Turnstile spam protection. |
 | [formingo.co](https://www.formingo.co) | Easy HTML forms for static websites, free plan allows 500 submissions per month, no server code required. |
 | [FormKeep.com](https://www.formkeep.com) | Unlimited forms with 50 submissions per month, custom redirect, custom response page, custom thank you page, Email, and others. |
+| [Formkove](https://formkove.com) | Form backend for static and Jamstack sites that holds spam back before delivery, tags and routes submissions to Slack, Discord, Google Sheets, Zapier, or webhooks, and includes per-client workspaces and a hosted MCP server. Free plan includes 300 submissions per month, 10 forms, spam protection, and email notifications. |
 | [formlets.com](https://formlets.com) | Online forms, Airtable, AJAX or POST, and more. Free plan offers unlimited forms and 100MB file storage. |
 | [formpost.app](https://formpost.app) | Free endpoint for HTML forms |
 | [formspark.io](https://formspark.io) | Form to Email service, file upload, forever free plan allows 50 submissions per month, form logic. Free plan allows 100 submissions per month. |
@@ -511,6 +517,7 @@ A huge list of great stuff you can get for free!
 
 | Website | Description |
 |:-:|-|
+| [LogBrew](https://logbrew.co) | Error tracking, logs, traces and metrics with OpenTelemetry ingest and an MCP server for coding agents. The free plan includes 100,000 errors and 50 GB of logs a month with 30-day retention. |
 | [Muscula](https://muscula.com) | Application monitoring platform for developers to debug production issues using AI agents with natural language. |
 | [RealUptime](https://realuptime.io) | Uptime, heartbeat and SSL monitoring from multiple regions. The free plan includes 10 monitors with 60-second checks and 1 status page. |
 | [Simple Observability](https://simpleobservability.com) | Powerful server monitoring in a unified platform for metrics and logs, with no setup complexity. |

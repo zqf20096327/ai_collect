@@ -7,6 +7,14 @@
 <p align="center">Select context for coding agents and LLM apps, recover omitted evidence, check answers
 against source, and pick up work in another agent.</p>
 
+**Smaller context. Recoverable evidence. Costs you can inspect.**
+
+Start with a local proof, connect the agent you already use, and measure the
+requests that actually pass through Entroly. Context receipts explain what was
+kept and omitted; provider usage shows input, output, cache reads, and cache
+writes. Both help you investigate a bill without treating every removed token
+as a full-price saving.
+
 An agent can see where checkout starts and still miss the line that rounds the
 invoice. In this staged two-file example, a 20-token budget leaves `tax.py` out
 of the selected context. The Entroly receipt records why it was omitted and
@@ -16,7 +24,7 @@ lets you recover and verify the exact source span from a local store.
 commands from the download folder.
 
 ```bash
-python -m pip install "entroly==1.0.92"
+python -m pip install "entroly==1.0.93"
 python missing_line_demo.py
 ```
 
@@ -81,6 +89,7 @@ on your own repository and keep your existing model and agent setup.
 | **Check an answer against the source** | Use WITNESS to flag unsupported claims. Exact recovery verifies source fidelity. Answer quality needs its own evaluation. [Read the verification results and limits](#benchmarks). |
 | **Pick up where another agent stopped** | Reconstruct unfinished work from repository evidence and review the recovered state. [Try agent continuity](docs/agent-continuity.md). |
 | **Manage model input costs** | Smaller requests can reduce input cost when routed through Entroly. Results depend on the workload and provider cache. [See the benchmarks](#benchmarks). |
+| **Use your existing metrics stack** | An optional OpenTelemetry bridge exports provider token/cache counters and catalog-priced cost without prompt content. Requires 1.0.93 or later. [Configure provider usage metrics](docs/provider-usage-metrics.md). |
 
 The [product guide](docs/product-surface.md) covers local memory, the provider
 gateway, privacy controls, and the available integrations.
@@ -90,6 +99,18 @@ Entroly runs before the model plans. MCP-only integrations remain callable
 tools that an agent may skip; API traffic is intercepted only when it is routed
 through the Entroly proxy. Check `entroly activation status --json` instead of
 assuming an installed integration is active.
+
+Using several hosts in one project? Version 1.0.93 and later support
+`entroly activation status --host codex --json` and per-host `host_states`
+summaries. One host's receipt does not prove another host is active. Check the
+[history window and multi-agent setup limits](docs/agent-continuity.md#check-each-host-before-sharing-work).
+
+Building a multi-agent harness? Inspect Work Graph and native memory bindings
+with `entroly capabilities --json`, then use the existing context bridge and
+budget controller. Shared allocations respect their global token cap and
+reject infeasible minimums; child-agent quotas are reserved within their
+parent's quota. These are local planning controls, not a provider invoice or
+an operating-system sandbox. [Runtime contracts and validation](docs/multiagent-runtime-contracts.md).
 
 **Do I need to pay for anything to try it?** No. The two commands in the
 [Install](#install) section below run on your own machine, with no API key, and
@@ -195,7 +216,7 @@ only optional workspace, offline, provider, and proxy settings.
 | **"I have an API key and my own app."** *(proxy user)* | `entroly proxy` → point `ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL` / `GOOGLE_GEMINI_BASE_URL` at `localhost:9377` | Requests sent through the proxy are eligible for optimization; inspect receipts and provider-observed usage after a real request |
 
 Cursor MCP users can also use this one-click install link (no marketplace
-account required): [Add Entroly to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=entroly&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImVudHJvbHktbWNwQDEuMC45MiIsInNlcnZlIl0sImVudiI6eyJFTlRST0xZX05PX0RPQ0tFUiI6IjEiLCJFTlRST0xZX01DUF9QQVNTSVZFIjoiMSIsIkVOVFJPTFlfTUNQX1BST0ZJTEUiOiJwdWJsaWMiLCJFTlRST0xZX01BWF9GSUxFUyI6IjIwMCJ9fQ).
+account required): [Add Entroly to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=entroly&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImVudHJvbHktbWNwQDEuMC45MyIsInNlcnZlIl0sImVudiI6eyJFTlRST0xZX05PX0RPQ0tFUiI6IjEiLCJFTlRST0xZX01DUF9QQVNTSVZFIjoiMSIsIkVOVFJPTFlfTUNQX1BST0ZJTEUiOiJwdWJsaWMiLCJFTlRST0xZX01BWF9GSUxFUyI6IjIwMCJ9fQ).
 
 <sub>**Runaway-session rescue — automatic on the proxy, callable everywhere else.**
 When a long agent session approaches the provider's context limit, bulky tool
@@ -338,6 +359,11 @@ project and inspect its latest receipt and age. For routed provider traffic,
 cache writes, retries, and recovery when comparing costs.
 [Activation and cache-cost examples](docs/tool-read-efficiency.md#check-activation-before-a-comparison)
 
+For ongoing monitoring, [export provider usage to your configured OpenTelemetry
+meter](docs/provider-usage-metrics.md). Cache reads and writes remain subsets
+of input usage; unpriced requests stay visible without a fabricated dollar
+amount. Keep the same tasks and quality checks when comparing before and after.
+
 ---
 ## Accuracy Retention
 
@@ -467,7 +493,7 @@ Tools → AI Assistant → Model Context Protocol (MCP)**:
   "mcpServers": {
     "entroly": {
       "command": "npx",
-      "args": ["-y", "entroly-mcp@1.0.92", "serve"],
+      "args": ["-y", "entroly-mcp@1.0.93", "serve"],
       "env": {
         "ENTROLY_NO_DOCKER": "1",
         "ENTROLY_MCP_PASSIVE": "1",

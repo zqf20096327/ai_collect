@@ -1,6 +1,6 @@
 # Artificial Intelligence
 
-[![CI](https://github.com/Optimus-Primex/artificial-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Optimus-Primex/artificial-intelligence/actions/workflows/ci.yml)
+[![CI](https://github.com/Primex-tech-Future/artificial-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Primex-tech-Future/artificial-intelligence/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Coverage: 90%+](https://img.shields.io/badge/coverage-90%25%2B-brightgreen)](#)
@@ -11,7 +11,7 @@ This repository is a monorepo with two parts:
 
 - **`python/`** — `stellar-ai`, a FastAPI service and agent core that reads
   Stellar Horizon and Soroban RPC data and produces LLM-powered analysis.
-- **`typescript/`** — `@optimus-primex/ai-client`, a typed client/SDK for the
+- **`typescript/`** — `@primex-tech-future/ai-client`, a typed client/SDK for the
   service.
 
 > Status: early framework with a working end-to-end path. The service, clients,
@@ -19,7 +19,15 @@ This repository is a monorepo with two parts:
 > `static` stub (used by tests/CI) and an `openai` provider for any
 > OpenAI-compatible `/chat/completions` endpoint.
 
-## Why
+> **Wave contributors:** start with a `good first issue` such as
+> [#49](https://github.com/Primex-tech-Future/artificial-intelligence/issues/49)
+> (getting-started tutorial),
+> [#52](https://github.com/Primex-tech-Future/artificial-intelligence/issues/52)
+> (pagination for contract events), or
+> [#37](https://github.com/Primex-tech-Future/artificial-intelligence/issues/37)
+> (SDK retries/timeouts). See [`DRIPS_WAVE.md`](DRIPS_WAVE.md) for the plan.
+
+## Why Stellar
 
 Stellar exposes a lot of machine data (ledgers, accounts, assets, Soroban
 contract events). This project is the home for AI features on top of it:
@@ -65,6 +73,10 @@ Interactive API docs are at `http://127.0.0.1:8000/docs`.
 
 ## Quick start — TypeScript
 
+The SDK is **not yet published** to npm (tracked in
+[#35](https://github.com/Primex-tech-Future/artificial-intelligence/issues/35)).
+Build it from this repository for now:
+
 ```bash
 cd typescript
 npm install
@@ -73,7 +85,7 @@ npm test
 ```
 
 ```ts
-import { AiClient } from "@optimus-primex/ai-client";
+import { AiClient } from "@primex-tech-future/ai-client";
 
 const client = new AiClient("http://127.0.0.1:8000");
 const health = await client.health();
@@ -229,4 +241,4 @@ docker compose up --build     # http://localhost:8000
 
 ## License
 
-MIT © 2026 Optimus-Primex
+MIT © 2026 Primex-tech-Future

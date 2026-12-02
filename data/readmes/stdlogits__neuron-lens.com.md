@@ -1,13 +1,20 @@
 # Neuron Lens
 
 [neuron-lens.com](https://neuron-lens.com) shows what each neuron and attention head inside open
-language models (Qwen3 from 0.6B to 14B, post-trained and base, Gemma 4 12B, OLMo 3 7B, and Pythia from 14M to 6.9B) responds to and what it makes the model say: the words and
+language models (Qwen3 from 0.6B to 30B-A3B, post-trained and base, Qwen3.5 0.8B and 2B, Gemma 4 12B, OLMo 3 7B,
+and Pythia from 14M to 6.9B) responds to and what it makes the model say: the words and
 ideas that set it off, the examples where it fired hardest, what pushing it promotes, and, for Gemma 4,
 the images and sounds it responds to. Every unit has an address (`/qwen3-8b/L8/n344`,
 `/gemma-4-12b/L35/h14`).
 
 The readings come from the neuron-lens analysis (weight lenses, top firings, steering checks), with
 labels by Claude Haiku 5.5.
+
+For people: the [Guide](https://neuron-lens.com/guide) shows how to use it in research. For AI agents:
+[/llms.txt](https://neuron-lens.com/llms.txt); an MCP server at `https://neuron-lens.com/mcp` (tools `list_models`,
+`search_units`, `get_unit`, `get_layer`; no sign-in), named by its Server Card (`/mcp/server-card`) and
+`/.well-known/ai-catalog.json`; and, in a browser with WebMCP, the same tools in the page. Every address also answers in
+plain HTML for a reader that runs no script.
 
 ## Run it
 

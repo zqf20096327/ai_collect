@@ -13,11 +13,12 @@
 </p>
 
 **TL;DR:**
-- Down to 15 ms for 100 tokens of text, 39 ms audio, 179 ms image and 828 ms video on an M5 Pro
+- Down to 15 ms for 100 tokens of text, 39 ms for 10 s of audio, 249 ms for a 1 MP image and under 1 s for a 4 s
+  720p video, on an M5 Pro
 - 4x faster than the models' own code (up to 41x), 3.4x faster than llama.cpp (up to 24x), 55% faster
   than oMLX (up to 11x) and 34% faster than Ollama (up to 2.9x), on average over every model and workload we timed
 - The same probabilities as the models' own code, where Ollama drifts up to 16x further
-- 35% less memory than Ollama on average (up to 68% less)
+- 45% less memory than Ollama on average (up to 68% less)
 - On the work agents do all day the lead grows, up to 19x faster than llama.cpp as a chat grows
 - Works inside Claude Code, Codex, Cursor, OpenCode, Pi and Hermes, with an MCP server for the rest, and nothing
   leaves your Mac
@@ -352,7 +353,6 @@ own Q8_0 file). If you already have a model, give its folder, its GGUF file or `
 | [Kettei Dot](https://huggingface.co/Sqwish/Kettei-Dot) | Sqwish Labs | 0.9B | `kettei-dot` | 2.2 GB (1.8 GB resident) | Kettei Community Model License 1.0 |
 | [GLiDE 2B](https://huggingface.co/fastino/GLiDE-2B) | Fastino | 2B | `glide-2b` | 3.8 GB | Fastino Community License |
 | [Strands-Decider-E2B](https://huggingface.co/StrandsAgents/strands-decider-E2B-gemma4-v2-2611) | StrandsAgents | 2B active | `strands-e2b` | 10.3 GB (3.8 GB resident) | Apache-2.0 |
-| [Kev 0.8B](https://huggingface.co/jaredpalmer/kev-0.8b) | Jared Palmer | 0.8B | `kev-0.8b` | 1.8 GB with its base | Apache-2.0 |
 | [Strands-Decider-E4B](https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v2-2611) | StrandsAgents | 4B active | `strands-e4b` | 16.0 GB (8.0 GB resident) | Apache-2.0 |
 | [Jeff-1.1-Qwen-4B](https://huggingface.co/jgeuter/Jeff-1.1-Qwen-4B) | Jonathan Geuter | 4B | `jeff-qwen-4b` | 9.1 GB | CC BY-NC 4.0 |
 | [GLiDE 9B](https://huggingface.co/fastino/GLiDE-9B) | Fastino | 9B | `glide-9b` | 15.9 GB | Fastino Community License |
@@ -646,13 +646,13 @@ With 16 clients at once, llama.cpp's median wait is lower than ippon's, at 122 m
 
 ## Memory
 
-A decision model runs beside your agent, its editor and a browser full of tabs. On the same builds, Ollama needs 54%
+A decision model runs beside your agent, its editor and a browser full of tabs. On the same builds, Ollama needs 80%
 more memory than ippon at its peak while answering. oMLX, which runs the same MLX checkpoints as ippon, needs 10% more.
 ippon's peak includes the contexts it keeps to answer the next call sooner.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme-memory-dark.svg">
-  <img alt="On average, the most memory used while answering, relative to ippon on the same builds. Ollama needs 54% more" src="docs/assets/readme-memory-light.svg" width="830">
+  <img alt="On average, the most memory used while answering, relative to ippon on the same builds. Ollama needs 80% more" src="docs/assets/readme-memory-light.svg" width="830">
 </picture>
 
 Ollama's bar averages its highest memory on each build it shares with ippon, over the typical, repeat, grow,

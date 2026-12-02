@@ -16,7 +16,7 @@ Choreo Agent Builder is an open source IDE for building AI agents in code, in a 
 - **Agent overview diagram** – See how the triggers, agents and connections in your project fit together.
 - **Multi-agent systems** – Use agents as tools of other agents to delegate work to specialist agents.
 - **Durable agents** – Build agents that pause and resume, wait for external events, involve people when necessary and recover from failures without losing progress.
-- **Knowledge bases as tools** – Add vector knowledge bases with your own embedding provider and vector store, or use a knowledge base hosted on the WSO2 Integration Platform.
+- **Knowledge bases as tools** – Add vector knowledge bases with your own embedding provider and vector store, or use a knowledge base hosted on Choreo Cloud.
 - **MCP servers** – Create MCP servers from scratch or generate them from an OpenAPI specification.
 - **Offline evaluations** – Create and run evaluations for each agent. Copilot can generate evaluation datasets and help fix failing evaluations.
 - **Agent Manager integration** – Connect to a self-hosted Agent Manager to use its LLM service providers and MCP proxies, send agent traces to it, and deploy agents and publish MCP servers to it from the IDE.

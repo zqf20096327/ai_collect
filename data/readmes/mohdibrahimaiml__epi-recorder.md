@@ -1,11 +1,11 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/mohdibrahimaiml/epi-recorder/main/docs/assets/logo.png" alt="EPI Labs" width="180"/>
 
-<!-- mcp-name: io.github.mohdibrahimaiml/epi-recorder -->
+<!-- mcp-name: io.github.mohdibrahimaiml/epi-recorder-mcp -->
 
 # Decision records for AI agents
 
-### Tamper-evident AI auditability, explainability, and verifiable observability — in one file your customer can check offline.
+### One sealed record per AI decision: what the model saw, what it decided and why, which model answered, and who approved it. Your customer can check it offline, without trusting you or us.
 
 Record what an AI agent saw, decided, and why — inputs, tool calls, model version (OpenAI, Anthropic, LangChain, MCP), and human approvals. Go beyond internal AI observability logs: seal each decision into a signed `.epi` artifact (SHA-256, Ed25519, optional RFC 3161 timestamp) for independent [AI auditability](https://epilabs.org/ai-auditability/) and [explainability](https://epilabs.org/ai-explainability/) with no account or server.
 
@@ -19,7 +19,7 @@ pip install epi-recorder
 epi demo --no-browser    # record → seal → verify, no API key
 ```
 
-Release **v4.11.2** — [what changed](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/CHANGELOG.md)
+Release **v4.12.1** — [what changed](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/CHANGELOG.md)
 
 **[See a real decision record](https://epilabs.org/insurance/sample-claim-record)** ·
 **[Interactive demo: Forge a log in 3s vs `.epi`](https://epilabs.org/forge-a-log/)** ·
@@ -47,9 +47,6 @@ carriers, banks and auditors reviewing them. The question that stalls every revi
 4471, what did the model see, decide, why, which version answered, and who overrode it?"* Logs do
 not answer it and a vendor dashboard is what the reviewer trusts least. EPI answers with **one file
 per decision** that leaves your platform and is checkable by the party who does not trust you.
-
-If you would rather not instrument it yourself, we run a readiness assessment: one workflow, 5 working days, €4,500. See https://epilabs.org/plans.
-
 
 ## 60-second path
 
@@ -84,6 +81,7 @@ separate facts. A reviewer pins your key, obtained out of band — never from th
 
 ```bash
 epi keys trust vendor.pub --name acme
+epi keys trust claim.epi --name acme --fingerprint "6090 c0d9 4782 bb06"  # read to you by phone
 epi keys trust --from-did did:web:vendor.example --name acme
 ```
 
@@ -145,11 +143,9 @@ pip install epi-recorder
 epi verify claim-4471.epi --policy strict
 ```
 
-- `--policy strict` is what you rely on for a pass/fail exit code; a plain WARN exits 0.
-- Add `--witness-log received.jsonl` to prove this is the version that was reported to you, not one
-  re-signed later with a valid key.
-- No Python on the reviewer's machine? They can use the
-  [browser verifier](https://epilabs.org/verify/) or the
+- `--policy strict` exits **0** on PASS, **1** on FAIL, **2** on WARN; standard WARN exits 0 unless `--fail-on-warn`.
+- Add `--witness-log received.jsonl` to prove this is the version reported to you, not a later re-sign.
+- No Python? Use the [browser verifier](https://epilabs.org/verify/) or the
   [standalone verifier](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/docs/STANDALONE-VERIFIER.md).
 
 Three separate questions, three separate answers — do not conflate them:
@@ -159,6 +155,10 @@ Three separate questions, three separate answers — do not conflate them:
 | Is the file intact and signed? | `epi verify FILE` |
 | Do I know who signed it? | pin the key with `epi keys trust`, then verify |
 | Did the run follow our rules? | `epi analyze FILE` / `epi_policy.json` |
+
+- Strict also checks a declaration: `record(..., capture_scope=["openai.chat.completions"])`.
+  Valid names include `anthropic.messages`, `gemini.generate_content`, `integration.langchain`,
+  `agent framework` and gateway routes; unknown names are rejected, an unobserved one is WARN.
 
 ## Install what you need
 
@@ -214,14 +214,14 @@ Cedar bundle. Details: [FRAMEWORK-INTEGRATIONS-5-MINUTES.md](https://github.com/
 
 ## Use it from an MCP client
 
-Three tools: `epi_seal_record`, `epi_verify`, `epi_export_summary`. The SDK is an
-extra and the package ships three executables, so name both:
+Three tools: `epi_seal_record`, `epi_verify`, `epi_export_summary`, listed in the
+Official MCP Registry as `io.github.mohdibrahimaiml/epi-recorder-mcp`. Already
+have the recorder? `uvx --from "epi-recorder[mcp]" epi-mcp` is the same server.
+`epi-mcp-http` serves remote hosts: [EPI-MCP-CONTRACT.md](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/docs/EPI-MCP-CONTRACT.md).
 
 ```json
-{"mcpServers":{"epi":{"command":"uvx","args":["--from","epi-recorder[mcp]","epi-mcp"]}}}
+{"mcpServers":{"epi":{"command":"uvx","args":["epi-recorder-mcp"]}}}
 ```
-
-Remote hosts: `epi-mcp-http --port 8000`. Contract: [EPI-MCP-CONTRACT.md](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/docs/EPI-MCP-CONTRACT.md).
 ## Open core: what is free, what is paid
 
 **Free and open source (Apache-2.0 from 4.10.0; MIT up to 4.9.0), in this repository:** the `.epi`
@@ -253,7 +253,8 @@ epi demo            # record, seal, upload for that customer
 Free workspace: 1 customer relationship, 1 share link (7 days), 10 files a year and 30-day storage. Startup and Growth are self-serve by card in the dashboard; Enterprise is arranged directly.
 On paid plans every decision is independently witnessed by EPI Cloud, with no limit; Free records, seals and shares but does not witness.
 Recording and verification never depend on Cloud.
-
+Keys and trust pins live in `~/.epi/` (override `EPI_KEYS_DIR`/`EPI_HOME`); recordings are in `./epi-recordings/`.
+`epi keys remove-data` deletes only rebuildable caches (the view cache); add `--include-recordings` to delete sealed `.epi` recordings too. It lists every file first, requires `--yes`, and never deletes keys, trust pins, the seal ledger, witness state or configuration.
 
 ## Security defaults
 

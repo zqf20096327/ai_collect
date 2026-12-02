@@ -79,6 +79,7 @@ regardless of which directory contains the file.
 Common key args:
 - checkpoint: checkpoint name or path to model file. Default "xgbrconcat".
 - device: torch device string. Default "cuda:0".
+- `catboost_device` defaults to `None`, so CatBoost follows `device`. When folds share a GPU, set `device="cuda:0", catboost_device="cpu"` to fit CatBoost trees on CPU while the network and any XGBoost trees use the GPU.
 - `n_ensemble` sets the requested ensemble size. After fitting, `model.n_ensemble_` gives the number of members retained, including when a memory or time limit stops training early.
 - batch_size: batch size for weight prediction and inference.
 - preprocessing: "realmlp_td_s_v0" or "minimal" or "none".

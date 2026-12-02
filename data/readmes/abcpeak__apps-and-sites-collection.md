@@ -73,7 +73,7 @@ Enjoy 🤩
 - ![GitHub Repo stars](https://img.shields.io/github/stars/koreader/koreader) [KOReader](https://github.com/koreader/koreader) (Android, Linux) ⭐
 - [NeatReader](https://www.neat-reader.com) ePub Reader
 - [BookFusion](https://www.bookfusion.com) eBook Reader, Manager & Cloud
-- [ePubkit](https://epubkit.app) (Windows, macOS) 将网页转换为EPUB电子书
+- [ePubkit](https://epubkit.app) (Windows, macOS) Convert web page to EPUB e-book
 - [Yomu EBook Reader](https://apps.apple.com/app/id562211012) (iOS)
 - [英阅阅读器(EReader)](https://apps.apple.com/app/id1558805880) (iOS, Android)
 - [PocketBook](https://pocketbook.ch/en-ch/app)
@@ -87,6 +87,7 @@ Enjoy 🤩
 - ![GitHub Repo stars](https://img.shields.io/github/stars/santinic/audiblez) [audiblez](https://github.com/santinic/audiblez) Generate audiobooks from e-books
 - ![GitHub Repo stars](https://img.shields.io/github/stars/debpalash/VoiceStudio) [VoiceStudio](https://github.com/debpalash/VoiceStudio) audiobook creation
 - ![GitHub Repo stars](https://img.shields.io/github/stars/Anxcye/anx-reader) [Anx Reader](https://github.com/Anxcye/anx-reader) (Windows, macOS, iOS, Android) support various e-book formats ⭐
+- ![GitHub Repo stars](https://img.shields.io/github/stars/Aryan-Raj3112/episteme) [Episteme Reader](https://github.com/Aryan-Raj3112/episteme)
 
 ### 📓Library Resource Repository 图书资源库
 
@@ -1280,8 +1281,4 @@ Enjoy 🤩
 - [Goblin Tools](https://apps.apple.com/us/app/goblin-tools/id6449003064) (iOS)
 - 🗃️Archived
   - [gTasks Pro for Google Tasks](https://apps.apple.com/us/app/gtasks-pro-for-google-tasks/id672241079)
-  - [Microsoft To Do](https://to-do.live.com/tasks/inbox) 2027.6 关停
-
-### 📑Note Taking 笔记软件
-
-> 所见即所得（WYSIWYG）编辑器：Marktext、Typora、Obsidian、VS Code（需安装插件）和思源（Siyuan）。本地编辑工具：Typora、Visual Studio Code、Notepad++
+  - [Microsoft To Do](https://to-do.live.co

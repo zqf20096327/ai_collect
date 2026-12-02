@@ -17,11 +17,10 @@ profile, so this runs a dedicated one and **you sign in there once.** After that
 session persists — one Google sign-in also carried YouTube and two systems that use
 "Sign in with Google" on a real profile we measured. It is one setup, not zero.
 
-![Wbrowser driving a real Chrome tab, with the in-control banner visible](docs/media/demo.gif)
+![Wbrowser driving a real Chrome tab](docs/media/demo.gif)
 
-<sub>The agent works in its own tab. The border and the `[agent]` title say who is
-driving, so you can always tell at a glance — recorded in a signed-out profile with
-`scripts/make-demo.sh`.</sub>
+<sub>The agent works in its own tab. (Recorded before 0.37.0, when a border and an `[agent]`
+title were drawn into the page; `wb tabs` shows who is driving now.)</sub>
 
 And it goes the other way: get halfway through something tedious, then hand that
 exact tab over — `./wb take 2` — and the agent carries on from the page you built.
@@ -315,14 +314,15 @@ window, and they persist there from then on.
 ./wb click <selector>      click an element
 ./wb type <selector> <text>   type into a field, one keystroke at a time
 ./wb press <key>           Enter, Tab, Escape, ArrowDown…
-./wb eval '<js>'           run JavaScript in the page
+./wb upload <sel> <file>    put files in a file input (photo metadata removed from a copy)
+./wb eval '<js>'           read with JavaScript (clicking or filling from it is refused)
 ./wb console [regex]       console logs + uncaught exceptions
 ./wb network               failed requests (4xx/5xx, CORS, timeouts)
 ./wb shot [file.png]       screenshot
 ./wb tabs                  numbered tab list — and who is driving each one
 ./wb take <#>              hand a tab you are on to the agent
 ./wb release               take that tab back
-./wb close                 close only the tabs you opened
+./wb close                 close your tab (--kept: also one the user asked to keep)
 ./wb status                is everything up? which profile?
 ./wb show                  bring the browser window to the front
 ```
@@ -378,7 +378,7 @@ Then just talk to your assistant:
 > *"What's in my cart on that shopping site?"*
 
 **Tools:** `browser_open` `browser_read` `browser_click` `browser_type` `browser_press`
-`browser_eval` `browser_console` `browser_screenshot` `browser_tabs` `browser_status`
+`browser_upload` `browser_eval` `browser_console` `browser_screenshot` `browser_tabs` `browser_status`
 
 > 🔴 **The remote server refuses to start without a token.** This isn't optional —
 > it drives a browser holding all your logins. Anyone who reaches that port becomes you.
@@ -402,7 +402,7 @@ skill/prompt around Wbrowser, put them in it:
    events they would from a person and no native-setter trick is needed. This used to
    be the other way round — `type` set the value in one shot, which framework forms
    swallowed — and the workaround was `eval` with a native setter. That is no longer
-   necessary. Every keystroke is human-paced; there is no one-shot mode.
+   necessary, and since 0.38.0 it is refused. Every keystroke is human-paced; there is no one-shot mode.
 5. **Check what you're attached to.** `browser_status` tells you whether the window
    actually holds logins. An empty profile answers every command successfully while
    doing nothing useful.
@@ -447,7 +447,7 @@ You opt in per job, not globally.
 ### Pacing
 
 Jobs never start on the dot and never run at the same time: each starts 0–10 minutes after
-its minute (`"jitterMinutes"`, 0 turns it off), the daemon runs them one after another, and a
+its minute (`"jitterMinutes"`, 0 turns it off for jobs that only read), the daemon runs them one after another, and a
 job stays 30–60s on each page after a `goto` (`"dwellSeconds"`). `"dailyMax": 3` caps runs a
 day (extra ones are skipped and logged). `"verifyUrl"` (and optional `"verifyText"`) is
 fetched **without a login** after the run, so a job counts as done only if the result is
@@ -455,54 +455,49 @@ visible from outside. A step that hits a page needing a person stops the job.
 
 ---
 
-## Who's driving? (visual indicator)
+## Who's driving?
 
-When an agent is controlling the browser, you see it:
-
-- **A translucent border** around the page, with a label: `🤖 my-agent in control`
-- **The tab title** gets prefixed: `[my-agent] Dashboard`
-
-The border fades after 6 seconds of inactivity, so "in control" actually means
-*right now*. Colors are derived from the agent name, so multiple agents are
-distinguishable at a glance.
-
-The tab prefix survives navigation — a `MutationObserver` re-applies it whenever
-the page rewrites its own title (which SPAs do constantly).
+`wb tabs` lists every open tab and which agent drives it. Nothing is written into the page: no
+title prefix, no border, no variables a site could read. The record is
+`~/.wbrowser/owners-<port>.json`, keyed by Chrome's own tab id, so it survives navigation and
+engine restarts.
 
 🔵 **The label is never silently absent.** The agent name normally comes from the
 working directory (`.../AGENT/<name>`); when that yields nothing — running from the
 repo root, for instance — it falls back to `agent@<user>` rather than an empty name.
-An unnamed agent would have produced a bare title and no banner, which looks exactly
-like no agent being present. Set it explicitly with `WIN_AGENT=<name>`.
+An unnamed agent's tabs would look exactly like yours in `wb tabs`. Set it explicitly with `WIN_AGENT=<name>`.
 
-### Several agents, several tabs, at once
+### One agent, one tab
 
-Each agent drives **its own tab**, keyed by `<agent>::<tab>`:
+Each agent drives **one tab of its own**. Running another command reuses it; opening another closes
+the one before. When the work is done the tab goes: `--close` on the last command, or `wb close`. A tab
+left unused for 5 minutes is closed anyway (60 when text is typed and not sent, or a person is needed).
+Tabs you opened yourself, and ones you handed over, are never closed.
 
 ```bash
-./wb go https://example.com                 # this agent's 'main' tab
-WIN_AGENT=other ./wb go https://news.site   # a different agent, its own tab
+./wb go https://example.com                          # this agent's tab
+./wb read --close                                    # the last command: the tab closes after it
+./wb go https://example.com --keep "leave this open" # stays, because the user asked — in their words
 ```
 
+### Every agent its own browser
+
+Where several agents work on one machine, put this in `~/.wbrowser/policy.json`:
+
+```json
+{ "ownBrowser": true }
 ```
-./wb tabs
-  #  driven by               title
-  1  — (yours)               your own tab, untouched
-  2  wbrowser-primary::main  [wbrowser-primary] Example Domain
-  3  other::main             [other] News
-```
 
-Running another command as the same agent **reuses that tab** rather than opening a
-second one, so an agent keeps working in one place instead of scattering pages behind
-you. Agents never share a tab, so two working at once do not tangle — and neither
-touches the tabs you opened yourself.
+Each agent then gets its own browser and profile, made the first time and reused every time, with
+logins of its own that a person signs into once. The shared browser (browser 1) and other agents'
+browsers are refused by the engine, whichever way the command comes in. One command may use another
+browser with `--asked "<what the user said>"`, which is written to `~/.wbrowser/asked.log`. A browser
+nobody used for 30 minutes (`browserIdleMin`) is closed and started again when needed.
 
-🔵 `main` is currently the only tab an agent drives directly; the `<agent>::<tab>`
-key already supports more, and `./wb take <#> [tab-name]` uses it when you hand over
-a second page. Driving several named tabs per agent from the CLI is not wired up yet.
+🔴 Two limits: the engine goes by the agent name a command carries, and it cannot see a program that
+talks to Chrome's debugging port directly.
 
-🔵 If the engine restarts it re-adopts its tabs by asking the pages who owns them,
-so work in progress is not abandoned in a tab nobody is watching.
+🔵 If the engine restarts it finds its tabs again in its own record.
 
 ---
 
@@ -692,7 +687,10 @@ This tool drives a browser that holds **all your logins**. Treat it accordingly.
 | `WBROWSER_PORT` | `7981` | Control engine port |
 | `WBROWSER_PROXY` | — | Send all traffic through this proxy: `http://host:port` or `socks5://host:port` (a residential gateway, a phone tether, a box on your home line). No username/password — Chrome cannot use them; allowlist your IP or run a local forwarder. Read at Chrome start only. |
 | `WBROWSER_LANG` | — | Pin the language for every run of this profile, e.g. `ko-KR` — sets Chrome's UI language and `Accept-Language`. Unset: Chrome follows the system. |
-| `WIN_AGENT` | derived | Name shown in banner and tab title |
+| `WBROWSER_TZ` | — | Pin the timezone for every run, e.g. `Asia/Seoul` (Linux/macOS Chrome). Windows Chrome uses the system's; there the engine checks that it matches and says so. |
+| `WBROWSER_STRICT_FINGERPRINT` | — | `1`: no click, typing or upload while timezone, language, platform or graphics differ from this browser's earlier runs, or WebGL is drawn in software. Unset: a warning in `wb status`. |
+| `WBROWSER_DAILY_SUBMITS` | `100` | Submissions per site per day from this browser. Cannot be turned off. |
+| `WIN_AGENT` | derived | Name shown in `wb tabs` |
 | `WIN_TAB` | `main` | Which of that agent's tabs to drive |
 | `WBROWSER_MCP_TOKEN` | — | **Required** for remote MCP |
 | `WBROWSER_NOTES` | — | Directory for daily work logs (optional) |
@@ -722,6 +720,12 @@ This tool drives a browser that holds **all your logins**. Treat it accordingly.
 > after a timeout) it returns the first run's reply instead of clicking twice. Use one key
 > per unit of work. Commands whose reply the engine does not keep (`login`, `take`, `shot`, …)
 > refuse `--idem` instead of ignoring it.
+>
+> 🔵 **Paced, always.** Input steps on a page are 0.8–2.5s apart; something sent from a page (a post,
+> a message, a payment) goes out no sooner than 30–45s after the page loaded; the same content is not sent
+> from the same page twice within 10 minutes unless you pass a new `--idem` key. There is no switch to turn this off.
+> `eval` reads only: code that clicks, fills or submits is refused. That check reads the code's text, so it stops
+> the ordinary shortcut, not code written to hide itself.
 
 ---
 

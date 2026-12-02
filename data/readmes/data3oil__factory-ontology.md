@@ -383,6 +383,8 @@ python scripts/eval_qa.py --kb valve --dry   # 只看某个库的题目，不跑
 
 **这个 100% 该怎么读**：题目由 `--gen` 从同一批台账自动生成（标准答案由真实 CSV 算出，零人工标注），量的是"引擎能不能吃透自己建出来的库"，不等于陌生问法也满分。同一口径下 v0.5.0 是 63.2%、误答 14.4%，这轮修的是属性名解析、实体别名、状态值、计数前缀匹配、关系两跳与哈希顺序导致的答案漂移——提升来自这条链上的具体缺陷被逐个堵住，不是靠调题。
 
+**陌生问法独立口径**（2026-11-28，`scripts/eval_qa_paraphrase.py`）：把上述题目按写死的规则确定性换说法（倒装/换量词/极值换词等），只改问法不改 golden，用同一套 `judge()` 判分。实测 116 题：可答 80/80 命中、0 误答 0 编造，无答案 36 题全部正确拒答；另有 215 题因无规则命中被跳过——真实覆盖缺口在这批里，不夸大。**这是独立诊断口径，不与 250 题混算、不进回归门**。复跑：`python scripts/eval_qa_paraphrase.py --out scripts/eval_qa_paraphrase_report.json`。
+
 评测直接读各库已建好的本体产物（`config/kbs.json` 里 `nt` 指向的 `output/*.nt`）。阀门库用上面的 `setup-schema` 一条命令就能重建；其余库的数据目录与词典同在 `config/kbs.json` 里。
 
 ### 多数据源
@@ -457,10 +459,10 @@ codes/industrial_dict_loader.py  ← 合并加载器（load_dict 自动调用）
 | **词典驱动** | 字段中文名、枚举值、状态词全部外置在 lexicon JSON。问答逻辑不绑定具体词表，换领域只换词典 |
 | **建库自动映射** | `_build_lexicon` 自动生成 entity_cn2en（实体计数映射）+ numeric_fields（极值字段）+ type_cn2en + synonym_map（同义词）。换任何行业建库即生成查询映射，无需硬编码 |
 | **规则引擎** | `ontology_qa_v3.py`：数量/极值/平均/总和/范围/过滤计数/反查/分组/列出/TopN 等通用模板，确定性执行，零 token |
-| **公理集与推理机** | `axiom_reason.py` + `axiom_service.py`：跨行业种子按数据里真实的边生成公理集；六类公理（继承/域值域/属性链/单值/不相交/业务规则）前向链跑到不动点，每条新事实带 justification；问答只在问法命中 `ask.terms` 且找到实体时才接管 |
+| **公理集与推理机** | `axiom_reason.py` + `axiom_service.py`：跨行业种子按数据里真实的边生成公理集；六类公理（继承/域值域/属性链/单值/不相交/业务规则）前向链跑到不动点，每条新事实带 justification；公理候选的 `structured` 附可读 `path` / `implies`，前端和 API 能直接显示推理路径；问答只在问法命中 `ask.terms` 且找到实体时才接管 |
 | **逻辑推理桥** | `logical_qa.py`：LLM 转逻辑查询 → 确定性执行器，覆盖多步推理的开放式问题而不失确定性 |
 | **本体引导 GraphRAG** | `graph_rag.py`：规则 miss 后，问题匹配本体关系时沿关系路径扩展种子（find_seeds），子图检索 + LLM 生成 |
-| **向量混合检索** | `bm25_retrieval.py`（BM25 稀疏）+ `vector_retrieval.py`（本地向量 nomic-embed-text）RRF 融合，语义模糊查询命中，embedding 失败回落不阻塞 |
+| **向量混合检索** | `bm25_retrieval.py`（BM25 稀疏）+ `vector_retrieval.py`（本地向量 nomic-embed-text）RRF 融合，语义模糊查询命中，embedding 失败回落不阻塞。另有可选的 `PersistentBM25Index`（SQLite FTS5 落盘、内容 hash 失效、异常 fail-open 降级内存版）；默认仍用内存版，需显式调用才启用 |
 | **检索容错** | 材质/单位/类型同义词扩展。问"不锈钢"能命中 CF8/CF8M/304/1Cr18Ni9Ti 等牌号 |
 | **证据溯源** | `/api/ask` 返回 evidence：命中实体、属性、数值，前端逐条展示"为什么是这个答案" |
 | **模型配置** | `model_config.json`：云端 DeepSeek + 本地 Ollama + 向量模型统一配置，api_key 脱敏，可增删改/设 active |
@@ -500,6 +502,7 @@ data_loader → schema_ontology（schema 驱动统一建模 + suggest_schema 自
 | `graph_rag.py` | 本体引导 GraphRAG：建图、同义词扩展、种子定位、子图检索、LLM 生成 |
 | `bm25_retrieval.py` / `vector_retrieval.py` | 向量混合检索：BM25 稀疏 + 本地向量语义，RRF 融合 |
 | `event_bus.py` | **事件原子**：数据变更领域事件模型 + 订阅/发布，供闭源侧监听响应 |
+| `evidence_chain.py` | 证据链判定层（2026-11-28，默认关）：纯规则、零模型，从已封口信封推导「哪些证据构成答案链」，输出 `advisory.evidence_chain`（accepted/escalated + 理由），**不改 hit/answer/evidence**。设 `FACTORY_EVIDENCE_CHAIN=1` 启用，未启用时整段 no-op |
 | `api_server.py` | REST API：问答、正/反向溯源、扫码、统计、管理、知识库/评测/资产契约端点 |
 | `web/` | Svelte5 前端：CSV 上传 → 建模 → 问答 → 证据溯源 → 知识图谱/分析看板 |
 
@@ -585,6 +588,8 @@ python api_server.py          # http://localhost:8000
 | `GET /api/scan?code=***` | 扫码溯源 |
 | `GET /api/stats` | 知识库统计 |
 | `POST /api/admin/rebuild` | 接新数据后强制重建本体（需 admin Key） |
+| `POST /api/admin/doc/ingest?kb=valve` | 上传 PDF/DOCX/TXT/MD，解析切块入该库知识库；随后 `/api/ask` 的 doc 分支可检索到原文（需 admin Key） |
+| `GET /api/admin/doc/list?kb=valve` | 列出该库已入库文档（需 admin Key） |
 | `GET /api/admin/audit` | 审计日志查询 |
 | `GET /metrics` | 请求计数指标 |
 | `GET /api/ontology/evolve/pending` | 本体自演进：待确认候选（只读，不改词典） |
@@ -594,7 +599,7 @@ python api_server.py          # http://localhost:8000
 | `GET /api/ontology/evolve/history` | 版本 / 快照 / 待确认 / 已拒绝 概览 |
 | `POST /api/ontology/evolve/trigger` | 手动触发一次提候选（重读数据目录 → 待确认区） |
 
-工程化能力：角色化鉴权（`FOOD_ADMIN_KEY`/`FOOD_READ_KEY`，默认 fail-closed：未配置或 key 不匹配一律 401；key 可走环境变量或 `config/api_keys.json`）、多租户与行级隔离（`config/tenants.json` 租户注册表 + 数据访问层强制租户条件，缺上下文 fail-closed）、严格鉴权灰度开关（`FOOD_STRICT_AUTH`，默认关）、上传体积上限（`FOOD_MAX_UPLOAD_MB`，默认 50MB，超限 413 且不落盘）、令牌吊销 / 刷新轮替 / 限速防爆破（`POST /api/auth/revoke|refresh|ban|unban`）、SSO/OIDC(JWT) 可选适配器（`codes/sso.py`，本地凭据优先）、增量重建（数据 hash 检测，变了才重建）、Docker 一条命令部署（`docker compose up -d`）、结构化日志 + 哈希链审计账本。
+工程化能力：角色化鉴权（`FOOD_ADMIN_KEY`/`FOOD_READ_KEY`，默认 fail-closed：未配置或 key 不匹配一律 401；key 可走环境变量或 `config/api_keys.json`）、多租户与行级隔离（`config/tenants.json` 租户注册表 + 数据访问层强制租户条件，缺上下文 fail-closed）、严格鉴权灰度开关（`FOOD_STRICT_AUTH`，默认关）、上传体积上限（`FOOD_MAX_UPLOAD_MB`，默认 50MB，超限 413 且不落盘）、令牌吊销 / 刷新轮替 / 限速防爆破（`POST /api/auth/revoke|refresh|ban|unban`）、SSO/OIDC(JWT) 可选适配器（`codes/sso.py`，本地凭据优先）、增量重建（数据 hash 检测，变了才重建）、Docker 一条命令部署（`docker compose up -d`）、结构化日志 + 哈希链审计账本。证据链诊断开关 `FACTORY_EVIDENCE_CHAIN`（默认关，打开后只在 `advisory.evidence_chain` 附加 accepted/escalated 判定，不改答案）。
 
 全库 `/api` 路由 **71 条**（`scripts/check_route_reachability.py` 的统计口径：前端可达 16、测试/文档可达 63、allowlist 6；前两项是同一批路由上的**重叠子集**（一条路由可同时被前端与测试引用），第三项是 allowlist 文件条目数，三者口径不同，**不能相加**，无新增断链）。路由族按域拆在 `codes/routes/`，`api_server.py` 只做装配。
 
@@ -763,7 +768,7 @@ start.bat      # Windows
 - **本体定位**：轻量 JSON schema + 一层人可读的公理集，**不是 W3C OWL/RDFS 完整推理体系**。推理机只做前向链（RDFS 继承 / domain-range / 属性链 / 单值 / 不相交 / 业务规则），没有反向链、没有 sameAs、不做基数求解；撞到矛盾只报告不修；产物写 `output/reason/` 与 `closure.nt`，**不写回** `output/<kb>.nt`
 - **公理集覆盖面**：种子靠表名里的词认角色，认不出的行业生成的是空公理集 + 一条跳过原因，不硬编。21 个注册库里 5 个已有分库公理集文件（valve / food / chem / bellows / seismic），但只有 valve / food 实际跑出并验证过推理效果（+194 / +22 条），其余 16 个还没有分库公理集文件
 - **命名空间处理**：数据里「类」和「对象属性」不在同一个 `#` 前缀时（食品库就是这样），按局部名做**唯一**匹配回退到数据里真实的 IRI，回退明细写进报告的 `prefix_fallbacks`；有歧义就不推
-- **数据形态**：最适配结构化台账（单表/多表 CSV）；不处理非结构化文本，无大规模语义检索（种子定位是子串匹配 + 同义词扩展）
+- **数据形态**：最适配结构化台账（单表/多表 CSV）。非结构化文档（PDF/DOCX/TXT/MD）经 `/api/admin/doc/ingest` 入库后可被问答的 doc 分支检索，答案附原文切块出处，不生成编造内容；这部分走向量语义检索，依赖本机 Ollama embedding 与 chromadb，缺依赖时如实降级。本体公理的种子定位仍是子串匹配 + 同义词扩展，不走语义检索
 - **规模**：内存图为主，台账级（≤10 万实体）；SQLite 图持久化（`graph_store.py`）已恢复但加载仍慢于直接解析，小库继续走内存图；20 万实体本机未跑完，**没有**百万级实体方案，详见 `docs/规模化.md`
 - **词典校对**：自动词典偶有误判，关键字段需人工确认；本体自演进的候选质量取决于提取器——LLM 不可用时降级为 n-gram 滑窗，会切出「已入库」「华北」这类碎片，必须人工筛；本仓库内该能力目前只经自检门验证，尚未沉淀真实并入成果（现有别名仍来自正常建库与人工维护）
 - **LLM 稳定性**：本地小模型偶发空响应，生产建议用更强模型

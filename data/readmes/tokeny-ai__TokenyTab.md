@@ -17,6 +17,7 @@
   </p>
 
   <p>
+    <a href="#演示视频">演示视频</a> ·
     <a href="#核心亮点">核心亮点</a> ·
     <a href="#界面预览">界面预览</a> ·
     <a href="#快速安装">快速安装</a> ·
@@ -28,7 +29,15 @@
 
 <br />
 
-![TokenyTab 首页：问候、网站导航、常用卡片与 AI 输入框](docs/screenshots/home.webp)
+<a id="演示视频"></a>
+
+https://github.com/user-attachments/assets/0750f75b-cd56-46af-99b2-86cd5cfea2ba
+
+<div align="center">
+  <p>
+    <sub>AI 流式输出与多主题对比 · 107 个网站工具全景 · 自由卡片缩放与互动 · 实时外观与天气主题切换 · <a href="https://github.com/tokeny-ai/TokenyTab/releases/download/v0.6.2/TokenyTab-Demo-1080p.mp4">下载 1080p 原画质版 (42 MB)</a></sub>
+  </p>
+</div>
 
 > TokenyTab 把浏览器上下文（标签页、历史、书签）、个人知识库、任务专注和 107 个开箱即用的网站工具整合成一个由 AI 驱动的新标签页与侧边栏工作台。**没有后端服务器，不上传个人数据，无需折腾 API Key 或 MCP 配置，打开新标签页就能让 AI 替你干活。**
 
@@ -53,7 +62,7 @@
 
 ### 🔒 纯本地、隐私优先、自带 Key（BYOK）
 - **零服务器、零账号、零统计**：所有数据仅保存在本机浏览器（`IndexedDB` 与 `chrome.storage.local`），API Key 绝不经由第三方中转；完整说明见 [隐私政策](PRIVACY.md)。
-- **主流模型任选**：开箱支持 DeepSeek、Kimi、智谱、Claude、OpenAI 以及任意自定义 OpenAI 兼容端点（含本地模型 / 中转服务）。
+- **主流模型任选**：开箱支持 DeepSeek、阿里云百炼、火山方舟、硅基流动、Kimi、智谱、MiniMax、Claude、OpenAI、Gemini 等渠道，支持添加多个自定义兼容渠道（OpenAI / Anthropic 兼容，含本地模型与中转服务）并自由命名。
 - **按需授权 & 一键备份**：「浏览历史」「书签」「最常访问」均为可选权限，默认不开启；「设置 → 数据备份」支持将全部数据导出为单个 zip 包（可选是否包含 API Key）随时迁移恢复。
 
 ---
@@ -61,6 +70,12 @@
 ## 界面预览
 
 <table>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/home.webp" alt="TokenyTab 首页：问候、网站导航、常用卡片与 AI 输入框" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><strong>新标签页首页</strong>：问候与天气、网站快捷导航、自由排布的常用卡片与全能 AI 输入框</td>
+  </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/chat.webp" alt="对话：AI 生成 Markdown 文件，卡片里预览、下载" /></td>
     <td width="50%"><img src="docs/screenshots/cards-dark.webp" alt="卡片页（深色主题）" /></td>

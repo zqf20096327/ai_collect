@@ -2,15 +2,58 @@
 
 English | [한국어](README_KO.md)
 
+Your **star** gives me the energy to build even better extensions.
+
 ![README views](https://visitor-badge.laobi.icu/badge?page_id=flynbird-cyber.Restore&left_text=README%20views) [![Git clones](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fflynbird-cyber%2FRestore%2Fmain%2F.github%2Ftraffic%2Fclones.json&query=%24.message&label=Git%20clones&color=blue)](https://github.com/flynbird-cyber/Restore/blob/main/.github/traffic/clones.json)
 
-**I need stars to develop better extensions. Please give this repository a star.**
+## Release Notice: VISUAL FINISHER for ComfyUI
 
-If you give it a star, the god of restoration will protect your system. On the other hand, if you don't, your system may be less likely to be restored.
+Thank you very much for your interest in this project and for utilizing the current restoration extension.
 
-Of course, I'm joking. Don't forget to give this repository a star.
+The free open-source **Standard Edition** of **VISUAL FINISHER for ComfyUI**, a dedicated post-processing and visual inspection extension, is complete, and the release files are now being uploaded. In direct response to feedback from Reddit users on my threads ([u/FOR_000](https://www.reddit.com/user/FOR_000/)), the gallery capacity has been expanded from 2,000 to **20,000 saved images**.
 
-**Watch the demonstration video below.**
+In addition to gallery restoration and post-processing, the Standard Edition now lets you generate images directly from the Visual Finisher panel: single runs, or batches with **Batch Count** and **Batch Size**, using the extensions connected to your workflow. Building this feature took additional time, and I sincerely appreciate your patience and understanding.
+
+* **Scheduled opening:** December 3, 2026, 23:00 – December 4, 03:00 KST (December 3, 14:00 – 18:00 UTC / 6:00 – 10:00 AM PST)
+* **Download:** Only from the [Visual Finisher GitHub repository](https://github.com/flynbird-cyber/Visual-Finisher)
+
+### Standard Edition (Free and Open Source)
+* **High-Capacity Gallery Restoration:** Restore up to **20,000 saved images** into the gallery in one click via direct local output folder scanning, supporting smooth browsing during extended continuous generation sessions.
+* **Image Generation from the Panel:** Generate images directly from the Visual Finisher panel, as a single run or in batches with **Batch Count** and **Batch Size**, using the extensions connected to your workflow.
+* **Intuitive Post-Processing & Visual Inspection:** Provides one-click post-processing for a selected image, before-and-after comparison, and zoom inspection directly within your workflow.
+* **Seamless State Preservation:** Retains your last viewed page and selected image when returning to the **Image Gallery** tab in Visual Finisher.
+
+### Enterprise & Research Edition (Design Stage)
+A separate edition for organizations that manage large image collections. It is not a scaled-up Standard Edition: it is a separate architecture, designed from the ground up for finding and reviewing the results you need across very large image archives. The design target is to manage records for up to **20 billion images**. It is not included in the Standard Edition. For deployment and technical consulting inquiries, contact `for999dev@gmail.com`.
+
+### Release Schedule & Repository Guidance
+* **Availability & Download Location** — The Standard Edition will be available only from the [Visual Finisher GitHub repository](https://github.com/flynbird-cyber/Visual-Finisher). Installation instructions will be available there at release.
+* **Developer & Community Updates:** [u/FOR_000 on Reddit](https://www.reddit.com/user/FOR_000/)
+* **Enterprise, Research & Consulting Inquiries** — For deployment and technical consulting inquiries, contact `for999dev@gmail.com`.
+
+I sincerely appreciate your patience and support. The release announcement and download link will be updated directly in this README—please check this page for the latest updates.
+
+### Release Build Preview (v2.05)
+
+![Visual Finisher panel with 385 restored images, batch generation settings, and post-processing controls](https://github.com/user-attachments/assets/46ca25fd-eb2c-4288-9eee-a839a54fa015)
+
+*The Visual Finisher panel in the release build (`v2.05`): 385 saved images restored in one click, with batch generation and post-processing controls in one place.*
+
+**Watch the demo (24 seconds, MP4):** restore the gallery, post-process a selected image, and compare before and after.
+
+https://github.com/user-attachments/assets/5589fc06-82ba-49ed-aa74-67aaec8acc5b
+
+![Generating a batch of images from the Visual Finisher panel](https://github.com/user-attachments/assets/e197e136-3843-4a33-ae50-c1cb5c22b7a5)
+
+*Generate images directly from the panel with **Batch Count** and **Batch Size**.*
+
+![Live ADetailer face preview and progress bars during post-processing](https://github.com/user-attachments/assets/145935a4-7499-4286-bf65-f8d4f9fb882a)
+
+*Watch ADetailer refine the face in a live preview while the selected image is post-processed.*
+
+![Finish Selected Image button in the ComfyUI selection toolbox above the Save Image node](https://github.com/user-attachments/assets/add6bef5-93f9-47a0-b2be-4f3d065e9ad2)
+
+*Select an image in the Save Image node and click **✦ Finish Selected Image**, right on the ComfyUI canvas.*
 
 ---
 
@@ -19,6 +62,10 @@ A txt2img gallery restoration extension for AUTOMATIC1111 Stable Diffusion WebUI
 ## Demo
 
 Restore 100 saved PNG images, select an image, and continue processing with Hires. fix and ADetailer.
+
+Legend says that if you click the Star button, the God of Restoration will bless your workflow and keep your gallery safe. (Of course, that's just a joke!)
+
+Check out the Restore demo below.
 
 https://github.com/user-attachments/assets/8f29bc15-23d5-4b40-ad38-addeec152114
 
@@ -61,6 +108,7 @@ Restore loads saved PNG images and their embedded generation information directl
 4. Set the number of images to restore under **Last N images**.
    - Range: 1–2,000
    - Default: 1,000
+   - Restore first selects up to N of the most recently modified PNG files. It skips files without embedded generation parameters, so the restored count can be lower than N.
 5. Click **Restore PNGs to txt2img gallery**.
 6. Select an image in the restored gallery and continue processing.
 

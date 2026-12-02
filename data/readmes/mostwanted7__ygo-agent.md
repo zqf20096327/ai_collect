@@ -6,7 +6,7 @@
 Play against it, watch AI decks face each other, or get advice while you play. A local browser app shows the board,
 each decision, and the model's explanation and plan.
 
-**[v0.1.0-beta.2](https://github.com/mostwanted7/ygo-agent/releases/tag/v0.1.0-beta.2) · Linux · Open source (AGPL-3.0-or-later).**
+**[v0.1.0-beta.4](https://github.com/mostwanted7/ygo-agent/releases/tag/v0.1.0-beta.4) · Linux · Open source (AGPL-3.0-or-later).**
 See the [changelog](CHANGELOG.md) for changes.
 
 ![The web panel: a live duel with the agent's decisions, explanations and plan](docs/img/demo.gif)
@@ -46,7 +46,8 @@ edopro_dir = "/path/to/ProjectIgnis"
 Select your deck and ready up. Enter the address directly rather than relying on LAN discovery.
 
 Seven deck profiles are included: **Saffira, Blackwing, Geargia, Chain Beat, Domain Monarchs, Galaxy-Eyes and Rose
-Garden**. Use **Decks → New deck** to prepare your own `.ydk` deck.
+Garden**. Use **Decks → New deck** to prepare your own `.ydk` deck. Any other deck in EDOPro's deck folder can be
+played untrained: pick it under **Untrained** in a deck list, and the agent works the deck out from its card texts.
 
 **Current supported focus: pre-Pendulum play (MR2-era mechanics).** The browser board has no complete Pendulum-zone layout;
 Pendulum and Link formats are outside the supported UI scope. The engine currently defaults to **Master Rule 3**,
@@ -65,12 +66,10 @@ Hosted models use your provider's subscription allowance or API billing; local m
 | **Self-play** | Run AI vs AI or AI vs WindBot games; watch live or run batches with fixed seeds. |
 | **Teach** | Watch the agent play a deck and explain its decisions. |
 | **Coach** | Make your own moves in EDOPro while the agent advises and reviews the game. |
-| **Solo** | Duel yourself from two EDOPro windows, no AI: practise lines, stack opening hands, pick who goes first. |
 | **Train / Learn** | Build a deck playbook, practise it, then incorporate feedback from your games. |
 | **Benchmark / Test** | Compare models, replay decisions, and check saved regression cases. |
 
-Play, self-play, teaching, coaching, solo duels and deck training are available through the [web app](docs/web.md) and
-terminal
+Play, self-play, teaching, coaching and deck training are available through the [web app](docs/web.md) and terminal
 commands; benchmarking, decision replay and regression tests use the terminal. Every game saves readable logs,
 model prompts and replies, statistics, and an EDOPro replay under `games/`.
 
@@ -143,7 +142,8 @@ for extending support.
 .venv/bin/python -m pytest
 ```
 
-Tests make no real model calls unless explicitly enabled. Integration checks skip when their external tools are
+The tests run in parallel, one worker per CPU (pytest-xdist; `-n 0` runs them in one process). They make no real
+model calls unless explicitly enabled. Integration checks skip when their external tools are
 unavailable. For the implementation, read the [architecture](docs/architecture.md) and
 [decision protocol](docs/decision-protocol.md); for coaching, see the [coach guide](docs/coach.md).
 

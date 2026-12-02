@@ -64,7 +64,7 @@ Its UI is in Chinese for now. Install: Settings → Panels → install from GitH
 
 **agents**
 
-- **beyond Claude and Codex** — several accounts side by side, any ACP agent, and a built-in Gerdr Agent for GPT / DeepSeek APIs.
+- **beyond Claude and Codex** — several accounts side by side, any ACP agent (Gemini CLI `gemini --acp`, Antigravity CLI `agy acp`, opencode, pi), and a built-in Gerdr Agent for GPT / DeepSeek APIs.
 - **background work in view** — running commands and subagents: stop them, read their full transcripts.
 
 **workspace**
@@ -125,3 +125,7 @@ gerdr --open      # start the server and open it in the browser
 - [Configuration](docs/guide/config.md) — environment variables, security
 - [HTTP API](docs/API.md) — scripting sessions and approvals
 - [Building and developing](docs/guide/development.md) — from source, tests, architecture
+
+## community
+
+- [LINUX DO](https://linux.do) — a Chinese developer community where Gerdr is discussed

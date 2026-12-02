@@ -11,7 +11,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
-![Tests](https://img.shields.io/badge/tests-36%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-52%20passing-brightgreen)
 ![Coverage](https://img.shields.io/badge/coverage-92%25%20lines-brightgreen)
 
 [**Documentation site**](https://shahvatsalofficial.github.io/archsutra-ai/) &middot; [**Get started in 5 minutes**](docs/guides/getting-started.md) &middot; [Real-world scenarios](docs/guides/real-world-scenarios.md) &middot; [Cheat sheet](docs/guides/cheat-sheet.md) &middot; [Handbook](docs/handbook/README.md) &middot; [Trust register](docs/handbook/13-trust-and-assurance.md)
@@ -82,18 +82,18 @@ Requires Node.js 20+.
 
 ```bash
 # Windows and npm: this version installs a command named archsutra-ai.
-npx --yes archsutra-ai@0.1.3 audit . --output docs/architecture
+npx --yes archsutra-ai@0.2.1 audit . --output docs/architecture
 # open docs/architecture/index.html
 
 # or from git (default branch has the same bin; the v0.1.2 tag does not):
 npx github:shahvatsalofficial/archsutra-ai audit . --output docs/architecture
 
 # install the skills into your project for your AI IDE (preview first)
-npx --yes archsutra-ai@0.1.3 install --host claude --target . --dry-run
-npx --yes archsutra-ai@0.1.3 install --host claude --target .
+npx --yes archsutra-ai@0.2.1 install --host claude --target . --dry-run
+npx --yes archsutra-ai@0.2.1 install --host claude --target .
 ```
 
-For anything beyond a first try, **pin a version** so the code cannot change under you. On npm, including Windows: `npx --yes archsutra-ai@0.1.3 audit . --output docs/architecture`. The git tag `v0.1.2` is the attested GitHub release, but that tarball's bin is only `archsutra`, so `npx archsutra-ai` against `v0.1.2` fails on Windows. There is no `v0.1.3` git tag, and the npm `0.1.3` tarball was not built by Actions (no npm provenance). Details: [supply chain](docs/handbook/15-supply-chain-and-release.md). Install **one** host per project; several hosts read the same skill folders.
+For anything beyond a first try, **pin a version** so the code cannot change under you. On npm, including Windows: `npx --yes archsutra-ai@0.2.1 audit . --output docs/architecture`. A full commit SHA is the tightest pin: `npx github:shahvatsalofficial/archsutra-ai#<40-char sha> audit .`.
 
 Without `--output`, `audit` and `map` print one format to the terminal (`--format md` or `--format html`) and write nothing. With `--output`, every report is written as both a Markdown file and an HTML page.
 
@@ -109,7 +109,7 @@ Then ask your assistant:
 |---|---|---|
 | Architecture audit: severity, confidence, `file:line` evidence | `archsutra audit` + `architecture-audit` skill | CLI no; skill yes (your IDE) |
 | Reverse-engineer modules, dependencies, import cycles | `archsutra map` | No |
-| Secrets, injection, TLS, container, IaC, supply-chain checks (redacted) | `archsutra audit` (19 rules) | No |
+| Secrets, injection, TLS, container, IaC, supply-chain checks (redacted) | `archsutra audit` (30 rules) | No |
 | C4-style context and module diagrams (Mermaid) | `archsutra export` | No |
 | SARIF 2.1.0 for GitHub code scanning | `archsutra export` | No |
 | Greenfield design, options, ADRs, roadmap | `architecture-design` skill | Yes (your IDE) |
@@ -142,7 +142,7 @@ We published the 50% baseline, fixed the false positives it exposed (each has a 
 
 | Evidence | Result |
 |---|---|
-| Automated tests (`npm test`) | **36 passed, 0 failed** ([output](docs/proof/test-results.txt)) |
+| Automated tests (`npm test`) | **52 passed, 0 failed** on 2026-12-01, Node v24.15.0, Windows 11 ([output](docs/proof/test-results.txt)) |
 | Test coverage | 92% lines, 81% branches, 91% functions ([report](docs/proof/coverage.txt)) |
 | CI matrix | Ubuntu and Windows x Node 20, 22, 24 plus Ubuntu on the newest Node ([Actions](https://github.com/shahvatsalofficial/archsutra-ai/actions)). macOS is not in CI: GitHub cancelled those jobs before a runner started, and there is no Mac available to re-check them |
 | Robustness | ReDoS guard, hostile file names, binary files, path traversal, symlinks, byte and file budgets, all tested |
@@ -175,7 +175,7 @@ Scorecard: Security weak, Maintainability adequate; Reliability, Performance,
 Scalability, Data integrity, Cost: not assessed (needs runtime evidence)
 ```
 
-Every report comes in **HTML and Markdown**: open [`index.html`](examples/brownfield-monolith/sample-output/index.html) (readable web pages: [audit](examples/brownfield-monolith/sample-output/audit-report.html), [current state](examples/brownfield-monolith/sample-output/current-state.html)) or use the Markdown files in pull requests. Also generated: [`findings.json`](examples/brownfield-monolith/sample-output/findings.json) (schema v1.0.0) and [`findings.sarif`](examples/brownfield-monolith/sample-output/findings.sarif). Terminal only, no files: `archsutra audit . --format html`.
+Every report comes in **HTML and Markdown**: open [`index.html`](examples/brownfield-monolith/sample-output/index.html) (readable web pages: [audit](examples/brownfield-monolith/sample-output/audit-report.html), [current state](examples/brownfield-monolith/sample-output/current-state.html)) or use the Markdown files in pull requests. Also generated: [`findings.json`](examples/brownfield-monolith/sample-output/findings.json) (schema v1.1.0) and [`findings.sarif`](examples/brownfield-monolith/sample-output/findings.sarif). Terminal only, no files: `archsutra audit . --format html`.
 
 Every finding carries: stable ID, severity, confidence, evidence (`observed` / `inferred` / `unknown`), impact, why it matters, fix, verification, acceptance criteria, owner type, effort, caveats and references. Schema: [`schemas/findings.schema.json`](schemas/findings.schema.json).
 
@@ -229,10 +229,44 @@ Exit codes: `0` ok, `1` findings at or above `--fail-on` / install conflict / fa
 
 `design`, `review`, `threat-model`, `modernize`, `cost`, `compare`, and `drift` run offline. They write evidence starters. Sections a parser cannot decide stay marked `unknown`. The IDE skill fills those. No model API is called. `compare` diffs two ArchSutra findings files. Semgrep overlap is `node scripts/compare.mjs` and is not run by the CLI. Full reference: [CLI reference](docs/handbook/06-cli-reference.md). Rule list: [rule catalog](docs/handbook/12-rule-catalog.md).
 
+## Use it as an MCP server
+
+> Needs `0.2.0` or newer. The `mcp` command in `0.1.5` does not answer standard MCP clients.
+
+```json
+{ "mcpServers": { "archsutra": { "command": "npx", "args": ["--yes", "archsutra-ai@latest", "mcp", "--root", "."] } } }
+```
+
+Tools: `archsutra_audit`, `archsutra_map`, `archsutra_drift`. All read-only. The server refuses any path outside `--root`, including through symlinks.
+
+## Safe by default
+
+- Report commands never overwrite a file ArchSutra did not create. They stop with exit code 2; `--force` backs the original up to `.archsutra/backup/` first.
+- A missing path or a mistyped option exits 2. Add `--strict` in CI so an empty or cut-short scan exits 6.
+- The overview file is now `overview.md` (it was `README.md`).
+
+## Gate only new problems
+
+```bash
+archsutra baseline create                       # once, commit the file
+archsutra audit . --fail-on-new --fail-on high --strict
+```
+
+Also new: `--history` (secrets in git history), `--include`, `--exclude`, `.archsutraignore`, `--no-score`, `suppressions`. See the [CLI reference](docs/handbook/06-cli-reference.md) and the [MCP guide](docs/guides/mcp-server.md).
+
+| Exit code | Meaning |
+|---|---|
+| 0 | ok |
+| 1 | findings at or above `--fail-on`, or install and doctor problems |
+| 2 | usage error, path not found, or refusing to overwrite your file |
+| 4 | verify failed |
+| 5 | internal error |
+| 6 | incomplete scan with `--strict` |
+
 ## Use it in CI
 
 ```yaml
-- run: npx --yes archsutra-ai@0.1.3 audit . --fail-on high
+- run: npx --yes archsutra-ai@0.2.1 audit . --fail-on high
 ```
 
 Upload SARIF to GitHub code scanning: see the [user guide](docs/handbook/05-user-guide.md). Start with `--fail-on critical` on an existing codebase and tighten later; roughly half of valid findings need no action.
@@ -273,10 +307,10 @@ When you use the skills, **your AI IDE's model provider** processes your prompts
 ## Limitations
 
 - Static, heuristic rules: expect false positives and false negatives; every finding lists caveats, and about half of valid findings are not worth acting on.
-- Import graph covers JS/TS and Python. Other languages are detected but not graphed.
+- Import graph covers JS/TS and Python, and matches import suffixes for Go, Java, Kotlin, C# and Rust. PHP, Ruby, Swift and Dart are detected and not graphed.
 - Reliability, performance, scalability, data integrity and cost are `not assessed` without runtime evidence.
 - Adapters are not yet verified in live hosts.
-- npm package `archsutra-ai` is published (`0.1.2` and `0.1.3`). `0.1.3` adds the `archsutra-ai` command name for Windows. It has no git tag and no npm provenance. The name `archsutra` (no `-ai`) was still unclaimed on 2026-11-06. Do not publish the stub in the parent folder.
+- npm package `archsutra-ai` is published (latest `0.2.1`). The name `archsutra` (no `-ai`) is a different matter; always use `archsutra-ai`.
 
 ## FAQ
 
@@ -301,11 +335,11 @@ More: [glossary and FAQ](docs/handbook/11-glossary-and-faq.md).
 - [ ] Live smoke tests per AI IDE ([protocol](docs/compatibility/smoke-tests/README.md))
 - [ ] First run of the tool comparison workflow, results reviewed and published
 - [ ] Larger, multi-labeler evaluation corpus and a recall estimate
-- [ ] More analyzers: Java/Kotlin, C#, Go, Rust import graphs
-- [ ] Suppression/baseline file for accepted findings
+- [x] Import-suffix graph for Go, Java, Kotlin, C#, and Rust. Still open: PHP, Ruby, Swift, Dart, path aliases, dynamic import, dependency injection
+- [x] Suppression file and baseline gate (`.archsutra/suppress.json`, `baseline create`, `audit --fail-on-new`)
 - [ ] Independent security review; trademark clearance; legal review
 - [ ] Optional local-model and bring-your-own-key server mode, strictly opt-in
-- [x] npm package `archsutra-ai` published (`0.1.2`, `0.1.3`) — laptop publish, no provenance, no `v0.1.3` tag
+- [x] npm package `archsutra-ai` published (latest `0.2.1`)
 - [ ] npm publish from GitHub Actions with provenance, one digest shared with the GitHub release (`v0.1.5`; `0.1.3` and `0.1.4` cannot be replaced)
 
 Full plan with acceptance tests: [roadmap](docs/handbook/09-compatibility-and-roadmap.md). Starter tasks: [good first issues](docs/community/good-first-issues.md).

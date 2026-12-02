@@ -9,7 +9,7 @@ Amaç, makaleleri tek tek yüklemek yerine Claude, ChatGPT ve benzeri yapay zek�
 ## Hukuk alanları
 
 <!-- TABLO-BASLA -->
-**649 yazı · 2.365.276 kelime · A4 düzeninde yaklaşık 4.731 sayfa · 26 hukuk alanı, yayım yılları 2015–2026**
+**650 yazı · 2.367.899 kelime · A4 düzeninde yaklaşık 4.736 sayfa · 26 hukuk alanı, yayım yılları 2015–2026**
 
 | Üst grup | Hukuk alanı | Yazı | Derleme |
 |---|---|---:|---|
@@ -30,7 +30,7 @@ Amaç, makaleleri tek tek yüklemek yerine Claude, ChatGPT ve benzeri yapay zek�
 | Özel Hukuk | Aile ve Kişiler Hukuku | 23 | [16-aile-ve-kisiler-hukuku.md](derlemeler/alanlar/16-aile-ve-kisiler-hukuku.md) |
 | Özel Hukuk | Miras Hukuku | 24 | [17-miras-hukuku.md](derlemeler/alanlar/17-miras-hukuku.md) |
 | Özel Hukuk | Eşya ve Gayrimenkul Hukuku | 21 | [18-esya-ve-gayrimenkul-hukuku.md](derlemeler/alanlar/18-esya-ve-gayrimenkul-hukuku.md) |
-| Özel Hukuk | Borçlar ve Tazminat Hukuku | 38 | [19-borclar-ve-tazminat-hukuku.md](derlemeler/alanlar/19-borclar-ve-tazminat-hukuku.md) |
+| Özel Hukuk | Borçlar ve Tazminat Hukuku | 39 | [19-borclar-ve-tazminat-hukuku.md](derlemeler/alanlar/19-borclar-ve-tazminat-hukuku.md) |
 | Özel Hukuk | İş ve Sosyal Güvenlik Hukuku | 10 | [20-is-ve-sosyal-guvenlik-hukuku.md](derlemeler/alanlar/20-is-ve-sosyal-guvenlik-hukuku.md) |
 | Özel Hukuk | Ticaret ve Şirketler Hukuku | 2 | [21-ticaret-ve-sirketler-hukuku.md](derlemeler/alanlar/21-ticaret-ve-sirketler-hukuku.md) |
 | Usul ve İcra-İflas Hukuku | Medeni Usul Hukuku ve Arabuluculuk | 12 | [22-medeni-usul-ve-arabuluculuk.md](derlemeler/alanlar/22-medeni-usul-ve-arabuluculuk.md) |
@@ -39,9 +39,9 @@ Amaç, makaleleri tek tek yüklemek yerine Claude, ChatGPT ve benzeri yapay zek�
 | Kamu Hukuku ve İnsan Hakları | Anayasa Hukuku, Bireysel Başvuru ve AİHM | 17 | [25-anayasa-bireysel-basvuru-ve-aihm.md](derlemeler/alanlar/25-anayasa-bireysel-basvuru-ve-aihm.md) |
 | Uygulama Araçları | Dilekçe ve Form Örnekleri | 26 | [26-dilekce-ve-form-ornekleri.md](derlemeler/alanlar/26-dilekce-ve-form-ornekleri.md) |
 | Uygulama Araçları | Avukatlık ve Meslek Hukuku | 3 | [27-avukatlik-ve-meslek-hukuku.md](derlemeler/alanlar/27-avukatlik-ve-meslek-hukuku.md) |
-| | **Toplam** | **649** | [TUMU.md](derlemeler/TUMU.md) |
+| | **Toplam** | **650** | [TUMU.md](derlemeler/TUMU.md) |
 
-*Son güncelleme: 2026-11-01*
+*Son güncelleme: 2026-12-01*
 <!-- TABLO-BITIR -->
 
 Yazı başlıklarının alan bazında tam listesi için [ICINDEKILER.md](ICINDEKILER.md) dosyasına bakınız.

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![OneReality Logo](OneReality%20Logo%20Transparent.png)
+[![Demo](https://img.youtube.com/vi/IYc9knwBasI/maxresdefault.jpg)](https://youtu.be/IYc9knwBasI?si=1b_3JejPCreDSv_F)
 
 **An intelligent, expressive, and embodied AI desktop companion powered by Ollama, Dual Voice Synthesis (Fish Audio & GPT-SoVITS), and Unity.**
 

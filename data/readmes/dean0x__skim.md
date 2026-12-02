@@ -154,7 +154,7 @@ Its notes do not change files or the exit code. Fix broken markers by hand befor
 - **`--top N`** sets the row caps in the default, detail, insights, card and JSON views.
 - **`skim heatmap <file>...`** prints a "before you edit" card per file (at most 5): co-change partners with 3 or more shared commits (tests first), up to 3 fix commits from history (at most 5 at any `--top`), and owners when the file has 2 or more authors. `--insights <file>` prints the same card. The card comes from the git repository that holds the file, also when the current folder is in another repository or in none. Files from two repositories in one call exit 1.
 - **Noise rules:** fix risk and bus factor need 5 commits of a file, coupling needs 3 shared commits, modules need 5 commits; a fix-risk row needs the lower bound of its fix rate above the repository base rate; bus factor needs 2 or more authors in the window. Modules come from tracked `Cargo.toml` and `package.json` folders, else the top folder
-- **Default excludes:** lock files, build output, logs, vendored code, and at any depth `CHANGELOG.md`, `*.snap`, `snapshots/`, `*.pb.go`, `*_pb2.py` and `generated/` folders (`--no-exclude` keeps them; a file marked "generated" only in a header line stays in)
+- **Default excludes:** lock files, build output, logs, vendored code, and at any depth `CHANGELOG.md`, `*.snap`, `snapshots/`, `*.pb.go`, `*_pb2.py` and `generated/` folders (`--no-exclude` keeps them; a file named on the command line gets its card; a file marked "generated" only in a header line stays in)
 - **Non-code paths:** Doc files stay out of hotspots, fix risk and insights. This rule also applies to files under `docs`, `doc`, `.github`, `.devflow`, `tests` and `test` at the repository root. These folders also stay out of modules. The `N more` line counts what skim leaves out. `--include-docs` keeps these paths. `--diff`, file arguments and a `--path` that is a non-code folder bypass this filter.
 - **Fix commits:** a commit counts as a fix only when its subject says so: a `[fix]` tag, a `fix:` or `fix(scope):` type (also `bug`, `hotfix`, `patch`, `revert`), or one of these words first in the subject (`Revert "..."`). A word inside a description does not count.
 - `--insights` gives the top 20 CRITICAL/WARNING findings, ranked by severity, score, support and path, then one `N more (raise --top)` line
@@ -244,7 +244,7 @@ skim loses in these cells: lookup right answers in the trial (9 against 10 for a
 - `SKIM_PASSTHROUGH=1` substitutes the identity pipeline, so no proxy-side compression is applied (the proxy builds its own pipeline and does not go through the subcommand passthrough gate, whose exceptions are listed under **Common options** below); `--port` / `--bind` configure the listener
 
 ### Intelligence
-- `skim discover` scans agent session history for optimization opportunities
+- `skim discover` measures possible token savings from stored Read and Bash results. The default report shows command labels, not command text or file paths.
 - `skim learn` detects CLI error-retry patterns and generates correction rules
 - Output guardrail ensures compressed output is never larger than the original
 
@@ -701,8 +701,8 @@ skim file.ts --no-cache     # Disable for one run
 ```
 
 **How it works:**
-- Cache key: SHA256(file path + mtime + mode)
-- Automatic invalidation when files change
+- Cache key: SHA-256 of the canonical path, source digest, mode, options, and schema version
+- A change to the file bytes selects a different cache entry.
 - Platform-specific cache directory
 
 **When to disable caching:**
@@ -728,15 +728,24 @@ Uses OpenAI's tiktoken (cl100k_base for GPT-3.5/GPT-4). Output to stderr for cle
 
 ## Analytics
 
-Skim automatically tracks token savings from every invocation in a local SQLite database (`~/.cache/skim/analytics.db`). View your savings with the `stats` subcommand:
+Skim records token counts in a local SQLite database. The default `skim stats` view is a net ledger of 30 lines or fewer. It shows tokens saved and lost, expansions, and passthrough rows.
 
 ```bash
-skim stats                       # All-time dashboard (cost estimates always shown)
+skim stats                       # All-time net ledger
 skim stats --since 7d            # Last 7 days
-skim stats --format json         # Machine-readable output
-skim stats --verbose             # Include parse quality details
-skim stats --clear               # Reset analytics data
+skim stats --detail command      # Up to 25 command rows
+skim stats --format json         # One line with version: 1
+skim stats --verbose             # Add the earlier dashboard sections
+skim stats --clear               # Delete all analytics data
 ```
+
+Do not use `--clear` with `--since`, `--detail` or `--format`.
+
+Use `--detail command`, `--detail project` or `--detail session` to show up to 25 rows in that section. The JSON output adds `ledger` and `counts` and omits `by_original_cmd`. The ledger also shows the token size of the built-in guidance and an estimate across recorded sessions.
+
+The ledger counts a `head`-style or `tail`-style read against the requested lines. This applies to `--mode=full` with `--max-lines` or `--last-lines` and no `--tokens` budget. Older full-mode rows without a known basis do not count toward the net. `--show-stats` still uses the whole input.
+
+`skim stats` opens the database read-only. It creates no file and deletes no row. Only `skim stats --clear` writes to the database. Stats shows the empty ledger if the database is absent, has zero bytes and no sidecars, or has a WAL file but no SHM file at open time. If a closed WAL snapshot changes, stats retries the read. If all attempts fail, stats exits 1 with one error line, as it does for a database that stays locked. An unknown flag or invalid value exits 1 with a usage line on stderr.
 
 **Environment variables:**
 
@@ -748,7 +757,7 @@ skim stats --clear               # Reset analytics data
 | `SKIM_ANALYTICS_DB` | Override analytics database path |
 | `SKIM_DEPTH` | Set by skim. Do not set it yourself. It counts the skim processes in one chain of starts. When the count is more than 32, skim prints one error line and exits with status 126 |
 
-Analytics recording is fire-and-forget (non-blocking) and does not affect command performance. Data is automatically pruned after 90 days.
+Skim records analytics in the background. The recorder checks for rows older than 90 days and deletes them at most once per day.
 
 ## Security
 
@@ -836,7 +845,7 @@ cargo bench
 
 ## Project Status
 
-**Current**: v3.3.0 — Stable
+**Current**: v3.5.0 — Stable
 
 ✅ **Core — Code Reading (18 languages):**
 - TypeScript/JavaScript/Python/Rust/Go/Java/C/C++/C#/Ruby/SQL/Kotlin/Swift/Bash/Markdown/JSON/YAML/TOML
@@ -866,8 +875,8 @@ cargo bench
 
 ✅ **Analytics & Intelligence:**
 - `skim heatmap` — git history risk analysis: a short ranked view, `--detail` sections, per-file cards and a token-bounded `--map`
-- `skim stats` — persistent SQLite dashboard with cost estimation
-- `skim discover` — missed optimization finder across agent sessions
+- `skim stats` — net token ledger of 30 lines or fewer, with detail views, JSON and cost estimates
+- `skim discover` — measured token savings from session results. Only `--detail files` shows Read paths, and only `--debug` shows session paths on stderr.
 - `skim learn` — CLI error pattern detection and correction rules
 
 ✅ **Distribution:**

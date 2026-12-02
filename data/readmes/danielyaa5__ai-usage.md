@@ -149,3 +149,13 @@ passes, so the dashboard doesn't keep showing a window that is over.
 ## License
 
 [MIT](LICENSE)
+
+Off-host telemetry is optional. The default OTLP receiver remains on loopback. An explicit
+`--otlp-host` private address also keeps local exporters reachable on loopback; it requires
+`--otlp-token-file` pointing to an owner-only file (`chmod 600`) containing a random 32–512 character
+bearer token. Configure remote exporters to send `Authorization: Bearer <token>` over a trusted
+private connection such as Tailscale; this receiver does not terminate TLS. Do not publish the
+listener or token. A specific bind address must be available at startup or startup fails. Local exporters need no token. The installer forwards only the token-file path.
+
+API-equivalent estimates use the event date for published Gemini price changes. Since the provider
+does not specify a cutoff timezone, dated estimates use midnight UTC. No database migration changes existing stored values; costs reported directly by providers retain precedence.

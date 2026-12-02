@@ -58,12 +58,15 @@ What the loop gives you, each a few lines away:
 - [**Tools**](https://cymoo.github.io/lovia/tools/) from typed functions, run
   concurrently, and [**structured output**](https://cymoo.github.io/lovia/structured-output/)
   validated into Pydantic models.
-- [**Multi-agent**](https://cymoo.github.io/lovia/multi-agent/) by handoff,
-  agent-as-tool, or background subagents that report back.
+- [**Multi-agent**](https://cymoo.github.io/lovia/multi-agent/) by
+  agent-as-tool, or background subagents that report back and take
+  follow-ups — fresh, or forked from the conversation so far, on a model
+  picked per task.
 - [**Approvals**](https://cymoo.github.io/lovia/tools/#tool-approval) for
   sensitive tools: answer from any UI, or suspend the run until someone does.
 - [**Sessions and checkpoints**](https://cymoo.github.io/lovia/sessions-and-checkpoints/):
-  conversations persist, and a crashed run resumes where it stopped.
+  conversations persist, and a crashed run resumes where it stopped, without
+  repeating a call that may already have run unless its tool is idempotent.
 - [**Context compaction**](https://cymoo.github.io/lovia/context/) that never
   rewrites the transcript and keeps provider prompt caches warm.
 - [**A workspace**](https://cymoo.github.io/lovia/workspace/): file and shell
@@ -99,7 +102,9 @@ still running in the background: two tasks and two commands.*
 
 - **It works in your folders.** It reads and edits files, runs commands,
   searches the web, keeps a plan, and hands independent work to background
-  subagents.
+  subagents. When a subagent reports or a background command exits, the chat
+  picks the work up again on its own. `/goal` holds it to a goal until that
+  is met.
 - **Many projects at once.** Chats are grouped by workspace. Each has its own
   folder, model and permission mode — on this machine, an SSH host, or in a
   container.

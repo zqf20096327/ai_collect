@@ -224,6 +224,39 @@ pwsh -File tools\verify_packaged.ps1 -SkipBuild   # 用现有 dist\ 验证
 打包出来的 exe 需要能在旁边找到 `assets/`。找不到时会回退到开发目录
 （见 `config.py` 的 `ASSETS_FALLBACK`）。
 
+### 给 exe 签名
+
+APP 备案要登记证书的公钥和签名 MD5，所以**发出去的 exe 必须先用同一张证书签名**，
+否则备案里写的身份和实际文件对不上。
+
+PyInstaller 在 Windows 上不做代码签名（`codesign_identity` 只有 macOS 语义），
+签名是打包之后的独立一步：
+
+```powershell
+$env:MIMO_CERT_PASSWORD = "证书密码"
+python tools\sign.py
+```
+
+证书在 `logs/mimo-codesign.pfx`（含私钥，`logs/` 被 gitignore，**不进版本库**）。
+换机器要自己把 `.pfx` 放回去，丢了就换不了证书——换证书意味着备案里登记的
+公钥和 MD5 全部要改。
+
+`--verify` 可以只验证不签：
+
+```powershell
+python tools\sign.py --verify
+```
+
+⚠ **这是自签名证书**，不被 Windows 信任链接受：
+
+- `Get-AuthenticodeSignature` 返回 `UnknownError`
+- SmartScreen 仍然提示「Windows 已保护你的电脑」
+- 它的作用是让备案系统核对身份，不是让系统信任它
+
+签名会改变 exe 的哈希，所以**每次重签都要更新 Release 里的 SHA-256**。
+另外 `tools/sign.py` 的验证走 `signtool verify` 而不是 `Get-AuthenticodeSignature`：
+后者在 Python 起的 powershell 子进程里加载模块会失败（`PSModulePath` 不完整）。
+
 ---
 
 ## 怎么用

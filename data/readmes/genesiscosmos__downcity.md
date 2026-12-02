@@ -64,7 +64,7 @@ npm install -g downcity
 pnpm add -g downcity
 ```
 
-Install Node.js and npm (or pnpm) first. The package exposes `downcity` (alias `city`) and the Downtown server manager, `downtown` (alias `town`). `town` and `downtown` share the same entry point; `town deploy` is equivalent to `downtown deploy`:
+Install Node.js 24.22.3 or later and npm (or pnpm) first. Use an LTS release. The package exposes `downcity` (alias `city`) and the Downtown server manager, `downtown` (alias `town`). `town` and `downtown` share the same entry point; `town deploy` is equivalent to `downtown deploy`:
 
 ```bash
 downcity --version
@@ -106,10 +106,10 @@ Workspace registration records the project path. Agent creation stores an indepe
 ```bash
 downcity on
 downcity status
-downcity agent chat repo-helper --workspace-path . --message "Summarize the repository structure"
+downcity agent chat repo-helper --type work --new-session --workspace-path . --message "Summarize the repository structure"
 ```
 
-Omit `--message` for an interactive conversation. Chat and Session execution require a running CLI or Desktop City host. With no host running, configuration and history commands remain available.
+For interactive use, run `city` or `city agent`: select an Agent, choose Chat for everyday conversation or Work for a project, then select a Session or create one. Work first asks you to select a Workspace. Chat uses the Agent's private `agent-main` Workspace. To start Chat directly, use `downcity agent chat repo-helper --type chat --new-session`. Chat and Session execution require a running CLI or Desktop City host. With no host running, configuration and history commands remain available.
 
 Use `downcity on --foreground` to run in the current terminal, or `downcity off` to stop the CLI host.
 
@@ -237,7 +237,7 @@ The `templates/*` projects are convenient developer starters and showcases. The 
 
 ## Local Development
 
-For a standalone clone of this public repository, use Node.js and pnpm `10.22.0` (declared in `package.json`). Install dependencies at the repository root:
+For a standalone clone of this public repository, use Node.js and pnpm `10.34.9` (declared in `package.json`). Install dependencies at the repository root:
 
 ```bash
 pnpm install

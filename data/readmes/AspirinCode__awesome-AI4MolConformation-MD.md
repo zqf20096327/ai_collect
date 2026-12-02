@@ -659,7 +659,7 @@ Barnett, Simon, and John D. Chodera.
 * [AI<sup>2</sup>BMD](https://github.com/microsoft/AI2BMD) - AI-powered ab initio biomolecular dynamics simulation.  
 * [NeuralMD](https://github.com/chao1224/NeuralMD) - A Multi-Grained Symmetric Differential Equation Model for Learning Protein-Ligand Binding Dynamics.  
 * [TorchSim](https://github.com/Radical-AI/torch-sim) - A next-generation open-source atomistic simulation engine for the MLIP era.  
-
+* [DFTB+](https://github.com/dftbplus/dftbplus) - A software package for carrying out fast quantum mechanical atomistic calculations based on the Density Functional Tight Binding method.  
 
 
 
@@ -780,6 +780,15 @@ https://github.com/ipudu/awesome-molecular-dynamics
 
 
 
+
+* **Towards Atomistic Fidelity in Martini 3: A High-Resolution Protein Model** [2026]  
+Luís Borges-Araújo, Ilias Patmanidis, Valentina Corradi, Kasper B. Pedersen, Thaísa J. Uzan, Hanif M. Khan, Hafez Razmazma, Amita Rani Sahoo, Marc Gueroult, Thilo Duve, Luis F. Cofas-Vargas, F. Emil Thomasen, Fran Bačić Toplek, Christopher Brasnett, Satyajit Mayor, Melanie König, Tugba N. Ozturk, Fabian Grünewald, Solomon Aryee, Kai S. Stroh, Peter C. Kroon, Ana Borges-Araújo, Ayan Majumder, Sangram Prusty, Khaled Mehy-Dine, Sebastian Jimenez-Millan, Alex Peralvarez-Marin, Tatiana I. Morozova, Fabio Lolicato, Alexandre S. de Araujo, Matthieu Chavent, Marco Cecchini, Ivan R. Sasselli, Helgi I. Ingólfsson, Manuel N. Melo, John E. Straub, Matthias Buck, Sebastian Thallmair, Adolfo B. Poma, Phillip J. Stansfeld, Kresten Lindorff-Larsen, Siewert J. Marrink, D. Peter Tieleman, Paulo C. T. Souza.  
+[bioRxiv(2026)](https://doi.org/10.64898/2026.11.24.766588) | [code](https://github.com/Martini-Force-Field-Initiative/HighResolutionM3ProteinModel)  
+
+* **Guiding protein formulation development with transfer free energy-enhanced coarse-grained molecular dynamics** [2026]  
+Brandstetter, D., Svilenov, H. L., Menzen, T., & Arsiccio, A.  
+[Journal of Pharmaceutical Sciences(2026)](https://doi.org/10.1016/j.xphs.2026.104624)  
+
 * **Rapid Assessment of Protein Self-Association Using Coarse-Grained Molecular Dynamics in Implicit Solvent** [2026]  
 Andrea Arsiccio, Tim Menzen.  
 [J. Chem. Theory Comput.(2026)](https://doi.org/10.1021/acs.jctc.6c01941)  
@@ -887,6 +896,11 @@ Kevin V. Bigting, Shubhadeep Nag, Yaxin An.
 
 
 
+
+
+* **Scaling charge-aware machine learning molecular dynamics through memory-bounded GPU streaming** [2026]  
+Xiaoyun Yu, Yicheng Chen, Peichen Zhong.  
+[arXiv:2611.37665(2026)](https://doi.org/10.48550/arXiv.2611.37665) | [code](https://github.com/AM3GroupHub/ERStream)  
 
 * **ChatAtom: A Multi-Agent LLM System for Molecular Dynamics Simulation and Visualization** [2026]  
 Trupti Mohanty, Ming Du, Mitchell A. Wood, Brad L. Boyce, Remi Dingreville, Mathew J. Cherukara.  
@@ -1139,7 +1153,9 @@ Wang, Han, Linfeng Zhang, Jiequn Han, and E. Weinan.
 
 
 
-
+* **Equivariant Interatomic Potentials without Tensor Products** [2026]  
+Thiago Reschützegger, Sarp Aykent, Gabriel Jacob Perin, Bruno Henrique Nunes, Flaviu Cipcigan, Rodrigo Neumann Barros Ferreira, Mathias Steiner, Fabian L. Thiemann.  
+  [J. Chem. Theory Comput.(2026)](https://doi.org/10.1021/acs.jctc.6c00712)  
 
 * **Computing hydration free energies and crystalline solubility of drug-like molecules with MACE** [2026]  
 J. Harry Moore, Paul Mortenson, Davide Branduardi, Pavel Buslaev, Javier Antorán, Laurence Midgley, Nicholas J. Browning, Gábor Csányi.  
@@ -1495,35 +1511,4 @@ Adam Lahouari, Jutta Rogal, and Mark E. Tuckerman.
 
 * **Node-Equivariant Message Passing for Efficient and Accurate Machine Learning Interatomic Potentials** [2025]  
 Yaolong Zhang* and Hua Guo.  
-[Chem. Sci.(2025)](https://doi.org/10.1039/D5SC07248D) | [code](https://github.com/zhangylch/NEMP)  
-
-* **Enhanced Sampling for Efficient Learning of Coarse-Grained Machine Learning Potentials** [2025]  
-Weilong Chen, Franz Görlich, Paul Fuchs, and Julija Zavadlav.  
-[J. Chem. Theory Comput. (2025)](https://doi.org/10.1021/acs.jctc.5c01712) | [code](https://github.com/tummfm/biased-force-matching)  
-
-* **Benchmarking Universal Interatomic Potentials on Elemental Systems** [2025]  
-Hossein Tahmasbi, Andreas Knüpfer, Thomas D. Kühne, Hossein Mirhosseini.  
-[arXiv:2512.20230 (2025)](https://doi.org/10.48550/arXiv.2512.20230) | [code](https://codebase.helmholtz.cloud/casus-datalad/atomistic_foundation_model.datalad/project)  
-
-* **Machine learning interatomic potentials at the centennial crossroads of quantum mechanics** [2025]  
-Kalita, B., Gokcan, H. & Isayev, O.  
-[Nat Comput Sci 5, 1120–1132 (2025)](https://doi.org/10.1038/s43588-025-00930-6)  
-
-* **Evidential deep learning for interatomic potentials** [2025]  
-Dongjin Kim, Bingqing Cheng.  
-[Nat Commun (2025)](https://doi.org/10.1038/s41467-025-67663-y) | [code](https://github.com/xuhan323/eIP) | [Zenodo](https://doi.org/10.5281/zenodo.17730621)  
-
-* **Challenges and Opportunities of Machine Learning Interatomic Potentials in Heterogeneous Catalysis** [2025]  
-Loveday O, Kazmierczak K, López N.  
-[ChemRxiv. (2025)](https://doi.org/10.26434/chemrxiv-2025-vk805)  
-
-* **Long-range electrostatics for machine learning interatomic potentials is easier than we thought** [2025]  
-Dongjin Kim, Bingqing Cheng.  
-[arXiv:2512.18029 (2025)](https://doi.org/10.48550/arXiv.2512.18029) | [code](https://github.com/ChengUCB/les)  
-
-* **Thermal dynamics and coalescence of Au144(SR)60 clusters from a machine-learned potential** [2025]  
-Sabooni Asre Hazer, M., Malola, S. & Häkkinen, H.  
-[Nat Commun (2025)](https://doi.org/10.1038/s41467-025-67700-w) | [data](https://doi.org/10.23729/fd-a31ffb92-7fd0-33c0-bcd9-100d48367687)  
-
-* **Generalization of Long-Range Machine Learning Potentials in Complex Chemical Spaces** [2025]  
-Michal Sanocki, Julija 
+[Chem. Sci.(

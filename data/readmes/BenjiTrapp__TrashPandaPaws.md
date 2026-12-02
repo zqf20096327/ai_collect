@@ -9,7 +9,7 @@
   <a href="https://benjitrapp.github.io/trashpandapaws-network-implant/"><img src="https://img.shields.io/badge/write--up-the%20why%20behind%20it-ff8c00?logo=jekyll&logoColor=white" alt="Write-up"></a>
   <img src="https://img.shields.io/badge/platform-Raspberry%20Pi%204%20%7C%20CM4-c51a4a?logo=raspberrypi&logoColor=white" alt="Platform">
   <img src="https://img.shields.io/badge/OS-ParrotOS%20ARM64-00e5ff?logo=linux&logoColor=white" alt="OS">
-  <a href="docs/C2_DEMO.md"><img src="https://img.shields.io/badge/C2%20Demo-34%20stills%20%2B%202%20GIFs-blueviolet" alt="C2 Demo"></a>
+  <a href="docs/C2_DEMO.md"><img src="https://img.shields.io/badge/C2%20Demo-38%20stills%20%2B%202%20GIFs-blueviolet" alt="C2 Demo"></a>
   <img src="https://img.shields.io/badge/transport-HTTPS%20%7C%20DNS%20%7C%20SMB%20%7C%20QUIC%20%7C%20gsocket-blue" alt="Transports">
   <img src="https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen" alt="No Dependencies">
   <img src="https://img.shields.io/badge/license-use%20responsibly-red" alt="License">
@@ -53,7 +53,7 @@ or an HP network printer to blend into enterprise infrastructure.
 | **SMBLoot** | Pure-Python SMB2 browser for remote share enumeration, file read, and download — no impacket on target |
 | **Automated Attack** | Optional LLM agent mode inside the operator GUI: eight-phase campaigns, a gate where eight irreversible actions are refused outright and eleven are asked about every time, fail-closed scope, a provider chain so one dead key does not end a run, and a Markdown report with every finding's proof basis and every refusal |
 | **Two listening sockets** | The agent endpoint (`--port`, `8443`) and the operator interface (`--operator-port`, `8444`, loopback only) are separate sockets, and the server decides by the socket a request arrived on, not by its path — so a request arriving on the agent side **cannot** reach the interface or the `/api/*` routes. A valid operator token does not help it, and neither does anything else: it gets the same cover reply as an unrecognised request. The token is never served in the page either; the GUI asks for it once. See [`docs/REDIRECTOR.md`](docs/REDIRECTOR.md) for putting a redirector in front of it |
-| **What is still open** | A hardening pass closed most of what an audit of the C2 found. What it did not close is written down, grouped by consequence, in *Known limits* in [`docs/AGENT.md`](docs/AGENT.md#known-limits) — and for the seven of those the code can answer for, a test fails if one is fixed and its entry left in the list |
+| **What is still open** | A hardening pass closed most of what an audit of the C2 found. What it did not close is written down, grouped by consequence, in *Known limits* in [`docs/AGENT.md`](docs/AGENT.md#known-limits) — and for the four of those the code can answer for, a test fails if one is fixed and its entry left in the list |
 
 ## Architecture
 
@@ -457,7 +457,7 @@ graph TD
     NET --> RC["Layer 3: rc.local<br/>(60s delay)"]
     NET --> UDEV["Layer 4: udev<br/>on eth0 up<br/>(30s delay)"]
 
-    SVC --> PID{"PID Lock<br/>/tmp/.raccoon_beacon.pid"}
+    SVC --> PID{"PID Lock<br/>/run/raccoon-beacon.pid"}
     CRON --> PID
     RC --> PID
     UDEV --> PID
@@ -619,7 +619,7 @@ The beacon supports five C2 transport channels, all implemented in pure Python s
 
 **Four of the five are independent; DNS is not.** HTTPS, SMB, QUIC and gsocket each carry a registration, a check-in and a result, so a beacon configured with any one of them alone completes a full cycle. DNS carries tasking only: `_beacon_dns` queries a TXT record and decrypts the answer, but there is no `_send_result_dns` and no registration over DNS. A beacon that falls through to DNS alone will execute what it is given and report nothing. Use DNS alongside another channel, not instead of one.
 
-All five transports have a server counterpart. The team server answers HTTPS on its beacon socket; SMB, QUIC and DNS are answered by **listeners** — separate processes that terminate one protocol each and relay the encrypted payload to that same socket. gsocket is answered by a **carrier**: a `gs-netcat` beside the beacon socket that meets the implant's own on the Global Socket Relay Network, so that leg needs no address and no inbound port — at the price of traffic crossing a third party, which belongs in the rules of engagement and not in a config default. **None of them is given the encryption key**, which is what makes one safe to put on an exposed forwarding host. How to configure and run them, including the limits of each and what the relay costs, is [`docs/LISTENERS.md`](docs/LISTENERS.md); the design and the alternatives it rejected are [`docs/superpowers/specs/2026-11-07-c2-listeners-design.md`](docs/superpowers/specs/2026-11-07-c2-listeners-design.md). For what is still open elsewhere in the project, see *Known limits* in [`docs/AGENT.md`](docs/AGENT.md#known-limits), a section held by a test that fails if an entry is fixed and left in the list.
+All five transports have a server counterpart. **Four of them have listeners** — separate processes that terminate one protocol each and relay the encrypted payload to the team server's beacon socket. HTTPS is answered two ways: the team server terminates it itself on the socket `--port` names, and an `https` listener exists for when the port a beacon reaches should not be the port the team server binds — on a forwarding host, on 443, holding no key, answering the server's own cover reply to everything that is not a check-in. A listener can be created, started and stopped from the **listener console** in the interface, and one created there comes back serving after a restart. gsocket is answered by a **carrier**: a `gs-netcat` beside the beacon socket that meets the implant's own on the Global Socket Relay Network, so that leg needs no address and no inbound port — at the price of traffic crossing a third party, which belongs in the rules of engagement and not in a config default. **None of them is given the encryption key**, which is what makes one safe to put on an exposed forwarding host. How to configure and run them, including the limits of each and what the relay costs, is [`docs/LISTENERS.md`](docs/LISTENERS.md); the design and the alternatives it rejected are [`docs/superpowers/specs/2026-11-07-c2-listeners-design.md`](docs/superpowers/specs/2026-11-07-c2-listeners-design.md). For what is still open elsewhere in the project, see *Known limits* in [`docs/AGENT.md`](docs/AGENT.md#known-limits), a section held by a test that fails if an entry is fixed and left in the list.
 
 ```mermaid
 flowchart LR
@@ -913,7 +913,7 @@ says the tool is absent, and the CI job for that architecture goes red.
 
 </details>
 
-> **Full walkthrough:** [`docs/C2_DEMO.md`](docs/C2_DEMO.md) — 24 sections covering every feature, command reference, Mermaid diagrams, and a full attack flow sequence diagram.
+> **Full walkthrough:** [`docs/C2_DEMO.md`](docs/C2_DEMO.md) — 25 sections covering every feature, command reference, Mermaid diagrams, and a full attack flow sequence diagram.
 
 ### C2: Automated Attack (autonomous agent)
 
@@ -1247,3 +1247,41 @@ graph LR
 This tool is intended for use in **authorized red team engagements only**.
 Unauthorized use against networks you do not own or have explicit written
 permission to test is illegal. The authors assume no liability for misuse.
+
+### Licence
+
+This program is free software; you can redistribute it and/or modify it
+under the terms of the **GNU General Public License** as published by the
+Free Software Foundation; either **version 2** of the License, or (at your
+option) **any later version**. The full text is in
+[`LICENSE`](LICENSE), verbatim.
+
+This program is distributed in the hope that it will be useful, but
+**without any warranty**; without even the implied warranty of
+merchantability or fitness for a particular purpose. See the licence for
+details.
+
+**Why version 2 or later, and not something newer.** Of the eight lines in
+`software/requirements.txt` — the implant's whole Python surface — exactly
+one is copyleft: `scapy`, which is `GPL-2.0-only`, with no "or later"
+clause. The scout imports it to read EAPOL, DNS and TLS off the tapped
+port. GPL-2.0-only cannot be combined with GPLv3, AGPLv3 or Apache-2.0, so
+a newer licence here would let *us* distribute while leaving anyone who
+installs the implant's own requirements holding a combination they may not
+pass on. Version 2 or later is the one copyleft grant that does not lay
+that trap, and copyleft rather than MIT because a team server and an
+implant are exactly the artefact that otherwise reappears inside a closed
+commercial product.
+
+**What this covers, and what it does not.** The software under
+`software/`, `tools/`, `configs/`, `services/` and the documentation.
+`vendor/` is third-party code and keeps its own licence — `kicad-happy` is
+MIT. The hardware design files under `hardware/` have **no hardware
+licence yet**: a board is not software, and CERN-OHL or CC-BY-SA is a
+separate decision nobody has made. Nothing there has been fabricated or
+measured.
+
+The licence governs **copying**, not use. The paragraph above it governs
+use, and the two are deliberately separate: a licence clause forbidding
+unauthorised testing would make this not open source and would not stop
+anybody.

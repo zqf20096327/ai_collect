@@ -35,7 +35,8 @@ state transitions — so it tests what is *actually* there, not hallucinations),
 **judge & learn** (deterministic scorers + an LLM judge + a holistic **Pilot** verdict, traced to Langfuse).
 
 It writes two kinds of case: **ATC** (*Automatable* — code is generated) and **MTC** (*Manual* — full
-submits, security/XSS, visual/UX, irreversible actions — left for a human).
+submits, security/XSS, visual/UX judgement, irreversible actions — left for a human). Measured UI defects (axe rules,
+clipped text, overlap, horizontal scroll, a visual diff) can be generated too: `--ui-checks`.
 
 ## Two decoupled modes
 
@@ -89,7 +90,9 @@ sidecar mapping each scenario's step chapters (step → timecode). The timecodes
 from the video's first frame (`"timing": "trace"`); when a trace cannot be read they are estimated from the step
 durations (`"timing": "estimated"`). A run with a session, Basic Auth, environment secrets, a mailbox or API flows keeps no
 trace, since Playwright would write them into it in the clear: its timecodes are estimated, and in the first
-scenario of a worker they can run seconds late. Each entry of a generated test also carries its case's
+scenario of a worker they can run seconds late; a timecode past the video's end is set to its end and marked
+`"afterVideo": true`. A test that ends before the browser's first screencast frame (a short one under parallel
+workers) keeps no `.webm`: its entry has `"noVideo"` with the reason and no chapters. Each entry of a generated test also carries its case's
 `"stableId"` (the one in `testcases/<id>.md`), so a tool matches a screencast to its case by id rather than by the test
 title, which the model picks: cairn writes the id onto the test as a Playwright annotation (`type: "stableId"`), and
 reads it back from the run. A hand-written spec, or a test the model did not map to a listed case, has no `stableId`;
@@ -180,6 +183,8 @@ result summary → past-run browser). Ink/React are optional deps — see **[doc
 | `cairn observe --url <u> [--session <s>]` | ARIA snapshot + interactive elements + screenshot |
 | `cairn design --url <u> --session <s> [--checklist <f>] [--style <s>] [--fresh] [--critique] [--flows <f>]` | Test cases only (ATC/MTC `.md` + selectors), no code; with `--flows`, data and sign-in preconditions use saved [API flows](docs/api-flows.md) |
 | `cairn automate --run <dir> [--validate --session <s>] [--screencast] [--flows <f> [--allow-mutations]]` | `@playwright/test` from `ATC-*` cases; with `--flows`, specs get their data and sign-in from the flows' Playwright fixture |
+| `cairn automate --case <file> [--url <u> \| --env-file <f>] [--repo <dir>] [--seed <file>] [--validate --session <s>]` | One human-authored case (free-form or Gherkin Markdown) → a spec whose `test.step()`s are the case's steps, reusing the repo's page objects; prints the step map and the LLM-call budget ([Case to spec](docs/case-to-spec.md)) |
+| `cairn ingest --dir <tests> [--config <file>]` · `cairn automate --run <id> --validate --diff <base> --app-repo <app> [--apply-repair]` | Read your own Playwright suite (tests, steps, locators) into a run, then re-run it with your config against the app's git diff: drift gets a locator rename, an intended change becomes `test.fixme` with a diagnosis; your files change only with `--apply-repair` ([Your existing suite](docs/existing-suite.md)) |
 | `cairn view <runDir> [--open]` | Build `view.html`: a run's screencast video with its steps as clickable chapters (offline) |
 | `cairn promote --run <dir> --cases <ids> [--session <s>]` | Promote manual MTC case(s) to ATC (.md only; then `automate`) |
 | `cairn explore --url <u> --session <s> [--checklist <f>] [--fresh] [--critique] [--screencast] [--api-origin <list>]` | Full pipeline (cases → code → validate → repair → Pilot); on the lib backend the app's API traffic is also saved as an OpenAPI draft, `openapi.derived.json`, for `cairn api --spec` |
@@ -200,6 +205,7 @@ import { runDesign, runAutomate, runExploration, loadConfig } from "@plune-ai/ca
 const config = loadConfig(process.env);
 const result = await runDesign({ url, config, sessionName: "myapp", checklistText });
 // result.testCases, result.testCaseFiles, result.scores
+// runExploration also returns result.observations (possible bugs, not cases) — docs/observations.md
 ```
 
 ## Documentation
@@ -207,6 +213,8 @@ const result = await runDesign({ url, config, sessionName: "myapp", checklistTex
 - **[Getting started](docs/getting-started.md)** — step-by-step onboarding (session → design → review → promote → automate → validate).
 - **[Authenticated targets](docs/sessions.md)** · **[Configuration & role routing](docs/configuration.md)** · **[Prompts & styles](docs/prompts-and-styles.md)** · **[Interactive TUI](docs/tui.md)** · **[MCP server](docs/mcp.md)** · **[Test an MCP server](docs/mcp-test.md)** · **[Failure variants of an eval](docs/propose-failures.md)**
 - **[Metrics](docs/metrics.md)** · **[Cost benchmark](docs/cost.md)** · **[Langfuse](docs/langfuse.md)**
+- **[Test mailbox and TOTP](docs/mailbox.md)** — sign-up links and codes from e-mail, and TOTP codes, in the generated tests: `--mailbox` on `explore` / `automate`, or `MAILBOX=mailsac` for every run; the key comes from `MAILSAC_API_KEY` and is never printed; off by default.
+- **[UI checks](docs/ui-checks.md)** — `--ui-checks` on `explore` / `automate` (or `UI_CHECKS=on`) adds axe accessibility rules, measured layout defects (clipped text, overlap, horizontal scroll) and a visual diff at 1440 / 768 / 375 px; whether a page looks right stays a manual case; off by default.
 - **[Decision layer](docs/decider.md)** — an optional System One model (Jev in the cloud, Laya on your machine) for repair triage, checklist coverage and healing a broken locator; off by default, with a shadow mode to judge it first.
 - **[Architecture overview](docs/architecture/overview.md)** — the plain async pipeline, locator grounding, self-improvement.
 - **[Architecture Decision Records](docs/adr/README.md)** — why it's built this way (0001–0022, indexed).

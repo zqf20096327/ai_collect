@@ -21,6 +21,8 @@
 
 **🏆 COME CI VEDONO**
 
+[![FinanzaCafona](https://img.shields.io/badge/FinanzaCafona-Articolo_ospite_Nov_2026-4f46e5?style=flat-square&logo=google-chrome&logoColor=white)](https://finanzacafona.it/2026/11/orbitacasa-app-gestione-spese-casa.html)
+
 [![FinanzaCafona](https://img.shields.io/badge/FinanzaCafona-Top_3_App_Budget_Familiare-4f46e5?style=flat-square&logo=google-chrome&logoColor=white)](https://finanzacafona.it/2026/05/app-per-gestire-il-budget-familiare.html)
 
 > *"Questa è forse la chicca dell'articolo e l'app per gestire il budget familiare più completa fra tutte"* — [FinanzaCafona, Maggio 2026](https://finanzacafona.it/2026/05/app-per-gestire-il-budget-familiare.html)
@@ -263,7 +265,7 @@ Esegui OrbitaCasa sul tuo server o NAS tramite Docker e gestisci le tue finanze 
 <details>
 <summary><b>Clicca per vedere le app per il telefono</b></summary>
 
-- **OrbitaCasa Mobile**: la versione Android di OrbitaCasa. Funziona da sola, offline, con i dati sul telefono, e si sincronizza con il desktop tramite uno zip. Registra le spese dalle notifiche della banca. Pagina: [Scopri l'app Android](https://renato-4132.github.io/OrbitaCasa-Android/android.html)
+- **OrbitaCasa Mobile**: la versione Android di OrbitaCasa. Funziona da sola, offline, con i dati sul telefono, e si sincronizza con il desktop. Registra le spese dalle notifiche della banca. Pagina: [Scopri l'app Android](https://renato-4132.github.io/OrbitaCasa-Android/android.html)
 - **OrbitaWeb**: si collega al server web di OrbitaCasa dal telefono. Repo: [Renato-4132/OrbitaWeb](https://github.com/Renato-4132/OrbitaWeb)
 - **OrbitaNotify**: inoltra a OrbitaCasa le notifiche che parlano di soldi, per trasformarle in spese. Repo: [Renato-4132/OrbitaNotify](https://github.com/Renato-4132/OrbitaNotify)
 

@@ -50,6 +50,9 @@ The docs read in order, from zero experience to a running, monitored router:
 
 **Build with it:**
 
+- [Reasoning / Thinking controls](documentation/reasoning.md) — source preview,
+  provider-specific effort, output budgets and private tool continuations.
+
 - **[Usage](documentation/usage.md)** — OpenAI SDK, Anthropic SDK, tool use, embeddings
 - 🤖 **[Build your first AI agent](documentation/build-an-agent.md)** — chatbot → memory → tools, copy-paste
 - 🏛️ **[Hall of Wisdom integration](documentation/hall-of-wisdom.md)** — use Hermes as Hall's multi-provider inference gateway
@@ -195,6 +198,22 @@ all of it.
 
 ---
 
+## Reasoning / Thinking controls (source preview)
+
+In **Settings → Reasoning / Thinking**, choose Auto, Off, Low, Medium or High,
+with optional provider and model overrides. Saves persist and apply to new requests.
+Clients can override the setting with `X-Hermes-Reasoning`; the VS Code setting
+`hermesRouter.reasoning` defaults to `server` to follow the dashboard.
+
+Explicit controls route only to verified compatible models. Thinking shares the
+output limit with the answer, and supported levels vary by provider. Auto preserves provider defaults. For thinking tool calls, Hermes binds private
+state to the originating endpoint, model, application key, session and turn. Clients
+return the opaque tool-call ID with their tool result.
+
+Use matching router and extension builds from this branch; this preview does not
+update published packages. See the [reasoning guide](documentation/reasoning.md)
+for examples, supported models, budgets and errors.
+
 ## Commands
 
 The `./install.sh` step puts `hr` (and the full name `hermes-router`) on your PATH.
@@ -216,7 +235,7 @@ The `./install.sh` step puts `hr` (and the full name `hermes-router`) on your PA
 | `hr start` | Run the router (same as `python router.py`) |
 | `hr service install` | Run as a service that **survives reboots** (systemd; `status`/`uninstall` too) |
 | `hr status` | Live dashboard — per-provider health, latency, cache stats |
-| `hr restart` | Restart the router so key/config changes take effect |
+| `hr restart` | Restart the router so `hr`/`.env` changes take effect (most dashboard changes apply live) |
 | `hr doctor` | Diagnose installation issues (Python, venv, keys, PATH, router health) |
 | `hr update` | Update to the latest version (safe; auto-rolls-back on failure) |
 | `hr version` | Show the installed version |
@@ -241,14 +260,17 @@ your own in `.env` and run `hr restart`.
 unhealthy and is cooling off; it'll be re-probed automatically. If it shows `no keys`, add
 some with `hr auth add`.
 
-**Keys not picked up after adding** — you must `hr restart` for new keys to load.
+**Keys not picked up after adding** — keys added with `hr auth add` (or saved in the dashboard with
+manual model selection) load after `hr restart`. Dashboard keys saved with automatic model selection
+apply immediately.
 
 **Port already in use** — something else is on `8319`. Set `PORT=8320` in `.env` (and point
 your app at the new port), then `hr restart`.
 
-**Empty replies on short requests** — some reasoning models spend the whole budget
-thinking; the router reserves extra headroom automatically, but you can raise
-`REASONING_TOKEN_RESERVE`. See [Configuration](documentation/configuration.md).
+**Empty replies on reasoning requests** — thinking and the final answer share the
+output budget. Explicit reasoning controls do not add `REASONING_TOKEN_RESERVE`;
+increase the total output limit or choose a lower supported effort. Strict requests
+report incomplete answers as errors. See [Reasoning controls](documentation/reasoning.md).
 
 **Check it's alive** — `curl http://localhost:8319/health` should return `{"status":"ok",...}`.
 For detail, `hr status` or watch the logs (`router.log`, or `journalctl -u hermes-router` if

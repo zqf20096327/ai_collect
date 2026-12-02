@@ -31,7 +31,7 @@ We cover **masked/absorbing, block, and continuous diffusion LMs**, including **
 - [Distillation](#distillation) (23)
 - [Inference Acceleration](#inference-acceleration) (41)
 - [Training Objectives & Foundations](#training-objectives--foundations) (21)
-- [Adaptation Techniques](#adaptation-techniques) (13)
+- [Adaptation Techniques](#adaptation-techniques) (14)
 - [Multimodal dLLMs](#multimodal-dllms) (28)
 - [Code dLLMs](#code-dllms) (17)
 - [Frameworks & Benchmarks](#frameworks--benchmarks)

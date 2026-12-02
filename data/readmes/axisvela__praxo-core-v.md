@@ -1,90 +1,47 @@
 # PRAXO-CORE for V
 
-V is a native Core implementation with source tag `v/v0.8.0`. It passes all eleven shared vector groups with `V 0.5.2` and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, and tool-call parsing. Tool selection, PII redaction, structured output, and call limits are opt-in in the agent. Vector coverage does not establish full Core parity or production readiness.
+V is a native Core implementation with source tag `v/v0.9.0`. It passes all
+eleven shared vector groups with `V 0.5.2` and includes the native
+agent loop, context compaction, memory store, path policy, checkpoint
+allowlist, and tool-call parsing. Tool selection, PII redaction, structured
+output, and call limits are opt-in in the agent. Vector
+coverage does not establish full Core parity or production readiness.
 
-## At a glance
+The Core does not call Go or another language runtime. It includes streaming
+OpenAI-compatible and non-streaming
+OpenAI-compatible, Anthropic, and Gemini model adapters, an OpenTelemetry event
+sink, a retriever seam, and synchronous subagent delegation; plugin hosts remain
+outside the declared Core scope.
 
-| Field | Value |
-| --- | --- |
-| Package | `praxo-core` |
-| Registry | [VPM (pending)](https://github.com/axisvela/praxo-core-v) |
-| Build | Source checkout: language/v (see README build instructions) |
-| Source version | `0.8.0` |
-| Published version | not published |
-| Publication status | split repository 0.8.0 tagged; VPM submission pending |
-| Canonical source tag | [`v/v0.8.0`](https://github.com/axisvela/praxo-core/tree/v/v0.8.0) |
-| Tier | Core |
-| Contract | `SPEC_VERSION` `0.2.0` |
-| Documentation | https://axisvela.github.io/praxo-core/languages/v/ |
-| License | MIT |
+PRAXO-CORE (also written praxocore) provides an embeddable, MIT-licensed agent framework for V, with tool calling, policy hooks, human-in-the-loop approval, checkpoints, and execution events. Use the language-specific scope and verification evidence below; a package listing does not establish Go feature parity or production readiness.
 
-## Highlights
+## Registry and Coding-Agent Entry
 
-- OpenAI-compatible model: native
-- Anthropic model: native (transport seam)
-- Gemini model: native (transport seam)
-- MCP client: native (transport seam)
-- Harmovela sink: native
-- OpenTelemetry sink: native (transport seam)
-- Subagent delegation: native (synchronous seam)
-- Retriever: native
+- Get started, prerequisites, and installation: [language documentation](https://axisvela.github.io/praxo-core/languages/v/)
+- [Examples](https://github.com/axisvela/praxo-core/tree/main/language/v/examples): runnable language-specific examples; see each README for prerequisites and verification.
+- [Scenario tutorials](https://github.com/axisvela/praxo-core/tree/main/language/v/Tutorial): read the scope and validation status; source is not portfolio acceptance.
+- Reference applications: no language-specific accepted end-to-end application recorded; see the [tutorial catalog](https://axisvela.github.io/praxo-core/getting-started/tutorial-catalog/).
+- Registry introduction: [REGISTRY.md](https://github.com/axisvela/praxo-core/blob/main/language/v/REGISTRY.md)
+- Machine-readable entry: [llms.txt](https://github.com/axisvela/praxo-core/blob/main/language/v/llms.txt) and [llms.md](https://github.com/axisvela/praxo-core/blob/main/language/v/llms.md)
+- Coding-agent contract: [docs/getting-started/coding-agents.md](https://github.com/axisvela/praxo-core/blob/main/docs/getting-started/coding-agents.md)
+- Registry: [VPM](https://vpm.vlang.io/packages/axisvela.praxocore)
+- Community: [X](https://x.com/axisvela) · [Weibo](https://weibo.com/u/1936025761) · [LinkedIn](https://www.linkedin.com/company/axisvela/) · [Facebook](https://www.facebook.com/profile.php?id=61596905732406) · [YouTube](https://www.youtube.com/@axisvela) · [Discord](https://discord.com/channels/1575163993767809064/1575164343148875977) · [GitHub Discussions](https://github.com/axisvela/praxo-core/discussions) · [GitHub Issues](https://github.com/axisvela/praxo-core/issues) · [Documentation](https://axisvela.github.io/praxo-core/) · [Architect](https://axisvela.architect.pub)
 
-## Quick start
+## Install
 
-No published package is available. Follow the source build instructions in [`language/v/README.md`](https://github.com/axisvela/praxo-core/blob/main/language/v/README.md).
+Install the published package:
 
-## What's included
+```bash
+v install axisvela.praxocore
+```
 
-| Capability | Status | Detail |
-| --- | --- | --- |
-| OpenAI-compatible model | native | `praxo.openaicompat`; verified with V 0.5.2 and `x.json2`; SSE streaming reassembly |
-| Anthropic model | native (transport seam) | `anthropic_compatible`; caller supplies `ProviderTransport`; `generate_stream` reassembles Anthropic SSE |
-| Gemini model | native (transport seam) | `gemini_compatible`; caller supplies `ProviderTransport`; `generate_stream` reassembles Gemini SSE |
-| MCP client | native (transport seam) | `praxo.mcp`; caller supplies `McpTransport` |
-| Harmovela sink | native | `harmovela_sink`; verified with V 0.5.2 and `x.json2` |
-| OpenTelemetry sink | native (transport seam) | `new_otel_sink`; caller supplies `OtelTransport` |
-| Subagent delegation | native (synchronous seam) | `SubagentManager.run`; no asynchronous manager |
-| Retriever | native | `Document`, `Retriever`, `FuncRetriever`, `retrieve_documents` |
+The installed module is imported as `import praxo`. To work from the source
+checkout instead, use `language/v`; the compiler resolves `import praxo` from
+that tree.
 
-## Examples
+## Build And Test
 
-Runnable examples live under [`language/v/examples`](https://github.com/axisvela/praxo-core/tree/main/language/v/examples).
-
-| Example | What it shows |
-| --- | --- |
-| [advanced-delegation](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/advanced-delegation) | This example shows an application-level parent/child agent pattern. The parent may call `delegate` but not the child's `record` tool. |
-| [checkpoint](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/checkpoint) | This example uses the V Core checkpoint allowlist for a registered payload round trip. |
-| [consumer](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/consumer) | This starter uses the V Core with a deterministic model. It does not require a network connection, credentials, or a model service. |
-| [event-sink](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/event-sink) | This example uses V Core sink composition to fan out events and filter the tool-only stream. |
-| [hitl](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/hitl) | This example demonstrates a write tool that requires human approval: |
-| [identity-policy](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, role-mismatched, and tenant-mismatched actions. |
-| [live-model](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/live-model) | This example connects the V Core OpenAI-compatible adapter to an OpenAI-compatible endpoint and registers one low-risk `get_time` tool. |
-| [mcp](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/mcp) | This example uses a caller-owned in-process transport with the V MCP client. |
-| [provider-fallback](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |
-| [representative-chain](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/representative-chain) | This deterministic example exercises the same application seams as the Go representative chain without a live provider: |
-| [retry](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/retry) | This example retries a transient failure with a bounded attempt count and keeps the exhausted failure state. |
-| [service](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/service) | This example defines a transport-neutral request handler with health, principal, and run cases. |
-| [session-checkpoint](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/session-checkpoint) | This example saves a session checkpoint in memory, restores it between agent turns, and continues the conversation. The deterministic model returns `turn <request message count>`. |
-| [streaming](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/streaming) | This example accumulates streamed chunks and checks that they reconstruct the final output. |
-| [structured-output](https://github.com/axisvela/praxo-core/tree/main/language/v/examples/structured-output) | This example validates a final JSON answer against a schema and rejects invalid output. |
-
-## Scenario Tutorials
-
-Scenario-oriented tutorials live under `language/v/Tutorial`. Planning context: [Tutorial Plan](https://axisvela.github.io/praxo-core/getting-started/tutorial-plan/), [100 candidate agent scenarios](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), and [Tutorial Catalog](https://axisvela.github.io/praxo-core/getting-started/tutorial-catalog/).
-
-| Path | What it shows |
-| --- | --- |
-| [Tutorial](https://github.com/axisvela/praxo-core/tree/main/language/v/Tutorial) | - [Release Preflight](https://github.com/axisvela/praxo-core/blob/main/language/v/Tutorial/release-preflight/README.md): native V reads a temporary configuration, validates fields/version/entry and drafts review corrections; no deployment. - [Production Scheduling (IN-02)](https://github.com/axisvela/praxo-core/blob/main/language/v/Tutorial/production-scheduling/README.md): source V Core, fixed job queue, deterministic priority order and a review-only instruction draft; no dispatch or MES integration. |
-| [production-scheduling](https://github.com/axisvela/praxo-core/tree/main/language/v/Tutorial/production-scheduling) | A bounded first slice of [IN-02](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), not an APS/MES integration. It reads a fixed job queue, computes a deterministic priority order, and drafts review-only MES/AGV instructions. This uses the source V Core; no network, credentials or packages beyond V are required. |
-| [release-preflight](https://github.com/axisvela/praxo-core/tree/main/language/v/Tutorial/release-preflight) | A local release-planning tutorial in native V. It reads `app.json` from a bounded temporary directory, validates required fields, semantic-version shape and the entry allowlist,... |
-
-## Reference Applications
-
-No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/roadmap/#reference-application-portfolio).
-
-## Verify
-
-Run the checks from `language/v`:
+From the repository root with V and a C compiler on `PATH`:
 
 ```bash
 python language/v/api-snapshot.py --check
@@ -94,7 +51,265 @@ v -cc tcc -gc none -o build/praxo-v-tests language/v/tests/run.v
 ./build/praxo-v-tests
 ```
 
-This mirror contains the language source and the shared `spec/` vectors, so the implementation can be built and tested here. See [`language/v/README.md`](https://github.com/axisvela/praxo-core/blob/main/language/v/README.md) for the exact commands. The monorepo CI runs conformance, API snapshot, and native tests for this implementation.
+On Windows use `build\praxo-v-conformance.exe` and
+`build\praxo-v-tests.exe`. The `-path` flag is not needed: the compiler
+resolves `import praxo` from the language tree.
+
+The complete local environment procedure, including manual V installation,
+is in [SETUP.md](SETUP.md).
+
+## API
+
+```v
+import praxo
+
+call := praxo.parse_tool_call('<tool_call name="echo">{"text":"hi"}</tool_call>') or {
+	panic(err)
+}
+assert call.name == 'echo'
+
+schema := praxo.parse_json('{"type":"string","pattern":"^a+$"}') or { panic(err) }
+assert praxo.validate_schema(schema, praxo.parse_json('"aaa"') or { panic(err) }).len == 0
+```
+
+Public declarations are inventoried in [`api/0.4.0.txt`](api/0.4.0.txt).
+
+## Representative Flows
+
+- [Representative chain](language/go/examples/representative-chain/): deterministic MCP
+  record, final-argument authorization, child delegation, OTel/Harmovela events,
+  and an edited denial with zero effects.
+- [Advanced delegation](language/go/examples/advanced-delegation/): application-level
+  parent/child scope plus six governance negative checks.
+
+## OpenAI-Compatible Adapter
+
+`openai_compatible` and `openai_compatible_with_options` build an adapter over
+the native model seam. It posts to `{base_url}/chat/completions` and maps
+assistant content, tool calls, and token usage. Supply `transport` to run
+without network access; it receives `(base_url, api_key, path, payload)` and
+returns decoded JSON. `generate_stream` adds `stream: true`, parses SSE, and
+reassembles content, fragmented tool calls, and usage. Inject
+`stream_transport` returning raw SSE text, or set `streaming` and `on_delta`
+on the agent options.
+
+```v
+adapter := praxo.openai_compatible_with_options('https://api.example.com/v1',
+	'model-id', praxo.OpenAIOptions{api_key: 'token'})
+result := adapter.generate(praxo.Request{
+	messages: [praxo.message(praxo.role_user, 'hi')]
+}) or { panic(err) }
+model := praxo.openai_compatible_model(adapter)
+```
+
+Provider HTTP failures return code `PROVIDER_HTTP`; invalid tool-argument JSON
+returns `PROVIDER_JSON`; truncated or malformed streams return `MODEL_STREAM`.
+
+## Anthropic and Gemini Adapters
+
+`anthropic_compatible` posts to `{base_url}/v1/messages` with `x-api-key` and
+`anthropic-version`. `gemini_compatible` posts to
+`{base_url}/v1beta/models/{model}:generateContent` with `x-goog-api-key`. Both
+map system messages, tools, tool calls, tool results, and token usage over the
+injected `ProviderTransport`; it receives `(base_url, path, payload, headers)`
+and returns decoded JSON. `generate_stream` reassembles Anthropic and Gemini SSE through an
+injected `stream_transport`.
+
+```v
+claude := praxo.anthropic_compatible_with_options('https://api.anthropic.com',
+	'claude-sonnet-4-5', praxo.AnthropicOptions{api_key: 'token'})
+gemini := praxo.gemini_compatible_with_options(
+	'https://generativelanguage.googleapis.com', 'gemini-2.5-pro',
+	praxo.GeminiOptions{api_key: 'token'})
+```
+
+Supply a model callback to receive each request and return a response or an
+error. The callback can inspect the conversation and tool results on each step;
+callback-backed models also work with `fallback_model`.
+
+Set `options.tool_selection = praxo.tool_selection(['echo'])` to advertise and
+allow only the named tools. An empty selection denies all tools. Without a
+selection, all configured tools remain available. A request for an unselected
+tool fails with `AGENT_TOOL_NOT_SELECTED` before the tool is invoked.
+
+Set `options.pii_redaction = true` to redact the existing email, SSN,
+credit-card, and US-style phone patterns in model-bound message content and text blocks, and in
+tool results recursively. This does not redact tool arguments, events, final
+output, block image/data fields, or arbitrary PII; it is not a complete privacy
+boundary. The original session messages are not modified.
+
+Set `options.structured_output = praxo.structured_output(schema, max_repairs, repairer)`
+to validate the final output with the existing schema helper. A successful repair
+becomes the output; invalid output fails with `AGENT_STRUCTURED_OUTPUT`.
+Set `options.model_call_limit` and `options.tool_call_limit` to positive values
+to bound calls per run. Nonpositive values are unlimited. The next invocation
+is blocked with `AGENT_MODEL_CALL_LIMIT` or `AGENT_TOOL_CALL_LIMIT`; counters
+are independent for each run. All these options are disabled by default.
+
+## Human-in-the-Loop Approval
+
+Set `options.interrupt_on` to the tool names that require a decision and supply
+`on_interrupt_decision` (returning `praxo.InterruptDecision`) or
+`on_interrupt` (returning `bool`). The interrupt check runs after tool scope,
+initial policy, selection, and call limits, and before `tool.call`. A decision
+of `approve` continues, `edit` replaces `arguments` and reauthorizes them,
+`reject` fails with `AGENT_APPROVAL_DENIED`, and `respond` skips the tool and
+uses `response` as the tool result. An interrupt without a handler fails with
+`AGENT_INTERRUPT_UNHANDLED`; an unknown action or an edit without arguments
+fails with `AGENT_INTERRUPT_DECISION_INVALID`. Interrupts emit
+`tool.interrupt` after a handler is configured.
+
+Edits are reauthorized through `policy_action`, which receives the full
+`Action` including `tool_name` and `arguments`. The legacy `policy` hook still
+receives only the action kind. See
+[`language/go/examples/hitl/`](language/go/examples/hitl/) for an approve and edit-denial run.
+
+```v
+fn generate(req praxo.Request) !praxo.Response {
+    return praxo.response(praxo.message_assistant('Hello', []praxo.ToolCall{}), praxo.usage(0, 0))
+}
+
+options := praxo.agent_options(praxo.callback_model(generate))
+result := praxo.run_agent(options, praxo.session('s1', []praxo.Message{}), 'Hi') or { panic(err) }
+```
+
+## Harmovela Event Sink
+
+`harmovela_sink` returns a `&Sink` that posts each event to
+`POST {base_url}/events` with the documented envelope. `new_harmovela_sink`
+exposes the native sink with an error-returning `emit` for direct use. Supply
+`transport` to run without network access; it receives `(base_url, path, body,
+headers)` and returns a `HarmovelaResponse`. Supply `clock` to return Unix
+nanoseconds for deterministic ids and timestamps.
+
+```v
+sink := praxo.harmovela_sink('http://127.0.0.1:8790/aep/api',
+	praxo.HarmovelaOptions{source: 'praxo-core', spec_version: '0.2'})
+mut options := praxo.agent_options(model)
+options.events = sink
+result := praxo.run_agent(options, praxo.session('s1', []praxo.Message{}), 'hi') or {
+	panic(err)
+}
+```
+
+A 2xx status is success. Other statuses return `HARMOVELA_HTTP`; a missing base
+URL returns `HARMOVELA_URL`. When wrapped as a `&Sink`, the last transport error
+is stored in `last_error`. The sink adds no authentication, retries, buffering,
+ordering, or exactly-once delivery. Use HTTPS and caller-side filtering for
+sensitive event data.
+
+## OpenTelemetry Event Sink
+
+`otel_sink` returns a `&Sink` that posts each event as OTLP/HTTP JSON spans.
+`new_otel_sink` exposes the native sink with an error-returning `emit` for direct
+use. The endpoint is required; a missing endpoint returns `OTEL_URL`. Supply
+`transport` to run without network access; it receives `(endpoint, body,
+headers)` and returns an `OtelResponse`. Supply `clock` to return Unix
+nanoseconds for deterministic ids and timestamps.
+
+Event data is excluded by default. Only keys listed in `allowed_data_keys` are
+copied to span attributes. Trace and span ids are deterministic 32- and 16-
+character hexadecimal strings derived from the event and clock value.
+
+```v
+sink := praxo.otel_sink('https://otel.example.com/v1/traces',
+	praxo.OtelOptions{allowed_data_keys: ['tool_name']})
+mut options := praxo.agent_options(model)
+options.events = sink
+result := praxo.run_agent(options, praxo.session('s1', []praxo.Message{}), 'hi') or {
+	panic(err)
+}
+```
+
+A 2xx status is success. Other statuses return `OTEL_HTTP` with a response body
+bounded to 512 characters. The sink adds no OpenTelemetry SDK, sampler,
+collector, authentication, retries, buffering, or delivery guarantee.
+
+## Retriever Seam
+
+`Document`, `Retriever`, and `FuncRetriever` define a query-and-limit retrieval
+seam. `retrieve_documents` validates the limit and invokes the supplied
+function. A negative limit returns `RETRIEVER_INVALID`. The seam does not define
+an embedding model, vector store, ranking service, or search quality.
+
+```v
+retriever := praxo.func_retriever(fn (query string, limit int) ![]praxo.Document {
+	return [praxo.document('doc-1', query)]
+})
+documents := praxo.retrieve_documents(retriever.retrieve, 'hello', 3) or {
+	panic(err)
+}
+```
+
+## Synchronous Subagent Delegation
+
+`subagent_manager` wraps a `SubagentRunner` function. `SubagentManager.run`
+builds a `SubagentRequest`, invokes the runner synchronously, and returns a
+terminal `SubagentTask` in `completed` or `failed` state. Runner errors are
+preserved as the task error code; other errors become `SUBAGENT_ERROR`. An empty
+parent session id or agent id returns `SUBAGENT_INVALID`. No asynchronous
+manager, remote worker, or durable scheduling is provided.
+
+```v
+runner := fn (request praxo.SubagentRequest) !praxo.SubagentResult {
+	return praxo.subagent_result('task-1', request.agent_id, 'done')
+}
+manager := praxo.subagent_manager(runner)
+task := manager.run(praxo.subagent_request('parent', 'child', 'look up')) or {
+	panic(err)
+}
+```
+
+## Current Limits
+
+- Verified with `V 0.5.2` and the bundled `tcc` on Windows. Other V releases,
+  and `gcc` are not verified; Linux CI runs the same suite.
+- JSON is decoded with `x.json2`. Invalid JSON and trailing data are rejected;
+  duplicate object keys are not a declared vector and should not be treated as
+  a security boundary.
+- Tool calls cover canonical JSON, XML-style, dotted tags, and dotted plain
+  lines. Generated call IDs are not provided. Markup stripping is not an
+  authorization control or sanitizer.
+- Run IDs combine nanosecond time with a random suffix. They are not a
+  guaranteed global identifier.
+- Schema patterns use the V `regex` module. Unsupported patterns are reported
+  as schema errors rather than silently accepted.
+- Path checks are lexical and confined by separator boundaries. They do not
+  resolve symlinks or replace operating-system sandboxing.
+- Streaming wire encodings and plugin hosts are not part of this Core.
+
+The source is MIT; see [LICENSE](LICENSE). V and its bundled toolchain are
+separate projects, not vendored code.
+
+## Distribution
+
+The VPM package is `axisvela.praxocore`, published from the split mirror
+`axisvela/praxo-core-v`. The mirror carries both `v0.9.0` and plain `0.9.0`
+tags. Imports still use `import praxo`. See [PUBLISHING.md](PUBLISHING.md).
+
+See [language policy](../../docs/contributing/language-policy.md),
+[parity inventory](../../spec/parity/v.md), and
+[implementation support](../../docs/languages/support.md).
+
+
+## Tutorials and Reference Applications
+
+Language-specific scenario tutorials and reference applications for V.
+
+### Scenario Tutorials
+
+| Tutorial | What it shows |
+| --- | --- |
+| [production-scheduling](https://github.com/axisvela/praxo-core/tree/main/language/v/Tutorial/production-scheduling) | A bounded first slice of [IN-02](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), not an APS/MES integration. It reads a fixed job queue, computes a dete... |
+| [release-preflight](https://github.com/axisvela/praxo-core/tree/main/language/v/Tutorial/release-preflight) | A local release-planning tutorial in native V. It reads `app.json` from a bounded temporary directory, validates required fields, semantic-version shape and the entry allowlist,... |
+
+Index: [language/v/Tutorial](https://github.com/axisvela/praxo-core/tree/main/language/v/Tutorial).
+
+### Reference Applications
+
+No accepted end-to-end reference application is recorded for this language yet. Candidate goals are tracked in the [Reference Application Portfolio](https://axisvela.github.io/praxo-core/project/planning/roadmap/#reference-application-portfolio).
+
+Planning context: [Tutorial Plan](https://axisvela.github.io/praxo-core/getting-started/tutorial-plan/), [100 candidate agent scenarios](https://axisvela.github.io/praxo-core/getting-started/agent-scenarios/), and [Tutorial Catalog](https://axisvela.github.io/praxo-core/getting-started/tutorial-catalog/). Chinese: [教程计划](https://axisvela.github.io/praxo-core/zh-CN/getting-started/tutorial-plan/), [候选场景](https://axisvela.github.io/praxo-core/zh-CN/getting-started/agent-scenarios/), [教程目录](https://axisvela.github.io/praxo-core/zh-CN/getting-started/tutorial-catalog/).
 
 ## Community
 
@@ -109,22 +324,3 @@ This mirror contains the language source and the shared `spec/` vectors, so the 
 - Documentation: <https://axisvela.github.io/praxo-core/>
 - Architect: <https://axisvela.architect.pub>
 
-## Repository layout
-
-- `language/v/` — implementation source, tests, API snapshot, and examples
-- `spec/` — shared contract, vectors, and parity inventories
-- `LICENSE` — MIT license
-
-## Canonical source
-
-- Canonical source: https://github.com/axisvela/praxo-core/tree/main/language/v
-- Registry introduction: `language/v/REGISTRY.md`
-- Machine-readable entry: `language/v/llms.txt` and `language/v/llms.md`
-- Mirror repository: https://github.com/axisvela/praxo-core-v
-- Release index: https://axisvela.github.io/praxo-core/languages/registry-status/
-
-This repository is a discovery mirror of the canonical V source. The monorepo remains the source of truth and the release workflow source. The mirror's `main` branch tracks current source, not a release snapshot. Source tags refer to the canonical monorepo and are not necessarily present in this mirror; syncing the branch does not publish mirror tags or registry packages.
-
-PRAXO-CORE is not a hosted model, workflow engine, identity provider, or safety controller. Do not infer exactly-once execution, complete sandbox isolation, production security certification, live-provider behavior, or physical safety from this package.
-
-MIT licensed.

@@ -4,7 +4,7 @@
 >
 > 版本演进史见 [CHANGELOG.md](CHANGELOG.md)。
 
-[![version](https://img.shields.io/github/v/tag/05shizuku/wanjuan)](https://github.com/05shizuku/wanjuan/releases) [![tests](https://img.shields.io/badge/tests-277%20passing-brightgreen)](https://github.com/05shizuku/wanjuan/actions) [![node](https://img.shields.io/badge/node-%E2%89%A520-blue)](https://nodejs.org) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](#-license)
+[![version](https://img.shields.io/github/v/tag/05shizuku/wanjuan)](https://github.com/05shizuku/wanjuan/releases) [![tests](https://img.shields.io/badge/tests-292%20passing-brightgreen)](https://github.com/05shizuku/wanjuan/actions) [![node](https://img.shields.io/badge/node-%E2%89%A520-blue)](https://nodejs.org) [![license](https://img.shields.io/badge/license-MIT-lightgrey)](#-license)
 
 **万卷** 是一个为 LLM 宿主（如 DeepSeek Harness）设计的**上下文压缩内核**。纯原生 Node.js ESM（>= 20），运行时零第三方依赖（唯一例外：Config schema 复用宿主同款 `@deepseek-ai/schemastery`，仅声明用，v0.9.0-m5.4a），以事件溯源（Event Sourcing）与「前缀纪律」为根基，解决长对话场景下的窗口爆炸与 KV 缓存失效问题。
 
@@ -31,7 +31,7 @@ flowchart TB
 - **绝对容错（断电保护）**：写到一半断电导致账本坏行？跳过坏行并大声告警；下次追加前自动隔离崩溃半行（补换行符），新事件绝不陪葬。状态文件（桥接状态/自学习窗口）原子写，多进程下不读半截。
 - **多会话隔离**：每个会话独立账本目录，A/B 窗口的折叠互不干涉；进程内单线程串行追加，跨进程依赖 profile 隔离。
 
-## 🏗 里程碑（M1 → M5，M5 进行中）
+## 🏗 里程碑（M1 → M5，M5 已交付 v0.10.0）
 
 | 阶段 | 内容 |
 |---|---|
@@ -39,8 +39,9 @@ flowchart TB
 | **M3.5–M3.9 真实接管** | 桥接宿主 `compactRegion`（五层真机契约）+ 动态窗口与自学习 + 校准入档 + 自动补桥（终态/瞬态分类）+ 日志落盘审计 |
 | **M4 自愈** | 重启恢复 · `mut` 突变吸收 · 摊销对数压缩（启动重放有界）· 突变嗅探（TTL）· 崩溃遗留锁自愈（冷启动主动探针 + busy 反应式双通道）· `signal` 信号中止 · failed 桥接冷却（跨量级切窗口保护，v0.6.24） |
 | **M4.5+ 多会话与精度** | 多会话隔离（每会话独立账本目录，首会话收编旧账本升级无感）· `estimateTok` CJK 口径（字符串/ContentBlock 数组同源，中文不再低估 2-3 倍）· bundle 自带 `compaction-basic` 启用（纯 ASCII patch）· 启动环境探针 · 折叠节省估算 · 估算口径统一（`src/tokenizer.mjs` 单一来源，nudge 1.0 低估一并修复） |
-| **M5 智能提醒（进行中）** | M5.2 送达路径真机实证（`agent/pre-step` waterfall 注入，`source.kind` 必填——裸消息宿主崩溃已探明）· **NudgeManager 正式接线**（80% 水位产出 → pre-step 送达模型 → accept/reject 降频生命周期）· k̂ 冷启动保护（observed 钳制 + 双向偏差披露，v0.6.30） |
+| **M5 智能提醒（✅ 已交付）** | M5.2 送达路径真机实证（`agent/pre-step` waterfall 注入，`source.kind` 必填——裸消息宿主崩溃已探明）· **NudgeManager 正式接线**（80% 水位产出 → pre-step 送达模型 → accept/reject 降频生命周期）· k̂ 冷启动保护（observed 钳制 + 双向偏差披露，v0.6.30） |
 | **M5.6 复审轮（2026-11-28）** | 第一轮 4-子智能体全量复审 + 修复：P0×3（新装根锁 ENOENT 只读瘫痪 · 测试可删生产数据目录 · full-audit 重写被审账本）· P1×8 · P2×15+ · 文档-实现偏差 13 组；台账见 `docs/复审台账.md` |
+| **M5.7–M5.17 复审闭环（✅ v0.10.0 交付）** | 十三轮+闭环：真机归因六类命中 · fold 快照/content 回灌/分批折叠/切窗预警/实例状态段 · 全量终审（foldSeq 遮蔽、工具层 this 误用两个 own-bug 抓出）· 模糊测试零击穿 · CI（node 20/22）· wj_decompress 预算闸门 · 紧急折叠批间隔离 · 空锁自愈 · 外部复审两修（pending 撞号守卫/fold 半途分流）· 292 测试全绿 |
 
 ### M3 的两个关键修正
 
@@ -91,7 +92,7 @@ flowchart TB
 - **桥接超时兜底**：宿主摘要挂死 180s（`bridgeTimeoutMs` 可调）转瞬态失败，不永久阻塞手动路径。
 - **自包含依赖**：bundle patch 自动启用宿主 `compaction-basic`（纯 ASCII patch 文件，防编码事故），安装即完整。
 - **启动环境探针**：压缩服务缺失时启动即大字报警，绝不静默待机。
-- **防弹测试**：277 个自动化测试用例（含大量失败注入 + 宿主边界模糊测试），`node --test` 全绿（用例数由 bundle 卫生测试自动比对 README 三处声明，防漂移）。
+- **防弹测试**：292 个自动化测试用例（含大量失败注入 + 宿主边界模糊测试），`node --test` 全绿（用例数由 bundle 卫生测试自动比对 README 三处声明，防漂移）。
 - **账本 append 无 fsync 的取舍（v0.7.7 明示；v0.9.0-m5.9 权衡评估定案）**：断电最多丢尾部事件；块原文（raw）带 fsync 永远完整；重启后由指纹探针从宿主表面重建。评估（量级估算）：给每条 append 加 fsync ≈ 0.5-2ms/事件（10 万事件会话累积 50-200s 阻塞，不可接受），WAL 组提交可解但复杂度不成比例——现状四层各自匹配恢复语义（①账本 append 数据面：丢尾部→回溯重建兜底；②raw/meta/compact 原文面：已 fsync；③requests 遥测面：可丢；④wanjuan.log 审计面：可丢），维持现状。
 
 ## 🧩 已知未接线（预留模块）
@@ -105,7 +106,7 @@ flowchart TB
 | `nudge`（NudgeManager 类） | ✅ **v0.6.29 已接线**（M5.2 探针实证送达路径） | 80% 水位产出 → pre-step 注入模型 → `wj_compress` 命中即 accept / 未消费即 reject 降频；验收指标「主动压缩率 30%」观察中 |
 | `report.buildReport` | ✅ v0.6.19 已接线 | `wj_report` 现附完整月报段（命中率/责任归属/块统计；归因数值 M5 充实） |
 | `Observer` | ❌ **v0.9.0-m5.3 已删除**（薄壳被生产内联超越：k̂ 校准直连 estimator + baseline/degraded/持久化） | — |
-| **v0.7 模型自适应**（进行中） | 复审推演沉淀 + 模块审计 | ✅ 已交付：baseline 附加量模型（estFinal = estRaw × k̂ × 1.05，baseline 在水位处加法吸收）· M5.1 指纹精确驱逐（不在表面且宿主已推进到其后，零误驱逐）· 启动回溯入账（surface 反向重建，幂等）· 超窗口桥接降级 skip · host-bootstrap 归因类别 · Math.min(...spread)→reduce 防栈溢出 · compress at=0 时间锚修正 · **orphan-mut degrade（v0.9.0-m5.9）** · **fsync 权衡评估定案（v0.9.0-m5.9，见「已知局限」）**。✅ **模型自适应待办全部交付（v0.9.0-m5.9/m5.10：切窗主动预警 · 分批折叠每批 ≤100K · orphan-mut degrade · fsync 权衡评估）** |
+| **v0.7 模型自适应**（✅ 已交付） | 复审推演沉淀 + 模块审计 | ✅ 已交付：baseline 附加量模型（estFinal = estRaw × k̂ × 1.05，baseline 在水位处加法吸收）· M5.1 指纹精确驱逐（不在表面且宿主已推进到其后，零误驱逐）· 启动回溯入账（surface 反向重建，幂等）· 超窗口桥接降级 skip · host-bootstrap 归因类别 · Math.min(...spread)→reduce 防栈溢出 · compress at=0 时间锚修正 · **orphan-mut degrade（v0.9.0-m5.9）** · **fsync 权衡评估定案（v0.9.0-m5.9，见「已知局限」）**。✅ **模型自适应待办全部交付（v0.9.0-m5.9/m5.10：切窗主动预警 · 分批折叠每批 ≤100K · orphan-mut degrade · fsync 权衡评估）** |
 
 `classifyMiss` 归因分类 v0.9.0-m5.7 已扩展至九类：预期内 `new / compress-repay`；异常侧确定性信号 `restart / switch-model / rewrite` + 启发式 `ttl-suspect / abort` + 形态归因 `host-bootstrap / provider-miss / unattributed`（月报新增环境桶承接 restart/abort）。`seam` 探针依赖宿主 wire 层字节分歧检测，仍为宿主协同项（与 ADR-25 摘要模板注入口同清单）。
 
@@ -144,7 +145,7 @@ flowchart TB
 ```bash
 # 获取代码并自检
 git clone https://github.com/05shizuku/wanjuan.git
-cd wanjuan && npm test        # 预期 277 个用例全绿
+cd wanjuan && npm test        # 预期 292 个用例全绿
 
 # 挂进 DSH profile（junction/软链到 profile 的 node_modules）
 # Windows: mklink /J "<profile>\node_modules\wanjuan" "<本仓库>"

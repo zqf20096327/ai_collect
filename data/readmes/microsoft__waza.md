@@ -159,21 +159,23 @@ azd waza --help
 The extension has its own version and artifact history; a command prefix does
 not establish parity with standalone main. Check `azd waza --version` and
 `azd waza --help` before following examples. The registry currently lists
-through `0.42.1`, matching the
-[separately published v0.42.1 extension](https://github.com/microsoft/waza/releases/tag/azd-ext-microsoft-azd-waza_0.42.1).
-The source URL above follows `main`. The v0.42.1 registry update is tracked in
-[release-sync PR #1137](https://github.com/microsoft/waza/pull/1137).
-The previous v0.42.0 registry update is tracked in
+through `0.42.2`, matching the
+[separately published v0.42.2 extension](https://github.com/microsoft/waza/releases/tag/azd-ext-microsoft-azd-waza_0.42.2).
+The source URL above follows `main`. The v0.42.2 registry update is tracked in
+[release-sync PR #1172](https://github.com/microsoft/waza/pull/1172).
+The previous v0.42.1 registry update is tracked in
+[release-sync PR #1137](https://github.com/microsoft/waza/pull/1137), and the
+v0.42.0 registry update in
 [release-sync PR #1104](https://github.com/microsoft/waza/pull/1104).
 The registry's six URLs and SHA-256 values match the published archives; this
 does not prove execution on all platforms. Publication and registry
 synchronization are separate gates; check the installed version.
 
-The [v0.42.1 hotfix candidate](site/src/content/docs/releases/v0-42-1.mdx)
-addresses dogfood reports around task generation, explicit scaffold destinations,
-token formats, trigger reports and generated CI. The
+The [v0.42.1 hotfix](site/src/content/docs/releases/v0-42-1.mdx), published
+November 30, 2026, addresses dogfood reports around task generation, explicit
+scaffold destinations, token formats, trigger reports and generated CI. The
 [repository blog post](docs/blog/v0.42.1-hotfix.md) explains the upgrade
-considerations. It is not yet a publication record.
+considerations, and the release article records the publication evidence.
 For supported commands, for example:
 
 ```bash
@@ -958,7 +960,7 @@ Run an evaluation benchmark from a spec file.
 | `--skip-graders` | | Skip grading (execution only); grade later with `waza grade` |
 | `--keep-workspace` | | Preserve temp workspaces after execution for debugging |
 | `--auto-file-issue` | | Auto-file or update a GitHub issue for failing runs (requires `gh` and `GITHUB_REPOSITORY`) |
-| `--otel-exporter` | | Export OpenTelemetry traces using `otlp`, `stdout`, or `file`. Off by default. See [OpenTelemetry Tracing](https://microsoft.github.io/waza/guides/otel/). |
+| `--otel-exporter` | | Export OpenTelemetry traces using `otlp`, `stdout`, or `file`. Off by default; observed tool spans and explicitly scoped usage/untimed observation events are distinct. See [OpenTelemetry Tracing](https://microsoft.github.io/waza/guides/otel/). |
 | `--otel-endpoint` | | OTLP endpoint (host:port or URL); only used with `--otel-exporter=otlp` |
 | `--otel-headers` | | Comma-separated `key=value` OTLP headers (e.g. for auth) |
 | `--otel-file` | | File path for span JSON when `--otel-exporter=file` |
@@ -1992,13 +1994,4 @@ mcp_mocks:
               owner: microsoft
               repo: waza
             return:
-              issues:
-                - number: 363
-                  title: MCP server mocks for hermetic eval
-          - match_regex:
-              repo: "^waza-.*"
-            return:
-              issues: []
-
-graders:
-  - ref: github.com/
+       

@@ -45,6 +45,8 @@ https://github.com/user-attachments/assets/e22fa981-7c53-4d74-8ece-945eb483fb38
 
 ## ⭐ Updates
 
+- **[Dec 02, 2026]**: Added [Docker support](#docker) for WorldLeague evaluation.
+
 - **Nov 24, 2026** · The benchmark dataset is available on [Hugging Face](https://huggingface.co/datasets/xyangzhou/WorldLeague). Our Code and WorldHarness is available on [WorldLeague](https://xyangzhou.github.io/WorldLeague) and is available on [WorldHarness](https://xyangzhou.github.io/WorldHarness)
 
 ---
@@ -73,6 +75,7 @@ https://github.com/user-attachments/assets/e22fa981-7c53-4d74-8ece-945eb483fb38
 - [🤖 WorldHarness](#worldharness)
 - [🚀 Quick Start](#quick-start)
 - [🔧 Installation](#installation)
+- [🐳 Docker](#docker)
 - [🔥 Policy Integration](#policy-integration)
 - [⚡ Evaluation](#evaluation)
 - [🔍 Trajectory Visualization](#trajectory-visualization)
@@ -174,6 +177,27 @@ If you already have the dataset, set `WORLDLEAGUE_BENCHMARK` to its root and run
 
 ---
 
+<a id="docker"></a>
+
+## 🐳 Docker
+
+Build the evaluation image locally on x86-64 Linux with Docker Engine and Buildx. Allow about 80 GB of free Docker storage for the first build. Docker pulls the pinned Isaac Sim 4.5.0 base image from NVIDIA NGC and installs OmniGibson 3.7.1, WorldLeague, and WorldHarness.
+
+Place a [WorldHarness checkout](https://github.com/xyangzhou/WorldHarness) at `../WorldHarness`. Download the benchmark as shown in [Quick Start](#quick-start), then run these commands from the WorldLeague checkout to build the image and list the tasks on CPU.
+
+```bash
+docker build --build-context worldharness=../WorldHarness \
+  -t worldleague:0.4.2-isaac4.5 .
+
+docker run --rm \
+  --mount "type=bind,src=$PWD/benchmark,dst=/data/benchmark,readonly" \
+  worldleague:0.4.2-isaac4.5 tasks
+```
+
+For GPU evaluation, install the NVIDIA Container Toolkit on a host with an NVIDIA RTX GPU. Mount the licensed BEHAVIOR-1K assets and an output directory at runtime. The guide covers VLM evaluation (`eval`), external WebSocket policies (`continuous`), and PandaOmron asset preparation. [Docker guide](docker/README.md)
+
+---
+
 <a id="policy-integration"></a>
 
 ## 🔥 Policy Integration
@@ -244,6 +268,8 @@ worldleague analyze --system vlm=outputs/vlm --system pi05=outputs/pi05 > compar
 </div>
 
 Add `--record-trajectory` to an `eval` or `continuous` run to save RGB observations. In the episode directory, `trajectory_frames.jsonl` maps each recorded observation to its camera images in `trajectory_frames/`. [Trajectory and reference material](docs/analysis.md)
+
+Add `--recording-mode demo` to an R1 evaluation to export a separate MP4 for each camera view. [R1 recording modes and output paths](docs/analysis.md#r1-episode-videos)
 
 ---
 

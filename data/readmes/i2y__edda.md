@@ -36,6 +36,12 @@ For detailed documentation, visit [https://i2y.github.io/edda/](https://i2y.gith
 - 🦙 **LlamaIndex Integration**: Make LlamaIndex Workflows durable with crash recovery
 - 📊 **pydantic-graph Integration**: Durable graph-based workflows (experimental)
 - 🌍 **ASGI/WSGI Support**: Deploy with your preferred server (uvicorn, gunicorn, uWSGI)
+- 🩹 **Patching**: Deploy workflow-code branches safely while older instances finish on their recorded path
+- 🔎 **History Stats**: Inspect current-iteration history size through a replay-safe recorded step
+- 👪 **Child Workflows**: Start linked or detached child workflows with durable results and cancellation propagation
+- 📅 **Schedules**: Durable cron and interval schedules with overlap policies, catch-up, and synchronous controls
+- 📤 **External Messages**: Send direct or broadcast channel messages from application code
+- 📨 **Requests & Values**: Durable request/reply and published actor values shared with Romancy and Shikibu
 
 ## Use Cases
 
@@ -505,7 +511,7 @@ app = EddaApp(
 
 **Features**:
 - Each workflow instance runs on only one worker at a time (automatic coordination)
-- Automatic stale lock cleanup (5-minute timeout)
+- Automatic stale lock cleanup (`lock_timeout_seconds`: 5 minutes by default)
 - Crashed workflows automatically resume on any available worker
 
 ### Pydantic Integration
@@ -735,7 +741,7 @@ await send_to(ctx, instance_id="workflow-123", channel="approval", data={"approv
 Workflows double as actors of a kernel shared with Romancy and Shikibu (same schema, same semantics). The primitives live in their own modules:
 
 - **`edda.actors`**: `register_name`, `unregister_name`, `whereis`, `monitor`, `unmonitor`, `issue_capability` (`expires_at=` issues an expiring capability), `check_capability`, `revoke_capability`
-- **`edda.tasks`**: `post_task`, `claim_task`, `complete_task`, `fail_task`, `list_tasks`, `wait_task`, `wait_any_task`, `read_channel_since` (raises `CursorNotFoundError` when the cursor message is not on the channel), `read_channel_after` (numeric `id` cursor, `0` = from the start; keeps working after the cursor message is deleted). Returned messages carry `id` and `message_id`
+- **`edda.tasks`**: `post_task`, `claim_task` (returns `None` when no open task can be claimed now; on PostgreSQL and MySQL it skips tasks held by claims in progress), `complete_task`, `fail_task`, `list_tasks`, `wait_task`, `wait_any_task`, `read_channel_since` (raises `CursorNotFoundError` when the cursor message is not on the channel), `read_channel_after` (numeric `id` cursor, `0` = from the start; keeps working after the cursor message is deleted). Returned messages carry `id` and `message_id`
 - **`edda.fs`** (inside activities only): `fs_read`, `fs_write`, `fs_list`, `fs_delete`
 - **`edda.blobs`**: `store_payload`, `load_payload`, `stat_payload`
 - **`edda.supervisor`**: `define_supervisor`, `ChildSpec`, `Strategy`, `RestartMode`. A child written for Romancy or Shikibu sets `framework="go"` or `framework="ruby"` on its `ChildSpec`: each runtime runs only the instances of its own framework. Without `input`, a Go child gets `null` and a Python or Ruby child `{}`
@@ -1023,7 +1029,9 @@ payment = json_format.ParseDict(event.data, PaymentCompleted())
 - ✅ Human-readable in database and logs
 - ✅ Easy debugging and troubleshooting
 - ✅ Full Viewer UI compatibility
-- ✅ CloudEvents Structured Content Mode compatible
+- ✅ Sent in CloudEvents structured mode as the JSON value
+
+`send_event` accepts any JSON value (not only objects), a Pydantic model, or bytes-like data. JSON data defaults to `application/json`; with a non-JSON `datacontenttype`, a string is sent as that string and any other JSON value as its JSON text.
 
 ### Binary Data Support
 
@@ -1043,10 +1051,12 @@ payment.ParseFromString(event.data)  # bytes from BLOB
 ```
 
 **Benefits**:
-- ✅ Zero storage overhead (100 bytes → 100 bytes, not 133 bytes with base64)
-- ✅ Maximum performance (no encoding/decoding)
+- ✅ Zero storage overhead in database BLOB columns (100 bytes → 100 bytes, not 133 bytes with base64)
+- ✅ Maximum performance (no encoding/decoding in storage)
 - ✅ Native BLOB storage (SQLite, PostgreSQL, MySQL)
-- ✅ CloudEvents Binary Content Mode compatible
+- ✅ Sent in CloudEvents structured mode as standard-base64 `data_base64`, defaulting to `application/octet-stream`
+
+The transactional outbox stores `bytes`, `bytearray` and `memoryview` as binary rows and every other value as a JSON row. Its relayer sends the same structured form as `send_event`: `time` is the outbox row's `created_at` in UTC, and `datacontenttype` is the row's content type.
 
 ### Choosing Between JSON and Binary Mode
 

@@ -2,7 +2,7 @@
 
 **Open source by CONNECT AI LAB · AI education for everyone.** An AI content automation agent for commerce and knowledge content. Give it your video, and it puts motion graphics on top.
 
-[![Motion graphics on the author's own talking videos](docs/hero_v2.webp)](docs/index.html)
+[![Motion graphics on the author's own talking videos](docs/hero_v2.webp)](https://wonseokjung.github.io/connect-ai-video-motion/)
 
 ## Start
 
@@ -45,7 +45,7 @@ Made with this kit on the author's own videos (AI Mentor Jay, shown with his per
 
 ## More you can make
 
-The catalog has <!--n-->80<!--/n--> graphics, each one line of `plan.json`. Open a group to see them; the [catalog page](docs/index.html) has every one as a living clip with a prompt to copy.
+The catalog has <!--n-->80<!--/n--> graphics, each one line of `plan.json`. Open a group to see them; the [catalog page](https://wonseokjung.github.io/connect-ai-video-motion/) has every one as a living clip with a prompt to copy.
 
 <details open><summary><b>Body aware · 11</b>: Follow a hand, count fingers, stand behind you, trace your outline.</summary>
 
@@ -110,7 +110,7 @@ The catalog has <!--n-->80<!--/n--> graphics, each one line of `plan.json`. Open
 
 <!-- gallery:end -->
 
-**[Open the catalog page](docs/index.html)**: all <!--n-->80<!--/n--> graphics as living clips on real footage, filter by kind, copy a prompt for your coding agent.
+**[Open the catalog page](https://wonseokjung.github.io/connect-ai-video-motion/)**: all <!--n-->80<!--/n--> graphics as living clips on real footage, filter by kind, copy a prompt for your coding agent.
 
 ## How it works
 
@@ -140,7 +140,7 @@ Like mixed martial arts took the best moves of every style and made them work to
 
 > **Licences.** This kit is MIT. It runs on [Remotion](https://www.remotion.dev), which is not MIT: Remotion is free for individuals, companies with up to 3 employees and non-profits; other companies need a Remotion Company License ([LICENSE.md](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)). Some catalog items use Remotion packages under the same Remotion License, HyperFrames blocks are Apache-2.0, GSAP uses GreenSock's standard no-charge license. Each item says its licence in its `meta.json`; the full list is in [NOTICE.md](NOTICE.md).
 
-The clip above and every clip on the [catalog page](docs/index.html) is the author's own footage (four rooms, four kinds of light), shown with his permission. Each graphic is one line of `plan.json`; the words on screen are words he said in that clip (Korean, shown in English). No box was drawn by hand around his hands: the body detector found them.
+The clip above and every clip on the [catalog page](https://wonseokjung.github.io/connect-ai-video-motion/) is the author's own footage (four rooms, four kinds of light), shown with his permission. Each graphic is one line of `plan.json`; the words on screen are words he said in that clip (Korean, shown in English). No box was drawn by hand around his hands: the body detector found them.
 
 <p align="center"><img src="docs/gallery/_before_after.webp" width="720" alt="Before and after: the same frames, plain and with one graphic"><br><sub>Before and after. The same frames: plain, then with one plan.json line. The words stand behind him (person matte in front).</sub></p>
 
@@ -150,7 +150,7 @@ The clip above and every clip on the [catalog page](docs/index.html) is the auth
 
 | | File | What to look at |
 |---|---|---|
-| Catalog page | [docs/index.html](docs/index.html) | <!--n-->80<!--/n--> graphics, one living clip each, with its `kind`, licence and a prompt to copy |
+| Catalog page | [wonseokjung.github.io/connect-ai-video-motion](https://wonseokjung.github.io/connect-ai-video-motion/) | <!--n-->80<!--/n--> graphics, one living clip each, with its `kind`, licence and a prompt to copy |
 | Reel | [docs/hero_v2.mp4](docs/hero_v2.mp4) | the reel at the top in 1920x1080 (with sound: [docs/hero_v2_social.mp4](docs/hero_v2_social.mp4)) |
 | Sheet | [docs/sheet.jpg](docs/sheet.jpg) | one still per graphic at its peak |
 | Body | [docs/body_sheet.jpg](docs/body_sheet.jpg) | what the body detector sees: person area, joints, hands, finger count |

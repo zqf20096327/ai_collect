@@ -24,7 +24,7 @@ Crucible has two lanes:
   last accepted state.
 
 <p align="center">
-  <img src="docs/img/controller-run.png" alt="A playbook run in the crucible control plane: the admitted task graph with a fanned-out build and measure, one failed instance, and the judge that kept the winner." width="960">
+  <img src="crucible-desktop/docs/report-charts.png" alt="A playbook run in Crucible Playbooks: the task graph, task cards, spend and status bar, and an interactive triage report with charts." width="960">
 </p>
 
 A domain is a `crucible.toml` manifest and a set of executable commands. Domain code can use
@@ -81,10 +81,7 @@ The controller links the engine in-process ([RFC-0004](docs/rfc/RFC-0004.md)). I
 `ghcr.io/neuralmagic/crucible-controller`, built on the runtime image.
 
 <p align="center">
-  <img src="docs/img/controller-dashboard.png" alt="The dashboard: pipeline volume, capacity against the admission caps, and today's spend by kind." width="800">
-</p>
-<p align="center">
-  <img src="docs/img/controller-studio.png" alt="The draft studio: a playbook pack edited in place, compiled on save, with its launch form and task graph beside the editor." width="800">
+  <img src="crucible-desktop/docs/history.png" alt="A draft playbook run in Crucible Playbooks: the task graph and task cards beside the versioned pack history diff, with Fix with agent, Rerun, and Launch controls." width="960">
 </p>
 
 ## Why not Argo or Tekton
@@ -218,12 +215,12 @@ newest release:
 curl -fsSL https://raw.githubusercontent.com/neuralmagic/crucible/main/scripts/install-desktop.sh | sh
 ```
 
-The script takes a version (`| sh -s 0.9.0`), checks the download against its published
+The script takes a version (`| sh -s 0.9.3`), checks the download against its published
 checksum, and on macOS unpacks the app into `/Applications` (`| APPS=~/Applications sh` puts it
 in yours). By hand, on macOS:
 
 ```bash
-v=0.9.0
+v=0.9.3
 curl -LO "https://github.com/neuralmagic/crucible/releases/download/v$v/Crucible-Playbooks-v$v-aarch64-apple-darwin.zip"
 ditto -x -k "Crucible-Playbooks-v$v-aarch64-apple-darwin.zip" /Applications
 xattr -d com.apple.quarantine "/Applications/Crucible Playbooks.app"
@@ -236,7 +233,7 @@ Settings, Privacy & Security, Open Anyway allows it too.
 And on Fedora (x86_64 or aarch64):
 
 ```bash
-v=0.9.0
+v=0.9.3
 sudo dnf install "https://github.com/neuralmagic/crucible/releases/download/v$v/crucible-playbooks-$v-1.fc45.$(uname -m).rpm"
 ```
 

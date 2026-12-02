@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/readme-hero.svg" alt="科学空间文章索引：由曲面线稿与知识主题组成的视觉横幅" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme-hero.svg">
+    <img src="assets/readme-hero-animated.svg" alt="循着问题，发现科学空间。右侧是首页缓缓旋转、舒展的靛蓝色线框曲面。" width="100%">
+  </picture>
 </p>
 
 <h1 align="center">科学空间文章索引</h1>
@@ -8,13 +11,15 @@
 <p align="center">
   <a href="https://caojiaolong.github.io/spaces-index/"><strong>开始阅读</strong></a>
   ·
-  <a href="https://caojiaolong.github.io/spaces-index/#/explore">查找文章</a>
+  <a href="https://caojiaolong.github.io/spaces-index/explore/">查找文章</a>
   ·
-  <a href="https://caojiaolong.github.io/spaces-index/#/series">系列书架</a>
+  <a href="https://caojiaolong.github.io/spaces-index/series/">系列书架</a>
   ·
   <a href="https://spaces.ac.cn/">访问科学空间</a>
   ·
   <a href="#本地运行">本地运行</a>
+  ·
+  <a href="#最近更新">最近更新</a>
 </p>
 <p align="center"><sub>苏剑林「科学空间」的非官方、非商业知识库 · 主题检索 · 系列阅读 · AI 友好的原文 Markdown</sub></p>
 
@@ -28,17 +33,17 @@
 
 | 收录文章 | 知识主题 | 文章系列 | 最新文章 |
 | ---: | ---: | ---: | :---: |
-| 1349 篇 | 17 个 | 56 个 | 2026-11-28 |
+| 1350 篇 | 17 个 | 57 个 | 2026-12-02 |
 
 ## 从哪里开始
 
 | 你想做什么 | 从这里开始 |
 | --- | --- |
-| 找回一篇文章 | [文章检索](https://caojiaolong.github.io/spaces-index/#/explore)：搜索标题、标签、系列与小结，再按主题、年份、难度或已读状态缩小范围。 |
-| 围绕一个方向读下去 | [主题漫游](https://caojiaolong.github.io/spaces-index/#/topics)：浏览相关主题，发现它们共同收录的文章。 |
-| 从头读完一个系列 | [系列书架](https://caojiaolong.github.io/spaces-index/#/series)：按章节顺序阅读，查看进度，找到下一篇未读文章。 |
+| 找回一篇文章 | 搜索标题、标签、系列、小结或正文，点击匹配的正文摘录可直接读到对应段落。[文章检索](https://caojiaolong.github.io/spaces-index/explore/) |
+| 围绕一个方向读下去 | [主题漫游](https://caojiaolong.github.io/spaces-index/topics/)：浏览相关主题，发现它们共同收录的文章。 |
+| 从头读完一个系列 | [系列书架](https://caojiaolong.github.io/spaces-index/series/)：按章节顺序阅读，查看进度，找到下一篇未读文章。 |
 
-第一次来？可以从 [RoPE](https://caojiaolong.github.io/spaces-index/#/explore?q=RoPE)、[DDPM](https://caojiaolong.github.io/spaces-index/#/explore?q=DDPM) 或 [Muon](https://caojiaolong.github.io/spaces-index/#/explore?q=Muon) 开始。也可以直接翻阅下方的[完整目录](#目录)。
+第一次来？可以从 [RoPE](https://caojiaolong.github.io/spaces-index/explore/?q=RoPE)、[DDPM](https://caojiaolong.github.io/spaces-index/explore/?q=DDPM) 或 [Muon](https://caojiaolong.github.io/spaces-index/explore/?q=Muon) 开始。也可以直接翻阅下方的[完整目录](#目录)。
 
 ## 读不懂的地方，带着原文问 AI
 
@@ -62,83 +67,84 @@ Markdown 正文只做必要的格式转换，不摘要、润色、翻译或重�
 <summary><strong>展开完整主题、系列与非系列目录</strong></summary>
 
 - [深度学习基础（123 篇）](#topic-deep-learning)
-  - [重新思考学习率与Batch Size（4 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-7e434c5c57cd)
-  - [多任务学习漫谈（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-0ac96064005b)
-  - [“让Keras更酷一些！”（7 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-578e6271b73c)
-  - [文本情感分类（4 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-4b0540d8f579)
+  - [重新思考学习率与Batch Size（4 篇）](https://caojiaolong.github.io/spaces-index/series/series-7e434c5c57cd/)
+  - [多任务学习漫谈（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-0ac96064005b/)
+  - [“让Keras更酷一些！”（7 篇）](https://caojiaolong.github.io/spaces-index/series/series-578e6271b73c/)
+  - [文本情感分类（4 篇）](https://caojiaolong.github.io/spaces-index/series/series-4b0540d8f579/)
   - [非系列文章（105 篇）](#series-deep-learning-standalone)
 - [词向量与Embedding（24 篇）](#topic-embeddings)
-  - [CoSENT（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-380e395e0231)
-  - [更别致的词向量模型（6 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-83ff2143be8b)
-  - [不可思议的Word2Vec（6 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-b9f4ef1c4dfa)
+  - [CoSENT（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-380e395e0231/)
+  - [更别致的词向量模型（6 篇）](https://caojiaolong.github.io/spaces-index/series/series-83ff2143be8b/)
+  - [不可思议的Word2Vec（6 篇）](https://caojiaolong.github.io/spaces-index/series/series-b9f4ef1c4dfa/)
   - [非系列文章（9 篇）](#series-embeddings-standalone)
-- [大模型与Transformer（158 篇）](#topic-transformer)
-  - [MoE环游记（9 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-34fc554ca8f0)
-  - [MuP之上（4 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-894387d0ec66)
-  - [Transformer升级之路（21 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-43ce6f7a2fb9)
-  - [“闭门造车”之多模态思路浅谈（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-2e7d3298470e)
-  - [对齐全量微调！这是我看过最精彩的LoRA改进（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-2e10ffe13211)
-  - [重温SSM（4 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-5070561d10c9)
-  - [非系列文章（115 篇）](#series-transformer-standalone)
+- [大模型与Transformer（159 篇）](#topic-transformer)
+  - [如何让GDN2更稳定一些？（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-eb517464c459/)
+  - [MoE环游记（9 篇）](https://caojiaolong.github.io/spaces-index/series/series-34fc554ca8f0/)
+  - [MuP之上（4 篇）](https://caojiaolong.github.io/spaces-index/series/series-894387d0ec66/)
+  - [Transformer升级之路（21 篇）](https://caojiaolong.github.io/spaces-index/series/series-43ce6f7a2fb9/)
+  - [“闭门造车”之多模态思路浅谈（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-2e7d3298470e/)
+  - [对齐全量微调！这是我看过最精彩的LoRA改进（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-2e10ffe13211/)
+  - [重温SSM（4 篇）](https://caojiaolong.github.io/spaces-index/series/series-5070561d10c9/)
+  - [非系列文章（114 篇）](#series-transformer-standalone)
 - [生成模型（124 篇）](#topic-generative-models)
-  - [生成扩散模型漫谈（31 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-e48ccca641f8)
-  - [细水长flow（5 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-9738e76a3125)
-  - [变分自编码器（8 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-c26095ce70d7)
-  - [搜出来的文本（4 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-efbc1f2b0e42)
-  - [能量视角下的GAN模型（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-bf3266b9c1b3)
+  - [生成扩散模型漫谈（31 篇）](https://caojiaolong.github.io/spaces-index/series/series-e48ccca641f8/)
+  - [细水长flow（5 篇）](https://caojiaolong.github.io/spaces-index/series/series-9738e76a3125/)
+  - [变分自编码器（8 篇）](https://caojiaolong.github.io/spaces-index/series/series-c26095ce70d7/)
+  - [搜出来的文本（4 篇）](https://caojiaolong.github.io/spaces-index/series/series-efbc1f2b0e42/)
+  - [能量视角下的GAN模型（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-bf3266b9c1b3/)
   - [非系列文章（73 篇）](#series-generative-models-standalone)
 - [优化与训练（117 篇）](#topic-optimization)
-  - [让炼丹更科学一些（11 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-22f3c6204559)
-  - [慢即是快（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-ac4217dcb4fe)
-  - [流形上的最速下降（7 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-9aa52368b14f)
-  - [基于流式幂迭代的Muon实现（5 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-b7bbf4382414)
-  - [AdamW的Weight RMS的渐近估计（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-ae309a12502d)
-  - [通过msign来计算奇异值裁剪mclip（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-297337ae72f8)
-  - [msign算子的Newton-Schulz迭代（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-a60856a07854)
-  - [从动力学角度看优化算法（7 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-4b38446b55a8)
+  - [让炼丹更科学一些（11 篇）](https://caojiaolong.github.io/spaces-index/series/series-22f3c6204559/)
+  - [慢即是快（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-ac4217dcb4fe/)
+  - [流形上的最速下降（7 篇）](https://caojiaolong.github.io/spaces-index/series/series-9aa52368b14f/)
+  - [基于流式幂迭代的Muon实现（5 篇）](https://caojiaolong.github.io/spaces-index/series/series-b7bbf4382414/)
+  - [AdamW的Weight RMS的渐近估计（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-ae309a12502d/)
+  - [通过msign来计算奇异值裁剪mclip（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-297337ae72f8/)
+  - [msign算子的Newton-Schulz迭代（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-a60856a07854/)
+  - [从动力学角度看优化算法（7 篇）](https://caojiaolong.github.io/spaces-index/series/series-4b38446b55a8/)
   - [非系列文章（79 篇）](#series-optimization-standalone)
-- [数学工具（384 篇）](#topic-math)
-  - [低秩近似之路（5 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-6689ddf615c5)
-  - [SVD分解（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-cb4267a83e5b)
-  - [外微分浅谈（7 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-07dc7181b71c)
-  - [路径积分系列（5 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-f5eea49ebf11)
-  - [“熵”不起：从熵、最大熵原理到最大熵模型（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-8ebf25071da3)
-  - [高斯型积分的微扰展开（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-06b60440b9ca)
-  - [从费马大定理谈起（12 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-df510aaec380)
-  - [新理解矩阵（6 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-26a49a282f58)
-  - [求解微分方程的李对称方法（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-aeb91e162348)
-  - [数学基本技艺之23、24（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-c295ed4753b1)
-  - [纠缠的时空（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-ce0fb9687384)
-  - [费曼积分法（4 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-ec7e1e24d2d0)
-  - [轻微的扰动——摄动法简介（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-4c07e201c9e6)
-  - [费曼路径积分思想的发展（4 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-246a7a31d942)
-  - [算子与线性常微分方程（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-7a80644aeae9)
-  - [费曼积分法——积分符号内取微分（4 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-e14089cebdfb)
-  - [《教材如何写》（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-f9866e4ce115)
-  - [自然极值（8 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-5e3917ad3216)
-  - [向量（5 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-fae158475ede)
-  - [微积分学习（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-d050b16b4d9c)
-  - [非系列文章（298 篇）](#series-math-standalone)
+- [数学工具（383 篇）](#topic-math)
+  - [低秩近似之路（5 篇）](https://caojiaolong.github.io/spaces-index/series/series-6689ddf615c5/)
+  - [SVD分解（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-cb4267a83e5b/)
+  - [外微分浅谈（7 篇）](https://caojiaolong.github.io/spaces-index/series/series-07dc7181b71c/)
+  - [路径积分系列（5 篇）](https://caojiaolong.github.io/spaces-index/series/series-f5eea49ebf11/)
+  - [“熵”不起：从熵、最大熵原理到最大熵模型（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-8ebf25071da3/)
+  - [高斯型积分的微扰展开（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-06b60440b9ca/)
+  - [从费马大定理谈起（12 篇）](https://caojiaolong.github.io/spaces-index/series/series-df510aaec380/)
+  - [新理解矩阵（6 篇）](https://caojiaolong.github.io/spaces-index/series/series-26a49a282f58/)
+  - [求解微分方程的李对称方法（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-aeb91e162348/)
+  - [数学基本技艺之23、24（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-c295ed4753b1/)
+  - [纠缠的时空（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-ce0fb9687384/)
+  - [费曼积分法（4 篇）](https://caojiaolong.github.io/spaces-index/series/series-ec7e1e24d2d0/)
+  - [轻微的扰动——摄动法简介（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-4c07e201c9e6/)
+  - [费曼路径积分思想的发展（4 篇）](https://caojiaolong.github.io/spaces-index/series/series-246a7a31d942/)
+  - [算子与线性常微分方程（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-7a80644aeae9/)
+  - [费曼积分法——积分符号内取微分（4 篇）](https://caojiaolong.github.io/spaces-index/series/series-e14089cebdfb/)
+  - [《教材如何写》（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-f9866e4ce115/)
+  - [自然极值（8 篇）](https://caojiaolong.github.io/spaces-index/series/series-5e3917ad3216/)
+  - [向量（5 篇）](https://caojiaolong.github.io/spaces-index/series/series-fae158475ede/)
+  - [微积分学习（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-d050b16b4d9c/)
+  - [非系列文章（297 篇）](#series-math-standalone)
 - [概率统计与信息论（85 篇）](#topic-probability-info)
-  - [最小熵原理（6 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-2e7e2c469894)
+  - [最小熵原理（6 篇）](https://caojiaolong.github.io/spaces-index/series/series-2e7e2c469894/)
   - [非系列文章（79 篇）](#series-probability-info-standalone)
 - [几何与方程（106 篇）](#topic-geometry-equations)
-  - [理解黎曼几何（8 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-41868e210e17)
+  - [理解黎曼几何（8 篇）](https://caojiaolong.github.io/spaces-index/series/series-41868e210e17/)
   - [非系列文章（98 篇）](#series-geometry-equations-standalone)
 - [NLP与信息抽取（94 篇）](#topic-nlp)
-  - [中文分词系列（8 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-73a0edf1cd6e)
-  - [OCR技术浅探（10 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-2315cbccffcf)
+  - [中文分词系列（8 篇）](https://caojiaolong.github.io/spaces-index/series/series-73a0edf1cd6e/)
+  - [OCR技术浅探（10 篇）](https://caojiaolong.github.io/spaces-index/series/series-2315cbccffcf/)
   - [非系列文章（76 篇）](#series-nlp-standalone)
 - [工程工具（124 篇）](#topic-engineering)
-  - [通用爬虫探索（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-c6d727fb3c99)
+  - [通用爬虫探索（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-c6d727fb3c99/)
   - [非系列文章（121 篇）](#series-engineering-standalone)
 - [天文科普（197 篇）](#topic-astronomy)
   - [非系列文章（197 篇）](#series-astronomy-standalone)
 - [物理化学（123 篇）](#topic-physics-chemistry)
-  - [一本对称闯物理：相对论力学（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-0ca64e521336)
-  - [一维弹簧的运动（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-b0ed9e05e7b3)
-  - [力学系统及其对偶性（3 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-e231e49a335f)
-  - [电偶极子浅探（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-04bb391ccb3d)
+  - [一本对称闯物理：相对论力学（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-0ca64e521336/)
+  - [一维弹簧的运动（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-b0ed9e05e7b3/)
+  - [力学系统及其对偶性（3 篇）](https://caojiaolong.github.io/spaces-index/series/series-e231e49a335f/)
+  - [电偶极子浅探（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-04bb391ccb3d/)
   - [非系列文章（114 篇）](#series-physics-chemistry-standalone)
 - [生物自然（30 篇）](#topic-biology)
   - [非系列文章（30 篇）](#series-biology-standalone)
@@ -147,7 +153,7 @@ Markdown 正文只做必要的格式转换，不摘要、润色、翻译或重�
 - [科普问答与百科（97 篇）](#topic-popular-science)
   - [非系列文章（97 篇）](#series-popular-science-standalone)
 - [资源与站务（113 篇）](#topic-resources)
-  - [语料（2 篇）](https://caojiaolong.github.io/spaces-index/#/series/series-12d8681743bb)
+  - [语料（2 篇）](https://caojiaolong.github.io/spaces-index/series/series-12d8681743bb/)
   - [非系列文章（111 篇）](#series-resources-standalone)
 - [阅读写作与随笔（176 篇）](#topic-essays)
   - [非系列文章（176 篇）](#series-essays-standalone)
@@ -159,16 +165,16 @@ Markdown 正文只做必要的格式转换，不摘要、润色、翻译或重�
 
 ## 最近 10 篇文章
 
+- 2026-12-02 - [如何让GDN2更稳定一些？（二）](https://spaces.ac.cn/archives/12029) - [查看系列](https://caojiaolong.github.io/spaces-index/series/series-eb517464c459/)
 - 2026-11-28 - [Bytepiece 0.8.0：更高效的Unigram Tokenizer](https://spaces.ac.cn/archives/12024)
 - 2026-11-23 - [Muon背后的优化理论：1. 全量、随机与动量](https://spaces.ac.cn/archives/12014)
 - 2026-11-17 - [最佳学习率调度的变分估计](https://spaces.ac.cn/archives/12010)
-- 2026-11-09 - [让炼丹更科学一些（十一）：无调度学习率新思路](https://spaces.ac.cn/archives/12003) - [查看系列](https://caojiaolong.github.io/spaces-index/#/series/series-22f3c6204559)
+- 2026-11-09 - [让炼丹更科学一些（十一）：无调度学习率新思路](https://spaces.ac.cn/archives/12003) - [查看系列](https://caojiaolong.github.io/spaces-index/series/series-22f3c6204559/)
 - 2026-11-01 - [平均之路：从Attention到TTT](https://spaces.ac.cn/archives/11993)
 - 2026-10-27 - [从参数对称性到有效学习率](https://spaces.ac.cn/archives/11985)
 - 2026-10-19 - [连续化 Softmax Attention](https://spaces.ac.cn/archives/11980)
-- 2026-10-15 - [慢即是快：2. Adam的尽头还是Muon？](https://spaces.ac.cn/archives/11964) - [查看系列](https://caojiaolong.github.io/spaces-index/#/series/series-ac4217dcb4fe)
-- 2026-10-09 - [如何让GDN2更稳定一些？](https://spaces.ac.cn/archives/11945)
-- 2026-10-03 - [通过微扰分析求解等式约束优化问题](https://spaces.ac.cn/archives/11928)
+- 2026-10-15 - [慢即是快：2. Adam的尽头还是Muon？](https://spaces.ac.cn/archives/11964) - [查看系列](https://caojiaolong.github.io/spaces-index/series/series-ac4217dcb4fe/)
+- 2026-10-09 - [如何让GDN2更稳定一些？（一）](https://spaces.ac.cn/archives/11945) - [查看系列](https://caojiaolong.github.io/spaces-index/series/series-eb517464c459/)
 
 ## 主题分类
 
@@ -373,9 +379,15 @@ Markdown 正文只做必要的格式转换，不摘要、润色、翻译或重�
 
 <a id="topic-transformer"></a>
 <details>
-<summary><strong>大模型与Transformer</strong> · 158 篇</summary>
+<summary><strong>大模型与Transformer</strong> · 159 篇</summary>
 
 [返回目录](#目录)
+
+<a id="series-transformer-4b6012174b"></a>
+#### 如何让GDN2更稳定一些？ [返回目录](#目录)
+
+- 2026-10-09 - [如何让GDN2更稳定一些？（一）](https://spaces.ac.cn/archives/11945)
+- 2026-12-02 - [如何让GDN2更稳定一些？（二）](https://spaces.ac.cn/archives/12029)
 
 <a id="series-transformer-f5569856ba"></a>
 #### MoE环游记 [返回目录](#目录)
@@ -449,7 +461,6 @@ Markdown 正文只做必要的格式转换，不摘要、润色、翻译或重�
 
 - 2026-11-01 - [平均之路：从Attention到TTT](https://spaces.ac.cn/archives/11993)
 - 2026-10-19 - [连续化 Softmax Attention](https://spaces.ac.cn/archives/11980)
-- 2026-10-09 - [如何让GDN2更稳定一些？](https://spaces.ac.cn/archives/11945)
 - 2026-08-09 - [除了交叉熵，LM Loss还有什么选择？](https://spaces.ac.cn/archives/11854)
 - 2026-08-04 - [简单谈谈K3的MoE和Attention](https://spaces.ac.cn/archives/11848)
 - 2026-07-21 - [将Softmax Attention线性化为Gated DeltaNet](https://spaces.ac.cn/archives/11823)
@@ -884,7 +895,7 @@ Markdown 正文只做必要的格式转换，不摘要、润色、翻译或重�
 
 <a id="topic-math"></a>
 <details>
-<summary><strong>数学工具</strong> · 384 篇</summary>
+<summary><strong>数学工具</strong> · 383 篇</summary>
 
 [返回目录](#目录)
 
@@ -1058,7 +1069,6 @@ Markdown 正文只做必要的格式转换，不摘要、润色、翻译或重�
 #### 非系列文章 [返回目录](#目录)
 
 - 2026-10-19 - [连续化 Softmax Attention](https://spaces.ac.cn/archives/11980)
-- 2026-10-09 - [如何让GDN2更稳定一些？](https://spaces.ac.cn/archives/11945)
 - 2026-10-03 - [通过微扰分析求解等式约束优化问题](https://spaces.ac.cn/archives/11928)
 - 2026-09-21 - [排序不等式及其推广](https://spaces.ac.cn/archives/11910)
 - 2026-07-29 - [解构Scaling Law：优化、架构、数据的三重奏](https://spaces.ac.cn/archives/11833)
@@ -1642,10 +1652,4 @@ Markdown 正文只做必要的格式转换，不摘要、润色、翻译或重�
 - 2021-06-11 - [SimBERTv2来了！融合检索和生成的RoFormer-Sim模型](https://spaces.ac.cn/archives/8454)
 - 2021-05-01 - [GlobalPointer：用统一的方式处理嵌套和非嵌套NER](https://spaces.ac.cn/archives/8373)
 - 2021-04-26 - [中文任务还是SOTA吗？我们给SimCSE补充了一些实验](https://spaces.ac.cn/archives/8348)
-- 2021-04-16 - [搜狐文本匹配：基于条件LayerNorm的多任务baseline](https://spaces.ac.cn/archives/8337)
-- 2021-04-11 - [无监督语义相似度哪家强？我们做了个比较全面的评测](https://spaces.ac.cn/archives/8321)
-- 2021-04-03 - [P-tuning：自动构建模版，释放语言模型潜能](https://spaces.ac.cn/archives/8295)
-- 2021-03-05 - [短文本匹配Baseline：脱敏数据使用预训练模型的尝试](https://spaces.ac.cn/archives/8213)
-- 2021-02-09 - [一个二值化词向量模型，是怎么跟果蝇搭上关系的？](https://spaces.ac.cn/archives/8159)
-- 2021-01-26 - [Seq2Seq重复解码现象的理论分析尝试](https://spaces.ac.cn/archives/8128)
-- 2021-01-11 - [你可能不需要BERT-flow：一个
+- 2021-04-16 - [搜狐文本匹配：基于条件LayerNorm的多任务baseline](https://spaces.ac.cn

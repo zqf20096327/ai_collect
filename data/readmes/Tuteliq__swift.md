@@ -49,7 +49,7 @@ Add Tuteliq to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Tuteliq/swift.git", from: "3.2.0")
+    .package(url: "https://github.com/Tuteliq/swift.git", from: "4.0.0")
 ]
 ```
 
@@ -62,6 +62,33 @@ https://github.com/Tuteliq/swift.git
 
 - Swift 5.9+
 - iOS 15+ / macOS 12+ / tvOS 15+ / watchOS 8+ / visionOS 1+
+
+### Migrating from 3.x
+
+4.0.0 types the fields the API sends from a fixed set of values, so you compare against enum cases instead of strings. Where a newer API adds a value this version doesn't know, the response still decodes.
+
+| 3.x | 4.0.0 |
+|---|---|
+| `DocumentValidationResult.quality: String` | `DocumentQuality`: `.good`, `.poor`, `.invalid`, or `.unknown` for a value this version doesn't know |
+| `VerificationSession.verificationMode: String?` | `SessionVerificationMode?`; `nil` for a mode this version doesn't know |
+| `level: String` on `DetectionResult`, `AnalyseMultiEndpointResult`, `DocumentPageEndpointResult` and the synthetic content results | `ContentSeverity` |
+| `UnsafeResult.riskLevel: String?` | `ContentSeverity?` |
+| `DocumentAnalysisResult.overallSeverity`, `DocumentPageResult.pageSeverity` and `DocumentFlaggedPage.severity` (`String`) | `ContentSeverity` |
+| `VoiceStreamConfig.analysisTypes: [String]?` | `[VoiceAnalysisType]?`, e.g. `[.bullying, .unsafe]` |
+| `PolicyRuleAction.overrideSeverity: String?` | `RuleSeverity?` |
+
+Changes that need an edit:
+
+- **Comparisons with strings** (`result.quality == "poor"`) become comparisons with cases (`result.quality == .poor`). Where you need the string, use `.rawValue`.
+- **New enum case.** `ContentSeverity` gained `.unknown`, so an exhaustive `switch` over it needs that case or a `default`. `.unknown` has no place in a severity order, so decide explicitly how your code treats it (for example, route it to review) instead of comparing it with `.high` or `.critical`.
+
+Behaviour changes, with no compile error:
+
+- **A severity this version doesn't know** decodes as `ContentSeverity.unknown`. In 3.x, an unknown `overall_severity` failed the whole response.
+- **An unknown `chip_policy` on a new session** decodes as `nil` instead of failing `createVerificationSession`.
+- **A policy rule saved with an override severity this version doesn't know** lists with `overrideSeverity` set to `nil`. If you update that rule from the listed value, the override is not sent back, so avoid re-saving such rules from this SDK version.
+
+`language` and `ageGroup` stay `String`, because the API accepts any language code and free age group labels such as `"11-13"`.
 
 ### Migrating from 2.x
 
@@ -452,7 +479,7 @@ Real-time voice analysis over WebSocket (`URLSessionWebSocketTask`, no dependenc
 
 ```swift
 let session = tuteliq.voiceStream(
-    config: VoiceStreamConfig(intervalSeconds: 10, analysisTypes: ["bullying", "unsafe"]),
+    config: VoiceStreamConfig(intervalSeconds: 10, analysisTypes: [.bullying, .unsafe]),
     handlers: VoiceStreamHandlers(
         onTranscription: { print("Transcript: \($0.text)") },
         onAlert: { print("Alert: \($0.category) (\($0.severity))") }
@@ -576,6 +603,8 @@ print(age.livenessValid, identity.faceConfidence ?? 0)
 **Chip policy.** `chipPolicy` on `CreateVerificationSessionInput` sets how a passport or ID card chip read counts as document evidence: `.optional` (the default: the document photo is required and a chip read adds to it), `.required` (the photo and a chip read that proves itself genuine), or `.insteadOfPhoto` (a chip read that proves itself genuine replaces the photo; otherwise the user photographs the document). The server enforces it, so the app can't change it. The hosted page has no chip step: it always uses the photo, so a `.required` session can only be completed in a native app on an iPhone that reads chips.
 
 **Auto-capture.** `autoCapture` on `CreateVerificationSessionInput` sets whether the capture UI takes the document photo itself once the document is framed, steady and sharp (`true`, the default), or the user taps Capture (`false`). The hosted page follows it, and it is returned on the session. In your own capture UI, read `mode.capturesAutomatically`.
+
+**Document country.** `documentCountry` on `CreateVerificationSessionInput` names the country the document is from, as a `DocumentCountry` (`.sweden`, `.northMacedonia`). It helps read a document that names no country, such as most driving licences; the document's own country always wins, and a different one comes back as a warning. To set it from the device instead, pass it to `VerificationSessionClient(credentials:documentCountry:)`: it then travels with every document upload and the submit. `DocumentCountry(isoCode:)` maps a `Locale` region code, and `localizedName(in:)` gives a name for a country picker.
 
 | | Age | Identity |
 |---|---|---|

@@ -45,7 +45,7 @@ hotdog -m "qwen3.8-flash-next" -p "See if you can improve the test coverage. @pa
 
 ### Install from npm (optional)
 
-The same source tree is published as `@read-receipt/hotdog`. From v0.13.0 every npm version is published from a tagged GitHub release with npm provenance.
+The same source tree is published as `@read-receipt/hotdog`. Every npm version is published from a tagged GitHub release with npm provenance.
 
 ```sh
 # global: links `hotdog` into ~/.bun/bin (already on your PATH if bun's installer set it up)
@@ -76,10 +76,10 @@ Then point it at your inference server (`HOTDOG_AI_URL`/`HOTDOG_API_KEY` or `pro
 - **Tiny core, extensions to build out the agent you want.** Disable any feature you don't like, drop in your own extensions to add new functionality.
 
 ### UI Modes
-- **One-shot CLI** -- non-interactive single prompt (`hotdog -p "your prompt"`). _(stable)_
-- **Interactive CLI** -- readline-based interactive session (`hotdog` or `hotdog cli`). _(stable)_
-- **Web UI** -- webserver mode (`hotdog webui`). _(beta)_
-- **Machine interface** -- JSONL over stdio: `hotdog rpc` (persistent) or `-p --json-events` (single turn). _(stable)_
+- **One-shot CLI** -- non-interactive single prompt (`hotdog -p "your prompt"`).
+- **Interactive CLI** -- readline-based interactive session (`hotdog` or `hotdog cli`).
+- **Web UI** -- webserver mode (`hotdog webui`).
+- **Machine interface** -- JSONL over stdio: `hotdog rpc` (persistent) or `-p --json-events` (single turn).
 
 ### Features
 - **Tool calling** -- File operations, bash, HTTP requests, web search, and more
@@ -91,7 +91,7 @@ Then point it at your inference server (`HOTDOG_AI_URL`/`HOTDOG_API_KEY` or `pro
 - **Subagents and Workflow graphs** -- Delegate work to background task agents, workflows for long-horizon tasks with reviewed steps. Automatic fan out to all configured providers.
 - **Handoff tool** -- Clear context and restart with a prepared plan for multi-phase tasks
 - **Machine interface** -- `hotdog rpc`: versioned JSONL commands/events over stdin/stdout, plus one-shot `--json-events` streams ([spec](docs/machine-rpc.md))
-- **Tool-call approvals** -- Opt-in `userGate`: allow / deny / ask before a tool call runs
+- **Tool-call approvals** -- `userGate` (on by default, set `userGate.enabled: false` to opt out): allow / deny / ask before a tool call runs
 - **File attachments** -- Reference files inline with @filepath syntax in user input
 - **Session logging** -- JSONL session logs for debugging and auditing
 
@@ -150,12 +150,12 @@ Full list of subcommands, CLI flags, and interactive slash commands: [CLI refere
 
 This hotdog comes with minimal guardrails by default. A dedicated host, a vm, or at least a container is recommended. See [examples/](examples/).
 
-What ships on by default: the tool execution plane (`toolExec: "worker"`) runs the tagged tools (`bash`, `read`, `grep`) in pooled out-of-process executors, so a tool crash cannot take down your session, and provider keys never enter the process that executes agent-authored commands (unless you turn scrubbing off with `envScrubbing: false`, which opts the whole plane into your full environment). On Linux with bubblewrap installed, each session's executor additionally runs in a jail: no `$HOME`, no config files, read-write only inside your workspace roots (`execFence: "probe"`). Run `hotdog info` to see the posture (`Tools Exec: worker (fence: bwrap | off | none -- probe failed)`); an unavailable fence is always reported, never assumed. See [SECURITY.md](SECURITY.md) for the boundary and its honest limits.
+What ships on by default: the tool execution plane (`toolExec: "worker"`) runs the tagged tools (`bash`, `read`, `grep`, `find`, `project_info`) in pooled out-of-process executors, so a tool crash cannot take down your session, and provider keys never enter the process that executes agent-authored commands (unless you turn scrubbing off with `envScrubbing: false`, which opts the whole plane into your full environment). On Linux with bubblewrap installed (macOS with seatbelt), each session's executor additionally runs in a jail: no `$HOME`, no config files, read-write only inside your workspace roots (`execFence: "probe"`). Run `hotdog info` to see the posture (`Tools Exec: worker (fence: bwrap | seatbelt | off | none -- probe failed)`, or `inline (unfenced)`); an unavailable fence is always reported, never assumed. See [SECURITY.md](SECURITY.md) for the boundary and its honest limits.
 
 When you want the agent reined in further:
 
 - `--sandbox` restricts the agent to tools with no side effects: no file writes, no network, no external commands.
-- `userGate` prompts you before risky tool calls: allow / deny / ask.
+- `userGate` is on by default. `default: "allow"` means the deny list -- which ships vetoing `rm`, `curl`, `wget`, `nc`, `sudo`, `dd` -- is the only thing that holds a call, so nothing prompts. Set `default: "ask"` to make the allow list the capability list (uncovered and unreadable calls prompt, including `agent_browser`/`codemode`), or `default: "deny"` for an allowlist-only run; `enabled: false` turns the whole gate off.
 - Disable the `bash` tool. Inside a working fence it can already only reach your workspace roots; unfenced (inline mode, no bwrap, macOS/Windows) it still runs with your own permissions and can do anything the user you run it as can do. Be careful what you give agents with `bash` access to.
 
 ## Extension Anatomy

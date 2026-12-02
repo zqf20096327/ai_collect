@@ -9,13 +9,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-BSL%201.1-blue.svg" alt="License: BSL 1.1"></a>
   <a href="https://duckdb.org"><img src="https://img.shields.io/badge/DuckDB-1.5.6-green.svg" alt="DuckDB"></a>
   <a href="https://github.com/DataZooDE/anofox-ml/actions/workflows/MainDistributionPipeline.yml"><img src="https://github.com/DataZooDE/anofox-ml/actions/workflows/MainDistributionPipeline.yml/badge.svg?branch=main" alt="Build"></a>
-  <img src="https://img.shields.io/badge/estimators-196-brightgreen.svg" alt="196 estimators">
+  <img src="https://img.shields.io/badge/estimators-217-brightgreen.svg" alt="217 estimators">
   <a href="#-claude-code-skills"><img src="https://img.shields.io/badge/Claude_Code-AI_skills_plugin-8A2BE2" alt="Claude Code plugin"></a>
   <a href="https://datazoode.github.io/anofox-ml/"><img src="https://img.shields.io/badge/try_it-in_your_browser-2f6f5e" alt="Try it in your browser"></a>
   <img src="https://img.shields.io/badge/status-early%20development-orange.svg" alt="Status: early development">
 </p>
 
-A DuckDB extension that brings the [anofox-ml](https://github.com/sipemu/anofox-ml) Rust library into SQL: 196 scikit-learn-compatible estimators, checked against scikit-learn. You fit a model per group with an aggregate, store it as a `BLOB` and predict with it in any later query.
+A DuckDB extension that brings the [anofox-ml](https://github.com/sipemu/anofox-ml) Rust library into SQL: 217 scikit-learn-compatible estimators, checked against scikit-learn. You fit a model per group with an aggregate, store it as a `BLOB` and predict with it in any later query.
 
 > **Status: early development.** The functions below work and are tested; the API may still change.
 
@@ -74,7 +74,7 @@ A DuckDB extension that brings the [anofox-ml](https://github.com/sipemu/anofox-
 
 ### From the Community Extensions Repository
 
-anofox_ml is a [DuckDB community extension](https://duckdb.org/community_extensions/) for DuckDB v1.5.6 and v2.0.0 on Linux, macOS, Windows and DuckDB-Wasm:
+anofox_ml is a [DuckDB community extension](https://duckdb.org/community_extensions/) for DuckDB v1.5.6 and v2.0.1 on Linux, macOS, Windows and DuckDB-Wasm:
 
 ```sql
 INSTALL anofox_ml FROM community;
@@ -86,10 +86,10 @@ You can also download a prebuilt binary from a GitHub release, or build it from 
 
 ### From a GitHub Release
 
-Every [release](https://github.com/DataZooDE/anofox-ml/releases) has a zip per platform (Linux, macOS and Windows; amd64 / arm64) and DuckDB version, since DuckDB v1.5.6 and v2.0.0 are both supported. The DuckDB version is part of the file name, e.g. `anofox_ml-v0.4.0-duckdb-v1.5.6-linux_amd64.zip` or `…-duckdb-v2.0.0-linux_amd64.zip`. A binary loads only into the DuckDB version it was built for. Unzip it and keep the file name `anofox_ml.duckdb_extension`, because DuckDB derives the entry point from the name. The binaries are not signed, so DuckDB needs `allow_unsigned_extensions`:
+Every [release](https://github.com/DataZooDE/anofox-ml/releases) has a zip per platform (Linux, macOS and Windows; amd64 / arm64) and DuckDB version, since DuckDB v1.5.6 and v2.0.1 are both supported (the DuckDB-Wasm 2.0 builds are for v2.0.0, the engine `@duckdb/duckdb-wasm` bundles). The DuckDB version is part of the file name, e.g. `anofox_ml-v0.5.0-duckdb-v1.5.6-linux_amd64.zip` or `…-duckdb-v2.0.1-linux_amd64.zip`. A binary loads only into the DuckDB version it was built for. Unzip it and keep the file name `anofox_ml.duckdb_extension`, because DuckDB derives the entry point from the name. The binaries are not signed, so DuckDB needs `allow_unsigned_extensions`:
 
 ```bash
-unzip anofox_ml-v0.4.0-duckdb-v1.5.6-linux_amd64.zip
+unzip anofox_ml-v0.5.0-duckdb-v1.5.6-linux_amd64.zip
 duckdb -unsigned
 ```
 
@@ -102,7 +102,7 @@ The setting can only be given when the database is opened, e.g. `duckdb.connect(
 
 ### DuckDB-Wasm
 
-The extension runs in the browser too: **[try it in the playground](https://datazoode.github.io/anofox-ml/)**, DuckDB-Wasm with anofox_ml and example queries, nothing to install. CI runs the SQL test suite on the `wasm_eh` builds in DuckDB-Wasm, under Node for DuckDB 1.5.6 and 2.0 and in headless Chromium through the playground page for 2.0 (`test/wasm`). `wasm_mvp` and `wasm_threads` are built and checked statically: DuckDB-Wasm's threaded runtime cannot load any extension at the moment, DuckDB's own included ([extension-ci-tools#453](https://github.com/duckdb/extension-ci-tools/issues/453)). In the browser everything runs on one thread, so fits that use several threads natively (forests, boosting, tuning) are slower, and memory is limited to the browser tab's heap. `PerpetualRegressor` / `PerpetualClassifier` are not in the wasm builds, because their library always starts its own threads.
+The extension runs in the browser too: **[try it in the playground](https://datazoode.github.io/anofox-ml/)**, DuckDB-Wasm with anofox_ml and example queries, nothing to install. CI runs the SQL test suite on the `wasm_eh` builds in DuckDB-Wasm, under Node for DuckDB 1.5.6 and 2.0 and in headless Chromium through the playground page for 2.0 (`test/wasm`). `wasm_mvp` is built and checked statically. `wasm_threads` is built for DuckDB 1.5.6 only: DuckDB-Wasm's threaded runtime cannot load any extension at the moment, DuckDB's own included ([extension-ci-tools#453](https://github.com/duckdb/extension-ci-tools/issues/453)), and the 2.0 toolchain links it with shared memory, which Rust's prebuilt standard library can't join. In the browser everything runs on one thread, so fits that use several threads natively (forests, boosting, tuning) are slower, and memory is limited to the browser tab's heap. `PerpetualRegressor` / `PerpetualClassifier` are not in the wasm builds, because their library always starts its own threads.
 
 ### From Source
 
@@ -117,7 +117,7 @@ GEN=ninja make release       # or: make release -j$(nproc)
 # and build/release/duckdb starts a shell with it already loaded.
 ```
 
-The `duckdb` submodule is pinned to v1.5.6, so a source build targets DuckDB v1.5.6. The same source builds against DuckDB 2.0 (the differences live in `src/include/duckdb_compat.hpp`). For a 2.0 build, check out `duckdb` at `v2.0.0` and `extension-ci-tools` at `v2.0-cyanoptera`; CI builds and tests both.
+The `duckdb` submodule is pinned to v1.5.6, so a source build targets DuckDB v1.5.6. The same source builds against DuckDB 2.0 (the differences live in `src/include/duckdb_compat.hpp`). For a 2.0 build, check out `duckdb` at `v2.0.1` and `extension-ci-tools` at `v2.0-cyanoptera`; CI builds and tests both.
 
 ## 🚀 Quick Start
 
@@ -172,7 +172,9 @@ SELECT unnest(list(id ORDER BY id)) AS id,
 FROM train ORDER BY score LIMIT 3;
 
 -- clustering on your own distance (here |Δprice|, any pairwise measure works): one row of
--- distances to every point per point, in the same order; Dbscan with "metric": "Precomputed"
+-- distances to every point per point, in the same order. Dbscan, Hdbscan, Optics and
+-- AgglomerativeClustering (not Ward) take "metric": "Precomputed"; AffinityPropagation and
+-- SpectralClustering take similarities with "affinity": "Precomputed"
 WITH p AS (SELECT id, price FROM train WHERE store = 'store_0' AND id < 120),
      d AS (SELECT a.id, list(abs(a.price - b.price) ORDER BY b.id) AS dist FROM p a, p b GROUP BY a.id)
 SELECT unnest(list(id ORDER BY id)) AS id,
@@ -264,11 +266,15 @@ The skills live in [`plugins/anofox-ml/`](plugins/anofox-ml/). For development, 
 | `ml_transform_y(model, [y1, y2, …])` | Scores of the second block (`DOUBLE[]`) of `Cca`, `PlsCanonical` and `PlsSvd`, whose `ml_transform` gives the X scores |
 | `ml_score_samples(model, [x1, x2, …])` | Per-sample scores, e.g. outlier scores or log-likelihoods (`DOUBLE[]`) |
 | `ml_staged_predict(model, [x1, x2, …])` | Boosting kinds (gradient boosting, HGB, LGBM): the prediction after each stage (`DOUBLE[]`; the class or label index per stage for classifiers). The last entry equals `ml_predict` |
+| `ml_staged_predict_proba(model, [x1, x2, …])`, `ml_staged_decision_function(model, [x1, x2, …])` | Boosting classifiers: class probabilities (stage-major, `stages × classes` values: entry `k · classes + c` is class `c` after stage `k + 1`) or raw scores after each stage |
+| `ml_leaf_indices(model, [x1, x2, …])` | Trees, forests and boosting (scikit-learn's `apply`): the leaf of the row in every tree (`BIGINT[]`, stage-major for boosting) |
+| `ml_oob_prediction(model)`, `ml_oob_decision_function(model)` | Forests and bagging fitted with `"oob_score": true`: the out-of-bag prediction (`DOUBLE[]`) or class probabilities (`DOUBLE[][]`) of every training row, in fit order (NaN for a row never out of bag) |
 | `ml_cluster_agg(kind, [x1, x2, …] [, params [, weight]])` | Aggregate: fit a clustering (or outlier) estimator on the group and return one label per row (`BIGINT[]`; `-1` is noise for DBSCAN-like methods) |
 | `ml_outlier_score_agg(kind, [x1, x2, …] [, params [, weight]])` | Aggregate: fit an outlier detector on the group and return one score per row (`DOUBLE[]`; lower is more anomalous, as in scikit-learn) |
 | `ml_fit_transform_agg(kind, [y,] [x1, x2, …] [, params [, weight]])` | Aggregate: fit on the group and return each row's output (`DOUBLE[][]`): the training embedding of t-SNE, Isomap, LLE and MDS, TargetEncoder's cross-fitted encoding, or `transform` of the training rows |
 | `ml_model_info(model)` | `STRUCT` of kind, `n_features`, `classes`, `capabilities` (supported methods), `params` (JSON), `format_version`, `crate_version`, `labels` (string class labels), and the training statistics `n_iter`, `inertia` (KMeans) and `oob_score` (forests with `oob_score: true`), NULL where the model has none |
 | `ml_permutation_importance_agg(model, y, [x1, x2, …] [, options])` | Aggregate over evaluation rows: `STRUCT(feature, importance_mean, importance_std)[]`, the drop in a metric when feature `feature` (1-based, as in `x[feature]`) is shuffled. Options: `metric` (any metric aggregate name; default `accuracy` for classifiers, `r2` otherwise; losses are negated so higher = more important), `metric_options`, `n_repeats` (5), `seed` |
+| `ml_radius_neighbors(model, [x1, x2, …] [, radius])` | As `ml_kneighbors`, the training rows within `radius` (the radius kinds default to their fitted radius; the kNN kinds and `NearestNeighbors` need one), nearest first |
 | `ml_kneighbors(model, [x1, x2, …] [, k])` | `STRUCT(indices BIGINT[], distances DOUBLE[])` of the `k` nearest training rows of a `KnnClassifier` / `KnnRegressor` (default: its `n_neighbors`), nearest first. `indices` are 0-based positions in the fit's input order, so fit with `ORDER BY` to map them back to rows |
 | `ml_rfe_agg(kind, y, [x1, x2, …] [, params [, options]])` | Aggregate: recursive feature elimination, as scikit-learn's `RFE`. Each round fits `kind` and drops the `step` weakest features (by `feature_importances`, or by the absolute coefficients) until `n_features_to_select` remain (default: half; counts or fractions). Returns `STRUCT(support BOOLEAN[], ranking INTEGER[], model BLOB)`; `model` is fitted on the selected features, in their original order |
 | `ml_mutual_info_agg(y, [x1, x2, …] [, options])` | Aggregate: mutual information (nats) between each feature and `y`, as scikit-learn's `mutual_info_regression` / `mutual_info_classif` (`DOUBLE[]`). `y` may be `VARCHAR`. Options: `discrete_target`, `discrete_features` (`"auto"`, `true` or 1-based positions), `n_neighbors` (3), `seed` |
@@ -279,6 +285,11 @@ The skills live in [`plugins/anofox-ml/`](plugins/anofox-ml/). For development, 
 | `ml_multiple_impute_agg(id, [x1, x2, …] [, options] ORDER BY id)` | Aggregate: multiple imputation as Hmisc's `aregImpute` (additive regression + predictive mean matching). A NULL element is a missing value; returns `STRUCT(imputation, id, x DOUBLE[])[]`, `n_impute` completed copies of the rows. Options: `n_impute` (5), `nk` (3), `tlinear`, `burnin`, `match` (`"weighted"` / `"closest"`), `fweighted`, `kinds` (per column `"numeric"` / `"linear"` / `"categorical"`), `seed` (1, as R's `set.seed(1)`) |
 | `ml_spectral_embedding_agg(src, dst [, weight [, options]])` | Aggregate over the edges of an undirected graph: `STRUCT(node, embedding DOUBLE[])[]`, scikit-learn's `spectral_embedding` (options `n_components` (2), `drop_first` (true)) |
 | `ml_model_fitted(model)` | The fitted state as JSON: coefficients, centroids, components, trees, … (arrays as `{"v", "dim", "data"}`, e.g. `json_extract(ml_model_fitted(m), '$.coef.data')`) |
+| `ml_feature_names_out(model [, input_names VARCHAR[]])` | Output column names of a transformer (scikit-learn's `get_feature_names_out`): `PolynomialFeatures`, `SplineTransformer`, `RcsTransformer`, `OneHotEncoder`, the scalers, `Pipeline`, `FeatureUnion`, `ColumnTransformer`; inputs default to `x0`, `x1`, … |
+| `ml_log_marginal_likelihood(model)` | Log-marginal likelihood of a fitted Gaussian process's kernel |
+| `ml_sample(model, n [, seed])` | `n` draws from a fitted `KernelDensity` or `GaussianMixture` (`DOUBLE[][]`) |
+| `ml_bic(model, [x1, x2, …])`, `ml_aic(model, [x1, x2, …])`, `ml_perplexity(model, [x1, x2, …])` | Aggregates over rows: BIC / AIC of a `GaussianMixture`, perplexity of a `LatentDirichletAllocation` |
+| `ml_predict_cov_agg(model, [x1, x2, …] ORDER BY …)`, `ml_sample_y_agg(model, [x1, x2, …] [, options] ORDER BY …)` | Aggregates over rows, joint across them: a `GaussianProcessRegressor`'s posterior covariance (`n × n`) and posterior draws (one `DOUBLE[]` of `n_samples` draws per row; options `n_samples` (1), `seed`), in the `ORDER BY` order |
 | `ml_coefficients(model)` | `STRUCT(coef DOUBLE[][], intercept DOUBLE[])` of a linear model (one `coef` row per class for multiclass models) |
 | `ml_cluster_centers(model)` | `DOUBLE[][]`: centroids / cluster centres / mixture means |
 | `ml_explained_variance_ratio(model)` | `DOUBLE[]` of PCA-like decompositions |
@@ -656,7 +667,7 @@ SELECT x, ml_predict(gp, [x]) AS mean, ml_predict(gp, [x]) + 1.96 * ml_predict_s
 FROM grid, (SELECT ml_fit_agg('GaussianProcessRegressor', y, [x]) AS gp FROM train);
 ```
 
-**Classical linear fits.** `OlsRegressor` and `RidgeRegressor` with `{"inference": true}` keep their full fit: `ml_predict_interval(model, x, alpha)` gives prediction intervals at level `1 − alpha` (no calibration set needed, but they assume Gaussian, homoscedastic errors), and `ml_model_fitted(model)` holds the coefficient table under `summary` (`coefficients`, `std_errors`, `statistics`, `p_values`, `conf_lower` / `conf_upper` at `confidence_level`, and the intercept's):
+**Classical linear fits.** `OlsRegressor` and `RidgeRegressor` with `{"inference": true}` keep their full fit (the GLMs too: `LogisticRegressor`, `PoissonRegressor`, `BinomialRegressor`, `GammaRegressor`, `TweedieRegressor` give the Wald confidence interval of the mean): `ml_predict_interval(model, x, alpha)` gives prediction intervals at level `1 − alpha` (no calibration set needed, but they assume Gaussian, homoscedastic errors), and `ml_model_fitted(model)` holds the coefficient table under `summary` (`coefficients`, `std_errors`, `statistics`, `p_values`, `conf_lower` / `conf_upper` at `confidence_level`, and the intercept's):
 
 ```sql
 WITH m AS (SELECT ml_fit_agg('OlsRegressor', y, [x1, x2], '{"inference": true}') AS model FROM train)
@@ -729,7 +740,7 @@ SELECT ml_predict_proba(model, ml_transform(fm, [a, b])) FROM test, m;
 
 | Topic | Issue |
 |---|---|
-| Everything else in anofox-ml 0.6 (tracker) | [#8](https://github.com/DataZooDE/anofox-ml/issues/8) |
+| Everything else in anofox-ml 0.8 (tracker) | [#8](https://github.com/DataZooDE/anofox-ml/issues/8) |
 
 ## 🧮 Estimators
 
@@ -739,17 +750,17 @@ Pass the `kind` exactly as listed. `SELECT * FROM ml_estimators()` shows the def
 |---|---|
 | **Trees & Ensembles** | `DecisionTreeClassifier`, `DecisionTreeRegressor`, `RandomForestClassifier`, `RandomForestRegressor`, `ExtraTreesClassifier`, `ExtraTreesRegressor`, `GradientBoostingClassifier`, `GradientBoostingRegressor`, `HistGradientBoostingClassifier`, `HistGradientBoostingRegressor`, `LgbmClassifier`, `LgbmRegressor`, `LgbmRanker`, `AdaBoostClassifier`, `AdaBoostRegressor`, `BaggingClassifier`, `BaggingRegressor`, `CatBoostClassifier`, `CatBoostRegressor`, `CatBoostMultiRegressor`, `PerpetualRegressor`, `PerpetualClassifier`, `ExtraTreeClassifier`, `ExtraTreeRegressor`, `BaggingEstimatorClassifier`, `BaggingEstimatorRegressor` (bagging over any kind) |
 | **SVM** | `Svc`, `Svr`, `NuSvc`, `NuSvr`, `LinearSvc`, `LinearSvr` |
-| **Neighbours** | `KnnClassifier`, `KnnRegressor`, `RadiusNeighborsClassifier`, `RadiusNeighborsRegressor`, `NearestCentroid`, `KNeighborsTransformer`, `NeighborhoodComponentsAnalysis` |
+| **Neighbours** | `KnnClassifier`, `KnnRegressor`, `RadiusNeighborsClassifier`, `RadiusNeighborsRegressor`, `NearestCentroid`, `KNeighborsTransformer`, `NeighborhoodComponentsAnalysis`, `NearestNeighbors`, `RadiusNeighborsTransformer` |
 | **Naive Bayes** | `GaussianNB`, `BernoulliNB`, `MultinomialNB`, `ComplementNB`, `CategoricalNB` |
 | **Discriminant Analysis** | `LinearDiscriminantAnalysis`, `QuadraticDiscriminantAnalysis` |
 | **Neural Networks** | `MlpClassifier`, `MlpRegressor`, `BernoulliRbm` |
-| **Linear & GLM** | `OlsRegressor`, `RidgeRegressor`, `RidgeCrossValidated`, `LassoRegressor`, `LassoCrossValidated`, `ElasticNetRegressor`, `ElasticNetCrossValidated`, `Lars`, `OrthogonalMatchingPursuit`, `BayesianRidge`, `ARDRegression`, `HuberRegressor`, `QuantileRegressor`, `RansacRegressor`, `TheilSenRegressor`, `KernelRidge`, `LogisticRegressor`, `PoissonRegressor`, `GammaRegressor`, `TweedieRegressor`, `SgdClassifier`, `SgdRegressor`, `PassiveAggressiveClassifier`, `PassiveAggressiveRegressor`, `RidgeClassifier`, `Perceptron`, `LogisticRegressionCV`, `OrthogonalMatchingPursuitCV`, `LassoLarsIC`, `LarsCV`, `LassoLarsCV`, `BinomialRegressor`, `IsotonicRegressor`, `MultiTaskLasso`, `MultiTaskElasticNet`, `MultiTaskLassoCV`, `MultiTaskElasticNetCV` |
-| **Clustering** | `KMeans`, `MiniBatchKMeans`, `Dbscan`, `Hdbscan`, `Optics`, `MeanShift`, `Birch`, `AffinityPropagation`, `AgglomerativeClustering`, `SpectralClustering`, `GaussianMixture`, `BayesianGaussianMixture`, `BisectingKMeans` |
-| **Outlier Detection** | `IsolationForest`, `LocalOutlierFactor`, `OneClassSvm`, `EllipticEnvelope` |
-| **Covariance & Density** | `EmpiricalCovariance`, `ShrunkCovariance`, `LedoitWolf`, `Oas`, `MinCovDet`, `KernelDensity` |
-| **Decomposition & Manifold** | `Pca`, `IncrementalPca`, `KernelPca`, `TruncatedSvd`, `FastIca`, `Nmf`, `ClassicalMds`, `Isomap`, `LocallyLinearEmbedding`, `TSne`, `FactorAnalysis`, `FeatureAgglomeration`, `Nystroem`, `RbfSampler`, `GaussianRandomProjection`, `SparseRandomProjection`, `SparsePca`, `MiniBatchNmf`, `LatentDirichletAllocation`, `SpectralEmbedding`, `RandomTreesEmbedding`, `PlsRegression`, `PlsCanonical`, `PlsSvd`, `Cca` |
+| **Linear & GLM** | `OlsRegressor`, `RidgeRegressor`, `RidgeCrossValidated`, `LassoRegressor`, `LassoCrossValidated`, `ElasticNetRegressor`, `ElasticNetCrossValidated`, `Lars`, `OrthogonalMatchingPursuit`, `BayesianRidge`, `ARDRegression`, `HuberRegressor`, `QuantileRegressor`, `RansacRegressor`, `TheilSenRegressor`, `KernelRidge`, `LogisticRegressor`, `PoissonRegressor`, `GammaRegressor`, `TweedieRegressor`, `SgdClassifier`, `SgdRegressor`, `PassiveAggressiveClassifier`, `PassiveAggressiveRegressor`, `RidgeClassifier`, `Perceptron`, `LogisticRegressionCV`, `OrthogonalMatchingPursuitCV`, `LassoLarsIC`, `LarsCV`, `LassoLarsCV`, `BinomialRegressor`, `IsotonicRegressor`, `MultiTaskLasso`, `MultiTaskElasticNet`, `MultiTaskLassoCV`, `MultiTaskElasticNetCV`, `LassoLars`, `RidgeClassifierCV` |
+| **Clustering** | `KMeans`, `MiniBatchKMeans`, `Dbscan`, `Hdbscan`, `Optics`, `MeanShift`, `Birch`, `AffinityPropagation`, `AgglomerativeClustering`, `SpectralClustering`, `GaussianMixture`, `BayesianGaussianMixture`, `BisectingKMeans`, `SpectralCoclustering`, `SpectralBiclustering` (biclusterings: fit only, the row and column labels are in `ml_model_fitted`) |
+| **Outlier Detection** | `IsolationForest`, `LocalOutlierFactor`, `OneClassSvm`, `EllipticEnvelope`, `SgdOneClassSvm` |
+| **Covariance & Density** | `EmpiricalCovariance`, `ShrunkCovariance`, `LedoitWolf`, `Oas`, `MinCovDet`, `KernelDensity`, `GraphicalLasso`, `GraphicalLassoCV` |
+| **Decomposition & Manifold** | `Pca`, `IncrementalPca`, `KernelPca`, `TruncatedSvd`, `FastIca`, `Nmf`, `ClassicalMds`, `Isomap`, `LocallyLinearEmbedding`, `TSne`, `FactorAnalysis`, `FeatureAgglomeration`, `Nystroem`, `RbfSampler`, `GaussianRandomProjection`, `SparseRandomProjection`, `SparsePca`, `MiniBatchNmf`, `LatentDirichletAllocation`, `SpectralEmbedding`, `RandomTreesEmbedding`, `PlsRegression`, `PlsCanonical`, `PlsSvd`, `Cca`, `Mds`, `DictionaryLearning`, `MiniBatchDictionaryLearning`, `SparseCoder`, `MiniBatchSparsePca`, `AdditiveChi2Sampler`, `SkewedChi2Sampler`, `PolynomialCountSketch`, `PatchExtractor` |
 | **Preprocessing** | `StandardScaler`, `MinMaxScaler`, `MaxAbsScaler`, `RobustScaler`, `Normalizer`, `Binarizer`, `PowerTransformer`, `QuantileTransformer`, `KBinsDiscretizer`, `PolynomialFeatures`, `SplineTransformer`, `RcsTransformer`, `TargetEncoder`, `SimpleImputer`, `KnnImputer`, `IterativeImputer`, `MissingIndicator`, `VarianceThreshold`, `SelectKBest`, `GenericUnivariateSelect`, `MutualInformationSelector`, `KernelCenterer`, `TfidfTransformer`, `CountVectorizer`, `TfidfVectorizer` (VARCHAR input), `LabelEncoder`, `OrdinalEncoder` (numeric categories; `VARCHAR` columns see [Categorical Features](#categorical-features)) |
-| **Meta-estimators** | `OneVsRestClassifier`, `OneVsOneClassifier`, `FixedThresholdClassifier`, `TunedThresholdClassifierCV`, `SelfTrainingClassifier`; they take a base `estimator` kind and `estimator_params`, `VotingClassifier`, `VotingRegressor`, `StackingClassifier`, `StackingRegressor`, `CalibratedClassifierCV`, `TransformedTargetRegressor`, `MultiOutputRegressor`, `RegressorChain`, `Rfe`, `Rfecv`, `SequentialFeatureSelector`, `SelectFromModel`, and the compositions `Pipeline`, `FeatureUnion`, `ColumnTransformer` |
+| **Meta-estimators** | `OneVsRestClassifier`, `OneVsOneClassifier`, `FixedThresholdClassifier`, `TunedThresholdClassifierCV`, `SelfTrainingClassifier`; they take a base `estimator` kind and `estimator_params`, `VotingClassifier`, `VotingRegressor`, `StackingClassifier`, `StackingRegressor`, `CalibratedClassifierCV`, `TransformedTargetRegressor`, `MultiOutputRegressor`, `RegressorChain`, `Rfe`, `Rfecv`, `SequentialFeatureSelector`, `SelectFromModel`, and the compositions `Pipeline`, `FeatureUnion`, `ColumnTransformer`, `ClassifierChain`, `MultiOutputClassifier`, `OutputCodeClassifier` |
 | **Conformal** | `SplitConformalRegressor`, `CrossConformalRegressor`, `NormalizedConformalRegressor`, `ConformalizedQuantileRegressor`, `MondrianConformalRegressor`, `SplitConformalClassifier`, `MondrianConformalClassifier`; intervals and sets through `ml_predict_interval` / `ml_predict_set`, see [Conformal Prediction](#conformal-prediction) |
 | **Baselines & Semi-supervised** | `DummyClassifier`, `DummyRegressor`, `LabelPropagation`, `LabelSpreading` (a NULL target marks an unlabelled row, see Behaviour Notes) |
 | **Gaussian Processes** | `GaussianProcessRegressor`, `GaussianProcessClassifier` |
@@ -764,9 +775,10 @@ Linear models and GLMs **with statistical inference** (standard errors, tests, d
 - **Row order:** `ml_cluster_agg`, `ml_outlier_score_agg` and `ml_fit_transform_agg` return one entry per input row in input order. That order is only well defined with `ORDER BY` inside the aggregate.
 - **Classes:** for models with `predict_proba`, the sorted distinct training targets are stored as `classes`. With `VARCHAR` targets, the sorted distinct labels are stored as `labels`, the model learns their index, and `classes` / `ml_predict_proba` columns follow the label order.
 - **Feature count:** predicting with a feature list of the wrong length is an error.
-- **Stored models across versions:** a model BLOB keeps predicting the same after an upgrade of the extension. BLOBs written with anofox-ml 0.2, 0.4 and 0.5 are tested against the outputs they gave then (`test/data/blobs`). Refitting after an upgrade can give different numbers when a kind's training changed: anofox-ml 0.4 changed LGBM, HGB early stopping, SGD and SelectKBest ties; 0.5 changed LightGBM's bagging (`subsample` needs `subsample_freq > 0`) and some CatBoost defaults.
+- **Stored models across versions:** a model BLOB keeps predicting the same after an upgrade of the extension. BLOBs written with anofox-ml 0.2, 0.4, 0.5 and 0.6 are tested against the outputs they gave then (`test/data/blobs`). One exception: a stored `PerpetualRegressor` with a log-link objective now predicts the mean, the `exp` of what it returned before anofox_ml 0.5. Refitting after an upgrade can give different numbers when a kind's training changed: anofox-ml 0.4 changed LGBM, HGB early stopping, SGD and SelectKBest ties; 0.5 changed LightGBM's bagging (`subsample` needs `subsample_freq > 0`) and some CatBoost defaults.
 - **Memory:** a fitting aggregate holds its group's training set in memory. `SET anofox_ml_max_fit_values = n` caps it per group (rows × features, default 100 million ≈ 800 MB; `0` = unlimited). Past the cap the query fails with a hint; sample large groups with `USING SAMPLE` before fitting.
 - **Parallelism:** fits run in one shared thread pool sized to DuckDB's `threads`. DuckDB spreads groups over its workers, and estimators with internal parallelism (forests, bagging, isolation forests, …) use the pool too, so a single big model uses every core while many groups still share the same threads. `SET anofox_ml_threads = n` caps the threads of the fits (`0` = DuckDB's `threads`, `1` = sequential). Predictions run single-threaded per chunk, with DuckDB parallelising across chunks. Seeded models are identical whatever the thread count.
+- **Log-link boosting:** `PerpetualRegressor` with `"objective": "PoissonLoss"`, `"GammaLoss"` or `"TweedieLoss"` predicts the mean, as scikit-learn and LightGBM do. Before anofox_ml 0.5 it returned perpetual's raw score, the log of the mean, so drop any `exp(ml_predict(...))` workaround. `LgbmRegressor` starts boosting from the objective's average; `"boost_from_average": false` starts from a raw score of 0, as LightGBM's switch of that name (e.g. the M5 winners' `{"objective": {"Tweedie": {"variance_power": 1.1}}, "boost_from_average": false}`).
 - **Determinism:** estimators with randomness take a `seed` parameter with a fixed default, so the same query gives the same model.
 
 ## 🌍 Multi-Language Support
@@ -816,7 +828,7 @@ make check_skills                 # run the SQL examples of this README and the 
 | `test/sql/` | sqllogictests |
 | `plugins/anofox-ml/` | Claude Code plugin (skills); `scripts/check_skill_snippets.py` runs their SQL |
 
-The estimators come from [anofox-ml](https://github.com/sipemu/anofox-ml) 0.6 on crates.io (`anofox-ml-registry`, `-core`, `-metrics`, `-conformal`, `-text`).
+The estimators come from [anofox-ml](https://github.com/sipemu/anofox-ml) 0.8 on crates.io (`anofox-ml-registry`, `-core`, `-metrics`, `-conformal`, `-text`).
 
 ### Verify Installation
 

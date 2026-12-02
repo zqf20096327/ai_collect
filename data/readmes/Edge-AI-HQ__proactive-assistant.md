@@ -64,6 +64,29 @@ The backend is a Python [uv](https://docs.astral.sh/uv/) workspace with three se
 
 All model calls go through [LiteLLM](https://github.com/BerriAI/litellm), so providers can be swapped by configuration. On the frontend, cross-platform logic and UI live in `packages/*` (`core`, `design`, `state`, `ui-kit`), and each app in `apps/*` is a thin platform shell.
 
+## Memory architecture
+
+Memory is a hybrid RAG system with three storage layers (raw → events → portrait), one retrieval entry point, and no LLM on the online path.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/memory-architecture-dark.svg">
+    <img alt="Memory architecture: sources are ingested into L0 raw tables, projected by deterministic rules (no LLM) into the L1 event stream, and retrieved through events_search (pre-filter, semantic and keyword lanes, RRF fusion) by the agents. The L2 portrait is injected into every run. rollup_semantic and evolve are the only LLM steps and run asynchronously. event_source drills any result back to its original document." src=".github/assets/memory-architecture-light.svg" width="100%">
+  </picture>
+</p>
+
+Key design decisions:
+
+- **No LLM on the online path.** Ingest, projection and retrieval are deterministic. The two LLM steps, `rollup_semantic` and `evolve`, run asynchronously in the background.
+- **Filter first, then two lanes.** Time and type filters run before any vector search. The semantic and keyword lanes are fused by rank (RRF, k = 60), because cosine and `ts_rank` scores aren't comparable.
+- **Objective ranking, no LLM scores.** The semantic lane ranks by similarity × event-type prior × 30-day half-life recency × (1 + ln(1 + references)). Only agent retrievals count as references; browsing the timeline doesn't.
+- **History is immutable, the present is mutable.** L0 and L1 are append-only, and a correction is a new version that supersedes the old one. L2 is edited in place, and every `memory_edit` also appends a change event to L1 in the same transaction.
+- **Provenance on every result.** `event_source` drills any result back to its original document, resolved to the current version even when the caller holds an old id.
+- **One read entry point.** Chat, card generation and proactive runs all read through `events_search`; the agent's memory tools went from 21 to 4.
+- **Eval harness.** Fixed queries with a ground-truth answer key (sha256-hashed) score `events_search` with recall@k, MRR and nDCG@k ([`backend/tests/eval/memory`](backend/tests/eval/memory)).
+
+The full design is in [`docs/modules/memory.mdx`](docs/modules/memory.mdx).
+
 ## Quick start
 
 **Prerequisites:** Docker Desktop, Node.js 20+, Python 3.12+ with [uv](https://docs.astral.sh/uv/), and Xcode if you want to build the iOS app.

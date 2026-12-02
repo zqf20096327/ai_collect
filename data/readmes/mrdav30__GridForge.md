@@ -24,7 +24,9 @@ diagnostic geometry—without tying the core runtime to a game engine.
   [FixedMathSharp](https://github.com/mrdav30/FixedMathSharp) throughout the
   runtime.
 - **Dense or sparse storage.** Model solid voxel volumes or large address spaces
-  where only selected cells exist.
+  where only selected cells exist. Generate connected floors with matching
+  exits for independently streamed regions using the [seeded rectangular and hex walkers](https://mrdav30.github.io/GridForge/guides/Sparse-Grid-Storage.html#generate-connected-floor-with-shared-exits).
+- **Named grid layers.** Register terrain and overlays on the same lattice. World traces and radius scans select the visible layer by priority. Blockers and physics can query every resident layer. [Overlapping grids](https://mrdav30.github.io/GridForge/guides/World-Changes-and-Composition.html#named-grids-and-overlap)
 - **Queries and state built in.** Trace lines and bounds, scan nearby occupants,
   observe bounded exact segment intervals, completed rectangular slabs, and
   native planar circle/capsule coverage on explicitly selected layers, stack
@@ -82,7 +84,9 @@ if (world.TryGetGridAndVoxel(
 
 That same `GridWorld` can own multiple conjoined grids, mix rectangular and hex
 topologies, and combine dense and sparse storage. Higher-level regions, sectors,
-or streaming policy remain yours to shape above the voxel layer.
+or streaming policy remain yours to shape above the voxel layer. For an actor
+traveling beyond a single fixed-point chart, see
+[streaming beyond the range of one world](https://mrdav30.github.io/GridForge/guides/Determinism-Snapping-and-Pooling.html#streaming-beyond-the-range-of-one-world).
 
 Shared logging and exception guards come from the independent
 `Chronicler.Diagnostics` package. See the

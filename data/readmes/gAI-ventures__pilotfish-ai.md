@@ -16,6 +16,8 @@ after the first look only what changed, so an agent pays for each screen once.
   your own computer. Free, no account, no API key: your agent's own model reads each page and decides every step through
   the `browser_*` tools, and this server makes no model calls. A page that offers its own tools through
   [WebMCP](https://webmachinelearning.github.io/webmcp/) gets them listed with its snapshot, callable with `browser_page_tool`.
+  With `PILOTFISH_CONNECT` it works in the Chrome, Edge or Brave you already use, signed in as you are, in a window of
+  its own that never takes your other tabs unless you ask it to work in one.
 - **SDKs for TypeScript** (`@gaiventures/pilotfish` on npm) **and Python** (`pilotfish-ai` on PyPI, imported as `pilotfish`): drive Chrome on your machine from
   code with the same tools, or send whole tasks to pilotfish's cloud browser over its REST API (tasks, batches,
   identities, saved tasks and schedules, webhooks), with the same names in both languages.
@@ -42,6 +44,25 @@ pages at the same time, with the same judge:
 The runner, task file and every result row are in [`benchmarks/`](benchmarks/). Method and other comparisons:
 [pilotfish.gai.ventures/benchmarks](https://pilotfish.gai.ventures/benchmarks) and
 [pilotfish.gai.ventures/compare](https://pilotfish.gai.ventures/compare).
+
+## Run by Lightpanda's team
+
+Lightpanda's team ran the pilotfish open MCP (`@gaiventures/pilotfish-mcp@0.1.73`) against their own MCP server in
+their open [agent-benchmarks](https://github.com/lightpanda-io/agent-benchmarks) harness (30 Nov 2026): Claude Sonnet 4.6 in Claude Code with the browser MCP
+as its only tool, answer-key lookups blocked and benchmark copies filtered out of search results for both. The same
+GAIA accuracy and the same AssistantBench strict score; Lightpanda's MCP took fewer turns and less time per task on
+AssistantBench. Their numbers, as they posted them ([source](https://github.com/lightpanda-io/agent-benchmarks/issues/21#issuecomment-7273018020)):
+
+| As Lightpanda posted it | pilotfish | Lightpanda MCP |
+| --- | --- | --- |
+| GAIA Level 1 (53 tasks): accuracy | 86.8% | 86.8% |
+| GAIA Level 1: cost | $13.8 | $16.8 |
+| AssistantBench (33 tasks): strict | 66.7% | 66.7% |
+| AssistantBench: soft | 58.2% | 60.8% |
+| AssistantBench: turns per task | 51 | 42 |
+| AssistantBench: time per task | 420 s | 331 s |
+| AssistantBench: cost | $31.0 | $27.3 |
+
 
 ## Install
 
@@ -76,6 +97,15 @@ or as a plugin, from this repository's plugin marketplace, inside Claude Code:
 
 Node 22 or later and Google Chrome (or Chromium) on the same computer. Setup per client:
 <https://pilotfish.gai.ventures/docs/open>.
+
+**In the browser you already use**, signed in as you are: turn remote debugging on at
+`chrome://inspect/#remote-debugging` (`edge://…`, `brave://…`; version 144 or later), add `-e PILOTFISH_CONNECT=brave`
+(or `chrome`, `edge`, `auto`) to the server, and click Allow if your browser asks when pilotfish connects (once per
+session). pilotfish works in a window of its own there and never takes your other tabs unless you ask.
+
+![Remote debugging on at chrome://inspect/#remote-debugging](https://pilotfish.gai.ventures/shots/connect-switch.webp)
+
+![The browser's "Allow remote debugging?" pop-up (Brave shown): click Allow](https://pilotfish.gai.ventures/shots/connect-allow.webp)
 
 ## SDKs
 

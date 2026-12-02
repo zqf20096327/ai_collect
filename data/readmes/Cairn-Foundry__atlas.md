@@ -48,7 +48,7 @@ On first run, Atlas creates `~/.atlas/` (or `$ATLAS_HOME`):
 | File | Role |
 | --- | --- |
 | `config.yml` | Port, orchestrator model, allowed repositories, agent arguments, default workflow, branch names |
-| `bricks/` | The catalogue: one `.yml` file per brick (instructions, model, threshold, dependencies), validated by the `brick.schema.json` the daemon writes there |
+| `bricks/` | The catalogue: one `.yml` file per brick (instructions, model, reasoning effort, threshold, dependencies), validated by the `brick.schema.json` the daemon writes there |
 | `skills/` | Skills a brick can hand its sessions (`skills: [name]`), one folder per skill holding its `SKILL.md` |
 | `subagents/` | Subagents a brick can hand its sessions (`subagentTypes: [name]`), one `<name>.md` each |
 | `atlas.db` | SQLite registry: agents, the workflow of each with duration and tokens per step, sessions, chat, broadcasts, projects and their notes |
@@ -62,7 +62,12 @@ The shipped catalogue holds twelve bricks: `qualification`, `plan`, `implementat
 `review`, `correction`, `ship`, `review-mr` (reviewing someone else's merge request), `tache` (free
 task), `rapport` (report), `mr-watch` (run by Atlas after each ship: waits for the pipelines and the
 feedback of the merge requests) and `address-threads` (fixes that feedback and answers each
-thread). An agent launched without a specific workflow follows `defaultSteps`.
+thread). The feedback loop stops after five passes: an agent that still has feedback is blocked,
+even when nothing else remains in its workflow, and hands the master the pending threads, the
+failed jobs and what each pass tried. Resuming it grants one more pass; to stop there, ask the
+orchestrator to remove the remaining steps. A file hit by threads in two passes in a row is not
+patched again: its new threads are declined with a proposed follow-up ticket, or the master is
+asked for a redesign. An agent launched without a specific workflow follows `defaultSteps`.
 
 A brick added or edited in `bricks/` is taken into account without restarting Atlas, from the next
 step on. If the edited catalogue is invalid, Atlas says so in the chat and keeps the previous one.
@@ -80,6 +85,25 @@ file) to install. It explores the source and proposes each item in a card of the
 files it would write; nothing is written until you validate the card, and Atlas checks the change
 again at that moment. A repository of bricks to share is laid out like `~/.atlas`: `bricks/*.yml`,
 `skills/<name>/SKILL.md` with its files, `subagents/<name>.md`.
+
+A brick may set `effort`, the reasoning effort of its sessions: `low`, `medium`, `high`, `xhigh` or
+`max`. Its sessions then start with `--effort <value>`, which replaces any `--effort` of
+`agentArgs`; without it, the one of `agentArgs` applies, else the default of Claude Code. Two bricks
+that do not declare the same effort, or of which only one declares it, share no session.
+The orchestrator can also give a single step it plans its own model and effort, which replace those
+of the brick for that step: sessions are then shared according to the values of the steps.
+
+A brick may set `cacheTtl`, how long Claude Code keeps the prompt cache its sessions write: `5m` or
+`1h`; without it, `1h`. Atlas starts each step session with `CLAUDE_CODE_PROMPT_CACHE_TTL` (main
+conversation) and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL` (subagents and other requests) set to that
+value, whatever the daemon inherited, and without `FORCE_PROMPT_CACHING_5M`,
+`CLAUDE_CODE_MESSAGES_PROMPT_CACHE_TTL` or `ENABLE_PROMPT_CACHING_1H`. A 5 minute write costs less
+than a one hour one, but a pause of more than 5 minutes loses it. Two steps whose sessions do not
+run with the same TTL never share a live process: a later step of the same session group still
+resumes the conversation, in a new process with its own TTL. The orchestrator is not concerned.
+The master can pick the TTL of any brick that opens sessions in the settings, under the bricks: the
+choice is kept in `~/.atlas/bricks/.cache-ttl.json`, goes over the brick's file, which is not
+rewritten and so keeps following the updates, and counts from the next session of the brick.
 
 A brick names the skills and subagents its sessions need in `skills` and `subagentTypes`; they
 are read from `skills/` and `subagents/` and handed to that session only, as a plugin, on top of
@@ -108,7 +132,7 @@ The other settings of `config.yml`:
 | `port` | `4317` | Port of the daemon, on `127.0.0.1` |
 | `orchestratorModel` | `sonnet` | Model of the orchestrator (`claude -p`) |
 | `claudeCommand` | `claude` | Command that starts Claude Code |
-| `agentArgs` | `[]` | Arguments added to every agent session |
+| `agentArgs` | `[]` | Arguments added to every agent session; the `effort` of a brick replaces their `--effort` |
 | `defaultSteps` | the seven bricks from qualification to ship | Workflow of an agent launched without a specific one |
 | `branchPattern` | `{type}/{ticket}/{name}` | Name of a new branch |
 | `supervisorIntervalSeconds` | `30` | Delay between two supervisor passes |
@@ -134,7 +158,7 @@ launches.
 
 | OS | Specifics |
 | --- | --- |
-| macOS | Native notifications. While an agent is still in its workflow, `caffeinate` keeps the Mac from sleeping on idle, and a cup of coffee in the header says so |
+| macOS | Native notifications through `osascript`: macOS attributes them to Script Editor, which may have to be allowed in the notification settings. While an agent is still in its workflow, `caffeinate` keeps the Mac from sleeping on idle, and a cup of coffee in the header says so |
 | Linux | Packaged as `.deb` and `.rpm` (no AppImage: the daemon outlives the shell, an AppImage's mount does not). Notifications through `notify-send` (package `libnotify-bin`). While an agent is still in its workflow, `caffeinate` (package `caffeine`), when installed, keeps the machine awake. Closing the window quits the interface, the daemon and its agents carry on: a desktop without a tray (stock GNOME) would have no way to bring a hidden window back. A `setup` command runs under `sh`, which is `dash` on Debian and Ubuntu: no `source`, no `[[ ]]`. Started from the desktop menu, Atlas may not see the `PATH` of your terminal: give `claudeCommand` an absolute path if `claude` is not found |
 | Windows | Terminal through ConPTY; `claude.exe` (native installer) is started directly, a `claude.cmd` (npm) goes through `cmd.exe` |
 

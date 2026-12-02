@@ -26,7 +26,7 @@
 
 <br>
 
-<img src="docs/images/00-shared-usage.png" width="820" alt="Claude Graft's window as it opens, with its pages in the sidebar and a Claude drawing Claude Code usage from Claude 2 and another account">
+<img src="docs/images/00-shared-usage.png" width="820" alt="Claude Graft's window as it opens, with its pages in the sidebar, Claude Code CLI and Pi among them, and a Claude drawing Claude Code usage from Claude 2 and another account">
 
 </div>
 
@@ -93,7 +93,13 @@ and the words are typed wherever your cursor is.
 <p align="center">
   <img src="docs/images/03-dropdown.png" width="236" alt="The menu bar dropdown listed by Claude, with each account's five-hour, weekly and Fable usage">
   &nbsp;&nbsp;
-  <img src="docs/images/04-accounts.png" width="520" alt="The Accounts page, with the order accounts are used in and Auto-start beside each">
+  <img src="docs/images/04-accounts.png" width="520" alt="The Accounts page, with the order accounts are used in, Auto-start beside each, and an account used by two Claudes, Claude Code CLI and Pi">
+</p>
+
+<p align="center">
+  <img src="docs/images/14-conversations.png" width="334" alt="The conversations menu in the menu bar, listing the last day's conversations in Claude, Claude Code CLI and Pi with the account answering each">
+  &nbsp;&nbsp;
+  <img src="docs/images/15-command-line.png" width="421" alt="The Claude Code CLI page, with the accounts Claude Code draws on outside Claude and the order they are used in">
 </p>
 
 <p align="center"><sub>Shared usage needs macOS 15 on the Mac. Auto-start, dictation, Claude Code CLI, Pi and Analytics are on the Mac for now.</sub></p>
@@ -107,13 +113,14 @@ command line's login only to recognise its requests. While Pi draws on other
 accounts, Graft puts one file in Pi's extensions folder that sends Pi's
 requests to Graft's relay, reads Pi's login only to recognise its requests
 and to ask Anthropic whose it is, and reads Pi's conversation files only for the
-names of the conversations it lists. Analytics reads Claude
-Code's transcripts on your Mac and keeps only their token counts, in Graft's
-cache, sending nothing. Dictation listens only while you hold or have double-tapped its
-key; what it hears goes to Anthropic to be written down, with the login of a
-Claude you are signed in to. Graft never keeps the sound, and keeps the words
-only if you turn on its history, which stays on your Mac and is deleted when you
-turn it off.
+names of the conversations it lists. Analytics reads Claude Code's transcripts
+on your Mac and sends nothing. Graft's cache keeps each answer's token counts,
+model and time, the transcript, conversation and program it came from and
+which account answered it, but never what was said. Dictation listens only
+while you hold or have double-tapped its key; what it hears goes to Anthropic
+to be written down, with the login of a Claude you are signed in to. Graft
+never keeps the sound, and keeps the words only if you turn on its history,
+which stays on your Mac and is deleted when you turn it off.
 
 <br>
 

@@ -2,7 +2,7 @@
 
 **简体中文** · [English](./README.en.md)
 
-[![Version](https://img.shields.io/badge/version-1.1.2-3D6470.svg)](https://github.com/Lyl101010/antigravity-codex-monitor)
+[![Version](https://img.shields.io/badge/version-2.2.3-3D6470.svg)](https://github.com/Lyl101010/antigravity-codex-monitor)
 [![Antigravity](https://img.shields.io/badge/Antigravity-2.x%20MCP%20App-C96442.svg)](https://github.com/Lyl101010/antigravity-codex-monitor)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4B5563.svg)](https://github.com/Lyl101010/antigravity-codex-monitor)
 [![Zero Patch](https://img.shields.io/badge/Zero%20CDP%20%2F%20No%20ASAR-2E7D5B.svg)](https://github.com/Lyl101010/antigravity-codex-monitor)
@@ -11,155 +11,269 @@
 [![Antigravity Codex Monitor publisher badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dlyl101010%252Fantigravity-codex-monitor%26metric%3Dpublisher%26style%3Dflat)](https://hol.org/registry/plugins/lyl101010%2Fantigravity-codex-monitor)
 [![Antigravity Codex Monitor trust badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dlyl101010%252Fantigravity-codex-monitor%26metric%3Dtrust%26style%3Dflat)](https://hol.org/registry/plugins/lyl101010%2Fantigravity-codex-monitor)
 
-面向 **Google Antigravity** 的原生 **MCP Server / MCP App**（Model Context Protocol）实时协作监控面板与 `codex-worker` 派单套件。
+> **别再盲猜后台 CLI 在干嘛了。**  
+> 在 **Google Antigravity** 右侧栏里，把编码、重构、跑测试的活直接派给本机 **Codex CLI** 或 **DeepSeek Harness（DSH）**，像看直播一样盯着它敲命令、改 Diff、跑进度条和算 Token。
 
-当你让 Antigravity（Gemini）统筹规划并把编码、重构、写脚本、补单测等任务派发给本地官方 **OpenAI Codex CLI（`codex exec`）** 执行时，以往 `codex exec` 只能在后台黑盒运行、看不到中间过程。装上本插件后，Antigravity 右侧辅助栏会自动弹出 **Codex Monitor**，以 **0.8 秒** 实时流式展示每一次派单的执行命令、语法高亮文件 Diff、模型档位、Token 与缓存命中统计——**纯本地只读轮询，零额外 LLM 消耗，零 CDP 侵入，客户端升级不失效**。
+任务状态从本机只读获取（0.8 秒同步），**面板刷新不额外消耗模型额度**；走原生 MCP App 规范，**不改 `.asar`、不搞 CDP 注入**，Antigravity 客户端怎么升级都照样稳。
 
-> 供 AI Agent 读取的自动部署契约见 **[`INSTALL_SKILL.md`](./INSTALL_SKILL.md)**。
-
----
-
-## 实机预览
-
-### 15 秒实机动态演示
-
-![Antigravity Codex Monitor 实机动态演示](assets/demo.gif)
-
-### 浅色暖纸模式（左侧会话列表 + 实时对话流 / 命令输出 / 语法高亮 Diff）
-![Antigravity Codex Monitor 浅色模式预览](assets/preview-light.png)
-
-### 深色书卷模式（自适应宿主深浅色，支持右上角一键切换）
-![Antigravity Codex Monitor 深色模式预览](assets/preview-dark.png)
-
-*(本地也可直接用浏览器打开 `plugin/ui/app.html?demo=1` 或 `?demo=1&theme=dark` 离线体验交互式演示界面。)*
+> 🤖 想让 AI 直接帮你装？看 [`INSTALL_SKILL.md`](./INSTALL_SKILL.md) 或直接跳到下方 [复制一句话一键安装](#方式一让-antigravity-帮你一键装推荐)。
 
 ---
 
-## 核心特性
+## 长什么样？先看一眼
 
-- **告别 `codex exec` 黑盒**：派单瞬间自动弹出右侧栏面板，每 0.8s 实时流式呈现 Codex 正在执行的命令、退出码、语法高亮 Diff、推理模型与 Token / 缓存命中率，纯本地状态指纹轮询，**不消耗任何模型额度**。
-- **按任务难度自动匹配思考强度**：内置 `codex-worker` 调度策略，Antigravity（Gemini）会根据任务复杂度为每次派单自动传入单次 `model_reasoning_effort`（`low` / `medium` / `high` / `xhigh`），不改动你的全局 `config.toml`——简单机械活自动用 `low` 省额度提速，多文件重构或疑难排错自动拉高到 `high` / `xhigh`（也可随时在对话里手动指定覆盖），右侧面板实时标出本轮模型与档位。
-- **原生 MCP App，不惧客户端更新**：严格遵循 Antigravity 官方插件与 MCP Apps（SEP-1865）规范，**不修改 `.asar`、不依赖 CDP 注入、不破坏客户端签名**，官方更新后依然稳定可用。
-- **一个插件，开箱即用**：内置侧栏监控面板 + 跨平台派单脚本（Windows `run-codex.ps1` / macOS & Linux `run-codex.sh`）+ 内嵌 `codex-worker` Skill，前端已预编译为单文件 HTML，**最终用户安装无需 Node.js**。
-- **无工作区也能派单**。省略目标路径时，启动器会在 `~/.gemini/antigravity/scratch/codex-tasks/` 下创建独立任务目录。可用 `ANTIGRAVITY_SCRATCH_DIR` 自定义 scratch 根目录。
-- **默认隔离**。只读和写任务的默认沙箱分别为 `read-only` 和 `workspace-write`。可信写任务可显式指定 `-Sandbox full-access` / `--sandbox full-access`。Git 写任务默认使用 `--worktree`，支持按 `SESSION_ID` 续跑，最多两轮，合并与推送须由用户确认。
-- **自动思考强度分档策略**：
+下面录自 v2.0.2 面板示例：先看 **Codex** 的橙金色火花进度条，再看 **DSH** 的蓝色进度条如何在命令刷屏时稳稳吸顶，跑完拉满高亮后直接出总结。
 
-| 思考档位 | 适用任务 | 效果 |
+![Codex 和 DSH 从执行、进度条吸顶到显示总结的动态演示](assets/demo.gif?v=2.0.2)
+
+### ☀️ Codex · 暖纸浅色模式
+顶部一键切换下一单执行器和 **Codex Fast** 开关，下方实时展示命令状态与橙金色进度条。
+
+![浅色面板中 Codex 的橙金色任务进度条和键盘导航测试命令](assets/preview-light.png?v=2.0.2)
+
+### 🌙 DSH · 深色书卷模式
+切到 DeepSeek Harness 后自动换上蓝色主题，实时跟进每一条检查命令。
+
+![深色面板中 DSH 的蓝色任务进度条和焦点顺序检查记录](assets/preview-dark.png?v=2.0.2)
+
+> 💡 **还没装也想先点着玩？** 克隆或下载仓库后，直接用浏览器打开 `plugin/ui/app.html?demo=1`（深色模式加 `&theme=dark`），离线就能体验交互面板。
+
+---
+
+## 2.x 都有哪些好用功能
+
+- **Codex & DSH 双执行器，想用谁就切谁**  
+  电脑只装了 Codex 或只装了 DSH？新对话首单**不弹窗，直接开跑**。两个都装了？首单挑一次，同一对话后面自动记住，随时在顶部一键切换下一单用谁。
+- **会自己算节奏的双色进度条**  
+  Codex 橙金火花、DSH 蓝色扫光，结合任务描述、同类历史耗时和实时工作量估算节奏。开着「自动跟随」，命令列表滚再长，进度条都会稳稳吸顶；任务跑完拉满提亮，再放出总结。
+- **命令、代码、红绿 Diff 与用量一目了然**  
+  随时展开正在跑的命令、PowerShell、代码/Markdown 读取与文件 Diff（自带语法高亮与红绿增删标记），还能核对派单方与执行方的真实模型、思考强度，以及输入/输出 Token 和缓存命中。
+- **Codex 双模式选模：默认稳走配置，按需解锁自选（v2.2）**  
+  默认「**跟随配置**」：走 `ANTIGRAVITY_MONITOR_CODEX_MODEL` 或本机 CLI 默认模型，并由服务端拦住 AI 擅自换模型。在宽栏顶栏「**Codex 模型**」（窄侧栏在 Fast 开关右侧）切到「**允许按单指定**」后，可直接从本机 Codex 实时模型列表选一个跨对话持续生效的默认模型，也支持用户在对话或自定义规则里传 `codex_model` 临时覆盖当单（优先级：`单次参数 > 面板默认模型 > 环境变量 > CLI 默认`）。切换 DSH 保留选择，切回「跟随配置」暂停生效；**两种模式下，Antigravity 始终按任务智能分配 `effort`**。
+- **随插件启用的协作规则**
+  新对话会加载插件自带的派单与验收规则。派单前明确范围，按实际工作目录验收代码或预览交付文件；用户说「先讲方案」或「暂停」时尊重当前指示。可以直接使用，也可以用自己的工作流补充。已有的全局规则由用户管理。
+- **派单后自动跟进**
+  在支持 `schedule` 的 Antigravity 对话中，派单规则会安排一次性定时器。点选执行器后，原对话按派单编号查看进度，任务结束后检查结果并汇报。首次读取状态时，若宿主提示授权，可以选择「在当前对话始终允许」这个只读工具。每单最多自动查询 20 次。定时唤醒由 Antigravity 智能体处理，按宿主的常规用量计。
+
+- **Codex 专属 Fast 速度开关**  
+  选 Codex 时，顶部能单独给下一笔任务设「Fast」「标准」或「随配置」（带粒子动效）；切去 DSH 自动收起控件，但帮你留着原来的 Codex 预设。手动选择只用于下一笔 Codex 派单，用完回到「随配置」；项目里长期配置的 Fast 仍会生效。
+- **先只读看方案、再无缝接着改，Git 安全副本自动护航**  
+  同一个 Git 项目里，可以先让 Codex / DSH 只读查代码，拍板后直接无缝转入独立工作副本开写。第一次建副本会自动带走你**本地未提交的修改/删除/新文件**以及**已初始化的 Git 子模块**（还没首次 commit 的仓库需 Git 2.42+）。本机 Git 异常或子模块未就绪时会在启动前安全拦停，修好后用原派单编号就能重试；普通文件夹、只读任务不依赖 Git，未选项目时两种执行器共用一个临时目录。
+- **按对话隔离、不误触、随时「中止本单」或「删除对话」**  
+  默认只看当前对话的任务，切到「全部历史」就能跨项目搜、看终端里单独跑的 Codex（窄栏也能搜）。确认弹窗一次只启动眼前这一单，支持随时撤销待派单；任务跑偏点「中止本单」叫停，已结束的派单对话可在行尾 `⋮` 里一键永久删除（确认前清晰列出影响范围）。
+- **面板内一键检查更新，告别手动下 zip**  
+  打开面板自动检查 GitHub 最新正式版（一直开着每 6 小时再查一次），只有你主动点了「更新到 v…」才会下载安装；正在跑任务会乖乖等你跑完，断网照常看本机历史。
+
+### 按任务难度自动匹配思考强度
+
+内置的 `codex-worker` 调度策略会按任务轻重自动分配思考档位，不用每次手动改全局配置（用户手动指定时优先听你的）：
+
+| 思考档位 | 适合做什么 | 体验效果 |
 | :--- | :--- | :--- |
-| `low` | 批量重命名、格式化、固定样板 | 最快最省额度 |
-| `medium`（默认） | 日常脚本、单元测试、单模块修 Bug | 速度与一次通过率平衡 |
-| `high` | 多文件重构、疑难排错、训练/评测流水线 | 减少返工轮次 |
-| `xhigh` | 核心算法、安全鉴权、复杂并发/高危逻辑 | 最高推理深度 |
-
-- **为什么用 `codex exec + Monitor` 而不是 `codex mcp-server`？**
-
-| 对比维度 | `antigravity-codex-monitor` (`codex exec`) | `codex mcp-server` |
-| :--- | :--- | :--- |
-| **执行过程可见性** | 右侧栏每 0.8s 实时直播命令、Diff 与 Token | 黑盒阻塞，任务执行期间看不到实时过程 |
-| **长任务稳定性** | 走 Antigravity 后台异步命令，5–10 分钟任务不断连 | 容易触发 MCP 单次 RPC 调用超时 |
-| **隔离与档位控制** | 自动 Git `--worktree` 隔离 + 按难度自动匹配 `low/medium/high/xhigh` 思考强度 | 仅暴露基础调用，无内置 worktree 封装 |
+| `low` | 批量重命名、格式化、固定样板 | 最快，最省额度 |
+| `medium`（默认） | 日常脚本、补单测、单模块修 Bug | 速度与一次通过率平衡 |
+| `high` | 多文件重构、疑难排错、训练/评测流水线 | 少走弯路、少返工 |
+| `xhigh` | 核心算法、安全鉴权、复杂并发 | 最高推理深度 |
 
 ---
 
-## 快速安装
+## 快速安装（新用户）
 
-### 环境要求
-- **Google Antigravity 2.x** 桌面端
-- **OpenAI Codex CLI**（官方版，已完成 `codex login`）
-- **Python 3.10+** 且已安装 `mcp` 包（`pip install mcp`），支持 1.x 和 2.x
+### 装之前确认 3 件事
+1. **Google Antigravity 2.x** 桌面端
+2. **Python 3.10+**（前端已预编译为单文件，**不需要装 Node.js**）
+3. **至少装好一个执行器**：官方 **Codex CLI**（已登录）或 **DeepSeek Harness**（已配置好可运行 `dsh headless`）
 
-### 方式一：复制引导词发给你的 AI Agent 一键安装（推荐）
+> 💡 **Codex 桌面端 & 登录常见疑问**：
+> - **Windows 用户**：先跑 `python install.py doctor`；如果只装了 Codex 桌面端没扫到 CLI，再装一份独立 Codex CLI（二选一）：  
+>   免 Node.js 官方脚本：`powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"` ｜ 或 `npm install -g @openai/codex`
+> - **macOS 用户**：官方 `Codex.app` 通常自带内置 CLI，插件会自动扫到。
+> - **在哪里登录？** 插件本身**不用登录**，直接复用本机 Codex 登录态（与桌面端共用）。终端跑 `codex login status` 可查状态，未登录跑 `codex login` 即可。
 
-> **复制发给 Antigravity**：  
-> 请帮我克隆 `https://github.com/Lyl101010/antigravity-codex-monitor.git`，阅读仓库内的 `INSTALL_SKILL.md`，然后依次执行 `python install.py doctor --json`（如缺少 `mcp` 请提示安装）、`python install.py install --json` 和 `python install.py verify --json` 完成部署验收。
+<details>
+<summary><strong>🔑 使用 DeepSeek Harness（DSH）？点这里看凭据与桌面端登录态配置</strong></summary>
+
+按你本机的使用方式对号入座：
+
+- **情况 A：本机已通过系统环境变量或全局配置跑通 `dsh headless`**（不是仅写在被 `.gitignore` 忽略的项目 `.env` 里）  
+  无需额外配置，装好插件直接派单。
+- **情况 B：只在 DSH 桌面端里保存过 API Key**  
+  默认不会读取桌面端凭据。装完插件后，打开 `~/.gemini/config/plugins/antigravity-codex-monitor/mcp_config.json`，在 `mcpServers.monitor.env` 里加上 `"ANTIGRAVITY_MONITOR_DSH_STORED_AUTH": "1"`（没有 `env` 就新建一个），保存后重启 Monitor MCP 即可：
+  ```json
+  "monitor": {
+    "...": "...",
+    "env": {
+      "ANTIGRAVITY_MONITOR_DSH_STORED_AUTH": "1"
+    }
+  }
+  ```
+  > **懒得手改 JSON？** 直接发给 Antigravity：  
+  > `请帮我在 ~/.gemini/config/plugins/antigravity-codex-monitor/mcp_config.json 的 mcpServers.monitor.env 中添加 "ANTIGRAVITY_MONITOR_DSH_STORED_AUTH": "1"（保留其他已有字段），改完告诉我。`
+  
+  密钥全程由 DSH 自己的凭据服务读取，不用填进插件；以后面板更新或手动升级都会自动保留这项设置。
+- **情况 C：安装后提示找不到 DSH（便携版 / 非默认路径）**  
+  跑 `python install.py doctor` 看探测结果；便携版可在同一份 `mcp_config.json` 的 `env` 中加 `"ANTIGRAVITY_MONITOR_DSH_PATH": "你的 dsh 可执行文件绝对路径"`，重启 Monitor MCP 生效。
+
+</details>
+
+### 方式一：让 Antigravity 帮你一键装（推荐）
+
+把下面这段话直接发给 Antigravity，它会自动完成克隆、环境体检、安装和真实握手验收：
+
+> 请帮我克隆 `https://github.com/Lyl101010/antigravity-codex-monitor.git`，阅读仓库内的 `INSTALL_SKILL.md`，然后依次执行 `python -m pip install -r requirements.txt`、`python install.py doctor --json`、`python install.py install --json` 和 `python install.py verify --json` 完成部署验收。
 
 ### 方式二：手动命令行安装
+
+去 [Releases](https://github.com/Lyl101010/antigravity-codex-monitor/releases/latest) 下载最新版 `.zip` 解压，或者 `git clone` 仓库后在目录里跑下面几条命令：
 
 ```bash
 git clone https://github.com/Lyl101010/antigravity-codex-monitor.git
 cd antigravity-codex-monitor
 
-# 1. 检查 Python（含 mcp）与 Codex CLI 环境
+# 1. 安装 Python 依赖（MCP SDK 及解析所需库）
+python -m pip install -r requirements.txt
+
+# 2. 体检一下 Python 和本机执行器（Codex / DSH）
 python install.py doctor
 
-# 2. 安装自包含插件至 ~/.gemini/config/plugins/antigravity-codex-monitor
+# 3. 安装插件到 ~/.gemini/config/plugins/antigravity-codex-monitor
 python install.py install
 
-# 3. 真实 MCP stdio 握手验收
+# 4. 真实 MCP 握手与执行器验收
 python install.py verify
 ```
 
-*(macOS / Linux 若默认命令为 `python3`，将上述 `python` 替换为 `python3` 即可。)*
+> **提示**：
+> - macOS / Linux 若默认命令为 `python3`，把上面的 `python` 换成 `python3`；只想先验面板不测执行器可加 `--panel-only`。
+> - 如果 `pip` 提示 `externally-managed-environment`（系统 Python 禁止直接安装），先在同一终端建并激活虚拟环境再跑上面步骤，**保留该目录不要删**：  
+>   `python3 -m venv ~/.local/share/antigravity-monitor/venv && . ~/.local/share/antigravity-monitor/venv/bin/activate`
 
-### 可选：让 Antigravity 默认自动委派杂活给 Codex
-如果你想让 Antigravity 遇到写脚本、重构、补单测等机械任务时自动调用 Codex 并弹出面板，可以将 [`examples/codex-delegation-rule.md`](./examples/codex-delegation-rule.md) 复制到 `~/.gemini/config/rules/`。
+### 在 Antigravity 中重启 Monitor MCP
+
+首次安装、更新插件或改完 `mcp_config.json` 后，按这 3 步让新版生效：
+
+1. 点 Antigravity 主窗口左侧栏 **Customizations（自定义）** → **Installed（已安装）**。
+2. 往下找到 **MCP Servers**，定位到 `antigravity-codex-monitor_monitor`。
+3. 点该行右侧 **`⋮`** → 选择 **Restart（重启）**，等服务重连后再打开 Monitor 面板即可。
+
+*(找不到这一项？直接完全退出 Antigravity 再重新打开就行。详见 [Antigravity 官方操作说明](https://antigravity.google/docs/mcp?app=antigravity)。)*
+
+---
+
+## 更新 Monitor
+
+### 已经在 `v2.1.1` 及以上版本：面板里点一下就行
+- **自动查新版**：打开面板会自动查一次 GitHub 最新正式版，持续开着则每 6 小时再查一次（短时间重复打开会合并查询；断网照常看本机历史）。
+- **手动查入口**：宽屏点顶栏「**检查更新**」，窄侧栏点右上角 **`⋯`** →「**检查版本更新**」。
+- 从 v2.1.5 起，发现新版会弹出最多四条更新要点，可点「完整发布说明」查看对应 GitHub Release。点「稍后再更新」或按 Esc 可退出，之后手动检查即可再打开。
+- **安全更新**：只有你点了「**更新到 v…**」才会下载安装；有任务在跑时会先等待（可随时点「取消等待」）。装完后按[上方 3 步重启 Monitor MCP](#在-antigravity-中重启-monitor-mcp) 即可。
+
+### 从 `v1.x` 或 `v2.0.0–v2.1.0` 首次升级（最后一次手动升）
+
+- **1.x 老用户放心升**：2.x 新增了可选的 **DeepSeek Harness（DSH）**，**继续只用 Codex 完全不影响**；装完首次打开面板会弹出一次说明，点「知道了」关闭即可。
+- **数据全保留，不用删旧版**：派单历史、对话记住的执行器、原 Python 环境、MCP 环境变量和工作区命名全部自动继承。升上来之后，以后新版本就能直接在面板里点按更新了！
+- **懒人升级（发给 Antigravity）**：
+  > 请帮我把 `antigravity-codex-monitor` 更新到最新版本（下载最新 Release 或在本地仓库 `git pull`），在目录里依次执行 `python -m pip install -r requirements.txt`、`python install.py install --force` 和 `python install.py verify`，完成后告诉我结果。
+- **手动升级（3 条命令）**：去 [最新 Release](https://github.com/Lyl101010/antigravity-codex-monitor/releases/latest) 下载 `.zip` 解压（或在原仓库 `git pull`），运行：
+  ```bash
+  python -m pip install -r requirements.txt
+  python install.py install --force
+  python install.py verify
+  ```
+  验收通过后，按[上方 3 步重启 Monitor MCP](#在-antigravity-中重启-monitor-mcp) 切到新版。
+
+---
+
+## 进阶玩法与常用配置
+
+### 可选：让 Antigravity 遇到杂活自动派单
+想让 Antigravity 碰到写脚本、重构、补单测等任务时自动调起 Codex / DSH 并弹出监控面板？把 [`examples/codex-delegation-rule.md`](./examples/codex-delegation-rule.md) 复制到 `~/.gemini/config/rules/` 即可。
+
+<details>
+<summary><strong>🛠️ 环境变量、便携版 CLI 路径与手动中止/归档命令（点击展开）</strong></summary>
+
+可在已安装插件目录 `~/.gemini/config/plugins/antigravity-codex-monitor/mcp_config.json` 的 `mcpServers.monitor.env` 中按需添加以下环境变量（改完重启 Monitor MCP 生效）：
+
+| 环境变量 | 作用 | 默认行为 |
+| :--- | :--- | :--- |
+| `ANTIGRAVITY_MONITOR_CODEX_PATH` | 手动指定便携版 Codex CLI 的绝对路径 | 自动扫描 PATH 与常见安装目录 |
+| `ANTIGRAVITY_MONITOR_DSH_PATH` | 手动指定便携版 DSH CLI 的绝对路径 | 自动扫描 PATH 与常见安装目录 |
+| `ANTIGRAVITY_MONITOR_CODEX_MODEL_POLICY` | 覆盖面板策略：`inherit_only` 或 `allow_override` | 默认跟随配置，面板可切换 |
+| `ANTIGRAVITY_MONITOR_CODEX_MODEL` | 仅为监控派单固定某个 Codex 模型 | 跟随本机 Codex CLI 默认配置 |
+| `ANTIGRAVITY_MONITOR_DSH_STORED_AUTH=1` | 允许复用 DSH Desktop 已保存的登录凭据 | 默认关闭，按需开启 |
+| `ANTIGRAVITY_MONITOR_WRITE_SANDBOX=full-access` | 在受控环境中为写任务开放完整文件系统访问 | 默认 `workspace-write`（只读任务始终保持 `read-only`） |
+
+**命令行手动中止 / 归档旧记录**（在插件安装目录执行）：
+- 中止运行中的 Codex 派单：`python dispatch_log.py --cancel <派单编号>`（也可直接在面板执行明细里点「中止本单」）
+- 归档旧版留下的「旧任务 · 状态待核实」记录：确认对应进程已退出后运行 `python dispatch_log.py --mark-ended <派单编号>`
+
+</details>
 
 ### 一键卸载
 ```bash
 python install.py uninstall
 ```
-仅删除插件安装目录，绝不触碰 `~/.codex/` 中的历史会话或你的项目代码。
+默认卸载会移除插件安装目录。若将 `CODEX_HOME` 放在插件目录内，卸载会保留数据所在的子目录与 MCP 配置，列出保留路径；以后可在原位置重新安装。
 
 ---
 
-## 工作原理
+## 背后是怎么跑的？
 
 ```mermaid
 flowchart LR
-  User["用户"] --> AG["Antigravity (架构规划 / 审阅 / 验收)"]
-  AG -- "1. 并行打开侧栏 (MCP App)" --> Server["plugin/server.py (MCP)"]
-  AG -- "2. 派发工单 (run-codex.ps1 / .sh)" --> Codex["官方 codex exec (worktree / 沙箱隔离)"]
-  Codex -- "写入本地状态与 JSONL 轨迹" --> Logs["~/.codex/sessions & dispatches.json"]
-  Server -- "0.8s 纯本地只读指纹轮询" --> Logs
-  Server -- "实时推送 Diff / 命令 / Token" --> UI["Antigravity 右侧栏 Codex Monitor"]
+  User["你"] --> AG["Antigravity（统筹规划 / 审阅 / 验收）"]
+  AG -- "带对话 ID 派单" --> Server["Monitor MCP 服务"]
+  Server -- "选 Codex" --> Codex["codex exec"]
+  Server -- "选 DSH" --> DSH["DeepSeek Harness headless"]
+  Codex -- "本地会话日志" --> Server
+  DSH -- "工具调用与结果流" --> Server
+  Server -- "每 0.8 秒同步" --> UI["Antigravity 右侧监控面板"]
 ```
 
----
+- **Monitor 仅在本机保存监控记录**：派单记录、执行器选择、命令输出与用量统计全部存在本地；启用可选本地网页预览时仅绑定 `127.0.0.1`。执行器按自身设置与模型服务通信。
 
-## 目录结构
+<details>
+<summary><strong>📂 仓库目录结构（点击展开）</strong></summary>
 
 ```text
 antigravity-codex-monitor/
-├── install.py                       # 跨平台生命周期 CLI (doctor / install / verify / uninstall)
-├── INSTALL_SKILL.md                 # AI Agent 自动部署契约
+├── install.py                       # 跨平台安装器 (doctor / install / verify / uninstall)
+├── requirements.txt                 # Python 依赖清单
+├── INSTALL_SKILL.md                 # AI Agent 一键部署契约
 ├── plugin/                          # 自包含 Antigravity 原生插件包
 │   ├── plugin.json                  # 插件清单与快捷提示
-│   ├── server.py                    # MCP 服务端 (open_codex_monitor / get_codex_state)
-│   ├── dashboard_server.py          # 纯标准库本地会话解析与指纹引擎
-│   ├── assets/logo.svg              # 原创 SVG 图标
-│   ├── ui/app.html                  # 预编译单文件前端 (安装无需 Node.js)
-│   ├── scripts/
-│   │   ├── run-codex.ps1            # Windows PowerShell 派单封装
-│   │   └── run-codex.sh             # macOS / Linux Bash 派单封装
-│   └── skills/
-│       └── codex-worker/SKILL.md    # 内嵌跨平台派单 Skill
+│   ├── server.py                    # MCP 服务端（派单、状态同步、中止与切换）
+│   ├── dashboard_server.py          # 本地会话解析、日志流与指纹引擎
+│   ├── routing.py                   # 对话级执行器路由与派单去重
+│   ├── dispatch_worker.py           # 跨平台派单调度器
+│   ├── dispatch_workspace.py        # Git 工作副本、子模块与临时目录管理
+│   ├── dispatch_log.py              # 派单状态维护、中止与归档工具
+│   ├── executables.py               # 跨平台 Codex / DSH 路径自动探测
+│   ├── model_catalog.py             # 本机 Codex 实时模型目录拉取与缓存
+│   ├── conversation_delete.py       # 已结束派单对话清理模块
+│   ├── updates.py                   # 面板内检查更新与校验安装模块
+│   ├── ui/app.html                  # 预编译单文件前端（用户安装无需 Node.js）
+│   ├── scripts/                     # 启动监督脚本与跨平台封装 (ps1 / sh / py / mjs)
+│   └── skills/codex-worker/SKILL.md # 内嵌跨平台派单 Skill
 ├── ui-src/                          # 前端源码 (TypeScript + esbuild，供二次开发)
 ├── examples/
-│   └── codex-delegation-rule.md     # 可选全局协作规则模板
-├── assets/                          # 脱敏演示截图
-└── tests/
-    └── test_monitor.py              # 单元测试
+│   └── codex-delegation-rule.md     # 可选全局自动委派规则模板
+├── assets/                          # 演示动图与深浅色截图
+└── tests/                           # 自动化测试套件
 ```
 
----
-
-## 安全与合规边界
-
-- **严格单向调用**：仅支持 **Antigravity → 官方 `codex exec`**，不包含任何由 Codex 反向调用个人订阅版 Antigravity CLI（`agy`）的代码或脚本。
-- **不接触任何凭据**：绝不读取、导出或转发 `~/.codex/auth.json`、OAuth Token 或 Cookie；所有模型鉴权完全留存在官方原生 CLI 内部。
-- **纯本地、零遥测**：不连接任何第三方服务器，不收集匿名遥测，默认 MCP 模式下不额外监听外部网络端口。
+</details>
 
 ---
 
-## 贡献与前端二次开发
+## 参与贡献与前端二次开发
 
-如果你需要修改前端样式或交互逻辑：
+想自己改面板配色或加新交互？前端源码在 `ui-src/` 下：
 
 ```bash
 cd ui-src
 npm install
-npm run build   # 重新编译生成 plugin/ui/app.html
+npm run build   # 重新打包生成单文件 plugin/ui/app.html
 cd ..
 python -m unittest discover -s tests -v
 ```

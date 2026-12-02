@@ -45,7 +45,7 @@ litellm --port 4000                                           # Local proxy (def
 git add .
 lgit                    # Analyze, update changelog, commit
 lgit --dry-run          # Preview without committing
-lgit --compose          # Split into multiple commits
+lgit compose           # Split into multiple commits
 ```
 
 ## Usage
@@ -64,7 +64,7 @@ lgit > msg.txt                      # Save raw message to file (auto-detected pi
 lgit --dry-run | git commit -F -    # Generate message and commit with custom git flags
 
 # Modes
-lgit --mode=unstaged                # Preview unstaged changes (no commit)
+lgit --mode=unstaged                # Analyze unstaged changes, then stage all and commit
 lgit --mode=commit --target=HEAD~1  # Analyze a specific commit
 
 # Models
@@ -82,10 +82,9 @@ lgit --breaking                     # Mark as breaking change
 Split staged changes into multiple logical commits:
 
 ```bash
-lgit --compose                      # Propose and create atomic commits
-lgit --compose --compose-preview    # Preview splits without committing
-lgit --compose --compose-max-commits 5
-lgit --compose --compose-test-after-each
+lgit compose                        # Propose and create atomic commits
+lgit compose --preview              # Preview splits without committing
+lgit compose --max-commits 5
 ```
 
 ### Format Mode
@@ -93,9 +92,9 @@ lgit --compose --compose-test-after-each
 Commit only the formatting-only part of pending changes (after running a formatter), without any LLM call:
 
 ```bash
-lgit --fmt                          # Commit as `style: reformatted N files`; other changes stay pending
-lgit --fmt --dry-run                # List the files (partial ones keep other changes) and the message
-lgit --fmt --dry-run --fmt-explain  # Explain skipped files without committing
+lgit fmt                            # Commit as `style: reformatted N files`; other changes stay pending
+lgit fmt --dry-run                  # List the files (partial ones keep other changes) and the message
+lgit fmt --dry-run --explain        # Explain skipped files without committing
 ```
 
 Format mode recognizes layout changes and selected formatter rewrites, including reordered import groups:
@@ -127,11 +126,11 @@ vendor/** -lgit-format
 Convert repository history to conventional commits:
 
 ```bash
-lgit --rewrite                      # Rewrite full history (creates backup)
-lgit --rewrite --rewrite-preview 10 # Preview first 10 commits
-lgit --rewrite --rewrite-dry-run    # Show all changes without applying
-lgit --rewrite --rewrite-start main~50  # Rewrite last 50 commits only
-lgit --rewrite --rewrite-parallel 20    # 20 concurrent API calls
+lgit rewrite                        # Rewrite full history (creates backup)
+lgit rewrite --preview 10           # Preview first 10 commits
+lgit rewrite --dry-run              # Show all changes without applying
+lgit rewrite --start main~50        # Rewrite last 50 commits only
+lgit rewrite --parallel 20          # 20 concurrent API calls
 ```
 
 ### Rebase
@@ -144,7 +143,7 @@ lgit rebase /path/to/checkout:main       # Use that checkout's committed tip, no
 lgit rebase origin/main --context "Keep the new public API; port local callers"
 ```
 
-`rebase`, `resolve` and `verify-rebase` are commands only in the first argument position. Put `--dir` and other options after the command. Use `lgit -- resolve ...` (or `lgit -- rebase ...`) to pass those words as commit-message context.
+`compose`, `rewrite`, `fmt`, `test`, `rebase`, `resolve` and `verify-rebase` are commands only in the first argument position. Put `--dir` and other options after the command. Use `lgit -- compose ...` (or `lgit -- rebase ...`) to pass those words as commit-message context.
 
 A destination can be a ref or a commit ID. Use an explicit `refs/heads/...` to select a local branch when a short name could select a configured upstream instead. A real run can fetch the selected tracking ref; dry-run uses cached refs without checking remote freshness. Dry-run shows the pinned range and pending workspace changes without replay, generators, checks, or model calls. `--onto` makes the positional ref the cutoff instead of the destination. Nothing is pushed.
 
@@ -165,7 +164,9 @@ For an eligible linear series, Git merges each pick directly into a tree object.
 
 Rebase requires a complete POSIX checkout. Git text/EOL settings such as `core.autocrlf=input` and `eol=lf` are not by themselves reasons to refuse. Staged blobs and raw unstaged bytes are tracked separately. Unchanged assets with external filters need not block replay: lgit leaves their live bytes alone and can use their stored pointers in the private checkout. An overlapping conversion it cannot preserve is reported by path; it will not run an untrusted filter to guess the answer. Active Git operations, unsupported indexes, submodules, and required hooks still get explicit preflight errors.
 
-**Results and recovery.** Replay and conflict resolution happen in a private checkout. lgit carries staged edits, unstaged edits, and untracked files forward separately. It does not stage everything or reset the live checkout. A verified private handoff means the result is ready to inspect, **not** that your branch moved. Content-changing publication needs an authorized atomic workspace publisher; a normal Git checkout alone cannot provide that guarantee.
+**Results and recovery.** Replay and conflict resolution happen in a private checkout. lgit carries staged edits, unstaged edits, and untracked files forward separately. It does not stage everything or reset the live checkout. A verified private handoff means the result is ready to inspect, **not** that your branch moved.
+
+**Publication.** Without a configured publisher, lgit publishes with Git when `HEAD` is on a branch, isolation is `independent` (the default outside an ovnfs mount), and the live checkout has no staged, unstaged, or filter-protected changes. Untracked files are allowed and stay in place. While holding the branch's ref locks, lgit rechecks the live checkout, checks out only the changed paths (`git read-tree -m -u`), then moves the branch. The result is handed off instead if an ignored live file sits where the result adds a path, if live-only attributes change a changed path's checkout policy, or if any tracked path uses a filter driver (such as Git LFS), a working-tree encoding, or `ident`, because Git could run those conversions while rewriting the index. This checkout is not atomic. An interruption can leave some changed paths written; if Git had already installed the new index, `lgit rebase --continue ID` finishes moving the branch and `lgit rebase --abort ID` restores the previous files. A live checkout with local changes always gets a handoff: publishing content changes on top of local edits needs an authorized atomic workspace publisher.
 
 - `0`: published, already up to date, or a successful dry-run or abort.
 - `1`: fatal rebase error.
@@ -205,7 +206,7 @@ Write detailed tracing spans and HTTP timing events to a JSONL file:
 
 ```bash
 lgit --trace-output /tmp/lgit-profile.jsonl --dry-run
-LLM_GIT_TRACE_FILE=/tmp/lgit-profile.jsonl lgit --compose
+LLM_GIT_TRACE_FILE=/tmp/lgit-profile.jsonl lgit compose
 ```
 
 Each span close event includes busy/idle timing from `tracing-subscriber`; API events also record TTFT, total response time, status, and response size.

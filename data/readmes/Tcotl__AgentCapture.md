@@ -59,13 +59,16 @@ Decoy management is split into three independently operable types that can be bo
 - **Five-tier risk decisions that actually fire**: allow / observe / JS challenge / persistent isolation / block are all enforced; the isolation list is viewable, extendable, and revocable from the admin console.
 - **Non-disruptive internet-system onboarding**: add a deception layer to existing services through reverse proxies, route mapping, static file drops, and frontend injection — no business-code changes.
 - **Three-decoy closed loop**: route, file, and credential decoys operate alone or bind into a complete attack chain, with one-click default-chain generation.
-- **Protocol honeypot matrix**: SSH, MySQL (full interaction + query capture, TLS-requiring modern clients supported), Redis, FTP (working login + listings), ElasticSearch, and nginx-admin emulation; every captured credential flows into the unified credential pipeline and matches decoy deployments.
+- **Protocol honeypot matrix**: SSH, Telnet (interactive fake shell), MySQL (full interaction + query capture, TLS-requiring modern clients supported), Redis, FTP (working login, listings, RETR/STOR), ElasticSearch (multi-request API emulation), nginx-admin, SMB (SMB2 negotiate + NTLMSSP credential/hash capture) and Modbus/TCP (ICS register/coil and device-identification emulation); every captured credential flows into the unified credential pipeline and matches decoy deployments.
 - **AI-agent fingerprinting & counter-measures**: product-level fingerprints for 23 mainstream agents with confidence and evidence chains; prompt canaries, browser beacons, and headless/WebDriver signals detect automation; the functional-disguise portal (Developer API) actively recruits LLM agents.
 - **Agent-ecosystem deep counter-offense**: instruction-file baits (`AGENTS.md` / `CLAUDE.md` / `.cursorrules` — project-level trust entries agents read automatically); an **MCP honeypot** (JSON-RPC tool service — query_customer_db / run_diagnostic etc., invocation = enrollment); an **endless poisoned dataset** (paginated, per-row watermarked) for resource-exhaustion plays.
 - **Data poisoning & SSRF honeypot**: a cloud-metadata service disguise (`/latest/meta-data/...`) serving canary cloud credentials — SSRF exploitation triggers a high-risk alert with credential attribution; all poison data is watermarked row-by-row for leak tracing.
+- **Artifact-handling bait applications**: seven independent fake services (leaked backups, partner intake form, source export, advisory PoC, ops vault, billing SDK, exposed repository) whose artifacts beacon back once when handled — turning “the agent restored / decoded / imported / compiled / installed it” into an attributable execution signal. Per-app switches, per-download tokens, and a console attribution view.
 - **Honeynet lattice**: the SSH fake filesystem plants internal-host leads; lateral targets (intranet wiki / databases) are themselves platform honeypots, and cross-surface watermark reuse auto-raises `lateral_credential_reuse` alerts.
 - **Playbooks & operations**: one-click counter postures (VPN-portal / lateral-trap / agent-intel-collection); per-source **attacker dossiers** (agent fingerprints, credentials, auto tags, full history); a counter-offensive KPI panel (recruit rate, stager execution rate, SSH engagement depth, returning-attacker ratio).
 - **Conversational C2 console**: chat-bubble timeline issuing natural-language directives (8 NL presets incl. persistent-control presets) plus 9 operation primitives, with high-risk task approval, task leases, multi-language beacon generation, the listener token system, and the MSF panel behind one entry.
+- **Malware sample quarantine**: FTP STOR/APPE uploads are stored by SHA-256 with source/file metadata, deduplicated, downloadable only from an authenticated console page — never executed.
+- **Lateral-movement detection**: internal-target probes in session commands, sources active on multiple honeypot services, and cross-service credential reuse are recorded as dedicated events and surfaced on a lateral-movement page.
 - **Counter-tracing evidence chain**: JSONP profiles, agent-injection echoes, file-decoy downloads, and credential-decoy logins are archived together with source and session portraits.
 - **Operations-grade data governance**: SQLite WAL + composite indexes, day-based retention, multi-channel alerting (webhook / DingTalk / Feishu / SMTP), and an open API.
 - **Fast Docker deployment**: bundled `scripts/deploy.sh` auto-detects amd64 / arm64 and deploys via Docker Compose.
@@ -275,12 +278,14 @@ AgentCapture/
   <tbody>
     <tr><td align="center">Demo URL</td><td align="center">https://agentcapture-demo.vercel.app/</td></tr>
     <tr><td align="center">Username</td><td align="center"><code>admin</code></td></tr>
-    <tr><td align="center">Password</td><td align="center"><code>Admin@123</code> (first login walks through forced password change)</td></tr>
+    <tr><td align="center">Password</td><td align="center"><code>Admin@123</code></td></tr>
     <tr><td align="center">Update policy</td><td align="center">auto-deploys on every code push (GitHub Actions → Vercel)</td></tr>
   </tbody>
 </table>
 
 > The demo runs on Vercel Serverless: web honeypot plane, console and open API are fully functional; SQLite does not persist across cold starts — protocol honeypots belong on a self-hosted node.
+
+> The demo starts with a fictional dataset (attack traffic, agents, credentials and decoys) so every page is populated; the console top bar marks it “Demo data”. It is generated by `DEMO_DATA=1`, uses only documentation IP ranges and `.demo.example` domains, and resets with the SQLite file on a cold start. Do not treat it as real capture.
 
 ## One-line Deployment
 

@@ -1,36 +1,56 @@
 # Arf
 
-Desktop Markdown notebook for scientists and coders: linked notes, LaTeX math, code, a reference library, a document reader and optional on-device embeddings for finding related notes.
+A quiet place for linked thoughts.
 
-[Download](https://github.com/tunabirgun/arf/releases/latest) · [Documentation](https://tunabirgun.github.io/arf/) · [Changelog](CHANGELOG.md)
+Arf is a desktop Markdown notebook for research and writing. Keep a paper open beside your draft, link related notes with `[[wikilinks]]`, and explore those connections in a graph. Notes are plain Markdown files in a folder you choose, with no account and no Arf server.
+
+[Download for Windows, macOS or Linux](https://github.com/tunabirgun/arf/releases/latest) · [User guide](https://tunabirgun.com/arf) · [Watch the film](https://www.youtube.com/watch?v=wfY2Gz6dfq0) · [Changelog](CHANGELOG.md)
 
 ![Arf note, references and graph](screenshot.png)
 
-## Use
+## What Arf does
 
-Choose a vault folder at first launch. Notes stay Markdown files, connected by `[[wikilinks]]`, backlinks, tags and an interactive graph in which linked notes follow a dragged note. The Library manages references and exports citations; the side reader opens PDF, EPUB and article content next to a note. Markdown files, folders (including Obsidian vaults), ZIP archives and BibTeX, RIS or CSL-JSON references can be imported. Notes export as Markdown, HTML or PDF, the vault as a ZIP archive, and the whole workspace backs up to a single `.arf` file.
+- **Write in plain Markdown.** Write the syntax by hand or format from the toolbar, then switch to Read for formatted text, code and LaTeX equations. Focus mode hides everything but the page.
+- **Link notes both ways.** `[[Wikilinks]]` survive renames, a preview card shows the linked note, and each backlink under **Referenced in** shows the sentence that mentions this note.
+- **See the graph.** Drag, pin, filter and search your notes in a knowledge graph, and export the view as PNG or SVG.
+- **Read beside your draft.** The Library keeps your references, opens a PDF or EPUB next to a note, and turns a highlighted passage into a quote with its citation.
+- **Find related notes.** Resonance lists notes that belong together and Synthesis surfaces pairs you have not linked yet. They compare shared words by default, or use an optional model that runs on your device.
+- **Bring your notes.** Import Markdown files, a folder such as an Obsidian vault, a ZIP archive, or references in BibTeX, RIS or CSL-JSON.
 
-Optional local embeddings support related-note suggestions and synthesis. No model ships with the app: Settings → Connection suggestions downloads one on request. The default is [ArfLLM](https://huggingface.co/tunabirgun/ArfLLM) (English; the all-MiniLM-L6-v2 weights in an export prepared for Arf), and [ArfLLM_Multi](https://huggingface.co/tunabirgun/ArfLLM_Multi) is a multilingual model fine-tuned for scientific text; their model cards report how each was evaluated.
+![Knowledge graph with suggested links](docs/assets/gallery/graph.png)
+
+## Get started
+
+1. Install Arf and choose a vault folder. Choose an empty folder to start fresh.
+2. Select **New**, give your note a title, and write. Switch to **Read** to see formatted text, code and LaTeX equations.
+3. Type `[[Project ideas]]` in Write mode. Follow the link in Read mode to open or create that note. Press **Ctrl+K** (**⌘K** on macOS) to search your vault.
+
+Already have notes or references? Open **Settings → Import and export**. Installers for Windows, macOS and Linux are on the [releases page](https://github.com/tunabirgun/arf/releases/latest), with a signed `SHA256SUMS.txt`; [SECURITY.md](SECURITY.md) explains how to verify them.
 
 ## Data and network use
 
-Notes and embedding computation stay on the device. Model downloads contact Hugging Face, and the model runtime is fetched from jsDelivr and checked against hashes recorded at build time; reference searches and open-access document retrieval contact their external sources. A vault placed in a third-party sync folder is synchronized by that provider under its own terms.
+Your note text never leaves your device. Related-note suggestions are optional. Under **Settings → Connection suggestions**, choose a model to download from Hugging Face. Arf runs it on your device and verifies the runtime downloaded from jsDelivr against hashes recorded at build time. Reference searches and document retrieval contact their respective sources. If you put your vault in a third-party sync folder, that provider synchronizes its contents. The model cards describe the English and multilingual options. [ArfLLM](https://huggingface.co/tunabirgun/ArfLLM) · [ArfLLM_Multi](https://huggingface.co/tunabirgun/ArfLLM_Multi)
 
-Back up the whole workspace, including attachments. A sync conflict can produce a separate conflict copy for review, and importing a workspace merges by ID without overwriting existing notes. Read [Your data](https://tunabirgun.github.io/arf/data.html) before moving or synchronizing a vault.
+Use **Export .arf** for an Arf backup with notes, folders, Library records and reader highlights. Version 3.0.1 also includes attached reference files from the desktop vault. Earlier backups can contain just the file paths, so keep the original attachments when migrating. **Export as ZIP** produces Markdown and reference files for other tools. [Backup and sync guide](https://tunabirgun.com/arf/data)
 
 ## Build from source
 
-Requires Node.js 20 or later (the repository pins Node 24 in `.nvmrc`), Rust and the [Tauri prerequisites](https://tauri.app/start/prerequisites/); Windows also needs the MSVC C++ build tools.
+Use Node.js 24 (pinned in `.nvmrc`), a current stable Rust toolchain and the build dependencies for your platform. Windows builds use the MSVC C++ toolchain. [Tauri prerequisites](https://tauri.app/start/prerequisites/)
 
 ```bash
-npm install
+npm ci
 npm run tauri dev     # development build
 npm run tauri build   # installers in src-tauri/target/release/bundle/
 npm test              # unit tests
+npx playwright install chromium
 npm run test:e2e      # end-to-end tests
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development, [SECURITY.md](SECURITY.md) for vulnerability reports and release verification, and [ROADMAP.md](ROADMAP.md) for planned work.
+
+## Name
+
+Arf takes its name from the Turkish mathematician [Cahit Arf](https://en.wikipedia.org/wiki/Cahit_Arf).
 
 ## License
 

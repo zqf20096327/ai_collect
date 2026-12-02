@@ -11,9 +11,9 @@
 [![Registry](https://img.shields.io/badge/registry-kdeps.io-00E5FF)](https://kdeps.io)
 [![GitHub stars](https://img.shields.io/github/stars/kdeps/kdeps)](https://github.com/kdeps/kdeps/stargazers)
 
-**Serverless AI agents:** Lambda-style AI agents on your own hardware. One `workflow.yaml` runs once per event (an API call, a chat message, a webhook), offline, and ships as an API, a binary, an image, or an ISO. An idle API agent scales to zero, on one machine or in a cluster.
+**Declarative AI workflow orchestration in YAML, on your own hardware.** kdeps orchestrates declarative AI workflows: a `workflow.yaml` becomes a self-hosted agent with deterministic steps. Serve it as an API, a webhook, a bot, an MCP server or an A2A agent. Ship it as Docker, a binary, an ISO or Kubernetes, and run it offline.
 
-1. **Workflows** - a YAML pipeline. Each event starts one run: an API call, a file, a prompt, or a listener (Telegram, Slack, Discord, WhatsApp, a Chrome tab, a webhook, a websocket, a polled API). Connectors send the answer.
+1. **Workflows** - a YAML pipeline. Each event starts one run: an API call, an MCP tool call, an A2A message, a file, a prompt, or a listener (Telegram, Slack, Discord, WhatsApp, a Chrome tab, a webhook, a websocket, a polled API, a schedule). Connectors send the answer.
 2. **Agents** - a `chat` with `loop:` calls tools, as one step of the workflow.
 3. **Deploy** - ship the same YAML as an image, a binary, or an ISO, on your own infrastructure.
 

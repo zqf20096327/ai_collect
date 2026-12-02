@@ -1,9 +1,12 @@
 # Doctrina
 
-Doctrina holds Claude Code rules and skills that are shared across repositories. None names a
-particular project. The details that differ between repositories go in a **Project details**
-section at the top of each rule, which each repository fills in when it adopts the rule. A skill
-has no details of its own: it uses the values of the rules it relies on.
+Doctrina holds rules and skills for large language model (LLM) coding agents, shared across
+repositories. None names a particular project. The details that differ between repositories go
+in a **Project details** section at the top of each rule, which each repository fills in when it
+adopts the rule. A skill has no details of its own: it uses the values of the rules it relies on.
+
+[Doctrina's website](https://jabbott.dev/Doctrina/) describes every rule and skill and hosts
+Doctrina's courses. "Website," at the end of this README, explains how it is built.
 
 ## Rules
 
@@ -15,7 +18,7 @@ has no details of its own: it uses the values of the rules it relies on.
   Guidelines (WCAG) 2.2 at level AA, progressively enhanced JavaScript, languages and right-to-left
   layout, security and privacy, performance budgets, hosting limits, and the checks to run in the
   browser. It relies on `writing.md` for page text and YAML checks, so adopt both.
-- [`rules/commits.md`](rules/commits.md): copy-ready commit messages, how much Git Claude may run,
+- [`rules/commits.md`](rules/commits.md): copy-ready commit messages, how much Git the LLM may run,
   one change per commit, the Conventional Commits format, and pull request descriptions, with no
   attribution lines. It relies on `writing.md` for the text of each message, so adopt both.
 - [`rules/dependencies.md`](rules/dependencies.md): how to build with no third-party code.
@@ -46,6 +49,24 @@ has no details of its own: it uses the values of the rules it relies on.
   public APIs, tests, lints, and dependencies. Its documentation section covers doc comments and
   crate docs for docs.rs, a tested README for each crate on crates.io, and the docs.rs and crates.io
   metadata. It relies on `writing.md` for doc comments and error messages, so adopt both.
+- [`rules/c.md`](rules/c.md): how to write C as a senior engineer, covering what each standard from
+  C99 to C23 adds and which compilers support it, type design, memory ownership and cleanup,
+  strings and buffers, undefined behavior and integer traps, errors and `errno`, files, processes,
+  and signals, threads, text for users and its translations through gettext, hostile input and
+  fuzzing, portability and freestanding code, headers and application binary interface (ABI)
+  compatibility, header comments and library READMEs, tests under the sanitizers, warnings and
+  hardening flags, and builds. It relies on `writing.md` for comments and error messages, so adopt
+  both.
+- [`rules/cpp.md`](rules/cpp.md): how to write C++ as a senior engineer, covering what each
+  standard from C++11 to C++26 adds and how to check that every compiler and standard library has
+  it, type design and the rule of zero, ownership through destructors and smart pointers, the
+  lifetimes of references, views, and iterators, undefined behavior and integer traps, exceptions
+  and `std::expected`, files and processes, threads and coroutines, text for users and its
+  translations, locales, hostile input and fuzzing, portability and freestanding code, headers,
+  modules, and ABI compatibility, header comments and library READMEs, tests under the sanitizers
+  and the standard library's checked modes, warnings and hardening flags, performance, and builds.
+  It relies on `writing.md` for comments and error messages, so adopt both. C code in the same
+  repository follows `c.md`.
 - [`rules/kotlin.md`](rules/kotlin.md): how to write Kotlin as a senior engineer, covering type
   design, null safety, errors, coroutines and Flow, text for users and its translations, hostile
   input, Java and platform interop, binary compatibility, KDoc and Dokka docs, module READMEs,
@@ -103,6 +124,59 @@ has no details of its own: it uses the values of the rules it relies on.
   tests, linting with type information, and dependencies and install scripts. It relies on
   `writing.md` for doc comments and error messages, so adopt both. Code that runs in web pages also
   follows `web-front-end.md`.
+- [`rules/php.md`](rules/php.md): how to write PHP as a senior engineer, covering what each version
+  from 8.0 to 8.6 adds, strict types and type design, traps such as loose comparison and array
+  keys that change type, exceptions and the built-in functions that return `false`, files,
+  processes, and timeouts, logging through PSR-3 (the PHP Standards Recommendation for loggers),
+  time and money, text for users and its translations, and untrusted input, from escaping in
+  templates and SQL parameters to `unserialize`, uploads, and sessions. It also covers state that
+  outlives a request in worker runtimes, database migrations, extensions and the foreign function
+  interface (FFI), public APIs and named arguments, docblocks, READMEs and Composer metadata for
+  Packagist, PHPUnit tests, static analysis and its baseline, and Composer dependencies. It relies
+  on `writing.md` for docblocks and error messages, so adopt both. The HTML that templates write
+  also follows `web-front-end.md`.
+- [`rules/go.md`](rules/go.md): how to write Go as a senior engineer, covering what each release
+  from 1.18 to 1.27 adds and how the `go` line in `go.mod` changes the language, package and type
+  design, traps such as typed nil errors, shared slice arrays, and silent integer wraparound,
+  errors and wrapping, contexts and timeouts, goroutines with owners, channels, and the race
+  detector, files, processes, and HTTP, `log/slog`, time and money, text for users and its
+  translations, and untrusted input. It also covers cgo and `unsafe`, profiling, public APIs and
+  module versions, doc comments, examples, and READMEs for pkg.go.dev, table-driven and fuzz
+  tests, lints and their suppressions, modules and `govulncheck`, and release builds. It relies on
+  `writing.md` for doc comments and error messages, so adopt both.
+- [`rules/csharp.md`](rules/csharp.md): how to write C# on .NET as a senior engineer, covering what
+  each C# version from 8 to 15 adds and which .NET releases are supported, nullable reference
+  types and type design, traps such as LINQ's deferred execution and record equality with
+  collections, exceptions, `async` code and cancellation, locks and dependency injection
+  lifetimes, disposal and `HttpClient`, logging with message templates, time and money, culture
+  and text for users, and untrusted input. It also covers P/Invoke, `unsafe` code, and Native AOT,
+  performance, public APIs and binary compatibility, XML doc comments, READMEs and metadata for
+  NuGet packages, tests, analyzers and their suppressions, and central package management, lock
+  files, and NuGet's audit. It relies on `writing.md` for doc comments and error messages, so
+  adopt both. The HTML that Razor and Blazor write also follows `web-front-end.md`.
+- [`rules/ruby.md`](rules/ruby.md): how to write Ruby as a senior engineer, covering what each
+  version from 2.7 to 4.0 adds and which are maintained, bundled gems, object design and `Data`,
+  traps such as shared default objects, truthiness, and frozen strings, exceptions and `rescue`,
+  files and commands without a shell, logging, time and money, text for users and its translations
+  through the i18n gem, and untrusted input, from Active Record placeholders and ERB escaping to
+  `Marshal`, YAML, and regular expressions anchored with `\A` and `\z`. It also covers threads,
+  forked processes, and background jobs, migrations, native extensions, YJIT, public APIs and
+  deprecations, YARD docs, gem READMEs and gemspec metadata, tests, RuboCop and its suppressions,
+  and Bundler's lock file, checksums, and audit. It relies on `writing.md` for doc comments and
+  error messages, so adopt both. The HTML that templates write also follows `web-front-end.md`.
+- [`rules/perl.md`](rules/perl.md): how to write Perl 5 as a senior engineer, covering what each
+  version from 5.10 to 5.44 adds, `use v5.xx` and its feature bundles, experimental features,
+  packages and object systems, traps such as context, string and number comparisons, `split`, and
+  autovivification, exceptions with `try`/`catch` and `croak`, three-argument `open` and commands
+  without a shell, logging, time and money, character encodings, text for users and its
+  translations through gettext, and untrusted input, from DBI placeholders and template escaping
+  to string `eval`, Storable, and patterns anchored with `\A` and `\z`. It also covers preforking
+  workers and forked processes, migrations, XS modules (C code that perl loads) and the foreign
+  function interface (FFI), public APIs and `$VERSION`, Plain Old Documentation (POD),
+  distribution READMEs and metadata, tests with Test2, Perl::Critic and its suppressions, and
+  dependencies locked with Carton and checked with CPAN::Audit. It relies on `writing.md` for POD
+  and error messages, so adopt both. The HTML that templates write also follows
+  `web-front-end.md`.
 - [`rules/roadmap-and-docs.md`](rules/roadmap-and-docs.md): how to plan and document a project
   in the style of Nadir's `docs/` folder, covering the numbered core documents, a roadmap of
   milestones and checkable tasks with a backlog of triggers, append-only decision records,
@@ -239,16 +313,18 @@ These steps use `writing.md`; replace it with the rule you are adopting.
 
    The command prints nothing when every value is filled in.
 
-Claude Code reads the files in `.claude/rules/` on its own, starting with the next session:
+An LLM coding agent that reads `.claude/rules/` on its own loads the rules there from its next
+session on. For an agent that doesn't, name the rules in the repository's instructions, such as
+`AGENTS.md`, as Doctrina's own `AGENTS.md` does. Either way:
 
 - A rule without `paths` front matter, such as `writing.md`, applies to every session in that
   repository.
 - A rule with `paths` front matter, such as `web-front-end.md` or `rust.md`, applies only when
-  Claude works on files that match one of its patterns. Edit the list to fit the repository:
+  the LLM works on files that match one of its patterns. Edit the list to fit the repository:
   add template files such as `**/*.liquid` or `**/*.njk`, and remove file types the repository
   doesn't use.
 
-If a copy still has unfilled values, the rule tells Claude to infer them from the repository and
+If a copy still has unfilled values, the rule tells the LLM to infer them from the repository and
 to tell you which ones are missing.
 
 ## Adopt a skill in a repository
@@ -268,5 +344,64 @@ skill relies on first.
    cp -r skills/next-task path/to/repository/.claude/skills/
    ```
 
+An agent that reads skills from another folder, such as Codex with `.agents/skills/`, takes the
+copy there instead.
+
 Start the skill by typing `/next-task`, with a task ID if you want a particular task. Its front
-matter sets `disable-model-invocation: true`, so Claude never starts it on its own.
+matter sets `disable-model-invocation: true`, so the LLM never starts it on its own.
+
+## Website
+
+[Doctrina's website](https://jabbott.dev/Doctrina/) has a home page, a page that describes each
+skill, a page that describes each rule, and each course's Jupyter Book, in the style of
+[jabbott.dev](https://jabbott.dev/). `site/build.py` builds it into `site/_build/`, and the
+[Website workflow](.github/workflows/website.yml) deploys it to GitHub Pages on every push to
+`main`.
+
+The skills and rules pages come from the "Rules" and "Skills" lists in this README and from each
+file's front matter, so a rule or skill appears on the website once it is listed here. Keep each
+entry in its current form, a bullet that starts with the linked path and a colon, because the
+build reads it. The build stops if a rule or skill is missing from the lists, or if a link on the
+three pages leads nowhere.
+
+Each course's `myst.yml` extends `site/books.yml`, which gives every book Doctrina's logo and
+icon, a link back to the website, and a GitHub link, in place of MyST's own branding.
+
+The build also prepares the website for search engines and for answer engines (AI assistants that
+search the web and cite what they find):
+
+- Every page, books included, gets a canonical URL, link-preview tags for social sites and chat
+  apps, and structured data in JSON for Linked Data (JSON-LD), using schema.org's vocabulary, that
+  describes the page and its course, rules, or skills.
+- Each book page's search snippet is its own `description`: front matter in a Markdown page, and
+  notebook metadata in a notebook, which its Jupytext pair keeps in its header. Give every new
+  page one sentence or two, 160 characters or fewer. A graded notebook takes it in its source in
+  `solutions/`, and the student version gets it when it is regenerated.
+- `sitemap.xml` lists every page, dated by the last Git commit to its source; the workflow fetches
+  the whole history so those dates are right. It replaces the books' own sitemaps, which name a
+  placeholder host.
+- `llms.txt` summarizes the website in Markdown for language models, as
+  [llmstxt.org](https://llmstxt.org/) proposes, and links to every rule's and skill's Markdown,
+  which the build copies next to its page, such as `rules/writing.md`.
+
+`site/share.py` draws the link-preview images and the books' `favicon.ico` into
+`site/assets/img/` with headless Chrome. Run it after adding a course, changing a course's title,
+or changing the icon, and commit the images:
+
+```bash
+.venv/bin/python site/share.py
+```
+
+To preview the website, build it for a local address with the notebook environment's Python, then
+serve the folder:
+
+```bash
+.venv/bin/python site/build.py --site-url http://localhost:8000/
+```
+
+```bash
+python3 -m http.server 8000 --directory site/_build
+```
+
+Then open `http://localhost:8000/`. Add `--skip-courses` to the build command to build only the
+home, skills, and rules pages, without the courses' books.

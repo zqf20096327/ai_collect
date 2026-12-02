@@ -97,13 +97,13 @@ Claude Desktop, Cursor, Codex and manual setup: [install guide](docs/install.md)
 Other tools have the agent hand-write a whole web page: slow, costly, and different every time. With austere-axi the agent writes a short outline naming what goes on the page, and austere-axi draws it.
 
 - **Faster and cheaper.** In our [benchmark](docs/benchmark.md), hand-writing the same pages as full web pages took more than twice as long and cost more than twice as much. The benchmark also lists where the other approach did better.
-- **Every page looks the same.** One clean dark design; learn where things are once.
+- **Every page looks the same.** One clean design, dark or light; learn where things are once.
 - **Small changes.** The agent edits the one part you pointed at, not the whole page.
 
 ## Private by default
 
 - Runs on your own computer. Local review needs no account.
-- Pages and notes stay on your computer unless you publish a page. Cloud features are off by default; until you turn them on (`austere-axi cloud on`, or the hub's **Settings → Cloud**), nothing is sent to the hosted service.
+- Pages and notes stay on your computer unless you publish a page. Cloud features are off by default; until you turn them on (`austere-axi cloud on`, or **Cloud features** in the hub's **Settings › About**), nothing is sent to the hosted service.
 - A published page is invite-only unless you ask for an open link, and expires 30 days after you last published it.
 - Hosted review needs a sign-in: reviewers sign in with the email you granted the page to (or open their invite link); `austere-axi cloud login` makes you owner of all your hosted pages.
 - Free and open source (MIT).
@@ -114,7 +114,7 @@ Details: [security guide](docs/security.md).
 
 - Attaching an image to a note.
 - Live data: a page is a snapshot.
-- Themes: dark only.
+- Custom themes: dark and light only (Settings › Appearance).
 
 ## Documentation
 

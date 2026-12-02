@@ -1,18 +1,22 @@
 # RustClaw by MatrixCoreX
 
-Also known as Rust Claw, this self-hosted AI agent platform is written in Rust for Raspberry Pi, Ubuntu, and macOS. Use the web console or a connected messaging app to ask questions, work with files, and follow tasks as they run.
+MatrixCoreX develops this self-hosted AI agent platform in Rust for Raspberry Pi, Ubuntu, and macOS. The project name is also written as Rust Claw. Use the web console or a connected messaging app to ask questions, work with files, and follow tasks as they run.
+
+[RustClaw official website](https://rustclaw.matrixai.one/) · [RustClaw 官方网页（中文）](https://rustclaw.matrixai.one/zh/) · [GitHub Pages mirror](https://matrixcorex.github.io/RustClaw/) · [简体中文 README](README.zh-CN.md)
+
+The [installation guide](https://rustclaw.matrixai.one/installation/) has steps for [64-bit Raspberry Pi](https://rustclaw.matrixai.one/raspberry-pi-install/), [Ubuntu x86_64](https://rustclaw.matrixai.one/installation/#ubuntu), and [macOS on Apple silicon or Intel](https://rustclaw.matrixai.one/installation/#macos). For a manual download, choose the newest release for your operating system and CPU architecture from [GitHub Releases](https://github.com/MatrixCoreX/RustClaw/releases) and [verify the signed package](docs/release_installation.md).
 
 Connect external tools through the Model Context Protocol (MCP) and import your own documents into a retrieval-augmented generation (RAG) knowledge base. The agent can use a connected tool to look up a current order or cite your support handbook when answering a policy question.
 
-[Official website](https://rustclaw.matrixai.one/) · [Installation guides](https://rustclaw.matrixai.one/installation/) · [Raspberry Pi installation](https://rustclaw.matrixai.one/raspberry-pi-install/) · [MCP setup](https://rustclaw.matrixai.one/mcp/) · [RAG guide](https://rustclaw.matrixai.one/rag/) · [Order support example](https://rustclaw.matrixai.one/order-support/)
+[MCP setup](https://rustclaw.matrixai.one/mcp/) · [RAG guide](https://rustclaw.matrixai.one/rag/) · [Order support example](https://rustclaw.matrixai.one/order-support/)
 
-[Quick start](#quick-start) · [Knowledge base setup](#knowledge-base-design-flow) · [简体中文](README.zh-CN.md)
+[Quick start](#quick-start) · [Knowledge base setup](#knowledge-base-design-flow)
 
-Use the [signed Release installation guide](docs/release_installation.md) to select a package for a 64-bit Raspberry Pi, Ubuntu x86_64, or an Apple silicon or Intel Mac. The source is available under a [non-commercial license](LICENSE). Commercial use requires prior written permission from the copyright holders.
+The source is available under a [non-commercial license](LICENSE). Commercial use requires prior written permission from the copyright holders.
 
 ![The project mascot beside an Agent chat about camping gear and the two posts it found, shown in AiAPP’s Media Discovery results.](site/assets/examples/en/project-overview.jpg)
 
-[View the original cover](site/assets/examples/en/project-overview-original.jpg)
+[Follow the Media Discovery example from Agent chat to AiAPP](https://rustclaw.matrixai.one/skills/#media-discovery) · [View the original cover](site/assets/examples/en/project-overview-original.jpg)
 
 <!-- ai-learning-stage: foundations -->
 - Host free-space admission and growth estimates, supervised jobs, typed memory failures, model-reviewed unchanged-summary reuse, incremental encrypted backups with retry recovery, and restart-safe log retention: [operations protection](docs/runtime_operations_protection.md).
@@ -34,6 +38,7 @@ Current repository highlights:
   Logs, Learning / Maintenance, and optional admin-only NNI, Assets, and Bancor+
   pages
 - Raspberry Pi / small-screen desktop app in `pi_app/`
+- [Desktop client and documentation](https://github.com/MatrixCoreX/Agent-Desktop)
 - shared Linux/macOS runtime contracts, with fail-closed Bubblewrap and
   Seatbelt process isolation selected through a machine-configured backend
 
@@ -896,7 +901,7 @@ Useful endpoints (send `X-Agent-Key` for the current UI/user key):
 - `POST /v1/admin/workspace-update/nginx-enable`: checks, installs, or updates nginx on Linux/macOS, repairs and starts the entry, then deploys existing UI assets
 - `POST /v1/admin/workspace-update/nginx-disable`: stops and disables nginx, then removes the Agent Runtime site and dedicated UI deployment; cloud servers lose this web entry immediately
 - `GET /v1/auth/me`
-- `POST /v1/auth/channel/bind`
+- `POST /v1/internal/channel/bind`
 - `GET/POST /v1/auth/crypto-credentials`: reads or overwrites exchange credentials scoped to the current `X-Agent-Key`
 - `GET /v1/models/catalog`: returns the secret-free model/provider capability catalog used by the UI Models page and teaching-mode `model_catalog_trace`
 - `GET/POST /v1/llm/config`: reads or updates the main text-model selection; administrators may store a custom-provider credential in the machine-local private credential broker
@@ -919,15 +924,4 @@ curl http://127.0.0.1:8787/v1/health \
 curl -X POST http://127.0.0.1:8787/v1/tasks \
   -H "Content-Type: application/json" \
   -H "X-Agent-Key: rk-xxxx" \
-  -d '{"user_id":1,"chat_id":1,"user_key":"rk-xxxx","channel":"ui","external_user_id":"local-ui","external_chat_id":"local-ui","kind":"ask","payload":{"text":"hello"}}'
-```
-
-### NNI, Assets, and Bancor+
-
-NNI is an optional administration surface, not part of the ordinary Agent chat path. On a fresh installation its three navigation entries are hidden. An administrator can enable them from Home after accepting the displayed eligibility and risk notice. That setting changes navigation visibility only: it does not join or leave NNI, start or stop heartbeats, execute a trade, or change asset data.
-
-```mermaid
-flowchart LR
-    A[Admin browser<br/>NNI / Assets / Bancor+]
-    W[webd<br/>session + authenticated proxy]
-    C[clawd NNI gateway<br/>local device + signi
+  -d '{"user_id":1,"chat_id":1,"user_key":"rk-xxxx","channel":"ui","external_user_id":"local-ui","external_chat_id":"local-ui","kind":"ask","payload":{"text":"hell

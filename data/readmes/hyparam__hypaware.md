@@ -19,7 +19,7 @@ what went wrong, what keeps repeating, and what to fix.
 Requires Node.js 22.12 or newer, on macOS, Linux or Windows.
 
 ```sh
-npm install -g hypaware
+npm install -g hypaware@latest
 hyp setup
 ```
 
@@ -71,8 +71,8 @@ hyp skills install
 Search and query directly, without an AI client:
 
 ```sh
-hyp query grep "connection refused"
-hyp query sql "select count(*) from ai_gateway_messages"
+hyp grep "connection refused"
+hyp sql "select count(*) from ai_gateway_messages"
 ```
 
 See [queries](./docs/QUERYING.md) for more.
@@ -142,7 +142,7 @@ Everyone's history then flows to HypAware Cloud, so you can analyze usage,
 spend, and failure patterns across the whole team:
 
 ```sh
-hyp query sql "select count(*) from ai_gateway_messages" --remote
+hyp sql "select count(*) from ai_gateway_messages" --remote
 ```
 
 First-time browser enrollment provides a review period when its hold is saved.

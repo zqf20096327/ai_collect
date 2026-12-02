@@ -430,6 +430,46 @@ Explains the plan instead of only showing it:
 - Attribution uses current weights as a transparent static-weight approximation;
   it is explanation, not a performance guarantee.
 
+### A-Share Stock Research Pool ★ (`equity/research.py`)
+
+Phase 1 of the individual-stock expansion: **research only, not allocated in the
+plan**.
+
+- Curated 49-name A-share research pool (`config/stock_universe.yaml`) across
+  banks, consumer, healthcare, semis, new energy, utilities, materials, transport,
+  construction and more.
+- Price/volume factor screen:
+  - 12-1 momentum;
+  - 12-month volatility;
+  - max drawdown;
+  - trend;
+  - 20-day average turnover / liquidity.
+- Sector-neutral z-scores, configurable top-N and per-sector cap.
+- Liquidity, tier and ST/history filters.
+- **C4/C5 only** for direct stock research.
+- Data: deterministic synthetic panel by default; `merged`/akshare monthly
+  adjusted prices with cache and synthetic fallback.
+- Dashboard **A-Share Stock Research** panel + CSV/JSON download + FastAPI
+  `/api/v1/stocks/research`.
+- **Phase 2b fundamentals overlay** (`equity/fundamentals.py`): optional
+  point-in-time CSV with `id, as_of, pe, pb, roe, dividend_yield,
+  revenue_growth, earnings_growth, debt_to_equity`.
+  - Uses the latest row with `as_of <= screen date`;
+  - adds value / quality / growth / dividend factors;
+  - without a file the screen stays price/volume-only.
+  - Set `ATLAS_STOCK_FUNDAMENTALS=/path/to/fundamentals.csv` or place the file at
+    `data/stock_fundamentals.csv`. Sample: `examples/stock_fundamentals_sample.csv`.
+  - This is a local PIT overlay, not a survivorship-adjusted backtest database.
+- **Phase 2a research proposal**: a bounded stock satellite can be constructed
+  from the research result (≤15% of portfolio, ≤50% of the equity sleeve,
+  single-stock and per-sector caps). It is displayed as a proposal and does
+  **not** change the live plan, backtest or report.
+- Static historical estimate for ETF core / stock satellite / combined,
+  explicitly labelled non-walk-forward.
+- Dashboard satellite controls (budget/max stock/per-sector), selected-stock
+  and ETF-core-adjustment tables, JSON download; FastAPI
+  `/api/v1/stocks/satellite`.
+
 ### Goal Planning & Glide Path ★ (`portfolio/glide_path.py`)
 
 Turns the current allocation into a goal-oriented plan:
@@ -534,7 +574,7 @@ pip install -r requirements.txt          # numpy/pandas/scipy/matplotlib/openai/
 
 make demo        # offline demo: mass / affluent / HNW → examples/demo_outputs/
 make lint        # ruff static checks (pip install -r requirements-dev.txt)
-make test        # unit + integration tests (295)
+make test        # unit + integration tests (312)
 make eval        # compliance gate (weight legality / caps / disclaimer / segment access)
 make sft         # generate 400 SFT conversations → training/sft_data/train.jsonl
 
@@ -566,6 +606,8 @@ Endpoints (interactive docs at `/docs`):
 | POST | `/api/v1/holdings` | X-Ray + drift for supplied holdings |
 | POST | `/api/v1/monte-carlo` | wealth paths + scenarios |
 | POST | `/api/v1/glide-path` | de-risking schedule + goal projection |
+| POST | `/api/v1/stocks/research` | A-share stock research pool / factor screen |
+| POST | `/api/v1/stocks/satellite` | bounded research-only stock satellite proposal |
 | POST | `/api/v1/brief` | daily brief / drift alerts |
 
 ```bash
@@ -664,6 +706,7 @@ invest_agent/
   integrations/   # ★ kairos.py / kairos_strategies.py / factor_forge.py
   factors/        # ★ loader / lens / enrich(live factors) / factor_store /
                   #   factor_evolution / report_pdf_miner
+  equity/         # ★ A-share research pool / price-volume + fundamentals screen
   advisor.py      # strategy-driven allocation pipeline
   portfolio/      # metrics / optimizer(MV+maxSharpe+minVol+riskParity) /
                   #   backtest(walk-forward) / tactical(momentum+trend gate) /
@@ -671,7 +714,7 @@ invest_agent/
   data/           # base / synthetic / akshare / kairos / universe (26 assets)
   tools/          # 27 tools exposed to the LLM
   charts.py, report.py, cli.py, export.py, compare.py, brief.py
-config/           # assets.yaml, risk_profiles.yaml, agent.yaml
+config/           # assets.yaml, stock_universe.yaml, risk_profiles.yaml, agent.yaml
 integrations/kairos_strategies.py  # ★ 106-strategy lab / cached leaderboard
 scripts/run_demo.py         dashboard/app.py (streamlit)
 api/main.py                 # FastAPI service (stateless JSON endpoints)
@@ -683,7 +726,7 @@ docs/               # architecture, portfolio math, factors, operations and test
 training/         # README / generate_sft_data.py / build_real_dataset.py /
                   # eval/(compliance + requirement benchmark) / finetune/
 examples/factor_library_sample/  # factor-library sample (full lib: ATLAS_FACTOR_DIR)
-tests/            # 295 tests (offline, synthetic provider)
+tests/            # 312 tests (offline, synthetic provider)
 .streamlit/config.toml + dashboard/style.py  # dark tech / light theme system
 dashboard/i18n.py  # zh-Hans / en / zh-Hant UI catalog + entity labels
 .github/workflows/ci.yml  # GitHub Actions: lint + tests (3.10/3.12/3.13) + gates
@@ -761,11 +804,11 @@ docker compose up -d --build
 Tagged releases publish a multi-arch image to GitHub Container Registry:
 
 ```bash
-docker pull ghcr.io/bruce848647703/atlas-multiasset-advisor:v0.1.0
+docker pull ghcr.io/bruce848647703/atlas-multiasset-advisor:v0.1.4
 
 docker run --rm -p 127.0.0.1:8501:8501 \
   -e ATLAS_ACCESS_TOKEN='choose-a-long-random-secret' \
-  ghcr.io/bruce848647703/atlas-multiasset-advisor:v0.1.0
+  ghcr.io/bruce848647703/atlas-multiasset-advisor:v0.1.4
 
 # or track the latest release
 docker pull ghcr.io/bruce848647703/atlas-multiasset-advisor:latest
@@ -773,7 +816,7 @@ docker pull ghcr.io/bruce848647703/atlas-multiasset-advisor:latest
 
 - Releases: <https://github.com/Bruce848647703/Atlas-MultiAsset-Advisor/releases>
 - Release notes / version history: [`CHANGELOG.md`](CHANGELOG.md)
-- Tags are the release trigger: `git tag v0.1.0 && git push origin v0.1.0`
+- Tags are the release trigger: `git tag v0.1.4 && git push origin v0.1.4`
   runs tests, builds `linux/amd64 + linux/arm64`, pushes the image and creates
   the GitHub Release with generated notes.
 - The first GHCR package may need its visibility changed to **Public** in

@@ -6,7 +6,7 @@ The AI revolution is transforming how infrastructure is built, monitored, and op
 
 **Why this list?** Engineers are adopting AI tooling faster than any technology shift in history, but the landscape is fragmented across hundreds of repos, products, and frameworks. This is one place to find them all.
 
-**541 tools** across **20 categories** — updated November 2026. See the [Quick Start Guide](GUIDE.md) for role-based recommendations.
+**543 tools** across **20 categories** — updated December 2026. See the [Quick Start Guide](GUIDE.md) for role-based recommendations.
 
 If this list is useful, please give it a star to help others find it.
 
@@ -47,6 +47,8 @@ If this list is useful, please give it a star to help others find it.
 > Previous picks: Superlog (AI observability with mergeable fix PRs) | NVIDIA Grove (multi-node AI inference orchestration) | JetBrains Junie (LLM-agnostic coding agent) | Gemini CLI (Google's terminal AI agent) | Goose (Block's Rust-based autonomous agent) | K8sGPT (CNCF Kubernetes diagnostics)
 
 ## What's New
+
+**December 2026** — Merged 3 community PRs adding 3 link-verified entries: **Agent Frameworks** (1): Agent Barn. **MCP Servers** (1): Buddy.Works MCP Server. **FinOps** (1): Kaeso. Removed OpenClaw Monitor, whose GitHub repo and account were deleted. **Total: 543 tools** across 20 categories.
 
 **November 2026** — Merged 2 community PRs adding 2 link-verified entries: **Incident Response** (1): Aurora. **MCP Servers** (1): CallMeMCP. Updated the OpenSRE entry to its new name and site, OpenSRE.in. Hygiene pass removing 24 entries. **Shut down or archived** (8): Roo Code, Flowise, Terrascan, Glasskube, IncidentFox, Plandex, Parity, Shoreline. **Acquired or absorbed** (8): Jit (Torq), Resourcely (Cursor), Blameless (FireHydrant), Spot by NetApp (Flexera), Slim.AI (Aikido), Codefresh (Octopus Deploy), Windsurf (now Devin Desktop, already listed), Datafruit (pivoted away from DevOps). **Off-topic or unmaintained** (8): toprank and NotFair (SEO and ad tooling), Istio MCP Server, KubeCopilot Core, kube-agent, Terraform Copilot Prompts, Kubernetes ChatGPT Bot, ValidKube. Moved MCP entries to official successors (Atlassian, DigitalOcean, Dynatrace, incident.io, Linear, PagerDuty, Supabase, Temporal, Unleash) and refreshed renamed links: OpenCode, Goose (Agentic AI Foundation), Stategraph (formerly Terrateam), OGX (formerly Llama Stack), Skylar Advisor (formerly Zebrium), env zero, Agent Orchestrator, and more. Research additions (13): **Coding Agents** (5): Amp, GitHub Copilot CLI, Grok Build, Pi, Warp. **Agent Frameworks** (3): ContextForge, Microsoft MCP Gateway, Obot. **Kubernetes** (1): Agent Substrate. **Security** (1): Cisco DefenseClaw. **FinOps** (1): AWS FinOps Agent. **MCP Servers** (1): Azure MCP Server. **CI/CD** (1): Chunk. Research expansion (68): **MCP Servers** (14): Octopus Deploy, Zabbix, Wazuh, DBHub, SonarQube, kubectl, Kubernetes and OpenShift, AKS, GKE, VictoriaMetrics, OpenSearch, Heroku, Playwright, Last9. **Security** (9): Strix, Shannon, garak, Promptfoo, PyRIT, nono, Mantis, Pipelock, OpenShell. **Kubernetes** (7): Radar, mirrord, Kueue, Volcano, KubeRay, Gateway API Inference Extension, Kelos. **Agent Frameworks** (6): LiteLLM, ToolHive, E2B, OpenSandbox, agentregistry, kmcp. **Observability** (5): Netdata, Nightingale, Apache HertzBeat, Sentry, OpenLIT. **Incident Response** (4): Versus Incident, ilert, Better Stack, OnGrid. **Log Analysis** (4): Laminar, LangWatch, Opik, Lightrun. **Coding Agents** (3): Google Antigravity, Jules, Omnigent. **Networking** (3): Agent Router, kgateway, Kong AI Gateway. **Platform Engineering** (2): Coder, CAIPE. **Supply Chain** (2): ModelScan, Sigstore Model Transparency. **Chaos Engineering** (2): Krkn, ChaosBlade. **Migration** (2): AWS Transform, Moderne. **GitOps** (2): Akuity, Flux Operator. **FinOps** (1): OpenOps. **CI/CD** (1): Opsera. **Database** (1): pg-aiguide. **Total: 541 tools** across 20 categories.
 
@@ -300,7 +302,6 @@ AI-enhanced monitoring, alerting, and observability platforms.
 - [Selector AI](https://www.selector.ai/) - AI-powered network and infrastructure observability platform that correlates data horizontally across the stack for automated root cause analysis.
 - [InsightFinder](https://insightfinder.com/) - AI-driven reliability platform using composite AI and unsupervised machine learning for anomaly detection and root cause analysis across IT and AI systems.
 - [Maxim AI](https://www.getmaxim.ai/products/agent-observability) - AI agent observability platform providing end-to-end request tracing with real-time monitoring, evaluations, and alerting for production LLM agents.
-- [OpenClaw Monitor](https://github.com/flik2002/openclaw-monitor) - Real-time monitoring dashboard for OpenClaw AI agents tracking token usage, session status, and message trends.
 - [Aiden for Observability](https://stackgen.com/product/aiden-for-observability) - Unified observability platform with 300+ integrations, instant setup, and AI-powered root cause analysis that eliminates tool fragmentation.
 
 ## AI Security Scanning
@@ -374,6 +375,7 @@ AI and automation tools for cloud cost management, FinOps, and resource optimiza
 - [CAST AI](https://cast.ai/) - AI-powered Kubernetes cost optimization with automated rightsizing, spot instance management, and cluster autoscaling.
 - [CloudZero](https://www.cloudzero.com/) - Cloud cost intelligence platform with AI-driven cost allocation, anomaly detection, and unit economics tracking.
 - [Finout](https://www.finout.io/) - FinOps platform with AI-powered cost allocation across cloud, Kubernetes, and SaaS that combines billing data with observability.
+- [Kaeso](https://github.com/logicplanes/kaeso) - Self-hosted, MIT-licensed AI gateway in Rust that puts one API in front of 50 model providers and enforces hard or soft spend, token and request budgets per project, member, service account or key, with per-request costs in its request logs.
 - [Kubecost](https://github.com/kubecost/kubecost) - Real-time Kubernetes cost monitoring by service, deployment, namespace, and container with cloud billing integration.
 - [nOps](https://www.nops.io/) - AWS cost optimization platform with AI-driven rightsizing, commitment management, and automated savings execution.
 - [OpenCost](https://github.com/opencost/opencost) - CNCF Sandbox project for vendor-neutral, real-time Kubernetes cost monitoring and allocation.
@@ -395,6 +397,7 @@ Model Context Protocol servers that give AI assistants like Claude, ChatGPT, and
 - [Atlassian MCP Server](https://github.com/atlassian/atlassian-mcp-server) - Official Atlassian remote MCP server for Jira and Confluence integration enabling AI agents to query issues, create tickets, and search documentation.
 - [AWS MCP Servers](https://awslabs.github.io/mcp/) - Official AWS MCP server suite covering Terraform, CDK, CloudFormation, Lambda, S3, CloudWatch, ECS, and more.
 - [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) - Comprehensive curated list of all MCP servers across every category.
+- [Buddy.Works MCP Server](https://buddy.works/docs/ai-agents/mcp) - Official Buddy remote MCP server for running pipelines, reading build logs, and managing sandboxes, deployment targets, and domains from AI agents.
 - [CallMeMCP](https://github.com/radres/call-me) - MCP server that lets an agent ring an engineer's iPhone, ask a question aloud, and return the spoken answer as text; the iPhone app needs a paid subscription.
 - [Cloudflare MCP Server](https://github.com/cloudflare/mcp-server-cloudflare) - Official Cloudflare MCP server for managing Workers, KV, R2, and DNS from AI agents.
 - [Datadog MCP Server](https://github.com/datadog-labs/mcp-server) - MCP server for querying Datadog metrics, monitors, dashboards, and logs from AI agents.
@@ -556,6 +559,7 @@ AI tools for log analysis, pattern detection, and debugging production systems.
 
 General-purpose AI agent frameworks with strong infrastructure and DevOps use cases.
 
+- [Agent Barn](https://github.com/aai-labs/agent-barn) - Open-source (Apache-2.0) control plane for AI agents that runs agent runtimes like Hermes and OpenClaw on your own Kubernetes cluster, deployed with Helm.
 - [agentregistry](https://github.com/agentregistry-dev/agentregistry) - Centralized registry for curating, publishing, and deploying trusted MCP servers, agents, and skills.
 - [AutoGen](https://github.com/microsoft/autogen) - Microsoft's multi-agent framework supporting infrastructure workflows with tool use, code execution, and human-in-the-loop approvals.
 - [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) - Anthropic's framework for building agentic applications with tool use, orchestration, and guardrails for infrastructure automation.
@@ -586,8 +590,4 @@ General-purpose AI agent frameworks with strong infrastructure and DevOps use ca
 - [OpenClaw](https://github.com/openclaw/openclaw) - Open-source personal AI assistant with 50+ integrations across messaging platforms, self-extending agent skills, and fully local execution for privacy.
 - [Wren AI](https://github.com/Canner/WrenAI) - Open-source text-to-SQL AI agent that generates SQL queries from natural language for infrastructure analytics and reporting.
 - [MetaGPT](https://github.com/FoundationAgents/MetaGPT) - Multi-agent software development framework that simulates an AI software company with product managers, architects, engineers, and QA agents collaborating on requirements-to-code pipelines.
-- [Letta](https://github.com/letta-ai/letta) - Open-source platform for stateful agents with self-editing memory evolved from MemGPT, including Letta Code, Letta Evals, and Context Repositories for long-running infrastructure agents.
-- [Strands Agents](https://github.com/strands-agents) - AWS open-source model-driven SDK for Python and TypeScript with Graph, Swarm, and Workflow patterns plus native MCP and A2A protocol support.
-- [BeeAI Framework](https://github.com/i-am-bee/beeai-framework) - IBM and Linux Foundation open-source multi-agent toolkit for Python and TypeScript with Agent Communication Protocol for cross-framework interoperability.
-- [Agno](https://github.com/agno-agi/agno) - Lightweight pure-Python multi-modal agent framework with built-in FastAPI runtime, 100+ integrations, and agentic RAG for DevOps automation.
-- [Mirascope](https://github.com/Mirascope/mirascope) - Pythonic LLM toolkit positioned as an anti
+- [Letta](https://github.com/letta-ai/letta) - Open-source platform for stateful agents with self-editi

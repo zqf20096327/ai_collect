@@ -1,4 +1,4 @@
-![Kaman AI Translator v3.2.3 – مترجم هوشمند کتاب](assets/translator-banner.jpg)
+![Kaman AI Translator v3.3.0 – مترجم هوشمند کتاب](assets/translator-banner.jpg)
 
 ### 🌐 Telegram: [@mohaka_programmer](https://t.me/mohaka_programmer)
 
@@ -22,7 +22,7 @@
   <img src="https://img.shields.io/badge/platform-Windows-0078D6?logo=windows" alt="Windows">
   <img src="https://img.shields.io/badge/python-3.11%2B-orange?logo=python" alt="Python">
   <img src="https://img.shields.io/badge/UI-PyQt6%20·%20FA%2FEN-3b82f6" alt="UI: PyQt6, Persian/English">
-  <img src="https://img.shields.io/badge/tests-365%20offline%20checks-brightgreen" alt="365 offline tests">
+  <img src="https://img.shields.io/badge/tests-422%20offline%20checks-brightgreen" alt="422 offline tests">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
@@ -78,6 +78,7 @@ Translating a 300-page book with a chat window does not work: context windows ar
 - **Settings remain editable while paused** (and after a quota stop) — a new key, model or endpoint applies from the very next page.
 - Optional **request delay** between calls for rate-limited providers.
 - **Scanned pages** are not skipped: they are translated through image-based OCR.
+- **Truly blank pages are skipped for free:** a page left with no text after cleaning (e.g. a chapter separator with only a header or page number) and with no embedded image is never sent as a paid image-translation request.
 
 ### 2. Quality engine
 
@@ -99,9 +100,11 @@ Translating a 300-page book with a chat window does not work: context windows ar
 
 ### 3. Engines & providers
 
-- **Google Gemini** (official SDK), or **any OpenAI-compatible endpoint** — Ollama / LM Studio / llama.cpp locally, or cloud aggregators.
+- **Google Gemini** (official SDK), **Anthropic Claude** (native Messages API), or **any OpenAI-compatible endpoint** — Ollama / LM Studio / llama.cpp locally, or cloud aggregators.
 - **Per-engine memory:** each engine keeps its own base URL, API key and model — switching engines never leaks one engine's values into the other, and switching back restores yours.
 - Built-in **Test connection** with a clear success/failure report; for OpenAI-compatible servers it also verifies structured (JSON) output and warns about small local context windows.
+- **Claude cost estimate:** Claude is a paid API, so before a long translation starts with the Anthropic engine the app shows a rough token and USD estimate (from Anthropic's published per-token prices) and asks for confirmation when the estimate reaches $1 or more. Small translations start without the prompt, and the choice is never blocked.
+- **Anthropic Base URL:** the Anthropic engine offers a server choice in Settings: "Anthropic (default)" for the direct endpoint, or "Custom Base URL" for an Anthropic-compatible gateway if you do not want to call Anthropic directly. The address field is editable only when Custom is selected.
 - Automatic **retry** on transient failures and quota detection with a safe pause.
 
 > **A note on output quality.** This app sends your text to the provider and model **you** configure, and returns what that model produces. Translation quality, completeness and accuracy therefore depend on the provider and model you choose, on their current load, and on your plan's limits: an overloaded, rate-limited or entry-level model can produce weaker, incomplete or occasionally incorrect output, and when the selected model is unavailable a fallback model may answer in its place - the **Test connection** report tells you which model actually responded. If a translation looks off, check the provider and model first, or switch to a stronger model, and always review important translations before relying on them. This is a property of the AI service you connect to, not of the app itself.
@@ -189,7 +192,7 @@ smart chunking (paragraph boundaries, configurable budget)
    │             + book structure template   (headings & recurring labels)
    │             + completeness rules        (never omit / never summarize)
    ▼
-provider (Gemini or any OpenAI-compatible server)
+provider (Gemini, Anthropic Claude, or any OpenAI-compatible server)
    │  JSON-safe parsing with raw-JSON fallback
    ▼
 optional QC pass — translation compared against the source & corrected
@@ -218,7 +221,7 @@ The UI runs on `QThread` workers — translation, structure analysis and exports
 
 ### Option A — Windows executable (recommended)
 
-Download `kaman-ai-translator-3.2.3-setup.exe` (the Windows installer) from the [latest release](../../releases/latest) and run it. No Python required.
+Download `kaman-ai-translator-3.3.0-setup.exe` (the Windows installer) from the [latest release](../../releases/latest) and run it. No Python required.
 
 ### Option B — Run from source
 
@@ -233,7 +236,7 @@ python translator_app_v3.py
 
 ## Quick start
 
-1. **⚙️ Settings** → pick the engine (Gemini or OpenAI-compatible), paste your API key, optionally set the model name (blank uses Gemini's default or discovers a server model - see **Automatic model selection**), then press **Test connection**.
+1. **⚙️ Settings** → pick the engine (Gemini, Anthropic Claude, or OpenAI-compatible), paste your API key, optionally set the model name (blank uses Gemini's default, Claude's default `claude-sonnet-5-5`, or discovers a server model - see **Automatic model selection**), then press **Test connection**.
 2. **📂 Open book (PDF / EPUB)** → open your book.
 3. **Single page:** *Translate this page* · **Whole book:** *Translate the whole book* and in the dialog:
    - choose the page range,
@@ -254,14 +257,24 @@ The Gemini engine needs a free Google AI Studio key - no card required:
 
 Google AI Studio is available only in supported regions. If the page does not open or reports that the service is unavailable in your region, connect from a supported region first - the app needs the same route every time it calls the Gemini API.
 
+### Getting an Anthropic API key
+
+The Anthropic engine needs an Anthropic API key (a paid API - see the cost estimate in **Settings** before a long translation):
+
+1. Open [console.anthropic.com](https://console.anthropic.com) and sign in.
+2. Choose **API keys** -> **Create key**, and copy the key.
+3. In the app: **Settings -> Anthropic Claude**, paste the key, keep the default model `claude-sonnet-5-5` (or set your own), and press **Test connection**.
+
+If you do not want to call Anthropic directly, the Anthropic engine also offers a **Custom Base URL** for an Anthropic-compatible gateway: pick it in Settings and enter the gateway address. Before a long Claude translation starts, the app shows a rough cost estimate and asks for confirmation when it reaches $1 or more.
+
 ---
 
 ## Settings reference
 
 | Setting | Description |
 |---|---|
-| Engine | Google Gemini, or any OpenAI-compatible server (local or cloud). |
-| Base URL | OpenAI-compatible endpoint, or an optional Gemini-native API gateway URL for Gemini. |
+| Engine | Google Gemini, Anthropic Claude, or any OpenAI-compatible server (local or cloud). |
+| Base URL | OpenAI-compatible endpoint, an optional Gemini-native API gateway URL for Gemini, or the Anthropic server choice (Anthropic default / Custom Base URL). |
 | Gemini proxy | Optional HTTP(S) network proxy for Gemini (for example `http://127.0.0.1:7890`). If blank, the SDK uses the system `HTTPS_PROXY` setting. |
 | Model | Model name, e.g. `gemini-3.8-flash` or a local model id. Leave blank for Gemini's default, or for automatic discovery from an OpenAI-compatible server (see **Automatic model selection**: capability metadata decides when a server sends it; metadata-less local servers keep the first advertised model). |
 | API Key | Stored encrypted with Windows DPAPI; masked in the UI. |
@@ -292,7 +305,7 @@ pyinstaller --noconfirm --clean --onefile --windowed `
   --add-data "icon.png;." `
   --collect-data google.genai `
   --collect-all pydantic --collect-all pydantic_core `
-  --name kaman-ai-translator-3.2.3 `
+  --name kaman-ai-translator-3.3.0 `
   translator_app_v3.py
 ```
 

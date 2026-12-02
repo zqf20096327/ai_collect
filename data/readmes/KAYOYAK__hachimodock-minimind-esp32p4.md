@@ -1,5 +1,8 @@
 # HachimoDock × MiniMind × ESP-4P（ESP32-P4）— 全离线桌面 AI 宠物
 
+> **系统层：AIOS（AI-oriented runtime）** —— 在 ESP-IDF + FreeRTOS 之上，把"跑一个固定模型"当成一等负载：
+> 裁剪、静态内存规划、双核调度、故障自愈、遥测。**不是重写内核。**
+
 > **主题：hachimodock + minimind + ESP-4P（ESP32-P4）**
 > 把「哈基米机」的桌面宠物、开源的 MiniMind 小模型，以及 ESP32-P4 的端侧推理能力，合成一个**完全不需要电脑**的本地 AI 宠物。
 > 模型权重训练、LoRA 微调、混合位宽量化与 P4 端部署均为本人完成；HachimoDock 与 MiniMind 为上游原创项目，本仓库只做集成、量化与端侧实现。
@@ -25,14 +28,37 @@
 具体工作：
 
 1. **模型全流程自研**：在本机 RTX 5070 Ti Laptop 上**从零训练** MiniMind-3 Zero（pre-train 1 epoch + SFT 1 epoch，共 **6h32m**，最终 loss 2.01 / 1.71），并用官方数据复刻医药 **LoRA**（rank=16，7,900 step，loss 1.2564）；再做**自定义混合位宽量化**（q3e4：embed q4，attention/FFN q3），把 63.91M 参数压到 **28.6 MB**，在 ESP32-P4 的 32 MB PSRAM 中全驻运行。
-2. **端侧推理引擎**：基于 Kestrel-MCU（Apache-2.0）移植到 ESP32-P4，补齐 Qwen3 的 **q_norm / k_norm**，实现 KMCU 打包权重的零拷贝 GEMV；int16 激活整数点积 + 激活量化外提/offset 消除，累计 **3.62×** 于 row-expanded fp32 基线（同板重测；其中格式/激活贡献 2.21×）。
+2. **端侧推理引擎 + 系统层 AIOS**：基于 Kestrel-MCU（Apache-2.0）移植到 ESP32-P4，补齐 Qwen3 的 **q_norm / k_norm**，实现 KMCU 打包权重的零拷贝 GEMV；再叠加**双核行切分 / PIE 点积 / 12 位 LUT 解包 / 内核 `-O3`**，累计 **8.4×** 于 row-expanded fp32 基线（同板重测）。系统层见 [docs/AIOS.md](docs/AIOS.md)。
 3. **替代官方 PC 客户端**：在 ESP32-P4 上实现 USB Host + CH343 驱动 + HachimoDock 官方 JSONL 协议（`hello / ack / heartbeat / session/current / speech/text / input/event / debug/screenshot`），让 P4 单板直接驱动哈基米机。
 4. **协议细节逆向验证**：确认 CH343 的 4 Mbaud 运行时链路、DTR/RTS 与 P4 EN/GPIO35 的对应关系，以及乐鑫 CH34x host 驱动缺失的 CH343 vendor 初始化（`0xA1` LCR+波特率、`0xA4` 释放 DTR/RTS）。
 5. **完整闭环**：宠物摇杆输入 → `input/event` → P4 本地生成中文回复 → `speech/text` 气泡 → 宠物屏幕显示，全程离线、无 PC、无网络。
+6. **系统层 AIOS**：裁剪 IDF、静态内存规划、双核调度、故障自愈、可观测性，一条 `verify.ps1` 守门——详见 [docs/AIOS.md](docs/AIOS.md)。
 
 > 一句话：**哈基米机（原创硬件/固件）+ MiniMind（原创模型架构）+ ESP32-P4 端侧推理（本项目原创实现）= 一台真正离线的 AI 桌宠。**
 
 > **复刻状态**：按官方 BOM 完美复刻哈基米机（官方 V1.2 PCB + 官方固件；整机装配收尾中），软件与协议已与官方设备实测打通。
+
+---
+
+## 🧠 AIOS：面向 AI 的运行时
+
+本仓库不只交付"模型 + 部署"，还有一层**系统层 AIOS**：它不重写内核，而是把 ESP-IDF / FreeRTOS
+裁剪之后，按"跑一个固定模型"重新设计内存、调度与故障处理。
+
+| 能力 | 做法 | 效果（真机） |
+|---|---|---|
+| 双核推理 | GEMV 按行切分，两核各算一半 | 1,560 → 930 ms/token |
+| PIE 点积 | int8 权重 × int16 激活，向量指令 | −10.5% |
+| LUT 解包 | 每 3 字节两次查表出 8 个权重 | −3.9% |
+| 静态内存 | 内部 RAM 一块 + KV 一块 | 运行期堆分配 = 0 |
+| 故障自愈 | 无卡重试 / 坏模型诊断 / 任务看门狗重启 | 已实测触发 |
+| 可观测 | TELEM、`/tasks` CPU 与切换计数、`/rtostest` | 切换 236.5 次/token |
+| 守门 | `tools/verify.ps1` | CE 6.660668 + bench ≈696 ms |
+
+- 完整说明：[**docs/AIOS.md**](docs/AIOS.md)
+- 实测数据：[docs/MEASUREMENTS.md](docs/MEASUREMENTS.md)（"AIOS 合并后实测"一节）
+- 架构：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **边界**：FreeRTOS 源码 0 行改动，只用它的配置项与 trace 扩展点；LLM 内核源自 Kestrel-MCU（Apache-2.0），PIE 汇编源自 esp-dl（Apache-2.0）。
 
 ---
 
@@ -89,7 +115,8 @@ local-llm  quantization  qwen3  tiny-llm  desktop-pet  usb-host  embedded-ai
 ### 原创（本人，Apache-2.0）
 - **自训练权重**：`full_sft_768.pth` 及量化后的 `model.kmcu`（q3e4，28.6 MB）。
 - **自定义混合位宽量化**：KMCU q4/q3/q2 布局、量化工具链、与上游框架的格式映射。
-- **ESP32-P4 端侧部署**：QK-norm 修复、打包权重零拷贝 GEMV、int16 激活量化整数点积 + 激活量化外提（累计 3.62×）、内存/任务规划。
+- **ESP32-P4 端侧部署**：QK-norm 修复、打包权重零拷贝 GEMV、int16 激活量化整数点积 + 激活量化外提，再叠加双核行切分 / PIE 点积 / LUT 解包（累计 8.4×）、内存/任务规划。
+- **AIOS 系统层**：BSP 分层、静态内存规划（零运行期分配）、故障模式自愈、推理状态机 + 任务看门狗、遥测与 `verify.ps1` 守门。
 - **USB Host 协议桥**：在 ESP32-P4 + CH343 上实现官方 JSONL 协议 host，**替代官方 PC 客户端**；含 CH343 4 Mbaud vendor 初始化（`0xA1/0xA4`）的逆向结论。
 - **三者集成方案**：离线、无 PC、无网络的 AI 桌宠完整闭环。
 
@@ -129,20 +156,21 @@ local-llm  quantization  qwen3  tiny-llm  desktop-pet  usb-host  embedded-ai
 | 主控 | ESP32-P4（rev v1.3），双核 360 MHz，16 MB Flash，**32 MB PSRAM** |
 | 模型 | MiniMind-3 架构，63.91M 参数，自训练 + LoRA + **q3e4 混合量化** |
 | 模型体积 | **28,632,448 B（27.3 MiB）**，全驻 PSRAM |
-| 推理速度 | **1,612 ms/token ≈ 0.620 tok/s**（q3e4，int16+零拷贝+量化外提+批量解包/4 路，累计 **3.62×** vs row-expanded fp32 baseline 5,833 ms（同板重测）） |
+| 推理速度 | **696 ms/token ≈ 1.44 tok/s**（测量版 `/benchc 1 8`，q3e4；双核行切分 + PIE 点积 + 12 位 LUT 解包；相对 row-expanded fp32 基线 5,833 ms 为 **8.4×**）；带宠物坞的产品生成路径 **745 ms/字** |
 | 上下文 | **192 token**（FP16 K/V，KV 占用 2,359,296 B，与 96 token FP32 同预算） |
 | GEMV 占比 r | **0.977**（最终构建，含 lm_head） |
 | PSRAM 顺序读带宽 | **95.9 MB/s**（1 MB 微基准，下界） |
 | 设备/主机 CE 对拍 | 逐窗口 **Δ<0.001**（q3e4，windowed 96-token） |
 | 规则评分（30 prompts） | q3e4 **80%**（= fp32 80%）；q2 **0%** |
-| 模型加载 | **20.6 s**（TF 卡 4-bit 40 MHz；受卡/卡槽影响） |
+| 模型加载 | **2.3 s**（64 KiB 内部缓冲 + 40 MHz SD；早期版本为 20.6 s） |
+| 冷启动 | **3.2 s** 应用内 ready（复位到可用 ≈4.8 s） |
 | 设备协议 | 官方 `pet-usb-jsonl-v3`，CH343 4 Mbaud |
 | 功耗 | 裸板 ~0.2–0.5 A（5V），整机峰值 ~0.8–1 A |
 | 网络 | 无（完全离线） |
 
-> 速度以「一句话几十秒」为代价换取完全离线与零云成本；实测瓶颈已定位在 GEMV 指令流（r=0.977），进一步提速方向是更宽的向量化解包。
+> 实测瓶颈：GEMV 解包与 PSRAM 访存（GEMV 占比 r≈0.98）；调度开销仅 **0.09%**（跨核屏障 10.3 µs × 60 次/token）。进一步提速方向是更宽的向量化解包，而不是调度。
 
-> **构建说明（2026-11-12 更正）**：1,612 ms 为提交版 `-O3` 构建；同源码 A/B 实测 `-O2` 为 **1,561 ms**（快 **3.16%**），因此 `-O3` 不作为提速项，新构建建议用 `-O2`。论文 v1 保持原样，v3/revision 已删去 `-O3` 归因。
+> **构建说明（2026-11-30）**：内核单文件 `-O3`、全局 `-O2`；全局 `-O3` 实测比 `-O2` 慢 **3.16%**，所以不开。三个性能开关（`-NoDual` / `-NoPie` / `-NoKmcO3`）可单独回退到旧路径。
 
 > **已验证（2026-11-01，官方 v3 固件裸板）**：开机自动握手成功 → 摇杆/自动触发 → 本地生成中文 → `speech/text` 气泡下发。日志摘要：
 > `hello from pet p4-e8f60ae8aa68` → `ack sent, handshake complete` → `[ai] 你好！我是一个AI助手，我是一个虚拟`。
@@ -188,7 +216,7 @@ ALINTEK USB-A HOST 口 ──USB-A/C 数据线──▶ 哈基米机 USB-C
 ### 构建与烧录
 
 ```bash
-# 1) 构建（ESP-IDF 6.1，P4 rev<3 配置）
+# 1) 构建（ESP-IDF v6.1.1，P4 rev<3 配置）
 powershell -File tools/build_firmware.ps1
 
 # 2) 烧写（通过 USB-Serial-JTAG，自动进下载模式）
@@ -247,14 +275,18 @@ TF 卡根目录：
 ├── README.md
 ├── NOTICE.md                    # 原创归属与许可证
 ├── docs/
+│   ├── AIOS.md                  # 系统层：分层/组件/实测/边界
 │   ├── ARCHITECTURE.md          # 系统/任务/内存架构
 │   ├── PROTOCOL.md              # 官方 JSONL 协议 + CH343 逆向笔记
 │   ├── MODEL.md                 # 训练/LoRA/量化流程
+│   ├── MEASUREMENTS.md          # 全部实测（含 AIOS 一节）
+│   ├── RELEASE-NOTES-v0.3.0.md  # 本版说明
 │   ├── BUILD.md                 # ESP-IDF 环境与构建
 │   └── HARDWARE.md              # 接线、供电、卡槽注意事项
+├── eval/                        # 评测脚本与数据（CE/规则评分/prompt 集）
 ├── firmware/                    # Kestrel-MCU fork（qk-norm + 优化 kernel）
-├── firmware_app/                # P4 应用：AI 推理 + 宠物 USB Host
-├── tools/                       # 转换/量化/烧录/对话/协议探测脚本
+├── firmware_app/                # P4 应用：AI 推理 + 宠物 USB Host + AIOS 系统层
+├── tools/                       # 构建/验证/量化/烧录/协议探测脚本
 └── artifacts/                   # tokenizer.bin、校验和（模型走 Release）
 ```
 
@@ -319,8 +351,7 @@ TF 卡根目录：
 > 生成完成后通过 `speech/text` 下发 `displayContent`，宠物屏幕显示气泡；状态依次为
 > `thinking → writing → waiting_user`。
 
-## 📄 论文与评测（artifact）
+## 📄 评测与复现（artifact）
 
-- 论文当前在 **IEEE Embedded Systems Letters** 审稿中；审稿期间不在公开仓库放论文正文/草稿；
-- 评测脚本与数据保留在 [`paper/`](paper/)（CE 脚本、prompt 集、测量 CSV/日志）；
-- 部署 artifact（模型、固件、分词器）见根目录与 [v0.2.1](https://github.com/KAYOYAK/hachimodock-minimind-esp32p4/releases/tag/v0.2.1)。
+- 评测脚本与数据保留在 [`eval/`](eval/)（CE 脚本、prompt 集、测量 CSV/日志）；
+- 部署 artifact（模型、固件、分词器）见根目录与 [v0.3.0](https://github.com/KAYOYAK/hachimodock-minimind-esp32p4/releases/tag/v0.3.0)。

@@ -221,14 +221,14 @@ Additionally, as of May 2026, Nubenetes has reached the **Platinum Operational T
 ## 2. Repository Metrics and Evolution
 
 ### 2.1. The "Heart" of Nubenetes
-(Stats as of 2026-11-29)
+(Stats as of 2026-12-02)
 
 <!-- HEART_STATS_START -->
 | Metric | Value |
 | :--- | :--- |
-| **Total Technical Resources (Links)** | **21037+** |
+| **Total Technical Resources (Links)** | **21109+** |
 | **Specialized MD Pages** | **190** |
-| **Total Commits** | **7616+** |
+| **Total Commits** | **7679+** |
 | **Primary AI Engine** | **Google Gemini (Agentic)** |
 <!-- HEART_STATS_END -->
 
@@ -239,7 +239,7 @@ Top 10 categories by link volume in the exhaustive V1 archive.
 | Category (Markdown Page) | Total Links |
 | :--- | :---: |
 | [Kubernetes](docs/kubernetes.md) | 1321 |
-| [Kubernetes Tools](docs/kubernetes-tools.md) | 841 |
+| [Kubernetes Tools](docs/kubernetes-tools.md) | 845 |
 | [Terraform](docs/terraform.md) | 773 |
 | [Azure](docs/azure.md) | 666 |
 | [Demos](docs/demos.md) | 623 |
@@ -266,7 +266,7 @@ The growth of Nubenetes reflects the acceleration of the Cloud Native ecosystem.
 | 6 | 2023 | 30 | 123 | Maintenance & Refinement |
 | 7 | 2024 | 53 | 218 | Curation Strategy Pivot |
 | 8 | 2025 | 5 | 20 | Stability & Research Phase |
-| 9 | 2026 | 4057 | 16,755 | **Agentic AI Surge** (May 2026 Inception) |
+| 9 | 2026 | 4120 | 17,015 | **Agentic AI Surge** (May 2026 Inception) |
 <!-- ANNUAL_GROWTH_END -->
 
 <!-- ANNUAL_CHART_START -->
@@ -281,9 +281,9 @@ config:
 xychart-beta
     title "Nubenetes Annual Growth Metrics (2018–2026)"
     x-axis ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
-    y-axis "Volume (Commits / Estimated New Refs)" 0 --> 17000
-    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 16755]
-    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4057]
+    y-axis "Volume (Commits / Estimated New Refs)" 0 --> 18000
+    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 17015]
+    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4120]
 ```
 <!-- ANNUAL_CHART_END -->
 
@@ -294,11 +294,12 @@ xychart-beta
 | 2026-04 | 25 | 103 | Active Curation |
 | 2026-05 | 2101 | 8,677 | **Agentic Inception (Gemini Era)** |
 | 2026-06 | 853 | 3,522 | Active Curation |
-| 2026-11 | 389 | 1,606 | Active Curation |
+| 2026-11 | 394 | 1,627 | Active Curation |
 | 2026-07 | 382 | 1,577 | Active Curation |
 | 2026-10 | 170 | 702 | Active Curation |
 | 2026-09 | 77 | 318 | Active Curation |
 | 2026-08 | 60 | 247 | Active Curation |
+| 2026-12 | 58 | 239 | Active Curation |
 <!-- MONTHLY_SURGE_END -->
 
 ### 2.4. Content Distribution and Semantic Clustering
@@ -311,7 +312,7 @@ This chart shows the high-level distribution across the primary domains of Cloud
 <!-- PILLAR_CHART_START -->
 ```mermaid
 pie title Nubenetes Major Ecosystem Pillars
-    "Specialized Topics" : 6637
+    "Specialized Topics" : 6709
     "Kubernetes Ecosystem" : 3500
     "Developer Ecosystem" : 3000
     "Public/Private Cloud" : 2500
@@ -332,10 +333,10 @@ Reflecting Nubenetes' mission of global access while maintaining technical Engli
 <!-- SUB_ECO_CHART_START -->
 ```mermaid
 pie title Linguistic Diversity (Global Access)
-    "English" : 18933
-    "Spanish" : 1262
-    "French" : 210
-    "Others" : 631
+    "English" : 18998
+    "Spanish" : 1266
+    "French" : 211
+    "Others" : 633
 ```
 <!-- SUB_ECO_CHART_END -->
 
@@ -1278,11 +1279,13 @@ graph TD
     S2 --> T0{"Actor Tier Check"}
     T0 -->|"Maintainer (inafev)<br/>or Safe Bot"| MGUARD["README + Clean URL<br/>Guardrails (€0.00)"]
     MGUARD -->|"Pass"| MERGE["Approve + Merge<br/>into master"]
-    T0 -->|"External Contributor"| G1["Gate 1: V1 Structure<br/>and Path Lock (€0.00)"]
-    G1 -->|"Touches v2-docs, src,<br/>headings, TOC, deletes"| HOLD["Leave PR Open + Explain<br/>Label: needs-maintainer"]
+    T0 -->|"External Contributor"| G0["Anti-Abuse and Domain<br/>Balance Policy (€0.00)"]
+    G0 -->|"Quota or Domain<br/>Cap Exceeded"| DECLINE["Auto-Close + Explain<br/>auto-declined-policy"]
+    G0 -->|"Within Policy"| G1["Gate 1: V1 Structure<br/>and Prominence (€0.00)"]
+    G1 -->|"Touches v2-docs, src,<br/>headings, stars, top-post"| HOLD["Leave PR Open + Explain<br/>needs-maintainer-review"]
     G1 -->|"Pure docs/*.md bullets"| G2["Gate 2: Live HTTP 200<br/>+ GitHub MVQ (€0.00)"]
     G2 -->|"404, Parked, Redirect,<br/>Stale >4y, BSL License"| HOLD
-    G2 -->|"Verified Ground Truth"| G3["Gate 3: Category Fit<br/>350-Token Audit (€0.00)"]
+    G2 -->|"Verified Ground Truth"| G3["Gate 3: Category Fit<br/>Semantic Audit (€0.00)"]
     G3 -->|"Mismatch or < 0.85"| HOLD
     G3 -->|"Fit >= 0.85"| MERGE
     MERGE -->|"workflow_run signal"| V2PUB["04.1 V2 Publisher<br/>Render-Only (0 Tokens)"]
@@ -1300,5 +1303,4 @@ graph TD
 | Actor Tier | Identity Rule | Permitted Scope | Verification & Cost |
 | :--- | :--- | :--- | :--- |
 | **Tier A: Maintainer** | `author == inafev` | Full repository (`docs/`, `v2-docs/`, `src/`, `data/`, `.github/`, `mkdocs.yml`, `README.md`) | Stage 1 lint + 15-section [`safety_readme.py`](src/safety_readme.py) + Clean URL config guard (**€0.00 / 0 AI tokens**) |
-| **Tier B: Trusted Bots** | Same-repo `dependabot[bot]` or `bot/*` curation branches | Minor/patch dependency manifests & curation PRs passing [`SafetyGuard`](src/safety_guard.py) | Major SemVer jumps or workflow/code edits held open (**€0.00 / 0 AI tokens**) |
-| **Tier C: External Authors** | All other GitHub users & forks | Pure bullet-
+| **Tier B: Trusted Bots** | Same-repo `dependabot[bot]` or `bot/*` curation branches | Minor/patch dependency

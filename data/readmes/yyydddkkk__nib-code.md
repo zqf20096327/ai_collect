@@ -9,7 +9,9 @@
 
 <p align="center">English | <a href="README.zh-CN.md">中文</a></p>
 
-A small, focused, quiet coding agent.
+**The lightest coding agent on Earth.**
+
+A complete toolchain and persistent sessions, in one binary.
 
 nib works in Runs: the model writes one JavaScript script that reads, edits and checks your project in a single step.
 
@@ -17,12 +19,21 @@ nib works in Runs: the model writes one JavaScript script that reads, edits and 
 
 ### Memory: ten idle instances
 
+**Ten idle nib Lite instances: 1.59 MB total RSS.** Measured at startup on Linux x86-64 with the experimental linker layout. Other agents retain their historical measurements. [Measurement details →](docs/benchmarks.md#lite-startup-memory)
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-memory-dark.svg">
-  <img src="docs/assets/bench-memory-light.svg" alt="Total idle RSS for ten instances: nib 0.19.0 46.2 MB; pi clean 1,134 MB; Codex CLI 1,164 MB; prime-agent 1,460 MB; Claude Code 1,750 MB; pi with extensions 1,984 MB; dsh 5,459 MB." width="880">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-lite-subpixel-dark.svg">
+  <img src="docs/assets/bench-lite-subpixel-light.svg" alt="Ten idle instances at true linear scale: nib Lite 1.59 MB, pi 1,134 MB, Codex CLI 1,164 MB, prime-agent 1,460 MB, Claude Code 1,750 MB, pi with extensions 1,984 MB, and dsh 5,459 MB. An inset magnifies the Lite bar 100 times." width="820">
 </picture>
 
-**nib 0.19.0:** 6.7 MB static Linux x86-64 binary · 4.6 MB idle RSS · no runtime dependencies. The chart uses fresh nib measurements; other agents retain their historical figures.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-lite-waffle-dark.svg">
+  <img src="docs/assets/bench-lite-waffle-light.svg" alt="A waffle grid shows Claude Code's per-instance average as about 1,101 Lite units. Scaled nested squares compare dsh, Claude Code, and Lite." width="820">
+</picture>
+
+**During a Turn:** Lite starts a short-lived worker instead of keeping a daemon. In a local HTTPS tool test, sampled RSS for the full process tree reached about 20 MiB with either layout. [Active memory measurements →](docs/benchmarks.md#lite-memory-during-a-turn)
+
+**Default full-screen TUI (nib 0.30.1):** 4.9 MB idle RSS per instance in a 140×40 terminal. Linux x86-64 static binary: 6.9 MB, no runtime dependencies.
 
 ### Prompt length
 
@@ -68,13 +79,14 @@ For daily development without replacing stable `nib`, [install `nib-dev` from lo
 
 ## Use
 
-`/simple` switches to a quieter reading view. `/pages` shows one Turn at a time, with left/right navigation and a centered prompt. Ctrl+S cycles Normal → Simple → Pages → Normal.
+Ctrl+S or `/simple` toggles between Normal and the quieter Simple view.
 
 Optional sandboxed `after_edit` and `turn_end` commands: [hooks](docs/config.md#hooks).
 
 ```sh
 cd your-project
-nib                          # interactive
+nib                          # interactive TUI
+nib ask                      # type one request at nib >, then return to the shell
 nib ask 'explain the entry points'
 nib -c                       # continue the last session here
 ```
@@ -83,7 +95,13 @@ Run `nib`, then `/provider` to sign in; `/model` picks a model. Codex, Claude, O
 
 Enter sends, Shift+Enter adds a line, Esc cancels. Type `/` for commands: `/provider`, `/model`, `/effort`, `/undo`, `/tasks`, `/skills`, `/status`. `@` completes file paths.
 
+Use `/btw <question>` to ask a separate, tool-free question while a Turn runs. Esc closes the side panel without interrupting the Turn.
+
 `/mcp` turns on MCP servers from config.toml. [Plugins](docs/plugins.md) bundle skills, commands and MCP servers: `nib plugin install <path-or-git-url>`, then `/plugins on <name>`. Installed plugins are off by default.
+
+With no prompt argument, `nib ask` reads one line from a terminal and prints only the final answer or error. A temporary status line updates on stderr while it works. If your shell has no `n` command, `alias n='nib ask'` gives you a shorter entry point.
+
+On Linux x86-64, `nib --lite` opens an experimental line interface with normal terminal scrollback, without changing the default TUI. [Commands, measurements, and porting notes →](docs/lite.md)
 
 Project conventions go in `AGENTS.md`; personal ones in `~/.nib/AGENTS.md`.
 

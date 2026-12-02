@@ -243,9 +243,9 @@ gives its full conditions.
 | [perf/device-vs-host-split.md](perf/device-vs-host-split.md) | How much of a matmul's wall-clock time the device takes, with resident and re-packed weights |
 | [perf/decode-gemv.md](perf/decode-gemv.md) | Single-row decode: the NPU's weight stream against the CPU's, and a Whisper decoder step on the NPU |
 | [perf/asymmetric-tile.md](perf/asymmetric-tile.md) | Why an Mt>Nt tile beats the symmetric maximum |
-| [perf/weight-residency-fusion.md](perf/weight-residency-fusion.md) | Packing F16 weights once, and fusing projections that share an input |
-| [perf/quant-prefill-microbatch.md](perf/quant-prefill-microbatch.md) | Why quantized-GGUF prefill is bound by per-micro-batch dequantization |
-| [perf/moe-placement.md](perf/moe-placement.md) | Which MoE expert GEMMs the default places on the NPU: the work-per-dispatch threshold and the residency budget |
+| [perf/weight-residency-fusion.md](perf/weight-residency-fusion.md) | Packing weights once, fusing projections that share an input, and the speed a RAM budget buys |
+| [perf/quant-prefill-microbatch.md](perf/quant-prefill-microbatch.md) | The per-micro-batch host cost of streaming a quantized GGUF: the dequantization, its row conversion and the options that remove it |
+| [perf/moe-placement.md](perf/moe-placement.md) | Which MoE expert GEMMs the default places on the NPU: the work-per-dispatch threshold, the residency budget and the streamed stacks |
 | [perf/attention-offload-crossover.md](perf/attention-offload-crossover.md) | The context length where offloading prefill attention starts to win |
 | [perf/rk3576-w8a8-llm.md](perf/rk3576-w8a8-llm.md) | LLM prefill on the RK3576's int8 matmul through llama.cpp: speed, accuracy and the per-column calibration |
 | [perf/rk3576-graph.md](perf/rk3576-graph.md) | Whole networks on the RK3576: the graph planner, the TFLite delegate's results, and the terms of a graph's wall-clock time |

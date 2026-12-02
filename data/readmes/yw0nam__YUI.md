@@ -29,13 +29,14 @@ You need a Mac with Apple Silicon or a Windows x64 PC. You do not need a termina
 
 1. Download the installer from the [Releases page](https://github.com/yw0nam/YUI/releases/latest): the `.dmg` for macOS 11 or later with Safari 16 or later (the app's web view is the system WebKit), or the `-setup.exe` or `.msi` for Windows. The macOS build is signed ad hoc, so on first launch choose System Settings → Privacy & Security → Open Anyway.
 2. Open YUI. She appears on your screen and says she is not connected yet. Choose **Connect**.
-3. In **Quick start**, choose **Open key page**, make a free Google Gemini key in Google AI Studio, paste it, and choose **Connect**. She greets you. The free tier has a daily limit, and Google may use what you send to improve its products.
-4. Press `/` (or `Cmd/Ctrl+Shift+Y`) and say hello.
+3. On the **Connection** page, pick the agent you already run, **OpenClaw** or **Hermes Agent**, and choose **Copy prompt**. Give the prompt to that agent, and it sets up its side. With OpenClaw, restart the gateway when your agent asks, then run the command the page shows and paste the key it prints. With Hermes Agent, restart the gateway when your agent asks, then run the command the page shows and paste the key it prints.
+   - No agent yet? Choose **No agent yet**, then **Or start now with a free key**. Make a free Google Gemini key in Google AI Studio, paste it, and choose **Connect**. The free tier has a daily limit, and Google may use what you send to improve its products.
+4. Press `/` (or `Cmd/Ctrl+Shift+Y`) and say hello. With a free key she greets you first on a new conversation; with OpenClaw or Hermes Agent her persona lives in the agent, so she waits for your first words.
 
 Prefer to let a coding agent install it, or to build from source? See [Install](docs/guide/installation.md).
 
-- To use another model or server, open **Detailed settings** on the same page (right-click her and choose **Settings**, then **Connection**).
-- To talk by voice, set up speech recognition and a voice provider there. Then choose her voice in **Settings → Voice**.
+- To use another model or server, choose **Set it by hand** on the same page (right-click her and choose **Settings**, then **Connection**).
+- To talk by voice, set up the voice server on the **Voice** page and the speech recognition server on **Listening and bubble**. Then choose her voice in **Settings → Voice**.
 - On a Chat Completions server, use a model with tool-calling support, for example `gpt-5-mini` on OpenAI or `llama-3.3-70b-versatile` on Groq.
 
 ## What she does
@@ -92,7 +93,7 @@ Her settings, the screen, your Threads, terminals and plugins all go through one
 
 Memory, its own persona, chat-history search, and much more come with the agent. That is why we recommend it for your waifu.
 
-Today YUI supports [OpenClaw](integrations/openclaw/README.md) and [Hermes Agent](integrations/hermes/README.md). Another agent can join over the Responses API, as OpenClaw does, or by implementing the [push contract](docs/reference/push-transport.md).
+Today YUI supports [OpenClaw](integrations/openclaw/README.md) and [Hermes Agent](integrations/hermes/README.md). Another agent can join over the Responses API, or by implementing the [push contract](docs/reference/push-transport.md), as the OpenClaw channel plugin and the Hermes platform plugin do.
 
 ### Any OpenAI-compatible endpoint
 
@@ -122,7 +123,7 @@ Pick each provider in **Settings → Connection**.
 | LM Studio | `chat_completions` | Local | Any tool-calling model |
 | Groq | `chat_completions` | Hosted, API key | `llama-3.3-70b-versatile` |
 | Google Gemini | `chat_completions` | Hosted, API key, free tier | `models/gemini-3.5-flash-lite` |
-| [OpenClaw](integrations/openclaw/README.md) | `responses`, `chat_completions` | Self-hosted | The model the agent runs |
+| [OpenClaw](integrations/openclaw/README.md) | `push` | Self-hosted | The model the agent runs |
 | [Hermes Agent](integrations/hermes/README.md) | `push`, `responses` | Self-hosted | The model the agent runs |
 | Custom endpoint | `chat_completions`, `responses`, `push` | Any server that speaks the protocol | Tool-calling model on `chat_completions` |
 
@@ -189,7 +190,7 @@ The motion assets (`public/motions/*.vrma`) come from three sources.
 
 Most clips are extracted from the [Mate Engine](https://github.com/shinyflvre/Mate-Engine) project by Shiny, used under Mate Engine's non-commercial terms: free for personal, study, and non-revenue use with attribution to Shiny; commercial use requires separate permission from Shiny.
 
-The necocoya clips are from `Emote詰め合わせ(無料版)` / EmoteSet_Free_v130 by the circle アンテナショップねここや ([https://necocoya.booth.pm/](https://necocoya.booth.pm/)): `suneru.vrma` as `sulk`, and sixteen more (`wave_01`, `wave_02`, `bow`, `excited`, `banzai`, `peace_01`, `peace_02`, `flustered`, `startled`, `yawn`, `gaow`, `peek_in`, `orz`, `shy_01`, `shy_02`, `sleep`). Distribution names the product, the circle and this Booth link. Modification, conversion and bundling with that credit are permitted; standalone resale of the raw file is prohibited.
+The necocoya clips are from `Emote詰め合わせ(無料版)` / EmoteSet_Free_v130 by the circle アンテナショップねここや ([https://necocoya.booth.pm/](https://necocoya.booth.pm/)): `suneru.vrma` as `sulk`, and sixteen more (`hi_01`, `hi_02`, `bow`, `excited`, `banzai`, `peace_01`, `peace_02`, `flustered`, `startled`, `stretch`, `gaow`, `peek_in`, `orz`, `shy_01`, `shy_02`, `sleep`). Distribution names the product, the circle and this Booth link. Modification, conversion and bundling with that credit are permitted; standalone resale of the raw file is prohibited.
 
 The locomotion clips `walk`, `jump`, `falling`, `landing` and the climb set (`climb_up`, `climb_up_done`, `climb_down`, `climb_down_landing`) are from [Mixamo](https://www.mixamo.com/), royalty-free under the Mixamo terms.
 

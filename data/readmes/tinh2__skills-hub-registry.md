@@ -81,10 +81,18 @@ Duplicated names: `backend-spec` (analysis, docs), `design-to-code` (ux, combo).
 
 ## Skill Catalog
 
-### build -- Project Scaffolding & Build Pipelines (33 skills)
+### build -- Project Scaffolding & Build Pipelines (41 skills)
 
 | Skill                                               | Version | Description                                                                                                                                                                            |
 | --------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [studio-character-loop](build/studio-character-loop/) | 1.0.0 | Design and verify a looping character animation using independent motion channels and a shared phase. |
+| [studio-environment-lighting](build/studio-environment-lighting/) | 1.0.0 | Plan and review a small stylized environment using layered silhouettes, practical lights and a controlled palette. |
+| [studio-isometric-blockout](build/studio-isometric-blockout/) | 1.0.0 | Block out a low-poly scene with isometric composition and clean geometry for import into Blender. |
+| [studio-kinetic-captions](build/studio-kinetic-captions/) | 1.0.0 | Design time-aligned, readable animated captions for short videos and keep a separate editable subtitle track. |
+| [studio-motion-graphics](build/studio-motion-graphics/) | 1.0.0 | Animate an orbital or radial motion graphic with consistent phase offsets and an inspectable loop boundary. |
+| [studio-pixel-tilemaps](build/studio-pixel-tilemaps/) | 1.0.0 | Create a small reusable tile atlas and verify its seams by composing a finished pixel-art environment. |
+| [studio-pixel-walk-cycle](build/studio-pixel-walk-cycle/) | 1.0.0 | Create a small transparent sprite sheet with a readable character silhouette and a repeatable walk cycle. |
+| [studio-title-sequence](build/studio-title-sequence/) | 1.0.0 | Design a short title sequence with a readable title, layered scenery and a clean video export. |
 | [ad-video](build/ad-video/)                         | 1.0.0   | Generate platform-optimized video ads from a product brief. Supports brand kits, 6 ad types, 6 platform formats (TikTok, Instagram, YouTube, Facebook, LinkedIn), batch...             |
 | [android-app](build/android-app/)                   | 2.0.0   | Scaffold a production-ready native Android app -- generate a complete Kotlin project with Jetpack Compose UI, MVVM architecture, Hilt dependency injection, Room database with...      |
 | [api-scaffold](build/api-scaffold/)                 | 2.0.0   | Scaffold a production-ready backend REST API -- generate a complete server project with routes, controllers, service layer, repository pattern, database models with migrations,...    |
@@ -475,12 +483,4 @@ Duplicated names: `backend-spec` (analysis, docs), `design-to-code` (ux, combo).
 | [volunteer-coordination](analysis/volunteer-coordination/)         | 2.0.0   | Analyze volunteer management platforms for skill-based matching algorithms, shift scheduling optimization, availability tracking, and retention analysis. Evaluates training...        |
 | [warehouse-flow](analysis/warehouse-flow/)                         | 2.0.0   | Audit warehouse flow design and material movement -- evaluate pick path optimization algorithms, ABC velocity-based slotting compliance, zone configuration and boundary balancing,... |
 | [warehouse-ops](analysis/warehouse-ops/)                           | 2.0.0   | Audit warehouse management system operations -- evaluate WMS platform architecture (Manhattan, Blue Yonder, SAP EWM, Korber, Infor), inbound receiving and ASN processing, putaway...  |
-| [workplace-risk-scoring](analysis/workplace-risk-scoring/)         | 2.0.0   | Audit workplace risk scoring systems and occupational safety programs -- evaluate job hazard analysis (JHA/JSA) methodology and task-level hazard identification, risk matrix...       |
-| [yield-prediction](analysis/yield-prediction/)                     | 2.0.0   | Audit pharmaceutical yield prediction systems and process analytical technology -- evaluate critical process parameter (CPP) to critical quality attribute (CQA) relationships,...     |
-
-### productivity -- Developer Experience (9 skills)
-
-| Skill                                        | Version | Description                                                                                                                                                                            |
-| -------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [ci-health](productivity/ci-health/)         | 1.0.0   | Monitor and maintain CI runner health — check disk space, clear stale caches (Flutter, Gradle, npm, Docker), prune old worktrees, and report status. Prevents cache corruption...      |
-| [daily-standup](productivity/daily-standup/) | 1       | >-                                                                               
+| [workplace-risk-scoring](analysis/workplace-r

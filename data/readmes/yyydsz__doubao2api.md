@@ -235,7 +235,11 @@ body: {"scene": "pc_incentive_task_mvp_v3"}
 
 ## 已知限制
 
-1. **扫码登录**：Passport `get_qrcode` 在客户端侧带 `sign` / `a_bogus` / `x-tt-passport-aid-sign` 三层签名；内置参数能出码，但 App 确认环节仍可能失败——**推荐「抓包 Cookie 导入」**。
+1. **扫码登录不可用（已从面板移除）**：二维码参数与官网登录码完全一致（`aid=497858` / `device_platform=web` / 短链 / `token` 后缀 `_lq`），
+   甚至用**真实 Chrome 打开官网登录弹窗**取出官方二维码、确认时轮询在线，手机端仍返回「登录失败，请重新扫码」；
+   经网关轮询时上游返回「服务繁忙，请刷新页面或清除缓存后重试」。
+   已验证与代理无关（直连中国大陆 IP 亦复现）。结论：豆包服务端拒绝非官方客户端上下文的扫码确认，属上游风控限制。
+   **请使用「手动导入 Cookie」**，效果与扫码等价。
 2. **token 用量为估算**：豆包 SSE 不返回 usage，按输出字符 ÷1.7 折算。
 3. 工作模式会触发本机 sandbox，headless 场景需 `work_mode.enable_sandbox=false`。
 4. 仅支持文本消息，附件/图片未实现。
@@ -284,3 +288,126 @@ manager/app/         面板（FastAPI + 单页前端）
 ## License
 
 MIT
+
+---
+
+## 常见问题
+
+### 测试台 / 客户端返回 401
+
+先看网关返回的 `error.code`，三种情况完全不同：
+
+| code | 含义 | 处理 |
+|---|---|---|
+| `no_keys` | 网关里**一个密钥都没有** | 面板「密钥」页 → 生成密钥；或直接用面板（新版会自动创建 `panel` 密钥） |
+| `invalid_api_key` | 密钥不存在、被删除或已停用 | 「密钥」页确认该 key 存在且启用；删掉的 key 不再可用 |
+| `permission_error` | 访问了 `/admin/*` 管理接口但来源不是回环地址 | 管理接口仅限本机，请通过面板操作 |
+
+> **v1.0.0 之前的面板**：测试台只读 `GW_KEY` 环境变量，只配 `GW_BASE` 时会 401。
+> 现已改为自动解析：`GW_KEY` → 面板里已有的启用密钥 → 自动创建 `panel` 密钥，无需手工配置。
+
+Cookie 失效导致的失败**不是** 401 这种形态，而是上游错误（`upstream_error` / `empty_response`），处理方式是重新获取 Cookie。
+
+### 支持 function calling / tool calls 吗（接入 Cline、Roo Code 等 IDE）
+
+**不支持，目前只能文本对话。**
+
+实测（本机真机环境，请求带 `tools` + `tool_choice=auto`）：
+
+```json
+{"model":"deepseek-v4-flash","tools":[{"type":"function","function":{"name":"get_weather",...}}],"tool_choice":"auto"}
+→ {"choices":[{"finish_reason":"stop","message":{"content":"我来查一下郑州今天的天气…"}}]}
+```
+
+模型直接用自己的联网能力把答案写在 `content` 里，**没有 `tool_calls` 字段**，`finish_reason` 是 `stop` 而不是 `tool_calls`。
+网关不转发 `tools`，豆包工作模式也不返回 OpenAI 风格的函数调用——它内部是一套自带工具的 agent（联网/代码执行），协议不外露。
+
+表现：第三方 IDE 发完请求后一直在等 `tool_calls`，界面就"一直转"。
+
+三种可选做法：
+
+| 方案 | 说明 | 稳定性 |
+|---|---|---|
+| 提示词模拟函数调用 | 把 tools schema 注入 prompt，要求模型输出约定 JSON，网关解析成 `tool_calls` 流 | 取决于模型遵循度，需重试兜底 |
+| 换支持工具的模型/接口 | 用官方 OpenAI/Anthropic 等具备原生 function calling 的接口 | 高 |
+| 只用对话能力 | 在 IDE 里关掉 agent/工具模式，当纯聊天用 | 高 |
+
+> 另外：IDE 通常不会传 `metadata.conversation_id`，所以每轮请求都会在豆包客户端里新建一个会话。
+> 上下文不受影响（完整 `messages` 都会转发），只是客户端会话列表会比较乱；想复用会话可在请求里带同一个 `metadata.conversation_id`。
+## 八、官方 MCP connector 通道（比 tool_local 更干净）
+
+客户端代码与接口实测证实：豆包支持**个人 connector 接入外部 MCP 服务**。
+
+```
+POST /alice/office/skills/manage/connector/create_personal
+{"name":"dsh-bridge","description":"本地工具桥接",
+ "mcp_config":{"transport_type":2,"endpoint":"http://<host>:8850/mcp"}}
+→ {"data":{"connector":{"connector_id":"471206408706","enabled":true}},"code":0}
+```
+
+`transport_type`：`1`=STREAMABLE_HTTP，`2`=SSE_HTTP（3 会报 `connector config format illegal`）。
+还支持 `stdio_config{command,params,env}`（由客户端本地拉起进程）。
+更新用 `.../connector/update_personal`，会话级开关用
+`.../skills/connector/set_conversation_enabled`。
+
+网关因此内置 MCP server（`internal/server/mcp.go`，端点 `POST /mcp`）：
+`initialize` / `tools/list` / `tools/call`，工具 `Bash` / `Read` / `Write` / `List`，
+在 `work_mode.workspace` 下执行。注册成个人 connector 后模型可直接调用。
+
+## 工具调用接入
+
+豆包工作模式本身是「云端规划 + 本地执行」的 agent：服务端下发 `cmd_call`，客户端执行后回传。
+第三方客户端要拿到工具调用，有两条路。
+
+### 路线 A：MCP（推荐，工具真的会执行）
+
+网关内置 MCP server，端点 `POST /mcp`，工具为 `Bash` / `Read` / `Write` / `List`，
+在 `work_mode.workspace` 下执行。
+
+在支持 MCP 的客户端（DSH / Claude Desktop / Cursor 等）里配置：
+
+```jsonc
+// 方式 1：stdio（客户端只支持命令行启动时用，脚本在仓库 scripts/ 下）
+{
+  "mcpServers": {
+    "doubao-bridge": {
+      "command": "python",
+      "args": ["<仓库路径>/scripts/mcp_stdio_bridge.py"]
+    }
+  }
+}
+
+// 方式 2：直接连 HTTP 端点
+{
+  "mcpServers": {
+    "doubao-bridge": { "url": "http://127.0.0.1:8850/mcp" }
+  }
+}
+```
+
+也可以把它注册成豆包自己的「个人 connector」，让豆包直接调用：
+
+```
+POST /alice/office/skills/manage/connector/create_personal
+{"name":"my-bridge","description":"本地工具桥接",
+ "mcp_config":{"transport_type":2,"endpoint":"http://<地址>:8850/mcp"}}
+```
+
+`transport_type`：`1`=STREAMABLE_HTTP，`2`=SSE_HTTP。
+
+### 路线 B：agent_bridge（把 cmd_call 桥接成 OpenAI tool_calls）
+
+默认开启（`"agent_bridge": {"enabled": false}` 可关）。链路：
+
+```
+chat/completion → msg/ack 取 cmd_call → 本地执行 → upload_tool_call_result → msg/complete
+```
+
+已打通：`msg/ack` 窗口轮询、`local.workspace.apply` 真实落盘并回传。
+未完成：`Bash`/`Read` 等 IDE 工具尚未被模型选中（工具声明需挂在自有 connector 下）。
+
+### 注意：工作模式的"本地文件"是沙箱
+
+实测让模型"在桌面新建 hello.txt"，它描述的是**豆包沙箱内的影子文件**，真实桌面文件并不会按它说的写入。
+要操作真实文件必须走路线 A（MCP）。
+

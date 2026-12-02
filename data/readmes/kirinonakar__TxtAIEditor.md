@@ -41,7 +41,7 @@ Designed for developers, writers, and power users, TxtAIEditor provides a fluid,
 *   **Rich Markdown Toolbar:** Quick-apply styling (bold, italic, underline, list, color, tables) to selected text.
 
 ### 🔐 Encrypted Notes
-*   **Secure Note Compatibility:** Opens and saves `SECURE_NOTE_V1` encrypted note files compatible with the Simple Memo encryption format.
+*   **Secure Note Compatibility:** Opens Simple Memo `SECURE_NOTE_V1` and `SECURE_NOTE_V2` files. Encrypted saves write V2 with Argon2id (64 MiB) and AES-256-GCM.
 *   **Password Prompt on Open:** Encrypted files ask for a password before the decrypted text is loaded into the editor.
 *   **Encrypted Save Preservation:** Saving an encrypted tab writes the file back in encrypted form instead of leaking plain text to disk.
 *   **Tab Lock Indicator:** Encrypted tabs show a lock icon at the front of the tab.
@@ -116,7 +116,7 @@ Designed for developers, writers, and power users, TxtAIEditor provides a fluid,
     *   **ComfyUI Workflow Plugin:** Generate images directly from API JSON/parameters.
     *   **Plugin Manager:** Lists, searches, enables, or disables installed MCP servers, skills, and plugins by name. When you need something new, it can also install it by name or GitHub URL.
 *   **Custom Personas & Skills:** Supports custom personas/system instructions, and extensible local/custom skills (with auto-generation via `skill-creator`).
-*   **Recommended Extensions:** For full feature support, installing [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) (`pwsh`), [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`), [ripgrep-all](https://github.com/phiresky/ripgrep-all) (`rga`), [pdftotext](https://poppler.freedesktop.org/), and [rdocs2md](https://github.com/kirinonakar/rdocs2md) (`rdocs2md`) is recommended.
+*   **Recommended Extensions:** For full feature support, installing [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) (`pwsh`), [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`), [ripgrep-all](https://github.com/phiresky/ripgrep-all) (`rga`), and [rdocs2md](https://github.com/kirinonakar/rdocs2md) (`rdocs2md`) is recommended.
 
 ### 🔄 rdocs2md Integration
 *   **Optional External Converter:** When [`rdocs2md`](https://github.com/kirinonakar/rdocs2md) (`rdocs2md.exe`) is available on `PATH` (or beside the application in its `Tools` folder), TxtAIEditor uses it as a universal document converter. When it is missing, the built-in readers and the Office conversion path behave exactly as before — no configuration is required in either case.

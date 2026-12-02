@@ -69,12 +69,20 @@ Windows users can also grab the desktop zip from the same releases
 page - unpack it anywhere, run omega.exe, and the app window opens
 with tray control and the setup wizard on first run.
 
-Linux users take `omega-vX.Y.Z-linux_arm64-desktop.tar.gz` (arm64;
-`linux_amd64` for x86), unpack it, and run the bundled binary - the
+On Windows the release carries two images: `omega.exe` (windowed - a
+double-click lands on the app window) and `omega.com` (the console twin
+cmd.exe and PowerShell wait on). PATHEXT resolves `.COM` before `.EXE`,
+so typing `omega` in a shell runs the console twin, and `omega update`
+installs both.
+
+Linux users take `omega-vX.Y.Z-desktop-linux-arm64.tar.gz` (arm64;
+`desktop-linux-amd64` for x86), unpack it, and run the bundled binary - the
 same window, tray, and settings as on Windows.
 
-The macOS desktop app builds (Apple Silicon, unsigned) and arrives in a
-coming release; today the darwin server archives ship as usual
+The macOS desktop ships too: `omega-vX.Y.Z-desktop-darwin-arm64.zip` for
+Apple Silicon, `desktop-darwin-amd64` for Intel. The app is unsigned - the
+first launch is right-click > Open (the archive's `install.txt` carries the
+steps); the darwin server archives ship as always
 (`omega-vX.Y.Z-darwin_arm64.tar.gz`).
 
 ### Runtime layout & update

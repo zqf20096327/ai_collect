@@ -6,7 +6,7 @@
 <br clear="left">
 <br>
 
-[![tested](https://img.shields.io/badge/tested-Claude%20Code%20v2.1.332-brightgreen)](https://docs.anthropic.com/en/docs/claude-code)
+[![tested](https://img.shields.io/badge/tested-Claude%20Code%20v2.1.334-brightgreen)](https://docs.anthropic.com/en/docs/claude-code)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![tmux](https://img.shields.io/badge/tmux-3.2%2B-blue)](https://github.com/tmux/tmux)
 
@@ -52,7 +52,7 @@ One **project** = one **folder** = one **tmux window**. A window holds any numbe
 - jq
 - fzf
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) **v2.1.107+**
-  (tested against v2.1.332 — see the badge at the top of this page)
+  (tested against v2.1.334 — see the badge at the top of this page)
 
 ## Installation
 
@@ -427,7 +427,7 @@ ccm clear-notifications           Remove ccm notifications from macOS Notificati
 | ◉ | BUSY | Claude is processing |
 | ● | IDLE | Waiting for input |
 | `* <elapsed>` | IDLE (recently completed) | Transient marker (asterisk green, time dim) shown for 30 s after BUSY/PERMIT → IDLE |
-| `(bg)` | IDLE | Claude waits for your input, but work it started is still running (a background agent or command, a scheduled loop, a leftover process). Drawn in BUSY's colour beside Claude's state, ahead of any sidekick badge; auto-exit leaves the window alone. On the dashboard, `(bg 9h)` says how long the oldest such task has run, and the preview lists each one |
+| `(bg)` | IDLE | Claude waits for your input, but work it started is still running (a background agent or command, a scheduled loop, a leftover process). Drawn in BUSY's colour beside Claude's state, ahead of any sidekick badge; auto-exit leaves the window alone. On the dashboard and in `ccm status`, `(bg 9h)` says about how long the oldest recorded task has run, and the dashboard preview lists each one |
 | `[N]` | (any state, multi-pane window) | Pane count marker (brackets dim, digit cyan) when a window has more than one pane |
 | `⊘` | (any state) | Hidden-pane marker (dim): the window has a pane excluded from ccm via `CCM_IGNORE` |
 | `▸ <name>` | (any state) | Sidekick marker: a pane in the window is running an external agent CLI. Dim while it sits there; yellow `▸ <name> ⚠` while it waits for you (with sidekick hooks installed, or read from the screen for Codex and Antigravity `agy`); for those two also `▸ <name> ◉` in BUSY's colour while it works. With several sidekicks, each name carries its own state (`▸ codex ◉,agy ⚠`). The window's own state is unaffected |
@@ -456,7 +456,9 @@ This adds hooks to `~/.claude/settings.json` that signal state changes:
 
 When `CLAUDE_CONFIG_DIR` is set to an absolute path in the shell you run them from, `ccm setup-hooks`, `ccm remove-hooks`, `ccm setup-claude-md` and `ccm remove-claude-md` edit `settings.json` and `CLAUDE.md` in that directory instead of `~/.claude`, as Claude Code does, and refuse a value that is empty or relative. `ccm doctor` checks the same two files, and warns about such a value and checks `~/.claude` instead. Session history, transcripts and `hooks.log` are still read from `~/.claude`. The hooks are installed automatically from tmux's environment, which usually does not have the variable: run `ccm setup-hooks` yourself with the value your Claude sessions use, and again after updating ccm.
 
-A subagent's permission request also shows as PERMIT, including a background agent's. It stays until that agent goes on (its tool runs or fails, or the agent ends), even while you carry on in the main conversation, because the request is still waiting. A request older than 10 minutes stops counting once the screen is idle, in case its answer was never reported. When another tool's hook answers permission requests outside the terminal, the dialog may not be on screen at all; answer it where that tool asks.
+A subagent's permission request also shows as PERMIT, including a background agent's, even while you carry on in the main conversation. Claude Code does not tell ccm when you approve a request, so after you approve a long command, PERMIT can remain until the command finishes and the agent's next tool or lifecycle hook arrives. By default, a request more than 10 minutes old stops counting while the screen is idle. When another tool's hook answers permission requests outside the terminal, the dialog may not be on screen at all; answer it where that tool asks. If that tool publishes which sessions have a subagent request waiting for you there, set its directory with `set -g @ccm-approval-dir "<absolute path>"`. ccm then keeps the window PERMIT while the tool reports a waiting request, including one the tool held before ccm's hook saw it, and shows the tool's name after PERMIT (`⚠ PERMIT · <tool>`) when ccm's latest full detection pass found no dialog on screen and no PERMIT of the main conversation. Answering in the tool does not end a PERMIT that ccm's own hook recorded: that one still ends at the agent's next hook. See [External approval tools](docs/guide.md#external-approval-tools).
+
+If you press Esc before the first reply text appears, ccm may receive neither a Stop hook nor an interruption record. With the default settings, the window can then stay BUSY for about a minute.
 
 ccm has hook-independent fallbacks so detection keeps working when Claude Code stops firing hooks mid-session:
 

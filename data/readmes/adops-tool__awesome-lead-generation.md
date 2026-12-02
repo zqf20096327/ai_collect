@@ -298,6 +298,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Snov.io](https://snov.io) - Email finder and verifier combined with drip campaigns and a lightweight CRM.
 
+![web](image/alg_I.png) [Unlimited Email Finder](https://unlimitedemailfinder.com) - Finds work emails from a name and a company domain at one flat monthly price, by API, CSV upload or MCP for ChatGPT and Claude.
+
 ![web](image/alg_I.png) [Voila Norbert](https://www.voilanorbert.com) - Email finder and verifier with LinkedIn profile extraction, enrichment, and sequences.
 
 ![web](image/alg_I.png) [ZeroBounce](https://zerobounce.com) - Email validation and verification API with deliverability scoring and enrichment.
@@ -416,6 +418,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Moab](https://moabcrm.com) - AI sales agents for founders: paste your site, approve drafts by swipe, send from Gmail or LinkedIn.
 
+![github](image/alg_R.png) [mozg-outreach](https://github.com/DoctorMozg/mozg-outreach) - Self-hosted Claude Agent SDK app that finds client companies from a brief, scores them, cites a source for every field, and drafts emails and LinkedIn messages without sending them.
+
 ![github](image/alg_R.png) [sales-outreach-automation-langgraph](https://github.com/kaymen99/sales-outreach-automation-langgraph) - LangGraph-based AI agent pipeline that automates lead research, qualification, and personalized messaging with HubSpot, Airtable, and Google Sheets integrations.
 
 ![web](image/alg_I.png) [SellScale](https://sellscale.com) - AI platform for scaling outbound with automated prospecting and multichannel engagement.
@@ -459,6 +463,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![github](image/alg_R.png) [django-crm](https://github.com/DjangoCRM/django-crm) - Self-hosted Django/Python CRM covering lead and deal tracking, task management, a built-in SMTP/IMAP email client, campaign automation, and analytics across 22+ languages.
 
 ![web](image/alg_I.png) [HubSpot](https://www.hubspot.com) - CRM platform with marketing, sales, and service hubs, lead scoring, and automation.
+
+![web](image/alg_I.png) [LinkTrack](https://linktrackapp.com) - Chrome extension and web CRM that saves LinkedIn profiles into a pipeline with notes, follow-up reminders, and CSV/Excel export.
 
 ![web](image/alg_I.png) [Make](https://www.make.com) - Visual workflow automation platform connecting apps to build marketing and lead-generation pipelines.
 

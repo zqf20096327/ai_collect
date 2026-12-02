@@ -38,16 +38,16 @@ Top 10 of the 71 GitHub projects this list references, by stars — the full ran
 
 | # | Project | Stars | Δ 7d |
 |---|---|---:|---:|
-| 1 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | 124,105 | +521 |
-| 2 | [virattt/ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 64,900 | +69 |
-| 3 | [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 39,289 | +555 |
-| 4 | [agentscope-ai/QwenPaw](https://github.com/agentscope-ai/QwenPaw) | 38,312 | +178 |
-| 5 | [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router) | 6,580 | +60 |
-| 6 | [HarnessRouter/harnessrouter](https://github.com/HarnessRouter/harnessrouter) | 4,601 | — |
-| 7 | [typesafe-ai/skills](https://github.com/typesafe-ai/skills) | 2,929 | +10 |
-| 8 | [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 2,653 | +23 |
-| 9 | [StartLuxLabs/Startlux-Decision](https://github.com/StartLuxLabs/Startlux-Decision) | 1,811 | +25 |
-| 10 | [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 1,114 | +16 |
+| 1 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | 124,331 | +500 |
+| 2 | [virattt/ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | 64,934 | +72 |
+| 3 | [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 39,443 | +467 |
+| 4 | [agentscope-ai/QwenPaw](https://github.com/agentscope-ai/QwenPaw) | 38,377 | +150 |
+| 5 | [vllm-project/semantic-router](https://github.com/vllm-project/semantic-router) | 6,605 | +71 |
+| 6 | [HarnessRouter/harnessrouter](https://github.com/HarnessRouter/harnessrouter) | 4,624 | — |
+| 7 | [typesafe-ai/skills](https://github.com/typesafe-ai/skills) | 2,934 | +10 |
+| 8 | [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | 2,666 | +24 |
+| 9 | [StartLuxLabs/Startlux-Decision](https://github.com/StartLuxLabs/Startlux-Decision) | 1,830 | +32 |
+| 10 | [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 1,117 | +9 |
 <!-- leaderboard:end -->
 
 ## What is Jev?
@@ -266,6 +266,27 @@ No universal decision model exists: engines are sized for speed, and size bounds
 
 **The open slot** — no independent cross-engine comparison exists for *this* scenario yet: HarnessJevBench is vendor-run and the aggregate indices don't slice it. The scenario-leaderboard program below is chartered to fill it.
 
+### Card 2 — Model-gateway routing
+
+**The decisions.** Before any model is called: which tier handles this request (light / standard / frontier), which backend, which compute. One Choice question per request at the gateway, optionally a canary Noul (cacheable? safe to downgrade?). This is the seat [vLLM Semantic Router](https://github.com/vllm-project/semantic-router) productized — a programmable decision layer for models and compute — and it ships its own decision-model family for it ([d3 / vllm-sr](https://huggingface.co/vllm-sr)).
+
+**What the scenario demands**
+- **Latency** — the gate is *pure added critical path*, before any model call, at full-site QPS; budget single-digit to low-tens of milliseconds.
+- **Cost** — per-request × total volume: local small models beat per-token APIs at gateway scale.
+- **Calibration over accuracy** — tier-splitting is a threshold on probabilities; how much traffic safely downgrades *is* the cost saved, and mis-route rate is the quality metric.
+- **Stability** — boundary requests flip-flopping tiers is its own failure: add hysteresis; deterministic direct-readout engines help.
+
+**Evidence so far**
+
+| Engine | Signal | Source |
+|---|---|---|
+| d3 family (vllm-sr) | purpose-built for this exact seat by the gateway project; measured params (HF safetensors, 2026-11-27): pico **153M** (ONNX) · lite 853M · mini **4.54B** (multimodal, Qwen3.5-4B base) · flash **8.39B** — *larger than mini: "flash" is a tuning direction, not a size tier* · d3 & ultra both **26.09B**; no official GGUF yet → GPU serving (BF16 VRAM: mini≈9G, flash≈17G, d3≈52G); free endpoint decision.vllm-sr.ai | [HF org](https://huggingface.co/vllm-sr) |
+| Clef-flash | ~38.8 ms median; Apache-2.0, native on Workers AI — built by an edge company for edge decisions | [launch notes](https://blog.cloudflare.com/clef-decision-models) |
+| THX-01 (322M) | ~10 ms one forward pass; `pip install thx01` — CPU/edge self-host | [model card](https://huggingface.co/doofz/THX-01) |
+| Jev (hosted) | 92 ms/task — fine for low-frequency internal routing, too slow for the hot path | [Artificial Analysis](https://artificialanalysis.ai/decision-models/jev-1-14) |
+
+Reality check on sizing: gateway hot paths usually choose between "mini-class on GPU" or "pico-class on CPU" — the middle tiers see little use. Acceptance numbers to watch: routing-latency p95, mis-route rate (backtest on history with after-the-fact quality labels), cost saved. Ship behind shadow mode first.
+
 ### The scenario-leaderboard program
 
 Cards organize the evidence; suites settle it. One scenario = one suite = a held-out test set + a runner + a leaderboard, reporting the same mandatory columns everywhere: **accuracy · ECE + Brier · p50/p95 latency · $ per 1k decisions**.
@@ -344,7 +365,7 @@ The question-design approach in this list transfers across System One models. No
 
 - **2026-10-08 — the coding-agent toolchain converges.** The harness ecosystem has settled on a contract: the model proposes, Jev answers narrow typed questions, **code composes the verdict, and the host authorizes** — no implementation lets Jev apply patches or grant permission ([TypeSafeAI/jev-harness](https://github.com/TypeSafeAI/jev-harness), a community org independent of TypeSafe AI; [PerryLink/jevcore](https://github.com/PerryLink/jevcore)). Recurring practice: offline-mock-first development, default-off gates, egress disclosure, and boundary definitions on every Noul. Model usage is converging on pinning: [jev-permission-gate](https://github.com/madisonrickert/jev-permission-gate) pins `jev-1.13.0` because its thresholds were tuned on it (with blind-labeled evals) and ships a migration note away from `jev-latest` — field validation of [anti-pattern #7](categories/anti-patterns.md#7-trusting-jev-latest-on-threshold-sensitive-paths). Price reference: [jev-decision-gate](https://github.com/f-tiger/jev-decision-gate) measures ~238× cheaper on input than a frontier chat model.
 - **2026-10-08 — the RAG wave.** Reranking is where Jev adoption is concentrating: [hotchpotch/jev-reranker](https://github.com/hotchpotch/jev-reranker) (relevance filtering + reranking library), [WiktorB2004/llama-index-jev](https://github.com/WiktorB2004/llama-index-jev) (LlamaIndex adapter), [spring-ai-community/spring-ai-typesafe](https://github.com/spring-ai-community/spring-ai-typesafe) (Spring AI community integration with `JevDocumentFilter` / `JevDocumentReranker`), [erendikmenn/jev-rag-benchmark](https://github.com/erendikmenn/jev-rag-benchmark) and [PPRAMANIK62/yc-jev-bench](https://github.com/PPRAMANIK62/yc-jev-bench) (reproducible benchmarks), [aifabrice/jev-rag](https://github.com/aifabrice/jev-rag) (local-first knowledge search, no vector store). The community has converged on Jev's role here: the cheap pre-filter ahead of expensive cross-encoders — that is exactly the [RAG relevance](categories/score-patterns.md#relevance-rubric-rag) and [RAG filtering](categories/routing-and-triage.md#rag-passage-filtering) pattern pair in this library.
-- **2026-10-08 — question-design skills emerge.** Installable agent skills now cover this list's territory from different angles: [VBS2004/jev-questions-skill](https://github.com/VBS2004/jev-questions-skill) (9 measured rules + 5 stdlib check scripts), [PyModel/jev-skill](https://github.com/PyModel/jev-skill) (eleven implementation shapes with code sketches), [abhisheksharma001/jev-skill](https://github.com/abhisheksharma001/jev-skill) (fit-check, codebase discovery, question optimization with honest benchmarks), and [wuyoscar/jev-skill](https://github.com/wuyoscar/jev-skill) (5 skills + 108 scenario templates). They complement this list — and if you want them chained into one workflow, [jev-pipeline-skill](https://github.com/vicfei/jev-pipeline-skill) orchestrates them: find → fit → draft → lint → spread → threshold → cascade.
+- **2026-10-08 — question-design skills emerge.** Installable agent skills now cover this list's territory from different angles: [VBS2004/jev-questions-skill](https://github.com/VBS2004/jev-questions-skill) (9 measured rules + 5 stdlib check scripts), [abhisheksharma001/jev-skill](https://github.com/abhisheksharma001/jev-skill) (fit-check, codebase discovery, question optimization with honest benchmarks), and [wuyoscar/jev-skill](https://github.com/wuyoscar/jev-skill) (5 skills + 108 scenario templates). They complement this list — and if you want them chained into one workflow, [jev-pipeline-skill](https://github.com/vicfei/jev-pipeline-skill) orchestrates them: find → fit → draft → lint → spread → threshold → cascade.
 - **2026-10-02 — vision arrives.** [PixelJev](https://arxiv.org/abs/2609.29283) (paper: native-image typed decisions — image + instruction + candidate set → structured output), [OneJev](https://github.com/OmniJev/OneJev) (calibrated answers to typed questions about screens, photos, video, and text in one forward pass), and [Valen](https://github.com/Liuziyu77/Valen) (train-your-own Jev-like multimodal model) extend the paradigm to pixels. Design impact: Choice/Score/Noul thinking applies unchanged to visual state, but thresholds must be re-calibrated per modality — don't port text-tuned cutoffs.
 - **2026-10-01 — a hyperscaler joins the shelf.** Cloudflare released [Clef and Clef-flash](https://blog.cloudflare.com/clef-decision-models): decision models built on frozen Qwen bases (3.8-27B / 3.5-9B) with routing heads and rank-256 LoRA adapters, prefill-only parallel scoring of schema choices via two-stage attention; Apache 2.0 weights ([clef](https://huggingface.co/Cloudflare/clef), [clef-flash](https://huggingface.co/Cloudflare/clef-flash)) and Jev-API compatibility for drop-in swaps. Training mixes label-smoothed cross-entropy and Brier loss with RLCD as a secondary objective — partial credit on adjacent ordinal choices, reference penalty against distribution drift. They currently lead the Jev Decision Index, and Clef-flash answers in ~38.8 ms median against Jev's ~524 ms. Design impact: Jev-compatible no longer means Jev-only — typed questions port across engines unchanged.
 - **2026-09-29 — the first independent academic evaluation.** [Evaluating and Benchmarking the System One Model Jev](https://arxiv.org/abs/2609.37647) (Deußer, Sparrenberg, Sifa) runs Jev v1.13.0 zero-shot over 37 public datasets — 346,009 requests, under $10 total: it beats Qwen3.8-27B on 27/37 and Gemma-4-E4B on all 37, with choice probabilities calibrated well enough for selective prediction. The instructive negative for this list: binary probabilities sit poorly against a fixed 0.5 cutoff — tuned thresholds lift UNFAIR-ToS micro-F1 from 0.50 to 0.75, exactly the per-decision threshold fitting [Calibration & eval](categories/calibration-and-eval.md) exists for. Option-rotation and question-removal checks rule out the shallow shortcuts.
@@ -367,17 +388,17 @@ The question-design approach in this list transfers across System One models. No
 <!-- related-lists:start -->
 | List | Focus | Stars |
 |---|---|---:|
-| [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | General list, highest-frequency updates | 2,653 |
-| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 900+ project catalog with companion site | 1,114 |
-| [AnotiaWang/awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models) | Classic minimal list (renamed from awesome-jev), open replicas & benchmarks | 748 |
-| [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | Ecosystem radar web app, auto GitHub sync | 744 |
+| [yibie/awesome-jev](https://github.com/yibie/awesome-jev) | General list, highest-frequency updates | 2,666 |
+| [heyjunpenn/awesome-jev](https://github.com/heyjunpenn/awesome-jev) | 900+ project catalog with companion site | 1,117 |
+| [AnotiaWang/awesome-decision-models](https://github.com/AnotiaWang/awesome-decision-models) | Classic minimal list (renamed from awesome-jev), open replicas & benchmarks | 759 |
+| [logicrw/awesome-jev-projects](https://github.com/logicrw/awesome-jev-projects) | Ecosystem radar web app, auto GitHub sync | 747 |
 | [AbdelStark/awesome-typesafe-jev](https://github.com/AbdelStark/awesome-typesafe-jev) | Field guide with platform routing & evals | 621 |
 | [kydlikebtc/awesome-jev](https://github.com/kydlikebtc/awesome-jev) | Machine-readable catalog by decision pattern | 605 |
 | [cobanov/awesome-jev](https://github.com/cobanov/awesome-jev) | Curated list with dated review notes | 601 |
 | [v-modal/awesome-jev-tools](https://github.com/v-modal/awesome-jev-tools) | Tools list with inclusion criteria | 531 |
-| [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | Demos ranked by social metrics, limits & cost | 500 |
+| [walidboulanouar/awesome-jev-use-cases](https://github.com/walidboulanouar/awesome-jev-use-cases) | Demos ranked by social metrics, limits & cost | 502 |
 | [yzfly/awesome-jev-zh](https://github.com/yzfly/awesome-jev-zh) | Chinese-language curated list with an independent, skeptical voice | 97 |
-| [Anil-matcha/awesome-jev-by-typesafe](https://github.com/Anil-matcha/awesome-jev-by-typesafe) | Use cases, starter code, design rules | 8 |
+| [Anil-matcha/awesome-jev-by-typesafe](https://github.com/Anil-matcha/awesome-jev-by-typesafe) | Use cases, starter code, design rules | 9 |
 <!-- related-lists:end -->
 
 *Star counts refresh daily via CI.*
@@ -393,5 +414,5 @@ Found a pattern that works, or an anti-pattern that bit you? PRs and issues welc
 **Disclaimer:** this is an independent community resource. It is not affiliated with or endorsed by TypeSafe AI. Facts (pricing, limits, behavior) are cited from public sources and can change — always verify against the [official docs](https://docs.typesafe.ai/).
 
 <!-- last-checked:start -->
-*Last checked: 2026-11-29*
+*Last checked: 2026-12-02*
 <!-- last-checked:end -->

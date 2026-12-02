@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/producthunt/thumbnail.png" alt="Médula" width="120">
+
 # Médula
 
 **Several coding agents, one repository, at the same time. Who should wait for whom, and when?**
@@ -25,6 +27,20 @@ what the other agents are doing.
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#help-wanted-the-open-problems)
 [![Raw evidence](https://img.shields.io/badge/runs-raw%20evidence%20published-informational)](./results/)
 
+<br>
+
+<a href="https://www.youtube.com/watch?v=xAFRuBxfapM">
+  <img src="https://img.youtube.com/vi/xAFRuBxfapM/maxresdefault.jpg" alt="Watch the video: Así construí un kernel para que mis agentes de IA no se pisen" width="640">
+</a>
+
+<sub>▶ <a href="https://www.youtube.com/watch?v=xAFRuBxfapM"><b>Watch the video</b></a> (in Spanish): how Médula was built and what the runs showed</sub>
+
+<br><br>
+
+<img src="docs/demo.gif" alt="Replay of run d2: T2 wants to write /export with login(username, password); Jev is unsure, Sonnet makes T2 wait for T1's OTP change; T2 then writes it with the OTP. Médula 37/0 tests, git merge 31/6." width="800">
+
+<sub>A replay of the recorded run d2, generated from its <code>medula.db</code> by <code>bench/gif_demo.py</code></sub>
+
 </div>
 
 ---
@@ -43,6 +59,30 @@ What the first matrix of runs says:
 - **The fast decider is almost free but unsure on real states.** Jev decides in about 0.3 s for
   $0.00006, yet 61 % of its decisions on real write requests fall in the "not sure" band and go to
   the slow path (Sonnet, then Opus). That is the biggest open problem, and where you can help.
+
+## Use it in your own repository
+
+Médula works with any repository where you run several Claude Code sessions at once. Install the CLI with
+[uv](https://docs.astral.sh/uv/), then, from the repository's root:
+
+```sh
+uv tool install "git+https://github.com/JoaquinRuiz/medula#subdirectory=medula"
+
+medula init      # installs the hook in .medula/ and registers it in .claude/settings.json
+medula servir    # starts the kernel; keep it running while the agents work
+medula htop      # optional: watch agents, locks and decisions live
+```
+
+Then open your Claude Code sessions in that repository as usual. Each session is an agent; there's nothing
+else to configure.
+
+- **Without an API key**, Médula uses per-file locks: no model, no cost. Add `OPENROUTER_API_KEY` to the
+  environment of `medula servir` to use Jev as the fast decider, with Sonnet and Opus on the slow path.
+- **Task descriptions are optional but help the decider:** start a session with
+  `MEDULA_TAREA="Add a second factor to login" claude`.
+- **While `medula servir` isn't running, the hook blocks the agents' writes.** That's on purpose: an agent
+  must never write uncoordinated. `medula init --quitar` uninstalls it and keeps anything else in your
+  `.claude/settings.json`.
 
 ## Try it in two minutes (no API key)
 
@@ -66,24 +106,21 @@ These come straight out of the published runs. Each one is concrete, has data be
 place in the code to start from. Comment on its issue to claim it or to discuss an approach
 ([all open issues](https://github.com/JoaquinRuiz/medula/issues/?q=is%3Aopen+label%3A%22help+wanted%22), [good first issues](https://github.com/JoaquinRuiz/medula/issues/?q=is%3Aopen+label%3A%22good+first+issue%22)).
 
-1. **Calibration pairs that look like real runs** ([#2](https://github.com/JoaquinRuiz/medula/issues/2)) · *no code or light code, highest value.* In calibration, 13 % of
-   Jev's decisions were unsure; in real runs, 61 %. Real states have several agents and long
-   intentions; the calibration pairs have one of each. New pairs in `calibration/candidatas.yaml`,
-   or a script that extracts them from the `medula.db` of past runs, would close that gap.
-2. **Signature changes on the fast path** ([#3](https://github.com/JoaquinRuiz/medula/issues/3)) · *code.* Jev ranks the real T1–T2 conflict (`login()` gaining a
+1. **Signature changes on the fast path** ([#3](https://github.com/JoaquinRuiz/medula/issues/3)) · *code, highest value.* Jev ranks the real T1–T2 conflict (`login()` gaining a
    required parameter) below a false one, and it's the slow path that catches it. Two ideas were measured and rejected
    (`bench/e04b_firma.py`: a shared-symbol rule and a directional question); better ones are welcome.
    Start at `medula/src/medula/intencion.py` (how the intent is built) and `decisores/jev.py`.
-3. **A new decider** ([#4](https://github.com/JoaquinRuiz/medula/issues/4)) · *code.* Any model or rule that answers "does this collide?" with a
+2. **A new decider** ([#4](https://github.com/JoaquinRuiz/medula/issues/4)) · *code.* Any model or rule that answers "does this collide?" with a
    probability fits the same interface (`medula/src/medula/decisores/`): a local model, another
-   provider, a static analyser. Measure it on the calibration set and it can run the whole matrix.
-4. **More scenarios** ([#6](https://github.com/JoaquinRuiz/medula/issues/6)) · *no code, mostly tests.* The six tasks cover a changed signature and a
+   provider, a static analyser. Measure it on both calibration sets, synthetic and real, and it can run the whole matrix.
+3. **More scenarios** ([#6](https://github.com/JoaquinRuiz/medula/issues/6)) · *no code, mostly tests.* The six tasks cover a changed signature and a
    renamed field. A changed behaviour with the same signature, a schema migration, a dependency
    bump: each one needs a task, acceptance tests and a line in `ground_truth.yaml`.
 
 Already solved: human labels for the calibration set ([#1](https://github.com/JoaquinRuiz/medula/issues/1);
 more blind labellers are still welcome, see [`CONTRIBUTING.md`](./CONTRIBUTING.md#labelling-the-calibration-set-no-code))
-a robust slow path ([#5](https://github.com/JoaquinRuiz/medula/issues/5)) and more runs of modes E and F
+a robust slow path ([#5](https://github.com/JoaquinRuiz/medula/issues/5)), calibration pairs from real runs
+([#2](https://github.com/JoaquinRuiz/medula/issues/2)) and more runs of modes E and F
 ([#7](https://github.com/JoaquinRuiz/medula/issues/7); more runs are always welcome, see
 [`CONTRIBUTING.md`](./CONTRIBUTING.md#contributing-runs)).
 
@@ -93,7 +130,7 @@ a robust slow path ([#5](https://github.com/JoaquinRuiz/medula/issues/5)) and mo
 |---|---|---|
 | 🟢 No code | Add your own blind labels (more labellers welcome) | `calibration/etiquetas_humanas/` |
 | 🟢 No code | Argue a label you disagree with, in an issue | `calibration/etiquetas.yaml`, `ground_truth.yaml` |
-| 🟢 No code | Propose new calibration pairs | `calibration/candidatas.yaml` |
+| 🟢 No code | Label the real-run pairs too (more labellers welcome) | `calibration/reales/` |
 | 🟡 No code | Add a scenario: task, acceptance tests, ground truth | `tasks/`, `acceptance/`, `ground_truth.yaml` |
 | 🔴 Code | Extract calibration pairs from real runs | `results/runs/*/medula.db` → `calibration/` |
 | 🔴 Code | A new decider, or a better intent for signature changes | `medula/src/medula/decisores/`, `intencion.py` |
@@ -227,6 +264,29 @@ ranks cases very well but its probabilities are compressed towards the middle (c
 rule: maximum fast-path coverage with ≥ 95 % accuracy, no more missed conflicts than with 0.2/0.8,
 and at most one extra false alarm.
 
+### Calibration on real runs
+
+The 100 calibration pairs are short and have a single other agent; the states the kernel sees in a run are
+not. A second set (`calibration/reales/`) takes 90 pairs from the published runs, 30 per decider: one
+decision, one other agent, with the task, the action and the intent exactly as the decider received them. The
+sample is stratified by what the decider said, and whole runs are kept apart for validation.
+
+They were labelled by one person: first nine criteria for what "collides" means in these states, then every
+pair reviewed with the label those criteria give; the nine pairs the criteria don't settle were decided from
+scratch (`calibration/etiquetas_humanas/reales/`). The measurement needs no credit, because each decider's
+probability is already stored in the runs (`uv run --project medula python bench/medir_reales.py`).
+
+| Decider | Accuracy at p > 0.5, real pairs | Synthetic pairs |
+|---|---|---|
+| Jev | 80 % | 92.5 % |
+| Haiku | 47 % | 91.5 % |
+| Sonnet | 83 % | 98.5 % |
+
+All three deciders are clearly worse on real states, which is what the synthetic set hid. Haiku's drop comes
+mostly from false alarms on unrelated tasks (T1 editing `auth.py` while T4 hasn't written anything yet); Jev's
+and Sonnet's errors concentrate on T2→T3, where the `fecha` rename doesn't affect the export. With 30 pairs per
+decider these are estimates with wide margins, and the 33 validation pairs are too few to refit the thresholds.
+
 ### Caveats
 
 - **Unreliable times: a1, b2, b3.** These runs overlapped in time with another run, so they count for
@@ -240,6 +300,8 @@ and at most one extra false alarm.
 - **Thresholds fitted on the same pairs they are measured on.** There is no separate validation set.
   In real runs, 61 % of Jev's decisions on write requests fell in the uncertain band and went to the
   slow path, versus 13 % of the calibration pairs.
+- **Real-run labels.** One labeller, not blind: each label was decided with the label from the labeller's own
+  criteria in view (`propuesta` next to each `etiqueta`).
 - **Origin of the calibration pairs and labels.** The 100 pairs and their labels were written by
   Claude, a model of the same family as Haiku and Sonnet (`calibration/README.md`,
   `calibration/etiquetas.yaml`). One person then labelled all 100 blind, without AI and without seeing

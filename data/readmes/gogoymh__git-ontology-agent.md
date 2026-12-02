@@ -236,6 +236,7 @@ A three-way merge, claim by claim, between the base, `main` and the request bran
 1. A claim changed on one side only, or to the same value on both sides, is taken as is.
 2. A claim changed differently on both sides is settled by the type rules (②).
 3. Only one case has no rule: two independent requests change the same Assumption or Decision differently. A `noul` then asks *"does the later request change the intent of the earlier one?"* At `≥ 0.7` the later value wins; otherwise both are kept and the final answer asks you.
+4. Your reply settles it. A neutral `choice` (`k1` neither, `k2` the earlier value, `k3` the later one) reads the reply, whether it names a value, a mark in it or its place ("Daegu", "B로 가자", "2번으로", "the second one"); at `≥ 0.8` the picked value is confirmed on a new `req/<n>` branch (`Chooses: trip.city`), only the claims built on it are marked `invalid` and redone, and the branch merges into `main`. Below that it asks again; a reply that picks neither is a new request.
 
 A branch is not merged while any of its claims is still `invalid` (it waits for the redo), and a cancelled branch is never merged. Thresholds live in `policy.yaml`, versioned in the same repository.
 
@@ -295,7 +296,7 @@ With nothing left to merge, there is no final answer: the second interim is the 
 ## Quick start
 
 ```bash
-git clone https://github.com/gogoymh/git-ontology-agent && cd git-ontology-agent && pip install -e .
+git clone https://github.com/gogoymh/git-ontology-agent && cd git-ontology-agent && python3 -m goa install   # puts `goa` on PATH, no pip
 goa demo                                      # the budget example above, offline
 goa demo --mock                               # same, through simulated Anthropic + Typesafe APIs
 goa demo --delay 0                            # no pauses between turns (default 0.8s on a terminal)
@@ -303,6 +304,7 @@ goa login claude                              # sign in with your Claude plan (o
 goa                                           # the terminal UI: talk to it while it works
 goa ask "Plan my Busan business trip next week"   # one shot for scripts; --json for JSON lines
 goa log                                       # the conversation as a git graph
+goa state                                     # inspect ontology claims, branches, and policy
 ```
 
 The engine is Python 3.9+ with zero dependencies, standard library only. Answers follow your system language (`--lang ko`, `--lang en`, ...). As a library: `Agent(".goa", llm=..., decision=...)` with `submit()`, `tick()` and `run()`; add skills by subclassing `goa.skills.Skill`.
@@ -337,10 +339,10 @@ R2 › Oh, keep the budget under 500,000 won
 - **The prompt never locks.** A message sent mid-task gets in between two work steps, and every open `req/<n>` shows its latest commit live.
 - **It reads like a chat.** Interim answers are amber `◐`, final answers green `●`, and each names the commit it was written from.
 - **Connect once.** The first run lists your sign-ins and API keys; pick one with ↑↓ and enter and it is remembered. `/connect` switches later, `/log` shows the git graph.
-- **Picks up where you left off.** A restart replays the last 50 turns from git and fills ↑↓ with your past messages; `/history [N]` loads older ones.
-- **No surprises.** Without Node.js 22+ or a built UI, `goa` falls back to the plain-text `goa chat`. From a clone, `goa ui` builds it once (`npm --prefix ui install`). The UI logs to `GOA_UI_LOG` (default `<tmp>/goa-ui.log`).
+- **Picks up where you left off.** A restart replays the last 50 turns from git and fills ↑↓ with your past messages; `/history [N]` loads older ones. A question GOA asked that you have not answered yet stays pinned above the prompt, which says your next message answers it.
+- **No surprises.** Without Node.js 22+ or a built UI, `goa` falls back to the plain-text `goa chat`, which opens with any question you have not answered yet; `goa ask` says in one line when it takes your message as that reply, and both say so when they ask back and leave the question waiting. From a clone, `goa ui` builds it once (`npm --prefix ui install`). The UI logs to `GOA_UI_LOG` (default `<tmp>/goa-ui.log`).
 
-Other front ends can drive the same engine: `goa serve` reads `{"type": "submit", "text": "..."}` lines on stdin and writes `ready`, `history`, `user`, `answer`, `step`, `tasks` and `error` events (`{"type": "history", "limit": N}` pages back) as JSON lines, with logs on stderr.
+Other front ends can drive the same engine: `goa serve` reads `{"type": "submit", "text": "..."}` lines on stdin and writes `ready`, `history`, `user`, `answer`, `step`, `tasks`, `state` and `error` events (`{"type": "history", "limit": N}` pages back; `{"type": "state", "ref": "main"}` inspects claims) as JSON lines, with logs on stderr. While a clarifying question waits for a reply, also after a restart, `ready` and `tasks` carry it as `pending` (`{"n": 2, "question": "..."}`, otherwise `null`). When `goa serve` stops, at end of input or on `{"type": "quit"}`, its last line is `{"type": "done", "pending": ...}`, so a front end knows whether its next message answers a question left waiting without remembering the last `tasks`. `goa ask --json` writes the same events and ends on `{"type": "done", "pending": ...}` too. If three steps fail in a row once the input has ended, `goa serve` gives up: its last line is an `error` event instead of `done` and the exit code is 1, as when `goa ask --json` fails. The requests it left open stay on their `req/<n>` branches, and the next start goes on with them. A message that fails, for example when `claude` is not installed, ends `goa serve` the same way at end of input, after the rest of the work is done, unless the same message was sent again and applied. `{"type": "quit"}` stops now and still ends on `done` with exit code 0. A request that fails after its "started" answer is closed as `cancelled/req/<n>` with one commit that names the error, an answer on `answers` says it could not start, and `main` is untouched, so sending it again starts over as `req/<n+1>`. A `req/<n>` left by a process that stopped before opening its request is closed the same way at the next start.
 
 ## MCP
 
@@ -357,10 +359,27 @@ After installing GOA, register `goa mcp` as a local stdio server in your MCP cli
 }
 ```
 
-- `goa_ask` takes `{"messages": ["Plan my Busan business trip next week", "Keep the budget under 500,000 won"]}` and returns interim and final answers with Git source and answer commits. All messages are submitted in order before the engine runs the work. If `needs_clarification` is true, send the reply in the next call on the same connection.
+- `goa_ask` takes `{"messages": ["Plan my Busan business trip next week", "Keep the budget under 500,000 won"]}` and returns interim and final answers with Git source and answer commits. All messages are submitted in order before the engine runs the work. If `needs_clarification` is true, send the reply in the next call; the question waits in git, so a restarted server still takes it as the reply.
 - `goa_history` takes `{}` for recent turns. Set `limit` to change the page size and pass `next_before` from the result as `before` to read an older page.
 
 The example uses the offline demo skills. Choose `--llm auto --decision auto` to use your [configured provider](#providers). Use one running server per conversation repository. Omit `--repo` for a temporary conversation that is removed on normal shutdown.
+
+## Tool-use benchmarks (MultiVerse)
+
+`goa bench` serves GOA as an OpenAI-compatible model, so tool-use benchmarks such as Google DeepMind's [MultiVerse](https://github.com/google-deepmind/MultiVerse) can run against it. MultiVerse runs its own tool loop and calls a self-served model at `127.0.0.1:8777`, which is where `goa bench` listens. An upstream model with Chat Completions tool calling picks the tools. Each new user turn goes to a GOA agent first. The agent records the turn on git (`req/<n>`, `cancelled/req/<n>`) and judges how it relates to earlier turns (k1–k5). That routing reaches the upstream model as a short *GOA ledger* system message: the latest correction wins, and a cancelled request is never acted on.
+
+```bash
+# 1. In the MultiVerse checkout: register GOA as a model
+python3 -m goa bench --print-config > multiverse/model_registry/configs/goa.json
+
+# 2. Serve it (any OpenAI-compatible upstream: openai, xai, meta, openrouter, or --upstream URL --model M)
+python3 -m goa bench --llm openrouter:z-ai/glm-5.2 --repo ./bench-runs
+
+# 3. Evaluate (multi-turn settings exercise the routing)
+uv run multiverse eval --eval_name goa-debug --agent_model goa --settings ST --limit 1
+```
+
+`--repo` keeps one git repository per episode, so `goa log --repo bench-runs/<id>` and `goa state --repo bench-runs/<id>` show how GOA read each turn. `--decision` picks the model that routes the turns. The default is `local`, which makes no call. Requests with `stream: true` get server-sent events.
 
 ## Providers
 
@@ -405,7 +424,10 @@ Every backend returns the same typed answer (`choice` + `confidence` + `probabil
 
 ```bash
 python -m unittest discover -s tests -t . -q    # no network
-npm --prefix ui install && npm --prefix ui test # the UI, against a scripted and a real engine
+python scripts/test_timing.py                   # same tests; fails a module over 30 s, over its CPU budget, or with none
+sh .preconquer/merge-check.sh                   # what Preconquer runs before it merges a mission (150 s a module)
+npm --prefix ui install && npm --prefix ui test # the UI against a scripted engine, no Python
+npm --prefix ui run test:e2e                    # the UI against the real Python engine
 GOA_LOG=debug goa demo                          # English logs for every step
 ```
 

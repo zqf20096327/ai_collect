@@ -29,6 +29,18 @@ https://github.com/user-attachments/assets/ff599cbc-fbd9-4c8f-801d-fd2e52ccb0c6
 
 > **Status:** early prototype. Expect rough edges and breaking changes.
 
+## Try it in 30 seconds
+
+```sh
+brew install --cask kernel-hunter/tap/mudroom   # Mac, Apple silicon
+mudroom setup                                   # once: VM runtime, agent image, sign-in
+mudroom run ~/code/myapp -- claude              # the agent works on a clone, in a VM
+mudroom review last                             # pick files or hunks, press x to apply
+```
+
+Your project isn't touched until you apply, and `mudroom undo last` takes it
+back. Linux, Windows and other install options are under [Install](#install).
+
 ## Install
 
 The Mac app and CLI run on Apple-silicon Macs with macOS 26 or later. On
@@ -118,7 +130,7 @@ installed. Keep the files together and put the folder on your PATH (copying
 `mudroom.exe` alone won't run without Swift installed). In PowerShell:
 
 ```powershell
-$v = '0.7.0'; $arch = 'x86_64'          # or 'arm64'
+$v = '0.7.1'; $arch = 'x86_64'          # or 'arm64'
 $name = "mudroom-$v-windows-$arch"
 Invoke-WebRequest "https://github.com/Kernel-Hunter/mudroom/releases/download/v$v/$name.zip" -OutFile "$env:TEMP\$name.zip"
 Get-FileHash "$env:TEMP\$name.zip"     # compare with $name.zip.sha256 on the release page
@@ -658,6 +670,7 @@ mudroom run ~/code/myapp -- claude --dangerously-skip-permissions
 # Review.
 mudroom review last             # terminal review: space toggles, enter shows the diff or hunks, x applies
 mudroom diff last --stat
+mudroom diff last --json        # one JSON object per path, for scripts and CI
 mudroom diff last
 mudroom network log last        # what the VM connected to, and what was blocked
 
@@ -680,7 +693,7 @@ mudroom exclude list
 mudroom exclude add secrets/
 
 # Housekeeping.
-mudroom list
+mudroom list                    # add --json for one JSON object per session
 mudroom stop <session>          # stops a sandbox left running (e.g. mudroom was killed)
 mudroom discard <session>       # deletes the session's clones, never the project
 
@@ -1250,6 +1263,17 @@ skips them by default for the same reason. Check them before applying with
 `--include-git` if the project has files on the exclude list that git
 tracks: the agent's repository sees those files as deleted (see [Keep files
 out of the sandbox](#keep-files-out-of-the-sandbox)).
+
+`--json` prints one object per line instead, for scripts and CI:
+
+```json
+{"after":{"mode":420,"sha256":"9f2c…","size":4,"type":"file"},"before":{"type":"absent"},"kind":"added","path":"src/new.swift"}
+```
+
+`kind` is one of the letters' names (`added`, `modified`, `deleted`,
+`mode-changed`, `symlink-changed`, `type-changed`, `unreadable`). Paths on the
+exclude list come as `"kind":"excluded"`, and `risk`, `note` or `setuid`
+appear where the text output would mark the line.
 
 Some lines get a marker:
 

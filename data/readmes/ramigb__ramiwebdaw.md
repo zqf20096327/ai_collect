@@ -6,7 +6,7 @@
 
 Hip hop and electronic music. Open source. Made with love (and a lot of agents).
 
-**[Website](https://ramigb.github.io/ramiwebdaw/)** · [Try the beat sketch](https://ramigb.github.io/ramiwebdaw/#toy) · **[Pandora: write your own effects](docs/pandora.md)**
+**[Website](https://ramigb.github.io/ramiwebdaw/)** · [Try the beat sketch](https://ramigb.github.io/ramiwebdaw/#toy) · **[Pandora: write your own effects](docs/pandora.md)** · **[Machine Hearing: ears for every agent](docs/hearing.md)** · [Videos](#videos)
 
 <img src="docs/screenshots/01-arrangement.png" alt="The playlist: drums, keys, bass and pad clips under a section and an energy curve" width="100%">
 
@@ -15,7 +15,7 @@ Hip hop and electronic music. Open source. Made with love (and a lot of agents).
 > [!WARNING]
 > **This is an experimental project.** It has not been tested much on different machines or with different audio setups (sound cards, drivers, plugins, MIDI gear). It may crash, sound wrong, or lose work. A lot of things will change, including the project file format. Keep backups, and keep your volume low when you try something new.
 
-> **Status: early (0.1.0).** It targets Windows first (with a community macOS build). **Download it from [Releases](https://github.com/ramigb/ramiwebdaw/releases)** (Windows installer, Mac for Apple Silicon), or build it yourself (see [Run it](#run-it-from-source)). Expect rough edges. See [Known limits](#known-limits).
+> **Status: early (0.1.3).** It targets Windows first (with a community macOS build). **Download it from [Releases](https://github.com/ramigb/ramiwebdaw/releases)** (Windows installer, Mac for Apple Silicon), or build it yourself (see [Run it](#run-it-from-source)). Expect rough edges. See [Known limits](#known-limits).
 >
 > "RamiWebDAW" is a working name.
 
@@ -36,6 +36,12 @@ Most DAWs make you choose: keep this version, or try that one. RamiWebDAW never 
 - **Branch like code.** Try a wild idea on a branch, then switch back or merge it in.
 - **Write your own effects.** [Pandora](#pandora-write-your-own-effects) is a tiny language built into the mixer. Type a few lines, hear them while the song plays, and every `param` becomes a knob.
 - **Bring an agent, or don't.** Every button you press is also a tool an AI agent can call. Same commands, same undo, nothing hidden.
+
+## Videos
+
+[<img src="https://img.youtube.com/vi/oDLHsCQdwc4/hqdefault.jpg" alt="Watch: RamiWebDAW MIDI agentic workflow example" width="480">](https://www.youtube.com/watch?v=oDLHsCQdwc4)
+
+**MIDI in, remix out.** An agent (Claude Sonnet) reads a MIDI file and remixes it into a song.
 
 ## Pandora: write your own effects
 
@@ -60,6 +66,19 @@ fn process(in_l, in_r) {
 - It is part of the project, so it has undo, branches, history and multiplayer sync like everything else.
 
 The full guide and language reference (written for humans and LLMs) is in [docs/pandora.md](docs/pandora.md).
+
+## Machine Hearing: calibrated ears for every agent
+
+Most AI music tools edit MIDI and mixer knobs blind. RamiWebDAW gives **every** model — Claude, Codex, OpenAI, Gemini, local models, and any MCP client — a perceptually calibrated ear via `hear` (plus optional raw stereo WAV snippets via `listen` for audio-input models).
+
+- **Ground truth + human JNDs.** A single read-only offline pass taps every track stem, return bus, pre-master, and post-master, then scales every measurement against published human just-noticeable differences (`imperceptible`, `borderline`, `clear`, `obvious`) so agents never chase changes nobody can hear.
+- **Seven perceptual domains in one call:** Gammatone P-center microtiming vs. grid & swing (plus cross-track flams), ISO 532-2 / 38-ERB loudness & limiter pumping, exact partial-loudness masking with track/reverb culprits, low-mid mud (150–500 Hz) & harshness (2–6 kHz), per-note tuning & unison beating, stereo & `< 150 Hz` mono phase compatibility, and clipping/DC/click detection.
+- **Closed-loop before/after diffs.** Passing `compare_moment` or `compare_branch` loudness-matches before vs. after (removing the "louder wins" bias), reports exact per-track deltas, and flags collateral regressions (newly buried tracks, added pumping, or clipping).
+- **Hearing, not taste.** `hear` reports what is *audible*, never what is "wrong" — a laid-back snare pocket or warm low-mid weight stays your call.
+- **Thresholds from published studies, not yet checked on our sounds.** The timing threshold is provisional until enough people have taken the blind listening test; a blind LLM eval harness (`evals/hearing-abx.mjs`) is ready too.
+- **Help us test 🎧** Take the [late-snare listening test](https://ramigb.github.io/ramiwebdaw/listening-test/) in your browser (headphones, ~2 minutes) and send us your results. Every result makes the agents' ears more accurate.
+
+The full psychoacoustic guide, JND tables, and agent playbook are in [docs/hearing.md](docs/hearing.md).
 
 ## A quick tour
 
@@ -100,7 +119,7 @@ RamiWebDAW was built on one rule: **anything you can do, an agent can do, and th
 - **Bring your own brain.** The built-in chat works with your own key for Anthropic, OpenAI, Google, OpenRouter or a local OpenAI-compatible server. It can also run your own Claude Code or Codex through the app's MCP server.
 - **Or drive it from outside.** Point Claude (or any MCP client) at `rdaw-headless --mcp-stdio` and make beats by just talking. A friend of the project who is neither a programmer nor a musician makes beats this way.
 - **Agents can read your MIDI files.** Drop .mid files in a library folder and ask the agent to recreate or borrow a part: `read_midi_file` hands it the notes without importing anything.
-- **Agents can listen.** Tools like `render_and_analyze` let an agent render a bar and measure it (loudness, peaks, onsets and more) instead of guessing.
+- **Agents can hear.** `hear` runs a single-pass, human-JND perceptual audit (timing, masking, mud, tuning, stereo/phase, artifacts, and loudness-matched before/after diffs) for every model, and `listen` gives audio-input models a short stereo WAV snippet. See [docs/hearing.md](docs/hearing.md).
 - **Built by agents, too.** Most of this code was written by AI coding agents (Claude Code, Devin, Gemini, Codex), each on its own branch with a handoff note, with Claude reviewing before anything lands on `main`. The rules are in [AGENTS.md](AGENTS.md).
 
 ## Everything else it does

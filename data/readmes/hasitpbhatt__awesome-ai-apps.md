@@ -9,7 +9,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/hasitpbhatt/awesome-ai-apps?style=for-the-badge&logo=git&logoColor=white&color=0EA5E9">
 </p>
 
-**Total: 155 AI apps across 11 categories**
+**Total: 159 AI apps across 11 categories**
 
 ## Contents
 
@@ -63,6 +63,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Qodo](https://www.qodo.ai/)**: AI platform for test generation, code review, and PR quality.
 - **[Replit Agent](https://replit.com/ai)**: Browser-based AI platform that builds and deploys apps from prompts.
 - **[Roo Code](https://roocode.com/)**: Open-source VS Code agent with role-based modes (Code, Architect, Debug).
+- **[Sandscale](https://sandscale.dev/)**: Hosted Firecracker microVM sandboxes where AI coding agents run code, reachable over a remote MCP server with per-tool policies and an audit log.
 - **[v0](https://v0.dev/)**: Generative UI tool that turns prompts into production-ready React/Next.js code.
 - **[Windsurf](https://windsurf.com/)**: Agentic IDE with Cascade for planning and executing multi-step changes.
 - **[YYLO](https://github.com/yylo-dev/yylo)**: Open-source command-line orchestrator for coding agents with typed task, validation, merge, and release-readiness boundaries.
@@ -142,6 +143,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[OpusClip](https://www.opus.pro/)**: Extracts viral short clips from long-form videos.
 - **[Pika](https://pika.art/)**: Idea-to-video platform with viral effects and quick edits.
 - **[Runway](https://runwayml.com/)**: AI video generation and editing with inpainting and motion tracking.
+- **[Seedance AI Video Generator](https://www.seeddance.io/)**: Browser-based AI video generator that runs Seedance 2.5 and other video models, with a free first clip and no login.
 - **[shortshort](https://www.shortshort.io/)**: Turns one long talk, podcast, or course into vertical 9:16 shorts with word-by-word captions.
 - **[Sora](https://sora.com/)**: OpenAI's text-to-video model for high-quality, realistic clips.
 - **[Synthesia](https://www.synthesia.io/)**: AI avatars that present videos from text in 120+ languages.
@@ -175,12 +177,14 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Gamma](https://gamma.app/)**: Turns prompts into polished presentations, documents, and webpages.
 - **[Heptabase](https://heptabase.com/)**: Visual knowledge management with AI-assisted linking.
 - **[JobEmerge](https://www.jobemerge.work)**: AI career copilot for job-fit analysis, 19-language resume translation, Markdown resume editing, and application tracking.
+- **[Kite](https://kite.new/)**: Design tool where AI agents (Claude, ChatGPT, Cursor, Codex) connect through a hosted MCP server and draw editable UI layers on the canvas your team edits.
 - **[Krisp](https://krisp.ai/)**: AI noise cancellation and voice clarity for calls.
 - **[Mem](https://mem.ai/)**: Notes workspace that auto-organizes and surfaces related information.
 - **[NotebookLM](https://notebooklm.google.com)**: Google's research assistant that answers questions from your sources.
 - **[Notion AI](https://www.notion.so/product/ai)**: AI-powered workspace for notes, docs, wikis, and databases.
 - **[Obsidian](https://obsidian.md/)**: Local-first knowledge base of linked notes with AI plugins.
 - **[Otter.ai](https://otter.ai/)**: Records, transcribes, and summarizes meetings with action items.
+- **[QuestionPunk](https://www.questionpunk.com/)**: Surveys and AI-moderated voice and chat interviews that ask follow-up questions.
 - **[Reclaim.ai](https://reclaim.ai/)**: AI scheduling that optimizes your calendar around tasks.
 - **[SaneBox](https://www.sanebox.com/)**: AI email filtering that prioritizes your inbox automatically.
 - **[Shortwave](https://www.shortwave.com/)**: AI email client that triages and drafts your inbox.

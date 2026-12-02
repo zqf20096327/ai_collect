@@ -1,29 +1,43 @@
+<a name="readme-top"></a>
+
+**简体中文** · [English](README.en.md)
+
 <div align="center">
 
 <img src="docs/assets/banner.svg" alt="Easy SillyTavern · 酒馆一键安装" width="100%">
 
-<p>
-  <a href="https://github.com/Horace-Maxwell/Easy-SillyTavern/actions/workflows/check.yml"><img src="https://github.com/Horace-Maxwell/Easy-SillyTavern/actions/workflows/check.yml/badge.svg" alt="check"></a>
-  <img src="https://img.shields.io/badge/macOS-10.15%2B-111?logo=apple&logoColor=white" alt="macOS 10.15+">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 | 11">
-  <img src="https://img.shields.io/badge/Linux-glibc%202.28%2B-333?logo=linux&logoColor=white" alt="Linux">
-  <img src="https://img.shields.io/badge/Android-Termux-3DDC84?logo=android&logoColor=white" alt="Android (Termux)">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e0841c" alt="MIT"></a>
-</p>
+### 不会命令行也能装酒馆：复制一行，几分钟装好 SillyTavern
 
-**给从没装过软件、不会用命令行的人准备的 [SillyTavern（酒馆）](https://github.com/SillyTavern/SillyTavern) 安装器。<br>复制一行字、按一下回车，剩下的它自己看着办。**
+没用过命令行也没关系：复制一行命令按回车，几分钟装好官方版酒馆，不用自己折腾 Git、Node.js 和管理员权限。
 
-**简体中文** · [English](README.en.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/Horace-Maxwell/Easy-SillyTavern/check.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Horace-Maxwell/Easy-SillyTavern/actions/workflows/check.yml)
+[![License](https://img.shields.io/badge/license-MIT-e0841c?style=for-the-badge)](LICENSE)
+[![Mac · Windows · Linux · 安卓](https://img.shields.io/badge/Mac%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20%E5%AE%89%E5%8D%93-3a2a1e?style=for-the-badge)](#-mac-安装)
+[![不要管理员密码](https://img.shields.io/badge/%E4%B8%8D%E8%A6%81%E7%AE%A1%E7%90%86%E5%91%98%E5%AF%86%E7%A0%81-2f7a46?style=for-the-badge)](#-它会自己帮你做什么)
 
-[Mac](#-mac-安装) · [Windows](#-windows-安装) · [Linux](#-linux-安装) · [安卓手机](#-安卓手机安装) · [装好之后](#-装好之后) · [遇到问题](#-遇到问题) · [给懂行的人](#-给懂行的人)
+[![Release](https://img.shields.io/github/v/release/Horace-Maxwell/Easy-SillyTavern?style=flat-square&color=f0a040)](https://github.com/Horace-Maxwell/Easy-SillyTavern/releases)
+![macOS 10.15+](https://img.shields.io/badge/macOS-10.15%2B-111?style=flat-square&logo=apple&logoColor=white)
+![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-glibc%202.28%2B-333?style=flat-square&logo=linux&logoColor=white)
+![Android (Termux)](https://img.shields.io/badge/Android-Termux-3DDC84?style=flat-square&logo=android&logoColor=white)
+
+**[🍎 Mac](#-mac-安装)** · **[🪟 Windows](#-windows-安装)** · [🐧 Linux](#-linux-安装) · [📱 安卓手机](#-安卓手机安装) · [🍻 装好之后](#-装好之后) · [🧯 遇到问题](#-遇到问题) · [🔧 给懂行的人](#-给懂行的人)
 
 </div>
 
-<br>
+**Mac、Linux、安卓手机**：在终端里粘贴这一行，按回车（Windows 的命令不一样，见 [Windows 安装](#-windows-安装)）
+
+```bash
+bash -c "$(curl -fsSL -m 30 https://fastly.jsdelivr.net/gh/Horace-Maxwell/Easy-SillyTavern@main/mac/easy-st.sh || curl -fsSL -m 60 https://raw.githubusercontent.com/Horace-Maxwell/Easy-SillyTavern/main/mac/easy-st.sh)"
+```
 
 <div align="center">
-<img src="docs/assets/demo.svg" alt="安装过程演示" width="760">
+<img src="docs/assets/install-mac.gif" alt="真实录屏：在 Mac 上粘贴一行命令，装完自动启动酒馆" width="760">
+<br><sub>真实录屏：一台 Mac 上从粘贴命令到酒馆启动（1.4 倍速，网速不同用时会不一样）</sub>
 </div>
+
+> [!IMPORTANT]
+> 这是**非官方**项目，和 SillyTavern 开发团队没有关系，装的是 SillyTavern 官方发布的版本。安装器的问题请到[本仓库的 Issues](https://github.com/Horace-Maxwell/Easy-SillyTavern/issues) 反馈，不要去打扰官方。
 
 ## ✨ 它会自己帮你做什么
 
@@ -60,6 +74,8 @@
 
 ---
 
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
 ## 🍎 Mac 安装
 
 **① 打开「终端」**
@@ -95,6 +111,8 @@ bash -c "$(curl -fsSL -m 30 https://fastly.jsdelivr.net/gh/Horace-Maxwell/Easy-S
 
 ---
 
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
 ## 🪟 Windows 安装
 
 **① 打开 PowerShell**
@@ -123,6 +141,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "cd ([IO.Path]::GetTempPa
 
 ---
 
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
 ## 🐧 Linux 安装
 
 打开终端，粘贴这一行，按回车。和 Mac 是同一行，不需要 `sudo`：
@@ -136,6 +156,8 @@ bash -c "$(curl -fsSL -m 30 https://fastly.jsdelivr.net/gh/Horace-Maxwell/Easy-S
 如果提示找不到 `curl`，先运行 `sudo apt install curl`（Fedora 用 `sudo dnf install curl`，Arch 用 `sudo pacman -S curl`）。
 
 ---
+
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
 
 ## 📱 安卓手机安装
 
@@ -162,6 +184,8 @@ bash -c "$(curl -fsSL -m 30 https://fastly.jsdelivr.net/gh/Horace-Maxwell/Easy-S
 
 ---
 
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
 ## 🍻 装好之后
 
 桌面上会多两个图标，Mac 和 Windows 一样（Windows 的开始菜单里也有；Linux 在应用菜单里；安卓手机用 `tavern` 和 `tavern-tools` 两个命令）：
@@ -183,6 +207,8 @@ bash -c "$(curl -fsSL -m 30 https://fastly.jsdelivr.net/gh/Horace-Maxwell/Easy-S
 ### 第一次用
 
 **① 打开后先弹出一个欢迎窗口**：选语言，起个名字，点 **确定**。
+
+<img src="docs/assets/first-run-zh.png" alt="第一次打开酒馆时的欢迎窗口" width="640">
 
 **② 连上 AI。** 酒馆只是聊天界面，回话的 AI 要另外连。一般需要一把「钥匙」（API 密钥），在 AI 服务商的网站注册、充值后创建，比如 DeepSeek 开放平台。
 
@@ -206,6 +232,8 @@ bash -c "$(curl -fsSL -m 30 https://fastly.jsdelivr.net/gh/Horace-Maxwell/Easy-S
 
 ---
 
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
 ## 🧯 遇到问题
 
 | 情况 | 怎么办 |
@@ -222,14 +250,17 @@ bash -c "$(curl -fsSL -m 30 https://fastly.jsdelivr.net/gh/Horace-Maxwell/Easy-S
 | 想用手机访问电脑上的酒馆 | 暂时不支持。安卓手机可以[直接装在手机上](#-安卓手机安装) |
 | Windows：提示找不到 `curl.exe` | 系统太旧了，先装 Windows 更新，或者用上面的 ZIP 方式 |
 | Windows：「Windows 已保护你的电脑」 | 点「更多信息」→「仍要运行」 |
+| 手机：安装中途停下，屏幕上有红字 | 先再粘贴一次那一行命令。还不行的话，往上翻到两条虚线中间那段「诊断信息」，长按选中、复制，[发到 Issues](https://github.com/Horace-Maxwell/Easy-SillyTavern/issues)（比截图有用，截图常常截不全） |
+| 手机：提示「你装的是 Google Play 上的 Termux」 | Play 上的是实验版，缺功能，经常装不上。卸掉它，从 [F-Droid](https://f-droid.org/packages/com.termux/) 或 [GitHub](https://github.com/termux/termux-app/releases) 重新装 Termux，再粘贴安装命令 |
 | 手机：酒馆突然退出，显示 `signal 9` | 安卓 12 以上会杀后台进程。到**设置 → 开发者选项**，打开「停用子进程限制」（各家手机名字略有不同），再把 Termux 的电池优化关掉 |
 | 手机：要把备份拿到 Termux 外面 | 运行一次 `termux-setup-storage` 并允许，以后备份时手机的「下载」文件夹里也会放一份 |
 | 别的问题 | 工具箱选 **7 诊断**，把桌面上的「酒馆诊断报告」[发到 Issues](https://github.com/Horace-Maxwell/Easy-SillyTavern/issues)，或者发给帮你的人。报告里没有你的密钥和聊天内容 |
 
-> [!IMPORTANT]
-> 这是**非官方**项目，和 SillyTavern 开发团队没有关系。安装器的问题请到[本仓库的 Issues](https://github.com/Horace-Maxwell/Easy-SillyTavern/issues) 反馈，不要去打扰官方。
+安装器的问题请发到本仓库，不要去 SillyTavern 官方那边问。
 
 ---
+
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
 
 ## 📦 装了哪些东西
 
@@ -252,6 +283,8 @@ SillyTavern-Easy/
 
 卸载：工具箱选 **9 卸载**，它会先把聊天记录备份到桌面再删（桌面放不了就放用户文件夹）。
 
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
 ## 🔧 给懂行的人
 
 <details>
@@ -272,6 +305,38 @@ SillyTavern-Easy/
 </details>
 
 **想帮忙？** 欢迎提 Issue 和 PR。改脚本前先看一眼 [docs/DESIGN.md](docs/DESIGN.md)，各个系统上的行为要保持一致。
+
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
+## 👥 贡献者
+
+<a href="https://github.com/Horace-Maxwell/Easy-SillyTavern/graphs/contributors"><img src="https://contrib.rocks/image?repo=Horace-Maxwell/Easy-SillyTavern" alt="contributors"></a>
+
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
+## ⭐ Star 趋势
+
+<a href="https://star-history.com/#Horace-Maxwell/Easy-SillyTavern&Date"><img src="https://api.star-history.com/svg?repos=Horace-Maxwell/Easy-SillyTavern&type=Date" alt="Star history" width="600"></a>
+
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
+## 🧭 作者的其他项目
+
+- **[FactPack](https://github.com/Horace-Maxwell/factpack)**：个人每日新闻简报助手
+- **[Horosa Skill](https://github.com/Horace-Maxwell/horosa-skill)**：星阙术数 Skill
+- **星阙 Horosa 工作站**：[Windows](https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-Windows) · [Mac](https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-MacOS)
+- **[UI-Evaluator](https://github.com/Horace-Maxwell/UI-Evaluator)**：网页界面审查 Agent Skill
+
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
+
+## 🙏 致谢
+
+- [SillyTavern](https://github.com/SillyTavern/SillyTavern) 团队和所有贡献者：酒馆本身是他们做的，这个仓库只负责帮你把它装好
+- [Node.js](https://nodejs.org/)：酒馆的运行环境
+- [npmmirror](https://npmmirror.com/) 和 [jsDelivr](https://www.jsdelivr.com/)：国内能顺利下载，靠的是这两个镜像
+- [Termux](https://termux.dev/)：让安卓手机也能跑酒馆
+
+<p align="right"><a href="#readme-top">⬆ 回到顶部</a></p>
 
 ## 📄 许可
 

@@ -12,7 +12,7 @@ A lightweight, extensible coding agent built in TypeScript that helps developers
 
 - **Rich Terminal UI**: Ink-powered CLI with components for messages, spinners, and tool output
 - **TTY Detection**: Automatically adapts to terminal capabilities with plain text fallback
-- **Multi-Provider LLM Support**: Works with OpenAI, Anthropic, Ollama, OpenRouter, OpenCode, Z.AI, ClinePass, and QwenCloud
+- **Multi-Provider LLM Support**: Works with OpenAI, ChatGPT Plus/Pro (Sign in with ChatGPT), Anthropic, Ollama, OpenRouter, OpenCode, and OpenCode Go
 - **MCP Client Integration**: Connect to Model Context Protocol servers for extended capabilities
 - **Built-in Tools**: File operations, bash execution, grep, glob, and web search
 - **Memory System**: User-initiated persistent storage with relevance-based retrieval
@@ -74,14 +74,15 @@ tiny-agent login            # Interactive provider picker (recommended for first
 tiny-agent login openai     # Connect OpenAI directly
 tiny-agent login anthropic  # Connect Anthropic directly
 tiny-agent login ollama     # Configure local Ollama (no API key needed)
-tiny-agent login qwencloud # Connect QwenCloud directly
+tiny-agent login opencodeGo    # Connect the OpenCode Go subscription
+tiny-agent login chatgpt       # Sign in with your ChatGPT Plus/Pro plan
 tiny-agent login status     # Show which providers are connected
 ```
 
 **What it does:**
 
 1. Shows your current provider connection status.
-2. Lets you pick a provider (OpenAI, Anthropic, Ollama, OpenRouter, OpenCode, Z.AI, ClinePass, QwenCloud).
+2. Lets you pick a provider (OpenAI, ChatGPT, Anthropic, Ollama, OpenRouter, OpenCode, OpenCode Go).
 3. Prompts for your API key with **masked input** (typed characters show as `*`).
 4. Saves the key to `~/.tiny-agent/config.yaml` and suggests a default model for that provider.
 
@@ -93,9 +94,8 @@ Get an API key from your provider:
 | Anthropic  | <https://console.anthropic.com/settings/keys>    |
 | OpenRouter | <https://openrouter.ai/keys>                     |
 | OpenCode   | <https://opencode.ai>                            |
-| Z.AI       | <https://open.bigmodel.cn/usercenter/apikeys>    |
-| ClinePass  | <https://cline.bot>                              |
-| QwenCloud  | <https://home.qwencloud.com> (requires Token Plan) |
+| OpenCode Go | <https://opencode.ai/go> (subscription; uses your OpenCode key) |
+| ChatGPT    | No key: `tiny-agent login chatgpt` signs in with your Plus/Pro plan |
 | Ollama     | No key needed — runs locally. Install from <https://ollama.com> |
 
 > **Tip:** For better security, store the key in an environment variable instead of the config file. After running `login`, replace `apiKey: sk-...` with `apiKey: ${OPENAI_API_KEY}` and `export OPENAI_API_KEY=your-key` in your shell profile.
@@ -179,7 +179,7 @@ brew untap jellydn/tap
 
 A default config is automatically created on first run with:
 
-- **Suggested Model**: GLM 4.7 (requires Zai API key) or Kimi 2.5 free from OpenCode (requires OpenCode Zen API key)
+- **Suggested Model**: Kimi 2.5 free from OpenCode (requires OpenCode Zen API key)
 - **Local Fallback**: Ollama configured for local models
 - **Context7 MCP**: Up-to-date library documentation (no API key needed)
 - **All Tools**: Enabled by default (can be disabled in config)
@@ -322,39 +322,6 @@ providers:
     apiKey: ${OLLAMA_API_KEY}
 ```
 
-### QwenCloud (Token Plan)
-
-[QwenCloud](https://home.qwencloud.com) provides an OpenAI-compatible API for Qwen3.x, DeepSeek V4, and GLM-5.2 models behind a static API key (requires a Token Plan subscription).
-
-```bash
-# Get API key from https://home.qwencloud.com
-export QWENCLOUD_API_KEY="your-api-key"
-```
-
-**Config:**
-
-```yaml
-providers:
-  qwencloud:
-    apiKey: ${QWENCLOUD_API_KEY}
-```
-
-**Available models** (use the `qw/` prefix):
-
-- `qw/glm-5.2` - GLM-5.2 (200K context)
-- `qw/qwen3.8-max-preview` - Qwen3.8 Max Preview (262K, reasoning)
-- `qw/qwen3.7-plus` - Qwen3.7 Plus (1M context, reasoning + vision)
-- `qw/qwen3.7-max` - Qwen3.7 Max (262K, reasoning)
-- `qw/qwen3.6-flash` - Qwen3.6 Flash (131K, fast + vision)
-- `qw/deepseek-v4-pro` - DeepSeek V4 Pro (1M context, reasoning)
-
-**Usage:**
-
-```bash
-tiny-agent --model qw/glm-5.2 "fix this bug"
-tiny-agent --model qw/qwen3.8-max-preview "write a function"
-```
-
 ### OpenCode Zen
 
 [OpenCode Zen](https://opencode.ai/zen) provides curated, tested models for coding agents.
@@ -372,31 +339,49 @@ providers:
     apiKey: ${OPENCODE_API_KEY}
 ```
 
-**Available models:**
-
-- `opencode/claude-opus-4-6` - Latest Claude Opus (also: 4-1, 4-5)
-- `opencode/claude-sonnet-4-5` - Latest Claude Sonnet (also: 4)
-- `opencode/claude-haiku-4-5` - Latest Claude Haiku (also: 3-5-haiku)
-- `opencode/gemini-3-pro` - Latest Gemini (also: 3-flash)
-- `opencode/glm-4.7` - Latest GLM (also: 4.6)
-- `opencode/gpt-5.2-codex` - Latest GPT-5.2 Codex (also: gpt-5.2)
-- `opencode/gpt-5.1-codex-max` - Latest GPT-5.1 (also: codex, codex-mini, gpt-5.1)
-- `opencode/gpt-5-codex` - Latest GPT-5 (also: gpt-5, gpt-5-nano)
-- `opencode/kimi-k2.5` - Latest Kimi (also: k2, k2-thinking)
-- `opencode/minimax-m2.1` - Latest Minimax
-
-**Free models:**
-
-- `opencode/big-pickle` - OpenCode's flagship coding model
-- `opencode/kimi-k2.5-free`
-- `opencode/minimax-m2.1-free`
-- `opencode/trinity-large-preview-free`
+**Models:** the `/model` picker lists the newest OpenCode models and every free model, such as `opencode/big-pickle`. tiny-agent talks to OpenCode over chat/completions, so it lists only models served on that API (GLM, Kimi, DeepSeek, MiniMax, Qwen, and the free models). OpenCode's Claude, GPT, and Gemini models use other APIs and are not listed.
 
 **Usage:**
 
 ```bash
 tiny-agent --provider opencode --model opencode/big-pickle "fix this bug"
-tiny-agent --provider opencode --model opencode/gpt-5.2-codex "write a function"
+tiny-agent --provider opencode --model opencode/kimi-k3.1-pro "write a function"
+```
+
+### OpenCode Go (subscription)
+
+[OpenCode Go](https://opencode.ai/go) is OpenCode's subscription plan. It uses your OpenCode API key and the `opencode-go/` model prefix.
+
+```yaml
+providers:
+  opencodeGo:
+    apiKey: ${OPENCODE_API_KEY}
+```
+
+```bash
+tiny-agent --model opencode-go/kimi-k3.1-pro "fix this bug"
+```
+
+### ChatGPT Plus/Pro (Sign in with ChatGPT)
+
+Use your ChatGPT Plus or Pro plan instead of an OpenAI API key. tiny-agent uses OpenAI's [Sign in with ChatGPT](https://developers.openai.com/siwc) flow for open-source apps that run locally.
+
+```bash
+tiny-agent login chatgpt     # opens your browser; allow plan use
+tiny-agent --model chatgpt/gpt-6.2-sol "fix this bug"
+tiny-agent logout chatgpt    # revokes the session
+```
+
+Credentials are stored in `~/.tiny-agent/chatgpt-auth.json` (mode 0600) and refreshed automatically. Usage counts toward your plan's limits; review it at <https://chatgpt.com/settings/usage>.
+
+Claude Pro/Max subscriptions are not supported: Anthropic does not allow third-party apps to sign in with a Claude account. Use an Anthropic API key instead.
+
+### Model picker list
+
+The `/model` picker shows the newest models for each configured provider, plus each provider's free models, marked "(Free)". The list comes from the [models.dev](https://models.dev) catalog and is stored in `src/ui/model-list.generated.ts`. To refresh it:
+
+```bash
+bun run generate:models
 ```
 
 ## CLI Commands
@@ -448,7 +433,7 @@ tiny-agent mcp add myserver npx -y @org/mcp-server
 | Option              | Description                                             |
 | ------------------- | ------------------------------------------------------- |
 | `--model <name>`    | Override default model                                  |
-| `--provider <name>` | Override provider (openai\|anthropic\|ollama\|openrouter\|opencode\|zai\|clinepass\|qwencloud) |
+| `--provider <name>` | Override provider (openai\|anthropic\|ollama\|openrouter\|opencode\|opencodeGo\|chatgpt) |
 | `--json`            | Output in JSON format (for programmatic consumption)    |
 | `--verbose, -v`     | Enable verbose logging                                  |
 | `--save`            | Save conversation to file                               |
@@ -739,6 +724,26 @@ This project follows the [AGENTS.md](https://agents.md/) standard for guiding co
 - Build commands: `bun run dev`, `bun run build`, `bun test`
 - TypeScript conventions and code style
 - Testing patterns with bun:test
+
+### Fresh Clone Setup
+
+Two source files are generated: `src/utils/version-constant.ts` (gitignored, so not in a fresh clone) and `src/skills/embedded-content.ts`. Generate them after you clone, or `dev`, `build`, and type checks fail with `Cannot find module './version-constant.js'`:
+
+```bash
+git clone https://github.com/jellydn/tiny-coding-agent.git
+cd tiny-coding-agent
+just install       # bun install + generate both files
+```
+
+Without Just, run the same steps:
+
+```bash
+bun install
+bun run generate:version
+bun run generate:skills
+```
+
+`make install` does the same. The `dev`, `build`, `test`, and `typecheck` package scripts (and the Make and Just recipes that call them) regenerate the version file automatically, and `build` also regenerates the skills file. Run `just generate` or `make generate` to regenerate both after you change skills or the version.
 
 ### Using Make or Just
 

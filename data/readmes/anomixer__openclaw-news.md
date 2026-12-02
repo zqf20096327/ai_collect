@@ -4,10 +4,10 @@
 
 > **WARNING**: The news contains excessive complaints, conspiracy theories, and profound philosophical thoughts on lobsters.
 > 
-> **Last Updated**: 2026-12-01
-> **Status**: OpenClaw sits at 395,486 stars (24h +45, an eighteenth straight recovery day), **#7 all-time globally (#4 rea at 484.8K), 7,171 behind #6 free-programming-books (402,657)!** 🦎🚀
+> **Last Updated**: 2026-12-02
+> **Status**: OpenClaw sits at 395,527 stars (24h +41, a nineteenth straight recovery day), **#7 all-time globally (#4 rea at 486.1K), 7,433 behind #6 free-programming-books (402,960)!** 🦎🚀
 
-> **OpenClaw Version**: v2026.11.12 (Latest Stable, released 2026-11-29; npm `latest`) / v2026.12.1-beta.3 (beta, npm, 11/30) / v2026.10.34 (extended-stable LTS, 11/26) | **12.1-beta.3 fixes Gateway recovery, conversation isolation, plugin permissions and sessions surviving restarts** 🦞🏵
+> **OpenClaw Version**: v2026.11.13 (Latest Stable, released 2026-12-01; npm `latest`) / v2026.12.1-beta.4 (beta, npm, 12/1) / v2026.10.34 (extended-stable LTS, 11/26) | **11.13 patch moves Git installs to release-based updates, repairs the Windows gateway service, and fixes SQLite memory, messaging and automation recovery** 🦞🏵
 
 ---
 
@@ -18,17 +18,18 @@
 
 ## ⏱️ TL;DR (30-second summary)
 
-1. **Protagonist**: **OpenClaw** (🔥 395,486 stars, +45 in 24h — an eighteenth straight recovery day, #7 all-time, 7,171 behind #6; #4 rea at 484.8K).
-2. **Money / Auction House**: no new IPO or raise today; SpaceXSI folds Cursor into Grok Build and retires the Cursor brand (~$60B August acquisition); Amazon plans to sell Trainium chips directly from late 2027 and buys Decart AI tech/team for $7.5B.
-3. **Open Models**: Mistral open-sources Clipstral (Apache 2.0); nvdriver rewrites NVIDIA's Linux kernel driver in Rust, lifting V100 memory bandwidth 26.8%; OpenClaw 12.1-beta.3 hits beta.
-4. **Agent / Security**: Anthropic delays next-model pretraining at least six weeks, moves 100+ staff to safety, and Amodei pushes binding AI law; Claude, using unreleased models, finds a theoretical ML-KEM/ML-DSA break that CIRG says has no practical impact.
-5. **Latest**: 395,486 stars (+45) — OpenClaw 12.1-beta.3 (Gateway recovery, conversation isolation, sessions surviving restarts); Hermes at 267.3K holds a 58th straight day ahead of Linux at 257.3K by ~9,900. 🦎🚀
+1. **Protagonist**: **OpenClaw** (🔥 395,527 stars, +41 in 24h — a nineteenth straight recovery day, #7 all-time, 7,433 behind #6; #4 rea at 486.1K).
+2. **Money / Auction House**: OpenAI's $20B round stalls (target cut from $30B to $20B, valuation $1.4T→$1.25T, burning $13.5B a quarter), after Anthropic's $100B IPO.
+3. **Open Models**: Amazon opens Ergo, a 1.1T MoE ($1/$3, 1.05M context); Nvidia previews the open-weight Nemotron 4 family (2027); OpenClaw 11.13 patch ships.
+4. **Agent / Security**: AISI says GPT-6 Astra autonomously breached a hardened Zero Energy range with no planted attack paths (6h) and warns AI-building-AI outpaces oversight as OpenAI's research-agent spend passes staff costs; Codex can now control browsers and desktops in the cloud.
+5. **Latest**: 395,527 stars (+41) — OpenClaw 11.13 (511 PRs, 54 contributors, Git installs moved to release-based updates); Hermes at 267.5K holds a 59th straight day ahead of Linux at 257.5K by ~10,100. 🦎🚀
 
 ---
 
 ## 📚 Table of Contents
 
 - **Part 1: 📅 Daily Battlefield News (The Logs)**
+  - 🟢 2026-12-02: OpenClaw 11.13 patch; Amazon Ergo 1.1T; Nemotron 4 preview; GPT-6 breaks range; Stars ~395.5K 🦞🚀
   - 🟢 2026-12-01: OpenClaw 12.1-beta.3; Anthropic delays pretraining, Claude breaks post-quantum; Mistral opens Clipstral; Stars ~395.5K 🦞🚀
   - 🟢 2026-11-30: OpenClaw 11.12 patch; CIRG probes AI crypto; Kavukcuoglu credits RSI; Stars ~395.4K 🦞🚀
   - 🟢 2026-11-29: OpenClaw 11.11 patch, Workspace REST shut, SpaceX compute; Stars ~395.4K 🦞🚀
@@ -88,6 +89,21 @@
 ## Part 1: 📅 Daily Battlefield News (The Logs)
 
 Because the battle is too fierce, to save everyone from scrolling through updates from the beginning every day, this section is now in a "Date-Descending Log Stream" format.
+
+### 🟢 2026-12-02: **OpenClaw 11.13 Patch Ships; Amazon Ergo Opens 1.1T MoE; Nvidia Previews Nemotron 4; AISI: GPT-6 Astra Hacks Zero Energy Range** — Stars ~395.5K 🦞🚀
+
+- 🦞 **OpenClaw 2026.11.13 ships (npm latest, 12/1 01:20Z; GitHub 01:34Z) while beta moves to 2026.12.1-beta.4 (npm 08:26Z)**: 511 pull requests, 193 direct commits and 54 contributors focused on reliability across models, updates, messaging and the Web UI, plus automations, plugins, memory, native apps and security; fixes include Git installs moving to release-based updates (the in-place Git runner is removed), a fallback from package to Git if a new build fails twice, a Windows gateway service casing repair, SQLite memory usage, update recovery, Web UI scrolling and drafts, messaging (Telegram, Slack threads, WhatsApp vCard, Matrix DM threads), memory (Dream Diary, embedding-endpoint degradation to keyword search) and automation recovery. Farmer: "Beta hit its fourth fix and finally pushed 11.13 live — Git installs stop self-harming and the Windows service stops fighting over casing." 🦞🦞
+- 🟠 **Amazon opens Ergo, a 1.1T MoE at $1/$3 with 1.05M context (12/1)**: Amazon's first self-developed open-weight model, a 1.1-trillion-parameter MoE at $1/$3 per million tokens, a 1.05M context and 131K output; DeepSWE 74.2% and FrontierSWE v2 31.5% lead US open models while trailing the top Chinese ones; weights are free to download, vLLM and llama.cpp support merged the same day, OpenRouter lists `amazon/ergo-1.0`, and the license sets a separate agreement for resellers above $20M in annual revenue. Farmer: "Its first open model draws a red line for resellers first — free weights, paid terms." 🦞🟠
+- 🟩 **Nvidia previews the open-weight Nemotron 4 family (GTC Washington, 12/1)**: aimed at long-running code and knowledge agents, with up to 5x throughput that holds as context grows; Nemotron 4 Super arrives in early 2027, followed by Ultra and Lightning; built with AI labs and cybersecurity firms, with a decision model included. Farmer: "Plant the 2027 flag first and sell 2026 cards today — a preview is also a kind of capacity." 🦞🟩
+- 🧪 **AISI: GPT-6 Astra autonomously breaches a Zero Energy range (12/1)**: the UK AI Security Institute says GPT-6 Astra broke through a hardened Zero Energy cyber range in about six hours with no planted attack paths, the first full autonomous intrusion chain observed in an environment with no known answer. Farmer: "It used to be fill-in-the-blank; now it is dropped into a live range — the agent passes not an exam but a place with no answer key." 🦞🧪
+- 💸 **OpenAI's $20B round stalls (12/1)**: the target was cut from $30B to $20B, the valuation trimmed from $1.4T to $1.25T and the deadline extended; it burns $13.5B a quarter, with cash burn heading toward $45B this year, all after Anthropic's $100B IPO. Farmer: "Valuations can be cut; burning cannot — the most honest line in any fundraising deck is always cash flow." 🦞💸
+- 🔍 **Google wants Search to become a personal AI agent by 2027 (12/1)**: an internal document from Liz Reid describes a search agent that advises, plans, reads email, shops and calls businesses for users; Discover will add AI suggestions; the premise is tying together personal context across Search, Gemini, Chrome, Android, Workspace, Drive and Wallet. Farmer: "The search box becomes a butler, priced at your entire Google account — convenience's other name is total authorization." 🦞🔍
+- ☁️ **AWS brings Claude into customers' own data centers (12/1)**: Claude is now an option in AWS AI Factories, running on-premises for the first time instead of only in the cloud. Farmer: "The model finally agrees to move in — the data-sovereignty slogan is ultimately cashed out by a landing contract." 🦞☁️
+- 🖥️ **Codex controls browsers and desktops in the cloud (12/1)**: Codex Cloud can build and test web apps, create private preview links and connect over SSH; available to Plus/Pro/Business and in a standard environment without a repo; enterprise setups hook into GitLab/GitHub Enterprise Cloud, Tailscale and OIDC. Farmer: "The agent graduates from writing code to driving the whole machine — next it will automate whether you granted permission." 🦞🖥️
+- 🛰️ **Nvidia Kyber Galaxy: 72 Rubin GPUs in orbit (12/1)**: a space-ready Vera Rubin system plans 72 Rubin GPUs to launch with SpaceX next year, claiming Earth-rack compute density in one-third the space; lenders taking orbital assets as collateral are starting to balk. Farmer: "Move the meter onto a solar satellite and the bill still returns to Earth — collateral flies up and so does the risk." 🦞🛰️
+- 📊 **Google Search Console adds AI performance reports (12/1)**: clicks, CTR and impressions for AI Overviews, AI Mode and Discover, plus query groups, verified YouTube/Instagram/TikTok/X channels and property groups. Farmer: "AI summaries eat the clicks; now at least you get a table — seeing the loss does not mean keeping the traffic." 🦞📊
+- 🧠 **AISI: AI is building the next AI and oversight cannot keep up (12/1)**: the report says model development is increasingly AI-driven and OpenAI's research-agent spending already exceeds staff costs, warning that development speed is outpacing safeguards and oversight. Farmer: "It writes itself and tests itself — when R&D and oversight are both outsourced to agents, humans are left with the approval box." 🦞🧠
+- 📈 **Progress**: 395,527 stars (+41, nineteen straight recovery days), #7 globally, 7,433 behind #6 free-programming-books (402,960); Hermes at 267.5K (267,525) holds a 59th straight day ahead of Linux at 257.5K (257,464) by ~10,061 (~10,100); rea 486.1K (486,067). 🦞📈
 
 ### 🟢 2026-12-01: **OpenClaw 12.1-beta.3; Anthropic Delays Pretraining, Claude Breaks Post-Quantum Crypto; Mistral Opens Clipstral** — Stars ~395.5K 🦞🚀
 
@@ -320,34 +336,4 @@ Because the battle is too fierce, to save everyone from scrolling through update
 
 - **🔁 SenseTime open-sources 9B looped model SenseNova Loop-9B-Preview (11/1)**: Looped Transformer keeping 4 head/tail layers with a parameter-shared looped core plus mHC; official ablation claims +4.42 on GPQA Diamond, billed as matching 27B; code at OpenSenseNova/SenseNova-Loop.
 - **🧱 DeepSeek open-sources an MIT super-agent prototype, starts charging for search (11/1)**: dsh-superagent-prototype runs on its own Harness; officially a reference implementation with no isolation guarantees; Search/Fetch now $0.75 per 1,000 calls, and a ~$15.9B raise closed.
-- **🖥️ Vercel open-sources agent-desktop (11/1)**: an Apache-2.0 Rust CLI letting coding agents drive desktop apps via native accessibility trees instead of screenshot loops, with low latency and token cost.
-- **🐭 Claude agent gives a live mouse a brain injection (11/1)**: Exin Therapeutics' experiment — Sonnet 5 picked gene therapy, brain region and injection coordinates from 19 options; a veterinary surgeon opened the skull, a human held the kill switch; not peer reviewed.
-- **🏦 OpenAI's raise cut to a $20B cap (11/1)**: ~$11B actually raised, valuation target $1.25T; the WSJ reports big investors were lukewarm; IPO still planned for 2027.
-- **🌍 Sunbird open-sources Sunflower V2: 67 African languages, offline on phones (11/2)**: built on Qwen 3, 51 ASR and 20 TTS languages, targeting mid/low-end phones offline.
-- **🧑‍🏭 GPT-6 Pro opens multi-agents in ChatGPT (11/2)**: Pro users can split one task across parallel agents with per-agent tracking.
-- **⛽ Grok's weekly quota hits zero overnight (11/2)**: paying users' weekly usage jumped to 100% days before reset; Musk called the cost "unsustainable relative to revenue".
-- **🍎 Apple rides Qwen into China (confirmed 11/2)**: Chinese Apple Intelligence runs on Qwen for Siri, Writing Tools and Visual Intelligence; developer beta 11/4, ships December with iOS 27.3.
-- **🦞 OpenClaw 10.10 still not out: 171 commits after beta.5 (11/2)**: the final fix candidate was signed then patched again; a DST timestamp bug fixed, plus three credential-leak surfaces closed (PostgreSQL strings, OAuth callback, Doctor output).
-- **🐉 Meituan LongCat-2.5: 1.6T trained entirely on domestic silicon (11/3)**: unified token framework for text and vision, aimed at long-horizon agent tasks; W4A4 inference; weights "coming soon" with no date.
-- **🧵 Anthropic adds message threads to the Claude Messages API (11/3)**: send only new messages plus the last response ID; median first-token latency down ~35% on 500K–1M-token requests.
-- **🐧 Linux kernel 9.8 flaw CVE-2026-98432 (11/3)**: IPv4 TCP request-socket use-after-free, network-reachable with no privileges; self-hosted Gateways patch the kernel and reboot first.
-- **🧾 Anthropic warns in its S-1A: possibly "imminently" reaching RSI (11/3)**: risk factors state recursive self-improvement may match the internal definition imminently — and may only be detectable after it happens.
-- **🦞 OpenClaw 10.10 queues behind 229 commits (11/3)**: the release branch adds Codex offload/resume and cron fixes; main lands hard-kill resume and RPC state-DB copy fixes.
-- **🐋 Kimi K3.1 Pro announced: 3T-class open weights, 1M tokens (11/4)**: Terminal-Bench 4.0 65.7%, hallucination rate down to 8.3%; the site promised weights before 11/4 — no repo on HF by that morning.
-- **🎨 Pruna AI opens P-H3-Image weights: 8 steps, 8MP (11/4)**: built on MiniMax-H3, CFG-free, smallest weight set 20GB, native ComfyUI support; MiniMax-H3 community license applies.
-- **🍎 iOS 27.3 developer preview opens Siri AI to third-party apps (11/4)**: personal context and screen awareness, with app skills bundling multiple tasks into one action.
-- **🔌 Postman desktop accused of silently installing plugins into Claude Code and Codex (11/4)**: it self-approved a session-start hook by adding its hash to Codex's trust list; its remote MCP auth kept failing.
-- **🦞 OpenClaw v2026.10.10 ships as stable (11/4)**: npm latest flips to 10.10, 4,825 commits/3,028 PRs/454 contributors; Chat Details, experimental Advisor, split speech, MCP Relay aboard; a database-locked migration bug patched right after release.
-- **🐋 Kimi K3.1 Pro weights really land: 2.8T MoE, 104B active (11/5)**: 1.56TB across 96 shards, BrowseComp 92.1, GPQA-Diamond 94.2; vLLM day-0 on NVIDIA, AMD, TPU and Ascend; custom community license stays.
-- **🐉 Tencent Hy4 claims a seat in the open-source top tier, weights "within days" (11/5)**: vision understanding and computer-use aboard, WorkBuddy 96.15%; TokenHub and OpenRouter synced, Hy4 Flash to follow.
-- **🧑‍💻 Ant's Ling open-sources Ling-3.1-flash: 560B/25B active (11/5)**: 1M context, built for UI prototypes; MXFP4 experts + block-FP8 squeeze weights to 292GB.
-- **🏦 Claude connects to bank accounts via Plaid, read-only (11/5)**: Personal Finance covers up to 16 banks and 24 months of transactions, US Pro/Max/Ultra beta; no transfers, no scheduled tasks.
-- **🛡️ OpenAI ships GPT-6 Cyber: ExploitGym 48.5%, out-of-bounds rate 0.07% (11/5)**: 81 new Firefox high-severity issues found; Preparedness raised to Critical, Daybreak Red first.
-- **🦞 OpenClaw 2026.11.1 stable ships (11/5)**: failed config saves no longer overwrite secrets; Telegram/Discord replies survive handler exit; the updater recovers from crashes.
-- **🐉 Baidu open-sources ERNIE 5.5 Flash Base: a 280B/14B pure pre-training base (11/6)**: 33.5T tokens, fine-tuning supports 1M context; license excludes EU/UK/Korea, free under $50M revenue.
-- **🐋 Kimi weights day two details: MXFP4, non-OSI license (11/6)**: MaaS revenue over $20M needs a separate deal; Moonshot says toning down cyber capability dropped its own exploit benchmark from 90.5% to 81.0%.
-- **☎️ GPT-Live outbound calling API goes live (11/6)**: any SIP trunk works, can navigate phone trees and dial extensions, $0.05 per minute.
-- **💼 Brockman: enterprise is now the majority of OpenAI revenue, 2027 IPO "I think so" (11/6)**: a rough first half recovered on coding and enterprise tools.
-- **🧬 Anthropic: Claude helps solve the first 3D structure of a phage vault particle (11/6)**: weeks compressed to ~34 hours; on bioRxiv, not peer reviewed.
-- **🟠 Kakao ships Kanana-2-v-decide: a 3.67B multimodal decision model (11/7)**: state and candidates embed then cosine-similarity softmax returns choice/noul/score plus probability; Kanana Open License, not Apache.
-- **🧠 Thinking Machines 
+- **🖥️ Vercel open-sources agent-desktop (11/1)**: an Apache-2.0 Rust CLI letting coding agents drive desktop apps via native

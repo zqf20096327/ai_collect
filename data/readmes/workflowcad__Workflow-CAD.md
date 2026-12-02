@@ -1,6 +1,10 @@
 # Workflow-CAD & Workflow-CAD-Bench
 
-[中文说明](README_zh.md)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.38444-b31b1b.svg)](https://arxiv.org/abs/2611.38444) [![HF Paper](https://img.shields.io/badge/%F0%9F%A4%97%20Daily%20Paper-2611.38444-yellow)](https://huggingface.co/papers/2611.38444) [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-Workflow--CAD--Bench-blue)](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+
+**Paper:** [Mining and Simulating Engineer Workflows for Agentic CAD Modeling](https://arxiv.org/abs/2611.38444) · [arXiv](https://arxiv.org/abs/2611.38444) · [Hugging Face Daily Paper](https://huggingface.co/papers/2611.38444) · [Dataset](https://huggingface.co/datasets/fansunqi/Workflow-CAD-Bench)
+
+[中文说明](README_zh.md) · [WeChat group](#community)
 
 **Workflow-CAD** is a closed-loop agentic CAD modeling system that drives native **SolidWorks**. Its action
 space is not atomic API calls but *engineer-level workflows* mined from large collections of feature trees and
@@ -182,7 +186,7 @@ setting fixed.
 | Setting | Text-to-part | Three-view-to-part | Assembly |
 |---|---|---|---|
 | Agent | part workflow `L1_v2` + compact context | same, drawing sent to the model | parts: `L1_v2` + compact; assembly: workflow v3 + compact context + speed optimizations |
-| Prompt language | English (`prompt_en`) | Chinese neutral sentence (`prompt`) + drawing | Chinese |
+| Prompt language | English (`prompt_en`) | Chinese neutral sentence (`prompt`) + drawing | Chinese (`prompt`) |
 | `reasoning_effort` | `medium` | `medium` | `medium` |
 | LLM call budget | 40 per task | 40 per task | 40 per part, 100 for the assembly |
 | Output budget | 32k per turn (4k for the compact verifier), recovered on truncation | same | 16k per assembly turn |
@@ -273,6 +277,12 @@ excluded from the summary; rerun them with `--resume`.
 Other conditions: `--condition gold` assembles the reference parts (needs `benchmark/assembly/gold_parts`)
 to isolate assembly planning; `--condition e2e` stops a case as soon as one part fails.
 `--cases gearbox,engine,...` selects cases (`bench` / `bench2` expand to the 20 / 23 extension cases).
+
+Every task of all three tracks also has an English (or Chinese) translation of its prompts: `--lang en` on
+`run_assembly_bench.py` and `--lang zh|en` on `run_part_bench.py` switch the prompt language. The defaults are
+the paper's protocol; results in different languages are not directly comparable, so report the language. The
+English assembly prompts are maintained in `eval/assembly/prompts_en.yaml`, and
+`python -m eval.assembly.prompts_en check` verifies that every translation keeps all numbers and identifiers.
 
 ### 4.6 Report
 
@@ -379,6 +389,14 @@ The dataset card describes the file layout, the `tasks.jsonl` index of each trac
 `datasets.load_dataset("fansunqi/Workflow-CAD-Bench", "text_to_part" | "three_view" | "assembly")`) and how to
 download a single track.
 
+## Community
+
+Everyone interested in agentic CAD modeling is welcome to join our WeChat group (scan the QR code below with WeChat).
+WeChat group QR codes expire after 7 days; if this one has expired, please find the latest one on the
+[project page](https://workflowcad.github.io).
+
+<img src="assets/wechat_group.jpg" alt="WeChat group: Workflow-CAD community" width="260">
+
 ## License
 
 Non-commercial use only.
@@ -390,11 +408,13 @@ SOLIDWORKS is commercial software and must be licensed separately; Xarial.XCad (
 
 ## Citation
 
+If you use Workflow-CAD or Workflow-CAD-Bench, please cite:
+
 ```bibtex
-@inproceedings{workflowcad2026,
-  title     = {Workflow-CAD: Engineer-Level Workflows for Agentic CAD Modeling},
-  author    = {TBD},
-  booktitle = {TBD},
-  year      = {2026}
+@article{fan2026workflowcad,
+  title={Mining and Simulating Engineer Workflows for Agentic CAD Modeling},
+  author={Fan, Sunqi and Yin, Runqi and Chen, Lingshan and Liu, Zhiguang and Rao, Yongming and Xu, Qunce and Hu, Shi-Min},
+  journal={arXiv preprint arXiv:2611.38444},
+  year={2026}
 }
 ```

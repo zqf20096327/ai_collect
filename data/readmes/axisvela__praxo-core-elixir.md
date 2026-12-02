@@ -1,6 +1,6 @@
 # PRAXO-CORE for Elixir
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Elixir Core with source tag `elixir/v0.11.1`. It passes all eleven shared vector groups with `Elixir 1.20.4` on `Erlang/OTP 29` and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool-call parsing, and opt-in tool selection, PII redaction, structured output validation, call limits, and human-in-the-loop interrupt decisions. Vector coverage does not establish full Core parity or production readiness.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Elixir Core with source tag `elixir/v0.12.0`. It passes all eleven shared vector groups with `Elixir 1.20.4` on `Erlang/OTP 29` and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool-call parsing, and opt-in tool selection, PII redaction, structured output validation, call limits, and human-in-the-loop interrupt decisions. Vector coverage does not establish full Core parity or production readiness.
 
 ## At a glance
 
@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo_core` |
 | Registry | [Hex](https://hex.pm/packages/praxo_core/0.11.1) |
 | Install | `{:praxo_core, "~> 0.11.1"}` |
-| Source version | `0.11.1` |
+| Source version | `0.12.0` |
 | Published version | `0.11.1` |
-| Publication status | published |
-| Canonical source tag | [`elixir/v0.11.1`](https://github.com/axisvela/praxo-core/tree/elixir/v0.11.1) |
+| Publication status | published 0.11.1 on Hex; source tag elixir/v0.12.0 |
+| Canonical source tag | [`elixir/v0.12.0`](https://github.com/axisvela/praxo-core/tree/elixir/v0.12.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/elixir/ |

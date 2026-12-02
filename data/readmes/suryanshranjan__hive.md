@@ -2,6 +2,8 @@
 
 **Run your company from your phone.** Tell Hive what you want for the business, in plain words, on Telegram. It works out what to change, builds it with a silent team of AI coding agents, shows you the result, and hands your engineer a tested change to review. It also reads your mail, calendar and data, remembers what you tell it, speaks up when something needs you, and answers in text or by voice.
 
+**How a Telegram request becomes a pull request.** One Python dispatcher reads incoming messages, matches replies to outstanding questions, and queues work by project. SQLite keeps the task and its pending decisions between messages. For a code change, the agents work on a copy of the repository. When you approve opening a pull request, Hive sends the tested change to your engineer for review. [Dispatcher](hive/dispatcher.py) · [Task storage](hive/store.py) · [Coding agents](hive/swarm.py) · [Approvals](hive/actions.py) · [Pull requests](hive/ship.py)
+
 - **It asks only what only you can decide.** Anything it can find out from your product or your data, it finds out.
 - **It shows you what it built, and you correct it:** screenshots and plain words, never code.
 - **Nothing leaves your machine without your yes.** A mail, a calendar invite, a click on a website, a pull request: you see exactly what will happen and tap to approve it.

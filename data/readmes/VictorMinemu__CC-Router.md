@@ -1,7 +1,16 @@
 # CC-Router
 
-**Local multi-account router for Claude Max and OpenAI ChatGPT/Codex subscriptions.**  
-Distribute Claude Code requests across Claude subscriptions, and expose an OpenAI Responses-compatible route for Codex CLI through the same proxy.
+**Turn your Claude and ChatGPT subscriptions into one OpenAI-compatible API.**  
+CC-Router is a self-hosted, OpenRouter-style gateway: point any OpenAI SDK at it, pick `anthropic/...` or `openai/...` as the model, and the request runs on your own Claude Max or ChatGPT Plus/Pro subscription. It also routes Claude Code and Codex CLI across several accounts.
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:3456/v1", api_key="ccr_...")
+client.chat.completions.create(model="anthropic/claude-sonnet-4-6", messages=[{"role": "user", "content": "Hi"}])
+client.chat.completions.create(model="openai/gpt-5-codex", messages=[{"role": "user", "content": "Hi"}])
+client.images.generate(model="gpt-image-2.5-flare", prompt="A lighthouse at dawn")
+```
 
 [![npm](https://img.shields.io/npm/v/ai-cc-router)](https://www.npmjs.com/package/ai-cc-router)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -10,6 +19,12 @@ Distribute Claude Code requests across Claude subscriptions, and expose an OpenA
 
 ### Features
 
+- **OpenAI-compatible API, OpenRouter-style** — `/v1/chat/completions`, `/v1/models` and `/v1/images/generations` on top of your subscriptions; works with the official OpenAI SDKs and any tool that accepts a custom `base_url` ([details](#openai-compatible-gateway))
+- **One API, two providers** — the `model` prefix picks the provider: `anthropic/*` runs on a Claude subscription, `openai/*` on a ChatGPT/Codex subscription
+- **Full Chat Completions surface** — streaming with usage, function tools, image and PDF input, JSON mode and JSON schema, stop sequences, and reasoning control with returned reasoning
+- **Drop-in for OpenRouter clients** — OpenRouter model ids, `reasoning`, `modalities`, usage details and error format ([details](#drop-in-replacement-for-openrouter))
+- **Image generation** — OpenAI Images API, including streamed partial images, served by your ChatGPT subscription
+- **Per-service API keys with token quotas** — issue a `ccr_` key per service with 5-hour, 7-day and 30-day limits; revoke or change limits live
 - **Round-robin token rotation** — distribute requests across 2-20 Claude Max accounts automatically
 - **Multi-provider routing** — route `openai/*` models to OpenAI ChatGPT/Codex subscription accounts and Claude models to Claude subscriptions
 - **Transparent Claude proxy** — Claude Code works normally; streaming, thinking, tool use, prompt caching all pass through
@@ -18,17 +33,17 @@ Distribute Claude Code requests across Claude subscriptions, and expose an OpenA
 - **Rate limit awareness** — detects 429/529 responses and coolsdown accounts; picks the least-loaded one
 - **Client mode** — connect to a remote CC-Router from any machine with one command (`cc-router client connect <url>`)
 - **Claude Desktop support** — route Cowork / Agent-mode traffic through CC-Router via mitmproxy interception (macOS, Windows, Linux)
-- **Guided setup wizard** — interactive `cc-router setup` extracts tokens from Keychain or credentials file, configures everything
+- **Guided setup wizard** — `cc-router setup` signs accounts in with a code (works on headless servers) and configures everything
 - **Live dashboard** — real-time terminal UI showing account health, request counts, token usage, recent activity
 - **Proxy authentication** — optional Bearer / x-api-key secret for internet-exposed deployments
 - **Auto-update** — patch/minor releases install automatically (opt-out available)
 - **Multiple deployment modes** — background daemon, native OS auto-start (launchd/systemd), foreground, Docker Compose
-- **Cross-platform** — macOS, Linux, Windows; Node.js 20+
+- **Cross-platform** — macOS, Linux, Windows; Node.js 22.13+ (or 23.4+)
 
 ---
 
 > **Warning**  
-> Read the [disclaimer](#disclaimer) before using this tool.
+> CC-Router is an unofficial tool, not affiliated with Anthropic or OpenAI. Using a subscription through it, and especially as an API for other services, may break the provider's terms and can get accounts limited or banned. You use it entirely at your own risk — read the [disclaimer](#disclaimer) first.
 
 ---
 
@@ -226,45 +241,50 @@ cc-router --version
 
 ---
 
-## Setup by platform
+## Adding accounts
 
-### macOS
-
-cc-router can extract OAuth tokens directly from the macOS Keychain — no manual copy-pasting needed.
+### Claude — sign in with a code (any platform, works on servers)
 
 ```bash
-cc-router setup
-# Select "Extract automatically from macOS Keychain"
+cc-router accounts login
 ```
 
-For multiple accounts, you need to switch accounts in Claude Code between extractions:
-```bash
-# Account 1 is already logged in — run setup and extract
-cc-router setup
+The CLI prints a link. Open it on **any** device (your phone or laptop is fine; the
+server needs no browser), sign in with the Claude account to add, click **Authorize**
+and paste the code the page shows back into the terminal. Repeat for each account.
 
-# To add account 2:
-claude logout && claude login   # log in with account 2
-cc-router setup --add           # extract and merge
-claude logout && claude login   # log back in with account 1
-```
+The router gets its **own** login this way. Copying Claude Code's login (Keychain or
+`~/.claude/.credentials.json`, still offered by `cc-router setup`) shares one refresh
+token between two programs; refresh tokens rotate, so whichever refreshes first signs
+the other out.
 
-### Linux
-
-Tokens are read from `~/.claude/.credentials.json`:
-```bash
-cc-router setup
-# Select "Read from ~/.claude/.credentials.json"
-```
-
-Make sure Claude Code is installed and you have run `claude login` at least once.
-
-### Windows
-
-Same as Linux — tokens are read from `~/.claude/.credentials.json` (Windows path: `%USERPROFILE%\.claude\.credentials.json`).
+### OpenAI (ChatGPT/Codex) — device code
 
 ```bash
-cc-router setup
+cc-router accounts login-openai
 ```
+
+Open the printed URL on any device and enter the code.
+
+### Changes apply live
+
+The proxy reloads `accounts.json` within a few seconds when it changes. `accounts login`,
+`login-openai`, `remove` and edits to the file take effect **without a restart**, and the
+proxy never rewrites the file from memory, so it cannot bring back an account you removed.
+
+### When an account says "needs login"
+
+`cc-router accounts list` shows `✗ needs login` when the provider rejected the refresh token
+(revoked, or used by another program). Sign in again under the same id; the running proxy
+picks up the new tokens and keeps the account's settings:
+
+```bash
+cc-router accounts login --id <id>          # Claude
+cc-router accounts login-openai --id <id>   # OpenAI
+```
+
+An access token past its expiry is normal and shows as `refresh due`; it is renewed on the
+next request.
 
 ---
 
@@ -296,9 +316,10 @@ cc-router logs               View proxy logs (background mode)
 cc-router logs -f            Follow log output in real time
 cc-router logs --lines 100   Show last 100 lines
 
-cc-router accounts list      List configured accounts (live stats if proxy is running)
-cc-router accounts add       Add an account interactively
-cc-router accounts login-openai  Sign in to OpenAI subscription auth with device code
+cc-router accounts list      List accounts, their health and how to fix a failing one
+cc-router accounts login [--id <id>]  Sign in to a Claude account with a code (works over SSH)
+cc-router accounts add       Add a Claude account (code login, or copy Claude Code's login)
+cc-router accounts login-openai [--id <id>]  Sign in to an OpenAI subscription with a device code
 cc-router accounts add-openai  Add an OpenAI subscription account manually (experimental)
 cc-router accounts remove <id>  Remove a Claude or OpenAI account
 
@@ -321,8 +342,248 @@ cc-router docker up --build  Rebuild cc-router image before starting
 cc-router docker down        Stop Docker containers
 cc-router docker logs        Tail all Docker logs
 cc-router docker ps          Show container status
+cc-router docker keys ...    Manage API keys inside the container (keys live on the cc-router-data volume)
 cc-router docker restart [service]  Restart a service
 ```
+
+---
+
+### API keys and quotas
+
+CC-Router can issue individual API keys, each with its own token quota, instead
+of sharing a single secret across every client.
+
+```bash
+cc-router keys create laptop --owner victor --limit-5h 200000 --limit-month 5000000
+cc-router keys list
+cc-router keys limit <id> --limit-5h 400000
+cc-router keys revoke <id>
+```
+
+The plaintext key is shown once, at creation — only its SHA-256 is stored.
+Point a client at the router with it exactly as with the shared secret, via
+`ANTHROPIC_AUTH_TOKEN` or the `x-api-key` header.
+
+Quotas count every token type, cache reads included, over 5-hour, 7-day and
+30-day windows. Exhausting one returns HTTP 429 with `retry-after` and
+`x-ccrouter-quota-*` headers describing which window closed and when it reopens.
+Windows are measured in hourly buckets, so they are slightly conservative: they
+cover between N and N+1 hours and block a little early rather than a little late.
+
+Key changes made from the CLI (create, revoke, limit) reach a running proxy within 5 seconds — no restart needed. Once any key exists, admin endpoints (`/cc-router/*`, used by the dashboard) require the admin `proxySecret`; API keys can never use them.
+
+**The existing shared `proxySecret` keeps working**, treated as an unlimited
+key, so upgrading breaks nothing.
+
+**Requires Node >= 22.13 (or >= 23.4)**, where the built-in `node:sqlite` module needs no flag.
+
+### OpenAI-compatible gateway
+
+CC-Router exposes an OpenRouter-style API backed by the connected Claude Max
+and ChatGPT subscriptions. Any OpenAI client works: set `base_url` to the router
+and use a `ccr_` key (see [API keys and quotas](#api-keys-and-quotas)). The model
+id picks the provider, and the same key and quota apply to both.
+
+| Model id | Runs on |
+| --- | --- |
+| `anthropic/<model>` (e.g. `anthropic/claude-sonnet-4-6`) | a connected Claude subscription |
+| `openai/<model>` (e.g. `openai/gpt-5-codex`) | a connected ChatGPT/Codex subscription |
+| `claude/sonnet`, `claude/opus`, `claude/haiku`, … | the newest active Claude model of that line |
+| `claude/default`, `openai/default` | the default model set with `cc-router configure models` |
+
+Requests leave the router shaped like Claude Code or Codex traffic, which is
+what the subscription backends accept. When several accounts are connected, the
+router rotates requests across them; Claude accounts that hit a rate limit are
+skipped until they cool down.
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:3456/v1", api_key="ccr_...")
+
+response = client.chat.completions.create(
+    model="anthropic/claude-sonnet-4-6",  # or openai/gpt-5-codex
+    messages=[{"role": "user", "content": "Hello"}],
+)
+print(response.choices[0].message.content)
+```
+
+Streaming and function tools use the standard OpenAI shapes:
+
+```python
+for chunk in client.chat.completions.create(
+    model="openai/gpt-5-codex",
+    messages=[{"role": "user", "content": "Explain WAL briefly"}],
+    stream=True,
+):
+    print(chunk.choices[0].delta.content or "", end="")
+```
+
+#### Models
+
+`GET /v1/models` lists the models your subscriptions can use right now. The list
+is fetched live from Anthropic and OpenAI with your accounts and cached for 10
+minutes, so new releases appear and retired models disappear on their own. Each
+entry carries OpenRouter's fields: `name`, `created`, `context_length`,
+`architecture.input_modalities` / `output_modalities`, `top_provider`,
+`supported_parameters` and `pricing` (always `0`), plus `reasoning_efforts`.
+`GET /v1/models/<provider>/<model>` returns a single entry.
+
+Every request is checked against that list before it reaches a provider. An
+unknown, misspelled or retired model id gets a `404` with suggestions, and
+nothing is sent upstream:
+
+```json
+{"error": {"code": 404, "type": "invalid_request_error",
+  "message": "The model \"anthropic/claude-sonet-5-5\" is not available on the connected subscriptions. Did you mean \"anthropic/claude-sonnet-5-5\"? …",
+  "metadata": {"reason": "model_not_found", "suggestions": ["anthropic/claude-sonnet-5-5"]}}}
+```
+
+- Bare ids are accepted and routed to the provider that has them:
+  `claude-sonnet-5-5` runs on Claude and `gpt-6.2-sol` on ChatGPT. Responses
+  report the canonical prefixed id.
+- `claude/default` and `openai/default` return `404`
+  (`default_model_not_configured`) until a default is configured.
+- Image models are not published by OpenAI, so they come from configuration:
+  `modelRouting.imageModels` in `~/.cc-router/config.json` (default
+  `["gpt-image-2.5-flare"]`).
+- If a provider's catalog cannot be fetched at all, its model ids are passed
+  through unchecked and the provider decides. After one successful fetch, the
+  last known list is kept while the provider is unreachable.
+
+#### Compatibility
+
+| Feature | Claude (`anthropic/*`) | ChatGPT (`openai/*`) |
+| --- | --- | --- |
+| Text, system and developer messages | ✓ | ✓ |
+| Streaming (`stream`, `stream_options.include_usage`) | ✓ | ✓ |
+| Function tools, parallel calls, tool results | ✓ | ✓ |
+| `tool_choice: "auto"` / `"none"` | ✓ | ✓ |
+| `tool_choice: "required"` or a named function | emulated ¹ | ✓ |
+| `response_format` `json_object` / `json_schema` | emulated ¹ | ✓ |
+| Image input (`image_url`: http(s) or base64) | ✓ | ✓ |
+| PDF and text files (`file` part: base64 data URL or public URL) | ✓ | ✓ |
+| `max_tokens` / `max_completion_tokens` | ✓ | ✓ |
+| `stop` | ✓ (whitespace-only sequences emulated ¹) | emulated ¹ |
+| `reasoning` (`effort`, `max_tokens`, `exclude`, `enabled`), `reasoning_effort` | ✓ ³ | ✓ ³ |
+| `cache_control` on text parts (prompt caching) | ✓ | ignored |
+| `temperature`, `top_p` | ✓ (ignored while reasoning ²) | ignored ² |
+| Image generation in chat (`modalities: ["image", "text"]`) | — | ✓ |
+| Image generation (`/v1/images/generations`) | — | ✓ |
+| Audio or video input | — ⁴ | — ⁴ |
+| `n` > 1 | — | — |
+
+¹ Claude subscriptions reject forced tool choice and native structured output,
+so the router asks the model for it in the system prompt instead. It works
+reliably in practice but is not a hard guarantee. Stop sequences the provider
+cannot apply (all of them on Codex, whitespace-only ones such as `"\n"` on
+Claude) are applied by the router to the generated text. The response carries
+`x-cc-router-emulated-params` naming what was emulated.  
+² The Codex backend rejects sampling parameters, and Claude requires the
+defaults while it reasons, so they are dropped and listed in the
+`x-cc-router-ignored-params` response header.  
+³ Reasoning is returned as `message.reasoning` / `delta.reasoning` plus
+`reasoning_details`. Send `reasoning_details` back with the assistant message in
+tool loops so the model keeps its reasoning. Codex has no `minimal` effort, so
+`minimal` runs as `low`.  
+⁴ Neither subscription backend accepts audio or video; such parts get a 400.
+
+#### Anthropic Messages API with OpenAI models
+
+`/v1/messages` also runs ChatGPT models, so Anthropic SDKs and Claude Code can
+use them. Name the model as `openai/gpt-6.2-sol`, `gpt-6.2-sol` or an alias such
+as `codex`. Requests, responses, stream events and errors follow the Messages API:
+
+| Feature | ChatGPT (`openai/*`) on `/v1/messages` |
+| --- | --- |
+| Text, system prompt, mid-conversation `system` messages | ✓ |
+| Streaming (named SSE events, usage in `message_start` and `message_delta`) | ✓ |
+| Client tools, `tool_choice` (`auto`, `any`, `tool`, `none`), `disable_parallel_tool_use` | ✓ |
+| Images, PDFs and text documents, including images in `tool_result` | ✓ |
+| `output_config.effort`, `thinking` | mapped to the reasoning effort; no thinking blocks are returned |
+| `usage.cache_read_input_tokens` | ✓ (from OpenAI's cached tokens) |
+| `stop_reason` `max_tokens` when the limit is hit | ✓ |
+| `/v1/messages/count_tokens` | estimated (about 4 characters per token) |
+| `cache_control` | accepted, ignored (OpenAI caches automatically) |
+| Server tools (`web_search`, `web_fetch`, code execution) | 400 — they run on Anthropic's servers |
+| `stop_sequences`, `temperature`, `top_p` | ignored |
+
+A malformed request gets a `400 invalid_request_error`, as on the Anthropic
+API, instead of reaching OpenAI. A conversation over the model's context window
+gets Anthropic's `prompt is too long` error, so Claude Code compacts and retries.
+
+Claude Code doesn't know the context window of an OpenAI model id and assumes
+1M tokens. Tell it the real window, and point its background model at OpenAI
+when no Claude account is connected:
+
+```bash
+export ANTHROPIC_BASE_URL=http://your-server:3456
+export ANTHROPIC_API_KEY=ccr_...
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=272000            # the model's context_length in GET /v1/models
+export ANTHROPIC_DEFAULT_HAIKU_MODEL=openai/gpt-6.2-sol  # background tasks
+claude --model openai/gpt-6.2-sol
+```
+
+#### Drop-in replacement for OpenRouter
+
+Point an OpenRouter client at the router by changing only the base URL and the
+key. OpenRouter model ids work as they are, including dotted Claude versions
+(`anthropic/claude-sonnet-4.6` runs `claude-sonnet-4-6`). Responses follow
+OpenRouter's shape:
+
+- `usage` includes `prompt_tokens_details.cached_tokens`,
+  `cache_write_tokens`, `completion_tokens_details.reasoning_tokens` and
+  `cost` (always `0`: subscription traffic has no per-request price).
+  `prompt_tokens` includes cached tokens. `usage: {"include": true}` adds the
+  usage chunk to streams, like `stream_options.include_usage`.
+- Each response and chunk names its `provider` (`Anthropic` or `OpenAI`), and
+  choices carry the provider's `native_finish_reason`.
+- Errors use a numeric `code` equal to the HTTP status, with
+  `metadata.provider_name` for provider errors. A stream that fails midway ends
+  with a chunk whose `finish_reason` is `"error"`.
+- Images generated in chat arrive in `message.images` (or `delta.images`) as
+  base64 PNG data URLs.
+
+Not available: OpenRouter's own routing features (`openrouter/auto`, model
+suffixes such as `:online`, fallback `models` lists and `provider`
+preferences, which are accepted and ignored), and the `/embeddings`,
+`/completions`, `/key` and `/credits` endpoints.
+
+A response cut off by the token limit ends with `finish_reason: "length"`.
+
+Multimodal user messages accept OpenAI `text`, `image_url` and `file` content parts.
+Remote `http(s)` images and base64 data URLs (`jpeg`, `png`, `gif`, `webp`)
+are translated for both Claude Messages and OpenAI Responses.
+
+Image output is available in chat completions with
+`modalities: ["image", "text"]` on any `openai/*` model, or with an image model
+id such as `openai/gpt-image-2.5-flare`, and through the OpenAI
+Images-compatible endpoint when an OpenAI subscription account is connected:
+
+```python
+image = client.images.generate(
+    model="gpt-image-2.5-flare",
+    prompt="A blue square on a white background",
+    quality="low",
+)
+print(len(image.data[0].b64_json))
+```
+
+`POST /v1/images/generations` supports base64 JSON responses and Image API
+SSE streaming (`stream=true`, `partial_images=0..3`). The subscription backend
+currently supports one image per request (`n=1`). Claude supports image input,
+but does not generate images.
+
+Run real provider smoke tests against a running router:
+
+```bash
+npm run test:live -- --require-all
+npm run test:live -- --require-all --images  # incurs one image generation
+```
+
+The live suite checks text, SSE streaming with usage, and forced function tools
+for both configured providers. It prints only model ids, token counts, event
+counts, and image byte length—never credentials or image data.
 
 ---
 
@@ -396,7 +657,7 @@ Model discovery is dynamic. `GET /v1/models` returns an OpenAI-compatible model 
 curl http://localhost:3456/v1/models
 ```
 
-Results are provider-prefixed, for example `anthropic/claude-sonnet-4-6` and `openai/gpt-5-codex`. Configured aliases such as `openai/codex` are added when their upstream model is available. If one provider is temporarily unavailable, CC-Router still returns the models discovered from the other providers.
+Results are provider-prefixed, for example `anthropic/claude-sonnet-4-6` and `openai/gpt-5-codex`. Configured aliases such as `openai/codex` are added when their upstream model is available. If one provider is temporarily unavailable, CC-Router still returns the models discovered from the other providers. The same list validates requests on `/v1/chat/completions`, `/v1/images/generations`, `/v1/responses` and `openai/*` requests on `/v1/messages` (see [Models](#models)).
 
 Then run Codex with the proxy secret in `CC_ROUTER_TOKEN` when your router is password-protected:
 
@@ -443,7 +704,7 @@ Recommended OpenAI subscription login:
 cc-router accounts login-openai
 ```
 
-This uses the Codex device-code auth flow: the CLI prints a verification URL and one-time code, you approve the login in your browser, and CC-Router saves the resulting OpenAI subscription account record.
+This uses the Codex device-code auth flow: the CLI prints a verification URL and one-time code, you approve the login in your browser, and CC-Router saves the resulting OpenAI subscription account record. A running proxy loads it within a few seconds; pass `--id <id>` to re-authenticate an existing account.
 
 Manual account entry is also available for debugging:
 
@@ -701,12 +962,13 @@ Check status anytime: `cc-router telemetry status`.
 
 ## Disclaimer
 
-> CC-Router uses the OAuth tokens of your own Claude Max subscriptions.
+> **CC-Router is an independent, unofficial project.** It is not affiliated with, endorsed by, or supported by Anthropic or OpenAI. "Claude", "ChatGPT", "Codex" and related names are trademarks of their respective owners.
 >
-> **Read Anthropic's Terms of Service before using this tool.**  
-> Using multiple Max subscriptions to increase throughput may violate the ToS. Anthropic has been known to ban accounts for unusual OAuth usage patterns.
+> CC-Router uses the OAuth tokens of your own Claude and ChatGPT subscriptions. Its OpenAI-compatible API sends that traffic in the form the subscription backends expect from Claude Code and Codex. **Read Anthropic's and OpenAI's terms of service before using it.** Subscriptions are generally licensed for personal, interactive use: serving them as an API to other services, sharing them between people, or pooling several to increase throughput may violate those terms. Both providers can limit, suspend or ban accounts for usage they consider abnormal, and they can change their backends at any time, which may break this software without notice.
 >
-> The authors are not responsible for any account bans, loss of access, or other consequences resulting from the use of this software. Use at your own risk.
+> **You are solely responsible for how you use CC-Router** — including compliance with the providers' terms, with the law, and with any data-protection obligations for the content you send through it, and for securing any instance you expose to a network.
+>
+> The software is provided "as is", without warranty of any kind (see the [MIT License](LICENSE)). The authors and contributors accept no liability for account bans or suspensions, loss of access or of subscription fees, unexpected charges, data loss or leaks, service interruptions, incorrect model output, or any other damage or consequence arising from the use of this software. **Use it at your own risk.**
 
 ---
 

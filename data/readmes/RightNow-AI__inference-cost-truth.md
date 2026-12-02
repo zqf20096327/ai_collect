@@ -6,7 +6,7 @@ and the date it was read. Verified on **2026-07-31**.
 
 **Who maintains this and why that matters.** This repo is maintained by
 RightNow AI, which sells GPU kernel optimization at
-[runinfra.ai](https://runinfra.ai). We make money when people run models on
+[rightnowai.co](https://www.rightnowai.co). We make money when people run models on
 their own GPUs. That is a direct conflict of interest with the question this
 repo answers, so read the numbers adversarially.
 
@@ -984,4 +984,4 @@ where the fixed bill divided by monthly volume equals the API's unit price.
 | MiniMax-M3 | 64x H100 | $91,699 | DeepSeek `deepseek-v4-flash` | $0.28 | 327,497M | 20,575M | no | no |
 | MiniMax-M3 | 16x H200 | $41,357 | OpenAI `gpt-5.6-terra` | $12 | 3,446M | 9,208M | yes | yes |
 | MiniMax-M3 | 16x H200 | $41,357 | Anthropic `Claude Sonnet 5` | $10 | 4,136M | 9,208M | yes | yes |
-| MiniMax-M3 | 16x H200 | $41,357 | Google Gemini `Gemini 3.6 
+| MiniMax-M3 | 16x H200 | $41,357 | Google Gemini `Gem

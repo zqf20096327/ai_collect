@@ -15,7 +15,11 @@ Zoom and Discord links are on the meetup page:
 https://www.meetup.com/handsonprogrammingevents/          
 ___________________________________________________________________________________________________________
 ### ======== 2026 ========   
-    
+
+### Paper for December 8, 2026:   
+Recursa: Toward Recursively Self-Improving Foundation Model Systems   
+https://arxiv.org/pdf/2611.04035    
+   
 ### Paper for December 1, 2026:    
 Understanding, Predicting, and Steering LLM Behavior via Representational Effective Theory    
 https://arxiv.org/pdf/2605.09294   
@@ -2306,7 +2310,4 @@ http://jmlr.csail.mit.edu/papers/volume15/wierstra14a/wierstra14a.pdf - ES paper
 
 
 ### Mar 27, 2017 - Hacker Dojo
-Aurobindo Tripathy will reprise a talk he's going to give at Embedded Summit this year.  His talk will survey recent progress in object detection from RCNN to Single Shot MultiBox Detector and Yolo 9000.
-
-
-#
+Aurobindo Tripathy will reprise a talk he's going to give at Emb

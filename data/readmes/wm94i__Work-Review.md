@@ -231,7 +231,7 @@ Supported providers: Ollama (local) / LM Studio (local) / OpenAI compatible / De
 | Linux x86_64 (X11 / Wayland) | `.deb` / `.rpm` / `.AppImage` |
 | Linux ARM64 (aarch64) | `.deb` / `.rpm` / `.AppImage` |
 
-**macOS:** Screenshots require the "Screen Recording" permission, and avatar linkage requires "Accessibility + Input Monitoring". If you see a "damaged" warning on first launch: `sudo xattr -rd com.apple.quarantine "/Applications/Work Review.app"`
+**macOS:** Screenshots require "Screen & System Audio Recording" ("Screen Recording") permission, and avatar linkage requires "Accessibility + Input Monitoring". If you see a "damaged" warning on first launch: `sudo xattr -rd com.apple.quarantine "/Applications/Work Review.app"`. If permissions keep failing after an update (even when the toggle still looks enabled), open **System Settings › Privacy & Security › Screen & System Audio Recording / Accessibility** (and **Input Monitoring** if avatar linkage is enabled), select any old **Work Review** entries and remove them with **`-`**, then click **`+`** or drag `/Applications/Work Review.app` back in, enable it, and restart Work Review (see [#143](https://github.com/wm94i/Work-Review/issues/143)).
 
 **Windows:** Depends on Microsoft Edge WebView2 Runtime.
 
@@ -243,7 +243,7 @@ Supported providers: Ollama (local) / LM Studio (local) / OpenAI compatible / De
 
 **[v1.2.1 stable](https://github.com/wm94i/Work-Review/releases/tag/v1.2.1) includes the Windows installer and portable ZIP. See the [changelog](./CHANGELOG.md#121---2026-11-28) for upgrade and compatibility details.**
 
-[v1.2.2-rc.1](https://github.com/wm94i/Work-Review/releases/tag/v1.2.2-rc.1) tests fixes for category confirmations (#194), assistant execution and avatar reliability. Enable “Receive test versions” on About and use the check button to receive it; test updates require confirmation, while portable and Linux builds use the release page. Back up the complete data directory before testing; stable Latest remains 1.2.1. See the [RC notes](./docs/release-notes/v1.2.2-rc.1-en.md).
+[v1.2.2-rc.3](https://github.com/wm94i/Work-Review/releases/tag/v1.2.2-rc.3) tests resilient prerelease update checks, stopping repeated macOS Screen Recording popups, the 3-permission macOS recovery guide (including Input Monitoring), a floating Settings save bar, and earlier 1.2.2-rc.1/rc.2 fixes. Enable “Receive test versions” on About and use the check button to receive it; test updates require confirmation, while portable and Linux builds use the release page. Back up the complete data directory before testing; stable Latest remains 1.2.1. See the [RC notes](./docs/release-notes/v1.2.2-rc.3-en.md).
 
 > **Windows 11 Smart App Control:** Windows packages currently have no commercial Authenticode signing, so Windows may block startup. Download from the official release page; follow administrator policy on managed devices. See [#139](https://github.com/wm94i/Work-Review/issues/139).
 

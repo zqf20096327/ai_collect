@@ -55,11 +55,13 @@ Turn it on in the **Route tab** (or `/sm route`). Spellmind plans your leveling 
 - **Quests that fit you:** quests above your level wait until you're ready (or in a group), and ones you can't take aren't listed.
 - **The mobs nearest your way:** a kill or collect step goes to the group of mobs that's least out of your way, not just the biggest. In the Wetlands above, that turned 20,900 yards of walking into 16,100.
 - **Worth the walk?** A far quest that gives little XP for the walk is marked "worth skipping?" and comes later. Skip any step; Back brings it back.
+- **Fastest leveling:** a switch on the Route tab. The route leaves out the quests that give little XP for the time they take (class quests and upgrades always stay; Back brings the rest back), and Where next says when another zone levels you faster than here.
+- **Your own pace:** how long a kill and a quest really take you is measured as you play, per character, and goes into every XP an hour figure. `/sm route why` says why a step sits where it is, and why each of your zone's other quests isn't on the route.
 - **Up to date by itself:** steps tick off the moment you finish them, and the plan is made again when your quest log changes. It holds still while you're on a flight path, and picks up where you land.
 
 **On your screen**
 
-- **The route window:** your current step, then the next ones, numbered as on the map, each with what else is done at the same spot ("Also here: 2 to pick up") and each quest's XP. At the bottom, what you're earning an hour, when you'll level, and the route's own estimate. It stays on screen through reloads, where you put it and at the size you left it, and folds down to the current step alone.
+- **The route window:** your current step, then the next ones, numbered as on the map, each with what else is done at the same spot ("Also here: 2 to pick up") and each quest's XP. At the bottom, what you're earning an hour (your last session's, greyed, just after you log in), when you'll level, and the route's own estimate. It stays on screen through reloads, where you put it and at the size you left it, and folds down to the current step alone.
 - **The arrow:** points to your next step with the yards to it, along the roads you've walked rather than straight through a mountain: a road walked all the way round is followed, not a straight line over the top.
 - **The world map:** numbered steps, the current one gold; each objective's area shaded; a line from you to the current step and on through the rest.
 - **The minimap:** the current step and the next one, with thin lines to them. On the rim with an arrow when it's farther.
@@ -67,8 +69,8 @@ Turn it on in the **Route tab** (or `/sm route`). Spellmind plans your leveling 
 
 **Where next, and the way there**
 
-- **When a zone runs dry,** Spellmind ranks the best zones for your level by the XP an hour their quests give you (the quests they lead to and those that open as you level included), against the time to get there.
-- **Pick one, and the route takes you there,** holding to it through the zones on the way, and a reload, until you arrive. "Quest here instead" changes your mind.
+- **When a zone runs dry,** Spellmind ranks the best zones for your level by how much XP their quests hold for you (the quests they lead to and those that open as you level included) and how fast, the time to get there counted: a zone worth a level or two comes before a quick stop of two quests. Each says what it's worth ("~0.8 levels") and its quests' levels.
+- **Pick one, and the route takes you there,** holding to it through the zones on the way, and a reload, until you arrive; done in a zone, the one it suggests is held the same way once you leave. "Quest here instead" changes your mind, and says what each zone pays.
 - **The way there, leg by leg:** the flight paths you know, the roads between zones, the tram, the boats and your hearthstone. The route window lists the legs, and the arrow and the map follow them.
 
 **Ready for a dungeon:** pick a dungeon on the Route tab, from **Where next** (it suggests the ones at your level with quests for you), or **Route** on the Dungeons tab. Spellmind routes you through its quests and the questlines that open them, across zones, to its door, and the turn-ins after the run. It knows every WoW Forever dungeon's way in, what's picked up or handed in during the run, and what waits for what; while you quest, a dungeon's quests wait under "In a run of …" instead of being stops in the zone. **Back to questing** in the route window takes you back. Inside a dungeon, where the game gives no position, the route window lists the run: its quests and what's left of each, what to pick up inside, the items a boss drops that start a quest, and what to hand in before you leave.
@@ -125,7 +127,7 @@ Things to ask:
 - "What in my bags is worth selling on the Auction House?"
 - "Plan my next 5 talent points"
 
-Answers use your real character: your gear, quest log, talents, gold and where you are. When an answer sends you somewhere it knows the coordinates of, a **Pin** button under it sets the game's map pin and arrow. With web search on, your AI can check quest and NPC details online, and answers that name places, NPCs or routes are double-checked before you see them (a switch in Settings turns that off).
+Answers use your real character: your gear, quest log, talents, gold and where you are. When an answer sends you somewhere it knows the coordinates of, a **Pin** button under it sets the game's map pin and arrow. With web search on, your AI can check quest and NPC details online (Claude, ChatGPT and Grok with their own search; for Gemini and Other, such as a model on your own computer, the app searches Wowhead, Brave Search or your own SearXNG), and answers that name places, NPCs or routes are double-checked before you see them (a switch in Settings turns that off).
 
 ### The panel, no AI needed
 

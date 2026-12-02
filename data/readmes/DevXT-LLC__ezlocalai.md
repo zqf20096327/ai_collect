@@ -161,7 +161,7 @@ To make remaining gaps visible from the build output, use `parity_report`. Add `
 
 ## Build
 
-Build dependencies include a C++17 compiler, CMake, pkg-config, OpenSSL, zlib, Brotli, ICU, libpng, libjpeg, libwebp (including demux), OpenBLAS, FFmpeg audio libraries, nlohmann-json 3.11+, and OpenCV 4.8+ with core/imgproc/videoio and FFmpeg support. On Debian/Ubuntu, the library packages include `libssl-dev zlib1g-dev libbrotli-dev libicu-dev libpng-dev libjpeg-dev libwebp-dev libopenblas-dev libavformat-dev libavcodec-dev libavutil-dev libswresample-dev nlohmann-json3-dev`. Native STT initialization also requires the PortAudio runtime (`libportaudio2`), included in the CUDA image; its C ABI is loaded directly without PyAudio or a Python runtime. Speaker diarization additionally uses `libsndfile1` and `libsoxr0`, also included in the CUDA image. Install a suitable OpenCV development package or build OpenCV and set `OpenCV_DIR` to its `lib/cmake/opencv4` directory. The CUDA Dockerfile builds OpenCV 4.13.0 from a SHA-256-verified archive. Video input uses `ffmpeg` on PATH; video integration tests also require `ffprobe` and `curl`.
+Build dependencies include a C++17 compiler, CMake, pkg-config, OpenSSL, zlib, Brotli, ICU, libpng, libjpeg, libwebp (including demux), OpenBLAS, FFmpeg libraries (libavformat, libavcodec, libavutil, libswresample, libswscale), and nlohmann-json 3.11+. On Debian/Ubuntu, the library packages include `libssl-dev zlib1g-dev libbrotli-dev libicu-dev libpng-dev libjpeg-dev libwebp-dev libopenblas-dev libavformat-dev libavcodec-dev libavutil-dev libswresample-dev libswscale-dev nlohmann-json3-dev`. Native STT initialization also requires the PortAudio runtime (`libportaudio2`), included in the CUDA image; its C ABI is loaded directly without PyAudio or a Python runtime. Speaker diarization additionally uses `libsndfile1` and `libsoxr0`, also included in the CUDA image. Video input uses `ffmpeg` on PATH; video integration tests also require `ffprobe` and `curl`.
 
 ```bash
 cmake -S native -B build
@@ -691,8 +691,8 @@ CUDA library, including LibTorch. See NVIDIA's
 [architecture compatibility rules](https://developer.nvidia.com/blog/nvidia-blackwell-and-nvidia-cuda-12-9-introduce-family-specific-architecture-features/).
 
 Pinned CMake and JSON headers supply versions newer than Ubuntu 22.04's
-packages. FFmpeg 6.1.2 supplies the resampler API used by native Whisper;
-OpenCV builds against those same libraries. Python is used by upstream
+packages. FFmpeg 6.1.2 supplies the resampler and video decoding APIs used by
+native Whisper and video input. Python is used by upstream
 Torch build tooling; the worker and its speech adapters are native C++.
 
 ```bash
@@ -976,4 +976,4 @@ Wan image conditioning uses C++ RGB decoding and Pillow's center-crop/Lanczos al
 
 Video requests use the current API defaults of 18 inference steps and 3.5 guidance. Forwarding tries `IMAGE_SERVER`, then `ROUTER_URL` when this worker lacks video capability, then the configured fallback under the reference availability/resource policy. Router dispatch preserves image and condition inputs; the image-server and fallback paths retain their respective reference field sets. `video_api_reference` replays 398 cases from the actual Python API and clients over native HTTP and checks positive/negative availability caching.
 
-Local video selects the reference's capability-ranked secondary CUDA-visible GPU when present. The C++ driver adapter respects CUDA visibility and requires no toolkit at build time. Video LLM handoff also retries restoration if the initial attempt leaves all prior LLMs unloaded, including when `VIDEO_RELOAD_LLM_AFTER_GENERATION=false`, matching the reference. `video_runtime_reference` covers 2,769 sour
+Local video selects the reference's capability-ranked secondary CUDA-visible GPU when present. The C++ driver adapter respects CUDA visibility and requires no toolkit at build time. Video LLM handoff also retries restoration if the initial attempt leaves all prior LLMs unloaded, including when `VIDEO_RELOAD_LLM_AFTER_GENERATION=false`, matching the reference. `video_runtime_reference` covers 2,769 source-derived ranking, placement, policy and restoration cases plus native driver/API integration. Auxiliary model eviction, complete residency/resource admission and real Wan inference remai

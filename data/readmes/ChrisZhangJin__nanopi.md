@@ -167,7 +167,7 @@ export OPENAI_API_KEY=sk-...
 export OPENAI_BASE_URL=https://api.deepseek.com/v1
 export OPENAI_MODEL=deepseek-v4-flash
 
-# Interactive TUI (default)
+# Interactive TUI: resume the most recent session in this directory
 nanopi
 
 # One-shot -p mode (Claude Code semantics)
@@ -187,6 +187,11 @@ nanopi --fork <id>
 
 ## CLI
 
+`nanopi` with no arguments behaves like `nanopi --continue`: it resumes the
+most recent session for the current directory, or starts a fresh one if there
+is no history. Explicit arguments keep their normal meaning; use `nanopi --`
+to start a fresh interactive session without other flags.
+
 | Flag | Default | Purpose |
 |---|---|---|
 | `--base-url` | `https://api.openai.com/v1` | OpenAI-compatible API root |
@@ -195,7 +200,7 @@ nanopi --fork <id>
 | `-m`, `--message` | (piped stdin) | User message; first positional arg also accepted. In `-p` mode, falls back to piped stdin |
 | `-p`, `--print` | false | Non-interactive mode |
 | `--output` | `text` | `-p` output: `text` \| `json` |
-| `--continue` | false | Resume the most recent session |
+| `--continue` | On only with no arguments | Resume the most recent session for this directory |
 | `--session <id>` | — | Resume by session id |
 | `--fork <id>` | — | Fork an existing session |
 | `--no-hooks` | false | Disable all hooks |
@@ -209,6 +214,50 @@ nanopi --fork <id>
 | `--profile <name>` | active profile | Use a config profile for this run only (see [Profiles](#profiles)) |
 | `--foreground [id]` | — | Bring a session working in the background back to the TUI (see [Background mode](#background-mode-background-nanopi---foreground)) |
 | `--background` | — | List the sessions working in the background and exit |
+
+## Session files (`/sessions`)
+
+Every session is a JSONL file in `~/.nanopi/sessions/` (or
+`$NANOPI_HOME/sessions/`). The files are append-only, since compaction adds a
+summary and never rewrites what came before. A bare `nanopi` also resumes the
+directory's last session, so the files would otherwise grow without bound.
+
+At startup (TUI and `-p`), once the run's session is known, nanopi prunes them
+best-effort. A failure here never stops startup.
+
+1. Sessions not modified for `keep_days` days are deleted (default **30**).
+2. If the directory is still over `max_total_mb` MiB (default **500**), the
+   oldest sessions are deleted until it is under the cap.
+
+These are never deleted: the session in use, each project's last session (the
+one `nanopi` resumes), sessions you named with `/name`, and any file modified in
+the last hour (another nanopi may be writing it). Only `<id>.jsonl` regular files
+are touched; symlinks and other files are left alone. Age is the file's mtime,
+because every turn appends to the file, so a session you resume daily stays young.
+
+```toml
+[session]
+keep_days = 30       # 0 disables the age rule
+max_total_mb = 500   # 0 disables the size cap
+```
+
+In the TUI:
+
+- `/sessions` (or `/sessions list`) lists every session on this machine, newest
+  first. Each row shows the short id, size, age, a `current` / `active` /
+  `named` / `recent` marker for protected sessions, the project dir and the name.
+  A total ends the list.
+- `/sessions clean` applies the configured policy now. `--older-than <N>d`
+  deletes unprotected sessions idle for N days, and `--all-but-active` deletes
+  every unprotected session. It prints each removed session and the bytes freed.
+
+```text
+0199e3a1    1.2 MiB  just now  current  ~/workspace/nanopi
+0199d0f7  310.4 KiB        2d  active   ~/src/blog
+0199a2c4   88.0 KiB       12d  named    ~/workspace/nanopi  "retention design"
+01989b10    4.1 MiB       41d           ~/tmp/scratch
+4 session(s), 5.7 MiB total, 3 protected · policy: keep 30d, cap 500 MiB
+```
 
 ## Profiles
 
@@ -279,14 +328,16 @@ nanopi needs a model's **context window** for two things: the usage bar in the
 status line, and deciding when to auto-compact the conversation. It ships a
 built-in table of ~163 models, but that table is baked into the binary — a model
 released after your build shows `?/128.0k` and auto-compaction falls back to a
-cruder char-count heuristic.
+cruder char-count heuristic. The former footer suffix `(auto)` referred to
+automatic context compaction, not thinking effort. Compaction still runs
+automatically; the footer now shows only the context bar (when it fits) and ratio.
 
 On first interactive run nanopi writes `~/.nanopi/models.json`. Add anything it
 doesn't know to `custom`:
 
 ```json
 {
-  "generated_by": "0.17.2",
+  "generated_by": "0.17.3",
   "custom": [
     { "id": "some-new-model", "vendor": "openai", "context_window": 2000000 }
   ],
@@ -339,15 +390,15 @@ at the bottom of the dock, under the footer:
 
 ```
 ● main  3 agents working · Ctrl+G details
-○ yearning-dump        read raw.json                                 12s
-○ msg-framework-dev    bash cargo test                             1m05s
-○ write release notes  queued                                         0s
+⠋ Ritchie a1 · 12s    yearning-dump       read raw.json
+⠙ Hopper a2 · 1m05s   msg-framework-dev   bash cargo test
+◌ Curie a3 · 0s       write release notes  queued
 ```
 
-Each worker row shows the agent's name, its latest tool call (refreshed about
-once a second), and elapsed time. `Ctrl+G` prints the full detail — activity
+Each worker row shows elapsed time beside the name and ID, followed by the
+task and latest activity when there is room. `Ctrl+G` prints the full detail — activity
 history, turns/tokens, worktree/branch, report path — into scrollback. An
-agent disappears from the strip when it finishes; its report is delivered
+agent stays briefly in the strip after it finishes; its report is delivered
 into the conversation, which is where you read results.
 
 **<kbd>Esc</kbd> stops the orchestrator's turn, not the agents.** <kbd>Esc</kbd>
@@ -367,7 +418,9 @@ on an empty prompt (or `/agents close`) closes it, and anything printed
 meanwhile lands in your scrollback. Terminals narrower than 90 columns get
 the detail card instead. `/agents show <id|name-prefix>` prints an agent's
 detail card (state, time, model, task, recent activity, report, paths);
-`/agents list` is the plain-text version. See [docs/agents.md](docs/agents.md).
+`/agents list` is a compact summary of all agents in the current run, grouped
+into active (running or queued) and finished. Known codenames include a short
+Chinese biography. See [docs/agents.md](docs/agents.md).
 
 **One shared status check watches all running agents.** As soon as an agent
 starts, nanopi begins checking on every live agent together — never one loop
@@ -403,14 +456,15 @@ silently restricted.
 
 ## Thinking effort (`/effort`)
 
-How hard the model thinks is one setting, shown in the footer as
-`effort:<level>`:
+The footer shows an explicitly configured, supported thinking control as
+`effort:<level>` (or `thinking:<tokens>` for a token budget). It omits the
+badge when the provider gets no explicit control.
 
 | Command | Effect |
 |---|---|
 | `/effort` | Show the level and exactly what the current model receives |
 | `/effort low \| medium \| high \| xhigh \| max` | Set it, from the next turn (`minimal` also works, = `low`) |
-| `/effort auto` | Send nothing; the model uses its own default (`medium` on Claude Opus 5.5) |
+| `/effort auto` | Send no explicit thinking setting; behavior is left to the provider |
 
 Shift+Tab cycles the same levels, and `/settings` sets the default for new
 sessions. What is sent depends on the model:
@@ -857,7 +911,8 @@ Host-side plugin state survives a reload, deliberately: the plugin's host-store 
 
 | Version | Status | Size | Notes |
 |---|---|---|---|
-| **v0.17.2** | current | 2.3 MB | Named agents (random historical figures, never repeated); agents say why they stopped and `/agents continue` picks them up; higher sub-agent limits; Dream with a live panel and a structured summary; `/image <path>` and auto-detected inline images with the logo at startup; input history position and line-wise arrows; build tag in `--version` |
+| **v0.17.3** | current | 2.2 MB | Bare `nanopi` resumes the last session; slimmer footer (no zero token counts, 12-column context bar, effective effort only) and compact bar; agent elapsed time beside name/id; `/agents list` grouped active/finished with short figure bios |
+| v0.17.2 | released | 2.3 MB | Named agents (random historical figures, never repeated); agents say why they stopped and `/agents continue` picks them up; higher sub-agent limits; Dream with a live panel and a structured summary; `/image <path>` and auto-detected inline images with the logo at startup; input history position and line-wise arrows; build tag in `--version` |
 | v0.17.1 | released | 2.2 MB | Live compaction progress with input queued until it finishes; collapsed agent reports (Ctrl+G shows all); per-agent progress bar; CJK-aware scrollback wrapping; Dream times in local time |
 | v0.17.0 | released | — | `/effort`; persistent experience library and nightly Dream; read-only agent panel and shared status checks |
 | v0.16.1 | released | 2.0 MB | `/goal` (work until a verified condition), `/loop` (fixed or self-paced), background mode (`/background`, `--foreground`); config profiles; per-command sudo gate; hybrid orchestrator; cut-off replies reported; shared input history |

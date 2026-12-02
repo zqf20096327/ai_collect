@@ -5,7 +5,7 @@
 <h1 align="center">Free-Research-Crew (免费助研团)</h1>
 
 <p align="center">
-  <b>你的免费助研团。</b>一支 AI 助研（RA）团队，把一个研究问题做成一篇完整的<br>
+  <b>你的免费助研团。</b>一支 AI 助研（RA）团队，在你的指导下把一个研究问题推进成一篇<br>
   <b>计算机科学</b>或<b>社会科学</b>论文 —— 真实验、真数据，而你始终是 PI。
 </p>
 
@@ -60,7 +60,7 @@
   <a href="https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills"><img src="https://raw.githubusercontent.com/brycewang-stanford/Auto-Empirical-Research-Skills/main/images/aers-readme-cover-cn.png" alt="AERS 实证研究智能体技能大全：从数据清洗到顶刊投稿" width="100%"></a>
 </p>
 
-> 🏆 **社会科学第一** &nbsp;·&nbsp; **[Auto-Empirical-Research-Skills (AERS)](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills)** 是我们的旗舰仓库 &nbsp;·&nbsp; ~5.3k ⭐
+> 🏆 **社会科学方向** &nbsp;·&nbsp; **[Auto-Empirical-Research-Skills (AERS)](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills)** 是我们的旗舰仓库 &nbsp;·&nbsp; ~5.3k ⭐
 
 做**社会科学实证研究**，从这里开始：
 
@@ -145,7 +145,7 @@ claude plugin install crew@free-research-crew
 
 ### ⭐ 重点技能
 
-> 🏆 **社会科学第一** &nbsp;·&nbsp; **[brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills)** &nbsp;·&nbsp; ~5.3k ⭐ &nbsp;·&nbsp; 🧩 已收录
+> 🏆 **社会科学方向** &nbsp;·&nbsp; **[brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills)** &nbsp;·&nbsp; ~5.3k ⭐ &nbsp;·&nbsp; 🧩 已收录
 > **社科实证研究**首选技能库：覆盖 **8 大社会科学学科**，自带 1,100+ 个经过基准测试与安全审计的实证研究技能，外加一张涵盖 119 个仓库、23,000+ 个技能的精选地图；从识别策略、数据清洗到回归表格与可复现论文全流程。搭配 [`skills/stata-code`](skills/stata-code)，可直接让智能体在 Stata 中跑 DiD / IV / RDD。收录于 [`skills/empirical-research-skills`](skills/empirical-research-skills)。
 
 > **[Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)** &nbsp;·&nbsp; ~59.1k ⭐ &nbsp;·&nbsp; 🧩 已收录
@@ -321,7 +321,7 @@ cd Free-Research-Crew
 | [uditgoenka/autoresearch](https://github.com/uditgoenka/autoresearch) 🧩 | ~6.9k | Claude Code · Shell | Claude 自主研究 skill：受 Karpathy autoresearch 启发的自主目标迭代，内置命令安全护栏（拒绝 mkfs/dd/nc 等危险命令）。 |
 | [Galaxy-Dawn/claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar) 🧩 | ~6.1k | Claude Code · MCP | 半自动科研助手；集成 Zotero + Obsidian + MCP。 |
 | [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) 🧩 | ~6.1k | MCP · Python | 把 Zotero 文献库接入任意 MCP 智能体：讨论论文、生成摘要、分析引用。 |
-| [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) 🧩 | ~5.3k | Claude Code · Codex | **🏆 社会科学第一。** 1,100+ 个实证研究技能，外加 23,000+ 个技能的生态地图，覆盖 8 大社科学科。 |
+| [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) 🧩 | ~5.3k | Claude Code · Codex | **🏆 社会科学方向。** 1,100+ 个实证研究技能，外加 23,000+ 个技能的生态地图，覆盖 8 大社科学科。 |
 | [Norman-bury/research-writing-skill](https://github.com/Norman-bury/research-writing-skill) 🧩 | ~3.7k | Claude Code · Python | 中文社区热门科研写作助手：论文结构、润色、图表文字与投稿准备。 |
 | [Adkid-Zephyr/anti-defensive-writing-Skill](https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill) | ~3.5k | Agent Skills | 极致轻量的“反防御性写作”学术写作原则（中英）。偏提示词形态，仅列出。 |
 | [google-deepmind/science-skills](https://github.com/google-deepmind/science-skills) 🧩 | ~3.6k | Agent Skills · Python | Google DeepMind 官方科学技能包——40 个接地气、省 token 的技能，接入 AlphaGenome、AFDB、UniProt 等 30+ 数据库与工具。 |
@@ -424,7 +424,7 @@ cd Free-Research-Crew
 | 层级 | 依托 | 带来什么 |
 |---|---|---|
 | 🏛️ **学术渊源** | **[Stanford REAP / SCCEI](https://sccei.fsi.stanford.edu/reap)** —— 斯坦福中国经济与制度研究中心 | 在实证经济学方法论上有长期发表积累，深耕应用因果推断。 |
-| 🔧 **工程交付** | **[CoPaper.AI](https://copaper.ai)** —— 实证研究 AI 助手 | 内置 20 个计量方法论技能（DID / IV / RDD / PSM / DML 等），Supervisor + 4 个子智能体架构，一句话触发，自动产出可发表的结果。 |
+| 🔧 **工程交付** | **[CoPaper.AI](https://copaper.ai)** —— 实证研究 AI 助手 | 内置 20 个计量方法论技能（DID / IV / RDD / PSM / DML 等），Supervisor + 4 个子智能体架构，用自然语言发起分析，结果由研究者审阅。 |
 | ⚙️ **开源引擎** | **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** —— 因果推断引擎 | 900+ 函数，一个 `import statspai as sp` 搞定，MIT 开源。社科赛道的 Econometrician 默认用它做估计与稳健性检验。 |
 
 ## 🤝 贡献
@@ -475,3 +475,13 @@ cd Free-Research-Crew
 由 <a href="https://copaper.ai"><strong>CoPaper.AI</strong></a> 维护，孵化于 <a href="https://sccei.fsi.stanford.edu/reap"><strong>Stanford REAP / SCCEI</strong></a> · 实证研究 AI 助手
 
 </div>
+
+<!-- BEGIN statspai-ecosystem (generated from brycewang-stanford/ecosystem.json) -->
+
+## StatsPAI ecosystem
+
+- **Library.** [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) (causal inference and econometrics in Python, checked against R and Stata)
+- **Tools and evidence.** [stata-code](https://github.com/brycewang-stanford/stata-code) (lets coding agents, Jupyter and VS Code drive Stata) · [statspai-book](https://github.com/brycewang-stanford/statspai-book) (online book, in progress) · [awesome-econometric-books-with-code](https://github.com/brycewang-stanford/awesome-econometric-books-with-code) (twelve textbooks redone in Python, checked against Stata) · [p-hacking-skills](https://github.com/brycewang-stanford/p-hacking-skills) (measures specification search by coding agents)
+- **Skills and workflows.** [Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills) (agent skills for empirical research) · [Awesome-Journal-Skills](https://github.com/brycewang-stanford/Awesome-Journal-Skills) (journal-specific skill packs) · [Free-Research-Crew](https://github.com/brycewang-stanford/Free-Research-Crew) (a crew of RA agents, you stay the PI) · [Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow) (staged workflow from idea to draft)
+
+<!-- END statspai-ecosystem -->
