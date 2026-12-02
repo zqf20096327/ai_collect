@@ -4502,11 +4502,11 @@
   }
  },
  "datalab-to/marker": {
-  "commit_90d": 50,
-  "commit_7d": 2,
+  "commit_90d": 51,
+  "commit_7d": 4,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4519,10 +4519,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118"

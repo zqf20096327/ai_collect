@@ -4649,10 +4649,10 @@
   }
  },
  "SAOS-3624/dsh-see-now": {
-  "rel_ver": "v0.0.3",
-  "rel_pub": "2026-11-01",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "rel_ver": "v0.2.9",
+  "rel_pub": "2026-11-25",
+  "rel_days": 7,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4665,9 +4665,9 @@
    "HTML": 7,
    "Batchfile": 1
   },
-  "enriched_at": "20261103",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "release": "20261102",
+   "release": "20261202",
    "security": "20261102",
    "contrib": "20261102",
    "lang": "20261102",

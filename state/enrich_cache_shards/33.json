@@ -4655,10 +4655,10 @@
   }
  },
  "hasso5703/alzeo": {
-  "commit_90d": 1142,
-  "commit_7d": 129,
-  "rel_ver": "v1.41.0",
-  "rel_pub": "2026-11-01",
+  "commit_90d": 1850,
+  "commit_7d": 169,
+  "rel_ver": "v1.60.0",
+  "rel_pub": "2026-12-01",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4675,10 +4675,10 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261102",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261102",
    "contrib": "20261102",
    "lang": "20261102"

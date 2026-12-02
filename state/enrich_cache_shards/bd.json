@@ -139,11 +139,11 @@
   }
  },
  "bostrot/wslmanager": {
-  "commit_90d": 328,
-  "commit_7d": 16,
-  "rel_ver": "v2.6.1",
-  "rel_pub": "2026-11-19",
-  "rel_days": 6,
+  "commit_90d": 198,
+  "commit_7d": 18,
+  "rel_ver": "v2.7.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -159,10 +159,10 @@
    "C++": 1,
    "Shell": 1
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

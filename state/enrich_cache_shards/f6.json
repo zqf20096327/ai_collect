@@ -700,10 +700,10 @@
  },
  "AgentSafeLabs/safelabs-eval": {
   "commit_7d": 0,
-  "commit_90d": 106,
+  "commit_90d": 113,
   "rel_ver": "v0.12.0",
   "rel_pub": "2026-10-24",
-  "rel_days": 9,
+  "rel_days": 39,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -716,10 +716,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261102",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

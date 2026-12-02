@@ -4311,11 +4311,11 @@
    "CSS": 2,
    "PowerShell": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261202",
   "dim_ts": {
    "commit": "20261130",
    "release": "20261130",
-   "security": "20261102",
+   "security": "20261202",
    "contrib": "20261102",
    "lang": "20261102"
   }

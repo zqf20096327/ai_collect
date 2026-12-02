@@ -4012,11 +4012,11 @@
   }
  },
  "realchendahuang/FlareMo": {
-  "commit_90d": 622,
-  "commit_7d": 59,
-  "rel_ver": "v0.25.0",
-  "rel_pub": "2026-11-01",
-  "rel_days": 1,
+  "commit_90d": 628,
+  "commit_7d": 0,
+  "rel_ver": "v0.33.0",
+  "rel_pub": "2026-11-18",
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4032,10 +4032,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261102",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261102",
    "contrib": "20261102",
    "lang": "20261102"

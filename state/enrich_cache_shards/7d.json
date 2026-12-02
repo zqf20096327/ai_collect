@@ -490,11 +490,11 @@
   }
  },
  "zilliztech/VectorDBBench": {
-  "commit_90d": 31,
-  "commit_7d": 4,
+  "commit_90d": 33,
+  "commit_7d": 5,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-09-10",
-  "rel_days": 76,
+  "rel_days": 83,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -508,10 +508,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

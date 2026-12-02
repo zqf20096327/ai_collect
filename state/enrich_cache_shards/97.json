@@ -2277,12 +2277,12 @@
   }
  },
  "kuberay-project/kuberay": {
-  "commit_90d": 106,
-  "commit_7d": 4,
-  "rel_ver": "v1.7.3",
-  "rel_pub": "2026-11-23",
-  "rel_days": 2,
-  "rel_n90": 4,
+  "commit_90d": 99,
+  "commit_7d": 3,
+  "rel_ver": "v1.8.0",
+  "rel_pub": "2026-11-26",
+  "rel_days": 6,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2297,10 +2297,10 @@
    "Makefile": 1,
    "HTML": 1
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021"

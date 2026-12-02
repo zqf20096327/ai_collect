@@ -3993,12 +3993,12 @@
   }
  },
  "muaaz9329/cheap-ag": {
-  "commit_90d": 99,
-  "commit_7d": 56,
-  "rel_ver": "v1.2.7",
-  "rel_pub": "2026-10-31",
-  "rel_days": 2,
-  "rel_n90": 2,
+  "commit_90d": 178,
+  "commit_7d": 3,
+  "rel_ver": "v1.5.1",
+  "rel_pub": "2026-11-22",
+  "rel_days": 10,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4012,10 +4012,10 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261102",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261102",
    "contrib": "20261102",
    "lang": "20261102"

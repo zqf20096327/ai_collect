@@ -1425,16 +1425,16 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261202",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261102"
+   "commit": "20261202"
   },
-  "commit_90d": 25,
-  "commit_7d": 3
+  "commit_90d": 31,
+  "commit_7d": 0
  },
  "ly1836/spring-ai-rag-demo": {
   "rel_ver": "4.0.0",

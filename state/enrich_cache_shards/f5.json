@@ -297,8 +297,8 @@
   }
  },
  "emarco177/langchain-course": {
-  "commit_7d": 0,
-  "commit_90d": 2,
+  "commit_7d": 3,
+  "commit_90d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -307,10 +307,10 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261125",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

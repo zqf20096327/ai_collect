@@ -2245,10 +2245,10 @@
    "JavaScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021"

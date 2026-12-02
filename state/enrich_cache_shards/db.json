@@ -583,11 +583,11 @@
   }
  },
  "ranxi2001/zero2Agent": {
-  "commit_90d": 16,
+  "commit_90d": 12,
   "commit_7d": 0,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-08-26",
-  "rel_days": 91,
+  "rel_days": 98,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -603,10 +603,10 @@
    "CSS": 15,
    "TeX": 2
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261202",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
