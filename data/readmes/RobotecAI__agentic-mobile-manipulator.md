@@ -44,7 +44,7 @@ Backup video link: https://vimeo.com/1138627688/dbfa881a27
 
 - Software stack: ROS 2, O3DE and [RAI](https://github.com/RobotecAI/rai)
 - Hardware platform: **AMD Ryzen™ AI** processor hosting robotics stack and embodied agentic AI multi-agent system
-- Model stack: [**Liquid AI's LFM2-VL**](https://www.liquid.ai/) (Vision-Language Model) optimized for AMD hardware
+- Vision-Language Model: [**Qwen3-VL-4B-Instruct**](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) for inspection and perception
 - Local LLM (Qwen3.6-35B-A3B) for planning, instruction parsing, and dialogue
 - Local inference across **CPU, GPU (llama.cpp / Vulkan) and the AMD Ryzen™ AI NPU (FastFlowLM)** — the safety VLM runs on the NPU, freeing the GPU for the LLM and perception VLM
 - Robot platform: Mobile manipulator (Robotnik Kairos) in ROS 2 simulated warehouse environment
@@ -68,10 +68,12 @@ This project was made possible thanks to AMD, who supported the development and 
 - Code and assets in this repository: [Apache License 2.0](LICENSE). Copyright 2025-2026 Advanced Micro Devices, Inc. Developed by Robotec.ai.
 - Robotec.ai asset gems (`gems.repos`, cloned by `pixi run clone-gems`): assets made by Robotec.ai are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Third-party items in these gems keep their own licenses.
 - Robot model (`project_gems/KairosPlus`): meshes from the Robotnik RB-KAIROS+ description and the Universal Robots UR10 description, BSD-3-Clause.
-- Inference engines (`inference/`): llama.cpp (MIT) and the RobotecAI fork of FastFlowLM (see [NOTICE](./NOTICE); the published Docker images are GPU-only and do not include it).
+- Inference engines (`inference/`): llama.cpp (MIT) and FastFlowLM (see [NOTICE](./NOTICE)).
 - Models are downloaded at run time and are used under their own licenses.
 
 [NOTICE](NOTICE) gives the source and license of each third-party item.
+
+Source code offer for components of our former Docker images: https://robotecai.github.io/source-offer/
 
 ## Contributing
 

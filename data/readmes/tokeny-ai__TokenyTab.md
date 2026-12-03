@@ -17,10 +17,12 @@
   </p>
 
   <p>
+    <a href="#快速安装">快速安装</a> ·
+    <a href="https://chromewebstore.google.com/detail/tokenytab/dohjggcaeldigijembfbbjdiaackhbdm">Chrome 商店</a> ·
+    <a href="https://microsoftedge.microsoft.com/addons/detail/ongkldekhcipedilejibnbjbeialaclb">Edge 商店</a> ·
     <a href="#演示视频">演示视频</a> ·
     <a href="#核心亮点">核心亮点</a> ·
     <a href="#界面预览">界面预览</a> ·
-    <a href="#快速安装">快速安装</a> ·
     <a href="#完整功能">完整功能</a> ·
     <a href="#架构">技术架构</a> ·
     <a href="#参与贡献">参与贡献</a>
@@ -29,24 +31,71 @@
 
 <br />
 
+> TokenyTab 把浏览器上下文（标签页、历史、书签）、个人知识库、任务专注和 136 个开箱即用的网站工具整合成一个由 AI 驱动的新标签页与侧边栏工作台。**没有后端服务器，不上传个人数据，无需折腾 API Key 或 MCP 配置，打开新标签页就能让 AI 替你干活。**
+
+## 快速安装
+
+支持 **Chrome 120+**、**Edge** 及其他 Chromium 内核浏览器。
+
+### 方式一：从应用商店安装（推荐）
+
+无需开启开发者模式，支持自动更新：
+
+- **Chrome 应用商店**：打开 [Chrome 应用商店中的 TokenyTab](https://chromewebstore.google.com/detail/tokenytab/dohjggcaeldigijembfbbjdiaackhbdm)，点击「添加至 Chrome」。
+- **Microsoft Edge 加载项**：打开 [Microsoft Edge 加载项中的 TokenyTab](https://microsoftedge.microsoft.com/addons/detail/ongkldekhcipedilejibnbjbeialaclb)，点击「获取」。
+
+### 方式二：下载发行版（手动安装）
+
+1. 前往 [Releases](https://github.com/tokeny-ai/TokenyTab/releases) 页面下载最新版本的 `tokenytab-x.y.z.zip` 并解压到本地目录。
+2. 打开扩展管理页：Chrome 访问 `chrome://extensions`（Edge 访问 `edge://extensions`）。
+3. 开启右上角「**开发者模式**」→ 点击「**加载已解压的扩展程序**」→ 选择刚才解压的目录。
+4. 新建标签页，跟随首次引导配置模型渠道（填写 API Key 并测试连接）及按需开启可选浏览器权限即可开始使用。
+
+### 方式三：从源码构建
+
+需要 Node.js 22+：
+
+```bash
+git clone https://github.com/tokeny-ai/TokenyTab.git
+cd TokenyTab
+npm install
+npm run build    # 生产构建，输出到 dist/
+```
+
+然后在 `chrome://extensions` 开启「开发者模式」加载 `dist/` 目录即可。
+
+<details>
+<summary>其他开发与打包脚本</summary>
+
+```bash
+npm run dev      # vite build --watch，监听文件变更并输出到 dist/
+npm run check    # TypeScript 类型检查
+npm run package  # 生产构建并打包到 release/tokenytab-<version>.zip
+npm run places   # 重新生成天气地点列表 public/places.json
+```
+
+**发布新版本**：版本号只在 `package.json` 维护。执行 `npm version 0.7.0 --no-git-tag-version`，会自动同步 `package-lock.json` 与 `public/manifest.json`（`npm run check` 会校验三者一致），提交后推送 `v*` 标签（例如 `git tag v0.7.0 && git push origin v0.7.0`），或在 GitHub Actions 手动触发 **Release** 工作流，CI 会自动完成类型检查、构建、打包并创建 GitHub Release。
+
+</details>
+
+---
+
 <a id="演示视频"></a>
 
 https://github.com/user-attachments/assets/0750f75b-cd56-46af-99b2-86cd5cfea2ba
 
 <div align="center">
   <p>
-    <sub>AI 流式输出与多主题对比 · 107 个网站工具全景 · 自由卡片缩放与互动 · 实时外观与天气主题切换 · <a href="https://github.com/tokeny-ai/TokenyTab/releases/download/v0.6.2/TokenyTab-Demo-1080p.mp4">下载 1080p 原画质版 (42 MB)</a></sub>
+    <sub>AI 流式输出与多主题对比 · 136 个网站工具全景 · 自由卡片缩放与互动 · 实时外观与天气主题切换 · <a href="https://github.com/tokeny-ai/TokenyTab/releases/download/v0.6.2/TokenyTab-Demo-1080p.mp4">下载 1080p 原画质版 (42 MB)</a></sub>
   </p>
 </div>
-
-> TokenyTab 把浏览器上下文（标签页、历史、书签）、个人知识库、任务专注和 107 个开箱即用的网站工具整合成一个由 AI 驱动的新标签页与侧边栏工作台。**没有后端服务器，不上传个人数据，无需折腾 API Key 或 MCP 配置，打开新标签页就能让 AI 替你干活。**
 
 ---
 
 ## 核心亮点
 
-### ⚡ 网站工具：复用你的登录态，把 107 个网站和网页应用变成 AI 工具
-- **免 API Key、直接用登录态**：内置 **107 个** 网站工具（覆盖搜索资讯、创作设计、文档效率、开发、游戏娱乐、学习研究、生活出行、购物比价），支持 JSON 接口、页面抓取、后台标签页读取、网页应用操作和深度内置引擎 5 种执行模式。
+### ⚡ 网站工具：复用你的登录态，把 136 个网站和网页应用变成 AI 工具
+- **免 API Key、直接用登录态**：内置 **136 个** 网站工具（覆盖 AI 对话、AI 生成、搜索资讯、创作设计、文档效率、开发、游戏娱乐、学习研究、生活出行、购物比价），支持 JSON 接口、页面抓取、后台标签页读取、网页应用操作和深度内置引擎 5 种执行模式。
 - **不只是搜索，而是把专业网站变成 AI 生产力能力**：直接让 AI 驱动 **Photopea** 脚本修图、**iLoveIMG** 去背景 / 人脸打码 / 图像放大、**QuickChart** 画 2x 高清统计图表、**Kroki** 渲染 PlantUML / D2 / Graphviz / C4 架构图、**LaTeX** 数学公式出图、**代码美图**直接导出高清 PNG、**云端代码沙箱**真跑 Python / JS / Go / Rust / SQLite 验证结果，还能一键深读 B 站视频+热评与 GitHub 仓库完整 README。搜到的图片和上一步生成的图，下一句就能继续处理。
 - **越用越会干活（AI 自动沉淀工具）**：AI 在没有现成工具的网站上替你办成一件事后，可以把做法自动存成新的「网站工具」（或点浏览器操作卡上的「存为网站工具」），下次一句话直接复用。
 
@@ -94,52 +143,12 @@ https://github.com/user-attachments/assets/0750f75b-cd56-46af-99b2-86cd5cfea2ba
 
 ---
 
-## 快速安装
-
-支持 **Chrome 120+**、**Edge** 及其他 Chromium 内核浏览器。
-
-### 方式一：下载发行版（推荐）
-
-1. 前往 [Releases](https://github.com/tokeny-ai/TokenyTab/releases) 页面下载最新版本的 `tokenytab-x.y.z.zip` 并解压到本地目录。
-2. 打开扩展管理页：Chrome 访问 `chrome://extensions`（Edge 访问 `edge://extensions`）。
-3. 开启右上角「**开发者模式**」→ 点击「**加载已解压的扩展程序**」→ 选择刚才解压的目录。
-4. 新建标签页，跟随首次引导配置模型渠道（填写 API Key 并测试连接）及按需开启可选浏览器权限即可开始使用。
-
-### 方式二：从源码构建
-
-需要 Node.js 22+：
-
-```bash
-git clone https://github.com/tokeny-ai/TokenyTab.git
-cd TokenyTab
-npm install
-npm run build    # 生产构建，输出到 dist/
-```
-
-然后在 `chrome://extensions` 开启「开发者模式」加载 `dist/` 目录即可。
-
-<details>
-<summary>其他开发与打包脚本</summary>
-
-```bash
-npm run dev      # vite build --watch，监听文件变更并输出到 dist/
-npm run check    # TypeScript 类型检查
-npm run package  # 生产构建并打包到 release/tokenytab-<version>.zip
-npm run places   # 重新生成天气地点列表 public/places.json
-```
-
-**发布新版本**：同步更新 `package.json` 与 `public/manifest.json` 的 `version` 后，推送 `v*` 标签（例如 `git tag v0.4.0 && git push origin v0.4.0`）或在 GitHub Actions 手动触发 **Release** 工作流，CI 会自动完成类型检查、构建、打包并创建 GitHub Release。
-
-</details>
-
----
-
 ## 完整功能
 
 | 模块 | 说明 |
 |---|---|
 | **AI 智能体** | 基于 [pi](https://github.com/earendil-works/pi)（`@earendil-works/pi-ai` + `@earendil-works/pi-agent-core`）+ 内置工具 + 网站工具 + 12 个浏览器操作工具；新标签页与侧边栏共用本地对话 |
-| **网站工具** | 内置 107 个常用工具（含 16 个深度内置引擎：Photopea、iLoveIMG、QuickChart、Kroki、LaTeX、代码美图、代码沙箱运行、B站视频+热评、GitHub 仓库深读等）；支持自建工具与 AI 自动总结沉淀 |
+| **网站工具** | 内置 136 个常用工具（含 16 个深度内置引擎：Photopea、iLoveIMG、QuickChart、Kroki、LaTeX、代码美图、代码沙箱运行、B站视频+热评、GitHub 仓库深读等）；用已登录的豆包、即梦、通义万相账号生图 / 生视频；支持自建工具与 AI 自动总结沉淀 |
 | **浏览器操作** | 可访问性快照 + `[ref=eN]` 引用：打开、点击、输入、按键、滚动、选择、提取文字、截图、后退、关闭，在独立标签页中运行 |
 | **工作现场** | 纯本地分析近 7 天浏览习惯（不调用 AI），按时段与跨天规律推荐接着打开的网站，自动过滤已开页面与搜索/登录页 |
 | **标签整理** | AI 按任务将标签聚类为 Chrome 标签组，建议可关闭的标签，一键关闭重复标签或休眠闲置标签 |

@@ -16,7 +16,7 @@ It stores semantically typed thoughts in an append-only, hash-chained memory log
 
 **Fleet Orchestration at Scale** — one project manager agent decomposes work, dispatches a parallel fleet of specialists, each pre-warmed with shared memory, and synthesizes results wave by wave. MentisDB is the coordination substrate: every agent reads from the same chain and writes its lessons back. The fleet's collective intelligence compounds.
 
-**Versioned Skill Registry** — skills are not just stored, they are versioned like a git repository. Every upload to an existing `skill_id` creates a new immutable version (stored as a unified diff). Any historical version is reconstructable. Skills can be deprecated or revoked while full audit history is preserved. Permanent delete is the explicit exception: it removes the skill and all versions so the same `skill_id` can be reused. Uploading agents with registered Ed25519 keys must cryptographically sign their uploads — provenance is verifiable, not assumed.
+**Versioned Skill Registry** — skills are not just stored, they are versioned like a git repository. Every upload to an existing `skill_id` creates a new immutable version (stored as a unified diff). Any historical version is reconstructable. Skills can be deprecated or revoked while full audit history is preserved. Permanent delete is the explicit exception: it removes the skill and all versions so the same `skill_id` can be reused. Uploading agents with registered Ed25519 keys must cryptographically sign their uploads — provenance is verifiable, not assumed. A skill is global (every chain sees it) or **private to one chain**, so a family-office chain's operating rules never reach an agent on another chain; see [Chain-scoped skills](#chain-scoped-skills).
 
 **Session Resurrection** — any agent can call `mentisdb_recent_context` and immediately know exactly where the project stands, what decisions were made, what traps were already hit, and what comes next — without re-reading code, re-running exploratory searches, or asking the human to re-explain context that was earned through hours of work.
 
@@ -1879,6 +1879,4 @@ bind and a reverse proxy lists that name in `MENTISDB_DASHBOARD_ALLOWED_HOSTS`.
 the dashboard, whose certificate carries the name). It is a public DNS record that points at
 `127.0.0.1`, but MentisDB does not control it: whoever controls that name (a lapsed domain, a
 compromised registrar account) could serve a page and rebind the name to your loopback
-daemon, and a plain-HTTP listener would take the page for "same-origin". So the plain HTTP
-MCP and REST ports (`9471`, `9472`) answer `403` to `Host: my.mentisdb.com` unless you opt in
-with `MENTISDB_DASHBOARD_ALLOWED
+daemon, and a pla

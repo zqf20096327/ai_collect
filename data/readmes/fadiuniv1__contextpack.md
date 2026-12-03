@@ -5,6 +5,8 @@
 **Pack a repository into a token-budgeted Markdown file you can paste into any LLM or coding agent.**
 
 [![npm](https://img.shields.io/npm/v/contextpack-cli?style=for-the-badge)](https://www.npmjs.com/package/contextpack-cli)
+[![npm downloads](https://img.shields.io/npm/dm/contextpack-cli?style=for-the-badge)](https://www.npmjs.com/package/contextpack-cli)
+[![CI](https://github.com/fadiuniv1/contextpack/actions/workflows/ci.yml/badge.svg?style=for-the-badge)](https://github.com/fadiuniv1/contextpack/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
@@ -23,7 +25,7 @@ Filling a context window to the last token produces a prompt the model cannot an
 - [Tutorial: from zero to a ready-to-paste context file](#tutorial-from-zero-to-a-ready-to-paste-context-file)
 - [Headroom, file caps and outlines](#headroom-file-caps-and-outlines)
 - [Automatic mode, skill and MCP](#automatic-mode-skill-and-mcp)
-- [Honest token accounting](#honest-token-accounting)
+- [Token accounting](#token-accounting)
 - [Command reference](#command-reference)
 - [How files are selected](#how-files-are-selected)
 - [Recipes](#recipes)
@@ -340,7 +342,7 @@ default and accept the same tuning options as `--auto`. Pass `facts` to
 
 ---
 
-## Honest token accounting
+## Token accounting
 
 A pack is only smaller if the **whole pasted document** is smaller than the
 alternative. Headers, fences, the directory tree and the question all cost
@@ -456,6 +458,7 @@ skip message instead of pretending it ran.
 | --format FMT | markdown, plain or json. Default markdown. |
 | --list | List candidates with token costs and status instead of packing. |
 | --max-lines N | Truncate files longer than N lines. Default 2000. |
+| --max-files N | Cap how many candidate files are considered. Default 3000. |
 | --no-gitignore | Ignore .gitignore and .ignore rules. |
 | --no-history | Do not boost files with recent Git activity. |
 | --no-redact | Disable secret redaction. |
@@ -521,6 +524,9 @@ npx contextpack-cli . -c
 
 # Smallest useful context for a question
 npx contextpack-cli . --auto --ask "Where is the bug?" -o context.md
+
+# Huge repos: rank down instead of stopping at the candidate limit
+npx contextpack-cli . --max-files 200 -o context.md
 ~~~
 
 ---
@@ -581,6 +587,7 @@ gitingest and code2prompt are also good options if you prefer their ecosystems o
 - [x] Git-aware relevance scoring from commit history
 - [x] Clipboard output
 - [x] `--auto` compact packs, an agent skill and an MCP server
+- [x] Candidate file cap (`--max-files`)
 
 Ideas and pull requests are welcome. Open an issue first for anything large.
 
@@ -588,6 +595,4 @@ Ideas and pull requests are welcome. Open an issue first for anything large.
 
 ## Contributing and license
 
-See CONTRIBUTING.md for setup and ground rules. MIT licensed — see LICENSE.
-
-If this saved you time, a star helps other developers find it.
+See CONTRIBUTING.md for setup and ground rules. MIT licensed - see LICENSE.

@@ -1,4 +1,4 @@
-# Boa: Linear-Time Context Compression with State-Space Encoding
+# [AAAI-27] Boa: Linear-Time Context Compression with State-Space Encoding
 
 Boa is a plug-and-play online context compressor built on a Mamba state-space model (SSM). It encodes arbitrary-length text context in a single linear-time $\mathcal{O}(L)$ pass into a compact sequence of continuous representations or Key-Value (KV) caches, conditioning a frozen target LLM without fine-tuning or modifying the LLM.
 

@@ -3,9 +3,11 @@
 
 # Bricks 🧱
 
-> Bricks is the open-source Clay alternative for lead enrichment and outreach automation, running entirely on your own machine. No monthly subscriptions, no credit systems, no data leaving your computer.
+> Bricks is the open-source Clay.com alternative for lead enrichment, cold email and outreach automation, running entirely on your own machine. No credits, no subscriptions, no data leaving your computer.
 
-https://github.com/user-attachments/assets/7995b9ee-ab2c-4d15-b38e-6171345ee409
+
+https://github.com/user-attachments/assets/f6c35e6b-27b9-49b7-8903-c6c340203fb7
+
 
 Most data enrichment platforms charge $200–400/month in base fees, then charge again per enrichment run in their own credit system. You also hand over your entire lead list to a cloud server just to run what is essentially a web search and an AI call.
 
@@ -210,3 +212,7 @@ Open issues, pull requests, and forks are welcome. If you hit a site the Puppete
 ---
 
 *Bricks — your data, your machine, your keys.*
+
+## License
+
+Bricks is [AGPL-3.0](LICENSE). Use it, self-host it, modify it — free, forever. If you run it as a network service, you must release your modified source (that's what keeps the alternative actually open).

@@ -8,7 +8,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/korean-report-hwpx)](https://pypi.org/project/korean-report-hwpx/) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-korean--report--hwpx-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.UpstageAI/korean-report-hwpx) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Built with Upstage Solar Pro 4](https://img.shields.io/badge/Built%20with-Upstage%20Solar%20Pro%204-7A3FF2)](https://www.upstage.ai/) · [English](README-EN.md)
 
-**공무원 공문서(보고서·보도자료·기안문)를 기관 서식 HWPX로.** 쓰고 있는 AI(Claude·ChatGPT 등)가 메모·초안을 공문서 구조로 정리하면, 이 서버가 작성 규칙을 알려 주고 구조를 점검한 뒤 52개 중앙행정기관의 서식 규칙값으로 한글(HWPX) 파일을 그립니다. 서식은 정책브리핑 보도자료 2,670건 조사로 정한 값입니다. 도구 7개, 외부 전송 없음·API 키 불필요 — 모든 처리는 설치한 컴퓨터 안에서 끝납니다.
+**공무원 공문서(보고서·보도자료·기안문)를 기관 서식 HWPX로.** 쓰고 있는 AI(Claude·ChatGPT 등)가 메모·초안을 공문서 구조로 정리하면, 이 서버가 작성 규칙을 알려 주고 구조를 점검한 뒤 52개 중앙행정기관의 서식 규칙값으로 한글(HWPX) 파일을 그립니다. 서식은 정책브리핑 보도자료 2,670건 조사로 정한 값입니다. 도구 10개, 외부 전송 없음·API 키 불필요 — 모든 처리는 설치한 컴퓨터 안에서 끝납니다.
 
 > 결과물은 초안입니다. 한글에서 확인한 뒤 쓰세요. 이 서버는 원고를 외부로 보내지 않습니다.
 
@@ -22,7 +22,7 @@
    - 맥: `curl -LsSf https://astral.sh/uv/install.sh | sh`
    - 윈도: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 2. **Claude 앱 설정 → 개발자(Developer) → 구성 편집(Edit Config)** 으로 열린 `claude_desktop_config.json`에 아래 `mcpServers` 내용을 넣고 저장합니다.
-   앱이 `uvx`를 못 찾으면 `command`에 전체 경로를 씁니다(맥 터미널에서 `which uvx`로 확인, 예: `/Users/이름/.local/bin/uvx`).
+   앱이 `uvx`를 못 찾으면 터미널에서 `which uvx`를 실행하고, 출력된 전체 경로를 그대로 `command`에 넣습니다.
 3. **Claude 앱을 완전히 종료했다가 다시 열고** "이 메모를 1쪽 보고서로 만들어 줘"라고 요청합니다.
 
 ```json
@@ -37,6 +37,7 @@
 ```
 
 - API 키·환경변수 필요 없음. 만든 파일은 `~/korean-report-hwpx/`에 저장됩니다(`KOREAN_REPORT_HWPX_OUT_DIR`로 변경, 이전 이름 `KOREAN_GOV_DOCS_OUT_DIR`도 인식).
+- `build_document`는 문서와 부속 파일을 저장 폴더 안에만 씁니다. 상대 저장 경로는 저장 폴더 기준이며, 로컬 그림은 작업 폴더 또는 저장 폴더에서 읽습니다.
 - 윈도에서 쓰기: [docs/WINDOWS.md](docs/WINDOWS.md)
 
 ## 이렇게 동작합니다
@@ -121,17 +122,20 @@ korean-report-hwpx
 ---
 
 <details>
-<summary><b>도구 (7개)</b></summary>
+<summary><b>도구 (10개)</b></summary>
 
 | 도구 | 하는 일 |
 |---|---|
 | `get_writing_guide` | 문서 종류 판단 기준, 작성 규칙(□ 두괄식 한 문장·ㅇ 근거·- 세부, 명사형 종결, 사실·숫자 창작 금지, 기호는 텍스트에 넣지 않음, 참고·붙임 구조, 기안문 항목 번호·날짜·금액·끝 표시·붙임), 구조 JSON 스키마·예시. MCP prompt `writing_guide`로도 제공 |
 | `draft_press_structure` | 사실 메모(누가·언제·무엇, 배경·핵심 내용·계획, 인용, 담당 부서, 숫자 등)를 보도자료 구조 JSON 초안으로 옮긴다. 메모에 없는 문장·숫자·이름을 만들지 않으며, 리드·인용·표·참고 자료를 규칙에 맞게 배치한다 |
 | `check_structure` | 생성 전 점검: 필수 필드, text 속 기호, 계층 건너뜀, □ 두 문장 이상, 명사형 종결 아닌 문장, 긴 제목, `target_pages` 분량, 기안문은 필수 키·to·disclosure 허용값·결재란 drafter/approver 필수·attachments 문자열 목록 검증 |
+| `check_official_format` | 저장된 HWPX의 공문서 형식 9개를 점검하고 측정값·판정·위치와 틀린 규칙 수를 반환. 출력 좌표나 적용 정보가 필요한 항목은 잴 수 없음으로 표시 |
 | `build_document` | 구조 JSON → 기관 서식 HWPX. 입력 정규화(기호·대시·앞 공백 제거) + 고칠 점(`warnings`) 반환. 기안문은 `doc_type="official"`, 금액 한글 병기 경고·날짜 정규화 포함 |
 | `build_from_structure` | `build_document`의 별칭(이전 이름, 인자 같음) |
 | `list_ministries` | 지원 기관과 문서 종류별 지원 여부(보고서: 기관 규칙/공통 규칙, 보도자료: 본문 방식, 기안문: 공통 서식) |
 | `get_rules` | 기관·문서 종류별 서식 규칙값(계층별 기호·글꼴·크기·내어쓰기·빈 줄, 제목 상자·표 머리, 기안문은 rules_official/_공통.json) |
+| `read_form` | 기존 HWPX의 이름 있는 표 칸과 왼쪽 제목으로 식별되는 빈 표 칸·체크 칸의 ID·이름·현재 값 반환 |
+| `fill_form` | 이름이나 ID에 한 줄 값 또는 체크 상태를 입력해 새 HWPX로 저장. 없는 칸은 찾지 못함으로 반환 |
 
 </details>
 
@@ -147,6 +151,7 @@ korean-report-hwpx
 | 분량 점검 | 목표 쪽수(`target_pages`)를 주면 본문 쪽수·마지막 쪽 채움을 재서 넘침·덜 참·붙임 없음을 경고 |
 | 1쪽 보고서 규칙 | "첫 장이 보고의 전부" — 개요는 표, □는 한 문장 압축, 되묻지 않게 꽉 채우고 세부는 붙임(작성 가이드에 포함) |
 | 자간 맞춤 | 문단마다 자간·장평을 골라 마지막 줄에 한두 글자만 남지 않게. 맥+한글이 있으면 `polish=True`로 실제 줄 배치에 맞춰 다듬기 |
+| 편집 가능한 개요 번호 | 구조에 `"outline_numbering": true`를 넣으면 보고서·기안문의 항목을 한글에서 추가·삭제하거나 수준을 바꿀 때 번호가 갱신됩니다. 보고서는 붙임에도 적용됩니다. |
 | 서식 세 가지 | 표준 · 내부 결재(`report_kind="internal"`) · 간소화(`style="simplified"`, 마크다운 동시 출력) |
 
 </details>
@@ -202,6 +207,8 @@ korean-report-hwpx
 - 정책브리핑(korea.kr) 보도자료 2,667건 본문 실측(52개 중앙행정기관) — C
 
 </details>
+
+표준 보고서의 항목 기호는 `□ → ㅇ → - → 가)`이며, 4단계(`l4`)는 가)·나)·다) 순으로 표시하고 상위 항목이 바뀌면 가)부터 다시 시작합니다. 입력에 번호가 있어도 한 번만 표시합니다.
 
 <details>
 <summary><b>간소화 모드 (style="simplified")</b></summary>

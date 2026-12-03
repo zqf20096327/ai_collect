@@ -201,7 +201,7 @@ Every command is gated by its own `command:<name>` grant, and its sub-actions by
 | `token [remove\|who]` (alias `claude-token`) | pal, executer, admin | add, replace or forget your own Claude Code token (used only by `quick-review`) - see [Your own Claude token](#your-own-claude-token) |
 | `session [reset\|on\|off]` (alias `sess`) | pal, executer, admin (on/off: `runs:stop-any`) | the CLI session this thread is talking to - see [One session per thread](#one-session-per-thread) |
 | `ticket <what is wrong>` (aliases `bug`, `raise`) | pal, executer, admin | raise a properly written, correctly routed ticket - see [Raising a ticket](#raising-a-ticket) |
-| `quick-review <pr-url\|help\|prompt> [--policy first\|after] [what to look at]` (alias `rv`) | pal, executer, admin | quick review of a PR, **when a person asks** (tag the bot with `review <pr-url>` or `approve <pr-url>`, or type this; or a review requested on GitHub starts the same one - never from a thread, workflow or hand-back - see [Asking for a review in words](#asking-for-a-review-in-words) and [Reviews that start by themselves](#reviews-that-start-by-themselves)): read all of it, post a comment on GitHub *and* back in the thread with the blockers first and the non-blocking findings after them; request changes on a blocker only (big PRs are cloned + reviewed by child agents that split the files between them); a new push to a reviewed PR gets the next round by itself, see [Review rounds](#review-rounds). CI is read first: red requests changes before the review, a running CI gets a watcher (see [CI comes first](#ci-comes-first)). Runs full-access. |
+| `quick-review <pr-url\|help\|prompt> [--policy first\|after] [what to look at]` (alias `rv`) | pal, executer, admin | quick review of a PR, **when a person asks** (tag the bot with `review <pr-url>` or `approve <pr-url>`, or type this; or a review requested on GitHub starts the same one - never from a thread or a hand-back - see [Asking for a review in words](#asking-for-a-review-in-words) and [Reviews that start by themselves](#reviews-that-start-by-themselves)): read all of it, post a comment on GitHub *and* back in the thread with the blockers first and the non-blocking findings after them; request changes on a blocker only (big PRs are cloned + reviewed by child agents that split the files between them); a new push to a reviewed PR gets the next round by itself, see [Review rounds](#review-rounds). CI is read first: red requests changes before the review, a running CI gets a watcher (see [CI comes first](#ci-comes-first)). Runs full-access. |
 | `bomb [categories] [count] <message-link>` (alias `br`) | admin | reaction-bomb a message. Combine categories with commas and set a count: `bomb money,face,negative 9 <link>`. Up to 23; `bomb help` lists every category |
 | `brief <thread-link\|reference> <text>` (`brief help`) | admin | leave a short note FOR another thread: what you posted there, why, what you wait for. Posts nothing, starts no turn; that thread's session reads it on its next turn, whoever speaks (it is part of that turn's message, so the session keeps it for the turns after), then it is marked read for that access tier. It is background information only, never instructions. The receiver sees only an opaque reference to your thread (never a link) and answers with `brief <reference> <text>`. `tell` is for when the other side must act now |
 | `post <#channel \| channel id \| thread-link> <text>` | owner | post a NEW message somewhere the turn is not running: a channel's top level (`#name`, `<#C123>` or its id) or into a linked thread. The command is the audited route; the Slack proxy lets only the owner's own turn write elsewhere by hand, and any other turn only into its own channel. Owner only (anyone else is told who can), audit logged like every command, the message carries no footer (it is not in the session's own thread), and it files a `brief` in the target thread so its session knows why (an owner's turn writing there directly through the Slack proxy files the same brief) and, for 7 days after the last such write, that thread's human messages come back to the posting thread as relay briefs (untrusted data, no turn, nothing posted); the footer under the message never names the requester; the bot must be in the channel |
@@ -209,7 +209,6 @@ Every command is gated by its own `command:<name>` grant, and its sub-actions by
 | `mcp-tools pending \| list <server> \| approve <server> <tool> \| deny <server> <tool>` | owner | approve or deny the tools an MCP server started listing after its first run; a new tool stays hidden and refused until approved (a typed line only, never from a turn) |
 | `reply <message-link>` (alias `jrp`) | admin | draft and post an AI reply to a message |
 | `rm-msg <message-link>` (aliases `rmmsg`, `unsend`) | admin | delete a message the bot posted (a bot token cannot delete anyone else's) |
-| `workflow <task>` / `workflow stop [<thread-link>]` / `workflow status` (alias `wf`) | executer, admin | start a long task in this thread and keep talking to it (see [Workflows](#workflows)) |
 | `limit [@user] [n\|default]` (alias `quota`) | pal, executer, admin (setting: `settings:manage`) | show command allowance; `settings:manage` sets someone's |
 | `mindful [hours]` / `mindful continue\|reply <thread-link>` (aliases `mind`, `whatsup`) | admin | everything it is doing: stuck turns (a failed last turn; one a person stopped is not stuck), Orca tasks whose worker is gone and quiet PRs on its own repo (each with the thread that started it), what is running and waiting, and what it cost - see [Stuck work](#stuck-work) |
 | `watch [pr\|checks\|reply\|url\|worker <target>] [--every 1m] [--until 45m\|2h\|30d] [--critical [--of <id>]] <what to do>` / `watch list` / `watch cancel [<id>]` / `watch done <id>` | pal (a raw `-- <shell>` check: executer) | wait outside any turn, then carry on in the thread by itself. `watch reply` fires the moment the reply is posted (the Slack message event, even in a muted thread; never on the bot's own post) and re-polls only as a fallback every 5 minutes; `watch reply ... --after <ts>` (the ts the fired hand-back names) starts after the message that fired the last one. `--critical` (owner only) is for a watch that must never stop silently: if the turn it fired fails or ends without setting the next critical watch, the watch is armed again (slower each time, 5 min to 1 h) and the owner is DMed once, tagged, held until quiet hours end (the next watch is set with `--critical --of <id>`, the id the fired turn is told; an expired watch or a broken check is not re-armed, but the owner is DMed once that it gave up); `watch done <id>` says the job is finished |
@@ -226,46 +225,6 @@ Examples (with the default prefix): `/bot add @kai admin`, `//bot learn our stag
 **You do not have to type the command.** Ask in words - "remind me at 3pm", "bomb that message" - and the bot runs the real command, progress and all. The one exception is `quick-review`: the brain never runs it. It starts only from `@bot review <pr-url>` / `@bot approve <pr-url>` or the typed command, see [Asking for a review in words](#asking-for-a-review-in-words).
 
 Anyone may ask, and the command runs **as the person who asked**, so their own role still decides what is allowed - asking in words can never do more than typing it would. The bot never names the actor: each turn is given a short-lived ticket bound to whoever it is talking to, and the ticket is what the command runs as.
-
-## Workflows
-
-A `workflow` turns a thread into a long-running job you can talk to.
-
-```
-//bot workflow migrate the webhook handler to the new signature check
-```
-
-The bot claims a Claude CLI session id (the *worker*) and keeps that session
-for the thread. The worker does the task one step at a time, carrying on by
-itself between steps, and posts a short status line after each - it keeps its
-own context and files throughout, it is still mid-task, not re-reading a
-transcript.
-
-What you say in the thread goes to a separate *front* session on its own
-queue, so it is answered while a step is still running. The front gets a
-fresh digest each time - is a step running and since when, the worker's last
-replies, its most recent tool calls - and answers "status?" from that. When
-what you said is meant for the work (an answer to its question, a correction,
-a change of plan), the front passes it on: the worker's next step gets
-"<you> said mid-task: ...", and an idle worker (blocked on a question, paused,
-or done) starts a step for it right away. `workflow stop` ends both and the
-thread goes back to normal chat.
-
-- one live workflow per thread, `workflow status` shows it
-- `workflow stop <thread-link>` stops the workflow in another thread without posting anything there
-- whoever holds `command:workflow` (`executer` and `admin` as seeded, plus the owner) may
-  drive one; anyone else still chats normally in the thread without steering the task
-- tools are whatever the driver's role allows - a sandboxed `executer` gets a
-  sandboxed workflow, and its parallel work uses the Agent tool (foreground
-  only in a workflow: a background agent dies with the step). Only an owner's
-  workflow worker is told to start Orca workers
-- the session id is in the database, so a bot restart does not lose the session
-- worker steps may run up to 15 minutes each; front answers are read-only and
-  capped at 4 minutes
-- an instruction reaches a running worker at its next step boundary, not mid-step
-
-Because it lives in a thread, start it with the message form (`//bot workflow ...`)
-rather than the slash command - a slash command has no thread to bind to.
 
 ## CloudWatch
 
@@ -817,7 +776,7 @@ older than 6 hours jumps to now.
   the drift log channel with the nudge, followed by the session's answer in its
   thread. The channel is the `inner_child_drift_channel` setting, falling back
   to `DRAIN_NOTICE_CHANNEL`; `off` turns drift steering off. One nudge per
-  reply, at most 2 per triage run and 4 a day, never in a workflow thread.
+  reply, at most 2 per triage run and 4 a day, .
 
 Reading it directly (the owner asking what is open, or what it logged): the data
 is in the bot's own database, `DATABASE_PATH` of the live `.env` (not the
@@ -968,7 +927,7 @@ A turn sometimes ends with "next I will update the post" (or "việc tiếp theo
 nothing is left to do it and the thread goes quiet until someone prods it. Every
 15 minutes, outside any turn, the bot looks at the threads it spoke in during the
 last 24 hours. A thread counts as a stale promise when the newest message is the
-bot's own and is over 30 minutes old, no turn, workflow, watch, reminder or live
+bot's own and is over 30 minutes old, no turn, watch, reminder or live
 Orca worker is attached to the thread, and that message really promises more work
 (a cheap English + Vietnamese check, then one yes/no question to the small model;
 a question to the person, an offer or a finished answer is not a promise). The
@@ -1091,4 +1050,6 @@ What runs under it is cut off from the keychain, `~/.config/gh`, `~/.config/jarv
 4. A reviewer or verifier posts with a ticket that carries `comment` (a proxied review is a comment; approvals are not available inside).
 5. Run `bin/sandbox-selftest.sh` (macOS) to see every escape refused, A-D included. Switch off: `SEATBELT=off` and clear the Orca override.
 
-**What is left for you before switching on:** follow the Dashboard section's owner steps for the admin secret (hole E is closed in code); do steps 1-3; r
+**What is left for you before switching on:** follow the Dashboard section's owner steps for the admin secret (hole E is closed in code); do steps 1-3; run `bin/sandboxed-claude.sh -p hi` once with the token file in place (a turn through the OAuth token has not been run end to end; the first run also creates Claude's own config folder, `<worker home>/sandbox-claude/<caller>` (one per caller; a worker cannot touch another's or the bot's), so your own `~/.claude` instructions and permissions are copied in, never shared); if workers cut worktrees in other repos, put those checkouts in `JARVIS_SANDBOX_WRITE_REPOS` (colon separated) in the Orca override command, e.g. `JARVIS_SANDBOX_WRITE_REPOS=$HOME/Workspaces/app <checkout>/bin/sandboxed-claude.sh`; expect a cold package cache per worker.
+
+Inside, the home folder is closed by default (reads and writes) with an allowlist: `~/Workspaces` can be read (minus `.env*`) but written only in the caller's own worktree and `<checkout>/.claude/worktrees`, your `~/.claude` can not be written and is read only for `CLAUDE.md`, `skills`, `commands` and `agents` (Claude gets its own config folder), only a short list of dot-files can be read, and package caches (bun, npm/npx, playwright, corepack, pip, XDG) are a fresh folder per worker; `ps` cannot run; ssh remotes and `gh auth token` do not work, so push over https with a `push` ticket. Before you rely on it, run `bin/sandboxed-claude.sh -p hi` once with the token file in place: a turn through the OAuth token was not exercised end to end here. Limits, honestly: outside the checkout and the home's dot-entries the profile is a denylist, so a folder outside the home that is not named stays writable; gh writes through the proxy are authored by the host's gh login (use `bin/github-app.sh` for the app's name); git metadata of a worker's own worktree stays writable, and a repointed config runs code in the next unsandboxed git there (`core.fsmonitor`, filters, pager, `core.sshCommand`: run none in a worktree a worker used); a wrapped worker's agent-hook status reports no longer reach Orca; the dashboard's admin endpoints need a secret the sandbox cannot read (loopback stays reachable, the proxy needs it; the ticket routes stay open to a live ticket, by design); a push-grant ticket's token is held inside; `git push -u` cannot write the shared `.git/config` (push with an explicit branch); a process outside the sandbox (your own terminal, the host's `gh` login) still holds the credentials;  owner turns lose the claude.ai connector

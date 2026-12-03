@@ -36,6 +36,10 @@
   <a href="INSTALL.md">Install guide</a>
 </p>
 
+<p align="center">
+  New to cerne? Watch <a href="https://youtu.be/aQbZYMN4B64">Stop re-explaining your project to your AI agent</a> (4 min).
+</p>
+
 ![cerne's own dashboard: features by state, a calendar of project activity, open lint debts and the corpus reduction: the share of the documentation the agent does not have to search](docs/assets/ui-dashboard.png)
 
 *cerne's own dashboard, captured in November 2026 when the project had 403 features. cerne is developed with cerne, and the open lint debts on screen are real. The figures elsewhere in this README were measured later, on 2026-11-16.*
@@ -174,6 +178,8 @@ What is in it and what to try: [examples/demo](examples/demo/README.md). On a ce
 
 ## Quickstart
 
+Watch it on video: [How to start using cerne with your AI agent](https://youtu.be/ItOu9dL_bYQ).
+
 Install with Homebrew (macOS or Linux):
 
 ```bash
@@ -252,7 +258,7 @@ The end of `init`, `cerne next` and the Dashboard then show knowledge first step
 
 ### Agents without a shell: MCP
 
-`cerne mcp` serves the project to any MCP client over stdio. Eight tools read: `status`, `brief`, `next`, `search`, `show`, `context` and `ask` return exactly what the command of the same name prints with `--json`, and `guide` answers how to use cerne itself from its skill, help and FAQ. None of them writes anything, and `ask` returns the ranked sources without calling a model. Four tools record knowledge the way the CLI does, with the same refusals: `note_new`, `note_supersede` (correct a note with new content, or retire it), `reference_new` and `runbook_new`. None passes `--force`, none creates or moves a feature or a decision, and none creates or changes a golden-path note, since those become agent skills. Writes are recorded as an agent unless `CERNE_ACTOR` says otherwise. `cerne mcp --read-only` serves only the eight reading tools.
+`cerne mcp` serves the project to any MCP client over stdio. Eight tools read: `status`, `brief`, `next`, `search`, `show`, `context` and `ask` return exactly what the command of the same name prints with `--json`, and `guide` answers how to use cerne itself from its skill, help and FAQ. None of them writes anything, and `ask` returns the ranked sources without calling a model. Five tools record knowledge the way the CLI does, with the same refusals: `note_new`, `note_supersede` (correct a note with new content, or retire it), `reference_new`, `runbook_new` and `research_new` (a research: question, method, findings and gaps). None passes `--force`, none creates or moves a feature or a decision, and none creates or changes a golden-path note, since those become agent skills. Writes are recorded as an agent unless `CERNE_ACTOR` says otherwise. `cerne mcp --read-only` serves only the eight reading tools.
 
 In a project-scoped config (for example a `.mcp.json` at the project root, which the client starts from there):
 

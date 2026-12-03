@@ -29,7 +29,7 @@ OpenCode v2 uses `plugins` and `providers`. Discovery settings belong under `pro
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-models-discovery@2.3.1"
+    "opencode-models-discovery@2.4.0"
   ],
   "providers": {
     "gateway": {
@@ -73,7 +73,7 @@ For OpenCode v1 (`1.18.29+`), use `plugin`, `provider`, and `options`:
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugin": ["opencode-models-discovery@2.3.1"],
+  "plugin": ["opencode-models-discovery@2.4.0"],
   "provider": {
     "lmstudio": {
       "npm": "@ai-sdk/openai-compatible",
@@ -118,7 +118,22 @@ Example using `models.dev`:
 }
 ```
 
-`models.dev` uses `https://models.dev/models.json` by default and supports a custom `modelInfoEndpoint`. Provider-specific formats read metadata from the provider's own response or endpoint. See [Model Metadata Enrichment](docs/configuration.md#model-metadata-enrichment) for format-specific paths and behavior.
+`models.dev` uses `https://models.dev/models.json` by default and supports a custom `modelInfoEndpoint`. When a provider exposes models under renamed or plan-specific ids, `modelInfoAliases` maps each discovered id to the catalog key that describes it:
+
+```json
+{
+  "modelsDiscovery": {
+    "enabled": true,
+    "modelInfoFormat": "models.dev",
+    "modelInfoAliases": {
+      "k3.1-pro": "moonshotai/kimi-k3.1-pro",
+      "kimi-for-coding": "moonshotai/kimi-k2.8-preview"
+    }
+  }
+}
+```
+
+Provider-specific formats read metadata from the provider's own response or endpoint. See [Model Metadata Enrichment](docs/configuration.md#model-metadata-enrichment) for format-specific paths and behavior.
 
 ## Common options
 

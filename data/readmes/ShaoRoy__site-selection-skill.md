@@ -11,7 +11,7 @@
 - **全链路可审计**：结论、证据、财务逐层附公式与代入值，附录列字段来源；缺省值与估算值进《待确认的假设》台账。
 - **纯 Python 计算内核**：`scripts/site_core.py` 只用标准库，6 个核心工具零第三方依赖；Node / TypeScript 只承担 HTML 渲染与 DSH 原生插件。
 - **多宿主接入**：三种装法共用同一套引擎与口径——WorkBuddy 导入技能包；DeepSeek Harness 走 `install.ps1` + 原生插件；Claude Code / claude.ai 按 Agent Skills 目录规范安装（见 [INSTALL-CLAUDE.md](INSTALL-CLAUDE.md)）；其余 Agent 有 shell 即可直接调 `scripts/*.py`。
-- **617 条断言 + 21 步 CI**：每次 push 全跑，不设 `continue-on-error`、不设 `|| true`；2 条缺 GDAL 的用例显式跳过，不计入通过数。
+- **13 组门禁 + 25 步 CI**：每次 push 全跑，不设 `continue-on-error`、不设 `|| true`；2 条缺 GDAL 的用例显式跳过，不计入通过数。
 
 **适用人群**
 
@@ -67,7 +67,7 @@ python scripts/site_core.py selftest      # 82/82，零网络、零 Key
 
 ### 设计原则
 
-- **不判断"能不能开"**，只列证据与缺口
+- **只陈述事实，不输出任何结论性判词**：列证据与缺口，不给裁决
 - **每个数字可追溯**：公式 + 代入值 + 结果
 - **缺省必须披露**：用了默认值就写进台账
 - **不用可刷的数据验证模型**（点评评分 / 月售一律不采）
@@ -119,51 +119,22 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 
 这些业态**能算财务与商圈**（`finance` / `geo` 用你自己填的参数），但 `benchmark` 没有对标数据，调用会明确返回 `matched: false` 并提示如何补 `data/formats.json`，报告也会明确标注——**不会静默套用餐饮基准冒充**。
 
-> **产能模型按业态分流**：座位×翻台只对餐饮堂食成立。
-> 餐饮走 `seat_turnover`：座位 = 前厅 ÷ 前厅每座面积，**翻台 = 堂食客流 ÷ 座位**（堂食客流 = 全口径客流 × `dine_in_share`），并做产能上限校验；
-> 非餐饮走 `per_sqm`：只做坪效门槛与投入对账，**不产出座位数、翻台率与产能校验**。
-> 非餐饮若既无内置坪效、又未提供营业额，`finance` 直接返回 `missing_benchmark` 并给出三种补法，
-> 不会套用餐饮兜底坪效（旧行为会拿 900 元/㎡/月 估出 35 个座位，纯属虚构）。
+> **产能模型按业态分流**：营业额由什么决定，就按什么算。
+> 餐饮堂食走 `seat_turnover`（座位 × 翻台）；卤味熟食、便利店、纯外卖、**现场烘焙面包**等走 `per_sqm`（只做坪效对账）；
+> **茶饮 / 咖啡 / 包子铺 / 馄饨等档口走 `none`**——5㎡ 卡地铁口能日销上万、100㎡ 在死胡同只有几千，
+> 坪效与翻台的分母都是伪变量，改按出杯（出单）能力算，**不产出座位数、翻台率与产能校验**。
+> （走 `none` 的业态共 16 个，占 52 条业态预设的三分之一。）
 >
-> 非餐饮业态暂无行业营收基准数据集，仅支持基于租金与固定成本计算保本 / 达标坪效，暂不提供业态常规产能上限估算。
+> **面积口径链**：建筑面积 → 套内 → 后厨 → 前厅 → 座位，四步分开算，报告里每一步都标口径。
+> 实用率按**铺面类型**取（商场铺 0.57 / 街铺 0.80，由地址解析出的 POI 类型自动判定），不再按面积猜；
+> 公式、参数依据与证据链见 [`docs/area-basis-trace.md`](https://github.com/ShaoRoy/site-selection-skill/blob/main/docs/area-basis-trace.md)，
+> 参数自洽由 `tools/check-space-params.py` 强制把关（52 条业态预设全过才放行）。
 >
-> 堂食营收占比 `dine_in_share` 初始为业务经验预设；有门店真实流水拆分数据时，可传入实测值覆盖，结果更准确。
->
-> **空间模型的面积口径链（v2.10.69 起）**：建筑面积 → 套内 → 后厨 → 前厅，四步分开算。
->
-> ```
-> 套内 = 建筑面积 × util_rate      默认 0.641（广州商场铺 12 样本中位；街铺实测通常 0.80~0.90）
-> 后厨 = 套内 × kitchen            kitchen 是「占套内」比，不是「占建筑面积」
-> 前厅 = 套内 − 后厨
-> 座位 = 前厅 ÷ seat               seat 是前厅每座面积（物理锚：桌型 + 过道 + 动线，图纸可核验）
-> ```
->
-> 以前把「建筑 / 厨房 / 营业」压成一行，三个数分属两种口径，加起来对不上；
-> 现在报告里写成完整链路，每一步都标口径。座位数因此普遍下降（1,500㎡ 酒楼：348 → 240 座），
-> **这是修正不是退化**——旧口径把后厨占比乘在建筑面积上、又按建筑口径算前厅，虚高约 45%。
-> 口径溯源与证据链见 `docs/area-basis-trace.md`，参数自洽由 `tools/check-space-params.py` 强制把关。
->
-> **堂食 / 外带营收拆分（`dine_in_share`，v2.10.69 起）**：翻台的定义就是「座位被坐几轮」，只属于堂食。
-> 茶饮、烘焙、卤味等外带为主业态的营收大头不经过座位——以前把**全部营收**拿去除以座位，
-> 茶饮会算出 14.65 次/日的翻台（超上限 5.0，触发假告警）；按 30% 堂食占比拆分后是 **4.396 次/日**（green）。
->
-> ```
-> 堂食营收 = 日营业额 × dine_in_share     正餐默认 1.0；茶饮 0.3 / 咖啡 0.6 / 烘焙 0.55
-> 外带营收 = 日营业额 × (1 − dine_in_share)  外带不占座位，只走坪效门槛
-> 翻台 / 容量利用率 / 保本翻台 / 达标翻台 / 产能校验：全部用堂食口径
-> 坪效（保本坪效 / 达标坪效）：仍按全店口径——它由成本反推，是全店面积的产出
-> ```
->
-> **营业额来源决定判定强度（v2.10.69）**：未提供营业额时，引擎按业态坪效基准估算出一个数——
-> 这个数**不参与**翻台自洽、红档风险、营收匹配判定（否则等于拿自己的估算值指责自己）；报告列出「未计算项及原因」。
-> 填入实测营业额后，这些判定才会启用。
->
-> 两套口径**不可混用**：报告用「营收拆分」行把堂食/外带两个数摆出来，读者可自行复算翻台。
-> `dine_in_share` 可由 `space.dine_in_share` 覆盖；门禁校验它在 `[0,1]`。
 > **报告里的「坪效」只有一个方向：反推门槛，不预测营业额。**
-> `保本坪效` = 不亏本必须做到的每㎡月营业额；`达标坪效` = 按目标回本期需要做到的水平。
-> 两个都由租金、人力、摊销和毛利率反推，**不含任何客流或营业额假设**，所以跟"这家店是纯实体还是实体+线上"无关。
-> 想知道能不能做到，把实测营业额填进来——工具只判盈亏，不替你估收入。
+> `保本坪效` = 不亏本必须做到的每㎡月营业额；`目标坪效` = 按目标回本期需要做到的水平。
+> 两个都由租金、人力、摊销和毛利率反推，**不含任何客流或营业额假设**。
+> 未提供实测营业额时，引擎按业态基准估一个数，并明确标为估算、**不参与**翻台自洽与风险判定，
+> 同时在报告里列出「未计算项及原因」——不拿自己的估算值指责自己。
 
 #### 适用范围
 
@@ -173,7 +144,7 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 
 - **来源**：`data/benchmarks.json`，行业基数 × 城市系数；内置值只是缺省代入，不是某家店的最好成绩，也不是实测。
 - **覆盖**：内置以餐饮为主；零售 / 生活服务 / 教培 / 仓配可算财务与商圈，但 `benchmark` 返回 `matched: false` 并提示补 `data/formats.json`，报告标注「业态参数未校准」。
-- **实测校准（已脱敏）**：`data/calibration/guangzhou-2024q4.json` 收录广州商场铺谈铺样本的统计分布——实用率中位 **64.1%**（n=12，四分位 60.0%–65.7%）、实用口径租金单价中位 **462 元/㎡/月**（n=14）、管理费中位 **35 元/㎡/月**（n=9）与租约条款分布；已去除项目名、商圈名与逐铺租金，仅保留区间统计。用途是人工校验量级，**引擎尚未自动套用**（套用会改变座位与翻台口径）。
+- **实测校准（已脱敏）**：`data/calibration/guangzhou-2024q4.json` 收录广州商场铺谈铺样本的统计分布——实用率中位 **64.1%**（n=12，四分位 60.0%–65.7%）、实用口径租金单价中位 **462 元/㎡/月**（n=14）、管理费中位 **35 元/㎡/月**（n=9）与租约条款分布。脱敏统计已迁入 `local/guangzhou.json`：商场实用率、租期与递增可作 A 级默认；租金与管理费只作点位校验，不自动补齐月租。
 - **替换**：改键或换档案，在 `param_source` 写明依据；报告会标注本次命中 A 本地实测 / B 内置基准 / C 模型估算 / D 占位 的哪一级。
 - **缺城市**：返回 `city_in_benchmark: false` 与可用城市列表，不套用其他城市；补录与改造见[跨城市 / 跨地区适配](#跨城市--跨地区适配)。
 
@@ -241,16 +212,17 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 | 人流动线 | 停留时长 | 等时圈 + 现场动线阻断实测 |
 | 客群画像 | 人口属性画像 | 职住比 + 住宅/写字楼结构（代理） |
 
-### 本地数据位（自己长期维护的官方数据）
+### 本地数据位（A 级实测/公开市场数据）
 
 项目在 `local/` 留了一个**专门放数据的地方**：你常驻的城市（例如广州）可以持续按官方公布数据更新，
 其他城市由你自行调取维护。项目**不写爬虫、不主动抓取**。
 
-- 复制 `local/_template.json` 为 `<城市>.json`，逐条填 `value / unit / source / published_at / collected_at`。
-- 只收**官方公开统计与公开市场数据**，不收自家门店经营数据；数据有延后或不准确，报告会显示发布年份，不假装实时。
+- 复制 `local/_template.json` 为 `<城市>.json`；当前 schema v2，逐条填写来源、数据期、样本量、范围与是否可作默认值。
+- 可收**官方公开统计、公开市场样本与脱敏一手调研**；原始项目名、具体铺号、逐铺租金和原始抓取页面留在发布包外。
 - 取值优先级：**A 本地实测/官方 > B 内置行业基准 > C 模型估算 > D 占位**；报告显示本次实际命中的等级。
+- 范围优先级：`store > mall > business_area > district > citywide`。月租、面积、初始投入只能来自点位输入，不能由城市均值补齐。
 - 按城市隔离，**不要改 `data/cities.json` 的广州基数**（库内其他城市由它缩放推算）。
-- 校验：`node tools/local-data.mjs --check`（CI 也跑）。字段与示例见 `local/README.md`。
+- 校验与生成：`node tools/local-data.mjs --check`、`node tools/build-market-data.mjs`；CSV 导入见 `tools/import-market-data.mjs`。
 
 ### 能力边界与局限
 
@@ -304,7 +276,7 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 | 平台 | 说明 |
 |---|---|
 | Windows 10 / 11 | 推荐，install.ps1 一键安装（PowerShell 5.1 或 7 均可） |
-| macOS / Linux | Python 脚本同样可用；手动复制目录到 `~/.dsh/skills/restaurant-location-analysis`（DSH）或 `~/.claude/skills/site-report`（Claude Code） |
+| macOS / Linux | Python 脚本同样可用；手动复制目录到 `~/.dsh/skills/site-report`（DSH）或 `~/.claude/skills/site-report`（Claude Code） |
 
 ### 安装
 
@@ -312,8 +284,8 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 
 | 你的需要 | 选哪个包 | 包内差异 |
 |---|---|---|
-| 导入现成技能（WorkBuddy / Claude / DSH / 其他支持 `SKILL.md` 的宿主） | [`site-selection-workbuddy-v2.10.77.zip`](https://github.com/ShaoRoy/site-selection-skill/releases/latest)（01，39 条目） | 引擎 + 方法论 + 文档；报告由宿主按 `SKILL.md` 结构组织 |
-| 改代码 / 出 HTML 报告 / 挂 DSH 原生插件 / 跑测试 | [`site-selection-dsh-v2.10.77.zip`](https://github.com/ShaoRoy/site-selection-skill/releases/latest)（03，110 条目） | 额外含 `tools/report.mjs`、`tools/run-site.mjs`、`dsh/`、`install.ps1`、CI 配置 |
+| 导入现成技能（WorkBuddy / Claude / DSH / 其他支持 `SKILL.md` 的宿主） | [`site-selection-workbuddy-v2.10.79.zip`](https://github.com/ShaoRoy/site-selection-skill/releases/latest)（01，48 条目） | 引擎 + 方法论 + 文档；报告由宿主按 `SKILL.md` 结构组织 |
+| 改代码 / 出 HTML 报告 / 挂 DSH 原生插件 / 跑测试 | [`site-selection-dsh-v2.10.79.zip`](https://github.com/ShaoRoy/site-selection-skill/releases/latest)（03，237 条目） | 额外含 `tools/report.mjs`、`tools/run-site.mjs`、`dsh/`、`install.ps1`、CI 配置 |
 
 > ⚠️ 别用 GitHub 网页的「Code → Download ZIP」：会多套一层 `site-selection-skill-main/`，导入时报「未找到 SKILL.md」。
 
@@ -324,7 +296,7 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 | 宿主 | 接入方式 | 需要什么 | 报告载体 |
 |---|---|---|---|
 | **WorkBuddy** | 「导入技能」直接导入 zip（根目录含 `SKILL.md`） | 支持技能导入的客户端 | Markdown |
-| **DeepSeek Harness** | `install.ps1`，或 `git clone` 到 `~/.dsh/skills/restaurant-location-analysis`；可选挂 `dsh/cordis.patch.yml` 原生插件 | Node ≥ 18（仅 HTML 渲染与插件） | HTML + 同名 md |
+| **DeepSeek Harness** | `install.ps1`，或 `git clone` 到 `~/.dsh/skills/site-report`；可选挂 `dsh/cordis.patch.yml` 原生插件 | Node ≥ 18（仅 HTML 渲染与插件） | HTML + 同名 md |
 | **Claude Code** | 整个目录复制到 `~/.claude/skills/site-report/`；命令前 `cd`，或改用 `${CLAUDE_SKILL_DIR}/scripts/...` | 无额外依赖 | Markdown |
 | **claude.ai 网页版** | 打包上传；`frontmatter` 只保留 `name` / `description` / `license` / `compatibility` / `metadata` / `allowed-tools` 六个字段 | 见 [INSTALL-CLAUDE.md](INSTALL-CLAUDE.md) 第 5 节 | Markdown |
 | **其他 Agent**（Cursor、Trae、Qoder、扣子、Dify、自建 function calling 等） | 二选一：① 有 shell 工具 → 直接 `python scripts/*.py`，`SKILL.md` 当提示词；② 支持 Agent Skills 目录规范 → 按 Claude Code 的方式放置 | 能读文件 + 能执行命令；纯财务测算零 Key | 由宿主决定 |
@@ -333,7 +305,7 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 
 #### 方式 A：一键脚本（推荐，Windows）
 
-> `install.ps1` 在**源码包**（`site-selection-dsh-v2.10.77.zip`）里；
+> `install.ps1` 在**源码包**（`site-selection-dsh-v2.10.79.zip`）里；
 > 本技能包不含它，如果你只拿了技能包，用下面的「方式 B：手动安装」。
 
 ```powershell
@@ -341,11 +313,11 @@ python scripts/site_core.py formats   # 查系统当前认的全部业态与基�
 git clone https://github.com/ShaoRoy/site-selection-skill.git
 cd site-selection-skill
 
-# 2. 运行安装脚本（默认装到 ~/.dsh/skills/restaurant-location-analysis）
+# 2. 运行安装脚本（默认装到 ~/.dsh/skills/site-report）
 powershell -File install.ps1
 
 # 装到自定义目录：
-# powershell -File install.ps1 -Target "D:\your\skills\restaurant-location-analysis"
+# powershell -File install.ps1 -Target "D:\your\skills\site-report"
 ```
 
 脚本会自动做三件事：复制文件 → 检查 Python/openpyxl → 检查高德 Key。
@@ -354,8 +326,8 @@ powershell -File install.ps1
 
 ```powershell
 # DSH（Windows）
-git clone https://github.com/ShaoRoy/site-selection-skill.git "$env:USERPROFILE\.dsh\skills\restaurant-location-analysis"
-cd "$env:USERPROFILE\.dsh\skills\restaurant-location-analysis"
+git clone https://github.com/ShaoRoy/site-selection-skill.git "$env:USERPROFILE\.dsh\skills\site-report"
+cd "$env:USERPROFILE\.dsh\skills\site-report"
 pip install openpyxl     # 仅 import-benchmarks.py 需要
 ```
 
@@ -377,7 +349,7 @@ python3 scripts/site_core.py selftest
 
 ```bash
 git clone https://github.com/ShaoRoy/site-selection-skill.git
-# 直接用 Release 里的 site-selection-workbuddy-v2.10.77.zip，不要自己打包
+# 直接用 Release 里的 site-selection-workbuddy-v2.10.79.zip，不要自己打包
 ```
 
 
@@ -399,7 +371,7 @@ Key 只在采集类脚本里用到，在运行环境里设置 `AMAP_API_KEY` / `
 #### 自检（必做）
 
 ```bash
-cd <技能目录>      # DSH: ~/.dsh/skills/restaurant-location-analysis；Claude Code: ~/.claude/skills/site-report
+cd <技能目录>      # DSH: ~/.dsh/skills/site-report；Claude Code: ~/.claude/skills/site-report
 python scripts/site_core.py selftest
 ```
 
@@ -524,7 +496,7 @@ python scripts/site_core.py finance \
 |---|---|
 | `INVALID_USER_KEY` | 高德 Key 类型选错，去控制台换「Web 服务」类型 |
 | `python: command not found` | 没装 Python 或没加 PATH；脚本类功能不可用，但 SKILL.md 方法论仍可读 |
-| Agent 不触发 Skill | 检查是否真的解压到了 `~/.dsh/skills/restaurant-location-analysis/`（目录名必须是 `restaurant-location-analysis`，与 `manifest.json` 的 `name` 一致；不要用仓库名 `site-selection-skill`） |
+| Agent 不触发 Skill | 检查是否真的解压到了 `~/.dsh/skills/site-report/`（目录名须与 `SKILL.md` 的 `name: site-report` 一致——DSH 按它注册技能；`manifest.json` 的 `name` 是历史遗留，不参与加载。别用仓库名 `site-selection-skill`） |
 | `openpyxl` 导入失败 | `pip install openpyxl`；只有 `import-benchmarks.py` 需要 |
 | 路径含中文 / 空格 | 部分脚本对路径敏感，建议装在纯英文路径 |
 | 高德额度耗尽 | 网格扫描前先 `--dry-run` 看预计调用量 |
@@ -538,7 +510,7 @@ python scripts/site_core.py finance \
 
 ```bash
 # ── 先自检：引擎能不能跑（零网络、零 Key）─────────────────────────
-python scripts/site_core.py selftest          # 82 条断言
+python scripts/site_core.py selftest          # 88 条断言
 
 # ── 判断该进哪一筛：从口语里识别月租金 ────────────────────────────
 python scripts/site_core.py rent --text "租金2万一个月"
@@ -628,29 +600,34 @@ python scripts/export-geojson.py --probe probe.json --out gis --crs wgs84
 > 也就是说：**装个 Python 3.9 就能跑核心计算**，其余都是可选的。
 
 
-## 质量保障体系：617 条断言与 CI
+## 质量保障体系：13 组门禁与 CI
 
-### 自动化断言（617 条）
+### 自动化门禁与检查项
 
 全部断言在每次 push 时自动执行，不靠人工触发：
 
 | 层 | 内容 | 条数 |
 |---|---|---|
-| 核心计算 | `site_core.py selftest`：营收 / 毛利 / 现金净流 / 会计净利 / 双口径回本 / 极限租金 / 座位模型（分流 · 达标线 · 套内口径链 · 翻台分级 · 堂食/外带拆分） | 82 |
+| 核心计算 | `site_core.py selftest`：营收 / 毛利 / 现金净流 / 会计净利 / 双口径回本 / 极限租金 / 座位模型（分流 · 门槛线 · 套内口径链 · 翻台分级 · 堂食/外带拆分） | 88 |
 | 网格评分 | `grid-scan.py --self-test` 纯函数断言，加「夹具 → 打分 → 链路」端到端（**0 次接口调用**） | 17 + 30 |
 | 网格注册表 | `grid-registry.py --self-test`：状态机、编号唯一性、枚举完整性 | 12 |
 | 调研表解析 | `test-survey-csv.mjs`：千分位、引号、空尾列、年份开头等边界——锁死一次真实的「12750 → NaN → 默认值」误判 | 12 |
 | 坐标换算 | `test-worldpop.py`：WGS84 ↔ 栅格行列换算（缺 GDAL 的 2 项**显式跳过**，不假通过） | 18 + 2 |
 | 渲染链 | `test-tools-smoke.mjs`：报告生成、HTML 自包含、无未渲染占位、缺数据报错、空间段口径链、营收拆分行 | 32 |
 | 等时圈 | `test-isochrone.mjs`：GCJ-02 ↔ WGS84 往返、境外不转换、径向插值三种边界、环闭合 | 16 |
-| 跨引擎契约 | `test-parity.mjs`：TS 引擎 ↔ Python 引擎逐字段比对，口径不许分叉（含 CASE-C 五字段、CASE-D 拆分、CASE-E/F 新哨兵） | 380 |
+| 跨引擎契约 | `test-parity.mjs`：TS 引擎 ↔ Python 引擎逐字段比对，口径不许分叉（含 CASE-C 五字段、CASE-D 拆分、CASE-E/F 新字段） | 393 |
 | 端到端 | `test-integration.mjs`：真引擎输出驱动报告，锁「估算不判红 / 缺客单不谎报 / 非餐饮只出坪效 / 别名路由 / 报告署名位置」 | 16 |
+| 财务口径回归 | `ci-finance-regression.py`：一组固定参数锁死营收 / 净利 / 双口径回本 / 极限租金 / 锚点 / 座位数——**改物理锚必须同步这里的期望值** | 11 |
+| 多城市支持 | `ci-multicity.py`：有基准的城市可对标、无基准的城市必须明确报错，不得静默套用其他城市 | 3 |
+| 空间参数门禁 | `check-space-params.py --enforce`：52 条业态预设的值域与自洽性（座位面积 / 后厨比 / 翻台带上限 / 租售比健康线），A~H 八类校验 | 52 |
+| 本地市场事实 | `test-market.mjs`：A 级市场事实进入覆盖、Web 补参取值、月租禁止自动补齐 | 30 |
 
-- **合计 615 条断言通过**（另有 2 条因缺 GDAL 显式跳过；总计 617）。
+- **这些数字口径不同，不相加**：`核心计算 / 网格 / 渲染链 / 等时圈 / 端到端 / 财务口径回归 / 多城市 / 本地市场事实` 是**断言条数**；`跨引擎契约` 是**逐字段比对次数**；`空间参数门禁` 是**被检查的规则条数**；`调研表解析` 是**用例数**（每个用例内含多条断言）。强行求和会得到一个没有意义的数。
+- **统计口径以各组脚本的实际输出为准**（`selftest` 报 `88/88 通过`、`check-space-params` 报 `合计 52 条规则`）。任一组数字变了但本表没改，`check-readme-numbers.mjs` 会报错。
 
 ### CI 流程
 
-CI 共 21 个 `run` 步骤（`.github/workflows/ci.yml`，含独立契约 job），每次 push 必跑；**不设 `continue-on-error`、不设 `|| true`**，任一步非零即整次失败。
+CI 共 25 个检查步骤（`.github/workflows/ci.yml`，含独立契约 job），每次 push 必跑；**不设 `continue-on-error`、不设 `|| true`**，任一步非零即整次失败。
 
 ### 跨引擎契约校验
 
@@ -660,9 +637,9 @@ CI 共 21 个 `run` 步骤（`.github/workflows/ci.yml`，含独立契约 job）
 
 `verify-release.mjs` 8 类核对——两包 ↔ `_src` ↔ `release` ↔ 线上附件 digest 逐字节比对、看板哈希自洽、homepage 回读；`check-lockstep.py` 强制 01 ↔ 03 同源、两份 README 全文逐字节一致、工作副本不得落后于已发布源码。
 
-> 想自己验一遍：`npm test` 跑快速段（文本 + 32 项渲染冒烟 + 380 项契约 + 16 项端到端，约 4 秒）。
+> 想自己验一遍：`npm test` 跑快速段（文本 + 32 项渲染冒烟 + 393 项契约，约 4 秒）。
 > **注意**：契约段（`test-parity.mjs`）需要本机已装 `@deepseek-ai/dsh-tools` 运行时；干净解压的源码包里没有它，会以退出码 1 结束并提示缺依赖——这属于环境前置条件，不是测试失败。
-> 完整门禁以 `.github/workflows/ci.yml` 为准：21 个 `run` 步骤逐条照跑（两条装依赖步骤可跳过，按本机已装处理）。
+> 完整门禁以 `.github/workflows/ci.yml` 为准：25 个检查步骤逐条照跑（两条装依赖步骤可跳过，按本机已装处理）。
 
 
 ## 附录：目录结构 · 跨城市适配 · 报告说明
@@ -681,7 +658,7 @@ site-selection-skill/
 ├── INSTALL-CLAUDE.md     # Claude Code / claude.ai 安装说明（含 6 字段 frontmatter 版）
 ├── PROMPT.md             # Agent 提示词模板
 ├── install.ps1           # Windows 安装脚本
-├── scripts/              # 9 个可移植 Python 脚本
+├── scripts/              # 11 个可移植 Python 脚本
 │   ├── site_core.py         # 核心库（6 个工具全移植，纯 Python）
 │   ├── grid-scan.py         # 网格扫描
 │   ├── grid-registry.py     # 网格台账
@@ -691,29 +668,49 @@ site-selection-skill/
 │   ├── worldpop-sample.py   # 点位人口采样 + 交叉校验
 │   ├── export-geojson.py    # 导出 GeoJSON 给 QGIS
 │   └── import-benchmarks.py
-├── dsh/                  # DSH 原生插件版（TypeScript）
-│   ├── site-tools.ts
-│   ├── benchmark-data.ts
+├── dsh/                  # DSH 原生插件版（TypeScript，零 fs 依赖的编译常量）
+│   ├── site-tools.ts        # 6 个 defineTool：veto_check / financial_calc / poi_dedupe / crs_guard / geo_analyze / benchmark_check
+│   ├── benchmark-data.ts    # 基准库常量（由 data/benchmarks.json 生成）
+│   ├── market-data.ts       # A 级市场事实（由 local/*.json 生成）
+│   ├── space-presets.ts     # 空间参数常量（由 data/space-presets.json 生成）
 │   └── cordis.patch.yml
-├── params/               # 可覆盖的经验系数
+├── params/               # 可覆盖的经验系数（同名键优先于 space-presets）
+│   ├── README.md
 │   ├── _template.json
 │   ├── grid.json
-│   ├── large_yuecai.json
-│   └── tea_house.json
+│   └── <业态>.json          # 51 个业态各一份
 ├── data/                 # 数据（可替换）
-│   ├── benchmarks.json   # 行业基准库（可补录城市）
-│   ├── cities.json       # 城市系数（投资/租金/客单/客流）
-│   └── formats.json      # 业态规则（可自定义，优先于内置）
-├── local/                # 本地数据位（用户长期维护的官方公开数据，详见「本地数据位」节）
+│   ├── benchmarks.json      # 行业基准库 49 城 × 126 业态（普通门店 / 连锁品牌两档）
+│   ├── cities.json          # 49 城系数（投资/租金/客单/客流）
+│   ├── cities_all.json      # 扩展城市表
+│   ├── formats.json         # 业态别名与规则覆盖（优先于内置）
+│   ├── space-presets.json   # 空间物理锚 52 条（座位/后厨/翻台/租售比健康线）
+│   ├── catchment-matrix.json # 业态 × 截流等级 适配矩阵（63 业态 × L1~L5）
+│   ├── ticket-reference.json # 49 城 × 51 业态参考客单价
+│   └── site-criteria.json   # 商圈侧参考带（只对照，不输出判词）
+├── local/                # A 级本地数据位（schema v2，详见「本地数据位」节）
 │   ├── README.md         # 字段说明与示例
 │   ├── _template.json    # 城市数据模板（不计入计算）
 │   └── guangzhou.json    # 示例城市（已脱敏，不参与计算）
-├── docs/                 # 文档
+├── tools/                # 54 个 Node / Python 工具（采集、渲染、门禁、测试）
+│   ├── report.mjs           # 唯一报告渲染器（MD + 自包含 HTML）
+│   ├── run-site.mjs         # 全流程编排器
+│   ├── guangzhou-probe.mjs  # 竞品采集（双源 + 缓存 + 等时圈）
+│   ├── preflight-ci.mjs     # 本地预演 CI 全部 22 步
+│   ├── audit-formulas.mjs   # 93 项公式独立反算
+│   ├── ci-*.py              # CI 内联断言（与 ci.yml 共用同一份）
+│   └── test-*.mjs / check-*.mjs / check-*.py
+├── docs/                 # 文档（19 篇）
 │   ├── FEATURES.md
 │   ├── GRID.md
 │   ├── COMPLIANCE-CHECKLIST.md
 │   ├── DECISIONS.md
 │   ├── LAUNCH.md
+│   ├── DATA-PIPELINE.md  # 数据管线与「后补数据只作校验基准」铁律
+│   ├── CALIBRATION-BEFORE-BATCH.md # 批量跑报告前的校准纪律
+│   ├── area-basis-trace.md / space-param-baseline.md # 空间参数与面积口径的推导留痕
+│   ├── TEST-REGRESSION.md / TEST-REPORT.md
+│   ├── GUANGZHOU-DATA.md
 │   ├── SKILL-FULL.md     # 历史全文留档（旧口径已废止，勿据此立项）
 │   └── CUSTOMIZE.md      # 自定义与地区适配手册
 └── assets/               # 报告示例截图
@@ -770,13 +767,28 @@ site-selection-skill/
 
 03 源码包的标准交付物是**自包含单文件 HTML**（见 SKILL.md「报告交付」）；同目录还会生成一份同名 `.md` 作纯文本备查，内容与 HTML 同源。01 技能包交付 Markdown。主要包含：
 
-<p align="center">
-<img width="100%" alt="选址智能分析报告示例" src="https://raw.githubusercontent.com/ShaoRoy/site-selection-skill/main/assets/report-sample-7.jpg" />
-</p>
+**报告实拍（广州正佳广场 · 市井小火锅 120㎡ 商场铺）**
+
+> 点图会打开图片所在页面（GitHub 不提供页内放大，这是平台限制），页内可直接返回本文件。
+
+<table>
+<tr>
+<td width="50%"><img width="100%" alt="地图与竞品排名" src="assets/report-01-map-competitors.jpg" /><br/><sub><b>地图与竞品排名</b>：等时圈多边形 + 势力份额 Top20（网格 Voronoi，不是营业额份额）</sub></td>
+<td width="50%"><img width="100%" alt="竞争集中度与截流定级" src="assets/report-02-concentration.jpg" /><br/><sub><b>竞争集中度</b>：Top1/Top3/Top10 合计占比 + 截流定级 + Voronoi 势力归属</sub></td>
+</tr>
+<tr>
+<td width="50%"><img width="100%" alt="需求侧代理指标" src="assets/report-03-demand.jpg" /><br/><sub><b>需求侧代理指标</b>：住宅密度、职住比、咖啡/银行/高端餐饮密度，每项都标「怎么来的」</sub></td>
+<td width="50%"><img width="100%" alt="财务测算三档情景" src="assets/report-04-finance.jpg" /><br/><sub><b>财务测算</b>：基准/保守/乐观三档，每档可独立复算；负值标红</sub></td>
+</tr>
+<tr>
+<td width="50%"><img width="100%" alt="极限租金反推与回本标尺" src="assets/report-05-rent-payback.jpg" /><br/><sub><b>极限租金反推</b>：保本上限 vs 目标回本上限；双口径回本落在不同档位时说明原因</sub></td>
+<td width="50%"><img width="100%" alt="空间容量对账" src="assets/report-06-space.jpg" /><br/><sub><b>空间容量对账</b>：面积口径链、座位推算、坪效门槛、产能校验</sub></td>
+</tr>
+</table>
 
 | 段 | 内容 |
 |---|---|
-| **结论** | 一句话定性 + 三个支撑数字；下方附**术语白话速查表** |
+| **结论** | 一句话事实概述 + 支撑数字（**只陈述推断，不输出裁决性判词**）；下方附**术语白话速查表** |
 | **数据质量** | 原始/去重/剔除条数、双源覆盖率、**数据源模式（单源还是双源）** |
 | **竞品分布** | 势力份额 Top20（上限 20 家，不足按实际家数）、截流两轴、三级分层 |
 | **交通可达** | 最近地铁、停车场 |

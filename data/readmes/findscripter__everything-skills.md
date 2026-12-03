@@ -17,14 +17,16 @@
 <summary>Library coverage</summary>
 
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="assets/brand/stats-mobile.svg" /><img src="assets/brand/stats.svg" alt="1115 skills · 11 volumes · 6797 relation edges · 6012 indexed entries" width="1200" /></picture>
+  <picture><source media="(max-width: 600px)" srcset="assets/brand/stats-mobile.svg" /><img src="assets/brand/stats.svg" alt="1115 skills · 11 volumes · 6797 relation edges · 6108 indexed entries" width="1200" /></picture>
 </p>
 </details>
 <!-- END GENERATED:brand -->
 
 Start with a deliverable you can inspect: a diagnosis, a reviewed patch, or a checked report. Use focused agent skills, with inputs, evidence and limits visible.
 
-**[Search skills online](https://findscripter.github.io/everything-skills/)** · **[Try a worked example](examples/README.md)** · [Full catalog](INDEX/catalog.md) · [Relationships](INDEX/graph.md)
+**[Search skills online](https://findscripter.github.io/everything-skills/)** · **[API / CLI / SDK](docs/online-api.md)** · **[Try a worked example](examples/README.md)** · [Full catalog](INDEX/catalog.md) · [Relationships](INDEX/graph.md)
+
+Use the library directly from GitHub: search by task, retrieve only the skills you select, and get composition plans through the website, CLI or JavaScript SDK. No repository clone or external server is required.
 
 ## Start with a real result
 
@@ -71,7 +73,22 @@ The command returns a plan. Give your agent the repository, failure and allowed 
 
 Open the skill's `SKILL.md` for its scope, inputs, and required tools. [Worked examples](examples/README.md) include prompts, expected outputs, and verification steps. Follow `requires`, `related`, and `combines_with` for more options.
 
-## 2. Install and try a task
+## 2. Use online or install for your agent
+
+### Read skills on demand from GitHub
+
+[Select skills in the browser](https://findscripter.github.io/everything-skills/#online), or use the lightweight CLI with **Node.js 22+ and npm**:
+
+```sh
+npx --yes --package=https://findscripter.github.io/everything-skills/everything-skills-remote-0.1.5.tgz everything-skills search "review a REST API" --json
+npx --yes --package=https://findscripter.github.io/everything-skills/everything-skills-remote-0.1.5.tgz everything-skills bundle api-design-reviewer api-security-best-practices
+```
+
+Search returns metadata and matching skill IDs. `bundle` retrieves the selected instructions (up to 10 skills) as JSON on stdout; use `show <id>` for one body or `compose api-review --json` for a plan. `npx` caches only the small client. Your agent reads the instructions, checks their requirements and runs the task in its own environment.
+
+For direct HTTP access, read a [single skill](https://findscripter.github.io/everything-skills/api/v1/skills/api-design-reviewer.json) or a [predefined workflow bundle](https://findscripter.github.io/everything-skills/api/v1/bundles/api-review.json). GitHub Actions builds these static files and Pages serves them. Task search and custom combinations run in the SDK/CLI; Pages does not process search query parameters. External repository entries expose metadata and source links only.
+
+[Full API / CLI / SDK reference](docs/online-api.md) · [Interactive integration guide](https://findscripter.github.io/everything-skills/developers/) · [Published manifest](https://findscripter.github.io/everything-skills/api/v1/manifest.json)
 
 ### Claude Code
 
@@ -152,7 +169,7 @@ node bin/everything-skills.mjs show api-design-reviewer --json
 
 Volume plugins offer **1094 current skills**. The catalog also retains **21 archived entries** for source history and migration, making **1115 bundled skill folders** in total. Their bodies retain their native language.
 
-**6012 external repository entries** provide discovery metadata for upstream projects. Their skill bodies are not included in the volume plugins. Daily repository collection expands this directory; bundled skill additions and revisions follow a separate curation workflow.
+**6108 external repository entries** provide discovery metadata for upstream projects. Their skill bodies are not included in the volume plugins. Daily repository collection expands this directory; bundled skill additions and revisions follow a separate curation workflow.
 
 The [catalog](INDEX/catalog.md), [tags](INDEX/tags.md), [graph](INDEX/graph.md), [search.json](INDEX/search.json), and [quality.json](INDEX/quality.json) are generated navigation and evidence views. Review status, freshness, licenses, and runtime dependencies are separate facets; `unknown` or `unreviewed` is not a verification claim. Read the selected skill's prerequisites and [source/license record](INDEX/sources.md) before running it.
 
@@ -167,16 +184,16 @@ Missing a useful skill or found a broken workflow? [Open an issue](https://githu
 <!-- BEGIN GENERATED:skill-repos -->
 ## Skill repos directory
 
-Browse **6012** indexed entries for external GitHub skill libraries, marketplaces, and curated lists. Their skill bodies are not bundled here.
+Browse **6108** indexed entries for external GitHub skill libraries, marketplaces, and curated lists. Their skill bodies are not bundled here.
 
 Open a category below for the complete tables, including summaries, licenses, recorded stars, and review status. [Full repository index](INDEX/skill-repos.md).
 
 | Category | Indexed entries |
 | --- | ---: |
 | [Official](INDEX/skill-repos.md#1-official) | 824 |
-| [Collections](INDEX/skill-repos.md#2-collections) | 1019 |
-| [Domain skills](INDEX/skill-repos.md#3-vertical) | 2783 |
-| [Installers / registries / infrastructure](INDEX/skill-repos.md#4-infra) | 1162 |
+| [Collections](INDEX/skill-repos.md#2-collections) | 1020 |
+| [Domain skills](INDEX/skill-repos.md#3-vertical) | 2868 |
+| [Installers / registries / infrastructure](INDEX/skill-repos.md#4-infra) | 1172 |
 | [Other skill libraries](INDEX/skill-repos.md#5-other) | 25 |
 | [Names without skill / agent](INDEX/skill-repos.md#6-unnamed-repo-name-lacks-skill--agent) | 199 |
 

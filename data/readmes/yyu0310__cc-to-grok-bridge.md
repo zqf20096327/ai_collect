@@ -12,7 +12,7 @@ Bridge **Claude Code** → **Grok Build**: reuse rules / skills, run the same ho
 | skill | Reuse `~/.claude/commands` slash skills (including symlinks) |
 | Hooks | Call your existing Claude Code security scripts through a thin adapter that translates allow/deny for Grok (see below) |
 | Memory | CC → Grok pull + rules pointer + three-zone isolation; optional constrained push |
-| Plugins | Does **not** auto-port CC `enabledPlugins`; always-on only — see [docs/06_plugins.md](docs/06_plugins.md) |
+| Plugins | Does **not** auto-port CC `enabledPlugins`; always-on only, see [docs/06_plugins.md](docs/06_plugins.md) |
 | MCP | AI-assisted install by **server type** (never auto-copy secrets; see AGENTS.md) |
 
 ## Research helper: ccgrok.sh
@@ -31,7 +31,7 @@ The read-only flags (`--disallowed-tools "run_terminal_cmd,write,search_replace"
 
 | Domain | Compatibility | What works | Gaps |
 |--------|---------------|------------|------|
-| System Prompt | High | Same workspace CLAUDE.md (Grok compat auto-load) | — |
+| System Prompt | High | Same workspace CLAUDE.md (Grok compat auto-load) | None |
 | skill | High | Same ~/.claude/commands set (symlinks OK) | Minor frontmatter / trigger differences |
 | Memory | High | memory_sync + rules pointer + three-zone layout; optional push | Not the same as CC MEMORY.md index load; product search optional |
 | Hooks | Medium | Adapter + your CC hard-block scripts | Payload/deny translation; no full CC ask UI |
@@ -44,7 +44,7 @@ The read-only flags (`--disallowed-tools "run_terminal_cmd,write,search_replace"
 CC auto-enabled plugins ≠ Grok per-session injection. **A:** `grok plugin install` only when upstream has Grok packaging (SessionStart always-on). **B:** otherwise put always-on text in `.grok/rules/` (auto-load, no slash). See [docs/06_plugins.md](docs/06_plugins.md).  
 **Outlook:** if most common plugins ship on the Grok marketplace with real Grok packaging, compatibility can rise to **medium–high** (still not auto-porting CC settings, but path A becomes normal and B is the exception).
 
-Memory detail: bridge day-use does **not** require `[memory] enabled=true` first — the **rules pointer** loads with the project. Product memory improves search if you want it.
+Memory detail: bridge day-use does **not** require `[memory] enabled=true` first. The **rules pointer** loads with the project. Product memory improves search if you want it.
 
 MCP detail: ask an AI coding agent to follow [AGENTS.md](AGENTS.md) (Notion, Google, OAuth). You approve the browser; you should not be asked to paste long terminal homework.
 
@@ -59,16 +59,16 @@ So you cannot point Grok straight at CC scripts. A thin **adapter** (`scripts/ho
 
 | Term | Meaning |
 |------|---------|
-| **Thin adapter** | Format translation only — does not reimplement the security policy |
+| **Thin adapter** | Format translation only, does not reimplement the security policy |
 | **Wraps CC scripts** | Invokes the same scripts; bodies stay on the CC side |
 | **Payload normalize** | Map Grok field names to what CC scripts expect (e.g. `target_file` → `file_path`) |
 | **Deny translate** | CC often uses `exit 2` + stderr; adapter emits Grok’s `{"decision":"deny", …}` |
 
 Why this design:
 
-- **Single source of truth** — blocklists stay in CC hooks
-- **Hard block on Grok** — not “model please remember”; the tool call is actually denied
-- **No forking CC scripts** — no need to edit `~/.claude/hooks/*.sh` just for Grok
+- **Single source of truth**: blocklists stay in CC hooks
+- **Hard block on Grok**: not “model please remember”; the tool call is actually denied
+- **No forking CC scripts**: no need to edit `~/.claude/hooks/*.sh` just for Grok
 
 ## Requirements
 
@@ -114,10 +114,10 @@ Then open Grok from that workspace and restart the session so hooks reload.
 
 ## Limitations
 
-1. MCP: secrets never auto-copied; claude.ai cloud connectors not portable — reinstall via [docs/03_mcp.md](docs/03_mcp.md) / [AGENTS.md](AGENTS.md)
+1. MCP: secrets never auto-copied; claude.ai cloud connectors not portable, reinstall via [docs/03_mcp.md](docs/03_mcp.md) / [AGENTS.md](AGENTS.md)
 2. Global Grok `~/.grok/memory/MEMORY.md` (`/remember`) ≠ CC project memory; sync uses a project subfolder
 3. After install, restart the Grok session from the workspace root
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

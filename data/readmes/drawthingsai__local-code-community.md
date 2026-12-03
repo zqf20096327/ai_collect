@@ -93,7 +93,7 @@ Speeds are in tokens per second, given as prefill / decode. Each column starts w
 | DeepSeek 4 Flash 0731 (2-bit S) | 1,361 / 42.3 | 1,316 / 41.7 | 1,237 / 40.9 | 924 / 36.7 |
 | DeepSeek 4.1 Flash 1017 (2-bit S) | 417 / 24.1 | 416 / 21.5 | 418 / 22.4 | 424 / 22.4 |
 | Inkling 2 Small (2-bit S) | 278 / 15.4 | 282 / 15.4 | 273 / 13.4 | 277 / 14.9 |
-| Inkling 2 Mini (3-bit S) | 3,115 / 75.1 | 2,902 / 71.1 | 2,645 / 65.8 | 1,495 / 46.1 |
+| Inkling 2 Mini (2-bit S) | 3,240 / 77.0 | 3,057 / 73.8 | 2,783 / 68.2 | 1,679 / 47.7 |
 
 On the M5 Max, the DeepSeek 4.1 Flash 1017 readings set Weights Streaming to 56 GiB (`--weights-streaming 56` in the CLI), and Inkling 2 Small streams at 72 GiB, the tier Local Code picks with 128 GB. DeepSeek 4 Flash 0731 and Inkling 2 Mini keep all of their weights in memory.
 
@@ -106,6 +106,7 @@ On the M5 Max, the DeepSeek 4.1 Flash 1017 readings set Weights Streaming to 56 
 | DeepSeek 4.1 Flash 1017 (2-bit S) | 4,600 / 58.9 | 4,507 / 58.6 | 4,431 / 57.9 | 3,840 / 56.1 |
 | GLM 5.3 Flash (4-bit S) | 2,687 / 56.1 | 2,654 / 56.0 | 2,619 / 55.7 | 2,332 / 54.5 |
 | Inkling 2 Small (2-bit S) | 2,892 / 54.7 | 2,746 / 53.8 | 2,509 / 52.0 | 1,616 / 44.5 |
+| Inkling 2 Mini (2-bit S) | 5,892 / 83.2 | 5,543 / 80.9 | 5,103 / 76.8 | 3,205 / 61.5 |
 | Inkling 2 Mini (4-bit S) | 5,630 / 84.3 | 5,333 / 81.9 | 4,904 / 77.9 | 3,106 / 62.3 |
 
 On the M5 Ultra, the DeepSeek, GLM and Inkling readings are a second pass in the same session, without the 20-second cool-down before each prefill. For DeepSeek 4.1 Flash 1017, its engram entries are also already in memory.
@@ -124,11 +125,12 @@ These readings decode without a draft model. DeepSeek 4.1 Flash 1017, GLM 5.3 Fl
 | DeepSeek 4.1 Flash 1017 (2-bit S) | 55.4 → 73.2 | 54.9 → 74.5 | 54.7 → 76.4 | 53.3 → 73.1 |
 | GLM 5.3 Flash (4-bit S) | 55.6 → 73.8 | 55.6 → 75.3 | 54.7 → 73.8 | 53.8 → 72.4 |
 | Inkling 2 Small (2-bit S) | 54.5 → 66.4 | 53.6 → 67.1 | 51.8 → 66.5 | 44.3 → 58.1 |
+| Inkling 2 Mini (2-bit S) | 82.7 → 106.6 | 80.3 → 109.6 | 76.4 → 105.4 | 61.2 → 93.2 |
 | Inkling 2 Mini (4-bit S) | 84.4 → 101.3 | 82.0 → 103.2 | 77.9 → 102.4 | 62.2 → 91.8 |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/images/decode-draft-model-m5-max-dark.svg">
-  <img alt="Decode speed on an M5 Max with 32K tokens already in context, without and with the draft model, for DeepSeek 4.1 Flash 1017, Inkling 2 Small and Inkling 2 Mini (3-bit S). The data is in the table below the chart." src=".github/images/decode-draft-model-m5-max-light.svg">
+  <img alt="Decode speed on an M5 Max with 32K tokens already in context, without and with the draft model, for DeepSeek 4.1 Flash 1017, Inkling 2 Small and Inkling 2 Mini (2-bit S). The data is in the table below the chart." src=".github/images/decode-draft-model-m5-max-light.svg">
 </picture>
 
 **M5 Max, 128 GB, decode without → with the draft model**
@@ -137,63 +139,63 @@ These readings decode without a draft model. DeepSeek 4.1 Flash 1017, GLM 5.3 Fl
 | --- | --- | --- | --- | --- |
 | DeepSeek 4.1 Flash 1017 (2-bit S) | 22.1 → 24.6 | 22.3 → 24.3 | 22.6 → 24.8 | 21.6 → 23.2 |
 | Inkling 2 Small (2-bit S) | 18.7 → 17.4 | 18.5 → 18.3 | 17.9 → 16.7 | 15.7 → 14.6 |
-| Inkling 2 Mini (3-bit S) | 71.0 → 77.3 | 68.7 → 81.8 | 61.1 → 70.8 | 45.8 → 57.9 |
+| Inkling 2 Mini (2-bit S) | 70.4 → 80.5 | 69.1 → 80.6 | 57.8 → 65.1 | 44.6 → 53.0 |
 
 Both speeds in each cell come from the same kind of run, so the first can differ a little from the decode readings above. On the M5 Max, the GPU rests 20 seconds before each prefill chunk and each task, as it does before each reading above. DeepSeek 4.1 Flash 1017 and Inkling 2 Small stream their weights there, and gain less from the draft model: Inkling 2 Small decodes a little slower with it.
 
-How much the draft model helps depends on what it decodes, so these tables show what the replies with the draft model hold: each token by the kind of text it is part of, as a share of each model's tokens over all four context lengths (350,385 tokens in all on the M5 Ultra, and 252,752 on the M5 Max). The two Macs' replies differ, so their shares do too. About four in five tokens are thinking, mostly prose and lists, which are harder to guess than code.
+How much the draft model helps depends on what it decodes, so these tables show what the replies with the draft model hold: each token by the kind of text it is part of, as a share of each model's tokens over all four context lengths (440,432 tokens in all on the M5 Ultra, and 244,300 on the M5 Max). The two Macs' replies differ, so their shares do too. About four in five tokens are thinking, mostly prose and lists, which are harder to guess than code.
 
 **M5 Ultra, 256 GB, what the replies with the draft model hold, share of tokens**
 
-| Kind of token | DeepSeek 4.1 Flash 1017 (2-bit S) | GLM 5.3 Flash (4-bit S) | Inkling 2 Small (2-bit S) | Inkling 2 Mini (4-bit S) | All four |
-| --- | --- | --- | --- | --- | --- |
-| Thinking, prose | 42.4% | 19.9% | 44.2% | 45.0% | 38.5% |
-| Thinking, list items | 18.3% | 28.1% | 15.2% | 11.9% | 17.9% |
-| Thinking, French | 1.4% | 5.5% | 1.6% | 0.8% | 2.2% |
-| Thinking, inline code | 10.4% | 12.4% | 5.3% | 5.7% | 8.2% |
-| Thinking, Python | 9.7% | 9.0% | 7.9% | 9.6% | 9.0% |
-| Thinking, Swift | 1.4% | 1.1% | 1.4% | 1.1% | 1.2% |
-| Thinking, other code | 0.2% | 0.1% | 0.5% | 1.2% | 0.5% |
-| Thinking, math | 2.8% | 3.7% | 4.0% | 4.9% | 3.9% |
-| **Thinking, all** | **86.6%** | **79.8%** | **80.0%** | **80.0%** | **81.5%** |
-| Answer, prose | 3.6% | 7.8% | 7.1% | 7.5% | 6.6% |
-| Answer, list items | 0.6% | 1.5% | 3.1% | 1.8% | 1.8% |
-| Answer, French | 0.7% | 0.7% | 0.6% | 0.5% | 0.6% |
-| Answer, inline code | 0.6% | 0.7% | 2.6% | 2.3% | 1.6% |
-| Answer, Python | 3.9% | 2.7% | 3.5% | 4.8% | 3.8% |
-| Answer, Swift | 0.6% | 0.6% | 0.7% | 0.6% | 0.6% |
-| Answer, JSON | 1.1% | 4.5% | 0.0% | 0.0% | 1.3% |
-| Answer, math | 2.3% | 1.6% | 2.2% | 2.3% | 2.1% |
-| Answer, tables | 0.0% | 0.0% | 0.1% | 0.0% | 0.0% |
-| **Answer, all** | **13.4%** | **20.2%** | **20.0%** | **20.0%** | **18.5%** |
+| Kind of token | DeepSeek 4.1 Flash 1017 (2-bit S) | GLM 5.3 Flash (4-bit S) | Inkling 2 Small (2-bit S) | Inkling 2 Mini (2-bit S) | Inkling 2 Mini (4-bit S) | All five |
+| --- | --- | --- | --- | --- | --- | --- |
+| Thinking, prose | 42.4% | 19.9% | 44.2% | 40.0% | 45.0% | 38.8% |
+| Thinking, list items | 18.3% | 28.1% | 15.2% | 15.1% | 11.9% | 17.4% |
+| Thinking, French | 1.4% | 5.5% | 1.6% | 1.7% | 0.8% | 2.1% |
+| Thinking, inline code | 10.4% | 12.4% | 5.3% | 5.7% | 5.7% | 7.7% |
+| Thinking, Python | 9.7% | 9.0% | 7.9% | 8.2% | 9.6% | 8.9% |
+| Thinking, Swift | 1.4% | 1.1% | 1.4% | 1.1% | 1.1% | 1.2% |
+| Thinking, other code | 0.2% | 0.1% | 0.5% | 0.2% | 1.2% | 0.5% |
+| Thinking, math | 2.8% | 3.7% | 4.0% | 3.9% | 4.9% | 3.9% |
+| **Thinking, all** | **86.6%** | **79.8%** | **80.0%** | **76.1%** | **80.0%** | **80.4%** |
+| Answer, prose | 3.6% | 7.8% | 7.1% | 10.5% | 7.5% | 7.4% |
+| Answer, list items | 0.6% | 1.5% | 3.1% | 1.4% | 1.8% | 1.7% |
+| Answer, French | 0.7% | 0.7% | 0.6% | 0.6% | 0.5% | 0.6% |
+| Answer, inline code | 0.6% | 0.7% | 2.6% | 1.7% | 2.3% | 1.6% |
+| Answer, Python | 3.9% | 2.7% | 3.5% | 6.9% | 4.8% | 4.4% |
+| Answer, Swift | 0.6% | 0.6% | 0.7% | 0.6% | 0.6% | 0.6% |
+| Answer, JSON | 1.1% | 4.5% | 0.0% | 0.0% | 0.0% | 1.0% |
+| Answer, math | 2.3% | 1.6% | 2.2% | 2.3% | 2.3% | 2.2% |
+| Answer, tables | 0.0% | 0.0% | 0.1% | 0.0% | 0.0% | 0.0% |
+| **Answer, all** | **13.4%** | **20.2%** | **20.0%** | **23.9%** | **20.0%** | **19.6%** |
 
 **M5 Max, 128 GB, what the replies with the draft model hold, share of tokens**
 
-| Kind of token | DeepSeek 4.1 Flash 1017 (2-bit S) | Inkling 2 Small (2-bit S) | Inkling 2 Mini (3-bit S) | All three |
+| Kind of token | DeepSeek 4.1 Flash 1017 (2-bit S) | Inkling 2 Small (2-bit S) | Inkling 2 Mini (2-bit S) | All three |
 | --- | --- | --- | --- | --- |
-| Thinking, prose | 31.6% | 43.6% | 42.0% | 39.7% |
-| Thinking, list items | 11.4% | 23.3% | 13.1% | 16.2% |
-| Thinking, French | 1.6% | 1.3% | 1.6% | 1.5% |
-| Thinking, inline code | 4.2% | 7.0% | 5.9% | 5.8% |
-| Thinking, Python | 10.4% | 6.0% | 9.6% | 8.5% |
-| Thinking, Swift | 0.9% | 2.0% | 1.0% | 1.4% |
+| Thinking, prose | 31.6% | 43.6% | 45.8% | 41.0% |
+| Thinking, list items | 11.4% | 23.3% | 9.0% | 14.8% |
+| Thinking, French | 1.6% | 1.3% | 1.0% | 1.3% |
+| Thinking, inline code | 4.2% | 7.0% | 4.8% | 5.4% |
+| Thinking, Python | 10.4% | 6.0% | 8.1% | 8.0% |
+| Thinking, Swift | 0.9% | 2.0% | 1.1% | 1.4% |
 | Thinking, shell | 0.9% | 0.0% | 0.0% | 0.3% |
-| Thinking, other code | 0.0% | 0.1% | 0.3% | 0.1% |
-| Thinking, math | 2.1% | 3.7% | 4.2% | 3.5% |
-| **Thinking, all** | **63.0%** | **87.0%** | **77.6%** | **77.0%** |
-| Answer, prose | 12.2% | 3.7% | 10.3% | 8.5% |
-| Answer, list items | 2.6% | 0.9% | 1.4% | 1.6% |
-| Answer, French | 0.9% | 0.6% | 0.5% | 0.6% |
-| Answer, inline code | 4.2% | 0.8% | 1.4% | 1.9% |
-| Answer, Python | 6.8% | 4.0% | 4.8% | 5.1% |
-| Answer, Swift | 0.8% | 0.7% | 0.6% | 0.7% |
+| Thinking, other code | 0.0% | 0.1% | 0.1% | 0.1% |
+| Thinking, math | 2.1% | 3.7% | 4.9% | 3.7% |
+| **Thinking, all** | **63.0%** | **87.0%** | **74.7%** | **75.9%** |
+| Answer, prose | 12.2% | 3.7% | 13.7% | 9.7% |
+| Answer, list items | 2.6% | 0.9% | 1.9% | 1.7% |
+| Answer, French | 0.9% | 0.6% | 0.6% | 0.7% |
+| Answer, inline code | 4.2% | 0.8% | 1.7% | 2.1% |
+| Answer, Python | 6.8% | 4.0% | 4.0% | 4.8% |
+| Answer, Swift | 0.8% | 0.7% | 0.7% | 0.7% |
 | Answer, other code | 0.1% | 0.0% | 0.0% | 0.0% |
-| Answer, JSON | 5.5% | 0.0% | 1.0% | 1.9% |
-| Answer, math | 2.3% | 2.2% | 2.3% | 2.3% |
+| Answer, JSON | 5.5% | 0.0% | 0.0% | 1.5% |
+| Answer, math | 2.3% | 2.2% | 2.6% | 2.4% |
 | Answer, tables | 1.6% | 0.0% | 0.0% | 0.4% |
-| **Answer, all** | **37.0%** | **13.0%** | **22.4%** | **23.0%** |
+| **Answer, all** | **37.0%** | **13.0%** | **25.3%** | **24.1%** |
 
-Prose is sentences and paragraphs, and list items are bulleted or numbered lines. Inline code is names and short snippets in backticks inside sentences. Python, Swift, shell, other code and JSON are code blocks and lines of code, and math is equations and arithmetic. French is the translation, and the drafts of it while thinking. Each reply is split into tokens with its model's tokenizer, and each token counts once, as the kind of text most of its characters are part of. In the JSON task, Inkling 2 Small (on both Macs) and Inkling 2 Mini (4-bit S) spent all 4,096 tokens thinking, so their replies hold no JSON.
+Prose is sentences and paragraphs, and list items are bulleted or numbered lines. Inline code is names and short snippets in backticks inside sentences. Python, Swift, shell, other code and JSON are code blocks and lines of code, and math is equations and arithmetic. French is the translation, and the drafts of it while thinking. Each reply is split into tokens with its model's tokenizer, and each token counts once, as the kind of text most of its characters are part of. In the JSON task, Inkling 2 Small and Inkling 2 Mini (2-bit S) on both Macs, and Inkling 2 Mini (4-bit S), spent all 4,096 tokens thinking, so their replies hold no JSON.
 
 <details>
 <summary>Per task</summary>
@@ -207,6 +209,7 @@ Decode speeds in tokens per second, without → with the draft model, at 32K alr
 | DeepSeek 4.1 Flash 1017 (2-bit S) | 55 → 75 | 56 → 87 | 55 → 89 | 55 → 82 | 54 → 86 | 55 → 90 | 54 → 59 | 56 → 76 |
 | GLM 5.3 Flash (4-bit S) | 54 → 71 | 54 → 76 | 55 → 77 | 56 → 79 | 54 → 99 | 56 → 89 | 54 → 57 | 56 → 93 |
 | Inkling 2 Small (2-bit S) | 52 → 69 | 52 → 71 | 52 → 82 | 52 → 72 | 52 → 63 | 52 → 82 | 52 → 52 | 52 → 63 |
+| Inkling 2 Mini (2-bit S) | 76 → 111 | 76 → 114 | 76 → 126 | 77 → 97 | 76 → 106 | 77 → 102 | 76 → 90 | 77 → 85 |
 | Inkling 2 Mini (4-bit S) | 78 → 108 | 78 → 111 | 78 → 136 | 78 → 95 | 78 → 104 | 78 → 98 | 78 → 79 | 78 → 87 |
 
 **M5 Max, 128 GB**
@@ -215,59 +218,59 @@ Decode speeds in tokens per second, without → with the draft model, at 32K alr
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DeepSeek 4.1 Flash 1017 (2-bit S) | 23 → 23 | 20 → 20 | 22 → 27 | 21 → 22 | 24 → 27 | 28 → 31 | 23 → 23 | 21 → 25 |
 | Inkling 2 Small (2-bit S) | 17 → 16 | 17 → 16 | 17 → 16 | 16 → 16 | 18 → 17 | 21 → 19 | 19 → 17 | 18 → 17 |
-| Inkling 2 Mini (3-bit S) | 64 → 72 | 62 → 82 | 60 → 73 | 57 → 67 | 59 → 71 | 61 → 70 | 61 → 61 | 62 → 65 |
+| Inkling 2 Mini (2-bit S) | 63 → 77 | 61 → 94 | 46 → 85 | 51 → 46 | 63 → 52 | 59 → 59 | 61 → 59 | 61 → 61 |
 
 What each task's replies with the draft model hold, as a share of its tokens, over all of a Mac's models and four context lengths.
 
-**M5 Ultra, 256 GB, four models**
+**M5 Ultra, 256 GB, five models**
 
 | Kind of token | Explain code | Rewrite a function | Write a module | Refactor Swift | JSON | Word problem | Essay | Translation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Thinking, prose | 23.6% | 48.0% | 30.6% | 25.7% | 73.7% | 30.7% | 37.4% | 27.3% |
-| Thinking, list items | 36.2% | 1.5% | 9.6% | 11.0% | 12.5% | 1.8% | 36.2% | 2.6% |
-| Thinking, French | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 54.3% |
-| Thinking, inline code | 24.7% | 15.4% | 4.9% | 13.8% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Thinking, Python | 1.5% | 22.2% | 35.1% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Thinking, Swift | 0.0% | 0.0% | 0.0% | 17.6% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Thinking, other code | 0.1% | 1.8% | 1.5% | 0.0% | 0.0% | 0.2% | 0.0% | 0.0% |
-| Thinking, math | 1.9% | 1.5% | 1.0% | 0.5% | 1.3% | 32.5% | 1.4% | 0.1% |
-| **Thinking, all** | **88.0%** | **90.4%** | **82.7%** | **68.6%** | **87.4%** | **65.2%** | **75.0%** | **84.4%** |
-| Answer, prose | 1.7% | 0.6% | 0.6% | 5.8% | 3.7% | 7.5% | 25.0% | 0.0% |
-| Answer, list items | 4.6% | 0.5% | 0.3% | 9.5% | 0.0% | 1.5% | 0.0% | 0.0% |
-| Answer, French | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 15.4% |
-| Answer, inline code | 5.5% | 0.6% | 0.3% | 7.0% | 0.0% | 0.1% | 0.0% | 0.2% |
-| Answer, Python | 0.0% | 8.0% | 16.1% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Answer, Swift | 0.0% | 0.0% | 0.0% | 9.1% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Answer, JSON | 0.0% | 0.0% | 0.0% | 0.0% | 8.9% | 0.0% | 0.0% | 0.0% |
-| Answer, math | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 25.7% | 0.0% | 0.0% |
+| Thinking, prose | 24.9% | 45.9% | 30.1% | 28.0% | 75.6% | 31.5% | 34.3% | 31.3% |
+| Thinking, list items | 36.2% | 4.3% | 7.6% | 9.6% | 13.7% | 1.5% | 33.4% | 2.0% |
+| Thinking, French | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 51.5% |
+| Thinking, inline code | 21.8% | 16.1% | 4.3% | 14.8% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Thinking, Python | 2.0% | 20.3% | 34.6% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Thinking, Swift | 0.0% | 0.0% | 0.0% | 17.3% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Thinking, other code | 0.2% | 1.7% | 1.2% | 0.0% | 0.0% | 0.2% | 0.0% | 0.0% |
+| Thinking, math | 2.2% | 2.9% | 0.8% | 0.4% | 1.2% | 31.3% | 1.4% | 0.1% |
+| **Thinking, all** | **87.4%** | **91.2%** | **78.6%** | **70.2%** | **90.5%** | **64.5%** | **69.2%** | **84.9%** |
+| Answer, prose | 2.1% | 0.5% | 0.8% | 5.4% | 2.8% | 7.3% | 30.8% | 0.0% |
+| Answer, list items | 4.6% | 0.4% | 0.3% | 8.8% | 0.0% | 1.3% | 0.0% | 0.0% |
+| Answer, French | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 14.9% |
+| Answer, inline code | 5.7% | 0.5% | 0.3% | 6.7% | 0.0% | 0.1% | 0.0% | 0.2% |
+| Answer, Python | 0.0% | 7.4% | 20.1% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Answer, Swift | 0.0% | 0.0% | 0.0% | 8.9% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Answer, JSON | 0.0% | 0.0% | 0.0% | 0.0% | 6.7% | 0.0% | 0.0% | 0.0% |
+| Answer, math | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 26.8% | 0.0% | 0.0% |
 | Answer, tables | 0.2% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| **Answer, all** | **12.0%** | **9.6%** | **17.3%** | **31.4%** | **12.6%** | **34.8%** | **25.0%** | **15.6%** |
+| **Answer, all** | **12.6%** | **8.8%** | **21.4%** | **29.8%** | **9.5%** | **35.5%** | **30.8%** | **15.1%** |
 
 **M5 Max, 128 GB, three models**
 
 | Kind of token | Explain code | Rewrite a function | Write a module | Refactor Swift | JSON | Word problem | Essay | Translation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Thinking, prose | 23.6% | 50.3% | 25.6% | 24.9% | 74.5% | 34.4% | 38.7% | 39.1% |
-| Thinking, list items | 36.1% | 5.1% | 7.7% | 9.4% | 13.3% | 0.0% | 27.2% | 0.0% |
-| Thinking, French | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 42.4% |
-| Thinking, inline code | 16.0% | 13.6% | 3.0% | 14.4% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Thinking, Python | 0.2% | 19.0% | 36.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Thinking, Swift | 0.0% | 0.0% | 0.0% | 18.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Thinking, prose | 26.3% | 56.8% | 29.1% | 24.6% | 75.6% | 32.2% | 34.9% | 36.6% |
+| Thinking, list items | 28.1% | 3.7% | 6.5% | 8.2% | 15.1% | 0.0% | 28.5% | 0.0% |
+| Thinking, French | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 41.6% |
+| Thinking, inline code | 16.3% | 11.1% | 3.0% | 15.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Thinking, Python | 0.2% | 14.3% | 34.9% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Thinking, Swift | 0.0% | 0.0% | 0.0% | 17.7% | 0.0% | 0.0% | 0.0% | 0.0% |
 | Thinking, shell | 0.0% | 0.0% | 1.4% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Thinking, other code | 0.0% | 1.2% | 0.0% | 0.0% | 0.0% | 0.2% | 0.0% | 0.0% |
-| Thinking, math | 1.8% | 4.5% | 0.8% | 0.7% | 1.1% | 27.2% | 1.5% | 0.1% |
-| **Thinking, all** | **77.6%** | **93.7%** | **74.5%** | **67.4%** | **88.9%** | **61.9%** | **67.4%** | **81.6%** |
-| Answer, prose | 5.7% | 0.1% | 0.8% | 8.2% | 0.0% | 6.8% | 32.6% | 0.0% |
-| Answer, list items | 5.7% | 0.0% | 0.1% | 7.3% | 0.0% | 0.5% | 0.0% | 0.0% |
-| Answer, French | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 18.4% |
-| Answer, inline code | 7.9% | 0.0% | 0.1% | 7.6% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Answer, Python | 0.4% | 6.1% | 24.4% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Answer, Swift | 0.0% | 0.0% | 0.0% | 9.4% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Thinking, other code | 0.0% | 0.4% | 0.0% | 0.3% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Thinking, math | 1.5% | 6.0% | 0.5% | 1.1% | 0.7% | 29.7% | 1.6% | 0.0% |
+| **Thinking, all** | **72.4%** | **92.3%** | **75.4%** | **66.9%** | **91.4%** | **61.9%** | **65.0%** | **78.3%** |
+| Answer, prose | 7.6% | 0.1% | 2.7% | 8.9% | 0.0% | 6.3% | 35.0% | 0.0% |
+| Answer, list items | 7.1% | 0.0% | 0.1% | 7.3% | 0.0% | 0.5% | 0.0% | 0.0% |
+| Answer, French | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 21.7% |
+| Answer, inline code | 9.3% | 0.0% | 0.2% | 7.4% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Answer, Python | 0.5% | 7.6% | 21.3% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Answer, Swift | 0.0% | 0.0% | 0.0% | 9.5% | 0.0% | 0.0% | 0.0% | 0.0% |
 | Answer, other code | 0.1% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Answer, JSON | 0.0% | 0.0% | 0.0% | 0.0% | 11.1% | 0.0% | 0.0% | 0.0% |
-| Answer, math | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 30.7% | 0.0% | 0.0% |
-| Answer, tables | 2.6% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| **Answer, all** | **22.4%** | **6.3%** | **25.5%** | **32.6%** | **11.1%** | **38.1%** | **32.6%** | **18.4%** |
+| Answer, JSON | 0.0% | 0.0% | 0.0% | 0.0% | 8.6% | 0.0% | 0.0% | 0.0% |
+| Answer, math | 0.0% | 0.0% | 0.2% | 0.0% | 0.0% | 31.3% | 0.0% | 0.0% |
+| Answer, tables | 2.9% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| **Answer, all** | **27.6%** | **7.7%** | **24.6%** | **33.1%** | **8.6%** | **38.1%** | **35.0%** | **21.7%** |
 
 </details>
 

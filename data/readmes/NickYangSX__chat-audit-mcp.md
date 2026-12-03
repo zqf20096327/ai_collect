@@ -1,12 +1,14 @@
 # chat-audit-mcp
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/nickyangsx/chat-audit-mcp)](https://m8ven.ai/mcp/nickyangsx-chat-audit-mcp-48mtsj)
+
 **面向通用 Agent 的可审计聊天检索 MCP。**给 Agent 查询聊天记录时，同时提供消息来源、请求边界和完整性证据。当前支持用户导出的 QQ CSV/JSON/JSONL，以及 Telegram Desktop JSON；一个 Telegram 全量导出文件可包含多个可独立查询的会话。
 
 > **当前状态：实验性脚手架。**当前版本没有 QQ、微信、钉钉或企业微信官方 API 连接器。插件只解析配置的本地文件；不解密、不读取客户端数据库或内存，也不处理 `.bak` 文件。
 >
-> 当前版本：`0.1.3`。更新内容见 [CHANGELOG](CHANGELOG.md)。
+> 当前版本：`0.1.4`。更新内容见 [CHANGELOG](CHANGELOG.md)。
 
-[English version](#english-version) · [快速开始](#5-分钟开始) · [变更记录](CHANGELOG.md) · [MIT License](LICENSE)
+[English version](#english-version) · [快速开始](#5-分钟开始) · [命令行报告](#命令行报告拓展) · [变更记录](CHANGELOG.md) · [MIT License](LICENSE)
 
 ## 核心竞争力
 
@@ -25,6 +27,31 @@
 ### 本地处理边界清晰
 
 插件只读取配置文件，代码路径不发起网络请求；审计日志记录元数据而不记录消息正文。导出文件的本地附件路径会从返回内容中剔除。Agent 主机仍可能把返回文本发送给它配置的模型，用户可以按自己的模型和客户端策略选择使用方式。
+
+## 使用场景
+
+这些场景里，结论的可信度和可对证性比总结本身更重要。
+
+### 取证与对证
+
+- **交易、拼团、群接龙纠纷**：群里谈好的价格、数量、交付时间，事后一方不认。每条结论附消息 ID、时间和发言人，直接指回原话。
+- **业主群 / 物业承诺回溯**：谁承诺了什么、谁同意过什么。事实与推断分开，只认原文可证的结论。
+- **网暴 / 骚扰取证**：按时间窗还原时间线；导出覆盖不全时明确标注缺失，不假装完整。
+
+### 复盘与追责
+
+- **项目事故复盘**：谁在什么时间拍板、决定是几号定的。按时间窗检索，产出决定 / 待办 / 未决，每条带证据。
+- **家庭群照护沟通留痕**：谁说过带老人复查、哪天说的。本地处理不上传，结论可回原文对证。
+
+### 高保真信息提取
+
+- **家长群通知 / 作业 / 缴费**：要的是老师原话，不是 AI 概括；输出可回原文核对。
+- **技术 / 学习群答疑沉淀**：按话题拉取讨论，结论指向原始消息，沉淀成可追溯的知识而非转述。
+- **群聊会议纪要**：结构化输出决定 / 负责人 / 截止时间，每条附证据——给你能对证的纪要，不只是漂亮的纪要。
+
+### 隐私敏感场景
+
+- **医疗 / 法律 / 商业机密群聊**：纯本地解析、代码路径零网络请求、正文不落磁盘，敏感内容不出本机即可被整理。
 
 ## 5 分钟开始
 
@@ -103,6 +130,8 @@ Windows 上将 `command` 改为虚拟环境中的 `Scripts/chat-audit-mcp.exe` �
 | `CHAT_ID` | `local:qq-group-01` | 这个导出会话的本地标识 |
 | `CHAT_NAME` | `项目讨论群` | Agent 展示用名称 |
 | `CHAT_SOURCE_TIMEZONE` | `Asia/Shanghai` | QQ 无时区时间文本的时区；Telegram 优先用 Unix 时间戳，无时区 `date` 按 UTC |
+| `SOURCE_COVERAGE_START` | `2026-11-27T00:00:00Z` | 导出文件已知覆盖范围的起点声明 |
+| `SOURCE_COVERAGE_END` | `2026-11-28T00:00:00Z` | 导出文件已知覆盖范围的终点声明 |
 
 Telegram 全量 JSON 导出无需预设 `CHAT_ID` / `CHAT_NAME`：先调用 `list_allowed_chats`，再使用返回的 `telegram:<type>:<id>` 查询对应会话。若导出没有原生会话 ID，解析器会用会话名称和文件内序号形成标识。
 
@@ -119,6 +148,30 @@ Agent 可以先调用 `list_allowed_chats` 确认会话，再调用 `get_message
 `SOURCE_COVERAGE_START` 和 `SOURCE_COVERAGE_END` 应描述导出文件实际覆盖的时间范围，使用带时区的 RFC 3339 时间。查询范围采用半开区间 `[start_time, end_time)`：包含起点，不包含终点。
 
 例如，请求 09:00–10:00 UTC 时，导出文件可声明已知覆盖范围为 00:00–24:00 UTC。文件内观测到的首末消息时间也必须覆盖请求边界。没有可靠的覆盖说明时不要猜测；工具会将完整性标为未能证明。
+
+## 命令行报告（拓展）
+
+除了 MCP 工具，还提供一个独立命令行入口，把审计结果渲染成一份**人眼可读、可打印、可转发的 HTML 审计报告**——给 Agent 的 JSON 收据之外，给「人」的凭证。
+
+```bash
+# 安装后（或直接运行模块）
+chat-audit-report imports/qq-group.csv
+python -m chat_audit_mcp.report_cli imports/qq-group.csv
+```
+
+报告包含：完整性判定徽章与六项检查逐项结果、请求/声明/观测三层时间覆盖对照、源文件 SHA-256 与独立验证命令、`network = 0` 处理声明，以及完整性的诚实边界说明。默认输出到源文件旁的 `<文件名>.audit.html`，用浏览器打开即可，也可以直接打印成 PDF。
+
+常用参数：
+
+| 参数 | 说明 |
+| --- | --- |
+| `--start / --end` | 指定审计时间区间（UTC RFC 3339，半开区间） |
+| `--coverage-start / --coverage-end` | 声明导出文件的覆盖范围 |
+| `--parser` | 指定解析器：`auto`、`mock_csv`、`qq_csv`、`qq_json`、`telegram_json` |
+| `--chat-id` | 只审计文件中的某个会话（Telegram 全量导出时有用） |
+| `--out` | 输出路径，默认 `<文件名>.audit.html` |
+
+CLI 与 MCP 共用同一套查询、解析和完整性判定逻辑，只是换了呈现方式——判定结果不会因为走 CLI 而不同。
 
 ## 专业设计说明
 
@@ -217,7 +270,7 @@ python -m pip install ./packages/evidence-mcp
 python -m unittest discover tests
 ```
 
-合成测试夹具覆盖 QQ CSV/JSON/JSONL、Telegram JSON 自动识别与多会话、歧义格式、截断文件、坏行、重复 ID、按会话的时间覆盖不足、分页续读和结果截断。
+合成测试夹具覆盖 QQ CSV/JSON/JSONL、Telegram JSON 自动识别与多会话、歧义格式、截断文件、坏行、重复 ID、按会话的时间覆盖不足、分页续读和结果截断。CLI 审计报告由 `tests/test_report_cli.py` 覆盖：渲染器、CLI 工具函数，以及针对真实服务端模块的两条端到端用例；端到端用例在未安装 `mcp` 的环境会自动跳过。
 
 ## License
 
@@ -229,7 +282,7 @@ MIT. See [LICENSE](LICENSE).
 
 > **Status: experimental scaffold.** This project does not provide official QQ, WeChat, DingTalk, or WeCom API connectors. It only parses a configured local export. It does not decrypt data, read client databases or process memory, or handle `.bak` files.
 
-[Quick start](#5-minute-quick-start) · [Core strengths](#core-strengths) · [Completeness model](#completeness-model) · [Development](#development-and-tests) · [Changelog](CHANGELOG.md)
+[Quick start](#5-minute-quick-start) · [CLI report](#command-line-report-extension) · [Core strengths](#core-strengths) · [Completeness model](#completeness-model) · [Development](#development-and-tests) · [Changelog](CHANGELOG.md)
 
 ### Core strengths
 
@@ -248,6 +301,31 @@ Normalized messages retain their message ID, timestamp, sender, and source recor
 #### A clear local-processing boundary
 
 The plugin reads only its configured local file and its code path makes no network requests. Audit logs contain metadata, not message bodies. Local attachment paths are removed from returned data. The MCP host or agent may still send returned text to its configured model; that depends on the host and model settings.
+
+### Use cases
+
+Scenarios where the trustworthiness and verifiability of a conclusion matter more than the summary itself.
+
+#### Evidence and verification
+
+- **Second-hand trades, group buys, and order disputes**: prices, quantities, and delivery terms agreed in chat that one side later denies. Every conclusion cites a message ID, timestamp, and speaker, pointing back to the original words.
+- **Community and property commitments**: who promised what, who agreed to what. Facts are separated from inferences; only source-backed conclusions are trusted.
+- **Harassment / abuse documentation**: reconstruct a timeline by time window. Gaps in the export are flagged explicitly rather than hidden.
+
+#### Review and accountability
+
+- **Post-incident reviews**: who decided what and when. Retrieve by time window and produce decisions / action items / open questions, each backed by evidence.
+- **Family care coordination**: who said when to take an elderly relative for a checkup. Handled locally without upload, with conclusions traceable to source.
+
+#### High-fidelity extraction
+
+- **Parent-group notices, homework, and payments**: you want the teacher's exact words, not an AI paraphrase; outputs verify against the original.
+- **Technical and study-group Q&A**: pull a topic's discussion and point each conclusion at the original message — traceable knowledge instead of retold prose.
+- **Chat-based meeting minutes**: structured decisions, owners, and deadlines, each with evidence — minutes you can verify, not just minutes that read well.
+
+#### Privacy-sensitive scenarios
+
+- **Medical, legal, or business-confidential chats**: local-only parsing, zero network requests in the code path, and no message bodies written to disk, so sensitive content is organized without leaving the machine.
 
 ### 5-minute quick start
 
@@ -345,6 +423,30 @@ The agent can call `list_allowed_chats` to confirm the conversation and then cal
 
 For a 09:00–10:00 UTC query, the export may declare a wider known range, such as 00:00–24:00 UTC. The first and last observed message times must also cover the requested boundaries. Do not guess when the export coverage is unknown; the tool will report that completeness could not be proven. EOF alone is not evidence that the requested time window was covered.
 
+### Command-line report (extension)
+
+Besides the MCP tools, a standalone CLI renders the audit result into a **human-readable, printable, shareable HTML audit report** — a credential for people, alongside the JSON receipts for agents.
+
+```bash
+# after installation (or run the module directly)
+chat-audit-report imports/qq-group.csv
+python -m chat_audit_mcp.report_cli imports/qq-group.csv
+```
+
+The report includes: the completeness verdict badge with all six gate results, the three-layer time-coverage comparison (requested / declared / observed), the source file's SHA-256 with independent verification commands, the `network = 0` processing declaration, and an honest completeness-boundary note. By default it writes `<file-name>.audit.html` next to the source; open it in a browser or print it to PDF.
+
+Common options:
+
+| Option | Meaning |
+| --- | --- |
+| `--start / --end` | audit interval (UTC RFC 3339, half-open) |
+| `--coverage-start / --coverage-end` | declare the export's coverage range |
+| `--parser` | parser: `auto`, `mock_csv`, `qq_csv`, `qq_json`, `telegram_json` |
+| `--chat-id` | audit a single conversation in the file (useful for Telegram full exports) |
+| `--out` | output path, default `<file-name>.audit.html` |
+
+The CLI shares the same query, parsing, and completeness logic as the MCP tools — it only changes the presentation. A verdict never differs just because it was produced through the CLI.
+
 ### Completeness model
 
 A result is complete for the requested scope only when all of these checks pass:
@@ -435,7 +537,7 @@ python -m compileall -q src tests benchmarks
 python -m json.tool docs/tool-schemas.json
 ```
 
-The synthetic fixtures cover QQ CSV/JSON/JSONL, Telegram auto-detection and multi-chat exports, ambiguous and truncated files, malformed rows, duplicate IDs, incomplete time coverage, parser conformance, byte-offset paging, and result limits. To run the synthetic source-cache benchmark:
+The synthetic fixtures cover QQ CSV/JSON/JSONL, Telegram auto-detection and multi-chat exports, ambiguous and truncated files, malformed rows, duplicate IDs, incomplete time coverage, parser conformance, byte-offset paging, and result limits. The CLI audit report is covered by `tests/test_report_cli.py`: the renderer, CLI helpers, and two end-to-end runs against the real server module; the end-to-end cases are skipped when the `mcp` package is not installed. To run the synthetic source-cache benchmark:
 
 ```bash
 python benchmarks/benchmark_source_cache.py --rows 20000

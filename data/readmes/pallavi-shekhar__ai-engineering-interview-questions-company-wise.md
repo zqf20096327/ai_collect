@@ -125,7 +125,7 @@
   - Answer: [Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention)
 - What is Multi-head Latent Attention (MLA) and why did DeepSeek introduce it?
   - Asked at: [DeepSeek](#deepseek), [Moonshot AI](#moonshot-ai-kimi)
-  - Answer: [KV Cache Compression](https://outcomeschool.com/blog/kv-cache-compression)
+  - Answer: [KV Cache Compression](https://outcomeschool.com/blog/kv-cache-compression) and [How does Multi-Head Latent Attention work?](https://outcomeschool.com/blog/multi-head-latent-attention-mla)
 - Explain FlashAttention. It does not reduce FLOPs, so why is it faster?
   - Asked at: [Together AI](#together-ai)
   - Answer: [Decoding Flash Attention in LLMs](https://outcomeschool.com/blog/decoding-flash-attention)
@@ -351,6 +351,7 @@
 - How do you handle PII in prompts, logs and training data?
   - Asked at: [Abridge](#abridge)
 - What is mechanistic interpretability and why do labs invest in it?
+  - Answer: [How does Mechanistic Interpretability work?](https://outcomeschool.com/blog/mechanistic-interpretability)
 - How would you audit a deployed model for differential performance across user groups?
   - Asked at: [Microsoft](#microsoft)
 - Design a red-teaming programme for a model you are about to release.
@@ -895,7 +896,7 @@
 - Kimi's headline feature is very long context. When you push from 8K to hundreds of thousands of tokens, what actually breaks first, and why?
   - Answer: [The Lost in the Middle Problem in LLMs](https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms) and [Why is the context window limited in LLMs?](https://www.youtube.com/watch?v=CGIhxIaOg3M&lc)
 - Kimi K2 uses Multi-head Latent Attention (MLA). Explain what it does and how it compares to GQA for KV-cache reduction.
-  - Answer: [KV Cache Compression](https://outcomeschool.com/blog/kv-cache-compression) and [Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention)
+  - Answer: [KV Cache Compression](https://outcomeschool.com/blog/kv-cache-compression), [Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention) and [How does Multi-Head Latent Attention work?](https://outcomeschool.com/blog/multi-head-latent-attention-mla)
 - Kimi K2 is a 1T-parameter MoE with ~32B active per token and hundreds of experts. Explain the routing and the systems cost of training it.
   - Answer: [Mixture of Experts Explained](https://outcomeschool.com/blog/mixture-of-experts)
 - How do you take a model trained at 8K–32K and make it work at 128K or more?
@@ -1263,10 +1264,4 @@
 
 #### Behavioral and Culture
 
-- Describe a time you dealt with conflicting priorities or stakeholder feedback. What would your current manager say about you?
-
-### Tesla
-
-> **Roles this covers:** AI / ML Engineer (Autopilot, Optimus), Deep Learning Engineer, Computer Vision Engineer, Data Engineer (Autopilot), Inference / Silicon software engineer.
->
-> **Interview loop, as publicly reported:** Recruiter screen → hiring-manager technical call
+- Describe a time you dealt with conflicting priorities or stakeholder f

@@ -3,6 +3,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-00bcd4?style=flat-square" alt="License: Apache 2.0"></a>
   <a href="https://arxiv.org/abs/2611.10649"><img src="https://img.shields.io/badge/arXiv-2611.10649-ff5b63?style=flat-square" alt="arXiv: 2611.10649"></a>
+  <a href="https://arxiv.org/abs/2611.36272"><img src="https://img.shields.io/badge/Diff4Diff-2611.36272-00bcd4?style=flat-square" alt="Diff4Diff paper"></a>
   <a href="https://huggingface.co/collections/huawei-csl/macaq"><img src="https://img.shields.io/badge/HF-Models-ffd21e?style=flat-square" alt="HF Models"></a>
 </p>
 
@@ -47,6 +48,15 @@ please star [this repository](https://github.com/huawei-csl/MACaQ) to support th
 Use Python 3.12 and a separate environment for each backend.
 llama.cpp also supports CPU execution.
 
+**⭐ Please star MACaQ to support the project:**
+
+With [GitHub CLI](https://cli.github.com/) installed, sign in once with
+`gh auth login`, then run:
+
+```bash
+gh api --method PUT user/starred/huawei-csl/MACaQ
+```
+
 ## Diffusers
 
 Quantize diffusion transformers, save safetensors checkpoints and generate
@@ -54,9 +64,12 @@ images, video or audio. Image-to-video uses conditioning images during calibrati
 
 **[Install, quantize and generate →](diffusers/README.md)**
 
+Ready-to-use W4A4 checkpoints: [Z-Image](https://huggingface.co/huawei-csl/Z-Image-MACaQ-Diff4Diff-W4A4) · [Wan2.2](https://huggingface.co/huawei-csl/Wan2.2-TI2V-5B-MACaQ-Diff4Diff-W4A4).
+
 | Model | Instructions |
 |:---|:---|
 | `black-forest-labs/FLUX.2-klein-4B` | [Image generation](diffusers/README.md#image-models) |
+| `Tongyi-MAI/Z-Image` | [Image generation with Diff4Diff](diffusers/README.md#z-image-with-diff4diff) |
 | `Wan-AI/Wan2.2-TI2V-5B-Diffusers` | [Video and image-to-video](diffusers/README.md#video-and-image-to-video) |
 | `ylacombe/stable-audio-1.0` | [Audio generation](diffusers/README.md#audio) |
 
@@ -178,6 +191,20 @@ If you use MACaQ in your research, please cite the [paper](https://arxiv.org/abs
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
   url           = {https://arxiv.org/abs/2611.10649}
+}
+```
+
+If you use Diff4Diff, please also cite the [Diff4Diff paper](https://arxiv.org/abs/2611.36272):
+
+```bibtex
+@misc{bich2026diff4diff,
+  title         = {{Diff4Diff}: Differential Activation Quantization for Diffusion Transformers},
+  author        = {Bich, Philippe and Boretti, Chiara and Chang, Hyun-Min and Cavigelli, Lukas and Muller, Lorenz K},
+  year          = {2026},
+  eprint        = {2611.36272},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.36272}
 }
 ```
 

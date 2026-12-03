@@ -132,6 +132,8 @@ Open `http://localhost:5006` and create your account.
 ## Configuration
 
 All configuration is managed through the web UI settings page (`/settings`).
+Instance configuration is admin-only: under OIDC, an operator must be in
+`OIDC_ADMIN_GROUP` (default `admins`) to change settings.
 
 ### Authentication
 
@@ -187,18 +189,35 @@ URL. Two rules cannot be worked around, because either would leave the instance
 with no way back in: you cannot remove your own admin rights, and you cannot
 remove the last admin's.
 
-Deleting an account removes its queued and in-progress jobs and its pending
-uploads. Recipes that finished are left alone — they belong to the instance, and
-the person leaving is usually not the only one who cares about them. Deleting or
+Everyone can delete their own account under **Delete my account** in Settings
+(`DELETE /api/me`), after typing their current password; with `oidc`, their
+username. The last admin cannot, so the instance always keeps one. Admins delete
+other accounts in the accounts list (with `oidc`, which has no list, through
+`DELETE /api/users/<username>`); their own goes through **Delete my account**.
+
+Deleting an account removes its queued and in-progress jobs, its pending
+uploads, its extraction history, its app sign-ins and push subscriptions, and
+its favorites, ratings, notes, cook log, share links and calendar feed token.
+Recipes saved to the Library, Mealie or Tandoor are left alone (Library recipes,
+collections and meal plan entries it created lose their author), and so are
+older history entries that could not be traced to an account. Deleting or
 demoting someone takes effect on their next request rather than whenever their
-cookie expires, so revoking access is immediate.
+cookie expires, so revoking access is immediate. With `oidc`, the identity
+provider's account is not touched, and signing in again creates a fresh, empty
+account.
+
+Extraction history (the Done and Failed rows on the Tasks page) is per account:
+everyone sees and manages their own, and admins see everyone's. Entries recorded
+before this existed, whose owner could not be worked out from their job, are
+visible to everyone but only an admin can delete, retry or re-upload them.
 
 Changing your own password requires your current one, so a borrowed session
 cannot be used to lock you out of your own account.
 
-In `oidc` mode this section does not apply: accounts, passwords and group
-membership live in the identity provider, and the settings page says so instead
-of offering controls that could not work.
+In `oidc` mode the rest of this section does not apply: accounts, passwords and
+group membership live in the identity provider, and the settings page says so
+instead of offering controls that could not work. Deleting accounts still works,
+as above.
 
 **Upgrading from `AUTH_MODE=none`**
 
@@ -280,16 +299,28 @@ is refused there: group membership governs access, not any password an account
 happens to carry.
 
 For single sign-on the app cannot hold the OIDC client secret, so it opens the system
-browser, the server completes the code exchange, and the resulting token pair is
-handed back over a custom-scheme deep link (`par://auth/callback` by default,
-configurable with `MOBILE_DEEP_LINK_SCHEMES`). Tokens travel in the URL fragment,
-which browsers do not send to servers or leak via `Referer`.
+browser and the server completes the code exchange with the provider. The app
+sends a PKCE challenge (`code_challenge`, `code_challenge_method=S256`) to
+`GET /api/mobile/auth/login-url`, which confirms it with
+`code_challenge_method: "S256"` in its reply. After sign-in the browser returns to
+exactly `par://auth/callback?code=…&state=…` (the scheme is configurable with
+`MOBILE_DEEP_LINK_SCHEMES`). The code is single-use, lasts 60 seconds and is
+worthless without the verifier: the app trades it for a token pair at
+`POST /api/mobile/auth/token` with `{code, code_verifier, device_label, platform}`.
+An app that intercepts the deep link therefore gets nothing it can use. Apps that
+send no challenge (releases before this change) still receive the pair in the URL
+fragment; that path is being retired.
 
-Access tokens last 15 minutes and refresh tokens 30 days; `POST
-/api/mobile/auth/refresh` re-reads the account on every refresh, so removing
-someone from the authorized group — or deleting or demoting a local account —
-takes effect within the access-token lifetime rather than lasting for the life of
-the refresh token.
+Access tokens last 15 minutes and refresh tokens 30 days. `POST
+/api/mobile/auth/refresh` rotates them: each refresh spends the token it is given
+and returns the next pair. The same token presented again within 60 seconds gets
+that pair back, so a lost response does not cost the session; presented later, it
+ends the session. Every app session ends after 90 days however often it is
+refreshed, and sooner on `POST /api/mobile/auth/logout` or when the account is
+deleted. Changing your own password signs out your other app devices but keeps
+the one making the change; an admin reset signs out all of them. Identity-provider
+group changes are not re-checked until the next sign-in, at most 90 days later.
+Clients follow the [session contract](mobile/README.md#session-contract-for-every-client-including-the-swift-and-kotlin-ports).
 
 Bearer tokens are accepted on the existing API endpoints alongside cookie
 sessions; cookies take precedence when both are present.
@@ -415,6 +446,12 @@ python main.py "https://www.tiktok.com/@user/video/1234567890"
 python main.py --no-upload "https://www.youtube.com/watch?v=VIDEO_ID"
 ```
 
+## Mobile apps (iOS + Android)
+
+The Android app (Kotlin, `mobile/android`) and the iOS app (Swift, `mobile/ios`) are native shells around this web app. Each tab is a native screen.
+Android builds come from every release: the APK is attached to the GitHub release, and the AAB goes to Google Play's internal track.
+To use an app, enter your server's address and sign in. See [mobile/android/README.md](mobile/android/README.md) for building and signing.
+
 ## Project Structure
 
 ```
@@ -492,9 +529,12 @@ for it.
 | `OIDC_REDIRECT_URI` | Callback URL, when `PUBLIC_URL` is not enough | derived |
 | `AUTHENTIK_*` | Deprecated aliases for the `OIDC_*` variables above | — |
 | `JWT_SECRET_KEY` | Signing key for Android app tokens; unset disables mobile auth | — |
-| `MOBILE_DEEP_LINK_SCHEMES` | Comma-separated URL schemes the app may receive tokens on | `par` |
+| `MOBILE_DEEP_LINK_SCHEMES` | Comma-separated URL schemes the app's sign-in callback (`<scheme>://auth/callback`) may use | `par` |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | Web Push signing pair ([details](#notifications)) | Generated on first use |
 | `VAPID_SUBJECT` | Contact URI push services can use to reach you | `mailto:admin@pick-a-recipe.invalid` |
+| `PUSH_RELAY_ORIGINS` | Comma-separated HTTPS origins of push relays ([details](#notifications)) | none |
+| `PUSH_UNIFIEDPUSH` | Allow the UnifiedPush servers in `UNIFIEDPUSH_ORIGINS` | `false` |
+| `UNIFIEDPUSH_ORIGINS` | Comma-separated HTTPS origins of UnifiedPush servers | none |
 | `SESSION_COOKIE_SECURE` | Set secure cookie flag (use with HTTPS) | `false` |
 
 ### Notifications
@@ -532,7 +572,33 @@ print('VAPID_PRIVATE_KEY=' + b64(
 
 Changing the pair invalidates every existing subscription — each browser has to
 re-enable notifications — so keep it out of source control and treat it like
-any other credential.
+any other credential. A push relay answers `403 vapid_key_mismatch` for a
+subscription made with the old pair; the server logs it and keeps the row.
+
+The server only sends to known push services, and checks this when a browser
+subscribes and again before every send:
+
+- Browser push services, always: `fcm.googleapis.com`,
+  `updates.push.services.mozilla.com`, `web.push.apple.com` and subdomains of
+  `notify.windows.com`.
+- Push relays listed in `PUSH_RELAY_ORIGINS`, as exact origins such as
+  `https://relay.example.com`. Off by default; empty or `none` also means off.
+  Relay endpoints must look like `/push/<id>`.
+- UnifiedPush servers listed in `UNIFIEDPUSH_ORIGINS`, only while
+  `PUSH_UNIFIEDPUSH=true`. The server connects to the address it checked is
+  public, so a listed name cannot be pointed at your network later. These
+  sends ignore `HTTPS_PROXY` and `REQUESTS_CA_BUNDLE`: the server must reach
+  the UnifiedPush host directly, and the host needs a publicly trusted
+  certificate. An origin listed as a relay too is used only as a relay.
+
+The native apps read the result from `GET /api/app/handshake`: `features.push_relay`, `features.unifiedpush` and the list `push_relay_origins`.
+
+Only `https://` on port 443 is accepted, and redirects are never followed.
+Invalid list entries are ignored with a warning in the log. A subscription
+whose host is no longer allowed is skipped and logged, never deleted, so a
+config change can be undone. Rows are deleted only when the push service
+answers `404` or `410`. Each notification is at most 2,048 bytes of JSON: long
+recipe names and errors are cut short with "…".
 
 ### Docker Compose (Using Docker Hub)
 

@@ -15,7 +15,8 @@
 **Make your AI coding assistant build and audit like your most senior engineer.**
 
 **New to this?** Read the [beginner's guide](docs/GETTING-STARTED.md) first. In about ten
-minutes it explains what the library is, what you get from it, and how to start.
+minutes it explains what the library is, what you get from it, and how to start. Everything it
+does for you, on one page: [what it does](docs/WHAT-IT-DOES.md).
 
 Your assistant is brilliant — it just doesn't know your standards, and it forgets the
 ones it does know as the task grows long. SOTA-skills fixes both, and the fix is
@@ -104,7 +105,7 @@ They take free-text arguments (`/sota-close focus on the migration branch`). Ful
 - [Structure](#structure) · [How it works](#how-it-works) · [Conventions](#conventions)
 - [Found a gap? Tell us](#found-a-gap-tell-us--its-the-only-signal-we-get) · [Contributing](#contributing) · [License](#license)
 
-**Deeper docs:** [New here? Beginner's guide](docs/GETTING-STARTED.md) · [Find it fast (docs index)](docs/INDEX.md) · [Does it work? (measured results)](evals/results/RESULTS.md) · [Why it works](docs/WHY-IT-WORKS.md) · [Why some lifts expire and others don't](docs/WHY-SALIENCE-LASTS.md) · [Keeping rules applied as context fills](docs/CONTEXT-MANAGEMENT.md) · [Roadmap](docs/ROADMAP.md) · **[Agent-loop evals — tools, hidden tests, no model judge (separate repo)](https://github.com/martinholovsky/sota-agent-evals)**
+**Deeper docs:** [New here? Beginner's guide](docs/GETTING-STARTED.md) · [What it does for you (one page)](docs/WHAT-IT-DOES.md) · [Find it fast (docs index)](docs/INDEX.md) · [Does it work? (measured results)](evals/results/RESULTS.md) · [Why it works](docs/WHY-IT-WORKS.md) · [Why some lifts expire and others don't](docs/WHY-SALIENCE-LASTS.md) · [Keeping rules applied as context fills](docs/CONTEXT-MANAGEMENT.md) · [Roadmap](docs/ROADMAP.md) · **[Agent-loop evals — tools, hidden tests, no model judge (separate repo)](https://github.com/martinholovsky/sota-agent-evals)**
 
 ## Standards & practices baked in
 
@@ -916,9 +917,9 @@ registered with no matcher, again on resume, `/clear` and compaction (Claude Cod
 lists those as SessionStart sources). It does not re-check between compactions in a long session.
 
 **What does it need?** Every run starts with a required-tools list: `git`, `jq` (every hook
-installer and the status line) and `python3` 3.10 or newer (the hooks need 3.9: below it a
-hook would fail on every call and, since a hook exits 0 on any error, say nothing, so the
-installer skips it; the session-load audit needs 3.10). Each line names what the tool
+installer and the status line) and `python3` 3.9 or newer, which macOS's own
+`/usr/bin/python3` meets (below 3.9 a hook would fail on every call and, since a hook exits 0 on
+any error, say nothing, so the installer skips it; the session-load audit needs the same 3.9). Each line names what the tool
 enables and the install command for your package manager; `scripts/install.sh --check-tools`
 prints only that list and exits 1 when something required is missing or too old.
 
@@ -948,7 +949,11 @@ never touches symlinks it didn't create (`--copy` snapshots don't auto-update �
 re-run to refresh). With always-on routing enabled, a re-run also **refreshes
 the managed routing directive and reminder hook in place** when their wording
 changes upstream — prompting first, backing up, touching only the managed
-block; a hook you customized is left untouched. A `git pull` alone never
+block; a hook you customized is left untouched. Before it asks anything, a re-run
+verifies every piece (the directive matches this checkout's, each hook runs the exact
+command it would write and that script exists): when all of them hold it asks nothing and
+prints one ✓ line per piece (`+` without colour), and a hook still pointing at a moved checkout is offered a
+repoint. A `git pull` alone never
 rewrites the block: `scripts/verify-setup.sh` check 2e reports one that is older
 than your checkout, and `scripts/install.sh --print-routing-block` prints the
 current text without changing anything.
@@ -1206,19 +1211,4 @@ skill, *scope* to one rule file, or *stack* an exact combo.
 
 > Sweep the repo and git history for secrets — rotate-first recommendations.
 
-> Threat-model this service from the code: DFD, trust boundaries, STRIDE.
-
-> Audit our Kubernetes manifests and Dockerfiles. Severity + effort on every
-> finding.
-
-> Why is checkout slow? Profile first — no guessing.
-
-> Review our agent's MCP setup for tool poisoning, rug pulls, and shadowing.
-
-**Naming a skill or rule (optional — to force or scope):**
-
-> Add a websocket endpoint per `sota-api-design` rules/05 (auth-at-upgrade,
-> backpressure).
-
-> Is this migration zero-downtime safe? Check `sota-databases` rules/02
-> (expand/contract, lock-aware
+> Threat-model this service from the code: DFD, trust b

@@ -82,13 +82,13 @@ forgets every paired device.
 
 Tab completion works in PowerShell and in cmd through [Clink](https://chrisant996.github.io/clink/)
 (`winget install chrisant996.Clink`, then `clippy install` again). The first run downloads the Whisper model
-(≈ 3 GB), the YuNet face model (~230 KB) and the YAMNet sound event model (~16 MB), both checked against a pinned
-SHA-256.
+(≈ 3 GB), the YuNet face model (~230 KB), the YAMNet sound event model (~16 MB) and the WeSpeaker voice model
+(~26 MB), each checked against a pinned SHA-256.
 
 ## How it works
 
 ```
-link ─► yt-dlp (≤4K SDR + Opus) ─► Demucs voice isolation ─► Whisper large-v3 (hotwords, the video's own language) ─► MMS_FA word alignment
+link ─► yt-dlp (≤4K SDR + Opus) ─► Demucs voice isolation ─► Whisper large-v3-turbo, the clips again with large-v3 (hotwords, the video's own language) ─► MMS_FA word alignment
      ─► reactions (loud moments, laughter, action, stream chat) ─► Qwen3 hook scoring + global re-rank ─► tight edit (dead air / fillers out, on the audio envelope and frame grid)
      ─► shot detection + YuNet faces + active speaker ─► virtual camera (spring follow, punch-ins)
      ─► sub-pixel Lanczos 9:16 + ASS captions ─► BT.709 NVENC p7 + voice EQ, compressor, two-pass −14 LUFS
@@ -277,9 +277,10 @@ against your subscription's limits.
 | `CLIPPY_LLM_BACKEND` | `ollama` | `ollama` (local), `openrouter`, `claude`, `codex`, `openai` (any OpenAI-compatible API: Groq, Gemini) or `none` (heuristic) |
 | `CLIPPY_LLM_MODEL` | `clippy-qwen3:14b-q6k` | the model name for that backend |
 | `CLIPPY_LLM_BASE_URL`, `CLIPPY_LLM_API_KEY` | - | for hosted backends |
-| `CLIPPY_LLM_THINK` | `rerank` | where the model reasons when picking clips: `all`, `windows` (reading the transcript), `rerank` (comparing the candidates and their post texts) or `off` (`1` and `0` still mean all and off) |
+| `CLIPPY_LLM_THINK` | `rerank` | where the model reasons when picking clips: `all`, `windows` (reading the transcript), `rerank` (the final reading of the best candidates and their post texts; `all` also reasons in the many short group comparisons) or `off` (`1` and `0` still mean all and off) |
 | `CLIPPY_LLM_THINK_BUDGET` | `0` | about how many tokens one reasoning answer may think before it answers from what it has (0: no cap) |
 | `CLIPPY_LLM_PARALLEL` | `2` | transcript windows the local model reads at once (2 or more needs `OLLAMA_NUM_PARALLEL` of 2 or more on the server, which `clippy start` sets) |
+| `CLIPPY_PICK_SPLITS`, `CLIPPY_PICK_TOPICS`, `CLIPPY_PICK_COMPARE` | `1`, `off`, `off` | window splits the picker reads and merges (1 to 3), whether it finds topic borders and keeps clips inside one topic (`on`), and whether the candidates meet in the tournament of small groups (`on`) |
 | `CLIPPY_LLM_CTX`, `CLIPPY_LLM_KEEP_ALIVE` | `16384`, `30m` | context size and how long the model stays in VRAM |
 | `CLIPPY_LIBRARY` | `~/Videos/Clippy` | where finished clips are copied |
 | `CLIPPY_PORT` | `7860` | web app port |
@@ -350,7 +351,8 @@ Conventions: [CLAUDE.md](CLAUDE.md). Release history: [CHANGELOG.md](CHANGELOG.m
   in CI on both, `install.sh`, bash completion); there the encoder falls back to x264 unless NVENC is available, and
   captions use the system's fonts (DejaVu or Liberation on Linux).
 * The camera follows the active speaker by mouth motion; the voices are told apart only for picking (who says
-  what), by a light voice print that labels speakers only when their voices clearly differ.
+  what, and where one person's answer ends), by voice prints (WeSpeaker on the CPU, a light MFCC print without the
+  model) that label speakers only when their voices clearly differ.
 * The interface is in English. Videos are transcribed and captioned in their own language; caption translation
   works between English and Hungarian, and words in non-Latin scripts keep Whisper's timing.
 * Post and monetise only your own footage, footage you have permission for, or content from an official clipping

@@ -661,10 +661,11 @@ The redesigned chat panel uses shared spacing, typography, button, and theme tok
 - The lower row keeps attachments, prompt-history navigation, context/cost status, a responsive keyboard hint, and the primary send action together. **Send** swaps to **Stop** while a request is running.
 - `Enter` sends and `Shift+Enter` inserts a newline. IME composition is tracked so Enter can confirm Chinese, Japanese, or Korean input before sending.
 - The composer shows a theme-aware focus ring when active and a restrained animated gradient while the AI is processing.
+- The `@` suggestion popup scales with JMeter zoom and keeps its placement when the chat panel resizes.
 
 ### Searchable model picker
 
-- Search matches the friendly model name, provider name, or raw prefixed id, case-insensitively.
+- Search matches the friendly model name, provider name, or raw prefixed id, case-insensitively. Blank space in the query is ignored, and empty favorite entries stay hidden.
 - Two-line rows show provider plus available models.dev metadata: context window, input/output price per million tokens, vision, and thinking support. Unknown and local models remain usable without metadata.
 - Models are ordered **pinned → recently used → all others**. Pinned order is preserved, recents are most-recent-first and capped at eight, and the remainder is alphabetical by display name.
 - Use the toolbar star or the star zone on any picker row to pin/unpin. Pins, recents, and custom subscription models persist in `~/.jmeter-ai/model-selector.json` and stay synchronized across both star controls.
@@ -674,7 +675,7 @@ The redesigned chat panel uses shared spacing, typography, button, and theme tok
 ### Header and transcript
 
 - The responsive header keeps the new-conversation and overflow/export actions available on narrow panels while de-emphasizing optional identity or recording controls.
-- A dedicated welcome state, tinted user bubbles, flat assistant responses, Markdown/code/table rendering, attachment chips, and consistent light/dark colors improve scanning.
+- A dedicated welcome state, tinted user bubbles, flat assistant responses, Markdown/code/table rendering, attachment chips, and consistent light/dark colors improve scanning. The welcome state stacks two link cards: P95 Bench model comparisons and a **Share feedback** card that opens the Feather Wand feedback form in your browser. Code and chat selections survive look-and-feel changes, and tree navigation refreshes after edits.
 - Every message has **Copy**; user messages also expose **Save prompt** for the reusable prompt library.
 
 ## 🔍 Special Commands
@@ -1069,10 +1070,10 @@ Each tool call and result is streamed to the chat in real time, so you can follo
 
 ### Safety
 
-- **Destructive operations** (`delete_element`, `move_element`, `open_plan`, `import_plan_content`, `apply_correlation` and file-writing `parameterize_values`) show an **Allow/Deny confirmation dialog** before executing - with an impact preview, not just a tool name: deletes list the subtree (child count + names, force flag), moves show from → to, `open_plan` shows the file and warns about unsaved changes, `import_plan_content` shows the content size, correlation lists how many candidates it will touch, and parameterization previews the CSV write. Disable with `jmeter.ai.agent.confirm.destructive=false`.
+- **Destructive operations** (`delete_element`, `move_element`, `open_plan`, `import_plan_content`, `apply_correlation` and file-writing `parameterize_values`) show an **Allow/Deny confirmation dialog** before executing - with an impact preview, not just a tool name: deletes list the subtree (child count + names, force flag), moves show from → to, `open_plan` shows the file and warns about unsaved changes, `import_plan_content` shows the content size, correlation lists how many candidates it will touch and explains empty correlation stores, and parameterization previews the CSV write. Disable with `jmeter.ai.agent.confirm.destructive=false`.
 - **Bounded iterations**: The agent stops after `jmeter.ai.agent.max.iterations` (default 500) even if the task isn't complete.
 - **Graceful degradation**: If the agent loop fails (API error, malformed response, etc.), it falls back to a plain-text answer describing what it attempted.
-- **Undo**: All agent mutations fire the same JMeter tree-model events as GUI actions, so they're undoable with Ctrl+Z when `undo.history.size > 0`.
+- **Undo**: All agent mutations fire the same JMeter tree-model events as GUI actions, so they're undoable with Ctrl+Z when `undo.history.size > 0`. After an undo, the agent history is rewritten so the next request reasons about the restored plan.
 
 ### Examples
 
@@ -1101,17 +1102,4 @@ For isolated manual testing, Feather Wand adds dev menu items under **Run → AI
 
 ## 🔌 Feather Wand as an MCP Server
 
-Feather Wand can run a [Model Context Protocol](https://modelcontextprotocol.io) server inside JMeter, so Claude Code, Cursor, Codex or any other MCP client can read, edit, run and analyze the test plan open in your JMeter GUI. The client gets the same 23 tools as [Agent Mode](#available-tools), with the same names and parameters, and every change shows up in the JMeter tree as it happens. No AI provider key is needed in Feather Wand for this: the client brings its own model.
-
-### Starting the server
-
-1. In JMeter, open **Run > Feather Wand MCP Server** and click **Start server**.
-2. To start it every time JMeter starts, add `jmeter.ai.mcp.server.enabled=true` to `user.properties`.
-3. The server listens on `http://127.0.0.1:7397/mcp`. Change the port with `jmeter.ai.mcp.server.port`.
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `jmeter.ai.mcp.server.enabled` | Start the MCP server when JMeter starts | `false` |
-| `jmeter.ai.mcp.server.port` | Loopback port the server listens on | `7397` |
-
-###
+Feather Wand can run a [Model Context Protocol](https://modelcontextprotocol.io) server inside JMeter, so Claude Code, Cursor, Codex or any other MCP client can read, edit, run and analyze the test plan open in your JMeter GUI. The client gets the same 23 tools as [Agent Mode](#available-tools), with the same names and parameters, and every change shows up in the JMeter tree as it happens. No AI provider key is needed in Feather Wand for this: the client brings

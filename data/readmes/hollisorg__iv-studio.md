@@ -195,7 +195,7 @@ H3 render. To report misuse, email [abuse@infinitevariance.ai](mailto:abuse@infi
   It answers to that name in the chat, on the Dashboard ("Let Nova make it") and in the activity log.
 
 <p align="center">
-  <img src="docs/images/chat.png" alt="The chat beside the Dashboard: Claude Code answering which shots aren't finished yet, film by film, after looking them up with IV Studio's tools" width="100%">
+  <img src="docs/images/chat.png" alt="The chat beside the Dashboard: Claude writing the script for The Keeper's Dog, a 30-second lighthouse film, after creating the film with IV Studio's tools" width="100%">
 </p>
 
 ### Make more
@@ -245,16 +245,16 @@ H3 render. To report misuse, email [abuse@infinitevariance.ai](mailto:abuse@infi
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/seedance.png" alt="Create with Seedance 2.5 picked: the four kinds of shot, Tess as a face picture, and Hunt 2 takes priced at about $1.48"></td>
-    <td width="50%"><img src="docs/images/effects.png" alt="Effects on a clip in the editor: Dub, Clean plate, Day to night, Add water, SDR to HDR, Remove background and Smooth or slow motion"></td>
+    <td width="50%"><img src="docs/images/seedance.png" alt="Create with Seedance 2.5 picked: the four kinds of shot, Tess as a face picture, and the price waiting until you add a provider"></td>
+    <td width="50%"><img src="docs/images/effects.png" alt="Effects on a clip in the editor: Dub, Clean plate, Day to night, Add water, SDR to HDR, Remove background and Smooth or slow motion, each saying which models it still needs"></td>
   </tr>
   <tr>
     <td align="center"><sub>Seedance 2.5 beside MiniMax H3, priced before you hunt</sub></td>
     <td align="center"><sub>Right-click a clip for Effects</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/compare.png" alt="Compare in Grid: three takes and the finished version of The apple, paused on the same frame"></td>
-    <td width="50%"><img src="docs/images/library-details.png" alt="The Library viewer: a take of Tess at the bus stop, with what's in it, model, size, length, character, seed, steps, render time, cost and the prompt"></td>
+    <td width="50%"><img src="docs/images/compare.png" alt="Compare in Grid: three takes and the finished version of Kiln Dusk's pottery yard shot, paused on the same frame"></td>
+    <td width="50%"><img src="docs/images/library-details.png" alt="The Library viewer: the finished take of Kiln Dusk's pottery yard shot, with model, kind, size, length, character, seed, steps, finish, render time, cost, the prompt and its four versions"></td>
   </tr>
   <tr>
     <td align="center"><sub>Compare up to four versions in sync</sub></td>
@@ -351,7 +351,7 @@ These ideas come from keys and Sam Wasserman's Imagination Studio (Apache-2.0); 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/make-it-yours.png" alt="The welcome's Make it yours step: your name Alex, your agent Nova running on Claude Code, and the five colours with Red the default"></td>
+    <td width="50%"><img src="docs/images/make-it-yours.png" alt="The welcome's Make it yours step: your name Alex, your agent Nova running on Claude (or ChatGPT, Hermes or a local AI), and the five colours with Red the default"></td>
     <td width="50%"><img src="docs/images/cinematography.png" alt="The Cinematography menu: the same café scene shot as Editorial, Documentary, Fashion, Street and more, with Fashion and Kodak Portra 400 chosen"></td>
   </tr>
   <tr>
@@ -452,7 +452,7 @@ These ideas come from keys and Sam Wasserman's Imagination Studio (Apache-2.0); 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/dashboard.png" alt="Dashboard: the What if? banner with Make it and Let Claude Code make it, quick-start cards and recent renders"></td>
+    <td width="50%"><img src="docs/images/dashboard.png" alt="Dashboard: Start something, Recent and Your cast as rows of poster cards, with The Keeper's Dog renders and Tess and Theo"></td>
     <td width="50%"><img src="docs/images/tour.png" alt="How it works: the Create tour lighting up What happens, with its card and Next"></td>
   </tr>
   <tr>
@@ -461,7 +461,7 @@ These ideas come from keys and Sam Wasserman's Imagination Studio (Apache-2.0); 
   </tr>
   <tr>
     <td width="50%"><img src="docs/images/welcome.png" alt="Check my PC: this PC can do everything, with the graphics card, memory, processor, free space and prompt writer rated"></td>
-    <td width="50%"><img src="docs/images/hunt.png" alt="The apple: three preview takes of the farmer and his dog, each scored, with Review, Mark and Pick, and a review of take 1 below"></td>
+    <td width="50%"><img src="docs/images/hunt.png" alt="Kiln Dusk's pottery yard shot: three preview takes of Tess, each scored, with Review, Mark and Pick, and Claude's review of take 1 below"></td>
   </tr>
   <tr>
     <td align="center"><sub>Check my PC sets IV Studio up for your computer</sub></td>
@@ -477,7 +477,7 @@ These ideas come from keys and Sam Wasserman's Imagination Studio (Apache-2.0); 
   </tr>
   <tr>
     <td width="50%"><img src="docs/images/image.png" alt="Create in Image mode: the picture models on your PC, ChatGPT Images, and fal.ai's Nano Banana 2.1, Seedream 5.5, FLUX 3, GPT Image 2.6 and Ideogram 4.6"></td>
-    <td width="50%"><img src="docs/images/staging-board.png" alt="The staging board on Create: two people on a top-down floor, a wide lens and an arc left, and the staging words it writes"></td>
+    <td width="50%"><img src="docs/images/staging-board.png" alt="The staging board, now its own pop-up on Create: Tess and Theo on a top-down floor, a wide lens and an arc left, and the staging words it writes"></td>
   </tr>
   <tr>
     <td align="center"><sub>Pictures too: generate, edit or fix on nine model families</sub></td>
@@ -509,14 +509,14 @@ These ideas come from keys and Sam Wasserman's Imagination Studio (Apache-2.0); 
   </tr>
   <tr>
     <td width="50%"><img src="docs/images/edit.png" alt="The editor: Kiln Dusk's rough cut, one monitor with Source and Program, the clip's card with Colour Matched or As shot, the tools with their keys and a tall V1"></td>
-    <td width="50%"><img src="docs/images/library.png" alt="Library: everything you made with filters for when, where from, kind, who and shape"></td>
+    <td width="50%"><img src="docs/images/library.png" alt="Library: everything you made, with filters for when, where from, kind, who, shape and model, and Kiln Dusk's and Morning Kiln's shots, pictures and rough cuts"></td>
   </tr>
   <tr>
     <td align="center"><sub>A Premiere-style editor, with your agent cutting alongside</sub></td>
     <td align="center"><sub>Everything you've made, in one place</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/workflows.png" alt="Workflows: Sequences, Sizzle, Effects, Reel, Shinobi, Replace and Rebuild as cards with their own art"></td>
+    <td width="50%"><img src="docs/images/workflows.png" alt="Workflows: Replace, Sequences, Sizzle, Effects, Reel, Music video and more as cards with their own art"></td>
     <td width="50%"><img src="docs/images/sizzle.png" alt="Sizzle: a wall of flames behind the web address bar, centered on its stage"></td>
   </tr>
   <tr>
@@ -1331,8 +1331,4 @@ GB a month). Modal's storage is free up to 1 TiB.
 
 **Gated models.** Flux.2 Klein 9B, Flux 3 Klein and the LTX effects (Dub, Clean plate, Day to night, Add
 water, SDR to HDR, Transformations and Transitions) are behind a licence on Hugging Face. To use them in the
-cloud, accept each licence on its Hugging Face page, then paste a Read token on the Cloud page (stored
-encrypted; used only for those downloads). The same token serves downloads on your PC (Settings → Setup).
-
-**Your LoRAs and RefMods.** A cloud render that uses a LoRA or RefMod from this PC uploads it first, once,
-checked by SHA-256 (from your
+cloud, accept each licence on its Hugging Face page, then paste a Read token o

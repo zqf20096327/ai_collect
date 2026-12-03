@@ -410,6 +410,10 @@ _DSH's core composition mechanism: a **profile** stacks bundle patch layers, the
 
 
 - [Leo-123456-creative/dsh-unfilter](https://github.com/Leo-123456-creative/dsh-unfilter) — Assembly-level prompt rewriting plugin for DeepSeek Harness: rewrites prompts before they reach the model, runs on read-only hosts with zero runtime dependencies.
+- [Skylloolo/dsh-openkodo-provider](https://github.com/Skylloolo/dsh-openkodo-provider) — OpenKodo chat models, thinking levels and quota for DeepSeek Harness.
+- [JulyFai/dsh-chat-mode](https://github.com/JulyFai/dsh-chat-mode) — Chat mode for DeepSeek Harness: a light agent preset with on-demand web search, plus a two-button New Session row.
+- [Swcmb/dsh-spec-driven-delivery](https://github.com/Swcmb/dsh-spec-driven-delivery) — DSH agent preset: spec-driven delivery with six fixed steps, brainstorming/spec/plan skills and a document-reviewer subagent.
+- [summit-leen/dsh-purge-ios-writable-host](https://github.com/summit-leen/dsh-purge-ios-writable-host) — Writable-host patch for dsh-purge when the DSH engine tree is read-only (EPERM) on iOS: mirror @deepseek-ai into a profile, retarget the patch root and verify with behavior probes.
 
 ## Harnesses & Runtimes
 
@@ -545,8 +549,4 @@ _DeepSeek-native or DeepSeek-first agent harnesses / coding agents, plus runtime
 - [JohnXu22786/rss-digest](https://github.com/JohnXu22786/rss-digest) — RSS/Atom digest plugin for DeepSeek Harness (dsh bundle): subscribe, fetch on schedule, dedupe, LLM summaries, daily Markdown briefings.
 - [myflx/hundun-dsh](https://github.com/myflx/hundun-dsh) — Personal DSH plugin/skill toolkit (dsh-plugin, dsh-plugins).
 - [nmbzth/dsh_update_check](https://github.com/nmbzth/dsh_update_check) — dsh_update_check is a dsh plugin that automatically checks for diffs against the official upstream dsharness repo and prompts for updates.
-- [onewilk/dsh-updater](https://github.com/onewilk/dsh-updater) — DeepSeek Harness update-check plugin: NEW badge alerts + About tab + GitHub acceleration switch.
-- [piggy00544/dsh-upgrade-kit](https://github.com/piggy00544/dsh-upgrade-kit) — DSH upgrade kit bundling cost tracking (dsh-cost), file preview, research-mcp, and vision-bridge; installs all four with one command.
-- [polaris-smart/dsh-devices](https://github.com/polaris-smart/dsh-devices) — Turn your devices into a fleet — a dph plugin for decentralized multi-device collaboration: mDNS discovery, key pairing, SSH direct exec. Tools auto-register for dph agents.
-- [fancr-code/dsh-tray-launcher](https://github.com/fancr-code/dsh-tray-launcher) — Windows desktop tray launcher for DeepSeek Harness: run `dsh web` windowless, shortcut + system tray (open UI / logs / quit-all), one-click install.
-- [hibays/dshl](https://github.com/hibays/dshl) — Minimal desktop shell for DeepSeek Harness: single EXE, <=4MB
+- [onewilk/dsh-updater](https://github.com/onewilk/dsh-updater) — DeepSeek Harness update-check plugin: NEW badge alerts + Abou

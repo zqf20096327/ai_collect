@@ -1,8 +1,115 @@
 # Data-to-Decision Copilot
 
-An open-source, read-only analytics copilot that turns natural-language questions into evidence-backed answers and explicit decision recommendations.
+An embeddable, evidence-first Python analytics and decision engine. Turn natural-language questions over governed data into bounded, read-only queries with verifiable evidence and explicit decision traces.
 
-> Status: functional local alpha. Query planning/execution, evidence journaling, explicit human-authored decision submission, DecisionTrace persistence/browsing, CLI, REST, MCP query tools, and browser UI are implemented. The opt-in `--isolated-worker` mode provides process separation and resource limits only; it is not an OS sandbox. Linux deployments can explicitly select the additional Docker worker backend with `--sandbox-image` and an immutable local image ID; see [the Docker sandbox operations guide](docs/operations/docker-sandbox.md). That boundary requires a trusted local Docker Engine, whose daemon access is effectively host-root authority; it does not cover macOS/Windows Docker Desktop or imply production qualification. Remote REST is limited to trusted single-tenant deployments over TLS. An optional owner-managed principal registry provides per-principal digest-only credentials and route roles, but it does not partition tenant data or provide per-principal quotas; the legacy shared-token path remains for compatibility. Browser authentication is unavailable in registry mode, and MCP stdio remains a local process interface. Multi-tenant and untrusted-network deployments are unsupported. Do not treat this as an autonomous decision system.
+> Status: functional local alpha. Version `0.0.1` is published to PyPI; the GitHub Release record is pending recovery. The public Python Engine facade was merged to main in [PR #263](https://github.com/mojtaba-arvin/data-to-decision-copilot/pull/263) as the `0.0.2` release candidate and is not yet available from the published PyPI package. This remains an alpha snapshot, not a production-ready decision platform.
+
+> **PyPI alpha:** Install the published `0.0.1` distribution using the [installation guide](docs/installation/pypi-alpha.md). The release pipeline's PyPI publish job succeeded; the separate GitHub Release creation failed and is being recovered through the manual workflow-dispatch path. The current alpha remains DuckDB-backed and does not provide PostgreSQL connectivity. Query planning/execution, evidence journaling, explicit human-authored decision submission, DecisionTrace persistence/browsing, CLI, REST, MCP query tools, and browser UI are implemented. The opt-in `--isolated-worker` mode provides process separation and resource limits only; it is not an OS sandbox. Linux deployments can explicitly select the additional Docker worker backend with `--sandbox-image` and an immutable local image ID; see [the Docker sandbox operations guide](docs/operations/docker-sandbox.md). That boundary requires a trusted local Docker Engine, whose daemon access is effectively host-root authority; it does not cover macOS/Windows Docker Desktop or imply production qualification. Remote REST is limited to trusted single-tenant deployments over TLS. An optional owner-managed principal registry provides per-principal digest-only credentials and route roles, but it does not partition tenant data or provide per-principal quotas; the legacy shared-token path remains for compatibility. Browser authentication is unavailable in registry mode, and MCP stdio remains a local process interface. Multi-tenant and untrusted-network deployments are unsupported. Do not treat this as an autonomous decision system.
+
+## Try it locally with Docker (no Git or Python required)
+
+Install Docker Desktop (Windows/macOS) or Docker Engine with the Compose plugin
+(Linux), download [compose.yaml](compose.yaml) into an empty folder, then run:
+
+```sh
+docker compose up -d
+```
+
+Open [http://localhost:8765](http://localhost:8765). On first start the
+container creates a synthetic sales catalog; try `count rows in sales`.
+Application data persists in a named Docker volume across restarts.
+
+```sh
+docker compose logs -f   # view logs
+docker compose down      # stop, keep data
+docker compose pull && docker compose up -d  # update
+docker compose down --volumes  # permanently delete app data
+```
+
+The image is published to
+`ghcr.io/mojtaba-arvin/data-to-decision-copilot:latest`. The maintainer must
+make the GHCR package public once after its first publication. See the
+[no-Git Docker installation guide](docs/operations/local-docker-install.md)
+for the security boundary, update/persistence behavior, and custom-catalog
+instructions.
+
+## Use the Python package
+
+The package exposes the `d2d` command (Python 3.13+). Install the published
+alpha distribution in a clean environment:
+
+```bash
+python -m pip install "data-to-decision-copilot==0.0.1"
+d2d demo --output ./analytics.duckdb
+d2d schema --catalog ./analytics.duckdb
+d2d query --catalog ./analytics.duckdb --question "count rows in sales"
+```
+
+The demo creates synthetic data and refuses to overwrite an existing catalog.
+No model or API key is required for the deterministic rules provider. If the
+PyPI index has not propagated in your region yet, use `python -m pip install .`
+from a checkout of the tagged source as a temporary fallback. See the
+[0.0.1 installation guide](docs/installation/pypi-alpha.md) and
+[alpha release scope](docs/releases/0.0.1-alpha.md).
+
+### Embed the Python Engine (0.0.2 release candidate)
+
+The public facade is merged to main in PR #263 but is not yet present in the published 0.0.1 wheel.
+Until 0.0.2 is published, install the current checkout directly:
+
+```bash
+python -m pip install .
+python examples/python/quickstart.py --catalog ./demo.duckdb
+```
+
+The runnable [Python quickstart](examples/python/quickstart.py) uses only public
+d2d imports, persists query evidence, retrieves it, and verifies the evidence
+and trace journals. The same script is executed against the installed wheel in
+CI. See the [public Engine API guide](docs/python-engine-api.md) for sync/async
+semantics, capabilities, lifecycle, and current limitations. The 0.0.2 API is
+DuckDB-only and single-tenant; PostgreSQL and third-party adapter contracts
+remain deferred.
+
+### FastAPI integration example
+
+A complete, executable example lives in
+[`examples/fastapi/`](examples/fastapi/). It wraps the current DuckDB-backed
+alpha service in a FastAPI host; it is not a stable public Engine API:
+
+```bash
+python -m pip install "fastapi>=0.115,<1" "uvicorn>=0.30,<1"
+d2d demo --output ./analytics.duckdb
+export D2D_CATALOG=./analytics.duckdb
+uvicorn examples.fastapi.app:app --host 127.0.0.1 --port 8000
+```
+
+Then send a request:
+
+```bash
+curl -sS http://127.0.0.1:8000/ask \
+  -H 'content-type: application/json' \
+  -d '{"question":"count rows in sales"}'
+```
+
+The example owns the D2D service lifecycle and closes it on shutdown. Keep this
+sample bound to loopback; add your own authentication, authorization, request
+limits, and deployment controls before any remote exposure. The same tested
+source is exercised in CI against the built and installed wheel.
+
+### PostgreSQL status
+
+FastAPI applications can connect to PostgreSQL independently (for example via
+SQLAlchemy or asyncpg), but **the 0.0.1 D2D engine cannot execute queries against
+PostgreSQL**. Its current schema discovery and query executor are DuckDB-backed;
+a PostgreSQL URL is not a supported D2D catalog. A route that separately reads
+PostgreSQL does not create D2D evidence or provenance for that query. Native
+PostgreSQL support requires a coordinated adapter, dialect-aware planning and
+compilation, parameter binding, read-only enforcement, and integration tests;
+it is not implied by using FastAPI.
+
+See [the alpha installation guide](docs/installation/pypi-alpha.md) for package
+boundaries and [the FastAPI example](examples/fastapi/app.py) for the exact
+runnable code.
 
 ## Design principles
 - **Evidence before explanation:** every reported metric must trace to an executed query or a recorded deterministic calculation.
@@ -210,3 +317,7 @@ commit before publishing artifacts.
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+## Experimental adapter contracts
+
+The 0.0.2 candidate exposes the first structural contracts in `d2d.protocols` and a dependency-light conformance kit in `d2d.testing.conformance`. They remain an experimental foundation; full adapter swapping and the remaining host/security contracts are tracked by #249. See [adapter contract documentation](docs/adapter-conformance.md) and [ADR 0003](docs/architecture/0003-adapter-contracts-and-conformance.md).

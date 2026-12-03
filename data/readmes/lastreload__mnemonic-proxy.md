@@ -78,7 +78,7 @@ Then point your agent at the proxy, `http://127.0.0.1:8096/v1`, instead of the s
 auto-compaction (next section).
 
 To upgrade an existing installation, run `pip install --upgrade mnemonic-proxy` in its environment and restart
-the proxy (and the dashboard, if used). Version 0.3.35 needs no data/config migration: model profiles are opt-in, and local setups without keys
+the proxy (and the dashboard, if used). Version 0.3.37 needs no data/config migration: model profiles are opt-in, and local setups without keys
 keep working without new options. [Optional client authentication](docs/configuration.md#optional-client-authentication-and-key-files)
 uses a client key distinct from the engine key; enable it only when you intend clients to send that key.
 
@@ -126,6 +126,7 @@ service Internet-ready: keep it local or separately protect the network/transpor
 
 ## Documentation
 
+- [Shutdown contract](docs/shutdown.md): first Ctrl+C, active requests and SQLite safety
 - [Install and platforms](docs/install.md): Linux, macOS, Windows, WSL, a one-click launcher
 - [Agents](docs/agents.md): full setup for each agent, tested versions
 - [Engines](docs/engines.md): Strata, llama-server, ds4-server, Ollama, LM Studio, Unsloth, Halogen (generic OpenAI), saved state

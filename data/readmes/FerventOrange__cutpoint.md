@@ -43,7 +43,8 @@ automatic. What you ask for, such as funny moments or a length, steers the scori
    > Make a vertical montage from ~/Videos/ride.mp4.
 
 The agent runs Cutpoint, shows you the clips and writes the result into a project folder.
-Delete or rename clips to change the cut, then ask the agent to assemble again.
+To reorder, remove or trim clips, edit the sequence in `cutpoint ui`, or let the agent use
+`cutpoint sequence show|apply`, then export it with `--sequence`.
 
 Without an agent, `cutpoint edit D:\Videos\clip.mp4 --kind montage` does it in one command
 (see [commands](https://github.com/FerventOrange/cutpoint/blob/main/docs/commands.md#edit)). The agent works from
@@ -60,7 +61,7 @@ its session token. See the
 ## Requirements
 
 - Windows, Linux or macOS (macOS: CPU only; CI tests Windows and Linux). The installer sets up
-  uv, Python 3.12 and ffmpeg for you
+  uv, Python 3.13 and ffmpeg for you
 - ffmpeg 5.1 or newer; for a clone, [uv](https://docs.astral.sh/uv/)
 - An NVIDIA GPU is recommended. Without one, everything still runs but slower.
 - Optional: [Ollama](https://github.com/FerventOrange/cutpoint/blob/main/docs/getting-started.md#optional-ollama-for-frame-rating-and-ai-chat)
@@ -83,7 +84,7 @@ Windows (PowerShell):
 irm https://github.com/FerventOrange/cutpoint/releases/latest/download/install.ps1 | iex
 ```
 
-- For lite mode (no torch, no Ollama), end the Linux and macOS command with `| sh -s -- --lite`,
+- For lite mode (no torch; the lite installer does not install Ollama), end the Linux and macOS command with `| sh -s -- --lite`,
   or run `$env:CUTPOINT_LITE = 1` before `irm` on Windows.
 - To upgrade, run the installer again. Do not use `uv tool upgrade`: it drops the torch build.
 - Pinned releases, checksums, sources, prompts and installing from a clone are in

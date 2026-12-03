@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>Rust-native coding agent. Single binary. Terminal-first.</strong><br />
-  <sub>v0.67.0 — built-in Command Code provider, raw completion mode, secret leak scanner</sub>
+  <sub>v0.68.1 — 200k default context fallback, 32k default max output tokens, clearer ACP token-limit diagnostics</sub>
 </p>
 
 <p align="center">
   <a href="#installation">Install</a> &middot;
-  <a href="#whats-new-in-067">What's New</a> &middot;
+  <a href="#whats-new-in-0681">What's New</a> &middot;
   <a href="#quick-start">Quick Start</a> &middot;
   <a href="#core-commands">Commands</a> &middot;
   <a href="#interactive-ux">Interactive UX</a> &middot;
@@ -26,6 +26,17 @@
 It is meant for people who like their AI tooling close to the terminal: fast to start, easy to script, and capable of running real session workflows without dragging in a browser shell.
 
 The product surface is the CLI. No desktop wrapper, no Electron, no browser in the default path.
+
+## What's New in 0.68.1
+
+- **200k fallback context window for unlisted models** — unknown/new models that don't advertise a context window now default to `200,000` tokens (up from `32,000`) instead of aggressively compacting conversations on early turns.
+- **Higher default output budget (`32,768` tokens)** — raises `model.max_tokens` default from `8,192` to `32,768` so reasoning models don't exhaust their output budget on hidden reasoning before emitting a visible reply or tool call.
+- **Clearer ACP output-limit diagnostics** — `nca acp` forwards the actionable output-limit message before returning `StopReason::MaxTokens`.
+
+## What's New in 0.68.0
+
+- **Opt-in Parallel MCP web search (`parallel`)** — add `"parallel"` to `web.search_backends` (for example `search_backends = ["parallel", "keenable"]`) to query Parallel's public MCP endpoint anonymously with no API key required, client-side URL validation, and bounded search/cleanup timeouts. The default backend order is unchanged. See [Configuration](docs/documentation/configuration.md).
+- **Fixed TUI external editor (`/editor` and `Ctrl+X e`)** — hands over the real terminal (leaving raw mode and the alternate screen, pausing key reading, inheriting stdio) before launching the editor, restores and redraws the TUI afterwards, discards queued input during handoff, cleans up temporary files on every exit path, and reports editor errors through the TUI transcript.
 
 ## What's New in 0.67.0
 

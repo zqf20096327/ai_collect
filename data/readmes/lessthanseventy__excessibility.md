@@ -17,10 +17,12 @@ queries it ran, and the patterns that stand out.
 
 ## Install
 
+Needs Elixir 1.18 or later on Erlang/OTP 27 or later.
+
 ```elixir
 def deps do
   [
-    {:excessibility, "~> 0.24", only: [:dev, :test]},
+    {:excessibility, "~> 0.25", only: [:dev, :test]},
     {:igniter, "~> 0.7", only: [:dev, :test], runtime: false}
   ]
 end

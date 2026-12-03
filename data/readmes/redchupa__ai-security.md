@@ -90,7 +90,7 @@ produced with competing abliteration tools.[^2][^3]
 
 ## Usage
 
-Prepare a Python 3.10+ environment with PyTorch 2.6+ installed as appropriate
+Prepare a Python 3.11+ environment with PyTorch 2.6+ installed as appropriate
 for your hardware. Then run:
 
 ```sh
@@ -122,8 +122,18 @@ takes about 30-40 minutes.
 
 On Windows, the NVIDIA driver can let GPU memory overflow into system memory
 instead of reporting that it ran out, which makes processing much slower.
-To prevent that, set "CUDA - Sysmem Fallback Policy" to "Prefer No Sysmem Fallback"
-under "Manage 3D settings" in the NVIDIA Control Panel, or set `batch_size` explicitly.
+When it determines batch sizes automatically, Heretic therefore limits its
+memory use on each GPU to what is available after loading the model. With an
+explicit `batch_size`, setting "CUDA - Sysmem Fallback Policy" to
+"Prefer No Sysmem Fallback" under "Manage 3D settings" in the NVIDIA Control Panel
+has the same effect.
+
+Each trial is evaluated with the modification merged into the model's weights,
+exactly as in an exported model, so that the scores of a trial are the scores of the
+model you save. To restore the original weights for the next trial, Heretic keeps a
+copy of the weights it modifies in system memory, which takes up to about a third of
+the model's size. With 4-bit quantization, the modification is evaluated as a separate
+adapter instead, because the exported model is merged without quantization anyway.
 
 After Heretic has finished processing a model, you are given the choice to
 save the model, upload it to Hugging Face, chat with it to test how well it works,

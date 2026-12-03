@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  High-performance job queue for Bun. Memory or one-file SQLite; PostgreSQL 16–18 multi-broker when you scale.<br/>
+  High-performance job queue for Bun. Memory or one-file SQLite; PostgreSQL 17–19 multi-broker when you scale.<br/>
   DLQ, cron, SQLite S3 backups, and native MCP. Built for AI agents and automation. No Redis.
 </p>
 
@@ -116,7 +116,7 @@ node jobs.mjs
 # Processing: hello@example.com
 ```
 
-Deno, Python, PHP, Go, Rust and Elixir take the same three steps: see the
+Deno, Python, Go, and Rust take the same three steps: see the
 [Quick Start](https://bunqueue.dev/guide/quickstart/) for each language.
 
 For multiple active brokers, the repository includes a topology pinned to
@@ -131,9 +131,9 @@ POSTGRES_PASSWORD='replace-me' \
 It starts two brokers against one database/namespace. PostgreSQL is server-only;
 embedded mode keeps using memory/SQLite. Supply both Compose values when the
 password changes, percent-encoding reserved characters in the URL only. MySQL
-is not supported. CI validates PostgreSQL 16, 17, and the pinned/recommended
-18.6 release; PostgreSQL 15 is no longer tested and the minimum supported
-version is 16. See the
+is not supported. CI validates PostgreSQL 17, 18.6, and the pinned/recommended
+19.0 release; PostgreSQL 16 is no longer tested and the minimum supported
+version is 17. See the
 [storage guide](https://bunqueue.dev/guide/databases/).
 
 ### Docker images
@@ -154,10 +154,10 @@ Choose a Linux distribution with the same tags on either registry:
 
 | Variant | Version tag | Moving tag | Runtime base |
 |---|---|---|---|
-| Alpine (default) | `2.9.23-alpine` | `alpine`, `latest` | Alpine 3.22, musl |
-| Debian | `2.9.23-debian` | `debian` | Debian 13 |
-| Debian slim | `2.9.23-slim` | `slim` | Debian 13 slim |
-| Distroless | `2.9.23-distroless` | `distroless` | Debian 13, no shell or package manager |
+| Alpine (default) | `2.9.25-alpine` | `alpine`, `latest` | Alpine 3.22, musl |
+| Debian | `2.9.25-debian` | `debian` | Debian 13 |
+| Debian slim | `2.9.25-slim` | `slim` | Debian 13 slim |
+| Distroless | `2.9.25-distroless` | `distroless` | Debian 13, no shell or package manager |
 
 **Which variant should I use?**
 
@@ -183,18 +183,18 @@ user permission to install packages at runtime.
 docker run -d --name bunqueue --restart unless-stopped \
   -p 127.0.0.1:6789:6789 -p 127.0.0.1:6790:6790 \
   -v bunqueue-data:/app/data \
-  egeominotti/bunqueue:2.9.23-alpine
+  egeominotti/bunqueue:2.9.25-alpine
 
 curl --fail http://127.0.0.1:6790/health
 ```
 
-This example exposes the APIs only on your machine. Replace `2.9.23-alpine` with
-`2.9.23-debian`, `2.9.23-slim`, or `2.9.23-distroless` to choose another base.
+This example exposes the APIs only on your machine. Replace `2.9.25-alpine` with
+`2.9.25-debian`, `2.9.25-slim`, or `2.9.25-distroless` to choose another base.
 Moving tags such as `alpine` follow newer releases; version tags identify a
 release, while a digest pins the exact image even across base-image rebuilds.
 
 Every variant supports both architectures, runs as UID/GID `1001:1001`, and
-stores SQLite data in `/app/data`. Unsuffixed tags such as `2.9.23` stay on Alpine.
+stores SQLite data in `/app/data`. Unsuffixed tags such as `2.9.25` stay on Alpine.
 Production images contain the compiled server and required system libraries;
 development dependencies and a separate Bun installation stay out of the image.
 The built-in health check uses `/app/bunqueue healthcheck`, including on distroless.
@@ -202,9 +202,22 @@ See the [deployment guide](https://bunqueue.dev/guide/deployment/) for custom pr
 
 ### Standalone executables and network clients
 
-Prefer a standalone executable? [GitHub releases](https://github.com/egeominotti/bunqueue/releases)
-include the Bun runtime, so no Bun or Node.js installation is needed. From 2.9.5,
-the eight downloads are:
+Prefer a standalone executable? Install the verified binary with mandatory `SHA256SUMS` checking, atomic swap, and optional Linux `--systemd` service provisioning (no Bun or Node.js installation needed):
+
+```bash
+# macOS & Linux (glibc + musl/Alpine)
+curl -fsSL https://bunqueue.dev/install.sh | sh
+
+# Hardened Linux systemd server
+curl -fsSL https://bunqueue.dev/install.sh | sudo sh -s -- --systemd
+```
+
+```powershell
+# Windows (x64 & arm64)
+irm https://bunqueue.dev/install.ps1 | iex
+```
+
+Or download one of the eight archives manually from [GitHub releases](https://github.com/egeominotti/bunqueue/releases):
 
 | System | Architecture | Archive |
 |---|---|---|
@@ -236,7 +249,7 @@ await queue.add('welcome', { to: 'user@example.com' });
 new Worker('emails', async (job) => ({ sent: true }), { concurrency: 10 });
 ```
 
-Python, PHP, Go, Rust and Elixir clients speak the same protocol: see
+Python, Go, and Rust clients speak the same protocol: see
 [One Queue, Any Language](#one-queue-any-language-sdks).
 
 > Only the server and embedded mode are **Bun-only** (`bun >= 1.4.0`,
@@ -282,7 +295,7 @@ Framework Integrations.
 
 - **Zero external infrastructure by default**: memory by default; one SQLite
   file when local persistence is configured
-- **PostgreSQL 16–18 multi-broker mode**: PostgreSQL 18.6 is recommended;
+- **PostgreSQL 17–19 multi-broker mode**: PostgreSQL 19.0 is recommended;
   database-authoritative claims, fenced
   leases, shared limits, cron, workers, job-state/lifecycle metrics, and failover state
   ([tested three-broker Docker example](https://bunqueue.dev/examples/postgres-multibroker/))
@@ -313,7 +326,7 @@ the queue store. If you already run Redis and BullMQ works for you, keep it.
 | **Setup**        | `bun add bunqueue`                                             | `docker run` or `bunqueue start`                         |
 | **Performance**  | 186K jobs/sec on-disk `addBulk`; 729K internal in-memory batch | SQLite: 159K TCP `PUSHB`; 17K jobs/sec worker drain      |
 | **Best for**     | Single-process apps, CLIs, serverless                          | Multiple workers, separate producer/consumer             |
-| **Scaling**      | Same process only                                              | Multiple clients; multiple brokers with PostgreSQL 16–18 |
+| **Scaling**      | Same process only                                              | Multiple clients; multiple brokers with PostgreSQL 17–19 |
 
 ### Embedded
 
@@ -397,11 +410,11 @@ queries, and fair round-robin claims. Native batches support minimum size,
 timeout, group affinity, and selective `job.setAsFailed(error)`. Processor
 timeouts and explicit cancellation abort the second-argument `AbortSignal`;
 Promise handlers remain cooperative, while structural Observable handlers are
-unsubscribed. These contracts are identical with SQLite and PostgreSQL 16–18.
+unsubscribed. These contracts are identical with SQLite and PostgreSQL 17–19.
 BullMQ Pro telemetry and NestJS integration are intentionally not included.
 
-[Job Groups guide →](https://bunqueue.dev/guide/queue/job-groups/) ·
-[Worker options →](https://bunqueue.dev/guide/worker/options/)
+[Job Groups guide →](https://bunqueue.dev/guide/queue/groups/) ·
+[Worker options →](https://bunqueue.dev/guide/worker/#worker-options)
 
 ## One Queue, Any Language (SDKs)
 
@@ -415,10 +428,8 @@ from Python. Language-specific capabilities are tracked in the
 | --------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | **Node.js ≥ 20, Deno ≥ 2, Bun, Cloudflare Workers** | [`npm install bunqueue-client`](https://www.npmjs.com/package/bunqueue-client)         |
 | **Python ≥ 3.10**                                   | [`pip install bunqueue-client`](https://pypi.org/project/bunqueue-client/)             |
-| **PHP ≥ 8.1**                                       | [`composer require bunqueue/client`](https://packagist.org/packages/bunqueue/client)   |
 | **Go ≥ 1.26.5**                                     | `go get github.com/egeominotti/bunqueue/sdk/go`                                        |
 | **Rust ≥ 1.85**                                     | [`cargo add bunqueue-client`](https://crates.io/crates/bunqueue-client)                |
-| **Elixir ≥ 1.15**                                   | Hex coming soon; today, use [`sdk/elixir`](./sdk/elixir) as a path dependency          |
 
 ```typescript
 // Node.js / Deno / Cloudflare Workers
@@ -478,10 +489,8 @@ implementation:
 | ---------------------------------------- | ------------------------------------------ | --------------- | --------------- |
 | [TypeScript](./sdk/typescript/README.md) | [contract](./sdk/typescript/INVARIANTS.md) | fast-check      | none¹           |
 | [Python](./sdk/python/README.md)         | [contract](./sdk/python/INVARIANTS.md)     | Hypothesis      | mutmut          |
-| [PHP](./sdk/php/README.md)               | [contract](./sdk/php/INVARIANTS.md)        | Eris            | Infection       |
 | [Go](./sdk/go/README.md)                 | [contract](./sdk/go/INVARIANTS.md)         | Rapid           | Gremlins        |
 | [Rust](./sdk/rust/README.md)             | [contract](./sdk/rust/INVARIANTS.md)       | proptest        | cargo-mutants   |
-| [Elixir](./sdk/elixir/README.md)         | [contract](./sdk/elixir/INVARIANTS.md)     | StreamData      | Muex            |
 
 ¹ The TypeScript SDK has no mutation engine. StrykerJS was removed because its
 dependency graph produced every advisory the weekly audit had to answer for,
@@ -494,7 +503,7 @@ snapshot validators. Contributors can reproduce the complete isolated SDK
 gate with `bun run test:sandbox:sdk`; language-specific commands live in each
 SDK README and `AGENTS.md`.
 
-[SDK guide (all six languages) →](https://bunqueue.dev/guide/sdks/)
+[SDK guide (all four languages) →](https://bunqueue.dev/guide/sdks/)
 
 ## Simple Mode
 
@@ -686,7 +695,7 @@ SQLite or public-API claim. Run `bun run bench`, `bun run bench:tcp`, or
 - [Queue API](https://bunqueue.dev/guide/queue/) · [Worker API](https://bunqueue.dev/guide/worker/): every option explained
 - [Simple Mode](https://bunqueue.dev/guide/simple-mode/): routes, middleware, triggers, TTL, dedup
 - [Workflow Engine](https://bunqueue.dev/guide/workflow/): sagas, branching, signals
-- [SDKs](https://bunqueue.dev/guide/sdks/): TypeScript, Python, PHP, Go, Rust, Elixir
+- [SDKs](https://bunqueue.dev/guide/sdks/): TypeScript, Python, Go, Rust
 - [MCP Server](https://bunqueue.dev/guide/mcp/): AI agent integration
 - [Server & Deployment](https://bunqueue.dev/guide/deployment/): Docker, TLS, auth, monitoring
 - [CLI Reference](https://bunqueue.dev/guide/cli/): run and manage from the terminal

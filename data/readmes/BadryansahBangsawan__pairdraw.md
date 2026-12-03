@@ -9,7 +9,7 @@ Open-source design editor. Opens `.fig` and `.pen` design files, includes built-
 
 **[Download](https://github.com/BadryansahBangsawan/pairdraw/releases/latest)** · [Documentation](https://pairdraw.dev) · [Roadmap](packages/docs/development/roadmap.md)
 
-![Pairdraw editor: an AI agent designing a five-screen budgeting app on the canvas while the chat explains its work](packages/docs/public/screenshot.png)
+![Pairdraw editor: the Tour demo's Hero artboard at 80% with the Player card selected, its appearance and effects in the Design panel, and the AI chat reporting the shadow, base, and height changes it made](packages/docs/public/screenshot.png)
 
 ## Installation
 
@@ -80,7 +80,7 @@ pairdraw query design.fig "//SECTION//TEXT"        # Text inside sections
 
 ### Export, convert, and import
 
-Render to PNG, JPG, WEBP, SVG, PDF, PPTX, draw.io, HTML, JSX, Storybook stories, or `.fig`, convert between `.fig`, `.pen`, and draw.io, and turn HTML/CSS into editable layers:
+Render to PNG, JPG, WEBP, SVG, PDF, PPTX, draw.io, HTML, JSX, Storybook stories, or `.fig`, convert between `.fig`, `.pen`, and draw.io, and turn HTML/CSS, or React and JSX with Tailwind classes, into editable layers:
 
 ```sh
 pairdraw export design.fig                  # PNG
@@ -89,6 +89,7 @@ pairdraw export design.fig -f tailwind-jsx  # Tailwind JSX
 pairdraw export design.fig -f storybook     # Storybook stories per component
 pairdraw convert design.pen -o design.fig   # Between document formats (.fig, .pen, .drawio)
 pairdraw import card.html --css card.css    # HTML/CSS → editable .fig
+pairdraw import hero.tsx                    # React/JSX + Tailwind → editable .fig
 ```
 
 ### Lint and analyze
@@ -134,7 +135,7 @@ Every command supports `--json`. See the [CLI reference](packages/docs/reference
 
 ### Built-in chat
 
-Press <kbd>⌘</kbd><kbd>J</kbd> (<kbd>Ctrl</kbd><kbd>J</kbd> on Windows and Linux) to open the AI chat in its own column beside the properties panel. It has more than 130 tools that can create shapes, set fills and strokes, manage auto-layout, work with components and variables, run boolean operations, analyze design tokens, and export assets. Bring your own API key for OpenRouter, Anthropic, OpenAI, ChatGPT, Google AI, DeepSeek, Z.ai, MiniMax, xAI, Meta, Kimi For Coding, Moonshot AI, Together AI, Fireworks AI, OpenCode Zen and Go, Amazon Bedrock, Google Vertex AI, or an OpenAI- or Anthropic-compatible endpoint. No backend, no account.
+Press <kbd>⌘</kbd><kbd>J</kbd> (<kbd>Ctrl</kbd><kbd>J</kbd> on Windows and Linux) to open the AI chat in its own column beside the canvas. It has more than 130 tools that can create shapes, set fills and strokes, manage auto-layout, work with components and variables, run boolean operations, analyze design tokens, and export assets. Bring your own API key for OpenRouter, Anthropic, OpenAI, ChatGPT, Google AI, DeepSeek, Z.ai, MiniMax, xAI, Meta, Kimi For Coding, Moonshot AI, Together AI, Fireworks AI, OpenCode Zen and Go, Amazon Bedrock, Google Vertex AI, or an OpenAI- or Anthropic-compatible endpoint. No backend, no account.
 
 Not every provider works in the browser, and not every model streams tool calls correctly. See [BYOK provider & model compatibility](packages/docs/programmable/byok-provider-compatibility.md) for measured results — contributions welcome.
 

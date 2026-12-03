@@ -154,7 +154,11 @@ learnings are off. `/learnings` lists up to 30 entries.
 answer. A push still dismisses an approval the bot gave an earlier commit.
 `/review`, `/summary`, `/describe`, `/changelog`, `/add-docs`, `/improve` and
 `/generate-tests` reply with a short paused notice and do nothing else. `/help`, `/resolve`, `/resume` and the learnings commands keep
-working.
+working. `/pause` also drops a review that was kept for later (see
+[Limits on automatic reviews](https://github.com/devops-thiago/ThrillhouseBot#limits-on-automatic-reviews)) and had not
+started; `/resume` does not bring it back, as it brings back no push that
+arrived during the pause. Comment `/review` after `/resume` to review the
+current commit.
 
 **Batching.** `/describe`, `/changelog`, `/add-docs`, `/improve` and
 `/generate-tests` read the whole change set, not the first
@@ -192,12 +196,15 @@ change that resolves that finding — across multiple files when needed — comm
 bot-owned `thrillhousebot/fix-*` branch, and opens a pull request **targeting the reviewed
 PR's branch**, so merging the fix PR updates the original PR. The fix PR and its commit are
 clearly attributed to the bot, name the requesting user, link the finding thread, and carry
-an AI-generated disclaimer; nothing ever lands without a human merging it, keeping the
+an AI-generated disclaimer. Their title and commit subject are fixed text naming the original
+PR ("proposed fix for a review finding on pull request #N"); the model's summary of the change
+appears only in the fix PR's description. Nothing ever lands without a human merging it, keeping the
 [advisory stance](https://github.com/devops-thiago/ThrillhouseBot#responsible-use-and-security). Fixes are all-or-nothing (a fix whose
 edits no longer match the files — e.g. after a new push — is abandoned with a reply, never
 partially applied), capped at `REVIEW_FIX_MAX_EDITED_FILES` files, never written to `.github/` or a
 `CODEOWNERS` file, and unavailable on fork
-PRs (the bot can only push branches to the repository it is installed on). Enabling it
+PRs (the bot can only push branches to the repository it is installed on) and on a PR whose
+branch is the repository's default branch. Enabling it
 requires the GitHub App to hold the **contents: write** permission and
 `REVIEW_FIX_ENABLED=true`. Each run spends AI budget and is restricted to the same
 write-access holders as `/review`.
@@ -399,26 +406,33 @@ posted, each with its confidence capped at medium and a line saying it was not
 verified. Under `balanced` strictness such a finding cannot request changes on
 its own. The summary states how many findings went unverified.
 
-`REVIEW_AGENT_PROMPT_ENABLED=true` adds a collapsed **Agent prompt** block to each
-**inline** finding comment, built from the title, description and suggestion
-already there. It makes no model call. File-level threads do not get the block.
+By default (`REVIEW_AGENT_PROMPT_ENABLED=true`), each **inline** finding comment
+includes a collapsed **Agent prompt** block built from the title, description and
+suggestion already there (set `REVIEW_AGENT_PROMPT_ENABLED=false` to disable). It
+makes no model call. File-level threads do not get the block.
 The description is repeated up to 1,000 characters, and a comment the block
 would push past GitHub's size limit is posted without it.
 
-`REVIEW_SHOW_EVIDENCE=true` adds a **Basis** block under each finding's
-description on its inline or file-level comment: the path-scoped rules covering
-the file, the failing check the finding cites with up to three places where that
+By default (`REVIEW_SHOW_EVIDENCE=true`), each finding's inline or file-level
+comment includes a **Basis** block under its description (set
+`REVIEW_SHOW_EVIDENCE=false` to disable): the path-scoped rules covering
+the file, each with the heading its `instructions` open with when they open with
+a Markdown `#` heading, the failing check the finding cites with up to three places where that
 check annotated the finding's file, what the second pass did with it, and the
 review learning that demoted it. A line is left out when the review has
 nothing for it. It says what the review had, not what the model was thinking, and
-makes no model call.
+makes no model call. With it on, a small line above the comment's hidden marker
+also says what the block does not: that the deterministic scan raised the finding,
+or that the finding quotes or names a criterion its linked issue holds. With it
+off, neither is printed.
 
-`REVIEW_BATCHED_INLINE_REVIEW_ENABLED=true` opens one pending pull request review
-per round, attaches each inline finding to it and submits it once, instead of
-posting each inline comment on its own. If GitHub does not take the submit, the
-pending review is deleted and a separate review lists its findings by file and
-line. A reply in a finding's thread waits until the pending review is submitted
-or deleted, for at most two minutes.
+By default (`REVIEW_BATCHED_INLINE_REVIEW_ENABLED=true`), the bot opens one
+pending pull request review per round, attaches each inline finding to it and
+submits it once, instead of posting each inline comment on its own (set
+`REVIEW_BATCHED_INLINE_REVIEW_ENABLED=false` to post each inline comment on its own).
+If GitHub does not take the submit, the pending review is deleted and a separate
+review lists its findings by file and line. A reply in a finding's thread waits
+until the pending review is submitted or deleted, for at most two minutes.
 
 `REVIEW_SUMMARY_VERIFICATION_ENABLED=true` adds one call after the summary call.
 The summary call does not see the diff, so it can describe something the change
@@ -427,9 +441,12 @@ diagram lines with the diff and the findings, and names the statements they
 contradict. A named sentence is cut, a named row shows "Not summarized", and a
 named diagram line drops the diagram. A "What this PR does" sentence is cut only
 on evidence from the diff, rather than a finding alone. If the check would
-remove every purpose sentence, all of them stay. It checks only text written
-in that round; it does not check text carried from the previous round on the
-same head or restore a removed statement from it. Each removal is logged at
+remove every purpose sentence, all of them stay. On the head the previous round
+reviewed, that round's walkthrough rows go into the same call: a row the call
+names is not carried, and a removed row takes the previous round's row for its
+file only when the call read that row and did not name it, else the file shows
+"Not summarized". A removed sentence or diagram is not restored from the
+previous round. Each removal is logged at
 INFO with the statement and the evidence. Findings are never changed. It fails
 open: an error, a cut answer or the spend ceiling leaves the summary as written.
 
@@ -499,9 +516,12 @@ once, with `reason=RATE_LIMITED` for the window and
 `reason=REPOSITORY_QUEUE_FULL` for the queue. A kept review is also given up,
 and counted as skipped, when the same commit is still being turned away an hour
 after its first start, when the executor refuses it as it comes due, when the
-PR was paused while it waited, or when the PR was converted to a draft while it
-waited and drafts are skipped (`reason=DRAFT`; marking the PR ready reviews
-it).
+PR was paused while it waited (`reason=PAUSED`), when the PR was closed or
+merged while it waited (`reason=PULL_REQUEST_CLOSED`), when a manual `/review`
+of the same commit was posted first (`reason=ALREADY_REVIEWED`), or when the PR
+was converted to a draft while it waited and drafts are skipped
+(`reason=DRAFT`; marking the PR ready reviews it). A kept review that a newer
+push of the same PR replaces is not counted: the newer push is reviewed.
 
 ### Dimension routing
 
@@ -725,15 +745,49 @@ check is pending, failing or unreadable ends as `COMMENT` with a neutral check
 run instead of `APPROVE`. CI is read while the model call runs and, if that
 reading would hold approval, again after it, so a check that finished in the
 meantime counts. A verdict with findings is not held, since CI would not change
-it.
+it. Its review body still lists the checks that failed or are pending, and its
+check run summary gives how many did, as those of a round without findings do.
+Both say when the CI status could not be read.
 
-A cancelled GitHub Actions check is not counted as failing when a newer run of
-the same workflow and event on the same commit replaced it, as happens with
-`concurrency` and `cancel-in-progress`. It is left out once the newer run
-reports a check of that name or ends in success or failure, and counts as
-pending until then. A cancelled check that nothing replaced still counts as
-failing. Only the newest 100 workflow runs of a commit are read, so a check
-replaced further back than that counts as failing too.
+A GitHub Actions check that was cancelled or failed is judged by a newer check
+of the same name, when another run of the same workflow and event, for the same
+head repository, head branch and commit, ran one after it. This happens with
+`concurrency` and `cancel-in-progress`, and when a workflow starts again on the
+same commit. The newest such check decides.
+
+- A failed check is replaced only by a check that started after it. It is left
+  out when that newer check succeeded, or failed itself and counts in its
+  place. While the newer check is still running the older one counts as
+  pending. If the newer check was skipped, ended neutral or was cancelled, the
+  failure still counts.
+- A cancelled check is left out as soon as a check of that name ran after it:
+  one that started after it, or one that a later-started run ran itself.
+  GitHub stamps a job that never started with the time it was cancelled, which
+  can be after its replacement started.
+- After "Re-run failed jobs", the jobs that were not run again keep their
+  earlier checks. Those started before their run's new start, and they replace
+  nothing: not a failure, and not a cancelled check that another run reported
+  since.
+- While a run that started later is still going on without a check of that
+  name, the older check counts as pending. This holds when that run started
+  after the newest check of that name, or at the same moment.
+- When no check of that name ran after it, a failed check still counts as
+  failing. A cancelled check is left out only if no later-started run has a
+  check of that name at all and the one that started last ended in success or
+  failure, because a job cancelled before its matrix expanded reports under
+  another name in the newer run; if that check is required, it then counts as
+  pending until it reports.
+
+Of two runs that started at the same moment, the one created later is the later
+one. When a time that would decide is missing or tied, nothing is replaced. A
+check that nothing replaced counts as before. So does a check from an app other
+than GitHub Actions, and a check of a run that GitHub lists without its head
+repository (a fork that has since been deleted), head branch or start time, or
+whose event the bot's GitHub client cannot name, such as `pull_request_target`.
+Two pull requests from one branch into two base branches share their runs on a
+commit, because GitHub's run listing does not say which pull request a run was
+started for. Only the newest 100 workflow runs of a commit are read, so a check
+replaced further back than that counts as before too.
 
 The hold is not final. The bot subscribes to `check_suite` and `status` events,
 and when CI reports on the held head it re-reads the CI gate and nothing else.
@@ -796,8 +850,9 @@ rate limit, a review GitHub no longer has) is logged with a warning that says
 so, and the bot goes on to its older approvals.
 
 Each push costs one request that lists the pull request's reviews, one more
-that reads its head when the bot has an approval to withdraw, and one per
-approval dismissed. The dismissal runs after a review of the same pull request
+that reads the pull request when the bot has an approval to withdraw or its
+own approvals could not all be read (a closed pull request ends the matter
+either way), and one per approval dismissed. The dismissal runs after a review of the same pull request
 that is already in progress. The approval stays only when the bot cannot
 withdraw it: it never received the push event, it restarted before the queued
 dismissal ran, the repository's account was removed from
@@ -817,9 +872,10 @@ happens to the bot.
 
 ### Hiding outdated output
 
-With `REVIEW_HIDE_OUTDATED_ENABLED` on, each posted review is followed by a
-tidy-up of what the bot wrote before. It minimizes these as outdated, and a
-reader can still expand every one of them:
+By default (`REVIEW_HIDE_OUTDATED_ENABLED=true`), each posted review is followed
+by a tidy-up of what the bot wrote before (set `REVIEW_HIDE_OUTDATED_ENABLED=false`
+to disable). It minimizes these as outdated, and a reader can still expand every
+one of them:
 
 - earlier reviews that have a body;
 - summary comments other than the newest;
@@ -846,14 +902,30 @@ no section. Set `REVIEW_SUMMARY_COLLAPSE_ENABLED=false` to keep every section
 open.
 
 A ribbon under the title answers the first questions without scrolling: what the
-review posts (**Approve**, **Comment** or **Request changes**), the open
+review posts (**Approve**, **Comment** or **Request changes**), how many open
+findings block the merge, the open
 findings by severity with the double-check, description-gap and security-scan
 counts, whether tests were touched, whether this is a first review or a
 follow-up, whether the PR is over the large-PR thresholds, and the first sentence
-of what it does. It costs no model call. `REVIEW_SUMMARY_IMPACT_LINE_ENABLED=true` adds an **Impact** line
-naming the highest severity still open; it is derived from the findings, not a
-model's confidence score. `REVIEW_SUMMARY_RIBBON_ENABLED=false` leaves the
-ribbon out.
+of what it does. The blocking number is the one in the check run's title and the
+review body: all three read one list of the open findings. When findings are
+open and none blocks it reads `none blocking`, as the check title does. When a
+critical or high finding does not block, a **Not blocking** line counts those
+findings by what keeps them from blocking, their confidence or the severity the
+[blocking mode](https://github.com/devops-thiago/ThrillhouseBot#blocking-strictness)
+blocks on, and states that mode's rule; each such row under **Key Findings**
+says the same. A finding raised again by a later round is listed once, at the
+grade of one of its two copies: the one that blocks under the configured mode,
+else one whose grade is posted on the diff (any critical or high finding, and a
+medium or low one above low confidence), else the more severe. So a medium
+finding at low confidence that a later round raises again as low at higher
+confidence is listed as low, with its thread, where the earlier round counted a
+medium.
+It costs no model call. By default
+(`REVIEW_SUMMARY_IMPACT_LINE_ENABLED=true`), an **Impact** line names the
+highest severity still open (set `REVIEW_SUMMARY_IMPACT_LINE_ENABLED=false` to
+omit it); it is derived from the findings, not a model's confidence score.
+`REVIEW_SUMMARY_RIBBON_ENABLED=false` leaves the ribbon out.
 
 The ribbon also shows a **Review confidence** score from 1 to 5, with the one
 reason that caps it; `REVIEW_CONFIDENCE_ENABLED=false` leaves it out. It is
@@ -872,6 +944,11 @@ the verdict nor the check run. The score is the lowest that any of these allows:
 | CI pending or unreadable, when CI alone holds approval | 4 |
 | none of the above | 5 |
 
+The score counts a finding by its severity alone, while the verdict also weighs
+its confidence. When a critical or high finding caps the score and no finding of
+that severity blocks, the line reads "a critical finding is open, not blocking";
+the score and the marker stay the same.
+
 Findings open since an earlier review count. CI counts only when it alone holds
 approval, because that is the one summary rewritten when CI completes. The
 rewrite changes only what CI says: a score lowered by anything else stays that
@@ -882,7 +959,7 @@ It is the first such marker in the comment, and the commit it covers is the `hea
 of the findings line described below. This score is not the `confidence` of a
 finding.
 
-With `REVIEW_AGENT_NEXT_STEPS_ENABLED` on, the summary also carries a short
+By default (`REVIEW_AGENT_NEXT_STEPS_ENABLED=true`), the summary also carries a short
 **Agent next steps** block at the top (under the heading, or under the ribbon when there is one,
 above the overview): head SHA and whether it changed since the last edit, how many findings are still open, names of required checks
 that are not green yet, situation-specific command hints, and a fixed **on this pull request** cheat
@@ -904,7 +981,7 @@ posted before 0.7.0, by its heading) and replaces its body, so it always
 describes the current head. A round that renders the same body makes no write.
 If the summary was deleted, the round posts a new one; if an edit fails, it
 posts a new one and logs a WARN. GitHub keeps the edit history. Inline
-findings and review bodies stay per round. With `REVIEW_FOLLOW_UP_SUMMARY_ENABLED`,
+findings and review bodies stay per round. By default (`REVIEW_FOLLOW_UP_SUMMARY_ENABLED=true`),
 the review body also carries new, resolved and still-open counts, naming each closed
 finding once instead of posting a second delta comment. It also names the threads a
 round posted for earlier "Things to double-check" items, and says how many new findings
@@ -926,17 +1003,25 @@ request, past the cap, or whose thread GitHub refused; the review body lists a
 refused finding. The summary is written before the review posts, so the line
 first holds the threads the review expects, and the bot edits it once the review
 has posted if GitHub refused a thread or a refusal let a finding past the cap
-take the freed slot. For a finding carried from an earlier review it says only
-that the finding is one that posts inline. An empty list is `[]`. The list stops
-at 100 entries or 16,000 characters, and `omitted=N` after `v=1` counts the
-entries left out. It contains no model-written text.
+take the freed slot. For a finding carried from an earlier review it is `true`
+when the pull request carries the bot's thread for it. When the bot could not
+tell (it could not read the pull request's inline comments, or read the first
+1,000 of them without finding the thread), `thread` is `false` and the entry
+ends with one more member, `"threadRead":false`. No other entry has that member:
+`thread` is always `true` or `false`. A reader must pass over header attributes
+and entry members it does not know: adding one keeps `v=1`, and only removing
+one, renaming one or changing its type raises `v` (the rule is in
+`docs/VERSIONING.md`). An empty list is `[]`.
+The list stops at 100 entries or 16,000 characters, and `omitted=N` after `v=1`
+counts the entries left out. It contains no model-written text.
 
 The risk counts, Key Findings and "Things to double-check" cover the round's
 new findings and every earlier finding still open, each listed once and marked
 "open since an earlier review". Key Findings ranks both together by severity. A
 finding leaves the summary once it is resolved, declined, cleared with
 `@thrillhousebot resolved`, or its code leaves the diff. A later finding replaces
-an open double-check item only when it is the same defect. A finding about one
+an open double-check item only when it is the same defect, and a thread posted
+for the item replaces it whatever the two severities. A finding about one
 config key does not replace an item about the key on the next row, but the same
 key restated on its paired doc or code file does. The same test decides when a
 double-check item is marked "Same issue as" an inline finding; location or a
@@ -1055,6 +1140,17 @@ becomes `COMMENT`). To close one, comment on the PR conversation:
 ```
 @thrillhousebot resolved src/main/java/com/example/Widget.java:42 — Missing null check
 ```
+
+The bot gives this comment, and the `declined` one described below, wherever it
+lists an open finding that has no thread: at the end of the summary's "Things to
+double-check" list when one of the listed findings has none (or in the Agent next
+steps block when that is on), and once
+in a review body that names a blocking finding with no thread, lists findings it
+could not post on the diff, or lists earlier findings still open of which one
+has no thread link. It gives it as well for an open finding whose thread it could
+not look for (it could not read the pull request's inline comments, or there are
+more than 1,000 of them), without saying that the finding has none. It names the
+bot by the login the deployment answers to.
 
 Closing a finding by mistake is worse than leaving it open, so the match is
 strict, and an ambiguous comment leaves the finding held:
@@ -1362,10 +1458,17 @@ is clipped, and the list sits inside the untrusted-data fence. The model is told
 to use a failure to find the changed line that causes it, to name the failing
 test in the finding that explains it, to quote the failure it relied on, and not
 to report a failure the diff does not explain. The summary's overview then
-says, for each failing check, which open finding explains it or that none does.
-That sentence is computed rather than written by the model: a finding explains
-a check when it names the check or one of the failing tests listed for it, and
-findings still open from earlier reviews count.
+says, for each failing check, which open finding explains it, or states the
+failure alone. That sentence is computed rather than written by the model: a
+finding explains a check when it names the check or one of the failing tests
+listed for it, and findings still open from earlier reviews count. A finding
+that names the test to say the failure is reported separately does not explain
+it, and neither does one that uses a word such as "passes" without saying that
+anything fails; only such a word inside the test's own name, written as one
+identifier like `test_pass_through_quota`, is not counted. Each failing test is
+tied to the one finding that names it; a test that more than one finding names
+is tied to none of them. Two entries with the same file, title and description
+are one finding.
 
 Checks still running add only a count next to a failure. An automatic review
 usually starts before CI finishes, so the review call often sees no failure.
@@ -1407,7 +1510,7 @@ inside the untrusted-data fence. The model is told to use an annotation only to
 find a defect the changed code itself shows, to argue the finding from that
 code (naming the tool as attribution at most, never one that is not in the
 list), and not to repeat a style remark the tool already reports. Only the review call gets the section, and the
-audit pass does not see it, so a finding raised from it stands on the diff. A
+verifier does not see it, so a finding raised from it stands on the diff. A
 review that starts before the analysis finishes sees nothing from it; comment
 `/review` once the checks are done.
 
@@ -1448,7 +1551,7 @@ section sits inside the untrusted-data fence.
 The review call reads the issue as intent: a changed line that contradicts a
 criterion is a finding and must quote it, but work the diff does not contain is
 not. The summary call checks each criterion against the PR description, the
-changed-file list and the findings, and lists the ones the change shows it does
+list of changed files and the findings, and lists the ones the change shows it does
 not address under Description vs. Implementation, each starting with
 `Linked issue #N:`. A missing criterion is a question of scope, so it never
 becomes a finding or changes the verdict. The summary call does not see the
@@ -1499,132 +1602,4 @@ it is not a learning. It is still recorded as
 [finding feedback](https://devops-thiago.github.io/ThrillhouseBot/feedback/).
 
 **How it is used.** Before each review, the repository's active learnings are
-ranked by how close their file is to the changed files: the same file, then the
-same directory (and repository-wide conventions), then files of the same type. A
-file's type is its extension, except that every container build file spelling
-(`Dockerfile`, `Dockerfile.prod`, `prod.Dockerfile`, `Containerfile`) is one
-type, `Makefile`, `GNUmakefile` and `*.mk` are one type, and any other name
-without a dot (`Jenkinsfile`, `CODEOWNERS`) is its own type. A dotfile such as
-`.env` has no type and matches by file and directory only. Learnings about
-unrelated file types are left out. The best ones, within
-`REVIEW_LEARNINGS_PROMPT_MAX_ITEMS` and `REVIEW_LEARNINGS_PROMPT_MAX_CHARS`, go
-into the review call inside the untrusted-data fence, after the CI-failure and
-linked-issue sections and before the repository instructions. The model is told
-not to raise a declined finding again while its reason still holds, and to
-describe a learning in plain words when the diff breaks it; a learning id that
-reaches review text anyway is rewritten to "a maintainer's earlier decision".
-The verifier and the summary call do not see learnings.
-
-A deterministic check also recognizes one explicit policy: a selected active
-decline saying "We don't pin images by digest in Dockerfiles" (or "We do not")
-as its complete text, or followed by "the release pipeline resolves every image
-to a digest at deploy time", optionally with "and the deployed manifest carries
-that digest". Case, whitespace and a final period may vary. The contraction accepts
-a straight or curly apostrophe, or the explicit `dont` spelling. The exact rationale
-may follow whitespace or one colon, period, comma or semicolon. Other punctuation,
-qualifiers, incomplete text and other rationales are left to the model. A low-risk
-mutable-reference finding on that file type, anchored on a `FROM` or external
-`COPY --from=` image it names, stays
-visible under **Things to double-check** with a note naming the learning id.
-The check uses the exact bounded selection sent to the review call. A disabled
-feature, a decision outside those caps, another defect class or file type,
-an unknown premise, an applicable current digest requirement, or independent
-failure or security evidence leaves the finding alone. Linked-issue evidence
-can still raise its confidence afterward. Deterministic scan findings skip this
-check. Other policies continue to rely on the model's assessment.
-
-The deterministic backstop recognizes complete policy-only titles and descriptions:
-the unpinned-base-image title forms with the mutable-tag/rebuild claim or the
-identical-image-content reproduction forms. Unknown wording, extra consequences
-and linked acceptance-criterion claims leave the finding unchanged. Only case,
-whitespace and a final period may vary; arbitrary prefixes, suffixes, punctuation
-or negation are not removed. The verifier's exact appended unverified paragraph
-stays visible as metadata. Other wording continues to rely on the model's
-assessment of the selected learning.
-
-A rebuild losing identical image contents is the accepted policy's own
-consequence; a functional failure or a failed CI check still leaves the finding
-unchanged. Current instructions mentioning an image, container, Dockerfile or
-base subject, or a Dockerfile directive together with digest/SHA wording leave the
-finding unchanged, including
-declarative rules without a requirement keyword. Wrapped lines, headings and
-implicit references across sentences stay together. A Dockerfile-scoped rule
-already supplies the subject, so digest/SHA wording in an applicable scoped rule
-also leaves the finding unchanged. SHA-family tokens include bare SHA, numeric
-suffixes such as SHA1 and SHA512, and hyphenated forms; lookalike words do not
-establish digest context. Global artifact-only digest prose and the
-ordinary words "from" and "copy" do not make an image-pinning requirement;
-ambiguous image requirements leave the finding unchanged.
-
-**Governance.** `/learnings` lists active learnings with their ids, what each is
-about, who taught it and a link to the source comment. `/forget <id>` retracts
-one at once; the row is kept with who retracted it and when. The dashboard
-serves the newest 200 learnings, retracted ones included, at
-`GET /api/dashboard/learnings?repository=owner/repo` to signed-in users with
-access to the repository.
-
-**Safety.** Learnings belong to one repository under one GitHub App installation
-and are never read by another. Text with anything credential-shaped (GitHub,
-AWS, Slack, OpenAI and Google keys, private-key headers, JWTs, bearer values, a
-value assigned to a key such as `secret_key` or `authToken`, and every format
-the secret scan knows) is refused, and is filtered again before a learning is
-shown to a review. Quoted lines and control and bidi characters are dropped, and
-each learning is clipped to 1000 characters. The `review_learning` table is
-created on first start, whether the feature is on or not.
-
-### Outgoing notifications
-
-The bot can tell another system when a review finishes, so a team can follow
-outcomes in chat or a pipeline. It is off until `NOTIFICATIONS_WEBHOOK_URL` is
-set.
-
-**When it fires.** Once per review run, after the outcome is final:
-`review.completed` once the verdict is on the PR, `review.failed` once a failed
-review has been reported (check run and failure comment). A run abandoned
-because the head moved sends nothing; the run for the new head sends its own. A
-verdict held on pending CI is sent once, when posted, with
-`review.held_on_ci: true`; the approval posted when CI turns green is not sent
-again. Commands such as `/describe` or `/improve` send nothing.
-
-**What is sent.** With the default `json` format:
-
-```json
-{
-  "schema_version": 1,
-  "event": "review.completed",
-  "timestamp": "2026-09-29T12:00:00Z",
-  "bot": { "name": "thrillhousebot", "version": "0.9.3" },
-  "repository": "octo/repo",
-  "pull_request": { "number": 42, "head_sha": "0123abc…", "url": "https://github.com/octo/repo/pull/42" },
-  "session_url": "https://bot.example/session/…",
-  "review": {
-    "verdict": "REQUEST_CHANGES",
-    "check_conclusion": "failure",
-    "highest_risk": "HIGH",
-    "held_on_ci": false,
-    "partial_coverage": false,
-    "first_review": true,
-    "findings": { "total": 3, "critical": 0, "high": 1, "medium": 2, "low": 0 },
-    "previous_findings": { "resolved": 0, "unresolved": 0 }
-  }
-}
-```
-
-A `review.failed` payload carries `failure.category` instead of `review`: one of
-`ai_response_truncated`, `ai_context_window_exceeded`, `ai_timeout`,
-`token_spend_ceiling`, `ai_error`, `github_auth`, `publish_failed`, `github_api`
-or `internal`. The error message is never sent, since it can quote provider or
-GitHub responses. No code, diff, finding description, suggested fix, summary or
-PR title is sent. `NOTIFICATIONS_WEBHOOK_INCLUDE_CONTENT=true` adds
-`pull_request.title` and `review.finding_list` (up to 25 findings, most severe
-first, each with `severity`, `file`, `line` and `title`); descriptions and code
-are never sent. `session_url` is built from `DASHBOARD_URL`.
-
-`NOTIFICATIONS_WEBHOOK_INCLUDE_OPEN_FINDINGS=true` adds `review.open_findings`
-to the `json` format, with or without content: every finding still open on the pull request, including ones carried from earlier
-rounds, as the summary comment's findings manifest lists them.
-
-```json
-"open_findings": {
-  "v": 1,
-  "entrie
+ranked by how close t

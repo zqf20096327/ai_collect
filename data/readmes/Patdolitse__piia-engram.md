@@ -130,7 +130,7 @@ These are current repository facts from `docs/public-facts.json`. Public registr
 
 | | Current repo / development facts |
 |---|---|
-| Version frame | **v4.30.0** (verified 2026-11-27; check PyPI and GitHub Releases for the latest published package) |
+| Version frame | **v4.31.0** (verified 2026-12-03; check PyPI and GitHub Releases for the latest published package) |
 | Supported AI tools | **16** (evidence level varies by client; see Supported Tools and the validation runbook) |
 | MCP tools | **19 Core** (loaded by default) + **40 Advanced** (opt-in via `ENGRAM_TOOLS=all`) |
 | Knowledge types | **3** (lessons, decisions, playbooks) |
@@ -506,7 +506,7 @@ $ engram doctor
     [ok] Instruction files: 3/4 found, 3 fresh
     [ok] Project rule files: 1 found
     [ok] Shared instructions: 1 found
-    [ok] Claude hooks: 4/4 registered
+    [ok] Claude hooks: 5/5 registered
     [ok] Report is metadata-only (hashes + counts; no rule bodies)
 
   -- Continuity --

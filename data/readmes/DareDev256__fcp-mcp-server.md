@@ -10,7 +10,9 @@ Reads and writes FCPXML, no&nbsp;plugin,&nbsp;no&nbsp;patch
 [![tests](https://img.shields.io/github/actions/workflow/status/DareDev256/fcp-mcp-server/test.yml?branch=main&label=tests&color=33EBFF&labelColor=000000)](https://github.com/DareDev256/fcp-mcp-server/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/static/v1?label=license&message=MIT&color=33EBFF&labelColor=000000)](LICENSE)
 
-Python 3.10+ · Final Cut Pro for Mac 10.4 to 12.4 ([compatibility](#compatibility))
+Python 3.10+ · Final Cut Pro for Mac 10.4 to 12.4 ([compatibility](#compatibility), 13.0 partly checked) · [Questions editors ask](docs/QUESTIONS.md)
+
+日本語・中文: 日本語と中国語の短い合成音声は、ローカルのWhisperで文字起こしできました (2026-12-03)。ドキュメントは英語です。中文短句(合成语音)可在本机用 Whisper 转写;文档目前为英文,欢迎用中文提 issue。
 
 ```bash
 claude mcp add fcpxml -e FCP_PROJECTS_DIR=~/Movies -- uvx fcp-mcp-server
@@ -59,7 +61,7 @@ the whole cut, filmstrips with their waveforms, Final Cut's role colours, a glyp
 per marker kind, a playhead that snaps to cuts, buttons that call the other
 tools.
 
-**Cut it.** 15 grouped tools, 102 operations: trims, splits, silence removal,
+**Cut it.** 15 grouped tools, 105 operations: trims, splits, silence removal,
 markers from transcripts and beats, rough cuts, keyframes and speed ramps,
 transcript edits, cross-NLE export, and a push into a running Final Cut Pro.
 
@@ -362,7 +364,7 @@ runs on a managed Mac and survives an FCP update.
 
 ## How It Compares
 
-Three projects have connected AI agents to Final Cut Pro. They make different trade-offs:
+Several projects and apps now connect AI agents to Final Cut Pro. This table compares three approaches:
 
 | | **fcp-mcp-server** (this) | [SpliceKit](https://github.com/elliotttate/SpliceKit) | [CommandPost](https://commandpost.fcp.cafe/) |
 |---|---|---|---|
@@ -371,16 +373,28 @@ Three projects have connected AI agents to Final Cut Pro. They make different tr
 | Survives FCP updates | **Yes — no patching** | Re-patch per FCP version | Mostly |
 | Works on managed/corporate Macs | **Yes** | No (requires binary patching) | Varies (Accessibility perms) |
 | Works without FCP installed | **Yes** (pure XML mode) | No | No |
-| MCP server | **Yes, active** (this repo) | Yes (last release v3.3.9, 2026-08-29) | Planned, [PR unmerged](https://github.com/CommandPost/CommandPost/pull/3514) |
+| MCP server | **Yes, active** (this repo) | Yes (last release v3.3.9, 2026-08-29) | In development for CommandPost v3 ([FCP Cafe](https://fcp.cafe/), 2026-11-27) |
 | Requires | Python 3.10+ | Patched FCP binary | CommandPost app |
+
+Other routes to the same editor, described from their own pages (checked
+2026-12-03; prices move, so follow the link). None was tested by this project:
+
+| Tool | What it is | Price on its page |
+|---|---|---|
+| [Spellshot](https://spellshot.ai) | An AI editing extension inside Final Cut Pro | Free with your own agent, or US$20 a month |
+| [AskEditor](https://askeditor.com/blog/claude-final-cut-pro) | A Mac app, in beta, that edits the open project | Free plan; paid from US$20 a month |
+| [Cutler](https://cutler.miracontents.com) | A Mac app that builds a first cut and hands Final Cut a project | One-time licence, free trial |
+| [ButterCut](https://buttercut.io) | Claude skills for selects and rough cuts, for several editors | Free core; Pro US$49 a year |
+| [Jumper](https://getjumper.io/ai-agents/final-cut-pro) | Footage search over MCP; [works alongside](docs/WITH-JUMPER.md) | Commercial, with a trial |
+| [dreliq9/fcp-mcp](https://github.com/dreliq9/fcp-mcp) | Another open source Final Cut Pro MCP server | Free |
 
 The editing apps' own makers, checked 2026-11-12: DaVinci Resolve 21.1 ships
 a native MCP server ([Blackmagic's 21.1 notes](https://www.blackmagicdesign.com/support/content/readme/baf7c071c0524fbf8ccc961925c9f443),
 updated 2026-09-08; reported as Studio only by secondary sources). Adobe says
 MCP integrations come to Creative Cloud customers in early 2027
 ([Adobe, 2026-11-10](https://blog.adobe.com/en/publish/2026/11/10/explore-new-ways-create-across-creative-cloud-adobe-firefly-while-advancing-craft-precision-choice-control)).
-Apple ships no MCP and no new automation surface for Final Cut Pro through
-12.4 ([release notes](https://support.apple.com/en-us/102825)), so FCPXML and
+Apple's Final Cut Pro [release notes](https://support.apple.com/en-us/102825)
+through 13.0 list no MCP server (checked 2026-12-03), so FCPXML and
 Apple events remain the sanctioned way in.
 
 SpliceKit's runtime depth is genuinely impressive — if you're on your own Mac and comfortable patching FCP, it can do things XML never will. This project stays on the no-patch side so it runs anywhere, survives every FCP update, and can be trusted with client libraries. Full ecosystem analysis: [capability audit](docs/CAPABILITY-AUDIT-2026-06.md).
@@ -481,7 +495,7 @@ operation goes in `action`:
 ## Tools
 
 As of v0.19.0, the MCP tool list Claude sees by default is **15 grouped
-verbs**, not 102 flat tool names:
+verbs**, not 105 flat tool names:
 
 | Group | Covers |
 |-------|--------|
@@ -502,14 +516,14 @@ verbs**, not 102 flat tool names:
 | `gen` | **Generative fill behind a money gate** — `gen_quote` prices a job (fal Kling/Wan, Gemini Omni Flash; Runway/Luma honest stubs); `gen_fill_gap` / `gen_broll` / `gen_extend_clip` refuse without `quote_id` + `confirm=true`, a key, and a price under `FCP_MCP_GEN_MAX_USD`; the result is ffprobed, attached as a `generated` lane clip with a marker, DTD-checked and journaled |
 
 Each call has the same shape: `{"action": "trim_clip", "args": {...}}`. The
-`action` is one of the 102 operation names below; `args` is whatever that
+`action` is one of the 105 operation names below; `args` is whatever that
 tool always took. The group dispatches straight into the same handler — the
 behavior is identical, only the schema Claude sees up front is smaller. An
 unknown or cross-group action returns an error listing the valid actions for
 that group, so a wrong guess is recoverable in one turn.
 
 **Grouping is what's advertised, not what's callable.** `call_tool` resolves
-every one of the 102 operation names from a handler registry that doesn't care
+every one of the 105 operation names from a handler registry that doesn't care
 what `list_tools` chose to show — an existing MCP config that calls `trim_clip`
 directly keeps working with no changes. If you'd rather also see the flat tool
 schemas (e.g. for debugging, or a client that doesn't like the grouped shape),
@@ -519,7 +533,7 @@ set:
 FCP_MCP_LEGACY_TOOLS=1
 ```
 
-This advertises the 71 flat schemas alongside the 15 groups — 86 tools in
+This advertises the 74 flat schemas alongside the 15 groups — 89 tools in
 total. The 31 operations that were born as group actions (`preview`, `watch`,
 `index`, `scenes`, `organize`, `find`, plus `import_edl_json`) have no flat
 schema and are reached through their group.
@@ -791,10 +805,10 @@ ln -s "$PWD/fcp-mcp-server/skill" ~/.claude/skills/final-cut-pro
 
 ---
 
-## All 102 Operations
+## All 105 Operations
 
-The 102 operations below are what the 15 groups in [Tools](#tools) dispatch
-to — every `action` value the groups accept. The 71 flat-schema operations are
+The 105 operations below are what the 15 groups in [Tools](#tools) dispatch
+to — every `action` value the groups accept. The 74 flat-schema operations are
 still callable directly with `FCP_MCP_LEGACY_TOOLS=1`.
 
 | Category | Tools | What It Does |
@@ -816,6 +830,7 @@ still callable directly with `FCP_MCP_LEGACY_TOOLS=1`.
 | **Beat Sync** | 2 | Import beat markers, snap cuts to beats |
 | **Import** | 3 | SRT/VTT subtitles, YouTube chapters → markers; video-use `edl.json` → FCPXML |
 | **Audio** | 1 | Add audio clips, music beds at any lane |
+| **Clip edits** | 3 | Final Cut audio enhancements (Voice Isolation, Loudness, Noise/Hum Removal, EQ preset) by clip_path; replace a clip's media in place with a new asset and format; rename or delete markers |
 | **Compound** | 2 | Create/flatten compound clips |
 | **Templates** | 2 | Pre-built timeline structures (intro/outro, lower thirds, music video) |
 | **Effects** | 1 | List FCP transition effects with UUIDs |
@@ -830,7 +845,7 @@ still callable directly with `FCP_MCP_LEGACY_TOOLS=1`.
 | **Find** | 3 | Shot search across transcript, metadata and vision tiers; warm the index; assemble a selects reel |
 | **View** | 2 | The MCP Apps timeline payload (`view_timeline`) and the clip inspector (`view_clip`) |
 | **Generative fill** | 4 | Quote a job, then fill a gap, add B-roll or extend a clip against a confirmed quote |
-| | **102** | |
+| | **105** | |
 
 <details>
 <summary><strong>Full tool reference (click to expand)</strong></summary>
@@ -935,7 +950,7 @@ default and every preview picture is labelled and returned inline (see
 | `FCP_MAX_BATCH_MARKERS` | No | `10000` | Cap on markers written by one batch or import operation. Excess markers are reported as dropped, never silently skipped |
 | `FCP_MAX_TRANSCRIPT_CHARS` | No | `1048576` | Cap on inline transcript text passed to `import_transcript_markers` |
 | `FCPXML_DTD_DIR` | No | FCP app bundle | Directory of Apple `FCPXMLv*_*.dtd` files for DTD validation (auto-detected from the installed Final Cut Pro) |
-| `FCP_MCP_LEGACY_TOOLS` | No | unset | Set to `1` to advertise the 71 flat tool schemas alongside the 15 grouped tools |
+| `FCP_MCP_LEGACY_TOOLS` | No | unset | Set to `1` to advertise the 74 flat tool schemas alongside the 15 grouped tools |
 | `FCP_WATCH_DIR` | No | unset | Default folder `watch_start` observes for Final Cut Pro XML exports |
 | `FCP_MCP_AUTOPUSH` | No | unset | Set to `1` so every write also imports into the running Final Cut Pro. Off by default — repeated imports accumulate library churn, which is your call to make |
 | `FCP_MCP_INDEX` | No | `~/.fcp-mcp/index.db` | Where the analysis cache lives. `off` disables it entirely; every tool still works, it just recomputes. Any other value is a path |
@@ -953,8 +968,8 @@ default and every preview picture is labelled and returned inline (see
 
 | Component | Supported Versions |
 |-----------|--------------------|
-| FCPXML format | reads v1.8 – v1.14 · writes v1.13 (modified files keep their source version) |
-| Final Cut Pro | **for Mac** 10.4+ through 12.4 (the newest release, 2026-09-29, per Apple's notes, checked 2026-11-12) · flat `.fcpxml` and `.fcpxmld` bundles (sidecars preserved). Final Cut Pro for iPad has no documented FCPXML import or export, so it is not supported |
+| FCPXML format | reads v1.8 – v1.14, and 1.15 in part (below) · writes v1.13 (modified files keep their source version) |
+| Final Cut Pro | **for Mac** 10.4+ through 12.4. 13.0 (2026-11-18, FCPXML 1.15): one export, edit and import round trip passed on a generated test clip (a marker and a speed change, 2026-12-03). From 0.37.2 a new speed keeps a retimed clip's frame sampling; in the one `vsa-motion-blur` test Final Cut changed it to `nearest-neighbor` on import. Camera footage is not yet checked · flat `.fcpxml` and `.fcpxmld` bundles (sidecars preserved). Final Cut Pro for iPad has no documented FCPXML import or export, so it is not supported |
 | Python | 3.10, 3.11, 3.12 |
 | MCP protocol | Spec versions are dates; the installed `mcp` SDK negotiates one. `mcp` 1.28.1 speaks up to 2025-11-25 and `mcp` 2.3.0 up to 2026-07-28, the current spec (checked 2026-11-12). Tasks, elicitation by `InputRequiredResult` and skills over MCP need 2026-07-28, so `mcp` 2.x; on 1.x elicitation still works over `elicitation/create` |
 | `mcp` SDK | 1.21.1 through 2.x — both the decorator API and the `add_request_handler` API that replaced it. CI tests the declared floor and 2.x on every push |
@@ -969,7 +984,7 @@ default and every preview picture is labelled and returned inline (see
 ```
 fcp-mcp-server/           ~15.7k lines Python
 ├── server.py              MCP entry point — 15 grouped tools advertised by default
-│                          (TOOL_GROUPS), dispatching into 102 handlers
+│                          (TOOL_GROUPS), dispatching into 105 handlers
 │                          (TOOL_HANDLERS); 5 prompts, resource discovery.
 │                          FCP_MCP_LEGACY_TOOLS=1 re-advertises the flat tools.
 │                          Binds itself to tools/ via bind_server() — group modules
@@ -1325,7 +1340,7 @@ Want to try builds before they ship? Say so in the email — pre-release wheels 
 
 ## Status & Contributing
 
-**Actively maintained** — live-verified against FCP 12.2, with external contributions already merged and credited: [@mikegrant25](https://github.com/mikegrant25) (sandbox security fix, #6), [@RossKeddy](https://github.com/RossKeddy) (reported the `preview_render` output-path bypass, [GHSA-wcpc-pq5j-rgff](https://github.com/DareDev256/fcp-mcp-server/security/advisories/GHSA-wcpc-pq5j-rgff), fixed in 0.36.1), [@jardelapp](https://github.com/jardelapp) (audio duration probing, #7), and Marty Hou, documentary editor, who reported the v0.19.2–0.21.0 packaging failure by email. The diagnosis he forwarded was produced with Claude on his own machine, checked against the published artifacts rather than from memory, and held on every point — his words, recorded here the way he asked for them.
+**Actively maintained** — live-verified against FCP 12.2, with external contributions already merged and credited: [@mikegrant25](https://github.com/mikegrant25) (sandbox security fix, #6), [@RossKeddy](https://github.com/RossKeddy) (reported the `preview_render` output-path bypass, [GHSA-wcpc-pq5j-rgff](https://github.com/DareDev256/fcp-mcp-server/security/advisories/GHSA-wcpc-pq5j-rgff), fixed in 0.36.1), [@jardelapp](https://github.com/jardelapp) (audio duration probing, #7), [@ICeZer0](https://github.com/ICeZer0) (audio enhancements, media replacement and marker editing, #62), [@Bouliw](https://github.com/Bouliw) (Final Cut Pro Trial support, #56), and Marty Hou, documentary editor, who reported the v0.19.2–0.21.0 packaging failure by email. The diagnosis he forwarded was produced with Claude on his own machine, checked against the published artifacts rather than from memory, and held on every point — his words, recorded here the way he asked for them.
 
 PRs welcome. If you're a video editor who codes (or a coder who edits), let's build this together.
 

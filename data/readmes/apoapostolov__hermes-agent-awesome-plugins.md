@@ -10,13 +10,13 @@
 
   <h1>Hermes Agent Awesome Plugins</h1>
 
-  <p>Plugins for Hermes Desktop: provider limits, long sessions, feeds, memory, the Windows desktop itself, and the agent's habit of doing everything in one thread. Twenty-six plugins, twenty-five with a public edition.</p>
+  <p>Plugins for Hermes Desktop: provider limits, long sessions, feeds, memory, the Windows desktop itself, and the agent's habit of doing everything in one thread. Twenty-seven plugins, twenty-five with a public edition.</p>
 
   <p>
     <a href="#readme"><img src="https://img.shields.io/badge/Type-Plugin%20pack-555" alt="Type: Plugin pack"></a>
     <a href="https://github.com/apoapostolov/hermes-agent-awesome-plugins"><img src="https://img.shields.io/badge/Language-Python%20%2B%20JavaScript-555" alt="Language: Python and JavaScript"></a>
-    <a href="https://github.com/apoapostolov/hermes-agent-awesome-plugins/releases"><img src="https://img.shields.io/badge/Pack-1.27.35-blue" alt="Pack: 1.27.35"></a>
-    <a href="https://github.com/apoapostolov/hermes-agent-awesome-plugins/releases"><img src="https://img.shields.io/badge/Last%20release-2026--11--22-blue" alt="Last release: 2026-11-22"></a>
+    <a href="https://github.com/apoapostolov/hermes-agent-awesome-plugins/releases"><img src="https://img.shields.io/badge/Pack-1.27.45-blue" alt="Pack: 1.27.45"></a>
+    <a href="https://github.com/apoapostolov/hermes-agent-awesome-plugins/releases"><img src="https://img.shields.io/badge/Last%20release-2026--12--03-blue" alt="Last release: 2026-12-03"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="License: MIT"></a>
   </p>
 
@@ -27,9 +27,13 @@
 </div>
 
 ## Latest plugin update
+**Better Prompter 1.0.1** (**UPDATED TO HERMES AGENT DESKTOP DEC-2026 RELEASE**) adds a steer glyph in front of every queued message and makes Ctrl the steer modifier. Hold Ctrl and the primary Queue message button reads Steer message; Ctrl+Enter and Ctrl+click send the draft as a steer while a turn runs. Ctrl+Enter now presses the normal Send button when no session has started, so the shortcut works from the first prompt. When no turn is running the queued-row glyph sends that message now. The listed edition keeps its SDK-only Steer button; the personal glyph and Ctrl redirects still reach into app markup. Install the pack for personal, or install `public/better-prompter` by URL, then reload the window.
+
+**Sidebar Manager 1.1.1** (**UPDATED TO HERMES AGENT DESKTOP DEC-2026 RELEASE**) is the new display name for Sidebar Manager; the plugin id stays `sidebar-manager`, so installs, settings and saved layouts keep working. In edit mode, dashed frames around device and agent headings now have the same width, sit above the headings and thicken on hover, and disappear when you leave edit mode. Hidden sections with a notification stay visible until the badge clears or you move to another page, then hide again. Two off-by-default settings in **Plugins & Skills** surface hidden rows that have notifications and open the catalog on Installed. Install the pack for personal, or install `public/sidebar-manager` by URL, then toggle the plugin off and on once.
+
 **Prompt Enhance 1.3.0** (**UPDATED TO HERMES AGENT DESKTOP DEC-2026 RELEASE**) keeps its Enhance and Library buttons on the Send row, immediately left of Voice and Send, so the row no longer wraps and Send stays where it is. The red composer error seen after the desktop update is gone, and in split layouts rewriting now targets the composer that has focus.
 
-**Better Session Appearance 1.3.0** (**UPDATED TO HERMES AGENT DESKTOP DEC-2026 RELEASE**) fits the redesigned desktop shell. The Appearance entry in the right-click menu now matches the other options, and Auto Rules opens beside the menu instead of inside it. Session icons sit centred on the title, plain status dots share the same centre line, and every session name starts in one column. The Bold Session option is gone because the new client already shows titles in bold.
+**Better Session Appearance 1.3.1** (**UPDATED TO HERMES AGENT DESKTOP DEC-2026 RELEASE**) keeps Auto Rules usable while the appearance menu is open. The side panel no longer inherits the menu's disabled pointer events, so rules can be edited and removed again; the status-dot panel and its confirmation dialog stay clickable too. The listed edition keeps its SDK-only surface and takes the same version number. Install the pack and reload the window.
 
 ---
 
@@ -89,7 +93,7 @@ Agent rules for these trees live in [AGENTS.md](AGENTS.md). Catalog blockers for
 
 Each row links the personal edition you get from the pack, plus the public catalog edition where one exists.
 
-Twenty plugins are pinned in `hermes-pack.yaml` (pack version 1.27.38). Six plugins in the repo are not in the pack: **better-capabilities**, **byparr-mcp**, **byparr-tools**, **prompt-enhance**, **queue-container-fix**, and **voice-gate**. Install any of them separately. The pack pins the personal tree for those twenty.
+Twenty-one plugins are pinned in `hermes-pack.yaml` (pack version 1.27.45). Six plugins in the repo are not in the pack: **better-capabilities**, **byparr-mcp**, **byparr-tools**, **prompt-enhance**, **queue-container-fix**, and **voice-gate**. Install any of them separately. The pack pins the personal tree for those twenty-one.
 
 ### Status Bar
 
@@ -125,7 +129,7 @@ Twenty plugins are pinned in `hermes-pack.yaml` (pack version 1.27.38). Six plug
 | Plugin | What you get |
 | --- | --- |
 | [Better Session Appearance](personal/better-session-appearance/README.md) · [public](public/better-session-appearance/README.md) | Idle color and icons: one for the idle dot, or one for each of the six status dots. A settings switch lets the in-progress dots wear the session color. Auto Rules by title keywords; status icons line up with the session name. |
-| [Sidebar Manager](personal/sidebar-manager/README.md) · [public](public/sidebar-manager/README.md) | Hide and reorder nav rows and session sections. |
+| [Hermes Desktop Zen](personal/sidebar-manager/README.md) · [public](public/sidebar-manager/README.md) | Hide and reorder sidebar rows, manage agents and projects, group sessions by age, surface hidden rows with notifications and open catalogs on Installed. |
 | [Drag to Pin Session](personal/drag-to-pin-session/README.md) · [public](public/drag-to-pin-session/README.md) | Drag pin/unpin with lasting order. |
 | [Session Retitler](personal/sessionretitler/README.md) · [public](public/sessionretitler/README.md) | Retitles the session every N titleable user messages, from the latest exchanges. A title you set yourself is never touched. |
 | [Scroll on Switch](personal/scroll-on-switch/README.md) · [public](public/scroll-on-switch/README.md) | Snap to bottom on session switch. Does not fight streaming. |
@@ -135,6 +139,7 @@ Twenty plugins are pinned in `hermes-pack.yaml` (pack version 1.27.38). Six plug
 | Plugin | What you get |
 | --- | --- |
 | [Opaque Composer](personal/opaque-composer/README.md) · [public](public/opaque-composer/README.md) | Solid composer while the transcript scrolls behind it. |
+| [Better Prompter](personal/better-prompter/README.md) | A steer glyph in front of every queued message, and Ctrl+Enter or Ctrl+click sending the draft as Steer while a turn runs; Ctrl+Enter sends normally before a session starts. Personal only: it reaches into app markup. |
 | [Queue Container Fix](personal/queue-container-fix/README.md) | Moves a queued prompt's expand, edit, steer and send controls from the end of the row to the start of its first line, visible without hovering. Personal only: it restyles app markup. |
 | [Next Steps](personal/hermes-next-steps/README.md) · [public](public/hermes-next-steps/README.md) | Clickable next steps under a reply: tick several and one send delivers them together, a directive-only answer form puts a reply field beside each question and sends numbered answers back, a small Steer button sends the picks into a running turn instead of queueing them, a Recommended tag on the options worth taking now, an amber RISKY pill on the ones that could damage something, a dim second line where a label alone would misread, and carried-forward options from earlier replies. The personal edition animates the chip border while a reply works and jumps back to the reply that offered a carried option. |
 | [Prompt Enhance](personal/prompt-enhance/README.md) · [public](public/prompt-enhance/README.md) | Rewrite a composer draft from a saved prompt library and put the finished prompt back in the field. Its buttons stay on the Send row beside Send. **Not in the pack; enable separately.** |
@@ -196,6 +201,7 @@ This is an independent community project. It does not change Hermes Agent core, 
 - [Public editions](public/README.md)
 - [AGENTS.md](AGENTS.md): personal/public backport and version rules
 - [Better Capabilities](personal/better-capabilities/README.md) (not in the pack)
+- [Better Prompter](personal/better-prompter/README.md)
 - [Better Session Appearance](personal/better-session-appearance/README.md)
 - [Byparr MCP](personal/byparr-mcp/README.md) (not in the pack)
 - [Byparr Tools](personal/byparr-tools/README.md) (not in the pack)
@@ -218,7 +224,7 @@ This is an independent community project. It does not change Hermes Agent core, 
 - [RSS Reader](personal/rss-reader/README.md)
 - [Scroll on Switch](personal/scroll-on-switch/README.md)
 - [Session Retitler](personal/sessionretitler/README.md)
-- [Sidebar Manager](personal/sidebar-manager/README.md)
+- [Hermes Desktop Zen](personal/sidebar-manager/README.md)
 - [Vercel Agent Desktop Support](personal/vercel-agent-desktop-support/README.md)
 - [Voice Gate](personal/voice-gate/README.md) (not in the pack)
 

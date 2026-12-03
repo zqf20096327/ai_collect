@@ -255,6 +255,7 @@
 ### 🎵 音乐 / Music
 
 - [MemoTune](https://memotune.com) — [AlvyVV](https://github.com/AlvyVV)：写下一句想法、一段歌词或一个故事，生成一首带人声或纯配乐的完整歌曲。
+- [SynthPulse](https://synthpulseai.com/) — Alex DD · [Alexlovereading](https://github.com/Alexlovereading)：用文字写出想要的风格和歌词，生成带人声的完整歌曲，并在同一工作区里补上封面和短视频，再下载成品。
 
 ### 🧊 三维 / 3D
 

@@ -1,21 +1,44 @@
 <h1 align="center">kllm: free GPU LLMs for Claude Code, opencode and any OpenAI client</h1>
 
-<p align="center">
-  <img src="docs/assets/banner.svg" alt="kllm: free GPUs for your coding agent. pipx install kllm-gateway. OpenAI and Anthropic API on localhost" width="100%">
-</p>
+<p align="center"><b>Run Qwen and any GGUF model on Kaggle's free GPUs, as a local API your coding agent can depend on.</b></p>
 
 <p align="center">
   <a href="https://github.com/SANTHAN-KUMAR/kllm/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/SANTHAN-KUMAR/kllm/actions/workflows/tests.yml/badge.svg"></a>
   <a href="https://pypi.org/project/kllm-gateway/"><img alt="PyPI" src="https://img.shields.io/pypi/v/kllm-gateway?label=pypi&color=blue&cacheSeconds=3600"></a>
+  <a href="https://pepy.tech/project/kllm-gateway"><img alt="PyPI downloads" src="https://static.pepy.tech/badge/kllm-gateway"></a>
   <img alt="Python 3.10 to 3.13" src="https://img.shields.io/badge/python-3.10%20to%203.13-3776ab">
   <img alt="Linux, macOS, Windows" src="https://img.shields.io/badge/os-linux%20%7C%20macos%20%7C%20windows-555">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green"></a>
   <a href="https://github.com/SANTHAN-KUMAR/kllm/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/SANTHAN-KUMAR/kllm?style=social&cacheSeconds=3600"></a>
 </p>
 
+<p align="center">
+  <img src="docs/assets/kllm-demo.gif" alt="A real Claude Code session on kllm: Qwen3.8-27B on Kaggle's free T4s reads a small repo, adds a --pending flag and a test, and runs pytest (2 passed)" width="100%">
+</p>
+<p align="center"><sub>A real Claude Code session through kllm, replayed from its log at 9× speed: 95 s, 8 turns, tests pass. No local GPU.</sub></p>
+
+```bash
+pipx install kllm-gateway   # or: uv tool install kllm-gateway, or the one-line installers below
+kllm                        # opens the panel: paste your Kaggle token once
+claude-kllm                 # Claude Code on a free 27B to 35B model, with its real context window
+```
+
+| | |
+| --- | --- |
+| **Free GPUs, no notebook to babysit** | The relay starts a Kaggle notebook on the first request, and stops it when you go idle. |
+| **Sessions past the 12-hour cap** | A successor notebook starts early; your conversation moves with its prompt cache warm. |
+| **Claude Code, opencode, Qwen Code, Codex** | OpenAI and Anthropic APIs on `127.0.0.1:8080`, and one-click setup for each tool. |
+| **A team of agents** | The Agents workspace runs harnesses in git worktrees, with checkpoints, approvals and guardrails. |
+| **256K context on 2× T4** | Qwen3.6-35B at 70 tok/s short, 43 tok/s at 209K. 46 models in the library, any GGUF from Hugging Face. |
+| **Measured, not promised** | 15,481 real requests over six weeks, 98.95% succeeded, 89.8% of prompt tokens from cache. |
+
 **kllm runs open-weight LLMs on Kaggle's free GPUs and gives your coding tools a local API for them.**
 It serves Qwen and other GGUF models (including abliterated ones) through llama.cpp on two free Tesla T4s,
 behind an OpenAI and Anthropic compatible endpoint on `127.0.0.1`. No local GPU, no API bill.
+
+**You never open a Kaggle notebook.** The relay on your PC starts the GPU when a request arrives, keeps the
+tunnel alive through long prompts, moves your session to a fresh notebook before Kaggle's 12-hour cap, and stops
+the GPU when you go idle. To your tools it is just a server on localhost that is always there.
 
 Your laptop has no GPU. You still want Claude Code to refactor a 2,000-line module on a 35B model, with a
 256K context window, without paying per token. With kllm you install one package, paste a Kaggle token once,
@@ -43,7 +66,9 @@ That raises a few questions, answered below:
 - [What happens when I run it?](#what-happens-when-i-run-it)
 - [Which models can I run, and how fast are they?](#which-models-can-i-run-and-how-fast-are-they)
 - [How do I connect Claude Code, opencode or my own code?](#how-do-i-connect-claude-code-opencode-or-my-own-code)
+- [Can it run several agents at once?](#can-it-run-several-agents-at-once)
 - [What happens when Kaggle's 12-hour limit hits?](#what-happens-when-kaggles-12-hour-limit-hits)
+- [How is this different from running llama.cpp in a Kaggle notebook?](#how-is-this-different-from-running-llamacpp-in-a-kaggle-notebook)
 - [Is my code and my Kaggle token safe?](#is-my-code-and-my-kaggle-token-safe)
 
 ## How do I get started?
@@ -145,9 +170,10 @@ machine need no key.
 | Tool | How |
 | --- | --- |
 | Claude Code | `claude-kllm`, which sets the model and the real context window for you |
-| opencode, Codex CLI, Gemini CLI, Antigravity, Cursor | the panel's **Connect** page writes their config and keeps a backup for Undo |
+| opencode, Qwen Code, Codex CLI, Gemini CLI, Antigravity, Cursor | the panel's **Connect** page writes their config and keeps a backup for Undo |
 | Any OpenAI client | base URL `http://127.0.0.1:8080/v1`, model `kllm` (whatever is running) |
 | Any Anthropic client | `ANTHROPIC_BASE_URL=http://127.0.0.1:8080` |
+| Open WebUI | see [Using kllm with Open WebUI](docs/open-webui.md) |
 
 From your own code it is a normal chat call:
 
@@ -164,6 +190,24 @@ print(reply.choices[0].message.content)
 
 Other devices on your network, or a public URL, can use the same API with the gateway key shown in the
 panel's Settings. See [Configuration](docs/configuration.md).
+
+## Can it run several agents at once?
+
+Yes. The panel has an **Agents** workspace (`127.0.0.1:8080/admin`, then *Agents*) that runs coding agents for you
+and keeps them safe while they work:
+
+- **Your harnesses as a team.** Claude Code, opencode, Codex and Antigravity run as workers, on kllm's free models
+  where the tool supports it. A session holds up to 4 workers under a lead that hands out the work, and workers can
+  message each other.
+- **A git worktree per session.** Agents never edit your checkout directly. Every turn that changes files is
+  checkpointed on a hidden ref, so you can restore, fork or apply any point of the session.
+- **You stay in control.** In Ask mode, every permission request lands in an **Inbox** for you to approve. In Skip
+  mode, guardrails still hold: files such as `.env` and `*.pem` are never touched, `rm -rf`, `git reset --hard` and
+  force pushes are refused, and a turn that deletes more than 5 files is undone.
+- **Board, playbooks and schedules.** See every session at a glance, save reusable tasks, and run them on a cron
+  schedule.
+- **From other tools too.** kllm's MCP server lets Claude Code, opencode, Codex, Gemini CLI or Cursor start and
+  steer kllm agents (Connect page, *kllm tools over MCP*).
 
 ## What happens when Kaggle's 12-hour limit hits?
 
@@ -192,6 +236,27 @@ contexts grew to 165K tokens and generation held at 50 to 63 tok/s from empty to
 Each Kaggle account gets about 30 GPU hours a week. `kllm down` stops the GPU, and an idle GPU stops by itself
 after 25 minutes without requests.
 
+## How is this different from running llama.cpp in a Kaggle notebook?
+
+A notebook that starts llama-server behind a Cloudflare tunnel gets you an endpoint for one session. That works
+for a chat. A coding agent runs for hours, sends 100K-token prompts and expects the server to stay put, and that
+is the part kllm is built for:
+
+| | A server you run in a notebook | kllm |
+| --- | --- | --- |
+| Starting the GPU | open Kaggle and run the cells | the first request from your tool starts it |
+| Kaggle's 12-hour cap | the session ends; start again, paste the new URL | a successor starts early and takes over with the prompt cache warm |
+| Tunnel URL | changes every session | your tools always use `127.0.0.1:8080` |
+| Prompts that take over 120 s to start answering | Cloudflare drops them with HTTP 524 | keep-alives on both ends hold the stream open |
+| Claude Code | needs an Anthropic-format endpoint | Anthropic API built in; `claude-kllm` sets the model and real context window |
+| Several agent sessions | share one server and evict each other's cache | each stays on one GPU; more GPUs start when sessions outgrow it |
+| Idle GPU | burns quota until you stop it | stops after 25 minutes without requests |
+| Runaway repetition | runs until max tokens | cut by the relay's loop guard |
+| Running agents | you start each tool yourself | an Agents workspace with worktrees, checkpoints, approvals and schedules |
+
+If you only want a chat window for an hour, a notebook is simpler. If you want Claude Code or opencode to treat
+a free GPU like a dependable local server, that is what kllm does.
+
 ## Is my code and my Kaggle token safe?
 
 - **Your Kaggle token stays on your PC**, in your user folder. kllm uses it only to call Kaggle's API from your
@@ -218,6 +283,9 @@ Anthropic-compatible endpoint, with the model's real context window.
 
 **Does it work with Cursor, Continue, Aider or LangChain?** Anything that accepts an OpenAI base URL works:
 use `http://127.0.0.1:8080/v1` and model `kllm`.
+
+**Does it use Google Colab?** No. kllm uses Kaggle, whose free tier gives two T4s (30 GB of VRAM) and an API that
+lets a program start and stop notebooks, which is what makes on-demand GPUs possible.
 
 ## What does not work yet?
 
@@ -246,5 +314,7 @@ context. Nothing ran on your laptop but a 55 MB relay.
 
 Issues and pull requests are welcome. Run the tests with `pip install -e ".[dev]"` and `python -m pytest`.
 They never contact Kaggle, GitHub or ntfy, and never touch your home directory.
+
+If kllm saves you a GPU or an API bill, a ⭐ helps other people find it.
 
 © 2026 SANTHAN-KUMAR. Released under the [MIT license](LICENSE).

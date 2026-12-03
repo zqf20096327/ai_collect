@@ -1,49 +1,37 @@
 # ComfyUI-Sigmax
 
-ComfyUI-Sigmax provides model-aware sigma schedules for ComfyUI, with supported Krea 2, Z-Image, FLUX.1-schnell, Qwen Image and Qwen Image 2.1, SD3, AuraFlow v0.2, Lumina-Image 2.0, HunyuanImage 2.1, MiniMax H3 Base FL2VA/Ref2VA plus experimental community Turbo recipes, Anima, Wan 2.1/2.2, Wan Animate 2, and LTX profiles plus editing tools.
+ComfyUI-Sigmax provides model-aware sigma schedules and schedule editing tools for ComfyUI. Supported profiles include Krea 2, Z-Image, FLUX.1-schnell, Qwen Image and Qwen Image 2.1, SD3, AuraFlow v0.2, Lumina-Image 2.0, HunyuanImage 2.1, Anima, MiniMax H3 Image and P-Image-OSS, MiniMax H3 Base FL2VA/Ref2VA plus experimental community Turbo recipes, Wan 2.1/2.2, Wan Animate 2, and LTX.
 
 ## Last Update
 
 <details>
-<summary><strong>Version 1.1.3 — recent features and improvements</strong></summary>
+<summary><strong>Version 1.1.7 — recent features and improvements</strong></summary>
 
 <details>
-<summary><strong>Qwen Image schedules</strong></summary>
+<summary><strong>MiniMax H3 Image and P-Image-OSS</strong></summary>
 
-- Added a dedicated Qwen Image 2.1 node with native and dynamic schedules, explicit target
-  dimensions or tokens, and model-free examples.
-- Added an explicit native mode for original Qwen Image while preserving existing saved modes,
-  defaults, and numerical behavior.
+- Added a dedicated image scheduler with official six-step H3-Image and eight-step P-Image-OSS
+  recipes, plus a separate six-step ComfyUI Simple recipe.
+- Added model sampling checks, schedule fingerprints, and model-free Euler and ER-SDE templates.
 
 </details>
 
 <details>
-<summary><strong>Video model profiles</strong></summary>
+<summary><strong>ComfyUI compatibility</strong></summary>
 
-- Expanded Wan profiles with FLF2V, VACE, S2V, Animate, and Wan Animate 2 Base/Distilled modes.
-- Added the ComfyUI-optimized Wan Animate 2 recipe for the matching model and LoRA:
-  480P, LCM, Simple, 6 steps, CFG 1.0, and shift 5.0.
-- Added experimental MiniMax H3 Turbo recipes and a ten-choice scheduler menu with explicit
-  model-shift ownership.
-
-</details>
-
-<details>
-<summary><strong>Host compatibility and reliability</strong></summary>
-
-- Requalified MiniMax H3 native schedulers on ComfyUI 0.39.0 while retaining pinned-host support
-  and rejecting mismatched model shifts.
-- Added independent Qwen numerical checks and current/pinned-host schedule validation.
-- Improved cross-platform host-log path redaction and release-artifact consistency checks.
+- Qualified exact ComfyUI 0.47.0 on Windows CPU for model-free workflows, all nine MiniMax H3
+  AV native scheduler choices, and both Qwen Image nodes.
+- On 0.47.0, H3 AV uses the host's Base shifts when they match the recipe and rejects models
+  with mismatched shifts or H3 Image sampling.
 
 </details>
 
 <details>
-<summary><strong>Sampler research contracts</strong></summary>
+<summary><strong>Validation and packaging</strong></summary>
 
-- Expanded deterministic and seeded stochastic Flow Euler checks, sampler-state receipts, and
-  advanced-workflow compatibility decisions.
-- These remain internal research contracts; no replacement public sampler is registered.
+- Added independent float32 and float64 checks for the three image schedules and verified
+  registration on exact ComfyUI 0.30.0.
+- Updated release and compatibility checks to cover all 26 nodes and the two new templates.
 
 </details>
 
@@ -65,13 +53,13 @@ ComfyUI-Sigmax provides model-aware sigma schedules for ComfyUI, with supported 
 ## Features
 
 - Explicit model and variant selection with no silent generic fallback.
-- Supported Krea 2, Z-Image, FLUX.1-schnell, Qwen Image and Qwen Image 2.1, SD3, AuraFlow v0.2, Lumina-Image 2.0, HunyuanImage 2.1, MiniMax H3 Base FL2VA/Ref2VA, Anima, Wan 2.1/2.2, Wan Animate 2, and LTX recipes.
-- Twenty-five namespaced nodes for schedule construction, model-aware selection, inspection, comparison, editing, checkpoint evidence, and experimental Krea 2 conditioning.
+- Twenty-six namespaced nodes for schedule construction, model-aware selection, inspection, comparison, editing, checkpoint evidence, and experimental Krea 2 conditioning.
 - Schedule slicing, concatenation, resampling, inspection, and comparison.
 - Experimental Krea 2 `CONDITIONING` tap rebalancing for explicitly selected RAW or Turbo workflows, with fixed RMS preservation and no scheduler/model patching.
 - MiniMax H3 Base workflow construction with explicit FL2VA/Ref2VA selection, upstream model-shift integration, and model-free `/object_info` schema preflight.
 - Experimental MiniMax H3 Turbo recipe selection for source-qualified community lanes. The selector constructs recipe-owned sigmas and receipts only; it does not load or patch a LoRA, attention backend, or model.
 - A BasicScheduler-style MiniMax H3 scheduler menu with one dependency-free `h3_endpoint` default and nine experimental ComfyUI-native choices that require an already-shifted H3 `MODEL`.
+- Fixed MiniMax H3 Image and P-Image-OSS schedules with recipe-specific `MODEL` validation and workflow templates for custom sampling.
 - Internal, dependency-free sampler-state and Flow Euler contracts for deterministic/stochastic research; they are not registered public sampler nodes and do not replace ComfyUI's sampler.
 - Checkpoint header inspection without loading model weights.
 - Versioned schedule information and fingerprints for reproducible workflows.
@@ -101,9 +89,13 @@ ComfyUI/custom_nodes/comfyui-sigmax/__init__.py
 
 Python 3.10 or newer and ComfyUI 0.29.0 or newer are required. Model-specific host requirements and validated versions are listed in [Compatibility](docs/COMPATIBILITY.md). Do not install the repository's development or parity dependencies into ComfyUI just to use the nodes.
 
+Version 1.1.7 has model-free Windows CPU coverage on exact ComfyUI 0.47.0 for node registration,
+schedule and conditioning workflows, MiniMax H3 AV native schedulers, MiniMax H3 Image and
+P-Image-OSS recipes, and both Qwen Image nodes. ComfyUI 0.29.0 remains the pinned general baseline.
+
 ## Use in ComfyUI
 
-Search the node menu for `Sigmax`. The package registers 25 namespaced nodes.
+Search the node menu for `Sigmax`. The package registers 26 namespaced nodes.
 
 ### Build a model schedule
 
@@ -124,14 +116,15 @@ Search the node menu for `Sigmax`. The package registers 25 namespaced nodes.
 | Lumina-Image 2.0 | `Sigmax.Lumina2SigmaScheduler` | `Official Fixed (6.0)`, 50 steps, CFG 4.0; source mode is explicit |
 | HunyuanImage 2.1 | `Sigmax.HunyuanImage21SigmaScheduler` | `Base (5.0)`, 50 steps, CFG 3.5, or `Distilled (4.0)`, 8 steps, CFG 3.25; variant is explicit |
 | Anima Base v1.0 / Aesthetic / Turbo | `Sigmax.AnimaSigmaScheduler` | `Base`, 30-50 steps, default 50, CFG 4.5; `Aesthetic` uses the same recipe; `Turbo`, 8-12 steps, CFG 1.0; fixed shift 3.0 |
+| MiniMax H3 Image / P-Image-OSS | `Sigmax.MiniMaxH3PDDImageSigmaScheduler` | Connect the recipe's required `MODEL` and choose the official six-step H3-Image schedule, the six-step ComfyUI Simple schedule, or the official eight-step P-Image-OSS schedule. |
 
-Connect an image scheduler's `SIGMAS` directly to a custom-sampling path that accepts external sigmas. Keep `strict_official` enabled for official variants and use `schedule_info` to confirm the recipe, dimensions, step range, and warnings. Do not pass the result through another scheduler or apply another time shift.
+Connect an image scheduler's `SIGMAS` directly to a custom-sampling path that accepts external sigmas. Keep `strict_official` enabled for official variants when the node provides that control and use `schedule_info` to confirm the recipe, dimensions, step range, and warnings. Do not pass the result through another scheduler or apply another time shift.
 
 - **Krea 2:** Select `Turbo` or `RAW` explicitly and enter the actual output width/height. `Sigmax.ModelAwareSigmaScheduler` may identify only the family, so resolve an ambiguous `Auto` result manually. `Sigmax.Krea2ConditioningRebalance` is an optional experimental `CONDITIONING` transform with identity at strength `0`; select `RAW`/`Turbo` and its profile explicitly. The RAW-to-Turbo LoRA schedule modes force `strict_official` off, do not load or scale a LoRA, and are only for a compatible LoRA applied to RAW.
 - **Z-Image:** Select `Base` or `Turbo` explicitly; the node supplies the validated schedule only and does not load a checkpoint or choose a sampler.
 - **FLUX.1-schnell:** Use the dedicated 1-4-step schedule for the schnell family; other FLUX variants are not implied.
 - **Qwen Image:** `Comfy Native` selects the source-qualified exponential mu 1.15 schedule. The saved/default `Comfy Fixed` choice preserves the legacy direct-ratio 1.15 formula; it differs numerically from native ComfyUI. `Diffusers Dynamic` requires explicit packed `image_seq_len`. Select migration explicitly and use exactly one external-sigma source, without applying another shift or model-sampling patch. The packaged [native model-free example](comfyui_sigmax/workflows/qwen_native_original_v1.json) constructs sigmas only. Image-quality parity is outside scope.
-- **Qwen Image 2.1:** Use its separate node and profiles. Native mode requires `None (Native)` with width, height and tokens all zero. Dynamic mode requires `Dimensions` with positive width/height divisible by 32 and tokens zero, or `Target Tokens` with positive `image_seq_len` and dimensions zero. Target tokens are `(width / 16) * (height / 16)`, without packed patches or reference-image tokens. Dynamic shift is unclamped and stretches the final nonzero sigma to 0.02 before appending zero. Keep exactly one external-sigma source. The [native](comfyui_sigmax/workflows/qwen_image21_native_v1.json) and [dynamic](comfyui_sigmax/workflows/qwen_image21_dynamic_v1.json) examples construct schedules only. Current ComfyUI 0.39 model-free execution and numerical validation do not establish model inference or image quality. Model use is governed separately by the publisher's [Qwen Research License](https://github.com/QwenLM/Qwen-Image-2.1/blob/6627d87c6433151463ec4b48b8945a24fcf16a35/LICENSE), which restricts use to noncommercial research/evaluation and requires separate authorization for commercial use.
+- **Qwen Image 2.1:** Use its separate node and profiles. Native mode requires `None (Native)` with width, height and tokens all zero. Dynamic mode requires `Dimensions` with positive width/height divisible by 32 and tokens zero, or `Target Tokens` with positive `image_seq_len` and dimensions zero. Target tokens are `(width / 16) * (height / 16)`, without packed patches or reference-image tokens. Dynamic shift is unclamped and stretches the final nonzero sigma to 0.02 before appending zero. Keep exactly one external-sigma source. The [native](comfyui_sigmax/workflows/qwen_image21_native_v1.json) and [dynamic](comfyui_sigmax/workflows/qwen_image21_dynamic_v1.json) examples construct schedules only. Model-free Windows CPU checks on exact ComfyUI 0.47.0 and 0.39.0 cover schedule construction and numerical parity. Model use is governed separately by the publisher's [Qwen Research License](https://github.com/QwenLM/Qwen-Image-2.1/blob/6627d87c6433151463ec4b48b8945a24fcf16a35/LICENSE), which restricts use to noncommercial research/evaluation and requires separate authorization for commercial use.
 
   Changing the source mode does not change `steps` automatically. With `strict_official` enabled,
   use 25 steps for `Comfy Native` or 40 for `Diffusers Dynamic`; disable it explicitly for a
@@ -141,6 +134,7 @@ Connect an image scheduler's `SIGMAS` directly to a custom-sampling path that ac
 - **Lumina-Image 2.0:** Support is limited to the original Alpha-VLLM text-to-image schedule with fixed ratio `6.0` and 50 steps; video, mGPT, editing paths, dynamic shifts, execution, and quality claims are excluded.
 - **HunyuanImage 2.1:** Base and Distilled use explicit direct-ratio paths (`5.0`/`4.0`). Base is the pinned ComfyUI-compatible lane; Distilled remains publisher-schedule-only. Refiner, encoders, conditioning, weights, and quality claims are excluded.
 - **Anima:** Select Base, Aesthetic, or Turbo explicitly. Aesthetic shares the Base recipe; all three paths construct schedules only and do not load model components.
+- **MiniMax H3 Image and P-Image-OSS:** Use exactly one schedule source. Connect an unpatched native H3-Image PDD model for either six-step recipe. Adding `MiniMaxH3SigmaShift` replaces its checkpoint-native sampling and the node rejects it. The ComfyUI Simple choice delegates to the ComfyUI Simple scheduler on 0.47.0 and rejects any output that differs from the validated six-step vector. For the eight-step P-Image-OSS recipe, select the P-Image-OSS LoRA on the H3 model and apply `MiniMaxH3SigmaShift` with both shifts at `1.0`. The node verifies the effective shifts and their markers. You supply and verify the LoRA identity. The templates leave model, conditioning, noise, and latent inputs for you to connect. [H3-Image Euler template](comfyui_sigmax/workflows/minimax-h3-image-pdd6-model-free.json) · [P-Image-OSS ER-SDE template](comfyui_sigmax/workflows/p-image-oss-pdd8-model-free.json)
 
 #### Video and audio-video model families
 
@@ -157,9 +151,9 @@ Connect an image scheduler's `SIGMAS` directly to a custom-sampling path that ac
 
 Connect a video scheduler's `SIGMAS` directly to the matching custom-sampling path. Do not add another scheduler or time shift, and inspect `schedule_info` for the selected generation mode, stage, resolution, boundary ownership, and warnings.
 
-- **MiniMax H3:** Select Base FL2VA or Ref2VA explicitly. The `scheduler` menu contains `h3_endpoint`, `simple`, `sgm_uniform`, `karras`, `exponential`, `ddim_uniform`, `beta`, `normal`, `linear_quadratic`, and `kl_optimal`. The default `h3_endpoint` path is the existing pure endpoint-inclusive schedule and needs no `MODEL`. Every other choice is an experimental ComfyUI-native lane: connect the already-shifted H3 `MODEL`, keep its video/audio shifts aligned with the selected Base or Turbo recipe, and do not add a separate `BasicScheduler` or another time shift. Use the upstream `MiniMaxH3SigmaShift` node (also displayed as `ModelSamplingMiniMaxH3`) when the host or recipe needs an explicit shift configuration. These native choices are functional compatibility options, not MiniMax recommendations or quality, speed, memory, NFE, or acceleration claims. Exact 0.30.0, 0.32.0 and 0.39.0 host qualification is described in [Compatibility](docs/COMPATIBILITY.md).
+- **MiniMax H3:** Select Base FL2VA or Ref2VA explicitly. The `scheduler` menu contains `h3_endpoint`, `simple`, `sgm_uniform`, `karras`, `exponential`, `ddim_uniform`, `beta`, `normal`, `linear_quadratic`, and `kl_optimal`. The default `h3_endpoint` path is the existing pure endpoint-inclusive schedule and needs no `MODEL`. Every other choice is an experimental ComfyUI-native lane: connect the already-shifted H3 `MODEL`, keep its video/audio shifts aligned with the selected Base or Turbo recipe, and do not add a separate `BasicScheduler` or another time shift. Use the upstream `MiniMaxH3SigmaShift` node (also displayed as `ModelSamplingMiniMaxH3`) when the host or recipe needs an explicit shift configuration. These native choices are functional compatibility options, not MiniMax recommendations or quality, speed, memory, NFE, or acceleration claims. Exact 0.47.0, 0.39.0, 0.32.0 and 0.30.0 host qualification is described in [Compatibility](docs/COMPATIBILITY.md).
 
-  On qualified ComfyUI 0.39.0, native H3 registration supplies the Base defaults `video_shift=12.0` and `audio_shift=3.0`; an explicit `ModelSamplingMiniMaxH3` node is normally unnecessary when those values already match the selected recipe. When an explicit configuration is needed, connect that node after the final model branch (after any `LoraLoaderModelOnly` or model switch) and before the guider or scheduler. The 768p FL2VA 4-step recipe requires `6.0`/`3.0`. The node changes model sampling metadata; it does not load a Turbo LoRA or an attention backend. See the qualified ComfyUI [H3 model registration](https://github.com/Comfy-Org/ComfyUI/blob/87c32827017c50c6a629da941439015b4ad656e6/comfy/supported_models.py) and [native H3 sampling node](https://github.com/Comfy-Org/ComfyUI/blob/87c32827017c50c6a629da941439015b4ad656e6/comfy_extras/nodes_minimax_h3.py) for the host-owned behavior.
+  On exact ComfyUI 0.47.0, native H3 AV registration supplies Base defaults of `video_shift=12.0` and `audio_shift=3.0`. Use an explicit `ModelSamplingMiniMaxH3` when the selected recipe requires different shifts. Place it after any `LoraLoaderModelOnly` or model switch and before the guider or scheduler. The 768p FL2VA four-step recipe requires `6.0`/`3.0`. The node sets model sampling metadata. Load any required Turbo LoRA and attention backend separately. [H3 model registration](https://github.com/Comfy-Org/ComfyUI/blob/3b9177116cf537d4b31b5d09662743767dc60fa6/comfy/supported_models.py) · [Native H3 sampling node](https://github.com/Comfy-Org/ComfyUI/blob/3b9177116cf537d4b31b5d09662743767dc60fa6/comfy_extras/nodes_minimax_h3.py)
 
   The optional `turbo` selector exposes four source-qualified community recipes. The selector only constructs recipe-owned sigmas and readiness receipts; it does not load or patch a LoRA, attention backend, or model. Load the matching LoRA separately and keep the workflow's task, resolution, step count, and shifts aligned with this table:
 
@@ -208,6 +202,7 @@ Sigmax, stop ComfyUI, remove or move only the `comfyui-sigmax` directory, and re
 | Krea 2 RAW dimensions differ | Check the requested and effective dimensions in `schedule_info`; RAW dimensions are normalized to the supported grid. |
 | Qwen Image 2.1 rejects a mode or target | Set 25 native or 40 dynamic steps with `strict_official` enabled. Native requires zero dimensions/tokens; dynamic requires exactly one target source with inactive controls zero. |
 | MiniMax H3 native scheduler asks for `MODEL` or reports a shift mismatch | Connect an already-shifted H3 model. Use `12.0`/`3.0` for Base or the exact selected Turbo recipe; configure `ModelSamplingMiniMaxH3` when needed, without a separate `BasicScheduler` or second shift. |
+| MiniMax H3 PDD Image rejects the model | For either six-step recipe, connect the native H3-Image PDD model before any sampling patch. For the eight-step P-Image-OSS recipe, apply the matching LoRA and set both H3 shifts to `1.0`. Check `schedule_info` for the recipe, ownership, and output fingerprint. |
 | A newer ComfyUI release behaves differently | Review the supported boundary in [Compatibility](docs/COMPATIBILITY.md). |
 
 ComfyUI custom nodes execute Python code inside the host process. Install reviewed sources only.

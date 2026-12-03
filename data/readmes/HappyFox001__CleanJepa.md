@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="108" height="108" alt="CleanJepa logo" />
+  <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/logo.svg" width="108" height="108" alt="CleanJepa logo" />
 </p>
 
 <h1 align="center">CleanJepa</h1>
@@ -12,15 +12,15 @@
   <a href="https://github.com/HappyFox001/CleanJepa/actions/workflows/ci.yml"><img src="https://github.com/HappyFox001/CleanJepa/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/pytorch-2.1%2B-ee4c2c" alt="PyTorch 2.1+" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT" /></a>
+  <a href="https://github.com/HappyFox001/CleanJepa/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT" /></a>
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#methods">Methods</a> ·
   <a href="#use-it-as-a-library">Library</a> ·
-  <a href="ROADMAP.md">Roadmap</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a>
+  <a href="https://github.com/HappyFox001/CleanJepa/blob/main/ROADMAP.md">Roadmap</a> ·
+  <a href="https://github.com/HappyFox001/CleanJepa/blob/main/CONTRIBUTING.md">Contributing</a>
 </p>
 
 ---
@@ -53,6 +53,15 @@ pip install -e .
 python recipes/train_wm.py --synthetic --epochs 2
 ```
 
+Or skip training: download a pretrained toy world model and watch it plan. `--device auto` uses
+CUDA, then Apple-silicon MPS, then the CPU.
+
+```bash
+pip install -e ".[wm]"
+hf download CleanJepa/toy-square-wm lpwm/seed0.pt --local-dir models
+python recipes/eval_toy.py --ckpt models/lpwm/seed0.pt --num-eval 10 --device auto
+```
+
 See what it learns: this trains a model with and without SIGReg and plots their latent spaces side
 by side.
 
@@ -71,22 +80,53 @@ python recipes/train_wm.py --data pusht_expert_train.h5 --amp bf16 --save-dir ru
 python recipes/probe_wm.py --ckpt runs/pusht/epoch_10.pt --data pusht_expert_train.h5 --targets proprio
 ```
 
+Compare methods on the toy world in one command: train each `--preset`, probe the latents, plan with
+CEM, and print a table across seeds:
+
+```bash
+python recipes/toy_benchmark.py --out runs/toy_bench --methods lewm,lpwm,vicreg --seeds 0,1,2
+```
+
 ## Methods
 
-| Method | Paper | Run it | Built from |
-|---|---|---|---|
-| LeWM | [LeWorldModel](https://arxiv.org/abs/2603.19312) | `train_wm.py --reg sigreg` | `ViTEncoder`, `ARPredictor`, `SIGReg` ([LeJEPA](https://arxiv.org/abs/2511.08544)) |
-| Token world model | — | `train_wm.py --rep patches --head residual` | `TokenPredictor` (joint or factorized attention) |
-| LpWM | [LpWM](https://arxiv.org/abs/2608.22764) | `train_wm.py --reg rdmreg` | `RDMReg` ([Rectified LpJEPA](https://arxiv.org/abs/2602.01456)) |
-| DINO-WM-style | [DINO-WM](https://arxiv.org/abs/2411.04983) | `train_wm.py --encoder dinov2 --rep patches --pool 1 --no-projector --embed-dim 384 --reg none` | `FrozenDINOv2Encoder` |
-| VICReg world model | [VICReg](https://arxiv.org/abs/2105.04906) | `train_wm.py --reg vicreg` | `VICReg` |
-| I-JEPA | [I-JEPA](https://arxiv.org/abs/2301.08243) | `train_ijepa.py` | `ViTEncoder`, `EMAEncoder` |
-| V-JEPA | [V-JEPA](https://arxiv.org/abs/2404.08471) | `train_vjepa.py` | `VideoViTEncoder`, `EMAEncoder` |
+<table>
+<tr>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2603.19312">LeWM</a></b><br><code>train_wm.py --preset lewm</code><br><sub><code>ViTEncoder</code> · <code>ARPredictor</code> · <code>SIGReg</code> (<a href="https://arxiv.org/abs/2511.08544">LeJEPA</a>)</sub></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2608.22764">LpWM</a></b><br><code>train_wm.py --preset lpwm</code><br><sub><code>RDMReg</code> (<a href="https://arxiv.org/abs/2602.01456">Rectified LpJEPA</a>)</sub></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2105.04906">VICReg</a> world model</b><br><code>train_wm.py --preset vicreg</code><br><sub><code>VICReg</code></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2411.04983">DINO-WM</a></b><br><code>train_wm.py --preset dino-wm</code><br><sub><code>FrozenDINOv2Encoder</code></sub></td>
+<td width="33%" valign="top"><b>Token world model</b><br><code>train_wm.py --rep patches --head residual</code><br><sub><code>TokenPredictor</code> (joint or factorized)</sub></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2506.09985">V-JEPA 2-AC</a></b><br><code>train_vjepa2_ac.py</code><br><sub><code>ACPredictor</code> · <code>VJEPA2ACWorldModel</code></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2301.08243">I-JEPA</a></b><br><code>train_ijepa.py</code><br><sub><code>ViTEncoder</code> · <code>EMAEncoder</code></sub></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2404.08471">V-JEPA</a></b><br><code>train_vjepa.py</code><br><sub><code>VideoViTEncoder</code> · <code>EMAEncoder</code></sub></td>
+<td width="33%"></td>
+</tr>
+</table>
 
 World models plan with `CEMSolver`, `MPPISolver`, or `GradientPlanner`. Each recipe lists its
 differences from the official code in its docstring.
 
+## Planning results
+
+| Success rate | LpWM | DINO-WM | LeWM | VICReg | Random actions |
+|---|---|---|---|---|---|
+| Toy square world | 0.93 ± 0.06 | 0.92 ± 0.08 | 0.78 ± 0.17 | 0.76 ± 0.04 | 0.22 ± 0.15 |
+
+Mean ± 95% CI over 3 seeds. Toy square world: `toy_benchmark.py` (30 epochs per method, CEM on 100 random
+start/goal tasks reachable within 3 actions). Raw results, training logs, and the exact
+command: [CleanJepa/results](https://huggingface.co/datasets/CleanJepa/results/tree/main/toy-square/2026-12-03).
+
 ## Use it as a library
+
+The library is on PyPI and needs only PyTorch; the recipes stay in the repository.
+
+```bash
+pip install cleanjepa
+```
 
 ```python
 import torch
@@ -119,8 +159,8 @@ tests/         Fast CPU tests, one file per area
 
 ## Learn more
 
-- [ROADMAP.md](ROADMAP.md): goals and directions
-- [CONTRIBUTING.md](CONTRIBUTING.md): adding a method and reporting results
+- [ROADMAP.md](https://github.com/HappyFox001/CleanJepa/blob/main/ROADMAP.md): goals and directions
+- [CONTRIBUTING.md](https://github.com/HappyFox001/CleanJepa/blob/main/CONTRIBUTING.md): adding a method and reporting results
 
 ## Citation
 
@@ -140,4 +180,4 @@ I-JEPA, V-JEPA, and VICReg, and on the design of nanoGPT and CleanRL.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/HappyFox001/CleanJepa/blob/main/LICENSE)

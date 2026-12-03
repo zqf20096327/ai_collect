@@ -91,23 +91,23 @@ Word, Excel and PowerPoint share one shape: `{Format}Document.Create`, `Load` an
 ## Formats
 
 <!-- officeimo-format-map:start -->
-96 formats and 350 conversion routes. Every route runs from .NET; 82 run from the `officeimo` CLI, 82 in Studio, 93 from PSWriteOffice and 14 in the browser tools on officeimo.com.
+98 formats and 361 conversion routes. Every route runs from .NET; 93 run from the `officeimo` CLI, 93 in Studio, 102 from PSWriteOffice and 14 in the browser tools on officeimo.com.
 
 | Family | Formats | Routes from |
 | --- | --- | ---: |
-| Documents | DOCX, DOC, ODT, RTF, Pages, Google Docs, DOCM, DOTM, DOTX, Word, Word XML | 38 |
+| Documents | DOCX, DOC, ODT, RTF, Pages, Google Docs, DOCM, DOTM, DOTX, Word, Word XML | 41 |
 | Spreadsheets | XLSX, ODS, CSV, DBF/xBase, Numbers, Google Sheets, Excel, TSV, XLAM, XLS, XLSB, XLSM, XLTM, XLTX, XML Spreadsheet 2003 | 48 |
 | Presentations | PPTX, ODP, Keynote, Google Slides, POT, POTM, POTX, PowerPoint, PPAM, PPS, PPSM, PPSX, PPT, PPTM | 30 |
 | PDF and fixed layout | PDF, XPS/OpenXPS, MHTML, DjVu | 33 |
 | Diagrams | Visio, ODG/FODG, Binary Visio, Binary Visio stencil, Binary Visio template, VSDX, VSSX, VSTX | 18 |
 | Project and Publisher | Project, Publisher | 11 |
 | Images | PNG, SVG, JPEG, TIFF, WebP, HEIC | 1 |
-| Notes and books | OneNote, EPUB, Comic book ZIP, Comic book 7z, Comic book RAR 5, Comic book TAR, FictionBook 2, Mobipocket and Kindle, Book project, Compiled HTML Help | 45 |
+| Notes and books | OneNote, EPUB, AZW3, Comic book ZIP, Comic book 7z, Comic book RAR 5, Comic book TAR, FictionBook 2, Mobipocket and Kindle, Book project, Compiled HTML Help | 49 |
 | Notebooks | Jupyter Notebook, Notebook source | 6 |
 | Email | Email, EML, MSG, OFT, TNEF | 18 |
 | Bibliography | BibTeX, BibLaTeX, CSL JSON, RIS, NBIB/MEDLINE, EndNote XML | 30 |
-| Markup and text | Markdown, AsciiDoc, LaTeX, Plain text, OfficeIMO Markup | 18 |
-| Web and wiki | HTML, Confluence, ADF | 19 |
+| Markup and text | Markdown, AsciiDoc, LaTeX, Plain text, OfficeIMO Markup | 20 |
+| Web and wiki | HTML, Web article list, Confluence, ADF | 21 |
 | Data | JSON, JSON Lines, TOML, XML, YAML | 35 |
 
 Pick two formats on the [interactive format map](https://officeimo.com/) to see the route between them, or read the [conversion route catalog](Docs/Compatibility/generated/conversion-routes.md) for each route's package, API, support level and limits.
@@ -150,7 +150,7 @@ The [package catalog](Docs/officeimo.package-catalog.md) lists every package, fr
 
 Every library targets `netstandard2.0`, `net8.0` and `net10.0`; Windows builds also target `net472`, so .NET Framework applications get the same routes. A few packages that need a modern runtime, such as `OfficeIMO.Tool`, `OfficeIMO.AI` and `OfficeIMO.Odbc`, target modern .NET only, and their READMEs say so. A handful of results come from the runtime and can differ between .NET Framework and modern .NET; [platform differences](Docs/officeimo.platform-differences.md) lists them.
 
-Word, Excel and PowerPoint use the [Open XML SDK](https://github.com/dotnet/Open-XML-SDK) for package mechanics, and HTML uses [AngleSharp](https://github.com/AngleSharp/AngleSharp) for parsing. The PDF, Markdown, RTF, OpenDocument, OneNote, email and other engines are OfficeIMO's own code.
+Word uses the [Open XML SDK](https://github.com/dotnet/Open-XML-SDK) for package mechanics, and HTML uses [AngleSharp](https://github.com/AngleSharp/AngleSharp) for parsing. Excel, PowerPoint, PDF, Markdown, RTF, OpenDocument, OneNote, email and the other engines are OfficeIMO's own code, including their package and XML layers.
 
 Keep every OfficeIMO package in an application on the same version.
 

@@ -30,31 +30,35 @@ That's it. You're in.
 
 Never used a terminal? Start here: [docs.agentafk.com/terminal-basics](https://docs.agentafk.com/terminal-basics)
 
-**Using pnpm?** `pnpm add -g agent-afk` works, but pnpm 10 and later block build scripts by default and skips `postinstall` (with an easy-to-miss warning — see [#2199](https://github.com/griffinwork40/agent-afk/issues/2199)). Run `pnpm approve-builds -g` after install to approve the hook, or use `npm install -g agent-afk` instead. If an `afk daemon` is already running and pnpm skipped the hook, restart it manually with `afk service restart daemon` — on macOS the hook restarts the daemon automatically when it runs, but on Linux you must always run this command after an upgrade even when the hook ran. If you have a manually-started Telegram bot, also run `afk telegram restart`.
-
 **Try without installing:** `npx agent-afk chat "hello"` runs a one-shot turn with zero global install.
 
-**Already using Claude Code or Codex?** `afk login` will detect your existing credentials automatically. Run `afk migrate` to import your plugins, skills, and MCP servers too -- it live-reads the source tool's dirs, so anything you install there keeps showing up in AFK with no re-run.
+**Already using Claude Code or Codex?** `afk login` detects your existing credentials. `afk migrate` imports your plugins, skills, and MCP servers.
 
-Codex imports use `CODEX_HOME` when set (otherwise `~/.codex`) and also discover shared skills in `~/.agents/skills`. Native `.codex-plugin/plugin.json` manifests are recognized alongside Claude-format manifests; explicit `[plugins."name@marketplace"]` enable/disable settings apply at runtime. Without an installed-plugin registry, discovery selects one cached directory per marketplace/plugin using descending numeric-aware directory order. This is a filesystem fallback, not a guarantee of the version selected by Codex. Codex-hosted app connectors and TOML MCP server loading are not imported.
+<details>
+<summary>Using pnpm?</summary>
+
+`pnpm add -g agent-afk` works, but pnpm 10+ blocks build scripts by default and skips `postinstall` (see [#2199](https://github.com/griffinwork40/agent-afk/issues/2199)). Run `pnpm approve-builds -g` after install, or use `npm install -g agent-afk` instead. If a daemon was running, restart it with `afk service restart daemon`. On Linux you must always run this after an upgrade. If you have a Telegram bot running, also run `afk telegram restart`.
+
+</details>
+
+<details>
+<summary>Codex migration details</summary>
+
+Codex imports use `CODEX_HOME` when set (otherwise `~/.codex`) and discover shared skills in `~/.agents/skills`. Native `.codex-plugin/plugin.json` manifests are recognized alongside Claude-format manifests. Without an installed-plugin registry, discovery selects one cached directory per marketplace/plugin using descending numeric-aware directory order. Codex-hosted app connectors and TOML MCP server loading are not imported.
+
+</details>
 
 > 📖 **Full documentation at [docs.agentafk.com](https://docs.agentafk.com)** -- quickstart, configuration, model setup, surfaces, skills, and SDK reference.
 
 ## What you can do with it
 
-- **Chat from your terminal** — `afk chat "..."` for one-shot, `afk` for a REPL with full tool access (Bash, file ops, web fetch, grep/glob, subagents).
+- **Chat from your terminal** — `afk chat "..."` for one-shot, `afk` for an interactive REPL with full tool access (Bash, file ops, web fetch, grep/glob, subagents).
 - **Hand long work off to a daemon** — `afk daemon` runs headless. Pair it with `send_telegram` and you get pings on your phone when work lands in a terminal state.
 - **Read the trace** — every run writes an append-only record of what the agent did. `afk trace show` prints it back as a human-readable receipt — tool calls, gate decisions, subagent lifecycles, cost — so you can audit a run without reaching for `jq`.
 - **Message Claude from Telegram** — `afk telegram setup` walks you through bot token + allowlist. After that you have a private chat surface backed by the same session manager as the REPL.
 - **Built-in orchestrators** — `/mint`, `/diagnose`, `/spec`, `/research`, `/ship`, `/review` dispatch subagent waves. `/mint` takes a feature idea and runs spec → research → plan → parallelize → build → verify → ship. `/diagnose` forks parallel root-cause hypotheses for failing tests and bugs.
 - **Cross-session memory** — Claude remembers preferences, decisions, and procedures across runs. See [Memory](#memory) below.
 - **Background subagent jobs** — dispatch a subagent with `mode:'background'`; results auto-deliver into the model's context when they finish. `/bgsub` lists running and completed jobs, `/bgsub:join <id>` replays a result manually.
-
-## What only afk does
-
-**`afk whatif` behavioural impact predictor.** Before changing a prompt, model, skill, or memory rule, predict how the agent's behaviour will shift without touching your real config. Run `afk whatif --append "Always ask a clarifying question before using tools." --verify` and the engine diffs the system prompts, predicts labelled behaviour shifts, then optionally verifies empirically by running sandboxed episodes and measuring rates. No real writes happen during the run. Source: `src/whatif/`, `docs/whatif.md`.
-
-**Jev calibrated judgment.** Jev is an external cross-family judge you configure as an MCP server in `~/.afk/config/mcp.json`. When present, `afk whatif --judge auto` selects Jev to grade verification episodes; it returns calibrated probabilities and removes Anthropic self-preference bias in verdicts. Falls back to Claude when Jev is not configured. Use `--judge claude` to keep all episode data within Anthropic. Source: `src/whatif/judge/jev-connect.ts`, `docs/whatif.md`.
 
 ## What it has done
 
@@ -68,12 +72,13 @@ Codex imports use `CODEX_HOME` when set (otherwise `~/.codex`) and also discover
 
 | | Claude Code | Agent AFK |
 |---|---|---|
-| Harness | Closed binary | Apache-2.0, editable |
-| The loop | You configure *around* it | You edit *the loop* |
-| Behavior | Mostly fixed | Prompts, gates, routing, skills are code |
-| Result | A great default agent | An agent system you own |
-
-The model isn't the product -- the loop is. Agent AFK hands you the loop as code: prompts, gates, routing, skills, traces, providers, terminal states. Edit any of them.
+| Source | Closed binary | Open source, Apache-2.0 |
+| Unattended work | Needs you at the keyboard | Daemon runs overnight, texts you when it's done |
+| When it doesn't do what you want | Write a better prompt | Change the code that decides what it does |
+| Memory | Starts fresh every session | Remembers decisions and preferences across runs |
+| Parallel work | One agent, one conversation | Spins up multiple agents working simultaneously |
+| Models | Anthropic only | Any provider — Anthropic, OpenAI, local models |
+| Bottom line | A great default agent | An agent system you own |
 
 ## Four surfaces, one session manager
 | Command | Surface |
@@ -181,57 +186,13 @@ afk --help               # full command tree
 
 Aliases: `afk c` → `chat`, `afk i` → `interactive`, `afk s` → `status`.
 
-### Queue management
+### More commands
 
-`afk queue` manages the pull-trigger daemon's task queue — tasks are persisted as JSON files and consumed one-by-one by `afk daemon --trigger pull`.
+- **`afk queue`** — manage the daemon's task queue. Enqueue commands, list pending tasks, clear the backlog.
+- **`afk improve`** — deterministic failure-pattern mining from session traces. No LLM calls — scans your run history for recurring failures and ranks them.
+- **`afk farm`** — spawn N agents on competing approaches in parallel worktrees, score the results (tests + lint + LoC delta), surface the winner.
 
-```bash
-afk queue add "/forge-friction --auto" --notify-on failure
-                         # enqueue a command; daemon picks it up on next poll
-afk queue list           # print all pending tasks (id, enqueued time, command)
-afk queue remove <id>    # drop a single pending task by id
-afk queue clear          # remove all pending tasks (prompts for confirmation)
-afk queue clear --yes    # clear without prompting (CI / non-interactive)
-```
-
-### Self-improvement pipeline
-
-`afk improve` is a zero-LLM, deterministic pipeline that mines `~/.afk/state/witness/` session traces for ranked failure patterns, without making any model calls.
-
-```bash
-# Scan traces for failure patterns (dry-run; add --write to persist cards)
-afk improve scan [--since 7d] [--write] [--only <detector,...>]
-
-# Inspect failure cards
-afk improve cards list [--pattern <name>] [--severity <level>] [--status open|deferred|resolved]
-afk improve cards show <slug>
-afk improve cards triage <slug> --note "..." [--status resolved]
-
-# Draft a template-mode improvement proposal for a card (no LLM)
-afk improve propose <slug> [--no-write]
-
-# Generate a replay-mode eval-case from a failure card
-afk improve eval-gen <cardSlug> [--evidence-row <i>] [--no-write]
-
-# Run the deterministic guardrail contract for an eval-case
-afk improve eval-run <evalCaseIdOrCardSlug> [--no-write]
-```
-
-Available detectors (run `afk improve scan --help` for thresholds): `repeated-tool-use`, `subagent-block`, `closure-anomaly`, `tool-failure-density`.
-
-### Speculative branch farm
-
-`afk farm` spawns N isolated git worktrees, runs an agent on each in parallel, scores the results (tests + lint + LoC delta), and prints a ranked summary.
-
-```bash
-afk farm "add retry logic to the queue consumer" --branches 3
-afk farm "<task>" -n 5 --model sonnet --fail-fast
-afk farm "<task>" -n 3 --no-score    # skip post-run scoring
-afk farm "<task>" -n 3 --labels "approach-a,approach-b,approach-c"
-afk farm "<task>" -n 3 --no-memory --no-digest  # skip memory write + Telegram
-```
-
-Each branch gets a dedicated worktree under `~/.afk/state/farm/`. A commit-count escape check confirms each agent did real work. On completion, the winner (branch that passes tests and makes the smallest net change) is surfaced; the rest are left for manual cherry-pick or deletion.
+See [`afk --help`](https://docs.agentafk.com/reference/cli) for the full command tree.
 
 ## A note on permissions
 
@@ -262,9 +223,6 @@ With containment on (`plan`), a file tool (read/write/edit/list/glob/grep) targe
 
 Recent releases at [`CHANGELOG.md`](CHANGELOG.md).
 
-## Follow Along
-
-Building this in public at **[The Goblin Files](https://griffinlong.substack.com)** -- field notes from running an autonomous coding agent at full tilt.
 
 ## License
 

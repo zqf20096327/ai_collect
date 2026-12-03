@@ -2,17 +2,17 @@
 
 ## AI Research Agent for Zotero — Deep Research, Whole-Library Search, Literature Radar & Multi-PDF Chat
 
-**PapersGPT** is a professional AI research tool for Zotero. Its newest capability, **Deep Research**, turns PapersGPT from a chat assistant into a research agent: give it a research question and it **plans the steps, executes them against your library, and iterates** — searching your whole Zotero library, reading the relevant PDFs, cross-checking papers, and writing up a cited summary. Under the hood it orchestrates the capabilities PapersGPT already had — local whole-library search, PDF reading, multi-paper comparison, Literature Radar — with an agent loop instead of a single prompt.
+**PapersGPT** is a professional AI research tool for Zotero. Its newest capability, **Deep Research**, turns PapersGPT from a chat assistant into a research agent, and it now supports the Chatgpt(codex) and Claude(Claude Code) agent harness: give it a research question and it **plans the steps, executes them against your library, and iterates** — searching your whole Zotero library, reading the relevant PDFs, cross-checking papers, and writing up a cited summary. Under the hood it orchestrates the capabilities PapersGPT already had — local whole-library search, PDF reading, multi-paper comparison, Literature Radar — with an agent loop instead of a single prompt.
 
 Beyond Deep Research, you can still chat with a single PDF, ask questions across your **entire library**, **discover and track new research** with Literature Radar, **compare multiple papers side-by-side**, and let **AutoPilot** batch-read collections overnight, with structured results saved directly into Zotero Notes.
 
 It supports 30+ cloud LLMs (GPT-6.1, Claude 5.5, Gemini 4, DeepSeek v4.1, Grok…), built-in local models that run fully offline, or your own API key. **Quick to start:** a built-in trial of cloud AI chats — no API key needed.
 
-The latest [PapersGPT](https://github.com/papersgpt/papersgpt-for-zotero/releases/download/papersgpt-v3.0.0/papersgpt-v3.0.0.xpi), through its integration with the [DocsAgent](https://apps.apple.com/us/app/docsagent/id6829574595) app, allows you to chat with your pocket Zotero on iPhone. More details please see [docsagent.app](https://www.docsagent.app).
+The latest [PapersGPT](https://github.com/papersgpt/papersgpt-for-zotero/releases/download/papersgpt-v3.1.0/papersgpt-v3.1.0.xpi), through its integration with the [DocsAgent](https://apps.apple.com/us/app/docsagent/id6829574595) app, allows you to chat with your pocket Zotero on iPhone. More details please see [docsagent.app](https://www.docsagent.app).
 - **Not yet available in mainland China or the EU** — the app can be downloaded and used in all other regions now.
 
 <p align="center">
-  <a href="https://github.com/papersgpt/papersgpt-for-zotero/releases/download/papersgpt-v3.0.0/papersgpt-v3.0.0.xpi"><b>Download PapersGPT</b></a> ·
+  <a href="https://github.com/papersgpt/papersgpt-for-zotero/releases/download/papersgpt-v3.1.0/papersgpt-v3.1.0.xpi"><b>Download PapersGPT</b></a> ·
   <a href="https://www.papersgpt.com">Website</a> ·
   <a href="https://www.papersgpt.com/quickstart">Quickstart</a>
 </p>
@@ -106,13 +106,13 @@ Three ways to connect local LLMs:
 
 **Privacy by design:** parsing, indexing and searching all happen locally; local LLMs + local document processing keep confidential research, unpublished work and institutional-compliance material on your device.
 
----
+--1
 
 ## Quickstart
 
 ### Step 1: Download and Install
 
-1. Download the latest [PapersGPT](https://github.com/papersgpt/papersgpt-for-zotero/releases/download/papersgpt-v3.0.0/papersgpt-v3.0.0.xpi) (.xpi).
+1. Download the latest [PapersGPT](https://github.com/papersgpt/papersgpt-for-zotero/releases/download/papersgpt-v3.1.0/papersgpt-v3.1.0.xpi) (.xpi).
 2. Install it into Zotero. For more details, see the [PapersGPT Quickstart guide](https://www.papersgpt.com/quickstart).
 
 ### Step 2: Choose Your Mode

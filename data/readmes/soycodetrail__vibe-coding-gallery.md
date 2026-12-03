@@ -4,13 +4,13 @@
 >
 > 👈 **返回主站对应模块**：[Vibe Coding 作品展](https://soycodetrail.top/vibe-coding)  ·  🏠 全站：[https://soycodetrail.top](https://soycodetrail.top)
 >
-> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-01 00:57:22 UTC
+> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-03 03:11:14 UTC
 
 ## 📚 系列展示站（更多精选内容，互相导流）
 
 - [DeepSeek Harness 插件库](https://github.com/soycodetrail/deepseek-harness-plugins) · [主站模块 ↗](https://soycodetrail.top/dsh-plugins) · [在线浏览 ↗](https://soycodetrail.github.io/deepseek-harness-plugins/)
 
-## 📑 内容导航（869 个条目 / 15 个分类）
+## 📑 内容导航（876 个条目 / 15 个分类）
 
 - [📁 Web 应用](#cat-web-应用)
 - [📁 AI 工具](#cat-ai-工具)
@@ -622,6 +622,10 @@
   标签：6.9K 星 / 后台自动 / 人在回路 / 命令行Agent / 开源
 - [Linger - 完全跑在本机的开源个人 Agent](https://github.com/simplexai-labs/linger) — 完全跑在自己电脑上的开源个人 Agent，用模型与框架协同设计把 125B 大模型塞进 12GB 显卡（45.5 tokens/s），邮件、聊天、会议自动沉淀成私有记忆、还能组建 Agent 团队替你干活，本地推理零 token 费用；GitHub 5,571 星（2026-12-01 实测）。  
   标签：5.6K 星 / 本地Agent / 125B模型 / 零token费 / 开源
+- [Goose - Block 开源 AI Agent，5.7 万星](https://goose-docs.ai/) — 可扩展的开源 AI Agent，超越代码建议，能直接安装依赖、执行命令、编排工作流；GitHub 57,253 星（GitHub REST API 2026-12-02 实测），稳居本周 Trending 前排，Block/AAIF 出品。  
+  标签：5.7万星 / Block开源 / 可扩展Agent / GitHub Trending
+- [PraisonAI - 私有化 AI Agent 框架，9841 星](https://praison.ai) — 面向高监管团队与普通用户的私有 AI Agent 框架，数据留在自己的环境里；GitHub 9,841 星（GitHub REST API 2026-12-02 实测），主打隐私合规与多 Agent 协作。  
+  标签：9841星 / 私有化Agent / 隐私合规 / 开源
 
 <a id="cat-效率工具" name="cat-效率工具"></a>
 
@@ -851,6 +855,8 @@
   标签：2.7K 星 / 20 台手机并行 / 移动 QA / Claude Code / 开源
 - [PhoneBox - 把旧安卓手机变成桌面控制台](https://github.com/ersinkoc/phonebox) — 把闲置安卓手机变成 Windows / macOS / Linux 的桌面副屏与触控控制台，124 个小组件、30 套模板覆盖系统监控、AI 编码、媒体与自动化，USB 或 Wi-Fi 连接、无需云端；GitHub 9,409 星（2026-12-01 实测），本周 GitHub 飙升榜热门效率神器。  
   标签：9.4K 星 / 旧手机改造 / 桌面控制台 / 124小组件 / 开源
+- [Twenty - 开源 Salesforce 替代，6.2 万星](https://twenty.com) — 为 AI 时代重新设计的开源 CRM，可自托管、完全可定制；GitHub 61,817 星（GitHub REST API 2026-12-02 实测），是开源销售/客户关系管理赛道的热门标杆。  
+  标签：6.2万星 / 开源CRM / Salesforce替代 / 自托管
 
 <a id="cat-游戏" name="cat-游戏"></a>
 
@@ -1088,14 +1094,4 @@
 - [tiun. - AI 公司统一后端](https://tiun.io) — 苏黎世三人团队打造、Product Hunt 当日榜 #1（627 票）的 AI/SaaS 后端：把鉴权、支付（含 Merchant of Record）、客户数据库与分析合为一个系统，一行命令接入，已完成约 $250 万 pre-seed 融资。  
   标签：PH #1 / 627 票 / $2.5M 融资 / 统一后端
 - [SaaStr.ai - AI 估值计算器](https://www.saastr.ai/) — SaaStr 创始人 Jason Lemkin 用 Replit Agent + Claude Code 手搓的 SaaS 估值工具，输入 ARR/增长率即出可辩护估值区间；上线 45 天狂揽 50 万用户，每月处理数十万次估值计算。  
-  标签：50 万用户 / 45 天 / 估值工具 / 非技术创始人
-- [TheBold - 用创业执行记录换取投资人会面的 AI 融资台](https://thebold.vc) — 把融资准备变成可验证的门槛：跟踪并验证创业团队的真实进展与 traction、按投资人标准做针对性 AI 模拟面试，达标后才解锁配对投资人的日历直接预约；2026-11-17 登 Product Hunt 当日榜 #3（424 票、75 评论），把「找人引荐」改写成「先展示你做成了什么」。  
-  标签：PH 日榜#3 / 424 票 / 融资 Agent / AI 模拟面试 / 执行验证
-- [8Raise - AI 帮你找投资人，两个创始人 + Claude Code](https://8raise.com) — 描述你的融资需求，AI Agent 自动全网匹配投资人并给出邮箱、LinkedIn 与可查的背书理由，还能直接装进 Claude / ChatGPT / Gemini；€14,511 MRR、3,800+ 基金经理与创始人使用，两个创始人 + Claude Code 做成的金融垂直爆款。  
-  标签：€14.5K MRR / 融资Agent / 3800+用户 / Claude Code / 金融
-
-<a id="cat-ai办公" name="cat-ai办公"></a>
-
-### 📁 AI办公
-
-- [秒哒 - 百度无代码 AI 应用](https://miaod
+  标签：50 

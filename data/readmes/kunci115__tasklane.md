@@ -29,7 +29,7 @@ Open an issue, get a reviewed pull request. You decide, per repository, how much
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="tasklane console: a ticket waiting for approval with the exact diff, then the live map and the office view of the agents at work" width="860">
+  <img src="docs/demo.gif" alt="tasklane console: the Overview, a ticket waiting for approval with the exact diff, the live map and the office view of the agents at work" width="860">
 </p>
 
 **tasklane** is a self-hosted pipeline that turns GitHub issues into reviewed pull requests with an AI coding agent, and keeps a person in charge of the steps you choose. It watches your repositories, plans the fix, asks a person to approve when you want that (always in `triage` mode, and for risky tickets in `full` mode if you ask it to), lets the agent write the change in an isolated git workspace, runs your CI, has a second agent review the diff, and merges **only the exact commit that was reviewed**. It never touches production.
@@ -96,10 +96,10 @@ Served by the daemon itself, responsive (laptop, tablet, phone), light and dark,
 
 | | |
 |---|---|
-| ![Overview: what needs a person, what is working, the pipeline](docs/screenshots/overview.png) | ![Approve a change](docs/screenshots/approve-a-change.png) |
-| **Overview:** what needs a person, what the agents are doing now, and the pipeline of every ticket. | **A decision:** the plan, the exact diff, why a person is needed, approve or reject. |
+| ![Overview: what needs a person, what is in progress, and how the machinery is doing](docs/screenshots/overview.png) | ![Approve a change](docs/screenshots/approve-a-change.png) |
+| **Overview:** what needs a person (the riskiest first), what is in progress, and counts that link to the lists. | **A decision:** the plan, the exact diff, why a person is needed, approve or reject. |
 | ![tasklane live 3D map of AI agents working on GitHub issues](docs/screenshots/live-map.png) | ![Office view: every AI agent at a desk, with a card saying what it is doing](docs/screenshots/office.png) |
-| **Live map, galaxy:** a 3D map you can turn and zoom. Agents on one tier, repositories on another; agents glow while they work. | **Live map, office:** every agent has a desk and sits down when it is given a task; its card says what it is doing this moment. |
+| **Live map, galaxy:** a 3D map you can turn and zoom. Agents on one tier, repositories on another; blue marks a run in progress, amber what waits for a person. **Look** (Calm, Galaxy, Blueprint, Sunset) and **Shape** (rings or spiral) change its colours and form. | **Live map, office:** the parts stand in the order the work flows (Inbox, Triage, Developers, CI lab, Review, You, Release, Break room). Every agent has a desk and sits down when it is given a task; its card says what it is doing this moment. The same **Look** colours the room; on a phone it becomes four rows of two. |
 | ![tasklane replay of agent activity](docs/screenshots/replay.png) | ![Ask the AI about a repository](docs/screenshots/ask.png) |
 | **Replay:** play back the last hours at up to 1200x. Idle time is skipped. | **Ask the AI:** a conversation per repository that streams its answer, can use the repository's tools, and can turn into an issue. |
 | ![Repositories](docs/screenshots/repositories.png) | ![Knowledge: notes, documents and tools for the agents, with an optional GBrain tool](docs/screenshots/knowledge.png) |
@@ -111,7 +111,7 @@ Served by the daemon itself, responsive (laptop, tablet, phone), light and dark,
 
 On a phone:
 
-<p align="center"><img src="docs/screenshots/phone.png" alt="The Overview on a phone" width="300"></p>
+<p align="center"><img src="docs/screenshots/phone.png" alt="The Overview on a phone" width="300"> <img src="docs/screenshots/phone-office.png" alt="The office view on a phone: four rows of two parts, in the order the work flows" width="300"></p>
 
 Also: a ticket list with search and paging, a plain-sentence timeline per ticket, people and roles, chat groups, pull requests with an AI review, New project, model accounts, a health checklist and a pause-all switch. The demo data in the screenshots is invented.
 
@@ -153,7 +153,7 @@ The agent can run **unsandboxed** only if you explicitly opt in; the default is 
 | Roles | Owner and team approver, with different levels they may approve |
 | Review loop | Collaborators' comments and change requests on the pull request are given back to the developer agent; the new change is re-scored, tested and reviewed again |
 | Chat | Telegram bot for questions and `/task`, approvals by button on a card laid out for a phone (who may decide, where the ticket came from), and the outcome of each ticket reported back to the group that raised it |
-| Console | Setup, approvals, tickets (search and paging), repositories, people, activity, live map (galaxy and office), replay, Ask the AI, health |
+| Console | Setup, approvals, tickets (search and paging), repositories, people, activity, live map (galaxy and office, with a choice of look), replay, Ask the AI, health |
 | Pull requests | A page of the open pull requests in your repositories: an **AI review** (verdict, notes, Big-O analysis) against the branch each one goes into, and a **Merge** button that appears only for a pull request the AI approved at its latest commit, in a repository you switched on, never into the default branch and never from a fork or a stranger |
 | Starting projects | **New project**: tasklane creates the repository, or plans it with you first (the AI asks what it needs and proposes small tickets you edit), then opens the tickets; **Import open issues** brings in issues that existed before GitHub was connected |
 | Branches and closing | Pull requests go to the branch you set per repository (for example `dev`); the issue stays open and tasklane closes it only once the merged change is in the default branch |
@@ -192,7 +192,7 @@ The agent can run **unsandboxed** only if you explicitly opt in; the default is 
 
 ## Project status
 
-tasklane is **pre-release (0.1.0-alpha.8)**. Expect rough edges, and read the next two points before you rely on it.
+tasklane is **pre-release (0.1.0-alpha.10)**. Expect rough edges, and read the next two points before you rely on it.
 
 - **Verified:** the whole pipeline from issue to merge runs in tests against a real Postgres and git. Two supervised runs against live GitHub and live Claude (one-click App creation, subscription token, Docker sandbox) took issues to merged pull requests, two installs on one repository were run side by side, and the developer was shown to act on reported feedback inside the sandbox. They found and fixed seven bugs, listed in the [CHANGELOG](CHANGELOG.md).
 - **Run live with stand-ins:** a real daemon on a scratch database, with the test plug-in as ticket source and engine and a pretend `docker`, was driven through every console page, the pipeline (hands-off `full`, `triage` with approval and rejection from the console, `full` with the risky-ticket setting), MCP with its tools and the installer for Claude Desktop (the program from the downloaded file run by Node), the report and alert APIs, `/metrics`, the audit export, Ask the AI streaming, the disk cleaner, pause and resume, and the watchdog: 106 checks passed. The optional GBrain gateway and the MCP tools that use it were also run against a real GBrain 0.60 (reads, one-source isolation, notes with their censoring), not with a model.

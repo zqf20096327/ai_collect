@@ -19,7 +19,7 @@
     <a href="https://kaist-viclab.github.io/GeoGrain_site/" target='_blank'><img src="https://img.shields.io/badge/%F0%9F%8F%A0-Project%20Page-6F64B3" alt="Project Page"></a>
     <!-- ARXIV_BADGE_START --><a href="https://arxiv.org/abs/2611.38211" target='_blank'><img src="https://img.shields.io/badge/arXiv-2611.38211-B74751?logo=arxiv&logoColor=white" alt="arXiv"></a><!-- ARXIV_BADGE_END -->
     <!-- PAPER_BADGE_START --><a name="badge-paper"><img src="https://img.shields.io/badge/%F0%9F%93%84%20Paper-Coming%20Soon-3A74B2" alt="Paper: coming soon"></a><!-- PAPER_BADGE_END -->
-    <a name="badge-stars"><img src="https://badgen.net/github/stars/KAIST-VICLab/GeoGrain?label=%E2%AD%90%20Stars&color=E8BE36&cache=86400" alt="GitHub stars"></a>
+    <a name="badge-stars"><img src="https://badgen.net/github/stars/KAIST-VICLab/GeoGrain?label=%E2%AD%90%20Stars&color=E8BE36&cache=300" alt="GitHub stars"></a>
 </p>
 </div>
 
@@ -82,7 +82,7 @@ This repository is the&nbsp;official&nbsp;implementation&nbsp;of<br>
 </p>
 <p align="center"><b>Figure&nbsp;4. Qualitative comparison on&nbsp;the&nbsp;AI&#8209;TOD&#8209;R&nbsp;dataset.</b><br>All methods use the&nbsp;same input&nbsp;layout. Input&nbsp;OBBs&nbsp;are&nbsp;overlaid on&nbsp;the&nbsp;generated&nbsp;images,<br>and&nbsp;red&#8209;boxed regions are enlarged&nbsp;in&nbsp;the&nbsp;insets.</p>
 
-More results: [project page](https://kaist-viclab.github.io/GeoGrain_site/).
+<p align="center">💫&nbsp;<a href="https://kaist-viclab.github.io/GeoGrain_site/" target='_blank'><b>See&nbsp;more&nbsp;results on&nbsp;the&nbsp;project&nbsp;page</b></a><br><sub>Interactive&nbsp;comparisons, more&nbsp;paper&nbsp;figures, ablations,&nbsp;and&nbsp;appendix&nbsp;tables</sub></p>
 
 ## ⏳ Code Release Plan
 **The code and pretrained models will be released&nbsp;soon.**

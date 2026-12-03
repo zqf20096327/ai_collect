@@ -78,6 +78,8 @@ It is not another chat shell. It is built for people who need to compare behavio
 
 ## Major Version Story
 
+**Development update, 3 December 2026.** [Read the changes for each iteration W01–W16 and each source milestone from v6.0.0 to v6.6.19](./docs/development-updates-2026-12-03.md). Personal evaluation added regression-case reuse, interrupted-run recovery and offline rescoring. On the tested desktop layout, initial Benchmarks API requests fell from nine to three. Three reports reproduced their decisions on 18 saved answers in a fresh directory without additional inference. The changelog gives the conditions for each measurement.
+
 | Version | Core capabilities |
 | --- | --- |
 | `v0.1` Foundation | Established the local-first web studio, Apple Silicon/MLX gateway workflow, local + remote target catalog, runtime telemetry, and the first Agent/Admin operating split. |
@@ -449,6 +451,8 @@ First LLM Studio 是一个面向 Apple Silicon 的本地优先 LLM 工作台。�
 | `/admin` | Runtime、队列、benchmark 历史、provider health、guardrails 和 audit timeline 的监控/配置镜像。 |
 
 ## 大版本核心功能
+
+**2026-12-03 开发更新。** [逐版查看 W01–W16 和 v6.0.0–v6.6.19 的新增功能与性能优化](./docs/development-updates-2026-12-03.md)。个人换模评测新增旧错例自动复测、断点续跑和离线复判。本机桌面评测首屏 API 请求由 9 个降到 3 个，三份报告的 18 份原答在新目录中复判一致，新增推理 0 次。详表列出了每项改动及其测量条件。
 
 | 版本 | 核心功能 |
 | --- | --- |

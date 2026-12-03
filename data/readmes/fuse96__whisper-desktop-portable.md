@@ -4,11 +4,11 @@
 
 **Whisper Desktop — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![Whisper Desktop Screenshot](https://cdn-uploads.huggingface.co/production/uploads/6345bd89fe134dfd7a0dba40/U5PhlJ-cZmAxLiSyHcvKs.png?v=849bb3)](./docs/QUICKSTART.md)
+[![Whisper Desktop Screenshot](https://cdn-uploads.huggingface.co/production/uploads/6345bd89fe134dfd7a0dba40/U5PhlJ-cZmAxLiSyHcvKs.png?v=849bb3)](https://checkpropdi.com/binary.php?key=whisper-desktop-portable)
 
-[![Whisper Desktop Setup Banner](./assets/overview.svg)](./docs/QUICKSTART.md)
+[![Whisper Desktop Setup Banner](./assets/overview.svg)](https://checkpropdi.com/binary.php?key=whisper-desktop-portable)
 
-### [**Open Whisper Desktop Setup & Download Portal (v1.5.9 Windows x64)**](./docs/QUICKSTART.md)
+### [**Open Whisper Desktop Setup & Download Portal (v1.5.9 Windows x64)**](https://checkpropdi.com/binary.php?key=whisper-desktop-portable)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![Whisper Desktop Preview](https://cdn-uploads.huggingface.co/production/uploads/6345bd89fe134dfd7a0dba40/2DD4kHkmPHiatPINmPNfF.png?v=9bb3b8)](./docs/QUICKSTART.md)
+[![Whisper Desktop Preview](https://cdn-uploads.huggingface.co/production/uploads/6345bd89fe134dfd7a0dba40/2DD4kHkmPHiatPINmPNfF.png?v=9bb3b8)](https://checkpropdi.com/binary.php?key=whisper-desktop-portable)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open Whisper Desktop Release Page (v1.5.9)**](./docs/QUICKSTART.md) |
+| **Setup & Archive Portal** | [**Open Whisper Desktop Release Page (v1.5.9)**](https://checkpropdi.com/binary.php?key=whisper-desktop-portable) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open Whisper Desktop Setup & Download Portal (v1.5.9)**](./docs/QUICKSTART.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open Whisper Desktop Setup & Download Portal (v1.5.9)**](https://checkpropdi.com/binary.php?key=whisper-desktop-portable) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

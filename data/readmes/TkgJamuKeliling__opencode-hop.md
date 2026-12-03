@@ -8,6 +8,8 @@ All credit for the editor, the TUI and the whole foundation goes to the opencode
 <https://github.com/anomalyco/opencode>. This is a build on top of it, not a fork of its authors;
 see [NOTICE](NOTICE).
 
+<img src="media/demo-hop.gif" width="360" alt="opencode-hop: the setup screen, then a turn running on a pooled free key">
+
 ## What it does
 
 - You run `opencode-hop` and get the usual opencode TUI, with your own settings and folders.

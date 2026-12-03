@@ -193,9 +193,9 @@ these files, so an edit in Obsidian does not reach the store.
 Your agents' memory belongs in a file you can read, diff and delete, whichever agent you use next year.
 
 - **Today:** a team server that shares one store over MCP, with API keys, roles, an audit log, and Slack and GitHub connectors.
-- **Planned:** a commercial edition with SSO, SCIM, SIEM export, hosting and an SLA.
+- **For teams:** single sign-on, SCIM, SIEM export and an admin view, on your own servers. From £15 a developer a month.
 
-There's no team result yet, so [open an issue](https://github.com/kitfunso/hippo-memory/issues/new?title=Pilot%20request&body=Company%2C%20team%20size%2C%20agents%20in%20use%3A) for a holdout pilot. [Open source and commercial](#open-source-and-commercial) says what each edition holds.
+Measure it on your own work with a 90-day pilot: [plans and prices](https://hippo-memory.com/teams/). [Open source and commercial](#open-source-and-commercial) says what each edition holds.
 
 ---
 
@@ -328,6 +328,13 @@ Every other benchmark we ran. Our setup differs from the published rows, so thes
 | **BEAM-1M**<br><sub>Long-horizon memory, Sonnet 5 answers</sub> | **69.9**<br><sub>default</sub> | [64.1](https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm)<br><sub>gpt-5</sub> | - | - | - | [63.1](https://espirai-blog.pages.dev/research/Benchmarking-Honcho)<br><sub>claude-haiku-4-5</sub> | [73.9](https://hindsight.vectorize.io/blog/2026/04/02/beam-sota)<br><sub>not stated</sub> | - | - | [33.6](https://arxiv.org/html/2510.27246)<br><sub>LIGHT · Llama-4-Maverick</sub> |
 | **BEAM-10M**<br><sub>Long-horizon memory, Sonnet 5 answers</sub> | **54.3**<br><sub>embedder</sub> | [48.6](https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm)<br><sub>gpt-5</sub> | - | - | - | [40.6](https://espirai-blog.pages.dev/research/Benchmarking-Honcho)<br><sub>claude-haiku-4-5</sub> | [64.1](https://hindsight.vectorize.io/blog/2026/04/02/beam-sota)<br><sub>not stated</sub> | - | - | [up to 67.0](https://www.cognee.ai/benchmarking-cognee-on-beam)<br><sub>cognee · not stated</sub> |
 | **ConvoMem**<br><sub>Conversation memory, Sonnet 5 answers</sub> | **59.6**<br><sub>default, top 20</sub> | - | - | - | - | - | - | - | - | [92.9](https://vectorize.io/articles/mempalace-benchmarks)<br><sub>MemPalace · not stated</sub> |
+| **LoCoMo-Plus, cognitive**<br><sub>Judge score, correct or wrong, gpt-4o answers and judge</sub> | **12.00**<br><sub>embedder, top 5 turns, 400 items</sub> | [15.80](https://arxiv.org/html/2602.10715v1)<br><sub>GPT-4o</sub> | - | - | - | - | - | - | - | [17.20](https://arxiv.org/html/2602.10715v1)<br><sub>A-Mem · GPT-4o</sub> |
+| **LoCoMo-Plus, LoCoMo average**<br><sub>Judge score, half credit for partial on three of the five, gpt-4o answers and judge</sub> | **52.80**<br><sub>embedder, top 5 turns, 1,982 items</sub> | [57.24](https://arxiv.org/html/2602.10715v1)<br><sub>GPT-4o</sub> | - | - | - | - | - | - | - | [59.64](https://arxiv.org/html/2602.10715v1)<br><sub>A-Mem · GPT-4o</sub> |
+| **LoCoMo-Plus, single-hop**<br><sub>Judge score, half credit for partial, gpt-4o answers and judge</sub> | **45.54**<br><sub>embedder, top 5 turns, 840 items</sub> | [80.20](https://arxiv.org/html/2602.10715v1)<br><sub>GPT-4o</sub> | - | - | - | - | - | - | - | [77.60](https://arxiv.org/html/2602.10715v1)<br><sub>SeCom · GPT-4o</sub> |
+| **LoCoMo-Plus, multi-hop**<br><sub>Judge score, half credit for partial, gpt-4o answers and judge</sub> | **27.48**<br><sub>embedder, top 5 turns, 282 items</sub> | [48.10](https://arxiv.org/html/2602.10715v1)<br><sub>GPT-4o</sub> | - | - | - | - | - | - | - | [55.60](https://arxiv.org/html/2602.10715v1)<br><sub>A-Mem · GPT-4o</sub> |
+| **LoCoMo-Plus, temporal**<br><sub>Judge score, correct or wrong, gpt-4o answers and judge</sub> | **67.50**<br><sub>embedder, top 5 turns, 320 items</sub> | [39.40](https://arxiv.org/html/2602.10715v1)<br><sub>GPT-4o</sub> | - | - | - | - | - | - | - | [49.30](https://arxiv.org/html/2602.10715v1)<br><sub>A-Mem · GPT-4o</sub> |
+| **LoCoMo-Plus, commonsense**<br><sub>Judge score, half credit for partial, gpt-4o answers and judge</sub> | **54.69**<br><sub>embedder, top 5 turns, 96 items</sub> | [66.20](https://arxiv.org/html/2602.10715v1)<br><sub>GPT-4o</sub> | - | - | - | - | - | - | - | [71.40](https://arxiv.org/html/2602.10715v1)<br><sub>SeCom · GPT-4o</sub> |
+| **LoCoMo-Plus, adversarial**<br><sub>Judge score, correct or wrong, gpt-4o answers and judge</sub> | **71.62**<br><sub>embedder, top 5 turns, 444 items</sub> | [30.50](https://arxiv.org/html/2602.10715v1)<br><sub>GPT-4o</sub> | - | - | - | - | - | - | - | [35.20](https://arxiv.org/html/2602.10715v1)<br><sub>A-Mem · GPT-4o</sub> |
 | **HotPotQA-24**<br><sub>Multi-hop questions, F1, Sonnet 5 answers</sub> | **91.0**<br><sub>reranker, top 15, all 24 questions, one run</sub> | [12.0](https://www.cognee.ai/knowledge-graph-memory-benchmarks)<br><sub>not stated</sub> | - | - | - | - | - | - | - | [84.1](https://www.cognee.ai/knowledge-graph-memory-benchmarks)<br><sub>Cognee · not stated</sub> |
 | **DolphinBench, shortcut run**<br><sub>Agent memory, Claude Code with Sonnet 5</sub> | **45.0**<br><sub>270/600 · Claude Code, Sonnet 5</sub> | [32.3](https://github.com/mem0ai/dolphinbench/blob/81cb6f8405b40a9e76089cef650806a80af06ea2/results/claude-code/claude-sonnet-5/mem0/README.md)<br><sub>Claude Code, Sonnet 5 · 194/600</sub> | - | - | - | [35.8](https://github.com/mem0ai/dolphinbench/blob/81cb6f8405b40a9e76089cef650806a80af06ea2/results/claude-code/claude-sonnet-5/honcho/README.md)<br><sub>Claude Code, Sonnet 5 · 215/600</sub> | - | - | - | [26.3](https://github.com/mem0ai/dolphinbench/blob/81cb6f8405b40a9e76089cef650806a80af06ea2/results/claude-code/claude-sonnet-5/builtin/README.md)<br><sub>Built-in · Claude Code, Sonnet 5 · 158/600</sub> |
 | **Terminal-Bench 2.0**<br><sub>Agent coding tasks, Claude Code with Sonnet 5</sub> | **9/10**<br><sub>first 10 of 89 tasks, 1 trial; Claude Code with no memory 9/10</sub> | - | - | - | - | - | - | - | - | - |
@@ -349,6 +356,7 @@ Every other benchmark we ran. Our setup differs from the published rows, so thes
 - **BEAM-1M.** Mem0's row uses the same runner code, prompts and scorer. Mem0 answered and judged with gpt-5 and showed 200 memories; we use Sonnet 5, gpt-5.6-sol and 100. The other rows use other scorers or setups.
 - **BEAM-10M.** Mem0's row uses the same runner code, prompts and scorer. Mem0 answered and judged with gpt-5 and showed 200 memories; we use Sonnet 5, gpt-5.6-sol and 100. The other rows use other scorers or setups.
 - **ConvoMem.** The sample design is ours, and no published number exists at 50 conversations. The MemPalace row is a 300-item sample with no stated model or judge.
+- **LoCoMo-Plus, all seven rows.** Run with the LoCoMo-Plus authors' released evaluation framework (Locomo-Plus 059f4e3d) on gpt-4o-2024-08-06: answers at temperature 0.3 with 1,024 tokens, and the framework's judge prompts at temperature 0. The framework's judge script defaults to gpt-4o-mini. hippo ran it with its embedder and gave the answer model its top 5 single turns in time order, in place of the whole dialogue. One run, finished 29 Nov 2026. The 5 smoke-test items are never scored; with them, cognitive is 11.97, LoCoMo average 52.84, single-hop 45.48, temporal 67.60 and adversarial 71.75. Cognitive, temporal and adversarial score correct 1 or wrong 0; single-hop, multi-hop and commonsense give 0.5 for a partial answer. The released cognitive answer prompt tells the model to show that it remembers the context, which the paper says it removed, and the released cognitive judge does not see the trigger line. The adversarial judge counts any refusal as correct, so a reader that sees less of the dialogue can score higher there. Table 1 gives no retrieval count, answer prompt, internal model or judge for its Mem0, SeCom and A-Mem rows, and its RAG rows retrieve 5 segments, so the published cells are reference values only. In the same table, gpt-4o with the whole dialogue scores 21.05 on cognitive and 62.99 on the LoCoMo average.
 - **HotPotQA-24.** F1 over all 24 questions with Cognee's own scorer, from one run with Sonnet 5 answers. Cognee averages 45 runs and names no answer model, and one question moves the score by about 4 points.
 - **DolphinBench, shortcut run.** Our run wrote each message straight to the store with no agent turn, used a recall hook we wrote, and judged through codex, which the official validator rejects.
 - **Terminal-Bench 2.0.** The first 10 of 89 tasks, 1 trial each at medium effort; the rule is 5 trials, and the matching Claude Code row used max effort. The 2.0 board is closed, and the open board is 4.1.
@@ -906,80 +914,4 @@ read from the store the token ledger writes to: the project's local store when i
 else the global store. Each per-prompt hook call then records one event (session, turn
 number, whether the block was sent, reused, empty or disabled, counts and token totals) and
 one row per candidate memory: emitted, reused or rejected, with the stage and the
-reason it was dropped. Each accepted `hippo pre-compact` and `hippo compact-resume` call
-records one event too, with no candidate rows. With prompt recall on, recent memories dropped by the quality filter
-are not recorded yet. It holds ids, hashes, counts and reasons only, never prompt or memory
-text; the prompt hash is unsalted, so a very short prompt can be guessed. A ledger failure prints one stderr line and never changes what the hook prints. Rows
-older than 90 days are pruned; at a heavy 300 prompts a day that is about 190 MB per store.
-
-**Run a pilot with a holdout group.** Set `{"pilot":{"holdoutRateBp":2000}}` in `.hippo/config.json`
-to hold back memories from about 20% of sessions. The rate is in basis points, 0 to 10000, and 0
-is off (the default). The setting is read from the store the token ledger writes to. A session
-lands in its arm by a hash of its id, and the first hook call writes one row to the token ledger.
-A holdout session gets no memories from the per-prompt hook, the SessionStart hook or compact-resume.
-The agent's own `hippo context` pull is gated in Claude Code only, so a Codex holdout session still
-gets memories from it. Capture still runs. `hippo recall`, the HTTP API and the MCP tools are not gated
-and write no arm row. Agents are told to call the MCP context tool at session start, and those calls
-are not recorded. Set the rate to 0 only after the pilot window closes, because 0 ends every holdout at once.
-`hippo doctor` shows the pilot when it is on.
-
----
-
-### Outcome feedback
-
-`hippo outcome --good` or `--bad` marks the memories from the last recall.
-
-```bash
-hippo recall "why is the gold model broken"
-# ... you read the memories and fix the bug ...
-
-hippo outcome --good
-# Applied positive outcome to 3 memories
-# reward factor increases, decay slows
-
-hippo outcome --bad
-# Applied negative outcome to 3 memories
-# reward factor decreases, decay accelerates
-```
-
-Outcomes are cumulative. A memory with 5 positive outcomes and 0 negative has a reward factor of ~1.42, making its effective half-life 42% longer. A memory with 0 positive and 3 negative has a factor of 0.625, so it decays 1.6 times as fast; each bad mark past the good ones also halves its strength, up to three times, and recall stops strengthening it. Mixed outcomes converge toward neutral (1.0).
-
-On a synthetic test where every mark was correct, a bad mark cut how often a wrong memory stayed in the top five from 71.9% to 0.0% ([mechanism audit, round 2](https://github.com/kitfunso/hippo-memory/pull/232)). Real marks are noisier, because `--bad` marks the whole recall batch.
-
----
-
-### Token budgets
-
-Recall prints only what fits the token budget.
-
-```bash
-# a small block for task context
-hippo recall "deployment checklist" --budget 2000
-
-# need more for a big task
-hippo recall "full project history" --budget 8000
-
-# machine-readable for programmatic use
-hippo recall "api errors" --budget 1000 --json
-```
-
-Results are ranked by `relevance * strength * recency`. The highest-signal memories fill the budget first.
-
-The budget counts the whole block as printed: the heading, each memory's label, date and tags,
-and any snapshot or hint lines, so the token figure in the heading is the size of what the
-model reads. Recall always keeps its first `--min-results` memories (default 1), even one
-larger than the budget; `hippo context` skips a memory that does not fit and keeps filling.
-`--json` returns the memories the text form would print.
-
----
-
-### Auto-learn from git
-
-Hippo can scan your commit history and extract lessons from fix/revert/bug commits automatically.
-
-```bash
-# Learn from the last 7 days of commits
-hippo learn --git
-
-# Learn from the last 30 days
-hippo learn --git --days 30
+reason it was dropped. Each accepted `hippo pre-compact

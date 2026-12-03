@@ -4,169 +4,131 @@
 >
 > *Beneficial knowledge (**ʿIlm Yuntafaʿu Bihi**), dedicated to my mother **Amal Abdelrazek (أمل عبدالرازق)** — may Allah have mercy on her, forgive her, and grant her Paradise.*
 
-[![Version](https://img.shields.io/badge/version-v4.7.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
+[![Version](https://img.shields.io/badge/version-v5.0.0-2a78d6)](https://github.com/Fikri-20/ai-engineering-field-map/releases)
 [![Live Atlas](https://img.shields.io/badge/live_atlas-GitHub_Pages-1baf7a)](https://fikri-20.github.io/ai-engineering-field-map/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5b6472)](LICENSE)
 
-An interactive, self-contained **atlas** and field map of modern AI & AI engineering — mapping **131 topics** anchored in canonical textbooks and landmark papers, **717 papers** across **16 lineages**, **61 pioneers** (with portraits, verified social links & clickable research papers), and **717 curated resources** (**380 courses**, **170 books & tutorials** with **74 real covers**, and **167 guides & feeds**), read through **four lenses — Intuition · Rigor · Build · Applications** — plus a **Build** view of **84 exercises, 35 projects and 10 routes** for learning each mechanism by implementing it. Every resource and paper shows **hours to finish**: the recommended part and the whole thing. All of it is in one searchable, offline-ready page.
+An interactive, self-contained **13-view field atlas** of AI and AI engineering, for engineers who build with models and for solo founders. One offline page maps **131 topics** in **8 nested domains**, **729 papers** in **16 lineages** (every month of 2024–2026 has papers), **85 pioneers** with portraits, **429 courses** (**135 non-university** in 8 categories and **294 university** courses at 36 schools), **208 books and tutorials** (**106 covers**, 270 prerequisite edges), **284 guides and feeds**, **84 build exercises, 35 projects and 10 routes**, **10 AI system architectures**, a **30-company AI stack matrix**, **8 copyable blueprints**, **24 case studies**, **14 platform evolutions**, **28 techniques**, **14 decision playbooks**, **12 roadmap benchmarks** and **6 role tracks**. Every course, book and guide shows its hours to finish.
 
-**[Open the Live Interactive Atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Releases & Changelog](CHANGELOG.md)**
+Every topic carries a 2025–26 "now" note and meets the coverage floor of 3 papers, 1 course and 3 guides; 126 of 131 topics also have 2 or more books (five agent topics have no second real book yet).
+
+**[Open the live atlas](https://fikri-20.github.io/ai-engineering-field-map/)** · **[Read as Markdown (`RESOURCE-MAP.md`)](RESOURCE-MAP.md)** · **[Cross-atlas manifest (`atlas-manifest.json`)](atlas-manifest.json)** · **[Changelog](CHANGELOG.md)**
 
 ---
 
-## What This Project Is
+## What this project is
 
-**An atlas, not a prescribed curriculum.** AI engineering moves fast and spans everything from linear algebra and Transformers to RAG, agents, evals, inference kernels, and frontier world models. It is easy to lose track of how a new paper, course, book, or concept fits into the bigger picture.
-
-This project maps the entire field into **one interactive, offline-friendly HTML file** (plus an auto-generated Markdown edition) built from structured Python data:
+**An atlas, not a fixed curriculum.** AI engineering runs from linear algebra and the Transformer through post-training, GPU kernels and serving, to RAG, agents, MCP tools, evaluation, prompt-injection security and cost. Everything compiles from plain Python data modules (standard library only) into **one offline HTML file** (`index.html`), a **Markdown edition** (`RESOURCE-MAP.md`) and a **machine-readable manifest** (`atlas-manifest.json`):
 
 ```text
 Machine Learning ⊃ Deep Learning ⊃ Language Models ⊃ Large Language Models
                                   ↓ built on the model
 LLM Applications:
-  • Engineering Ladder: Prompt → Context → Harness → Loop → Graph
-  • Core Stack, Autonomous Agent Apps, Verticals & 2027+ Frontier
-Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Operations
+  • Engineering Ladder: Prompt → Context → Harness → Loop → Graph, plus the AI Workbench
+  • Core stack, agent apps, verticals and the research frontier
+Cross-cutting: Evaluation · Safety & Security · Governance & Privacy · Cost
+Four lenses: Foundations & Theory · Systems & Models · Build · Agentic Production & Craft
 ```
 
-### What's Inside (10 Interactive Views)
+### The 13 views
 
-| Tab | What You Get |
+| View | What you get |
 | --- | --- |
-| **History** | Interactive **1948–2026** AI history timeline — yearly through 2023 and segmented **month by month across 2024–2026** — with an interactive **8-domain color legend**, milestone markers, period scrubber/playback, and a **Four Lenses** quick-jump strip into every section. |
-| **The Map** | All **131 topics** arranged in nested domains across **Atlas Grid** (including the 5-rung **Engineering Ladder** + **Build with AI Practitioner's Workbench** covering Matt Pocock Skills, Superpowers, TanStack AI Code Mode & Orca ADE, inline **Intuition · Rigor · Build · Applications** lens highlighting, prerequisite arrows, **Pioneers** strips, 2026 ribbon, and source lens) and **Philosophy & Lenses** (7-stage four-lens view with `Highlight on Map` & `Trace on Graph`). |
-| **Graph** | Interactive pan-and-zoom prerequisite dependency graph across all 131 topics with live minimap, floating dock, and **Intuition · Rigor · Build · Applications** lens highlighting. |
-| **Papers** | **717 papers** on a zoomable interactive timeline with **16 lineages**, dynamic interval-aware **Top AI Labs**, **Top Universities**, **Region** (`US`, `China`, `Europe & UK`, `Canada`, `Asia-Pacific`) and **Lens** filters, 5 **`Color by`** modes (`Domain`, `Lens`, `Labs vs. Uni`, `Company`, `US vs. China`), **Philosophy & Lenses** (7-stage canon, incl. 18 **papers to reimplement**), reading list, and learning flow. |
-| **Pioneers** | **61 pioneering researchers, authors, and engineers** across **Category Grid** (with verified portraits, social/academic links, lens filters & clickable papers) and **Philosophy & Lenses** (7-stage **Intuition · Rigor · Build · Applications** lineage). |
-| **Courses** | **380 courses** across **36 universities** (North America, Europe & UK, Asia), **DeepLearning.AI & Coursera**, **Hugging Face Learn**, **Kaggle Learn & Google Intensives**, **Famous YouTube Courses**, **Lab Academies**, **Cohorts (Maven, AI Hero, fast.ai, FSDL)**, and **Udemy** — with **Schools & Focus** comparison profiles, per-course syllabus outlines, **filter-scoped topic previews inside every card**, university heatmap, **Philosophy & Lenses** (7-stage four-lens curriculum), and **Learning flow**. |
-| **Books & Tutorials** | **170 books, playbooks, guides, repo tutorials, and paper walkthroughs** (**115 free online**, **74 real book cover photos**) across 4 views: **Shelves & Paths** (with lens filters & filter-scoped topic badges), **Philosophy & Lenses** (7-stage **Intuition · Rigor · Build · Applications**), an upgraded **Dependency Canvas** (235 prerequisites, live minimap, floating dock & lens presets), and **Learning flow**. |
-| **Guides & Feeds** | **167 videos, visual explainers, open courses, build katas & puzzles, essays, blogs, Ladder toolkits, and trackers** across **Catalogue** (with filter-scoped topic previews & lens filters), **Philosophy & Lenses** (7-stage four-lens view), and **Learning flow**. |
-| **Build** | The **Build lens made actionable**: **84 exercises** (one mechanism in 30–120 min — backprop, attention, RoPE, BM25, a KV cache, ring all-reduce…), **35 projects** (milestones + a testable *Done when*), and **10 routes** (Karpathy, Raschka, graded assignments, kernels, inference engine, coding agent, RAG from raw parts, and a 7-stage capstone *From micrograd to your own coding agent*), filterable by stage, level, topic and search; every topic drawer links its builds. |
-| **Coverage** | Source × topic coverage matrix with **Intuition · Rigor · Build · Applications** lens filtering to compare resources side by side. |
+| **History** | AI timeline from 1948 to 2026: yearly to 2023, then month by month for all 36 months of 2024–2026, with domain colours, milestones and jumps into each lens. |
+| **Map** | All 131 topics in nested domains, each with a question, a "you have it when" test, papers, courses, books, guides and a 2025–26 "now" note; the 5-rung AI production ladder, the AI Workbench (8 stack recipes), prerequisite arrows, pioneer strips and the 7-stage philosophy view. |
+| **Graph** | Pan-and-zoom prerequisite graph of all 131 topics (acyclic), with minimap and lens highlighting. |
+| **Papers** | 729 papers on a zoomable timeline in 16 lineages, with lab, university, region and lens filters, five colour modes, a reading list and a core/full reading time per paper. |
+| **Pioneers** | 85 researchers, authors and engineers with 240×240 portraits, checked links and their papers. |
+| **Courses** | 429 courses in two parts: 135 non-university courses in 8 categories (YouTube, websites, Coursera, Udemy, vendor academies, labs and evals, cohorts, coding agents) and 294 university courses at 36 schools, with syllabi and school profiles. |
+| **Books** | 208 books, playbooks, repo tutorials and paper walkthroughs (124 free online, 106 covers), shelves and reading paths, a 7-stage reading spine and a dependency canvas with 270 acyclic edges. |
+| **Architectures** | 10 AI system families (RAG, hybrid search, tool-using agents and MCP, multi-agent orchestration, eval-driven LLMOps, routing and caching, guardrails, real-time voice, local inference, solo-founder AI workforce), a 30-company stack matrix sourced from each company's own engineering posts, and 8 copyable Markdown blueprints. |
+| **Cases** | 24 case studies (shipping wins, migrations, and postmortems of hallucinations, prompt injection, MCP tool poisoning, cost overruns and benchmark contamination), each linked to its primary source; 14 platform evolutions and a case-study anatomy. |
+| **Playbooks** | 28 techniques, 14 decision playbooks, 12 roadmap benchmarks and 6 role tracks, with sourced numbers or clearly labelled rules of thumb. |
+| **Guides** | 284 videos, open courses and repos, build katas and puzzles, essays and feeds, with searchable drawers and topic previews. |
+| **Build** | The Build lens made actionable: 84 exercises (one mechanism in 30–120 minutes, such as backprop, attention, a KV cache or BM25), 35 projects with milestones and a testable "done when", and 10 routes from micrograd to your own coding agent. Topic drawers link to the builds that practise them. |
+| **Coverage** | Source × topic matrix to compare courses, books and guides side by side. |
 
-### Authoritative Taxonomy Bases
-
-Each domain on the Atlas is grounded in canonical textbooks and survey papers, extended with 2025–2026 frontier developments:
-
-- **Machine Learning (15 topics, 4 stages):** Murphy (*Probabilistic ML*), Bishop (*PRML*), Hastie–Tibshirani–Friedman (*ESL*), Shalev-Shwartz & Ben-David (*UML*), Sutton & Barto (*RL*), Pearl (*Causality*) + TabPFN v2 & double descent.
-- **Deep Learning (9 topics, 3 stages):** Goodfellow–Bengio–Courville (*Deep Learning*), Prince (*UDL*), Bishop & Bishop (*DL*), Bronstein et al. (*Geometric DL*) + Muon, JEPA/DINOv3 & flow matching.
-- **Language Models & NLP (7 topics, 3 stages):** Jurafsky & Martin (*SLP3*), Eisenstein (*Intro to NLP*), Vaswani et al. (2017).
-- **Large Language Models (17 topics, 6 stages):** Stanford CS336, Zhao et al. (*Survey of LLMs*), Raschka + 2026 MoE/Engram, RLVR/GSPO & FlashAttention-4.
-- **LLM Applications & Engineering Ladder (50 topics):** Chip Huyen (*AI Engineering*), Anthropic (*Building Effective Agents* / *Context Engineering*), OpenAI (*Harness Engineering*), Lilian Weng + 2026–27 agentic horizons.
-- **Cross-cuts & Frontier (14 topics):** HELM, OWASP Top 10 for LLM Apps (2026), NIST AI RMF / EU AI Act, Sculley et al., Huyen (*Designing ML Systems*) & 2025–26 frontier surveys.
-
-> **Built-in conveniences:** Press `/` anywhere for instant global search across all topics, papers, and resources; toggle light/dark mode; and use everything offline with zero accounts or external dependencies.
+> Course, book and guide filters are multi-select, including a **Time** filter (under 5 h, 5–20 h, 20–60 h, 60 h +). Each resource shows hours for the recommended part and for the whole thing, with how the number was found.
+>
+> Press `/` anywhere to search all 13 views. Switch light and dark themes, deep-link any entity (`#map/topic/<id>`, `#cases/casestudy/<id>`), and use it fully offline. Preferences and reading progress are stored in your browser under the `aifm-` prefix.
 
 ---
 
-## How to Run It
+## How to run, rebuild and verify
 
-### Option 1: Open Online (No Setup)
-
-Browse the live atlas directly in your browser:
-👉 **https://fikri-20.github.io/ai-engineering-field-map/**
-
-### Option 2: Run Locally (Zero Dependencies)
-
-`index.html` is completely self-contained (HTML, CSS, JS, and all data bundled into a single file).
+**Python 3.9+ standard library only.** No `pip install`, no Node.js.
 
 ```bash
-git clone https://github.com/Fikri-20/ai-engineering-field-map.git
-cd ai-engineering-field-map
+# 1. Build index.html, RESOURCE-MAP.md and atlas-manifest.json (warnings are errors)
+python3 -W error src/build_map.py
+
+# 2. Fast data check: in-memory build, writes nothing, lists topics below the coverage floor
+python3 src/check_data.py --gaps
+
+# 3. Integrity: v4.5 baseline IDs, DAGs, monthly cadence, portraits, manifest, dedication
+python3 src/verify_links.py integrity
+
+# 4. Live links (bot-gated hosts and hosts unreachable from your network are reported separately)
+python3 src/verify_links.py urls
+
+# 5. arXiv titles of every arXiv-linked paper
+python3 src/verify_links.py arxiv
+
+# 6. Serve locally
+python3 -m http.server 8000
 ```
 
-Then either:
-- **Double-click `index.html`** (or run `open index.html` on macOS / `xdg-open index.html` on Linux), **or**
-- Serve it locally with Python:
-  ```bash
-  python3 -m http.server 8000
-  ```
-  and visit `http://localhost:8000`.
-
-### Option 3: Read Directly on GitHub
-
-Prefer plain Markdown? Browse the generated text edition right in the repository:
-- [`RESOURCE-MAP.md`](RESOURCE-MAP.md) — Complete field atlas with topics, dependencies, papers, lineages, courses, books, and guides.
-
 ---
 
-## How to Edit & Rebuild
-
-All content is authored in Python modules under `src/` and compiled into `index.html` and `RESOURCE-MAP.md`. **No `pip install` or Node.js is required** — only **Python 3.9+** (standard library only).
-
-1. Edit any data file in `src/` (for example `src/map_data.py`, `src/lib_papers.py`, `src/lib_courses.py`, `src/lib_books.py`, or `src/template.html`).
-2. Rebuild all outputs with one command:
-   ```bash
-   python3 src/build_map.py
-   ```
-   The build script validates every topic prerequisite, paper reference, lineage, and source ID before writing `index.html` and `RESOURCE-MAP.md`.
-3. *(Optional)* Verify live links and arXiv IDs (requires `curl`):
-   ```bash
-   python3 src/verify_links.py arxiv
-   python3 src/verify_links.py urls
-   ```
-
----
-
-## Versioning & Releases
-
-This project stays on the `v4.x` [Semantic Versioning](https://semver.org/) line (`v4.1.0`, `v4.2.0`, `v4.3.0` for feature releases; `v4.1.1`, `v4.1.2` for bug fixes):
-- Current version lives in [`VERSION`](VERSION) (`v4.5.0`) and is embedded automatically into `index.html` and `RESOURCE-MAP.md` on build.
-- Full version history is tracked in [`CHANGELOG.md`](CHANGELOG.md) and published on [GitHub Releases](https://github.com/Fikri-20/ai-engineering-field-map/releases).
-- Looking for the earlier `v1.0.0` edition that included the opinionated Skills, Industry, Products, and Route tabs? It remains archived under the [`v1.0.0` release tag](https://github.com/Fikri-20/ai-engineering-field-map/releases/tag/v1.0.0).
-
----
-
-## Project Structure
+## Project structure
 
 ```text
 ai-engineering-field-map/
-├── VERSION                 # Single source of truth for semantic version
-├── CHANGELOG.md            # Release history
-├── index.html              # Generated self-contained interactive visual atlas
-├── RESOURCE-MAP.md         # Generated full Markdown edition
-├── README.md               # This file
-├── LICENSE                 # MIT License
+├── VERSION                      # Semantic version (5.0.0)
+├── CHANGELOG.md                 # Release history
+├── index.html                   # Generated self-contained 13-view atlas
+├── RESOURCE-MAP.md              # Generated Markdown edition
+├── atlas-manifest.json          # Generated machine-readable manifest and deep links
 ├── assets/
-│   ├── covers/             # Verified local book cover thumbnails (74 books)
-│   └── pioneers/           # Verified local pioneer portrait photos (61 pioneers)
+│   ├── covers/                  # Local book covers (106)
+│   └── pioneers/                # 240x240 JPEG portraits (85)
 └── src/
-    ├── build_map.py        # Main build & validation script (Python stdlib only)
-    ├── verify_links.py     # arXiv title & URL verification utility
-    ├── template.html       # HTML/CSS/JS template for index.html
-    ├── map_data.py         # Core domains, topics, eras, events, and lineages
-    ├── lib_foundations.py  # Authoritative ML/DL/LM taxonomy, bases & classic papers
-    ├── lib_pioneers.py     # Pioneering figures with verified socials & linked papers
-    ├── pioneer_photos.json # Manifest mapping pioneer IDs to assets/pioneers/
-    ├── book_covers.json    # Manifest mapping book IDs to assets/covers/
-    ├── papers.json         # Base papers dataset
-    ├── lib_papers.py       # Extended papers catalogue
-    ├── lib_paper_orgs.py   # OpenAlex + arXiv verified lab, university & region affiliations (677/717 papers)
-    ├── lib_courses.py      # University & platform courses
-    ├── lib_uni_catalog.py  # Extended 36-university AI/ML course catalogue, syllabi & school focus profiles
-    ├── lib_books.py        # Books, playbooks, guides & tutorials
-    ├── lib_book_deps.py    # Curated book prerequisite DAG for Dependency Canvas
-    ├── lib_book_philosophy.py # 7-stage Philosophy & Lenses for Books (three curated lenses)
-    ├── lib_triad.py        # 7-stage lenses for Courses, Guides, Papers, Topics & Pioneers
-    ├── lib_build.py        # The Build lens: pillar, lens moves, and the Build view's content
-    ├── lib_build_data.py   # Build exercises, projects & routes (Dec 2026 research pass)
-    ├── lib_build_sources.py # New from-scratch books, courses & guides (Dec 2026 research pass)
-    ├── lib_hours.py        # Hours to finish: conventions, rules for unmeasured items, paper & route totals
-    ├── hours_research.json # Researched lengths (page counts, lecture hours, platform durations) + arXiv page counts
-    ├── lib_guides.py       # Videos, essays, blogs & feeds
-    ├── lib_apps.py         # LLM application stack topics & resources
-    └── lib_apps_v7.py      # Whole-field & 2026–2027 frontier extensions
+    ├── build_map.py             # Build and validation
+    ├── check_data.py            # Fast in-memory data and coverage-floor check
+    ├── verify_links.py          # integrity, urls and arxiv checks
+    ├── manifest_writer.py       # Writes atlas-manifest.json with sibling-atlas links
+    ├── baseline_v45.json        # v4.5 IDs that must never disappear
+    ├── template.html            # HTML/CSS/JS template for index.html
+    ├── map_data.py              # Domains, topics, eras, events and lineages
+    ├── lib_foundations.py       # ML/DL/LM taxonomy, bases and classic papers
+    ├── lib_apps.py, lib_apps_v7.py   # LLM application and frontier layers
+    ├── lib_v5_now.py            # v5 "now" notes and papers for thin topics
+    ├── lib_v5_books.py          # v5 books and extra chapter placements
+    ├── lib_v5_guides.py, lib_v5_guides_b.py  # v5 guides and extra placements
+    ├── lib_v5_courses.py        # v5 courses for topics that had none
+    ├── lib_v5_pioneers.py       # v5 pioneers and their triad placement
+    ├── lib_workbench.py         # Production ladder and 8 workbench recipes
+    ├── lib_architectures.py     # 10 AI system families
+    ├── lib_company_matrix.py    # 30-company AI stack matrix
+    ├── lib_blueprints.py        # 8 copyable blueprints
+    ├── lib_case_studies.py      # 24 case studies
+    ├── lib_case_evolutions.py   # 14 platform evolutions and the case anatomy
+    ├── lib_playbooks.py         # Techniques, decision playbooks and benchmarks
+    ├── lib_role_tracks.py       # 6 role tracks
+    ├── lib_pioneers.py          # v4 pioneers
+    ├── lib_papers.py, papers.json, lib_paper_orgs.py  # Papers and affiliations
+    ├── lib_courses.py, lib_courses_nonuni.py, lib_uni_catalog.py  # Courses
+    ├── lib_books.py, lib_book_deps.py, lib_book_philosophy.py      # Books, DAG, reading spine
+    ├── lib_guides.py            # v4 guides
+    ├── lib_triad.py             # Lens pillars and 7-stage curricula across all views
+    ├── lib_build.py             # The Build lens: pillar, lens moves and the Build view
+    ├── lib_build_data.py        # Build exercises, projects and routes
+    ├── lib_build_sources.py     # From-scratch books, courses and guides for the Build lens
+    ├── lib_hours.py             # Hours to finish: conventions and rules for unmeasured items
+    ├── hours_research.json      # Researched lengths (pages, lecture hours, platform durations)
+    ├── pioneer_photos.json      # Portrait manifest
+    └── book_covers.json         # Cover manifest
 ```
-
----
-
-## Contributing
-
-Contributions are welcome! If you spot a broken link, missing foundational paper, or high-signal free resource:
-
-1. Fork the repo and edit the relevant module in `src/`.
-2. Run `python3 src/build_map.py` to regenerate `index.html` and `RESOURCE-MAP.md` and confirm all validations pass.
-3. Open a Pull Request describing what you added or updated.
 
 ## License
 

@@ -185,6 +185,7 @@ curl -s -X POST localhost:1337/session/$SID/check -H 'content-type: application/
     "line": 4, "col": 2,
     "hint": "`omega` reasons about linear integer arithmetic only — every other subterm is an opaque variable to it, which is why the counterexample it prints mentions terms you expected to have been reduced away.\nLook at the `where` block in the error: if the same value appears under two different names (typically an unreduced projection such as `(a, b).2` alongside the `b` it should have become), omega cannot know they are equal. Reduce it before calling omega — `simp` the projection away, rewrite with the lemma that states the equality, or prove the arithmetic fact as a standalone `have` over the already-reduced form and close the goal with `simpa using` it.\nAdding more hypotheses to omega will not help while the terms remain opaque."
   }],
+  "proved": [],
   "remaining": ["Ring.in_range"],
   "complete": false
 }
@@ -206,7 +207,7 @@ theorem Ring.in_range.holds : Ring.in_range := by
 ```
 
 ```json
-{ "verified": ["Ring.in_range"], "recovered": [], "failed": [], "remaining": [], "complete": true }
+{ "verified": ["Ring.in_range"], "recovered": [], "failed": [], "proved": [], "remaining": [], "complete": true }
 ```
 
 This check took 0.67 s. The spec and the proof use core Lean only, so Lean loaded no Mathlib.
@@ -274,7 +275,7 @@ GET  /guide/formalize            how to state a property in Lean, and how to che
 GET  /guide/tactics              the proof failures that come up most, and how to avoid them
 GET  /guide/machines             how to specify a state machine, its invariants and its liveness
 POST /session/{id}/check         {"proofs": {"<id>": "<lean>"}} or {"proof_files": {"<id>": "<path>"}}
-     → {verified, recovered, failed, remaining, complete}
+     → {verified, recovered, failed, proved, remaining, complete}
      fix the failures, send only those ids again, repeat
 POST /session/{id}/compare       {"answers": {"<function>": [...]}}
      → {matched, differed}
@@ -599,7 +600,7 @@ hour.
 
 The learner runs as a native program. formal compiles the spec and the learner with the C
 compiler that Lean ships, so there is nothing to install. The program runs where Lean runs:
-in the sandbox, or outside it on a machine without bubblewrap, macOS included. When a spec
+in the sandbox, or outside it on a Linux machine without bubblewrap. When a spec
 does not compile, formal runs the learner in Lean's interpreter, which is slower. The program
 only guesses clauses. Lean still proves each clause that formal uses.
 
@@ -776,10 +777,20 @@ checked. formal closes both gaps:
 
   Code that runs in the first Lean can print any verdict, but it cannot make the second
   Lean accept a false proof. A proof without a spec gives the second Lean no statement to
-  compare. For such a proof, the second Lean replays the declarations that the first check
-  reports, and reads their axioms. Code in the first Lean can leave a declaration out of that
-  report, so without a spec the second check does not stop such code. A warm Lean, apart from the one that checks proofs, does the second check
-  of a Mathlib proof in about 0.15 s. Cold, it takes about as long as the first check.
+  compare, and reading the statements from the proof's own text would run its code there.
+  So for such a proof the second Lean replays the declarations that the first check reports,
+  reads their axioms, and returns each theorem it confirmed with its statement as the kernel
+  holds it. The check answer lists them under `proved`. Each theorem that the submitted text
+  declares must be among them, or the check fails.
+
+  A printed statement pins what it says only when it names nothing the proof defines: `2 + 2`
+  prints the same whether `+` is Lean's or an instance the proof declares. So each entry lists
+  under `uses` the proof's own constants that its statement names. An empty `uses` means the
+  statement rests on Lean and the imported libraries alone. Otherwise read those definitions
+  too, because a statement means what they say.
+
+  A warm Lean, apart from the one that checks proofs, does the second check of a Mathlib proof
+  in about 0.15 s. Cold, it takes about as long as the first check.
 
 The audit takes imported Mathlib declarations as built, the same trust Lean extends to
 them. formal compiles the audit once for each version of formal and of Lean, which takes about
@@ -825,9 +836,10 @@ is not the property you meant.
   satisfy the stated assumptions. It does not replace integration or end-to-end tests.
 - **The refused words are a list.** Lean and Mathlib can be extended in many ways, and the
   list cannot name every one. Code that gets past the list runs in the first Lean, inside the
-  sandbox. The second check stops it from passing a false proof of a spec property. A proof
-  without a spec has no statement to compare, so there such code can change what a theorem
-  states, or declare nothing at all.
+  sandbox. The second check stops it from passing a false proof of a spec property. For a
+  proof without a spec, such code can change what a theorem states through a definition of its
+  own, so read `proved` in the check answer and the definitions each statement `uses`. An
+  `example` declares no name, so nothing reports it.
 - **Complex proofs can time out.** Raise `LEAN_TIMEOUT` if they do.
 - **Mathlib is large.** Its prebuilt oleans take several GB and a few minutes, once,
   during `formal setup --mathlib`.
@@ -867,7 +879,7 @@ reads.
 | `FORMAL_PORT` | Port the server listens on (default `1337`) |
 | `SESSION_TTL_MINUTES` | How long an idle session lives (default `60`) |
 | `LEAN_TIMEOUT` | Seconds before a Lean check times out (default `120`) |
-| `FORMAL_SANDBOX` | `auto` (default), `bwrap` to require bubblewrap, or `off` |
+| `FORMAL_SANDBOX` | `auto` (default), `bwrap` or `sandbox-exec` to require the sandbox, or `off` |
 | `FORMAL_WARM` | How many Lean processes keep Mathlib loaded: `on` or unset for one, a number for more, `off` for none |
 | `ELAN_HOME` | Where the Lean toolchain lives (default `~/.elan`) |
 | `FORMAL_HOME` | The root for everything below (default: the clone, or `~/.local/share/formal`) |
@@ -954,7 +966,7 @@ formal logs it and the result stays the same.
 
 formal refuses proofs that can run code, but Lean itself remains a program that runs
 input written by a model. So formal also runs Lean inside
-[bubblewrap](https://github.com/containers/bubblewrap):
+[bubblewrap](https://github.com/containers/bubblewrap) on Linux:
 
 - **No network,** so a proof cannot send out anything it reads.
 - **No home directory.** A temporary file system hides it, so `~/.claude`, `~/.ssh` and
@@ -969,9 +981,17 @@ Without it, Lean runs outside a sandbox and formal warns once per run.
 `FORMAL_SANDBOX=bwrap` makes a missing bubblewrap an error, and `off` turns the sandbox
 off without a warning. `formal status` shows which one applies.
 
-bubblewrap exists only on Linux. On macOS, Lean and the native learner always run outside a
-sandbox, formal warns once per run, and `FORMAL_SANDBOX=bwrap` refuses to start Lean. Do not let an
-untrusted agent send proofs to formal on macOS.
+On macOS, formal runs Lean inside `sandbox-exec`, which macOS ships. Its profile keeps the
+same rules:
+
+- **No network,** and no socket of the machine.
+- **No system services** reachable through Mach lookups.
+- **No home directory,** and no temporary folder of the machine.
+- **No other process,** to signal or to read, and no shared memory.
+- **No writable directory,** except the fresh folder of a native build.
+
+Apple marks `sandbox-exec` as deprecated, but macOS still ships it.
+`FORMAL_SANDBOX=bwrap` and `FORMAL_SANDBOX=sandbox-exec` both require the sandbox.
 
 The sandbox costs nothing measurable: 3.19 s with it and 3.31 s without, for a cold proof
 that imports Mathlib.
@@ -997,7 +1017,7 @@ none, so `cargo test` is quick without Lean and thorough with it. They need Math
 cargo test -p formal-lean --test lean          # a true theorem, a false one, a hole, a batch
 cargo test -p formal-lean --test audit         # the false theorems Lean accepts and formal must not
 cargo test -p formal-lean --test warm          # a warm Lean gives the verdict a cold one gives
-cargo test -p formal-lean --test confinement   # bubblewrap confines what it claims to
+cargo test -p formal-lean --test confinement   # the sandbox confines what it claims to
 cargo test -p formal-lean --test guide_lemmas  # every lemma the guide names still exists
 ```
 

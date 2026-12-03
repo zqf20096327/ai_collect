@@ -269,6 +269,7 @@ vectors = client.embeddings.create(model="minilm-l6-v2", input=["hello", "world"
 | `/v1/completions` | OpenAI | continues raw text |
 | `/v1/embeddings` | OpenAI | embeddings, as floats or base64 |
 | `/v1/audio/transcriptions`, `/v1/audio/translations` | OpenAI | speech to text, and to English; JSON, text, SRT or WebVTT |
+| `/v1/audio/live` | Kjarni | live speech to text over a WebSocket: audio in, each word out as it is heard |
 | `/v1/models` | OpenAI | every model Kjarni has, and which endpoint each serves |
 | `/v1/rerank` | Cohere and Jina | orders documents by relevance to a query |
 | `/v1/classify` | Kjarni | sentiment, emotion and other labels, or zero-shot with `"labels"` you choose |
@@ -501,7 +502,7 @@ Referenced by short name; the underlying HuggingFace model is listed for searcha
 | Speech-to-text | `whisper-large-v3` | `openai/whisper-large-v3` | 3.1 GB |
 | Speech-to-text (30 languages) | `qwen3-asr-0.6b` | `Qwen/Qwen3-ASR-0.6B-hf` | 1.6 GB |
 | Speech-to-text (30 languages) | `qwen3-asr-1.7b` | `Qwen/Qwen3-ASR-1.7B-hf` | 4.1 GB |
-| Speech-to-text (English, French), streaming | `kyutai-stt-1b-en-fr` | `kyutai/stt-1b-en_fr` | 2.4 GB |
+| Speech-to-text (English, French), streaming; live from the microphone with `kjarni listen` | `kyutai-stt-1b-en-fr` | `kyutai/stt-1b-en_fr` | 2.4 GB |
 | Summarization | `distilbart-cnn` | `sshleifer/distilbart-cnn-12-6` \* | 306 MB |
 | Summarization | `bart-large-cnn` | `facebook/bart-large-cnn` | 406 MB |
 | Translation (English to German) | `opus-mt-en-de` | `Helsinki-NLP/opus-mt-en-de` \* | 285 MB |

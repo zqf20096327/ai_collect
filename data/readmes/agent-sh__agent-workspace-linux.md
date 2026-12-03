@@ -56,23 +56,21 @@ sudo apt install xvfb openbox xdotool xauth x11-utils imagemagick xclip \
 
 Other backends need [their own packages](#backend-packages).
 
-**2. The binary.** Pick one:
+**2. The binary.** npm still serves 0.6.4. Until npm publishing is fixed, use the prebuilt 0.6.6 binary from [GitHub Releases](https://github.com/agent-sh/agent-workspace-linux/releases/latest) or build the tagged source.
 
 ```bash
-# From a clone: builds into ~/.local/bin/ and installs the bundled skill (safe to rerun)
-./install.sh
+# Install the binary and bundled skill from the release source
+git clone --branch v0.6.6 --depth 1 https://github.com/agent-sh/agent-workspace-linux
+(cd agent-workspace-linux && ./install.sh)
 
-# npm: downloads the prebuilt binary from the matching release and checks its sha256
-npm install -g @agent-sh/agent-workspace-linux
-
-# cargo: builds from git and installs only the binary (add --tag v0.6.3 to pin)
-cargo install --git https://github.com/agent-sh/agent-workspace-linux
+# Or install just the binary with Cargo
+cargo install --locked --root "$HOME/.local" --git https://github.com/agent-sh/agent-workspace-linux --tag v0.6.6 agent-workspace-linux
 ```
 
 Prebuilt `x86_64` and `aarch64` binaries with `.sha256` sidecars are on [GitHub Releases](https://github.com/agent-sh/agent-workspace-linux/releases/latest). Verify with `sha256sum -c`, `chmod +x`, and put the binary on your `PATH`.
 Starting with v0.6.5, both binaries are built on Ubuntu 24.04 (glibc 2.39) and tested on Debian 13.
 
-**3. Register the MCP server.** For hosts that read `.mcp.json`:
+**3. Register the MCP server.** Run `command -v agent-workspace-linux` and use its absolute path as `command` in your host’s `.mcp.json`. For example:
 
 ```json
 {
@@ -146,7 +144,7 @@ The selected runtime supplies system programs and libraries. Your home directory
 | **X11** (default) | `x11` | Xvfb + Openbox | 1 | none |
 | **i3** | `i3` | Xvfb + i3 | 1 | none |
 | **KWin** | `kwin` | KWin 6.6+ virtual Wayland compositor | fractional | render node |
-| **GNOME** | `gnome` | GNOME 46 in a prepared runtime, or host Shell 50/51 + Mutter | fractional | none |
+| **GNOME** | `gnome` | GNOME 46 in a prepared runtime, or host Shell 48 through 51 with Mutter | fractional | optional render node on host, software in prepared runtime |
 | **Hyprland** | `hyprland` | Hyprland 0.53 on a private KWin renderer | fractional | render node |
 | **COSMIC** | `cosmic` | `cosmic-comp` under a headless Weston parent | fractional | none |
 
@@ -212,7 +210,7 @@ KWin runs as a native Wayland virtual compositor, with no Xvfb underneath. Each 
 
 <br>
 
-GNOME Shell and Mutter run with a private headless output and software rendering, with no GPU or parent compositor.
+GNOME Shell and Mutter run on a private headless output. Host Shell 48 through 51 can use an accessible DRM render node and use software rendering without one. The prepared GNOME 46 runtime uses software rendering. On distributions that use Glycin for PNG encoding, bubblewrap needs permission to create a user namespace for screenshots.
 
 ```bash
 agent-workspace-linux workspace start --ack-hidden-workspace \
@@ -220,7 +218,7 @@ agent-workspace-linux workspace start --ack-hidden-workspace \
 ```
 
 - **Scale.** Mutter validates scale against the physical output mode: 1200x900 supports 150%, 960x720 does not. Unsupported combinations fail at startup. GTK clients may use a larger integer buffer scale on fractional outputs.
-- **Text input.** Native Unicode text needs a focused Wayland text-input field. A request that cannot be typed in full is rejected before any key is sent. Legacy editable fields (GTK, Qt, Chromium, Firefox, Electron) use the private accessibility bus, with client PID, focus, caret, selection and text readback checks. Unsupported legacy fields return an error rather than drop characters.
+- **Text input.** Native Unicode text needs a focused Wayland text-input field. A request that cannot be typed in full is rejected before any key is sent. Legacy editable fields (GTK, Qt, Chromium, Firefox, Electron) use the private accessibility bus, with client PID, focus, caret, selection and text readback checks. Older GTK fields also use a native GTK character commit to place the caret. This keeps the workspace clipboard intact. Unsupported legacy fields report an error.
 - **xterm.** Text goes through PRIMARY and xterm's Shift+Insert binding. A short-lived X client owns PRIMARY, serves the text once to that xterm only, then exits and leaves PRIMARY empty. CLIPBOARD is not touched.
 - **Screenshots.** Window screenshots paint the window offscreen and do not change focus or stacking.
 - **Locked-down shell.** The session has private session and accessibility buses and an empty system bus. A bundled Shell extension exposes fixed controls only to the workspace daemon. The overview, run dialog, settings launchers and unrelated extensions are disabled, and Shell Eval and extension installation are denied on its bus.
@@ -307,6 +305,8 @@ See [docs/permission-model.md](docs/permission-model.md) and [SECURITY.md](SECUR
 
 Managed terminal sessions end when their workspace stops, even after the terminal window has closed. Stale cleanup uses the saved launch and session identity. Verified terminal cleanup uses Linux pidfds; older kernels without `SO_PEERPIDFD` use `pidfd_open` with process, session and exact socket-argument checks. If ownership cannot be verified, stop and cleanup keep the runtime and report an error instead of signaling an unrelated process.
 
+An empty workspace stops itself. When nothing has been running in it for 30 minutes, the daemon ends and takes its display, window manager and session bus with it, so an abandoned `workspace start` does not hold memory for the rest of the day. A workspace with an app still running is never stopped this way, however idle that app is. That includes background jobs whose launcher has exited, detached managed terminals and minimized application windows. Set `AGENT_WORKSPACE_EMPTY_TIMEOUT_SECONDS` to a whole number of seconds to change the timeout. `0` keeps empty workspaces alive. An invalid value stops startup with an error.
+
 ## Core concepts
 
 | Concept | What it is |
@@ -348,7 +348,7 @@ Each native backend has a disposable Ubuntu 26.04 acceptance probe. Build the bi
 
 | Script | What it checks |
 |---|---|
-| `scripts/gnome_probe.sh` | Real GTK input at 100% and 150%, clipboard, window operations, physical screenshot sizes, MCP and viewer IPC, private-bus restrictions, managed terminal cleanup, native and XWayland apps. No host display, input device, system bus or GPU. Override `GNOME_PROBE_BIN` and `GNOME_PROBE_ARTIFACT_DIR`. |
+| `scripts/gnome_probe.sh` | Real GTK input at 100% and 150%, clipboard, window operations, physical screenshot sizes, MCP and viewer IPC, private-bus restrictions, managed terminal cleanup, native and XWayland apps. Verifies Mutter's renderer with software by default. Set `GNOME_PROBE_RENDER_NODE` to one device for hardware acceleration. `GNOME_PROBE_BASE_IMAGE` selects the distribution, and `GNOME_PROBE_BIN` and `GNOME_PROBE_ARTIFACT_DIR` select the binary and output directory. |
 | `scripts/kwin_probe.sh` | Actual 100% and 150% scaling, native Qt input and capture, GTK/Qt button presses, releases and activation through CLI/MCP, drag and wheel delivery, MCP startup, viewer frames, denied desktop-service activation, a managed terminal. One DRM render node, no host display, input device or session runtime. |
 | `scripts/kwin_cul_probe.sh` | computer-use-linux against the same KWin desktop: AT-SPI activation, global logical-coordinate clicks and client-local element fallback on a Qt window at 150%. Set `KWIN_PROBE_BIN` and `COMPUTER_USE_LINUX_BIN`. |
 | `scripts/hyprland_probe.sh` | See [the Hyprland guide](docs/hyprland.md). |

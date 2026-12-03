@@ -37,20 +37,25 @@ The application is distributed through GitHub Releases.
 OpenCode runs directly. Antigravity, Claude, Codex, Gemini CLI, Qwen Code,
 Kimi Code, GitHub Copilot, Goose, Cursor, Kiro, and Mistral Vibe run as
 host-side ACP harnesses. On the computer that has one or more of those CLIs
-installed, run the installer once:
+installed, start the bridge:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tecnicalbot/mobile-agent/main/tools/install.sh | sh
-mabridge
+npx mabridge
 ```
 
-The installer adds a portable Node.js when needed. `mabridge` starts every
-installed bridge on your LAN and prints a five-minute pairing QR. In the app,
-open **Settings → Harnesses** and scan the QR. One scan configures every
-harness; the stable bridge token is created once and reused across restarts.
-The bridges keep running in the foreground until you press Ctrl+C.
+`npx` fetches the bridge; no install step is required. With no flags it starts
+every installed harness on your LAN and prints a five-minute pairing QR. If
+OpenCode is installed, the bridge runs its own `opencode pair` flow and folds
+that one-time code into the same QR, so OpenCode needs no separate scan. In the
+app, open **Settings → Harnesses** and scan the QR. One scan configures every
+harness; the stable bridge token is created once and reused across restarts. A
+short **Pairing link** is printed under the QR for devices without a camera. The
+bridges keep running in the foreground until you press Ctrl+C.
 
-Use `mabridge --no-pair` to print the URLs and token instead, or see the
+Use `npx mabridge --no-pair` to print the URLs and token instead, or
+`npx mabridge --remote` to expose the bridges through a Cloudflare HTTPS tunnel
+when your phone is not on the same network. A tunnel URL is public, but every
+request still requires the bridge token. See the
 [ACP bridge guide](tools/acp-bridge/README.md) for every harness, flags, manual
 setup, and security details. The
 [Antigravity](tools/antigravity-bridge/README.md) and

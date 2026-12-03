@@ -7,7 +7,9 @@ A web search and page-reading skill for coding agents. It drives a real Chrome o
 ./web.sh read https://vitest.dev/guide/mocking
 ```
 
-Searches go through Brave, which links results directly where Google and Bing route every link through a tracking redirect. The browser runs minimized on a profile of its own, which is what keeps bot checks rare. When a check does appear, the window comes up for you to solve it once, and the same search then finishes. `read` loads the page in that browser and turns it into markdown with [defuddle](https://github.com/kepano/defuddle), which runs inside the page. Its browser bundle is vendored in `vendor/` (see [Updating defuddle](#updating-defuddle)).
+- **`search`** asks DuckDuckGo's HTML page first, because its links carry each result's real address. If it returns fewer than 3 results, Brave fills in. Google and Bing aren't used: they route every link through a tracking redirect, and since November 2026 Brave does the same for most of its ranked results, which is why it comes second.
+- **`read`** loads the page in the same browser and turns it into markdown with [defuddle](https://github.com/kepano/defuddle), which runs inside the page. Its browser bundle is vendored in `vendor/` (see [Updating defuddle](#updating-defuddle)).
+- **Bot checks** stay rare because the browser runs minimized on a profile of its own. If one appears and the other engine can't answer either, the window comes up for you to solve it once, and the same search then finishes.
 
 macOS first. Linux should work, but it's untested, and the Chrome window is visible there. Windows isn't supported yet.
 
@@ -47,7 +49,7 @@ WEB_SEARCH_RUNTIME=python claude   # or for one session (pi, opencode, ...)
 
 Restart the agent after changing it. If your agent isn't started from a terminal (a desktop app or IDE extension), set it in the agent's own settings instead, for example `env` in Claude Code's `settings.json`.
 
-Both give the same output and share the same Chrome profile, so switching doesn't bring back bot checks you've already solved. They also run the same code inside the page (`shared/extract.js` and `vendor/defuddle.js`).
+Both give the same output and share the same Chrome profile, so switching doesn't bring back bot checks you've already solved. They also run the same code inside the page: `shared/extract.js` and `vendor/defuddle.js` are sent to Chrome and run there, so the Python version doesn't need Node.
 
 ## Using it
 
@@ -67,7 +69,7 @@ Then check that `read` still works. A major version could change defuddle's API,
 
 ## Status and bugs
 
-This is new, and so far it's been tested on one machine: macOS with Chrome. It drives a real browser and reads a live search page, so it can break when Chrome, macOS or Brave change. If something doesn't work, [open an issue](https://github.com/alexwkleung/web-search-skill/issues) and include:
+This is new, and so far it's been tested on one machine: macOS with Chrome. It drives a real browser and reads a live search page, so it can break when Chrome, macOS, DuckDuckGo or Brave change. DuckDuckGo's own bot check hasn't been seen yet (150 searches from a fresh profile, none challenged), so how it behaves after a solve is untested. If something doesn't work, [open an issue](https://github.com/alexwkleung/web-search-skill/issues) and include:
 
 - your OS and Chrome (or Chromium) version, and your Node version (or Python version, if you used `python/web.py`)
 - the command you ran, its output and its exit code
@@ -82,3 +84,7 @@ It's maintained on a best-effort basis, so replies and fixes may take a while.
 If this is useful to you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/U6U21EB7NZ). It came out of [Reika](https://github.com/alexwkleung/reika), a coding agent designed for small local models.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/U6U21EB7NZ)
+
+## License
+
+Apache-2.0, see [`LICENSE`](LICENSE). The vendored defuddle bundle in `vendor/` is MIT, see [`vendor/defuddle.LICENSE`](vendor/defuddle.LICENSE).

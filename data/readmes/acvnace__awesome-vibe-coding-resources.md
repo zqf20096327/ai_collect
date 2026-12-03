@@ -223,6 +223,7 @@ Add resources that help people build, test, or ship software with AI. Use the re
 - [Scalekit](https://github.com/scalekit-inc/authstack/) - Agent skills and plugin for Claude Code, Codex, Cursor and GitHub Copilot (`npx @scalekit-inc/cli setup`) that add Scalekit, an AI agent integrations platform and MCP gateway, to the app you're building, so its agents call tools through each user's connected accounts. Requires a Scalekit account; free tier available.
 - [LogBrew](https://github.com/LogBrewCo/skills) - MIT-licensed agent skills and plugins with a hosted MCP server for adding error tracking, investigating production errors with related logs and traces, and comparing deployments. Requires a LogBrew account. Free plan available.
 - [Klar](https://github.com/klar-run/klar) - MIT-licensed Claude Code plugin and local MCP server (`klar-mcp`) that let coding agents add React chart components in plain SVG and example dashboards to an app; the charts also install with npm or the shadcn CLI.
+- [Importly](https://www.importly.io/docs/integrations/mcp) - Hosted MCP server that gives coding agents integration examples and tools to test media imports, transcripts, and metadata from supported sites.
 
 ## Command Line Tools
 
@@ -338,6 +339,7 @@ AI-generated apps often ship with exposed secrets, open databases, or missing se
 - [AI Apps That Work security checklist](https://aiappsthatwork.com/tools/vibe-coding-security-checklist) - Free in-browser checklist of 20 checks for apps built with Lovable, Bolt, Cursor or v0, in five groups: who can read your data, keys and secrets, requests that check who's asking, abuse and surprise bills, and AI features. Each check has a prompt to paste into your coding agent. No sign-up; ticks are saved only in your browser.
 - [vetkit](https://vetkit.dev/en/check/) - Free check of a public GitHub repo with no sign-in. Reads the latest commit and counts secret keys behind `VITE_` or `NEXT_PUBLIC_` variables, Supabase tables without RLS, policies that let a user change their own role, committed secrets and vulnerable dependencies. Shows counts only; sign in to see the file, line and a suggested fix. Also runs from an MCP server and a VS Code extension.
 - [agentwhy](https://github.com/karolkozer/agentwhy) - Apache-2.0 local CLI (`npx @agentwhy/cli`) that refuses an AI coding agent's obvious reads of `.env` files and keys, and reads the session records Claude Code, Codex and GitHub Copilot keep to show which private file the agent reached, why, and which key to change. Not a sandbox.
+- [DevLab MCP Scanner](https://github.com/devlab-group/mcp-scanner) - Apache-2.0 CLI that scans MCP server source and packages for unsafe data flows, checks remote servers for authentication, and reports findings and coverage gaps in SARIF for CI.
 
 ## Documentation for AI Coding
 
@@ -348,6 +350,7 @@ AI-generated apps often ship with exposed secrets, open databases, or missing se
 - [CodeGuide](https://www.codeguide.dev/) - Creates detailed Documentation for your AI Coding Projects.
 - [LegacyDoc AI](https://www.romanticode.com/legacydoc-ai/) - VS Code extension that generates documentation, architecture maps, and AI-ready context packs for vibe-coded codebases.
 - [ContextStream](https://contextstream.io) - Shared project context for Cursor, Claude Code, Codex, Grok. Remote MCP: https://mcp.contextstream.io/mcp. Intelligence isn’t the bottleneck. Context is.
+- [Where the Tokens Actually Go](https://mm7382.github.io/pec-ai-agent-training/journal-where-the-tokens-go.html) - Case study of an 82k-token Claude Code context window (messages vs. tool, skill and memory overhead), with a separate breakdown of token usage across three attempts at one feature.
 - [AgentKit Drawer Guides](https://agentkitdrawer.com/guides/) - Free guides and copy-paste AGENTS.md, CLAUDE.md and Cursor rules for the holes AI agents leave open: Supabase RLS, Stripe webhooks, Claude Code hooks; the Starter AGENTS.md is a free download.
 - [AGENTS.md Generator](https://agentkitco.com/tools/agents-md-generator/) - Free in-browser tool that writes AGENTS.md plus matching CLAUDE.md, Cursor rule and Copilot instructions files for your stack.
 - [Codex First Task Prompt Generator](https://ronnie2025.github.io/ai-agent-workbench-starter-pack/codex-first-task-prompt-generator.html) - Free browser tool for turning a vague Codex CLI project goal into a scoped first-task prompt with file boundaries, constraints, and acceptance checks.
@@ -406,6 +409,7 @@ AI-generated apps often ship with exposed secrets, open databases, or missing se
 - [Mode VC LLM Inference Cost Calculator](https://modevc.com/tools/llm-inference-calculator) - Free browser calculator comparing monthly spend, gross margin, prompt caching, and hybrid routing across Claude, GPT, Gemini, DeepSeek, and Grok with no signup.
 - [ReUI](https://reui.io/docs) - shadcn registry with free UI components and examples. Its hosted MCP server helps coding agents find components, inspect their APIs, and get installation commands. MCP requires a ReUI account and has a daily limit on the free tier. Premium blocks, icons, and templates require a paid license.
 - [Self-Hosted Orbi Guide](https://orbi.build/guides/self-hosted-coding-agent/) - Guide to running the open-source Orbi coding agent with GitHub Issues. Covers machine and model setup, scheduled runs, and how self-hosting compares with Orbi Cloud on maintenance, cost, and usage limits.
+- [nihongo-ui-lite](https://github.com/nihongo-ui/nihongo-ui-lite) - Free, MIT-licensed DESIGN-ja-lite.md rule file for Claude Code, Cursor and v0 that sets Japanese fonts, line-height, line length and kinsoku line-breaking, plus a Playwright checker that counts broken headings, tight line-height, small text and kinsoku violations at 375px and 1280px.
 
 ## News and Social Media
 
@@ -420,9 +424,4 @@ AI-generated apps often ship with exposed secrets, open databases, or missing se
 - [The "vibe coding" mind virus explained… by Fireship - YouTube](https://www.youtube.com/watch?v=Tw18-4U7mts)
 - [Not all AI-assisted programming is vibe coding (but vibe coding rocks)](https://simonwillison.net/2025/Mar/19/vibe-coding/)
 - [bolt.new on X - "Introducing Figma to Bolt Go from Figma to pixel-perfect full stack app - X](https://x.com/boltdotnew/status/1900197121829331158)
-- [Will the future of software development run on vibes? - Ars Technica](https://arstechnica.com/ai/2025/03/is-vibe-coding-with-ai-gnarly-or-reckless-maybe-some-of-both/)
-- [Vibe Coding - Where Everyone Can ‘Speak’ Computer Programming - The New Stack](https://thenewstack.io/vibe-coding-where-everyone-can-speak-computer-programming/)
-- [A.I. and Vibecoding Helped Me to Create My Own Software - The New York Times](https://www.nytimes.com/2025/02/27/technology/personaltech/vibecoding-ai-software-programming.html)
-- [/r/vibecoding](https://www.reddit.com/r/vibecoding/)
-- [VibeHacker](https://vibehacker.com) - Product discovery community for AI builders and vibe coders: directory, reviews, discussions, and launches.
-- [BuiltByVibe](https://builtbyvibe.dev) - Community showcase and discovery directory for software built with AI coding tools.
+- [Will the future of so

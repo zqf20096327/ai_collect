@@ -37,16 +37,24 @@ Pi-Remote attaches to a running [pi](https://github.com/earendil-works/pi) sessi
 
 > **Relationship to pi**: Pi-Remote is a companion tool built for [pi](https://github.com/earendil-works/pi), Earendil's terminal coding agent, using pi's official extension API. It is not a fork, variant, or replacement of pi — pi continues running in your local terminal while Pi-Remote adds a remote mirror and control surface.
 
+> [!NOTE]
+> **Project Status Notice**: Pi-Remote is under active, rapid development and **still has many design flaws, rough edges, and potential bugs** across its architecture, UI/UX, and multi-platform behavior. Everyone is warmly welcome to test it out, report issues via [Issues](https://github.com/Xpropel/Pi-Remote/issues), and submit Pull Requests to help optimize and improve it together!
+
 <p align="center">
-  <img src="assets/readme/design-single.png" alt="Pi-Remote UI preview" width="100%">
+  <img src="assets/readme/design-single.png" alt="Pi-Remote Desktop & Mobile UI preview" width="100%">
 </p>
-<p align="center"><sub>Desktop workspace on the left, mobile interface on the right.</sub></p>
+<p align="center"><sub>Three-pane desktop workspace with inline diffs, clickable file links, and adaptive light/dark themes on the left; real-time mobile companion on the right.</sub></p>
 
 ---
 
 ## Mobile Apps (Android & iOS)
 
 Pi-Remote now ships with **native Android and iOS Capacitor apps** alongside the responsive Web UI — bringing live task status right to your phone's Dynamic Island, Lock Screen, and status bar.
+
+<p align="center">
+  <img src="assets/readme/mobile-showcase.png" alt="Pi-Remote Mobile Apps — Live Diffs, Multi-Host Control, and Cloud Speech-to-Text" width="100%">
+</p>
+<p align="center"><sub>Mobile companion views: live code diffs &amp; file viewer, multi-host &amp; remote controller hub, and unified Cloud Speech-to-Text providers.</sub></p>
 
 ### Android App (`android/`)
 
@@ -97,7 +105,8 @@ npm run build:ios
 - **Remote File Viewer with 5-Minute Ephemeral Cache** — Click Markdown links (`[label](path)`, `file:///...#L10-L20`), inline code paths with line ranges (`bridge.ts:160-170`), or bare file path mentions in model replies — including in archived / unloaded sessions:
   - Line-range jump & highlight, Markdown Preview / Source toggle, animated file loading view, and one-click manual refresh.
   - **Zero persistent file storage on the relay**: small referenced files (≤ 512 KB) are pre-uploaded asynchronously to a pure in-memory 5-minute TTL cache on the relay (never written to disk, automatically invalidated after `write`/`edit`, and disabled for E2EE rooms). Once expired (> 5 min), clicking immediately pulls the latest version from your machine (up to 5 MB).
-- **Smart Session & Model Defaults** — Existing sessions automatically resume with their last-used model and thinking level; new sessions use your configured default model. Manage providers, discover models from the host, and switch models/thinking levels remotely.
+- **Smart Session, Model Picker & Official Context Presets** — Existing sessions automatically resume with their last-used model and thinking level; new sessions use your configured default model. Cursor-style model picker shows context window + thinking level (`1M Max`, `128K High`, `Fast`) with hover-only descriptions and an inline Edit panel (`Context`, `Effort`, `Options`); Settings › Models offers official catalog/family context-window & max-output presets.
+- **Unified Cloud Speech-to-Text (STT) & Push-to-Talk** — Relay exposes `/api/stt/{config,test,transcribe}` (supporting binary WAV, JSON base64, and multipart upload) with `0600` masked key storage and pure in-memory audio forwarding. Built-in support for **Alibaba Cloud DashScope** (`qwen3.8-omni-flash`, `qwen3-asr-flash`), **DeepSeek ASR** (`/tools/asr`), and user-defined custom providers (`openai_whisper`, `dashscope_chat_audio`, `deepseek_asr`) managed in Settings › General › Voice Input, paired with universal 16kHz PCM WAV push-to-talk across Web, iOS, and Android.
 - **Multi-Device, Remote Controllers & QR Join** — Connect Windows, macOS, and Linux machines to one relay simultaneously. Settings › Devices is organized into two halves: **Pi Hosts** on top (`Add Device` pairing) and **Remote Control Devices** below (live online Web / Phone / Tablet controller counts and roster), with an **Add Control Device** QR share panel (one-scan join link, native App deep link, URL-only mode, copy link, and PNG export; automatically detects configured `PI_REMOTE_PUBLIC_URL`, live `--tunnel` random domains, and LAN IPs). You can also run completely serverless via `setup --local` or `npm run relay:tunnel`.
 - **Interactive Shell & Scheduled Tasks** — Built-in interactive PTY shell (including E2EE shell support), remote bash, session tree / fork / clone / compact, inbox notifications, and scheduled messages.
 - **6 Languages & Adaptive Themes** — Simplified Chinese, English, Japanese, Korean, French, and Spanish, with light / dark / system themes across desktop, tablet, and mobile.

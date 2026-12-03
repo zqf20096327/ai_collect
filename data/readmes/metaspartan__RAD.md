@@ -15,17 +15,23 @@
 
 | Platform | Workload | RAD Speed |
 | --- | --- | ---: |
-| **Apple M5 Max** | Inkling-2-Mini (DFlash 2 / `B=8` / `B=16` / Hybrid `B=16`) | **`302.3`** / **`1,292`** / **`1,646`** / **`2,740 tok/s`** (`5,275` `pp2048`) |
+| **Apple M5 Max** | Inkling-2-Mini (DFlash 2 / `B=8` / `B=16` / Hybrid `B=16`) | **`302.3`** / **`1,292`** / **`1,646`** / **`3,608 tok/s`** (`5,335` 4K PP) |
 | **Apple M5 Max** | LFM3-1.7B (`B=1` / `B=16` Live SSE / `pp2048`) | **`327.6`** / **`1,810`** / **`17,701 tok/s`** |
 | **Apple M5 Max** | Ternary-Bonsai-1.7B / 2.5-27B (`B=1` -> `B=16` Live) | **`513 -> 1,030`** / **`61.3 -> 166.1 tok/s`** |
 | **Apple M5 Max** | FLUX.3 Klein 5.6B (`512` / `1K` / `2K` / `4K`, 4-step) | **`0.53 s`** / **`2.06 s`** / **`13.43 s`** / **`49.54 s`** (`1K` 16-step `7.57 s`) |
-| **Apple M5 Max / R9700** | MiniMax H3 & H3 Turbo (`dh=64` 3D VAE FlashAttn, 36 layers `seq=4096`) | **`0.149 s`** (`33.1 TFLOPS`) / **`0.298 s`** (`133x-267x` vs scalar) |
-| **AMD R9700** | Inkling-2-Mini (DFlash 2 / `B=8` SSE / Hybrid `B=16` / `pp2048`) | **`302.2`** / **`340.9`** (`129.5 ms` TTFT) / **`4,104`** / **`4,435 tok/s`** |
-| **AMD R9700** | FLUX.3 Klein 5.6B (`512` / `1K` / `2K`, 4-step W8A8 WMMA + CHW VAE) | **`0.77 s`** / **`3.35 s`** / **`23.42 s`** |
+| **Apple M5 Max / R9700 / Spark** | MiniMax H3 & H3 Turbo (`dh=64` 3D VAE FlashAttn v2 + INT8 Q8_0) | **`0.149 s`** / **`0.135 s`** (`36.7 TFLOPS`, `cos=0.9999`) / **`0.097 s`** (`50.9 TFLOPS`, `409x`) |
+| **AMD R9700** | Inkling-2-Mini (DFlash 2 / `B=16` DFlash 2 / `B=32` No-Spec / Hybrid `B=16`) | **`283.6`** (`108.5` GQA-3 tree prose) / **`1,508.4`** / **`1,731.7`** (**`+46.7%`**) / **`4,274.4 tok/s`** (`4,767` `pp2048`) |
+| **AMD R9700 / DGX Spark** | FLUX.3 Klein 5.6B (`512` / `1K`, 4-step L2-swizzled WMMA + fused AdaLN-Q8 + FA2 v2) | **`0.45 s`** / **`1.94-1.97 s`** (`2.41x` vs mflux, sub-2s 1K) \| **`0.85 s`** / **`3.68 s`** (`1.27x` vs mflux) |
+| **AMD R9700 / DGX Spark / M4 Pro** | Z-Image-Turbo (`Q8_0` / `Q4_0`, 8-step, **`30.71-31.88 dB` PSNR** vs Diffusers) | **`0.97 s`** / **`4.34 s`** (**`-16.7%`**, `1.55x` vs Diffusers) \| **`1.93 s`** / **`8.92 s`** \| **`15.85 s`** / **`76.95 s`** |
+| **AMD R9700 / DGX Spark / M4 Pro** | Qwen-Image-2.1-Turbo (`Q8_0`, 8-step, 64-ch RGBA VAE, Prefix KV + Fused AdaLN-Q8) | **`1.19 s`** (**`10.44x`**) / **`5.29 s`** (**`4.84x`** vs Diffusers) \| **`2.30 s`** / **`10.25 s`** \| **`20.01 s`** / **`95.58 s`** |
 | **AMD 8060S (Win11)** | LFM3-1.7B (`gfx1151` RDNA 3.5 WMMA) | **`117.4`** dec / **`2,462 tok/s`** PP (`29.5 ms` TTFT) |
-| **2x DGX Spark** | DeepSeek-V4.1-Flash-1017 EXL3 (`TP=2` RDMA, `B=1` / `B=8` / Hybrid) | **`80.1`** / **`108.1`** / **`269.5 tok/s`** (`33.4-99.1 ms` TTFT) |
+| **NVIDIA DGX Spark** | Qwen3.8-Flash-Next (`125B-A6B`, `qwen4exp`, 100% GPU HC + Stacked `Q4_0` MoE + CUDA Graph) | **`32.0 tok/s`** decode (**`+7.0%`** CUDA Graph) \| **`169.3 tok/s`** short PP (`165 ms`) \| 2-node HAT-PP ready |
+| **NVIDIA DGX Spark** | Qwen3.8-27B + **UBTree** + **TurboQuant** (`--kv-cache f16\|tq4\|tq3`, `3.46x-4.41x` KV compression) | **`63.9 tok/s`** (**`4.85x`** `f16`, `64/64` parity) \| **`60.6 tok/s`** `tq4` (`3.46x` KV, char-exact) \| **`584 tok/s`** `tq3` `pp2048` (`+13.8%`) \| **`100.6 ms`** TTFT |
+| **2x DGX Spark** | DeepSeek-V4.1-Flash-1017 EXL3 (`TP=2` RDMA + L2 Swizzle + RDMA L2 Prefetch) & **GLM-5.3-Flash** (`KDA+DSA`) | **`83.7`** / **`123.5`** / **`269.5 tok/s`** (`104.7` No-Spec `B=8`, `33.4-140.4 ms` TTFT) |
 
 See [docs/benchmarks.md](docs/benchmarks.md) for full cross-engine comparisons, scaling curves, and kernel breakdowns.
+
+![Image Generation Speed: RAD vs. Diffusers and mflux Across Hardware](assets/rad_image_gen_comparison.svg)
 
 ## Quickstart
 
@@ -35,12 +41,21 @@ Prebuilt binaries, `.deb` packages, and multi-arch Docker images (`linux/amd64` 
 # Build from source (Apple Silicon)
 bash kernels/metal/build.sh && cargo build --release
 
-# Serve an LLM or VLM (OpenAI & Anthropic APIs on :6733)
-./target/release/rad serve -m /path/to/model-or-gguf --port 6733
+# Ollama-style one-command auto-download & serve (see `rad list` and docs/models.md for all HuggingFace links)
+./target/release/rad list
+./target/release/rad serve z-image-turbo
+./target/release/rad serve qwen-image-2.1-turbo
+./target/release/rad serve inkling-2-mini
+./target/release/rad serve qwen3.8-27b
 
-# Generate images (FLUX.3 Klein) or videos (MiniMax H3 Turbo)
-./target/release/rad serve --image-model /path/to/flux3-klein --port 6733
-./target/release/rad video "A drone flight over snow-capped Alps" --video-model /path/to/minimax-h3-turbo --turbo --steps 4 -o out.mp4
+# Or serve any local GGUF / Safetensors path directly (OpenAI, Anthropic, fal.ai & ComfyUI APIs on :6733)
+# Optional TurboQuant KV cache compression: --kv-cache tq4 (3.46x KV) or --kv-cache tq3 (4.41x KV)
+./target/release/rad serve -m /path/to/Qwen3.8-27B-Q4_K_M.gguf --ubtree /path/to/Qwen3.8-27B-UBTree --kv-cache tq4 --port 6733
+
+# Generate or edit images (FLUX.3 Klein, FLUX.2, Z-Image-Turbo, Qwen-Image-2.1) or videos (MiniMax H3 Turbo)
+./target/release/rad imagine z-image-turbo "A neon sign reading Z IMAGE RAD" -o out.png
+./target/release/rad imagine qwen-image-2.1-turbo "A neon sign reading QWEN 2.1 RAD" -o out.png
+./target/release/rad video minimax-h3-turbo "A drone flight over snow-capped Alps" --turbo --steps 4 -o out.mp4
 
 # Optional multi-device cluster (OFF by default)
 ./target/release/rad cluster serve --cluster-port 6735

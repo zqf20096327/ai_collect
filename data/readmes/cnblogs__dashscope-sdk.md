@@ -109,11 +109,14 @@ var chatClient = dashScopeClient.AsChatClient(
 
 #### Telemetry
 
-The chat client and the embedding generator describe themselves to the M.E.AI telemetry and logging pipelines with a `ChatClientMetadata` / `EmbeddingGeneratorMetadata`: the provider name `dashscope`, the endpoint of the client, the default model and, for embeddings, the default dimensions. They are also returned by `GetService<ChatClientMetadata>()` / `GetService<EmbeddingGeneratorMetadata>()`. A pipeline built with `UseOpenTelemetry()` reports them as `gen_ai.provider.name`, `gen_ai.request.model`, `server.address` and `server.port` (plus `gen_ai.embeddings.dimension.count` for embeddings):
+The chat client, the embedding generator, the text-to-speech client, the speech-to-text client and the image generator describe themselves to the M.E.AI telemetry and logging pipelines with a `ChatClientMetadata` / `EmbeddingGeneratorMetadata` / `TextToSpeechClientMetadata` / `SpeechToTextClientMetadata` / `ImageGeneratorMetadata`: the provider name `dashscope`, the endpoint of the client, the default model and, for embeddings, the default dimensions. They are also returned by `GetService<ChatClientMetadata>()` / `GetService<EmbeddingGeneratorMetadata>()` / `GetService<TextToSpeechClientMetadata>()` / `GetService<SpeechToTextClientMetadata>()` / `GetService<ImageGeneratorMetadata>()`. A pipeline built with `UseOpenTelemetry()` reports them as `gen_ai.provider.name`, `gen_ai.request.model`, `server.address` and `server.port` (plus `gen_ai.embeddings.dimension.count` for embeddings):
 
 ```csharp
 var chatClient = client.AsChatClient("qwen-plus").AsBuilder().UseOpenTelemetry().Build();
 var generator = client.AsEmbeddingGenerator("text-embedding-v4", 1024).AsBuilder().UseOpenTelemetry().Build();
+var ttsClient = client.AsTextToSpeechClient("cosyvoice-v2").AsBuilder().UseOpenTelemetry().Build();
+var sttClient = client.AsSpeechToTextClient("paraformer-realtime-v2").AsBuilder().UseOpenTelemetry().Build();
+var imageGenerator = client.AsImageGenerator("qwen-image-3.0").AsBuilder().UseOpenTelemetry().Build();
 ```
 
 #### ToolCall
@@ -195,6 +198,123 @@ var response = await chatClient.GetResponseAsync(
 ```
 
 The service answers a request of any other model without the file, so the chat client throws a `NotSupportedException` for a `HostedFileContent` in a request that goes to the multimodal API. A PDF passed inline goes to the multimodal API instead, see [PDF understanding](#pdf-understanding); any other document passed inline (a `DataContent` or `UriContent` with anything but an image, a video, an audio or a PDF) throws a `NotSupportedException` on both endpoints: upload it first and pass its id as a `HostedFileContent`. All of them used to be dropped silently.
+
+#### Text to speech client
+
+`AsTextToSpeechClient()` returns an `ITextToSpeechClient` over the speech synthesizer websocket API (`CreateSpeechSynthesizerSocketSessionAsync`), which serves the cosyvoice models and the qwen-audio-tts models. The text-to-speech client of `Microsoft.Extensions.AI` is experimental as well, suppress the `MEAI001` diagnostic to use it:
+
+```csharp
+var ttsClient = dashScopeClient.AsTextToSpeechClient("cosyvoice-v2");
+
+// streaming: the audio arrives in DataContent chunks, the last update carries the usage
+await foreach (var update in ttsClient.GetStreamingAudioAsync(
+                   "博客园成立于2004年，代码改变世界。",
+                   new TextToSpeechOptions { VoiceId = "longxiaochun_v2", AudioFormat = "mp3", Speed = 1.1f }))
+{
+    foreach (var audio in update.Contents.OfType<DataContent>())
+    {
+        await stream.WriteAsync(audio.Data); // audio/mpeg, one update per audio frame of the service
+    }
+}
+
+// not streaming: the whole audio in one DataContent
+var response = await ttsClient.GetAudioAsync("欢迎来到博客园。", new TextToSpeechOptions { VoiceId = "longxiaochun_v2", AudioFormat = "wav" });
+```
+
+- Every call runs a synthesis of its own on a session rented from the socket pool, so a client can be shared and called concurrently. `TextToSpeechOptions.ModelId` overrides the model passed to `AsTextToSpeechClient()`.
+- `VoiceId` is required, the API has no default voice. `AudioFormat` is the format of the API (`pcm`, `wav`, `mp3` or `opus`; a media type such as `audio/mpeg` is accepted too) and names the media type of the audio. Without it the service picks the format, which is pcm today (the documentation names mp3), so the media type is read from the first bytes of the audio then. `Speed` and `Pitch` are multipliers around 1.0 like `rate` and `pitch` of the API, `Volume` is a multiplier from 0.0 (silent) to 1.0 (full volume) for the volume of the API (0 to 100), and `Language` is sent as the language hint with its primary subtag (`en-US` becomes `en`).
+- The settings the options don't expose (sample rate, bit rate, seed, instruction, word timestamps, SSML ...) go into a `SpeechSynthesizerParameters` returned by `RawRepresentationFactory` or passed as `AdditionalProperties["raw"]`. The members it leaves unset are filled from the options, and the instance is never edited in place.
+- The streaming updates are of the kind `AudioUpdating` with one `DataContent` each, the audio of one message of the service: an mp3 frame is 3360 bytes, a longer one (the 8000 bytes of a pcm frame for example) arrives in parts of at most 4096 bytes. They are followed by a `SessionClose` update that carries the usage: the characters of the task in `AdditionalCounts["Characters"]`, plus the token counts the qwen-audio-tts models report. A task the service fails (an unknown voice, a wrong format ...) throws a `DashScopeException`, so does a connection that breaks or an event the SDK can not read.
+- The Sambert models synthesize with another calling mode and are not served by the text-to-speech client, use the session API below for them.
+
+#### Speech to text client
+
+`AsSpeechToTextClient()` returns an `ISpeechToTextClient` over the real-time speech recognition websocket API (`CreateSpeechRecognitionSocketSessionAsync`), which serves the paraformer-realtime models, fun-asr-realtime and the qwen-audio-*-asr-flash models. The speech-to-text client of `Microsoft.Extensions.AI` is experimental as well, suppress the `MEAI001` diagnostic to use it:
+
+```csharp
+var sttClient = dashScopeClient.AsSpeechToTextClient("paraformer-realtime-v2");
+
+// streaming: the recognized sentences arrive while the audio is still being sent
+await using (var audio = File.OpenRead("speech.wav"))
+{
+    await foreach (var update in sttClient.GetStreamingTextAsync(audio, new SpeechToTextOptions { SpeechLanguage = "zh" }))
+    {
+        if (update.Kind == SpeechToTextResponseUpdateKind.TextUpdated)
+        {
+            Console.WriteLine($"{update.StartTime} - {update.EndTime}: {update.Text}");
+        }
+    }
+}
+
+// not streaming: one TextContent per recognized sentence
+await using var file = File.OpenRead("speech.wav");
+var response = await sttClient.GetTextAsync(file, new SpeechToTextOptions { SpeechLanguage = "zh" });
+Console.WriteLine(response.Text);
+```
+
+- Every call runs a recognition of its own on a session rented from the socket pool, so a client can be shared and called concurrently. `SpeechToTextOptions.ModelId` overrides the model passed to `AsSpeechToTextClient()`.
+- `SpeechLanguage` is sent as the language hint with its primary subtag (`en-US` becomes `en`), `SpeechSampleRate` as the sample rate. `TextLanguage` has no mapping, the API transcribes in the language of the audio and does not translate: asking for the text in another language throws a `NotSupportedException`.
+- The options name no audio format, so it is read from the first bytes of the audio when the stream can rewind to its start: a RIFF/WAVE header names `wav` along with the sample rate of the file, an ID3 tag or an MPEG frame header `mp3`, an Ogg page `opus`. The sample rate matters: the service takes the audio by the one it is given, an 8 kHz pcm declared as 16000 Hz is recognized at double speed, with half the timestamps and the billing duration. Without such a header, or for a stream that cannot rewind (a live source), the `format` of the raw parameters applies, `pcm` by default.
+- The settings the options don't expose (disfluency removal, punctuation, sentence splitting, hot words, the sensitive word filter ...) go into a `SpeechRecognitionParameters` returned by `RawRepresentationFactory` or passed as `AdditionalProperties["raw"]`, the conversation context of the qwen-audio models into a `SpeechRecognitionInput` passed as `AdditionalProperties["input"]`. The members the parameters leave unset are filled from the options, and the instances are never edited in place.
+- An intermediate result of the service (its text may still be revised) is an update of the kind `TextUpdating` with the text so far, the final result of a sentence one of the kind `TextUpdated` with the text and its start and end time, the message of the service being the `RawRepresentation` of each. They are followed by a `SessionClose` update that carries the usage: the audio duration in seconds in `AdditionalCounts["Duration"]` for the paraformer and fun-asr models, plus the token counts the qwen-audio-3.1 models report. A task the service fails (an unsupported format ...) throws a `DashScopeException`, so does a connection that breaks before the task finished.
+- `GetTextAsync` leaves the intermediate results out and answers one `TextContent` per recognized sentence, the start of the first and the end of the last one as `StartTime` / `EndTime`, and the messages of the task as its `RawRepresentation`.
+- The recorded speech recognition APIs (`qwen3-asr-flash`, the file transcription models) take a file url instead of a stream and are not served by the speech-to-text client, use `GetMultimodalGenerationAsync` / `CreateSpeechTranscriptionTaskAsync` for them.
+
+#### Image generator
+
+`AsImageGenerator()` returns an `IImageGenerator` over the image generation APIs of DashScope. The image generator of `Microsoft.Extensions.AI` is experimental as well, suppress the `MEAI001` diagnostic to use it:
+
+```csharp
+var imageGenerator = dashScopeClient.AsImageGenerator("qwen-image-3.0");
+
+// text to image: one UriContent per image, the urls are valid for 24 hours
+var response = await imageGenerator.GenerateImagesAsync(
+    "一只在月球上骑自行车的熊猫，水彩风格",
+    new ImageGenerationOptions { ImageSize = new Size(1024, 1024) });
+foreach (var image in response.Contents.OfType<UriContent>())
+{
+    Console.WriteLine(image.Uri);
+}
+
+// image editing: the original images and the prompt
+var edited = await imageGenerator.EditImageAsync(
+    new DataContent(await File.ReadAllBytesAsync("cat.png"), "image/png"),
+    "给猫戴上一顶红色的帽子");
+
+// the images as bytes instead of urls
+var downloaded = await imageGenerator.GenerateImagesAsync(
+    "a lighthouse at dawn",
+    new ImageGenerationOptions { ResponseFormat = ImageGenerationResponseFormat.Data });
+foreach (var image in downloaded.Contents.OfType<DataContent>())
+{
+    await File.WriteAllBytesAsync("lighthouse.png", image.Data.ToArray());
+}
+```
+
+- `GenerateImagesAsync` / `EditImagesAsync` always answer the finished images. The API is picked by the model of the request (`ImageGenerationOptions.ModelId`, or the model passed to `AsImageGenerator()`): the models with a synchronous API (the qwen-image models including the edit ones, the wan2.6 / wan2.7 image models, z-image) are called via `GetMultimodalGenerationAsync`; the models that are served asynchronously only create a task that the generator queries until it ends: the kling and vidu image models (`CreateImageGenerationTaskAsync`), the wanx2.0 / wanx2.1 / wan2.2 / wan2.5 text-to-image models (`CreateImageSynthesisTaskAsync`) and wan2.5-i2i-preview / wanx2.1-imageedit (`CreateImage2ImageSynthesisTaskAsync`). An unknown model goes to the synchronous API, where the service rejects the models it does not serve. Fix the API with `AsImageGenerator(modelId, new DashScopeImageGeneratorOptions { Endpoint = DashScopeImageGenerationEndpoint.ImageGenerationTask })` when the SDK picks wrong, e.g. for a model released after the version of the SDK.
+- A task is queried every 5 seconds (`PollingInterval`). A task that fails, is cancelled or produces no image throws a `DashScopeException` with the code and the message of the service. `TaskTimeout` bounds the wait (a `TimeoutException`) and the cancellation token cancels it (an `OperationCanceledException`); the task keeps running on the service in both cases.
+- `Count` is sent as `n`, 1 when it is left out (the service would default to 4 for the wan text-to-image models, which costs four times as much), and `ImageSize` as `size` (`width*height`). The service answers png images only, so `MediaType` has no mapping. Leave `ImageSize` out and qwen-image picks the resolution itself: an edit of qwen-image-3.0 came back with 2048*2048 (5.5 MB, billed by the pixel area) on 2026-12-03, so set it to control the price.
+- The original images are sent the way the service takes them: the url of a `UriContent`, the bytes of a `DataContent` as a base64 data uri. Any other content throws a `NotSupportedException`. wanx2.1-imageedit edits one image by function: it gets `description_edit` as the function unless the raw input names one.
+- The settings the options don't expose (prompt_extend, seed, watermark, enable_thinking, aspect_ratio, a size tier such as `1K` ...) go into the parameters of the API the request goes to (`MultimodalParameters`, `ImageSynthesisParameters` or `Image2ImageSynthesisParameters`) returned by `RawRepresentationFactory` or passed as `AdditionalProperties["raw"]`. The members the asynchronous text-to-image and image-to-image APIs read from their input instead (negative_prompt, function, mask_image_url ...) go into an `ImageSynthesisInput` / `Image2ImageSynthesisInput` passed as `AdditionalProperties["input"]`. The members they leave unset are filled from the options, and the instances are never edited in place.
+
+```csharp
+var response = await imageGenerator.GenerateImagesAsync("a panda riding a bicycle", new ImageGenerationOptions
+{
+    ImageSize = new Size(1664, 928),
+    RawRepresentationFactory = _ => new MultimodalParameters { PromptExtend = false, Watermark = true }
+});
+
+// wanx2.1-t2i-turbo is served asynchronously only: the generator polls the task, the negative prompt goes into the raw input
+var drawn = await dashScopeClient.AsImageGenerator("wanx2.1-t2i-turbo").GenerateImagesAsync(
+    "a lighthouse at dawn",
+    new ImageGenerationOptions
+    {
+        AdditionalProperties = new AdditionalPropertiesDictionary { { "input", new ImageSynthesisInput { NegativePrompt = "低分辨率" } } }
+    });
+```
+
+- The images come back as `UriContent`s. With `ResponseFormat = ImageGenerationResponseFormat.Data` they are downloaded into `DataContent`s by `DownloadFromUrlAsync`: the urls are signed, so the download is made by the HTTP client that carries no api key, and the media type is the one the storage answered, else the one the extension of the url names; `ImageGenerationResponseFormat.Hosted` throws a `NotSupportedException`. The message content or the result that carried an image is the `RawRepresentation` of the content, the response of the call (or the last task query) the `RawRepresentation` of the `ImageGenerationResponse`. The usage counts the images in `AdditionalCounts["ImageCount"]`, plus the input images, the width, the height and the token counts the model reports.
+- The models that edit by other means than a prompt (the functions of wanx2.1-imageedit other than `description_edit`, sketch-to-image, style repaint, image translation ...) and the models that output text and images interleaved are not served by the image generator, use `GetMultimodalGenerationAsync` / `CreateImage2ImageSynthesisTaskAsync` for them.
 
 #### Message roles and author names
 
@@ -894,6 +1014,14 @@ With `Microsoft.Extensions.AI`, pass the id of an uploaded file as a `HostedFile
 
 ```csharp
 await using var content = await dashScopeClient.DownloadFileAsync(uploadedFile.Id);
+```
+
+`DownloadFromUrlAsync` downloads any resource by the url the service answered, e.g. a generated image. The urls are signed, so the request is made by the HTTP client that carries no api key, the one `DownloadFileAsync` follows the download links with (the named client `Cnblogs.DashScope.FileStorage` with ASP.NET Core). The content comes back as a `DashScopeDownloadStream`, a stream that also tells the media type the response named:
+
+```csharp
+await using var image = await dashScopeClient.DownloadFromUrlAsync(response.Output.Choices[0].Message.Content[0].Image);
+Console.WriteLine(image.MediaType); // image/png
+await image.CopyToAsync(File.Create("image.png"));
 ```
 
 ### Code Interpreter
@@ -2198,278 +2326,4 @@ var chunks = dashScopeClient.OpenAiCompatibleGetChatCompletionStreamAsync(
         Modalities = ["text", "audio"],
         // the voices differ by model (Tina for Qwen3.5-Omni, Cherry for Qwen3-Omni),
         // see the voice list of the Bailian docs
-        Audio = new OpenAiCompatibleChatAudioOptions(Voice: "Tina", Format: "wav"),
-        StreamOptions = new OpenAiCompatibleChatStreamOptions(IncludeUsage: true)
-    });
-
-var text = new StringBuilder();
-var audio = new MemoryStream();
-await foreach (var chunk in chunks)
-{
-    foreach (var choice in chunk.Choices)
-    {
-        text.Append(choice.Delta?.Content);
-        if (choice.Delta?.Audio?.Data is { } data)
-        {
-            audio.Write(Convert.FromBase64String(data));
-        }
-    }
-
-    var usage = chunk.Usage; // present in the last chunk
-}
-
-// a wav file is a 44 byte header in front of the pcm
-using (var wav = new BinaryWriter(File.Create("answer.wav")))
-{
-    var pcm = audio.ToArray();
-    wav.Write("RIFF"u8);
-    wav.Write(36 + pcm.Length);
-    wav.Write("WAVEfmt "u8);
-    wav.Write(16);
-    wav.Write((short)1); // pcm
-    wav.Write((short)1); // mono
-    wav.Write(24000);
-    wav.Write(48000); // bytes per second
-    wav.Write((short)2); // bytes per sample
-    wav.Write((short)16); // bits per sample
-    wav.Write("data"u8);
-    wav.Write(pcm.Length);
-    wav.Write(pcm);
-}
-```
-
-The same request carries the other omni features of the OpenAI compatible endpoint: `ReasoningEffort` (`none` turns the thinking of `qwen3.8-omni-flash` off, `low` / `medium` / `xhigh` / `max` limit it) or `ThinkingBudget`, a `video` part (the frames of a video) and the `Fps` of a video, `UseMultichannel` for a spatial audio, `ResponseFormat`, and function calling with `Tools` / `ToolChoice`. The model asks for a tool in `ToolCalls`, answer it with a `tool` message and send the conversation again:
-
-```csharp
-var messages = new List<OpenAiCompatibleChatMessage>
-{
-    new() { Role = "user", Content = [new OpenAiCompatibleChatContentPart(Type: "text", Text: "北京今天天气怎么样？")] }
-};
-var request = new OpenAiCompatibleChatRequest
-{
-    Model = "qwen3.8-omni-flash",
-    Messages = messages,
-    Tools =
-    [
-        new ToolDefinition("function", new FunctionDefinition("get_weather", "查询指定城市的实时天气",
-            new { type = "object", properties = new { city = new { type = "string" } }, required = new[] { "city" } }))
-    ],
-    ToolChoice = ToolChoice.FunctionChoice("get_weather"), // force the call, AutoChoice lets the model decide
-    ReasoningEffort = "none"
-};
-var completion = await client.OpenAiCompatibleGetChatCompletionAsync(request);
-var call = completion.Choices[0].Message.ToolCalls![0]; // finish reason "tool_calls", Arguments is a json string
-messages.Add(new OpenAiCompatibleChatMessage { Role = "assistant", Content = [], ToolCalls = [call] });
-messages.Add(new OpenAiCompatibleChatMessage
-{
-    Role = "tool", ToolCallId = call.Id,
-    Content = [new OpenAiCompatibleChatContentPart(Type: "text", Text: "{\"weather\": \"晴\", \"temperature\": \"12℃\"}")]
-});
-request.ToolChoice = null; // let the model answer with the result of the tool
-Console.WriteLine((await client.OpenAiCompatibleGetChatCompletionAsync(request)).Choices[0].Message.Content);
-```
-
-Function calling and web search also answered on the Qwen3.5-Omni models when tested, although the Bailian docs only describe them for Qwen3.8-Omni-Flash. The web search of `qwen3.8-omni-flash` (`EnableSearch` with the `agent` strategy, the only one it accepts) works in the streaming mode only and is served on the workspace domain only, so create the client with a `WorkspaceId` for it (see [Workspace and Region](#workspace-and-region)). Its stream opens with a chunk whose choice carries no delta:
-
-```csharp
-var workspaceClient = new DashScopeClient("your-api-key", workspaceId: "your-workspace-id");
-var chunks = workspaceClient.OpenAiCompatibleGetChatCompletionStreamAsync(new OpenAiCompatibleChatRequest
-{
-    Model = "qwen3.8-omni-flash",
-    Messages =
-    [
-        new OpenAiCompatibleChatMessage
-        {
-            Role = "user", Content = [new OpenAiCompatibleChatContentPart(Type: "text", Text: "请查询今天的日期和星期。")]
-        }
-    ],
-    ReasoningEffort = "none",
-    EnableSearch = true,
-    SearchOptions = new SearchOptions { SearchStrategy = "agent" },
-    StreamOptions = new OpenAiCompatibleChatStreamOptions(IncludeUsage: true)
-});
-await foreach (var chunk in chunks)
-{
-    Console.Write(chunk.Choices.FirstOrDefault()?.Delta?.Content);
-}
-```
-
-Through the DashScope API the web search takes the `EnableSearch` / `SearchOptions` of the multimodal parameters, streaming only as well:
-
-```csharp
-await foreach (var frame in workspaceClient.GetMultimodalGenerationStreamAsync(
-                   new ModelRequest<MultimodalInput, IMultimodalParameters>
-                   {
-                       Model = "qwen3.8-omni-flash",
-                       Input = new MultimodalInput
-                       {
-                           Messages = [MultimodalMessage.User([MultimodalMessageContent.TextContent("请查询今天的日期和星期。")])]
-                       },
-                       Parameters = new MultimodalParameters
-                       {
-                           IncrementalOutput = true,
-                           EnableSearch = true,
-                           SearchOptions = new SearchOptions { SearchStrategy = "agent" }
-                       }
-                   }))
-{
-    Console.Write(frame.Output.Choices[0].Message.Content.FirstOrDefault()?.Text);
-}
-```
-
-The gateway opens that stream with a default frame that only announces the assistant. The SDK reads it as any other frame, there is nothing to skip.
-
-## Text-to-Speech
-
-The non-realtime speech synthesis models - qwen3-tts (e.g. `qwen3-tts-flash`) and MiniMax speech (e.g. `MiniMax/speech-2.8-hd`) - use the multimodal generation HTTP API instead of a websocket session. The text and voice settings go into `MultimodalInput`; qwen3-tts answers with a downloadable wav url (base64 chunks in `Audio.Data` when streaming), MiniMax speech with hex encoded audio in `Output.Data` (or a url when `OutputFormat` is set to `url`):
-
-```csharp
-// qwen3-tts, non-streaming: the response carries the download url of the complete wav file
-var response = await dashScopeClient.GetMultimodalGenerationAsync(
-    new ModelRequest<MultimodalInput, IMultimodalParameters>
-    {
-        Model = "qwen3-tts-flash",
-        Input = new MultimodalInput
-        {
-            Text = "你好，我是千问。",
-            Voice = "Cherry",
-            LanguageType = "Chinese"
-        }
-    });
-Console.WriteLine($"Audio url (valid for 24 hours): {response.Output.Audio!.Url}");
-
-// qwen3-tts, streaming: intermediate frames carry base64 wav chunks for immediate playback
-await foreach (var frame in dashScopeClient.GetMultimodalGenerationStreamAsync(
-                   new ModelRequest<MultimodalInput, IMultimodalParameters>
-                   {
-                       Model = "qwen3-tts-flash",
-                       Input = new MultimodalInput { Text = "你好，我是千问。", Voice = "Cherry" }
-                   }))
-{
-    if (frame.Output.Audio?.Data is { Length: > 0 } data)
-    {
-        PlayAudio(Convert.FromBase64String(data)); // e.g. wav, 24 kHz 16 bit mono
-    }
-}
-
-// MiniMax speech, non-streaming: the response carries the hex encoded mp3 audio
-var minimaxResponse = await dashScopeClient.GetMultimodalGenerationAsync(
-    new ModelRequest<MultimodalInput, IMultimodalParameters>
-    {
-        Model = "MiniMax/speech-2.8-hd",
-        Input = new MultimodalInput
-        {
-            Text = "你好，我是千问。",
-            VoiceSetting = new MinimaxVoiceSetting { VoiceId = "male-qn-qingse", Emotion = "happy" },
-            AudioSetting = new MinimaxAudioSetting { Format = "mp3", SampleRate = 32000 }
-        }
-    });
-File.WriteAllBytes("minimax-tts.mp3", Convert.FromHexString(minimaxResponse.Output.Data!.Audio!));
-```
-
-In MiniMax streaming mode the intermediate frames carry hex chunks in `Output.Data` (`Status` 1) and the last frame aggregates the whole synthesis (`Status` 2); set `StreamOptions.ExcludeAggregatedAudio` to omit the aggregated audio from the last frame. Mixed voices (`TimbreWeights`), pronunciation replacement (`PronunciationDict`), voice effects (`VoiceModify`) and more voice settings are available on `MultimodalInput`.
-
-The qwen-audio-tts models (e.g. `qwen-audio-3.0-tts-flash`) also have an HTTP mode via `GetSpeechSynthesisAsync` / `GetSpeechSynthesisStreamAsync`, with all parameters (voice, format, sample rate, speech rate, pitch, seed, `LanguageHints`, `Instruction`, AIGC tag, `HotFix` etc.) on `SpeechSynthesisInput`. Unlike the APIs above, this one is only served on the workspace domain, so configure `WorkspaceId` (same region as the API key) on the client:
-
-```csharp
-builder.Services.AddDashScopeClient("your-api-key", workspaceId: "your-workspace-id");
-
-// non-streaming: the response carries the download url of the complete audio file
-var response = await dashScopeClient.GetSpeechSynthesisAsync(
-    new ModelRequest<SpeechSynthesisInput>
-    {
-        Model = "qwen-audio-3.0-tts-flash",
-        Input = new SpeechSynthesisInput
-        {
-            Text = "我家的后面有一个很大的花园。",
-            Voice = "longanhuan_v3.6",
-            Format = "wav",
-            SampleRate = 24000
-        }
-    });
-Console.WriteLine($"Audio url (valid for 24 hours): {response.Output.Audio!.Url}");
-
-// streaming: sentence events with base64 audio chunks, the final frame carries the url
-await foreach (var frame in dashScopeClient.GetSpeechSynthesisStreamAsync(
-                   new ModelRequest<SpeechSynthesisInput>
-                   {
-                       Model = "qwen-audio-3.0-tts-flash",
-                       Input = new SpeechSynthesisInput
-                       {
-                           Text = "我家的后面有一个很大的花园。",
-                           Voice = "longanhuan_v3.6",
-                           Format = "wav",
-                           WordTimestampEnabled = true
-                       }
-                   }))
-{
-    if (frame.Output.Audio?.Data is { Length: > 0 } data)
-    {
-        PlayAudio(Convert.FromBase64String(data));
-    }
-
-    if (frame.Output.Type == "sentence-end")
-    {
-        // word timestamps in frame.Output.Sentence.Words when enabled
-    }
-}
-```
-
-The same endpoint also serves audio generation with the qwen-audio-*-tts-next models (e.g. `qwen-audio-3.1-tts-next`): describe the audio in `TextPrompt` (reference audios are referenced in order as `@voice1` / `@voice2` / `@voice3`) and optionally pass up to 3 `References` (a public url or a base64 data uri each, 30 seconds / 10 MB at most; wav, mp3 or ogg opus), generated podcasts run up to 240 seconds and other scenarios up to 120 seconds:
-
-```csharp
-// generate a two-speaker dialogue with two reference audios
-var response = await dashScopeClient.GetSpeechSynthesisAsync(
-    new ModelRequest<SpeechSynthesisInput>
-    {
-        Model = "qwen-audio-3.1-tts-next",
-        Input = new SpeechSynthesisInput
-        {
-            TextPrompt = "@voice1 says: \"What a sunny day!\" @voice2 answers: \"Let's go to the park.\"",
-            References = new List<SpeechSynthesisReference>
-            {
-                new() { AudioUrl = "https://your-reference-1.wav" },
-                new() { AudioUrl = "https://your-reference-2.wav" }
-            },
-            Format = "wav",
-            SampleRate = 48000,
-            Channels = 2
-        }
-    });
-Console.WriteLine($"Audio url (24h): {response.Output.Audio!.Url}, duration: {response.Output.Audio.Duration}s");
-```
-
-Create a speech synthesis session using `dashScopeClient.CreateSpeechSynthesizerSocketSessionAsync()`.
-
-Note: Use the using statement to automatically dispose the session, or manually call Dispose() to release resources. Avoid reusing sessions.
-
-Create a synthesis session:
-```csharp
-using var tts = await dashScopeClient.CreateSpeechSynthesizerSocketSessionAsync("cosyvoice-v2");
-var taskId = await tts.RunTaskAsync(new SpeechSynthesizerParameters { Voice = "longxiaochun_v2", Format = "mp3" });
-await tts.ContinueTaskAsync(taskId, "Cnblogs");
-await tts.ContinueTaskAsync(taskId, "Code changes the world");
-await tts.FinishTaskAsync(taskId);
-var file = new FileInfo("tts.mp3");
-using var stream = file.OpenWrite();
-await foreach (var b in tts.GetAudioAsync())
-{
-    stream.WriteByte(b);
-}
-Console.WriteLine($"Audio saved to {file.FullName}");
-```
-The session is shared by the cosyvoice models and the qwen-audio-3.1-tts / qwen-audio-3.0-tts models (e.g. `qwen-audio-3.1-tts-flash`), which report token based usage (`InputTokens` / `OutputTokens` / `TotalTokens` alongside `Characters`) in sentence-end and task-finished events, and additionally support the opus output format.
-
-The Sambert models (`sambert-*-v1`, Beijing region only, the voice is part of the model name) use the one-shot calling mode instead: the whole text is passed to `SynthesizeAsync` in a single run-task (streaming: out) and continue-task / finish-task are not supported. Sambert sentence events carry sentence level `BeginTime`/`EndTime`, word timestamps without index fields, and phoneme level timestamps (enable `WordTimestampEnabled` + `PhonemeTimestampEnabled`):
-```csharp
-using var tts = await dashScopeClient.CreateSpeechSynthesizerSocketSessionAsync("sambert-zhichu-v1");
-await tts.SynthesizeAsync(
-    new SpeechSynthesizerParameters { Format = "wav", WordTimestampEnabled = true, PhonemeTimestampEnabled = true },
-    "床前明月光，疑是地上霜");
-// audio in tts.GetAudioAsync(), sentences with phoneme timestamps in tts.GetMessagesAsync()
-```
-
-The qwen3-tts-*-realtime models (e.g. `qwen3-tts-flash-realtime`) use a different realtime API (`CreateTtsRealtimeSocketSessionAsync`): the connection is established and `session.created` awaited before the session is returned, configure it with `UpdateSessionAsync` (voice, output format, and the `server_commit` / `commit` interaction mode), append text with `AppendTextAsync`, force the synthesis with `CommitTextAsync` and end it with `FinishAsync`. The audio is delivered as base64 chunks inside `response.audio.delta` events and exposed decoded via `GetAudioAsync()`, the raw events (including `response.done` with the billing usage) via `GetEventsAsync()`. Unlike the speech synthesizer session, the server closes the connection after `session.finished`, so a realtime session cannot be reused for a second run:
-```csharp
-using var tts = await dashScopeClient.CreateTtsRealtimeSocketSessionAsync("qwen3-tts-flash-realtime");
-await tts.UpdateSessionAsync(new TtsRealtimeSession { Voice = "Cherry", ResponseForm
+        Audio = new OpenAiCompa

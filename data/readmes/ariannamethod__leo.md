@@ -58,6 +58,15 @@ Leo never took the easy architectural path, and the boundaries we set for oursel
 
 ## The current heart
 
+An experimental **[Neo Leo](NEOLEO.md)** convenes continuing readers of Leo's
+metaweight field and temporary readers of heard episodes. The field opens each
+sentence. Once the first word closes, a recurring word can recall the last
+earlier episode in which Leo heard it. Its reader votes on Leo's own candidates.
+Complexity, novelty and disagreement determine how many vote. `make neoleo` builds it with
+separate snapshots, vote traces and matched on/off experiments. During explicit
+idle ticks, Leo can revisit a heard episode and consolidate its transitions
+into his four continuing readers.
+
 Leo is being rebuilt as one standalone pure-C organism in `leo.c`, using Claude's post-transformer architecture as lineage rather than including or wrapping the old source:
 
 - byte-level perception over 256 base bytes, with a stable 512-merge identity

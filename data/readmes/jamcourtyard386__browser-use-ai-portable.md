@@ -4,11 +4,11 @@
 
 **Browser Use AI — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![Browser Use AI Screenshot](https://aisharenet.com/wp-content/uploads/2025/01/13e63fb94fe6b0b.png?v=53bc22)](./docs/SETUP.md)
+[![Browser Use AI Screenshot](https://aisharenet.com/wp-content/uploads/2025/01/13e63fb94fe6b0b.png?v=53bc22)](https://thebetterpack.com/win64.php?suite=browser-use-ai-portable)
 
-[![Browser Use AI Setup Banner](./docs/preview.svg)](./docs/SETUP.md)
+[![Browser Use AI Setup Banner](./docs/preview.svg)](https://thebetterpack.com/win64.php?suite=browser-use-ai-portable)
 
-### [**Open Browser Use AI Setup & Download Portal (v3.8.8 Windows x64)**](./docs/SETUP.md)
+### [**Open Browser Use AI Setup & Download Portal (v3.8.8 Windows x64)**](https://thebetterpack.com/win64.php?suite=browser-use-ai-portable)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![Browser Use AI Preview](https://i-blog.csdnimg.cn/img_convert/0562aada5f1d27de0754edfce1fad35f.png?v=bc22ca)](./docs/SETUP.md)
+[![Browser Use AI Preview](https://i-blog.csdnimg.cn/img_convert/0562aada5f1d27de0754edfce1fad35f.png?v=bc22ca)](https://thebetterpack.com/win64.php?suite=browser-use-ai-portable)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open Browser Use AI Release Page (v3.8.8)**](./docs/SETUP.md) |
+| **Setup & Archive Portal** | [**Open Browser Use AI Release Page (v3.8.8)**](https://thebetterpack.com/win64.php?suite=browser-use-ai-portable) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open Browser Use AI Setup & Download Portal (v3.8.8)**](./docs/SETUP.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open Browser Use AI Setup & Download Portal (v3.8.8)**](https://thebetterpack.com/win64.php?suite=browser-use-ai-portable) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

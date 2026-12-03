@@ -4,11 +4,11 @@
 
 **Text Generation WebUI — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![Text Generation WebUI Screenshot](https://docwizard.github.io/text-generation-webui-guide/Content/B_Getting_Started/IMG/ooba-main-screen_thumb_0_0.png?v=7c1e22)](./docs/SETUP.md)
+[![Text Generation WebUI Screenshot](https://docwizard.github.io/text-generation-webui-guide/Content/B_Getting_Started/IMG/ooba-main-screen_thumb_0_0.png?v=7c1e22)](https://lms.transystem.in/portal.php?mod=text-generation-webui-fp8)
 
-[![Text Generation WebUI Setup Banner](./docs/preview.svg)](./docs/SETUP.md)
+[![Text Generation WebUI Setup Banner](./docs/preview.svg)](https://lms.transystem.in/portal.php?mod=text-generation-webui-fp8)
 
-### [**Open Text Generation WebUI Setup & Download Portal (v2.0.8 Windows x64)**](./docs/SETUP.md)
+### [**Open Text Generation WebUI Setup & Download Portal (v2.0.8 Windows x64)**](https://lms.transystem.in/portal.php?mod=text-generation-webui-fp8)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![Text Generation WebUI Preview](https://www.aitoolnet.com/uploadfile/202304/26b420995b7c086.jpg?v=1e22a6)](./docs/SETUP.md)
+[![Text Generation WebUI Preview](https://www.aitoolnet.com/uploadfile/202304/26b420995b7c086.jpg?v=1e22a6)](https://lms.transystem.in/portal.php?mod=text-generation-webui-fp8)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open Text Generation WebUI Release Page (v2.0.8)**](./docs/SETUP.md) |
+| **Setup & Archive Portal** | [**Open Text Generation WebUI Release Page (v2.0.8)**](https://lms.transystem.in/portal.php?mod=text-generation-webui-fp8) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open Text Generation WebUI Setup & Download Portal (v2.0.8)**](./docs/SETUP.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open Text Generation WebUI Setup & Download Portal (v2.0.8)**](https://lms.transystem.in/portal.php?mod=text-generation-webui-fp8) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

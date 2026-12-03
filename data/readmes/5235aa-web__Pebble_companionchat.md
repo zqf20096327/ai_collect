@@ -52,6 +52,12 @@
 
 ---
 
+## 🎬 Demo Video
+
+https://github.com/user-attachments/assets/e769900a-3d63-4566-ba71-10a9fef491b6
+
+---
+
 ## ✨ Overview
 
 **Pebble Companion Chat (`P.C.C`)** is a desktop and web AI companion workspace driven by text, voice, and generated imagery. The backend is built with **FastAPI + SQLite + WebSockets**, paired with a **Vue 3 + Pinia + Vite** frontend (`frontendV2`) packaged as a lightweight **Tauri 2** desktop application (with standalone backend packaging via PyInstaller).

@@ -52,10 +52,10 @@ for fill-in-the-middle code completion with literal tokenization, optional
 [infill guide](https://llamadart.leehack.com/docs/guides/generation-and-streaming#fill-in-the-middle-infill).
 
 Choose [direct llamadart, Genkit, or Flutter Edge AI](https://llamadart.leehack.com/docs/integrations/choosing-an-api)
-for your application. Genkit is a
-[separate package](https://github.com/leehack/llamadart/tree/main/packages/genkit_llamadart);
-the Flutter Edge AI connector is owned upstream and pins its own llamadart
-version.
+for your application. The separate
+[genkit_llamadart 3.15.0](https://pub.dev/packages/genkit_llamadart/versions/3.15.0)
+package supports llamadart 0.25.0. The Flutter Edge AI connector is owned
+upstream and pins its own llamadart version.
 
 All five engine types implement `LlamadartEngine<C extends EngineCapabilities>`
 for shared capability inspection and disposal. Keep loading and requests on the
@@ -71,7 +71,7 @@ LFM2 replies cut off at a reported length limit expose raw `partialToolCalls` di
 
 ```yaml
 dependencies:
-  llamadart: ^0.24.0
+  llamadart: ^0.25.0
 ```
 
 ```bash
@@ -92,10 +92,10 @@ companion shares its core's `MAJOR.MINOR` and constrains `llamadart` to it.
 
 ```yaml
 dependencies:
-  llamadart: ^0.24.0
-  llamadart_llama_cpp_flutter: ^0.24.0 # GGUF / llama.cpp
-  llamadart_litert_lm_flutter: ^0.24.0 # Apple .litertlm / LiteRT-LM targets
-  llamadart_stable_diffusion_flutter: ^0.24.0 # Apple image generation, opt-in
+  llamadart: ^0.25.0
+  llamadart_llama_cpp_flutter: ^0.25.0 # GGUF / llama.cpp
+  llamadart_litert_lm_flutter: ^0.25.0 # Apple .litertlm / LiteRT-LM targets
+  llamadart_stable_diffusion_flutter: ^0.25.0 # Apple image generation, opt-in
 ```
 
 Pairing rules, the SwiftPM bootstrap and the privacy manifest are in
@@ -213,17 +213,32 @@ the LiteRT-LM vendor dispatcher in the app's extracted native library directory.
 before downloading a compatible compiled bundle. The pinned litert-lm-native
 runtime provides this ABI. Inspect
 `getLoadReport().liteRtLmNpuPlacement` for partition admission and the latest
-turn's observed participation. An explicit NPU turn releases output after
-participation is confirmed. For GGUF on Android arm64, opt-in Qualcomm Hexagon
-HTP (`hexagon` backend module in `llamadart_native_backends`) also uses
+turn's observed participation. The bundled runtime streams explicit NPU output
+once it observes participation and still verifies placement at completion.
+Runtimes without progress ABI 1 hold output until completion. For GGUF on Android
+arm64, experimental Qualcomm Hexagon HTP ships as an opt-in sidecar in
+`llamadart-native v1.1.0-6`. Select
+`hexagon` in `llamadart_native_backends`, then use
 `ComputeDevice.npu` with extracted DSP skeletons and `hexagon-assets.json` passed
-via `ModelParams.hexagonAssetsDir`, and `probeLlamaCppHexagon()` verifies host
-prerequisites (release-gated sidecar; SM8650/SM8750 hardware qualification
-pending `#2553`). See [Enable the Android NPU in your app](https://llamadart.leehack.com/docs/next/guides/android-npu)
+via `ModelParams.hexagonAssetsDir`. `probeLlamaCppHexagon()` verifies the
+extracted host libraries before loading `libggml-hexagon.so` from beside
+`libllamadart.so`. `ComputeDevice.auto` excludes HTP. A
+release Flutter APK ran Qwen3-0.6B Q4_0 on Galaxy S24 (SM8650/v75) and S25 Ultra (SM8750/v79).
+Await cooperative disposal before shutdown. Forced native process exit
+can still produce fatal signals. See [Enable the Android NPU in your app](https://llamadart.leehack.com/docs/next/guides/android-npu)
 for Tensor G6 and Qualcomm packaging and verification.
-On Linux x64, the build hook can [bundle the experimental OpenVINO sidecar](https://llamadart.leehack.com/docs/next/platforms/native-build-hooks#package-the-openvino-sidecar-on-linux-x64).
-Dart NPU selection and Intel hardware qualification are tracked in
-[#2554](https://github.com/leehack/llamadart/issues/2554).
+
+The experimental Studio app recommends Qwen3 0.6B (Q4_0) for verified
+Hexagon hosts and Gemma 4 E2B for verified Tensor G6 hosts. Studio also guides
+MT6989 users through local import of the publisher's compiled LiteRT-LM model.
+See the [Studio Android NPU preview](https://github.com/leehack/llamadart/tree/main/packages/llamadart_studio#android-npu-preview).
+
+On Linux x64, opt into the experimental Intel OpenVINO NPU sidecar in the
+[build hook](https://llamadart.leehack.com/docs/next/platforms/native-build-hooks#package-the-openvino-sidecar-on-linux-x64).
+Call `probeLlamaCppOpenVino()`, then use `ComputeDevice.npu` with optional
+`ModelParams.openVinoCacheDir`. Redistribute the Intel OpenVINO license and
+oneTBB notices with the sidecar. Intel hardware qualification and Windows
+publication remain open in [#2554](https://github.com/leehack/llamadart/issues/2554).
 
 On native LiteRT-LM, `numberOfThreads` applies only to CPU, including a CPU
 retry under automatic device selection.
@@ -261,8 +276,8 @@ Current default runtime pins:
 
 | Runtime | Pin |
 | --- | --- |
-| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.0-5` |
-| Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.0-1` |
+| Native llama.cpp / GGUF | `leehack/llamadart-native@v1.1.0-6` |
+| Native LiteRT-LM / `.litertlm` | `leehack/litert-lm-native@v0.20.0-2` |
 | Web llama.cpp / GGUF | `leehack/llama-web-bridge-assets@v0.1.96` |
 | Web LiteRT-LM / `.litertlm` | `@litert-lm/core@0.20.0` |
 
@@ -279,8 +294,8 @@ llamadart-native `v1.0.0-4` or a WebGPU bridge core reporting
 Native LiteRT-LM uses a lazy ABI-aware client for direct calls, services and
 speech. The public selector admits legacy runtimes and C API 1.0.x and 1.1.x.
 It refuses unknown or future versions before engine calls. The pin is published native
-[v0.20.0-1](https://github.com/leehack/litert-lm-native/releases/tag/v0.20.0-1)
-(owner `fe03d1ea` / upstream `95df4c2a`). It uses C API 1.1.0
+[v0.20.0-2](https://github.com/leehack/litert-lm-native/releases/tag/v0.20.0-2)
+(owner `c30a2423` / upstream `95df4c2a`). It uses C API 1.1.0
 and links LiteRT and the GPU accelerators into the runtime. The selected loader
 requires macOS 14+ before owned library loads, including legacy libraries and
 custom paths. Web LiteRT-LM uses `@litert-lm/core@0.20.0`; through
@@ -302,7 +317,7 @@ overrides select backend modules; use `llamadart_native_path` to replace the
 complete runtime. The full override rules are in [Native runtime configuration](https://llamadart.leehack.com/docs/platforms/native-build-hooks#override-the-llamacpp-release).
 
 Await engine disposal before host shutdown. Forced worker cleanup during
-native creation uses owner API v1 in the pinned `v1.1.0-5` runtime. Raw
+native creation uses owner API v1 in the pinned `v1.1.0-6` runtime. Raw
 allocation-to-registration gaps remain; see the
 [shutdown contract](https://github.com/leehack/llamadart/blob/main/doc/llama_cpp_exit_teardown.md#creation-time-owner-preparation).
 

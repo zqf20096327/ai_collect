@@ -78,16 +78,18 @@ No time for 312 repos? Start with these 4, one per role. Add the rest when you f
 
 ## Contents
 
-- [Agent memory](#agent-memory) · 56<br><sub>[Memory layers and services](#memory-layers-and-services) · [Memory for coding agents](#memory-for-coding-agents) · [Context layers and stores](#context-layers-and-stores)</sub>
-- [RAG](#rag) · 72<br><sub>[RAG engines and platforms](#rag-engines-and-platforms) · [Graph and reasoning RAG](#graph-and-reasoning-rag) · [Chat with your documents](#chat-with-your-documents) · [RAG frameworks, research and lists](#rag-frameworks-research-and-lists)</sub>
-- [Vector search and embeddings](#vector-search-and-embeddings) · 64<br><sub>[Vector databases](#vector-databases) · [Embedding models and servers](#embedding-models-and-servers) · [Rerankers and late interaction](#rerankers-and-late-interaction) · [Semantic and local search](#semantic-and-local-search)</sub>
-- [Documents and capture](#documents-and-capture) · 31<br><sub>[Document parsers](#document-parsers) · [OCR and layout models](#ocr-and-layout-models) · [Clipping, capture and screen memory](#clipping-capture-and-screen-memory)</sub>
-- [Second brain and LLM wikis](#second-brain-and-llm-wikis) · 62<br><sub>[Obsidian with AI](#obsidian-with-ai) · [LLM wikis](#llm-wikis) · [AI notebooks and knowledge apps](#ai-notebooks-and-knowledge-apps)</sub>
-- [Research agents](#research-agents) · 27<br><sub>[Deep research and answer engines](#deep-research-and-answer-engines) · [Autoresearch and AI scientists](#autoresearch-and-ai-scientists)</sub>
+- [Agent memory](#agent-memory) · 56 · AI OS 5/5<br><sub>[Memory layers and services](#memory-layers-and-services) · [Memory for coding agents](#memory-for-coding-agents) · [Context layers and stores](#context-layers-and-stores)</sub>
+- [RAG](#rag) · 72 · AI OS 3/5<br><sub>[RAG engines and platforms](#rag-engines-and-platforms) · [Graph and reasoning RAG](#graph-and-reasoning-rag) · [Chat with your documents](#chat-with-your-documents) · [RAG frameworks, research and lists](#rag-frameworks-research-and-lists)</sub>
+- [Vector search and embeddings](#vector-search-and-embeddings) · 64 · AI OS 4/5<br><sub>[Vector databases](#vector-databases) · [Embedding models and servers](#embedding-models-and-servers) · [Rerankers and late interaction](#rerankers-and-late-interaction) · [Semantic and local search](#semantic-and-local-search)</sub>
+- [Documents and capture](#documents-and-capture) · 31 · AI OS 4/5<br><sub>[Document parsers](#document-parsers) · [OCR and layout models](#ocr-and-layout-models) · [Clipping, capture and screen memory](#clipping-capture-and-screen-memory)</sub>
+- [Second brain and LLM wikis](#second-brain-and-llm-wikis) · 62 · AI OS 5/5<br><sub>[Obsidian with AI](#obsidian-with-ai) · [LLM wikis](#llm-wikis) · [AI notebooks and knowledge apps](#ai-notebooks-and-knowledge-apps)</sub>
+- [Research agents](#research-agents) · 27 · AI OS 3/5<br><sub>[Deep research and answer engines](#deep-research-and-answer-engines) · [Autoresearch and AI scientists](#autoresearch-and-ai-scientists)</sub>
 
 ## Agent memory
 
 Memory that survives the next session.
+
+**AI OS Rating 5/5 · Core.** Memory that survives the next session is the core of myOS.
 
 ### Memory layers and services
 
@@ -159,6 +161,8 @@ Memory that survives the next session.
 ## RAG
 
 Answers grounded in your own documents.
+
+**AI OS Rating 3/5 · Useful.** Useful for large document sets, the vault search covers most needs.
 
 ### RAG engines and platforms
 
@@ -250,6 +254,8 @@ Answers grounded in your own documents.
 
 The index under every memory.
 
+**AI OS Rating 4/5 · Strong.** Embeddings and full-text search sit under every lookup.
+
 ### Vector databases
 
 - **[qdrant](https://github.com/qdrant/qdrant)** `★ 35.6k` · **Top pick.** Vector database and vector search engine written in Rust.
@@ -332,6 +338,8 @@ The index under every memory.
 
 Turn PDFs, pages and screens into knowledge.
 
+**AI OS Rating 4/5 · Strong.** PDFs, mails and screens must become notes.
+
 ### Document parsers
 
 - **[docling](https://github.com/docling-project/docling)** `★ 70.6k` · **Top pick.** Document parser that gets your documents ready for gen AI.
@@ -377,6 +385,8 @@ Turn PDFs, pages and screens into knowledge.
 ## Second brain and LLM wikis
 
 Notes that organize themselves and feed your agents.
+
+**AI OS Rating 5/5 · Core.** The Obsidian vault is the shared brain of myOS.
 
 ### Obsidian with AI
 
@@ -455,6 +465,8 @@ Notes that organize themselves and feed your agents.
 
 Agents that read the web, run experiments and write up what they find.
 
+**AI OS Rating 3/5 · Useful.** Deep research runs on demand, not every day.
+
 ### Deep research and answer engines
 
 - **[storm](https://github.com/stanford-oval/storm)** `★ 31.9k` · **Top pick.** LLM-powered system that researches a topic and writes a full-length report with citations.
@@ -514,6 +526,7 @@ Every list comes from the same 7,226 starred repos, sorted by the job they do. E
 2. Public on GitHub and mostly open source; check each license before you build on it.
 3. One home per repo: the job it does best decides the section.
 4. Inside a section: top picks first, then by stars.
+5. The AI OS Rating per section says how much that category matters when you build a personal AI operating system: 5 core, 4 strong, 3 useful, 2 niche, 1 elsewhere. It rates the category, not single repos.
 
 Star counts as of 2026-11-16. 12 archived repos are left out.
 

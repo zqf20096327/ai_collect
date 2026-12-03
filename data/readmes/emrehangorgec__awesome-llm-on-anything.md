@@ -18,6 +18,7 @@ Retro PCs, game consoles, handhelds, microcontrollers. If it has a CPU and someo
 - [Consoles and handhelds](#consoles-and-handhelds)
 - [Microcontrollers](#microcontrollers)
 - [Phones](#phones)
+- [E-readers](#e-readers)
 - [Wearables](#wearables)
 - [FPGAs](#fpgas)
 - [Emulator only](#emulator-only)
@@ -34,6 +35,7 @@ Retro PCs, game consoles, handhelds, microcontrollers. If it has a CPU and someo
 | Commodore 64 with 2MB REU                                                   | stories260K                         | ~1 token per 8 min (author estimate)           | [llama2.c64](https://github.com/ytmytm/llama2.c64)                                                                                             |
 | 486 DX2 66 MHz, 32MB RAM, DOS 6.22                                          | stories260K                         | 2.08 tok/s                                     | [dosllam2](https://github.com/yeokm1/dosllam2) · [write-up](https://yeokhengmeng.com/2025/04/llama2-llm-on-dos/)                               |
 | Pentium II, 128MB RAM, Windows 98                                           | stories260K / stories15M            | 39.31 / 1.03 tok/s                             | [llama98.c](https://github.com/exo-explore/llama98.c) · [write-up](https://blog.exolabs.net/day-4/)                                            |
+| iMac G3 Rev B (1998), 233 MHz PowerPC 750, 32MB RAM, `Mac OS 8.5`           | stories260K, FP32                   | ?                                              | [imac-llm](https://github.com/maddiedreese/imac-llm)                                                                                           |
 | PowerBook G4 Titanium (2002), 1 GHz, 1GB RAM, OS 9.2.2, flash IDE drive     | GPT-2 124M / TinyLlama 1.1B, Q8     | 1.45 / 0.10 tok/s (TinyLlama uses disk paging) | [MacinAI Local](https://github.com/alexhoopes/MacinAI-Local) · [write-up](https://oldapplestuff.com/blog/MacinAI-Local/)                       |
 | Power Mac G5, dual 2 GHz PPC970, 8GB RAM, Leopard 10.5                      | TinyLlama 1.1B, Q4                  | ~3 to 5 tok/s (timing scope unspecified)       | [llama.cpp for PowerPC](https://github.com/Scottcjn/llama-cpp-tigerleopard#performance)                                                        |
 | PowerBook G4 (2005), 1.5 GHz PowerPC 7447B, 1GB RAM                         | stories110M, precision not reported | 0.77 / 0.88 tok/s (plain C / AltiVec)          | [ullm](https://github.com/aarossig/ullm) · [write-up](https://www.theresistornetwork.com/2025/03/thinking-different-thinking-slowly-llms.html) |
@@ -42,6 +44,7 @@ Retro PCs, game consoles, handhelds, microcontrollers. If it has a CPU and someo
 
 | Device                                                                    | Model                                                    | Reported speed                            | Project                                                                                                                                                                              |
 | ------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Game Boy Color, Sharp SM83, 32KB WRAM, EZ-FLASH Junior                    | stories260K, Q8                                          | ~169 s/token (includes prefill)           | [gbc-transformer](https://github.com/maddiedreese/gbc-transformer#hardware-result)                                                                                                   |
 | Nintendo 64, VR4300 93.75 MHz, 4 to 8MB RAM, EverDrive 64                 | Legend of Elya, 819K, quantized (precision not reported) | ?                                         | [write-up](https://elyanlabs.ai/n64-llm.html)                                                                                                                                        |
 | PlayStation 2, Emotion Engine 294 MHz, 32MB RAM, weights streamed from CD | brandon-tiny-10m-instruct, Q8                            | ?                                         | [ps2-llm](https://github.com/xaskasdf/ps2-llm)                                                                                                                                       |
 | PlayStation Portable                                                      | stories260K                                              | ?                                         | [llama2-psp](https://github.com/caiomadeira/llama2-psp)                                                                                                                              |
@@ -50,7 +53,7 @@ Retro PCs, game consoles, handhelds, microcontrollers. If it has a CPU and someo
 | New Nintendo 3DS, ARM11 804 MHz with L2, Homebrew Launcher                | stories15M, Q8_0 / Q4                                    | 18.46 / 23.28 tok/s generation            | [3DS port](https://github.com/nikopoulospet/llama2.c/tree/3ds-port#3-hardware-milestones)                                                                                            |
 | Nintendo Switch, Tegra X1, Switchroot Linux                               | Llama 3.2 3B Instruct, Q4_K_M                            | 3.50 tok/s generation                     | [write-up](https://nocoffei.com/?p=352)                                                                                                                                              |
 | PowKiddy V90, MiyooCFW (CPU and RAM not specified in write-up)            | stories260K, precision not reported                      | ?                                         | [Tiny LLM](https://github.com/TriForceX/MiyooCFW/wiki/Tiny-LLM)                                                                                                                      |
-| Xbox Series S, Developer Mode, 6 CPU threads, 311MB peak model RAM        | LFM2.5-350M, Q4_0 QAD                                    | 101.6 tok/s CPU generation (median of 3)  | [xllama](https://github.com/gianlucamazza/xllama) · [measurements](https://github.com/gianlucamazza/xllama/blob/main/docs/model-matrix.md#a1-console-validated-performance-series-s) |
+| Xbox Series S, Developer Mode, 6 CPU threads, 311 MiB peak RAM            | LFM2.5-350M, Q4_0 QAD                                    | 98.3 tok/s decode (v1.12.0, median of 3)  | [xllama](https://github.com/gianlucamazza/xllama) · [measurements](https://github.com/gianlucamazza/xllama/blob/ebaa84f4418617f99461ec58f063ee1c970ed7d2/README.md)                  |
 
 Nintendo 64: the author reports running on real hardware, but the linked source repository is currently unavailable. The author withdrew earlier speed claims, so no speed is listed. The V90 write-up is credited to Ordinary_Tension5730. New 3DS inference runs on the handheld; WiFi only carries the generated output to a laptop. Xbox measurements are for Series S only; Series X is untested.
 
@@ -72,6 +75,12 @@ Nintendo 64: the author reports running on real hardware, but the linked source 
 | iPhone 5, Apple A6 (2 cores), 1GB RAM, iOS 10.3.4, Mobile Safari | stories15M, int8, output layer pruned | 11.7 tok/s     | [llm-on-iphone5](https://github.com/sozdogan803-web/llm-on-iphone5) |
 
 iPhone 5: plain ES5 JavaScript in the browser, no WebAssembly and no native app. A PC serves the page and the 18MB model once; inference then runs on the phone.
+
+## E-readers
+
+| Device                                                | Model                     | Reported speed               | Project                                                                                                                              |
+| ----------------------------------------------------- | ------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Kindle Paperwhite 3, Cortex-A9, 512MB RAM, jailbroken | SmolLM2 135M / 360M, Q4_0 | 1.71 / 0.73 tok/s generation | [Inkwell](https://github.com/pragyaangaur/Inkwell) · [benchmarks](https://github.com/pragyaangaur/Inkwell#things-learned-on-the-way) |
 
 ## Wearables
 
@@ -115,7 +124,6 @@ Not a benchmark, just an extreme example from the list.
 We haven't found a documented on-device port for these yet. If one exists, or you build one, tell us (see Contributing below).
 
 - Game Boy / Game Boy Advance
-- Kindle (e-ink)
 - Graphing calculator (inference on the calculator itself)
 
 ## Foundations

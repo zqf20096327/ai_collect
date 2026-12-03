@@ -1,6 +1,6 @@
 <div align="center">
 
-https://github.com/user-attachments/assets/9d627f5e-53c1-442c-b279-6b4614b6c4fd
+https://github.com/user-attachments/assets/326a7438-c71c-4e00-9520-74821749dbf5
 
 <br />
 
@@ -235,9 +235,16 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 <br />
 <br />
 
-<img src="docs/screenshots/season-blossom.webp" width="280" alt="The notch with the Blossom seasonal effect" />
+<img src="docs/screenshots/season-minecraft.webp" alt="The Kiro dock with the Minecraft lantern seasonal effect over a running game" />
 <br />
-<sub><b>Blossom</b> — petals drifting over the notch.</sub>
+<sub><b>Minecraft Lantern</b> — pixel lanterns on the dock rim, each with a warm glow.</sub>
+
+<br />
+<br />
+
+<img src="docs/screenshots/season-rdr.webp" alt="The Kiro dock with the RDR Frontier seasonal effect over a running game" />
+<br />
+<sub><b>RDR Frontier</b> — tumbleweeds and desert dust rolling along the dock edge.</sub>
 
 </div>
 

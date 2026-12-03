@@ -57,7 +57,7 @@ Most browsers are built around the mouse. Octoweb is built around the keyboard �
 - **AI sidebar** (`⌘⇧A`) — Chat with a local AI agent about the current page. Streaming responses, code blocks with copy.
 - **Inline AI edit** (`⌘⇧E`) — Select text on any page, transform it with AI. Rewrite, summarize, translate.
 - **Proactive learning** — Background agent periodically analyzes your browsing and memorizes patterns. **Off by default** — it reads your tabs, history and page text, so you turn it on deliberately in Settings (`⌘,`).
-- **MCP server** — 44 tools for AI clients to control the browser. Navigate, click, type, screenshot, extract content, read and search mail, read the calendar and draft events, list and add tasks.
+- **MCP server** — 47 tools for AI clients to control the browser. Navigate, click, type, screenshot, extract content, read and search mail, read the calendar and draft events, list and add tasks.
 - **Mail** (`⌘⇧I`) — Gmail, iCloud, Outlook, Private Email, or any IMAP account in a pane beside the page: Important and Other, single-key triage, snooze, undo send, send later, search, attachment previews. Accounts are scoped per workspace.
 - **Calendar** (`⌘⇧D`) — The calendars of those same accounts (Google Calendar, Outlook, iCloud, CalDAV) in the pane: the next meeting with a Join button, an alert before it starts, `⌘J` to join from anywhere, list/day/week views, RSVP, quick add in plain English ("Lunch with anna@x.com tomorrow 1pm"), and your free times copied as text. Subscribe to `webcal://` / ICS feeds, import `.ics` files (drop them on the pane), and answer invitations right in the mail message. With mail AI on: an event drafted from an email, free times offered in a reply, meeting prep from the guests' mail and last notes, and tasks or a follow-up from the meeting's notes.
 - **Notes** (`⌘⇧J`) — One markdown file per workspace. `⌥⌘J` captures the page as a task, or the selection as a quote.
@@ -201,6 +201,8 @@ Claude Desktop / octomind / any MCP client
 | `browser_press_key` | Press a key; Enter on a form input submits like a real keypress |
 | `browser_select_option` | Select an option in a `<select>` by value or label |
 | `browser_screenshot` | Take a screenshot (`full_page: true` for entire page) |
+| `browser_control_animations` | Pause, seek to a reproducible frame, or resume CSS and Web Animations. |
+| `browser_start_video` / `browser_stop_video` | Record and collect a silent H.264 MP4 of one tab, including off-screen animations. [Limits, ownership and comparison](docs/video-capture.md) |
 | `browser_console_messages` | Recent console output + JS errors of the page |
 | `browser_network_requests` | Recent fetch/XHR activity with statuses and timings |
 | `browser_handle_dialog` | Arm auto-answers for upcoming `alert`/`confirm`/`prompt` dialogs |
@@ -226,7 +228,23 @@ Claude Desktop / octomind / any MCP client
 
 **Workspace routing:** one server serves every workspace. A request's `X-Octoweb-Workspace` token says which workspace it acts on; callers that send no token fall through to the first workspace. The sidebar's agent sessions carry their token automatically, so an agent driving tabs in a background workspace never disturbs the one you're looking at.
 
-Point Claude Desktop at `http://localhost:3434/mcp` and it can browse, read, fill forms, and navigate — all while you watch.
+**Connect another agent:** Open **Settings (⌘,) → MCP**, choose the workspace, then **Copy local config**. The panel shows the actual bound address, including an `OCTOWEB_MCP_PORT` override. Paste the JSON into an HTTP MCP client that supports request headers (for example, a private Claude Code MCP config). Don't paste it into a chat or commit it: it contains a secret. In an Octoweb sidebar chat, `/mcp list` shows the servers and tools that *that agent* has loaded.
+
+**Connect from outside your Mac:** Do **not** forward port 3434 or the panel's local endpoint. It intentionally accepts headerless local clients. Instead:
+
+1. In **Settings → MCP → Tunnel provider**, choose a provider and follow its one-time setup on the Mac:
+
+   | Provider | Setup | Terminal command (the panel fills in `PORT`) |
+   |---|---|---|
+   | [Cloudflare Quick Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/) | `brew install cloudflared`; no account | `cloudflared tunnel --url http://127.0.0.1:PORT --http-host-header localhost` |
+   | [ngrok](https://ngrok.com/docs/getting-started) | `brew install --cask ngrok`, then run the add-authtoken command from your ngrok dashboard | `ngrok http http://127.0.0.1:PORT --host-header=localhost --inspect=false` |
+   | [Localtunnel](https://github.com/localtunnel/localtunnel) | `brew install localtunnel`; no account | `lt --port PORT --local-host 127.0.0.1` |
+
+2. Run the command **from the panel** in Terminal. It forwards the separate loopback listener that requires a workspace bearer on every request, including tool discovery. None of the commands need your MCP secret or an open inbound firewall port.
+3. Choose the workspace and **Copy tunnel config**. In the remote agent's private config replace **only the URL** with the public HTTPS address printed by your tunnel client, followed by `/mcp`. Keep the copied `Authorization: Bearer …` header. Only workspaces for which you copy a tunnel config get a remote secret; local and sidebar tokens do not work on the tunnel. Use **Streamable HTTP**, not SSE. As a quick check, the tunnel's `/mcp` URL without credentials should return HTTP **401**; a configured client should be able to list tools and call `browser_get_tabs` for the selected workspace.
+4. Keep Octoweb and the selected tunnel client running while connected. Press **Ctrl+C** in the tunnel terminal **before quitting Octoweb**. A new tunnel may have a different public URL; restarting Octoweb also changes the protected port and invalidates the workspace secrets. After a restart, repeat steps 2–3.
+
+The tunnel is read-only: it exposes tabs, page text, history, saved links, mail, calendar and tasks available to that workspace (including shared accounts). Browser control and writes remain local. These commands are for temporary sharing: the HTTPS address is public and the selected provider terminates TLS, so use only data you trust it to handle. Choosing a provider in Settings does not start or stop a tunnel.
 
 **Seeing and pausing agents.** While an agent works in a tab, the address bar shows a chip (`Agent in 2 tabs`) until two minutes after its last call, and those tabs carry an `Agent` pill in the command palette. Clicking the chip pauses every agent: each tool call is refused with a message telling the agent not to retry, until you click the chip again. The pause is not kept across a restart.
 
@@ -266,7 +284,7 @@ Every shortcut is configurable in Settings (`⌘,`) — remaps persist to `~/.co
 | `⌘E` | Edit address |
 | `⌘S` | Screenshot (viewport) — copy to clipboard |
 | `⌘⇧S` | Screenshot (full page) — copy to clipboard |
-| `⌘F` | Toggle find-in-page bar |
+| `⌘F` | Find in the focused page, assistant, or terminal pane |
 | `⌘⇧F` | Follow a link on the page by keyboard |
 | `⌘/` | Show keyboard shortcuts |
 | `⌘,` | Settings |
@@ -409,7 +427,7 @@ Prompt history works the same as the sidebar (`Ctrl+P/N/R/E/U`).
 
 ### Find-in-page (`⌘F`)
 
-Full-text search with highlighting. Uses CSS Custom Highlight API for fast, native rendering.
+On a page, matches use the CSS Custom Highlight API. In the terminal, Find searches only the focused split’s output, including scrollback; Escape returns the keyboard to that shell.
 
 | Shortcut | Action |
 |----------|--------|

@@ -1,6 +1,6 @@
 # Sheaf
 
-![Downloads](https://img.shields.io/github/downloads/NegiAkash890/sheaf/total?label=downloads&color=285f50) ![Stars](https://img.shields.io/github/stars/NegiAkash890/sheaf?style=flat&color=285f50) ![Status](https://img.shields.io/badge/status-public%20beta-b8860b)
+![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FNegiAkash890%2Fsheaf%2Fmetrics%2Fmetrics%2Fbadges%2Fdownloads.json) ![Stars](https://img.shields.io/github/stars/NegiAkash890/sheaf?style=flat&color=285f50)
 
 **Messy folders, turned into tidy collections.** Sheaf is a free Mac app that reads what is inside your files, groups the ones that belong together, and lets you find anything by person, place, thing or idea instead of by file name. You approve every move and can undo it. The AI runs on your Mac.
 
@@ -8,7 +8,7 @@
 
 ![Sheaf sorting a messy folder: every file is placed in a collection named for what it holds](screenshots/library.png)
 
-> **The source goes public at 100 stars.** It is private for now. When this repository reaches 100 stars, the source code is published so anyone can read it and build on it. A star is how you vote for that. Until then, [PRIVACY.md](PRIVACY.md) and [how to verify it yourself](docs/VERIFY-PRIVACY.md) list what you can check.
+> **Open source (Apache-2.0).** Read the code, build it, and check the privacy claims yourself. [CI](.github/workflows/ci.yml) fails any change that adds a network call outside your own Mac. Start with [how to verify it yourself](docs/VERIFY-PRIVACY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - **Local only.** No account, no cloud, no telemetry. The only network connection is to the model server on your own Mac.
 - **Never moves anything without your approval.** Every change is journaled and can be undone.
@@ -56,7 +56,7 @@ You can switch any time in Settings; the other size downloads when you pick it. 
 
 ## Privacy
 
-Your files and their contents never leave your Mac. See [PRIVACY.md](PRIVACY.md) for what Sheaf does on the network, and [how to verify it yourself](docs/VERIFY-PRIVACY.md).
+Your files and their contents never leave your Mac. See [PRIVACY.md](PRIVACY.md) for what Sheaf does on the network, and [how to verify it yourself](docs/VERIFY-PRIVACY.md). The code is public, so you can also read it: only `OllamaClient.swift` and `OllamaInstaller.swift` touch the network, and `./scripts/check-local-only.sh` enforces that.
 
 ## Documentation
 
@@ -70,4 +70,17 @@ Your files and their contents never leave your Mac. See [PRIVACY.md](PRIVACY.md)
 
 Bugs, wrong groupings and ideas are very welcome: [open an issue](../../issues/new/choose). Describe files rather than attaching them. See [CONTRIBUTING.md](CONTRIBUTING.md) for ways to help and [SECURITY.md](SECURITY.md) for reporting vulnerabilities privately.
 
-Licence: [free to use](LICENSE.txt).
+## Build from source
+
+How the code is laid out: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+```
+swift build
+./scripts/test.sh
+```
+
+Needs macOS 14+ and Swift 5.10. Set `SHEAF_NO_SPARKLE=1` to build without the updater. Evals are in [bench/](bench/README.md); they need local models and are not run in CI.
+
+## Licence
+
+[Apache-2.0](LICENSE). The Sheaf name and icon are not covered by the licence: please do not ship a fork under the Sheaf name.

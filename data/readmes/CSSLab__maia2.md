@@ -11,6 +11,12 @@
 > [paper](https://arxiv.org/abs/2605.19091), and
 > [website](https://www.maiachess.com/).
 
+> [!NOTE]
+> [Maia4All](https://github.com/CSSLab/maia4all) adapts Maia-2 to individual
+> players from a small number of games.
+> See its [checkpoints and data](https://huggingface.co/datasets/lilvjosephtang/maia4all)
+> and [paper](https://openreview.net/forum?id=iw4kjcw319).
+
 Maia-2 is a unified, skill-aware chess model for predicting human moves and
 outcomes across Elo levels. This repository is the official implementation of
 the NeurIPS 2024 paper
@@ -214,8 +220,7 @@ analysis rather than exactly reproducing every result in Figure 4.
 ## Citation
 
 ```bibtex
-@inproceedings{
-tang2024maia,
+@inproceedings{tang2024maia,
 title={Maia-2: A Unified Model for Human-{AI} Alignment in Chess},
 author={Zhenwei Tang and Difan Jiao and Reid McIlroy-Young and Jon Kleinberg and Siddhartha Sen and Ashton Anderson},
 booktitle={The Thirty-eighth Annual Conference on Neural Information Processing Systems},
@@ -234,9 +239,21 @@ url={https://openreview.net/forum?id=2ltBRzEHyd}
 }
 ```
 
-Please cite the relevant paper(s) and consider starring both
-[Maia-2](https://github.com/CSSLab/maia2) and
-[Maia-3](https://github.com/CSSLab/maia3).
+```bibtex
+@article{tang2026learning,
+title={Learning to Imitate with Less: Efficient Individual Behavior Modeling in Chess},
+author={Zhenwei Tang and Difan Jiao and Eric Xue and Reid McIlroy-Young and Jon Kleinberg and Siddhartha Sen and Ashton Anderson},
+journal={Transactions on Machine Learning Research},
+issn={2835-8856},
+year={2026},
+url={https://openreview.net/forum?id=iw4kjcw319}
+}
+```
+
+Please cite the relevant paper(s) and consider starring
+[Maia-2](https://github.com/CSSLab/maia2),
+[Maia-3](https://github.com/CSSLab/maia3), and
+[Maia4All](https://github.com/CSSLab/maia4all).
 
 ## Contributing and contact
 
@@ -250,5 +267,16 @@ public issue.
 
 ## License
 
-Maia-2 is released under the
-[MIT License](https://github.com/CSSLab/maia2/blob/main/LICENSE).
+The Maia-2 code and the released model weights (`rapid_model.pt` and
+`blitz_model.pt`) are covered by the
+[MIT License](https://github.com/CSSLab/maia2/blob/main/LICENSE). Commercial
+use is permitted. You may run the models on your own server, or ship the
+weights or a converted copy (for example, ONNX) inside an application. If you
+redistribute the code or weights, retain the copyright notice and license
+text. Citing the paper is appreciated but not required.
+
+This license covers Maia-2 only. The original
+[Maia](https://github.com/CSSLab/maia-chess) and
+[Maia4All](https://github.com/CSSLab/maia4all) are licensed under GPL-3.0, and
+[Maia-3](https://github.com/CSSLab/maia3) is licensed under AGPL-3.0, weights
+included.

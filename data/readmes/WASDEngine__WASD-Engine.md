@@ -93,12 +93,12 @@ WASD Engine orchestrates agents to create art, music, and game logic, so your vi
 
 ## Build true multiplayer games.
 
-WASD Engine hosts your game on the web, packages it for Mac, Windows, Android, and iOS, gets every update to your players, and runs the servers for your online games.
+WASD Engine publishes your game for Mac and Windows, packages it for Android, iOS, and the web, gets every update to your players, and runs the servers for your online games.
 
-1. **Web games.** Export / Share puts your game on its own page at wasdengine.com, playable in any browser from a link. List it on Explore or keep the link private.
-2. **Mac & Windows downloads.** Add downloads to the same page: WASD Engine exports a Windows .exe and a Mac app for you, and players who use WASD Engine install your game in one click.
+1. **Mac & Windows games.** Export / Share puts your game on its own page at wasdengine.com with a Windows .exe and a Mac app that WASD Engine exports for you, and players who use WASD Engine install it in one click. List it on Explore or keep the link private.
+2. **Browser play, when you want it.** Check Web, and the same page also plays your game in any browser, as a second choice after the app.
 3. **Phones, tablets, and other sites.** Export / Share also builds your game into files you keep: an Android app (with Android Studio installed), an Xcode project for iPhone and iPad, and a Web build ready for itch.io or any web host.
-4. **Over-the-air updates.** Release a new version and it reaches every player: the web page plays it at once, installed games get the update, and online games update with their servers, so everyone plays the same version.
+4. **Over-the-air updates.** Release a new version and it reaches every player: installed games get the update, the web page plays it at once, and online games update with their servers, so everyone plays the same version.
 5. **Multiplayer, servers included.** Ask your agent to "make this game multiplayer for up to 8 friends." It adds online play to your game, and WASD Engine runs the rest: player sign-in, lobbies, the connections between players, and the game servers. Player-hosted games are free: one player hosts a lobby and friends join with a 6-letter code. Dedicated servers start at $5 a month: players join any time, a server sleeps while nobody plays and wakes in seconds, and your world is backed up every hour. The [multiplayer guide](../docs/user/guide/multiplayer.md) compares the two.
 
 ## Built from plugins. Shaped by you.
@@ -127,7 +127,9 @@ Every capability in WASD Engine is a plugin. Use it as a complete workbench, or 
 
 Connect your existing subscription to WASD Engine for free using MCP. WASD Engine runs an MCP server on your computer that gives Claude Code, Codex, or any other agent the same game tools, and the games it builds play in the WASD Engine window. Bring the agent you already pay for, whether it runs on ChatGPT, Claude, Gemini, Grok, MiniMax, Kimi, or GLM.
 
-To connect one, sign in to WASD Engine: the introduction that follows ends with **Set up with another agent**, which **Settings → Other agents** keeps for later. Paste the prompt it gives you into your agent.
+To connect one, choose **With another agent** when the Desktop app's introduction asks how you will build your games. It shows **Set up with another agent**, which **Settings → Other agents** keeps for later, and then you sign in to WASD Engine. Paste the prompt it gives you into your agent.
+
+While you build with another agent, WASD Engine lists your agent's game projects in place of the chat. **Playtest** plays a game in the WASD Engine window, and **Export / Share** and **Create devlog** give you a prompt for your agent that releases, shares, or exports the game, or makes a devlog video of it.
 
 ## Plans
 
@@ -146,7 +148,7 @@ New accounts start on a waitlist: [join it](https://wasdengine.com/signup), or s
 - **Creative tools without the windows.** Blender, GIMP, and SuperCollider run headless behind MCP servers. The agent looks at its work through rendered previews, snapshots, and audio analysis with waveform and spectrogram images, and exports glTF models, textures, sprite sheets, and audio files into your project.
 - **Free assets on tap.** The `polyhaven_*` tools search Poly Haven's CC0 library by description in any language, show an asset's formats, sizes, and preview, and download one format and resolution into your project, with every file's checksum verified and nothing overwritten that you edited. The `ambientcg_*` tools do the same for ambientCG's CC0 materials, decals, and skies, found by keywords, and write only the texture maps of the archive they download.
 - **Game projects with Git built in.** Each game project is a folder under `Documents/WASD Engine` with its own Git repository. Turn on Change requests & worktrees, and parallel Sessions each work on their own branch in a Git worktree, so they never overwrite each other.
-- **Game know-how out of the box.** New Sessions use the Game developer preset with skills for Godot 4 (`godot-project`), design planning (`game-design-doc`), the look of 3D games (`game-look`), and online multiplayer (`multiplayer`). A skill directory with the same name under `.agents/skills/` or `.dsh/skills/` in your project replaces the bundled copy, so a team can pin its own engine conventions.
+- **Game know-how out of the box.** New Sessions use the Game developer preset with skills for Godot 4 (`godot-project`), design planning (`game-design-doc`), the look of 3D games (`game-look`), menus and HUDs (`game-ui`), and online multiplayer (`multiplayer`). A skill directory with the same name under `.agents/skills/` or `.dsh/skills/` in your project replaces the bundled copy, so a team can pin its own engine conventions.
 - **Every piece is a plugin.** WASD Engine is built on the Cordis plugin architecture: every tool, panel, and provider is a plugin row in a profile, and the Plugins page switches the game tools on and off.
 - **Private by default.** Model requests carry no copy of your Session log unless you turn the Session log option on in Settings, and product analytics and telemetry exports are off. Sessions, settings, and credentials stay in `~/.wasdengine`.
 - **Desktop, browser, or terminal.** Use the Desktop app, the Web UI (`dsh web`), or the `dsh` command line, including `dsh acp` for editors and `dsh sdk` for SDK clients.

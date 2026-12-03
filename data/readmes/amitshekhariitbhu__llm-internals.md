@@ -583,6 +583,29 @@ Let's get started: [Grouped Query Attention](https://outcomeschool.com/blog/grou
 
 ---
 
+## How does Multi-Head Latent Attention work?
+
+In this blog, we will learn about how Multi-Head Latent Attention works. We will also see why the KV cache becomes a big memory problem, how Multi-Query and Grouped-Query Attention tried to solve it, how MLA compresses keys and values into a small latent vector, the weight-merging trick that keeps it fast, how decoupled RoPE handles position information, and where it works well and where it has trade-offs.
+
+We will cover the following:
+
+* What is attention?
+* What is multi-head attention?
+* The problem: the KV cache becomes huge
+* Earlier fixes: Multi-Query and Grouped-Query Attention
+* What is Multi-Head Latent Attention?
+* How does MLA work step by step?
+* How much memory does MLA save?
+* Merging the weights
+* The position problem and decoupled RoPE
+* MLA in code
+* MHA vs MQA vs GQA vs MLA
+* Where it works well and where it has trade-offs
+
+Let's get started: [How does Multi-Head Latent Attention work?](https://outcomeschool.com/blog/multi-head-latent-attention-mla)
+
+---
+
 ## Math Behind RoPE (Rotary Position Embedding)
 
 In this blog, we will learn about the math behind Rotary Position Embedding (RoPE) and why it is used in modern Large Language Models.
@@ -913,6 +936,29 @@ We will cover the following:
 * Frequently asked questions
 
 Let's get started: [Why Do LLMs Hallucinate? The Token-Level Explanation](https://outcomeschool.com/blog/why-do-llms-hallucinate-the-token-level-explanation)
+
+---
+
+## How does Mechanistic Interpretability work?
+
+In this blog, we will learn about how Mechanistic Interpretability works. We will also see why a neural network is called a black box, what features and circuits mean, why one neuron often does many jobs, how sparse autoencoders pull ideas apart, how researchers test their guesses by changing the insides of a model, and where this field works well and where it still fails.
+
+We will cover the following:
+
+* What is a neural network?
+* The black box problem
+* What is Mechanistic Interpretability?
+* Features: the ideas inside the model
+* Circuits: how features connect
+* The problem: one neuron, many jobs
+* Superposition: why it happens
+* Sparse Autoencoders: pulling ideas apart
+* Testing our guesses with interventions
+* A real example: induction heads
+* The full workflow
+* Where it works well and where it fails
+
+Let's get started: [How does Mechanistic Interpretability work?](https://outcomeschool.com/blog/mechanistic-interpretability)
 
 ---
 

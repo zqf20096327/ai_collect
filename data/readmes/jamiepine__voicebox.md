@@ -91,7 +91,7 @@
   </a>
 </p>
 
-Voicebox is built and maintained with [Capy](https://capy.ai?utm_source=voicebox&utm_medium=readme&utm_campaign=built-with-capy). A Capy Captain thread directs the project day to day, and its crew threads test, rebase, and review each contributor pull request on Linux and on a Mac Studio before Jamie merges it. Voicebox stays free and open source under the MIT license, with no splash screens, banners, or interruptions in the app.
+Voicebox is built and maintained with [Capy](https://capy.ai?utm_source=voicebox&utm_medium=readme&utm_campaign=built-with-capy). A Capy Captain thread directs the project day to day, and its crew threads test, rebase, and review each contributor pull request on Linux and on a Mac Studio before Jamie merges it. Voicebox stays free and open source (the source is MIT, see [License](#license)), with no splash screens, banners, or interruptions in the app.
 
 **[Try Capy →](https://capy.ai?utm_source=voicebox&utm_medium=readme&utm_campaign=built-with-capy)** · [How Voicebox is built](https://voicebox.sh/built-with-capy)
 
@@ -116,7 +116,7 @@ The two cloud incumbents sit on opposite halves of the voice I/O loop — Eleven
 - **Voice personalities** — attach a free-form persona to any voice profile, then Compose, Rewrite, or Respond via a bundled local LLM — agents can invoke the same modes over MCP
 - **API-first** — REST API plus a built-in MCP server for integrating voice I/O into your own apps and agents
 - **Native performance** — built with Tauri (Rust), not Electron
-- **Runs everywhere** — macOS (MLX/Metal), Windows (CUDA), Linux, AMD ROCm, Intel Arc, Docker
+- **Runs everywhere** — macOS (MLX/Metal), Windows (CUDA), Linux (CUDA or ROCm), Docker. Installers ship CPU, CUDA and Linux ROCm; Intel Arc works only from source with an XPU build of PyTorch
 
 ---
 
@@ -310,8 +310,8 @@ Use cases: agent dev loops (dictate a question, hear the answer in a cloned voic
 | Windows (NVIDIA)         | PyTorch (CUDA) | Auto-downloads CUDA binary from within the app |
 | Linux (NVIDIA)           | PyTorch (CUDA) | Auto-downloads native Linux CUDA binary from within the app |
 | Linux (AMD)              | PyTorch (ROCm) | Downloads native Linux ROCm binary in-app; auto-configures HSA_OVERRIDE_GFX_VERSION |
-| Windows (any GPU)        | DirectML       | Universal Windows GPU support                  |
-| Intel Arc                | IPEX/XPU       | Intel discrete GPU acceleration                |
+| Windows (any GPU)        | DirectML       | From source only, with `torch-directml` installed; the installers do not include it |
+| Intel Arc                | PyTorch (XPU)  | From source only, with an XPU build of PyTorch; the installers do not include it |
 | Any                      | CPU            | Works everywhere, just slower                  |
 
 ---
@@ -538,7 +538,7 @@ Voicebox's code is MIT, but each model's weights carry their own licence. Where 
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+Voicebox's source code is MIT licensed; see [LICENSE](LICENSE). The distributed desktop and server binaries bundle GPL-3.0 components (pedalboard, espeak-ng, phonemizer, pykakasi) and are distributed under GPL-3.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), the [GPL-3.0 text](legal/GPL-3.0.txt) and the [source offer](legal/SOURCE_OFFER.md). The exact source of each GPL-3.0 component is attached to every GitHub release.
 
 ---
 

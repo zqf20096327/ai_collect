@@ -151,6 +151,31 @@ async with Sandbox(image="ubuntu-desktop", enable_display=True) as sb:
     await sb.mouse_click("left")
 ```
 
+### Bring your own Docker image
+
+Turn any Docker image or Dockerfile into a sandbox image. This needs Docker and the `dev` extra (`pip install 'quick-sandbox[dev]'`). Images are stored under `~/.quicksand/images/<name>/`.
+
+```bash
+quicksand dev build-image python:3.12 --name py312      # from a Docker tag
+quicksand dev build-image ./Dockerfile --name my-tool   # from a Dockerfile with any FROM
+```
+
+Then launch it by name like any other image. Saves, checkpoints, mounts, and port forwards all work.
+
+```python
+async with Sandbox(image="py312", memory="2G") as sb:
+    result = await sb.execute("python --version")
+```
+
+By default, the container filesystem is stored unmodified and booted with `quicksand-kernel` (included in the `dev` extra), so any image works — including distroless and scratch. Mounts, disk growth, and saves work with no tooling in the guest because the agent performs them directly, and the image's `ENV` and `WORKDIR` apply to `execute()` (the full Docker metadata is also available on `sb.image_config`). Images without a shell run commands through the list form:
+
+```python
+async with Sandbox(image="tiny") as sb:   # built from gcr.io/distroless/python3-debian12
+    result = await sb.execute(["/usr/bin/python3", "-c", "print('hi')"])
+```
+
+Re-running `build-image` is a no-op until the source image changes, and `--rebuild` forces a fresh pull.
+
 ### Configuration
 
 Here are all of the Sandbox configuration options:
@@ -180,17 +205,16 @@ Sandbox(
 
 ## Available images
 
-| Image | Type | Wheel size | Install command | What is it |
-|-------|------|-----------|-----------------|------------|
-| `ubuntu` | Base | ~309-357 MB | `quicksand install ubuntu` | Ubuntu 24.04 headless |
-| `alpine` | Base | ~82-85 MB | `quicksand install alpine` | Alpine 3.23 headless (faster boot) |
-| `ubuntu-desktop` | Overlay (`ubuntu`) | ~273-281 MB | `quicksand install ubuntu-desktop` | Ubuntu 24.04 + Xfce4 + Firefox |
-| `alpine-desktop` | Overlay (`alpine`) | ~346-363 MB | `quicksand install alpine-desktop` | Alpine 3.23 + Xfce4 + Chromium |
-| `quicksand-agent` | Overlay (`ubuntu`) | ~306-335 MB | `quicksand install quicksand-agent` | Ubuntu + Python 3.12, uv, build-essential, requests, pyyaml, ddgs, markitdown |
-| `quicksand-cua` | Overlay (`quicksand-agent`) | ~489-500 MB | `quicksand install quicksand-cua` | Agent Sandbox + Xvfb, x11vnc, noVNC, Playwright, Chromium |
+| Image | Install command | What is it |
+|-------|-----------------|------------|
+| `ubuntu` | `quicksand install ubuntu` | Ubuntu 24.04 headless |
+| `alpine` | `quicksand install alpine` | Alpine 3.23 headless (faster boot) |
+| `ubuntu-desktop` | `quicksand install ubuntu-desktop` | Ubuntu 24.04 + Xfce4 + Firefox |
+| `alpine-desktop` | `quicksand install alpine-desktop` | Alpine 3.23 + Xfce4 + Chromium |
+| `quicksand-agent` | `quicksand install quicksand-agent` | Ubuntu 24.04 + Python 3.12, uv, build-essential, requests, pyyaml, ddgs, markitdown |
+| `quicksand-cua` | `quicksand install quicksand-cua` | Ubuntu 24.04 + Python 3.12, Xvfb, x11vnc, noVNC, Playwright, Chromium |
 
-Sizes are approximate full image-wheel downloads for the September 14, 2026 releases
-and vary by architecture. Overlay sizes exclude their base images.
+All shipped images are standalone pristine rootfs packages that share the `quicksand-kernel` package at boot.
 
 ## Building from source
 
@@ -218,7 +242,7 @@ uv run uvr build --all-packages
 
 | Guide | When to use |
 |-------|------------|
-| [Creating Images](docs/contributor-guide/01-creating-images.md) | Build a new base or overlay image package |
+| [Creating Images](docs/contributor-guide/01-creating-images.md) | Build a new image package |
 | [Extending the Sandbox](docs/contributor-guide/02-extending-the-sandbox.md) | Add a method, OS, architecture, or QEMU flag |
 | [Testing](docs/contributor-guide/03-testing.md) | Run or write tests |
 | [Releasing](docs/contributor-guide/04-releasing.md) | Cut a release |

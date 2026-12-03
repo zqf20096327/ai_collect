@@ -1,10 +1,11 @@
 # SentriPet
 
-**English** | [繁體中文](README.zh-TW.md)
+**English** | [繁體中文](README.zh-TW.md) · Website: **[daven55663.github.io/SentriPet-AI](https://daven55663.github.io/SentriPet-AI/)**
 
 [![CI](https://github.com/daven55663/SentriPet-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/daven55663/SentriPet-AI/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/daven55663/SentriPet-AI)](https://github.com/daven55663/SentriPet-AI/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![Donate with PayPal](https://img.shields.io/badge/donate-PayPal-00457C?logo=paypal)](https://www.paypal.com/paypalme/OUTIEN)
 [![Development environment](https://img.shields.io/badge/dev%20environment-Windows%2011%20%C2%B7%20Core%20Ultra%207%20265KF-0078D4)](docs/environment.md)
 
 **A desktop pet that shows how much of your AI plan is left — and nudges you to use it before it resets.**
@@ -144,7 +145,8 @@ latest release — only that question, without any usage data — and when a new
 | Homebrew | closes SentriPet, runs `brew upgrade --cask sentripet` and opens it again |
 | a downloaded copy on macOS or Linux | opens the release page |
 
-Settings, themes and records are kept. Turn the check off in *Settings → General → Check for new versions*; *Check now*
+The same daily check also refreshes SentriPet's list of AI tools (see *AI tools that come out later*). Settings, themes
+and records are kept. Turn the check off in *Settings → General → Check for new versions*; *Check now*
 next to it (or *Check for a new version* in the tray menu) looks right away and also offers a version you skipped.
 During quiet hours or while a full-screen app is in front, the daily check waits.
 
@@ -190,6 +192,7 @@ SentriPet looks for AI tools on your computer and every one it finds becomes a p
 | Reminders | Quota notifications, "nudge me to use up weekly quota", quiet hours, warning and critical thresholds |
 | Quota use | The last 8 weekly/monthly windows per quota and their average; a notification with the summary at each reset; the usage report |
 | Growth and achievements | Growing pets on or off, the level and its experience, the ten achievements and how far you are |
+| Phone | Phone sync for the coming phone apps (3.0): off by default, encrypted, paired by QR code, directly on the same Wi-Fi; *away from home* also through an encrypted relay, renewed whenever the phone is back on your Wi-Fi (at least every 14 days) ([how it works and privacy](docs/phone-sync.md)) |
 | For other programs | `usage.json` for your scripts, the local page for OBS ([format and options](docs/usage-json.md)) |
 | General | Language, start at sign-in, open the settings / log / program folder |
 
@@ -216,6 +219,19 @@ the widget: the bar that's about to expire blinks and the pet's face changes; th
 
 Each new level shows one notification (not repeated after a restart). The pets never interrupt while an AI is working, and
 don't nudge while the 5-hour quota is used up (you couldn't use it anyway). Turn it off in *Settings → Reminders*.
+
+### Reset credits
+
+Some AIs now and then hand out credits that reset your limits on the spot (Codex: "Full reset (Weekly + 5 hr)", each
+expiring after a month). SentriPet shows how many you have and when the first one expires on the hover card, reminds you
+once when one has 3 days left and once in its last day, and mentions them when a quota is nearly used up. It only reads
+them: spending one is the AI's own command.
+
+- **Codex** tells its credits through the official `codex app-server`, so they appear by themselves.
+- **Every other AI** is read the same way the day its own data (a status line, a cache, a log, a plugin's answer) carries
+  them. Until then, enter the credits you got in *Settings → Reset credits*: pick the AI and the expiry date.
+- **The report** marks a weekly quota that was reset before its time, for every AI, and whether a credit was used
+  (a credit entered by hand is then used up, the one that expires first).
 
 ### "Done or waiting for you" (Claude Code, Codex)
 
@@ -380,6 +396,16 @@ The Claude desktop app's records don't include reset times, so SentriPet estimat
 Code status line for the official times, or type the time shown on Claude's *Settings → Usage* page once into
 *Settings → AI services → Claude weekly reset time* (e.g. `Thu 23:00`).
 
+**I changed my Claude plan (e.g. Pro to Max)**
+The percentages always come from Claude itself (the desktop app's records or the Claude Code status line), so they follow the
+new plan at once. Only the estimate between two records needs an exchange rate, how many tokens make one percentage point,
+which SentriPet fits on your own records of the last 8 days. When the records since some moment differ from the ones before by
+more than 2× (a new plan, or Claude changed its limits), only the newer ones count, so the estimate catches up after the
+desktop app's next record or two; with the status line connected, after a few Claude Code replies. Each model's tokens weigh
+what its API price says, unless the desktop app's records measured otherwise: the same tokens on Fable 5.2 count 3.5× and on
+Mythos 5.2 3× those on Opus 5.5 (their API price says 2×). The 5-hour window starts on the 10 minutes your first request falls in, as
+Claude's own reset times do, and the hover card says how far the estimate was from the last official records.
+
 **The pet is in the way**
 Turn on *Click-through* in *Settings → Appearance* and clicks go straight through it (turn it off from the tray icon).
 You can also make it smaller or move it to another screen.
@@ -393,16 +419,38 @@ Click the tray icon, or start SentriPet again (a second start brings the running
 
 ## Where the numbers come from
 
-Everything stays on your computer. SentriPet never reads or sends sign-in credentials. The only request of its own
-is the daily look for a new version (GitHub, the version number only; it can be turned off).
+Everything stays on your computer. SentriPet never reads or sends sign-in credentials. Its only requests of its own
+are the daily look for a new version and the download of its list of AI tools, both from GitHub, without any usage data
+(they can be turned off). Only if you turn on phone sync (off by default) does SentriPet hand out usage numbers: an
+encrypted snapshot, without e-mail addresses, paths or chat contents, that only your paired phone can read
+([details](docs/phone-sync.md)). With *away from home* also on, the same sealed snapshot and the "done / waiting"
+notifications go through a relay that only ever sees ciphertext, and the relay deletes everything 14 days after the
+phone was last on your Wi-Fi.
 
 | AI | Source | How often |
 |---|---|---|
-| Claude | The Claude desktop app's own `plan-usage-history.json` (the same numbers as *Settings → Usage*), plus the token counts in Claude Code's local transcripts (numbers only, never the content); with the status line connected, the official usage and reset times Claude Code hands to it | The desktop app writes a sample now and then (it used to be every 15 minutes; recent versions write one mostly when they start); after it, SentriPet estimates from Claude Code's tokens, calibrated on your own samples of the last 8 days and kept for when there are no new ones (on the development machine about 1 percentage point off the official numbers); the status line updates after every Claude Code reply |
+| Claude | The Claude desktop app's own `plan-usage-history.json` (the same numbers as *Settings → Usage*), plus the token counts in Claude Code's local transcripts (numbers only, never the content); with the status line connected, the official usage and reset times Claude Code hands to it | The desktop app writes a sample now and then (it used to be every 15 minutes; recent versions write one mostly when they start); after it, SentriPet estimates from Claude Code's tokens, calibrated on your own samples of the last 8 days (each model's tokens weighted by its API price, or by what your samples measured for Fable 5.2 and Mythos 5.2; after a change of plan only the samples since count; when the desktop app has no samples close enough together, the 5-hour rate follows from the weekly one) and kept for when there are no new ones (on the development machine, 0.8 percentage points from the next official sample on average, over 20 samples since mid-November); the status line updates after every Claude Code reply |
 | Codex | The official `codex app-server` (`account/rateLimits/read`), plus the rate limits in `~/.codex/sessions` | Every 5 minutes by default; the local records update live while you use Codex |
 | Copilot | Copilot CLI's quota cache | When you use Copilot CLI |
+| Grok Build | The credits answer Grok Build writes into its own log (`~/.grok/logs/unified.jsonl`) each time it asks xAI: the share of the weekly or monthly pool used, when the period ends, the plan | Whenever you use Grok Build |
 | Ollama | `http://127.0.0.1:11434` (no quota, shows the loaded models) | 30 seconds |
-| Others | Gemini (desktop app and CLI), Cursor, Windsurf, LM Studio… are detected and listed in the settings; add their usage with a plugin | — |
+| agy (Antigravity CLI) | The official quota buckets agy hands to its status line, once *Connect the agy status line* is on (only the remaining share and reset time are kept) | Whenever agy updates its status line |
+| Others | Gemini desktop, Gemini CLI, Cursor, Windsurf, LM Studio… are detected and listed in the settings; add their usage with a plugin. The Gemini desktop app keeps no quota on the computer (it lives on Google's servers only) | — |
+
+The plan names come from the same places (Codex, Copilot, agy, Grok Build). For Claude, SentriPet reads only
+`organizationType` and `organizationRateLimitTier` from Claude Code's own `~/.claude.json` (`Max 5x`, `Pro`…); that file
+holds no sign-in tokens, and its other fields are not used. When the desktop app and the terminal are different accounts,
+the plan is shown on the *Claude CLI* pet, since the file belongs to the terminal's account.
+
+## AI tools that come out later
+
+SentriPet recognises AI tools from a list (`src/Core/catalog.json`) that ships with the program and, since 2.8, is refreshed
+from GitHub with the daily check for a new version — so a newly added tool is recognised without waiting for a release.
+The list is data only: names, colours, folders to look for and command names to look up on the PATH, nothing is run;
+every entry is checked and a broken one is skipped. A tool that hands its quota to a status-line command, as Claude Code
+and agy do, can get its own pet through the same list: SentriPet adds itself as that tool's status line (the user turns
+it on; the tool's own status line keeps showing) and finds the quota buckets in the data it receives. Tools that keep no
+quota on the computer can still be shown with a plugin.
 
 ## Other AIs (plugins)
 
@@ -468,6 +516,29 @@ The development log (in Chinese) is [docs/DEVLOG.md](docs/DEVLOG.md); the machin
 The settings file is `settings.json`, the log `logs/app.log`; `usage.json` when *Write usage.json* is on, `lines.json` for your own lines, `report.json` and `progress.json` for the quota-use report and the growing pets. Weekly pictures
 go to `Pictures/SentriPet`.
 
+## Coming next: 3.0 on your phone
+
+SentriPet 3.0 brings the quota to iPhone and Android: home-screen and lock-screen widgets that show what is left and
+when it resets without opening an app, the 5-hour countdown in the Dynamic Island, and a notification when Claude Code
+or Codex is done. Your computer stays the source: it sends the phone an encrypted snapshot, straight over your Wi-Fi or
+through a relay that only sees ciphertext, and phone sync stays off until you turn it on. The phases and their progress
+are in the [3.0 roadmap](https://github.com/daven55663/SentriPet-AI/issues/47) — ideas are welcome there.
+
+The Android and iPhone apps already work on the emulator and the simulator
+([progress report](https://daven55663.github.io/SentriPet-AI/changelog/#phone-progress)). What is left to put them on
+real phones costs money; [#56](https://github.com/daven55663/SentriPet-AI/issues/56) lists it, and a 👍 or a comment
+there shows whether the phone apps are worth finishing.
+
+## Support SentriPet
+
+SentriPet is free and open source, made by one developer. If it saves you time, you can support its development
+with a donation through [PayPal](https://www.paypal.com/paypalme/OUTIEN) — voluntary, nothing is sold in return. A star on GitHub or telling
+someone who could use it helps too.
+
 ## License
 
-[MIT](LICENSE) © 2026 歐育典
+[GPL-3.0-or-later](LICENSE) © 2026 歐育典
+
+You may use, change and share SentriPet, also commercially, as long as what you share (changed or not) stays under the
+same license and comes with its complete source code. Versions up to 2.8.0 were released under the MIT license and
+stay under it.

@@ -36,14 +36,15 @@ follow official warnings and the emergency services.
 - **What's on the air.** A scan or a look around on the Radio screen finds the signals near you
   and names FM stations from their RDS, with a live waterfall for each receiver.
 - **Text and sound kept** for as long as you choose. Any line plays again from its moment, and
-  search covers everything heard, in its own words and in translation.
+  search covers everything kept, in its own words and in translation.
 - **Ask and summaries.** An answer to a plain-language question cites the stations and moments it
   rests on; a summary gives a few points from what was said while you were away *(experimental)*.
 - **Alerts.** Keyword rules match the station's own words; rules in plain language let the local
   model judge what was said. Alerts go to the page, Mac notifications and spoken alerts, a phone
-  through ntfy, a webhook, or a Meshtastic® mesh *(experimental)*.
-- **Local models, no account.** Every model runs on your own computer, with no telemetry; nothing is
-  sent anywhere unless you set it up, and with a receiver it needs no internet after the downloads.
+  through ntfy, a webhook, or a Meshtastic® mesh *(experimental, not yet tried on real nodes)*.
+- **Local models, no account.** Out of the box every model runs on your own computer, with no
+  telemetry; nothing is sent anywhere unless you set it up, and with a receiver it needs no internet
+  after the downloads.
 - **A server with an API.** `wavescribe serve` runs without a screen, or as a background service
   started at login; programs drive it over HTTP, and webhooks send them alerts or every line.
 - **Reading on other devices.** Phones, tablets and other computers on the same network read
@@ -126,7 +127,8 @@ the 25 European ones, stations, alerts, phones and a radio receiver.
 - **Internet radio** needs only the Mac.
 - **One RTL-SDR Blog V4 receiver and its antenna** (about €40–60) give a few FM stations that sit
   close together, and let you find stations and tune anything from 24 to 1766 MHz, which leaves
-  out medium wave and shortwave. Wavescribe is tested with the RTL-SDR Blog V4 family.
+  out medium wave and almost all shortwave. Wavescribe is tested with the RTL-SDR Blog V4
+  family.
 - **Three receivers behind one antenna and a splitter** (about €150–250) give more stations
   *(experimental)*.
 
@@ -189,9 +191,10 @@ based on Wavescribe is fine. Meshtastic® is a registered trademark of Meshtasti
 macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. LoRa
 is a trademark of Semtech Corporation. Wavescribe is not affiliated with any of them.
 
-Models aren't part of Wavescribe and are never shipped with it: you download each one from its
-publisher, under its own licence ([docs/LICENSING.md](docs/LICENSING.md)). The built web page
-bundles React and Lucide icons; their notices are in
+Apart from the langid.py model bundled with py3langid, models aren't part of Wavescribe and are
+never shipped with it: you download each one from its publisher, under its own licence
+([docs/LICENSING.md](docs/LICENSING.md)). The built web page bundles React and Lucide icons; their
+notices are in
 [`src/wavescribe/web/dist/licenses.txt`](src/wavescribe/web/dist/licenses.txt). The Mac app also
 includes Python, its packages, FFmpeg and the receiver programs; their licences are in the app
 (Help → Licences), and the sources of its LGPL and GPL parts are attached to each release.

@@ -89,7 +89,8 @@ Find a command by describing what you want to do. No API key needed.
 openai explore
 ```
 
-Try searching for `count tokens offline`. Use the arrow keys to highlight a command, then press **Enter** to select it.
+Try searching for `count tokens offline`. Use the arrow keys to highlight a command. Press **Enter** to see its help.
+With shell insertion enabled, **Enter** selects the command for editing at your prompt.
 
 ### Authentication
 
@@ -256,6 +257,7 @@ In PowerShell, press Enter after `openai images generate` to open the picker.
 
 | Task | Guide |
 | --- | --- |
+| Set up project access, inspect keys, and report organization usage | [Admin workflows](docs/admin-workflows.md) |
 | Generate, edit, save, and preview images | [Images](docs/image-generation-saving.md) |
 | Upload and download files | [Files](docs/files.md) |
 | Submit batches and collect results | [Batches](docs/batches.md) |

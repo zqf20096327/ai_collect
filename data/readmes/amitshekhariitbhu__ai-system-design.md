@@ -940,7 +940,7 @@ So, based on our use case:
 - If we need exact recall of everything in a long document, do not use Token Eviction.
 - If we are training a new model, use **GQA** or **MLA** in the design from day one.
 
-**Note:** GQA ([Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention)) and MQA (Multi-Query Attention) let many attention heads share the same Keys and Values, and MLA (Multi-head Latent Attention) stores a small compressed vector per token instead of the full Keys and Values. We will see GQA in detail in Inference Optimization.
+**Note:** GQA ([Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention)) and MQA (Multi-Query Attention) let many attention heads share the same Keys and Values, and MLA ([Multi-head Latent Attention](https://outcomeschool.com/blog/multi-head-latent-attention-mla)) stores a small compressed vector per token instead of the full Keys and Values. We will see GQA in detail in Inference Optimization.
 
 These approaches can be combined. A smaller KV Cache means more users per GPU, longer contexts, and faster decode, and that too without buying a bigger GPU.
 
@@ -1531,6 +1531,3 @@ To learn RAG, Vector Databases, embeddings, and retrieval pipelines end to end w
 
 Every LLM has a maximum [context window](https://outcomeschool.com/blog/context-window). GPT-5.5 has up to 400k tokens. Claude Sonnet 4.6 and Opus 4.8 have up to 1 million tokens. Some models go even further. But all of them are finite.
 
-In production, we hit context limits all the time:
-
-- A long chat 

@@ -35,7 +35,7 @@ Over 46 days of production use by one developer, Concord recorded 1,315 verdicts
 
 ## Principles
 
-Each promise is kept by code up to its limit. A test asserts each refusal in the table: `guards_test.sh` for P1 and P6, `delegate_test.sh` and `testquality_test.sh` for P2, `papers_test.sh` for P3, P4 and P7, and `prgate_test.sh` for P5, all in `concord/tests/` ([exit codes](docs/REFERENCE.md#exit-codes)).
+Each promise is kept by code up to its limit. A test asserts each refusal in the table: `guards_test.sh` for P1 and P6, `testquality_test.sh` for P2, `papers_test.sh` for P3 and P4, `prgate_test.sh` for P5 and `grading_state_test.sh` for P7, all in `concord/tests/` ([exit codes](docs/REFERENCE.md#exit-codes)).
 
 | Promise | Mechanism | Refusal you can reproduce | Limit |
 |---|---|---|---|
@@ -80,7 +80,7 @@ bash install.sh --dry-run   # previews; writes nothing
 bash install.sh
 ```
 
-The install backs up and edits `~/.claude/CLAUDE.md` and `~/.claude/settings.json`, letting `gh`, `git push`, `git fetch`, `git pull` and `git clone` run outside Claude Code's sandbox in every project. It needs bash, git, Python 3.9+ and Claude Code; `--plugin` uses the marketplace instead. To update: `git pull`, then `bash install.sh` (or `bash install.sh --plugin` and the two `claude plugin` update commands for a marketplace install), then restart Claude Code ([setup](docs/SETUP.md#upgrade)).
+The install backs up and edits `~/.claude/settings.json` and never touches `~/.claude/CLAUDE.md`; a default install runs nothing outside Claude Code's sandbox, and `--allow-git-network` lets `gh`, `git push`, `git fetch`, `git pull` and `git clone` run outside it in every project. It needs bash, git, Python 3.9+ and Claude Code; `--plugin` uses the marketplace instead. To update: `git pull`, then `bash install.sh` (or `bash install.sh --plugin` and the two `claude plugin` update commands for a marketplace install), then restart Claude Code ([setup](docs/SETUP.md#upgrade)).
 
 ## Try it without credentials
 
@@ -106,7 +106,7 @@ The governance view shows Concord's records in your browser: every ticket drawn 
 
 ```bash
 python3 ~/.claude/concord/govern.py serve                          # live: prints a pairing link that works once
-python3 ~/.claude/concord/govern.py view --out /tmp/concord-view   # static pages: open /tmp/concord-view/index.html
+python3 ~/.claude/concord/govern.py view --out ~/concord-view      # static pages: open ~/concord-view/index.html
 ```
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/govern-dark.png"><img src="site/assets/govern-light.png" alt="The Flow tab of one ticket, drawn from demo records on four lanes: you, Concord, the executors and the reviewers. The plan verifier approved the plan; phase 1 passed and its review is clean; phases 2, 3 and 4 run in parallel after a fork. Phase 2's question was answered and its second try passed, phase 3's question waits on you and is quoted in the banner above the map, and phase 4 failed once and its second try has not closed. Phase 5, the PR gate and the merge come after the join."></picture></p>
@@ -124,9 +124,10 @@ The live pages update themselves. Start `serve` in your own terminal: inside Cla
 
 | Path | What it is |
 |---|---|
-| `concord/concord.py` | The dispatcher |
+| `concord/concord.py` | The dispatcher's command line |
 | `concord/wt.py` | One git worktree per ticket |
-| `concord/govern.py` | The governance view: the records as static or live pages, and the owner's decision control |
+| `concord/govern.py` | The command line of the governance view: the records as static or live pages, and the owner's decision control |
+| `concord/concordlib/` | The modules of all three: plans, records and rules, runs and their grading, reviews and the PR gate, the test report and the view |
 | `concord/*.md`, `*.conf` | Executor contract, review task, plan format, model registry, settings |
 | `adapters/claude-code/` | The plugin: command, skills, agents, hook rules |
 | `concord/tests/`, `tests/` | Suites and repository checks |

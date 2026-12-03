@@ -78,7 +78,7 @@ alphacode doctor   # check your setup
 alphacode          # launch the terminal UI in your project folder
 ```
 
-Run `alphacode --gui` to open the native desktop workbench on Windows and macOS, or `alphacode gui --web` on any platform (including Linux). Release binaries ship with the GUI pre-built and require no Node.js installation.
+Run `alphacode --gui` or `alphacode gui` to open the workbench: a native desktop window on Windows and macOS, or your default browser on Ubuntu and other Linux desktops. Use `alphacode gui --web` to choose browser mode on any platform. Release binaries ship with the GUI pre-built and require no Node.js installation. See [the desktop guide](docs/gui.md) for Linux requirements and shutdown behavior.
 
 > [!TIP]
 > Want to read the script first, pin a version, or build from source? See [Installation options](#installation-options).
@@ -567,6 +567,7 @@ AlphaCode is model-agnostic. Pick the path that fits you:
 | OpenRouter                 | API key                                      | Access to a wide range of models, including DeepSeek                        |
 | OrcaRouter                 | API key or browser login (OAuth 2.0 + PKCE)  | Model list is read from `GET /v1/models`; non-chat models are filtered out  |
 | Muse.ai                    | Existing account session (no OAuth)          | Stateful remote agent: no token streaming, tool calling or model list. See [docs/muse-provider.md](docs/muse-provider.md) |
+| Muse Code (`musecode`)     | Meta Model API key (`MODEL_API_KEY`)         | Defaults to Muse Spark 1.3 through the pay-as-you-go Model API. Run `alphacode login --provider musecode` or select **Muse Code** in `/login`. Meta reserves subscription credentials for its CLI. [API key setup](https://dev.meta.ai/docs/authentication) · [Subscription details](https://dev.meta.ai/docs/muse-code/subscriptions) |
 | Ollama and LM Studio       | None (local server)                          | See [Local models](#local-models-ollama-lm-studio-and-other-servers)        |
 | OpenAI-compatible endpoint | Endpoint-specific key or configuration       | Add with `alphacode provider add <name>`                                    |
 
@@ -1398,6 +1399,7 @@ Thanks to everyone who has contributed code, tests, or reviews.
 - [@mharsikarim](https://github.com/mharsikarim): reported the Kaspersky `Trojan-Spy.Win32.Stealer.fxcr` false positive ([#36](https://github.com/dragonked2/alphacode/issues/36)) with the exact hash, engine version, and VirusTotal link. That report led us to the root cause — security-methodology documentation shipping as plaintext inside the binary — and to the fix and release guard in 1.1.21.
 - [@Ahmed-Makled](https://github.com/Ahmed-Makled): fixed a macOS/iTerm2 input freeze caused by mouse-move event floods ([#39](https://github.com/dragonked2/alphacode/pull/39)).
 - [@Ahmedfahmy8308](https://github.com/Ahmedfahmy8308): cross-platform native GUI (loopback WebSocket bridge with CSWSH origin checks + React workbench), Arabic BiDi/RTL shaping across CLI/TUI/markdown, Gemini/Antigravity schema normalization and failover diagnostics, unified OAuth account visibility, and reliable conversation auto-titling ([#41](https://github.com/dragonked2/alphacode/pull/41)).
+- [@3bdulrahmanOthman](https://github.com/3bdulrahmanOthman): created [design-director](https://github.com/3bdulrahmanOthman/design-director) (MIT), the provider-neutral design-direction system that AlphaCode's bundled `design-director` skill (`/design-director`) is based on. Thank you!
 
 ## Sponsors and partners
 

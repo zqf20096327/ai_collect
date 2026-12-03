@@ -22,7 +22,7 @@ A command-line client for your personal muse.ai AI agent: chat from the terminal
 - **A full-screen app:** `muse-cli` opens a chat app built on [OpenTUI](https://github.com/anomalyco/opentui), with your chats, feed, goals, ideas, tasks, mail and files a keystroke away.
 - **Chat from the shell:** send a message and get the agent's reply back as JSON.
 - **Script it:** every command prints JSON, so it pipes into `jq`, cron jobs, and other AI agents.
-- **Full coverage:** named commands for the common tasks, plus a `raw` escape hatch for all 402 gateway methods.
+- **Full coverage:** named commands for the common tasks, plus a `raw` escape hatch for all 454 gateway methods.
 - **Agent-ready:** ships an agent skill so coding agents can drive your muse.ai agent for you.
 
 ## Agents driving agents
@@ -41,18 +41,21 @@ uv tool install muse-cli      # or: pipx install muse-cli   /   pip install muse
 
 The command is `muse-cli`. The name `muse` belongs to Muse Code on many machines.
 
-Want the agent skill too? The installer sets up the CLI and copies the skill
-to `~/.agents/skills/muse-cli`:
+The installer sets up the CLI, copies the skill to `~/.agents/skills/muse-cli`,
+and opens Muse in the same terminal. If it’s your first time, follow the
+sign-in prompt there:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nikships/muse-cli/main/install.sh | bash
 ```
 
-Upgrade with `muse-cli update`. It also refreshes the agent skill if you installed one (the skill ships inside the package, so it always matches the CLI). `muse-cli update --skill` refreshes or installs just the skill, with no package upgrade, which is handy after `pip` or `pipx` installs. In a terminal it also checks PyPI once a day and, when a newer release exists, prints that command on stderr. It does not upgrade itself. Set `MUSE_NO_UPDATE_CHECK=1` to silence the notice. The check stays quiet when output is piped or `CI` is set. Remove with `uv tool uninstall muse-cli`.
+For install only, replace `| bash` with `| MUSE_CLI_NO_LAUNCH=1 bash`.
+CI and installs without a terminal skip the launch automatically.
 
-Logging in is a separate one-time step. On a Mac it is one command, run after
-you have logged in at https://muse.ai/ in your browser. Follow
-[Log in once](#log-in-once) before running any other command.
+Upgrade with `muse-cli update`. It also refreshes the agent skill if you installed one (the skill ships inside the package, so it always matches the CLI). `muse-cli update --skill` refreshes or installs just the skill, with no package upgrade, which is handy after `pip` or `pipx` installs. In a terminal it checks PyPI once a day and shows newer releases in the full-screen app and on stderr. It does not upgrade itself. Set `MUSE_NO_UPDATE_CHECK=1` to silence the notice. The check stays quiet when output is piped or `CI` is set. Remove with `uv tool uninstall muse-cli`.
+
+If you installed with uv, pipx, or pip instead, follow [Log in once](#log-in-once)
+before running commands that talk to Muse.
 
 ## Log in once
 
@@ -61,6 +64,8 @@ cookies to `~/.config/muse-cli/cookies.txt` (mode `600`, only your user can
 read it), and after that talks to muse.ai directly. Access tokens are reused
 for up to 15 minutes (`tokens.json`, mode `600`), so commands start fast. When a command later says the cookies expired, repeat
 this section.
+
+If the full-screen app can't connect, press **R** to retry or **L** to read your browser login again. A gateway 502, 503, or 504 is retried automatically and does not mean you were signed out.
 
 ### Easiest, on any system: Firefox
 
@@ -240,7 +245,7 @@ muse-cli session-rename <id> "new title"
 muse-cli session-archive <id>                     # also: pin, unpin, unarchive, delete
 muse-cli seen <thread-id>
 muse-cli wake
-muse-cli raw <method> --body '{}'                 # escape hatch: any of 402 gateway methods
+muse-cli raw <method> --body '{}'                 # escape hatch: any of 454 gateway methods
 ```
 
 ### The full-screen app
@@ -253,10 +258,12 @@ On a terminal, `muse-cli` opens a full-screen app built on
 The first run copies the app to `~/.cache/muse-cli/tui` and installs its
 dependencies, which takes a few seconds once per release.
 
-- Replies stream in as they arrive, with Markdown, code blocks and file chips.
-  Press Enter on a file to save it to `~/Downloads/muse`.
-- Your chats sit on the left. `Tab` moves between them and the message box,
-  `Ctrl+N` starts a side chat.
+- Replies stream in as they arrive, with Markdown, code blocks and attachments.
+  Click Download in a reply, or press Enter on a file in the Files tab, to
+  save it to `~/Downloads/muse`.
+- `Tab` focuses the chat list. When it isn't docked, it opens over the current
+  view without rewrapping it. `Ctrl+B` pins or hides the list; `Ctrl+N` starts
+  a side chat.
 - `Ctrl+K` jumps to any chat, space or action. `Alt+1` to `Alt+7` open Chat,
   Feed, Goals, Ideas, Tasks, Mail and Files. Type `/` for commands, `F1` for
   every shortcut.
@@ -306,7 +313,7 @@ found during reverse engineering.
 |----------|-------------|
 | [skills/muse-cli/SKILL.md](https://github.com/nikships/muse-cli/blob/main/skills/muse-cli/SKILL.md) | Agent skill: install check, auth setup, command reference |
 | [docs/PROTOCOL.md](https://github.com/nikships/muse-cli/blob/main/docs/PROTOCOL.md) | Gateway protocol reference: auth chain, Noise transport, framing, method quirks |
-| [routes.json](https://github.com/nikships/muse-cli/blob/main/src/muse_cli/routes.json) | All 402 gateway methods with paths and services |
+| [routes.json](https://github.com/nikships/muse-cli/blob/main/src/muse_cli/routes.json) | All 454 gateway methods with paths and services |
 | `muse-cli raw --help` | Escape hatch for calling any gateway method directly |
 
 ## Development
@@ -339,7 +346,7 @@ src/muse_cli/
   gateway.py         gateway client (auth, Noise transport, subscriptions)
   update.py          daily update notice and `muse-cli update`
   skill.py           installs and refreshes the bundled agent skill
-  routes.json        402 gateway methods extracted from the web client
+  routes.json        454 gateway methods extracted from the web client
   desc0.bin          protobuf descriptors for the wire framing
   desc1.bin
 tests/               unit tests (no network)

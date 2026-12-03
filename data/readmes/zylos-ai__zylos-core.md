@@ -76,7 +76,7 @@ Upgrading from 0.9.x? Follow [the upgrade steps](#upgrading-an-existing-installa
 
 **Prerequisites:** a Linux server or Mac, and a [Claude](https://claude.ai) subscription, [OpenAI Codex](https://github.com/openai/codex) (Codex CLI v0.129.0+, 0.146+ recommended) or Antigravity with a Gemini API key. The installer adds tmux, git and Node.js 20+ (through nvm) only when they are missing. Zylos needs tmux 3.2a or later, and the installer does not upgrade a tmux that is already installed. On macOS it installs tmux and git with Homebrew, so install [Homebrew](https://brew.sh) first if they are missing. Keep one Node.js version after installation: global npm packages, Zylos included, belong to the Node.js version that installed them.
 
-Antigravity: `zylos init` does not ask for the Gemini API key. Set `GEMINI_API_KEY` in the environment, or save it with `zylos runtime agy --save-apikey <key>` (stored in `~/zylos/.env`).
+Antigravity: set `GEMINI_API_KEY`, enter it during interactive `zylos init`, or save it with `zylos runtime agy --save-apikey <key>`. For Google subscription login, see [Antigravity authentication](docs/runtime/antigravity.md#google-subscription-login).
 
 `zylos init` is idempotent and supports both interactive and non-interactive modes. It will:
 1. Install missing tools (tmux, git, PM2, Claude Code or Codex; the Antigravity CLI when you choose `agy`)
@@ -193,14 +193,17 @@ zylos init
 
 ```bash
 docker run -d --name zylos \
-  -e CLAUDE_CODE_OAUTH_TOKEN=YOUR_TOKEN_HERE \
+  --init --restart unless-stopped \
   -p 3470:3470 \
-  -v zylos-data:/home/zylos/zylos \
-  -v claude-config:/home/zylos/.claude \
+  -v zylos-home:/home/zylos \
   ghcr.io/zylos-ai/zylos-core:latest
+
+docker logs -f zylos
 ```
 
-Open `http://localhost:3470/` for the Dashboard and its Origin conversation. Startup logs never show the Dashboard password: run `docker exec -it zylos zylos dashboard reset-password` to set a new one and print it once (this also signs out old Dashboard sessions). See the [Docker Deployment Guide](docs/docker.md) for Docker Compose, environment variables, Synology NAS and more.
+The image automatically installs the latest stable Zylos into the home volume. Later starts restore the saved PM2 services. For optional first-time authentication, add `-e CLAUDE_CODE_OAUTH_TOKEN` or `-e ANTHROPIC_API_KEY` before the image name to pass a variable from your shell. You can also authenticate after installation with `docker exec -it zylos zylos init`.
+
+Open `http://localhost:3470/` for Dashboard. Set its password with `docker exec -it zylos zylos dashboard reset-password`. Upgrade from inside the running container with `docker exec -it zylos zylos upgrade --self`. See the [Docker Deployment Guide](docs/docker.md) for Compose, authentication, image updates, and bind mounts.
 
 </details>
 

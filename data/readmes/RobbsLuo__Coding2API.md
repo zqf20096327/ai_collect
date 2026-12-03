@@ -145,10 +145,12 @@ curl http://127.0.0.1:8000/v1/embeddings \
 ```
 
 - `input` 收单个字符串或字符串数组（单字符串在入口归一成数组）；返回 `object=list` + `data[{index, embedding}]` + `usage.prompt_tokens`，与 OpenAI Embeddings 同形。
-- 透传 `encoding_format`（只支持 `float`）、`dimensions`、`user`；`stream=true` 与 `encoding_format=base64` → 400 `invalid_request`。
+- **提示文案语言**：错误/提示响应按请求 `Accept-Language` 返回对应语言（`en*` 英文、缺省与 `zh*` 中文），错误码与 HTTP 状态码两种语言下完全一致；管理台前端自动带上当前界面语言。上游原始错误体与用户自定义名称（用户名/凭证名/模型名）不翻译。
+- **管理台界面语言**：顶栏可切中 / 英，覆盖管理台**全部页面**（概览、凭证、统计、日志、备份、上游状态、任务与配置、用户、审计、告警、账单、模型列表、Playground）——页头、按钮、tab、表头、筛选、空态、校验提示与图表图例都走 `t()` / `tr()`，`web/src/i18n` 有单测扫源码拦住漏译。后端下发的有限枚举（任务名、分组名、健康度、上游档位、审计动作）由前端字典译成英文，字典未命中的原值原样展示；后端下发的配置项名称与说明（`/api/settings` 的 `label` / `description`）按协议原样透传，英文界面下仍是中文。
+- 透传 `encoding_format`（`float` | `base64`，base64 由网关侧编码：始终以 float 向上游请求，取回后按 little-endian float32 转 base64，不依赖上游支持）、`dimensions`、`user`；`stream=true` → 400 `invalid_request`，其它 `encoding_format` 值 → 400 且 error message 列出可用值。
 - 未知模型（写错的渠道 / 目录里没有它 / 上游明确说不认）→ 404 `model_not_found`，与 `GET /v1/models/{id}` 同口径；上游 429 / 5xx 与 chat 出口映射一致（429 限流、503 带 `Retry-After`），任何路径都不出现裸 500 栈。
 - 鉴权、Key / 用户双层配额、限流、凭证池与健康度调度、`模型@渠道` 强制与 Key 的渠道绑定完全复用 chat 出口；一次调用在按人 / 渠道 / 模型统计里各计 1 次请求并累加 token 与刊例价成本，**不落库输入文本与向量**，不参与对话粘性与响应缓存。
-- 只有实现了上游向量接口的渠道（当前 Zen）参与路由；其他渠道的 embedding 模型不会被列出来，避免「列表里有、调用必 404 `model_not_found`」。Zen 的**匿名免费档**也不列 embedding（上游向量端点对匿名档回 401），需在凭证里填 `api_key` 走付费档。
+- 只有**声明了向量能力**的渠道参与路由——能力是 `Provider` 上的显式标记 `supports_embeddings`（默认 `False`，当前仅 Zen 与 Generic 及其多实例置 `True`），**不是**「有没有 `create_embeddings` 方法」：给某个渠道补个桩不会静默变成可路由。未声明的渠道（TRAE / Kilo / CodeBuddy / CodeArts / Qoder / Lingxi / OfficeAce / Raccoon）即使模型挂在它上面也一律 404 `model_not_found`（`not available for embeddings`），不会被拿 chat 端点去打 embedding；这些渠道的 embedding 模型也不会被列出来，避免「列表里有、调用必 404」。Zen 的**匿名免费档**也不列 embedding（上游向量端点对匿名档回 401），需在凭证里填 `api_key` 走付费档。Generic 渠道的向量模型按上游 `type` 或 id（含 `embed` / `bge` / `m3e`）推断，在 `/v1/models` 里带 `type=embedding`。
 - **本轮明确不做** images / audio / rerank / video / realtime（见 PROPOSAL 非目标）。
 
 ### 模型名三字段
@@ -261,6 +263,41 @@ curl http://127.0.0.1:8000/v1/embeddings \
 - **错误分类**：401 → 凭证失效；402 / 额度文案 → 耗尽；403 → 瞬时；404 → 请求无效；429 → 点名模型；`AuditFailed` 换号无用；run 过期 → 重建一次。
 - **`PermissionDenied`（`403` / `403000001` / 文案「无权限」）→ `RESTRICTED`，不是瞬时**：这是**账号对话通路权限被收回**，与限流/凭证失效都不同——cookie 完全有效（账号面 `profile` / `balance` / `tasks` / `plans` 全 200、额度也在），只有对话面被拒。处置是账号级长冷却（6h 起、按命中翻倍、封顶 3 天），当前请求不再换号，管理台标「上游拒绝该账号的对话通路（换号/重贴无效）」。2026-12-01 实测三个账号 × 四条通路（agent-runtime HTTP / `cowork_web` WS / `cowork_client` WS / `ai-gateway`）× 10 个 `X-Client-Type` 枚举值**全部命中**，故 `magpie-wps-lingxi` 那条「403 回落 `cowork_web`」在本渠道**不成立**。判据见 `provider/lingxi/events.py` 的 `_PERMISSION_DENIED`。
 - **ToS 灰区**：复用登录态并伪装桌面客户端（`X-Client-Type: lingxi_claw` + `x-kso-app-name/app-version/device-id`），见 `provider/tos.py`。
+
+### GitHub Copilot（`copilot`）
+
+GitHub Copilot 个人订阅（PROPOSAL §8.3 首批）。**两层凭证**：用户持长期 GitHub
+token（`gho_…`），上游只认约 30 分钟的**短期 Copilot token**——后者由
+`provider/copilot/client.exchange` 现换现用，聊天回 401 且尚未吐帧时强制重换一次，
+预刷新任务按 `expires_at - 5min` 提前换。落库只有 GitHub token，故凭证能自愈。
+
+- **登录**：GitHub OAuth 设备码（`poll` 轨，`app.state.upstream_auth["copilot"]`）。
+  手工导入贴 `{"github_token": "gho_…"}` 也可（没有 GitHub token 时短期票过期只能重登）。
+- **端点**：聊天 `api.githubcopilot.com`（带 `Copilot-Integration-Id` +
+  `Editor-Version` 伪装），换票 / 额度 `api.github.com`；两者都在
+  `COPILOT_ALLOWED_ENDPOINTS` 白名单里。
+- **额度**：`copilot_internal/user` 的 `quota_snapshots.premium_interactions`
+  （剩余 / 权益条数），无该快照判「未知」而非「耗尽」。
+- **错误分类**：401/403 → `DEAD`（换票即恢复）；402 → `CREDIT`；400/404/422 →
+  `INVALID`；429 → `SOFT`；5xx → `OTHER`。不新增冷却逻辑。
+- **ToS 灰区**：个人订阅条款禁止转售 / 共享席位，见 `provider/tos.py`。
+
+### Qwen Code（`qwen_code`）
+
+Qwen Code 免费 OAuth 档（PROPOSAL §8.3 首批）。标准 OpenAI SSE
+（`/api/v2/chat/completions`）+ 设备码登录，无私有签名、无设备指纹。
+
+- **登录**：设备码 `poll` 轨（`app.state.upstream_auth["qwen_code"]`）；手工导入贴
+  `{"access_token": "…"}`。
+- **刷新**：标准 `grant_type=refresh_token`，**refresh_token 一次性轮转** → 整份
+  写回；上游点名 `invalid_grant` 等废票标记时抛 `UpstreamReloginRequired`，由刷新
+  任务标成「需重新登录」，不反复重试。
+- **网关地址**：凭证里的 `resource_url` 优先（上游换集群不必改部署配置），缺失回落
+  `chat.qwen.ai`。
+- **额度**：`/api/v2/me` 的 `quota`；无该字段判「未知」（免费档照样能聊天）。
+- **错误分类**：401/403 → `DEAD`；402 → `CREDIT`；400/404/422 → `INVALID`；
+  429 → `SOFT`；5xx → `OTHER`。
+- **ToS 灰区**：条款禁止自动化与共享，风控按账号 + IP，见 `provider/tos.py`。
 
 ### 通用上游（`generic`，可选）
 
@@ -505,14 +542,18 @@ curl -X POST http://127.0.0.1:8000/v1/fetch \
 
 四维 tabs（渠道 / 模型 / 用户 / 凭证）共用一表（渠道 / 请求 / Credit / 成本 / Token / 速度 / 平均延迟 / P95 延迟），端点 `GET /api/stats/by-provider|by-model|by-user|by-credential`。**延迟分位 P50 / P90 / P95 / P99**（默认 P95，nearest-rank）。用户 / 凭证维度仅 admin / operator。
 
-- **口径差异**：渠道 / 模型 / 用户读 `usage_hourly`，凭证 / Key 读 `usage_hourly_dim`（两张汇总表均永久保留，近 5 分钟未计入）；只有逐请求明细、延迟分位、失败归因的「救回数」读明细表（保留期，默认 45 天）。
+- **口径差异**：渠道 / 模型 / 用户读 `usage_hourly`，凭证 / Key 读 `usage_hourly_dim`（两张汇总表均永久保留，近 5 分钟未计入）；只有逐请求明细、延迟分位、失败归因的「救回数」读明细表（保留期，默认 45 天）；失败趋势读小时汇总，故可回看超过保留期。
 - **延迟**：只统计成功请求。平均 = `latency_sum ÷ 成功数`；分位从明细算（仅保留期）。`ttfb_ms` 为 `NULL` 的两列各自独立排名。
 - **失败归因**（`GET /api/stats/errors`，operator+）：按 `(渠道, 模型, 错误类型)` 聚合 `ok=0`，返回失败次数 / **未救回数** / 最近失败时刻（`limit` ≤5000）。**落行口径**：硬失败（`credential_unavailable` / `account_restricted` / `invalid_request` / `model_capability`）每次尝试各一行；其余分类每次请求只落收尾一行。同用户同 `request_id` 另有成功行 = 已救回。特殊判据：凭证 401 落 `credential_unavailable`，**额度耗尽证据成立时**（officeace `401 APIG.1009`）改判 `CREDIT`（冷却到次日 04:00、不硬禁用）；`11140` → `account_restricted`（2h 账号级冷却；同渠道 10 分钟内**全部**凭证都中招才整渠道退避）；`11102` / `11158` → `model_not_found`（负缓存，不冷却账号）；`11115` → `context_overflow`、`001001020` → `model_capability`（不惩罚凭证）；`001001044` → `invalid_request`。一次凭证都没选中时明细落**候选渠道**。完整分类与冷却时长见 TECHNICAL.md §3.2。
+- **失败趋势**（`GET /api/stats/error-trend`，viewer+）：读 `usage_hourly_dim`（小时汇总，**永久保留**）按小时桶 × `error_type` 聚合失败行数（`requests - ok_count`），可选 `provider` / `model` 下钻。**不含逐行救援判定**（小时桶没有 `request_id`，无法关联成功行），故没有「未救回」——长窗口的失败走向看这里，救援口径看上面的失败归因。窗口缺省最近 7 天，桶数上限 5000（约 208 天），超出从下界截断并在 `truncated` + 实际 `since` / `until` 里标注。
 - **钻取**：点分组表任一行 → 明细按该行过滤，条件可叠加；`GET /api/stats/events` 接受 `provider` / `model` / `credential_id`（AND）+ `ok=0`。
 - **列合并**：Token、延迟、速度、渠道 / 凭证各并一列，悬停展开；合并列头可下拉选子列排序（`sort=cache_rate` / `tps_visible` / `tps` / `provider` / `credential`）。
 - **导出 CSV**：`GET /api/stats/events?format=csv`，UTF-8 BOM、`\r\n`、ISO 8601 UTC；`= + - @` 开头加前导单引号防公式注入。单次 ≤10000 行，超出截断 + `X-Export-Truncated: 1`。
 - **实时流**：`GET /api/stats/events/stream`（SSE）推刚落库的请求，前端留最近 50 条。广播 payload 不含凭证昵称（admin / operator 由服务端补）；每订阅者有界 200 条，并发上限 8（超出 429），15s 注释帧保活。
-- **历史重算**：`python3 scripts/rollup_hourly.py --apply`（默认预览、写库前备份、幂等）。
+- **历史重算**（升级到 v45 及以后**必做**，或确认自动回填已跑完）：`python3 scripts/rollup_hourly.py --apply`（默认预览、写库前备份、幂等）。
+  - **v45 起自动回填**：首次启动时会检测「`usage_hourly_dim` 为空且明细有数据」并自动跑一次全量 rollup（后台执行、不阻塞启动、幂等），升级前仍在明细保留期内的历史会自己进表，无需人工命令。回填完成后条件不再成立，后续启动不会重复全量扫描。
+  - 管理台「用量统计」页工具区在检测到未回填时给出提示与「历史重算」按钮（operator+，重算写审计 `stats.hourly_backfill`），提示可关闭。
+  - **无法恢复的部分**：早于明细保留期（`RETENTION_DAYS`，默认 45 天）的历史既无明细也无汇总，不伪造数据；回填只覆盖仍有明细的区间，这也是升级后应尽快重启一次的原因。
 
 ### 列表排序与分页
 
@@ -698,6 +739,14 @@ python3 scripts/restore_db.py data/backups/coding2api-20261014-030000.sqlite3 --
 | `LINGXI_API_ENDPOINT` | `https://lingxi.wps.cn` | 灵犀上游地址 |
 | `LINGXI_ALLOWED_ENDPOINTS` | `https://lingxi.wps.cn,https://lingxi.kdocs.cn` | 灵犀白名单（对话面按两域顺序回落） |
 | `LINGXI_CHAT_MIN_INTERVAL` | `0` | 灵犀聊天最小间隔；可热更 |
+| `COPILOT_API_ENDPOINT` | `https://api.githubcopilot.com` | Copilot 聊天地址 |
+| `COPILOT_GITHUB_ENDPOINT` | `https://api.github.com` | 换短期 token / 读额度地址 |
+| `COPILOT_ALLOWED_ENDPOINTS` | `https://api.githubcopilot.com,https://api.github.com` | Copilot 白名单 |
+| `COPILOT_GITHUB_CLIENT_ID` | `Iv1.b507a08c87ecfe98` | 设备码登录的 OAuth App client id（官方 VS Code 扩展公开值，可换成自注册的） |
+| `COPILOT_CHAT_MIN_INTERVAL` | `0` | Copilot 聊天最小间隔；可热更 |
+| `QWEN_CODE_API_ENDPOINT` | `https://chat.qwen.ai` | Qwen Code 上游地址 |
+| `QWEN_CODE_ALLOWED_ENDPOINTS` | `https://chat.qwen.ai` | Qwen Code 白名单 |
+| `QWEN_CODE_CHAT_MIN_INTERVAL` | `0` | Qwen Code 聊天最小间隔；可热更 |
 | `QODER_CHAT_MIN_INTERVAL` | `5` | Qoder 节流；可热更 |
 | `CODEARTS_CHAT_MIN_INTERVAL` | `5` | CodeArts 节流；可热更 |
 | `CODEARTS_MAX_CONCURRENCY` | `3` | CodeArts 每账号在途并发上限；`0` 关闭；可热更 |
@@ -742,7 +791,7 @@ python3 scripts/restore_db.py data/backups/coding2api-20261014-030000.sqlite3 --
 ## 部署注意
 
 - **平台范围：仅 Linux / macOS**。单实例锁（`src/instance_lock.py`）依赖 `flock`，Windows 直接跑会以可读中文退出；请用 WSL2 / Docker。`data/` 的 `0700` 信任边界在 Windows 下由 `src/security/private_files.py` 改用 `icacls` 收紧 ACL。
-- **同一 `DATA_DIR` 只能一个写者**：宿主进程（`python -m src.main` / launchd）与 Docker 容器若共用 `./data`，**不要同时运行**。macOS virtiofs 挂载下 `flock` 不跨宿主/容器：宿主已持锁时容器照样拿到锁，单实例保护失效，两个进程双写 SQLite 会损坏库（实测 `database disk image is malformed`）。切换部署形态时先停一侧（`launchctl bootout` 或 `docker compose stop`），确认另一侧未运行再启动。`scripts/install-launchd.sh` 的双写防护是 **fail-closed**：查到写者（docker / podman 同名容器或 Compose 生成名 `项目名-服务名-序号`，或宿主进程占用同一 `DATA_DIR`——既看命令行含该路径，也用 `lsof` 看谁打开着该目录下的文件/`cwd`，所以 `DATA_DIR=... python -m src.main` 这种环境变量形态也能查到）拒装；**查不了**（docker 未安装、daemon 未起、探测工具缺失）同样拒装并在 stderr 区分原因，只有「查询成功且无写者」才继续。容器名默认取 `COMPOSE_PROJECT_NAME`（缺省 `coding2api`），可用 `INSTALL_LAUNCHD_CONTAINER` 覆盖；确需带风险放行用 `ALLOW_DUAL_WRITE=1`。容器运行时也不要在宿主删改 `-wal`/`-shm`，否则容器报 `disk I/O error`；维护前先停容器。
+- **同一 `DATA_DIR` 只能一个写者**：宿主进程（`python -m src.main` / launchd）与 Docker 容器若共用 `./data`，**不要同时运行**。macOS virtiofs 挂载下 `flock` 不跨宿主/容器：宿主已持锁时容器照样拿到锁，单实例保护失效，两个进程双写 SQLite 会损坏库（实测 `database disk image is malformed`）。切换部署形态时先停一侧（`launchctl bootout` 或 `docker compose stop`），确认另一侧未运行再启动。`scripts/install-launchd.sh` 的双写防护是 **fail-closed**：查到写者（docker / podman 同名容器或 Compose 生成名 `项目名-服务名-序号`，或宿主进程占用同一 `DATA_DIR`——既看命令行含该路径，也用 `lsof` 看谁打开着该目录下的文件/`cwd`，所以 `DATA_DIR=... python -m src.main` 这种环境变量形态也能查到）拒装；**查不了**（docker 未安装、daemon 未起、探测工具缺失）同样拒装并在 stderr 区分原因，只有「查询成功且无写者」才继续。探测目录与服务实际写入目录强制对齐：优先级 `显式 DATA_DIR > plist 的 EnvironmentVariables > 项目根 .env > 默认 data`，相对路径按项目根绝对化，`pgrep -f` 与 `lsof +D` 共用同一份解析结果——**改 `.env` 的 `DATA_DIR` 后无需另传参数**，两者冲突时脚本直接报错拒绝执行（不静默取其一）。容器名默认取 `COMPOSE_PROJECT_NAME`（缺省 `coding2api`），可用 `INSTALL_LAUNCHD_CONTAINER` 覆盖；确需带风险放行用 `ALLOW_DUAL_WRITE=1`。容器运行时也不要在宿主删改 `-wal`/`-shm`，否则容器报 `disk I/O error`；维护前先停容器。
 - **Docker 部署：`DATA_DIR` 必须用 named volume，禁止 bind mount 宿主目录**（`./data:/app/data`）。`docker-compose.yml` 默认已是 named volume `coding2api-data`，**别改回 `./data`**。原因：macOS 上 Docker（Docker Desktop / colima，`vmType: vz` + `mountType: virtiofs`）把宿主目录 bind mount 进容器后，容器看到的是 **virtiofs/FUSE 共享文件系统**——SQLite 依赖的 `flock`/POSIX 锁、`mmap`、`fsync`、原子 rename 跨 VM 边界不成立，WAL 写入会被写坏。实测症状：反复 `database disk image is malformed`、`integrity_check` 报索引行缺失，最严重时**主库文件头被整段清零**（`0000...`，库直接打不开），只能从备份抢救。named volume 落在 VM 本地 ext4，锁语义可靠。校验：`docker exec coding2api stat -f -c '%T' /app/data` 应输出 `ext2/ext3` 一类本地 fs，**出现 `fuse` / `virtiofs` 就是错的**。历史数据迁移见 `scripts/migrate-data-to-volume.sh`。
 - **多 checkout / worktree：只在主仓目录部署**。服务实例只有一个是主仓那套（发布到主仓 `.env` 的 `PORT`，数据在主仓项目的 named volume）。`coding2api-data` 卷名带**项目名前缀**（如 `coding2api_coding2api-data`），而各 worktree / checkout 的 compose 项目名不同（由目录名决定），所以它们各自 `up` 会拿到**不同的卷 + 不同的端口**（worktree 常用自己那份 `.env`，如 `PORT=8000`）→ 变成第二个服务实例、数据与主仓分叉，还可能和主仓抢同一个宿主端口。git worktree 只用来跑 PR 测试 / 贡献代码：改完合并进 main，再在**主仓目录** `docker compose up -d --build` 重建唯一的生产容器。不要在 worktree 目录 `up` 长驻服务。
 - **挂载属主**：容器内 uid 1001（`appuser`）→ `mkdir -p data secrets && sudo chown -R 1001:1001 data secrets`。

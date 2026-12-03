@@ -18,6 +18,8 @@ First, you need **Google OAuth credentials** — the one prerequisite common to 
 3. Enable the APIs you want (Gmail, Calendar, Drive, Sheets, Docs, Tasks, Meet — and **People API** for contacts, which is what Google calls it in the console)
 4. Keep the **Client ID** and **Client Secret** handy — you'll paste them in below
 
+The OAuth client is yours, so Google's terms for AI tools apply to you as its developer; see [Google's terms for AI tools](#googles-terms-for-ai-tools) before you start.
+
 Then pick the path that matches how you work. All three run the same server.
 
 Node 22.12 or newer. (Node 18 and 20 are both end-of-life.)
@@ -208,6 +210,43 @@ The one obligation is attribution: keep the notices ([`NOTICE`](NOTICE), [`LICEN
 
 Through v3.0.0 this project was MIT-licensed, and that history is preserved rather than erased — MIT-era contributions keep their original notice in [`LICENSE-MIT`](LICENSE-MIT), and their authors are credited in [`NOTICE`](NOTICE). Apache 2.0 takes back nothing MIT permitted.
 
+## Google's terms for AI tools
+
+On November 24, 2026 Google published the [Workspace AI Tools Addendum](https://workspace.google.com/terms/ai-tools/) to its API terms. It applies "If you use or authorize any GWS Access Tool to access or interact with any GWS Access Point". This server is such a tool, and the Workspace APIs it calls are such access points. In Google's words:
+
+> "The GWS Access Tool must use a Google MCP where the GWS Access Tool is or is driven by an AI Agent, an AI Harness or an AI model or service employing an AI model."
+
+> "You may not obfuscate or otherwise allow any GWS Access Tool to avoid classification as a GWS Access Tool or to circumvent this requirement to use a Google MCP."
+
+> You may not "Retain any user data obtained via GWS Access Tools or any Google Technical Information after you have disconnected the GWS Access Tool or revoked its access to the GWS Access Point(s);"
+
+For that and the other activities the Addendum's Item 2 lists, its Item 3 says:
+
+> "Google may immediately (1) restrict or remove the GWS Access Tool’s access to the GWS Access Point(s) and corresponding GWS Service(s); or (2) suspend or terminate your access to or use of the GWS Access Point(s) or corresponding GWS Service(s), as necessary in Google’s determination to stop the activity."
+
+Google's [quota usage tiers](https://developers.google.com/workspace/guides/quota-usage-tiers) page says how it enforces the MCP requirement, and where it does not apply. In its section "Tier and billing policies":
+
+> "Starting February 1, 2027, external AI agents or similar access tools that call Google Workspace REST APIs directly instead of MCP are limited to Standard Tier quotas, regardless of the tier selected."
+
+> "Internal agentic use cases aren't required to use MCP."
+
+In its section "Usage tiers" the page describes a separate quota designation, the internal-use exception, which a Workspace super administrator enrolls a project in:
+
+> "This exception applies only to projects used by users within the same Google Workspace organization that don't share their API or MCP access directly with third-party services."
+
+### How we read it
+
+- The project ships no OAuth client, and Google's [API Terms](https://developers.google.com/terms) say "Developer credentials may not be embedded in open source projects." You create your own client, so you are the developer these terms bind.
+- The server calls the Workspace REST APIs directly. It does not disguise itself: requests go out under your own OAuth client, with nothing that masks what drives them.
+- Meet and People (contacts) are not on Google's list of its MCP servers, so as far as we know their access through this server has no Google MCP to use.
+- The Addendum states no exemption for self-hosted or individual use. The quota page exempts "internal agentic use cases" from MCP without defining "internal", and its internal-use exception excludes projects that share API access directly with third-party services. That condition is likely to bear on you if you run this server in a hosted AI client.
+- Google describes the technical enforcement as REST quota limits from February 1, 2027. The API Terms separately let Google suspend access "if we reasonably believe that you are in violation of the Terms", and we read the Addendum as part of those Terms.
+- Google asks developers to select "Use this client for an AI-powered agent" (is_agentic) "on OAuth 2.0 clients used by AI agents"; the project has not decided what to recommend about it.
+
+What the server keeps today: your refresh token, in a plain JSON file with mode 0600, which the maintainer chose over encryption or an OS keychain; and the files it downloads for you, in the workspace folder (see [Where your data lives](#where-your-data-lives)). In releases before v4.10.0, removing an account deletes the local credential but does not revoke access at Google; you can revoke it at [myaccount.google.com/permissions](https://myaccount.google.com/permissions). The planned v4.10.0 release changes removal to revoke access and clear local data.
+
+Whether to run this server under these terms is your decision. This is the project's reading, not legal advice. The sources, the full quotes and the open questions are in [ADR-204](docs/architecture/auth/ADR-204-googles-terms-for-ai-tools-november-2026.md).
+
 ## Usage
 
 Add an account (opens a browser for OAuth):
@@ -283,9 +322,17 @@ Follows the XDG Base Directory Specification:
 |------|----------|
 | Account registry | `~/.config/google-workspace-mcp/accounts.json` |
 | Credentials | `~/.local/share/google-workspace-mcp/credentials/` |
-| Workspace (file exchange) | `~/.local/share/google-workspace-mcp/workspace/` |
+| Workspace (file exchange) | `~/.local/share/google-workspace-mcp/workspace/`, or the folder `WORKSPACE_DIR` names |
 
 Credentials are per-account files holding standard OAuth tokens. No secrets are stored in the project directory.
+
+The workspace holds the files the server writes for you: attachments, archived messages, Drive downloads and exports, and what you or your agent save there. Each account has its own folder inside it, named like its credential file (`workspace/you_at_example_dot_com/`), and a file always lands in the folder of the account that fetched it. Folders are kept only for accounts you have registered, under the address as `manage_accounts list` shows it. A tool reading a workspace file by name looks only in the calling account's folder, so no file name, in any case, reaches another account's files; a call that names another account in `email` acts as that account, as every Gmail and Drive call does.
+
+The server creates account folders, and the workspace folder itself when it creates it, readable by you alone (mode 0700). It does not change a workspace folder that already exists, such as one you chose with `WORKSPACE_DIR`; if other users on the machine can read it, the server says so once on stderr when it starts.
+
+Removing an account (`manage_accounts remove`) deletes its workspace folder along with its credential.
+
+Files written by releases before per-account folders stay at the top of the workspace, because nothing records which account they came from, so removing an account does not delete them. `manage_workspace list` shows them apart, as from before per-account folders. A tool reading a name that is not in the account's folder still finds such a file, so existing attachments keep working. Delete them with `manage_workspace delete` and no `email`, move one into an account's folder with `manage_workspace move`, or remove them by hand.
 
 ## Under the hood
 

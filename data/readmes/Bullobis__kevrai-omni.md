@@ -1,8 +1,8 @@
 # Kevrai Omni
 
-> **官网：** <https://kevrai.dpdns.org/> · <https://kevrai-omni.pages.dev/> · **当前源码版本：v4.18.4** · 一键本地 AI 工作站：LLM / TTS / 图像 / 视频 / 3D / 音频 / 超分辨率 / 音乐 / 音源分离 / ASR，多引擎（llama.cpp + MNN + vLLM + ComfyUI），硬件感知推荐，内置 LTX-2.5 视频、Agent 助手、知识库与超级搜索。
+> **官网：** <https://kevrai.dpdns.org/> · <https://kevrai-omni.pages.dev/> · **当前源码版本：v4.18.5** · 一键本地 AI 工作站：LLM / TTS / 图像 / 视频 / 3D / 音频 / 超分辨率 / 音乐 / 音源分离 / ASR，多引擎（llama.cpp + MNN + vLLM + ComfyUI），硬件感知推荐，内置 LTX-2.5 视频、Agent 助手、知识库与超级搜索。
 >
-> v4.18.4 已发布 Linux（deb / AppImage）、macOS（arm64 / x64 dmg）和 Windows（x64 exe / zip）安装包。安装包内置完整的 PyInstaller onedir sidecar；Release 同时提供 `sidecar-linux-x64.tar.gz` 完整 onedir，并在发布前完成解包启动验证。
+> v4.18.5 已发布 Linux（deb / AppImage）、macOS（arm64 / x64 dmg）和 Windows（x64 exe / zip）安装包。安装包内置完整的 PyInstaller onedir sidecar；Release 同时提供 `sidecar-linux-x64.tar.gz` 完整 onedir，并在发布前完成解包启动验证。
 
 Kevrai Omni 是一个 **Electron + 原生 HTML/CSS/JS** 的桌面应用，搭配一个本地 Python（FastAPI）sidecar 负责模型目录、下载、引擎与推理。所有数据默认落在本机，不依赖远程服务即可使用已下载的模型。
 
@@ -100,6 +100,14 @@ Kevrai Omni 的用户数据分为两部分：
 > 提示：卸载安装包默认**保留**用户数据目录；要彻底重置需手动删除上述目录（见 [docs/FAQ.md](./docs/FAQ.md)）。
 
 ---
+
+## 国际化
+
+- 应用内置 `zh-CN` / `en-US` 两套完整字典（各 1771 条）。设置页与命令面板均可即时切换，选择保存在本机；缺失 key 自动回退中文。
+- 导航、按钮、表单、无障碍标签、空状态与错误提示都走 `data-i18n` / `t()`；英文界面不会混入中文静态文案。
+- 日期与数字按当前语言格式化（`Intl.DateTimeFormat` / `NumberFormat`）。后端返回的中文错误在英文界面按模式本地化，未覆盖的错误回退为通用英文提示，原文写入控制台日志。
+- 官网提供中文 `/` 与英文 `/en/` 两套静态页面，带 `hreflang`、语言切换和双语 sitemap。
+- `renderer/__tests__/i18n-completeness.test.js` 校验中英 key 集合、占位符、英文残留中文与 HTML 绑定；`python/tests/test_website_i18n.py` 校验官网语言配对、`hreflang` 与站内链接。
 
 ## 快捷键
 下表与 `renderer/modules/command-palette.js` 中实际注册的快捷键一一对应。Windows / Linux 用 `Ctrl`，macOS 用 `⌘`（Command）。

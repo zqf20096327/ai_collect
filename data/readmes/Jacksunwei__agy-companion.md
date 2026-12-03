@@ -1,0 +1,157 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/plugin/assets/logo.svg" width="88" height="88" alt="Antigravity Companion logo" />
+</p>
+
+<h1 align="center">❤️ Antigravity Companion ❤️</h1>
+
+<p align="center">
+  <strong>A tiny, blazing-fast Rust proxy that plugs the AI subscriptions you already pay for into Antigravity.</strong><br />
+  Use your <strong>ChatGPT</strong> (OpenAI Codex) plan, <strong>Ollama Cloud</strong> account, and <strong>Gemini API</strong> key in Antigravity's native model picker — next to your built-in models — with live context, prompt-cache, and cost tracking.
+</p>
+
+<p align="center">
+  <a href="https://github.com/Jacksunwei/agy-companion/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0" /></a>
+  <a href="https://www.npmjs.com/package/agy-companion"><img src="https://img.shields.io/npm/v/agy-companion.svg" alt="npm version" /></a>
+  <a href="https://pypi.org/project/agy-companion/"><img src="https://img.shields.io/pypi/v/agy-companion.svg" alt="PyPI version" /></a>
+  <a href="https://github.com/Jacksunwei/agy-companion/blob/main/Cargo.toml"><img src="https://img.shields.io/badge/Rust-2024%20%7C%20forbid%28unsafe__code%29-orange.svg" alt="Rust 2024 forbid(unsafe_code)" /></a>
+  <img src="https://img.shields.io/badge/binary-one%20static%20native%20executable-orange.svg" alt="One static native executable" />
+  <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg" alt="Platforms: macOS, Linux, Windows" />
+  <a href="https://github.com/Jacksunwei/agy-companion/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush"><img src="https://github.com/Jacksunwei/agy-companion/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push" alt="CI status on main" /></a>
+  <a href="https://github.com/Jacksunwei/agy-companion/blob/main/CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" /></a>
+</p>
+
+<p align="center">
+  <a href="#why-antigravity-companion">Why</a> ·
+  <a href="#what-works-today">Providers</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#privacy--security">Security</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+---
+
+## Why Antigravity Companion?
+
+- **One model picker for every subscription** — Your **ChatGPT** plan, **Ollama Cloud** account, and **Gemini API** key appear in Antigravity's native model picker, right beside the built-in Antigravity models. Switch between them mid-project instead of leaving your editor. *(Microsoft Copilot, local Ollama, and generic OpenAI-compatible endpoints are next.)*
+- **Tiny and fast by construction** — One static Rust executable, with the entire side-panel UI compiled into the binary. Nothing else to install — no Node, Python, or Electron at runtime. It starts with Antigravity and answers on loopback.
+- **Byte-for-byte on the path that matters** — Gemini API requests are forwarded untouched, so implicit prompt caching keeps working and cache discounts still apply. Proxy-provided models are translated in one hop and metered for input, cached, and output tokens.
+- **Live context, cache, and spend** — A native **Monitor | Usage | Settings** panel shows context-window fill, prompt-cache savings, per-model breakdowns, and daily/monthly cost. It records traffic for built-in Antigravity models even before you connect an account.
+- **No middleman** — Requests go straight from your machine to the provider you configured, through a proxy that binds `127.0.0.1` only. Credentials stay in local owner-only files.
+
+---
+
+## How it works
+
+Antigravity speaks the Gemini API. Antigravity Companion runs a local proxy that Antigravity points at: Gemini API traffic is passed through byte-for-byte, and OpenAI Codex and Ollama Cloud turns are translated in one hop. The same stream feeds the side panel, which is how model picker entries, token usage, prompt-cache hits, and cost stay in sync. One Rust process, one loopback port, no cloud service in the middle.
+
+---
+
+## What Works Today
+
+| Provider | How You Connect | Models You Unlock | Status |
+| --- | --- | --- | --- |
+| **Built-in Antigravity Models** | Automatic (zero setup) | All your existing Antigravity models + live **Monitor** & **Usage** tracking | **Ready** |
+| **ChatGPT (OpenAI Codex)** | One-click ChatGPT sign-in | `GPT-6.2 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Terra`, `GPT-6 Luna` (`Low`–`XHigh` reasoning) | **Ready** |
+| **Ollama Cloud** | Paste your Ollama API key | 12 curated models with context windows and list prices; most expose thinking-effort levels | **Ready** |
+| **Gemini API** | Paste your API key | `Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `Gemini 3.8 Flash` | **Ready** |
+| **Microsoft Copilot** | Subscription | Copilot models directly inside Antigravity | **Coming Soon** — Contributors Welcome |
+| **OpenAI-Compatible Endpoints** | Base URL + API key | OpenRouter, vLLM, LM Studio, OpenAI API | **Coming Soon** — Contributors Welcome |
+| **Local Ollama** | Local daemon (`localhost:11434`) | Models served by a local Ollama install | **Coming Soon** — Contributors Welcome |
+
+The curated Ollama Cloud catalog is **DeepSeek V4 Pro**, **DeepSeek V4.1 Flash**, **Gemma 4 31B**, **GLM-5.3**, **GLM-5.3 Flash**, **GPT-OSS 120B**, **Hunyuan 4**, **Kimi K3.1 Pro**, **MiMo V2.6 Pro**, **MiniMax M3.1 Flash**, **Mistral Large 4**, and **Muse Spark Open** — four enabled by default. In the picker each appears with an `(Ollama)` suffix. Each entry carries its publisher, context window, the thinking-effort levels that model actually supports (for example `low`/`medium`/`high`/`max`, or an on/off thinking toggle), and a list-price rate card in its tooltip so you can see cost per 1M tokens before you pick it.
+
+---
+
+## Install
+
+```bash
+# One-command install (Node >= 18)
+npx -y agy-companion@latest install
+
+# Or install globally via npm
+npm i -g agy-companion && agy-companion install
+
+# Or via uv
+uvx --refresh agy-companion install
+```
+
+> **Release channels:** Prebuilt binaries for macOS (`arm64`/`x64`), Linux (`x64`/`arm64`), and Windows (`x64`) are published via [GitHub Releases](https://github.com/Jacksunwei/agy-companion/releases), [npm](https://www.npmjs.com/package/agy-companion), and [PyPI](https://pypi.org/project/agy-companion/) on each `v*.*.*` tag (see [`docs/design/release-pipeline.md`](https://github.com/Jacksunwei/agy-companion/blob/main/docs/design/release-pipeline.md)). To run from a local checkout instead, see [Build from Source](https://github.com/Jacksunwei/agy-companion/blob/main/CONTRIBUTING.md#build-from-source).
+
+<details>
+<summary>Upgrade, Uninstall, Full Purge &amp; Troubleshooting</summary>
+
+- **Upgrade:** Antigravity Companion checks for updates hourly while running (including after laptop sleep/wake) and shows **Update Available** in the panel header for one-click upgrades on `npx`/`uvx` installs. Click **Check for updates** (or the version pill) to check anytime, toggle **Settings → Advanced → Auto-check for updates** to turn off hourly background checks while keeping manual checks available, or set `AGY_COMPANION_NO_UPDATE_CHECK=1` to disable all update checks. You can also upgrade from the terminal with `npx -y agy-companion@latest install` or `uvx --refresh agy-companion install`.
+- **Uninstall (keeps your config and usage history):**
+  ```bash
+  npx -y agy-companion@latest uninstall
+  # or, if already on $PATH:
+  agy-companion uninstall
+  ```
+- **Full purge (also removes config, credentials, usage history, and logs):**
+  ```bash
+  npx -y agy-companion@latest uninstall --purge
+  ```
+- **One-shot launch (without shell hook):** `agy-companion launch`
+- **Diagnostics:** `agy-companion doctor`
+
+See [`docs/design/dock-launcher-and-install.md`](https://github.com/Jacksunwei/agy-companion/blob/main/docs/design/dock-launcher-and-install.md) and [`plugin/README.md`](https://github.com/Jacksunwei/agy-companion/blob/main/plugin/README.md) for lifecycle details and troubleshooting.
+
+</details>
+
+---
+
+## Usage
+
+1. **Open Antigravity** from your Dock, Spotlight, or launcher *(if it's already running, quit completely first — `Cmd+Q` on macOS — and reopen it; on Windows, launch **Antigravity (Companion)** from the Start Menu)*.
+2. **Open the panel** — click the **page button** to open the page menu, then **Plugins → Antigravity Companion** (or open **Plugins** in the left sidebar for the full-page view). You can also just ask Antigravity: *"Open the Antigravity Companion settings panel"*.
+
+   <p align="center">
+     <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/open-panel.png" width="420" alt="Antigravity page menu → Plugins → Antigravity Companion" />
+     <br />
+     <sub><strong>Open it from the page menu → Plugins → Antigravity Companion</strong></sub>
+   </p>
+
+3. **Connect your subscriptions** (or watch live **Monitor** & **Usage** stats for your built-in models right away):
+   - **ChatGPT (OpenAI Codex):** Click **Sign in with ChatGPT** and pick the `GPT-6.x` models you want in your model picker. **Settings → OpenAI Codex** shows your remaining 5-hour and weekly usage and when each limit resets, when reported by Codex.
+   - **Ollama Cloud:** Paste your [Ollama API key](https://ollama.com/settings/keys), click **Save**, then **Test** to confirm the connection. Toggle the curated models you want in your picker. The same card shows how much of your included usage allowance is left and when it resets, plus a purchased-credit balance only when your account has one.
+   - **Gemini API:** Paste your [Gemini API key](https://aistudio.google.com/api-keys) and click **Save** — your enabled Gemini models appear right alongside Antigravity's built-in models.
+4. **Pick a model and work** — open the model picker and choose any enabled proxy model, or switch back to a built-in Antigravity model mid-conversation.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/settings.png" alt="Settings tab — connect ChatGPT, Ollama Cloud and Gemini API, check your usage allowance, and choose enabled models" />
+      <br />
+      <sub><strong>Settings</strong> — Connect ChatGPT, Ollama Cloud &amp; Gemini API, toggle models</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/monitor.png" alt="Monitor tab — live context fill, prompt cache hit rate, call health, and per-model breakdown" />
+      <br />
+      <sub><strong>Monitor</strong> — Live context, cache hits &amp; session cost</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/usage.png" alt="Usage tab — 7-day token and cost chart with model and provider breakdown" />
+      <br />
+      <sub><strong>Usage</strong> — Multi-day spend, cache savings &amp; trends</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Privacy & Security
+
+Antigravity Companion runs strictly locally — the proxy binds `127.0.0.1` only and re-checks its bound address before serving. Provider API keys are stored outside your main config in owner-only files, local usage tracking records token counts, model and provider attribution, latency, and identifiers for correlating requests — never prompt or response text — and there is no companion cloud service between you and the provider. See [`SECURITY.md`](https://github.com/Jacksunwei/agy-companion/blob/main/SECURITY.md) for vulnerability reporting and security details.
+
+---
+
+## Contributing
+
+Contributions are welcome — especially new provider adapters (generic OpenAI-compatible endpoints, local Ollama, Microsoft Copilot), UX improvements, and platform polish. Ollama Cloud shipped as a first-class provider, so its adapter is a good reference for what a new one needs. See [`CONTRIBUTING.md`](https://github.com/Jacksunwei/agy-companion/blob/main/CONTRIBUTING.md) for setup, architecture, and development guidelines, or open a [Provider Adapter proposal](https://github.com/Jacksunwei/agy-companion/issues/new?template=provider_adapter.yml).
+
+---
+
+## License
+
+Licensed under the [Apache License 2.0](https://github.com/Jacksunwei/agy-companion/blob/main/LICENSE).

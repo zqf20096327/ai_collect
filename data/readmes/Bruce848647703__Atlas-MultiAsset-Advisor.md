@@ -465,10 +465,11 @@ plan**.
   single-stock and per-sector caps). It is displayed as a proposal and does
   **not** change the live plan, backtest or report.
 - Static historical estimate for ETF core / stock satellite / combined,
-  explicitly labelled non-walk-forward.
+  explicitly labelled non-walk-forward, with approximate core-vs-satellite
+  return/risk contribution.
 - Dashboard satellite controls (budget/max stock/per-sector), selected-stock
-  and ETF-core-adjustment tables, JSON download; FastAPI
-  `/api/v1/stocks/satellite`.
+  and ETF-core-adjustment tables, JSON download, and save-as-comparison-variant
+  (never mutates the live plan); FastAPI `/api/v1/stocks/satellite`.
 
 ### Goal Planning & Glide Path ★ (`portfolio/glide_path.py`)
 
@@ -574,7 +575,7 @@ pip install -r requirements.txt          # numpy/pandas/scipy/matplotlib/openai/
 
 make demo        # offline demo: mass / affluent / HNW → examples/demo_outputs/
 make lint        # ruff static checks (pip install -r requirements-dev.txt)
-make test        # unit + integration tests (312)
+make test        # unit + integration tests (316)
 make eval        # compliance gate (weight legality / caps / disclaimer / segment access)
 make sft         # generate 400 SFT conversations → training/sft_data/train.jsonl
 
@@ -726,7 +727,7 @@ docs/               # architecture, portfolio math, factors, operations and test
 training/         # README / generate_sft_data.py / build_real_dataset.py /
                   # eval/(compliance + requirement benchmark) / finetune/
 examples/factor_library_sample/  # factor-library sample (full lib: ATLAS_FACTOR_DIR)
-tests/            # 312 tests (offline, synthetic provider)
+tests/            # 316 tests (offline, synthetic provider)
 .streamlit/config.toml + dashboard/style.py  # dark tech / light theme system
 dashboard/i18n.py  # zh-Hans / en / zh-Hant UI catalog + entity labels
 .github/workflows/ci.yml  # GitHub Actions: lint + tests (3.10/3.12/3.13) + gates
@@ -804,11 +805,11 @@ docker compose up -d --build
 Tagged releases publish a multi-arch image to GitHub Container Registry:
 
 ```bash
-docker pull ghcr.io/bruce848647703/atlas-multiasset-advisor:v0.1.4
+docker pull ghcr.io/bruce848647703/atlas-multiasset-advisor:v0.1.5
 
 docker run --rm -p 127.0.0.1:8501:8501 \
   -e ATLAS_ACCESS_TOKEN='choose-a-long-random-secret' \
-  ghcr.io/bruce848647703/atlas-multiasset-advisor:v0.1.4
+  ghcr.io/bruce848647703/atlas-multiasset-advisor:v0.1.5
 
 # or track the latest release
 docker pull ghcr.io/bruce848647703/atlas-multiasset-advisor:latest
@@ -816,7 +817,7 @@ docker pull ghcr.io/bruce848647703/atlas-multiasset-advisor:latest
 
 - Releases: <https://github.com/Bruce848647703/Atlas-MultiAsset-Advisor/releases>
 - Release notes / version history: [`CHANGELOG.md`](CHANGELOG.md)
-- Tags are the release trigger: `git tag v0.1.4 && git push origin v0.1.4`
+- Tags are the release trigger: `git tag v0.1.5 && git push origin v0.1.5`
   runs tests, builds `linux/amd64 + linux/arm64`, pushes the image and creates
   the GitHub Release with generated notes.
 - The first GHCR package may need its visibility changed to **Public** in

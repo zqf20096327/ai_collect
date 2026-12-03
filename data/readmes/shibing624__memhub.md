@@ -9,10 +9,11 @@
 <p align="center">
   <b>跨 18 种 AI 工具共享的本地个人记忆中枢 &amp; Python 记忆 SDK</b><br />
   让 Claude Code、Codex、Cursor、Agentica、OpenClaw 等共用同一份<b>会版本演化、懂代码经验、可 Git 同步</b>的长期记忆。<br />
-  <sub>100% 开源本地运行 · 零账号零遥测 · LoCoMo / LongMemEval / PersonaMem-v2 同场评测第一</sub>
+  <sub>100% 开源本地运行 · 零账号零遥测 · LoCoMo / LongMemEval-S / PersonaMem-v2 同场第一 · 线上过期回答 −79.8%</sub>
 </p>
 
 <p align="center">
+  <a href="https://github.com/shibing624/memhub/blob/main/docs/public/Versioned-memory.pdf"><img src="https://img.shields.io/badge/Paper-PDF%20(arXiv%20pending)-b31b1b.svg" alt="Technical Paper PDF" /></a>
   <a href="https://badge.fury.io/py/memhub"><img src="https://badge.fury.io/py/memhub.svg" alt="PyPI version" /></a>
   <a href="https://github.com/shibing624/memhub/stargazers"><img src="https://img.shields.io/github/stars/shibing624/memhub?style=flat&color=yellow" alt="GitHub stars" /></a>
   <a href="https://github.com/shibing624/memhub/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License Apache 2.0" /></a>
@@ -22,7 +23,7 @@
 </p>
 
 <p align="center">
-  简体中文 | <a href="https://github.com/shibing624/memhub/blob/main/README_EN.md">English</a> | <a href="https://shibing624.github.io/memhub">在线文档</a>
+  简体中文 | <a href="https://github.com/shibing624/memhub/blob/main/README_EN.md">English</a> | <a href="https://shibing624.github.io/memhub">在线文档</a> | <a href="https://github.com/shibing624/memhub/blob/main/docs/public/Versioned-memory.pdf">论文 PDF</a>
 </p>
 
 <p align="center">
@@ -47,14 +48,14 @@ https://github.com/user-attachments/assets/1fba5e03-219d-414e-8c96-8e63a11200fd
 | **记忆机制** | **版本演化记忆**：新结论自动替代旧说法，保留历史链 | 追加式工具观察日志，新旧结论并存累积 | 通用对话片段增删改，缺版本链与时效边界 |
 | **Coding 能力** | **沉淀排障方案 + 项目红线常驻**，自动检测文件/分支变动 | 记录文件读写与命令摘要 | 纯文本片段，无代码轨迹与分支感知 |
 | **冷启动与跨端** | **`memhub scan` 一键导入 18 种工具历史**；私有 Git / 网盘免服同步 | 安装后新会话起记；云同步绑定官方账号 | 需手写脚本导入；多端依赖云端或自建服务 |
-| **隐私与基准评测** | **100% 本地优先、无账号无遥测**；3 项公开基准同场第一 | 默认引导云端试用与遥测（可关）；无公开记忆评测 | LoCoMo 65.6（时间推理 22 vs **78**） |
+| **隐私与实测表现** | **100% 本地优先、无账号无遥测**；3 项公开基准全第一，线上过期回答 **−79.8%** | 默认引导云端试用与遥测（可关）；无公开记忆评测 | LoCoMo 69.61（vs **80.84**） |
 
 ### 核心优势
 
 - **18 种工具共享，装上第一天就懂你**：打通 Claude Code、Codex、Cursor、Agentica、OpenClaw 等本地工具；支持增量扫描导入本机已有历史会话，无需从零积累。
-- **状态自动演化，回答只用最新结论**：偏好改变或方案迭代时，专用写入决策模型自动归档过期说法、启用新版本，并在后台跨会话归纳长期习惯（底层原理见 [架构与快慢双系统](https://github.com/shibing624/memhub/blob/main/docs/architecture.md)）。
+- **状态自动演化，回答只用最新结论**：偏好改变或方案迭代时，写时决策模型自动退役过期说法、保留历史链并启用新版本（详见 [架构说明](https://github.com/shibing624/memhub/blob/main/docs/architecture.md) 与 [技术论文](https://github.com/shibing624/memhub/blob/main/docs/public/Versioned-memory.pdf)）。
 - **专为写代码打磨**：自动把排障过程提炼为「报错症状 → 根因与解法 → 关联文件」，过滤大段命令输出与后台任务噪音；项目红线随提问自动带入，关联文件改名或切分支时主动提醒核实。
-- **毫秒级本机召回，省 Token 且数据归你**：本机混合检索（`~0.17s`，断网可用），按预算折叠细节按需展开；支持 `memhub ui` 可视化增删改查、`<private>...</private>` 隐私标签与密钥脱敏。
+- **毫秒级低延迟，省 Token 且数据归你**：同步读记忆中位 **38 ms**（长历史词法召回 `~0.17s`，前缀缓存命中 **88.9%**），按预算折叠细节；支持 `memhub ui` 可视化管理、`<private>...</private>` 隐私标签与密钥脱敏。
 
 ---
 
@@ -120,15 +121,18 @@ memhub connect ssh user@your-server                                          # �
 
 ### 1. 同模型公开基准测试
 
-抽取、作答、判分统一使用 **Qwen3.8-27B** 与 **bge-m3**，从空库构建，唯一变量为记忆系统（[评测协议与复现](https://github.com/shibing624/memhub/blob/main/docs/benchmarks.md)）：
+统一使用 **Qwen3.8-27B** 与 **bge-m3**，从空库构建并横向对比：
 
-| 记忆系统 | LoCoMo (308 题) | LoCoMo 时间推理 | LongMemEval (24 题) | PersonaMem-v2 (476 题) | 单篇长对话写入耗时 |
-|---|:---:|:---:|:---:|:---:|:---:|
-| **memhub** | **74.7** | **78** | **91.7** | **50.0** | **503s** |
-| hy-memory | 66.6 | 61 | 70.8 | 43.5 | 2485s |
-| mem0 | 65.6 | 22 | 83.3 | 47.9 | 808s |
+| 记忆系统 | LoCoMo (1,540 题) | LongMemEval-S (100 题 / 500 题) | PersonaMem-v2 (964 题) |
+|---|:---:|:---:|:---:|
+| **memhub** | **80.84%** | **89.00%** / **88.20%** | **51.24%** |
+| Raw turns 检索 | 78.25% | 83.00% / 82.60% | 47.30% |
+| Hy-Memory 2.0.4 | 72.73% | 73.00% / — | 45.44% |
+| Mem0 2.2.1 | 69.61% | 69.00% / — | 49.90% |
 
-三项基准全部第一；时间与状态更新类问题领先 **17～56 分**，写入速度约为 hy-memory 的 **5 倍**。
+- **大规模线上生产实测**：在真实在线广告客服两周 A/B 实验中，相比追加式记忆，满意回复率从 `64.2%` 提升至 **`72.8%`（+13.4%）**、过期事实引用 **`−79.8%`**、重复追问 **`−58.8%`**、人工转接 **`−9.2%`**，同步读记忆中位耗时仅 **`38 ms`**；在 540 题跨天业务基准上完整率达 **`93.70%`**、过期率仅 **`0.46%`**。
+
+> 完整线上 A/B 指标、540 题跨天基准、机制消融与写入吞吐对比详见 [评测数据与论文实验](https://github.com/shibing624/memhub/blob/main/docs/benchmarks.md) 及 [技术论文 PDF（arXiv pending）](https://github.com/shibing624/memhub/blob/main/docs/public/Versioned-memory.pdf)。
 
 ### 2. 真实 CLI 宿主端到端实测
 
@@ -175,7 +179,7 @@ embed_api_key: ""  # 向量模型密钥（支持 embed_base_url 自定义网关�
 - [x] 跨工具记忆中枢：18 种 AI 工具共享、历史导入、`memhub ui` 可视化管理
 - [x] 零服务器多端同步（私有 Git / 网盘文件夹 / SSH）
 - [x] 工程排障经验沉淀、实时项目红线注入与文件漂移检测
-- [x] LoCoMo / LongMemEval / PersonaMem-v2 公开评测第一 & 5 宿主实测 5/5
+- [x] LoCoMo / LongMemEval-S / PersonaMem-v2 公开评测第一 & 线上生产 A/B 验证 & 5 宿主实测 5/5
 - [ ] 云端托管 HTTP MCP（供远程无状态 Agent 直接连接）
 - [ ] 多跳推理检索增强（提升 LoCoMo multi-hop 表现）
 - [ ] 代码记忆专项公开基准评测（CodeMemoryBench 等）
@@ -184,6 +188,7 @@ embed_api_key: ""  # 向量模型密钥（支持 embed_base_url 自定义网关�
 
 ## News
 
+- [2026/12/03] **技术论文公开**：发布 [*Remembering What Still Holds: Versioned Long-Term Memory for Chat Agents in Deployed Advertising Support*](https://github.com/shibing624/memhub/blob/main/docs/public/Versioned-memory.pdf)（arXiv 已提交待挂出），并同步更新全量公开基准与线上生产实验数据（详见 [评测数据](https://github.com/shibing624/memhub/blob/main/docs/benchmarks.md)）。
 - [2026/11/22] **v0.2.5**：整轮 `<private>` 与 `memhub_excluded_projects` 可排除项目；DeepSeek Harness 可打开自动采集；定时任务和后台回报不再入库；记忆工具返回有字数上限。详见 [Release-v0.2.5](https://github.com/shibing624/memhub/releases/tag/v0.2.5)。
 - [2026/11/12] **v0.2.4**：支持宿主扩展至 18 种；`memhub install-host` 默认自动探测本机已装工具；新增 `memhub doctor` 与预算制渐进披露召回；Agentica 全端采集打通。详见 [Release-v0.2.4](https://github.com/shibing624/memhub/releases/tag/v0.2.4)。
 - [2026/11/03] **v0.2.3**：Cursor 自动采集与提问前注入；新增 `memhub remember`；`memhub ui` 升级浅白主题并优化检索与存储体积。详见 [Release-v0.2.3](https://github.com/shibing624/memhub/releases/tag/v0.2.3)。
@@ -208,7 +213,7 @@ embed_api_key: ""  # 向量模型密钥（支持 embed_base_url 自定义网关�
 | [跨工具记忆中枢（Hub）](https://github.com/shibing624/memhub/blob/main/docs/memhub.md) · [多设备同步](https://github.com/shibing624/memhub/blob/main/docs/memhub-server.md) | [系统架构说明](https://github.com/shibing624/memhub/blob/main/docs/architecture.md) |
 | [安装与配置](https://github.com/shibing624/memhub/blob/main/docs/getting-started/installation.md) · [SDK 快速开始](https://github.com/shibing624/memhub/blob/main/docs/getting-started/quickstart.md) | [四层认知记忆模型](https://github.com/shibing624/memhub/blob/main/docs/memory_layers.md) |
 | [Agent 框架集成](https://github.com/shibing624/memhub/blob/main/docs/integrations.md) · [MCP / REST 接口](https://github.com/shibing624/memhub/blob/main/docs/mcp_integration.md) | [JEV 写入裁决与版本链设计](https://github.com/shibing624/memhub/blob/main/docs/jev-memory-design.md) |
-| [公开基准评测](https://github.com/shibing624/memhub/blob/main/docs/benchmarks.md) · [CLI 宿主实测](https://github.com/shibing624/memhub/blob/main/docs/host-eval.md) | [端到端代码示例](https://github.com/shibing624/memhub/blob/main/examples/README.md) |
+| [评测数据与论文实验](https://github.com/shibing624/memhub/blob/main/docs/benchmarks.md) · [CLI 宿主实测](https://github.com/shibing624/memhub/blob/main/docs/host-eval.md) | [技术论文 PDF（arXiv pending）](https://github.com/shibing624/memhub/blob/main/docs/public/Versioned-memory.pdf) · [端到端示例](https://github.com/shibing624/memhub/blob/main/examples/README.md) |
 
 ## 社区与支持
 
@@ -222,6 +227,14 @@ embed_api_key: ""  # 向量模型密钥（支持 embed_base_url 自定义网关�
 ## 引用
 
 ```bibtex
+@article{xu2026versionedmemory,
+  author  = {Xu, Ming and Sun, Yiding and Shang, Linfang and Hu, Lingxiang and Zheng, Ning and Xu, Wei},
+  title   = {Remembering What Still Holds: Versioned Long-Term Memory for Chat Agents in Deployed Advertising Support},
+  journal = {arXiv preprint (submitted)},
+  year    = {2026},
+  url     = {https://github.com/shibing624/memhub/blob/main/docs/public/Versioned-memory.pdf}
+}
+
 @misc{xu2026memhub,
   author    = {Xu, Ming},
   title     = {memhub: Personal Memory Hub and Dual-System Layered Memory SDK for AI Agents},

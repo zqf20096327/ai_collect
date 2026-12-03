@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ"><b>申请内测</b></a> ·
+<a href="https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ"><b>加入候补</b></a> ·
 <a href="https://slashsci.com/"><b>官网</b></a> ·
 <a href="https://slashsci.com/#demo"><b>在线试用</b></a> ·
 <a href="#下载与安装"><b>下载</b></a> ·
@@ -28,7 +28,7 @@
 </p>
 
 > [!NOTE]
-> **阿尔法内测 · 欢迎申请**：SlashSci Library 正在进行小范围阿尔法内测，macOS（Apple 芯片）与 Windows（64 位）安装包均可直接下载。[填写一份简短的问卷 →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（约 3 分钟）即可申请内测码，审核通过后会发到你的邮箱，在软件里绑定后就能开始使用。
+> **阿尔法内测 · 名额已满**：SlashSci Library 的阿尔法内测名额已满，感谢大家的关注。安装包仍可直接下载，内测期间绑定内测码后使用。[填写一份简短的问卷 →](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（约 3 分钟）加入候补名单，下一阶段开放时，候补名单里的朋友优先受邀。
 
 ## 核心能力
 
@@ -110,7 +110,7 @@ index.sqlite            可重建
 | **macOS** | Apple 芯片 · macOS 13 及以上 | 内测中 · [下载最新版](../../releases/latest) |
 | **Windows** | 64 位 · Windows 10 及以上 | 内测中 · [下载最新版](../../releases/latest) |
 
-安装包可以直接在 [Releases](../../releases/latest) 下载。[填写一份简短的问卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（约 3 分钟）即可申请内测码，审核通过后会发到你的邮箱，在软件里绑定后就能开始使用。
+安装包可以直接在 [Releases](../../releases/latest) 下载。内测期间绑定内测码后使用。阿尔法内测名额已满，[填写一份简短的问卷](https://xybioinfo.feishu.cn/share/base/shrcnYgv3JESRb7W4mUVEw9qzxZ)（约 3 分钟）即可加入候补名单，下一阶段开放时优先受邀。
 
 **安装说明（内测版）**
 
@@ -151,10 +151,16 @@ index.sqlite            可重建
 
 ## 交流社区
 
-**加入内测，一起打磨 Library**。第一时间获取新版本，直接向开发者反馈问题与建议。
+**加入内测群，一起打磨 Library**。推荐加入微信群：新版本、问题回复和使用答疑都会先在这里发，反馈最及时。还没有内测码，也欢迎先进群看看。
 
 <table>
 <tr>
+<td align="center" width="33%">
+<img src="docs/img/qr-wechat.png" width="148" alt="微信"><br>
+<b>微信</b><br>
+<sub>用微信扫码加入内测群，反馈和答疑最及时</sub><br>
+&nbsp;
+</td>
 <td align="center" width="33%">
 <img src="docs/img/qr-discord.png" width="148" alt="Discord"><br>
 <b>Discord</b><br>
@@ -162,16 +168,10 @@ index.sqlite            可重建
 <a href="https://discord.com/invite/ewNMAHvWsp">加入 Discord →</a>
 </td>
 <td align="center" width="33%">
-<img src="docs/img/qr-wechat.png" width="148" alt="微信"><br>
-<b>微信</b><br>
-<sub>用微信扫码加入内测群</sub><br>
-&nbsp;
-</td>
-<td align="center" width="33%">
 <img src="docs/img/qr-xhs.png" width="148" alt="小红书"><br>
 <b>小红书</b><br>
 <sub>扫码或通过链接加入小红书群</sub><br>
-<a href="http://xhslink.com/m/MAL0EEu5FS">加入小红书群 →</a>
+<a href="http://xhslink.com/m/2ZSiqZNLBDk">加入小红书群 →</a>
 </td>
 </tr>
 </table>

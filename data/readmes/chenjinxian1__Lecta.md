@@ -33,6 +33,7 @@ It was built for students who study in English as a second language, so it has t
 - [Study language](#study-language)
 - [Word book and review](#word-book-and-review)
 - [Quizzes](#quizzes)
+- [Bulk actions and resource packs](#bulk-actions-and-resource-packs)
 - [Reading papers](#reading-papers)
 - [Use it from your other computer](#use-it-from-your-other-computer)
 - [For AI assistants](#for-ai-assistants)
@@ -48,28 +49,35 @@ It was built for students who study in English as a second language, so it has t
 | | |
 |---|---|
 | 📥 **Import slides** | Drop in `.pptx`, `.ppt` or `.pdf`. Lecta renders each page, makes thumbnails, and records the exact position of every word plus the speaker notes. |
-| ✨ **AI notes per slide** | Each slide gets a card with a one-line summary, key points, key terms and an exam tip. Generate one page, a range or the whole deck, regenerate, or edit by hand. |
-| 💬 **Ask follow-up questions** | Still unsure after reading the notes? Ask the AI about the slide or paper page, or select a sentence and choose **Ask AI**, then keep asking. Answers stay under the notes, and you can add the useful parts to the notes with one click. |
+| ✨ **AI notes per slide** | Each slide gets a short card that says what the slide's key points are: the point in one line and 2–5 short key points. Only hard ideas get a short explanation and a concrete example. No filler. In 中文 mode the explanation is in Chinese and subject terms stay in English. Generate one page, a range, a whole deck or **a whole course in one click**, regenerate, or edit by hand. |
+| 🗂️ **Order by course planner** | Upload the course planner or syllabus (PDF, Word, Excel or text). The AI matches each deck to its week, then numbers and names the decks in teaching order ("Lecture 3 · Elasticity"). You check and edit a preview first, and can restore the original names. |
+| 💬 **Ask follow-up questions** | Still unsure after reading the notes? Ask the AI about the slide or paper page, or select a sentence and choose **Ask AI**, then keep asking: follow-ups are a real chat that remembers what you already asked. Answers stay under the notes, and you can add the useful parts to the notes with one click. |
 | 🔑 **Uses the AI you already have** | No API key needed. Use ChatGPT, Claude or Kimi in the browser (Lecta writes the prompt, you paste the reply back), or let an AI assistant such as Claude Code or Codex do the work from this folder. |
 | 🔗 **Everything linked** | AI notes, quizzes and words all hang off the same course. Each question links back to its slide. Word-book words are underlined on the slides, and each one lists every slide and question in the course that uses it. |
 | 👆 **Tap any word** | Click a word on the slide, or select a phrase, to see its meaning, British IPA and British audio. Terms that the course itself defines show the course meaning first. The invisible text layer is aligned word by word with the slide, so selections match the original exactly. |
 | 🖍️ **Marks** | Star key pages, write page notes (saved automatically), and highlight text in four colours with comments. Thumbnails show which pages you marked. |
-| 📝 **Quizzes** | Multiple-choice practice with explanations, key terms and a link back to the source slide. Filter by wrong, ever wrong or to-do, and see accuracy by chapter. |
+| 📝 **Quizzes** | Multiple-choice practice with explanations, key terms and a link back to the source slide. A start card, progress dots, instant feedback and a results page with your score, chapters and wrong answers to redo. **One quiz per deck in one go** for a whole selection. |
+| ☑️ **Bulk actions** | Select several decks and quizzes to move them to another course, delete them, write notes, make one quiz each, or pack them. |
+| 📦 **Resource packs** | Pack a course (decks, notes, quizzes, optionally your marks) into one `.zip`. Anyone with Lecta drops the zip on the home page and gets the same course, ready to study. |
 | 📄 **Read papers** | A separate paper library with folders. Add a PDF or an arXiv link; select any sentence to translate it, ask the AI about it, highlight and comment, or stick a note anywhere on the page. The AI guide explains the problem, the approach, the framework, translates the Abstract and Introduction, walks through the method section by section with its figures, and reads the framework figure part by part. |
 | 🖥️ **Use it from your other computer** | Run Lecta on one computer and open it in a browser on your others, from anywhere, through your own private [Tailscale](https://tailscale.com/) network. One library: answers, words and marks are saved once and show up everywhere. |
-| 📚 **Word book** | Every saved word remembers where you found it: which slide or question, and the sentence. Search, filter by course or by level, edit and export to CSV. |
-| 🔁 **Spaced review** | Flashcards (Space flips, keys 1–4 grade). Forgotten cards come back in 10 minutes; remembered ones in 1 → 2 → 4 → 7 → 15 → 30 → 60 days. |
+| 📚 **Word book** | Every saved word remembers where you found it: which slide or question, and the sentence. A daily plan (due reviews plus a set number of new words), a goal, a streak and a study heatmap. Search, filter, sort by difficulty, bulk move/reset/delete, export to CSV. |
+| 🔁 **Spaced review (FSRS)** | Scheduled by [FSRS](https://github.com/open-spaced-repetition/fsrs4anki), the algorithm used by Anki. Three ways to practise: flashcards, spelling and multiple choice. Each grade button shows when you'll see the word next. |
 | 🌏 **中文 / English** | Pick a study language on first launch and switch any time. Each word stores both a Chinese meaning and an English definition, so switching needs no new lookups. |
 | 🤖 **Your AI can run it** | [`AGENTS.md`](AGENTS.md) teaches Claude Code, Codex and other agents to set Lecta up, import your slides, write the notes, make quizzes, build your word list and find your weak spots. |
-| 🌙 **Comfortable reading** | Arrow-key paging, thumbnail strip, resizable split, dark mode, and it remembers where you stopped. |
+| 🌙 **Comfortable reading** | Arrow-key paging, thumbnail strip, resizable split, and it remembers where you stopped. A sidebar lists your courses; the home page shows your courses and where you left off. |
+| ⚙️ **Settings** | Light, dark or system theme, six accent colours, interface and note text size, reduced motion, a collapsible sidebar, word book defaults, study language and AI, plus a list of keyboard shortcuts. |
 
 ## Screenshots
 
 | | |
 |---|---|
-| <img src="docs/images/en-home.png" alt="Courses home"> <br> **Courses.** Decks and quizzes grouped by course, with progress. | <img src="docs/images/en-quiz.png" alt="Quiz"> <br> **Quizzes.** Explanations, key terms and the source slide. |
-| <img src="docs/images/en-words.png" alt="Word book"> <br> **Word book.** Where each word came from, and how well you know it. | <img src="docs/images/en-review.png" alt="Review"> <br> **Review.** Spaced-repetition flashcards. |
-| <img src="docs/images/en-marks.png" alt="Marks"> <br> **Marks.** Starred pages, notes and highlights. | <img src="docs/images/dark.png" alt="Dark mode"> <br> **Dark mode.** |
+| <img src="docs/images/en-home.png" alt="Home page with course cards and recent decks"> <br> **Home.** Your courses with note progress, and where you left off. | <img src="docs/images/en-course.png" alt="A course page with stats and its decks"> <br> **Course page.** Stats, decks and quizzes of one course. |
+| <img src="docs/images/en-quiz-start.png" alt="Quiz start screen"> <br> **Quiz start.** Chapters, length and keyboard keys at a glance. | <img src="docs/images/en-quiz.png" alt="Quiz feedback after a wrong answer"> <br> **Quiz feedback.** Explanation, key terms, the slide's notes and a link to the slide. |
+| <img src="docs/images/en-quiz-done.png" alt="Quiz results"> <br> **Results.** Score by chapter and the questions you missed. | <img src="docs/images/en-words.png" alt="Word book grouped by lecture"> <br> **Word book.** Grouped by lecture, with today's plan, streak and heatmap. |
+| <img src="docs/images/en-word.png" alt="Word details panel"> <br> **Word details.** Where it came from, its review history and **Review this word**. | <img src="docs/images/en-review.png" alt="Flashcard review with four grades"> <br> **Review.** FSRS flashcards; each grade shows its next interval. |
+| <img src="docs/images/en-review-choice.png" alt="Multiple-choice review mode"> <br> **Review modes.** Flashcards, spelling, choice, or definition → word. | <img src="docs/images/en-settings.png" alt="Settings page"> <br> **Settings.** Theme, accent colour, text size, sidebar, word book and AI. |
+| <img src="docs/images/en-marks.png" alt="Marks: highlights with comments and starred pages"> <br> **Marks.** Starred pages, page notes and highlights with comments. | <img src="docs/images/dark.png" alt="Dark mode reader"> <br> **Dark mode.** Short notes: a hard idea gets one explanation and one example. |
 | <img src="docs/images/zh-reader.png" alt="Chinese mode reader"> <br> **中文 mode.** Chinese notes and meanings, English terms kept. | <img src="docs/images/language.png" alt="Language picker"> <br> **First launch.** Choose your study language. |
 
 All screenshots use the original demo courses in this README, not real course material.
@@ -134,7 +142,8 @@ If you have neither, export to PDF from PowerPoint or Keynote and import the PDF
 
 | Step | In the app | What gets linked |
 |---|---|---|
-| **Notes** | Reader → **AI notes** | One card per slide, with key terms |
+| **Order** | Course header → **Order by planner** | Decks numbered and named in teaching order, from the course planner |
+| **Notes** | Reader → **AI notes**, or course header → **Write all notes** | One card per slide, with key terms |
 | **Quiz** | Course header → **AI quiz**, or a deck's ⋯ menu → **Make a quiz** | Questions from one or several decks; each has a chapter and slide number, and **Slides** jumps back to it |
 | **Words** | Deck ⋯ menu or reader **Words** tab → **Pick words with AI** / **Save key terms from notes** | Terms and hard words, with Chinese meaning, English definition, slide number and the original sentence |
 | **Review** | Word book → **Review** | Every card shows its source; the word book also lists the other slides and questions where the word appears |
@@ -168,6 +177,14 @@ Click **AI notes** in the reader. The wizard splits the deck into batches of 8 s
 
 Run `claude` once in a terminal and log in with your Claude account. Then choose **Claude Code** in AI settings and click "Test connection". From then on, **AI notes** generates in the background, two slides at a time. Lecta only calls your local `claude -p`, allows only the read-only Read tool so it can look at slide images, and never reads or stores your login.
 
+### A whole course at once
+
+In the course header, **Write all notes** writes notes for every deck in the course, one deck after another in course order. By default it fills only the slides without notes; tick *also rewrite* to redo existing notes in the newer, more focused format. Progress shows under the course title, and you can stop it there. To write notes for only some decks, select them with **Select** on the home page and choose **Write notes**. It needs Claude Code or an API key; with an API key, each slide is one billed call.
+
+### Order decks by the course planner
+
+Decks often arrive as `slides_final(2).pdf`. In the course header, **Order by planner** takes the course planner (upload a PDF, `.docx`, `.xlsx` or text, or paste it), and the AI works out which week each deck belongs to. You get a table of new numbers, names and weeks to edit, and nothing changes until you click **Apply**. Decks are then shown in that order with a number badge. **Restore original names** undoes it.
+
 ### API keys (optional)
 
 Most people won't need one. If you do have a key, Lecta works with Claude (Anthropic SDK), OpenAI, and any OpenAI-compatible endpoint (DeepSeek, Qwen, Kimi, a local Ollama). The key is stored only in `config.local.json` on your computer, which is in `.gitignore`.
@@ -178,14 +195,14 @@ Under every slide's notes (and at the end of a paper's AI guide) there is an **A
 
 - **Ask about the page.** Type a question, or pick a suggested one ("Give me a concrete example", "How might this come up in an exam?"). The AI sees the slide text, the speaker notes and the notes already written, so it answers about *this* slide.
 - **Ask about a sentence.** Select text on the slide or paper and choose **Ask AI**. The sentence is quoted in the box; send it without a question to have it explained.
-- **Keep asking.** Each conversation is saved with its page. **Follow up** continues it with the earlier answers in context. Older conversations fold away.
+- **Keep asking.** The box continues the latest conversation on the page, shown as a chat: the AI gets your earlier questions and answers, so "why?" or "give an example of that" just work. **New chat** starts fresh (the AI still knows what you asked on this page before). Older conversations fold away.
 - **Add it to the notes.** Under any answer, **Add to notes** opens a preview: trim the text, choose *key points* or *exam tip* (for papers: a part of the guide or a method section), and see the result before saving. The notes stay yours; nothing is changed until you click **Add**.
 - **Any AI mode.** With Claude Code or an API key the answer appears by itself. With a web chatbot, **Ask** copies the question with the page's context, and you paste the answer back.
 - In a paper, method sections show how many questions you asked about them, and the guide's contents bar has a **Q&A** link.
 
 | | |
 |---|---|
-| <img src="docs/images/en-ask.png" alt="Follow-up questions under the slide notes, with a quoted sentence in the ask box"> <br> **Ask.** Conversations under the notes; a selected sentence is quoted. | <img src="docs/images/en-merge.png" alt="Adding an answer to the slide notes, with a preview"> <br> **Add to notes.** Trim the answer and preview it before it joins the notes. |
+| <img src="docs/images/en-ask.png" alt="A two-turn follow-up conversation under the slide notes"> <br> **Ask.** Conversations under the notes; a follow-up remembers the thread. | <img src="docs/images/en-merge.png" alt="Adding an answer to the slide notes, with a preview"> <br> **Add to notes.** Trim the answer and preview it before it joins the notes. |
 
 Your questions also help later: `export` includes them, and new quizzes add a few questions on the points you asked about.
 
@@ -206,8 +223,11 @@ Each saved word keeps both meanings (`m` for Chinese, `d` for English), so switc
 ## Word book and review
 
 - **Save while reading.** Click ☆ in the dictionary popup, or next to a key term in a quiz. Lecta records the course, the slide or question, and the sentence it came from.
-- **Word book page.** Search, filter by course or level (new, learning, mastered), edit the meaning, definition and tags, and export to CSV. "Add English definitions" (or, in 中文 mode, the Chinese equivalent) fills in any that are missing.
-- **Review.** Press Space to flip, then grade 1–4 (*Forgot, Hard, Good, Easy*). Intervals grow 1 → 2 → 4 → 7 → 15 → 30 → 60 days; a forgotten card comes back after 10 minutes.
+- **Word book page.** Words are grouped by lecture (or by course, progress, first letter or date added) in folding groups, as a compact list or as cards. Click any word to open its details: meanings, every sentence it came from, its review history, and **Review this word**. Each group also has **Review group**. Search, filter by course or level, edit the meaning, definition and tags, and export to CSV. "Add English definitions" (or, in 中文 mode, the Chinese equivalent) fills in any that are missing.
+- **Today.** The top of the page shows today's plan: words due for review plus new words up to your daily limit (default 15; change it there), a goal meter, your streak and an 18-week heatmap.
+- **Review.** Pick a mode: **Flashcards** (Space flips), **Spelling** (type the word from its meaning; a typo or hint suggests *Hard* or *Forgot*) or **Choice** (pick the meaning out of four). Then grade 1–4 (*Forgot, Hard, Good, Easy*); Enter takes the suggested grade.
+- **Scheduling.** [FSRS](https://github.com/open-spaced-repetition/free-spaced-repetition-scheduler) aims for 90% recall: new words go through short steps (1, 6, 10 minutes), then intervals grow with how well you know each word. Each button shows its next interval. Words you saved before this version keep their progress.
+- **Bulk.** **Select** in the list to move words to another course, reset their progress or delete them.
 
 ## Quizzes
 
@@ -225,6 +245,25 @@ python -m kejian quiz my-quiz.json --course econ101
 Each question can have a Chinese translation, explanations in both languages, key terms and the source slide. Answers are saved in the library, so the **Wrong** and **Ever wrong** filters still work next week.
 
 **Share a quiz with a friend.** Click **Export** at the top of a quiz (or *Export quiz file* in its ⋯ menu). The `.lecta-quiz.json` file holds the questions, answers, explanations, key terms and the notes of the slides each question comes from, but not your answers. Your friend opens **Quizzes → Import quiz** and picks it. Lecta matches each chapter to their copy of the same lecture (by title or file name), files the quiz in that course, and fills in slide notes they don't have yet without overwriting their own. If they haven't imported the lecture yet, the quiz still works; it links up once they do. From the command line: `python -m kejian export <quiz-id> --share --out quiz.lecta-quiz.json`, then `python -m kejian quiz quiz.lecta-quiz.json`.
+
+## Bulk actions and resource packs
+
+**Select several things at once.** On the home page, click **Select** (or **Select all** in a course) and tick decks and quizzes. The bar at the bottom can move them to another course, delete them, write notes for them, make **a quiz per deck**, or pack them. Esc leaves selection mode.
+
+**One quiz per deck.** From the selection bar, or the *Make a separate quiz for each ticked deck* link in the AI quiz dialog: choose the number of questions and an optional focus. With Claude Code or an API key the quizzes are made one after another in the background (you can stop them); with a web chatbot Lecta walks you through one deck at a time. Each quiz is named "<deck> · self-test" and filed in the deck's course.
+
+**Resource packs.** In a course's ⋯ dialog choose **Pack course**, or pack a selection. You choose whether to include the PDFs, your marks and highlights, and your follow-up questions. The result is one `.zip` with the decks (pages, notes, terms), the quizzes and the course planner. Anyone with Lecta clicks **Import package** on the home page (or drops the zip there), and the course appears with everything in it. Decks they already have are skipped, clashing ids are renamed, and quizzes link up to their decks. Only Lecta's own files are read from a pack, and sizes are limited.
+
+| | |
+|---|---|
+| <img src="docs/images/en-bulk.png" alt="Three decks ticked, with the bulk action bar"> <br> **Select.** Move, write notes, a quiz per deck, pack or delete. | <img src="docs/images/en-pack.png" alt="Pack course dialog"> <br> **Pack course.** One .zip with slides, notes and quizzes. |
+
+```bash
+python -m kejian pack econ101 --out econ101.zip       # --decks a,b --quizzes q1 --marks --pdf --no-qa
+python -m kejian unpack econ101.zip --course econ101
+```
+
+Packs contain the slides, so only share them where the course material allows it.
 
 ## Reading papers
 
@@ -305,7 +344,11 @@ python -m kejian course add "Principles of Microeconomics" --code ECON101
 python -m kejian course assign econ101 <deck-or-quiz-id>
 python -m kejian generate <deck-id> --pages 1-10        # only pages without notes
 python -m kejian generate <deck-id> --pages all --overwrite
+python -m kejian course generate econ101                # notes for every deck in the course
+python -m kejian course planner econ101 planner.pdf     # attach the course planner, then:
+python -m kejian prompt planner econ101                 # prompt for any AI; save planner econ101 --file reply.json
 python -m kejian quiz quiz.json --course econ101
+python -m kejian pack econ101 --out econ101.zip         # resource pack; unpack econ101.zip --course econ101
 python -m kejian prompt quiz <deck-id>… --count 15     # prompt for any AI; also: notes, words
 python -m kejian save quiz <deck-id>… --file reply.json
 python -m kejian vocab collect <deck-id|quiz-id>        # key terms → word book, no AI
@@ -347,10 +390,13 @@ kejian/
   ai.py          note generation: Claude Code, Claude API, OpenAI-compatible, offline outline
   studio.py      quizzes and word lists from slides; links words to slides and questions
   manual.py      web-chat mode: batch prompts and parsing pasted replies
-  jobs.py        background jobs (import, bulk generation) and progress
+  jobs.py        background jobs (import, bulk generation, a whole course, one quiz per deck) and progress
+  package.py     resource packs: pack a course into a .zip and install one safely
+  srs.py         FSRS spaced-repetition scheduler for the word book
+  planner.py     course planner: read the file, order, number and name the decks
   server.py      local HTTP server and JSON API
   library.py     library read/write
-  userdata.py    courses, word book (spaced repetition), marks, quiz progress
+  userdata.py    courses, word book, review log, marks, quiz progress
   quiz.py        quizzes: PPT / JSON import, validation, export
   manifest.py    overview for AI, Markdown export, self-check
   dictionary.py  dictionary proxy (the browser can't call it directly because of CORS)

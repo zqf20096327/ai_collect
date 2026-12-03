@@ -39,8 +39,9 @@ Rust.
 - **Weights stay quantized.** Memory-mapped and dequantized inside the
   matmul. K-quants, the IQ tiers, MXFP4, F16 and BF16 all load.
 - **A drop-in for llama.cpp.** Same flags, sampler order and tools.
-  `quantize` writes Q8_0 and the K-quants byte-identically to
-  `llama-quantize`. `frink parity` checks tokens, logits and a greedy
+  `quantize` writes Q8_0, Q4_0 and the K-quants as `llama-quantize` does,
+  the same type per tensor, and the K-quant bytes of Homebrew's build
+  (they differ between `llama-quantize` builds). `frink parity` checks tokens, logits and a greedy
   decode against libllama, and CI runs it on every fixture. 101
   architectures run with a logit comparison behind them; any other
   stops with an error naming what is missing.
@@ -60,7 +61,7 @@ Rust.
   implement is refused by name. A GBNF grammar, JSON schema or forced
   `tool_choice` masks every token that would break it.
 - **Built for agents.** Reasoning streams into `reasoning_content`, and
-  tool calls parse in the eleven formats real checkpoints emit.
+  tool calls parse in the twelve formats real checkpoints emit.
 - **Lossless speculative decoding** with a draft model (`-md`), a
   DFlash block draft, or prompt lookup in the server.
 - **Mixture of experts** with GPU routing, indexed expert GEMMs, and
@@ -96,7 +97,7 @@ curl -fsSL https://raw.githubusercontent.com/antonellof/frink/main/scripts/insta
 
 Installs `frink` (built with `serve`) and `frink-server` into
 `~/.local/bin` (override with `FRINK_INSTALL_DIR`, pin with
-`FRINK_VERSION=v0.67.1`). Prebuilts are macOS arm64 with Metal and
+`FRINK_VERSION=v0.73.0`). Prebuilts are macOS arm64 with Metal and
 Linux x86_64 with CPU.
 
 From crates.io or source:
@@ -119,13 +120,34 @@ prompt is wrapped in the model's chat template (`--no-cnv` for a raw
 completion).
 
 ```bash
-frink -hf bartowski/Llama-3.2-3B-Instruct-GGUF:Q4_K_M \
-  -p "Explain quantization in two sentences" -n 128
+frink -hf unsloth/Qwen3.8-27B-GGUF:Q4_K_M \
+  -p "Explain quantization in two sentences" -n 256
 
 # Or download to a folder first (hf download's syntax, no Python).
-frink download bartowski/Llama-3.2-3B-Instruct-GGUF \
-  Llama-3.2-3B-Instruct-Q4_K_M.gguf --local-dir models
-frink -m models/Llama-3.2-3B-Instruct-Q4_K_M.gguf -p "Hi" -n 64
+frink download unsloth/Qwen3.8-27B-GGUF \
+  Qwen3.8-27B-UD-Q4_K_M.gguf --local-dir models
+frink -m models/Qwen3.8-27B-UD-Q4_K_M.gguf -p "Hi" -n 64
+```
+
+Qwen3.8-27B at Q4_K_M is a 16.5 GB file and wants about 20 GB of free
+memory. On a smaller machine start with Qwen3-1.7B
+(`-hf Qwen/Qwen3-1.7B-GGUF:Q8_0`, 1.8 GB); every command below takes
+either file. Both are thinking models: the reasoning is split out of the
+answer, and `-rea off` turns it off.
+
+Inkling-2-Mini (128 experts, 8 active) matches llama.cpp bit for bit
+on the CPU (`-ngl 0`) and runs on Metal on Apple silicon:
+
+```bash
+frink -hf ggml-org/Inkling-2-Mini-GGUF:Q8_0 \
+  -p "Explain quantization in two sentences" -n 256
+```
+
+It is a 27.8 GB file. `frink serve` loads it the same way (`-ngl 0`
+for the CPU, `-ngl all` for Metal on a Metal build):
+
+```bash
+frink serve -hf ggml-org/Inkling-2-Mini-GGUF:Q8_0 -ngl 0
 ```
 
 Serve it on `127.0.0.1:8383` and point any OpenAI client at `/v1`.
@@ -133,7 +155,7 @@ Most llama-server flags work as spelled (`-c`, `--api-key`, `--alias`,
 `--jinja`); `frink-server` is the same server as its own binary.
 
 ```bash
-frink serve -m models/Llama-3.2-3B-Instruct-Q4_K_M.gguf -c 8192 --alias local &
+frink serve -m models/Qwen3.8-27B-UD-Q4_K_M.gguf -c 8192 --alias local &
 curl -s http://127.0.0.1:8383/v1/chat/completions \
   -H 'content-type: application/json' \
   -d '{"model": "local", "messages": [{"role": "user", "content": "Hi"}], "max_tokens": 64}'
@@ -143,7 +165,7 @@ Compare with llama.cpp on the same file (`--compare` also runs
 `llama-bench`), or check numerics with `frink parity`:
 
 ```bash
-frink bench -m models/Llama-3.2-3B-Instruct-Q4_K_M.gguf -p 512 -n 128 -r 3 --compare
+frink bench -m models/Qwen3.8-27B-UD-Q4_K_M.gguf -p 512 -n 128 -r 3 --compare
 ```
 
 The numeric deviations from ggml that remain are listed with their size
@@ -161,7 +183,7 @@ connection snippets) that uses only the public API.
 <img src="docs/assets/studio-chat.webp" alt="Frink Studio chat" width="100%" />
 
 ```bash
-frink serve -m models/Llama-3.2-3B-Instruct-Q4_K_M.gguf -ngl all &
+frink serve -m models/Qwen3.8-27B-UD-Q4_K_M.gguf -ngl all &
 cd ui && npm install && npm run dev      # http://localhost:5173
 ```
 
@@ -173,14 +195,14 @@ unrelated). Features, none on by default: `metal`, `cuda`, `api`.
 
 ```toml
 [dependencies]
-frink-inference = "0.67"
+frink-inference = "0.73"
 ```
 
 ```rust
 use frink_inference::gguf::ShardedGguf;
 use frink_inference::models::{Decoder, ModelConfig};
 
-let path = "models/Llama-3.2-3B-Instruct-Q4_K_M.gguf";
+let path = "models/Qwen3.8-27B-UD-Q4_K_M.gguf";
 let file = ShardedGguf::open(path)?;              // metadata only
 let config = ModelConfig::from_gguf(&file)?;      // guesses in config.best_effort_fields
 let decoder = Decoder::from_gguf(path, config)?;

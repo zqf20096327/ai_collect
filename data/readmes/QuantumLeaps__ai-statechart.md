@@ -13,6 +13,7 @@ Interactive demonstration of the Linear Statechart Notation, designed for **coll
 <p align="center"><i>The same state machine in the conventional notation (left) and in the Linear Statechart Notation (right). Click to open the demo.</i></p>
 
 - **Try it:** https://www.state-machine.com/ai-statechart
+- **6-minute video:** https://youtu.be/eAPwT5HY15Y?si=mUox66c_2wJlXal_
 - **Paper:** M. Samek, "State Machine Modeling for the AI Era: The Linear Statechart Notation", preprint, 2026. https://doi.org/10.5281/zenodo.24519410
 - **Origin:** "Linear statechart notation", blog post, 2010. https://www.state-machine.com/linear-statechart-notation
 
@@ -23,6 +24,9 @@ Interactive demonstration of the Linear Statechart Notation, designed for **coll
 - Every transition leaves its row, runs up or down in a vertical lane, and ends with an arrowhead on the rail of its target state. Transitions to the same state share one lane, like wires in a schematic.
 - Composite states fold and unfold like code blocks in an editor.
 - The drawing is computed from the model by fixed rules, so it changes only where the model changes, and a model written or edited by an AI assistant can be drawn immediately.
+
+<p align="center"><a href="https://youtu.be/eAPwT5HY15Y?si=t0qHMD-pr2Crl4Ta" title="Linear Statechart Notation video"><img src="img/vid_ai-statechartl.webp" alt="Linear Statechart Notation video"/></a></p>
+<p align="center"><i>6-minute Linear Statechart Notation video</i></p>
 
 # Using the demo
 

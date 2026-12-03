@@ -100,7 +100,7 @@ docker run -d --name sage \
   ghcr.io/l33tdawg/sage:latest
 ```
 
-Pin a specific version with `ghcr.io/l33tdawg/sage:11.25.14`.
+Pin a specific version with `ghcr.io/l33tdawg/sage:11.25.15`.
 
 The SAGE server stays in that container. To give a local MCP client a stdio
 bridge, start a second process **inside the same running container**:
@@ -317,7 +317,32 @@ uses re-enrollment; historical memory authorship is preserved.
 ---
 
 <details>
-<summary>Recent release notes (v11.25.14 and earlier)</summary>
+<summary>Recent release notes (v11.25.15 and earlier)</summary>
+
+## What's New in v11.25.15
+
+**Linux AppImage builds pin immutable helper bytes again.** The native-shell
+packager now fetches the linuxdeploy AppImage helper through a specific GitHub
+release-asset ID instead of the mutable `continuous` tag, authenticates that API
+download in CI, and reruns packaging whenever the helper script, test or digest
+manifest changes. The pinned bytes were independently downloaded and verified
+against GitHub's published SHA-256.
+
+**The macOS tray now recovers a wedged daemon instead of asking for Activity
+Monitor.** Periodic snapshot compression is bounded to one encoder thread so a
+snapshot cannot consume every CPU core. The tray logs CPU spikes and memory,
+monitors both tray-owned and adopted daemons, restarts only sustained load,
+distinguishes an operator stop from a crash, and applies bounded restart
+backoff. If the daemon becomes unresponsive while holding the instance lock,
+the tray verifies the exact installed `sage-gui serve` process before applying
+SIGTERM then SIGKILL and starting a fresh daemon.
+
+Dependency automation refreshes the pinned CodeQL action, and Pion DTLS moves
+to v3.1.16 in both Go modules, clearing CVE-2026-135389,
+CVE-2026-135390 and the related critical/high client-authentication bypasses.
+No consensus state-machine change, app-version change or chain reset. App-v29
+remains active; app30 and app31 remain explicit. Container:
+`ghcr.io/l33tdawg/sage:11.25.15`. SDK 11.25.15.
 
 ## What's New in v11.25.14
 
@@ -1083,14 +1108,4 @@ Container: `ghcr.io/l33tdawg/sage:11.20.3`. SDK 11.20.3.
 
 **Definitive outcomes keep their verdicts.** A CheckTx or FinalizeBlock rejection still returns the status it always did, and a full mempool still returns `429` with `Retry-After` — nothing was admitted, so there is nothing in flight to chase.
 
-**Generated testnets stop inheriting the wait that causes it.** `deploy/init-testnet.sh` now writes `timeout_broadcast_tx_commit` explicitly (45s) rather than leaving CometBFT's 10s default, and keeps it strictly below SAGE's own client-side wait (`SAGE_TX_COMMIT_TIMEOUT_MS`, 60s) so the node — which knows whether it admitted the bytes and can name the transaction hash — is always the party that answers.
-
-No consensus change or chain migration; app-v27 remains the ceiling.
-
-Container: `ghcr.io/l33tdawg/sage:11.20.2`. SDK 11.20.2.
-
-## What's New in v11.20.1
-
-**Federated replies are deliverable for a week, not a day.** The window a reply stays admissible, and the deadline its retained outbox event is retried until, move from 24 hours to seven days (`federation.PipeEventResultLifetime`). A destination re-derives that window from the signed proof, still admits the legacy 24-hour window, and a destination that predates the longer one is answered by one downgraded retry at the old window instead of a terminal failure — so replies keep flowing while peers upgrade at their own pace. Receipt evidence about a message keeps its own separate 24-hour grace.
-
-**Replies can no longer be permanently lost to a local retention re-stamp.** The startup migration that extends durable canonical sends matched every pending `msg-%` outbox row, including the receiver-local `msg-fed-…` id of an imported message — whose outbox row is a reply. It re-stamped those replies to a +100-year lifetime, which the destination refuses as an invalid proof,
+**Generated testnets stop inheriting the wait that causes it.** `deploy/init-testnet.sh` now w

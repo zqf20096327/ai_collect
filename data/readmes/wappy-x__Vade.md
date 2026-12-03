@@ -8,7 +8,7 @@
 Vade is a pure-Rust inference engine for the **NVIDIA DGX Spark**, built from the GPU kernels up with zero third-party crates.
 
 - **1 to 8 Sparks, no switch:** Plug 2, 4, or 8 Sparks together with direct 200G copper cables.
-- **Exact answers every time:** Identical token IDs on every run at each supported Spark count (and across Spark counts on Qwen3.8 FP4-Local and Inkling 2 Mini; [Inkling 2 Small 4S == 8S](#not-covered-yet) is tracked for `v0.2.4`).
+- **Exact answers every time:** Identical token IDs on every run at each supported Spark count (and across Spark counts on Qwen3.8 FP4-Local and Inkling 2 Mini; [Inkling 2 Small 4S == 8S](#not-covered-yet) is still open and tracked for a future release).
 - **Untouched official weights:** No requantizing, no `sudo`, CUDA 13.0+ driver only, and sharp **BF16 global KV** by default (`--kv-dtype fp8` is strictly opt-in).
 
 ---
@@ -66,7 +66,7 @@ Find how many Sparks you own, pull the model, and run `vade up`:
 | **2 Sparks** | **Qwen3.8 FP4-Local** / **FP8** / **GLM 5.3 Flash** | 102–186 GB · text | See [Official weights](#official-weights) | `vade up --sparks spark-1,spark-2` (add `--fp8` for FP8) |
 | **4 Sparks** | **Inkling 2 Small (594B)** | 394 GB · text + images | `vade pull inkling-2-small` | `vade up inkling-2-small --sparks spark-1,spark-2,spark-3,spark-4` |
 | **8 Sparks** | **Inkling 2 Small (594B)** | 394 GB · 1M ctx · 8-way split | `vade pull inkling-2-small` | `vade up inkling-2-small --sparks spark-1,spark-2,spark-3,spark-4,spark-5,spark-6,spark-7,spark-8` |
-| **8 Sparks** | **Amazon-FMR/Ergo (1.1T)** | ~626 GB MXFP4 + ~6.5 GB draft · 1M ctx | Local checkpoint (`vade stage`) | `flash-serve` over closed 8-Spark ring ([numbers](#amazon-fmrergo-11t--8-sparks-v024)) |
+| **8 Sparks** | **Amazon-FMR/Ergo (1.1T)** | ~626 GB MXFP4 + ~6.5 GB draft · 131K qualified ctx | Local checkpoint (`vade stage`) | `flash-serve` over closed 8-Spark ring ([numbers](#amazon-fmrergo-11t--8-sparks-v024)) |
 
 </div>
 
@@ -145,7 +145,7 @@ Models think before answering unless you pass `enable_thinking: False`. See [Ope
 | **Qwen3.8 Flash-Next FP4-Local** | 1, 2 or 4 | Supported text, exact | `vade up` / `--sparks 2` / `--sparks 4` |
 | **Qwen3.8 Flash-Next FP8** | 2 or 4 | Supported text, exact | `vade up --fp8` (controller) |
 | **GLM 5.3 Flash FP4-Local** | 2+ | Qualified text service, exact | `vade up --sparks 2` (controller) |
-| **Amazon-FMR/Ergo (1.1T)** | 8 | Qualified text (`flash-serve`, closed 8-Spark ring, up to 1M ctx, exact) | `flash-serve` (`--draft-dir` for `Ergo-dspark`) |
+| **Amazon-FMR/Ergo (1.1T)** | 8 | Qualified text (`flash-serve`, closed 8-Spark ring, 131,072-token qualified ctx, exact) | `flash-serve` (`--draft-dir` for `Ergo-dspark`) |
 
 </div>
 
@@ -175,15 +175,13 @@ Vade serves each checkpoint exactly as its publisher released it—no requantizi
 
 <a id="whats-new"></a>
 
-## New in v0.2.4
+## New in v0.2.5
 
-- **`Amazon-FMR/Ergo` (1.1T MXFP4) + `Ergo-dspark` on 8 Sparks:** Zero-flag out-of-the-box serving over a closed dual-rail 200G ring with 52-entry zero-spill `sm_121a` kernels, lossless `Vade-BF11-BP`, 4-hop RDMA command relay, sharp BF16 KV, and `O_DIRECT` disk prefix caching (**255.8 tok/s** cold 8K reading, **0.133 s** post-restart disk restore, **23.54 tok/s** plain decode, **30.30 / 51.25 / 48.69 tok/s** drafted prose / Rust / JSON, **57.28 / 72.74 / 77.62 tok/s** exact `C8 / C16 / C32`, **16/16** `C16` batched == alone).
-- **Single-plane BF16 MMA for Qwen3.8 Flash-Next FP4-Local:** Cuts Cold 32K TTFT by **12.5%–13.2%**, Cold 8K TTFT by **12.1%–12.4%**, and boosts Code decode **+6.7%** with 0 spills and 100% post-rebase exactness.
-- **Forced `tool_choice` & HTTP/SSE wire hardening:** `tool_choice: "required"` / forced named tools on token-channel / Inkling checkpoints across all three APIs, plus `Transfer-Encoding: chunked` request decoding and repeated-header handling.
-- **Cluster staging & pipelined fan-out:** `vade stage` copies local checkpoints across the 200G fabric with SHA-256 verification; `vade pull --fanout` pipelines 1 MiB chunks with mandatory HMAC-SHA-256 token auth (`VADE-FANOUT-2`).
-- **`vade bench` speed cards, remote MCP & 1-to-8 Spark quickstarts:** `--workloads LIST` with JSON validity checks, proxy/CA-aware HTTPS MCP servers, 3-step `vade cable` + client setup cards (`docs/clients.md`), and `vade upgrade` dead-lock recovery.
+- **`Amazon-FMR/Ergo` (1.1T MXFP4) 8-Spark RigMark cards & exactness:** Passed **15/15** RigMark basic output gates on both `draft:on` (**28.7 tok/s** prose, **54.8 tok/s** code, **63.9 tok/s** JSON, **347 tok/s** 8K read / **0.05 s** replay, **C1 41.0 / C8 61.9 tok/s**) and `draft:off` (**23.8 / 23.5 / 23.8 tok/s**, **354 tok/s** 8K read), with **15/15 identical** `output_sha256` & token counts between drafted and plain runs, PDL coherent mutable-scratch loads, scalar attention exact defaults, and `VADEKVS2` CRC-32 disk prefix caching.
+- **API key protection & `--allow-plain-http`:** Blocks sending bearer keys over plain `http://` to remote hosts unless explicitly opted in with `--allow-plain-http` across `connect`, `swap`, `switch`, `status --watch`, `bench`, and `bench --card`.
+- **Dynamic memory, server & kernel safety hardening:** Caps unauthenticated preflight/header intake, reserves control bandwidth so `/health` and `/v1/cancel` stay responsive under streaming load, hardens CUDA/RDMA memory ordering and parsers, and enforces `// SAFETY:` coverage across all `unsafe` GPU/FFI/POSIX boundaries.
 
-Full list: [CHANGELOG.md](CHANGELOG.md#v024---2026-12-02) (and [v0.2.3](CHANGELOG.md#v023---2026-12-01) for sharp BF16 KV defaults, `vade test`, and `vade cable`).
+Full list: [CHANGELOG.md](CHANGELOG.md#v025---2026-12-02) (and [v0.2.4](CHANGELOG.md#v024---2026-12-02) / [v0.2.3](CHANGELOG.md#v023---2026-12-01)).
 
 ---
 
@@ -311,9 +309,11 @@ Median `tok/s` from verified RigMark cards (256K context, greedy, `--mtp 7`, thi
 - **Vision & kernels.** Image requests passed on all three APIs (drafting on and off matched per Spark count); 0 register spills across Core, TC, and Inkling kernels; Compute Sanitizer `memcheck`/`synccheck` clean on all ranks.
 - **Source.** Published at https://vade.lol/results/ as runs `20261130-0840-1` (4 Sparks) and `20261130-1458-1` / `20261130-1507-1` (8 Sparks). 4-Spark C16/C32 come from [v0.2.1 changelog](CHANGELOG.md#v021---2026-11-30).
 
-### Amazon-FMR/Ergo (1.1T) · 8 Sparks (v0.2.4)
+<a id="amazon-fmrergo-11t--8-sparks-v024"></a>
 
-Untouched official MXFP4 weights (~626 GB) + `Ergo-dspark` (~6.5 GB) over a closed 8-Spark dual-rail 200G ring, up to 1M context. The Phase 2D column is the preview run on engine `aa53d560bd` (FP32 wire, `VADE_WIRE_PLAN=v2`). The v0.2.4 RC column is the zero-env-flag qualification run on engine `70d6a1da38` (2026-12-02 UTC) running out-of-the-box v0.2.4 defaults: Tensor Core MMA for prompt rows, BF16 wire partials folded in FP32, 256-row steps, 4-hop RDMA command relay, and exact GEMV kernels for decode at every batch width. Both runs: dual rail, BF16 KV, greedy.
+### Amazon-FMR/Ergo (1.1T) · 8 Sparks (`v0.2.5` RigMark & `v0.2.4` bring-up)
+
+Untouched official MXFP4 weights (~626 GB) + `Ergo-dspark` (~6.5 GB) over a closed 8-Spark dual-rail 200G ring with sharp BF16 KV and greedy sampling. In `v0.2.5` (engine `1d455b4718`, zero env flags, `32,768` ctx / `8,192` output), standalone RigMark (`draft:on` and `draft:off`) passed **15/15** output checks with **15/15 identical** `output_sha256` and token counts across all prose, code, and structured JSON runs (**28.7 / 54.8 / 63.9 tok/s** drafted prose / code / JSON; **23.8 / 23.5 / 23.8 tok/s** plain; **347–354 tok/s** cold 8K prefill / **0.05 s** replay; **C1 41.0 / C2 32.5 / C4 46.5 / C8 61.9** drafted and **22.3 / 32.8 / 47.0 / 62.8** plain). Below are the Phase 2D preview (`aa53d560bd`) and zero-env-flag `v0.2.4` RC (`70d6a1da38`, `131,072` ctx) bring-up comparisons:
 
 <div align="center">
 
@@ -325,13 +325,13 @@ Untouched official MXFP4 weights (~626 GB) + `Ergo-dspark` (~6.5 GB) over a clos
 | Short prompt (74 tokens) prefill | — | **531–536 ms** (Paris TTFT **451 ms** drafted / **474 ms** plain) |
 | Cold 8K TTFT (8,944 tokens) | **137.3 s** · disk restore after restart **0.127 s** | **35.0 s** (255.8 tok/s) · RAM hit **49.1 ms** (restore 1.3 ms) · disk restore after restart **0.133 s** (262.9× faster) |
 | Cold 32K TTFT | not run | not run |
-| Exactness (drafting on vs off, batched vs alone, cache restore) | **27/27** completed checks identical | repeat exact, drafting on == off, `C16` batched == alone **16/16**, 8K cold == RAM == post-restart disk restore, all identical |
+| Exactness (drafting on vs off, batched vs alone, cache restore) | **27/27** completed checks identical | repeat exact (text), drafting on == off (same-boot token IDs for Paris/trains, text for essay; Rust token IDs vs. Phase 3I plain / Phase 3J drafted), `C=2` drafted solo == batch (token IDs), Paris inside `C=8` (token IDs), `C16` batched == alone **16/16** (2 token IDs + 14 text hashes), 8K cold == RAM == post-restart disk restore (token IDs) (`C32` speed without a 32-chat solo comparison) |
 
 </div>
 
 - **Drafting:** prose with `Ergo-dspark` beats plain decode out of the box (30.30 against 23.51 tok/s on the same boot). The Rust answer (2,104 tokens) compiles and passes 3/3 tests under `rustc --test -O`.
-- **Exactness:** every zero-flag `v0.2.4-rc` token ID matches Phase 3J (`69b707c0fe`) and Phase 3I (`53b25124b1`), where 256-row and 64-row steps gave identical IDs on every probe. Opt-in `VADE_OMX_MMA_DECODE=1` is faster at `C16`/`C32` (80.3 / 85.0 tok/s) but gave batched == alone on only 3 of 16 chats, so `v0.2.4` defaults to exact decode (`VADE_OMX_MMA_DECODE=0`).
-- **Source.** `RESULTS_8S_PHASE2D_LIVE.md`, `RESULTS_8S_PHASE3I_LIVE.md`, `RESULTS_8S_PHASE3J_LIVE.md`, and `RESULTS_8S_V024_RC_FINAL_QUAL.md` in the Ergo 8-Spark bring-up receipts (also live on https://vade.lol/results/). These are development receipts, not published RigMark cards.
+- **Exactness:** within the zero-env-flag `v0.2.4-rc` run, repeat prose runs (output text), same-boot plain vs. drafted probes (token IDs for Paris and both trains prompts; output text for the 512-token essay), `C=2` drafted solo vs. batch (token IDs), the `C=8` Paris probe (token IDs), **16/16** `C=16` batched vs. solo chats (2 probes by token IDs, 14 article chats by output text hash), and 8K cold vs. RAM hit vs. post-restart disk restore (token IDs) all matched identically; `C=32` reports throughput on the exact decode path without a full 32-chat solo comparison. Across phases, drafted Rust SHA-256 (`2,104` token IDs) matched Phase 3J (`69b707c0fe`) drafted and Phase 3I (`53b25124b1`) plain drafting-off (no plain Rust run on the RC boot), and verified probes matched Phase 3J (all 16 `C=16` outputs — 2 by token IDs, 14 by output text hash — 8K token IDs, and prose/JSON text hashes) and Phase 3I (where 256-row and 64-row steps matched on every probe). Opt-in `VADE_OMX_MMA_DECODE=1` is faster at `C16`/`C32` (80.3 / 85.0 tok/s) but gave batched == alone on only 3 of 16 chats, so `v0.2.4` defaults to exact decode (`VADE_OMX_MMA_DECODE=0`).
+- **Source.** Private lab bring-up receipts `RESULTS_8S_PHASE2D_LIVE.md`, `RESULTS_8S_PHASE3I_LIVE.md`, `RESULTS_8S_PHASE3J_LIVE.md`, and `RESULTS_8S_V024_RC_FINAL_QUAL.md` (not committed in this public repository; Ergo milestone rows are published at https://vade.lol/results/). The Phase 3I and 3J `C16` / `C32` totals (78.4 / 90.1 and 80.3 / 85.0 tok/s) ran batched decode on the Tensor Core MMA path that is now opt-in (`VADE_OMX_MMA_DECODE=1`) and is not batched == alone exact, so they were withdrawn for `v0.2.4`; the table above carries exact-decode numbers only. These are private lab development receipts, not published RigMark cards.
 
 ---
 
@@ -341,7 +341,7 @@ Untouched official MXFP4 weights (~626 GB) + `Ergo-dspark` (~6.5 GB) over a clos
 
 - Holds across repeats, alone or batched, cached or cold, and with drafting on or off.
 - Holds across Spark counts on Qwen3.8 FP4-Local, Qwen3.8 FP8 (2S/4S), and Inkling 2 Mini (1S/2S/4S).
-- Inkling 2 Small is exact on 4 Sparks and on 8 Sparks separately; cross-count parity (`4S == 8S`) is tracked for `v0.2.4` ([details](#not-covered-yet)).
+- Inkling 2 Small is exact on 4 Sparks and on 8 Sparks separately; cross-count parity (`4S == 8S`) is still open and tracked for a future release ([details](#not-covered-yet)).
 - Every math, cache, scheduler, or transport change must pass real-Spark checks before merging.
 
 ### Covered today
@@ -351,11 +351,13 @@ Untouched official MXFP4 weights (~626 GB) + `Ergo-dspark` (~6.5 GB) over a clos
 - **Inkling 2 Mini:** 1, 2, and 4 Sparks, plain and drafted, text and images (0 diffs in 134,172 token IDs / 402 streams; [rc.31](docs/results.md#inkling-rc31-token-ids)).
 - **GLM 5.3 Flash:** Linked Sparks ([rc.30 changelog](CHANGELOG.md#v020-rc30---2026-11-27)).
 - **Inkling 2 Small (594B):** 4 Sparks (66/66 drafted vs plain) and 8 Sparks (66/66 drafted vs plain; 24/24 C8, 48/48 C16, 96/96 C32 solo vs batch; [v0.2.2](CHANGELOG.md#v022---2026-11-30)).
+- **Amazon-FMR/Ergo (1.1T):** 8 Sparks, plain and drafted with `Ergo-dspark` (`v0.2.5` RigMark **15/15** `draft:on == draft:off` exact match; `v0.2.4` bring-up token IDs for Paris, trains, Rust vs. Phase 3I plain/Phase 3J drafted, and 8K cache; output text for essay repeats and 14 of 16 `C16` article chats; [v0.2.5 / v0.2.4 receipts](#amazon-fmrergo-11t--8-sparks-v025-rigmark--v024-bring-up)).
 
 ### Not covered yet
 
-- **Inkling 2 Small across Spark counts:** 4 Sparks and 8 Sparks are each exact on their own, but don't yet match each other (9/66 responses matched); tracked for `v0.2.4`.
+- **Inkling 2 Small across Spark counts:** 4 Sparks and 8 Sparks are each exact on their own, but don't yet match each other (9/66 responses matched); still open after `v0.2.4` and tracked for a future release.
 - **8 Sparks on other models:** Qwen3.8 Flash-Next, GLM 5.3 Flash, and Inkling 2 Mini.
+- **Ergo opt-in MMA decode:** `VADE_OMX_MMA_DECODE=1` is faster at `C16` and `C32` but is not batched == alone exact (3 of 16 chats matched), so it stays off by default.
 - **FP8 opt-in modes:** `fast` / `sampled` draft modes, and fixed seeds with drafting on or on 4 Sparks.
 - **Other NVIDIA drivers:** Tested on driver `580.178.04` ([receipts](bench/receipts/2026-10-31/README.md#what-was-run)).
 - **Vision on Qwen3.8 & GLM:** Text only.
@@ -381,9 +383,10 @@ Untouched official MXFP4 weights (~626 GB) + `Ergo-dspark` (~6.5 GB) over a clos
   - **Inkling 2 Small (594B):** 4 Sparks in a row or 8 Sparks in a closed ring (no switch).
   - **Qwen3.8 FP4-Local:** 1, 2, or 4 Sparks over RDMA (or a 3+ Spark layer chain over TCP).
   - **Qwen3.8 FP8:** 2 or 4 Sparks (6 start, unmeasured, different IDs; does not fit 1 Spark).
+  - **Amazon-FMR/Ergo (1.1T):** 8 Sparks in a closed dual-rail 200G ring (no switch), served by `flash-serve`.
 - **Controller:** Drives linked Sparks over SSH from macOS, Linux, or one of the Sparks. Windows connects over SSH ([how](docs/INSTALL.md#from-a-windows-computer)).
 - **Built-in agent (`vade chat`):** Reads, searches, and edits files on Linux and macOS. Shell execution requires the macOS sandbox, so on Spark/Linux it edits files without running shell commands.
-- **Prefix cache:** On by default for 1 Spark, 2/4-Spark FP4-Local RDMA, FP8, GLM 5.3 Flash, and Inkling (RAM + NVMe disk cache); off on the TCP layer chain ([settings](docs/INSTALL.md#the-prefix-cache)).
+- **Prefix cache:** On by default for 1 Spark, 2/4-Spark FP4-Local RDMA, FP8, GLM 5.3 Flash, Inkling (RAM + NVMe disk cache), and Amazon-FMR/Ergo on 8 Sparks (RAM, plus an `O_DIRECT` disk prefix cache when `flash-serve` gets `--prefix-cache-dir`); off on the TCP layer chain ([settings](docs/INSTALL.md#the-prefix-cache)).
 
 ## Where things are
 

@@ -74,7 +74,7 @@ All of them, by category. Click **play** for the element's page with its live de
 
 <a href="https://game-dna.pages.dev/site/preview/dna/horde-survival/"><img src="docs/media/og-horde-survival.jpg" width="360" alt="Horde survival auto-attacker"></a>
 
-<details><summary><b>Battle systems</b> (17)</summary>
+<details><summary><b>Battle systems</b> (19)</summary>
 
 | Element | What it does | Demo |
 |---|---|---|
@@ -86,10 +86,12 @@ All of them, by category. Click **play** for the element's page with its live de
 | **Combat forecast window** | Before an attack is confirmed, a two-sided window shows what will happen: both units' HP now and after, damage, hit and critical chances. | [play](https://game-dna.pages.dev/site/preview/dna/combat-forecast/) |
 | **Conditional tactic rules** ✦ | Every unit decides with an ordered list of rules, "condition → action (target)": ally HP under a threshold, a flying or armoured foe, a back-row target. | [play](https://game-dna.pages.dev/site/preview/dna/tactic-rules/) |
 | **Four-move menu battle with type matchups** | Turn-based creature battle, one on one (or two on two): each creature has up to four moves with uses left and a type; a type chart doubles. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/four-move-battle/) |
+| **Gothic expedition crawl** | A party of four walks right through candle-lit corridors and rooms of a small seeded room graph: choose a path on the map, scout ahead, turn back; ambushes. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/expedition-crawl/) |
 | **Horde survival auto-attacker** ✦ | The hero only walks (keys, WASD or a touch stick); weapons fire by themselves on timers: orbiting blades, a bolt at the nearest foe. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/horde-survival/) |
 | **Match-3 battle board** ✦ | A puzzle battle on an 8 x 8 gem board: swap two neighbours to line up 3 or more; matches clear, gems fall and cascades chain (each step worth more). *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/match3-battle/) |
 | **Motion-input special moves** | Reads the stick and buttons once per fixed step into a short input buffer and recognises special-move motions written relative to the way the hero faces. | [play](https://game-dna.pages.dev/site/preview/dna/motion-inputs/) |
 | **On-map skirmish exchange** | The attack exchange plays on the map itself instead of cutting to a side-view scene (the alternative to Side-view clash cut-in clash-cutin). | [play](https://game-dna.pages.dev/site/preview/dna/on-map-skirmish/) |
+| **Rank positions & skill reach** ✦ | Each side of a turn battle stands in one line of ranks 1 to 4, rank 1 at the front. | [play](https://game-dna.pages.dev/site/preview/dna/rank-positions/) |
 | **Real-time sword combat** | Top-down real-time melee on the map: a 4- or 8-way sword swing with anticipation, active and recovery frames and a sweeping arc hitbox. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/sword-combat/) |
 | **Side-view clash cut-in** | When a turn or tactics battle confirms an attack, the game cuts to a staged side-view scene. | [play](https://game-dna.pages.dev/site/preview/dna/clash-cutin/) |
 | **Squad formation grid** | Each side fights as squads on a 2x3 grid: a front row that faces the enemy and a back row behind it. | [play](https://game-dna.pages.dev/site/preview/dna/squad-formation/) |
@@ -100,10 +102,11 @@ All of them, by category. Click **play** for the element's page with its live de
 
 <a href="https://game-dna.pages.dev/site/preview/dna/modern-particles/"><img src="docs/media/og-modern-particles.jpg" width="360" alt="Modern particle system"></a>
 
-<details><summary><b>Effects &amp; feel</b> (15)</summary>
+<details><summary><b>Effects &amp; feel</b> (16)</summary>
 
 | Element | What it does | Demo |
 |---|---|---|
+| **Beat-synced animation** ✦ | Every character and prop the game already draws moves on the beat: a rise and a lean back just before each beat (the tell). | [play](https://game-dna.pages.dev/site/preview/dna/beat-pose/) |
 | **Bouncing damage numbers** | On the frame a hit lands, the amount pops above the target, each digit bouncing in turn with a small overshoot, holds, then fades; heals, criticals, misses. | [play](https://game-dna.pages.dev/site/preview/dna/damage-numbers/) |
 | **Dissolve-out defeat** | A defeated unit blinks white and dissolves from a snapshot of its sprite (dither-noise fade, horizontal slice wipe, pixel crumble with gravity,… | [play](https://game-dna.pages.dev/site/preview/dna/dissolve-defeat/) |
 | **Hit sparks & spell bursts** | On the frame a blow lands, a few frames of impact at the contact point (slash streak, star burst, cross spark or ring shockwave) with pooled pixel sparks… | [play](https://game-dna.pages.dev/site/preview/dna/hit-sparks/) |
@@ -119,6 +122,29 @@ All of them, by category. Click **play** for the element's page with its live de
 | **Time rewind** ✦ | Hold a key (or the touch button) and the world runs backwards: every fixed step the game's state is deep-copied into a ring buffer. | [play](https://game-dna.pages.dev/site/preview/dna/time-rewind/) |
 | **Verlet rope & cloth** ✦ | Capes, scarves, ribbons, hair tufts, banners, hanging ropes and chains that swing with movement and wind. | [play](https://game-dna.pages.dev/site/preview/dna/verlet-cloth/) |
 | **Weather & ambient particles** | Seeded weather drawn in three depth layers behind and in front of the sprites: rain that splashes on the game's own ground line, snow, drifting dust motes. | [play](https://game-dna.pages.dev/site/preview/dna/weather-particles/) |
+
+</details>
+
+<a href="https://game-dna.pages.dev/site/preview/dna/damage-pop/"><img src="docs/media/og-damage-pop.jpg" width="360" alt="Modern damage numbers"></a>
+
+<details><summary><b>UI &amp; text</b> (14)</summary>
+
+| Element | What it does | Demo |
+|---|---|---|
+| **Bevelled window + pointer cursor** | A drop-in replacement for plain text boxes and menus: bevelled gradient windows that grow from their centre when they open. | [play](https://game-dna.pages.dev/site/preview/dna/window-cursor/) |
+| **Big banner text** | Phase, wave and result moments ('PLAYER PHASE', 'WAVE 2', 'STAGE CLEAR', 'VICTORY') get large chunky shaded letters that slide in over a translucent… | [play](https://game-dna.pages.dev/site/preview/dna/big-banner/) |
+| **Draining HP bar** ✦ | A hit drops the fill at once while a pale loss segment holds where the health was, then drains down; quick hits extend the hold and merge into one segment. | [play](https://game-dna.pages.dev/site/preview/dna/draining-hp-bar/) |
+| **Keyword tooltips** ✦ | Rich text whose keywords (statuses, stats, terrain, rules) open a tooltip on mouse hover, touch long-press or tap and keyboard focus: icon, title. | [play](https://game-dna.pages.dev/site/preview/dna/keyword-tooltips/) |
+| **Minimap** | A corner map of the level that the player fills in by exploring: the tile grid (or collision boxes) baked once into a cached image per zoom. | [play](https://game-dna.pages.dev/site/preview/dna/minimap/) |
+| **Modern damage numbers** ✦ | 2020s damage numbers: each hit arcs out of the target and lands, crits pop with a big overshoot, a burst and a short shake. | [play](https://game-dna.pages.dev/site/preview/dna/damage-pop/) |
+| **Pixel bitmap font** | Every letter on a low-res canvas drawn from an original 1-bit bitmap font at whole pixels, so text is as crisp as the sprites at any scale. | [play](https://game-dna.pages.dev/site/preview/dna/pixel-font/) |
+| **Radial menu with slow motion** | Hold a key, the right mouse button or a touch button (or long-press the screen) and a ring of 4-8 slots (weapons, items, spells) springs open around the hero… | [play](https://game-dna.pages.dev/site/preview/dna/radial-slowmo/) |
+| **Rhythm grade & barely feedback** ✦ | A grading layer on top of the beat reviewer: a fourth tier, Barely, at the outer edge of the Good window. | [play](https://game-dna.pages.dev/site/preview/dna/rhythm-grade/) |
+| **Springy UI motion** ✦ | Motion design for the windows and menus a game already draws: panels open with an elastic pop, slide or unfold and close faster than they open. | [play](https://game-dna.pages.dev/site/preview/dna/springy-ui/) |
+| **Title screen & menu flow** | A title screen built on the game's own art (its name as a bold pixel logo with a glint, a tagline, PRESS START), a menu (continue, new game, options, quit). | [play](https://game-dna.pages.dev/site/preview/dna/title-menu/) |
+| **Toasts & unlock pop-ups** ✦ | Achievement, quest-update and item-get notices slide in from a screen edge, stack and glide, leave on a visible timer line. | [play](https://game-dna.pages.dev/site/preview/dna/toasts/) |
+| **Turn-order bar** | A strip of small portraits showing who acts next: the current actor sits first in a gold frame and bounces, the next 6-10 units follow in team-coloured frames. | [play](https://game-dna.pages.dev/site/preview/dna/turn-order-bar/) |
+| **World-space HUD** | HUD pieces that live in the world and follow the camera: a ring under every unit's feet with an HP arc whose pale loss segment drains after a hit. | [play](https://game-dna.pages.dev/site/preview/dna/world-hud/) |
 
 </details>
 
@@ -141,28 +167,6 @@ All of them, by category. Click **play** for the element's page with its live de
 | **Procedural dungeon floors** | A turn-based dungeon crawl on seeded floors: rooms placed at random, joined by a minimum spanning tree of corridors plus a few loops, doors and arches. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/dungeon-floors/) |
 | **Pseudo-3D flight ground** | Call a mount on the top-down map and the ground zooms, turns and tilts into a perspective, scanline-scaled plane with a horizon sky band. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/pseudo3d-flight/) |
 | **Stealth vision cones** | Guards see through view cones clipped by walls (a ray-cast visibility polygon, the same rays that decide who is seen). | [play](https://game-dna.pages.dev/site/preview/dna/vision-cones/) |
-
-</details>
-
-<a href="https://game-dna.pages.dev/site/preview/dna/damage-pop/"><img src="docs/media/og-damage-pop.jpg" width="360" alt="Modern damage numbers"></a>
-
-<details><summary><b>UI &amp; text</b> (13)</summary>
-
-| Element | What it does | Demo |
-|---|---|---|
-| **Bevelled window + pointer cursor** | A drop-in replacement for plain text boxes and menus: bevelled gradient windows that grow from their centre when they open. | [play](https://game-dna.pages.dev/site/preview/dna/window-cursor/) |
-| **Big banner text** | Phase, wave and result moments ('PLAYER PHASE', 'WAVE 2', 'STAGE CLEAR', 'VICTORY') get large chunky shaded letters that slide in over a translucent… | [play](https://game-dna.pages.dev/site/preview/dna/big-banner/) |
-| **Draining HP bar** ✦ | A hit drops the fill at once while a pale loss segment holds where the health was, then drains down; quick hits extend the hold and merge into one segment. | [play](https://game-dna.pages.dev/site/preview/dna/draining-hp-bar/) |
-| **Keyword tooltips** ✦ | Rich text whose keywords (statuses, stats, terrain, rules) open a tooltip on mouse hover, touch long-press or tap and keyboard focus: icon, title. | [play](https://game-dna.pages.dev/site/preview/dna/keyword-tooltips/) |
-| **Minimap** | A corner map of the level that the player fills in by exploring: the tile grid (or collision boxes) baked once into a cached image per zoom. | [play](https://game-dna.pages.dev/site/preview/dna/minimap/) |
-| **Modern damage numbers** ✦ | 2020s damage numbers: each hit arcs out of the target and lands, crits pop with a big overshoot, a burst and a short shake. | [play](https://game-dna.pages.dev/site/preview/dna/damage-pop/) |
-| **Pixel bitmap font** | Every letter on a low-res canvas drawn from an original 1-bit bitmap font at whole pixels, so text is as crisp as the sprites at any scale. | [play](https://game-dna.pages.dev/site/preview/dna/pixel-font/) |
-| **Radial menu with slow motion** | Hold a key, the right mouse button or a touch button (or long-press the screen) and a ring of 4-8 slots (weapons, items, spells) springs open around the hero… | [play](https://game-dna.pages.dev/site/preview/dna/radial-slowmo/) |
-| **Springy UI motion** ✦ | Motion design for the windows and menus a game already draws: panels open with an elastic pop, slide or unfold and close faster than they open. | [play](https://game-dna.pages.dev/site/preview/dna/springy-ui/) |
-| **Title screen & menu flow** | A title screen built on the game's own art (its name as a bold pixel logo with a glint, a tagline, PRESS START), a menu (continue, new game, options, quit). | [play](https://game-dna.pages.dev/site/preview/dna/title-menu/) |
-| **Toasts & unlock pop-ups** ✦ | Achievement, quest-update and item-get notices slide in from a screen edge, stack and glide, leave on a visible timer line. | [play](https://game-dna.pages.dev/site/preview/dna/toasts/) |
-| **Turn-order bar** | A strip of small portraits showing who acts next: the current actor sits first in a gold frame and bounces, the next 6-10 units follow in team-coloured frames. | [play](https://game-dna.pages.dev/site/preview/dna/turn-order-bar/) |
-| **World-space HUD** | HUD pieces that live in the world and follow the camera: a ring under every unit's feet with an HP arc whose pale loss segment drains after a hit. | [play](https://game-dna.pages.dev/site/preview/dna/world-hud/) |
 
 </details>
 
@@ -223,7 +227,7 @@ All of them, by category. Click **play** for the element's page with its live de
 
 <a href="https://game-dna.pages.dev/site/preview/dna/dynamic-lights/"><img src="docs/media/og-dynamic-lights.jpg" width="360" alt="Dynamic 2D lights &amp; soft shadows"></a>
 
-<details><summary><b>Light &amp; post-processing</b> (7)</summary>
+<details><summary><b>Light &amp; post-processing</b> (8)</summary>
 
 | Element | What it does | Demo |
 |---|---|---|
@@ -234,6 +238,21 @@ All of them, by category. Click **play** for the element's page with its live de
 | **Screen-space distortion** ✦ | The finished picture bends like hot air, water and lenses: heat haze rising over fires, a slow wobble under water. | [play](https://game-dna.pages.dev/site/preview/dna/screen-distortion/) |
 | **Screen-space light shafts** ✦ | God rays: the bright, unoccluded parts of the frame near a light (sun, window, lamp, glowing creature) are blurred radially toward it, so trees. | [play](https://game-dna.pages.dev/site/preview/dna/light-shafts/) |
 | **Tilt-shift miniature** | A horizontal band of the finished picture stays pixel-exact while the blur grows smoothly above and below it, colours lift a little. | [play](https://game-dna.pages.dev/site/preview/dna/tilt-shift/) |
+| **Torchlight risk meter** ✦ | The party's light runs from 100 down to 0 while it walks and comes back when a torch is lit. | [play](https://game-dna.pages.dev/site/preview/dna/torch-meter/) |
+
+</details>
+
+<details><summary><b>Audio &amp; rhythm</b> (7)</summary>
+
+| Element | What it does | Demo |
+|---|---|---|
+| **Adaptive music** | Layered music that follows the game's state over chip music: each chip channel is a stem (bass, drums, melody, a tense danger line), drums come in for fights. | [play](https://game-dna.pages.dev/site/preview/dna/adaptive-music/) |
+| **Beat judge** | A beat clock and an input reviewer for rhythm actions: every press the game accepts is rated Perfect, Good or Miss against the nearest beat. | [play](https://game-dna.pages.dev/site/preview/dna/beat-judge/) |
+| **Call-and-response cues** ✦ | A cue engine for rhythm moments: a caller shows a rhythm on the beat and the player repeats it a set number of beats later. | [play](https://game-dna.pages.dev/site/preview/dna/call-response/) |
+| **Chip music** | A four-channel chip band synthesized in Web Audio from pattern data: two pulse leads with duty cycle, a stepped triangle bass and a noise drum kit. | [play](https://game-dna.pages.dev/site/preview/dna/chip-music/) |
+| **One-button rhythm stage** | A call-and-response rhythm mini-game on one key: a character calls a rhythm in one bar and the player answers it on the same beats one bar later. *(starter game)* | [play](https://game-dna.pages.dev/site/preview/dna/rhythm-stage/) |
+| **Procedural sound effects** | Fourteen game sounds (hit, crit, coin, jump, land, footstep, menu move / confirm / cancel, explosion, laser, power-up, heal, hurt) synthesized live with Web… | [play](https://game-dna.pages.dev/site/preview/dna/procedural-sfx/) |
+| **Timing-bar minigame** | Any 'skill check' moment (picking a lock, a timed attack bonus, forging, reeling in a fish) opens a small window with a bar. | [play](https://game-dna.pages.dev/site/preview/dna/timing-bar/) |
 
 </details>
 
@@ -247,18 +266,6 @@ All of them, by category. Click **play** for the element's page with its live de
 | **Seeded replay & ghost** | Records every run as its seed plus the player's raw input on each fixed step, and plays it back through the game's own step function to the identical end… | [play](https://game-dna.pages.dev/site/preview/dna/seeded-replay/) |
 | **Touch controls with edge-latched input** | A pixel-style D-pad or virtual stick with A/B buttons and a START pill appears on phones, below the game canvas. | [play](https://game-dna.pages.dev/site/preview/dna/touch-controls/) |
 | **WebGL post-process pipeline** | The game keeps drawing on its own 2D canvas; each frame that canvas becomes a texture on a WebGL layer laid exactly over it. | [play](https://game-dna.pages.dev/site/preview/dna/webgl-post/) |
-
-</details>
-
-<details><summary><b>Audio &amp; rhythm</b> (5)</summary>
-
-| Element | What it does | Demo |
-|---|---|---|
-| **Adaptive music** | Layered music that follows the game's state over chip music: each chip channel is a stem (bass, drums, melody, a tense danger line), drums come in for fights. | [play](https://game-dna.pages.dev/site/preview/dna/adaptive-music/) |
-| **Beat judge** | A beat clock and an input reviewer for rhythm actions: every press the game accepts is rated Perfect, Good or Miss against the nearest beat. | [play](https://game-dna.pages.dev/site/preview/dna/beat-judge/) |
-| **Chip music** | A four-channel chip band synthesized in Web Audio from pattern data: two pulse leads with duty cycle, a stepped triangle bass and a noise drum kit. | [play](https://game-dna.pages.dev/site/preview/dna/chip-music/) |
-| **Procedural sound effects** | Fourteen game sounds (hit, crit, coin, jump, land, footstep, menu move / confirm / cancel, explosion, laser, power-up, heal, hurt) synthesized live with Web… | [play](https://game-dna.pages.dev/site/preview/dna/procedural-sfx/) |
-| **Timing-bar minigame** | Any 'skill check' moment (picking a lock, a timed attack bonus, forging, reeling in a fish) opens a small window with a bar. | [play](https://game-dna.pages.dev/site/preview/dna/timing-bar/) |
 
 </details>
 

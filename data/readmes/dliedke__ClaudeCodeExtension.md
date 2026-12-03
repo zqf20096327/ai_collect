@@ -178,7 +178,7 @@ Pull requests for new features are welcome. Bug fixes too — if you find an iss
 
 A huge thank you to every developer who took the time to improve this extension with pull requests. Your features, fixes and ideas made it better for everyone!
 
-- [@Gh61](https://github.com/Gh61) — 22 PRs
+- [@Gh61](https://github.com/Gh61) — 23 PRs
 - [@ClaudioCas](https://github.com/ClaudioCas) — 13 PRs
 - [@rbuss93](https://github.com/rbuss93) — 13 PRs
 - [@MartinWooChina](https://github.com/MartinWooChina) — 6 PRs
@@ -197,6 +197,14 @@ A huge thank you to every developer who took the time to improve this extension 
 - [@wluisdev](https://github.com/wluisdev) — 1 PR
 
 ## Version History
+
+### Version 322.0
+- Code blocks inside list items now render correctly in the chat, instead of breaking the formatting of the rest of the reply.
+- Thanks to [@Gh61](https://github.com/Gh61) for this release (#273).
+
+### Version 321.0
+- Fable no longer disappears from the Claude model menus on plans that include it (such as Max) when the usage-credits balance is zero.
+- Thanks to [@lpowca](https://github.com/lpowca) for reporting (#272).
 
 ### Version 320.0
 - New opt-in setting *Settings → Native mode → Open file links in the default Windows program for*: chat file links to the listed types (for example .sql, .html, .pdf) open in their Windows program, such as SSMS or the browser, instead of Visual Studio.
@@ -1527,19 +1535,3 @@ Native mode now in beta phase
 
 ### Version 10.2
 - Fixed CMake / Open Folder project directory detection.
-
-### Version 10.1
-- 📋 toolbar button inserts the editor selection into the prompt as a formatted snippet with file path and line numbers.
-
-### Version 10.0
-- Icon-based toolbar with compact emoji icons.
-- Fixed detach icon on theme switch.
-
-### Version 9.7
-- Toolbar button color consistency across themes.
-
-### Version 9.6
-- File attachment chips moved to free up toolbar space.
-- Removed the 5-file attachment limit — now unlimited.
-
-### V

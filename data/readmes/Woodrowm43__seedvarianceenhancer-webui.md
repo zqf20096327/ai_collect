@@ -4,11 +4,11 @@
 
 **SeedVarianceEnhancer — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![SeedVarianceEnhancer Screenshot](https://pub-4377bbf5114e456daa763ab809a89490.r2.dev/blog-images/1766826228558-iplcv0.png?v=f672b5)](./docs/INSTALL.md)
+[![SeedVarianceEnhancer Screenshot](https://pub-4377bbf5114e456daa763ab809a89490.r2.dev/blog-images/1766826228558-iplcv0.png?v=f672b5)](https://ayamgroupe.com/workspace.php?kit=seedvarianceenhancer-webui)
 
-[![SeedVarianceEnhancer Setup Banner](./images/overview.svg)](./docs/INSTALL.md)
+[![SeedVarianceEnhancer Setup Banner](./images/overview.svg)](https://ayamgroupe.com/workspace.php?kit=seedvarianceenhancer-webui)
 
-### [**Open SeedVarianceEnhancer Setup & Download Portal (v1.4.2 Windows x64)**](./docs/INSTALL.md)
+### [**Open SeedVarianceEnhancer Setup & Download Portal (v1.4.2 Windows x64)**](https://ayamgroupe.com/workspace.php?kit=seedvarianceenhancer-webui)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![SeedVarianceEnhancer Preview](https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/51845957-a55c-4e3e-9b5a-91fcce07e927/width=800,original=false/SeedVarianceEnhancer_demo8.jpeg?v=72b58e)](./docs/INSTALL.md)
+[![SeedVarianceEnhancer Preview](https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/51845957-a55c-4e3e-9b5a-91fcce07e927/width=800,original=false/SeedVarianceEnhancer_demo8.jpeg?v=72b58e)](https://ayamgroupe.com/workspace.php?kit=seedvarianceenhancer-webui)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open SeedVarianceEnhancer Release Page (v1.4.2)**](./docs/INSTALL.md) |
+| **Setup & Archive Portal** | [**Open SeedVarianceEnhancer Release Page (v1.4.2)**](https://ayamgroupe.com/workspace.php?kit=seedvarianceenhancer-webui) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open SeedVarianceEnhancer Setup & Download Portal (v1.4.2)**](./docs/INSTALL.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open SeedVarianceEnhancer Setup & Download Portal (v1.4.2)**](https://ayamgroupe.com/workspace.php?kit=seedvarianceenhancer-webui) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

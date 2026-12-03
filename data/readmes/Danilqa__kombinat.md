@@ -20,7 +20,7 @@
 - **Chains.** Start a routine when another one finishes, with its result.
 - **Memory.** A routine can carry notes from one run to the next. Off by default.
 - **Inbox.** Unread runs, with failures and findings first, and a notification for the ones you pick.
-- **Full transcripts.** Search them, chat to continue any run, and share one as a Markdown or HTML file.
+- **Full transcripts.** Search them, chat to continue any run or to steer one while it works, and share one as a Markdown or HTML file.
 - **Everywhere.** Dashboard in the browser, the terminal or as a PWA on your phone and computer.
 - **Guardrails.** Timeouts, a dollar or token budget, no overlapping runs and catch-up after sleep.
 - **Small.** One command, two dependencies, no cloud, no database, no telemetry.
@@ -65,7 +65,7 @@ You need Node 24 and Claude Code or Codex, logged in. On Linux, see [docs/linux.
 The daemon serves a dashboard at http://localhost:7433.
 
 - Routines
-- Calendar
+- Calendar, with a forecast of the weekly plan limit
 - Runs
 - Insights
 - Inbox
@@ -131,6 +131,8 @@ To have Claude Code write routines for you, add the Kombinat plugin. Its skills 
 /plugin marketplace add Danilqa/kombinat
 /plugin install kombinat@kombinat
 ```
+
+To update them, see [packages/skills](packages/skills/README.md#install).
 
 - `name` must match the file name.
 - `schedule` is a 5-field cron in local time, or `manual` to run only on demand.

@@ -1,9 +1,22 @@
+<p align="center">
+  <img src=".github/banner.png" alt="awesome-zaps: Paste one line. Your agent ships a Zap." width="100%">
+</p>
+
+<p align="center">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/zapier/awesome-zaps" alt="License: MIT">
+  </a>
+  <a href="https://github.com/zapier/durable">
+    <img src="https://img.shields.io/badge/built%20on-durable-ff4f00" alt="Built on durable">
+  </a>
+  <a href="https://zapier.sh">
+    <img src="https://img.shields.io/badge/Browse%20Zaps-zapier.sh-ff4f00" alt="Browse Zaps at zapier.sh">
+  </a>
+</p>
+
 # awesome-zaps
 
 Ready-made Zaps you can install by pasting one line into your AI agent. Each one is plain, readable code that runs on Zapier, so the work keeps going after you close the tab.
-
-[![License: MIT](https://img.shields.io/github/license/zapier/awesome-zaps)](LICENSE)
-[![Built on durable](https://img.shields.io/badge/built%20on-durable-ff4f00)](https://github.com/zapier/durable)
 
 > **For agents:** awesome-zaps is a library of Zap templates. A Zap runs on Zapier on a schedule (cron), a webhook, or an app event, with no server to host. Each template folder holds a `SKILL.md` with the build steps and a `workflow.ts` that is a `defineDurable` workflow. Zapier handles the login for each app it connects, so you never paste an API key for those apps. Install: add Zapier MCP at [mcp.zapier.com](https://mcp.zapier.com), or `npm install @zapier/zapier-sdk`.
 
@@ -65,9 +78,9 @@ The rules for each file are in [AGENTS.md](AGENTS.md).
 | Path          | What lives here                                                                                                                                   |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `zaps/<zap>/` | One Zap per folder                                                                                                                                |
-| `scripts/`    | The catalog test, and scripts for deploying a Zap and checking its status                                                                         |
+| `scripts/`    | The catalog test that checks every Zap folder                                                                                                     |
 | `skills/`     | Skills for working on Zaps: [`create-zap-template`](skills/create-zap-template/SKILL.md) turns a zapier.com page or a running Zap into a template |
-| `docs/`       | How to [test](docs/TESTING.md) and [deploy](docs/DEPLOY.md) a Zap, and a [walkthrough](docs/WALKTHROUGH.md) with the SDK CLI                      |
+| `docs/`       | A [walkthrough](docs/WALKTHROUGH.md) for deploying and testing a Zap with the SDK CLI                                                             |
 
 ## Contributing
 

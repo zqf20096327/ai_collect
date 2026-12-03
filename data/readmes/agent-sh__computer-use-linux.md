@@ -20,19 +20,19 @@
 
 ## Quick start
 
-Pick the setup that matches your agent or shell workflow:
+npm still serves 0.7.64. Until npm publishing is fixed, install 0.7.67 with `cargo install --locked computer-use-linux` or download the binaries for your architecture from [GitHub Releases](https://github.com/agent-sh/computer-use-linux/releases/latest). The Claude Code and Codex plugins below also use the GitHub release.
 
 | Host / workflow | Install command |
 | --- | --- |
 | **Claude Code** (plugin + skill) | `claude plugin marketplace add agent-sh/computer-use-linux && claude plugin install computer-use-linux@computer-use-linux` |
 | **Codex CLI** (plugin + skill) | `codex plugin marketplace add agent-sh/computer-use-linux && codex plugin add computer-use-linux@computer-use-linux` |
-| **Pi Coding Agent** (native lazy-loaded tools) | `pi install npm:@agent-sh/computer-use-linux` |
-| **Hermes Agent** (CLI + skill + MCP server) | `npm install -g @agent-sh/computer-use-linux && hermes skills tap add agent-sh/computer-use-linux && hermes skills install agent-sh/computer-use-linux/computer-use-linux && hermes mcp add computer-use-linux --command computer-use-linux --args mcp` |
-| **CLI + any stdio MCP client** (npm) | `npm install -g @agent-sh/computer-use-linux` |
+| **Pi Coding Agent** (native lazy-loaded tools) | `pi install git:github.com/agent-sh/computer-use-linux@v0.7.67` |
+| **Hermes Agent** (CLI + skill + MCP server) | `cargo install --locked computer-use-linux && hermes skills tap add agent-sh/computer-use-linux && hermes skills install agent-sh/computer-use-linux/computer-use-linux && hermes mcp add computer-use-linux --command computer-use-linux --args mcp` |
+| **CLI + any stdio MCP client** (prebuilt) | Download the binaries for your architecture from [GitHub Releases](https://github.com/agent-sh/computer-use-linux/releases/latest) and follow [Option D](#option-d-prebuilt-binaries). |
 | **CLI + system setup from source** | `git clone https://github.com/agent-sh/computer-use-linux && cd computer-use-linux && ./install.sh` |
 | **Rust crate (`crates.io`)** | `cargo install computer-use-linux` |
 
-Verify desktop readiness from the shell (after installing the CLI on `PATH` via `npm install -g @agent-sh/computer-use-linux`, `./install.sh`, or `cargo install computer-use-linux`):
+Verify desktop readiness from the shell (after installing the CLI on `PATH` via the release binaries, `./install.sh`, or `cargo install --locked computer-use-linux`):
 
 ```bash
 computer-use-linux doctor | jq .readiness
@@ -324,7 +324,7 @@ computer-use-linux setup-window-targeting     # GNOME Shell extension
 
 ### Option C: npm wrapper (binary download)
 
-Good for users who already have Node.js and want a no-Rust install. The npm package downloads and verifies the matching `computer-use-linux`, `computer-use-linux-cosmic`, and `computer-use-linux-indicator` binaries during install, or on first launch when npm skipped the install script (npm 12 does for scripts it was not told to allow). The wrapper wires `COMPUTER_USE_LINUX_COSMIC_HELPER` and `COMPUTER_USE_LINUX_INDICATOR_BIN` to the bundled helpers automatically.
+The npm wrapper currently installs 0.7.64. For 0.7.67, use the prebuilt binaries in Option D until npm publishing resumes. The npm package downloads and verifies the matching `computer-use-linux`, `computer-use-linux-cosmic`, and `computer-use-linux-indicator` binaries during install, or on first launch when npm skipped the install script (npm 12 does for scripts it was not told to allow). The wrapper wires `COMPUTER_USE_LINUX_COSMIC_HELPER` and `COMPUTER_USE_LINUX_INDICATOR_BIN` to the bundled helpers automatically.
 
 ```bash
 npm install -g @agent-sh/computer-use-linux
@@ -341,15 +341,20 @@ The `-gnu` builds need glibc 2.28 or newer; the `-musl` builds (`target=x86_64-u
 - Latest release: <https://github.com/agent-sh/computer-use-linux/releases/latest>
 
 ```bash
-target=x86_64-unknown-linux-gnu
-base=https://github.com/agent-sh/computer-use-linux/releases/latest/download
-for binary in computer-use-linux computer-use-linux-cosmic computer-use-linux-indicator; do
-  asset="$binary-$target"
-  curl -L -O "$base/$asset"
-  curl -L -O "$base/$asset.sha256"
-  sha256sum -c "$asset.sha256"
-  install -D -m 0755 "$asset" "$HOME/.local/bin/$binary"
-done
+(
+  set -e
+  target=x86_64-unknown-linux-gnu
+  base=https://github.com/agent-sh/computer-use-linux/releases/download/v0.7.67
+  for binary in computer-use-linux computer-use-linux-cosmic computer-use-linux-indicator; do
+    asset="$binary-$target"
+    curl -fsSLO "$base/$asset"
+    curl -fsSLO "$base/$asset.sha256"
+    sha256sum -c "$asset.sha256"
+  done
+  for binary in computer-use-linux computer-use-linux-cosmic computer-use-linux-indicator; do
+    install -D -m 0755 "$binary-$target" "$HOME/.local/bin/$binary"
+  done
+)
 ```
 
 You will still need AT-SPI enabled (`computer-use-linux setup`) and one input backend reported ready by `doctor` (start `ydotoold` only when using the ydotool fallback).
@@ -474,10 +479,10 @@ Restart Claude Desktop. The tools should appear in the tools list.
 ### Pi Coding Agent
 
 ```bash
-pi install npm:@agent-sh/computer-use-linux
+pi install git:github.com/agent-sh/computer-use-linux@v0.7.67
 ```
 
-Restart Pi or run `/reload`. The package exposes one small loader initially;
+Keep the tagged Git source above when reinstalling or migrating an existing Pi package while npm publishing is blocked. Restart Pi or run `/reload`. The package exposes one small loader initially;
 the real tools keep their upstream schemas and are enabled only when Computer
 Use is needed:
 
@@ -665,5 +670,4 @@ files.
 - **Native X11 transport.** Native X11 queries (window origins, root screenshots, `doctor`) connect and read replies under one shared 2-second deadline enforced in the transport itself, including the handshake and every reply. A stalled X server closes the query connection instead of leaving a blocked worker behind. Unix sockets, literal IP addresses, and `localhost` need no resolver. A remote hostname in `DISPLAY` needs `getent ahosts` for bounded name resolution; if it is missing or fails, the X11 route is reported as unavailable.
 - **Window registry**: `list_windows`, `focused_window`, `activate_window`, `press_key`, and `type_text` share a backend registry. It tries GNOME extension, GNOME Introspect, COSMIC helper, KWin scripting, Hyprland `hyprctl`, the niri IPC socket, the `umbriel` CLI, i3 IPC, labwc's `labwc.sock`, wlr-foreign-toplevel-management, and generic X11/EWMH in that order, skipping empty or failed backends so another compositor backend can answer.
 - **niri backend**: prefers `niri msg`, falling back to direct JSON IPC over the same session socket. `is_minimized` maps to `hidden`. Bounds use `layout.window_size` (or `tile_size`) and, when available, the tile position plus the window's offset and the output's logical origin. Uniform output scaling converts these to device pixels; unknown or mixed scaling omits bounds. Missing window positions stay `null`, so listing and focusing still work without enabling coordinate targeting. An accepted focus action is verified by querying the focused window again.
-- **Umbriel backend**: runs the `umbriel` CLI. `active` maps to `focused` (Umbriel's own `focused` marks one window per workspace), and a minimized window or one on a workspace that is not shown maps to `hidden`. xdg-desktop-portal-umbriel answers a non-interactive screenshot with its first output by name, so the server captures with `dms screenshot all` when it can; when it cannot and the capture is one output of several, the uinput pointer is sized to the whole layout and offset by that output's position. A capture that matches neither the whole layout nor the first output, within a pixel per output, creates no uinput device, so the other pointer routes are tried instead of scaling every point. `doctor` lists the route as `dms` in `capabilities.screenshot`. With one enabled output, logical window geometry is scaled by its scale from its origin. With several, geometry is scaled from the layout's top-left corner only while the capture covers every output: the size of the latest capture decides, and before the first capture, whether `dms` is on `PATH` with no other screenshot backend forced. Otherwise bounds are omitted, as they are with mixed output scales; listing and exact focus still work. Because a target is resolved before its capture is taken, the server reads an Umbriel window's bounds again for the frame in hand before it crops or maps window-relative coordinates, so bounds for one capture space are never applied to another.
-- **GNOME extension fallback**: recent GNOME builds deny `org.gnome.Shell.Introspect.GetWindows` to non-blessed clients. The bundled Shell extension exposes window data and exact activation under `dev.avifenesh.ComputerUseLinux.WindowControl`. `setup-window-targeting` and `install.sh` install it in `$XDG_DATA_HOME/gnome-shell/extensions` (`~/.local/share/gnome-shell/extensions` when `XDG_DATA_HOME` is unset or empty), where GNOME Shell loads user extensions. When the Shell already loaded a user copy, `setup-window-targeting` updates the copy the Shell reports. When the exten
+- **Umbriel backend**: runs the `umbriel` CLI. `active` maps to `focused` (Umbriel's own `focused` marks one window per workspace), and a minimized window or one on a workspace that is not shown maps to `hidden`. xdg-desktop-portal-umbriel answers a non-interactive screenshot with its first output by name, so the server captures with `dms screenshot all` when it can; when it cannot and the capture is one output of several, the uinput pointer is sized to the whole layout and offset by that output's position. A capture that matches neither the whole layout nor the first output, within a pixel per output, creates no uinput device, so the other pointer routes are tried instead of scaling every point. `doctor` lists the route as `dms` in `capabilities.screenshot`. With one enabled output, logical window geometry is scaled by its scale from its origin. With several, geometry is scaled from the layout's top-left corner only while the capture covers every output: the size of the latest capture decides, and before the first capture, whether `dms` is on `PATH` with no other screenshot backend forced. Otherwise bounds are omitted, as they are with mixed output scales; listing and exact focus still work. Because a target is resolved before its capture is taken, the server reads an Umb

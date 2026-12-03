@@ -4,6 +4,8 @@
 
 Unofficial implementation of [Supermimic, Scaling Humanoid Whole-Body Control with One Differentiable World Model](https://supermimic.github.io/), from Qiayuan Liao et al. of Berkeley
 
+I really like this paper. It deserves all the hype
+
 ## Install
 
 ```bash
@@ -16,13 +18,15 @@ $ pip install supermimic-pytorch
 import torch
 from torch import nn
 from x_mlps_pytorch import MLP
-from supermimic_pytorch import WorldModel, SuperMimic
+from supermimic_pytorch import WorldModel, WorldModelTrainer, SuperMimic
 
 world_model = WorldModel(
     dim_state = 71,
     dim_action = 29,
     dim_sim_context = 33
 )
+
+wm_trainer = WorldModelTrainer(world_model)
 
 actor = MLP(71 + 71, 2048, 1024, 512, 256, 29, activation = nn.GELU())
 
@@ -40,16 +44,15 @@ logged_actions = torch.randn(4, 32, 29)
 logged_next_states = torch.randn(4, 32, 71)
 logged_terminals = torch.randint(0, 2, (4, 32)).float()
 
-# fit world model autoregressively on k = 32 window
+# fit world model autoregressively on k = 32 window (AdamW with weight decay on 2D+ weights)
 
-wm_loss, _, _ = world_model.rollout(
+wm_loss = wm_trainer(
     state,
     logged_actions,
     logged_next_states,
     sim_context = sim_context,
     next_terminals = logged_terminals
 )
-wm_loss.backward()
 
 # imagine H = 32 steps through frozen world model and train actor via bptt
 
@@ -103,6 +106,16 @@ $ uv run train_unitree_dog.py
 <img src="./assets/go2/dog_vs_go2_supermimic.webp" width="700px"></img>
 
 <img src="./assets/go2/go2_convergence.png" width="500px"></img>
+
+[MicroDuck](https://github.com/pollen-robotics/microduck) bipedal experiment - learns a walking gait from scratch (no reference mocap, CPG, or phase clock) with a deployable proprioceptive actor, converging in ~5 minutes (~80k env steps)
+
+```bash
+$ uv run train_microduck.py
+```
+
+<a href="./assets/microduck/microduck_supermimic.mp4"><img src="./assets/microduck/microduck_supermimic.webp" width="500px"></img></a>
+
+<img src="./assets/microduck/microduck_convergence.png" width="700px"></img>
 
 ## Citations
 
@@ -317,5 +330,17 @@ $ uv run train_unitree_dog.py
     archivePrefix = {arXiv},
     primaryClass = {cs.RO},
     url     = {https://arxiv.org/abs/2504.16680},
+}
+```
+
+```bibtex
+@misc{mozer2026recirculation,
+    title   = {Recirculation},
+    author  = {Michael C. Mozer and Shoaib Ahmed Siddiqui and Danny Sawyer and Sunny Sanyal and Rosanne Liu},
+    year    = {2026},
+    eprint  = {2608.17981},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.LG},
+    url     = {https://arxiv.org/abs/2608.17981},
 }
 ```

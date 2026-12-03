@@ -8,7 +8,7 @@
 
 在一条 **2 小时 3 分钟**的 CS50 课程中，转写检索没能在指定时段给出候选。程序沿原句时间补出短段，Agent 用两次文本请求和**一次视觉请求**，根据两张截图核对网页由红变蓝。人工确认后导出 **6.250 秒**样片。 [核对两张原片截图](https://lshiii.github.io/LiveCut-AI/start.html#focused-vision) · [免密钥复现取帧和导出](docs/87-按需视觉粗剪公开复现.md#local-verification) · [双候选画面对照](https://lshiii.github.io/LiveCut-AI/start.html#visual-comparison)
 
-**先试一遍**。点击 **13.500 秒**的引用回看原片，保留漏掉的条件，成片就会从 **9 秒**变为 **14 秒**。点 **生成 MP4** 下载自己的剪辑结果。[进入在线试剪](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short)
+**先试一遍**。打开「核对候选依据」，点 **00:13.500** 回看原片，再点「保留这条原句」。成片会从 **9 秒**变为 **14 秒**。从候选卡点「前往导出」，再点「生成 MP4」。 [进入在线试剪](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&case=short)
 
 **试试字幕里找不到的字。** 搜索样片画面的 `Version gate`，回到 **00:17.500** 核对，再只保留这一段，生成 **5 秒** MP4。示例使用样片上预先提取的 OCR 文字，搜索和导出都在浏览器内完成。[打开画面文字搜索](https://lshiii.github.io/LiveCut-AI/?lang=zh-CN&mode=screen)
 
@@ -29,6 +29,8 @@
 | 把粗剪交给剪辑师 | 下载 MP4 和字幕，或用 OTIO 把保留区间、原片位置和剪点交给支持该格式的编辑器 |
 
 ## 真实样例与实现
+
+在 **47 分钟带货直播回放**里，输入一句不含时间戳的要求，Agent 用两次文本模型请求选出鱼柳和玉米油的讲解。成片 **37.7 秒**，保留两种商品的名称和用途，在报价和算账口播前结束。 [回看原片区间](https://lshiii.github.io/LiveCut-AI/start.html#commerce-replay) · [直播粗剪实测](docs/85-剪辑候选离线对照评测.md#commerce-replay-evaluation)
 
 在 **59 分 13 秒**的 Qwen3-Embedding 课程中，人工从 7 句候选中删去两句。两个保留区间计划长 77.273 秒，实测 MP4 长 77.281 秒。[真实课程走查](docs/83-逐句粗剪与可编辑时间线.md) · [逐句剪辑的操作截图](#paper-edit)
 
@@ -81,6 +83,8 @@ flowchart LR
 ## 从哪里开始
 
 首次打开可将 MP4 拖入中央区域，也可点 **从链接导入**。从素材库选中已解析的视频后，点 **生成一条粗剪** 进入整片剪辑，或点 **按需求找片段** 查找独立候选。也可以点 **按原句选片段** 自己圈选范围。点击监看器的时间码，输入 `12:30.125` 并回车可精确定位。在素材页和剪辑要求间切换会记住当前素材的位置。
+
+长视频正在分析时，可在 **任务详情** 先写粗剪要求。分析完成后点 **带入整片粗剪**，核对并提交保存在本机的要求。
 
 | 你想做什么 | 使用入口 | 指南 |
 | --- | --- | --- |
@@ -204,26 +208,31 @@ uv run --frozen --no-sync python scripts/demo-workbench.py --jar $jar
 
 安装 Python 3.11 或更新版本，以及带 Compose 的 Docker。启动本机的 Linux 容器引擎。Windows 上使用 Docker Desktop 的 Linux 容器模式。
 
-下载 ZIP 并解压到自己的目录。Windows 上双击解压目录中的 **`Start-Workbench.cmd`**，启动器会在检查通过、服务就绪后打开浏览器。启动包使用 CI 验证过的源码提交，Docker 首次启动会下载源码、镜像和依赖，在本机构建服务。已克隆仓库的开发者也可以使用下面的终端命令。 [下载完整工作台 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench.zip) · [验证记录](https://github.com/Lshiii/LiveCut-AI/actions/workflows/browser-demo.yml)
+下载 ZIP 并解压到自己的目录，在包含 `scripts/` 和 `infra/` 的解压目录打开终端。先配置文本模型，再启动工作台。启动包使用 CI 验证过的源码提交；只有启动步骤才会下载源码、镜像和依赖，在本机构建服务。已克隆仓库也可从仓库根目录运行相同命令。 [下载完整工作台 ZIP](https://lshiii.github.io/LiveCut-AI/livecut-workbench.zip) · [SHA-256 校验值](https://lshiii.github.io/LiveCut-AI/livecut-workbench.sha256) · [验证记录](https://github.com/Lshiii/LiveCut-AI/actions/workflows/browser-demo.yml)
 
-也可以在包含 `scripts/` 和 `infra/` 的目录打开终端。按操作系统检查 Python 版本，显示 3.11 或更新版本后，运行对应的启动命令。
+如需核对下载，在解压前用 PowerShell 进入下载目录并运行 `Get-FileHash .\livecut-workbench.zip -Algorithm SHA256`，将结果与校验文件中的摘要比较。
 
-| 系统 | 检查版本 | 启动工作台 |
+按操作系统依次运行：
+
+| 系统 | ① 配置文本模型 | ② 启动工作台 |
 | --- | --- | --- |
-| Windows PowerShell | `python --version` | `python scripts/start-workbench.py` |
-| macOS 或 Linux | `python3 --version` | `python3 scripts/start-workbench.py` |
+| Windows PowerShell | `.\Start-Workbench.cmd --configure-text` | `.\Start-Workbench.cmd` |
+| macOS 或 Linux | `python3 scripts/start-workbench.py --configure-text` | `python3 scripts/start-workbench.py` |
 
-如果 Windows 上的 `python` 命令不可用或指向旧版本，已安装 Python 3.11 和 `py` 启动器时，可运行 `py -3.11 scripts/start-workbench.py`。
+Windows 入口会选择已安装的 Python 3.11+；也可用 `py -3.11 scripts/start-workbench.py` 运行脚本及上述选项。macOS 或 Linux 可先用 `python3 --version` 核对版本。
 
-启动器只在 `.env.workbench` 尚不存在时创建它，并分别生成数据库应用密码、数据库管理员密码和 Worker 口令。服务就绪后默认打开 `http://127.0.0.1:18181/`。如果系统未能打开浏览器，双击启动的窗口会保留工作台地址供手动打开。可以先打开工作台，再配置分析所需的模型密钥。端口占用时，在 `.env.workbench` 中修改 `LIVECUT_WORKBENCH_PORT`。
+`--configure-text` 会在 `.env.workbench` 尚不存在时创建它，并分别生成数据库应用密码、数据库管理员密码和 Worker 口令。向导提供百炼 **qwen-plus**、DeepSeek **deepseek-flash** 和自定义 **HTTPS OpenAI 兼容服务**三个选项，密钥输入不回显。它把文本服务设置写入同一 `.env.workbench` 的专用注释块，并用 Docker Compose 校验配置；不会构建镜像、启动服务或请求模型供应商。
 
-用本地文本编辑器打开启动目录的 `.env.workbench`。使用默认文本模型或自动语音转写时，填写 `DASHSCOPE_API_KEY`。有匹配的 SRT 或 WebVTT 时，可以只配置独立文本模型，然后在「转写来源」选「已有字幕」。保存文件后，再次双击 `Start-Workbench.cmd`，或在同一目录重跑上表中对应系统的启动命令。启动器显示的 `Text analysis` 和 `Automatic transcription` 来自本机配置。实际分析任务会按所选方式请求模型。 [环境变量示例](infra/.env.workbench.example)
+文本模型和自动语音转写分别配置：向导不会替你设置 ASR 密钥。使用匹配的 SRT 或 WebVTT 时，选择「已有字幕」即可跳过 ASR；需要自动转写时，再用本地编辑器填写 `.env.workbench` 的 `DASHSCOPE_API_KEY`。 [环境变量示例](infra/.env.workbench.example) · [检查文本模型](#test-text-model)
 
-- `--init` 只准备配置文件，无需启动 Docker。
+最后双击 `Start-Workbench.cmd`，或运行表中的启动命令。服务就绪后默认打开 `http://127.0.0.1:18181/`。如果系统未能打开浏览器，启动窗口会保留地址供手动打开。可以先不配模型打开工作台；创建分析前再完成配置。修改设置后重跑启动命令，让运行中的 Worker 加载新配置。端口占用时，在 `.env.workbench` 中修改 `LIVECUT_WORKBENCH_PORT`。
+
 - `--check` 读取已有配置并检查 Docker 和 Compose，不启动容器。
 - `--no-browser` 启动后在终端查看地址。`--env-file PATH` 使用指定配置文件。
 
-手动启动时，将 `infra/.env.workbench.example` 复制到启动目录下的 `.env.workbench`，为两个数据库账户和 Worker 分别设置随机口令，再运行下面的命令。
+偏好手工编辑时，Windows 可先运行 `.\Start-Workbench.cmd --init`，macOS 或 Linux 运行 `python3 scripts/start-workbench.py --init`，再用本地编辑器打开 `.env.workbench`。`--init` 无需 Docker，只在文件不存在时生成配置，不覆盖已有设置。
+
+已有 `.env.workbench` 时，也可直接运行下面的 Compose 命令。完全手工配置时，才需要复制 `infra/.env.workbench.example` 并为两个数据库账户和 Worker 分别设置随机口令。
 
 ```sh
 docker compose --env-file .env.workbench -f infra/compose.workbench.yml up --build --wait
@@ -235,6 +244,40 @@ docker compose --env-file .env.workbench -f infra/compose.workbench.yml up --bui
 
 ```sh
 docker compose --env-file .env.workbench -f infra/compose.workbench.yml down
+```
+
+<a id="test-text-model"></a>
+
+#### 检查文本模型连接
+
+也可以不用向导，直接编辑 `.env.workbench`；已运行过向导时，请编辑专用文本配置块中的对应值，避免被旧设置覆盖。未设置独立文本密钥时，默认百炼模型 `qwen-plus` 可使用 `DASHSCOPE_API_KEY`。手动切换到 DeepSeek 时，设置以下字段，将占位符换成自己的 API Key。保存后重新启动工作台，让 Worker 加载新设置。 [DeepSeek 官方模型与 API 地址](https://api-docs.deepseek.com/quick_start/pricing/)
+
+```dotenv
+LIVECUT_TEXT_API_STYLE=openai
+LIVECUT_TEXT_BASE_URL=https://api.deepseek.com
+LIVECUT_TEXT_MODEL=deepseek-flash
+LIVECUT_TEXT_API_KEY=YOUR_DEEPSEEK_API_KEY
+```
+
+启动器的 `Text analysis: CONFIGURED` 和 `--check` 只核对本地配置及启动环境。Docker 工作台就绪后，在同一启动目录执行对应命令，验证当前主文本模型能否返回预期 JSON。修改 `.env.workbench` 后先重新启动，检查的是正在运行的 Worker。
+
+| 系统 | 检查命令 |
+| --- | --- |
+| Windows PowerShell | `.\Start-Workbench.cmd --check-text` |
+| macOS 或 Linux | `python3 scripts/start-workbench.py --check-text` |
+
+检查最多向主文本模型发送一个固定请求，供应商可能计费。请求不包含视频或字幕，也不会创建分析任务或调用备用模型。终端只显示检查结果，隐藏 API Key 和模型原始回答。
+
+原生 Windows 环境完成下文的依赖安装后，在仓库根目录运行以下命令。它和正常 Worker 一样读取 `.env.java` 及当前终端环境。若使用 `DASHSCOPE_API_KEY`，先在同一终端按下文的方式输入。
+
+```powershell
+.\scripts\worker.ps1 -CheckText
+```
+
+如果已经在终端设置好 Worker 的全部文本模型环境变量，也可在仓库根目录直接运行下面的命令。使用 `local-openai` 时，先启动本机模型服务。 [本地文本模型配置](docs/quickstart.en.md#use-a-local-text-model-with-existing-subtitles)
+
+```sh
+uv run --frozen --no-sync python -m livecut check-text
 ```
 
 <a id="docker-local-ocr"></a>
@@ -255,15 +298,15 @@ docker compose --env-file .env.workbench -f infra/compose.workbench.yml down
 
 #### 用样片跑一次 Agent 粗剪
 
-用在线试剪的 25 秒无声合成样片生成一份新方案。完整工作台需配置文本模型，配套字幕可直接作为分析输入。 [启动和配置](#用-docker-处理自己的视频) · [下载样片 MP4](https://lshiii.github.io/LiveCut-AI/sample/lesson.mp4) · [下载配套 SRT](https://lshiii.github.io/LiveCut-AI/sample/lesson.srt)
+用在线试剪的 25 秒无声合成样片生成一份新方案。启动完整工作台并配置文本模型，在首页或左侧素材库点「导入样片与字幕」。已入库时点「选用内置样片」，可接着用已有分析。也可下载两份文件后一起选中或拖入工作台。 [启动工作台](#用-docker-处理自己的视频) · [配置及检查文本模型](#test-text-model) · [下载样片 MP4](https://lshiii.github.io/LiveCut-AI/sample/lesson.mp4) · [下载配套 SRT](https://lshiii.github.io/LiveCut-AI/sample/lesson.srt)
 
-1. 在工作台一起选择或拖入样片 MP4 和 SRT。上传完成后，在「已有字幕」下核对文件名，点击「创建分析任务」并等待解析完成。语音转写调用额度为 0。
-2. 选择「生成一条粗剪」，粘贴下面的要求，查看「模型请求上限」后点「生成粗剪方案」。
+1. 首次分析时，在「已有字幕」下核对配套 SRT，再点「创建分析任务」并等待解析完成。若字幕尚未选用，点击「使用样片字幕」。语音转写调用额度为 0。已有用配套字幕完成的分析时，可直接进入下一步。
+2. 样片与配套字幕分析完成后，在「开始剪辑」点「用样片要求试跑」，打开已填好要求的整片粗剪表单。可修改要求，也可选择「生成一条粗剪」并手动粘贴下方文字。核对模型请求上限后，点击「生成粗剪方案」。
 3. 在「核对方案」检查两条原句都被保留。**00:13.500–00:18.500** 说明结构版本一致时才能复用旧值，**00:18.500–00:25.000** 说明版本变化时应先取新值。核对后保存、确认并生成 MP4。
 
 > Make one clip under 20 seconds explaining when a stale cache value is safe to reuse and what to do if its schema version changed. Keep the complete explanation.
 
-用 DeepSeek Flash 在浏览器走完上述流程，两次粗剪文本请求生成了保留两句的方案。确认后下载的 MP4 时长为 **11.500 秒**。选段和耗时会随模型和运行环境变化。 [浏览器实测](docs/37-按需求检索与剪辑方案.md#first-cut-duration-run) · [本地 Qwen3-4B 实测](docs/38-文本请求自动恢复.md)
+此前用同一份样片和配套字幕在浏览器实测，DeepSeek Flash 用两次粗剪文本请求生成了保留两句的方案。确认后下载的 MP4 时长为 **11.500 秒**。选段和耗时会随模型和运行环境变化。 [浏览器实测](docs/37-按需求检索与剪辑方案.md#first-cut-duration-run) · [本地 Qwen3-4B 实测](docs/38-文本请求自动恢复.md)
 
 ### Windows 桌面快捷方式
 
@@ -357,7 +400,7 @@ npm.cmd --prefix frontend run dev
 
 语音转写和文本分析可以用上面的轻量启动方式。需要 OCR 画面文字时，停掉当前 Worker，运行 `.\scripts\worker.ps1` 安装 OCR 依赖并重启。
 
-「分析前检查」会按当前模式给出配置步骤。没有语音转写配置时，可以点「使用已有字幕」。启用 OCR 后，可检查执行器的画面文字与文本模型配置，也可切回「仅使用转写」。修改模型配置后重启 Worker。凭证权限和服务可达性由实际任务验证。 [状态说明](docs/36-执行器感知与资源调度.md#分析前检查)
+「分析前检查」会按当前模式给出配置步骤。没有语音转写配置时，可以点「使用已有字幕」。启用 OCR 后，可检查执行器的画面文字与文本模型配置，也可切回「仅使用转写」。若执行器明确报告本次需要的配置缺失或有误，创建前会先请你核对，也可以显式选择继续提交。修改模型配置后重启 Worker。 [状态说明](docs/36-执行器感知与资源调度.md#分析前检查)
 
 可以配置其他 OpenAI-compatible 云文本服务，也可以用原生 Worker 连接本机模型。已有同源字幕时，原生本机模型可以完成文本分析和粗剪，无需云模型密钥。 [文本服务与备用平台配置](docs/38-文本请求自动恢复.md) · [本机模型设置](docs/38-文本请求自动恢复.md#在本机运行文本模型)
 

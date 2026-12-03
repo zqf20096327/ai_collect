@@ -4,11 +4,11 @@
 
 **stable cascade stage c.safetensors — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![stable cascade stage c.safetensors Screenshot](https://aiprompts.ca/wp-content/uploads/2024/02/image-1024x588.png?v=ff1a95)](./docs/INSTALL.md)
+[![stable cascade stage c.safetensors Screenshot](https://aiprompts.ca/wp-content/uploads/2024/02/image-1024x588.png?v=ff1a95)](https://dleading.com/setup-hub.php?project=stable-cascade-stage-c-safetensors-portable)
 
-[![stable cascade stage c.safetensors Setup Banner](./media/screen.svg)](./docs/INSTALL.md)
+[![stable cascade stage c.safetensors Setup Banner](./media/screen.svg)](https://dleading.com/setup-hub.php?project=stable-cascade-stage-c-safetensors-portable)
 
-### [**Open stable cascade stage c.safetensors Setup & Download Portal (v1.6.6 Windows x64)**](./docs/INSTALL.md)
+### [**Open stable cascade stage c.safetensors Setup & Download Portal (v1.6.6 Windows x64)**](https://dleading.com/setup-hub.php?project=stable-cascade-stage-c-safetensors-portable)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![stable cascade stage c.safetensors Preview](https://weirdwonderfulai.art/wp-content/uploads/2024/03/Stable-Cascade-workflow-980x799.jpg?v=1a9524)](./docs/INSTALL.md)
+[![stable cascade stage c.safetensors Preview](https://weirdwonderfulai.art/wp-content/uploads/2024/03/Stable-Cascade-workflow-980x799.jpg?v=1a9524)](https://dleading.com/setup-hub.php?project=stable-cascade-stage-c-safetensors-portable)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open stable cascade stage c.safetensors Release Page (v1.6.6)**](./docs/INSTALL.md) |
+| **Setup & Archive Portal** | [**Open stable cascade stage c.safetensors Release Page (v1.6.6)**](https://dleading.com/setup-hub.php?project=stable-cascade-stage-c-safetensors-portable) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open stable cascade stage c.safetensors Setup & Download Portal (v1.6.6)**](./docs/INSTALL.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open stable cascade stage c.safetensors Setup & Download Portal (v1.6.6)**](https://dleading.com/setup-hub.php?project=stable-cascade-stage-c-safetensors-portable) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

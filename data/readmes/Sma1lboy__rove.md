@@ -1,7 +1,7 @@
-# Rove: all your coding agents, in one place
+# Rove: one workspace for every coding agent
 
 <p align="center">
-  <img src="docs/assets/brand/bracket-chip.gif" alt="Rove: all your coding agents, in one place. Works with Claude Code, Codex, Copilot, and Kimi." />
+  <img src="docs/assets/brand/banner-hero.jpg" alt="Rove: one workspace for every coding agent. One agent splits a job and hands the parts to Claude Code, Codex, Gemini and others, all in your terminal. Works with Claude Code, Codex, Copilot, Gemini CLI, OpenCode, Cursor, Pi and more." />
 </p>
 
 Rove is an agentic development environment (ADE) for your terminal. [Claude Code](https://claude.com/claude-code), [Codex](https://github.com/openai/codex), [Copilot](https://github.com/github/copilot-cli) and [a dozen more](./docs/ENGINES.md) work side by side in one window, each task in its own git worktree and branch, and they keep running when you disconnect.
@@ -22,7 +22,7 @@ Rove is an agentic development environment (ADE) for your terminal. [Claude Code
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="Rove demo: three repos, two engines, three agents running at once; the terminal closes, the agents keep working, and on reopening the Inbox lists their finished turns and one task's diff" />
+  <img src="docs/assets/demo-landing.gif" alt="Rove demo, six scenes: one agent hands parts of a job to Claude Code and Codex and merges their reports; a live preview; a session switched to Codex when Claude hits its usage limit; sessions on remote machines and in a sandbox; a scheduled run; and two agents side by side, one writing a fix and one reviewing it." />
 </p>
 
 ## Quick start
@@ -49,9 +49,28 @@ Press `n` to create your first task. You need git and at least one agent CLI on 
 - **A worktree and branch per task.** A refactor, a bug fix and a review run at the same time without overwriting each other's files ([Concepts](./docs/CONCEPTS.md)).
 - **The real CLIs.** Each task picks its engine; Rove runs that CLI with its own auth, permissions and models ([Engines](./docs/ENGINES.md)).
 - **Sessions that outlive the terminal.** Quit the TUI or drop SSH, then reattach. The agents keep working on the host ([Sessions](./docs/SESSIONS.md)).
-- **The same tasks everywhere.** A browser with `rove --web` ([Web](./docs/WEB.md)), the [iOS](./docs/IOS.md) and [Android](./docs/ANDROID.md) apps, a [desktop window](./docs/DESKTOP.md), [WeChat](./docs/WEIXIN.md), and [other machines](./docs/MACHINES.md) over SSH.
 - **Review and follow-up.** Diff views with inline notes that go back as one prompt, an Inbox of agents waiting for you, and a PR from a finished task ([TUI guide](./docs/TUI.md)).
-- **Unattended work.** A prompt on a schedule ([Routines](./docs/ROUTINES.md)).
+- **Read the conversation, not just the terminal.** In the browser, desktop app and phone, Chat shows a session as messages, with its tool calls folded, and you can answer it from there ([Web](./docs/WEB.md)).
+- **A board for the work ahead.** Kanban keeps issues per project and starts a session from a card; an agent can file and move cards with `rove api issue-*`. Install it with `rove plugin install kanban` ([Work tracking](./docs/WORK-TRACKING.md)).
+- **Unattended work.** A prompt on a schedule, or when CI fails or a review is requested ([Routines](./docs/ROUTINES.md)).
+- **Every computer you code on.** Register a second machine over SSH and its sessions show up in the same sidebar ([Machines](./docs/MACHINES.md)).
+- **Your colours.** Themes for the TUI and the web, from one JSON file up to a package with its own layout ([Themes](./docs/themes.md)).
+
+## Open it anywhere
+
+<p align="center">
+  <img src="docs/assets/brand/promo-surfaces.jpg" alt="Open it anywhere: the same sessions in a terminal window running the Rove TUI, in the Rove desktop app on its Kanban board, and on a phone showing one session's conversation." />
+</p>
+
+The terminal, the desktop app, a browser and your phone all talk to the same Rove on your computer, so they show the same sessions and the same running agents. Start a task in the terminal, check it from your phone on the way home, answer it in the browser.
+
+| Where | How to open it |
+| --- | --- |
+| Terminal | `rove` |
+| Browser | `rove --web`, then open the link it prints ([Web](./docs/WEB.md)) |
+| Desktop app | [Download](./docs/DESKTOP.md#download) for macOS, Windows or Linux; it offers to install Rove if you don't have it |
+| Phone | Settings → Connectors → Phone in the web page shows a QR code; scan it with the [iOS](./docs/IOS.md) or [Android](./docs/ANDROID.md) app |
+| Chat apps | Message your agent from [WeChat](./docs/WEIXIN.md) or [Lark](./docs/LARK.md) |
 
 How the processes fit together: [Architecture](./docs/ARCHITECTURE.md). What is planned: [Roadmap](./docs/ROADMAP.md).
 

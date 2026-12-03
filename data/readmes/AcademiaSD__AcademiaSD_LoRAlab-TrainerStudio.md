@@ -15,8 +15,14 @@
 
 What was added, newest first. Each entry links to its commit.
 
+**2026-12-03**
+
+- **MiniMax-H3 and MiniMax-H3 Image: lighter Pre-Cache** — with text-only prompts the vision tower of the text encoder is no longer loaded, and the audio VAE loads only after the texts and only when the dataset has clips or audio: the text encoder takes 13.0 GB of VRAM instead of 13.9 GB (13.3 GB in MiniMax-H3 Image), with the same cache. Edit LoRAs keep the vision tower. MiniMax-H3 Image previews now decode on the CPU by default when the setting is missing, as in the GUI. By [@Synergyart](https://github.com/Synergyart) ([details](#minimax-h3--video-audio-and-refmods)) [`ffdf9b8`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/ffdf9b8) ([#101](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/101))
+- **Ideogram 4 previews with CFG fit in 16 GB** — with the **Auto** profile on a 16 GB card, a CFG preview put the unconditional transformer on the GPU next to the whole training model and reached 15.2 GB, at the edge of the card. Now, when less than 9.5 GB is free, the training's blocks wait in RAM during the preview and the unconditional transformer comes to the GPU block by block, as with the smaller profiles: 11.2 GB at 1024², just as fast. The VAE also goes back to RAM if the decode fails. By [@Synergyart](https://github.com/Synergyart) ([details](#ideogram-4--image-loras)) [`735324e`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/735324e) ([#100](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/100))
+
 **2026-12-02**
 
+- **LTX-2.3 Pre-Cache in half the VRAM and time** — the token table of the Gemma 3 text encoder (~1.9 GB) stays in RAM, and the VAE only goes to the GPU after the texts, once the text encoder is gone: the peak drops from 12.3 to 7.3 GB and 14 images take 46 s instead of 91 s, with the same text embeddings. Previews load only the VAE instead of the whole pipeline (4.8 GB of RAM instead of 17.5 GB), and if the VAE runs out of VRAM they retry in BF16 and then in tiles. Also: the Pre-Cache no longer fails to start without a project name. By [@Synergyart](https://github.com/Synergyart) ([details](#ltx-23--character-and-style-loras-for-the-ltx-video-model)) [`67b04fd`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/67b04fd) ([#99](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/99))
 - **MOSS-Image Pre-Cache faster on 16 GB** — the token table of the Qwen3.5-9B text encoder (~1.9 GB) stays in RAM, and so does the vision encoder when it is not needed: on a 16 GB card the whole encoder now fits on the GPU for image LoRAs, and the Pre-Cache takes 29 s instead of 68 s (63 s instead of 72 s for edit LoRAs), with the same cache bit for bit. **BF16** no longer fills a 16 GB card: what does not fit runs from RAM, like BF16 CPU Offload. By [@Synergyart](https://github.com/Synergyart) ([details](#moss-image--image-and-edit-loras-for-moss-image-base-and-sft)) [`e35de04`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/e35de04) ([#97](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/97))
 - **Custom Prompts on the GPU with the memory setting** — the process that encodes the Custom Prompts on the GPU now gets the same PyTorch memory setting as every other process the GUI launches (NVIDIA only). By [@Synergyart](https://github.com/Synergyart) [`88895cb`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/88895cb) ([#98](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/98))
 
@@ -577,37 +583,4 @@ With `constant` every checkpoint is trained equally hard, so stopping early give
 
 The chosen scheduler is shown in the console summary when training starts and saved in the LoRA metadata (`ss_lr_scheduler`). It is read again on every start, so a resumed training continues with whatever is selected.
 
-**Resuming with more steps.** The curve always covers the whole training, from step 0 to Total Steps. Train 1000 steps with `cosine` from 4e-4 to 4e-5, raise Total Steps to 2000 and resume: step 1001 sits half-way along the 2000-step curve, so the LR jumps back up to ~2.3e-4 and goes down again to 4e-5 at step 2000. To decide yourself where the second part starts, tick **New LR curve on resume** (under the LR Scheduler, off by default): when resuming, the curve starts again at that step, from the current Learning Rate down to its minimum at the last step, without warmup. In the same example, set the LR to 1e-4 and resume: the next 1000 steps go from 1e-4 to 1e-5. The console says it when resuming (`[LR] New LR curve on resume: a new curve starts at step 1000...`). The start step is kept in the project's output folder (`lr_curve.json`): resuming again with the same LR and Total Steps stays on that curve, with others a new one starts, and a new training starts from step 0 as always.
-
----
-
-## 🌍 Languages
-
-The launcher, every trainer interface and the console messages are available in **English, Español, Deutsch, Français, Português, Italiano, 日本語 and 한국어**. English is the default.
-
-1. At the bottom of the launcher, pick a language in **🌍 Language**: the launcher switches at once, as a preview.
-2. Press **💾 Save settings**. The choice is stored in `settings/ui.json` and applies to every trainer.
-3. A trainer page that is already open changes after reloading it; the scripts (captioner, pre-cache, training) use the new language on their next run.
-
-What stays in English on purpose:
-
-- **Caption prompts and the captions themselves**, because that is the language the models were trained on.
-- Technical names and log tags: settings such as `vram_budget_gb` or `max_seq_len`, markers such as `[NF4-TE]` or `[BACKFILL]`, model names and paths.
-- The `.bat` and `.sh` windows of the installer, the updater and the launchers.
-
-**Improving a translation.** Each language is one file, `GUI/locales/<code>.json` (`es`, `de`, `fr`, `pt`, `it`, `ja`, `ko`). The key is the English text and the value is its translation:
-
-```json
-{
-  "Start Pre-Cache": "Iniciar Pre-Caché",
-  "{n} images inside": "{n} imágenes dentro"
-}
-```
-
-Keep every `{marker}` of the English text, in the same order when it has no name (`{}`). A text with no translation is shown in English, so nothing breaks while a translation is incomplete; edit the file, reload the page, and the change is there. The German, French, Portuguese, Italian, Japanese and Korean translations are first versions: if a term sounds wrong in your language, open an [issue](../../issues) or a pull request with the fix.
-
----
-
-## 🖼️ Sharp previews in ComfyUI
-
-Some of these models are slow to generate, so it pays to see where an image is going early on, while it is still samp
+**Resuming with more steps.** The curve always covers the whole training, from step 0 to Total Steps. Train 1000 steps with `cosine` from 4e-4 to 4e-5, raise Total Steps to 2000 and resume: step 1001 sits half-way along the 2000-step curve, so the LR jumps back up to ~2.3e-4 and goes down again to 4e-5 at step 2000. To decide yourself where the second part starts, tick **New LR curve on resume** (under the LR Scheduler, off by default): when resuming, the curve starts again a

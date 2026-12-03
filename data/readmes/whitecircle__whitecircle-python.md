@@ -187,7 +187,7 @@ client = WhiteCircle()
 
 try:
     client.events.check(Event.user("hello"))
-except whitecircle.RateLimitError:  # 429: per-second rate limit or monthly quota
+except whitecircle.RateLimitError:  # 429: monthly quota or a rate-limited skip=True batch
     ...
 except whitecircle.APIStatusError as e:  # any other non-2xx
     print(e.status_code, e.message)  # message is the API's {"error": ...} text
@@ -203,8 +203,10 @@ returns no machine-readable error code, so branch on the exception type.
 
 **Retries.** A check is billed each time it reaches the server, so a POST is resent only when it was never sent
 (connection errors before the request went out), or on `429` and `503`. Reads are also retried on `502`, `504` and
-transport errors. A `429` waits at least 1 s, and the monthly-quota `429` is never retried. `Retry-After` is not
-used and redirects are not followed.
+transport errors. A `429` honors a numeric `Retry-After` header (clamped to 1–8 s) or waits at least 1 s, and the
+monthly-quota `429` is never retried. Redirects are not followed. Per-second rate-limited Events return HTTP `200`
+with `status == "failed"` rather than `429`; only a `skip=True` batch on `events.check_many()` or the monthly quota
+answers `429` ([rate limits](https://github.com/whitecircle/whitecircle-python/blob/main/docs/errors-and-testing.md#rate-limits)).
 
 ## Async
 
@@ -234,8 +236,8 @@ The SDK logs method, path, status, duration and retries on the standard `whiteci
 until you configure it or set `WHITECIRCLE_LOG=debug` (or `info`, `warning`, `error`). It never logs API keys,
 bodies or query strings.
 
-To call an endpoint the SDK does not wrap, `client.request("GET", "/api/usage", params={"period": 7})` returns the
-parsed JSON.
+To call an endpoint the SDK does not wrap, `client.request("GET", "/api/some/new/endpoint", params={"x": 1})` returns
+the parsed JSON.
 
 ## Contributing
 

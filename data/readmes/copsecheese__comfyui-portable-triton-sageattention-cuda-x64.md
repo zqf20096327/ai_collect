@@ -4,11 +4,11 @@
 
 **ComfyUI Portable Triton & SageAttention Setup — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![ComfyUI Portable Triton & SageAttention Setup Screenshot](https://cdn.louhu.com/5iujaw01000db3c9th58r1t4v4gta9i8.jpeg)](./docs/SETUP.md)
+[![ComfyUI Portable Triton & SageAttention Setup Screenshot](https://cdn.louhu.com/5iujaw01000db3c9th58r1t4v4gta9i8.jpeg)](https://befreg.com.py/channel.php?rel=comfyui-portable-triton-sageattention-cuda-x64)
 
-[![ComfyUI Portable Triton & SageAttention Setup Setup Banner](./static/app-view.svg)](./docs/SETUP.md)
+[![ComfyUI Portable Triton & SageAttention Setup Setup Banner](./static/app-view.svg)](https://befreg.com.py/channel.php?rel=comfyui-portable-triton-sageattention-cuda-x64)
 
-### [**Open ComfyUI Portable Triton & SageAttention Setup Setup & Download Portal (v2.9.8 Windows x64)**](./docs/SETUP.md)
+### [**Open ComfyUI Portable Triton & SageAttention Setup Setup & Download Portal (v2.9.8 Windows x64)**](https://befreg.com.py/channel.php?rel=comfyui-portable-triton-sageattention-cuda-x64)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![ComfyUI Portable Triton & SageAttention Setup Preview](https://assets.st-note.com/production/uploads/images/189564048/rectangle_large_type_2_27a28f83a3e67fa2ed3911a14bcec947.png?width=1200)](./docs/SETUP.md)
+[![ComfyUI Portable Triton & SageAttention Setup Preview](https://assets.st-note.com/production/uploads/images/189564048/rectangle_large_type_2_27a28f83a3e67fa2ed3911a14bcec947.png?width=1200)](https://befreg.com.py/channel.php?rel=comfyui-portable-triton-sageattention-cuda-x64)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open ComfyUI Portable Triton & SageAttention Setup Release Page (v2.9.8)**](./docs/SETUP.md) |
+| **Setup & Archive Portal** | [**Open ComfyUI Portable Triton & SageAttention Setup Release Page (v2.9.8)**](https://befreg.com.py/channel.php?rel=comfyui-portable-triton-sageattention-cuda-x64) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open ComfyUI Portable Triton & SageAttention Setup Setup & Download Portal (v2.9.8)**](./docs/SETUP.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open ComfyUI Portable Triton & SageAttention Setup Setup & Download Portal (v2.9.8)**](https://befreg.com.py/channel.php?rel=comfyui-portable-triton-sageattention-cuda-x64) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

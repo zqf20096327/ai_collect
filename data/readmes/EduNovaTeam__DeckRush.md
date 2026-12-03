@@ -31,7 +31,7 @@ Open a PDF, PowerPoint (`.pptx`) or Word (`.docx`) file and the workspace splits
 - the **preview** — the whole document laid out vertically, with zoom and page jumps;
 - the **chat column** — questions bound to the current page, with quotes from the page or the explanation.
 
-There is no account and no cloud storage: courseware, sessions and learning memory stay in a local data directory, and only the OpenAI-compatible model you configure is contacted (plus one release lookup on GitHub at startup, see [Privacy](#privacy)).
+There is no account and no cloud storage: courseware, sessions and learning memory stay in a local data directory, and only the OpenAI-compatible model you configure is contacted (plus one release lookup on GitHub at startup and, once you turn on web search, the search service you pick; see [Privacy](#privacy)).
 
 > The model provider receives the page text, page screenshot, conversation history and relevant learning memory of each request you send. Read [Privacy](#privacy) before pointing DeckRush at a hosted model.
 
@@ -84,7 +84,7 @@ There is no account and no cloud storage: courseware, sessions and learning memo
 - Select text in the preview or in an explanation and click **Quote**; the quotes are sent with the question (4 by default, see **Settings → Chat**)
 - The screenshot button on the left of the input box dims the learning area: drag to frame any part of it (the preview, an explanation, the chat) and confirm; the screenshots go with the question as images (3 per question by default, see **Settings → Chat**). The button is disabled when the question model does not accept images
 - When the model needs more context it can read the text of the pages before and after the current one through a tool call (5 on each side by default, see **Settings → Chat**), with at most two model requests per question
-- With a thinking model, the reasoning is saved with the answer and shown collapsed above it as **Reasoning**
+- With a thinking model, the reasoning is saved with the answer and shown collapsed above it as **Reasoning**. While the model calls a tool (reading nearby pages, searching the web, learning memory) the row shows what it is doing (for example **Reading page 1, page 3** or **Web search: … · Bocha · 5 results**), and expanding it lists each call in order between the reasoning passages, with clickable web-search results
 - Long conversations are compacted: older turns are summarized once the history exceeds its budget, and the latest turns stay verbatim
 
 ### Translation
@@ -215,6 +215,8 @@ Under **Feature models**, each feature can pick a model from a dropdown. Every f
 
 **Explain this page** always uses 5 pages on each side. Screenshots are sent as images; some model APIs limit the number of images per request.
 
+When a single answer is cut off by the model's output budget (`max_tokens` reached, `finish_reason` is `length`), the app does not leave it half-written: it first compacts the history with the "Context compaction" model, then sends the text written so far back as context and asks the model to continue from where it stopped, up to two continuations by default (`CHAT_OUTPUT_CONTINUATIONS`, 0 disables it). If the continuation is cut off again the answer ends there, is marked "stopped", and keeps the text it has.
+
 ### Reading
 
 **Settings → Reading**:
@@ -227,6 +229,19 @@ Under **Feature models**, each feature can pick a model from a dropdown. Every f
 
 **Settings → General → Reopen the last session at startup** (off by default) reopens the session the app was closed on; the new-version notice is only shown on the new-session page.
 
+### Search
+
+**Settings → Search**:
+
+| Setting | Default |
+| --- | --- |
+| Web search | off |
+| Search services and order | Bocha → Tavily → Brave Search → Exa → DeepSeek (drag to reorder) |
+| Results per search | 5 (1–10) |
+| API keys | empty; one per service |
+
+When on, the model can search the web for material outside the courseware while answering a question and cites its sources as links. Each search tries the services from top to bottom: services without an API key are skipped, and when one fails (network, key, quota, timeout) the next one is tried. Search is offered only while the switch is on, at least one service has an API key and the question model supports tool calls; when off, the model never sees the search tool.
+
 ### Capability switches
 
 | Switch | When off |
@@ -236,6 +251,7 @@ Under **Feature models**, each feature can pick a model from a dropdown. Every f
 | Context compaction (Settings → Model) | History is no longer summarized; only the latest complete turns within budget are kept |
 | Record learning memory (Settings → Memory) | No memory is extracted from conversations, and the model cannot add, edit or delete memory; existing memory is kept |
 | Use learning memory in answers (Settings → Memory) | Explanations and answers no longer include memory, and the model cannot look it up |
+| Web search (Settings → Search) | No search is offered to the model and no search service is contacted |
 
 ## Privacy
 
@@ -243,6 +259,7 @@ Under **Feature models**, each feature can pick a model from a dropdown. Every f
 - Data leaves your computer only when you click **Explain this page**, send a question or turn on translation: the page text, page screenshot, the screenshots attached to the question, conversation history and relevant learning memory go to the model endpoint you configured, and translation sends only the text of the pages it translates. While recording learning memory is on, accumulated conversations are also sent in the background to the models chosen for memory extraction and consolidation.
 - The app's local server listens on the loopback address (127.0.0.1) only and rejects requests from other web pages.
 - At startup the desktop app asks GitHub once for the latest DeckRush release (`api.github.com/repos/EduNovaTeam/DeckRush/releases/latest`). The request carries no data of yours (GitHub sees your IP address and the DeckRush version); if a newer version exists, the new-conversation page shows a notice in its top right corner linking to the release page. Nothing is downloaded or installed automatically; a failed lookup is ignored.
+- With web search on, the model may search while answering a question: each search sends only the query the model writes (which may contain words from your question or the courseware) and your API key to the chosen service (Bocha `api.bocha.cn`, Tavily `api.tavily.com`, Brave `api.search.brave.com`, Exa `api.exa.ai`, DeepSeek `api.deepseek.com`). Courseware files, page images and screenshots are never sent, and result pages are never opened or downloaded.
 
 ## Notes
 

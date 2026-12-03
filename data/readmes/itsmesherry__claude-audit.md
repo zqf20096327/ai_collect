@@ -45,7 +45,7 @@ There are three modes.
 
 The static rules cover:
 
-- **Security:** hardcoded API keys, passwords, JWT secrets, AWS, GitHub, Anthropic and OpenAI keys, private key blocks, database URLs with credentials, `eval()`, SQL built by string concatenation, `dangerouslySetInnerHTML`, disabled TLS verification, `shell=True`, `Math.random()` used for security.
+- **Security:** hardcoded API keys, passwords, JWT secrets, AWS, GitHub, Anthropic and OpenAI keys, private key blocks, database URLs with credentials, `eval()`, SQL built by string concatenation, `dangerouslySetInnerHTML`, disabled TLS verification, `shell=True`, `Math.random()` used for security, credentials in committed `.env` files, and in Node: shell commands built from variables, open redirects, MD5/SHA-1 hashes, weak or deprecated ciphers, XML parsing with external entities on, and cookies without `secure`.
 - **Dependencies:** a small built-in list of known-vulnerable and deprecated packages (lodash, axios, minimist, moment, request and a few more), and very large dependency counts.
 - **Quality, testing, documentation:** very long files, deep nesting, debug output left in shipped code, duplicate imports, missing tests, large undocumented files.
 
@@ -114,7 +114,7 @@ Usage: claude-audit [options] [path]
   --max-files <n>           Maximum files to scan (default: 500)
   --max-file-size <kb>      Skip files larger than this (default: 100)
   --max-turns <n>           Agentic mode: maximum tool-use turns (default: 25)
-  --max-budget <tokens>     Agentic mode: token ceiling, cached tokens included (default: 500000)
+  --max-budget <tokens>     Agentic mode: token ceiling; cache reads count as a tenth (default: 500000)
   --no-trace                Agentic mode: do not write agent-trace.jsonl
   -V, --verbose             Agentic mode: show token use and tool results per turn
   -q, --quiet               No progress output
@@ -157,7 +157,7 @@ As a GitHub Action:
     fail-on-critical: true
 ```
 
-The action sets the outputs `score`, `grade`, `critical-count`, `high-count`, `total-findings`, `report-json` and `report-sarif`, and adds a summary table to the workflow run. The action runs the claude-audit release that matches its own ref: `@v0` follows the latest 0.x release, and `@v0.6.0` (or a commit SHA) pins both the action and the code it runs.
+The action sets the outputs `score`, `grade`, `critical-count`, `high-count`, `total-findings`, `report-json` and `report-sarif`, and adds a summary table to the workflow run. The action runs the claude-audit release that matches its own ref: `@v0` follows the latest 0.x release, and `@v0.7.1` (or a commit SHA) pins both the action and the code it runs.
 
 To see findings as code-scanning alerts and inline on pull requests, set `upload-sarif: true` and give the job `permissions: security-events: write`. Code scanning on a private repository needs GitHub Advanced Security. Findings without a file, such as "no tests found", stay in the other reports only.
 

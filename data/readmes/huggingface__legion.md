@@ -9,7 +9,7 @@ progress and model usage.
 
 Run from a laptop, on Hugging Face Jobs, or through Slurm. Use Hugging Face
 Inference Providers or your own OpenAI-compatible model endpoint, and add tools
-as Python functions. Each role runs Pi, Codex or Claude Code
+as Python functions. Each role runs Pi, Codex, Claude Code or Antigravity
 ([harnesses](docs/harnesses.md)).
 
 Legion was called Flock until 2026-11-24; [docs/migrations.md](docs/migrations.md) maps the old
@@ -89,7 +89,7 @@ Then launch and watch the run:
 ```sh
 export RUN_NAME="mini-swarm-$(uv run python -c 'import uuid; print(uuid.uuid4().hex[:12])')"
 export BOARD_SPACE="$RUN_NAME"
-uv run legion launch experiments/mini-swarm/spec.yaml
+uv run legion launch experiments/mini-swarm/team.yaml
 uv run legion status "$RUN_NAME"
 ```
 
@@ -113,7 +113,7 @@ Harbor's viewer, locally or on a private Space.
 
 ### Configure your own swarm
 
-Copy an example folder and edit its `spec.yaml`. Choose the model endpoint, task,
+Copy an example folder and edit its chosen spec. Choose the model endpoint, task,
 agent count, and instructions. Paths to prompts and custom tools are relative to
 the spec. For example, the team size is:
 
@@ -145,8 +145,8 @@ and [loops and budgets](docs/loop.md). Use [HF Jobs](docs/deploy-job.md) or
 | [cib](experiments/cib/) | Collaborative Intelligence Benchmark: one Pi agent works with scripted and live teammates in four Stanford benchmark dimensions, run with `legion launch`. |
 | [programbench](experiments/programbench/) | Agents reconstruct a CLI program, sharing findings and code through a board and HF repository. |
 | [pybot](experiments/pybot/) | Agents on HF Jobs build a Python chatbot through a shared repository world, with different roles and board channels. |
-| [s3-aggregation](experiments/s3-aggregation/spec.yaml) | Four agents in HF Sandboxes, each with its own task and private number, list the team's numbers. Private s³ task dataset; see [setup](docs/tasks.md#s3-aggregation). |
-| [s3-maze](experiments/s3-maze/spec.yaml) | Four agents on the HF cluster search their own copies of one maze for its exit, sharing a board; the first one out ends the run. Private s³ task dataset; see [setup](docs/tasks.md#s3-maze). |
+| [s3-aggregation](experiments/s3-aggregation/team.yaml) | Four agents in HF Sandboxes, each with its own task and private number, list the team's numbers. Private s³ task dataset; see [setup](docs/tasks.md#s3-aggregation). |
+| [s3-maze](experiments/s3-maze/team.yaml) | Four agents on the HF cluster search their own copies of one maze for its exit, sharing a board; the first one out ends the run. Private s³ task dataset; see [setup](docs/tasks.md#s3-maze). |
 
 Each folder includes configuration and launch instructions.
 
@@ -196,3 +196,21 @@ invocation, and shared resources.
 - [Live updates](docs/live.md), [agent spawning](docs/spawn.md), and [health](docs/health.md)
 - [HF repository Git and pull-request tools](docs/hf-repo.md)
 - [Architecture and API](docs/design.md)
+
+### Spec overrides and inspection
+
+Spec fields can be supplied on `launch`, `init`, `update`, and `serve` as dotted flags.
+Overrides replace values before environment placeholders are expanded. For example:
+
+```sh
+uv run legion launch experiments/aops-math/spec.yaml --dry-run --json \
+  --model Qwen/Qwen3.5-9B --inference.urls http://host:8000/v1 \
+  --task.selector math-1e0f5b785c687e40
+uv run legion spec schema loop.final --json
+```
+
+`--dry-run` prints JSON even without `--json`; remove both flags to launch. `legion init RUN_DIR --from FOLDER` accepts the
+same overrides and saves them in the run's spec. Repeat a list flag to add values;
+boolean flags accept `--flag`, `--no-flag`, or an explicit value. Add `--swarm` to `spec schema`
+to inspect the raw swarm contract. Cluster profiles and
+secrets remain in their env files.

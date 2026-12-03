@@ -226,6 +226,47 @@ bob@your-domain.com
 
 > ⚠️ 公共临时邮箱域名会被 AWS 拒绝（`ERR-837`），必须使用自有域名。
 
+## 工具调用（Agent 接入）
+
+支持 OpenAI `tools` / `tool_choice` 协议，但需要说明它的实现方式与边界。
+
+**通道**：AWS Quick 的 WebSocket 协议没有原生 function calling 字段。网关把工具清单写进
+`custom_prompt`（系统级指令通道），要求模型用 `<tool_call>{json}</tool_call>` 文本块回复，
+再由网关解析成标准 `tool_calls` 返回。工具结果以 `role:"tool"` 回填后继续对话。
+
+**已做的加固**
+
+| 项 | 说明 |
+|---|---|
+| 指令通道 | 工具清单走 `custom_prompt`，不塞进用户消息——塞进用户消息会被模型判定为提示注入并拒绝 |
+| 覆盖声明 | 显式声明"本会话没有自己的文件/工作区"，否则模型会沿用 Quick 内置人格拒绝读写本机 |
+| 截断修复 | 半截 JSON 会被补全（去尾逗号、补括号、转义裸换行），不再整块丢弃 |
+| 渠道优先 | 有可验证数据需求时优先调用工具，而不是凭记忆回答 |
+| 标签净化 | 自动剥离 Quick 私有的 `<decision>` / `<artifact>` 标签 |
+
+**已知边界**
+
+- 属于提示层模拟，不是原生 function calling，成功率做不到 100%
+- 并行多工具、超长 agent 链路仍可能不稳
+- 工具很多时清单会挤占上下文（上游单帧约 60KB）
+- 建议：agen 任务用 `smart`，纯聊天用 `fast`
+
+自测（20 次混合任务）非流式 88%、流式 75% 能正确产生 `tool_calls`；未命中的多为"模型选择直接回答"而非解析失败。
+
+### 长输入与无痕
+
+| 能力 | 说明 |
+|---|---|
+| 长输入分片 | 超过 46KB 的对话按段顺序发送，前面几段只作上下文，最后一段才提问——不再直接砍掉开头 |
+| 无痕模式 | `INCOGNITO=true` 启动，对话不写入 AWS 云端历史（不刷侧边栏），需配合固定连接使用 |
+
+### 自定义 Agent 桥接（实验）
+
+`lib/agents.mjs` 走 Quick 的控制信道，能在账号下发现/创建名为 `awsquick-2api Bridge` 的自定义 Agent，把"允许调用客户端工具"写进 Agent 自身指令，从系统层授权工具调用。
+
+**状态**：`get_chat_agents` 已在本机账号验证可用（能列出系统 Agent）；创建→发布链路代码已就绪但尚未跑通（发布阶段连接异常），因此**默认不启用**，不影响现有工具调用。验证通过后会作为开关放出。
+
+
 ## 配置项
 
 `config.json`（**不要提交到仓库**）：
@@ -234,6 +275,7 @@ bob@your-domain.com
 |---|---|
 | `panel.port` | 控制台端口，默认 8787 |
 | `gateway.port` | 网关端口，默认 3426 |
+| 环境变量 `INCOGNITO` | `true` 时开启无痕模式，不写 AWS 云端历史 |
 | `mail.provider` | `cloudflare` / `custom` / `imap` / `manual` |
 | `mail.domain` | 注册用的邮箱域名 |
 | `mail.worker_url` / `mail.api_token` | 方式 A 的 Worker 地址与口令 |

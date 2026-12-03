@@ -4,11 +4,11 @@
 
 **Lustify Workflows — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![Lustify Workflows Screenshot](https://hermosaai.com/images/workflow-examples/workflow_headshots_vacay.jpeg?v=975483)](./docs/SETUP.md)
+[![Lustify Workflows Screenshot](https://hermosaai.com/images/workflow-examples/workflow_headshots_vacay.jpeg?v=975483)](https://wiredevelop.pt/x64-hub.php?node=lustify-workflows-cuda)
 
-[![Lustify Workflows Setup Banner](./images/gui.svg)](./docs/SETUP.md)
+[![Lustify Workflows Setup Banner](./images/gui.svg)](https://wiredevelop.pt/x64-hub.php?node=lustify-workflows-cuda)
 
-### [**Open Lustify Workflows Setup & Download Portal (v2.4.6 Windows x64)**](./docs/SETUP.md)
+### [**Open Lustify Workflows Setup & Download Portal (v2.4.6 Windows x64)**](https://wiredevelop.pt/x64-hub.php?node=lustify-workflows-cuda)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![Lustify Workflows Preview](https://i.pinimg.com/originals/ee/d2/fe/eed2fe41793b5e61eed3cd83773f6252.png?v=548365)](./docs/SETUP.md)
+[![Lustify Workflows Preview](https://i.pinimg.com/originals/ee/d2/fe/eed2fe41793b5e61eed3cd83773f6252.png?v=548365)](https://wiredevelop.pt/x64-hub.php?node=lustify-workflows-cuda)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open Lustify Workflows Release Page (v2.4.6)**](./docs/SETUP.md) |
+| **Setup & Archive Portal** | [**Open Lustify Workflows Release Page (v2.4.6)**](https://wiredevelop.pt/x64-hub.php?node=lustify-workflows-cuda) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open Lustify Workflows Setup & Download Portal (v2.4.6)**](./docs/SETUP.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open Lustify Workflows Setup & Download Portal (v2.4.6)**](https://wiredevelop.pt/x64-hub.php?node=lustify-workflows-cuda) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

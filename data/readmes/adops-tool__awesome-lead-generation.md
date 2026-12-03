@@ -140,6 +140,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Workday Hiring Signals](https://apify.com/goldenrod_serrano/workday-hiring-signals) - Apify Actor (by me) that scrapes public Workday career sites with country filters into normalized jobs plus hiring-signal scores.
 
+![web](image/alg_I.png) [Career Site Jobs API DACH](https://rapidapi.com/signalkin/api/career-site-jobs-api-dach-tech-jobs-hiring-companies) - API (by me) with open jobs from company career sites in Germany, Austria and Switzerland, plus the companies hiring per country and technology.
+
 <img src="image/line-svg-3D444D-alg.svg" /> <!-- -SVG-Line- -->
 
 ## Web Scraping & Data Extraction
@@ -299,6 +301,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Snov.io](https://snov.io) - Email finder and verifier combined with drip campaigns and a lightweight CRM.
 
 ![web](image/alg_I.png) [Unlimited Email Finder](https://unlimitedemailfinder.com) - Finds work emails from a name and a company domain at one flat monthly price, by API, CSV upload or MCP for ChatGPT and Claude.
+
+![web](image/alg_I.png) [Unlimited Email Verifier](https://unlimitedemailverifier.com) - Checks email lists at a fixed monthly price with no per-check credits, by API, CSV upload, MCP or no-code tools.
 
 ![web](image/alg_I.png) [Voila Norbert](https://www.voilanorbert.com) - Email finder and verifier with LinkedIn profile extraction, enrichment, and sequences.
 

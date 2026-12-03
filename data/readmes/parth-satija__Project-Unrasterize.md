@@ -10,9 +10,11 @@ pose). Everything they produce is a **G-buffer** for a new camera: `rgb`, world-
 > The other two architectures are warp-based models that sit on the same data pipeline. They are the baselines and stepping
 > stones that tell us how much the signature model has to learn on its own.
 >
-> **Work in progress:** the signature model's **training and its inference side are both still in development**. It has no
-> trained checkpoint in this repository yet and no Rust/TensorRT runtime (sections 5.3, 6, 6.6). Its architecture, losses and
-> PyTorch scripts are documented as they exist today. Only its parameter count and benchmark timings are reported (12.5).
+> **Work in progress:** the signature model's **training is still in development** and its inference side is only partly done: a decode-only Rust/TensorRT path now exists (6.6), without scene mode. Checkpoints exist but validate poorly so far (best `psnr_fg` 14.19 dB for `s_s70k_a60_r1`, against 26.49 dB for Model 1; 12.2).
+> Its architecture, losses and PyTorch scripts are documented as they exist today (sections 5.3, 6). Only its parameter count, benchmark timings
+> and that one stored validation figure are reported (12.2, 12.5).
+>
+> **Engineering direction: refinement stages M4 and M5** (section 6b), planned next to the signature model. Where Model 3 asks *whether a 512-number code can replace the source views*, M4 and M5 ask *how to make the proven warp-based Model 1 look sharp and detailed at screen sizes above its 256 px cap*, as cheaply as the scene renderer allows. **Design only: nothing in 6b is implemented, trained or measured yet.**
 
 
 ## Project status
@@ -22,13 +24,105 @@ pose). Everything they produce is a **G-buffer** for a new camera: `rgb`, world-
 | Data generation, calibration, `.gzc` cache, the three loading modes | Functional; under continued refinement |
 | Model 1 (Impostor): training, validation, ONNX/TensorRT export, Rust runtime | Functional (checkpoint `s50k_a60_r2`); evaluation and tuning ongoing |
 | Model 2 (Texture + Geometry): training, export, Rust runtime | Trained and exported (checkpoint `u_s50k_a60_r1`); evaluation, runtime benchmark and parity check **work in progress** |
-| **Model 3 (Signature, primary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation, diagnostics and the inference side are in development |
+| **Model 3 (Signature, primary research direction)** | **Work in progress**: architecture and scripts implemented; training, evaluation and diagnostics are in development; decode-only Rust/TensorRT runtime implemented (orbit viewer; no scene mode, parity and timings WIP) |
 | Dedicated benchmark section (multi-seed, three-model comparison, generalisation gap) | **Work in progress** (12.8) |
 | Scene mode: render-on-demand, sprite cache, pass budget, per-object LOD (9.3.1) | Implemented; not yet benchmarked (12.6) |
 | Scene mode: DLSS Super Resolution (`sr_plan.rs`, `dlss/`) | **Work in progress**: planning logic and Streamline backend exist, not wired into scene mode, disabled by default (9.3.1) |
+| **M4: edge refiner (engineering direction)** | **Planned, design only** (6b.4): nothing implemented. Edges up to 256 px need no new data; edges above 256 px need 1024 px mask and depth renders |
+| **M5: RGB detail refiner (engineering direction)** | **Planned, design only** (6b.5): nothing implemented. Needs 1024 px re-renders of the assets and a detail-band cache |
 | Figures | **Work in progress** |
 
 Section 12 holds the results available today: the two current checkpoints and the benchmark timings of all three architectures. This is an active research project: **no component is considered final**, and work to improve the data pipeline, all three models, the inference engine and the GUI is ongoing. Everything not yet measured is marked **WIP**. The full list is in 13.
+
+---
+
+## Positioning: how this differs from NeRF and 3D Gaussian Splatting
+
+This section states what the three models here are, what they are not, and where they stand against NeRF and 3D Gaussian Splatting (3DGS). It is deliberately conservative: **nothing in this repository has been benchmarked against NeRF or 3DGS**, so every statement about those methods below comes from the public literature and general knowledge, not from our own runs. Statements about our models come from sections 5, 6 and 12 and are marked WIP where not measured.
+
+### The one-paragraph version
+
+NeRF and 3DGS **fit one scene at a time**: given posed photos, they optimise a representation (an MLP / feature grid, or millions of Gaussians) that reproduces that scene, and the result is a scene-specific model. This project trains **one network that is shared by all assets**, then renders a *new* asset without any per-asset optimisation. Models 1 and 2 do this by warping nearby source views using their depth and having a small network blend them (view interpolation with explicit geometry). Model 3 tries to go further and replace the sources with a 512-number code. That makes our problem **different, and in one respect easier, than what NeRF/3DGS solve**: Models 1 and 2 are given ground-truth depth and normals for their source views, which NeRF/3DGS must recover from RGB alone.
+
+### What each approach takes in, stores and produces
+
+| | NeRF (vanilla and fast variants) | 3D Gaussian Splatting | Model 1 / 2 (warp-based) | Model 3 (signature, WIP) |
+|---|---|---|---|---|
+| What is learned | one scene per optimisation run | one scene per optimisation run | one network for all assets | one network for all assets |
+| Training input | posed RGB images of the scene (geometry is recovered) | posed RGB images, usually plus an SfM point cloud | multi-view renders **with** depth, normals, mask and pose (from Blender) | the same data |
+| Input at render time | the trained scene model | the trained Gaussians | K source views (rgb, normals, depth) of the asset + target camera | a 512-d asset code + a 16-d viewpoint |
+| Per-asset storage | network / grid weights (from about a megabyte to tens of MB) | typically tens to hundreds of MB per scene | the source views: about 88 MiB uncompressed for a 118-view asset at 256 px (4.8); compressed size in the `.gzc` cache is WIP | 512 numbers (2 KiB in fp32), **if it works** |
+| Cost to add a new asset | minutes to hours of optimisation | minutes of optimisation | **no training**; needs a Blender render pass + calibration (3.4) | **no training**; needs one encoder pass (`--mode bake`) |
+| Output | RGB (and depth), appearance baked with the capture lighting | RGB (and depth), appearance baked with the capture lighting | **G-buffer**: rgb, world normal, alpha, depth | the same G-buffer |
+| Scene scope | whole scenes, including unbounded real captures | whole scenes, including unbounded real captures | **single objects**, camera at about 2.5 R (runtime range 1.6 to 4 R) | single objects, fixed 2.5 R |
+| Rendering primitive | volume rendering (ray marching) | depth-sorted rasterisation of Gaussians | CUDA warp + a small U-Net (TensorRT) producing a 2D sprite | a decoder producing a 2D sprite |
+
+### Where our approach differs in kind
+
+1. **Amortised versus per-scene.** The defining difference. NeRF/3DGS pay an optimisation cost for every scene and get very high fidelity on that scene. We pay one training cost (about 42.5 minutes for the Model 1 run, 12.5) and then pay nothing per asset. The price is that quality on an unseen asset is bounded by what a small shared network can do.
+2. **We are given geometry.** The data pipeline produces exact depth, normals and masks (4.1). Models 1 and 2 use them at runtime. This is a real advantage in difficulty and the reason they can be so small (0.42 M and 0.92 M parameters). NeRF/3DGS need only RGB and poses. A fair statement is *"image-based rendering with learned blending on synthetic data with perfect geometry"*, not *"a mesh-free NeRF replacement"*. The opening description ("without a mesh, a texture or a rasterizer") is accurate in that no mesh or texture is stored or rasterised, but Models 1 and 2 still depend on depth maps, which are geometry.
+3. **G-buffer output instead of baked radiance.** We output normals, alpha and depth, so the engine can light the object itself (scene mode shades with the predicted normals, 9.3). Our renders use bright, shadow-free lighting (4.1), so there is no baked-in shadow to fight. Vanilla NeRF/3DGS bake the capture lighting into view-dependent colour; relightable variants exist but are separate research lines and are not what is being compared here.
+4. **Object sprites, not scene reconstruction.** Our output is a 2D sprite per object, composited by depth. This is cheap and fits a conventional scene (and LOD, 10.7), but it is a billboard approximation for far objects, has no shadows, and cannot reproduce parallax inside a sprite that the cached view does not contain (9.3). NeRF/3DGS render a true 3D representation from any camera inside their capture region.
+5. **Both families are static.** None of the three models, nor vanilla NeRF/3DGS, handles animation or deformation.
+
+### Speed and quality: what can and cannot be said
+
+* **Speed (measured, Model 1 only).** The TensorRT engine runs the Impostor model at **2.25 ms GPU / 404 fps wall at 256 px** on an RTX 5070 Laptop GPU (12.6), with the network being 95% of the frame. 3DGS is known for real-time rendering of full scenes at high resolution on desktop GPUs, so the two are in the same general territory, but **the workloads differ** (a 256 px object sprite versus a full-frame scene), so we do not claim to be faster or slower. Vanilla NeRF is far slower to render; fast variants (hash grids and similar) close much of that gap.
+* **Quality (not comparable).** Our headline number is **26.03 dB foreground PSNR on three held-out assets at 256 px** for Model 1 (12.2), against a 21.95 dB non-learned warp-blend baseline. NeRF/3DGS papers report PSNR on their own benchmark scenes (on the order of 30+ dB for synthetic object scenes and the high 20s for real unbounded scenes, per the original papers, not re-measured here). Those numbers are **per-scene fits evaluated on held-out views of the same scene**, at different resolutions and with different masking. Ours measure **generalisation to assets never seen in training**, foreground only. The two kinds of number must not be compared directly, and we make no claim of matching NeRF/3DGS fidelity.
+* **Closest relatives.** Models 1 and 2 are in the spirit of learned image-based rendering (IBRNet-style blending of warped neighbours) rather than NeRF/3DGS. Model 3 is in the spirit of feed-forward / amortised 3D approaches that map a few images to a representation in one pass, at a much smaller scale than the published ones. A proper literature comparison against those methods is not done.
+
+### The three models side by side
+
+Parameter counts, speeds and PSNR values are the ones reported in sections 5 and 12. "WIP" means not measured yet.
+
+| | Model 1: Impostor | Model 2: Texture + Geometry | Model 3: Signature (WIP) |
+|---|---|---|---|
+| Idea | warp neighbouring views with their depth, learn the blend and the hole fill | same warp, plus an asset code and separate texture / geometry decoders | encode the asset into one 512-d code, decode any view from code + camera |
+| Parameters | 0.42 M | 0.92 M | 49.77 M |
+| Needs source views at runtime | yes | yes | no (code only) |
+| Needs ground-truth depth at runtime | yes (warp) | yes (warp) | no |
+| Held-out `psnr_fg` | 26.03 dB at step 50,000 (best seen 26.49) | 25.56 dB best seen; step-50,000 value WIP | 14.19 dB best seen (`s_s70k_a60_r1`, step 70,000) |
+| GPU time at 256 px (TensorRT) | 2.25 ms | WIP | WIP (engine built) |
+| Training step (bench) | 54 ms | 74 ms | 63 ms |
+| Runtime / multires / LOD | yes / yes / yes | exportable (`texgeo`) / yes / yes | decode-only engine, no scene mode / no / no |
+
+### Advantages and disadvantages of each approach
+
+**Model 1: Impostor (the strongest measured result today)**
+
+| Advantages | Disadvantages |
+|---|---|
+| Smallest and fastest: 0.42 M parameters, 2.25 ms GPU per 256 px frame in TensorRT, which makes many-object scenes plausible | Quality is capped by the warp: depth errors, occlusions and holes in the source views flow straight into the output (the hole slot only paints what no source sees) |
+| Beats the non-learned warp blend by +4.09 dB `psnr_fg` on held-out assets, so the learning adds measurable value over plain reprojection | Needs the source views, depth and normals of every asset in VRAM at run time (about 88 MiB uncompressed per 118-view asset at 256 px, 4.8), so per-asset storage is large |
+| No per-asset training; new assets only need renders and calibration | Needs dense, calibrated multi-view data with ground-truth depth (Blender), which real photographs do not provide |
+| Multires and dynamic-resolution engine give per-object LOD (10.7) | Fixed camera distance in training (2.5 R); no learned asset prior to fall back on when sources are poor |
+| Cheapest to train (about 42.5 minutes for 50,000 steps in the real run) | Evidence is one seed and three held-out assets, so the 26 dB figure is noisy (6.4) |
+
+**Model 2: Texture + Geometry**
+
+| Advantages | Disadvantages |
+|---|---|
+| Splits appearance (texture decoder: rgb, alpha) from shape (geometry decoder: normal, depth), which is cleaner for relighting and for diagnosing which part fails | Not shown to beat Model 1 so far: its best validation `psnr_fg` (25.56 dB) is below Model 1's best (26.49 dB), with a single seed and three assets, so this is weak evidence either way |
+| Asset-level and view-level conditioning (signature + Fourier view embedding, FiLM at every stage) is a stepping stone towards Model 3 | About 2.2x the parameters and a slower training step (74 ms vs 54 ms) for no demonstrated quality gain yet |
+| Same runtime path as Model 1 (exportable as `texgeo`) | Its "signature" is only a conditioning vector on top of the full warp, so it carries none of Model 3's storage or generalisation benefits |
+| | Final-step validation, runtime benchmark and parity check are all WIP (12.2, 12.6) |
+
+**Model 3: Signature (primary research direction, work in progress)**
+
+| Advantages (by design, **not yet demonstrated**) | Disadvantages and open risks |
+|---|---|
+| Asset storage would be about 2 KiB (512 numbers) instead of tens of MB of source views | Checkpoints exist but validate far below Model 1 and below the warp-blend baseline (best `psnr_fg` 14.19 dB vs 26.49 dB and 21.95 dB), with no diagnostics yet (12.2, 12.4); the runtime is decode-only with no scene mode (6.6) |
+| Decode cost would not depend on geometric complexity, and no depth or source images are needed at run time | 49.77 M parameters trained on only 57 assets: whether a 512-d code generalises to unseen assets rather than memorising training ones is **the open question** (6.4); the first stored validation figure (12.2) is poor, which fits a generalisation problem but has not been diagnosed |
+| Encode once, decode per view (`encode` / `decode` split, `--mode bake`) | A fixed-size code will probably lose fine texture and thin geometry compared with the warp models, which copy detail directly from the source pixels (a hypothesis, not a measurement) |
+| Closest in spirit to amortised / feed-forward 3D methods, so it is the route to a compact neural asset format | Fixed output resolution (64 px decoders + upscaler, no multires), low-resolution normals and alpha, no distance in the viewpoint vector (6.4) |
+| | Train / bake mismatch: the signature averages 3 bracketing views in training but all views when baked |
+
+### What we do not claim
+
+* We do not claim to match or beat NeRF or 3DGS in visual quality, in speed, or in generality. Those methods reconstruct real, unbounded scenes from photographs; ours render single synthetic objects from a calibrated Blender dataset.
+* We do not claim Model 2 improves on Model 1, or that Model 3 works. The first is unmeasured beyond one seed, the second validates far below Model 1 so far (12.2).
+* We do not claim the Model 1 PSNR is comparable with published NeRF/3DGS numbers (different task, resolution, masking and evaluation).
+* A direct comparison would need a shared protocol: the same objects and held-out views, NeRF and 3DGS fitted per asset on the same RGB renders, and PSNR / SSIM / LPIPS plus render time and per-asset storage reported for all of them. That is part of the planned benchmark section (12.8) and is not done.
 
 ---
 
@@ -40,6 +134,7 @@ Section 12 holds the results available today: the two current checkpoints and th
 4. [The data pipeline](#4-the-data-pipeline)
 5. [The three model architectures](#5-the-three-model-architectures)
 6. [Primary research direction: the asset signature](#6-primary-research-direction-the-asset-signature)
+6b. [Engineering direction: refinement stages M4 and M5](#6b-engineering-direction-refinement-stages-m4-and-m5)
 7. [Setup](#7-setup)
 8. [Training workflows (end to end)](#8-training-workflows-end-to-end)
 9. [The Rust GUI](#9-the-rust-gui)
@@ -55,6 +150,8 @@ Section 12 holds the results available today: the two current checkpoints and th
 | You want to... | Read |
 |---|---|
 | Understand the idea and the three models | sections 1, 3, 5, 6 |
+| See how Model 1 is meant to reach sharp, high-resolution objects in scene mode (planned) | section 6b |
+| See how this differs from NeRF / 3D Gaussian Splatting, with pros and cons of each model | [Positioning](#positioning-how-this-differs-from-nerf-and-3d-gaussian-splatting) |
 | Train a model | sections 7, 8, 4.5, 5.6 |
 | Add new assets / understand the data | sections 3, 4 |
 | Run a trained model live (GUI) | sections 7.4, 9 |
@@ -141,6 +238,7 @@ environments, not Windows ones.
 |---|---|---|---|---|
 | `models/s50k_a60_r2.pt` | Model 1, `ImpostorNet` | yes (`64,96,128,192,256`, `p_loose 0.3`) | 50,000 | 26.49 dB |
 | `models/u_s50k_a60_r1.pt` | Model 2, `TextureGeometryNet` (`signature_dim 512`, `cond_dim 128`, `view_freqs 4`) | yes (same set) | 50,000 | 25.56 dB |
+| `models/s_s70k_a60_r1.pt` | Model 3, `Compositor` (`signature_dim 512`, `low_res 64`, 256 px output) | no | 70,000 | 14.19 dB (from the engine metadata) |
 
 Both were trained with the same data and settings (seed 0, K = 3, 256 px, batch 8, `--data_mode gpuzstd`, `--compile`, no CUDA graph; full list in 12.1) and **both wrote to the same `--out_dir`, `runs/t1_s50k_a60`**.
 That folder therefore holds the shared calibration cache, and the second run's `samples/` montages overwrote the first run's (see 12.7).
@@ -153,7 +251,7 @@ That folder therefore holds the shared calibration cache, and the second run's `
 | `a60` | total asset count, train + validation (62 folders minus the 2 flagged ones = 60 usable) |
 | `r1`, `r2` | revision: the first, second, ... iteration of that configuration |
 
-**The signature model (Model 3) has no checkpoint yet** and its inference side is work in progress (6.6).
+**The signature model (Model 3) now has checkpoints**; the one with a built engine is `models/s_s70k_a60_r1.pt` (70,000 steps, best validation `psnr_fg` 14.19 dB, the weakest of the three). Its runtime path is decode-only (6.6).
 
 ---
 
@@ -438,7 +536,7 @@ design round; `bench_gpu_decode.py` is the feasibility test of "keep the compres
 | Output depth | warp depth + small residual | warp depth + small residual | decoded |
 | Parameters (default flags; printed by `--mode bench`) | 0.42 M | 0.92 M | 49.77 M |
 | Multires / tight crop | yes | yes | no (fixed output resolution) |
-| Exportable to the Rust/TensorRT runtime | yes (`impostor`) | yes (`texgeo`) | **no (not yet)** |
+| Exportable to the Rust/TensorRT runtime | yes (`impostor`) | yes (`texgeo`) | yes (`signature`, decode half only; no scene mode) |
 | Role | strong geometry-guided baseline | warp baseline plus a signature-conditioned decoder split | **the research direction (work in progress)** |
 
 The repository is organised as an ablation ladder: *non-learned warp blend* (reported as a baseline in every validation) -> **Model 1** (learned blending) -> **Model 2** (adds an asset code and separate
@@ -501,7 +599,7 @@ modulation on top of the warp. That is why it is a warp model, and why the **sig
 
 ### 5.3 Model 3 (primary): the signature `Compositor`
 
-> **Work in progress.** The architecture and scripts below are implemented and pass their selftest design, but the model is still being trained and evaluated, and its inference path (baked signatures, runtime export) is not finished.
+> **Work in progress.** The architecture and scripts below are implemented and pass their selftest design, but the model is still being trained and evaluated. Its decode-only runtime path (baked signatures, ONNX/TensorRT export) exists (6.6); scene mode and the parity and timing checks are not done.
 
 *"Compress the asset into a fixed-size code with an encoder, then decode any view from the code and the target camera alone."*
 
@@ -646,7 +744,7 @@ Model 3 keeps those fixes. `runs/poc/` and `poc_signature.pt` come from it.
 
 ## 6. Primary research direction: the asset signature
 
-> **Work in progress.** Training and inference for this model are under development. This section describes the design and the plan, not results.
+> **Work in progress.** Training is under development and the runtime path is decode-only (6.6). This section describes the design and the plan, not results.
 
 ### 6.1 The idea
 
@@ -695,11 +793,106 @@ For the same split and seed, report for each model: `val_psnr_fg`, `val_psnr`, `
 * Per-asset overfit as an upper bound: train Model 3 on one asset (or a few) and see what the architecture can reach when memorisation is allowed.
 * Multi-seed runs of all three models on the same splits so differences are larger than seed noise.
 
-### 6.6 Runtime path for the signature model (roadmap, **work in progress, not implemented**)
+### 6.6 Runtime path for the signature model (implemented, decode only; no scene mode)
 
-The Rust runtime consumes warp tensors (`feats, glob, vv, wrgb, wnrm`) and `tools/archs.py` recognises only `impostor` and `texgeo`. The signature model has a different, much simpler I/O contract
-(decode: `signature [1,512]` + `view [1,16]` -> `rgb, nrm, alpha_logit, depth`), so supporting it means adding a third architecture to `archs.py` / `export_onnx.py`, a second engine kind in `pipeline.rs` (no warp stage;
-the GPU computes the 16-d viewpoint vector and runs only `decode`), and reading `asset_signatures.pt`. The encoder could stay in PyTorch (it runs once per asset). Until then, evaluate and inspect Model 3 through the PyTorch scripts.
+The Rust runtime has a third architecture, `signature`, that runs only the **decode** half of `Compositor`. The encoder stays in PyTorch and runs once per asset (`--mode bake`). The engine's I/O contract is much simpler than the warp models': `signature [1,D]` + `view [1,16]` -> `rgb, nrm, alpha_logit, depth`, with no warp stage. Details: `impostor_trt/SIGNATURE_MODEL.md`. What exists:
+* `tools/archs.py` recognises the checkpoint from its weights alone (`detect_arch` returns `signature`) and `tools/export_onnx.py` exports the decoder to ONNX. The export also writes `<n>.meta.json` and `<n>.signatures.json` (one baked signature per asset). Signatures are looked up in `--signatures`, then `<ckpt>.signatures.json`, then `asset_signatures.pt`; a file baked at a different training step than the checkpoint is rejected, and if none fits the export bakes them itself (needs the renders; slow once). Raw weights are refused because signatures are baked from the EMA weights.
+* `kernels.cu` has `k_view_vec`, which computes the 16-d viewpoint vector on the GPU. Per frame the pipeline runs only that kernel and the network; compose, the CUDA graph and the viewer are shared with the warp models.
+* The GUI detects the checkpoint as "Asset Signature" and builds and runs it like the others. A fp16 TensorRT engine (256 px, 78.5 MB, 29 s build) has been built from `models/s_s70k_a60_r1.pt`.
+
+**Limits** (from `SIGNATURE_MODEL.md`): scene mode is not available (refused in the UI; it would need a per-object signature binding and a sprite camera pinned to the model's fixed 2.5 R, which was not validated). The view vector uses the camera direction only, so dolly distance has no effect. Fixed resolution, no multires or dynamic shapes, and K is meaningless. Only baked assets are reachable, and "hold out" cannot apply because the baked signature averages all views of the asset, including the one shown. **Not yet done:** a `check` parity run against PyTorch for this model and runtime timings (12.6).
+
+---
+
+## 6b. Engineering direction: refinement stages (M4 and M5)
+
+> **Design only.** Nothing in this section is implemented, trained or measured. Every cost figure is an estimate from numbers elsewhere in this README and is marked as such. The names M4 and M5 continue the numbering of the models but these are **not** view-synthesis models: they refine the output of Model 1 and cannot render an object by themselves.
+
+### 6b.1 Why this exists
+
+Model 1 renders a sprite at up to 256 px, the resolution of its source views. When an object needs more screen pixels than that, scene mode magnifies the sprite with plain bilinear filtering (9.3.1), and nearby objects look soft. The DLSS path (`sr_plan.rs`) was started to cover this case but only upscales what Model 1 drew and is not wired in. M4 and M5 are the project-native answer: **keep Model 1 as the renderer and add cheap, deferrable passes that sharpen it.**
+
+| | Research direction: Model 3 (signature) | Engineering direction: M4 + M5 (refinement) |
+|---|---|---|
+| Question | can one 512-number code replace the source views? | how does the working warp model reach crisp, detailed objects at screen sizes above 256 px? |
+| Builds on | the shared data pipeline, no warp | Model 1 and the scene renderer (sprite cache, pass budget, LOD) |
+| Status | training in progress, validates below the baselines (12.2) | design only |
+| Risk | the idea may not generalise (6.4) | cost and temporal stability (6b.7), not whether the idea works |
+| Model 1 changes | none | none (Model 1 stays the first pass, unchanged) |
+
+The two directions are independent. M4 only needs an output G-buffer, so it could also follow Model 3 later; M5 needs source views and therefore only applies to warp-based models (1 and 2).
+
+### 6b.2 The pipeline and its priority order
+
+```
+Model 1  (always first)   render the sprite at the LOD resolution, up to the 256 px cap           [exists]
+M4       (after all M1)   crisp edges: refine alpha and depth at the sprite's resolution           [planned]
+M5       (after M4)       add real RGB detail in stages: 256 -> 512, then 512 -> 1024              [planned]
+```
+
+* Priority is strict by class: every Model 1 pass the frame needs is issued before any M4 pass, and every M4 pass before any M5 pass. **Within a class, objects are ordered by distance and screen size**, using the ranking and the pass budget that scene mode already has (9.3.1).
+* An object only goes as far down the chain as it needs. An object that fits in 256 px or less gets Model 1 (plus M4). An object that needs 400 px gets M5 stage 1 (to 512) and stops. Only objects that need more than 512 px get stage 2.
+* Under load, Model 1 keeps drawing every object and detail arrives late, which is how scene mode already degrades.
+* M5 takes **Model 1's output** as its input, not M4's, so the two can be trained independently. M4's result is the fallback for objects that receive no M5 budget.
+
+### 6b.3 What stays untouched
+
+The warp, the network, the export path and the orbit viewer's CUDA graph are unchanged. M4 and M5 are new passes in scene mode only. The sprite slot already stores rgb 3 + normal 3 + alpha 1 + depth 1 (fp16, 9.3.1), which is the layout the refiners need.
+
+### 6b.4 M4: the edge refiner
+
+*"Make silhouettes and depth discontinuities crisp, cheaply, at the resolution Model 1 drew."*
+
+* **Input:** Model 1's alpha, depth and normals at the object's LOD resolution. **Output:** refined alpha and depth (rgb and normals are left alone).
+* **Resolution-agnostic:** fully convolutional, trained on crops from 64 to 256 px so it works at any LOD step. Far objects are the main users, which is why its priority follows distance.
+* **Targets:** alpha and depth ground truth only. For edges at or below 256 px the existing 256 px data is enough: Blender's alpha is already anti-aliased at 256 and box-downsampling it covers the lower LODs. For **edges above 256 px** (a sprite magnified beyond the cap) the 1024 px renders are needed, box-downsampled to the working resolution (mask as 8-bit coverage, depth as fp16 without averaging across the `1e10` background, about 3 MiB raw per view). The views must share poses and calibrated `R` with the 256 px sources Model 1 runs on. M4 is local and patch-based, so a few tens of views per asset should be enough (estimate).
+* **Start without learning.** A non-learned baseline (a steeper alpha sigmoid plus a depth- and normal-guided filter at composite time) may already be enough and costs almost nothing. The learned M4 has to beat it.
+* **Kept separate from Model 1 on purpose.** Fusing M4 into Model 1's ONNX graph is possible without retraining Model 1, but then it runs on every Model 1 pass and cannot be deferred, which breaks the priority rule above.
+
+### 6b.5 M5: the RGB detail refiner
+
+*"Add the detail Model 1 cannot see, using real high-resolution sources, without redrawing the object."*
+
+M5 is deliberately **not a high-resolution Model 1**. It never re-renders geometry or colour from scratch; it adds a detail layer on top of what Model 1 already drew.
+
+* **RGB only.** Alpha, normals and depth stay with Model 1 and M4. The result is `up(M1 rgb) + detail`.
+* **Detail comes from real sources.** The 1024 px source views are stored as a Laplacian pyramid. Stage 1 adds the 256-to-512 band and stage 2 the 512-to-1024 band. An output pixel is found by backward sampling the bands of the 3 bracketing source views through Model 1's depth, i.e. only the backward-sample half of the existing warp (no forward splat, no hole closing).
+* **The network predicts gates, not pixels:** which source's band to trust (visibility, the angle between normal and view, depth discontinuities), how much detail to apply, and optionally a small sub-pixel offset that corrects depth misalignment. The sampling and blending run in a CUDA kernel, so the network can run at the stage's working resolution while the output is larger.
+* **Hard consistency.** The detail is projected to have no low frequencies, `d' = d - up(down(d))`, so downsampling the output reproduces Model 1's rgb exactly. M5 cannot recolour the object, and a finished stage cannot visibly change what Model 1 drew.
+* **Zero-initialised heads**, like Model 1: at step 0 the output is the plain detail transfer. M5 can only improve on it.
+* **Skip flat regions.** Per-tile band energy is precomputed per source; tiles with no detail get no work.
+
+**Depth precision is the limiting factor** (back-of-envelope, not measured). One pixel at 1024 px spans about 0.0025 R (the full frame covers about 2.6 R at the 2.5 R camera distance). Model 1's held-out depth error is 0.0087 R (12.2). Detail will therefore mostly land in the right place, but not always, and it is most at risk at silhouettes and depth discontinuities, where M4's crisp alpha and depth are needed and where M5 should mask itself out.
+
+### 6b.6 Data
+
+* **1024 px re-renders** of the assets, through `blender_render_asset.py --resolution 1024`. Today all 61 assets in `assets2/` are 256 px, and only 30 GLBs remain in `glbs/` (the curator discards meshes after rendering), so the first training set is limited to whatever meshes are available.
+* **Mip chain** per view: 1024, 512, 256. Colour is box-filtered, normals are re-normalised, depth must not be averaged across the `1e10` background, and the mask comes from coverage.
+* **Stored as bands**, not full views. M5 needs only a signed rgb detail band per view, about 3 MiB raw per 1024 view (instead of the 12 MiB a full 1024 view takes at the 12 bytes per pixel of 4.5), and bands are sparse, so zstd should shrink them well. Visibility uses the 256 px depth that Model 1 already holds.
+* **Random access.** The `.gzc` container already stores every (view, plane) as an independent zstd frame with an offset table (4.6), so a near object can fetch only its 3 bracketing views asynchronously. A stage waits for its views instead of stalling the frame.
+* **Calibration** has to be re-run on the new renders so that `R` matches (3.4, 4.7).
+* **Training pairs:** Model 1's leave-one-out output (the same task as validation) as input, the high-pass of the 1024 ground truth as target. M5 is therefore trained on Model 1's real errors, not on idealised inputs.
+
+### 6b.7 Scene-mode integration and risks
+
+* **Where it plugs in:** the pass ranking and budget in `scene.rs::build_frame`, the pass cost (`pass_weight`) and the sprite slots in `pipeline/scene_gpu.rs`, and the planning logic in `sr_plan.rs` (replacing its DLSS runner). The README describes these; the code has not been changed.
+* **Memory:** a 1024 px sprite slot is 16 MiB. Only the few nearest objects need one (the DLSS planner already caps this at 4), so a handful of refined slots is on the order of 100 MiB.
+* **Compute (estimate, to be benchmarked):** Model 1 takes 2.25 ms at 256 px (12.6). A network of similar size run directly at 1024 px would cost roughly 16 times that. Running the network at the stage's working resolution, skipping flat tiles and spreading stages over frames are the mitigations.
+* **Shimmer and popping.** When Model 1 re-renders a sprite (the camera moved beyond the 0.5 degree reuse tolerance), the refined detail is thrown away and recomputed, and a completed stage can pop in. Detail transferred from real sources is much more view-consistent than invented texture, so this is milder than for a generative upscaler, but it needs a looser reuse tolerance for refined sprites or a re-projection of the previous result, and probably a cross-fade.
+* **What M4 and M5 cannot fix:** Model 1's holes, ghosting and depth errors. An artifact that is sharpened is still an artifact, and Model 1's quality is still evidenced by one seed and three held-out assets (12.2).
+* **Lighting.** Normals stay at Model 1's resolution, so fine surface detail does not reach the lighting. A normal band could be added later in the same way.
+* **Colour assumptions.** Detail transfer assumes colour is mostly view-independent, which fits the shadow-free renders (4.1) but not strong speculars.
+* **Storage.** High-resolution bands add per-asset storage, which cuts against the compact-asset goal of the signature direction (6.1).
+
+### 6b.8 Evaluation and order of work
+
+Baselines every stage has to beat, measured on the held-out assets at the target resolution: **(a)** plain bilinear magnification (what scene mode does today), **(b)** Model 1 plus the non-learned edge filter, **(c)** non-learned detail transfer (average the sampled bands, no network), **(d)** for the "not just a high-resolution Model 1" claim, a Model 1 run natively at 1024 px from 1024 px sources, compared on quality and cost. Metrics: `psnr_fg` and LPIPS at 1024, alpha IoU and boundary accuracy, stability when orbiting, GPU ms per pass, VRAM. A selftest in the style of 5.8: with the target view's own bands and perfect depth the stages must reproduce the ground truth, and the downsampled output must equal Model 1's rgb.
+
+1. Benchmark Model 1 scene mode as it is (12.6 is WIP), so the new passes are not tuned on unknown numbers.
+2. Re-render a few assets at 1024 px and prototype the non-learned detail transfer: this measures how much of the gain misalignment costs before any training.
+3. Add the non-learned M4 baseline and the three-class pass scheduler with stub passes.
+4. Train and export M5 stage 1, then stage 2; then the learned M4 if the baseline is not enough. Add the new architectures to `tools/archs.py` and `tools/export_onnx.py` (dynamic shapes) and a runner in the Rust engine.
+5. Benchmark each addition against baseline (a).
 
 ---
 
@@ -889,278 +1082,4 @@ A scene frame has a fixed cost (sky, floor, light cubes, compositing, read-back)
 | **Sprite cache** (re-use) | An object's network output (fp16 rgb, normal, alpha, depth) stays in a GPU **sprite slot**. The sprite camera sits at the player's eye, so turning the head, changing lights, fog, ambient or the crosshair highlight never changes what the network would produce: those frames only composite. A cached sprite is re-used while all of these hold: same asset and placement, the same K source views selected, the virtual sprite camera moved by less than the **sprite reuse** tolerance (default 0.5 deg, relative to its distance), and the cached resolution is between 1x and 2x of what is needed now (more than 2x would alias without mip-maps). A re-used sprite is composited with the *current* camera, framed by its own crop and virtual distance, so walking toward a far object just rescales it (far objects use a virtual camera clamped to 1.6-4 R, so only a change of bearing makes them stale). Any change of model, K, resolution list or LOD quality invalidates every sprite (`cache_cfg`). The placement ghost has one fixed cache entry of its own, because it moves every frame | `scene.rs::SpriteCache`, `SpriteEntry::reusable` |
 | **Re-render priority and budget** | Walking moves many sprite cameras at once, and turning brings new objects into view; re-rendering them all in one frame is what makes movement stutter. Stale sprites are ranked: the placement ghost first, then objects with no sprite at all (largest on screen first), then stale ones by how far past the tolerance they are times their size on screen. Passes are taken from the top while they fit **both** the count limit (*re-render budget / frame*, default 8, 0 = no limit) and the cost limit (below); at least one pass always runs, so there is progress. The rest keep their slightly older sprite (composited with the current camera). A new object that gets no pass is not drawn until it does. While anything is deferred the frame is repeated even if the view stands still | `scene.rs::build_frame` (pass 2) |
 | **Frame-time governor** | Each pass has a relative cost `pass_weight(res) = 1 + (res / 64)^2` (a fixed launch part plus a part that grows with the pixels). `frame_ms_target` (default 25 ms, 0 = off) is a **ceiling, not a target**: the measured frame time (CPU work plus the wait for the GPU, smoothed, not vsync or UI) steers an adaptive weight budget `pass_budget_w` (start 16, range 2 to 600). When a frame runs over the ceiling the budget is cut in proportion to the overshoot (at most halved per frame); it only grows back, by about 5% per frame, while frames are under 70% of the ceiling and sprites are waiting. Short frames are never padded, so the frame rate is not pinned at 1000 / ceiling. The fixed per-frame cost cannot be cut this way; that is what the render scale is for | `scene.rs::adapt_pass_budget`, `pass_weight` |
-| **Visibility culling** | `object_view` skips an object that is beyond 120 m, entirely behind the eye, or whose screen rectangle is empty after clipping: **no warp and no network run**. The sprite window is clipped against the near plane before it is projected, so an object beside you whose window reaches behind the eye is culled instead of drawn full screen. An object that is big but mostly off screen still gets the resolution its full frame needs. Compositing (`k_sprite`) is launched only over the object's screen rectangle | `scene.rs::object_view` |
-| **Per-object LOD** | Each object picks the smallest resolution of the ladder that gives about one network pixel per screen pixel of its sprite frame (`pick_res`, scaled by *LOD quality*). The ladder of a dynamic engine is `32, 48, 64, 96, 128, 192, 256, 384, 512` limited to its range; for static engines it is the resolutions that have an engine. The warp's hole-closing iterations follow the crop and resolution of each object (2 to 12) | `scene.rs::pick_res`, `session.rs::scene_ladder` |
-| **Passes grouped by resolution** | The passes of a frame are sorted by resolution before they run, because on a dynamic engine every change of resolution re-binds all tensor shapes and costs more than a small pass. Compositing still goes far to near | `pipeline/scene_gpu.rs` |
-| **Sprite slots** | 256 slots (one per drawable object), allocated lazily, 16 bytes per pixel (rgb 3 + normal 3 + alpha 1 + depth 1, fp16). A slot starts at 128 x 128 pixels and, the first time an object needs more, jumps straight to the full source resolution, so a slot is re-allocated at most once instead of at every LOD step (an allocation synchronises the stream). A re-used sprite keeps its slot, a stale one overwrites its own, a new one takes a free slot or the least recently used slot whose owner is not drawn this frame | `scene_gpu.rs::sprite_ptrs`, `scene.rs::build_frame` (slots) |
-| **Resident assets without copies** | Up to 8 assets live in VRAM at once. Rendering an object only re-points the pipeline's cached device pointers at that asset's buffers (restored after the frame, so the orbit viewer's graph stays valid): no copies and no engine re-binding | `scene_gpu.rs::add_resident` |
-| **Warm-up** | On entering scene mode every resolution of the LOD ladder gets one eager pass, so the first frame that picks a size does not stall on TensorRT's lazy initialisation | `Pipeline::warm_resolutions` |
-| **Render scale and light limit** | The scene is rendered at *render scale* (default 0.6) of the window, at most 1920 x 1080, and upscaled by the GUI: the main knob for the fixed cost. Only the 8 nearest light blocks (of up to 64) shade a frame, plus the placement ghost | `gui/scene_ui.rs`, `settings.rs` |
-
-**One scene frame**
-
-```
-CPU  build_frame   cull + plan every object  ->  LOD resolution  ->  K source views
-                   ->  look up the sprite cache (re-usable? how stale?)  ->  pick the stale sprites that get a pass now
-                   ->  draw list far to near, one sprite slot per object
-GPU  upload the scene block + per-object parameters (pinned, double-buffered)
-     k_scene_base                                              sky, floor, light cubes, z
-     for each object that needs a pass, sorted by resolution:  warp kernels + TensorRT, then k_copy_u16 x4 into its sprite slot
-     for each object, far to near:                              k_sprite  (fresh or cached sprite, current camera)
-     k_scene_present  ->  pinned read-back; the window shows frame N-1
-CPU  commit_sprites (what the GPU now holds)  ->  adapt_pass_budget (frame time)  ->  dirty = (deferred sprites remain)
-```
-
-**Scene knobs** (Scene panel). Only *render scale*, the scene file and `vsync` are saved in `impostor_gui.json`; the others are per session.
-
-| Control | Default | Range | Effect |
-|---|---|---|---|
-| Render scale | 0.6 | 0.25 to 1.0 | internal resolution as a fraction of the window |
-| Sprite reuse (deg) | 0.5 | 0 to 3 | how far a sprite camera may move before the object is re-rendered; 0 = only when exactly unchanged |
-| Max frame time (ms) | 25 | 0 to 100 | frame-time ceiling for the governor; 0 = off |
-| Re-render budget / frame | 8 | 0 to 64 | most network passes per frame; 0 = no limit. It applies together with the frame-time ceiling (the stricter one wins) |
-| Per-object resolution (LOD) | on | multires models only | on = each object picks its size; off = one resolution for all |
-| LOD quality | 1.0 | 0.5 to 2.0 | network pixels per screen pixel; lower = faster and softer |
-| Populate | 5 / 10 / 50 / 100 objects in 4-10 / 10-25 / 25-60 / 60-115 m, 6 assets | | scatters a reproducible (seeded) population to stress these paths |
-
-**Reading the HUD.** The overlay shows `N objects drawn [counts x resolution], R network passes (D deferred), work ms / max ms`. `R` close to `N` while you stand still means sprites are being re-rendered needlessly (raise *sprite reuse*); a `D` that stays above 0 means the budget or frame-time ceiling is what limits you.
-
-**Super resolution (work in progress, not active).** `sr_plan.rs` plans per-object NVIDIA DLSS Super Resolution: an object would use it only when its sprite needs more pixels than the top of the LOD ladder (render at the ladder cap, upscale up to 3x per axis), with hysteresis (enter above 1.15x, leave below 1.05x of the cap) and a budget of the 4 nearest objects. The planning logic is unit-tested, and a Streamline 2.14 backend (`--features dlss`, Windows + RTX, commands `dlss-info` and `dlss-selftest`) exists, but **neither is wired into scene mode yet** and `SrCfg` defaults to disabled. Scene mode currently magnifies a sprite beyond the cap with the plain bilinear sprite sampler.
-
-No scene-mode benchmark has been measured yet (12.6 is WIP): the optimisations above are described from the code, not from timings.
-
-### 9.4 Settings (`impostor_gui.json`)
-
-`python / use_wsl / wsl_distro / python_wsl` (how to start Python), `ckpt, weights (ema / raw), precision (fp16 / fp32), k (3 / 6)`, `opt_level` (TensorRT 0-5, default 5), `workspace_mb` (4096), `cache_dir, data_root, calib_dir, engines_dir`,
-`use_graph`, `smooth`, `auto_tile / tile`, `wanted_res`, `dynamic_res / dynamic_min`, `scene_scale` (internal render scale as a fraction of the window, default 0.6, at most 1920 x 1080), `scene_file`, `vsync` (off by default so the scene is not capped at the monitor refresh; takes effect on restart).
-Saved values override defaults key by key, so new settings appear with sensible defaults in old files.
-
-### 9.5 Source layout
-
-| File | Role |
-|---|---|
-| `main.rs` | clap CLI: `gui` (default), `build`, `run`, `bench`, `check`; loads engine metadata and wires up a `Pipeline` |
-| `gui.rs`, `gui/scene_ui.rs` | the egui application. The **GPU session lives on the UI thread** (CUDA context + CUDA graph); Python, TensorRT builds and file dialogs run on worker threads and report through channels |
-| `prep.rs` | everything between a checkpoint and an engine: running helper Python (native or WSL), the engine cache and its staleness stamps, the background export + build job with log / progress / cancel |
-| `settings.rs` | `Paths::detect()` (finds the crate by looking for `tools/export_onnx.py`; the project root is its parent) and the persisted `Settings` |
-| `session.rs` | one model + one asset + camera / display state + frame pipelining; knows nothing about windows. Also scene-mode glue (`MAX_RESIDENT = 8`, LOD ladder, `render_scene_on_demand`, populate) |
-| `viewer.rs` | the lightweight `impostor_trt run` window (winit + softbuffer) |
-| `scene.rs`, `pipeline/scene_gpu.rs` | scene world (objects, lights, player, collision, picking, per-frame draw planning, sprite cache, pass budget) and its GPU side (resident assets, sprite slots, passes, compositing). See 9.3.1 |
-| `sr_plan.rs`, `dlss/` | per-object DLSS Super Resolution planning and the optional Streamline backend (`--features dlss`); **work in progress**, not yet wired into scene mode |
-
----
-
-## 10. The Rust + TensorRT + CUDA + ONNX inference engine
-
-The runtime replaces the Python viewer's per-frame work with a few hundred microseconds of GPU time and almost no CPU work. It supports **Model 1 (`impostor`) and Model 2 (`texgeo`)**; both feed the engine the same warp tensors,
-so the CUDA warp, the compose kernel, the CUDA graph and the viewers are shared. Model 3 is not supported (6.6).
-
-### 10.1 What replaced what
-
-| Python viewer (per frame) | `impostor_trt` |
-|---|---|
-| scipy / numpy view selection + about 15 small host-to-device copies | `Selector` on the CPU (microseconds) + **one 160-byte parameter upload** |
-| PyTorch warp (scatter_reduce splat, max-pool hole closing, two `grid_sample`, dozens of elementwise ops, each a kernel launch) | **hand-written CUDA kernels** (`src/kernels.cu`, compiled at start-up with NVRTC) |
-| U-Net in PyTorch eager, bf16 autocast | **TensorRT engine**, strongly-typed fp16, builder optimisation level 5 |
-| 100+ kernel launches, CPU-bound | the whole frame captured as **one CUDA graph** (1 launch) |
-| panels / heat-map / `.cpu()` / PIL JPEG / HTTP / browser decode | compose + upscale + heat-map **on the GPU**, double-buffered pinned read-back, native window |
-| CPU waits for each frame | CPU presents frame N-1 while the GPU renders frame N |
-
-### 10.2 One frame
-
-```
-CPU:  Selector picks the K bracketing source views + barycentric weights  ──►  FrameParams (float[40])  ──pinned──► device (160 bytes)
-GPU (all inside ONE CUDA graph):
-   k_fill_u32     clear the K z-buffers to +inf
-   k_splat        one thread per SOURCE pixel (grid Ws*Ws x K): unproject, transform, atomicMin of the bit-cast float depth into the target grid
-   k_close        (hole_iters - 1) ping-pong passes: an empty pixel takes the min of its 3x3 neighbourhood
-   k_close_min    the last pass fused with the min over K  ->  fused target depth d0
-   k_warp         one thread per TARGET pixel: backward-sample all K sources, visibility test  ->  feats, glob, wrgb, wnrm, vv (fp16, same layout as PyTorch)
-   TensorRT       enqueueV3 on the same stream  ->  rgb, nrm, alpha_logit, [depth]
-   k_d0_to_half   only if the engine has no depth output (Model 1): the warp depth feeds the depth view
-   k_compose      panel layout (rgb / normals / depth x neural / original / compare / error), heat-maps, smooth or pixelated upscale ->  u32 image
-D2H copy into the pinned slot (2 slots, double-buffered)  ──►  the window presents the PREVIOUS frame
-```
-
-* **Asset upload** (`load_asset`): the host `u8 [n][11][H][W]` goes to VRAM in one copy; `k_prep_views` derives world-space masked normals (fp16, converting camera-space ones with the view rotation) and fp16 depth.
-* **Cameras.** Source views are the full frame at `src_res`; `focal_s = (src_res / 2) / tan(fov / 2)`. The target camera is `(res, ht)`: pixel `(px, py)` has ray `(xn * ht, yn * ht, -1)` with `xn = (px + .5) / res * 2 - 1`, `yn = 1 - (py + .5) / res * 2`.
-  `ht = h_full` and `res = src_res` is the classic same-camera case.
-* **Parameter block** `float[40]`: `[0:3]` target position, `[3:12]` rotation (row-major), `[12:18]` source indices, `[18:24]` barycentric weights, `[24:30]` valid flags, `[30]` dataset view shown as "original", `[31]` channel mode,
-  `[32]` source mode, `[33]` `ht`, `[34]` `ht / h_full`.
-* **Memory.** All device buffers are allocated **once**, sized for the largest asset (`max_views` = the maximum over the cache) and the largest target resolution, so an asset or resolution switch never invalidates the graph. The output buffer holds up to `3 * 2 * 1024 * 1024` pixels.
-* **Graph lifecycle.** The first frame runs eagerly (TensorRT initialises lazily on its first enqueue), then the stream is captured (`THREAD_LOCAL` capture mode). The graph is re-captured when the target resolution, hole-closing iterations (2 to 16) or display layout change (a few ms), and after scene mode re-binds a dynamic engine's shapes.
-* **Timing.** Each slot records start / end / done events; the GPU time shown in the title is `elapsed(start, end)`.
-* **Scene mode** does not use this graph: its frames are issued eagerly (one warp + network pass per stale object, then one composite per object), and only when something changed. See 9.3.1.
-
-### 10.3 The CUDA kernels (`src/kernels.cu`)
-
-NVRTC compiles the file at start-up for the GPU's own `compute_<major><minor>`, falling back to `compute_90`, then `compute_80`. No `nvcc` is needed. It is a line-by-line port of `warp_sources_cam` and `view_impostor_3d.panels`, with `grid_sample` semantics
-(bilinear, zero padding, `align_corners=False`) reproduced explicitly.
-
-| Kernel | Grid | Role |
-|---|---|---|
-| `k_prep_views` | `HW x n_views` | `raw` -> `depth16`, `nrm16` (world, normalised, masked) |
-| `k_fill_u32`, `k_d0_to_half` | 1-D | z-buffer clear; copy warp depth into the depth output slot |
-| `k_splat` | `Ws*Ws x K` | forward splat (z-buffer via `atomicMin` on positive floats, which order like unsigned ints) |
-| `k_close`, `k_close_min` | `Wt*Wt x K`, `Wt*Wt` | hole closing; fused last pass and min over views |
-| `k_warp` | `Wt*Wt` | backward sampling, visibility, all 13 + 5 feature channels |
-| `k_compose` | 16x16 tiles over the output | panels, heat-maps, upscaling |
-| `k_scene_base`, `k_sprite`, `k_scene_present` | per screen pixel / per object rectangle | scene mode: analytic sky / checker floor / light cubes, z-buffered alpha-weighted compositing of each neural sprite with Lambert lighting from the network normals, float to packed RGB |
-| `k_copy_u16` | 1-D | scene mode: copies an object's fp16 network output (rgb, normal, alpha, depth) into its sprite slot, so later frames can re-composite it without running the network (9.3.1) |
-
-### 10.4 The TensorRT shim (`csrc/trt_shim.cpp`, `src/trt.rs`)
-
-A tiny C ABI over TensorRT 10.x so the Rust side does not bind the C++ API:
-
-| Function | Purpose |
-|---|---|
-| `trt_build3` (+ `trt_build2`, `trt_build`) | ONNX -> serialized plan. **Strongly typed network** (precision comes from the ONNX types; TensorRT 11 is always strongly typed). Workspace limit, builder optimisation level, optional **progress callback and cancel** (`IProgressMonitor`), optional optimisation profile `min / opt / max` for dynamic resolution |
-| `trt_load`, `trt_free` | deserialize a plan (fails with a clear message if built with another TensorRT version or GPU) and create an execution context |
-| `trt_num_io`, `trt_io_desc` | tensor names, dtype, dims (`-1` = dynamic) |
-| `trt_set_addr`, `trt_enqueue` | bind device pointers by name; `enqueueV3` (capturable in a CUDA graph once it has run) |
-| `trt_is_dynamic`, `trt_res_range`, `trt_set_res` | dynamic resolution: detect, read the profile range, `setInputShape` for a square resolution (cached, host-side only so it is safe during graph capture) |
-| `trt_version` | runtime version, used to stamp and invalidate cached engines |
-
-`IMPOSTOR_TRT_VERBOSE=1` prints every builder message (including the real NVRTC error text). `pipeline.rs::ensure_engine` verifies every tensor's name, **fp16 dtype** and dims against what the runner needs and binds the shared buffers.
-
-### 10.5 ONNX export (`tools/export_onnx.py`, `tools/archs.py`)
-
-Only the **learned** part is exported; the warp runs in the CUDA kernels. The graph takes five fp16 tensors and returns three (impostor) or four (texgeo) outputs:
-
-| Inputs | Shape | | Outputs | Shape |
-|---|---|---|---|---|
-| `feats` | `[1, K, 13, H, W]` | | `rgb` | `[1, 3, H, W]` |
-| `glob` | `[1, 5, H, W]` | | `nrm` (unit) | `[1, 3, H, W]` |
-| `vv` | `[1, K]` | | `alpha_logit` | `[1, 1, H, W]` |
-| `wrgb`, `wnrm` | `[1, K, 3, H, W]` | | `depth` (texgeo; R units) | `[1, 1, H, W]` |
-
-`H, W` is the **target** resolution. `archs.detect_arch` recognises the family **from the weights alone** (`encoder.in0.c.weight`, `texture.h_view.weight`, `geometry.h_view.weight`, `view.mlp.0.weight` for `texgeo`; `in0.c.weight`, `h_view.weight` for `impostor`) and `shapes_of`
-recovers the constructor arguments from tensor shapes rather than trusting stored args.
-
-```powershell
-cd D:\project\impostor_trt
-python tools\export_onnx.py --ckpt ..\models\u_s50k_a60_r1.pt --out engines\texgeo_k3_fp16.onnx
-python tools\export_onnx.py --ckpt X.pt --res 64,128,256 --out engines\m\r{res}.onnx         # one static graph per resolution (multires models)
-python tools\export_onnx.py --ckpt X.pt --dynamic --res_min 32 --out engines\m\dyn.onnx      # ONE graph with symbolic H, W
-cargo run --release -- build --onnx engines\texgeo_k3_fp16.onnx --engine engines\texgeo_k3_fp16.engine
-```
-
-Flags: `--weights ema / raw`, `--k 3 / 6` (6 needs a `k_max = 6` checkpoint), `--precision fp16 / fp32` (fp32 keeps fp32 maths inside, I/O stays fp16: the first thing to try when debugging precision), `--opset 17`, `--depth auto / yes / no`, `--fuse on / off`, `--u0 split / orig`, `--no_verify`.
-
-**Mathematically identical rewrites** (same weights; they make the TensorRT graph smaller and avoid Myelin/NVRTC compile failures seen on Blackwell):
-
-* `repeat_interleave` is replaced by `unsqueeze -> expand -> reshape` (the tracer builds its index on the CPU).
-* `select(...)` instead of `Slice` on graph inputs (a graph starting with `Slice` failed to compile on Blackwell).
-* **`u0` split** (`--u0 split`, default): `conv(cat(a, b)) = conv_a(a) + conv_b(b)`, removing the full-resolution Resize + Concat that broke TensorRT's NVRTC step (both models).
-* **`h_view` fusion** (Model 2, `--fuse on`): the blend-logit 1x1 conv is split along its input channels so the decoder half is evaluated **once** and broadcast over the K views.
-* A dtype-safe view embedding for a pure-fp16 network (Fourier phase computed in fp32 on the tiny `[B,3]` vector).
-
-Export also **verifies against onnxruntime** if it is installed and writes `<name>.meta.json` next to the ONNX (and the engine; the stem must match):
-`res, src_res, fov_rad, vis_tol, k, dynamic, res_min, res_max, bg, arch, has_depth, signature_dim, multires, model_type, res_set, p_loose, ckpt, ckpt_path, weights, precision, step, best_val_psnr, split` (the GUI adds `built` and `stamp`).
-Impostor engines are exported with **three** outputs by default so previously built engines stay valid; the runner then derives a depth view from the warp.
-
-### 10.6 Commands
-
-```powershell
-cargo run --release -- gui                                              # same as no arguments
-cargo run --release -- build --onnx X.onnx --engine X.engine [--opt-level 5] [--workspace-mb 4096] [--dynamic --res-min 32 --res-opt 128 --res-max 256]
-cargo run --release -- run   --engine X.engine [--asset asset7] [--scale 3] [--tile N] [--continuous] [--sync] [--max-fps N] [--no-graph]
-cargo run --release -- bench --engine X.engine [--frames 2000]          # wall fps, GPU ms, per-stage breakdown
-cargo run --release -- check --engine X.engine --reference refs\frame0  # parity against PyTorch
-```
-
-Shared data flags: `--cache-dir ../gpu_cache`, `--data-root ../assets2`, `--calib-dir ../runs/impostor/calib_cache`. Repeat `--engine` to load several target resolutions of one multires model (they must agree on architecture, K, source resolution and camera).
-`run` only renders when something changes (so it does not heat the laptop at idle); `--continuous` renders flat out for FPS measurements; `--sync` presents the frame just submitted (lower latency, lower throughput).
-`bench` measures four layouts (rgb, rgb + normals, all, and a compare/error layout) pipelined the way the viewer runs, then prints a per-stage GPU time table from 200 eager frames.
-
-### 10.7 Dynamic resolution and per-object LOD
-
-Multires checkpoints can be exported as **one dynamic engine** (optimisation profile `res_min / res_opt / res_max`, default 32 / 128 / 256) that renders any multiple of 8 chosen at run time; no retraining, because the networks are fully convolutional
-(the decoder resizes to the skip tensor, pooling is global). The ONNX export always re-checks the graph at smaller sizes with onnxruntime, so a size baked in by tracing fails loudly at export rather than as a TensorRT shape error later.
-Scene mode uses it for **LOD**: object resolution follows screen size, so a scene of many distant objects is far cheaper. A dynamic engine is usually a little slower than a static one tuned for one size; several optimisation profiles per engine are the next step if the gap matters.
-Full details, file-by-file change list and a bring-up checklist: `impostor_trt/DYNAMIC_RESOLUTION.md`.
-
-### 10.8 Engine cache layout
-
-```
-engines/
-  <run>__<checkpoint>/ema_k3_fp16_r256.{onnx,engine,meta.json}     static, per target resolution
-                      ema_k3_fp16_rdyn.{onnx,engine,meta.json}     dynamic resolution
-                      ema_k3_fp32_r256.{onnx,meta.json}            fp32 reference ONNX (debugging)
-  bisect/                                                          leftovers of tools\bisect_trt.py (safe to delete)
-```
-
-An engine is valid only for the **GPU and TensorRT version** it was built with (the stamp records both). Rebuild after changing either, the checkpoint, or the precision.
-
----
-
-## 11. Verification, benchmarking and troubleshooting
-
-### 11.1 Verify the Rust port before trusting it (2 minutes)
-
-```powershell
-python tools\dump_reference.py --ckpt ..\models\u_s50k_a60_r1.pt --out refs\tg0 --az 35 --el 20      # freeze one frame of the ORIGINAL PyTorch pipeline (no export patches)
-cargo run --release -- check --engine engines\...\ema_k3_fp16_r256.engine --reference refs\tg0
-```
-
-`check` first compares the **view selection** (Rust hull vs. scipy), then per feature channel (`rgb.r ... cos_s`) the mean / max difference and the fraction above 0.05 between the CUDA warp and the PyTorch warp, then the global channels, the **composited-RGB PSNR**,
-the mean **normal angular error** and, for Model 2, the **depth error** in R units. It prints PASS above 35 dB (fp16 TensorRT versus bf16 PyTorch). A handful of boundary pixels may differ by one texel (different `floor` rounding); mean feature differences should be about 1e-4 or less.
-If features agree but PSNR is low, export with `--precision fp32` to rule out fp16.
-
-### 11.2 Benchmarking
-
-* Runtime: `impostor_trt bench` (section 10.6).
-* Training: `--mode bench` of each script (peak VRAM, step breakdown, batch-1 inference). `--cuda_graph` and `--data_mode gpuzstd` are the two big levers; `trainer-thread CPU xx%` in the `[train]` line shows whether the CPU is idle.
-* Data: `bench_gpu_decode.py` and `bench_cache.py` (4.10).
-* Rust unit tests: `cargo test` covers the view selector (hull is a closed triangulation with `2n - 4` faces, barycentric reconstruction, no duplicate sources) and the camera axes.
-
-### 11.3 Troubleshooting
-
-| Symptom | Likely cause and fix |
-|---|---|
-| `GPU cache is missing or stale, run convert_gpu_cache.py` | re-run the converter (`--only_missing`); make sure training sees the same `calib_cache` (`--calib_dir`) as the converter |
-| `the compressed training set is X GiB, above --gpu_budget_gb` | raise `--gpu_budget_gb` or use `--data_mode gpu` |
-| `the nvCOMP Python bindings are not usable` | wrong interpreter or a broken install: `pip uninstall -y nvidia-nvcomp-cu12 nvidia-libnvcomp-cu12`, delete `site-packages/nvidia/nvcomp`, then `pip install --no-cache-dir nvidia-nvcomp-cu12==6.0.0.12` |
-| `Need at least 2 usable assets` | run `--mode validate`, read `validation_report.json`; wrong `--data_root` (see 7.3) is the usual cause |
-| `high reprojection error` / `foreground fraction 1.000` | renders from the old renderer: run `repair_renders.py` |
-| Warnings about the Windows drive under WSL | copy renders to ext4 or use `gpuzstd` |
-| Loss is `nan` / `non-finite gradient norm` | optimiser steps are skipped automatically; if it persists lower `--lr`, try `--no_amp`, check the data with `--mode validate` |
-| `sig_div` near 0 (Model 3) | the signature collapsed: lower `--w_material`, check the data |
-| `--cuda_graph disabled: ...` | one of its requirements is not met (the message names it) |
-| `UserWarning: TRITON_DEFAULT_FP_FUSION is unset` with `--compile` | harmless Triton 3.9 notice; set `TRITON_DEFAULT_FP_FUSION=1` to keep the current behaviour or `=0` to adopt the future default and silence it |
-| TensorRT build fails inside Myelin / NVRTC | try `--fuse off`, `--u0 orig`, `--precision fp32`; `IMPOSTOR_TRT_VERBOSE=1`; then `python tools\bisect_trt.py engines\X.onnx` binary-searches the ONNX node that breaks the build (needs `onnx` and `trtexec`) |
-| `deserializeCudaEngine failed` | engine built with another TensorRT version or GPU: rebuild (the GUI does it) |
-| `cargo build` cannot find `NvInfer.h` / `cuda_runtime_api.h` | set `TENSORRT_DIR` / `CUDA_PATH`; see 7.4 |
-| Missing DLLs at start-up | `nvrtc64_*.dll` (CUDA `bin\`) and the TensorRT `lib\` / `bin\` folders must be on `PATH` |
-| `cargo` compile error about `IProgressMonitor` | `$env:IMPOSTOR_NO_PROGRESS = "1"` before `cargo build` |
-| `export_onnx: a size is baked into the graph` | dynamic export only: try `--u0 orig` and / or `--fuse off` |
-| Engine tensor `... is [...] dtype ... but the runner needs ... fp16; re-export it` | the engine is stale or from an older exporter: re-export |
-| GUI shows a Python error | *Test Python*; torch with CUDA is required for export; check WSL vs Windows interpreter |
-
----
-
-## 12. Results
-
-> Scope for now: the **two current checkpoints** (Model 1 `s50k_a60_r2`, Model 2 `u_s50k_a60_r1`) and the **benchmark timings of all three architectures**.
-> A three-model comparison is deferred, and the signature model (Model 3) is work in progress, so it has no quality or diagnostic results.
-> Data come from the checkpoints' stored `args`, the controller log row, and `--mode bench` runs. **Work in progress** (marked WIP below): Model 2 runtime benchmark and `check` parity, Model 2's final-step validation metrics, the three-model comparison, figures, and a dedicated benchmark section (12.8).
-
-### 12.1 Experiment setup
-
-Settings stored in both checkpoints (identical except where noted):
-
-| Item | Value |
-|---|---|
-| Data | `--data_root assets2`, `--data_mode gpuzstd`, `--cache_dir gpu_cache`, 256 px, FOV default (54.8 deg), `bg` white |
-| Assets | 62 folders (`asset1` to `asset61` + `eevee_test`), 2 flagged (`asset44`, `eevee_test`) = **60 usable (the `a60` in the checkpoint names): 57 train, 3 held-out validation (`asset17`, `asset21`, `asset28`)**. Views per asset: about 120 (`asset17`: 118 kept views, `R` = 1.005, world-space normals); other assets: WIP (the counts are stored in each asset's `calib_cache` JSON) |
-| Sampling | K = 3 (`k_max 3`, `p_extra 0.5` unused), `view_dropout 0`, `vis_tol 0.04` |
-| Multires | yes, `res_set 64,96,128,192,256`, `p_loose 0.3` |
-| Optimisation | 50,000 steps, batch 8, accum 1, AdamW `lr 2e-4`, warm-up 500, `wd 1e-4`, EMA 0.999, clip 1.0, bf16 autocast, `--compile` on, no CUDA graph |
-| Loss weights | `w_comp 0.5, w_fg 1.0, w_alpha 1.0, w_depth 0.2, w_normal 0.2, w_grad 0.1, w_lpips 0.05, edge_w 4.0` |
-| Validation | `val_assets 3`, `val_stride 5`, `val_batches 40`, every 1000 steps, EMA weights, K = 3 |
-| Seed | 0 |
-| Model sizes | Model 1: `base_ch 32`. Model 2: `base_ch 32`, `signature_dim 512`, `cond_dim 128`, `view_freqs 4`. `calib_dir` was null for Model 2, i.e. `runs/t1_s50k_a60/calib_cache` |
-| Output folder (both runs) | `runs/t1_s50k_a60` |
-| Training hardware / software | RTX 5070 Laptop GPU (sm_120, 8 GiB), WSL2, Python 3.14, PyTorch 2.15.0+cu132 (CUDA 13.2 build), Triton 3.9 |
-| Runtime hardware / software (Windows) | same GPU, driver 610.74 (CUDA UMD 13.3), Python 3.14.3, PyTorch 2.12.0+cu132, `rustc` / `cargo` 1.99.1, CUDA 12.8 (as reported by the environment check), TensorRT 10.16.1 (from the engine metadata) |
-| Git commit | `09b
+| **Visibility culling** | `object_view` skips an object that is beyond 120 m, entirely behind the eye, or whose screen rectangle is empty after clipping: **no warp and no network run**. The sprite window is clipped against the near plane before it is projected, so an object beside you whose window reaches behind the eye is culled instead of drawn full screen. An object tha

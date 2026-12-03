@@ -5,8 +5,8 @@
 **Current Verified Baseline:** `Clyffe v0.1.1`  
 
 **Project Leads:**  
-Developed by **Vishnupriyan Sivanesan** (Head of Blank Engineers) and **Chittari Hari Dhanush** (Vice Head of Blank Engineers).  
-*Part of the **ARC III** ecosystem — Property of **Blank Engineers**.*
+Developed by **Vishnupriyan Sivanesan** (Head of Blank Engineers),**Chittari Hari Dhanush** (Vice Head of Blank Engineers) and **Shri Harish D**(Core Member).  
+*Part of the **ARC** ecosystem — Property of **Blank Engineers**.*
 
 ---
 

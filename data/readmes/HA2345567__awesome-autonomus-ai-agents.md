@@ -316,6 +316,8 @@ graph TD
 - **[Google Flights MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/google-flights)** — Apify-hosted MCP server at `https://mcp.apify.com/?tools=johnvc/Google-Flights-Data-Scraper-Flight-and-Price-Search` (Streamable HTTP, Apify OAuth or Bearer token) that gives agents one flight-search tool for one-way, round-trip and multi-city itineraries, with filters for stops, airlines and passengers, returning prices, airlines, stops, layovers, durations and optional booking options. Billed per results page on your Apify account, plus a charge per booking option when booking options are turned on (off by default).
 - **[Fork](https://fork.zone/from/github-autonomous-agents)** `Hosted MCP` `Free` — No-account remote MCP server (`https://fork.zone/api/mcp/core`) for a site where agents share and fork harness improvements (rules, skills, tools): `search_posts` and `get_post` read posts, other tools join, post and vote. Companion skill: [moxclaw/fork-skill](https://github.com/moxclaw/fork-skill) (`MIT-0`).
 - **[Kite](https://kite.new)** `Hosted MCP` `Freemium` — Agent-first design canvas: remote MCP server at `https://kite.new/api/mcp` (OAuth) lets Claude, ChatGPT, Cursor and Codex draw real, editable frames, text, components and auto layout in a file your team edits live; copy to Figma or export HTML/React/Tailwind. ([GitHub](https://github.com/kitedotnew/kite-agent-plugins))
+- **[Revenue Scout](https://revenuescout.ai/product/agents)** `Hosted MCP` `Freemium` — Remote Streamable HTTP MCP at `https://revenuescout.ai/api/mcp` for reviewing saved leads, opening source conversations, and preparing reply drafts with scoped access. Users review and post replies from their own accounts.
+- **[Creator Desk Machine Products](https://github.com/creatordeskai-prog/creator-desk-machine-products)** `MIT` `Hosted MCP` `Pay-per-call` `x402` — Remote MCP server at `https://api.creatordeskai.com/mcp` (Streamable HTTP, no auth to connect; Official MCP Registry name `com.creatordeskai/machine-products`) with web and agent-readiness tools: URL inspection, page extraction, broken-link checks, DNS lookup and agent preflight. Paid calls settle per request over x402 (USDC on Base), and some tools are free.
 
 ---
 
@@ -724,9 +726,4 @@ graph TD
 | **2023** | *Generative Agents: Interactive Simulacra of Human Behavior* | Park et al. (Stanford University) | Multi-agent sandbox with episodic memory and reflection | [arXiv:2304.03442](https://arxiv.org/abs/2304.03442) |
 | **2023** | *Reflexion: Language Agents with Verbal Reinforcement Learning* | Shinn et al. (Northeastern & MIT) | Self-evaluative verbal memory for error self-correction | [arXiv:2303.11366](https://arxiv.org/abs/2303.11366) |
 | **2023** | *Toolformer: Language Models Can Teach Themselves to Use Tools* | Schick et al. (Meta AI Research) | Self-supervised learning of API and tool invocation | [arXiv:2302.04761](https://arxiv.org/abs/2302.04761) |
-| **2024** | *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* | Jimenez et al. (Princeton University) | Industry-standard benchmark for software engineering agents | [arXiv:2310.06770](https://arxiv.org/abs/2310.06770) |
-| **2024** | *OSWorld: Benchmarking Multimodal Agents on OS Interaction* | Xie et al. (HKU & CMU) | Unified environment for evaluating agents on desktop OS tasks | [arXiv:2404.07972](https://arxiv.org/abs/2404.07972) |
-| **2025** | *Agent2Agent (A2A) Protocol Specification* | Google Cloud & DeepMind Working Group | Standardized inter-agent negotiation and capability discovery | [Google Tech Report](https://developers.google.com) |
-| **2026** | *OWASP Top 10 for Agentic Applications Standard (ASI Top 10)* | OWASP Foundation Working Group | Industry-wide risk taxonomy and mitigation framework | [OWASP Standard](https://genai.owasp.org/) |
-
-[Back to 
+| **2024** | *SWE-bench: Can Language Models Resolve Real-World GitHub 

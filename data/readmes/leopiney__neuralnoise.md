@@ -23,7 +23,8 @@ NeuralNoise is an AI-powered podcast studio that uses multiple AI agents working
 - 🧭 A Content curator that researches a topic on the web and picks the sources for you
 - 💰 Sponsor breaks: a Sponsors agent writes an ad read that segues from the conversation
 - 📝 Show notes (title, description, chapters, key takeaways and tags) from a Post producer
-- 📢 High-quality voice synthesis with [ElevenLabs](https://elevenlabs.io/api) or [OpenAI](https://platform.openai.com/docs/guides/text-to-speech)
+- 🔀 Any LLM: the agents' models are routed through [any-llm](https://github.com/mozilla-ai/any-llm), so they can run on OpenAI, Anthropic, Gemini, Ollama and dozens of other providers
+- 📢 High-quality voice synthesis with [ElevenLabs](https://elevenlabs.io/api)
 - 🔉 Audio processing and manipulation with [pydub](https://github.com/jiaaro/pydub)
 - 📜 Easy way to [manually edit parts of the script](#want-to-edit-the-generated-script) and regenerate the podcast
 
@@ -46,11 +47,11 @@ NeuralNoise is an AI-powered podcast studio that uses multiple AI agents working
 
 ## Objective
 
-The main objective of NeuralNoise is to create a Python package that simplifies the process of generating AI podcasts. It utilizes OpenAI for content analysis and script generation and ElevenLabs for high-quality text-to-speech conversion.
+The main objective of NeuralNoise is to create a Python package that simplifies the process of generating AI podcasts. It uses any LLM (through any-llm) for content analysis and script generation, and ElevenLabs for high-quality text-to-speech conversion.
 
 ## Installation
 
-NeuralNoise needs Python 3.11 and [FFmpeg](https://ffmpeg.org/) (used to read and write audio).
+NeuralNoise needs Python 3.11 to 3.13 and [FFmpeg](https://ffmpeg.org/) (used to read and write audio).
 
 1. Install the package:
 
@@ -66,28 +67,39 @@ NeuralNoise needs Python 3.11 and [FFmpeg](https://ffmpeg.org/) (used to read an
    pip install .
    ```
 
-2. Set up your API keys:
+2. Create the configuration and set your API keys:
 
-   - Create a `.env` file in the project root
-   - Add your OpenAI and ElevenLabs API keys:
+   ```
+   nn init
+   ```
 
-     ```
-     OPENAI_API_KEY=your_openai_api_key
-
-     # Optional
-     ELEVENLABS_API_KEY=your_elevenlabs_api_key
-     FIRECRAWL_API_KEY=your_firecrawl_api_key
-     ```
+   It asks about the show, the hosts, their ElevenLabs voices and the LLM, writes
+   `neuralnoise.json`, and asks for the API keys it needs (typed hidden, saved to `.env`):
+   `ELEVENLABS_API_KEY` and the key of your LLM's provider (`OPENAI_API_KEY` for the
+   default model). any-llm reads each provider's key from its usual environment variable;
+   see [its provider list](https://mozilla-ai.github.io/any-llm/providers/).
 
    Web pages are read with [Firecrawl](https://www.firecrawl.dev/), which renders
    JavaScript and gets past bot checks. It works without a key on its free tier; a
-   `FIRECRAWL_API_KEY` raises the limits.
+   `FIRECRAWL_API_KEY` in `.env` raises the limits.
+
+   Without a terminal (an agent or a script), `nn init` asks nothing: it takes the
+   defaults, any answers given with `--set`, and reports the missing keys instead of
+   asking for them:
+
+   ```
+   nn init --yes \
+     --set show.name="Rust Weekly" \
+     --set llm.model=anthropic:claude-sonnet-5-5 \
+     --set speakers.speaker1.settings.voice_id=<voice id>
+   ```
+
+   `nn init --help` lists the keys; any other key of the configuration works too.
+   `nn voices` lists the voices of your ElevenLabs account and their IDs.
 
 ## Usage
 
-To run the NeuralNoise application first make sure that you create a configuration file you want to use. There are examples in the `config` folder.
-
-Then you can run the application with:
+With `neuralnoise.json` in the current folder (see `nn init` above), run:
 
 ```
 nn generate --name <name> <url|file> [<url|file>...]
@@ -101,7 +113,37 @@ nn generate --name <name> --topic "The state of Rust in 2026"
 ```
 
 The script is saved to `output/<name>/script.json` and the show notes written by the Post
-producer to `output/<name>/show_notes.md`.
+producer to `output/<name>/show_notes.md`. Pass `--config <file>` to use another
+configuration, for example one per show.
+
+To change what the agents are told, `nn init --prompts` copies the default prompts to
+`prompts/` and points the configuration at them.
+
+## Choosing the models
+
+Models are [any-llm](https://mozilla-ai.github.io/any-llm/providers/) model names,
+`<provider>:<model>`. The `llm` section of the configuration picks the model of the agents
+(`openai:gpt-6.1-terra` by default; `nn init --set llm.model=<model>` picks another), and
+`agent_models` gives one agent its own model:
+
+```json
+"llm": {
+  "model": "anthropic:claude-sonnet-5-5",
+  "agent_models": {
+    "ContentSummarizerAgent": "openai:gpt-6-luna",
+    "EditorAgent": "openai:gpt-6.2-sol"
+  }
+}
+```
+
+A local model works the same way, for example `ollama:llama4` with Ollama running.
+OpenAI, Anthropic, Gemini and Ollama work out of the box; a provider whose SDK is
+not installed asks for its extra, for example `pip install "any-llm-sdk[mistral]"`.
+
+Each speaker is an ElevenLabs voice: a `voice_id` and a `voice_model`, `eleven_v4` (the
+default) or `eleven_v4_turbo` for faster, cheaper audio. `voice_settings` takes `stability`
+and `similarity_boost`; older models such as `eleven_multilingual_v2` also take `style` and
+`use_speaker_boost`.
 
 ## The AI team
 
@@ -144,7 +186,7 @@ The application will regenerate the podcast, preserving unmodified segments and 
 
 - [x] Better PDF and articles content extraction.
 - [ ] Add interactive ways of using NeuralNoise (Gradio/Colab/etc)
-- [ ] Add local LLM provider. More generic LLM configuration. Leverage AG2 for this.
+- [x] Add local LLM provider. More generic LLM configuration: any provider through any-llm.
 - [ ] Add local TTS provider
 - [ ] Add podcast generation format options: interview, narrative, etc.
 - [x] Add podcast generation from multiple source files

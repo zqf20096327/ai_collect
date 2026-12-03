@@ -34,31 +34,25 @@ This toolkit supports two extraction paths: **local VLM extraction** via Docling
 
 ## Key Capabilities
 
-- **✍🏻 Input formats:** [Docling](https://docling-project.github.io/docling/usage/supported_formats/)’s supported inputs: PDF, images, DocLang, markdown, Office and more.
+- **✍🏻 Ingest:** [Docling-supported formats](https://docling-project.github.io/docling/usage/supported_formats/?utm_source=chatgpt.com) and [DocLang](https://github.com/doclang-project/doclang?utm_source=chatgpt.com), with local or remote conversion via [docling-serve](https://docling-project.github.io/docling-graph/fundamentals/pipeline-configuration/docling-serve/?utm_source=chatgpt.com).
 
-- **🧠 Extraction:** [LLM](https://docling-project.github.io/docling-graph/fundamentals/pipeline-configuration/backend-selection/) or [VLM](https://docling-project.github.io/docling-graph/fundamentals/pipeline-configuration/backend-selection/) backends, with [chunking](https://docling-project.github.io/docling-graph/fundamentals/extraction-process/chunking-strategies/) and [processing modes](https://docling-project.github.io/docling-graph/fundamentals/pipeline-configuration/processing-modes/).
+- **🧠 Extract:** LLM and VLM [backends](https://docling-project.github.io/docling-graph/fundamentals/pipeline-configuration/backend-selection/?utm_source=chatgpt.com), [chunking](https://docling-project.github.io/docling-graph/fundamentals/extraction-process/chunking-strategies/?utm_source=chatgpt.com) and [dense extraction](https://docling-project.github.io/docling-graph/fundamentals/extraction-process/dense-extraction/?utm_source=chatgpt.com) for complex documents.
 
-- **💎 Graphs:** Pydantic to [NetworkX](https://docling-project.github.io/docling-graph/fundamentals/graph-management/graph-conversion/) directed graphs with stable IDs, edge and [provenance](https://docling-project.github.io/docling-graph/fundamentals/graph-management/provenance/) metadata.
+- **💎 Build:** Pydantic to [NetworkX](https://docling-project.github.io/docling-graph/fundamentals/graph-management/graph-conversion/?utm_source=chatgpt.com) directed graphs with stable IDs and deterministic [provenance](https://docling-project.github.io/docling-graph/fundamentals/graph-management/provenance/?utm_source=chatgpt.com).
 
-- **📦 Export:** [CSV](https://docling-project.github.io/docling-graph/fundamentals/graph-management/export-formats/#csv-export), [Cypher](https://docling-project.github.io/docling-graph/fundamentals/graph-management/export-formats/#cypher-export), and other KG-friendly formats.
+- **🔗 Merge:** [Fuse multiple graphs](https://docling-project.github.io/docling-graph/usage/cli/merge-command/?utm_source=chatgpt.com) deterministically, with full auditability and no additional LLM calls.
 
-- **🔍 Visualization:** [Interactive HTML](https://docling-project.github.io/docling-graph/fundamentals/graph-management/visualization/) and Markdown reports.
+- **📦 Export & inspect:** [CSV, Cypher](https://docling-project.github.io/docling-graph/fundamentals/graph-management/export-formats/?utm_source=chatgpt.com) and other KG-friendly formats, as well as [debug traces](https://docling-project.github.io/docling-graph/usage/advanced/trace-data-debugging/?utm_source=chatgpt.com).
 
-- **🐛 Trace capture:** [Debug exports](https://docling-project.github.io/docling-graph/usage/advanced/trace-data-debugging/) for extraction and fallback diagnostics.
+- **🧩 Generate templates:** [Induce](https://docling-project.github.io/docling-graph/usage/cli/template-command/?utm_source=chatgpt.com) Pydantic templates from documents or ontologies (OWL, LinkML, etc).
 
 ### Latest Changes
 
-- **🔗 Graph fusion:** [Merge](https://docling-project.github.io/docling-graph/usage/cli/merge-command/) multiple knowledge graphs into one. Fully audited, deterministic, and no LLM calls.
+- **🪶 Lightweight install:** No PyTorch by default. Local document conversion is available via [docling extra](https://docling-project.github.io/docling-graph/fundamentals/installation/basic-setup/?utm_source=chatgpt.com).
 
-- **🧩 Template generation:** [Generate](https://docling-project.github.io/docling-graph/usage/cli/template-command/) Pydantic templates from example documents or ontologies (OWL/RDFS...).
+- **✨ Reliable dense extraction:** [Fill recovery](https://docling-project.github.io/docling-graph/fundamentals/extraction-process/dense-extraction/?utm_source=chatgpt.com) preserves failed instances, fixes parent-child links, and more.
 
-- **🦆 DocLang support:** Parse `.dclg`/`.dclx` inputs, and [optionally serialize](https://docling-project.github.io/docling-graph/fundamentals/extraction-process/document-conversion/#llm-input-serialization) document as [DocLang](https://github.com/doclang-project/doclang) for the LLM.
-
-- **📍 Data grounding:** Deterministic [provenance](https://docling-project.github.io/docling-graph/fundamentals/graph-management/provenance/) ledger with bounding-box geometry and no extra LLM calls.
-
-- **✨ Dense extraction:** Advanced [skeleton-then-flesh](https://docling-project.github.io/docling-graph/fundamentals/extraction-process/dense-extraction/) extraction mode for complex documents.
-
-- **🚀 Docling Serve support:** Offload [document conversion](https://docling-project.github.io/docling-graph/fundamentals/pipeline-configuration/docling-serve/) to a remote [docling-serve](https://github.com/docling-project/docling-serve) instance.
+- **🚀 Merging at scale:** [Merge](https://docling-project.github.io/docling-graph/usage/cli/merge-command/?utm_source=chatgpt.com) thousands of graphs, batched Cypher export and scalable alias detection.
 
 
 ## Quick Start
@@ -69,18 +63,52 @@ This toolkit supports two extraction paths: **local VLM extraction** via Docling
 
 ### Installation
 
+#### Lightweight installation (recommended)
+
+If your documents are already converted into a supported format (`DoclingDocument`, `DocLang`, Markdown, or plain text), are HTML pages or Word, PowerPoint and Excel files, or you use a remote [docling-serve](https://github.com/docling-project/docling-serve) instance for document conversion, install the base package:
+
 ```bash
 pip install docling-graph
 ```
 
-This installs the core package with LiteLLM for remote and local LLM providers.
+This avoids installing PyTorch and Docling conversion models, keeping the installation lightweight (approximately 500 MB instead of several GB).
 
-VLM backend support requires the `vlm` extra:
+#### Full installation (local document conversion)
+
+To process PDFs and images locally, which needs Docling's layout, OCR and table models, install the optional Docling dependencies:
+
 ```bash
-pip install "docling-graph[vlm]
+pip install "docling-graph[docling]"
 ```
 
-For detailed installation instructions (including optional extras and GPU setup), see [Installation Guide](https://docling-project.github.io/docling-graph/fundamentals/installation/).
+This includes the Docling stack required for local document conversion, along with LiteLLM support for local and remote LLM providers.
+
+#### Optional VLM support
+
+To enable Vision-Language Model (VLM) capabilities for document processing, install the additional `vlm` extra:
+
+```bash
+pip install "docling-graph[vlm]"
+```
+
+#### Remote document conversion
+
+Alternatively, you can process PDFs and images using a remote [docling-serve](https://docling-project.github.io/docling-graph/fundamentals/pipeline-configuration/docling-serve/) instance without installing the full Docling stack locally.
+
+For example:
+
+```bash
+docling-graph convert doc.pdf --docling-serve-url http://localhost:5001 ...
+```
+
+> [!NOTE]
+> **Upgrading from v1.9 or earlier?**
+>
+> Starting with this version, Docling is an optional dependency. The base installation reads pre-converted documents (`DoclingDocument`, `DocLang`, Markdown, or plain text), HTML, and Word, PowerPoint and Excel files.
+>
+> To process PDFs or images, install `docling-graph[docling]` or configure a remote `docling-serve` instance. Attempting local conversion without either configuration raises a `ConfigurationError`.
+
+For comprehensive installation instructions, including all available optional extras and GPU configuration, see the [Installation Guide](https://docling-project.github.io/docling-graph/fundamentals/installation/).
 
 ### API Key Setup (Remote Inference)
 
@@ -109,6 +137,9 @@ docling-graph convert "https://arxiv.org/pdf/2207.02720" \
 
 # Visualize results
 docling-graph inspect outputs
+
+# Merge the graphs of several runs into one
+docling-graph merge outputs/run_a outputs/run_b -o merged/
 ```
 
 #### Python API - Default Behavior
@@ -187,7 +218,7 @@ docling-graph template from-docs invoice1.pdf invoice2.pdf \
     --trial-run
 ```
 
-The documents are converted with Docling, then LLM passes propose classes, fields, and relationships **as structured data** — a deterministic renderer turns that into the Python module, so no LLM ever writes code. Candidates are filtered by deterministic gates (every identity example must appear verbatim in the source) and merged across documents. `--trial-run` then runs a real extraction on the first document and prints an advisory quality report.
+The documents are converted with Docling, then LLM passes propose classes, fields, and relationships **as structured data** — a deterministic renderer turns that into the Python module, so no LLM ever writes code. Candidates are filtered by deterministic gates (identity examples, enum members and evidence quotes must appear verbatim in the source) and merged across documents, which share one vocabulary so the same concept gets the same name everywhere. `--trial-run` then runs a real extraction on the first document and prints an advisory quality report.
 
 Each generator also writes an editable SPEC YAML next to the template (`templates/invoices.spec.yaml`). Rename an edge or flip an entity to a component with a one-line YAML edit and re-render, rather than hand-patching generated code:
 
@@ -248,7 +279,7 @@ git clone https://github.com/docling-project/docling-graph
 cd docling-graph
 
 # Install with dev dependencies
-uv sync --extra dev
+uv sync --all-extras --dev
 
 # Run Execute pre-commit checks
 uv run pre-commit run --all-files

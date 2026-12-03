@@ -6,11 +6,11 @@
 
 <p align="center"><b>Shape your data once. Let the generator, not people and not AI, keep every language in line.</b></p>
 
-<p align="center">One schema → types and serializers for TypeScript, JavaScript, Python, C#, C++, Rust.<br>
+<p align="center">One schema → types and serializers for TypeScript, JavaScript, Python, C#, C++, Rust, and Go.<br>
 However many languages, whoever writes the code: one set of bytes.</p>
 
 <p align="center">Up to <b>21× faster</b> than protobuf-compatible | up to <b>37× faster</b> than JSON<br>
-6 languages × 6 formats cross-checked | zero runtime dependencies</p>
+6 languages × 6 formats cross-checked | Go cross-checked for dppack | zero runtime dependencies</p>
 
 
 [![DeukPack skill, schema inputs, wire compatibility and dppack performance](https://deuklab.com/assets/deuki-deukpack.png)](https://deuklab.com/deukpack/)
@@ -129,7 +129,7 @@ npx deukpack gen hero.deuk --lang typescript --out generated
 ```deuk
 namespace Dto
 
-struct Hero {
+record Hero {
   1> required int32 id
   2> required string name
   3> optional float hp
@@ -166,6 +166,7 @@ Other languages:
 - [C# (Unity)](docs/public/languages/csharp.md)
 - [C++](docs/public/languages/cpp.md)
 - [Rust](docs/public/languages/rust.md)
+- [Go](docs/public/languages/go.md)
 
 - AI agent skill: installed with the package for Claude Code, Codex and Gemini CLI. [AI agents](#ai-agents)
 - Node.js 18 or later, for the CLI only
@@ -188,7 +189,7 @@ npx deukpack gen                   # regenerate: deukpack.json, or the same gen 
 
 - Input IDL: `.deuk` · `.proto` · `.thrift`
 - Output languages: C# · Python · JavaScript · TypeScript · C++
-- Output language: Rust
+- Output languages: Rust · Go (dppack bytes)
 - Formats: DeukPack native (`dppack`) · protobuf-compatible (`xpb`) · Thrift-compatible (`xtbinary` `xtcompact`) · JSON (`dpjson`) · CSV (`dpcsv`)
 - I/O: bytes · stream · file
 - Source of truth: [docs/public/architecture/TARGET_SCOPE.md](docs/public/architecture/TARGET_SCOPE.md)
@@ -198,23 +199,66 @@ npx deukpack gen                   # regenerate: deukpack.json, or the same gen 
 Only cells whose gate (`npm run verify`) passes are listed. An empty cell means unsupported.
 
 <!-- support-matrix:begin -->
-| Format | TypeScript | JavaScript | Python | C++ | C# | Rust |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|
-| `dppack` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `xpb` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `xtbinary` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `xtcompact` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `dpjson` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `dpcsv` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Format | TypeScript | JavaScript | Python | C++ | C# | Rust | Go |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `dppack` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `xpb` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
+| `xtbinary` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
+| `xtcompact` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
+| `dpjson` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
+| `dpcsv` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
 <!-- support-matrix:end -->
 
-- Every cell covers bytes, streams and files. `xpb` alone carries one record per input and applies to records proto3 can express
+Go also supports dppack. Eight cases were checked in each of the 12 directions between Go and the other six languages.
+
+- Go covers byte slices; the other six languages cover bytes, streams and files. `xpb` alone carries one record per input and applies to records proto3 can express
 - Check 1, against official implementations in both directions: Apache Thrift, protobufjs, `JSON.parse`, `csv-parse`, and a dppack decoder written separately from the spec
 - Check 2, across languages: one language packs, the other five unpack and compare (30 directions × 6 formats)
 - Input schemas: fixtures, their proto and thrift conversions, and seed-generated schemas
 - Platforms observed: Windows x64 (C++ on MSVC), Linux x64 (C++ on GCC). Clang and macOS are not observed
 - Rust: observed on Windows x64 and Linux x64 (cargo 1.75 on the linux build agent)
 - Measured performance: [docs/public/BENCHMARK.md](docs/public/BENCHMARK.md)
+
+## Checked dppack round trips across seven languages
+
+Windows x64, i7-13700K, one worker. After 100,000 warm-up round trips, each language ran five batches of 100,000 for Point(x = −1, y = 256), checking both fields every time. Times are per batch; throughput uses the median batch.
+
+| Language | Min ms | Median ms | Max ms | Round trips/s | Errors / attempts |
+|---|---|---|---|---|---|
+| TypeScript | 4.171 | 4.186 | 6.304 | 23,891,437 | 0 / 500,000 |
+| JavaScript | 4.521 | 4.715 | 7.147 | 21,207,558 | 0 / 500,000 |
+| Python | 327.320 | 331.455 | 335.042 | 301,700 | 0 / 500,000 |
+| C++ | 4.497 | 4.548 | 4.630 | 21,985,270 | 0 / 500,000 |
+| C# | 6.051 | 6.290 | 7.913 | 15,897,746 | 0 / 500,000 |
+| Rust | 3.051 | 3.068 | 3.149 | 32,597,712 | 0 / 500,000 |
+| Go | 3.566 | 4.099 | 5.112 | 24,396,194 | 0 / 500,000 |
+
+### Go protocol performance
+
+Same two int32 values. Paired metrics are pack / unpack, measured in separate Go benchmarks. Protobuf, Thrift and JSON are comparison implementations. The generated Go codec supports dppack.
+
+| Go implementation | Wire bytes | Round trips/s | ns/op | Allocated B/op | Allocs/op |
+|---|---|---|---|---|---|
+| dppack | 17 | 24,396,194 | 27.52 / 19.91 | 32 / 8 | 2 / 1 |
+| JSON | 16 | 2,372,704 | 149.1 / 232.6 | 32 / 8 | 3 / 1 |
+| protobuf | 14 | 6,052,902 | 106.2 / 115.2 | 104 / 88 | 3 / 3 |
+| Thrift-binary | 15 | 4,528,370 | 182.3 / 244.0 | 240 / 240 | 4 / 4 |
+| Thrift-compact | 6 | 4,110,997 | 360.5 / 305.3 | 296 / 296 | 5 / 5 |
+
+### Repeated comparison with generated Go implementations
+
+Each cell is the median paired ratio of peer time to dppack time (pack / unpack). Above 1 means dppack was faster. Three runs of ten batches used identical field values.
+
+| Peer | Point | Event | Batch (16 events) |
+|---|---|---|---|
+| protobuf | 2.77× / 2.35× | 1.68× / 1.18× | 1.43× / 1.18× |
+| Thrift-binary | 2.78× / 1.96× | 2.37× / 1.87× | 2.34× / 1.85× |
+| Thrift-compact | 2.99× / 1.33× | 2.62× / 1.36× | 2.39× / 1.36× |
+| JSON | 6.12× / 7.98× | 6.10× / 6.53× | 5.99× / 6.50× |
+
+All 24 comparisons passed: the median in each run and the lower quartile of the 30 paired ratios exceeded 1. The smallest lower quartile was 1.12× for Batch decoding against protobuf.
+
+Eight Go workers also completed 100,000 nested Bundles round trips and rejected 100,000 truncated inputs in 114.6368 ms. [Methodology and Go implementation findings](docs/public/POINT_STRESS.md)
 
 ## Performance
 
@@ -304,7 +348,7 @@ One machine, one run. Written by `npm run bench -- --write-doc`.
 ```deuk
 namespace Dto
 
-struct Hero {
+record Hero {
   1> required int32 id
   2> required string name
   3> optional float hp
@@ -332,6 +376,7 @@ One codec per record. `format` = `dppack` `xpb` `xtbinary` `xtcompact` `dpjson` 
 | C# | `HeroCodec.Pack(hero, "dppack")` | `HeroCodec.Unpack(bytes, "dppack")` |
 | C++ | `dto::DpPack(hero, "dppack")` | `dto::DpUnpack(hero, bytes, "dppack")` |
 | Rust | `hero.dp_pack("dppack")?` | `Hero::dp_unpack(bytes, "dppack")?` |
+| Go | `data, err := deukpack.Pack(hero)` | `err := deukpack.Unpack(data, &hero)` |
 
 - Files are named by namespace, not by IDL file: `MyGame.Dto` → `my_game_dto`
 - `<ns>.codec.*` holds the codecs, `<ns>.*` the objects. Python: `<ns>_codec.py`, `<ns>.py`
@@ -364,7 +409,8 @@ deukpack gen                       # every language deukpack.json names
 deukpack gen --config <file>       # another config file
 ```
 
-- `init` writes `deukpack.json` in the current directory: the IDL, an output directory per language, `--cpp-allocator`, `--no-serializer`
+- `init` writes `deukpack.json` in the current directory: the IDL, an output directory per language, `--cpp-allocator`, `--enum-text`, `--no-serializer`
+- `"enumText"` picks the json text of enum members: `snake_case` by default, `name` for the member as written (see IDL.md)
 - An existing file is an error; `--force` replaces it
 - Paths are relative to `deukpack.json`. An unknown key, an unknown language or empty `languages` is an error
 - Each language's output carries its own format runtime: no per-language DeukPack package to install
@@ -373,7 +419,8 @@ deukpack gen --config <file>       # another config file
 ### Common
 
 - Input: one `.deuk`, `.proto` or `.thrift` file
-- `--lang`: `typescript` `javascript` `python` `cpp` `csharp` `rust`; several go to `<out>/<language>/`
+- `--lang`: `typescript` `javascript` `python` `cpp` `csharp` `rust` `go`; several go to `<out>/<language>/`
+- Go generates package `deukpack`. Use `New<Record>()` for schema defaults, `Pack(record)` and `Unpack(data, &record)` for dppack. The Go codec uses the standard library and currently supports dppack only.
 - Output: objects, codecs and the format runtime; `--no-serializer` emits objects only
 - C++ arena: `--cpp-allocator pmr` makes generated objects use `std::pmr` containers and propagates the memory resource you pass through every nested level. The default stays plain standard containers. Keep one arena per thread or per message
 - C# output builds for both netstandard2.1 and the installed .NET runtime, in C# 9 syntax

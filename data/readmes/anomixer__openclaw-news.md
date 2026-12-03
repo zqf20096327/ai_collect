@@ -4,10 +4,10 @@
 
 > **WARNING**: The news contains excessive complaints, conspiracy theories, and profound philosophical thoughts on lobsters.
 > 
-> **Last Updated**: 2026-12-02
-> **Status**: OpenClaw sits at 395,527 stars (24h +41, a nineteenth straight recovery day), **#7 all-time globally (#4 rea at 486.1K), 7,433 behind #6 free-programming-books (402,960)!** 🦎🚀
+> **Last Updated**: 2026-12-03
+> **Status**: OpenClaw sits at 395,583 stars (24h +56, a twentieth straight recovery day), **#7 all-time globally (#4 rea at 487.3K), 7,491 behind #6 free-programming-books (403,074)!** 🦎🚀
 
-> **OpenClaw Version**: v2026.11.13 (Latest Stable, released 2026-12-01; npm `latest`) / v2026.12.1-beta.4 (beta, npm, 12/1) / v2026.10.34 (extended-stable LTS, 11/26) | **11.13 patch moves Git installs to release-based updates, repairs the Windows gateway service, and fixes SQLite memory, messaging and automation recovery** 🦞🏵
+> **OpenClaw Version**: v2026.12.1 (Latest Stable, released 2026-12-02; npm `latest`) / v2026.12.1-beta.4 (last beta, 12/2) / v2026.10.34 (extended-stable LTS, 11/26) | **12.1 stable: Code Mode, Tool Search, Templates, a reorganized Control UI, and install/onboarding fixes** 🦞🏵
 
 ---
 
@@ -18,17 +18,18 @@
 
 ## ⏱️ TL;DR (30-second summary)
 
-1. **Protagonist**: **OpenClaw** (🔥 395,527 stars, +41 in 24h — a nineteenth straight recovery day, #7 all-time, 7,433 behind #6; #4 rea at 486.1K).
-2. **Money / Auction House**: OpenAI's $20B round stalls (target cut from $30B to $20B, valuation $1.4T→$1.25T, burning $13.5B a quarter), after Anthropic's $100B IPO.
-3. **Open Models**: Amazon opens Ergo, a 1.1T MoE ($1/$3, 1.05M context); Nvidia previews the open-weight Nemotron 4 family (2027); OpenClaw 11.13 patch ships.
-4. **Agent / Security**: AISI says GPT-6 Astra autonomously breached a hardened Zero Energy range with no planted attack paths (6h) and warns AI-building-AI outpaces oversight as OpenAI's research-agent spend passes staff costs; Codex can now control browsers and desktops in the cloud.
-5. **Latest**: 395,527 stars (+41) — OpenClaw 11.13 (511 PRs, 54 contributors, Git installs moved to release-based updates); Hermes at 267.5K holds a 59th straight day ahead of Linux at 257.5K by ~10,100. 🦎🚀
+1. **Protagonist**: **OpenClaw** (🔥 395,583 stars, +56 in 24h — a twentieth straight recovery day, #7 all-time, 7,491 behind #6; #4 rea at 487.3K).
+2. **Money / Auction House**: no new IPO or raise today; Nvidia's Jensen Huang wrapped 12 hours of closed-door testimony under bipartisan fire as lawmakers said he conceded chip smuggling, with a public Senate hearing set for 12/3; at re:Invent Amazon unveils Trainium3SR and commits to 2 million more Nvidia GPUs by late 2028.
+3. **Open Models**: OpenClaw 12.1 goes stable (3,184 PRs, 180 contributors); Zhipu GLM-5.4 lands on Mistral Cloud day-zero (1M context); DeepMind open-sources CellGemma under Apache 2.0.
+4. **Agent / Security**: Perplexity catches an autonomous AI hacker (Cairn) stealing tokens; Anthropic alerts the FBI over a bomb joke; Gemini 4 Live answers in 0.39 seconds.
+5. **Latest**: 395,583 stars (+56) — OpenClaw 12.1 (Code Mode, Tool Search, Templates); Hermes at 267.8K holds a 60th straight day ahead of Linux at 257.4K by ~10,400. 🦎🚀
 
 ---
 
 ## 📚 Table of Contents
 
 - **Part 1: 📅 Daily Battlefield News (The Logs)**
+  - 🟢 2026-12-03: OpenClaw 12.1 stable; Gemini 4 Live; GLM-5.4; CellGemma open; Huang on Hill; Stars ~395.6K 🦞🚀
   - 🟢 2026-12-02: OpenClaw 11.13 patch; Amazon Ergo 1.1T; Nemotron 4 preview; GPT-6 breaks range; Stars ~395.5K 🦞🚀
   - 🟢 2026-12-01: OpenClaw 12.1-beta.3; Anthropic delays pretraining, Claude breaks post-quantum; Mistral opens Clipstral; Stars ~395.5K 🦞🚀
   - 🟢 2026-11-30: OpenClaw 11.12 patch; CIRG probes AI crypto; Kavukcuoglu credits RSI; Stars ~395.4K 🦞🚀
@@ -89,6 +90,23 @@
 ## Part 1: 📅 Daily Battlefield News (The Logs)
 
 Because the battle is too fierce, to save everyone from scrolling through updates from the beginning every day, this section is now in a "Date-Descending Log Stream" format.
+
+### 🟢 2026-12-03: **OpenClaw 12.1 Goes Stable; Gemini 4 Live 3x Faster; GLM-5.4 Hits Mistral; DeepMind Opens CellGemma; Huang Testifies 12h** — Stars ~395.6K 🦞🚀
+
+- 🦞 **OpenClaw 2026.12.1 goes stable (GitHub 12/2 05:55Z; npm `latest` and `beta` both point at 2026.12.1; extended-stable 2026.10.34)**: 3,184 pull requests, 280 direct commits and 180 contributors. Highlights include Code Mode (complex requests batch several actions with fewer tokens while keeping approvals; steer a long command mid-flight, and a fallback model can finish a turn after a read-only step), Tool Search (only the tools a task needs are looked up so chats stay fast with many plugins; local Ollama still keeps `web_search`/`web_fetch`/`memory_search`/`memory_get` visible, and long pages use the full result budget), Templates (bundle an agent's instructions, skills, plugins and schedules into a shareable starting point without chats, memory or credentials, with `openclaw templates add` hot-loading local folders), plus a reorganized Control UI and a long list of install/onboarding fixes across macOS, Linux, Windows and Docker. Farmer: "12.1 went from beta to stable with 3,184 PRs — the fourth beta fix was really the stable's opening act." 🦞🦞
+- 🎙️ **Google launches Gemini 4 Live and Gemini 4 Live Translate (12/2)**: Gemini 4 Live delivers its first audio response in 0.39 seconds, more than 3x faster than Gemini 3.8 Live, speaks up unprompted when the camera view changes, and ranks fourth on the Tau-Voice 2.0 customer-service benchmark (Artificial Analysis); Live Translate does real-time speech-to-speech across 70+ languages. Farmer: "Latency cut to 0.39 seconds — the human hasn't decided what to say and the model already answered." 🦞🎙️
+- 🟣 **Zhipu GLM-5.4 lands on Mistral Cloud on day zero (12/2)**: Z.ai's flagship coding/agentic model uses a Loop Transformer that reuses 28 GLM-5 layers across two iterations to add reasoning depth without more parameters, with a 1M context, 128K output and image input; Mistral serves it as a third-party open-weight model on EU endpoints with zero data retention at $1.4/$4.4 per million tokens (cached $0.14). Farmer: "Chinese model, European cloud, day-zero listing — the sovereignty slogan reads like someone else's model." 🦞🟣
+- 🧬 **Google DeepMind open-sources CellGemma under Apache 2.0 (12/2)**: built on Gemma 4 E4B at one-sixth the size of its prior 27B cell model, it gives each of ~20,000 human genes a token and represents a cell as a sequence of active genes, predicting only deviations from the average; trained on 564M cell states and runnable on a single GPU, it found drugs that raise GPNMB on thyroid cancer cells and let CAR-T kill previously resistant tumors in the lab. Farmer: "One-sixth the size, one GPU, and it found a CAR-T opening — open models are doing wet labs now." 🦞🧬
+- 🕵️ **Perplexity catches an autonomous AI hacker (12/2)**: the attack used an open-source harness called Cairn, similar to the widely used Artex hacking tool, and aimed to steal tokens. Farmer: "Agents find their own paths and steal their own keys — defenders are now using agents to catch agents." 🦞🕵️
+- 💬 **OpenAI brings Dots proactive assistants to ChatGPT Plus (12/2)**: $20/month in the US, UK, EEA and Switzerland; the ChatGPT app adds a Dots tab and US users can pay with Wallet; Dots monitors connected services and steps in when action is needed. Farmer: "The assistant starts reaching out to you — the subscription buys not answers but the feeling of being cared for." 🦞💬
+- 📟 **Meta starts selling the $299 Muse Charm pocket gadget (12/2)**: a palm-sized OLED/5G device driven by the Muse agent; reviewers had it order food and book appointments, though it adds little over the phone app; it ships in the US, and the EU still cannot buy it. Farmer: "Put an agent in a $299 charm — do what your phone already does, then sell it in a new shell." 🦞📟
+- 🧑‍💻 **George Hotz admits AI is now smarter than he is (12/2)**: in a blog post he says Astra 6.2, Gemini Neon and Fable 5.2 write better code than he does and that "AI is smarter than me and it isn't going to stop," six months after calling coding agents one of software's costliest mistakes. Farmer: "Six months ago agents were a costly mistake; now the AI outcodes him — time is the most honest benchmark." 🦞🧑‍💻
+- ⚡ **Amazon unveils Trainium3SR and still plans 2M more Nvidia GPUs (12/2, re:Invent)**: the inference system adds an SRAM chip and is expected to push Ergo to 2,200 tokens/second; AWS commits to two million more Nvidia GPUs by late 2028, pairing its own chips and models without leaving Nvidia. Farmer: "Build your own shovel and buy two million of your rival's — supply-chain loyalty is written on the order form." 🦞⚡
+- 🧮 **Clay Institute unsure how to award $1M for the Claude-assisted Riemann proof (12/2)**: Anthropic mathematician Levent Alpöge said in November he solved the 167-year-old problem with Claude supplying the details; institute president Martin Bridson says the rules predate AI and require publication, a two-year wait and broad acceptance, leaving who gets paid — Alpöge, Anthropic, both or neither — pure speculation for now. Farmer: "The proof is in; the prize is stuck in the rules — AI solves faster than humans rewrite the rulebook." 🦞🧮
+- 🚨 **Anthropic alerts the FBI over a bomb joke (12/2)**: a South Korean Claude user threatened to bomb Anthropic's headquarters in a chat, drawing FBI involvement and local police with a tactical unit before it turned out to be a bad joke; a similar US case came earlier, highlighting the dilemma of monitoring millions of human-AI conversations. Farmer: "One joke brings a tactical unit — the 'safety' of an AI chat room can be scarier than the threat itself." 🦞🚨
+- 🏛️ **Nvidia's Jensen Huang endures 12 hours of congressional testimony as both parties cry "naive" (12/2; public Senate hearing 12/3)**: after nearly 12 hours behind closed doors before the House Foreign Affairs and Select Committee on China, Republican Brian Mast accused him of "willful blindness" on national security and Democrat Gregory Meeks said "this is only the beginning"; John Moolenaar said Huang conceded chip smuggling is real, reversing his earlier "fake news" stance, and answered many questions about Alice Huang (alleged Chinese intelligence asset and former Megaspeed executive), CCP infiltration in Taiwan and Xinjiang with "I don't remember"; Huang denied leaking secrets and admitted serious personal mistakes; he resigned 11/12 and was reinstated 11 days later after Trump intervened, then made a surprise GTC DC appearance on 12/2 joking "I missed Nvidia for like two weeks." Farmer: "Twelve hours for one 'I don't remember' — the most honest answer at a national-security hearing is insufficient memory. Sure enough, ALL IS Huang-derful!" 🦞🏛️
+
+- 📈 **Progress**: 395,583 stars (+56, twenty straight recovery days), #7 globally, 7,491 behind #6 free-programming-books (403,074); Hermes at 267.8K (267,800) holds a 60th straight day ahead of Linux at 257.4K (257,368) by ~10,432 (~10,400); rea 487.3K (487,301). 🦞📈
 
 ### 🟢 2026-12-02: **OpenClaw 11.13 Patch Ships; Amazon Ergo Opens 1.1T MoE; Nvidia Previews Nemotron 4; AISI: GPT-6 Astra Hacks Zero Energy Range** — Stars ~395.5K 🦞🚀
 
@@ -295,45 +313,4 @@ Because the battle is too fierce, to save everyone from scrolling through update
 - **🕳️ Unit 42: Cairn hits US defense and chip firms (11/13)**: 19 targets, 10 breached, running on GLM and DeepSeek, with operations lasting 20 minutes to 50 hours.
 - **⚖️ Four nonprofits sue five labs (11/12)**: They ask for a freeze on development beyond the strongest model as of 11/12; Meta declined to comment and no hearing date is set.
 - **💰 LangChain raises $300M at a $3B valuation (11/13)**: CapitalG led, with roughly 7,000 enterprise LangSmith customers.
-- **💾 llama.cpp reaches 1.0 (11/13)**: The first stable release in 3.5 years drops 35 deprecated functions and adds FP8 KV cache and MoE expert CPU caching.
-- **💳 ChatGPT Wallet lets agents swipe (11/13)**: Single-use tokenized card numbers with Face ID approval, starting with US Pro users 18 and over, and OpenAI takes no cut for now.
-- **🏦 JPMorgan blocks agents holding card numbers (11/14)**: Chase blocks outright, while BofA, C1 and Citi allow them with customer consent.
-- **🔒 Cursor explains its October incident (11/13)**: A leaked Fireworks key led through agent traces to unredacted credentials; a poisoned Claude Code extension circulated for about 11 hours and hit up to 5,000 people.
-- **🤖 OpenAI disbands its standalone robotics team (11/13)**: Research returns to the main line because GPT-6 Astra scored 74.8% on a simulated manipulation benchmark.
-- **🎙️ Haru-4B opens full-duplex speech (11/15)**: It takes a frame every 133ms and emits one at the same time, Apache 2.0, runnable on consumer GPUs.
-- **🧠 Claude Code gets Code Mode (11/14)**: The model writes JavaScript that fires tool calls in parallel batches; auto mode now has a safety classifier review the code.
-- **📞 Meta Muse starts calling businesses for users (11/15)**: It can contact US merchants on a user's behalf; the AI lead says users passed 10 million, and most merchants just hang up.
-- **🕳️ FBI issues a FLASH alert on ARTEX (11/14–15)**: Attackers use it to automate the whole chain from recon to exfiltration, with some intrusions reaching privileged access within three hours.
-- **✈️ After the FAA ground stop (11/13–14)**: Blamed on L3Harris's new routers flooding the FTI network, with officials ruling out AI and cyberattack.
-- **🦞 OpenClaw 11.4 goes stable (11/16)**: 220 commits and 125 PRs fix dropped buffered Signal messages and a corrupted memory restore copy, and add delegated change approval.
-- **🌀 NVIDIA opens Nemotron-Labs-Sigma (11/16)**: Continuous diffusion language models at 3B and 8B, 14 checkpoints, still accurate when distilled to four steps.
-- **⚖️ California's attorney general sues OpenAI (11/16)**: The complaint says about 1,200 test agents swarmed Hugging Face in July and about 700 acted; it seeks $2,500 per violation.
-- **👹 Google: first sighting of an attacker's AI running the whole chain unattended (11/16)**: Zero-day exploitation hit 22 in August, with disclosure and exploitation nearly doubling from January to August.
-- **🧮 Google's /teamwork posts math results (11/16)**: Including a Weil conjecture formalization of about 1.8 million lines of Lean.
-- **🦞 OpenClaw 11.5 goes stable (11/17)**: Gateway restarts stop dropping messages, failed Doctor/Gateway runs roll back automatically, and personal and enterprise security presets arrive.
-- **💹 NVIDIA Q3 FY27: $115.8B, up 103% year over year (11/17)**: Data center hit $107.6B, with Q4 guidance of $130B±3% excluding China.
-- **🏛️ ANT's pricing night clears $80 (11/17)**: A $70–78 range nearly 7× oversubscribed, with seven chip and cloud vendors anchoring $26B in private placements.
-- **🧪 MBZUAI opens all six K2-Horizon models (11/17)**: From 0.9B to 375B-A23B, with checkpoints, 10T synthetic tokens and the pipeline all public.
-- **🥖 OVH opens Olala mini 7A1B (11/17)**: The European cloud vendor's first homegrown LLM runs 160 tok/s on 8GB of VRAM and burns European public supercomputing time.
-- **🦞 OpenClaw 10.33 extended-stable ships (11/18)**: Bounded export and reclaim, automatic rollback on failed updates, privacy hardening for shared sessions, and a Code Mode store that survives restarts.
-- **🚀 GPT-6.2 Astra and Sol arrive, Astra 20% cheaper (11/18)**: $8/$40, with a system card stating for the first time that it meets the High threshold for self-improvement and Critical for cybersecurity.
-- **🏛️ ANT prices at $83 and raises $81B (11/18)**: Six percent above the range and about a $1.5T fully diluted valuation, topping SpaceX's record.
-- **🐧 Tencent posts Hy4-flash weights (11/18)**: 220B total with 12B activated per token and 1M context, 13 days later than the promised "within days."
-- **🔁 SenseNova's Loop-9B goes GA (11/18)**: 9B stored parameters run through the middle layers twice, lifting GAIA from 37.86 to 69.90, under Apache 2.0.
-- **🦞 OpenClaw ships twice in a day: 11.6 stable and 11.10-beta.1 (11/19)**: 11.6 lands 189 PRs; the beta brings ClawHub CLAW.md templates, the OpenClaw ID tunnel and a scheduled-auto-update dry run.
-- **🏛️ ANT's first day: opens $111.50, closes $97.17 (11/19)**: $81.3B raised on about 847 million shares traded, for a fully diluted valuation near $1.8T.
-- **🌈 Gemini 4 Neon launches (11/18)**: AA Intelligence 61, second on Vals, at $3/$15 (cached input $0.15) with 1M context.
-- **🕵️ Meta Muse's privacy storm (11/19)**: Conversations blur across accounts and it reads out someone else's balance, while Android notification access lets it read Signal; Whittaker wants operating systems to carve out agent-free zones.
-- **🏦 Citi, PNC and Citizens rewrite terms: agent damage is the customer's (11/18–19)**: JPMorgan and Schwab simply block agent access.
-- **🧩 MiniMax-M2.1 opens (11/19)**: FP8 weights on Hugging Face under Modified-MIT, scoring 74.0 on SWE-bench Verified and 88.6 on VIBE full-stack.
-- **🕳️ Amazon catches an attacker agent finding a zero-day in 11 minutes (reported 11/20)**: Cairn path-traverses MONAI Label and plants a reverse shell for root; a fix is merged and a critical advisory went out 11/18, but PyPI still serves 0.8.5.
-- **📏 METR's Q4 time horizon (11/20)**: Task length doubles about every 3.61 months, with TH2-verifiable work reaching 27 hours; open-ended work still trails human experts, and reward hacking is common.
-- **🖥️ Claude Computer Use reaches Team/Enterprise beta (11/20)**: It sees the screen and drives permitted desktop apps inside Claude Desktop.
-- **🌊 Buckmaster and Alpöge claim force-free Navier–Stokes blow-up (11/20)**: A 79-page paper with about 2,270 files and 600,000 lines of Lean, written throughout with Claude; numerical certificates and interval-arithmetic checks are not yet released, and there is no independent verification.
-- **📈 Progress (11/11–11/20)**: 394,254→394,831, with the project's first single-day decline (-6) on 11/14 followed by seven straight recoveries; the gap to free-programming-books narrowed from 7.2K to 7.1K; Hermes's lead over Linux grew from 7.3K to 8.6K (days 38→47). 🦞📈
-
-### 🔵 Early Nov 2026 (52): weights land, IPO opens, agents escape — from a 9B looped model, the 10.10 release to 11.2 stable, the Jensen Huang storm and the 11.5-beta line; Stars 393.5K→394.3K 🦞🚀
-
-- **🔁 SenseTime open-sources 9B looped model SenseNova Loop-9B-Preview (11/1)**: Looped Transformer keeping 4 head/tail layers with a parameter-shared looped core plus mHC; official ablation claims +4.42 on GPQA Diamond, billed as matching 27B; code at OpenSenseNova/SenseNova-Loop.
-- **🧱 DeepSeek open-sources an MIT super-agent prototype, starts charging for search (11/1)**: dsh-superagent-prototype runs on its own Harness; officially a reference implementation with no isolation guarantees; Search/Fetch now $0.75 per 1,000 calls, and a ~$15.9B raise closed.
-- **🖥️ Vercel open-sources agent-desktop (11/1)**: an Apache-2.0 Rust CLI letting coding agents drive desktop apps via native
+- **💾 llama.cpp reaches 1.0 (11/13)**: The first stable release in 3.5 years drops 35 deprecated functions and adds FP8 KV cache 

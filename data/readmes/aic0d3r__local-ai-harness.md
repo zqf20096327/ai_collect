@@ -32,7 +32,7 @@ Measured on Strix Halo 128 GB ([benchmarks](docs/BENCHMARKS.md#engines-on-strix-
 <!-- community-bench:start -->
 Community-reported, not verified here ([all results](docs/COMMUNITY-RESULTS.md); `./harness bench --share` adds yours):
 
-- Strix Halo, 128 GB unified: 89.9 t/s decode on code, CIRU v1.7.0 · ciru-inkling-2-mini (n=1)
+- Strix Halo, 128 GB unified: 88.7 t/s decode on code, CIRU v1.7.0 · ciru-inkling-2-mini (n=1)
 <!-- community-bench:end -->
 
 **Inkling 2 Mini** is the default on most hardware. Vendor-published scores (Thinking Machines) put it ahead of Qwen3.8-27B
@@ -183,7 +183,7 @@ On Strix Halo, setup asks which model you want and picks its fastest engine. Off
 
 | model | engine on Strix Halo, measured here | abliterated |
 |---|---|---|
-| Inkling 2 Mini | CIRU: 95.6 t/s decode, 2,168 t/s prefill (osmos 46.8 / 1,107; gufo ~47-59 reported) | yes (CIRU, osmos) |
+| Inkling 2 Mini | CIRU: 95.6 t/s decode, 2,168 t/s prefill (osmos 48.2 / 1,157; gufo ~47-59 reported) | yes (CIRU, osmos) |
 | Tess 4.5 26B-A3B (an Inkling 2 Mini fine-tune) | CIRU, 96.6 t/s decode, 2,149 t/s prefill | no |
 | Inkling 2 Small | osmos, 256K context from SSD, ~30 t/s (maintainer's report; osmos's README: 22.5) | no |
 | Qwen3.8 Flash-Next 125B | halogen 71.6 t/s; among open-source engines Strata decodes faster, gufo prefills faster; osmos's 512K pack is listed after them (~51.5 t/s reported, not measured here) | yes |

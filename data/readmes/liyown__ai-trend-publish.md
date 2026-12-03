@@ -1,553 +1,271 @@
-# TrendPublish
+<p align="center">
+  <img src="docs/assets/hero.webp" alt="TrendPublish v4 — 多源采集、ReAct 查证写作、审核校验与多渠道发布" width="100%" />
+</p>
 
-TrendPublish
-是一个面向微信公众号的自动化选题与发布系统。它从你指定的数据源中抓取内容，用 AI
-做选题、证据补全、排序、标题、正文生成、审稿、排版和配图，最后生成可预览的
-dry-run 产物或创建微信公众号草稿。
+<h1 align="center">TrendPublish v4</h1>
 
-它不是一个简单的 RSS
-摘要脚本，而是一条可观察、可回滚、可调参的文章生产流水线：每次运行都会留下步骤、错误、质量审稿、HTML、图片和配置快照，方便你复盘为什么这篇文章值得发，以及哪里需要人工介入。
+<p align="center">
+  <strong>以 ReAct Agent 为核心的自托管内容生产与多渠道发布工作台</strong><br />
+  先查证并冻结带出处的母稿，再按每个账号的写作风格与排版模板安全分发。
+</p>
 
-项目当前聚焦一条主链路：**微信文章自动发布**。本地、Docker 和 Cloudflare
-都使用同一套 TypeScript 配置模型；Dashboard
-中可编辑数据源、文章方案、共享能力和定时规则，下一次运行即时生效，密钥仍留在部署环境中。
+<p align="center">
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#系统架构">系统架构</a> ·
+  <a href="#核心能力">核心能力</a> ·
+  <a href="#微信公众号-ip-白名单方案">微信 IP 方案</a> ·
+  <a href="#v4-不兼容说明">⚠️ v4 不兼容说明</a> ·
+  <a href="#更多文档">文档</a>
+</p>
 
-![star](https://atomgit.com/liyown/ai-trend-publish/star/badge.svg)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-20.11%2B%20%7C%2024%2B-339933.svg" alt="Node.js" /></a>
+  <a href="https://www.npmjs.com/package/@becomeopc/trendpublish"><img src="https://img.shields.io/npm/v/@becomeopc/trendpublish.svg?label=%40becomeopc%2Ftrendpublish" alt="npm" /></a>
+  <a href="https://github.com/liyown/ai-trend-publish/pkgs/container/ai-trend-publish"><img src="https://img.shields.io/badge/Docker-GHCR%20%7C%20Docker%20Hub-2496ED.svg" alt="Docker" /></a>
+</p>
 
-示例公众号：**AISPACE科技空间**
+> [!WARNING]
+> **v4.0 破坏性重构提醒（不兼容 v1 / v2 / v3）**：v4 彻底移除 Cloudflare Workers / D1 / R2 与 `vite-plus`，转向 **Node.js + Drizzle SQLite + npm CLI / Docker** 自托管架构，**不提供旧数据库迁移、旧配置导入或旧版 Relay 兼容**。老用户请务必保留原数据并使用**全新目录 / 新实例**部署，详情见 [v4 不兼容说明](#v4-不兼容说明)。
 
-社区交流：
-
-- Discord: https://discord.gg/mrZvBHNawS
-- QQ 群：
-  <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=E68gaXeajH49WXeIiawSS2Smr6uaSYe5zG9VDAEZa6sJgnNTcZd5X7r%2Fi3G6qVOa&busi_data=eyJncm91cENvZGUiOiI3Mzc5MDI3MzEiLCJ0b2tlbiI6Ijd2ZWN6THd6VFQ1TkNvYVJwQVpIbEtRSlM2UTJnYWhlMGxVMWhGUlNKMkV3MytoQWl6bUdNRGl3QjE0bklJMTUiLCJ1aW4iOiIxNTM2NzI3OTI1In0%3D&data=x1m4pt9JPKytsxKlmRh7duo4bnkRCLdhOFY_BhQenSr2dav7_0PoNpJc2sMzZdj3sKt9EPMR_AD9hlwI78HKUA&svctype=4&tempid=h5_group_info" target="_blank" rel="noopener noreferrer">TrendPublish-1</a>
-
-## 为什么做这个
-
-日更类公众号真正耗时的不是“让模型写一段摘要”，而是稳定地完成这些事情：
-
-- 找到足够好的材料，而不是每次只抓到一批重复新闻。
-- 判断今天该写什么，哪些只适合短讯，哪些应该跳过。
-- 保留证据链，避免文章看起来流畅但事实支撑不足。
-- 标题和正文要像人写的内容，不能一眼看出是模板化 AI 速递。
-- 图片、排版、微信兼容 HTML、草稿发布、失败重试都要稳定。
-- 出错时要能看到是哪一步失败，而不是只得到一个终端异常。
-
-TrendPublish 的设计目标就是把这些步骤变成一条清晰的自动化流程：AI
-可以参与选题和创作，但每一步都可追踪、可配置、可 dry-run。
-
-## 核心特点
-
-- **文章质量优先**：内置选题聚类、编辑决策、文章计划、质量审稿和最多一次定向修订，不只做摘要拼接。
-- **多源内容发现**：支持普通网页、RSS/RSSHub、FireCrawl、Jina
-  Reader/Search、Brave、Tavily、Exa、Serper、NewsAPI、GDELT、Hacker
-  News、arXiv、Twitter/X、Xquik。
-- **证据链与补充搜索**：可以用搜索型数据源补全上下文，把选题依据和风险写进运行产物。
-- **微信友好渲染**：内置多套公众号模板，支持 `dynamic` 动态排版，所有 HTML
-  都会做微信兼容清洗。
-- **AI 配图**：支持阿里云图片生成和 MiniMax 图片生成，可用于封面图和正文配图。
-- **可观察工作流**：Dashboard
-  可查看运行列表、步骤时间线、错误解释、质量报告、HTML/JSON/图片产物。
-- **多公众号矩阵运营**：relay 负责安全代理多个公众号，Dashboard
-  维护每个账号的定位、受众、语气、默认文章方案，并支持矩阵 dry-run。
-- **运行时配置中心**：数据源、文章方案、能力 Profile、定时规则可在 Dashboard
-  修改，下一次运行生效。
-- **部署方式灵活**：本地/Docker 保持完整能力；Cloudflare 使用
-  Worker/Workflows/D1/KV/R2 原生运行；微信真实发布可通过固定 IP relay。
-- **能力可扩展**：大模型、抓取、图片生成、通知、向量去重、发布都以
-  provider/adapter 方式接入，后续扩展不会改穿业务层。
-
-## 产品界面
-
-发布中心会先告诉你最近一次运行结果、当前是否建议进入草稿箱，以及下一步应该检查什么。
-
-![TrendPublish 发布中心](https://oss.liuyaowen.cn/images/dashboard-publish-center.png)
-
-运行页展示每次 workflow
-的步骤、耗时、错误、人工反馈和产物入口，便于定位问题和复盘文章质量。
-
-![TrendPublish 运行详情](https://oss.liuyaowen.cn/images/dashboard-runs.png)
-
-质量复盘页包含选题工作台，可以看到候选主题、入选/跳过原因、账号适配和审稿结果。
-你也可以直接给候选主题标记“锁主线 / 采用 / 跳过”，这些反馈会进入账号级学习，
-帮助下一次选题更贴近该账号的风格。
-
-系统设置页用于维护文章方案、定时规则、共享能力和高级
-JSON。日常使用不需要手写配置文件。
-
-![TrendPublish 系统设置](https://oss.liuyaowen.cn/images/dashboard-settings.png)
-
-## 适合场景
-
-- 每天自动整理 AI、技术、产品、商业或研究资讯，并发布到微信公众号。
-- 维护一组固定数据源，让系统自动发现值得写的选题。
-- 在正式发布前先 dry-run，审阅 HTML、配图、质量报告和错误。
-- 用 Cloudflare 定时运行，或在自己的服务器/Docker 上完整部署。
-- 后续希望扩展到小红书、邮件简报、飞书文档、静态站等其他内容出口。
-
-## 工作流
-
-```mermaid
-flowchart LR
-  A["数据源<br/>URL / RSS / Search / Social"] --> B["抓取与清洗"]
-  B --> C["去重与历史记忆"]
-  C --> D["选题聚类与排序"]
-  D --> E["证据补全"]
-  E --> F["文章计划"]
-  F --> G["正文 / 标题 / 配图"]
-  G --> H["质量审稿与修订"]
-  H --> I["微信兼容 HTML"]
-  I --> J{"dry-run?"}
-  J -->|是| K["保存 HTML / JSON / 图片产物"]
-  J -->|否| L["上传素材并创建微信草稿"]
-  K --> M["Dashboard 复盘"]
-  L --> M
-```
+---
 
 ## 快速开始
 
-### 1. 安装运行环境
+### 方式一：npm CLI（推荐，3 条命令直接运行）
 
-需要 Deno v2.0.0 或更高版本。
-
-Windows:
-
-```powershell
-irm https://deno.land/install.ps1 | iex
-```
-
-macOS / Linux:
+需要 **Node.js 20.11+**（推荐 Node 24+），无需克隆仓库或手动配 `.env`：
 
 ```bash
-curl -fsSL https://deno.land/install.sh | sh
+npm install -g @becomeopc/trendpublish
+trendpublish init && trendpublish daemon start
+trendpublish open
 ```
 
-### 2. 克隆项目
+执行后即自动初始化 `~/.trendpublish`（`0700` 权限）、在后台启动服务并自动携带本地 API Key 打开工作台：
+
+```text
+✓ 已初始化 ~/.trendpublish/config.json（端口 53683）
+✓ trendpublish 已在后台启动（pm2）
+→ 正在打开 http://127.0.0.1:53683/dashboard/workspace ...
+```
+
+- 需要使用 BecomeOPC 托管微信公众号 Relay 时，运行 `trendpublish login` 完成浏览器 OAuth 即可自动同步凭证；
+- 需要开机自启时，运行 `trendpublish service install`（支持 macOS `launchd` / Linux `systemd`）。
+
+### 方式二：Docker 单容器（服务器 / NAS）
 
 ```bash
-git clone https://github.com/liyown/ai-trend-publish
-cd ai-trend-publish
+mkdir -p config data && cp .env.example config/.env
+# 编辑 config/.env，将 TRENDPUBLISH_API_KEY 设为高强度随机密钥
+docker compose up -d
 ```
 
-### 3. 创建配置
+打开 `http://localhost:8000/dashboard/` 即可进入工作台。官方多架构镜像（`linux/amd64`、`linux/arm64`）同步发布于 `ghcr.io/liyown/ai-trend-publish:latest` 与 `docker.io/liuyaowen0925/ai-trend-publish:latest`。
+
+### 方式三：源码开发
+
+需要 **Node.js 24+** 与 **pnpm 10**：
 
 ```bash
-cp trendpublish.config.example.ts trendpublish.config.ts
-deno task doctor
+pnpm install && cp .env.example .env
+pnpm run doctor && pnpm run dev
 ```
 
-最小配置只需要服务密钥和一套大模型配置：
+<details>
+<summary>进入工作台后，5 步完成第一篇查证与发布</summary>
 
-```ts
-import { defineConfig } from "@src/utils/config/define-config.ts";
+1. **设置 → 连接**：新建并测试支持原生 Tool Calling 的 OpenAI 兼容模型连接，按需添加搜索（Tavily）、抓取（Jina Reader / Firecrawl）与生图（MiniMax / DashScope）。
+2. **内容准备**：配置**内容身份**（立场与禁忌）、**输入来源**（监控 URL / 关键词）与可选**知识库**。
+3. **内容方案**：绑定内容策略（`ContentStrategy`）、主模型与授权工具。
+4. **发布配置**：选择或复制定制**写作风格**（内置 5 套预设），按需通过对话制作**排版模板**并接入微信公众号账号。
+5. **工作台 → 任务**：创建带时区的 Cron 定时任务或点击「立即运行」，在**运行记录**实时查看 SSE 流并在**内容包**预览封面与 HTML 后发布。
 
-export default defineConfig({
-  server: {
-    apiKey: "your-api-key",
-  },
-  providers: {
-    ai: {
-      baseUrl: "https://api.deepseek.com/v1",
-      apiKey: "your-ai-api-key",
-      model: "deepseek-chat",
-    },
-  },
-  features: {
-    article: {
-      dryRun: true,
-      renderer: {
-        template: "minimal",
-        promptProfile: "technology",
-      },
-      sources: [
-        "https://news.ycombinator.com/",
-      ],
-    },
-  },
-});
-```
+</details>
 
-更多配置见 [配置说明](docs/configuration.md)。
+---
 
-### 4. 本地验证
+## 系统架构
 
-```bash
-# 检查配置和必填项
-deno task doctor
-
-# 预览全部微信模板
-deno task preview
-
-# 跑一次微信文章流程，不上传、不发布
-deno task article --dry-run
-
-# 跑多公众号矩阵 dry-run；不指定账号时使用全部启用账号
-deno task article --matrix
-deno task article --matrix --account main,lab
-
-# 启动本地 API 服务 + Dashboard 前端热更新
-deno task dev
-```
-
-`deno task dev` 会同时启动后端服务 `http://localhost:8000` 和 Vite Dashboard
-`http://localhost:5173/dashboard/`，前端修改会自动刷新并代理 `/api` 到本地后端。
-
-`article --dry-run` 会把渲染后的 HTML 输出到
-`src/temp/`，适合正式发布前检查正文效果。 `article --matrix`
-会为每个账号创建独立 dry-run，并在运行记录里生成矩阵父批次汇总和账号对比产物，
-用于检查主线、文章形态和质量分是否真正拉开差异。
-
-## 配置原则
-
-TrendPublish 的配置分成三层：
-
-- `providers`：只放外部服务凭证和默认能力参数。
-- `features.article`：决定微信文章工作流开启哪些功能、选择哪个
-  provider、使用什么参数。
-- `storage.runtimeConfig`：保存 Dashboard 可编辑的运行时业务配置。本地/Docker 用
-  SQLite，Cloudflare 用 D1；密钥不会写入数据库。
-
-例如，开启正文 AI 配图时：
-
-```ts
-providers: {
-  image: {
-    dashscope: { apiKey: "your-dashscope-api-key" },
-  },
-},
-features: {
-  article: {
-    bodyImages: {
-      mode: "missing",
-      provider: "dashscope",
-      count: 1,
-      size: "1024*1024",
-    },
-  },
-},
-```
-
-这样可以避免“凭证配置”和“功能开关”混在一起。
-
-## 常用功能开关
-
-| 目标           | 配置位置                                  | 说明                                                                         |
-| -------------- | ----------------------------------------- | ---------------------------------------------------------------------------- |
-| 选择文章模板   | `features.article.renderer.template`      | 支持 `minimal`、`longform`、`product`、`dynamic` 等                          |
-| 选择提示词风格 | `features.article.renderer.promptProfile` | 支持 `technology`、`business`、`product`、`developer`、`research`、`general` |
-| 配置数据源     | `features.article.sources`                | 直接写 URL，也可以用 `group:url` 指定抓取分组                                |
-| 配置抓取策略   | `fetchGroups`                             | 分组内 provider 按顺序 fallback                                              |
-| 开启封面生图   | `features.article.cover`                  | 支持 `dashscope` / `minimax`，需要对应 `providers.image.*.apiKey`            |
-| 开启正文配图   | `features.article.bodyImages`             | 失败时回退已有原文图片布局                                                   |
-| 开启向量去重   | `features.article.deduplication`          | 需要 embedding provider；本地/Docker 用 SQLite，Cloudflare 用 D1             |
-| 开启通知       | `features.article.notifications.channels` | 支持 Bark、钉钉、飞书                                                        |
-| 页面改配置     | `storage.runtimeConfig`                   | Dashboard 保存 Profile、数据源、抓取分组和定时规则，下一次运行生效           |
-| 接入日志观测   | `observability`                           | 所有 `Logger` 输出可镜像到 stdout、Axiom、Better Stack 或 HTTP ingest        |
-| 正式发布微信   | `features.article.dryRun: false`          | 本地固定 IP 用 `weixin`，Cloudflare 推荐 `weixin-relay`                      |
-| 多公众号发布   | `features.article.publisher.accountId`    | 对应 `providers.publish.weixin.accounts` 的账号 ID；relay 只做凭证透传代理   |
-| 矩阵运营       | Dashboard `账号矩阵`                      | 编辑账号定位、默认方案和来源分组，运行后展示账号级质量趋势、风险和学习建议   |
-
-完整字段说明见 [配置说明](docs/configuration.md)。
-
-## 数据源写法
-
-最简单的写法是直接放 URL：
-
-```ts
-features: {
-  article: {
-    sources: [
-      "https://news.ycombinator.com/",
-      "https://openai.com/news/",
-    ],
-  },
-},
-fetchGroups: {
-  default: ["auto"],
-},
-```
-
-需要指定抓取策略时，可以使用自定义分组前缀：
-
-```ts
-providers: {
-  fetch: {
-    firecrawl: { apiKey: "your-firecrawl-api-key" },
-    jina: { apiKey: "your-jina-api-key" },
-    twitter: { xquikApiKey: "your-xquik-api-key" },
-  },
-},
-fetchGroups: {
-  default: ["auto"],
-  web: ["firecrawl", "jina"],
-  social: ["twitter"],
-},
-features: {
-  article: {
-    sources: [
-      "web:https://openai.com/news/",
-      "social:https://x.com/OpenAIDevs",
-    ],
-  },
-},
-```
-
-`web:` 和 `social:` 不是固定 provider 名，而是你自己定义的抓取分组名。
-
-## 支持的服务
-
-当前版本建议先用一套稳定的大模型配置跑通主链路，再按需开启抓取增强、图片生成、
-去重和通知。
-
-### AI 大模型
-
-- OpenAI：[申请地址](https://platform.openai.com/api-keys)； `baseUrl` 填
-  `https://api.openai.com/v1`；`model` 按平台模型列表选择。
-- DeepSeek：[申请地址](https://platform.deepseek.com/api_keys)； `baseUrl` 填
-  `https://api.deepseek.com/v1`；常用模型为 `deepseek-chat`、
-  `deepseek-reasoner`。
-- 通义千问 / DashScope：[申请地址](https://bailian.console.aliyun.com/)；\
-  `baseUrl` 填 `https://dashscope.aliyuncs.com/compatible-mode/v1`；常用模型为\
-  `qwen-plus`、`qwen-max`。
-
-### 数据源获取
-
-- 普通网页 URL：直接写到 `features.article.sources`。
-- RSS / RSSHub：直接写 RSS URL；RSSHub 可配置 `providers.fetch.rss.baseUrl`。
-- FireCrawl：[申请地址](https://firecrawl.dev/)；配置
-  `providers.fetch.firecrawl.apiKey`。
-- Jina Reader / Search：[申请地址](https://jina.ai/reader/)；配置
-  `providers.fetch.jina.apiKey`。
-- Brave Search：[申请地址](https://brave.com/search/api/)；配置
-  `providers.fetch.brave.apiKey`，适合作为低成本通用搜索入口。
-- Tavily：[申请地址](https://www.tavily.com/)；配置
-  `providers.fetch.tavily.apiKey`，适合 AI research / agent 风格搜索。
-- Exa：[申请地址](https://exa.ai/)；配置 `providers.fetch.exa.apiKey`，
-  适合语义搜索和研究型选题。
-- Serper：[申请地址](https://serper.dev/)；配置
-  `providers.fetch.serper.apiKey`，适合需要 Google SERP 覆盖的场景。
-- NewsAPI：[申请地址](https://newsapi.org/)；配置
-  `providers.fetch.newsapi.apiKey`，适合新闻搜索，生产限制以官方套餐为准。
-- GDELT：无需 API Key，适合全球新闻线索。
-- Hacker News：无需 API Key，适合技术社区线索。
-- arXiv：无需 API Key，适合论文和研究线索。
-- Twitter/X：[申请地址](https://developer.x.com/)；配置
-  `providers.fetch.twitter.bearerToken`。
-- Xquik：[申请地址](https://xquik.com/en/api-keys)；配置
-  `providers.fetch.twitter.xquikApiKey`。
-- 关键词搜索数据源写成 `search:关键词`，路由到 `fetchGroups.search`。
-
-### 图片生成
-
-- 阿里云图片生成：[申请地址](https://bailian.console.aliyun.com/)；配置
-  `providers.image.dashscope.apiKey`。
-- MiniMax 图片生成：[申请地址](https://platform.minimax.io/)；配置
-  `providers.image.minimax.apiKey`，当前默认模型为 `image-01`。
-- 阿里云封面图默认模型：`qwen-image-2.0-pro`，更适合中文标题和封面版式。
-- 阿里云正文配图默认模型：`qwen-image-2.0`，也可手动配置 `wan2.7-image-pro`
-  或兼容旧模型 `wanx2.1-t2i-turbo`。
-- 正文配图通过 `features.article.bodyImages` 开启，可设置生成模型、数量和尺寸。
-- 后续：OpenAI Images、Gemini / Imagen、Replicate、Stability、ComfyUI。
-
-### 发布与素材
-
-- 微信公众号：[申请地址](https://mp.weixin.qq.com/)；配置
-  `providers.publish.weixin.appId` 和 `providers.publish.weixin.appSecret`。
-- Cloudflare 真实发布推荐使用
-  `weixin-relay`，微信凭证仍放在主服务配置中并按次透传。
-- 当前支持：封面上传、正文图片上传、草稿创建和发布。
-- 正式发布前需要在公众号后台配置 IP 白名单。
-- 后续：Twitter/X thread、Telegram、飞书文档、Notion、静态站点、Webhook。
-
-### 去重、存储和通知
-
-- 向量去重：DashScope Embedding；常用模型为 `text-embedding-v3`。
-- 存储：本地/Docker 使用文件和 SQLite；Cloudflare 原生模式使用 R2、KV、D1。
-- 通知：当前支持 Bark、钉钉机器人、飞书机器人。
-- 后续：OpenAI / Jina / BGE Embedding、PostgreSQL、SQLite、Vectorize、
-  企业微信、Telegram、Slack、Discord、邮件通知。
-
-## 微信模板
-
-模板通过 `features.article.renderer.template` 选择：
-
-- `minimal`：极简阅读风，适合稳定日更。
-- `longform`：长文杂志风，适合深度整理。
-- `product`：产品更新风，适合产品、工具、版本动态。
-- `darktech`：深色研究笔记风。
-- `dynamic`：AI 根据本次文章内容实时生成公众号正文 HTML，失败时自动回退
-  `minimal`。
-
-也可以使用 `default`、`modern`、`tech`、`mianpro`、`random`。模板展示见
-[模板文档](docs/templates.md) 或
-[在线展示](https://liyown.github.io/ai-trend-publish/templates)。
-
-## 常用命令
-
-```bash
-# 日常使用
-deno task doctor
-deno task dev
-deno task article --dry-run
-deno task article --matrix --account main,lab
-deno task article
-deno task preview
-
-# 质量检查
-deno task verify
-deno task test
-
-# 本地前端/文档开发
-deno task dashboard
-deno task docs
-
-# 部署
-deno task docker
-deno task relay
-deno task cf deploy
-```
-
-`deno task dashboard` 只启动 Dashboard 前端 dev server；日常开发推荐直接用
-`deno task dev`，它会同时启动后端和前端 watch。
-
-## 项目结构
-
-整体采用 modular monolith：业务能力集中在微信文章 feature，外部服务统一放在
-integrations，运行时和存储通过 ports 隔离。
+### 整体架构总览
 
 ```mermaid
 flowchart TB
-  UI["Dashboard / CLI / API"] --> APP["app/weixin-article<br/>应用组装层"]
-  APP --> WF["Workflow Runtime<br/>Local / Cloudflare"]
-  APP --> FEATURE["features/weixin-article<br/>业务编排与领域服务"]
-  FEATURE --> MODULES["modules<br/>排序 / 摘要 / Markdown 等内部能力"]
-  FEATURE --> PORTS["core/ports<br/>LLM / Fetch / Image / Publish / Store"]
-  PORTS --> INTEGRATIONS["integrations<br/>外部服务 Adapter"]
-  INTEGRATIONS --> EXT["LLM / Search / Image / Weixin / Notify"]
-  WF --> STORAGE["ArtifactStore / RunStateStore / VectorStore"]
-  STORAGE --> LOCAL["Local SQLite / 文件"]
-  STORAGE --> CF["Cloudflare D1 / KV / R2"]
+  subgraph Client["入口层"]
+    UI["Web Dashboard<br/>React 19 + TanStack Router"]
+    CLI["CLI & Daemon<br/>@becomeopc/trendpublish + pm2"]
+    API["REST API & SSE<br/>Hono RPC"]
+  end
+
+  subgraph Core["TrendPublish Runtime（单进程 Node.js）"]
+    SCH["AutomationScheduler<br/>时区感知 Cron 调度"]
+    AGENT["ReAct 主笔引擎<br/>原生 Tool Calling + 摘要裁剪"]
+    COMP["ArticleCompiler<br/>原句核验 + ContentPackage v5 冻结"]
+    PUB["PublicationRunner<br/>有界并发 + 幂等回执台账"]
+    BOT["ChatBot 会话引擎<br/>多轮对话制作排版模板"]
+  end
+
+  subgraph Store["持久化层"]
+    DB[("SQLite + Drizzle ORM<br/>29 张规范化关系表")]
+    OBJ[("对象存储<br/>Local Objects / S3")]
+  end
+
+  subgraph Ext["外部生态（经 Connectors + SSRF 防护）"]
+    LLM["OpenAI 兼容模型"]
+    SRC["搜索 & 抓取<br/>Tavily / Jina / Firecrawl"]
+    IMG["异步生图<br/>MiniMax / DashScope submit-poll"]
+    WX["微信公众号 API<br/>直连 / 住宅代理 / 固定 IP Relay"]
+  end
+
+  UI & CLI --> API
+  API --> SCH & AGENT & PUB & BOT
+  SCH --> AGENT
+  AGENT --> COMP --> PUB
+  AGENT & COMP & PUB & BOT --> DB & OBJ
+  AGENT --> LLM & SRC
+  PUB --> LLM & IMG & WX
+```
+
+### 内容生产与分发数据流
+
+```mermaid
+flowchart LR
+  I["内容身份 Identity"] --> P["内容方案 Plan"]
+  K["知识库 Knowledge"] --> P
+  S["URL / 查询来源"] --> P
+  C["能力连接 Connectors"] --> P
+  U["自动化任务 Cron / 手动"] --> P
+
+  P --> A["ReAct 查证写作 + 原句核验"]
+  A --> Q["冻结母稿 ContentPackage v5<br/>（SHA-256 校验）"]
+
+  Q --> D["PublicationRunner<br/>风格改写 → 证据重验 → 排版配图 → 幂等投递"]
+  WS["写作风格 WritingStyle"] --> D
+  CT["排版模板 ChannelTemplate"] --> D
+  ACC["发布账号 Accounts"] --> D
+
+  D --> W1["微信公众号 A"]
+  D --> W2["微信公众号 B"]
+  D --> WX["更多可扩展渠道"]
+```
+
+---
+
+## 核心能力
+
+### 1. 有出处、不胡编的 ReAct 查证引擎
+
+- **自主检索与按需精读**：原生 Tool Calling ReAct 循环自主决定搜索、抓取原文与核对证据；长正文在上下文中自动摘要裁剪，需要细节时按段精确读取，且完整支持崩溃恢复重放。
+- **确定性引用门禁**：作者与模型只编辑带 `evidence://` 注解的 Markdown，经 `ArticleCompiler` 对照冻结原文快照逐句核验；无效引用会被门禁拦截或移除，最终产出不可变且带 SHA-256 校验的 `ContentPackage v5`。
+
+### 2. 三层正交表达模型，一稿多号安全分装
+
+| 实体                              | 职责边界                                           | 变更影响                               |
+| --------------------------------- | -------------------------------------------------- | -------------------------------------- |
+| **`ContentIdentity`（内容身份）** | 定义立场、受众定位与绝对不碰的话题                 | 决定主笔选题与母稿视角                 |
+| **`WritingStyle`（写作风格）**    | 内置 5 套预设（可复制定制），控制语域、句长与节奏  | 发布前受控改写，**强制重验冻结证据**   |
+| **`ChannelTemplate`（排版模板）** | 渠道视觉规则（动态 HTML 覆盖率校验 / v2 固定 DSL） | 改版式不重写正文，支持跟随或锁定版本号 |
+
+### 3. 工程级幂等与断点续跑
+
+- **发布不是 Agent 工具**：真实外部写操作完全由 `PublicationRunner` 在校验通过后确定性执行，维护 `(packageId, destinationId)` 回执台账防止重复建草稿；遇歧义网络错误进入 `needs_attention` 状态，支持人工核销（`reconcile`）。
+- **异步生图不重复扣费**：生图拆解为 `submit / poll` 检查点；单目的地失败重试时直接复用已完成改写稿、封面图与 HTML，不重跑检索、不重复扣费。
+- **全链路安全防护**：所有 `/api/*` 强制 Bearer 鉴权（SHA-256 常量时间比对），网页抓取与 Relay 外链拉图均内置回环/内网/云元数据 SSRF 拦截与跳转逐跳复检。
+
+---
+
+## 微信公众号 IP 白名单方案
+
+针对微信公众平台固定出口 IP 白名单要求，v4 原生提供三种开箱方案：
+
+| 方案                               | 适用场景                        | 接入方式                                                                           | 隐私与状态                                             |
+| ---------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **BecomeOPC 托管 Relay（最省心）** | 使用 CLI 且无国内固定 IP 服务器 | 执行 `trendpublish login`，工作台选「微信公众号 Relay」并将托管出口 IP 加入白名单  | 仅本地记录订阅配额计数，**不落盘公众号密钥与文章图片** |
+| **账号级住宅 HTTP 代理**           | 已有固定出口 HTTP 代理          | 账号选「微信公众号（直连）」并填写账号级代理地址                                   | 仅该账号微信流量走代理，模型与搜索直连，绝不静默回退   |
+| **自部署固定公网 IP Relay**        | 已有固定 IP 国内 VPS            | 在 VPS 运行 `docker compose -f docker-compose.relay.yml up -d` 或 `pnpm run relay` | 共享密钥模式下完全无状态，**不落盘任何密钥或数据库**   |
+
+---
+
+## v4 不兼容说明
+
+TrendPublish v4.0 是面向自托管长期运行场景的彻底重写，**与 v1 / v2 / v3 版本不兼容**：
+
+| 维度             | 旧版（v1 / v2 / v3）                                  | 新版（v4.0+）                                                                        |
+| ---------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **部署运行时**   | Cloudflare Workers / Wrangler / D1 / R2 + `vite-plus` | 标准 Node.js + SQLite (Drizzle ORM) + npm CLI / Docker 单容器                        |
+| **配置方式**     | `trendpublish.config.ts` + 环境变量混存业务密钥       | 环境变量仅管基础设施；模型、连接、身份、账号全部通过 Dashboard 写入运行时存储        |
+| **数据存储**     | `node:sqlite` + JSON blob 旧迁移链                    | `better-sqlite3` + Drizzle ORM 29 张规范化表（**不支持旧库就地迁移**）               |
+| **内容生产模型** | 固定流水线（`researcher / writer / transformer`）     | 原生 Tool Calling ReAct 主笔 + `ContentPackage v5` + `WritingStyle` + 确定性发布器   |
+| **微信 Relay**   | 旧版透传接口                                          | 新版协议（`/api/weixin/validate-ip` 版本核验、SHA-256 校验、SSRF 防护、Entitlement） |
+
+**迁移建议**：请勿将 v4 直接指向旧版数据库目录；建议备份旧实例后用全新目录启动 v4，并在 Dashboard 中重新配置模型连接、内容身份与公众号账号。需要停留在旧架构的用户请锁定对应的历史 Release Tag（如 `v2.x`）。
+
+---
+
+## 常用命令与工程结构
+
+<details>
+<summary>CLI 全部命令（<code>@becomeopc/trendpublish</code>）</summary>
+
+```bash
+trendpublish init                                            # 初始化 ~/.trendpublish（生成 API Key 与固定端口）
+trendpublish start                                           # 前台启动服务
+trendpublish open                                            # 打开浏览器并自动登录 Dashboard
+trendpublish login                                           # 登录 BecomeOPC 获取并同步托管 Relay 凭证
+trendpublish doctor                                          # 检查配置与数据库状态
+trendpublish daemon start|stop|restart|status|logs|delete    # pm2 后台常驻管理
+trendpublish service install|uninstall                       # 注册 / 移除系统开机自启
+```
+
+</details>
+
+<details>
+<summary>源码开发命令与 Monorepo 目录结构</summary>
+
+```bash
+pnpm run dev            # 本地 API 与 Dashboard 开发服务器
+pnpm run dev:docs       # 本地 Fumadocs 文档站点开发服务器
+pnpm run doctor         # 检查基础配置与数据库
+pnpm run verify         # 全仓 Lint、格式、类型检查、单测、Dashboard 与文档构建
+pnpm test               # 全仓测试（Server + Dashboard）
+pnpm run build          # Dashboard 生产构建
+pnpm run build:docs     # 文档站点静态构建
+pnpm run db:generate    # 生成 Drizzle 数据库迁移
+pnpm run relay          # 启动固定 IP 微信 Relay
 ```
 
 ```text
-src/
-  app/weixin-article/          # 应用组装层：创建 provider、规划抓取、定义 workflow
-  features/weixin-article/     # 微信文章业务模型、服务、渲染和 workflow
-  integrations/                # 外部服务 adapter：LLM、fetch、image、publish、notify、vector
-  core/                        # workflow runtime、ports 和通用基础能力
-  modules/                     # 内容排序、摘要、Markdown 转换等内部可复用能力
-  platform/cloudflare/         # Cloudflare 可选部署入口
-  platform/local/              # 本地 artifact 和运行状态存储
-  utils/config/                # TypeScript 配置定义、解析与校验
+.
+├── apps/
+│   ├── server/         # Hono API、ReAct Agent、Runtime 引擎、Drizzle SQLite、CLI、Weixin Relay
+│   ├── dashboard/      # TanStack Router + React 19 管理工作台（Hono RPC 强类型客户端）
+│   ├── cli/            # @becomeopc/trendpublish npm 单包构建脚本
+│   └── docs/           # Fumadocs + Vite 静态文档站点
+├── packages/
+│   └── contracts/      # 全仓共享 Zod Schema 与 TypeScript 契约
+├── docs/assets/        # README 与文档静态资源
+├── Dockerfile          # 主服务 / Relay 统一多阶段镜像
+├── docker-compose.yml  # 主服务单容器 Compose
+└── docker-compose.relay.yml  # 固定 IP 微信 Relay Compose
 ```
 
-架构细节见 [架构总览](docs/architecture.md)。
+</details>
 
-## 发布与部署
+---
 
-部署时先选一种形态：
+## 更多文档
 
-- **本地开发**：改代码、调 Dashboard、跑 dry-run。
-- **Docker 服务器**：推荐给大多数自部署用户，使用 GHCR 镜像和挂载配置。
-- **Cloudflare Workflows**：适合 Serverless 定时运行，使用 Worker + Workflows +
-  D1/KV/R2。
-
-本地开发：
-
-```bash
-cp trendpublish.config.example.ts trendpublish.config.ts
-deno task doctor
-deno task dev
-```
-
-Docker 部署：
-
-```bash
-mkdir -p config data/temp
-cp trendpublish.config.docker.example.ts config/trendpublish.config.ts
-deno task docker
-```
-
-Docker 默认使用 `ghcr.io/liyown/ai-trend-publish:latest`，配置挂载到
-`/app/config/trendpublish.config.ts`，运行产物挂载到 `/app/src/temp`。
-
-Cloudflare 部署：
-
-```bash
-deno task cf dry-run
-deno task cf migrate
-deno task cf deploy
-deno task cf smoke --url https://<worker-domain> --api-key <SERVER_API_KEY>
-```
-
-微信真实发布需要固定 IP：
-
-- 本地/Docker 有固定 IP：可以直连微信。
-- Cloudflare：推荐把 `weixin-relay` 部署到固定 IP 机器，Cloudflare 只调用
-  relay，并把本次发布账号的微信凭证透传给 relay。
-
-relay 和主服务使用同一个镜像、同一套配置结构：
-
-```bash
-deno task docker relay
-```
-
-relay 只保存自己的 `server.apiKey`，不保存公众号 AppID/AppSecret，也不维护账号
-列表。多公众号时，微信凭证和账号运营信息都在主服务侧维护；relay 只负责固定 IP
-转发微信 API。
-
-部署细节见 [部署文档](docs/deployment.md)。
-
-## JSON-RPC API
-
-服务启动后提供 `POST /api/workflow`，可手动触发微信文章工作流。
-
-```bash
-curl -X POST http://localhost:8000/api/workflow \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer your-api-key" \
-  -d '{
-    "jsonrpc": "2.0",
-    "method": "triggerWorkflow",
-    "params": {
-      "workflowType": "weixin-article-workflow",
-      "dryRun": true
-    },
-    "id": 1
-  }'
-```
-
-更多说明见 [JSON-RPC API 文档](docs/api/json-rpc-api.md)。
-
-## 相关文档
-
-- [快速开始](docs/getting-started.md)
-- [配置说明](docs/configuration.md)
-- [架构总览](docs/architecture.md)
-- [模板文档](docs/templates.md)
-- [部署文档](docs/deployment.md)
-- [Jina 集成指南](docs/integrations/jina-integration-guide.md)
-- [钉钉通知指南](docs/integrations/dingtalk-webhook-guide.md)
-
-## 社区与贡献
-
-- Discord: [https://discord.gg/mrZvBHNawS](https://discord.gg/mrZvBHNawS)
-- QQ 群：TrendPublish-1
-
-欢迎提交 Issue 和 Pull Request。建议在提交前先运行：
-
-```bash
-deno task verify
-```
-
-## 致谢
-
-感谢社区贡献者对项目的支持。
+- [为什么是 TrendPublish](apps/docs/content/docs/index.mdx)
+- [快速开始：10 分钟跑通第一篇发文](apps/docs/content/docs/getting-started.mdx)
+- [基础设施与连接配置](apps/docs/content/docs/configuration.mdx)
+- [架构设计与可靠性取舍](apps/docs/content/docs/architecture.mdx)
+- [单容器 Docker 部署与微信固定 IP](apps/docs/content/docs/deployment.mdx)
+- [更新日志（CHANGELOG）](CHANGELOG.md)
 
 ## Star History
 
-[Star History Chart](https://star-history.com/#liyown/ai-trend-publish&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=liyown/ai-trend-publish&type=Date)](https://star-history.com/#liyown/ai-trend-publish&Date)
 
 ## License
 
-本项目使用 MIT License，详见 [LICENSE](LICENSE)。
+[MIT](LICENSE)

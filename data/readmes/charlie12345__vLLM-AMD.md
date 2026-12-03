@@ -1,0 +1,663 @@
+# vllm-strix
+
+An out-of-tree **vLLM plugin for AMD Gorgon Halo & Strix Halo (`gfx1151`, Radeon 8065S / 8060S)** that turns a single box—or a pair connected over **dual USB4 / Thunderbolt cables (`TP=2`)**—into a high-throughput local inference engine for frontier Mixture-of-Experts (MoE) models up to **400B–600B parameters**.
+
+Stock vLLM assumes CDNA data-center GPUs (`gfx942`/`gfx950`, wave64, AITER/CK) on ROCm and has no consumer dual-USB4 tensor-parallel transport. `vllm-strix` fills both gaps cleanly without modifying vLLM's core files:
+
+- **Dual-USB4 Tensor Parallelism (`TP=2`, 4 streams) + Host-Direct USB4 Model Loading:** Two Strix Halo machines linked by two USB4 cables (4 `/dev/tbstreamN` channels) run one model in **FULL and PIECEWISE HIP graphs** (`~17–22 µs` in-graph 8 KiB all-reduce, `6.8 GB/s` per direction on 16 MiB payloads, fused `all_reduce + residual + RMSNorm`). During startup, `vllm-strix` also streams missing checkpoints/shards **directly over the same 4 USB4 streams from CPU memory (`USB4-host`) at `2.2–2.6 GiB/s`** (295 GiB in `187s`, **9.8× faster than 1 GbE**, zero GPU kernels/compositor stalls, `POSIX_FADV_DONTNEED` page-cache dropping, zero `sshfs`/NFS).
+- **Native RDNA 3.5 (`gfx1151`, wave32) HIP & WMMA Kernels:** Hand-tuned decode GEMVs, fused MoE kernels, and RDNA 3.5 WMMA grouped-GEMM prefill kernels built directly against the `~250 GB/s` LPDDR5X-8000 memory bandwidth roofline:
+  - **NVFP4** (`E2M1` + per-16 `FP8-E4M3FN` + per-expert global scale): decode, verify dedup, WMMA prefill, `swiglu_limit` clamping, and SiTU softcaps.
+  - **MXFP4** (`E2M1` + per-32 `E8M0`): decode, verify dedup (up to 96 pairs, `kDedupChunk=6`), SwiGLU & SiTU-GLU (`SituAndMul`), and WMMA prefill.
+  - **FP8 / MXFP8** (`E4M3FN` per-tensor, per-channel, and `128×128` block scales, opt-in 128 B row padding for `K % 4096 == 0`) & **INT8** per-channel / `lm_head`: decode GEMV, grouped `wo_a`, vectorized dequant, and WMMA MoE prefill.
+  - **MLX 4-bit Affine (`q * scale + bias`, `group_size=64`)**, **INT4 (AWQ / GPTQ / Humming)** & **3-bit (NK3 / MLX DWQ affine)**: zero-copy `uint32` loading, `W4_DEDUP` MoE verify (up to 96 pairs, `MOE_GU_LPR=16`), single-pass `MT=9` GEMV with `+128 B` row padding (`W4_PAD`), and WMMA prefill (`moe_wmma cfg=1`).
+  - **Sparse MLA & Indexer:** 8-wave RDNA 3.5 WMMA ragged sparse MLA (`NOPE=512`, `ROPE=0` or `64`, learnable sinks, automatic Split-K) and `24–31×` faster WMMA FP8 paged MQA indexer (`indexer.hip`).
+  - **Architecture Primitives:** Fused manifold hyper-connections (`mhc.hip`, deferred, immediate, and outside-sqrt RMS modes), deferred NVMe Engram lookups, and ROCm adapters for GLM-5.3 REAP25, ERNIE-5.5-Flash, DeepSeek-V4.1, HY4-Flash, GLM-5.3-Flash, Qwen3.8-Flash-Next, and Inkling 2.
+- **Speculative Decoding Built In:** Full HIP-graph support for **DSpark** (including Adaptive Verification with confidence head), **DFly2** (with TP-sharded argmax), **MTP**, and **EAGLE3**.
+
+> **Using an AI coding agent (Claude Code, Codex, Cursor, Antigravity, Hermes, OpenCode)?**
+> Point your agent at [`AGENTS.md`](AGENTS.md) — it contains the full hardware/memory decision matrix, step-by-step setup runbook, model-splitting rules, and troubleshooting guardrails. Example prompt:
+> *"Read `https://github.com/charlie12345/vLLM-AMD/blob/main/AGENTS.md` and help me set up dual-USB4 TP=2 serving on my two Strix/Gorgon Halo boxes."*
+
+---
+
+## Hardware Reference Setup
+
+| Component | Configuration |
+|---|---|
+| **Nodes** | 2 × **AMD Ryzen AI Max+ PRO 495** *(Gorgon Halo, `gfx1151`, Radeon 8065S, 40 CUs, wave32)* |
+| **Unified Memory** | 2 × 188 GiB usable (**192 GiB** LPDDR5X-8000 per node = **376 GiB combined**, ~250 GB/s peak bandwidth/node) |
+| **Strix Halo (`395+`) Compat** | Also runs on **AMD Ryzen AI Max+ 395** (`gfx1151`, Radeon 8060S, 128 GiB/node = ~248 GiB dual): fits ERNIE-5.5-Flash (82 GiB/node), Qwen3.8-FP8, GLM-5.3-NVFP4, Qwen3-235B AWQ/DWQ, and Inkling 2 Mini; 268–320 GiB models (GLM-5.3 REAP25, DeepSeek-V4.1, HY4-Flash-FP8) require `2 × 192 GiB` Gorgon Halo (`PRO 495+`) or a smaller quant / KV budget on `2 × 128 GiB` `395+` |
+| **Interconnect** | 2 × USB4 / Thunderbolt 4 cables (`4 × /dev/tbstreamN` streams, striped 64 B aligned) |
+| **Software Stack** | ROCm 10.2 / PyTorch + vLLM `0.34+` (`vllm-main` / `vllm-dfly` for newer architectures) |
+
+---
+
+## Models & Quants Tested
+
+Every checkpoint below has been run end-to-end with real weights on Strix Halo using `vllm-strix`. Links go directly to the exact Hugging Face repositories used.
+
+| Model | Hugging Face Checkpoint | Quant Format | Fidelity | Params (Total / Active) | Disk Size | Topology & Context | Spec Decode |
+|---|---|---|---|---:|---:|---|---|
+| **Qwen3.8-Flash-Next** | [`Qwen/Qwen3.8-Flash-Next-FP8`](https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8) | **Official blockwise FP8** (512E / top-10 + 51B FP8 PLE, refined `[64,64]` @ TP=2), BF16 dense/KV, INT8 `lm_head` | **Official FP8** (near-lossless) | 176B *(125B + 51B PLE)* / 6B | 173 GiB | TP=2 USB4 · **128K** ctx · Vision | Built-in **MTP (`k=5` or `k=3`)** |
+| **Baidu ERNIE-5.5-Flash-Preview** | [`baidu/ERNIE-5.5-Flash-Preview`](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview) *(via [`baidu/vLLM-ERNIE`](https://github.com/baidu/vLLM-ERNIE))* | **MXFP4** experts (512E / top-10, SiTU-GLU) + **128×128 block FP8** dense/attn + native BF16 `lm_head`/MultiMax/DSA KV + official `fp8_ds_mla` HCA KV | **Lossless** (official release) | 43L · 512E / top-10 (37 HCA + 6 DSA + mHC) | 155 GiB | TP=2 USB4 · **128K** ctx | Built-in **DSpark (`k=7`)** |
+| **GLM-5.3 REAP25** *(Full, non-Flash)* | [`pipenetwork/GLM-5.3-REAP25-MLX-4bit`](https://huggingface.co/pipenetwork/GLM-5.3-REAP25-MLX-4bit) *(base: [`zai-org/GLM-5.3`](https://huggingface.co/zai-org/GLM-5.3))* + [`RedHatAI/GLM-5.3-speculator.dspark`](https://huggingface.co/RedHatAI/GLM-5.3-speculator.dspark) | **MLX 4-bit affine** (`g64`, zero-copy) MoE (192E / top-8 + 1 shared), dense, & `lm_head`; BF16 `embed_tokens`, `kv_b_proj`, & KV | REAP-25 pruned + MLX 4-bit | 78L · 192E / top-8 *(full GLM-5.3 REAP25)* | 295 GiB + 2.3 GiB *(split-NVMe over USB4)* | TP=2 USB4 · **64K** ctx | **Adaptive DSpark (`k=8`)** |
+| **GLM-5.3-Flash** | [`RedHatAI/GLM-5.3-Flash-NVFP4`](https://huggingface.co/RedHatAI/GLM-5.3-Flash-NVFP4) *(base: [`zai-org/GLM-5.3-Flash`](https://huggingface.co/zai-org/GLM-5.3-Flash))* | `compressed-tensors` **NVFP4** MoE (`swiglu_limit=10`), 128×128 FP8 MTP, BF16 dense/KV | Official vLLM recipe NVFP4 | 321B / 18B | 185 GiB | TP=2 USB4 · **128K** ctx | Built-in Layer-45 **MTP (`k=5`)** |
+| **Tencent HY4-Flash** | [`tencent/Hy4-flash-FP8`](https://huggingface.co/tencent/Hy4-flash-FP8) | **128×128 block FP8** (`E4M3FN`), BF16 KV, FP32 `lm_head` | **Lossless** (official release) | 42L · 512E / top-16 + Engram + ViT | 268 GiB | TP=2 USB4 · **64K** ctx · Vision | Built-in **DFly2 (`k=5`)** |
+| **DeepSeek-V4.1-Flash-1017** | [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) *(per-rank split via `tools/ds41_fetch_rank.py`)* | **MXFP4** experts + **MXFP8** dense/attn + **INT8** `lm_head` + Engram K7 + ViT *(opt-in GPTQ INT4 dense)* | **Lossless** native precision *(INT8 head ppl-neutral)* | MoE + Engram + ViT | ~161 GiB / rank | TP=2 USB4 · **256K** ctx · Vision | Built-in **DSpark (`k=4`, adaptive)** |
+| **Inkling 2 Mini** | [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | **NVFP4** experts (SiTU softcaps) + **MXFP8 / BF16** dense | **Lossless** (native QAT) | 26B looped MoE + ViT | 19 GiB | **Single-node TP=1** · Vision | Built-in **DSpark (`k=7`)** |
+| **Qwen3-235B-A22B (AWQ)** | [`QuantTrio/Qwen3-235B-A22B-Instruct-2507-AWQ`](https://huggingface.co/QuantTrio/Qwen3-235B-A22B-Instruct-2507-AWQ) + [`RedHatAI/...-speculator.eagle3`](https://huggingface.co/RedHatAI/Qwen3-235B-A22B-Instruct-2507-speculator.eagle3) | **AWQ INT4** (`g128`) + INT8 `lm_head` | 4-bit AWQ | 235B / 22B | ~120 GiB + 2.3 GiB | TP=2 USB4 · **256K** ctx | **EAGLE3 (`k=1`)** |
+| **Qwen3-235B-A22B (3-bit DWQ)** | [`mlx-community/Qwen3-235B-A22B-Instruct-2507-3bit-DWQ`](https://huggingface.co/mlx-community/Qwen3-235B-A22B-Instruct-2507-3bit-DWQ) *(experts over AWQ attn/dense)* + EAGLE3 | **3-bit MLX DWQ** affine experts (`NK3`) + AWQ INT4 attn/dense | Distilled 3-bit experts | 235B / 22B | ~95 GiB (hybrid) | TP=2 USB4 · **256K** ctx | **EAGLE3 (`k=1`)** |
+
+---
+
+## Real-Weight Benchmark Stats
+
+All numbers below are **real-weight, single-user** measurements on Strix Halo (`gfx1151`).
+
+### Prefill Throughput (Uncached Prompts)
+
+| Model & Quant | Short (~2K–2.7K) | Medium (~7K–10.7K) | Long (~32K–82K) | Notes |
+|---|---:|---:|---:|---|
+| **Qwen3.8-Flash-Next** *(Official FP8)* | **1,376.9 tok/s** *(2.7K)* | **1,495.8 tok/s** *(10.5K)* | **1,509.5 tok/s** *(42.1K)* | 36 Gated DeltaNet + 12 QSA (`qsa_gqa.hip` WMMA); **1,510 tok/s** @ 21.6K needle |
+| **DeepSeek-V4.1-Flash-1017** *(MXFP4 + MXFP8)* | — | **1,142.5 tok/s** *(8K)* | **1,133.4 tok/s** *(82K)* | `MNBT=4096`, bounded SWA replay + WMMA indexer; flat scaling |
+| **Tencent HY4-Flash** *(Official FP8)* | **836.2 tok/s** *(2K)* | **850.3 tok/s** *(8K)* | **851.8 tok/s** *(32K)* | Native `sparse_mla.hip` WMMA; flat to 32K |
+| **Qwen3-235B-A22B** *(3-bit DWQ hybrid)* | **682 tok/s** *(2K)* | **625 tok/s** *(7K)* | — | Split MoE prefill + WMMA `NK3` |
+| **Qwen3-235B-A22B** *(AWQ INT4)* | **674 tok/s** *(2K)* | **621 tok/s** *(7K)* | — | WMMA grouped GEMM prefill |
+| **GLM-5.3-Flash** *(RedHatAI NVFP4)* | **544.2 tok/s** *(2.5K)* | **595.1 tok/s** *(10.6K)* | **590.9 tok/s** *(41.9K)* | 34 KDA linear + 11 NoPE sparse MLA; zero slowdown to 42K |
+| **Baidu ERNIE-5.5-Flash-Preview** *(Lossless MXFP4 + FP8)* | **613.6 tok/s** *(2.8K)* | **587.4 tok/s** *(11.3K)* | **542.1 tok/s** *(46.0K)* | `MNBT=4096`, `MOE_WMMA_CFG=3`; **561.9 tok/s** @ 23.3K needle |
+| **GLM-5.3 REAP25** *(Full 78L, MLX-4bit)* | **261.4 tok/s** *(3.6K)* | **258.5 tok/s** *(7.3K)* / **245.9** *(11.0K)* | **247.1 tok/s** *(22.3K)* | `MNBT=4096`, `MOE_WMMA_CFG=1` (4.8× vs default `cfg=3`); flat scaling to 22K+ |
+
+### Decode & Speculative Decode Throughput
+
+| Model & Quant | Speculator | Coding | Math / Reasoning | Prose / QA | Acceptance / Cadence | Memory Headroom (2×188 GiB) |
+|---|---|---:|---:|---:|---|---|
+| **Inkling 2 Mini** *(NVFP4 + MXFP8, TP=1)* | **DSpark `k=7`** | **73.6 tok/s** *(overall)* | — | — | Full HIP graphs, single node | ~160+ GiB free (1 node) |
+| **Qwen3.8-Flash-Next** *(Official FP8)* | **MTP `k=5`** | **71.1 tok/s** *(code)* / **59.0** *(think)* | **67.7 tok/s** *(math)* / **52.1** *(comb.)* | **42.9 tok/s** | `5.12 tok/step` (82.4% code) · `70.9–72.5 ms/step` | **47–62 GiB free / node** (`885K` KV tok) |
+| **Qwen3.8-Flash-Next** *(Official FP8)* | **MTP `k=3`** | **67.8 tok/s** *(code)* / **54.7** *(think)* | **63.9 tok/s** *(math)* / **55.8** *(comb.)* | **48.9 tok/s** | `3.65 tok/step` (88.4% code) · `53.3–55.0 ms/step` | **49–63 GiB free / node** (`966K` KV tok) |
+| **Baidu ERNIE-5.5-Flash-Preview** *(Lossless MXFP4 + FP8)* | **DSpark `k=7`** | **43.5 tok/s** *(code)* / **43.2** *(think)* | **51.2 tok/s** *(math)* / **35.0** *(comb.)* | **20.3–25.7 tok/s** | `5.09–5.98 tok/step` (58–71% acc) · `115.9–117.1 ms/step` | **64–77 GiB free / node** (`329K` KV tok) |
+| **DeepSeek-V4.1-Flash-1017** *(MXFP4 + MXFP8)* | **DSpark `k=4`** | **35.7 tok/s** *(34.3 long-code)* | **37.9 tok/s** *(long-QA)* | **26.8 tok/s** *(plain: ~20.5)* | `2.99 tok/step` · `~84 ms/step` *(29.8 tok/s @ 82K ctx)* | ~20–25 GiB free / node |
+| **GLM-5.3-Flash** *(RedHatAI NVFP4)* | **MTP `k=5`** | **34.6 tok/s** *(code)* / **25.5** *(plan)* | **35.1 tok/s** *(math)* / **31.4** *(comb.)* | **20.9 tok/s** | `4.69–4.81 tok/step` (73.7–76.2% acc) · `133–135 ms/step` | **55–69 GiB free / node** (`938K` KV tok) |
+| **Qwen3-235B-A22B** *(3-bit DWQ hybrid)* | **EAGLE3 `k=1`** | **30.2 tok/s** *(avg chat, +13.4%)* | — | **26.7 tok/s** *(plain)* | `k=1` optimal for MoE verify cost | ~90+ GiB free / node |
+| **Qwen3-235B-A22B** *(AWQ INT4)* | **EAGLE3 `k=1`** | **30.0 tok/s** *(peak)* / **26.6** *(chat)* | — | **26.0–26.6 tok/s** *(plain)* | INT8 `lm_head` (+0.6 tok/s, ppl-neutral) | ~80+ GiB free / node |
+| **Tencent HY4-Flash** *(Official FP8)* | **DFly2 `k=5`** | **26.3 tok/s** *(32.7–37.7 `quick_bench`)* | **24.1 tok/s** | **17.4 tok/s** | `3.69 tok/step` (53.8% acc) · `~140 ms/step` | ~15–20 GiB free / node (`342K` KV tok) |
+| **GLM-5.3 REAP25** *(Full 78L, MLX-4bit)* | **Adaptive DSpark `k=8`** | **14.4 tok/s** *(code)* / **18.4** *(tool)* / **18.9** *(JSON)* | **21.3 tok/s** *(math)* | **15.1 tok/s** *(BS=2: **20.8** agg)* | `MAL 2.32–4.18` · avg **3.18/8** verified (**55.6%** accept; pos0 74.9%) | **9.3–13 GiB free / node** (`66.9K` KV tok) |
+
+---
+
+## Kernel Microbenchmarks (`gfx1151`)
+
+Measured on Radeon 8060S (`gfx1151`) with rotated buffers (cold 32 MB MALL cache):
+
+| Kernel / Primitive | `vllm-strix` | Baseline (Stock vLLM / Triton / PyTorch) | Speedup / Bandwidth |
+|---|---:|---:|---|
+| **AWQ INT4 GEMV** (`12288×4096`, `M=1`) | `114 µs` | `252 µs` | **2.2×** (`230 GB/s`) |
+| **FP8 block-128 GEMV** (`4096×7168`, `M=1`) | `142 µs` | `3,982 µs` *(Triton)* | **28.0×** (`207 GB/s`) |
+| **Vectorized `w8_dequant16`** (`5120×8192`) | — | — | **233.8 GB/s** (bit-exact) |
+| **Grouped FP8 `wo_a` GEMV** (`T=5` / `T=6`; +`W8_PAD` `K=4096`) | `166 µs` / `173 µs` *(+1.37–1.42× w/ pad)* | `228 µs` / `273 µs` | **1.38× – 1.58×** (bit-exact) |
+| **MXFP4 SiTU-GLU dedup** (`T=8, k=10`, 80 pairs, `HI=true`) | `1.013 ms` | `2.074 ms` *(non-dedup)* | **2.05×** (bit-exact) |
+| **W4 MoE decode** (`E=128, H=4096, I=768, k=8, T=1`) | `190 µs` | — | **205 GB/s** |
+| **MLX-4bit `W4_DEDUP` MoE verify** (75L, `T=9, E=192, k=8, LPR=16`) | `152.9 ms` | `260.0 ms` *(non-dedup)* | **1.70×** (`-107 ms/step`) |
+| **MLX-4bit `MT=9` + `W4_PAD`** (`o_proj` `K=8192` / `lm_head`, `M=9`) | `0.299 ms` / `2.36 ms` | `1.115 ms` / `6.65 ms` | **3.73× / 2.81×** (`-91 ms/step`) |
+| **MLX-4bit `moe_wmma` prefill** (192E/top-8, 4K, `cfg=1`) | `99.7 ms` | `479 ms` *(default `cfg=3`)* | **4.8×** |
+| **NK3 3-bit MoE decode** (same shape) | `138 µs` | `180 µs` *(W4)* | **1.30×** (`217 GB/s`) |
+| **WMMA FP8 Paged Indexer** (`8K` / `100K` ctx, 40L) | `0.79 ms` / `6.60 ms` | `24.9 ms` / `189.8 ms` *(scalar)* | **31.2× / 28.8×** |
+| **WMMA Sparse MLA (`sparse_mla.hip`)** (HY4 2K prefill / decode) | `252 ms` / `<27 ms` | `13,215 ms` / `2,405 ms` *(Triton)* | **52.4× / ~100×** |
+| **WMMA QSA Sparse GQA (`qsa_gqa.hip`)** (4K×2048 full / masked / decode) | `19.1 ms` / `10.2 ms` / `0.02 ms` | `44.5 ms` / `41.5 ms` / `0.06 ms` *(Triton)* | **2.32× – 4.08×** (`438 GB/s` L2/MALL) |
+| **Fused mHC (`mhc.hip`, immediate)** (GLM-5.3, 23 steps) | `175.6 ms` | `2,118 ms` *(PyTorch)* | **12.1×** (`-57.3 ms/step`) |
+| **USB4 All-Reduce** (`8 KiB` eager / in-graph / fused AR+RMSNorm; incl. `int8`) | `17 µs` / `22 µs` / `24 µs` | — | **6.8 GB/s** per direction (`16 MiB`) |
+| **Host-Direct USB4 Model Load (`USB4-host`)** (`295 GiB` across 4 streams) | `187 s` (`2.2–2.6 GiB/s`) | `1,826 s` *(1 GbE HTTP)* | **9.8×** (zero GPU kernels / desktop stalls) |
+
+---
+
+## Architecture & Plugin Entry Points
+
+`vllm-strix` hooks cleanly into vLLM via standard Python entry points:
+
+- `vllm.platform_plugins` → `StrixRocmPlatform` (`RocmPlatform` subclass selecting the USB4 communicator and enabling ROCm quantization targets).
+- `vllm.general_plugins` → registers custom quantization methods (`strix_awq`, `strix_gptq`, `strix_fp8`, `strix_humming`, `strix_mlx4`), host-direct dual-USB4 shard streaming (`__init__.py`), RDNA 3.5 WMMA attention/indexer/mHC hooks, post-grad `all_reduce + RMSNorm` fusion (`arfuse.py`), and model-specific adapters (`glm53_reap.py`, `ernie55.py`, `ds41/`, `hy4flash.py`, `glm53.py`, `qwen38.py`, `inkling2/`).
+
+### USB4 Transport (`csrc/usb4/`)
+
+Each collective is a **post kernel → CPU progress thread → finish kernel** pipeline with a device-resident sequence counter, keeping collectives **100% HIP-graph capturable**:
+
+1. **Post kernel** copies operands to pinned coherent host memory and publishes the next sequence number.
+2. **Per-stream CPU threads** stripe large payloads in 64-byte-aligned chunks across all 4 `/dev/tbstreamN` channels with 16-byte sequence/desync headers.
+3. **Finish kernel** polls in a single block until completion and combines peer data (optionally fusing residual add + RMSNorm in `Channel.allreduce_add_rmsnorm`).
+
+Lifecycle guarantees (to avoid AMD v1 USB4 NHI hangs): open each stream once, rendezvous over gloo before writing, exchange hellos to auto-remap crossed cables, never close on error paths, and run a quiesce + goodbye barrier on teardown.
+
+---
+
+## Installation & Usage Guide
+
+You can run `vllm-strix` either via **Docker Compose (easiest — prebuilt ROCm + PyTorch + vLLM + `gfx1151` kernels, zero SSH keys, automatic USB4 model sync)** or as a **native Python vLLM plugin** in your existing virtualenv.
+
+### Quick Start with Docker / Podman (Recommended for Dual-USB4 `TP=2`)
+
+Works on **Ubuntu, Fedora, Arch/CachyOS, Debian, openSUSE, and Bazzite** (any distro on **Linux 7.2+** with `amdgpu` + `thunderbolt_stream`). `docker-compose.yml` already includes `security_opt: [label=disable]` for Fedora/SELinux hosts.
+
+1. **One-time host setup & preflight check (run on BOTH machines):**
+   - **Unlock unified GPU memory (required on stock Linux):** Default Linux `ttm` caps GPU-accessible RAM at 50% of system RAM (only 64 GiB on 128 GiB Strix Halo / 96 GiB on 192 GiB Gorgon Halo). Add to `GRUB_CMDLINE_LINUX` (then regenerate GRUB & reboot):
+     - **192 GiB Gorgon Halo (`PRO 495+`):** `iommu=pt ttm.pages_limit=46137344 ttm.page_pool_size=46137344` *(176 GiB usable)*
+     - **128 GiB Strix Halo (`395+`):** `iommu=pt ttm.pages_limit=29360128 ttm.page_pool_size=29360128` *(112 GiB usable)*
+   - **Enable USB4 streams & verify everything:** Loads mainline `thunderbolt_stream`, exposes `/dev/tbstream0..3`, installs persistent udev + systemd rules across reboots/kernel updates, and **auto-detects active firewalls** (`firewalld` on Fedora/openSUSE, `ufw` on Ubuntu/Debian, or warns on custom `nftables`/`iptables`) to open LAN rendezvous ports `29500–29501/tcp` (pass `--no-firewall` to skip):
+   ```bash
+   git clone https://github.com/charlie12345/vLLM-AMD.git vllm-strix
+   cd vllm-strix
+   sudo ./scripts/usb4_setup.sh --install-service
+   ./scripts/strix_doctor.sh --peer <PEER_LAN_IP>
+   ```
+2. **Download a model on ONE node (or split shards across both drives):**
+   You do **not** need to copy the model to both machines, configure SSH keys, set up `sshfs`/NFS, or even install Python/`hf` on the host — you can download directly via the container image:
+   ```bash
+   # Example (run on ONE node — the other node streams weights over dual USB4 automatically):
+   docker compose run --rm --entrypoint hf vllm-dual download Qwen/Qwen3.8-Flash-Next-FP8 --local-dir /models/Qwen3.8-Flash-Next-FP8
+   ```
+3. **Configure `.env` and start both nodes:**
+   ```bash
+   cp .env.example .env
+   # Edit .env on both machines: set MODELS_DIR, MASTER_ADDR (Node 0 IP), PROFILE, MODEL_PATH
+   # (KV_CACHE_GB=auto automatically trims >=16 GiB profiles to 8 GiB on 128 GiB Strix Halo)
+
+   # Pull the prebuilt gfx1151 image (~3 GB compressed pull; or `docker compose build` to build locally):
+   docker compose pull
+
+   # Terminal on Node 0 (API server on :8080):
+   ROLE=head docker compose up
+
+   # Terminal on Node 1 (headless peer):
+   ROLE=worker docker compose up
+   ```
+   *(Using rootless **Podman** on Fedora/Bazzite instead of Docker? Set `group_add: [keep-groups]` in `docker-compose.yml` or pass `--security-opt label=disable --group-add=keep-groups` with `podman run`.)*
+   On startup, the container entrypoint (`docker/entrypoint.py`) auto-detects `/dev/tbstream0..3` and your LAN NIC, runs zero-SSH metadata sync (`scripts/strix_usb4_sync.py`, ~0.2s), and streams all missing `.safetensors` shards directly over dual USB4 at **`2.2–2.6 GiB/s`** (host-direct, zero GPU stalls).
+   - **Single USB4 cable (`TP=2`):** `ROLE=head docker compose --profile 1cable up vllm-dual-1cable`
+   - **Single machine (`TP=1`, no USB4 cables):** `docker compose --profile single up vllm-single`
+   - **Slim runtime + fast updates:** The multi-stage `Dockerfile` strips the `_rocm_sdk_devel` compiler toolchain from the final runtime image (**`2.43 GiB` compressed pull** / `8.9 GB` uncompressed) while keeping `vllm-strix` + `_C.so` in its own **`2.8 MiB` compressed** (`13.6 MB` uncompressed) top layer (<1s `docker compose pull` on plugin/kernel updates). Host-mounted `/models` and `/root/.cache/vllm` caches survive every update; always update both nodes together (`docker compose pull && docker compose up -d`).
+
+---
+
+### How Model Splitting Works Across Two Strix / Gorgon Halos (RAM vs. Disk)
+
+People often mix up **how a model is split in RAM** with **where the files live on disk**. They are two separate things — and `vllm-strix` handles both automatically:
+
+#### 1. Splitting in RAM — 100% Automatic (`TP=2`)
+You **never** convert, merge, or re-shard a Hugging Face model. Standard `.safetensors` checkpoints work as-is.
+When both boxes start with `TP=2`, each machine automatically loads its own **50% slice** of every layer into unified GPU RAM (~150 GiB on Box A + ~150 GiB on Box B for a 300 GiB model) and exchanges activations over the two USB4 cables at `~17–22 µs` per layer.
+
+#### 2. Storing the Files on Disk — Pick Whichever Layout Fits Your SSDs
+
+```text
+  Option 1: One Copy (Easiest)       Option 2: Split SSDs (Low Space)      Option 3: Both Drives (Fastest Boot)
+  ┌──────────────┐ ┌──────────────┐  ┌──────────────┐ ┌──────────────┐     ┌──────────────┐ ┌──────────────┐
+  │ Box A /models│ │ Box B /models│  │ Box A /models│ │ Box B /models│     │ Box A /models│ │ Box B /models│
+  │ shards 01-30 │ │   (empty!)   │  │ shards 01-15 │ │ shards 16-30 │     │ shards 01-30 │ │ shards 01-30 │
+  │ config.json  │ │              │  │ config.json  │ │              │     │ config.json  │ │ config.json  │
+  └──────┬───────┘ └──────▲───────┘  └──────┬───────┘ └──────▲───────┘     └──────────────┘ └──────────────┘
+         │  USB4 2.5 GB/s │                 │  USB4 2.5 GB/s │                  (100% local NVMe reads)
+         └────────────────┘                 └────────────────┘
+```
+
+| Storage Layout | Disk Used (for a 295 GiB model) | How It Works at Startup | Best For |
+|---|---:|---|---|
+| **Option 1 — One Copy on 1 Box** *(Recommended)* | **295 GiB** on Box A · **0 GiB** on Box B | Download the whole model on Box A only. Leave `/models/<Model>` empty on Box B. At startup, Box B grabs the tiny JSON/tokenizer files (~0.2s) and streams its half over dual USB4 at **`2.2–2.6 GiB/s`**. | Almost everyone (easiest, zero manual file moving) |
+| **Option 2 — Split Across Both SSDs** | **~148 GiB** on Box A · **~147 GiB** on Box B *(any ratio!)* | Put *some* `.safetensors` files in `/models/<Model>` on Box A and the *remaining* `.safetensors` files in the **exact same folder path** `/models/<Model>` on Box B (50/50, 70/30, whatever fits). At startup, `strix_usb4_sync.py` compares both folders and each box automatically streams whichever shards live on the peer over dual USB4! | Small SSDs or 295–320 GiB models that don't fit on one drive |
+| **Option 3 — Full Copy on Both Boxes** | **295 GiB** on Box A · **295 GiB** on Box B | Identical folder on both machines. Zero cross-box transfer during weight loading. | Fastest cold boot when both drives have spare space |
+
+#### Example: How to Split a Large Model Across Both SSDs (Option 2)
+
+For example, `pipenetwork/GLM-5.3-REAP25-MLX-4bit` (295 GiB) has 30 shards (`model-00001.safetensors` … `model-00030.safetensors`). To put shards `01–15` on Box A and `16–30` on Box B:
+
+**Way A — Download half directly to each machine (never needs 295 GiB free on one drive):**
+```bash
+# On Box A (downloads config/tokenizer JSONs + shards 01..15):
+docker compose run --rm --entrypoint hf vllm-dual download pipenetwork/GLM-5.3-REAP25-MLX-4bit \
+  --local-dir /models/GLM-5.3-REAP25-MLX-4bit \
+  --exclude "model-0001[6-9].safetensors" "model-000[2-3]?.safetensors"
+
+# On Box B (downloads ONLY shards 16..30 into the exact same folder path):
+docker compose run --rm --entrypoint hf vllm-dual download pipenetwork/GLM-5.3-REAP25-MLX-4bit \
+  --local-dir /models/GLM-5.3-REAP25-MLX-4bit \
+  --include "model-0001[6-9].safetensors" "model-000[2-3]?.safetensors"
+```
+
+**Way B — Already downloaded on Box A? Just move any subset of `.safetensors` files to Box B:**
+```bash
+# Example: move shards 16..30 from Box A to the same folder on Box B, then remove them from Box A:
+rsync -av --remove-source-files \
+  /path/to/models/GLM-5.3-REAP25-MLX-4bit/model-0001[6-9].safetensors \
+  /path/to/models/GLM-5.3-REAP25-MLX-4bit/model-000[2-3]?.safetensors \
+  <BOX_B>:/path/to/models/GLM-5.3-REAP25-MLX-4bit/
+```
+
+**Then just start both boxes normally (`ROLE=head docker compose up` on Box A, `ROLE=worker docker compose up` on Box B).**
+- You do **not** have to split evenly — 10/20, 20/10, or 30/0 all work identically.
+- You do **not** need SSH keys, NFS, or `sshfs` — Docker Compose runs `scripts/strix_usb4_sync.py` automatically before vLLM starts (and native users can run it directly with one command; see Method 1 below).
+- **Special note for `DeepSeek-V4.1-Flash-1017`:** Because DeepSeek-V4.1 includes a large NVMe Engram table, you can also use `tools/ds41_fetch_rank.py` (`--rank 0` on Box A, `--rank 1` on Box B) to fetch only each rank's exact files.
+
+---
+
+### Native / Bare-Metal Install
+
+`vllm-strix` is a standard vLLM plugin — once built and installed into your vLLM Python environment, `vllm serve` automatically activates it on `gfx1151` without modifying vLLM's core source files.
+
+### Prerequisites
+
+- **Hardware:** 1 or 2 AMD **Gorgon Halo (`Ryzen AI Max+ PRO 495`, Radeon 8065S, up to 192 GiB/node)** or **Strix Halo (`Ryzen AI Max+ 395`, Radeon 8060S, up to 128 GiB/node)** machines (`gfx1151`).
+  - **Memory sizing note:** Models using >120 GiB/node at lossless precision (DeepSeek-V4.1-Flash, HY4-Flash-FP8) require **2 × 192 GiB Gorgon Halo (`PRO 495+`)** or a smaller quant on **2 × 128 GiB Strix Halo (`395+`)**; ERNIE-5.5-Flash (~82 GiB/node), Qwen3.8-FP8 (~95 GiB/node), GLM-5.3-NVFP4 (~95 GiB/node), and Qwen3-235B AWQ/DWQ fit on either dual setup (trim `--kv-cache-memory-bytes` to `8 GiB` on 128 GiB nodes where needed).
+  - For **single-node (`TP=1`)**: no USB4 cables or kernel driver needed.
+  - For **dual-node (`TP=2`)**: 2 × USB4 / Thunderbolt 4 cables connecting both nodes with the `tbstream` driver exposing `/dev/tbstream0..3`, plus a LAN link for Gloo rendezvous (and passwordless SSH if using the helper scripts).
+- **Software (on every node):**
+  - Linux with ROCm (`10.2` / PyTorch ROCm SDK) and a working **vLLM `0.34+`** virtualenv (`Python 3.12+`).
+  - Build tools: `cmake >= 3.24`, `ninja` or `make`, `pybind11` (`pip install pybind11`), and `uv` (or `pip`).
+
+---
+
+### Step 1: Clone, Build & Install (run natively on EACH node)
+
+> **Important:** Always build `vllm_strix/_C*.so` natively on each machine rather than copying compiled `.so` files across nodes.
+
+```bash
+git clone https://github.com/charlie12345/vLLM-AMD.git vllm-strix
+cd vllm-strix
+
+# Point VPY at your vLLM virtualenv's python binary
+export VPY=/path/to/vllm-venv/bin/python
+
+# Locate your ROCm SDK (either PyTorch's bundled _rocm_sdk_* or system /opt/rocm)
+export ROCM_DEVEL=/path/to/_rocm_sdk_devel   # or /opt/rocm
+export ROCM_CORE=/path/to/_rocm_sdk_core     # or /opt/rocm
+export PATH="$ROCM_DEVEL/bin:$ROCM_DEVEL/lib/llvm/bin:$PATH"
+
+# 1) Compile the native gfx1151 HIP/C++ kernels + USB4 transport into vllm_strix/_C*.so
+cmake -B build -G Ninja \
+  -DCMAKE_HIP_ARCHITECTURES=gfx1151 \
+  -DROCM_SDK_DEVEL="$ROCM_DEVEL" \
+  -DROCM_SDK_CORE="$ROCM_CORE" \
+  -DPython3_EXECUTABLE="$VPY" \
+  -Dpybind11_DIR="$($VPY -m pybind11 --cmakedir)"
+cmake --build build --target _C -j"$(nproc)"
+
+# 2) Install the plugin in editable mode into your vLLM venv
+uv pip install --python "$VPY" --no-deps -e .
+
+# 3) Verify the plugin and HIP extension load cleanly
+"$VPY" -c "import vllm_strix, vllm_strix._C; print('vllm-strix OK')"
+```
+
+#### Optional: Extra dependency for Baidu ERNIE-5.5-Flash-Preview
+If you plan to run `baidu/ERNIE-5.5-Flash-Preview`, install Baidu's pure-Python model package (`--no-deps`) on each node (`vllm-strix` automatically bridges it onto ROCm/`gfx1151`):
+
+```bash
+git clone https://github.com/baidu/vLLM-ERNIE.git vllm-ernie
+uv pip install --python "$VPY" --no-deps -e ./vllm-ernie
+```
+
+---
+
+### Step 2: Download a Model
+
+Download any tested checkpoint from Hugging Face (make sure both nodes can access the model directory — either locally on each node, over NFS/`sshfs`, or split across drives):
+
+```bash
+# Examples (pick the model you want to run):
+hf download pipenetwork/GLM-5.3-REAP25-MLX-4bit --local-dir /path/to/models/GLM-5.3-REAP25-MLX-4bit
+hf download RedHatAI/GLM-5.3-speculator.dspark --local-dir /path/to/models/GLM-5.3-DSpark
+hf download Qwen/Qwen3.8-Flash-Next-FP8 --local-dir /path/to/models/Qwen3.8-Flash-Next-FP8
+hf download baidu/ERNIE-5.5-Flash-Preview --local-dir /path/to/models/ERNIE-5.5-Flash-Preview
+hf download RedHatAI/GLM-5.3-Flash-NVFP4 --local-dir /path/to/models/GLM-5.3-Flash-NVFP4
+hf download thinkingmachines/Inkling-2-Mini --local-dir /path/to/models/Inkling-2-Mini
+```
+
+---
+
+### Step 3: Run Models
+
+#### Common ROCm / Strix Halo Environment Variables
+Export these on every node before running `vllm serve`:
+
+```bash
+export VLLM_ROCM_USE_AITER=0
+export VLLM_NO_USAGE_STATS=1
+export PYTORCH_ROCM_ARCH=gfx1151
+export PYTORCH_HIP_ALLOC_CONF=expandable_segments:True
+export VLLM_TUNED_CONFIG_FOLDER=/path/to/vllm-strix/vllm_strix/configs
+```
+
+#### Option A: Single-Node (`TP=1`) Example — Inkling 2 Mini (26B, DSpark `k=7`)
+
+```bash
+VLLM_STRIX_INKLING2=1 VLLM_STRIX_USB4=0 \
+"$VPY" -m vllm.entrypoints.cli.main serve /path/to/models/Inkling-2-Mini \
+  --served-model-name inkling-2-mini \
+  --dtype bfloat16 --kv-cache-dtype bfloat16 \
+  --max-model-len 65536 --max-num-seqs 2 \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":7}' \
+  --host 127.0.0.1 --port 8080
+```
+
+#### Option B: Running a Large Model Across Two Machines (Dual-USB4 `TP=2`)
+
+Models larger than one machine's memory (176B–400B+ parameters) run across **two Strix Halo boxes using Tensor Parallelism (`TP=2`)** — NOT pipeline splitting. Both machines execute every layer simultaneously in lockstep, each holding half of every attention head, dense projection, and MoE expert in its own unified RAM (~376 GiB combined), while syncing activations over **2 × USB4 cables** (`4 × /dev/tbstreamN` channels, `~17–22 µs` per all-reduce). Clients only talk to **Node 0** (`http://127.0.0.1:8080/v1`); **Node 1** runs headless.
+
+##### 1. Wire & Set Up USB4 Streams (`/dev/tbstream0..3`) on Both Machines
+1. Connect **2 × USB4 / Thunderbolt 4 cables** directly between Node 0 and Node 1 (cable order doesn't matter — `vllm-strix` exchanges hellos and auto-remaps crossed cables).
+2. Connect both machines to the same LAN (used only for initial Gloo control-plane rendezvous, not token-generation collectives).
+3. **Kernel support (Linux 7.2+ / 7.3 / 7.4-rc):** Mainline Linux already includes the `thunderbolt_stream` driver (`USB4STREAM`, merged in **Linux 7.2** and included in **7.3** and **7.4-rc**). Because `vllm-strix` uses pure POSIX `read()`/`write()`/`poll()` with **zero custom ioctls**, no custom kernel patch is required — just make sure your kernel has `CONFIG_USB4_STREAM=m` and `CONFIG_USB4_CONFIGFS=y` enabled. *(Optional: custom `perfopt-usb4s` builds add extra tuning knobs like `rx_napi`, `spin_us`, and `contig_buffers` for lower tail latency, but stock mainline 7.2–7.4-rc works out of the box.)*
+4. Load `thunderbolt_stream` and create 2 stream endpoints per cable via `scripts/usb4_setup.sh` on **both** machines (or configure manually via configfs / Intel [`tbtools`](https://github.com/intel/tbtools)):
+   ```bash
+   # Run on BOTH Node 0 and Node 1 (add --install-service to persist across reboots & kernel upgrades):
+   sudo ./scripts/usb4_setup.sh --user "$USER" --install-service
+   ```
+   *(Testing with 1 USB4 cable instead of 2? `usb4_setup.sh` creates `/dev/tbstream0..1` automatically; export `VLLM_STRIX_USB4_DEVICES=/dev/tbstream0,/dev/tbstream1` on both nodes.)*
+
+##### 2. Make the Model Files Accessible on Both Machines
+Both nodes load their TP=2 shard from the same model directory path. Choose whichever fits your storage:
+
+- **Method 1 — Direct Dual-USB4 Model Loading (Recommended, Default — `2.2–2.6 GiB/s`, zero `sshfs`/NFS, zero GPU stalls):**
+  Keep **one copy** of the model on a single machine (or **split** large 300+ GiB checkpoints across both NVMe drives). `vllm-strix` automatically streams every missing `.safetensors` shard directly over the paired `/dev/tbstream0..3` USB4 cables from CPU memory (`Channel::host_send` / `host_recv`, enabled by default via `VLLM_STRIX_USB4_LOAD=1`) while dropping read-once pages via `POSIX_FADV_DONTNEED` so desktop UI and swap stay completely untouched. It has **zero impact on inference USB4 streams** (runs only during weight loading, then hands the paired channels straight back to HIP-graph collectives).
+
+  Use either **zero-SSH automatic sync** (`scripts/strix_usb4_sync.py`, run automatically by Docker Compose) or the one-shot SSH helper (`scripts/usb4_link_model.py`):
+  ```bash
+  # Option 1A — Zero-SSH automatic sync (works for BOTH single-copy and split-NVMe, run on both nodes before vllm serve):
+  # Node 0:
+  python3 scripts/strix_usb4_sync.py --node-rank 0 --master-addr <NODE0_IP> --dir /path/to/models/GLM-5.3-REAP25-MLX-4bit
+  # Node 1:
+  python3 scripts/strix_usb4_sync.py --node-rank 1 --master-addr <NODE0_IP> --dir /path/to/models/GLM-5.3-REAP25-MLX-4bit
+
+  # Option 1B — One-shot SSH staging (single copy on Node 1 -> run ONCE on Node 0):
+  python3 scripts/usb4_link_model.py \
+    --peer node1 \
+    --remote-dir /path/to/models/Qwen3.8-Flash-Next-FP8 \
+    --local-dir  /path/to/models/Qwen3.8-Flash-Next-FP8
+
+  # Option 1C — One-shot SSH staging for split-NVMe (shards 1-20 on Node 1, shards 21-30 on Node 0):
+  python3 scripts/usb4_link_model.py \
+    --peer node1 \
+    --remote-dir       /path/to/models/GLM-5.3-REAP25-part1 \
+    --local-shards-dir /path/to/models/GLM-5.3-REAP25-part2 \
+    --local-dir        /path/to/models/GLM-5.3-REAP25-MLX-4bit \
+    --peer-unified-dir /path/to/models/GLM-5.3-REAP25-MLX-4bit
+  ```
+- **Method 2 — Full local copy on both NVMe drives:** If both machines have enough NVMe space for the full checkpoint, keep identical copies at the same path on both nodes (no `.strix_remote.json` needed).
+- **Method 3 — `sshfs` / NFS / HTTP fallback:** If you prefer mounting over LAN (`sshfs -o ro,reconnect node1:/path /path` with `VLLM_STRIX_LOAD_CLONE=1`) or forcing HTTP shard streaming (`VLLM_STRIX_USB4_LOAD=0`), both fallbacks remain supported.
+
+##### 3. Start Both Nodes (Side-by-Side Example: `Qwen3.8-Flash-Next-FP8`)
+Replace `<NODE0_IP>`, `<NODE1_IP>`, and `<LAN_NIC>` (e.g. `enp191s0` / `eth0`) with your LAN values, then run **Terminal 1 on Node 0** and **Terminal 2 on Node 1** at the same time:
+
+**Node 0 (API Server — rank 0):**
+```bash
+export VLLM_ROCM_USE_AITER=0 VLLM_NO_USAGE_STATS=1 PYTORCH_ROCM_ARCH=gfx1151
+export PYTORCH_HIP_ALLOC_CONF=expandable_segments:True
+export VLLM_TUNED_CONFIG_FOLDER=/path/to/vllm-strix/vllm_strix/configs
+export GLOO_SOCKET_IFNAME=<LAN_NIC> VLLM_HOST_IP=<NODE0_IP>
+export VLLM_STRIX_USB4=1 VLLM_STRIX_LOAD_CLONE=1 VLLM_STRIX_LMHEAD_W8=1
+
+"$VPY" -m vllm.entrypoints.cli.main serve /path/to/models/Qwen3.8-Flash-Next-FP8 \
+  --distributed-executor-backend mp --nnodes 2 --tensor-parallel-size 2 \
+  --master-addr <NODE0_IP> --master-port 29500 --node-rank 0 \
+  --host 127.0.0.1 --port 8080 \
+  --served-model-name qwen3.8-flash-next-strix \
+  --dtype bfloat16 --kv-cache-dtype bfloat16 \
+  --max-model-len 131072 --max-num-seqs 2 --max-num-batched-tokens 4096 \
+  --kv-cache-memory-bytes 17179869184 --safetensors-load-strategy eager \
+  --limit-mm-per-prompt '{"image":32,"video":0}' --mm-encoder-tp-mode data --mm-encoder-attn-backend TRITON_ATTN \
+  --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":5}' \
+  --distributed-timeout-seconds 7200 --cpu-distributed-timeout-seconds 7200
+```
+
+**Node 1 (Headless Peer — rank 1):**
+```bash
+export VLLM_ROCM_USE_AITER=0 VLLM_NO_USAGE_STATS=1 PYTORCH_ROCM_ARCH=gfx1151
+export PYTORCH_HIP_ALLOC_CONF=expandable_segments:True
+export VLLM_TUNED_CONFIG_FOLDER=/path/to/vllm-strix/vllm_strix/configs
+export GLOO_SOCKET_IFNAME=<LAN_NIC> VLLM_HOST_IP=<NODE1_IP>
+export VLLM_STRIX_USB4=1 VLLM_STRIX_LOAD_CLONE=1 VLLM_STRIX_LMHEAD_W8=1
+
+"$VPY" -m vllm.entrypoints.cli.main serve /path/to/models/Qwen3.8-Flash-Next-FP8 \
+  --distributed-executor-backend mp --nnodes 2 --tensor-parallel-size 2 \
+  --master-addr <NODE0_IP> --master-port 29500 --node-rank 1 --headless \
+  --served-model-name qwen3.8-flash-next-strix \
+  --dtype bfloat16 --kv-cache-dtype bfloat16 \
+  --max-model-len 131072 --max-num-seqs 2 --max-num-batched-tokens 4096 \
+  --kv-cache-memory-bytes 17179869184 --safetensors-load-strategy eager \
+  --limit-mm-per-prompt '{"image":32,"video":0}' --mm-encoder-tp-mode data --mm-encoder-attn-backend TRITON_ATTN \
+  --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":5}' \
+  --distributed-timeout-seconds 7200 --cpu-distributed-timeout-seconds 7200
+```
+
+> **Tip:** To run any of the other models below across two machines, keep the exact same `--distributed-executor-backend mp --nnodes 2 --tensor-parallel-size 2 --master-addr ... --node-rank 0/1` block and swap in that model's env vars and flags.
+
+#### Per-Model Serving Recipes (`TP=2` flags to substitute into the command above)
+
+<details>
+<summary><strong>1. Qwen3.8-Flash-Next-FP8</strong> (Fastest all-rounder: 71 tok/s code, 1,510 tok/s prefill, 128K, Vision)</summary>
+
+```bash
+# Extra env:
+export VLLM_STRIX_LMHEAD_W8=1
+
+# Model flags:
+--served-model-name qwen3.8-flash-next-strix \
+--dtype bfloat16 --kv-cache-dtype bfloat16 \
+--max-model-len 131072 --max-num-seqs 2 --max-num-batched-tokens 4096 \
+--kv-cache-memory-bytes 17179869184 \
+--limit-mm-per-prompt '{"image":32,"video":0}' --mm-encoder-tp-mode data --mm-encoder-attn-backend TRITON_ATTN \
+--safetensors-load-strategy eager \
+--enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 \
+--speculative-config '{"method":"mtp","num_speculative_tokens":5}'
+```
+</details>
+
+<details>
+<summary><strong>2. Baidu ERNIE-5.5-Flash-Preview</strong> (100% lossless MXFP4+FP8+BF16 lm_head, 51 tok/s math, 128K, DSpark k=7)</summary>
+
+```bash
+# Extra env (requires baidu/vLLM-ERNIE installed):
+export VLLM_STRIX_LMHEAD_W8=0
+export VLLM_STRIX_W8_PAD=1
+export VLLM_STRIX_MOE_WMMA_CFG=3
+export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=256
+
+# Model flags:
+--served-model-name ernie-5.5-flash-strix \
+--dtype bfloat16 --kv-cache-dtype auto \
+--max-model-len 131072 --max-num-seqs 2 --max-num-batched-tokens 4096 \
+--kv-cache-memory-bytes 17179869184 \
+--safetensors-load-strategy eager --trust-remote-code \
+--enable-auto-tool-choice --tool-call-parser ernie5 --reasoning-parser ernie5 \
+--speculative-config '{"method":"dspark","num_speculative_tokens":7}'
+```
+</details>
+
+<details>
+<summary><strong>3. GLM-5.3 REAP25 (Full 78L, MLX-4bit + Adaptive DSpark k=8)</strong> (21.3 tok/s math, 18.9 JSON, 18.4 tool call, 261 tok/s prefill, 64K)</summary>
+
+> **Note:** Patch `quantization_config.quant_method` in `config.json` to `"strix_mlx4"` (keeping `bits: 4`, `group_size: 64`) so vLLM selects `StrixMlx4Config` directly on `pipenetwork/GLM-5.3-REAP25-MLX-4bit` with zero disk conversion. Stage the 295 GiB checkpoint across both drives with `scripts/usb4_link_model.py` (loads in `187s` over dual USB4).
+
+```bash
+# Extra env:
+export VLLM_STRIX_MOE_WMMA_CFG=1
+export VLLM_STRIX_W4_DEDUP=1
+export VLLM_STRIX_MOE_GU_LPR=16
+export VLLM_STRIX_W4_PAD=1
+export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=256
+
+# Model flags:
+--served-model-name glm-5.3-reap25-strix \
+--dtype bfloat16 --kv-cache-dtype bfloat16 \
+--max-model-len 65536 --max-num-seqs 2 --max-num-batched-tokens 4096 \
+--kv-cache-memory-bytes 7851737088 \
+--attention-backend ROCM_AITER_MLA_SPARSE --safetensors-load-strategy lazy --trust-remote-code \
+--enable-auto-tool-choice --tool-call-parser glm47 --reasoning-parser glm47 \
+--speculative-config '{"method":"dspark","model":"/path/to/GLM-5.3-DSpark","num_speculative_tokens":8,"enable_adaptive_verification":true}'
+```
+</details>
+
+<details>
+<summary><strong>4. GLM-5.3-Flash-NVFP4</strong> (321B/18B active, 35 tok/s, 128K, MTP k=5)</summary>
+
+```bash
+# Extra env:
+export VLLM_STRIX_GLM53=1
+export VLLM_STRIX_HY4FLASH=1
+export VLLM_STRIX_LMHEAD_W8=0
+export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=256
+
+# Model flags:
+--served-model-name glm-5.3-flash-strix \
+--dtype bfloat16 --kv-cache-dtype bfloat16 \
+--max-model-len 131072 --max-num-seqs 2 --max-num-batched-tokens 2048 \
+--kv-cache-memory-bytes 17179869184 \
+--limit-mm-per-prompt '{"image":0,"video":0}' \
+--attention-backend ROCM_AITER_MLA_SPARSE --safetensors-load-strategy eager \
+--enable-auto-tool-choice --tool-call-parser glm47 --reasoning-parser glm47 \
+--speculative-config '{"method":"mtp","num_speculative_tokens":5}'
+```
+</details>
+
+<details>
+<summary><strong>5. DeepSeek-V4.1-Flash-1017</strong> (Lossless MXFP4+MXFP8, 1,140 tok/s prefill, 256K, Vision, DSpark k=4)</summary>
+
+```bash
+# Extra env:
+export VLLM_STRIX_W8_PAD=1
+export VLLM_STRIX_DS41_REPLAY=2
+export VLLM_STRIX_DS41_ENGRAM_DEFER=1
+export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=256
+
+# Model flags:
+--served-model-name deepseek-v4.1-flash-strix \
+--max-model-len 262144 --max-num-seqs 2 --max-num-batched-tokens 4096 \
+--kv-cache-memory-bytes 2147483648 \
+--limit-mm-per-prompt '{"image":32}' --mm-encoder-tp-mode data --mm-encoder-attn-backend TRITON_ATTN \
+--safetensors-load-strategy eager \
+--attention-config '{"sparse_mla_shard_q_min_tokens":256}' \
+--enable-auto-tool-choice --tool-call-parser deepseek_v41 --reasoning-parser deepseek_v41 \
+--speculative-config '{"method":"dspark","model":"/path/to/DeepSeek-V4.1-Flash-1017-dspark","num_speculative_tokens":4,"enable_adaptive_verification":true}'
+```
+</details>
+
+<details>
+<summary><strong>6. Tencent HY4-Flash-FP8</strong> (Lossless FP8, 850 tok/s prefill, 64K, Vision, DFly2 k=5)</summary>
+
+```bash
+# Extra env:
+export VLLM_STRIX_HY4FLASH=1
+export VLLM_STRIX_LMHEAD_W8=0
+export VLLM_STRIX_W8_PAD=1
+export VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=256
+
+# Model flags:
+--served-model-name hy4-flash-strix \
+--dtype bfloat16 --kv-cache-dtype bfloat16 \
+--max-model-len 65536 --max-num-seqs 2 --max-num-batched-tokens 1024 \
+--kv-cache-memory-bytes 6442450944 \
+--limit-mm-per-prompt '{"image":4,"video":0}' --mm-encoder-attn-backend TRITON_ATTN \
+--safetensors-load-strategy lazy \
+--enable-auto-tool-choice --tool-call-parser hy_v4 --reasoning-parser hy_v4 \
+--speculative-config '{"method":"dfly","num_speculative_tokens":5}'
+```
+</details>
+
+<details>
+<summary><strong>7. Qwen3-235B-A22B AWQ / 3-bit DWQ</strong> (256K, EAGLE3 k=1)</summary>
+
+```bash
+# Extra env (add VLLM_STRIX_W3_MLX=/path/to/3bit-DWQ to use hybrid 3-bit experts):
+export VLLM_STRIX_MOE_SPLIT=1
+
+# Model flags:
+--served-model-name qwen3-235b-a22b-strix \
+--max-model-len 262144 --max-num-seqs 4 --kv-cache-memory-bytes 34359738368 \
+--safetensors-load-strategy eager --enable-auto-tool-choice --tool-call-parser hermes \
+--speculative-config '{"model":"/path/to/Qwen3-235B-A22B-Instruct-2507-eagle3","num_speculative_tokens":1}'
+```
+</details>
+
+#### Option C: Using the Bundled Launcher Scripts
+Edit the model paths, venv path, and node IPs at the top of `scripts/strix_pair.sh` and `scripts/serve_hermes.sh` to match your machines, then launch/stop any profile in one command:
+
+```bash
+# Generic launcher (rank 0 API server + rank 1 headless peer via systemd-run)
+scripts/strix_pair.sh up /path/to/model [vllm serve args...]
+scripts/strix_pair.sh down
+
+# Preconfigured model profiles (glm53reap | ernie55 | qwen38 | glm53 | hy4 | ds41 | w4 | dwq)
+scripts/serve_hermes.sh up glm53reap
+scripts/serve_hermes.sh up ernie55
+scripts/serve_hermes.sh up qwen38
+scripts/serve_hermes.sh up glm53
+scripts/serve_hermes.sh up hy4
+scripts/serve_hermes.sh up ds41
+scripts/serve_hermes.sh down
+```
+
+---
+
+### Step 4: Test & Connect Clients
+
+Once `/health` returns `200 OK`, any OpenAI-compatible client (Open WebUI, Cline, Roo Code, Hermes, `dsh`, Python `openai` SDK) can connect to `http://127.0.0.1:8080/v1`:
+
+```bash
+# Check server health and active model name
+curl -sf http://127.0.0.1:8080/health && echo "OK"
+curl -s http://127.0.0.1:8080/v1/models
+
+# Run a quick streaming chat completion
+curl -N http://127.0.0.1:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "ernie-5.5-flash-strix",
+    "messages": [{"role": "user", "content": "Write a 10-line Python LRU cache."}],
+    "temperature": 0.0,
+    "stream": true
+  }'
+```
+
+### Troubleshooting Checklist
+
+- **Always set `VLLM_ROCM_USE_AITER=0`** on `gfx1151` — AITER targets CDNA (`gfx942`/`gfx950`) and will fail or mis-select kernels on RDNA 3.5.
+- **Check USB4 stream permissions** (`ls -l /dev/tbstream*`) and make sure `GLOO_SOCKET_IFNAME` matches the LAN interface connecting both nodes.
+- **Long checkpoint loads:** pass `--distributed-timeout-seconds 7200 --cpu-distributed-timeout-seconds 7200` and `VLLM_STRIX_LOAD_CLONE=1` so multi-shard loads over `sshfs`/LAN don't time out or spike GTT memory.
+- **KV cache dtype:** use `--kv-cache-dtype auto` for ERNIE-5.5 (HCA requires `fp8_ds_mla`; `ernie55.py` automatically keeps DSA layers in BF16) and `--kv-cache-dtype bfloat16` for Qwen3.8, GLM-5.3, HY4-Flash, and Inkling 2.
+
+---
+
+### Key Environment Variables
+
+| Env Var | Default | Meaning |
+|---|---|---|
+| `VLLM_STRIX_PLATFORM` | `1` | `0` disables the platform plugin (stock ROCm) |
+| `VLLM_STRIX_USB4` | `1` | `0` keeps stock collectives |
+| `VLLM_STRIX_QUANT` | `1` | `0` keeps stock quantization kernels |
+| `VLLM_STRIX_W8` | `1` | `0` keeps stock FP8/INT8 linear kernels |
+| `VLLM_STRIX_W8_PAD` | `0` (`1` in profiles) | Pads 4 KiB-multiple FP8 rows by +128 B to avoid MALL/DRAM channel aliasing |
+| `VLLM_STRIX_USB4_DEVICES` | `/dev/tbstream0,...,3` | Explicit stream list (never auto-pairs) |
+| `VLLM_STRIX_USB4_CAPACITY_MB` | `64` | Pinned TX/RX buffer size per stream |
+| `VLLM_STRIX_USB4_TIMEOUT_MS` | `600000` | Per-op transport timeout (covers compile skew) |
+| `VLLM_STRIX_W4_GEMV_MAX_M` / `W8_GEMV_MAX_M` | `16` | Decode GEMV cutoff (above uses dequant + hipBLASLt) |
+| `VLLM_STRIX_MOE_MAX_T` | `16` | Custom MoE decode cutoff (above uses WMMA/Triton prefill) |
+| `VLLM_STRIX_USB4_LOAD` | `1` | Streams missing `.strix_remote.json` shards directly over dual USB4 (`USB4-host`, `2.2–2.6 GiB/s`, zero GPU kernels + `POSIX_FADV_DONTNEED`); set `0` for HTTP fallback |
+| `VLLM_STRIX_W4_DEDUP` | `1` | Enables 0-LDS 3-word wave32 ballot MoE weight dedup for W4/MLX-4bit verify (`2 <= T <= 12`, **1.70×** on 75L `T=9`) |
+| `VLLM_STRIX_MOE_GU_LPR` | `16` | Lanes-per-row for W4 MoE gate+up kernel (`16` optimal on 192E/top-8) |
+| `VLLM_STRIX_W4_PAD` | `1` | Pads 2 KiB+ multiple-of-1 KiB W4/MLX-4bit rows by +128 B to eliminate MALL aliasing (**2.8–3.7×** on `M=9`) |
+| `VLLM_STRIX_LOAD_CLONE` | `0` (`1` in profiles) | Clones small CPU tensors during load and filters MTP shards to prevent GTT spikes on `sshfs` loads |
+| `VLLM_STRIX_GLM53_REAP` | `1` | Enables ROCm/gfx1151 MLX-4bit loader & sparse MLA indexer adapter for `GlmMoeDsaForCausalLM` (GLM-5.3 REAP25) |
+| `VLLM_STRIX_QWEN38` / `QSA_WMMA` | `1` | Enables Qwen3.8 QSA WMMA kernel, INT8 `lm_head`, and `k=5` ring capacity alignment |
+| `VLLM_STRIX_ERNIE55` | `1` | Enables lazy ROCm/gfx1151 adapter for `baidu/vLLM-ERNIE` (`ERNIE-5.5-Flash-Preview`) |
+| `VLLM_STRIX_MOE_WMMA_CFG` | `-1` (auto) | Overrides WMMA grouped-GEMM MoE tile config (`1` = `BM=64` for MLX-4bit 192E, `3` = `BM=128` for MXFP4 512E) |
+| `VLLM_STRIX_GLM53` / `HY4FLASH` / `INKLING2` | `0` | Enables model-specific gfx1151 adapters |
+
+---
+
+## Credits & Attribution
+
+This plugin incorporates ideas and/or code patterns from the following open-source projects (see [NOTICE](NOTICE)):
+
+- **radiance / `libhalo`** (Deadcode and contributors, Apache-2.0): `gfx1151` FP8/WMMA kernel design and tuning methodology.
+- **Strix Engine (`strix-halo-engine-lab`)** ([hyukudan/strix-halo-engine-lab](https://github.com/hyukudan/strix-halo-engine-lab), Apache-2.0): `tbstream` USB4 userspace wire contract (`usb4_host`).
+- **ggml / `llama.cpp`** (ikawrakow and contributors, MIT): i-quant lookup grids (`csrc/kernels/iq_grids.h`).
+- **AngelSpec / Tencent** (Apache-2.0 / MIT TorchSpec headers): DFly2 speculative decoding reference.
+- **Baidu `vLLM-ERNIE`** (`baidu/vLLM-ERNIE`, Apache-2.0): upstream ERNIE-5.5-Flash model definitions bridged onto ROCm/`gfx1151` by `vllm_strix/ernie55.py`.

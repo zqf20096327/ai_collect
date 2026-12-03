@@ -67,12 +67,14 @@ v_ = S.transp(x, y, v)
 ### Manifolds
 
  - `manifolds.Cholesky` - manifold of lower triangular matrices with positive diagonal elements
+ - `manifolds.DoublyStochastic` - manifold of doubly stochastic matrices endowed with the Fisher information metric
  - `manifolds.Euclidean` - unconstrained manifold with the Euclidean metric
  - `manifolds.Grassmannian` - manifold of `p`-dimensional linear subspaces of the `n`-dimensional space
  - `manifolds.Hyperboloid` - manifold of `n`-dimensional hyperbolic space embedded in the `n+1`-dimensional Minkowski space
  - `manifolds.Poincare` - the Poincaré ball model of the hyperbolic space
  - `manifolds.Product` - Cartesian product of manifolds
  - `manifolds.SPDAffineInvariant` - manifold of symmetric positive definite (SPD) matrices endowed with the affine-invariant metric
+ - `manifolds.SPDBuresWasserstein` - SPD manifold with the Bures-Wasserstein metric
  - `manifolds.SPDLogCholesky` - SPD manifold with the Log-Cholesky metric
  - `manifolds.SPDLogEuclidean` - SPD manifold with the Log-Euclidean metric
  - `manifolds.SpecialOrthogonal` - manifold of rotation matrices

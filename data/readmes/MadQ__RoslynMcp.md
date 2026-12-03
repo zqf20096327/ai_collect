@@ -63,7 +63,7 @@ manual JSON in step 2 below.
 
 > [!IMPORTANT]
 > **Tell your agent to use RoslynMcp.** Agents default to grep and file reads unless you explicitly instruct them. Add a few lines to your project's `CLAUDE.md` or `AGENTS.md` — see [Agent Instructions](#agent-instructions) for a quick example, or [docs/AGENT-INSTRUCTIONS.md](docs/AGENT-INSTRUCTIONS.md) for complete copy-paste instructions covering every tool. Having trouble getting your agent to comply? See [#99](https://github.com/MadQ/RoslynMcp/issues/99).
-> `madq-roslynmcp setup` also installs a hook for Claude Code, and `madq-roslynmcp setup-project` one for Copilot CLI, that reminds the agent of the matching `roslyn_*` tools when it reaches for a built-in file tool on a `.cs` file, or for `grep`, `sed` or `dotnet build` in the shell. It never blocks. The Copilot CLI hook is experimental: it has not been run under Copilot CLI itself. See [Tool-use hooks](INSTALLATION.md#tool-use-hooks).
+> `madq-roslynmcp setup` also installs a hook for Claude Code, and `madq-roslynmcp setup-project` one for Copilot CLI, that reminds the agent of the matching `roslyn_*` tools when it reaches for a built-in file tool on a `.cs` file, or for `grep`, `sed` or `dotnet build` in the shell. It never blocks. The Copilot CLI hook is experimental: it has not been run under Copilot CLI itself. See [Tool-use hooks](INSTALLATION.md#tool-use-hooks). For Claude Code, `setup-project` also offers a skill that tells the agent how the tools work together: see [A skill for Claude Code](INSTALLATION.md#a-skill-for-claude-code).
 
 **Option B — Download and extract** (simplest, no SDK required):
 
@@ -281,7 +281,7 @@ When working with C# code, prefer roslyn_* MCP tools:
 - `roslyn_list_refactorings` → `roslyn_preview_refactoring` → `roslyn_apply_refactoring` for structural changes (move type to file, extract method, …) instead of retyping code
 - `roslyn_preview_code_fix` + `roslyn_apply_code_fix` to clear a diagnostic with Roslyn's own fixers
 - `roslyn_get_file_outline` for file structure (don't read the whole file)
-- `roslyn_get_diagnostics` with `take: 0` for a fast error count check (no items), or `severity: "errors"` to page through individual errors
+- `roslyn_get_diagnostics` with `take: 0` for a fast error count check (no items), or `severity: "errors"` to page through individual errors; `changedOnly: true` (also on `roslyn_build_project`) lists warnings only for the files you changed
 ```
 
 For complete instructions covering every tool, see [docs/AGENT-INSTRUCTIONS.md](docs/AGENT-INSTRUCTIONS.md) — includes a full version, a compact version, and guidance for subagent delegation (subagents don't inherit your instructions).

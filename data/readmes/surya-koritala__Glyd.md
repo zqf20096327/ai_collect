@@ -124,16 +124,18 @@ Glyd supports model families, not individual models: any size or fine-tune of th
 | Nanbeige | penguin, kestrel, linnet, wren |
 | Dory | penguin, kestrel, linnet, wren |
 | LongCat | penguin |
-| Inkling | penguin |
+| Inkling | penguin, kestrel, linnet, wren |
 | dots | penguin |
 | MiniCPM | penguin, kestrel, linnet, wren |
 | Alpamayo | penguin, kestrel, linnet, wren |
-| Ergo | penguin |
-| Intern | penguin |
+| Ergo | penguin, kestrel, linnet, wren |
+| Intern | penguin, kestrel, linnet, wren |
+| Unlimited OCR | penguin |
+| Step | penguin |
 
 The engine tells a family by a model's `config.json`, not by its name.
 
-**Planned families** ([roadmap](ROADMAP.md)): Unlimited OCR. Glyd follows the families released in the last six months. A family joins the table when the
+**Planned families** ([roadmap](ROADMAP.md)): none is named at present. Glyd follows the families released in the last six months. A family joins the table when the
 engine runs it.
 
 ## Serving and tools

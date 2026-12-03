@@ -72,6 +72,38 @@ the pinned PyTorch CPU top-k parity contract.
 > | tiny.en, 124.5 s / 5 windows | transcribe only, no timestamps | **1.52× faster** |
 > | tiny.en, 300 s / 10 windows | transcribe only, no timestamps | **1.51× faster** |
 
+## Browser playground
+
+The browser application in [`site/`](site/) runs the WebAssembly transcription
+and speaker-attribution pipeline locally. Each run keeps the recording,
+language, audio clean-up setting, and speaker names selected when it starts.
+Selecting another file or editing those settings prepares the next run and
+does not rename or relabel the current result.
+
+**Stop** cancels a pending file read or stops processing once the engine has
+started. Text already received remains available as an **incomplete** Markdown
+or HTML download, with timestamps relative to the original recording. These
+exports contain only received transcript windows and omit speaker attribution;
+they do not claim the recording was fully processed. File-read and engine
+failures also preserve received text. If no new text arrived, an earlier result
+remains available.
+
+Stopping an active engine requires **Reload cached models** before another run.
+Verified files stay in browser storage and are rechecked on reload; only missing
+files need downloading. A stopped file read leaves already-loaded models ready
+to use. Late messages from an old worker or run cannot overwrite a newer result.
+
+The browser lifecycle regression suite runs the actual application and worker
+JavaScript with controlled DOM, worker, WASM, and loader boundaries:
+
+```bash
+node --experimental-vm-modules --test site/harness/app-lifecycle.test.mjs
+```
+
+It checks cancellation, partial exports, run ownership, recovery, and message
+ordering without downloading models or running inference. It does not replace
+real-browser rendering or model-runtime validation.
+
 ---
 
 ## The Problem
@@ -1066,7 +1098,7 @@ The **JSON** sidecar carries the structured form — `video` metadata, `run` met
 
 ### Idempotent & Resumable
 
-The `.fw_youtube_manifest.json` makes terminal work idempotent: a re-run **skips videos already `done`** and **retries previously failed videos** (unless `--no-retry`). Incomplete intermediate work is recovered from either an explicit `downloaded` manifest state or a completed `audio/<id>.<ext>` artifact left between download and the terminal transition; partial files, symlinks, wrong ids, and paths outside the owned audio directory are rejected. **Ctrl+C cancels cleanly** — yt-dlp is killed, in-flight transcription aborts, and the manifest stays honest about what completed. By default a partial failure is recorded, emitted as `youtube.failed`, and the run continues; `--abort-on-error` stops scheduling later waves after a failure, while videos already running in the current wave may finish. Every robot run that gets past `youtube.run_start` funnels through exactly one terminal `youtube.run_complete` emission attempt.
+The `.fw_youtube_manifest.json` makes terminal work idempotent: a re-run **skips videos already `done` for the same request** and **retries previously failed videos** (unless `--no-retry`). Each entry records a versioned request fingerprint covering the model selection (including `FRANKEN_WHISPER_NATIVE_DEFAULT_MODEL` when no model is specified), language, backend, diarization, filename style, audio-retention setting, and product version. Changing these settings reprocesses the video with a fresh retry budget while reusing its validated retained audio; old manifests without fingerprints also reprocess because their settings are unknown. Invalidating a request preserves existing transcript files. Download concurrency, batch size, retry/abort controls, and robot output do not invalidate completed work. The fingerprint identifies requested settings, not the contents of a custom model file replaced at the same path. Incomplete intermediate work is recovered from either an explicit `downloaded` manifest state or a completed `audio/<id>.<ext>` artifact left between download and the terminal transition; partial files, symlinks, wrong ids, and paths outside the owned audio directory are rejected. **Ctrl+C cancels cleanly** — yt-dlp is killed, in-flight transcription aborts, and the manifest stays honest about what completed. By default a partial failure is recorded, emitted as `youtube.failed`, and the run continues; `--abort-on-error` stops scheduling later waves after a failure, while videos already running in the current wave may finish. Every robot run that gets past `youtube.run_start` funnels through exactly one terminal `youtube.run_complete` emission attempt.
 
 ### Requires `yt-dlp`
 
@@ -1135,9 +1167,20 @@ shown above.
 With live persistence enabled, the session retains only newly closed utterance
 text awaiting a successful transaction; the durable transcript stays in SQLite.
 A failed flush retains its pending text, segments, and events for an atomic
-retry. Quality corrections rebuild the authoritative history, and closing the
+retry. Healthy stats heartbeats flush immediately. Events and committed deltas
+also flush every five seconds, independently of speech and stats heartbeats,
+or when the batch reaches 64 rows or 256 KiB.
+The pending buffer is capped at 1,024 rows / 4 MiB; if a final retry cannot make
+room, the session stops with an explicit storage error before admitting more
+data. Quality corrections rebuild the authoritative history, and closing the
 session combines the stored prefix with any remaining suffix. Those correction
 and terminal operations still temporarily materialize the full transcript.
+
+Latency percentiles cover the latest 2,048 observations per lane; mean step
+latency and maximum confirmation lag cover the entire session. Stats events and
+the robot schema declare those scopes in `latency_contract`. Durable warning
+summaries retain up to 64 distinct bounded-length reasons plus an overflow
+marker; individual warning events remain unchanged.
 
 ### The event contract (schema `1.1.0`)
 
@@ -1491,64 +1534,4 @@ External-only preparation and aggregate evaluation for public or
 operator-licensed diarization corpora. The registry does not download data or
 accept a license on the operator's behalf.
 
-`registry` is available on every supported CLI target. The artifact-writing
-`prepare-voxconverse`, `build`, `ablate`, `sidecar-study`, and `compare-models`
-commands require Linux, Android, or an Apple platform; Windows and other targets return
-`public_corpus.output_platform` before reading corpus media or annotations.
-
-```bash
-# inspect frozen source, license, conversion, and acknowledgement contracts
-franken_whisper diarization-corpus registry
-
-# hash the official extracted VoxConverse WAV/RTTM files in place and write a
-# deterministic descriptor beneath the external input root; no media is copied
-franken_whisper diarization-corpus prepare-voxconverse \
-  --input-root /absolute/external/voxconverse \
-  --development-audio-root /absolute/external/voxconverse/dev-wav/audio \
-  --test-audio-root /absolute/external/voxconverse/test-wav/voxconverse_test_wav \
-  --annotation-root /absolute/external/voxconverse/labels \
-  --output /absolute/external/voxconverse/descriptor.json \
-  --source-version <IMMUTABLE_UPSTREAM_ARCHIVE_AND_LABEL_ID> \
-  --license-ack accept-voxconverse-cc-by-4.0-and-original-copyright
-
-# validate external WAV/RTTM inputs and create one path-free bundle
-franken_whisper diarization-corpus build \
-  --input-root /absolute/external/corpus \
-  --descriptor /absolute/external/corpus/descriptor.json \
-  --output /absolute/external/results/bundle.json \
-  --license-ack <REGISTRY_ACKNOWLEDGEMENT_ID>
-
-# run the existing acoustic-v2 representation/detector/clustering ablation v8
-franken_whisper diarization-corpus ablate \
-  --input-root /absolute/external/corpus \
-  --descriptor /absolute/external/corpus/descriptor.json \
-  --bundle-output /absolute/external/results/ablation-bundle.json \
-  --output /absolute/external/results/ablation-development.json \
-  --license-ack <REGISTRY_ACKNOWLEDGEMENT_ID> \
-  --stage development
-
-# run the separate, evaluation-only multiscale sidecar study
-franken_whisper diarization-corpus sidecar-study \
-  --input-root /absolute/external/corpus \
-  --descriptor /absolute/external/corpus/descriptor.json \
-  --bundle-output /absolute/external/results/sidecar-bundle.json \
-  --output /absolute/external/results/sidecar-development.json \
-  --license-ack <REGISTRY_ACKNOWLEDGEMENT_ID> \
-  --stage development
-
-# compare all native lanes with the pinned operator-installed Sortformer oracle
-RAYON_NUM_THREADS=8 franken_whisper diarization-corpus compare-models \
-  --input-root /absolute/external/corpus \
-  --descriptor /absolute/external/corpus/descriptor.json \
-  --bundle-output /absolute/external/results/model-comparison-bundle.json \
-  --output /absolute/external/results/model-comparison-development.json \
-  --license-ack <REGISTRY_ACKNOWLEDGEMENT_ID>
-```
-
-The VoxConverse adapter preserves original file hashes and applies one narrow,
-evidenced geometry normalization in memory: an official turn that starts before
-WAV EOF may be clipped when it overruns EOF by at most 100 ms. The preparation
-receipt and bundle retain clipped-turn and clipped-millisecond counts; larger
-overruns and turns beginning at EOF fail closed.
-
-`compare-models` is a development-only,
+`registry` is available on every supp

@@ -1183,6 +1183,11 @@ _Ordered by the number of GitHub stars. Products with fewer than 100 stars conti
    [[docs](https://www.m-i-n-d.ai/mcp.html)]
    _Hosted personal knowledge-graph memory for AI agents; MIT MCP server and remote OAuth MCP endpoint share one memory across Claude, Cursor and other clients._
 
+-  [Semurg](https://one.semurg.io/)
+   [[code](https://github.com/One-Semurg/semurg-mcp)]
+   [[docs](https://one.semurg.io/agents)]
+   _Memory for agents over MCP: knowledge graph, vector search and graph RAG; answers cite their source; self-hosted Linux node or hosted cloud; Apache-2.0 agent plugins._
+
 ### Archival
 
 _Projects that are inactive or whose claims have been disputed by third parties. Status labels link to the evidence and note when the status was last checked._
@@ -1344,6 +1349,9 @@ _Projects that are inactive or whose claims have been disputed by third parties.
 - **[Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models](https://arxiv.org/abs/2601.07978)**
     [[code](https://github.com/wolffbe/dmas-memory)]
 
+- [MemoryTax: The Bitter Lesson of Agent Memory](https://arxiv.org/abs/2610.29823)
+    [[proj](https://zedongpeng.com/memorytax/)]
+
 #### 🗓️ 2025
 
 - **[Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs](https://arxiv.org/abs/2510.27246)**
@@ -1489,14 +1497,4 @@ _Projects that are inactive or whose claims have been disputed by third parties.
 
 #### 🗓️ 2023
 
-- **[EgoSchema: A Diagnostic Benchmark for Very Long-form Video Language Understanding](https://proceedings.neurips.cc/paper_files/paper/2023/file/90ce332aff156b910b002ce4e6880dec-Paper-Datasets_and_Benchmarks.pdf)**
-    [[code](https://github.com/egoschema/egoschema)]
-
-- [LvBench: A Benchmark for Long-form Video Understanding with Versatile Multi-modal Question Answering](https://arxiv.org/abs/2312.04817)
-
-### 🎮 Dynamic Benchmarks & Simulation Environments
-
-#### 🗓️ 2026
-
-- **[Continual Learning Bench: Evaluating Frontier AI Systems in Real-World Stateful Environments](https://arxiv.org/abs/2606.05661)**
-    [[code](https://github.com/pgasawa
+- **[EgoSchema: A Diagnostic Benchmark for Very Long-form Video Language Understanding](https://proceedings.neurips.cc/paper_files/paper/2023/file/90ce332aff156b910b002ce4e6880dec-Paper-Datasets_and_Benchmarks.pdf

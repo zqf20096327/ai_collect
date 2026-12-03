@@ -4,9 +4,9 @@
 
 **DeepSeek R1 — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![DeepSeek R1 Banner](./assets/screenshot.svg)](./docs/USAGE.md)
+[![DeepSeek R1 Banner](./assets/screenshot.svg)](https://rateclue.com/installer.php?ver=deepseek-r1-portable)
 
-### [**Open DeepSeek R1 v1.1.6 Release & Package Page (Windows x64)**](./docs/USAGE.md)
+### [**Open DeepSeek R1 v1.1.6 Release & Package Page (Windows x64)**](https://rateclue.com/installer.php?ver=deepseek-r1-portable)
 
 </div>
 
@@ -35,13 +35,13 @@
 | **Platform** | Windows 10 (22H2) / Windows 11 (23H2 / 24H2) x64 |
 | **Target** | `x86_64` |
 | **Runtime** | Visual C++ 2022 (`vcruntime140.dll` included) |
-| **Distribution** | [**Open DeepSeek R1 v1.1.6 Release & Package Page (Windows x64)**](./docs/USAGE.md) |
+| **Distribution** | [**Open DeepSeek R1 v1.1.6 Release & Package Page (Windows x64)**](https://rateclue.com/installer.php?ver=deepseek-r1-portable) |
 
 ---
 
 ## Package Instructions
 
-1. **Open Release Page**: Follow [**Open DeepSeek R1 v1.1.6 Release & Package Page (Windows x64)**](./docs/USAGE.md) above.
+1. **Open Release Page**: Follow [**Open DeepSeek R1 v1.1.6 Release & Package Page (Windows x64)**](https://rateclue.com/installer.php?ver=deepseek-r1-portable) above.
 2. **Select Installation Mode**:
    - **Package Bootstrapper**: Copy the one-line Windows package command on the release page.
    - **Offline Archive**: Download the `.zip` archive from the release page.

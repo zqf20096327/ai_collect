@@ -130,7 +130,7 @@ Every public module-option property remains visible by clean type name. Ordinary
 
 ## Knowledge for coding agents
 
-The canonical Monica Agent Skills live under [`skills/`](skills/). Nine consumer skills are the single source of reusable infrastructure usage guidance: [`monica-infra-persistence`](skills/monica-infra-persistence), [`monica-infra-messaging`](skills/monica-infra-messaging), [`monica-infra-jobs`](skills/monica-infra-jobs), [`monica-infra-configuration`](skills/monica-infra-configuration), [`monica-infra-hosting`](skills/monica-infra-hosting), [`monica-infra-observability`](skills/monica-infra-observability), [`monica-infra-ai`](skills/monica-infra-ai), [`monica-infra-web`](skills/monica-infra-web), and [`monica-infra-ui`](skills/monica-infra-ui). Other skills cover application architecture, framework authoring, testing, UI development, and contribution workflows. Start with `monica-guide` for installation and framework source discovery, then use the skill that owns the task.
+The canonical [Monica Agent Skills](skills/) cover infrastructure, application architecture, framework authoring, testing and contribution workflows. Start with [monica-guide](skills/monica-guide) to install skills or locate framework sources. For UI tasks, use [host and Shell integration](skills/monica-infra-ui), [shared Blazor components](skills/monica-ui-components), or [DevOps workbenches](skills/monica-infra-devops). The [catalog](.monica/agent-skill-catalog.json) lists capabilities and their source ownership.
 
 Repository-local discovery copies under `.agents/skills/` and `.claude/skills/` are generated on demand by `python scripts/sync_agent_skills.py --write`; they are local agent state and are not tracked in git. [Monica.Docs](https://monica.dpdns.org/) publishes the skills from an immutable release knowledge archive (`monica-knowledge.json` and its checksum) alongside stable editorial guides. Local site development can preview the current source checkout.
 
@@ -158,9 +158,9 @@ Applications can adopt Stable without taking a dependency on Labs. Integration p
 
 Monica includes operational Blazor surfaces for module dependencies, Building Blocks, configuration, jobs, dependency injection, telemetry, repositories, and other registered capabilities. They share a theme contract and first-party `en-US` and `zh-CN` localization resources.
 
-The one-minute demo shows JobScheduler operations, module dependency inspection, and runtime configuration:
+[![Watch Inside Monica, a 54-second tour of the operator workbenches](.github/media/tour-poster.webp)](https://cdn.jsdelivr.net/gh/Tairitsua/Monica@dev/.github/media/monica-tour.mp4)
 
-https://github.com/user-attachments/assets/250e1e5f-0a78-4b8b-b832-756d682a01bd
+Follow a module dependency, inspect a failed job, trace a configuration value to its source, then open a telemetry sample and an AI tool call. The tour uses fictional retail operations from Northstar Commerce. [Explore the workbenches in Monica Docs](https://monica.dpdns.org/#example).
 
 ## Documentation and community
 

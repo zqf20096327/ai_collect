@@ -58,6 +58,13 @@ of tools — the templates already ship with all the security hardening baked in
    project name, fill `.env`, and add your tools in `src/server.ts`.
 3. `npm install && npm run build` → host behind TLS (path `/mcp`) → connect your client.
 
+## Step-by-step process (16 steps)
+
+New to MCP? Follow the full build process — design → build → secure → test → deploy → operate,
+each step with a ready prompt for Claude Code:
+[Tiếng Việt](processes/quy-trinh-mcp.md) · [English](processes/quy-trinh-mcp-en.md) ·
+[stage-by-stage view on Agent Hub](https://codewebkhongkho-ai.netlify.app/#process).
+
 ## Connect a client
 
 | Client | How |
@@ -70,6 +77,7 @@ of tools — the templates already ship with all the security hardening baked in
 ## Structure
 
 ```
+processes/                step-by-step build process (VI + EN)
 feature.md                intake form — fill your project config + tool list, then generate
 SKILL.md                  workflow + confirmation questions
 API-KEY-BACKEND-GUIDE.md  how to build the backend API-key system (if you don't have one)

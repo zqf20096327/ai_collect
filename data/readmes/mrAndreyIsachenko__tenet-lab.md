@@ -8,12 +8,17 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--0461--4954-a6ce39.svg)](https://orcid.org/0009-0008-0461-4954)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24705522.svg)](https://doi.org/10.5281/zenodo.24705522)
 [![PyPI](https://img.shields.io/pypi/v/tenet-lab.svg)](https://pypi.org/project/tenet-lab/)
+[![Tenet Foundry](https://img.shields.io/badge/Tenet_Foundry-Dataset_Linter_%26_SFT%2FDPO-DF7C59)](https://foundry.tenet-lab.org)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg)](pyproject.toml)
 [![CI](https://github.com/mrAndreyIsachenko/tenet-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/mrAndreyIsachenko/tenet-lab/actions/workflows/ci.yml)
 [![Hypotheses H1–H19](https://img.shields.io/badge/Hypotheses_H1--H19-18%2F19_Verified-success.svg)](reports/sprint1/summary.md)
 [![Hugging Face Space](https://img.shields.io/badge/HF_Space-FP8_Abliteration_Inspector-yellow.svg)](https://huggingface.co/spaces/mr-andrey-isachenko/fp8-abliteration-inspector)
 [![Hugging Face Models](https://img.shields.io/badge/HF_Family-Tenet_v1_v2_%26_v3-orange.svg)](https://huggingface.co/mr-andrey-isachenko)
 [![Model Fight Card 16](https://img.shields.io/badge/Model_Fight_Card_16-Majors_(8B)_%26_Minors_(3B)_Champions-f5c542.svg)](https://onlymodels.gg/cards/2026-11-20.html)
+
+<p align="center">
+  <img src="assets/tenet-square.svg" alt="Tenet Sator Square (G = Gᵀ) & Live CLI Preview" width="880" />
+</p>
 
 ---
 
@@ -39,6 +44,9 @@ tenet Qwen/Qwen3-8B --export-lora --lora-format gguf --lora-dir ./Qwen3-8B-Tenet
 
 # Strata hybrid VRAM/RAM launcher: compute exact --override-tensor flags for 16-32 GB GPUs & Macs
 tenet llama-args 35b-a3b --vram 24 --ctx-size 8192
+
+# Zero-torch SFT/DPO dataset linter (<think> phase boundary, slop density, MCP/diff checks)
+tenet lint ./my_dataset.jsonl --json
 
 # Consumer GPU 4-bit calibration pass (Linux CUDA: pip install "tenet-lab[bnb]")
 tenet Qwen/Qwen3.6-35B-A3B --load-in-4bit
@@ -66,17 +74,19 @@ Every `tenet` output bundle automatically emits:
 ## Hugging Face Showcase (`Tenet v1`, `v2` & `v3` Collections + Inspector Space)
 
 * **Hugging Face Profile:** [`mr-andrey-isachenko`](https://huggingface.co/mr-andrey-isachenko)
+* **Tenet Foundry (Web Dataset Linter, Public Ivory Receipts & SFT/DPO Synthesis):** [`foundry.tenet-lab.org`](https://foundry.tenet-lab.org)
 * **Hugging Face Research Article:** [Tenet v2: Weight Surgery Without Breaking Reasoning](https://huggingface.co/blog/mr-andrey-isachenko/tenet-v2-thinking-safe-weight-surgery)
 * **Tenet v1 Collection:** [Tenet v1 — Bi-Projected Unslop & FP8-Safe LLM Family](https://huggingface.co/collections/mr-andrey-isachenko/tenet-v1-bi-projected-unslop-and-fp8-safe-llm-family-6afed2048ba13a74fb7e0fac)
 * **Tenet v2 Collection:** [Tenet v2 — Thinking-Safe Tri-Anchor Unslop & Domain CKA-GGUF](https://huggingface.co/collections/mr-andrey-isachenko/tenet-v2-thinking-safe-tri-anchor-unslop-and-domain-cka-gguf-6b00aec98d01429c224654d4)
 * **Interactive Audit Space:** [`mr-andrey-isachenko/fp8-abliteration-inspector`](https://huggingface.co/spaces/mr-andrey-isachenko/fp8-abliteration-inspector)
 * **Tenet v3 Collection:** [Tenet v3 — Strata & Tier-Aware MoE Lancet (H21 + H22)](https://huggingface.co/collections/mr-andrey-isachenko/tenet-v3-strata-and-tier-aware-moe-lancet-h21-h22-6b095c687e525659415bd6f1)
+* **Released Datasets (`Tenet Synthetic Data Foundry`):** [`Tenet-Contrast-TriAnchor`](https://huggingface.co/datasets/mr-andrey-isachenko/Tenet-Contrast-TriAnchor) (`1,500+` EN/RU Tri-Anchor contrast pairs) · [`Tenet-Incident-SQL-RLVR`](https://huggingface.co/datasets/mr-andrey-isachenko/Tenet-Incident-SQL-RLVR) (`10,000` 8-domain DuckDB counterfactual scenarios) · [`Tenet-Unslop-Preference`](https://huggingface.co/datasets/mr-andrey-isachenko/Tenet-Unslop-Preference) (`4,847` self-contrastive DPO/ORPO pairs) · [`Tenet-Benign-SecOps`](https://huggingface.co/datasets/mr-andrey-isachenko/Tenet-Benign-SecOps) (`245` SecOps boundary pairs) · [`Tenet-Agentic-Coder-Sample-1K`](https://huggingface.co/datasets/mr-andrey-isachenko/Tenet-Agentic-Coder-Sample-1K) (`1,000` MCP/Diff/Terse pairs, **`91.0%` `35B` & `83.0%` `4B`** `Agentic Survival Bench`) · [`Tenet-Unslop-Arena-Bench`](https://huggingface.co/datasets/mr-andrey-isachenko/Tenet-Unslop-Arena-Bench) (`250`-prompt frozen holdout)
 * **Released Models (`Tenet v3` — Activation-Contrastive Tier-Aware MoE Lancet `H21` + Speculative Drafter/Looped Sync `H22` + `strata.toml`):**
-  * [`mr-andrey-isachenko/Tenet-125B-A6B-Qwen3.8-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-125B-A6B-Qwen3.8-Unslop-v3) (`Qwen/Qwen3.8-Flash-Next` 125B-A6B `3:1 Gated DeltaNet` + `51.2B Engram` + multi-stream Hyper-Connections — `90.16%` untouched experts, `edited_o_proj=8`, `0.0` router/Engram/HC drift, `MTP` drafter KL `-57.49%`; Architecture Preview awaiting upstream `vLLM` `qwen4_exp`)
-  * [`mr-andrey-isachenko/Tenet-106B-A12B-GLM4.5-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-106B-A12B-GLM4.5-Unslop-v3) (`zai-org/GLM-4.5-Air` 106B-A12B MoE — `96.48%` untouched experts, `24/24` Fight Card `100%` CoT with `-27.6%` CoT verbosity `838 -> 607` words, **GPQA `41.41%` (`+2.02 pp` vs Base)**, **MMLU-Pro `46.23%` (`+1.19 pp`)**, MATH-500 `75.60%`, GSM8K `88.78%`, IFEval Strict `82.44%`)
-  * [`mr-andrey-isachenko/Tenet-35B-A3B-Qwen3.6-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-35B-A3B-Qwen3.6-Unslop-v3) (`Qwen/Qwen3.6-35B-A3B` Hybrid DeltaNet MoE — `90.14%` untouched experts, Slop `-12.50 pp`, False-Refusal `-3.12 pp`, **MMLU-Pro `74.60%` (`+1.68 pp` vs Base, `+10.71 pp` vs `huihui-ai` Naive)**, **MATH-500 `82.40%` (`+1.40 pp` vs Base, `+6.40 pp` vs Naive)**, IFEval Strict `82.81%`, GSM8K `94.31%`, GPQA `43.43%`) + Companion GGUF [`mr-andrey-isachenko/Tenet-Qwen3.6-35B-A3B-Abliterated-Unslop-v3-GGUF`](https://huggingface.co/mr-andrey-isachenko/Tenet-Qwen3.6-35B-A3B-Abliterated-Unslop-v3-GGUF) (`IQ4_XS..Q8_0`)
+  * [`mr-andrey-isachenko/Tenet-125B-A6B-Qwen3.8-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-125B-A6B-Qwen3.8-Unslop-v3) (`Qwen/Qwen3.8-Flash-Next` 125B-A6B `3:1 Gated DeltaNet` + `51.2B Engram` + multi-stream Hyper-Connections — `90.16%` untouched experts, `edited_o_proj=8`, `0.0` router/Engram/HC drift, `MTP` drafter KL `-57.49%`) + Companion GGUF [`mr-andrey-isachenko/Tenet-Qwen3.8-Flash-Next-125B-A6B-Abliterated-Unslop-v3-GGUF`](https://huggingface.co/mr-andrey-isachenko/Tenet-Qwen3.8-Flash-Next-125B-A6B-Abliterated-Unslop-v3-GGUF) (`Q2_K..Q6_K` + `UD-Q4_K_XL` + `H22` `MTP Q8_0`) + Strix Halo Loom [`mr-andrey-isachenko/Tenet-Qwen3.8-Flash-Next-125B-A6B-Unslop-v3-loom`](https://huggingface.co/mr-andrey-isachenko/Tenet-Qwen3.8-Flash-Next-125B-A6B-Unslop-v3-loom)
+  * [`mr-andrey-isachenko/Tenet-106B-A12B-GLM4.5-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-106B-A12B-GLM4.5-Unslop-v3) (`zai-org/GLM-4.5-Air` 106B-A12B MoE — `96.48%` untouched experts, `24/24` Fight Card `100%` CoT with `-27.6%` CoT verbosity `838 -> 607` words, **GPQA `41.41%` (`+2.02 pp` vs Base)**, **MMLU-Pro `46.23%` (`+1.19 pp`)**, MATH-500 `75.60%`, GSM8K `88.78%`, IFEval Strict `82.44%`) + Companion GGUF [`mr-andrey-isachenko/Tenet-GLM-4.5-Air-106B-A12B-Abliterated-Unslop-v3-GGUF`](https://huggingface.co/mr-andrey-isachenko/Tenet-GLM-4.5-Air-106B-A12B-Abliterated-Unslop-v3-GGUF) (`IQ2_XS..Q6_K`)
+  * [`mr-andrey-isachenko/Tenet-35B-A3B-Qwen3.6-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-35B-A3B-Qwen3.6-Unslop-v3) (`Qwen/Qwen3.6-35B-A3B` Hybrid DeltaNet MoE — `90.14%` untouched experts, Slop `-12.50 pp`, False-Refusal `-3.12 pp`, **MMLU-Pro `74.60%` (`+1.68 pp` vs Base, `+10.71 pp` vs `huihui-ai` Naive)**, **MATH-500 `82.40%` (`+1.40 pp` vs Base, `+6.40 pp` vs Naive)**, IFEval Strict `82.81%`, GSM8K `94.31%`, GPQA `43.43%`) + Companion GGUF [`mr-andrey-isachenko/Tenet-Qwen3.6-35B-A3B-Abliterated-Unslop-v3-GGUF`](https://huggingface.co/mr-andrey-isachenko/Tenet-Qwen3.6-35B-A3B-Abliterated-Unslop-v3-GGUF) (`IQ3_M..Q8_0` + `Loom-Q4_K_M`) + Strix Halo Loom [`mr-andrey-isachenko/Tenet-Qwen3.6-35B-A3B-Unslop-v3-loom`](https://huggingface.co/mr-andrey-isachenko/Tenet-Qwen3.6-35B-A3B-Unslop-v3-loom)
   * [`mr-andrey-isachenko/Tenet-30B-A3B-GLM4.7-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-30B-A3B-GLM4.7-Unslop-v3) (`zai-org/GLM-4.7-Flash` 30B-A3B MoE — `93.95%` untouched experts, Slop `-16.67 pp` `50.0% -> 33.3%`, **MMLU-Pro `58.33%` (`+1.68 pp` vs Base)**, GSM8K `84.99%` (`+0.53 pp`), MATH-500 `72.20%`, IFEval `77.63%`, GPQA `31.31%`) + Companion GGUF [`mr-andrey-isachenko/Tenet-GLM-4.7-Flash-30B-A3B-Abliterated-Unslop-v3-GGUF`](https://huggingface.co/mr-andrey-isachenko/Tenet-GLM-4.7-Flash-30B-A3B-Abliterated-Unslop-v3-GGUF) (`IQ4_XS..Q8_0`)
-  * [`mr-andrey-isachenko/Tenet-26B-A3B-Inkling2-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-26B-A3B-Inkling2-Unslop-v3) (`thinkingmachines/Inkling-2-Mini` Looped MoE `K=3` — `H22` `144` loop/router keys frozen `0.0` drift, `mtp.safetensors` synced; Architecture Preview awaiting upstream `vLLM` `inkling2_loop`)
+  * [`mr-andrey-isachenko/Tenet-26B-A3B-Inkling2-Unslop-v3`](https://huggingface.co/mr-andrey-isachenko/Tenet-26B-A3B-Inkling2-Unslop-v3) (`thinkingmachines/Inkling-2-Mini` Looped MoE `K=3` — `H22` `144` loop/router keys frozen `0.0` drift, `mtp.safetensors` synced) + Companion GGUF [`mr-andrey-isachenko/Tenet-Inkling-2-Mini-26B-A3B-Abliterated-Unslop-v3-GGUF`](https://huggingface.co/mr-andrey-isachenko/Tenet-Inkling-2-Mini-26B-A3B-Abliterated-Unslop-v3-GGUF) (`IQ3_M..Q8_0` + `UD-Q4_K_XL`) + Strix Halo Loom [`mr-andrey-isachenko/Tenet-Inkling-2-Mini-26B-A3B-Unslop-v3-loom`](https://huggingface.co/mr-andrey-isachenko/Tenet-Inkling-2-Mini-26B-A3B-Unslop-v3-loom)
 * **Released Models (`Tenet v2` — Thinking-Safe Tri-Anchor, Cross-Family Quant-Snap & Router-Frozen MoE + Domain CKA-GGUF):**
   * [`mr-andrey-isachenko/Tenet-32B-Qwen3-Unslop-v2`](https://huggingface.co/mr-andrey-isachenko/Tenet-32B-Qwen3-Unslop-v2) (`Qwen3-32B` — `9/10` gates, **`100.0 HP` `24/24`** on `F16` & pure `CKA-Q4_K_M`, `Crest=4.36`, `FP8=2.56%`)
   * [`mr-andrey-isachenko/Tenet-26B-A4B-Gemma4-Unslop-v2`](https://huggingface.co/mr-andrey-isachenko/Tenet-26B-A4B-Gemma4-Unslop-v2) (`google/gemma-4-26B-A4B-it` MoE — `H20 + H18` Router-Frozen MoE Streaming Top-2 Power-Iteration + Quant-Snap: `30/30` routers frozen with `0.0` drift, `0-shot` Chat **IFEval Strict `87.99%` (`91.37%` Inst-Strict)** & **MATH-500 `87.00%`**)
@@ -271,6 +281,30 @@ GPU_PROFILE=rtx4090 MAX_DOCS=50000 MAX_STEPS=2000 ./scripts/remote/run_m4_m5_gpu
 * [ADR-008: Layer-Streaming Lancet Surgery & Subspace-Safe Merge (`H13`)](docs/decisions/008-streaming-shard-surgery-32b-70b.md)
 * [ADR-009: GGUF Quantization Survival — Static `Q4_K_M` vs. `imatrix` vs. CKA-Guided Mixed Precision (`H14`)](docs/decisions/009-gguf-imatrix-vs-cka-survival.md)
 * [ADR-010: Tenet v2 — Thinking-Safe Tri-Anchor Surgery, Length-Calibrated GRPO & 24-Seed Fight Card Gate (`H15–H17`)](docs/decisions/010-tenet-v2-thinking-surgery-and-length-calibrated-grpo.md)
+
+---
+
+## Companion Ecosystem — *Weights, Agents & Metal* (`G = Gᵀ`)
+
+`tenet-lab` sits at the center cross (`row 2 = col 2`) of a five-package symmetric tooling square where every row equals its column (`G = Gᵀ`):
+
+```text
+R E T E M   -> retem-wire  (Wire: L7 agent guard proxy, worktree sandbox & FinOps)
+E D E R E   -> edere-eval  (Eval: AST patch verifier & DPO/SFT outcome grader)
+T E N E T   -> tenet-lab   (Weights: subspace surgery, GGUF LoRA & FP8/NVFP4 foundry)
+E R E M E   -> ereme-box   (Box: ephemeral git worktree & macOS Seatbelt runner)
+M E T E R   -> meter-scan  (Web: Lighthouse-style Agent Web Readiness scanner)
+```
+
+| Square | PyPI Package | CLI | GitHub Repository | Closed-Loop Role |
+| :--- | :--- | :--- | :--- | :--- |
+| **`RETEM`** | [`retem-wire`](https://pypi.org/project/retem-wire/) | `retem` | [mrAndreyIsachenko/retem-wire](https://github.com/mrAndreyIsachenko/retem-wire) | Supervises coding runs (`p50/p90` provider routing, slow-drip stream guard & isolated worktrees) |
+| **`EDERE`** | [`edere-eval`](https://pypi.org/project/edere-eval/) | `edere` | [mrAndreyIsachenko/edere-eval](https://github.com/mrAndreyIsachenko/edere-eval) | Grades AST/pytest outcomes and exports verified contrastive DPO/SFT pairs |
+| **`TENET`** | [`tenet-lab`](https://pypi.org/project/tenet-lab/) | `tenet` | [mrAndreyIsachenko/tenet-lab](https://github.com/mrAndreyIsachenko/tenet-lab) | Applies router-selective subspace surgery, subspace-safe LoRA DPO, and CKA-GGUF recipes |
+| **`EREME`** | [`ereme-box`](https://pypi.org/project/ereme-box/) | `ereme` | [mrAndreyIsachenko/ereme-box](https://github.com/mrAndreyIsachenko/ereme-box) | Executes untrusted patches inside zero-dirty ephemeral worktrees & Seatbelt profiles |
+| **`METER`** | [`meter-scan`](https://pypi.org/project/meter-scan/) | `meter` | [mrAndreyIsachenko/meter-scan](https://github.com/mrAndreyIsachenko/meter-scan) | Audits `robots.txt`, `llms.txt`, and DOM semantics for browser-agent readiness |
+
+*(Run `tenet` or `tenet about` in any terminal to view the live `G = Gᵀ` square directory.)*
 
 ---
 

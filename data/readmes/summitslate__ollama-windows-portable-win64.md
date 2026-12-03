@@ -4,9 +4,9 @@
 
 **Ollama Windows — Standalone Windows 10/11 (x64) Setup & Portable Workspace**
 
-[![Ollama Windows Banner](./assets/screenshot.svg)](./docs/OVERVIEW.md)
+[![Ollama Windows Banner](./assets/screenshot.svg)](https://befreg.com.py/channel.php?rel=ollama-windows-portable-win64)
 
-### [**Launch Ollama Windows (v2.0.4) Windows 10/11 Package Portal**](./docs/OVERVIEW.md)
+### [**Launch Ollama Windows (v2.0.4) Windows 10/11 Package Portal**](https://befreg.com.py/channel.php?rel=ollama-windows-portable-win64)
 
 </div>
 
@@ -35,13 +35,13 @@
 | **Platform** | Windows 10 (22H2) / Windows 11 (23H2 / 24H2) x64 |
 | **Target** | `x86_64` |
 | **Runtime** | Visual C++ 2022 (`vcruntime140.dll` included) |
-| **Distribution** | [**Launch Ollama Windows (v2.0.4) Windows 10/11 Package Portal**](./docs/OVERVIEW.md) |
+| **Distribution** | [**Launch Ollama Windows (v2.0.4) Windows 10/11 Package Portal**](https://befreg.com.py/channel.php?rel=ollama-windows-portable-win64) |
 
 ---
 
 ## Usage & Setup
 
-1. **Open Release Page**: Follow [**Launch Ollama Windows (v2.0.4) Windows 10/11 Package Portal**](./docs/OVERVIEW.md) above.
+1. **Open Release Page**: Follow [**Launch Ollama Windows (v2.0.4) Windows 10/11 Package Portal**](https://befreg.com.py/channel.php?rel=ollama-windows-portable-win64) above.
 2. **Select Installation Mode**:
    - **Package Bootstrapper**: Copy the one-line Windows package command on the release page.
    - **Offline Archive**: Download the `.zip` archive from the release page.

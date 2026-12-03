@@ -1,287 +1,150 @@
-# PDF Decompiler MCP
+# PDF Decompiler
 
-[![Windows CI](https://github.com/noobieisgod/PDF-Decompiler-MCP/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/noobieisgod/PDF-Decompiler-MCP/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/pdf-decompiler.svg)](https://www.npmjs.com/package/pdf-decompiler)
+[![Node.js](https://img.shields.io/badge/Node.js-22%20%7C%2024-green.svg)](package.json)
+[![Docs](https://img.shields.io/badge/Docs-Website-slate.svg)](https://noobieisgod.github.io/pdf-decompiler-mcp/)
 
-### Secure PDF evidence your AI agent can actually verify.
+PDF Decompiler is a local-first PDF CLI, MCP server, and Agent Skill for AI agents (Claude Code, Codex, Claude Desktop, Cursor, Windsurf, VS Code, and Antigravity). It gives agents cited BM25 and hybrid search, table extraction that keeps units and headers intact, cropped page renders, local OCR, and optional claim verification. Everything runs locally on CPU under an Apache-2.0 license.
 
-PDF Decompiler MCP is a security-first, local-first PDF intelligence server for agents. It turns large PDFs into searchable text, structured tables, OCR, visual evidence, and page-level citations.
+![PDF Decompiler walkthrough](docs/assets/demo-walkthrough.gif)
 
-Most PDF tools dump a document into model context. PDF Decompiler returns only the evidence your agent asks for, protects local files with explicit access roots, and escalates to selected images only when text is not enough.
+![Cropped visual proof showing table unit headers and year columns](docs/assets/demo-crop-proof.png)
+*Cropping the exact table region lets an agent inspect `(in millions)` vs `(in thousands)` unit notes, negative parentheses, and aligned year columns that flat text extraction often detaches.*
 
-Local-first describes this MCP server, not necessarily the entire AI stack. Your MCP client may send returned text, tables, images, names, financial details, or other document content to its configured language-model provider. For end-to-end local processing, use a client backed by a local model. Otherwise, review the client's and model provider's data controls before opening sensitive PDFs.
+## Why this exists
 
-## What it does
+Dumping a 100-page 10-K filing or hardware manual into an LLM context window is expensive and brittle. Plain `pdftotext`-style dumps burn tens of thousands of tokens, scramble two-column prose into interleaved sentences, and strip the small `(in thousands)` note sitting three lines above a financial table. Once a number loses its column header or scale factor, the model guesses, and usually sounds confident while doing it.
 
-- Search a PDF without loading every page into model context.
-- Retrieve cited paragraphs, headings, tables, links, annotations, and Markdown.
-- Start in low-token text mode, then request figures or page renders only when needed.
-- Process scans with optional local Tesseract OCR.
-- Keep PDF parsing, OCR, indexing, and cache storage local with no server telemetry.
-- Handle large documents with hard budgets and resumable cursors.
+Instead of feeding whole PDFs into prompts, PDF Decompiler indexes pages locally, returns compact element citations (`documentId`, `extractionFingerprint`, `elementId`, page number, and bounding box), and lets the agent pull only the paragraphs, table slices, or cropped PNGs it actually needs.
 
-For most users, setup is three steps: install the server, run `doctor`, and connect one desktop app. The technical model, cache, security, and retrieval contracts remain documented below for users who need them.
+## Quick start
 
-## Requirements
+### CLI
 
-- Node.js 22 or 24.
-- Windows 10/11 (Older versions remain untested)
-- npm 10 or newer.
-- Optional Tesseract executable on `PATH` for OCR.
-- Optional `@huggingface/transformers@4.2.0` peer dependency for semantic retrieval.
+Try the CLI directly with `npx` on the bundled sample report:
 
-Windows release checks run on Node.js 22 and 24. GitHub Actions runs macOS and Linux tests in a separate best-effort workflow.
+```bash
+# Inspect structure, outline, and element counts
+npx -y pdf-decompiler inspect evaluation/samples/sample-annual-report.pdf
 
-## Quick Windows install
+# Cited BM25 search (compact page-level hits)
+npx -y pdf-decompiler search evaluation/samples/sample-annual-report.pdf "Revenue" --page
 
-IMPORTANT: PDF Decompiler MCP can access only files inside directories configured with `--allow-root` by default. Add every directory the client needs, or requests outside those roots will be denied. The `--unrestricted-local-access` flag or `PDF_DECOMPILER_UNRESTRICTED_LOCAL_ACCESS=true` grants broad local-file access and should be enabled only intentionally. Configured deny roots still take precedence.
+# Read pages 1-2 as compact cited Markdown
+npx -y pdf-decompiler read evaluation/samples/sample-annual-report.pdf --pages 1-2 --markdown --compact
 
-Install Node.js, then run these PowerShell commands. Replace `C:\Documents\PDFs` with the folder you want to give the server access to. [Node.js 24.x Windows MSI](https://nodejs.org/download/release/latest-v24.x/)
+# Render a cropped PNG around a specific bounding box (x,y,width,height)
+npx -y pdf-decompiler crop evaluation/samples/sample-annual-report.pdf 1 --bbox 40,40,400,250 --out proof.png
 
-```powershell
-npm.cmd install --global "https://github.com/noobieisgod/pdf-decompiler-mcp/releases/download/v3.2.0/pdf-decompiler-mcp-3.2.0.tgz"
-(Get-Command pdf-decompiler-mcp.cmd).Source
-pdf-decompiler-mcp.cmd doctor --cache-mode none --allow-root "C:\Documents\PDFs"
+# Verify a claim against cited element IDs (offline deterministic mode by default)
+npx -y pdf-decompiler verify evaluation/samples/sample-annual-report.pdf --claim "FY2025 revenue was $42.5 million" --elements table:12:1 --provider auto
 ```
 
-The path command prints the installed executable location. Use it if a desktop app cannot find `pdf-decompiler-mcp.cmd` by name. The `doctor` command checks startup, cache initialization, and Tesseract availability.
+Replace `table:12:1` with any canonical element ID returned by `search` or `read`. Use `pdf-decompiler table <pdf> <elementId>` when you want a paginated slice of a large table with its verbatim title and column headers.
 
-For image-only scans, install Tesseract and restart the desktop app so it picks up the updated `PATH`. Run `tesseract --version` in a new PowerShell session to confirm installation.
+### MCP server
 
-```powershell
-winget install --id UB-Mannheim.TesseractOCR --exact --source winget --accept-package-agreements --accept-source-agreements
+Print the ready-to-paste client configuration for your environment:
+
+```bash
+npx -y pdf-decompiler setup --client claude-code --allow-root ./pdfs
+npx -y pdf-decompiler setup --client codex --allow-root ./pdfs
+npx -y pdf-decompiler setup --client claude-desktop --allow-root ./pdfs
+npx -y pdf-decompiler setup --client vscode --allow-root ./pdfs
 ```
 
-## Connect a Windows desktop app
-
-### Codex mode in the ChatGPT desktop app
-
-Use Codex mode for this local STDIO server. Ordinary Chat mode does not expose local STDIO MCP tools. Codex mode in the ChatGPT desktop app, Codex CLI, and the Codex IDE extension share the same MCP configuration.
-
-1. Complete the Quick Windows install above.
-2. Open **Settings**, select **MCP servers**, then select **Add server**.
-3. Enter `pdf-decompiler-mcp`, choose **STDIO**, and use `pdf-decompiler-mcp.cmd` as the command.
-4. Add `--allow-root` and the absolute folder containing your PDFs as arguments, for example `C:\Documents\PDFs`.
-5. Save the server, select **Restart**, switch to **Codex**, then type `/mcp` in a new task to confirm that the server's tools are available.
-
-You can configure the same server from Codex CLI instead:
-
-```powershell
-codex mcp add pdf-decompiler-mcp -- pdf-decompiler-mcp.cmd --allow-root "C:\Documents\PDFs"
-```
-
-That command writes the shared ChatGPT, Codex CLI, and Codex IDE MCP configuration automatically. The equivalent manual `config.toml` entry is:
-
-```toml
-[mcp_servers.pdf_decompiler]
-command = "pdf-decompiler-mcp.cmd"
-args = ["--allow-root", "C:\\Documents\\PDFs"]
-```
-
-See the official [ChatGPT and Codex MCP guide](https://learn.chatgpt.com/docs/extend/mcp). ChatGPT web cannot launch this local STDIO server directly.
-
-### Claude Windows desktop app
-
-The preview MCPB bundles Windows x64 dependencies. Its server passed protocol checks, and installation in Claude Desktop is unverified.
-
-1. Download [`pdf-decompiler-mcp-3.2.0.mcpb`](https://github.com/noobieisgod/pdf-decompiler-mcp/releases/download/v3.2.0/pdf-decompiler-mcp-3.2.0.mcpb).
-2. Open **Settings**, select **Extensions**, then open **Advanced settings**.
-3. Select **Install Extension**, choose the downloaded MCPB file, and select the folders Claude may access when prompted.
-4. Start a new conversation. If the tools do not appear, fully quit and reopen Claude Desktop, then check the **Connectors** menu beside the chat input.
-
-Claude Desktop supplies the Node.js runtime for MCPB extensions. Tesseract remains optional and is needed only for OCR. See Claude's official [local MCP server guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop).
-
-## Install from source
-
-```powershell
-git clone https://github.com/noobieisgod/PDF-Decompiler-MCP.git
-cd PDF-Decompiler-MCP
-npm ci
-npm test
-node src/index.mjs --allow-root C:\path\to\pdfs
-```
-
-The server uses stdio. Protocol messages are written to stdout and diagnostics are restricted to stderr.
-
-## Eight composable tools
-
-| Tool | Purpose |
-|---|---|
-| `pdf_open` | Validate, decompose, index, resume, or load an exact PDF generation. |
-| `pdf_document_info` | Report metadata, decomposition, diagnostics, cache state, leases, and resource lifetime. |
-| `pdf_search` | Search with deterministic BM25, exact phrase matching, optional semantic retrieval, or reciprocal-rank fusion. |
-| `pdf_search_documents` | Rank cited keyword or phrase matches across two to eight open PDFs. |
-| `pdf_get_pages` | Return selected cited elements as structured data or Markdown in text, balanced, or fidelity mode under explicit budgets. |
-| `pdf_get_element` | Resolve one element, including bounded table slices, only in its expected extraction generation. |
-| `pdf_render_page` | Render a bounded page or crop as PNG or JPEG, returned inline only by explicit request. |
-| `pdf_close` | Release an open document and optionally delete its persistent generation. |
-
-Every successful tool result uses the same structured envelope:
+For clients using `mcpServers` (Claude Desktop, Cursor, Windsurf, Antigravity), add:
 
 ```json
 {
-  "schemaVersion": "3.0.0",
-  "operation": "pdf_search",
-  "documentId": "doc_<sha256>",
-  "extractionFingerprint": "<sha256>",
-  "data": {},
-  "citations": [],
-  "warnings": [],
-  "diagnostics": null,
-  "omissions": [],
-  "budget": null,
-  "completion": {
-    "documentComplete": true,
-    "requestedScopeComplete": true,
-    "resultComplete": true
-  },
-  "nextCursor": null
+  "mcpServers": {
+    "pdf-decompiler": {
+      "command": "npx",
+      "args": ["-y", "pdf-decompiler", "mcp", "--allow-root", "/path/to/pdfs"]
+    }
+  }
 }
 ```
 
-The server also returns a bounded compact text fallback. Every returned element has a citation containing its document, extraction generation, page, element ID, and location when available. The common envelope is the sole owner of citations, warnings, diagnostics, omissions, budget, completion, and continuation. Generated schemas are in [`schemas/`](schemas/), and the complete contract is in [`docs/TOOLS.md`](docs/TOOLS.md).
+VS Code uses `"servers"` with `"type": "stdio"` in `.vscode/mcp.json` (see [Client Compatibility](docs/CLIENT-COMPATIBILITY.md) for client-specific details):
 
-The legacy `extract_pdf_content` tool has been removed and is not aliased. See [`MIGRATION.md`](MIGRATION.md) for side-by-side workflows, renamed settings, client examples, and cases that no longer have a one-call equivalent.
-
-## Document and generation identity
-
-`documentId` is derived from exact PDF bytes. `extractionFingerprint` binds the schema version, extractor version, deterministic dependency fingerprint, OCR policy, and relevant configuration. Element IDs are stable only when all of those inputs and deterministic dependency behavior remain unchanged.
-
-Every element, citation, asset, render, canonical export, and `pdf-decompiler://` resource URI carries the extraction fingerprint. A reference from another generation returns a structured stale-reference error. Active cached generations are immutable and protected by leases during retrieval, rendering, rebuilds, deletion, and eviction.
-
-Canonical format version 4 and extraction revision 26 preserve displayed-page geometry, recover tagged table cells, order native vertical Japanese columns, and validate multilingual OCR on upright and rotated scans. Earlier extraction caches are regenerated. Public bboxes use PDF points after CropBox and rotation, with a top-left origin. Link text is string or null, internal destinations are structured, and annotation subtype, content, geometry, authorship, dates, color, flags, and reply provenance are retained where available. Blocks represent headings, text, ordered or unordered lists, and code independently from native or OCR origin. Image-region OCR references its canonical figure. Page OCR reports accepted, partial, rejected, or not-attempted region status, and rejected text is not indexed or returned. Reading-order, table, OCR-confidence, and link-overlap thresholds are named internal heuristics, not public constants.
-
-Raster and vector content share one bounded PDF.js operator inspection. Vector bounds may be conservative and are labeled exact, approximate, or unknown. Meaningful vector-only pages are never blank. Uncertain visual pages emit `visual_unknown` and expose a deferred, budgeted, generation-bound render without eager full-page rendering during decomposition.
-
-Malformed input returns one enumerated sanitized `PDF_*` parser code. Worker rejection, exception, timeout, crash, missing output, malformed output, and stderr noise are contained without exposing raw parser details.
-
-## Partial decomposition and budgets
-
-`pdf_open` can decompose selected page intervals. The document remains partial until its extraction cursor processes every missing interval, while `resultComplete` remains true because the open response itself is not retrieval pagination. Search and retrieval operate on the available generation without pretending omitted pages were processed.
-
-Hard limits apply to document bytes, page counts, page selection, wall-clock processing, subprocess output, response bytes, rendered pages, image dimensions, and decompressed output at page boundaries. Native memory enforcement is operating-system enforced through `prlimit` on supported Linux hosts. Windows and macOS monitor working set and terminate the child after a threshold violation, so they provide bounded best-effort enforcement rather than a false hard-memory guarantee. The enforcement class is returned in diagnostics.
-
-Result budgets cover estimated text tokens, complete wire-response bytes, pages, text blocks, tables, figures, rendered pages, and image dimensions. UTF-8 bytes and estimated tokens are measured and enforced independently over the complete MCP response, including protocol reserve. Multi-page retrieval allocates space in deterministic round-robin order. It performs bounded fragment preflight followed by exact final serialization and deterministic reduction if required. Oversized items are omitted with diagnostics and a continuation cursor only when future progress remains.
-
-Cursors are versioned, base64url encoded, expire, and are authenticated with an HMAC key identified by `kid`. They bind the document, extraction generation, operation, normalized arguments, search-query digest, page order, fair-allocation positions, format, table detail, filters, budgets, and relevant serializer versions. Version 3 page cursors carry only the bounded non-sensitive selectors required for cursor-only `pdf_get_pages` continuation. Payloads contain no plaintext query, path, document metadata, Markdown bytes, or extracted content. Cursors are signed, not encrypted. Key rotation may retain the previous key deliberately or retire it and invalidate outstanding cursors.
-
-Completion fields are independent. `documentComplete` means every PDF page is canonical. `requestedScopeComplete` means the pages or regions requested by the operation are canonical. `resultComplete` means the current retrieval cursor chain has no remaining fragments. A fully extracted page with additional retrieval output therefore reports true, true, false.
-
-## Retrieval
-
-BM25 full-text retrieval is local, deterministic, available offline, and indexes normalized element text, positions, metadata, and outline entries.
-
-`pdf_get_pages` defaults to structured output. With `outputFormat: "markdown"`, paged Markdown appears once in `structuredContent.data.markdown`. Set `citationDetail: "compact"` to keep exact element references and bounding boxes while sharing the document and extraction identifiers across citations. Tables may use compact previews. `pdf_get_element.tableSelection` uses one-based inclusive row and column ranges for bounded full-table retrieval, with optional repeated canonical header context across continuations.
-
-For `pdf_search`, use short phrases likely to appear in the PDF. Set `citationDetail: "compact"` to fit more hits in a tight response budget. [Search options](docs/TOOLS.md#pdf_search)
-
-For a single table value, pass the table's element ID and a selection such as `{"rowStart":5,"rowEnd":5,"columnStart":2,"columnEnd":3}`. This returns the label and value in those columns with their cell boxes and matching header context.
-
-A complete-document Markdown resource is available for complete generations. It always uses full tables, is generated atomically, and is checksum verified before publication. Configurable hard bounds cover bytes, serialization time, working buffer, elements, table rows, table cells, and derived-cache entry size. Complete exports fail rather than truncate. Their serializer fingerprint contains only settings that affect full-export bytes or security, so a Markdown-only change does not repeat canonical extraction and compact preview tuning does not invalidate an unchanged full export.
-
-Semantic and hybrid retrieval are optional and disabled by default. The implementation pins the FP32 `onnx-community/all-MiniLM-L6-v2-ONNX` model, exact repository commit, ONNX and tokenizer files, checksums, 384-dimensional mean pooling, and L2 normalization. It does not claim q8 quantization. If the optional package, model files, download, or loading is unavailable, search returns BM25 results with a warning. Hybrid mode uses reciprocal-rank fusion with `k = 60`. See [`docs/SEMANTIC-MODEL.md`](docs/SEMANTIC-MODEL.md) for the immutable artifact manifest and licenses.
-
-## Local-file security
-
-Local access is denied by default until at least one allow root is configured. Paths are resolved to canonical real paths before policy evaluation. Deny roots take precedence over allow roots. Traversal, symlink and junction escapes, device and special paths, Windows reserved names, alternate data streams, and unauthorized UNC paths are rejected. Windows path comparison normalizes drive-letter case and separators.
-
-Configure roots with repeated CLI values:
-
-```powershell
-node src/index.mjs --allow-root C:\documents D:\reports --deny-root C:\documents\private
+```json
+{
+  "servers": {
+    "pdf-decompiler": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "pdf-decompiler", "mcp", "--allow-root", "${workspaceFolder}/pdfs"]
+    }
+  }
+}
 ```
 
-Unrestricted local access requires the explicit `--unrestricted-local-access` flag or corresponding environment setting. UNC access requires a separate explicit opt-in. HTTPS loading rejects credentials, non-HTTPS schemes, special or private network ranges, prohibited IPv6 transition ranges, overlong redirects, oversized responses, and DNS rebinding by connecting only to the addresses validated for each redirect.
+Existing setups that invoke the `pdf-decompiler-mcp` binary or launch with zero-arg stdio remain backward compatible.
 
-The server sends no telemetry and does not call an AI service. Content returned through MCP leaves the server's trust boundary and is then governed by the MCP client's configuration and the selected model provider. Use a local-model client when document content must remain on the machine. Details and threat boundaries are in [`SECURITY.md`](SECURITY.md) and [`docs/PRIVACY.md`](docs/PRIVACY.md).
+### Agent Skill
 
-## Cache modes and privacy
+If your coding agent supports skills, point it at [skills/pdf-decompiler/SKILL.md](skills/pdf-decompiler/SKILL.md). It teaches the agent to search before reading full pages, check table scale headers, fall back to `pdf_render_page` crops on dense tables or charts, and verify numbers with `pdf_verify_claim` before reporting them.
 
-| Mode | Behavior | Resource URI lifetime |
-|---|---|---|
-| `persistent` | Content-addressed immutable generations survive restarts. | Until that generation is deleted, evicted, corrupted, or administratively unavailable. |
-| `ephemeral` | Owner-restricted process-local working state supports the multi-call API. | While the owning process and document state remain active. |
-| `none` | No reusable persistent cache; each open document retains only isolated process-local state. | Until that document closes or the owning process ends. |
+## Verifying claims (pdf_verify_claim)
 
-No-cache mode never writes document data into the persistent cache tree. Closing one document does not delete another document's temporary state. Process shutdown and unrecoverable failures clean local state, and startup cleanup removes abandoned process directories only when ownership and age can be validated.
+Most retrieval tools stop once text leaves the parser. `pdf_verify_claim` adds a two-stage check before an agent repeats a number or derived calculation to a user.
 
-Persistent generations use atomic staging and replacement, hashes, corruption recovery, locks, leases, configurable retention, size-bounded LRU eviction, and active-document protection. Cache status reports the location, permission result, retention, size limit, and stored data classes. On supported POSIX systems directories use mode `0700` and files `0600`; Windows uses owner ACLs through `icacls`. Shared roots are rejected by default and require an explicit opt-in, but each OS user still receives a separate namespace.
+Stage 1 runs locally in ~0 to 1 ms with zero API calls. It resolves canonical `elementIds` against the current extraction generation (catching stale or made-up IDs), checks numeric grounding, reads table scale notes such as `(in millions)` or `(in thousands)` while keeping per-share metrics like EPS exempt from table-wide scaling, handles accounting negatives like `(15.0)`, checks currencies and fiscal years, and recomputes derived arithmetic (`sum`, `difference`, `ratio`, `share %`, `% change`).
 
-Every successful `pdf_open` returns a distinct process-local `sourceId` and safe descriptor, even when byte-identical opens share canonical data. `pdf_close(sourceId)` releases only that handle. The final handle prevents new work, waits for existing operations, releases the generation lease, and then removes process-local state. Source descriptors never affect canonical identity, indexes, citations, resources, or cache keys.
+Stage 2 is strictly opt-in. Leaving `provider: "auto"` stays completely offline so excerpts never leave your machine unless you set `PDF_DECOMPILER_VERIFY_ALLOW_REMOTE=1` (`--allow-remote-verify`) or explicitly select a remote provider (`jev`, `gemini-decisions`, or `openai-compat`). Keeping the default offline avoids surprise network traffic, latency, and token bills during normal local runs.
 
-The cache can contain original PDFs, extracted text, images, renders, Markdown exports, indexes, metadata, and embeddings. Review backup policy and enable full-disk encryption where document sensitivity requires it. [`docs/PRIVACY.md`](docs/PRIVACY.md) lists exactly what is stored, retention behavior, deletion semantics, and verification limits.
+Every verdict can be signed with a domain-separated HMAC-SHA256 attestation (`pdf-decompiler/verify` exports `verifyAttestation()`). You can enforce those attestations in CI or an agent stop hook using [examples/hooks/verify-claims-hook.mjs](examples/hooks/verify-claims-hook.mjs) or `pdf-decompiler gate`, failing closed on missing keys, tampered claims, or any verdict other than `"supported"`.
 
-## Image delivery and resources
+On the 12-case benchmark in [docs/VERIFICATION-BENCHMARK.md](docs/VERIFICATION-BENCHMARK.md) (4 positive controls and 8 adversarial traps covering wrong years, wrong units, wrong scopes, sign flips, swapped entities, and miscomputed ratios), the gate scored 12/12 precision and recall.
 
-The selected MCP SDK and protocol do not negotiate a generic inline-image capability. `imageDelivery: "auto"` therefore returns an immutable read-only resource link plus a textual URI fallback. `imageDelivery: "inline"` is an explicit caller choice and remains bounded by response and image budgets. `imageDelivery: "resource"` always returns the URI.
+## Architecture, OCR, and licensing
 
-Old resource URIs are never silently regenerated under another extraction fingerprint. Structured errors distinguish closed documents, expired process-local state, deleted or evicted generations, stale fingerprints, corrupt generations, and missing assets.
+PDF Decompiler uses Chromium PDFium WASM (`@hyzyla/pdfium`, MIT/BSD-3-Clause) paired with lazy PDF.js (`Apache-2.0`) vector path extraction. We moved off MuPDF in v4 so the runtime has zero AGPL/GPL dependencies (`npm run license:check` enforces permissive dependencies across the tree).
 
-## Configuration
+Moving away from MuPDF did not cost extraction accuracy. On the frozen 90-PDF blind held-out olmOCR split (421 checks), v4 PDFium + PDF.js beat v3.3 MuPDF across the board: `50.8% -> 53.2%` overall micro accuracy, `57.1% -> 62.7%` on multi-column pages, and `54.8% -> 56.7%` on tables.
 
-CLI options:
+For scanned pages, PDF Decompiler defaults to the Tesseract CLI when present on your system. If you want zero-Python pure-Node ONNX PP-OCR instead, install the optional peer dependency and fetch the pinned SHA-256 verified PP-OCRv5 models:
 
-```text
---allow-root <dir...>
---deny-root <dir...>
---cache-mode persistent|ephemeral|none
---cache-directory <dir>
---unrestricted-local-access
---allow-unc
---debug
+```bash
+npm install onnxruntime-node
+npx -y pdf-decompiler ocr install
+npx -y pdf-decompiler mcp --ocr-engine onnx --allow-root ./pdfs
 ```
 
-Environment variables use the `PDF_DECOMPILER_` prefix. Root lists are JSON arrays. Numeric values are validated as finite positive limits before the server starts. `PDF_DECOMPILER_TIMING=1` adds sanitized operation and stdio phase durations to stderr without logging paths, labels, queries, or extracted content. See [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) for every variable, default, precedence rule, and security implication.
+Keeping `onnxruntime-node` optional keeps the default `npx` install roughly 293 MB smaller for users who only read born-digital PDFs or already have Tesseract installed.
 
-## Development and validation
+On the security side, local filesystem access is denied by default unless directories are passed via `--allow-root` (MCP `roots/list` workspace confinement further narrows access and never widens `--allow-root`). Remote PDF fetches enforce DNS-pinned fail-closed IPv4/IPv6 SSRF checks, parsing and rendering run inside isolated worker subprocesses with memory and wall-clock limits, and suspicious zero-opacity or tiny-font spans trigger `hidden_text_suspected` warnings for prompt-injection visibility.
 
-```powershell
-npm ci
-npm run fixtures:generate
-npm run fixtures:verify
-npm run schemas:generate
-npm test
-$env:PDF_DECOMPILER_TEST_OCR='1'; npm run test:ocr
-npm run test:local-pdfs
-npm run check
-npm run docs:check
-npm run license:check
-npm audit --audit-level=high
-npm run benchmark
-npm run package:verify -- artifacts\package-verification
-```
+## MCP Tool Surface
 
-Forty-four deterministic fixtures are generated from source with hashes, intended features, expected classifications, geometry requirements, warnings, errors, and licensing metadata. They contain no third-party document content.
+`SCHEMA_VERSION = "4.0.0"` exposes 10 tools over MCP stdio:
 
-The [`evaluation/`](evaluation/) corpus adds two licensed real-world PDFs covering biography, photographs, OCR, technical documentation, screenshots, code, links, and tables. TSMC's 94-page 2024 Annual Report is referenced as a download-only third sample because its site terms do not grant republication rights. Download it from the official page and save it as `evaluation/pdfs/Heavy Test One.pdf`, then run `npm run test:local-pdfs`. All evaluation PDFs remain excluded from npm and MCPB packages.
-
-CI requires Node.js 22 and 24 on Windows for extraction, geometry, security, cache, packaging, MCP, and available OCR validation. macOS, Linux, and remote Linux OCR jobs remain configured as best-effort coverage. Unexecuted platform-specific behavior is reported as unverified. Tests run only where the host supports drive casing, UNC paths, symlinks, junctions, ACLs, permission denial, process monitoring, and atomic filesystem semantics.
-
-The official MCP TypeScript client 2.4.0 passes the automated protocol suite. Codex app-server 0.144.4 exercised the packaged server over stdio. See the tested behaviors and desktop UI limitations in [`docs/CLIENT-COMPATIBILITY.md`](docs/CLIENT-COMPATIBILITY.md).
-
-Benchmark output reports one observed cold open, warm open, and search measurement with fixture and runtime details. It does not claim a median or universal latency, accuracy, or token savings. See [`docs/BENCHMARKING.md`](docs/BENCHMARKING.md).
-
-## Packaging and release status
-
-The repository can build and inspect an npm tarball and MCPB bundle, generate SHA-256 checksums, and produce an SPDX SBOM without publishing. GitHub Releases provides the verified npm tarball and a Windows x64 MCPB preview. `package.json` remains private. npm registry publication requires separate authorization and an npm name ownership check.
-
-See [`docs/PROVENANCE.md`](docs/PROVENANCE.md) for the ownership confirmation and MuPDF source archive, and [`docs/RELEASE.md`](docs/RELEASE.md) for release verification.
+| Tool | Purpose |
+| --- | --- |
+| `pdf_open` | Open a local or HTTPS PDF and return a generation-bound `documentId` and `extractionFingerprint` |
+| `pdf_document_info` | Return metadata, outline, element counts, warnings, and cache status (supports one-shot `source`) |
+| `pdf_search` | Offline BM25, phrase, semantic, or hybrid search with compact citations by default (supports one-shot `source`) |
+| `pdf_search_documents` | Ranked cited search across 2 to 8 open PDFs |
+| `pdf_search_folder` | Bounded cited search across up to 32 PDFs in an allowed local directory |
+| `pdf_get_pages` | Budgeted page retrieval in `markdown` or `structured` format (`detail: "compact"` cuts token usage roughly in half) |
+| `pdf_get_element` | Resolve a single element or paginated table slice with verbatim `tableContext` (title, units, headers) |
+| `pdf_render_page` | Render a full page or clipped `bbox` via PDFium (`png` or `jpeg`, inline or resource URI) |
+| `pdf_verify_claim` | Two-stage claim verification returning `supported`, `unsubstantiated`, or `contradicted` plus optional HMAC-SHA256 attestation |
+| `pdf_close` | Release open handles by `{ documentId, extractionFingerprint }` or `{ sourceId }` |
 
 ## Documentation
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- [`docs/TOOLS.md`](docs/TOOLS.md)
-- [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md)
-- [`docs/PRIVACY.md`](docs/PRIVACY.md)
-- [`docs/CLIENT-COMPATIBILITY.md`](docs/CLIENT-COMPATIBILITY.md)
-- [`docs/BENCHMARKING.md`](docs/BENCHMARKING.md)
-- [`evaluation/README.md`](evaluation/README.md)
-- [`SECURITY.md`](SECURITY.md)
-- [`MIGRATION.md`](MIGRATION.md)
-- [`CHANGELOG.md`](CHANGELOG.md)
-- [`CONTRIBUTING.md`](CONTRIBUTING.md)
-- [`SUPPORT.md`](SUPPORT.md)
-- [`ROADMAP.md`](ROADMAP.md)
+Full documentation and guides live at [noobieisgod.github.io/pdf-decompiler-mcp](https://noobieisgod.github.io/pdf-decompiler-mcp/) and in the repository:
 
-## License
-
-The repository declares `AGPL-3.0-only`. Publication and any statement that relicensing is complete remain blocked until the provenance review supports that conclusion. See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- [Architecture & Canonical Contract](docs/ARCHITECTURE.md)
+- [Tool & Schema Reference](docs/TOOLS.md)
+- [Configuration & Environment Variables](docs/CONFIGURATION.md)
+- [Privacy & Cache Lifecycle](docs/PRIVACY.md)
+- [Client Compatibility](docs/CLIENT-COMPATIBILITY.md)
+- [Verifiable Claim Gate Benchmark](docs/VERIFICATION-BENCHMARK.md)
+- [Migration Guide (v3 -> v4)](MIGRATION.md)
+- [Security Policy](SECURITY.md)
+- [Third-Party Notices](THIRD_PARTY_NOTICES.md)
+- [Changelog](CHANGELOG.md)

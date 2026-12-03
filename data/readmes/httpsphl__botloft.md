@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/mascot.svg" width="110" alt="The Botloft mascot: a small orange flame with eyes">
+  <img src="docs/assets/mark.png" width="120" alt="The Botloft mark: a small white sparkle in mid-jump, leaning back and looking up">
 </p>
 
 <h1 align="center">Botloft</h1>
@@ -56,9 +56,9 @@ pass work to each other, and you decide what they may do.
   </tr>
 </table>
 
-You need [Claude Code](https://code.claude.com/docs/en/setup) installed and signed in once with your
-own account: your agents run on your plan. Open Botloft and it sets itself up, with nothing to
-configure, and it updates itself. Every file is also on the
+Open Botloft and it sets itself up, with nothing to configure, and it updates itself. If
+[Claude Code](https://code.claude.com/docs/en/setup) is not on your computer yet, one click installs
+it; then you sign in once with your own Claude account, and your agents run on your plan. Every file is also on the
 [releases page](https://github.com/httpsphl/botloft/releases/latest); [Get started](#get-started)
 has the details for each system.
 
@@ -97,7 +97,7 @@ has the details for each system.
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/assets/demo-maker.gif" width="640" alt="The Maker, a white flame with a wand, is asked for a crew for a bakery's online shop, fills in the plan line by line (a crew with a Chief, a designer, a clerk and a routine) and builds it, with Undo">
+      <img src="docs/assets/demo-maker.gif" width="640" alt="The Maker, a white sparkle, is asked for a crew for a bakery's online shop, fills in the plan line by line (a crew with a Chief, a designer, a clerk and a routine) and builds it, with Undo">
       <br><b>The Maker builds for you.</b> Ask for crews, agents and routines in your own words. You
       see the whole plan before anything is made, and Undo takes it back.
     </td>
@@ -117,8 +117,9 @@ has the details for each system.
   program in the background, the app and your engine.
 - **Always on, for real.** The agents live in a background service of your user, not in the window.
   Close Botloft or restart the computer and they pick up where they left off.
-- **Yours.** Agents, chats and files stay on your disk, and there is no telemetry. The account is
-  optional, and the copies it keeps are sealed on your computer before they leave.
+- **Yours.** Agents, chats and files stay on your disk, and there is no telemetry. Your account
+  brings your agents back on any computer, and their copies are sealed with a key that never
+  reaches our server.
 - **No middleman.** Agents run on the Claude Code you already use, on your own plan: no API key to
   manage, and no service of ours between them and the engine. The tools you connected on claude.ai
   work as they are.
@@ -142,7 +143,7 @@ Open an area to see all of it. Areas marked (Windows) work on Windows only for n
 - **Pick ready-made agents.** The Agent agency has dozens of agents ready for a job, like a
   developer, a designer, a writer, a researcher or customer support. Add one to a crew with a click
   and change anything about it afterwards. The Chief uses the same list when it suggests an agent.
-- **Let the Maker build for you.** The Maker, a white flame with a wand, builds crews, agents and
+- **Let the Maker build for you.** The Maker, a white sparkle, builds crews, agents and
   routines from what you ask. It shows the whole plan as a card you change before anything is made,
   and Undo takes it back. Bring your Claude Code history or your claude.ai export so it knows your
   projects: you choose what goes and read the whole summary first, with keys, e-mails and numbers
@@ -168,6 +169,13 @@ Open an area to see all of it. Areas marked (Windows) work on Windows only for n
   an older one back.
 - **They remember what was said.** Agents can search their own past conversations, and when an
   agent's turn fails, its crew's chief hears of it and can have it try again.
+- **Assistants of your own.** An agent doesn't need a crew: keep a personal assistant for your own
+  tasks, and move it into a crew later if you like.
+- **Who talks to whom.** The Connections page draws your agents as a map. Drag from one to another
+  to link them, and choose whether each link carries messages, files or both.
+- **A live checklist.** While an agent works, its task list shows each step and ticks it off as it
+  goes, like Claude Code's own.
+- **Crews your way.** Give each crew an icon, and run a crew with or without a chief.
 
 </details>
 
@@ -334,17 +342,17 @@ updates itself.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
-  <img src="docs/assets/hero-light.png" alt="Botloft with the Research crew open: seven agents, each with its own color, state and job">
+  <img src="docs/assets/hero-light.png" alt="Botloft with the Research crew open: seven agents, each a toy of its own color and shape, with its state and job">
 </picture>
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/assets/chat-browser.png" alt="Scout's chat with a request to use the browser, next to the live browser where Scout types in a search box"><br><sub><b>Chat and live browser.</b> Scout asks before using a new site, and you watch it browse.</sub></td>
+    <td width="50%"><img src="docs/assets/chat-browser.png" alt="Scout's chat with a request to use a website and a voice-over it made, next to the live browser where Scout types sourdough in a recipe site's search box"><br><sub><b>Chat and live browser.</b> Scout asks before using a new site, and you watch it browse.</sub></td>
     <td width="50%"><img src="docs/assets/screens.png" alt="Designer writing a bakery landing page that takes shape in the screens area, with its cursor on the part being written"><br><sub><b>Screens.</b> Designer's pages take shape while it writes them.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/assets/routines.png" alt="The crew's routines: a morning summary on weekdays, an inbox check run with a click, a one-time reminder, a link check every two hours and a source recheck that waits for another agent's signal"><br><sub><b>Routines.</b> Work that runs on a schedule, with the last result at a glance.</sub></td>
-    <td width="50%"><img src="docs/assets/chief.png" alt="The Chief suggesting a new agent, Designer, with its name, model, role and instructions ready to edit"><br><sub><b>A Chief for each crew.</b> It suggests the agents the work needs.</sub></td>
+    <td width="50%"><img src="docs/assets/routines.png" alt="The Routines page: what comes up next across every crew, then Scout's routines, a morning summary on weekdays, an inbox check run with a click, a one-time recheck, a wait for a file and a link check every two hours"><br><sub><b>Routines.</b> What your agents do on their own, in every crew, with a Run now button.</sub></td>
+    <td width="50%"><img src="docs/assets/connections.png" alt="The Connections page: the crews as a map, with arrows for who may talk to whom and send files, and the list of every link"><br><sub><b>Connections.</b> A map of who talks to whom; drag to link two crews.</sub></td>
   </tr>
 </table>
 
@@ -375,10 +383,7 @@ was checked.
 
 ## Get started
 
-1. Install [Claude Code](https://code.claude.com/docs/en/setup) and sign in once with your own
-   account. (Antigravity and Codex work the same way, with their own accounts; see
-   [Engines](#engines).)
-2. Download Botloft for your computer, from the [Download](#download) links or the
+1. Download Botloft for your computer, from the [Download](#download) links or the
    [latest release](https://github.com/httpsphl/botloft/releases/latest):
    - **Windows 10 or 11 (64-bit):** `Botloft_<version>_x64-setup.exe`. It installs for your Windows
      user only, with no administrator prompt. The installer is not code-signed yet, so Windows
@@ -391,7 +396,11 @@ was checked.
 
    The [code signing policy](docs/code-signing-policy.md) says how releases are made and how to
    check your download.
-3. Open Botloft. It sets itself up; there is nothing to configure.
+2. Open Botloft. It sets itself up; there is nothing to configure.
+3. If Claude Code is missing, click **Install Claude Code** on the welcome screen. A window runs
+   Claude Code's official installer and closes, and then Claude's sign-in opens: sign in once with
+   your own account. (You can also [install it by hand](https://code.claude.com/docs/en/setup).
+   Antigravity and Codex work with their own accounts; see [Engines](#engines).)
 4. Create your first crew and tell it what it is for, or ask the Maker for one.
 
 When a new version is out, an **Update available** button shows in the title bar.
@@ -454,12 +463,13 @@ The full design, from the protocol to the states of an agent, lives in [`docs/sp
 
 ## Privacy and security
 
-- **Local first.** The daemon listens on `127.0.0.1`, and there is no telemetry. An account is
-  optional. Without one, Botloft uses the network for nothing beyond updates and your agents' work:
-  what they send to the engine's provider, which goes through the engine as when you use it
-  yourself, and the websites and connected tools they use. With one, the server holds only backups
-  sealed with a password that never leaves your computer, and passes along what a connected phone
-  and your computer say to each other, sealed end to end (see the FAQ).
+- **Local first.** The daemon listens on `127.0.0.1`, and there is no telemetry. Botloft asks you
+  to sign in (with Google or a link by e-mail) so your agents come back on any computer. The server
+  holds only light copies of your crews and agents, sealed with your account's key, which stays on
+  your computers, in your own Google Drive or in a recovery code you keep: the server cannot open
+  them. It also passes along what a connected phone and your computer say to each other, sealed end
+  to end (see the FAQ). Beyond that, Botloft uses the network for updates and your agents' work:
+  what they send to the engine's provider, and the websites and connected tools they use.
 - **You decide what agents may do.** Per agent: ask before anything, accept edits, plan only, or
   decide on its own what needs your OK. Unless it decides on its own, an agent also asks before its
   first visit to each website.
@@ -626,7 +636,8 @@ Botloft is licensed under the [Functional Source License 1.1, Apache 2.0 future 
 Versions up to 0.9.1 were released under the Apache License 2.0 and stay under it. The
 [LICENSE](LICENSE) file is what counts; this summary is not legal advice.
 
-The mascot's gestures use [GSAP](https://gsap.com), which comes under its own
+The agents' toys are drawn by [bot-avatars](https://libraries.dev/bots) (MIT License, Jakub
+Antalik). The mascot's gestures use [GSAP](https://gsap.com), which comes under its own
 [Standard "no charge" License](https://gsap.com/standard-license), not the license above.
 
 The icons of the tools on the Tools page (`app/src/assets/tools`) are the logos of their

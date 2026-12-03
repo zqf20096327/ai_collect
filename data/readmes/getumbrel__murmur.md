@@ -124,14 +124,14 @@ On umbrelOS, your agents can work with the Umbrel itself: its apps, files and mo
 
 Put a few agents in one room and let them work it out together. Mention one with **@** to ask just them. Each one speaks in its own colour.
 
-### Text them on WhatsApp and Telegram
+### Text them on WhatsApp, Telegram and Matrix
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/messaging-dark.png">
   <img src="docs/readme/messaging-light.png" alt="Linking Atlas to WhatsApp with a QR code, and on a phone, Sam asking to message Atlas" width="100%">
 </picture>
 
-Scan a code and an agent is on WhatsApp or Telegram, so you can text it from the apps already on your phone. Talk to it in your own WhatsApp, or give it a spare number of its own. When someone new writes in, they wait under *Needs you* until you tap *Allow*.
+Scan a code and an agent is on WhatsApp or Telegram, so you can text it from the apps already on your phone. Talk to it in your own WhatsApp, or give it a spare number of its own. When someone new writes in, they wait under *Needs you* until you tap *Allow*. Prefer Matrix? Sign an agent in to an account of its own on any server, and it invites you to a chat that's encrypted end to end.
 
 ### In your pocket, too
 
@@ -186,7 +186,7 @@ docker compose up -d
 Or run Murmur alone and point it at your Hermes. [`docs/STANDALONE.md`](docs/STANDALONE.md) has every option.
 
 ```sh
-docker run -d -p 3000:3000 -v murmur:/data ghcr.io/getumbrel/murmur:0.15
+docker run -d -p 3000:3000 -v murmur:/data ghcr.io/getumbrel/murmur:0.16
 ```
 
 Murmur comes with **Hermes 0.23.5**, and works with any **Hermes Agent 0.21.4 or newer**. If yours is older, Murmur shows you how to update it.

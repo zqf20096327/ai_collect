@@ -327,7 +327,7 @@ The CLI needs no config file. Everything is a flag or an environment variable.
 | `DOUBLECRAWL_CREDENTIALS` | keychain, then file | `keychain` or `file`: where `login` stores credentials |
 | `DOUBLECRAWL_CONFIG_DIR` | your OS config dir + `/doublecrawl` | Where the credentials file lives |
 | `DOUBLECRAWL_CONSOLE_URL` | `https://app.doublecrawl.com` | Console to sign in to |
-| `DOUBLECRAWL_ROUTER_URL` | `https://double-router-eu.doubledata.com` | Endpoint `fetch` sends requests to |
+| `DOUBLECRAWL_ROUTER_URL` | `https://api.doublecrawl.com` | Endpoint `fetch` sends requests to |
 
 **Credentials.** `login` saves to the OS keychain (macOS Keychain, Windows Credential Manager, Secret Service
 on Linux). When no keychain is available it falls back to `credentials.json` with mode `0600` in the config

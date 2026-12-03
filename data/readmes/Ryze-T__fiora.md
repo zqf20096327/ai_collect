@@ -7,7 +7,7 @@
 单二进制 CLI：规则扫描 + AI 判定 + 证据链 + 漏洞链，产出一份可直接交付的
 单文件审计报告（RCE 攻击面置顶、发现↔PoC 双向跳转、自动统计）。
 
-[![tests](https://img.shields.io/badge/tests-158-green)](#开发)
+[![tests](https://img.shields.io/badge/tests-N-green)](#开发)
 [![CI](https://github.com/Ryze-T/fiora/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ryze-T/fiora/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/v/release/Ryze-T/fiora)](https://github.com/Ryze-T/fiora/releases)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -73,12 +73,13 @@ fiora init → fiora run（扫描 + 判定 + 报告）
 # 安装二进制（静态链接，解压即用；四平台见 Releases 页）
 curl -fsSL https://github.com/Ryze-T/fiora/releases/latest/download/fiora-macos-arm64.tar.gz | tar xz
 export PATH="$PWD/fiora-macos-arm64:$PATH"   # linux-x64 / linux-arm64 / macos-x64 同理
-# 或从源码：cargo build --release && export PATH="$PWD/target/release:$PATH"
+# 或从源码装到全局（~/.cargo/bin）：cargo install --path crates/fiora-cli
+# 或仅构建：cargo build --release && export PATH="$PWD/target/release:$PATH"
 # 私有 fork/镜像分发需鉴权下载，用法见 docs/USAGE.md「安装」
 
 cd <你的仓库>
 fiora init --model openai/gpt-5.5 --api-key sk-xxx
-fiora run            # 深度永远全量；--severity high|all 调范围（默认 high）
+fiora run            # 判定永远全量；--severity high|all 调范围（默认 high）
 open fiora-report/report.html
 ```
 
@@ -134,7 +135,7 @@ fiora-cli ─┬─ fiora-core      状态账本 · 调度 · 配置/凭据
 
 | 能力 | 命令 | 说明 |
 |---|---|---|
-| 全量审计 | `fiora run` | 双通道候选（规则 + 语义探索）→ 证据 → 判定 → 链 → 报告；默认只展示高危及以上 |
+| 全量审计 | `fiora run` | 双通道候选（规则 + 语义探索）→ 证据 → 判定 → 组合 → 报告；默认只展示高危及以上；`--dry-run` 先估算规模不调模型 |
 | 语义深挖（0day 狩猎） | `fiora explore` | 排除已覆盖路径的自我挖掘：plan/execute 分离 + 多轮深挖回路，线索落 `.fiora/hunt.md` |
 | **组合狩猎** | `fiora compose` | 把单点安全的发现组合成 super-0day（A+B 成链 / C 破保证） |
 | 项目画像 | `fiora profile` | 模型读仓库提取画像 + 历史 CVE 模式 + 狩猎重点，注入判定/探索 |
@@ -146,6 +147,7 @@ fiora-cli ─┬─ fiora-core      状态账本 · 调度 · 配置/凭据
 | 评测回归 | `fiora eval` | recall / precision / 每真洞成本，改动必须不掉分 |
 | 规则资产 | `fiora rules` | 三级规则库（builtin < 用户 < 项目），Semgrep YAML，改数据不重编译 |
 | 报告精修 | `fiora enrich / refine / localize` | 补影响+PoC / 短句精炼 / 中文化 |
+| 增量对比 | `fiora report --diff` | 与上一份报告对比：新增 / 升级 / 降级 / 已解决 / 移除（`run` 默认开） |
 
 **使用模式**：Agent 工作台是首选（读 SKILL.md 全自动：审计 + 起环境验真值 +
 回填徽章）；纯 CLI 适合日常审计、CI 门禁与批量扫描（`fiora run` 全自动出报告）。
@@ -155,7 +157,7 @@ fiora-cli ─┬─ fiora-core      状态账本 · 调度 · 配置/凭据
 ## 开发
 
 ```bash
-cargo test          # 158 测试（含报告模板契约测试）
+cargo test          # 测试（含报告模板契约测试，数量见 CI）
 cargo clippy --all-targets   # 0 告警门禁
 fiora eval --corpus corpus --rule-only   # 下限门禁：规则通道 recall 100%（零模型，可进 CI）
 # 全链基线（双冷跑）见 CHANGELOG：recall 36/36、precision 86%，改动不得低于基线

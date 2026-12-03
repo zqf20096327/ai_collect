@@ -72,7 +72,7 @@ Navigate to my [HF dataset](https://huggingface.co/datasets/flagrantia/character
 > 
 > For ComfyUI, you need latest [ComfyUI_Mira](https://github.com/mirabarukaso/ComfyUI_Mira) for SAA.     
 >
-> *One-Click package v2.12.3*    
+> *One-Click package v2.13.1*    
 > The full package [embeded_env_for_SAA](https://huggingface.co/datasets/flagrantia/character_select_stand_alone_app/resolve/main/embeded_env_for_SAA.zip)      
 
 Clone this repo into your local folder     
@@ -96,6 +96,11 @@ npm install
 ```
 ------
 # Highlights
+## Chip Prompt
+Mix pinned tag chips with normal prompt text on `Common` / `Positive` / `Positive right`. Extract a token with `Shift+Enter` or right-click **Extract Tag**; chips dock above or below the box, drag to reorder, and open an editor for weight or text. Generate joins top chips → textarea → bottom chips, with safe `\(` / `\)` normalize and Danbooru-preferring category lookup (aliases / translate names supported).     
+
+<img src="https://github.com/mirabarukaso/character_select_stand_alone_app/blob/main/examples/chip_prompt.png" width=45%>
+
 ## Gallery A|B Compare
 Compare two gallery images (or up to two from Image Info) with a slider wipe (left/right or top/bottom via `↔` / `↕`), same-spot A/B toggle, shared pan/zoom, and optional in-app fullscreen. Pin with the side `+A` / `+B` button, right-click, or Image Info; exit with `✕A|B`. `<>` switches slider wipe vs toggle while comparing. While comparing, Hires Fix stays off and new generations still join the queue without jumping the view.     
 

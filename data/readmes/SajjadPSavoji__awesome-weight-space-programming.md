@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-746-blue)
+![Entries](https://img.shields.io/badge/entries-750-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,6 +16,10 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-03** · [Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?](https://arxiv.org/abs/2612.04093) (Benchmarks and Evaluations)
+- **2026-12-02** · [Do Language Models Need the Weights? Controlled Tests of Weight-Space Programming](https://github.com/ethereal-ctrl/do-llms-need-the-weights) (Benchmarks and Evaluations)
+- **2026-12-02** · [Qwen3.5 4B → 0.8B: Weight-Space Factual Knowledge Transfer](https://github.com/groxaxo/qwen35-weight-space-knowledge-transfer) (Repairing behavior)
+- **2026-12-02** · [Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs](https://arxiv.org/abs/2612.01168) (Other Domains)
 - **2026-12-01** · [Post-training weight repair for simulation-based inference](https://arxiv.org/abs/2611.41264) (Other Domains)
 - **2026-12-01** · [Language-model agents map and edit the weights of climate emulators](https://arxiv.org/abs/2611.41428) (Other Domains)
 - **2026-12-01** · [Can LLMs Recover Visual Evidence Lost to Token Compression?](https://arxiv.org/abs/2611.40030) (Analyses and Critiques)
@@ -24,10 +28,6 @@
 - **2026-12-01** · [abundant-ai/wsp](https://github.com/abundant-ai/wsp) (Analyses and Critiques)
 - **2026-12-01** · [Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?](https://arxiv.org/abs/2611.38097) (Analyses and Critiques)
 - **2026-11-30** · [WSPNest/wspnest](https://github.com/WSPNest/wspnest) (Benchmarks and Evaluations)
-- **2026-11-30** · [CertWSP: Verified-by-Construction Weight-Space Programming in Lean 4](https://github.com/PilferedParrot/certwsp) (Analyses and Critiques)
-- **2026-11-30** · [Nothing Left to Fix: Weight-Space Programming on a Base Code Model](https://github.com/mandarparikh/nothing-left-to-fix) (Analyses and Critiques)
-- **2026-11-30** · [Bench the Weights: Can AI Agents Debug Neural Networks?](https://arxiv.org/abs/2611.37936) (Benchmarks and Evaluations)
-- **2026-11-30** · [Generalization, Explainability and Limitation of Weight-Space Programming](https://arxiv.org/abs/2611.37841) (Benchmarks and Evaluations)
 
 ## 🧭 Milestones
 
@@ -40,15 +40,15 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (65)
-  - [Repairing behavior](#repairing-behavior) (48)
+- [💬 Language Models](#-language-models) (66)
+  - [Repairing behavior](#repairing-behavior) (49)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (2)
   - [Writing networks from scratch](#writing-networks-from-scratch) (12)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (3)
 - [🦾 Robotics and Control](#-robotics-and-control) (20)
   - [Vision-language-action models](#vision-language-action-models) (7)
   - [RL control policies](#rl-control-policies) (12)
-- [🧩 Other Domains](#-other-domains) (50)
+- [🧩 Other Domains](#-other-domains) (51)
   - [Classical NLP models](#classical-nlp-models) (3)
 - [🎮 Games](#-games) (13)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
@@ -56,7 +56,7 @@
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
 - [🧪 Other Curated Lists](#-other-curated-lists) (4)
 - [🧪 Medical Imaging](#-medical-imaging) (1)
-- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (21)
+- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (23)
 - [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (20)
 - [🔍 Analyses and Critiques](#-analyses-and-critiques) (59)
 - [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (190)
@@ -116,7 +116,12 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (48)</b></summary>
+<summary><b>Repairing behavior (49)</b></summary>
+
+- **[Qwen3.5 4B → 0.8B: Weight-Space Factual Knowledge Transfer](https://github.com/groxaxo/qwen35-weight-space-knowledge-transfer)**  
+  groxaxo · *GitHub* · 2026-12-02 · `💻 code / results`  
+  [[Code](https://github.com/groxaxo/qwen35-weight-space-knowledge-transfer)] ![GitHub stars](https://img.shields.io/github/stars/groxaxo/qwen35-weight-space-knowledge-transfer?style=social)  
+  Adapts Weight-Space Programming to write 18 selected facts into Qwen3.5-0.8B with sparse MLP weight patches built from student-space contextual residuals. The edited model answered 47/54 held-out phrasings, against 2/54 before editing, with +3.77% relative perplexity. Three individual regressions appeared on unrelated questions. Teacher-to-student hidden-state swaps failed the activation gates.
 
 - **[malodetz/wsp-vocab: Vocabulary editing by weight-space programming (no fine-tuning)](https://github.com/malodetz/wsp-vocab)**  
   malodetz · *GitHub* · 2026-11-29 · `💻 code / results`  
@@ -594,7 +599,12 @@
 *Classifiers, small decision networks and anything else.*
 
 <details>
-<summary><b>General (47)</b></summary>
+<summary><b>General (48)</b></summary>
+
+- **[Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs](https://arxiv.org/abs/2612.01168)**  
+  Janis Zenkner, Christian Bartelt, Markus Herre, Mihail Birsan · *Preprint* · 2026-12-01 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.01168)]  
+  An LLM agent sets every weight of a sparse ReLU network from the training data, under a contract that forbids fitting. On 30 TabArena binary tasks the networks lie on the ROC-AUC/inference-time Pareto front, with a median of 238 nonzero weights. They match EBM, tuned RealMLP and default CatBoost and run 238x faster than TabPFN-3.5. Gradient training of the same architecture is worse on 22 of 30 tasks.
 
 - **[Post-training weight repair for simulation-based inference](https://arxiv.org/abs/2611.41264)**  
   Benedikt Maier, Michael Spannowsky · *Preprint* · 2026-11-30 · `📝 preprint`  
@@ -870,14 +880,4 @@
 - **[Writing stochastic policies straight into neural-network weights](https://github.com/sy4411-sudo/weight-space-programming)**  
   sy4411-sudo · *GitHub* · 2026-11-23 · `💻 code / results`  
   [[Code](https://github.com/sy4411-sudo/weight-space-programming)] [[Project](https://doi.org/10.5281/zenodo.24452432)] ![GitHub stars](https://img.shields.io/github/stars/sy4411-sudo/weight-space-programming?style=social)  
-  Each run is one tool-free Codex CLI request that writes or edits the weights of a small policy network for an imperfect-information game. Networks are scored by exact exploitability over the full game tree with OpenSpiel. Claims were preregistered, and all 224 formal runs can be regraded from raw answers.
-
-- **[Hand-writing a Breakout network with Claude](https://github.com/praharshaAdhikari/weight-reading-claude)**  
-  praharshaAdhikari · *GitHub* · 2026-11-23 · `💻 code / results`  
-  [[Code](https://github.com/praharshaAdhikari/weight-reading-claude)] ![GitHub stars](https://img.shields.io/github/stars/praharshaAdhikari/weight-reading-claude?style=social)  
-  Replicates Experiment 5 of Sparks of Weight-Space Programming with Claude models. Each model writes all 20,486 weights of a 600-32-32-6 MinAtar Breakout network in one reply, with no tools. 105 runs across models and effort levels are scored over 1,000 games against Astra, random and rule baselines.
-
-- **[DSM-DSM/LLM-Weight-Space-Programming](https://github.com/DSM-DSM/LLM-Weight-Space-Programming)**  
-  俞锦越 · *GitHub* · 2026-11-23 · `💻 code / results`  
-  [[Code](https://github.com/DSM-DSM/LLM-Weight-Space-Programming)] ![GitHub stars](https://img.shields.io/github/stars/DSM-DSM/LLM-Weight-Space-Programming?style=social)  
-  Course project in which an LLM writes network weights without gradients. On MinAtar Breakout the score rises from 2.030 (zero-forward) to 349.288 with a forward budget, over 1,000 episodes. Subprojects cover Atari ALE Breakout, video-prediction model diagnosis, Gaussian contamination and CIFAR-10 weight surgery
+  Each run is one tool-free Codex CLI request that writes or edits the weigh

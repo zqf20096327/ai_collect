@@ -114,19 +114,28 @@ One codebase can ship both ways: a `cui_app_run` app builds natively with CMake 
 | `cui-web` | git, clang with `wasm32` target (LLVM), Git Bash, python3 | CUI |
 | `cui-py` | Python 3.9+ (`pip install nexa-ui`); a C compiler only when building from source | nexa (development only) |
 | `cui-style` | nothing — a browser | no |
+| `cui-setup` | nothing — it checks and installs the rest | — |
 
 ## Setup
 
-Two ways:
-
-1. **Slash command** — copy [`commands/cui-setup.md`](commands/cui-setup.md) into your agent's command directory (OpenCode: `~/.config/opencode/command/`), then run `/cui-setup`.
-2. **Ask your agent directly** — say "set up the CUI skills"; the flow below is written for agents to follow.
-
-Or, without an agent, the bundled setup script (checks tools, clones the projects, writes `paths.json`, then installs the skills through `npx skills add` so installs are counted on skills.sh):
+**Recommended — the bundled setup script**: checks your tools, asks which skills you need, clones CUI, runs `pip install nexa-ui`, writes `paths.json`, then installs the skills through `npx skills add` so installs are counted on skills.sh:
 
 ```sh
 npx github:ChiakoRh/cui-skills        # or: git clone … && node setup.mjs
 ```
+
+It only needs Node.js — everything else it checks and reports itself.
+
+### Other ways to install
+
+1. **Skills CLI** — installs just the skills (no tools, no clones):
+   ```sh
+   npx -y skills add ChiakoRh/cui-skills
+   ```
+   Restart the agent, then say "set up the CUI skills" — the bundled `cui-setup` skill asks what you need and installs the missing tools and clones for you.
+2. **Ask your agent directly** — point your agent at this README (or at the `cui-setup` skill once installed) and say "set up the CUI skills"; the flow below is written for agents to follow.
+3. **Slash command** (optional) — copy [`commands/cui-setup.md`](commands/cui-setup.md) into your agent's command directory (OpenCode: `~/.config/opencode/command/`), then run `/cui-setup`.
+4. **Manual copy** — copy (or symlink) the skill folders yourself; see [Installing the skills into an agent](#installing-the-skills-into-an-agent).
 
 ### The flow (for AI agents)
 
@@ -135,6 +144,11 @@ npx github:ChiakoRh/cui-skills        # or: git clone … && node setup.mjs
    `git --version`, `cmake --version`, `clang --version` (for `cui-web`, also `clang --print-targets` and look for `wasm32`), `python --version`.
 3. **Install only the missing tools for the chosen branches:**
    - Debian/Ubuntu: `sudo apt install git cmake clang lld llvm python3`
+   - Fedora/RHEL: `sudo dnf install git cmake clang lld llvm python3`
+   - Arch: `sudo pacman -S git cmake clang lld llvm python`
+   - openSUSE: `sudo zypper install git cmake clang lld llvm python3`
+   - Alpine: `sudo apk add git cmake clang lld llvm python3 build-base`
+   - macOS: `brew install git cmake llvm python` (LLVM provides `wasm-ld`)
    - Windows: git, CMake, LLVM, Python from official installers; Visual Studio Build Tools for `cui-app`
    - `cui-style` alone needs nothing
 4. **Clone the projects** into a location the user approves (suggest `~/Git/CUI` and `~/Git/nexa`):
@@ -144,7 +158,7 @@ npx github:ChiakoRh/cui-skills        # or: git clone … && node setup.mjs
    ```
    For `cui-py` alone, `pip install nexa-ui` is enough — no clone needed.
 5. **Record the paths** in `paths.json` at the repo root (see below).
-6. **Install the skills** into the agent's skills directory if not already there.
+6. **Install the skills** for any chosen branch the agent doesn't have yet: `npx -y skills add ChiakoRh/cui-skills --skill <names> -y`.
 7. **Verify** one cheap check per branch — configure the template (`cui-app`), `clang --print-targets | grep wasm32` (`cui-web`), `python -c "import nexa"` (`cui-py`); `cui-style` needs nothing.
 
 Finish with a table: branch → tools found/installed → clone path → verified or not.
@@ -164,7 +178,7 @@ Each skill points at a local clone of the upstream project as its source of trut
 
 ## Installing the skills into an agent
 
-Copy (or symlink) the four skill folders into your agent's skills directory:
+Copy (or symlink) the five skill folders into your agent's skills directory:
 
 | Agent | Destination |
 |---|---|
@@ -191,7 +205,9 @@ cui-skills/
 ├── package.json         ← makes the npx invocation work
 ├── paths.json           ← written by setup (gitignored, not in a fresh clone)
 ├── commands/
-│   └── cui-setup.md     ← /cui-setup slash command
+│   └── cui-setup.md     ← optional /cui-setup slash command
+├── cui-setup/
+│   └── SKILL.md         ← first-time setup flow (asks, installs, verifies)
 ├── cui-app/
 │   ├── SKILL.md         ← the main guide
 │   ├── api.md           ← ~210 components by category

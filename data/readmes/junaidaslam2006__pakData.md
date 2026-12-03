@@ -30,41 +30,27 @@ ships with a data card that gives its source, license, units, caveats and sugges
 | [PyPI](https://pypi.org/project/pakdata/) | Python | `pip install pakdata` |
 | [Hugging Face](https://huggingface.co/collections/junaid008/pakdata-pakistan-datasets-for-ml-6b0c7f85e1540271d1c0dfa6) | PyTorch / TensorFlow / pandas / DuckDB, online data viewer | `load_dataset("junaid008/pak_weather")` |
 | [Kaggle](https://www.kaggle.com/junaidaslam00/datasets) | Notebooks, competitions, CSV download | e.g. [Pakistan Census 2023](https://www.kaggle.com/datasets/junaidaslam00/pakistan-census-2023-districts) |
-| [OpenML](https://www.openml.org/search?type=data&sort=runs&q=pak_) | scikit-learn (`fetch_openml`), R, Julia, Java/Weka | `fetch_openml("pak_census_districts", version=1)` (6 of 8, see below) |
 | This repo | Any language | CSV.gz files in [`pakdata/data/`](pakdata/data/) |
 
-### Straight from scikit-learn (no pakdata install)
+### OpenML (temporarily unavailable)
 
-```python
-from sklearn.datasets import fetch_openml
-
-census = fetch_openml(data_id=48264, as_frame=True)   # same as name="pak_census_districts", version=1
-X, y = census.data, census.target
-```
-
-| Dataset | OpenML ID |
-|---|---|
-| pak_census_districts | [48264](https://www.openml.org/d/48264) |
-| pak_economy | [48265](https://www.openml.org/d/48265) |
-| pak_cities | [48266](https://www.openml.org/d/48266) |
-| pak_crops | [48267](https://www.openml.org/d/48267) |
-| pak_floods_2022 | [48268](https://www.openml.org/d/48268) |
-| pak_earthquakes | [48270](https://www.openml.org/d/48270) (compact copy: no `event_id`/`time`/`place` text columns) |
-
-`pak_weather` and `pak_air_quality` exceed OpenML's upload size limit, so use pakdata, Hugging Face or Kaggle for those.
+The OpenML copies (`fetch_openml`) are offline: in December 2026 OpenML lost every dataset
+uploaded after 9 November 2026, including these, and its upload service is not accepting new
+datasets yet. They will be re-uploaded when it is back. Until then, `pakdata` gives the same
+scikit-learn objects directly: `X, y = load_pak_census_districts(return_X_y=True)`.
 
 ### All links per dataset
 
-| Dataset | Hugging Face | Kaggle | OpenML |
-|---|---|---|---|
-| pak_weather | [link](https://huggingface.co/datasets/junaid008/pak_weather) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-weather-daily) | too large |
-| pak_air_quality | [link](https://huggingface.co/datasets/junaid008/pak_air_quality) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-air-quality-pm25) | too large |
-| pak_census_districts | [link](https://huggingface.co/datasets/junaid008/pak_census_districts) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-census-2023-districts) | [48264](https://www.openml.org/d/48264) |
-| pak_economy | [link](https://huggingface.co/datasets/junaid008/pak_economy) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-economy-1960-2025) | [48265](https://www.openml.org/d/48265) |
-| pak_crops | [link](https://huggingface.co/datasets/junaid008/pak_crops) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-crop-production) | [48267](https://www.openml.org/d/48267) |
-| pak_earthquakes | [link](https://huggingface.co/datasets/junaid008/pak_earthquakes) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-earthquakes-1973-2025) | [48270](https://www.openml.org/d/48270) |
-| pak_floods_2022 | [link](https://huggingface.co/datasets/junaid008/pak_floods_2022) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-floods-2022-districts) | [48268](https://www.openml.org/d/48268) |
-| pak_cities | [link](https://huggingface.co/datasets/junaid008/pak_cities) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-cities-towns) | [48266](https://www.openml.org/d/48266) |
+| Dataset | Hugging Face | Kaggle |
+|---|---|---|
+| pak_weather | [link](https://huggingface.co/datasets/junaid008/pak_weather) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-weather-daily) |
+| pak_air_quality | [link](https://huggingface.co/datasets/junaid008/pak_air_quality) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-air-quality-pm25) |
+| pak_census_districts | [link](https://huggingface.co/datasets/junaid008/pak_census_districts) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-census-2023-districts) |
+| pak_economy | [link](https://huggingface.co/datasets/junaid008/pak_economy) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-economy-1960-2025) |
+| pak_crops | [link](https://huggingface.co/datasets/junaid008/pak_crops) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-crop-production) |
+| pak_earthquakes | [link](https://huggingface.co/datasets/junaid008/pak_earthquakes) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-earthquakes-1973-2025) |
+| pak_floods_2022 | [link](https://huggingface.co/datasets/junaid008/pak_floods_2022) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-floods-2022-districts) |
+| pak_cities | [link](https://huggingface.co/datasets/junaid008/pak_cities) | [link](https://www.kaggle.com/datasets/junaidaslam00/pakistan-cities-towns) |
 
 ## Install
 
@@ -75,7 +61,7 @@ pip install pakdata[sklearn]   # also installs scikit-learn
 
 The datasets are bundled inside the package (about 2.8 MB in total), so loading works offline.
 
-## Datasets (v0.1.0, snapshot 2026.11)
+## Datasets (snapshot 2026.11)
 
 | Loader | Rows | Features | What it is | Default target | Source | License |
 |---|---:|---:|---|---|---|---|
@@ -104,7 +90,7 @@ Every `load_pak_*` function takes the same arguments:
 | `as_frame` | `"auto"` | `True` gives pandas, `False` gives numpy, `"auto"` gives pandas when a feature is text/categorical (same rule as `sklearn.datasets.fetch_openml`) |
 | `target` | `None` | Predict a different column, e.g. `load_pak_cities(target="province")` for classification |
 
-The returned `Bunch` has `data`, `target`, `frame` (all columns), `feature_names`, `target_names`, `DESCR`,
+The returned `Bunch` has `data`, `target`, `frame` (all columns), `feature_names`, `target_names` (the classes, for a classification target), `target_column`, `DESCR`,
 `source`, `license`, `version` and `citation`. ID columns, raw dates and columns that would leak the target
 are kept in `frame` but left out of `data`.
 
@@ -117,6 +103,30 @@ model = LinearRegression().fit(census.data.select_dtypes("number"), census.targe
 ```
 
 See [examples/quickstart.py](examples/quickstart.py) for four complete beginner exercises.
+
+## Starter notebooks
+
+One per dataset, with charts, a baseline model and the caveats, in [`kaggle/notebooks/`](kaggle/notebooks/). Run them on Kaggle: [kaggle.com/junaidaslam00/code](https://www.kaggle.com/junaidaslam00/code).
+
+## Combining datasets
+
+Every `province` column uses the same official names and the same categories, and
+`pak_floods_2022` has a `census_district` column, so the census and the floods join directly:
+
+```python
+from pakdata import load_pak_census_districts, load_pak_floods_2022
+
+census = load_pak_census_districts(as_frame=True).frame
+floods = load_pak_floods_2022(as_frame=True).frame
+both = census.merge(floods, left_on="district", right_on="census_district",
+                    suffixes=("", "_unosat"))   # 135 of 136 districts
+```
+
+Other joins, explained in the data cards:
+- **Cities by name:** use `ascii_name` in `pak_cities` (plain spelling, e.g. "Muzaffarabad"); `name` keeps accents.
+- **Earthquakes by day:** `time` is UTC; convert it to a Pakistan date before joining the daily `date` of weather or air quality.
+- **Weather + air quality:** both carry weather columns from different grid cells; keep the ones from `pak_weather`.
+- Coordinates are `latitude`/`longitude` everywhere except `pak_air_quality` (`latitude_deg`/`longitude_deg`).
 
 ## Honest caveats (read the data cards)
 
@@ -142,7 +152,6 @@ The scripts that call Open-Meteo use its free non-commercial tier. Run them one 
 
 - Image datasets: number plates, rickshaws/vehicles, local foods, Urdu handwriting
 - NLP datasets: Urdu, Pashto, Hindko and Roman-Urdu text; speech
-- Mirrors on OpenML (so `sklearn.datasets.fetch_openml("pak-weather")` works), Hugging Face and Kaggle
 - More tabular data: PSX stocks, SBP monthly economic data, rainfall and river flows
 
 ## Citing pakdata

@@ -266,6 +266,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **Promptfoo** | - | [Code](https://github.com/promptfoo/promptfoo) | ⭐20K+ | LLM testing and safety evaluation |
 | **gate.cat** | - | [Code](https://github.com/BGMLAI/gate.cat) | ⭐0 | Deterministic, fail-closed action veto that blocks irreversible shell commands (rm -rf, DROP TABLE, terraform destroy) from AI coding agents before they run, with no LLM in the veto path; runs as a Claude Code PreToolUse hook, gated shell, or local OpenAI-API proxy |
 | **verbatim-citation-gate** | - | [Code](https://github.com/Palo-Alto-AI-Research-Lab/verbatim-citation-gate) | ⭐3 | Deterministic, fail-closed citation check that verifies a quoted span literally appears in the source it was attributed to, returning found/misattributed/not_found with no LLM in the verification path; Unicode-aware normalization, usable as a pre-filter ahead of a judge model |
+| **steerscan** | - | [Code](https://github.com/trevor050/steerscan) | ⭐0 | Detects adversarially optimized images before a vision-language model reads them, using a CPU pixel check on the image bytes that never modifies the image; optional activation probe for open-weight models |
 
 ### Evaluation Platforms
 
@@ -296,6 +297,7 @@ Contributions are welcome. If you find missing papers, datasets, models, or tool
 | **allenai/wildguard** | - | Safety moderation | [GitHub](https://github.com/allenai/wildguard) | ⭐100+ |
 | **PKU-Alignment/safe-rlhf** | - | Safety alignment | [GitHub](https://github.com/PKU-Alignment/safe-rlhf) | ⭐1.6K+ |
 | **Continuum-AI-Corp/Orca-AI-Incident-Archive** | - | Orca AI Incident Archive: real-world AI agent security incidents, each with a primary source and a confirmed-victim flag | [GitHub](https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive) | ⭐4 |
+| **huangfeihong123/qwen3guard-cn-control-s100** | - | Auditable Chinese Qwen3Guard research snapshot with MLX/HF parity, a fail-closed API and a synthetic demo; HF/CUDA remains log-only until recalibrated | [GitHub](https://github.com/huangfeihong123/qwen3guard-cn-control-s100) [Demo](https://huangfeihong123.github.io/qwen3guard-cn-control-s100/) | ⭐1 |
 
 ---
 ---

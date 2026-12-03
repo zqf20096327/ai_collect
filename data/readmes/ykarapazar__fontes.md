@@ -213,21 +213,27 @@ Yüce Karapazar
 ## United States, state by state
 
 US federal law is `us`. State law is `us-states`: pass the state as a filter, for example `{"state": "CA"}`.
-Statutes of Florida, Pennsylvania and Virginia are read live from the official sites, with no key. Minnesota and
-Montana are read live from the legislatures' web sites, with no key, with no word search; that web text is not the
-official version, and the printed one prevails. New York is read
+Statutes of Florida, Pennsylvania and Virginia are read live from the legislatures' own sites, with no key (Pennsylvania's
+site says its text is not intended to replace the official versions). Connecticut,
+Delaware, Hawaii, Iowa, Kentucky, Louisiana, Maine, Maryland, Minnesota, Missouri, Montana, North Dakota, South Carolina, South Dakota,
+Utah, Washington, West Virginia and Wyoming are read live from the legislatures' own web sites, with no key and no
+word search; that web text is not always the official version (Louisiana and Missouri say theirs is unofficial, Kentucky's status is unverified, Maine's text is not certified, and in
+several states the printed text prevails), and each answer says what its site says. New York is read
 live with [your own key](docs/KEYS.md) (`WLM_US_NY_KEY`). The other states, and New York without its key, come from
 Lexifina's record, which is not the official publisher and can be behind it; check the official text before relying
 on an answer. Opinions of each state's supreme and appellate courts come from CourtListener with
-[your own free token](docs/KEYS.md); Illinois, South Dakota, Washington, West Virginia and Virginia are read live from the courts' own sites with no key
-(Washington: about the last 14 days; West Virginia: by case name or docket; Virginia: no text search).
+[your own free token](docs/KEYS.md); Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, the
+District of Columbia, Colorado and Connecticut are read live from the courts' own sites with no key
+(Washington: about the last 14 days; West Virginia: by case name or docket; Virginia: no text search; see the state
+table for the limits of the others).
 Older decisions come from Lexifina's record with no key. CourtListener and Lexifina are unofficial.
 
 "Find by citation" is Yes where at least one known citation, such as `Cal. Penal Code § 187`, was tested and found the
 right section. Other sections may still fail. If nothing is found, search by words.
 
 <!-- us-map:start -->
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-dark.svg"><img src="docs/assets/us-map.svg" alt="Tile map of the 50 states and DC. 36 have statutes you can look up by citation, 13 have statutes held with a caveat or findable by words only, 1 has no statutes held, 1 needs your own key for live official text (the record answers without)." width="676"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-statutes-dark.svg"><img src="docs/assets/us-map-statutes.svg" alt="Tile map of US state statutes in Fontes, 50 states and DC. 21 states: read live from the state's site (not always official) (Connecticut, Delaware, Florida, Hawaii, Iowa, Kentucky, Louisiana, Maine, Maryland, Minnesota, Missouri, Montana, North Dakota, Pennsylvania, South Carolina, South Dakota, Utah, Virginia, Washington, West Virginia, Wyoming); 1 state: read live with your own free key; 19 states: record found by citation (Lexifina, unofficial); 9 states: record with a caveat or by words only (Lexifina, unofficial); 1 state: not held." width="552"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-courts-dark.svg"><img src="docs/assets/us-map-courts.svg" alt="Tile map of US state court opinions in Fontes, 50 states and DC. 13 states: read live from the court, no key (Colorado, Connecticut, District of Columbia, Illinois, Iowa, Maine, Montana, New Mexico, Rhode Island, South Dakota, Virginia, Washington, West Virginia); 38 states: read live with your own free key (CourtListener, unofficial)." width="552"></picture></p>
 <!-- us-map:end -->
 
 <!-- us-states:start -->
@@ -238,52 +244,52 @@ right section. Other sections may still fail. If nothing is found, search by wor
 | Arizona | `AZ` | Yes | Yes | Yes, your free key |
 | Arkansas | `AR` | Partly: only a catalogue of acts (about 300 files), not the code | Not yet | Yes, your free key |
 | California | `CA` | Yes | Yes | Yes, your free key |
-| Colorado | `CO` | Yes, but sampled text was taken from an archive.org copy of a 2023 edition, not from the state's site | Yes | Yes, your free key |
-| Connecticut | `CT` | Yes | Yes | Yes, your free key |
-| Delaware | `DE` | Yes | Yes | Yes, your free key |
-| District of Columbia | `DC` | Yes | Yes | Yes, your free key |
+| Colorado | `CO` | Yes, but sampled text was taken from an archive.org copy of a 2023 edition, not from the state's site | Yes | Yes, no key (Supreme Court only, mid-2025 on) |
+| Connecticut | `CT` | Yes, read live; no word search; the site does not say if it is official; may be a supplement behind (revised to 1 January 2025 when checked) | Yes | Yes, no key (case names and dockets, not text) |
+| Delaware | `DE` | Yes, read live; no word search; the site calls it an official version | Yes | Yes, your free key |
+| District of Columbia | `DC` | Yes | Yes | Yes, no key (Court of Appeals, case names, not text) |
 | Florida | `FL` | Yes, official text read live | Yes | Yes, your free key |
 | Georgia | `GA` | Yes, but sampled text was taken from a third-party dataset on GitHub, not from the state's site | Yes | Yes, your free key |
-| Hawaii | `HI` | Partly: only about 170 files | Not yet | Yes, your free key |
+| Hawaii | `HI` | Yes, read live; no word search; web copy, the site does not say if it is official | Yes | Yes, your free key |
 | Idaho | `ID` | Partly: about 5,300 files; of Title 28 the record holds only chapters 49, 50 and 51 (chapter 2 has 0 files); other titles not checked | Yes | Yes, your free key |
-| Illinois | `IL` | Yes | Yes | Yes, no key |
+| Illinois | `IL` | Yes | Yes | Yes, no key (newest 100 opinions of each court feed, Supreme and Appellate; no full-text search) |
 | Indiana | `IN` | Yes | Yes | Yes, your free key |
-| Iowa | `IA` | Partly: some chapters (e.g. 562A) are one file in the record, so a section number in them finds nothing, but the whole chapter is held at united-states/iowa/acts/ch-562a/text.md | Partly | Yes, your free key |
+| Iowa | `IA` | Yes, read live; no word search; web copy, the official editions are the PDF and print ones | Partly | Yes, no key (30 s between requests, no full-text search) |
 | Kansas | `KS` | Yes | Yes | Yes, your free key |
-| Kentucky | `KY` | Yes | Yes | Yes, your free key |
-| Louisiana | `LA` | Yes | Yes | Yes, your free key |
-| Maine | `ME` | Yes | Not yet | Yes, your free key |
-| Maryland | `MD` | Yes | Yes | Yes, your free key |
+| Kentucky | `KY` | Yes, read live; no word search; unverified as official (treat as unofficial); the PDF text can have stray spaces inside words | Yes | Yes, your free key |
+| Louisiana | `LA` | Yes, read live; no word search; Revised Statutes only; unofficial (the site says so) | Yes | Yes, your free key |
+| Maine | `ME` | Yes, read live; no word search; web version, not certified by the Secretary of State (the certified text is the Maine Revised Statutes Annotated); all rights reserved by the State of Maine, no licence stated | Partly (needs the title, e.g. 17-A MRSA 201) | Yes, no key (Supreme Judicial Court only, 2017 on; case names and citations, not text) |
+| Maryland | `MD` | Yes, read live; no word search; the Code is not the official law (the Session Laws prevail); repealed sections read as not found | Yes | Yes, your free key |
 | Massachusetts | `MA` | Yes | Yes | Yes, your free key |
 | Michigan | `MI` | Yes | Yes | Yes, your free key |
 | Minnesota | `MN` | Yes, read live; no word search; web text not official | Yes | Yes, your free key |
 | Mississippi | `MS` | Partly: about 4,400 files | Not yet | Yes, your free key |
-| Missouri | `MO` | Yes | Yes | Yes, your free key |
-| Montana | `MT` | Yes, read live; no word search; printed version prevails | Yes | Yes, your free key |
+| Missouri | `MO` | Yes, read live; no word search; unofficial (the site says so) | Yes | Yes, your free key |
+| Montana | `MT` | Yes, read live; no word search; printed version prevails | Yes | Yes, no key (only opinions the court wrote a summary for) |
 | Nebraska | `NE` | Partly: about 5,300 files | Yes | Yes, your free key |
 | Nevada | `NV` | Yes | Yes | Yes, your free key |
 | New Hampshire | `NH` | Partly: chapter 540-A is missing from the record (it lists 540, 540-b, 540-c, 541); other chapters not checked | Yes | Yes, your free key |
 | New Jersey | `NJ` | Yes | Yes | Yes, your free key |
-| New Mexico | `NM` | Not held | – | Yes, your free key |
+| New Mexico | `NM` | Not held | – | Yes, no key (case names, not text) |
 | New York | `NY` | Needs your own key: live official text via WLM_US_NY_KEY (the key is sent in the web address to legislation.nysenate.gov; the Fontes maintainer read New York's terms page on 2026-12-02 and found nothing restricting this use). Without the key Lexifina's record answers | Yes | Yes, your free key |
 | North Carolina | `NC` | Yes | Yes | Yes, your free key |
-| North Dakota | `ND` | Yes | Yes | Yes, your free key |
+| North Dakota | `ND` | Yes, read live; no word search; the site does not say if it is official | Yes | Yes, your free key |
 | Ohio | `OH` | Yes | Yes | Yes, your free key |
 | Oklahoma | `OK` | Yes | Yes | Yes, your free key |
 | Oregon | `OR` | Yes | Yes | Yes, your free key |
-| Pennsylvania | `PA` | Yes, official text read live; its licence is not stated (the site's /legal page has no clause on automated access or reuse) | Yes | Yes, your free key |
-| Rhode Island | `RI` | Partly: about 2,000 files, not the whole code | Not yet | Yes, your free key |
-| South Carolina | `SC` | Yes | Yes | Yes, your free key |
-| South Dakota | `SD` | Yes | Yes | Yes, no key |
+| Pennsylvania | `PA` | Yes, the General Assembly's online text, read live; no word search; the site says it is not intended to replace official versions; its licence is not stated (the site's /legal page has no clause on automated access or reuse) | Yes | Yes, your free key |
+| Rhode Island | `RI` | Partly: about 2,000 files, not the whole code | Not yet | Yes, no key (short list of recent items) |
+| South Carolina | `SC` | Yes, read live; no word search; web text, not official | Yes | Yes, your free key |
+| South Dakota | `SD` | Yes, read live; no word search; web text, the printed Code prevails | Yes | Yes, no key (Supreme Court only, latest 1000 items of the feed, 2014 on; names, not text) |
 | Tennessee | `TN` | Yes, but sampled text was taken from an archive.org copy of a 2020 edition, not from the state's site | Yes | Yes, your free key |
 | Texas | `TX` | Yes | Yes | Yes, your free key |
-| Utah | `UT` | Yes | Yes | Yes, your free key |
+| Utah | `UT` | Yes, read live; no word search; the site calls it the official electronic record; 10 s between requests | Yes | Yes, your free key |
 | Vermont | `VT` | Yes | Yes | Yes, your free key |
-| Virginia | `VA` | Yes, official text read live; the site's crawl delay of 10 s is honoured | Yes | Yes, no key (no text search) |
-| Washington | `WA` | Yes | Yes | Yes, no key (last 14 days) |
-| West Virginia | `WV` | Yes | Yes | Yes, no key (case name or docket) |
+| Virginia | `VA` | Yes, official text read live; no word search; the site's crawl delay of 10 s is honoured | Yes | Yes, no key (no text search) |
+| Washington | `WA` | Yes, read live; no word search; web copy; the site does not say if this copy is official (the Code Reviser publishes the official version) | Yes | Yes, no key (last 14 days) |
+| West Virginia | `WV` | Yes, read live; no word search; web copy, not the official version | Yes | Yes, no key (case name or docket) |
 | Wisconsin | `WI` | Yes | Yes | Yes, your free key |
-| Wyoming | `WY` | Yes, but acts as enacted; the code may not be fully consolidated | Yes | Yes, your free key |
+| Wyoming | `WY` | Yes, read live from title PDFs; no word search; the site says it is not the official record | Yes | Yes, your free key |
 <!-- us-states:end -->
 
 ## Coverage
@@ -416,7 +422,7 @@ Each jurisdiction's case-law and legislation sources. `list_jurisdictions` and
 | `tw` | [Taiwan](https://ykarapazar.github.io/fontes/law/tw/) | Judicial Yuan (FJUD) | MOJ law texts by pcode (no search) |
 | `untc` | [UN Treaty Collection (multilateral treaties deposited with the UN Secretary-General)](https://ykarapazar.github.io/fontes/law/untc/) | — | United Nations Treaty Collection (treaties.un.org), MTDSG status records and certified true copies |
 | `us` | [United States (federal)](https://ykarapazar.github.io/fontes/law/us/) | govinfo | US Code (uscode.house.gov) |
-| `us-states` | [United States (states)](https://ykarapazar.github.io/fontes/law/us-states/) | CourtListener (Free Law Project, a non-profit): opinions of state supreme and appellate courts, Illinois Courts (illinoiscourts.gov), Supreme and Appellate Court opinions, South Dakota Unified Judicial System: Supreme Court opinions, Washington Courts: Supreme Court and Court of Appeals slip opinions, West Virginia Judiciary: Supreme Court of Appeals and Intermediate Court of Appeals opinions, Virginia Judicial System (vacourts.gov): Supreme Court and Court of Appeals opinions, Lexifina record of older US state court decisions (Caselaw Access Project scans) | Lexifina global law record (publishers: the state legislatures and code commissions), Online Sunshine, Florida Statutes (The Florida Legislature), Pennsylvania Consolidated Statutes (General Assembly of Pennsylvania, Legislative Data Processing Center), Virginia Law, Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems), Minnesota Statutes (Office of the Revisor of Statutes), Montana Code Annotated, web version (Montana Legislature) |
+| `us-states` | [United States (states)](https://ykarapazar.github.io/fontes/law/us-states/) | CourtListener (Free Law Project, a non-profit): opinions of state supreme and appellate courts, Illinois Courts (illinoiscourts.gov), Supreme and Appellate Court opinions, South Dakota Unified Judicial System: Supreme Court opinions, Washington Courts: Supreme Court and Court of Appeals slip opinions, West Virginia Judiciary: Supreme Court of Appeals and Intermediate Court of Appeals opinions, Virginia Judicial System (vacourts.gov): Supreme Court and Court of Appeals opinions, Montana Supreme Court: published opinions, Maine Judicial Branch: Supreme Judicial Court published opinions, Iowa Judicial Branch: Supreme Court and Court of Appeals opinions, NMOneSource (New Mexico Compilation Commission): Supreme Court and Court of Appeals opinions, Rhode Island Judiciary: Supreme Court opinions, District of Columbia Courts: Court of Appeals opinions, Colorado Judicial Branch: Supreme Court opinions, Connecticut Judicial Branch: Supreme and Appellate Court advance release opinions, Lexifina record of older US state court decisions (Caselaw Access Project scans) | Lexifina global law record (publishers: the state legislatures and code commissions), Online Sunshine, Florida Statutes (The Florida Legislature), Pennsylvania Consolidated Statutes (General Assembly of Pennsylvania, Legislative Data Processing Center), Virginia Law, Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems), Minnesota Statutes (Office of the Revisor of Statutes), Montana Code Annotated, web version (Montana Legislature), West Virginia Code, web copy (West Virginia Legislature), South Dakota Codified Laws, web version (South Dakota Legislature), Code of Maryland (Maryland General Assembly, Department of Legislative Services), Wyoming Statutes, title PDFs (Legislative Service Office), South Carolina Code of Laws (General Assembly, Legislative Services Agency), Utah Code (Utah Legislature, Office of Legislative Research and General Counsel), Delaware Code (Delaware Code Revisors and Division of Legislative Services, delcode.delaware.gov), Iowa Code (Iowa Legislature website), North Dakota Century Code (North Dakota Legislative Branch website), Louisiana Revised Statutes (Louisiana Legislature website, unofficial), Revised Code of Washington, web copy (Washington State Legislature), Hawaii Revised Statutes, web copy (Hawaii State Legislature), Revised Statutes of Missouri (Missouri Revisor of Statutes website, unofficial), Connecticut General Statutes (Connecticut General Assembly website), Maine Revised Statutes, web version (Maine Legislature), Kentucky Revised Statutes (Legislative Research Commission website, unverified as official) |
 | `uy` | [Uruguay](https://ykarapazar.github.io/fontes/law/uy/) | BJN (Poder Judicial) | IMPO |
 | `uz` | [Uzbekistan](https://ykarapazar.github.io/fontes/law/uz/) | lex.uz, National Database of Legislation (Ministry of Justice, 'Adolat' National Legal Information Centre) | lex.uz, National Database of Legislation (Ministry of Justice, 'Adolat' National Legal Information Centre) |
 | `vn` | [Vietnam](https://ykarapazar.github.io/fontes/law/vn/) | Tòa án nhân dân tối cao: Trang tin điện tử về án lệ (anle.toaan.gov.vn) | Bộ Tư pháp: Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), Cổng Thông tin điện tử Chính phủ: Hệ thống văn bản (vanban.chinhphu.vn) |
@@ -475,9 +481,9 @@ Fontes is a stdio MCP server: an MCP client starts it, you don't run it by hand.
 
 Optional environment variables: `WLM_US_GOVINFO_KEY` (free api.data.gov key for US case-law
 search), `WLM_US_COURTLISTENER_KEY` (your own free CourtListener token: US state court opinions;
-without it, answers come from the Illinois, South Dakota, Washington, West Virginia and Virginia courts and Lexifina's older decisions), `WLM_NZ_OPENLAW_KEY` (your own free key from https://www.openlaw.nz/api-key: New Zealand court
+without it, answers come from the courts read live without a key (Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, the District of Columbia, Colorado and Connecticut) and Lexifina's older decisions), `WLM_NZ_OPENLAW_KEY` (your own free key from https://www.openlaw.nz/api-key: New Zealand court
 decisions from OpenLaw NZ, unofficial, non-commercial, the copy ends in January 2024; off without it), `WLM_NZ_LEGISLATION_KEY` (your own free key from the New Zealand Parliamentary Counsel
-Office: New Zealand is read from the official site; without it, from Lexifina's record), `WLM_US_NY_KEY` (your own free key from the NY Senate Open Legislation site: New York statutes are read from the official site, the key is sent in the web address; without it, from Lexifina's record), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France is off without
+Office: New Zealand is read from the official site; without it, from Lexifina's record), `WLM_US_NY_KEY` (your own free key from the NY Senate Open Legislation site: New York statutes are read from the New York Senate's Open Legislation site, the key is sent in the web address; without it, from Lexifina's record), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France is off without
 them: free piste.gouv.fr app subscribed to Judilibre and Légifrance, steps in `research/fr.md`),
 `WLM_PERMITTED=<codes>` (turn on sources whose terms need permission, only once you
 have it), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (turn off Lexifina's record: `get_law_on_date`,
@@ -675,15 +681,4 @@ source; everything else is our own spacing. `list_jurisdictions` returns the sam
 | ge | Legislative Herald of Georgia (Matsne), Ministry of Justice (matsne.gov.ge) | Unknown: no open licence; site footer says 'All Rights Reserved' | Unknown | Not stated | None | Robots.txt Crawl-delay: 10, so 10 s spacing; no 429 seen in ~20 requests (2026-11) | Supreme Court search (supremecourt.ge) is robots-disallowed and not used. |
 | ge | Courts of Georgia decisions (ecd.court.ge) | Unknown: no terms published | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11) | Decisions dated 2018-01 to 2020-04 only. |
 | gr | Areios Pagos case law (www.areiospagos.gr) | Areios Pagos terms: further use allowed on the sole condition that texts are not altered or distorted and that the source and publication date are cited | Yes | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11-05) | Supreme Civil and Criminal Court only. |
-| gr | Government Gazette search (search.et.gr, Εθνικό Τυπογραφείο) | Terms of use: personal, informational, non-commercial use only; no reproduction or copying for non-personal use without permission | **No** | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~25 requests (2026-11-05) | **Off by default — needs WLM_PERMITTED=gr and the operator's permission.** Scanned FEK issues have no text layer and are reported, not OCR'd. |
-| gt | Corte de Constitucionalidad – sentencias PDF (jurisprudencia.cc.gob.gt) | Unknown: no licence on the PDF host; the CC's terms (www.cc.gob.gt) sit behind a Cloudflare challenge; robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | **No** | None | Unknown; 1 s spacing, no 429 seen in ~10 requests (2026-11-06); no Crawl-delay in robots.txt | Constitutional Court rulings by id only (no search: the CC's search portal blocks automated clients); robots.txt reserves the content against AI training (ai-train=no, use=reference). |
-| gy | Laws of Guyana, Ministry of Legal Affairs (mola.gov.gy) | 'Copyright @ Ministry of Legal Affairs. All rights reserved' (site footer); no terms of use or licence page (checked 2026-11-05) | Unknown | Not stated | None | Unknown; no Crawl-delay; 1 s spacing, no 429 in ~15 requests (2026-11) |  |
-| gy | CCJ judgment lists and PDFs (ccj.org) | © Caribbean Court of Justice; no licence stated (the Terms of Use page is empty, 2026-11-05) | Unknown | Not stated | None | Unknown; 1 s spacing, both lists cached in memory 6 h; no 429 seen in ~20 requests (2026-11) |  |
-| hk | Hong Kong e-Legislation (Department of Justice) open data on DATA.GOV.HK (data.gov.hk) | DATA.GOV.HK Terms and Conditions of Use v1.2 (free reuse incl. commercial, with source acknowledgement and attribution to the HKSAR Government, DoJ and DATA.GOV.HK) | Yes | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~12 requests (2026-11) | Attribute the HKSAR Government, DoJ and DATA.GOV.HK. Open-data XML, not the verified copies with legal status. **No case law: the Judiciary's Legal Reference System and HKLII both forbid automated access in robots.txt.** www.elegislation.gov.hk itself is robots-disallowed. |
-| hn | Biblioteca Virtual del Tribunal Superior de Cuentas (TSC) – laws, codes, regulations and decrees as published (PDF, mostly La Gaceta copies) (www.tsc.gob.hn) | Unknown: no licence or terms of use on www.tsc.gob.hn; robots.txt disallows only /wp-admin/ (checked 2026-11-06) | Unknown | Not stated | None | Unknown; no Crawl-delay; 1 s spacing, no 429 seen in ~25 requests (2026-11-06) |  |
-| hn | ENAG – La Gaceta Digital (Diario Oficial de la República de Honduras) (www.enag.gob.hn) | Unknown: no licence or terms page; the site says a Congreso–ENAG agreement gives 'acceso universal y gratuito a la legislación hondureña' published in La Gaceta (checked 2026-11-10) | Unknown | Not stated | None | Unknown; robots.txt standard Joomla (no Crawl-delay; /index.php/ allowed); 2 s spacing |  |
-| hr | Narodne novine (official gazette of the Republic of Croatia) (narodne-novine.nn.hr) | No open licence stated; site terms say content is copyright and usable 'under the conditions of the law'. Laws, regulations and court decisions are official texts excluded from copyright (Zakon o autorskom pravu, čl. 8). | Unknown | Yes | None | Documented: 'configure scripts and bots to at most 3 requests per second' (data_access_hr.aspx, read 2026-11-05); using 0.5 s spacing, no 429 seen | robots.txt disallows ~100 gazette articles by path (checked before each fetch) and searches of the notices part (not used). Case law = Constitutional Court decisions published in the gazette only: odluke.sudovi.hr and sljeme.usud.hr are `Disallow: /`. |
-| ht | Conseil Supérieur du Pouvoir Judiciaire (CSPJ): document library (cspj.ht) | Unknown: no terms page; footer 'Droit d'auteur © 2026 Conseil Supérieur du Pouvoir Judiciaire'. Haitian laws are official texts. | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~40 requests (2026-11) | Small selection (~17 laws on justice, family, foreigners, corruption, trafficking, free zones; no nationality law) uploaded by the CSPJ, as published, not consolidated; check Le Moniteur for amendments. |
-| ht | Cour de cassation d'Haïti: Constitution PDF (1987 original) (www.courdecassation.ht) | Unknown: no terms page; no robots.txt (404). The Constitution is an official text. | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~4 requests (2026-11-10) | Constitution text is the 1987 original; the 2011 amended PDF on the same page is a scan. |
-| hu | Bírósági Határozatok Gyűjteménye (eakta.birosag.hu, Országos Bírósági Hivatal) | Not stated (published free of charge for information; reuse terms not found) | Unknown | Not stated | None | Not published; 1 request/s self-imposed, no 429 seen in a handful of requests (2026-11-05) | Case law only, PDF full texts. **No legislation: the Nemzeti Jogszabálytár's terms forbid automated requests without written permission.** |
-| icj | International Court of Justice website (www.icj-cij.org): case pages and document search | © International Court of Justice; site disclaimer: 'may not be reproduced or used for commercial purposes'. No other licence stated. | **No** | 
+| gr | Government Gazette search (search.et.gr, Εθνικό Τυπογραφείο) | Terms of use: personal, informational, non-commercial use only; no reproduction or copying for non-personal use without permission |

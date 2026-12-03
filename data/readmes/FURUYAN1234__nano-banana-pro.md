@@ -3,7 +3,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.3.8** / 現在のソース版: **v8.3.8**
+> Current source version: **v8.4.2** / 現在のソース版: **v8.4.2**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -70,11 +70,19 @@ The API connection dialog shows the usage, OpenAI API and Gemini API manuals in 
 
 ## Introduction video / 紹介動画
 
-**Full narrated guide, 30 chapters, 12 min 55 sec / ナレーション付き全機能ガイド、全30章・12分55秒**
+**v8.4.2 full narrated guide, 21 chapters, 19 min 26 sec / v8.4.2 ナレーション付き全機能ガイド、全21章・19分26秒**
+
+[Watch the v8.4.2 guide on YouTube / v8.4.2の全機能ガイドをYouTubeで見る](https://youtu.be/gduu22f3zFc)
+
+The guide follows a page from character setup and the STEP2 panel-count choice through drawing, review, and saving. It shows how to verify a Windows launcher save and how to confirm the finished PNG in the browser's download folder. Later chapters cover layered SVG and PSD, multipage MCP production, and optional integrations. / 人物の登録、STEP2のコマ数指定から、作画・原稿の確認・保存までを追います。Windowsランチャーでの直接保存と、ブラウザーのダウンロード先で完成PNGを確認する手順を紹介します。後半はレイヤー付きSVG・PSDや、MCPでの複数ページ制作、必要に応じたアプリ連携を扱います。
+
+[1:13 Check the save method / 保存方法の確認](https://www.youtube.com/watch?v=gduu22f3zFc&t=73s) · [5:41 Draft the scenario / STEP2の台本作成](https://www.youtube.com/watch?v=gduu22f3zFc&t=341s) · [12:14 Check the finished PNG / 完成PNGの確認](https://www.youtube.com/watch?v=gduu22f3zFc&t=734s) · [14:03 Full-auto panel count / 全自動のコマ数指定](https://www.youtube.com/watch?v=gduu22f3zFc&t=843s)
+
+**Previous full narrated guide, 30 chapters, 12 min 55 sec / 旧版のナレーション付き全機能ガイド、全30章・12分55秒**
 
 [![Watch the full guide with Japanese narration and captions / 日本語の音声と字幕で全機能ガイドを再生](docs/assets/expressive-guide-poster.jpg)](https://youtu.be/ctLAW8qb9lA)
 
-Follow a first page from reference materials and STEP2 dialogue through drawing, quality checks, local edits and export. Later chapters cover single-app MCP, books, the five-app workflow, flipped English translation and video tools. / 人物資料と台本を用意し、作画、検査、部分修正、保存まで1ページの流れを追えます。後半では単体MCP、複数ページ、5アプリ連携、左右反転する英訳、漫画の動画化を紹介します。
+The standard app can complete and save a comic page on its own. Follow character setup and dialogue through drawing, review, local edits and export. A finished PNG can go straight to a voice-comic or video tool. The book workflow through MCP and the five-app workflow for tasks such as research or translation are optional. / 通常画面では、人物設定と台本から作画、検査、部分修正、完成PNGの保存まで漫画アプリ単体で進められます。保存したPNGは音声コミックや動画制作ツールに直接渡せます。MCPでの本制作や、題材探し・翻訳などに使う5アプリ連携は、必要に応じて選べます。
 
 [4:12 Free layout / 自由なコマ割り](https://www.youtube.com/watch?v=ctLAW8qb9lA&t=252s) · [7:31 Local corrections / 部分修正](https://www.youtube.com/watch?v=ctLAW8qb9lA&t=451s) · [11:17 Five apps and translation / 5アプリ連携と翻訳](https://www.youtube.com/watch?v=ctLAW8qb9lA&t=677s)
 
@@ -180,7 +188,7 @@ With the title off, explicitly authored full-bleed edges still extend to the can
 
 Changing the outline, detailed plan, cast bible or asset specifications retires active derived scripts, prompts and images and archives the previous page snapshots. Reference sheets and recognition data remain available; identical plan submissions retain manual work and accepted pages. After editing an earlier image, check later pages and rebuild STEP3 when their preparation has expired. / 構成案・詳細台本・人物設定・素材仕様を変更すると、現行の派生台本・指示文・画像を失効させ、以前のページ状態を履歴へ退避します。資料と認識結果は保持し、同じ計画の再送信では手編集や採用済みページを消しません。先行画像の編集後は後続ページを確認し、準備が失効していればSTEP3で再構築してください。
 
-Silent actors and nonhuman opponents remain in the panel cast when their visible action or body is specified. Short names resolve only in bounded, unambiguous action/body contexts; quoted mentions, shared names and offscreen characters do not establish a visible body. Explicit aliases can be written as `正式名（別名）` in cast headings. / 無言の人物や非人間の敵も、その動作や身体を描く指定があればコマの登場人物へ含めます。省略名は一意な動作・身体参照の文脈で照合し、引用だけの言及、共有名、画面外の人物を実体の根拠にしません。別名は人物見出しで `正式名（別名）` と明示できます。
+Silent actors and nonhuman opponents remain in the panel cast when their visible action or body is specified. Short names resolve only in bounded, unambiguous action/body contexts; quoted mentions, shared names and offscreen characters do not establish a visible body. A scripted expression, line of sight, posture or body part can identify a silent character by an unambiguous short name. Explicit aliases can be written as `正式名（別名）` in cast headings. / 無言の人物や非人間の敵も、その動作や身体を描く指定があればコマの登場人物へ含めます。省略名は一意な動作・身体参照の文脈で照合し、引用だけの言及、共有名、画面外の人物を実体の根拠にしません。ト書きに表情・視線・姿勢・身体の部位が示されていれば、短い呼び名から一意に特定できる無言の人物も描画指示へ渡します。別名は人物見出しで `正式名（別名）` と明示できます。
 
 Visible body references also resolve an opponent's qualified short name, including its own forearm, the camera-facing side, or a pause before a body description. A collective such as “the five” or “nearby companions” uses an unambiguous named party explicitly supplied in the input; names mentioned only in speech, depicted groups and offscreen actors do not establish physical presence. Mixed casts are counted as physical bodies rather than as people. A crossing body is counted once in its source scene; an independent later appearance remains part of the receiving scene. Explicit registered names take priority over derived aliases. / 敵の省略名も、自身の前腕、カメラ側の身体、読点を挟む身体描写から照合します。「五人」「周囲の仲間」は入力で名前を列挙した一意な集団へ対応させ、台詞だけの言及・画中の人物・画面外人物を実体へ加えません。人と獣が混在する人数指定は、身体の総数として表します。越境身体は元場面で一度だけ数え、受け側の別時点の再登場は残します。派生した別名より明示登録の正式名を優先します。
 
@@ -250,6 +258,12 @@ A background reference can establish where the door, cabinet or window belongs. 
 If the script reveals a mapped landmark, the saved-page review records how the object can be recognized. After the other checks pass, a positive identification uses one additional text-model comparison for the page. / 物語で見せる目印の遮蔽が解けたページでは、全巻査読に物の特徴を記録します。ほかの査読項目を通過し、目印を確認できたとしたページだけ、テキストAPIでその記述と台本の物の種類を1回照合します。
 
 ## Panel layout / コマ数とページ構成
+
+With the OpenAI full-auto panel count set to Auto, STEP2 decides which moments to show before choosing the number of panels. It keeps separate actions, reactions and pauses in reading order, and groups actions that can be shown together. The progress log explains that choice. / OpenAIの全自動でコマ数を「自動」にすると、STEP2は先に読者へ見せる瞬間を考えます。別々に見せる行動や反応、間を読順に並べ、同時に伝えられる動作は一つの枠で見せます。コマ数を選んだ理由は進捗欄で確認できます。
+
+To set a fixed count for a new OpenAI full-auto story, use the panel-count dropdown directly below the STEP2 heading before turning full-auto on. If you select 6, STEP2 organizes the story into six numbered panels in reading order in the first draft. The count stays fixed during retries and when you resume an interrupted STEP2. If a later review proposes a different count, the app keeps the draft that already passed with the requested count. To change the count after a run has started, stop full-auto, reset from STEP2, and select the count for the new run. / 新しい作品のコマ数を決めてから始める場合は、全自動をONにする前に、STEP2の見出し直下にある「全自動のコマ数」で指定します。たとえば「6コマ」なら、読者に見せる場面を読順に並べ、初稿から6コマすべてを埋めます。再試行や中断後の再開でも指定は引き継がれます。後の監査で別のコマ数が返った場合は、指定どおりで検査を通った台本を保持します。実行開始後に別のコマ数で試すときは、全自動を停止して「シナリオ（STEP2）からやり直す」を押し、次の実行のコマ数を選んでください。
+
+When full-auto selects the panel count in STEP2, it checks the layout of each script before drawing. For example, a foreground character must belong to a featured panel and overlap a different panel. If that check fails, the progress log shows the reason and STEP2 requests a revised script. It can generate up to three candidates in total. If a candidate passes, full-auto continues. If every candidate has an invalid layout, open the diagnostic log to see the rejected script and the failed check. Each new script request uses the text API. / 全自動でコマ数を選ぶとき、STEP2は作画前に台本ごとの配置を検査します。たとえば、手前に大きく描く人物には、その人物がいる大ゴマと、人物が重なる別のコマを指定します。配置に誤りがあれば進捗欄に理由を出し、台本を再生成します。候補は初回を含めて最大3回です。検査を通ると全自動で先へ進みます。全候補の配置に誤りが残る場合は、「不具合調査ログ」で不採用の台本と判定理由を確認できます。再生成ごとに文章APIを使用します。
 
 Normal OpenAI page creation uses free composition with four to eight panels. Gemini's ordinary workflow uses four panels in color or monochrome. The legacy four-strip selector and slide switch are no longer shown. The legacy implementation remains internally for existing data and possible future use. / 通常のOpenAI制作は自由配置の4～8コマです。Geminiの通常制作はカラー・白黒とも4コマです。レガシー横長4段の選択肢とスライドスイッチは画面から外し、既存データと将来の利用に備えて内部処理を残しています。
 
@@ -450,12 +464,4 @@ Dialogue ownership / 吹き出しの話者: Native page review compares transcri
 
 Whole-page review / 全体画像での検査: When a breakout joins locally detected frames, one review observes actual boundaries and checks camera, style, action, anatomy and lettering together. No crops are invented from the plan; ambiguous boundaries stay unverified and cannot trigger repair. Camera-hidden faces remain hidden despite expression or balloon instructions; telephoto retains its specified pitch. Rendering still needs visual verification. / はみ出しで枠検出がつながる場合は、全体画像から実際の境界とカメラ・画風・動作・身体・文字を1回で検査します。計画座標で仮のコマ画像を切り出さず、境界が不明なら未確認として修正しません。隠れる顔を表情や吹き出しのために露出させず、望遠でも指定の俯角を保つよう指示します。効果は実画像で確認してください。
 
-Focus / ピント: Focus follows the scripted speaker, reaction or main action. When useful, STEP2 and STEP3 name the sharp subject and nonessential different-depth planes to visibly defocus, rather than substituting thin or pale lines. Required text, contact, reactions, same-depth actors, explanatory wide views, explicit deep focus and abstract styles take priority. Camera and action remain unchanged; there is no blur quota or new regeneration gate. / 話者・反応・主動作へ焦点を置き、有効な場面だけSTEP2・STEP3で鮮明な対象と別距離の不要な前景・背景を具体化して実際にぼかします。薄い線や淡色だけで代用しません。必要な文字・接触・反応、同距離の人物、説明全景、明示deep focus、抽象画風を優先します。Camera・動作は保持し、ぼかす枚数のノルマや追加の再生成条件は設けません。
-
-Shoulder-view identity / 肩越しの人物: Registered aliases resolve to one person across camera, balloon tails and cast count. Unresolved or ambiguous names are not replaced by a speaker chosen from dialogue order. Camera-side position alone does not assign the operator of a prop. Keep each actor's scripted gaze and connect tails to contours visible from the specified view. / 登録された別名は、カメラ・吹き出しの尾・人物数で同じ人物として扱います。名前を解決できない場合や別名が重複する場合、台詞順から別人へ置き換えません。カメラに近い人物を小道具の操作者と決めつけず、各人物の指定された視線と、その画角で見える輪郭への尾の接続を保ちます。
-
-Panel art styles / コマごとの画風: Compact prompts retain concrete linework, facial shading and material directions. Automatic chibi deformation yields to camera, acting and expressions; explicit user style and proportion requests remain. Rebuild STEP3 for existing scenarios and inspect the rendered result. / 短縮後も描線・顔の陰影・質感の指示を保持します。自動のちび化よりカメラ・演技・表情を優先し、明示された画風・頭身指定は守ります。既存シナリオはSTEP3から再構築し、実画像で効果を確認してください。
-
-Head direction and gaze / 顔の向きと視線: For high and low shots, an explicit gaze target guides a natural head direction only when the script leaves that direction unspecified. Authored side glances, eye-only movements, raised faces, rear views, expressions and occlusion take priority. This instruction requires checking the generated image. / 俯瞰・アオリでは、注視対象が明示され、顔の向きが未指定の場合だけ、対象に応じた自然な頭の向きを補う指示を加えます。指定された横目・目だけの移動・顔上げ・後ろ姿・表情・遮蔽を優先します。指示の追加だけで視線の改善を保証せず、生成画像で確認してください。
-
-Camera and visual direction / カメラと画作り: Scenarios carry positions, actions and prop states between panels and stage how one character affects another. STEP2 compares the selected mode’s panel views and their story roles; material, unintended repetition can receive one direction repair, while meaningful repeats and minor differences are retained. Camera position, elevation, framing, lens perspective and Dutch tilt are designed separately. A contextual pullback normally reveals body action, space and actor distances; large foreground figures, natural crops and intentional close-only pages remain valid. Initial Web/API prompts preserve that framing, use contour and contrast for readability, and allow taller panels for body action. Repeated decorative detail or already-read text alone does not justify zooming in during scenario review; explicitly required text remains protected. Rebuild from STEP2 to change an existing camera plan. Shoulder views retain scripted gaze, and balloon order does not assign horizontal actor slots. Low shots preserve the requested height and project faces, bodies and setting from the same viewpoint. QA requires localized underside evidence for an upward-shot pass; uncertainty alone does not trigger regeneration. Compression preserves expressive acting and layered lighting, with local value, color and contour contrast separating faces and hands from busy settings. Verify the result in the rendered image. / シナリオ段階から位置・動作・小道具をコマ間で引き継ぎ、働きかけと相手の反応を設計します。STEP2で選択モードの全コマの視点と役割を比較し、意図しない反復が見せ場の差を失わせる場合は演出を1回修正します。意味のある反復や軽微な差は保持します。撮
+Focus / ピント: Focus follows the scripted speaker, reaction or main action. When useful, STEP2 and STEP3 name the sharp subject and nonessential different-depth planes to visibly defocus, rather than substituting thin or pale lines. Required text, contact, reactions, sa

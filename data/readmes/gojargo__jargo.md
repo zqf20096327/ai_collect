@@ -98,7 +98,7 @@ Pick any per category; each is a small `Config` + constructor.
   ElevenLabs, Fal, Gladia, Google Cloud, Gradium, Kyutai, Mistral, Moonshine
   (local), NVIDIA, OpenAI, Rime, Sarvam, Smallest, Soniox, Speechmatics,
   Together, Whisper (OpenAI, Groq, whisper.cpp), xAI.
-- **LLM**: Anthropic (direct + Bedrock), AWS Bedrock, Azure OpenAI, Baseten,
+- **LLM**: Anthropic, AWS Bedrock (Converse), Azure OpenAI, Baseten,
   Cerebras, Crusoe, DeepSeek, Fireworks, Google Gemini (direct + Vertex), Groq,
   Mistral, Nebius, Novita, NVIDIA, Ollama, OpenAI (chat + Responses), OpenRouter,
   Perplexity, Qwen, SambaNova, Sarvam, Smallest, Together, xAI.
@@ -127,6 +127,7 @@ import (
 	"github.com/gojargo/jargo/provider/openai/chat"
 	"github.com/gojargo/jargo/transport"
 	"github.com/gojargo/jargo/transport/rtc"
+	"github.com/gojargo/jargo/workers"
 )
 
 stt := chat.NewSTT(chat.STTConfig{APIKey: key, SampleRate: opus.SampleRate})
@@ -139,7 +140,7 @@ agg := aggregators.New(frames.NewLLMContext("You are a helpful voice assistant."
 worker := pipeline.NewWorker(pipeline.New(
 	t.Input(), stt, agg.User(), llm, tts, t.Output(), agg.Assistant(),
 ), pipeline.WorkerConfig{})
-worker.Run(ctx)
+worker.Run(ctx, workers.Params{})
 ```
 
 [`examples/getting-started/06-voice-agent`](examples/getting-started/06-voice-agent)
@@ -223,13 +224,10 @@ the **[Quickstart](docs/getting-started/quickstart.md)** for the full setup.
 
 ## Status
 
-jargo follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Within
-a major version the public API only grows: a change that would break code
-written against it waits for the next major release, and what it replaces is
-deprecated first. A package whose doc comment marks it *Experimental* may still
-change in a minor release, and the [changelog](CHANGELOG.md) says so when it
-does. Only the latest release receives security fixes (see
-[`SECURITY.md`](SECURITY.md)).
+jargo is under active development, and its public API can still change in any
+release. Every change that breaks code written against it is marked
+**Breaking:** in the [changelog](CHANGELOG.md), with what to use instead. Only
+the latest release receives security fixes (see [`SECURITY.md`](SECURITY.md)).
 
 ## Contributing
 

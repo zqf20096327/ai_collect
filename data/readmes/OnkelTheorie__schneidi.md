@@ -5,6 +5,7 @@
 schneidi has seven pages – Media, Edit, Compositing, Color, Studio, Direct and Deliver – and fewer features than the big editors, but it starts in under a second, plays a demanding 1080p60 project smoothly on four CPU cores and runs even on a Raspberry Pi. It opens H.264/H.265 video with AAC sound on Linux out of the box – no codec packs, no paid version. The UI is available in 16 languages, from English and German to Japanese, Hindi and Indonesian.
 
 [![Download](https://img.shields.io/github/v/release/OnkelTheorie/schneidi?label=Download&color=2ea44f)](https://github.com/OnkelTheorie/schneidi/releases/latest)
+[![Website](https://img.shields.io/badge/Website-schneidi.zen--it.digital-blue)](https://schneidi.zen-it.digital/)
 
 **[Download the latest release](https://github.com/OnkelTheorie/schneidi/releases/latest)** (Linux AppImage, Debian package or Arch Linux package). Windows: no download yet – [build it yourself](#building) (tested less thoroughly than Linux); an installer is planned for 1.0. The bundled packages include x264/x265 (GPL) for the best H.264/H.265 quality without a graphics card encoder ([licenses](THIRD_PARTY.md)).
 
@@ -17,7 +18,8 @@ schneidi has seven pages – Media, Edit, Compositing, Color, Studio, Direct and
 <p align="center">
   <a href="https://github.com/ZenITDigital"><img src="https://github.com/ZenITDigital.png?size=160" width="80" height="80" alt="ZenITDigital"></a><br>
   <b>💛 A huge thank you to <a href="https://github.com/ZenITDigital">@ZenITDigital</a></b><br>
-  for having sponsored the Claude Max plan that schneidi was developed with up to version 0.26.
+  for having sponsored the Claude Max plan that schneidi was developed with up to version 0.26.<br>
+  <a href="https://zen-it.digital/">zen-it.digital</a>
 </p>
 
 ## Why schneidi?
@@ -401,7 +403,7 @@ cmake -S . -B build-tests -G Ninja -DSCHNEIDI_TESTS=ON && cmake --build build-te
 
 Developed by [OnkelTheorie](https://github.com/OnkelTheorie) with the help of [Claude](https://claude.ai) (Anthropic) as an AI coding assistant.
 
-Sponsored by [@ZenITDigital](https://github.com/ZenITDigital), who paid for the Claude Max plan behind schneidi's development up to version 0.26 – thank you so much!
+Sponsored by [@ZenITDigital](https://github.com/ZenITDigital) ([zen-it.digital](https://zen-it.digital/)), who paid for the Claude Max plan behind schneidi's development up to version 0.26 – thank you so much!
 
 ## Disclaimer
 

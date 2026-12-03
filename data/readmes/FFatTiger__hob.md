@@ -18,21 +18,22 @@ hands longer work to background jobs, and checks with you when your rules say a 
 
 > The interface is available in English and Chinese. Hob is a single-user app that runs on your own machine or server with your own model API keys.
 
-![Chatting with the main assistant: job cards and delegation cards, with a job's live transcript in the side panel](docs/screenshots/en/assistant.png)
+![The main assistant hands a request to a job: the side panel follows the job's live steps, and the result comes back into the chat](docs/screenshots/en/assistant.webp)
 
 ## How it works
 
-- **You talk to assistants.** Each assistant has its own duties, rules, skills and schedules. It handles small requests itself and hands longer work to background jobs. A job card shows the live transcript, lets you add instructions or stop the job, and the result comes back into the conversation.
+- **You talk to assistants.** Each assistant has its own duties, rules, skills and schedules. It handles small requests itself and hands longer work to background jobs; a job card shows the live transcript and the result comes back into the conversation.
 - **Your rules decide what needs your approval.** Global rules and each assistant's own rules say which actions wait for your confirmation and which go ahead. When you confirm something, you can save it as a rule so the same kind of request isn't asked again.
-- **Work goes to the right assistant.** Assistants hand requests that belong to another assistant over to it and track them with a delegation card; the result comes back to whoever asked. When similar requests keep coming up, it offers to create a dedicated assistant for them.
+- **Work goes to the right assistant.** Assistants hand requests that belong to another assistant over to it and track them with a delegation card. When similar requests keep coming up, it offers to create a dedicated assistant for them.
 - **Schedules wake an assistant only when something changed.** A schedule can carry a check script that runs first; the assistant takes over only when the script finds something new.
-- **Finished work becomes a skill.** When an approach is worth keeping, whoever did the work writes it up as a skill: the assistant for what it did itself, or the job when the assistant asks it to review. Assistants and later jobs use it next time, and every change is kept as a new version.
+- **Finished work becomes a skill.** When an approach is worth keeping, whoever did the work writes it up as a skill: the assistant for what it did itself, or the job when the assistant asks it to review. Later jobs use it, and every change is kept as a new version.
+- **The assistant comes to you when it should.** During the day Hob collects the things worth your attention from every assistant and hands them to the main assistant, which decides whether to bring them to you. Something you mentioned that will have a follow-up later, the assistant notes and comes back to on its own.
 
 ## Cards in the chat
 
-Assistants and plugins can send structured cards right inside a conversation—tables, columns, collapsible details, toggles and forms—so you don't have to copy things back and forth. When an assistant needs your input, it uses a card too, combining multiple-choice questions and fill-in fields (text, numbers, dates and times) so you can answer everything in one go.
+Assistants and plugins can send structured cards right inside a conversation—tables, collapsible details, toggles and forms—so you don't have to copy things back and forth. When an assistant needs your input, it uses a card too, combining multiple-choice questions and fill-in fields so you can answer everything in one go.
 
-![Interactive cards in a conversation: a Cloudflare DNS table with collapsible details, and a question card combining choices and fill-in fields](docs/screenshots/en/cards.png)
+![Answering a question card in the chat: choose, fill in, submit, and the assistant replies](docs/screenshots/en/cards.webp)
 
 ## A team of assistants
 
@@ -41,6 +42,24 @@ Put several assistants in a group and they work as a team: the group owner takes
 For a larger piece of work, the group owner opens a topic and the team works through it there. When something takes several steps, the assistant keeps a to-do list: each item is just what to do and where it stands, and the assistant updates it as it starts and finishes items, so you can see the progress above the input box and on the job card. Whether to keep a list, and how to split it, is the assistant's judgement. New installations come with an agile team group with product, architecture, development, testing and release members, and a Hacker assistant for security research and reverse engineering, pinned next to Hob.
 
 ![A group topic: to-do progress and the members' job cards](docs/screenshots/en/chat.png)
+
+## Apps
+
+When you want something that stays up, like a small dashboard or a tool page, the assistant starts it as an app: a program Hob keeps running and restarts if it crashes, shown as a card in the conversation that created it. By default only you can open it; you can also share it with people who have its access key, or with anyone. The app page shows visits and visitors and lets you choose whether it starts with Hob.
+
+![The app card in the chat, then the app page with its visit data, switching who can open it to the access key and copying the link](docs/screenshots/en/apps.webp)
+
+## Cloud desktop
+
+Optional. Each assistant gets its own browser; a site you sign in to in one is signed in for all of them. The side panel shows the assistant's screen live while it works, and you can watch or take over: the panel expands in place, you click and type on the page yourself, then hand it back. Logins are filled by Hob itself after you approve, so passwords never pass through the assistant.
+
+![The assistant's browser moves in the side panel; Take over expands the panel in place, the user clicks and types on the page, then hands it back](docs/screenshots/en/desktop.webp)
+
+## Avatars
+
+Every assistant has a pixel avatar. You can switch the whole set to another style in one go, or describe a world in one sentence and have Hob design a set of its own for your assistants, then share it as a plugin.
+
+![Avatars: the home screen with the whole set in a pixel style, and a set designed from one sentence](docs/screenshots/en/avatars.png)
 
 ## On a phone
 
@@ -61,10 +80,9 @@ Install tool plugins from the marketplace—starting with GitHub, Cloudflare, Gm
 - **Web search**: OpenAI Responses API, SearXNG, Exa, Tavily, Brave, Serper, Jina, Firecrawl, Perplexity, You.com and Ollama.
 - **Memory**: stored locally or in [Lore](https://github.com/FFatTiger/lore).
 - **Pages and images**: assistants can present comparisons and research as pages in the side panel, and generate or edit images through an OpenAI-compatible image API.
-- **Passwords**: a built-in local vault, or Bitwarden. When a site needs a login, Hob checks the address and, once you approve, fills the username and password into the cloud desktop page itself, so the password never passes through the assistant. A site you have not saved yet takes one entry on a card.
-- **Cloud desktop** (optional): a browser for each assistant; a site you sign in to in one is signed in for all of them. You can watch or take over.
+- **Passwords**: a built-in local vault, or Bitwarden. When a site needs a login, Hob checks the address and, once you approve, fills the username and password into the cloud desktop page itself; a new site takes one entry on a card.
 - **Project folders**: give a group, topic or assistant a project folder when you create it. Work there starts in that folder and reads the project's `AGENTS.md`; jobs run in it, or in a subfolder such as a worktree so several can work in parallel.
-- **Favorites, search and export**: favorite a message to keep a result or an address at hand; press ⌘K (Ctrl K) to jump to any assistant, group, topic or job and search every conversation; export a conversation as Markdown; assistants can look up past chats themselves.
+- **Favorites, search and export**: favorite a message, search every conversation, export one as Markdown.
 - **Usage**: requests, tokens and estimated cost by model and by assistant.
 
 ## Quick start
@@ -99,6 +117,12 @@ Hob is a single Node process, and all of its data lives in `HOB_HOME` (`~/.hob` 
 - **Keep it running** with any process manager, for example `pm2 start hob --name hob` (from a source checkout: `npm run build`, then `pm2 start deploy/pm2.config.cjs`). Put a reverse proxy with TLS in front; push notifications and adding to the home screen both need HTTPS. Allow WebSocket upgrades on `/api/events/ws` (and `/api/desktop/vnc` if cloud desktop is enabled); if `/api/events/ws` is not upgraded, live events automatically fall back to SSE.
 - **Docker**: the image is `ghcr.io/ffattiger/hob` (amd64 and arm64) and data lives in the `hob-data` volume; in a source checkout, add `--build` to build the image locally. The port is bound to localhost; for direct LAN access change it to `"30148:30148"` in `compose.yaml`. Jobs and local-command plugin servers run inside the container, which includes git, curl, python3, ripgrep, fd, node and npx. To let jobs work on projects on the host, create `workspace/` (the container runs as uid 1000) and uncomment the `./workspace:/workspace` mount.
 - **Cloud desktop**: `docker compose --profile desktop up -d` starts Hob and the desktop together with the token already wired up. For a separate deployment, reverse-proxy settings and resource usage, see the [desktop guide](desktop/README.md).
+- **Where apps are served**: apps are programs the assistant keeps running, and some of them have web pages. By default they are served on a second port (Hob's port + 1), so page scripts in an app can't act as you in Hob. Choose the mode in `HOB_HOME/system/config.json` (the `HOB_APPS_*` environment variables win over the file) and restart Hob. **Settings → Apps** shows the current mode, the address and whether the browser can reach it. With Docker, publish the app port too: `compose.yaml` already maps `127.0.0.1:30149:30149`.
+  - **Separate port** (default): `"apps": { "port": 30149 }`. Allow that port through your firewall when you connect from other machines.
+  - **Another domain, same port**: `"apps": { "port": false, "url": "https://apps.example.com" }`. Add a DNS record pointing at Hob and let the reverse proxy send that domain to Hob's port with the Host header kept; apps are served under `/<app id>/`.
+  - **Subdomain per app**: `"apps": { "port": false, "url": "https://{app}.apps.example.com" }`. Needs wildcard DNS (`*.apps.example.com`) and a wildcard certificate, which can only be issued with DNS validation (Caddy needs a build with a DNS module, or let Cloudflare manage certificates). Cloudflare's free certificate covers only `*.example.com`, not `*.apps.example.com`, so `https://{app}-apps.example.com` works too. Keep the Host header: Hob picks the app from it.
+  - **Same origin**: `"apps": { "sameOrigin": true }`. Nothing else to set up, but app pages share Hob's origin, so a script in an app page can use Hob as you. Only for apps you alone use that don't show content from elsewhere.
+  - Upgrading from an older compose file: without the `30149` mapping, apps open on an address the browser can't reach. The app card and Settings → Apps say so; add the line.
 - **Claude subscription**: for npm or source installs, install Claude Code, run `claude auth login`, then enable Claude subscription under **Settings → Providers**. Usage counts against your subscription quota; Hob does not read or store Claude credentials, and Claude Code keeps its own session records in `~/.claude/projects/`. Docker images don't support this.
 - **Backups and upgrades**: back up `HOB_HOME` to keep everything. Upgrading from a version before 1.5 migrates the data directory automatically and keeps a full backup; see the [1.5.0 release notes](https://github.com/FFatTiger/hob/releases/tag/v1.5.0) for details and rollback. With Docker, roll back with `docker compose run --rm hob node bin/hob.mjs layout --restore` after stopping Hob.
 
@@ -130,7 +154,7 @@ npm test
 npm run typecheck
 ```
 
-Add `?mock=1` to the dev URL to run the UI against an in-browser fake backend, with no model or server needed. The screenshots in this README are taken that way by `scripts/readme-screenshots.mjs`.
+Add `?mock=1` to the dev URL to run the UI against an in-browser fake backend, with no model or server needed. The screenshots and animations in this README are taken that way by `scripts/readme-screenshots.mjs` and `scripts/readme-animations.mjs`.
 
 Stack: Node 22 + TypeScript, Hono with WebSocket live events (SSE fallback), Vite + React with hand-written CSS. The agent engine is the [pi](https://github.com/earendil-works/pi) SDK, running in-process. See [docs/architecture.md](docs/architecture.md) for the design, data layout and tool list (in Chinese).
 

@@ -12,6 +12,11 @@ Every recipe:
 
 Not affiliated with NVIDIA or any model maker. Each model keeps its own license.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/recipes-map-dark.png">
+  <img alt="Every recipe by task and model, with its engines and whether it needs one or two Sparks" src="assets/recipes-map-light.png">
+</picture>
+
 ## Quick start
 
 ```bash
@@ -78,6 +83,10 @@ WORKER=spark2 ./run-recipe.sh llm/qwen3.8-flash-next-fp4-vllm-tp2 --stop
 | `hy4-flash-nvfp4-vllm-tp2` | Hy4-flash 220B-A12B (Tencent), NVFP4 experts and FP8 Engram tables ([atakans](https://huggingface.co/atakans/Hy4-flash-NVFP4)), DFly 5, TP=2 with expert parallel | vLLM 77766db (hy4-flash image) + six files | 2 | 36-38 tok/s on JSON, code, rewrites; 17 on stories |
 | `mimo-v2.6-flash-nvfp4-vllm-tp2` | MiMo-V2.6-Flash-RL 309B-A15B (Xiaomi), NVIDIA's NVFP4 build, MTP 3, TP=2 | vLLM nightly f2f9edcac + two files (vllm#70196) | 2 | 38-44 tok/s on JSON, code, rewrites; 28 at 128K |
 | `ling-3.2-air-nvfp4-vllm` | Ling-3.2-air 124B-A5.5B (inclusionAI), primitive-ai's NVFP4 build, MTP 3, KDA linear attention | vLLM nightly f2f9edcac (the MiMo image) | 1 | 44-50 tok/s on JSON, code, rewrites; 26 at 128K |
+| `ernie-5.5-flash-preview-vllm-tp2` | ERNIE-5.5-Flash-Preview 280B-A14B (Baidu), Baidu's FP8 build with MXFP4 experts, DSpark 7, TP=2 with expert parallel. **Patched:** one attention file of Baidu's plugin is changed so it runs on GB10 (see the changelog) | vLLM 5df63a7 + vLLM-ERNIE ba322a5 + one patched file | 2 | 30-45 tok/s on JSON, code, rewrites; 18 without the draft |
+| `minicpm5-15b-a2.5b-dspark-vllm` | MiniCPM5-15B-A2.5B (OpenBMB, MoE, 2.5B active), official BF16 with OpenBMB's DSpark draft (7 tokens) | vLLM nightly 3d7020d | 1 | 87-94 tok/s on code, JSON, rewrites; 43 on stories |
+| `flint-1.1-nvfp4-llamacpp` | Flint 1.1 39.8B-A2.5B (Recursive, coding), ggml-org's NVFP4 GGUF (22.6 GB), always reasons | llama.cpp b12930, built for sm_121 | 1 | 95-96 tok/s on every prompt, no draft |
+| `flint-1.1-q8-llamacpp` | same model, Q8_0 GGUF (42.4 GB) | llama.cpp b12930, built for sm_121 | 1 | 67-69 tok/s |
 
 ### Image (`image/`)
 
@@ -114,6 +123,66 @@ WORKER=spark2 ./run-recipe.sh llm/qwen3.8-flash-next-fp4-vllm-tp2 --stop
 | `loopdvr-seg` | LoopSeg-X (LoopDVR) next to YOLO26x-seg, side by side, one video | NGC PyTorch 26.08, FP16 eager | 1 | 28.8 and 10.5 ms per 1080p frame |
 
 ## CHANGELOG
+
+### 2026-12-03
+
+#### MiniCPM5-15B-A2.5B on one Spark
+
+`llm/minicpm5-15b-a2.5b-dspark-vllm` serves OpenBMB's MiniCPM5-15B-A2.5B (15B MoE, 2.5B active, Apache-2.0) from the
+official BF16 weights with OpenBMB's DSpark draft on a vLLM nightly (`3d7020d`) that has MiniCPM5 support
+(vllm-project/vllm#69127) and its tool parser fix (#69128): the model card's serve command plus tool calling and a
+131K window.
+
+Measured 2026-12-03, one user, thinking off, temperature 0, 300 tokens, best of 3: code 94.2, JSON 87.7, rewrite
+87.3, explain 59.1, story 42.7 tok/s (mean acceptance 2.2-5.3 of 7 drafts); prefill 3,764 / 2,682 / 1,728 tok/s at
+32K / 64K / 128K. GPQA Diamond 54.5% and IFEval 86.0% with thinking off (16K cap, about 600 tokens per answer).
+Clean start with the command below: ready in 108 s with the model in the cache, 42 GiB left free.
+
+```bash
+./run-recipe.sh llm/minicpm5-15b-a2.5b-dspark-vllm --setup
+```
+
+#### Flint 1.1 on one Spark, NVFP4 and Q8_0
+
+`llm/flint-1.1-nvfp4-llamacpp` and `llm/flint-1.1-q8-llamacpp` serve Recursive's Flint 1.1 (39.8B MoE, 2.5B active,
+Apache-2.0) from ggml-org's GGUF files at `1b02bc8` on llama.cpp b12930 (`images/llama-cpp-b12930`, the first image here
+with Flint support, ggml-org/llama.cpp#30928), two slots of 131K, the model card's sampling. The official SGLang kit
+targets B300/H200 (FlashAttention-4's SM100 kernel), so it does not run on GB10 as it is.
+
+Measured 2026-12-02, one user, temperature 0, 300 tokens, best of 3 (Flint 1.1 always reasons): NVFP4 95.2-95.9 tok/s,
+Q8_0 66.6-68.5 tok/s on JSON, code, rewrite, explain and story; prefill 2,536 / 2,247 / 1,828 tok/s (NVFP4) and
+2,060 / 1,872 / 1,587 tok/s (Q8_0) at 32K / 64K / 128K, second turn of a 128K chat 0.34 s and 0.36 s. Clean start on
+2026-12-03 with the commands below: ready in 28 s (NVFP4) and 43 s (Q8_0) with the image cached, `17 * 23` answered 391.
+
+```bash
+./run-recipe.sh llm/flint-1.1-nvfp4-llamacpp --setup
+./run-recipe.sh llm/flint-1.1-q8-llamacpp --setup
+```
+
+### 2026-12-02
+
+#### ERNIE-5.5-Flash-Preview on two Sparks, with a patch
+
+`llm/ernie-5.5-flash-preview-vllm-tp2` serves Baidu's ERNIE-5.5-Flash-Preview (280B total, 14B active, Baidu's FP8
+build with MXFP4 experts) on two Sparks with vLLM and Baidu's vLLM-ERNIE plugin, TP=2 with expert parallel over the
+QSFP link, FP8 KV and the model's DSpark drafter (7 tokens).
+
+**This recipe carries a patch.** The plugin at `ba322a5` does not start on compute capability 12 (GB10, RTX 50, RTX PRO):
+its DSA layers ask for the FLASHMLA_SPARSE backend, which has no sm_12x build. `images/vllm-ernie/attention.py`
+replaces one file of the plugin: the HCA layers use vLLM's `DeepseekV4FlashInferSM120Attention`, and the DSA layers
+use a FlashInfer SM120 sparse MLA impl that passes the per-head attention sink (heads padded to 8 for prefill, sink
+-inf on the pad heads). Everything else is Baidu's plugin as released and the official vLLM image by digest. It is
+my change, not Baidu's; until the plugin supports capability 12, this is how it runs on a Spark.
+
+Measured 2026-11-26, one user, thinking off, temperature 0: JSON 44.6, code 30.4, rewrite 29.7, explain 25.0, story
+17.7 tok/s; 18.3 without the drafter; prefill 1,236 / 1,272 / 1,295 tok/s at 32K / 64K / 128K. GPQA Diamond 81.3%,
+IFEval 90.2% (thinking off, 16K cap). Clean start on 2026-12-02 with the command below: image build and copy 2.5 min
+with the model in the cache, ready 21 min later (kernel autotune), lowest free memory 17 GiB on the head; `17 * 23`
+answered 391. The model is Apache-2.0.
+
+```bash
+WORKER=<second Spark> ./run-recipe.sh llm/ernie-5.5-flash-preview-vllm-tp2 --setup
+```
 
 ### 2026-12-01
 

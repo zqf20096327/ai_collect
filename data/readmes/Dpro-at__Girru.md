@@ -2,6 +2,21 @@
 
 # Girru — Agent OS
 
+<img src="docs/images/readme/team-work.gif" alt="Girru agents working together around a shared table, coordinating tasks and returning results." width="600">
+
+<h3><a href="SCREENSHOTS.md">📷 See Girru in screenshots →</a></h3>
+
+<p>
+  <a href="https://girru.dev/"><img src="docs/images/readme/os-apple.svg" alt="" height="28">&nbsp; macOS</a> &nbsp;&nbsp;
+  <a href="https://girru.dev/"><img src="docs/images/readme/os-windows.svg" alt="" height="28">&nbsp; Windows</a> &nbsp;&nbsp;
+  <a href="https://girru.dev/"><img src="docs/images/readme/os-linux.svg" alt="" height="28">&nbsp; Linux</a> &nbsp;&nbsp;
+</p>
+
+<p>
+  <img src="docs/images/readme/os-android.svg" alt="" height="22"> Android · Coming soon &nbsp;&nbsp;
+  <img src="docs/images/readme/os-apple.svg" alt="" height="22"> iPhone · Coming soon
+</p>
+
 ### 🧭 Talk to one. Get a whole company.
 
 **🤖 Your AI agents. One team. Unified memory.**
@@ -35,49 +50,72 @@ An open-source operating system for AI agents—bringing your agents, models, to
 
 *Mobile and smartwatch companions are on the roadmap.*
 
-<p>
-  <img src="docs/images/readme/gdpr-dsgvo.png" alt="GDPR / DSGVO — design target, not certification" height="34">
-  <img src="docs/images/readme/eu-ai-act.png" alt="EU AI Act — design target, not certification" height="34">
-</p>
-
-*Privacy and AI governance design targets—not certifications.*
-
 **Formerly known as Agent Player.**
 
 **🏗️ A product of Dpro. Building since May 2025.**
 
-[🌐 Website](https://girru.dev/) · [⬇️ Download](https://github.com/Dpro-at/Girru/releases) · [🧩 Store](https://github.com/Dpro-at/girru-store) · [✅ Features](FEATURES.md) · [📜 Changelog](https://girru.dev/changelog/) · [🤝 Contribute](CONTRIBUTING.md) · [🚀 Invest](#-invest-in-girru) · [💛 Sponsor](https://github.com/sponsors/9mtm)
+[🌐 Website](https://girru.dev/) · [🧩 Store](https://github.com/Dpro-at/girru-store) · [✅ Features](FEATURES.md) · [📜 Changelog](https://girru.dev/changelog/) · [🤝 Contribute](CONTRIBUTING.md) · [💛 Sponsor](https://github.com/sponsors/9mtm)
 
 </div>
 
 ---
 
-## 👋 Why I built Girru
 
-I'm **Mohamed Alarade** — known in the community as **[9MTM](https://github.com/9mtm)** — founder of **[Dpro](https://dpro.at/en/)** and creator of Girru. I have been building it since May 2025, for the community and for professional developers who carry more work than one person can.
+# 🧭 Why I built Girru
 
-I built it for my own work first. At my day job I look after the backend and the security of the servers behind **[these projects](https://alarade.at/projects.html)**. Many of them are very sensitive: some belong to business owners, with complex payment flows and millions of euros moving every year. That is why everything has to be run safely.
+### The problem
 
-I also have my own clients: companies whose backend, servers and security I run — building, monitoring and keeping their systems working. Many of these systems are very sensitive, so commitment and precision are required; there is no room for mistakes. On top of that come two online stores with daily orders, customers and messages. For a long time this took my days and my nights, without a break, and I hired freelancers on outside contracts to keep up.
+My time was split in too many directions.
 
-**Now it is just me and Girru.**
+In the mornings I work full-time as a developer at a tech company. Outside of that I run a small freelance team. We maintain systems for clients on support contracts, and on top of that I run my own online stores and my YouTube channel.
 
-My agents work on several of my computers at the same time. They pass tasks to each other and share one memory across every computer and every agent, and I lead them all by talking to one agent that runs the whole process for me. Every step that matters waits for my approval. Work flows, and in my daily use hallucinations have become rare.
+Most of our time went into debugging: analyzing client issues and fixing them, sometimes with AI tools and sometimes by hand. Even with AI in the mix, nothing was connected. Projects, developers, teams and AI agents all worked in their own silos, with no shared context and no clear rules.
 
-Today I enjoy my time. I follow my work by message from my phone or my watch, and I sit at the computer for an hour or two a day to check that everything runs well. I still keep a few jobs for myself, just to stay busy — Girru could easily take over my daily invoices and send them to the companies too.
+The work kept growing. Every new client, order or project cost more hours, and those hours were split between my job and my own businesses. More output always meant more work, and that doesn't scale.
 
-In the end, Girru became 💸 **my money machine** 💸 — not by magic, but through the work it keeps moving and the follow-up it never forgets. My agents also run an old YouTube channel of mine, and its earnings have doubled, thanks to the productivity and the discipline that came with it.
+### The solution
 
-*This is my own experience, not a promise: your results depend on your work.*
+I built Girru to break that equation, so the output grows while the work shrinks.
 
-**Why didn't I share it sooner?** I did — under its old name, Agent Player. For more than a year and a half I simply didn't care about promoting it. Now I'm sharing it with the community. *(Working across several computers is how I use Girru today; making it a ready-made feature for everyone is on the roadmap.)*
+Girru is an **Agent Operating System**. Instead of one general assistant, **every person gets their own team of agents**. Each agent follows strict rules, works inside a shared context and is focused on specific tasks. Projects, developers, teams and agents finally work in one organized system instead of scattered tools.
+
+Today I manage all of my work from one place:
+
+- **Client maintenance and debugging.** Agents analyze issues in our clients' systems, track down the cause and help fix it, following the rules we set for each project.
+- **Bigger projects.** Once, twice, at most three times a year, I take on a larger project with my team. The whole project runs through Girru: people, tasks and agents in one place.
+- **My two online stores.** Agents answer customer requests around the clock, analyze the stores and their orders, and run ad campaigns.
+- **Social media and content.** Agents create posts and stories for YouTube, Instagram and Facebook, find trending topics and publish them. That brings more views, more visitors and more sales.
+
+I won't promise miracles. The point is that the work keeps moving while your day stays yours.
+
+**And it doesn't cost much.** Reaching this level of output without Girru would have cost me a lot of time and money. Instead I run all of it with Girru plus ChatGPT, Claude and Gemini subscriptions. Depending on the type and size of your work, a single subscription can be enough.
+
+What makes it work is two things combined: **experience**, mine or yours, in working with agents and putting them to use in your daily work, and **the skills the community keeps releasing**. Every new skill makes Girru more capable, so it keeps getting stronger week after week.
+
+To be honest, Girru isn't magic. It isn't perfect, and I don't trust it blindly with everything. But on the everyday use cases I've set it up for, it gets the work done faster, more consistently and with less effort than I could myself.
+
+### Why are there apps in the App Store?
+
+I build them on purpose, inside the same system. Each app is a working example of what Girru can do and how far an agent system can go when it has the right rules and context. Install one, take it apart, and use it as a starting point for your own.
+
+### Built for sensitive work
+
+My background is backend and server security for highly sensitive systems: complex payment flows, with millions of euros moving every year. In that kind of work there is no room for mistakes.
+
+Girru can run fully on **local models** when you need it to, so supported workflows stay on your own machine.
+
+That's why security shaped Girru from day one. Anything that acts on your behalf has to run safely.
+
+### Found a problem? Help us fix it
+
+You may run into small issues here and there. I'm working on the system continuously to improve it. If something breaks, please let me know or [open an issue](https://github.com/Dpro-at/Girru/issues) here on GitHub so I can fix it. And if you fix it yourself and send a pull request, you've earned a big hug from me 🤗
 
 ## 🧠 A memory that works for you
 
 > **Memory is the core of Girru.** Our memory is new, and we improve it every week. Here is where it stands today:
 >
 > - ⚡ **1 million memories searched in 36 ms** on your own computer, with the local model `qwen3-embedding:0.6b` — no cloud search, no server.
-- 💨 **Replies don't wait for memory:** about **20 ms** of memory work before a reply; the first reply after a start drops from 825 ms to 66 ms *(next release)*.
+> - 💨 **Replies don't wait for memory:** about **20 ms** of memory work before a reply; the first reply after a start drops from 825 ms to 66 ms.
 > - 🎯 **96 %** of follow-up questions find the right memory, even without naming the project.
 > - 🔐 **0 leaks** between projects, people and accounts in our tests.
 > - 🕰️ **Always current:** a new fact replaces the old one, and the old one stays in History.
@@ -152,7 +190,7 @@ Supported local workflows can stay on your machine. External providers receive t
 
 **Explain your project once. Keep its knowledge working for your team.**
 
-Memory is the core of Girru. Every agent, chat and coding tool works from the same organised, versioned knowledge — on your computer, within the access you allow. You don't repeat yourself, and you don't keep separate assistants up to date by hand.
+Every agent, chat and coding tool works from the same organised, versioned knowledge — on your computer, within the access you allow. You don't repeat yourself, and you don't keep separate assistants up to date by hand.
 
 > 📖 **[Read MEMORY.md](MEMORY.md) — what makes Girru's memory strong, with every measured number.**
 
@@ -164,9 +202,9 @@ Memory search runs on your own computer with the local search model **`qwen3-emb
 |---|---|
 | 1 million memories | **36 ms** on a Mac (Apple M6) · 90 ms on a Windows PC (was 32.6 s, same results) |
 | 10 million memories | **0.27 s** on the PC |
-| First reply after a start (100,000 memories) | memory work **825 ms → 66 ms** — the index now loads in the background *(next release)* |
+| First reply after a start (100,000 memories) | memory work **825 ms → 66 ms** — the index now loads in the background |
 | Every later reply (100,000 memories) | memory work about **20 ms** |
-| Speed gate in the tests *(main branch)* | the backend tests fail if memory work before a reply passes **250 ms** (first reply) or **100 ms** (later replies) |
+| Speed gate in the tests | the backend tests fail if memory work before a reply passes **250 ms** (first reply) or **100 ms** (later replies) |
 
 ### 🎯 Finds the right memory
 
@@ -184,7 +222,7 @@ Measured on a generated world of ten projects: about 1,280 questions in English,
 
 ### 🕰️ Always current
 
-Both improvements below are in the main branch and arrive in the next release.
+Both improvements below shipped in Girru 1.4.6.
 
 | Measured | Before | Now |
 |---|---|---|
@@ -199,7 +237,7 @@ A newer memory that says something changed ("is now", "switched", "was cancelled
 - 🔍 **Keywords and meaning together.** Hybrid search in English, Arabic (dialects too), German and more. It follows the conversation, so "and where is it hosted?" is searched for the project you are talking about. A knowledge graph links people, projects and topics.
 - 🧑‍⚖️ **Careful, not confident.** It says "no reliable memory" instead of guessing, shows how sure it is, and records which memories each reply used and why.
 - ✅ **Learns with your approval.** Routine facts are saved on their own; important ones wait for you. Contradictions are flagged, every change is versioned, and deleted memories go to a Trash you can restore from.
-- 💻 **One memory for your coding tools.** One project brief reaches Claude Code, Codex, Gemini CLI, Antigravity, Cursor and Copilot together, through `AGENTS.md` and a memory server (MCP). Several tools read the same memory at once; when two edit the same memory from the same version, one is saved and the other is refused with the newer text.
+- 💻 **One memory for your coding tools.** One project brief reaches Claude Code, Codex, Antigravity, Cursor and Copilot together, through `AGENTS.md` and a memory server (MCP). Several tools read the same memory at once; when two edit the same memory from the same version, one is saved and the other is refused with the newer text.
 - 🤝 **Smart handoffs.** Every agent and coding tool leaves the same short note before it stops — **Done**, **Left**, **Next**, **Blockers**, **Files touched** and **Open questions**, plus exact items kept byte for byte with a fingerprint — so whoever comes next continues instead of starting over. If nobody writes one, Girru writes it with the local model.
 - 🌙 **Works while you sleep.** Between 01:00 and 06:00, while the computer is idle and charging, it reads new and changed project files, runs the imports you turned on, writes a summary of each project's day (and week and month), hides any keys it finds and counts duplicates. New facts wait for your approval, nothing is forgotten on its own, and a morning report says what it did. It stops as soon as you use the computer.
 - 🩺 **Checks its own health.** A read-only check every night and a memory doctor that finds duplicates; a fix runs only after you confirm.
@@ -207,9 +245,18 @@ A newer memory that says something changed ("is now", "switched", "was cancelled
 - 🔐 **Private by design.** It stays on your computer. Each agent's read and write access is set by company, department and project. Keys and passwords are hidden before anything is saved, and sensitive facts (health, religion, politics) are never saved by an agent on its own. Mark a place, such as People, to reach only a local model; export or forget everything about one person in one action.
 - 🖥️ **Local models only, if you like.** Each turn fits the local model's real window, and a small local memory helper, used only for search, gets ready by itself.
 
-### 🆕 New in Girru 1.4.6
+### 🆕 New in Girru 1.4.8
 
-Released in Girru 1.4.6:
+- **Tag with @ again.** Type @ in a chat to see your agents, then your departments. Tagging a department sends the message to its head, and the tagged agent answers in the same chat, even in a meeting it was not part of.
+- **Chat, Meeting and Code** sit in the title bar, with Back and Forward; the chat sidebar shows places, projects and meetings on their own.
+- **Meetings that get things done:** decisions and problems become tasks you approve one by one, and you can invite agents into any chat and dismiss them.
+- **Create a project from the chat** with one confirmation card.
+- **Memory questions** show as cards in their chat and in Approvals; **About you** can be cleaned once, with Undo.
+- **Coding apps:** sign in from the chat notice, and the connection test is real.
+- **Setup and sign-up** are quieter, the setup terminal opens in a side panel, and a workspace that cannot be prepared shows a clear page instead of waiting.
+- Security fixes in the build tools and backend libraries.
+
+### New in Girru 1.4.6
 
 - **⌘K finds memories** by meaning, in any language, from anywhere in the app; a project opens straight on its own memories.
 - **A number for every memory.** Each line Girru writes into your project files carries the memory's number, and **Where it appears** lists every file that holds it and whether each copy is current.
@@ -381,7 +428,7 @@ The **[Girru Store](https://github.com/Dpro-at/girru-store)** is where apps, MCP
 | Use case | What we built |
 |---|---|
 | 🛡️ **Server security** | Watch the servers and sites you own — scans, findings and a server overview |
-| 📣 **Marketing** | SEO reports, content and social planning, and social publishing you approve |
+| 📣 **Marketing** | SEO reports and keywords, plus social post drafts *(publishing in development)* |
 | 💻 **Daily engineering** | A code editor, a terminal and a full browser beside your agents |
 | 💬 **Channels** | Your messaging channels, added when you need them |
 | 🎮 **Game and 3D design** | GenVR worlds and game production for your agents *(in development)* |
@@ -473,7 +520,7 @@ Girru is actively developed. Source branches and local previews can contain capa
 |---|---|
 | 👥 **Agent workspace, conversations, tasks, memory, and configuration** | Implemented; actively improved |
 | 🔑 **Supported subscription, API, and local-model connections** | Available; setup varies |
-| 🧠 **Unified memory, source discovery, and automatic imports** | Implemented and measured ([MEMORY.md](MEMORY.md)); newest abilities arrive in the next release |
+| 🧠 **Unified memory, source discovery, and automatic imports** | Implemented and measured ([MEMORY.md](MEMORY.md)) |
 | 🤝 **Meetings and automatic voice turns** | Development implementation; acceptance ongoing |
 | 🏠 **Local coordination and outbound filtering** | Coverage depends on workflow, integration, and release |
 | 🌍 **GenVR creative production and simulation** | In development |
@@ -485,7 +532,7 @@ See the [changelog](https://girru.dev/changelog/) and release notes for the capa
 
 ## 💻 Get Girru
 
-Visit the **[Releases page](https://github.com/Dpro-at/Girru/releases)** for published installers and platform-specific notes.
+Download Girru for macOS, Windows or Linux from **[girru.dev](https://girru.dev/)**. Release notes for each version are on the [Releases page](https://github.com/Dpro-at/Girru/releases).
 
 For setup instructions, see the [installation guide](docs/INSTALLATION.md).
 
@@ -523,7 +570,9 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## 👤 Creator
 
-**Mohamed Alarade** ([9MTM](https://github.com/9mtm)) — Creator & Lead Developer
+**[9MTM](https://github.com/9mtm)** — Creator & Lead Developer
+
+[GitHub: 9mtm](https://github.com/9mtm) · [LinkedIn: 9mtm](https://www.linkedin.com/in/9mtm/) · [X: 9mtm](https://x.com/9__mtm)
 
 **A product of [Dpro](https://dpro.at/en/).**
 
@@ -541,6 +590,6 @@ Third-party components retain their respective licences. See [THIRD_PARTY_LICENS
 
 **One team. Unified memory. Your control.**
 
-[🌐 Website](https://girru.dev/) · [💻 GitHub](https://github.com/Dpro-at/Girru) · [🏢 Dpro](https://dpro.at/en/)
+[🌐 Website](https://girru.dev/) · [💻 GitHub](https://github.com/Dpro-at/Girru) · [🏢 Dpro](https://dpro.at/en/) · [🗂️ My Projects](https://alarade.at/projects.html)
 
 </div>

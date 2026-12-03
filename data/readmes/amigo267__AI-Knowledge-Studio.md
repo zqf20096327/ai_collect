@@ -4,7 +4,7 @@
 
 > 做这个小工具的初衷很纯粹：**我实在受够了为了本地搜个笔记，还得装 Docker、配 Python 环境和折腾复杂的向量数据库了。**
 
-- 🚀 **最新版本下载**：[前往 GitHub Releases 页面](https://github.com/amigo267/AI-Knowledge-Studio/releases)（提供 Windows 安装版、绿色便携版与 SHA-256 校验文件）
+- 🚀 **最新版本下载**：[前往 GitHub Releases 页面](https://github.com/amigo267/AI-Knowledge-Studio/releases)（现已全面支持 **Windows 安装版/绿色便携版** 与 **macOS Apple Silicon `.dmg` / Web 服务绿色版**，附 `SHA256SUMS.txt` 校验文件）
 
 ---
 
@@ -19,7 +19,7 @@
 3. **开源工具太重、门槛太高**：市面上主流开源 RAG 项目（如 Docker + 向量库方案），动辄拉取数 GB 镜像、端口冲突、常驻内存吃掉 4G~8G+，普通轻薄本根本跑不顺畅。
 4. **自己画的架构图成了盲区**：在 Obsidian 或画板里用 Excalidraw 画了大量业务流程图和系统架构图，绝大多数工具只认纯文本，完全看不懂图里的节点和箭头拓扑。
 
-为了彻底解决这些痛点，我写了一款独立的 Windows 原生轻量桌面客户端 —— **约 40MB、免配环境、开箱即用，所有文档与检索计算全部留在你自己的电脑里。**
+为了彻底解决这些痛点，我写了一款独立的 **Windows / macOS 双平台原生轻量桌面客户端** —— **约 40~57MB、免配环境、开箱即用，所有文档与检索计算全部留在你自己的电脑里。**
 
 ---
 
@@ -99,13 +99,23 @@
 前往 **[GitHub Releases 页面](https://github.com/amigo267/AI-Knowledge-Studio/releases)** 获取最新版安装包与校验文件：
 - **Windows 标准安装版**：`AI_Knowledge_Studio_Setup_v1.0.exe`（自动创建桌面快捷方式与卸载入口）
 - **Windows 绿色便携版**：`LocalKnowledgeAI_v1.0_Portable.zip`（解压双击 `LocalKnowledgeAI.exe` 直接运行，免安装无残留）
+- **macOS 桌面安装镜像（Apple Silicon M1/M2/M3/M4）**：`LocalKnowledgeAI-macOS-arm64-v1.1.0.dmg`（拖拽 `LocalKnowledgeAI.app` 到 Applications，内置原生 WKWebView 窗口与 Web 服务启动脚本）
+- **macOS 绿色 Web 服务版（Apple Silicon）**：`LocalKnowledgeAI-macOS-arm64-v1.1.0-WebService.zip`（解压后双击 `启动Web服务版.command` 直接起本地服务并在浏览器打开）
 
-#### 方式 B：国内高速直链下载
-- **安装版**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/AI_Knowledge_Studio_Setup_v1.0.exe
-- **绿色便携版**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI_v1.0_Portable.zip
+> 🍎 **macOS 首次打开提示「已损坏，无法打开」？**  
+> 独立软件暂未购买 Apple 每年 \$99 企业公证证书，macOS Gatekeeper 会默认拦截网络下载的应用。**两种 3 秒放行方式任选其一**：
+> 1. 右键点击包内附带的 **`首次打开防拦截一键修复.command` → 打开**，自动放行并启动；
+> 2. 或打开终端执行一行命令：`xattr -cr /Applications/LocalKnowledgeAI.app` 后正常双击即可。
+
+#### 方式 B：国内高速直链下载（Windows & macOS，阿里云 OSS）
+- **Windows 标准安装版**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/AI_Knowledge_Studio_Setup_v1.0.exe
+- **Windows 绿色便携版**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI_v1.0_Portable.zip
+- **macOS 桌面安装镜像（Apple Silicon M1–M4）**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.0.dmg
+- **macOS 绿色 Web 服务版（Apple Silicon）**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/LocalKnowledgeAI-macOS-arm64-v1.1.0-WebService.zip
+- **全平台校验文件 (`SHA256SUMS.txt`)**：https://soure.oss-cn-hangzhou.aliyuncs.com/soft/knowledge/SHA256SUMS.txt
 
 #### 两步极速开始
-1. 运行安装程序，或解压绿色包后双击 `LocalKnowledgeAI.exe`（内置 15 份多格式开箱演示文档，启动即可直接点首页卡片体验）；
+1. **Windows**：运行安装程序，或解压绿色包双击 `LocalKnowledgeAI.exe`；**macOS**：拖入 Applications 打开 `LocalKnowledgeAI.app`（或运行 `启动Web服务版.command`）；内置 15 份多格式开箱演示文档，启动即可直接点首页卡片体验；
 2. 点击左上角「更换」绑定你自己的笔记或办公文档文件夹，即可开始提问。
 
 ---

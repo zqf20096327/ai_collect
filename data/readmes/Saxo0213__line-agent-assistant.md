@@ -26,7 +26,7 @@
 </tr>
 </table>
 
-v1.0.464 lets the app answer the Agent's permission requests from the asker's permissions (Claude and Codex), adds /權限 multi-select, a localized [System] prefix on app messages, task drift reminders with Jev, and the LINE /ver (/版本) command. Since v1.0.395 the app updates itself: a new version downloads in the background and installs when the app is idle, then the app reopens. Older versions update once with the app's **Check for updates**. See the [v1.0.457 → v1.0.464 release notes](docs/releases/v1.0.464.md) for the changes, and the [v1.0.457 release notes](docs/releases/v1.0.457.md) for the previous version.
+v1.0.479 moves grants, schedules, sessions, chat settings, task triggers, chat folders and the Primary Admin binding to the Agent role, so they stay when you replace the Agent LINE account. It also adds to-do pinning and fixes the system status when a former Agent account exists. Since v1.0.395 the app updates itself: a new version downloads in the background and installs when the app is idle, then the app reopens. Older versions update once with the app's **Check for updates**. See the [v1.0.477 → v1.0.479 release notes](docs/releases/v1.0.479.md) for the changes, and the [v1.0.477 release notes](docs/releases/v1.0.477.md) for the previous version.
 
 ## Installation
 

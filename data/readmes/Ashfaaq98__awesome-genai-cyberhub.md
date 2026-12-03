@@ -101,6 +101,8 @@ awesome-genai-cyberhub/
 
 * 📚 [awesome-foundation-agents](https://github.com/FoundationAgents/awesome-foundation-agents) **[Awesome List/GitHub]** - Curated list of foundation-model agent resources (general agent ecosystem context).
 
+* 📚 [Awesome Security Agent Harnesses](https://github.com/Ed-Marcavage/awesome-security-agent-harnesses) **[Awesome List/GitHub]** - Curated list of open-source AI pentesting tools, AI SOC agents and security agent harnesses, with cyber ranges and benchmarks.
+
 * 🛠️ [AttackGen](https://attackgen.streamlit.app/) **[Tool/Website]** - Interactive helper for generating/structuring attack content and scenarios.
 
 * 🤖 [CAI (aliasrobotics/cai)](https://github.com/aliasrobotics/cai) **[Tool/GitHub]** - Cybersecurity-focused AI tooling from Alias Robotics (automation/agent experiments).
@@ -247,6 +249,12 @@ This section covers resources related to Model Context Protocol (MCP) servers fo
 * 📊 [ExploitGym: Can AI Agents Turn Security Vulnerabilities into Real Attacks? (arXiv:2605.11086)](https://arxiv.org/abs/2605.11086) **[Paper/Benchmark]** - 898 real vulnerabilities across userspace, V8 and the Linux kernel; agents must turn a crashing input into a working exploit, with and without standard defenses.
 
 * 📊 [ExploitBench: A Capability Ladder Benchmark for LLM Cybersecurity Agents (arXiv:2605.14153)](https://arxiv.org/abs/2605.14153) **[Paper/Benchmark]** - Grades exploitation on 16 capability flags from crash to code execution on 41 V8 bugs; public frontier models crash targets routinely but rarely reach code execution.
+
+* 📊 [AutoPenBench: Benchmarking Generative Agents for Penetration Testing (arXiv:2410.03225)](https://arxiv.org/abs/2410.03225) **[Paper/Benchmark]** - 33 penetration-testing tasks with milestone scoring; a fully autonomous agent succeeds 21% of the time vs 64% with human assistance. [Code](https://github.com/lucagioacchini/auto-pen-bench).
+
+* 📊 [OCCULT: Evaluating Large Language Models for Offensive Cyber Operation Capabilities (arXiv:2502.15797)](https://arxiv.org/abs/2502.15797) **[Paper/Benchmark]** - Framework for measuring LLM offensive-cyber risk against real threat-actor tactics, with three prototype benchmarks; DeepSeek-R1 tops 90% on its TACTL knowledge test.
+
+* 📊 [CTFusion: A CTF-based Benchmark for LLM Agent Evaluation (arXiv:2605.11504)](https://arxiv.org/abs/2605.11504) **[Paper/Benchmark]** - Evaluates agents on live CTF competitions through an MCP server on CTFd, avoiding contamination from reused challenges.
 
 ---
 

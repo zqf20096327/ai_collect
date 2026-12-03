@@ -1200,6 +1200,8 @@ of the door's profile, and it is given:
 | `SHADOK_GUEST_KEY` | the conversation: `wa-<number>`, `tg-<id>`, `web-<visitor>` |
 | `SHADOK_GUEST_DOOR` | `whatsapp`, `telegram`, `widget`, or `agent` |
 | `SHADOK_GUEST_DIR` | the conversation's folder (also the working directory) |
+| `SHADOK_GUEST_NAME` | the name the person shows: their WhatsApp or Telegram profile name, or what the site's page passed as `name` for a widget. Empty when the door has none. Chosen by the person (or claimed by the page), never verified |
+| `SHADOK_GUEST_PHONE` | WhatsApp only: the person's number, digits only, when WhatsApp gave it — the conversation key can be an opaque id that carries no number. Empty otherwise |
 | `SHADOK_GROUP_ID` | the group |
 | `SHADOK_SESSION_ID`, `SHADOK_SESSION_KEY`, `SHADOK_PORT` | the agent being prepared: what the scheduler and webhook scripts read |
 
@@ -1471,11 +1473,4 @@ know before opening it up:
     picks what you lost (always confirming with their own passkey). Nobody can
     recover themselves.
     - *lost password* — one admin; you get a link (48 h), choose a new password,
-      then confirm with one of your passkeys, which are all kept;
-    - *lost passkey* — a **second admin approves** from their Security panel; you
-      then get a device code (48 h) to register a new device;
-    - *lost everything* — password and passkeys are wiped **24 hours** later, or
-      as soon as a second admin approves; you, the asker or any admin can cancel
-      it meanwhile.
-    Making or unmaking an admin also needs a second admin's approval. A device
-    code for 
+      then confirm with one of your passkeys, which are all ke

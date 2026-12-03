@@ -4,7 +4,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/korean-tax-mcp)](https://pypi.org/project/korean-tax-mcp/) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-korean--tax--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=korean-tax-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/UpstageAI/korean-tax-mcp/blob/main/LICENSE) [![Built with Upstage Solar Pro 4](https://img.shields.io/badge/Built%20with-Upstage%20Solar%20Pro%204-7A3FF2)](https://www.upstage.ai/) · [English](https://github.com/UpstageAI/korean-tax-mcp/blob/main/README-EN.md)
 
-세법 쟁점을 AI에 물으면 **그 시점에 시행 중이던 조문과 국세청 해석·판례·조세심판원 재결례를 문서번호·링크와 함께** 가져오는 MCP 서버입니다(도구 54개 — 53개는 읽기 전용, `build_tax_memo`만 Word 파일 하나를 저장). 기준일 시행본·부칙·별표, 국세 기본통칙·집행기준, 조세조약 96개국과 제한세율, 거주자 3단계 판정과 국내사업장(PE) 판정, 이전가격, 과세연도별 요건 안내 17개(세액공제·감면·소득 종류별·1세대 1주택·가업상속·부가 면세·명의신탁·조세범)를 다룹니다. 모든 도구는 `lang="en"`으로 영어 결과를 돌려줍니다. 금액 계산과 법정서식은 짝 서버 [korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp)(도구 141개)가 맡습니다.
+세법 쟁점을 AI에 물으면 **그 시점에 시행 중이던 조문과 국세청 해석·판례·조세심판원 재결례를 문서번호·링크와 함께** 가져오는 MCP 서버입니다(도구 57개 — 56개는 읽기 전용, `build_tax_memo`만 Word 파일 하나를 저장). 기준일 시행본·부칙·별표, 국세 기본통칙·집행기준, 조세조약 96개국과 제한세율, 거주자 3단계 판정과 국내사업장(PE) 판정, 이전가격, 과세연도별 요건 안내 17개(세액공제·감면·소득 종류별·1세대 1주택·가업상속·부가 면세·명의신탁·조세범)를 다룹니다. 모든 도구는 `lang="en"`으로 영어 결과를 돌려줍니다. 금액 계산과 법정서식은 짝 서버 [korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp)(도구 141개)가 맡습니다.
 
 ![데모: 사실관계 입력 → 쟁점별 법리(특수관계인·사택 제공 예외·부당행위계산) → 유사 심판례 → 한글(HWPX) 검토서 초안](https://raw.githubusercontent.com/UpstageAI/korean-tax-mcp/main/docs/demo.gif)
 
@@ -84,6 +84,8 @@ flowchart LR
 | "미국 모회사에 주는 특허 사용료, 국내 미등록 특허인데 몇 %를 원천징수하나? 신청서는 언제까지 받아야 하나?" | `royalty_withholding_guide` → `treaty_withholding_rates` |
 | "해외 모회사 차입금 이자, 신청서를 3년 전에 받았는데 제한세율 그대로 써도 되나? 미지급 이자도 지금 떼나?" | `interest_withholding_guide` → `treaty_withholding_rates` |
 | "미국 판매법인에 제품을 공급하는데 정상가격 산출방법은 뭘 먼저 봐야 해? 결정례도" | `transfer_pricing_guide` → `transfer_pricing_cases` |
+
+여러 보기의 근거를 직접 대조하려면 `judge_options`에 `mode="evidence"`, `as_of`(기준일), `statements`(보기 ID와 진술), `references`(보기 ID별 `law_name`·`article` 참조 목록)를 넣으세요. 반환된 원문과 시행일을 읽고, 답변 직전에 `final_checklist`를 따르세요. ‘원문 미확인’이 표시된 근거는 다시 조회하세요.
 
 **링크** — [English README](https://github.com/UpstageAI/korean-tax-mcp/blob/main/README-EN.md) · [사이트](https://upstageai.github.io/korean-tax-mcp/) · [영문 사례(외국 기업·주재원)](https://upstageai.github.io/korean-tax-mcp/use-cases/) · [llms.txt](https://github.com/UpstageAI/korean-tax-mcp/blob/main/llms.txt) · [CHANGELOG](https://github.com/UpstageAI/korean-tax-mcp/blob/main/CHANGELOG.md) · 짝 서버 [korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp)(계산) · [korean-report-hwpx](https://github.com/UpstageAI/korean-report-hwpx)(공문서 HWPX)
 
@@ -168,7 +170,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>도구 전체 (54개)</b></summary>
+<summary><b>도구 전체 (57개)</b></summary>
 
 | 묶음 | 도구 | 하는 일 |
 |---|---|---|
@@ -176,18 +178,19 @@ flowchart LR
 | | `find_article` | 조문 번호를 모를 때 키워드로 찾기 |
 | | `article_history` | 언제 바뀌었는지, 시행 예정 개정 |
 | | `article_addenda` | 부칙 — 개정 조문이 언제·어느 소득분부터 적용되는지(시행일·적용례·경과조치) |
-| 해석·판례 (9) | `search_tax_rulings` | 질의회신·판례·심판례 검색 |
+| 해석·판례 (10) | `search_tax_rulings` | 질의회신·판례·심판례 검색 |
 | | `search_rulings_by_issue` | 쟁점이 여러 개인 질문을 쟁점별로 나눠 검색, 쟁점마다 정확도순 + 최근 문서 |
 | | `get_tax_ruling` | 문서 본문 전문 |
 | | `search_tribunal_decisions` | 조세심판원 재결례(특별행정심판재결례) 검색 — 국세·지방세, 사건번호('2023서9158')로도 |
 | | `get_tribunal_decision` | 조세심판원 재결례 1건 본문 |
+| | `tax_appeal_path` | 국세 불복 경로와 행정소송 전치, 지방세 이의신청 접수처와 기한 안내 |
 | | `rulings_by_article` | 특정 조문을 인용한 해석·판례 |
 | | `basic_rules` | 국세 기본통칙 전문 |
 | | `execution_standards` | 세법집행기준 항목·쪽·링크 |
 | | `casebook_search` | 2025 세법해석 사례집(96건) |
 | 그 해 기준 (2) | `research_issue` | 세목별 기준일의 조문·통칙·해석 묶음, 현행 대비 변경 |
 | | `timing_rules` | 시기 규칙표 — 납세의무 성립·손익 귀속·소득별 수입시기·부가 공급시기 |
-| 요건 안내 (16) | `rnd_credit_requirements_guide` | 연구·인력개발비 세액공제 요건 안내 — 과세연도별 요건(전담부서등, 인건비 대상자, 주주인 임원 제외, 출연금 제외, 빼는 활동, 증거서류)과 직원·비용·위탁처별 판정(조특령 별표 6, 조특칙 제7조, 2016~2026) |
+| 요건 안내·판정 (17) | `rnd_credit_requirements_guide` | 연구·인력개발비 세액공제 요건 안내 — 과세연도별 요건(전담부서등, 인건비 대상자, 주주인 임원 제외, 출연금 제외, 빼는 활동, 증거서류)과 직원·비용·위탁처별 판정(조특령 별표 6, 조특칙 제7조, 2016~2026) |
 | | `employment_credit_requirements_guide` | 고용 세액공제 요건 안내 — 고용증대·통합고용의 과세연도별 요건(업종, 상시근로자·청년등 범위, 인원 계산, 사후관리, 창업감면과의 관계, 이월공제)과 직원별 판정(조특법 제29조의7·제29조의8, 조특령 제26조의7·제26조의8·제23조, 2018~2026) |
 | | `sme_tax_incentives_guide` | 중소기업 조세지원 안내 — 창업중소기업 세액감면·창업벤처·특별세액감면·결손금 소급공제의 적용 여부, 감면율, 근거 조문(창업일·지역·업종 기준) |
 | | `interest_income_guide` | 이자소득 요건 안내 — 지급일별 이자소득 범위, 비영업대금·대금업 구분, 저축성보험 비과세 요건, 분리과세·2천만원 기준, 원천징수세율(비실명 38→45%, 온라인투자연계 14% 2020~) (2016~2026) |
@@ -203,17 +206,19 @@ flowchart LR
 | | `nominee_trust_guide` | 명의신탁재산 증여의제(상증법 제45조의2) 안내 — 대상 재산, 조세회피목적 추정·반증, 명의개서 해태, 증여시기·평가기준일, 납세의무자(2019.1.1. 이후 실제소유자·명의자 물적납세의무, 2018 이전 취득 해태분 종전), 합산배제, 제척기간, 반복 과세 제한 판례, 법인 연계, 토지·건물은 부동산실명법 안내(2016.1.1. 이후 의제분) |
 | | `tax_crime_guide` | 조세범 처벌법 요건 안내 — 행위일의 시행본으로 적용 조문, 구성요건, 법정형, 금액 기준(제3조제1항 단서, 특정범죄 가중처벌 제8조·제8조의2, 해외금융계좌 50억원), 고발·공소시효·양벌규정(2016.1.1. 이후 행위) |
 | | `tax_crime_procedure_guide` | 조세범칙조사 절차 안내 — 대상 선정(의무 기준), 조세범칙조사심의위원회, 조사, 통고처분·고발·무혐의의 결정 주체와 근거, 즉시 고발·불이행 고발, 통고 기한, 공소시효 중단·정지(2016.1.1. 이후, 날짜별 시행본) |
-| 이전가격 (5) | `transfer_pricing_guide` | 정상가격 산출방법 안내 — 국외특수관계인 거래의 적용 규정(국조법·법인세법 제52조), 산출방법·선택 기준·거래 유형별 특칙, 비교대상 선정 기준(거래의 독립성·사분위 통칙, 특수관계 매출·매입 비중 신호(50% 사람 확인·상증법 참고선, 자동 제외 없음), 기준값의 성격·출처와 계산 MCP로 넘길 값) |
+| | `tax_audit_procedure_check` | 국세기본법 세무조사 절차 판정 — 중복조사, 사전통지, 연기신청, 조사기간·연장, 범위확대, 결과통지의 요건과 기준일 원문 |
+| 이전가격 (6) | `transfer_pricing_guide` | 정상가격 산출방법 안내 — 국외특수관계인 거래의 적용 규정(국조법·법인세법 제52조), 산출방법·선택 기준·거래 유형별 특칙, 비교대상 선정 기준(거래의 독립성·사분위 통칙, 특수관계 매출·매입 비중 신호(50% 사람 확인·상증법 참고선, 자동 제외 없음), 기준값의 성격·출처와 계산 MCP로 넘길 값) |
 | | `transfer_pricing_far` | 기능·자산·위험 분석 — 위험 부담자 결정(시행규칙 제10조), 분석대상 당사자 후보, 산출방법 적합성·이익 지표(제6조) |
 | | `transfer_pricing_report` | 정상가격 검토 보고서 뼈대 — 개별기업보고서(국조칙 별지 제13호) 목차 24개 항목별 작성방법·준비 자료·근거·OECD 지침 문단·결정례 |
 | | `transfer_pricing_cases` | 이전가격 쟁점별 결정례 — 납세자 승·과세관청 승·일부 사례를 쟁점 10개별로 나란히(비교대상 선정·독립성 포함), 보고서에 반영할 점 |
 | | `tp_comparability_review` | 비교대상 후보 기능 유사성 AI 권고 — 판례 신호(품목·거래단계·마케팅·연구개발·특수관계 비중·규모·재고)별 판정·근거 원문 문장·확신도·판례, 근거 문장이 원문에 없으면 불명으로 낮춤, 포함·사람 확인·제외 후보 권고(Solar 또는 사용자 AI) |
 | | `oecd_tp_guidelines` | OECD 이전가격지침 2022 문단 조회·검색·국조법령 대응표(본문 1,391개 문단, 영문 원문) |
-| 대조·판정 (5) | `verify_citations` | 초안 속 문서번호·조문이 실제로 있는지 |
+| 대조·판정 (6) | `verify_citations` | 초안 속 문서번호·조문이 실제로 있는지 |
 | | `verify_statement` | 한 문장을 원문과 글자 대조 |
-| | `judge_options` | 보기 여러 개를 조문과 한 번에 대조 |
+| | `judge_options` | `check_options=True`로 보기별 원문·정오 대조, `selected_answer`로 최종 답 검증 |
 | | `compare_outcomes` | 같은 쟁점의 납세자 승·패 결정 나란히 |
 | | `compare_with_case` | 우리 사실관계와 해석·판례 비교(지지·반대·구별) |
+| | `correction_claim_deadline` | 국세의 통상·후발적 경정청구 사유와 청구기한 판정 |
 | 세무 메모 (2) | `tax_memo_guide` | 세무 메모·의견서의 따지는 순서(요약 3개 → 쟁점 → 결론 → 사실관계와 전제 → 검토: 구분·과세 여부·세율·조약·절차·관련 세목 → 계산 → 위험 → 다음 단계 → 각주), 구조 스키마, 모양을 보이는 예시(국·영문, 지어낸 사례) |
 | | `build_tax_memo` | 구조를 그 순서에 대어 점검(규칙 48개: 요약 3개·쟁점별 근거 규정/적용/결론·인용, 금액과 계산 표 대조, 합계 검산, 각주 일치, 선택 블록 — 결론 아래 숫자 표·기존 처리 검토 결과·조치 목록 표·한계 등, 엑셀을 함께 내면(`head.workings`) 그 금액을 계산 도구와 대조한 결과(`workings_check` — [korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp)의 `verify_workbook`(직접 짠 통합 문서 대조)·`export_workbook`(법정서식))가 적혀 있는지와 대조하지 않은 금액이 한계 절에 있는지, 목표 쪽수(`target_pages`, 기본 5쪽)를 넘으면 가장 긴 블록을 짚음)하고 실제 각주가 달린 Word(.docx)로 저장 — 오류면 파일 없음, 경고는 고쳐 다시 만듦 |
 | 조약·거주자·국내사업장 (7) | `tax_treaty` | 조세조약 96개국 조문(국·영문) |

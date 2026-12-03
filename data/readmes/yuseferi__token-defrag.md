@@ -5,8 +5,7 @@
 **Send less repeated context from Claude Code and OpenCode.**<br>
 TokenDefrag shortens noisy tool output, keeps diagnostics, and can summarize older turns in Claude Code.
 
-**Up to 26% estimated saving on long sessions** (the author's own 30 days) · **28.4% fewer prompt tokens** in a hosted
-OpenCode test · **42.8%** on the synthetic benchmark. [Results by source](#results)
+**The Claude Code proxy runs on your machine.** Requests go to your configured provider or gateway, not to a TokenDefrag server. TokenDefrag forwards credentials unchanged and doesn't log or store them. [What stays local](docs/privacy.md)
 
 [![CI](https://github.com/yuseferi/token-defrag/actions/workflows/ci.yml/badge.svg)](https://github.com/yuseferi/token-defrag/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/yuseferi/token-defrag?color=69e5bd)](https://github.com/yuseferi/token-defrag/releases)
@@ -15,11 +14,17 @@ OpenCode test · **42.8%** on the synthetic benchmark. [Results by source](#resu
 
 **Claude Code:** summaries and tool-output rewrites · **OpenCode:** tool-output rewrites · opt-in live mode · no telemetry
 
-[Install](#quick-start) · [Save in Claude Code](#save-tokens-in-claude-code) · [Save in OpenCode](#reduce-token-cost-in-opencode) · [Benchmarks](#benchmarks)
+[Install](#quick-start) · [Save in Claude Code](#save-tokens-in-claude-code) · [Save in OpenCode](#reduce-token-cost-in-opencode) · [Results](#results)
 
 </div>
 
 ---
+
+<div align="center">
+<img src="docs/assets/demo.gif" alt="Claude Code and OpenCode live sessions followed by TokenDefrag stats for condensed tool output" width="760">
+<br>
+<sub>Watch live mode shorten noisy build output and report the rewrites in <code>tokendefrag stats</code>. This demo uses a <a href="docs/eval.md#offline-results">scripted Claude Code eval</a> and an OpenCode session against a local mock model.</sub>
+</div>
 
 ## Quick start
 
@@ -52,6 +57,22 @@ difference is an estimate rather than a measured reduction in your bill.
 Use `tokendefrag live on` to enable rewriting for future `tokendefrag claude` launches.
 `tokendefrag live off` restores the shadow default; `tokendefrag off` also bypasses live mode
 in running sessions. Claude Code running through Bedrock or Vertex bypasses the proxy.
+
+### Try shadow or live mode in Pi
+
+Use Pi 1.7.0 and a TokenDefrag build that includes the experimental Pi launcher:
+
+```sh
+tokendefrag pi --shadow
+tokendefrag pi --live
+tokendefrag stats --since 1d
+```
+
+Shadow leaves requests unchanged and reports local estimates. Live is opt-in
+and currently only rewrites supported plain-text tool results with Pi's
+Anthropic provider. It can store original tool output locally for recovery.
+Launch plain `pi` to opt out. See the [Pi extension guide](plugins/pi/README.md)
+for version requirements and what the estimates cover.
 
 ### Reduce token cost in OpenCode
 
@@ -89,8 +110,8 @@ tokendefrag estimate --agent pi --since 30d         # ~/.pi/agent
 
 Use `--codex-home` or `--pi-dir` if your sessions live elsewhere, or plain `tokendefrag estimate` to
 cover every agent it finds. The report is read-only and numeric. Models without a known price are
-counted as unpriced and left out of the dollar totals. Live rewriting and shadow mode are for Claude
-Code and OpenCode only; for Codex and Pi this is an estimate of where the spend goes.
+counted as unpriced and left out of the dollar totals. Codex support is estimate-only. For Pi runtime
+support, see [Try shadow or live mode in Pi](#try-shadow-or-live-mode-in-pi).
 
 ## Results
 
@@ -133,12 +154,6 @@ cost** overall, from 0.9% on quick fixes to 62.3% on API-heavy workloads. In the
 **37.3% fewer prompt tokens** with every task still passing. These use generated workloads that are
 rich in long sessions and noisy output, plus simulated prices. They check the mechanism and compare
 designs; the real-session table above is the better guide to what you will see.
-
-<div align="center">
-<img src="docs/assets/demo.gif" alt="Claude Code and OpenCode live-mode setup and stats for condensed tool output" width="760">
-<br>
-<sub>Actual stats from the Claude Code proxy's <a href="docs/eval.md#offline-results">scripted noisy-build eval</a> and an OpenCode session against a local mock model.</sub>
-</div>
 
 ## The problem
 
@@ -276,7 +291,7 @@ provider-reported usage for each run. The full method is in
 | Shows where your spend went | Yes | No | Yes |
 | Models cache-aware savings | Yes | No | No |
 | Measures live without changing requests | Yes, shadow mode | No | No |
-| Rewrites live requests to reduce tokens | Opt-in in both clients | Shrinks shell output before it reaches the agent | No |
+| Rewrites live requests to reduce tokens | Opt-in; support varies by harness | Shrinks shell output before it reaches the agent | No |
 | Reproducible, free benchmark | Synthetic corpus and mock eval | No | n/a |
 
 ## Private by design
@@ -303,6 +318,7 @@ or `task build` from the checkout.
 |---|---|
 | `tokendefrag estimate` | Replay past sessions offline and estimate the saving |
 | `tokendefrag claude [--live\|--shadow] [args...]` | Run Claude Code through the local proxy (shadow unless live is on); the exit code passes through |
+| `tokendefrag pi [--live\|--shadow] [args...]` | Run Pi with the bundled extension for this session; defaults to shadow |
 | `tokendefrag live on \| off` | Enable rewriting for Claude Code and the OpenCode plugin, or return to shadow |
 | `tokendefrag opencode install \| uninstall` | Add, update, or remove the OpenCode V2 plugin |
 | `tokendefrag stats [--since 7d] [--json]` | Shadow estimates and live rewrite counts, usage-based costs, and estimated savings |
@@ -369,7 +385,7 @@ OpenCode.
 
 ```sh
 task check        # vet, gofmt, race-enabled tests, build
-task test-plugin  # OpenCode plugin tests (needs bun)
+task test-plugin  # OpenCode and Pi extension tests (needs bun)
 task bench        # regenerate docs/benchmarks.md
 ```
 

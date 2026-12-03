@@ -49,16 +49,25 @@ Ask in plain language; Hermes calls the right tool and answers from your own dat
 | See the money picture | "what is my net worth?" | `get_net_worth` |
 | Move a big goal forward | "start a project: launch the website" | `add_project` |
 | Stop forgetting follow-ups | "I am waiting for a quote from the plumber" | `add_waiting` |
+| Think before buying | "put the camera on my waiting list" | `add_wish` |
+| Find where you put it | "where is my passport?" | `find_item` |
+| Track what you lent | "I lent Sam the drill, due back Friday" | `lend_item` |
+| Write to future you | "seal a letter for one year from now" | `add_time_capsule` |
+| Judge a subscription | "is my gym worth it?" | `get_subscription_value` |
+| Remember what went well | "log a win: I shipped the login page" | `log_win` |
+| See what drains you | "what gives me energy and what takes it?" | `get_energy_audit` |
+| Decide what to do now | "I have 30 minutes and I'm tired, what should I do?" | `suggest_next_task` |
+| Clear out old tasks | "which tasks have gone stale?" | `get_stale_tasks` |
 | Undo a mistake | "put the rent task back" | `restore_deleted` |
 | Understand yourself | "what affects my sleep?" | `get_correlations` |
 
-All 320 tools are listed in the [tool reference](docs/TOOLS.md).
+All 345 tools are listed in the [tool reference](docs/TOOLS.md).
 
 ## Contents
 
 - **Start here:** [What it does](#what-it-does) · [Architecture](#architecture) · [Quick start](#quick-start) · [Chat mode](#chat-mode)
 - **Your data:** [Encryption](#encryption-at-rest-optional) · [Automatic backups](#automatic-backups) · [Restore](#restore) · [Health check](#health-check-doctor) · [Data export](#data-export)
-- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
+- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
 - **Insights:** [Pattern detection](#pattern-detection) · [Life review](#life-review---the-flagship-retrospective-report) · [Dashboard](#dashboard)
 - **Connect:** [Telegram](#telegram-bot) · [Discord](#discord-bot) · [Slack](#slack-bot) · [Local REST API](#local-rest-api) · [Plugins](#plugin-system-add-your-own-tools-no-fork-required)
 - **Project:** [Project structure](#project-structure) · [What's new](#whats-new) · [Running tests](#running-tests)
@@ -624,6 +633,36 @@ recently deleted list.
   when one is short or over.
 - **Estimate accuracy**: how long finished tasks really took (from focus sessions with the same
   task name) against their estimate. With three such tasks the workload forecast scales by it.
+
+## Waiting List, Belongings, Time Capsules & Wins
+
+```
+"put a camera for 500 on my waiting list"        "I skipped the camera"
+"the passport is in the blue folder"             "where is my passport?"
+"I lent Sam the drill, due back Friday"          "who has my things?"
+"write me a letter to open in a year"            "is my gym worth it?"     "which tasks have gone stale?"
+"log a win: the demo went well"                  "the team meeting drained me"
+"I have 30 minutes and low energy, what now?"
+```
+
+- **Buy waiting list**: each item waits 14 days unless you say otherwise. When the wait is over it
+  shows in the agenda, nudges and week ahead. `decide_wish` with `bought` logs the expense
+  (`log_expense=false` if you already did); `skipped` counts toward the money not spent.
+- **Where things are**: saving an exact name again moves the thing and remembers up to 10 earlier
+  places or loans. A partial name never overwrites another thing. Loans past their date are nudged.
+- **Time capsules**: sealed until the opening date, up to 50 years away. Tool output shows only the
+  title and dates before then. This is a courtesy, not encryption: `capsules.json`, backups and
+  exports contain the text, so turn on [encryption](#encryption-at-rest-optional) to protect the file.
+- **Subscription value**: log the days you use a service. After four weeks of tracking you see the
+  cost per day of use, or that it went unused. A subscription with no logged use is never judged.
+- **Stale tasks**: undated tasks added long ago and tasks long overdue. Repeating tasks are left out.
+- **Wins journal**: one line per win, tagged and dated. `get_wins` with `days=365` is a ready brag
+  document for a review; the weekly review lists the week's wins.
+- **Energy audit**: rate activities from -2 to +2 as they happen. Only activities rated twice or
+  more are ranked, and the audit suggests following the worst drainer with the best charger.
+- **What to do now**: today's priorities first, then overdue, due soon and high priority work that
+  fits the minutes you give (30 minutes assumed without an estimate). Low energy favours short tasks,
+  high energy the big ones. Nothing is changed.
 
 ## Project Structure
 
@@ -2143,75 +2182,4 @@ now has a short id (shown when you log it), and three tools manage them:
 ```
 "show my expenses from the last week"           -> list_expenses
 "that lunch was 14.50, not 41.50"               -> update_expense
-"delete the duplicate coffee"                   -> delete_expense
-```
-
-`update_expense` can change the amount, category, note or date; invalid
-values change nothing. Updates and deletes also fix the matching memory
-journal entry, so the life score and "on this day" agree with the spending
-data. Expenses saved by older versions get an id the first time you list
-them.
-
-## Spending, Social & Substance Tracking
-
-```
-"spent 12 on lunch"
-"hung out with my best friend for an hour, really good talk"
-"had 2 cups of coffee this morning"
-```
-
-Three more trackers alongside nutrition/sleep/fitness/mental, added
-because a "life OS" that only tracks the body misses a lot of what
-actually moves the needle day to day:
-
-- **Spending** - logs expenses by category, and (like every other
-  metric) feeds the correlation engine, so "do I spend more on stressed
-  days?" is an answerable question, not a guess.
-- **Social connection** - time spent with other people and how
-  connecting/fulfilling it felt (1-10) - loneliness and social
-  wellbeing are as real a signal as sleep or stress, just rarely
-  tracked anywhere.
-- **Substances** - caffeine, alcohol, or anything else worth watching,
-  with amount and unit left free-form. Caffeine specifically feeds the
-  correlation engine (e.g. against sleep quality); other substances are
-  logged and summarized even if not yet wired into correlations.
-
-Ask for a summary anytime: "how's my spending been this month?",
-"how much have I been socializing lately?", "how much caffeine have I
-had this week?".
-
-## Life Score & Achievements
-
-```
-"what's my life score today?"
-"show me my achievements"
-```
-
-**Life Score** blends whatever you've logged that day - mood, sleep,
-hydration, stress (inverted), energy, focus - into a single 0-100
-number with a plain-language label (Thriving / Doing well / Steady /
-Rough day / Tough day). Not a medical measure, just a transparent,
-at-a-glance way to answer "how am I doing overall" without mentally
-combining five numbers yourself - `demo/life_score.py`'s `components`
-field always shows exactly which metrics fed the score, so it's never
-a black box, and a day with only one thing logged still scores fairly
-(missing metrics are excluded, not treated as zero).
-
-**Achievements** (`demo/achievements.py`) are streak and milestone
-badges - a 7/30/100-day streak on any habit, a 7/30/100-day *overall*
-logging streak, and count-based badges ("first workout logged", "50
-mood check-ins"). Entirely read-only and recomputed fresh every time -
-there's no separate achievements database to drift out of sync with
-your actual logs, so editing or deleting an entry updates progress
-immediately.
-
-## Wrapped - a shareable summary card
-
-```bash
-hermes-life-os-wrapped                              # last 30 days -> hermes-wrapped.png
-hermes-life-os-wrapped --days 365 --out my-year.png --title "My 2026"
-hermes-life-os-wrapped --days 7                      # a "your week" card
-```
-
-A single shareable PNG card - your average Life Score, entries logged,
-days active, average mood/sleep, your best d
+"delete the duplicate coffee"                   -> de

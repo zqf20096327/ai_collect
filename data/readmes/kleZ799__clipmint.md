@@ -48,11 +48,15 @@ browser rather than in a window of its own.
 [![Released](https://img.shields.io/github/release-date/kleZ799/clipmint?style=flat-square&label=released&color=555)](https://github.com/kleZ799/clipmint/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/kleZ799/clipmint/total?style=flat-square&label=downloads&color=555)](https://github.com/kleZ799/clipmint/releases)
 
-**Built by [Parth Bhadana](https://github.com/kleZ799)**
-&nbsp;·&nbsp; [Website](https://klez799.github.io/clipmint/)
-&nbsp;·&nbsp; [YouTube](https://www.youtube.com/@ParthBhadana799)
-&nbsp;·&nbsp; [GitHub](https://github.com/kleZ799)
-&nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/parth-bhadana-530014202/)
+**Built by [Parth Bhadana](https://github.com/kleZ799).** I post builds, streams and
+what's coming next. If ClipMint saved you an evening, follow along:
+
+[![Subscribe on YouTube](https://img.shields.io/badge/Subscribe-@ParthBhadana799-ff0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@ParthBhadana799?sub_confirmation=1)
+[![Follow on GitHub](https://img.shields.io/github/followers/kleZ799?style=for-the-badge&logo=github&label=Follow&color=24292f)](https://github.com/kleZ799)
+[![Connect on LinkedIn](https://img.shields.io/badge/Connect-LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/parth-bhadana-530014202/)
+[![Star ClipMint](https://img.shields.io/github/stars/kleZ799/clipmint?style=for-the-badge&logo=github&label=Star&color=f5c518)](https://github.com/kleZ799/clipmint)
+
+[Website](https://klez799.github.io/clipmint/)
 &nbsp;·&nbsp; [Discord](https://discord.gg/jnMrGbBz3m)
 &nbsp;·&nbsp; [Feedback](#feedback)
 &nbsp;·&nbsp; [Buy me a coffee](https://buymeacoffee.com/parthbhadana)
@@ -83,13 +87,14 @@ the architecture, the hard problems, and the numbers.
 
 | | |
 |---|---|
-| **Finds the moments** | Ranks every moment by the rules for its kind of video, then looks at the best ones the way a stranger scrolling past would |
+| **Finds the moments** | Ranks every moment by the rules for its kind of video, then looks at the best ones the way a stranger scrolling past would. Up to 100 clips a run, or **Auto**: about one for every 4 minutes of video |
 | **Frames them** | Webcam over gameplay, a crop that follows your face (or whoever is talking, when two people share the shot), or plain centre crop, at the source's real quality |
-| **Captions them** | Burned in, a few words at a time, the spoken word lit up. Four styles, ten fonts, any colour, top to bottom; fix a misheard word afterwards |
-| **Edits them** | Cuts quiet pauses and "um"s, punches in on emphasis, adds emoji, stock B-roll and your logo if you want. Framed wrong? Drag the frame, or move the captions, yourself |
+| **Captions them** | Burned in, a few words at a time, the spoken word lit up. Four styles, ten fonts, any colour, four sizes, top to bottom, in the language the video is in; fix a misheard word afterwards |
+| **Edits them** | Cuts quiet pauses and "um"s, punches in on emphasis, adds emoji, stock B-roll, music from your own folder, sound effects, a reaction meme from your own library and your logo if you want. Or show it a Short you like and it copies the look |
+| **Fixes them** | Framed wrong? Drag the frame, mark your webcam by hand, move the captions, or rewrite the words on screen, and only that clip renders again |
 | **Explains them** | A score split into Hook, Moment, Look, Energy and Pace, with the reason each clip ranked where it did |
 | **Packages them** | Ranked titles, descriptions and tags for Shorts, captions for Reels and TikTok, all editable |
-| **Posts them** | Straight to your YouTube channel, one clip or a whole run, now or on a schedule. Several channels? Each gets a profile with its own sign-in and logo |
+| **Posts them** | Straight to your YouTube channel, one clip or a whole run, now or on a schedule. TikTok and Instagram in one click, with a reminder at the time you planned. Several channels? Each gets a profile with its own sign-in and logo |
 | **Learns from them** | Reads how each posted clip did, tells you what is working on your channel, and tunes the ranking when the evidence is strong |
 | **Stays on your PC** | Free, no account, no watermark; it runs on your GPU if you have one |
 
@@ -102,6 +107,8 @@ the architecture, the hard problems, and the numbers.
 Type *"webcam at the top, vertical for Shorts, 5 clips"* and the frame updates as
 you type. Want one exact moment instead? Say *"cut 14:45 to 15:30"* and it skips
 the ranking entirely. The chips are shortcuts for phrases it already understands.
+A prompt worth keeping is one click away next time: **Save this prompt** puts it
+under the box, per channel.
 
 ### Streams, vlogs, podcasts, tutorials, sports — it knows which
 
@@ -149,10 +156,22 @@ frames never leave your computer. Settings lists the models you have pulled and
 says which can see frames; one that can (`qwen2.5vl:7b`, `gemma3`) checks each
 clip's opening shot too. Be realistic about it: a model that fits an 8 GB GPU
 picks clips less well than the cloud providers, and a long video takes a while.
+A run you start on Ollama stays on Ollama: it never hands your transcript to a
+cloud key you saved for something else. If Ollama fails, the run stops and
+**Try again** picks it up. If a small model answers "request too large", lower
+the piece size under **Settings → Long videos**.
 
 Got more than one Gemini key? Paste the spares under **Settings → Model**, one
 per line. Each Google project has its own free day, so when one key's runs out
 the run carries on with the next before it ever leaves Gemini.
+
+**Ran out anyway?** A run that stops on a spent quota or a refused key shows a
+box for another key right under **Try again**. Paste any key, from another
+Google project or from Groq, OpenRouter, OpenAI or Anthropic, and press **Add
+it and continue**: the app tells whose it is from how it starts, files it in
+the right place (a spare Gemini key, or that provider's key as a fallback) and
+carries on from where the run stopped. Nothing downloaded, transcribed or
+ranked is done twice.
 
 ### It speaks your language — and hears the right one
 
@@ -168,6 +187,12 @@ run an English interface over a Hindi stream.
 Hindi speech is captioned in Hinglish (*"bhai ye game kya hai"*), the Roman
 script Hindi Shorts are actually read in, not the Devanagari the speech
 recogniser writes.
+
+Captions are written in the language the **whole video** was heard in, not
+re-guessed from each clip's few seconds, so a Spanish stream is not captioned
+in Portuguese because one clip was mostly shouting. Non-English captions also
+get a bigger speech model (large-v3-turbo on an NVIDIA GPU, small on a CPU),
+since the small ones are weakest outside English.
 
 ### It watches the whole VOD so you don't have to
 
@@ -211,6 +236,12 @@ On the CPU, transcription becomes the whole story: that 4-hour stream goes
 from about 26 minutes to about 50, and nearly all of the difference is the
 transcribe stage. If you have an NVIDIA card, the **Processor** box is worth a
 look before you start a long one.
+
+Two things made it quicker since those were measured. A long video's
+transcript is ranked **three pieces at a time** instead of one after another,
+and on a CPU Whisper now weighs one guess per word instead of five: on a
+three-minute test the `small` model went from 68s to 21s on the CPU, with the
+same words. Neither table has been re-measured yet.
 
 Those totals were measured before clips were captioned and edited. That pass
 listens to each finished clip again and encodes it once more, so it adds about
@@ -398,7 +429,8 @@ Each clip's **hook line** goes across the top for its first couple of
 seconds, on a dark box in the same typeface: one short line that tells a
 stranger what they are about to see before the moment arrives. When the clip
 opens on a replay of its loudest moment, the line is on that too, so it is up
-from the very first frame.
+from the very first frame. Don't want it? Untick **Show the hook line over the
+first seconds**, or write *"no hook line"* in the prompt; the captions stay.
 
 Want the title on screen instead? Tick **Keep the clip's title across the top**
 under the edit, or write *"title at the top"* in the prompt, and the clip's
@@ -419,8 +451,35 @@ The same pass does the edit an editor would do next:
   lines that name something you can film, like "I moved to Tokyo". It needs a
   free [Pexels](https://www.pexels.com/api/) key in Settings, and it never
   runs on a stream, where the gameplay is the picture.
+- **Music** (off by default) puts a track from your own **music folder** under
+  each clip, brought to one loudness and pushed down while anyone talks.
+  Low, medium or high. ClipMint ships no music, because nothing it could ship
+  would be safe from a copyright claim; **Open the music folder** and drop in
+  tracks you have the rights to. A clip keeps its track when it is rendered again.
+- **Sound effects** (off by default): a whoosh on each punch-in, a pop on each
+  emoji and a boom on the clip's loudest moment, all made by the app itself.
+  Your own meme sounds go in the **sounds folder** and play when their name is
+  said: `bruh.mp3` on "bruh", `no way.wav` on "no way". A file named `whoosh`,
+  `pop` or `boom` replaces that sound.
+- **Reactions** (off by default): one meme image or sound from your own
+  **reactions folder** on each clip's big moment. The folder has a subfolder per
+  mood (`funny`, `scared`, `hype`, `fail`, `shock`, or any name you like), and
+  each clip gets a file from the mood its words match best, or nothing if none
+  fits. **React** in the player shows what a clip got, and swaps it for any
+  other file or takes it off.
 
-<img src="assets/screenshots/12-edit.png" alt="The Edit box under Render: Comic captions, then the Font row with Luckiest Guy chosen, green picked for the spoken word, Placement set to Middle, pauses cut and punch-ins ticked, emoji and B-roll off, and the logo on" width="880">
+Captions come in four sizes, **Small** to **Huge**, or say *"big captions"*.
+
+**Want it to look like a Short you already like?** Paste its link (or choose
+the file) under **Copy the look of a video you like**. The app watches it: it
+measures how long it is, how often it cuts and how fast it talks, and a model
+that can see reads its caption style, font, colours, place and size, emoji and
+any title on top. All of that lands on the same switches you would flip by
+hand, so you can see and change every part of it. One click adds its length
+to the prompt, and **Save it** keeps the look by name, one click away next
+time.
+
+<img src="assets/screenshots/12-edit.png" alt="The Edit box under Render: a box to paste a link and copy its look at the top, Comic captions, then the Font row with Luckiest Guy chosen, green picked for the spoken word, Placement set to Middle, Size at Medium, pauses cut and punch-ins ticked, emoji and B-roll off, and the logo on" width="880">
 
 **Whisper got a name wrong?** Open the clip and press **Captions**. Type the
 line as it should read and burn it in again. Words you keep stay exactly where
@@ -443,7 +502,7 @@ profiles is the **Main** profile.
 <img src="assets/screenshots/14-logo-and-broll.png" alt="Settings: Your logo with its thumbnail, Upload a logo and Remove and the corner picker, then B-roll with the Pexels key saved" width="880">
 
 Pick them under **Render**, or say them in the prompt: *"comic captions, keep
-the pauses, add emoji"*. The words win over the switches, and the switches
+the pauses, add emoji, quiet background music, sound effects, reaction memes"*. The words win over the switches, and the switches
 show it. Each clip is listened to again for word timings, a Whisper pass over
 seconds rather than hours, so this adds roughly the render time again on a
 CPU and very little on an NVIDIA GPU.
@@ -478,6 +537,16 @@ One clip gets posted to three apps, and they don't reward the same packaging, so
 - **TikTok:** a caption built around what people search, and hashtags without
   the `#fyp` filler.
 
+TikTok and Instagram can't be posted to by an app like this one: TikTok keeps
+every post from an unaudited app private, and Instagram needs a Business
+account and a public web address to fetch the video from. So each of those tabs
+does everything but the last click. **Post it on TikTok** copies the caption
+with its hashtags, shows the file in its folder and opens TikTok's upload page:
+drag, paste, post. **Remind me then** raises a desktop notification at the time
+you pick, so a week of posts can be planned in one sitting. TikTok's own upload
+page can also schedule up to 10 days ahead, and the Instagram tab links to Meta
+Business Suite, which schedules Reels.
+
 Every option is scored by the AI and checked again by the app, which counts
 things a model gets wrong: length, whether the subject is named where people will
 see it, and hashtags that don't belong on that app. All of it is editable.
@@ -487,7 +556,7 @@ box.
 
 <img src="assets/screenshots/05-boost.png" alt="Boost on the top clip: a Worth a look scorecard with its reason, the five bars with their numbers, two notes and what the edit did, then what the clip is filed under and the title options, best first" width="880">
 
-<img src="assets/screenshots/07-reels.png" alt="Boost on the same clip, on the Instagram Reels tab: the caption with its character count, ready to copy" width="880">
+<img src="assets/screenshots/07-reels.png" alt="Boost on the same clip, on the Instagram Reels tab: caption options best first, hashtags, cover text and alt text, then Post it on Instagram, a time picker with Remind me then, and a link to schedule it in Meta Business Suite" width="880">
 
 ### Post it to your channel, now or on a schedule
 
@@ -541,7 +610,7 @@ ClipMint reads the views, likes and comments of every clip that's on your
 channel, including ones you uploaded yourself, which it finds by title. Then it
 says what the numbers show:
 
-<img src="assets/screenshots/16-performance.png" alt="How your Shorts did: 43 clips on YouTube with a median of 10 views, a finding marked Looks real that clips with a title the AI actually wrote got a median of 20 views against 4 for the rest, three more marked Looks real, one marked Worth watching, a line listing what has no clear link yet, and a note that the ranking now leans less on reaction words" width="880">
+<img src="assets/screenshots/16-performance.png" alt="How your Shorts did: 73 clips on YouTube with a median of 8 views, two findings marked Looks real (clips with a title the AI actually wrote got a median of 9 views against 4.5 for the rest), two marked Worth watching, a line listing what has no clear link yet, and a note that nothing is strong enough to move the ranking yet" width="880">
 
 - **Every pattern is tested against chance.** With a few dozen Shorts, most
   differences are noise, and the panel says so: a finding is marked **Looks
@@ -692,6 +761,10 @@ To change only the words on screen, press **Captions** in the player instead
 (or **C**): type the line as it should read and it is burned in again, on the
 same span, with the same cuts.
 
+The title or hook burned across the top is fixed the same way: press **Text**
+(or **W**), rewrite it, show the hook line or the title instead, or take it
+off. Captions, frame and trim are kept.
+
 **Framed wrong? Move it.** Press **Frame** (or **R**) and the whole source
 picture opens with the part the Short shows marked on it. Drag the box to
 where it should be, and a slider under it moves the captions up or down, with a
@@ -703,8 +776,12 @@ source in a few seconds, and stays put through any later trim or caption fix.
 - **Webcam-over-gameplay clips:** your webcam is still found for you, shown
   shaded, and the box is the game underneath it, for when the action is off to
   one side.
+- **Webcam found wrong, or not at all?** Switch to **Mark the webcam** and drag
+  a box over it. That box becomes the face panel, and **Use this webcam for
+  every clip in this run** fixes the rest of the run in the background, so a
+  webcam the search keeps missing only has to be found once.
 
-<img src="assets/screenshots/15-frame.png" alt="The clip player with the Frame panel open: the whole source picture with the part the Short shows boxed in red, a slider for which moment to look at, a note that the frame follows the face until you place it, and a Captions slider" width="880">
+<img src="assets/screenshots/15-frame.png" alt="The clip player with the Frame panel open on Move the picture, beside Mark the webcam: the whole source picture with the part the Short shows boxed in red, a slider for which moment to look at, a note that the frame follows the face until you place it, and a Captions slider" width="880">
 
 <img src="assets/screenshots/04-player-trim.png" alt="The clip player, its burned-in comic caption on screen, with the trim panel open showing in and out handles" width="880">
 
@@ -1081,7 +1158,7 @@ speaker. Everything that makes this a stream tool, and everything that makes it
 an application, is mine:**
 
 **The application** — none of this existed upstream
-- A **desktop app**: a FastAPI server on a free port, run from a background thread, behind a native WebView2 window. No browser, no address bar, no terminal.
+- A **desktop app**: a FastAPI server on a steady local port, run from a background thread, behind a native WebView2 window that keeps its settings between launches. No browser, no address bar, no terminal.
 - A **job runner** — queued work, one CPU-bound job at a time, progress streamed to the browser over SSE.
 - A **clip editor** — re-cut, mute, save or delete a finished clip without re-running the pipeline, and fix a misheard word in its captions.
 - **The edit after the cut** — burned-in word-by-word captions in four styles, ten fonts and any colours, pause and filler cuts that listen before they cut, punch-ins on emphasis, emoji, Pexels B-roll and a channel logo, in one encode per clip.
@@ -1360,7 +1437,7 @@ Copy `.env.example` to `.env` and fill it in:
 LLM_PROVIDER=gemini
 GEMINI_API_KEY=your_key_here
 GEMINI_MODEL=gemini-3.6-flash
-LOCAL_WHISPER_MODEL=base
+LOCAL_WHISPER_MODEL=small
 LOCAL_WHISPER_DEVICE=auto
 LOCAL_OUTPUT_DIR=output
 LOCAL_OUTPUT_RESOLUTION=1080x1920
@@ -1471,7 +1548,7 @@ of render time. These short phrases work instantly, even with no AI key:
 | `square, bigger webcam` | 1:1, panel at 55% |
 | `gameplay only, no webcam` | plain centre crop. So do `no facecam`, `I don't have a webcam` and `camera off` |
 | `follow my face` | face-tracking crop |
-| `3 clips` | how many to make, up to 30. Ten if you don't say |
+| `3 clips` | how many to make, up to 100. Ten if you don't say, or **Auto** above the prompt for about one per 4 minutes of video |
 | `cut 14:45 to 15:30` | **exact span, no AI ranking** |
 | `my vlog` / `podcast` / `tutorial` / `ufc` | what kind of video it is: decides what counts as a good moment, and frames a vlog or podcast on the face. Naming a sport picks sports |
 | `comic captions` / `no captions` | the caption style — bold, punch, clean or comic — or none |
@@ -1543,7 +1620,7 @@ The knobs that change output quality most, in order:
 | `MIN_MESSAGES` / `MIN_PER_MINUTE` | `shorts_generator/chat.py` | How busy a chat has to be before it is used at all: `150` messages and `3` a minute. Below that, a burst is three people saying hello at once |
 | `TARGET_BY_KIND` | `shorts_generator/boundaries.py` | Clip length per content type, when the prompt names no length of its own |
 | `REPLAY_SECONDS` / `FLASH_OUT` / `FLASH_IN` | `shorts_generator/hook_open.py` | How long the hook cold open runs (`2.5s`), and the white flash it hands over to the clip through (`0.12s` out, `0.2s` in) |
-| `MAX_CLIPS` | `shorts_generator/layout_spec.py` | The most clips one run may be asked for, `30`. The default stays `10` |
+| `MAX_CLIPS` / `AUTO_MINUTES_PER_CLIP` | `shorts_generator/layout_spec.py` | The most clips one run may be asked for, `100`, and how many minutes of video make one clip on **Auto**, `4`. The default stays `10` |
 | `PRESETS` | `shorts_generator/captions.py` | The four caption styles: font, size, colours, words per line. Add a fifth by adding an entry and its font to `assets/fonts` |
 | `FONTS` / `HIGHLIGHTS` | `shorts_generator/captions.py` | The fonts any style can be swapped to, and the colour swatches offered. A new font needs its file in `assets/fonts` and its widths measured from a libass render, not from the font file |
 | `_GAP` / `_QUIET_SHARE` | `shorts_generator/autoedit.py` | How long a pause has to be before it is cut (`0.55s`, `0.9s` on a stream), and how quiet it has to be (under `30%` of speech level) |
@@ -1554,106 +1631,4 @@ The knobs that change output quality most, in order:
 | `CONTEXT_SECONDS` | `local/gaming_layout.py` | How far either side of a clip to look when locating your webcam overlay, `240s` by default. Lower it if your layout changes often mid-stream |
 | `DEAD_ZONE` / `EASE_SECONDS` | `local/clipper.py` | Face-follow: how far you can move before the frame follows (`12%` of it), and how gently it eases after you (`0.45s`) |
 | `SWITCH_MARGIN` / `MIN_SHOT_SECONDS` | `local/speaker.py` | Two people in shot: how much more one has to be talking before the frame cuts to them (`1.15×`), and the shortest a shot may be (`2s`). Raise either for fewer cuts |
-| `FRAMES_PER_CLIP` | `shorts_generator/vision.py` | Frames shown to the vision model per clip, `4` by default |
-| `TITLE_OPTIONS` | `shorts_generator/seo.py` | Titles written per clip for you to choose from, `5` by default |
-| `STAGE_ATTEMPTS` / `CLIP_ATTEMPTS` | `webapp/jobs.py` | How many times a stage, or one clip's render, is tried before a run gives up, `3` each |
-| Processor | Under the live preview, or `PROCESSOR` in `.env` | `auto` (default), `gpu` or `cpu` — what encodes video and runs transcription. `LOCAL_WHISPER_DEVICE`, if set, still pins transcription |
-| `SCORE_THRESHOLD` | `shorts_generator/faces.py` | How sure YuNet must be to count a face, `0.7`. Raise it if a crop keeps catching faces in the game |
-| Provider | Settings | Gemini, Groq, OpenRouter, OpenAI, Claude, or Ollama on your own computer with no key. Add a **free Groq key** as a fallback so a busy Gemini cannot end a run, and spare Gemini keys to use in turn |
-| Channel profile | Settings | Which channel's sign-in, logo and edit choices are in use. Add one per channel |
-| `LOCAL_WHISPER_MODEL` | `.env` | `base` is plenty for ranking. `small` reads better and hallucinates less — and on a GPU it is *faster* than `base`, so use it if you have one |
-| Spoken language | Render panel | English by default. Pinning it is the fix for whisper inventing text in another language |
-| Interface language | Settings | English, Hindi, Spanish, Portuguese, French, German, Japanese, Russian |
-| Captions and the edit | Render panel, or the prompt | Caption style, font, colours and placement, pause cuts, punch-ins, emoji, B-roll, your logo and an on-screen title, per run. Remembered per profile |
-
----
-
-## Two modes
-
-| | `--mode local` | `--mode api` |
-|---|---|---|
-| **Download** | yt-dlp | MuAPI |
-| **Transcription** | faster-whisper, on your machine | MuAPI Whisper |
-| **Ranking** | Gemini or OpenAI, your key | MuAPI |
-| **Cropping** | ffmpeg + OpenCV, your machine | MuAPI auto-crop |
-| **VODs leave your machine?** | Only the transcript text | Yes, the whole video |
-| **Cost** | Free tier covers a lot | Per-call |
-
-Local mode is what this repo is built around. API mode is inherited from upstream and still works if you'd rather not run anything locally.
-
----
-
-## Under the hood
-
-### The app
-
-```mermaid
-flowchart TB
-    W[WebView2 window<br/>no browser, no address bar] -->|http| S[FastAPI<br/>127.0.0.1, free port]
-    S -->|enqueue, return now| Q[Job queue<br/>one worker thread]
-    Q --> P[pipeline<br/>download - transcribe - rank - render]
-    P -.->|stdout parsed into stages| Q
-    Q -.->|SSE, one event per change| W
-    S --> E[clip editing<br/>trim / fix captions / mute / save / delete]
-```
-
-**Requests never block on the pipeline.** Transcribing alone outlives any sensible
-HTTP timeout, so `POST /api/jobs` only ever enqueues and returns an id; the
-browser follows along over server-sent events. Jobs run **one at a time on a
-single worker thread** on purpose — Whisper and ffmpeg are both CPU-bound, and
-running two at once makes both slower than running them in sequence.
-
-**Progress is derived, not guessed.** The pipeline already narrates itself to
-stdout, so the runner captures it line by line, maps prefixes like `[transcribe]`
-or `[stack] 2/5` onto stages, and gives each stage a band of the bar. A render
-that reports `3/5` moves the bar to the right place inside the render band
-without the pipeline knowing a UI exists.
-
-**Updating replaces the running exe with itself.** Windows will not let a
-running .exe be overwritten, but it will let it be *renamed* — so the running
-file is moved aside, the verified download takes its name, and the app
-relaunches from the same path. The rename happens only after the SHA-256
-matches, so a bad download never becomes the thing that runs; if the second
-move fails the original is put straight back. The replaced build cannot be
-deleted immediately — the process that was running it is still shutting down
-and still holding it open — so cleanup retries in the background until the
-handover completes.
-
-The page never handles a download URL. It asks the server to install *the*
-update, and the server resolves what that means from the repository compiled
-into the build, so nothing rendered in the window can aim the updater at a file
-of its choosing.
-
-**Editing re-cuts from the source, not the render.** Trimming a clip re-runs the
-renderer over the original download with new timestamps, which is why the span
-can grow as well as shrink — trimming the rendered file could only ever remove.
-Clip filenames are resolved against the job's own directory and rejected if they
-escape it. Fixing captions takes the same road: the corrected text is laid back
-onto the word timings the clip was captioned from, and the clip is rendered
-again from the source with the same edit.
-
-**Uploading is OAuth plus a resumable upload.** Connect opens Google's consent
-page in the real browser (Google refuses sign-ins inside embedded webviews),
-with a PKCE challenge, and Google redirects back to the app's own loopback
-server. The clip then goes up in 8 MB chunks. After a dropped connection the app
-asks YouTube how much arrived and carries on from there, instead of starting a
-200 MB file again. ClipMint's Google client is written into release builds from
-a GitHub secret, because YouTube's policies forbid credentials in open-source
-code.
-
-### The engine
-
-Both modes share one highlight engine. They agree on a single transcript shape:
-
-```python
-{"duration": 2130.0, "segments": [{"start": 12.4, "end": 15.1, "text": "..."}]}
-```
-
-Whichever transcriber ran, `highlights.py` can't tell the difference. The LLM is injected the same way — `get_highlights(transcript, llm_fn=...)` takes *the function that calls a model* as an argument, so swapping Gemini for OpenAI for MuAPI touches one line, and the ranking logic stays a single copy that can't drift.
-
-```
-shorts_generator/
-├── pipeline.py            # orchestrator — picks local vs api
-├── highlights.py          # the brain: prompts, chunking, dedupe
-├── signals.py             # loudness envelope + trigger phrases → measured hook score
-├── chat.py                # a stream's chat replay → when the audience reac
+| `FRAMES_PER_CLIP` | `shorts_generator/vision.py` | Frames show

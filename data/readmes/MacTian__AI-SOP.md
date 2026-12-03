@@ -58,23 +58,26 @@ If that sounds useful, a star helps more builders discover the project, and a fo
 ## Features
 
 ### Core Capabilities
-- **Flexible Camera Sources** — USB device index, RTSP/HTTP stream URL, or local video file through `SOP_CAMERA_DEVICE`
+- **Flexible Camera Sources** — USB device index, RTSP/HTTP stream URL, local video file, or vendor URI presets (Hikvision/Dahua/Hikrobot) through `SOP_CAMERA_DEVICE`
 - **Real-time Video Stream** — MJPEG camera feed with YOLO detection overlays and authenticated browser streaming
 - **Per-Camera Runtime Isolation** — Each camera owns its detector, SOP state, alerts, screenshots, records, and WebSocket events
 - **Explicit Camera/SOP Bindings** — Persist which SOP runs on each camera instead of starting every SOP everywhere
 - **RTSP Reconnect Supervision** — Interrupted streams reopen with bounded exponential backoff
+- **ONNX Runtime Backend** — Ship without PyTorch: `SOP_INFERENCE_BACKEND=onnx` runs an ultralytics-exported model through onnxruntime, with strict mode refusing silent mock fallback
 - **SOP Lifecycle Control** — Start and stop SOP instances from the API or dashboard
 - **SOP State Machine** — Tracks progress, strict ordering, hit-frame confirmation, and terminal timeout transitions
 - **Timeout Supervisor** — Background sweep creates timeout events, alerts, records, and WebSocket updates
 - **Hit Frame Confirmation** — Requires N consecutive frames of target detection to confirm step completion, preventing single-frame false triggers
 - **Rule Engine** — Configurable detection rules (object types, confidence thresholds, quantity requirements)
 - **Alert System** — Thread-safe multi-level alerts (info/warning/error/critical) with escalation, deduplication, and audio notifications
+- **RBAC and Audit** — `admin` / `operator` / `viewer` roles, admin user management, and an append-only audit trail with a SHA-256 hash chain
 
 ### Observability & Integration
 - **Runtime Metrics** — `GET /health` exposes uptime, camera count, inference throughput, per-camera latency, reconnects, and SOP event counts
 - **Video Benchmark CLI** — Reproducible latency and throughput reports from recorded video
 - **Signed Webhooks** — HMAC-SHA256 signed event delivery with `X-AI-SOP-Signature`
 - **MQTT Events** — Optional MQTT publishing for MES, PLC bridges, or external automation
+- **OPC UA / Modbus Bridge** — Optional sidecar maps SOP events to PLC tags, waits for an acknowledgement, and reports ack/timeout back through `POST /api/integrations/acks`
 - **Non-Blocking Event Delivery** — One bounded queue per sink keeps slow Webhooks/MQTT away from camera inference
 - **Retry and Dead-Letter Accounting** — Exponential retry, dropped-event counts, queue depth, and dead-letter metrics
 - **Durable Dead-Letter Replay** — Failed events persist to JSONL and can be inspected, replayed, or deleted
@@ -235,7 +238,11 @@ sop-monitor/
 │   │   ├── multi_camera.py         # Multi-camera manager
 │   │   └── preprocessor.py         # Image preprocessing (resize, ROI, JPEG)
 │   ├── inference/
+│   │   ├── types.py                # Detection/DetectionResult contracts
+│   │   ├── base.py                 # DetectorBackend protocol + shared annotation
+│   │   ├── factory.py              # Backend factory (torch/onnx)
 │   │   ├── detector.py             # YOLO26 detector (YOLOv8 compatible, with mock fallback)
+│   │   ├── onnx_detector.py        # ONNX Runtime detector (letterbox + NMS)
 │   │   ├── engine.py               # Inference engine (capture→preprocess→detect→annotate)
 │   │   ├── hand_extractor.py       # MediaPipe hand landmark extraction
 │   │   ├── feature_fusion.py       # YOLO + hand feature fusion
@@ -452,7 +459,10 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `SOP_CAMERA_DEVICE` | 0 | Local camera index, RTSP/HTTP stream URL, or video file path |
-| `SOP_CAMERA_DEVICES` | "" | Multi-camera sources (comma-separated device indices or stream URLs) |
+| `SOP_CAMERA_DEVICES` | "" | Multi-camera sources (comma-separated device indices, stream URLs, or vendor URIs) |
+| `SOP_CAMERA_ENABLED` | true | Set `false` to run API-only without touching camera devices |
+| `SOP_CAMERA_RTSP_TRANSPORT` | "" | RTSP transport: `tcp`, `udp`, or blank for ffmpeg default |
+| `SOP_CAMERA_RTSP_OPEN_TIMEOUT_SECONDS` | 10 | RTSP open/read timeout applied through ffmpeg |
 | `SOP_CAMERA_FPS` | 15 | Capture frame rate |
 | `SOP_CAMERA_READ_FAILURES_BEFORE_RECONNECT` | 10 | Consecutive reads before reconnect |
 | `SOP_CAMERA_RECONNECT_INITIAL_SECONDS` | 1 | Initial reconnect delay |
@@ -460,6 +470,14 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 | `SOP_MODEL_PATH` | models/yolo26n.pt | YOLO model path |
 | `SOP_CONFIDENCE_THRESHOLD` | 0.5 | Detection confidence threshold |
 | `SOP_INFERENCE_INTERVAL` | 0.5 | Inference interval (seconds) |
+| `SOP_INFERENCE_BACKEND` | torch | Detector runtime: `torch` or `onnx` |
+| `SOP_ONNX_MODEL_PATH` | models/yolo26n.onnx | ONNX detector model path |
+| `SOP_ONNX_CLASS_NAMES_PATH` | "" | Class-name sidecar (defaults to `<model>.names.json`) |
+| `SOP_INFERENCE_PROVIDER` | CPUExecutionProvider | ONNX Runtime provider |
+| `SOP_INFERENCE_DEVICE` | "" | Torch device (e.g. `cpu`, `cuda:0`); blank = auto |
+| `SOP_INFERENCE_STRICT` | false | Raise instead of silently falling back to mock |
+| `SOP_RKNN_MODEL_PATH` | models/yolo26n.rknn | RKNN model path (RK3588) |
+| `SOP_TENSORRT_ENGINE_PATH` | models/yolo26n.engine | TensorRT engine path (CUDA host) |
 | `SOP_LSTM_MODEL_PATH` | backend/inference/models/lstm_step_classifier.pt | Temporal model path |
 | `SOP_LSTM_MIN_CONFIDENCE` | 0.5 | Minimum temporal-model action confidence |
 | `SOP_DEFAULT_CONFIRM_FRAMES` | 3 | Default hit-frame confirmation count |
@@ -469,6 +487,7 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 | `SOP_SECRET_KEY` | Auto-generated if unset | JWT signing key (set a stable random value in production) |
 | `SOP_TOKEN_EXPIRE_MINUTES` | 480 | Token expiration (minutes) |
 | `SOP_DEFAULT_ADMIN_PASSWORD` | admin123 | Default admin password |
+| `SOP_DATABASE_URL` | sqlite:///./sop_monitor.db | SQLAlchemy URL; PostgreSQL uses `postgresql+psycopg://user:pass@host/db` |
 | `SOP_BINDINGS_PATH` | sop_bindings.yaml | Persistent camera/SOP binding file |
 | `SOP_WEBHOOK_URL` | "" | Optional signed event webhook URL |
 | `SOP_WEBHOOK_SECRET` | "" | HMAC secret for webhook signatures |
@@ -477,6 +496,7 @@ Configure via environment variables or `.env` file (prefix `SOP_`):
 | `SOP_MQTT_TOPIC` | ai-sop/events | MQTT event topic |
 | `SOP_MQTT_USERNAME` | "" | MQTT username |
 | `SOP_MQTT_PASSWORD` | "" | MQTT password |
+| `SOP_INTEGRATION_ACK_TOKEN` | "" | Optional device token accepted by `POST /api/integrations/acks` |
 | `SOP_EVENT_QUEUE_SIZE` | 1000 | Maximum queued events per external sink |
 | `SOP_EVENT_MAX_ATTEMPTS` | 3 | Delivery attempts before dead-lettering |
 | `SOP_EVENT_RETRY_BASE_SECONDS` | 1 | Initial exponential-backoff delay |
@@ -497,6 +517,27 @@ camera/SOP bindings, RTSP reconnect, live temporal inference, per-camera
 isolation, runtime metrics, async event sinks, dead-letter replay, JWT auth,
 WebSocket transport, security regressions, and API endpoints.
 
+### Vendor RTSP Presets
+
+Instead of a raw RTSP URL, use a vendor URI:
+
+| Vendor | URI example |
+|--------|-------------|
+| Hikvision | `hikvision://user:pass@host:554/1/main` |
+| Dahua | `dahua://user:pass@host/1/sub` |
+| Hikrobot | `hikrobot://user:pass@host/1/main` |
+
+The path is `/channel[/profile]`; the profile is `main` (default) or `sub`.
+Hikvision/Hikrobot expand to `/Streaming/Channels/{channel}0{1|2}`; Dahua
+expands to `/cam/realmonitor?channel={channel}&subtype={0|1}`. Credentials
+are redacted from logs and API labels. Set `SOP_CAMERA_RTSP_TRANSPORT=tcp`
+(recommended on factory networks) and
+`SOP_CAMERA_RTSP_OPEN_TIMEOUT_SECONDS` to bound stream opens. Vendor URIs
+also work in `SOP_CAMERA_DEVICES`, e.g. `0,hikvision://user:pass@host/1/sub`.
+
+Hikrobot models vary by firmware; the default path is Hikvision-compatible
+and should be verified against the actual camera before deployment.
+
 ## Runtime Metrics and Benchmark
 
 `GET /health` reports camera count, average inference throughput, uptime,
@@ -513,8 +554,151 @@ python3 scripts/benchmark.py sample.mp4 \
   --output benchmark.json
 ```
 
-The JSON result includes processed FPS, wall time, detection totals, and
-latency mean/p50/p95/max.
+The JSON result includes processed FPS, wall time, detection totals,
+latency mean/p50/p95/max, and a `runtime` block identifying the backend,
+provider, and device so PyTorch and ONNX reports are directly comparable.
+
+### ONNX Deployment (no PyTorch)
+
+Export a model and its class-name sidecar:
+
+```bash
+python3 scripts/export_onnx.py models/yolo26n.pt --output models/yolo26n.onnx
+```
+
+Install the ONNX-only dependency set and switch the backend:
+
+```bash
+pip install -r requirements-onnx.txt
+export SOP_INFERENCE_BACKEND=onnx
+export SOP_INFERENCE_STRICT=true   # optional: fail instead of mock fallback
+```
+
+Benchmark both runtimes on the same video:
+
+```bash
+python3 scripts/benchmark.py sample.mp4 --backend torch --output torch.json
+python3 scripts/benchmark.py sample.mp4 --backend onnx --output onnx.json
+```
+
+Or run a repeatable suite (torch / ONNX / RKNN / TensorRT) from a manifest:
+
+```bash
+python3 scripts/benchmark_suite.py benchmarks/suite.example.json \
+  --output edge-comparison.json
+```
+
+The suite report includes a model-card block (model, dataset, hardware) so a
+published comparison states exactly what was measured.
+
+Hand-landmark gestures, LSTM training, and the temporal model require
+`requirements.txt` (PyTorch). When no temporal model is configured, the app
+starts without importing torch.
+
+### Edge Backends (RKNN / TensorRT)
+
+`SOP_INFERENCE_BACKEND=rknn` and `tensorrt` are available behind the same
+detector interface. RKNN reuses the ONNX preprocessing/decoding over
+`rknnlite`; TensorRT ships as a contract/skeleton until a CUDA host adapter is
+implemented. See [Edge Inference](docs/deployment/edge-rknn-tensorrt.md) for
+export steps and the hardware acceptance checklist.
+
+## PLC / OPC UA / Modbus Bridge
+
+The optional `bridge/` service consumes `sop_event` envelopes from MQTT,
+writes a status code to an OPC UA node or Modbus holding register, waits for a
+PLC acknowledgement, and posts the result back to the monitor:
+
+| Status | Code |
+|--------|------|
+| detected | 0 |
+| completed | 1 |
+| timeout | 2 |
+| error | 3 |
+| skipped | 4 |
+
+Flow:
+
+```
+monitor → MQTT (SOP_MQTT_BROKER) → bridge → PLC tag
+                                      ↓
+                              ack tag polled
+                                      ↓
+                 POST /api/integrations/acks (device token or JWT)
+```
+
+Run it:
+
+```bash
+cp bridge/config.example.yaml bridge/config.yaml
+# edit OPC UA nodes / Modbus registers and the mappings
+export BRIDGE_ACK_TOKEN=device-secret
+export SOP_INTEGRATION_ACK_TOKEN=device-secret   # on the monitor service
+python -m bridge.main
+```
+
+With Docker: `docker compose --profile bridge up`. The monitor service must
+set `SOP_MQTT_BROKER` so events reach the bridge. Each event is written once:
+the bridge deduplicates by `event_id`, tracks pending acks, and posts
+`acked` or `timeout` exactly once.
+
+**Safety:** this bridge is not a safety-rated interlock. Validate tag
+mapping, ack semantics, and failure behavior for the specific plant before
+connecting any machine actuator.
+
+## Users, Roles, and Audit
+
+Three roles are enforced centrally:
+
+| Capability | viewer | operator | admin |
+|------------|--------|----------|-------|
+| Read dashboard, SOPs, history, stats | yes | yes | yes |
+| SOP create/delete, monitor control, training, labeling | no | yes | yes |
+| Alert rules, camera bindings, user management, audit | no | no | yes |
+
+Admin user management:
+
+```bash
+GET  /api/auth/users
+POST /api/auth/users              {"username": "...", "password": "...", "role": "viewer"}
+PATCH /api/auth/users/{id}        {"role": "operator", "is_active": true}
+```
+
+Deactivated users cannot log in, and existing tokens are rejected. WebSocket
+connections also re-check the user record.
+
+Every sensitive action (login, SOP/binding/alert-rule changes, user changes,
+acks, dead-letter operations) is written to `audit_events` with the actor,
+before/after payload, IP/user-agent, and a SHA-256 hash chain:
+
+```bash
+GET /api/audit/?action=sop.create&limit=50   # admin
+GET /api/audit/verify                        # {"valid": true}
+```
+
+On SQLite, triggers reject `UPDATE` and `DELETE` on `audit_events`. On
+PostgreSQL, run the application with a database role that only has
+`INSERT`/`SELECT` on this table (see deployment notes).
+
+### PostgreSQL
+
+Set `SOP_DATABASE_URL=postgresql+psycopg://user:pass@host:5432/sop` and
+install the dependencies from `requirements.txt`. Apply the schema with
+Alembic before starting production instances:
+
+```bash
+alembic upgrade head
+```
+
+The initial revision (`0001_initial`) creates users, operation records,
+integration acks, audit events, and the SQLite append-only triggers. The
+application still creates missing tables at startup for pilot/SQLite
+convenience; production upgrades should use reviewed Alembic revisions.
+
+Multi-worker or multi-instance deployments must set a stable
+`SOP_SECRET_KEY`; otherwise each process generates its own key and tokens are
+rejected across workers. For an existing SQLite pilot, follow the
+[SQLite → PostgreSQL migration guide](docs/deployment/postgres-migration.md).
 
 ## Default Account
 
@@ -582,6 +766,12 @@ Camera(s) → CameraSource → CameraCapture (thread) → ImagePreprocessor → 
 7. **Dual Delivery** — FastAPI serves both REST API and built Vue SPA (catch-all route)
 8. **Runtime Supervision** — Background timeout sweeps create terminal events without blocking camera inference
 9. **Fault-Isolated Integrations** — Webhook/MQTT delivery failures are counted and never propagate into monitoring
+
+## Extending
+
+Detector backends, temporal voters, event sinks, camera schemes, and SOP rule
+fields are documented contracts. See [Plugin SDK](docs/plugin-sdk.md) for the
+interfaces, registration points, and compatibility rules.
 
 ## Contributing
 

@@ -101,6 +101,36 @@ Replay this example with `./scripts/run_api_readme_examples.sh --enforce`.
 
 ### Python callable transforms
 
+Use `fj.asarray` to import NumPy arrays, scalars, or rectangular nested lists.
+`fj.Array.from_numpy` is an alias for the same conversion. NumPy arrays retain
+their supported dtype and shape, including noncontiguous views, rank-zero
+arrays, and empty dimensions:
+
+```python
+import numpy as np
+import frankenjax as fj
+
+samples = np.array([[1.0, 2.0], [3.0, 4.0]], dtype=np.float32)
+x = fj.asarray(samples)
+gradient = fj.jit(fj.grad(lambda a: (a * a).sum()))(x)
+result = np.asarray(gradient)
+assert result.dtype == np.float32 and result.shape == samples.shape
+np.testing.assert_array_equal(result, 2 * samples)
+```
+
+Import and export copy data; later NumPy mutations do not change FrankenJAX
+arrays. Conversion preserves native numerical bits, including large unsigned
+integers, signed zeros, and NaN payloads. `fj.asarray(x)` reuses an existing
+FrankenJAX array when its dtype matches; `copy=True` creates a copy, while
+`copy=False` rejects external imports, NumPy exports, and dtype changes.
+`fj.asarray` also preserves or casts tracers inside compiled functions.
+
+Supported dtypes are bool, int32/int64, uint32/uint64, float16/float32/float64,
+complex64/complex128, and bfloat16 when its NumPy dtype is registered. Other
+source dtypes, including int8/int16, object, and structured arrays, require an
+explicit supported `dtype` where NumPy can perform the requested conversion.
+For example, use `fj.asarray(small_integer_data, dtype=np.int32)`.
+
 The `frankenjax` extension also accepts Python callables. Use static arguments
 for values that control Python branches, loop counts, or reshape dimensions:
 
@@ -198,6 +228,69 @@ value, tangent = fj.jvp(
 )
 assert value["energy"].item() == 9.0 and tangent["energy"].item() == 6.0
 ```
+
+`fj.vjp(fun, primals)` returns the output tree and a reusable pullback. Pass a
+cotangent tree matching the output to obtain a tuple of gradient trees, one
+per positional argument. `fj.linearize(fun, primals)` returns the same primal
+output tree and a reusable pushforward; pass it a tuple or list of tangent
+argument trees to compute another directional derivative at the saved primals:
+
+```python
+def energy(params):
+    return {"energy": (params["w"] * params["w"]).sum() + params["b"] ** 2}
+
+params = {"w": fj.Array.vector_f64([2.0, 3.0]), "b": 1.0}
+value, pullback = fj.vjp(energy, (params,))
+(gradient,) = pullback({"energy": 1.0})
+assert value["energy"].item() == 14.0
+assert gradient["w"].tolist() == [4.0, 6.0] and gradient["b"].item() == 2.0
+
+value, pushforward = fj.linearize(energy, (params,))
+direction = {"w": fj.Array.vector_f64([0.5, -1.0]), "b": 2.0}
+assert pushforward((direction,))["energy"].item() == 0.0
+assert fj.jit(pullback)({"energy": 2.0})[0]["w"].tolist() == [8.0, 12.0]
+```
+
+Both callbacks retain their primal state for repeated eager calls and compose
+with `jit`, `grad`, `jvp`, and `vmap`, including functions that capture outer
+tracers. They preserve nested dictionaries, tuples, lists, `None`, and empty
+containers. Numerical leaves must be floating-point or complex, and every
+cotangent or tangent must match its primal's shape, dtype, and tree structure.
+The `PyJaxpr` and program-name forms continue to use flat lists of values.
+
+`fj.jacfwd(fun)`, `fj.jacrev(fun)`, and `fj.jacobian(fun)` return reusable
+Jacobian callables. Results preserve the output tree, replacing each output
+leaf with the selected input tree. Each numerical block has shape
+`output_shape + input_shape`; `jacobian` uses reverse mode. `fj.hessian(fun)`
+composes forward and reverse mode, preserving two copies of the selected
+input tree and block shapes `output_shape + first_input_shape + second_input_shape`:
+
+```python
+def predict(params, x):
+    return {"score": (params["w"] * x).sum() + params["b"]}
+
+params = {"w": fj.Array.vector_f64([2.0, 3.0]), "b": 1.0}
+x = fj.Array.vector_f64([4.0, 5.0])
+jac = fj.jit(fj.jacrev(predict))(params, x)
+assert jac["score"]["w"].tolist() == [4.0, 5.0]
+assert jac["score"]["b"].item() == 1.0
+
+curvature = fj.jit(fj.hessian(
+    lambda p: (p["w"] * p["w"]).sum() + p["b"] ** 2
+))(params)
+assert curvature["w"]["w"].tolist() == [[2.0, 0.0], [0.0, 2.0]]
+```
+
+These transforms compose with `jit`, `grad`, and `vmap`, including captured
+outer tracers. `argnums` selects positional arguments: an integer selects one
+argument tree, while a sequence retains a tuple in the requested order.
+Keyword arguments pass through to the function. With `has_aux=True`, the
+function returns `(output, aux)` and the transform returns `(derivative, aux)`.
+Empty trees and zero-sized array dimensions are supported. Selected input
+leaves and mathematical output leaves must be real floating-point; complex
+holomorphic and integer `float0` Jacobians are not exposed by this callable API.
+The existing `jacfwd(target, args)`, `jacrev(target, args)`, `jacobian(target, args)`,
+and `hessian(target, args)` forms retain their flattened matrix results.
 
 `dynamic_slice`, `dynamic_update_slice`, `gather`, and `scatter` support
 mapped indices and shared operands, including nested `vmap`:

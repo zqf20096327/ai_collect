@@ -1,7 +1,7 @@
 # DSH_memory
 
 面向 QQbridge + DeepSeek Harness（DSH）的本地长期记忆插件。它提供一个按需只读的
-`memory_context` 工具，并用独立 worker 将近期聊天整理为群时间线、成员事实和动态人设。
+`memory_context` 工具，并用独立 worker 将近期聊天整理为日常摘要、长期事件、成员事实和动态人设。
 
 > 本项目是独立第三方集成，不隶属于 DeepSeek、QQbridge、SnowLuma 或腾讯/QQ。
 
@@ -12,6 +12,8 @@
 - 每会话可靠 pending 队列，消息滚出 QQbridge 窗口后仍可继续整理；
 - 30 条安静批处理、100 条强制批处理和低活跃 12 小时兜底；
 - JSON Schema 补丁、本地来源校验、事务写入、审计和整批回滚；
+- 日常摘要与长期事件分层；大批次空结果由全新会话独立复核；
+- 可回放批次快照；回滚后可把原消息安全恢复到 pending；
 - 事实过期/替换、近重复去重、匿名指标和整理会话预算；
 - DSH 安装/卸载、初始化、诊断和离线测试。
 
@@ -26,7 +28,7 @@ QQ → SnowLuma/OneBot → QQbridge → DSH QQ Agent
                                       │
                                       └─ memory worker
                                            → 独立 DSH 整理会话
-                                           → timeline / members / persona
+                                           → daily / timeline / members / persona
 ```
 
 memory 插件运行在 DSH 内部，因此能读取 DSH 提供的可信 `exec.agent.id`。它还会使用 QQbridge
@@ -137,6 +139,7 @@ New-Item -ItemType Directory data\groups\1234567890 -Force
 Copy-Item examples\group-profile.md data\groups\1234567890\profile.md
 Copy-Item examples\group-meta.json data\groups\1234567890\meta.json
 New-Item -ItemType Directory data\groups\1234567890\timeline -Force
+New-Item -ItemType Directory data\groups\1234567890\daily -Force
 ```
 
 将群 boot 同步到 QQbridge：
@@ -174,7 +177,7 @@ node memory.mjs metrics --days 1
 node memory.mjs context --key group:1234567890 --query "上次发生了什么" --intent timeline
 ```
 
-离线测试不需要真实 QQ、QQbridge 或 DSH。当前发布基线为 `106/106`。
+离线测试不需要真实 QQ、QQbridge 或 DSH。当前开发基线为 `116/116`。
 
 ## 常用命令
 
@@ -186,6 +189,7 @@ node memory.mjs pending [--key group:1234567890]
 node memory.mjs context --key group:1234567890 --query "某人是谁" --intent member
 node memory.mjs audit [--limit 15]
 node memory.mjs rollback latest
+node memory.mjs replay <auditID> [--apply] [--force] [--json]
 node memory.mjs transactions [--recover]
 node memory.mjs dedupe --dry
 node memory.mjs metrics --days 7
@@ -197,10 +201,10 @@ node memory.mjs metrics --days 7
 
 ```text
 data/
-├─ groups/       群档案和时间线
+├─ groups/       群档案、daily 日常摘要和 timeline 长期事件
 ├─ members/      成员事实
 ├─ persona/      基础/动态人设
-├─ .state/       pending、事务、审计、指标和 worker 锁
+├─ .state/       pending、事务、审计、replay、指标和 worker 锁
 ├─ .backups/     迁移及人工命令备份
 └─ logs/         worker 日志
 ```
@@ -228,6 +232,8 @@ node scripts/uninstall-dsh.mjs --profile desktop
 - `sessions-unavailable`：QQbridge 尚未生成/正在替换 `state/sessions.json`；为安全起见记忆工具会暂时拒绝。
 - worker 找不到 DSH：先启动 DSH；桌面版随机端口由 QQbridge 适配器自动发现。
 - 一直没有整理：查看 `node memory.mjs pending` 的 `next=` 原因；低于阈值是正常行为。
+- 大批次显示空结果：schema 2 会记录明确原因；截断、重试、高 token 或大批次会自动换全新会话复核。
+- 需要检查或重跑某批：先用 `node memory.mjs replay <auditID>` 查看；已回滚批次可加 `--apply` 恢复到 pending。
 - seq reset/gap：查看 `data/.state/gaps.jsonl`；已经滚出 QQbridge 窗口的历史无法凭空恢复。
 
 ## 安全、隐私与许可

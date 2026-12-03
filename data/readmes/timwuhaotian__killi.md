@@ -337,7 +337,7 @@ marks it: set `cache_control = true` on that model, and check with `scripts/prob
 ```sh
 killi                        # start a session here
 killi -c                     # continue the last session in this folder
-killi -r                     # pick an earlier session
+killi -r                     # pick an earlier session (or `killi -r <log or session id>`)
 killi -p "fix the failing test in src/lib.rs"   # run one task and exit
 killi -p "..." --json        # one JSON summary: tokens, cache hits, time
 killi "fix the failing test"  # start a session and send this as the first turn
@@ -375,8 +375,9 @@ tab picks up where it was. `/new` starts a fresh one.
 
 Commands: `/provider [name]` (add a provider from a pasted key), `/model [alias]`, `/theme [name]` (color theme),
 `/backup-model [alias]` (the fallback when the primary keeps failing),
-`/advisor [alias|off]` (a stronger model the session's model can ask for advice), `/mcp [server]`
-(turn servers on or off), `/web-search-config`, `/effort [level]` (thinking effort),
+`/advisor [alias|off]` (a stronger model the session's model can ask for advice), `/mcp [server|auth <server>]`
+(turn servers on or off; `auth` restarts one so it can re-authenticate itself), `/web-search-config`,
+`/image [<prompt>|config]` (generate an image into this folder; the first run sets the service up), `/effort [level]` (thinking effort),
 `/new` (or `/clear`), `/resume`, `/btw <question>` (a side question, never kept),
 `/schedule <interval> <task>`, `/compact [focus]`, `/recap`, `/undo`, `/plan`,
 `/swarm [task|on|off|parallel <n>]`,
@@ -483,7 +484,9 @@ most three between two prompts. `[agent] peers = false` keeps a session to itsel
   killi session on the machine uses the same server instead of starting its own; it exits 15
   minutes after the last session lets go. User servers start in your home folder, project
   servers in the project root. `/mcp` lists the servers and turns one on or off, for this
-  session and the next ones. The project `.mcp.json` is the file `add-mcp` writes for Claude
+  session and the next ones; `/mcp auth <name>` stops the shared stdio server whole and
+  starts it again, so its own login runs on a fresh process, and reconnects an HTTP one,
+  reporting the tools it lists. The project `.mcp.json` is the file `add-mcp` writes for Claude
   Code, so servers added there reach killi too.
 - **Hooks** use Claude Code's protocol (JSON on stdin; exit code 2 blocks and tells the model
   why):
@@ -504,6 +507,12 @@ most three between two prompts. `[agent] peers = false` keeps a session to itsel
   matcher = "edit|write"
   command = "cargo check --quiet 2>&1 | head -30; exit 0"
   ```
+
+  Hooks can also sit in `~/.killi/settings.json` in Claude Code's own shape
+  (`{"hooks": {"Stop": [{"matcher": "", "hooks": [{"type": "command", "command": "…"}]}]}}`), which
+  run after the TOML ones: a tool that installs Claude Code hooks can install them for killi
+  the same way. Each hook gets the session's id as `session_id`, and `killi --resume <id>`
+  continues that session in its folder.
 
   `KILLI_NO_HOOKS=1` runs a session with every hook off.
 
@@ -540,6 +549,20 @@ most three between two prompts. `[agent] peers = false` keeps a session to itsel
   [search]
   provider = "keenable"
   api_key_env = "KEENABLE_API_KEY"   # optional
+  ```
+
+- **Images:** `/image <prompt>` generates a picture into the working folder through any
+  service that speaks the OpenAI images API. With no `[image]` table it asks step by step —
+  a preset (OpenAI, xAI, SiliconFlow) or any endpoint, then the model, the key and a size —
+  writes the table and draws the picture asked for; `/image config` sets it up again.
+  By hand:
+
+  ```toml
+  [image]
+  base_url = "https://api.openai.com/v1"   # /images/generations is called on it
+  model = "gpt-image-1"
+  api_key_env = "OPENAI_API_KEY"   # or: api_key = "..."
+  size = "1024x1024"   # optional
   ```
 
   `fetch_url` also renders pages that need JavaScript, takes screenshots of them (`screenshot`,

@@ -1,10 +1,19 @@
 # self-evolve
 
+<!-- generated:languages -->
+**English** | [简体中文](README_CN.md)
+<!-- /generated:languages -->
+
 Improve an existing skill or repository through isolated proposals, reproducible evaluation and
 evidence-based acceptance.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Built with skill-smith](https://img.shields.io/badge/Built%20with-skill--smith-blueviolet?style=flat)](https://github.com/DaizeDong/skill-smith)
+<!-- generated:badges -->
+[![Claude Code: Skill](https://img.shields.io/badge/Claude%20Code-Skill-D97757)](https://docs.claude.com/en/docs/claude-code/skills)
+[![Version: v1.2.2](https://img.shields.io/badge/Version-v1.2.2-blue)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Config Schema: v1](https://img.shields.io/badge/Config%20Schema-v1-informational)](CONFIG.md)
+[![Built with: skill-smith](https://img.shields.io/badge/Built%20with-skill--smith-blueviolet)](https://github.com/DaizeDong/skill-smith)
+<!-- /generated:badges -->
 
 ## What It Is
 
@@ -23,9 +32,11 @@ a candidate; merging it is a separate, authorized action. The workflow and its i
 
 ## Install
 
+<!-- generated:install -->
 ```text
 /plugin install github:DaizeDong/self-evolve
 ```
+<!-- /generated:install -->
 
 For a source checkout, with the local fleet-guards checkout named by `git config fleet.guards`:
 
@@ -36,7 +47,8 @@ python -m pip install -r requirements.txt -e "$(git config --get fleet.guards)"
 ```
 
 Real runs write only to a PRIVATE companion selected by `SELF_EVOLVE_CONFIG` or
-`SELF_EVOLVE_DATA_DIR`; without one, writers fail. Selection and CLI:
+`SELF_EVOLVE_DATA_DIR`; without one, writers fail. Run defaults and timeouts live in its
+`config/settings.json`, described field by field in [CONFIG.md](CONFIG.md). Selection and CLI:
 [runtime.md](skills/self-evolve/reference/runtime.md). Layout, retention and recovery: [DATA.md](DATA.md).
 
 ## Limits
@@ -54,9 +66,12 @@ Planned work on these limits is in [ROADMAP.md](ROADMAP.md).
 
 ## Documentation
 
+<!-- generated:docs -->
+- [CONFIG.md](CONFIG.md)
+- [DATA.md](DATA.md)
 - [PHILOSOPHY.md](PHILOSOPHY.md)
 - [ROADMAP.md](ROADMAP.md)
-- [DATA.md](DATA.md)
+<!-- /generated:docs -->
 
 ## Acknowledgements and Citation
 

@@ -1,0 +1,508 @@
+<p align="center"><img src="app/src-tauri/icons/128x128.png" width="96" alt=""></p>
+
+# Sténo
+
+*English · [Français](README.fr.md)*
+
+**A meeting assistant that runs on your Mac or Linux computer (Debian, Ubuntu).** Sténo
+transcribes your calls (Teams, Slack, Zoom, Webex, Discord, FaceTime, Google Meet…) and your
+in-person meetings, writes the summary, and answers your spoken questions by searching your code,
+Jira, Confluence or Datadog. It uses the AI agent you already have (Claude Code, Codex, Gemini
+CLI, OpenCode…), with your own subscription, or a local model that works offline. Audio and
+transcription never leave your computer, and **Sténo never publishes anything**: it reads, you
+publish.
+
+*One-minute tour (captions in French):*
+
+https://github.com/user-attachments/assets/105980e3-199a-4d61-aa63-8473f7afd498
+
+![Meeting summary](docs/screenshots/detail-compte-rendu-clair.png)
+
+## Where does my data go?
+
+| What | Where |
+|---|---|
+| Audio capture and transcription | On your computer, always. |
+| Meetings, summaries, search, backups | On your computer (SQLite). No Sténo server, no account, no telemetry. |
+| Summary, spoken questions, links with your code and tools | The AI agent you choose: your agent CLI (Claude Code, Codex, Gemini CLI…), which sends text to its vendor under its terms, or the **local AI**, which sends nothing. Only text, never audio. |
+| Confidential meetings and asides | Never sent to an AI that leaves your computer. |
+
+Recording a meeting may require the participants' consent, depending on your country: Sténo
+offers a message to paste into the call chat. Details in [Privacy](#privacy) and
+[`SECURITY.md`](SECURITY.md).
+
+## Features
+
+- **Manual listening**: nothing is recorded without your action. When a call starts in a
+  video-conferencing app, Sténo offers to listen; you start from the menu bar, ⌃⌥S (Ctrl+Alt+S
+  on Linux) or the window. Stop with one click, the shortcut, or your voice ("*Hey Sténo, stop
+  listening*").
+- **Live transcription** on your computer, with your voice ("Me", microphone) kept apart from
+  the others' (audio of the call app). Pause, mute the mic in Sténo, delete a sentence, filter
+  out sentences hallucinated from noise. Your vocabulary fixes the spelling of service, team and
+  product names, and spelled-out acronyms are written as such ("p d f" → "PDF", "plan b" → "plan B").
+- **Island** (macOS): while listening, a small black island at the top centre of the screen,
+  merged with the camera notch (a pill below the menu bar on screens without one), shows that
+  Sténo is listening and for how long. On hover: the latest
+  sentences (a click opens the live transcript), Stop and Ask Sténo. Hidden while the Sténo window is in front, never any text during
+  an aside or a confidential meeting; it can be turned off in Settings → Audio.
+- **In-person meetings**: everything goes through the computer's microphone; speakers are told
+  apart at the end of the meeting.
+- **End-of-meeting re-transcription** with a more accurate model and a fixed language (the
+  interface language by default): no more French/English mix from the live pass.
+- **Speakers**: identified at the end of the meeting ("Speaker 1, 2…"), and renamable.
+- **Voice commands**: "*Hey Sténo, search Datadog errors on ms-booking since yesterday*",
+  recognized even mid-sentence, in French or English, or as an aside (hold ⌃⌥Space; on Linux,
+  Ctrl+Alt+Space toggles). Short answer as a notification, full sourced answer in the app.
+  With Claude Code, the agent can rely on **your skills** (Jira, Datadog, code…), always
+  read-only.
+- **Summary**: decisions, actions (who / what / when), open questions, technical points, your
+  notes. Asides never appear in it.
+- **Local AI for the summaries** (optional, **experimental**: summary quality is not measured
+  yet, and the default model may change): a model that runs on your computer writes the
+  summaries, offline and without a subscription. Settings → AI agent → Local AI lists
+  a catalogue of models (fast, balanced, best quality) with their download size, the memory
+  they need, their languages and license, and which ones this computer can run with an
+  estimated time per meeting; download the one you want (nothing is downloaded at install
+  time), delete it any time. It only writes summaries: as the default agent, questions,
+  correlation, action checks, project status and meeting preparation are greyed out (choose an
+  AI agent for "Searches" and "Notes" to keep them). It runs after the meeting, at a lower
+  priority than transcription.
+- **Context and documents**: free text and attached documents (PDF, Excel, CSV, Word,
+  Markdown…; not encrypted PDFs) to steer the summary; an "⚠️ Important changes" section flags
+  whatever contradicts the context. A delay after the meeting leaves time to add them.
+- **Meeting preparation**: upcoming meetings (planned in Sténo or read from the calendar:
+  macOS Calendar; on Linux, GNOME Calendar / Evolution, Google or Microsoft 365 online
+  accounts, or `.ics` files and URLs), invited participants to name the speakers, and
+  AI-guided preparation (a few questions, then a written context). Starting to listen at the
+  planned time picks up the prepared meeting.
+- **Projects**: group meetings by hand (a weekly committee, a client follow-up…) and find their
+  meetings, summaries, pending actions and decisions in one place. Each project has a base
+  context (text and reference documents) and a summary format used for each of its meetings;
+  pick the project when you start listening (Sténo preselects the likely one; menu bar panel and
+  ⌘K too) or later, and filter meetings and actions by project.
+  Recurring meetings already in your history are suggested as projects, to review before anything
+  is attached. A project can set its meetings' language (an English-speaking client, for
+  example): transcription, re-transcription and summary. Each summary of a project starts with
+  "Since last time": what happened to the actions and questions the previous meetings left open
+  (an action restated in the meeting is not duplicated). A project can also narrow Sténo's
+  settings for its meetings: readable folders and connectors, correlation, a shorter transcript
+  retention, or make them all confidential. It can also use another agent, model or reasoning
+  level per use (searches, summary, notes). A project can be exported as a TOML template and
+  imported on another computer or by a teammate (no repositories, connectors or documents; the
+  import never changes which agent is used), and a whole project can be exported as one Markdown document
+  (context, status, actions, decisions and every summary). Two projects can be merged into one (a confidential one only into
+  another confidential one), and Search can be limited to
+  one project (the question to the AI too). While listening in a project's meeting, "*Hey Sténo,
+  where are we on the slot lock action?*" answers from the project's open actions (with the
+  agent's checks), standing decisions and status.
+  The agent can check a project's pending actions, read-only, in its repositories and
+  connectors: for each one it suggests a status with its evidence (a merged change, a closed
+  ticket…), and you confirm or dismiss it. Sténo never closes an action by itself.
+  On request, the agent also writes a project status (where it stands, points of attention,
+  next steps), kept up to date after each new summary and forgotten when one of its meetings is
+  made confidential, deleted or moved (until the next summary). That meeting's open actions and
+  decisions are no longer sent either; what the saved summaries of other meetings already say stays
+  in them unless you regenerate them, and a due date it gave to another meeting's action stays too. The agent may also suggest an update of the base
+  context, which only applies if you accept it. When a meeting takes a decision that replaces an
+  earlier one of the project, the summary says so and the old decision shows as replaced (you
+  can say it still stands). A recurring calendar meeting's series can be linked to a project:
+  its next occurrences join it on their own. A new project's base context can be prepared with
+  a few questions
+  (goal, people, deadlines, vocabulary, points of attention). Before a meeting, the project page
+  and the preparation of a planned meeting show a brief: open actions (overdue first, with the
+  agent's checks), what the last meeting decided and the questions it left open. When listening
+  starts in a project's meeting, a notification reminds you of its overdue actions. The project
+  page also takes questions to the AI about its meetings only ("what did we decide about the
+  export?").
+- **Output formats**: standard, daily, client meeting, workshop, decision meeting, summary
+  email, Slack/Teams message, and your own formats saved on your computer, written by hand or
+  derived from a summary you like. A recurring meeting reuses the format chosen last time.
+- **Correlation** (off, on demand or automatic): the summary is cross-checked against your
+  repositories and connectors.
+- **AI quota used up**: when your plan's limit is reached, the summary (and correlation, project
+  status, action check) is not lost: it waits, still "in preparation", and is tried again on its
+  own at the reset time the agent gives (else after 15 min, 30 min, 1 h, then every 2 h), with a
+  clear notification and "Try again now" on the meeting page. A question asked during a meeting
+  fails at once with a clear message. The transcript stays on your computer, and nothing is sent to
+  another agent behind your back: the meeting page offers "Use Codex for this summary" among your
+  other installed agents (this time only), and Settings → AI agent → "Backup agent when the quota
+  is used up" (off by default) hands such jobs to the agent you pick. Never for a confidential
+  meeting or project, and always under the same read-only policy.
+- **Exports**: formatted copy for Teams/Slack/email, Markdown, PDF, `.txt` transcript,
+  `.srt` / `.vtt` subtitles, and a `.steno` file for another Sténo user (below).
+- **Share a meeting with another Sténo user**: in a meeting's export menu, "Share as a Sténo
+  file…" asks whether the transcript goes in, then saves a `.steno` file (summary with its https
+  links to code and tools, decisions, actions with their checks, participants' names and, when
+  asked, the transcript without asides). Optionally, "Protect with a password" encrypts the file
+  (8 characters at least; it cannot be recovered: give it to the recipient another way than the
+  file). The recipient double-clicks it (macOS and Linux, also
+  while Sténo is running) or uses Meetings → "Open a Sténo file…" (and types the password of a
+  protected file): a window shows what it holds
+  (title, date, sender's name as they typed it, counts, transcript or not) and asks for the project
+  and whether it is confidential; nothing is imported before "Import". A file already imported
+  opens its meeting; a newer export of it offers the update. Same from the command line: `steno
+  export <id> --format steno [--transcript] [--password-file <file>]`, `steno import <file>.steno
+  [--update] [--password-file <file>]` (the password on the file's first line, never on the command
+  line). Never a confidential meeting; nothing is sent anywhere, you pass the file on yourself.
+- **Select several meetings or projects and delete them at once**: a checkbox on each row of the
+  Meetings and Projects lists, "Select all" for the rows shown (after search and filters), Escape
+  to clear. One confirmation says how many will be deleted and names, with the reason, those left
+  out: a meeting being listened to or still to come; for projects, the same choice as for one
+  (keep their meetings, without a project, or delete them too: you then type how many meetings
+  will be deleted, as you type a project's name to delete it with its meetings), and a project
+  with a meeting being listened to is left out when its meetings would be deleted. Same from the
+  command line: `steno meetings delete <id>… [--yes]`.
+- **History**: full-text search, decisions and actions, natural-language questions, and a
+  read-only MCP server (`steno mcp`) for your agents, which also exposes projects (status, open
+  actions with their checks, standing decisions) and filters every tool by project.
+- **Sténo in your agent**: a skill and the MCP server installed in one click in Claude Code,
+  Codex… ("*rewrite yesterday's summary as a client email*", "*what are my open actions?*",
+  "*where does project Orion stand?*", "*stick to project Orion*").
+- UI and summaries in **English or French** (follows the system automatically); light, dark or
+  automatic theme.
+
+## Requirements
+
+**Everywhere**
+- At least one agent CLI installed and signed in: `claude`, `codex`, `gemini`, `opencode`…
+- About 2 GB of disk space for the audio models.
+- Optional local AI for the summaries: 2 to 8 GB more for the model you download, and 8 to
+  18 GB of memory depending on the model. An Apple Silicon Mac writes a summary in a few
+  minutes; on Linux it runs on the processor (one with AVX2, 2013 or later) and takes longer
+  (`steno doctor` gives an estimate).
+
+**macOS**: macOS 14.2 or later. The prebuilt release is for Apple Silicon; an Intel Mac builds
+from source (untested).
+
+**Linux** (Ubuntu 22.04+, Debian 12+): a desktop with PipeWire (and `pipewire-pulse`, present
+by default on recent Ubuntu and Debian) or PulseAudio. A recent 4-core processor is enough:
+transcription runs on the CPU (about ten times faster than real time). The prebuilt `.deb` is
+for amd64 and runs on every version listed (glibc 2.35 or later); arm64 builds from source.
+
+**Prebuilt release only**: `curl` and `ssh-keygen` (OpenSSH, to verify the download), both
+present on macOS, Debian and Ubuntu; if `ssh-keygen` is missing: `sudo apt install openssh-client`.
+No GitHub account needed.
+
+**Building from source only**:
+- macOS: the Xcode developer tools (`xcode-select --install`, Swift 5.10+);
+- Linux: the build packages, installed by `make deps` (`build-essential`, `meson`, `clang`,
+  `libwebkit2gtk-4.1-dev`, `libpulse-dev`…). Ubuntu 22.04's `meson` is too old (0.63 or later
+  is needed): also run `pipx install meson`;
+- both: stable Rust 1.91 or newer (`rustup`), Node 22 (to build the interface) and CMake (it
+  builds llama.cpp for the local AI; `brew install cmake` on macOS, in `make deps` on Linux).
+
+## Installation
+
+### Prebuilt release (Apple Silicon Mac, Debian / Ubuntu amd64)
+
+No Rust, Node or Xcode needed: the install script downloads the latest release and checks its
+signature: the package's SHA-256 must be listed in the release's `SHA256SUMS`, signed with the
+release key (`ssh-keygen`). The maintainer signs each release on their own computer, after
+checking that every package was built by this repository's Release workflow from the matching
+tag (GitHub artifact attestation). It then installs it:
+- on macOS, it signs the app on your Mac with the local "Steno Local Signing 2" identity, so
+  permissions are kept across updates (macOS asks to let `codesign` use the key: choose
+  "Allow", not "Always Allow");
+- on Linux, it installs the `.deb` with `apt`.
+
+```bash
+curl -fsSL https://getsteno.app/install -o install.sh && sh install.sh
+```
+
+`https://getsteno.app/install` serves [`scripts/install.sh`](scripts/install.sh) from `main`:
+read it before running it if you like. A given version: `sh install.sh 0.4.1`.
+
+What it installs: on macOS, `/Applications/Steno.app` (`APP_DIR=…` to change it) and the CLI
+`~/.local/bin/steno` (`BIN_DIR=…`), then the speech models; on Linux, the `steno` package
+(app, CLI, desktop entry). Then launch Sténo and run `steno doctor`.
+
+To build from source instead (contributors, Intel Macs, other Linux systems), follow the
+sections below.
+
+### Step by step, for scripts and AI agents
+
+Exact commands, with a check after each step. Every failure message says what is missing and
+how to install it.
+
+1. **Prerequisites** (prebuilt release):
+   ```bash
+   uname -sm                  # expected: "Darwin arm64" or "Linux x86_64"
+   sw_vers -productVersion    # macOS only: 14.2 or later
+   command -v curl ssh-keygen # both must be found
+   ```
+   Missing `ssh-keygen` (Debian / Ubuntu): `sudo apt install openssh-client`.
+2. **Install** (non-interactive except for `sudo` on Linux):
+   ```bash
+   curl -fsSL https://getsteno.app/install -o install.sh && sh install.sh
+   ```
+   Success ends with `✅ Sténo X.Y.Z is installed`. A failed signature check installs nothing.
+   On macOS, an ending with `⚠️  Sténo X.Y.Z is installed, but its audio component (steno-audio) could not start` means recording will not work: run `~/.local/bin/steno doctor`.
+3. **Check**:
+   ```bash
+   ~/.local/bin/steno --version   # macOS (Linux: steno --version)
+   ~/.local/bin/steno doctor      # what is still missing (agent, permissions, models…)
+   ```
+   If `steno` is not found on macOS, add `~/.local/bin` to `PATH`.
+4. **First launch**: open Sténo (macOS: `open /Applications/Steno.app`). The setup assistant
+   asks for the macOS permissions (microphone, system audio): only the user can grant them,
+   in the dialogs macOS shows.
+
+If the machine has no prebuilt package (Intel Mac, arm64 Linux, another distribution), build
+from source instead: `git clone https://github.com/NakileSolutions/Steno.git steno && cd steno`,
+then `make deps` (Linux only) and `make install`. `make install` checks its prerequisites first
+and says how to install any that are missing.
+
+| Message | Fix |
+|---|---|
+| `ssh-keygen is needed` | `sudo apt install openssh-client`, then run again |
+| `predates signed releases` | a version released before signed checksums: install a recent one, or `brew install gh` / `sudo apt install gh` |
+| `verification failed` | nothing was installed; try again later, report it if it persists |
+| `prebuilt packages are for Apple Silicon Macs only` / `for amd64 only` | build from source |
+| `The Xcode developer tools are missing` | `xcode-select --install`, then run again |
+| `Node.js … is too old` / `Node.js 22 is missing` | `brew install node@22` / `nvm install 22` |
+| `Rust is missing` | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh`, new terminal |
+| `Missing: … Install the build packages: make deps` | `make deps` |
+
+### macOS
+
+```bash
+git clone https://github.com/NakileSolutions/Steno.git steno && cd steno
+make install     # builds the audio sidecar, the UI and the app, signs locally,
+                 # installs /Applications/Steno.app and the CLI ~/.local/bin/steno,
+                 # downloads the audio models
+open /Applications/Steno.app
+```
+
+The app is built on your Mac, without an Apple developer account: macOS does not block it
+since it was not downloaded. It is signed with a local certificate created once in your
+keychain ("Steno Local Signing 2"), so that macOS permissions (microphone, system audio…) are
+kept from one update to the next. At each install, macOS asks to let `codesign` use that key:
+choose "Allow", not "Always Allow" (see `SECURITY.md`). To install it elsewhere:
+`make install APP_DIR=~/Applications`.
+
+On first launch, the assistant walks you through: macOS permissions (microphone, system audio,
+optional accessibility) or, on Linux, a sound and shortcut check; choosing and testing the
+agent; readable repositories; connectors; wake word and voice test. Command-line equivalent:
+`steno init`. Diagnostics at any time: `steno doctor`.
+
+### Linux (Debian, Ubuntu)
+
+```bash
+git clone https://github.com/NakileSolutions/Steno.git steno && cd steno
+make deps        # build packages (once, asks for sudo)
+make install     # builds the audio sidecar, the UI and the app, installs into ~/.local
+                 # (app, "Sténo" desktop entry, CLI ~/.local/bin/steno),
+                 # downloads the audio models (≈ 700 MB)
+```
+
+Launch "Sténo" from your applications. Nothing is installed outside your home folder
+(`~/.local/lib/steno`, `~/.local/share/applications`, `~/.local/bin`); data goes to
+`~/.local/share/Steno` and models to `~/.local/share/Steno/models`. There is no system
+permission to grant: the microphone and the audio of video-conferencing apps go through your
+session's sound server.
+
+Debian package instead: `make deb` produces `target/release/bundle/deb/Steno_<version>_*.deb`
+(`sudo apt install ./target/release/bundle/deb/*.deb`); the models are then downloaded on
+first launch.
+
+Linux specifics:
+- **Video-conferencing apps**: the unofficial Teams client (Teams for Linux), Slack, Zoom,
+  Webex, Discord (.deb, Snap or Flatpak packages); Teams and Meet in a browser through the
+  "Browser" entry. Sténo captures the audio of the call app only, not other apps.
+- **Global shortcuts**: they work under X11. Under Wayland (Ubuntu's default session), create
+  them in Settings › Keyboard › Custom Shortcuts with the commands Sténo shows
+  (`steno-app --toggle`, `--aside`, `--note`). The tray icon menu and the desktop entry also
+  offer these actions.
+- **Status bar**: under GNOME, Sténo's icon needs the "AppIndicator" extension (installed by
+  default on Ubuntu).
+- **Call title**: read from X11 windows (Electron apps often go through XWayland); otherwise
+  the meeting takes the calendar title or a dated title.
+- **Calendar**: GNOME Calendar / Evolution (online accounts included) is read automatically.
+  Other calendars: one `.ics` URL or file per line in `~/.local/share/Steno/calendars.txt`
+  (for example a Google calendar's "secret address in iCal format", or a published Outlook
+  calendar). Addresses must start with `https://` (or `webcal://`): a plain `http://` address
+  would send the secret link unencrypted, so it is ignored, with a warning in the log.
+- **Speakers**: echo cancellation (WebRTC) removes the participants' voices from your mic when
+  sound plays through speakers; it turns itself off with a headset.
+
+### After installation
+
+**Updates**: Sténo checks GitHub for a new published version and shows it in the sidebar.
+"Install" (Settings → Updates) then works in one of two ways, and you only need to restart:
+- if you built Sténo from source, it moves your sources to the published version and runs
+  `make install` again;
+- if you installed the prebuilt release, it downloads the new one, verifies its signature
+  and installs it. On a Mac the app is signed again with your local
+  identity; on Linux, `pkexec` asks for your password.
+
+Installation can be automatic (outside meetings). By hand: `git pull && make install`,
+`sh install.sh`, or `steno update --install`.
+
+**Switching from a build from source to the prebuilt release**: when your sources cannot be
+updated (local changes, another branch, a missing build tool), Settings → Updates offers to
+install the prebuilt version instead, after you confirm (`steno update --install --prebuilt`
+from the command line). You can also run the install command above at any time. Later updates
+then use the prebuilt release. Your meetings and settings are kept; on a Mac the app keeps the
+same signing identity, so its permissions too. On Linux, the install script removes the old
+build from `~/.local` (`lib/steno`, `bin/steno`, `bin/steno-app`, the desktop entry), so the
+menu does not show Sténo twice.
+
+**If Sténo cannot start** (its database cannot be opened: disk full, or a database written by a
+newer version after going back to an older one), it says why in a message, then quits. The
+details are in `steno.log`, in `~/Library/Application Support/Steno/logs/` on macOS and
+`~/.local/share/Steno/logs/` on Linux.
+
+## Usage
+
+| Where | What |
+|---|---|
+| Menu bar (status bar on Linux) | Start / stop listening, in-person meeting, pause, mute mic, latest answers, open Sténo |
+| Window | Meetings (summary, transcript, requests, notes, context), Projects, Live, Search, Decisions & actions, Settings |
+| Voice | "*Hey Sténo, search / check / take a note / summarize / cancel…*", "*Hey Sténo, stop listening*" (French or English; wake word and verbs are configurable) |
+| Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note (Linux: Ctrl+Alt+…, or `steno-app --toggle / --aside / --note` bound in the desktop settings) |
+| CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno skill install` |
+
+Give your agent read-only access to your meetings: `steno skill install` (or Settings →
+Agent → "Sténo in your agent"). The skill is copied to `~/.claude/skills` and
+`~/.agents/skills`, and the `steno` MCP server is registered in Claude Code and Codex.
+
+## Privacy
+
+- **Audio never leaves your computer.** Transcription runs locally. Temporary audio files are
+  deleted once the meeting is processed: after the summary, written or failed, or as soon as a
+  confidential meeting without a local summary ends (configurable retention, 0 days by default).
+- **Everything is stored locally**: database `~/Library/Application Support/Steno/steno.db` on
+  macOS, `~/.local/share/Steno/steno.db` on Linux (mode 600). No Sténo server, no telemetry,
+  no account.
+- **Delete everything** (Settings → Privacy) erases meetings, projects, saved repositories and
+  connectors, backups and logs, and rewrites the database so no deleted text is left in it.
+  Settings are kept; Claude Code and Codex sessions are cleaned, not the history of other agent
+  CLIs (exact scope in [`SECURITY.md`](SECURITY.md)).
+- **Backups** (full copies of the database, mode 600) sit in the `backups/` folder next to it:
+  one per day of use, kept 7 days at most (less with a shorter transcript retention), and the
+  last two taken before a database update. When you delete a meeting, or the retention deletes
+  transcripts, Sténo replaces them within a minute with a fresh copy that no longer holds them.
+  A backup that fails (full disk…) never stops the retention or the deletion of old audio; you
+  get a notification (once a day) and `steno doctor` shows the cause.
+- **Deleting a meeting** also removes the sessions Claude Code and Codex kept of it in their own
+  history (`~/.claude/projects/`, `~/.codex/sessions/`); the other agents' history is not cleaned
+  (see `SECURITY.md`).
+- **Only text is sent, and only to the AI agent you chose**: when you ask, at the end of the
+  meeting for the summary, and for correlation if you enable it. It is processed under that
+  agent vendor's terms. With the **local AI**, the summary is written on your computer: nothing
+  is sent at all. Its model is downloaded from Hugging Face only when you ask for it (checksum
+  verified); it has no tool, no network access and runs in a separate process.
+- **Confidential meeting** (or project): no AI call that leaves the computer, and it is left out
+  of questions about past meetings and of `steno mcp`. With a local model downloaded, its summary
+  is written on your computer by the local AI only (Settings → Privacy, « Local summary for
+  confidential meetings », on by default; turn it off to keep no summary at all); never
+  correlation, questions or automatic export. Meetings whose title contains "1:1", "RH", "entretien" or
+  "perso" are never correlated (configurable).
+- **Excluded meetings** (Settings → Privacy): a meeting whose title contains one of these words
+  is still transcribed, but made confidential, never sent to an AI that leaves the computer. The title is checked when
+  the meeting starts and whenever it changes (call window, calendar event, rename); such a call
+  also gets no "call detected" notification.
+- **Automatic export** (Settings → Privacy, off by default): one Markdown file per summarized
+  meeting, `<folder>/<meeting id>.md`. A meeting made confidential (directly or through its
+  project) or deleted loses that file; other files in the folder are never touched.
+- **Asides** (held shortcut) are excluded from the summary, the export, search, `steno mcp` and
+  notifications.
+- **The agent only reads** and does not receive the environment's API keys that would switch it
+  from your subscription to API billing, unless explicitly enabled.
+- **Tell participants** the meeting is being transcribed: Sténo offers a message ready to paste
+  into the call chat (in the interface language until you edit it). Depending on your country and context, their consent may be required
+  (GDPR in Europe).
+
+Details and vulnerability reporting: [`SECURITY.md`](SECURITY.md).
+
+## Architecture
+
+```
+audio/StenoAudio/   Swift sidecar: Core Audio capture (process tap of the call app,
+                     HAL microphone), Silero VAD, Parakeet v3 and Canary ASR (FluidAudio),
+                     diarization → JSON lines
+crates/steno-audio-linux/
+                     Rust sidecar for Linux, same protocol: PulseAudio / PipeWire capture
+                     (call app streams, microphone), WebRTC echo cancellation, Silero VAD,
+                     Parakeet v3 and Canary ASR (sherpa-onnx), diarization, EDS calendar
+crates/steno-core/  Rust: SQLite (WAL + FTS5), job queue, wake word, echo filter,
+                     agent adapters, read-only policy, summary, context
+crates/steno-protocol/
+                     Rust: wire types of the sidecar protocol, shared by the core and the
+                     Linux sidecar
+crates/steno-llm/   local AI helper (`steno-llm`, llama.cpp): writes summaries offline,
+                     the JSON block constrained to its schema
+crates/steno-cli/   `steno` CLI: ask, doctor, init, export, mcp, serve, replay, simulate
+app/src-tauri/       Tauri 2 app (menu bar, notifications, global shortcuts)
+app/ui/              Svelte 5 + Vite UI
+agent/               the agent's instructions, playbooks and skill, read-only policy
+fixtures/            45-minute synthetic meeting and fake agent CLIs for tests
+docs/                component contracts, agent adapters, spikes, handoff
+```
+
+## Development
+
+```bash
+make test        # Rust (unit, acceptance, perf), Swift (macOS), Vitest, Playwright
+make serve       # UI + real core in the browser: the address it prints (http://127.0.0.1:4180/?backend=http&token=…)
+make simulate    # replays the sample meeting through the whole pipeline (fake agent)
+make dev         # app with hot reload, simulated sidecar, fake agent
+cd app/ui && npm run dev   # the UI alone, with sample data
+```
+
+Component interfaces are described in [`docs/contracts.md`](docs/contracts.md), agent CLIs in
+[`docs/adapters.md`](docs/adapters.md), the original plan in [`PLAN.md`](PLAN.md), the project
+status in [`docs/HANDOFF.md`](docs/HANDOFF.md).
+
+## FAQ
+
+**Why does the installer sign the app on my Mac?** Sténo has no Apple developer account, so the
+app is not notarized and macOS would block a downloaded copy. The installer first checks the
+package (signed `SHA256SUMS`, GitHub artifact attestation), then signs it on your Mac with a
+certificate created once in your keychain ("Steno Local Signing 2"), so macOS keeps the
+microphone and system audio permissions across updates. See [Installation](#installation) and
+[`SECURITY.md`](SECURITY.md).
+
+**Does it join the call as a bot?** No. It listens to your computer: your microphone and the
+call app's audio. Nobody in the call sees it, which is why Sténo offers a message to tell the
+participants. It captures audio only, never the screen or video.
+
+**Which speech models does it use?** Parakeet v3 and Canary, run on your computer (FluidAudio,
+with Silero voice detection, on macOS; sherpa-onnx on Linux). They are downloaded once, at
+installation.
+
+**What does it cost?** Sténo is free (MIT). Summaries and questions use the subscription of the
+agent CLI you already have, or the local AI, which costs nothing. Sténo does not pass the
+environment's API keys to the agent, so it never switches it to API billing unless you allow it.
+
+**Windows?** Not supported: capturing a call app's audio and running the speech models are
+written for each system (a Swift sidecar on macOS, PulseAudio / PipeWire on Linux), and there is
+no Windows version of them yet.
+
+## Contributing
+
+Contributions are welcome: open an issue to discuss before a large change, and run
+`make test` before opening a pull request. The `main` branch only accepts pull requests with
+green CI and **signed** commits (GPG or SSH). Code, commits, pull requests and technical docs
+are in **English** (some older docs and comments are still being migrated from French).
+
+How to contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md). Project rules, including for coding
+agents (Claude Code, Codex…): [`AGENTS.md`](AGENTS.md).
+Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
+Releasing a version: [`RELEASING.md`](RELEASING.md).
+
+## Contributors
+
+<a href="https://github.com/NakileSolutions/Steno/graphs/contributors">
+  <img src="https://raw.githubusercontent.com/NakileSolutions/Steno/assets/contributors.svg" alt="Sténo contributors" />
+</a>
+
+## License
+
+[MIT](LICENSE) © 2026 The Sténo contributors. Audio models and third-party libraries have their own
+licenses: see [`NOTICE.md`](NOTICE.md).
+
+---
+
+<sub>Website: <a href="https://getsteno.app">getsteno.app</a></sub>

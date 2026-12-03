@@ -162,6 +162,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [What is perplexity in a language model?](https://outcomeschool.com/blog/perplexity-in-language-models)
 - What is Grouped-Query Attention (GQA), and how does it differ from Multi-Head Attention (MHA)?
   - Answer: [Grouped Query Attention](https://outcomeschool.com/blog/grouped-query-attention)
+- What is Multi-Head Latent Attention (MLA), and how does it reduce the KV cache?
+  - Answer: [How does Multi-Head Latent Attention work?](https://outcomeschool.com/blog/multi-head-latent-attention-mla)
 - How does Sliding Window Attention work?
   - Answer: [How does Sliding Window Attention work?](https://outcomeschool.com/blog/how-does-sliding-window-attention-work)
 - How do Attention Sinks work?
@@ -777,6 +779,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [What is Explainable AI?](https://outcomeschool.com/blog/explainable-ai-xai)
 - What is the difference between interpretability and explainability?
 - What is mechanistic interpretability, and why do AI labs invest in it?
+  - Answer: [How does Mechanistic Interpretability work?](https://outcomeschool.com/blog/mechanistic-interpretability)
 - How do you build trust with users in AI-powered applications?
 - What are adversarial attacks on AI systems, and how do you defend against them?
 - What is data poisoning, and how can it affect AI models?

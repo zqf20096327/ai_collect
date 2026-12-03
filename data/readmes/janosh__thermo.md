@@ -2,7 +2,7 @@
 
 <h4 align='center'>
 
-[![This project supports Python 3.8+](https://img.shields.io/badge/Python-3.8+-blue.svg?logo=python&logoColor=white)](https://python.org/downloads)
+[![This project supports Python 3.11+](https://img.shields.io/badge/Python-3.11+-blue.svg?logo=python&logoColor=white)](https://python.org/downloads)
 [![GitHub Repo Size](https://img.shields.io/github/repo-size/janosh/thermo?label=Repo+Size)](https://github.com/janosh/thermo/graphs/contributors)
 </h4>
 
@@ -16,15 +16,15 @@ Consequently, searches have been unable to effectively guide experimentalists in
 
 ## Setup
 
-To check out the code in this repo, reproduce results and start contributing to the project, clone the repo and create a `conda` environment containing all dependencies by running the following command (assumes you have `git` and `conda` installed)
+To check out the code in this repo, reproduce results and start contributing to the project, clone the repo, install it with its dependencies and set up the [`prek`](https://github.com/j178/prek) git hooks (assumes you have `git` and [`uv`](https://docs.astral.sh/uv) installed)
 
 ```sh
-git clone https://github.com/janosh/thermo \
-&& cd thermo \
-&& pip install -r requirements.txt
-&& pre-commit install
+git clone https://github.com/janosh/thermo
+cd thermo
+uv pip install -e .
+prek install
 ```
 
 ## Usage
 
-Run any of the files in [`src/notebooks`](https://github.com/janosh/thermo/tree/main/notebooks). The recommended way to work with those files is using [VS Code](https://code.visualstudio.com) and its [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python). You'll see the results of running those files [in an interactive window](https://code.visualstudio.com/docs/python/jupyter-support-py) (similar to Jupyter).
+Run any of the files in [`notebooks`](https://github.com/janosh/thermo/tree/main/notebooks). The recommended way to work with those files is using [VS Code](https://code.visualstudio.com) and its [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python). You'll see the results of running those files [in an interactive window](https://code.visualstudio.com/docs/python/jupyter-support-py) (similar to Jupyter).

@@ -10,7 +10,7 @@
 
 [![release](https://img.shields.io/npm/v/@sputnikzaychik/dsh-qq-bot?style=flat-square&label=release&color=6f83ff)](https://www.npmjs.com/package/@sputnikzaychik/dsh-qq-bot)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.0--rc.2-8b5cf6?style=flat-square)](#版本支持政策)
-[![tests](https://img.shields.io/badge/tests-2132%20passing-brightgreen?style=flat-square)](docs/DEVELOPMENT.md)
+[![tests](https://img.shields.io/badge/tests-2186%20passing-brightgreen?style=flat-square)](docs/DEVELOPMENT.md)
 [![node](https://img.shields.io/badge/node-%E2%89%A522.6-339933?style=flat-square)](https://nodejs.org/)
 [![license](https://img.shields.io/badge/license-MIT-536990?style=flat-square)](LICENSE)
 
@@ -20,27 +20,25 @@
 
 - **一套插件接六种协议**：OneBot 11（默认）/ OneBot 12 / Satori / Milky / QQ 官方机器人 / acid-uds（直连协议端 socket），换协议只是设置里的一个下拉。
 - **群管理与权限**：禁言、踢人、撤回、名片、群名、管理员、全员禁言；拥有者 / 高级管理员 / 动态授权 / 本群身份四路取并集。
-- **Agent 有 10 个工具**：联网搜索、抓网页、图片反搜、生图、发表情包、读聊天记录、群管理、改设置。
+- **Agent 有 11 个工具**：联网搜索、抓网页、图片反搜、生图、发表情包、读聊天记录、群管理、改设置、发文件。
 - **只有一条运行时依赖**：`@deepseek-ai/schemastery`（须与宿主同版本）；其余走 Node 22 内置的 `WebSocket` / `fetch`，适配器是零依赖子进程。
 
-[更新内容](#v0144-更新内容) · [版本支持](#版本支持政策) · [安装](#安装与更新) · [接上 QQ](#接上-qq) · [能力](#它能做什么) · [协议](#协议与连接方式) · [工具](#agent-能用的工具) · [常见问题](#常见问题)
+[更新内容](#v0145-更新内容) · [版本支持](#版本支持政策) · [安装](#安装与更新) · [接上 QQ](#接上-qq) · [能力](#它能做什么) · [协议](#协议与连接方式) · [工具](#agent-能用的工具) · [常见问题](#常见问题)
 
-## v0.14.4 更新内容
+## v0.14.5 更新内容
 
-- **官方协议下 @ 机器人终于会回了**：群里 @ 它没反应，根因是 `mentions` 里装的是平台下发的 openid、
-  `self_id` 是机器人 id / QQ 号，两者永远不相等，`group.requireAt` 于是恒失效而且不报错。
-  现在按事件语义补一次点名；只开「全量消息」的部署可以给适配器设 `QQ_BOT_SELF_OPENID` 来认 @。
-- **按钮点了有反应了**：官方协议的按钮互动以前撞同一道 @ 闸门被丢掉，现在会正常进会话。
-- **官方 bot 的回复可以真渲染 markdown**：`reply.officialMarkdown`（默认开，只对官方协议生效）
-  把回复改成 `msg_type=2`，代码块 / 加粗 / 列表能显示；机器人没开通 markdown 权限时自动回退纯文本，不丢回复。
-- **dsh 的审批可以改在 QQ 私聊点**：`approval.enabled`（默认开，只对官方协议生效）把网页那个
-  「允许一次 / 拒绝」弹窗转成私聊按钮卡，人不在电脑前也能批；只接管本插件的 QQ 会话，网页会话照旧。
-- **流程授权也能点按钮**：`flowAuth.qqApproval`（默认开，只对官方协议生效）把「回 6 位动态码」
-  换成私聊按钮卡，点「允许一次」即签一次性授权。
-- **设置页按协议分流**：官方 bot 那套（markdown / 审批卡 / 按钮授权）与 TOTP 那套（动态码 / 恢复码 / 试错上限）
-  各显示各的；开关残留也不会把按钮卡发到不认它的适配器。
-- **顺手修掉两处**：markdown 回退以前是死路径（适配器归一化 send 帧时把回退正文丢了），现在真的会回退；
-  连续两次审批时旧卡只删表不结算，前一个审批会一直悬着，现在按取消结掉。
+- **官方 bot 可以直接发文件了**：新工具 `qq_send_file` 把工作区里的方案 md / 报告 / 表格 / 截图 / 压缩包
+  发成 QQ 文件（单文件上限 20MB），聊天里只留一句摘要；以前官方协议只会吐一句「[文件]」。
+- **文件只发给你本人**：群里让它发文件，文件私发到你私聊、群里只留摘要；要往群里发必须显式指定群号。
+- **四道闸**：只有 QQ 官方协议注册、只有拥有者能用、只发会话工作区里的文件（软链绕不过去）、
+  内容像 token / 密码 / 私钥 / 卡密时即使在工作区内、即使只发私聊也要先审批；拒绝/超时一律不发。
+- **大文件不能当绕过口**：媒体按真实格式放行，其余超过 2MB 的文件不扫内容但必须审批。
+- **审批卡更好读**：两段式排版（做什么 / 为什么），文件名会做清洗，不会被伪造卡片结构。
+- **附件通道补齐**：markdown + 附件不再丢附件；`upload_group_file` / `upload_private_file`
+  动作可用于流程产物投递。
+- **官方协议 @ 判定可以配 openid 了**：`protocols.qqOfficial.selfOpenId`（设置页可填），
+  开了全量消息也能认出「@机器人」。
+- 完整记录见 [CHANGELOG](CHANGELOG.md)。
 
 ## 版本支持政策
 
@@ -48,7 +46,7 @@
 
 | 项目 | 当前说明 |
 | --- | --- |
-| 插件发行版 | `0.14.4`（npm 包 `@sputnikzaychik/dsh-qq-bot`） |
+| 插件发行版 | `0.14.5`（npm 包 `@sputnikzaychik/dsh-qq-bot`） |
 | DSH 版本 | **≥ `0.2.0-rc.2`**；`0.2.1` 系列（rc.2 / rc.3 / rc.5）实测通过 |
 | Web | `dsh web` 部署用 `--profile web` |
 | 桌面端 | DSH Desktop 用 `--profile desktop`，插件在应用内 **插件** 页面安装 |
@@ -127,6 +125,7 @@ dsh --profile web --dump-config
 | 联网与媒体 | `qq_websearch` 联网搜索（后端优先级可手动排序）、`qq_webfetch` 抓网页（可走代理 / Moli 渲染）、`qq_imgsearch` 反搜、`qq_draw` 生图发群 |
 | 看图 | 识图模型留空（默认）时图片作为附件直接提交进会话，由会话模型自己看图，文本里标注图片文件名；显式填了识图模型则先识别再并入回答；群内近期图片由 AI 按需自取（不硬塞上下文） |
 | 表情包 | 本地目录即图库（子目录 = 系列），`index.json` 索引 + AI 自动打标；`qq_sticker` 按标签挑一张发到当前会话 |
+| 文件发送（官方协议） | `qq_send_file` 把工作区里的方案 / 报告 / 表格 / 截图直接发成 QQ 文件；仅拥有者可用，群里要的也只私发你本人；工作区外或内容敏感要先审批 |
 | 主动发言（可选） | 到点看一眼群里聊什么，自己决定要不要接话；判断与发言可分用两个模型，可复用 `dsh-soul-md` 的人格 |
 | 流程授权（可选） | 子代理 / 队友 / 工作流 / 第三方抓取（`moli_fetch`）被拦下时，私聊回一次 6 位动态码才放行；QQ 官方机器人没有动态码链路，改成私聊点「允许一次 / 拒绝」按钮卡（dsh 自己的审批也可这样转过来） |
 | 人格 | 每个 QQ 会话可套自定义人格，或指定专属 agent preset |
@@ -176,7 +175,7 @@ dsh --profile web --dump-config
 
 ## Agent 能用的工具
 
-插件向 DSH 注册 10 个工具（访客只看到白名单里的）：
+插件向 DSH 注册 11 个工具（访客只看到白名单里的）：
 
 | 工具 | 用途 |
 | --- | --- |
@@ -190,6 +189,7 @@ dsh --profile web --dump-config
 | `qq_sticker` | 表情包图库：按标签/系列找图并发表情（受概率 / 每小时上限 / 同图去重闸门约束） |
 | `qqconfig` | **仅拥有者私聊**：在 QQ 里改白名单 / 发言参数等设置（两步确认） |
 | `qqauth` | **仅拥有者私聊**：流程授权的申请与状态查询 |
+| `qq_send_file` | **仅拥有者 + 仅 QQ 官方协议**：把服务器上的文件发到 QQ（图片 / 视频 / 任意文件，默认 20MB）；工作区内直接发，工作区外或内容敏感先审批，群里要的也只私发你本人 |
 
 两条路径分工不同：`qq_webfetch` 的 Moli 渲染分支（含访客可用）由**内网拒绝 + 本地校验代理**保证安全；dsh-moli 的原装工具
 `moli_fetch` 不在里面，它只设**一道**验证墙——默认进 `flowAuth.gatedTools`，开关打开后拥有者私聊调用要过一次 6 位动态码；QQ 官方机器人改成点按钮卡（`flowAuth.qqApproval`），dsh 自己的沙箱审批也能转到私聊（`approval.enabled`）。
@@ -225,10 +225,10 @@ npx tsc --noEmit        # 类型检查（JSDoc + checkJs，不引入构建产物
 
 | 文档 | 内容 |
 | --- | --- |
-| [DEVELOPMENT.md](docs/DEVELOPMENT.md) | 本地开发与测试（51 套件 / 2132 项）、完整配置参考、工具细节、文件清单、设计取舍、发布流程 |
+| [DEVELOPMENT.md](docs/DEVELOPMENT.md) | 本地开发与测试（52 套件 / 2186 项）、完整配置参考、工具细节、文件清单、设计取舍、发布流程 |
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | 分层图、模块职责、关键数据流、身份契约、已知边界 |
 | [USAGE.md](docs/USAGE.md) | 连接模式细节、权限与指令表、表情包图库、排错手册 |
-| [CHANGELOG.md](CHANGELOG.md) | 0.1.0 → 0.14.4 的完整演进 |
+| [CHANGELOG.md](CHANGELOG.md) | 0.1.0 → 0.14.5 的完整演进 |
 | [AI-DISCLOSURE.md](docs/AI-DISCLOSURE.md) | AI 生成方式、验证到什么程度、**尚未验证清单**（用前务必读） |
 | [MEMORY.md](docs/MEMORY.md) | 「人设 + 长期记忆 + 语义检索 + 压缩不遗忘」的实践笔记（实验田，无安装脚本） |
 | [SECURITY.md](docs/SECURITY.md) | 安全模型与漏洞报告方式（别在公开 issue 里贴细节） |

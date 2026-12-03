@@ -1,7 +1,8 @@
 # Buyer Eval
 
+[![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dsalespeak-ai%252Fbuyer-eval-skill%26metric%3Drelease)](https://hol.org/registry/plugins/salespeak-ai%2Fbuyer-eval-skill?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=salespeak-ai%2Fbuyer-eval-skill&ref=plugin-author-a4da5ec3)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-4.1.1-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.1.2-blue)](CHANGELOG.md)
 
 **An AI analyst for buying B2B software.**
 
@@ -88,6 +89,8 @@ git clone https://github.com/salespeak-ai/buyer-eval-skill.git ~/.claude/skills/
 ```
 
 Per project instead: clone into `.claude/skills/buyer-eval-skill`.
+
+Without git: download [`skill.zip`](https://github.com/salespeak-ai/buyer-eval-skill/releases/latest/download/skill.zip) from the latest release and unzip it into your skills folder (it unpacks to `buyer-eval-skill/`). To update a zip install, download it again; the in-skill updater only works on a git clone.
 
 ## Use
 

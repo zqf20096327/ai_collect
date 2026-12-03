@@ -3,7 +3,7 @@
 CoSens turns confirmed task evidence into reusable Recipes. The SDK is available in TypeScript and Python. Both provide Execution, Rubrics, and Recipe atomic functions in two modes with the same methods and results:
 
 - **Cloud (default)**: `RSIClient()` sends the evidence files you name to the CoSens RSI gateway. Select `region` (`CN`, `US`, or `CN-dev`) or set `COSENS_RSI_BASE_URL`. Use `COSENS_API_KEY` or pass `api_key` when constructing the client.
-- **Local**: `RSIClient(data_dir=..., config=...)` runs the Worker on your machine with your own tool-calling model. To publish a Recipe or download a missing baseline, set `config.rsi_base_url` or `COSENS_RSI_BASE_URL`.
+- **Local**: `RSIClient(data_dir=..., config=...)` runs the Worker on your machine with your own tool-calling model. To publish a Recipe or download a missing baseline, select `region` (`CN`, `CN-dev`, or `US`) or configure the gateway address.
 
 ```text
 Host Hook → SDK → (cloud service | local SQLite queue) → worker
@@ -21,7 +21,7 @@ Before deriving new Rubrics, the worker reads context and files with the `feedba
 
 When the learning evidence includes a correction, the worker records likely causes and their source references in `execution_get` → `analysis.attribution`. Recipe generation uses those findings to write reusable steps or checks. A successful `recipe_test` shows that the Recipe met the Rubrics on the test input.
 
-Recipe and Rubric rules generalize historical examples into conditions, transformations and checks. The worker retries generation when it detects copied learning records. The evaluator receives only criteria, required flags and the pass threshold from the Rubric. Evidence references remain available for learning audits.
+Recipe and Rubric rules generalize historical examples into conditions, transformations and checks. When Recipe generation copies learning records, the worker identifies where to look and asks the model to use reusable rules and placeholders. The evaluator receives only criteria, required flags and the pass threshold from the Rubric. Evidence references remain available for learning audits.
 
 During Recipe analysis the worker asks for clarification only when the evidence leaves multiple plausible interpretations of a reusable rule and the choice changes a future outcome or the rule's applicability. The worker applies rules supported by the evidence directly and expresses differences that future inputs or established conditions can resolve as parameters or branches.
 

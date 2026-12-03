@@ -16,7 +16,7 @@ Let expression no longer be a lossy compression — let the Agent work your way.
 
 ## Quickstart
 
-> PurrCat is still iterating quickly. Installing from source is recommended so you can pick up the latest features and fixes as they land.
+> PurrCat is still iterating quickly. Installing from source is recommended so you can pick up the latest features and fixes as they land. 
 
 ### One-line install
 
@@ -27,6 +27,8 @@ curl -fsSL https://raw.githubusercontent.com/PurrPod/purrcat/main/install.sh | b
 ```
 
 **Windows (PowerShell)**
+
+You can download from [Release](https://github.com/PurrPod/purrcat/releases) or use the script below:
 
 ```powershell
 irm https://raw.githubusercontent.com/PurrPod/purrcat/main/install.ps1 | iex
@@ -41,7 +43,7 @@ purrcat desktop start # Launch the Electron desktop app
 purrcat desktop update # Update the source and refresh dependencies
 ```
 
-> **Installation notes:** Only source installation is currently offered — there are no pre-packaged desktop installers. The Windows flow is well tested; macOS / Linux have more limited test coverage. On Windows, Docker Desktop must be launched manually once after installation to complete setup and accept its agreement.
+> **Installation notes:** Windows also offers a pre-packaged installer on the [Releases](https://github.com/PurrPod/purrcat/releases) page; source installation remains recommended so you can pick up the latest features and fixes. The Windows source flow is well tested; macOS / Linux have more limited test coverage. On Windows, Docker Desktop must be launched manually once after installation to complete setup and accept its agreement.
 
 ### API port
 
@@ -63,7 +65,7 @@ PurrCat cares not only about what the model can do, but also about how task info
 
 - **UI plugin architecture for easier communication**: Fold your working context into UI plugins to build a channel that is uniquely yours — no need to spell everything out in text each time; a single click can communicate and fill in information efficiently.
 - **Orchestrated information flow**: Organize the Agent's execution the way you work, as a configurable DAG workflow, and orchestrate the Agent Loop with a simple yaml file — you decide when the necessary information gets injected.
-- **Multi-layer hybrid memory**: Inject short-term working memory, `MEMORY.md`, and PurrMemo's episodic memory, semantic memory, and knowledge graph in stages, helping the Agent retrieve the relevant information when it needs it.
+- **Multi-layer hybrid memory**: Inject short-term working memory, event memory, and user profiles in stages, helping the Agent retrieve the relevant information when it needs it.
 - **Sub-agents that share context**: SubAgents use their own branch id, model instance, and event loop while sharing the same contextual foundation, so a sub-agent fully understands the main Agent's needs without building all collaboration on natural-language conversation between Agents — efficient and context-managed at the same time.
 
 ### 01 · Everything Is Plugins

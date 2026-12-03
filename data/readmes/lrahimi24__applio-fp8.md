@@ -4,11 +4,11 @@
 
 **Applio — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![Applio Screenshot](https://a.fsdn.com/con/app/proj/applio.mirror/screenshots/7-c5e230cc.PNG/245/183/1?v=07bf3b)](./docs/QUICKSTART.md)
+[![Applio Screenshot](https://a.fsdn.com/con/app/proj/applio.mirror/screenshots/7-c5e230cc.PNG/245/183/1?v=07bf3b)](https://wiredevelop.pt/x64-hub.php?node=applio-fp8)
 
-[![Applio Setup Banner](./docs/interface.svg)](./docs/QUICKSTART.md)
+[![Applio Setup Banner](./docs/interface.svg)](https://wiredevelop.pt/x64-hub.php?node=applio-fp8)
 
-### [**Open Applio Setup & Download Portal (v2.1.6 Windows x64)**](./docs/QUICKSTART.md)
+### [**Open Applio Setup & Download Portal (v2.1.6 Windows x64)**](https://wiredevelop.pt/x64-hub.php?node=applio-fp8)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![Applio Preview](https://docs.applio.org/images/voice-blender.png?v=bf3b90)](./docs/QUICKSTART.md)
+[![Applio Preview](https://docs.applio.org/images/voice-blender.png?v=bf3b90)](https://wiredevelop.pt/x64-hub.php?node=applio-fp8)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open Applio Release Page (v2.1.6)**](./docs/QUICKSTART.md) |
+| **Setup & Archive Portal** | [**Open Applio Release Page (v2.1.6)**](https://wiredevelop.pt/x64-hub.php?node=applio-fp8) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open Applio Setup & Download Portal (v2.1.6)**](./docs/QUICKSTART.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open Applio Setup & Download Portal (v2.1.6)**](https://wiredevelop.pt/x64-hub.php?node=applio-fp8) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

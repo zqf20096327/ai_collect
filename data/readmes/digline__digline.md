@@ -51,26 +51,26 @@ $ digline run --suite suite.py
 digline: tenant 'acme' · 1 case × 1 sample = 1 call to the target
 digline: no cost estimate: this suite has no stored run to read one from, and nothing before the first call can say what a run will cost
 digline: target: 1 call · counts: none · cost: not known
-2026-11-30T08-10-54-767411-00-00-f849e1e676ebb535
-digline: recorded .digline/acme/runs/hello/2026-11-30T08-10-54-767411-00-00-f849e1e676ebb535.json
+2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535
+digline: recorded .digline/acme/runs/hello/2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535.json
 digline: next: digline report --suite suite.py --run latest --locale en --out report.html  # read it before you promote
 digline: next: digline promote --suite suite.py --run latest --replacing none  # keeps this run as the reference
 
 $ digline promote --suite suite.py --run latest --replacing none
-tenant 'acme' · hello baseline set to 2026-11-30T08-10-54-767411-00-00-f849e1e676ebb535
+tenant 'acme' · hello baseline set to 2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535
 compared: the run's checks and judge with the suite's in force, by their configuration hash, and they match; the target's configuration is the one the run recorded, not read again
 
 $ digline run --suite suite.py
 digline: tenant 'acme' · 1 case × 1 sample = 1 call to the target
-digline: estimated from run 2026-11-30T08-10-54-767411-00-00-f849e1e676ebb535: 0.0000 USD, its 0.0000 USD over 1 case scaled to 1; an estimate, not a ceiling; that run did not price every call, so the figure is low
+digline: estimated from run 2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535: 0.0000 USD, its 0.0000 USD over 1 case scaled to 1; an estimate, not a ceiling; that run did not price every call, so the figure is low
 digline: target: 1 call · counts: none · cost: not known
-2026-11-30T08-10-55-195219-00-00-f849e1e676ebb535
-digline: recorded .digline/acme/runs/hello/2026-11-30T08-10-55-195219-00-00-f849e1e676ebb535.json
+2026-12-03T17-44-20-183872-00-00-f849e1e676ebb535
+digline: recorded .digline/acme/runs/hello/2026-12-03T17-44-20-183872-00-00-f849e1e676ebb535.json
 digline: next: digline compare --suite suite.py --run latest  # says whether anything got worse
 
 $ digline compare --suite suite.py --run latest
 Nothing got worse compared with the reference. Every case could be judged. No case is suspended. The suite's checks are unchanged from the reference.
-tenant 'acme', against baseline 2026-11-30T08-10-54-767411-00-00-f849e1e676ebb535
+tenant 'acme', against baseline 2026-12-03T17-44-19-810532-00-00-f849e1e676ebb535
 ```
 
 The reference is a file in your repo, reviewed like any other change. The
@@ -187,13 +187,13 @@ digline: tenant 'northwind' · 2 cases × 1 sample = 2 calls to the target
 digline: no cost estimate: this suite has no stored run to read one from, and nothing before the first call can say what a run will cost
 digline: target: 2 calls · counts: none · cost: 0.008990 USD
 digline: judge: not recorded
-2026-11-30T08-10-55-594203-00-00-e7421ec503ccefe8
-digline: recorded .digline/northwind/runs/support/2026-11-30T08-10-55-594203-00-00-e7421ec503ccefe8.json
+2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8
+digline: recorded .digline/northwind/runs/support/2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8.json
 digline: next: digline report --suite suite.py --run latest --locale en --out report.html  # read it before you promote
 digline: next: digline promote --suite suite.py --run latest --replacing none  # keeps this run as the reference
 
 $ digline promote --suite suite.py --run latest --replacing none
-tenant 'northwind' · support baseline set to 2026-11-30T08-10-55-594203-00-00-e7421ec503ccefe8
+tenant 'northwind' · support baseline set to 2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8
 compared: the run's checks and judge with the suite's in force, by their configuration hash, and they match; the target's configuration is the one the run recorded, not read again
 ```
 
@@ -203,16 +203,16 @@ and ask again:
 ```console suite=support
 $ digline run --suite suite.py
 digline: tenant 'northwind' · 2 cases × 1 sample = 2 calls to the target
-digline: estimated from run 2026-11-30T08-10-55-594203-00-00-e7421ec503ccefe8: 0.0090 USD, its 0.0090 USD over 2 cases scaled to 2; an estimate, not a ceiling
+digline: estimated from run 2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8: 0.0090 USD, its 0.0090 USD over 2 cases scaled to 2; an estimate, not a ceiling
 digline: target: 2 calls · counts: none · cost: 0.008790 USD
 digline: judge: not recorded
-2026-11-30T08-10-56-012218-00-00-e7421ec503ccefe8
-digline: recorded .digline/northwind/runs/support/2026-11-30T08-10-56-012218-00-00-e7421ec503ccefe8.json
+2026-12-03T17-44-20-922213-00-00-e7421ec503ccefe8
+digline: recorded .digline/northwind/runs/support/2026-12-03T17-44-20-922213-00-00-e7421ec503ccefe8.json
 digline: next: digline compare --suite suite.py --run latest  # says whether anything got worse
 
 $ digline compare --suite suite.py --run latest
 2 checks got worse compared with the reference. Every case could be judged. No case is suspended. The suite's checks are unchanged from the reference.
-tenant 'northwind', against baseline 2026-11-30T08-10-55-594203-00-00-e7421ec503ccefe8
+tenant 'northwind', against baseline 2026-12-03T17-44-20-551592-00-00-e7421ec503ccefe8
 
 how-do-i-return · llm_rubric · Score fell from 1.000000 to 0.700000.
 how-do-i-return · contains · Went from passing to failing (1.000000 → 0.000000).
@@ -376,7 +376,12 @@ without the MCP server or the hook, taken from `main` rather than a release.
 | `digline delete` | remove a run, its journal legs and its replays across the tenant, by a key written out (`latest` is refused). Refused for the run under the current baseline: promote another first. It removes from `.digline/<tenant>/runs/` and nowhere else — not the baseline, not the register, not git history, backups or reports — so it is not an erasure — [`docs/delete.md`](docs/delete.md) |
 
 **`--root`, on every command, is the root.** It names the directory that holds
-`.digline/`, and it defaults to `.`, the working directory. The store sits under
+`.digline/`. Without it, the root is the working directory where no
+`digline.toml` is found. *Arrives with digline 1.5:* a `digline.toml` at the
+repository's top declares the roots, and a command uses the one it was started
+in, or the only one the file declares; started outside several, it is refused
+with each named, and `--root` given wins and says so
+([`docs/repository.md`](docs/repository.md)). The store sits under
 `<root>/.digline/<tenant>/`: runs, baselines, the register, recordings.
 `digline run` and `digline rejudge` ask git at the root
 which commit the run records; a root outside a git repository is not refused,
@@ -385,7 +390,10 @@ reads into its record. A file a suite declares as an artifact, in any suite
 format, that resolves outside the root is refused before it is read: nothing is
 recorded and the command exits 64. A `suite.toml` is held to the root for every
 file it names, its cases included. A `.py` suite can open any file itself, but
-digline will not record one from outside the root.
+digline will not record one from outside the root. *Arrives with digline 1.5:*
+the files a root's entry in `digline.toml` lists in `shared` are inside its
+perimeter, as artifacts and pins in either format, and are recorded under
+`repo:/<path from the top>`.
 
 The same comparison reaches an agent through [`digline-mcp`](docs/mcp.md) —
 thirteen tools that read and measure, and no `promote` to call — and Claude Code

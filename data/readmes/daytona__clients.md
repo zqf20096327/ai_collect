@@ -94,8 +94,10 @@ options structs, `time.Duration`, `errors.Is`); see
   with domains present they omit `block_all` unless the caller sets it, and an
   explicit false is rejected locally as
   `NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL`; they also keep the read-side
-  `version: 2` field out of write input. The API rejects unsupported sandbox
-  configurations.
+  `version` field out of write input. On Linux sandboxes only, an optional
+  outbound proxy (`outbound_proxy` / `outboundProxy`, Go `OutboundProxy`)
+  sends web egress through an HTTP or HTTPS forward proxy, set on create and
+  update and read back on the policy; macOS sandboxes refuse it. The API rejects unsupported sandbox configurations.
 - **Runtime-managed sandbox secret attachments use the same compare-and-swap shape.**
   Both SDKs expose them on the sandbox handle: Python `sandbox.get_secrets()` /
   `sandbox.replace_secrets(secrets=..., if_match=...)`, TypeScript
@@ -105,6 +107,10 @@ options structs, `time.Duration`, `errors.Is`); see
   ETag, the apply `status` (`pending`/`applied`/`failed`) with its `error`, and
   capture metadata; writes are full replacement only,
   use caller-supplied `If-Match`, and never send or return secret values.
+  Image, build and macOS creates and replacement take secret names or
+  `{name, env}` attachments (a snapshot restore takes no secrets)
+  (Go `SecretAttachments` / `ReplaceSecretAttachments`); an `env` alias other
+  than the secret's name needs server support for aliases.
 - **Typed errors from one catalog.** Status-level bases → code-specific
   subclasses with `code`/`source`; each SDK's constants are drift-tested
   against the contract artifact `contract/toolbox-openapi.json`.
@@ -116,7 +122,7 @@ options structs, `time.Duration`, `errors.Is`); see
 ## Verification
 
 ```bash
-(cd sdk-python && uv venv && uv pip install -e '.[dev]' && .venv/bin/python -m pytest -x -q)
+(cd sdk-python && uv sync --locked --extra dev && .venv/bin/python -m pytest -x -q)
 (cd sdk-typescript && npm install && npm run typecheck && npm test && npm run build)
 (cd sdk-go && go vet ./... && go test -race ./... && golangci-lint run ./...)
 (cd cli && go vet ./... && go test ./...)

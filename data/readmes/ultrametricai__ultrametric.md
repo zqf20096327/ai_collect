@@ -126,6 +126,7 @@ module computes for, written from the committed module-to-process map by
 | [Option tax](open-modules/README.md#iso--nso-exercise-tax) | NSO income at exercise, ISO/AMT outcomes, the $100,000 limit, sale outcomes | Issue employee equity awards · Offboard employee |
 | [409A](open-modules/README.md#409a-grant-sanity) | Strike floor, valuation staleness, presumption timing | Close a priced equity round · Get a 409A valuation · Issue employee equity awards |
 | [409A prototype allocation](open-modules/README.md#409a-prototype-allocation) | OPM backsolve and forward, PWERM, hybrid and DLOM as a labeled prototype estimate | Get a 409A valuation |
+| [Phantom units and profits interests](open-modules/README.md#phantom-units-and-profits-interests) | Phantom/VSOP and profits-interest exit payouts and the Rev. Proc. 93-27/2001-43 and § 409A checklists | Get a 409A valuation · Issue employee equity awards |
 
 ### Fundraising & exits
 
@@ -134,6 +135,7 @@ module computes for, written from the committed module-to-process map by
 | [Convertible notes](open-modules/README.md#convertible-notes) | Interest accrual, cap/discount conversion, maturity paths | Raise pre-seed funding · Convert fundraising instruments at the priced round |
 | [Priced round](open-modules/README.md#priced-round-mechanics) | Pro rata, pool sizing from a hiring plan, down rounds, secondaries | Close a priced equity round · Convert fundraising instruments at the priced round |
 | [Round composer](open-modules/README.md#priced-round-composer) | A priced round end to end, term sheet to post-close table | Close a priced equity round · Convert fundraising instruments at the priced round |
+| [Secondaries and tender offers](open-modules/README.md#secondary-transfers-and-tender-offers) | ROFR and co-sale legs of a secondary sale; tender offer proration, seller proceeds and ledger events | Update cap table |
 | [Anti-dilution](open-modules/README.md#anti-dilution) | Weighted-average and full-ratchet adjustments | Close a priced equity round · Take a down round or recap |
 | [Sale waterfall](open-modules/README.md#liquidity-event-waterfall) | Per-holder and per-class proceeds across stacked preferred, safes, notes and options; breakpoints and exit sweeps | Raise pre-seed funding · Close a priced equity round |
 
@@ -142,6 +144,7 @@ module computes for, written from the committed module-to-process map by
 | Module | What it computes | Serves |
 | --- | --- | --- |
 | [Deadlines](open-modules/README.md#deadline-calendar) | The founder compliance calendar, each date citing a law rule | Incorporate the company · Sign the founder agreement & split equity · Change the company legal form · File DE franchise tax · File the company income tax return · Cure a Delaware franchise tax delinquency |
+| [Rule 701](open-modules/README.md#rule-701-sales-limit) | 12-month Rule 701 sales against the $1M, 15%-of-assets and 15%-of-class limits, the $10M disclosure trigger | Issue employee equity awards |
 | [Payroll tax](open-modules/README.md#employer-payroll-tax) | Employer FICA/FUTA load, per-employee annual cost | Set up payroll · Hire first employee · Run payroll |
 | [Delaware franchise tax](open-modules/README.md#delaware-franchise-tax) | Both published methods, the cheaper-method comparison | File DE franchise tax · Cure a Delaware franchise tax delinquency |
 | [R&D tax](open-modules/README.md#rd-tax-mechanics) | § 174 amortization, § 41(h) payroll-offset mechanics | Claim research-and-development tax incentives |
@@ -153,6 +156,7 @@ module computes for, written from the committed module-to-process map by
 | [Runway](open-modules/README.md#runway--burn) | Default-alive trajectories, hiring impact | Track runway · Send the board financial report · Set the annual budget & get board approval · Avert a missed payroll |
 | [Unit economics](open-modules/README.md#unit-economics) | LTV/CAC, burn multiple, Rule of 40, magic number | Track runway · Send the board financial report · Prepare a board meeting · Save a churning customer · Roll out a pricing change |
 | [Deferred revenue](open-modules/README.md#deferred-revenue-subscriptions) | Subscription revenue recognition, plan-change proration | Bookkeeping close · Set up subscription billing · Roll out a pricing change |
+| [Stock-based compensation](open-modules/README.md#stock-based-compensation-expense) | ASC 718 expense, option roll-forward, disclosure tables | Bookkeeping close · Administer an employee equity plan · Prepare for and complete an external financial audit |
 
 [`open-modules/README.md`](open-modules/README.md) has each module's contract, worked
 examples, and boundaries.

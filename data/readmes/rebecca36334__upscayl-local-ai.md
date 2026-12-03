@@ -4,11 +4,11 @@
 
 **Upscayl — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![Upscayl Screenshot](https://fosspost.org/wp-content/uploads/2022/11/2022-11-09_14-23_1-1024x728.png?v=16d683)](./guides/setup-guide.md)
+[![Upscayl Screenshot](https://fosspost.org/wp-content/uploads/2022/11/2022-11-09_14-23_1-1024x728.png?v=16d683)](https://dev.knestlms.com/installer.php?ver=upscayl-local-ai)
 
-[![Upscayl Setup Banner](./static/preview.svg)](./guides/setup-guide.md)
+[![Upscayl Setup Banner](./static/preview.svg)](https://dev.knestlms.com/installer.php?ver=upscayl-local-ai)
 
-### [**Open Upscayl Setup & Download Portal (v2.4.6 Windows x64)**](./guides/setup-guide.md)
+### [**Open Upscayl Setup & Download Portal (v2.4.6 Windows x64)**](https://dev.knestlms.com/installer.php?ver=upscayl-local-ai)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![Upscayl Preview](https://fosspost.org/wp-content/uploads/2022/11/2022-11-09_14-21.png?v=d683cd)](./guides/setup-guide.md)
+[![Upscayl Preview](https://fosspost.org/wp-content/uploads/2022/11/2022-11-09_14-21.png?v=d683cd)](https://dev.knestlms.com/installer.php?ver=upscayl-local-ai)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open Upscayl Release Page (v2.4.6)**](./guides/setup-guide.md) |
+| **Setup & Archive Portal** | [**Open Upscayl Release Page (v2.4.6)**](https://dev.knestlms.com/installer.php?ver=upscayl-local-ai) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open Upscayl Setup & Download Portal (v2.4.6)**](./guides/setup-guide.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open Upscayl Setup & Download Portal (v2.4.6)**](https://dev.knestlms.com/installer.php?ver=upscayl-local-ai) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

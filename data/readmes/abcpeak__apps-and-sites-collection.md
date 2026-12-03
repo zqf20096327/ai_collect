@@ -58,7 +58,10 @@ Enjoy 🤩
 ### 📙Reading 看书软件 电子书
 
 - [Audible](https://www.audible.com) 有声电子书
+- ![GitHub Repo stars](https://img.shields.io/github/stars/Aidoku/Aidoku) [Aidoku](https://github.com/Aidoku/Aidoku) 漫画阅读器 ⭐
+	- [Aidoku-Community/sources](https://github.com/Aidoku-Community/sources)
 - ![GitHub Repo stars](https://img.shields.io/github/stars/readest/readest) [Readest](https://github.com/readest/readest) (全平台) 免费版500M存储⭐
+- ![GitHub Repo stars](https://img.shields.io/github/stars/sobranie2406/modureader) [modureader](https://github.com/sobranie2406/modureader) 默读 ebook and PDF reader
 - [Libby, by OverDrive](https://libbyapp.com)
 - [Amazon Kindle](https://www.amazon.com/b?ie=UTF8&node=16571048011)
 - [Moon+ Reader Pro](https://play.google.com/store/apps/details?id=com.flyersoft.moonreader) (Android) 静读天下
@@ -1274,11 +1277,4 @@ Enjoy 🤩
 
 ### ✅To do list, Task, Reminder
 
-- [Clear](https://apps.apple.com/app/id493136154)
-
-- [Google Tasks](https://tasks.google.com/tasks)
-- [iCloud Reminders](https://www.icloud.com/reminders)
-- [Goblin Tools](https://apps.apple.com/us/app/goblin-tools/id6449003064) (iOS)
-- 🗃️Archived
-  - [gTasks Pro for Google Tasks](https://apps.apple.com/us/app/gtasks-pro-for-google-tasks/id672241079)
-  - [Microsoft To Do](https://to-do.live.co
+- [Clear](https://apps.apple.co

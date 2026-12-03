@@ -40,7 +40,9 @@ The underlying principle is simple: AI-generated analysis should be open to the 
   - [Reports and verification](#reports-and-verification)
   - [Follow-ups and plots](#follow-ups-and-plots)
   - [The Pathfinder](#the-pathfinder)
+  - [Dictation](#dictation)
   - [Branching](#branching)
+  - [Synthesis](#synthesis)
   - [Saved analyses as memory](#saved-analyses-as-memory)
   - [Routines](#routines)
 - [Configuration](#configuration)
@@ -138,8 +140,8 @@ nothing to install.
    scikit-learn, Matplotlib and Plotly.
 2. Stop the app with Ctrl+C and add your provider key to `~/bambooai/.env`. An
    [OpenRouter](https://openrouter.ai) key covers the default `cost` preset. The `performance` and `max`
-   presets also need an Anthropic key for their Claude seats. Web search runs on OpenRouter as well, so
-   the same key covers it.
+   presets also need an Anthropic key for their Claude seats. Web search and dictation run on OpenRouter as
+   well, so the same key covers them.
    For local inference, see [Ollama](#ollama) or [vLLM](#vllm).
 3. Start `bambooai serve` again, upload a CSV, Parquet, JSON or XLSX file, and ask a question. Choose
    *Quick*, *Deep* or *Adaptive* in the composer.
@@ -231,8 +233,9 @@ After `REPORT`, BambooAI performs several distinct steps:
   its cells, input data, intermediate values and choices such as seeds or thresholds. Open it from the
   closing card, a report's `[cell n]` citation, or the **Code trace** label on a cell. It documents *how* a result was obtained, not whether
   the method was sound. Its Steps view also says, in plain words, what each step did and what it showed:
-  the `Rewriter` writes those two lines when the analysis ends, from the step's own record, and a line
-  whose numbers the step did not print is dropped. The Analyst's own words stay one click away.
+  the `Rewriter` writes those two lines when the analysis ends, from the step's own record, and a sentence
+  with a number the step did not print is left out. Where nothing of what a step did is left, *Did* gives
+  the Analyst's own words; those are always one click away.
   See [`docs/CODEMAP_DESIGN.md`](docs/CODEMAP_DESIGN.md).
 - **Reach report.** Records activity outside the supplied data: network hosts and transfer sizes, files,
   environment-variable names and spawned programs, with the responsible cells. It also marks refused
@@ -256,6 +259,13 @@ analysis and press **Ask**. The question you type is answered in a few plain sen
 the passage, which stays marked. No analysis starts: it is one short model call on the Pathfinder's
 seat. To follow up, select words in the note or in the marked passage and press **Ask** again.
 
+To change the report itself, select text in the **Answer** tab and press **Edit**. The paragraph opens
+where it stands, as it was written; **Save** keeps your wording, Cancel leaves it. The report is
+checked again as you save: a number you typed that no cell printed is named in the CHECK line under
+it. What you saved is the report from then on - in the PDF, for follow-up questions, in Saved
+workflows and in a synthesis written later - and the tab says when it was edited. Editing is free. No
+copy of the earlier text is kept, so an edit cannot be undone.
+
 A plot is asked about the same way: its chat button puts the plot on the query box, and the answer
 stands under the plot. The plot's picture goes with the question when the Pathfinder's model, or else
 the Analyst's, has `"multimodal": "true"` in `model_properties`; otherwise the answer is written from
@@ -272,8 +282,12 @@ through with you in the left pane, and the brief builds up on its own tab.
   Any line can be changed in place.
 - **Checks.** What the brief rests on is looked up in the data and marked *holds*, *does not hold* or *cannot be
   checked*. The Pathfinder may also propose up to two other explanations; you tick the ones to test.
-- **Figures.** Ask for a figure and a draft appears in the brief, so you see what you will get. A draft drawn on
-  made-up numbers is marked so.
+- **Figures.** Ask for a figure and a draft appears in the brief. It shows the kind of plot, its axes and what is
+  plotted; the final look is the analysis's to choose. A draft drawn on made-up numbers is marked so. A figure you
+  leave as it is keeps its draft, and a change to one starts from the draft you are looking at.
+- **Follow-ups.** On a question that follows an analysis, the Pathfinder has that analysis's report and the figures
+  you agreed for it, and the draft of a figure drawn before is drawn the same way. It also has the agreed figures of
+  a saved analysis it finds.
 - **Going back.** Each message or change is a step. Go back to any step and continue from there: the conversation
   branches, and the path you left stays on the **Pathfinding map** (see [Branching](#branching)).
 - **Start analysis.** The question is first read without the conversation, as the Analyst will read it. If it
@@ -288,13 +302,27 @@ analysis found or left open. Change one if you like, then run it.
 The Pathfinder's messages are a model's, so the brief is yours to correct. Its instructions are in
 [`analyst/architect.md`](analyst/architect.md).
 
+### Dictation
+
+Press the microphone beside the send button and say what you want to ask. Press the red square when you are
+done: your words appear in the query box as you said them, after anything already typed. Nothing is sent
+until you press send, so you can read and correct them first. Esc throws a recording away, and a recording
+stops by itself after three minutes. With the Pathfinder on it works the same way.
+
+The recording goes to the `Dictation` seat's speech model (as shipped, OpenAI's GPT Transcribe on OpenRouter,
+on the same key as the other seats) and is not kept: the logs hold its length, the words and the cost. At the
+shipped model's price a minute of speech costs about half a cent; a take is logged with the next model call. The
+microphone shows when `OPENROUTER_API_KEY` is set and the app is opened over https or on this computer
+(`127.0.0.1`, `localhost`): a browser gives the microphone to no other address.
+
 ### Branching
 
 You can go back and branch at three levels: the **thread**, and within a **chain** the **Pathfinder**'s conversation
 and the **Analyst**'s turns. The original path is always kept, and each level has a map of its branches. **Maps** on
 the left bar (Ctrl/Cmd+M) opens all three in one drawer: a switch at its top, or the left and right arrow keys, moves
-between the thread's map and the two maps of the chain on screen. Click a box to read it in full in the panel beside
-the map; its **Go to** button, or a double click, takes you there.
+between the thread's map and the two maps of a chain - the one on screen, or the one you click on the thread's map.
+Click a box to read it in full in the panel beside the map; its **Go to** button, or a double click, takes you there
+and closes the drawer.
 
 | Level | Go back to | Continue with | Map |
 |---|---|---|---|
@@ -319,6 +347,36 @@ Saving a thread keeps all its branches. An analysis can be branched only if it w
 and its data is loaded; routine runs and questions about a plot cannot. See
 [`docs/BRANCH_DESIGN.md`](docs/BRANCH_DESIGN.md).
 
+### Synthesis
+
+A thread of many chains can be put together into one document: what the exploration found, which chains it rests
+on, and how sure it is. Once two chains have ended, **Create Synthesis** at the top of the Workflow map starts one;
+once written, it is a box above the chains. You choose what goes in; the model suggests and writes, and computes
+nothing. No plot is drawn again.
+
+1. **Pick.** Each chain is **Key**, **Supporting** or **Leave out**. The first time, one model call suggests the
+   marks and says why. Open a chain to choose its numbers; a line of the thread can be left out whole. A chain's
+   plots go with it: a key chain's into its sections, a supporting chain's into the appendix.
+2. **Outline.** One call proposes a title and sections. Rename, reorder or remove them, and drag chains and plots
+   between them. Each plot is a row: drag it to change the order. A plot in a section stands in the text; the
+   appendix lists the others, and × there leaves one out. A plot left out waits under **Left out** and can be
+   dragged back. Under **Custom instructions** you can say what the
+   document should lead with, stress, play down or give in detail. The box is optional.
+3. **Write.** The document is written as one account of the thread, from its first question to where it ended:
+   each section goes on from the one before it; then come the opening and the limitations. All follow your
+   instructions. Every number in the text must be one you kept: a section with another is written again, and a
+   number that stays is underlined. Instructions shape the text; they add no facts.
+
+The document cites its chains (a click opens one), shows the plots you chose - a click opens one full size -, lists
+the numbers you kept in its appendix, and exports to PDF. Select text to **Ask** about it, **Copy** or **Edit** it. A
+question is typed under the paragraph and answered there, in a note that is kept with the synthesis and left out of
+the PDF. Edit opens the paragraph where it stands, as plain text: Save keeps your wording, and the document says it
+was edited. **Save**, beside PDF, saves the thread with it; the thread's card in **Saved workflows** then has a
+**Synthesis** button that opens it, on its workflow. A synthesis you do not save stays with its thread, and goes
+with it. A thread has one synthesis; writing again replaces it, after asking. On the hosted service a synthesis
+counts as one query, and so does each question about it; editing is free. See
+[`docs/SYNTHESIS_DESIGN.md`](docs/SYNTHESIS_DESIGN.md).
+
 ### Saved analyses as memory
 
 The analyses you save are the Pathfinder's memory. Deleting a saved workflow removes it.
@@ -326,8 +384,9 @@ The analyses you save are the Pathfinder's memory. Deleting a saved workflow rem
 While a brief is written, the Pathfinder can look through them, on its own once it knows the subject or when you
 ask. What it finds is shown as exact quotes, each with its analysis and date. A quote that is not word for word in
 the record is dropped. Where earlier analyses disagree, it says so and asks which way this one goes. Say *build on
-this one* and the brief lists it. The Analyst then gets its passages as earlier results to test, and can open its
-report and code. A result from another person's data is marked as such, without saying whose.
+this one* and the brief lists it. The Analyst then reuses its method and settings, and can open its report and
+code; its numbers are history, not results of the new run. An analysis of another person's data is marked as such,
+without saying whose.
 
 Each look stops after two minutes or $0.50, and **Skip** ends it sooner. `tools/memory_view.py` and
 `tools/memory_ask.py` read the same record from the command line.
@@ -401,6 +460,7 @@ defined in the template):
   {"agent": "Pathfinder",                "details": {"model": "claude-sonnet-5-5",                  "provider": "anthropic",   "reasoning_effort": "medium", "max_tokens": 16000, "temperature": 0}},
   {"agent": "Figures",                   "details": {"model": "claude-sonnet-5-5",                  "provider": "anthropic",   "reasoning_effort": "low",    "max_tokens": 16000, "temperature": 0}},
   {"agent": "Rewriter",                  "details": {"model": "claude-sonnet-5-5",                  "provider": "anthropic",   "reasoning_effort": "low",    "max_tokens": 16000, "temperature": 0}},
+  {"agent": "Synthesis",                 "details": {"model": "claude-sonnet-5-5",                  "provider": "anthropic",   "reasoning_effort": "low",    "max_tokens": 16000, "temperature": 0}},
   {"agent": "Reader",                    "details": {"model": "deepseek/deepseek-v4.1-flash-1017",  "provider": "openrouter",  "reasoning_effort": "low",    "max_tokens": 16000, "temperature": 0}},
   {"agent": "Memory Reader",             "details": {"model": "claude-sonnet-5-5",                  "provider": "anthropic",   "reasoning_effort": "low",    "max_tokens": 16000, "temperature": 0}},
   {"agent": "Memory Pieces",             "details": {"model": "deepseek/deepseek-v4.1-flash-1017",  "provider": "openrouter",  "reasoning_effort": "low",    "max_tokens": 16000, "temperature": 0}},
@@ -408,7 +468,7 @@ defined in the template):
   {"agent": "Reviewer",                  "details": {"model": "openai/gpt-6.1-sol",                 "provider": "openrouter",  "reasoning_effort": "high",   "max_tokens": 48000, "temperature": 0}},
   {"agent": "Promoter",                  "details": {"model": "claude-sonnet-5-5",                  "provider": "anthropic",   "reasoning_effort": "medium", "max_tokens": 32000, "temperature": 0}},
   {"agent": "Web Search",                "details": {"model": "deepseek/deepseek-v4.1-flash-1017",  "provider": "openrouter",  "reasoning_effort": "none",   "max_tokens":  8000, "temperature": 0, "search_engine": "perplexity"}},
-  {"agent": "Image Generator",           "details": {"model": "deepseek/deepseek-v4.1-flash-1017",  "provider": "openrouter",  "reasoning_effort": "none",   "max_tokens": 28000, "temperature": 0}}
+  {"agent": "Dictation",                 "details": {"model": "openai/gpt-transcribe",              "provider": "openrouter"}}
 ],
 "tier_properties": {
   "performance": {"analyst_turns_quick": 4, "analyst_turns_deep": 15, "analyst_turns_adaptive": 50, "analyst_review_every": 8}
@@ -432,7 +492,7 @@ Anthropic, Google, Groq, Mistral, xAI, DeepSeek, Ollama and vLLM.
 `Pathfinder`, `Memory Reader` and `Memory Pieces` may be left out. The Pathfinder and the reader of the saved
 analyses then use the `Analyst` seat, and the reader's second model the `Reader` seat. A config written before 2.9
 names the Pathfinder's seat `Architect`, and one written up to 2.9 names `Web Search` as `Google Search Executor`;
-both names are still read.
+both names are still read. `Dictation` may be left out too: a config without it uses the speech model shown above.
 
 | Seat | Function |
 |---|---|
@@ -440,18 +500,21 @@ both names are still read.
 | `Reviewer` | Periodic review in Adaptive mode. |
 | `Figures` | Plotly figures after the report; falls back to `Analyst` if absent. |
 | `Rewriter` | The code trace's steps in plain words, at the end of each analysis; the plain-language report version, on request. |
+| `Synthesis` | A thread's synthesis: the marks suggested, the outline and the document; see [Synthesis](#synthesis). Falls back to `Rewriter` if absent. |
 | `Reader` | Targeted document and context reads (`READ`). |
 | `Coder` | Codes Intervals.icu context against the codebook; falls back to `Reader`. |
 | `Promoter` | Extracts routine inputs; falls back to `Analyst`. |
 | `Web Search` | Answers the Analyst's `SEARCH` with sourced findings; see [Web search](#web-search). |
-| `Image Generator` | SVG infographic for thread synthesis, not every analysis report. |
+| `Dictation` | Writes down what is said into the query box's microphone; see [Dictation](#dictation). |
 
 Seat fields are `model`, `provider`, `reasoning_effort`, `max_tokens` and `temperature`. The effort
 names (`none`, `low`, `medium`, `high`, `xhigh`, or model-specific levels) are mapped to each provider's
 interface. Every configured model must appear in `model_properties`, including pricing per 1,000 tokens
 (cached tokens have separate rates), formatting (`xml` or `text`) and reasoning metadata. The template
 uses the key `templ_formating` as written. Set `multimodal` to `"true"` for models that read images: a
-question about a plot is sent with the plot's picture.
+question about a plot is sent with the plot's picture. `Dictation` is the exception: its seat is a `model` and
+a `provider` (OpenRouter), and it needs no `model_properties` entry, since a recording costs what the provider
+reports for it.
 
 For short code or JSON replies, a lower reasoning effort may leave more of `max_tokens` available for
 the actual answer. In particular, keep `Figures` at a low effort and give `Promoter` enough output
@@ -802,8 +865,10 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]" && python -m playwright install chromium
 
 ./run_battery.sh                                                  # unit suites: analyst, kernel, notebook, report, replay
+python tests/analyst/test_app_path.py synthesis                   # one part of a long suite, with the parts it needs; --parts lists them
 python tests/e2e/test_stack.py --edition local --compute local    # the real app, page and kernel; a scripted model, no network
 python tests/e2e/test_stack.py --edition local --compute direct   # the same against an executor process
+python tests/e2e/test_stack.py --edition local draft              # one scene of that walk, with the scenes it needs; --parts lists them
 python tests/e2e/test_integrations.py                             # the loaders against the fake Intervals.icu and Endura; a routine run on the next window and the next race
 python tests/e2e/test_local_store.py                              # the store survives a server restart
 python tests/e2e/test_date_inputs.py                              # Chromium over the loaders' date inputs

@@ -533,9 +533,9 @@ I built SocratiCode because I regularly work on existing, large, and complex cod
 | Feature | Claude Code | Cursor | VS Code Copilot | + SocratiCode |
 |:--------|:-----------:|:------:|:---------------:|:-------------:|
 | Text / grep search | ✅ | ✅ | ✅ | ✅ |
-| Semantic search | — | ✅ | ✅¹ | ✅ |
+| Indexed semantic code search | — | No³ | ✅¹ | ✅ |
 | Hybrid search (fused) | — | — | — | ✅ |
-| Code dependency graph | — | — | ✅² | ✅ |
+| Code dependency graph | — | — | Usages² | ✅ |
 | Symbol-level impact / blast radius | — | — | — | ✅ |
 | Call-flow tracing (entry point → callees) | — | — | — | ✅ |
 | Interactive visual graph explorer | — | — | — | ✅ |
@@ -549,9 +549,9 @@ I built SocratiCode because I regularly work on existing, large, and complex cod
 | Resumable indexing | — | — | — | ✅ |
 | Live file watching | — | ✅ | — | ✅ |
 
-<sub>¹ VS Code Copilot: remote index via GitHub / Azure DevOps; local "External Ingest" gradually rolling out. ² LSP-based Find References / Go to Definition (Usages tool), not a full dependency graph. ³ Cursor: embeddings processed on Cursor servers (encrypted in transit and at rest). ⁴ VS Code Copilot: remote index hosted on GitHub / Azure DevOps. Sources: [Cursor docs](https://docs.cursor.com/context/codebase-indexing), [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/overview), [VS Code Copilot docs](https://code.visualstudio.com/docs/copilot/chat/codebase-context).</sub>
+<sub>¹ VS Code Copilot can use supported GitHub and Azure DevOps repository indexes. ² Usages finds references, implementations, and definitions. ³ Recent Cursor releases use local Instant Grep for code search, and AI requests go through Cursor's backend. ⁴ Copilot external ingest uploads indexable workspace files to GitHub when enabled and permitted by policy. See [Cursor code search](https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5), [Cursor data use](https://cursor.com/data-use), [Claude Code docs](https://code.claude.com/docs/en/overview), and [VS Code Copilot workspace context](https://code.visualstudio.com/docs/agents/reference/workspace-context).</sub>
 
-> **🔌 The context lives with your codebase, not with the assistant.** Built-in indexes (Cursor's, Copilot's) are tied to that one tool — switch assistants and you start from scratch. SocratiCode is independent: index once, then plug it into Claude Code, Cursor, Copilot, Windsurf, your own private model, or all of them at once. They share the same understanding of your code.
+> **🔌 Share one index across compatible assistants.** With a [team-shared SocratiCode index](docs/guides/team.md), teammates can query the same indexed code and configured context artifacts, such as API specs and database schemas, from their own MCP hosts.
 
 On VS Code's 2.45M‑line codebase, SocratiCode answers architectural questions with **61% less data**, **84% fewer steps**, and **37× faster** response than a grep‑based AI agent. [Full benchmark →](#real-world-benchmark-vs-code-245m-lines-of-code-with-claude-opus-46)
 
@@ -1103,6 +1103,8 @@ Pass `includeLinked: true` to `codebase_search`:
 
 > Search for "authentication middleware" with includeLinked: true
 
+Linked search returns results from multiple independently indexed projects. For dependency or call-graph analysis, set `projectPath` to the checkout that contains the result. See the [multi-repository guide](docs/guides/multi-repository.md) for a worked example.
+
 Results are ranked by **cosine similarity** against the query, not by each hit's position within its own project. A rank only means something inside the list it came from, so ranking on it let the top hit of a small project outrank a far stronger hit from a large one, and capped every cross-project score at `1/61 ≈ 0.016` — below the `SEARCH_MIN_SCORE` default of `0.10`, which then discarded everything. Cosine is an absolute measure against the same query vector, so it is comparable across projects and lands on the same scale the threshold expects. Single-project search is unaffected and still uses Qdrant's server-side RRF.
 
 If a cosine cannot be computed for **every** hit, ranking falls back to the previous rank fusion for that whole query rather than mixing two different measures. That is detected in three cases, each logged with the collection involved: a chunk returned without a usable dense vector, a vector of zero magnitude, and a vector whose dimensionality differs from the query's. Note the limit of that last one: it catches a collection embedded with a model of a *different* dimensionality, but a different model producing the *same* dimensionality is indistinguishable here and would still be scored, so keep linked projects on one embedding model.
@@ -1366,4 +1368,4 @@ Create a `.socraticodecontextartifacts.json` file in your project root (see [`.s
 
 Each artifact has:
 - **`name`** — Unique identifier (used to filter searches)
-- **`path`** — Path to a file or directory (relative to project root, or absolute). Directories are read recursively, excluding: dot-files and dot-directories (`.pytest_cache/`, `.tox/`); anything matched by the [ignore rules](#ignore-rules) resolved against the artifact directory; and binary files, detected by a NUL byte in the first 8 KiB. Excluded files are logged with a per-directory summary count. A path pointin
+- **`path`** — Path to a file or directory (relative to project root, or absolute). Directories are read recursively, excluding: d

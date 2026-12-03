@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Models that keep learning in use, with every change checked.</b><br/>
+<p align="center"><b>A training method beyond fine-tuning: models that keep learning in use, with every change checked.</b><br/>
 An open project on safe superintelligence from Embedding Space.</p>
 
 <p align="center">
@@ -22,9 +22,10 @@ An open project on safe superintelligence from Embedding Space.</p>
   <a href="https://sthiti.embedding.in">Site</a>
 </p>
 
-**In short.** The model is given a world of questions with known answers, and the world doubles every round: 384
+**In short.** Sthiti is a training method beyond fine-tuning: it trains a frozen model without changing a single
+weight. The model is given a world of questions with known answers, and the world doubles every round: 384
 new questions, then 768, then 1,536, up to 12,288. Each round, a small learner watches how the model works through
-every question so far and finds what it gets wrong. That lesson is written into the model itself, but only the part
+every question so far and finds what it gets wrong. That lesson is written into the model's own computation, with no weight changed, but only the part
 the model is missing, only for the subject it was learned on, and only if a test on unseen questions shows it fixes
 clearly more answers than it breaks. The next round then learns on top of the improved model. Nothing is retrained.
 
@@ -39,6 +40,24 @@ that keeps learning cannot be trusted unless every change it makes to itself is 
 to where it was learned, and removable afterwards. Today's models do neither: their weights are fixed at release, and
 the only way to teach them is to train them again. This work answers the narrower question underneath: can a model
 keep learning in use, inside its own computation, with each change verified?
+
+## Beyond fine-tuning
+
+Fine-tuning changes weights that every behaviour of the model passes through, so what it learned can only be checked
+as a whole. Sthiti trains without touching a weight:
+
+| | Fine-tuning (full, or adapters) | Sthiti |
+|---|---|---|
+| What changes | The weights | No weight; lessons act inside the forward pass |
+| How it is fitted | Gradient descent, many steps | Closed form, plus one averaged gradient per round that only measures a direction |
+| Unit of change | The whole run | One lesson: a handful of vectors |
+| When it is checked | After training, as a whole | Each lesson, before it is kept, on unseen questions |
+| Where it acts | Everywhere | On the subject it was learned on |
+| How to undo it | Retrain, or restore the old weights | Remove the lesson |
+| New knowledge | Can add it | Cannot: moves what the model already encodes into its answers |
+| Kinds of output | Any | Multiple choice, for now |
+
+"Beyond" means the rows above, not more accuracy: Sthiti has not yet been compared with fine-tuning on the same data.
 
 ## How it works
 
@@ -85,10 +104,10 @@ round that finds no such lesson adds nothing. The full method, step by step, is 
 |---|---|---|---|---|
 | 1 | 384 | 78.6% | 78.6% | 0 |
 | 2 | 768 | 72.5% | 77.2% (+4.7) | 1 |
-| 3 | 1,536 | 73.1% | 80.9% (+7.8) | 2 |
-| 4 | 3,072 | 73.3% | 81.5% (+8.2) | 3 |
+| 3 | 1,536 | 73.0% | 80.9% (+7.9) | 2 |
+| 4 | 3,072 | 73.3% | 81.5% (+8.1) | 3 |
 | 5 | 6,144 | 75.5% | 84.6% (+9.1) | 4 |
-| 6 | 12,288 | 74.2% | **85.0% (+10.8)** | 5 |
+| 6 | 12,288 | 74.2% | **85.0% (+10.7)** | 5 |
 
 | Benchmark, never learned from | Before | After five lessons |
 |---|---|---|
@@ -112,7 +131,7 @@ without the subject gate, cost seven points on GPQA. Every run is in [docs/RESUL
 Lessons act where each answer option ends, so this works on multiple-choice questions only; applied at every token, as
 a plain change of weights would be, the earlier, simpler push was weaker. The model cannot pass its learner, and
 because the learner reads only what is already in the model's state, the lessons move knowledge the model half had
-into its answers and add none it never had. Each lesson added less than the one before (4.4, 3.7, 1.4, 1.3 and 1.1
+into its answers and add none it never had. Each lesson added less than the one before (4.4, 3.7, 1.5, 1.3 and 1.2
 points on the check set), so the learning is steady, not accelerating. All of it is one model, two generated subjects
 and one run. None of it is evidence of superintelligence; it is evidence that a model can keep learning in use, inside
 itself, under a check. [docs/FUTURE.md](docs/FUTURE.md) lists the next experiments.
@@ -151,7 +170,7 @@ Apache 2.0. If you use this work, please cite it:
 
 ```bibtex
 @misc{sthiti2026,
-  title  = {Sthiti: models that keep learning in use, with every change checked},
+  title  = {Sthiti: training beyond fine-tuning, with checked lessons inside a frozen language model},
   author = {Nandakishor M},
   year   = {2026},
   url    = {https://github.com/NandhaKishorM/sthiti}

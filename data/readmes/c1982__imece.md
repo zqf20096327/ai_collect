@@ -34,7 +34,7 @@ flowchart LR
 ## Why imece
 
 - **Use the agents you have.** imece has no model of its own. It gives your agent MCP tools and commands to give
-  work, and on a machine that takes work the imece app runs your coding agent (Claude Code) for each card.
+  work, and on a machine that takes work the imece app runs your coding agent (Claude Code, Cursor or Codex) for each card.
 - **No server in the middle.** Nodes find each other through the public IPFS network, punch through NAT and then
   talk directly. Task data never crosses a relay.
 - **Work that comes back checked.** Each result is signed. The owner reviews it and accepts it or rejects it with a
@@ -92,7 +92,8 @@ imece join < secret.txt     # or paste it on the setup page
 imece agent claude          # or: cursor, codex
 ```
 
-This installs the commands and prints the one line that adds the MCP server to your client.
+This installs the commands and prints the one line that adds the MCP server to your client. Run it once: an update of
+imece writes the commands again with the new texts.
 
 **4. Start the agent** on each machine that takes work: on the app's page (`imece app`), under **Agent**, press
 **Start the agent**. It needs [Claude Code](https://claude.com/claude-code), installed and logged in; it needs no MCP
@@ -106,9 +107,13 @@ it gives out.
 | `/imece-todo write tests for the parser` | The app's agent takes the cards one after another and sends the results back |
 | `/imece-project port this repository to Go` | |
 | `/imece-project research imece on the web and make it into a book` | |
+| `/imece-report the shop button does nothing on the second visit` | A developer's machine does it, checks it and sends back the evidence |
 
 Your agent shows you the cards before it posts them. Then it waits for the results, checks them and tells you
-what came back.
+what came back. `/imece-report` is for people who give work but are not developers (design, product, QA): the worker
+checks its own work and sends back evidence, and the dashboard shows it. The dashboard's **Post task** form makes the
+same card without an agent.
+See [docs/agents.md](docs/agents.md#reporting-work).
 
 ## The dashboard
 

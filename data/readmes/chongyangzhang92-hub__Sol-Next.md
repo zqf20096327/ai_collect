@@ -1,244 +1,244 @@
-<div align="center">
+**[English](README.md) · [简体中文](README.zh-CN.md)**
+
+<details>
+<summary>Read in 26 languages</summary>
+
+<a href="docs/i18n/README.en.md">English</a> · <a href="docs/i18n/README.zh-CN.md">简体中文</a> · <a href="docs/i18n/README.zh-TW.md">繁體中文</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.pt.md">Português</a> · <a href="docs/i18n/README.it.md">Italiano</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.ar.md">العربية</a> · <a href="docs/i18n/README.hi.md">हिन्दी</a> · <a href="docs/i18n/README.id.md">Bahasa Indonesia</a> · <a href="docs/i18n/README.vi.md">Tiếng Việt</a> · <a href="docs/i18n/README.th.md">ไทย</a> · <a href="docs/i18n/README.tr.md">Türkçe</a> · <a href="docs/i18n/README.nl.md">Nederlands</a> · <a href="docs/i18n/README.pl.md">Polski</a> · <a href="docs/i18n/README.ms.md">Bahasa Melayu</a> · <a href="docs/i18n/README.uk.md">Українська</a> · <a href="docs/i18n/README.sv.md">Svenska</a> · <a href="docs/i18n/README.bn.md">বাংলা</a> · <a href="docs/i18n/README.ur.md">اردو</a> · <a href="docs/i18n/README.fa.md">فارسی</a> · <a href="docs/i18n/README.fil.md">Filipino</a>
+
+</details>
+
+# Sol Next
+
+**Your pocket productivity agent.**
+
+## Four phones work in the background. Your screen stays yours.
+
+Sol Next turns the Android phone in your hand into four more phones. Real apps. Real games. Real taps, real typing, real results — all of it happening quietly behind the screen you are already using. Watch a video. Answer a message. Type a long email. Nothing flashes, nothing steals your keyboard, nothing asks you to wait.
+
+You give it one sentence. Sol finds the right buttons, handles the pop-ups, reads the screen to check its own work, and comes back with a finished result. It stops for exactly one thing: real money about to move.
+
+This is not a chat window that writes you a plan and wishes you luck. This is the hands.
+
+**[ARM64 APK · 166.8 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.1/Sol-Next-v0.3.1-arm64.apk)** — recommended · **[Universal APK · 189.8 MB](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.1/Sol-Next-v0.3.1-universal.apk)** · **[China fast mirror](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.1/Sol-Next-v0.3.1-arm64.apk)** · **[v0.3.1 release](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.1)** · **[Interactive website](https://chongyangzhang92-hub.github.io/Sol-Next/)** · **[Creator page](https://chongyangzhang92-hub.github.io/Sol-Next/creator.html)** · **[Global press kit](https://chongyangzhang92-hub.github.io/Sol-Next/press.html)**
 
 <a href="https://chongyangzhang92-hub.github.io/Sol-Next/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/sol-next-v030-banner-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/v030/sol-next-v030-banner-light.png" />
-    <img src="docs/media/v030/sol-next-v030-banner-light.png" alt="Sol Next 0.3.0 — 爱与和平 · 全世界人民口袋里的手机生产力和智能体" width="100%" />
-  </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/hero-v030-dark.png">
+  <img src="docs/media/v030/hero-v030-light.png" width="100%" alt="Sol Next v0.3.0 — four private 1080p virtual phones running on Android 10–17">
+</picture>
 </a>
 
-<br/>
-
-### 爱与和平 · 全世界人民口袋里的手机生产力和智能体
-
-倡导全世界人民团结、平等、包容。<br/>
-Sol Next `0.3.0` 是一款 **100% 纯自研**的 Android 主力机生产力工具与手机智能体：能在最多 4 个 1080p 独立后台虚拟屏内极速、智慧地执行真实工作，前台照常使用手机；日常对话自带端侧沙盒工作台与可安装闪应用；付款与敏感操作前一律停下来等你本人确认。
-
-<br/>
-
-[![Version 0.3.0](https://img.shields.io/badge/Version-0.3.0_%E7%88%B1%E4%B8%8E%E5%92%8C%E5%B9%B3-C83E6B.svg)](#07-版本发布与获取)
-[![100% 纯自研](https://img.shields.io/badge/Architecture-100%25_%E7%BA%AF%E8%87%AA%E7%A0%94-1F8A5B.svg)](#04-完整功能能力矩阵)
-[![36 Languages](https://img.shields.io/badge/Languages-36_%E7%A7%8D%E8%AF%AD%E8%A8%80_+_RTL-C83E6B.svg)](#05-爱与和平全球-36-种语言与公益算力扶持)
-[![Android 10-16](https://img.shields.io/badge/Android-10--16-241A1F.svg)](#07-版本发布与获取)
-[![License](https://img.shields.io/badge/License-Source--Available_v1.0-6E4F5B.svg)](LICENSE)
-
-<br/>
-
-| 4 屏 1080p 并行 | 26.2 秒 20 步实录 | 1.0× 零增耗 | 460+ 应用适配 | 36 种全球语言 |
-| :---: | :---: | :---: | :---: | :---: |
-| 后台独立虚拟屏干活，主屏不打扰 | 真机未加速实测基准，`0.3.0` 全面提速 | 多模型并发不重复烧额度 | 原生 App / 小程序 / 网页 / 游戏 | 含 RTL 自动镜像与公益算力扶持 |
-
-<br/>
-
-[淘宝 26.2 秒真机实录](#01-真机演示虚拟屏极速干活--v030-实机界面) &nbsp;·&nbsp; [对比竞品：为什么竞品像玩具](#02-核心优势对比为什么竞品像玩具sol-next-才是生产力工具) &nbsp;·&nbsp; [实机界面画廊](#03-实机界面画廊sol-next-030) &nbsp;·&nbsp; [完整功能矩阵](#04-完整功能能力矩阵) &nbsp;·&nbsp; [爱与和平与公益](#05-爱与和平全球-36-种语言与公益算力扶持) &nbsp;·&nbsp; [产品官网](https://chongyangzhang92-hub.github.io/Sol-Next/) &nbsp;·&nbsp; [English](README.en.md)
-
-</div>
-
-<br/>
+<sub>v0.3.1 · Android 10–17 · Verified across Android 13, 14, 15, 16 and 17 · 591/591 automated tests passing · [Watch the demo](#live-demos) · [The showdown](#why-sol-next) · [Games and tasks](#capabilities) · [Screenshots](#screenshots) · [Compute grants](#grants) · [Checksums](SHA256SUMS.txt)</sub>
 
 ---
 
-## 01 &nbsp;真机演示：虚拟屏极速干活 + v0.3.0 实机界面
+<a name="why-sol-next"></a>
 
-> 所有演示均采自真实手机运行画面，无加速剪辑，无概念渲染图。
+## Why everything else feels like a toy
 
-<table>
-  <tr>
-    <td width="54%" align="center" valign="top">
-      <br/>
-      <img src="docs/media/demo/sol-next-demo-preview.gif" alt="Sol Next 淘宝真机跨应用选品与商家讲价实录（26.2 秒未加速，20 步）" width="290" />
-      <p><strong>淘宝真机未加速实录：26.2 秒完成 20 步</strong></p>
-      <p align="left">
-        <sub>
-          <strong>一句话任务：</strong>「打开淘宝找个卖 5090 的商家和他讲价。」<br/><br/>
-          Sol Next 在后台虚拟屏自动打开淘宝、按条件筛选商品、进入商家客服并结合标价拟好讲价话术；在交易入口与发送消息前，两次主动停下等待人工点击确认。含两次人工操作在内，全程未加速仅 <strong>26.2 秒</strong>（<a href="https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4">观看完整 MP4 原片</a>）。<br/><br/>
-          <strong>版本说明：</strong>该实录拍摄于早期 <code>v0.1.0</code>；全新 <code>v0.3.0</code> 通过五核并发调度、1080p 独立多虚拟屏、端侧视觉识字与防遗忘长程账本，执行速度、跨应用判断力与长任务稳定度已实现全面跃升。
-        </sub>
-      </p>
-    </td>
-    <td width="46%" align="center" valign="top">
-      <br/>
-      <img src="docs/media/v030/demo-v030-walkthrough.gif" alt="Sol Next 0.3.0 爱与和平实机界面演示动图" width="290" />
-      <p><strong>Sol Next 0.3.0 实机界面演示</strong></p>
-      <p align="left">
-        <sub>
-          真实手机录屏流转，完整呈现 <code>v0.3.0</code> 核心体验：<br/><br/>
-          · 爱与和平暖樱首页与粉色灵狐图标<br/>
-          · 闪应用工坊一句话生成并全屏运行独立小应用<br/>
-          · 最多 4 屏 1080p 独立后台虚拟屏矩阵<br/>
-          · 36 种全球语言实时搜索切换与 RTL 镜像<br/>
-          · 微信 / 飞书 / Telegram / WhatsApp 四通道连接<br/>
-          · 首页联合国儿童基金会入口与 ¥5.00 公益额度中心
-        </sub>
-      </p>
-    </td>
-  </tr>
-</table>
+Every mobile assistant promises the same thing: let it handle the boring part. Then you watch it talk about the work instead of doing it, or take over your screen and freeze halfway, or bill you monthly for a phone in a data centre. Read across one row and the gap is obvious.
 
-<br/>
+| If you are comparing… | What it gives you instead | What Sol Next gives you |
+| --- | --- | --- |
+| **A cloud chatbot** | A confident reply in a chat bubble. You still open the app, copy the address, paste it into Maps and drive every tap yourself. It has no eyes and no hands inside your apps. | Sol reads the screen, pulls the address out of the chat, opens Maps, checks the pin is on the right building, saves the trip — then moves on to the next app without being asked twice. |
+| **Single-screen macros and recorders** | A script that takes your screen hostage. One button moves, one page loads a mini-program, one game changes its layout — and the recording taps empty space or freezes on a frame from ten seconds ago. | Four independent background screens. Your display is never touched, your keyboard never drops, and a stalled screen is detected and recovered on its own — mid-game, mid-checkout, mid-anything. |
+| **Rented cloud phones** | A phone in someone else's building, billed every month, with a network delay on every single touch. Your WeChat or banking session lives on their machine, not yours. | Every app, every sign-in, every touch stays on the handset in your hand. Zero monthly rent. A remote model only ever receives the task context you choose to send to it. |
+| **A closed, single-vendor assistant** | One company decides your model, your limits and your price. When they change the terms, your workflow simply stops. | Bring any API key you like or point it at your own private server. 54+ tools run on the phone with no model at all. |
 
----
+<details>
+<summary>See the six-pillar advantage board</summary>
 
-## 02 &nbsp;核心优势对比：为什么竞品像「玩具」，Sol Next 才是生产力工具
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/sol-next-v030-advantages-en-dark.png">
+  <img src="docs/media/v030/sol-next-v030-advantages-en-light.png" width="100%" alt="Six core daily-driver advantages of Sol Next v0.3.0">
+</picture>
 
-市面上不少手机 AI 助手看演示视频很热闹，但真正拿到上班、采购比价、客户跟进、办公出稿和跨天长周期任务里用，很快就会暴露出「玩具」的短板：跑得慢、霸占主屏、容易失忆、离开聊天框就无法交付真实工作成果。
+</details>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/sol-next-v030-advantages-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/media/v030/sol-next-v030-advantages-light.png" />
-    <img src="docs/media/v030/sol-next-v030-advantages-light.png" alt="Sol Next 0.3.0 六大核心生产力优势对比信息图" width="100%" />
-  </picture>
-</p>
+<a name="live-demos"></a>
 
-### 逐项实测能力对比
+## Watch it happen on a real phone
 
-| 核心使用维度 | 市面常见的「玩具型」竞品 | Sol Next `0.3.0`（主力机生产力工具与智能体） |
-| :--- | :--- | :--- |
-| **虚拟屏内执行工作** | 一跑任务就锁死你的主屏幕；切出去回微信、接电话或看视频，任务立刻中断 | **最多 4 个 1080p 独立后台虚拟屏同时干活**，画面清晰、字号比例正常；主屏全程归你使用，随时可点开放大预览或一键人工接管再交还 |
-| **执行速度与智慧度** | 每一步卡顿等待数秒甚至十几秒，动辄 1–3 分钟；机械点按，遇到弹窗、排序筛选或客服追问立刻卡死 | **极速且智慧**：早期未加速实录已验证 26.2 秒 20 步；`0.3.0` 升级五核并发调度 + 460+ 应用结构化理解 + 零偏差条件核验，既快又懂得按条件筛选、比价与沟通 |
-| **模型费用与离线能力** | 为追速度重复并发请求导致账单翻倍；连最简单的日常工具都要联网烧云端额度 | **多模型并发严格保持 1.0× 用量不增耗**；内置 54 项离线零流量效率工具，财务计算、文档办公、地图、无损音频、二维码全部断网即用 |
-| **纯文本模型看屏能力** | 必须接高价视觉大模型，换成纯文本模型立刻「失明」无法操作任何 App | **内置端侧全功能视觉感知与多语言并行识字**，先在本地把画面文字、控件层级、版面区域与二维码整理清晰，纯文本大模型同样准确看懂并操控屏幕 |
-| **当前屏幕悬浮接管** | 悬浮球挡住待点按钮、截屏经常把自己截进去、开始执行后难插话难叫停 | **全链路避让悬浮窗接管**：执行时自动缩成顶边细长胶囊、截屏瞬间自动隐藏自身、按当前前台应用推荐快捷指令、卡片内直接回答确认、随时一键「归还屏幕」 |
-| **普通对话真实产出** | 只会吐一大段纯文字，合同、报价单、表格、代码与小工具仍需人工反复复制重做 | **内置端侧沙盒工作台与可安装「闪应用」工坊**：不开虚拟屏也能规划步骤、读写文件、精准算账、直出 PDF 报价单/合同/PPT/公式表格，还能**一句话生成可添加到桌面与打包安装 APK 的交互小应用** |
-| **超长周期稳定托付** | 跑几十步就忘记前面做了什么、漏执行约束条件，遇网络抖动或人工步骤直接失败 | **无上限防遗忘断点记忆账本 + 多级异常恢复 + 通知栏直接回复**：支持跨小时、跨天乃至跨月持续推进；中途需你拍板时直接在系统通知栏回复即可无缝续跑 |
-| **安全边界与全球可用** | 误点付款风险高、安全红线模糊；语言单一、离开特定地区生态就用不了 | **付款、下单、转账、发公开内容、AI 外呼前一律停下等你本人确认**；人机验证交由用户本人完成；内置 **36 种全球语言 + RTL 自动镜像** 与 **微信/飞书/Telegram/WhatsApp 四通道连接** |
+No studio, no speed-up, no actors. **Flagship highlight — real user playing a full live MMORPG (`AskTao / 《问道》`) in the background virtual screen from a single 3-character prompt (`去做任务`):**
 
-<br/>
+> ### Real User Gameplay Highlight: Autonomous **AskTao (`《问道》`)** Mobile MMORPG
+>
+> | Live Background MMORPG Questing & Combat (`AskTao / 《问道》`) | What You Are Seeing (Unaccelerated User Recording) |
+> | :---: | :--- |
+> | [<img src="docs/media/v031/demo-v031-asktao-quests-preview.gif" width="240" alt="New 2m21s real-phone uncut demo: voice command driving 32+ autonomous AskTao quests and ranked Arena battles in background PiP">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4) | **NEW · 2m21s Uncut Voice Demo (`去把能做的任务都做了` / "Go do all available quests") → 32+ Autonomous Steps in `AskTao (《问道》)`.**<br><br>• Voice-commanded live on a real phone while `AskTao (《问道》)` stays open in the draggable bottom-right landscape PiP<br>• Runs 32+ consecutive steps autonomously: navigates activity hubs, clears NPC quests, enters the **Arena (`竞技场`)**, and challenges ranked opponents<br>• Main phone screen remains 100% free and responsive throughout the entire 2m21s run<br><br>**[▶ Watch Full 2m21s AskTao (`《问道》`) MP4 (6.2 MB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v031/demo-v031-asktao-quests.mp4)** · **[China Fast Mirror](https://webui.67-230-181-51.sslip.io/assets/sol-public/media/demo-v031-asktao-quests.mp4)** |
+> | [<img src="docs/media/v030/demo-v030-asktao-preview.gif" width="240" alt="Real user recording: Sol Next autonomously playing AskTao (《问道》) mobile MMORPG inside a draggable landscape PiP virtual screen">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4) | **Type 3 characters (`去做任务` / "Go do quests") → Sol plays `AskTao (《问道》)` autonomously.**<br><br>• Opens the real **AskTao (`《问道》`)** mobile app inside an isolated background virtual screen (`独立虚拟屏 · 问道`)<br>• Automatically taps game UI coordinates, skips NPC dialogue, runs quests, and fights live turn-based MMORPG squad battles<br>• Draggable floating landscape **`● game` PiP** — play alongside Sol with both hands or let Sol grind while your main screen stays 100% free<br>• Built-in in-game recharge lock prevents any accidental top-up<br><br>**[▶ Watch full AskTao (`《问道》`) gameplay MP4 (849 KB)](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-asktao.mp4)** |
 
----
+| 5.9s · 120Hz Background Video PiP | 15 Steps · Live E-Commerce Price Compare | 0.1s Instant Stats + Dual Virtual Screens |
+| --- | --- | --- |
+| [<img src="docs/media/v030/demo-v030-douyin-preview.gif" width="240" alt="Real Android 16 capture: 5.9s Douyin search and live 120Hz picture-in-picture playback">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4) | [<img src="docs/media/v030/demo-v030-taobao-preview.gif" width="240" alt="Real Android 16 capture: Taobao RTX 5090 search sorted by sales with top-3 price summary">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4) | [<img src="docs/media/v030/demo-v030-multiscreen-preview.gif" width="240" alt="Real Android 16 capture: 0.1s local battery/storage readout and dual Taobao + JD virtual screens side by side">](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4) |
+| **One sentence from Chat Mode → done in 5.9s.** Sol opens Douyin on a 120Hz zero-copy background virtual screen, searches `5090`, opens the top video live inside the floating PiP window, and summarizes key figures & subtitles automatically. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-douyin.mp4)** | **Cross-app shopping comparison in one take.** Sol opens Taobao in the background, searches `5090 GPU`, sorts by sales, extracts the exact top-3 prices (`¥31,999` / `¥37,488` / `¥19,399`), and flags full-PC bundles vs standalone cards vs eGPU docks. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-taobao.mp4)** | **0.1s zero-token device check + multi-screen wall.** Instant local battery & storage report in `0.1s`, then opens the Multi-Virtual-Screen Matrix running **Taobao + JD simultaneously** on two live independent Android screens. **[Watch 60fps MP4](https://chongyangzhang92-hub.github.io/Sol-Next/media/v030/demo-v030-multiscreen.mp4)** |
 
-## 03 &nbsp;实机界面画廊（Sol Next 0.3.0）
+<details>
+<summary>More recordings: Android 17 full walkthrough & earlier v0.1.0 benchmark</summary>
 
-<p align="center">
-  <img src="docs/media/v030/showcase-workbench-miniapps.png" alt="Sol Next 0.3.0 爱与和平暖樱首页、闪应用工坊与独立运行小应用实机截图" width="100%" />
-</p>
-<p align="center"><sub><strong>左：爱与和平暖樱首页与 36 种语言一键切换</strong> &nbsp;·&nbsp; <strong>中：闪应用工坊一句话生成交互小应用</strong> &nbsp;·&nbsp; <strong>右：生成的小应用独立运行，支持装到桌面与打包安装</strong></sub></p>
+| 20 steps in 26.2 seconds (v0.1.0 baseline) | v0.3.0 on Android 17 — the full walkthrough |
+| --- | --- |
+| [<img src="docs/media/demo/sol-next-demo-preview.gif" width="240" alt="Real-device recording: Sol searches Taobao and drafts a price negotiation">](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4) | [<img src="docs/media/v030/demo-v030-walkthrough.gif" width="240" alt="v0.3.0 Android 17 walkthrough: multi-screen wall, game picture-in-picture, mini-app studio">](docs/media/v030/demo-v030-walkthrough.gif) |
+| Unaccelerated v0.1.0 footage: Sol opens Taobao, finds a 5090 seller and drafts a price negotiation — 26.2 seconds, including two human confirmations. **[Play original video](https://chongyangzhang92-hub.github.io/Sol-Next/media/demo/sol-next-demo.mp4)** | One take on Android 17: four virtual screens standing by together, 60 FPS games in landscape and portrait picture-in-picture, live Settings control, mini-app studio, and 36 languages. **[Open walkthrough](docs/media/v030/demo-v030-walkthrough.gif)** |
 
-<br/>
+</details>
 
-<p align="center">
-  <img src="docs/media/v030/showcase-vscreen-connectors.png" alt="Sol Next 0.3.0 4屏并发虚拟屏矩阵、微信/飞书/Telegram/WhatsApp 连接插件与设置中心" width="100%" />
-</p>
-<p align="center"><sub><strong>左：最多 4 个独立 1080p 后台虚拟屏同时运行</strong> &nbsp;·&nbsp; <strong>中：微信 / 飞书 / Telegram / WhatsApp 四通道直连</strong> &nbsp;·&nbsp; <strong>右：公益体验额度、多路模型路由与扩展中心</strong></sub></p>
+<a name="capabilities"></a>
 
-<br/>
+## What v0.3.0 actually does for you
 
-<p align="center">
-  <img src="docs/media/v030/showcase-love-peace-global.png" alt="Sol Next 0.3.0 联合国儿童基金会关爱入口、36 种全球语言搜索切换与公益额度申请" width="100%" />
-</p>
-<p align="center"><sub><strong>左：首页内置联合国儿童基金会（UNICEF）关爱入口</strong> &nbsp;·&nbsp; <strong>中：36 种全球语言搜索与 RTL 自动镜像</strong> &nbsp;·&nbsp; <strong>右：新用户 ¥5.00 公益额度与儿童/教师/学生免费申请</strong></sub></p>
+### Play any game — with both hands, or with none
 
-<br/>
+Landscape, portrait, a match that rotates mid-fight, a title released this morning that no one has catalogued: if it runs on Android, Sol can play it.
 
----
+- **Join in.** Enlarge the picture-in-picture and play alongside Sol — your left thumb owns the joystick while your right hand casts and aims. Five fingers land at once, at 120 Hz, with no gap between what you feel and what the game receives.
+- **Or hand it over.** One tap and Sol keeps playing while you go back to your life. The virtual joystick stays held down. Your own screen stays free the entire time.
+- **Community-verified on real games.** Real users have already verified smooth background play on mobile MMORPGs such as ***AskTao* (手游 App 版《问道》)** — handling daily quests, grinding, and instant PiP handoff without interrupting the main screen.
+- **Never a stray payment.** While Sol is playing, every recharge and top-up door is locked shut. Auto-play cannot spend your money, even if the game begs for it.
 
-## 04 &nbsp;完整功能能力矩阵
+### Four phones at once, and not one of them is yours
 
-以下每一项能力均为 Sol Next `0.3.0` 已实装的 **100% 纯自研**真实功能，自然开口说话或点击对应入口即可直接使用。
+Two shopping apps open side by side, the same item on both. Research in one, files sorting in another, a match quietly running in a third — four separate phones, all at the same time, all behind your home screen.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>01 · 1080p 多虚拟屏并行与 460+ 应用执行</h3>
-      <p><strong>同时最多开启 4 个独立 1080p 后台虚拟屏</strong>，画面比例清晰、无巨型字体错位；前台照常使用手机，随时点开放大预览或一键人工接管再交还。</p>
-      <p>覆盖购物、外卖、打车、社交、办公、出行、金融查询、内容创作等 <strong>460+ 常见应用</strong>，同时支持原生应用、小程序、网页应用与游戏点击、滑动、长按、双指缩放、连击及方向手势。</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>02 · 悬浮窗当前屏幕丝滑接管</h3>
-      <p>不用切换回 Sol Next，在任意应用界面轻点悬浮胶囊即可直接让 Sol 接管眼前画面——总结外文、填写表单、筛选整理信息、精准裁切画面指定目标一步到位。</p>
-      <p>执行期间自动缩为<strong>顶边细长避让胶囊</strong>、截屏感知瞬间自动隐藏自身，按前台应用自动推荐快捷指令，卡片内直接弹出问答选项，随时一键「归还」或按音量键立刻收回控制权。</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>03 · 端侧沙盒工作台（普通对话即工作站）</h3>
-      <p>即使不需要虚拟屏操作其他软件，普通对话也自带<strong>独立本地安全沙盒工作空间</strong>（项目、文档、产物与临时区清晰隔离），支持自动拆解步骤清单、读写编辑本地文件、目录检索、精准数值与财务计算、联网查证与网页正文提取。</p>
-      <p>端侧工作台在任务执行阶段采用纯本地毫秒级状态同步，<strong>对跨应用任务速度零影响</strong>；默认关闭瞬时搜索干扰，保持每次对话干净可控。</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>04 · 一句话生成可安装「闪应用」</h3>
-      <p>在首页点开「闪应用」或在对话里描述需求（如番茄专注钟、记账本、房贷与复利计算器、背单词闪卡、2048 小游戏、旅行打包清单），立刻生成可直接触控交互的独立小应用，本机持久保存、离线可用。</p>
-      <p>支持<strong>一键添加到手机桌面</strong>像原生应用一样点开用、<strong>一键导出完整原生工程包到手机下载目录</strong>，连接电脑端工作台时可自动编译打包并安装 APK 到手机。</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>05 · 五核并发调度与 1.0× 零增耗多模型协同</h3>
-      <p>画面感知、路径规划、批量任务并发、快速执行与安全核验五大核心在手机多核处理器上协同推进，显著缩短真实等待耗时。</p>
-      <p>多个已配置模型按各自擅长场景智能分流与低延迟接力，<strong>绝不靠重复发多次请求凑速度</strong>，严格保持 1.0× 模型用量；同时支持保留接口「只换模型名」、自定义服务商与免密钥直连本机/局域网离线模型。</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>06 · 端侧全能视觉与多语种并行识字</h3>
-      <p>完整内置端侧多语种并行文字识别（中/日/韩/拉丁与高亮反色增强）、物体/版面/人脸区域检测与二维码高精度识别。</p>
-      <p>所有画面信息先在手机本地结构化整理完毕，<strong>即便配置的是纯文本大模型，依然能完整看懂手机屏幕并稳定精准执行每一步操作</strong>。</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>07 · 无上限长程记忆与通知栏直接回复</h3>
-      <p>内置<strong>零偏差指令约束</strong>与<strong>防遗忘断点记忆账本</strong>，长任务自动沉淀已完成步骤、关键价格数据、多方对话进度与待办清单，配合多级容错重试，稳定胜任跨小时、跨天乃至跨月的长周期工作。</p>
-      <p>任务中途需要你补充偏好、挑选方案或人工介入时，直接在<strong>系统通知栏快捷回复框</strong>输入即可无缝续跑，无需打断你前台正在做的事。</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>08 · 真实办公成品、财务账本与个人知识库</h3>
-      <p>一句话直出正式报价单 <code>.pdf</code>、规范合同文档、多主题演示文稿与带 48 种常用函数和图表的电子表格；本地精确引擎核算商品毛利、退货损耗、保本投流比与个税，内置加密经营账本与月度损益报表。</p>
-      <p>自带双链知识图谱、按记忆曲线排程的闪卡、跨应用分享长文/PDF 自动入库问答、长文转双人对话音频播客，以及 <strong>54 项离线零流量工具</strong>、32 套原创模板、离线矢量地图与 64 位 10 段均衡无损音频播放器（支持 USB-C 外置解码直通）。</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>09 · 实时多模态语音、AI 接打电话与车载互联</h3>
-      <p>支持随时打断的全双工实时语音交流与边看屏幕/视频边双语同声传译；内置本地离线语音识别、自定义热词纠错与零额外体积系统自然朗读。</p>
-      <p>支持陌生来电、快递外卖与骚扰电话自动代接摘要及防诈骗提示；AI 替打外呼前明确展示通话目标与安全红线，必须<strong>由你亲手滑动确认</strong>才拨出，通话中可随时文字指挥或一键本人接管。内置多协议车机互联、电池健康诊断、蓝牙高清编码（LDAC/LHDC/aptX）监测与可一键关闭的 3D 伴生灵宠。</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>10 · 全球四通道消息直连与电脑远程工作台</h3>
-      <p>在设置中一键接入<strong>微信（扫码直连与企业微信）、飞书、Telegram、WhatsApp</strong> 四大全球即时通讯通道，所有密钥使用本机硬件级加密存储；任务报告自动推送至聊天窗口，也可在聊天里远程发消息指挥手机执行任务。</p>
-      <p>支持端到端加密配对个人电脑，手机出门在外即可远程查看项目进展、管理仓库 Issue/PR 与下发本地开发任务；同时支持生图与生视频模型对话内直显与社交平台一键发布。</p>
-    </td>
-  </tr>
-</table>
+- Ask for four jobs and they run side by side, each on its own screen with its own memory, none of them forgetting what it was doing.
+- Watch a video, take a call, type a long message. Your focus, your cursor and your keyboard never move.
+- Each screen is a full, sharp 1080p phone — not a thumbnail you have to squint at.
 
-<br/>
+### One sentence, many apps
 
----
+*"Take the address from that chat, check it on the map, and put it in my schedule."* That is the whole instruction.
 
-## 05 &nbsp;爱与和平：全球 36 种语言与公益算力扶持
+- **460+ app workflows**, prepared and verified, from shopping and travel to office suites and messaging.
+- **Pop-ups dealt with on the spot.** A permission sheet, a surprise banner, a page that jumps — Sol notices, recovers and carries on, instead of tapping into the void.
+- **It checks before it speaks.** Sol looks at the real screen before saying "done", so a finished task means a finished task.
+- **One thing interrupts it: money.** Slide-to-confirm appears for real payments, transfers and checkouts — and nothing else.
 
-Sol Next `0.3.0` 以**「爱与和平」**为主题，面向全世界每一位普通人平等开放：
+### A mini-app studio in your pocket
 
-- **暖樱护眼界面与粉色灵狐图标**：通过高对比度可读性验证的暖樱粉浅色/深色双视觉体系，长时间阅读办公舒适柔和。
-- **36 种全球语言 + RTL 自动镜像**：登录页与首页均提供一键可搜索的 36 种语言切换，完整支持阿拉伯语、希伯来语、波斯语、乌尔都语等从右向左（RTL）镜像排版，内置 32 个国家与地区区号自动匹配默认语言。
-- **联合国儿童基金会（UNICEF）首页入口**：在首页内置联合国儿童基金会官方入口，共同关注全球儿童的健康、安全与受教育权利。
-- **新用户内置 ¥5.00 公益体验额度**：安装登录即可激活 ¥5.00 官方公益体验额度（本机硬件防刷校验、用量透明统计，用完后可随时切换为自己的任意模型接口）。
-- **长期公益算力扶持通道**：面向 **贫困地区 16 岁以下儿童、教师、学生** 三类群体，支持使用任意语言直接发送邮件至 `chongyangzhang92@gmail.com` 免费申请算力扶持。
+Describe a focus timer. An expense tracker. A flashcard deck. A ridiculous little game. It exists seconds later, and it is yours.
 
-<br/>
+- Runs offline the moment it is created.
+- Pin it to your Home screen next to your other apps.
+- Keep the project, share it, or delete it — no store, no install, no account, no waiting.
+
+### The rest of your day, handled
+
+| When | What Sol is doing while you are not looking |
+| --- | --- |
+| **Early** | You say "find the 9:30 train and put it in my calendar." Sol opens the rail app, checks the fare and the seats, adds the trip to your schedule and hands you the details before you have finished your coffee. |
+| **Midday** | The same pair of shoes, open in two shops on two virtual screens, compared while you answer messages on your own. No tab-switching, no screenshots, no mental arithmetic. |
+| **Afternoon** | A daily game run finishes itself on one screen. A spreadsheet you have been avoiding gets edited on another. Neither one touches the call you are on. |
+| **Evening** | An unknown number rings; Sol answers, finds out who it is and hands the call over if it matters. In the car, navigation projects onto the dashboard. At home, lossless music plays through a USB-C DAC — and the background screens keep working. |
+
+<details>
+<summary>The full companion list</summary>
+
+| Use it for | What you can do |
+| --- | --- |
+| **Live Voice + virtual screen** | Watch the same app as Sol, cut in by voice to steer the next step, take over by touch, and hand it back with one tap. |
+| **AI phone calls** | Place and answer real calls. Screen an unknown caller, take over the conversation, and record or replay a call where local rules allow. |
+| **Office + browser** | Research with the built-in browser agent. Edit Word, Excel, PowerPoint and PDF files on the phone, with supported elements surviving the round trip intact. |
+| **Maps + car projection** | Find places online, browse offline vector maps, and project navigation onto compatible vehicle dashboards. |
+| **Hi-Res audio** | Local lossless playback, a 10-band equalizer, compatible USB-C DACs — with background tasks running uninterrupted. |
+| **Personal memory + knowledge** | Sol remembers your preferences and past decisions across sessions, and indexes your own documents for instant recall in later tasks. |
+| **Flash Mini-App Studio + 3D Star Pet** | A timer, a flashcard deck or a mini-game in one sentence — run it offline, pin it to Home, export the project. Optionally keep a 3D Star Pet on screen. |
+| **Desktop Bridge + messaging** | Pair your computer over an encrypted bridge to move files and keep coding. Connect WeChat, Feishu, Telegram or WhatsApp to send commands and receive reports from anywhere. |
+
+</details>
+
+### Your model, your keys, your phone
+
+- **Everything runs on the handset.** Zero cloud-phone rent, zero ads, zero behavioural tracking.
+- **Bring any API key** for a compatible standard endpoint, or connect your own private server. A remote model sees only the context you send.
+- **54+ tools need no model at all** — they run offline and consume nothing.
+- **36 languages**, right-to-left layouts included, in light and dark.
+
+<a name="screenshots"></a>
+
+## Inside v0.3.0
+
+Real Android 17 captures, exactly as they appear on the device.
+
+[![Android 17: 60 FPS landscape game in picture-in-picture, portrait game with virtual joystick, and automatic detection of an uncatalogued game.](docs/media/v030/showcase-game-multiscreen.png)](docs/media/v030/showcase-game-multiscreen.png)
+
+**Playing, three ways.** A 60 FPS landscape game enlarged in picture-in-picture with a 5.6-second, four-step replay above it; a portrait game with joystick and skills under your thumbs; and a game the system had never seen before, recognised from its canvas alone and rotated to fit.
+
+[![Android 17: the wall of four virtual screens, live Settings control inside one screen, and the v0.3.0 navigation drawer.](docs/media/v030/showcase-vscreen-connectors.png)](docs/media/v030/showcase-vscreen-connectors.png)
+
+**Four phones, one pocket.** The multi-screen wall with four isolated displays working at once; a virtual-screen Settings panel opened in picture-in-picture without stealing focus from your own screen; and the v0.3.0 navigation drawer.
+
+[![Flash Mini-App Studio, a generated mini-app running offline, and the searchable 36-language picker.](docs/media/v030/showcase-workbench-miniapps.png)](docs/media/v030/showcase-workbench-miniapps.png)
+
+**Made in a sentence.** The Flash Mini-App Studio; a generated app running offline with no network at all; and the searchable 36-language picker with full right-to-left support.
+
+## Money, privacy, and who owns your account
+
+Ordinary tasks run straight through — no ceremony, no confirmations for opening an app. The v0.3.0 payment guard saves slide-to-confirm for the only moments that deserve it: real payments, transfers and checkouts. A CAPTCHA hands control straight back to you. And while Sol plays a game, top-ups are blocked at the door.
+
+Your apps, your sign-ins and your touch input never leave your handset. There is no rented phone in a data centre holding your WeChat session, no advertising identifier following you around, no behaviour being quietly uploaded. If you choose a remote model, it receives the task context you send — nothing else — and the 54+ on-device tools consume no model credit whatsoever.
+
+<a name="grants"></a>
+
+## Compute grants, for the people who need them most
+
+**Dedicated compute grants are reserved for underprivileged children under 16, teachers, and students anywhere in the world.** Write in any language and tell Chongyang what you want to learn or teach: [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com).
+
+<a name="release"></a>
+
+## Get Sol Next v0.3.1
+
+| Build | Size | Choose it if… | Download |
+| --- | --- | --- | --- |
+| **ARM64** | 166.8 MB | you have a modern 64-bit Android phone — this is almost certainly you | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.1/Sol-Next-v0.3.1-arm64.apk)** |
+| **Universal** | 189.8 MB | you are not sure which build your phone needs | **[Download](https://github.com/chongyangzhang92-hub/Sol-Next/releases/download/v0.3.1/Sol-Next-v0.3.1-universal.apk)** |
+| **China fast mirror** | 166.8 MB | you are downloading from mainland China and want speed | **[Download](https://webui.67-230-181-51.sslip.io/assets/sol-public/v0.3.1/Sol-Next-v0.3.1-arm64.apk)** |
+
+Already on **v0.2.0**? Open **Settings → Check for Updates**. Same signing key, so it upgrades in place with every setting, sign-in and saved task exactly where you left it.
+
+**Android 10–17 only.** HarmonyOS and iOS are not supported. Verify your download against [SHA256SUMS.txt](SHA256SUMS.txt), read the [changelog](CHANGELOG.md), or visit the [release page](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.3.1).
 
 ---
 
-## 06 &nbsp;隐私保护与安全确认边界
+## Use Sol Next as an AI Agent Skill (Open `SKILL.md` & Agensi.io)
 
-- **高危操作一律等你点头**：凡涉及付款、下单、转账、删除数据、发布公开内容或拨打 AI 电话等敏感动作，系统必定暂停并清晰展示即将执行的操作，经你本人点击或滑动确认后才会继续。
-- **严格尊重人机安全校验**：遇到验证码或账号安全验证时，系统遵守平台规则，主动暂停并交由你本人完成后再续跑。
-- **本地优先 · 零广告 · 零追踪**：日常离线工具、加密账本、知识图谱与四通道消息密钥全部加密保存在你的手机本地；悬浮窗、语音唤醒、灵宠与各项系统权限均可单独一键关闭。
-- **全球合法合规**：产品定位为合法合规的个人生产力与无障碍辅助工具，尊重中国及世界各国的个人数据保护与网络安全法律法规。
+Drive your Android 10–17 phone directly from Claude Code, Cursor, or any open-standard `SKILL.md` AI agent while your main phone display stays completely free:
 
-<br/>
+- **Open Agent Skill in this repo:** [`skills/sol-next-android-agent/`](skills/sol-next-android-agent/) — zero external dependencies (Python 3 standard-library local ADB controller, offline v0.3.0 SHA-256 verification, 1:1 virtual display checks, and on-device payment confirmation guardrails).
+- **Agensi.io Skill Marketplace:** Official free (**$0**) listing **`Sol Next — Background Android Agent`** (paired with optional ElevenLabs & MiniMax hosted voice briefings) is **LIVE** at [**Sol Next — Background Android Agent @ Agensi.io**](https://www.agensi.io/skills/sol-next-background-android-agent) ([Creator profile](https://www.agensi.io/skills/sol-next-background-android-agent)).
 
 ---
 
-## 07 &nbsp;版本发布与获取
+## Contributors & Pull Requests Welcome
 
-- **当前版本**：`Sol Next 0.3.0`（爱与和平版）
-- **支持平台**：Android 10 – Android 16（暂不支持 HarmonyOS 与 iOS）
-- **安装包发布状态**：`v0.3.0` 安装包已完成跨 Android 13 / 14 / 15 / 16 实机启动验证，正在进行最终私有真机实测验收，验收完成后第一时间同步上架至 [Releases 页面](https://github.com/chongyangzhang92-hub/Sol-Next/releases)。历史公开归档版可先前往 [v0.2.0 发布页](https://github.com/chongyangzhang92-hub/Sol-Next/releases/tag/v0.2.0)。
-- **作者与公益申请邮箱**：重阳（Chongyang）· `chongyangzhang92@gmail.com`
+Thank you to everyone helping build, test, and improve **Sol Next**! Every merged PR contributor automatically appears on the live avatar wall below and is credited in release notes.
 
----
+<a href="https://github.com/chongyangzhang92-hub/Sol-Next/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=chongyangzhang92-hub/Sol-Next" alt="Sol Next Contributors" />
+</a>
 
-## 许可协议与版权声明
+| Contributor | Role & Contributions |
+| --- | --- |
+| [**@chongyangzhang92-hub**](https://github.com/chongyangzhang92-hub) (重阳) | Creator & Core Maintainer |
+| [**@Zockim**](https://github.com/Zockim) | Early Community Bug Reporter ([#7](https://github.com/chongyangzhang92-hub/Sol-Next/issues/7) English localization feedback) |
+| [**@tanbopp**](https://github.com/tanbopp) | Indonesian (`id`) Localization, `docs/i18n/` & RTL Layout Contributor ([#11](https://github.com/chongyangzhang92-hub/Sol-Next/issues/11)) |
+| **Community Gamers & Testers** | Real-device **AskTao (`《问道》`)** live gameplay verification & cross-device testing |
 
-本项目遵循 [**Sol Next Source-Available License v1.0**](LICENSE)（详见 [NOTICE](NOTICE)）。个人非商业日常使用、安装官方签发版本、阅读学习以及隐私与安全合规审计均免费允许；未经原作者重阳（`chongyangzhang92@gmail.com`）事先书面授权，禁止任何形式的二次衍生开发、代码复刻、修改再分发、产品集成或商业使用。
+**Want your avatar on this wall?**
+- Pick up a [`good first issue`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/good%20first%20issue) or [`help wanted`](https://github.com/chongyangzhang92-hub/Sol-Next/labels/help%20wanted) issue — OEM Android 10–17 virtual-display fixes, mobile game profiles, 36-language localization polishing (including RTL), Flash Mini-App templates, bug fixes, and docs PRs are warmly welcomed.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) and say hello in [Discussions #13](https://github.com/chongyangzhang92-hub/Sol-Next/discussions/13)!
+
+<details>
+<summary>v0.3.1 release banner</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/v030/sol-next-v030-banner-en-dark.png">
+  <img src="docs/media/v030/sol-next-v030-banner-en-light.png" width="100%" alt="Sol Next v0.3.1 release banner">
+</picture>
+
+</details>
+
+## License and research
+
+© 2026 重阳 (Chongyang). Under the Sol Next Source-Available License v1.0, personal non-commercial use, installing official builds, studying the app, and auditing its privacy or security are free. Modification, derivative development, redistribution, integration and commercial use require the author's prior written consent. [License](LICENSE) · [Notice](NOTICE)
+
+For technical and academic questions, request access to the AES-256-GCM encrypted companion paper. [Encrypted reader](https://chongyangzhang92-hub.github.io/Sol-Next/paper.html) · [chongyangzhang92@gmail.com](mailto:chongyangzhang92@gmail.com)

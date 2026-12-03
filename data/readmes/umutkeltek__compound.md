@@ -4,40 +4,40 @@ Coding agents forget. A new session does not know what you decided yesterday. It
 already happened and asks you the same question again. Compound keeps your goals, decisions, work
 and evidence in local files, so the next session starts from what is already known.
 
-**Status: public alpha, version 0.1.2.** One user, one machine, plain files. Compound works with
-Claude Code, Codex, OpenCode and oh-my-pi through `compound init`. Setup needs a terminal. Compound
-does not yet prove that your later work got easier.
+**Status: public alpha, version 0.1.4.** One user, one machine, plain files. Compound works with
+Claude Code, Codex, OpenCode and oh-my-pi. Compound does not yet prove that your later work got easier.
 
-## First run (a minute or two)
+## Install (one line; macOS on Apple chips, Linux on x86-64; not Windows)
 
-You need macOS or Linux, Git, Go 1.27.1 or newer, Python 3 and `make`. If `go version` prints
-anything older than 1.27.1 (Debian 13 packages Go 1.24), get Go from [go.dev/dl](https://go.dev/dl/);
-[Getting started](docs/getting-started.md#get-a-current-go) has the exact commands.
-
-These lines build the tagged release from source:
+**Not a terminal person?** Start with [Compound in plain words](docs/plain-guide.md). It says who can
+use Compound, what it records, and the sentence that asks your assistant to explain the install before
+anything runs.
 
 ```sh
-git clone https://github.com/umutkeltek/compound.git
-cd compound
-git checkout --quiet v0.1.2
-make install
-export PATH="$HOME/.local/bin:$PATH"
-compound init
+curl -fsSL https://raw.githubusercontent.com/umutkeltek/compound/main/scripts/get.sh | sh
 ```
 
-To skip Go, use the prebuilt, signed files for macOS on Apple silicon and Linux x86-64 attached
-to the release: [Getting started, Option A](docs/getting-started.md#option-a-prebuilt-binary).
+**In Claude Code, instead of that line:** type the chat commands `/plugin marketplace add umutkeltek/compound`, then `/plugin install compound@compound`, then say "set up Compound"; the assistant asks before it installs the program ([details](docs/harness-wiring.md#claude-code-plugin)).
+A real chat ran with Claude Code 2.1.332 on macOS: the assistant received the plugin's note, and one chat gave one record. In the desktop app, use [the plugin screen](https://code.claude.com/docs/en/desktop.md#install-plugins); not tried here yet.
 
-What these lines did:
+This works on macOS 15 or newer with an Apple chip, and on Linux on x86-64 (Intel or AMD
+64-bit). Windows is not supported yet. You need no Go, no account and no cloud service. The script:
 
-- `make install` built `compound` into `~/.local/bin`. It created your Compound home,
-  `~/.compound`, the folder where Compound keeps everything, and checked that it is healthy.
-- `compound init` looked for each supported coding agent (Compound calls it a *harness*) and wired
-  the ones it found. Wiring adds hooks: commands the harness runs at fixed points in a session, such
-  as session start. Your other settings stay as they were. `init` prints one line per harness:
-  wired, already wired, or not found.
-- The `export PATH=...` line works for this terminal only. If `~/.local/bin` is not in your shell
-  profile yet, `compound init` prints the exact line to add.
+1. downloads the newest release and checks its signature and checksums; if a check fails, it
+   installs nothing;
+2. puts `compound` in `~/.local/bin` and creates `~/.compound`, the folder where Compound keeps
+   everything;
+3. connects each supported coding agent it finds (Compound calls an agent a *harness*) and prints one
+   line per agent: wired, already wired, or not found;
+4. tells you what it changed and how to undo it.
+
+The script is short: [read it first](scripts/get.sh) if you like. Building from source, pinning a
+version and installing on a machine with no network are in
+[Getting started](docs/getting-started.md). What you get right after the install, and how to turn
+each part off, is in [Your first ten minutes](docs/first-ten-minutes.md).
+
+Wiring adds hooks: commands the harness runs at fixed points in a session, such as session start.
+Your other settings stay as they were.
 
 | Harness | Available from | What `compound init` writes |
 |---|---|---|
@@ -53,13 +53,15 @@ Now start your harness in any project, the way you always do. At session start, 
 agent how to get a briefing for its task. While the agent works, Compound records each tool call.
 When the session ends, Compound writes a receipt: the record of what the session did. OpenCode has
 no session-end event, so OpenCode sessions get the briefing and the tool record but no receipt.
-Everything stays in `~/.compound`.
+Compound sends nothing anywhere; what it keeps is in `~/.compound`. The agent reads your rules
+and notes into the chat, and the chat goes to the agent's company as always.
 
 - `compound receipt last` shows what the last session did.
 - `compound init --check` checks the setup again. It changes nothing, and exits 1 if something still
   needs `compound init`.
 - `compound hook uninstall --harness claude-code` removes Compound's hooks and leaves the rest of
   your settings alone. It also accepts `codex`, `opencode` and `oh-my-pi` (the last two from v0.1.2).
+- `compound help` shows the short list of commands.
 
 ## What it is not
 
@@ -79,9 +81,14 @@ installed.
 2. **During the session.** Each tool call is recorded as evidence.
 3. **Work that spans sessions** gets a work item: one job with an owner and a test for done. A later
    session can pick it up instead of starting again.
-4. **Session end.** Compound writes a receipt: what changed, and where the transcript is.
+4. **Session end.** Compound writes a receipt: what changed, and where the transcript is. The
+   session start asks the agent to save a handoff before it stops: what was decided and what is
+   left to do. The next session in the same folder is shown the newest handoff when the start text
+   has room. `compound orient --brief` and `compound handoff show` print it at any time. Unattended
+   (enforced) sessions do not get it at session start.
 
-Nothing becomes a shared fact on a model's word alone. Irreversible actions stay with you.
+Nothing becomes a shared fact on a model's word alone. As `compound init` installs it, Compound never
+asks for your approval before an action: your harness's own permission settings decide what waits for you.
 
 ## Day to day
 
@@ -119,6 +126,10 @@ The full boundary, with the gaps that are still open, is in
   your agent, with the run that changed how Compound starts a session.
 - [Where were we?](docs/where-were-we/README.md): what a brand-new session knows after the last one,
   tested with two agents, and the prompt that makes the answer the same for both.
+- [Skills for your agent](skills/README.md#for-your-own-work-optional-bundles): two optional bundles,
+  working methods and a product pipeline. `compound skills list` shows them, and
+  `compound skills install <bundle>` adds one to Claude Code.
+- [Repository map](docs/overview.md#what-is-in-this-repository): what each top-level folder holds and who it is for.
 - [Support policy](SUPPORT.md), [security policy](SECURITY.md) and [changelog](CHANGELOG.md).
 
 **For contributors:** build and test rules are in [CONTRIBUTING.md](CONTRIBUTING.md). How Compound

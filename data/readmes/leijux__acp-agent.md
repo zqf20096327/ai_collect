@@ -16,7 +16,7 @@
 ### 内置 JavaScript（`js` 工具）
 
 - moejs 执行，零外部依赖：算数、JSON 变换、字符串/正则、日期换算。
-- **只读文件系统**（`fs.readFile/readDir/stat/glob`）+ **同步 `fetch`**：出网受超时、单脚本 16 次请求、累计 8MB 预算约束，JS 堆另有 64MB 上限（超限被中断，不会把进程吃到 OOM）；非 GET/HEAD 只在 `permissions=auto` 下放行（否则等于绕开 bash 那条确认路径）。
+- **只读文件系统**（`fs.readFileSync/readDir/stat/glob`）+ **同步 `fetch`**：出网受超时、单脚本 16 次请求、累计 8MB 预算约束，JS 堆另有 64MB 上限（超限被中断，不会把进程吃到 OOM）；非 GET/HEAD 只在 `permissions=auto` 下放行（否则等于绕开 bash 那条确认路径）。
 - 最后一个表达式的值就是结果；`console.*` 输出会被收集并限流，不会刷爆上下文。
 - 边界也写清楚：逐字符 JS 循环比 Go 慢两个数量级（实测 0.84MB 文本 447ms vs ~1ms），大文本处理交给 `grep`/`read`。
 
@@ -31,6 +31,13 @@
 - **常驻 `--mode rpc`**：模型目录探测（`get_state` / `get_available_models`）+ 任务内的**插话（steering）**（`prompt` / `steer` / `queue_update` / `agent_settled`），版本自报 1.4.0 就为了过上游这道能力门。
 - **按智能体下发的 skills 与 MCP 直接用**：`{workDir}/.pi/skills`、`--skill <SKILL.md>` 白名单、`--extension` 里的受管 MCP、`~/.pi/agent/mcp.json`、`{workDir}/.pi/mcp.json`，以及 custom_env 里的 `ACP_AGENT_MCP_CONFIG` / `ACP_AGENT_MCP_JSON`。
 - 其余差异都写在 `docs/` 里，不藏在实现里。
+
+### 跨会话的持久记忆
+
+- **`memory` 工具**（`remember` / `recall` / `search` / `link` / `show` / `forget` / `status`）：SQLite 四图知识库（temporal / entity / causal / semantic）+ 意图自适应召回 + 重要性衰减 + 自动裁剪。引擎取自 [mnemon](https://github.com/mnemon-dev/mnemon)（Apache-2.0，来源与改动清单 + 许可正文见 [internal/memory/README.md](internal/memory/README.md)），**纯 Go 无 cgo**（`modernc.org/sqlite`）。
+- 默认落地在 `%AppData%\acp-agent\memory\mnemon.db`，**不配嵌入端点就没有任何网络请求**；`ACP_AGENT_MEMORY=off` 整体关掉。
+- **自动召回**：每次新输入时宿主代查一次库（最多 5 条、整体截到 1500 字符），包成 `<memory_context>` 拼进 system prompt 末尾；同一 run 的多轮工具调用复用这一次结果。`ACP_AGENT_AUTO_RECALL=off` 只关自动注入，`memory` 工具照旧可用（见 `internal/agent` 的 `Options.AutoRecall`）。
+- 怎么用写在**内嵌技能**里（`internal/skills/builtin/memory/SKILL.md`、`builtin/acp-agent/SKILL.md`，`//go:embed` 编进二进制）：只在命中描述时才加载，不占常驻 prompt；同名磁盘技能自动压过它。后者是这个智能体自己的说明书（工具清单、权限三档、`config.json` 常用键、技能发现顺序）。
 
 ### 其它
 
@@ -76,7 +83,7 @@ acp-agent -mcp-status                 # 连 MCP server 并列出工具
 
 - `-p` 模式：**stdout 只有最终结果**，工具调用与用量日志走 stderr，可直接管道。
 - 权限三档：`ask`（默认，改动前问）、`auto`、`readonly`（拒绝一切改动）。
-- 会话自动落盘为 JSONL，按工作目录分区（`sessions/<sha1(root)[:12]>/`）；`-c` 只接本项目最近一次，`-r` 从本项目的历史里挑。
+- 会话自动落盘为 SQLite（每项目一个 `sessions.db`，按工作目录分区 `sessions/<sha1(root)[:12]>/`，一会话一行）；`-c` 只接本项目最近一次，`-r` 从本项目的历史里挑。旧的 JSONL 会话会在首次打开时自动导入。
 - 上下文压缩由 kernel 驱动（何时压、压哪一段由它的 nudge 给出），压缩事件实时上报。
 - **MCP**：自动加载 `~/.pi/agent/mcp.json`、工作目录与配置目录下的 `.mcp.json`（后者覆盖同名 server）、工作目录的 `.pi/mcp.json`，也可 `--mcp-config <文件>`（或 `ACP_AGENT_MCP_CONFIG`）/ `--mcp-json <JSON>`（后者是叠加）；远程工具名为 `mcp__<server>__<tool>`，与内建工具共用一套权限门禁。
 - **子代理**：`delegate` 用 ACP 拉起自身（自动加 `--permissions ask --disable-tools delegate --no-mcp`），子代理的工具确认回传主进程裁决；启动/工具调用/耗时/结论预览回显在主视图。
@@ -127,7 +134,8 @@ task verify:kernel  # 全链路验证（内嵌 bundle 走一遍 Turn/Compress/Se
 internal/kernel/    moejs 里的上下文引擎（Turn / ApplyCompression / Search / persist）
 internal/agent/     Pi agent loop：entry 树会话、turn loop、压缩编排、事件
 internal/tools/     Go 版 Pi 工具集（bash 内置解释器、并发调度、路径与命令策略）
-internal/skills/    Agent Skills（.agents/skills）：发现、frontmatter 校验、prompt 注入
+internal/skills/    Agent Skills（.agents/skills）：发现、frontmatter 校验、prompt 注入（+ `builtin/` 内嵌技能）
+internal/memory/    持久记忆引擎（四图 SQLite，来自 mnemon）+ 进程内门面（许可正文与来源在同目录 README/LICENSE）
 internal/acp/       ACP v1：Agent 侧（stdio JSON-RPC）+ Client 侧子代理
 internal/tui/       Bubble Tea 块视图（行 sink、布局/视口、拖选、自绘输入行）
 internal/provider/  OpenAI 兼容流式客户端、SSE、重试、模型注册表（含峰谷定价）

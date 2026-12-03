@@ -4,7 +4,7 @@
   <img src="assets/aimux-banner.png" alt="aimux banner" width="100%">
 </p>
 
-> **A unified LLM access layer written in Rust. One API for [329 provider names](docs/api/providers.md).**
+> **A unified LLM access layer written in Rust. One API for [330 provider names](docs/api/providers.md).**
 
 > **0.7.0 is a breaking release** for the Rust API and for the Swift / Flutter
 > `cause` type; the wire protocol and C ABI stay compatible with 0.6. See
@@ -14,7 +14,7 @@
 [![CI](https://github.com/arcships/aimux/actions/workflows/ci.yml/badge.svg)](https://github.com/arcships/aimux/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-stable-orange.svg)](https://www.rust-lang.org/)
-[![Providers](https://img.shields.io/badge/providers-329-green.svg)](docs/api/providers.md)
+[![Providers](https://img.shields.io/badge/providers-330-green.svg)](docs/api/providers.md)
 [![Bindings](https://img.shields.io/badge/bindings-8-9cf.svg)](bindings/)
 [![crates.io](https://img.shields.io/crates/v/aimux-core)](https://crates.io/crates/aimux-core)
 [![npm](https://img.shields.io/npm/v/@arcships/aimux)](https://www.npmjs.com/package/@arcships/aimux)
@@ -37,7 +37,7 @@ For planned milestones and their current status, see the [roadmap](ROADMAP.md).
 
 ## Why aimux
 
-- **329 provider names** — 282 registry-backed OpenAI-compatible presets
+- **330 provider names** — 283 registry-backed OpenAI-compatible presets
   + 47 vendor packages, covering text and other modalities. Local engines
   such as Ollama/vLLM are presets. `provider_names()` lists the Rust names;
   the generated catalogue lives in [docs/api/providers.md](docs/api/providers.md).
@@ -152,8 +152,7 @@ aimux/
 ├── aimux-core            # Call-layer APIs (generate_text / stream_text / embed / ...), registry, middleware, tracing
 ├── aimux-providers       # Provider implementations — registry-backed + typed (docs/api/providers.md)
 ├── aimux-ops             # Shared operation dispatcher, manifest and generated DTOs
-├── aimux-stream          # SSE parsing
-├── aimux-provider-utils  # One-exchange HTTP helpers, response handlers, API-key loading, streamed tool-call tracking
+├── aimux-provider-utils  # SSE decoding, one-exchange HTTP helpers, response handlers, API-key loading, streamed tool-call tracking
 ├── aimux-ffi             # C ABI (opaque handles + JSON results + owned aimux_error_t *) for non-native bindings
 └── tools/                # aimux-cli (cache probe) · aimux-replay · aimux-web (console)
 ```
@@ -178,8 +177,7 @@ cargo add aimux-provider aimux-core aimux-providers
 | `aimux-core` | Call-layer APIs (`generate_text`, `stream_text`, `ModelMessage`, registry, middleware) | [crates.io](https://crates.io/crates/aimux-core) |
 | `aimux-providers` | Provider implementations — [registry-backed + typed](docs/api/providers.md) | [crates.io](https://crates.io/crates/aimux-providers) |
 | `aimux-ops` | Shared operation dispatcher, manifest and generated DTOs | [crates.io](https://crates.io/crates/aimux-ops) |
-| `aimux-stream` | SSE parsing | [crates.io](https://crates.io/crates/aimux-stream) |
-| `aimux-provider-utils` | One-exchange HTTP helpers, typed response handlers, streamed tool-call tracking | [crates.io](https://crates.io/crates/aimux-provider-utils) |
+| `aimux-provider-utils` | SSE decoding, one-exchange HTTP helpers, typed response handlers, streamed tool-call tracking | [crates.io](https://crates.io/crates/aimux-provider-utils) |
 | `aimux-ffi` | C ABI for non-native bindings | [crates.io](https://crates.io/crates/aimux-ffi) |
 
 **Node.js**:
@@ -352,7 +350,7 @@ let names = provider_names();
 // model usage is identical — it's all dyn LanguageModel
 ```
 
-Rust by-name creation covers vendor packages and all 282 presets. Each vendor
+Rust by-name creation covers vendor packages and all 283 presets. Each vendor
 also has `create_xxx(XxxProviderSettings {..})` and a default instance `xxx()`.
 Bindings use `provider.create` and `provider.model` with the shared operation
 names. Runtime model listing uses `Provider::discovery()` and then

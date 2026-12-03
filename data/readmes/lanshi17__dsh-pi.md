@@ -1,9 +1,9 @@
 # dsh-pi
 
-The original [oh-my-pi](https://omp.sh) terminal and command-line interface
-for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
-`dsh-pi` runs `omp` for the editor, display and CLI. DSH still runs the agent,
-selects the model, executes tools under its own policies, and saves sessions.
+The original [oh-my-pi](https://omp.sh) interactive terminal for
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
+OMP handles the interactive editor and display. DSH owns the agent, models,
+tools, policies and sessions, and runs non-interactive commands natively.
 
 The DSH plugin also provides durable rules, curated memory, bundled skills,
 magic keywords, prompt commands and the `/pi` control surface. The previous
@@ -11,9 +11,9 @@ in-tree interface remains available as `dsh-pi legacy`.
 
 ## Install
 
-Requirements: Node `^22.19 || >=24`, DSH `>=0.2.2-rc.5 <0.3.0`, `pnpm` for
-profile installation, and [OMP](https://omp.sh) on `PATH` (verified with
-OMP 19.4.0). See [npm](https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi)
+Requirements: Node `^22.19 || >=24` and DSH `>=0.2.2-rc.5 <0.3.0`. The
+interactive profile also requires `pnpm` for installation and [OMP](https://omp.sh)
+on `PATH` (verified with OMP 19.4.0). See [npm](https://www.npmjs.com/package/@deepseek-harness-pi/dsh-pi)
 for the latest release. `DSH_PI_OMP` and `DSH_PI_DSH` can point to other
 executables.
 
@@ -22,8 +22,8 @@ npm install -g pnpm@11 @deepseek-ai/dsh @deepseek-harness-pi/dsh-pi
 dsh-pi
 ```
 
-The first launch creates `$DSH_HOME/profiles/dsh-pi` (`~/.dsh/profiles/dsh-pi`
-by default) from `@deepseek-ai/dsh-base` and this bundle. `dsh-pi setup` does
+The first interactive launch creates `$DSH_HOME/profiles/dsh-pi`
+(`~/.dsh/profiles/dsh-pi` by default) from `@deepseek-ai/dsh-base` and this bundle. `dsh-pi setup` does
 this explicitly; `dsh-pi doctor` checks both runtimes and the profile.
 
 Already installed? Upgrade the launcher and confirm the installed version:
@@ -43,16 +43,24 @@ and save the key on the **Models** page. If you configured a different
 credential reference for the route, use the variable named in the terminal.
 Restart `dsh-pi` after setup. Never paste credentials into the chat.
 
-## Use the OMP frontend
+## Usage
 
 ```sh
-dsh-pi                                 # original OMP interactive terminal
-dsh-pi -p 'Summarize this repository'    # one-shot answer on stdout
-git diff | dsh-pi -p                    # prompt from stdin
-dsh-pi --mode json 'Explain this module' # OMP newline-delimited events
-dsh-pi --resume <dsh-session-id>         # continue a DSH session
-dsh-pi legacy                           # previous in-tree interface
+dsh-pi                                   # original OMP interactive terminal
+dsh-pi -p 'Summarize this repository'     # native DSH one-shot answer
+git diff | dsh-pi                        # native DSH reads the task from stdin
+dsh-pi --mode json 'Explain this module'  # native DSH newline-delimited events
+dsh-pi headless --help                   # native DSH headless options
+dsh-pi --resume <dsh-session-id>          # resume in the OMP terminal
+dsh-pi legacy                             # previous in-tree interface
 ```
+
+`-p`, `--print`, `--json`, `--mode text|json`, piped stdin, or redirected stdout
+select the native `headless` DSH profile, not the interactive `dsh-pi` profile.
+Scripts can use `dsh-pi headless` to pass options directly to DSH. To resume
+headlessly, run from the session's recorded workspace and pass `--session-id`
+(or `--resume` through the launcher). OMP slash commands, `@file` expansion
+and OMP JSON events are not part of the headless interface.
 
 In the terminal, type `/` to browse both terminal commands and commands from
 the active DSH profile. Enter runs the selected command; Tab inserts it so
@@ -61,24 +69,65 @@ DSH route picker (arrow keys move the highlight, Enter commits it) and
 `/model [provider/]model` selects a route directly; both switch the route the
 next model request uses. `/providers` checks the active route, registered
 providers and whether the DeepSeek API key was configured at launch. None of
-them calls a model. `/models` keeps working for scripts and habit, but it is a
+them calls a model. `/resume` opens a pi-style picker over the persisted DSH
+sessions: newest activity first, pinned rows `★`-marked and leading, a search
+box, Tab for all workspaces, `⌃P` for a preview of the highlighted session's
+last messages, Enter to reopen and Escape to clear the search or close. The
+chosen session reopens through the launcher with its recent conversation
+replayed as read-only rows above the prompt; `/resume <id-or-title>` skips the
+picker, and `/new` starts fresh in the same workspace. Every user-invocable
+skill is also a command of its own: type `/` (or `/skill`) and the menu lists `skill:<name>` entries alongside the
+built-in commands in both frontends, `/help` lists them under Skills, and
+`/skill:<name> [instructions]` loads one directly. `/skills` lists the same
+catalog by name, source and
+description, `/skills search <query>` narrows it (every term must appear in the
+name, description or source), `/skills installed` is that same listing, and
+`/skills <name> [instructions]` loads one into the
+conversation. `/models` keeps working for scripts and habit, but it is a
 hidden compatibility alias of `/model` and is never offered by completion.
+The picker lists every route the profile registers, including a provider whose
+credential is not stored yet: its profile's declared models are shown so the
+route can still be selected (the request then reports the missing credential).
+The OMP status bar's context meter uses the active route's resolved window
+(for example `1M`, or `8.2K` for an 8k model), refreshed after every route
+switch, rather than the bridge's registration placeholder. Its occupancy and
+token counters come from DSH's provider usage as well: each turn reports the
+prompt of its newest step plus the summed billable buckets, so the meter shows
+what DSH actually sent to the model instead of OMP's estimate of the bridge
+stream.
+
+The editor opens under the dsh-pi brand: oh-my-pi's 12×5 gradient block mark
+beside a two-line `DeepSeek Harness` wordmark and the dsh-pi version, centered
+above the prompt in the welcome card's style. The first prompt removes it; a
+guide command such as `/help` replaces it with its own text. OMP's own `omp`
+card stays disabled, so its product name and credential tips never appear.
 Use `/login` for credential setup. If the launcher reports an incompatible DSH version,
 install `@deepseek-ai/dsh@0.2.2-rc.5` and confirm that `dsh --version` uses it.
+A launcher installed globally drives whichever dsh-pi checkout the profile
+already links, so a development checkout is not silently replaced by the older
+global copy; run `dsh-pi setup` from the checkout to point the profile at it explicitly.
 
 In the OMP terminal, `/dsh-session` shows the DSH session ID and
 `/pi status` or `/plan` runs the DSH command directly. `/dsh /` still browses
-only DSH commands, and `/dsh /pi status` still works in the terminal and CLI. `/dsh /login`
+only DSH commands, and `/dsh /pi status` still works in the terminal. `/dsh /login`
 is equivalent to `/login` for the DSH credential instructions. Use DSH profile
 configuration for providers, credentials and permissions; `/model` can only
-switch between the routes that profile advertises. OMP does not save a second
-conversation.
-Start `dsh-pi` again for a fresh session, or pass `--resume` with the DSH
-ID to reopen it in its saved workspace; `/dsh-session` shows recent history
-on a resumed session. Running `dsh --profile dsh-pi` still uses the legacy row.
+switch between the routes that profile advertises. OMP keeps no second
+conversation of its own: `/new` asks the launcher to restart the frontend on a
+fresh DSH session in the same workspace, and `/resume` opens the pi-style
+picker over the persisted DSH sessions (newest first, pins first, `/`-style
+typing to search, Tab for all workspaces, `⌃P` to preview, Enter to reopen,
+Escape to clear or close), after which the launcher restarts the frontend in
+that session's workspace; `/resume <id-or-title>` reopens one without the
+picker. The resumed transcript replays the
+recent conversation above the prompt as read-only rows — DSH already holds that
+history, so the model is not asked twice. Without
+the launcher (`dsh --profile dsh-pi`), start `dsh-pi` again for a fresh session, or pass
+`--resume` with the DSH ID; `/dsh-session` shows the attached ID and recent
+history. Running `dsh --profile dsh-pi` still uses the legacy row.
 Tool status, approval prompts and questions come from DSH. Text and reasoning are
 shown when DSH commits a model step, so discarded attempts never appear as
-part of the answer. Print and JSON mode cannot answer interactive prompts.
+part of the answer.
 
 ## In-tree terminal (`dsh-pi legacy`)
 
@@ -350,10 +399,16 @@ test/                  node:test suites (test/pty.test.ts and test/app-boot.test
 
 ## 中文速览
 
-`dsh-pi` 默认以原版 OMP 作为 DSH 的终端和命令行界面。模型、工具、权限和会话仍由
-DSH 管理。`dsh-pi -p '问题'` 单次输出，`dsh-pi --mode json '问题'` 输出原版 OMP 的
-JSON 事件。界面中 `/dsh-session` 查看 DSH 会话 ID，`/dsh /pi status` 调用 DSH 命令；
-`dsh-pi --resume <id>` 继续该会话。以下界面和命令适用于 `dsh-pi legacy`。
+`dsh-pi` 只在交互终端使用原版 OMP。模型、工具、权限和会话由 DSH 管理。
+`dsh-pi -p '问题'`、管道输入和 `dsh-pi --mode json '问题'` 均直接使用原生 DSH
+`headless` profile，无需 OMP；JSON 输出遵循 DSH 格式。`dsh-pi headless --help`
+查看原生参数。交互界面中 `/resume` 打开 pi 风格的选择器：按最近活动排序，置顶会话带
+`★`，可直接输入搜索，Tab 切到全部工作区，`⌃P` 预览该会话最后几条消息，回车重开，Esc
+清空搜索/关闭；选中的会话由 launcher 在它的工作区重启前端，并把最近的对话以只读行重放
+回屏幕。`/resume <id 或标题>` 跳过选择器直接指定
+（DSH 已持有这段历史，不会重复送给模型），`/resume <id 或标题>` 可直接指定；
+`/dsh-session` 查看当前会话 ID 与最近的对话，`dsh-pi --resume <id>` 在 shell 里继续。
+以下界面和命令适用于 `dsh-pi legacy`。
 
 编辑器里 Tab 会补全命令名、`/pi`/`/details`/`/goal`/`/plan` 等命令的参数、
 `@file` 和 `/skill:` 名称；`/help` 按来源分组列出命令，`/help <command>`
@@ -375,6 +430,9 @@ dsh-pi
 ```
 
 首次启动会创建 `~/.dsh/profiles/dsh-pi`（`dsh-base` + 本包）并进入原版 OMP。
+OMP 编辑器上方会显示 dsh-pi 品牌：oh-my-pi 的渐变方块标记旁是两行
+`DeepSeek Harness` 字标和 dsh-pi 版本；首次提问后它自动消失，`/help` 等引导
+命令会用各自的说明替换它。OMP 自带的 `omp` 欢迎卡保持关闭。
 `dsh-pi setup` 显式创建配置，`dsh-pi doctor` 检查安装状态。
 
 已安装的用户可运行 `npm install -g @deepseek-harness-pi/dsh-pi@latest` 升级，并用

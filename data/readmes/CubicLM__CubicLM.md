@@ -683,6 +683,7 @@ Controlled by `AppConstants.keyAutoLoadLastModel`:
 | **AgentRouter** | Non-profit OpenAI gateway — Claude / GPT / Gemini / GLM |
 | **OrcaRouter** | Cost-price gateway — `vendor/model` IDs, `orcarouter/auto` |
 | **APInex** | One-key gateway — OpenAI / Anthropic / Gemini / DeepSeek / Kimi / Zhipu / xAI |
+| **Opper** | European AI gateway, 700+ models behind one key, bare pool IDs like `claude-sonnet-4-6` |
 
 </td>
 <td width="50%" valign="top">
@@ -1514,6 +1515,7 @@ lib/
 │   │       ├── agentrouter_provider.dart
 │   │       ├── orcarouter_provider.dart
 │   │       ├── apinex_provider.dart
+│   │       ├── opper_provider.dart
 │   │       ├── kimi_provider.dart
 │   │       ├── nvidia_provider.dart
 │   │       ├── openrouter_provider.dart
@@ -2450,11 +2452,3 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <!-- ═══════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-
-<br/>
-
-### ⭐ If CubicLM made your day, consider starring the repo!
-
-It helps others discover the project and keeps development going.
-
-<br/

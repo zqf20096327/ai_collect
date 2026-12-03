@@ -6,18 +6,18 @@
 
 **Agents you can control, audit and improve.**
 
-An open-source TypeScript agent harness for controllable execution, end-to-end observability, and reliable runs on local models and frontier APIs.
+An open-source TypeScript framework for building agents, built on a controllable, observable harness that runs reliably on local models and frontier APIs.
 
 [![CI](https://github.com/tylerjrbuell/reactive-agents-ts/actions/workflows/ci.yml/badge.svg)](https://github.com/tylerjrbuell/reactive-agents-ts/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/reactive-agents?logo=npm&label=npm&color=CB3837)](https://www.npmjs.com/package/reactive-agents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0+-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7+-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Effect-TS](https://img.shields.io/badge/Effect--TS-3.x-7C3AED)](https://effect.website)
 [![Bun](https://img.shields.io/badge/Bun%20%E2%89%A51.1.0%20recommended%20%7C%20Node%2022.5%2B-FBF0DF?logo=bun&logoColor=000000)](https://bun.sh)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/tylerjrbuell/reactive-agents-ts/pulls)
 [![Open in GitHub Codespaces](https://img.shields.io/badge/Open%20in-Codespaces-black?logo=github)](https://codespaces.new/tylerjrbuell/reactive-agents-ts?quickstart=1)
 
-[Documentation](https://docs.reactiveagents.dev/) · [Quick Start](#quick-start) · [How it compares](#how-it-compares) · [Cortex](#cortex-studio) · [Discord](https://discord.gg/Mp99vQam3Q)
+[Documentation](https://docs.reactiveagents.dev/) · [Quick Start](#quick-start) · [How it compares](#how-it-compares) · [Cortex](#cortex-studio) · [Discussions](https://github.com/tylerjrbuell/reactive-agents-ts/discussions) · [Discord](https://discord.gg/Mp99vQam3Q)
 
 </div>
 
@@ -25,11 +25,11 @@ An open-source TypeScript agent harness for controllable execution, end-to-end o
 
 ## What's different about Reactive Agents
 
-- **The same code runs on a local or a hosted model.** A 4B Ollama model or Claude, GPT or Gemini: only the model line changes. Per-model context profiles, tool-call healing ([`packages/tools/src/healing`](packages/tools/src/healing)), output verification and a single termination check ([`terminate.ts`](packages/reasoning/src/kernel/loop/terminate.ts)) do the adapting. [See the demo](apps/examples/src/demos/local-vs-frontier.ts).
-- **A receipt for every run.** Each run returns a claim-to-evidence record with a verdict. Ed25519 signing is off by default: add `.withReceiptSigning()` or set `RA_RECEIPT_KEY`. [Receipt schema](packages/core/src/types/receipt.ts).
-- **Failed runs explain themselves.** Every run writes a trace, and `rax-diagnose cause <runId>` names why it failed. Each of the 12 execution phases ([`packages/runtime/src/engine`](packages/runtime/src/engine)) has `before`, `after` and `on-error` hooks, and replay re-runs a trace with tool results held fixed (model calls stay live). [rax-diagnose](https://docs.reactiveagents.dev/reference/cli/diagnose/) · [Snapshot & replay](https://docs.reactiveagents.dev/features/snapshot-replay/).
+- **The same code runs on a local or a hosted model.** A 4B Ollama model or Claude, GPT or Gemini: only the model line changes. Per-model context profiles, tool-call healing ([`packages/tools/src/healing`](packages/tools/src/healing)), output verification and a single exit gate ([`terminate.ts`](packages/reasoning/src/kernel/loop/terminate.ts)) do the adapting. [See the demo](apps/examples/src/demos/local-vs-frontier.ts).
+- **A receipt for every run.** Each run returns a record of what it used and did (tools called, deliverables, what the harness changed, how it ended) with a verdict on its evidence trail. Ed25519 signing is off by default: add `.withReceiptSigning()` or set `RA_RECEIPT_KEY`. [Receipt schema](packages/core/src/types/receipt.ts).
+- **Failed runs explain themselves.** Every run writes a trace, and `rax diagnose cause <runId>` names why it failed. Each of the 12 lifecycle phases of a run ([`packages/runtime/src/engine`](packages/runtime/src/engine)) has `before`, `after` and `on-error` hooks, and replay re-runs a trace with tool results held fixed (model calls stay live). [rax diagnose](https://docs.reactiveagents.dev/reference/cli/diagnose/) · [Snapshot & replay](https://docs.reactiveagents.dev/features/snapshot-replay/).
 - **Runs can survive a crash.** Opt in with `.withDurableRuns()`: the run checkpoints each step and a fresh process resumes it. [Durable execution](https://docs.reactiveagents.dev/guides/durable-execution/) · [demo](apps/examples/src/demos/durable-resume.ts).
-- **Quiet and private by default.** No telemetry unless you opt in (`DO_NOT_TRACK` always wins), and output is quiet when piped. Memory, guardrails, cost routing and durability run only when you add them with a `.with*()` call ([builder](packages/runtime/src/builder.ts)). The entropy sensor (Reactive Intelligence) is on by default and sends no data anywhere. [Observability](https://docs.reactiveagents.dev/features/observability/).
+- **Quiet and private by default.** No telemetry unless you opt in (`DO_NOT_TRACK` always wins), and output is quiet when piped. Memory, guardrails, cost routing and durability run only when you add them with a `.with*()` call ([builder](packages/runtime/src/builder.ts)). Reactive Intelligence, the harness layer that watches entropy and progress signals and intervenes, is on by default (experimental) and sends no data anywhere. [Observability](https://docs.reactiveagents.dev/features/observability/).
 - **A local studio, no hosted dashboard.** Cortex shows runs live, lets you inspect traces and build agents, all on your machine. [Cortex docs](https://docs.reactiveagents.dev/features/cortex/).
 
 |                              |                                                                  |
@@ -49,7 +49,7 @@ An open-source TypeScript agent harness for controllable execution, end-to-end o
 
 ## Quick Start
 
-Install and run your first agent in under 60 seconds. [Bun](https://bun.sh) (recommended) or Node.js 22.5+, same code on both.
+Install and run your first agent in 5 minutes. [Bun](https://bun.sh) (recommended) or Node.js 22.5+, same code on both.
 
 ```bash
 bun add reactive-agents        # Bun (recommended)
@@ -120,7 +120,7 @@ A local studio for live debugging: watch runs as they happen, inspect traces, ed
 
 Everything else lives on the [documentation site](https://docs.reactiveagents.dev/):
 
-- **Packages and architecture:** [modular install (package list)](https://docs.reactiveagents.dev/guides/installation/#modular-install) · [`packages/`](packages) (each package has its own README) · [architecture](https://docs.reactiveagents.dev/concepts/architecture/) · [12-phase lifecycle and hooks](https://docs.reactiveagents.dev/guides/hooks/) · [composable kernel](https://docs.reactiveagents.dev/concepts/composable-kernel/)
+- **Packages and architecture:** [modular install (package list)](https://docs.reactiveagents.dev/guides/installation/#modular-install) · [`packages/`](packages) (each package has its own README) · [how it fits together (terms)](https://docs.reactiveagents.dev/concepts/how-it-fits/) · [architecture](https://docs.reactiveagents.dev/concepts/architecture/) · [run lifecycle and hooks](https://docs.reactiveagents.dev/guides/hooks/) · [composable kernel](https://docs.reactiveagents.dev/concepts/composable-kernel/)
 - **Models and reasoning:** [LLM providers](https://docs.reactiveagents.dev/features/llm-providers/) · [local models](https://docs.reactiveagents.dev/guides/local-models/) · [choosing a strategy](https://docs.reactiveagents.dev/guides/choosing-strategies/) · [context engineering](https://docs.reactiveagents.dev/guides/context-engineering/)
 - **Tools and memory:** [custom tools](https://docs.reactiveagents.dev/guides/tools/custom-tools/) · [MCP](https://docs.reactiveagents.dev/guides/tools/mcp-tools/) · [sub-agents](https://docs.reactiveagents.dev/guides/sub-agents/) · [memory](https://docs.reactiveagents.dev/guides/memory/)
 - **Running in production:** [guardrails](https://docs.reactiveagents.dev/guides/guardrails/) · [verification](https://docs.reactiveagents.dev/features/verification/) · [cost](https://docs.reactiveagents.dev/features/cost-tracking/) · [judgment layer](https://docs.reactiveagents.dev/features/judgment-layer/) · [process model](https://docs.reactiveagents.dev/features/process-model/) · [gateway](https://docs.reactiveagents.dev/features/gateway/) · [production checklist](https://docs.reactiveagents.dev/guides/production-checklist/)
@@ -130,14 +130,15 @@ Everything else lives on the [documentation site](https://docs.reactiveagents.de
 
 ## Community
 
-- **Discord:** [join the community](https://discord.gg/Mp99vQam3Q) for questions and support
+- **GitHub Discussions:** [ask questions and share what you build](https://github.com/tylerjrbuell/reactive-agents-ts/discussions)
+- **Discord:** [community chat](https://discord.gg/Mp99vQam3Q)
 - **Newsletter:** the sign-up form is at the end of every [docs page](https://docs.reactiveagents.dev/) (double opt-in)
-- **GitHub:** [Discussions](https://github.com/tylerjrbuell/reactive-agents-ts/discussions) · [Issues](https://github.com/tylerjrbuell/reactive-agents-ts/issues) · security reports go privately to a [Security Advisory](https://github.com/tylerjrbuell/reactive-agents-ts/security/advisories/new)
+- **GitHub:** [Issues](https://github.com/tylerjrbuell/reactive-agents-ts/issues) · security reports go privately to a [Security Advisory](https://github.com/tylerjrbuell/reactive-agents-ts/security/advisories/new)
 - **Contributing:** start with [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [contributing guide](https://docs.reactiveagents.dev/guides/contributing/)
 
 ```bash
 bun install              # Install dependencies
-bun test                 # Run full test suite (20,700+ tests / 2,400+ files)
+bun test                 # Run full test suite (20,700+ tests / 2,700+ files)
 bun run build            # Build all packages
 ```
 

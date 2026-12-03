@@ -21,7 +21,7 @@ Machine-native система принятия решений в духе **Jev 
 
 Вместо того чтобы заставлять LLM генерировать текст ответа, модель **решает**: state-состояние превращается в признаки, а головы решений возвращают **типизированные, вероятностные и калибруемые** ответы — Noul (да/нет), Choice (выбор из опций) и Score (оценка на шкале) — без единого токена генерации.
 
-**Статус: stable (1.12.0).** Контракт API (`schema_version = "1"`), формат паков и смысл переменных `DECISION_*` не ломаются: изменения — только в major, с окном депрекации в две минорные версии. Что именно обещает `1.x`, какие поверхности остаются beta и как объявляется депрекация — в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md).
+**Статус: stable (1.14.0).** Контракт API (`schema_version = "1"`), формат паков и смысл переменных `DECISION_*` не ломаются: изменения — только в major, с окном депрекации в две минорные версии. Что именно обещает `1.x`, какие поверхности остаются beta и как объявляется депрекация — в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md).
 
 ## Демо: две игры
 
@@ -344,8 +344,13 @@ DECISION_MODEL_ID=google/gemma-4-12B \
 | `DECISION_RISK_FEW_SHOT_N` | примеров до переобучения риск-модели под вопрос (`>= 2`; `0`/`1` — выключено) | `10` |
 | `DECISION_DRIFT_ECE` | порог ECE, выше которого `/v1/stats` помечает вопрос как дрейфующий | `0.15` |
 | `DECISION_DRIFT_MIN_EXAMPLES` | минимум накопленных примеров вопроса для флага `drift` | `20` |
+| `DECISION_ASYNC_MAX_JOBS` | максимум заданий в памяти | `32` |
+| `DECISION_ASYNC_MAX_STATES` | максимум состояний в одном async-задании | `10000` |
+| `DECISION_ASYNC_MAX_PAIRS` | максимум пар `states × questions` | `65536` |
+| `DECISION_ASYNC_TTL_SECONDS` | TTL результата задания | `3600` |
 | `DECISION_RISK_GATE_DELTA` | допуск к сертификату hard gate (`> 0` ослабляет, `< 0` ужесточает) | `0.0` |
 | `DECISION_CASCADE_POLICY` | политика эскалации: `""`/`threshold`/`confidence`, `benefit`, `conformal` | `""` (порог) |
+| `DECISION_PRICE_TABLE` | цены внешних моделей за вызов: JSON-файл или inline JSON (`models` + `default_per_call_usd`) | пусто — цена неизвестна |
 | `DECISION_CONFORMAL_PATH` | файл conformal-сертификата (порог с гарантией доли ошибок) | `<checkpoint>/conformal.json` |
 | `DECISION_FEEDBACK_PATH` | файл журнала обратной связи (JSONL): примеры few-shot и счётчики `q` переживают рестарт | пусто — только память |
 | `DECISION_FEEDBACK_BACKEND` | бэкенд журнала обратной связи: `jsonl` или `sqlite` (WAL, дедуп, ретенция) | `jsonl` |
@@ -357,6 +362,7 @@ DECISION_MODEL_ID=google/gemma-4-12B \
 | `DECISION_ABSTAIN_CONFIDENCE` | порог `policy.mode=abstain` | `0.6` |
 | `DECISION_MAX_RISK_BUDGET` | серверный потолок `policy.risk_budget` | `1.0` |
 | `DECISION_MAX_COST_UNITS` | серверный потолок `policy.max_cost_units` | `1.0` |
+| `DECISION_MAX_COST_USD` | серверный потолок `policy.max_cost_usd` | `1.0` |
 | `DECISION_MAX_LATENCY_MS` | серверный потолок `policy.latency_ms` | `5000` |
 | `DECISION_PACK_REPO` | паки с Hugging Face: `owner/name@revision` (beta); взаимоисключающе с `DECISION_CHECKPOINT_DIR` | — (локальные паки) |
 | `DECISION_PACK_CACHE` | кэш скачанных паков | `~/.cache/decision-cascade/packs` |
@@ -374,6 +380,8 @@ DECISION_MODEL_ID=google/gemma-4-12B \
 | `DECISION_MAX_OPTIONS` | максимальное число вариантов/уровней | `255` |
 | `DECISION_MAX_OPTION_CHARS` | максимальная длина варианта/уровня/критерия | `1024` |
 | `DECISION_HEADS_CACHE_SIZE` | LRU-кэш голов: сколько наборов вопросов держать | `64` |
+| `DECISION_HEADS_INDEX_DIR` | общий индекс выбора чекпоинта для нескольких worker; пусто — выключен | — |
+| `DECISION_HEADS_INDEX_VERIFY_SHA` | сверять `sha256` чекпоинта на каждом попадании индекса (дорого) | `false` |
 | `DECISION_STATS_TOKEN` | bearer-токен для `GET /v1/stats`; пусто — эндпоинт открыт (локальный периметр) | — |
 
 Фактическое устройство и тип можно задать при запуске:
@@ -496,6 +504,8 @@ DECISION_CASCADE_FALLBACK_URL=http://127.0.0.1:30000 \
 
 `REMOTE_ACCURACY_BOUND=lower` берёт нижнюю границу Уилсона: на срезе в 200 примеров точечная точность гуляет на ±0.07, и завышенная `q` гонит каскад в эскалации, которые ухудшают ответ (см. `docs/competitor-benchmark.md`). Причина эскалации в `usage` — `"benefit"`.
 
+**Цена в деньгах.** `DECISION_PRICE_TABLE` задаёт цену внешней модели за вызов — JSON-файлом или inline JSON: `{"models": {"clef-flash": 0.0002}, "default_per_call_usd": null}`. Тогда `usage.cost_usd` — фактическая стоимость вызовов fallback в долларах, а `policy.max_cost_usd` помечает решения как `cost_budget`, если бюджет превышен; в batch бюджет сравнивается с суммарной ценой всех состояний, `DECISION_MAX_COST_USD` ограничивает клиентский бюджет сверху. Локальный путь остаётся `cost_units=0` и `cost_usd=0`. Протокол SystemOne не возвращает число токенов, поэтому цена задаётся за вызов, а не за миллион токенов. Без таблицы `cost_usd` не показывается, а `max_cost_usd` для внешнего бэкенда отклоняется с `409 POLICY_UNSUPPORTED`; если таблица задана, она должна покрывать модель внешнего бэкенда — иначе сервис не стартует. При benefit-политике цена из таблицы становится `escalation_cost`, если `DECISION_CASCADE_ESCALATION_COST` не задан явно; `cost_units` в этом режиме считается по вызовам и совпадает с `cost_usd`, а формула выгоды применяет цену к каждому эскалированному вопросу (консервативно, потому что один вызов может покрыть несколько вопросов).
+
 **Обновление `q` по обратной связи.** Срез, снятый при развёртывании, стареет, поэтому `q` уточняется реальными ответами внешней модели через тот же `POST /v1/feedback`. Каскад помнит отпечатки решений, которые ушли наружу, и учитывает фидбэк только по ним (ответы локальных голов качество внешней модели не характеризуют). Оценка сдвигается плавно:
 
 ```text
@@ -520,7 +530,7 @@ curl -s -X POST http://127.0.0.1:8000/v1/feedback -H 'Content-Type: application/
 
 **Смещение оценки `q`.** Фидбэк приходит по ответам, которые ушли наружу, то есть по трудным случаям; если трудность коррелирует с качеством внешней модели, `q` оценивается по смещённой выборке, порог уезжает и цикл замыкается. Симуляция (`python -m eval.feedback.run`) показывает, что без исследования оценка уходит на 21 п.п., случайная подвыборка без весов не спасает, а исследовательские эскалации с IPS-весами при 5% возвращают оценку в ±0.005 и снижают потерю полезности с 0.068 до 0.017. Включается `DECISION_CASCADE_EXPLORE=0.05` (по умолчанию 0 — поведение не меняется); замер, ограничения и как это устроено — [`docs/exploration.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/exploration.md).
 
-Политика видна в `GET /info → engine`: `policy`, `remote_accuracy` и `remote_accuracy_default`, стоимости `escalation_cost`/`error_cost`, `feedback_shrinkage`, пороги `benefit_threshold`/`benefit_thresholds` и накопленный фидбэк `benefit_feedback`. Benefit важнее risk-бюджета: если заданы обе настройки, работает benefit, и файл `risk.json` не нужен. Неизвестная политика и недопустимая граница `q` — ошибка старта, а не молчаливый откат на порог уверенности. Контракт зафиксирован в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md) §8.
+Политика видна в `GET /info → engine`: `policy`, `remote_accuracy` и `remote_accuracy_default`, стоимости `escalation_cost`/`error_cost`, `feedback_shrinkage`, пороги `benefit_threshold`/`benefit_thresholds` и накопленный фидбэк `benefit_feedback`; применённая таблица цен — в `GET /info → pricing`. Benefit важнее risk-бюджета: если заданы обе настройки, работает benefit, и файл `risk.json` не нужен. Неизвестная политика и недопустимая граница `q` — ошибка старта, а не молчаливый откат на порог уверенности. Контракт зафиксирован в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md) §8.
 
 **Conformal-эскалация (гарантия доли ошибок).** Порог уверенности и бюджет ошибок говорят, чего мы **хотим**, но не с какой вероятностью это выдержит на новых данных. Conformal-политика даёт обещание: с вероятностью `1 − delta` доля ошибок среди локально принятых решений не выше `alpha`, причём по каждому вопросу одновременно (уровень делится по Бонферрони). Порог берётся из сертификата `conformal.json`, посчитанного на отложенной калибровке: split-conformal плюс точная верхняя граница Клоппера–Пирсона. Если данных не хватает, сертификат честно отдаёт покрытие 0, а не выдумывает порог:
 
@@ -629,6 +639,8 @@ ss -ltn | grep ':8000 ' || echo "порт 8000 свободен"
 - `DELETE /v1/decisions/{decision_id}` — удалить запись аудит-журнала;
 - `GET /v1/stats` — агрегаты процесса: решения, отказы, маршруты, фидбэк, кэш паков, статус калибровки и дрейф (accuracy/ECE) по вопросам;
 - `GET /v1/questions` — каталог вопросов из паков: имя, тип, подпись, паки, число примеров, ECE и гейт; без `state` и путей;
+- `GET /console` — локальная HTML-консоль: форма шлёт запрос в `/decisions` и показывает JSON; без CDN и внешних ресурсов;
+- `POST /decisions/batch/jobs` + `GET /decisions/batch/jobs/{id}` — асинхронные batch-задания: очередь в памяти, статус `queued`/`running`/`done`/`failed`, TTL и лимиты; `state` в статус не попадает;
 - `POST /decisions` с `explain=true` — вероятности вариантов, ближайшие размеченные примеры (метка, расстояние) и калибровка; без `state` и текстов примеров;
 - `GET /health` — liveness: процесс жив и отвечает; зависимости не проверяются;
 - `GET /ready` — readiness: энкодер загружен, головы читаемы (при `DECISION_UNTRAINED=refuse` — есть хотя бы один пак); у каскада недоступный fallback виден как `degraded`, но инстанс остаётся готовым. `503`, пока сервис не готов, — для балансировщиков и systemd;
@@ -660,6 +672,8 @@ curl -s -X POST http://127.0.0.1:8000/decisions/batch \
 | `score` | Оценка по шкале уровней | `{"type": "score", "instructions": "…", "levels": ["…", "…"], "criteria": ["описание уровня 0", "описание уровня 1"]}` |
 
 `instructions` и `criteria` входят в промпт энкодера вместе с `state` — то есть модель отвечает именно на заданный вопрос, а не просто классифицирует состояние. `criteria` необязательны и нужны для более точного разграничения опций.
+
+`state` — **непрозрачная строка**, а не JSON: сервер не парсит её, не сортирует ключи и не нормализует пробелы, строка уходит в промпт энкодера как есть. Если состояние — это JSON-объект, сериализуйте его канонически на клиенте (`json.dumps(..., sort_keys=True, separators=(",", ":"))` или `api.sdk.client.canonical_state`): порядок ключей и пробелы входят в промпт, поэтому два одинаковых по смыслу запроса с разным порядком ключей дают разные признаки. Порядок `options` и `criteria` — тоже часть контракта вопроса: он входит в промпт и в `questions_signature`, а у `linear`-головы логиты привязаны к позициям вариантов, поэтому менять порядок у обученного пака нельзя. Для `option_scoring` набор вариантов можно подменить, но эмбеддинги всё равно считаются в присланном порядке.
 
 ### Формат ответа
 
@@ -762,6 +776,8 @@ with DecisionClient(base_url="http://localhost:8000") as client:
     )
 # result — проверен по схеме типов и распределений
 ```
+
+`state` можно передать и словарём: `DecisionClient` сериализует его через `canonical_state` — с сортировкой ключей и компактными разделителями, поэтому одинаковые данные с разным порядком ключей дают один и тот же запрос. Обычная строка отправляется как есть.
 
 ### Готовый русский пример
 
@@ -1116,7 +1132,7 @@ eval/           — калибровка (calibration/, вкл. selective-мет
                   конкурентов (competitors/)
 deploy/         — Ubuntu/CentOS + systemd
 docs/           — методика бенчмарков (competitor-benchmark.md, routerbench.md,
-                  risk-aware-cascade.md, option-scoring.md, tool-routing.md)
+                  risk-aware-cascade.md, option-scoring.md, tool-routing.md, onnx.md)
 examples/       — готовые примеры (см. examples/README.md: quickstart, батчи,
                   SystemOne, каскады, vision, интеграции, эксплуатация, игры)
 tests/          — pytest-набор (856 тестов + opt-in GPU/модель)

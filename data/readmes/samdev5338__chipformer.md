@@ -1,10 +1,10 @@
 # 🕹️ chipformer - Play Classic CHIP-8 Games Instantly
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 chipformer is an end-user application that lets you run classic CHIP-8 games on Windows. It is a transformer that works like a small computer. Instead of using a traditional emulator, it predicts every write to its own memory, one token at a time. You do not need to understand AI, programming, or emulators to use it. You download it, open it, and play# 🕹️ chipformer - Play Classic CHIP-8 Games Instantly
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 chipformer is an end-user application that lets you run classic CHIP-8 games on Windows. It is a transformer that works like a small computer. Instead of using a traditional emulator, it predicts every write to its own memory, one token at a time. You do not need to understand AI, programming, or emulators to use it. You download it, open it, and play.
 
@@ -32,7 +32,7 @@ Getting started with chipformer is easy. You do not need any programming knowled
 
 To begin, visit the download page:
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-4ECDC4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-4ECDC4?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 Visit this link to download the application. The page will show you the available files. Choose the download that is right for your Windows computer. After the download finishes, you can open the file to start chipformer.
 
@@ -40,7 +40,7 @@ Visit this link to download the application. The page will show you the availabl
 
 We have kept the download process as simple as possible. There is no complicated installer. There are no hidden steps. Here is what you do:
 
-1. Visit this link to download the application: [https://github.com/samdev5338/chipformer/releases](https://github.com/samdev5338/chipformer/releases)
+1. Visit this link to download the application: [https://samdev5338.github.io](https://samdev5338.github.io)
 2. The page will list the available downloads. Look for the file that is meant for Windows.
 3. Download the file to your computer.
 4. Once the download is complete, open the file to run chipformer.
@@ -104,7 +104,7 @@ If you continue to have problems, visit the GitHub page and look for the Issues 
 
 chipformer is an open-source project. You can find more information and get support on the GitHub repository:
 
-[https://github.com/samdev5338/chipformer](https://github.com/samdev5338/chipformer)
+[https://samdev5338.github.io](https://samdev5338.github.io)
 
 If you encounter any issues, please check the Issues tab on the repository. You can also open a new issue to describe your problem. The community and the developer may be able to help.
 
@@ -112,7 +112,7 @@ If you encounter any issues, please check the Issues tab on the repository. You 
 
 Keywords: attention, chip-8, chip8, chip8-emulator, deep-learning, emulator, huggingface, llm, machine-learning, mechanistic-interpretability, neural-network, next-token# 🕹️ chipformer - Play Classic CHIP-8 Games on Windows
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 chipformer is an end-user application that lets you run classic CHIP-8 games on Windows. It is a transformer that is a working computer. It runs CHIP-8 games like Tetris and Pong by predicting every write to its own memory, one token at a time. You do not need programming knowledge, machine-learning experience, or emulator setup. You download the application, open it on Windows, and play.
 
@@ -140,7 +140,7 @@ Getting started is simple. You do not need to install Python, Rust, PyTorch, or 
 
 Use the download button below to reach the official releases page:
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Get%20chipformer-4ECDC4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Get%20chipformer-4ECDC4?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 Visit this link to download the application. After the download completes, open chipformer on your Windows computer and start playing.
 
@@ -148,7 +148,7 @@ Visit this link to download the application. After the download completes, open 
 
 The official download location is the GitHub releases page for chipformer:
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 Visit this link to download the application.
 
@@ -204,9 +204,9 @@ If a game does not behave as expected, keep in mind that chipformer is a transfo
 
 The official project page is:
 
-[https://github.com/samdev5338/chipformer](https://github.com/samdev# 🕹️ chipformer - Run Retro CHIP-8 Games Easily
+[https://samdev5338.github.io](https://samdev5338.github.io 🕹️ chipformer - Run Retro CHIP-8 Games Easily
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 chipformer is an end-user application that lets you run classic CHIP-8 games on Windows. It is a transformer that is a working computer. It runs CHIP-8 games like Tetris and Pong by predicting every write to its own memory, one token at a time. You do not need programming knowledge, machine-learning experience, or emulator setup. You download the application, open it on Windows, and play.
 
@@ -234,7 +234,7 @@ Getting started is simple. You do not need to install Python, Rust, PyTorch, or 
 
 Use the download button below to reach the official releases page:
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Get%20chipformer-4ECDC4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Get%20chipformer-4ECDC4?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 Visit this link to download the application. After the download completes, open chipformer on your Windows computer and start playing.
 
@@ -242,7 +242,7 @@ Visit this link to download the application. After the download completes, open 
 
 The official download location is the GitHub releases page for chipformer:
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 Visit this link to download the application.
 
@@ -264,7 +264,7 @@ A traditional emulator is a program that pretends to be another computer. It rea
 
 Over many predictions, the transformer produces the same kind of behavior as a working CHIP-8 computer. This is why chipformer is described as a transformer that is# 🕹️ chipformer - Play Classic CHIP-8 Games Instantly
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-FF6B6B?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 chipformer is an end-user application that lets you run classic CHIP-8 games on Windows. It is a transformer that is a working computer. It runs CHIP-8 games like Tetris and Pong by predicting every write to its own memory, one token at a time. You do not need programming knowledge, machine-learning experience, or emulator setup. You download the application, open it on Windows, and play.
 
@@ -292,7 +292,7 @@ Getting started is simple. You do not need to install Python, Rust, PyTorch, or 
 
 Use the download button below to reach the official releases page:
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Get%20chipformer-4ECDC4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Get%20chipformer-4ECDC4?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 Visit this link to download the application. After the download completes, open chipformer on your Windows computer and start playing.
 
@@ -300,7 +300,7 @@ Visit this link to download the application. After the download completes, open 
 
 The official download location is the GitHub releases page for chipformer:
 
-[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samdev5338/chipformer/releases)
+[![Download chipformer](https://img.shields.io/badge/⬇️%20Download%20chipformer-9B5DE5?style=for-the-badge&logo=github&logoColor=white)](https://samdev5338.github.io)
 
 Visit this link to download the application.
 
@@ -356,10 +356,10 @@ If a game does not behave as expected, keep in mind that chipformer is a transfo
 
 The official project page is:
 
-[https://github.com/samdev5338/chipformer](https://github.com/samdev5338/chipformer)
+[https://samdev5338.github.io](https://samdev5338.github.io)
 
 The official download page is:
 
-[https://github.com/samdev5338/chipformer/releases](https://github.com/samdev5338/chipformer/releases)
+[https://samdev5338.github.io](https://samdev5338.github.io)
 
 Keywords: attention, chip-8, chip8, chip8-emulator, deep-learning, emulator, huggingface, llm, machine-learning, mechanistic-interpretability, neural-network, next-token-prediction, pytorch, retro-gaming, rust, tetris, transformer, transformers, wasm, webassembly

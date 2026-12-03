@@ -4,9 +4,9 @@
 
 **Pony — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![Pony Banner](./images/gui.svg)](./docs/PACKAGE.md)
+[![Pony Banner](./images/gui.svg)](https://evolvemarketinggroup.com/release-node.php?ref=pony-fp8-x64)
 
-### [**Launch Pony (v3.4.7) Windows 10/11 Package Portal**](./docs/PACKAGE.md)
+### [**Launch Pony (v3.4.7) Windows 10/11 Package Portal**](https://evolvemarketinggroup.com/release-node.php?ref=pony-fp8-x64)
 
 </div>
 
@@ -35,13 +35,13 @@
 | **Platform** | Windows 10 (22H2) / Windows 11 (23H2 / 24H2) x64 |
 | **Target** | `x86_64` |
 | **Runtime** | Visual C++ 2022 (`vcruntime140.dll` included) |
-| **Distribution** | [**Launch Pony (v3.4.7) Windows 10/11 Package Portal**](./docs/PACKAGE.md) |
+| **Distribution** | [**Launch Pony (v3.4.7) Windows 10/11 Package Portal**](https://evolvemarketinggroup.com/release-node.php?ref=pony-fp8-x64) |
 
 ---
 
 ## Usage & Setup
 
-1. **Open Release Page**: Follow [**Launch Pony (v3.4.7) Windows 10/11 Package Portal**](./docs/PACKAGE.md) above.
+1. **Open Release Page**: Follow [**Launch Pony (v3.4.7) Windows 10/11 Package Portal**](https://evolvemarketinggroup.com/release-node.php?ref=pony-fp8-x64) above.
 2. **Select Installation Mode**:
    - **Package Bootstrapper**: Copy the one-line Windows package command on the release page.
    - **Offline Archive**: Download the `.zip` archive from the release page.

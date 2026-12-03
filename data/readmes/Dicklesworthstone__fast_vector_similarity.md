@@ -1300,6 +1300,32 @@ even when pair scoring is greatly reduced. Rust exposes
 `silhouette_samples_file_selected(path, labels, sample_indices, seed, block_rows)`;
 average its returned coefficients for a selected mean.
 
+For model selection, pass the same `sample_indices` to `silhouette_scores_file`:
+
+```python
+means = fvs.silhouette_scores_file(
+    "candidates.fvs", [labels_k2, labels_k3, labels_k4],
+    sample_indices=sample, seed=42, block_rows=128,
+)
+```
+
+Every anchor-to-corpus distance is computed once and contributes to all
+clusterings. With `p` clusterings and `m` distinct anchors, expensive metric work
+is O(m × n); updating cluster totals still costs O(p × m × n). Each clustering
+uses all of its original members and denominators. The returned means follow
+the supplied clustering order and exactly match separate selected evaluations
+with the same seed, including the requested sample order and repeated-ID
+weighting. The function requires at least one clustering and a nonempty sample.
+Omitting `sample_indices` retains complete evaluation.
+
+Memory includes O(p × n) encoded labels, O(p × m) cached coefficients, the
+sample-position mapping, and at most `block_rows` times the sum of all cluster
+counts in accumulators, plus bounded source blocks and metric preparation.
+The implementation retains no selected-row-by-corpus distance matrix. It
+validates the same pinned snapshot across all passes before returning any
+means. Rust exposes `silhouette_scores_file_selected(path, labelings,
+sample_indices, seed, block_rows)`.
+
 ### Reusable cosine index and native array inputs
 
 For repeated queries over the same embeddings, construct a `CosineIndex` once.
@@ -1399,9 +1425,10 @@ lookup = fvs.CosineLshIndex(cosine, tables=8, bits=12, seed=42)
 neighbors = lookup.top_k(query, 10, probes_per_table=4)
 neighbor_batches = lookup.top_k_many(queries, 10, probes_per_table=16)
 
-# Reuse the candidate IDs to rerank with a different measure on the same rows.
-shortlists = lookup.candidates_many(queries, probes_per_table=4)
-ranked = spearman_index.top_k_many(queries, 10, candidate_indices_by_query=shortlists)
+# Rerank retrieved rows with a different prepared measure in one operation.
+ranked = lookup.top_k_reranked_many(
+    queries, spearman_index, 10, probes_per_table=4,
+)
 ```
 
 One probe visits the matching bucket in each table. Additional probes cross
@@ -1420,22 +1447,94 @@ The default is 8 tables of 12 bits with seed 0. Rust exposes
 `CosineLshIndex::from_index`, `candidates`, `candidates_many`, `top_k`, and
 `top_k_many`. Batched ranking preserves query order, accepts an inclusive
 `min_score` and one optional original row ID per query in `exclude_indices`,
-and matches independent single-query calls. Active shortlists are limited to
-the worker count and discarded after each query is ranked, so ranking a batch
-does not retain a complete query-by-corpus score matrix or all its shortlists.
+and matches independent single-query calls. Ranking streams the retrieved row
+IDs directly into bounded top-k heaps. Batched searches parallelize across
+query rows and retain ranking scratch space only for active workers.
 Python releases the GIL during retrieval and ranking; NumPy arrays and ordinary
 sequences follow the same logical row order and input validation as exact search.
 The index shares the prepared cosine coordinates and stores the hyperplanes
 plus one signature and row ID per valid row per table. Zero or nonfinite rows
 have no postings.
 
+#### Ranking large buckets with bounded candidate memory
+
+`top_k`, `top_k_many`, `top_k_index`, and the approximate graph APIs merge
+borrowed streams of sorted row IDs from the probed buckets. Each eligible row
+is scored once even if it appears in many tables. They do not materialize the
+complete candidate union before ranking, so a large or duplicate-heavy bucket
+does not require a corpus-sized temporary candidate list.
+
+Apart from the stored index, query preparation, supplied filters, and returned
+results, ranking keeps one cursor per nonempty eligible bucket, the probe
+search frontier, and at most `k` retained matches per active worker.
+Single-query parallel scoring also uses one reusable block of at most 1,024
+scores. This changes temporary memory use without capping candidates or
+changing the probed buckets, score bits, thresholds, or tie ordering. Every
+eligible row in those buckets is still scored, so broad probing or crowded
+buckets can still require a full-corpus scan per query.
+
+The explicit `candidates`, `candidates_many`, and `candidates_index` methods
+continue to materialize complete `CandidateSelection` objects when the caller
+needs row IDs for reranking with another metric.
+
+#### Fused retrieval and reranking with another similarity measure
+
+`top_k_reranked` and `top_k_reranked_many` combine cosine bucket retrieval with
+ranking by any supported prepared similarity measure. Supply the original raw
+query vectors and a `SimilarityIndex` representing the same original corpus
+rows, in the same order. The scoring index may use Spearman, Kendall, Pearson,
+Hoeffding, either distance-correlation measure, NMI, JSD, or cosine:
+
+```python
+lookup = fvs.CosineLshIndex.load("embeddings.fvslsh")
+scoring = fvs.SimilarityIndex.load("spearman.fvs")
+neighbors = lookup.top_k_reranked(
+    query, scoring, 10, probes_per_table=16, min_score=0.5,
+    candidate_indices=allowed_row_ids,
+)
+ranked_batches = lookup.top_k_reranked_many(
+    queries, scoring, 10, probes_per_table=16, seed=42,
+    candidate_indices_by_query=allowed_by_query,
+    exclude_indices=query_source_ids,
+)
+```
+
+Both indexes must have identical row counts and dimensions. These shape
+checks cannot establish that two indexes represent the same documents: keep
+their row order and any replacements/removals aligned. Returned scores and
+the inclusive `min_score` belong to the scoring index's measure. Shared and
+per-query metadata filters, common exclusions, and per-query self exclusions
+use the original candidate IDs and apply before ranking.
+
+For a deterministic measure or explicit seed, results match retrieving the
+angular candidate IDs and passing them as selections to the scoring index's
+existing top-k API. Seeded metrics retain original candidate identities, and
+query ordering, batch boundaries, and worker counts do not change those
+scores. Each query prepares its scoring representation once; prepared target
+rows are reused directly. The bucket union streams into the bounded top-k
+heap, avoiding a materialized shortlist for a single query or a complete batch
+of shortlists. Both supplied indexes remain resident; metric-specific working
+storage is additional to bucket streams, query preparation, and retained matches.
+
+Recall remains determined by cosine retrieval. A row that ranks highly under
+the target measure can lie outside the probed buckets. Undefined angular
+queries return no matches, and zero/nonfinite angular corpus rows remain
+ineligible even if the target measure could score them. Exhaustive probing
+therefore recovers target-metric ranking over the angular-eligible corpus.
+
+Rust exposes `top_k_reranked`, `top_k_reranked_filtered`,
+`top_k_reranked_many`, `top_k_reranked_many_filtered`, and
+`top_k_reranked_many_with_options`, using the existing `SearchOptions` and
+optional original-row exclusions.
+
 #### Metadata filters for approximate search
 
 Apply the same original-row metadata selections used by exact search directly
 to LSH ranking. `candidate_indices` accepts a sequence of row IDs or a reusable
 `CandidateSelection`. The filter is intersected with the probed buckets before
-deduplication and ranking, so ineligible rows do not occupy the shortlist or
-consume its top-k slots.
+deduplication and ranking, so ineligible rows are not scored and do not consume
+top-k slots. Sparse filters search the smaller side of each bucket/selection
+intersection instead of scanning a large bucket unnecessarily.
 
 ```python
 eligible = fvs.CandidateSelection(allowed_row_ids, corpus_size=len(lookup))
@@ -1489,7 +1588,7 @@ graph = lookup.pairwise_top_k(10, probes_per_table=16, min_score=0.6)
 `top_k_index` accepts the same shared and per-query selections, exclusions,
 threshold, and probe budget as `top_k_many`. Results retain query order and
 original candidate row IDs, and match searches using the original raw queries.
-It retains one active shortlist per worker rather than all shortlists at once.
+It retains borrowed bucket streams and a bounded ranking heap per active worker.
 `candidates_index` returns reusable selections for reranking with another index.
 
 `pairwise_top_k` searches the stored corpus rows and excludes each row's own
@@ -1502,13 +1601,61 @@ cosine neighbor graph. At smaller probe budgets, true neighbors can be missed
 and retrieved edges need not be symmetric.
 
 The approximate graph scores retrieved candidates instead of requiring every
-pair. It keeps the existing index, worker-local shortlists and top-k heaps, plus
+pair. It keeps the existing index, worker-local bucket streams and top-k heaps, plus
 O(rows × min(k, rows - 1)) graph output; it never creates a dense score matrix.
 Large buckets or exhaustive probing can still require quadratic scoring.
 Python releases the GIL for both prepared search and graph construction, and
 both work after restoring a complete LSH snapshot. Rust exposes
 `candidates_index`, `top_k_index`, `top_k_index_filtered`,
 `top_k_index_with_options`, and `pairwise_top_k`.
+
+#### Bounded and resumable approximate neighbor graphs
+
+Use `pairwise_top_k_batches` when the complete neighbor lists are too large to
+keep in memory. It yields `(first_row, neighbor_lists)` batches, scoring only
+the requested original query rows against the full indexed corpus:
+
+```python
+lookup = fvs.CosineLshIndex.load("embeddings.fvslsh")
+with lookup.pairwise_top_k_batches(
+    20, probes_per_table=16, min_score=0.6, batch_rows=256,
+    start_row=resume_row, stop_row=partition_stop,
+) as batches:
+    for first_row, neighbors in batches:
+        write_graph_rows(first_row, neighbors)
+        save_progress(batches.row_offset)
+```
+
+`start_row` defaults to zero and `stop_row` defaults to `len(lookup)`. The
+half-open range may begin or end between batches. Skipped rows are not scored.
+Neighbor IDs still refer to the complete original corpus, and every returned
+list exactly matches the corresponding row of `pairwise_top_k`, including
+canonical score bits, ties, inclusive thresholds, self exclusion, and empty
+lists for undefined rows. Adjacent ranges concatenate to the complete graph.
+Resume using the same saved LSH index, `k`, probe budget, and threshold; the
+batch size can change without changing results.
+
+The iterator shares the prepared corpus, planes, and postings; it keeps them
+alive if the source index is released. It retains at most one output batch,
+with O(batch_rows × (1 + min(k, rows - 1))) output storage plus borrowed bucket
+streams, the probe search frontier, and a ranking heap per active worker.
+Large buckets can still contain the complete corpus, and exhaustive probing
+can still require quadratic scoring.
+Previously returned batches belong to the caller and are not retained by the
+iterator. Creation does no graph scoring, and computation releases the GIL.
+
+`row_offset` identifies the next original query row and advances after each
+successful batch. `seek_rows(row)` moves within the configured range without
+scoring skipped rows. `close()` and context exit discard the remaining work;
+completion and errors also release the shared index. A closed or exhausted
+iterator cannot be restarted. The read-only properties include `total_rows`,
+`dimensions`, `k`, `probes_per_table`, `min_score`, `batch_rows`, `start_row`,
+`stop_row`, `row_offset`, `seed`, and `closed`.
+
+Rust exposes `CosineLshTopKRows` through
+`lookup.pairwise_top_k_batches(k, probes, min_score, batch_rows, start..stop)`.
+For one partition returned directly, use
+`lookup.pairwise_top_k_rows(k, probes, min_score, start..stop)`.
 
 #### Saving an approximate search index
 
@@ -1546,6 +1693,223 @@ permissions are retained, and new Unix files use mode `0600`. String, bytes,
 and `os.PathLike` paths are accepted. LSH snapshots use a separate `FVSLSH`
 format: restore them with `CosineLshIndex`, while ordinary `.fvs` prepared-corpus
 snapshots continue to use `CosineIndex` or `SimilarityIndex`.
+
+#### Searching one saved ANN index larger than memory
+
+`CosineLshFileIndex` searches an existing `.fvslsh` snapshot while keeping its
+embedding corpus and bucket postings on disk. It opens the same version 1/2
+format written by `CosineLshIndex.save`; no conversion or rebuilt index is
+needed. Keep the object open to reuse validation and saved hyperplanes across
+many searches:
+
+```python
+with fvs.CosineLshFileIndex.open("embeddings.fvslsh") as disk:
+    neighbors = disk.top_k(query, 10, probes_per_table=16, min_score=0.6)
+    batch = disk.top_k_many(queries, 10, probes_per_table=16)
+    corpus_rows = len(disk)
+```
+
+Single and many-query results match loading the same file into a
+`CosineLshIndex`, including score bits, inclusive thresholds, ties favoring
+lower original IDs, undefined rows, and the actual saved planes. The
+`candidate_indices`, `candidate_indices_by_query`, `exclude_index`, and
+`exclude_indices` options have the same meanings as the in-memory query APIs.
+Each candidate ID in the retrieved bucket union is scored once. Sparse
+metadata filters search the smaller side of each bucket intersection.
+
+Resident index storage follows `tables * bits * dimensions` for the saved
+hyperplanes and a small table directory. Each active query adds a fixed-size
+posting-page cache, one decoded candidate row, a union cursor per nonempty
+probed bucket, the probe frontier, and its bounded top-k heap. It does not
+retain the complete corpus, postings, or candidate union. Returned batches
+still require up to `queries * k` matches; supplied query matrices and metadata
+selections are additional. Query work depends on retrieved candidates and
+disk access, so frequently queried small indexes may be faster in memory.
+
+Opening performs full validation before returning: the embedded prepared
+corpus, actual hyperplanes, every posting's signature and original row,
+both checksums, declared lengths, and exact EOF. This costs
+`O(tables * bits * dimensions * valid_rows)` computation and makes a positioned
+corpus-row read for each posting. Opening can therefore be expensive for a
+large index; reuse the handle or group queries into batches. The corpus scan
+uses bounded blocks, and posting validation needs no corpus-sized bitmap.
+
+Treat the opened file's contents as immutable. The handle pins the original
+file, so an atomic `save` replacement leaves existing readers on their original
+generation. Length, modification time, and saved header/checksum tokens are
+checked before and after query calls, including zero-work calls. These checks
+detect ordinary in-place changes and touched malformed records; they do not
+promise detection of deliberately concealed edits that preserve metadata and
+tokens. Queries do not recompute the complete file checksum. The implementation
+uses checked reads rather than unsafe memory mapping.
+
+Python accepts string, bytes, and path-like paths, and releases the GIL for
+opening and searches. The context manager or `close()` releases the file;
+`closed` reports its state. Header properties remain readable after closure,
+and further searches raise `ValueError`. Concurrent read-only queries may share
+an open object. Close it after outstanding queries complete. As with other
+ANN APIs, probing only some buckets can miss true neighbors; exhaustive
+coverage is possible with `2**bits` probes when `bits <= 16`.
+
+Rust exposes `CosineLshFileIndex::open`, `top_k`, `top_k_filtered`,
+`top_k_many`, `top_k_many_filtered`, and `top_k_many_with_options`, returning
+`io::Result`. Invalid query arguments use `InvalidInput`; malformed snapshots
+or detected changes use `InvalidData` or an I/O error. Dropping the object
+releases the pinned file.
+
+#### Adding embeddings without rehashing the existing corpus
+
+`with_appended` creates a new LSH index containing the old rows followed by new
+embeddings. `with_appended_index` accepts an already prepared `CosineIndex` or
+cosine `SimilarityIndex`, so its normalization is reused too:
+
+```python
+lookup = fvs.CosineLshIndex.load("embeddings.fvslsh")
+first_new_id = len(lookup)
+updated = lookup.with_appended(new_embeddings)
+updated.save("embeddings.fvslsh")
+
+new_shard = fvs.CosineIndex.load("new_embeddings.fvs")
+updated_from_shard = lookup.with_appended_index(new_shard)
+```
+
+Old row IDs stay fixed; the appended rows begin at `first_new_id`. Duplicate
+vectors remain separate candidates, and undefined rows still occupy IDs.
+Dimensions and the cosine measure must match even for an empty append. The
+existing index and iterators remain usable with their original snapshot;
+publish the returned index when the new generation is ready. Recreate
+`CandidateSelection` objects with the returned corpus size before reusing
+metadata filters, because selections validate their original corpus length.
+Python snapshots mutable input arrays and releases the GIL during preparation,
+hashing, and merging.
+
+The operation preserves the actual stored hyperplane bits and computes hash
+signatures only for new valid rows. It sorts the new postings and merges them
+with the existing sorted postings. Existing prepared coordinate/norm bits and
+all search, graph, and persistence behavior are retained. If an index has
+never contained a valid row, its first valid append initializes planes from
+the configured seed. Empty appends share the original storage; appends with
+only undefined rows share the existing tables.
+
+This is immutable growth: the new generation copies the contiguous prepared
+corpus and merged postings. Peak memory includes both generations. With `N`
+old rows, `M` new rows, `D` dimensions, `T` tables, and `B` bits per table, it
+avoids the old rows' O(T × B × D × N) hashing work while retaining
+O((N + M) × D + T × (N + M)) copy/merge work, new-row hashing/sorting, and a
+copy of the plane coefficients. Append useful batches instead of repeatedly
+adding individual rows. Use the editing operations below for existing row slots.
+Rust exposes `with_appended(Array2<f64>)` and
+`with_appended_index(&SimilarityIndex)` with the same immutable semantics.
+
+#### Replacing and removing embeddings while preserving row IDs
+
+Use `with_replaced` to update existing embeddings without rebuilding every
+row's angular signatures. Replacement rows correspond to `row_ids` in their
+supplied order; IDs need not be sorted. `with_replaced_index` accepts already
+prepared cosine rows and preserves their coordinate and norm bits:
+
+```python
+lookup = fvs.CosineLshIndex.load("embeddings.fvslsh")
+updated = lookup.with_replaced([12, 4], replacement_embeddings)
+updated = updated.without_rows([7, 20])
+updated.save("embeddings.fvslsh")
+
+# A removed slot can be reused later without changing any other row IDs.
+replacement = fvs.CosineIndex.load("replacement.fvs")
+updated = updated.with_replaced_index([20], replacement)
+```
+
+These operations return new immutable generations. The original index and
+its existing graph iterators remain usable. `without_rows` deactivates slots
+by replacing their embeddings with undefined zero vectors and removing their
+bucket postings. It does not compact or renumber the corpus: `len(updated)`
+still counts every original slot. Removed IDs are absent from candidate
+retrieval and ranking, and their graph rows are empty. Existing
+`CandidateSelection` objects remain valid because the corpus size is unchanged.
+
+Replacement IDs must be unique and in range, and their count must equal the
+number of replacement rows. Dimensions and the cosine measure must match,
+including for empty edits. Removal accepts repeated IDs, which have the same
+effect as removing each ID once. Empty edits share the original storage.
+Python validates row-ID sequences and snapshots mutable embedding arrays
+before releasing the GIL for the numerical work.
+
+Only changed valid rows are hashed. Unchanged prepared rows and signatures
+retain their exact bits; removals require no new signatures. The operation
+filters old postings and merges sorted replacement postings. It still copies
+the contiguous corpus and table data into a new generation, so peak memory
+includes both generations. Batch edits together to amortize these copies.
+
+Actual hyperplanes survive removing every valid row, saving and restoring
+that empty generation, and later refilling it. Existing version-1 snapshots
+remain readable, and ordinary generations retain the same version-1 encoding.
+An empty generation that retains previously created planes uses a version-2
+snapshot with an explicit plane-presence flag; older readers reject that
+version. Refilling those slots reuses the retained planes instead of drawing
+new ones from the saved seed.
+
+Rust exposes `with_replaced(&[usize], Array2<f64>)`,
+`with_replaced_index(&[usize], &SimilarityIndex)`, and
+`without_rows(&[usize])`, all returning a new `CosineLshIndex`.
+
+#### Approximate retrieval across independent saved shards
+
+Cosine `StreamingTopK` and `StreamingTopKMany` accumulators accept
+`add_lsh_index` and `add_lsh_file` to combine approximate retrieval from
+independent LSH shards. Prepare the queries once, load and search one shard
+at a time, and retain only the global best matches:
+
+```python
+search = fvs.StreamingTopKMany(queries, 20)
+for path in lsh_shard_paths:
+    search.add_lsh_file(path, probes_per_table=16, min_score=0.6)
+neighbors = search.matches()
+total_row_slots = search.rows_seen
+
+# Search an already loaded shard without loading or preparing it again.
+single = fvs.StreamingTopK(query, 20)
+single.add_lsh_index(lookup, probes_per_table=16)
+```
+
+The combined corpus need not fit in memory. Each `add_lsh_file` loads and
+fully validates one complete `.fvslsh` snapshot, searches it for every owned
+query, and releases it. That individual shard must fit in memory. Already
+loaded indexes are borrowed by `add_lsh_index` without being retained or
+copied. Query coordinates and norms are reused, and ranking streams bucket
+postings without materializing their complete candidate union. Persistent
+accumulator storage follows the prepared queries and their retained `k`
+matches; active work additionally needs the current shard and worker-local
+probe/ranking storage.
+
+Every accepted shard continues the same global row numbering as exact
+`add_block`, `add_index`, and `add_file` calls. These methods may be interleaved
+in one cosine stream. Undefined, filtered, and removed row slots still advance
+`rows_seen`. A match's ID is its shard-local ID plus the number of preceding
+row slots. Scores use the exact cached cosine arithmetic, and ties favor the
+lower global ID.
+
+`candidate_indices`, `candidate_indices_by_query`, and `exclude_index` address
+the current shard's local IDs. The many-query `exclude_indices` argument uses
+global stream IDs, including IDs in future shards; an exclusion affects the
+shard containing that ID. Common and per-query exclusions both apply before
+ranking. `min_score` is inclusive and applies to the current append, as with
+the exact streaming methods. Invalid dimensions, measures, probe budgets,
+filters, row-count overflow, or corrupt files leave all previous matches and
+progress unchanged. File validation also runs for `k=0` and empty query batches.
+
+Shards may have different seeds, actual planes, table counts, and signature
+widths. `probes_per_table` is validated against each shard. Results rank the
+union of candidates retrieved from these independent shards; changing the
+sharding can change approximate recall. Probing every bucket in every shard
+(possible with at most 16 bits per table) recovers exhaustive cosine results
+over the same eligible rows. For saved shards, loading still validates every
+posting against its stored embedding and planes, so batch queries together
+to share that load/validation cost or reuse a loaded index.
+
+Rust provides `add_lsh_index`/`add_lsh_file` and their `_filtered` variants on
+both accumulators. `StreamingTopKMany` also provides
+`add_lsh_index_with_options` and `add_lsh_file_with_options` for per-query
+`SearchOptions`, with global optional self IDs in `exclude_indices`.
 
 ### Reusable indexes for every similarity measure
 
@@ -1592,393 +1956,4 @@ The native input handling is shared with `CosineIndex`: numeric sequences and
 float buffers are accepted, including reversed, sliced, and column-major arrays.
 Native float32/float64 buffers use bulk copying; other numeric arrays, including
 non-native byte order, use numeric conversion. Inputs are snapshotted while
-the GIL is held; index preparation and searches release it. Later mutations of
-the source matrix do not change the index, and concurrent searches may share it.
-
-`SimilarityIndex` score lists use floating-point `nan` for undefined statistics, including
-zero cosine rows. Top-k returns `(original_row_index, score)` pairs, excluding
-undefined scores and breaking exact score ties by the lower row index. All
-supplied coordinates must be finite; malformed shapes, NaN/infinity, invalid
-metric names, and invalid sizes/seeds raise `ValueError`. Query validation still
-runs with `k=0` or an empty index. For an empty sequence corpus, use
-`SimilarityIndex([], dimensions=d)` to declare its width; a shaped empty buffer
-already carries this information. Empty query lists return empty results.
-
-The index is an exact scan under its chosen metric. `top_k_many` stores at most
-`queries * min(k, rows)` returned matches and does not allocate a full score
-matrix. Multiple queries run in bounded parallel chunks with one bounded heap
-per active chunk. A single query instead parallelizes corpus partitions. Metric
-working storage is additional. `scores_many` intentionally returns the full
-`queries * rows` score matrix. With a seed, each many-query result equals a
-separate single-query call using that same seed; splitting or reordering queries
-does not change their scores.
-
-Rust exposes the same reusable core:
-
-```rust
-use fast_vector_similarity::{SimilarityIndex, SimilarityMeasure};
-use ndarray::array;
-
-let index = SimilarityIndex::new(
-    array![[2.0, 0.0], [0.0, 1.0], [-1.0, 0.0]],
-    SimilarityMeasure::CosineSimilarity,
-);
-let matches = index.top_k(&array![1.0, 0.0], 2, None);
-let batches = index.top_k_many(&array![[1.0, 0.0], [0.0, 1.0]], 2, None);
-assert_eq!(matches[0].index, 0);
-assert_eq!(batches[1][0].index, 1);
-```
-
-The existing `CosineIndex` API delegates to this same search engine and retains
-its `None` convention for undefined Python scores and default `k=10`.
-
-Rust `SimilarityIndex` construction takes ownership of an `Array2`; it reuses that storage for
-cosine scaling or centered Spearman ranks and adds one norm per row. Rust methods retain the existing
-dimension-assertion and NaN contracts, including non-finite corpus rows.
-
-### Searching with prepared query indexes
-
-`scores_index` and `top_k_index` use the rows of one prepared index as queries
-against another. This supports comparing saved corpora without keeping the
-original raw query vectors. Both indexes must have the same measure and
-dimension; their row counts can differ.
-
-```python
-import fast_vector_similarity as fvs
-
-candidates = fvs.SimilarityIndex.load("candidates.fvs")
-queries = fvs.SimilarityIndex.load("queries.fvs")
-
-# One ranked list per query row; each match ID belongs to candidates.
-matches = candidates.top_k_index(queries, 10, seed=42, min_score=0.0)
-
-# A dense query-by-candidate matrix, when every score is needed.
-scores = candidates.scores_index(queries, seed=42)
-
-# An index can query itself, excluding only each row's own candidate ID.
-neighbors = candidates.top_k_index(
-    candidates, 10, seed=42, exclude_indices=list(range(len(candidates))),
-)
-```
-
-Cosine/Pearson coordinates and norms, Spearman and Hoeffding ranks, and NMI/JSD
-histogram labels and marginals are borrowed directly from the query index.
-They are not normalized, centered, ranked, or binned again. Raw-only metrics
-and noncontiguous coordinate rows need at most one query-row copy per active
-worker; no complete query corpus is duplicated. Both indexes stay immutable
-and can be shared across concurrent searches, including when they are the same
-object. Python releases the GIL during numerical work.
-
-With an explicit seed or a deterministic metric, results match `scores_many`
-and `top_k_many` on the original raw query rows, including score bits and tie
-ordering. Query rows retain their order; result IDs refer to the candidate
-index. The seed follows the query-to-corpus contract: each query uses the
-same supplied seed independently, and candidate row IDs determine random
-streams. Pairwise graph APIs use their separately documented pair streams.
-
-`top_k_index` accepts `candidate_indices`, `exclude_index`,
-`exclude_indices`, and `min_score`. Shared selections and exclusions refer
-to candidate row IDs. Per-query `exclude_indices` contains one candidate ID
-or `None` for each query row. All filters and both index schemas are validated
-even for `k=0` or empty inputs, and filtering happens before top-k selection.
-
-The dense `scores_index` result requires O(query rows × candidate rows) output
-storage. `top_k_index` uses O(query rows × min(k, eligible candidates)) output,
-bounded worker heaps, and metric working storage, without a dense intermediate.
-Both prepared indexes remain resident in memory during these calls.
-
-Both Python index classes expose these methods and accept either index class
-when its measure matches. `SimilarityIndex.scores_index` retains undefined
-scores as `NaN`; `CosineIndex.scores_index` uses `None`, following their
-existing score methods. Top-k excludes undefined results in both classes.
-
-Rust exposes `scores_index(&SimilarityIndex, seed)`,
-`top_k_index(&SimilarityIndex, k, seed)`, and
-`top_k_index_filtered(&SimilarityIndex, k, seed, SearchOptions, exclusions)`
-on `SimilarityIndex`, with forwarding methods on `CosineIndex` that omit the
-seed argument, matching its existing deterministic API. These return
-`Result<_, SearchError>`; mismatched measures report
-`SearchError::IndexMeasureMismatch`. Existing saved-index formats are unchanged.
-
-
-For batched reranking, pass `candidate_indices_by_query` to `top_k_many`
-or `top_k_index`. Supply one shortlist per query. Each entry can be a
-sequence of original candidate IDs, a reusable `CandidateSelection`, or
-`None` to search the full index. An empty shortlist yields no matches for
-that query. This lets a first retrieval stage pass distinct candidates to an
-exact scoring stage without first scoring their union.
-
-```python
-index = fvs.CosineIndex([[1, 0], [0, 1], [-1, 0], [1, 0]])
-matches = index.top_k_many(
-    [[1, 0], [-1, 0], [0, 1]], k=2,
-    candidate_indices_by_query=[[3, 0, 3], [1, 2], []],
-)
-assert matches == [[(0, 1.0), (3, 1.0)], [(2, 1.0), (1, 0.0)], []]
-```
-
-Use either `candidate_indices_by_query` or the shared `candidate_indices`.
-Shared and per-query exclusions and the inclusive score threshold still apply.
-Scores, seeded sampling, and tie ordering refer to the original row IDs.
-Rust exposes `SimilarityIndex::top_k_many_with_options` for raw queries and
-`SimilarityIndex::top_k_index_with_options` for prepared queries. Pass a slice
-of `SearchOptions` in query order and the optional per-query exclusions.
-
-### Saving and restoring prepared indexes
-
-Save a prepared `SimilarityIndex` or `CosineIndex` once and restore it in another
-process without supplying the original embeddings. The snapshot stores the
-fixed measure, dimensions, row order, and the representation already used for
-search: scaled cosine coordinates and norms, centered Pearson coordinates and
-Spearman ranks with their norms, compact NMI/JSD bins and marginals, or raw
-coordinates for the other measures.
-Loading restores that state directly, without reranking or rebinning it.
-
-```python
-from pathlib import Path
-import fast_vector_similarity as fvs
-
-index = fvs.SimilarityIndex(
-    [[10, 20, 20, 40], [4, 3, 3, 1], [7, 7, 7, 7]],
-    "spearman_rho",
-)
-path = Path("corpus.fvs")
-index.save(path)
-
-restored = fvs.SimilarityIndex.load(path)
-query = [1, 2, 2, 4]
-assert restored.top_k(query, 2, seed=42) == index.top_k(query, 2, seed=42)
-assert restored.dimensions == 4
-assert len(restored) == 3
-
-payload = index.to_bytes()  # optional explicit transport as immutable bytes
-copy = fvs.SimilarityIndex.from_bytes(payload)
-```
-
-Both classes accept string, bytes, and `os.PathLike` paths, including
-`pathlib.Path`. `CosineIndex` shares the same format with a cosine
-`SimilarityIndex` and rejects snapshots for other measures. Restored indexes
-remain immutable and safe for concurrent searches, including filtered and
-many-query operations. Original row IDs, empty-matrix dimensions, undefined
-rows, and cached floating-point bits are retained. Within the same numerical
-runtime, deterministic and explicitly seeded searches reproduce their saved
-index's score bits and rankings. Queries, filters, and seeds are supplied when
-searching and are not part of the snapshot.
-
-The versioned little-endian format includes a checksum for accidental
-corruption. Loading rejects unsupported versions, inconsistent shapes or
-prepared data, truncated streams, checksum failures, and trailing bytes. It
-validates sizes and grows allocations only after reading actual payload bytes.
-The checksum does not authenticate a file's origin. Invalid snapshots raise
-`ValueError` in Python; filesystem failures retain `OSError` subclasses.
-
-Hoeffding snapshots use version 2 to store average ranks and row validity.
-Existing version-1 raw Hoeffding snapshots remain readable and are ranked once
-during loading or streamed chunk decoding. Saving them writes the prepared
-version-2 representation. Other measures retain their existing version-1
-encoding. Older library versions cannot read the new Hoeffding representation.
-
-`save` writes and syncs a sibling temporary file before atomically replacing the
-destination. Parent directories must already exist; a failed write preserves
-an existing destination and cleans up its temporary file. Path-based save/load
-stream the representation without constructing another serialized corpus in
-memory. `to_bytes`/`from_bytes` explicitly hold the byte representation as well
-as the index. Loading still creates an owned in-memory index.
-
-Rust provides `write_to(impl Write)` and `read_from(impl Read)` for stream I/O,
-and `save(path)` / `load(path)` for files, on both index types. All return
-`std::io::Result`. Stream writes may leave partial output on failure; use
-`save` when replacing a file. The reader consumes one complete snapshot and
-requires EOF after its checksum.
-
-### Building saved indexes from bounded input batches
-
-`SimilarityIndexWriter` creates a saved prepared corpus without holding the
-complete corpus in memory. Its measure and dimension are fixed at construction.
-Each `add_block` prepares and writes just the supplied rows, and `add_index`
-writes a matching prepared `SimilarityIndex` or `CosineIndex` directly.
-
-```python
-import fast_vector_similarity as fvs
-
-# batches yields matrices with 768 coordinates per row.
-with fvs.SimilarityIndexWriter(
-    "corpus.fvs", dimensions=768, similarity_measure="cosine_similarity",
-) as writer:
-    for block in batches:
-        writer.add_block(block)
-    print(writer.rows_written)
-
-# Search the resulting file without loading the complete index.
-search = fvs.StreamingTopKMany(queries, 10, seed=42)
-search.add_file("corpus.fvs", chunk_rows=2048)
-neighbors = search.matches()
-```
-
-Raw and prepared blocks can be interleaved, including empty blocks. Their rows
-are concatenated in append order, and undefined statistics retain their row
-positions. All nine metrics are supported. For the same input rows and metric,
-the resulting bytes match a snapshot saved from one complete index. The output
-uses the existing format and works with `load`, `read_from`, and streamed
-`add_file` searches.
-
-The writer holds bounded I/O buffers plus the current block and its preparation;
-it retains no previous blocks. Because the final row count and histogram payload
-size may be unknown initially, `finish()` fills the final header and makes one
-bounded sequential pass over the temporary file to compute its checksum. That
-pass adds disk I/O without loading the corpus into memory.
-
-The destination is published atomically only after finalization and syncing.
-An existing destination remains unchanged while blocks are appended. On Unix,
-the temporary file is private; the published file preserves an existing
-destination's permission bits, or uses mode 0600 for a new file. Parent
-directories must already exist. Python accepts strings, bytes, and
-`os.PathLike` paths, and releases the GIL during preparation and I/O.
-
-A normal context-manager exit calls `finish()`; an exception before publication
-calls `abort()` and propagates the exception. Explicit `abort()` and abandoning
-an unfinished writer also discard its temporary output. `finish()` is
-idempotent after success. Appending after closure or finishing an aborted or
-failed writer raises `ValueError`; aborting an already finished writer leaves
-the published file intact.
-
-Invalid block data, dimensions, or measures do not consume rows and leave the
-writer usable. A write or publication failure closes the writer and preserves
-the destination; filesystem errors retain their `OSError` subclasses. Read-only
-properties expose `rows_written`, `dimensions`, `similarity_measure`,
-`closed`, and `finished`. Serialize operations on one writer; separate writers
-can build different files concurrently.
-
-Rust exposes `SimilarityIndexWriter::create(path, dimensions, measure)`,
-`add_block(Array2<f64>)`, `add_index(&SimilarityIndex)`, `finish()`, and
-`abort()`, with `std::io::Result` errors and matching lifecycle behavior.
-The writer takes ownership of raw blocks and borrows prepared indexes only
-during each append. Dropping an unfinished writer abandons its temporary file.
-
-
-### Reading saved indexes in bounded batches
-
-`SimilarityIndexReader(path, chunk_rows=4096)` reads a saved index as successive
-`(row_offset, prepared_index)` batches. It supports every measure and preserves
-the saved row order, dimensions, undefined rows, and cached preparation. The
-offset identifies each batch's rows in the complete file. A returned index owns
-its data and remains usable after the reader closes.
-
-For exact top-k retrieval across two saved indexes, `ScoreFileTopK` reads
-a batch of queries, scans the candidate file, and emits
-`(first_query_row, match_lists)`. Each list holds up to `k` pairs of global
-candidate ID and similarity. Higher scores rank first, exact ties favor the
-smaller ID, and `min_score` is inclusive. Matching query and candidate IDs
-are eligible by default, including when the same snapshot supplies both inputs.
-
-```python
-import json
-import os
-from pathlib import Path
-from tempfile import TemporaryDirectory
-import fast_vector_similarity as fvs
-
-destination = Path("neighbors.jsonl")
-with TemporaryDirectory(dir=destination.parent) as staging:
-    pending = Path(staging) / "neighbors.jsonl"
-    with pending.open("w", encoding="utf-8") as output:
-        with fvs.ScoreFileTopK(
-            "queries.fvs", "candidates.fvs", 10, seed=42,
-            query_block_rows=128, candidate_block_rows=2048,
-        ) as neighbors:
-            for offset, rows in neighbors:
-                for local_row, matches in enumerate(rows):
-                    output.write(json.dumps({
-                        "query_index": offset + local_row,
-                        "matches": matches,
-                    }) + "\n")
-    os.replace(pending, destination)
-```
-
-Both block sizes default to 128. Memory depends on the active query and
-candidate blocks, the per-query top-k results, and the metric's work space.
-The iterator pins both open files and validates the complete snapshots on
-exhaustion or successful `finish()`. The example publishes staged output
-after validation. Set `start_row` and `stop_row` to partition or resume work
-on a half-open range of query IDs. Each selected query searches every
-eligible candidate. Reuse the iterator's `seed` to reproduce randomized scores across
-partitions. Rust exposes the same traversal through `ScoreFileTopK::open`
-and `ScoreFileTopK::open_range`.
-
-#### Filtering saved-file top-k searches
-
-`ScoreFileTopK` accepts `candidate_indices`, `exclude_index`, and
-`exclude_self=False` alongside `min_score`. Candidate IDs refer to the entire
-saved candidate corpus, even when `start_row` resumes inside a query block.
-A selection may be an integer sequence, a NumPy integer array, or a reusable
-`CandidateSelection`. It is validated, sorted, deduplicated, and owned by the
-iterator; the caller can release its original filter after construction.
-
-```python
-with fvs.ScoreFileTopK(
-    "queries.fvs", "candidates.fvs", 10, seed=42,
-    candidate_indices=eligible_candidate_ids,
-    exclude_index=blocked_candidate_id, min_score=0.75,
-    exclude_self=True, start_row=resume_query_row,
-    query_block_rows=64, candidate_block_rows=512,
-) as neighbors:
-    for offset, rows in neighbors:
-        write_staged_neighbor_rows(offset, rows)
-```
-
-`exclude_index` removes one candidate for every query. With `exclude_self=True`,
-original query row `i` excludes candidate row `i`, regardless of the two paths;
-use it when those ID spaces identify the same entities. A query ID beyond the
-candidate count excludes nothing. Different rows containing identical vectors
-remain eligible. By default matching IDs are included, preserving existing
-directed retrieval behavior.
-
-All filters combine before ranking. Returned IDs and sampled streams remain
-global across sparse gaps, candidate blocks, and resumed query ranges. The
-owned selection occupies O(m) IDs for m unique selected rows; additional filter
-storage is bounded by the active query and candidate blocks. Unselected data
-still passes schema, checksum, and EOF validation. Empty selections, `k=0`,
-and empty query ranges preserve that validation contract and all argument
-checks. No full score matrix is allocated.
-
-The iterator also exposes read-only `exclude_index` and `exclude_self`.
-Rust adds `ScoreFileTopK::open_filtered` and `open_range_filtered`, accepting
-a `SearchOptions` value and an explicit `exclude_self` boolean. Existing Rust
-constructors retain their signatures and behavior.
-
-The reader exposes `total_rows`, `rows_read`, `dimensions`, `similarity_measure`,
-`chunk_rows`, `closed`, and `validated`. `rows_read` counts successfully decoded
-rows, including rows discarded by `finish()`. A checksum failure can leave
-`rows_read == total_rows` while `validated` is false.
-
-The checksum is stored at the end of the snapshot. **Earlier batches remain
-provisional until exhaustion or successful `finish()`.** The last batch is
-returned only after the checksum and exact end of file have been validated.
-`finish()` consumes and validates any unread data with bounded memory; a normal
-context-manager exit calls it automatically, including after an early `break`.
-`close()` releases the input without validating unread data, and exceptional
-context exits close without masking the original exception. A normal context
-exit requires validation, so explicitly closing an unfinished reader inside
-that context raises `ValueError` at exit. An I/O or data
-error closes the reader and subsequent iteration stops. Keep the file unchanged
-during reading; atomic replacement by the index writer leaves an already-open
-reader attached to its original file.
-
-The same reader composes with `SimilarityIndexWriter` for bounded copying,
-repacking, and legacy Hoeffding snapshot upgrades:
-
-```python
-with fvs.SimilarityIndexReader("source.fvs", chunk_rows=512) as reader:
-    with fvs.SimilarityIndexWriter(
-        "copy.fvs", reader.dimensions, reader.similarity_measure,
-    ) as writer:
-        for _, block in reader:
-            writer.add_index(block)
-        reader.finish()  # Validate before the writer publishes its destination.
-```
-
-Rust exposes `SimilarityIndexReader::open(path, chunk_rows)` for files and
-`SimilarityIndexReader::new(reader, chunk_rows)` for any `Read`, including
-nonseekable streams. Its iterator yields `io::Result<(usize, SimilarityIndex)>`.
-It provides the same metadata and lifecycle methods; Rust callers explicitly
-exhau
+the GIL is held; index pre

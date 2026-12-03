@@ -144,12 +144,17 @@ STRATEGY=FreqAIStrategy FREQAIMODEL=TCNRegressor \
 ```bash
 python scripts/analyze.py                  # newest result
 python scripts/analyze.py path/to/result.zip
+python scripts/compare.py                  # latest result per identifier, side by side
 ```
 
-Prints headline statistics (profit factor, expectancy, Sharpe, drawdown, market
-change), then a monthly breakdown, per-pair and long/short splits, and an exit
-reason table. Trades shown by month make it obvious whether an edge is stable or
-comes from one good week.
+`analyze.py` prints headline statistics (profit factor, expectancy, Sharpe,
+drawdown, market change), then a monthly breakdown, per-pair and long/short
+splits, and an exit reason table. Trades shown by month make it obvious whether
+an edge is stable or comes from one good week.
+
+`compare.py` puts every identifier side by side and reports gross profit before
+fees, because fee drag has repeatedly been the difference between a positive and
+a flat result here.
 
 ## Model skill
 
@@ -168,7 +173,25 @@ will help, and it takes seconds instead of the ~40 minutes a full walk-forward
 costs.
 
 Current results, including a fixed target bug that made the label 93% past
-information, are recorded in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+information, are recorded in [docs/PERFORMANCE.md](docs/PERFORMANCE.md) — including
+out-of-sample results in a bear market that the design never saw. Short version:
+the signal is real, it survives a regime reversal, and it is still too weak to
+trade profitably at 1h after fees.
+
+## Research harness
+
+```bash
+python scripts/research.py
+```
+
+Tests a grid of feature sets, horizons and target types (absolute vs relative)
+with a FreqAI-like walk-forward, reporting per-window information coefficient in
+seconds rather than the ~40 minutes a full backtest costs.
+
+This is how the 3-day horizon and the multi-day feature set were found: BTC at
+h=72 with OHLCV-only features reaches mean IC 0.238 (t=3.20, p=0.006, 13/16
+windows positive). The conclusion — a real but weak signal, not enough to trade
+profitably after costs — is written up in `docs/PERFORMANCE.md`.
 
 ## Configuration
 

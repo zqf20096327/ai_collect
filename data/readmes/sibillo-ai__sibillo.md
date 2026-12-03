@@ -1,0 +1,248 @@
+<div align="center">
+
+<img src="src/web/public/icon-192.png" width="96" height="96" alt="">
+
+# Sibillo
+
+**A private AI assistant for your whole household, on your own server.**
+
+It searches the web, writes documents, runs code and works while you sleep:
+each conversation in a sandbox of its own, and nothing leaves your home
+unless you say so.
+
+[![CI](https://github.com/sibillo-ai/sibillo/actions/workflows/ci.yml/badge.svg)](https://github.com/sibillo-ai/sibillo/actions/workflows/ci.yml)
+[![License: AGPL v3+](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
+
+[Quick start](#quick-start) · [Documentation](docs/README.md) · [Security](#security) · [Roadmap](ROADMAP.md)
+
+</div>
+
+<img src="docs/images/hero-dark.png" alt="Sibillo in the browser: a conversation where the assistant analysed a year of electricity bills from an attached file, ran its analysis in the sandbox and made a chart, which is open in the files panel beside the chat. The household's other chats sit in Home and School folders on the left.">
+
+## What it does
+
+- 👨‍👩‍👧 **One server, the whole household.** Everyone has their own chats,
+  memory, files and budget, kept apart by the database itself.
+- 🧰 **Gets things done.** Searches the web, reads pages, runs code, installs
+  software, and makes documents, PDFs and charts.
+- 📦 **A sandbox for every conversation.** Isolated by gVisor, with no
+  secrets inside, no way into your home network, and the internet only when
+  you allow it.
+- 🛡️ **Hard to turn against you.** It keeps track of what each chat has read,
+  and asks you before anything could leave.
+- ⏰ **Works while you sleep.** Tasks on a schedule, a webhook or an event:
+  a press review every morning, a word when something happens.
+- 🔌 **Connected on your terms.** Home Assistant, GitHub and any MCP service,
+  and your own Linux machines, with approvals you control.
+- 🧠 **Your models.** Ollama, llama.cpp, vLLM, LM Studio or OpenRouter, local
+  and remote side by side.
+- 🎙️ **Talk to it.** Dictate, listen to answers, or go hands-free in the car.
+- 🌍 **Anywhere.** Any browser, on the phone or the computer, in 53
+  languages.
+- 🔒 **Nothing phones home.** No telemetry and no update checks: see
+  [what leaves your server](#what-leaves-your-server). Encrypted backups
+  every night.
+
+## Quick start
+
+On a Linux server, x86_64 or arm64, with Docker Engine running as root and a
+recent Compose plugin, in an empty directory:
+
+```bash
+mkdir sibillo && cd sibillo
+
+# Generate the Docker Compose file, and a .env with fresh random secrets
+docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/config" ghcr.io/sibillo-ai/server:alpha sibillo_server init --output /config/.env
+
+# Download the images and start Sibillo
+docker compose up --detach --wait
+
+# Name your household and create its first administrator
+docker compose run --rm setup
+```
+
+Open `http://127.0.0.1:8080/`, sign in, and in **Settings**, then **Models**,
+add a connection: your own Ollama or other OpenAI-compatible server, or an
+OpenRouter API key, and choose the default model. That's it.
+
+Keep `.env` private: it is never overwritten, and there are no default
+passwords anywhere. To use Sibillo from your phone, put it behind your HTTPS
+reverse proxy: see [Reach it from other devices](docs/how-to/reach-it-from-other-devices.md).
+
+<details>
+<summary><b>Requirements</b></summary>
+
+- Docker Engine running as root, not rootless, with a recent Compose plugin
+  (2.40 is the one tested).
+- Privileged containers allowed, cgroup v2 and loop devices, as every common
+  distribution provides: the sandboxes run in a Docker of their own inside
+  one privileged container, and each workspace is a disk of its own.
+- About 8 GB of disk. No hardware virtualization, and nothing else installed
+  on the host: gVisor comes inside Sibillo's images.
+
+</details>
+
+<details>
+<summary><b>Verify the images</b></summary>
+
+Each image is signed by the project's release workflow, and `cosign verify`,
+from cosign 3 or later, checks it (cosign 2 reads an older form of
+signatures, and finds none):
+
+```bash
+cosign verify ghcr.io/sibillo-ai/server:alpha \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github\.com/sibillo-ai/sibillo/\.github/workflows/release\.yml@refs/tags/v'
+```
+
+Set `SIBILLO_VERSION` in `.env`, such as `SIBILLO_VERSION=0.1.0-alpha.1`, to
+stay on one version.
+
+</details>
+
+<details>
+<summary><b>Update</b></summary>
+
+Sibillo never checks for new versions by itself; **Settings**, then
+**Updates**, reminds the administrator. Make a backup first, then, in the
+installation's directory:
+
+```bash
+docker compose pull
+docker compose up --detach --wait
+```
+
+The database is migrated before Sibillo starts. When a release needs a new
+Compose file, `migrate` stops before it changes anything and says so:
+`docker compose run --rm init` writes the new file, keeping `.env`; then run
+`up` again. Read the [release notes](https://github.com/sibillo-ai/sibillo/releases)
+before updating, and see [Updates, backups and logs](docs/how-to/maintenance.md).
+
+</details>
+
+<details>
+<summary><b>Back up and restore</b></summary>
+
+Every night at 03:00 UTC, Sibillo backs up everything into
+`deploy/backups/`, as one encrypted archive with the database, the secret key
+and every workspace, and keeps the newest 14. To make one now:
+
+```bash
+docker compose exec backup python -m sibillo_server backup
+```
+
+**Keep a copy of `SIBILLO_BACKUP_KEY`, from `.env`, away from the server**:
+without it, no archive can be restored. Copy the archives elsewhere too, for
+example with restic: `restic -r sftp:nas:/backups/sibillo backup deploy/backups`.
+
+To restore into a fresh installation of the same version: install with
+`init` and `up` but without `setup`, put your saved key in the new `.env`
+and the archive in `deploy/backups/`, then:
+
+```bash
+docker compose run --rm restore /backups/sibillo-20261106T030000Z.tar.age
+docker compose up --detach --wait
+```
+
+</details>
+
+<details>
+<summary><b>Run from a checkout</b></summary>
+
+To work on Sibillo, build the images instead of downloading them:
+
+```bash
+git clone https://github.com/sibillo-ai/sibillo.git
+cd sibillo/deploy
+echo COMPOSE_FILE=compose.yaml:compose.build.yaml >> .env
+docker compose run --rm --no-deps init
+docker compose up --detach --build --wait
+docker compose run --rm setup
+```
+
+A checkout updates with `git pull` and
+`docker compose up --detach --build --wait`.
+
+</details>
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.svg">
+  <img src="docs/images/architecture-light.svg" alt="Every member of the household reaches Sibillo on your server over HTTPS. Sibillo talks to the models you choose and to approved services, and runs code in a gVisor sandbox per conversation; a network guard lets sandboxes reach the internet only when you allow it, and your home network never.">
+</picture>
+
+## What leaves your server
+
+Sibillo sends nothing to its project: no telemetry, no crash reports, no
+update checks. The server connects only to what you chose, and tests check
+that it reaches nothing else:
+
+- 🧠 **The models you connect.** A remote provider receives what its model
+  is sent; models on your own network keep everything at home.
+- 🔎 **Search engines, through your own SearXNG.** They see your server's
+  address and the query, never who asked.
+- 🔌 **The services you add**, such as Home Assistant or GitHub, and their
+  sign-in pages.
+- 🔔 **Your browser's push service** (Google, Mozilla, Apple or Microsoft),
+  for notifications that say only that something happened.
+- 🪪 **Your identity provider**, if you set one up.
+
+A chat's sandbox has no network at all until you allow internet access.
+Then it reaches the internet, for web pages and packages, but never your
+home network, and resolves names only through one public resolver, Quad9
+by default. The web app loads nothing from other sites: no CDN, no web
+fonts, no analytics.
+
+## Security
+
+Sibillo is built to hold a family's private data and to run code a model
+wrote after reading the internet. Every user's data is scoped by Postgres
+row-level security; every conversation runs in its own gVisor sandbox,
+behind a firewall it cannot touch; credentials never enter a sandbox; and
+whatever came from elsewhere is tracked, so that you are asked before it
+could send anything out. Images are signed. The details are in the
+[threat model](specs/threat-model.md).
+Please report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
+
+## Documentation
+
+| Guide | What it covers |
+|---|---|
+| [Models and voice](docs/how-to/models-and-voice.md) | Ollama, other servers and OpenRouter; transcription and speech |
+| [Reach it from other devices](docs/how-to/reach-it-from-other-devices.md) | Reverse proxy, HTTPS and large uploads |
+| [Household accounts](docs/how-to/household-accounts.md) | Members, passwords, budgets, passkeys, your identity provider |
+| [Using Sibillo](docs/how-to/everyday-use.md) | Internet access, files, memory, skills, search, notifications |
+| [MCP servers](docs/how-to/mcp-servers.md) | Your mail, calendar, Home Assistant and other services |
+| [Tasks](docs/how-to/tasks.md) | Schedules, webhooks, events and grants |
+| [Your own machines](docs/how-to/your-own-machines.md) | The device service for Linux |
+| [Updates, backups and logs](docs/how-to/maintenance.md) | Keeping an installation healthy |
+
+## How it is built
+
+Sibillo is written by AI agents under strict human direction, in the open.
+Specs are the source of truth: every behavior is a requirement with an ID,
+every requirement is traced to its tests, and CI enforces the rules. See
+[AGENTS.md](AGENTS.md) and the [specs](specs/).
+
+## The name
+
+In the folklore of central Italy, the *mazzamurello* is a small household
+spirit: it lives in the house, knows everything that happens there, and
+quietly helps the family. Sibillo is a mazzamurello, and the sprite in the
+app is its portrait.
+
+## Contributing
+
+Contributions are welcome, and they start from the specs: read
+[CONTRIBUTING.md](CONTRIBUTING.md) first. Every commit needs a
+[DCO](https://developercertificate.org/) sign-off (`git commit -s`). See
+also the [Code of Conduct](CODE_OF_CONDUCT.md) and
+[GOVERNANCE.md](GOVERNANCE.md).
+
+## License
+
+The server is free software under the
+[GNU AGPL v3.0 or later](LICENSE); specifications and documentation are
+under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [`REUSE.toml`](REUSE.toml)
+and [ADR-0002](specs/adr/0002-licensing-agpl-dco-reuse.md).

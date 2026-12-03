@@ -1,19 +1,13 @@
 <div align="center">
-  <img src="assets/icon.png" width="144" height="144" alt="Monoloth" />
-<div id="toc">
-  <ul style="list-style: none">
-    <summary>
-      <h1>Monoloth</h1>
-    </summary>
-  </ul>
-</div>
+  <img src="assets/banner.png" alt="Monoloth" width="60%" />
+  <br />
 
-  <p><strong>Agent-agnostic desktop shell for CLI coding tools</strong></p>
+  <p><strong>An Agentic Development Environment (ADE) for CLI coding agents</strong></p>
 
-  <p>Run OpenCode, Claude Code, and other CLI agents in a real desktop window instead of a bare terminal.</p>
+  <p>Your agent CLIs, terminals, files, git, and split panes in one window.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-2.3.0-blue" alt="version" />
+    <img src="https://img.shields.io/badge/version-3.0.1-blue" alt="version" />
     <img src="https://img.shields.io/badge/license-MIT-green" alt="license" />
     <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="platform" />
     <img src="https://img.shields.io/badge/rust-1.77.2-orange" alt="rust" />
@@ -21,13 +15,17 @@
   </p>
 </div>
 
-[![Monoloth Main Window](assets/screenshots/main-app-08172026.png)](https://github.com/noahain/Monoloth/releases/latest)
+[![Monoloth Main Window](assets/screenshots/main-app-120326.png)](https://github.com/noahain/Monoloth/releases/latest)
 
 ---
 
-Monoloth wraps CLI coding agents (like OpenCode and Claude Code) in a native desktop shell on Windows, macOS, and Linux. Choose a project directory to start a session with integrated terminal emulation, multi-tab workspaces, and session history tracking.
+Monoloth is an Agentic Development Environment for CLI coding agents on Windows, macOS, and Linux. Open a project, run Claude Code, Codex, OpenCode, or Cursor in its own tab, and keep the files, git state, terminals, and layout around it.
 
-We built the backend with Tauri 2 and Rust, and the frontend with vanilla JavaScript. The project does not use a bundler, a `package.json` file, or a Node.js build process.
+We built the backend with Tauri 2 and Rust, and the frontend with TypeScript on Vite. `npm run build` typechecks and bundles it into `frontend/dist`.
+
+### What Monoloth owns
+
+Monoloth gives the agent a place to work. It owns workspaces, tabs, splits, terminals, files, git, the sidebar, themes, and shortcuts. Claude Code, Codex, OpenCode, and Cursor keep their own models, permissions, MCP servers, and prompts. Monoloth does not rebuild those controls.
 
 ### Download
 
@@ -52,68 +50,60 @@ The app updates itself after that: it checks the release feed, verifies the mini
 
 ### Build & Run
 
-Ensure you have the Rust toolchain installed, then compile the application.
+Install the Rust toolchain and Node.js 24, then:
 
 ```bash
 # Clone the repository
 git clone https://github.com/noahain/Monoloth.git
 cd Monoloth
 
-# Verify the setup
-cd src-tauri
-cargo check
+# Install the frontend toolchain
+npm install
 
-# Run in development mode
-cargo tauri dev
+# Typecheck, test, and bundle
+npm run typecheck
+npm run test
+npm run test:legacy
+npm run build
+
+# Run in development mode (Vite on :1420, then the Tauri window)
+npm run tauri dev
 
 # Build the release executable
-cargo tauri build
+npm run tauri build
 ```
 
-The system serves frontend assets directly from the `frontend/` directory, requiring no package manager.
+`npm run test:legacy` must run from the repo root. Rust checks and tests are still available from `src-tauri/` (`cargo check`, `cargo test`).
+
+### Usage
+
+1. Open a project folder from the workspace chip at the top of the sidebar.
+2. Click `+` in a tab strip and choose Terminal or Agent.
+3. Drag a tab onto a pane edge to split, or right-click any surface for its menu.
+4. Press `Ctrl+P` for the command palette and `Ctrl+J` to toggle the CMD panel.
 
 ### Features
 
-- **Multi-tab terminal** with xterm.js WebGL rendering and a resizable secondary panel
-- **Agent-agnostic launcher** — presets for OpenCode, Claude Code, Qwen, Kimi, Codex, Pi, and Gemini, or enter a custom command
-- **Command palette** (`Ctrl+P`) with fuzzy filtering, sub-palettes, and keyboard navigation
-- **Themes** — dark, light, and auto modes with 4 CTA styles and background images, gradients, colors, or GIFs
-- **Profiles** with per-user settings isolation and per-tab switching
-- **Rebindable keyboard shortcuts** with an interactive editor
-- **Session history** with configurable retention and tab-scoped tracking
-
-### Visual Gallery
-
-<div style="display: flex; justify-content: space-between; width: 100%; gap: 20px; margin-bottom: 24px;">
-  <img src="assets/screenshots/command-palette.png" alt="Command palette overlay" style="width: 48%; height: auto; border: none; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.25));" />
-  <img src="assets/screenshots/settings.png" alt="Startup configuration tab" style="width: 48%; height: auto; border: none; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.25));" />
-</div>
-
-<div style="display: flex; justify-content: space-between; width: 100%; gap: 20px;">
-  <img src="assets/screenshots/backgrounds.png" alt="Appearance settings tab" style="width: 48%; height: auto; border: none; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.25));" />
-  <img src="assets/screenshots/history.png" alt="Session logs tab" style="width: 48%; height: auto; border: none; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.25));" />
-</div>
-
-
-### Customization Presets
-
-<div style="display: flex; justify-content: space-between; width: 100%; gap: 20px;">
-  <img src="assets/screenshots/preset-minimal.png" alt="Solid dark preset" style="width: 48%; height: auto; border: none; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.25));" />
-  <img src="assets/screenshots/preset-vibrant.png" alt="Vibrant glass preset" style="width: 48%; height: auto; border: none; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.25));" />
-</div>
-
-
-
+- **Workspaces**: open several project roots, each with its own tabs, splits, active surface, and restore state; inactive workspaces can unload and remount.
+- **Agent tabs and terminals**: run Claude Code, Codex, OpenCode, Cursor, or a custom agent in its own PTY surface, with a secondary CMD panel and per-launch before/parallel/hidden commands.
+- **Split panes and drag layout**: drag a tab onto a pane edge to split, onto a sash to create a third pane, or between strips to move it; the layout survives a restart.
+- **Files and git in the sidebar**: a lazy project tree with an inline CodeMirror editor, plus git status, diffs, stage/unstage, commit, push, and history.
+- **Nine colour sets and five skins**: Graphite, Claude, Apple, Dragon, Nightfall, Fjord, Kiln, Harbor, and OLED; Solid, Transparent, Acrylic, Glass, and Aero; backgrounds, gradients, and wallpapers.
+- **Right-click menus and a command palette**: every surface has a context menu, and `Ctrl+P` searches files and actions.
+- **Rebindable shortcuts and usage history**: a filterable shortcut editor and adaptive usage charts.
 
 ### How it works
 
 Monoloth runs each terminal session in its own PTY (pseudoterminal) managed by `portable-pty`. Each PTY maps to a tab-scoped xterm.js instance with WebGL rendering. Session generation tokens prevent output from terminated sessions from writing to the wrong tab.
 
-The frontend loads as vanilla IIFE modules from `<script>` tags in `index.html`. No bundler, `package.json`, or Node build step. Modules expose one `window.Monolith*` global and communicate through those globals. One command builds and runs everything: `cargo tauri dev`.
+Every tab is a surface: a terminal, an agent PTY, a file editor, or a diff. The workspace model keeps each surface's state, tab order, split sizes, and active group, then restores them on relaunch.
+
+The v3 frontend is a TypeScript application built by Vite. `frontend/src/app.ts` is the only module entry; it wires the typed `window.monolithApi` bridge, the workspace/sidebar/settings modules, and the PTY listener. `npm run tauri dev` starts Vite and the Tauri window together.
 
 ### Prerequisites
 
 - **Rust toolchain** 1.77.2 or newer
+- **Node.js** 24 and npm (Vite/TypeScript build)
 - **Windows**: Windows 10 or newer (the installer fetches the WebView2 runtime) and [C++ Build Tools](https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation)
 - **macOS / Linux**: builds are supported; on Linux install the webkit2gtk development packages (see the dependency list in `.github/workflows/release.yml`)
 
@@ -124,6 +114,9 @@ The frontend loads as vanilla IIFE modules from `<script>` tags in `index.html`.
 
 ```
 Monoloth/
+├── package.json                # npm scripts and the Vite/Vitest toolchain
+├── vite.config.ts              # Vite root, build, and classic-asset copy
+├── tsconfig.json               # Strict TypeScript config
 ├── src-tauri/                  # Rust backend
 │   ├── src/
 │   │   ├── main.rs             # Entry point
@@ -145,28 +138,23 @@ Monoloth/
 │   ├── Cargo.toml
 │   └── tauri.conf.json
 ├── frontend/
-│   ├── index.html              # HTML structure
-│   ├── app.js                  # Central orchestration facade (MonolothApp)
-│   ├── terminal.js             # Main terminal tab manager (MonolithTerminal)
-│   ├── sidebar.js              # Sidebar and CMD panel logic
-│   ├── command-palette.js      # Command palette overlay (MonolithPalette)
-│   ├── profiles.js             # Profile management and switcher
-│   ├── file-picker.js          # Custom file browser
-│   ├── dialog.js               # Prompt and confirm dialogs
-│   ├── shortcuts.js            # Keyboard shortcut management
-│   ├── theme.js                # Theme, CTA style, and wallpaper analysis
-│   ├── tauri-bridge.js         # IPC bridge (monolithApi)
-│   ├── dom-utils.js            # DOM utilities and modal helpers
-│   ├── tooltip.js              # Custom tooltips
-│   ├── style.css               # Application stylesheet (~7000 lines)
-│   └── lib/
-│       ├── xterm.js            # Terminal emulator library
-│       ├── xterm-addon-fit.js  # Terminal fit addon
-│       ├── xterm-addon-webgl.js# WebGL renderer addon
-│       ├── terminal-view.js    # xterm factory and lifecycle
-│       ├── plugin-updater.js   # Updater plugin wrapper
-│       ├── plugin-process.js   # Process plugin wrapper
-│       └── updater-toast.js    # Update notification UI
+│   ├── index.html              # HTML shell and dialogs
+│   ├── src/                    # TypeScript application modules
+│   │   ├── app.ts              # Boot chain and keydown owner
+│   │   ├── workspace.ts        # Workspace lifecycle and session
+│   │   ├── groups.ts           # Split tree, tab strips, and drag
+│   │   ├── sidebar.ts          # Files/Git views and workspace menu
+│   │   ├── settings.ts         # Settings dialog
+│   │   ├── theme.ts            # Skins and colour sets
+│   │   ├── terminal.ts         # PTY surfaces
+│   │   ├── context-menu.ts     # Shared right-click menu system
+│   │   └── icons.ts            # Shared SVG icon helper
+│   ├── lib/                    # Vendored xterm, CodeMirror, classic scripts
+│   ├── tokens.css              # Semantic token aliases
+│   ├── colors.css              # Built-in palettes
+│   ├── components.css          # Component styles
+│   ├── shell.css               # Shell and menu styles
+│   └── skins.css               # Skin layers
 ├── assets/
 │   ├── icon.png
 │   ├── icon.ico
@@ -191,34 +179,50 @@ The application stores settings in `config.json` and saves user profiles in a `p
 | macOS | `~/Library/Application Support/Monoloth/` |
 | Linux | `~/.config/Monoloth/` |
 
-Global keys (shared across all profiles) include window state, recent directories, sidebar layout, tab bar position, and panel configuration. All other keys — theme, background, startup command, shortcuts — are per-profile overridable.
+Global keys (shared across all profiles) include window state, recent directories, sidebar layout, tab bar position, and panel configuration. Theme, background, startup command, and shortcuts are per-profile overridable.
 
 #### Key Configuration Options
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
-| `startup_command` | `opencode` | CLI agent command launched in each main terminal tab |
-| `theme_mode` | `dark` | dark, light, or auto |
-| `bg_type` | `none` | none, image, color, or gradient |
-| `cta_button_style` | `blur` | blur, glass, solid, or outline |
+| `startup_command` | `opencode` | CLI command for a new main terminal tab |
+| `theme.skin` | `solid` | solid, transparent, acrylic, glass, or aero |
+| `theme.color` | `graphite` | Built-in set id (`graphite`, `clay`, `cupertino`, `dragon`, `nightfall`, `fjord`, `kiln`, `harbor`, `espresso`) or a custom set id |
+| `bg_type` | `none` | none, desktop, image, color, or gradient |
 | `active_profile` | `Default` | Currently active settings profile |
 | `use_custom_titlebar` | `true` | Use custom titlebar instead of native decorations |
-| `persistMainTabs` | `false` | Restore terminal tabs on next launch |
 | `tabBarPosition` | `standard` | standard, titlebar, or hidden |
 | `panelShell` | (platform default) | Shell used for the CMD panel |
 | `cmdPanelOpen` | `false` | Whether the CMD panel is open on launch |
 
 #### Settings Tabs
 
-- **Startup** — agent command preset (opencode, claude, qwen, kimi, codex, pi, gemini, or custom), default directory, and secondary commands (before/parallel/hidden)
-- **Appearance** — theme mode, background type (image/color/gradient/overlay), CTA button style, opacity, custom titlebar toggle, tab bar position
-- **Keybinds** — interactive rebindable shortcut editor for all actions
-- **Profiles** — create, rename, switch, and delete configuration profiles
-- **History** — session tracking toggle, retention period (7/30/90 days), and clear history
+- **Appearance**: skins, nine built-in colour sets plus custom sets, background type, custom gradients
+- **Sidebar**: file icon style (Mono/Color/Off), saturation, folder icons, scrollbar visibility for the sidebar and file tabs
+- **Workspace**: save workspace state, cached-workspace limit, keep-loaded mode, custom command buttons
+- **Terminal**: shell, scrollback, font size, scrollbar visibility
+- **Agent**: default agent cards, custom agents, secondary commands, picker behavior
+- **Shortcuts**: filterable rebindable shortcut list
+- **History**: tracking toggle, retention, ranges, and the usage chart
+- **About**: version, update check, and the GitHub link
 
 ### Tech Stack
 
-Rust 1.77.2 • Tauri 2.11.1 • portable-pty • xterm.js • WebGL • Vanilla JavaScript • HTML5 • CSS3 • rfd • image • serde_json
+Rust 1.77.2 • Tauri 2.11.1 • portable-pty • xterm.js • WebGL • TypeScript • Vite • CodeMirror • HTML5 • CSS3 • rfd • image • serde_json
+
+### Troubleshooting
+
+**Linux (Wayland): the app exits at launch with `Gdk-Message: Error 71 (Protocol error) dispatching to Wayland display`.**
+
+The cause is an upstream WebKitGTK bug in its DMABUF renderer: it enables the Wayland explicit-sync protocol but commits without an acquire point, so compositors (KWin, Mutter, Hyprland) abort the connection ([WebKit #280210](https://bugs.webkit.org/show_bug.cgi?id=280210), [tauri-apps/tauri#10702](https://github.com/tauri-apps/tauri/issues/10702)). Monoloth sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` for its own process on Wayland sessions to avoid it, unless you have already set that variable yourself.
+
+To undo the workaround and keep WebKit's accelerated rendering path, launch with the variable set to `0`:
+
+```bash
+WEBKIT_DISABLE_DMABUF_RENDERER=0 monoloth
+```
+
+Only the exact value `0` keeps the accelerated path; any other value (including an empty one) disables it. Windows, macOS, and X11 sessions are unaffected by the workaround. Older builds that crash at launch can use the manual form: `WEBKIT_DISABLE_DMABUF_RENDERER=1 monoloth`.
 
 ### Contributing
 
@@ -231,14 +235,15 @@ Monoloth checks for updates through the Tauri updater and notifies you when one
 is available. Update artifacts are signed with a minisign key, and the app
 verifies that signature before installing.
 
-As a shell for CLI agents, Monoloth spawns terminal sessions and runs the
+As an ADE for CLI agents, Monoloth spawns terminal sessions and runs the
 command you configure, and it reads the project directory you choose. Settings
 and profiles stay local in your platform's config directory. For the full
 picture and how to report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ### Credits
 
-xterm.js, Tauri 2, portable-pty, rfd, and the image crate.
+xterm.js, CodeMirror, Devicon, Tauri 2, portable-pty, Vite, TypeScript, rfd, and the image crate.
 
 ### License
-MIT
+
+[MIT](LICENSE)

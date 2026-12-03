@@ -127,17 +127,23 @@ replay worktree whenever the attempt has a baseline, which every attempt started
 by current mint does. Regular files under `<protected>`, plus CI workflows and hook config by
 default, are restored there to their baseline bytes, and mint hashes them on disk
 to prove it. A spec that declares gates gets them even for a docs-only change. If
-the source changes while the gates run, `done` and `run-review` refuse to grade it.
+the source changes while the gates run, `done`, `run-review` and `run-reviews` refuse
+to grade it.
+
+`mint done` checks scope first: an out-of-scope file is refused before any gate or
+checker runs. Otherwise it always runs the gates again itself.
 
 **Reviews** count only when mint saw them happen: a checker mint launched
-attested the lens, or `mint exec run-review` ran the reviewer itself. A review
+attested the lens, or `mint exec run-review` ran the reviewer itself. For several
+lenses, `mint exec run-reviews` runs the gates once and the reviewers in parallel. A review
 typed in with `mint exec record-review` is stored as declared and never meets a
 required lens.
 
 **Independence** is structural. The checker must come from a different execution
 than the maker. Safety work, which the floor detects from the diff or a spec
 declares with `<risk>safety</risk>`, needs a different model vendor, and so does
-any safety review lens a spec asks for, such as `security`. A box with one vendor
+any safety review lens a spec asks for, such as `security`; a same-vendor reviewer for
+one is refused before it runs. A box with one vendor
 can finish a safety tier the floor only inferred, when a checker mint ran attests
 `vendorDiversity`; the receipt then says `vendorDiverse: false`. That waiver never
 covers a declared tier or a declared safety lens.

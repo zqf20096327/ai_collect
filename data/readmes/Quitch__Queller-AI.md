@@ -126,14 +126,14 @@ When you need to increase the challenge, but don't want to increase the difficul
 
 Comparison between vanilla difficulty and Queller difficulty:
 
-| Vanilla    | Queller       |
-| ---------- | ------------- |
-| Easy       | Casual        |
-| Normal     |               |
-| Normal+    | Bronze        |
-| Hard       | Silver        |
-| Relentless |               |
-| Absurd     | Gold/Platinum |
+| Vanilla    | Queller |
+| ---------- | ------- |
+| Easy       | Casual  |
+| Normal     |         |
+| Normal+    | Bronze  |
+| Hard       | Silver  |
+| Relentless |         |
+| Absurd     | Gold    |
 
 Suggestions based on 1v1 ranked position or challenge sought:
 
@@ -208,34 +208,6 @@ By default, Queller at Uber level will adapt its play to try and suit the system
 The spawn the AI starts in and the profile used can make a big difference, even for symmetrical 1v1s. If you find the AI too easy on a map, try a different spawn point for it. And don't use Bedlam, the AI's forces can't pathfind on this map.
 
 Be sure to follow the recommended number of players for any map.
-
-## KNOWN ISSUES
-
-### CANTFIX
-
-- Will sometimes take much longer than necessary routes to attack
-- Doesn't defend its fabbers
-- Attempts to attack with amphibious units underwater even if they don't have an underwater weapon
-- Will queue buildings on the other side of obstacles despite closer locations (pathfinding wise) being available
-- Won't send interplanetary aircraft between planets
-- Will assign fabbers to assist on a project that they could start earlier than the fabber they're assisting
-- Won't use more than one teleporter at a time
-- Won't use teleporters to move around a single planet
-- Cannot reclaim
-- Combat Fabbers can only be used to build mines or repair troops, not both, even across entirely different AI personalities
-- Legion won't build a different tier of mass extractor on a metal spot that already has a mass extractor
-- Doesn't use the Helios teleporter
-- Naval factories sometimes stop producing units
-- All AI Commanders on a team spawn and act together using shared army mode
-- Play From Here in Chronocam can cause strange AI behaviour or even break it
-- Different armies will sometimes build on the same metal spot
-- Naval factories occasionally built on land
-- Attempts to attack land targets with underwater units even if they don't have a weapon which can attack land
-- Slow to start moving troops between planets
-
-### WONTFIX
-
-- Mistakes respawning planets for asteroids and won't behave properly on them
 
 ## MODIFYING QUELLER
 

@@ -1,5 +1,5 @@
-<!-- Ultimate AI Starter Bundle v8.53.20 -->
-# Ultimate AI Starter Bundle v8.53.20
+<!-- Ultimate AI Starter Bundle v8.54.9 -->
+# Ultimate AI Starter Bundle v8.54.9
 
 <div align="center">
 
@@ -90,9 +90,10 @@ python TOOLS/field_report.py <owner-id> --title "<what failed>"   # record a for
 
 A forge that ships `uabs-companion.json` in its root registers itself: it is detected,
 launchable by name and doctored with no bundle release, and its own description wins over
-the bundle's row. An agent that hits a defect in a forge it is only using records it in
-that forge's `FIELD-REPORTS.md` and works around it; the forge's own maintainer session
-reads that file first.
+the bundle's row. An agent that hits a defect in a forge it is only using, or finds a better way than the
+forge prescribes, drops one lesson file into that forge's `lessons/` folder and carries on;
+the forge's own maintainer session reads that folder first and deletes each file once
+folded in.
 
 The base packs are `automatic when Skyrim or Forge is found` and
 `automatic when its kit is found`; a missing owner is skipped. Nothing is installed twice,
@@ -241,5 +242,5 @@ Original code and docs are [MIT](LICENSE); third-party payloads keep their own
 terms — see the [notices](BUNDLED-TOOLS/THIRD-PARTY-NOTICES.md).
 
 Starting a chat, planning a big job for another model to build, resuming after a
-break or a usage limit, or handing a project to a newer model for a full audit? Copy one of the six
+break or a usage limit, or handing a project to a newer model for a full audit? Copy one of the seven
 [short cross-provider prompts](PROMPTS/README.md) and add your task.

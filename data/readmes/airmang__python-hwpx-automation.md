@@ -208,7 +208,8 @@ JSON 결과·종료 코드·플랫폼 요구 사항: [render-pdf](https://github
 
 모델은 operation/plan만 보내고 raw XML을 직접 편집하지 않습니다. 일반 저장
 경로는 python-hwpx의 단일 `SavePipeline` 게이트를 통과해 무결성·XML·OPC/ID·
-열림안전을 검사하고, 게이트가 실패하면 아무것도 쓰지 않습니다. capability
+열림안전(한/글이 거부한다고 알려진 꼴을 파일에서 찾는 정적 검사이며, 한/글로 열어 보지는
+않습니다)을 검사하고, 게이트가 실패하면 아무것도 쓰지 않습니다. capability
 handshake는 core/automation/plugin 버전+해시 skew를 fail-closed로 차단합니다.
 보안 상세: [하드닝 가이드](https://github.com/airmang/python-hwpx-automation/blob/main/docs/hardening_guide_ko.md) · 옛 이름과의 호환
 식별자: [호환 표면](https://github.com/airmang/python-hwpx-automation/blob/main/docs/compatibility-6x.md)
@@ -245,9 +246,9 @@ handshake는 core/automation/plugin 버전+해시 skew를 fail-closed로 차단�
 
 ## 릴리스 상태
 
-<!-- release-state: unreleased-candidate -->
+<!-- release-state: release-approved -->
 > [!NOTE]
-> 아직 공개되지 않은 8.1.0 후보 (unreleased-candidate): `python-hwpx 7.0.3 → python-hwpx-automation 8.1.0 → hwpx-plugin 8.1.0` (`0b00885ed2e90541`). 이 좌표는 `src/hwpx_automation/identity.json`의 `releaseState.candidate`와 같아야 합니다(`tests/test_audit_identity_docs.py`). 도구 계약 변경은 `docs/tool-contract-delta-8.1.0.json`에 있습니다.
+> 발행이 승인된 8.1.0 후보 (release-approved; 원격 발행 대기): `python-hwpx 7.1.0 → python-hwpx-automation 8.1.0 → hwpx-plugin 8.1.0` (`4e596c1766fce332`). 이 좌표는 `src/hwpx_automation/identity.json`의 `releaseState.candidate`와 같아야 합니다(`tests/test_audit_identity_docs.py`). 도구 계약 변경은 `docs/tool-contract-delta-8.1.0.json`에 있습니다.
 > 공개 트레인: `python-hwpx 7.0.3 → python-hwpx-automation 8.0.2 → hwpx-plugin 8.0.2` (`c895883d5f4350ae`). 출력 의미 변화는 `docs/tool-contract-delta-8.0.2.json`에 있습니다.
 > [발행·설치 영수증](https://github.com/airmang/python-hwpx-automation/blob/main/docs/releases/2026-11-29-layout-preview.md)
 > 공개 좌표는 core·automation PyPI와 plugin GitHub

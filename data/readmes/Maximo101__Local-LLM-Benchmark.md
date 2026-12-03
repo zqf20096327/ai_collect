@@ -46,6 +46,8 @@ This allows you to:
 * 📊 **RTX 5070 Dashboard:** [View Live Interactive Dashboard](https://htmlpreview.github.io/?https://github.com/Maximo101/Local-LLM-Benchmark/blob/main/assets/5070_benchmark_dashboard.html)
 * 📊 **RTX 5070 Ti Dashboard:** [View Live Interactive Dashboard](https://htmlpreview.github.io/?https://github.com/Maximo101/Local-LLM-Benchmark/blob/main/assets/5070ti_benchmark_dashboard.html)
 
+* 📊 **RTX 5070 Ti Dashboard - Latest Models:** [View Live Interactive Dashboard](https://htmlpreview.github.io/?https://github.com/Maximo101/Local-LLM-Benchmark/blob/main/assets/5070ti_benchmark_dashboard-latest.html)
+
 (if you would like to share results please contact us)
 
 <a href="./assets/m1.png" target="_blank">
@@ -741,9 +743,4 @@ Any budget is a judgement call: it keeps a run's duration predictable, but a mod
 
 <img width="1256" height="809" alt="s6" src="https://github.com/user-attachments/assets/ab0b8c59-ddb5-4b09-a3c4-25e495b8db6d" />
 
-<a href="./assets/s8.png" target="_blank">
-  <img src="./assets/s8.png" alt="Benchmark Result" width="100%" />
-</a>
-
-<a href="./assets/s9.png" target="_blank">
-  <img src="./assets/s9.png" alt="Benchmark Result" width="1
+<

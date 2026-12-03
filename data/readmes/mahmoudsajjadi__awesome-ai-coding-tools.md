@@ -208,6 +208,7 @@ Use these questions to narrow down the right tool for your setup:
 ### Automated Testing, QA & Code Review
 
 - [agent-qa](https://vostride.com) — CLI and MCP agent for natural-language Web, Android and iOS testing, with persistent memory and validated self-improvement. Supports local models through OpenAI-compatible endpoints.
+- [Akii: SEO & AI Search Optimizer](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer) - Free MIT-licensed Claude Code plugin for website QA. It checks broken links, redirects, crawlability, and page metadata, and can write JSON-LD to source files.
 - [code-review-graph](https://github.com/tirth8205/code-review-graph) — Local-first code intelligence graph for MCP and CLI that builds a persistent codebase map so AI coding tools read only relevant context during reviews.
 - [CodeRabbit](https://coderabbit.ai/) — AI-driven pull request reviewer providing line-by-line feedback, sequence diagrams, and security vulnerability checks.
 - [Cover-Agent](https://github.com/Codium-ai/cover-agent) — Open-source generative testing tool that iteratively generates unit tests until target coverage is met.
@@ -219,6 +220,7 @@ Use these questions to narrow down the right tool for your setup:
 ### Autonomous Software Engineers (SWE-bench)
 
 - [OpenHands](https://github.com/All-Hands-AI/OpenHands) — Autonomous software development agent capable of writing code, browsing the web, and running dockerized execution sandboxes.
+- [Orbi](https://orbi.build/) — Self-hosted CLI orchestrator built on the Pi coding agent that picks up labeled GitHub Issues in isolated git worktrees, runs a separate review session against acceptance criteria, merges once CI passes, and publishes tagged releases. Supports local models (Ollama, vLLM, llama.cpp) and cloud providers via OpenAI-compatible APIs; dual-licensed under AGPL-3.0 or the Sustainable Use License, with a hosted cloud option.
 - [SWE-agent](https://github.com/princeton-nlp/SWE-agent) — Open-source agent developed by Princeton that resolves real GitHub issues on the SWE-bench benchmark using an Agent-Computer Interface (ACI).
 
 <!-- CATALOG_END -->

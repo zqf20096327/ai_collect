@@ -4,6 +4,7 @@
 
 ---
 
+<!-- badges-start -->
 <p align="center">
   <!-- CI -->
   <a href="https://github.com/IFCA-Advanced-Computing/frouros/actions/workflows/ci.yml">
@@ -42,6 +43,7 @@
     <img src="https://img.shields.io/badge/SoftwareX-10.1016%2Fj.softx.2024.101733-blue.svg" alt="SoftwareX">
   </a>
 </p>
+<!-- badges-end -->
 
 Frouros is a Python library for drift detection in machine learning systems that provides a combination of classical and more recent algorithms for both concept and data drift detection.
 
@@ -473,6 +475,8 @@ Frouros is actively being used by the following projects to implement drift
 detection in machine learning pipelines:
 
  * [AI4EOSC](https://ai4eosc.eu).
+ * [EOSC-ARENA](https://arena.ai4eosc.eu/).
+ * [FLUID-AI4EOSC](https://fluid.ai4eosc.eu/).
  * [iMagine](https://imagine-ai.eu).
 
 If you want your project listed here, do not hesitate to send us a pull request.
@@ -482,6 +486,8 @@ If you want your project listed here, do not hesitate to send us a pull request.
 Check out the [contribution](https://github.com/IFCA/frouros/blob/main/CONTRIBUTING.md) section.
 
 ## 💬 Citation
+
+<!-- citation-start -->
 
 If you want to cite Frouros you can use the [SoftwareX publication](https://doi.org/10.1016/j.softx.2024.101733).
 
@@ -501,10 +507,16 @@ abstract = {Frouros is an open-source Python library capable of detecting drift 
 }
 ```
 
+<!-- citation-end -->
+
 ## 📝 License
 
 Frouros is an open-source software licensed under the [BSD-3-Clause license](https://github.com/IFCA/frouros/blob/main/LICENSE).
 
 ## 🙏 Acknowledgements
 
-Frouros has received funding from the Agencia Estatal de Investigación, Unidad de Excelencia María de Maeztu, ref. MDM-2017-0765.
+<!-- acknowledgements-start -->
+
+Frouros has received funding from the Agencia Estatal de Investigación, Unidad de Excelencia María de Maeztu, ref. MDM-2017-0765. Frouros has been developed and extended within the [AI4EOSC](https://ai4eosc.eu) and [FLUID-AI4EOSC](https://fluid.ai4eosc.eu) projects. The [AI4EOSC](https://ai4eosc.eu) project has received funding from the European Union's Horizon Europe research and innovation programme under grant agreement no 101058593. The [FLUID-AI4EOSC](https://fluid.ai4eosc.eu) project has received funding from the European Union's Horizon Europe research and innovation programme under grant agreement no 101292610.
+
+<!-- acknowledgements-end -->

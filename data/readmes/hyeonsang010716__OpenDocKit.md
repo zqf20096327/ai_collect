@@ -51,8 +51,8 @@ result.warnings    # what was skipped or approximated, in plain sentences
 Most converters handle the happy path. OpenDocKit is built for the files people actually upload.
 
 - **Structure is kept.** Merged table cells, multi-column PDFs, borderless tables, nested lists, footnotes,
-  speaker notes, native charts as data tables, SmartArt as nested lists, Word / PowerPoint / Hancom equations as LaTeX,
-  links and bold / italic as Markdown.
+  speaker notes, native charts as data tables, SmartArt as nested lists, Word / PowerPoint / Hancom equations (also Equation Editor
+  3.0 and MathType objects) as LaTeX, links and bold / italic as Markdown.
 - **First-class Korean documents.** A from-scratch HWP 5.x parser, HWPX, CP949 detection, NFC normalization, and the
   form-heavy tables Korean offices produce. Most general-purpose converters cannot read these at all.
 - **Detects by content, not extension.** An HTML table saved as `.xls`, a CSV with a title block, an MHTML page named
@@ -97,8 +97,9 @@ for these, and pip would build it from source, which needs Rust and a C toolchai
 ([details](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/limitations.md#platforms)).
 
 Optional: install [LibreOffice](https://www.libreoffice.org/) (`brew install --cask libreoffice`, `apt install libreoffice`,
-`winget install TheDocumentFoundation.LibreOffice`) to read legacy `.doc` and `.ppt` files. Every other format is read by
-OpenDocKit itself.
+`winget install TheDocumentFoundation.LibreOffice`) to read legacy `.doc` and `.ppt` files with their pictures and
+formatting. Every other format, the text, tables, headings and notes of a `.doc`, and the text, titles, tables and speaker
+notes of a `.ppt` are read by OpenDocKit itself.
 
 ## Quick start
 
@@ -114,8 +115,8 @@ print(result.text)
 print(result.char_count, result.exceeded)        # size of the output, and whether the limit stopped it
 ```
 
-`convert` is synchronous, offline and deterministic (the one exception: `.doc` and `.ppt` start a local LibreOffice
-process). Pictures are collected in `result.images` and the text keeps an
+`convert` is synchronous, offline and deterministic (the one exception: with LibreOffice installed, `.doc` and `.ppt`
+start a local LibreOffice process). Pictures are collected in `result.images` and the text keeps an
 `[Image]` placeholder where each one was.
 
 ### Describe images with a vision model
@@ -275,13 +276,14 @@ key. Each file is converted offline in a worker process with memory and time lim
 | ODT · ODS · ODP | document / sheet / slide | read directly from the package: headings, lists, merged cells, charts, formulas → LaTeX, speaker notes |
 | RTF | document | built-in parser: legacy code pages (CP949), tables with merged cells, lists, footnotes, pictures |
 | EPUB | document | chapters in reading order, pictures stored in the book, metadata |
-| DOC · PPT | document / slide | converted through LibreOffice when it is installed, then read like DOCX / PPTX |
+| DOC · PPT | document / slide | converted through LibreOffice when it is installed, then read like DOCX / PPTX; without it, a `.doc` is read in Python (text, tables, headings, notes) |
 | HTML · MHTML | document | tables with rowspan/colspan, layout tables unwrapped, MathML → LaTeX, hidden elements removed |
 | Email (`.eml`, mbox) | document | headers, HTML or plain body, forwarded messages, calendar invites |
 | TXT · Markdown | document | encoding detection (UTF-8, CP949, UTF-16, Windows-1252) |
 | Images | document / page | JPEG, PNG, WebP, GIF, BMP, TIFF, AVIF, and HEIC with the `heic` extra — described by a vision model |
 
-Legacy `.doc` and `.ppt` need LibreOffice installed; everything else is read by OpenDocKit itself. The full list of
+The pictures and formatting of legacy `.doc` and `.ppt` files need LibreOffice installed; everything else is read by
+OpenDocKit itself. The full list of
 what each format restores is in [docs/formats.md](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/formats.md); the honest list of what it cannot do is in
 [docs/limitations.md](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/limitations.md).
 
@@ -332,7 +334,7 @@ reads none of one format or falls under 0.95 in one.
   its [own regression set](https://github.com/chrisryugj/kordoc/blob/main/docs/benchmarks.md); OpenDocKit writes its rules on 100 of them and only runs the other 100. Tables
   are OpenDocKit's weakest PDF score (0.803, against 0.981). It has no OCR: scans and images need a vision model you
   plug in (OpenAI, Claude or Gemini). Kreuzberg is much faster, Unstructured scores 0.996 on DOCX and ODT where OpenDocKit scores 0.992, and
-  legacy `.doc` / `.ppt` go through LibreOffice.
+  the pictures of legacy `.doc` and `.ppt` files need LibreOffice.
 
 <p align="center">
   <img alt="Structure checks passed: OpenDocKit 49 of 49, Docling 37, MarkItDown 31, Kreuzberg 29, kordoc 22, Unstructured 12"

@@ -1,137 +1,174 @@
-# Gingiris Skills — AI Agent Workflows for Growth Teams
+![Gingiris Skills — Make your next move.](docs/assets/gingiris-skills-en.png)
 
-Installable workflows for founders and operators working on content, customer research, SEO/GEO, launches and community. Start with one concrete task: provide your product context and evidence, then receive a draft, research report or decision plan you can review.
+# Gingiris Skills
 
-面向创始人与增长运营团队的 Agent Skills：围绕内容、用户研究、SEO/GEO、发布与社区任务，交付可审阅的草稿、研究和行动方案。
+### Turn product questions into research, content and growth decisions.
 
-## Start with one task / 从一个任务开始
+An open-source library for founders and growth teams working with AI agents. Bring your product context and source material; use a focused workflow to produce a competitor brief, an article, a launch plan or a reviewable experiment.
 
-Requires Node.js/npm for this installation route and an agent host that supports Skills. Choose the target agent in the installer.
+[中文](README.zh-CN.md) · [Examples](#see-the-work) · [Quick start](#quick-start) · [Full catalog](docs/CATALOG.md) · [Website](https://tools.gingiris.com/skills/)
+
+[![MIT license](https://img.shields.io/badge/license-MIT-4e7550)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/Gingiris-1031/gingiris-skills?style=flat)](https://github.com/Gingiris-1031/gingiris-skills/stargazers)
+
+
+If this skill helps you, [give Gingiris Skills a star on GitHub](https://github.com/Gingiris-1031/gingiris-skills). Feedback and real use cases are welcome in Issues.
+
+[Explore all skills](https://tools.gingiris.com/skills/) · [Gingiris](https://gingiris.com)
+
+
+## See the work
+
+The examples below use fictional briefs so you can inspect the output without exposing client material. They show the intended deliverable and editorial reasoning, not measured customer outcomes.
+
+### From interviews to a Xiaohongshu note
+
+**Input:** Five user interviews, three people unable to find export, a label change and no post-change data.
+
+**Output:** Three Chinese titles, a complete note, a five-card plan and a clearly defined next observation. The story explains what changed without inventing a conversion improvement.
+
+> 给每条发现分三栏：观察到了什么、做了什么、接下来怎么判断。
+
+[Read the complete Chinese draft and card plan](skills/xiaohongshu-founder-ip/examples/worked-example.zh-CN.md) · [Install the workflow](skills/xiaohongshu-founder-ip/README.md)
+
+### From a buyer question to a blog and LinkedIn post
+
+**Input:** A voice-agent buyer asks what happens when a call needs a human.
+
+**Output:** A search-intent hypothesis, an article angle, a substantial blog excerpt, a native LinkedIn draft and a visual brief. The plan separates answering a call from owning the next action.
+
+> Start with one common call type. Write down what the caller needs, what information the system must collect and who is responsible if it cannot finish.
+
+[Inspect the brief and both drafts](skills/gr-ai-content-ops/examples/worked-example.md) · [Install the workflow](skills/gr-ai-content-ops/README.md)
+
+### From competitor content to one test
+
+**Input:** A team sees a competitor's tutorials and customer logos and needs to choose its next content investment.
+
+**Output:** An evidence table that separates dated observations from unsupported conclusions, followed by a runnable-guide experiment with a defined success signal.
+
+[Inspect the evidence-to-action example](skills/competitor-research-playbook/examples/worked-example.md) · [Install the workflow](skills/competitor-research-playbook/README.md)
+
+## Quick start
+
+Requires Node.js/npm and an agent that supports Skills. Install the workflow for the task you have; choose your actual agent in the installer.
 
 ```bash
-npx skills@1.7.4 add Gingiris-1031/gingiris-skills --skill gr
+npx -y skills add Gingiris-1031/gingiris-skills --skill gr-ai-content-ops
 ```
+
+Give it a specific brief:
 
 ```text
-Use gr. We have an early-stage SaaS and trial signups, but users do not finish setup.
-Choose the next workflow and explain what evidence we need before proposing a campaign.
+Use gr-ai-content-ops. Read our product brief, demo notes and support questions.
+Our buyer is evaluating an AI reception pilot and asks who owns a callback.
+We have six content hours this week. Write one useful blog draft and a native
+LinkedIn version. Show the page intent, product claims needing verification,
+and the visual we would need before publication.
 ```
 
-Already know the task? Install one specialist instead:
+For another task, replace the skill name. If the task itself is unclear, install `gr` and describe the current bottleneck. For a reusable starting brief, use [the project brief template](templates/growth-project-brief.md).
+
+## Choose a workflow
+
+| Workflow | What it helps you do |
+|---|---|
+| [Growth Workflow Router](skills/gr/README.md) | Choose one specialist for a concrete growth problem instead of loading an entire playbook collection. |
+| [Competitor Research Playbook](skills/competitor-research-playbook/README.md) | Study comparable competitors by buyer, stage and business model, then turn dated evidence into one bounded experiment. |
+| [User Interview Execution](skills/gr-user-interview/README.md) | Turn interview observations into testable requirements, priorities and a follow-up check. |
+| [AI Content Operations](skills/gr-ai-content-ops/README.md) | Turn audience questions and product evidence into researched topics, complete drafts and a feasible content calendar. |
+| [Xiaohongshu Founder Content](skills/xiaohongshu-founder-ip/README.md) | Turn firsthand experience into Chinese RED notes, card specifications and a sustainable publishing plan. |
+| [Content Repurposing](skills/gr-social-distill/README.md) | Adapt one supplied article into channel-native social drafts while preserving authorship, evidence and voice. |
+| [SEO & AI Search Strategy](skills/gingiris-seo-geo/README.md) | Map buyer questions to useful pages and a measurable SEO/GEO improvement plan. |
+| [Product Launch Strategy](skills/gingiris-launch/README.md) | Choose a launch path that fits the buyer, then organize preparation, delivery and activation follow-up. |
+| [Open-Source Growth Strategy](skills/gingiris-opensource/README.md) | Choose a launch and adoption strategy from repository readiness, user tasks and team capacity. |
+| [B2B Growth and First-Sale Diagnosis](skills/gr-b2b-growth/README.md) | Diagnose buyer, pricing, delivery and activation constraints before choosing a product-led or sales-led motion. |
+| [Community Ambassador Programs](skills/community-ambassador-playbook/README.md) | Design a contributor program with distinct volunteer, paid-creator and code-contributor roles. |
+| [GitHub README Writing](skills/gr-readme/README.md) | Rewrite a repository introduction around a clear use case, a runnable first step and a verifiable expected result. |
+
+[Full catalog: 66 packages grouped by task →](docs/CATALOG.md)
+
+The catalog includes compatibility names and specialized variants. Package count is not a count of independent methods.
+
+## Why use a workflow instead of starting from scratch?
+
+The hard part of a growth assignment is often choosing what to investigate, what evidence is sufficient and what to deliver. A reusable skill keeps those choices explicit, so a new conversation does not have to reconstruct the method.
+
+| Part of the work | What the library provides | What your project supplies |
+|---|---|---|
+| Research | A bounded question, source checks and an evidence-to-action structure | Product stage, relevant competitors and access to sources |
+| Content | Reader payoff, positioning, drafting and channel adaptation | Original material, product facts and voice examples |
+| Launch | Readiness checks, task ownership and follow-up | A working demo, target user and available team |
+| Measurement | Metric definitions, comparison windows and decision criteria | Authorized data, a baseline and business context |
+
+The method is reusable; the answer should depend on the project. Skills do not supply missing customer evidence, a working integration or an automatic publishing connection.
+
+## Workflows that fit together
+
+```mermaid
+flowchart LR
+    A[Buyer and competitor research] --> B[Positioning and decision]
+    B --> C[Source content and examples]
+    C --> D[Channel adaptation]
+    D --> E[Delivery and outcome review]
+```
+
+**Research a competitor's early content:** use `competitor-research-playbook` to choose a relevant stage and investigate original sources. Carry the useful finding into `gr-ai-content-ops`; use `gr-social-distill` only once there is a source article worth adapting.
+
+**Turn user feedback into a product task:** use `gr-user-interview` to separate observations from requests, then `gr-product-dev-ops` to define ownership and acceptance. Keep the evidence with the task.
+
+**Prepare an open-source launch:** use `gingiris-opensource` to check readiness, `gr-readme` to explain first use and `gr-oss-marketing` to organize a demonstrated scenario for distribution.
+
+[More usage paths and expected handoffs](docs/USAGE.md)
+
+## Bring enough context to get a useful answer
+
+Start with the decision, the audience, the product's current capabilities and the material you can share. Add a time or budget constraint if it changes the plan. If you have an existing brief, pass that file instead of filling another form.
+
+The [project brief template](templates/growth-project-brief.md) helps when context is scattered. It is optional: tell the agent which file to read; do not assume every host discovers it automatically. Missing facts should become questions or marked assumptions, not invented results.
+
+## What is installed?
+
+The repository contains **66 packages**, including compatibility names and specialized variants. Each has English and Chinese usage guides; task instructions may be Chinese, English or both.
+
+```text
+skills/<name>/
+├── SKILL.md              Agent instructions and workflow
+├── README.md             English guide
+├── README.zh-CN.md       中文指南
+├── references/           Methods and supporting material, when included
+├── examples/             Worked outputs, when included
+└── scripts/              Helpers in packages that need executable tooling
+```
+
+The CLI installs selected skill packages. To use root-level templates and documentation locally, clone the repository or download the specific file. Not every package contains scripts or rendered assets. See the package guide for prerequisites and limits.
+
+If discovery fails, check your target agent and install scope, then start a fresh session. Manual Markdown use is possible in a text-capable assistant, but automatic skill selection and tool access depend on the host.
+
+## Explore and contribute
+
+| Resource | Use it for |
+|---|---|
+| [Complete catalog](docs/CATALOG.md) | Compare all packages by task |
+| [Usage paths](docs/USAGE.md) | See which workflow to use first and what to hand off |
+| [Project brief](templates/growth-project-brief.md) | Assemble the context needed for a real assignment |
+| [Skill source](skills/) | Inspect instructions, references and available helpers |
+| [Hugging Face mirror](https://huggingface.co/datasets/Gingiris/gingiris-skills) | Browse the mirrored packages |
+
+Open an [issue](https://github.com/Gingiris-1031/gingiris-skills/issues) with the skill, your brief, the observed output and the part that needs improvement. Small corrections, better examples and clearer translations are useful contributions. Remove private client material before sharing.
+
+## Support
+
+Maintained by **Iris Wei / Gingiris**. Explore [growth tools and consulting](https://tools.gingiris.com/), or contact **staywildgrow** on WeChat for the community and separate paid resource pack. These services are optional; the skills are open source.
+
+If a workflow is useful, star the repository or share the relevant example so another team can find it.
+
+[MIT license](LICENSE)
+
+## Browse and try without installing
 
 ```bash
-npx skills@1.7.4 add Gingiris-1031/gingiris-skills --skill gr-ai-content-ops
+npx -y skills add Gingiris-1031/gingiris-skills -l
+npx -y skills use Gingiris-1031/gingiris-skills@xiaohongshu-founder-ip
 ```
 
-Ask the agent to use the selected Skill and supply the inputs in its README. If it cannot find the Skill, check the selected agent and install scope, then start a fresh session. Installation does not connect analytics or publish content.
-
-## Choose by the result you need / 按交付目标选择
-
-| Task / 任务 | Skill | Result / 交付 |
-|---|---|---|
-| 增长任务路由 | [gr](skills/gr/README.md) | Route and rationale; minimal missing inputs; one specialist handoff |
-| AI 内容运营 | [gr-ai-content-ops](skills/gr-ai-content-ops/README.md) | Audience and angle brief; SEO/GEO page intent; full drafts; visual briefs; calendar and review ledger |
-| 文章转社媒草稿 | [gr-social-distill](skills/gr-social-distill/README.md) | Requested platform drafts; source links; adaptation notes; optional carousel or image brief |
-| 个人与品牌文风校准 | [gr-brand-voice-calibration](skills/gr-brand-voice-calibration/README.md) | Source index; contextual voice rules; counterexamples; test draft; unresolved preferences |
-| 微信公众号内容工作流 | [gr-wechat-editorial](skills/gr-wechat-editorial/README.md) | Article Markdown and HTML; source map; review notes; asset checklist; draft receipt when access is available |
-| OPC 服务与试单验证 | [gr-opc-service-validation](skills/gr-opc-service-validation/README.md) | Offer definition; client-fit checklist; pilot card; capacity and pricing assumptions; continue/change/stop decision |
-| 竞品研究与决策 | [competitor-research-playbook](skills/competitor-research-playbook/README.md) | Benchmark rationale; historical timeline; evidence register; counterevidence; action card |
-| 竞品分析执行入口 | [gr-competitor](skills/gr-competitor/README.md) | Scope and selection rationale; dated sources; unknowns and counterevidence; experiment handoff |
-| 用户访谈与需求验收 | [gr-user-interview](skills/gr-user-interview/README.md) | Screening and interview plan; evidence synthesis; requirement and acceptance card; follow-up plan |
-| 用户研究与冷启动运营 | [gingiris-user-interview](skills/gingiris-user-interview/README.md) | Research plan; task-based Beta design; adoption barriers; cohort follow-up and cold-start decision card |
-| UGC 创作者与素材实验 | [gingiris-ugc-matrix](skills/gingiris-ugc-matrix/README.md) | Goal card; creator criteria; brief and acceptance rules; asset ledger; attribution and settlement plan |
-| X 与社媒账号运营 | [gingiris-twitter-agent-ops](skills/gingiris-twitter-agent-ops/README.md) | Reviewed draft; media readiness checklist; publication receipt when authorized; measurement and recovery notes |
-| GitHub README 写作 | [gr-readme](skills/gr-readme/README.md) | Positioning sentence; rewritten README; quick-start and expected output; review checklist |
-| 外链研究与合作准备 | [gr-backlinks](skills/gr-backlinks/README.md) | Opportunity shortlist; relevance checks; pitch drafts; submission ledger; measurement plan |
-| 开源增长渠道归因 | [oss-growth-attribution](skills/oss-growth-attribution/README.md) | Stage timeline; original content links; evidence grades; modeled ranges; next-stage research and measurement plan |
-| 开发者与用户社区运营 | [community-building-playbook](skills/community-building-playbook/README.md) | Readiness review; platform and onboarding plan; event brief; content rhythm; community health measures |
-
-## How the workflows connect
-
-Research a buyer or competitor → decide what the audience needs → produce a useful source asset → adapt it to selected channels → review delivery and outcomes. Use only the steps relevant to your request.
-
-- **Content planning vs repurposing:** `gr-ai-content-ops` chooses topics and operating scope; `gr-social-distill` adapts a supplied article.
-- **Voice vs facts:** `gr-brand-voice-calibration` learns expression from originals; it does not supply factual claims.
-- **Research vs execution:** competitor and attribution reports support decisions; they do not automatically contact users or launch campaigns.
-- **Playbook vs compact entry:** some packages share a method or serve as compatibility names. The count below is packages, not independent strategies.
-
-## What is in this repository?
-
-Each package contains a `SKILL.md` instruction file, with references, templates or scripts where available. The human-readable README explains when to use it, what to provide and what to expect. These are workflows for an agent, not trained models or a hosted automation service.
-
-核心说明支持中英使用；部分历史包另有日语、韩语参考，具体以各包文件为准。不会把部分翻译说成全库完整四语覆盖。
-
-## Complete package index
-
-**65 source packages**, checked 2026-11-17. Related and compatibility entries are retained; use the task table above to choose a starting point.
-
-[agent-workflow-playbook](skills/agent-workflow-playbook/README.md) | [ai-launch-playbook](skills/ai-launch-playbook/README.md) | [ai-product-launch](skills/ai-product-launch/README.md) | [aso-playbook](skills/aso-playbook/README.md) | [b2b-marketing-playbook](skills/b2b-marketing-playbook/README.md) | [community-ambassador-playbook](skills/community-ambassador-playbook/README.md) | [community-building-playbook](skills/community-building-playbook/README.md) | [competitor-research-playbook](skills/competitor-research-playbook/README.md) | [developer-marketing-playbook](skills/developer-marketing-playbook/README.md) | [devrel-playbook](skills/devrel-playbook/README.md) | [gingiris-aso-growth](skills/gingiris-aso-growth/README.md) | [gingiris-b2b-growth](skills/gingiris-b2b-growth/README.md) | [gingiris-github-star-growth](skills/gingiris-github-star-growth/README.md) | [gingiris-go-global](skills/gingiris-go-global/README.md) | [gingiris-growth-finder](skills/gingiris-growth-finder/README.md) | [gingiris-kol-outreach](skills/gingiris-kol-outreach/README.md) | [gingiris-launch](skills/gingiris-launch/README.md) | [gingiris-opensource](skills/gingiris-opensource/README.md) | [gingiris-seo-geo](skills/gingiris-seo-geo/README.md) | [gingiris-seo-geo-agent](skills/gingiris-seo-geo-agent/README.md) | [gingiris-twitter-agent-ops](skills/gingiris-twitter-agent-ops/README.md) | [gingiris-ugc-matrix](skills/gingiris-ugc-matrix/README.md) | [gingiris-user-interview](skills/gingiris-user-interview/README.md) | [github-stars-playbook](skills/github-stars-playbook/README.md) | [go-to-market-playbook](skills/go-to-market-playbook/README.md) | [gr](skills/gr/README.md) | [gr-ai-content-ops](skills/gr-ai-content-ops/README.md) | [gr-aso](skills/gr-aso/README.md) | [gr-b2b-growth](skills/gr-b2b-growth/README.md) | [gr-backlinks](skills/gr-backlinks/README.md) | [gr-blog-post](skills/gr-blog-post/README.md) | [gr-brand-voice-calibration](skills/gr-brand-voice-calibration/README.md) | [gr-community-ambassador](skills/gr-community-ambassador/README.md) | [gr-competitor](skills/gr-competitor/README.md) | [gr-competitor-research](skills/gr-competitor-research/README.md) | [gr-core](skills/gr-core/README.md) | [gr-geo-cite](skills/gr-geo-cite/README.md) | [gr-opc-service-validation](skills/gr-opc-service-validation/README.md) | [gr-oss-marketing](skills/gr-oss-marketing/README.md) | [gr-ph-launch](skills/gr-ph-launch/README.md) | [gr-product-dev-ops](skills/gr-product-dev-ops/README.md) | [gr-readme](skills/gr-readme/README.md) | [gr-seo-geo-agent](skills/gr-seo-geo-agent/README.md) | [gr-seo-patrol](skills/gr-seo-patrol/README.md) | [gr-social-distill](skills/gr-social-distill/README.md) | [gr-user-interview](skills/gr-user-interview/README.md) | [gr-wechat-editorial](skills/gr-wechat-editorial/README.md) | [growth-hacking-playbook](skills/growth-hacking-playbook/README.md) | [hardware-saas-gtm](skills/hardware-saas-gtm/README.md) | [kol-outreach](skills/kol-outreach/README.md) | [open-source-marketing-playbook](skills/open-source-marketing-playbook/README.md) | [oss-growth-attribution](skills/oss-growth-attribution/README.md) | [plg-playbook](skills/plg-playbook/README.md) | [product-hunt-launch-guide](skills/product-hunt-launch-guide/README.md) | [product-hunt-launch-playbook-win-1-daily](skills/product-hunt-launch-playbook-win-1-daily/README.md) | [product-hunt-playbook](skills/product-hunt-playbook/README.md) | [saas-growth-playbook](skills/saas-growth-playbook/README.md) | [saas-marketing-playbook](skills/saas-marketing-playbook/README.md) | [startup-consultant](skills/startup-consultant/README.md) | [startup-growth-playbook](skills/startup-growth-playbook/README.md) | [startup-launch](skills/startup-launch/README.md) | [startup-launch-playbook](skills/startup-launch-playbook/README.md) | [startup-marketing-playbook](skills/startup-marketing-playbook/README.md) | [team-motivation-ops](skills/team-motivation-ops/README.md) | [viral-marketing-playbook](skills/viral-marketing-playbook/README.md)
-
-## Sources, limits and maintenance
-
-Maintained by Iris Wei / Gingiris. Package examples distinguish observed facts, external claims, assumptions and illustrative outputs. Historical company results are not promises of future performance. Research requires access to its sources; analytics and publishing require the relevant tools and authorization.
-
-For a reproducible issue, include the package name, agent environment, minimal non-private input, expected artifact and actual behavior in a [GitHub issue](https://github.com/Gingiris-1031/gingiris-skills/issues). Do not include credentials or private customer records.
-
-[Browse the website](https://tools.gingiris.com/skills/) · [Hugging Face distribution](https://huggingface.co/Gingiris) · [MIT License](LICENSE)
-
-The source repository is the maintenance home. Marketplace indexing, review and version display can lag behind a source release. Check each destination rather than assuming all mirrors are identical.
-
-## Community and optional resources / 社群与可选资料
-
-微信添加 **staywildgrow**，留言「**加入社群**」；也可咨询 **599 元资料包**。
-Add **staywildgrow** on WeChat and send **“加入社群”**. The separate resource pack costs **CNY 599**. Neither is required to use the open-source Skills; hosted and managed services are separate.
-
-## Additional workflow guides / 更多工作流说明
-
-Documentation completed in three review batches on 2026-11-17. Package aliases and deprecated pointers remain explicitly labelled.
-
-### Acquisition and operations / 获客与运营
-
-| Workflow | Choose it for |
-|---|---|
-| [Agent Workflow Design / Agent 工作流设计](skills/agent-workflow-playbook/README.md) | Turn a recurring expert task into an evaluable agent workflow with input contracts, review gates and recovery. |
-| [Developer Marketing / 开发者营销](skills/developer-marketing-playbook/README.md) | Help developers reach a first useful result through documentation, demos, tutorials and relevant community distribution. |
-| [Developer Relations Operations / 开发者关系运营](skills/devrel-playbook/README.md) | Connect developer documentation, community activity and events to product adoption with a measurable program. |
-| [GitHub Growth Sprint / GitHub 增长冲刺](skills/github-stars-playbook/README.md) | Plan a bounded repository discovery sprint using README readiness, relevant channels and downstream activation checks. |
-| [Open-Source Campaign Execution / 开源场景营销执行](skills/gr-oss-marketing/README.md) | Prepare a concrete open-source campaign around a user task, working demo and evidence-backed distribution choices. |
-| [Open-Source Launch Readiness / 开源发布准备](skills/open-source-marketing-playbook/README.md) | Help non-technical maintainers assemble a usable launch packet and a post-launch contributor and user loop. |
-| [Community Ambassador Operations / 社区大使运营](skills/gr-community-ambassador/README.md) | Design ambassador recruitment, roles, incentives, events and retention around what members can actually contribute. |
-| [Creator Outreach Drafting / 创作者邀约草稿](skills/kol-outreach/README.md) | Prepare relevant creator pitches, follow-up copy and a negotiation brief grounded in a specific audience and collaboration. |
-| [Product Engineering Operations Alignment / 产研运协同](skills/gr-product-dev-ops/README.md) | Turn user feedback and delivery constraints into a shared backlog, decision ownership and a reviewable iteration plan. |
-| [Growth Router Compatibility Entry / 增长路由兼容入口](skills/gr-core/README.md) | Explain the older growth router and direct new users to the maintained gr entry point. |
-| [Technical SEO Audit and Monitoring / 技术 SEO 巡检](skills/gr-seo-patrol/README.md) | Inspect site health, search evidence and metadata issues, then separate verified findings from missing observations. |
-| [AI Search Citation Tracking / AI 搜索引用追踪](skills/gr-geo-cite/README.md) | Check whether selected AI answers cite your pages and prepare evidence-grounded improvements to those pages. |
-
-### Launch and publishing / 发布与内容
-
-| Workflow | Choose it for |
-|---|---|
-| [AI Product Launch Strategy / AI 产品发布策略](skills/ai-launch-playbook/README.md) | Plan an AI-specific launch around a demonstrable task, credible positioning and an audience-matched rollout. |
-| [First AI Product Launch Roadmap / 首个 AI 产品发布路线](skills/ai-product-launch/README.md) | Organize validation, MVP scope, Beta learning and launch preparation into a practical first-product roadmap. |
-| [Go-to-Market Positioning and Channel Plan / GTM 定位与渠道规划](skills/go-to-market-playbook/README.md) | Connect the target buyer, category, differentiator and channel choices in a reusable launch strategy brief. |
-| [Product Hunt Execution Checklist / Product Hunt 执行清单](skills/gr-ph-launch/README.md) | Prepare launch assets, maker copy, responsibilities and follow-up for a scoped Product Hunt launch. |
-| [Product Hunt First-Time Guide / Product Hunt 首发指南](skills/product-hunt-launch-guide/README.md) | Help first-time makers understand the preparation choices, assets and follow-up involved in a Product Hunt launch. |
-| [Product Hunt Launch-Day Operations / Product Hunt 发布日运营](skills/product-hunt-playbook/README.md) | Organize launch-day readiness, feedback response, operational checkpoints and post-launch review. |
-| [Multi-Channel Launch-Day Runbook / 多渠道发布日手册](skills/startup-launch/README.md) | Coordinate channel sequence, owners, tracking and incident response for a product launch day. |
-| [Early Startup Launch Planning / 早期创业发布规划](skills/startup-launch-playbook/README.md) | Plan MVP validation, initial traction and founder-led user acquisition within limited resources. |
-| [Hardware and Subscription Go-to-Market / 硬件与订阅 GTM](skills/hardware-saas-gtm/README.md) | Plan the connection between device acquisition, software activation and subscription value for a hardware product. |
-| [Jekyll Blog Publishing Workflow / Jekyll 博客发布工作流](skills/gr-blog-post/README.md) | Prepare a source-backed blog article with Jekyll metadata, deliberate canonical links and the requested localization. |
-| [SEO/GEO Agent Migration Guide / SEO/GEO Agent 迁移说明](skills/gr-seo-geo-agent/README.md) | Direct users of the deprecated gr-seo-geo-agent name to the maintained gingiris-seo-geo-agent package. |
-
-### Revenue and experiments / 收入与实验
-
-| Workflow | Choose it for |
-|---|---|
-| [App Store Optimization Starter / ASO 入门工作流](skills/aso-playbook/README.md) | Review keywords, store copy, screenshots and ratings as a focused store-listing improvement plan. |
-| [App Discovery and Cold-Start Execution / App 发现与冷启执行](skills/gr-aso/README.md) | Connect store optimization, localization and creator distribution in a bounded app cold-start plan. |
-| [B2B Demand Generation Planning / B2B 需求获取规划](skills/b2b-marketing-playbook/README.md) | Build a buyer-specific marketing plan connecting LinkedIn content, outreach drafts and webinar follow-up to qualified demand. |
-| [B2B Growth and First-Sale Diagnosis / B2B 增长与首单诊断](skills/gr-b2b-growth/README.md) | Diagnose buyer, pricing, delivery and activation constraints before choosing a product-led or sales-led motion. |
-| [Product-Led Growth Measurement / PLG 测量与激活](skills/plg-playbook/README.md) | Evaluate self-serve onboarding, activation and pricing using a verified Web or CLI measurement path. |
-| [SaaS Revenue and Retention Planning / SaaS 收入与留存规划](skills/saas-growth-playbook/README.md) | Choose a revenue-stage priority across willingness to pay, activation, pricing, churn and expansion. |
-| [SaaS Marketing Stack and Channels / SaaS 营销工具与渠道](skills/saas-marketing-playbook/README.md) | Choose a manageable marketing stack and channel mix from the product’s stage, buyer journey and reporting needs. |
-| [Startup Growth Diagnosis / 创业增长诊断](skills/startup-consultant/README.md) | Produce a decision-focused growth review with evidence gaps, alternatives and a feasible next action. |
-| [Seed-Stage Channel Prioritization / 种子期渠道优先级](skills/startup-growth-playbook/README.md) | Prioritize the next growth channel using product readiness, team capacity and evidence of customer value. |
-| [Low-Budget Startup Marketing / 低预算创业营销](skills/startup-marketing-playbook/README.md) | Build an organic marketing plan constrained by founder time, useful assets and audience access. |
-| [Growth Experiment Design / 增长实验设计](skills/growth-hacking-playbook/README.md) | Turn a funnel bottleneck into a prioritized experiment with a metric, comparison window and stop rule. |
-| [Referral and Sharing Loop Design / 推荐与分享循环设计](skills/viral-marketing-playbook/README.md) | Model a referral, invitation or sharing loop around a real moment of user value and observable conversions. |
+The first command lists skills and descriptions (66 on 2026-12-03). The second prints a prompt and may download supporting files to a temporary directory without a permanent installation. Give the prompt and your task materials to your assistant. [完整教程 / Usage guide](docs/USAGE.md)。

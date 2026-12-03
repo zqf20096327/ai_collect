@@ -27,6 +27,7 @@
   <a href="#核心能力-features">核心能力</a> •
   <a href="#快速上手-quick-start">快速上手</a> •
   <a href="#安装配置-installation">安装配置</a> •
+  <a href="#鸣谢与联动-skill-acknowledgements">致谢联动</a> •
   <a href="#交流支持-contact">交流支持</a>
 </p>
 
@@ -44,12 +45,12 @@
 
 ## 核心能力 (Features)
 
-- **三轨智能选题 & 标题门禁（新增模式 C 热搜交叉选品）**：支持「自主规划 / 链接直写 / **全网多榜热搜交叉挑小绿书选题**」三模式；自动核查项目近况防推僵尸仓，按高 `eCPM` 赛道选品，严禁“同日同题一鱼两吃”；长图文标题 `<= 26` 字四维打分（`< 75` 分打回），贴图标题锁死 `<= 20` 字零黑话。
-- **真人口语去 AI 味**：清除同义词轮换癖、假口语拐杖与“假论文体”模板口号，按真实实测日记顺序自然推进，同时完整保留 `01/02/03` 橄榄手记手机阅读节奏。
-- **防剧透短段 & 9 项离线质检**：前 250 字不提前抖出工具名保完读率，锁定 `950~1300` 纯汉字与 2–3 行短段；`validate_article.py` 覆盖标题+正文全链路扫描（拦截 `速看 / 马上删 / 惊呆了` 等紧急诱导词、套话与内联格式），模板自动清除图片 `alt` 复制重影。
-- **剧情 `21:9` 封面 & `429` 容灾**：一文一色一动作实景满版直出（严格控制顶部 `8%~10%` 留白防压字与底部截断）；API 遇 `429` 限流自动接管本机 Chrome Gemini 网页版出图。
-- **小绿书高点击 `3:4` 4K 实战引擎 & 自动过水防裁切**：摒弃在手机信息流缩略图里字迹发虚的细字海报风，采用 **“真实证据大图 / 官方样张对比 + 粗大少高反差钩子 + 与下方 20 字标题互补”** `3:4` 4K 竖卡（`3240×4320`）；`upload_newspic.py` 推草稿后自动调本机 Chrome 网页编辑器保存过水，激活完整 `cdn_3_4_url` 并回拉终检。
-- **免密钥后台复盘飞轮**：无需 `appid`/`appsecret`，直接复用本机 Chrome 登录态拉取完读率、推荐流占比与流量主 `eCPM`，持续回写经验库校准下期选品。
+- **三轨智能选题 & `aihot × last30days` 双引擎（6～8 个跨风格方案）**：支持「自主规划 / 链接直写 / 全网热搜交叉挑小绿书」三模式；AI 热点强制联动 `aihot` 抓 24 小时首发脉络与 `last30days` 挖 30 天社区真吐槽，按 **`2h 突发 / 24h 发酵 / 7d 长尾`** 三档时间窗输出 **6～8 个带切角标签与转发归因**的选题，写前先过大纲确认门禁；长图文标题 `<= 26` 字四维打分（`< 75` 分打回），贴图标题锁死 `<= 20` 字。
+- **「关我啥事」小白翻译铁律 & 双轮去 AI 味保真复核**：前沿科技/硬核工具新闻禁止写成机器说明书（参数占 `<= 20%`，**`>= 80%` 篇幅直面普通人的钱包、手机体验、出行安全与深远意义**）；成稿前独立跑一轮去 AI 味口语化并逐项反核一手数据不篡改，保留 `01/02/03` 橄榄手记手机节奏与 `meme_card()` 后台实拍梗图。
+- **防剧透短段 & 9 项离线质检**：前 250 字不提前抖出工具名保完读率，锁定 `950~1300` 纯汉字与 2–3 行短段；`validate_article.py` 覆盖标题+正文全链路扫描（含 `--profile brief/standard/deep` 三档字数模式），自动清除图片 `alt` 复制重影。
+- **先锁视觉预设、模型一次融图 `21:9` 封面 & `429` 容灾**：先锁定风格预设（如深空杂志风 / 日系暖阳风 / 官方品牌极光风）并传入官方 Logo 与参考图由模型一次合成为 `21:9` 满版封面，不硬拼切图；API 遇 `429` 限流自动接管本机 Chrome Gemini 网页版出图。
+- **小绿书 `3:4` 4K 引擎 & 「一鱼两吃」要点卡片**：摒弃缩略图发虚的细字海报，采用 **「一图一要点：大号结论标题 + 一句白话解释 + 底部 3 枚原文事实标签」** 或真实对比实图（拆结构、不复制画面）；`upload_newspic.py` 自动调本机 Chrome 网页编辑器保存过水激活完整 `cdn_3_4_url`。
+- **免密钥后台复盘与「爆发倍率」黑马识别**：无需 `appid`/`appsecret`，直接复用 Chrome 登录态拉取完读率、推荐流占比、流量主 `eCPM` 与**相对账号常态基线（`max(中位数, 35%×均值)`）的爆发倍率（`>= 5×` 黑马标尺）**，回写经验库校准下期选题。
 
 <details>
 <summary><strong>展开查看：闭环架构图、4 大模块图解与 180 篇实证规则</strong></summary>
@@ -91,7 +92,7 @@
 
 | 场景 | 对 AI 说 / 终端命令 | 说明 |
 | :--- | :--- | :--- |
-| **找选题** | `今天选个题` | 结合历史数据输出 3 个高匹配长图文方向 |
+| **找选题** | `今天选个题` | 联动 `aihot × last30days` 输出 6～8 个跨风格、含三档时间窗的选题 |
 | **热搜挑贴图** | `帮我从全网热搜交叉挑 5 个适合做贴图的高点击选题` | 联网交叉核验热榜，过滤风控后按编号秒选 |
 | **写一篇** | `用 gzh-article-pipeline 写这篇：<URL>` | 验活、写稿、配图、9 项质检并推草稿箱 |
 | **发小绿书** | `用 gzh-article-pipeline 发一篇小绿书：<主题>` | 4K 真图实证 + 高反差封面、`<= 20` 字标题、Chrome 过水激活 `cdn_3_4_url` |
@@ -117,7 +118,7 @@
 2. 获取 **`AppID`（开发者 ID）** 与 **`AppSecret`（开发者密钥）**（若从未生成或忘记，点击“生成/重置”，该密钥仅展示一次请妥善保存）；
 3. 添加 **API IP 白名单**：把你运行脚本的电脑公网 IP 填进白名单（本机终端运行 `curl ifconfig.me` 即可看到当前公网 IP；不填或换网后会触发 `40164` 报错）；
    > 📖 不懂如何开通与配置？可直接对照微信官方 [公众号开发接入指南](https://developers.weixin.qq.com/doc/subscription/guide/dev/) 与 [获取凭据及 IP 白名单说明](https://developers.weixin.qq.com/doc/subscription/api/base/api_getaccesstoken.html)。
-4. 安装依赖并写入密钥：运行 `pip3 install -r requirements.txt`，把 [`config.example.json`](gzh-article-pipeline/references/config.example.json) 复制为同目录下的 `config.json` 填入 `appid` 和 `appsecret`（或直接让 AI 帮你填，也可设为环境变量 `WECHAT_APPID` / `WECHAT_APPSECRET`）。
+4. 安装依赖并写入密钥：运行 `pip3 install -r requirements.txt`，把 [`config.example.json`](gzh-article-pipeline/references/config.example.json) 复制为同目录下的 `config.json` 填入你的 `appid`、`appsecret` 与 `default_author`（如需文末自动附带自己的公众号名片，可一并填写 `mp_profile`；未填则自动跳过，不会插入他人名片；也支持环境变量 `WECHAT_APPID` / `WECHAT_APPSECRET`）。
 
 <details>
 <summary><strong>手动安装、多平台路径、运行门槛与目录结构</strong></summary>
@@ -130,25 +131,38 @@
 **2. 手动安装命令**
 ```bash
 git clone https://github.com/lukaizj/gzh-article-pipeline.git /tmp/gzh-pipeline
-SKILLS_DIR="${CODEX_HOME:-$HOME/.codex}/skills"   # Claude Code 用 ~/.claude/skills；Antigravity 用 ~/.gemini/antigravity/skills
+SKILLS_DIR="${CODEX_HOME:-$HOME/.codex}/skills"   # Claude Code 用 ~/.claude/skills；Antigravity 用 ~/.gemini/config/skills
 mkdir -p "$SKILLS_DIR"
-cp -R /tmp/gzh-pipeline/gzh-article-pipeline /tmp/gzh-pipeline/wechat-content-analysis "$SKILLS_DIR/"
+cp -R /tmp/gzh-pipeline/{gzh-article-pipeline,wechat-content-analysis,aihot,last30days} "$SKILLS_DIR/"
 pip3 install -r /tmp/gzh-pipeline/requirements.txt
 ```
 
-**3. 仓库结构**
+**3. 仓库结构（开箱即用联动全家桶）**
 ```text
 gzh-article-pipeline/
 ├── CLIENT_PROMPT_CARD.md                     # 日常大白话指令卡（中/英）
 ├── requirements.txt                          # requests / Pillow
 ├── gzh-article-pipeline/                     # 全流程主 Skill
 │   ├── SKILL.md
-│   ├── scripts/                              # upload_to_wechat / upload_newspic / validate_article / gemini_web_bridge / pull_and_analyze_mp
+│   ├── scripts/                              # upload_to_wechat / upload_newspic / validate_article / gemini_web_bridge
 │   └── references/                           # topic_selection / writing_playbook / visual_system / olive_journal_template
-└── wechat-content-analysis/                  # 独立公众号后台复盘 Skill
+├── wechat-content-analysis/                  # 独立公众号后台复盘与爆发倍率分析 Skill
+├── aihot/                                    # 联动热点 Skill：AIHOT 中文 24h AI 热点与日报 (MIT · Virxact / KKKKhazix)
+└── last30days/                               # 联动社区 Skill：近 30 天 HN/Reddit/V2EX/GitHub 讨论引擎 (MIT · mvanhorn/last30days-skill，需 Python 3.12+)
 ```
 
 </details>
+
+---
+
+## 鸣谢与联动 Skill (Acknowledgements)
+
+本仓库打包了两个用于**“24 小时一手 AI 热点 × 30 天社区真讨论”**交叉选题的联动开源 Skill。**这两个 Skill 均非本仓库作者编写**，仓库内保留了原作者的原始代码与 MIT 开源协议，特此致谢并附上原项目链接：
+
+- **`aihot`**：由 **[Virxact (@KKKKhazix)](https://github.com/KKKKhazix/khazix-skills)** 创作开源 —— 实时追踪 AIHOT 中文 AI 资讯、热点脉络与日报。
+  - 原仓库地址：<https://github.com/KKKKhazix/khazix-skills>（对应 [AIHOT 项目](https://github.com/KKKKhazix/AIHOT) · [aihot.news](https://aihot.news) · MIT License）
+- **`last30days`**：由 **[mvanhorn](https://github.com/mvanhorn)** 创作开源 —— 跨 Hacker News、Reddit、YouTube、GitHub、V2EX、掘金等社区检索近 30 天真实讨论并按互动热度聚合评分。
+  - 原仓库地址：<https://github.com/mvanhorn/last30days-skill>（MIT License）
 
 ---
 
@@ -172,7 +186,7 @@ gzh-article-pipeline/
 
 | AI 好用工具交流群 | 赞赏支持 |
 | :---: | :---: |
-| <img src="assets/wechat-group-1130.jpg" width="160" alt="奇点造物所 AI 好用工具交流群" style="border-radius: 8px;" /> | <img src="assets/sponsor.png" width="160" alt="微信赞赏支持" style="border-radius: 8px;" /> |
+| <img src="assets/wechat-group-1210.jpg" width="160" alt="奇点造物所 AI 好用工具交流群" style="border-radius: 8px;" /> | <img src="assets/sponsor.png" width="160" alt="微信赞赏支持" style="border-radius: 8px;" /> |
 | **扫码入群（过期请加主理人微信备注 <code>开源</code> 拉群）** | **觉得省时，请作者喝杯冰美式** |
 
 </details>

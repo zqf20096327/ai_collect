@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-6366F1?style=flat-square" alt="License: Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/version-1.2.12-818CF8?style=flat-square" alt="Version 1.2.12">
+  <img src="https://img.shields.io/badge/version-1.2.13-818CF8?style=flat-square" alt="Version 1.2.13">
 </p>
 
 <p align="center">
@@ -31,6 +31,8 @@
 
 Fewer makes Claude Code use **86% fewer tokens**, with the same answers. Your Claude usage lasts
 longer. It's free.
+
+Fewer itself is built with Fewer on.
 
 ## How it works
 
@@ -85,10 +87,14 @@ On Sonnet, Haiku and Fable: 79–95% less in dollars.
 
 ## See it
 
-`/fewer-tokens` in my own Claude Code chat:
+`fewer analyze` shows where your Claude Code tokens go, and what to switch on to save more. Mine,
+from building Fewer, last 30 days:
 
 <p align="center">
-  <img src="assets/fewer-tokens.png" alt="/fewer-tokens in my own Claude Code chat" width="880">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fewer-map-dark.png">
+    <img src="assets/fewer-map-light.png" alt="The Fewer map of my last 30 days: 35.9B tokens. Helpers and workflows 23.0B (1,346 agents, up to 37 at once), builds and logs 4.1B, chat replies 3.1B, fixing code 2.1B, searching 1.6B, reading code 1.3B, testing 657.4M, web 59.6M." width="720">
+  </picture>
 </p>
 
 ## Install
@@ -105,7 +111,8 @@ On Windows, in PowerShell:
 irm https://github.com/hazemdawahi/fewer/releases/latest/download/install.ps1 | iex
 ```
 
-It shows every change it will make, then asks you once. Then open a new Claude Code chat.
+It shows every change it will make, then asks you. One more yes adds Fewer's plugin: a line above
+the prompt with what Fewer saved. Then open a new Claude Code chat.
 
 Or paste this into Claude Code:
 
@@ -113,9 +120,9 @@ Or paste this into Claude Code:
 Install Fewer for me: curl -fsSL https://github.com/hazemdawahi/fewer/releases/latest/download/install.sh | sh -s -- --yes
 ```
 
-Or add Fewer's Claude Code plugin in a chat: `/plugin marketplace add hazemdawahi/fewer`, then
-`/plugin install fewer@fewer`. It shows what Fewer saved in one line above the prompt, and
-`/fewer-install` installs Fewer after asking you ([plugin/README.md](plugin/README.md)).
+Or start with the plugin, in a chat: `/plugin marketplace add hazemdawahi/fewer`, then
+`/plugin install fewer@fewer`; its `/fewer-install` installs Fewer after asking you
+([plugin/README.md](plugin/README.md)).
 
 **Update:** `fewer update` &nbsp;·&nbsp; **Remove:** `fewer uninstall`
 
@@ -126,10 +133,12 @@ Use Claude Code as usual, in any project: it uses Fewer by itself. These are for
 | Command | What it does |
 |---|---|
 | `fewer tokens` | Your own savings, per message you send |
+| `fewer analyze` | The Fewer map: where your tokens go, what Fewer saved, what could save more |
 | `fewer memory` | What Fewer saved, its size, and delete what you want |
 | `fewer off` / `fewer on` | Turn Fewer off or on |
+| `fewer subagents claude-md on` / `off` | Subagents, workflows and helpers start with your CLAUDE.md files, or not (the default) |
 
-In a Claude Code chat: `/fewer-tokens`, `/fewer-memory`, `/fewer-off`, `/fewer-on`.
+In a Claude Code chat: `/fewer-tokens`, `/fewer-analyze`, `/fewer-memory`, `/fewer-off`, `/fewer-on`, `/fewer-subagents-claude-md` (and its `-on`, `-off`).
 
 When you switch tasks, type `/clear`: Fewer carries over where you were, and the new chat costs
 far less than a long one.

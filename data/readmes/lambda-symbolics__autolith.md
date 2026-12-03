@@ -92,11 +92,9 @@ Authenticate providers:
 #+BEGIN_SRC sh
 autolith auth chatgpt
 autolith auth copilot
-autolith auth gemini
 autolith auth grok
 autolith auth nous
 autolith auth anthropic
-autolith auth fireworks
 autolith auth opencode
 autolith auth openrouter
 autolith auth mistral

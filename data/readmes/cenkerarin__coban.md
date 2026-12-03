@@ -103,7 +103,8 @@ On first start coban writes `~/.config/coban/config.json` and only offers what i
 `opencode` and `cursor-agent` that are on your `PATH`. A plain `claude` login (`~/.claude`) becomes profile `h1`.
 Add more Claude accounts with `coban account add` (run it while the app is closed): it opens `claude` for the next
 free profile (`h2`, `h3`...) in its own `~/.claude-hesapN` dir, you log in in the browser and type `/exit`, and the
-profile is written to the config. Restart coban to see it. Edit the file any time, see Config below.
+profile is written to the config. Edit the file any time (see Config below): coban re-reads it before the next
+spawn, so a changed model or a new profile applies without a restart (running agents keep theirs).
 
 Note: the prompts coban gives the orchestrator and workers, and `coban --help`, are currently in Turkish.
 
@@ -118,7 +119,7 @@ Run `coban doctor` first: it checks Node, the config, each profile's CLI on `PAT
 | a profile is missing | its CLI is not on `PATH` when coban first ran: install it and delete the config file, or add the profile by hand |
 | `coban çalışmıyor` from a `coban ...` command | open the TUI first with plain `coban`: those commands talk to the running app |
 | stale socket after a crash | `rm ~/.coban/coban.sock` (coban also replaces it at start) |
-| Codex: `coban: connect EPERM` | coban launches codex with `--sandbox workspace-write` and the socket's directory as a writable root, **without network access**. Some sandboxes (macOS Seatbelt) still refuse the unix socket then; opt in per profile with `"network": true` (adds `-c sandbox_workspace_write.network_access=true`: the agent's commands can then reach the internet too). If your profile sets its own `--sandbox`, it must allow the socket itself |
+| Codex: `coban: connect EPERM` / can't commit in a worktree | coban launches codex with a permission profile `coban` (`-c default_permissions="coban"`, extends `:workspace`) that allows only coban's socket as a unix socket and turns on codex's network proxy with no domain allowed, so `coban` works but the internet stays off; `"network": true` drops the proxy (full network). In a `--worktree` checkout the shared git dir and the worktree's git dir are added as writable so it can `git commit`. Applies to codex workers started after coban restarts. If your profile sets its own `--sandbox`/`permissions`, it must allow the socket itself |
 | Cursor asks before every `coban` call | add `"Shell(coban)"` to `permissions.allow` in `~/.cursor/cli-config.json`, or answer from coban's approval box |
 
 ### From source (development)
@@ -170,13 +171,77 @@ On macOS coban shows a notification only when you actually need to act:
 
 Config: `"notify": false` turns it off, `"notifyDelay": 30` changes the delay (seconds). `COBAN_NO_NOTIFY=1` also disables it.
 
+## Phone (Telegram)
+
+Optional and off by default: with it, coban sends what needs you to Telegram, and you answer from the phone. Several
+people can be linked, each in their own private chat with the bot, all with the same rights.
+The bot long-polls Telegram (no open port on the Mac); it runs inside the coban window's process, so it only answers
+while coban is open (messages sent while it was closed are dropped, never replayed).
+
+**Setup (once, by you):**
+
+1. In Telegram, create a bot with **@BotFather** and copy its token.
+2. Put the token in the login Keychain (it is stored nowhere else: not in config, logs or history; you type it at the
+   prompt, it never appears in your shell history):
+   `security add-generic-password -s coban/telegram-bot -a coban -w`
+3. Send the bot any message (e.g. `/start`) from a private chat, then run `coban telegram link [--ad <name>]` in your
+   own terminal: it shows the chat that wrote last and, on `y`, adds it to `"telegram": { "users": [{ "ad", "chatId" }] }`
+   in `config.json` (the first one without `--ad` is `sahip`; an already linked chat given another `--ad` is renamed).
+   `coban telegram unlink <name>` removes someone, `coban telegram list` shows who is linked. An old
+   `"telegram": { "chatId": … }` still works (as `sahip`) and is rewritten on the next link. (Link/unlink are refused
+   inside an agent and from the phone.)
+4. Reopen coban.
+5. **Turn on two-step verification in Telegram.** Whoever holds that Telegram account can approve gates and permission
+   prompts.
+
+**To the phone** (each event once; text is redacted (JWTs, PEM keys, `sk-`/`ghp_`/`xox?-` tokens, long base64) and cut
+at 1500 characters):
+- `⛔` gate opened, with ✅ Onayla / ❌ Reddet;
+- `🔐` worker waiting for permission (after `notifyDelay`, like the macOS notice), with Evet / Hayır (never "always");
+- `📋` plan waiting, with Onayla / Reddet;
+- info without buttons: worker done, stuck, usage limit, and messages to you (`coban post user`).
+
+Everything goes to every linked person. After a decision the decider's message is edited to `— ✅ onaylandı (telefon)
+14:32`, the others' to `— ✅ <name> onayladı 14:32` (from the Mac: `(Mac)` everywhere). A button for a question that
+changed or was already answered does nothing and replies `artık geçerli değil` (`— <name> onayladı` when someone else
+just did). If one person's chat refuses messages for good (bot blocked: 403), the others still get theirs plus one
+warning.
+
+**From the phone:** plain text goes to the orchestrator as `[<name>] <text>` (the prefix is always the real sender);
+the orchestrator answers one person with `coban post user:<name>` and everyone with `coban post user`. Command answers
+go only to who asked (`/dur` is told to everyone); commands: `/durum` (agents), `/maliyet` (cost),
+`/oku <id>` (last 30 lines of a worker's screen, redacted), `/onaylar` (re-sends what is pending, with buttons),
+`/dur <id>` (kill). The phone can only call `gate_decide`, `approve` (yes/no), `plan_approve`, `plan_reject`, `post`,
+`read`, `agents`, `cost`, `kill`, `gates`, `approvals`, `plan_show`. Rules, agent tokens and "always" stay at the Mac.
+Only a linked person's own private chat is listened to: groups, channels and anyone else are ignored and written to
+history as `telegram_rejected`, and the first message from each unknown chat is reported to the linked people once. If Telegram is unreachable the
+bridge retries with backoff (up to 60 s) and the macOS notifications keep working.
+
 ## Accounts and limits
 
 `coban usage` (and the bars in the status bar) read each Claude profile's session logs
 (`$CLAUDE_CONFIG_DIR/projects/**/*.jsonl`) and sum input + output + cache-creation tokens over 5 hours and 7 days.
-The percentage is against the profile's `limit5h`; plans don't publish a token number, so the 5M default is a guess —
-tune it per account. The orchestrator is told to give new work to the least-spent account.
+When Claude Code has cached the server's own numbers (`cachedUsageUtilization` in `$CLAUDE_CONFIG_DIR/.claude.json`,
+the figures behind `/usage`), those are shown instead: the real 5-hour **and weekly** percentages and reset times
+(`5s 98%  reset 19:00  hafta 54% (reset Pzt 06:00)`); the highest scoped weekly limit (e.g. Opus-only) counts.
+While a hub runs, Coban also fetches those numbers itself every ~5 minutes per account: the same read-only endpoint
+Claude Code's `/usage` uses (`GET api.anthropic.com/api/oauth/usage`), with the account's OAuth token read from the
+macOS Keychain for that one call (never logged; an expired token is not refreshed, the account just reads `?`). Errors
+back off (up to 30 min, honouring 429 `retry-after`) and the last numbers stay, with their age. `COBAN_NO_USAGE_FETCH=1`
+turns this off.
 
+A percentage is shown as real only when it is server data younger than 15 minutes (`40%`, or `40% 12dk` when a bit
+old). Otherwise it is `~35%? 2sa` — a token estimate against a `limit5h` you configured or one Coban calibrated for
+that account from earlier fresh samples (kept in `~/.coban/usage-calib.json`), with the server data's age — or plain
+`? 2g` when there is nothing to base it on: the 5M default never turns into a percentage. Accounts are ordered by the tighter of the two windows,
+and the orchestrator is told to give new work to the least-spent account.
+
+An account is `LİMİTLİ` (with which window and when it opens) when an agent showed a limit banner, its logs end in an
+unanswered limit error (`apiError: usage_limit_reached`), or the server reports ≥100% for 5 hours or the week.
+
+A worker counts as `limited` on its limit banner (including Claude Code's lower-priority wait, "Working at lower
+priority · waiting for capacity", which keeps a spinner going), on a limit error in its own session log, or when its
+account is full on the server and its log has been silent for 90 s while it looks busy.
 When a worker hits a usage limit, coban **hands its task off** to the least-spent account of the same kind: the new
 worker gets the original task plus the old worker's last screen, undelivered mail follows it, and the board and the
 orchestrator are told.
@@ -200,7 +265,9 @@ so coban keeps running the unmodified Claude Code with your own login.
 
 ## Agents talking
 
-- **Direct messages** (`coban post <id>`) are typed into the recipient's terminal once it is idle.
+- **Direct messages** (`coban post <id>`) are typed into the recipient's terminal once it is idle. A one-line slash
+  command from you or the orchestrator (`coban send w "/model claude-opus-5-5"`) is typed as-is and on its own, so the
+  CLI runs it; from a worker it stays an ordinary message.
 - **The board** (`coban post all`) is for things everyone should know — changed interfaces, who is on which file,
   decisions. Notes are pulled, not pushed: `coban inbox` returns each note once, and workers are told to check it
   after every major step and before editing shared files, so idle agents aren't woken (and billed) for every note.
@@ -213,8 +280,11 @@ so coban keeps running the unmodified Claude Code with your own login.
 Three `coban spawn` flags let the orchestrator hand off sequencing, isolation and checking to coban itself:
 
 - **`--after id1,id2`** queues the spawn. It starts once every listed agent is done: idle or exited after having
-  worked, with its verify gate passed (or given up), or killed. `coban agents` lists queued spawns as
-  `kuyrukta (bekliyor: …)`; `coban kill <id>` cancels one. Dependencies may themselves be queued (chains).
+  worked, with its verify gate passed (or given up). A worker **killed before it was done is not done**: its
+  dependents keep waiting (the orchestrator is told) until an agent spawned again under the same `--name` finishes;
+  one killed after finishing still counts. A limit handoff moves the dependency to the `-devir` worker.
+  `coban agents` lists queued spawns as `kuyrukta (bekliyor: …)`; `coban kill <id>` cancels one (its own dependents
+  then wait too). Dependencies may themselves be queued (chains).
 - **`--worktree[=branch]`** creates a git worktree next to the repo (`<repo>-<id>`, branch `coban/<id>` unless
   named; an existing branch is checked out) and starts the worker there, so two workers can edit the same files.
   `coban kill <id> --rm-worktree` removes it afterwards — only when it has no uncommitted changes; the branch is
@@ -246,16 +316,31 @@ coban plan --show           # one-line summary of the pending plan
   { "id": "docs", "profile": "h2", "task": "HEDEF: …", "after": ["api", "ui"], "verify": "npm test" } ] }
 ```
 
-Every node takes the `coban spawn` options as fields (`after`, `worktree`, `verify`; `ctx` is pasted into the task by
-the CLI, like `--ctx`). coban rejects a plan with a duplicate/invalid/taken id, an unknown profile, or an `after` that
+Every node takes the `coban spawn` options as fields (`after`, `worktree`, `verify`, `cwd`; `ctx` is pasted into the
+task by the CLI, like `--ctx`). `cwd` is the node's working directory (absolute, `~/…`, or relative to where `coban plan`
+ran); without it the worker starts where `coban plan` ran — start workers in the repo they work on, since a CLI opened
+in an untrusted folder (e.g. home) stops at its "trust this folder" question. A node whose `cwd` doesn't exist is
+reported as not started. coban rejects a plan with a duplicate/invalid/taken id, an unknown profile, or an `after` that
 is neither in the plan nor an existing agent or that forms a cycle. It **warns** when two nodes list the same file (or
 a directory and a file in it) in `files`, neither runs after the other (also transitively), and neither has its own
 worktree. One plan is pending at a time; a new one replaces it. While it waits, the graph column shows it under the
 orchestrator — dashed, dimmed nodes by depth, `after` edges, warnings in red — and the status bar reads
-`PLAN: <title> · N iş · ^b p onayla · ^b P reddet`. `ctrl+b p` starts it through the usual spawn/queue (nodes without
+`PLAN: <title> · N iş · Ctrl+B sonra p: onayla · Ctrl+B sonra P: reddet`. Plan kutusunda tıklanabilir `[ Onayla ]` / `[ Reddet ]` düğmeleri de vardır; orkestratörün giriş satırına yalnızca `onayla` / `evet` (reddetmek için `reddet`) yazıp Enter basarsanız mesaj gitmez, TUI "Planı onayla: <başlık> · y evet / n hayır" diye sorar (yalnız insan girdisi; orkestratörün yetkisi değişmez). `ctrl+b p` starts it through the usual spawn/queue (nodes without
 `after` at once, the rest queued) and tells the orchestrator `plan onaylandı, başladı: …`; `ctrl+b P` drops it and
 tells it `plan reddedildi`. Only the orchestrator (or you) may propose; only you decide — in the window, or with
 `coban plan --approve|--reject` from your own terminal (confirmed in the window like other user-rights requests).
+
+## Gates (`coban gate`)
+
+A gate is the human's word on an irreversible step, for tools that run inside a worker (e.g. `tavan` before submitting
+for review, changing a price or buying a domain). `coban gate "<title>" [--detail-file f] [--timeout s]` opens one and
+waits: exit **0** yes, **1** no, **2** timeout (no `--timeout` waits for as long as it takes; a timed-out or Ctrl+C'd
+gate is withdrawn, so a late yes never counts). Anyone may open one (its `from` is the caller's identity, never a stated
+name) and `coban gates` lists them. **Only you decide**: in the window, the feed shows `⛔ <id> gate #N: <title>` and the
+status bar `⛔ N gate onay bekliyor`; `ctrl+b g` opens the oldest with its full detail, `y` approves, `n` rejects, `esc`
+closes without deciding. From your own terminal, `coban gate-approve <N> [yes|no]` (confirmed in the window like other
+user-rights requests, showing the hub's record of the gate). `gate_decide` is user-only: the orchestrator and workers
+get `yalnız kullanıcıdan`. When the agent that opened a gate is killed, its gates are dropped (answered no).
 
 ## Keeping context small
 
@@ -275,7 +360,7 @@ keeps what lands there lean:
 Mouse: click a bubble to focus it, click `+` to add an agent, scroll the feed with the wheel. Mouse events in the
 chat are forwarded when the agent asks for them.
 
-`ctrl+b` then: `c` input line · `y`/`a`/`r` approve / always / reject · `i` next approval · `p`/`P` approve / reject the pending plan · `n` new agent · `1-9` select · `j`/`k` next/prev · `o` orchestrator · `m` board panel ·
+`ctrl+b` then: `c` input line · `y`/`a`/`r` approve / always / reject · `i` next approval · `p`/`P` approve / reject the pending plan · `g` open the oldest gate (`y`/`n`) · `n` new agent · `1-9` select · `j`/`k` next/prev · `o` orchestrator · `m` board panel ·
 `l` toggle feed · `←`/`→` (or `<`/`>`) widen / narrow the chat, arrows repeat for a second without `ctrl+b` (saved as `chatWidth`, 0.3-0.6; the `l` feed toggle is saved as `feedHidden`) · `[`/`]` narrow / widen the feed, `=` reset widths · **drag** the borders between feed│graph│chat with the mouse (hover highlights, live redraw, saved as `feedWidth`/`chatWidth`; columns keep minimum widths) · `s` select mode (release the mouse to copy text) · `u` next unread · `x` close agent · `q` quit ·
 `ctrl+b` send a literal ctrl+b.
 
@@ -292,7 +377,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is laid out.
 ### Who may do what
 
 Only the user (the `coban` CLI outside an agent) and the orchestrator may call `spawn` (incl. `--worktree` /
-`--verify`), `approve`, `key`, `kill`, `rule` and `plan`; approving or rejecting a plan is the user's alone; workers read and message (`post`, `send`, `inbox`, `board`,
+`--verify`), `approve`, `key`, `kill`, `rule` and `plan`; approving or rejecting a plan, and deciding a gate (`coban gate`), is the user's alone; workers read and message (`post`, `send`, `inbox`, `board`,
 `agents`, `read`, `map`, `wait`), so a worker cannot approve its own permission prompt. OpenCode workers get a
 prompt-free allow only for those read/messaging subcommands. When an agent can't work, the orchestrator is told a
 fixed category (no login / expired token / provider rejected), never the raw screen line (shown to you in the feed).

@@ -73,41 +73,56 @@ hooks**, sandboxed execution, and an optional **VS Code companion extension**
   for live active-file context sync, side-by-side inline diff review, and LSP
   diagnostics.
 
-
 ---
 
 ## Roadmap & Development Progress
 
-M31A is evolving toward an autonomous software-engineering system built around repository understanding, controlled execution, and verifiable results. The roadmap is organized into seven milestones. Estimates are engineering-week ranges for one experienced engineer, not fixed release dates.
+M31A is evolving toward an autonomous software-engineering system built around
+repository understanding, controlled execution, and verifiable results. The
+roadmap is organized into seven milestones. Estimates are engineering-week
+ranges for one experienced engineer, not fixed release dates.
 
 **Overall roadmap progress:** `░░░░░░░░░░ 0% · 0/7 phases complete`
 
-> Progress tracks completion of the strategic initiatives below, not the maturity or availability of existing M31A features. A phase is counted complete only when its documented exit criteria, tests, and documentation are satisfied. See the [detailed roadmap](./ROADMAP.md).
+> Progress tracks completion of the strategic initiatives below, not the
+> maturity or availability of existing M31A features. A phase is counted
+> complete only when its documented exit criteria, tests, and documentation are
+> satisfied. See the [detailed roadmap](./ROADMAP.md).
 
-| Milestone | Scope | Estimate | Progress |
-| --- | --- | ---: | --- |
-| **0. Baseline & Architecture Audit** | Inventory existing subsystems, identify gaps and duplication, define interfaces, and establish reproducible baselines. | 1–2 weeks | `░░░░░░░░░░ 0%` |
-| **1. M31A Impact Maturity** | Harden incremental dependency indexing, symbol and module extraction, change-set analysis, graph queries, and analysis confidence. | 4–6 weeks | `░░░░░░░░░░ 0%` |
-| **2. Engineering Intelligence** | Build structured repository context, explainable impact reports, change-risk signals, test metadata, and safe cache invalidation. | 3–5 weeks | `░░░░░░░░░░ 0%` |
-| **3. Autonomous Execution Runtime** | Add persistent task graphs, dependency-aware scheduling, bounded concurrency, checkpoints, cancellation, and recovery. | 4–6 weeks | `░░░░░░░░░░ 0%` |
-| **4. Verification Intelligence** | Track acceptance criteria and real test/build evidence; add impact-informed test selection, independent review, and evidence-backed reports. | 3–5 weeks | `░░░░░░░░░░ 0%` |
-| **5. M31A Agent Orchestra** | Coordinate specialist agents with bounded permissions, isolated workspaces, conflict detection, integration, and review. | 4–6 weeks | `░░░░░░░░░░ 0%` |
-| **6. Engineering Workspace UI** | Deliver Overview, Session, Impact, Execution, Changes, and Verification views driven by stable runtime APIs. | 3–5 weeks | `░░░░░░░░░░ 0%` |
+| Milestone                            | Scope                                                                                                                                        |  Estimate | Progress        |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | --------: | --------------- |
+| **0. Baseline & Architecture Audit** | Inventory existing subsystems, identify gaps and duplication, define interfaces, and establish reproducible baselines.                       | 1–2 weeks | `░░░░░░░░░░ 0%` |
+| **1. M31A Impact Maturity**          | Harden incremental dependency indexing, symbol and module extraction, change-set analysis, graph queries, and analysis confidence.           | 4–6 weeks | `░░░░░░░░░░ 0%` |
+| **2. Engineering Intelligence**      | Build structured repository context, explainable impact reports, change-risk signals, test metadata, and safe cache invalidation.            | 3–5 weeks | `░░░░░░░░░░ 0%` |
+| **3. Autonomous Execution Runtime**  | Add persistent task graphs, dependency-aware scheduling, bounded concurrency, checkpoints, cancellation, and recovery.                       | 4–6 weeks | `░░░░░░░░░░ 0%` |
+| **4. Verification Intelligence**     | Track acceptance criteria and real test/build evidence; add impact-informed test selection, independent review, and evidence-backed reports. | 3–5 weeks | `░░░░░░░░░░ 0%` |
+| **5. M31A Agent Orchestra**          | Coordinate specialist agents with bounded permissions, isolated workspaces, conflict detection, integration, and review.                     | 4–6 weeks | `░░░░░░░░░░ 0%` |
+| **6. Engineering Workspace UI**      | Deliver Overview, Session, Impact, Execution, Changes, and Verification views driven by stable runtime APIs.                                 | 3–5 weeks | `░░░░░░░░░░ 0%` |
 
-**Indicative effort:** 22–35 engineering weeks if delivered mostly sequentially by one experienced engineer. Some work may overlap after subsystem contracts stabilize. Estimates may change following the baseline audit.
+**Indicative effort:** 22–35 engineering weeks if delivered mostly sequentially
+by one experienced engineer. Some work may overlap after subsystem contracts
+stabilize. Estimates may change following the baseline audit.
 
 ### Milestone acceptance checkpoints
 
-- [ ] **Phase 0:** Current architecture documented; existing capabilities and gaps classified; baseline measurements reproducible.
-- [ ] **Phase 1:** Incremental analysis agrees with clean rebuilds on the supported test corpus; graph semantics and limitations documented.
-- [ ] **Phase 2:** Structured repository context and explainable impact/risk reports exposed through stable APIs.
-- [ ] **Phase 3:** Multi-step tasks persist across interruption; dependencies, cancellation, retries, and concurrency are handled safely.
-- [ ] **Phase 4:** Completion claims are backed by execution evidence; failed, skipped, and unavailable checks remain distinct.
-- [ ] **Phase 5:** Delegated work is permission-bounded and isolated; conflicts are detected; integrated changes are reviewed and verified.
-- [ ] **Phase 6:** Users can inspect task state, impact, execution, changes, and verification without relying on the full conversation history.
+- [ ] **Phase 0:** Current architecture documented; existing capabilities and
+      gaps classified; baseline measurements reproducible.
+- [ ] **Phase 1:** Incremental analysis agrees with clean rebuilds on the
+      supported test corpus; graph semantics and limitations documented.
+- [ ] **Phase 2:** Structured repository context and explainable impact/risk
+      reports exposed through stable APIs.
+- [ ] **Phase 3:** Multi-step tasks persist across interruption; dependencies,
+      cancellation, retries, and concurrency are handled safely.
+- [ ] **Phase 4:** Completion claims are backed by execution evidence; failed,
+      skipped, and unavailable checks remain distinct.
+- [ ] **Phase 5:** Delegated work is permission-bounded and isolated; conflicts
+      are detected; integrated changes are reviewed and verified.
+- [ ] **Phase 6:** Users can inspect task state, impact, execution, changes, and
+      verification without relying on the full conversation history.
 
-The roadmap also maintains continuing workstreams for provider reliability, context management, MCP and tooling, IDE integration, security, quality, and CI. These are detailed in [ROADMAP.md](./ROADMAP.md).
-
+The roadmap also maintains continuing workstreams for provider reliability,
+context management, MCP and tooling, IDE integration, security, quality, and CI.
+These are detailed in [ROADMAP.md](./ROADMAP.md).
 
 ---
 
@@ -140,12 +155,75 @@ Set an NVIDIA NIM API key in your environment and launch M31A:
 
 ```bash
 export NVIDIA_API_KEY="nvapi-..."
+
+# Optional: enable source-backed web search with Exa
+export EXA_API_KEY="exa-..."
+
+# Optional: maximum decoded WebFetch response size (default: 10 MiB)
+export M31A_WEB_FETCH_MAX_BYTES=10485760
+
 m31a
 ```
 
 M31A also supports interactive credential setup via `/auth`. See the
 [authentication guide](./website/docs/getting-started/authentication.md) for all
 supported configuration options.
+
+Web search currently uses the Exa adapter and requires `EXA_API_KEY`. Without
+that key, M31A and direct `web_fetch` continue to work; only web search returns
+an actionable configuration error. The search-provider interface is
+provider-neutral so alternative or self-hosted adapters can be added without
+changing the agent-facing tool contract. No anonymous search fallback is
+configured by default.
+
+`M31A_WEB_FETCH_MAX_BYTES` sets the maximum decoded response body size for
+WebFetch. It defaults to 10 MiB and accepts integer byte values from 1 KiB to 50
+MiB; non-numeric or out-of-range values are ignored and the 10 MiB default is
+used.
+
+### Optional JavaScript rendering for WebFetch (Lightpanda)
+
+`web_fetch` supports [Lightpanda](https://github.com/lightpanda-io/browser) as
+an optional, separately installed headless browser-rendering backend for
+JavaScript-rendered HTML pages. This rendering integration is separate from
+`web_search` (which uses `ExaSearchProvider` and requires `EXA_API_KEY`) and
+from the interactive Chrome Browser Agent (`agents.browser`).
+
+Configure rendering in `settings.json` under `web`:
+
+```json
+{
+  "web": {
+    "renderer": "auto",
+    "lightpanda": {
+      "executable": "lightpanda",
+      "timeoutMs": 20000,
+      "maxOutputBytes": 250000
+    }
+  }
+}
+```
+
+- **`auto` (default):** Fetches over HTTP first and invokes Lightpanda only when
+  a successful HTML response appears to be a JavaScript-rendered application
+  shell. If Lightpanda is not installed or fails, M31A preserves the HTTP
+  result.
+- **`http`:** Preserves HTTP-only retrieval and never launches Lightpanda.
+- **`lightpanda`:** Renders successful HTML responses with Lightpanda (keeping
+  HTTP retrieval for non-HTML payloads) and returns an actionable error if the
+  executable is missing or rendering fails.
+
+**Independent installation & platform notes:** M31A does not bundle or
+automatically download Lightpanda. Install it separately using the
+[official Lightpanda installation guide](https://github.com/lightpanda-io/browser#install)
+(prebuilt binaries target Linux x86_64/aarch64 with glibc and macOS
+x86_64/aarch64; Windows has no native binary and requires WSL2). Lightpanda is
+invoked externally with `--block-private-networks` and `--obey-robots` enabled,
+telemetry disabled (`LIGHTPANDA_DISABLE_TELEMETRY=true`), bounded timeouts and
+output sizes, and untrusted-content wrapping. Some websites with bot challenges
+or unsupported browser APIs may still fail or return partial content. Lightpanda
+is third-party software licensed under
+[AGPL-3.0](https://github.com/lightpanda-io/browser/blob/main/LICENSE).
 
 ---
 

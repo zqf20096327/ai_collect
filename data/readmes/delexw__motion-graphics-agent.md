@@ -76,6 +76,27 @@ links and [local gallery](docs/showcase.html) remain available for local viewing
 The three most recent dated entries are listed here, regardless of gaps between dates. See the [changelog](CHANGELOG.md#daily-update-archive) for older entries and [release history](CHANGELOG.md).
 
 <details>
+<summary>2026-12-03</summary>
+
+- **Version 2.0.0.** The MCP `import_asset` tool is removed, so MCP clients must add files with `request_upload` and `confirm_upload`. See the [release notes](CHANGELOG.md#200--2026-12-03).
+
+- **One model per project.** The brief, summaries, subtitles, narration script, translations, previews, the film and every correction use the project's working model. Kiteva no longer uses a small model. Each correction finding gets 2 attempts, and one the model declines twice is skipped with both reasons recorded.
+
+- **Style checks.** Kiteva asks once for more varied combinations when one style dominates them, and once for new ones when none fits the subject. JEV checks every preview plan for each style's native moves, and the full film keeps the approved preview's style guide.
+
+- **Presets.** Lyric video joins Music video and Product demo. It shows each sung line as it is sung, on its own card. Both music presets cut to a big change on every beat.
+
+- **Generated images and subagents.** Cursor, native Gemini and Codex builds can generate images and save them in the project. Every provider can use subagents in read-only and authoring stages. Gemini subagents appear in activity and governance with their role, and their usage is priced under the main model.
+
+- **Cursor SDK.** Kiteva saves the Cursor SDK switch on the server, so projects created through MCP use it too.
+
+- **Renders.** Renders check free memory every 5 seconds and retry with one worker below 2 GB. A stopped HyperFrames render resumes from the segments it already finished.
+
+- **Activity.** Song generation has its own step. Every step uses the same dashed-line chain, and group rows show the time of their latest step. A group turns green when every step inside it is done.
+
+</details>
+
+<details>
 <summary>2026-12-01</summary>
 
 - **Idea presets.** Choose Music video or Product demo in New idea. Kiteva adds the preset's guidance to the idea and the music prompt when the build starts, and leaves it out when you edit the project again. MCP lists the presets through `get_idea_options` and accepts `preset` in the idea settings.
@@ -101,18 +122,7 @@ The three most recent dated entries are listed here, regardless of gaps between 
 
 - **MCP uploads.** Use `request_upload` and `confirm_upload` for every attachment. Changes to a different draft leave the target draft's upload valid. See the [upload guide](docs/agent-mcp.md#import-and-attach-files).
 
-- **Build reliability.** Some preparation steps retry on the main model when the fast model exhausts its structured-output retries. Activity shows live render progress on the corresponding step. Renderer checks use project-local paths and the pinned browser.
-
-</details>
-
-<details>
-<summary>2026-11-28</summary>
-
-- **HTML pages through MCP.** Pass `settings.outputType: "page"` to `create_idea` to save an interactive page draft. Start it with `start_idea`. See the [MCP page guide](docs/agent-mcp.md#build-an-html-page).
-- **Video planning.** Full-video plans describe how the story moves from one section to the next and break each scene into timed shots. The preview or full build reuses its recorded background decision when it retries.
-- **Gemini CLI.** Kiteva queues CLI turns that share a conversation database and retries startup if Antigravity returns an empty conversation ID.
-- **Video refinement.** Removed the unused refinement form. Playwright now checks image attachments and revision history in Creative Room.
-- **Browser tests.** The style-guide check waits for Motion Graphics search to be ready before continuing.
+- **Build reliability.** Activity shows live render progress on the corresponding step. Renderer checks use project-local paths and the pinned browser.
 
 </details>
 
@@ -147,9 +157,9 @@ and I'm trying it out for fun. You choose the provider per project.
 - **A desktop-style room.** Everything happens in windows on a personal desktop: an assistant that
   walks you through the idea, documents, images, websites, music and subtitles, and settings, plus a material
   shelf and one widget per project. Nothing calls a model until you press **Create**.
-- **A brief from your references.** A small model reads your files and, if you add websites, opens
+- **A brief from your references.** The project's working model reads your files and, if you add websites, opens
   them in a fresh headless [Chromium](https://www.chromium.org) browser to take screenshots. It writes a structured brief and then checks it.
-- **Motion Graphic combinations.** The main model reads summaries of all 140 Motion Graphics and
+- **Motion Graphic combinations.** The main model reads summaries of all 199 Motion Graphics and
   proposes a dozen or more directions. Each pairs one primary Motion Graphic with supporting ones. A
   separate evaluator, [Typesafe](https://docs.typesafe.ai)'s [JEV](https://docs.typesafe.ai/models), scores them and keeps the number of directions you asked for (1–5).
 - **Silent 3-second previews** of the same story beat, one per direction, so you can compare.
@@ -159,7 +169,7 @@ and I'm trying it out for fun. You choose the provider per project.
 - **Review and delivery.** Every render is probed with `ffprobe` and fully decoded. With
   [HyperFrames](https://github.com/heygen-com/hyperframes), the default renderer, layout and contrast checks run
   too, and findings are repaired in focused rounds. The [Multiplane](https://github.com/LBEILC/Multiplane) trial
-  skips those two checks and verifies frame consistency instead. A small model then reviews the result. You get
+  skips those two checks and verifies frame consistency instead. The model that built the film then reviews the result. You get
   an MP4, a poster, a project ZIP, a playback copy and a Storyboard.
 
 <table>
@@ -207,13 +217,12 @@ an evaluator and repairs.
 
 ## Who does what
 
-| Job                                                                          | Claude projects                                                                         | Codex projects                                                               | DeepSeek projects                      |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------- |
-| Brief, reference checks, Motion Graphic summaries, subtitles, simple repairs | [Claude Haiku 5.5](https://platform.claude.com/docs/en/about-claude/models/overview)    | [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)       | DeepSeek Flash                         |
-| Combination proposals, previews, the full film, pacing/style repairs         | **[Claude Opus 5.5](https://platform.claude.com/docs/en/about-claude/models/overview)** | [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) | DeepSeek Flash                         |
-| Finished-result review                                                       | Same model that built the result                                                        | Same model that built the result                                             | Same model that built the result       |
-| Scoring and choosing directions                                              | [JEV](https://docs.typesafe.ai/models) via [Typesafe](https://docs.typesafe.ai)         | [JEV](https://docs.typesafe.ai/models)                                       | [JEV](https://docs.typesafe.ai/models) |
-| Recording every call, token count and cost estimate                          | Governance report                                                                       | Governance report                                                            | Governance report                      |
+| Job                                                                             | Claude projects                                                                         | Codex projects                                                               | DeepSeek projects                      |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------- |
+| The brief, summaries, subtitles, proposals, previews, the film and every repair | **[Claude Opus 5.5](https://platform.claude.com/docs/en/about-claude/models/overview)** | [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) | DeepSeek Flash                         |
+| Finished-result review                                                          | Same model that built the result                                                        | Same model that built the result                                             | Same model that built the result       |
+| Scoring and choosing directions                                                 | [JEV](https://docs.typesafe.ai/models) via [Typesafe](https://docs.typesafe.ai)         | [JEV](https://docs.typesafe.ai/models)                                       | [JEV](https://docs.typesafe.ai/models) |
+| Recording every call, token count and cost estimate                             | Governance report                                                                       | Governance report                                                            | Governance report                      |
 
 More detail, including the workflow diagrams, is in [docs/architecture.md](docs/architecture.md).
 
@@ -262,7 +271,7 @@ Anatomy installs or updates automatically on server launch. Connect to the inter
 
 [Audio Studio MCP](https://github.com/kanaworksai-hue/audio-studio-mcp) adds local music and sound-effect generation for both providers. A separate JEV Choice strategy selects Audio Studio or local code-based audio authoring when a full video has a Music prompt and no uploaded music. Uploaded audio retains its existing guidance; previews remain silent. For Multiplane, the agent is instructed to generate and verify a WAV first, then supply its path through `production.audioFile` for `--audio`. See [Audio Studio setup and integration](src/server/agents/capabilities/README.md#audio-studio-mcp) and the [JEV strategies](src/server/jev/README.md).
 
-The catalogs, reviewed artwork and 140 preview clips ship with the repo, so browsing costs nothing.
+The catalogs, reviewed artwork and 199 preview clips ship with the repo, so browsing costs nothing.
 Your projects, uploads, room layout, databases and credentials stay in Git-ignored folders on your machine.
 
 ## What ships, and what you install

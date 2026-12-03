@@ -6,14 +6,14 @@
 
 **Describe it once. Get a game-ready model, textures, sounds, VFX and synchronized animation systems imported straight into Unreal Engine.**
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows%20installer-ff6a3d?style=for-the-badge&logo=windows)](https://github.com/HErkanuzun/AssetForge/releases/latest)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows%20installer-ff6a3d?style=for-the-badge&logo=windows)](https://github.com/HErkanuzun/AssetForge/releases/latest) [![Documentation](https://img.shields.io/badge/Docs-guides%20%26%20reference-2f2f2f?style=for-the-badge&logo=readthedocs)](https://herkanuzun.github.io/AssetForge/)
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4)
 ![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.x-313131?logo=unrealengine)
 ![Electron](https://img.shields.io/badge/Electron-React%20%2B%20TypeScript-47848f?logo=electron)
 ![MCP](https://img.shields.io/badge/MCP-server%20%2B%20client-8a2be2)
-![Version](https://img.shields.io/badge/version-0.6.0%20alpha-orange)
+![Version](https://img.shields.io/badge/version-0.26.0%20alpha-orange)
 
 **English** · [Türkçe](README.tr.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)
 
@@ -76,7 +76,9 @@ It is built for indie developers, technical artists and students who want **cons
 3. Open **Settings** and add the API keys you plan to use. Keys are stored encrypted with Windows DPAPI on your machine.
 4. Pick a project folder and start in the **Workshop** ("Ne üretelim?").
 
-> The interface is currently in **Turkish**. English UI is planned for v0.6 (see [ROADMAP.md](ROADMAP.md)), and contributions are welcome.
+> **Updates:** the installed app checks for new versions and installs them from Settings → About → Updates (verified before installing; settings and projects are kept). The portable version tells you when a new one is out.
+
+> The interface is in **English** or **Turkish**. It follows the Windows language by default; change it under Settings → General and project → Interface language. Translations into other languages are welcome.
 
 ### Requirements
 
@@ -85,7 +87,7 @@ It is built for indie developers, technical artists and students who want **cons
 | Windows 10/11 x64 | the app | |
 | Unreal Engine 5.x | import and build | Enable *Python Editor Script Plugin* and *Project Settings → Python → Enable Remote Execution*. Tested on UE 5.8. |
 | Blender 4.x / 5.x | cleanup, LODs, FBX | Detected automatically. Tested on Blender 5.2. |
-| Anthropic API key **or** an OpenAI-compatible endpoint | prompts, brief chat, QA, agent | Local models through Ollama or LM Studio work too. |
+| Claude Code or Codex on this computer (no key) **or** an Anthropic API key **or** an OpenAI-compatible endpoint | prompts, brief chat, QA, agent | Claude Code / Codex use your subscription. Local models through Ollama or LM Studio work too. |
 | Meshy API key | 3D models, textures, rigging | |
 | ElevenLabs API key | sound effects, engine audio | |
 | Custom backends (optional) | anything with a Gradio demo or HTTP API | Install an AI project from its git repo with an install recipe (`assetforge.json` in the repo, or a draft AssetForge suggests). It gets its own Python environment and starts when a node needs it. The *Gradio app* node also runs apps opened by Pinokio, on another PC, or Hugging Face Spaces. |
@@ -102,6 +104,7 @@ npm run dev     # development with hot reload
 npm run dist    # build the Windows installer into dist/ and archive it in versions/
 npm run versions -- --download  # fill versions/ with every release (installer, source, notes)
 npm run check   # typecheck, lint, format check and tests (same as CI)
+npm run docs:site  # build the documentation site into site/ (docs:ref regenerates the reference pages)
 ```
 
 ## How it works
@@ -135,23 +138,23 @@ Yes. Any OpenAI-compatible or Anthropic-compatible endpoint works, including ful
 Yes. Connect any MCP client to `http://127.0.0.1:9560/mcp` with the token shown in Settings.
 
 **Can my team use it together?**
-Yes. Turn on the web server in Settings → "Web ve paylaşım", set an owner password and send invite links. By default it is reachable only from your PC. You can open it to your local network, or use Tailscale or Cloudflare Tunnel for access from outside. On a local network the connection is plain HTTP, so use a tunnel on networks you don't trust.
+Yes. Turn on the web server in Settings → "Web and sharing", set an owner password and send invite links. By default it is reachable only from your PC. You can open it to your local network, or use Tailscale or Cloudflare Tunnel for access from outside. On a local network the connection is plain HTTP, so use a tunnel on networks you don't trust.
 
 **Which skeleton do animations use?**
 Clips are generated on Kimodo's SOMA skeleton, renamed to UE5 Manny bones with root motion in Blender, and retargeted to your character in Unreal.
 
 ## Versions and roadmap
 
-AssetForge uses [Semantic Versioning](https://semver.org). The current version is **0.6.0 (alpha)**, and 1.0 is estimated in about 6 months.
+AssetForge uses [Semantic Versioning](https://semver.org). The current version is **0.26.0 (alpha)**, and 1.0 is estimated in about 6 months.
 
 | Version | Target | Goal |
 |---|---|---|
 | 0.5 | Dec 2026 | Live Kimodo verified end to end, setup wizard |
-| 0.6 | Jan 2027 | English UI |
+| 0.6 | Jan 2027 | English UI (done in 0.17) |
 | 0.7 | Feb 2027 | Tests, CI checks, crash reporting |
 | 0.8 | Mar 2027 | Vehicle rig tier 3, Niagara VFX templates |
-| 0.9 | Apr 2027 | Beta: auto-update, signed installer |
-| **1.0** | May 2027 | Stable project format and MCP API |
+| 0.9 | Apr 2027 | Beta: auto-update (done in 0.18), signed installer (signing ready in 0.18), [documentation site](https://herkanuzun.github.io/AssetForge/) (done in 0.19) |
+| **1.0** | May 2027 | Stable project format and MCP API (frozen in 0.18), end-to-end Unreal test (done in 0.20) |
 
 Full plan: [ROADMAP.md](ROADMAP.md) · Changes: [CHANGELOG.md](CHANGELOG.md)
 

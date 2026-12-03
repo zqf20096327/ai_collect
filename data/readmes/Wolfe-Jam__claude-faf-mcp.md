@@ -41,7 +41,20 @@ Core 14 MCP tools (30 with `FAF_TOOLS=all`). IANA-registered formats (`applicati
 
 ---
 
-## What's New in v7.2.0 — The Human Slots Edition
+## What's New in v7.3 — The Same Bytes Edition
+
+**claude-faf-mcp as faf-cli's twin: same finder, reader, names and writers.**
+
+claude-faf-mcp writes what faf export and faf sync write, in the folder they write it.
+AGENTS.md carries the release gate and CI, CLAUDE.md imports AGENTS.md, and every file names the facts file as found.
+
+- **faf-cli 8.13.2 inside.** Every context file goes through faf-cli's own writers; a test runs `faf export` and `faf sync` in a twin repo and compares the bytes.
+- **Files land in the folder asked for**, naming `../project.faf` from a folder below the project, as `faf sync` there does.
+- **CLAUDE.md imports AGENTS.md**, from the first `faf_sync { all }` on; the session refresh keeps it in step.
+- **Upgrade note:** files written beside the `.faf` by an older sync from a subfolder are left as they are; the next `faf_sync` writes in the folder asked for.
+- **7.3.1:** AGENTS.md is in the repo and the package (7.3.0 was tagged but never published).
+
+## v7.2.0 — The Human Slots Edition
 
 **Claude suggests, you confirm. claude-faf-mcp no longer writes your project's goal or six W's: faf_go shows each suggestion with its source, and only what you confirm is written.**
 
@@ -139,7 +152,7 @@ Needs Node 22 or later.
 
 ### Claude Desktop — one click
 
-[**⬇ Download `claude-faf-mcp-7.2.2.mcpb`**](https://github.com/Wolfe-Jam/claude-faf-mcp/releases/download/v7.2.2/claude-faf-mcp-7.2.2.mcpb)
+[**⬇ Download `claude-faf-mcp-7.3.1.mcpb`**](https://github.com/Wolfe-Jam/claude-faf-mcp/releases/download/v7.3.1/claude-faf-mcp-7.3.1.mcpb)
 
 Open it in Claude Desktop. The extension runs the server bundled inside it (no npx, no network at start) and lists the Core 14 tools.
 

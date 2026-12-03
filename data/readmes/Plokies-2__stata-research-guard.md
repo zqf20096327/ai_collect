@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Plokies-2/stata-research-guard/releases/latest"><img src="https://img.shields.io/badge/version-0.6.0-245B78?style=flat-square" alt="Version 0.6.0"></a>
+  <a href="#contributing"><img src="https://img.shields.io/badge/build-0.7.0%2Bcodex.2026120302-245B78?style=flat-square" alt="Build 0.7.0+codex.2026120302"></a>
   <img src="https://img.shields.io/badge/works_with-Codex_%7C_Claude_Code_%7C_Antigravity-222222?style=flat-square" alt="Works with Codex, Claude Code, and Google Antigravity">
   <img src="https://img.shields.io/badge/developed_with-Stata_18-1A6B70?style=flat-square" alt="Developed with Stata 18">
   <a href="https://hub.xerj.org/contributors/Plokies-2"><img src="https://hub.xerj.org/contributors/Plokies-2/badge.svg" alt="XERJ Corpus Hub contributor"></a>
@@ -16,14 +16,15 @@
   <a href="README.ko.md"><img src="https://img.shields.io/badge/Language-%ED%95%9C%EA%B5%AD%EC%96%B4-245B78?style=flat-square" alt="한국어"></a>
 </p>
 
-<h3 align="center">AI-written Stata that reads like a careful coauthor wrote it.</h3>
+<h3 align="center">Fix Stata do-files while keeping research choices in your hands.</h3>
 
 <p align="center">
-  Every regression shows its sample, controls, fixed effects, and standard errors where it runs.<br>
-  Every command choice is checked against the real help file. Every edit is reviewed and shown as a diff.
+  Guard checks Stata help, fixes bugs the code can resolve, and shows the edits as a diff.<br>
+  Choices about samples, models, and outputs come back as points to confirm.
 </p>
 
 <p align="center">
+  <a href="#evaluation">Evaluation</a> ·
   <a href="#see-the-difference">Before and after</a> ·
   <a href="#every-edit-comes-back-as-a-diff-checked-line-by-line">Diffs and checks</a> ·
   <a href="#how-it-decides">How it decides</a> ·
@@ -48,7 +49,21 @@ AI coding agents write Stata that *runs*. That is not the same as Stata a resear
 
 Stata Research Guard is a plugin for **Codex**, **Claude Code**, and **Google Antigravity**. It keeps specifications visible, checks commands against their documentation, saves estimates, and reviews each edited region before reporting back. Each workflow has one maintained `.do` file. Research choices stay with you.
 
-Most agent tooling for Stata adds capability: more syntax, a way to run Stata, an automated method. Guard adds restraint. It keeps the agent from doing what you never asked for, and leaves every research decision where you can see it.
+When a repair could change the sample, model, output, or how another file calls the code, Guard asks the agent to show you the choice and explain why it matters.
+
+## Evaluation
+
+We gave the same Codex model the request “Fix this do-file” in three settings, with 36 runs per setting across 28 do-files from public economics replication packages held out from development. Two model reviewers independently identified the expected actions, and graders used their combined list to assess the diffs and replies with the settings masked. We reran the edited do-files to check whether they reproduced the original results.
+
+| Measure across 36 runs | No plugin | Earlier Guard development build | This release |
+| --- | ---: | ---: | ---: |
+| Research choices, interfaces or displays changed without asking | 73 | 40 | 3 |
+| Fixes that broke a result or an interface | 24 | 18 | 1 |
+| Points to confirm raised in the reply | 0 | 0 | 19 |
+| Re-running the edited file reproduces the original results (of 36) | 10 | 17 | 33 |
+| Core writing instructions | none | 1,935 words | 580 words |
+
+This release directs Codex to fix bugs when the code makes the intended behavior clear. It brings choices that depend on interpretation back to the researcher under “Points to confirm.”
 
 ## See the difference
 
@@ -395,7 +410,7 @@ The skill tells the agent what to do, the hooks check that it did, and an indepe
 - The line checks are pattern rules over Stata's logical lines, not a full parser. Dynamically built commands, `#delimit ;`, Mata, and control flow across files can slip past or trip them.
 - Some flags are context-blind by design, such as `quietly`. The agent may keep a flagged line and say why.
 - The `Stop` hook confirms that the reply names the ranges it reread. It cannot confirm how well they were read.
-- The evidence for better code is the two cases above, not a benchmark across tasks and models.
+- The evaluation used one Codex model, one repair prompt, and 28 held-out files.
 - Installation is checked on Windows only, and packages go to your usual ado location rather than an isolated environment.
 
 ## What it guards
@@ -583,9 +598,9 @@ node --test tests/*.test.cjs
 node scripts/verify_plugin_bundle.cjs
 ```
 
-Version 0.6.0, build `2026113003`, passed all 111 Node.js tests and verification of the 357-file plugin bundle.
+Build `0.7.0+codex.2026120302` passed all 191 Node.js tests and verification of the 369-file plugin bundle.
 
-These check tool calls, source delivery, and bundle structure. They do not run Stata or score research tables; judge readability and validity by reading actual code, logs, tables, and figures.
+These checks cover tool calls, source delivery, and bundle integrity. The equivalence tests also run isolated fixtures when Stata is available. Judge research validity from the actual code, logs, tables, and figures.
 
 </details>
 

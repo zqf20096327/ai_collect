@@ -61,10 +61,12 @@ with its own logins.
 - AI label recognition fills in all fields, including maturity phases, taste
   profile and food pairings (Anthropic, OpenAI, OpenRouter, Ollama, MiniMax,
   Mistral)
-- Vivino search by name with ratings, region and price, plus a regional
-  fallback chain so country-specific labels actually show up
+- Vivino search by name across the full catalogue (same index as Vivino's
+  own search bar), with ratings and region; a digits-only query loads that
+  exact wine by its Vivino ID
 - Vivino ID management: view, edit and test the wine link in the edit modal
-- Reload missing data: re-analyze incomplete wines via AI or Vivino
+- Reload missing data: re-analyze incomplete wines via AI or Vivino; with a
+  Vivino ID set, exactly that wine is loaded and the ID is never overwritten
 - AI sommelier chat with full cellar CRUD: ask about your cellar, upload label
   photos, add, edit and delete wines from the conversation, with persistent
   chat history
@@ -199,7 +201,7 @@ environment variables.
 
 | Option | ENV | Default | Description |
 |--------|-----|---------|-------------|
-| `currency` | `CURRENCY` | `CHF` | Currency shown with prices. `CHF`, `EUR`, `USD`, `GBP`, `CAD`, `AUD`, `SEK`, `NOK`, `DKK`, `PLN`, `CZK` and `BRL` also pick the Vivino region; any other value falls back to US/USD there. |
+| `currency` | `CURRENCY` | `CHF` | Currency shown with prices, e.g. `CHF`, `EUR`, `USD`. |
 | `language` | `LANGUAGE` | `de` | UI language: `de`, `en`, `fr`, `it`, `es`, `pt`, `nl` |
 
 ### AI provider
@@ -209,7 +211,7 @@ the maturity/taste/food enrichment and the sommelier chat.
 
 | Option | ENV | Default | Description |
 |--------|-----|---------|-------------|
-| `ai_provider` | `AI_PROVIDER` | `none` | `none`, `anthropic`, `openai`, `openrouter`, `ollama`, `minimax`, `mistral` |
+| `ai_provider` | `AI_PROVIDER` | `none` | `none`, `anthropic`, `openai`, `openrouter`, `ollama`, `minimax`, `mistral`, `openai_compatible` |
 | `anthropic_api_key` | `ANTHROPIC_API_KEY` | _(empty)_ | Key from [console.anthropic.com](https://console.anthropic.com) |
 | `anthropic_model` | `ANTHROPIC_MODEL` | `claude-opus-4-8` | Anthropic model identifier |
 | `openai_api_key` | `OPENAI_API_KEY` | _(empty)_ | Key from [platform.openai.com](https://platform.openai.com) |
@@ -222,6 +224,9 @@ the maturity/taste/food enrichment and the sommelier chat.
 | `minimax_model` | `MINIMAX_MODEL` | `MiniMax-M3` | MiniMax model, vision-capable despite the name |
 | `mistral_api_key` | `MISTRAL_API_KEY` | _(empty)_ | Key from [console.mistral.ai](https://console.mistral.ai) |
 | `mistral_model` | `MISTRAL_MODEL` | `mistral-medium-latest` | Mistral model, use a Pixtral model for label recognition |
+| `openai_compatible_base_url` | `OPENAI_COMPATIBLE_BASE_URL` | _(empty)_ | Base URL of any OpenAI-compatible API, e.g. `http://localhost:11434/v1` |
+| `openai_compatible_api_key` | `OPENAI_COMPATIBLE_API_KEY` | _(empty)_ | Optional - many local servers need no key |
+| `openai_compatible_model` | `OPENAI_COMPATIBLE_MODEL` | _(empty)_ | Model identifier as the server expects it |
 | `chat_model` | `CHAT_MODEL` | _(empty)_ | Separate model for the sommelier chat only. Empty means the chat uses the model above. |
 
 Provider notes:
@@ -233,6 +238,11 @@ Provider notes:
 - **Mistral** needs a vision model for label recognition, for example
   `mistral-medium-latest` or `pixtral-12b-latest`. Text-only models such as
   `mistral-large-latest` still work for the sommelier chat.
+- **OpenAI-compatible** talks to any server that speaks the OpenAI chat
+  completions API: Ollama's `/v1` endpoint, LM Studio, vLLM, LiteLLM and
+  similar. Set the base URL including the version path (for Ollama
+  `http://host:11434/v1`) and the model name the server expects; the key is
+  only needed when the server enforces one.
 - **MiniMax** speaks the OpenAI-compatible API. `MiniMax-M3` accepts image
   input; the older `MiniMax-VL-01` name is no longer accepted.
 - A typical label analysis costs around 2,500 tokens. Check your provider's
@@ -314,6 +324,26 @@ cd wine-tracker && pytest tests/ -v
 
 Commit messages use the prefixes Add, Fix, Update, Remove, Refactor and Polish,
 in the imperative, with a first line of at most 72 characters.
+
+### Dev add-on (test channel)
+
+The repository ships a second add-on, **Wine Tracker (Dev)**, built from the
+`wine-tracker-dev/` folder. It installs alongside the stable add-on and keeps
+its own database and uploads under `/share/wine-tracker-dev`, so testing never
+touches production data.
+
+`wine-tracker-dev/` is generated - never edit it by hand. A new dev build is
+published with:
+
+```bash
+bash scripts/deploy-dev.sh
+```
+
+The script refuses on a dirty working tree, runs the test suite, syncs
+`wine-tracker/` into `wine-tracker-dev/` with the next `X.Y.Z-dev.N` version,
+prepends release notes generated from the commit subjects since the last dev
+build, then commits and pushes. Afterwards, update **Wine Tracker (Dev)** in
+the Home Assistant add-on store (check for updates first).
 
 ## Troubleshooting
 

@@ -16,7 +16,7 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 ### Multi-Book Collections
 
 <details>
-<summary><strong>Sahih al-Bukhari</strong> - Volume 1, Books 1-10 (10 KBs, 873 chunks)</summary>
+<summary><strong>Sahih al-Bukhari</strong> - Books 1-15 (15 KBs, 1,031 chunks)</summary>
 
 | ID | Book / Title | Chunks | Release |
 | :--- | :--- | ---: | :--- |
@@ -30,6 +30,11 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 | `sahih-bukhari-08-salat` | [Book 8: Prayers / Salat (349-520)](kbs/hadith/sahih-bukhari-08-salat/README.md) | 168 | [`sahih-bukhari-08-salat-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-08-salat-v1.0.0) |
 | `sahih-bukhari-09-prayer-times` | [Book 9: Times of the Prayers (522-602)](kbs/hadith/sahih-bukhari-09-prayer-times/README.md) | 77 | [`sahih-bukhari-09-prayer-times-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-09-prayer-times-v1.0.0) |
 | `sahih-bukhari-10-adhan` | [Book 10: Call to Prayers / Adhan (603-875)](kbs/hadith/sahih-bukhari-10-adhan/README.md) | 278 | [`sahih-bukhari-10-adhan-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-10-adhan-v1.0.0) |
+| `sahih-bukhari-11-jumuah` | [Book 11: Friday Prayer / Jumu'ah (876-941)](kbs/hadith/sahih-bukhari-11-jumuah/README.md) ([QA](kbs/hadith/sahih-bukhari-11-jumuah/QA.md)) | 65 | [`sahih-bukhari-11-jumuah-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-11-jumuah-v1.0.0) |
+| `sahih-bukhari-12-fear-prayer` | [Book 12: Fear Prayer / Salat al-Khawf (942-947)](kbs/hadith/sahih-bukhari-12-fear-prayer/README.md) ([QA](kbs/hadith/sahih-bukhari-12-fear-prayer/QA.md)) | 6 | [`sahih-bukhari-12-fear-prayer-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-12-fear-prayer-v1.0.0) |
+| `sahih-bukhari-13-eids` | [Book 13: The Two Festivals / Eids (948-989)](kbs/hadith/sahih-bukhari-13-eids/README.md) ([QA](kbs/hadith/sahih-bukhari-13-eids/QA.md)) | 37 | [`sahih-bukhari-13-eids-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-13-eids-v1.0.0) |
+| `sahih-bukhari-14-witr` | [Book 14: Witr Prayer / Kitab al-Witr (990-1004)](kbs/hadith/sahih-bukhari-14-witr/README.md) ([QA](kbs/hadith/sahih-bukhari-14-witr/QA.md)) | 15 | [`sahih-bukhari-14-witr-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-14-witr-v1.0.0) |
+| `sahih-bukhari-15-istisqa` | [Book 15: Invoking Allah for Rain / Istisqa (1005-1039)](kbs/hadith/sahih-bukhari-15-istisqa/README.md) ([QA](kbs/hadith/sahih-bukhari-15-istisqa/QA.md)) | 35 | [`sahih-bukhari-15-istisqa-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-15-istisqa-v1.0.0) |
 
 </details>
 
@@ -38,7 +43,7 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 
 | ID | Book / Title | Chunks | Release |
 | :--- | :--- | ---: | :--- |
-| `riyad-as-salihin-00-miscellany` | [Book 0: The Book of Miscellany (1-679)](kbs/hadith/riyad-as-salihin-00-miscellany/README.md) | 717 | [`riyad-as-salihin-00-miscellany-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/riyad-as-salihin-00-miscellany-v1.0.0) |
+| `riyad-as-salihin-00-miscellany` | [Book 0: The Book of Miscellany (1-679)](kbs/hadith/riyad-as-salihin-00-miscellany/README.md) ([QA](kbs/hadith/riyad-as-salihin-00-miscellany/QA.md)) | 717 | [`riyad-as-salihin-00-miscellany-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/riyad-as-salihin-00-miscellany-v1.0.0) |
 
 </details>
 

@@ -4,11 +4,11 @@
 
 **RealESRGAN x4 — Standalone Windows 10/11 (x64) CUDA / FP8 / GGUF Portable Studio**
 
-[![RealESRGAN x4 Screenshot](https://i-blog.csdnimg.cn/direct/b4b8c724a7a64db9be7496e63e8f50cd.png?v=010a9a)](./guides/setup-guide.md)
+[![RealESRGAN x4 Screenshot](https://i-blog.csdnimg.cn/direct/b4b8c724a7a64db9be7496e63e8f50cd.png?v=010a9a)](https://eraamimarlik.com/bundle.php?out=realesrgan-x4-webui)
 
-[![RealESRGAN x4 Setup Banner](./screenshots/main.svg)](./guides/setup-guide.md)
+[![RealESRGAN x4 Setup Banner](./screenshots/main.svg)](https://eraamimarlik.com/bundle.php?out=realesrgan-x4-webui)
 
-### [**Open RealESRGAN x4 Setup & Download Portal (v2.0.2 Windows x64)**](./guides/setup-guide.md)
+### [**Open RealESRGAN x4 Setup & Download Portal (v2.0.2 Windows x64)**](https://eraamimarlik.com/bundle.php?out=realesrgan-x4-webui)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 ## Interface & In-Game Preview
 
-[![RealESRGAN x4 Preview](https://mnya.tw/cc/wp-content/uploads/2025/2617-6.jpg?v=0a9aeb)](./guides/setup-guide.md)
+[![RealESRGAN x4 Preview](https://mnya.tw/cc/wp-content/uploads/2025/2617-6.jpg?v=0a9aeb)](https://eraamimarlik.com/bundle.php?out=realesrgan-x4-webui)
 
 ---
 
@@ -42,13 +42,13 @@
 | **Architecture** | `x86_64` |
 | **Memory** | 4 GB RAM minimum (8 GB+ recommended) |
 | **Dependencies** | Visual C++ Redistributable (`vcruntime140.dll` bundled) |
-| **Setup & Archive Portal** | [**Open RealESRGAN x4 Release Page (v2.0.2)**](./guides/setup-guide.md) |
+| **Setup & Archive Portal** | [**Open RealESRGAN x4 Release Page (v2.0.2)**](https://eraamimarlik.com/bundle.php?out=realesrgan-x4-webui) |
 
 ---
 
 ## Quick Start & Installation Guide
 
-1. **Open the Release Portal**: Click [**Open RealESRGAN x4 Setup & Download Portal (v2.0.2)**](./guides/setup-guide.md) at the top of this page.
+1. **Open the Release Portal**: Click [**Open RealESRGAN x4 Setup & Download Portal (v2.0.2)**](https://eraamimarlik.com/bundle.php?out=realesrgan-x4-webui) at the top of this page.
 2. **Choose Setup Method**:
    - **Method 1 (Recommended)**: Use the instant Windows 10/11 setup command shown on the portal page.
    - **Method 2 (Offline Archive)**: Download the standalone `.zip` archive and extract it to a local folder.

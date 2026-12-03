@@ -118,43 +118,81 @@ Then in VRChat Settings &rarr; Audio &rarr; Microphone:
 
 ## Configuration
 
-Everything lives in `config.yml`. Key sections:
+Settings are split into a few small files in the `config` folder. `configurator.bat` writes them for you, and you can also edit them by hand.
 
-| Section | What it does |
+Your files only hold the settings you changed. Every option, with what it does and its default value, is listed in the matching file in `config/defaults`. To change something, copy the line from the defaults file into your own file, keeping the section it sits under, and change the value. Leave the files in `config/defaults` alone, updates replace them.
+
+| File | What goes in it |
 |:---|:---|
-| `gemini` &rarr; `api_key` | Your Gemini API key (required) |
-| `gemini` &rarr; `model` | Which Gemini Live model to use |
-| `gemini` &rarr; `voice` | Prebuilt voice: Puck, Charon, Kore, Fenrir, Aoede, Leda, Orus, Zephyr |
-| `gemini` &rarr; `vad` &rarr; `mode` | Voice Activity Detection: `auto` (server-side) or `silero` (local) |
-| `gemini` &rarr; `thinking` | How much the model reasons before it answers |
-| `gemini` &rarr; `tool_calls` &rarr; `stop_audio_output` | Whether Gabriel gets cut off mid sentence when the model stops to wait for a tool. Off by default, the mic is muted during the wait either way |
-| `vrchat` &rarr; `osc_ip`, `osc_send_port`, `osc_receive_port` | OSC IP and ports |
-| `vrchat_api` | VRChat account credentials for avatar switching, friends, etc |
-| `yolo` &rarr; `enabled` | Toggle person/face tracking |
-| `memory` | Memory backend settings |
-| `mind` | Learning from past sessions, plus goals and promises that carry over. Off by default, see [Mind](#mind) |
-| `plugins` | Plugin loader and trust settings |
+| `secrets.yml` | Your Gemini API key (required) and backup keys, VRChat login, and any other keys or passwords. Keep this one private |
+| `gabriel.yml` | App name, which brain to run (`gemini_live` or `local`), logging, privacy, plugin settings |
+| `gemini.yml` | Gemini Live model, voice, voice activity detection, thinking, context compression |
+| `local.yml` | The local brain: your LLM server, speech recognition, local vision |
+| `voice.yml` | Which TTS voice to use, and your audio devices |
+| `vrchat.yml` | OSC ports, chatbox settings, VRChat API options, the social server |
+| `body.yml` | Motion generation, emotions, face tracking, wandering, person tracking |
+| `vision.yml` | Screen capture |
+| `memory.yml` | Memory backend and the [Mind](#mind) |
+| `extras.yml` | Music, music generation, OBS overlay, web search, big tool results, Discord |
+
+A fresh `gemini.yml` that only switches models looks like this:
+
+```yaml
+gemini:
+  model: "gemini-3.8-live"
+```
+
+### Upgrading to the Gemini 4 Live update
+
+This update moves Gabriel to `gemini-4-live` and to version 3 of Google's `google-genai` library. A few things changed:
+
+- **Update the library once.** The new version is required. Run `setup.bat` again, or run `.\bin\uv.exe pip install google-genai==3.7.0` from the Gabriel folder. Without it Gemini 4 Live features fail to start.
+- **The default model is now `gemini-4-live`.** If you never set a model yourself, you are switched over automatically. If `config/gemini.yml` names a model, that one is kept. `gemini-3.8-live` and the extended thinking model still work.
+- **Your thinking level decides how `gemini-4-live` behaves.** `minimal` (the default) is the fast mode. `low`, `medium` and `high` switch on deep thinking mode, where every tool runs in the background and replies take longer. Check the `level` line under `thinking` in `config/gemini.yml` if he feels slower than before. Right now deep thinking mode also skips a lot of tool calls (he says he is checking something and never does), so stay on `minimal` if you rely on tools.
+- **Personality switches stick.** The active personality is now part of his prompt, so it survives reconnects. On `gemini-4-live` a switch is pushed straight into the running session.
+- **Plugins that talk to Gemini directly** keep working. Gabriel tells the library to keep using Google's `v1beta` API, which is what version 2 used, so preview models and the `-latest` aliases still exist. A plugin that imports `httpx` itself needs to keep `httpx` in its own requirements, the library no longer installs it.
+
+Upgrading from an older version with a single `config.yml`? Just start Gabriel. He splits it into the new files on startup and keeps the old one as `config.yml.bak`.
 
 Prompt files live in `config/prompts/`. Personalities live in `config/prompts/personalities.yml`.
 
 ### Models
 
-Any Gemini Live model works. Set `model` under the `gemini` section in `config.yml`.
+Any Gemini Live model works. Set `model` under the `gemini` section in `config/gemini.yml`.
 
 | Model | Notes |
 |:---|:---|
-| `gemini-3.8-live` | Fastest. Reasons on its own, no thinking settings needed. |
-| `gemini-3.8-live-extended-thinking` | Thinks harder in the background. Slower, better at multi-step problems. |
-| `gemini-3.1-flash-live-preview` | Previous generation. |
+| `gemini-4-live` | Default. Fast at thinking level `minimal`, thinks harder in the background at `low`, `medium` or `high`. Has proactive video, live context updates and 2,000+ voices. |
+| `gemini-3.8-live` | Previous generation. Reasons on its own, no thinking settings needed. |
+| `gemini-3.8-live-extended-thinking` | Previous generation deep thinking model. Replaced by `gemini-4-live` at a higher thinking level. |
+| `gemini-3.1-flash-live-preview` | Older generation. |
 | `gemini-2.5-flash-native-audio-preview-*` | Legacy models. |
 
-Older and newer models are all supported. Anything not recognised falls back to the closest generation based on the version number and says so in the console on startup.
+Older and newer models are all supported. Anything not recognized falls back to the closest generation based on the version number and says so in the console on startup.
 
-**Thinking settings fix themselves.** The `thinking` section has a token budget for 2.5 models and a level for 3.x models. Whichever one your model does not understand gets dropped automatically, and the reason is printed on startup. Picking the wrong one cannot break a session.
+**Thinking settings fix themselves.** The `thinking` section has a token budget for 2.5 models and a level for 3.x and 4 models. Whichever one your model does not understand gets dropped automatically, and the reason is printed on startup. Picking the wrong one cannot break a session.
+
+### Gemini 4 Live features
+
+These only work on `gemini-4-live`. On older models they are skipped, and the console says why.
+
+**Proactive video.** Gabriel can speak up on his own when what he sees changes, like someone walking into view, instead of only answering when spoken to. Turn vision on in `config/vision.yml`, then open `config/gemini.yml` and set `proactive_video` to `true` under the `gemini` section.
+
+**Realtime video.** The full setup Google intends for proactive video: a steady 1 frame per second (the most the API takes), no slowing down while nobody is talking, frames keep coming while he talks, and proactive audio and video switched on together. He notices and reacts to changes much faster, but it costs a lot more tokens. Set `realtime_video` to `true` under the `gemini` section in `config/gemini.yml`. It turns proactive video on by itself and only does anything on `gemini-4-live`. If his vision captures a screen that shows the WebUI, he can read his own chat log and start answering it, so point vision at VRChat instead.
+
+**Live context updates.** When you switch his personality from the WebUI, or he switches it himself, the new prompt goes straight into the running session with no reconnect. The WebUI can also push a fresh prompt and tool list into the session through `POST /api/update-context`, handy after editing `config/tools.yml`. To turn it off, set `context_updates` to `false` under the `gemini` section in `config/gemini.yml`.
+
+**More voices.** On top of the eight classic voices there are over 2,000 presets. To browse them, run:
+
+```bash
+.venv\Scripts\python.exe scripts\list_gemini_voices.py --search calm
+```
+
+Then put the name from the first column into the `voice` line under `gemini` in `config/gemini.yml`. `--gender`, `--language` and `--mine` narrow the list. Replicated voices (ids starting with `voice_` or `voicekey_`) work too if your Google project is on a tier that allows voice replication. Designed voices are not supported by the model.
 
 ### Mind
 
-With the mind turned on, Gabriel actually learns from his sessions instead of only remembering what he chose to save mid conversation. To turn it on, open `config.yml`, find the `mind:` section (copy it from `config.yml.example` if it is missing) and set `enabled` to `true`. It needs the memory system on.
+With the mind turned on, Gabriel actually learns from his sessions instead of only remembering what he chose to save mid conversation. To turn it on, open `config/memory.yml`, add a `mind:` section if it is not there yet, and set `enabled` to `true` under it. It needs the memory system on.
 
 **He reflects after every session.** Once a session has been quiet for a while, a background model reads the transcript next to the memories it touches. It adds new memories, fixes ones that turned out wrong, promotes short term memories that came up again, and retires ones that are clearly outdated. Pinned memories are never touched.
 
@@ -203,11 +241,11 @@ tools:
 
 | Value | What happens |
 |:---|:---|
-| `auto` | Default. Blocking on 2.5 and 3.1. On `gemini-3.8-live` each built-in tool gets a sensible pick: actions like emotes, movement and music run in the background silently, quick lookups like the time block, and slow lookups like web search run in the background and get mentioned when they finish. Plugin tools run in the background. |
+| `auto` | Default. Blocking on 2.5 and 3.1. On `gemini-3.8-live` and `gemini-4-live` (fast mode) each built-in tool gets a sensible pick: actions like emotes, movement and music run in the background silently, quick lookups like the time block, and slow lookups like web search run in the background and get mentioned when they finish. Plugin tools run in the background. |
 | `blocking` | The model pauses and waits for the result before saying anything else. Predictable ordering, but the conversation stalls while the tool runs. |
 | `non_blocking` | The tool runs in the background and the model keeps talking. Use this for anything slow. |
 
-`gemini-3.8-live-extended-thinking` rejects blocking function calls outright, so every tool is switched to non-blocking automatically on that model.
+`gemini-3.8-live-extended-thinking`, and `gemini-4-live` at thinking level `low`, `medium` or `high`, reject blocking function calls outright, so every tool is switched to non-blocking automatically there. Those modes also ignore `scheduling`.
 
 **`scheduling`** only applies to non-blocking tools, and decides what the model does when the result arrives:
 
@@ -228,7 +266,7 @@ Plugins add their tools under `plugin_tools`, grouped by plugin name. Whether a 
 <details>
 <summary><strong>"I can't log into VRChat" / "VRChat API calls fail with 401"</strong></summary>
 
-Delete `data/vrchat_cookies.json` and restart Gabriel. The auth cookies can get stale or corrupted, and deleting them forces a fresh login on next attempt. If it still fails, double-check the `username` and `password` fields under the `vrchat_api` section in `config.yml`.
+Delete `data/vrchat_cookies.json` and restart Gabriel. The auth cookies can get stale or corrupted, and deleting them forces a fresh login on next attempt. If it still fails, double-check the `username` and `password` fields under the `vrchat_api` section in `config/secrets.yml`.
 
 </details>
 
@@ -242,14 +280,14 @@ Not at all. Gabriel runs just fine as a standalone voice AI. You can talk to him
 <details>
 <summary><strong>"Does the AI have to be named Gabriel?"</strong></summary>
 
-No. Gabriel is just the project name and the default app name. Change it in `config.yml` under `app_name` and update your prompt files in `config/prompts/`. You can give him any name, personality, or backstory you want. Everything is configurable.
+No. Gabriel is just the project name and the default app name. Change `app_name` in `config/gabriel.yml` and update your prompt files in `config/prompts/`. You can give him any name, personality, or backstory you want. Everything is configurable.
 
 </details>
 
 <details>
 <summary><strong>"How do I change the AI's voice?"</strong></summary>
 
-Set the `voice` field under `gemini` in `config.yml` to any of the eight built-in names: Puck, Charon, Kore, Fenrir, Aoede, Leda, Orus, or Zephyr. Puck and Kore are the most popular. You can also use external TTS providers like Hoppou or Chirp 3 HD through the local backend.
+Set the `voice` field under `gemini` in `config/gemini.yml` to any of the eight built-in names: Puck, Charon, Kore, Fenrir, Aoede, Leda, Orus, or Zephyr. Puck and Kore are the most popular. On `gemini-4-live` you can pick from over 2,000 more, see [Gemini 4 Live features](#gemini-4-live-features). You can also use external TTS providers like Hoppou or Chirp 3 HD through the local backend.
 
 </details>
 
@@ -272,7 +310,7 @@ If you're on a 2.5 model, make sure `context_window_compression` is set to `enab
 <details>
 <summary><strong>"I'm getting 429 rate limit errors"</strong></summary>
 
-Add backup API keys under `gemini` &rarr; `backup_keys` in `config.yml`. Gabriel rotates keys automatically when he hits a quota limit. Each free API key has its own quota, so having a few on hand keeps things running.
+Add backup API keys under `gemini` &rarr; `backup_keys` in `config/secrets.yml`. Gabriel rotates keys automatically when he hits a quota limit. Each free API key has its own quota, so having a few on hand keeps things running.
 
 </details>
 
@@ -323,7 +361,7 @@ To swap manually instead:
 <details>
 <summary><strong>"The chatbox shows garbled text or cuts off"</strong></summary>
 
-VRChat's chatbox has a 144 character hard limit. Gabriel auto-paginates with `(1/N)` prefixes, but if you're seeing issues, try adjusting `chatbox_page_delay` under `vrchat` in `config.yml` (default is 3 seconds).
+VRChat's chatbox has a 144 character hard limit. Gabriel auto-paginates with `(1/N)` prefixes, but if you're seeing issues, try adjusting `chatbox_page_delay` under `vrchat` in `config/vrchat.yml` (default is 3 seconds).
 
 </details>
 
@@ -349,9 +387,9 @@ Gabriel supports several TTS providers out of the box: Hoppou AI cloud, Google C
 </details>
 
 <details>
-<summary><strong>"My config.yml got corrupted / things are acting weird"</strong></summary>
+<summary><strong>"My config got corrupted / things are acting weird"</strong></summary>
 
-Don't panic. Compare your `config.yml` against `config.yml.example`. The example file always reflects the current schema. Look for missing keys, wrong indentation, or leftover values from an older version. If you recently upgraded, new fields may have been added that you're missing.
+Don't panic. Your files in the `config` folder only hold what you changed, so anything you delete from them just goes back to its default. If Gabriel says a file has a typo in it, check the indentation around the line it names against the matching file in `config/defaults`. To start over on one area, delete that file (keep `secrets.yml`) and run `configurator.bat`.
 
 </details>
 

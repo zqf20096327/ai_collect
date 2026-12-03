@@ -10,9 +10,7 @@ developer, and a self-hosted router for a whole team. MIT licensed.
 [![license](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 <p>
-  <img src="docs/screenshots/desktop-panel.png" alt="The OrcaRouter Lite menu-bar panel: today's spend against a daily budget, connected coding agents and provider health" width="340">
-  <img src="docs/screenshots/desktop-setup.png" alt="First-run setup: detected coding agents, where requests go, and a daily budget" width="420">
-</p>
+  <img src="docs/screenshots/desktop-panel.png" alt="The OrcaRouter Lite menu-bar panel: today's spend against a daily budget, connected coding agents and provider health" width="340"></p>
 
 ## Works with
 
@@ -77,7 +75,7 @@ coding agents to it, and shows what they spend.
 - **Works with your team's gateway.** `orca login https://ai-gw.example.com --key …` (or "Join my company's gateway" in setup) points your agents at the gateway your platform team runs; `orca logout` restores them.
 
 **Install.** Just the app: it carries its own engine and a local SQLite file, so there's no
-server or database to set up. Installers (`.dmg`, `.deb`, `.AppImage`, `.msi`) are built by
+server or database to set up. Installers (`.dmg`, `.deb`, `.AppImage`, `.exe`) are built by
 [`desktop.yml`](./.github/workflows/desktop.yml) and attached to each release, starting with
 the next tagged version. **[INSTALL.md](./INSTALL.md)** covers downloading a build today, opening
 it before it's code-signed, first run, start at login and uninstalling. Without the app, the
@@ -95,8 +93,10 @@ uvx --from git+https://github.com/Continuum-AI-Corp/OrcaRouter-Lite orca connect
 uvx --from git+https://github.com/Continuum-AI-Corp/OrcaRouter-Lite orca status
 ```
 
-`orca up` serves the panel at `http://127.0.0.1:8765/desktop/panel.html`; to build the
-menu-bar app itself, see [`desktop/`](./desktop/README.md). Once the first release is out,
+`orca up` serves the panel at
+`http://127.0.0.1:8765/desktop/panel.html#key=<contents of ~/.orcarouter-lite/app.key>`
+(the key signs the page in to the engine; without it the panel shows "Orca can't sign in").
+To build the menu-bar app itself, see [`desktop/`](./desktop/README.md). Once the first release is out,
 macOS users can also `brew install --cask continuum-ai-corp/tap/orcarouter-lite`.
 
 Today's spend in Claude Code's status bar: add this to `~/.claude/settings.json`.
