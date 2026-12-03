@@ -2451,16 +2451,16 @@
    "JavaScript": 8,
    "HTML": 8
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261202",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261126"
+   "commit": "20261203"
   },
-  "commit_90d": 223,
-  "commit_7d": 16,
+  "commit_90d": 240,
+  "commit_7d": 17,
   "rel_pub": "2026-11-06",
   "rel_days": 26,
   "rel_n90": 2,

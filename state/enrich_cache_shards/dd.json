@@ -1845,16 +1845,16 @@
    "Svelte": 10,
    "CSS": 4
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 1147,
-  "commit_7d": 68
+  "commit_90d": 838,
+  "commit_7d": 24
  },
  "Anil-matcha/MiniMax-H3-API": {
   "rel_ver": null,

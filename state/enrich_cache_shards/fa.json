@@ -200,12 +200,12 @@
   }
  },
  "natolambert/rlhf-book": {
-  "commit_7d": 0,
-  "commit_90d": 17,
-  "rel_ver": "book/v0.12",
-  "rel_pub": "2026-09-11",
-  "rel_days": 76,
-  "rel_n90": 1,
+  "commit_7d": 3,
+  "commit_90d": 18,
+  "rel_ver": "book/v0.13",
+  "rel_pub": "2026-11-29",
+  "rel_days": 4,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -220,10 +220,10 @@
    "Makefile": 3,
    "JavaScript": 2
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -4,7 +4,7 @@
   "commit_90d": 6,
   "rel_ver": "v7.0.2",
   "rel_pub": "2026-11-03",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "TypeScript": 2,
    "HTML": 2
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

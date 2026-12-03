@@ -186,11 +186,11 @@
   }
  },
  "lightly-ai/lightly": {
-  "commit_90d": 36,
-  "commit_7d": 1,
+  "commit_90d": 35,
+  "commit_7d": 2,
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-11-10",
-  "rel_days": 16,
+  "rel_days": 23,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -203,10 +203,10 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4388,7 +4388,7 @@
  "Protocol-zero-0/evolution-kernel": {
   "rel_ver": "v1.1.2",
   "rel_pub": "2026-05-26",
-  "rel_days": 161,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4401,9 +4401,9 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "release": "20261103",
+   "release": "20261203",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103",

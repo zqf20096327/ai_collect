@@ -4913,12 +4913,12 @@
   }
  },
  "YDHCUI/manjusaka": {
-  "commit_90d": 0,
+  "commit_90d": 5,
   "commit_7d": 0,
-  "rel_ver": "v1.2.1",
-  "rel_pub": "2026-03-27",
-  "rel_days": 221,
-  "rel_n90": 0,
+  "rel_ver": "v2.1",
+  "rel_pub": "2026-11-06",
+  "rel_days": 27,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4933,10 +4933,10 @@
    "JavaScript": 5,
    "C": 3
   },
-  "enriched_at": "20261103",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261103",
-   "release": "20261103",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103"

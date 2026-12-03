@@ -1,10 +1,10 @@
 {
  "jingyaogong/minimind": {
-  "commit_7d": 17,
-  "commit_90d": 89,
+  "commit_7d": 0,
+  "commit_90d": 84,
   "rel_ver": "v2",
   "rel_pub": "2025-10-21",
-  "rel_days": 401,
+  "rel_days": 408,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -16,10 +16,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

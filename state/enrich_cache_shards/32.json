@@ -114,12 +114,12 @@
   }
  },
  "clearml/clearml": {
-  "commit_7d": 4,
-  "commit_90d": 32,
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-11-03",
-  "rel_days": 23,
-  "rel_n90": 1,
+  "commit_7d": 6,
+  "commit_90d": 39,
+  "rel_ver": "v2.3.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 4,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -130,10 +130,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4565,16 +4565,16 @@
    "JavaScript": 3,
    "Shell": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261201",
    "security": "20261101",
    "contrib": "20261101",
    "lang": "20261101",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 13,
-  "commit_7d": 13
+  "commit_90d": 185,
+  "commit_7d": 24
  },
  "BruceKe365/STM32F411-PPG-Pulse-Monitor": {
   "rel_ver": "v1.0.0",

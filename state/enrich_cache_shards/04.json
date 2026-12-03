@@ -441,13 +441,13 @@
   }
  },
  "whitecircle/halo": {
-  "commit_7d": 26,
-  "commit_90d": 99,
-  "rel_ver": "v1.3.0rc1",
-  "rel_pub": "2026-11-08",
-  "rel_days": 18,
-  "rel_n90": 4,
-  "rel_pre": true,
+  "commit_7d": 57,
+  "commit_90d": 155,
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 2,
+  "rel_n90": 6,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -461,10 +461,10 @@
    "Dockerfile": 0,
    "HCL": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261126",
    "contrib": "20261017",
    "lang": "20261017"

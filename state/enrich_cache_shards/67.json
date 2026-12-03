@@ -64,12 +64,12 @@
  },
  "chaitin/PandaWiki": {
   "commit_7d": 2,
-  "commit_90d": 25,
-  "rel_ver": "v3.87.8",
-  "rel_pub": "2026-11-23",
-  "rel_days": 3,
-  "rel_n90": 8,
-  "rel_pre": true,
+  "commit_90d": 27,
+  "rel_ver": "v3.87.9",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -83,10 +83,10 @@
    "JavaScript": 1,
    "EJS": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1251,15 +1251,15 @@
    "TypeScript": 99,
    "JavaScript": 1
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 1,
+  "commit_90d": 10,
   "commit_7d": 0
  },
  "rwliebs/Dossier": {

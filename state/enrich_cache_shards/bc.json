@@ -4321,8 +4321,8 @@
   }
  },
  "mbarinov/repogpt": {
-  "commit_90d": 7,
-  "commit_7d": 7,
+  "commit_90d": 11,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4335,10 +4335,10 @@
    "CSS": 5,
    "JavaScript": 0
   },
-  "enriched_at": "20261103",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261103",
-   "release": "20261103",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103"

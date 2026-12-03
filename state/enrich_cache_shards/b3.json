@@ -52,12 +52,12 @@
   }
  },
  "tensorflow/tensorboard": {
-  "commit_90d": 10,
+  "commit_90d": 12,
   "commit_7d": 2,
-  "rel_ver": "2.21.0",
-  "rel_pub": "2026-06-29",
-  "rel_days": 150,
-  "rel_n90": 0,
+  "rel_ver": "2.22.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -72,10 +72,10 @@
    "Rust": 3,
    "HTML": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

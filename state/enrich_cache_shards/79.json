@@ -271,11 +271,11 @@
   }
  },
  "fraunhoferportugal/tsfel": {
-  "commit_7d": 2,
+  "commit_7d": 0,
   "commit_90d": 24,
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -288,10 +288,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5018,16 +5018,16 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261202",
    "security": "20261111",
    "contrib": "20261111",
    "lang": "20261111",
-   "commit": "20261126"
+   "commit": "20261203"
   },
-  "commit_90d": 1714,
-  "commit_7d": 234
+  "commit_90d": 1965,
+  "commit_7d": 223
  },
  "byte-od/mixture-of-scars": {
   "rel_ver": null,

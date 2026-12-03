@@ -301,12 +301,12 @@
   }
  },
  "milvus-io/pymilvus": {
-  "commit_7d": 2,
-  "commit_90d": 27,
-  "rel_ver": "v3.0.3",
-  "rel_pub": "2026-11-10",
-  "rel_days": 16,
-  "rel_n90": 3,
+  "commit_7d": 3,
+  "commit_90d": 30,
+  "rel_ver": "v3.0.4",
+  "rel_pub": "2026-11-30",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -320,10 +320,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

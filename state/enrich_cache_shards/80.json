@@ -4827,11 +4827,11 @@
    "PowerShell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261203",
   "dim_ts": {
    "commit": "20261201",
    "release": "20261201",
-   "security": "20261103",
+   "security": "20261203",
    "contrib": "20261103",
    "lang": "20261103"
   }

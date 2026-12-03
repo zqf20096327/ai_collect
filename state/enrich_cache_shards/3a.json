@@ -1,11 +1,11 @@
 {
  "TauricResearch/TradingAgents": {
-  "commit_7d": 3,
-  "commit_90d": 262,
+  "commit_7d": 0,
+  "commit_90d": 241,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-11-25",
-  "rel_days": 1,
-  "rel_n90": 9,
+  "rel_days": 8,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -17,10 +17,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -2283,10 +2283,10 @@
   }
  },
  "ai-job-search-dev/ai-job-search": {
-  "commit_90d": 237,
-  "commit_7d": 6,
-  "rel_ver": "v2.1.0",
-  "rel_pub": "2026-11-23",
+  "commit_90d": 238,
+  "commit_7d": 17,
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-11-30",
   "rel_days": 3,
   "rel_n90": 8,
   "rel_pre": false,
@@ -2304,10 +2304,10 @@
    "TypeScript": 34,
    "TeX": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261121",
    "contrib": "20261022",
    "lang": "20261022"

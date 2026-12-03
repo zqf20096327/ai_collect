@@ -4479,11 +4479,11 @@
   }
  },
  "EvolvingLMMs-Lab/LLaVA-OneVision-2.5": {
-  "commit_90d": 186,
-  "commit_7d": 0,
+  "commit_90d": 166,
+  "commit_7d": 1,
   "rel_ver": "2.0",
   "rel_pub": "2026-08-06",
-  "rel_days": 112,
+  "rel_days": 119,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4499,10 +4499,10 @@
    "Cuda": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119"

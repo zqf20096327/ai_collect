@@ -1709,16 +1709,16 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 259,
-  "commit_7d": 14
+  "commit_90d": 164,
+  "commit_7d": 1
  },
  "ultralytics/.github": {
   "rel_ver": null,
@@ -4698,11 +4698,11 @@
   "commit_7d": 44
  },
  "Banan1cee/whale_girl": {
-  "commit_90d": 680,
-  "commit_7d": 82,
-  "rel_ver": "v4.1.8.2",
-  "rel_pub": "2026-11-22",
-  "rel_days": 4,
+  "commit_90d": 807,
+  "commit_7d": 120,
+  "rel_ver": "v4.2.2",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4718,10 +4718,10 @@
    "PowerShell": 5,
    "Inno Setup": 2
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261107",
    "contrib": "20261107",
    "lang": "20261107"

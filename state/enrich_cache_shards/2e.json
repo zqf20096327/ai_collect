@@ -1300,16 +1300,16 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 1163,
-  "commit_7d": 8
+  "commit_90d": 1210,
+  "commit_7d": 3
  },
  "friday-memory/friday": {
   "rel_ver": "v1.5.2",

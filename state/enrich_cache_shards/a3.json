@@ -5034,8 +5034,8 @@
   }
  },
  "kokonut-labs/kokonutui": {
-  "commit_90d": 716,
-  "commit_7d": 3,
+  "commit_90d": 771,
+  "commit_7d": 49,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5050,10 +5050,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"

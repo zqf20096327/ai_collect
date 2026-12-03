@@ -3850,10 +3850,10 @@
   }
  },
  "pbakaus/impeccable": {
-  "commit_90d": 2259,
-  "commit_7d": 130,
-  "rel_ver": "skill-v4.11.1",
-  "rel_pub": "2026-11-26",
+  "commit_90d": 2603,
+  "commit_7d": 408,
+  "rel_ver": "engine-v0.1.36",
+  "rel_pub": "2026-12-03",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -3870,10 +3870,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261128",
    "contrib": "20261029",
    "lang": "20261029"

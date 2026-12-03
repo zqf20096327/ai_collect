@@ -56,11 +56,11 @@
   }
  },
  "GoogleCloudPlatform/kubectl-ai": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 26,
+  "commit_7d": 24,
   "rel_ver": "v0.0.31",
   "rel_pub": "2026-03-27",
-  "rel_days": 244,
+  "rel_days": 251,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -76,10 +76,10 @@
    "Makefile": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1455,16 +1455,16 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 717,
-  "commit_7d": 86
+  "commit_90d": 978,
+  "commit_7d": 130
  },
  "Everfern-AI/Everfern": {
   "rel_ver": "v1.3.0",

@@ -2569,12 +2569,12 @@
   }
  },
  "Ephemeral-AI-Lab/layerfs": {
-  "commit_90d": 4088,
-  "commit_7d": 0,
-  "rel_ver": "v1.1.0",
-  "rel_pub": "2026-10-24",
-  "rel_days": 33,
-  "rel_n90": 11,
+  "commit_90d": 6292,
+  "commit_7d": 369,
+  "rel_ver": "v2.0.0-rc.2",
+  "rel_pub": "2026-12-01",
+  "rel_days": 2,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -2592,10 +2592,10 @@
    "Shell": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261121",
    "contrib": "20261022",
    "lang": "20261022"

@@ -79,11 +79,11 @@
   }
  },
  "uber/causalml": {
-  "commit_7d": 11,
-  "commit_90d": 17,
+  "commit_7d": 7,
+  "commit_90d": 24,
   "rel_ver": "v0.18.0",
   "rel_pub": "2026-10-12",
-  "rel_days": 45,
+  "rel_days": 52,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -97,10 +97,10 @@
    "Cython": 21,
    "Makefile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

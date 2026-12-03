@@ -1704,16 +1704,16 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 190,
-  "commit_7d": 47
+  "commit_90d": 623,
+  "commit_7d": 150
  },
  "geoffsmith82/Symposium2023": {
   "rel_ver": null,

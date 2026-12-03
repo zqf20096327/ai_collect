@@ -136,10 +136,10 @@
  },
  "mlpack/mlpack": {
   "commit_7d": 4,
-  "commit_90d": 23,
+  "commit_90d": 25,
   "rel_ver": "4.8.0",
   "rel_pub": "2026-06-09",
-  "rel_days": 170,
+  "rel_days": 177,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -155,10 +155,10 @@
    "Python": 1,
    "Shell": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

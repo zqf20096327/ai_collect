@@ -705,8 +705,8 @@
   }
  },
  "Fangx-AI/one-person-company-journal": {
-  "commit_90d": 20,
-  "commit_7d": 0,
+  "commit_90d": 16,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -720,10 +720,10 @@
    "CSS": 6,
    "HTML": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261126",
    "contrib": "20261018",
    "lang": "20261018"

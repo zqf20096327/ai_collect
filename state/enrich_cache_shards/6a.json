@@ -2794,18 +2794,18 @@
    "Standard ML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261203",
    "security": "20261120",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261126"
+   "commit": "20261203"
   },
-  "commit_90d": 513,
-  "commit_7d": 128,
+  "commit_90d": 628,
+  "commit_7d": 91,
   "rel_pub": "2026-11-24",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -4708,10 +4708,10 @@
    "Shell": 9,
    "Jinja": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261127",
-   "security": "20261103",
+   "security": "20261203",
    "contrib": "20261103",
    "lang": "20261103",
    "commit": "20261130"

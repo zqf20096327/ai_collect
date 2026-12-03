@@ -4833,11 +4833,11 @@
   }
  },
  "pluja/anysub": {
-  "commit_90d": 304,
-  "commit_7d": 8,
+  "commit_90d": 300,
+  "commit_7d": 0,
   "rel_ver": "v4.4.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -4853,10 +4853,10 @@
    "JavaScript": 7,
    "Shell": 4
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112"

@@ -56,11 +56,11 @@
   }
  },
  "EthicalML/awesome-production-machine-learning": {
-  "commit_7d": 1,
-  "commit_90d": 25,
-  "rel_ver": "release-2026-11-01",
-  "rel_pub": "2026-11-01",
-  "rel_days": 25,
+  "commit_7d": 0,
+  "commit_90d": 22,
+  "rel_ver": "release-2026-12-01",
+  "rel_pub": "2026-12-01",
+  "rel_days": 2,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -70,10 +70,10 @@
   "sec_ids": [],
   "contrib_n": 204,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

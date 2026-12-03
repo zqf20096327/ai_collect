@@ -3041,16 +3041,16 @@
    "Java": 1,
    "Python": 0
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261122",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 290,
-  "commit_7d": 30
+  "commit_90d": 182,
+  "commit_7d": 0
  },
  "bonc-ai/cogseed": {
   "rel_ver": "v1.3.0",

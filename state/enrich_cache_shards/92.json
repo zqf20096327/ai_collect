@@ -375,11 +375,11 @@
   }
  },
  "functime-org/functime": {
-  "commit_7d": 12,
-  "commit_90d": 12,
+  "commit_7d": 6,
+  "commit_90d": 21,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-05-03",
-  "rel_days": 207,
+  "rel_days": 214,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -393,10 +393,10 @@
    "Rust": 2,
    "Just": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

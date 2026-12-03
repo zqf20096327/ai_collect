@@ -102,11 +102,11 @@
   }
  },
  "EleutherAI/gpt-neox": {
-  "commit_7d": 29,
-  "commit_90d": 43,
+  "commit_7d": 24,
+  "commit_90d": 67,
   "rel_ver": "v2.0",
   "rel_pub": "2023-03-10",
-  "rel_days": 1357,
+  "rel_days": 1364,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -122,10 +122,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1682,15 +1682,15 @@
    "JavaScript": 0,
    "Astro": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 0,
+  "commit_90d": 1884,
   "commit_7d": 0
  },
  "planetf1/otelite": {

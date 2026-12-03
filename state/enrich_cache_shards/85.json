@@ -252,12 +252,12 @@
   }
  },
  "geekjourneyx/md2wechat-skill": {
-  "commit_7d": 0,
-  "commit_90d": 29,
-  "rel_ver": "v3.8.0",
-  "rel_pub": "2026-09-24",
-  "rel_days": 63,
-  "rel_n90": 6,
+  "commit_7d": 3,
+  "commit_90d": 27,
+  "rel_ver": "v3.9.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 6,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -272,10 +272,10 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -195,12 +195,12 @@
   }
  },
  "GuDong2003/xianyu-auto-reply-fix": {
-  "commit_7d": 3,
-  "commit_90d": 87,
-  "rel_ver": "v2.0.14",
-  "rel_pub": "2026-11-12",
-  "rel_days": 14,
-  "rel_n90": 7,
+  "commit_7d": 10,
+  "commit_90d": 100,
+  "rel_ver": "v2.0.16",
+  "rel_pub": "2026-11-30",
+  "rel_days": 3,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -215,10 +215,10 @@
    "CSS": 3,
    "Shell": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

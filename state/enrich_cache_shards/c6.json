@@ -2457,16 +2457,16 @@
    "CSS": 3,
    "Rust": 2
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261121",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261103"
+   "commit": "20261203"
   },
-  "commit_90d": 691,
-  "commit_7d": 42
+  "commit_90d": 747,
+  "commit_7d": 68
  },
  "richchang0721-boop/it-diagnostic-agent": {
   "rel_ver": null,
