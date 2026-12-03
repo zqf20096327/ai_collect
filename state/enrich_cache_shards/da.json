@@ -31,11 +31,11 @@
   }
  },
  "Yorko/mlcourse.ai": {
-  "commit_7d": 0,
+  "commit_7d": 3,
   "commit_90d": 3,
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-01-16",
-  "rel_days": 1734,
+  "rel_days": 1782,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -49,10 +49,10 @@
    "HTML": 9,
    "Makefile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4729,6 +4729,79 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "BarrierPupa58/Upscayl": {
+  "commit_90d": 15,
+  "commit_7d": 15,
+  "rel_ver": "2.16.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "commit": "20261203",
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "badchars/dns-security-mcp": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-06-26",
+  "rel_days": 160,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "madmicrowave/mobile-agent-control": {
+  "rel_ver": "v3.2.4",
+  "rel_pub": "2026-11-10",
+  "rel_days": 23,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 52,
+   "JavaScript": 48,
+   "Shell": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

@@ -5323,13 +5323,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261203"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "Wither033/ComfyUI-Krea2-PixelHead": {
   "rel_ver": null,
@@ -5470,6 +5473,147 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "Kevinlearynet/agentic-wp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PHP": 76,
+   "SCSS": 21,
+   "Shell": 2,
+   "CSS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "MarcoYou/open-esg-korea": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-09-24",
+  "rel_days": 70,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "expl01t-search/exteragram-plugin-skill": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "PowerShell": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "slauger/domain-dev-with-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "CSS": 74,
+   "Shell": 14,
+   "Makefile": 12
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "ranajahanzaib/construction-scope-normalizer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 40,
+   "TypeScript": 29,
+   "CSS": 23,
+   "Rust": 3,
+   "Go": 3
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "ashwinsreedhar28/dissident": {
+  "rel_ver": "v0.2.5",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 80,
+   "HTML": 18,
+   "Shell": 2
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

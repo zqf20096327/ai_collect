@@ -5185,5 +5185,25 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "Rugvedrc/Smart-Finance-LSTM": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 71,
+   "Python": 29
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

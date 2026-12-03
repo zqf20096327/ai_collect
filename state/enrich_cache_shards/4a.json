@@ -4848,5 +4848,91 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "blessingyakubu400-art/coregold-usdt-vcc-openai-aws-reinvent-partnership-cloud-compute-billing-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "srevinsaju/simkl-mcp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 63,
+   "TypeScript": 29,
+   "HTML": 6,
+   "CSS": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "omer-yehuda/plugins": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 59,
+   "Python": 35,
+   "HTML": 6
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "penyy8540-bit/tiktok-ads-agent-kit": {
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 97,
+   "Python": 3,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

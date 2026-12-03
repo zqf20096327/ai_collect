@@ -1692,13 +1692,16 @@
    "Shell": 43,
    "Just": 4
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261019",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261203"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "gmalivenko/onnx-opcounter": {
   "rel_ver": null,
@@ -5075,6 +5078,72 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "MiniMax-AI/MiniMax-M4": {
+  "commit_90d": 8,
+  "commit_7d": 8,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "commit": "20261203",
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "Hrirake/NativeLab": {
+  "rel_ver": "v0.3.85",
+  "rel_pub": "2026-09-24",
+  "rel_days": 70,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 88,
+   "Kotlin": 6,
+   "HTML": 2,
+   "JavaScript": 2,
+   "C": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "nagisanzenin/freshness-protocol": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

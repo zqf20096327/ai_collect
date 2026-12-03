@@ -5248,5 +5248,57 @@
    "contrib": "20261201",
    "lang": "20261201"
   }
+ },
+ "shisisishi/wechat-agent-bridge": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 94,
+   "HTML": 5,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "tymoshenko-dmytro/seo-writer-agent": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-11-01",
+  "rel_days": 32,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 86,
+   "HTML": 8,
+   "CSS": 3,
+   "JavaScript": 3,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

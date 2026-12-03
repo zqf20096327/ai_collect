@@ -5292,5 +5292,32 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "calchiwo/ExplainThisRepo": {
+  "rel_ver": "v0.29.0",
+  "rel_pub": "2026-10-03",
+  "rel_days": 61,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "Python": 48,
+   "TypeScript": 47,
+   "Shell": 3,
+   "C#": 1,
+   "Makefile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

@@ -4986,5 +4986,54 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "Azimml/adaptive-test-time-compute": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 38,
+   "JavaScript": 23,
+   "CSS": 21,
+   "HTML": 17,
+   "Makefile": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "lanlan0811/Tianshu-Canvas": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 44,
+   "TypeScript": 44,
+   "HTML": 6,
+   "CSS": 6
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

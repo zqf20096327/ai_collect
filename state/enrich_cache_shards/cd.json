@@ -4833,13 +4833,16 @@
   "lang": {
    "Swift": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261118",
    "security": "20261118",
    "contrib": "20261118",
-   "lang": "20261118"
-  }
+   "lang": "20261118",
+   "commit": "20261203"
+  },
+  "commit_90d": 45,
+  "commit_7d": 20
  },
  "byrishi/punchcutter": {
   "rel_ver": "v1.3.1",
@@ -5280,6 +5283,32 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "yokadeeds-dev/yoka-cubase-mcp": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-06-12",
+  "rel_days": 174,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "JavaScript": 14,
+   "PowerShell": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

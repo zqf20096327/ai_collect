@@ -5028,5 +5028,29 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "aattaran/subagents-mcp": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 98,
+   "Shell": 2
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

@@ -527,11 +527,11 @@
   }
  },
  "google-deepmind/clrs": {
-  "commit_90d": 6,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 1,
   "rel_ver": "v2.0.3",
   "rel_pub": "2025-01-25",
-  "rel_days": 630,
+  "rel_days": 677,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -544,10 +544,10 @@
    "Jupyter Notebook": 88,
    "Python": 12
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4963,6 +4963,73 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "hao-ai-lab/rsipod-to-be-archived": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 92,
+   "JavaScript": 3,
+   "HTML": 3,
+   "CSS": 2,
+   "TLA": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "AI-Prompt-Development/prompt-engineering-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "Kirby54/whale": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 78,
+   "CSS": 11,
+   "Rust": 7,
+   "HTML": 3,
+   "Python": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

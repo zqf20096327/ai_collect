@@ -2984,8 +2984,8 @@
   }
  },
  "todoforai/cli": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.1.106",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -2997,13 +2997,20 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261022",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "release": "20261022",
+   "release": "20261203",
    "security": "20261022",
    "contrib": "20261022",
-   "lang": "20261022"
-  }
+   "lang": "20261022",
+   "commit": "20261203"
+  },
+  "commit_90d": 178,
+  "commit_7d": 10,
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false
  },
  "zulip/zulipmcp": {
   "rel_ver": null,
@@ -5668,6 +5675,93 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "outerbounds/metaflowbot": {
+  "rel_ver": "1.0.3",
+  "rel_pub": "2021-10-07",
+  "rel_days": 1883,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "jmarianodaa-ctrl/gemini-live-translation-ai-cross-border-business-communication": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "unytics/bi-components": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 97,
+   "HTML": 3
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "Azimml/trellis-webgpu": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 78,
+   "JavaScript": 18,
+   "HTML": 4,
+   "Shell": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

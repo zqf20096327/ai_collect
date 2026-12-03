@@ -1285,8 +1285,8 @@
   }
  },
  "microsoft/SharePoint-Embedded-Samples": {
-  "commit_7d": 0,
-  "commit_90d": 25,
+  "commit_7d": 4,
+  "commit_90d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1301,10 +1301,10 @@
    "JavaScript": 5,
    "HTML": 3
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4821,6 +4821,33 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "niuniu-869/no-longer-formatting-more": {
+  "rel_ver": "v0.1.0-beta.3",
+  "rel_pub": "2026-11-30",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 97,
+   "Python": 1,
+   "CSS": 1,
+   "JavaScript": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

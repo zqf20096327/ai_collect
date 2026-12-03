@@ -393,8 +393,8 @@
   }
  },
  "cloudflare/agents-starter": {
-  "commit_7d": 0,
-  "commit_90d": 17,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -407,10 +407,10 @@
    "HTML": 2,
    "CSS": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

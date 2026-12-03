@@ -5355,5 +5355,30 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "imMamdouhaboammar/marketing-council-pack": {
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-08-17",
+  "rel_days": 108,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 99,
+   "PowerShell": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

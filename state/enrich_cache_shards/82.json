@@ -237,8 +237,8 @@
   }
  },
  "Lagrange-Labs/deep-prove": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -253,10 +253,10 @@
    "Nix": 0,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5590,6 +5590,59 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "0xZKnw/mlxl3": {
+  "rel_ver": "v2.5.3",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Rust": 56,
+   "Swift": 19,
+   "Python": 18,
+   "JavaScript": 2,
+   "Metal": 2
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "Trivial-Ideal580/dsh-qq-persona": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-04",
+  "rel_days": 29,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 89,
+   "HTML": 6,
+   "CSS": 4,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

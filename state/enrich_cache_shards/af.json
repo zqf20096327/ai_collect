@@ -4218,13 +4218,16 @@
    "JavaScript": 2,
    "Python": 0
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261107",
    "security": "20261107",
    "contrib": "20261107",
-   "lang": "20261107"
-  }
+   "lang": "20261107",
+   "commit": "20261203"
+  },
+  "commit_90d": 670,
+  "commit_7d": 8
  },
  "condense-chat/dense": {
   "rel_ver": "v0.15.1",
@@ -4822,6 +4825,115 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "microsoft/FreeHand": {
+  "commit_90d": 78,
+  "commit_7d": 72,
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 70,
+   "JavaScript": 24,
+   "CSS": 5,
+   "HTML": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "commit": "20261203",
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "microsoft/CoML": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "v0.0.7",
+  "rel_pub": "2024-02-18",
+  "rel_days": 1019,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 95,
+   "TypeScript": 4,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "commit": "20261203",
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "GDNDZZK/ref": {
+  "rel_ver": "v0.2.6-rc.9",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 41,
+   "C++": 20,
+   "TypeScript": 17,
+   "QML": 11,
+   "Vue": 8
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "z1010223zero-pixel/telegram-muse-bridge": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 73,
+   "Shell": 27
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

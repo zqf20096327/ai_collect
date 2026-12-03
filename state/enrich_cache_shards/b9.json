@@ -1940,13 +1940,16 @@
    "HTML": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261203"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "guoxinxin20252025/workflowagent": {
   "rel_ver": null,
@@ -5332,13 +5335,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261127",
    "security": "20261127",
    "contrib": "20261127",
-   "lang": "20261127"
-  }
+   "lang": "20261127",
+   "commit": "20261203"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "tonbistudio/sous-chef": {
   "rel_ver": null,
@@ -5491,6 +5497,54 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "openai/openai-codemod": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 49,
+   "Python": 36,
+   "HTML": 15
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "maxkxd/extremely-autonomous-agents": {
+  "rel_ver": "v0.4.5",
+  "rel_pub": "2026-12-01",
+  "rel_days": 2,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 90,
+   "JavaScript": 5,
+   "CSS": 4,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

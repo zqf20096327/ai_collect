@@ -4467,5 +4467,32 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "Cognilogical/NeuroStrata": {
+  "rel_ver": "nightly",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 90,
+   "JavaScript": 4,
+   "TypeScript": 3,
+   "Shell": 2,
+   "Lean": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

@@ -4475,13 +4475,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261109",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261109",
    "security": "20261109",
    "contrib": "20261109",
-   "lang": "20261109"
-  }
+   "lang": "20261109",
+   "commit": "20261203"
+  },
+  "commit_90d": 6,
+  "commit_7d": 3
  },
  "sagar-develop/litertlm-kmp": {
   "rel_ver": "v0.11.0",
@@ -5383,6 +5386,29 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "surveyjs/surveyjs-wordpress": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 1,
+  "sec_worst": "high",
+  "sec_last": "2024-12-30",
+  "sec_ids": [
+   "GHSA-mpj7-ph9r-6vfr(CVE-2024-12544,high)"
+  ],
+  "contrib_n": 10,
+  "lang": {
+   "PHP": 60,
+   "JavaScript": 35,
+   "CSS": 5
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

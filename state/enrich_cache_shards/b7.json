@@ -5099,13 +5099,16 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261203"
+  },
+  "commit_90d": 23,
+  "commit_7d": 3
  },
  "ersilia-os/lazy-qsar": {
   "rel_ver": "v3.9.5",
@@ -5255,6 +5258,36 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "agentclash/agentclash": {
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-11-24",
+  "rel_days": 9,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 2,
+  "sec_worst": "high",
+  "sec_last": "2026-11-25",
+  "sec_ids": [
+   "GHSA-3ppc-jpq5-cwq8(-,high)",
+   "GHSA-9vmj-ghfm-j9hr(-,high)"
+  ],
+  "contrib_n": 6,
+  "lang": {
+   "Go": 61,
+   "TypeScript": 31,
+   "Python": 3,
+   "MDX": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

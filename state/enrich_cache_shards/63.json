@@ -4406,7 +4406,7 @@
  "microsoft/Agensh": {
   "rel_ver": "v1.1",
   "rel_pub": "2026-11-03",
-  "rel_days": 20,
+  "rel_days": 30,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -4422,10 +4422,10 @@
    "JavaScript": 6,
    "Dockerfile": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "release": "20261123",
-   "security": "20261024",
+   "release": "20261203",
+   "security": "20261203",
    "contrib": "20261024",
    "lang": "20261024",
    "commit": "20261202"
@@ -5808,6 +5808,23 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "pedroalexandre89899-cmyk/coregold-usdt-vcc-six-global-payment-use-cases-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

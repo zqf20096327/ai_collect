@@ -5851,5 +5851,27 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "parth-thakre/exl3-rdna4-recipes": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Shell": 48,
+   "Python": 27,
+   "HIP": 23,
+   "Dockerfile": 2
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

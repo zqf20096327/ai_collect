@@ -115,12 +115,12 @@
   }
  },
  "MiniMax-AI/cli": {
-  "commit_90d": 61,
-  "commit_7d": 5,
+  "commit_90d": 32,
+  "commit_7d": 1,
   "rel_ver": "v1.0.29",
   "rel_pub": "2026-11-10",
-  "rel_days": 1,
-  "rel_n90": 9,
+  "rel_days": 23,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -132,10 +132,10 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4892,13 +4892,16 @@
    "Python": 0,
    "HTML": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261201",
    "security": "20261201",
    "contrib": "20261201",
-   "lang": "20261201"
-  }
+   "lang": "20261201",
+   "commit": "20261203"
+  },
+  "commit_90d": 546,
+  "commit_7d": 546
  },
  "marceloeatworld/hyprland-ai-skill": {
   "rel_ver": null,
@@ -4917,6 +4920,33 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "karlmoriaty/AxureRP-return-rp": {
+  "rel_ver": "v1.4.4",
+  "rel_pub": "2026-11-16",
+  "rel_days": 17,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 69,
+   "Python": 29,
+   "Swift": 1,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

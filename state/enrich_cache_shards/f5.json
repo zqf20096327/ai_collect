@@ -241,11 +241,11 @@
   }
  },
  "Arekejoker/qwen21-nsfw-pose-skill": {
-  "commit_7d": 2,
-  "commit_90d": 31,
+  "commit_7d": 3,
+  "commit_90d": 34,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-10-20",
-  "rel_days": 11,
+  "rel_days": 44,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -257,10 +257,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261031",
-   "release": "20261031",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

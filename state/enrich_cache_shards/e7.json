@@ -4942,5 +4942,32 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "0thernes/unsolved-problems-mega-atlas": {
+  "rel_ver": "v2.11.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 60,
+   "HTML": 38,
+   "Lean": 1,
+   "TeX": 1,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

@@ -1,7 +1,7 @@
 {
  "microsoft/AI-For-Beginners": {
   "commit_7d": 0,
-  "commit_90d": 95,
+  "commit_90d": 40,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "Vue": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4635,13 +4635,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261203"
+  },
+  "commit_90d": 3,
+  "commit_7d": 0
  },
  "SusieCommons/pojia-xm": {
   "rel_ver": "v1.3.8",
@@ -4682,13 +4685,16 @@
    "HTML": 3,
    "TypeScript": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261127",
    "security": "20261127",
    "contrib": "20261127",
-   "lang": "20261127"
-  }
+   "lang": "20261127",
+   "commit": "20261203"
+  },
+  "commit_90d": 40,
+  "commit_7d": 8
  },
  "heurica-labs/anvil": {
   "rel_ver": null,
@@ -4819,6 +4825,29 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "naenumtou/dataScienceLab": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 100,
+   "Python": 0,
+   "SAS": 0,
+   "HTML": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

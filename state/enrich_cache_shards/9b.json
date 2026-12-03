@@ -27,11 +27,11 @@
  },
  "Zackriya-Solutions/meetily": {
   "commit_7d": 0,
-  "commit_90d": 98,
-  "rel_ver": "v0.4.1",
-  "rel_pub": "2026-09-12",
-  "rel_days": 62,
-  "rel_n90": 1,
+  "commit_90d": 131,
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-11-14",
+  "rel_days": 19,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "PowerShell": 4,
    "Shell": 4
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5255,6 +5255,33 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "casama-ai/casama": {
+  "rel_ver": "selfhost-v2026.12.2-44cc3aa",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dart": 81,
+   "TypeScript": 12,
+   "Swift": 3,
+   "Kotlin": 2,
+   "Python": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

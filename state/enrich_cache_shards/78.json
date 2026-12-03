@@ -373,11 +373,11 @@
   }
  },
  "groupultra/telegram-search": {
-  "commit_90d": 48,
-  "commit_7d": 12,
+  "commit_90d": 43,
+  "commit_7d": 1,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 1,
+  "rel_days": 14,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -393,10 +393,10 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5264,13 +5264,16 @@
    "HTML": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261128",
    "security": "20261128",
    "contrib": "20261128",
-   "lang": "20261128"
-  }
+   "lang": "20261128",
+   "commit": "20261203"
+  },
+  "commit_90d": 152,
+  "commit_7d": 13
  },
  "CalebLiu/job-hunt-skill": {
   "rel_ver": null,

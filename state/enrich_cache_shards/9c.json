@@ -89,11 +89,11 @@
   }
  },
  "coroot/coroot": {
-  "commit_90d": 167,
-  "commit_7d": 6,
-  "rel_ver": "v1.29.4",
-  "rel_pub": "2026-11-18",
-  "rel_days": 2,
+  "commit_90d": 160,
+  "commit_7d": 9,
+  "rel_ver": "v1.29.5",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -109,10 +109,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5005,13 +5005,16 @@
    "JavaScript": 18,
    "CSS": 7
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261123",
    "security": "20261123",
    "contrib": "20261123",
-   "lang": "20261123"
-  }
+   "lang": "20261123",
+   "commit": "20261203"
+  },
+  "commit_90d": 14,
+  "commit_7d": 3
  },
  "hecateadis-ux/coregold-usdt-vcc-on-device-ai-app-store-wallet-guide": {
   "rel_ver": null,

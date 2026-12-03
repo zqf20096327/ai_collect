@@ -60,8 +60,8 @@
   }
  },
  "kyrolabs/awesome-langchain": {
-  "commit_7d": 3,
-  "commit_90d": 11,
+  "commit_7d": 7,
+  "commit_90d": 19,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -70,10 +70,10 @@
   "sec_ids": [],
   "contrib_n": 69,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261112",
-   "release": "20261112",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -728,11 +728,11 @@
   }
  },
  "nyroway/nyro": {
-  "commit_7d": 2,
-  "commit_90d": 158,
+  "commit_7d": 4,
+  "commit_90d": 52,
   "rel_ver": "v1.8.3",
   "rel_pub": "2026-07-13",
-  "rel_days": 97,
+  "rel_days": 143,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -748,10 +748,10 @@
    "CSS": 3,
    "Python": 3
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5142,6 +5142,27 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "duonghvu/automotive-syseng": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-04-21",
+  "rel_days": 226,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

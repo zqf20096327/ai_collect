@@ -4618,5 +4618,31 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "chowderai/chowder": {
+  "rel_ver": "v0.1.0.post1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 73,
+   "Python": 27,
+   "C++": 0,
+   "C": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

@@ -22,11 +22,11 @@
   }
  },
  "jeecgboot/jimureport": {
-  "commit_7d": 3,
-  "commit_90d": 39,
+  "commit_7d": 1,
+  "commit_90d": 35,
   "rel_ver": "v2.5.6.1",
   "rel_pub": "2026-11-03",
-  "rel_days": 11,
+  "rel_days": 30,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -42,10 +42,10 @@
    "Java": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1475,12 +1475,12 @@
   }
  },
  "wwhenxuan/S2Generator": {
-  "commit_7d": 0,
-  "commit_90d": 73,
+  "commit_7d": 4,
+  "commit_90d": 10,
   "rel_ver": "v0.0.23",
   "rel_pub": "2026-09-17",
-  "rel_days": 31,
-  "rel_n90": 8,
+  "rel_days": 77,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1491,10 +1491,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5280,6 +5280,52 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "zubricks/make-it-payload": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 58,
+   "TypeScript": 40,
+   "CSS": 1,
+   "SCSS": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "frodosik/vram-mux": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-19",
+  "rel_days": 14,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 100,
+   "Makefile": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

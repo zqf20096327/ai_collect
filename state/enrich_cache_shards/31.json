@@ -1157,16 +1157,16 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261022"
+   "commit": "20261203"
   },
-  "commit_90d": 70,
-  "commit_7d": 0
+  "commit_90d": 16,
+  "commit_7d": 4
  },
  "toroleapinc/claude-brain": {
   "rel_ver": "v0.2.0",

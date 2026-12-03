@@ -5556,13 +5556,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261203"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "stevenmessinger/Direct": {
   "rel_ver": "v10.4.1",
@@ -5717,6 +5720,29 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "copylee711/dsh-computer-use": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 64,
+   "C#": 33,
+   "JavaScript": 3,
+   "PowerShell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

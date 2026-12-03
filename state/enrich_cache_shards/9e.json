@@ -1570,9 +1570,9 @@
   }
  },
  "Q-shuang-dot/ai-coding-welfare": {
-  "rel_ver": "data-20261019-2221",
-  "rel_pub": "2026-10-19",
-  "rel_days": 1,
+  "rel_ver": "data-20261203-0614",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1588,13 +1588,16 @@
    "PowerShell": 1,
    "Python": 1
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "release": "20261020",
+   "release": "20261203",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261203"
+  },
+  "commit_90d": 391,
+  "commit_7d": 18
  },
  "google/ARC-GEN": {
   "rel_ver": "v1.0.0",
@@ -4902,6 +4905,26 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "LLM4Secrets/secrets-in-issues": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 79,
+   "Python": 21
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

@@ -6232,5 +6232,59 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "ChaoticQubit/troupekit": {
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 81,
+   "Kotlin": 9,
+   "Swift": 6,
+   "Python": 2,
+   "HTML": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "openviewmobile/dshd-linux": {
+  "rel_ver": "v0.2.2-rc.1.9",
+  "rel_pub": "2026-11-27",
+  "rel_days": 6,
+  "rel_n90": 11,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Shell": 42,
+   "HTML": 26,
+   "JavaScript": 13,
+   "Python": 13,
+   "Nix": 4
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

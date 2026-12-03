@@ -97,7 +97,7 @@
   }
  },
  "amitness/learning": {
-  "commit_90d": 4,
+  "commit_90d": 3,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -107,10 +107,10 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261115",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261102",
-   "release": "20261102",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1461,16 +1461,16 @@
    "Python": 57,
    "Shell": 43
   },
-  "enriched_at": "20261023",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261203",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261023"
+   "commit": "20261203"
   },
-  "commit_90d": 0,
-  "commit_7d": 0
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "mmTheBest/How-to-build-an-AI-product": {
   "rel_ver": null,
@@ -5562,6 +5562,100 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "AI-Prompt-Development/ai-prompt-development.github.io": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "valentineRutto/StreamMarkdownComposeLibrary": {
+  "rel_ver": "1.0.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "Filtain/JobDevelop": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "JavaScript": 6,
+   "Shell": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "MohamedElmengah/dawem-app": {
+  "rel_ver": "v1.0.26",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 88,
+   "Dart": 6,
+   "Python": 4,
+   "TypeScript": 2,
+   "C++": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

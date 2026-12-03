@@ -4656,13 +4656,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261126",
    "security": "20261126",
    "contrib": "20261126",
-   "lang": "20261126"
-  }
+   "lang": "20261126",
+   "commit": "20261203"
+  },
+  "commit_90d": 2,
+  "commit_7d": 0
  },
  "K7so/K7so": {
   "rel_ver": null,

@@ -4770,13 +4770,16 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261130",
    "security": "20261130",
    "contrib": "20261130",
-   "lang": "20261130"
-  }
+   "lang": "20261130",
+   "commit": "20261203"
+  },
+  "commit_90d": 47,
+  "commit_7d": 47
  },
  "smartlegionlab/name-gender-classifier-neural-network": {
   "rel_ver": "v1.0.0",
@@ -4903,6 +4906,131 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "Postchustimulate/ai-skills": {
+  "rel_ver": "skills",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 90,
+   "C++": 10
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "Irven-Systems/AXIOM-AI": {
+  "rel_ver": "v0.3.0-beta.8",
+  "rel_pub": "2026-11-27",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 1,
+  "sec_worst": "critical",
+  "sec_last": "2026-10-11",
+  "sec_ids": [
+   "GHSA-gm49-gjhh-hgm9(-,critical)"
+  ],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 72,
+   "TypeScript": 21,
+   "CSS": 5,
+   "HTML": 1,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "Ozzy-UI/Orvain-UI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 79,
+   "CSS": 11,
+   "Vue": 9,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "JesseDubb/pixal-app": {
+  "rel_ver": "v2.1.6b",
+  "rel_pub": "2026-11-27",
+  "rel_days": 6,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "JavaScript": 38,
+   "HTML": 1,
+   "Inno Setup": 0,
+   "VBScript": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "gro83j/boss-job-agent": {
+  "rel_ver": "v0.8.1",
+  "rel_pub": "2026-11-29",
+  "rel_days": 4,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

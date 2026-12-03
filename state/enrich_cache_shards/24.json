@@ -228,11 +228,11 @@
   }
  },
  "azavea/raster-vision": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 5,
+  "commit_90d": 29,
   "rel_ver": "v0.31.1",
   "rel_pub": "2024-08-30",
-  "rel_days": 778,
+  "rel_days": 825,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -247,10 +247,10 @@
    "Jupyter Notebook": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -413,8 +413,8 @@
   }
  },
  "yangfeng20/ai-job": {
-  "commit_7d": 0,
-  "commit_90d": 3,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -429,10 +429,10 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4619,6 +4619,51 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "Alqudimi/readmemagic": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 81,
+   "Python": 16,
+   "CSS": 2,
+   "Dockerfile": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "leonryuu29/cloud-server": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 86,
+   "Shell": 11,
+   "JavaScript": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

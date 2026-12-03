@@ -297,11 +297,11 @@
   }
  },
  "ARM-software/armnn": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 5,
   "rel_ver": "v26.07",
   "rel_pub": "2026-07-06",
-  "rel_days": 128,
+  "rel_days": 150,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -317,10 +317,10 @@
    "Makefile": 0,
    "Python": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1505,16 +1505,16 @@
   "sec_ids": [],
   "contrib_n": 4,
   "lang": {},
-  "enriched_at": "20261029",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261203",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261029"
+   "commit": "20261203"
   },
-  "commit_90d": 9,
-  "commit_7d": 0
+  "commit_90d": 7,
+  "commit_7d": 2
  },
  "manjunathshiva/turboquant-mlx": {
   "rel_ver": "v0.28.1",
@@ -4928,6 +4928,32 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "apreezofficial/DevBio": {
+  "rel_ver": "Php",
+  "rel_pub": "2025-06-08",
+  "rel_days": 543,
+  "rel_n90": 0,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PHP": 93,
+   "JavaScript": 7,
+   "CSS": 1,
+   "Hack": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

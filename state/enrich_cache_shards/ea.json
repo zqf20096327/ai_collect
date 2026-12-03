@@ -157,8 +157,8 @@
   }
  },
  "google-deepmind/open_x_embodiment": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -170,11 +170,11 @@
    "Jupyter Notebook": 100,
    "Python": 0
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
-   "security": "20261017",
+   "commit": "20261203",
+   "release": "20261203",
+   "security": "20261203",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -1090,8 +1090,8 @@
   }
  },
  "OmniSaleGmbH/lalalai": {
-  "commit_90d": 2,
-  "commit_7d": 0,
+  "commit_90d": 3,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1104,10 +1104,10 @@
    "C++": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

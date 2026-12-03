@@ -5188,5 +5188,32 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "OkbaBenatia/move-openlab-framework": {
+  "rel_ver": "v0.3.2",
+  "rel_pub": "2026-11-17",
+  "rel_days": 16,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 48,
+   "TypeScript": 36,
+   "JavaScript": 12,
+   "CSS": 3,
+   "Shell": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

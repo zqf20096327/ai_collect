@@ -1101,11 +1101,11 @@
   }
  },
  "nielstron/quantulum3": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 25,
+  "commit_7d": 25,
   "rel_ver": "0.10.0",
   "rel_pub": "2026-03-09",
-  "rel_days": 223,
+  "rel_days": 269,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1118,10 +1118,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4658,6 +4658,49 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "zhengjim/WhisprRT": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 49,
+   "JavaScript": 32,
+   "CSS": 10,
+   "HTML": 9
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "anslmC/answersense-forms": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "CSS": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

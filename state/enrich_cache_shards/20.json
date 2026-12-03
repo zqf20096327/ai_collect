@@ -3734,16 +3734,16 @@
    "C++": 2,
    "C": 1
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261123",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261102"
+   "commit": "20261203"
   },
-  "commit_90d": 212,
-  "commit_7d": 30
+  "commit_90d": 261,
+  "commit_7d": 0
  },
  "catmaniii/vibecraft": {
   "rel_ver": null,
@@ -4952,6 +4952,23 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "AI-Prompt-Development/chain-of-thought-prompts": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

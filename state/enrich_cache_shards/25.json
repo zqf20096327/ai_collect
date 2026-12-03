@@ -353,12 +353,12 @@
   }
  },
  "yawiii/ComfyUI-Prompt-Assistant": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "2.0.6",
-  "rel_pub": "2026-04-25",
-  "rel_days": 175,
-  "rel_n90": 0,
+  "commit_90d": 8,
+  "commit_7d": 8,
+  "rel_ver": "2.0.7",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -371,10 +371,10 @@
    "Python": 25,
    "CSS": 8
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5459,6 +5459,65 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "dbeaver/cloudbeaver": {
+  "commit_90d": 275,
+  "commit_7d": 27,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 5,
+  "sec_worst": "high",
+  "sec_last": "2026-10-13",
+  "sec_ids": [
+   "GHSA-pc2c-mv8m-7fwv(CVE-2026-142653,high)",
+   "GHSA-6x6p-mrpr-wfq9(CVE-2026-55449,medium)",
+   "GHSA-8wr4-mh28-m992(CVE-2026-63663,medium)",
+   "GHSA-9vv7-rf3x-8xr8(CVE-2026-63664,medium)",
+   "GHSA-8wwr-2cv6-q65q(-,medium)"
+  ],
+  "contrib_n": 69,
+  "lang": {
+   "TypeScript": 71,
+   "Java": 25,
+   "CSS": 3,
+   "JavaScript": 1,
+   "MDX": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "commit": "20261203",
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "vitorsilverio/pdfsift": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 0,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 89,
+   "Python": 7,
+   "Shell": 1,
+   "HTML": 1,
+   "Lua": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

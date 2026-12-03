@@ -5176,5 +5176,32 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "sacriphanius/Zhilly": {
+  "rel_ver": "v1.3.3",
+  "rel_pub": "2026-07-19",
+  "rel_days": 137,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 74,
+   "C": 15,
+   "Python": 7,
+   "Roff": 3,
+   "CMake": 1
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

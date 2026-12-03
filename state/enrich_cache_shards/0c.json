@@ -1267,13 +1267,16 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261203",
   "dim_ts": {
    "release": "20261019",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261203"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "Saint1010-arch/agent-design-system": {
   "rel_ver": null,
@@ -1593,12 +1596,12 @@
   "commit_7d": 10
  },
  "postgres-ai/database-lab-engine": {
-  "commit_7d": 4,
-  "commit_90d": 98,
+  "commit_7d": 2,
+  "commit_90d": 90,
   "rel_ver": "v4.2.2",
   "rel_pub": "2026-11-11",
-  "rel_days": 15,
-  "rel_n90": 4,
+  "rel_days": 22,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1613,10 +1616,10 @@
    "SCSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261203",
+   "release": "20261203",
    "security": "20261119",
    "contrib": "20261020",
    "lang": "20261020"
@@ -5384,6 +5387,26 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "Alqudimi/DocuMind": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 79,
+   "HTML": 21
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }

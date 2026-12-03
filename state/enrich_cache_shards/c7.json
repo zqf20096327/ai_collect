@@ -5597,5 +5597,32 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "terry2010/dsh-rss-news-daily": {
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 46,
+   "TypeScript": 40,
+   "HTML": 7,
+   "CSS": 7,
+   "Swift": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
  }
 }

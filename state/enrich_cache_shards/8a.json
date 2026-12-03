@@ -345,8 +345,8 @@
   }
  },
  "ziwenhahaha/daily-paper-reader": {
-  "commit_7d": 8,
-  "commit_90d": 69,
+  "commit_7d": 4,
+  "commit_90d": 70,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -361,11 +361,11 @@
    "PLpgSQL": 1,
    "HTML": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261203",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
-   "security": "20261017",
+   "commit": "20261203",
+   "release": "20261203",
+   "security": "20261203",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -4887,6 +4887,58 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "ILYAGVC/C-Studio": {
+  "rel_ver": "v1.0.10",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 68,
+   "CSS": 21,
+   "HTML": 11
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
+  }
+ },
+ "metergraph/ezswap": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 95,
+   "JavaScript": 4,
+   "CSS": 1,
+   "Python": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261203",
+  "dim_ts": {
+   "release": "20261203",
+   "security": "20261203",
+   "contrib": "20261203",
+   "lang": "20261203"
   }
  }
 }
