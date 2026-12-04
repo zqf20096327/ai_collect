@@ -1,10 +1,10 @@
 {
  "JuliusBrussee/caveman": {
-  "commit_7d": 13,
-  "commit_90d": 1633,
-  "rel_ver": "v4.2.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 5,
+  "commit_7d": 11,
+  "commit_90d": 1517,
+  "rel_ver": "v5.1.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,22 +20,22 @@
    "Python": 10,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "marimo-team/marimo": {
-  "commit_7d": 100,
-  "commit_90d": 915,
-  "rel_ver": "0.26.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 3,
-  "rel_n90": 6,
+  "commit_7d": 111,
+  "commit_90d": 991,
+  "rel_ver": "0.26.1",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -53,10 +53,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -91,11 +91,11 @@
   }
  },
  "sktime/pytorch-forecasting": {
-  "commit_7d": 3,
-  "commit_90d": 42,
+  "commit_7d": 4,
+  "commit_90d": 43,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-06-24",
-  "rel_days": 156,
+  "rel_days": 163,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -108,10 +108,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4137,9 +4137,9 @@
    "HTML": 8,
    "Shell": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "release": "20261104",
+   "release": "20261204",
    "security": "20261104",
    "contrib": "20261104",
    "lang": "20261104",

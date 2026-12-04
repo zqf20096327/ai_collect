@@ -30,11 +30,11 @@
   }
  },
  "agent0ai/agent-zero": {
-  "commit_7d": 1,
-  "commit_90d": 438,
+  "commit_7d": 0,
+  "commit_90d": 397,
   "rel_ver": "v2.16",
   "rel_pub": "2026-11-17",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -50,21 +50,21 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "neuml/txtai": {
-  "commit_7d": 54,
-  "commit_90d": 324,
+  "commit_7d": 55,
+  "commit_90d": 357,
   "rel_ver": "v9.15.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -78,10 +78,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

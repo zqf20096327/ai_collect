@@ -1,9 +1,9 @@
 {
  "github/spec-kit": {
-  "commit_7d": 41,
-  "commit_90d": 646,
-  "rel_ver": "v1.4.5",
-  "rel_pub": "2026-11-25",
+  "commit_7d": 50,
+  "commit_90d": 641,
+  "rel_ver": "v1.4.7",
+  "rel_pub": "2026-12-02",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -18,10 +18,10 @@
    "Shell": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1,10 +1,10 @@
 {
  "microsoft/graphrag": {
-  "commit_7d": 1,
-  "commit_90d": 9,
+  "commit_7d": 2,
+  "commit_90d": 11,
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-10-08",
-  "rel_days": 50,
+  "rel_days": 57,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -20,21 +20,21 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "PaddlePaddle/Paddle": {
-  "commit_7d": 14,
-  "commit_90d": 137,
+  "commit_7d": 10,
+  "commit_90d": 136,
   "rel_ver": "v3.4.0",
   "rel_pub": "2026-09-11",
-  "rel_days": 77,
+  "rel_days": 84,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -61,10 +61,10 @@
  },
  "teableio/teable": {
   "commit_7d": 3,
-  "commit_90d": 22,
-  "rel_ver": "release.2026-11-24T05-06-24Z.4043",
-  "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "commit_90d": 23,
+  "rel_ver": "release.2026-12-03T06-02-04Z.4146",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -89,10 +89,10 @@
    "PLpgSQL": 0,
    "ANTLR": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -217,11 +217,11 @@
   }
  },
  "thewh1teagle/vibe": {
-  "commit_7d": 4,
-  "commit_90d": 117,
-  "rel_ver": "v3.3.8",
-  "rel_pub": "2026-11-21",
-  "rel_days": 6,
+  "commit_7d": 5,
+  "commit_90d": 58,
+  "rel_ver": "v3.4.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -237,10 +237,10 @@
    "C++": 5,
    "C": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -324,8 +324,8 @@
   }
  },
  "huggingface/notebooks": {
-  "commit_7d": 21,
-  "commit_90d": 99,
+  "commit_7d": 5,
+  "commit_90d": 104,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -339,10 +339,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

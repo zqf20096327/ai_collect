@@ -63,11 +63,11 @@
   }
  },
  "jeinlee1991/chinese-llm-benchmark": {
-  "commit_90d": 35,
-  "commit_7d": 2,
+  "commit_90d": 33,
+  "commit_7d": 0,
   "rel_ver": "v5.10",
   "rel_pub": "2026-04-21",
-  "rel_days": 220,
+  "rel_days": 227,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -77,10 +77,10 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

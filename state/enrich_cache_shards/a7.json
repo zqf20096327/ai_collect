@@ -1,7 +1,7 @@
 {
  "asgeirtj/system_prompts_leaks": {
-  "commit_7d": 28,
-  "commit_90d": 245,
+  "commit_7d": 17,
+  "commit_90d": 240,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,21 +16,21 @@
    "Jinja": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "langchain-ai/langgraph": {
-  "commit_7d": 8,
-  "commit_90d": 280,
-  "rel_ver": "cli==0.4.44",
-  "rel_pub": "2026-11-25",
-  "rel_days": 2,
+  "commit_7d": 25,
+  "commit_90d": 286,
+  "rel_ver": "1.2.25",
+  "rel_pub": "2026-12-01",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -55,10 +55,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4244,11 +4244,11 @@
   "sec_ids": [],
   "contrib_n": 7,
   "lang": {},
-  "enriched_at": "20261104",
+  "enriched_at": "20261204",
   "dim_ts": {
    "commit": "20261104",
    "release": "20261104",
-   "security": "20261104",
+   "security": "20261204",
    "contrib": "20261104",
    "lang": "20261104"
   }

@@ -1,11 +1,11 @@
 {
  "RSSNext/Folo": {
-  "commit_7d": 0,
-  "commit_90d": 724,
+  "commit_7d": 8,
+  "commit_90d": 715,
   "rel_ver": "mobile/v0.6.3",
   "rel_pub": "2026-11-15",
-  "rel_days": 12,
-  "rel_n90": 12,
+  "rel_days": 19,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 4,
@@ -25,18 +25,18 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ai-collection/ai-collection": {
-  "commit_7d": 6,
-  "commit_90d": 133,
+  "commit_7d": 4,
+  "commit_90d": 105,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -45,10 +45,10 @@
   "sec_ids": [],
   "contrib_n": 45,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -57,9 +57,9 @@
  "google/agents-cli": {
   "commit_7d": 1,
   "commit_90d": 14,
-  "rel_ver": "v1.16.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "rel_ver": "v1.17.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -75,10 +75,10 @@
    "Makefile": 1,
    "Java": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -352,11 +352,11 @@
   }
  },
  "promptdriven/pdd": {
-  "commit_7d": 251,
-  "commit_90d": 3782,
-  "rel_ver": "alpha-v0.1.54",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "commit_7d": 59,
+  "commit_90d": 3845,
+  "rel_ver": "alpha-v0.1.61",
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -372,10 +372,10 @@
    "Makefile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261127",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2011,16 +2011,16 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261204",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261104"
+   "commit": "20261204"
   },
-  "commit_90d": 414,
-  "commit_7d": 39
+  "commit_90d": 443,
+  "commit_7d": 19
  },
  "abiek12/Fake-News-Detection-using-MachineLearning": {
   "rel_ver": null,

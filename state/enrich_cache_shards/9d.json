@@ -30,11 +30,11 @@
   }
  },
  "pytorch/executorch": {
-  "commit_7d": 182,
-  "commit_90d": 2010,
+  "commit_7d": 166,
+  "commit_90d": 2042,
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "C": 2,
    "Objective-C++": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

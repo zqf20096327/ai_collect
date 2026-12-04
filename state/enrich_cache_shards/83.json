@@ -1,10 +1,10 @@
 {
  "modelscope/DiffSynth-Studio": {
-  "commit_7d": 15,
-  "commit_90d": 121,
+  "commit_7d": 4,
+  "commit_90d": 127,
   "rel_ver": "v1.1.9",
   "rel_pub": "2025-11-18",
-  "rel_days": 374,
+  "rel_days": 381,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -16,21 +16,21 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "qualcomm/GenieX": {
-  "commit_7d": 11,
-  "commit_90d": 528,
-  "rel_ver": "v0.12.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "commit_7d": 7,
+  "commit_90d": 474,
+  "rel_ver": "v0.12.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -46,10 +46,10 @@
    "Python": 17,
    "C": 9
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

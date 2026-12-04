@@ -1,9 +1,9 @@
 {
  "openai/openai-node": {
-  "commit_7d": 17,
-  "commit_90d": 595,
-  "rel_ver": "v7.65.0",
-  "rel_pub": "2026-11-26",
+  "commit_7d": 35,
+  "commit_90d": 524,
+  "rel_ver": "v7.69.0",
+  "rel_pub": "2026-12-03",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -20,10 +20,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -60,12 +60,12 @@
   }
  },
  "huggingface/huggingface_hub": {
-  "commit_90d": 284,
-  "commit_7d": 30,
+  "commit_90d": 317,
+  "commit_7d": 33,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 1,
-  "rel_n90": 11,
+  "rel_days": 8,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -79,10 +79,10 @@
    "PowerShell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -142,11 +142,11 @@
   }
  },
  "johannfaouzi/pyts": {
-  "commit_90d": 40,
-  "commit_7d": 2,
+  "commit_90d": 48,
+  "commit_7d": 8,
   "rel_ver": "0.14.1",
   "rel_pub": "2026-10-21",
-  "rel_days": 37,
+  "rel_days": 44,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -158,10 +158,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

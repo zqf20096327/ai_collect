@@ -1,7 +1,7 @@
 {
  "google-research/google-research": {
-  "commit_7d": 12,
-  "commit_90d": 91,
+  "commit_7d": 16,
+  "commit_90d": 101,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -54,11 +54,11 @@
   }
  },
  "mostlygeek/llama-swap": {
-  "commit_90d": 154,
-  "commit_7d": 9,
-  "rel_ver": "v276",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "commit_90d": 160,
+  "commit_7d": 16,
+  "rel_ver": "v279",
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -74,10 +74,10 @@
    "Shell": 3,
    "CSS": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -182,11 +182,11 @@
   }
  },
  "uxlfoundation/oneDNN": {
-  "commit_90d": 1219,
-  "commit_7d": 122,
+  "commit_90d": 1287,
+  "commit_7d": 110,
   "rel_ver": "v3.14.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -202,10 +202,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

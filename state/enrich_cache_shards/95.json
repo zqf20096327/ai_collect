@@ -30,11 +30,11 @@
   }
  },
  "supabase/supabase": {
-  "commit_7d": 236,
-  "commit_90d": 2095,
+  "commit_7d": 191,
+  "commit_90d": 2160,
   "rel_ver": "v1.26.08",
   "rel_pub": "2026-08-07",
-  "rel_days": 112,
+  "rel_days": 119,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -134,11 +134,11 @@
   }
  },
  "ThinkInAIXYZ/deepchat": {
-  "commit_90d": 699,
-  "commit_7d": 23,
-  "rel_ver": "v1.1.5-beta.1",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "commit_90d": 676,
+  "commit_7d": 35,
+  "rel_ver": "v1.1.5-beta.3",
+  "rel_pub": "2026-11-30",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -162,10 +162,10 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -199,12 +199,12 @@
   }
  },
  "NVIDIA/Model-Optimizer": {
-  "commit_90d": 614,
-  "commit_7d": 23,
-  "rel_ver": "0.49.0rc0",
-  "rel_pub": "2026-11-16",
-  "rel_days": 11,
-  "rel_n90": 11,
+  "commit_90d": 648,
+  "commit_7d": 53,
+  "rel_ver": "0.49.0rc1",
+  "rel_pub": "2026-12-01",
+  "rel_days": 3,
+  "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -219,20 +219,20 @@
    "Jinja": 0,
    "C++": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ag2ai/ag2": {
-  "commit_90d": 338,
-  "commit_7d": 24,
-  "rel_ver": "v1.3.4",
-  "rel_pub": "2026-11-22",
+  "commit_90d": 353,
+  "commit_7d": 28,
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-11-29",
   "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
@@ -258,21 +258,21 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "intuitem/ciso-assistant-community": {
-  "commit_90d": 505,
-  "commit_7d": 36,
-  "rel_ver": "v4.3.4",
-  "rel_pub": "2026-11-21",
-  "rel_days": 6,
+  "commit_90d": 529,
+  "commit_7d": 51,
+  "rel_ver": "v4.3.5",
+  "rel_pub": "2026-11-29",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -288,10 +288,10 @@
    "HTML": 3,
    "Typst": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

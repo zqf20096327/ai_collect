@@ -1,7 +1,7 @@
 {
  "google/skills": {
-  "commit_7d": 31,
-  "commit_90d": 367,
+  "commit_7d": 33,
+  "commit_90d": 382,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "HCL": 3,
    "Go Template": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -175,12 +175,12 @@
   }
  },
  "qq362946/Fantasy": {
-  "commit_90d": 32,
-  "commit_7d": 9,
-  "rel_ver": "2026.1.2005",
-  "rel_pub": "2026-11-21",
-  "rel_days": 6,
-  "rel_n90": 4,
+  "commit_90d": 51,
+  "commit_7d": 23,
+  "rel_ver": "framework-v1.0.3",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -195,10 +195,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

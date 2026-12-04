@@ -74,11 +74,11 @@
   }
  },
  "basicmachines-co/basic-memory": {
-  "commit_7d": 8,
-  "commit_90d": 805,
+  "commit_7d": 43,
+  "commit_90d": 649,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-29",
-  "rel_days": 29,
+  "rel_days": 36,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -97,21 +97,21 @@
    "Just": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ai-robots-txt/ai.robots.txt": {
-  "commit_7d": 6,
-  "commit_90d": 79,
+  "commit_7d": 5,
+  "commit_90d": 78,
   "rel_ver": "v2.2",
   "rel_pub": "2026-11-16",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -123,10 +123,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4426,11 +4426,11 @@
   }
  },
  "SystemSculpt/obsidian-systemsculpt-ai": {
-  "commit_90d": 276,
-  "commit_7d": 73,
-  "rel_ver": "6.18.13",
-  "rel_pub": "2026-11-04",
-  "rel_days": 0,
+  "commit_90d": 395,
+  "commit_7d": 9,
+  "rel_ver": "6.19.15",
+  "rel_pub": "2026-11-30",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4445,10 +4445,10 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261104",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261104",
-   "release": "20261104",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261104",
    "contrib": "20261104",
    "lang": "20261104"

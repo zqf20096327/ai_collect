@@ -1,10 +1,10 @@
 {
  "EverMind-AI/EverOS": {
-  "commit_7d": 31,
-  "commit_90d": 122,
+  "commit_7d": 23,
+  "commit_90d": 141,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -23,10 +23,10 @@
    "HTML": 2,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

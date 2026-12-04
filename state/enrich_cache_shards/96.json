@@ -1,9 +1,9 @@
 {
  "milvus-io/milvus": {
-  "commit_7d": 78,
-  "commit_90d": 823,
-  "rel_ver": "client/v3.0.1",
-  "rel_pub": "2026-11-23",
+  "commit_7d": 94,
+  "commit_90d": 874,
+  "rel_ver": "v3.0.7",
+  "rel_pub": "2026-11-30",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
@@ -29,18 +29,18 @@
    "Shell": 0,
    "Groovy": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ahujasid/mcp-for-blender": {
-  "commit_7d": 6,
-  "commit_90d": 95,
+  "commit_7d": 10,
+  "commit_90d": 94,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -55,10 +55,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -177,11 +177,11 @@
   }
  },
  "RediSearch/RediSearch": {
-  "commit_90d": 521,
-  "commit_7d": 48,
+  "commit_90d": 585,
+  "commit_7d": 75,
   "rel_ver": "v2.10.31",
   "rel_pub": "2026-06-17",
-  "rel_days": 163,
+  "rel_days": 170,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -199,18 +199,18 @@
    "C++": 8,
    "Shell": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "cactus-compute/cactus": {
-  "commit_90d": 109,
-  "commit_7d": 1,
+  "commit_90d": 118,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_pub": "2026-09-26",
   "rel_days": 20,
@@ -229,10 +229,10 @@
    "C": 7,
    "Metal": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

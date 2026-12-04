@@ -1,10 +1,10 @@
 {
  "roboflow/supervision": {
-  "commit_7d": 104,
-  "commit_90d": 508,
+  "commit_7d": 51,
+  "commit_90d": 542,
   "rel_ver": "0.32.3",
   "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -16,10 +16,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -56,10 +56,10 @@
  },
  "oceanbase/oceanbase": {
   "commit_7d": 0,
-  "commit_90d": 410,
+  "commit_90d": 376,
   "rel_ver": "v4.2.5_CE_BP8",
   "rel_pub": "2026-10-21",
-  "rel_days": 37,
+  "rel_days": 44,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -75,10 +75,10 @@
    "C": 0,
    "CMake": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

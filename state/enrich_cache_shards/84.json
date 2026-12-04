@@ -56,12 +56,12 @@
   }
  },
  "cocoindex-io/cocoindex": {
-  "commit_7d": 26,
-  "commit_90d": 395,
-  "rel_ver": "v1.2.1",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
-  "rel_n90": 10,
+  "commit_7d": 2,
+  "commit_90d": 396,
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-11-27",
+  "rel_days": 7,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -78,21 +78,21 @@
    "Astro": 0,
    "Handlebars": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "wonderwhy-er/DesktopCommanderMCP": {
-  "commit_7d": 18,
-  "commit_90d": 887,
-  "rel_ver": "v0.3.4",
-  "rel_pub": "2026-11-18",
-  "rel_days": 9,
+  "commit_7d": 6,
+  "commit_90d": 884,
+  "rel_ver": "v0.3.5",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -108,23 +108,23 @@
    "PowerShell": 1,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Open-Less/openless": {
-  "commit_90d": 916,
-  "commit_7d": 260,
-  "rel_ver": "v2.0.3-Beta.3-tauri",
-  "rel_pub": "2026-11-23",
-  "rel_days": 4,
-  "rel_n90": 12,
-  "rel_pre": true,
+  "commit_90d": 1277,
+  "commit_7d": 353,
+  "rel_ver": "v2.0.4-tauri",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -138,18 +138,18 @@
    "JavaScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "polyaxon/polyaxon": {
-  "commit_90d": 137,
-  "commit_7d": 1,
+  "commit_90d": 127,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -160,10 +160,10 @@
   "lang": {
    "MDX": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

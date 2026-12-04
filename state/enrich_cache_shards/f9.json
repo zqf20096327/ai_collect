@@ -1,10 +1,10 @@
 {
  "1jehuang/jcode": {
-  "commit_7d": 122,
-  "commit_90d": 3573,
-  "rel_ver": "v1.1.2",
-  "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "commit_7d": 215,
+  "commit_90d": 3692,
+  "rel_ver": "v1.4.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "JavaScript": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

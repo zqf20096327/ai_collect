@@ -56,11 +56,11 @@
   }
  },
  "google-deepmind/alphafold3": {
-  "commit_90d": 149,
-  "commit_7d": 1,
+  "commit_90d": 157,
+  "commit_7d": 9,
   "rel_ver": "v3.0.5",
   "rel_pub": "2026-10-30",
-  "rel_days": 28,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -76,22 +76,22 @@
    "CMake": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "kvcache-ai/Mooncake": {
-  "commit_90d": 910,
-  "commit_7d": 59,
+  "commit_90d": 952,
+  "commit_7d": 106,
   "rel_ver": "npu-v0.3.14.post1",
   "rel_pub": "2026-11-23",
-  "rel_days": 4,
-  "rel_n90": 7,
+  "rel_days": 11,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -106,10 +106,10 @@
    "Shell": 2,
    "Cuda": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

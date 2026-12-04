@@ -1,10 +1,10 @@
 {
  "photoprism/photoprism": {
-  "commit_7d": 41,
-  "commit_90d": 1701,
+  "commit_7d": 71,
+  "commit_90d": 1686,
   "rel_ver": "261029-963b58c50",
   "rel_pub": "2026-10-29",
-  "rel_days": 29,
+  "rel_days": 36,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -20,20 +20,20 @@
    "CSS": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "charmbracelet/crush": {
-  "commit_7d": 51,
-  "commit_90d": 607,
-  "rel_ver": "v0.103.0",
-  "rel_pub": "2026-11-26",
+  "commit_7d": 275,
+  "commit_90d": 840,
+  "rel_ver": "v0.105.0",
+  "rel_pub": "2026-12-03",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

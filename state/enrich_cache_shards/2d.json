@@ -1,11 +1,11 @@
 {
  "paperclipai/paperclip": {
-  "commit_7d": 336,
-  "commit_90d": 4723,
-  "rel_ver": "v2026.1117.0",
-  "rel_pub": "2026-11-18",
-  "rel_days": 9,
-  "rel_n90": 10,
+  "commit_7d": 181,
+  "commit_90d": 4679,
+  "rel_ver": "v2026.1202.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 12,
@@ -29,20 +29,20 @@
    "PLpgSQL": 1,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "vercel/ai": {
-  "commit_7d": 87,
-  "commit_90d": 1610,
-  "rel_ver": "ai@7.0.183",
-  "rel_pub": "2026-11-26",
+  "commit_7d": 89,
+  "commit_90d": 1584,
+  "rel_ver": "ai@7.1.0",
+  "rel_pub": "2026-12-03",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -66,10 +66,10 @@
    "Vue": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4612,11 +4612,11 @@
   }
  },
  "guohuiyuan/go-music-dl": {
-  "commit_90d": 79,
-  "commit_7d": 11,
-  "rel_ver": "v1.1.7",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "commit_90d": 82,
+  "commit_7d": 9,
+  "rel_ver": "v1.1.8",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -4632,10 +4632,10 @@
    "HTML": 6,
    "Rust": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120"

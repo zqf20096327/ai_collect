@@ -1,7 +1,7 @@
 {
  "speedyapply/2027-AI-College-Jobs": {
-  "commit_7d": 7,
-  "commit_90d": 90,
+  "commit_7d": 6,
+  "commit_90d": 89,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -10,22 +10,22 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "FlorianBruniaux/claude-code-ultimate-guide": {
-  "commit_7d": 30,
-  "commit_90d": 424,
-  "rel_ver": "v3.46.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 5,
-  "rel_n90": 11,
+  "commit_7d": 39,
+  "commit_90d": 390,
+  "rel_ver": "v3.47.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -40,10 +40,10 @@
    "TypeScript": 12,
    "Shell": 10
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -80,11 +80,11 @@
   }
  },
  "yvgude/lean-ctx": {
-  "commit_7d": 11,
-  "commit_90d": 902,
-  "rel_ver": "v3.12.7",
-  "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "commit_7d": 19,
+  "commit_90d": 765,
+  "rel_ver": "v3.12.11",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -109,10 +109,10 @@
    "JavaScript": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

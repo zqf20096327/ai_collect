@@ -28,11 +28,11 @@
   }
  },
  "modelscope/ms-swift": {
-  "commit_7d": 6,
-  "commit_90d": 290,
+  "commit_7d": 8,
+  "commit_90d": 265,
   "rel_ver": "v4.6.1",
   "rel_pub": "2026-11-13",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -107,12 +107,12 @@
   }
  },
  "kucherenko/jscpd": {
-  "commit_90d": 699,
-  "commit_7d": 19,
+  "commit_90d": 665,
+  "commit_7d": 3,
   "rel_ver": "v5.4.3",
   "rel_pub": "2026-11-08",
-  "rel_days": 19,
-  "rel_n90": 12,
+  "rel_days": 26,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -127,10 +127,10 @@
    "TypeScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

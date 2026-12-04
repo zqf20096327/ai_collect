@@ -95,12 +95,12 @@
   }
  },
  "NVIDIA/cutlass": {
-  "commit_7d": 8,
+  "commit_7d": 4,
   "commit_90d": 47,
-  "rel_ver": "v4.9.0dev",
-  "rel_pub": "2026-11-23",
-  "rel_days": 4,
-  "rel_n90": 3,
+  "rel_ver": "v4.9.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -115,10 +115,10 @@
    "MLIR": 4,
    "HTML": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

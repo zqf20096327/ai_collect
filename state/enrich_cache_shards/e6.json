@@ -1,7 +1,7 @@
 {
  "ahmedkhaleel2004/gitdiagram": {
-  "commit_7d": 2,
-  "commit_90d": 477,
+  "commit_7d": 49,
+  "commit_90d": 523,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -56,12 +56,12 @@
   }
  },
  "aipoch/open-science": {
-  "commit_90d": 2303,
-  "commit_7d": 178,
-  "rel_ver": "v1.3.5",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
-  "rel_n90": 12,
+  "commit_90d": 2120,
+  "commit_7d": 112,
+  "rel_ver": "v1.4.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -76,10 +76,10 @@
    "CSS": 0,
    "R": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -116,8 +116,8 @@
   }
  },
  "morphik-org/morphik-core": {
-  "commit_90d": 27,
-  "commit_7d": 6,
+  "commit_90d": 26,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -132,10 +132,10 @@
    "PowerShell": 1,
    "Rust": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

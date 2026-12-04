@@ -82,7 +82,7 @@
   }
  },
  "heilcheng/awesome-agent-skills": {
-  "commit_7d": 65,
+  "commit_7d": 0,
   "commit_90d": 92,
   "rel_ver": null,
   "rel_none": true,
@@ -98,10 +98,10 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -128,13 +128,13 @@
   }
  },
  "crate/crate": {
-  "commit_7d": 34,
-  "commit_90d": 315,
+  "commit_7d": 25,
+  "commit_90d": 314,
   "rel_ver": "6.5.2",
   "rel_pub": "2026-11-24",
-  "rel_days": 3,
-  "rel_n90": 10,
-  "rel_pre": true,
+  "rel_days": 10,
+  "rel_n90": 9,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 16,
   "sec_worst": "critical",
@@ -156,10 +156,10 @@
    "ANTLR": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -1,10 +1,10 @@
 {
  "onnx/onnx": {
-  "commit_7d": 13,
-  "commit_90d": 265,
+  "commit_7d": 34,
+  "commit_90d": 253,
   "rel_ver": "v1.23.2",
   "rel_pub": "2026-10-06",
-  "rel_days": 52,
+  "rel_days": 59,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -29,21 +29,21 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "T8RIN/ImageToolbox": {
-  "commit_7d": 43,
-  "commit_90d": 918,
-  "rel_ver": "4.3.0-rc03",
-  "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "commit_7d": 57,
+  "commit_90d": 846,
+  "rel_ver": "4.3.0-rc04",
+  "rel_pub": "2026-12-01",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -56,21 +56,21 @@
    "Kotlin": 100,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "huggingface/accelerate": {
-  "commit_7d": 1,
-  "commit_90d": 113,
+  "commit_7d": 0,
+  "commit_90d": 108,
   "rel_ver": "v1.16.0",
   "rel_pub": "2026-11-16",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -85,10 +85,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -126,10 +126,10 @@
  },
  "Mai-with-u/MaiBot": {
   "commit_7d": 1,
-  "commit_90d": 1215,
-  "rel_ver": "v1.4.8",
-  "rel_pub": "2026-11-20",
-  "rel_days": 7,
+  "commit_90d": 1167,
+  "rel_ver": "v1.4.9",
+  "rel_pub": "2026-11-29",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -145,10 +145,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

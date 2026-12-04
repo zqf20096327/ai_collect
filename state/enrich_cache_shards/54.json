@@ -82,7 +82,7 @@
  },
  "trailhq/Trail-Code": {
   "commit_7d": 0,
-  "commit_90d": 353,
+  "commit_90d": 324,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -97,10 +97,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -167,11 +167,11 @@
   }
  },
  "Osmantic/ODS": {
-  "commit_90d": 4448,
-  "commit_7d": 0,
+  "commit_90d": 4158,
+  "commit_7d": 2,
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 64,
+  "rel_days": 71,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -193,10 +193,10 @@
    "PowerShell": 5,
    "CSS": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -367,7 +367,7 @@
   }
  },
  "tin2tin/Pallaidium": {
-  "commit_90d": 17,
+  "commit_90d": 21,
   "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
@@ -380,10 +380,10 @@
    "Python": 96,
    "HTML": 4
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

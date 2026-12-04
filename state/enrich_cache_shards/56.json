@@ -50,11 +50,11 @@
   }
  },
  "humanlayer/humanlayer": {
-  "commit_7d": 19,
-  "commit_90d": 83,
+  "commit_7d": 5,
+  "commit_90d": 94,
   "rel_ver": "nightly-0.1.0-nightly-20260227142452",
   "rel_pub": "2026-02-27",
-  "rel_days": 273,
+  "rel_days": 280,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -70,23 +70,23 @@
    "JavaScript": 2,
    "Rust": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "logancyang/obsidian-copilot": {
-  "commit_7d": 25,
-  "commit_90d": 604,
-  "rel_ver": "4.1.0",
-  "rel_pub": "2026-11-21",
-  "rel_days": 6,
+  "commit_7d": 38,
+  "commit_90d": 598,
+  "rel_ver": "4.1.2-canary.3949",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -99,21 +99,21 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "WenyuChiou/awesome-agentic-ai-zh": {
-  "commit_7d": 37,
-  "commit_90d": 317,
+  "commit_7d": 18,
+  "commit_90d": 240,
   "rel_ver": "v2026.11.25",
   "rel_pub": "2026-11-25",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -128,10 +128,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -232,11 +232,11 @@
   }
  },
  "ngxson/wllama": {
-  "commit_7d": 36,
-  "commit_90d": 70,
+  "commit_7d": 3,
+  "commit_90d": 67,
   "rel_ver": "4.0.0",
   "rel_pub": "2026-11-22",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -252,10 +252,10 @@
    "CMake": 1,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

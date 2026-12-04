@@ -1,10 +1,10 @@
 {
  "QwenLM/qwen-code": {
-  "commit_7d": 282,
-  "commit_90d": 3988,
-  "rel_ver": "v0.28.7",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "commit_7d": 359,
+  "commit_90d": 4052,
+  "rel_ver": "v0.29.4",
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,20 +20,20 @@
    "JavaScript": 4,
    "C": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Kilo-Org/kilocode": {
-  "commit_7d": 145,
-  "commit_90d": 4106,
-  "rel_ver": "v7.8.36",
-  "rel_pub": "2026-11-26",
+  "commit_7d": 182,
+  "commit_90d": 3774,
+  "rel_ver": "v7.8.43",
+  "rel_pub": "2026-12-03",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -50,21 +50,21 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "elie222/inbox-zero": {
-  "commit_7d": 22,
-  "commit_90d": 1150,
-  "rel_ver": "desktop-v0.1.30",
-  "rel_pub": "2026-11-22",
-  "rel_days": 5,
+  "commit_7d": 16,
+  "commit_90d": 1119,
+  "rel_ver": "desktop-v0.1.32",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -83,10 +83,10 @@
    "PLpgSQL": 0,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -122,12 +122,12 @@
   }
  },
  "CodeWithCJ/SparkyFitness": {
-  "commit_90d": 4021,
-  "commit_7d": 150,
-  "rel_ver": "v1.12.1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 17,
-  "rel_n90": 11,
+  "commit_90d": 3956,
+  "commit_7d": 94,
+  "rel_ver": "v1.13.2",
+  "rel_pub": "2026-11-30",
+  "rel_days": 4,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 12,
@@ -151,22 +151,22 @@
    "JavaScript": 0,
    "Python": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "dramaclaw/dramaclaw": {
-  "commit_90d": 387,
-  "commit_7d": 29,
+  "commit_90d": 398,
+  "commit_7d": 45,
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 0,
-  "rel_n90": 9,
+  "rel_days": 7,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -181,10 +181,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

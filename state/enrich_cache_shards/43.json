@@ -1,12 +1,12 @@
 {
  "tensorflow/tensorflow": {
-  "commit_7d": 329,
-  "commit_90d": 5845,
-  "rel_ver": "v2.22.0-rc1",
-  "rel_pub": "2026-11-17",
-  "rel_days": 10,
-  "rel_n90": 2,
-  "rel_pre": true,
+  "commit_7d": 406,
+  "commit_90d": 5954,
+  "rel_ver": "v2.22.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 4,
+  "rel_n90": 3,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "high",
@@ -29,21 +29,21 @@
    "Starlark": 4,
    "HTML": 4
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Arize-ai/phoenix": {
-  "commit_7d": 93,
-  "commit_90d": 1065,
+  "commit_7d": 75,
+  "commit_90d": 1049,
   "rel_ver": "arize-phoenix-v22.1.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -61,10 +61,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -95,11 +95,11 @@
   }
  },
  "Project-MONAI/MONAI": {
-  "commit_7d": 19,
-  "commit_90d": 126,
+  "commit_7d": 9,
+  "commit_90d": 125,
   "rel_ver": "1.6.2",
   "rel_pub": "2026-11-18",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -124,21 +124,21 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "HelixDB/helix-db": {
-  "commit_7d": 160,
-  "commit_90d": 1686,
-  "rel_ver": "v3.7.0",
-  "rel_pub": "2026-11-11",
-  "rel_days": 16,
+  "commit_7d": 158,
+  "commit_90d": 1692,
+  "rel_ver": "v3.9.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -154,10 +154,10 @@
    "Go": 1,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -352,8 +352,8 @@
   }
  },
  "leomaurodesenv/game-datasets": {
-  "commit_7d": 5,
-  "commit_90d": 18,
+  "commit_7d": 1,
+  "commit_90d": 19,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -362,10 +362,10 @@
   "sec_ids": [],
   "contrib_n": 17,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

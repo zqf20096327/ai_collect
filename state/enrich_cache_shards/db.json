@@ -1,7 +1,7 @@
 {
  "Developer-Y/cs-video-courses": {
-  "commit_7d": 6,
-  "commit_90d": 40,
+  "commit_7d": 3,
+  "commit_90d": 41,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -10,21 +10,21 @@
   "sec_ids": [],
   "contrib_n": 117,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "mastra-ai/mastra": {
-  "commit_7d": 427,
-  "commit_90d": 5447,
-  "rel_ver": "@mastra/core@1.86.0",
-  "rel_pub": "2026-11-25",
-  "rel_days": 2,
+  "commit_7d": 485,
+  "commit_90d": 5673,
+  "rel_ver": "@mastra/core@1.87.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -43,10 +43,10 @@
    "Shell": 0,
    "MDX": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -79,12 +79,12 @@
   }
  },
  "flwrlabs/flower": {
-  "commit_90d": 428,
-  "commit_7d": 38,
+  "commit_90d": 413,
+  "commit_7d": 21,
   "rel_ver": "framework-1.45.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 2,
-  "rel_n90": 10,
+  "rel_days": 9,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -99,21 +99,21 @@
    "Shell": 1,
    "C++": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "lemonade-sdk/lemonade": {
-  "commit_90d": 310,
-  "commit_7d": 44,
-  "rel_ver": "v2026.48.3",
-  "rel_pub": "2026-11-25",
-  "rel_days": 2,
+  "commit_90d": 324,
+  "commit_7d": 27,
+  "rel_ver": "v2026.50.2",
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -129,23 +129,23 @@
    "CSS": 3,
    "CMake": 3
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "TabularisDB/tabularis": {
-  "commit_90d": 1162,
-  "commit_7d": 50,
-  "rel_ver": "v0.34.0",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "commit_90d": 1195,
+  "commit_7d": 99,
+  "rel_ver": "nightly-20261204-c428601",
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 3,
   "sec_worst": "high",
@@ -163,21 +163,21 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "qixing-jk/all-api-hub": {
-  "commit_90d": 447,
-  "commit_7d": 19,
+  "commit_90d": 495,
+  "commit_7d": 62,
   "rel_ver": "nightly",
   "rel_pub": "2026-03-15",
-  "rel_days": 257,
+  "rel_days": 264,
   "rel_n90": 11,
   "rel_pre": true,
   "rel_none": false,
@@ -193,10 +193,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4488,9 +4488,9 @@
    "Cuda": 15,
    "C++": 1
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "release": "20261104",
+   "release": "20261204",
    "security": "20261104",
    "contrib": "20261104",
    "lang": "20261104",

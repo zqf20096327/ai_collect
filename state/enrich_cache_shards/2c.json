@@ -1,10 +1,10 @@
 {
  "The-Vibe-Company/quivr": {
-  "commit_7d": 33,
-  "commit_90d": 627,
-  "rel_ver": "v2.1.0",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "commit_7d": 240,
+  "commit_90d": 852,
+  "rel_ver": "v2.20.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "MDX": 6,
    "JavaScript": 3
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -56,11 +56,11 @@
   }
  },
  "apache/maka": {
-  "commit_7d": 202,
-  "commit_90d": 4127,
+  "commit_7d": 189,
+  "commit_90d": 3967,
   "rel_ver": "nightly-previous",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -76,10 +76,10 @@
    "CSS": 1,
    "Python": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -115,11 +115,11 @@
   }
  },
  "emgucv/emgucv": {
-  "commit_7d": 3,
-  "commit_90d": 185,
-  "rel_ver": "5.0.0",
-  "rel_pub": "2026-10-09",
-  "rel_days": 49,
+  "commit_7d": 18,
+  "commit_90d": 170,
+  "rel_ver": "5.1.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 7,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -135,10 +135,10 @@
    "Shell": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

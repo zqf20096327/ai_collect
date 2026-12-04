@@ -1,10 +1,10 @@
 {
  "teambit/bit": {
-  "commit_7d": 8,
-  "commit_90d": 406,
+  "commit_7d": 0,
+  "commit_90d": 377,
   "rel_ver": "v2.2.164",
   "rel_pub": "2026-10-28",
-  "rel_days": 30,
+  "rel_days": 37,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "SCSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -60,11 +60,11 @@
   }
  },
  "espnet/espnet": {
-  "commit_7d": 109,
-  "commit_90d": 2271,
-  "rel_ver": "v.202611",
-  "rel_pub": "2026-10-23",
-  "rel_days": 35,
+  "commit_7d": 360,
+  "commit_90d": 2518,
+  "rel_ver": "v.202612",
+  "rel_pub": "2026-11-29",
+  "rel_days": 5,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -84,10 +84,10 @@
    "MATLAB": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -253,11 +253,11 @@
   }
  },
  "code-yeongyu/lazycodex": {
-  "commit_90d": 108,
-  "commit_7d": 4,
-  "rel_ver": "v5.1.84",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "commit_90d": 116,
+  "commit_7d": 8,
+  "rel_ver": "v5.1.92",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -273,10 +273,10 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

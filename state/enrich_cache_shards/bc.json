@@ -30,11 +30,11 @@
   }
  },
  "junhoyeo/tokscale": {
-  "commit_7d": 8,
-  "commit_90d": 336,
-  "rel_ver": "v4.23.1",
-  "rel_pub": "2026-11-22",
-  "rel_days": 5,
+  "commit_7d": 54,
+  "commit_90d": 359,
+  "rel_ver": "v4.24.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Python": 1,
    "HTML": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -110,11 +110,11 @@
   }
  },
  "elie222/rakazo": {
-  "commit_7d": 787,
-  "commit_90d": 4706,
-  "rel_ver": "v0.16.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "commit_7d": 538,
+  "commit_90d": 5067,
+  "rel_ver": "v0.20.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -130,10 +130,10 @@
    "CSS": 1,
    "Python": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

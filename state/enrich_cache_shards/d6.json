@@ -1,10 +1,10 @@
 {
  "weaviate/weaviate": {
-  "commit_7d": 192,
-  "commit_90d": 3820,
-  "rel_ver": "v1.41.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "commit_7d": 317,
+  "commit_90d": 4064,
+  "rel_ver": "v1.40.9",
+  "rel_pub": "2026-12-04",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -22,10 +22,10 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -92,11 +92,11 @@
   }
  },
  "PriorLabs/TabPFN": {
-  "commit_7d": 17,
-  "commit_90d": 150,
+  "commit_7d": 6,
+  "commit_90d": 140,
   "rel_ver": "v10.3.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -108,10 +108,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3488,16 +3488,16 @@
    "Python": 95,
    "Shell": 5
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261204",
   "dim_ts": {
    "release": "20261122",
    "security": "20261023",
    "contrib": "20261023",
    "lang": "20261023",
-   "commit": "20261104"
+   "commit": "20261204"
   },
-  "commit_90d": 16,
-  "commit_7d": 11
+  "commit_90d": 28,
+  "commit_7d": 0
  },
  "roy-reshef/socratic-ai-prompt-skill": {
   "rel_ver": null,

@@ -1,10 +1,10 @@
 {
  "infiniflow/ragflow": {
-  "commit_7d": 223,
-  "commit_90d": 2507,
+  "commit_7d": 182,
+  "commit_90d": 2493,
   "rel_ver": "nightly",
   "rel_pub": "2025-12-01",
-  "rel_days": 361,
+  "rel_days": 368,
   "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
@@ -29,21 +29,21 @@
    "Python": 3,
    "C": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "mem0ai/mem0": {
-  "commit_7d": 3,
-  "commit_90d": 67,
+  "commit_7d": 1,
+  "commit_90d": 64,
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-09-25",
-  "rel_days": 63,
+  "rel_days": 70,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -61,10 +61,10 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -121,12 +121,12 @@
   }
  },
  "shimat/opencvsharp": {
-  "commit_7d": 38,
-  "commit_90d": 283,
-  "rel_ver": "5.1.0.20261115",
-  "rel_pub": "2026-11-15",
-  "rel_days": 12,
-  "rel_n90": 8,
+  "commit_7d": 8,
+  "commit_90d": 286,
+  "rel_ver": "4.14.0.20261127",
+  "rel_pub": "2026-11-27",
+  "rel_days": 7,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -143,10 +143,10 @@
    "CMake": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1649,16 +1649,16 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261204",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261104"
+   "commit": "20261204"
   },
-  "commit_90d": 132,
-  "commit_7d": 47
+  "commit_90d": 194,
+  "commit_7d": 2
  },
  "sahaya-savari/sahaya-savari-blog": {
   "rel_ver": null,

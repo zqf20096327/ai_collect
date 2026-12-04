@@ -80,11 +80,11 @@
   }
  },
  "Ontos-AI/knowhere": {
-  "commit_90d": 692,
-  "commit_7d": 76,
-  "rel_ver": "v1.2.72",
-  "rel_pub": "2026-11-27",
-  "rel_days": 0,
+  "commit_90d": 622,
+  "commit_7d": 29,
+  "rel_ver": "v1.2.76",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -100,10 +100,10 @@
    "Makefile": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

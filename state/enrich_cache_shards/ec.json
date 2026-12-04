@@ -1,10 +1,10 @@
 {
  "modelscope/FunASR": {
-  "commit_7d": 47,
-  "commit_90d": 592,
+  "commit_7d": 67,
+  "commit_90d": 492,
   "rel_ver": "v1.4.29",
   "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "C++": 6,
    "JavaScript": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -83,7 +83,7 @@
   }
  },
  "dair-ai/AI-Papers-of-the-Week": {
-  "commit_7d": 2,
+  "commit_7d": 1,
   "commit_90d": 14,
   "rel_ver": null,
   "rel_none": true,
@@ -93,10 +93,10 @@
   "sec_ids": [],
   "contrib_n": 9,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -133,11 +133,11 @@
   }
  },
  "xerj-org/xerj": {
-  "commit_90d": 2831,
-  "commit_7d": 342,
+  "commit_90d": 2798,
+  "commit_7d": 30,
   "rel_ver": "v1.0.0-rc.105",
   "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -153,10 +153,10 @@
    "Python": 4,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -186,11 +186,11 @@
   }
  },
  "modelscope/evalscope": {
-  "commit_90d": 399,
-  "commit_7d": 50,
-  "rel_ver": "v1.15.0",
-  "rel_pub": "2026-11-13",
-  "rel_days": 14,
+  "commit_90d": 440,
+  "commit_7d": 41,
+  "rel_ver": "v1.15.1",
+  "rel_pub": "2026-11-28",
+  "rel_days": 6,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -206,10 +206,10 @@
    "Jinja": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4166,11 +4166,11 @@
    "HTML": 15,
    "Shell": 0
   },
-  "enriched_at": "20261104",
+  "enriched_at": "20261204",
   "dim_ts": {
    "commit": "20261104",
    "release": "20261104",
-   "security": "20261104",
+   "security": "20261204",
    "contrib": "20261104",
    "lang": "20261104"
   }

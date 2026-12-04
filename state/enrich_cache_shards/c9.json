@@ -60,7 +60,7 @@
   "commit_90d": 8,
   "rel_ver": "web-v0.136.0",
   "rel_pub": "2026-10-09",
-  "rel_days": 49,
+  "rel_days": 56,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -78,21 +78,21 @@
    "Shell": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "apache/seatunnel": {
-  "commit_7d": 72,
-  "commit_90d": 749,
+  "commit_7d": 116,
+  "commit_90d": 806,
   "rel_ver": "3.1.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -108,10 +108,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -147,12 +147,12 @@
   }
  },
  "h2oai/h2o-llmstudio": {
-  "commit_90d": 45,
-  "commit_7d": 0,
-  "rel_ver": "v1.15.5",
-  "rel_pub": "2026-11-19",
-  "rel_days": 8,
-  "rel_n90": 5,
+  "commit_90d": 46,
+  "commit_7d": 3,
+  "rel_ver": "v1.15.6",
+  "rel_pub": "2026-12-03",
+  "rel_days": 1,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -167,10 +167,10 @@
    "Gherkin": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -205,7 +205,7 @@
   "commit_7d": 1,
   "rel_ver": "v7.2.4",
   "rel_pub": "2026-11-12",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -221,21 +221,21 @@
    "C++": 1,
    "xBase": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "vllm-project/llm-compressor": {
-  "commit_90d": 240,
+  "commit_90d": 229,
   "commit_7d": 8,
   "rel_ver": "0.10.0.5",
   "rel_pub": "2026-11-09",
-  "rel_days": 18,
+  "rel_days": 25,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -249,10 +249,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4231,11 +4231,11 @@
   }
  },
  "stfc/qiskit-machine-learning": {
-  "commit_90d": 8,
-  "commit_7d": 5,
+  "commit_90d": 9,
+  "commit_7d": 1,
   "rel_ver": "0.9.1",
   "rel_pub": "2026-08-19",
-  "rel_days": 100,
+  "rel_days": 107,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4249,10 +4249,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261129",
    "contrib": "20261030",
    "lang": "20261030"

@@ -26,11 +26,11 @@
   }
  },
  "TykTechnologies/tyk": {
-  "commit_7d": 11,
-  "commit_90d": 68,
+  "commit_7d": 18,
+  "commit_90d": 81,
   "rel_ver": "v5.8.20",
   "rel_pub": "2026-11-06",
-  "rel_days": 21,
+  "rel_days": 28,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -46,10 +46,10 @@
    "JavaScript": 0,
    "Java": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1462,16 +1462,16 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261204",
   "dim_ts": {
    "release": "20261119",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261104"
+   "commit": "20261204"
   },
-  "commit_90d": 267,
-  "commit_7d": 5
+  "commit_90d": 259,
+  "commit_7d": 4
  },
  "dustalov/evalica": {
   "rel_ver": "v0.4.2",

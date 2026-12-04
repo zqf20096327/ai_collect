@@ -1,10 +1,10 @@
 {
  "koala73/worldmonitor": {
-  "commit_7d": 300,
-  "commit_90d": 4856,
+  "commit_7d": 256,
+  "commit_90d": 4792,
   "rel_ver": "v2.11.8",
   "rel_pub": "2026-11-04",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -29,10 +29,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -67,12 +67,12 @@
   }
  },
  "wkentaro/labelme": {
-  "commit_7d": 106,
-  "commit_90d": 1414,
+  "commit_7d": 198,
+  "commit_90d": 1509,
   "rel_ver": "v7.11.1",
   "rel_pub": "2026-11-25",
-  "rel_days": 2,
-  "rel_n90": 12,
+  "rel_days": 9,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -84,10 +84,10 @@
    "Python": 100,
    "Just": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -98,7 +98,7 @@
   "commit_90d": 8,
   "rel_ver": "3.67.1",
   "rel_pub": "2026-03-31",
-  "rel_days": 241,
+  "rel_days": 248,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -111,10 +111,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -145,11 +145,11 @@
   }
  },
  "denizsafak/abogen": {
-  "commit_90d": 28,
-  "commit_7d": 1,
+  "commit_90d": 33,
+  "commit_7d": 5,
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-02-06",
-  "rel_days": 294,
+  "rel_days": 301,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -165,21 +165,21 @@
    "CSS": 3,
    "Batchfile": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "conorbronsdon/avoid-ai-writing": {
-  "commit_90d": 515,
-  "commit_7d": 17,
-  "rel_ver": "v3.39.1",
-  "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "commit_90d": 579,
+  "commit_7d": 70,
+  "rel_ver": "v3.41.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -193,10 +193,10 @@
    "Python": 8,
    "Shell": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

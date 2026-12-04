@@ -59,11 +59,11 @@
   "rel_pre": false
  },
  "data-privacy-stack/presidio": {
-  "commit_7d": 4,
-  "commit_90d": 43,
+  "commit_7d": 2,
+  "commit_90d": 44,
   "rel_ver": "2.2.366",
   "rel_pub": "2026-10-27",
-  "rel_days": 31,
+  "rel_days": 38,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -79,10 +79,10 @@
    "Jinja": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -121,11 +121,11 @@
   }
  },
  "apache/hertzbeat": {
-  "commit_90d": 95,
-  "commit_7d": 3,
+  "commit_90d": 94,
+  "commit_7d": 0,
   "rel_ver": "v1.9.1",
   "rel_pub": "2026-11-17",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -148,10 +148,10 @@
    "Shell": 1,
    "Python": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -334,12 +334,12 @@
   }
  },
  "kubeflow/pipelines": {
-  "commit_90d": 759,
-  "commit_7d": 64,
-  "rel_ver": "2.18.2",
-  "rel_pub": "2026-11-23",
-  "rel_days": 4,
-  "rel_n90": 9,
+  "commit_90d": 791,
+  "commit_7d": 71,
+  "rel_ver": "2.18.3",
+  "rel_pub": "2026-12-02",
+  "rel_days": 2,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 23,
@@ -363,10 +363,10 @@
    "JavaScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -403,11 +403,11 @@
   }
  },
  "mne-tools/mne-python": {
-  "commit_90d": 254,
-  "commit_7d": 14,
+  "commit_90d": 256,
+  "commit_7d": 32,
   "rel_ver": "v1.13.2",
   "rel_pub": "2026-09-11",
-  "rel_days": 77,
+  "rel_days": 84,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -423,10 +423,10 @@
    "Csound Document": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

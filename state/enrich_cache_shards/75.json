@@ -30,11 +30,11 @@
   }
  },
  "InsForge/InsForge": {
-  "commit_7d": 2,
-  "commit_90d": 90,
+  "commit_7d": 0,
+  "commit_90d": 80,
   "rel_ver": "v2.3.5",
   "rel_pub": "2026-10-23",
-  "rel_days": 35,
+  "rel_days": 42,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -110,12 +110,12 @@
   }
  },
  "opengeos/segment-geospatial": {
-  "commit_7d": 0,
-  "commit_90d": 8,
-  "rel_ver": "v1.4.2",
-  "rel_pub": "2026-08-22",
-  "rel_days": 97,
-  "rel_n90": 0,
+  "commit_7d": 13,
+  "commit_90d": 21,
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 6,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -129,10 +129,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261204",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261204",
+   "release": "20261204",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
