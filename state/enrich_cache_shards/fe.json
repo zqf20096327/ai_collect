@@ -4855,5 +4855,88 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "NovaCode37/Prism-platform": {
+  "commit_90d": 183,
+  "commit_7d": 0,
+  "rel_ver": "v2.13.0",
+  "rel_pub": "2026-10-14",
+  "rel_days": 52,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 80,
+  "lang": {
+   "Python": 68,
+   "TypeScript": 24,
+   "JavaScript": 4,
+   "CSS": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "commit": "20261205",
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "opsonusdh/Termux-AI": {
+  "rel_ver": "v3.6.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "HTML": 2,
+   "Shell": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "krewbot-organization/LocalMuse": {
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "TypeScript": 59,
+   "Swift": 40,
+   "Shell": 1,
+   "Dockerfile": 0,
+   "Go": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
  }
 }

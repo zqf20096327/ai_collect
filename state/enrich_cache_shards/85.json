@@ -5063,5 +5063,27 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "OdeenChang/qwen4-local-fit": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 51,
+   "Python": 29,
+   "HTML": 12,
+   "CSS": 7
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
  }
 }

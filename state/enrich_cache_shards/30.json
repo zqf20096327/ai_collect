@@ -258,11 +258,11 @@
   }
  },
  "brightdata/brightdata-mcp": {
-  "commit_90d": 132,
-  "commit_7d": 12,
-  "rel_ver": "v4.10.0",
-  "rel_pub": "2026-11-26",
-  "rel_days": 2,
+  "commit_90d": 154,
+  "commit_7d": 21,
+  "rel_ver": "v4.12.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -275,10 +275,10 @@
    "JavaScript": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -338,12 +338,12 @@
   }
  },
  "Ebony-Vinyl/EAC-Desktop": {
-  "commit_90d": 384,
-  "commit_7d": 12,
+  "commit_90d": 329,
+  "commit_7d": 10,
   "rel_ver": "launcher-v0.1.0",
   "rel_pub": "2026-10-25",
-  "rel_days": 34,
-  "rel_n90": 10,
+  "rel_days": 41,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -358,10 +358,10 @@
    "PowerShell": 4,
    "NSIS": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -398,11 +398,11 @@
   }
  },
  "tensorflow/text": {
-  "commit_90d": 24,
-  "commit_7d": 1,
+  "commit_90d": 28,
+  "commit_7d": 4,
   "rel_ver": "v2.22.0rc0",
   "rel_pub": "2026-11-17",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -418,10 +418,10 @@
    "Shell": 0,
    "Linker Script": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -458,11 +458,11 @@
   }
  },
  "Folkbench/folkbench": {
-  "commit_90d": 128,
-  "commit_7d": 18,
+  "commit_90d": 136,
+  "commit_7d": 8,
   "rel_ver": "switch-v0.1.0-beta.12",
   "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -478,10 +478,10 @@
    "CSS": 4,
    "Astro": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1400,16 +1400,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261105"
+   "commit": "20261205"
   },
   "commit_90d": 1,
-  "commit_7d": 1
+  "commit_7d": 0
  },
  "IlyaGusev/academia_mcp": {
   "rel_ver": "1.13.4",
@@ -5384,6 +5384,32 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "maks-sh/scikit-uplift": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 25,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "commit": "20261205",
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

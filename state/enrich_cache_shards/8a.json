@@ -4940,5 +4940,70 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "lucidrains/PENNe-pytorch": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "kdd0419/work-manualizer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 61,
+   "JavaScript": 15,
+   "CSS": 13,
+   "HTML": 9,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "oxmumu3/dsh-plugin-finder": {
+  "rel_ver": "v0.14.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 7,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
  }
 }

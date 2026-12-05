@@ -275,12 +275,12 @@
   }
  },
  "steven-jianhao-li/zotero-AI-Butler": {
-  "commit_90d": 135,
-  "commit_7d": 22,
-  "rel_ver": "v5.1.2-beta.4",
-  "rel_pub": "2026-11-25",
-  "rel_days": 3,
-  "rel_n90": 9,
+  "commit_90d": 148,
+  "commit_7d": 12,
+  "rel_ver": "v5.1.2-beta.5",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 10,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -295,10 +295,10 @@
    "CSS": 2,
    "HTML": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1300,10 +1300,10 @@
   }
  },
  "wasintoh/toh-framework": {
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-09-02",
-  "rel_days": 47,
-  "rel_n90": 3,
+  "rel_ver": "v2.2.1",
+  "rel_pub": "2026-11-09",
+  "rel_days": 26,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1316,13 +1316,16 @@
    "TypeScript": 20,
    "CSS": 1
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261205",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261205"
+  },
+  "commit_90d": 3,
+  "commit_7d": 0
  },
  "Mungeryang/CS336-From-Scratch-Spring2026": {
   "rel_ver": null,
@@ -1469,16 +1472,16 @@
    "Nix": 0,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261118",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261102"
+   "commit": "20261205"
   },
-  "commit_90d": 37,
-  "commit_7d": 1
+  "commit_90d": 26,
+  "commit_7d": 6
  },
  "idan-rubin/browserclaw": {
   "rel_ver": null,
@@ -5292,6 +5295,36 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "microsoft/T-MAC": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "1.0.0a5",
+  "rel_pub": "2025-05-27",
+  "rel_days": 557,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 10,
+  "lang": {
+   "C++": 74,
+   "Python": 23,
+   "C": 2,
+   "CMake": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "commit": "20261205",
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

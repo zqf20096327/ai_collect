@@ -145,11 +145,11 @@
   }
  },
  "SemiAnalysisAI/InferenceX": {
-  "commit_7d": 53,
-  "commit_90d": 1224,
+  "commit_7d": 60,
+  "commit_90d": 1243,
   "rel_ver": "h3-v2-release-v1-references",
   "rel_pub": "2026-11-07",
-  "rel_days": 21,
+  "rel_days": 28,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -165,21 +165,21 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "ovg-project/kvcached": {
-  "commit_7d": 11,
-  "commit_90d": 125,
+  "commit_7d": 12,
+  "commit_90d": 137,
   "rel_ver": "v0.1.6",
   "rel_pub": "2026-10-03",
-  "rel_days": 56,
+  "rel_days": 63,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -194,10 +194,10 @@
    "Shell": 4,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1938,16 +1938,16 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261121",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261105"
+   "commit": "20261205"
   },
-  "commit_90d": 1469,
-  "commit_7d": 209
+  "commit_90d": 2505,
+  "commit_7d": 276
  },
  "pur4v/p2ptokens": {
   "rel_ver": null,
@@ -4679,13 +4679,16 @@
    "Python": 99,
    "Dockerfile": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261205"
+  },
+  "commit_90d": 13,
+  "commit_7d": 5
  },
  "nemke82/colab-serve": {
   "rel_ver": null,

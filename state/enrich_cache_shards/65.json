@@ -336,11 +336,11 @@
   }
  },
  "vanloctech/youwee": {
-  "commit_90d": 38,
-  "commit_7d": 7,
-  "rel_ver": "v0.20.4",
-  "rel_pub": "2026-09-20",
-  "rel_days": 54,
+  "commit_90d": 51,
+  "commit_7d": 10,
+  "rel_ver": "v0.21.0",
+  "rel_pub": "2026-11-13",
+  "rel_days": 22,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -356,10 +356,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -449,11 +449,11 @@
   }
  },
  "editor-code-assistant/eca": {
-  "commit_90d": 437,
-  "commit_7d": 15,
-  "rel_ver": "0.175.1",
-  "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "commit_90d": 436,
+  "commit_7d": 11,
+  "rel_ver": "0.177.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -468,10 +468,10 @@
    "Shell": 0,
    "Nix": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

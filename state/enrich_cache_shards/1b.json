@@ -330,11 +330,11 @@
   }
  },
  "mateaix/mateclaw": {
-  "commit_7d": 22,
-  "commit_90d": 244,
+  "commit_7d": 14,
+  "commit_90d": 249,
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -350,10 +350,10 @@
    "TeX": 2,
    "Python": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4783,6 +4783,33 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "JGalego/mayfly": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 7,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "CSS": 4,
+   "HTML": 2,
+   "Open Policy Agent": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

@@ -271,11 +271,11 @@
   }
  },
  "fastmachinelearning/hls4ml": {
-  "commit_90d": 71,
-  "commit_7d": 9,
+  "commit_90d": 76,
+  "commit_7d": 6,
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-11-23",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -291,10 +291,10 @@
    "Logos": 3,
    "SystemVerilog": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5015,6 +5015,161 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "HoneyMeta/SmartMOM": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "Vue": 31,
+   "JavaScript": 4,
+   "TypeScript": 4,
+   "CSS": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "emailens/mcp": {
+  "rel_ver": "v0.16.1",
+  "rel_pub": "2026-11-18",
+  "rel_days": 17,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 91,
+   "HTML": 9
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "joaquingit1/clea": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 82,
+   "TypeScript": 14,
+   "JavaScript": 2,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "suakitsu/suacanvas": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 39,
+   "TypeScript": 26,
+   "Kotlin": 17,
+   "CSS": 10,
+   "C#": 5
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "AmarA032/Amara-Suite": {
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "JavaScript": 3,
+   "CSS": 1,
+   "HTML": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "kiarashfa/Xtraplaytion": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 72,
+   "Svelte": 19,
+   "Astro": 5,
+   "MDX": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

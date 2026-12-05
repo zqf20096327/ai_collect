@@ -182,8 +182,8 @@
   }
  },
  "langchain-ai/social-media-agent": {
-  "commit_90d": 84,
-  "commit_7d": 1,
+  "commit_90d": 74,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -197,10 +197,10 @@
    "JavaScript": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -260,11 +260,11 @@
   }
  },
  "0xMassi/webclaw": {
-  "commit_90d": 683,
-  "commit_7d": 11,
-  "rel_ver": "v0.7.5",
-  "rel_pub": "2026-11-23",
-  "rel_days": 5,
+  "commit_90d": 707,
+  "commit_7d": 34,
+  "rel_ver": "v0.7.6",
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -280,22 +280,22 @@
    "Python": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "ROCm/FastFlowLM": {
-  "commit_90d": 1177,
-  "commit_7d": 105,
+  "commit_90d": 1271,
+  "commit_7d": 127,
   "rel_ver": "v1.0.14",
   "rel_pub": "2026-11-25",
-  "rel_days": 3,
-  "rel_n90": 11,
+  "rel_days": 10,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -310,10 +310,10 @@
    "Python": 1,
    "Shell": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -374,11 +374,11 @@
   }
  },
  "ihor-sokoliuk/mcp-searxng": {
-  "commit_90d": 151,
-  "commit_7d": 6,
+  "commit_90d": 146,
+  "commit_7d": 0,
   "rel_ver": "v2.12.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -402,10 +402,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -416,7 +416,7 @@
   "commit_7d": 0,
   "rel_ver": "0.1.9",
   "rel_pub": "2024-07-03",
-  "rel_days": 878,
+  "rel_days": 885,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -431,22 +431,22 @@
    "Dockerfile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "openvinotoolkit/nncf": {
-  "commit_90d": 99,
-  "commit_7d": 4,
-  "rel_ver": "v3.4.0",
-  "rel_pub": "2026-09-17",
-  "rel_days": 72,
-  "rel_n90": 1,
+  "commit_90d": 101,
+  "commit_7d": 3,
+  "rel_ver": "v3.5.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -461,21 +461,21 @@
    "C++": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "berylliumsec/nebula": {
-  "commit_90d": 2075,
-  "commit_7d": 95,
+  "commit_90d": 2189,
+  "commit_7d": 152,
   "rel_ver": "nebula-v3.0.46",
   "rel_pub": "2026-11-09",
-  "rel_days": 19,
+  "rel_days": 26,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -491,10 +491,10 @@
    "Rust": 2,
    "JavaScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5602,6 +5602,57 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "PenglinChina/footgun-guard": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 95,
+   "C#": 1,
+   "C": 1,
+   "Java": 1,
+   "Python": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "19thLabs/19th-runtime": {
+  "rel_ver": "v0.14.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 99,
+   "C": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

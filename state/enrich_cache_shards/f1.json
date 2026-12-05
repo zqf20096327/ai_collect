@@ -36,7 +36,7 @@
   "commit_90d": 0,
   "rel_ver": "v2.1.0-vscode",
   "rel_pub": "2026-06-19",
-  "rel_days": 162,
+  "rel_days": 169,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -52,10 +52,10 @@
    "Python": 2,
    "Rust": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -293,11 +293,11 @@
   }
  },
  "zanllp/infinite-image-browsing": {
-  "commit_90d": 135,
-  "commit_7d": 48,
+  "commit_90d": 175,
+  "commit_7d": 36,
   "rel_ver": "v1.12.1",
   "rel_pub": "2026-11-22",
-  "rel_days": 6,
+  "rel_days": 13,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -313,10 +313,10 @@
    "Rust": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4432,10 +4432,10 @@
   }
  },
  "FindAny/ghfind": {
-  "commit_90d": 1162,
-  "commit_7d": 87,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 1111,
+  "commit_7d": 2,
+  "rel_ver": "v1.0.7",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4448,14 +4448,18 @@
    "Python": 3,
    "CSS": 1
   },
-  "enriched_at": "20261105",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261105",
-   "release": "20261105",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105"
-  }
+  },
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
+  "rel_n90": 8,
+  "rel_pre": false
  },
  "NVIDIA/nsight-perf-sdk-for-ai": {
   "rel_ver": "beta-preview",
@@ -5376,6 +5380,32 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "9rain666/9rain": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 89,
+   "HTML": 8,
+   "JavaScript": 2,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

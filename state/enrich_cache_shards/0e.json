@@ -250,11 +250,11 @@
   }
  },
  "diodiogod/TTS-Audio-Suite": {
-  "commit_7d": 6,
-  "commit_90d": 65,
+  "commit_7d": 31,
+  "commit_90d": 92,
   "rel_ver": "v5.6.0",
   "rel_pub": "2026-07-25",
-  "rel_days": 126,
+  "rel_days": 133,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -270,10 +270,10 @@
    "CSS": 0,
    "C": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -306,10 +306,10 @@
   }
  },
  "asheshgoplani/agent-deck": {
-  "commit_7d": 58,
-  "commit_90d": 1757,
-  "rel_ver": "v1.16.40",
-  "rel_pub": "2026-11-22",
+  "commit_7d": 81,
+  "commit_90d": 1784,
+  "rel_ver": "v1.16.42",
+  "rel_pub": "2026-11-29",
   "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
@@ -326,10 +326,10 @@
    "TypeScript": 2,
    "Shell": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -3439,16 +3439,16 @@
    "Python": 77,
    "HTML": 23
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261123",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261105"
+   "commit": "20261205"
   },
-  "commit_90d": 62,
-  "commit_7d": 0
+  "commit_90d": 77,
+  "commit_7d": 4
  },
  "Alpha-Park/genpark-l2-gradient-clipping-norm-skill": {
   "rel_ver": null,
@@ -4752,6 +4752,33 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "beyondcy1013/any-cli-proxy": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 76,
+   "JavaScript": 16,
+   "HTML": 4,
+   "CSS": 4,
+   "Python": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

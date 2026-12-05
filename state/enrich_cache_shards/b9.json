@@ -87,12 +87,12 @@
   }
  },
  "i-am-bee/beeai-framework": {
-  "commit_90d": 268,
-  "commit_7d": 28,
-  "rel_ver": "typescript_v0.1.32",
-  "rel_pub": "2026-11-02",
-  "rel_days": 26,
-  "rel_n90": 5,
+  "commit_90d": 296,
+  "commit_7d": 33,
+  "rel_ver": "typescript_v0.1.33",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -107,10 +107,10 @@
    "Jupyter Notebook": 3,
    "JavaScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

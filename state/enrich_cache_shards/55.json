@@ -60,11 +60,11 @@
   }
  },
  "YaoFANGUK/video-subtitle-remover": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "1.4.0",
   "rel_pub": "2026-04-09",
-  "rel_days": 190,
+  "rel_days": 240,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -77,10 +77,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -812,8 +812,8 @@
   }
  },
  "Snowflake-Labs/snowpark-python-demos": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 6,
+  "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -826,10 +826,10 @@
    "Python": 4,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5371,6 +5371,23 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "lashbrookauda-design/coregold-usdt-vcc-asus-healthcare-expo-2026-clinical-agentic-ai-billing-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

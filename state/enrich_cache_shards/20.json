@@ -118,10 +118,10 @@
  },
  "tuya/TuyaOpen": {
   "commit_90d": 81,
-  "commit_7d": 28,
+  "commit_7d": 7,
   "rel_ver": "v1.10.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -137,10 +137,10 @@
    "Pawn": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -296,7 +296,7 @@
  },
  "rociiu/talorys": {
   "commit_90d": 154,
-  "commit_7d": 3,
+  "commit_7d": 0,
   "rel_ver": "create-talorys@0.1.7",
   "rel_none": false,
   "sec_n": 0,
@@ -310,16 +310,16 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-10-19",
-  "rel_days": 40,
+  "rel_days": 47,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -842,11 +842,11 @@
   }
  },
  "lixilinx/psgd_torch": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "2.0",
   "rel_pub": "2025-12-25",
-  "rel_days": 297,
+  "rel_days": 345,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -858,10 +858,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4969,6 +4969,33 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "CilantroPU/CilantroTab": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 59,
+   "HTML": 16,
+   "JavaScript": 16,
+   "CSS": 6,
+   "Batchfile": 2
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

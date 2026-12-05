@@ -292,10 +292,10 @@
   }
  },
  "freestylefly/WeChatBridge": {
-  "commit_90d": 189,
-  "commit_7d": 14,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 207,
+  "commit_7d": 7,
+  "rel_ver": "v1.0.0-android-beta1",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -308,14 +308,18 @@
    "PowerShell": 2,
    "HTML": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
-  }
+  },
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": true
  },
  "qiaohaoforever/DeepLearningFromScratch": {
   "commit_90d": 0,
@@ -340,11 +344,11 @@
   }
  },
  "ccfos/huatuo": {
-  "commit_90d": 730,
-  "commit_7d": 72,
+  "commit_90d": 755,
+  "commit_7d": 45,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-08-13",
-  "rel_days": 107,
+  "rel_days": 114,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -360,10 +364,10 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4419,8 +4423,8 @@
   }
  },
  "hyperionaidev/smolmaxxing": {
-  "commit_90d": 77,
-  "commit_7d": 7,
+  "commit_90d": 144,
+  "commit_7d": 67,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4435,10 +4439,10 @@
    "C++": 12,
    "HTML": 7
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261114",
    "contrib": "20261114",
    "lang": "20261114"
@@ -4764,6 +4768,29 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "pddamq/ReelFlow": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 61,
+   "Vue": 31,
+   "TypeScript": 6,
+   "CSS": 1,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

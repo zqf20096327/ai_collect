@@ -345,12 +345,12 @@
   }
  },
  "pgrundev/pgbot": {
-  "commit_7d": 25,
-  "commit_90d": 161,
+  "commit_7d": 0,
+  "commit_90d": 109,
   "rel_ver": "v0.11.1",
   "rel_pub": "2026-11-24",
-  "rel_days": 4,
-  "rel_n90": 12,
+  "rel_days": 11,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -365,10 +365,10 @@
    "Nix": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4713,11 +4713,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261205",
   "dim_ts": {
    "commit": "20261203",
    "release": "20261203",
-   "security": "20261105",
+   "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105"
   }
@@ -5555,6 +5555,27 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "jizhi2005/zv-e10-softbrick-postmortem": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 93,
+   "Shell": 5,
+   "Python": 2
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

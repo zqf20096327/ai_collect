@@ -75,11 +75,11 @@
   }
  },
  "magefree/mage": {
-  "commit_90d": 1180,
-  "commit_7d": 48,
+  "commit_90d": 1166,
+  "commit_7d": 38,
   "rel_ver": "xmage_1.4.63V2",
   "rel_pub": "2026-11-17",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -95,10 +95,10 @@
    "Go Template": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -128,11 +128,11 @@
   }
  },
  "coder-hxl/x-crawl": {
-  "commit_90d": 6,
-  "commit_7d": 1,
+  "commit_90d": 3,
+  "commit_7d": 0,
   "rel_ver": "v10.1.0",
   "rel_pub": "2025-04-06",
-  "rel_days": 601,
+  "rel_days": 608,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -145,10 +145,10 @@
    "TypeScript": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

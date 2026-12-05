@@ -52,7 +52,7 @@
   }
  },
  "huggingface/agents-course": {
-  "commit_7d": 1,
+  "commit_7d": 0,
   "commit_90d": 8,
   "rel_ver": null,
   "rel_none": true,
@@ -65,10 +65,10 @@
    "MDX": 100,
    "Python": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

@@ -166,11 +166,11 @@
   }
  },
  "pytorch/TensorRT": {
-  "commit_7d": 13,
-  "commit_90d": 307,
+  "commit_7d": 47,
+  "commit_90d": 326,
   "rel_ver": "v2.15.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -186,10 +186,10 @@
    "Starlark": 1,
    "CMake": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -254,11 +254,11 @@
  },
  "Mininglamp-OSS/octo-web": {
   "commit_7d": 0,
-  "commit_90d": 113,
+  "commit_90d": 102,
   "rel_ver": "v1.20.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 40,
-  "rel_n90": 6,
+  "rel_days": 47,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -273,10 +273,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

@@ -200,11 +200,11 @@
   }
  },
  "whiteguo233/OpenBiliClaw": {
-  "commit_90d": 820,
-  "commit_7d": 64,
+  "commit_90d": 776,
+  "commit_7d": 13,
   "rel_ver": "openbiliclaw-v0.3.241",
   "rel_pub": "2026-11-25",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -220,10 +220,10 @@
    "HTML": 2,
    "CSS": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -259,11 +259,11 @@
   }
  },
  "NxcoreAI/EverRoom": {
-  "commit_90d": 197,
+  "commit_90d": 65,
   "commit_7d": 0,
   "rel_ver": "fa-v0.1.9-fa.20261122.5",
   "rel_pub": "2026-11-22",
-  "rel_days": 6,
+  "rel_days": 13,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -279,10 +279,10 @@
    "HTML": 0,
    "Python": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -319,11 +319,11 @@
   }
  },
  "openai/openai-dotnet": {
-  "commit_90d": 95,
-  "commit_7d": 14,
+  "commit_90d": 103,
+  "commit_7d": 11,
   "rel_ver": "OpenAI_2.15.0",
   "rel_pub": "2026-11-05",
-  "rel_days": 23,
+  "rel_days": 30,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -338,10 +338,10 @@
    "PowerShell": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -400,11 +400,11 @@
   }
  },
  "golemcloud/golem": {
-  "commit_90d": 806,
-  "commit_7d": 93,
-  "rel_ver": "golem-shared-v1.6.4",
-  "rel_pub": "2026-11-25",
-  "rel_days": 3,
+  "commit_90d": 878,
+  "commit_7d": 100,
+  "rel_ver": "v1.6.4",
+  "rel_pub": "2026-11-30",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -420,18 +420,18 @@
    "Scala": 4,
    "MoonBit": 4
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "EthicalML/awesome-artificial-intelligence-regulation": {
-  "commit_90d": 83,
-  "commit_7d": 9,
+  "commit_90d": 84,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -440,10 +440,10 @@
   "sec_ids": [],
   "contrib_n": 48,
   "lang": {},
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -472,12 +472,12 @@
   }
  },
  "cognizant-ai-lab/neuro-san-studio": {
-  "commit_90d": 487,
-  "commit_7d": 4,
+  "commit_90d": 459,
+  "commit_7d": 35,
   "rel_ver": "0.4.5",
   "rel_pub": "2026-11-20",
-  "rel_days": 8,
-  "rel_n90": 6,
+  "rel_days": 15,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -492,10 +492,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1187,12 +1187,12 @@
   }
  },
  "iamtouchskyer/memex": {
-  "commit_90d": 13,
-  "commit_7d": 0,
-  "rel_ver": "v0.4.1",
-  "rel_pub": "2026-09-08",
-  "rel_days": 40,
-  "rel_n90": 1,
+  "commit_90d": 15,
+  "commit_7d": 3,
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1206,10 +1206,10 @@
    "JavaScript": 2,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5434,6 +5434,25 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "yetanothervan/handoff-driven-development": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

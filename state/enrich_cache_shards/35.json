@@ -294,8 +294,8 @@
   }
  },
  "killop/anything_about_game": {
-  "commit_7d": 6,
-  "commit_90d": 59,
+  "commit_7d": 3,
+  "commit_90d": 60,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -304,20 +304,20 @@
   "sec_ids": [],
   "contrib_n": 16,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "tianma-if/edgeever": {
-  "commit_7d": 54,
-  "commit_90d": 1850,
-  "rel_ver": "v2.34.0",
-  "rel_pub": "2026-11-27",
+  "commit_7d": 113,
+  "commit_90d": 1828,
+  "rel_ver": "v2.40.0",
+  "rel_pub": "2026-12-04",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -334,10 +334,10 @@
    "Swift": 5,
    "CSS": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4996,13 +4996,16 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261114",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261114",
    "security": "20261114",
    "contrib": "20261114",
-   "lang": "20261114"
-  }
+   "lang": "20261114",
+   "commit": "20261205"
+  },
+  "commit_90d": 1200,
+  "commit_7d": 0
  },
  "manepugilistembody19/GitHub-Copilot-app": {
   "commit_90d": 11,
@@ -5177,11 +5180,11 @@
   }
  },
  "vcaesar/riot": {
-  "commit_90d": 167,
-  "commit_7d": 10,
-  "rel_ver": "v1.80.3",
-  "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "commit_90d": 169,
+  "commit_7d": 2,
+  "rel_ver": "v1.80.4",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5193,10 +5196,10 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261120",
    "contrib": "20261120",
    "lang": "20261120"
@@ -5681,6 +5684,29 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "hpdss-group/CCL-D": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 68,
+   "C": 21,
+   "Python": 10,
+   "Makefile": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

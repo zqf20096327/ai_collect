@@ -111,8 +111,8 @@
   }
  },
  "CCOSTAN/Home-AssistantConfig": {
-  "commit_90d": 180,
-  "commit_7d": 24,
+  "commit_90d": 184,
+  "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -127,10 +127,10 @@
    "Shell": 7,
    "JavaScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -167,12 +167,12 @@
   }
  },
  "NVIDIA/physicsnemo": {
-  "commit_90d": 213,
-  "commit_7d": 15,
+  "commit_90d": 244,
+  "commit_7d": 38,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 7,
-  "rel_n90": 3,
+  "rel_days": 14,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -187,10 +187,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -432,11 +432,11 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261205",
   "dim_ts": {
    "commit": "20261116",
    "release": "20261116",
-   "security": "20261017",
+   "security": "20261205",
    "contrib": "20261017",
    "lang": "20261017"
   }

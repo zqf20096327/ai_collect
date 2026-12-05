@@ -166,11 +166,11 @@
   }
  },
  "NeptuneHub/AudioMuse-AI": {
-  "commit_7d": 30,
-  "commit_90d": 351,
-  "rel_ver": "v3.7.5",
-  "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "commit_7d": 26,
+  "commit_90d": 323,
+  "rel_ver": "v3.8.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -188,10 +188,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -386,11 +386,11 @@
   }
  },
  "aws/deep-learning-containers": {
-  "commit_7d": 8,
+  "commit_7d": 19,
   "commit_90d": 278,
-  "rel_ver": "v1.0-hf-5.22.2-pt-2.14.0-tr-neuronx-sdk2.33.0-py314",
-  "rel_pub": "2026-11-20",
-  "rel_days": 8,
+  "rel_ver": "v1.0-hf-5.22.2-pt-2.14.0-inf-neuronx-sdk2.33.0-py314",
+  "rel_pub": "2026-12-05",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -406,10 +406,10 @@
    "JavaScript": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1754,13 +1754,16 @@
    "JavaScript": 90,
    "Python": 10
   },
-  "enriched_at": "20261021",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261205",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261205"
+  },
+  "commit_90d": 15,
+  "commit_7d": 1
  },
  "nohairblingbling/Interview-Assistant": {
   "rel_ver": "v0.2",
@@ -4843,6 +4846,57 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "che59064-spec/YingLiu-ComfyUI-Canvas": {
+  "rel_ver": "v1.9.1",
+  "rel_pub": "2026-11-21",
+  "rel_days": 14,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 42,
+   "Python": 37,
+   "CSS": 10,
+   "C#": 6,
+   "HTML": 4
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "CheswickDEV/claude-opus-5.5-prompt-optimizer": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-10-20",
+  "rel_days": 46,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "Shell": 7
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

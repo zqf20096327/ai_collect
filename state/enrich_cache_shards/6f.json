@@ -187,11 +187,11 @@
   }
  },
  "FB208/OpenBidKit_Yibiao": {
-  "commit_90d": 328,
-  "commit_7d": 9,
+  "commit_90d": 292,
+  "commit_7d": 1,
   "rel_ver": "v2.33.2",
   "rel_pub": "2026-11-24",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -207,10 +207,10 @@
    "C#": 5,
    "Python": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -247,10 +247,10 @@
   }
  },
  "DevXDojo/MrRSS": {
-  "commit_90d": 545,
-  "commit_7d": 29,
-  "rel_ver": "v1.3.45",
-  "rel_pub": "2026-11-27",
+  "commit_90d": 504,
+  "commit_7d": 34,
+  "rel_ver": "v1.4.2",
+  "rel_pub": "2026-12-04",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -272,10 +272,10 @@
    "CSS": 1,
    "Python": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5233,6 +5233,26 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "ZhiningLiu1998/awesome-machine-learning-resources": {
+  "commit_90d": 4,
+  "commit_7d": 3,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {},
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "commit": "20261205",
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

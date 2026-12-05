@@ -199,7 +199,7 @@
   }
  },
  "meta-llama/PurpleLlama": {
-  "commit_90d": 7,
+  "commit_90d": 8,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -215,10 +215,10 @@
    "Jupyter Notebook": 1,
    "CSS": 1
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -306,11 +306,11 @@
   }
  },
  "uccl-project/uccl": {
-  "commit_90d": 96,
-  "commit_7d": 5,
+  "commit_90d": 110,
+  "commit_7d": 15,
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-05-10",
-  "rel_days": 202,
+  "rel_days": 209,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -326,21 +326,21 @@
    "Jupyter Notebook": 4,
    "Shell": 3
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "alibaba/rtp-llm": {
-  "commit_90d": 178,
-  "commit_7d": 16,
+  "commit_90d": 195,
+  "commit_7d": 24,
   "rel_ver": "v0.2.0",
   "rel_pub": "2025-10-31",
-  "rel_days": 393,
+  "rel_days": 400,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -356,10 +356,10 @@
    "Java": 11,
    "Starlark": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -418,12 +418,12 @@
   }
  },
  "zylos-ai/zylos-core": {
-  "commit_90d": 61,
-  "commit_7d": 0,
-  "rel_ver": "v0.9.6",
-  "rel_pub": "2026-11-10",
-  "rel_days": 18,
-  "rel_n90": 11,
+  "commit_90d": 1999,
+  "commit_7d": 151,
+  "rel_ver": "v1.0.3",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -438,10 +438,10 @@
    "Python": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -568,11 +568,11 @@
   }
  },
  "LibreYOLO/libreyolo": {
-  "commit_90d": 1084,
+  "commit_90d": 1062,
   "commit_7d": 0,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-15",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -586,10 +586,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1172,11 +1172,11 @@
   }
  },
  "FlineDev/TranslateKitSDK": {
-  "commit_90d": 7,
-  "commit_7d": 7,
+  "commit_90d": 9,
+  "commit_7d": 2,
   "rel_ver": "2.0.0",
   "rel_pub": "2026-10-12",
-  "rel_days": 6,
+  "rel_days": 54,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1188,10 +1188,10 @@
   "lang": {
    "Swift": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5434,6 +5434,67 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "joofio/awesome-data-synthesis": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "IMGMANISME/clipen": {
+  "rel_ver": "v1.1.3",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 80,
+   "TypeScript": 13,
+   "CSS": 5,
+   "HTML": 1,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "Ethical-Security-Organization/Ethical-Uncensored-AI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

@@ -152,11 +152,11 @@
   "rel_pre": false
  },
  "pnnbao97/VieNeu-TTS": {
-  "commit_7d": 4,
-  "commit_90d": 122,
-  "rel_ver": "app-v0.18.34",
-  "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "commit_7d": 21,
+  "commit_90d": 123,
+  "rel_ver": "app-v0.19.3",
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -171,22 +171,22 @@
    "HTML": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "TNT-Likely/BeeCount": {
-  "commit_7d": 32,
-  "commit_90d": 88,
-  "rel_ver": "4.0.1",
-  "rel_pub": "2026-11-22",
-  "rel_days": 6,
-  "rel_n90": 11,
+  "commit_7d": 11,
+  "commit_90d": 97,
+  "rel_ver": "4.1.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -201,10 +201,10 @@
    "Swift": 1,
    "Ruby": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -240,8 +240,8 @@
   }
  },
  "google/XNNPACK": {
-  "commit_7d": 24,
-  "commit_90d": 702,
+  "commit_7d": 45,
+  "commit_90d": 675,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -256,10 +256,10 @@
    "Shell": 1,
    "Starlark": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -493,11 +493,11 @@
   }
  },
  "Gentleman-Programming/gentle-shell": {
-  "commit_7d": 135,
-  "commit_90d": 2960,
+  "commit_7d": 30,
+  "commit_90d": 2889,
   "rel_ver": "v5.1.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -513,10 +513,10 @@
    "Batchfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -608,11 +608,11 @@
   }
  },
  "officecli/officedex": {
-  "commit_7d": 3,
+  "commit_7d": 0,
   "commit_90d": 100,
   "rel_ver": "v1.0.35",
   "rel_pub": "2026-10-14",
-  "rel_days": 45,
+  "rel_days": 52,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -628,10 +628,10 @@
    "CSS": 3,
    "Shell": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -639,7 +639,7 @@
  },
  "pytorch/benchmark": {
   "commit_7d": 2,
-  "commit_90d": 50,
+  "commit_90d": 47,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -654,10 +654,10 @@
    "MATLAB": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5312,6 +5312,29 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "jenh/epub-ocr-and-translate": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 91,
+   "Jupyter Notebook": 3,
+   "TeX": 3,
+   "Shell": 2,
+   "Typst": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

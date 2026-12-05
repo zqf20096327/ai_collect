@@ -208,12 +208,12 @@
   }
  },
  "meta-pytorch/torchrec": {
-  "commit_7d": 31,
-  "commit_90d": 424,
-  "rel_ver": "v1.9.2-rc3",
-  "rel_pub": "2026-09-30",
-  "rel_days": 59,
-  "rel_n90": 2,
+  "commit_7d": 56,
+  "commit_90d": 447,
+  "rel_ver": "v1.10.0-rc1",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -228,10 +228,10 @@
    "CMake": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -268,11 +268,11 @@
   }
  },
  "anthropics/anthropic-sdk-typescript": {
-  "commit_7d": 17,
-  "commit_90d": 590,
-  "rel_ver": "sdk-v1.14.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 4,
+  "commit_7d": 48,
+  "commit_90d": 621,
+  "rel_ver": "vertex-sdk-v1.1.5",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -291,10 +291,10 @@
    "HTML": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -325,11 +325,11 @@
   }
  },
  "fetchai/uAgents": {
-  "commit_7d": 3,
-  "commit_90d": 25,
+  "commit_7d": 4,
+  "commit_90d": 29,
   "rel_ver": "core@0.4.12",
   "rel_pub": "2026-10-13",
-  "rel_days": 46,
+  "rel_days": 53,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -343,10 +343,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1494,10 +1494,10 @@
   }
  },
  "respawn-llc/kent": {
-  "rel_ver": "v2.10.0",
-  "rel_pub": "2026-10-15",
-  "rel_days": 4,
-  "rel_n90": 10,
+  "rel_ver": "v2.14.0",
+  "rel_pub": "2026-11-18",
+  "rel_days": 17,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1512,13 +1512,16 @@
    "Go Template": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261205",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261205"
+  },
+  "commit_90d": 2244,
+  "commit_7d": 35
  },
  "caioricciuti/glyphic": {
   "rel_ver": "v0.23.0",
@@ -5416,6 +5419,33 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "raspy135/pond": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 87,
+   "HTML": 6,
+   "CSS": 5,
+   "PowerShell": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

@@ -336,12 +336,12 @@
   }
  },
  "root-project/root": {
-  "commit_7d": 132,
-  "commit_90d": 1631,
+  "commit_7d": 171,
+  "commit_90d": 1644,
   "rel_ver": "v6-42-00",
   "rel_pub": "2026-11-26",
-  "rel_days": 2,
-  "rel_n90": 3,
+  "rel_days": 9,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -356,10 +356,10 @@
    "Python": 2,
    "CMake": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -462,8 +462,8 @@
   }
  },
  "zhnt/loushang": {
-  "commit_7d": 473,
-  "commit_90d": 3418,
+  "commit_7d": 299,
+  "commit_90d": 3668,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -478,10 +478,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

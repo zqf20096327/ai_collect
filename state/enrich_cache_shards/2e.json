@@ -117,11 +117,11 @@
   }
  },
  "datachain-ai/datachain": {
-  "commit_7d": 13,
-  "commit_90d": 170,
-  "rel_ver": "0.62.9",
-  "rel_pub": "2026-11-24",
-  "rel_days": 4,
+  "commit_7d": 18,
+  "commit_90d": 184,
+  "rel_ver": "0.63.1",
+  "rel_pub": "2026-11-30",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -135,10 +135,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5554,6 +5554,49 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "Vaishnaviapshetty/PhishGuard": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 71,
+   "HTML": 29
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "willmartAQE/SyndicateAI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 57,
+   "JavaScript": 28,
+   "Rust": 15,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

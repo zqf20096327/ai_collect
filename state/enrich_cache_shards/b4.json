@@ -118,11 +118,11 @@
   }
  },
  "YILS-LIN/short-video-factory": {
-  "commit_7d": 10,
-  "commit_90d": 49,
+  "commit_7d": 1,
+  "commit_90d": 46,
   "rel_ver": "v1.4.1",
   "rel_pub": "2026-11-23",
-  "rel_days": 4,
+  "rel_days": 12,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -138,10 +138,10 @@
    "SCSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -229,12 +229,12 @@
   }
  },
  "eugene1g/agent-safehouse": {
-  "commit_7d": 16,
-  "commit_90d": 91,
-  "rel_ver": "v0.13.1",
-  "rel_pub": "2026-11-12",
-  "rel_days": 16,
-  "rel_n90": 3,
+  "commit_7d": 3,
+  "commit_90d": 81,
+  "rel_ver": "v0.14.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 0,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -246,10 +246,10 @@
    "Shell": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -284,12 +284,12 @@
   }
  },
  "ArcadeData/arcadedb": {
-  "commit_7d": 598,
-  "commit_90d": 6603,
+  "commit_7d": 392,
+  "commit_90d": 6579,
   "rel_ver": "26.11.1",
   "rel_pub": "2026-11-04",
-  "rel_days": 24,
-  "rel_n90": 4,
+  "rel_days": 31,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 30,
@@ -313,10 +313,10 @@
    "JavaScript": 2,
    "TypeScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4812,13 +4812,16 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261111",
    "security": "20261111",
    "contrib": "20261111",
-   "lang": "20261111"
-  }
+   "lang": "20261111",
+   "commit": "20261205"
+  },
+  "commit_90d": 186,
+  "commit_7d": 35
  },
  "AP3X-Dev/AG3NT": {
   "rel_ver": null,
@@ -5284,6 +5287,56 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "Manohar20006/siphon.cpp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 56,
+   "C": 14,
+   "Python": 9,
+   "Cuda": 5,
+   "HTML": 4
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "OrbiqLabs/orbiq-engine": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 79,
+   "Cuda": 16,
+   "Python": 2,
+   "Zig": 1,
+   "C": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

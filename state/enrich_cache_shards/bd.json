@@ -109,12 +109,12 @@
   }
  },
  "JOYCEQL/magic-resume": {
-  "commit_7d": 4,
+  "commit_7d": 2,
   "commit_90d": 87,
   "rel_ver": "v2.0.12",
   "rel_pub": "2026-10-18",
-  "rel_days": 38,
-  "rel_n90": 5,
+  "rel_days": 48,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -129,10 +129,10 @@
    "SCSS": 0,
    "Python": 0
   },
-  "enriched_at": "20261125",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261125",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -705,12 +705,12 @@
   }
  },
  "datadrivenconstruction/OpenConstructionEstimate-DDC-CWICR": {
-  "commit_90d": 17,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-08-21",
-  "rel_days": 58,
-  "rel_n90": 3,
+  "rel_days": 106,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -725,10 +725,10 @@
    "Rust": 0,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -199,11 +199,11 @@
   }
  },
  "QingYunA/answer-me-with-html": {
-  "commit_90d": 364,
-  "commit_7d": 10,
+  "commit_90d": 373,
+  "commit_7d": 9,
   "rel_ver": "v0.6.4",
   "rel_pub": "2026-11-24",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -217,10 +217,10 @@
    "CSS": 5,
    "HTML": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -249,11 +249,11 @@
   }
  },
  "scverse/scanpy": {
-  "commit_90d": 101,
-  "commit_7d": 15,
+  "commit_90d": 115,
+  "commit_7d": 17,
   "rel_ver": "1.13.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -266,10 +266,10 @@
    "Python": 100,
    "R": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -299,11 +299,11 @@
   }
  },
  "GalTransl/GalTransl": {
-  "commit_90d": 446,
-  "commit_7d": 31,
-  "rel_ver": "8.6.1",
-  "rel_pub": "2026-11-24",
-  "rel_days": 4,
+  "commit_90d": 443,
+  "commit_7d": 11,
+  "rel_ver": "8.6.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -319,10 +319,10 @@
    "CSS": 7,
    "XSLT": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -354,12 +354,12 @@
   }
  },
  "Runfusion/Fusion": {
-  "commit_90d": 566,
-  "commit_7d": 0,
+  "commit_90d": 388,
+  "commit_7d": 1,
   "rel_ver": "v0.78.0-beta.9",
   "rel_pub": "2026-10-23",
-  "rel_days": 31,
-  "rel_n90": 12,
+  "rel_days": 43,
+  "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -374,21 +374,21 @@
    "PLpgSQL": 0,
    "Shell": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Arize-ai/openinference": {
-  "commit_90d": 475,
-  "commit_7d": 17,
-  "rel_ver": "semantic-conventions-v0.0.1",
-  "rel_pub": "2026-11-21",
-  "rel_days": 7,
+  "commit_90d": 477,
+  "commit_7d": 36,
+  "rel_ver": "semantic-conventions-v0.0.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -404,22 +404,22 @@
    "Go": 3,
    "Jupyter Notebook": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "aegra/aegra": {
-  "commit_90d": 96,
-  "commit_7d": 5,
-  "rel_ver": "v0.12.0",
-  "rel_pub": "2026-11-19",
-  "rel_days": 9,
-  "rel_n90": 6,
+  "commit_90d": 100,
+  "commit_7d": 8,
+  "rel_ver": "v0.13.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -436,10 +436,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1409,13 +1409,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261019",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261205",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261205"
+  },
+  "commit_90d": 3,
+  "commit_7d": 0
  },
  "tylerelyt/LLM-Workshop": {
   "rel_ver": "v0.0.1",
@@ -4949,6 +4952,33 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "lufox-digital/retro-skill": {
+  "rel_ver": "v3.8.0",
+  "rel_pub": "2026-11-25",
+  "rel_days": 10,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {
+   "Python": 99,
+   "Shell": 1,
+   "jq": 0,
+   "Makefile": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

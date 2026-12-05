@@ -5475,5 +5475,32 @@
    "contrib": "20261202",
    "lang": "20261202"
   }
+ },
+ "ncdrone/rlx": {
+  "rel_ver": "0.2.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 87,
+   "Cuda": 9,
+   "Python": 2,
+   "Shell": 1,
+   "C++": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
  }
 }

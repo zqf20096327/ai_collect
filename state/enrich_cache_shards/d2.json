@@ -39,11 +39,11 @@
   }
  },
  "NVIDIA/TensorRT": {
-  "commit_7d": 1,
-  "commit_90d": 6,
+  "commit_7d": 7,
+  "commit_90d": 13,
   "rel_ver": "v11.5",
   "rel_pub": "2026-11-18",
-  "rel_days": 6,
+  "rel_days": 17,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -59,10 +59,10 @@
    "Jupyter Notebook": 0,
    "CMake": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"

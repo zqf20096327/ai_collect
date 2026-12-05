@@ -209,11 +209,11 @@
   }
  },
  "NVIDIA/NeMo-Agent-Toolkit": {
-  "commit_7d": 9,
-  "commit_90d": 248,
+  "commit_7d": 20,
+  "commit_90d": 251,
   "rel_ver": "v1.9.0",
   "rel_pub": "2026-09-10",
-  "rel_days": 79,
+  "rel_days": 86,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -228,10 +228,10 @@
    "Dockerfile": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -268,11 +268,11 @@
   }
  },
  "AnalyseDeCircuit/oxideterm": {
-  "commit_7d": 91,
-  "commit_90d": 904,
-  "rel_ver": "v2.4.2",
-  "rel_pub": "2026-11-26",
-  "rel_days": 2,
+  "commit_7d": 97,
+  "commit_90d": 963,
+  "rel_ver": "v2.5.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -288,10 +288,10 @@
    "JavaScript": 0,
    "Metal": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -441,11 +441,11 @@
   }
  },
  "kaito-project/kaito": {
-  "commit_7d": 5,
-  "commit_90d": 152,
+  "commit_7d": 30,
+  "commit_90d": 177,
   "rel_ver": "kaito-guardrail-core-v0.1.1",
   "rel_pub": "2026-10-28",
-  "rel_days": 31,
+  "rel_days": 38,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -461,10 +461,10 @@
    "MDX": 1,
    "Shell": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5071,12 +5071,12 @@
   }
  },
  "BaaRai/ARTEX": {
-  "commit_90d": 1334,
-  "commit_7d": 352,
-  "rel_ver": "v0.7.0",
-  "rel_pub": "2026-11-21",
-  "rel_days": 7,
-  "rel_n90": 5,
+  "commit_90d": 1869,
+  "commit_7d": 536,
+  "rel_ver": "v0.7.1",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -5093,10 +5093,10 @@
    "PLpgSQL": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"
@@ -5404,6 +5404,56 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "847850277/shrimp-memory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 93,
+   "HTML": 4,
+   "JavaScript": 2,
+   "CSS": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "jandiradmin/ExoKey": {
+  "rel_ver": "v0.3.2",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 82,
+   "C#": 8,
+   "Python": 8,
+   "Shell": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

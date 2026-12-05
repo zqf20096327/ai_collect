@@ -140,11 +140,11 @@
   }
  },
  "pykeio/ort": {
-  "commit_90d": 164,
-  "commit_7d": 48,
+  "commit_90d": 188,
+  "commit_7d": 27,
   "rel_ver": "v2.0.0-rc.15",
   "rel_pub": "2026-10-19",
-  "rel_days": 40,
+  "rel_days": 47,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -159,10 +159,10 @@
    "TypeScript": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -256,10 +256,10 @@
  },
  "anush008/fastembed-rs": {
   "commit_90d": 76,
-  "commit_7d": 2,
+  "commit_7d": 0,
   "rel_ver": "v7.8.0",
   "rel_pub": "2026-11-22",
-  "rel_days": 6,
+  "rel_days": 13,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -273,10 +273,10 @@
    "Nix": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4282,7 +4282,7 @@
  "sksarvesh007/antiglaude": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-03",
-  "rel_days": 2,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4298,9 +4298,9 @@
    "HTML": 5,
    "Makefile": 1
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "release": "20261105",
+   "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105",
@@ -5258,6 +5258,35 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "lufox-digital/agent-rules-skill": {
+  "rel_ver": "v3.17.3",
+  "rel_pub": "2026-11-21",
+  "rel_days": 14,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 1,
+  "sec_worst": "high",
+  "sec_last": "2026-10-06",
+  "sec_ids": [
+   "GHSA-39qg-crhw-77wc(-,high)"
+  ],
+  "contrib_n": 6,
+  "lang": {
+   "Shell": 96,
+   "Python": 3,
+   "TypeScript": 2,
+   "Go": 0,
+   "PHP": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

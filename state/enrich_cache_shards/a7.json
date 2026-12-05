@@ -95,11 +95,11 @@
   }
  },
  "doccano/doccano": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": "v1.8.5",
   "rel_pub": "2026-01-11",
-  "rel_days": 278,
+  "rel_days": 328,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -115,10 +115,10 @@
    "JavaScript": 4,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -200,13 +200,13 @@
   }
  },
  "snyk/agent-scan": {
-  "commit_90d": 157,
-  "commit_7d": 47,
-  "rel_ver": "v0.7.2-snapshot-7afadd9-1898",
-  "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "commit_90d": 176,
+  "commit_7d": 24,
+  "rel_ver": "v0.7.2",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -220,10 +220,10 @@
    "HTML": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -312,7 +312,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-11-19",
-  "rel_days": 332,
+  "rel_days": 381,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -326,10 +326,10 @@
    "JavaScript": 3,
    "Shell": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -524,12 +524,12 @@
   }
  },
  "alumnium-hq/alumnium": {
-  "commit_90d": 162,
+  "commit_90d": 153,
   "commit_7d": 9,
   "rel_ver": "0.25.0-alpha.3",
   "rel_pub": "2026-11-13",
-  "rel_days": 15,
-  "rel_n90": 12,
+  "rel_days": 22,
+  "rel_n90": 10,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -544,10 +544,10 @@
    "Astro": 8,
    "MDX": 7
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4933,11 +4933,11 @@
   "commit_7d": 3
  },
  "enricoros/big-AGI": {
-  "commit_90d": 880,
-  "commit_7d": 96,
+  "commit_90d": 881,
+  "commit_7d": 45,
   "rel_ver": "v2.1.3",
   "rel_pub": "2026-10-27",
-  "rel_days": 32,
+  "rel_days": 39,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4956,10 +4956,10 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121"
@@ -5165,6 +5165,149 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "lufox-digital/t3x-cowriter": {
+  "rel_ver": "v3.28.11",
+  "rel_pub": "2026-11-25",
+  "rel_days": 10,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 2,
+  "sec_worst": null,
+  "sec_last": "2026-10-07",
+  "sec_ids": [
+   "GHSA-ff5x-8f9m-jq49(-,medium)",
+   "GHSA-vcjg-396p-7q84(-,medium)"
+  ],
+  "contrib_n": 14,
+  "lang": {
+   "PHP": 70,
+   "JavaScript": 27,
+   "Shell": 2,
+   "TypeScript": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "moksh-m9u/Ki-Craft": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 55,
+   "TypeScript": 34,
+   "CSS": 10,
+   "Dockerfile": 0,
+   "Mako": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "Duply-AI/design-md": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "csoylu/atlas": {
+  "rel_ver": "v0.122.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 90,
+   "CSS": 5,
+   "JavaScript": 4,
+   "Objective-C++": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "mr-september/artificial-analysis-weights": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 44,
+   "HTML": 26,
+   "Python": 16,
+   "CSS": 14
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "rohitxsh/hermes-hive-ops": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 91,
+   "Shell": 8,
+   "JavaScript": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

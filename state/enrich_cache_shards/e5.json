@@ -163,12 +163,12 @@
   }
  },
  "abundantbeing/hermes-browser-extension": {
-  "commit_90d": 1266,
-  "commit_7d": 69,
+  "commit_90d": 1327,
+  "commit_7d": 59,
   "rel_ver": "v0.4.1",
   "rel_pub": "2026-11-12",
-  "rel_days": 16,
-  "rel_n90": 5,
+  "rel_days": 23,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -183,10 +183,10 @@
    "Python": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

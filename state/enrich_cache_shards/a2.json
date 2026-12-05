@@ -4414,10 +4414,10 @@
   }
  },
  "Oscar-Williams/dsh-deepcanary": {
-  "rel_ver": "v0.1.9-rc.1",
-  "rel_pub": "2026-11-04",
-  "rel_days": 1,
-  "rel_n90": 12,
+  "rel_ver": "v0.2.0-rc.3",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
+  "rel_n90": 9,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -4429,9 +4429,9 @@
    "TypeScript": 67,
    "JavaScript": 33
   },
-  "enriched_at": "20261106",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "release": "20261105",
+   "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105",
@@ -5325,6 +5325,29 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "MrYungCEO/infinibot-os": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 83,
+   "JavaScript": 11,
+   "Swift": 3,
+   "CSS": 2,
+   "Kotlin": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

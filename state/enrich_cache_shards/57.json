@@ -245,11 +245,11 @@
   }
  },
  "trymirai/uzu": {
-  "commit_7d": 25,
-  "commit_90d": 346,
-  "rel_ver": "0.7.5",
-  "rel_pub": "2026-11-21",
-  "rel_days": 7,
+  "commit_7d": 65,
+  "commit_90d": 385,
+  "rel_ver": "0.7.7",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -265,21 +265,21 @@
    "Python": 6,
    "Metal": 5
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "video-db/Director": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 2,
+  "commit_90d": 5,
   "rel_ver": "First",
   "rel_pub": "2024-12-03",
-  "rel_days": 717,
+  "rel_days": 732,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -295,10 +295,10 @@
    "Makefile": 1,
    "Vue": 1
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -364,8 +364,8 @@
   }
  },
  "localgpt-app/localgpt": {
-  "commit_7d": 1,
-  "commit_90d": 429,
+  "commit_7d": 40,
+  "commit_90d": 469,
   "rel_ver": "desktop-v0.5.0",
   "rel_none": false,
   "sec_n": 0,
@@ -380,16 +380,16 @@
    "HTML": 2,
    "C": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-11-10",
-  "rel_days": 18,
+  "rel_days": 25,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -5277,6 +5277,30 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "burakdirin/mysqldb-mcp-server": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 99,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

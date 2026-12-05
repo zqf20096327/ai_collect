@@ -4354,11 +4354,11 @@
    "Shell": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261205",
   "dim_ts": {
    "commit": "20261203",
    "release": "20261203",
-   "security": "20261105",
+   "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105"
   }
@@ -4376,10 +4376,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261203",
-   "security": "20261105",
+   "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105",
    "commit": "20261203"
@@ -4908,13 +4908,16 @@
    "Shell": 1,
    "BibTeX Style": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261124",
    "security": "20261124",
    "contrib": "20261124",
-   "lang": "20261124"
-  }
+   "lang": "20261124",
+   "commit": "20261205"
+  },
+  "commit_90d": 965,
+  "commit_7d": 436
  },
  "ycui980429-hue/CodeShell": {
   "rel_ver": "v1.76.3",
@@ -5089,6 +5092,30 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "Kiteretsu77/CodecOPSD": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

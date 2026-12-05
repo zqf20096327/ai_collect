@@ -31,11 +31,11 @@
  },
  "jackwener/OpenCLI": {
   "commit_7d": 1,
-  "commit_90d": 196,
+  "commit_90d": 97,
   "rel_ver": "v2.0.3",
   "rel_pub": "2026-11-07",
-  "rel_days": 6,
-  "rel_n90": 6,
+  "rel_days": 28,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -49,18 +49,18 @@
    "HTML": 3,
    "Shell": 0
   },
-  "enriched_at": "20261115",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "microsoft/mcp-for-beginners": {
-  "commit_7d": 0,
-  "commit_90d": 380,
+  "commit_7d": 445,
+  "commit_90d": 862,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -75,10 +75,10 @@
    "Java": 3,
    "C#": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -336,11 +336,11 @@
   }
  },
  "a-r-j/graphein": {
-  "commit_7d": 5,
+  "commit_7d": 0,
   "commit_90d": 68,
   "rel_ver": "v1.7.8",
   "rel_pub": "2026-01-24",
-  "rel_days": 308,
+  "rel_days": 315,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -356,10 +356,10 @@
    "TeX": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -386,12 +386,12 @@
   }
  },
  "Fadi002/de4py": {
-  "commit_7d": 0,
-  "commit_90d": 40,
+  "commit_7d": 2,
+  "commit_90d": 2,
   "rel_ver": "v3.3.2-stable",
   "rel_pub": "2026-08-12",
-  "rel_days": 66,
-  "rel_n90": 1,
+  "rel_days": 115,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -404,10 +404,10 @@
    "C++": 5,
    "C": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

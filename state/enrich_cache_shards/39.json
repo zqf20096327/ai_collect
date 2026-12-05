@@ -132,11 +132,11 @@
   }
  },
  "biolab/orange3": {
-  "commit_90d": 130,
-  "commit_7d": 2,
+  "commit_90d": 134,
+  "commit_7d": 4,
   "rel_ver": "3.41.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 20,
+  "rel_days": 27,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -152,10 +152,10 @@
    "Jupyter Notebook": 0,
    "C++": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -275,11 +275,11 @@
   }
  },
  "TNT-Likely/PanWatch": {
-  "commit_90d": 125,
-  "commit_7d": 42,
+  "commit_90d": 130,
+  "commit_7d": 7,
   "rel_ver": "0.24.4",
   "rel_pub": "2026-11-26",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -295,10 +295,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

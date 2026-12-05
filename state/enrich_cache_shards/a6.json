@@ -26,11 +26,11 @@
   }
  },
  "ifixai-ai/iFixAi": {
-  "commit_7d": 0,
-  "commit_90d": 298,
+  "commit_7d": 12,
+  "commit_90d": 309,
   "rel_ver": "v4.4.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -45,10 +45,10 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -222,8 +222,8 @@
  "zhimaAi/chatwiki": {
   "commit_7d": 3,
   "commit_90d": 24,
-  "rel_ver": "v2.11.1",
-  "rel_pub": "2026-11-27",
+  "rel_ver": "v2.11.2",
+  "rel_pub": "2026-12-04",
   "rel_days": 1,
   "rel_n90": 8,
   "rel_pre": false,
@@ -240,10 +240,10 @@
    "Python": 2,
    "TypeScript": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -275,11 +275,11 @@
   }
  },
  "robustmq/robustmq": {
-  "commit_7d": 1,
-  "commit_90d": 39,
+  "commit_7d": 0,
+  "commit_90d": 38,
   "rel_ver": "v0.4.11",
   "rel_pub": "2026-07-31",
-  "rel_days": 120,
+  "rel_days": 127,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -295,10 +295,10 @@
    "Python": 1,
    "Go": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -330,11 +330,11 @@
   }
  },
  "Nixtla/mlforecast": {
-  "commit_7d": 3,
-  "commit_90d": 67,
+  "commit_7d": 4,
+  "commit_90d": 66,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-07-10",
-  "rel_days": 141,
+  "rel_days": 148,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -349,21 +349,21 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "google/agentmesh": {
-  "commit_7d": 57,
-  "commit_90d": 1194,
+  "commit_7d": 64,
+  "commit_90d": 1149,
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -383,10 +383,10 @@
    "Shell": 5,
    "Dart": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4921,13 +4921,16 @@
    "Java": 87,
    "Shell": 13
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261111",
    "security": "20261111",
    "contrib": "20261111",
-   "lang": "20261111"
-  }
+   "lang": "20261111",
+   "commit": "20261205"
+  },
+  "commit_90d": 121,
+  "commit_7d": 8
  },
  "No-Country-simulation/G10-BRASIL-equipo-26": {
   "rel_ver": null,
@@ -5590,6 +5593,48 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "omarbounawarapy/CrawlViz": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 60,
+   "JavaScript": 26,
+   "HTML": 11,
+   "TypeScript": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "shokribardiya/Angra-Desktop-V1-": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

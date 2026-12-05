@@ -309,11 +309,11 @@
   }
  },
  "agentconnect-md/agentconnect": {
-  "commit_7d": 176,
-  "commit_90d": 2533,
-  "rel_ver": "v2.18.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 4,
+  "commit_7d": 103,
+  "commit_90d": 2486,
+  "rel_ver": "v2.19.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -329,10 +329,10 @@
    "Ruby": 0,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -369,11 +369,11 @@
   }
  },
  "langchain-ai/openevals": {
-  "commit_7d": 2,
-  "commit_90d": 85,
+  "commit_7d": 4,
+  "commit_90d": 87,
   "rel_ver": "openevals==0.2.5",
   "rel_pub": "2026-11-12",
-  "rel_days": 16,
+  "rel_days": 23,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -388,10 +388,10 @@
    "JavaScript": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -424,11 +424,11 @@
   }
  },
  "OSGeo/grass": {
-  "commit_7d": 27,
-  "commit_90d": 269,
+  "commit_7d": 36,
+  "commit_90d": 283,
   "rel_ver": "8.5.0",
   "rel_pub": "2026-05-08",
-  "rel_days": 204,
+  "rel_days": 211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -444,10 +444,10 @@
    "C++": 6,
    "AGS Script": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5709,6 +5709,23 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "jibrinismail610/coregold-usdt-vcc-openai-aws-bedrock-astra-codex-managed-agents-billing-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

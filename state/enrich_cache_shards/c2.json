@@ -343,11 +343,11 @@
   }
  },
  "SanMuzZzZz/LuaN1aoAgent": {
-  "commit_90d": 10,
+  "commit_90d": 11,
   "commit_7d": 2,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-07-20",
-  "rel_days": 122,
+  "rel_days": 138,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -363,10 +363,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -397,11 +397,11 @@
   }
  },
  "Sec-Link/Argus-Agentic-SOC-Platform": {
-  "commit_90d": 105,
-  "commit_7d": 4,
+  "commit_90d": 119,
+  "commit_7d": 20,
   "rel_ver": "v0.81",
   "rel_pub": "2026-10-05",
-  "rel_days": 54,
+  "rel_days": 61,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -417,10 +417,10 @@
    "PowerShell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4958,8 +4958,8 @@
   }
  },
  "NJohansen/handle-mcp": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v1.14.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4968,16 +4968,20 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "release": "20261105",
+   "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105",
    "commit": "20261111"
   },
   "commit_90d": 141,
-  "commit_7d": 73
+  "commit_7d": 73,
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false
  },
  "Ayorinha/ayorai-opensearch": {
   "rel_ver": "v0.6.0",

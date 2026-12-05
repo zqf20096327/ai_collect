@@ -1,6 +1,6 @@
 {
  "rasbt/LLMs-from-scratch": {
-  "commit_7d": 9,
+  "commit_7d": 1,
   "commit_90d": 35,
   "rel_ver": null,
   "rel_none": true,
@@ -14,10 +14,10 @@
    "Python": 27,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -239,13 +239,13 @@
   }
  },
  "vllm-project/vllm-ascend": {
-  "commit_90d": 2321,
-  "commit_7d": 311,
-  "rel_ver": "v0.32.0rc1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 18,
-  "rel_n90": 7,
-  "rel_pre": true,
+  "commit_90d": 2473,
+  "commit_7d": 315,
+  "rel_ver": "v0.30.0.post1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -259,10 +259,10 @@
    "Shell": 1,
    "C": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -516,8 +516,8 @@
   }
  },
  "henrydaum/second-brain": {
-  "commit_90d": 481,
-  "commit_7d": 0,
+  "commit_90d": 203,
+  "commit_7d": 61,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -532,10 +532,10 @@
    "JavaScript": 1,
    "CSS": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4654,6 +4654,57 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "lufox-digital/git-workflow-skill": {
+  "rel_ver": "v1.44.0",
+  "rel_pub": "2026-11-21",
+  "rel_days": 14,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 2,
+  "sec_worst": "high",
+  "sec_last": "2026-10-07",
+  "sec_ids": [
+   "GHSA-97gm-4r73-mm3q(-,high)",
+   "GHSA-9qmv-jv2m-vmhj(-,medium)"
+  ],
+  "contrib_n": 7,
+  "lang": {
+   "Shell": 72,
+   "Python": 16,
+   "jq": 12
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "kumarjayaranga/Agent-Pepa": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 54,
+   "Python": 39,
+   "JavaScript": 5,
+   "Shell": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

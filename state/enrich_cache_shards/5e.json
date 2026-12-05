@@ -23,8 +23,8 @@
   }
  },
  "TheAlgorithms/C-Plus-Plus": {
-  "commit_7d": 2,
-  "commit_90d": 7,
+  "commit_7d": 5,
+  "commit_90d": 12,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -38,10 +38,10 @@
    "Python": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -155,11 +155,11 @@
   }
  },
  "ollama/ollama-js": {
-  "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_7d": 3,
+  "commit_90d": 7,
   "rel_ver": "v0.6.4",
   "rel_pub": "2026-09-29",
-  "rel_days": 51,
+  "rel_days": 67,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -172,18 +172,18 @@
    "TypeScript": 99,
    "JavaScript": 1
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "dongrixinyu/JioNLP": {
-  "commit_7d": 7,
-  "commit_90d": 28,
+  "commit_7d": 1,
+  "commit_90d": 29,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -195,10 +195,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -266,11 +266,11 @@
  },
  "Eynzof/Hermes-CN-Desktop": {
   "commit_7d": 0,
-  "commit_90d": 18,
-  "rel_ver": "v0.9.1",
-  "rel_pub": "2026-11-11",
-  "rel_days": 17,
-  "rel_n90": 3,
+  "commit_90d": 17,
+  "rel_ver": "v0.9.5",
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -285,10 +285,10 @@
    "JavaScript": 2,
    "Python": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4646,11 +4646,11 @@
   }
  },
  "genex-games/genex-desktop": {
-  "commit_90d": 2138,
-  "commit_7d": 316,
-  "rel_ver": "v0.1.29",
-  "rel_pub": "2026-11-04",
-  "rel_days": 1,
+  "commit_90d": 2684,
+  "commit_7d": 18,
+  "rel_ver": "v0.2.12",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4666,10 +4666,10 @@
    "Python": 1,
    "CSS": 1
   },
-  "enriched_at": "20261105",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261105",
-   "release": "20261105",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105"
@@ -5405,13 +5405,16 @@
    "CSS": 13,
    "HTML": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261130",
    "security": "20261130",
    "contrib": "20261130",
-   "lang": "20261130"
-  }
+   "lang": "20261130",
+   "commit": "20261205"
+  },
+  "commit_90d": 3,
+  "commit_7d": 3
  },
  "1837620622/apple-watch-health": {
   "rel_ver": "v2.4.1",

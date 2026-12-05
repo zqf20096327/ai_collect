@@ -133,12 +133,12 @@
   }
  },
  "antoinezambelli/forge": {
-  "commit_90d": 12,
-  "commit_7d": 1,
+  "commit_90d": 11,
+  "commit_7d": 0,
   "rel_ver": "v0.10.2",
   "rel_pub": "2026-11-20",
-  "rel_days": 8,
-  "rel_n90": 4,
+  "rel_days": 15,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -153,22 +153,22 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "uzairansaruzi/hermex": {
-  "commit_90d": 670,
-  "commit_7d": 13,
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-11-17",
-  "rel_days": 11,
-  "rel_n90": 7,
+  "commit_90d": 649,
+  "commit_7d": 44,
+  "rel_ver": "v2.3.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -182,10 +182,10 @@
    "Ruby": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4843,6 +4843,32 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "qualixar/antigravity-studio": {
+  "rel_ver": "v0.3.3",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 0,
+   "PowerShell": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

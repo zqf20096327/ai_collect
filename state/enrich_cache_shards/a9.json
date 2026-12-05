@@ -362,11 +362,11 @@
   }
  },
  "gufo-org/gufo": {
-  "commit_90d": 877,
-  "commit_7d": 100,
-  "rel_ver": "v0.37.0",
-  "rel_pub": "2026-11-25",
-  "rel_days": 3,
+  "commit_90d": 969,
+  "commit_7d": 118,
+  "rel_ver": "v0.40.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -382,10 +382,10 @@
    "CMake": 1,
    "Nix": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

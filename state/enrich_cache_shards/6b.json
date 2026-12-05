@@ -4762,13 +4762,16 @@
    "Shell": 1,
    "CMake": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261205",
   "dim_ts": {
    "release": "20261202",
    "security": "20261202",
    "contrib": "20261202",
-   "lang": "20261202"
-  }
+   "lang": "20261202",
+   "commit": "20261205"
+  },
+  "commit_90d": 14,
+  "commit_7d": 14
  },
  "scality/shad": {
   "rel_ver": null,
@@ -4861,6 +4864,61 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "ds-spec/detent-ui": {
+  "commit_90d": 282,
+  "commit_7d": 2,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 97,
+   "JavaScript": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "commit": "20261205",
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "AlexZorzi/MihonLift": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 74,
+   "C++": 25,
+   "Shell": 1,
+   "CMake": 1,
+   "C": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

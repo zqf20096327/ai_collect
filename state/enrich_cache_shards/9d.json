@@ -1,11 +1,11 @@
 {
  "codexu/note-gen": {
-  "commit_7d": 20,
-  "commit_90d": 230,
-  "rel_ver": "note-gen-v0.40.0",
-  "rel_pub": "2026-11-27",
-  "rel_days": 1,
-  "rel_n90": 10,
+  "commit_7d": 15,
+  "commit_90d": 245,
+  "rel_ver": "note-gen-v0.40.1",
+  "rel_pub": "2026-11-29",
+  "rel_days": 6,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "Kotlin": 0,
    "Swift": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261115",
    "contrib": "20261016",
    "lang": "20261016"
@@ -120,8 +120,8 @@
   }
  },
  "peonist-ai/halogen-flash-server": {
-  "commit_7d": 2,
-  "commit_90d": 212,
+  "commit_7d": 1,
+  "commit_90d": 196,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -133,10 +133,10 @@
    "Shell": 82,
    "Python": 18
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4088,8 +4088,8 @@
   }
  },
  "Bruce848647703/Atlas-MultiAsset-Advisor": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.1.5",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4101,16 +4101,20 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "release": "20261105",
+   "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105",
    "commit": "20261126"
   },
   "commit_90d": 47,
-  "commit_7d": 12
+  "commit_7d": 12,
+  "rel_pub": "2026-12-03",
+  "rel_days": 2,
+  "rel_n90": 6,
+  "rel_pre": false
  },
  "idris-botics/stepscribe-cad": {
   "rel_ver": "v0.1.4",
@@ -5196,6 +5200,75 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "lufox-digital/security-audit-skill": {
+  "rel_ver": "v2.11.14",
+  "rel_pub": "2026-11-26",
+  "rel_days": 9,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 2,
+  "sec_worst": "high",
+  "sec_last": "2026-11-26",
+  "sec_ids": [
+   "GHSA-c8vv-4wxp-67cc(-,medium)",
+   "GHSA-jmgr-c5h8-7rfw(-,high)"
+  ],
+  "contrib_n": 6,
+  "lang": {
+   "Shell": 75,
+   "Python": 25
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "goodtome/magpie-teleagent-login": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "thatBiologyStudent/alembic-generative-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "PowerShell": 1,
+   "HTML": 0,
+   "CSS": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

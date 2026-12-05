@@ -272,7 +272,7 @@
   "commit_7d": 7,
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-02-28",
-  "rel_days": 273,
+  "rel_days": 280,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -287,10 +287,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -323,12 +323,12 @@
   }
  },
  "Besty0728/Unity-Skills": {
-  "commit_90d": 345,
-  "commit_7d": 14,
+  "commit_90d": 340,
+  "commit_7d": 6,
   "rel_ver": "v3.0.4",
   "rel_pub": "2026-11-27",
-  "rel_days": 1,
-  "rel_n90": 12,
+  "rel_days": 8,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -340,10 +340,10 @@
    "C#": 98,
    "Python": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -378,10 +378,10 @@
   }
  },
  "ginlix-ai/LangAlpha": {
-  "commit_90d": 3082,
-  "commit_7d": 310,
+  "commit_90d": 3063,
+  "commit_7d": 88,
   "rel_ver": "desktop-oss-nightly",
-  "rel_pub": "2026-11-27",
+  "rel_pub": "2026-12-04",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -398,10 +398,10 @@
    "CSS": 1,
    "Jinja": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -544,12 +544,12 @@
   }
  },
  "uxlfoundation/scikit-learn-intelex": {
-  "commit_90d": 124,
-  "commit_7d": 9,
-  "rel_ver": "2026.2.0",
-  "rel_pub": "2026-10-19",
-  "rel_days": 40,
-  "rel_n90": 1,
+  "commit_90d": 121,
+  "commit_7d": 11,
+  "rel_ver": "2026.3.0",
+  "rel_pub": "2026-11-30",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -564,10 +564,10 @@
    "Cython": 1,
    "CMake": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4993,6 +4993,29 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "andrewtab4-commits/LSLM": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 81,
+   "HTML": 18,
+   "Shell": 1,
+   "PowerShell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

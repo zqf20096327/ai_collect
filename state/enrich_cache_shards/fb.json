@@ -194,11 +194,11 @@
   }
  },
  "siddsachar/row-bot": {
-  "commit_7d": 110,
-  "commit_90d": 3979,
-  "rel_ver": "v5.3.4",
-  "rel_pub": "2026-11-20",
-  "rel_days": 8,
+  "commit_7d": 205,
+  "commit_90d": 4214,
+  "rel_ver": "v5.4.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -216,21 +216,21 @@
    "MDX": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "amd/gaia": {
-  "commit_7d": 291,
-  "commit_90d": 3278,
-  "rel_ver": "v0.27.0-rc13",
-  "rel_pub": "2026-11-28",
-  "rel_days": 0,
+  "commit_7d": 372,
+  "commit_90d": 3590,
+  "rel_ver": "v0.27.2-rc13",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -246,10 +246,10 @@
    "C++": 4,
    "HTML": 3
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

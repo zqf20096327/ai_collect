@@ -210,12 +210,12 @@
   }
  },
  "xyproto/algernon": {
-  "commit_90d": 81,
-  "commit_7d": 17,
-  "rel_ver": "v1.18.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 6,
-  "rel_n90": 3,
+  "commit_90d": 89,
+  "commit_7d": 9,
+  "rel_ver": "v1.18.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 13,
@@ -239,10 +239,10 @@
    "Shell": 1,
    "Roff": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -359,11 +359,11 @@
   }
  },
  "MyoHub/myosuite": {
-  "commit_90d": 311,
-  "commit_7d": 0,
+  "commit_90d": 312,
+  "commit_7d": 1,
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-11-11",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -378,10 +378,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -443,7 +443,7 @@
   }
  },
  "legeling/awesome-codex-pet": {
-  "commit_90d": 631,
+  "commit_90d": 621,
   "commit_7d": 12,
   "rel_ver": null,
   "rel_none": true,
@@ -459,10 +459,10 @@
    "CSS": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4773,11 +4773,11 @@
   }
  },
  "ccch1mneyyy/dsh-Go": {
-  "commit_90d": 4285,
-  "commit_7d": 1231,
-  "rel_ver": "v1.4.1",
-  "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "commit_90d": 4747,
+  "commit_7d": 462,
+  "rel_ver": "v1.6.1",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4793,10 +4793,10 @@
    "Python": 2,
    "TypeScript": 1
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031"
@@ -4967,12 +4967,12 @@
   }
  },
  "cactus-compute/engine": {
-  "commit_90d": 16,
-  "commit_7d": 1,
+  "commit_90d": 9,
+  "commit_7d": 2,
   "rel_ver": "v2.2.2",
   "rel_pub": "2026-09-26",
-  "rel_days": 41,
-  "rel_n90": 4,
+  "rel_days": 70,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4987,10 +4987,10 @@
    "C": 7,
    "Metal": 2
   },
-  "enriched_at": "20261106",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261106",
-   "release": "20261106",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261106",
    "contrib": "20261106",
    "lang": "20261106"

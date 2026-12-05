@@ -384,11 +384,11 @@
   }
  },
  "UbiquitousLearning/mllm": {
-  "commit_90d": 34,
-  "commit_7d": 0,
+  "commit_90d": 4,
+  "commit_7d": 1,
   "rel_ver": "2.0.0",
   "rel_pub": "2026-02-16",
-  "rel_days": 243,
+  "rel_days": 292,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -404,21 +404,21 @@
    "CMake": 1,
    "C": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "openonion/connectonion": {
-  "commit_90d": 2593,
-  "commit_7d": 325,
-  "rel_ver": "v1.9.7rc33",
-  "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "commit_90d": 2553,
+  "commit_7d": 55,
+  "rel_ver": "v1.9.7rc39",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -434,10 +434,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5291,6 +5291,26 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "smakosh/unreplaceable": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 67,
+   "JavaScript": 33
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

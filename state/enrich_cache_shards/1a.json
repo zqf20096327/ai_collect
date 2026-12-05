@@ -419,11 +419,11 @@
   }
  },
  "ongridio/ongrid": {
-  "commit_90d": 184,
-  "commit_7d": 9,
-  "rel_ver": "v0.22.4",
-  "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "commit_90d": 143,
+  "commit_7d": 1,
+  "rel_ver": "v0.22.5",
+  "rel_pub": "2026-11-30",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -439,21 +439,21 @@
    "CSS": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Tencent-Hunyuan/UniRL": {
-  "commit_90d": 176,
-  "commit_7d": 20,
+  "commit_90d": 178,
+  "commit_7d": 3,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-10-08",
-  "rel_days": 51,
+  "rel_days": 58,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -466,10 +466,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -507,10 +507,10 @@
  },
  "ayaka-notes/ayakaleaf-pro": {
   "commit_90d": 749,
-  "commit_7d": 2,
+  "commit_7d": 0,
   "rel_ver": "pro-v6.3.4",
   "rel_pub": "2026-11-19",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -526,10 +526,10 @@
    "Java": 2,
    "Pug": 1
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -652,8 +652,8 @@
   }
  },
  "WeihongLi-ac/Awesome-Multi-Task-Learning": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -662,10 +662,10 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5067,6 +5067,45 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "DataScienceUIBK/RETECO": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "baitouwuya/vrm-avatar-factory-skill": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "C#": 4
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

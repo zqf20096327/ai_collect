@@ -463,11 +463,11 @@
   }
  },
  "boxlite-ai/boxlite": {
-  "commit_90d": 522,
-  "commit_7d": 41,
-  "rel_ver": "v0.15.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 4,
+  "commit_90d": 560,
+  "commit_7d": 63,
+  "rel_ver": "v0.16.2",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -492,10 +492,10 @@
    "Python": 5,
    "Shell": 2
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"

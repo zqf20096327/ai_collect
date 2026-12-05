@@ -283,13 +283,13 @@
   }
  },
  "nilearn/nilearn": {
-  "commit_90d": 162,
-  "commit_7d": 6,
-  "rel_ver": "0.14.1",
-  "rel_pub": "2026-09-04",
-  "rel_days": 85,
+  "commit_90d": 157,
+  "commit_7d": 20,
+  "rel_ver": "0.15.0rc0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 4,
   "rel_n90": 1,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -303,10 +303,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261205",
+   "release": "20261205",
    "security": "20261116",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5217,6 +5217,26 @@
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
+  }
+ },
+ "h0ngcha0/grackle": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
   }
  }
 }

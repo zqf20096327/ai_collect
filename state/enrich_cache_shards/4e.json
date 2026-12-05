@@ -5508,5 +5508,57 @@
    "contrib": "20261203",
    "lang": "20261203"
   }
+ },
+ "pihedy/laravel-cobol": {
+  "commit_90d": 31,
+  "commit_7d": 31,
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "COBOL": 72,
+   "Shell": 17,
+   "HTML": 6,
+   "Dockerfile": 2,
+   "PHP": 1
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "commit": "20261205",
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
+ },
+ "geisusu/muse-phone-control": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 44,
+   "Shell": 29,
+   "Python": 23,
+   "PowerShell": 5
+  },
+  "enriched_at": "20261205",
+  "dim_ts": {
+   "release": "20261205",
+   "security": "20261205",
+   "contrib": "20261205",
+   "lang": "20261205"
+  }
  }
 }
