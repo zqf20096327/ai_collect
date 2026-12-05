@@ -171,6 +171,8 @@ tcpcat is **free and open-source software under the AGPL-3.0**, maintained by Ni
 - Vulnerability correlation (OSV, Vulners, offline database). Debian and Ubuntu packages are checked against the distribution's own fixes, and `--exploit-intel` adds CISA KEV and EPSS to show what is exploited for real
 - The program behind each port: process, systemd unit, Docker container or Kubernetes pod (`tcpcat inventory` + `tcpcat explain`)
 - Asynchronous DNS/mDNS/NetBIOS service discovery
+- The self-hosted AI stack: Ollama, Open WebUI, ComfyUI, vLLM, llama.cpp and MCP servers, with what their answers prove (`--profile ai`)
+- From an AI assistant: `tcpcat mcp` lets Claude, Cursor or any MCP client scan the hosts you authorize and explain what they expose
 
 **2. Decide: what should be reachable**
 - Exposure and segmentation rules in YAML, checked from each vantage point (`tcpcat policy check`), with exit codes and SARIF for CI
@@ -341,6 +343,109 @@ sudo tcpcat \
 ```
 
 `safe-production` sets timing `-T 2`, limits scan traffic to 300 packets per second, enables service detection, and disables evasion, fragmentation, decoys, smart bypass, and unlimited concurrency. It is intended for approved production assessments; it does not replace written authorization or a documented maintenance window.
+
+### Self-hosted AI: Ollama, Open WebUI, ComfyUI, MCP servers (`--profile ai`)
+
+Tens of thousands of Ollama servers, MCP servers and AI web interfaces answer
+anyone on the internet, most of them without a password. Ollama and ComfyUI
+have no login at all; vLLM and llama.cpp only ask for a key when started with
+`--api-key`; and an MCP server hands whoever reaches it the tools of an AI
+agent. Check yours:
+
+```bash
+tcpcat --profile ai --ai myserver.example.com
+```
+
+`--profile ai` turns on service detection and, when no ports are given, scans
+the ports this stack uses by default (80, 443, 1234, 3000, 4000, 7860, 8000,
+8080, 8188, 8443, 8888, 11434). On every port that answers HTTP, with or
+without the profile, `-sV` asks a few questions that change nothing on the
+server, and tcpcat only reports what the answers prove:
+
+| Service | How tcpcat knows | What it proves |
+|---|---|---|
+| Ollama | `Ollama is running`, `/api/version` | `/api/tags` lists its models to anyone |
+| Open WebUI | `/api/config` | login turned off, no account yet (the first to sign up becomes admin), or sign-up open to anyone |
+| ComfyUI | `/system_stats` | no login: anyone can run jobs and see the images |
+| vLLM, llama.cpp, other OpenAI-compatible APIs | `/v1/models` and its `owned_by` | the models answer without an API key |
+| MCP servers | `server/discover` (MCP 2026-07-28) or `initialize`, then `tools/list`; `/sse` for the older transport | anyone can connect and call its tools, or the server asks for OAuth authorization |
+
+```text
+[v] 203.0.113.10:8000 ─ SERVICE: mcp  | banner=[files 1.2.0]
+    [!] no authentication: anyone can call its 2 tool(s)
+```
+
+With `--ai`, each one gets a verdict and a fix: `OLLAMA_HOST` on 127.0.0.1,
+`--api-key`, `ENABLE_SIGNUP=False`, an SSH tunnel or a VPN. A website is not
+mistaken for one of them: an answer only counts when it has the product's own
+shape, not just a 200. Scan only servers you own or are authorized to test.
+
+### From an AI assistant: tcpcat as an MCP server (`tcpcat mcp`)
+
+`tcpcat mcp` runs tcpcat as an [MCP](https://modelcontextprotocol.io) server,
+so Claude, Cursor or any MCP client can check what your servers expose and
+explain it in the conversation. Ask "what does myserver.example.com expose?"
+or "is my Ollama open to the internet?", and the assistant runs tcpcat.
+
+| Tool | What it does | Network |
+|---|---|---|
+| `scan` | what a host exposes, port by port: what answers, whether it should be reachable, why, and how to fix it, with the evidence | TCP connect scan of an authorized target |
+| `check_ai_stack` | the same on the ports of Ollama, Open WebUI, ComfyUI, vLLM, llama.cpp and MCP servers | TCP connect scan of an authorized target |
+| `explain_service` | what a service or port is, and whether it should be reachable from the internet | none |
+| `identify_banner` | which service a banner comes from, with tcpcat's offline model | none |
+
+An assistant can be steered by what it reads (a web page, an issue, a file),
+so **you** decide what it may scan, when you configure it; the assistant
+cannot change it:
+
+- it only scans the targets given with `--allow` or `--scope-file` (CIDRs,
+  IPs, host names); with neither, the scanning tools refuse every target;
+- at most 64 addresses and 1,000 ports a call, and one scan at a time;
+- a TCP connect scan with service detection, as an unprivileged user: no raw
+  packets, no evasion option, nothing the assistant can turn on.
+
+Claude Code:
+
+```bash
+claude mcp add --transport stdio tcpcat -- tcpcat mcp --allow 203.0.113.10,myserver.example.com
+```
+
+Claude Desktop, Cursor and other clients (`mcpServers` in their configuration):
+
+```json
+{
+  "mcpServers": {
+    "tcpcat": {
+      "command": "tcpcat",
+      "args": ["mcp", "--allow", "203.0.113.10,myserver.example.com", "--lang", "en"]
+    }
+  }
+}
+```
+
+With Docker, without installing tcpcat (the image the
+[official MCP Registry](https://registry.modelcontextprotocol.io) lists as
+`io.github.NycolazSec/tcpcat`):
+
+```json
+{
+  "mcpServers": {
+    "tcpcat": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/nycolazsec/tcpcat:latest",
+               "mcp", "--allow", "203.0.113.10,myserver.example.com"]
+    }
+  }
+}
+```
+
+In a container, `localhost` is the container itself: give your server's
+address or name.
+
+It speaks MCP over stdin and stdout, through the
+[official Go SDK](https://github.com/modelcontextprotocol/go-sdk), up to the
+2026-07-28 revision. Scan progress goes to standard error, which clients keep
+as the server's log.
 
 ### Industrial / OT networks
 
@@ -738,6 +843,7 @@ Exit status: `0` compliant / all fixed, `1` violation / still reproducing, `2` u
 --exclude <list>            Comma-separated hosts, CIDRs, or names to leave out of the scan
 --profile safe-production   Apply conservative rate, timing, and non-evasive scan settings
 --profile ot                Gentle profile for fragile industrial/OT networks (PLC/RTU/ICS)
+--profile ai                Check the self-hosted AI stack (Ollama, Open WebUI, ComfyUI, vLLM, MCP servers)
 ```
 
 #### Config files

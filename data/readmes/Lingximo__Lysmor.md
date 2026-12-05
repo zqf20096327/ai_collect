@@ -1,4 +1,4 @@
-﻿# Lysmor
+# Lysmor
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
@@ -223,4 +223,34 @@ Hub 里的「控制台」卡片只是 AstrBot 管理面板，其他卡片需要�
 - 本项目不附带任何角色记忆、人格设定、日记或形象素材；
 - 使用者在本地养成的角色、产生的数据与账号，完全属于使用者自己；
 - 本项目按"现状"提供，维护者不对使用后果承担责任。
+- **陪玩 / 游戏辅助风险**：陪玩可能包含屏幕读取、图像识别与模拟键鼠输入，部分游戏用户协议禁止自动化、宏或第三方辅助。即使不读游戏内存、不注入 DLL、不改游戏封包，也**不能保证不会被游戏运营商检测、警告、限制或封号**。是否开启自动按键、使用哪个账号、是否无人值守，均由使用者自行决定并承担后果；重要账号请勿开启自动按键，建议先阅读游戏条款并用小号测试。
 
+
+## 桌面 Lysmor（实验性）
+
+`desktop/` 是新的桌面壳：带图标、独立窗口、本机账号、DPAPI 自动登录、版权声明、环境检查、设置和安装器。
+
+重要边界：
+
+- 桌面壳检测不到 Hub 时会自动启动**内置 Hub**（127.0.0.1:8009）；已有 Hub 时优先复用。AstrBot/webchat 仍需本机服务栈。
+- 桌面壳会自动探测 Hub `9440`（现役栈）或 `8009`（开源包默认），webchat `8788` 或 `8001`，AstrBot `15769` 或 `8011`。
+- 聊天仍由本机 AstrBot 处理；AstrBot 按它自己的 AGPL 许可证由使用者自行安装。
+- 桌面壳不会读取或复制你的 Key；本机后端模式直接复用已配置的 AstrBot。
+
+开发运行：
+
+```powershell
+cd desktop
+python -m pip install -r requirements-desktop.txt
+python app.py
+```
+
+打包：
+
+```powershell
+cd desktop
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+安装路径必须是纯 ASCII；不要直接从中文目录运行 PyInstaller 产物。

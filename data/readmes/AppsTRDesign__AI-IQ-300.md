@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.21.0-2563eb" alt="version">
+  <img src="https://img.shields.io/badge/version-0.25.0-2563eb" alt="version">
   <img src="https://img.shields.io/badge/python-3.12-3776ab" alt="python">
   <img src="https://img.shields.io/badge/node-20%2B-339933" alt="node">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-555" alt="platform">
@@ -21,6 +21,22 @@
 AI IQ 300 is a **software development and automation hub** that runs on your own computer behind a clean ChatGPT/Claude-style chat. Give it a goal: it creates folders and files, runs PowerShell/CMD/Python/Node/PHP commands, debugs errors, tests the app in a browser and reports back. Your data never leaves your computer unless you choose a cloud provider.
 
 > Say "build a full e-commerce site in PHP". The project structure, database, UI and tests are built step by step. The model splits the work into a to-do list and you follow every step live in the chat.
+
+## 🆕 What's new
+
+### v0.25.0 · Remote control, setup profiles, App Factory
+
+**Run it from your phone, install only what you need, build a whole app with one request.**
+
+| | Highlight |
+|---|---|
+| 📱 | **Remote control:** pair your phone with a QR code and give tasks, watch progress and approve steps while the PC stays on; off by default, phone tasks ask for approval, Cloudflare tunnel for outside the home, notifications |
+| 🧩 | **Setup profiles:** `install.bat` asks AI Chat, Developer, Creator or Ultimate and installs only that; run it again to add more |
+| 🏭 | **App Factory:** **+ > App Factory** builds an app in eight stages (architect, backend, frontend, database, server, QA, security, release) on a live board with preview, logs, database and package buttons |
+| ⌨️ | **Terminal on phones:** a full-width terminal with a chip row of processes, a Run button and Enlarge |
+| 🚀 | **`run.bat` opens the browser when the server is ready,** not before |
+
+Every version from v0.6 to today: **[CHANGELOG.md](CHANGELOG.md)** · Downloads: [GitHub releases](https://github.com/AppsTRDesign/AI-IQ-300/releases)
 
 ## 📊 Benchmark: nine real tasks, scored from real output
 
@@ -159,11 +175,16 @@ From one sentence to a working app: the command is typed, the agent plans, write
   - It uses free OpenStreetMap, or Google/Yandex Places with a key for ratings and reviews.
   - It draws interactive map pages.
   - Skills: `/place-research`, `/place-compare`, `/map-market` (competitors, gaps, SWOT, marketing strategy) and `/catalog`.
-- **Project memory:** Per-project rules in `AIIQ.md` (Project rules in the project menu) and global rules in Settings are added to every chat; say "remember this" and the model saves the rule itself.
+- **Project memory:** Per-project rules in `AIIQ.md` (Project rules in the project menu) and global rules in Settings are added to every chat; say "remember this" and the model saves the rule itself. The **Environment panel** beside the chat lists every remembered rule (edit, delete, auto memory switch), edits the instructions, drafts an AIIQ.md with AI and holds per-project environment variables for commands.
 - **Images and pages:** Generated images open in a zoomable viewer; HTML pages open in an in-app browser.
 - **Voice control:** Answers are read aloud automatically or with the speaker under each answer. Natural Microsoft neural voices (edge-tts, free, no key) are listed with a female/male label and chosen per language; offline the browser's voices are used. Emoji, symbols and text emoticons are not read. In voice command mode speech is typed into the box and spoken commands run the app: "send", "stop", "approve", "deny", "new chat", "read", "quiet".
 - **Local Turkish voice packs:** 18 open-source Turkish TTS engines (Seda, Supertonic 3, Pocket-TTS, XTTS v2, Kızagan, Fish S2 Pro ...) install from Settings > Voices or the installer, each in its own environment, with the app checking whether the computer can run them. Voices are measured at install (female/male from real pitch), some have moods or clone a reference voice, and licences are shown. Measured results: [eval/TTS_BENCHMARK.md](eval/TTS_BENCHMARK.md). At most three voice models stay loaded; the least recently used idle one is closed first.
 - **Cloud voices:** ElevenLabs, OpenAI TTS, Google Cloud TTS, Gemini TTS and Azure AI Speech with your own key (key, test and model like the chat providers). Their voices join every voice picker and are used only when chosen. Every picker filters by engine: each local engine, each installed voice pack and each cloud service, with voice counts.
+- **Remote control:** pair a phone with a QR code (Settings > Remote control) and use the app from it while the PC stays on: tasks from the phone ask for approval, a Cloudflare tunnel works outside the home, notifications when a task finishes. Off by default.
+- **App Factory:** **+ > App Factory** turns one request into an application in eight stages (architect, backend, frontend, database, server, QA, security, release) on a live board.
+- **PHP / MySQL test server (WSL2, Windows):** Ubuntu + Apache + PHP + MySQL + phpMyAdmin + Composer, set up by `install.bat` or by the model itself. The `wsl_env` tool serves each project on its own port, creates databases, runs Linux commands (composer, artisan, phpunit) and tests the sites in the background.
+- **ElevenLabs, fully:** every model of your key, the community voice library inside the app (search, language, accent, use case, gender, age, sort), add / remove voices, send a cleaned clone recording as an Instant Voice Clone, and pro voice settings (stability, similarity, style, speaker boost, force language, quality). **Credit left** for every cloud voice service (real balance for ElevenLabs, this app's spend and the free tier for the others).
+- **Emotional voice-over everywhere:** one mood, an intensity and inline cues (`[laughs]`, `[whispers]` ...) in spoken replies, text to speech, the Video Studio and the clone studio. ElevenLabs v3/v4 perform them, Gemini and gpt-4o-mini-tts take them as a direction, Azure as an SSML style, local packs with moods and Chatterbox in their own way; Settings > Voices > Emotion guide shows which of your engines does what.
 - **Voice clone studio:** record or upload your voice, see its quality score (noise, clipping, length, pitch), clean it (noise, hum, clicks, harsh s, silences, loudness), compare the original with the cleaned one, hear it on each cloning engine, then keep it as a narrator or make it the default voice.
 - **Sessions:** Every chat keeps its transcript, summaries, state file and uploads in `chat/<id>-session/`.
 - **Safety:** Three permission modes (Ask / Approve for me / Full access). Even in full access, a smart fence guards destructive commands. **Diff before approval:** when a file change needs approval, the card shows exactly what will change (added lines green, removed red; full content for a new file, the content to be deleted for a deletion) before you decide.
@@ -294,7 +315,7 @@ With [Homebrew](https://brew.sh/): `brew install python@3.12 node git` · Ollama
 
 ## 🛠️ Installation
 
-`install.bat` / `install.sh` set up everything automatically: the Python virtual environment (`.venv`), the `requirements.txt` packages (FastAPI, Uvicorn, httpx, Playwright, python-docx, openpyxl, reportlab, python-pptx…), Playwright Chromium, and the UI packages plus build.
+`install.bat` / `install.sh` first ask for a **setup profile**: **AI Chat** (chat and research, the fewest dependencies), **Developer** (Git, GitHub CLI, PHP + MySQL in WSL2, mobile testing), **Creator** (FFmpeg, local voices, Turkish voice packs) or **Ultimate** (everything); run it again with a bigger profile to add only what is missing, or set `AIIQ_PROFILE=chat|developer|creator|ultimate` to skip the question. Then they set up automatically: the Python virtual environment (`.venv`), the `requirements.txt` packages (FastAPI, Uvicorn, httpx, Playwright, python-docx, openpyxl, reportlab, python-pptx…), Playwright Chromium, and the UI packages plus build. It then asks about the optional parts: local Turkish voice packs, the Android test environment and, on Windows, the **PHP / MySQL test server in WSL2** (Ubuntu + Apache + PHP + MySQL + phpMyAdmin; what is already installed is kept). `AIIQ_WSL=1` / `0` answers that question without a prompt.
 
 ### Windows
 
@@ -323,7 +344,7 @@ If Playwright's system libraries are missing (Linux):
 sudo .venv/bin/python -m playwright install-deps
 ```
 
-The app opens at `http://127.0.0.1:8300` (another port: `run.bat 9000` / `./run.sh 9000`). On first start the UI uses your system language (English if there is no translation).
+The browser opens `http://127.0.0.1:8300` as soon as the server answers (another port: `run.bat 9000` / `./run.sh 9000`). On first start the UI uses your system language (English if there is no translation).
 
 **First model:** with Ollama installed, pull a model:
 
@@ -388,12 +409,6 @@ A skills install command copies `SKILL.md` instructions into an agent's skills f
 
 **How it works:** a picker lists the skills (grouped, searchable, with descriptions; already imported ones are marked). Each picked skill is saved with its source, so importing again updates it instead of making a copy; a built-in skill with the same name is never overwritten (the new one gets the owner's name in front). Files next to a skill (references, scripts) are listed as links the model opens when the skill points to them. Every skill adds a short line (~40 tokens) to the model's prompt, so the picker shows the total and allows at most 60 at once - pick only what you will use. Flags such as `--global`, `--force`, `--cursor`, `--claude` or `--dest` are ignored: skills always go to the app's own Skills.
 
-## 🆕 Release notes
-
-Latest: **New in v0.21.0 (18 local Turkish voice packs, cloud voices, a voice clone studio, a translator that finishes, a measured voice benchmark)**
-
-What every version brought, from v0.6 to today: **[CHANGELOG.md](CHANGELOG.md)**. Downloads: [GitHub releases](https://github.com/AppsTRDesign/AI-IQ-300/releases).
-
 ## 📌 Project status
 
 The full project state (vision, architecture and folder layout, every completed feature by version, open tasks, key decisions, next step) is kept in two languages:
@@ -410,14 +425,7 @@ The full project state (vision, architecture and folder layout, every completed 
 | MCP | `mcp_add`: npm, PyPI, GitHub-built and remote servers; tested end to end |
 | Toolchain | ffmpeg, git, gh, php, composer installed automatically (winget / brew / apt) |
 | Skills | site-test, remote-server, social-media, ads-manager, graphics, mcp-servers, packages, code-review |
-| Next | Timeline video editor, image generation, stock services, optional Docker sandbox |
-
-## 🗺️ Roadmap
-
-1. **Full timeline video editor (ffmpeg):** trim, cut, join, text and logo, music, transitions, format conversion; subtitles from speech (faster-whisper) or from given text; preview in the chat.
-2. **Stronger image generation:** free Pollinations (FLUX) by default, Hugging Face, Together, OpenAI, Gemini, Stability with a key; detects the wanted format and size and prints text sharply over the image.
-3. **Stock image and video services:** Pexels, Pixabay, Unsplash, Openverse, Wikimedia (free) and Shutterstock, Getty, Adobe Stock, Storyblocks (paid, approval with the price on every download).
-4. **Optional Docker (WSL2) sandbox:** run commands in an isolated container.
+| Test servers | Android emulator + Maestro for mobile apps; WSL2 Ubuntu + Apache + PHP + MySQL + phpMyAdmin for PHP sites |
 
 ## 👤 Developer
 

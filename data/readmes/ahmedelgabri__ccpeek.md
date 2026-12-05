@@ -6,8 +6,7 @@ Explore your coding-agent history. A local web app that indexes
 session-centric database — conversations, plans, todos, tasks, shell
 snapshots, file history, paste cache, memories, and commands — with real
 token usage and estimated cost, plus an agent-facing query surface
-(`ccpeek query`, `/api/v1`, `ccpeek mcp`) and live updates. Everything
-stays on this machine.
+(`ccpeek query`, `/api/v1`, `ccpeek mcp`), live updates, and an experimental live terminal view (`ccpeek tui`). Everything stays on this machine.
 
 <img width="1728" height="1085" alt="Screenshot 2026-07-28 at 14 38 11" src="https://github.com/user-attachments/assets/734e5f7d-207a-4b60-8df3-b32a49f11349" />
 
@@ -195,6 +194,36 @@ ccpeek export commands --project myapp --from 2025-01-01 --to 2025-06-01
 
 Markdown images do not load automatically. HTML reports are static, sandboxed previews with scripts and external resources blocked, including on direct navigation. Original report content remains available through the artifact JSON API. Interactive charts may not work in the preview.
 
+## Live updates
+
+Every write to the archive also records what it changed in a change feed: which session, and for a growing session which transcript messages. Open web pages refresh only what changed, and an open transcript shows new messages as the agent writes them. The feed lives in the archive, so a page sees changes indexed by any ccpeek process.
+
+Only one process re-indexes an archive on file changes. `ccpeek --watch`, `ccpeek mcp` and `ccpeek tui` share a lock: the first one indexes, the others follow its changes, and one of them takes over when it exits.
+
+## Terminal view (experimental)
+
+```sh
+ccpeek tui
+```
+
+The terminal view is experimental: its keys, layout and graphics may change between releases.
+
+The web UI's design and pages in the terminal, all live: Overview, Sessions (and each session's page: transcript, commands, tools, files, artifacts, subagents, events, context), Usage, Insights, Commands, Artifacts, Scan and Compare. Colours come from the web UI's palette and follow the terminal's light or dark background.
+
+| Key                                                     | Action                                                                                 |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `1`–`8`, `tab`                                          | Overview, Sessions, Usage, Insights, Commands, Artifacts, Scan, Compare                |
+| `j` `k`, `ctrl+d` `ctrl+u`, `ctrl+f` `ctrl+b`, `gg` `G` | Move or scroll (arrows, page keys and home/end work too)                               |
+| `enter`, `esc`                                          | Open the selected item, go back                                                        |
+| `h` `l`                                                 | Switch tabs (session page, Insights) or grouping (Usage)                               |
+| `f`                                                     | Transcript: toggle following new messages (`G` also resumes it)                        |
+| `a` `m` `d` `k` `/` `s` `c` `x`                         | Filters: agent, model, date range, artifact kind, text, subagents, compact rows, clear |
+| `v`                                                     | Sessions: pick two sessions to compare (`w` swaps them)                                |
+| `i`, `t`                                                | Scan: ignore or restore a finding, show active or all                                  |
+| `r`, `q`                                                | Reload, quit                                                                           |
+
+In terminals that support the Kitty graphics protocol (Kitty, Ghostty, Rex and others), charts are images; elsewhere they are drawn with text in the same colours. Set `CCPEEK_GRAPHICS=text` or `CCPEEK_GRAPHICS=kitty` to skip detection. Under tmux, images need `set -g allow-passthrough on`.
+
 ## Agent-facing surface
 
 Every read is available three ways — `ccpeek query` (JSON on the
@@ -209,9 +238,13 @@ ccpeek query transcript pi <session-id> --limit 50
 ccpeek query usage --group model
 ccpeek query search "rate limiting"
 ccpeek query event-stats --kind api_error   # errors by class (also on the Insights page)
+ccpeek query feed --follow                  # what each index pass changed, as NDJSON
 
-# Serve the UI + API (--watch adds fsnotify re-indexing + SSE live updates)
+# Serve the UI + API (--watch re-indexes on file changes)
 ccpeek --watch
+
+# Live terminal view (experimental)
+ccpeek tui
 
 # MCP server over stdio (register: claude mcp add ccpeek -- ccpeek mcp)
 ccpeek mcp

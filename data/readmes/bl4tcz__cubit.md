@@ -224,7 +224,7 @@ CI runs these three on every push and pull request. See [docs/BUILD.md](docs/BUI
 
 ## License
 
-[MIT](LICENSE). Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+[MIT](LICENSE). Third-party notices are in [NOTICE](NOTICE). Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 ---
 

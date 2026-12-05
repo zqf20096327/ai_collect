@@ -3,7 +3,7 @@
 </p>
 
 <h3 align="center">Saetta: a local coding agent with built-in inference.</h3>
-<p align="center">A coding agent for Apple Silicon Macs with the model inside it: a C port of pi that runs Qwen3.8, Ternary Bonsai 2.5, Inkling 2 Mini, Ornith-1.5 and DeepSeek-V4.1-Flash in its own process, on its own Metal inference engine, without Python, Node or a server. <a href="https://saetta.dev">saetta.dev</a></p>
+<p align="center">A coding agent for Apple Silicon Macs with the model inside it: a C port of pi that runs Qwen4-35B-A3B (up to 1M tokens of context), Qwen3.8, Ternary Bonsai 2.5, Inkling 2 Mini, Ornith-1.5 and DeepSeek-V4.1-Flash in its own process, on its own Metal inference engine, without Python, Node or a server. <a href="https://saetta.dev">saetta.dev</a></p>
 
 <p align="center">
   <a href="#performance"><b>Performance</b></a> · <a href="#start"><b>Start</b></a> · <a href="#models"><b>Models</b></a> · <a href="#the-agent"><b>The agent</b></a> ·
@@ -29,10 +29,10 @@ Saetta Code is a C port of the [pi](https://pi.dev) coding agent with the model 
 ```sh
 curl -fsSL https://saetta.dev/install.sh | sh    # into ~/.local/bin; later: saetta update
 cd ~/src/my-project && saetta start code          # downloads the model that fits this Mac, then opens the agent
-saetta download inkling && saetta start code --pack inkling     # or name a pack
+saetta download coder && saetta start code --pack coder         # or name a pack
 ```
 
-By memory it picks `coder` (Qwen3.8-Flash-Next, 76 GB) from 96 GB, `27b-turbo` (20 GB) from 36 GB, `27b-4bit` (16 GB) from 32 GB. Inside the agent, `/model` downloads and switches packs. Needs macOS 26 or later. Docs: [saetta.dev/docs](https://saetta.dev/docs/).
+By memory it picks `qwen4-35b` (Qwen4-35B-A3B, 31 GB, context up to 1M tokens) from 48 GB, `27b-turbo` (20 GB) from 36 GB, `27b-4bit` (16 GB) from 32 GB. Inside the agent, `/model` downloads and switches packs. Needs macOS 26 or later. Docs: [saetta.dev/docs](https://saetta.dev/docs/).
 
 <p align="center">
   <img src="docs/assets/tour.gif" width="900" alt="A tour of Saetta: Saetta, the coding agent with the model inside; 1.6 times faster than pi on the same model, 1.8 times faster with the model inside the agent than over HTTP, 3.5 times less memory than mlx-lm; the same agent session against mlx-lm, llama.cpp and Strata, Saetta first in each; /monitor; install in one line">
@@ -64,6 +64,7 @@ Saetta reads Inkling prompts faster than Strata (2,707 against 2,602 tokens/s at
 
 | family | Mac memory | good for | packs | published scores |
 |---|---|---|---|---|
+| **Qwen4-35B-A3B** | 48 GB | Qwen's mixture of 256 experts, 8 active per token (about 3B), the architecture of Flash-Next at a smaller size; the default from 48 GB: context up to 1M tokens where memory allows, a draft head (MTP): 175 tokens/s after a 4K prompt on an M5 Max, 136 without | `qwen4-35b` | DeepSWE v1.1 61.8 |
 | **Qwen3.8-Flash-Next** | 96 GB (`coder`), 128 GB (`full`) | the fastest here and the highest published scores; `coder` keeps the 256 of 512 experts that matter for code | `coder`, `full` | SWE-bench Verified 82.8 (full), 79.2 (Coder) |
 | **Qwen3.8-27B** | 32 GB (4-bit), 48 GB (8-bit) | dense, fits a 32 GB Mac; LoRA adapters on the 8-bit pack; coding fine-tunes with a draft head that answers faster | `27b-4bit`, `27b-8bit`, fine-tunes | SWE-bench Pro 61.7, Terminal-Bench 2.1 73.0 |
 | **Ternary Bonsai 2.5** | 32 GB | prism-ml's Qwen3.8-27B trained to ternary weights: 8.6 GB, the smallest pack here | `bonsai-27b` | SWE-bench Verified 75.6, Terminal-Bench 2.1 60.1 |
@@ -73,8 +74,10 @@ Saetta reads Inkling prompts faster than Strata (2,707 against 2,602 tokens/s at
 
 | name | weights | on disk | Mac memory | options | SWE-bench | Terminal-Bench 2.1 |
 |---|---|---|---|---|---|---|
+| **Qwen4** | | | | | | |
+| **`qwen4-35b`** | [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit-text), 256 experts, 8 active, 4-bit, text only, with the [MTP head](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | 32 GB | 48 GB | draft head (MTP); 1M context | n/p (DeepSWE v1.1 61.8 ¹⁰) | n/p (4.1: 21.2 ¹⁰) |
 | **Qwen3.8-Flash-Next** | | | | | | |
-| **`coder`** | [Flash-Next Coder](https://huggingface.co/mbrown-uno/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MLX), 256 experts, mixed 4/5/6/8-bit | 76 GB | 96 GB | draft head (MTP) | Verified 79.2 ¹ | n/p |
+| `coder` | [Flash-Next Coder](https://huggingface.co/mbrown-uno/Qwen3.8-Flash-Next-GSQ-RCO-Coder-MLX), 256 experts, mixed 4/5/6/8-bit | 76 GB | 96 GB | draft head (MTP) | Verified 79.2 ¹ | n/p |
 | `full` | [Flash-Next](https://huggingface.co/mlx-community/Qwen3.8-Flash-Next-4bit-mtp), 512 experts, 4-bit | 105 GB | 128 GB | draft head (MTP) | Pro 62.5 ², Verified 82.8 ¹ | n/p |
 | **Qwen3.8-27B** | | | | | | |
 | **`27b-4bit`** | [Qwen3.8-27B](https://huggingface.co/mlx-community/Qwen3.8-27B-4bit), 4-bit | 16 GB | 32 GB | | Pro 61.7 ² | 73.0 ² |
@@ -103,6 +106,9 @@ Saetta reads Inkling prompts faster than Strata (2,707 against 2,602 tokens/s at
 How to run each one:
 
 ```sh
+# Qwen4-35B-A3B (48 GB+, the default there): context up to 1M tokens
+saetta download qwen4-35b && saetta start code --pack qwen4-35b
+
 # Qwen3.8-Flash-Next (96 GB+) and Qwen3.8-27B (32 GB+)
 saetta download coder && saetta start code --pack coder
 saetta download 27b-4bit && saetta start code --pack 27b-4bit
@@ -139,7 +145,7 @@ saetta code --model myprovider/my-model
 
 **Bold**: what `saetta download` picks by memory. The GGUF fine-tunes are converted on download ([GGUF import](docs/gguf-import.md)); LoRA adapters run in process ([LoRA](docs/lora.md)); Inkling's DSpark drafter is opt-in ([Choosing a model](docs/choosing-a-model.md)). A pack too big for this Mac is refused and the context is sized to the memory left (about 37K tokens with `27b-4bit` on 32 GB). Every model is checked layer by layer against a numpy reference built from the same weights.
 
-<sub>SWE-bench and Terminal-Bench are the publishers' scores for the full-precision model, each with its own harness, not measured by Saetta on these packs: ¹ [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF) (SWE-bench Verified, xhigh reasoning; the Coder against the full model), ² [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next); SWE-bench Pro with Claude Code, Terminal-Bench 2.1 with Terminus), ³ [harness-hub](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted) (the adapter under pi, SWE-bench Pro's hard 51 tasks; the base model scores 39.2 and 39.5 there). ⁴ [Thinking Machines](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (SWE-bench Verified with bash only, Terminal-Bench 2.1 with pi). ⁵ [Jackrong](https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash) publishes only its own local tests (an MMLU-Pro subset of 1,500 questions, 93.87; 9 of 9 runs of a 3-task coding-agent test). ⁶ [ornith-ai](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B) ([122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B); SWE-bench with OpenHands; Terminal-Bench 2.1 with Terminus-2 for the 35B, with Claude Code for the 122B). ⁷ [harness-hub](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted) (the adapter under pi at reasoning effort high: SWE-bench Pro's hard 51 tasks, Terminal-Bench 2.1 avg@3 with 1 h per task; the base model scores 66.7 and 44.2 there, under the same setup). ⁸ [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF) (this pack at reasoning effort 50, saetta's default for it; 81.2 for the FP8 / FP4 base model). ⁹ [prism-ml](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) (the ternary model against Qwen3.8-27B in FP16: SWE-bench Verified 75.6 against 80.6, Terminal-Bench 2.1 60.1 against 70.8, LiveCodeBench v6 83.0 against 87.6, tool-calling average 77.2 against 77.7). n/p: not published (Qwen publishes no Terminal-Bench score for Flash-Next; the fine-tunes publish none for either). Licenses: Flash-Next Qwen Community License 1.0; Ornith-1.5 and DeepSeek-V4.1-Flash MIT; the others Apache-2.0. No weights are part of this repository.</sub>
+<sub>SWE-bench and Terminal-Bench are the publishers' scores for the full-precision model, each with its own harness, not measured by Saetta on these packs: ¹ [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF) (SWE-bench Verified, xhigh reasoning; the Coder against the full model), ² [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next); SWE-bench Pro with Claude Code, Terminal-Bench 2.1 with Terminus), ³ [harness-hub](https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted) (the adapter under pi, SWE-bench Pro's hard 51 tasks; the base model scores 39.2 and 39.5 there). ⁴ [Thinking Machines](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (SWE-bench Verified with bash only, Terminal-Bench 2.1 with pi). ⁵ [Jackrong](https://huggingface.co/Jackrong/Qwopus3.8-27B-Coder-Flash) publishes only its own local tests (an MMLU-Pro subset of 1,500 questions, 93.87; 9 of 9 runs of a 3-task coding-agent test). ⁶ [ornith-ai](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B) ([122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B); SWE-bench with OpenHands; Terminal-Bench 2.1 with Terminus-2 for the 35B, with Claude Code for the 122B). ⁷ [harness-hub](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted) (the adapter under pi at reasoning effort high: SWE-bench Pro's hard 51 tasks, Terminal-Bench 2.1 avg@3 with 1 h per task; the base model scores 66.7 and 44.2 there, under the same setup). ⁸ [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF) (this pack at reasoning effort 50, saetta's default for it; 81.2 for the FP8 / FP4 base model). ⁹ [prism-ml](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) (the ternary model against Qwen3.8-27B in FP16: SWE-bench Verified 75.6 against 80.6, Terminal-Bench 2.1 60.1 against 70.8, LiveCodeBench v6 83.0 against 87.6, tool-calling average 77.2 against 77.7). n/p: not published (Qwen publishes no Terminal-Bench score for Flash-Next; the fine-tunes publish none for either). ¹⁰ [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) publishes no SWE-bench or Terminal-Bench 2.1 score: DeepSWE v1.1 61.8, and Terminal Bench 4.1 21.2 cited from Artificial Analysis. Licenses: Flash-Next Qwen Community License 1.0; Ornith-1.5 and DeepSeek-V4.1-Flash MIT; the others Apache-2.0. No weights are part of this repository.</sub>
 
 ## The agent
 
@@ -186,7 +192,7 @@ Options, endpoints and environment variables: [Server](docs/server.md), [HTTP AP
 
 ## Build from source
 
-Needs full Xcode with the Metal Toolchain and Apple clang 21 or later (C23): `make`, then `make test`. See [Build from source](docs/build-from-source.md). `src/`: `code*.c` Saetta Code; `model.c` (Flash-Next), `dense.c` (27B, and Ornith-1.5 through `ornith35b.c`, `ornith122b.c`, Ternary Bonsai through `bonsai27b.c` with the kernels of `bonsai.c`), `inkling.c` (Inkling 2 Mini), `dsv41.c` (DeepSeek-V4.1-Flash); `kernels/` Metal; `server.c`.
+Needs full Xcode with the Metal Toolchain and Apple clang 21 or later (C23): `make`, then `make test`. See [Build from source](docs/build-from-source.md). `src/`: `code*.c` Saetta Code; `model.c` (Flash-Next, and Qwen4-35B-A3B through `qwen4_35b.c`), `dense.c` (27B, and Ornith-1.5 through `ornith35b.c`, `ornith122b.c`, Ternary Bonsai through `bonsai27b.c` with the kernels of `bonsai.c`), `inkling.c` (Inkling 2 Mini), `dsv41.c` (DeepSeek-V4.1-Flash); `kernels/` Metal; `server.c`.
 
 ## License
 

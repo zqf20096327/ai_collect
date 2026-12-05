@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.33-gold"></a>
+  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.35-gold"></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-ISC-blue.svg"></a>
   <a href="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml"><img alt="Build" src="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml/badge.svg"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg">
@@ -115,6 +115,16 @@ npm run build
 ## 🆕 最新动态
 
 > 完整变更日志见 [`CHANGELOG.md`](./CHANGELOG.md)。
+
+### v0.99.35 · 日志巡检：CoT 空正文不再吞掉章节大纲 / 段摘要不再刷屏
+
+- **问题**：12-04 第 16 章大纲生成时，推理模型思考 11,713 字符后正常结束、正文为空——旧逻辑只重试「撞额度」的空稿，这次「正常结束但空」被直接当成 0 字符跳过，该章没有大纲就进入写作；同时部分回填的书每次保存都逐段刷「分层摘要数据不足」并按章累计质量债，章节摘要的 400 tokens 预算也常被 CoT 一口吃光（单日 103 次白烧一轮）。
+- **结果**：空正文但模型确实思考过（stop + reasoning）时补一次重试并降低思考强度；分段摘要告警合并为一条、质量债按段起始章去重；章节摘要预算从 400 提到 1024（仍走低思考强度，成功不增加成本）。Rust **2341/17**（+3）、tsc 0、Vitest **733/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
+
+### v0.99.34 · 续写训练：第三人称原著不再被改写成第一人称「我」
+
+- **问题**：《从姑获鸟开始》是本机第三人称小说（李阎作叙述主体），但 12-03/12-04 连续 4 轮训练生成的第 11–20 章全部以「我」叙述。不是模型偶发：训练红线、人物名册、前情提要、上一轮改进项与编审语体基线都无条件按「第一人称」写，门禁的 POV 核对还把「我×3」当作 POV 满足；而该书的 StyleDNA 早就检测出 `close_third`（第三人称）。原书叙述第一人称 0.0–0.9/千字，续写 24.2–36.0/千字。
+- **结果**：新增叙述人称判定 `NarrationPov`——先剥离对白再逐章投票（对白里的「我」不算叙述），训练红线/名册/语体样本/前情提要/报告/审稿 prompt 全部按原文人称生成；第三人称原著写成第一人称时，门禁即使编辑判 pass 也强制修订一次，报告单独输出「叙述人称探针」证据。Rust **2338/17**（+6）、tsc 0、Vitest **733/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
 
 ### v0.99.33 · 续写训练：每日 cron 不再固定重训第 1 章起
 

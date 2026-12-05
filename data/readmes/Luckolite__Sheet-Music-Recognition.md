@@ -8,16 +8,22 @@ as **`score-reader`** (PyPI package and command) and **`score_reader`** (Python 
 [![Build and test](https://github.com/Luckolite/Sheet-Music-Recognition/actions/workflows/ci.yml/badge.svg)](https://github.com/Luckolite/Sheet-Music-Recognition/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/Luckolite/Sheet-Music-Recognition/blob/main/LICENSE)
 
-[Quick start](#install--use) · [Review demo](https://github.com/Luckolite/Sheet-Music-Recognition/tree/main/examples/review) · [Benchmarks](https://github.com/Luckolite/Sheet-Music-Recognition/tree/main/benchmarks/corpus) · [Documentation](https://github.com/Luckolite/Sheet-Music-Recognition/blob/main/docs/README.md) · [Python / Java API](https://github.com/Luckolite/Sheet-Music-Recognition/blob/main/docs/integration.md) · [Downloads](https://github.com/Luckolite/Sheet-Music-Recognition/releases)
+[Quick start](#install--use) · [Review demo](https://github.com/Luckolite/Sheet-Music-Recognition/tree/main/examples/review) · [Benchmarks](#benchmarks) · [Documentation](https://github.com/Luckolite/Sheet-Music-Recognition/blob/main/docs/README.md) · [Python / Java API](https://github.com/Luckolite/Sheet-Music-Recognition/blob/main/docs/integration.md) · [Downloads](https://github.com/Luckolite/Sheet-Music-Recognition/releases)
 
 **Code and weights are Apache-2.0 licensed, including commercial and closed-source use.**
 You do not need to publish your own code. Follow the [license and notice requirements](https://github.com/Luckolite/Sheet-Music-Recognition/blob/main/docs/licensing.md).
 
-## Install & Use
-
 ### 📱 Android Demo
 
 Import a PDF or image, then generate a play-along track. Download on [Google Play](https://play.google.com/store/apps/details?id=com.musicsheets)
+
+| Input image | Recognized score |
+| --- | --- |
+| ![Original two-measure scale](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/examples/scale.png) | ![Engraved MusicXML from the conversion](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/examples/review/scale-rendered.png) |
+
+[Listen to the preview](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/examples/review/scale.mp3) · [Inspect detected notes](https://github.com/Luckolite/Sheet-Music-Recognition/tree/main/examples/review) · [Download MusicXML](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/examples/review/scale.musicxml)
+
+## Install & Use
 
 ### 🐍 Python/Java Usage
 
@@ -26,12 +32,6 @@ Requires **Python 3.10 or 3.11** and **Java 17+** on your PATH (or via `JAVA_HOM
 ```sh
 python -m pip install "score-reader[pdf,audio]"
 ```
-
-| Input image | Recognized score |
-| --- | --- |
-| ![Original two-measure scale](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/examples/scale.png) | ![Engraved MusicXML from the conversion](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/examples/review/scale-rendered.png) |
-
-[Listen to the preview](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/examples/review/scale.mp3) · [Inspect detected notes](https://github.com/Luckolite/Sheet-Music-Recognition/tree/main/examples/review) · [Download MusicXML](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/examples/review/scale.musicxml)
 
 ### Read a score
 
@@ -88,6 +88,14 @@ Layout changes apply only to the engraved PDF. The separate `[pdf]` extra
 enables scanned PDF input. Runtime wheels target Windows x86-64,
 Linux x86-64 with glibc 2.28 or newer, and macOS on Intel and Apple Silicon.
 LilyPond and its bundled components retain their own licenses.
+
+## Benchmarks
+
+| Latest results | Coverage |
+| --- | --- |
+| [Real scores and recognition/export times](benchmarks/corpus/BASELINE.md) | Engraved pages, phone photos, scanned piano systems, and a dense full-page subset |
+| [Full-page piano accuracy and timings](benchmarks/complex/README.md) | Multi-system chord study and three-voice counterpoint |
+| [Four-page smoke test and timings](benchmarks/heldout/README.md) | Tilted accidentals, mixed rhythms, faint ledger lines, and piano chords |
 
 ## Integration and model
 

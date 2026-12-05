@@ -100,7 +100,17 @@ LiteLLM and [OmniRoute](https://github.com/diegosouzapw/OmniRoute) are great whe
 
 ## What's new
 
-Latest release: [**v0.1.11**](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.11) (29 Nov 2026). Full notes on the [releases page](https://github.com/kaiser-data/free-llm-proxy-router/releases); credits in [Contributors](#contributors).
+Latest release: [**v0.1.13**](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.13) (4 Dec 2026). Full notes on the [releases page](https://github.com/kaiser-data/free-llm-proxy-router/releases); credits in [Contributors](#contributors).
+
+- **OpenRouter's daily free quota is respected.** When it runs out, every OpenRouter model on that key waits until the 00:00 UTC reset instead of being tried one by one; other keys stay usable ([#72](https://github.com/kaiser-data/free-llm-proxy-router/pull/72), from [#58](https://github.com/kaiser-data/free-llm-proxy-router/pull/58) by [@zedtux](https://github.com/zedtux)).
+- **A 429 without a retry hint cools the model for 30 s**, not 5 s, so a spent per-minute window is not retried in the same minute. An explicit `Retry-After` is still used as sent ([#71](https://github.com/kaiser-data/free-llm-proxy-router/pull/71), from [#59](https://github.com/kaiser-data/free-llm-proxy-router/pull/59) by [@zedtux](https://github.com/zedtux)).
+- **Provider hosts are looked up on start and reload**, in the background, so with a caching resolver the first request skips a cold DNS lookup: 19–55 ms cold vs 1–2 ms cached on a Jetson Orin Nano with systemd-resolved (4 Dec 2026). Without a caching resolver nothing changes; see [Honest limits](#honest-limits) ([#74](https://github.com/kaiser-data/free-llm-proxy-router/pull/74), from [#55](https://github.com/kaiser-data/free-llm-proxy-router/pull/55) by [@BenediktChlopik](https://github.com/BenediktChlopik)).
+
+In [v0.1.12](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.12) (3 Dec 2026):
+
+- **A stalled stream fails over in seconds, not after the full timeout.** `fallback.first_token_timeout` (10 s in the example config, off by default) moves on when a streaming provider sends no content token for that long. Reasoning chunks restart the clock, so a thinking model is not cut off. At `500ms`, a stall cost 529 ms instead of 2031 ms at p50 on one Jetson Orin Nano core, with no change for healthy requests (1 Dec 2026, [docs](docs/first-token-timeout.md), [#66](https://github.com/kaiser-data/free-llm-proxy-router/pull/66)).
+
+In [v0.1.11](https://github.com/kaiser-data/free-llm-proxy-router/releases/tag/v0.1.11) (29 Nov 2026):
 
 - **No open port without a token (breaking).** On a non-loopback host the proxy refuses to start unless `PROXY_AUTH_TOKEN` / `proxy.auth_token` is set, or you opt out with `--allow-no-auth`. The Docker image already opts out ([#61](https://github.com/kaiser-data/free-llm-proxy-router/pull/61)).
 - **Cut-off streams are flagged.** A provider that closes a stream before `[DONE]` or a `finish_reason` now ends it with a `stream_interrupted` error event, never a silently truncated answer ([#64](https://github.com/kaiser-data/free-llm-proxy-router/pull/64)).
@@ -368,6 +378,7 @@ configs/            bundled config and the free-model catalog
 - **The catalog can lag a provider's change by up to a week.** Models that vanish are cooled down on the first 404 and skipped.
 - **A provider that stalls before its first token costs `fallback.first_token_timeout`** (10 s in the example config) before the fallback starts, or its full `timeout` (15–30 s) when that is off and for non-streaming requests, which have no first token to watch. After that the model is cooled down and skipped. A free model that is merely queued longer than `first_token_timeout` is dropped the same way; raise it if that costs you answers. See [First-token timeout](docs/first-token-timeout.md).
 - **Local quota tracking is best-effort.** The proxy honours the providers' rate-limit headers, but under heavy concurrency a provider may still send the occasional 429, which simply triggers the fallback.
+- **DNS pre-resolution only helps with a caching resolver.** On start and reload the proxy looks up every provider host in the background, so the first request finds the answer in the OS cache: 19–55 ms for a cold lookup vs 1–2 ms cached on a Jetson Orin Nano with systemd-resolved, 28–249 ms vs 1–5 ms on macOS (4 Dec 2026, `CGO_ENABLED=0` build as released). Go itself does not cache, so on a system without a caching resolver (Raspberry Pi OS without systemd-resolved, a minimal container) the first request still does a full lookup, and the cache only lasts as long as the record's TTL.
 
 ## Development
 
@@ -386,10 +397,12 @@ Thank you to everyone who has helped make this better. Every report, review and 
 - [@zedtux](https://github.com/zedtux):
   - free-model detection for gateways that mix free and paid models ([#34](https://github.com/kaiser-data/free-llm-proxy-router/pull/34));
   - the UnoRouter provider ([#36](https://github.com/kaiser-data/free-llm-proxy-router/pull/36)) and its consent and credit errors ([#35](https://github.com/kaiser-data/free-llm-proxy-router/pull/35));
+  - OpenRouter's daily-quota handling ([#58](https://github.com/kaiser-data/free-llm-proxy-router/pull/58) → [#72](https://github.com/kaiser-data/free-llm-proxy-router/pull/72)) and a 30 s floor for hint-less 429s ([#59](https://github.com/kaiser-data/free-llm-proxy-router/pull/59) → [#71](https://github.com/kaiser-data/free-llm-proxy-router/pull/71));
   - `PROXY_AUTH_TOKEN` ([#31](https://github.com/kaiser-data/free-llm-proxy-router/pull/31)) and shorter cooldowns after a daily reset ([#32](https://github.com/kaiser-data/free-llm-proxy-router/pull/32));
   - a private request body for every provider attempt ([#25](https://github.com/kaiser-data/free-llm-proxy-router/pull/25)) and `max_completion_tokens` handling ([#18](https://github.com/kaiser-data/free-llm-proxy-router/pull/18)).
   - In progress: Gemini thought signatures for multi-turn tool calls ([#30](https://github.com/kaiser-data/free-llm-proxy-router/pull/30)) and a tighter OpenRouter fallback ([#33](https://github.com/kaiser-data/free-llm-proxy-router/pull/33)).
 - [@BenediktChlopik](https://github.com/BenediktChlopik):
+  - DNS pre-resolution for provider hosts on start and reload ([#55](https://github.com/kaiser-data/free-llm-proxy-router/pull/55) → [#74](https://github.com/kaiser-data/free-llm-proxy-router/pull/74));
   - **model filters** for context fit and tool calling ([#26](https://github.com/kaiser-data/free-llm-proxy-router/pull/26), merged in [#38](https://github.com/kaiser-data/free-llm-proxy-router/pull/38)), which started with their request for intelligent model routing ([#13](https://github.com/kaiser-data/free-llm-proxy-router/issues/13));
   - empty-completion detection, so a `200` with no content is never passed off as an answer ([#14](https://github.com/kaiser-data/free-llm-proxy-router/issues/14), [#16](https://github.com/kaiser-data/free-llm-proxy-router/pull/16), [#17](https://github.com/kaiser-data/free-llm-proxy-router/pull/17));
   - new free providers ([#12](https://github.com/kaiser-data/free-llm-proxy-router/pull/12), [#15](https://github.com/kaiser-data/free-llm-proxy-router/pull/15));

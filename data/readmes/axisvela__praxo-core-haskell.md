@@ -7,12 +7,12 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `praxo-core` |
-| Registry | [Hackage](https://hackage.haskell.org/package/praxo-core-0.10.0) |
-| Install | `cabal install --lib praxo-core-0.10.0` |
-| Source version | `0.11.0` |
-| Published version | `0.10.0` |
-| Publication status | published 0.10.0 on Hackage; source tag haskell/v0.11.0 |
-| Canonical source tag | [`haskell/v0.11.0`](https://github.com/axisvela/praxo-core/tree/haskell/v0.11.0) |
+| Registry | [Hackage](https://hackage.haskell.org/package/praxo-core-0.12.1) |
+| Install | `cabal install --lib praxo-core-0.12.1` |
+| Source version | `0.12.1` |
+| Published version | `0.12.1` |
+| Publication status | published 0.12.1 on Hackage; source tag haskell/v0.12.1 |
+| Canonical source tag | [`haskell/v0.12.1`](https://github.com/axisvela/praxo-core/tree/haskell/v0.12.1) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/haskell/ |
@@ -34,7 +34,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```bash
-cabal install --lib praxo-core-0.10.0
+cabal install --lib praxo-core-0.12.1
 ```
 
 ```haskell
@@ -76,6 +76,7 @@ Runnable examples live under [`language/haskell/examples`](language/haskell/exam
 | [event-sink](language/haskell/examples/event-sink) | This example uses Haskell Core sink composition to fan out events and filter the tool-only stream. |
 | [hitl](language/haskell/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/haskell/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/haskell/examples/kelivela) | This example uses `Praxo.Kelivela.invokeKelivela` with a caller-supplied transport. It performs one sandbox file read without a KELIVELA endpoint, credentials, or network access. |
 | [live-model](language/haskell/examples/live-model) | This example connects the Haskell Core to an OpenAI-compatible endpoint through `Praxo.OpenAICompatible`, registers a `get_time(zone)` tool with a small JSON Schema, and restricts the run to `get_time`. |
 | [mcp](language/haskell/examples/mcp) | This example uses a caller-owned in-process transport with the Haskell MCP client. |
 | [provider-fallback](language/haskell/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

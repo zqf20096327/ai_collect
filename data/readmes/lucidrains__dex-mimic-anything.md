@@ -1,0 +1,17 @@
+## DexMimicAnything (wip)
+
+Implementation of [DexMimicAnything](https://dexmimicanything.github.io/), Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations, out of Wuji Technologies
+
+## Citations
+
+```bibtex
+@misc{yang2026dexmimicanythinglearninggeneralizableinhand,
+    title   = {DexMimicAnything: Learning Generalizable In-Hand Manipulation Skills from Human Demonstrations},
+    author  = {Han Yang and Jielin Wu and Liang Heng and Xiangrui Jiang and Siqiao Huang and Yide Liu and Guanqi He and Xiaohan Liu},
+    year    = {2026},
+    eprint  = {2611.39288},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.RO},
+    url     = {https://arxiv.org/abs/2611.39288},
+}
+```

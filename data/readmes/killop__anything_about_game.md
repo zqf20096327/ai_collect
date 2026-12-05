@@ -1101,6 +1101,7 @@ Table of Contents
 - [fusion](https://www.blackmagicdesign.com/products/fusion)
 - [nuke](https://www.foundry.com/products/nuke)
 - [emberGen](https://jangafx.com/software/embergen/)
+- [vfx.lab](https://github.com/spellbound-labs/vfx.lab)：浏览器里的风格化 3D 特效绘制工具，面向游戏和动漫：沿路径绘制粒子、飘带和着色网格，用时间轴叠层，可一键套风格并导出视频、精灵图或效果文件
 ##### Course
 - https://study.163.com/course/introduction.htm?courseId=1002818014#/courseDetail?tab=1
 #### Material
@@ -1689,5 +1690,4 @@ Table of Contents
 - https://github.com/staggartcreations/UnityTerrainLayerSampler
 - https://github.com/roundyyy/Fast-Terrain-To-Mesh-Coverter
 ##### Unity-Tool
-- [PrefabPainter](https://github.com/Roland09/PrefabPainter) github
-- [prefab-brush](https://assetstore.unity.com/packages/tools/utilities/prefab-brus
+- [PrefabPainter](https

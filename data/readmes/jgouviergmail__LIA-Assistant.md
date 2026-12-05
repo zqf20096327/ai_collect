@@ -223,7 +223,7 @@ Every capability below is documented in an architecture decision record (ADR) or
 | [Talk to it](#talk-to-it)                          | Chat, voice, live sessions, radio and a companion that feels present   |
 | [Connect your world](#connect-your-world)          | Your accounts, documents, home, health, tools and skills               |
 | [Act, under your control](#act-under-your-control) | Orchestration, approvals, calls, creation, browser work and tickets    |
-| [Write and watch](#write-and-watch)                | Writing with tracked proposals, the TV guide and the cinema            |
+| [Write, read and watch](#write-read-and-watch)     | Writing with tracked proposals, News in your language, TV, cinema and Stream |
 | [Anticipate](#anticipate)                          | Timely suggestions, routines, reminders and a daily briefing           |
 | [Remember](#remember)                              | Memory, journals, knowledge, meetings, people and saved work           |
 | [Trust it](#trust-it)                              | Records, spending limits, authentication, data protection and controls |
@@ -247,7 +247,7 @@ Every capability below is documented in an architecture decision record (ADR) or
 
 #### Knowledge spaces
 
-- Personal document bases in 20+ formats with hybrid search (pgvector cosine + BM25), Google Drive and OneDrive folder sync, a Gmail label as a source, and a system space that indexes the product's own help corpus so LIA can explain itself — drawn from the in-app FAQ, whose 637 questions cover every feature a person can use, in six languages.
+- Personal document bases in 20+ formats with hybrid search (pgvector cosine + BM25), Google Drive and OneDrive folder sync, a Gmail label as a source, and a system space that indexes the product's own help corpus so LIA can explain itself — drawn from the in-app FAQ, whose 647 questions cover every feature a person can use, in six languages.
 - Scanned PDFs, photos of pages and Word files of pasted scans are read by OCR, their cost shown on the document; a document that cannot be indexed says why in your language.
 - Search spaces by their name or a file's, sort them by name, recency, file count or activity, and keep favourites in their own group, right after Meetings in the menu: a favourite changes the list, never what retrieval reads.
 - Any indexed document, paused space or not, attaches to a chat message as a copy from the composer's « + » ([ADR-295](docs/architecture/ADR-295-Knowledge-Documents-As-Message-Attachments.md), [GUIDE_RAG_SPACES](docs/guides/GUIDE_RAG_SPACES.md), [ADR-055](docs/architecture/ADR-055-RAG-Spaces-Architecture.md), [ADR-058](docs/architecture/ADR-058-System-RAG-Spaces.md)).
@@ -414,9 +414,9 @@ A ticket has a lifecycle, a holder and a result ([ADR-276](docs/architecture/ADR
 </details>
 
 <details>
-<summary><strong>Write and watch — tracked proposals, the TV guide and the cinema</strong></summary>
+<summary><strong>Write, read and watch — tracked proposals, News, TV, cinema and Stream</strong></summary>
 
-### Write and watch
+### Write, read and watch
 
 #### Writing, where LIA proposes and you decide
 
@@ -441,20 +441,58 @@ whose interface is AGPL and whose DOCX engine is a separately licensed proprieta
 fetched at install time and never modified. See [Writing](docs/technical/WRITING_WORKSPACE.md)
 and [ADR-398](docs/architecture/ADR-398-Writing-Proposals-Need-Revision-Authority.md).
 
-#### Media: tonight's TV and the films in cinemas
+#### News, in your language
 
-Your country's TV guide and the films in cinemas, in your language, on one page.
+Follow the sources you choose — RSS, Atom, JSON Feed, a feed found from a site's address, or a
+page that lists articles — and read every article in your language. Words already in it stay as
+the publisher wrote them and cost nothing; the rest is translated, and a translation that is
+missing or partial says so.
+
+- **Your feed, your way:** **Latest**, **My topics**, **Saved** and **My categories**; filters by
+  reading state, period, source, topic, category and language; a page as long as you want, as a
+  **List**, **Cards** or, on a wide screen, a composed **Magazine**. A saved article is your own
+  copy, its translations included.
+- **LIA reads with you:** **The essentials** of the last 24 hours, the events several sources tell
+  to **Compare**, **Sum up** for the page shown; on an article, **In brief**, **Explain** (three
+  angles of web research, the model's own knowledge kept apart and labelled) and **Ask a
+  question**. Every answer quotes its passages, checked against the text.
+- **Check the facts:** an article's testable claims, each searched in two to four of twenty-four
+  declared reference sources, the closest pages read, and a verdict the code holds to its
+  evidence — a primary source or two independent ones before anything is called confirmed or false.
+- **Categories, and advertising set aside:** a JEV decision files each article under fourteen
+  categories; **Set advertising aside** keeps sponsored content away from every reader of the feed
+  and says how many articles it set aside.
+- **What it cost today:** a folding block gives each AI function's calls, tokens and cost of the
+  day, with its switch beside it, under a daily News allowance you set.
+
+Every paid act is claimed before it is sent and never replayed after an unknown outcome. See the
+[user guide](docs/guides/GUIDE_NEWS.md), [News](docs/technical/NEWS.md) and
+[ADR-402](docs/architecture/ADR-402-News-Owned-Evidence-And-Durable-Paid-Work.md).
+
+#### Media: TV, cinema and Stream
+
+Your country's TV guide, films in cinemas and a streaming selection, in your language, on one page.
 
 - **The TV guide:** **Live**, **Evening** (prime time and late evening), **Day** and **Grid**,
   filtered by favourite channels, genres and moment of the day, with a sheet for every programme.
 - **The cinema:** films now showing and coming soon from TMDB, filtered by genre and by country
   or region of origin, with synopsis, cast and trailer.
+- **Stream:** the platforms of your country with their logos, **Recent releases**, **Top rated**
+  and **Hidden gems**, filters by platform, format, genre and origin, and a platform chosen under
+  **All** browsed through its whole catalogue, page by page, its offers verified as you go.
+  Subscription, free, rental and purchase offers stay separate; favourite platforms are
+  preferences, not a declaration of subscriptions.
 - **Three acts:** **Remind me** before a programme starts, **Add to my calendar**, and **To watch**:
   LIA can tell you when a film of your list airs, once per TV day and within your own hours.
+  Cinema and Stream keep independent personal lists, including for the same film. Stream
+  supports films and series; the Cinema list displays saved films without TV commentary.
 - **In the chat and on the home page:** ask what is on tonight; the **Tonight on screen** card reads
   the same guide, and four AI buttons run only when you click them.
+  A prepared Stream selection can add one film and one series. Reloading a paid AI answer
+  reads its retained receipt; an uncertain outcome never triggers an automatic new call, and the
+  foot of the page says what the section's AI cost today.
 
-Guides come from XMLTV sources declared per country; the cinema needs the instance's TMDB key.
+Guides come from XMLTV sources declared per country; Cinema and Stream use the instance's TMDB key.
 See [Media](docs/technical/MEDIA.md) and
 [ADR-401](docs/architecture/ADR-401-Media-Reads-Declared-Sources-And-Tells-A-Kept-Film-Once-A-TV-Day.md).
 
@@ -917,7 +955,7 @@ Browse the views that interest you; open any image at full resolution.
 </p>
 
 <p align="center">
-  <a href="docs/assets/screenshot-lia-world.jpg"><img src="docs/assets/screenshot-lia-world.jpg" alt="LIA World — isometric campus, LIA companion, private home and rooms leading to native functions" width="1000" /></a>
+  <a href="apps/web/public/screenshots/proof/lia-world.jpg"><img src="apps/web/public/screenshots/proof/lia-world.jpg" alt="LIA World — isometric campus, LIA companion, private home and rooms leading to native functions" width="1000" /></a>
   <br /><em>LIA World — a shared campus and a private place for your assistant.</em>
 </p>
 
@@ -942,49 +980,4 @@ Browse the views that interest you; open any image at full resolution.
 </p>
 
 <p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-mail-analysis-phone.png"><img src="apps/web/public/screenshots/proof/tools-mail-analysis-phone.png" alt="Inbox analysis on a phone — the same triage and its gestures" width="1000" /></a>
-  <br /><em>The same triage on your phone, a reply or an event one tap away.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-mail-ask.png"><img src="apps/web/public/screenshots/proof/tools-mail-ask.png" alt="Mail — the Ask LIA list on an open message" width="1000" /></a>
-  <br /><em>Ask LIA from the mail itself: sum it up, translate it, propose a reply, make it an event or a task.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-mail-assist.png"><img src="apps/web/public/screenshots/proof/tools-mail-assist.png" alt="Mail — LIA summary, key points and suggested next steps" width="1000" /></a>
-  <br /><em>Ask LIA to summarize the message without leaving your mailbox.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-search.png"><img src="apps/web/public/screenshots/proof/tools-search.png" alt="Search across your tools — mail, calendars, contacts and files answering one search" width="1000" /></a>
-  <br /><em>One search for your mail, calendars, contacts and files.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-calendar.png"><img src="apps/web/public/screenshots/proof/tools-calendar.png" alt="Calendar — week view, two calendars and appointments" width="1000" /></a>
-  <br /><em>Plan the week across your calendars, with appointments and task deadlines in view.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-tasks.png"><img src="apps/web/public/screenshots/proof/tools-tasks.png" alt="Tasks — project lists, deadlines and completion controls" width="1000" /></a>
-  <br /><em>Organize a project’s next steps and mark completed work.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-contacts.png"><img src="apps/web/public/screenshots/proof/tools-contacts.png" alt="Contacts — address book and open contact details" width="1000" /></a>
-  <br /><em>Find a contact and read their details and recent exchanges.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-files.png"><img src="apps/web/public/screenshots/proof/tools-files.png" alt="Files — Drive browser and spreadsheet preview" width="1000" /></a>
-  <br /><em>Browse your files and inspect a budget directly in the application.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screenshots/proof/tools-lights.png"><img src="apps/web/public/screenshots/proof/tools-lights.png" alt="Lights — rooms, brightness, colour and scenes" width="1000" /></a>
-  <br /><em>Adjust connected lights through the native room and lamp controls.</em>
-</p>
-
-<p align="center">
-  <a href="apps/web/public/screen
+  <a href="apps/web/public/screenshots/proof/tools-mail

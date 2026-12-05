@@ -588,7 +588,7 @@ asm index ingest github:your-user/your-repo
 asm index search "your-skill" --json
 ```
 
-**Quality scoring** (`asm eval`) runs a rubric over structure, clarity, safety, and naming. The score is a static rubric over the skill's text, not a behavioural test: no prompt is run. `asm eval` also counts the cases in the skill's own `evals/evals.json` (`evalCases` in `--json`; evals kept outside the skill folder, such as `meta/<n>/evals`, are not seen), how many cases declare the optional `expected_loads` and how many of the skill's on-demand files they name (`evalCases.routing`, `filesCovered`, `filesTotal`), and warns (`missing-expected-load`) for an `expected_loads` file that is not in the folder, and (`ships-mcp-config`) for each MCP server the skill ships. None of this changes the score:
+**Quality scoring** (`asm eval`) runs a rubric over structure, clarity, safety, and naming. The score is a static rubric over the skill's text, not a behavioural test: no prompt is run. `asm eval` also counts the cases in the skill's `evals.json` (`evalCases` in `--json`), looked for in `<skill>/evals/evals.json`, then in the skill's docs folder as skill-creator picks it: `meta/<name>/` beside its parent folder when that is a folder (the `skills/<name>` + `meta/<name>` layout; a linked one is chosen, reported as a link and not read), otherwise `<name>-docs/` beside the skill folder; `evalCases.location` and `evalCases.file` say which was used, and with none the report names the paths it looked at. An `evals.json` in the other outside folder is named (`evalCases.ignored`), never read. The outside path is read only through real folders, never through a link, FIFO or device, and at most 512 KiB ([symlink rule](docs/security/symlink-rule.md#eval-cases-beside-the-skill-folder)). It also reports how many cases declare the optional `expected_loads` and how many of the skill's on-demand files they name (`evalCases.routing`, `filesCovered`, `filesTotal`), and warns (`missing-expected-load`) for an `expected_loads` file that is not in the folder, and (`ships-mcp-config`) for each MCP server the skill ships. None of this changes the score:
 
 ```bash
 asm eval ./my-skill
@@ -916,6 +916,14 @@ not installed.
 --no-color             Disable ANSI colors
 -V, --verbose          Show debug output
 ```
+
+A flag is refused (exit 2, nothing changed) rather than ignored when ignoring
+it could change more than you asked. `--dry-run` works only with `asm sync`,
+`asm publish`, `asm eval --fix` and `asm deps cleanup`. A narrowing flag (`-p`,
+`-s`, `--name`, `--skill`/`--path`, `--library`, `--tag` and the other list
+filters) given to a command that changes skills but does not read it, such as
+`asm update -p claude`, is refused too. Read-only commands still ignore flags
+they do not use.
 
 ### Examples
 

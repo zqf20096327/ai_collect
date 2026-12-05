@@ -20,7 +20,7 @@ A composer mini-bar for the Hermes desktop app: a full-duplex voice session in o
 
 | | **Gemini Live** (Google) | **ElevenLabs Realtime** | **Grok Voice** (xAI) |
 |---|---|---|---|
-| Models | `gemini-3.8-live`, `gemini-2.5-flash-native-audio-latest`, `…-preview-12-2025`, `…-preview-09-2025`, `gemini-3.1-flash-live-preview` | `eleven_realtime_v1_mini`, `eleven_realtime_v1_max` | `grok-voice-3.0` (recommended), `grok-voice-2.0` |
+| Models | `gemini-4-live`, `gemini-3.8-live`, `gemini-2.5-flash-native-audio-latest`, `…-preview-12-2025`, `…-preview-09-2025`, `gemini-3.1-flash-live-preview` | `eleven_realtime_v1_mini`, `eleven_realtime_v1_max` | `grok-voice-3.0` (recommended), `grok-voice-2.0` |
 | Voices | 30 HD prebuilt (Puck, Aoede, Kore, Leda, …) | every voice on your account (17k+ library) | **28** multilingual built-ins (`eve` default, `ara`, `leo`, `luna`, …) + custom voice ids |
 | Languages | any documented BCP-47 pair (primary + secondary) | auto-detected, 90+ languages incl. Indonesian & Javanese | 20 BCP-47 codes, **`id` included**, plus `auto` |
 | Transcript | streaming, word by word | streaming; expressive tags (`[calm]`, `[laughs]`) stripped so the text matches the speech | streaming, no expressive tags — matches the speech as-is |
@@ -99,7 +99,7 @@ One page, provider-aware — only the active provider's fields are shown.
 | Setting | Scope | Values | Default |
 |---|---|---|---|
 | Provider | common | `gemini` / `elevenlabs` / `grok` | `gemini` |
-| Live model | Gemini | the five Live models above | `gemini-3.8-live` |
+| Live model | Gemini | the six Live models above (`gemini-4-live` recommended) | `gemini-3.8-live` |
 | Voice | Gemini | 30 HD prebuilt voices | `Puck` |
 | Primary language | Gemini | any documented BCP-47 code | `id-ID` |
 | Second language | Gemini | `none` or any BCP-47 code (code-switching) | `en-US` |
@@ -169,6 +169,7 @@ Full details and diagrams: [docs/WORKFLOW.md](docs/WORKFLOW.md).
 ## Compatibility notes
 
 - **Settings page** needs a Hermes build with plugin settings pages (~0.23+). Older builds: everything works, the page just does not appear.
+- **`gemini-4-live` is verified end to end** (handshake, Indonesian speech, and a real `functionCall` round-trip), at ~$0.005/min audio in + ~$0.018/min audio out — roughly a quarter of `gpt-realtime`'s per-minute cost. It is offered but not forced as the default; pick it under Settings → Live model.
 - **`gemini-3.8-live-extended-thinking` is deliberately not offered** — verified live, that model never emits tool calls, so it cannot delegate or recall. The picker only lists models that can do real work.
 - Transcription language hints follow the [Live API transcription docs](https://aistudio.google.com/docs/live-api/live-transcribe) (`languageCodes`, SMART mode, custom vocabulary).
 - The backend reads and writes its settings through Hermes' public config surface (`load_config_readonly()` / `save_config()` on `plugins.entries.livetalk.settings`), so there is no private-helper dependency to break on a Hermes release.

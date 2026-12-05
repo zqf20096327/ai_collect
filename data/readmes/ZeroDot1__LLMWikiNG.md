@@ -2,7 +2,7 @@
 
 # LLMWikiNG (OKF Edition)
 
-**Current release: 3.2.3**
+**Current release: 3.3.0**
 
 This release fixes Matrix search filtering and cross-wiki registry collisions, hardens editor and backup access, improves cache freshness and performance, and expands automated regression coverage.
 
@@ -297,7 +297,7 @@ Once Funnel is active, configure your AI agent with your public Tailscale URL:
 {
   "mcpServers": {
     "llmwiking": {
-      "url": "https://zerodot1sllmwiking.<your-tailnet>.ts.net/LLMWikiNG/mcp",
+      "url": "https://zerodot1sllmwiking.<your-tailnet>.ts.net/LLMWikiNG/mcp/http",
       "headers": {
         "X-MCP-Key": "mcp_...",
         "X-API-Key": "llmw_..."
@@ -313,7 +313,7 @@ Once Funnel is active, configure your AI agent with your public Tailscale URL:
 
 LLMWikiNG natively implements the **Open Knowledge Format (OKF v0.2)** for AI-assisted knowledge allocation. All pages are saved as open, portable Markdown files with standardized YAML frontmatter. This ensures complete human readability and prevents proprietary vendor lock-in.
 
-> 📘 **Full MCP integration guide:** See the in-wiki page **[LLMWikiNG MCP Server — Integration & Tool Reference](wikis/main/mcp-server-integration.md)** for a complete per-tool reference (47 tools) and copy-paste client setups for Cursor, OpenCode, Claude Desktop, and Antigravity `agy`.
+> 📘 **Full MCP integration guide:** See the in-wiki page **[LLMWikiNG MCP Server — Integration & Tool Reference](wikis/main/mcp-server-integration.md)** for a per-tool reference and client setups for Cursor, OpenCode, Claude Desktop, and Antigravity `agy`. The server currently registers 50 tools.
 
 ### 🔌 Enable & Configure MCP Server
 
@@ -332,7 +332,9 @@ LLMWIKING_MCP_KEY=your_secure_mcp_key_2026
 
 Restart the application. The server now exposes two endpoints:
 - **SSE Channel:** `http://localhost:8080/LLMWikiNG/mcp/sse`
-- **Streamable HTTP Endpoint:** `http://localhost:8080/LLMWikiNG/mcp`
+- **Streamable HTTP Endpoint:** `http://localhost:8080/LLMWikiNG/mcp/http`
+
+The server supports MCP Python SDK 1.x and 2.x. SDK 2.x uses `MCPServer` and configures HTTP transport options when building the ASGI app. After deploying code changes, install `requirements.txt` and restart the server. EPUB ingestion requires EbookLib; PDF ingestion requires `pdftotext` from Poppler (included in the Docker image after rebuilding).
 - **Message Channel:** `http://localhost:8080/LLMWikiNG/mcp/messages`
 
 ### 💻 Client Integration (Cursor, OpenCode & Antigravity `agy`)
@@ -359,7 +361,7 @@ Add the MCP server under the `"mcp"` key in your global (`~/.config/opencode/ope
       "type": "remote",
       "url": "http://localhost:8080/LLMWikiNG/mcp/sse",
       "enabled": true,
-      "environment": {
+      "headers": {
         "X-MCP-Key": "your_secure_mcp_key_2026",
         "X-API-Key": "your_database_api_key"
       }
@@ -408,7 +410,7 @@ Add the configuration to your global MCP configuration file `~/.gemini/config/mc
   "mcpServers": {
     "llmwiking-okf": {
       "type": "http",
-      "url": "http://localhost:8080/LLMWikiNG/mcp",
+      "url": "http://localhost:8080/LLMWikiNG/mcp/http",
       "headers": {
         "X-MCP-Key": "your_secure_mcp_key_2026",
         "X-API-Key": "your_database_api_key"
@@ -425,10 +427,10 @@ The configured tools will then be automatically available to the agent inside `a
 #### 💬 Copy-Paste AI Configuration Prompt
 You can copy and paste the following instruction directly into your AI assistant (e.g., Cursor Chat, Claude Code, OpenCode, or agy) to tell it to configure itself:
 ```text
-Please configure yourself to connect to the LLMWikiNG MCP server. The server uses Streamable HTTP at URL: http://localhost:8080/LLMWikiNG/mcp (or SSE at http://localhost:8080/LLMWikiNG/mcp/sse). You must include the headers 'X-MCP-Key' set to '<YOUR_MCP_SERVER_KEY>' and 'X-API-Key' set to '<YOUR_AGENT_API_KEY>'. In OpenCode, add it under the 'mcp' section in your config file. In Antigravity (agy), add it under the 'mcpServers' object in your ~/.gemini/config/mcp_config.json file with type 'http' and URL 'http://localhost:8080/LLMWikiNG/mcp'.
+Please configure yourself to connect to the LLMWikiNG MCP server. Use Streamable HTTP at http://localhost:8080/LLMWikiNG/mcp/http or SSE at http://localhost:8080/LLMWikiNG/mcp/sse. Include the headers 'X-MCP-Key' set to '<YOUR_MCP_SERVER_KEY>' and 'X-API-Key' set to '<YOUR_AGENT_API_KEY>'. In OpenCode, add the remote server under 'mcp' with 'headers'. In Antigravity (agy), add it under 'mcpServers' with type 'http'.
 ```
 
-### 📋 Available MCP Tools (47 Tools)
+### 📋 Available MCP Tools (50 Tools)
 
 | Tool | Description |
 |------|-------------|
@@ -604,7 +606,7 @@ This is where the free-form, human-readable Markdown body begins.
 ### 1. Install Prerequisites
 Make sure the following tools are installed on your system:
 *   `bash`, `ripgrep` (`rg`), `jq`
-*   Python 3.11+ with `aiosqlite` (Matrix full-text search, no external search binary required)
+*   **Python 3.15+** (`requires-python = ">=3.15"` in `pyproject.toml`) with `aiosqlite` (Matrix full-text search, no external search binary required)
 *   [Ollama](https://ollama.com/) (for local summaries, by default with `llama3.2:3b`)
 
 ### 2. Initialize the Wiki
@@ -674,7 +676,7 @@ backend/
 │       ├── pages.py        # ALL HTML routes (under BASE_PATH)
 │       ├── auth.py         # /login, /logout, /users, /api-keys
 │       ├── api.py          # /api/v1/* (JSON, key-protected)
-│       └── mcp.py          # MCP-Server (OKF v0.2, SSE-Transport, 47 Tools)
+│       └── mcp.py          # MCP server (OKF v0.2, HTTP + SSE, 50 tools)
 └── services/               # wiki, markdown, search, sync, graph, lint,
                             #   analytics, editor, email_sender (all multi-wiki capable)
 templates/                  # Jinja2 templates (Tailwind v4, responsive, dark mode)
@@ -707,6 +709,14 @@ When importing the exported image into the UGreen Container Manager, the system 
 * `/app/output_docs` -> `/volume1/docker/llmwiking/output_docs` (exported documents)
 
 To run it via Docker Compose on your UGreen NAS, the default paths in `docker-compose.yml` are pre-configured to point directly to these directories.
+
+#### Importing a Versioned Container Archive (`.tar`)
+If you received a pre-built release archive (e.g., `docker-exports/llmwiking-v3.3.0-<sha>-py315.tar`, based on `python:3.15-slim` with `PYTHONUTF8=1` and `/LLMWikiNG/login` healthcheck):
+```bash
+sha256sum -c llmwiking-v3.3.0-<sha>-py315.tar.sha256
+docker load -i llmwiking-v3.3.0-<sha>-py315.tar
+docker compose up -d
+```
 
 ### Local Development / Alternative Host Setup
 If you want to build and run the Docker container locally on another host system, you can use the configurable environment variable `DOCKER_VOLUME_BASE` in the `docker-compose.yml`.

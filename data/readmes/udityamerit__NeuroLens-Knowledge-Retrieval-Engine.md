@@ -77,7 +77,7 @@ flowchart LR
 | **Accounts** | Email + password (argon2id, strength policy, lockout after 5 failed attempts), Google / GitHub / Microsoft single sign-on, show/hide password toggle |
 | **Sessions** | 15-minute access token kept in memory, rotating refresh token in an HttpOnly cookie with reuse detection, CSRF header, password change signs out other devices |
 | **Organisations** | Personal workspace per user, extra organisations, roles (owner / admin / member / viewer), email invitations, SSO-domain auto-join, last-owner protection |
-| **Library** | Upload PDF, DOCX, PPTX, TXT, MD, CSV, PNG/JPG/WEBP or add a web page; live upload progress; deleted documents disappear instantly; collapsible library panel |
+| **Library** | Upload PDF, DOCX, PPTX, TXT, MD, CSV, PNG/JPG/WEBP, video and audio (transcribed) or add a web page; live upload progress; deleted documents disappear instantly; collapsible library panel |
 | **Retrieval** | Hybrid search (FAISS vectors + BM25 keywords) fused with Reciprocal Rank Fusion, fair share across documents, relevance gate |
 | **Answers** | Cited sources (only those actually used), identity-aware, library-aware, removed-document aware, optional image question (vision) |
 | **File intelligence** | Automatic reader per file type; scanned PDFs and images are read by a vision model (OCR) |
@@ -475,7 +475,8 @@ The correct reader is chosen automatically from the file; you never pick a model
 | PowerPoint | `.pptx` | One segment per slide: titles, text boxes, tables, grouped shapes, speaker notes |
 | Plain text | `.txt` `.md` `.markdown` `.csv` | Decoded as text |
 | Images | `.png` `.jpg` `.jpeg` `.webp` | Transcribed and described by a vision model |
-| Web page | URL | Fetched safely and reduced to readable text |
+| Video and audio | `.mp4` `.mov` `.webm` `.mkv` `.mp3` `.m4a` `.wav` `.ogg` `.flac` and more | The browser extracts the sound (16 kHz mono) and sends it in ~2-minute pieces, so any size fits serverless request limits; Whisper (Groq, or OpenAI) transcribes each piece and the transcript keeps `[mm:ss]` timestamps. Up to 60 minutes per file. Needs a Groq or OpenAI key, since OpenRouter cannot transcribe |
+| Web page | URL | Fetched safely; keeps the page's description (meta, Open Graph, JSON-LD). Pages built by JavaScript (an empty `<div id="root">`, such as React or Vite sites) are read from their own same-site scripts. YouTube links give the title and full description; upload the video file to search what is said |
 | Old Office formats | `.doc` `.ppt` `.xls` `.rtf` | Rejected with a hint to *Save As* DOCX / PPTX / CSV |
 
 Pictures embedded *inside* Word or PowerPoint files are not read; only their text is.
@@ -628,6 +629,7 @@ Interactive documentation is served at `/docs`. Summary:
 | | `PUT/DELETE …/provider-keys/{provider}` · `GET …/audit` | Organisation API keys, audit log |
 | **Documents** | `GET /api/orgs/{org}/documents` | List the library |
 | | `POST …/documents` (multipart) · `POST …/documents/url` | Upload files / add a web page |
+| | `POST …/documents/transcribe` (multipart: `file`, `offset`, `prompt`) · `POST …/documents/text` | Transcribe one piece of audio / save a video or audio transcript as a document |
 | | `GET …/documents/{id}/chunks` · `DELETE …/documents/{id}` · `GET …/documents/stats` | Preview, delete, usage |
 | **Chat** | `POST /api/orgs/{org}/chat` | Ask a question (optional `document_ids`, history, image) |
 | | `POST /api/orgs/{org}/tts` | Text-to-speech |

@@ -58,7 +58,7 @@ Open-sourced by **The Protobuf Project**.
 
 - **Multi-language** — Generate MCP server code for Go, Rust, and C++ from a single `.proto` file
 - **Editions** — Accepts `proto2`, `proto3` and editions `2023`/`2024` files
-- **Tools** — Every unary RPC becomes an MCP tool with a JSON Schema derived from the protobuf request message
+- **Tools** — Every unary RPC becomes an MCP tool with a JSON Schema derived from the protobuf request message, or only the annotated ones with `tools=annotated`
 - **Prompts** — Attach prompt templates to RPCs with schema-validated arguments via `(mcp.v1.prompt)`
 - **Field descriptions** — Add `(mcp.v1.field) = { description: "..." }` to message fields for schema descriptions
 - **Enum descriptions** — Add `(mcp.v1.enum)` and `(mcp.v1.enum_value)` for enum-level and per-value descriptions in the schema
@@ -279,6 +279,42 @@ rpc CreateItem(CreateItemRequest) returns (Item) {
 }
 ```
 
+#### Exposing only some RPCs
+
+By default every eligible RPC becomes a tool. To publish a subset of a service,
+pass the `tools=annotated` [plugin option](#plugin-options) and mark the RPCs you
+want with `(mcp.v1.tool)`. Only the tool option marks an RPC: `(mcp.v1.prompt)`
+and `(mcp.v1.elicitation)` on an unmarked RPC are generated with nothing. The
+shortest marker is an empty tool option:
+
+```protobuf
+service TodoService {
+  rpc GetTodo(GetTodoRequest) returns (Todo) {
+    option (mcp.v1.tool) = {};   // exposed
+  }
+  rpc PurgeAll(PurgeRequest) returns (google.protobuf.Empty);   // not exposed
+}
+```
+
+```yaml
+# buf.gen.yaml
+- local: protoc-gen-mcp
+  out: generated/go
+  opt: [lang=go, tools=annotated]
+```
+
+```bash
+# protoc
+protoc -I . -I path/to/mcp-protos --mcp_out=. --mcp_opt=lang=go,tools=annotated svc.proto
+```
+
+The selection is the same for Go, Rust and C++. An unmarked RPC generates no
+tool, no prompt or elicitation, and no resource detected from its response's
+`google.api.resource`; resources declared on the service are unaffected. A
+marked RPC that cannot be a tool (client-streaming, a server stream without
+`McpProgress`, or any server stream in C++) fails generation rather than being
+dropped. A service with no marked RPC generates no tools.
+
 ### Prompt: `mcp.v1.prompt`
 
 Attach a prompt template to an RPC. The `schema` references a proto message whose fields become prompt arguments:
@@ -451,7 +487,7 @@ themes, and audience/priority annotations.
 mcp/
 ├── go.mod                     # Root Go module (plugin)
 ├── go.work                    # Workspace (root + examples)
-├── MODULE.bazel               # Bazel module (also published to the BCR)
+├── MODULE.bazel               # Bazel module
 ├── Justfile                   # Common dev tasks
 ├── protobuf/                  # Publishable buf module (BSR)
 │   └── mcp/v1/                # MCP annotation .proto source files
@@ -479,9 +515,11 @@ module, and the Go runtime comes from
 | `module`         | Go module path                | Go module prefix for output path resolution              |
 | `package_suffix` | any string (Go only)          | Sub-package suffix for generated `.pb.mcp.go` files      |
 | `paths`          | `source_relative`             | Place output relative to the proto source (Rust)         |
+| `tools`          | `all` (default), `annotated`  | Which RPCs become tools: every eligible RPC, or only those with `(mcp.v1.tool)` |
 | `max_enum_values` | integer, default `0` (all)   | Enums with more values become a pattern on their common prefix, with examples |
 | `short_descriptions` | `true`, default `false`   | Below the request and the messages it holds, a field description keeps its first sentence |
 | `output_schema`  | `false`, default `true`       | Declare each tool's `outputSchema` (optional in MCP)     |
+| `rust_license`   | SPDX expression, default unset | `license` of the generated Rust crate's `Cargo.toml` (C++ target's `rust/` bridge) |
 
 A tool's schema writes a message or enum used by several fields once, under
 its `$defs`, and refers to it from each (`$ref`); a message on a cycle is a
@@ -489,6 +527,14 @@ its `$defs`, and refers to it from each (`$ref`); a message on a cycle is a
 vocabularies with large code lists and long documentation: an agent reads
 every tool's schema into its context. The server validates every request in
 full whatever the schema states.
+
+`rust_license` applies only where the plugin writes a crate manifest: the C++
+target's `rust/Cargo.toml` (`lang=cpp` or `all`). The Go and Rust targets emit
+source files only, so it changes nothing there. Unset, the `[package]` table
+has no `license` field, since generated code belongs to you and the plugin does
+not choose its license. Any SPDX expression is accepted (`MIT OR Apache-2.0`),
+but not quotes, backslashes or newlines, and, as with every plugin option, not
+commas. cargo checks the expression itself when the crate is published.
 
 ## Generated Code
 

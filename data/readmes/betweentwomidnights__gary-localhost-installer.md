@@ -9,24 +9,22 @@ to run the models inside your DAW, or from the standalone app.
 gary4local is built with Tauri, Rust, and Svelte. the old
 PyInstaller/Inno Setup flow remains available in the older branch history.
 
-## update 12/01 - v0.7.8
+## update 12/03 - v0.7.10
 
-[download gary4local v0.7.8](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.7.8).
+[download gary4local v0.7.10](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.7.10).
 
-yuey trains LoRAs. **train lora** in the yuey row works like SA3's trainer:
-write captions in **edit prompts** or let **auto-label all** write them, add
-lyrics if a recording has them, and optionally **train on full tracks**. it
-runs on Windows, Linux and, slowly for now, on Macs with Metal. it's
-experimental: we're not happy yet with the LoRAs we've trained for this model.
-**add lora** brings in yuey LoRAs trained elsewhere, from PEFT safetensors or a
-GGUF, with the keygen LoRA linked as an example.
+share your own SA3 LoRAs with the registry. **share** in the SA3 LoRA manager
+sends one, with its dice prompts, a description and credit links, to be
+listened to before it's listed. the manager shows whether each upload is still
+waiting, listed or declined (with the reason), and you can withdraw one until
+it's reviewed. leave **credited as** blank to share anonymously. LoRAs up to
+512 MB.
 
-sa3.cpp v0.2.7 conditions on whole seconds the way SA3 trains, so a duration
-like 1.5 s with small-sfx no longer gives steady noise. headless gary is
-v0.4.1, with the same runtimes; `gary update` installs it.
+v0.7.9 brought the registry itself: **browse the registry** installs and
+updates LoRAs with their prompts, each checked against a signed index.
 
-pair it with [gary4juce v5.0.9](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.0.9),
-which picks yuey LoRAs and adds yuey's sampling settings. older release notes live in [CHANGELOG.md](CHANGELOG.md).
+pair it with [gary4juce v5.0.9](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.0.9).
+headless gary stays at v0.4.1. older release notes live in [CHANGELOG.md](CHANGELOG.md).
 
 ## roadmap
 

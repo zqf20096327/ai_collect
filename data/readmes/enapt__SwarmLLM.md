@@ -149,23 +149,23 @@ idea, applied to running AI instead of sharing files.)
 
 ## How fast is it?
 
-<!-- speeds:begin, reviewed for 0.3.327-alpha. Refreshed at every release: .claude/rules/completeness.md § "README speeds" -->
+<!-- speeds:begin, reviewed for 0.3.329-alpha. Refreshed at every release: .claude/rules/completeness.md § "README speeds" -->
 Speed is in **tokens a second**: a token is a word or part of one, and most
 people read about 5 a second. The figures are from the project's test laptop,
 with an 8 GB NVIDIA RTX 3070 graphics card and an 8-core AMD Ryzen 7 5800H
 processor, on its own or teamed up with volunteers' computers.
 
 <!-- release-check:begin -->
-<!-- from the v0.3.326 release check, timed on the downloaded release -->
+<!-- from the v0.3.328 release check, timed on the downloaded release -->
 **On one computer.** Each model reads a 1,800-token document and writes 128
 tokens about it.
 
 | Model | Runs on | Writing (tokens a second) | Reading (tokens a second) |
 |---|---|---|---|
-| Qwen2.5 Coder 7B | the graphics card | 76 | 2,240–2,250 |
-| Qwen2.5 14B | card and processor (too big for the card) | 14.8 | 720 |
-| Qwen3 30B-A3B (2-bit) | card and processor (a mixture of experts, too big for the card) | 25.6–25.7 | 240 |
-| Llama 3.2 3B | the processor only | 17.5–17.6 | 90 |
+| Qwen2.5 Coder 7B | the graphics card | 78–79 | 2,020–2,040 |
+| Qwen2.5 14B | card and processor (too big for the card) | 12.6–12.9 | 690–700 |
+| Qwen3 30B-A3B (2-bit) | card and processor (a mixture of experts, too big for the card) | 20.6–24.6 | 220 |
+| Llama 3.2 3B | the processor only | 16.2–16.5 | 80 |
 <!-- release-check:end -->
 
 **Across computers.** The same laptop, in Thailand, asking a volunteer's
@@ -209,6 +209,19 @@ On the card SwarmLLM writes about a quarter faster and reads the document at
 about the same speed. On the processor it reads the document about a seventh
 faster and writes about a tenth faster.
 <!-- measured on: both programs in one sitting, 11-29 21:22-21:34Z (~/swarmllm-gate-common/vs_llamacpp.sh, ~/swarmllm-gate/deep/vsllama-1130-2125/): SwarmLLM the published v0.3.319 as the release check runs it (its own 1,812-token document, 128 tokens written, the reply store off, two runs of two replies, range across all four); on the card llama.cpp 4b1a27f's llama-server (-ngl 99, flash attention on, no prompt cache) asked by the SAME client, nonces and warm-up (reading 2,162-2,172, writing 64.4-64.9) — llama-bench reads back to back and never meets the card's clock drop after ~2 s idle (it read 2,515-2,527 and wrote 66.4-69.2 the same sitting); on the processor llama.cpp's CPU-only build in llama-bench, 8 threads (4: reading 51.3-51.4, writing 11.5-14.1). 0 driver events. -->
+
+**Deep into a conversation.** With about 8,000 tokens of conversation already
+read, on the processor only, each program timed by its own benchmark tool:
+
+| Model | Writing: SwarmLLM | Writing: llama.cpp | Reading: SwarmLLM | Reading: llama.cpp |
+|---|---|---|---|---|
+| Llama 3.2 3B | 12.1–12.4 | 8.0–8.1 | 69–70 | 62–63 |
+| Qwen2.5 Coder 7B | 7.2–7.3 | 5.3–5.4 | 33–34 | 32 |
+
+That far into a conversation SwarmLLM writes about half as fast again as
+llama.cpp on the 3B and about a third faster on the 7B, and reads a little
+faster.
+<!-- measured on: v0.3.329 — the processor decode change it ships (#546), timed on main `d0fb5dff8` (the same code) in one sitting 2026-12-04 07:30-07:56Z, live node stopped, 10 threads, no card, arms llama.cpp/ours/ours/llama.cpp per model (~/swarmllm-gate/pv546/depth.sh): ours `prefill_bench` PROMPT=8000 DECODE=32 (decode 80.7/82.5 and 137.4/139.2 ms a token at ~8,016 positions; prefill 69.1/69.5 and 33.7/33.3 tok/s), llama.cpp `llama-batched-bench` 4b1a27f `-c 8200 -npp 8000 -ntg 32 -npl 1 -t 10 -ngl 0` (S_TG 8.03/8.06 and 5.28/5.40, S_PP 62.96/61.83 and 31.89/32.01). Evidence: docs/invariants/inference.md § #179 (#546 paragraph). -->
 <!-- speeds:end -->
 
 ## Help build the swarm
@@ -424,7 +437,7 @@ SwarmLLM is built by a human developer working with Claude Code, an AI
 programming assistant: the human sets the direction, tests and reviews, and
 Claude writes the code. We say so openly so you can judge the project on its
 merits. Every change is checked by thousands of automated tests
-(5034 lib tests + 80 integration tests) before it ships, and regular
+(5065 lib tests + 80 integration tests) before it ships, and regular
 automated audits are logged in the repository. Scrutiny and contributions are
 welcome.
 

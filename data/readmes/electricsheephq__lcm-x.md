@@ -656,6 +656,9 @@ Available commands:
 - `/lcm doctor clean` - read-only scan for obvious junk/noise session candidates
 - `/lcm doctor clean apply` - backup-first cleanup for safe pattern-matched
   candidates; requires `LCM_DOCTOR_CLEAN_APPLY_ENABLED=true`
+- `/lcm doctor dedupe` - read-only report of exact-copy markers
+- `/lcm doctor dedupe mark` - resumable backfill of stored content hashes and copy
+  markers; deletes nothing
 - `/lcm doctor repair` - read-only SQLite/FTS repair diagnostics
 - `/lcm doctor repair apply` - backup-first SQLite/FTS repair
 - `/lcm doctor source` - read-only scan for legacy blank-source rows
@@ -734,6 +737,7 @@ use the default with one WARNING per process. `/lcm doctor` shows the effective
 | `LCM_DATABASE_PATH` | auto | SQLite database path. Empty config resolves to `HERMES_HOME/lcm.db`; plugin installs or operators may set this env var to another profile-scoped path such as `${HOME}/.hermes/hermes-lcm.db`. |
 | `LCM_FTS_INTEGRITY_CHECK_INTERVAL_HOURS` | `24` | Minimum hours between startup FTS5 deep integrity-checks (O(index size)). `0` checks every startup; a negative value never checks on startup. Structural checks always run regardless. |
 | `LCM_ENABLE_SLASH_COMMAND` | `false` | Enable the optional `/lcm` operator command surface |
+| `LCM_EMBEDDING_AUTO_CATCHUP_ENABLED` | `true` | Index cloud message chunks automatically in bounded background passes when both profiles are registered for the configured provider. When catch-up is inactive, registered summary profiles use single-pass maintenance and cloud chunks require manual backfill |
 
 When `LCM_FRESH_TAIL_MAX_TOKENS` is above `0`, the protected suffix must satisfy
 both the message-count and token bounds. While `LCM_FRESH_TAIL_COUNT` is nonzero
@@ -1201,9 +1205,11 @@ LCM database.
 Within the current session, `source` filters raw rows directly and filters
 summary nodes by descendant raw-message source lineage. `unknown` is a real
 source value, not a wildcard. Legacy blank-source rows are treated as `unknown`.
-`role`, `time_from`, and `time_to` are raw-message filters applied in the message
-search query before result limiting. When a raw-message filter is active,
-`lcm_grep` returns raw rows only and reports `summary_results_omitted`.
+The `lcm_grep` message search query applies `role`, `time_from`, and `time_to`
+before result limiting.
+Current-scope full-text search also returns summaries whose covered span overlaps
+the time window, inclusive at both ends. With a `role` or `conversation_id` filter,
+it returns only raw message hits and reports `summary_results_omitted`.
 
 Tool responses are bounded so one retrieval call cannot flood the main context.
 

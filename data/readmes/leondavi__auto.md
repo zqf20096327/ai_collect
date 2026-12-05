@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/leondavi/auto/releases/tag/v0.2.2"><img alt="Download" src="https://img.shields.io/github/v/release/leondavi/auto?color=debe80&label=download"></a>
-  <img alt="Version 0.2.2" src="https://img.shields.io/badge/version-0.2.2-debe80">
+  <a href="https://github.com/leondavi/auto/releases/tag/v0.3.0"><img alt="Download" src="https://img.shields.io/github/v/release/leondavi/auto?color=debe80&label=download"></a>
+  <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-debe80">
   <a href="https://github.com/leondavi/auto/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/leondavi/auto/ci.yml?branch=main&label=tests&color=2b2b2b"></a>
   <img alt="macOS" src="https://img.shields.io/badge/macOS-supported-2b2b2b?logo=apple">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-supported-2b2b2b?logo=windows">
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/leondavi/auto/releases/tag/v0.2.2"><b>Download v0.2.2</b></a> ·
+  <a href="https://github.com/leondavi/auto/releases/tag/v0.3.0"><b>Download v0.3.0</b></a> ·
   <a href="docs/guides/getting-started.md">Get started</a> ·
   <a href="#examples">Examples</a> ·
   <a href="docs/README.md">Docs</a> ·
@@ -37,7 +37,7 @@ auto polish_docs --path README.md
 | Point at files one by one, and babysit each run. | `auto polish_docs --each --jobs 4` works through them all. |
 | Hope it worked. | A clear pass or fail for every file, with the reason. |
 
-**Contents:** [Quick start](#quick-start) · [How it works](#how-it-works) · [Examples](#examples) · [What else it does](#what-else-it-does) · [Safe by default](#safe-by-default) · [Install](#install) · [Reference](#reference) · [What's new](#whats-new-in-022)
+**Contents:** [Quick start](#quick-start) · [How it works](#how-it-works) · [Examples](#examples) · [What else it does](#what-else-it-does) · [Safe by default](#safe-by-default) · [Install](#install) · [Reference](#reference) · [What's new](#whats-new-in-030)
 
 ## Quick start
 
@@ -54,7 +54,7 @@ You also need at least one agent CLI installed and signed in, such as Claude Cod
 | | |
 |---|---|
 | **Ask your agent** | Paste this into your agent:<br>*Read https://github.com/leondavi/auto/blob/main/agent_start_here.md (or run `auto guide`). Explain in a few lines what auto is and how it could help the way we work here. Then find the jobs I keep asking you for and turn them into auto flows.* |
-| **Open the app** | Run `auto ui`. Pick a flow, pick files, press Enter. Three starter flows are ready to try, and your agent can draft new ones in the **Create** tab. |
+| **Open the app** | Run `auto ui`. Pick a flow and press Enter: a short wizard asks what to work on (this folder, or files you choose), lets you adjust settings, and shows a review before **Run**. Three starter flows are ready to try, your agent can draft new ones in the **Create** tab, and `c` chains flows together. |
 | **Use the command line** | Try a starter flow: `auto meeting_action_items --path notes.md --dry-run` shows exactly what would run, without running it. |
 
 The first time, auto offers to create a folder for your flows (`~/.auto` on macOS and Linux; on Windows you choose). Nothing is created until you say yes.
@@ -177,14 +177,29 @@ auto unittest_to_pytest --each --jobs 4 --max-cost 15 --tag pytest-migration
   …
 
 ✗ unittest_to_pytest 59 of 60 ok · 1412.6s · 2100k / 96k tokens · $11.8200
+
+  fix it, then continue (the 59 that worked are kept):
+    auto resume 20261203-091207-2218840-5c1e
+  add --note "…" to tell the agent what to do differently
+  or, if you fixed the files by hand, check them without running the agent:
+    auto resume 20261203-091207-2218840-5c1e --recheck
 ```
+
+Decide how that global should be handled, then finish the last file without paying again for the other 59:
+
+```bash
+auto resume --note "move the global into a fixture in conftest.py; the other two files can use it"
+```
+
+The agent on `test_legacy_io.py` is told why it stopped last time and what you decided. The 59 finished files are kept as they are.
 
 What auto did for you along the way:
 
 - **Ran each file's own tests** (`check`). A conversion that breaks a test isn't reported as done.
 - **Retried with the evidence.** When a check failed, the next attempt got pytest's output. After two tries, `codex` took over.
 - **Refused silent no-ops.** `must_edit` fails a file the agent didn't actually change.
-- **Stopped honestly.** The agent couldn't safely convert one file, so it said why instead of guessing. That file is yours to look at; rerun it alone with `--path tests/test_legacy_io.py`.
+- **Stopped honestly.** The agent couldn't safely convert one file, so it said why instead of guessing, and auto told you how to continue.
+- **Kept what worked.** `auto resume` runs only the file that failed, with its failure and your note. Fixed it yourself? `--recheck` runs its tests without an agent.
 - **Stayed within budget.** `--max-cost 15` caps the whole run, and every run is searchable by its tag on the dashboard.
 
 The same flow works for any file-by-file job: JavaScript to TypeScript, one logging library to another, adding type hints, translating docs.
@@ -220,7 +235,7 @@ The three links are ordinary flows that you can also run on their own:
 | `implement_fix` | Make the fix described in `{{path}}` (the approved diagnosis), add a regression test, run `python -m pytest -q`, and summarize the change in `{{out}}/changes.md`. | `"check": "python -m pytest -q"`: the whole suite must pass (`"allow_commands": ["python -m pytest *"]` lets the agent run it too). `"outputs": ["{{out}}/changes.md"]`. |
 | `write_pr` | Turn `{{path}}` (the change summary) into a pull request title and description in `{{out}}/PR.md`. | `"outputs": ["{{out}}/PR.md"]`. |
 
-Each link works on what the previous one produced: `implement_fix` gets the diagnosis, and `write_pr` gets the change summary. Every link can read `../logs`, and none can change it: the folder is read-only (enforced with Claude Code and Codex).
+Each link works on what the previous one produced: `implement_fix` gets the diagnosis, and `write_pr` gets the change summary. Every link can read `../logs`, and none can change it: the folder is read-only (Claude Code blocks file edits there, and Codex's sandbox keeps it read-only).
 
 ```bash
 auto fix_issue --var issue='Refunds over $1,000 are rounded to the nearest dollar' --var out=fixes/issue-812
@@ -259,6 +274,8 @@ auto compare review_rust -b claude,codex,gemini --judge claude
 
 **Hand work to another agent.** Out of usage, context full, or want Codex to finish what Claude started? `auto handover --to codex`. The current agent writes a brief (goal, state, decisions, changed files, open tasks), auto checks it against the repository, and the new agent takes over. See [Agent handover](docs/guides/agent-handover.md).
 
+**Findings that carry their evidence (KAT).** In a chain, the link that investigates can hand the next one its findings, each claim quoting a log or file. auto checks every quote is really there before the note travels, turns anything it can't back into a hypothesis, and looks again when the next link starts, so stale evidence is flagged instead of trusted. Turn it on with `"kat": true` on the investigating link. See [Findings (KAT)](docs/guides/chains.md#findings-kat) and [how it works](docs/architecture/kat.md).
+
 **Every run, live in your browser.** `auto dashboard` shows what's running, what it costs, which chains are waiting for you, and what needs your attention.
 
 <p align="center"><img src="assets/dashboard-overview.jpg" alt="The auto dashboard: running flows, activity, chains, tags and recent runs" width="820"></p>
@@ -268,9 +285,10 @@ auto compare review_rust -b claude,codex,gemini --judge claude
 ## Safe by default
 
 - **Preview first.** `--dry-run` prints the exact prompt and agent command without running anything.
-- **Only the folders it needs.** An agent can reach its work folder, the folders of the files you point it at, and the folders you list in `dirs`. Mark a folder read-only and the agent can read it but not change it. Never the filesystem root, your home folder, or credential folders such as `~/.ssh` and `~/.aws`.
+- **Only the folders it needs.** An agent can reach its work folder, the folders of the files you point it at, and the folders you list in `dirs`. Mark a folder read-only and the agent can read it but not edit it (enforced by Claude Code and Codex; auto warns when an agent can't, or when a command you allowed could still change it). Never the filesystem root, your home folder, or credential folders such as `~/.ssh` and `~/.aws`.
 - **Limits you set.** `--max-cost` caps the spend, `--timeout` stops a stuck agent, and agents can't start agents endlessly.
-- **Headless means no surprises.** Without a person to approve them, commands outside `allow_commands` are refused, and auto tells you which entry would allow each one.
+- **Headless means no surprises.** Without a person to approve them, commands outside `allow_commands` are refused. The agent is told up front which commands it may run, and when it's refused one anyway, auto suggests the narrowest entry that would allow it (`git -C * log *`, never a bare `git *`).
+- **A failure isn't the end of the road.** `auto resume` continues a failed run, keeping the work that succeeded and telling the agent what went wrong.
 - **Nothing behind your back.** auto asks before creating its folder, and never changes your settings or flows unless you ask.
 
 ## Install
@@ -287,19 +305,19 @@ curl -fsSL https://raw.githubusercontent.com/leondavi/auto/main/scripts/install.
 irm https://raw.githubusercontent.com/leondavi/auto/main/scripts/install.ps1 | iex
 ```
 
-**Or download an installer** from [release v0.2.2](https://github.com/leondavi/auto/releases/tag/v0.2.2):
+**Or download an installer** from [release v0.3.0](https://github.com/leondavi/auto/releases/tag/v0.3.0):
 
 | Your computer | File |
 |---|---|
-| Mac, Apple Silicon | [auto_0.2.2_aarch64.dmg](https://github.com/leondavi/auto/releases/download/v0.2.2/auto_0.2.2_aarch64.dmg) |
-| Mac, Intel | [auto_0.2.2_x64.dmg](https://github.com/leondavi/auto/releases/download/v0.2.2/auto_0.2.2_x64.dmg) |
-| Windows | [auto_0.2.2_x64-setup.exe](https://github.com/leondavi/auto/releases/download/v0.2.2/auto_0.2.2_x64-setup.exe) |
-| Debian / Ubuntu | [auto_0.2.2_amd64.deb](https://github.com/leondavi/auto/releases/download/v0.2.2/auto_0.2.2_amd64.deb) or [auto_0.2.2_arm64.deb](https://github.com/leondavi/auto/releases/download/v0.2.2/auto_0.2.2_arm64.deb) |
-| Any Linux | [auto-x86_64-unknown-linux-gnu.tar.gz](https://github.com/leondavi/auto/releases/download/v0.2.2/auto-x86_64-unknown-linux-gnu.tar.gz) or [auto-aarch64-unknown-linux-gnu.tar.gz](https://github.com/leondavi/auto/releases/download/v0.2.2/auto-aarch64-unknown-linux-gnu.tar.gz) |
+| Mac, Apple Silicon | [auto_0.3.0_aarch64.dmg](https://github.com/leondavi/auto/releases/download/v0.3.0/auto_0.3.0_aarch64.dmg) |
+| Mac, Intel | [auto_0.3.0_x64.dmg](https://github.com/leondavi/auto/releases/download/v0.3.0/auto_0.3.0_x64.dmg) |
+| Windows | [auto_0.3.0_x64-setup.exe](https://github.com/leondavi/auto/releases/download/v0.3.0/auto_0.3.0_x64-setup.exe) |
+| Debian / Ubuntu | [auto_0.3.0_amd64.deb](https://github.com/leondavi/auto/releases/download/v0.3.0/auto_0.3.0_amd64.deb) or [auto_0.3.0_arm64.deb](https://github.com/leondavi/auto/releases/download/v0.3.0/auto_0.3.0_arm64.deb) |
+| Any Linux | [auto-x86_64-unknown-linux-gnu.tar.gz](https://github.com/leondavi/auto/releases/download/v0.3.0/auto-x86_64-unknown-linux-gnu.tar.gz) or [auto-aarch64-unknown-linux-gnu.tar.gz](https://github.com/leondavi/auto/releases/download/v0.3.0/auto-aarch64-unknown-linux-gnu.tar.gz) |
 
 **Or build from source** (needs [Rust](https://rustup.rs)): `cargo install --git https://github.com/leondavi/auto`
 
-Checksums for every file: [SHA256SUMS](https://github.com/leondavi/auto/releases/download/v0.2.2/SHA256SUMS). `auto --version` tells you which auto you have.
+Checksums for every file: [SHA256SUMS](https://github.com/leondavi/auto/releases/download/v0.3.0/SHA256SUMS). `auto --version` tells you which auto you have.
 
 ## Reference
 
@@ -310,8 +328,11 @@ Checksums for every file: [SHA256SUMS](https://github.com/leondavi/auto/releases
 | Write a flow by hand | `auto new <name>` | [Flow format](docs/technical/flow-format.md) |
 | Teach your agents auto's format | `auto teach --user` | [Creating flows](docs/guides/creating-flows.md#inside-your-agents-own-session) |
 | Run over many files, in parallel, with retries | `--each --jobs 4 --retries 1 --fallback codex` | [Automation and CI](docs/guides/automation-and-ci.md) |
-| Run in GitHub Actions | `uses: leondavi/auto@v0.2.2` | [Automation and CI](docs/guides/automation-and-ci.md#github-actions) |
-| Chain flows, then resume if one breaks | `auto draft -p notes.md --then polish_docs`, `auto resume` | [Chains](docs/guides/chains.md) |
+| Run in GitHub Actions | `uses: leondavi/auto@v0.3.0` | [Automation and CI](docs/guides/automation-and-ci.md#github-actions) |
+| Continue a failed run, keeping what worked | `auto resume`, `--note "…"`, `--recheck`, `--continue` | [Resuming a failed run](docs/guides/resuming.md) |
+| Add a note to a run while it works | `auto note "…"`, `--now`, `--hard` | [Live notes](docs/guides/live-notes.md) |
+| Chain flows, then resume if one breaks | `auto draft -p notes.md --then polish_docs`, or `c` in `auto ui`; `auto resume` | [Chains](docs/guides/chains.md) |
+| Hand the next link checked findings | `"kat": true` on a chain link; `auto kat show` | [Findings (KAT)](docs/guides/chains.md#findings-kat) |
 | Give the agent an extra folder | `--dir ../logs`, or `"dirs"` in the flow | [Flow format](docs/technical/flow-format.md) |
 | Let it read a folder but never change it | `--read-dir ../data`, or `{"path": "../data", "read_only": true}` | [Read-only folders](docs/technical/flow-format.md) |
 | Cap what a run may spend | `--max-cost 2.00` | [Cost limits](docs/guides/chains.md#cost-limits) |
@@ -326,7 +347,59 @@ Under the hood: [architecture](docs/architecture/overview.md) · [flow format](d
 
 Agents use auto too. They find flows (`auto list --json`), preview and run them, read the JSON reports, and compose new flows and chains. Point your agent at [agent_start_here.md](agent_start_here.md), or have it run `auto guide`.
 
-## What's new in 0.2.2
+## What's new in 0.3.0
+
+- **Findings that carry their evidence: KAT.** In a chain, the link that investigates can now hand the next link its findings, next to its files, so the next agent doesn't read the same logs again. Turn it on with `"kat": true` on that link.
+  - Each claim quotes a file or log line word for word. auto finds every quote in its file before the findings travel, and works out the line numbers itself.
+  - A claim auto can't back, or one that cites a file the same link wrote, becomes a hypothesis: kept, but never passed off as fact.
+  - When the next link starts, or when you `auto resume` hours later, auto looks again and marks each quote fresh, moved, changed or stale, and says if the repository has new commits.
+  - The findings have a size budget (12 KB unless you set `{"max_bytes": N}`). A link asked for findings that writes none, or writes one that is refused, fails that attempt with the reason, so its `retries` and fallback get another try (a retry by the same agent continues its own conversation, so only the block is rewritten, not the investigation); if they run out, the chain breaks there, like a missing output file.
+  - `auto kat show` shows what a link handed over, and `auto kat check` tests findings yourself. See [Findings (KAT)](docs/guides/chains.md#findings-kat) and [how it works](docs/architecture/kat.md). In [the benchmark](docs/benchmarks/kat/README.md) (171 runs over six tasks, Claude models) the next agent read about a third less with findings than when it started cold, and a fifth less than with a prose findings file, at about the same cost as working alone (inside one session, a Claude Code subagent saves about as much; KAT is for findings that leave the session); it didn't change success rates, and a planted wrong claim misled a cheap fixer once in 9 runs. Good results and bad are both there.
+- **Changed: `--check` now runs in addition to a flow's own `check`.** Before, `--check "…"` (and a chain's final check) replaced the flow's `check`, so the flow's own gate was skipped. Now both run, and the run passes only when both pass. `auto resume --recheck` also runs the flow's own check, for flows and chains. If you used `--check` to stand in for a flow's check, the flow's check now runs too.
+- **Flow files say what they are.** New flows start with `"auto": "flow/1"`. `auto new`, `auto create` and the chain builder write it, and the shipped flows carry it. Flows without it load exactly as before. A flow written for a newer auto says so plainly instead of half-loading, and a KAT note saved in a flows folder isn't mistaken for a flow.
+- **Fixed: agent handover checks the right process.** When a brief says a job is still running, a process with the same program name used to be enough, so a reused process id running a different script passed. Now the arguments must match too, and quoted arguments in a brief are understood.
+- **Clearer: an agent out of usage says so.** When an agent CLI stops because its account reached a usage limit, the failure now says exactly that, with the agent's own words about when it resets, instead of an exit code and a page of JSON. Continue later with `auto resume`, or switch agents with `--brand` or `--fallback`.
+
+<details>
+<summary><b>Earlier releases</b></summary>
+
+### 0.2.5
+
+- **Steer a run while it works: `auto note`.** Add a note to a run in progress, and the agent gets it without stopping.
+  - With Claude Code, a note arrives right after the agent's next tool call, or just before it finishes.
+  - `--now` refuses the agent's next action with your note as the reason, so it changes course at once.
+  - `--hard` stops the agent and continues the same conversation with your note, for an agent stuck in one long step. auto shows what that costs first.
+  - Other agents get notes at the next natural pause: the next step, link, file or retry.
+  - `auto note --list` shows where each note went. Flows that must not be steered set `"live_notes": false`. See [Live notes](docs/guides/live-notes.md).
+- **A Run wizard in `auto ui`.** Running a flow is three steps you can move back and forth through:
+  1. *What to work on*: This folder, choose files or folders, no files, or the flow's own files.
+  2. *Settings*: each variable as its own field, a note, the agent, autonomy, cost cap and tags.
+  3. *Review*: what will run, on what, and the equivalent command, then Dry run or Run.
+
+  A step that's missing something says what and how to fix it. `ctrl+r` still runs straight away.
+- **Choose where a new flow is saved.** After approving a draft in the Create tab, pick *This auto home*, *Your personal flows* (`~/.auto`), *This project*, another configured folder, or *Browse…* for any folder. You see which files go where before anything is written. If auto wouldn't find them from here, it offers to add the folder. On the command line: `auto create "…" --to DIR` and `auto new NAME --to DIR`.
+
+### 0.2.4
+
+- **Running from `auto ui` just works.** The Run dialog checks that a run can start before leaving the UI. If something is missing, it says so in the dialog with the key that fixes it (*mark a target, or press . to use this folder*; a variable: ctrl+v), instead of leaving the UI to fail. You can pick **this folder** as the target. A **Run** button is reachable with Tab and Enter (ctrl+r still works). After a run, one key takes you back: *enter: back to auto ui · q: quit*.
+- **Notes in the UI.** Add a note to any run (ctrl+n in the Run dialog) or to a resume. The note editor wraps, shows every line, takes several lines (alt+enter), and pasting multi-line text no longer submits it halfway.
+- **Chain flows from the UI.** Press `c` on a flow to build a chain: add, remove and reorder links, give a link its own agent, model, check or variables, and see what each link hands to the next as you build. Save it (you see the file before it's written) or run it once. `c` on a saved chain edits it, and keeps whatever the builder doesn't show.
+- **Fixed: `--var` values that only look like paths.** `--var base=origin/main` used to reach the prompt as `<your folder>/origin/main`, and `"path": false` was ignored. Now `"path": true` or `false` decides. Without either, a value is taken for a path only with evidence (`./a`, `~/a`, `out/report.md`, or a folder that exists), and auto says when it guessed.
+- **A run where no agent started isn't offered a resume.** It says "no agent ran: fix the cause above, then run the flow again".
+- **Smaller UI fixes:** the resume dialog is left-aligned and plainly worded, and wrapped lines in the details pane keep their indent.
+
+### 0.2.3
+
+- **Continue a failed run instead of starting over.** `auto resume` now works on flow runs, not only chains. The files that worked are kept (not run or paid for again), and each failed one runs again, told why it failed. Add `--note "…"` to say what to do differently, `--recheck` to accept a fix you made by hand without running an agent, or `--continue` to send each failed file back into its own agent conversation. A failed run ends by printing the command, and `--json` reports carry `run_id` and `resume`. See [Resuming a failed run](docs/guides/resuming.md).
+- **Interrupted runs resume straight away.** Runs record their units and their process, so after Ctrl+C `auto resume` knows which files were done, which were mid-way (and says so to the agent), and which never started. A run whose process is still alive is never resumed under it.
+- **Agents know which commands they may run.** Under `edits`, the prompt lists the flow's `allow_commands`, so a Claude Code, Copilot or Gemini agent doesn't spend its calls on refusals.
+- **Safer advice for refused commands.** The suggestion keeps the subcommand (`git -C * log *`, `gh run list *`) and never offers a bare `git *` or `gh *` that would also allow a push. It skips shell keywords such as `for` or `cd`, and points out entries that can change or delete things.
+- **Honest read-only folders.** Claude Code blocks file edits in a read-only folder, but not the commands a flow allows. auto now warns when an allowed command could still change one, and `--dry-run` says *file edits blocked; allowed commands aren't checked*.
+- **In the dashboard:** a failed run shows *Continue this run* with every resume option, and resumed runs link to where they came from. Kept units aren't counted twice. The re-run command now keeps `--dir`, `--read-dir`, `--note` and the arguments after `--`.
+- **In `auto ui`:** when a run fails, the UI offers to continue it (Enter to resume, `n` for a note, `k` to recheck, `c` to continue the conversation), and `R` on the Flows tab brings the offer back. Flow files with errors are listed with the reason instead of disappearing. The details pane shows variables, checks, cost caps, folders and chain links. The Run dialog sets autonomy, a cost cap and tags, asks for a chain's required variables, and keeps your marked files after a dry run.
+- **Fixed:** `--note` on `auto resume` now adds to a chain's note instead of replacing it, and `auto resume -j 1` can lower a run's parallelism.
+
+### 0.2.2
 
 - **Read-only folders.** Give an agent a folder it may read but not change: `"dirs": [{"path": "../data", "read_only": true}]` in a flow or chain, or `--read-dir ../data` for one run. Claude Code and Codex enforce it. Gemini and Copilot can't keep a single folder read-only, so auto tells the agent and warns you. `--dry-run` shows which applies, and `auto resume` keeps it.
 - **Contradictions caught before you pay.** A read-only folder that contains the work folder, a declared output or a target the flow must edit stops the run before any agent starts.
@@ -336,9 +409,6 @@ Agents use auto too. They find flows (`auto list --json`), preview and run them,
 - **`plan` is truly read-only.** In a `--autonomy plan` run, the flow's `allow_commands` are no longer given to the agent, because an allowed script could still change files. auto warns when it leaves them out.
 - **Narrower Copilot permissions.** An allowed `git status*` now becomes Copilot's `shell(git status)` instead of `shell(git)`, so `git push` stays refused. The same applies to `gh`, `npm`, `cargo` and the other tools Copilot matches by subcommand.
 - **A friendlier README,** with three complete examples: a first flow in two minutes, a test-suite migration across 60 files, and a bug-to-fix chain with an approval gate.
-
-<details>
-<summary><b>Earlier releases</b></summary>
 
 ### 0.2.1
 

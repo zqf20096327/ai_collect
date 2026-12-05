@@ -5,7 +5,7 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/itential/itential-mcp)
 [![Coverage](https://img.shields.io/badge/coverage-99%25-brightgreen)](https://github.com/itential/itential-mcp)
-[![MCP Protocol](https://img.shields.io/badge/MCP_Protocol-2025--11--25-blue)](https://modelcontextprotocol.io/specification/2025-11-25)
+[![MCP Protocol](https://img.shields.io/badge/MCP_Protocol-2025--11--25_%26_2026--07--28-blue)](https://modelcontextprotocol.io/specification)
 
 </div>
 
@@ -26,11 +26,13 @@ Build automation workflows, integrate with external systems, manage application 
 ### **Core Capabilities**
 - **79 Automation Tools** (all enabled by default): Comprehensive toolkit across 13 tag categories for all network automation needs
 - **Advanced Tool Selection**: Filter and control available tools using flexible tagging system
-- **Multiple Transport Methods**: stdio and HTTP (Streamable HTTP, recommended) transports with optional TLS encryption; legacy SSE transport is also available but deprecated
+- **Multiple Transport Methods**: stdio and HTTP (Streamable HTTP, recommended) transports with optional TLS encryption
 - **Dynamic Tool Discovery**: Automatically discovers and registers tools without code modifications
 - **Flexible Authentication**: Supports basic auth, OAuth 2.0, JWT, and role-based access for Itential Platform
 - **Comprehensive Configuration**: CLI parameters, environment variables, or configuration files
 - **Role-Based Access**: Tailored tool configurations for Platform Administrators, Network Engineers, and Developers
+- **Operator Confirmation (opt-in)**: when an operator sets `ITENTIAL_MCP_SERVER_ENABLE_ELICITATION=true` (default off), `export_gateway_configuration` asks for operator confirmation (MCP elicitation) before returning exports that contain secrets or user credentials, and `restart_adapter`, `stop_adapter`, `restart_application`, `stop_application` and `delete_inventory` ask before acting, on both the legacy (2025-11-25) and modern (2026-07-28) protocol eras. Clients that do not advertise elicitation, such as Claude Desktop, are refused while it is on; see [troubleshooting](docs/troubleshooting.md#gateway-export-refused-client-does-not-support-elicitation) and the [configuration reference](docs/mcp.conf.example).
+- **OpenTelemetry Tracing (opt-in)**: install `itential-mcp[otel]` and set `ITENTIAL_MCP_TELEMETRY_ENABLED=true` (default off) to export FastMCP's native MCP spans to an OTLP collector so you can log tool usage; see [observability](docs/observability.md).
 
 ### **Network Automation & Device Management**
 - **Device Configuration**: Apply configurations, backup device settings, and retrieve current configurations
@@ -204,12 +206,6 @@ Start with HTTP transport (Streamable HTTP, recommended for web integration):
 itential-mcp run --transport http --host 0.0.0.0 --port 8000
 ```
 
-Start with SSE transport (deprecated - legacy HTTP+SSE, prefer http):
-
-```bash
-itential-mcp run --transport sse --host 0.0.0.0 --port 8000
-```
-
 ### General Options
 
 Global options can be specified before or after the command name.
@@ -229,13 +225,16 @@ itential-mcp run --config config.conf
 
  | Option           | Description                                       | Default           |
  |------------------|---------------------------------------------------|-------------------|
- | `--transport`    | Transport protocol (stdio, sse, http; sse is deprecated, prefer http) | stdio             |
+ | `--transport`    | Transport protocol (stdio, http) | stdio             |
  | `--host`         | Host address to listen on                         | 127.0.0.1         |
  | `--port`         | Port to listen on                                 | 8000              |
  | `--path`         | The HTTP path to use                              | /mcp              |
  | `--log-level`    | Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL, NONE) | NONE              |
  | `--include-tags` | Tags to include registered tools                  | none              |
  | `--exclude-tags` | Tags to exclude registered tools                  | experimental,beta |
+ | `--host-origin-protection` | Host/Origin validation for HTTP (auto, true, false) | auto |
+ | `--allowed-hosts` | Extra accepted Host header values (comma separated) | none |
+ | `--allowed-origins` | Accepted Origin header values (comma separated) | none |
 
 ### Platform Configuration
 
@@ -277,9 +276,9 @@ The MCP server reads configuration from environment variables, which means it mu
 - Implement least-privilege access controls
 - Rotate credentials regularly
 - Enable TLS and certificate verification in production
-- Use authentication (JWT, OAuth) for HTTP/SSE transports
+- Use authentication (JWT, OAuth) for the HTTP transport
 
-For production deployments, see our [Security Best Practices](docs/security.md) guide.
+For production deployments, see the [TLS Configuration](docs/tls.md), [JWT Authentication](docs/jwt-authentication.md), [OAuth Authentication](docs/oauth-authentication.md), and [Deployment](docs/deployment.md) guides. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ### Configuration file
 
@@ -387,6 +386,7 @@ The entire list of available tools can be found in the [tools documentation](doc
 - [OAuth Authentication](docs/oauth-authentication.md) - OAuth 2.0 with multiple providers
 - [Configuration Examples](docs/mcp.conf.example) - Complete configuration file reference
 - [Status Endpoints](docs/status-endpoints.md) - Health monitoring for production deployments
+- [Observability](docs/observability.md) - OpenTelemetry tracing of tool usage (opt-in)
 
 ### **Advanced Features**
 - [Tagging System](docs/tags.md) - Advanced tool filtering and selection strategies
@@ -454,7 +454,7 @@ Contributions are welcome! Please read our [Code of Conduct](CODE_OF_CONDUCT.md)
 5. Submit a pull request
 
 Before submitting:
-- Run `make premerge` to ensure tests pass and code style is correct
+- Run `make ci` to ensure tests pass and code style is correct
 - Add documentation for new features
 - Add tests for new functionality
 

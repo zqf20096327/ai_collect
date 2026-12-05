@@ -125,6 +125,7 @@ A finance agent is only as good as the data and tools it can call. This chapter 
 - [fred-mcp-server](https://github.com/stefanoamorelli/fred-mcp-server) - MCP server for FRED (Federal Reserve Economic Data) macro series.
 - [Financial Evidence](https://github.com/beepboop2025/financial-evidence-skills) - Free, read-only MCP server and Python SDK for money-market, bank and BTC liquidity data, with source links, dates and units on every row.
 - [Finance MCP](https://finance-mcp.com) - Hosted MCP server with 13 finance data tools for US stocks, US macro, crypto spot, options, SEC filings and fundamentals, and prediction markets, from OKX, Deribit, SEC EDGAR, FMP, FRED, Polymarket, Tiingo, and Finnhub. Connect over OAuth or an API key. Never charges money; each account gets 1,000 free credits.
+- [fdic-bank-health-financials-mcp](https://github.com/theluckystrike/fdic-bank-health-financials-mcp) - Free, keyless open-source Streamable HTTP MCP server for official US FDIC BankFind financial statements, capital ratios, deposits, and failed bank histories ([docs](https://www.mcpstamp.com/free-servers/fdic-bank-health-financials-mcp/)).
 - [Firecrawl](https://github.com/firecrawl/firecrawl-mcp-server) - Official MCP server for web search, scraping, and crawling, with SEC EDGAR filings and 10-K/10-Q item sections through Firecrawl Alexandria.
 - [Redstone Markets](https://github.com/mihaitv/redstone-mcp) - Public read-only MCP for return and risk analytics on US stocks and ETFs.
 - [Tapetide Indian Stock Market MCP](https://github.com/Tapetide-hq/nse-bse-indian-stock-market-data-mcp) - 🇮🇳 Official MCP server for NSE and BSE stocks: financials, a ratio screener, technicals, FII/DII flows, end-of-day option chains, filings, and point-in-time data for backtests.
@@ -392,6 +393,7 @@ AML/KYC, fraud triage, due diligence, ESG review, and action firewalls that sit 
 - [cre-acquisition-orchestrator](https://github.com/ahacker-1/cre-acquisition-orchestrator) - Agent framework for commercial real estate acquisitions: diligence, underwriting, and financing.
 - [MexCheck](https://github.com/acrogenesis/mexcheck-mcp) - Hosted remote MCP for Mexican KYC/KYB checks against official sources (RFC and SAT 69/69-B lists, CFDI status, CURP via RENAPO, INE). Requires OAuth and is billed per request; the repo has MIT-licensed client configs and docs.
 - [synthetic cfo](https://github.com/syntheticcfo/syntheticcfo) - MCP server and Python client for testing fraud detectors on synthetic SAP ECC, S/4HANA and Oracle ledgers that come with a ground-truth answer key and innocent look-alikes. The client is MIT; the hosted engine is proprietary and needs an API key (free plan available).
+- [Global Database](https://github.com/global-database/mcp-server) - Hosted remote MCP for KYB and counterparty due diligence across 400+ official company registries: officers, shareholders, beneficial owners, group structure and filed financials. Requires OAuth (free account available, paid plans); the repo has MIT-licensed client configs, docs and due-diligence skills.
 
 ### Pitfall Tip
 

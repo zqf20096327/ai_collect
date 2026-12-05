@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-cobol` |
 | Registry | Source |
 | Build | Source build (see README) |
-| Source version | `0.9.0` |
+| Source version | `0.10.0` |
 | Published version | not published |
 | Publication status | source-only |
-| Canonical source tag | [`cobol/v0.9.0`](https://github.com/axisvela/praxo-core/tree/cobol/v0.9.0) |
+| Canonical source tag | [`cobol/v0.10.0`](https://github.com/axisvela/praxo-core/tree/cobol/v0.10.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/cobol/ |
@@ -58,6 +58,7 @@ Runnable examples live under [`language/cobol/examples`](language/cobol/examples
 | [event-sink](language/cobol/examples/event-sink) | This example uses the COBOL Core event contract to multicast lifecycle and tool events and filter the tool-only stream. |
 | [hitl](language/cobol/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/cobol/examples/identity-policy) | This example uses the COBOL Core path policy to allow an in-root action and reject traversal outside the granted root. |
+| [kelivela](language/cobol/examples/kelivela) | Standalone COBOL example: `main.cob` uses the `praxo-kelivela` program and the `kelivela` copybooks with an in-process transport. |
 | [live-model](language/cobol/examples/live-model) | This scaffold wires `praxo-openai` and a `get_time(zone)` tool, but **does not connect to a model out of the box**. The shipped `live-transport` stub returns `PROVIDER_HTTP` without making a request. Setting an endpoint, model, and key does not replace the stub. For a runnable, offline allow/deny check, start with the [deterministic consumer](https://github.com/axisvela/praxo-core/blob/main/language/cobol/examples/consumer/). |
 | [mcp](language/cobol/examples/mcp) | This example uses a caller-owned in-process transport with the COBOL MCP client. It covers initialize, `tools/list`, and `tools/call` without a server process. |
 | [provider-fallback](language/cobol/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

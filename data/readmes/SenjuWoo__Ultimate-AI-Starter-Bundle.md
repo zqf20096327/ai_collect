@@ -1,5 +1,5 @@
-<!-- Ultimate AI Starter Bundle v8.54.9 -->
-# Ultimate AI Starter Bundle v8.54.9
+<!-- Ultimate AI Starter Bundle v8.56.0 -->
+# Ultimate AI Starter Bundle v8.56.0
 
 <div align="center">
 
@@ -63,7 +63,7 @@ same skills and instructions in its own format; apps you do not have are skipped
 
 | | |
 |---|---|
-| **81 general skills per AI** | planning, review, debugging, modding routes, publishing, research — loaded only when a task needs them |
+| **82 general skills per AI** | planning, review, debugging, modding routes, publishing, research — loaded only when a task needs them |
 | **Base MCPs** | `context7`, `headroom`, `toolbox` everywhere; code-intel in the code profile |
 | **Compilers** | Go, Rust, GCC, .NET, CMake/Ninja, Xmake, MSVC and the Windows SDK |
 | **Verification** | pack gate, installed-state doctor, RTK routing, evidence rules |
@@ -84,7 +84,8 @@ installed runtime as one owner:
 ```
 python TOOLS/companion_registry.py --verify     # NOT_FOUND / DISCOVERED / INSTALLED_UNVERIFIED
 python TOOLS/companion_registry.py --print-doctor skyrim-forge --json   # its doctor as argv + working directory
-python TOOLS/graph_roots.py                     # code-graph projects whose folder has moved
+python TOOLS/graph_roots.py                     # code graphs that moved, fell behind or are missing
+python TOOLS/graph_roots.py --refresh --dry-run # the repair plan; drop --dry-run to repair
 python TOOLS/field_report.py <owner-id> --title "<what failed>"   # record a forge defect in that forge's folder
 ```
 
@@ -219,7 +220,7 @@ Additional canonical payloads without separate tool-catalog entries:
 | AssetForge | [SenjuWoo/AssetForge](https://github.com/SenjuWoo/AssetForge) | Owns 2D/3D asset production, validation and engine export (MIT). Detected by the companion registry; optional providers (Blender, glTF-Transform, comfy-forge) are discovered, never installed by the bundle |
 | Ponytail | off by default through its own `defaultMode`; `python TOOLS/ponytail_mode.py lite|full|ultra|auto|off --apply` | no minimalism imposed on creative work; plugin and `/ponytail` stay available |
 | `mattpocock/skills`, `addyosmani/agent-skills` | curated, namespaced subset installed on request: `python TOOLS/recommended_skills.py install pocock|addy --provider <name> --apply` | no 64 always-on descriptions; MIT, pinned, removable |
-| `awesome-gamedev-agent-skills` | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Optional engine pack (Apache-2.0, pinned `c6ca6c4`, 2026-11-12). Not vendored and never installed by the bundle: the detector reports it, routing picks the engine, and [the review](docs/RECOMMENDED-GAME-DEV-SKILLS.md) covers install, precedence and removal |
+| `awesome-gamedev-agent-skills` | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Optional engine pack (Apache-2.0, pinned `93d39af`, 2026-11-30). Not vendored and never installed by the bundle: the detector reports it, routing picks the engine, and [the review](docs/RECOMMENDED-GAME-DEV-SKILLS.md) covers install, precedence and removal |
 | `skill-creator`, `build-mcp-server`, `build-mcpb`, `build-mcp-app` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Selected cross-provider skills, not the entire marketplace |
 | Hermes native Unity bridge | [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | Existing Coplay editor backend, isolated in `unity`/`creative`; distinct from the IvanMurzak project route |
 

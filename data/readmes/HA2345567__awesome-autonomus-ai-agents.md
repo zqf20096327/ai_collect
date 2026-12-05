@@ -284,6 +284,7 @@ graph TD
 - **[Filesystem MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)** `MIT` — Sandboxed local directory search, file reading, and atomic file replacement with strict root path boundaries.
 - **[Brave Search MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/brave-search)** `MIT` — Real-time web index querying and citation retrieval for grounded research agents.
 - **[Firecrawl MCP Server](https://github.com/firecrawl/firecrawl-mcp-server)** `MIT` `Hosted MCP` — Official Firecrawl MCP server for search, scrape, crawl and Firecrawl Alexandria data tools. Hosted endpoint: `https://mcp.firecrawl.dev/v2/mcp`.
+- **[Kling AI MCP Server](https://github.com/klingai-tech/claude-plugin)** `MIT` `Hosted MCP` — Official Kling AI (Global) remote OAuth 2.1 MCP server and Agent Skills for 1080p video, image, Motion Control, and multi-shot storyboard generation. Hosted endpoint: `https://kling.ai/mcp/plugin`.
 - **[Slack / Discord MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/slack)** `MIT` — Conversational channel integration for dispatching notifications, thread replies, and operational alerts.
 - **[Docker / Kubernetes MCP Server](https://github.com/modelcontextprotocol/servers)** `Apache 2.0` — Cluster state inspection, container lifecycle management, and log telemetry streaming.
 - **[Sequential Thinking & Memory MCP](https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking)** `MIT` — Dynamic chain-of-thought scratchpad and persistent context memory retention for multi-step agent reasoning.
@@ -318,6 +319,8 @@ graph TD
 - **[Kite](https://kite.new)** `Hosted MCP` `Freemium` — Agent-first design canvas: remote MCP server at `https://kite.new/api/mcp` (OAuth) lets Claude, ChatGPT, Cursor and Codex draw real, editable frames, text, components and auto layout in a file your team edits live; copy to Figma or export HTML/React/Tailwind. ([GitHub](https://github.com/kitedotnew/kite-agent-plugins))
 - **[Revenue Scout](https://revenuescout.ai/product/agents)** `Hosted MCP` `Freemium` — Remote Streamable HTTP MCP at `https://revenuescout.ai/api/mcp` for reviewing saved leads, opening source conversations, and preparing reply drafts with scoped access. Users review and post replies from their own accounts.
 - **[Creator Desk Machine Products](https://github.com/creatordeskai-prog/creator-desk-machine-products)** `MIT` `Hosted MCP` `Pay-per-call` `x402` — Remote MCP server at `https://api.creatordeskai.com/mcp` (Streamable HTTP, no auth to connect; Official MCP Registry name `com.creatordeskai/machine-products`) with web and agent-readiness tools: URL inspection, page extraction, broken-link checks, DNS lookup and agent preflight. Paid calls settle per request over x402 (USDC on Base), and some tools are free.
+- **[Eventtia MCP](https://github.com/Eventtia/connect-mcp-server)** `MIT` `Hosted MCP` `Official` — Official remote MCP server at `https://connect-mcp.eventtia.com/mcp` (Streamable HTTP, OAuth 2.1 with dynamic client registration; Official MCP Registry name `com.eventtia/connect`) with 51 tools to manage events, attendees, registrations, agendas, check-ins and payments on the Eventtia event management platform. Requires an Eventtia account; MIT covers the docs repo.
+- **[Keenable MCP](https://github.com/keenableai/keenable-mcp)** `MIT` `Hosted MCP` `Freemium` — Remote MCP server at `https://api.keenable.ai/mcp` (Streamable HTTP, `X-API-Key` from `KEENABLE_API_KEY`): `search_web_pages` returns ranked results from Keenable's own web index and `fetch_page_content` returns pages as clean markdown; 100K free requests a month with a key, and a keyless shared tier for trying it out.
 
 ---
 
@@ -455,6 +458,7 @@ graph TD
 - **[AgonAlpha](https://github.com/AutoResearch-Factory/AgonAlpha)** `MIT` `Alpha Mining` — The first alpha-mining agent system that combines verified artifact search with a fresh-context reviewer that reruns evaluations and can veto candidates. On WorldQuant BRAIN, 17 of 60 submissions reached SPECTACULAR, with Fitness up to 9.50 and Sharpe up to 3.48.
 
 ### 6.5. Customer Experience & Support
+- **[FeedLog](https://feedlog.ai/)** `MIT` `Self-hosted` — AI support agent for SaaS teams that answers questions from help articles, hands off unresolved chats to a shared inbox, and captures feature requests from support conversations.
 - **[Intercom Fin](https://www.intercom.com/fin)** `Commercial` `Auto-Resolution` — AI customer support agent resolving user queries without human intervention across chat and email.
 - **[Zendesk AI Agents](https://www.zendesk.com/service/ai/ai-agents/)** `Commercial` — Customer service agent suite with automated resolution workflows across omnichannel tickets.
 - **[Sierra](https://sierra.ai)** `Commercial` `Brand Supervisor` — Enterprise CX agent platform utilizing supervisor agent patterns to maintain brand alignment and safe execution.
@@ -711,19 +715,4 @@ graph TD
 ### 10.2. Metering & Billing
 - **[Stripe Agent Billing](https://stripe.com/agents)** `Commercial` `Micro-Billing` — API infrastructure enabling AI agents to bill for compute usage, manage subscriptions, and process micro-transactions; interoperable with ACP, x402, and MPP.
 - **[Helicone](https://helicone.ai)** `Apache 2.0` `Cost Management` — LLM observability and cost management platform providing usage throttling, API rate-limiting, and cost allocation per agent session.
-- **[Nevermined](https://nevermined.ai)** `Commercial` — Purpose-built billing platform for sub-cent, per-request agent metering built on top of x402-style settlement.
-
-[Back to Top](#nexum--the-agentic-universe)
-
----
-
-## 11. Seminal Research Papers & Literature
-*Foundational academic papers establishing the theoretical and empirical bedrock of autonomous agents.*
-
-| Year | Paper Title | Authors / Institution | Core Breakthrough | Link |
-| :--- | :--- | :--- | :--- | :--- |
-| **2022** | *ReAct: Synergizing Reasoning and Acting in Language Models* | Yao et al. (Princeton & Google Brain) | Interleaved thought and action traces enabling tool use | [arXiv:2210.03629](https://arxiv.org/abs/2210.03629) |
-| **2023** | *Generative Agents: Interactive Simulacra of Human Behavior* | Park et al. (Stanford University) | Multi-agent sandbox with episodic memory and reflection | [arXiv:2304.03442](https://arxiv.org/abs/2304.03442) |
-| **2023** | *Reflexion: Language Agents with Verbal Reinforcement Learning* | Shinn et al. (Northeastern & MIT) | Self-evaluative verbal memory for error self-correction | [arXiv:2303.11366](https://arxiv.org/abs/2303.11366) |
-| **2023** | *Toolformer: Language Models Can Teach Themselves to Use Tools* | Schick et al. (Meta AI Research) | Self-supervised learning of API and tool invocation | [arXiv:2302.04761](https://arxiv.org/abs/2302.04761) |
-| **2024** | *SWE-bench: Can Language Models Resolve Real-World GitHub 
+- **[Nevermined](https://nevermin

@@ -311,7 +311,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is the "lost in the middle" problem in RAG systems?
   - Answer: [The Lost in the Middle Problem in LLMs](https://outcomeschool.com/blog/lost-in-the-middle-problem-in-llms)
 - How do you evaluate a RAG system? Explain faithfulness, relevance, and context precision/recall.
-  - Answer: [LLM Evaluation](https://outcomeschool.com/blog/llm-evaluation)
+  - Answer: [LLM Evaluation](https://outcomeschool.com/blog/llm-evaluation) and [How do you evaluate a RAG system?](https://outcomeschool.com/blog/rag-evaluation)
 - Explain Self-RAG. How does the model decide when to retrieve?
   - Answer: [Agentic RAG](https://outcomeschool.com/blog/agentic-rag)
 - What is GraphRAG, and when would you use it over traditional RAG?
@@ -739,7 +739,7 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [LLM Evaluation](https://outcomeschool.com/blog/llm-evaluation)
 - Your new model version scores higher on every benchmark, but users say it got worse. Why does this happen, and how do you find the problem?
 - How do you evaluate a RAG system end-to-end?
-  - Answer: [LLM Evaluation](https://outcomeschool.com/blog/llm-evaluation)
+  - Answer: [LLM Evaluation](https://outcomeschool.com/blog/llm-evaluation) and [How do you evaluate a RAG system?](https://outcomeschool.com/blog/rag-evaluation)
 - How do you evaluate the quality of AI agents?
   - Answer: [AI Agent Evaluation](https://outcomeschool.com/blog/ai-agent-evaluation)
 - How would you evaluate an autonomous coding agent? Why can SWE-bench pass rates be misleading?
@@ -841,6 +841,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
 - What is text-to-speech (TTS), and what models are used for it?
   - Answer: [How does a TTS model start speaking before the full sentence arrives?](https://outcomeschool.com/blog/streaming-tts)
 - How does speech-to-text (Whisper) work?
+- How do you make a Transformer-based ASR model work in streaming mode?
+  - Answer: [How does chunked attention make a speech encoder stream?](https://outcomeschool.com/blog/chunked-attention-in-speech-encoders)
 - Budget the end-to-end latency for a real-time voice agent (VAD, ASR, LLM, TTS, network). Where does the time go?
   - Answer: [Design a Real-Time Voice AI Agent](https://outcomeschool.com/blog/design-a-real-time-voice-ai-agent), [How do you build a latency budget for a voice AI agent?](https://outcomeschool.com/blog/voice-agent-latency-budget), [How does the voice-to-voice latency of a voice agent get measured?](https://outcomeschool.com/blog/voice-to-voice-latency) and [Why does the time-to-first-audio matter more than total response time?](https://outcomeschool.com/blog/time-to-first-audio)
 - What is turn-taking in a voice AI agent, and how does it detect when the user has finished speaking?

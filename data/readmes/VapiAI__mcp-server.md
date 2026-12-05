@@ -180,8 +180,10 @@ include secrets or private customer data in docs questions.
 #### Phone Numbers
 | Tool | Description |
 |------|-------------|
-| `list_phone_numbers` | List phone numbers in pages of up to 10 |
+| `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 |
 | `get_phone_number` | Get phone number details |
+| [`create_phone_number`](src/tools/README.md#create_phone_number) | Provision a free Vapi-managed US number for inbound calls to a saved assistant |
+| [`update_phone_number`](src/tools/README.md#update_phone_number) | Route an existing number's inbound calls to a saved assistant |
 
 #### Tools (Function Calling)
 | Tool | Description |
@@ -234,7 +236,7 @@ public content. GitHub's unauthenticated API rate limits apply.
 | `get_simulation_run` | Get run status and item summaries |
 | `get_simulation_run_item` | Get a full item including transcript and results |
 
-The catalog contains 29 tools. Simulation lists default to 50 results.
+The catalog contains 31 tools. Simulation lists default to 50 results.
 `get_simulation_run` returns the first 100 item summaries, with API pagination
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for
@@ -322,9 +324,29 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
+To exercise phone routing, set `VAPI_STAGING_TOKEN` to a staging API token,
+`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number routed only to a
+saved squad, and `VAPI_STAGING_ASSISTANT_ID` to a saved assistant in the same org.
+The test uses `staging-api.vapi.ai`, verifies the assistant route and that the
+squad and workflow routes are clear, then restores and verifies the original squad.
+
+```bash
+RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating -- -t 'routes a staging phone number'
+```
+
+To test provisioning, set `VAPI_STAGING_TOKEN` to a private staging API token,
+`VAPI_STAGING_ASSISTANT_ID` to a saved assistant in that org, and
+`VAPI_STAGING_PHONE_NUMBER_AREA_CODE` to a three-digit US area code. The test
+uses `staging-api.vapi.ai`, verifies the number and its route through MCP, and
+releases the number after the test.
+
+```bash
+RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating -- -t 'provisions and reads back a staging Vapi phone number'
+```
+
 #### Input validation from OpenAPI
 
-All 21 parameterized MCP tools use imported OpenAPI constraints through
+The 23 tools with imported OpenAPI constraints use them through
 Zod's experimental `z.fromJSONSchema()`, pinned to Zod 4.6.7. This covers
 assistant names/LLMs/voices/transcribers, call schedules and customer numbers,
 lookup/update IDs, function parameters, transfer destinations, HTTP methods,

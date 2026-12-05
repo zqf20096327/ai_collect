@@ -281,8 +281,9 @@ when saved, so a saved search can always be run.
 ## Safe retries
 
 When a response is lost, an agent cannot tell whether its mutation happened. Give
-the command an idempotency key and retry freely: the board runs it once and answers
-every repeat with the original result.
+the command an idempotency key: the board runs it once and answers every repeat
+with the stored result. A claim replay omits its token. If you still own the
+live lease, recover the token with a direct `issue_get` for the claimed issue.
 
 | Interface | How to supply the key |
 | --- | --- |
@@ -463,8 +464,8 @@ lint, test, SDK, and browser checks.
 
 ## Debian package
 
-Build an amd64 `.deb` from a Git checkout on Debian 13 or Ubuntu 24.04. Install
-`build-essential`, `binutils`, `pkg-config`, `cmake`, `libssl-dev`, `dpkg`,
+Build a native amd64 or arm64 `.deb` from a Git checkout on Debian 13 or Ubuntu
+24.04. Install `build-essential`, `binutils`, `pkg-config`, `cmake`, `libssl-dev`, `dpkg`,
 `python3` (3.11 or newer), and Rust 1.100.0 via `rustup`.
 
 ```sh
@@ -475,8 +476,10 @@ The package installs `soulsteads-workboard` under `/usr/bin` and preserves the r
 license and dependency notices. Install it with `sudo apt install ./dist/debian/*.deb`
 from the checkout. Installation does not create or start a service. A build
 reflects the build host’s library ABI; use one of the stated distributions for
-portable artifacts. The release workflow also builds a downloadable test `.deb`
-on pull requests or manual runs, without attaching it to a GitHub Release.
+portable artifacts. Published releases include `.deb` packages and Linux archives
+for amd64 (x86-64) and arm64 (64-bit ARM), with one `SHA256SUMS` file. Pull requests
+and manual runs provide both `.deb` files as CI artifacts without publishing a
+release. Choose the package that matches `dpkg --print-architecture`.
 
 ## License
 

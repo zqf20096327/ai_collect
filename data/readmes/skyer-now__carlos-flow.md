@@ -1,7 +1,7 @@
 # Carlos 工作流 (Carlos-Flow)
 
 [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/skyer-now/carlos-flow)
-[![Version](https://img.shields.io/badge/version-3.5.0-blue)](https://www.npmjs.com/package/carlos-flow)
+[![Version](https://img.shields.io/badge/version-3.6.1-blue)](https://www.npmjs.com/package/carlos-flow)
 [![Glama](https://glama.ai/mcp/servers/skyer-now/carlos-flow/badge)](https://glama.ai/mcp/servers/skyer-now/carlos-flow)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -26,16 +26,33 @@
 
 ---
 
-## 🌟 核心特性与亮点 (v3.5.0)
+## 🌟 核心特性与亮点 (v3.6.1)
+
+### v3.6.1 更新说明
+
+> 本节描述 3.6.1 源码变更；没有线上对照，渠道发布与安装状态以实际回执为准。完整候选正文见 [RELEASE_NOTES.md](./RELEASE_NOTES.md)，接口契约增量见 [docs/TOOL_CONTRACTS.md](./docs/TOOL_CONTRACTS.md) 顶部。
+
+* **触发识别真实接入线性意图模型**（`src/trigger.js` + `src/judge/text-features.js`）：v3.6.0 里这个模型只有钩子脚本和评测在用，没有进入触发主链路，当时的评测指标测的是线上不生效的模型。候选版的 `flow_trigger_check` / `TriggerEngine.processUserMessage` 真实调用它：
+  * **双车道兼容，不是替换**：旧的关键词 / 上下文 / 意图 / 情绪公式完整保留，最终取旧分与模型分较大者；另有「非代码形态 / 进度询问」抑制车道。
+  * **非代码需求不开卡**：视频、图片、话术、外呼、设计方案，以及“撰写使用说明文档 / 写操作手册”这类明确的文档体裁，在没有强代码实体（文件后缀、bug、函数、接口、git…）也没有显式门禁词时静默；带代码的混合请求（如“修改 src/a.js 并更新文档”）照常触发。“流程”“优化”等宽泛词已降权。
+  * **单句低信息量请求只建议、不开卡**：如“重构一下支付模块”只落到 review（建议手动启动门禁），有第二条证据（代码实体、路径、第二个动词、祈使口吻）才触发。这是刻意折中，**不是“单动词即刻精准触发”**。
+  * **短确认只认真实上下文**：“继续 / 就这么干 / 选 A”只有 `recentMessages` 里确有方案语境才可能触发；无上下文不开卡，也不会被当作“明确新任务”（不能据此换卡）。宿主工具目前没有 proposal 字段，**不保证所有宿主都能提供可用的多轮上下文**。
+  * **`intentModel.mode`（`enforce` / `shadow` / `off`）只是这条新评分车道的参与模式**，与 `gate.mode`（pro / guide）、`judge.json` 里各特征的 `off|shadow|enforce` 无关，不会切换你现有的向导 / 影子设置，也不改门禁强度。`triggerThreshold` 只影响旧分数车道，调严模型车道要调 `intentModel.triggerProb`。
+* **离线评测证据**（生产入口 `processUserMessage`，每个样本独立会话）：单轮 **778** 条，TP 288 / FP 0 / TN 473 / FN 17，精确率 100%、召回率 94.43%；多轮 **160** 组（只传 `recentMessages`）135/135 召回、0 误触；无上下文 / 无方案语境的短确认 **90** 种组合 0 误开卡。
+  * **请按这个口径理解**：真实日志样本只有 **3 条负例 + 1 条正例**；其余大量是程序化模板，且调规则时看过失败集，存在过拟合；**没有线上对照**；17 条漏报都是单句低信息量请求；**不提供任何“整体提速”保证**。
+* **负对照 / 快照与换卡边界**：快照 manifest、负对照改动后态记录与恢复日志都绑定 `state.card_ts`；`unknown` 会话、无有效任务卡、无该卡快照一律拒绝；缺卡号的旧记录不会被恢复，只保留作诊断；快照只覆盖卡片 scope + new_files 的授权文件，**不是全层沙箱**。已完成的卡只有「权威完成（PASS 由 auditor 落下、已派发、无未决审计）」且本条是带具体新对象的明确新需求才可能换卡；“继续”、泛词流程指令、进度询问、报错重试都不换卡；候选归档不等于已换卡，写入失败或无法确认时旧卡保留。
+* **`src/worktree.js` 现状**：`resolveTaskWorkdir` / `markTaskRunning` / `clearTaskRunning` 已有 gate / verify / infra / dispatch 的生产引用；工作区的创建与移除是显式、独立的生命周期，**不做自动回收**；通用代码不等于 macOS / Linux 已验证。
+* **v3.6.0 表述更正**：旧说明里“单动词改动需求即刻精准触发”“短指令无损继承前序方案风险（含全部宿主多轮无损）”以及当时的 650 条评测指标，不再作为承诺或发布指标。
 
 ### 0. 智能判定：该审核时审核，不该审核时不打扰 (v3.5.0)
 * **要解决的问题**：以前要么靠用户手敲「门禁」，要么把所有改动一律拦住——前者漏审，后者拖慢日常开发。v3.5.0 新增判定核心（`src/judge/`，纯函数 + 本地账本，不用大模型），按**这次交互的真实风险**决定审不审：
-  * **写前减速带**（对非受管 agent，如 OpenCode 的 build）：写凭证类文件、执行破坏性或对外发布命令（`git push`、`npm publish`、递归删除等）时，**拦一次**并要求先向用户确认；确认后原样重试即放行（同一目标 10 分钟内只提示一次，不是硬拒绝）。临时目录、文档、读取类工具不打扰；改动规模明显升级且没有任务卡的情形默认只记录（`shadow`），待实测校准后再开。
+  * **写前减速带（硬性确认门禁）**（对非受管 agent，如 OpenCode 的 build）：写凭证类文件、执行破坏性或对外发布命令（`git push`、`npm publish`、递归删除等）时拦下该次调用，错误信息里附一个**随机确认码**（绑定会话 + 操作目标 + 有效期，默认 10 分钟）。**只有用户本人在对话里回复「确认 <确认码>」**（经 OpenCode 的 prompt 钩子转交）才算确认，之后原样重试**仅放行原操作一次**；未确认前重试仍被拦截，Agent 经工具调用自报确认文本无效，换会话、过期、旧码也都无效。临时目录、文档、读取类工具不打扰；改动规模明显升级且没有任务卡的情形默认只记录（`shadow`），待实测校准后再开。
   * **回合末检查点**（确定性、无大模型、秒级）：只报**本轮新引入**的问题——语法错误（对比改动前快照，原来就坏的不算）、你在 `judge.json` 里为项目配置的验证命令、超出当前任务卡 scope 的改动、凭证文件被改。通过则**完全静默**，有问题才反馈：OpenCode 里作为系统消息交给模型当场修复；Cindy 里追加到回复末尾（默认只记录，见下）。
   * **情绪姿态**：质问式追问、「刚才的结果对不对」这类明确审核请求、对「让我自己测试」的抱怨，会把本会话姿态收紧若干轮（阈值更低、上一轮未审文件一并检查）；表达不清的抱怨（「讲清楚」）不会被误当成要审代码。**只会收紧，永远不会放宽。**
   * **漏审兜底**：账本有缺口（解析不到写入目标、沙箱里直接写文件）时按「需要审」处理而不是放过；回合末检查失败且注入次数用尽时，记为未解决，下一条用户消息时提醒一次；判定核心自己出错只记降级事件并放行，不阻塞你。
   * **总开关**：`CARLOS_JUDGE=off|shadow` 或 `~/.carlos-flow/judge.json`（`features.preWrite / scale / checkpoint / emotion / exitRewrite` 各自 `off|shadow|enforce`，`projects` 里配 `verifyCmd`）。配置缺失、损坏或写错一律退回默认，不会因此放宽。
-* **各平台接入与边界**：OpenCode 桌面端用新增的 `plugins/carlos-flow-judge.js`（在 2.4.2 上做过隔离实机回归：减速带拦一次→重试放行→语法错误注入→模型修复→再检查通过）；Cindy 用 `tool-execution` 旁听记账 + `will-assistant-message` 出口钩子，**旁听发生在工具执行之后，不能拦截**；出口钩子改写用户可见回复，默认只记录，需在 `judge.json` 把 `exitRewrite` 设为 `enforce` 才会追加到回复末尾。Cindy 事件没有工作目录，相对路径无法解析、该情形记账本缺口。Codex 引擎不承诺硬门禁；Orca 协同会话不被 Cindy 的消息钩子询问（宿主设计）。
+  * **确认来源只认宿主**：开启绕过 / 免检、敏感路径、新文件与追加范围的确认，只认宿主可验证的用户输入（真实用户消息钩子、确认卡片点击）；Agent 在工具参数里自报的绕过词、`confirmed=true`、`userMessages` 一律不放宽。直连 MCP 模式没有可验证入口，需用户启动时显式设置 `CARLOS_FLOW_TRUST_AGENT_CONFIRM=1` 才沿用旧的自述确认。
+* **各平台接入与边界**：OpenCode 桌面端用新增的 `plugins/carlos-flow-judge.js`（在 2.4.2 上做过隔离实机回归：减速带拦截→用户回复确认码→原操作放行一次→语法错误注入→模型修复→再检查通过）；Cindy 用 `tool-execution` 旁听记账 + `will-assistant-message` 出口钩子，**旁听发生在工具执行之后，不能拦截**；出口钩子改写用户可见回复，默认只记录，需在 `judge.json` 把 `exitRewrite` 设为 `enforce` 才会追加到回复末尾。Cindy 事件没有工作目录，相对路径无法解析、该情形记账本缺口。Codex 引擎不承诺硬门禁；Orca 协同会话不被 Cindy 的消息钩子询问（宿主设计）。
 * **审计事件自动带宿主平台标识**：取 MCP 握手的 `clientInfo.name`（可用 `CARLOS_PLATFORM` 覆盖），便于按平台对账。
 * **工具面**：新增 `flow_judge`（经 `carlos_verify` 的 `judge` 动作到达，通常由宿主钩子自动调用），底层操作 27 个。
 

@@ -51,7 +51,7 @@
 
 
 
-<p align = "right"><b><i>Last updated</i></b>: <!-- LAST_UPDATED -->Dec 02, 2026<!-- END_LAST_UPDATED --></p>
+<p align = "right"><b><i>Last updated</i></b>: <!-- LAST_UPDATED -->Dec 04, 2026<!-- END_LAST_UPDATED --></p>
 
 
 | ![space-1.jpg](https://github.com/Tanu-N-Prabhu/Python/blob/master/Img/logo.jpg) | 
@@ -787,11 +787,11 @@ A curated selection of tutorials, insights, and guides on programming, software 
 
 ## 🔥 Trending Tech Topics (Auto-updated daily)
 <!-- START_TRENDING -->
-- [is-kit Reached 200 Stars ⭐🎉 It's No Longer Just My Project!](https://dev.to/necoz/is-kit-reached-200-stars-its-no-longer-just-my-project-4l5f)
-- [Cloud SQL disaster recovery across regions: one approval, a fence, and what eight failovers taught us](https://dev.to/gde/cloud-sql-disaster-recovery-across-regions-one-approval-a-fence-and-what-eight-failovers-taught-222f)
-- [The TorchTPU Book: A Free Guide to PyTorch on Cloud TPU, With Numbers You Can Check](https://dev.to/gde/the-torchtpu-book-a-free-guide-to-pytorch-on-cloud-tpu-with-numbers-you-can-check-28cj)
-- [I Provisioned My Keycloak Infrastructure With Terraform. Here’s What I’d Automate](https://dev.to/hadil/i-provisioned-my-keycloak-infrastructure-with-terraform-heres-what-id-automate-57oa)
-- [Gemma 4 as an Agent on an 8 GB GPU: E2B, E4B or 12B?](https://dev.to/gde/gemma-4-as-an-agent-on-an-8-gb-gpu-e2b-e4b-or-12b-4l8)
+- [How I Turned Gemini Neon Into a Full Video Production Pipeline](https://dev.to/googleai/how-i-turned-gemini-neon-into-a-full-video-production-pipeline-2k85)
+- [Your 400 Bookmarked Articles Are Not a Knowledge Base](https://dev.to/necoz/your-400-bookmarked-articles-are-not-a-knowledge-base-3fna)
+- [Do Better WebMCP Descriptions Improve Tool Selection? Build a Controlled Evaluation](https://dev.to/gde/do-better-webmcp-descriptions-improve-tool-selection-build-a-controlled-evaluation-10ai)
+- [Catbot Skin Update and Performance Optimization 🪞](https://dev.to/annavi11arrea1/catbot-skin-update-and-performance-optimization-1n5g)
+- [A Little Appreciation for the Brains Behind Brain Buffering 🧠](https://dev.to/_yourbrainbuffer_/a-little-appreciation-for-the-brains-behind-brain-buffering-16oj)
 <!-- END_TRENDING -->
 
 ---

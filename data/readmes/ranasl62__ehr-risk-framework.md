@@ -1,8 +1,8 @@
 # EHR Risk Framework
 
-[![CI](https://github.com/ranasl62/ehr-chronic-disease-risk-prediction/actions/workflows/ci.yml/badge.svg)](https://github.com/ranasl62/ehr-chronic-disease-risk-prediction/actions/workflows/ci.yml)
+[![CI](https://github.com/ranasl62/ehr-risk-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/ranasl62/ehr-risk-framework/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.1-informational.svg)](CHANGELOG.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21448693.svg)](https://doi.org/10.5281/zenodo.21448693)
 [![Docs](https://img.shields.io/badge/docs-ehr.larucare.com-2a6b5a)](https://ehr.larucare.com/)
 [![Live demo](https://img.shields.io/badge/demo-ehr--risk--framework.larucare.com-2a6b5a)](https://ehr-risk-framework.larucare.com/)
@@ -34,6 +34,7 @@ Ad-hoc notebooks often skip index-time integrity, calibration, and reproducible 
 | Architecture | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
 | Research workflow | [`docs/RESEARCH_WORKFLOW.md`](docs/RESEARCH_WORKFLOW.md) · [`docs/GAP_CLOSURES.md`](docs/GAP_CLOSURES.md) |
 | Install | [`INSTALLATION.md`](INSTALLATION.md) |
+| PhysioNet deposit | [`PHYSIONET.md`](PHYSIONET.md) · build: `scripts/build_physionet_package.sh` |
 | Data | [`DATA_GUIDE.md`](DATA_GUIDE.md) · teaching fixtures in `data/demo/` |
 | Why / limits | [`WHY_THIS_FRAMEWORK.md`](WHY_THIS_FRAMEWORK.md) · [`LIMITATIONS.md`](LIMITATIONS.md) |
 | SEO checklist | [`docs/SEO_PLAYBOOK.md`](docs/SEO_PLAYBOOK.md) |
@@ -45,13 +46,28 @@ Prefer this workbench when you need shared tasks, leakage audits, and calibratio
 
 ---
 
+## 5-minute trust demo (hero path)
+
+```bash
+git clone https://github.com/ranasl62/ehr-risk-framework.git
+cd ehr-risk-framework
+pip install -e .
+PYTHONPATH=. python -m training.train --format longitudinal --data data/raw/ehr_data.csv --model logreg --split-by-patient
+PYTHONPATH=. python scripts/leakage_audit.py --artifact model.pkl
+PYTHONPATH=. python -m openhealth.cli resilience --artifact model.pkl --out reports/resilience_report.json
+# Optional fairness (Fairlearn if installed): POST /v1/jobs/fairness or scripts/fairness_report.py
+```
+
+Teaching leaky contrast: `tasks/teaching_leaky_contrast.yaml` + `data/demo/`.  
+Security notes for demos: [`SECURITY.md`](SECURITY.md) · threat model: [`docs/threat_model.md`](docs/threat_model.md).
+
 ## 5-minute start — Docker (recommended)
 
 ### Build from source
 
 ```bash
-git clone https://github.com/ranasl62/ehr-chronic-disease-risk-prediction.git
-cd ehr-chronic-disease-risk-prediction
+git clone https://github.com/ranasl62/ehr-risk-framework.git
+cd ehr-risk-framework
 docker compose up --build
 # detached: make researcher-up-d
 # stop:     docker compose down   # or: make researcher-down
@@ -69,8 +85,8 @@ docker pull ranasl62/ehr-risk-web:latest
 Then clone and run Compose (bind-mounts still need the repo tree):
 
 ```bash
-git clone https://github.com/ranasl62/ehr-chronic-disease-risk-prediction.git
-cd ehr-chronic-disease-risk-prediction
+git clone https://github.com/ranasl62/ehr-risk-framework.git
+cd ehr-risk-framework
 docker compose -f docker-compose.yml -f docker-compose.publish.yml pull
 docker compose -f docker-compose.yml -f docker-compose.publish.yml up
 # or: make researcher-up-pull
@@ -85,7 +101,7 @@ Docs: [`docs/docker-images/`](docs/docker-images/) · [`docs/quickstart/`](docs/
 
 Override with `IMAGE_API` / `IMAGE_WEB` in `.env` (see [`.env.example`](.env.example)). Still clone the repo — Compose bind-mounts `.` so `data/`, `reports/`, and `model.pkl` persist on the host.
 
-Optional: `cp .env.example .env` (set `API_KEY`, ports). GPU / overrides: `cp docker-compose.override.example.yml docker-compose.override.yml`.
+Optional: `cp .env.example .env` (set `API_KEY` / `API_KEY_READONLY`, ports). GPU / overrides: `cp docker-compose.override.example.yml docker-compose.override.yml`.
 
 | Service | URL | Local build | Published |
 |---------|-----|-------------|-----------|
@@ -97,7 +113,7 @@ Optional: `cp .env.example .env` (set `API_KEY`, ports). GPU / overrides: `cp do
 | **Live API** | [ehr-api.larucare.com](https://ehr-api.larucare.com/) | — | — |
 
 **First loop:** Datasets (bundled teaching demos + health) → Train → Results / Analytics → Predict.  
-Full research sequence (wizard, trust pack, leakage, external validate, analysis pack, ROC/PR/calibration curves, ZIP/methods, Analytics PNG export/print, Predict session JSON): [`docs/RESEARCH_WORKFLOW.md`](docs/RESEARCH_WORKFLOW.md).
+Full research sequence (wizard, trust pack, leakage, external/multi-site validate, drift, registry, analysis pack, ROC/PR/calibration curves, ZIP/methods, cohort scoring): [`docs/RESEARCH_WORKFLOW.md`](docs/RESEARCH_WORKFLOW.md). Real-use gap status: [`docs/REAL_USE_GAPS.md`](docs/REAL_USE_GAPS.md).
 Teaching fixtures are `data/demo/ehr_data.csv` (default longitudinal Train path) and `data/demo/sample_ehr.csv`; legacy `data/raw/` references resolve as compatibility fallbacks.
 Demo CSVs only — no PHI. **For research and education only.** Outputs are not clinical recommendations and are not intended for patient care. We are working toward broader general-purpose use in the future.
 
@@ -125,6 +141,8 @@ If you use this project, please email feedback or open a GitHub issue — detail
 
 - Train logistic regression, random forest, or XGBoost on longitudinal or tabular demo data
 - Import BYO CSV (with column mapping), optional SQL / thin OMOP·FHIR adapters
+- Run a reproducible multi-model **benchmark** (`ehr-ai benchmark`) with clinical ML metrics and disk artifacts
+- Point the same pipeline at **real** extracts (`EHR_DATA_MODE=real`) or public tables (`--mode public`) without mixing them up with demo data
 - Run dataset health, multi-model compare, named experiment runs
 - Hide bundled demos, browse dataset rows, or delete selected allowed datasets (idempotent if a selected file is already absent)
 - Export metrics, audits, and figures; call `POST /v1/predict` with schema-aligned features
@@ -177,7 +195,42 @@ cd web && npm install && npm start   # UI :4200 → API :8000
 # optional browser smoke (UI must be up): cd web && npm i -D @playwright/test && npm run e2e:install && npm run e2e
 ```
 
-Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md). Authors: [`AUTHORS.md`](AUTHORS.md).
+### Benchmark (local, reproducible)
+
+Default config uses the bundled **synthetic** paper cohort (or the tiny demo fallback) and labels every artifact as software verification — not clinical performance.
+
+```bash
+make benchmark-light          # logreg smoke → reports/benchmark/light
+make benchmark                # logreg + random forest + XGBoost → reports/benchmark/<run_id>
+# equivalent:
+ehr-ai benchmark --config config/benchmark.yaml
+ehr-ai benchmark --light --models logreg
+```
+
+Leaderboard and plots: `reports/benchmark/<run_id>/leaderboard.csv`, `summary.json`, `plots/`.
+
+### Real and public data
+
+```bash
+# Your extract (fails closed if the file is missing or is a bundled demo)
+ehr-ai ingest --input /path/to/cohort.csv --out data/processed/cohort.csv --format longitudinal
+EHR_DATA_MODE=real EHR_DATA_PATH=data/processed/cohort.csv ehr-ai benchmark --mode real --data data/processed/cohort.csv
+
+# Public research tables (downloaded on demand, cached under data/processed/public/)
+ehr-ai benchmark --mode public --dataset uci_heart
+ehr-ai benchmark --mode public --dataset pima_diabetes
+```
+
+Schema, env vars, and MIMIC: [`DATA_GUIDE.md`](DATA_GUIDE.md) · [`docs/mimic_extract_splits_runbook.md`](docs/mimic_extract_splits_runbook.md).
+
+```bash
+make train                    # demo longitudinal logreg
+make evaluate
+# predict against model.pkl (feature names must match the trained schema)
+ehr-ai predict --json '{"age": 55, "glucose": 130}'
+```
+
+Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md). Conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Authors: [`AUTHORS.md`](AUTHORS.md).
 
 ---
 
@@ -191,7 +244,7 @@ If you use this software in research, teaching, or a methods pipeline, please ci
 @software{ehr_risk_framework_hossain_2026,
   author       = {Hossain, Md Rana},
   title        = {{EHR Risk Framework}: Leakage-Aware, Calibrated, Explainable Open Software},
-  version      = {1.0.0},
+  version      = {1.1.1},
   year         = {2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.21448693},
@@ -200,7 +253,8 @@ If you use this software in research, teaching, or a methods pipeline, please ci
 }
 ```
 
-**DOI:** [https://doi.org/10.5281/zenodo.21448693](https://doi.org/10.5281/zenodo.21448693) · details: [`docs/citing_and_doi.md`](docs/citing_and_doi.md).
+**DOI:** [https://doi.org/10.5281/zenodo.21448693](https://doi.org/10.5281/zenodo.21448693) (concept / parent) · version record [10.5281/zenodo.21499392](https://doi.org/10.5281/zenodo.21499392) · details: [`docs/citing_and_doi.md`](docs/citing_and_doi.md).  
+JOSS short paper (draft): [`joss/paper.md`](joss/paper.md) · venue: [`paper/PUBLISHING.md`](paper/PUBLISHING.md).
 
 ---
 

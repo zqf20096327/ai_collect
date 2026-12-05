@@ -18,7 +18,7 @@
 ### Automate your PokeMeow grind.
 
 [![Version](https://img.shields.io/badge/version-6.2-blue?style=for-the-badge)]()
-[![Python](https://img.shields.io/badge/python-3.10+-yellow?style=for-the-badge&logo=python&logoColor=white)]()
+[![Python](https://img.shields.io/badge/python-3.10-yellow?style=for-the-badge&logo=python&logoColor=white)]()
 [![Source](https://img.shields.io/badge/source-Public-success?style=for-the-badge&logo=github&logoColor=white)]()
 [![YouTube (outdated)](https://img.shields.io/badge/YouTube-outdated-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Xq1AWC1P8i0)
 [![License](https://img.shields.io/badge/license-Educational-green?style=for-the-badge)]()
@@ -147,7 +147,7 @@ This is a **Python source release** &mdash; you run it directly from `.py` files
 ### 1. Requirements
 
 - **Windows 10 / 11** (64-bit) &mdash; the bot uses Windows-only APIs (`winsound`, `msvcrt`, Windows toast)
-- **Python 3.10 or newer** &mdash; download from <https://www.python.org/downloads/>
+- **Python 3.10** &mdash; download from <https://www.python.org/downloads/>
   - During install, **tick "Add Python to PATH"**
 - **Discord account** with a valid token
 - **PokeMeow channel** &mdash; the channel ID where the bot operates

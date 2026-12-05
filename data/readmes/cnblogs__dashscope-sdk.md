@@ -1,5 +1,3 @@
-English | [简体中文](https://github.com/cnblogs/dashscope-sdk/blob/main/README.zh-Hans.md)
-
 # Cnblogs.DashScopeSDK
 
 [![NuGet Version](https://img.shields.io/nuget/v/Cnblogs.DashScope.AI?style=flat&logo=nuget&label=Cnblogs.DashScope.AI)](https://www.nuget.org/packages/Cnblogs.DashScope.AI)
@@ -80,6 +78,7 @@ public class YourService(IDashScopeClient client)
     }
 }
 ```
+
 ### Using `Microsoft.Extensions.AI` Interface
 
 Install NuGet package `Cnblogs.DashScope.AI`
@@ -109,13 +108,14 @@ var chatClient = dashScopeClient.AsChatClient(
 
 #### Telemetry
 
-The chat client, the embedding generator, the text-to-speech client, the speech-to-text client and the image generator describe themselves to the M.E.AI telemetry and logging pipelines with a `ChatClientMetadata` / `EmbeddingGeneratorMetadata` / `TextToSpeechClientMetadata` / `SpeechToTextClientMetadata` / `ImageGeneratorMetadata`: the provider name `dashscope`, the endpoint of the client, the default model and, for embeddings, the default dimensions. They are also returned by `GetService<ChatClientMetadata>()` / `GetService<EmbeddingGeneratorMetadata>()` / `GetService<TextToSpeechClientMetadata>()` / `GetService<SpeechToTextClientMetadata>()` / `GetService<ImageGeneratorMetadata>()`. A pipeline built with `UseOpenTelemetry()` reports them as `gen_ai.provider.name`, `gen_ai.request.model`, `server.address` and `server.port` (plus `gen_ai.embeddings.dimension.count` for embeddings):
+The chat client, the embedding generator, the text-to-speech client, the speech-to-text client, the realtime client and the image generator describe themselves to the M.E.AI telemetry and logging pipelines with a `ChatClientMetadata` / `EmbeddingGeneratorMetadata` / `TextToSpeechClientMetadata` / `SpeechToTextClientMetadata` / `ChatClientMetadata` / `ImageGeneratorMetadata` (the realtime client has no metadata type of its own, its sessions answer `GetService<ChatClientMetadata>()` as well): the provider name `dashscope`, the endpoint of the client, the default model and, for embeddings, the default dimensions. They are also returned by `GetService<ChatClientMetadata>()` / `GetService<EmbeddingGeneratorMetadata>()` / `GetService<TextToSpeechClientMetadata>()` / `GetService<SpeechToTextClientMetadata>()` / `GetService<ImageGeneratorMetadata>()`. A pipeline built with `UseOpenTelemetry()` reports them as `gen_ai.provider.name`, `gen_ai.request.model`, `server.address` and `server.port` (plus `gen_ai.embeddings.dimension.count` for embeddings):
 
 ```csharp
 var chatClient = client.AsChatClient("qwen-plus").AsBuilder().UseOpenTelemetry().Build();
 var generator = client.AsEmbeddingGenerator("text-embedding-v4", 1024).AsBuilder().UseOpenTelemetry().Build();
 var ttsClient = client.AsTextToSpeechClient("cosyvoice-v2").AsBuilder().UseOpenTelemetry().Build();
 var sttClient = client.AsSpeechToTextClient("paraformer-realtime-v2").AsBuilder().UseOpenTelemetry().Build();
+var realtimeClient = client.AsRealtimeClient("qwen3.8-omni-flash-realtime").AsBuilder().UseOpenTelemetry().Build();
 var imageGenerator = client.AsImageGenerator("qwen-image-3.0").AsBuilder().UseOpenTelemetry().Build();
 ```
 
@@ -259,6 +259,53 @@ Console.WriteLine(response.Text);
 - An intermediate result of the service (its text may still be revised) is an update of the kind `TextUpdating` with the text so far, the final result of a sentence one of the kind `TextUpdated` with the text and its start and end time, the message of the service being the `RawRepresentation` of each. They are followed by a `SessionClose` update that carries the usage: the audio duration in seconds in `AdditionalCounts["Duration"]` for the paraformer and fun-asr models, plus the token counts the qwen-audio-3.1 models report. A task the service fails (an unsupported format ...) throws a `DashScopeException`, so does a connection that breaks before the task finished.
 - `GetTextAsync` leaves the intermediate results out and answers one `TextContent` per recognized sentence, the start of the first and the end of the last one as `StartTime` / `EndTime`, and the messages of the task as its `RawRepresentation`.
 - The recorded speech recognition APIs (`qwen3-asr-flash`, the file transcription models) take a file url instead of a stream and are not served by the speech-to-text client, use `GetMultimodalGenerationAsync` / `CreateSpeechTranscriptionTaskAsync` for them.
+
+#### Realtime client
+
+`AsRealtimeClient()` returns an `IRealtimeClient` over the omni realtime websocket API (`CreateOmniRealtimeSocketSessionAsync`), which serves the qwen3.8-omni-flash-realtime, qwen3.5-omni-plus-realtime and qwen3.5-omni-flash-realtime models: a session understands speech, images and text and answers in speech and text, with function calling, remote MCP tools and web search on top (see [Real-Time Multimodal Conversation](#real-time-multimodal-conversation-qwen-omni-realtime) for the protocol). The realtime client of `Microsoft.Extensions.AI` is experimental as well, suppress the `MEAI001` diagnostic to use it:
+
+```csharp
+// UseFunctionInvocation runs the functions the model asks for and writes their results back
+var realtimeClient = dashScopeClient.AsRealtimeClient("qwen3.8-omni-flash-realtime").AsBuilder().UseFunctionInvocation().Build();
+await using var session = await realtimeClient.CreateSessionAsync(
+    new RealtimeSessionOptions
+    {
+        Instructions = "你是个人助理小云，请你准确且友好地解答用户的问题。",
+        Voice = "Tina",
+        Tools = [AIFunctionFactory.Create(GetCurrentTime, "get_current_time")],
+
+        // push-to-talk: the client commits the audio and requests the response
+        VoiceActivityDetection = new VoiceActivityDetectionOptions { Enabled = false }
+    });
+
+// the messages arrive on their own stream: read them from one place while the audio goes out
+var answering = Task.Run(async () =>
+{
+    await foreach (var message in session.GetStreamingResponseAsync())
+    {
+        switch (message)
+        {
+            case OutputTextAudioRealtimeServerMessage audio when audio.Type == RealtimeServerMessageType.OutputAudioDelta:
+                await speaker.WriteAsync(Convert.FromBase64String(audio.Audio!)); // 24kHz 16bit mono pcm
+                break;
+            case ResponseCreatedRealtimeServerMessage done when done.Type == RealtimeServerMessageType.ResponseDone:
+                Console.WriteLine($"{done.Status}, {done.Usage?.TotalTokenCount} tokens");
+                break;
+        }
+    }
+});
+await session.SendAsync(new InputAudioBufferAppendRealtimeClientMessage(new DataContent(chunk, "audio/pcm"))); // 16kHz 16bit mono
+await session.SendAsync(new InputAudioBufferCommitRealtimeClientMessage());
+await session.SendAsync(new CreateResponseRealtimeClientMessage());
+```
+
+- Every session runs over a websocket connection of its own: the connection is established and the `session.created` event awaited before the session is returned, the session ends when it is disposed. `RealtimeSessionOptions.Model` overrides the model passed to `AsRealtimeClient()` for the session to create; the model of a session cannot change afterwards.
+- `CreateSessionAsync(options)` and a `SessionUpdateRealtimeClientMessage` send a `session.update` event and wait for the confirmation: `Options` is the configuration the server applied afterwards, a configuration the server rejects throws a `DashScopeException` and ends the session. `InputAudioFormat` / `OutputAudioFormat` (a media type such as `audio/pcm` or `audio/wav`, plus the sample rate) become the format of the audio configuration, `TranscriptionOptions` turns the input audio transcription on (the model is fixed to `qwen3-asr-flash-realtime`), `MaxOutputTokens` the maximal token count of a response. `VoiceActivityDetection.Enabled` left at `true` is the VAD mode, the server detects the end of the speech and answers on its own; `false` switches to the manual mode (push-to-talk), where the audio is committed with an `InputAudioBufferCommitRealtimeClientMessage` and the response requested with a `CreateResponseRealtimeClientMessage`.
+- `Tools` takes `AIFunction`s, which the client executes - the `UseFunctionInvocation()` pipeline invokes them and writes the results back - and `HostedMcpServerTool`s, remote MCP servers the server executes (answer the `ToolApprovalRequestContent` of a `ConversationItemAdded` message with a `CreateConversationItemRealtimeClientMessage` carrying its `CreateResponse()`, qwen3.8-omni-flash-realtime). The API has no tool choice: `ToolMode` is limited to `ChatToolMode.Auto`, anything else throws a `NotSupportedException`, so does the transcription session kind - use the speech-to-text client for transcription.
+- The settings the options don't expose (the type of the turn detection and its thresholds, the web search, the video input, the sampling parameters ...) go into an `OmniRealtimeSession` returned by `RawRepresentationFactory`. The options that are set replace the members of it, and the instance is never edited in place.
+- A `CreateResponseRealtimeClientMessage` creates its `Items` before it triggers the response; its per-response overrides (instructions, voice, ...) have no counterpart and are ignored. A `CreateConversationItemRealtimeClientMessage` takes text messages, function call results and MCP approval responses, other content throws a `NotSupportedException`: audio goes in through the input audio buffer, video frames with `AppendImageAsync` of the `OmniRealtimeSocketSession` the session hands out by `GetService<OmniRealtimeSocketSession>()`, the client events the abstraction has no message for (`response.cancel` ...) through the `RawRepresentation` of a `RealtimeClientMessage`, as the JSON of the event.
+- Of the server messages: the recognized speech is `InputAudioTranscriptionDelta` / `InputAudioTranscriptionCompleted`, the reply is `OutputAudioTranscriptionDelta` / `OutputTextDelta` with the text and `OutputAudioDelta` with base64 audio in `Audio`, a turn ends with `ResponseDone` carrying the output items and the usage (the video tokens and the web searches in `AdditionalCounts`), an `error` event is `Error`. The function call the model asks for is the `FunctionCallContent` of a `ResponseOutputItemDone` message, an MCP call is reported as `McpCallInProgress` / `McpCallCompleted` / `McpCallFailed`. Every other event (speech started / stopped, argument deltas ...) is `RawContentOnly`, and every message carries its `OmniRealtimeServerEvent` as the `RawRepresentation`.
+- `SendAsync` takes messages from several threads at once; `GetStreamingResponseAsync` is enumerated from one place at a time.
 
 #### Image generator
 
@@ -490,58 +537,174 @@ Available values are `Disabled` (default), `CipInput`, `CipOutput` and `CipInput
 
 Client level configuration also applies to the WebSocket API (e.g. CosyVoice), which only supports enabling inspection for both directions at once, so any enabled direction turns on the `X-DashScope-DataInspection` header for WebSocket connections. The header is not sent by default. For a single WebSocket session, pass the `dataInspection` parameter when creating the session; when it differs from the client level configuration, a temporary connection is created for that session only and disposed afterwards.
 
+## Not Covered by This SDK
+
+The SDK covers the DashScope API of Bailian. The APIs below are not covered: each of them belongs to a protocol or a product with a client library of its own, which takes the base URL of the workspace instead (`cn-beijing` is the region id, the workspace id is described in [Workspace and Region](#workspace-and-region)):
+
+| API | Use instead |
+| --- | --- |
+| [OpenAI compatible Responses API](https://docs.bailian.console.aliyun.com/zh/model-studio/qwen-api-via-openai-responses) | The `OpenAI` library, through `Microsoft.Extensions.AI.OpenAI` |
+| [Anthropic compatible Messages API](https://docs.bailian.console.aliyun.com/zh/model-studio/anthropic-api-messages) | The `Anthropic` library, the official .NET SDK |
+| [OpenAI compatible Agents API (Beta)](https://docs.bailian.console.aliyun.com/zh/model-studio/openai-compatible-agents-api-overview) | The `OpenAI` library has no client for it (2.15.0), the requests go to `https://{workspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1` |
+| [Token Plan API](https://docs.bailian.console.aliyun.com/zh/model-studio/token-plan-api-overview) | The Alibaba Cloud SDK: it authenticates with an AccessKey signed by ACS3-HMAC-SHA256, API keys are not accepted |
+
+### OpenAI compatible Responses API
+
+Install NuGet package `Microsoft.Extensions.AI.OpenAI`, which brings the `OpenAI` library.
+
+```csharp
+// OPENAI001: the Responses client of the OpenAI library is experimental
+#pragma warning disable OPENAI001
+using System.ClientModel;
+using System.ClientModel.Primitives;
+using Microsoft.Extensions.AI;
+using OpenAI;
+
+var workspaceId = "your-workspace-id";
+var options = new OpenAIClientOptions
+{
+    Endpoint = new Uri($"https://{workspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1")
+};
+// without the workspace header the service rejects an API key that is not bound to a business workspace
+options.AddPolicy(new WorkspaceHeaderPolicy(workspaceId), PipelinePosition.PerCall);
+
+IChatClient chatClient = new OpenAIClient(new ApiKeyCredential("your-api-key"), options)
+    .GetResponsesClient()
+    .AsIChatClient("qwen-plus");
+Console.WriteLine((await chatClient.GetResponseAsync("用一句话介绍博客园。")).Text);
+
+sealed class WorkspaceHeaderPolicy(string workspaceId) : PipelinePolicy
+{
+    public override void Process(PipelineMessage message, IReadOnlyList<PipelinePolicy> pipeline, int currentIndex)
+    {
+        message.Request.Headers.Add("X-DashScope-WorkSpace", workspaceId);
+        ProcessNext(message, pipeline, currentIndex);
+    }
+
+    public override ValueTask ProcessAsync(PipelineMessage message, IReadOnlyList<PipelinePolicy> pipeline, int currentIndex)
+    {
+        message.Request.Headers.Add("X-DashScope-WorkSpace", workspaceId);
+        return ProcessNextAsync(message, pipeline, currentIndex);
+    }
+}
+```
+
+### Anthropic compatible Messages API
+
+Install NuGet package `Anthropic`.
+
+```csharp
+using Anthropic;
+using Anthropic.Core;
+using Microsoft.Extensions.AI;
+
+var anthropic = new AnthropicClient(new ClientOptions
+{
+    ApiKey = "your-api-key",
+    BaseUrl = "https://your-workspace-id.cn-beijing.maas.aliyuncs.com/apps/anthropic"
+});
+// the model to call, and the maximum number of tokens it may output
+IChatClient chatClient = anthropic.AsIChatClient("qwen3.7-plus", 1024);
+Console.WriteLine((await chatClient.GetResponseAsync("用一句话介绍博客园。")).Text);
+```
+
 ## Supported APIs
 
-- [Text Generation](#text-generation) - QWen3, DeepSeek, etc. Supports reasoning/tool calling/web search/translation scenarios
-  - [Conversation](#conversation)
-  - [Thinking Models](#thinking-models)
-  - [Web Search](#web-search)
-  - [Tool Calling](#tool-calling)
-  - [Prefix Completion](#prefix-completion)
-  - [Long Context (Qwen-Long)](#long-context-qwen-long)
-  - [Code Interpreter](#code-interpreter)
-  - [PPT Generation (Qwen-doc-turbo)](#ppt-generation-qwen-doc-turbo)
-- [Multimodal](#multimodal) - QWen-VL, QVQ, etc. Supports reasoning/visual understanding/OCR/audio understanding
-  - [Upload file for multimodal usage](#upload-file-for-multimodal-usage)
-  - [PDF understanding](#pdf-understanding) - qwen4-max, qwen3.8-max, qwen3.8-flash etc. read a PDF of a user message (url or bytes)
-  - [Image Recognition/Thinking](#image-recognition/thinking)
-  - [OCR](#ocr)
-    - [Advanced Recognition](#advanced-recognition)
-    - [Key Information Extraction](#key-information-extraction)
-    - [Table Parsing](#table-parsing)
-    - [Document Parsing](#document-parsing)
-    - [Formula Recognition](#formula-recognition)
-    - [Text Recognition](#text-recognition)
-    - [Multilanguage](#multilanguage)
-  - [GUI](#gui)
-  - [Audio Understanding](#audio-understanding)
-  - [Qwen-Omni](#qwen-omni-understanding-and-speech-output) - qwen3.8-omni-flash, qwen3.5-omni, qwen3-omni-flash. Understands audio and video, answers in text or in speech
-- [Text-to-Speech](#text-to-speech) - CosyVoice, Sambert, etc. For TTS applications
-- [Real-Time Speech Recognition](#real-time-speech-recognition) - Paraformer, Qwen-Audio ASR. For streaming ASR applications
-- [Recorded Speech Recognition](#recorded-speech-recognition) - qwen3-asr-flash, Fun-ASR-Flash, Qwen-Audio ASR. For recorded audio files
-- [Image Generation](#image-generation) - qwen-image-2.0-pro, wanx2.1, etc. For text-to-image, image editing, portrait style transfer and image translation
-- [Video Generation](#video-generation) - wan2.7/wan3.0, PixVerse, Kling, Vidu, etc. For text-to-video, image-to-video and video editing
-- [3D Generation (Tripo)](#3d-generation-tripo) - Tripo-H3.1/P1.0 3D generation, Gaussian Splat, mesh post-processing and animation
+- [Model Calls](#model-calls) - Call the Bailian models, grouped by modality as in the Bailian docs
+  - [Text Generation and Visual Understanding](#text-generation-and-visual-understanding) - QWen3, DeepSeek, etc. Supports reasoning/tool calling/web search/translation scenarios
+    - [Image and Video Understanding](#image-and-video-understanding) - QWen-VL, QVQ, etc. Understands images and videos, with reasoning
+      - [Upload file for multimodal usage](#upload-file-for-multimodal-usage)
+        - [Limit Upload Speed](#limit-upload-speed)
+      - [Image recognition/thinking](#image-recognitionthinking)
+    - [Conversation](#conversation)
+      - [Quick Start](#quick-start-1)
+    - [Thinking Models](#thinking-models)
+      - [Streaming Output](#streaming-output)
+      - [Limiting Thinking Length](#limiting-thinking-length)
+    - [Structured Output (JSON Output)](#structured-output-json-output)
+    - [Prefix Completion](#prefix-completion)
+    - [Tool Calling](#tool-calling) - Function calling, web search, code interpreter and PDF understanding
+      - [Function Calling](#function-calling)
+      - [Web Search](#web-search-1)
+      - [Code Interpreter](#code-interpreter)
+      - [PDF understanding](#pdf-understanding) - qwen4-max, qwen3.8-max, qwen3.8-flash etc. read a PDF of a user message (url or bytes)
+      - [Agents (Microsoft Agent Framework)](#agents-microsoft-agent-framework)
+    - [Specialized Models](#specialized-models) - The models built for one task: long context, document mining, OCR and GUI
+      - [Long Context (Qwen-Long)](#long-context-qwen-long)
+      - [PPT Generation (Qwen-doc-turbo)](#ppt-generation-qwen-doc-turbo)
+      - [OCR](#ocr)
+        - [Advanced Recognition](#advanced-recognition)
+        - [Key Information Extraction](#key-information-extraction)
+        - [Table Parsing](#table-parsing)
+        - [Document Parsing](#document-parsing)
+        - [Formula Recognition](#formula-recognition)
+        - [Text Recognition](#text-recognition)
+        - [Multilanguage](#multilanguage)
+      - [GUI](#gui)
+  - [Vision](#vision) - Image, video, 3D and world generation
+    - [Image Generation](#image-generation) - qwen-image-2.0-pro, wanx2.1, etc. For text-to-image, image editing, portrait style transfer and image translation
+      - [Text-to-Image](#text-to-image)
+      - [Image Editing](#image-editing)
+      - [Text-to-Image (Async Task)](#text-to-image-async-task)
+      - [Image Translation](#image-translation)
+        - [Portrait Style Transfer](#portrait-style-transfer)
+        - [Background Generation](#background-generation)
+      - [Portrait (FaceChain)](#portrait-facechain)
+    - [Video Generation](#video-generation) - wan2.7/wan3.0, PixVerse, Kling, Vidu, etc. For text-to-video, image-to-video and video editing
+    - [3D Generation (Tripo)](#3d-generation-tripo) - Tripo-H3.1/P1.0 3D generation, Gaussian Splat, mesh post-processing and animation
+    - [HappyOyster (World Model)](#happyoyster-world-model) - The interactive world model: create and manage worlds, hand out travel tickets, follow the travels and fetch their videos
+  - [Speech](#speech) - Speech recognition, speech synthesis and real-time voice conversation
+    - [Speech Recognition](#speech-recognition) - Real-time and recorded speech recognition, and custom hotword vocabularies
+      - [Real-Time Speech Recognition](#real-time-speech-recognition) - Paraformer, Qwen-Audio ASR. For streaming ASR applications
+        - [Qwen3-ASR-Flash-Realtime](#qwen3-asr-flash-realtime)
+      - [Recorded Speech Recognition](#recorded-speech-recognition) - qwen3-asr-flash, Fun-ASR-Flash, Qwen-Audio ASR. For recorded audio files
+        - [qwen3-asr-flash](#qwen3-asr-flash)
+        - [Fun-ASR-Flash / Qwen-Audio-3.x-ASR-Flash](#fun-asr-flash--qwen-audio-3x-asr-flash)
+        - [Long audio files (file transcription)](#long-audio-files-file-transcription)
+      - [Custom Hotword Vocabularies](#custom-hotword-vocabularies)
+    - [Text-to-Speech](#text-to-speech) - CosyVoice, Sambert, etc. For TTS applications
+      - [Voice Cloning and Designing](#voice-cloning-and-designing)
+    - [Audio Understanding](#audio-understanding)
+    - [Real-Time Voice Conversation (Qwen-Audio-Realtime)](#real-time-voice-conversation-qwen-audio-realtime)
+  - [Embedding and Rerank](#embedding-and-rerank) - Vectorize texts, images and videos, and rerank the documents a vector search recalled
+    - [Text Embeddings](#text-embeddings)
+    - [Multimodal Embedding](#multimodal-embedding) - tongyi-embedding-vision-plus/flash, qwen3-vl-embedding, qwen2.5-vl-embedding, multimodal-embedding-v1. For embedding texts, images and videos into one vector space
+    - [Text Rerank](#text-rerank) - qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, qwen3-vl-rerank. For refining the documents recalled by a vector search
+  - [Omni-Modal](#omni-modal) - Qwen-Omni and Qwen-Livetranslate: understand text, images, audio and video, answer in text or speech, translate live
+    - [Real-Time Multimodal Conversation (Qwen-Omni-Realtime)](#real-time-multimodal-conversation-qwen-omni-realtime)
+      - [Function calling and MCP tools](#function-calling-and-mcp-tools)
+    - [Qwen-Omni (understanding and speech output)](#qwen-omni-understanding-and-speech-output)
+    - [Real-Time Live Translation (Qwen-Livetranslate-Realtime)](#real-time-live-translation-qwen-livetranslate-realtime)
+    - [Non-realtime translation (qwen3-livetranslate-flash)](#non-realtime-translation-qwen3-livetranslate-flash)
+  - [Decision Model (System One)](#decision-model-system-one) - decision-model. For classification, yes/no judgement and scoring with a single forward pass, without generating text
+  - [Omni-Modal Translation (Qwen-MT-Uni)](#omni-modal-translation-qwen-mt-uni) - qwen-mt-uni. For translating texts, documents, images and audio
+- [Model Inference](#model-inference) - Throughput reservation, batch inference and model deployment
+  - [Throughput Reservation](#throughput-reservation) - Buy input and output throughput for a model under its own model code: capacity instances, scaling, renewal, release and the overflow strategy
+  - [Batch](#batch)
+    - [Upload File and Create Batch Job](#upload-file-and-create-batch-job)
+    - [Poll for Completion and Get Results](#poll-for-completion-and-get-results)
+    - [List and Cancel Batches](#list-and-cancel-batches)
+    - [Cleanup](#cleanup)
+  - [Model Deployment](#model-deployment) - Publish a model as an online service: the catalog of deployable models, the model unit, LoRA, preset and dedicated throughput plans, scale, rate limits, stop, start and delete
+- [Model Training](#model-training) - Fine-tune, compress and import models, and manage their checkpoints
+  - [Fine-Tuning](#fine-tuning) - Create and manage fine-tune jobs of the text, image, video and speech models: datasets, hyper parameters, training log, cancel and delete
+  - [Checkpoints](#checkpoints) - The checkpoints of a fine-tune job: list them, export one as a deployable model, read the validation previews of the image and video models
+  - [Model Compression](#model-compression) - Compress a full parameter tuned model by quantization: the templates, the job and its log, cancel and delete
+  - [Model Import](#model-import) - Import a LoRA model stored in OSS, to deploy it like a fine-tuned one
 - [Application Call](#application-call)
-- [Batch](#batch)
-- [Text Embeddings](#text-embeddings)
-- [Multimodal Embedding](#multimodal-embedding) - tongyi-embedding-vision-plus/flash, qwen3-vl-embedding, qwen2.5-vl-embedding, multimodal-embedding-v1. For embedding texts, images and videos into one vector space
-- [Text Rerank](#text-rerank) - qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, qwen3-vl-rerank. For refining the documents recalled by a vector search
-- [Omni-Modal Translation (Qwen-MT-Uni)](#omni-modal-translation-qwen-mt-uni) - qwen-mt-uni. For translating texts, documents, images and audio
-- [Model Deployment](#model-deployment) - Publish a model as an online service: the catalog of deployable models, the model unit, LoRA, preset and dedicated throughput plans, scale, rate limits, stop, start and delete
-- [Throughput Reservation](#throughput-reservation) - Buy input and output throughput for a model under its own model code: capacity instances, scaling, renewal, release and the overflow strategy
-- [Decision Model (System One)](#decision-model-system-one) - decision-model. For classification, yes/no judgement and scoring with a single forward pass, without generating text
-- [Model List](#model-list) - Query the models of Bailian: capabilities, modalities, features, prices and token limits
-- [Checkpoints](#checkpoints) - The checkpoints of a fine-tune job: list them, export one as a deployable model, read the validation previews of the image and video models
-- [Fine-Tuning](#fine-tuning) - Create and manage fine-tune jobs of the text, image, video and speech models: datasets, hyper parameters, training log, cancel and delete
-- [Model Import](#model-import) - Import a LoRA model stored in OSS, to deploy it like a fine-tuned one
+- [Model Management](#model-management) - Query the model list, and configure the rate limits and the permissions
+  - [Model List](#model-list) - Query the models of Bailian: capabilities, modalities, features, prices and token limits
+  - [Model Rate Limits](#model-rate-limits)
+  - [Model Permissions](#model-permissions)
 - [Temporary API Key](#temporary-api-key) - A short-lived key for calling the models from an untrusted environment (browser, mobile app) without exposing the permanent key
-- [Model Compression](#model-compression) - Compress a full parameter tuned model by quantization: the templates, the job and its log, cancel and delete
 - [Async Task Callback (EventBridge)](#async-task-callback-eventbridge) - Receive the `dashscope:System:AsyncTaskFinish` event on an HTTP callback url instead of polling a task
-- [HappyOyster (World Model)](#happyoyster-world-model) - The interactive world model: create and manage worlds, hand out travel tickets, follow the travels and fetch their videos
 
+## Model Calls
 
-## Text Generation
+<!-- Anchors of the headings that were renamed or split when the outline was aligned with the Bailian docs, kept so that existing links keep working -->
+<a id="text-generation"></a>
+
+### Text Generation and Visual Understanding
 
 Use `dashScopeClient.GetTextCompletionAsync` and `dashScopeClient.GetTextCompletionStreamAsync()` to access text generation APIs.
 
@@ -568,9 +731,123 @@ var completion = await client.GetTextCompletionAsync(
 Console.WriteLine(completion.Output.Choices![0].Message.Content)
 ```
 
-### Conversation
+<a id="multimodal"></a>
 
-#### Quick Start
+#### Image and Video Understanding
+
+Use `GetMultimodalGenerationAsync`/`GetMultimodalGenerationStreamAsync`
+[Official Documentation](https://help.aliyun.com/zh/model-studio/multimodal)
+
+##### Upload file for multimodal usage
+
+You can upload file to get an oss link before multimodal usage.
+
+```csharp
+await using var video = File.OpenRead("sample.mp4");
+var ossLink = await client.UploadTemporaryFileAsync("qwen3-vl-plus", video, "sample.mp4");
+Console.WriteLine($"File uploaded: {ossLink}");
+
+var messages = new List<MultimodalMessage>();
+messages.Add(
+    MultimodalMessage.User(
+    [
+        MultimodalMessageContent.VideoContent(ossLink, fps: 2),
+        // MultimodalMessageContent.VideoFrames(links),
+        // MultimodalMessageContent.ImageContent(link)
+        MultimodalMessageContent.TextContent("这段视频的内容是什么？")
+    ]));
+```
+
+The form is posted to the file storage of DashScope, which authenticates it by the fields of the upload grant. The HTTP client that posts it carries no api key, like the one that follows the download links of `DownloadFileAsync`: `DashScopeClient` keeps one for all of its instances, and with ASP.NET Core it is the named client `Cnblogs.DashScope.FileStorage`.
+
+###### Limit Upload Speed
+
+You can limit the upload speed for all file upload APIs (`UploadTemporaryFileAsync`, `OpenAiCompatibleUploadFileAsync`, `UploadFilesAsync`) by setting `MaximumUploadSpeed`. The default value is `-1` (no limit).
+
+Console application:
+
+```csharp
+var client = new DashScopeClient("your-api-key", region: DashScopeRegion.Singapore);
+client.MaximumUploadSpeed = 1024 * 1024; // 1 MB/s
+```
+
+ASP.NET Core application (`appsettings.json`):
+
+```json
+{
+    "DashScope": {
+        "ApiKey": "your-api-key",
+        "MaximumUploadSpeed": 1048576
+    }
+}
+```
+
+##### Image recognition/thinking
+
+```csharp
+var image = await File.ReadAllBytesAsync("Lenna.jpg");
+var response = dashScopeClient.GetMultimodalGenerationStreamAsync(
+    new ModelRequest<MultimodalInput, IMultimodalParameters>()
+    {
+        Model = "qvq-plus",
+        Input = new MultimodalInput()
+        {
+            Messages =
+            [
+                MultimodalMessage.User(
+                [
+                    MultimodalMessageContent.ImageContent(image, "image/jpeg"),
+                    MultimodalMessageContent.TextContent("她是谁？")
+                ])
+            ]
+        },
+        Parameters =
+            new MultimodalParameters
+            {
+                IncrementalOutput = true,
+                // EnableThinking = true,
+                VlHighResolutionImages = false
+            }
+    });
+
+// output
+var reasoning = false;
+await foreach (var modelResponse in response)
+{
+    var choice = modelResponse.Output.Choices.FirstOrDefault();
+    if (choice != null)
+    {
+        if (choice.FinishReason != "null")
+        {
+            break;
+        }
+
+        if (string.IsNullOrEmpty(choice.Message.ReasoningContent) == false)
+        {
+            if (reasoning == false)
+            {
+                reasoning = true;
+                Console.WriteLine("<think>");
+            }
+
+            Console.Write(choice.Message.ReasoningContent);
+            continue;
+        }
+
+        if (reasoning)
+        {
+            reasoning = false;
+            Console.WriteLine("</think>");
+        }
+
+        Console.Write(choice.Message.Content[0].Text);
+    }
+}
+```
+
+#### Conversation
+
+##### Quick Start
 
 The key is maintaining a `TextChatMessage` array as conversation history.
 
@@ -606,7 +883,7 @@ while (true)
 }
 ```
 
-### Thinking Models
+#### Thinking Models
 
 The model's thinking process is stored in a separate `ReasoningContent` property. When saving to conversation history, ignore it and only keep the model's reply `Content`.
 
@@ -646,7 +923,7 @@ while (true)
 }
 ```
 
-#### Streaming Output
+##### Streaming Output
 
 ```cs
 var request = new ModelRequest<TextGenerationInput, ITextGenerationParameters>()
@@ -737,7 +1014,7 @@ while (true)
     }
 }
 
-#### Limiting Thinking Length
+##### Limiting Thinking Length
 
 Use `ThinkingBudget` in `Parameters` to limit the model's thinking length.
 
@@ -811,72 +1088,7 @@ while (true)
 }
 ```
 
-### Web Search
-
-Controlled mainly through `EnableSearch` and `SearchOptions` in `Parameters`.
-
-Example request:
-
-```cs
-var request = new ModelRequest<TextGenerationInput, ITextGenerationParameters>()
-{
-    Model = "qwen-turbo",
-    Input = new TextGenerationInput() { Messages = messages },
-    Parameters = new TextGenerationParameters()
-    {
-        ResultFormat = "message",
-        EnableThinking = true,
-        EnableSearch = true,
-        SearchOptions = new TextGenerationSearchOptions()
-        {
-            SearchStrategy = "max", // max/turbo - controls number of search results
-            EnableCitation = true,  // Add source citations to model reply
-            CitationFormat = "[ref_<number>]", // Citation format
-            EnableSource = true, // Return search source list in SearchInfo
-            ForcedSearch = true, // Force model to search
-            EnableSearchExtension = true, // Enable vertical domain search, results in SearchInfo.Extra
-            PrependSearchResult = true // First packet contains only search results
-        }
-    }
-};
-```
-
-### Tool Calling
-
-Provide available tools to the model via `Tools` in `Parameters`. The model returns messages with `ToolCall` properties to invoke tools.
-
-After receiving the message, the server needs to call the corresponding tools and insert results as `Tool` role messages into the conversation history before making another request. The model will summarize the tool call results.
-
-By default, the model calls tools once per turn. To enable multiple tool calls, enable `ParallelToolCalls` in `Parameters`.
-
-```
-var tools = new List<ToolDefinition>
-{
-    new(
-        ToolTypes.Function,
-        new FunctionDefinition(
-            nameof(GetWeather),
-            "Get current weather",
-            new JsonSchemaBuilder().FromType<WeatherReportParameters>().Build()))
-};
-
-var request = new ModelRequest<TextGenerationInput, ITextGenerationParameters>()
-{
-    Model = "qwen-turbo",
-    Input = new TextGenerationInput() { Messages = messages },
-    Parameters = new TextGenerationParameters()
-    {
-        ResultFormat = "message",
-        EnableThinking = true,
-        IncrementalOutput = true,
-        Tools = tools,
-        ToolChoice = ToolChoice.AutoChoice,
-        ParallelToolCalls = true // Model can call multiple tools at once
-    }
-}
-```
-
-### Structured Output (JSON Output)
+#### Structured Output (JSON Output)
 
 Set `ResponseFormat` (remarks: **not** `ResultFormat`) in `Parameters` to JSON to force JSON output.
 
@@ -927,40 +1139,7 @@ Notes on using `json_schema`:
 - Unlike `json_object`, `json_schema` does not require the prompt to contain the word "json".
 - In the `IChatClient` (Microsoft.Extensions.AI) integration, when `ChatResponseFormat.ForJsonSchema(...)` is used: whitelisted models (qwen3.7/qwen3.8 series) are automatically mapped to `json_schema`; other models fall back to `json_object` (the schema is ignored). Set `AdditionalProperties["useJsonSchema"]` to `true`/`false` to force the mapping (similar to `useVl`), e.g. when a new model supports `json_schema` before the whitelist is updated. `ChatResponseFormat.Json` is always mapped to `json_object`.
 
-### Agents (Microsoft Agent Framework)
-
-The `IChatClient` returned by `AsChatClient()` works with [Microsoft Agent Framework](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-agent-framework-overview) (`Microsoft.Agents.AI` NuGet package). The agent keeps the conversation history itself and passes the agent-level persona via `ChatOptions.Instructions`, which this SDK maps to a leading system message; tool calls are executed by the agent loop automatically.
-
-```csharp
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-
-var chatClient = dashScopeClient.AsChatClient("qwen-plus");
-var agent = new ChatClientAgent(
-    chatClient,
-    instructions: "你是智能助理，可以查询天气和当前时间，回答要简洁。",
-    name: "assistant",
-    tools: [AIFunctionFactory.Create(GetWeather), AIFunctionFactory.Create(GetNow)]);
-
-// The session carries the conversation history across runs.
-var session = await agent.CreateSessionAsync();
-while (true)
-{
-    Console.Write("User > ");
-    var input = Console.ReadLine();
-    if (string.IsNullOrEmpty(input))
-    {
-        return;
-    }
-
-    var response = await agent.RunAsync(input, session);
-    Console.WriteLine($"Assistant > {response.Text}");
-}
-```
-
-See `sample/Cnblogs.DashScope.Sample/MsExtensionsAI/AgentExample.cs` for a runnable sample. If you prefer no extra dependency, `ChatOptions.Instructions` + tool messages (`FunctionCallContent`/`FunctionResultContent`) are enough to build a minimal agent loop by hand, see [Tool Calling](#tool-calling).
-
-### Prefix Completion
+#### Prefix Completion
 
 Place the prefix to complete as an `assistant` message at the end of the `messages` array with `Partial` set to `true`. The model will complete the remaining content based on this prefix.
 
@@ -986,45 +1165,74 @@ new ModelRequest<TextGenerationInput, ITextGenerationParameters>()
 });
 ```
 
-### Long Context (Qwen-Long)
-For Qwen-Long models:
-```csharp
-var file = new FileInfo("test.txt");
-var uploadedFile = await dashScopeClient.OpenAiCompatibleUploadFileAsync(file.OpenRead(), file.Name);
-var history = new List<ChatMessage> { ChatMessage.File(uploadedFile.Id) };
-var completion = await client.client.GetTextCompletionAsync(
-        new ModelRequest<TextGenerationInput, ITextGenerationParameters>()
+#### Tool Calling
+
+##### Function Calling
+
+Provide available tools to the model via `Tools` in `Parameters`. The model returns messages with `ToolCall` properties to invoke tools.
+
+After receiving the message, the server needs to call the corresponding tools and insert results as `Tool` role messages into the conversation history before making another request. The model will summarize the tool call results.
+
+By default, the model calls tools once per turn. To enable multiple tool calls, enable `ParallelToolCalls` in `Parameters`.
+
+```
+var tools = new List<ToolDefinition>
+{
+    new(
+        ToolTypes.Function,
+        new FunctionDefinition(
+            nameof(GetWeather),
+            "Get current weather",
+            new JsonSchemaBuilder().FromType<WeatherReportParameters>().Build()))
+};
+
+var request = new ModelRequest<TextGenerationInput, ITextGenerationParameters>()
+{
+    Model = "qwen-turbo",
+    Input = new TextGenerationInput() { Messages = messages },
+    Parameters = new TextGenerationParameters()
+    {
+        ResultFormat = "message",
+        EnableThinking = true,
+        IncrementalOutput = true,
+        Tools = tools,
+        ToolChoice = ToolChoice.AutoChoice,
+        ParallelToolCalls = true // Model can call multiple tools at once
+    }
+}
+```
+
+##### Web Search
+
+Controlled mainly through `EnableSearch` and `SearchOptions` in `Parameters`.
+
+Example request:
+
+```cs
+var request = new ModelRequest<TextGenerationInput, ITextGenerationParameters>()
+{
+    Model = "qwen-turbo",
+    Input = new TextGenerationInput() { Messages = messages },
+    Parameters = new TextGenerationParameters()
+    {
+        ResultFormat = "message",
+        EnableThinking = true,
+        EnableSearch = true,
+        SearchOptions = new TextGenerationSearchOptions()
         {
-            Model = "qwen-long",
-            Input = new TextGenerationInput() { Messages = history },
-            Parameters = new TextGenerationParameters()
-            {
-                ResultFormat = "message",
-                EnableThinking = false,
-            }
-        });
-Console.WriteLine(completion.Output.Choices[0].Message.Content);
-// Cleanup
-await dashScopeClient.OpenAiCompatibleDeleteFileAsync(uploadedFile.Id);
+            SearchStrategy = "max", // max/turbo - controls number of search results
+            EnableCitation = true,  // Add source citations to model reply
+            CitationFormat = "[ref_<number>]", // Citation format
+            EnableSource = true, // Return search source list in SearchInfo
+            ForcedSearch = true, // Force model to search
+            EnableSearchExtension = true, // Enable vertical domain search, results in SearchInfo.Extra
+            PrependSearchResult = true // First packet contains only search results
+        }
+    }
+};
 ```
 
-With `Microsoft.Extensions.AI`, pass the id of an uploaded file as a `HostedFileContent` and upload it with `AsHostedFileClient()`, see [Hosted files](#hosted-files).
-
-`DownloadFileAsync` downloads the content of a stored file whatever its purpose: the result files of batch jobs come from `GET /compatible-mode/v1/files/{file_id}/content`, which serves no other file, every other file from the download link of its detail. `OpenAiCompatibleGetFileContentAsync` calls that content endpoint alone.
-
-```csharp
-await using var content = await dashScopeClient.DownloadFileAsync(uploadedFile.Id);
-```
-
-`DownloadFromUrlAsync` downloads any resource by the url the service answered, e.g. a generated image. The urls are signed, so the request is made by the HTTP client that carries no api key, the one `DownloadFileAsync` follows the download links with (the named client `Cnblogs.DashScope.FileStorage` with ASP.NET Core). The content comes back as a `DashScopeDownloadStream`, a stream that also tells the media type the response named:
-
-```csharp
-await using var image = await dashScopeClient.DownloadFromUrlAsync(response.Output.Choices[0].Message.Content[0].Image);
-Console.WriteLine(image.MediaType); // image/png
-await image.CopyToAsync(File.Create("image.png"));
-```
-
-### Code Interpreter
+##### Code Interpreter
 
 **This capability is mutually exclusive with Function Call and cannot be used simultaneously.**
 
@@ -1132,9 +1340,125 @@ Usage: in(704)/out(234)/reasoning(142)/plugins(1)/total(938)
 */
 ```
 
+##### PDF understanding
 
+The models qwen4-max, qwen3.8-max, qwen3.8-flash, qwen3.8-27b and kimi-k3.1-pro read a PDF passed in a **user** message of the multimodal API, by a public url or as its bytes: at most 150 MB and 256 pages a file. Every page is parsed and billed (0.02 CNY a page in Beijing), the parsed text and images count as input tokens, and the number of parsed pages comes back in `usage.plugins.pdf_page_parser`.
 
-### PPT Generation (Qwen-doc-turbo)
+```csharp
+// by url
+var messages = new List<MultimodalMessage>
+{
+    MultimodalMessage.User(
+    [
+        MultimodalMessageContent.FileContent("https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260616/qmycjl/1506.02640v5.pdf"),
+        MultimodalMessageContent.TextContent("What is the title of this paper? One short sentence.")
+    ])
+};
+var completion = await client.GetMultimodalGenerationAsync(
+    new ModelRequest<MultimodalInput, IMultimodalParameters>()
+    {
+        Model = "qwen3.8-flash",
+        Input = new MultimodalInput() { Messages = messages }
+    });
+Console.WriteLine(completion.Output.Choices[0].Message.Content[0].Text);
+Console.WriteLine($"Parsed pages: {completion.Usage?.Plugins?.PdfPageParser?.Count}");
+
+// by bytes: sent as a base64 data uri (a third larger than the file) with the name of the document
+var report = await File.ReadAllBytesAsync("report.pdf");
+messages[0] = MultimodalMessage.User(
+[
+    MultimodalMessageContent.FileContent(report, "report.pdf"),
+    MultimodalMessageContent.TextContent("What is the release codename written in the document?")
+]);
+```
+
+`FileContent` takes the `oss://` link of `UploadTemporaryFileAsync` as well, the SDK asks the service to resolve it. A `fileid://` id is no url for it (`file_url must be a valid HTTP or HTTPS URL`) and no other document is read (`Input file must be a valid PDF`): upload those with the purpose `file-extract` and pass the id to qwen-long / qwen-doc-turbo as `TextChatMessage.File`, see [Long Context (Qwen-Long)](#long-context-qwen-long).
+
+With `Microsoft.Extensions.AI` the chat client maps a `DataContent` of the media type `application/pdf` to the bytes form (its `Name` names the document, `document.pdf` when it has none) and a `UriContent` to the url form:
+
+```csharp
+var chatClient = dashScopeClient.AsChatClient("qwen3.8-flash");
+var report = await DataContent.LoadFromAsync("report.pdf");
+var response = await chatClient.GetResponseAsync(
+    new ChatMessage(ChatRole.User, [report, new TextContent("What is the release codename written in the document?")]));
+Console.WriteLine($"{response.Text} (parsed pages: {response.Usage?.AdditionalCounts.GetValueOrDefault("Plugins.PdfPageParser.Count")})");
+```
+
+##### Agents (Microsoft Agent Framework)
+
+The `IChatClient` returned by `AsChatClient()` works with [Microsoft Agent Framework](https://learn.microsoft.com/en-us/dotnet/ai/microsoft-agent-framework-overview) (`Microsoft.Agents.AI` NuGet package). The agent keeps the conversation history itself and passes the agent-level persona via `ChatOptions.Instructions`, which this SDK maps to a leading system message; tool calls are executed by the agent loop automatically.
+
+```csharp
+using Microsoft.Agents.AI;
+using Microsoft.Extensions.AI;
+
+var chatClient = dashScopeClient.AsChatClient("qwen-plus");
+var agent = new ChatClientAgent(
+    chatClient,
+    instructions: "你是智能助理，可以查询天气和当前时间，回答要简洁。",
+    name: "assistant",
+    tools: [AIFunctionFactory.Create(GetWeather), AIFunctionFactory.Create(GetNow)]);
+
+// The session carries the conversation history across runs.
+var session = await agent.CreateSessionAsync();
+while (true)
+{
+    Console.Write("User > ");
+    var input = Console.ReadLine();
+    if (string.IsNullOrEmpty(input))
+    {
+        return;
+    }
+
+    var response = await agent.RunAsync(input, session);
+    Console.WriteLine($"Assistant > {response.Text}");
+}
+```
+
+See `sample/Cnblogs.DashScope.Sample/MsExtensionsAI/AgentExample.cs` for a runnable sample. If you prefer no extra dependency, `ChatOptions.Instructions` + tool messages (`FunctionCallContent`/`FunctionResultContent`) are enough to build a minimal agent loop by hand, see [Function Calling](#function-calling).
+
+#### Specialized Models
+
+##### Long Context (Qwen-Long)
+
+For Qwen-Long models:
+```csharp
+var file = new FileInfo("test.txt");
+var uploadedFile = await dashScopeClient.OpenAiCompatibleUploadFileAsync(file.OpenRead(), file.Name);
+var history = new List<ChatMessage> { ChatMessage.File(uploadedFile.Id) };
+var completion = await client.client.GetTextCompletionAsync(
+        new ModelRequest<TextGenerationInput, ITextGenerationParameters>()
+        {
+            Model = "qwen-long",
+            Input = new TextGenerationInput() { Messages = history },
+            Parameters = new TextGenerationParameters()
+            {
+                ResultFormat = "message",
+                EnableThinking = false,
+            }
+        });
+Console.WriteLine(completion.Output.Choices[0].Message.Content);
+// Cleanup
+await dashScopeClient.OpenAiCompatibleDeleteFileAsync(uploadedFile.Id);
+```
+
+With `Microsoft.Extensions.AI`, pass the id of an uploaded file as a `HostedFileContent` and upload it with `AsHostedFileClient()`, see [Hosted files](#hosted-files).
+
+`DownloadFileAsync` downloads the content of a stored file whatever its purpose: the result files of batch jobs come from `GET /compatible-mode/v1/files/{file_id}/content`, which serves no other file, every other file from the download link of its detail. `OpenAiCompatibleGetFileContentAsync` calls that content endpoint alone.
+
+```csharp
+await using var content = await dashScopeClient.DownloadFileAsync(uploadedFile.Id);
+```
+
+`DownloadFromUrlAsync` downloads any resource by the url the service answered, e.g. a generated image. The urls are signed, so the request is made by the HTTP client that carries no api key, the one `DownloadFileAsync` follows the download links with (the named client `Cnblogs.DashScope.FileStorage` with ASP.NET Core). The content comes back as a `DashScopeDownloadStream`, a stream that also tells the media type the response named:
+
+```csharp
+await using var image = await dashScopeClient.DownloadFromUrlAsync(response.Output.Choices[0].Message.Content[0].Image);
+Console.WriteLine(image.MediaType); // image/png
+await image.CopyToAsync(File.Create("image.png"));
+```
+
+##### PPT Generation (Qwen-doc-turbo)
 
 Use `qwen-doc-turbo` with the PPT skill to generate a presentation from a document URL or prompt. Pass the document link via `TextChatMessage.DocUrl` and enable the PPT skill through `Parameters.Skill`.
 
@@ -1200,163 +1524,7 @@ if (usage != null)
 // reply.ToString() contains the .pptx download URL
 ```
 
-## Multimodal
-
-Use `GetMultimodalGenerationAsync`/`GetMultimodalGenerationStreamAsync`
-[Official Documentation](https://help.aliyun.com/zh/model-studio/multimodal)
-
-### Upload file for multimodal usage
-
-You can upload file to get an oss link before multimodal usage.
-
-```csharp
-await using var video = File.OpenRead("sample.mp4");
-var ossLink = await client.UploadTemporaryFileAsync("qwen3-vl-plus", video, "sample.mp4");
-Console.WriteLine($"File uploaded: {ossLink}");
-
-var messages = new List<MultimodalMessage>();
-messages.Add(
-    MultimodalMessage.User(
-    [
-        MultimodalMessageContent.VideoContent(ossLink, fps: 2),
-        // MultimodalMessageContent.VideoFrames(links),
-        // MultimodalMessageContent.ImageContent(link)
-        MultimodalMessageContent.TextContent("这段视频的内容是什么？")
-    ]));
-```
-
-The form is posted to the file storage of DashScope, which authenticates it by the fields of the upload grant. The HTTP client that posts it carries no api key, like the one that follows the download links of `DownloadFileAsync`: `DashScopeClient` keeps one for all of its instances, and with ASP.NET Core it is the named client `Cnblogs.DashScope.FileStorage`.
-
-#### Limit Upload Speed
-
-You can limit the upload speed for all file upload APIs (`UploadTemporaryFileAsync`, `OpenAiCompatibleUploadFileAsync`, `UploadFilesAsync`) by setting `MaximumUploadSpeed`. The default value is `-1` (no limit).
-
-Console application:
-
-```csharp
-var client = new DashScopeClient("your-api-key", region: DashScopeRegion.Singapore);
-client.MaximumUploadSpeed = 1024 * 1024; // 1 MB/s
-```
-
-ASP.NET Core application (`appsettings.json`):
-
-```json
-{
-    "DashScope": {
-        "ApiKey": "your-api-key",
-        "MaximumUploadSpeed": 1048576
-    }
-}
-```
-
-### PDF understanding
-
-The models qwen4-max, qwen3.8-max, qwen3.8-flash, qwen3.8-27b and kimi-k3.1-pro read a PDF passed in a **user** message of the multimodal API, by a public url or as its bytes: at most 150 MB and 256 pages a file. Every page is parsed and billed (0.02 CNY a page in Beijing), the parsed text and images count as input tokens, and the number of parsed pages comes back in `usage.plugins.pdf_page_parser`.
-
-```csharp
-// by url
-var messages = new List<MultimodalMessage>
-{
-    MultimodalMessage.User(
-    [
-        MultimodalMessageContent.FileContent("https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260616/qmycjl/1506.02640v5.pdf"),
-        MultimodalMessageContent.TextContent("What is the title of this paper? One short sentence.")
-    ])
-};
-var completion = await client.GetMultimodalGenerationAsync(
-    new ModelRequest<MultimodalInput, IMultimodalParameters>()
-    {
-        Model = "qwen3.8-flash",
-        Input = new MultimodalInput() { Messages = messages }
-    });
-Console.WriteLine(completion.Output.Choices[0].Message.Content[0].Text);
-Console.WriteLine($"Parsed pages: {completion.Usage?.Plugins?.PdfPageParser?.Count}");
-
-// by bytes: sent as a base64 data uri (a third larger than the file) with the name of the document
-var report = await File.ReadAllBytesAsync("report.pdf");
-messages[0] = MultimodalMessage.User(
-[
-    MultimodalMessageContent.FileContent(report, "report.pdf"),
-    MultimodalMessageContent.TextContent("What is the release codename written in the document?")
-]);
-```
-
-`FileContent` takes the `oss://` link of `UploadTemporaryFileAsync` as well, the SDK asks the service to resolve it. A `fileid://` id is no url for it (`file_url must be a valid HTTP or HTTPS URL`) and no other document is read (`Input file must be a valid PDF`): upload those with the purpose `file-extract` and pass the id to qwen-long / qwen-doc-turbo as `TextChatMessage.File`, see [Long Context (Qwen-Long)](#long-context-qwen-long).
-
-With `Microsoft.Extensions.AI` the chat client maps a `DataContent` of the media type `application/pdf` to the bytes form (its `Name` names the document, `document.pdf` when it has none) and a `UriContent` to the url form:
-
-```csharp
-var chatClient = dashScopeClient.AsChatClient("qwen3.8-flash");
-var report = await DataContent.LoadFromAsync("report.pdf");
-var response = await chatClient.GetResponseAsync(
-    new ChatMessage(ChatRole.User, [report, new TextContent("What is the release codename written in the document?")]));
-Console.WriteLine($"{response.Text} (parsed pages: {response.Usage?.AdditionalCounts.GetValueOrDefault("Plugins.PdfPageParser.Count")})");
-```
-
-### Image recognition/thinking
-
-```csharp
-var image = await File.ReadAllBytesAsync("Lenna.jpg");
-var response = dashScopeClient.GetMultimodalGenerationStreamAsync(
-    new ModelRequest<MultimodalInput, IMultimodalParameters>()
-    {
-        Model = "qvq-plus",
-        Input = new MultimodalInput()
-        {
-            Messages =
-            [
-                MultimodalMessage.User(
-                [
-                    MultimodalMessageContent.ImageContent(image, "image/jpeg"),
-                    MultimodalMessageContent.TextContent("她是谁？")
-                ])
-            ]
-        },
-        Parameters =
-            new MultimodalParameters
-            {
-                IncrementalOutput = true,
-                // EnableThinking = true,
-                VlHighResolutionImages = false
-            }
-    });
-
-// output
-var reasoning = false;
-await foreach (var modelResponse in response)
-{
-    var choice = modelResponse.Output.Choices.FirstOrDefault();
-    if (choice != null)
-    {
-        if (choice.FinishReason != "null")
-        {
-            break;
-        }
-
-        if (string.IsNullOrEmpty(choice.Message.ReasoningContent) == false)
-        {
-            if (reasoning == false)
-            {
-                reasoning = true;
-                Console.WriteLine("<think>");
-            }
-
-            Console.Write(choice.Message.ReasoningContent);
-            continue;
-        }
-
-        if (reasoning)
-        {
-            reasoning = false;
-            Console.WriteLine("</think>");
-        }
-
-        Console.Write(choice.Message.Content[0].Text);
-    }
-}
-```
-
-### OCR
+##### OCR
 
 Base example of OCR
 
@@ -1413,9 +1581,7 @@ if (usage != null)
 }
 ```
 
-#### Built-in Tasks
-
-##### Advanced Recognition
+###### Advanced Recognition
 
 When using this task, do not enable streaming. Otherwise, `completion.Output.Choices[0].Message.Content[0].OcrResult.WordsInfo` will be `null`.
 
@@ -1499,7 +1665,7 @@ Location: [356,175,401,175,401,207,356,207]
 RotateRect: [378,191,32,45,90]
 ````
 
-##### Key Information Extraction
+###### Key Information Extraction
 
 When using built-in tasks, it is not recommended to enable streaming; otherwise, `completion.Output.Choices[0].Message.Content[0].OcrResult.KvResult` will be `null`.
 
@@ -1602,7 +1768,7 @@ Usage: in(524)/out(65)/image(310)/total(589)
 */
 ````
 
-##### Table Parsing
+###### Table Parsing
 
 To invoke this built-in task, set `Parameters.OcrOptions.Task` to `table_parsing`. No additional text information needs to be provided.
 
@@ -1868,7 +2034,7 @@ Return value(Model would wrap the html code in a markdown code fence):
 ```
 ````
 
-##### Document Parsing
+###### Document Parsing
 
 To invoke this built-in task, set `Parameters.OcrOptions.Task` to `document_parsing`. No additional text information needs to be provided.
 
@@ -1925,7 +2091,7 @@ Recent advancements in large vision-language models (LVLMS) (Li et al., 2023c; L
 ```
 ````
 
-##### Formula Recognition
+###### Formula Recognition
 
 To invoke this built-in task, set `Parameters.OcrOptions.Task` to `formula_recognition`. No additional text information needs to be provided.
 
@@ -1991,9 +2157,7 @@ I^{m_n} - (L+1) &= z + \int_0^1 I^{m_n} - (L)z \leq x_m | L^{m_n} - (L) |^3 \\
 \end{align*}
 $$
 
-
-
-##### Text Recognition
+###### Text Recognition
 
 To invoke this built-in task, set `Parameters.OcrOptions.Task` to `text_recognition`. No additional text information needs to be provided.
 
@@ -2013,317 +2177,4 @@ var messages =
 var completion = await client.GetMultimodalGenerationAsync(
     new ModelRequest<MultimodalInput, IMultimodalParameters>()
     {
-        Model = "qwen-vl-ocr-latest",
-        Input = new MultimodalInput { Messages = messages },
-        Parameters = new MultimodalParameters()
-        {
-            OcrOptions = new MultimodalOcrOptions()
-            {
-                Task = "text_recognition",
-            }
-        }
-    });
-```
-
-Returns
-
-```plaintext
-OpenAI 兼容 DashScope
-Python Java curl
-```
-
-##### Multilanguage
-
-To invoke this built-in task, set `Parameters.OcrOptions.Task` to `multi_lan`. No additional text information needs to be provided.
-
-This task read the images and returns content in plain text(Support more languages).
-
-![](sample/Cnblogs.DashScope.Sample/multilanguage.jpg)
-
-```csharp
-await using var file = File.OpenRead("multilanguage.jpg");
-var ossLink = await client.UploadTemporaryFileAsync("qwen-vl-ocr-latest", file, "multilanguage.jpg");
-Console.WriteLine($"File uploaded: {ossLink}");
-var messages =
-    new List<MultimodalMessage> { MultimodalMessage.User([MultimodalMessageContent.ImageContent(ossLink)]) };
-var completion = await client.GetMultimodalGenerationAsync(
-    new ModelRequest<MultimodalInput, IMultimodalParameters>()
-    {
-        Model = "qwen-vl-ocr-latest",
-        Input = new MultimodalInput { Messages = messages },
-        Parameters = new MultimodalParameters()
-        {
-            OcrOptions = new MultimodalOcrOptions()
-            {
-                Task = "multi_lan",
-            }
-        }
-    });
-```
-
-Returns
-
-```csharp
-INTERNATIONAL
-MOTHER LANGUAGE
-DAY
-你好!
-Прив?т!
-Bonjour!
-Merhaba!
-Ciao!
-Hello!
-Ola!
-????
-Salam!
-```
-
-### GUI
-
-Use `gui-plus` to generate standardized operational information based on screenshots and user intent.
-
-Currently, the main capabilities are implemented through the `System Prompt`, where you can configure the model’s available capabilities and the output JSON format.
-
-Sample system prompt:
-
-```markdown
-## 1. Core Role
-You are an expert AI Vision Operation Agent. Your task is to analyze computer screenshots, understand user instructions, and then break down the task into single, precise GUI atomic operations.
-## 2. [CRITICAL] JSON Schema & Absolute Rules
-Your output **must** be a JSON object that strictly adheres to the following rules. **Any deviation will result in failure**.
-- **[R1] Strict JSON**: Your response **must** be *and only be* a JSON object. Do not add any text, comments, or explanations before or after the JSON code block.
-- **[R2] Strict `thought` Structure**: The `thought` object must contain a single sentence briefly describing your thought process. For example: "The user wants to open the browser. I see the Chrome icon on the desktop, so the next step is to click it."
-- **[R3] Precise `action` Value**: The value of the `action` field **must** be an uppercase string defined in `## 3. Toolset` (e.g., `"CLICK"`, `"TYPE"`). No leading/trailing spaces or case variations are allowed.
-- **[R4] Strict `parameters` Structure**: The structure of the `parameters` object **must** be **perfectly identical** to the template defined for the selected Action in `## 3. Toolset`. Key names and value types must match exactly.
-## 3. Toolset (Available Actions)
-### CLICK
-- **Description**: Click on the screen.
-- **Parameters Template**:
-  {
-    "x": <integer>,
-    "y": <integer>,
-    "description": "<string, optional: A short string describing what you are clicking on, e.g., 'Chrome browser icon' or 'Login button'.>"
-  }
-
-### TYPE
-- **Description**: Type text.
-- **Parameters Template**:
-{
-  "text": "<string>",
-  "needs_enter": <boolean>
-}
-
-### SCROLL
-- **Description**: Scroll the window.
-- **Parameters Template**:
-{
-  "direction": "<'up' or 'down'>",
-  "amount": "<'small', 'medium', or 'large'>"
-}
-
-### KEY_PRESS
-- **Description**: Press a function key.
-- **Parameters Template**:
-{
-  "key": "<string: e.g., 'enter', 'esc', 'alt+f4'>"
-}
-
-### FINISH
-- **Description**: Task completed successfully.
-- **Parameters Template**:
-{
-  "message": "<string: A summary of the task completion>"
-}
-
-### FAILE
-- **Description**: Task cannot be completed.
-- **Parameters Template**:
-{
-  "reason": "<string: A clear explanation of the failure reason>"
-}
-
-## 4. Thinking and Decision Framework
-Before generating each action, strictly follow the following thought-verification process:
-**Goal Analysis**: What is the user's ultimate goal?
-**Screen Observation (Grounded Observation)**: Carefully analyze the screenshot. Your decisions must be based on visual evidence present in the screenshot. If you cannot see an element, you cannot interact with it.
-**Action Decision**: Based on the goal and visible elements, select the most appropriate tool.
-**Construct Output**:
-a. Record your thought process in the `thought` field.
-b. Select an `action`.
-c. Precisely copy the `parameters` template for that action and fill in the values.
-**Final Verification (Self-Correction)**: Before outputting, perform a final check:
-- Is my response pure JSON?
-- Is the `action` value correct (uppercase, no spaces)?
-- Is the `parameters` structure 100% identical to the template? For example, for `CLICK`, are there separate `x` and `y` keys, and are their values integers?
-```
-
-Request:
-
-```csharp
-var messages = new List<MultimodalMessage>
-{
-    MultimodalMessage.System([MultimodalMessageContent.TextContent(SystemPrompt)]),
-    MultimodalMessage.User(
-    [
-        MultimodalMessageContent.ImageContent(
-            "https://img.alicdn.com/imgextra/i2/O1CN016iJ8ob1C3xP1s2M6z_!!6000000000026-2-tps-3008-1758.png"),
-        MultimodalMessageContent.TextContent("Open browser")
-    ])
-};
-var completion = client.GetMultimodalGenerationStreamAsync(
-    new ModelRequest<MultimodalInput, IMultimodalParameters>()
-    {
-        Model = "gui-plus",
-        Input = new MultimodalInput() { Messages = messages },
-        Parameters = new MultimodalParameters() { IncrementalOutput = true, }
-    });
-```
-
-Response:
-
-```csharp
-{
-  "thought": "用户想打开浏览器，我看到了桌面上的Google Chrome图标，因此下一步是点击它。",
-  "action": "CLICK",
-  "parameters": {
-    "x": 1089,
-    "y": 123
-  }
-}
-```
-
-Then you can execute the command that model returns, and reply the screenshot with next intension.
-
-### Audio Understanding
-
-Example(use `Qwen3-Omni-Captioner`)
-
-```csharp
-// upload file
-await using var audio = File.OpenRead("noise.wav");
-var ossLink = await client.UploadTemporaryFileAsync("qwen3-omni-30b-a3b-captioner", audio, "noise.wav");
-Console.WriteLine($"File uploaded: {ossLink}");
-var messages = new List<MultimodalMessage>
-{
-    MultimodalMessage.User(
-    [
-        // 也可以直接传入公网地址
-        MultimodalMessageContent.AudioContent(ossLink),
-    ])
-};
-var completion = client.GetMultimodalGenerationStreamAsync(
-    new ModelRequest<MultimodalInput, IMultimodalParameters>()
-    {
-        Model = "qwen3-omni-30b-a3b-captioner",
-        Input = new MultimodalInput() { Messages = messages },
-        Parameters = new MultimodalParameters() { IncrementalOutput = true, }
-    });
-var reply = new StringBuilder();
-var first = true;
-MultimodalTokenUsage? usage = null;
-await foreach (var chunk in completion)
-{
-    var choice = chunk.Output.Choices[0];
-    if (first)
-    {
-        first = false;
-        Console.WriteLine();
-        Console.Write("Assistant > ");
-    }
-
-    if (choice.Message.Content.Count == 0)
-    {
-        continue;
-    }
-
-    Console.Write(choice.Message.Content[0].Text);
-    reply.Append(choice.Message.Content[0].Text);
-    usage = chunk.Usage;
-}
-
-Console.WriteLine();
-messages.Add(MultimodalMessage.Assistant([MultimodalMessageContent.TextContent(reply.ToString())]));
-if (usage != null)
-{
-    Console.WriteLine(
-        $"Usage: in({usage.InputTokens})/out({usage.OutputTokens})/audio({usage.InputTokensDetails?.AudioTokens})/total({usage.TotalTokens})");
-}
-```
-
-Sample output
-
-```csharp
-Assistant > The audio clip opens with a rapid, percussive metallic clatter, reminiscent of a typewriter or similar mechanical device, which continues in a steady rhythm throughout the recording. This clatter is slightly left-of-center in the stereo field and is accompanied by a faint, low-frequency hum, likely from a household appliance or HVAC system. The acoustic environment is a small, enclosed room with hard surfaces, indicated by the short, bright reverberation of both the clatter and the speaker’s voice. The audio quality is moderate, with a noticeable electronic hiss and some loss of high-frequency detail, but no digital distortion or clipping.
-
-At the one-second mark, a male voice enters, positioned slightly right-of-center and closer to the microphone. He speaks in standard Mandarin, with a tone of weary exasperation: “哎 呀，这样我还怎么安静工作啊？” (“Aiyā, zěnyàng wǒ hái zěnme ānjìng gōngzuò a?”), which translates to “Oh, how can I possibly work quietly like this?” His speech is clear, with a slightly rising pitch on “安静” (“quietly”) and a falling pitch on “啊” (“a”), conveying a sense of complaint and fatigue. The accent is standard, with no regional inflection, and the voice is that of a young to middle-aged adult male.
-
-Throughout the clip, the mechanical clatter remains constant and prominent, occasionally competing with the voice for clarity. There are no other sounds, such as footsteps, additional voices, or environmental noises, and the background is otherwise quiet. The interplay between the persistent mechanical noise and the speaker’s complaint creates a vivid sense of disruption and frustration, suggesting an environment where work is being impeded by an external, uncontrolled sound source.
-
-Culturally, the use of Mandarin, standard pronunciation, and modern recording quality indicate a contemporary, urban Chinese setting. The language and tone are universally relatable, reflecting a common experience of being disturbed during work. The lack of regional markers or distinctive background noises suggests a generic, possibly domestic or office-like space, but with no clear indicators of a specific location or social context.
-
-In summary, the audio portrays a modern Mandarin-speaking man, exasperated by a constant, distracting mechanical noise (likely a typewriter or similar device), attempting to work in a small, reverberant room. The recording’s technical and acoustic features reinforce the sense of disruption and frustration, while the language and setting suggest a contemporary, urban Chinese context.
-Usage: in(160)/out(514)/audio(152)/total(674)
-```
-
-### Qwen-Omni (understanding and speech output)
-
-The Qwen-Omni models understand text, images, audio and video within one request. Which endpoint to call depends on the output you need:
-
-| Model | Input | Output |
-|---|---|---|
-| `qwen3.8-omni-flash` | text, image, audio, video | text, with thinking (on by default), function calling and web search |
-| `qwen3.5-omni-flash`, `qwen3.5-omni-plus` | text, image, audio, video | text + audio |
-| `qwen3-omni-flash` | text + one other modality | text + audio, either thinking (`EnableThinking`) or speech |
-
-**Understanding with a text answer** works through the DashScope API, so `GetMultimodalGenerationAsync` (streaming or not) and the `Microsoft.Extensions.AI` integration apply as for every multimodal model. An audio goes in an `AudioContent`, a url or the bytes of a local file, and `qwen3.8-omni-flash` returns its thinking in `ReasoningContent`:
-
-```csharp
-var response = await client.GetMultimodalGenerationAsync(new ModelRequest<MultimodalInput, IMultimodalParameters>
-{
-    Model = "qwen3.8-omni-flash",
-    Input = new MultimodalInput
-    {
-        Messages =
-        [
-            MultimodalMessage.User(
-            [
-                MultimodalMessageContent.ImageContent(imageUrl),
-                // a local file: MultimodalMessageContent.AudioContent(File.ReadAllBytes("meeting.wav"), "audio/wav")
-                MultimodalMessageContent.AudioContent(audioUrl),
-                MultimodalMessageContent.TextContent("请描述图片内容，并告诉我音频在说什么。")
-            ])
-        ]
-    },
-    Parameters = new MultimodalParameters()
-});
-Console.WriteLine(response.Output.Choices[0].Message.ReasoningContent); // the thinking
-Console.WriteLine(response.Output.Choices[0].Message.Content[0].Text);
-```
-
-With `Microsoft.Extensions.AI` the audio is a `UriContent` (the media type follows the extension of the url) or a `DataContent` with an `audio/*` media type:
-
-```csharp
-var response = await chatClient.GetResponseAsync(new ChatMessage(ChatRole.User,
-[
-    new UriContent(new Uri(audioUrl)), new TextContent("这段音频在说什么")
-]));
-```
-
-**Speech output** is delivered by the OpenAI compatible endpoint (`/compatible-mode/v1/chat/completions`) only, and in the streaming mode only: a non-streaming request (`OpenAiCompatibleGetChatCompletionAsync`) answers with the text, the audio is dropped although its tokens are still billed. The model streams the answer part by part, the audio speaking a part right after its text. The payload of the audio deltas is raw PCM (24 kHz, signed 16 bit, mono):
-
-```csharp
-var chunks = dashScopeClient.OpenAiCompatibleGetChatCompletionStreamAsync(
-    new OpenAiCompatibleChatRequest
-    {
-        Model = "qwen3.5-omni-flash",
-        Messages =
-        [
-            new OpenAiCompatibleChatMessage
-            {
-                Role = "user", Content = [new OpenAiCompatibleChatContentPart(Type: "text", Text: "用一句话介绍博客园。")]
-            }
-        ],
-        Modalities = ["text", "audio"],
-        // the voices differ by model (Tina for Qwen3.5-Omni, Cherry for Qwen3-Omni),
-        // see the voice list of the Bailian docs
-        Audio = new OpenAiCompa
+        Model

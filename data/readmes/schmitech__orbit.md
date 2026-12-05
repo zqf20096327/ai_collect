@@ -24,6 +24,19 @@
   <a href="https://deepwiki.com/schmitech/orbit"><img src="https://img.shields.io/badge/Ask-DeepWiki-0077B5" alt="Ask DeepWiki about the ORBIT codebase" /></a>
 </p>
 
+<br/>
+
+<p align="center">
+  <strong>Triangulate answers: discuss with many models at once.</strong>
+  <br />
+  <img width="700" alt="ORBIT querying multiple models and data sources at once, correlating results, and generating artifacts" src="https://github.com/user-attachments/assets/54c79988-e8ae-4990-824e-208d365d6bab" />
+  <br />
+  <sub>Discuss with many models at once, pull data from multiple sources at once, then correlate, mix, extract insights, and generate artifacts. This is <a href="docs/tutorial/customer-360-cross-adapter.md">Customer 360 cross-adapter composition</a> in action, with multiple model selection and skills.</sub>
+  <br />
+</p>
+
+<br/>
+
 <p align="center">
   <strong>Chat with your documents and images</strong>
   <br />
@@ -141,7 +154,7 @@ Choose **one** flavor:
 | **OpenRouter** | `schmitech/orbit-openrouter:latest` | `OPENROUTER_API_KEY` exported in your shell. Free models. |
 | **Cohere** | `schmitech/orbit-cohere:latest` | `COHERE_API_KEY` exported in your shell. |
 
-Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.22.0`) if you want to pin to a specific release instead of `:latest`.
+Each image is also published with a version tag (e.g. `schmitech/orbit-ollama:2.22.1`) if you want to pin to a specific release instead of `:latest`.
 
 **Ollama**
 
@@ -220,8 +233,8 @@ See the [Docker guide](docker/README.md#flavor-images-recommended-pull-and-run) 
 **Prerequisites:** Python 3.12+, an internet connection for downloads, and [Ollama](https://ollama.com/) installed and running. If needed, run `ollama serve` in a separate terminal. On Windows, follow the [installation guide](install/windows.md).
 
 ```bash
-curl -LO https://github.com/schmitech/orbit/releases/download/v2.22.0/orbit-2.22.0.tar.gz
-tar -xzf orbit-2.22.0.tar.gz && cd orbit-2.22.0
+curl -LO https://github.com/schmitech/orbit/releases/download/v2.22.1/orbit-2.22.1.tar.gz
+tar -xzf orbit-2.22.1.tar.gz && cd orbit-2.22.1
 ./install/setup.sh --profile default
 
 ollama pull gemma4:e2b

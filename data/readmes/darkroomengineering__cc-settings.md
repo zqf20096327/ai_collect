@@ -109,7 +109,7 @@ Most days are some path through these steps:
 | Fix | "the login redirect loops on Safari" | `/fix` | The named cause, a reproduction, the smallest fix, and the tests that prove it |
 | Build | "add a stats dashboard to the admin page" | `/build` | A GO/NO-GO check, a plan, the implementation, tests, and a review |
 | Check | "review my changes" | `/dr-review` | Findings on the current diff by severity, with no edits |
-| Prove | "is this review-ready?" | `/proof-of-work` | The project's real typecheck, tests, lint, and a screenshot for UI work |
+| Prove | "is this review-ready?" | `/proof-of-work` | The project's real typecheck, tests, lint, and visual proof for browser and native app UI work |
 | Land | "ship it" | `/land` | A pushed branch, a PR in the house format, and CI watched until it settles |
 | Pause | "done for today" | `/handoff` | Saved state; "continue where we left off" resumes it in a new session |
 
@@ -244,17 +244,17 @@ on every machine. The same request behaves differently once it is installed:
 ### The pieces
 
 - **Standards.** [AGENTS.md](./AGENTS.md) holds the coding standards and guardrails every tool
-  reads; Claude Code gets its copy as [CLAUDE-FULL.md](./CLAUDE-FULL.md), installed as `~/.claude/CLAUDE.md`. Twelve topic rules (TypeScript,
+  reads; Claude Code gets its copy as [CLAUDE-FULL.md](./CLAUDE-FULL.md), installed as `~/.claude/CLAUDE.md`. Seventeen topic rules (TypeScript,
   React, performance, accessibility, security, git, motion, style) load only for the files they
-  cover, and six stack profiles (Next.js, React Router, React Native, Tauri, WebGL, durable agents)
-  add the specifics of each stack.
+  cover, and seven stack profiles (Next.js, React Router, React Native, Tauri, WebGL,
+  native apps, and durable agents) add the specifics of each stack.
 - **24 skills.** Named workflows selected from ordinary language or pinned with `/name` in Claude
   and `$name` in Codex: fix, build, review, land, audit, poke-holes, handoff, and the
   rest. The [skill guide](./docs/skills.md) lists what each one changes and when it asks.
-- **9 role agents.** Planner, explorer, implementer, tester, reviewer, security reviewer,
-  deslopper, orchestrator, and a cross-model verifier. Big work is divided instead of
-  held in one conversation, and each role runs on the model tier its job needs.
-- **22 hooks on 16 lifecycle events.** Small programs that run around tool calls, compaction, and
+- **11 role agents.** Planner, explorer, implementer, tester, reviewer, security reviewer,
+  deslopper, orchestrator, browser, Linear, and a cross-model verifier. Each role handles a
+  distinct part of larger tasks and runs on the model tier its job needs.
+- **28 hooks on 18 lifecycle events.** Small programs that run around tool calls, compaction, and
   session start or end. They block destructive commands and git hook skips, remind about docs
   before an install, nudge when unreviewed agent output piles up, and inject
   context the model would otherwise never see. Claude gets the full set; Codex gets the compatible

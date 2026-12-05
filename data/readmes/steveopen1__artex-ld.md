@@ -9,6 +9,10 @@
 
 当前版本 **0.2.3** · Git Tag **v0.2.3**
 
+> **本分支重点二开**：探索调度仲裁（治理「单点突破后资产漏测 + 反复组合烧 token」）、
+> 策略视图三视图、漏洞上报规范化（受控词表 / 标题规范 / 去重修复）、任务级定时开关。
+> 详见 [4.2.1 探索调度](#421-探索调度解决单点突破后其他资产漏测)。
+
 [![Release](https://img.shields.io/github/v/release/steveopen1/artex-ld?display_name=tag&sort=semver)](https://github.com/steveopen1/artex-ld/releases)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.26.10%2B-00ADD8?logo=go)](go.mod)
@@ -30,6 +34,10 @@
 - [2. 快速开始](#2-快速开始)
 - [3. 能力总览](#3-能力总览)
 - [4. 二开增强点](#4-二开增强点)
+  - [4.2.1 探索调度](#421-探索调度解决单点突破后其他资产漏测)
+  - [4.2.2 策略视图](#422-策略视图三视图看清调度)
+  - [4.2.3 漏洞上报规范化](#423-漏洞上报规范化)
+  - [4.2.4 任务执行控制](#424-任务执行控制)
 - [5. 架构](#5-架构)
 - [6. 核心流程](#6-核心流程)
 - [7. 功能地图](#7-功能地图)
@@ -68,27 +76,46 @@
 - **上游 ARTEX**：能自主挖，状态在双图里，人在环路上。
 - **本仓库**：在"能自主挖"之上，把**任务怎么配、意图能不能执行、由谁执行、漏洞之后做什么**四个环节做成了可配置、可审批、可编排的产品能力；并把"报告"升级为**可追溯证据链交付**。
 
-### 界面速览
+### 界面速览（暗色 Abyss 预设）
 
-### 暗色模式（Abyss 预设）
-
-<p align="center">
-  <img src="screenshots/dashboard-dark.png" alt="仪表盘（暗色）" width="49%">
-  <img src="screenshots/findings-dark.png" alt="发现页（暗色）" width="49%">
-</p>
-<p align="center">
-  <img src="screenshots/tasks-dark.png" alt="任务列表（暗色）" width="49%">
-  <img src="screenshots/assets-dark.png" alt="资产页（暗色）" width="49%">
-</p>
-<p align="center">
-  <img src="screenshots/llm-dark.png" alt="LLM 配置（暗色）" width="49%">
-  <img src="screenshots/intercept-dark.png" alt="拦截规则（暗色）" width="49%">
-</p>
+**仪表盘 / 任务列表 / 资产**
 
 <p align="center">
-  <img src="screenshots/dashboard.png" alt="仪表盘：任务、发现、资产、流量、Token 消耗" width="32%">
-  <img src="screenshots/graph.png" alt="探索图：目标 / 意图 / 事实 / 漏洞 / 提示与血缘边" width="32%">
-  <img src="screenshots/findings.png" alt="发现：跨任务漏洞汇总" width="32%">
+  <img src="screenshots/dashboard-dark.png" alt="仪表盘：任务、发现、资产、流量、Token 消耗" width="49%">
+  <img src="screenshots/tasks-dark.png" alt="任务列表" width="49%">
+</p>
+<p align="center">
+  <img src="screenshots/assets-dark.png" alt="资产管理" width="49%">
+  <img src="screenshots/findings-vulnclass-dark.png" alt="发现：按漏洞类型筛选（受控枚举）" width="49%">
+</p>
+
+**二开核心：深度优先 vs 广度覆盖的仲裁**
+
+<p align="center">
+  <img src="screenshots/policy-view-board-dark.png" alt="策略视图-沙盘：目标/约束/策略三栏 + 意图流水" width="49%">
+  <img src="screenshots/policy-view-flow-dark.png" alt="策略视图-流向：有产出 vs 空转对比" width="49%">
+</p>
+<p align="center">
+  <img src="screenshots/policy-4tier-dark.png" alt="探索策略四档：默认/均衡/深度优先/广度优先" width="49%">
+  <img src="screenshots/policy-view-ledger-dark.png" alt="策略视图-台账：逐条意图的真实关联与空转标记" width="49%">
+</p>
+
+**探索过程可视化**
+
+<p align="center">
+  <img src="screenshots/broadcast-timeline-dark.png" alt="播报板泳道：执行者 × 时间，一眼看出谁在干活" width="49%">
+  <img src="screenshots/task-config-dark.png" alt="任务配置：目标/约束/资产/范围/策略/定时 左侧导航" width="49%">
+</p>
+<p align="center">
+  <img src="screenshots/task-timer-dark.png" alt="任务级定时开关：类似空调的定时开/关" width="49%">
+  <img src="screenshots/task-findings-export-dark.png" alt="任务内发现：筛选/排序/导出" width="49%">
+</p>
+
+**其余页面**
+
+<p align="center">
+  <img src="screenshots/llm-dark.png" alt="LLM 配置" width="49%">
+  <img src="screenshots/intercept-dark.png" alt="拦截规则（工具拦截/资产拦截）" width="49%">
 </p>
 
 > 截图为演示数据（`screenshots/` 目录），不代表真实目标。
@@ -236,7 +263,6 @@ CREATE EXTENSION IF NOT EXISTS vector;
 | **扩展** | 32 个内置 Skill（含新增 `api-authz` 越权双身份差分 + CWE→技能索引）；上传/zip 导入；按 agent 可见性；使用账本 | `skills/`、`db/skill_usage.go`、`server/skills_*.go` | 上游 + 二开 |
 | | MCP（Streamable HTTP / 旧版 SSE）、工具发现缓存、按 agent 授权 | `mcphttp/`、`db/mcp_servers.go`、`server/mcpdiscover.go` | 上游 + 二开 |
 | | 自定义工具与工具环境预置；内置工具描述/schema 可由 DB 覆盖 | `db/tool_defaults.go`、`db/tool_env_preps.go`、`agent/toolcatalog.go` | 二开 |
-| | ScopeSentry 资产测绘同步（subdomain/app/service/ip） | `server/sync_scopesentry.go` | 二开 |
 | **运维面** | 页面一键更新：SHA256 校验 → 冒烟 → 原子换装 → 失败自动回滚 | `selfupdate/`、`server/server.go` `/api/update/*` | 二开 |
 | | 配置导出/导入（19 类业务配置，含 MCP 二进制打包与 SHA256 校验） | `start.sh export-config` / `import-config` | 二开 |
 | | 管理员密码重置、Basic Auth、登录限流、首启安装 | `reset-password.sh`、`server/loginlimiter.go`、`server/basic_auth.go` | 二开 |
@@ -302,6 +328,90 @@ ReviewRunner 轮询（15s tick + 唤醒）做 LLM 预审，只写 `pass` / `revi
 六类触发。finding 可派生子任务（带血缘子图复制）、交给报告 agent、发起复测；
 `finding_agent_invocations` 保证重复触发幂等（10 分钟原子补发、返回首次会话 ID）。
 
+### 4.2.1 探索调度：解决「单点突破后其他资产漏测」
+
+**问题**：ARTEX 原版在找到高价值入口后会持续深挖同一条攻击链（反复组合武器化烧 token），
+其他测了一半的资产被晾着。原版提示词里有「深度优先于覆盖度」和「保持路线多样」两条软规则，
+但二者优先级相同、冲突时无人裁决 —— 模型天然滑向深挖（即时正反馈更强）。
+
+**做法**：把「该往哪铺」变成 planner 每轮可见的**结构化数据**，并给出可配的量化仲裁。
+
+`graph_overview` 新增三个字段：
+
+| 字段 | 内容 |
+|---|---|
+| `coverage.untested_surface` | `{total, by_type, sample(≤8条可点名), stale}` —— `stale` 是「测过但超过阈值没再动」的资产，最容易被单条链饿死 |
+| `coverage.sites_without_endpoints` | 有站点资产但零接口枚举的站点（= 大概率没被碰过） |
+| `exploration_balance` | `{dry_run_streak, assets_in_flight, verdict}` —— 把「是否资源倾斜」算出来，`streak ≥ 3` 直接给可执行结论 |
+
+**四档探索策略**（任务配置 → 探索策略）：
+
+| 档位 | 行为 | 未测数 | 占比 | 陈旧 | 空转 |
+|---|---|---|---|---|---|
+| **默认（原版）** | 不做量化仲裁，等同 ARTEX 原版 | — | — | — | — |
+| 均衡 | 越界时强制先补测 | 10 | 25% | 360m | 3 |
+| 深度优先 | 只在明显失控时让位 | 30 | 60% | 1440m | 6 |
+| 广度优先 | 先把资产铺满 | 1 | 5% | 60m | 2 |
+
+阈值可逐项覆盖（填 0 = 用档位默认）。改动下一轮规划生效（planner 每轮现读 DB）。
+
+**冲突裁决：目标 > 操作约束 > 策略。** 策略只是可让步的调度偏好：
+- 操作约束越界的意图一律不得派；
+- 目标未达成且无 open/running 意图时，必须派推进目标的意图（否则任务停摆）；
+- 目标是「打穿某主机」这类单一成果时，覆盖阈值不适用。
+
+**宽限 + 欠账**：越界时允许先深挖，但按「未测数是否真降」记账
+（需降 `max(3, 基线10%)` 才算真补测），连续 120 分钟没改善才升级为强制。
+
+### 4.2.2 策略视图：三视图看清调度
+
+任务详情 → **策略视图**，只画数据里真实存在的关系：
+
+- **沙盘**：目标 / 操作约束 / 探索策略三栏并列，各标优先级；策略栏带实时状态对照（超阈值亮黄点）
+- **流向**：已跑完意图的「有产出 vs 空转」条形对比 + 意图→产出明细
+- **台账**：逐条意图的真实关联（资产数/上游数/产出数）+ 空转标记 + 只看空转过滤
+
+> **不臆造「这条意图推进了哪个目标」** —— 意图与目标/约束之间没有结构化边
+> （payload 只有 `summary` / `asset_ids` / `source_finding_id`），那需要 LLM 判定。
+> 能画的是：意图↔资产、意图↔上游（`derived_from`）、意图→产出（`yields`），
+> 以及「空转 / 越界」这些可计算状态。
+
+### 4.2.3 漏洞上报规范化
+
+**vulnclass 受控词表**（17 类）：此前 `report_finding` 的 schema 是自由 string，
+描述让模型「按系统提示词的词表填写」，但那个词表**从未存在** —— 真实数据里出现了
+中文值「获取目标权限」。现在三层保障：
+
+1. `report_finding` schema 加 `enum`（工具调用层面就填不错）
+2. 提示词补上完整词表 + 选值纪律（worker 四条模板路径都注入）
+3. 服务端 `NormalizeVulnClass` 兜底（别名 + 包含匹配 + **永不返回空**，
+   因为空值会让去重键失效）
+
+**标题规范化**：剥掉内部溯源标记（`（来源链完整版，取代 finding #224）` 这类）
+并按标点截断；三段式 `{系统}-存在{漏洞}-可导致{后果}` 由提示词指导，服务端不做模板拼装
+（没有影响面时强行留空段会很别扭）。
+
+**去重**：键为 `sha256(vulnclass | 排序 asset_ids | 归一化目标)`。
+修复了一个真实缺口 —— worker 的 evidence 常是**原始 HTTP 报文**（多行含 `Host:` 头），
+而 target 提取不解析 Host 头，导致去重键为空、整条 finding 跳过判重。现已支持从
+「请求行 + Host 头」提取，实测原始报文与干净 URL 生成同一去重键。
+
+**报告结构校验**：`update_finding_report` 写入后校验五节（概述/影响/复现/证据/修复），
+缺失时**返回警告但不拒绝写入** —— 拒绝会让 worker 卡在报告上丢掉已确认的漏洞。
+
+### 4.2.4 任务执行控制
+
+**任务级定时开关**（类似空调）：选「N 小时 M 分钟后开启/关闭」，到点由调度器执行一次。
+动作按任务当前状态自动切换（在跑 → 定时关闭；停着 → 定时开启）。
+存 `tasks.scheduled_at` / `scheduled_action`，重启后仍生效，过期则补执行。
+
+**已完成任务可「继续扫描」**：终态任务不再是一个禁用的死按钮，可点「继续扫描」
+重新 admit 回运行态（走与新建/重跑同一条 `admitTask` 通道，并发上限与排队照常生效）。
+
+**播报板双视图**：`时间轴`（执行者 × 时间泳道，密处自动转竖条 + 同像素列聚类）
+与 `播报流`（逐条原文）。时间轴用轻量投影端点 `GET /api/exploration/timeline`，
+不含 payload 正文（819 节点的任务正文均值 1.2KB，带正文每轮轮询即 1MB）。
+
 ### 4.3 证据驱动交付（AntiFox 合并能力）
 
 传统扫描器报告的通病是"复现步骤靠模型补写"。本版本把证据链做成**强制可追溯**：
@@ -351,7 +461,7 @@ flowchart TB
     PG[("PostgreSQL 16<br/>业务数据 + 持久队列<br/>可选 pgvector")]
     LLM["LLM 网关<br/>Anthropic / OpenAI / Responses / Jev"]
     MCP["MCP 服务<br/>Streamable HTTP / SSE"]
-    EXT["外部系统<br/>ScopeSentry / GodzillaSuper / Playwright"]
+    EXT["外部系统<br/>GodzillaSuper / Playwright"]
 
     UI -->|REST + SSE| HTTP
     PROXY --> MITM
@@ -413,10 +523,13 @@ flowchart TB
 ### 5.4 HTTP API
 
 - 统一前缀 `/api`，JWT 认证（`/api/auth/*`、`/api/health` 等少数公开）。
-- 主要分组：`tasks`（69）、`exploration`（48）、`llm`（19）、`agents`（19）、`intercept`（17）、
+- 主要分组：`tasks`（69）、`exploration`（50）、`llm`（19）、`agents`（19）、`intercept`（17）、
   `settings`（14）、`knowledge`（13）、`skills`（12）、`schedules`（10）、`conversations`（10）、
   `workspace` / `traffic` / `tools` / `tool-assets` / `notify` / `assets`（各 8）、
   `reports` / `report-templates` / `task-archives` / `planner-templates` / `companies` 等。
+- 播报板相关：`GET /api/exploration/nodes`（分页文本流，含 payload）与
+  `GET /api/exploration/timeline`（整段跨度的轻量投影 + 密度桶，不含 payload）。
+  两条查询取舍相反，故分开而非加参数。
 - 事件推送：`/api/logs/stream`、`/api/update/stream` 等 SSE 端点。
 
 ---
@@ -554,6 +667,22 @@ worker 领取有五道前门（并发、任务态、Frontier、CAS、预算/截�
 - planner 读态势生成意图，worker 执行并写回事实/漏洞；图变化后再次规划。
 - 上下文压缩：minor/major compaction、冷热图分块、`expand_digest` 按需展开。
 - 执行模式：`foothold`（获取立足点后继续横向）与 `vulnerability_only`（只挖不发散）。
+- **播报板双视图**：`时间轴`（默认）与 `播报流`。
+  - 时间轴是「执行者 × 时间」泳道：纵轴为真实 `origin` 字段
+    （`planner` / `work#1..N` / `compactor` / `human` / `system`），按事件数降序；
+    横轴为时间，刻度按真实位置绝对定位。
+  - **密度自适应**：单泳道超过 60 条时由圆点转为竖条（高度 = 该时段事件数、
+    颜色 = 主导类型），避免几百个点在千余像素上糊成实心彩带。
+  - **重叠聚类**：落在同一像素列的多个事件合并为带数字的簇点。
+    此前的上下错位只能撑 3 层，第 4 个被上层元素遮挡，点击直接失效。
+  - **刻度按步长决定粒度**：跨度超一天时步长到天级，一律显示 `HH:MM` 会让
+    所有刻度都是同一个钟点，因此天级步长显示日期、小时级在 0 点标出日期。
+  - 右侧为选中事件详情（按 id 回取正文）与类型分布；播报流保留完整原文，
+    切换时停掉另一视图的轮询，两个端点不重复请求。
+- **探索时间轴接口**：`GET /api/exploration/timeline` 返回轻量投影（不含 payload 正文）。
+  819 节点的任务正文均值 1.2KB，带正文每轮轮询即 1MB；正文只在点击详情时按 id 取回。
+  密度桶由后端按跨度自适应切分（一小时看 5 分钟、跨 4 天看 1 天），并补齐空窗——
+  否则「中间没人干活」会被画成连续柱子。
 
 ### 7.2 人工介入
 
@@ -561,6 +690,13 @@ worker 领取有五道前门（并发、任务态、Frontier、CAS、预算/截�
 - 旁路问题：不打断主任务，单独问答并回写。
 - 中途转向（steer）：给正在执行的 worker 注入纠偏消息，不必杀掉重跑。
 - 拦截 ask 卡：写操作进入待确认队列，可人工批准或让 LLM 裁判给建议。
+- **任务级模型兜底审批**：开启后，命中 ask 规则的动作先由同一条 LLM 判定链给出
+  allow / hold；仅「模型明确 allow」才跳过人工，ask/deny/超时/判定失败一律回落人工排队
+  （只放宽、不收紧，deny 规则完全不经过该路径）。开关在任务详情的拦截审批面板。
+- **意图审核可关闭**：意图审核开关此前开了关不掉（两个独立开关语义混淆），
+  现拆为「意图审核」与「自动处置」两列，各自独立生效。
+- **意图走马灯**：当前意图默认折叠为一行，超宽时缓慢往复滚动（`MarqueeText`），
+  不占一整块版面；展开才看全文。
 
 ### 7.3 任务与调度
 
@@ -569,6 +705,47 @@ worker 领取有五道前门（并发、任务态、Frontier、CAS、预算/截�
 - 并发准入：全局上限 + 任务级 `worker_count`（≤50）；超限排队，空位自动启动。
 - 任务备注、真实运行时长、暂停原因语义、自动标题。
 - 任务归档/恢复/打包下载；工作区文件浏览与下载。
+- **任务详情标签分组**：12 个标签按「过程 / 资产与发现 / 产出」三组排列
+  （过程 = 怎么跑的，资产与发现 = 跑出了什么，产出 = 交付给谁），
+  平铺时一行放不下且顺序读不出逻辑。
+- **任务配置独立成标签**：目标管理 / 操作约束 / 任务级资产（拦截·允许）/ 测试范围
+  四节，左侧导航、右侧内容，不再塞在总览里与只读态势混排。
+- **态势摘要行**：标签下方常驻一行，显示当前状态、运行时长、目标进度、覆盖率、
+  暂停原因（如「你手动暂停了任务」）与当前意图走马灯。
+- **已完成任务可继续扫描**：任务进入终态后仍可点「继续扫描」重新 admit 回运行态
+  （走与新建/重跑同一条 `admitTask` 通道，并发上限与排队照常生效）。
+  此前该能力后端已存在，但 UI 只给了一个禁用的「已完成」死按钮，
+  用户需绕到「任务配置 → 新增目标」才能触发。
+  配套：已完成任务可设「定时开启」（到点自动接着扫），「定时关闭」则被拒。
+- **任务级探索策略**：决定「深挖一条链」还是「先把资产铺满」。四档：
+  `默认（原版）` / `均衡` / `深度优先` / `广度优先`。
+  **默认档即 ARTEX 原版行为**——不注入量化仲裁、不推进欠账、不输出结论，
+  完全依赖原版软规则，不改变既有行为。后三档共用同一套仲裁判定，阈值不同且可逐项覆盖。
+  未测资产数、占比、陈旧时长、连续空转次数任一越界时，本轮第一个意图必须是覆盖类。
+  **冲突时优先级为 目标 > 操作约束 > 策略**：策略只是可让步的调度偏好，
+  不能否决目标（否则任务停摆）、也不能否决约束。目标是「打穿某主机」这类
+  单一成果时，覆盖阈值不适用。
+  越界时允许一轮**宽限**（可先深挖），但按「未测数是否真降」记账，连续欠账
+  2 轮后强制转——防止宽限变成永久豁免。
+  配套 `graph_overview` 暴露 `untested_surface`（含 `stale`）与
+  `sites_without_endpoints` 与 `exploration_balance`，让 planner 真的看得到该往哪铺。
+- **策略视图**（任务详情 → 策略视图）：沙盘 / 流向 / 台账三视图，把目标、操作约束、
+  探索策略与意图的真实关联（资产 `asset_ids`、上游 `derived_from`、产出 `yields`）
+  和可计算状态（空转、越界）直观化。不臆造「意图推进了哪个目标」——
+  那需要 LLM 判定。沙盘三栏分别标注优先级（目标最高 / 约束硬边界 / 策略可让步），
+  越界时横幅列出具体原因与已让位轮数。
+- **任务级定时开关**（类似空调的定时开/关）：在任务配置里选「N 小时 M 分钟后
+  开启/关闭」，到点由调度器执行一次。动作按任务当前状态自动切换——在跑就给
+  「定时关闭」，停着就给「定时开启」，用户不需要理解 pause/resume。
+  设定后态势摘要行常驻「⏰ 26 分钟后关闭」倒计时。
+  - 与「计划任务」的区别：计划任务是日历窗口（按周/按日重复、有起止时刻，适合
+    周期性排班）；定时开关是一次性相对倒计时，适合「今晚 2 点前把它停了」这类临时意图。
+  - 持久化在 `tasks.scheduled_at` / `tasks.scheduled_action`，服务重启后仍生效；
+    若重启时已过期，第一轮 tick 立即补执行而不是静默丢弃。
+  - 静默丢弃或重复触发都是错的：执行成功后才清空，失败保留待下一轮重试。
+  - **任务在到点前已完成**：定时器直接丢弃、不改任何状态、不重试。
+    判定必须以 DB 真实 status 为准（内存 lifecycle 可能滞后，用它会让
+    `applyTaskControl` 走「已经暂停」分支误报成功，留下 done+paused 的脏状态）。
 
 ### 7.4 资产与流量
 
@@ -578,7 +755,6 @@ worker 领取有五道前门（并发、任务态、Frontier、CAS、预算/截�
 - 授权范围：企业/公司 + 任务 scope，工具与资产写入受 scope 约束。
 - MITM 流量：`:8788` 录制经代理的请求/响应，支持检索、回看、导出与证据快照。
 - 请求重放：类 Burp Repeater，支持历史、过滤、SSRF 防护。
-- ScopeSentry 同步：按项目/任务拉取资产并入库。
 
 ### 7.5 漏洞与报告
 
@@ -611,6 +787,19 @@ worker 领取有五道前门（并发、任务态、Frontier、CAS、预算/截�
 - 自更新：检查 GitHub Release → 下载 → SHA256 → 冒烟 → 暂存 → 原子换装 → 失败回滚。
 - 配置迁移：`start.sh export-config` / `import-config`，19 类配置 + MCP 二进制打包校验。
 - 账户：首启安装、JWT、Basic Auth、登录限流、管理员密码重置。
+
+### 7.9 界面结构
+
+- **侧边栏为可折叠分栏**（不是静态分组标签）：工作台 / 任务管理 / 交付中心 / 拦截审批 /
+  资产管理 / 流量分析 / Agentruntime-review / 能力中心 / 审计日志 / 系统，各自可收起展开，
+  支持三级嵌套（如拦截规则 → 工具拦截 / 资产拦截）。激活项按最长前缀匹配，
+  避免 `/function/tasks` 与 `/function/tasks/approvals` 同时高亮。
+- **统一三态**：页面不只区分「有数据/无数据」，而是「加载中（骨架）/ 失败（错误+重试）/
+  确实为空」。此前多处 `.catch(() => setXxx([]))` 让失败与空态无法区分。
+- **无感刷新**：页面隐藏即暂停轮询、请求不堆积、失败退避；列表页只在「从没拿到过数据」
+  时才用骨架屏——每轮轮询都切骨架会让高度塌缩、滚动被钳回顶部。
+  改完代码后前端缓存由 `server/webui_embed.go` 的 `setWebUICacheHeaders` 控制：
+  HTML `no-cache`，`_next/static/*` 内容哈希 + `immutable`。
 
 ---
 
@@ -766,7 +955,6 @@ artex-ld/
 | --- | --- | --- |
 | [GodzillaSuper](https://github.com/Xaaaa-bip/GodzillaSuper) | webshell 管理 + 立足点实连验证（`shell_list` / `shell_test`），`trace_cleaner` 依赖 | Java 17+，从 Releases 下载 `gsl5.jar`：`java -jar gsl5.jar mcp 9123 127.0.0.1`，SSE `http://127.0.0.1:9123/sse` |
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | 浏览器操作、资产探测、截图取证 | `npx @playwright/mcp --headless` |
-| [ScopeSentry](https://github.com/DoubleShark/ScopeSentry) | 资产测绘同步 | 按其 README 部署，HTTP 方式接入，API Key 在 ScopeSentry 侧生成 |
 
 远程 MCP 支持 `http`（Streamable HTTP）与 `sse`（旧版）：旧版 SSE 用 `GET /sse` 建流，
 再通过返回的 `/message?sessionId=...` 收发 JSON-RPC；URL 填 `/sse`，请求头按 `Authorization=Bearer <token>` 配置。

@@ -108,10 +108,12 @@ rustup default stable
 yay -S rgx-search-git
 ```
 
-On macOS, from Homebrew — the formula is in `Formula/rgx.rb`, and
-`scripts/publish-homebrew.sh` opens the pull request to homebrew-core:
+On macOS, from the project's own Homebrew tap — the formula is in
+`Formula/rgx.rb`, and `scripts/publish-homebrew.sh` pushes it to
+`danalec/homebrew-rgx` (not homebrew-core):
 
 ```sh
+brew tap danalec/rgx
 brew install rgx
 ```
 

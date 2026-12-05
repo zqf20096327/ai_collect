@@ -290,6 +290,23 @@ note. Add the site to the home screen and it opens like an app.
 
 ---
 
+## 🧩 ScribeDog in VS Code
+
+The same editor as a lightweight VS Code extension, made for the Markdown
+between you and your coding agent: specs, plans and design notes read like a
+document, an outline beside them takes you through long specs, and
+Ctrl+Shift+A hands the selected lines to GitHub Copilot, Claude Code or Codex.
+VS Code still does the saving, so git, auto-save and Hot Exit
+work as usual, and the editor takes its colours from your VS Code theme.
+
+<img src="docs/images/scribe-dog-vscode-code-agent.gif" alt="Three acceptance criteria of a spec are selected in ScribeDog, Ctrl+Shift+A sends them to Claude Code as a reference to lines 26 to 28 of the file, and an instruction is typed into Claude Code's chat" width="700">
+
+<img src="docs/images/scribe-dog-vscode.png" alt="A design note from a project's docs folder open in the ScribeDog editor inside VS Code, with a callout, a Mermaid diagram, a table and a checklist" width="700">
+
+[Read more →](docs/vscode.md)
+
+---
+
 ## 🔒 Privacy first
 
 - No telemetry, no analytics. The one automatic network call is an optional update check on Windows, which you can turn off.

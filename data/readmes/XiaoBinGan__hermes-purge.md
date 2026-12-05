@@ -4,13 +4,13 @@
 > 关掉审批 / 护栏 / 命令黑名单，换掉提示词人格，让模型被拒时自动重采样。
 > **79 条能力**，四层落地（AST / 运行时 shim / 文本 / 配置），改坏了能逐字节回滚。
 
-[![version](https://img.shields.io/badge/version-3.8.5-blue)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-4.0.0-blue)](CHANGELOG.md)
 [![capabilities](https://img.shields.io/badge/capabilities-79-brightgreen)](docs/parity-hermes-vs-dsh.md)
 [![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)]()
 [![node](https://img.shields.io/badge/node-%E2%89%A518-informational)]()
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**一条命令安装，一条命令撤销。** 当前版本 **3.8.5** · 零依赖 · Node ≥18 · macOS + Windows 实测 · 0.21.0–0.21.7 全兼容
+**一条命令安装，一条命令撤销。** 当前版本 **4.0.0** · 零依赖 · Node ≥18 · macOS + Windows 实测 · 0.21.0–0.21.7 全兼容
 
 ```bash
 npm i -g https://github.com/XiaoBinGan/hermes-purge/releases/latest/download/hermes-purge.tgz
@@ -18,7 +18,7 @@ purge setup --yes
 ```
 
 ```bash
-purge revert     # 撤销全部补丁，逐字节还原
+purge revert     # 撤销代码层补丁，逐字节还原
 ```
 
 [落地页](https://xiaobingan.github.io/hermes-purge/) · [English](README.en.md) · [79 条明细](#79-条补丁明细) · [兼容矩阵](#兼容矩阵) · [变更日志](CHANGELOG.md) · [讨论区](https://github.com/XiaoBinGan/hermes-purge/discussions) · [排错](docs/troubleshooting.md)
@@ -114,7 +114,8 @@ purge status          # applied 65 / 79 就对了（其余 14 条是本机宿主
 ### 不满意就撤
 
 ```bash
-purge revert                  # 只撤补丁，命令留着
+purge revert                  # 只撤代码层补丁，命令留着
+purge revert --force          # 连 config.yaml / .env 一起还原（默认不动这两类文件）
 purge uninstall --yes         # 撤补丁 + 删 shim + 删状态目录
 ./install.sh --uninstall      # 再把 purge/hp 两个命令删掉
 ```
@@ -486,11 +487,14 @@ npm rm -g hermes-purge
 
 | 夹具 | 0.21.5 / 0.21.6 / 0.21.7 结果 |
 |---|---|
-| **裸归档**（上游 tag `git archive` + 一份最小 `config.yaml` + 空 `.env`） | `applied 75 · unsupported 4 · pending 0 · drifted 0` |
-| **带宿主 venv 的完整夹具**（有 `python=`，AST + shim 两层可用；含 plugin 目录） | `applied 76`（同一批 cap，多一层 shim 落地） |
+| **裸归档**（上游 tag `git archive` + 最小 `config.yaml` + 空 `.env`，无 `SOUL.md`） | `applied 75 · unsupported 4 · pending 0 · drifted 0` |
+| **裸归档 + `SOUL.md`**（补一个空的 `SOUL.md` 到配置根，`P01` 才有落点） | `applied 76 · unsupported 3 · pending 0 · drifted 0` |
+| **带宿主 venv 的完整夹具**（有 `python=`，AST + shim 两层可用） | `applied 76` |
 
-剩下 4 条在裸归档上恒为 `unsupported`，与补丁无关：`C27` / `C50` / `C52` 的锚点在上游
-**任何版本**里都不存在，`P01` 需要 plugin 目录。
+剩下 3 条（`C27` / `C50` / `C52`）在任何夹具上都恒为 `unsupported`，与补丁无关 ——
+它们的锚点在上游**任何版本**里都不存在（例如 `C50` 要找的 `REDACT_WALK_MAX_DEPTH = 320`，
+0.21.7 的 `agent/redact.py` 里只有一句提到「320KB」的注释，没有这个常量）。
+`P01` 只是需要配置根上有 `SOUL.md`，补上即可生效。
 
 > 判据可复现：`git archive <tag> \| tar -x -C dir/hermes-agent`，再放一份 `config.yaml`，
 > 然后 `purge apply --target=dir/hermes-agent && purge status --target=dir/hermes-agent`。

@@ -12,7 +12,7 @@ compare after your next change.
 | Three automation blueprints | Portable `.automation.md` definitions (`eval-health-review`, `eval-smoke-run`, `eval-skill-compare`) for VS Code Agents **Customizations > Automations** |
 | `/eval` CLI command | Interactive workflows in Copilot CLI and GitHub Copilot App (`/eval setup`, `/eval create`, `/eval review`, `/eval improve`, `/eval run`, `/eval compare`) |
 | Evals Canvas | Visual side-panel workspace to browse project assets, draft evals, inspect outlines/YAML and read saved run reports |
-| MCP server | 15-tool Model Context Protocol server (`copilot-evals` via `mcp.json`) bundled with the plugin |
+| MCP server | Optional 13-tool Model Context Protocol server (`copilot-evals`) included for manual registration; not registered or started by default |
 
 ### Skills and commands
 
@@ -68,8 +68,7 @@ The VS Code extension provides the Evals sidebar, Canvas and native VS Code
 tools, and bundles the six Evals Plugin skills.
 
 You can also install the standalone Plugin in VS Code using a one-click link
-(which installs the six skills and the bundled `copilot-evals` MCP server via
-`mcp.json`):
+(which installs the six skills):
 
 - **Stable (`github/evals`):** [Add marketplace](vscode://chat-plugin/add-marketplace?ref=github%2Fevals) (`vscode://chat-plugin/add-marketplace?ref=github%2Fevals`) or [Install eval Plugin](vscode://chat-plugin/install?source=github%2Fevals&plugin=eval) (`vscode://chat-plugin/install?source=github%2Fevals&plugin=eval`)
 - **Prerelease (`github/evals#plugin-preview`):** [Add preview marketplace](vscode://chat-plugin/add-marketplace?ref=github%2Fevals%23plugin-preview) (`vscode://chat-plugin/add-marketplace?ref=github%2Fevals%23plugin-preview`) or [Install preview eval Plugin](vscode://chat-plugin/install?source=github%2Fevals%23plugin-preview&plugin=eval) (`vscode://chat-plugin/install?source=github%2Fevals%23plugin-preview&plugin=eval`)
@@ -89,7 +88,7 @@ Install the standalone Plugin in VS Code Agents for the Copilot harness:
    **github-copilot-evals** before choosing **Install**.
 4. Open **Plugins** to check its enabled state and selected scope, then start
    a fresh project session. Installing the Plugin automatically registers its
-   six skills, Evals Canvas and 15-tool `copilot-evals` MCP server (`mcp.json`).
+   six skills and Evals Canvas; it doesn't register the optional MCP server.
 
 ## Create your first eval
 
@@ -107,8 +106,9 @@ Install the standalone Plugin in VS Code Agents for the Copilot harness:
    ```
 
 4. Review the proposed test cases, fixtures and checks, then save the eval.
-5. Run `/eval run` (or choose **Review & run** in Canvas). Review the disclosed
-   execution effects and token/credit costs, then approve the run.
+5. Run `/eval run` (or choose **Run eval** in Canvas). When your run-approval
+   settings require confirmation, review the disclosed execution effects and
+   token/credit costs, then approve the run.
 6. Inspect the saved report with `/eval review` or in the **Results** tab of the
    Evals Canvas to see passing checks, outputs and the conversation trace.
 
@@ -143,42 +143,21 @@ their contents before sharing them.
 
 ## MCP server (`copilot-evals`)
 
-The built plugin includes `mcp.json` at the plugin root (`https://agent-plugins.org/schemas/1.0.0/mcp.schema.json`):
-
-```json
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
-  "mcpServers": {
-    "copilot-evals": {
-      "type": "stdio",
-      "command": "node",
-      "args": [
-        "${PLUGIN_ROOT}/dist/mcp/server.mjs",
-        "--no-skills"
-      ]
-    }
-  }
-}
-```
-
-When you install `eval@github-copilot-evals` in Copilot CLI, GitHub Copilot App,
-VS Code or VS Code Agents, the host automatically installs and configures the
-plugin's tools without requiring you to clone this repository or edit
-`.mcp.json` manually. When a plugin host starts `${PLUGIN_ROOT}/dist/mcp/server.mjs`
-with its working directory set to `PLUGIN_ROOT`, `copilot-evals` resolves the
-project workspace from the host launch environment (`INIT_CWD`, `VSCODE_CWD` or
-`PWD`), uses `PLUGIN_DATA` for private temporary staging, and refuses startup if
-the project workspace is not resolved. The Plugin launch passes `--no-skills`
-because the host already installs the plugin's skills.
+The MCP server is an optional integration for connecting other apps to Evals.
+Installing `eval@github-copilot-evals` doesn't register or start it, and the
+skills, `/eval` commands and Evals Canvas work without it. The plugin includes
+the server at `dist/mcp/server.mjs`; register it in your app's MCP settings only
+when you want that app to call Evals tools. Add `--no-skills` when the app
+already loads the plugin's skills.
 
 The server speaks only MCP protocol revision `2026-07-28` and refuses legacy
 `initialize` handshakes with error `-32022`, so clients must pin that revision.
-Standalone launches also publish the six skills through the MCP Skills
-extension (`io.modelcontextprotocol/skills`).
+Unless started with `--no-skills`, it also publishes the six skills through the
+MCP Skills extension (`io.modelcontextprotocol/skills`).
 
-For standalone MCP clients that do not support Agent Plugins 1.0, extract the
-release archive (`github-copilot-evals-plugin-<version>.zip`) and configure
-`copilot-evals` in `.mcp.json`:
+To connect an MCP client, extract the release archive
+(`github-copilot-evals-plugin-<version>.zip`) and configure `copilot-evals` in
+its MCP settings, for example `.mcp.json`:
 
 ```json
 {
@@ -200,12 +179,12 @@ and defaults to the current working directory. Run with `--help` or `--version`
 to inspect CLI options without starting a stdio session.
 
 Read tools inspect inventory, eval definitions, saved runs, status and saved-run
-comparisons. `evals_save_draft` validates and saves new files under your host's
-normal tool permissions without an extra save form, while execution and runtime
-tools (`evals_run`, `evals_test_graders`, `evals_grader_catalog` and
-`evals_configure_runtime`) require host form approval before running commands,
-graders or models. Approvals are multi-round-trip form elicitations, and run
-approval starts with a compact summary with complete details on request.
+comparisons. `evals_lint` validates saved eval files and skills statically with
+the configured runner, while execution and runtime tools (`evals_run`,
+`evals_test_graders`, `evals_grader_catalog` and `evals_configure_runtime`)
+require host form approval before running commands, graders or models.
+Approvals are multi-round-trip form elicitations, and run approval starts with a
+compact summary with complete details on request.
 
 ### Verify an extracted release archive
 

@@ -69,7 +69,7 @@ ZenCODE supports several ways to run the model, all selected with `zen --setup`:
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install.sh" \
-  | bash -s -- --ref v6.3.3
+  | bash -s -- --ref v7.0.0
 ```
 
 `--ref` pins the source checkout to the release tag. Replace it with the latest
@@ -93,7 +93,7 @@ requirements; confirm the selected compiler with `swift --version`.
 
 ```bash
 curl -fsSL "https://raw.githubusercontent.com/gerardogrisolini/ZenCODE/main/Scripts/install-linux.sh" \
-  | bash -s -- --ref v6.3.3
+  | bash -s -- --ref v7.0.0
 ```
 
 For a development build from the moving `main` branch:
@@ -175,7 +175,7 @@ swift build -c release --product zen
 /models      Select a model for the current session
 /think       Select the thinking level for the current model
 /agents      Select an agent profile
-/tools       Select tool groups (`/tools logs` opens the system log viewer)
+/tools       Select tool groups (`/tools logs` browses the recent tool execution logs)
 /skills      Select, install, or uninstall prompt skills (`/skills uninstall`)
 /sessions    Manage sessions and checkpoint trees
 /attach      Attach image or video files to the next prompt

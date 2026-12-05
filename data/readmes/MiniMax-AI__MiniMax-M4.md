@@ -1,9 +1,6 @@
 <div align="center">
-  <img width="60%" src="figures/logo.svg" alt="MiniMax">
+  <img width="100%" src="figures/logo.jpeg" alt="MiniMax M4 — Scaling Model Intelligence Under Compute Constraints">
 </div>
-
-<h1 align="center">MiniMax-M4</h1>
-
 <p align="center">
   <a href="https://agent.minimax.io/" target="_blank"><img src="https://img.shields.io/badge/MiniMax%20Code-FF6C37?style=for-the-badge&logo=minimax&logoColor=white" alt="MiniMax Code"></a>
   <a href="https://platform.minimax.io/docs/guides/text-generation" target="_blank"><img src="https://img.shields.io/badge/API-FF6C37?style=for-the-badge&logo=minimax&logoColor=white" alt="API"></a>

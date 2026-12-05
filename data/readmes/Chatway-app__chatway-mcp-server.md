@@ -5,12 +5,12 @@
 <h1 align="center">Chatway MCP Server: Connect AI Agents to Customer Support</h1>
 
 <p align="center">
-  Let ChatGPT, Claude, Gemini, Cursor, and other AI agents read and manage your
+  Let ChatGPT, Claude, Gemini, Grok Build, and other AI agents read and manage your
   <a href="https://chatway.app">Chatway</a> live chat conversations, support tickets, and contacts.
 </p>
 
 <p align="center">
-  <a href="https://go.chatway.app/register"><strong>Create a free Chatway account</strong></a> ·
+  <a href="https://developers.chatway.app/mcp/guides.mcp_create_account"><strong>Get started with Chatway MCP</strong></a> ·
   <a href="https://developers.chatway.app/mcp/guides.mcp_connect_clients">Setup guides</a> ·
   <a href="https://developers.chatway.app/mcp/guides.mcp_overview">Documentation</a> ·
   <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Chatway-app%2Fchatway/versions/latest">Chatway on the Official MCP Registry</a>
@@ -26,7 +26,8 @@ search your knowledge base, and organize contacts, all in plain language. Pair i
 a new message or event happens.
 
 **Available on every Chatway plan, including Free.** There is nothing to install or host and no
-API key to manage: add the server URL to your AI client and sign in with your Chatway account.
+API key to manage. Connect Chatway to your AI client and create a free account during OAuth
+authorization without setting a password, or sign in to your existing account.
 
 [Chatway Live Chat](https://chatway.app) is an AI-powered customer support platform for live chat,
 AI chatbots, WhatsApp, Facebook Messenger, Instagram, and more, with a shared team inbox,
@@ -36,8 +37,8 @@ automation, knowledge base, and mobile apps for iOS and Android.
 |---|---|
 | Server URL | `https://mcp.chatway.app/mcp` |
 | Transport | Streamable HTTP |
-| Authentication | OAuth 2.1 (sign in with Chatway, no API key) |
-| Who can connect | Chatway workspace owners and admins |
+| Authentication | OAuth 2.1 (create an account or sign in during authorization, no API key) |
+| Who can connect | New users, who create a free account while connecting, and owners and admins of existing workspaces |
 | Plans | All plans, including Free (tag and custom data tools require a paid plan) |
 | Registry name | `io.github.Chatway-app/chatway` |
 
@@ -54,10 +55,18 @@ automation, knowledge base, and mobile apps for iOS and Android.
 
 ## Quick start
 
-1. [Create a free Chatway account](https://go.chatway.app/register) if you don't have one.
-2. Using ChatGPT or Codex? [Install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8). For other clients, add `https://mcp.chatway.app/mcp` as a custom (remote) MCP connector.
-3. Sign in to Chatway when prompted and choose the widgets, channels, and permissions to share.
-4. Ask your assistant something like "Show my latest unresolved Chatway conversations."
+No existing Chatway account is required. Connect Chatway to your MCP client and create a free
+account directly during OAuth authorization, or sign in to your existing account.
+
+1. Using ChatGPT or Codex? [Install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8). For other clients, add `https://mcp.chatway.app/mcp` as a remote MCP connector.
+2. Start the connection. Create a free Chatway account without a password, or choose **Sign in** if you already have an account.
+3. Select the widgets, channels, and permissions to share and approve access.
+4. Ask your assistant: "Show my latest unresolved Chatway conversations."
+
+New users receive an email to verify their address and set a password later. Verifying signs out
+other dashboard sessions; connected AI agents stay connected if you open the link in the browser
+you signed up in, and otherwise need to reconnect. See
+[Create a Chatway account with your AI agent](https://developers.chatway.app/mcp/guides.mcp_create_account).
 
 ## Supported clients
 
@@ -69,11 +78,10 @@ automation, knowledge base, and mobile apps for iOS and Android.
 | Codex | [Install the official plugin](#codex) |
 | Claude | [Connect Claude](#claude) |
 | Gemini CLI | [Install the extension](#gemini-cli) |
-| Cursor | [Install the plugin](#cursor) |
+| Grok Build | [Install the plugin](#grok-build-formerly-cursor) |
 | GitHub Copilot (VS Code) | [Add the server](#github-copilot-vs-code) |
 | Cline | [Add the server](#cline) |
 | goose | [Add the extension](#goose) |
-| Grok Build | [Install the plugin](#grok-build) |
 | Replit | [Add to Replit](#replit) |
 
 **Works with any client that supports remote MCP servers with OAuth**
@@ -101,7 +109,7 @@ every tool and its parameters.
 
 [![Skills.sh Installs](https://skills.sh/b/Chatway-app/chatway-mcp-server)](https://skills.sh/Chatway-app/chatway-mcp-server)
 
-Make your AI agents more powerful with **Chatway Agent Skills**, ready-to-use workflows that help ChatGPT, Claude, Cursor, Codex, and other compatible AI agents manage customer support through Chatway.
+Make your AI agents more powerful with **Chatway Agent Skills**, ready-to-use workflows that help ChatGPT, Claude, Grok Build, Codex, and other compatible AI agents manage customer support through Chatway.
 
 While the [Chatway MCP Server](https://mcp.chatway.app/mcp) gives AI agents access to your customer conversations, contacts, and support tools, **Agent Skills teach them how to use those tools to complete specific customer support tasks.**
 
@@ -160,7 +168,7 @@ Once installed, ask your AI agent:
 - **Work with your favorite AI agents:** Use compatible Agent Skills clients alongside Chatway MCP.
 - **Start for free:** Chatway MCP is available on all plans, including Free. Some capabilities require a paid plan.
 
-[Explore Chatway Agent Skills](https://github.com/Chatway-app/chatway-mcp-server/tree/main/skills) | [Create a Free Chatway Account](https://go.chatway.app/register)
+[Explore Chatway Agent Skills](https://github.com/Chatway-app/chatway-mcp-server/tree/main/skills) | [Get started with Chatway MCP](https://developers.chatway.app/mcp/guides.mcp_create_account)
 
 ## Real-time events with webhooks
 
@@ -231,7 +239,7 @@ passwords. It then confirms the connection and helps you check it with a test me
 
 ## Install Chatway on your website with a coding agent
 
-Coding agents such as Claude Code, Codex, Cursor, and Replit can add Chatway to your website
+Coding agents such as Claude Code, Codex, Grok Build, and Replit can add Chatway to your website
 without you copying the script from the dashboard. For step-by-step help with your framework or
 platform (Shopify, Wix, WordPress, Webflow, Squarespace and more), add the
 [Install Chatway skill](skills/chatway-install/SKILL.md):
@@ -242,8 +250,8 @@ npx skills add Chatway-app/chatway-mcp-server --skill chatway-install
 
 Then:
 
-1. Connect the Chatway MCP server and approve access. If you do not have an account, sign up at
-   [chatway.app](https://chatway.app) first.
+1. Connect the Chatway MCP server. Create a free account during OAuth authorization or sign in to
+   your existing account, then approve access.
 2. Ask the agent: "Install Chatway on this website."
 3. The agent calls `get-installation-code` and gets your account's `script_html`. The installation
    ID identifies your Chatway account, not a widget, so no widget needs to be chosen.
@@ -271,7 +279,7 @@ Connect Chatway to ChatGPT to search customer conversations, manage support tick
 **Recommended: install the official Chatway plugin**
 
 1. [Install the Chatway plugin in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8).
-2. Click **Install** and connect your Chatway account.
+2. Click **Install** and connect Chatway. Create a free account during authorization or sign in to your existing account.
 3. Select the widgets, channels, and permissions you want ChatGPT to access.
 4. Start a conversation and ask: "Show my latest unresolved Chatway conversations."
 
@@ -281,7 +289,7 @@ Connect Chatway to ChatGPT to search customer conversations, manage support tick
 2. Enable **Developer mode** (requires an eligible ChatGPT plan).
 3. Open **Browse Plugins**, click **+**, and create a custom MCP app named `Chatway`.
 4. Enter `https://mcp.chatway.app/mcp` as the MCP server URL and select **OAuth** authentication. Leave the Client ID and Client Secret empty.
-5. Sign in to Chatway and authorize the widgets, channels, and permissions you want ChatGPT to access.
+5. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account, then authorize the widgets, channels, and permissions you want ChatGPT to access.
 
 Custom connections depend on your ChatGPT plan and workspace settings.
 
@@ -289,7 +297,7 @@ Custom connections depend on your ChatGPT plan and workspace settings.
 
 ### Codex
 
-**Recommended:** [install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8) and connect your Chatway account.
+**Recommended:** [install the official Chatway plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac4cc03229c8191a4ee6465d9c514f8) and connect Chatway. Create a free account during authorization or sign in to your existing account.
 
 **Advanced:** add the server manually with the CLI. The configuration is shared with the ChatGPT desktop app and the IDE extension.
 
@@ -308,7 +316,7 @@ Connect Chatway to Claude to manage customer conversations, draft or send replie
 2. Click **+ Add → Add custom connector**.
 3. Enter `Chatway` as the name and paste `https://mcp.chatway.app/mcp` as the remote MCP server URL.
 4. Follow the connector setup flow, using automatic OAuth registration when prompted. No API key or manually created client credentials are required.
-5. Click **Connect**, sign in to Chatway, and authorize the widgets, channels, and permissions Claude can access.
+5. Click **Connect**. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account, then authorize the widgets, channels, and permissions Claude can access.
 6. Ask Claude: "Summarize my latest Chatway support conversations."
 
 For Claude Team or Enterprise, an organization owner may need to add the connector first. The connection also works with Claude Desktop and other supported Claude clients.
@@ -325,13 +333,13 @@ Install the Chatway extension in [Gemini CLI](https://github.com/google-gemini/g
 gemini extensions install https://github.com/Chatway-app/chatway-mcp-server
 ```
 
-Then start `gemini` and sign in to Chatway:
+Then start `gemini` and authorize Chatway:
 
 ```
 /mcp auth chatway
 ```
 
-A browser window opens to sign in to Chatway and approve access. Once connected, `/mcp list`
+A browser window opens where you can create a free account without a password or sign in to your existing account, then approve access. Once connected, `/mcp list`
 shows the `chatway` server and its tools.
 
 | Task | Command |
@@ -340,21 +348,41 @@ shows the `chatway` server and its tools.
 | Uninstall | `gemini extensions uninstall chatway` |
 | Re-authenticate | `/mcp auth chatway` |
 
-Gemini CLI receives the OAuth callback on `localhost`, so sign in on the same machine where
-Gemini CLI is running.
+Gemini CLI receives the OAuth callback on `localhost`, so complete authorization on the same
+machine where Gemini CLI is running.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
-Install the **Chatway** plugin from the [Cursor Marketplace](https://cursor.com/marketplace).
+**Desktop app**
+
+Install the **Chatway** plugin from the [Grok Build Marketplace](https://cursor.com/marketplace).
 The plugin adds the Chatway MCP server and a Chatway rule that guides the agent to confirm before
 sending replies or making destructive changes.
 
-1. Install the plugin, then open **Cursor Settings → MCP** (or **Tools & MCP**).
-2. Next to the `chatway` server, click **Connect** (or **Needs login**) and sign in to Chatway.
+1. Install the plugin, then open **Settings → MCP** (or **Tools & MCP**).
+2. Next to the `chatway` server, click **Connect** (or **Needs login**). When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account, then approve access.
 3. Once connected, the Chatway tools are listed under the server and available to the agent.
 
 If you previously added Chatway manually in `~/.cursor/mcp.json`, remove that entry so only the
 plugin's server is used.
+
+**Terminal**
+
+This repository is also a Grok Build terminal plugin: it bundles the Chatway MCP server
+(`.mcp.json`) and the [Agent Skills](#agent-skills-ready-to-use-ai-customer-support-workflows) in
+`skills/`.
+
+Open `/plugins` in Grok Build, go to the **Marketplace** tab, and install **chatway**. Then open
+`/mcps`, select `chatway`, and press `i` to authorize Chatway in your browser: create a free account without a password or sign in to your existing account, then approve access.
+
+To add only the MCP server:
+
+```bash
+grok mcp add --transport http chatway https://mcp.chatway.app/mcp
+```
+
+Grok Build opens Chatway's authorization screen, where you can create a free account or sign in, the first time it uses the server and stores the token in
+`~/.grok/mcp_credentials.json`. Then try: "List my 5 most recent unresolved Chatway conversations."
 
 ### GitHub Copilot (VS Code)
 
@@ -363,7 +391,7 @@ Chatway works with GitHub Copilot Chat in VS Code in **Agent** mode.
 1. Open the Command Palette (`Cmd/Ctrl + Shift + P`) and run **MCP: Add Server**.
 2. Choose **HTTP**, then **Workspace** or **Global**.
 3. Paste `https://mcp.chatway.app/mcp` and name the server `chatway`.
-4. Trust the server when VS Code asks, then sign in to Chatway in the browser window that opens.
+4. Trust the server when VS Code asks. In the browser window that opens, create a free account without a password or sign in to your existing account, then approve access.
 5. In Copilot Chat, switch to **Agent** mode. The Chatway tools appear in the tools picker.
 
 Or add it to `mcp.json` yourself (`.vscode/mcp.json` for a workspace, or **MCP: Open User
@@ -392,8 +420,9 @@ Ask Cline: "Set up the Chatway MCP server from https://github.com/Chatway-app/ch
 Cline follows [llms-install.md](llms-install.md) to add the server.
 
 To add it yourself, open **MCP Servers → Remote Servers**, enter `chatway` as the name, paste
-`https://mcp.chatway.app/mcp`, choose **Streamable HTTP**, click **Add Server**, and sign in to
-Chatway when prompted. Or add this to Cline's MCP settings JSON:
+`https://mcp.chatway.app/mcp`, choose **Streamable HTTP**, click **Add Server**. When Chatway's
+authorization screen opens, create a free account without a password or sign in to your existing
+account, then approve access. Or add this to Cline's MCP settings JSON:
 
 ```json
 {
@@ -414,7 +443,8 @@ connection fails with HTTP `400`.
 
 **goose Desktop:** open **Extensions → Add custom extension**, enter `Chatway` as the name, choose
 **Streamable HTTP**, paste `https://mcp.chatway.app/mcp` as the endpoint, and click **Add**. A
-browser window opens so you can sign in to Chatway and choose what goose can access.
+browser window opens so you can create a free Chatway account without a password or sign in to your
+existing account, then choose what goose can access.
 
 Or paste this install link into your browser to add it in one step:
 
@@ -424,32 +454,16 @@ goose://extension?type=streamable_http&url=https%3A%2F%2Fmcp.chatway.app%2Fmcp&i
 
 **goose CLI:** run `goose configure`, choose **Add Extension → Remote Extension (Streamable HTTP)**,
 enter `chatway` as the name and `https://mcp.chatway.app/mcp` as the endpoint. Leave the request
-headers empty: goose opens the Chatway sign-in in your browser the first time it connects.
+headers empty: goose opens Chatway's authorization screen in your browser the first time it connects. Create a
+free account without a password or sign in to your existing account, then approve access.
 
 Then try: "List my 5 most recent unresolved Chatway conversations."
-
-### Grok Build
-
-This repository is a Grok Build plugin: it bundles the Chatway MCP server (`.mcp.json`) and the
-[Agent Skills](#agent-skills-ready-to-use-ai-customer-support-workflows) in `skills/`.
-
-Open `/plugins` in Grok Build, go to the **Marketplace** tab, and install **chatway**. Then open
-`/mcps`, select `chatway`, and press `i` to sign in to Chatway in your browser.
-
-To add only the MCP server:
-
-```bash
-grok mcp add --transport http chatway https://mcp.chatway.app/mcp
-```
-
-Grok opens the Chatway sign-in the first time it uses the server and stores the token in
-`~/.grok/mcp_credentials.json`. Then try: "List my 5 most recent unresolved Chatway conversations."
 
 ### Replit
 
 [![Add to Replit](https://replit.com/badge?caption=Add%20to%20Replit)](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IkNoYXR3YXkiLCJiYXNlVXJsIjoiaHR0cHM6Ly9tY3AuY2hhdHdheS5hcHAvbWNwIn0=)
 
-Click **Add to Replit** above, then **Test & save** and sign in to Chatway. To add it manually,
+Click **Add to Replit** above, then **Test & save**. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account, then approve access. To add it manually,
 open [replit.com/integrations](https://replit.com/integrations), choose **MCP → + Add MCP server**,
 enter `Chatway` as the display name and `https://mcp.chatway.app/mcp` as the server URL.
 
@@ -461,7 +475,7 @@ app you build on Replit, pair it with [Chatway webhooks](#real-time-events-with-
 
 Chatway is available in the [Docker MCP Catalog](https://hub.docker.com/mcp). In Docker Desktop,
 open **MCP Toolkit → Catalog**, search for **Chatway** and add it. Then open its **OAuth** tab,
-click **Authorize** and sign in to Chatway. Connect your AI client under **MCP Toolkit → Clients**.
+click **Authorize**. When Chatway's authorization screen opens, create a free account without a password or sign in to your existing account, then approve access. Connect your AI client under **MCP Toolkit → Clients**.
 
 From the command line:
 
@@ -473,20 +487,25 @@ docker mcp oauth authorize chatway
 ### Other clients
 
 Add `https://mcp.chatway.app/mcp` as a remote MCP server using the Streamable HTTP transport and
-complete the Chatway sign-in. Client-specific steps for Grok, Devin, and others are in the
+complete Chatway authorization: create a free account without a password or sign in to your
+existing account, then approve access. Client-specific steps for Grok, Devin, and others are in the
 [setup guides](https://developers.chatway.app/mcp/guides.mcp_connect_clients).
 
 ## Troubleshooting
 
 - **Tools missing or `401` errors:** reconnect or re-authenticate the `chatway` server in your
   client. Tokens are revoked when the connection is disconnected in Chatway.
-- **Can't approve access:** only Chatway workspace owners and admins can connect an assistant.
+- **Can't approve access:** in an existing workspace, only owners and admins can connect an
+  assistant. New users can create a free account during authorization instead.
+- **Connection stopped working after verifying your email or resetting your password:** reconnect the
+  Chatway MCP server in your AI client. Verifying from a different browser than the one you signed
+  up in, or resetting your password, disconnects AI agents.
 - **A tool isn't available:** that permission wasn't granted, or the tool requires a paid plan.
   Change permissions under **AI → External AI** in Chatway, or reconnect.
 
 ## Security and data protection
 
-- **You choose what to share.** During sign-in you pick which widgets, channels, and permissions
+- **You choose what to share.** During authorization you pick which widgets, channels, and permissions
   the connection gets. Tools without a granted permission are not offered to the assistant.
 - **Role-checked.** Only workspace owners and admins can connect an assistant, and every action
   is limited by the authorizing user's Chatway role.
@@ -513,7 +532,8 @@ Details: [Permissions & access](https://developers.chatway.app/mcp/guides.mcp_pe
 This repository holds Chatway's public listings for the
 [official MCP Registry](https://registry.modelcontextprotocol.io), the
 [Gemini CLI extension gallery](https://geminicli.com/extensions/browse/), the
-[Cursor Marketplace](https://cursor.com/marketplace), and the
+[Grok Build Marketplace](https://cursor.com/marketplace), the
+[xAI plugin marketplace](https://github.com/xai-org/plugin-marketplace), and the
 [Cline MCP Marketplace](https://github.com/cline/mcp-marketplace): manifests, logos, and setup
 guides. Maintainers: see [MAINTAINING.md](MAINTAINING.md).
 

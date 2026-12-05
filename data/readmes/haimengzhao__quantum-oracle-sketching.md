@@ -13,6 +13,10 @@ This repo contains:
 - A benchmark suite for quantum oracle and state sketching.
 - Real-dataset experiments (classification and dimension reduction) for demonstrating the exponential memory advantage.
 
+## Lean formalization
+
+The [Lean formalization](lean/README.md) covers six worst-case quantum–classical separations for every fixed real repetition cap $R>1$. Each result has a [separate theorem statement, proof, and Comparator configuration](lean/comparator/README.md).
+
 ## Overview
 
 **Quantum oracle sketching (QOS)** is a quantum algorithm for loading classical data into a quantum computer.

@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Swift-6.2-orange.svg" alt="Swift 6.2">
   <img src="https://img.shields.io/badge/platform-macOS%2026.2%2B%20(Apple%20Silicon)-lightgrey.svg" alt="macOS 26.2+, Apple Silicon">
   <a href="https://github.com/qwegnai/qwegn/actions/workflows/ci.yml"><img src="https://github.com/qwegnai/qwegn/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.47.3-green.svg" alt="Release v0.47.3"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v0.48.1-green.svg" alt="Release v0.48.1"></a>
   <a href="https://huggingface.co/qwegnai"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-qwegnai-yellow.svg" alt="Hugging Face Models"></a>
 </p>
 
@@ -33,7 +33,7 @@ Runs on Apple Silicon Macs (`M1`–`M5+`; macOS 26.2+ and M5 recommended for Met
 - [CLI & Documentation](#cli--documentation)
 - [Contributing, License & Citation](#contributing-license--citation)
 
-> **Latest Release — v0.47.3:** Cross-model `DFlash 2` / `DSpine` speculative-decoding hardening release separating physical codebook rows, target sampling vocabulary, and sliced/unpadded draft candidate bounds across `QWHyperStreamRuntime`, `QWEngineDriver`, and `QWInkling2Runtime` (resolving stochastic Gumbel round mismatches under sliced draft heads and padded vocabularies, enforcing row-sequential constrained verification, stop/budget rollback, and `B=4` single-slot drafter isolation, and wiring `conv_kernel_size == 0` layer residuals), alongside `v0.47.1`–`v0.47.2` `M1`–`M5` Metal kernel spill elimination (`+11.81%` Flash-Next, `+6.84%` GigaChat4, `+5.23%` ERNIE-5.5, `+2.58%` Inkling-2-Mini simulated M2 decode gains; `0 B` spills across `51+9m1` critical AGX ceilings), Universal Cognitive Vault v2, and SMC/HTTP security hardening. See [CHANGELOG.md](CHANGELOG.md).
+> **Latest Release — v0.48.1:** Hardens Apple Silicon `M1`–`M5+` reliability with automatic poisoned `MTLCommandQueue` recovery and `QW_CMD_BUFFER_DIAG=1` encoder fault diagnostics across all runtimes (`QWHyperStreamRuntime`, `QWEngineDriver`, `QWInkling2Runtime`) and speculative drafters (`DFlash`/`DSpine`, `ECHO`, `DSpark`, `QWMTPDraftChain`), `128 GiB` HyperStream prefill scratch eviction and checked 256-thread PLE/HC/QSA dispatches, deferred streaming `HTTP 200` headers with atomic pre-start cancellation (`cancelPreStartIfUnstarted`), HTTP `500`/`400` JSON errors for prefill failures, named mid-stream `event: error` frames, supported-model server auto-discovery filtering, restored HyperStream `ple: true` layer-kind validation, unified `Block_AQ8_G32` hybrid `HQ8_G32` loading, and macOS `26.2` NAX OS-floor gating — building on `v0.48.0`'s Day-0 `Qwen4` Dense/`Qwen4-MoE` support ([`Qwen4-35B-A3B-QWP_4`](https://huggingface.co/qwegnai/Qwen4-35B-A3B-QWP_4): **`5,067.6 tok/s`** prefill, **`195.1 tok/s`** server decode / **`304.3 tok/s`** predictable MTP, **`291/291` `100%`** `llmprobe` conformance). See [CHANGELOG.md](CHANGELOG.md).
 
 ## Quick Start
 
@@ -149,6 +149,7 @@ Official packs are listed with architecture cards and `llmprobe` fidelity suites
 | Model Pack (`qwegnai/*`) | Architecture | Quant & Size | Prefill Peak | Speculative Decode | Max Context / 1M | Details |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | [`Qwen3.6-35B-A3B-QWP_4`](https://huggingface.co/qwegnai/Qwen3.6-35B-A3B-QWP_4) | 40L MoE (`10` QSA + `30` GDN, `256` exp) | `HQ4_G32` | **6,462 tok/s** | **382.8 tok/s** (`324.3` CLI `d=5`) | `1M` (`2,317 / 105.6 tok/s`) | [Card](docs/models.md#qwen36-35b-a3b) |
+| [`Qwen4-35B-A3B-QWP_4`](https://huggingface.co/qwegnai/Qwen4-35B-A3B-QWP_4) | 40L MoE (`30` GDN + `10` QSA, `256` exp, `4×` HC, PLE, ViT) | `HQ4_G64 + VQ2` (`31.25 GiB`) | **5,068 tok/s** (`5,136` `@4K`) | **304.3 tok/s** pred (`195.1` srv · `196.5` CLI `d=3`) | `1M` QSA (`e-means` `@>2K`) | [Card](docs/models.md#qwen4-35b-a3b) |
 | [`Apex-35B-V1.0-QWP_4`](https://huggingface.co/qwegnai/Apex-35B-V1.0-QWP_4) | 40L MoE (`35.95B`/`3B`, ViT) | `HQ4_G32_M5` (`22.2 GiB`) | **6,416 tok/s** | **261.1 tok/s** (`178.0` srv) | `1M` (**`5,491 / 100.9 tok/s`**) | [Card](docs/models.md#apex-35b-v10) |
 | `Maxwell-V1-Flash-QWP-Mixed` | 45L all-MBSA + `4×` mHC (`36.8B`/`3.2B`) | `HQ8 + SHVQ3/4` (`17.2 GiB`) | **5,324 tok/s** | **210.5 tok/s** (`104.0` srv) | `524K` (`1,620 / 20.8` `@64K`) | [Card](docs/models.md#maxwell-v1-flash) |
 | [`GigaChat4-37B-A4B-QWP_4`](https://huggingface.co/qwegnai/GigaChat4-37B-A4B-QWP_4) | 32L MoE (`24` GDN + `8` MLA-DSA, `192` exp) | `SHVQ4_G32` (`20.8 GiB` w/ `DF2`) | **4,770 tok/s** | **323.8 tok/s** (`164.4` srv · `137.2` CLI) | `1M` (`3/3` `@300K` · `<27 GiB`) | [Card](docs/models.md#gigachat4-37b-a4b) |
@@ -162,7 +163,7 @@ Official packs are listed with architecture cards and `llmprobe` fidelity suites
 | [`ERNIE-5.5-Flash-Preview-QWP-Mixed-Fast`](https://huggingface.co/qwegnai/ERNIE-5.5-Flash-Preview-QWP-Mixed-Fast) ([`QWP-Mixed`](https://huggingface.co/qwegnai/ERNIE-5.5-Flash-Preview-QWP-Mixed)) | 43L `280B`/`14B` (`chatv2p3`, `DSpark`, `FlashIndexer`) | `HQ4_G32_M5` / `HQ8` + `SHVQ15/3` (`77.9–81.6 GiB` disk) | **1,545 tok/s** *(Fast)* / `1,051` *(QWP-Mixed)* | **110.6 tok/s** `DSpark` (`89.5` JSON · `81/100` Code) | `16K` `3/3` needle (`60.9` `@65.6K`) | [Card](docs/models.md#ernie-55-flash-preview) |
 | [`GLM-5.3-Flash-QWP-Mixed`](https://huggingface.co/qwegnai/GLM-5.3-Flash-QWP-Mixed) | 45L `321B`/`18B` (`34` KDA + `11` MLA) | `SHVQ4/2/3` (`100.6 GiB`) | **1,014 tok/s** | **54.7 tok/s** (`NextN`) | `1M` UMA (`743 / 45.0` `@242.5K`) | [Card](docs/models.md#glm-53-flash) |
 
-Standard `llama`, `qwen2`, `qwen3`, `qwen3_moe`, `qwen3_5*`, `mistral`, and MLX-formatted checkpoints are also adopted automatically with per-model profiles stored under `~/.qwg/profiles/`. Quantize any Hugging Face checkpoint and verify memory fit locally:
+Standard `llama`, `qwen2`, `qwen3`, `qwen3_moe`, `qwen3_5*`, `qwen4*`, `mistral`, and MLX-formatted checkpoints are also adopted automatically with per-model profiles stored under `~/.qwg/profiles/`. Quantize any Hugging Face checkpoint and verify memory fit locally:
 
 ```bash
 qwg pull Qwen/Qwen3.8-27B --folder ~/.qwg/hf
@@ -243,7 +244,7 @@ Thanks to everyone who has helped improve Qwegn — see [CONTRIBUTORS.md](CONTRI
 @software{qwegn,
   title   = {Qwegn: a from-scratch LLM/VLM inference engine for Apple Silicon},
   author  = {{QwegnAI}},
-  version = {0.47.3},
+  version = {0.48.1},
   year    = {2026},
   url     = {https://github.com/qwegnai/qwegn}
 }

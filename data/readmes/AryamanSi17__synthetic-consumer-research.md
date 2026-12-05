@@ -22,7 +22,7 @@ SSR comes from the 2025 paper [*LLMs Reproduce Human Purchase Intent via Semanti
 
 ## Try it in your browser
 
-Don't want to install anything? The same method runs in your browser at [synthetic.aryaman.club](https://synthetic.aryaman.club). Your first survey is free and needs no API key. Studio is $5 a month (30 surveys, up to 300 customers each, A/B comparisons, CSV export) and Pro is $10 a month (100 surveys, up to 500 customers, three versions at once).
+Don't want to install anything? The same method runs in your browser at [synthetic.aryaman.club](https://synthetic.aryaman.club). Your first survey is free and needs no API key. Studio is $1 a month (5 surveys, up to 300 customers each) and Pro is $5 a month (15 surveys, up to 500 customers each, three versions at once).
 
 ## Famous launches, re-tested
 
@@ -139,6 +139,8 @@ cd skills/synthetic-consumer-research
 python3 scripts/simulate.py --concept ../../examples/concept.md --personas ../../examples/personas.jsonl --samples 2
 python3 scripts/ssr.py responses.jsonl --by age_band --first-sentence --out results
 ```
+
+This writes `report.md`, `summary.json`, `scored.jsonl`, and `scored.csv` (one row per answer, ready for Excel or Google Sheets) to `results/`.
 
 Already have real survey results? Add `--human 12,30,80,150,90` (the counts for ratings 1 to 5) to measure how close the synthetic survey gets. This is the best way to check the setup before trusting it.
 

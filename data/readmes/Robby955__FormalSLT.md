@@ -7,8 +7,10 @@
 [![Mathlib](https://img.shields.io/badge/Mathlib-905b958-blueviolet.svg)](https://github.com/leanprover-community/mathlib4)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-FormalSLT is a Lean 4 library for statistical learning theory and modern
-finite-sample inference.
+FormalSLT is a library of mathematical proofs about machine learning, checked
+step by step by a computer (Lean 4). It covers how far to trust a model's
+measured error: on new data, after picking the best of several models, and
+when results are checked again and again.
 
 It develops reusable results in VC and Rademacher theory, metric entropy and
 chaining, PAC-Bayes bounds, confidence sequences and e-processes, and learning
@@ -33,20 +35,16 @@ uses the same theorem to check a Brier-risk upper bound of 0.073268 over
 
 <p align="center">
   <a href="https://robby955.github.io/FormalSLT/#overview-film">
-    <img src="media/formalslt-overview/delivery/formalslt-overview-poster.jpg" width="960" alt="FormalSLT overview film">
+    <img src="media/formalslt-overview/delivery/formalslt-overview-poster.jpg" width="960" alt="FormalSLT overview film: mathematical proofs about machine learning, checked by a computer">
   </a>
 </p>
 
-Fixed-time guarantees can fail under repeated monitoring; one checked event
-can cover repeated looks. The repo-wide film starts there, then maps reusable proof
-infrastructure across VC and Rademacher theory, chaining, PAC-Bayes,
-e-processes, and dependent-data inference. It establishes the platform and its
-current interfaces; it does not claim end-to-end verification of an ML system.
+Thirty-eight seconds in plain words: what FormalSLT is, why it exists, how it
+works, and one example from the library.
 
-[Play the responsive film](https://robby955.github.io/FormalSLT/#overview-film) ·
+[Play the film](https://robby955.github.io/FormalSLT/#overview-film) ·
 [Transcript](./media/formalslt-overview/TRANSCRIPT.md) ·
-[Manim source](./media/formalslt-overview/) ·
-[Pinned v0.2.0 film receipt](https://github.com/Robby955/FormalSLT/blob/v0.2.0/media/formalslt-overview/render-receipt.json)
+[Source and receipt](./media/formalslt-overview/)
 
 ## Results
 
@@ -68,7 +66,8 @@ keeping the required boundary, separability, and modulus assumptions explicit.
 
 For an infinite IID sequence, one event controls every sample size `n ≥ 2` and
 every admissible posterior. The bound uses Bessel sample variance and
-measure-theoretic KL divergence. A separate forward construction handles
+measure-theoretic KL divergence, and the observations may follow any
+probability law on a measurable space. A separate forward construction handles
 predictable residuals for sequential use. One countable
 master e-process can also cover a fixed catalog of history-dependent,
 predictable tilt strategies. A finite product-catalog theorem goes further:
@@ -88,6 +87,8 @@ parameter-free continuum coin-betting result.
 [Lean source](./FormalSLT/PACBayes/ContinuousInfiniteEmpiricalBernsteinStitch.lean) ·
 [checker](./examples/CheckContinuousInfiniteEmpiricalBernsteinStitch.lean) ·
 [positive-KL example](./examples/CheckContinuousInfiniteEmpiricalBernsteinGaussianWitness.lean) ·
+[general observation law](./FormalSLT/PACBayes/GeneralObservationInfiniteEmpiricalBernsteinStitch.lean) ·
+[real-valued example](./examples/CheckGeneralObservationInfiniteEmpiricalBernsteinWitness.lean) ·
 [model--strategy posterior](./FormalSLT/PACBayes/ForwardPredictableStrategyPACBayes.lean) ·
 [predictable-strategy master](./FormalSLT/PACBayes/ForwardPredictableStrategyPACBayesCountable.lean) ·
 [measurable countable master](./FormalSLT/PACBayes/ContinuousForwardPredictableMeanBesselPACBayesCountable.lean) ·
@@ -147,11 +148,11 @@ import FormalSLT.StochasticDynamics
 import FormalSLT.VC
 ```
 
-To install v0.3.0, add the tagged dependency to your Lake project.
+To install v0.4.0, add the tagged dependency to your Lake project.
 
 ```lean
 require «formal-slt» from git
-  "https://github.com/Robby955/FormalSLT.git" @ "v0.3.0"
+  "https://github.com/Robby955/FormalSLT.git" @ "v0.4.0"
 ```
 
 For unreleased work, pin a full commit SHA that you have reviewed rather than
@@ -165,7 +166,7 @@ lake exe cache get
 lake build
 ```
 
-[v0.3.0 release notes](./docs/releases/v0.3.0.md) ·
+[v0.4.0 release notes](./docs/releases/v0.4.0.md) ·
 [Published releases](https://github.com/Robby955/FormalSLT/releases)
 
 ## Repository layout
@@ -202,9 +203,9 @@ make downstream
 - [Literature notes](./docs/LITERATURE.md)
 - [Source map](./docs/references.md)
 
-To cite the v0.3.0 software, use Robert Sneiderman (2026),
-*FormalSLT: Formal Statistical Learning Theory in Lean 4*, version 0.3.0.
-[Tagged source](https://github.com/Robby955/FormalSLT/tree/v0.3.0) ·
+To cite the v0.4.0 software, use Robert Sneiderman (2026),
+*FormalSLT: Formal Statistical Learning Theory in Lean 4*, version 0.4.0.
+[Tagged source](https://github.com/Robby955/FormalSLT/tree/v0.4.0) ·
 [Citation metadata](./CITATION.cff)
 
 ## Contributing

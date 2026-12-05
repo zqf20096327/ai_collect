@@ -21,7 +21,13 @@ Machine-native система принятия решений в духе **Jev 
 
 Вместо того чтобы заставлять LLM генерировать текст ответа, модель **решает**: state-состояние превращается в признаки, а головы решений возвращают **типизированные, вероятностные и калибруемые** ответы — Noul (да/нет), Choice (выбор из опций) и Score (оценка на шкале) — без единого токена генерации.
 
-**Статус: stable (1.14.0).** Контракт API (`schema_version = "1"`), формат паков и смысл переменных `DECISION_*` не ломаются: изменения — только в major, с окном депрекации в две минорные версии. Что именно обещает `1.x`, какие поверхности остаются beta и как объявляется депрекация — в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md).
+**Статус: stable (1.15.1).** Контракт API (`schema_version = "1"`), формат паков и смысл переменных `DECISION_*` не ломаются: изменения — только в major, с окном депрекации в две минорные версии. Что именно обещает `1.x`, какие поверхности остаются beta и как объявляется депрекация — в [`docs/stability.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/stability.md).
+
+## Для ИИ-агентов
+
+- Машинный контекст: [`llms.txt`](https://github.com/slavabars/decision-cascade/blob/main/llms.txt) и [`llms-full.txt`](https://github.com/slavabars/decision-cascade/blob/main/llms-full.txt) — что это, когда звать и как подключить.
+- Интеграция: [`docs/agent-integration.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/agent-integration.md) — установка, MCP, SDK, ограничения.
+- MCP: `decision mcp --stdio`, инструменты `capabilities`, `decide`, `feedback`, `calibrate` — [`docs/mcp.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/mcp.md).
 
 ## Демо: две игры
 
@@ -133,7 +139,7 @@ DECISION_MODEL_ID=openai-community/gpt2 DECISION_FEATURE_DIM=768 \
 - **каскад**: +3.4 п.п. на `support` и +3.7 п.п. на AG News при 11–18% эскалаций; на RouterBench политика по выгоде сама отказывается платить за модель, которая слабее локальной;
 - **калибровка**: температура снижает ECE с 0.144 до 0.024 на AG News и с 0.547 до 0.024 на RouterBench — без изменения accuracy; на русском наборе с 0.176 до 0.022.
 
-Синтетический домен `support` (0.915 против 0.667 и 0.500), три политики эскалации, reliability-диаграммы и оговорки — в [`docs/benchmarks.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/benchmarks.md); методика и `--sweep` — в [`docs/competitor-benchmark.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/competitor-benchmark.md). Воспроизведение одной командой: `eval/competitors/reproduce_real.sh`; сырые JSON — в `*-benchmarks.tar.gz` каждого релиза.
+Синтетический домен `support` (0.915 против 0.667 и 0.500), три политики эскалации, reliability-диаграммы и оговорки — в [`docs/benchmarks.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/benchmarks.md); методика и `--sweep` — в [`docs/competitor-benchmark.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/competitor-benchmark.md), публичная сводка с проверкой артефактов — в [`docs/leaderboard.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/leaderboard.md). Воспроизведение одной командой: `eval/competitors/reproduce_real.sh`; сырые JSON — в `*-benchmarks.tar.gz` каждого релиза.
 
 <details>
 <summary><b>Оглавление</b></summary>
@@ -335,6 +341,11 @@ DECISION_MODEL_ID=google/gemma-4-12B \
 | `DECISION_WARMUP` | загружать паки голов при старте (нужно для честного `/ready`) | `1` |
 | `DECISION_LOG_FORMAT` | формат логов: `text`, `json` или пусто (не менять) | пусто |
 | `DECISION_LOG_LEVEL` | уровень логов (`DEBUG`, `INFO`, `WARNING`, …) | `INFO` |
+| `DECISION_OTEL` | включить OpenTelemetry-трейсы | `0` |
+| `DECISION_OTEL_EXPORTER` | `console` или `otlp`/`otlp-http` | `otlp` при endpoint |
+| `DECISION_OTEL_ENDPOINT` | OTLP HTTP endpoint (также `OTEL_EXPORTER_OTLP_ENDPOINT`) | — |
+| `DECISION_OTEL_SAMPLE_RATIO` | доля трейсов `[0, 1]` | `1.0` |
+| `DECISION_OTEL_SERVICE_NAME` | `service.name` в ресурсе трейсов | `decision-cascade` |
 | `DECISION_CASCADE_FALLBACK_URL` | URL fallback для `cascade` | — (обязателен) |
 | `DECISION_CASCADE_FALLBACK_MODEL` | имя fallback-модели | `remote` |
 | `DECISION_CASCADE_FALLBACK_MODALITIES` | модальности fallback | `text` |
@@ -356,6 +367,7 @@ DECISION_MODEL_ID=google/gemma-4-12B \
 | `DECISION_FEEDBACK_BACKEND` | бэкенд журнала обратной связи: `jsonl` или `sqlite` (WAL, дедуп, ретенция) | `jsonl` |
 | `DECISION_DECISION_LOG` | файл аудит-журнала решений (JSONL); `DELETE /v1/decisions/{id}` | пусто — выключен |
 | `DECISION_DECISION_LOG_STATE` | писать `state` в аудит (явный opt-in, PII) | `0` |
+| `DECISION_DECISION_LOG_KEY_FILE` | ключ AES-256-GCM для `state` в аудите (hex/base64, файл `600`); следующие строки — прежние ключи | пусто — `state` открытым текстом |
 | `DECISION_DECISION_LOG_TTL_HOURS` | TTL записей аудита | `168` |
 | `DECISION_DECISION_LOG_MAX_EVENTS` | максимум записей аудита | `100000` |
 | `DECISION_DECISION_LOG_MAX_BYTES` | максимум байт аудита | `50000000` |
@@ -366,6 +378,9 @@ DECISION_MODEL_ID=google/gemma-4-12B \
 | `DECISION_MAX_LATENCY_MS` | серверный потолок `policy.latency_ms` | `5000` |
 | `DECISION_PACK_REPO` | паки с Hugging Face: `owner/name@revision` (beta); взаимоисключающе с `DECISION_CHECKPOINT_DIR` | — (локальные паки) |
 | `DECISION_PACK_CACHE` | кэш скачанных паков | `~/.cache/decision-cascade/packs` |
+| `DECISION_PACK_PUBKEY` | публичный ключ Ed25519 для подписи манифеста (base64/hex/PEM) | встроенный ключ проекта |
+| `DECISION_PACK_PUBKEY_FILE` | файл с публичными ключами: по ключу на строку, `#` — комментарий | — |
+| `DECISION_PACK_REQUIRE_SIGNATURE` | запретить неподписанные манифесты паков | `0` |
 | `DECISION_QUESTION_ROUTER` | роутер парафраз имени вопроса: `off`/`exact`/`embedding` | `off` |
 | `DECISION_QUESTION_ROUTER_THRESHOLD` | порог косинуса для `embedding` | `0.9` |
 | `DECISION_CASCADE_EXPLORE` | доля исследовательских эскалаций: решения, которые политика оставила бы локально, уходят наружу ради честной оценки `q` (0–1) | `0` |
@@ -779,6 +794,25 @@ with DecisionClient(base_url="http://localhost:8000") as client:
 
 `state` можно передать и словарём: `DecisionClient` сериализует его через `canonical_state` — с сортировкой ключей и компактными разделителями, поэтому одинаковые данные с разным порядком ключей дают один и тот же запрос. Обычная строка отправляется как есть.
 
+Асинхронный клиент повторяет контракт и работает с `httpx.AsyncClient`:
+
+```python
+import asyncio
+from api.sdk.client import AsyncDecisionClient
+
+async def main() -> None:
+    async with AsyncDecisionClient(base_url="http://localhost:8000") as client:
+        result = await client.decisions(
+            {"ticket": "Платежи не работают третьи сутки"},
+            {"срочность": {"type": "noul", "instructions": "Срочно?"}},
+        )
+        print(result["decisions"]["срочность"]["noul"])
+
+asyncio.run(main())
+```
+
+TypeScript-клиент лежит в [`sdk/typescript`](https://github.com/slavabars/decision-cascade/blob/main/sdk/typescript/README.md): ESM-модуль с `index.d.ts`, без сборки и зависимостей; `canonicalState`, тот же `decisions`/`feedback` и проверка ответа. Тесты — `node --test` и `tests/test_typescript_sdk.py`.
+
 ### Готовый русский пример
 
 ```bash
@@ -1013,6 +1047,12 @@ RLCD-калибровка `noul`-голов на реальных признак
 | `routerbench-gpt2` | gpt2 | 768 | RouterBench 0-shot, n=4000 | 0.548 |
 
 Пак `routerbench-gpt2` собирается тем же рецептом (`--specs routerbench --limit 4000 --train-steps 500 --rlcd-steps 200`). На нём снято сравнение с Clef-Flash и Laya: 0.542 против 0.442 и 0.312 (n=200, см. `docs/competitor-benchmark.md`). Метка `escalate` в RouterBench контрафактическая, поэтому абсолютные числа низкие у всех участников: 0.775 — тривиальная константа «всегда да».
+
+Новый домен **email-триаж** (`--specs email`) — пример добавления своих вопросов: приоритет, категория, нужен ли ответ и тон. Генератор синтетический, с обезличенными письмами; рецепт обучения и калибровки тот же. Числа, команды и ограничения — [`docs/email-triage.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/email-triage.md).
+
+Домен **SQL-маршрутизация** (`--specs sql`) решает, что делает запрос, насколько он сложный и опасный и нужен ли человек до выполнения. Генератор шаблонный, поэтому 1.000 на test — проверка конвейера, а не обобщение на реальные логи; команды и оговорки — [`docs/sql-routing.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/sql-routing.md).
+
+Домен **модерация** (`--specs moderation`) маршрутизирует сообщения по категории, действию, необходимости ревью и серьёзности. Генератор синтетический и мягкий: это сигнал для маршрутизации, а не замена правилам безопасности и человеку; числа и ограничения — [`docs/moderation.md`](https://github.com/slavabars/decision-cascade/blob/main/docs/moderation.md).
 
 После обучения пак калибруется по температуре (`--specs` и тот же `--checkpoint-dir`): `T` подбирается по NLL на val, делит логиты перед softmax/sigmoid и **не меняет** argmax, то есть accuracy остаётся прежней, а вероятности становятся честными. Без этого головы переуверены (`confidence ≈ 1.0`), и каскад не эскалирует вовсе.
 

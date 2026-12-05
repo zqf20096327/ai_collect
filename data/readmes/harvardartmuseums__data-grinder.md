@@ -69,6 +69,29 @@ Set these in `.env`:
 | `IMAGE_CACHE_S3_BUCKET` | _(empty)_ | S3 bucket name. When set, S3 is used as a shared cache backend |
 | `IMAGE_CACHE_S3_PREFIX` | _(empty)_ | Optional key prefix within the bucket, e.g. `image-cache/` |
 
+### Fetching a scaled tier without the original
+
+Scaled tiers are generated from the full-size image, so asking for a small
+rendition normally pulls the large one as well. For a bulk run over a whole
+collection that is the difference between tens of gigabytes of transfer and well
+over a terabyte.
+
+`cache.get_image()` therefore takes an optional `tiers` argument. When a caller
+names only scaled tiers and each of them is already cached locally or in S3, the
+full-size image is never fetched and the result contains only those tiers. If any
+named tier is missing, the normal path runs instead and generates it from the
+original as usual.
+
+A tier pulled from S3 on that path is written to a temporary file rather than
+into the cache tree, and `cache.release()` deletes it. The cache has no eviction,
+so a long run that populated it would fill the host's disk. One consequence worth
+knowing when testing locally: a request that asks only for embeddings does not
+leave anything behind in the cache. Ask for `hash` alongside it to populate the
+tiers normally.
+
+`/extract` takes this path only when every requested service is an embedding
+model. Any other combination behaves exactly as before.
+
 ### S3 cache mode
 
 When `IMAGE_CACHE_S3_BUCKET` is set, the cache uses S3 as a shared backend alongside the local directory. The lookup order for each size tier is:
@@ -124,6 +147,8 @@ Qwen 2.5 VL 72B Instruct on Hyperbolic: description (deprecated)
 Qwen 3 VL 235B on AWS Bedrock: description  
 Moonshot Kimi K2.5 on AWS Bedrock: description  
 Writer Palmyra Vision 7B on AWS Bedrock: description  
+Cohere Embed v4 on AWS Bedrock: image embedding  
+Amazon Nova 2 Multimodal on AWS Bedrock: image embedding  
 
 
 <img width="600" alt="API Tools-Data-Process Diagrams" src="https://github.com/user-attachments/assets/d6ae133b-f8ab-4df5-b890-67ba72fb3049" />
@@ -155,6 +180,90 @@ gunicorn wsgi:app --timeout 100 --workers 2 --max-requests 500 --max-requests-ji
 ```
 
 On memory-constrained hosts (e.g. Digital Ocean), lower `--workers` and `LLM_WORKERS` to reduce peak RSS. Each concurrent model call holds a copy of the image bytes in memory, so `LLM_WORKERS` directly controls the memory spike during parallel dispatch.
+
+## Image Embeddings
+
+Embedding models return a vector describing an image rather than text about it, for similarity search and, with a joint text-image model, natural-language image search.
+
+Each model is its own service name, listed under the `embeddings` key of `/list/services`. Asking for a model by name rather than for "an embedding" means a consumer can pin a model and can tell which model produced a stored vector — a vector is only comparable with others from the same model.
+
+```sh
+curl "http://localhost:5000/extract?url=<IIIF base URI>&services=cohere-embed-v4"
+```
+
+The vector is returned as base64-encoded little-endian `float32`, not as a JSON array. At 1024 dimensions that is 4 KB rather than roughly 14 KB.
+
+```json
+"embeddings": {
+  "cohere-embed-v4": {
+    "body": { "dtype": "float32", "encoding": "base64", "vector": "<base64>" },
+    "model": "global.cohere.embed-v4:0",
+    "provider": "Cohere",
+    "dimensions": 1024,
+    "input_tokens": 6280,
+    "status": 200,
+    "runtime": 1.52,
+    "pacing_wait": 0.0,
+    "tier": "1110"
+  }
+}
+```
+
+`runtime` is wall clock for the whole call, as it is for the LLM results.
+`pacing_wait` is how much of that was spent waiting on the token quota rather
+than embedding — without it a paced run looks like a slow model instead of a
+tight quota. It is `0.0` for a model that is not token-metered.
+
+Several models can be requested in one call; results are keyed by service name.
+
+### Rate limiting
+
+Embedding quotas are metered in **input tokens per minute**, not requests. A batch of twelve images bills the same as twelve single calls, and extra concurrency past the quota only converts throttling into retry backoff. The only thing that raises sustained throughput is sending slower than the quota, so the parser paces itself with a token bucket: it reserves an estimate before each call and settles against the count Bedrock reports afterwards, so a wrong estimate corrects itself within a minute.
+
+Models that are not token-metered declare no estimate and skip pacing entirely.
+
+Model ids are **inference profiles** where one exists. The bare `cohere.embed-v4:0` rejected 12 of 24 requests at 16 concurrent workers; `global.cohere.embed-v4:0`, which carries twice the regional quota, rejected none.
+
+### Configuration
+
+| Variable | Default | Description |
+|---|---|---|
+| `EMBEDDING_IMAGE_TIER` | `1110` | Cache tier the models read. Scaled renditions are far smaller than the originals and still larger than these encoders' input size |
+| `EMBEDDING_TOKENS_PER_MINUTE` | `270000` | Tokens per minute the pacer may spend. Leave headroom under the real quota |
+| `EMBEDDING_TOKENS_PER_MINUTE_<NAME>` | _(unset)_ | Per-model override. Upper case with hyphens as underscores, e.g. `EMBEDDING_TOKENS_PER_MINUTE_COHERE_EMBED_V4` |
+
+A request for embeddings and nothing else reads only the scaled tier and never fetches the original — see [Fetching a scaled tier without the original](#fetching-a-scaled-tier-without-the-original).
+
+`EMBEDDING_IMAGE_TIER` does not have to appear in `IMAGE_CACHE_SIZES`: the lean
+fetch looks the tier up locally and in S3 by path, so an existing tier is found
+whether or not this deployment is configured to generate it. What
+`IMAGE_CACHE_SIZES` governs is whether a *missing* tier gets created.
+
+Getting it wrong is quiet rather than loud. If the named tier is absent
+everywhere, every request falls back to the full-size image — the embedding
+still succeeds, with no error and a `200` status, but it fetches a
+multi-megabyte original instead of a small rendition and bills far more tokens.
+Measured on one 2550x2550 rendition:
+
+| Tier embedded | Input tokens |
+|---|---|
+| `512` | 1,278 |
+| `1110` | 6,280 |
+| `full` (2550px) | 12,301 |
+
+Since the quota is metered in tokens, this is a throughput cost as much as a
+money one. The only signal is the `tier` and `input_tokens` fields in the
+response, so check them after changing the setting.
+
+### Adding a model
+
+Add one member to `EmbeddingModel` in `parsers/awsembedding.py` and list it in `EMBEDDING_MODELS` in `main.py`. Nothing else changes: `/list/services`, dispatch, pacing and the response shape all follow from the enum.
+
+The member carries `(name, model_id, provider, wire_format, dimensions, supported_dimensions, eol_date, image_size_limit, tokens_per_image)`. Set `tokens_per_image` to `None` for a model that is not token-metered. `dimensions` is validated against `supported_dimensions` at import, so a bad pairing fails at startup rather than per request.
+
+If the model's provider is not already covered, add a request builder and a response reader to `WIRE_FORMATS`. The existing three cannot be collapsed into one: Cohere takes a list of data URIs and returns embeddings keyed by output type, Nova takes a task envelope and returns a list of embedding objects, Titan takes a bare base64 string and returns a flat list. A `titan` format is registered for future use though no Titan model is currently listed.
+
+These models are Matryoshka, so a shorter vector is a prefix of a longer one. Request the width you want rather than truncating client-side, so a stored vector is unambiguous about its dimensionality.
 
 ## Testing
 
@@ -212,7 +321,7 @@ http://127.0.0.1:5000/extract
 Parameters |  | Values
 ------------ | ------------- | -------------
 url | Any URL that resolves to a IIIF compatible image
-services | (optional, default uses all services) One or more from the list of valid services separated by commas | `imagga, gv, mcs, clarifai, color, aws, hash, gpt-4, gpt-4o, gpt-4-1-mini, claude-3-haiku, claude-4-5-haiku, claude-3-opus, claude-4-1-opus, claude-4-5-opus, claude-3-5-sonnet, claude-3-5-sonnet-v-2, claude-3-7-sonnet, claude-4-sonnet, claude-4-5-sonnet, llama-3-2-11b, llama-3-2-90b, llama-4-maverick-17b, llama-4-scout-17b, nova-lite-1-0, nova-pro-1-0, nova-lite-2-0, gemini-2-0-flash-lite, gemini-2-5-flash-lite, gemini-2-0-flash, gemini-2-5-flash, gemini-3-1-flash-lite, pixtral-large-2502, magistral-small-2509, ministral-3-3b, ministral-3-8b, ministral-3-14b, mistral-large-3-675b, qwen-3-vl-235b-a22b, kimi-k2-5, palmyra-vision-7b, blip-2, blip-2-6-7B`
+services | (optional, default uses all services) One or more from the list of valid services separated by commas | `imagga, gv, mcs, clarifai, color, aws, hash, gpt-4, gpt-4o, gpt-4-1-mini, claude-3-haiku, claude-4-5-haiku, claude-3-opus, claude-4-1-opus, claude-4-5-opus, claude-3-5-sonnet, claude-3-5-sonnet-v-2, claude-3-7-sonnet, claude-4-sonnet, claude-4-5-sonnet, llama-3-2-11b, llama-3-2-90b, llama-4-maverick-17b, llama-4-scout-17b, nova-lite-1-0, nova-pro-1-0, nova-lite-2-0, gemini-2-0-flash-lite, gemini-2-5-flash-lite, gemini-2-0-flash, gemini-2-5-flash, gemini-3-1-flash-lite, pixtral-large-2502, magistral-small-2509, ministral-3-3b, ministral-3-8b, ministral-3-14b, mistral-large-3-675b, qwen-3-vl-235b-a22b, kimi-k2-5, palmyra-vision-7b, blip-2, blip-2-6-7B, cohere-embed-v4, nova-2-multimodal`
 prompt | (optional) Custom text prompt sent to all LLM/vision model calls. When omitted, defaults to `"Describe this image:"`. Max 500 characters; control characters are stripped. | Any plain text string
 
 
@@ -414,3 +523,6 @@ Each LLM/vision model key in the response (e.g. `gpt-4o`, `claude-4-5-sonnet`, `
     "full": null
 }
 ```
+Embedding models do not use this shape — they are grouped under a single
+`embeddings` key and their `body` is an object rather than text. See
+[Image Embeddings](#image-embeddings).

@@ -527,6 +527,7 @@ Autonomous Driving.  **`ICCV 25`** [[Paper](https://arxiv.org/abs/2505.19239)] [
 - **ReJEPA**: Bounded Predictive Regulation for Latent World Models. **`arXiv 26.11`** [[Paper](https://arxiv.org/abs/2611.31910)]
 - **ClothCast**: Generative Cloth World Modeling under Partial Observability. **`arXiv 26.11`** [[Paper](https://arxiv.org/abs/2611.29369)]
 - **Zeta0**: A Framework for World Action Models with Joint Scene and Body Foresight in Humanoid Control. **`arXiv 26.11`** [[Paper](https://arxiv.org/abs/2611.29277)] [[Code](https://github.com/chenyizhi123/Zeta0)] [[Project](https://chenyizhi123.github.io/zeta0-project/)]
+- **Look Back**: Reinforcement Learning with Counterfactual World Models. **`arXiv 26.11`** [[Paper](https://arxiv.org/abs/2611.29259)] [[Code](https://github.com/ToghrulAbbasov19/look-back)]
 - **Plan4D**: Generative Plannable 4D Worlds. **`NeurIPS 26`** [[Paper](https://arxiv.org/abs/2611.26516)] [[Project](https://fogradio.github.io/plan4d-project/)] [[Conference](https://neurips.cc/virtual/2026/loc/paris/poster/150639)]
 - **MoRE**: Mixture-of-Experts for Multi-Physics Robotic World Models. **`CoRL 26 Spotlight`** [[Paper](https://arxiv.org/abs/2611.25336)] [[Code](https://github.com/AlwaySleepy/MoRE-WM)] [[Project](https://alwaysleepy.github.io/MoRE-WM-site/)] [[Dataset](https://huggingface.co/datasets/MoRE-WM/MoRE-Data)] [[Model](https://huggingface.co/MoRE-WM/MoRE-Model)]
 - **DRILL**: Training World Models to Improve Policies, Not Predict Pixels. **`NeurIPS 26`** [[Paper](https://arxiv.org/abs/2610.30814)]
@@ -619,5 +620,4 @@ Autonomous Driving.  **`ICCV 25`** [[Paper](https://arxiv.org/abs/2505.19239)] [
 - **Olaf-World**: Orienting Latent Actions for Video World Modeling. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.10104)] [[Project](https://showlab.github.io/Olaf-World/)] [[Proceedings](https://proceedings.mlr.press/v306/jiang26m.html)]
 - **VLA-JEPA**: Enhancing Vision-Language-Action Model with Latent World Model. **`ECCV 26`** [[Paper](https://arxiv.org/abs/2602.10098)] [[Conference](https://eccv.ecva.net/virtual/2026/poster/3580)]
 - **Agent World Model**: Infinity Synthetic Environments for Agentic Reinforcement Learning. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.10090)] [[Code](https://github.com/Snowflake-Labs/agent-world-model)] [[Proceedings](https://proceedings.mlr.press/v306/wang26jh.html)]
-- **MVISTA-4D**: View-Consistent 4D World Model with Test-Time Action Inference for Robotic Manipulation. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.09878)] [[Proceedings](https://proceedings.mlr.press/v306/wang26jw.html)]
-- Interpreting Physics in Video World Models. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.07050)] [[Proceedings](https://proceed
+- **MVISTA-4D**: View-Consistent 4D World Model with Test-Time Action Inference for Robotic Manipulation. **`ICML 26`** [[Paper](https://arxiv.org/abs/2602.09878)] [[Procee

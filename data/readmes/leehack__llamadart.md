@@ -14,7 +14,7 @@ experimental. Native targets need no network once the model is on the device.
 - Embeddings, reranking, and image and audio input with multimodal models.
 - Speech to text (including incremental live PCM streaming on native `llama.cpp` via `LlamaCppLiveAsrAdapter` for Voxtral Realtime and LFM3-Audio, opt-in bounded windowed live PCM via `Qwen3WindowedAsrAdapter` for Qwen3-ASR, and on native LiteRT-LM), text to speech (Qwen3-TTS; LFM3-Audio, Soprano, Chatterbox and Pocket TTS on native; experimental PCM streaming for Qwen3-TTS, LFM3-Audio and Pocket TTS), and decision models with cooperative task cancellation.
 - Image generation from text prompts on native platforms (Preview).
-- Runtime LoRA adapters for llama.cpp, observability hooks and typed capability checks.
+- Runtime LoRA adapters for llama.cpp, per-request token usage, observability hooks and typed capability checks.
 
 Native llama.cpp can keep generating past end-of-generation tokens with
 `GenerationParams(ignoreEos: true)`, as the `--ignore-eos` CLI option does,
@@ -63,7 +63,7 @@ concrete engine; see [shared lifecycle ownership](https://llamadart.leehack.com/
 
 LFM2 Python-style tool calls use declared argument types and preserve copied string backslashes; see [tool calling](https://llamadart.leehack.com/docs/guides/tool-calling). The automatic grammar preserves copied singleton string spellings and can use an existing Python arguments wrapper for unambiguous JSON-escaped string values. Foreign XML closing tags remain raw diagnostics with no executable calls.
 Native llama.cpp applies schema-directed lazy grammar to LFM2 automatic Python tool calls. Web additionally requires bridge assets v0.1.82+ with a loaded-core prompt-penalty capability; older runtimes reject before inference.
-Tools can return images with a compatible chat template and vision projector. Web requires non-empty bytes and bridge assets v0.1.75+ reporting `lazyGrammar`. See [tool-result media](https://llamadart.leehack.com/docs/guides/tool-calling#tool-result-media).
+Tools can return images with a compatible chat template and vision projector, or audio on native llama.cpp with an audio projector. Web image results require non-empty bytes and bridge assets v0.1.75+ reporting `lazyGrammar`. See [tool-result media](https://llamadart.leehack.com/docs/guides/tool-calling#tool-result-media).
 Native LiteRT-LM enforces strict JSON Schema output for Qwen3 and Gemma 4 on the macOS arm64 CPU and GPU, the iOS arm64 CPU, the Android arm64 CPU and GPU, the Linux x64 and Windows x64 GPU and CPU, and the Linux arm64 CPU, and for Qwen3 on the iOS arm64 GPU (Gemma 4 cannot create a GPU engine there; per-host model evidence in the structured-output guide), for the schemas llama.cpp's GBNF converter also enforces; see [structured output](https://llamadart.leehack.com/docs/guides/generation-and-streaming#structured-json-output) and the [support matrix](https://llamadart.leehack.com/docs/platforms/support-matrix).
 LFM2 replies cut off at a reported length limit expose raw `partialToolCalls` diagnostics separately from executable calls and history. LFM2 tool markers inside reasoning stay in reasoning and produce no executable calls. Explicit parallel-tool requests reach supported Dart tool grammars even when template probes do not recognize parallel history.
 
@@ -131,6 +131,9 @@ dart run skills@ get
 
 To check a desktop setup without a model, run `dart run llamadart:doctor`; see
 [setup report scope](https://llamadart.leehack.com/docs/platforms/diagnose-setup#desktop-setup-report).
+For Dart Web and Flutter Web, call `collectLlamaWebSetupReport()` in the
+browser after bridge bootstrap settles to inspect the loaded bridge. See
+[browser setup report scope](https://llamadart.leehack.com/docs/platforms/diagnose-setup#browser--webgpu-setup-report).
 
 Hosts bundling a Linux Vulkan runtime can preflight the system loader with
 `probeLinuxVulkanUnavailableReason()` from `package:llamadart/backend.dart`;
@@ -191,6 +194,9 @@ instead of silently degrading.
 | --- | --- | --- |
 | GGUF | Broad llama.cpp compatibility, Metal/Vulkan/CUDA/CPU, WebGPU bridge | llama.cpp |
 | `.litertlm` | LiteRT-LM deployments, Android GPU/NPU-oriented bundles, Gemma-family LiteRT packages | LiteRT-LM |
+
+Native LiteRT-LM uses a bundle's declared Gemma 4 model type for chat template
+routing even if the filename matches an earlier Gemma family.
 
 llama.cpp uses Metal on Apple platforms, Vulkan on Linux and Windows, and
 WebGPU in the browser. Android Vulkan is experimental and opt-in.

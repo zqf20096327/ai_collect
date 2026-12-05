@@ -898,6 +898,13 @@ Kevin V. Bigting, Shubhadeep Nag, Yaxin An.
 
 
 
+
+
+
+* **pfmd: A GPU simulation engine for molecular dynamics and particle methods** [2026]  
+Hodaka Mori.  
+[ChemRxiv.(2026)](https://doi.org/10.26434/chemrxiv.15013246/v1)  
+
 * **Scaling charge-aware machine learning molecular dynamics through memory-bounded GPU streaming** [2026]  
 Xiaoyun Yu, Yicheng Chen, Peichen Zhong.  
 [arXiv:2611.37665(2026)](https://doi.org/10.48550/arXiv.2611.37665) | [code](https://github.com/AM3GroupHub/ERStream)  
@@ -1151,7 +1158,9 @@ Wang, Han, Linfeng Zhang, Jiequn Han, and E. Weinan.
 
 
 
-
+* **PENNe: Enabling Quantum-Mechanical Accuracy at Biomolecular Scale** [2026]  
+Sebastian Dick, Peter Skopp, Alexander G. Donchev, Michael Bergdorf, Abhijit Raman, Simon Axelrod, Milena Mathew, Mihail Bogojeski, Mark A. Moraes, David E. Shaw.  
+  [arXiv:2612.04288(2026)](https://doi.org/10.48550/arXiv.2612.04288)  
 
 * **Equivariant Interatomic Potentials without Tensor Products** [2026]  
 Thiago Reschützegger, Sarp Aykent, Gabriel Jacob Perin, Bruno Henrique Nunes, Flaviu Cipcigan, Rodrigo Neumann Barros Ferreira, Mathias Steiner, Fabian L. Thiemann.  
@@ -1505,10 +1514,4 @@ Xue J, Terrel N, Pickering I, Roitberg A.
 Wang, F., Tang, YH., Ma, ZB. et al.  
 [Nat Commun (2025)](https://doi.org/10.1038/s41467-025-67982-0) | [code](https://doi.org/10.12463/AI4EC/QZCYP1)  
 
-* **Automated Machine Learning Pipeline: Large Language Models-Assisted Automated Data set Generation for Training Machine-Learned Interatomic Potentials** [2025]  
-Adam Lahouari, Jutta Rogal, and Mark E. Tuckerman.  
-[J. Chem. Theory Comput. (2025)](https://doi.org/10.1021/acs.jctc.5c01610) | [code](https://github.com/adamlaho/AMLP)  
-
-* **Node-Equivariant Message Passing for Efficient and Accurate Machine Learning Interatomic Potentials** [2025]  
-Yaolong Zhang* and Hua Guo.  
-[Chem. Sci.(
+* **

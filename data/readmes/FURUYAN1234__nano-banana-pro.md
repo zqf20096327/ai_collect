@@ -3,7 +3,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.4.2** / 現在のソース版: **v8.4.2**
+> Current source version: **v8.4.6** / 現在のソース版: **v8.4.6**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -68,6 +68,12 @@ Application terms are in [LICENSE](LICENSE). / 利用条件は [LICENSE](LICENSE
 
 The API connection dialog shows the usage, OpenAI API and Gemini API manuals in that order below the key-acquisition buttons, with the skill download centered on the next row. Narrow screens use one column. / API接続画面は、キー取得ボタンの下に「使い方・OpenAI API・Gemini API」の3マニュアルを並べ、スキル取得ボタンをその次の段の中央へ配置します。狭い画面ではマニュアルを縦一列にします。
 
+## Panel staging example / コマ演出の作例
+
+The monochrome sample uses open floor to lead the eye from the people to the cable. The moving shoe and jacket hem blur in the next panel, and the grip stays sharp when the action stops. AI-generated scripts can include this staging in the panel action. To specify your own staging, edit the moving part, direction and sharp areas in STEP2, then check the final drawing prompt in STEP3. / 白黒作例『足元注意』では、床の余白で二人からケーブルに視線をつなぎます。次のコマで動く靴と裾の輪郭を流し、動きが止まるコマでは手と袖の接点を鮮明に残します。AIで台本を作ると、コマごとの状況に場面に合う構図や演技が入ります。自分で指定したいときはSTEP2で動く部位と方向、鮮明に残す箇所を追記し、STEP3の最終プロンプトで確認できます。
+
+[View the monochrome sample / 白黒4コマ作例を見る](docs/assets/panel-staging-v8.4.4.png)
+
 ## Introduction video / 紹介動画
 
 **v8.4.2 full narrated guide, 21 chapters, 19 min 26 sec / v8.4.2 ナレーション付き全機能ガイド、全21章・19分26秒**
@@ -104,6 +110,8 @@ https://github.com/user-attachments/assets/15608ccc-8d86-4b78-9ff3-785201b42629
 
 ## Multipage production through MCP / MCPで複数ページを制作
 
+The production skill checks each page after drawing and reviews the entire saved book. Before delivery it makes three passes through the current pages: lettering and reading order, artwork against the approved script, and the exported images in reading order. It checks numbering and the ending mark at reading size, then presents all pages. If an individual review was missed, the MCP client can request a review of selected accepted PNGs without starting drawing or repair. / 制作スキルは作画後に各ページを査読し、保存後に全体を通読します。納品前に、文字と読順、絵と承認済み台本、実際に渡す画像の三周を確認します。読書時の表示幅でノンブルと終了表記を確かめ、全ページを提示します。個別査読が抜けた場合は、MCPで採用済みのPNGを指定して査読を再開でき、作画や修正は実行しません。
+
 OpenAI starts a new multi-page comic with automatic panel counts. The outline assigns the story to pages first, then chooses one to eight panels for each automatic page. It records how the focal moment, dialogue, silent beats and page turn informed the choice. For example, a conversation may use several panels and the reveal after the turn may fill a page. An author can fix any page at a specific count, including four. Supplied panel sequences and approved scripts carry through to drawing. / OpenAIで複数ページの漫画を始めると、本文のコマ数は「おまかせ」です。まず物語をページに割り振り、各ページの見せ場・台詞量・無言の間・めくりの位置から1〜8コマを選び、構成案に理由を記録します。例えば会話は数コマで交わし、めくった先の光景は1コマで見せられます。作者は4コマを含む任意の数をページごとに指定できます。持ち込み原稿のコマ割りと承認済みの台本を作画に引き継ぎます。
 
 The production skill presents a complete recommended script with direction suited to each scene. When two approaches have meaningfully different effects, it shows both scripts in full, explains the difference and recommends one with a reason. After approval, it carries the intended reveal, pacing and focus into drawing and checks them on the finished pages. / 制作スキルは、場面の狙いに合わせた演出を織り込んだおすすめ台本を提示します。読後の印象が大きく変わる場合だけ、A案・B案の全文、違いとおすすめの理由を示します。承認後は、見せる順番や間、視線の誘導を作画に引き継ぎ、完成ページで確認します。
@@ -136,7 +144,9 @@ The skill shows the script and character sheets for confirmation. It then render
 
 For an outstretched hand, trace the shoulder, sleeve, wrist and base of the thumb in the rendered panel. A bent elbow can disappear behind an object if the rest of the pose makes its path clear. Read each balloon from its tail, including speech split across vertical columns, and compare the spoken line with the approved script. Use the saved PNG at reading size when checking the final lettering. / 差し出した手は、描かれた肩・袖・手首・親指の付け根を順にたどります。肘が物の陰にあっても、腕の経路が読めればそのポーズを生かせます。吹き出しはしっぽで話者を確かめ、縦書きの列をつないで台詞と文末を採用台本と照合します。終了表記は保存したPNGを掲載時の大きさで確認します。
 
-Plan action across several panels. Mark which moment needs a wide or telephoto view, a high or low viewpoint, a tilted horizon, strong perspective or motion blur. Bleed and diagonal panels are available when they lead the eye to the next beat. Place sound effects at their source and leave room for a quiet reaction. / アクションは一連のコマで上下左右・前後の視点、望遠と広角、ダッチアングル、枠越え、強いパース、モーションブラーを割り振ります。動きと読順に合う場面ではタチキリや斜め割りを選べます。擬音は音源に置き、次の反応を無音で見せる間も取ります。
+When a panel reveals a clue, an off-center subject and a smaller existing prop or reaction can lead the eye across open space while preserving the action and reading order. / 手掛かりを見せるコマでは、片側の主役から小さな小道具や反応へ、余白と明暗で視線をつなぎます。動作に必要な位置関係と読順は保ちます。
+
+Plan action across several panels. Mark which moment needs a wide or telephoto view, a high or low viewpoint, a tilted horizon, strong perspective or motion blur. Bleed and diagonal panels are available when they lead the eye to the next beat. For local motion blur, name the moving part and its on-screen direction in the panel action. Keep faces, contact points and lettering readable. Place sound effects at their source and leave room for a quiet reaction. / アクションは一連のコマで上下左右・前後の視点、望遠と広角、ダッチアングル、枠越え、強いパース、モーションブラーを割り振ります。動きと読順に合う場面ではタチキリや斜め割りを選べます。局所ブラーを使うコマでは、状況欄に動く部位と画面上の向きを書きます。顔・接点・文字は読めるように残します。擬音は音源に置き、次の反応を無音で見せる間も取ります。
 
 When publication is requested, compare each destination’s preview with the accepted cover and pages in reading order. Count any requested reference sheets separately, test the work link as a reader, and inspect the final page of each published post. / 投稿を依頼したときは、掲載先ごとに採用原稿とプレビューを扉から最終ページまで照合します。掲載を指定した設定画は別に数えます。共有リンクを読者として開き、公開後も個別の投稿で最終ページまで確認します。
 
@@ -300,6 +310,10 @@ STEP2 creates the required panels from the start; STEP3 preserves their count, o
 
 ### Story-led composition / 物語に合わせて配置する
 
+When the location changes, STEP2 can use a recognizable feature of the new setting before the next action. It can also frame a prop or the environment by itself when a pause serves the story. These choices use the existing panel count, dialogue and acting, and also apply when the app drafts a book page via MCP. / STEP2では、場面が切り替わったことが分かるよう、次の行動までに移動先の目印を画面に入れられます。返答の前や動作のあとに間を置きたいときは、人物を入れずに小道具や周囲の変化を見せる構図も選べます。コマ数・台詞・必要な演技は維持します。アプリがMCP経由で本文ページの台本を書く場合にも適用します。
+
+If you want a story to stay within the supplied events, say so in the STEP2 free-input field. The scenario review uses the events you supplied as its boundary and accepts a quiet ending when the characters’ reactions make the outcome clear. / 元の出来事だけで台本を作りたいときは、STEP2の自由入力にその条件を書いてください。構成監査では、指定の出来事を守ったうえで、人物の表情や反応から静かな結末が読み取れるかを確認します。
+
 Use the most effective visual moment to organize the page. Large and small panels, foreground/background contrast and intentional overlap should serve the action and reading order. Natural boundary adjustments and small proportional differences do not alone require regeneration. A foreground figure must be grounded in the source scene; a person shown inside a picture is distinct from a person physically present. / 最も効果的な見せ場を中心に、大コマと小コマ、前後の距離、意図した重なりを組みます。動作と読順が成立する自然な境界調整や小さな比率差だけで再生成しません。前景人物は元の場面に登場する人物とし、写真や画面の中の人物と、その場にいる人物を区別します。
 
 A silent character can serve as the dominant foreground figure when the scenario shows them climbing or descending stairs, a ramp, or a ladder. / 階段やスロープ、はしごを上り下りする動作が台本に描かれていれば、無言の人物もページの主役となる前景に指定できます。
@@ -312,6 +326,8 @@ Full-auto chooses the necessary count during STEP2 and passes it through to STEP
 
 Scenario enhancement retains the source panel count. Rebuild STEP3 after changing the scenario, references or shared conditions. Printable dialogue remains separate from speaker names, balloon-tail directions and placement metadata; names actually spoken in dialogue remain part of that dialogue. / シナリオ強化は元のコマ数を保ちます。台本・資料・共通条件を変えたらSTEP3を再構築します。吹き出しへ印字する台詞と、話者・尾・配置の指定は分けますが、台詞として呼びかけた名前は本文に残します。
 
+In variable-panel and MCP body pages, specify an inner monologue and a tail-less caption in the line’s `BalloonLayout` route, for example `心内語。右上に縦書き。枠に尾を付けない。`. Image QA checks the visible caption against the script for wording, punctuation and order. It checks balloon tails only for speech balloons. Signs and sound effects cannot satisfy an expected line. / 可変コマとMCP本文ページでは、対応する台詞の `BalloonLayout` の `route` に `心内語。右上に縦書き。枠に尾を付けない。` のように指定できます。画像検査では、枠に入った独白の文字・句読点・順序を台本と照合し、尾の向きは吹き出しだけを確認します。看板や効果音の文字が台本と同じでも、その台詞が描かれたとは判定しません。
+
 Save ordinary browser-session work before reloading. MCP project persistence and per-page PNG/JSON export are described separately in the [MCP guide](mcp/README.md). / 通常画面の作業は再読み込み前に保存してください。MCP作品の保存状態とページごとのPNG・JSON出力はMCPガイドで説明します。
 
 ## Art styles / コマごとの絵柄
@@ -321,6 +337,8 @@ Automatic style selection first considers composition, distance and depth, light
 The overall `Outfit` and clothing stated in scene/action directions take priority. Carry each person's clothing through the same scene even when later panels omit its description, while retaining explicit costume changes and panel-specific overrides. API and Web-copy routes share these instructions. Wardrobe continuity does not require freezing the camera, action, expression or per-panel style. It is an instruction rather than a guarantee of matching generated clothes; inspect the final image. / 衣装は、全体の `Outfit` と状況・動作に書かれた指定を優先します。同じ場面で後のコマに衣装の説明がなくても、その人物の衣装を引き継ぐよう指示します。明示された着替えやコマ限定の指定は保ちます。API用とWeb貼り付け用で共通の指示を使い、衣装の継続のためにカメラ、動作、表情、コマごとの絵柄を固定することは求めません。生成画像での衣装の一貫性を保証するものではないため、最終画像を確認してください。
 
 In free input, write directions such as 'Panel 1 NORMAL, panel 2 POP, panel 3 watercolor, panel 4 GEKIGA.' Apply the same notation to the panels in four- to eight-panel mode. Numbers identify story panels, not style-menu choices. English style names also work. Each panel's `[EMOTION: ...]` records its style, so you can check or edit it before STEP3. / 自由入力に「1コマ目は通常、2コマ目はPOP、3コマ目は水彩、4コマ目は劇画」のように書けます。4〜8コマモードでも、作成するコマに合わせて同じ書き方を使います。数字は選択肢の番号ではなく、物語のコマ番号です。英語名でも指定できます。台本では各コマの `[EMOTION: ...]` に画風が記載されるので、STEP3へ進む前に確認・編集できます。
+
+The standalone and five-app production skills may select a different drawing style for a story beat, such as watercolor for a memory or chibi for a comic reaction. The handoff preserves the selected panel style while retaining the same characters, wardrobe and dialogue. / 単体と5アプリ連携の制作スキルでは、回想に水彩、ギャグの反応にちび絵柄など、物語に意味があるコマだけ描法を変えられます。人物・衣装・台詞を引き継ぎながら、台本から作画へコマ別の指定を渡します。
 
 Monochrome NORMAL panels request fewer redundant hair strands, incidental fabric wrinkles and background micro-textures. Existing deep shadows are grouped into coherent black shapes, with white gaps around faces, hands and focal silhouettes. GEKIGA keeps its directional crosshatching; character identity, skin/material tone assignments, dialogue, camera and acting remain part of the same instruction. The finalized document is shared by API generation, Web copy and TXT export. Targeted repairs keep their local scope. / 白黒の通常コマでは、不要な髪の細線、服のしわ、背景の微細模様を整理する指示を加えています。深い影はまとまった黒ベタへ寄せ、顔や手、主役の輪郭の周囲に白い隙間を残します。劇画の方向性のあるカケアミ、人物の特徴、肌・素材のトーン、台詞、カメラ、演技は同じ指示文で保持します。確定した全文をAPI生成・Webコピー・TXT保存へ共通で渡し、部分修正は指定箇所の範囲を保ちます。
 
@@ -446,22 +464,4 @@ Rear camera geometry / 後方カメラの見え方: Preserve the stated room, pr
 
 Scene-led selection / 場面に応じた選択: STEP2 chooses art styles and endings from the story, without fixed tag quotas or character rotations. A coherent, motivated payoff takes priority over novelty. Up to six recent accepted endings from the current screen session are sent as comparison data during scenario generation and review; they are cleared by the full settings reset or reload. The same ending type, intentional repetition or an uncertain comparison alone does not trigger repair. / 絵柄・決め役・オチの型を固定配分せず、伏線と人物の動機・行動から成立する結末を優先します。同じ画面セッションの直近採用作から最大6件の結末要約を、生成・監査時に接続先AIへ比較資料として送ります。全設定リセットまたは再読込で消去されます。同じ型、意図した反復、不確かな比較だけでは修正しません。画風固定など選択モードの条件は保持します。
 
-STEP2 offers **9 serious endings and 13 gag endings**, plus automatic and documentary choices, with either OpenAI or Gemini. The action options also apply to ordinary news: they preserve reported facts while staging relevant actions by the fictional cast with strong whole-body weight shifts, twists and follow-through. Action staging and the selected action payoff are reviewed separately from causal continuity, with dialogue-preserving direction repairs. Unrelated combat or accidents are excluded, and explicit stillness and composition instructions remain binding. Other endings may include a dynamic panel when the scene supports it, without a fixed quota. / STEP2は **シリアス9種類・ギャグ13種類** と、おまかせ・ドキュメンタリーに対応します。アクションは一般的なニュースにも適用し、報道事実を保ちながら登場人物の行動で動きを出します。通常の結末にも場面に合う大胆な動きのコマを織り交ぜますが、固定の回数や必須条件にはしません。アクションは途中からの動作をつなぎ、場面に沿った踏み込み・重心移動・ひねり・反動を全身で描く選択肢です。身体演技の不足とアクションとしての結末は因果関係とは別に検査し、台詞を保った演出修正を行います。無関係な戦闘や事故を加えず、静止・構図の明示指定を守ります。他の結末でも、話に必要な動きは描けます。
-
-| Mode / 分類 | Ending / 結末 | Direction / 描く変化 |
-|---|---|---|
-| Serious / シリアス | Anger / protest / 怒り・抗議 | A concrete objection to unfair treatment. / 不当な扱いに対して異議を示す。 |
-| Serious / シリアス | Earned reversal / 逆転・反撃 | Earlier choices and actions turn the situation around. / 積み上げた選択や行動で局面を変える。 |
-| Serious / シリアス | Action / アクション | An action begins before the ending and changes the situation across panels. / 途中からの動きがコマをまたいでつながり、局面や人物の選択が変わる。 |
-| Gag / ギャグ | Comic rage / 激怒・逆ギレ | Anger or blame shifting creates a comic contrast. / 怒りや責任転嫁の落差で笑いを作る。 |
-| Gag / ギャグ | Self-inflicted consequences / 自業自得・ブーメラン | A character's own action comes back to them. / 自分の行動が自分へ返ってくる。 |
-| Gag / ギャグ | Role reversal / 立場逆転 | Roles or the balance of power switch at the payoff. / 役割や力関係の反転をオチにする。 |
-| Gag / ギャグ | Action / アクション | The setup and movement unfold across panels and lead to a visible comic payoff. / 途中から動き始め、人物や物の変化が目に見えるオチにつながる。 |
-
-Spanning panels / 縦2段のコマ: In four- to eight-panel mode, a right-hand frame can span two frames on the left. An explicit vertical frame in the accepted Camera restricts the layout choices; an incompatible plan gets one bounded layout correction. Hands, feet or heads may intentionally cross internal borders. / 4～8コマでは、右の1コマを左の上下2コマと同じ高さに連結できます。確定したCameraに縦長コマが明示されていれば、その条件を満たす配置に限定し、指定が抜けた配置案は1回だけ修正します。手足や頭の意図した枠越えも可能です。
-
-Dialogue ownership / 吹き出しの話者: Native page review compares transcribed lines, physical right-to-left order and tail endpoints bound to observed characters separately. Correct text with swapped speakers fails; unreadable tails stay unverified. Coherent minor pose, expression and shading variation is acceptable when the action and drawing remain clear. / 4～8コマの検査では、台詞全文・右から左の順序・実際の人物へつながる尾を別々に照合します。文面が正しくても話者の入れ替わりは不合格、尾が読めない場合は未確認です。動作が伝わり絵の品質が保たれていれば、軽微な姿勢・表情・陰影の差は許容します。
-
-Whole-page review / 全体画像での検査: When a breakout joins locally detected frames, one review observes actual boundaries and checks camera, style, action, anatomy and lettering together. No crops are invented from the plan; ambiguous boundaries stay unverified and cannot trigger repair. Camera-hidden faces remain hidden despite expression or balloon instructions; telephoto retains its specified pitch. Rendering still needs visual verification. / はみ出しで枠検出がつながる場合は、全体画像から実際の境界とカメラ・画風・動作・身体・文字を1回で検査します。計画座標で仮のコマ画像を切り出さず、境界が不明なら未確認として修正しません。隠れる顔を表情や吹き出しのために露出させず、望遠でも指定の俯角を保つよう指示します。効果は実画像で確認してください。
-
-Focus / ピント: Focus follows the scripted speaker, reaction or main action. When useful, STEP2 and STEP3 name the sharp subject and nonessential different-depth planes to visibly defocus, rather than substituting thin or pale lines. Required text, contact, reactions, sa
+STEP2 offers **9 serious endings and 13 gag endings**, plus automatic and documentary choices, with either OpenAI or Gemini. The action options also apply to ordinary news: they preserve rep

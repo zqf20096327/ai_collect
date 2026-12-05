@@ -56,18 +56,33 @@ Ask in plain language; Hermes calls the right tool and answers from your own dat
 | Judge a subscription | "is my gym worth it?" | `get_subscription_value` |
 | Remember what went well | "log a win: I shipped the login page" | `log_win` |
 | See what drains you | "what gives me energy and what takes it?" | `get_energy_audit` |
+| Close the day | "let's close the day" | `start_shutdown`, `close_day` |
+| See what keeps slipping | "which tasks do I keep pushing to tomorrow?" | `get_shutdowns` |
+| Keep a bucket list | "add 'see the northern lights' to my life list" | `add_to_life_list` |
+| Pick a dream to chase | "what from my life list should I work on?" | `suggest_life_list_item` |
+| Split costs with others | "Ali paid 60 for the taxi, split between him and me" | `log_group_expense` |
+| Settle up | "who owes whom on the Lisbon trip?" | `get_group_balances` |
+| Keep meeting notes | "notes from the budget sync; Ali: share the spreadsheet" | `log_meeting` |
+| Prepare to meet someone | "what do I need to bring up with Ali?" | `prepare_meeting` |
+| Look back on the year | "let's do my year review for 2026" | `start_year_review` |
+| Set intentions | "my intentions for next year: walk daily, read more" | `set_intentions` |
+| Rate the month | "walking went 4 out of 5 in November" | `check_in_intention` |
+| Keep what you learned | "which lessons have I not written down as principles?" | `harvest_lessons` |
+| Get better at something | "track guitar, 100 hours, two hours a week" | `add_skill` |
+| Log practice | "I practised guitar for 40 minutes, it went well" | `log_practice` |
+| Make room to practise | "plan my guitar practice this week" | `plan_practice` |
 | Decide what to do now | "I have 30 minutes and I'm tired, what should I do?" | `suggest_next_task` |
 | Clear out old tasks | "which tasks have gone stale?" | `get_stale_tasks` |
 | Undo a mistake | "put the rent task back" | `restore_deleted` |
 | Understand yourself | "what affects my sleep?" | `get_correlations` |
 
-All 345 tools are listed in the [tool reference](docs/TOOLS.md).
+All 384 tools are listed in the [tool reference](docs/TOOLS.md).
 
 ## Contents
 
 - **Start here:** [What it does](#what-it-does) · [Architecture](#architecture) · [Quick start](#quick-start) · [Chat mode](#chat-mode)
 - **Your data:** [Encryption](#encryption-at-rest-optional) · [Automatic backups](#automatic-backups) · [Restore](#restore) · [Health check](#health-check-doctor) · [Data export](#data-export)
-- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
+- **Planner:** [Tasks, agenda](#planner-tasks-body-metrics-subscriptions-people--todays-agenda) · [Priorities, plan my day, life wheel, library](#daily-priorities-plan-my-day-life-wheel-library--calendar-export) · [Inbox, weekly review](#inbox--weekly-review) · [Flashcards, net worth](#flashcards--net-worth) · [Projects, waiting for](#projects--waiting-for) · [Experiments, tripwires, foresight](#experiments-tripwires--foresight) · [Waiting list, belongings, time capsules, wins](#waiting-list-belongings-time-capsules--wins) · [Skills and practice](#skills--practice) · [Year in review](#year-in-review-intentions--playbook) · [Together](#together-shared-expenses--meetings) · [Days and dreams](#close-the-day--life-list) · [Time blocks, objectives, recipes, trips](#time-blocks-objectives-recipes--trips) · [Chores, routines, decisions](#chores-expiry-dates-routines-gift-ideas--decisions) · [Recently deleted](#recently-deleted-recommendation-ledger--pinned-backups)
 - **Insights:** [Pattern detection](#pattern-detection) · [Life review](#life-review---the-flagship-retrospective-report) · [Dashboard](#dashboard)
 - **Connect:** [Telegram](#telegram-bot) · [Discord](#discord-bot) · [Slack](#slack-bot) · [Local REST API](#local-rest-api) · [Plugins](#plugin-system-add-your-own-tools-no-fork-required)
 - **Project:** [Project structure](#project-structure) · [What's new](#whats-new) · [Running tests](#running-tests)
@@ -633,6 +648,82 @@ recently deleted list.
   when one is short or over.
 - **Estimate accuracy**: how long finished tasks really took (from focus sessions with the same
   task name) against their estimate. With three such tasks the workload forecast scales by it.
+
+## Close the Day & Life List
+
+```
+"let's close the day"              "move what's left to tomorrow; tomorrow: call the dentist, gym"
+"what keeps slipping?"             "add 'learn to sail' to my life list, by 2028"
+"I saw the northern lights! Tromso, minus 20"      "what dream should I work toward?"
+```
+
+- **Close the day**: `start_shutdown` is read-only, so you see the day before anything moves.
+  `close_day` moves only what was meant for today (plus older overdue tasks if you ask), never
+  repeating tasks, and fills tomorrow's three priorities. Every move is remembered, so
+  `get_shutdowns` can name the tasks moved three times or more: those usually need a smaller first
+  step, a time block or the courage to drop them.
+- **Life list**: dreams with a year, grouped by category. Ticking one off keeps the story, adds a
+  win and shows up in the year review. `suggest_life_list_item` turns a dream into first steps
+  with tools you already have.
+
+## Together: Shared Expenses & Meetings
+
+```
+"start a group 'Lisbon trip' with Ali and Ayse"    "I paid 100 for dinner"
+"Ali paid 60 for the taxi, just him and me"        "who owes whom?"      "Ayse paid me back"
+"notes from the budget sync with Ali: ... Ali: share the spreadsheet; send the slides"
+"what do I need to bring up with Ali?"
+```
+
+- **Shared expenses**: balances are kept in cents and every split adds up exactly. The settle-up
+  plan pays the largest debt to the largest credit first, so a group of n people needs at most
+  n - 1 payments. Your own share goes to your spending log, so budgets see what you really spent.
+- **Meetings**: one call turns notes into work: your action items become tasks, the ones for
+  someone else become waiting items with them. A finished task shows as done in the meeting.
+- **Prepare**: the page `prepare_meeting` builds draws on meetings, waiting items, tasks, debts,
+  shared expense groups and your people notes, so nothing open slips through. It works for people
+  you have not saved too.
+
+## Year in Review, Intentions & Playbook
+
+```
+"let's do my year review"                     "my word for 2027 is Steady"
+"intentions for 2027: walk daily; read more"  "walking went 4 out of 5 in November"
+"what lessons have I not kept yet?"           "add a principle: sleep on big decisions"
+```
+
+- **Year review**: the facts of a calendar year come from data Hermes already has, so the review
+  starts from what happened, not from memory. From November the current year is the default,
+  before that the last one. The answers are kept, one review per year.
+- **Intentions**: up to five a year, rated once a month from 1 to 5. In the first week of a month
+  the check-in is for the month that just ended, which is when the agenda and a nudge ask for it.
+  `get_intentions` lines the months up (`. 4 3 . 5`), so drift shows early.
+- **Playbook**: short principles in your own words. `harvest_lessons` finds the lessons you wrote
+  in decision reviews, weekly and year reviews, plus what concluded experiments showed, and leaves
+  out what the playbook already holds. One principle a day comes back in the agenda.
+
+## Skills & Practice
+
+```
+"track guitar: 100 hours, two hours a week, the chords deck goes with it"
+"I practised guitar for 40 minutes, it went well (4), worked on barre chords"
+"how is my guitar going?"          "plan my practice this week"          "pause Spanish for now"
+```
+
+- **The ledger**: hours practised against a target, a level from the hours (Starting, Getting
+  going, Novice, Developing, Capable, Skilled, Advanced, Expert, Master at 0, 5, 20, 50, 100, 250,
+  500, 1000 and 2500 h), this week against the weekly goal and the streak of practice days.
+- **Where it is heading**: the pace of the last four weeks (shown after a week of practice), the
+  date the target is reached at that pace, the last 8 weeks as bars and whether sessions are going
+  better or worse by their 1-5 rating.
+- **Milestones**: crossing 1, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000 or 10000 hours, or the
+  target, is written to the wins journal.
+- **Making room**: `plan_practice` puts practice blocks into free gaps of this week for skills
+  behind their goal (blocks already planned count). Finishing a practice block logs the practice,
+  once, on the block's day.
+- **Everywhere else**: a linked flashcard deck shows its due cards; `suggest_next_task` can say
+  "Practice guitar"; the agenda (from Thursday), nudges, weekly review and life timeline include
+  skills. Deleted skills come back from the trash with their whole practice log.
 
 ## Waiting List, Belongings, Time Capsules & Wins
 
@@ -2056,130 +2147,4 @@ when encryption is on, and covered by backup, restore, export and the doctor.
 - **Supplies** (`add_supply`, `refill_supply`, `get_supplies`, `update_supply`,
   `delete_supply`): pills, contact lenses, pet food, anything that runs out.
   Tell Hermes how many you have and use per day and it works out how many are
-  left today and the day you run out. A refill adds to what is left (or sets
-  the count); changing the daily use applies from today. Supplies running out
-  within a week are nudged, within three days they are in the agenda.
-
-The proactive nudges now show up to three planner items per run instead of two,
-and the doctor checks the four new stores (an income amount or date it cannot
-use, a debt without a usable amount or direction, a countdown or supply it
-cannot read, shared ids).
-
-## Local Days, Night Owls & Backdating
-
-Every tracker stamps its entries with a calendar date, and everything that
-reads them back (streaks, "last N days", the budget month) has to agree on
-what "today" is. Before v1.39.0 the writers used your local clock while
-about a dozen readers used UTC, so for part of every day the two disagreed:
-a dose logged at 00:30 in Istanbul did not count towards today's streak,
-an expense logged just after midnight on the 1st landed in last month's
-budget, and in UTC+14 the streak was wrong most of the day. All of them now
-share one source, `demo/clock.py`, which is your local day.
-
-The memory journal is deliberately different: its entries carry a UTC
-timestamp and the journal-based tools (life score, achievements, heatmap,
-correlations, "on this day") keep working in UTC.
-
-**Night owls:** set `LIFE_OS_DAY_START_HOUR` (0-12, default 0) to the hour
-your day really starts. With `LIFE_OS_DAY_START_HOUR=4`, something logged at
-01:30 counts for the previous calendar day.
-
-```bash
-export LIFE_OS_DAY_START_HOUR=4        # Windows: set LIFE_OS_DAY_START_HOUR=4
-```
-
-**Backdating:** forgot to log yesterday's lunch? The 13 log tools
-(`log_meal`, `log_sleep`, `log_hydration`, `log_workout`, `log_stress`,
-`log_meditation`, `log_gratitude`, `log_focus_session`, `log_expense`,
-`log_social_interaction`, `log_substance`, `log_reading`,
-`log_medication`) take an optional `date` (`YYYY-MM-DD`):
-
-```
-"I had a salad for lunch yesterday, about 350 calories"
-"log 2 glasses of water for 2026-10-09"
-```
-
-Future dates, dates more than 365 days back and anything that is not a real
-date are rejected with a clear message and nothing is written. A backdated
-entry is also filed under that day in the memory journal. Backdated
-hydration only joins the log and leaves today's running counter alone.
-
-## Fixing Any Log: List, Edit, Delete, Undo
-
-Expenses were the only thing that could be corrected until v1.40.0. A meal
-logged with the wrong calories or a workout logged twice stayed in every
-average, streak and correlation. Twelve more trackers now have the same
-tools (meals, sleep, workouts, stress, meditation, gratitude, focus, social,
-substances, reading, hydration, medication; v1.41.0 added hydration, whose
-running "today" counter is recomputed after a change):
-
-```
-"show my meals from the last 3 days"          -> list_logs
-"that lunch was 450 calories, not 300"        -> edit_log
-"delete the duplicate workout"                -> delete_log
-"oops, undo that last log"                    -> undo_last_log
-```
-
-Every entry has a short id (shown by `list_logs`); `edit_log` takes the same
-field names as the matching log tool plus `date`, validates them and changes
-nothing if any is invalid. `undo_last_log` with no tracker removes whatever
-was logged last (medication has no journal entry, so name it explicitly);
-with a tracker name, or `expenses`, it removes that tracker's newest entry.
-Edits and deletes also fix the memory-journal entry the log wrote, and
-deleting a journal entry with `delete_entry` now removes the tracker row it
-was linked to. Older entries get an id the first time they are listed.
-
-## Catching Up on Forgotten Days
-
-`get_logging_gaps` lists the days with nothing logged, so they can be filled
-in with the log tools' `date` argument. With no tracker it gives one line
-per tracker you actually use; with a tracker (including hydration and
-expenses) it lists every empty day. Only complete days count, today is not
-over yet, and it follows your `LIFE_OS_DAY_START_HOUR`. `log_dream` accepts
-`date` too.
-
-```
-"what did I forget to log this week?"         -> get_logging_gaps
-"I slept 7 hours on the 9th"                  -> log_sleep with date 2026-10-09
-```
-
-## Reviewing a Day, Searching, Duplicates and Batch Logging
-
-Four more tools make the correction workflow practical:
-
-```
-"what did I log yesterday?"                   -> get_day_log
-"when did I last have pizza?"                 -> search_logs
-"did I log anything twice this week?"         -> find_duplicate_logs
-"log breakfast, a 7h sleep and 3 glasses for the 10th"  -> log_many
-```
-
-`get_day_log` shows everything logged on a day, grouped by tracker with ids,
-ready for `edit_log` / `delete_log`. `search_logs` looks through food, notes,
-titles, names, triggers and categories. `find_duplicate_logs` reports
-identical entries on the same day (hydration is skipped, two identical glasses
-are normal); it never changes anything. `log_many` logs up to 50 entries in
-one call, each `{tool, args}` with an optional `date`: every shape and date is
-checked first, so one bad date means nothing is logged, and a failure inside
-one entry does not stop the others.
-
-## Habit Check-ins
-
-`update_habit` is now one check-in per day. Checking the same habit in twice
-on a day no longer adds twice to the streak (and no longer writes a second
-journal entry), and a day missed in between restarts the streak instead of
-silently continuing it. A streak freeze still bridges a missed day. Like the
-log tools it takes an optional `date`: a check-in for another day is recorded
-in the journal, so the habit consistency analytics see it, but the running
-streak counters (which describe "up to today") are left alone.
-
-## Fixing Expenses
-
-An expense used to be impossible to correct: a typo in the amount or a
-double entry stayed in the totals and the budgets for good. Every expense
-now has a short id (shown when you log it), and three tools manage them:
-
-```
-"show my expenses from the last week"           -> list_expenses
-"that lunch was 14.50, not 41.50"               -> update_expense
-"delete the duplicate coffee"                   -> de
+  left today and the day you run out. A re

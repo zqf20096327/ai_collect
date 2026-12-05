@@ -14,18 +14,18 @@ level and boosts the game instead of competing with it.
 
 <br />
 
-[![Download for Windows](https://img.shields.io/github/v/release/fruyorsan/Kiro?style=for-the-badge&label=Download%20for%20Windows&color=0078D4&labelColor=0078D4&logo=windows&logoColor=white)](https://github.com/fruyorsan/Kiro/releases/latest)
-[![Download for Linux](https://img.shields.io/github/v/release/fruyorsan/Kiro?style=for-the-badge&label=Download%20for%20Linux&color=FCC624&labelColor=333333&logo=linux&logoColor=white)](https://github.com/fruyorsan/Kiro/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/fruyorsan/Kiro/total?style=for-the-badge&label=Downloads&color=6E7681&labelColor=2D333B&logo=github&logoColor=white)](https://github.com/fruyorsan/Kiro/releases)
+<a href="https://fruyorsan.github.io/Kiro/" target="_blank" rel="noopener"><img src="https://img.shields.io/github/v/release/fruyorsan/Kiro?style=for-the-badge&label=Download%20for%20Windows&color=0078D4&labelColor=0078D4&logo=windows&logoColor=white" alt="Download for Windows" /></a>
+<a href="https://fruyorsan.github.io/Kiro/" target="_blank" rel="noopener"><img src="https://img.shields.io/github/v/release/fruyorsan/Kiro?style=for-the-badge&label=Download%20for%20Linux&color=FCC624&labelColor=333333&logo=linux&logoColor=white" alt="Download for Linux" /></a>
+<a href="https://github.com/fruyorsan/Kiro/releases" target="_blank" rel="noopener"><img src="https://img.shields.io/github/downloads/fruyorsan/Kiro/total?style=for-the-badge&label=Downloads&color=6E7681&labelColor=2D333B&logo=github&logoColor=white" alt="Downloads" /></a>
 
 <br />
 
 [![License](https://img.shields.io/badge/License-GPL--3.0-3DA639?style=for-the-badge&logo=gnu&logoColor=white)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20%C2%B7%20Linux-FCC624?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/fruyorsan/Kiro/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20%C2%B7%20Linux-FCC624?style=for-the-badge&logo=linux&logoColor=white)](https://fruyorsan.github.io/Kiro/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/fruyorsan)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/fruyorsan)
 
-[**Download**](https://github.com/fruyorsan/Kiro/releases/latest) &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Themes](#themes-and-seasons) &nbsp;·&nbsp; [AI](#ai-in-the-notch) &nbsp;·&nbsp; [FPS Boost](#fps-boost) &nbsp;·&nbsp; [Screenshots](#screenshots) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Settings](SETTINGS.md) &nbsp;·&nbsp; [Press](PRESS.md) &nbsp;·&nbsp; [Support](#support) &nbsp;·&nbsp; [Report a bug](https://github.com/fruyorsan/Kiro/issues/new/choose)
+<a href="https://fruyorsan.github.io/Kiro/" target="_blank" rel="noopener"><strong>Download</strong></a> &nbsp;·&nbsp; [Features](#features) &nbsp;·&nbsp; [Themes](#themes-and-seasons) &nbsp;·&nbsp; [AI](#ai-in-the-notch) &nbsp;·&nbsp; [FPS Boost](#fps-boost) &nbsp;·&nbsp; [Screenshots](#screenshots) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Settings](SETTINGS.md) &nbsp;·&nbsp; [Press](PRESS.md) &nbsp;·&nbsp; [Support](#support) &nbsp;·&nbsp; [Report a bug](https://github.com/fruyorsan/Kiro/issues/new/choose)
 
 <br />
 
@@ -252,7 +252,7 @@ Read the full design in [docs/fps-boost.md](docs/fps-boost.md).
 
 **Windows**
 
-1. Download `Kiro-Setup-<version>.exe` from the [latest release](https://github.com/fruyorsan/Kiro/releases/latest).
+1. Download `Kiro-Setup-<version>.exe` from [fruyorsan.github.io/Kiro](https://fruyorsan.github.io/Kiro/) or from the [latest release](https://github.com/fruyorsan/Kiro/releases/latest).
 2. Choose **Just me** or **All users**. An all-users install asks for administrator permission once.
 3. Kiro starts with a short splash, then the notch and dock appear together.
 
@@ -268,11 +268,13 @@ Kiro updates itself: a green dot on the notch means an update is ready, and **Au
 
 On Linux the notch and dock are ordinary always-on-top windows placed at the top and bottom of the screen, the panels use `nmcli`, `bluetoothctl`, `pactl` and `playerctl` for hardware, and fullscreen games get the same step-aside behaviour by hiding the windows instead of unregistering an appbar.
 
-**Code signing.** Kiro uses the [SignPath Foundation](https://signpath.org/) for
-free code signing of its Windows installers. The signing setup is not live yet, so
-Windows still shows an unknown-publisher warning the first time you run an
-installer. This paragraph changes to "signed" when the first signed installer
-ships, and not before.
+**Code signing.** Kiro is not code-signed yet. It applied to the free SignPath
+Foundation programme and was declined once, because that programme selects for
+public visibility (stars, mentions, outside discussion) rather than for licence
+or code quality; the options and the plan are in
+[docs/SIGNING.md](docs/SIGNING.md). So Windows still shows an unknown-publisher
+warning the first time you run an installer. This paragraph changes to "signed"
+when the first signed installer ships, and not before.
 
 > **Antivirus warnings:** an unsigned installer is flagged by Windows SmartScreen, and a few heuristic antivirus engines flag it too, until reputation builds up. Kiro is open source, has no telemetry or tracking, and every installer is built by the release workflow in this repository. You can read every line, [build it yourself](#build-from-source), or drop the installer into [VirusTotal](https://www.virustotal.com/) before running it.
 

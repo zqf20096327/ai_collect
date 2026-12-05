@@ -1036,6 +1036,20 @@ from the phone's *Linked devices* list too.
   people an hour by default, counted per group (see the Telegram door above for
   the numbers and how to change them). Someone turned away hears one line and is
   invited back later; someone you are already talking to is never turned away.
+- **An allowlist of numbers, if you want one.** Under the door, *Allowed
+  numbers* takes one number per line with its country code (`+33 6 12 34 56
+  78`; a national `06…` is refused because the country can't be guessed). Empty
+  means everyone, as before. With numbers in it, only those reach an agent; any
+  other number starts nothing, isn't marked read, and gets the free-text
+  *Message to any other number* (at most once a day per number, none if the
+  field is empty). A sender whose number WhatsApp hides behind an internal id
+  is looked up; if it still can't be told, it counts as not listed. The list is
+  read live, applies to people who already have an agent too, and can be set
+  while the door is shut (`PUT /whatsapp/allow`, `{numbers, message}`).
+  Under it, **Turned away** lists who the list refused: the number (or "hidden
+  by WhatsApp"), their WhatsApp name, how many messages, when — never what they
+  wrote. **Allow** adds a number to the list in one click; **Clear** empties it
+  (`DELETE /whatsapp/refused`). One row per sender, the 200 most recent.
 - **A guest can only talk.** Nothing typed in WhatsApp is a command: a message
   starting with `/clear` or `/login` reaches the agent as text, and the server
   refuses a command from WhatsApp anyway. Groups, status, channels, calls and
@@ -1216,6 +1230,8 @@ secrets for the conversation.
   scheduled or opened goes with it, the account is erased, the person is asked
   to write again, and the script runs again at their next message. The panel shows the last run and why it failed; the
   server log has a `guests: first-run script FAILED` line.
+- **A new conversation that does not run the script still leaves a run**,
+  marked *not run* with the reason, so a skip is never silent.
 - **The last 20 runs are kept**, whatever text they ran: date, exit code,
   duration and the last few lines of stderr — on a success too, because a
   script that exits 0 after printing "skipped" prepared nothing. Values the
@@ -1455,22 +1471,4 @@ know before opening it up:
   same row reads *recover access…* and offers the three levels below, each
   confirmed with the acting admin's own passkey.
 - **Two-factor sign-in (passkeys).** From the **Users** panel, anyone signed in
-  with a named account can register a passkey on their device — the
-  fingerprint / face / PIN unlock of the phone or laptop (WebAuthn, user
-  verification required). An admin can then turn **Two-factor sign-in** on for
-  this instance. From then on a correct password only opens a second step, and
-  the session exists once the passkey answers.
-  - Switching it on needs **at least 2 named admins, each with a passkey** —
-    recovery is "another admin resets you", so a lone admin who lost their phone
-    would lock the cockpit for good. The acting admin confirms with their
-    passkey.
-  - **Adding a device from another one**: on a signed-in device, *Add another
-    device (code)* shows an 8-character code valid 10 minutes, single use. On the
-    new device, sign in with the password, choose *use a code*, register. A
-    password alone never registers a passkey — that is what stops a stolen
-    password from enrolling the thief's phone.
-  - **Lost something**: another admin opens *recover access…* on your row and
-    picks what you lost (always confirming with their own passkey). Nobody can
-    recover themselves.
-    - *lost password* — one admin; you get a link (48 h), choose a new password,
-      then confirm with one of your passkeys, which are all ke
+  with a named account can register a passkey on their devi

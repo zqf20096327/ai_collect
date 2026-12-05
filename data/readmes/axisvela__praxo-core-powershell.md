@@ -7,12 +7,12 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `praxo-core-ps` |
-| Registry | [PowerShell Gallery](https://www.powershellgallery.com/packages/praxo-core-ps/0.10.0) |
-| Install | `Install-Module praxo-core-ps` |
-| Source version | `0.10.0` |
-| Published version | `0.10.0` |
-| Publication status | published 0.10.0; source tag powershell/v0.10.0 |
-| Canonical source tag | [`powershell/v0.10.0`](https://github.com/axisvela/praxo-core/tree/powershell/v0.10.0) |
+| Registry | [PowerShell Gallery](https://www.powershellgallery.com/packages/praxo-core-ps/0.11.3) |
+| Install | `Install-Module praxo-core-ps -RequiredVersion 0.11.3` |
+| Source version | `0.11.3` |
+| Published version | `0.11.3` |
+| Publication status | published 0.11.3; source tag powershell/v0.11.3 |
+| Canonical source tag | [`powershell/v0.11.3`](https://github.com/axisvela/praxo-core/tree/powershell/v0.11.3) |
 | Tier | Core (.NET) |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/powershell/ |
@@ -34,7 +34,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```powershell
-Install-Module praxo-core-ps
+Install-Module praxo-core-ps -RequiredVersion 0.11.3
 ```
 
 ```powershell
@@ -72,6 +72,7 @@ Runnable examples live under [`language/powershell/examples`](language/powershel
 | [event-sink](language/powershell/examples/event-sink) | This example demonstrates event fan-out and tool-only filtering with PowerShell-friendly sink collections. |
 | [hitl](language/powershell/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/powershell/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/powershell/examples/kelivela) | This example uses the PowerShell Core KELIVELA adapter to write and read a UTF-8 file, execute a command, and expose the five `fs.*` tools. |
 | [live-model](language/powershell/examples/live-model) | This example is a thin PowerShell wrapper over the C# PRAXO-CORE runtime. It uses the C# `OpenAiCompatibleModel` and registers one low-risk `get_time` tool with a small JSON Schema. The agent loop, policy enforcement, and provider adapter are inherited from the C# Core. |
 | [mcp](language/powershell/examples/mcp) | The PowerShell Core does not bundle an MCP client. This example provides a transport-neutral MCP-shaped client boundary: initialize, `tools/list`, and `tools/call` over a caller-owned transport. |
 | [provider-fallback](language/powershell/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

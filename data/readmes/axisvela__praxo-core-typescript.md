@@ -7,12 +7,12 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `@axisvela/praxo-core` |
-| Registry | [npm](https://www.npmjs.com/package/@axisvela/praxo-core/v/0.11.0) |
-| Install | `npm install @axisvela/praxo-core@0.11.0` |
-| Source version | `0.12.0` |
-| Published version | `0.11.0` |
-| Publication status | published 0.11.0; source tag typescript/v0.12.0 |
-| Canonical source tag | [`typescript/v0.12.0`](https://github.com/axisvela/praxo-core/tree/typescript/v0.12.0) |
+| Registry | [npm](https://www.npmjs.com/package/@axisvela/praxo-core/v/0.13.2) |
+| Install | `npm install @axisvela/praxo-core@0.13.2` |
+| Source version | `0.13.2` |
+| Published version | `0.13.2` |
+| Publication status | published 0.13.2; source tag typescript/v0.13.2 |
+| Canonical source tag | [`typescript/v0.13.2`](https://github.com/axisvela/praxo-core/tree/typescript/v0.13.2) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/typescript/ |
@@ -31,7 +31,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```bash
-npm install @axisvela/praxo-core@0.11.0
+npm install @axisvela/praxo-core@0.13.2
 ```
 
 ```ts
@@ -81,10 +81,11 @@ Runnable examples live under [`language/typescript/examples`](language/typescrip
 | --- | --- |
 | [advanced-delegation](language/typescript/examples/advanced-delegation) | This example shows an application-level parent/child agent pattern. The parent agent may call a `delegate` tool but not the child's `record` tool. The delegate tool runs a child agent with its own tool scope, policy, and fixture model. |
 | [checkpoint](language/typescript/examples/checkpoint) | This example uses published npm `@axisvela/praxo-core@0.9.0` to keep checkpoint storage application-owned while using the SDK allowlist for payload encoding. |
-| [consumer](language/typescript/examples/consumer) | This starter installs the published `@axisvela/praxo-core@0.11.0` package from npm in a separate application. It does not import the repository's TypeScript source. Node.js 20 or newer is required; the framework has no runtime dependencies. |
+| [consumer](language/typescript/examples/consumer) | This starter installs the published `@axisvela/praxo-core@0.13.2` package from npm in a separate application. It does not import the repository's TypeScript source. Node.js 20 or newer is required; the framework has no runtime dependencies. |
 | [event-sink](language/typescript/examples/event-sink) | This example uses published npm `@axisvela/praxo-core@0.9.0` to observe agent lifecycle and tool events without coupling the agent to a logging or telemetry backend. |
 | [hitl](language/typescript/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/typescript/examples/identity-policy) | This example uses published npm `@axisvela/praxo-core@0.9.0` to bind a trusted principal to Core policy authorization. The application owns authentication and principal storage; Core only calls the policy hook. |
+| [kelivela](language/typescript/examples/kelivela) | This example uses `@axisvela/praxo-core` and its `adapters/kelivela` entry point to open a sandbox session, write and read a UTF-8 file, execute a command, expose the five `fs.*` tools, and close the sandbox. |
 | [live-model](language/typescript/examples/live-model) | This example uses published npm `@axisvela/praxo-core@0.9.0` to connect the TypeScript Core to an OpenAI-compatible endpoint and registers one low-risk `get_time` tool. |
 | [mcp](language/typescript/examples/mcp) | This example uses published npm `@axisvela/praxo-core@0.9.0` to connect to a minimal stdio MCP server, list tools, register them in a Core registry, and call one tool. |
 | [provider-fallback](language/typescript/examples/provider-fallback) | This example uses published npm `@axisvela/praxo-core@0.9.0` to fall back to a second model when the primary model call fails. |

@@ -5,9 +5,9 @@
 [![Website](https://img.shields.io/badge/website-network--ai.org-4b9df2?style=flat&logo=web&logoColor=white)](https://network-ai.org/)
 [![CI](https://github.com/Jovancoding/Network-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Jovancoding/Network-AI/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Jovancoding/Network-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/Jovancoding/Network-AI/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/badge/release-v7.1.0-blue.svg)](https://github.com/Jovancoding/Network-AI/releases)
+[![Release](https://img.shields.io/badge/release-v7.3.1-blue.svg)](https://github.com/Jovancoding/Network-AI/releases)
 [![npm](https://img.shields.io/npm/dw/network-ai.svg?label=npm%20downloads)](https://www.npmjs.com/package/network-ai)
-[![Tests](https://img.shields.io/badge/tests-4958%20passing-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-5074%20passing-brightgreen.svg)](#testing)
 [![Adapters](https://img.shields.io/badge/frameworks-32%20supported-blueviolet.svg)](#adapter-system)
 [![License](https://img.shields.io/badge/license-MIT-brightgreen.svg)](LICENSE)
 [![Socket](https://socket.dev/api/badge/npm/package/network-ai)](https://socket.dev/npm/package/network-ai/overview)
@@ -45,7 +45,7 @@ Network-AI is a TypeScript/Node.js multi-agent orchestrator that adds coordinati
 
 **Use Network-AI as:**
 - A **TypeScript/Node.js library** — `import { createSwarmOrchestrator } from 'network-ai'`
-- An **MCP server** — `npx -y -p network-ai@7.1.0 network-ai-server --port 3001`
+- An **MCP server** — `npx -y -p network-ai@7.3.1 network-ai-server --port 3001`
 - A **CLI** — `network-ai bb get status` / `network-ai audit tail`
 - A **Claude Code plugin** — `/plugin install network-ai@network-ai`
 - A **Gemini CLI extension** — `gemini extensions install https://github.com/Jovancoding/Network-AI`
@@ -97,10 +97,10 @@ Verify programmatically with `verifyOwaspCoverage()` (exported from `network-ai`
 | ASI-01 Agent Goal Hijack | ✅ Covered | AuthGuardian gating + JourneyFSM control plane |
 | ASI-02 Tool Misuse & Exploitation | ✅ Covered | AgentRuntime SandboxPolicy + ApprovalGate |
 | ASI-03 Identity & Privilege Abuse | ✅ Covered | HMAC / Ed25519+ML-DSA-65 signed tokens + trust scoring |
-| ASI-04 Supply Chain Risks | ✅ Covered | 1 runtime dep + socket / clawhub / codeql gates |
+| ASI-04 Supply Chain Risks | ✅ Covered | 2 pinned runtime deps + socket / clawhub / codeql gates + npm provenance |
 | ASI-05 Unsafe Code Execution | ✅ Covered | ShellExecutor `shell:false` argv + path guards |
 | ASI-06 Memory & Context Poisoning | ✅ Covered | LockedBlackboard + injection detection |
-| ASI-07 Insecure Inter-Agent Comms | 🟡 Partial | FS-mutex + signed handoffs (local-trust boundary) |
+| ASI-07 Insecure Inter-Agent Comms | ✅ Covered | `AgentChannel`: per-agent post-quantum-signed, replay-protected, optionally encrypted messages; signed agent directory; signed SwarmTransport requests and responses |
 | ASI-08 Cascading Failures | ✅ Covered | CircuitBreaker + budgets + RetryBudget |
 | ASI-09 Human-Agent Trust Exploitation | ✅ Covered | ApprovalGate + tamper-evident audit trail |
 | ASI-10 Rogue Agents | ✅ Covered | ComplianceMonitor + circuit-breaker kill switch |
@@ -230,7 +230,26 @@ const { validated, receipt } = await board.validateWithAssurance(id, gate);
 if (validated) board.commit(id, undefined, receipt);   // no receipt, no commit
 ```
 
-Further layers plug into the same chain: known-answer spot checks with a trust ledger that quarantines saboteurs (`SpotChecker`, `TrustLedger`, `trustCheck`), commit-reveal cross-checks between independent agents (`BlindCrossCheck`, `crossCheckVeto`), staged commits with k-of-n approvals for irreversible actions (`DelayedFinality`), plan-versus-action enforcement (`PlanRegistry`, `planCheck`), and fact checking against sources with verified quotes (`FactChecker`, `factCheck`, `citationCheck`). Privileged decisions (releasing a quarantine, approving plans) need signed operator/orchestrator authorizations. Below the agents, the audit log can be anchored in a TPM (`AnchoredAuditLog`), and on Linux hosts protected by [Shirudo](https://docs.shirudo.dev) kernel shields, lease renewal and sandbox launches require TPM-attested intact shields (`ShirudoAttestationVerifier`, `ShieldedSandboxRunner`). Shields written by agents are deployed only after a review window and k-of-n signed approvals (`ShieldGovernance`).
+Further layers plug into the same chain: known-answer spot checks with a trust ledger that quarantines saboteurs (`SpotChecker`, `TrustLedger`, `trustCheck`), commit-reveal cross-checks between independent agents (`BlindCrossCheck`, `crossCheckVeto`), staged commits with k-of-n approvals for irreversible actions (`DelayedFinality`), plan-versus-action enforcement (`PlanRegistry`, `planCheck`), and fact checking against sources with verified quotes (`FactChecker`, `factCheck`, `citationCheck`). Privileged decisions (releasing a quarantine, approving plans) need signed operator/orchestrator authorizations. Quarantines, revocations, used authorizations, and vetoes survive a restart through `exportState()` / `restoreState()` (store the snapshots where agents cannot write). Below the agents, the audit log can be anchored in a TPM (`AnchoredAuditLog`), and on Linux hosts protected by [Shirudo](https://docs.shirudo.dev) kernel shields, lease renewal and sandbox launches require TPM-attested intact shields (`ShirudoAttestationVerifier`, `ShieldedSandboxRunner`). Shields written by agents are deployed only after a review window and k-of-n signed approvals (`ShieldGovernance`).
+
+### ✉️ Secure agent-to-agent messages (opt-in)
+
+When agents talk to each other directly — across processes or hosts — `AgentChannel` makes every message signed by the sending agent's own post-quantum key, addressed to exactly one recipient, valid for a short window, and accepted once. Bodies can be encrypted to the recipient (X25519 + ML-KEM-768, AES-256-GCM), and a filter (for example a prompt-injection detector) checks every opened payload. Agent keys come from a directory that only accepts key cards signed by the operator or orchestrator.
+
+```typescript
+import { AgentDirectory, AgentChannel, generateAgentKeys, signAgentKeyCard, SwarmTransportClient } from 'network-ai';
+
+const directory = new AgentDirectory({ authorityKeys: [orchestratorKey.publicKey] });
+const alice = generateAgentKeys('alice');                       // stays in alice's process
+directory.add(signAgentKeyCard(alice, orchestratorKey));        // orchestrator vouches for the key
+
+const channel = new AgentChannel({ keys: alice, directory });
+const msg = channel.seal('bob', { task: 'review PR 42' }, { encrypt: true });
+// bob: bobChannel.open(msg) → { from: 'alice', payload, encrypted: true }; tampering, replay, or spoofing throws
+
+// Across hosts: signed (and optionally encrypted) requests and responses, no shared secret
+const client = new SwarmTransportClient({ url: 'https://bob:4000', channel, serverId: 'bob', encrypt: true });
+```
 
 ---
 
@@ -390,7 +409,7 @@ Requires Node.js 20.19 or later. No native dependencies, no build step. Adapters
 Start the server (no config required, zero dependencies):
 
 ```bash
-npx -y -p network-ai@7.1.0 network-ai-server --port 3001
+npx -y -p network-ai@7.3.1 network-ai-server --port 3001
 # or from source:
 npx ts-node bin/mcp-server.ts --port 3001
 ```
@@ -456,7 +475,7 @@ Network-AI ships as a [Claude Code](https://code.claude.com) plugin — the MCP 
 /plugin install network-ai@network-ai
 ```
 
-That's it — `blackboard_read`, `budget_status`, `audit_query`, `token_create`, and the rest load as native Claude Code tools. Under the hood the plugin runs `npx -y -p network-ai@7.1.0 network-ai-server --stdio` (stdio MCP transport), pinned to the exact published npm version.
+That's it — `blackboard_read`, `budget_status`, `audit_query`, `token_create`, and the rest load as native Claude Code tools. Under the hood the plugin runs `npx -y -p network-ai@7.3.1 network-ai-server --stdio` (stdio MCP transport), pinned to the exact published npm version.
 
 The plugin lives in its own folder, so the directory only reads plugin files:
 
@@ -479,7 +498,7 @@ Validate locally with `claude plugin validate ./plugins/network-ai` and `claude 
     "PreToolUse": [{
       "matcher": "Bash|Write|Edit|WebFetch",
       "hooks": [{ "type": "command",
-                  "command": "npx -y -p network-ai@7.1.0 network-ai hook pre-tool-use --mode enforce" }]
+                  "command": "npx -y -p network-ai@7.3.1 network-ai hook pre-tool-use --mode enforce" }]
     }]
   }
 }
@@ -496,7 +515,7 @@ Network-AI also runs as an [OpenAI Codex](https://developers.openai.com/codex) M
 **Add it with one command** (uses the published npm package):
 
 ```bash
-codex mcp add network-ai -- npx -y -p network-ai@7.1.0 network-ai-server --stdio
+codex mcp add network-ai -- npx -y -p network-ai@7.3.1 network-ai-server --stdio
 ```
 
 In the Codex TUI, run `/mcp` to confirm `network-ai` is connected.
@@ -506,7 +525,7 @@ In the Codex TUI, run `/mcp` to confirm `network-ai` is connected.
 ```toml
 [mcp_servers.network-ai]
 command = "npx"
-args = ["-y", "-p", "network-ai@7.1.0", "network-ai-server", "--stdio"]
+args = ["-y", "-p", "network-ai@7.3.1", "network-ai-server", "--stdio"]
 ```
 
 Either route exposes the full tool set (`blackboard_read`, `budget_status`, `audit_query`, `token_create`, …) over stdio MCP — no API keys, no running server to manage.
@@ -733,7 +752,7 @@ npm run test:pq                       # Post-quantum signatures (Ed25519 + ML-DS
 npm run test:assurance                # Adversarial assurance (veto chain at commit)
 ```
 
-**4,958 passing assertions across 49 test suites** (`npm run test:all`):
+**5,074 passing assertions across 49 test suites** (`npm run test:all`):
 
 | Suite | Assertions | Covers |
 |---|---|---|
@@ -768,22 +787,22 @@ npm run test:assurance                # Adversarial assurance (veto chain at com
 | `test-env-manager.ts` | 77 | Multi-environment isolation, promotion chain, backup/restore, source protection, NETWORK_AI_ENV, blackboard env routing |
 | `test-transport.ts` | 117 | Basis transport tier: `TransportAgent` state machine, `LandscapeAgent` health tracking, `AgentPool` drain/pause, fleet coordination, canary, rollback |
 | `test-claim-verifier.ts` | 50 | ClaimVerifier: receipt generation/tamper/expiry, corroborated/unsupported/undisclosed, trust decay/reset/DoS protection |
-| `test-phase13.ts` | 58 | ESM dual-build config, McpStreamableServer dispatch + resources + prompts, PhasePipeline checkpoint/resume/clear, SemanticMemory save/load/autoSave/clearPersisted |
+| `test-phase13.ts` | 53 | Package entry points (exports map, ESM named imports of the CommonJS build), McpStreamableServer dispatch + resources + prompts, PhasePipeline checkpoint/resume/clear, SemanticMemory save/load/autoSave/clearPersisted |
 | `test-phase14.ts` | 52 | Model lifecycle governance: `GovernedModelGateway` refusal→fallback, `ModelBudget` credit repricing, `RefusalTelemetry`, Anthropic Messages adapter |
 | `test-phase15.ts` | 32 | Orchestration resilience: `RetryBudget`, per-sub-agent fallback in `FanOutFanIn` + `TeamRunner`, `EffortPolicy` |
-| `test-phase16.ts` | 21 | `ThinkingBlockManager` lifecycle + reasoning-extraction guard, OWASP Agentic Top 10 coverage matrix |
+| `test-phase16.ts` | 22 | `ThinkingBlockManager` lifecycle + reasoning-extraction guard, OWASP Agentic Top 10 coverage matrix |
 | `test-phase17.ts` | 15 | `ApprovalInbox` GHSA-m4jg-6w3q-gm86 fix: read-route auth gating, token validation, fail-closed default without a secret, CORS allowlist |
 | `test-phase18.ts` | 85 | `ClaudeHookBridge` observe/enforce gating, MCP elicitation channel + fail-closed approval callback, `A2AServer` agent card / tasks / auth / eviction |
 | `test-phase19.ts` | 78 | `ContextComposer` ranking/budget/pinning/staleness/layout, `estimateTokens`, `context_pack` + `blackboard_search` MCP tools (lexical + semantic modes) |
-| `test-phase20.ts` | 142 | Security regressions: `ClaudeHookBridge` full-target and all-field deny matching (GHSA-743h-jr5x-mpcr, GHSA-9p2w-prp8-5722), deny/allow regex validation + fail-closed hook exit code, `SandboxPolicy` canonicalized command matching (GHSA-9v4f-j8cv-fhxw), `DashboardServer` Origin/Host validation (GHSA-hr6v-mfxm-4438), MCP SSE loopback-only CORS (GHSA-4pvg-m42h-c3x2), per-instance orchestrator token + MCP server-held identity, `sanitizePath` segment-boundary containment (GHSA-5mm5-4mh4-6gm6), `FileJobStore` / `AgentVCR` name confinement (GHSA-v64j-mc7x-c7x7, GHSA-mfxv-jg44-xj48), `A2AServer` fail-closed auth (GHSA-qvf5-9prv-7r9c), `ApprovalInbox` / `SwarmTransportServer` fail-closed auth with replay protection, `ControlPlane` / `WorkTreeDashboard` Host/Origin checks |
+| `test-phase20.ts` | 167 | Security regressions: `ClaudeHookBridge` full-target and all-field deny matching (GHSA-743h-jr5x-mpcr, GHSA-9p2w-prp8-5722), deny/allow regex validation + fail-closed hook exit code, `SandboxPolicy` canonicalized command matching (GHSA-9v4f-j8cv-fhxw), `DashboardServer` Origin/Host validation (GHSA-hr6v-mfxm-4438), MCP SSE loopback-only CORS (GHSA-4pvg-m42h-c3x2), per-instance orchestrator token + MCP server-held identity, `sanitizePath` segment-boundary containment (GHSA-5mm5-4mh4-6gm6), `FileJobStore` / `AgentVCR` name confinement (GHSA-v64j-mc7x-c7x7, GHSA-mfxv-jg44-xj48), `A2AServer` fail-closed auth (GHSA-qvf5-9prv-7r9c), `ApprovalInbox` / `SwarmTransportServer` fail-closed auth with replay protection, `ControlPlane` / `WorkTreeDashboard` Host/Origin checks, `AgentChannel` secure agent messaging (spoofing, tampering, replay, misdelivery, encryption, signed transport requests and responses) |
 | `test-asi.ts` | 153 | ASI Strict Mode: config parsing/tightening, `ProofGate`, `ConsensusEngine`, auditor receipts, `HaltCoordinator`, trust tiers, cognitive caps, canaries, hash-chained export |
-| `test-perpetual.ts` | 144 | Perpetual Runtime: signing, `LeaseAuthority` (renewal, stop conditions, revoke/pause/tighten, HTTP API), `LeaseGuard` dead-man switch, `EgressProxy`, integration hooks, key/route files, out-of-process CLI authority and operator controls |
+| `test-perpetual.ts` | 169 | Perpetual Runtime: signing, `LeaseAuthority` (renewal, stop conditions, revoke/pause/tighten, HTTP API, durable signed state: restart keeps revocations, latch, pause, spend; tampered, missing, foreign, rolled-back state starts latched; reboot keeps state; competing rotation latches), `LeaseGuard` dead-man switch, `EgressProxy`, integration hooks, key/route files, out-of-process CLI authority and operator controls |
 | `test-perpetual-safety.ts` | 152 | Perpetual Runtime: `GuardedPaths` (I2), sandbox runner, sentry detectors + quorum + authenticated identities, `ImprovementPipeline` tiers/receipts, verified snapshots + `SelfHealer`, `BudgetBalancer` (I3), egress financial limits |
 | `test-perpetual-phase5.ts` | 323 | Perpetual Runtime Phase 5: high-risk policies, signers + `--signer-cmd`, human checkpoints, tripwires, posture gate + `doctor`, hardened Node (real permission-model run), k-of-n authorities (I4), vsock relay + microVM runners + spool, attestation (drill 3), capability evaluations, Merkle audit + witness + claims, pure core property tests, Lean model + certificates |
 | `test-perpetual-fuzz.ts` | 44 | Seeded fuzzing of every control door: authority router, egress proxy, relay frames, lease/policy/checkpoint/eval verification, co-signing, Merkle proofs, routes, sandbox requests, tripwire manifests, snapshots |
 | `test-pq-crypto.ts` | 110 | Post-quantum: hybrid Ed25519 + ML-DSA-65 / SLH-DSA tamper/stripping/mixing attacks, legacy Ed25519 gate, strict PEM parsing, known-answer key derivation (cross-checked against independent FIPS 204 and FIPS 205 implementations), split HSM signing, key rotation (proof of possession, chains, authority switch), PQ TLS key-exchange check against live local servers, downgrade attempts on perpetual artifacts, `post-quantum-keys` posture check |
-| `test-assurance.ts` | 246 | Adversarial assurance: veto-chain receipts (binding, tamper, expiry, untrusted gate, required checks), fail-closed checks, random reviewer never the proposer, no-bypass blackboard (direct writes refused, replayed and borrowed receipts refused), prompt injection and canaries planted in shared state, same-model echo chamber rejected by consensus, known-answer spot checks and trust ledger (saboteur quarantined, AuthGuardian trust capped), vendor-diverse consensus (family stacking, disguised family names), commit-reveal cross-checks (copying, equivocation, silence), staged commits (hold, latched veto, k-of-n approvals, observe mode), plan-versus-action enforcement, red-team run of the full chain on a real blackboard, fact checking and citations, TPM-anchored audit, Shirudo attestation (unloaded shields, foreign TPM, replay), shielded sandboxes, and shield governance (self-approval, changed source, latched refusal) |
-| `test-skill-scripts.ts` | 14 | ClawHub Python skill scripts run against a throwaway project: pending files never resolved or followed (real symlinks on Linux CI; junctions and non-regular entries everywhere), containment by path components |
+| `test-assurance.ts` | 263 | Adversarial assurance: veto-chain receipts (binding, tamper, expiry, untrusted gate, required checks), fail-closed checks, random reviewer never the proposer, no-bypass blackboard (direct writes refused, replayed and borrowed receipts refused), prompt injection and canaries planted in shared state, same-model echo chamber rejected by consensus, known-answer spot checks and trust ledger (saboteur quarantined, AuthGuardian trust capped), vendor-diverse consensus (family stacking, disguised family names), commit-reveal cross-checks (copying, equivocation, silence), staged commits (hold, latched veto, k-of-n approvals, observe mode), plan-versus-action enforcement, red-team run of the full chain on a real blackboard, fact checking and citations, TPM-anchored audit, Shirudo attestation (unloaded shields, foreign TPM, replay), shielded sandboxes, and shield governance (self-approval, changed source, latched refusal), and quarantines, revocations, used authorizations, and vetoes restored after a restart |
+| `test-skill-scripts.ts` | 66 | ClawHub Python skill scripts run against a throwaway project: reads, writes, deletes, renames, and mkdir through a linked `data/`, `data/<env>/`, or `pending_changes/` are refused by every script, and hard-linked state files are never written; pending files never resolved or followed (real symlinks on Linux CI; junctions and non-regular entries everywhere), containment by path components |
 | `test-plugin-pins.ts` | 19 | Launchers and run instructions pin `network-ai@<version>`; manifest versions match `package.json`; no floating tags, no `npx` in npm scripts |
 | `test.ts` | 39 | Core orchestrator smoke tests |
 
@@ -794,18 +813,22 @@ npm run test:assurance                # Adversarial assurance (veto chain at com
 | Doc | Contents |
 |---|---|
 | [QUICKSTART.md](QUICKSTART.md) | Installation, first run, CLI reference, PowerShell guide, Python scripts CLI |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Race condition problem, FSM design, handoff protocol, model-interaction lifecycle governance, ASI Strict Mode, Perpetual Runtime, module inventory, project structure |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Race condition problem, FSM design, handoff protocol, model-interaction lifecycle governance, ASI Strict Mode, Perpetual Runtime, adversarial assurance, post-quantum signatures, secure agent messaging, module inventory, project structure |
 | [BENCHMARKS.md](BENCHMARKS.md) | Provider performance, rate limits, local GPU, `max_completion_tokens` guide |
-| [SECURITY.md](SECURITY.md) | Security module, permission system, trust levels, audit trail, OWASP Agentic Top 10 coverage, Perpetual Runtime controls, disclosure SLA, ClawHub scan findings |
-| [THREAT_MODEL.md](THREAT_MODEL.md) | Adversary profiles (incl. self-modifying long-running agents), trust boundaries, explicit non-goals, security controls summary |
+| [SECURITY.md](SECURITY.md) | Security module, permission system, trust levels, audit trail, OWASP Agentic Top 10 coverage, post-quantum signatures, adversarial assurance, Perpetual Runtime controls, disclosure SLA, ClawHub scan findings |
+| [THREAT_MODEL.md](THREAT_MODEL.md) | Adversary profiles (incl. self-modifying long-running agents, quantum-capable attackers, attackers between agents), trust boundaries, explicit non-goals, security controls summary |
+| [docs/hardened-deployment.md](docs/hardened-deployment.md) | Production deployment of the Perpetual Runtime: keys and signers, posture gate, durable authority state, tripwires, checkpoints, attestation, audit, compromise runbook, drills |
 | [DATA_LOCATIONS.md](DATA_LOCATIONS.md) | Every file Network-AI creates — path, purpose, data classification, operator responsibilities (incl. Perpetual Runtime keys, audits, snapshots) |
-| [SUPPLY_CHAIN.md](SUPPLY_CHAIN.md) | Runtime dependencies, what runs at install, network surface (incl. lease authority and egress proxy), SLSA/npm provenance verification |
+| [SUPPLY_CHAIN.md](SUPPLY_CHAIN.md) | Runtime dependencies, what runs at install, package contents, network surface (incl. lease authority and egress proxy), SLSA/npm provenance verification |
+| [PRIVACY.md](PRIVACY.md) | What data Network-AI does and does not collect |
 | [ENTERPRISE.md](ENTERPRISE.md) | Evaluation checklist, stability policy, security summary, integration entry points |
 | [AUDIT_LOG_SCHEMA.md](AUDIT_LOG_SCHEMA.md) | Audit log field reference, all event types (including `model.refusal` / `model.attempt` and Perpetual Runtime authority/egress/sentry events), scoring formula |
 | [ADOPTERS.md](ADOPTERS.md) | Known adopters — open a PR to add yourself |
-| [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md) | End-to-end integration walkthrough with v5.17 modules, including the Perpetual Runtime |
+| [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md) | End-to-end integration walkthrough: phased rollout through the Perpetual Runtime and untrusted-agent controls (assurance, fact checking, secure agent messaging), validation checklist |
 | [SKILL.md](SKILL.md) | OpenClaw/ClawHub Python skill — setup, orchestrator protocol, OWASP engine coverage, security scan findings |
-| [AGENTS.md](AGENTS.md) | Cross-vendor agent instructions (Codex, Gemini CLI, Cursor, Factory) — build commands, conventions, architecture patterns |
+| [AGENTS.md](AGENTS.md) | Cross-vendor agent instructions (Codex, Gemini CLI, Cursor, Factory) — build commands, conventions, architecture patterns; tool-specific variants in [CLAUDE.md](CLAUDE.md), [GEMINI.md](GEMINI.md), [CODEX.md](CODEX.md) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute: requirements, workflow, review criteria |
+| [CHANGELOG.md](CHANGELOG.md) | Full version history |
 | [references/adapter-system.md](references/adapter-system.md) | Adapter architecture, all 32 adapters (incl. `AnthropicMessagesAdapter`), writing custom adapters |
 | [references/auth-guardian.md](references/auth-guardian.md) | Permission scoring, resource types, `scoreRequest()`, IAuthValidator interface |
 | [references/trust-levels.md](references/trust-levels.md) | Trust level configuration, APS delegation-chain mapping |
@@ -836,7 +859,7 @@ import tools from './claude-tools.json' assert { type: 'json' };
 
 **Custom GPT Actions:**
 In the GPT editor → Actions → Import from URL, or paste the contents of `openapi.yaml`.
-Set the server URL to your running `npx -y -p network-ai@7.1.0 network-ai-server --port 3001` instance.
+Set the server URL to your running `npx -y -p network-ai@7.3.1 network-ai-server --port 3001` instance.
 
 **Claude Projects:**
 Copy the contents of `claude-project-prompt.md` (below the horizontal rule) into a Claude Project's Custom Instructions field. No server required for instruction-only mode.

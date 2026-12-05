@@ -281,6 +281,10 @@ jvm-mcp actuator --url "http://localhost:8080" metrics
 jvm-mcp serve [--attach <pid>] [--actuator <url>]
 ```
 
+The memory pressure summary reports heap and Metaspace/Class Space utilization
+separately. The pressure level follows the most saturated bounded pool, so a
+critical Metaspace reading remains visible even when heap utilization is low.
+
 When using `--json` with `jvm-mcp memory --histogram`, the output produces a
 structured JSON document containing both the `summary` and the `histogram`.
 The histogram includes a `liveOnly` field describing which object population was
@@ -365,7 +369,11 @@ When Spring bean discovery fails (e.g. Spring Boot JMX MBeans are disabled and A
 
 When pools are available, `pools` contains the existing per-pool metrics and `note` is `null`.
 
-Missing-index analysis defaults to a minimum table size of 1 MiB (1,048,576 bytes).
+Missing-index analysis flags tables with more than 100 sequential scans and 10,000 tuples
+read when sequential scans exceed twice the index scans, or index scan statistics are absent.
+These are heuristic candidates for investigation, not proof that an index is missing.
+Table size includes TOAST storage but excludes indexes, and defaults to a minimum of
+1 MiB (1,048,576 bytes).
 Set `minTableSizeMb` to `0` to include smaller tables, or choose a higher whole-number
 threshold to filter them out. The CLI exposes the same setting:
 
@@ -426,6 +434,7 @@ or a request exceeds the shutdown grace period.
 
 ## Known Limitations and Trade-offs
 
+- **Relative JAR Framework Detection:** Relative JAR paths are resolved against the target JVM's working directory when available (on Linux via `/proc/<pid>/cwd`). Otherwise, including on Windows and macOS, detection tries the path relative to jvm-mcp's own working directory. This is a best-effort fallback: different working directories can result in a missing JAR or inspection of a different same-named JAR. Missing or unreadable JARs retain class-name-based detection and otherwise fall back to `PLAIN_JAVA`.
 - **Container Boundaries:** Direct host attachment across isolated Docker container namespaces fails due to separate PID and IPC namespaces. Attach from within the container namespace, use `--pid=host`, or use Actuator HTTP mode (`jvm-mcp actuator --url ...`).
 - **Virtual Threads Visibility (Project Loom):** Standard platform thread metrics leverage `ThreadMXBean`; thread summaries and dumps are platform-only by default. For Java 21+ targets, opt-in virtual-thread summaries/details via `jvm-mcp threads <pid> --virtual` (including `--dump --virtual`) and `get_thread_diagnostics(includeVirtualThreads: true)` / `get_thread_dump(includeVirtualThreads: true)`. The target's `java.specification.version` must be known and 21+; unknown or pre-21 targets skip virtual-thread data. Diagnostic JSON files larger than 16 MiB are rejected before parsing and surface an error; this does not bound creation of the file itself. Full continuous carrier thread mapping and JVMTI state tracing are tracked under issue [#10](https://github.com/oscarbol09/jvm-mcp/issues/10).
 - **Jlink / Jpackage Bundling:** GraalVM Native Image was evaluated and rejected because `jdk.attach` dynamically loads HotSpot C++ native libraries (`libattach.so` / `attach.dll`), violating Closed-World AOT assumptions. We distribute minimal bundles containing a stripped modular JRE via `jlink` (Linux/macOS) and `jpackage` app images (Windows), maintaining cross-platform parity with startup times under 150ms.

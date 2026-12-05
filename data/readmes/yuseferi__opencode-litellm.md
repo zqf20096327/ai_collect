@@ -77,13 +77,14 @@ also shows how to configure a provider directly in `opencode.json`.
 | 💵 **Real pricing** | Maps `input_cost_per_token` / `output_cost_per_token` (and cache read/write costs) from `/v1/model/info` into OpenCode's `cost` field, so the picker and `/cost` show what the proxy actually bills instead of `$0.00`. Models LiteLLM has no price for are left unpriced, not falsely marked free. |
 | 🧩 **Reasoning-effort variants** | When LiteLLM reports per-model effort support (`supports_low_reasoning_effort`, …), the plugin surfaces each level as a picker variant automatically. |
 | 🧭 **Responses-API routing** | Models LiteLLM reports with `mode: "responses"` are invoked through `/v1/responses` instead of `/v1/chat/completions`, with no extra configuration. OpenCode 2 overrides the runtime package per model; OpenCode 1 gets a `<provider>-responses` sibling. |
-| 🔐 **Auth-aware** | Honours `providers.litellm.settings.apiKey`, OpenCode `/connect` credentials, the box auth store, and `LITELLM_API_KEY` / `LITELLM_MASTER_KEY` on both the V1 server path and the OpenCode 2 plugin host; on OpenCode 2 a **LiteLLM** entry in the connect-provider dialog (key plus optional base URL) connects a gateway entirely from the web UI. A saved credential beats the environment key. |
+| 🔐 **Auth-aware** | Honours `providers.litellm.settings.apiKey`, the OpenCode `/connect` credential — the connection filed for the provider on OpenCode 2, `auth.json` on OpenCode 1 — and `LITELLM_API_KEY` / `LITELLM_MASTER_KEY` on both the V1 server path and the OpenCode 2 plugin host; on OpenCode 2 a **LiteLLM** entry in the connect-provider dialog (key plus optional base URL) connects a gateway entirely from the web UI. A saved credential beats the environment key. |
 | 🪪 **Single sign-on** | Signs in through LiteLLM SSO (CLI-auth PKCE, CLI SSO, or a token pasted from the LiteLLM UI) or directly with an OpenID Connect identity provider, from the connect dialog of OpenCode 1 and 2, their Desktop apps, or `opencode auth login`. The token is refreshed and sent with every request. |
 | 🌐 **Gateway-friendly** | Supports provider `headers` (and the legacy `customHeaders` option) for proxies behind Cloudflare Access or other API gateways. |
 | 🧩 **Splittable catalog** | `includeModels` / `excludeModels` (glob patterns) let one LiteLLM proxy be divided into several OpenCode providers — e.g. by naming prefix — without hand-maintaining a model list. |
 | 🎚️ **Capability overrides** | `modelCapabilities` forces or retracts per-model capability flags (`supports_vision`, `supports_function_calling`, …) when `/v1/model/info` is unavailable or disagrees with your deployment. |
+| 🗂️ **Split-host discovery** | `managementBaseURL`, `modelsEndpoint` and `modelInfoEndpoint` point discovery at a management API or catalog served from a different host than the model API — as a path or a full URL — and the health check, cache identity and both entrypoints follow. |
 | 💾 **Prompt caching (OpenCode 2.0.28+)** | Chat models whose deployment accepts Anthropic `cache_control` markers are registered with `compatibility.cacheFormat: "anthropic"`, so OpenCode 2 places cache breakpoints as it does for a native Anthropic provider. `modelCompatibility` corrects this per model. |
-| ⏱️ **Bounded startup** | Health checks fail fast (3 s); discovery fetches are capped at **15 s** (configurable via `LITELLM_REQUEST_TIMEOUT_MS`) for slow remote proxies. V2 model refresh runs in the background. |
+| ⏱️ **Bounded startup** | Health checks fail fast (3 s per probe); discovery fetches are capped at **15 s** (configurable via `LITELLM_REQUEST_TIMEOUT_MS`) for slow remote proxies. V2 model refresh runs in the background. |
 | 📝 **OpenCode logging** | V1 logs go through OpenCode's log API; V2 logs use the V2 plugin host's console logging. |
 | 🤝 **Non-destructive merge** | Only adds models you don't already have configured. Hand-curated entries are preserved verbatim. |
 | 🔌 **OpenCode V1 + V2** | Supports OpenCode 2's native `Plugin.define`, provider transforms, event subscription, and live model refresh, plus the OpenCode 1.18.29+ legacy `server()` entrypoint. |
@@ -333,7 +334,7 @@ If your LiteLLM proxy requires a master key, expose it via any of these approach
 | Env var (alias) | `export LITELLM_MASTER_KEY=sk-...` |
 | Config | `"settings": { "apiKey": "{env:LITELLM_API_KEY}" }` |
 
-The env var path lets you commit `opencode.json` without leaking secrets. `/connect` credentials are read from OpenCode's auth store (`~/.local/share/opencode/auth.json`) and applied to health checks, model discovery, and completion-time requests on BOTH OpenCode 1 and OpenCode 2. On OpenCode 2, a credential saved through `/connect` is a first-class integration connection: the plugin registers the **LiteLLM** integration with an API-key form, uses the stored key for discovery, and lets OpenCode inject it into completion requests — the key never appears in `opencode.json` or provider settings. A credential the user saves in the box (the active connection or the auth-store entry) wins over `LITELLM_API_KEY` / `LITELLM_MASTER_KEY`; the environment is a box-level fallback, never an override of a saved key.
+The env var path lets you commit `opencode.json` without leaking secrets. `/connect` credentials are read from wherever OpenCode keeps them — the provider's connection on OpenCode 2, and OpenCode's auth store (`~/.local/share/opencode/auth.json`) on OpenCode 1 and on 2.x boxes that still write it — and applied to health checks, model discovery, and completion-time requests on BOTH OpenCode 1 and OpenCode 2. On OpenCode 2, a credential saved through `/connect` is a first-class integration connection: the plugin registers the **LiteLLM** integration with an API-key form, uses the stored key for discovery, and lets OpenCode inject it into completion requests — the key never appears in `opencode.json` or provider settings. A config-defined provider keeps its key on an integration named after its own id, so a `litellm-team-a` provider uses the key connected for `litellm-team-a` and falls back to the plugin's `litellm` integration only when that one has no connection. A credential the user saves in the box (the active connection or the auth-store entry) wins over `LITELLM_API_KEY` / `LITELLM_MASTER_KEY`; the environment is a box-level fallback, never an override of a saved key.
 
 #### Web UI connect (OpenCode 2)
 
@@ -359,7 +360,7 @@ A rate limit (429) or server error (5xx) at discovery or `/sso/cli/start` fails 
 
 **Identity provider (OIDC)** signs in with your identity provider directly, for proxies running LiteLLM JWT auth (`enable_jwt_auth`) that trust its issuer and accept the client ID as an audience. Enter the `https` issuer URL, a public client ID (no secret) registered for authorization code + PKCE with the redirect `http://127.0.0.1:<port>/callback`, the scopes (default `openid`; some identity providers only issue a refresh token with `offline_access`), and, for identity providers that only accept exact redirect URIs, the ports to try. The `id_token` is the bearer token: the plugin checks its issuer, audience, authorized party, subject, expiry, and nonce, and the proxy verifies its signature. Signing in sends nothing to the proxy, and identity provider requests never carry custom headers.
 
-A sign-in's token only goes to the proxy it is for. Without a configured base URL, the plugin uses the proxy the sign-in came from; a base URL configured for another proxy turns the sign-in off, with a warning in the log. A sign-in that names no proxy, such as an OIDC sign-in with an empty **Base URL**, uses the configured base URL or `LITELLM_BASE_URL`; the plugin does not probe local ports for it, because whatever answered there would get the token. On OpenCode 2 this covers the plugin's own requests, but OpenCode itself pairs the provider whose id is `litellm` with the **LiteLLM** connection and sends that connection's token with the provider's requests. After pointing `litellm` at another proxy, connect again to that proxy, or disconnect.
+A sign-in's token only goes to the proxy it is for. Without a configured base URL, the plugin uses the proxy the sign-in came from; a base URL configured for another proxy turns the sign-in off, with a warning in the log. A sign-in that names no proxy, such as an OIDC sign-in with an empty **Base URL**, uses the configured base URL or `LITELLM_BASE_URL`; the plugin does not probe local ports for it, because whatever answered there would get the token. A management host on another origin is covered too: see [Separate management host and custom endpoints](#separate-management-host-and-custom-endpoints). On OpenCode 2 this covers the plugin's own requests, but OpenCode itself pairs the provider whose id is `litellm` with the **LiteLLM** connection and sends that connection's token with the provider's requests. After pointing `litellm` at another proxy, connect again to that proxy, or disconnect.
 
 Disconnecting removes the local credential only; it does not revoke the session on the proxy or the identity provider.
 
@@ -407,7 +408,40 @@ If your LiteLLM proxy is behind Cloudflare Access or another gateway that requir
 }
 ```
 
-These headers are included in every request the plugin makes during model discovery (health check and `/v1/models`). To obtain a Cloudflare Access Service Token, follow the [Cloudflare docs](https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/).
+These headers are included in every discovery request the plugin makes — the health probe, `/v1/models` and `/v1/model/info`, including a request to a `managementBaseURL` on another host. That is the point for a gateway in front of your own proxy, but don't reuse a token that is bound to one host when discovery points at another. To obtain a Cloudflare Access Service Token, follow the [Cloudflare docs](https://developers.cloudflare.com/cloudflare-one/identity/service-tokens/).
+
+### Separate management host and custom endpoints
+
+Some deployments serve the OpenAI-compatible API and the management API (`/v1/model/info`) from different hosts. Without the info response the plugin only sees bare model ids, so reasoning effort variants and capability flags are missing. Point discovery at the right places:
+
+```jsonc
+{
+  "providers": {
+    "litellm": {
+      "settings": {
+        "baseURL": "https://llm.example.com/v1",
+        "managementBaseURL": "https://management.llm.example.com",
+        "modelsEndpoint": "/v1/models",        // optional
+        "modelInfoEndpoint": "/v1/model/info"  // optional
+      }
+    }
+  }
+}
+```
+
+On OpenCode 1, the same keys go under `provider.<id>.options` instead. The three settings are the plugin's own and are stripped before the provider is handed to the runtime package on either version.
+
+| Setting | Env fallback | Default |
+|---|---|---|
+| `managementBaseURL` | `LITELLM_MANAGEMENT_BASE_URL` | `baseURL` |
+| `modelsEndpoint` | `LITELLM_MODELS_ENDPOINT` | `/v1/models` |
+| `modelInfoEndpoint` | `LITELLM_MODEL_INFO_ENDPOINT` | `/v1/model/info` |
+
+- If the models endpoint fails or answers with an empty list, but the info endpoint answers, the model list is built from the info response (display names included).
+- The health check falls back to the info endpoint on the management host.
+- `modelsEndpoint` / `modelInfoEndpoint` accept a path (`/v1/models`) or a full URL (`https://catalog.example.com/v1/models`) when discovery is served from a host the base URL cannot address.
+- A LiteLLM **sign-in** (SSO/OIDC) token is only sent to the origin that issued it. When `managementBaseURL` — or an absolute `modelInfoEndpoint` — is on a different origin than `baseURL`, the info request goes out without the token: the model list still arrives, but capability metadata from that host does not. An API key (`apiKey` / `LITELLM_API_KEY`) is the operator's own and is still sent to the management host.
+- Changing any of these starts a fresh discovery on the next start.
 
 ### Splitting one proxy into multiple providers (`includeModels` / `excludeModels`)
 
@@ -601,12 +635,12 @@ sequenceDiagram
 ```
 
 1. On OpenCode 2 startup the plugin's `setup` registers a provider transform. OpenCode 1 uses the legacy `config` hook.
-2. If `providers.litellm` exists, its `settings.baseURL` is used. Otherwise common ports are probed — that probe is the only health check (3 s fail-fast per port).
+2. If `providers.litellm` exists, its `settings.baseURL` is used. Otherwise common ports are probed with the same 3 s fail-fast budget per port.
 3. With a configured `baseURL` the proxy is not contacted during startup unless the cache is cold; the discovery fetch itself fails fast if the proxy is unreachable.
 4. **Fast path:** if a fresh on-disk cache exists (≤ 7 days old), its models are registered synchronously — startup does not wait on network discovery.
 5. **Cold path:** `/v1/models` and `/v1/model/info` are fetched in parallel. Models are enriched with info metadata (`mode`, token limits, capability flags, per-token pricing — `/v1/models` omits these for database-defined models) and converted into OpenCode model entries with a resolved `name`, inferred `modalities`, and `cost` (USD/1M tokens, converted from LiteLLM's USD/token). Non-chat models (embedding / image / audio) are excluded from the picker.
 6. Discovered models are added alongside user-defined models — never overwriting them — and persisted to the cache.
-7. On `session.created`, the cache is revalidated in the background (throttled to once per 5 minutes). V2 calls `provider.reload()` when the inventory changes; V1 surfaces refreshed entries on the next OpenCode start. The cold path is capped by a 20 s timeout.
+7. On `session.created`, the cache is revalidated in the background (throttled to once per 5 minutes). V2 calls `provider.reload()` when the inventory changes; V1 surfaces refreshed entries on the next OpenCode start. The cold path is capped by `DISCOVERY_TIMEOUT_MS` — the larger of 20 s and `LITELLM_REQUEST_TIMEOUT_MS` + 5 s.
 
 > The earlier Desktop limitation applied to OpenCode 1's config-hook path. OpenCode 2 registers models through its provider registry transform.
 
@@ -766,18 +800,23 @@ src/
 ├── index.ts                    # Public exports
 ├── types/index.ts              # LiteLLM API types
 ├── utils/
-│   ├── litellm-api.ts          # health check, discovery (/v1/models + /v1/model/info), auto-detect
+│   ├── litellm-api.ts          # health check, discovery (/v1/models + /v1/model/info), endpoints, auto-detect
 │   ├── format-model-name.ts    # name formatting, categorization
+│   ├── reasoning-efforts.ts    # effort levels from model_info, GPT-5 Pro constraints
 │   ├── model-cache.ts          # stale-while-revalidate on-disk model cache
 │   ├── model-filter.ts         # includeModels/excludeModels glob filtering
 │   ├── model-capabilities.ts   # per-model capability flag overrides
 │   ├── model-compatibility.ts  # cacheFormat inference and per-model overrides
-│   └── opencode-auth.ts        # fallback to OpenCode's /connect-stored credentials
+│   ├── sso.ts                  # LiteLLM SSO + OIDC sign-in flows
+│   ├── transport.ts            # Responses-API routing (mode: "responses")
+│   └── opencode-auth.ts        # OpenCode 1 auth-store fallback (legacy auth.json)
 └── plugin/
     ├── index.ts                # OpenCode 1 server entry and shared discovery logic
+    ├── integration.ts          # LiteLLM connect dialog: key + SSO/OIDC methods
+    ├── auth.ts                 # OpenCode 1 auth hook (sign-in flows)
     └── v2.ts                   # OpenCode 2 definition, provider transform, event-driven reload
 
-test/                           # vitest suite for the pure logic
+test/                           # vitest suite for the pure logic and both entrypoints
 ```
 
 See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the full contributor workflow.

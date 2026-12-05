@@ -1,5 +1,7 @@
 # Polign Recall
 
+[![Polign/recall MCP server](https://glama.ai/mcp/servers/Polign/recall/badges/score.svg)](https://glama.ai/mcp/servers/Polign/recall)
+
 Recall gives an agent memory and state that survive the conversation and the
 process. Memory is what the agent knows: facts a user stated, with every
 correction kept, so the agent can say what it believes now, what it believed
@@ -18,7 +20,7 @@ six questions, Claude Opus 5.5 extracting, answering and judging for all three
 systems: Recall 18/18, mem0 18/18, Zep 12/18. Tokens to save one message:
 Recall 3.0k, mem0 12.7k, Zep 14.7k.
 
-The code to the Recall repository.
+Scan for this repository:
 
 <img src="docs/qr-code.png" alt="QR code for https://github.com/Polign/recall" width="160">
 
@@ -40,6 +42,10 @@ claude mcp add recall -- recall mcp -write      # Claude Code
 [Add to Cursor](https://cursor.com/en/install-mcp?name=recall&config=eyJjb21tYW5kIjoicmVjYWxsIiwiYXJncyI6WyJtY3AiLCItd3JpdGUiXX0%3D) ·
 [Add to VS Code](https://vscode.dev/redirect/mcp/install?name=recall&config=%7B%22command%22%3A%22recall%22%2C%22args%22%3A%5B%22mcp%22%2C%22-write%22%5D%7D) ·
 any other MCP host: command `recall`, arguments `mcp -write` ([details](docs/mcp.md)).
+Without installing anything first, `uvx polign-recall mcp -write` runs the
+same server, which is also how the
+[MCP Registry](https://registry.modelcontextprotocol.io) entry
+`io.github.Polign/recall` starts it.
 
 With nothing configured, memory lives in a local database in
 `~/.local/share/recall`, started on first use and shared by every agent on the
@@ -147,7 +153,7 @@ predicate defines it, and with a model configured the MCP tools take plain
 text and no predicates appear anywhere:
 
 ```sh
-recall setup -extract-model anthropic:claude-haiku-4-5-20251001
+recall setup -extract-model anthropic:claude-haiku-5-5
 ```
 
 ```text
@@ -230,8 +236,11 @@ The same operations are MCP tools (`agent_resume`, `update_working_state`,
 `record_turn`, `begin_action`, ...) and, on `recall serve`, HTTP routes at
 `POST /v1/agent/<verb>`. Over HTTP the server holds the lease between
 requests: `resume` returns an epoch and every write carries it, so a stale
-process cannot write over its successor. The State API is beta; the records it
-writes are stable ([STABILITY.md](STABILITY.md)). The
+process cannot write over its successor. An agent whose holder makes no call
+for five minutes is released, so a crashed caller does not hold it until the
+server restarts; the Python client renews held agents by itself. Errors carry
+codes (`invalid_argument`, `not_found`, `id_conflict`, `backend_unavailable`,
+...) and a `503` is safe to repeat with the same ids. The
 [resume example](examples/resume) kills an agent mid-task and continues it in
 a new process.
 
@@ -318,7 +327,9 @@ recall mcp -write
 
 Three settings name the database for every command: `-backend`, `-url` and
 `-key`, or the variables above. Everything else, including what each backend
-needs and how to add one, is in [docs/backends.md](docs/backends.md).
+needs and how to add one, is in [docs/backends.md](docs/backends.md). On
+MongoDB, run a replica set (a single node is enough, and Atlas always is): each
+write then commits together with the revision that cached reads check.
 
 ## Benchmark
 
@@ -349,14 +360,27 @@ the full history. The harness is in [`eval/longmemeval`](eval/longmemeval).
 | **MCP** | [Connect any agent](docs/mcp.md) to remember, recall and forget. |
 | **Claude Code** | The [Recall plugin](https://github.com/Polign/polign/tree/main/plugins/recall): memory across coding sessions. |
 | **LangGraph** | `pip install recall-langgraph` to [resume LangGraph agents](https://github.com/Polign/polign/tree/main/python/recall-langgraph). |
+| **OpenAI Agents SDK** | `pip install recall-openai-agents` for [sessions kept in Recall](https://github.com/Polign/polign/tree/main/python/recall-openai-agents). |
+| **Hermes Agent** | The [Hermes memory provider](https://github.com/Polign/polign/tree/main/plugins/hermes): corrections and history across Hermes sessions. |
 | **LiveKit**, **Vapi** | `recall-livekit` and `recall-vapi` for [caller memory in voice agents](https://github.com/Polign/polign/tree/main/python). |
 | **Pydantic AI** | `pip install recall-pydantic-ai` for [memory tools in Pydantic AI agents](https://github.com/Polign/polign/tree/main/python/recall-pydantic-ai). |
 | **Vercel AI SDK** | The [Next.js chat example](examples/vercel-ai-sdk), one click to deploy. |
 | **OpenClaw** | `@polign/openclaw-recall` on npm, the [OpenClaw plugin](https://github.com/Polign/polign/tree/main/plugins/openclaw). |
 
+## Stability
+
+The Memory API, the State API and every backend's storage layout are stable.
+A store written by any release is read by every later one, with no migration,
+and from 1.0 no 1.x release removes, renames or changes the meaning of a
+stable surface. [STABILITY.md](STABILITY.md) lists what is stable and what
+stays beta (writing your own backend, text extraction, the integrations). Each release that asks something of you has a
+section in [docs/upgrading.md](docs/upgrading.md), and CI upgrades a store
+written by earlier releases on every backend before a release ships.
+
 ## Documentation
 
 [Developer reference](docs/reference.md) ·
+[Upgrading](docs/upgrading.md) ·
 [Memory API contract](docs/memory-api-v1.md) ·
 [State API contract](docs/state-api-v1.md) ·
 [Backends](docs/backends.md) ·

@@ -33,6 +33,13 @@
 
 ## Latest News 🗞️🚀
 
+**7.15.0** · Unreleased
+
+- **Models** now include Qwen4 dense, Qwen4 MoE (including 35B-A3B), and Molmo3. Transformers 5.25.1 is the new minimum. [Model ports](docs/transformers5-model-ports.md)
+- **FITQ** adds 2–6-bit trellis quantization with CPU encoding and accelerated inference. [FITQ](docs/fitq.md)
+- **Kernels** gain fused FP16/BF16 NVFP4 inference and native EXL3 R4NX encoding on CUDA and ROCm. [NVFP4](docs/nvfp4.md) · [EXL3](docs/exl3-native-decode.md)
+- **DataShoal** handles calibration datasets and SafeTensors I/O. The `media` extra replaces `vision`. [7.15.0 changelog](docs/changelog/recent.md#7150)
+
 **7.14.0**
 
 - **New quantizers:** [SINQ](docs/sinq.md) (calibration-free, or calibrated A-SINQ with `SINQConfig(awq=True)`; NF4/NF3 codebooks and opt-in 2D tiling), [TWLA](docs/twla.md) ternary weights with optional low-bit activations, [Tetra](docs/tetra.md) 2-bit Leech-lattice blocks, [NVFP4](docs/nvfp4.md) weight-only with Schur Replay, an [OSTQuant](docs/ostquant.md) W4A16 stage, [JointQ](docs/jointq.md), [ADMM-Q](docs/admmq.md), [MoEQuant](docs/moequant.md) EBSS/AGQ calibration for MoE models, [G2PTQ](docs/g2ptq.md), [LeapQuant](docs/leapquant.md) recurrent-state quantization, and [CPTC](docs/cptc.md) trellis coding with two-sided YAQA calibration.
@@ -127,7 +134,7 @@ compatible deployment engine.
 | **[CPTC](docs/cptc.md)** | 1–6-bit trellis quantization with direct packing or two-sided YAQA calibration, fused NVIDIA CUDA and AMD RDNA4 kernels, and a native CPU encoder. |
 | **[VPTQ](https://github.com/ModelCloud/GPTQModel/wiki/VPTQ)** | Vector-codebook quantization for low-bit model compression. [Runtime kernel selection](docs/vptq.md#inference-and-checkpoint-compatibility). |
 | **[Tetra](docs/tetra.md)** | Fixed 2-bit, 24-weight block quantization over the Leech lattice: one 48-bit Golay/trellis word per block with a shared rank table, rotation, two gain levels and a GPTQ-style block pass. |
-| **[FITQ](docs/fitq.md)** | Trellis-coded 16x16 tiles at 2, 2.5, 3, 3.5, 4, 5 or 6 bits per weight in a Hadamard-rotated basis ([format](https://github.com/Morrowmake/fitq)); integer-only decode with no lookup table. GPT-QModel's encoder is a tail-biting beam search inside block LDLQ. Native CUDA and RDNA4 kernels with `backend="fitq_cuda"`. |
+| **[FITQ](docs/fitq.md)** | Trellis-coded 16x16 tiles at 2, 2.5, 3, 3.5, 4, 5 or 6 bits per weight in a Hadamard-rotated basis ([format](https://github.com/Morrowmake/fitq)); integer-only decode with no lookup table. GPT-QModel's encoder is a tail-biting beam search inside block LDLQ. Native CUDA/RDNA4 kernels with `backend="fitq_cuda"` and a native CPU decoder with `backend="fitq_cpu"`. |
 | **[BitsAndBytes](https://github.com/ModelCloud/GPTQModel/wiki/BitsAndBytes)** | NF4/FP4 and INT8 quantization options. |
 | **[NF12](https://github.com/ModelCloud/GPTQModel/wiki/NF12)** | Lossless BF16 weight compression, distinct from lossy low-bit quantization. |
 
@@ -452,6 +459,8 @@ GPT-QModel covers 198 of the 200 model types in the Transformers 5.25.1 causal-L
 
 </details>
 
+See the [Qwen4 port notes](docs/qwen4.md) for the released dense and MoE layouts. GPT-QModel also supports the Molmo3 vision-language decoder (`molmo3`).
+
 For release-specific coverage, see the [Transformers 5.23–5.25 model additions](docs/transformers5-model-ports.md#models-introduced-in-transformers-523-through-5251) and the [DeepSeek V4.1 Flash module inventory](docs/deepseek-v41-module-inventory.md).
 
 For multimodal checkpoints, support may target the language decoder rather than
@@ -541,12 +550,13 @@ Use calibration text representative of your workload; the dataset and precision
 settings affect the quality of the resulting model.
 
 ```python
-from datasets import load_dataset
+from datashoal.hf_compat import load_dataset
 from gptqmodel import CalibrationConfig, GPTQConfig, GPTQModel
 
 dataset = load_dataset(
     "allenai/c4",
     data_files="en/c4-train.00001-of-01024.json.gz",
+    local_only=False,
     split="train",
     streaming=True,
 )

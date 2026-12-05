@@ -10,21 +10,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Till3005/devin-pstack/releases/tag/v1.2.0"><img src="https://img.shields.io/github/v/release/Till3005/devin-pstack?display_name=tag&color=24292e" alt="release"></a>
+  <a href="https://github.com/Till3005/devin-pstack/releases"><img src="https://img.shields.io/github/v/release/Till3005/devin-pstack?display_name=tag&color=24292e" alt="release"></a>
   <a href="https://github.com/Till3005/devin-pstack/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/Till3005/devin-pstack/validate.yml?branch=main&label=validate" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/skills-62%20%2B%202%20agents-orange" alt="62 skills + 2 agents">
-  <img src="https://img.shields.io/badge/surfaces-desktop%20%C2%B7%20cli%20%C2%B7%20unattended%20%C2%B7%20cloud-6f42c1" alt="surfaces">
 </p>
 
 <p align="center">
-  <img src="docs/media/promo.png" alt="devin-pstack — the verified release" width="840">
-</p>
-
-<p align="center">
-  <a href="docs/media/showcase.mp4">▶ Watch the 27-second showcase</a> ·
-  <a href="docs/harness/verification-matrix.md">Verification matrix</a> ·
-  <a href="CHANGELOG.md">Changelog</a>
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="docs/harness/verification-matrix.md">Verification matrix</a>
 </p>
 
 <p align="center">
@@ -82,7 +75,7 @@ Verify any local install: `devin skills list | grep swarm` and `bash scripts/ins
 
 ## What's inside
 
-**62 skills + 2 subagent profiles + 25 playbooks** — skills in `skills/`, profiles in `agents/`, playbooks under `skills/poteto-mode/playbooks/` — grouped by what they do for you:
+**63 skills + 2 subagent profiles + 25 playbooks** — skills in `skills/`, profiles in `agents/`, playbooks under `skills/poteto-mode/playbooks/` — grouped by what they do for you:
 
 <details open>
 <summary><b>Orchestration & fan-out</b> — run many agents, one answer</summary>
@@ -110,6 +103,7 @@ Playbooks live under `skills/poteto-mode/playbooks/`: `shipping`, `babysit`, `au
 | `deslop` | Remove agent slop from a diff before it ships |
 | `unslop` | Cut AI tells from any prose |
 | `correct` | Find mistakes agents keep repeating; make each structurally impossible |
+| `no-prose` | Audit agent-facing prose, encode enforceable rules as checks, prune the rest by blinded ablation |
 | `blast-radius` | What could this change break beyond the diff — with proof |
 | `benchmark-checklist` | Vet a perf measurement before trusting it |
 | `show-me-your-work` | Reviewable decision trail (TSV log) for unattended runs |
@@ -138,6 +132,7 @@ Playbooks live under `skills/poteto-mode/playbooks/`: `shipping`, `babysit`, `au
 | `ketchup` / `ketchup-video` | Catch you up on what changed since your last message |
 | `technical-writing` | Diátaxis + Google-style + STE layered writing standard |
 | `sharpen` | Make a task deeper, not bigger; rewrite the prompt |
+| `reframe` | Learn the expert words for what you're building; get your description rewritten with them |
 </details>
 
 <details>
@@ -181,14 +176,13 @@ plugin.json                 # Agent Plugins compatibility manifest
 scripts/local_schedule.py     # launchd durability layer for unattended local runs
 scripts/                    # Probes, validator, router, local session adapter
 tests/                      # stdlib unit tests
-skills/                     # 62 skills (poteto-mode, swarm, principles, ...)
+skills/                     # 63 skills (poteto-mode, swarm, principles, ...)
   poteto-mode/playbooks/    # shipping, babysit, autopilot, fleet, ...
 agents/                     # poteto-agent, comment-sicko
 automations/benny/          # Slack triage + reproduce-and-fix automation pack
+assets/logo.png             # otter eating a sweet potato
 docs/guide/                 # 10-part walkthrough
 docs/harness/               # adaptation tables + verification matrix
-docs/media/                 # promo, showcase video, generator source
-assets/logo.png             # otter eating a sweet potato
 ```
 
 ## FAQ
@@ -205,7 +199,7 @@ Issues and PRs welcome — especially: upstream drift ports, more Devin-native p
 
 ## Credits
 
-- **Lauren Tan ([@poteto](https://github.com/poteto))** — pstack, the skills, the style, and the sweet-potato-eating creature concept that the logo riffs on. [Upstream repo](https://github.com/cursor/plugins/tree/main/pstack).
+- **Lauren Tan ([@poteto](https://github.com/poteto))** — pstack, the skills, the style, and the sweet-potato-eating creature concept. [Upstream repo](https://github.com/cursor/plugins/tree/main/pstack).
 - Devin port: [@Till3005](https://github.com/Till3005).
 
 ## License

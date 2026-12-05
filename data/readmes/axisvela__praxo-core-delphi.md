@@ -7,12 +7,12 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `PRAXO-CORE` |
-| Registry | [GitHub release (OPM listing unverified)](https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.9.0) |
-| Download | [Release assets](https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.9.0) |
-| Source version | `0.10.0` |
-| Archive version | `0.9.0` |
-| Publication status | published 0.9.0 GitHub assets; 0.10.0 Lazarus OPM submission posted 2026-12-01; listing pending; OPM listing unverified; source tag delphi/v0.10.0 |
-| Canonical source tag | [`delphi/v0.10.0`](https://github.com/axisvela/praxo-core/tree/delphi/v0.10.0) |
+| Registry | [GitHub release (OPM listing unverified)](https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.11.0) |
+| Install | `Download 0.11.0.0 OPM assets from https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.11.0` |
+| Source version | `0.11.0` |
+| Published version | `0.11.0` |
+| Publication status | published OPM 0.11.0.0 GitHub assets with sample project; source tag delphi/v0.11.0; OPM listing unverified |
+| Canonical source tag | [`delphi/v0.11.0`](https://github.com/axisvela/praxo-core/tree/delphi/v0.11.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/delphi/ |
@@ -31,7 +31,11 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 
 ## Quick start
 
-Download the [published release assets](https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.9.0). The registry listing is still pending; do not assume registry installation is available.
+Install the published package:
+
+```text
+Download 0.11.0.0 OPM assets from https://github.com/axisvela/praxo-core/releases/tag/delphi%2Fv0.11.0
+```
 
 See the [full Delphi / Free Pascal README](language/delphi/README.md) for complete installation, build, and verification commands.
 
@@ -60,8 +64,10 @@ Runnable examples live under [`language/delphi/examples`](language/delphi/exampl
 | [event-sink](language/delphi/examples/event-sink) | This example uses Delphi Core sink composition to fan out events and filter the tool-only stream. |
 | [hitl](language/delphi/examples/hitl) | This example configures `TPraxoAgentOptions.InterruptOn` and `OnInterruptDecision` for approve, edit-with-reauthorization, and respond decisions. It is a deterministic self-check: the tool is a local echo and the model is scripted. |
 | [identity-policy](language/delphi/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/delphi/examples/kelivela) | Standalone Delphi / Free Pascal example: `main.lpr` uses `TPraxoKelivela` with a caller-supplied `TPraxoKelivelaTransport`. |
 | [live-model](language/delphi/examples/live-model) | This example connects the Delphi/Free Pascal Core to an OpenAI-compatible endpoint through `TPraxoOpenAIAdapter` and registers one low-risk `get_time` tool with a small JSON Schema. The policy allows only `model.generate` and the `get_time` `tool.invoke`; the tool scope is `["get_time"]`. |
 | [mcp](language/delphi/examples/mcp) | This example uses a caller-owned in-process transport with the Delphi MCP client. |
+| [opm-sample](language/delphi/examples/opm-sample) | This Lazarus console project opens `PRAXO-CORE.lpk`, runs one deterministic allow path and one policy-denied path, and prints the result. It does not use a network or a live model. |
 | [provider-fallback](language/delphi/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |
 | [representative-chain](language/delphi/examples/representative-chain) | Deterministic representative chain covering MCP record, final-argument authorization, governed child delegation, OTel/Harmovela events, and an edited denial with zero effects. |
 | [retry](language/delphi/examples/retry) | This example retries a transient failure with a bounded attempt count and keeps the exhausted failure state. |

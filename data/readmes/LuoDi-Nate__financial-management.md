@@ -94,11 +94,11 @@
 
 ## 近期更新 · Releases
 
+**[v1.45.0](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.45.0) · 期货账户统一余额**
+滚贴水、账户簿、填报和仪表盘共用当前账户余额。刷新行情按差额入账，旧账户可核对全账户结算单后接续自动估值。
+
 **[v1.44.3](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.44.3) · 持仓截图导入失败恢复**
 识别失败后可保留原图补传、重试或放弃。确认失败时保留比对草稿，可返回上传区更换截图。
-
-**[v1.44.2](https://github.com/LuoDi-Nate/financial-management/releases/tag/v1.44.2) · 滚贴水历史持仓补录**
-新建或已有期货账户都能补录早于账本起算日的成交，合约可按历史交易日查询。累计策略收益覆盖已录入的历史成交，已有账本仍从原起算日核对权益。
 
 > 完整发布记录与截图见 [Releases](https://github.com/LuoDi-Nate/financial-management/releases)(本段每版只留 2–4 行,细节不搬过来)。
 
@@ -133,7 +133,7 @@
 | 前端 | Thymeleaf + HTMX 1.9 + Chart.js 4 + ECharts(无 SPA、无构建管线) |
 | 认证 | Spring Security + bcrypt + Session Cookie |
 | 部署 | **Docker compose 一键(v0.7,推荐)** · 或 Linux systemd + nginx 反代 :80 → :20000 · macOS launchd(可选)直连 :20000 |
-| 测试 | JUnit 5 · **1670 单元** / 45 条浏览器主线(真浏览器 + 真 DB,真实模型流程默认跳过)/ **1163 黑盒回归**护栏(含滚贴水专项守护)。见 [QA case 库](docs/qa-cases.md) |
+| 测试 | JUnit 5 · **1673 单元** / 45 条浏览器主线(真浏览器 + 真 DB,真实模型流程默认跳过)/ **1163 黑盒回归**护栏(含滚贴水专项守护)。见 [QA case 库](docs/qa-cases.md) |
 
 ## 快速开始(自托管部署)
 

@@ -62,6 +62,7 @@ Fornax binds native inference engines with Java's Foreign Function & Memory API 
 | `fornax-yue2` | [yue2.cpp](https://github.com/ServeurpersoCom/yue2.cpp) | YuE2 songs |
 | `fornax-whisper` | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | speech to text with word timings: Whisper large-v3-turbo, base.en, any ggml Whisper |
 | `fornax-demucs` | [stems.cpp](https://github.com/betweentwomidnights/stems.cpp) | stem separation (vocals and backing, or drums, bass, other, vocals): HTDemucs v4, 6-stem and fine-tuned |
+| `fornax-onnx` | [ONNX Runtime](https://onnxruntime.ai/) | detection and segmentation: Grounding DINO finds what you name in an image, SAM 2.1 outlines it and measures it; on the CPU for now |
 
 Images and songs work the same way, and a vision language model takes images in:
 
@@ -146,7 +147,7 @@ that builds (Maven activates its profiles by OS and arch):
         <dependency>
             <groupId>org.fornax4j</groupId>
             <artifactId>fornax-bom</artifactId>
-            <version>0.3.3</version>
+            <version>0.3.4</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -174,7 +175,7 @@ val fornaxNatives =
     if (System.getProperty("os.name").startsWith("Mac")) "macos-aarch64-metal" else "linux-x86_64-vulkan"
 
 dependencies {
-    implementation(platform("org.fornax4j:fornax-bom:0.3.3"))
+    implementation(platform("org.fornax4j:fornax-bom:0.3.4"))
     implementation("org.fornax4j:fornax-llama")
     runtimeOnly("org.fornax4j:fornax-natives-$fornaxNatives")
 }
@@ -191,6 +192,15 @@ classpath, `-Dfornax.backend=vulkan` (or `FORNAX_BACKEND`) picks one; otherwise 
 Vulkan. For ROCm (HIP), CUDA or anything else, build the libraries yourself (see [Building](#building)) and point
 `-Dfornax.library.path` at them, which always wins over a natives jar
 ([Set up on your platform](https://fornax4j.org/docs/platforms/) has the steps).
+
+**ONNX models (`fornax-onnx`).** ONNX Runtime comes in natives jars of its own, `fornax-onnxruntime-<os>-<arch>`, for
+`linux-x86_64`, `linux-aarch64` and `macos-aarch64`: ONNX Runtime 1.29.0 built from its release commit without
+telemetry. With Maven, add `org.fornax4j:fornax-onnxruntime` (type `pom`, scope `runtime`) beside `fornax-onnx`, and its
+profiles pick the jar for the machine, as `fornax-natives` does; with Gradle, add the jar for your platform. On Windows
+there's no such jar yet: point `-Dfornax.onnxruntime.lib` at Microsoft's `onnxruntime.dll` (in its Maven Central jar,
+`com.microsoft.onnxruntime:onnxruntime:1.29.0`, under `ai/onnxruntime/native/win-x64/`). Microsoft's builds send
+telemetry by default; Fornax turns it off before loading the library (`ORT_DISABLE_TELEMETRY`, and
+`DisableTelemetryEvents` for Windows' trace events). Windows isn't tested yet ([#291](https://github.com/liberation-data/fornax4j/issues/291)).
 
 ## Quick start (from source)
 
@@ -360,9 +370,10 @@ fornax list                 # every alias, what is downloaded, and other GGUF mo
 ```
 
 The aliases are Fornax's model catalogue (`ModelCatalog`): `qwen3-0.6b`, `qwen3-4b`, `qwen3-vl-4b`, `paddleocr-vl`,
-`medgemma-4b`, `ocria-1`, `kokoro`, `zonos3-mini`, `voxcpm2`, `whisper-large-v3-turbo`, `whisper-base.en`,
+`medgemma-4b`, `ocria-1`, `qwen3.5-4b`, `qwen3.5-9b`, `gemma4-26b`, `inkling-2-mini`, `gpt-oss-120b`, `kokoro`, `zonos3-mini`, `voxcpm2`, `whisper-large-v3-turbo`, `whisper-base.en`,
 `qwen3-asr-0.6b`, `qwen3-asr-1.7b`, `flux2-klein`, `qwen-image`, `qwen-image-edit`, `z-image-turbo`, `ernie-image-turbo`,
-`ace-step-turbo`, `ace-step`, `ace-step-xl-turbo`, `ace-step-xl`, `yue2`, `ltx-2.5-distilled` and `ltx-2.5-dev`.
+`ace-step-turbo`, `ace-step`, `ace-step-xl-turbo`, `ace-step-xl`, `yue2`, `ltx-2.5-distilled`, `ltx-2.5-dev`,
+`grounding-dino-tiny`, `sam2.1-tiny` and `sam2.1-small`.
 `fornax pull` also takes a repo (`fornax pull unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M`, or file names and globs).
 
 Files go to the Hugging Face cache (`HF_HUB_CACHE`, `HF_HOME/hub` or `~/.cache/huggingface/hub`), in the layout
@@ -421,7 +432,8 @@ fornax info                                       # Java, native libraries, cach
 Every command that runs a model downloads it first if it isn't in the cache yet, as `fornax pull` would. `image`, `song`
 and `speak` write to `--out` (else `image.png`, `song.wav` or `speech.wav` here, numbered rather than overwrite one).
 A reasoning model's reasoning (Qwen3's `<think>` blocks, gpt-oss's analysis) is kept out of the answer in `fornax
-chat`; `--think` shows it, `--no-think` skips the reasoning where the model's template allows. A gated repo
+chat`; `--think` shows it, `--no-think` skips the reasoning where the model's template allows (Qwen3.5 by its alias
+skips it unless `--think` is given), and `--effort low|medium|high` sets how long gpt-oss reasons. A gated repo
 (LTX-2.5) needs its terms accepted on huggingface.co and `HF_TOKEN` (or `hf auth login`); the error says so.
 Before a command loads a model it checks the model's size against free memory: a language model whose GPU layers can't
 fit is refused (`--force` loads it anyway), and one that may not fit loads with a notice; see
@@ -436,13 +448,13 @@ Or build it from source: it needs JDK 25 to build and Java 22 or newer to run (`
 `PATH`).
 
 ```sh
-native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.3, below)
+native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.4, below)
 ./gradlew :fornax-cli:installDist                 # -> fornax-cli/build/install/fornax-cli/{bin,lib}
 export PATH="$PWD/fornax-cli/build/install/fornax-cli/bin:$PATH"
 ```
 
 The distribution's `lib/` holds the natives jar of each platform built in `build/native/`; with
-`-Pfornax.cli.nativesVersion=0.3.3` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
+`-Pfornax.cli.nativesVersion=0.3.4` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
 at other native libraries. The launcher, `bin/fornax`, takes its Java, its jars and its natives from `FORNAX_JAVA`,
 `FORNAX_CLI_LIB` and `FORNAX_LIBRARY_PATH`, or from placeholders an installer fills in; see
 [The fornax command](https://fornax4j.org/docs/guides/cli/).

@@ -117,6 +117,10 @@ The look - cards with layered shadows on a soft gradient, in one blue - comes fr
   Angular 22 CLI itself accepts 22.22.3+, 24.15+ or 26+.
 - SQL Server **LocalDB**, or any SQL Server instance, and for Quinn, Ollama or an Anthropic API key:
   see the server's [prerequisites](https://github.com/Breeze/temphire.server#prerequisites).
+  Ollama needs a GPU with at least 4 GB of video memory for the default model: an NVIDIA card, some
+  AMD cards, or Apple Silicon on a Mac.  Without one it runs on the processor, which is slow.
+  Even with a GPU it answers nowhere near as fast as Claude, though the more powerful the GPU, the
+  faster it is.
 
 ## Running it
 
@@ -171,8 +175,14 @@ that Quinn only knows about them too.
 cd client
 npm run build:server     # builds into ../server/TempHire.Server/wwwroot
 cd ../server/TempHire.Server
-dotnet run --environment Production
+dotnet run -- --environment Production
 ```
+
+The `--` hands `--environment` to the server: `dotnet run` has an `--environment` option of its own,
+which only sets an environment variable, so without it the launch profile's `Development` stays:
+the sign-in page lists the sample users, errors carry stack traces and Swagger UI runs.  `build:server` builds with the `server` configuration in `angular.json`,
+which puts `index.html` straight into `wwwroot` rather than in the `browser/` folder Angular uses
+by default.
 
 `Program.cs` already serves static files and falls back to `index.html`, so the whole app is then
 available from the server's own origin and no CORS is involved.
@@ -237,6 +247,16 @@ tools, and the user answers them, not Quinn: see
 [Changing an address through Quinn](https://github.com/Breeze/temphire.server#changing-an-address-through-quinn)
 and [Changing a phone number through Quinn](https://github.com/Breeze/temphire.server#changing-a-phone-number-through-quinn)
 in the server's README.
+
+**How good Quinn's answers are depends on the model.**  The default, `qwen3:4b-instruct` through
+Ollama, is free and local, and fine for trying out questions, but it misses things that Claude gets
+right, and it is poor at changing addresses and phone numbers: it loses track of the steps, and has
+said a change was saved when it wasn't.  Nothing is saved without the user's Confirm, so the data
+stays safe, but trust the pane and the refreshed record, not Quinn's words.  Claude gives much
+better answers.  If the hardware supports it, Ollama has larger and better models (such as
+`qwen3:8b` or `qwen3:14b`) that should give better results; the model is a setting in the server's
+configuration, `Agent:Ollama:Model`.  See
+[Ollama or Claude](https://github.com/Breeze/temphire.server#ollama-or-claude).
 
 On the client (`client/src/app/quinn/`):
 
@@ -495,7 +515,7 @@ The client is meant to show current Angular, not just to run on it:
 
 ### Validation comes from the server
 
-> Validation uses IdeaBlade Validation 0.1.1: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
+> Validation uses IdeaBlade Validation 0.2.0: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
 > on npm and [`IdeaBlade.Validation`](https://www.nuget.org/packages/IdeaBlade.Validation) on NuGet.
 > As with any 0.x version, its API may still change between minor versions.
 
@@ -562,9 +582,10 @@ The forms add no rules of their own; they show the verdict:
   another section or in code.
 - **The service also validates that unit of work continuously** (`validateEntityStore()`): every
   live entity against every rule, sync and async, the metadata's and Breeze's, again whenever an
-  entity changes.  The fields, the tab marks and the Save button follow that one result.  Saving
-  goes through `SaveHandler` (`core/services/save-handler.ts`), which every workspace uses: it
-  validates the unit of work again when Save is clicked (`validateEntityStoreOneTime`), since the
+  entity changes.  The tab marks and the address and phone rules follow that one result.  Save
+  doesn't: it is enabled whenever there are changes.  Saving goes through `SaveHandler`
+  (`core/services/save-handler.ts`), which every workspace uses: it validates the unit of work
+  again when Save is clicked (`validateEntityStoreOneTime`), since the
   continuous result catches up with an edit a moment later and a Save clicked right after an edit
   would otherwise miss it.  Nothing is saved while any rule is broken, async ones included: the
   handler shows every error and says why.  After every save (a deletion too), each unit-of-work

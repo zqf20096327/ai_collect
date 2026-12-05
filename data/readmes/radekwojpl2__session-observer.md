@@ -6,6 +6,7 @@
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/radekwojpl2/session-observer/ci.yml?branch=main&label=Tests&logo=github)](https://github.com/radekwojpl2/session-observer/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/radekwojpl2/session-observer?label=release)](https://github.com/radekwojpl2/session-observer/releases)
+[![npm](https://img.shields.io/npm/v/session-observer?label=npm&logo=npm)](https://www.npmjs.com/package/session-observer)
 [![Stars](https://img.shields.io/github/stars/radekwojpl2/session-observer?style=flat&label=stars&color=blue)](https://github.com/radekwojpl2/session-observer/stargazers)
 [![License: MIT](https://img.shields.io/github/license/radekwojpl2/session-observer?label=license&color=brightgreen)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](#install)
@@ -113,7 +114,36 @@ flowchart TD
 
 ## Install
 
-Needs Node.js 18 or newer. There is no npm install and no build step.
+Needs Node.js 18 or newer. There is no build step, and nothing to clone.
+
+One command installs Session Observer for every agent set up on your machine, or for the ones you name
+(`claude`, `codex`, `opencode`, `pi`, `omp`):
+
+~~~sh
+npx session-observer@latest install
+npx session-observer@latest install codex opencode
+~~~
+
+Claude Code gets the plugin from the marketplace. Codex, OpenCode, pi and omp load a copy of the latest release, which
+the command downloads into `~/.claude/session-observer/app/<version>` and checks against the release's checksum. The
+command then starts the dashboard and says what to restart in each agent.
+
+To update every agent later:
+
+~~~sh
+npx session-observer@latest update
+~~~
+
+It updates the Claude Code plugin (reinstalling it if the version did not change) and moves each agent installed with
+`install` onto the latest release, keeping a `--data-dir` you gave pi or omp. Then it stops the old dashboard server
+and starts the newest version on `OBSERVER_PORT` (4777 by default). An agent you set up from a clone with its setup
+script is left alone and named in the output: update it there (`git pull`), or run `install` for it to let `update`
+keep it current. In Claude Code, `/session-observer:update` runs the same update.
+
+`pnpm dlx`, `yarn dlx` and `bunx` run the same commands. To run them straight from GitHub, without npm:
+`npx github:radekwojpl2/session-observer install`.
+
+The sections below install each agent by hand instead.
 
 ### Claude Code
 
@@ -132,9 +162,7 @@ Or install from the marketplace:
 /plugin install session-observer@session-observer-marketplace
 ~~~
 
-Restart Claude Code after installing so the hooks load.
-
-To update later, run `/session-observer:update` in Claude Code. It updates the marketplace and the plugin (reinstalling if the version did not change), stops the old dashboard server and starts the new one.
+Restart Claude Code after installing so the hooks load. To update later, run `/session-observer:update` in Claude Code, or `npx session-observer@latest update` in a terminal.
 
 #### Optional: report the exact Claude Code context window
 
@@ -161,7 +189,7 @@ Codex can load the hooks as a desktop plugin or from its CLI hook config.
 codex plugin marketplace add radekwojpl2/session-observer
 ~~~
 
-**Codex CLI:** from this repository, add the hooks to your Codex config:
+**Codex CLI:** `npx session-observer@latest install codex` adds the hooks to your Codex config. Or, from this repository:
 
 ~~~sh
 node scripts/setup-codex.js
@@ -177,7 +205,7 @@ On first use, open /hooks in Codex and trust the Session Observer hooks. The das
 
 ### OpenCode
 
-OpenCode has no hook commands, so Session Observer adds a plugin that runs inside it. From this repository:
+OpenCode has no hook commands, so Session Observer adds a plugin that runs inside it: `npx session-observer@latest install opencode`. Or, from this repository:
 
 ~~~sh
 node scripts/setup-opencode.js
@@ -193,7 +221,7 @@ The plugin starts the dashboard with the `node` on your PATH. What it records, p
 
 ### pi and omp
 
-[pi](https://github.com/earendil-works/pi) and [omp (oh-my-pi)](https://github.com/can1357/oh-my-pi) have no hook commands. They load extensions instead, so Session Observer ships one. From this repository, install it:
+[pi](https://github.com/earendil-works/pi) and [omp (oh-my-pi)](https://github.com/can1357/oh-my-pi) have no hook commands. They load extensions instead, so Session Observer ships one: `npx session-observer@latest install pi omp`. Or, from this repository:
 
 ~~~sh
 node scripts/setup-pi.js
@@ -271,6 +299,10 @@ node scripts/demo.js
 
 The demo opens at http://localhost:4800.
 
+### Export a session for an agent to analyse
+
+`GET /api/export?session=<session id>` returns the session as compact JSON: its summary, tokens and cost, and a timeline of its prompts, model steps, tool calls with their results, and compactions. Ask an agent to fetch it and analyse the session. For a long session, `&turns=3-5` takes some of its turns, `&compaction=1` the turns before and after its first compaction, and `&output=none` leaves the tool output out. The dashboard's **Analyze** view has the prompts ready for the selected session, with Copy: the whole session, the turns around a compaction, or one turn. Each asks the agent for rules, skills, hooks and settings ready to apply, ranked by what they would save. The agent sends its report back as an HTML page: Home lists the newest reports, the Analyze view opens one as it comes, and its links open the turns and tool calls it cites. The same prompts are in [docs/export.md#analyze](docs/export.md#analyze). Any recorded session exports, also one older than the loaded days or longer than `OBSERVER_MAX_EVENTS`: it is read from its log files. The format: [docs/export.md](docs/export.md).
+
 ### Compare sessions
 
 Put up to three sessions side by side: the same task run again, or done by another agent. The first one, **A**, is the baseline; every other number shows its change from A. Click the compare button beside a session (on hover), or open **Compare** and add sessions from its menu. Compare shows each session's setup, numbers, tools, files, answers and every step, and hides secrets as •••.
@@ -285,7 +317,7 @@ Press **?** (or the **?** button in the header) for the list.
 
 - **Turns:** **j** / **k** (or **]** / **[**) step through them, **g** / **Shift+G** go to the first / last, **Esc** closes the turn.
 - **Sessions:** **Shift+J** / **Shift+K** step through them, **0** goes to All activity, **u** to the next session that needs you, **`*`** pins or unpins the selected session, **c** adds it to Compare or takes it out.
-- **Views and panels:** **1**–**6** switch between Home, Overview, Route, Chat, Context and Compare (also in the header, beside the name); **s** hides or shows the sessions list, **d** Details, **w** widens Details over the view; **f** puts Compare in full width.
+- **Views and panels:** **1**–**7** switch between Home, Overview, Route, Chat, Context, Analyze and Compare (also in the header, beside the name); **s** hides or shows the sessions list, **d** Details, **w** widens Details over the view; **f** puts Compare in full width.
 - **Other:** **/** goes to the search, **p** freezes the live updates.
 
 The same dialog has a tab with common Claude Code keys, linked to its docs.
@@ -317,7 +349,7 @@ Want another language? [Open an issue to request one](https://github.com/radekwo
 | OBSERVER_DATA_DIR | ~/.claude/session-observer | Event log directory |
 | OBSERVER_AUTOSTART | 1 | Set to 0 to disable automatic start |
 | OBSERVER_HOST | 127.0.0.1 | Bind address |
-| OBSERVER_MAX_EVENTS | 5000 | Events kept per session |
+| OBSERVER_MAX_EVENTS | 5000 | Events kept in memory per session (the log keeps them all, and `/api/export` reads it) |
 | OBSERVER_LOAD_DAYS | 7 | Days of session folders read at start, today included; 0 reads every day |
 | OBSERVER_CONTEXT_FIELD | 100000 | Maximum characters shown per context field |
 | OBSERVER_CODEX_CONTEXT_WINDOW | 272000 | Fallback Codex context window, in tokens |

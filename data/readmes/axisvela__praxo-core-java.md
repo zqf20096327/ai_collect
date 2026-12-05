@@ -7,12 +7,12 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Field | Value |
 | --- | --- |
 | Package | `com.axisvela:praxo-core` |
-| Registry | [Maven Central](https://repo1.maven.org/maven2/com/axisvela/praxo-core/0.13.0/) |
-| Install | `Maven: com.axisvela:praxo-core:0.13.0` |
-| Source version | `0.13.0` |
-| Published version | `0.13.0` |
-| Publication status | published 0.13.0; source tag java/v0.13.0 |
-| Canonical source tag | [`java/v0.13.0`](https://github.com/axisvela/praxo-core/tree/java/v0.13.0) |
+| Registry | [Maven Central](https://repo1.maven.org/maven2/com/axisvela/praxo-core/0.14.0/) |
+| Install | `Maven: com.axisvela:praxo-core:0.14.0` |
+| Source version | `0.14.0` |
+| Published version | `0.14.0` |
+| Publication status | published 0.14.0; source tag java/v0.14.0 |
+| Canonical source tag | [`java/v0.14.0`](https://github.com/axisvela/praxo-core/tree/java/v0.14.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/java/ |
@@ -34,7 +34,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```text
-Maven: com.axisvela:praxo-core:0.13.0
+Maven: com.axisvela:praxo-core:0.14.0
 ```
 
 ```java
@@ -79,10 +79,11 @@ Runnable examples live under [`language/java/examples`](language/java/examples).
 | --- | --- |
 | [advanced-delegation](language/java/examples/advanced-delegation) | This example shows an application-level parent/child agent pattern. The parent agent may call a `delegate` tool but not the child's `record` tool. The delegate tool runs a child agent with its own tool scope, policy, and fixture model. |
 | [checkpoint](language/java/examples/checkpoint) | This example uses published Maven `com.axisvela:praxo-core:0.7.0` to keep checkpoint storage application-owned while using the SDK allowlist for payload encoding. |
-| [consumer](language/java/examples/consumer) | This starter installs the published `com.axisvela:praxo-core:0.13.0` artifact from Maven Central in a separate application. It does not compile or import the repository's Java source. Java 21 or newer and Maven 3.9 or newer are required. PRAXO-CORE has no runtime dependencies. |
+| [consumer](language/java/examples/consumer) | This starter installs the published `com.axisvela:praxo-core:0.14.0` artifact from Maven Central in a separate application. It does not compile or import the repository's Java source. Java 21 or newer and Maven 3.9 or newer are required. PRAXO-CORE has no runtime dependencies. |
 | [event-sink](language/java/examples/event-sink) | This example uses published Maven `com.axisvela:praxo-core:0.7.0` to observe agent lifecycle and tool events without coupling the agent to a logging or telemetry backend. |
 | [hitl](language/java/examples/hitl) | This example uses published Maven Central `com.axisvela:praxo-core:0.9.0` to approve one write, then edit it to a target that the policy rejects. |
 | [identity-policy](language/java/examples/identity-policy) | This example uses published Maven `com.axisvela:praxo-core:0.7.0` to bind a trusted principal to Core policy authorization. The application owns authentication and principal storage; Core only calls the policy hook. |
+| [kelivela](language/java/examples/kelivela) | This example uses the published Maven artifact `com.axisvela:praxo-core:0.14.0` to open a KELIVELA sandbox session, write and read a UTF-8 file, execute a command, and close the sandbox. |
 | [live-model](language/java/examples/live-model) | This example uses published Maven Central `com.axisvela:praxo-core:0.9.0` to connect the Java Core to an OpenAI-compatible endpoint and registers one low-risk `get_time` tool. |
 | [mcp](language/java/examples/mcp) | This example uses published Maven `com.axisvela:praxo-core:0.7.0` with an in-process `McpTransport`. It needs no server process and no network endpoint. |
 | [provider-fallback](language/java/examples/provider-fallback) | This example uses published Maven `com.axisvela:praxo-core:0.7.0` to fall back to a second model when the primary model call fails. |

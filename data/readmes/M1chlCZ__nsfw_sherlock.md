@@ -18,7 +18,7 @@ It has no subscription or per-image API fees. You cover your own hardware and ho
 - **Policies:** Pick `strict`, `balanced` or `lenient`, or write per-label thresholds for your product.
 - **Explainable:** See which score crossed which threshold, and get an annotated image with the detecting regions.
 - **Scan a folder:** Analyze a directory offline and write an HTML review report or JSONL, with policy comparison and labeled evaluation.
-- **Python SDK:** `pip install nsfw-sherlock` for a typed client.
+- **SDKs:** Python, TypeScript and Go clients for the HTTP API, each with typed responses and retries.
 - **Optional OCR:** Use Tesseract to detect words in images.
 - **Docker and Helm:** Full, slim and commercial-safe images, plus a Kubernetes chart.
 
@@ -255,8 +255,10 @@ curl -fsS -F "file=@clip.mp4" http://localhost:4000/video/check
 ```
 
 The response holds `summary` (verdict, maximum NSFW score, frame counts,
-`earlyExit` and elapsed time) and `frames`, with one analysis per analyzed
-frame. Install ffmpeg and ffprobe on the host, or use the Docker image, which
+`worstFrame`, `sampledFps`, `earlyExit` and elapsed time) and `frames`, with
+one analysis per analyzed frame. `worstFrame` names the frame that produced the
+strongest verdict and score, so a reviewer can open it directly. Install
+ffmpeg and ffprobe on the host, or use the Docker image, which
 includes both. Without ffmpeg the endpoint answers 503; without ffprobe the
 sampler falls back to the start of the video. Uploads are limited to
 `VIDEO_MAX_BYTES` and the whole scan stops after 120 seconds.
@@ -330,14 +332,18 @@ jobs, and `JOB_TTL_SECONDS` sets how long a finished job stays. The defaults
 are 2 workers, 64 jobs, and 600 seconds.
 
 The `nsfw_request_duration_seconds` histogram carries an `endpoint` label.
-The `/metrics` output also includes `nsfw_jobs_submitted_total`,
+Model inference is reported by `nsfw_model_duration_seconds` with `model` and
+`kind` labels, and `nsfw_model_errors_total` counts failed invocations. The
+`/metrics` output also includes `nsfw_jobs_submitted_total`,
 `nsfw_jobs_rejected_total`, `nsfw_jobs_current`, `nsfw_jobs_finished_total`,
 and `nsfw_job_duration_seconds`. Callback delivery counters are
 `nsfw_webhook_deliveries_total` and `nsfw_webhook_failures_total`.
 `GET /ready` reports whether video scanning is available.
 
-The gRPC service exposes `Detect`, `DetectLabels`, and `Analyze`.
-It also serves the standard gRPC health service and server reflection.
+The gRPC service exposes `Detect`, `DetectLabels`, and `Analyze`. The request
+messages carry the same `policy` field as HTTP, and `Analyze` returns the
+selected policy plus the verdict `reasons`. It also serves the standard gRPC
+health service and server reflection.
 The [service definition](proto/nsfw.proto) contains the request and response types.
 
 ## Scan a folder
@@ -402,7 +408,7 @@ Install an NVIDIA driver compatible with CUDA 13.0 and the NVIDIA Container Tool
 Then run the CUDA image:
 
 ```sh
-docker run --gpus all -p 4000:4000 m1chl/nsfw-sherlock:v1.6.0-cuda
+docker run --gpus all -p 4000:4000 m1chl/nsfw-sherlock:v1.6.8-cuda
 ```
 
 This image supports Linux amd64. It includes ONNX Runtime 1.31.1, CUDA 13, and cuDNN.
@@ -501,10 +507,12 @@ no region detections. The code is still AGPL-3.0; model licenses are listed
 below and dual licensing is a separate decision. The `compat` profile uses the
 non-commercial ViT5 model.
 
-## Python SDK
+## SDKs
 
-The MIT-licensed client wraps the HTTP API with typed responses, retries and
-policy support:
+Three MIT-licensed clients wrap the HTTP API with typed responses, retries and
+policy support. They version independently of the server.
+
+### Python
 
 ```sh
 pip install nsfw-sherlock
@@ -520,8 +528,44 @@ with Client("http://localhost:4000", api_key="optional-key") as client:
     Path("evidence.png").write_bytes(client.annotate(Path("photo.jpg")))
 ```
 
-The SDK lives in [sdk/python](sdk/python) and versions independently of the
-server.
+### TypeScript
+
+```sh
+npm install nsfw-sherlock
+```
+
+```ts
+import { readFile } from "node:fs/promises";
+import { Client } from "nsfw-sherlock";
+
+const client = new Client({ baseUrl: "http://localhost:4000", apiKey: "optional-key" });
+const analysis = await client.analyze(await readFile("photo.jpg"), {
+  filename: "photo.jpg",
+  policy: "strict",
+});
+console.log(analysis.verdict, analysis.policy);
+```
+
+### Go
+
+```sh
+go get github.com/M1chlCZ/nsfw_sherlock/sdk/go
+```
+
+```go
+client := nsfwsherlock.NewClient(
+    "http://localhost:4000",
+    nsfwsherlock.WithAPIKey("optional-key"),
+)
+analysis, err := client.Analyze(
+    context.Background(),
+    nsfwsherlock.FromURL("https://example.com/a.jpg"),
+    nsfwsherlock.WithPolicy("strict"),
+)
+```
+
+The clients live in [sdk/python](sdk/python), [sdk/typescript](sdk/typescript)
+and [sdk/go](sdk/go).
 
 ## Build from source
 

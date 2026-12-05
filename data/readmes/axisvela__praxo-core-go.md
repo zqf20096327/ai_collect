@@ -8,11 +8,11 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | --- | --- |
 | Package | `github.com/axisvela/praxo-core/v2` |
 | Registry | [Go module proxy / pkg.go.dev](https://pkg.go.dev/github.com/axisvela/praxo-core/v2) |
-| Install | `go get github.com/axisvela/praxo-core/v2@v2.13.0` |
-| Source version | `v2.13.0` |
-| Published version | `v2.13.0` |
-| Publication status | published v2.13.0; source tag v2.13.0 |
-| Canonical source tag | [`v2.13.0`](https://github.com/axisvela/praxo-core/tree/v2.13.0) |
+| Install | `go get github.com/axisvela/praxo-core/v2@v2.14.0` |
+| Source version | `v2.14.0` |
+| Published version | `v2.14.0` |
+| Publication status | published v2.14.0; source tag v2.14.0 |
+| Canonical source tag | [`v2.14.0`](https://github.com/axisvela/praxo-core/tree/v2.14.0) |
 | Tier | Core (reference) |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/ |
@@ -30,7 +30,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```bash
-go get github.com/axisvela/praxo-core/v2@v2.13.0
+go get github.com/axisvela/praxo-core/v2@v2.14.0
 ```
 
 See the [full Go README](language/go/README.md) for complete installation, build, and verification commands.
@@ -63,6 +63,7 @@ Runnable examples live under [`language/go/examples`](language/go/examples).
 | [governed-workspace](language/go/examples/governed-workspace) | A deterministic, no-API-key demo of the governance path: read-only by default, writes require explicit human approval, denial prevents execution, and a path escape is rejected by policy before a tool runs. Every run prints an event trace. |
 | [hitl](language/go/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [integrator](language/go/examples/integrator) |  |
+| [kelivela](language/go/examples/kelivela) | This example uses the Go Core `adapters/kelivela` adapter to open a sandbox session, write and read a UTF-8 file, list entries, execute a command, and close the sandbox. |
 | [live-model](language/go/examples/live-model) | The Go project lives in [`go/`](https://github.com/axisvela/praxo-core/blob/main/language/go/examples/live-model/go/). Other language projects live under `language/<lang>/examples/live-model`, so the dedicated language mirrors include them. Each example: |
 | [multiagent](language/go/examples/multiagent) | This example uses `pkg/agent/delegation` to run two subagents asynchronously and aggregate their results. |
 | [plugin](language/go/examples/plugin) | This example shows a minimal runtime plugin process and a host that invokes it through `pkg/plugin/host/process`. |

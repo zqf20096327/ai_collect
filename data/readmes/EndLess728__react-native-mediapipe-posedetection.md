@@ -12,6 +12,8 @@ You can find the package on npm: [react-native-mediapipe-posedetection](https://
 
 📖 **[Read the full documentation →](https://endless728.github.io/react-native-mediapipe-posedetection/)**
 
+📱 **[Try the demo app →](https://github.com/EndLess728/react-native-mediapipe-posedetection-example/releases/latest)** Download the APK or IPA and run it on your phone, no build needed.
+
 > **⚠️ New Architecture Required**
 >
 > This library **only supports** React Native's **New Architecture** (Turbo Modules). You must enable the New Architecture in your app to use this library.
@@ -405,9 +407,22 @@ The API remains the same, so your application code shouldn't need changes.
 3. Reduce `numPoses` if you don't need to detect multiple people
 4. Enable GPU acceleration: `delegate: Delegate.GPU`
 
+## Demo App
+
+**[react-native-mediapipe-posedetection-example](https://github.com/EndLess728/react-native-mediapipe-posedetection-example)** is a standalone Expo app built on the published npm package, the way you'd use it in your own project.
+
+- Live 33-point tracking with a skeleton overlay
+- Rep counter for squats, bicep curls and push-ups, with UP/DOWN phase, confidence and FPS
+- Pose detection on photos (up to 3 people) with `PoseDetectionOnImage`
+- GPU/CPU delegate and `fpsMode` settings
+
+**[⬇️ Download the APK / IPA](https://github.com/EndLess728/react-native-mediapipe-posedetection-example/releases/latest)** Builds come from GitHub Actions on every release. The Android APK installs directly. The iOS IPA is unsigned, so install it with [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io).
+
+Its source is a good starting point for an Expo app (SDK 58, Expo Router, config plugin setup, model download script, CI that builds the APK and IPA).
+
 ## Example App
 
-Check out the [example](./example) directory for a complete working app demonstrating:
+The [example](./example) directory in this repo is the development app for the library itself. It links to the local source, so use it when working on the package. It demonstrates:
 
 - Real-time pose detection
 - Pose landmark visualization

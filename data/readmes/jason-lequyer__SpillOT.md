@@ -52,6 +52,11 @@ conda activate spillot
 python -c "import numpy, scipy, tifffile; print('SpillOT env OK')"
 ```
 
+**Optional GPU acceleration** works with the same conda environment
+
+- **macOS with a Metal GPU:** Install Apple’s Command Line Tools with `xcode-select --install` if needed. SpillOT uses the system Metal framework to screen patches. [Apple installation guide](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools)
+- **Linux or Windows with an NVIDIA GPU:** Install a compatible NVIDIA driver, the CUDA Toolkit (including `nvcc`) and a host C++ compiler supported by that toolkit. Make the compiler available to the process launching SpillOT. [Linux installation guide](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/) · [Windows installation guide](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/)
+
 ### 3) Install the SpillOT Fiji plugin
 
 Download this repository by clicking **Code → Download ZIP** on GitHub, then unzip it.
@@ -574,4 +579,4 @@ imagecodecs
 
 ## Does the Fiji plugin use a GPU?
 
-No. The Fiji spillover-removal plugin is CPU-based. The separate denoiser scripts can use a GPU.
+Fiji, QuPath and the terminal runner automatically detect Metal on macOS or CUDA on Linux and Windows for eligible runs with the default 24×24 patches and SciPy ≥1.9 and <2. The first run builds and caches a native library. The planner accounts for both host and GPU memory, including shared memory on Mac. SpillOT uses the CPU when acceleration is unavailable. The manifest runner’s final `SPILLOT_RESULT` reports `plan.accelerator` as `metal` or `cuda` for GPU runs and `plan.engine` as `cpu` for CPU runs.

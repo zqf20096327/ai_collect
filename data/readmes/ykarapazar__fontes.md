@@ -12,9 +12,9 @@
 <!-- mcp-name: io.github.ykarapazar/fontes -->
 
 Fontes is a free, open-source MCP server. It lets your AI app **look up court decisions and
-legislation live on government and court websites** in 125 jurisdictions and international
+legislation live on government and court websites** in 130 jurisdictions and international
 courts. Every result links to the original. It can also show a law as it stood on a past date,
-and read legislation from 91 more countries, from Lexifina's record (not the official
+and read legislation from 86 more countries, from Lexifina's record (not the official
 publisher). It is a standard Model Context Protocol (MCP) server, so it works in any app that
 can run a local MCP server: Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code (GitHub
 Copilot), Gemini CLI, Windsurf, Zed, LM Studio and more.
@@ -70,14 +70,14 @@ link to each result. Open it and read the original before you rely on it.
 Languages: **English** · [简体中文](docs/i18n/zh-Hans/README.md) · [हिन्दी](docs/i18n/hi/README.md) · [español](docs/i18n/es/README.md) · [العربية](docs/i18n/ar/README.md)
 
 <details>
-<summary>All 80 languages</summary>
+<summary>All 82 languages</summary>
 
 - **Europe:** **English** · [français](docs/i18n/fr/README.md) · [Deutsch](docs/i18n/de/README.md) · [русский](docs/i18n/ru/README.md) · [italiano](docs/i18n/it/README.md) · [polski](docs/i18n/pl/README.md) · [Nederlands](docs/i18n/nl/README.md) · [português europeu](docs/i18n/pt-PT/README.md) · [română](docs/i18n/ro/README.md) · [Türkçe](docs/i18n/tr/README.md) · [svenska](docs/i18n/sv/README.md) · [čeština](docs/i18n/cs/README.md) · [magyar](docs/i18n/hu/README.md) · [Ελληνικά](docs/i18n/el/README.md) · [català](docs/i18n/ca/README.md) · [српски](docs/i18n/sr/README.md) · [srpski](docs/i18n/sr-Latn/README.md) · [български](docs/i18n/bg/README.md) · [dansk](docs/i18n/da/README.md) · [slovenčina](docs/i18n/sk/README.md) · [shqip](docs/i18n/sq/README.md) · [hrvatski](docs/i18n/hr/README.md) · [suomi](docs/i18n/fi/README.md) · [norsk bokmål](docs/i18n/nb/README.md) · [norsk nynorsk](docs/i18n/nn/README.md) · [bosanski](docs/i18n/bs/README.md) · [босански](docs/i18n/bs-Cyrl/README.md) · [lietuvių](docs/i18n/lt/README.md) · [slovenščina](docs/i18n/sl/README.md) · [Gaeilge](docs/i18n/ga/README.md) · [latviešu](docs/i18n/lv/README.md) · [eesti](docs/i18n/et/README.md) · [Malti](docs/i18n/mt/README.md) · [Lëtzebuergesch](docs/i18n/lb/README.md) · [íslenska](docs/i18n/is/README.md) · [հայերեն](docs/i18n/hy/README.md) · [ქართული](docs/i18n/ka/README.md) · [azərbaycan](docs/i18n/az/README.md)
 - **Middle East & North Africa:** [العربية](docs/i18n/ar/README.md) · [فارسی](docs/i18n/fa/README.md) · [עברית](docs/i18n/he/README.md) · [کوردیی ناوەندی](docs/i18n/ckb/README.md) · [ⵜⴰⵎⴰⵣⵉⵖⵜ](docs/i18n/zgh/README.md)
-- **Sub-Saharan Africa:** [አማርኛ](docs/i18n/am/README.md) · [Èdè Yorùbá](docs/i18n/yo/README.md) · [Malagasy](docs/i18n/mg/README.md) · [Wolof](docs/i18n/wo/README.md) · [Ikinyarwanda](docs/i18n/rw/README.md)
+- **Sub-Saharan Africa:** [አማርኛ](docs/i18n/am/README.md) · [Èdè Yorùbá](docs/i18n/yo/README.md) · [Malagasy](docs/i18n/mg/README.md) · [Wolof](docs/i18n/wo/README.md) · [Ikinyarwanda](docs/i18n/rw/README.md) · [Kiswahili](docs/i18n/sw/README.md)
 - **South & Central Asia:** [हिन्दी](docs/i18n/hi/README.md) · [বাংলা](docs/i18n/bn/README.md) · [اردو](docs/i18n/ur/README.md) · [தமிழ்](docs/i18n/ta/README.md) · [پښتو](docs/i18n/ps/README.md) · [नेपाली](docs/i18n/ne/README.md) · [o‘zbek](docs/i18n/uz/README.md) · [ўзбекча](docs/i18n/uz-Cyrl/README.md) · [тоҷикӣ](docs/i18n/tg/README.md) · [türkmen dili](docs/i18n/tk/README.md) · [кыргызча](docs/i18n/ky/README.md) · [རྫོང་ཁ](docs/i18n/dz/README.md) · [ދިވެހި](docs/i18n/dv/README.md)
 - **East & Southeast Asia:** [简体中文](docs/i18n/zh-Hans/README.md) · [繁體中文](docs/i18n/zh-Hant/README.md) · [臺灣台語](docs/i18n/nan-Hant/README.md) · [臺灣客家語](docs/i18n/hak-Hant/README.md) · [日本語](docs/i18n/ja/README.md) · [Tiếng Việt](docs/i18n/vi/README.md) · [Indonesia](docs/i18n/id/README.md) · [Filipino](docs/i18n/fil/README.md) · [မြန်မာ](docs/i18n/my/README.md) · [Melayu](docs/i18n/ms/README.md) · [ខ្មែរ](docs/i18n/km/README.md) · [ລາວ](docs/i18n/lo/README.md) · [монгол](docs/i18n/mn/README.md)
-- **Americas & Pacific:** [español](docs/i18n/es/README.md) · [português](docs/i18n/pt/README.md) · [Runasimi](docs/i18n/qu/README.md) · [Aymar aru](docs/i18n/ay/README.md) · [Avañeʼẽ](docs/i18n/gn/README.md) · [Kreyòl ayisyen](docs/i18n/ht/README.md)
+- **Americas & Pacific:** [español](docs/i18n/es/README.md) · [português](docs/i18n/pt/README.md) · [Runasimi](docs/i18n/qu/README.md) · [Aymar aru](docs/i18n/ay/README.md) · [Avañeʼẽ](docs/i18n/gn/README.md) · [Kreyòl ayisyen](docs/i18n/ht/README.md) · [Māori](docs/i18n/mi/README.md)
 
 </details>
 <!-- languages:end -->
@@ -117,7 +117,7 @@ Some sources need a free key: see [docs/KEYS.md](docs/KEYS.md). New Zealand is l
 To hear about new versions: on GitHub choose **Watch**, then **Custom**, then tick **Releases**.
 
 <!-- map:start -->
-<p align="center"><a href="https://ykarapazar.github.io/fontes/#map"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/coverage-map-dark.svg"><img src="docs/assets/coverage-map.svg" alt="Map of the 125 live jurisdictions Fontes searches, 72 of them covered completely." width="880"></picture></a></p>
+<p align="center"><a href="https://ykarapazar.github.io/fontes/#map"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/coverage-map-dark.svg"><img src="docs/assets/coverage-map.svg" alt="Map of the 130 live jurisdictions Fontes searches, 72 of them covered completely." width="880"></picture></a></p>
 <!-- map:end -->
 
 ## What it does and doesn't do
@@ -130,7 +130,7 @@ To hear about new versions: on GitHub choose **Watch**, then **Custom**, then ti
   Lexifina's server; see below). No account. Besides the sources,
   Fontes makes a once-a-day version check against PyPI (off with `FONTES_NO_UPDATE_CHECK=1`);
   anything else (usage counts, bug reports) is opt-in and asks you first.
-- **Lexifina's record is the exception.** `get_law_on_date`, `get_law_history` and 91 more
+- **Lexifina's record is the exception.** `get_law_on_date`, `get_law_history` and 86 more
   countries are read through [Lexifina](https://github.com/lexifina/global-law)'s free hosted
   server, not from the official site. See below.
 - **Does not** give legal advice or decide which version of a text is authoritative.
@@ -146,12 +146,12 @@ free hosted MCP server (`https://global-law.lexifina.com/mcp`), which adds:
 
 - `get_law_on_date` and `get_law_history`: a provision as in force on a past date, and what
   changed it, for any country in Lexifina's record.
-- 91 more countries and territories (for example South Africa, Kenya, Mexico, New Zealand,
+- 86 more countries and territories (for example Ghana, Kenya, Sri Lanka, Kazakhstan,
   Russia, South Korea, Belgium, Lithuania, Ukraine, Malaysia, Thailand, Saudi Arabia) through
   the four legislation tools. Legislation only, no case law. Coverage per country varies a lot
   (Kenya's national record holds 9 acts); `list_jurisdictions` shows what each holds. They are
-  described separately from the 125 jurisdictions with live official coverage. India is one of those
-  125 (Supreme Court judgments, live), and its Acts are read from Lexifina's record too.
+  described separately from the 130 jurisdictions with live official coverage. India is one of those
+  130 (Supreme Court judgments, live), and its Acts are read from Lexifina's record too.
 
 Lexifina is not the official publisher, and its record is not live. Lexifina rechecks each country against
 its official source from time to time, so the record can be days or weeks behind. Every answer from it names
@@ -159,9 +159,9 @@ Lexifina as the source, links the official publisher's page and says how far the
 text before you rely on it.
 
 Lexifina's sourcing policy differs from Fontes's. It takes the view that official legal texts are
-not protected by copyright, so in some countries it copies sites whose terms or robots.txt Fontes
-itself respects (sometimes through Internet Archive copies). Fontes still respects robots.txt
-for web pages and each source's terms for everything it fetches itself; what comes through Lexifina follows Lexifina's own
+not protected by copyright, so in some countries it copies sites whose terms stop Fontes from using
+them (sometimes through Internet Archive copies). Fontes keeps each source's written terms and rate
+limits for everything it fetches itself; what comes through Lexifina follows Lexifina's own
 legal judgement, recorded per country in its repositories (LICENSE/SOURCES.md). A few restrict
 use: Kenya's publisher is CC BY-NC, and some sources ask for non-commercial use.
 
@@ -181,7 +181,7 @@ maintains the record. See [docs/PRIVACY.md](docs/PRIVACY.md).
 - **Each source has its own terms.** The data stays under its publisher's licence; some
   forbid commercial use, some require attribution (e.g. CC BY sources), and a few forbid
   automated access without permission. Sources that need permission are **off** by default
-  (marked OFF below). See [Sources, terms and robots.txt](#sources-terms-and-robotstxt).
+  (marked OFF below). See [Sources, terms and rate limits](#sources-terms-and-rate-limits).
 - **AI can misread.** Read the full decision or provision before relying on it; never cite
   from a search snippet or from the AI's summary alone.
 - **Sources lag and have gaps.** A court may publish late or only some of its decisions, and a
@@ -215,15 +215,16 @@ Yüce Karapazar
 US federal law is `us`. State law is `us-states`: pass the state as a filter, for example `{"state": "CA"}`.
 Statutes of Florida, Pennsylvania and Virginia are read live from the legislatures' own sites, with no key (Pennsylvania's
 site says its text is not intended to replace the official versions). Connecticut,
-Delaware, Hawaii, Iowa, Kentucky, Louisiana, Maine, Maryland, Minnesota, Missouri, Montana, North Dakota, South Carolina, South Dakota,
-Utah, Washington, West Virginia and Wyoming are read live from the legislatures' own web sites, with no key and no
-word search; that web text is not always the official version (Louisiana and Missouri say theirs is unofficial, Kentucky's status is unverified, Maine's text is not certified, and in
-several states the printed text prevails), and each answer says what its site says. New York is read
+Delaware, Hawaii, Illinois, Iowa, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Montana, Nebraska,
+New Jersey, North Dakota, Oregon, Rhode Island, South Carolina, South Dakota, Utah, Vermont, Washington, West Virginia and Wyoming
+are read live from the legislatures' own web sites, with no key and no
+word search; that web text is not always the official version (Illinois, Louisiana, Massachusetts, Missouri, Oregon and Vermont say theirs is unofficial, Michigan's site says its information is not intended to replace official versions, Kentucky's status is unverified, Maine's text is not certified, and in
+several states the site points to the printed version), and each answer says what its site says. New York is read
 live with [your own key](docs/KEYS.md) (`WLM_US_NY_KEY`). The other states, and New York without its key, come from
 Lexifina's record, which is not the official publisher and can be behind it; check the official text before relying
 on an answer. Opinions of each state's supreme and appellate courts come from CourtListener with
 [your own free token](docs/KEYS.md); Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, the
-District of Columbia, Colorado and Connecticut are read live from the courts' own sites with no key
+District of Columbia, Colorado, Connecticut, Ohio, Wyoming and Delaware are read live from the courts' own sites with no key
 (Washington: about the last 14 days; West Virginia: by case name or docket; Virginia: no text search; see the state
 table for the limits of the others).
 Older decisions come from Lexifina's record with no key. CourtListener and Lexifina are unofficial.
@@ -232,8 +233,8 @@ Older decisions come from Lexifina's record with no key. CourtListener and Lexif
 right section. Other sections may still fail. If nothing is found, search by words.
 
 <!-- us-map:start -->
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-statutes-dark.svg"><img src="docs/assets/us-map-statutes.svg" alt="Tile map of US state statutes in Fontes, 50 states and DC. 21 states: read live from the state's site (not always official) (Connecticut, Delaware, Florida, Hawaii, Iowa, Kentucky, Louisiana, Maine, Maryland, Minnesota, Missouri, Montana, North Dakota, Pennsylvania, South Carolina, South Dakota, Utah, Virginia, Washington, West Virginia, Wyoming); 1 state: read live with your own free key; 19 states: record found by citation (Lexifina, unofficial); 9 states: record with a caveat or by words only (Lexifina, unofficial); 1 state: not held." width="552"></picture></p>
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-courts-dark.svg"><img src="docs/assets/us-map-courts.svg" alt="Tile map of US state court opinions in Fontes, 50 states and DC. 13 states: read live from the court, no key (Colorado, Connecticut, District of Columbia, Illinois, Iowa, Maine, Montana, New Mexico, Rhode Island, South Dakota, Virginia, Washington, West Virginia); 38 states: read live with your own free key (CourtListener, unofficial)." width="552"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-statutes-dark.svg"><img src="docs/assets/us-map-statutes.svg" alt="Tile map of US state statutes in Fontes, 50 states and DC. 30 states: read live from the state's site (not always official) (Connecticut, Delaware, Florida, Hawaii, Idaho, Illinois, Iowa, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Missouri, Montana, Nebraska, New Jersey, North Dakota, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Utah, Vermont, Virginia, Washington, West Virginia, Wyoming); 1 state: read live with your own free key; 13 states: record found by citation (Lexifina, unofficial); 6 states: record with a caveat or by words only (Lexifina, unofficial); 1 state: not held." width="552"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/us-map-courts-dark.svg"><img src="docs/assets/us-map-courts.svg" alt="Tile map of US state court opinions in Fontes, 50 states and DC. 17 states: read live from the court, no key (Arkansas, Colorado, Connecticut, Delaware, District of Columbia, Illinois, Iowa, Maine, Montana, New Mexico, Ohio, Rhode Island, South Dakota, Virginia, Washington, West Virginia, Wyoming); 34 states: read live with your own free key (CourtListener, unofficial)." width="552"></picture></p>
 <!-- us-map:end -->
 
 <!-- us-states:start -->
@@ -242,17 +243,17 @@ right section. Other sections may still fail. If nothing is found, search by wor
 | Alabama | `AL` | Yes | Yes | Yes, your free key |
 | Alaska | `AK` | Yes | Yes | Yes, your free key |
 | Arizona | `AZ` | Yes | Yes | Yes, your free key |
-| Arkansas | `AR` | Partly: only a catalogue of acts (about 300 files), not the code | Not yet | Yes, your free key |
+| Arkansas | `AR` | Partly: only a catalogue of acts (about 300 files), not the code | Not yet | Yes, no key (Supreme Court and Court of Appeals, full-text search, 25 results per page, 1 s between requests; Not yet tested live by Fontes; the site was checked by hand on 2026-12-03.) |
 | California | `CA` | Yes | Yes | Yes, your free key |
 | Colorado | `CO` | Yes, but sampled text was taken from an archive.org copy of a 2023 edition, not from the state's site | Yes | Yes, no key (Supreme Court only, mid-2025 on) |
 | Connecticut | `CT` | Yes, read live; no word search; the site does not say if it is official; may be a supplement behind (revised to 1 January 2025 when checked) | Yes | Yes, no key (case names and dockets, not text) |
-| Delaware | `DE` | Yes, read live; no word search; the site calls it an official version | Yes | Yes, your free key |
+| Delaware | `DE` | Yes, read live; no word search; the site calls it an official version | Partly (needs the title, e.g. 8 Del. C. 102) | Yes, no key (this year's opinions unless you give a year; party names and the court's summary line, not text) |
 | District of Columbia | `DC` | Yes | Yes | Yes, no key (Court of Appeals, case names, not text) |
 | Florida | `FL` | Yes, official text read live | Yes | Yes, your free key |
 | Georgia | `GA` | Yes, but sampled text was taken from a third-party dataset on GitHub, not from the state's site | Yes | Yes, your free key |
 | Hawaii | `HI` | Yes, read live; no word search; web copy, the site does not say if it is official | Yes | Yes, your free key |
-| Idaho | `ID` | Partly: about 5,300 files; of Title 28 the record holds only chapters 49, 50 and 51 (chapter 2 has 0 files); other titles not checked | Yes | Yes, your free key |
-| Illinois | `IL` | Yes | Yes | Yes, no key (newest 100 opinions of each court feed, Supreme and Appellate; no full-text search) |
+| Idaho | `ID` | Yes, read live by title/chapter id (such as 18/40); no word search; unofficial copy (the site says so); Not yet tested live by Fontes; the site was checked by hand on 2026-12-03. A citation that gives the title and chapter (Idaho Code Title 18, Chapter 40, 18-4001) is read live; without them it goes to Lexifina's record | Partly (needs the title and chapter, e.g. Idaho Code Title 18, Chapter 40, 18-4001) | Yes, your free key |
+| Illinois | `IL` | Yes, read live from the General Assembly's file repository; no word search; unofficial (the site says so); a static copy updated about each Fall, so it can lag; 10 s between requests, the first answer takes about 20 s; the www pages end "All Rights Reserved", no reuse licence stated; may not answer from outside the United States | Partly (needs the chapter and Act, e.g. 720 ILCS 5/9-1) | Yes, no key (newest 100 opinions of each court feed, Supreme and Appellate; no full-text search) |
 | Indiana | `IN` | Yes | Yes | Yes, your free key |
 | Iowa | `IA` | Yes, read live; no word search; web copy, the official editions are the PDF and print ones | Partly | Yes, no key (30 s between requests, no full-text search) |
 | Kansas | `KS` | Yes | Yes | Yes, your free key |
@@ -260,36 +261,36 @@ right section. Other sections may still fail. If nothing is found, search by wor
 | Louisiana | `LA` | Yes, read live; no word search; Revised Statutes only; unofficial (the site says so) | Yes | Yes, your free key |
 | Maine | `ME` | Yes, read live; no word search; web version, not certified by the Secretary of State (the certified text is the Maine Revised Statutes Annotated); all rights reserved by the State of Maine, no licence stated | Partly (needs the title, e.g. 17-A MRSA 201) | Yes, no key (Supreme Judicial Court only, 2017 on; case names and citations, not text) |
 | Maryland | `MD` | Yes, read live; no word search; the Code is not the official law (the Session Laws prevail); repealed sections read as not found | Yes | Yes, your free key |
-| Massachusetts | `MA` | Yes | Yes | Yes, your free key |
-| Michigan | `MI` | Yes | Yes | Yes, your free key |
+| Massachusetts | `MA` | Yes, read live; no word search; unofficial copy (the site says it is not the official version); the General Court's terms forbid copying other than fair use and do not say if that covers the laws, no reuse licence stated; may not answer from outside the United States | Partly (needs the chapter, e.g. M.G.L. c. 266 s. 30) | Yes, your free key |
+| Michigan | `MI` | Yes, read live; no word search; unofficial (the site says its information is not intended to replace official versions); automated collection is allowed at one request per second, no reuse licence stated; may not answer from outside the United States | Yes | Yes, your free key |
 | Minnesota | `MN` | Yes, read live; no word search; web text not official | Yes | Yes, your free key |
 | Mississippi | `MS` | Partly: about 4,400 files | Not yet | Yes, your free key |
 | Missouri | `MO` | Yes, read live; no word search; unofficial (the site says so) | Yes | Yes, your free key |
 | Montana | `MT` | Yes, read live; no word search; printed version prevails | Yes | Yes, no key (only opinions the court wrote a summary for) |
-| Nebraska | `NE` | Partly: about 5,300 files | Yes | Yes, your free key |
+| Nebraska | `NE` | Yes, read live; no word search; web copy, the site says to refer to the printed official publication for matters affecting legal rights; all rights reserved by the Legislature, no reuse licence stated; 3 s between requests; may not answer from outside the United States | Yes | Yes, your free key |
 | Nevada | `NV` | Yes | Yes | Yes, your free key |
 | New Hampshire | `NH` | Partly: chapter 540-A is missing from the record (it lists 540, 540-b, 540-c, 541); other chapters not checked | Yes | Yes, your free key |
-| New Jersey | `NJ` | Yes | Yes | Yes, your free key |
+| New Jersey | `NJ` | Yes, read live; no word search; the Legislature's web database, the site does not say it is official and says it may include laws that have not become operable, have expired or have been ruled inoperable; repealed sections were not seen; all rights reserved, no reuse licence stated | Yes | Yes, your free key |
 | New Mexico | `NM` | Not held | – | Yes, no key (case names, not text) |
 | New York | `NY` | Needs your own key: live official text via WLM_US_NY_KEY (the key is sent in the web address to legislation.nysenate.gov; the Fontes maintainer read New York's terms page on 2026-12-02 and found nothing restricting this use). Without the key Lexifina's record answers | Yes | Yes, your free key |
 | North Carolina | `NC` | Yes | Yes | Yes, your free key |
 | North Dakota | `ND` | Yes, read live; no word search; the site does not say if it is official | Yes | Yes, your free key |
-| Ohio | `OH` | Yes | Yes | Yes, your free key |
+| Ohio | `OH` | Yes | Yes | Yes, no key (Supreme Court and Courts of Appeals, 1992 on; first page of the newest 1000 matches, 1 s between requests) |
 | Oklahoma | `OK` | Yes | Yes | Yes, your free key |
-| Oregon | `OR` | Yes | Yes | Yes, your free key |
-| Pennsylvania | `PA` | Yes, the General Assembly's online text, read live; no word search; the site says it is not intended to replace official versions; its licence is not stated (the site's /legal page has no clause on automated access or reuse) | Yes | Yes, your free key |
-| Rhode Island | `RI` | Partly: about 2,000 files, not the whole code | Not yet | Yes, no key (short list of recent items) |
+| Oregon | `OR` | Yes, read live; no word search; unofficial copy (the site says it is not the official text; the printed ORS is); no terms of use stated | Yes | Yes, your free key |
+| Pennsylvania | `PA` | Yes, the General Assembly's online text, read live; no word search; the site says it is not intended to replace official versions; its licence is not stated (the site's /legal page has no clause on automated access or reuse) | Partly (needs the title, e.g. 18 Pa.C.S. 2502) | Yes, your free key |
+| Rhode Island | `RI` | Yes, read live; no word search; the General Assembly's own statutes server, the site does not say it is official and gives no edition date; no terms stated | Yes | Yes, no key (short list of recent items; older opinions by docket number) |
 | South Carolina | `SC` | Yes, read live; no word search; web text, not official | Yes | Yes, your free key |
 | South Dakota | `SD` | Yes, read live; no word search; web text, the printed Code prevails | Yes | Yes, no key (Supreme Court only, latest 1000 items of the feed, 2014 on; names, not text) |
 | Tennessee | `TN` | Yes, but sampled text was taken from an archive.org copy of a 2020 edition, not from the state's site | Yes | Yes, your free key |
 | Texas | `TX` | Yes | Yes | Yes, your free key |
 | Utah | `UT` | Yes, read live; no word search; the site calls it the official electronic record; 10 s between requests | Yes | Yes, your free key |
-| Vermont | `VT` | Yes | Yes | Yes, your free key |
+| Vermont | `VT` | Yes, read live; no word search; unofficial copy (the site says so); copyright State of Vermont, all rights reserved, no limit on automated reuse stated; 30 s between requests | Partly (needs the title, e.g. 12 V.S.A. 512) | Yes, your free key |
 | Virginia | `VA` | Yes, official text read live; no word search; the site's crawl delay of 10 s is honoured | Yes | Yes, no key (no text search) |
 | Washington | `WA` | Yes, read live; no word search; web copy; the site does not say if this copy is official (the Code Reviser publishes the official version) | Yes | Yes, no key (last 14 days) |
 | West Virginia | `WV` | Yes, read live; no word search; web copy, not the official version | Yes | Yes, no key (case name or docket) |
 | Wisconsin | `WI` | Yes | Yes | Yes, your free key |
-| Wyoming | `WY` | Yes, read live from title PDFs; no word search; the site says it is not the official record | Yes | Yes, your free key |
+| Wyoming | `WY` | Yes, read live from title PDFs; no word search; the site says it is not the official record | Yes | Yes, no key (Supreme Court only, 2006 on; party names, dockets and citations, not text) |
 <!-- us-states:end -->
 
 ## Coverage
@@ -325,7 +326,7 @@ Each jurisdiction's case-law and legislation sources. `list_jurisdictions` and
 | `bz` | [Belize](https://ykarapazar.github.io/fontes/law/bz/) | Judgments of the Senior Courts of Belize, Belize Judiciary (belizejudiciary.org), CCJ judgment lists and PDFs (ccj.org), Find Case Law, The National Archives | Laws of Belize, Attorney General's Ministry (agm.gov.bz) |
 | `ca` | [Canada (federal)](https://ykarapazar.github.io/fontes/law/ca/) | Supreme Court of Canada | Justice Laws |
 | `ccj` | [Caribbean Court of Justice](https://ykarapazar.github.io/fontes/law/ccj/) | CCJ judgment lists and PDFs (ccj.org) | — |
-| `ch` | [Switzerland (federal)](https://ykarapazar.github.io/fontes/law/ch/) | Federal Supreme Court (bger.ch) | Fedlex (SR) |
+| `ch` | [Switzerland (federal)](https://ykarapazar.github.io/fontes/law/ch/) | Federal Supreme Court (bger.ch); entscheidsuche.ch copy as unofficial fallback | Fedlex (SR) |
 | `ci` | [Côte d'Ivoire](https://ykarapazar.github.io/fontes/law/ci/) | Cour de cassation de Côte d'Ivoire: jurisprudence (eservices / sigcc) | Assemblée nationale de Côte d'Ivoire: lois (assnat.ci) |
 | `cl` | [Chile](https://ykarapazar.github.io/fontes/law/cl/) | — | BCN Ley Chile |
 | `cm` | [Cameroon](https://ykarapazar.github.io/fontes/law/cm/) | Cour suprême du Cameroun (coursupreme.cm) | Présidence de la République du Cameroun (prc.cm), Actes: lois, ordonnances, décrets |
@@ -369,7 +370,7 @@ Each jurisdiction's case-law and legislation sources. `list_jurisdictions` and
 | `in` | [India](https://ykarapazar.github.io/fontes/law/in/) | Indian Supreme Court Judgments (AWS Open Data; Dattam Labs mirror of the Supreme Court's e-SCR) | Lexifina's record (not the official publisher) |
 | `iq` | [Iraq](https://ykarapazar.github.io/fontes/law/iq/) | — | Kurdistan Parliament legislation database (قاعدة التشريعات), legislation.krd (Kurdistan Region of Iraq only) |
 | `is` | [Iceland](https://ykarapazar.github.io/fontes/law/is/) | Ísland.is court rulings | — |
-| `it` | [Italy](https://ykarapazar.github.io/fontes/law/it/) | — | Normattiva |
+| `it` | [Italy](https://ykarapazar.github.io/fontes/law/it/) | Corte costituzionale open data (dati.cortecostituzionale.it): decisions 1956-today | Normattiva |
 | `itlos` | [ITLOS (International Tribunal for the Law of the Sea)](https://ykarapazar.github.io/fontes/law/itlos/) | ITLOS case pages (www.itlos.org) | — |
 | `jm` | [Jamaica](https://ykarapazar.github.io/fontes/law/jm/) | Find Case Law, The National Archives (UK): Judicial Committee of the Privy Council judgments, Supreme Court of Jamaica judgments (supremecourt.gov.jm), Court of Appeal of Jamaica judgments (courtofappeal.gov.jm) | — |
 | `jo` | [Jordan](https://ykarapazar.github.io/fontes/law/jo/) | Constitutional Court of Jordan (المحكمة الدستورية), cco.gov.jo | — |
@@ -390,13 +391,15 @@ Each jurisdiction's case-law and legislation sources. `list_jurisdictions` and
 | `mm` | [Myanmar](https://ykarapazar.github.io/fontes/law/mm/) | Supreme Court of the Union: Rulings and Case Management System (rcms.usc.gov.mm) | Supreme Court of the Union: laws, procedures and amending laws (unionsupremecourt.gov.mm) |
 | `mn` | [Mongolia](https://ykarapazar.github.io/fontes/law/mn/) | shuukh.mn, electronic database of court decisions (Judicial General Council of Mongolia) | — |
 | `mt` | [Malta](https://ykarapazar.github.io/fontes/law/mt/) | — | Legislation Malta (legislation.mt), Office of the State Advocate / Legislation Unit |
-| `mu` | [Mauritius](https://ykarapazar.github.io/fontes/law/mu/) | Find Case Law, The National Archives (UK): Judicial Committee of the Privy Council judgments, Supreme Court of Mauritius website (supremecourt.govmu.org): judgment search (subordinate courts) and legislation library (OFF) | Supreme Court of Mauritius website (supremecourt.govmu.org): judgment search (subordinate courts) and legislation library, Revised Laws of Mauritius, Attorney General's Office (attorneygeneral.govmu.org), National Assembly of Mauritius (mauritiusassembly.govmu.org): Acts as passed (OFF) |
+| `mu` | [Mauritius](https://ykarapazar.github.io/fontes/law/mu/) | Find Case Law, The National Archives (UK): Judicial Committee of the Privy Council judgments, Supreme Court of Mauritius website (supremecourt.govmu.org): judgment search (subordinate courts) and legislation library | Supreme Court of Mauritius website (supremecourt.govmu.org): judgment search (subordinate courts) and legislation library, Revised Laws of Mauritius, Attorney General's Office (attorneygeneral.govmu.org), National Assembly of Mauritius (mauritiusassembly.govmu.org): Acts as passed |
 | `mv` | [Maldives](https://ykarapazar.github.io/fontes/law/mv/) | — | MvLaw (mvlaw.gov.mv), Attorney General's Office legislation database, Government Gazette of the Maldives (gazette.gov.mv), President's Office |
+| `mx` | [Mexico](https://ykarapazar.github.io/fontes/law/mx/) | — | Cámara de Diputados: Leyes Federales Vigentes (diputados.gob.mx/LeyesBiblio) |
 | `mz` | [Mozambique](https://ykarapazar.github.io/fontes/law/mz/) | Tribunal Supremo (ts.gov.mz): judgments tables of the TS and the Tribunais Superiores de Recurso, and its legislation page, Conselho Constitucional (cconstitucional.org.mz): acórdãos and deliberações | Tribunal Supremo (ts.gov.mz): judgments tables of the TS and the Tribunais Superiores de Recurso, and its legislation page |
 | `ng` | [Nigeria](https://ykarapazar.github.io/fontes/law/ng/) | Supreme Court of Nigeria | National Assembly of Nigeria (nass.gov.ng) – Acts as passed, Nigerian Investment Promotion Commission (nipc.gov.ng) – Acts, PLAC Laws of Nigeria (lawsofnigeria.placng.org): unrevised LFN 2004 (unofficial), FAOLEX (FAO) – Constitution of Nigeria 1999, consolidated to 2023 (PLAC print) |
 | `nl` | [Netherlands](https://ykarapazar.github.io/fontes/law/nl/) | rechtspraak.nl | wetten.overheid.nl (BWB) |
 | `no` | [Norway](https://ykarapazar.github.io/fontes/law/no/) | Supreme Court (official summaries only) | — |
 | `np` | [Nepal](https://ykarapazar.github.io/fontes/law/np/) | Nepal Kanoon Patrika (नेपाल कानून पत्रिका), Supreme Court of Nepal | — |
+| `nz` | [New Zealand](https://ykarapazar.github.io/fontes/law/nz/) | — | New Zealand Legislation (Parliamentary Counsel Office) |
 | `pa` | [Panama](https://ykarapazar.github.io/fontes/law/pa/) | Legispan – Asamblea Nacional de Panamá (texts as published in the Gaceta Oficial, including Supreme Court rulings published there) | Legispan – Asamblea Nacional de Panamá (texts as published in the Gaceta Oficial, including Supreme Court rulings published there) |
 | `pe` | [Peru](https://ykarapazar.github.io/fontes/law/pe/) | Tribunal Constitucional – Consulta de causas and published resolutions | El Peruano – Diario Oficial, Búsquedas (Editora Perú): norms as published, Congreso de la República – Constitución Política del Perú, edición oficial (consolidated) |
 | `ph` | [Philippines](https://ykarapazar.github.io/fontes/law/ph/) | The LawPhil Project (lawphil.net), Arellano Law Foundation: non-official (NGO) | The LawPhil Project (lawphil.net), Arellano Law Foundation: non-official (NGO) |
@@ -420,14 +423,17 @@ Each jurisdiction's case-law and legislation sources. `list_jurisdictions` and
 | `tr` | [Türkiye](https://ykarapazar.github.io/fontes/law/tr/) | Bedesten, Constitutional Court | Bedesten (mevzuat) |
 | `tt` | [Trinidad and Tobago](https://ykarapazar.github.io/fontes/law/tt/) | Judiciary of Trinidad and Tobago: Recent Judgments (ttlawcourts.org) and judgment PDFs (webopac.ttlawcourts.org), Find Case Law, The National Archives | Digital Legislative Library, Law Revision Commission (laws.gov.tt) |
 | `tw` | [Taiwan](https://ykarapazar.github.io/fontes/law/tw/) | Judicial Yuan (FJUD) | MOJ law texts by pcode (no search) |
+| `tz` | [Tanzania](https://ykarapazar.github.io/fontes/law/tz/) | — | Parliament of Tanzania: Acts (POLIS, polis.bunge.go.tz) |
 | `untc` | [UN Treaty Collection (multilateral treaties deposited with the UN Secretary-General)](https://ykarapazar.github.io/fontes/law/untc/) | — | United Nations Treaty Collection (treaties.un.org), MTDSG status records and certified true copies |
 | `us` | [United States (federal)](https://ykarapazar.github.io/fontes/law/us/) | govinfo | US Code (uscode.house.gov) |
-| `us-states` | [United States (states)](https://ykarapazar.github.io/fontes/law/us-states/) | CourtListener (Free Law Project, a non-profit): opinions of state supreme and appellate courts, Illinois Courts (illinoiscourts.gov), Supreme and Appellate Court opinions, South Dakota Unified Judicial System: Supreme Court opinions, Washington Courts: Supreme Court and Court of Appeals slip opinions, West Virginia Judiciary: Supreme Court of Appeals and Intermediate Court of Appeals opinions, Virginia Judicial System (vacourts.gov): Supreme Court and Court of Appeals opinions, Montana Supreme Court: published opinions, Maine Judicial Branch: Supreme Judicial Court published opinions, Iowa Judicial Branch: Supreme Court and Court of Appeals opinions, NMOneSource (New Mexico Compilation Commission): Supreme Court and Court of Appeals opinions, Rhode Island Judiciary: Supreme Court opinions, District of Columbia Courts: Court of Appeals opinions, Colorado Judicial Branch: Supreme Court opinions, Connecticut Judicial Branch: Supreme and Appellate Court advance release opinions, Lexifina record of older US state court decisions (Caselaw Access Project scans) | Lexifina global law record (publishers: the state legislatures and code commissions), Online Sunshine, Florida Statutes (The Florida Legislature), Pennsylvania Consolidated Statutes (General Assembly of Pennsylvania, Legislative Data Processing Center), Virginia Law, Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems), Minnesota Statutes (Office of the Revisor of Statutes), Montana Code Annotated, web version (Montana Legislature), West Virginia Code, web copy (West Virginia Legislature), South Dakota Codified Laws, web version (South Dakota Legislature), Code of Maryland (Maryland General Assembly, Department of Legislative Services), Wyoming Statutes, title PDFs (Legislative Service Office), South Carolina Code of Laws (General Assembly, Legislative Services Agency), Utah Code (Utah Legislature, Office of Legislative Research and General Counsel), Delaware Code (Delaware Code Revisors and Division of Legislative Services, delcode.delaware.gov), Iowa Code (Iowa Legislature website), North Dakota Century Code (North Dakota Legislative Branch website), Louisiana Revised Statutes (Louisiana Legislature website, unofficial), Revised Code of Washington, web copy (Washington State Legislature), Hawaii Revised Statutes, web copy (Hawaii State Legislature), Revised Statutes of Missouri (Missouri Revisor of Statutes website, unofficial), Connecticut General Statutes (Connecticut General Assembly website), Maine Revised Statutes, web version (Maine Legislature), Kentucky Revised Statutes (Legislative Research Commission website, unverified as official) |
+| `us-states` | [United States (states)](https://ykarapazar.github.io/fontes/law/us-states/) | CourtListener (Free Law Project, a non-profit): opinions of state supreme and appellate courts, Illinois Courts (illinoiscourts.gov), Supreme and Appellate Court opinions, South Dakota Unified Judicial System: Supreme Court opinions, Washington Courts: Supreme Court and Court of Appeals slip opinions, West Virginia Judiciary: Supreme Court of Appeals and Intermediate Court of Appeals opinions, Virginia Judicial System (vacourts.gov): Supreme Court and Court of Appeals opinions, Montana Supreme Court: published opinions, Maine Judicial Branch: Supreme Judicial Court published opinions, Iowa Judicial Branch: Supreme Court and Court of Appeals opinions, NMOneSource (New Mexico Compilation Commission): Supreme Court and Court of Appeals opinions, Rhode Island Judiciary: Supreme Court opinions, District of Columbia Courts: Court of Appeals opinions, Colorado Judicial Branch: Supreme Court opinions, Connecticut Judicial Branch: Supreme and Appellate Court advance release opinions, Supreme Court of Ohio: Reporter of Decisions, opinions of the Supreme Court and the Courts of Appeals, Wyoming Judicial Branch: Supreme Court opinions, Delaware Judiciary: opinions and orders, Arkansas Judiciary: Supreme Court and Court of Appeals opinions, Lexifina record of older US state court decisions (Caselaw Access Project scans) | Lexifina global law record (publishers: the state legislatures and code commissions), Online Sunshine, Florida Statutes (The Florida Legislature), Pennsylvania Consolidated Statutes (General Assembly of Pennsylvania, Legislative Data Processing Center), Virginia Law, Code of Virginia (Virginia General Assembly, Division of Legislative Automated Systems), Minnesota Statutes (Office of the Revisor of Statutes), Montana Code Annotated, web version (Montana Legislature), West Virginia Code, web copy (West Virginia Legislature), South Dakota Codified Laws, web version (South Dakota Legislature), Code of Maryland (Maryland General Assembly, Department of Legislative Services), Wyoming Statutes, title PDFs (Legislative Service Office), South Carolina Code of Laws (General Assembly, Legislative Services Agency), Utah Code (Utah Legislature, Office of Legislative Research and General Counsel), Delaware Code (Delaware Code Revisors and Division of Legislative Services, delcode.delaware.gov), Iowa Code (Iowa Legislature website), North Dakota Century Code (North Dakota Legislative Branch website), Louisiana Revised Statutes (Louisiana Legislature website, unofficial), Revised Code of Washington, web copy (Washington State Legislature), Hawaii Revised Statutes, web copy (Hawaii State Legislature), Revised Statutes of Missouri (Missouri Revisor of Statutes website, unofficial), Connecticut General Statutes (Connecticut General Assembly website), Maine Revised Statutes, web version (Maine Legislature), Kentucky Revised Statutes (Legislative Research Commission website, unverified as official), Vermont Statutes Online (Vermont General Assembly, Office of Legislative Counsel; unofficial copy), Rhode Island General Laws (General Assembly statutes server), New Jersey Statutes (Office of Legislative Services, statute database), Michigan Compiled Laws (Michigan Legislature website, unofficial), Illinois Compiled Statutes (Illinois General Assembly file repository ftp.ilga.gov, unofficial static copy), Nebraska Revised Statutes (Nebraska Legislature website), Massachusetts General Laws (General Court, malegislature.gov; unofficial version), Oregon Revised Statutes (Oregon Legislature website, unofficial), Idaho Statutes (Idaho Legislature website, unofficial) |
 | `uy` | [Uruguay](https://ykarapazar.github.io/fontes/law/uy/) | BJN (Poder Judicial) | IMPO |
 | `uz` | [Uzbekistan](https://ykarapazar.github.io/fontes/law/uz/) | lex.uz, National Database of Legislation (Ministry of Justice, 'Adolat' National Legal Information Centre) | lex.uz, National Database of Legislation (Ministry of Justice, 'Adolat' National Legal Information Centre) |
 | `vn` | [Vietnam](https://ykarapazar.github.io/fontes/law/vn/) | Tòa án nhân dân tối cao: Trang tin điện tử về án lệ (anle.toaan.gov.vn) | Bộ Tư pháp: Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), Cổng Thông tin điện tử Chính phủ: Hệ thống văn bản (vanban.chinhphu.vn) |
 | `wto` | [WTO dispute settlement (World Trade Organization)](https://ykarapazar.github.io/fontes/law/wto/) | WTO dispute pages and dispute data files (www.wto.org) | — |
 | `xk` | [Kosovo](https://ykarapazar.github.io/fontes/law/xk/) | Gjykata Kushtetuese e Republikës së Kosovës (Constitutional Court), gjk-ks.org | Gazeta Zyrtare e Republikës së Kosovës (Official Gazette, Office of the Prime Minister), gzk.rks-gov.net |
+| `za` | [South Africa](https://ykarapazar.github.io/fontes/law/za/) | — | South African Government (gov.za, Government Communication and Information System), Lexifina global law record (publisher: Government of South Africa (GCIS gov.za; Department of Justice)) |
+| `zm` | [Zambia](https://ykarapazar.github.io/fontes/law/zm/) | — | National Assembly of Zambia: Acts of Parliament (parliament.gov.zm) |
 <!-- coverage:end -->
 
 </details>
@@ -481,13 +487,13 @@ Fontes is a stdio MCP server: an MCP client starts it, you don't run it by hand.
 
 Optional environment variables: `WLM_US_GOVINFO_KEY` (free api.data.gov key for US case-law
 search), `WLM_US_COURTLISTENER_KEY` (your own free CourtListener token: US state court opinions;
-without it, answers come from the courts read live without a key (Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, the District of Columbia, Colorado and Connecticut) and Lexifina's older decisions), `WLM_NZ_OPENLAW_KEY` (your own free key from https://www.openlaw.nz/api-key: New Zealand court
+without it, answers come from the courts read live without a key (Illinois, South Dakota, Washington, West Virginia, Virginia, Montana, Maine, Iowa, New Mexico, Rhode Island, the District of Columbia, Colorado, Connecticut, Ohio, Wyoming and Delaware) and Lexifina's older decisions), `WLM_NZ_OPENLAW_KEY` (your own free key from https://www.openlaw.nz/api-key: New Zealand court
 decisions from OpenLaw NZ, unofficial, non-commercial, the copy ends in January 2024; off without it), `WLM_NZ_LEGISLATION_KEY` (your own free key from the New Zealand Parliamentary Counsel
 Office: New Zealand is read from the official site; without it, from Lexifina's record), `WLM_US_NY_KEY` (your own free key from the NY Senate Open Legislation site: New York statutes are read from the New York Senate's Open Legislation site, the key is sent in the web address; without it, from Lexifina's record), `WLM_FR_PISTE_CLIENT_ID` + `WLM_FR_PISTE_CLIENT_SECRET` (France is off without
 them: free piste.gouv.fr app subscribed to Judilibre and Légifrance, steps in `research/fr.md`),
 `WLM_PERMITTED=<codes>` (turn on sources whose terms need permission, only once you
 have it), `FONTES_NO_UPDATE_CHECK=1`, `WLM_LEXIFINA=0` (turn off Lexifina's record: `get_law_on_date`,
-`get_law_history` and the 91 countries read through it).
+`get_law_history` and the 86 countries read through it).
 
 </details>
 
@@ -551,16 +557,16 @@ The full contract is [docs/ADAPTER_SPEC.md](docs/ADAPTER_SPEC.md); read it with 
    `uv run pytest tests/live/test_conformance.py -k "[<code>]" -s` (with brackets: a plain
    `-k <code>` matches other tests too).
 
-Rules: official or public-body sources only; never scrape what robots.txt or the terms
+Rules: official or public-body sources only; never scrape what a source's written terms
 forbid; identifiers come from the source and are never invented. A source whose terms need
 permission for automated use gets `needs_permission=True` and a `warning`: the server never
 calls it unless the operator lists the code in `WLM_PERMITTED` (e.g. `WLM_PERMITTED=in,de`).
 
-For web pages, robots.txt and the site's terms are respected as before. For an API the publisher documents for public use, its documentation and terms decide, and any stated crawl delay is kept. Undocumented endpoints behind a website do not count as such an API.
+Fontes keeps each source's written terms of use and rate limits, and any crawl delay the source states. For an API the publisher documents for public use, its documentation and terms decide. Undocumented endpoints behind a website do not count as such an API. Fontes does not get around bot checks, CAPTCHAs, firewalls or blocked connections: a source that blocks it is not reached that way.
 
 </details>
 
-## Sources, terms and robots.txt
+## Sources, terms and rate limits
 
 Every request names this project in its User-Agent
 (`Fontes/<version> (+https://github.com/ykarapazar/fontes; fontesmcp@proton.me)`); it never
@@ -568,16 +574,18 @@ poses as a browser. Requests are
 made one at a time when a user asks something, not by crawling. If you self-host, you are
 the operator each source sees, so check the column on the right before you deploy.
 
-For web pages, robots.txt and the site's terms are respected as before. For an API the publisher documents for public use, its documentation and terms decide, and any stated crawl delay is kept. Undocumented endpoints behind a website do not count as such an API.
+Fontes keeps each source's written terms of use and rate limits, and any crawl delay the source states. For an API the publisher documents for public use, its documentation and terms decide. Undocumented endpoints behind a website do not count as such an API. Fontes does not get around bot checks, CAPTCHAs, firewalls or blocked connections: a source that blocks it is not reached that way.
+
+Each source's robots.txt is recorded in the table below for information. Fontes does not treat it as a bar.
 
 Checked 2026-11-05/06.
 
-**If you run one of these sources** and we got something wrong (your terms, your robots.txt,
-your rate limits, or anything else), email fontesmcp@proton.me. We will fix it or switch the
+**If you run one of these sources** and we got something wrong (your terms, your rate limits,
+your robots.txt, or anything else), email fontesmcp@proton.me. We will fix it or switch the
 source off.
 
-"AI use" is whether the source's terms or robots.txt say anything against AI/TDM use
-("not stated" means silent, not permitted). Rate limits marked "documented" come from the
+"AI use" is whether the source's written terms say anything against AI/TDM use
+("not stated" means silent, not permitted; an AI opt-out in robots.txt is noted, not applied). Rate limits marked "documented" come from the
 source; everything else is our own spacing. `list_jurisdictions` returns the same data.
 
 <details>
@@ -632,7 +640,8 @@ source; everything else is our own spacing. `list_jurisdictions` returns the sam
 | ca | Justice Laws Website, Department of Justice Canada (laws-lois.justice.gc.ca) | Open Government Licence – Canada (open.canada.ca XML dataset); also Reproduction of Federal Law Order (not to be presented as official) | Yes | Yes | None | Unknown; 1 s spacing, no 429 seen (2026-11) | No robots.txt. Must not be presented as the official version. |
 | ccj | CCJ judgment lists and PDFs (ccj.org) | © Caribbean Court of Justice; no licence stated (the Terms of Use page is empty, 2026-11-05) | Unknown | Not stated | None | Unknown; 1 s spacing, both lists cached in memory 6 h; no 429 seen in ~20 requests (2026-11) |  |
 | ch | Federal Supreme Court (search.bger.ch) | Unknown: no reuse terms published; the site footer says '© Alle Rechte vorbehalten', but court decisions are not copyright-protected in Switzerland (Art. 5(1)(c) URG, SR 231.1) | Unknown | Not stated | None | Robots.txt Crawl-delay: 2 (read 2026-11-05); using 2 s spacing, no 429 seen in a handful of requests (2026-11) |  |
-| ch | Fedlex (fedlex.data.admin.ch SPARQL + www.fedlex.admin.ch/filestore) | Not copyright-protected (Art. 5 URG); free reuse under Art. 49 PublV (SR 170.512.1): text unchanged, kept apart from comments, with the notice 'Dies ist keine amtliche Veröffentlichung...'; paid redistribution only in value-added form | Yes | Not stated | None | Unknown, nothing documented; 1 s spacing on both hosts, no 429 seen (2026-11). fedlex.data.admin.ch robots.txt disallows /filestore/*, so files are read from www.fedlex.admin.ch/filestore (allowed) | **fedlex.data.admin.ch robots.txt disallows `/filestore/*`**; we fetch the same files from the www host, whose robots.txt allows them (what the Fedlex viewer itself loads). Defensible, not confirmed with Fedlex. |
+| ch | entscheidsuche.ch, Federal Supreme Court decisions (UNOFFICIAL copy; association, open API) | API terms, quoted: "You are free to use the API and the cases in any way you want. However, we ask you to be kind to our server and not to generate too much load. It would like to ask you to mention entscheidsuche.ch as your source and support entscheidsuche.ch with a donation if you use the API commercially - however this is not a legal requirement." | Yes | Not stated | None | Documented only as 'be kind to our server'; 2 s spacing here, one search request plus one cached freshness request per query, no 429 seen in a handful of requests (2026-12) | UNOFFICIAL: an association's copy of the decisions, used only when bger.ch answers a bot check (or with collection=entscheidsuche); every answer says so. |
+| ch | Fedlex (fedlex.data.admin.ch SPARQL + www.fedlex.admin.ch/filestore) | Not copyright-protected (Art. 5 URG); free reuse under Art. 49 PublV (SR 170.512.1): text unchanged, kept apart from comments, with the notice 'Dies ist keine amtliche Veröffentlichung...'; paid redistribution only in value-added form | Yes | Not stated | None | Unknown, nothing documented; 1 s spacing on both hosts, no 429 seen (2026-11). fedlex.data.admin.ch robots.txt disallows /filestore/* (information, not applied); files are read from www.fedlex.admin.ch/filestore | fedlex.data.admin.ch robots.txt disallows `/filestore/*` (information, not applied); the files are read from the www host, which is what the Fedlex viewer itself loads. Not confirmed with Fedlex. |
 | ci | Cour de cassation de Côte d'Ivoire: jurisprudence (eservices / sigcc) (eservices.courdecassation.ci) | No terms published; footer '© Copyright 2026. Tous Droits Réservés' | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~25 requests (2026-11) |  |
 | ci | Assemblée nationale de Côte d'Ivoire: lois (assnat.ci) | No terms published; footer 'Copyright ©2019 assnat.ci - Tous droits réservés' | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~25 requests (2026-11) | Texts as adopted by the Assemblée nationale (not consolidated, mostly 2012-2020); the Journal officiel is the authentic version. |
 | cl | BCN Ley Chile (www.leychile.cl, nuevo.leychile.cl) | Legal texts are excluded from copyright (Ley 17.336 art. 11 b); bcn.cl portal metadata declares CC BY-SA 3.0 CL; no Ley Chile terms page found | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~15 requests (2026-11-05); no robots.txt on leychile.cl / bcn.cl | No robots.txt. No Ley Chile terms page found. |
@@ -657,28 +666,12 @@ source; everything else is our own spacing. `list_jurisdictions` returns the sam
 | de | Gesetze im Internet (Bundesamt für Justiz / BMJV) (www.gesetze-im-internet.de) | No licence stated; statutes are public-domain official works (§ 5 UrhG) | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen (2026-11-05) |  |
 | difc | DIFC Courts judgments (www.difccourts.ae) | © DIFC Courts; Terms of Use allow personal, non-commercial use only; no copying, storing or redistribution without express written permission | **No** | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11) | robots.txt disallows only /menu and /videos. **Off by default — needs WLM_PERMITTED=difc and the operator's permission.** |
 | dk | Retsinformation (Civilstyrelsen) (www.retsinformation.dk) | Civilstyrelsen open-data terms: free, non-exclusive, unlimited right of use (copy, distribute, modify, commercial and non-commercial); laws are not copyrighted (ophavsretsloven § 9). Must not imply endorsement by Civilstyrelsen. ELI XML is the documented channel; search and the HTML fallback use the website's own undocumented JSON | Yes | Yes | None | None documented for www.retsinformation.dk (terms: don't load the interface unreasonably); no 429 in ~25 requests (2026-11); using 1 s spacing | Search uses the website's undocumented JSON. **Case law not covered: Domsdatabasen only allows API access after an approved application**, so it is not used. |
-| do | Tribunal Superior Electoral – visor de sentencias (visorpdf.tse.do) | No open licence stated; Términos de Uso §4 reserves the portal's content to the TSE; robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | **No** | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11-06); no Crawl-delay in robots.txt | Electoral court only (TSE contentious judgments, 2021+); the site reserves its content against AI training (robots.txt ai-train=no, use=reference). |
+| do | Tribunal Superior Electoral – visor de sentencias (visorpdf.tse.do) | No open licence stated; Términos de Uso §4 reserves the portal's content to the TSE; robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11-06); no Crawl-delay in robots.txt | Electoral court only (TSE contentious judgments, 2021+); the site reserves its content against AI training (robots.txt ai-train=no, use=reference). |
 | dz | Journal Officiel de la République Algérienne (JORADP), Secrétariat Général du Gouvernement (www.joradp.dz) | Unknown (no terms of use published on joradp.dz) | Unknown | Not stated | None | Unknown; 1.5 s spacing, no 429 seen in ~30 requests (2026-11) |  |
 | dz | Cour constitutionnelle (and former Conseil constitutionnel) of Algeria (cour-constitutionnelle.dz) | Unknown (no terms of use, legal notice or copyright line on cour-constitutionnelle.dz) | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~15 requests (2026-11) |  |
 | ec | Corte Constitucional del Ecuador – Buscador de Sentencias (public JSON backend) and signed decision PDFs (esacc storage) (buscador.corteconstitucional.gob.ec) | Unknown: no terms-of-use or licence page on buscador/esacc or corteconstitucional.gob.ec (checked 2026-11-06); footer says '© Corte Constitucional del Ecuador \| Todos los derechos reservados'; court decisions are official texts | Unknown | Not stated | None | Unknown; no robots.txt on either host (2026-11-06); 1 s spacing, no 429 seen in ~15 requests (2026-11-06) |  |
 | echr | HUDOC (European Court of Human Rights) (hudoc.echr.coe.int) | © ECHR-CEDH; reproduction allowed free of charge, with acknowledgment, for private use or information/education about the Court's work | **No** | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11) | No robots.txt. A commercial deployment needs the Court's permission. |
 | echr | European Convention on Human Rights and Protocols (official PDF, read it there; not available through this server) (www.echr.coe.int) | Not stated | Unknown | Not stated | None | Unknown |  |
-| ecowas | ECOWAS Community Court of Justice website (courtecowas.org) | © ECOWAS Community Court of Justice; reuse allowed with credit and changes indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | **No** | None | Unknown; 1 s spacing, decision list (21 requests) cached in memory 12 h; no 429 seen in ~110 requests (2026-11-06) | Credit the ECOWAS Court of Justice when reusing; only the Reports of Cases / Official Journal texts are authentic; the site reserves its content against AI training (robots.txt ai-train=no, use=reference). |
-| ecowas | ECOWAS Court Law Reports (CCJELR), English volumes 2004-2017 (courtecowas.org) | © ECOWAS Community Court of Justice; reuse allowed with credit and changes indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | **No** | None | Same host as the decision list (1 s spacing); one 3-7 MB PDF per volume, 2 volumes kept in memory; no 429 seen (2026-11-10) | Credit the ECOWAS Court of Justice when reusing; the site reserves its content against AI training (robots.txt ai-train=no, use=reference). |
-| ee | Riigi Teataja (State Gazette, Ministry of Justice and Digital Affairs) (www.riigiteataja.ee) | Legal acts are not protected by copyright (Copyright Act § 5 p 1); RT publishes all acts as XML open data (RT FAQ '9. Avaandmed'). RT Act § 12(1): texts shown elsewhere must refer to the Riigi Teataja text. | Yes | Not stated | None | Not published (behind Cloudflare); no 429 in ~40 requests (2026-11-05); using 1 s spacing | robots.txt disallows ~5,600 listed acts (we refuse those) and the court-decision routes, so **no case law**. |
-| efta | EFTA Court website (eftacourt.int, api.eftacourt.int) | Unknown (no reuse terms published; the Legal Notice page is empty, footer '© 2026 EFTA Court') | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11) | api.eftacourt.int robots.txt allows all; eftacourt.int has none. |
-| eg | المحكمة الدستورية العليا – Supreme Constitutional Court portal (judgments, full text) (www.sccourt.gov.eg) | None stated: no terms page; footer 'جميع الحقوق محفوظة © 2025 للمحكمة الدستورية العليا' (all rights reserved). Court judgments are excluded from copyright under Egyptian Law 82/2002 art. 141 | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~40 requests (2026-11-06); robots.txt absent (404) |  |
-| es | BOE consolidated law (www.boe.es) | BOE reuse conditions (licencia tipo, Resolución 27-06-2024, under Ley 37/2007): attribution with link to boe.es, consolidated texts must be marked as informative only with their last-update date | Yes | Not stated | None | Unknown: no limit in the API docs (APIconsolidada.pdf) or terms; robots.txt has no Crawl-delay. 1 s spacing, no 429 seen in ~20 requests (2026-11-05). | robots.txt has no Crawl-delay. |
-| es | Constitutional Court HJ (hj.tribunalconstitucional.es) | Unknown: hj.tribunalconstitucional.es shows no aviso legal or reuse terms; the main site's aviso legal sits behind a JavaScript browser check and could not be read (2026-11-05). Court decisions are excluded from copyright (Ley de Propiedad Intelectual art. 13). | Unknown | Not stated | None | Unknown: nothing published; robots.txt is 404 (no rules). 1 s spacing; a search costs 2-3 requests (token, POST, list). No 429 seen (2026-11-05). | robots.txt 404. |
-| et | House of Peoples' Representatives: published laws (Federal Negarit Gazeta PDFs, hopr.gov.et) | Terms of use page is empty; footer '© Copyright House of People's Representatives of Ethiopia, 2026. All rights reserved.' | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~25 requests (2026-11) | Negarit Gazeta issues as originally published (not consolidated); the library is kept by hand and a few entries link to a missing or wrong PDF. |
-| eu | Publications Office CELLAR (EUR-Lex data): SPARQL + REST (publications.europa.eu) | EU legal documents reusable under Commission Decision 2011/833/EU (commercial or non-commercial reuse, acknowledge source, do not distort); EUR-Lex metadata CC0 | Yes (unconfirmed for CJEU material) | Not stated | None | None published (checked 2026-11); 1 s spacing, no 429 seen in ~40 requests (2026-11) | Allowed by robots.txt. Acknowledge the source; do not distort. |
-| fi | Finlex open data (opendata.finlex.fi) | CC BY 4.0 (Finlex FAQ); statutes themselves are public domain (Copyright Act 404/1961 s. 9) | Yes | Not stated | None | Not published: guide says volumes 'may be restricted', answered with 429; no 429 in ~30 requests (2026-11-05); using 1 s spacing |  |
-| fi | Finlex website (www.finlex.fi), KKO/KHO published decisions | Public, 'no restrictions on use' (Finlex FAQ); court decisions are public domain (Copyright Act s. 9); no personal-data misuse | Yes | Not stated | None | Not published; no 429 in ~15 requests (2026-11-05); using 1 s spacing |  |
-| fr | Judilibre (Cour de cassation, via PISTE) (www.courdecassation.fr) | Licence Ouverte / Open Licence 2.0 (Etalab) + Cour de cassation reuse CGU | Yes | Not stated | Free key | Unknown; PISTE per-app quotas (README: 'quotas ... sur le portail PISTE'); 1 s spacing | Pseudonymised decisions: do not try to re-identify people; profiling, comparing or rating judges and court clerks is a criminal offence (COJ art. L111-13). |
-| fr | Légifrance API (DILA, via PISTE) (www.legifrance.gouv.fr) | Licence Ouverte / Open Licence 2.0 (Etalab) | Yes | Not stated | Free key | Unknown; PISTE per-app quotas shown in the app's 'Consulter les quotas' (CGU IV.3); 1 s spacing | Légifrance API data are not legally binding: only the signed PDF Journal officiel is (CGU VI.1). Decisions: profiling, comparing or rating judges is a criminal offence (COJ art. L111-13, CJA art. L10). |
-| gb | Find Case Law, The National Archives (caselaw.nationalarchives.gov.uk) | Open Justice Licence v2.0: free re-use incl. commercial; 'computational analysis' (programmatic bulk searching to identify, extract or enrich records) needs a separate, free licence | Yes | **No** (robots.txt blocks named AI bots: GPTBot, ClaudeBot…) | None | Documented: 1,000 requests / rolling 5 min per IP, HTTP 429 when exceeded (API docs, checked 2026-11) | Our User-Agent is not blocked. **Computational analysis needs the free licence from caselaw@nationalarchives.gov.uk — get it before hosting.** Coverage from 2003. |
-| gb | legislation.gov.uk, The National Archives | Open Government Licence v3.0 | Yes | Yes | None | Documented: 1,500 requests / 5 min per user, requests blocked until the 5-min average drops (fair-use policy, checked 2026-11) | robots.txt: Crawl-delay 5. |
-| ge | Legislative Herald of Georgia (Matsne), Ministry of Justice (matsne.gov.ge) | Unknown: no open licence; site footer says 'All Rights Reserved' | Unknown | Not stated | None | Robots.txt Crawl-delay: 10, so 10 s spacing; no 429 seen in ~20 requests (2026-11) | Supreme Court search (supremecourt.ge) is robots-disallowed and not used. |
-| ge | Courts of Georgia decisions (ecd.court.ge) | Unknown: no terms published | Unknown | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11) | Decisions dated 2018-01 to 2020-04 only. |
-| gr | Areios Pagos case law (www.areiospagos.gr) | Areios Pagos terms: further use allowed on the sole condition that texts are not altered or distorted and that the source and publication date are cited | Yes | Not stated | None | Unknown; 1 s spacing, no 429 seen in ~20 requests (2026-11-05) | Supreme Civil and Criminal Court only. |
-| gr | Government Gazette search (search.et.gr, Εθνικό Τυπογραφείο) | Terms of use: personal, informational, non-commercial use only; no reproduction or copying for non-personal use without permission |
+| ecowas | ECOWAS Community Court of Justice website (courtecowas.org) | © ECOWAS Community Court of Justice; reuse allowed with credit and changes indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | Not stated | None | Unknown; 1 s spacing, decision list (21 requests) cached in memory 12 h; no 429 seen in ~110 requests (2026-11-06) | Credit the ECOWAS Court of Justice when reusing; only the Reports of Cases / Official Journal texts are authentic; the site reserves its content against AI training (robots.txt ai-train=no, use=reference). |
+| ecowas | ECOWAS Court Law Reports (CCJELR), English volumes 2004-2017 (courtecowas.org) | © ECOWAS Community Court of Justice; reuse allowed with credit and changes indicated (Legal Notice); robots.txt Content-Signal search=yes, ai-train=no, use=reference | Unknown | Not stated | None | Same host as the decision list (1 s spacing); one 3-7 MB PDF per volume, 2 volumes kept in memory; no 429 seen (2026-11-10) | Credit the ECOWAS Court of Justice when reusing; the site reserves its content against AI training (robots.txt ai-train=no, use=reference). |
+| ee | Riigi Teataja (State Gazette, Ministry of Justice and Digital Affairs) (www.riigiteataja.ee) | Legal acts are not protected by copyright (Copyright Act § 5 p 1); RT publishes all acts as XML open data (RT FAQ '9. Avaandmed'). RT Act § 12(1): texts shown elsewhere must refer to the Riigi Teataja text. | Yes | Not stated | None | Not published (behind Cloudfla

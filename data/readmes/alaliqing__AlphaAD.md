@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--03-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1389-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--04-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1414-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1389 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1414 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 215 | 2026-11-30 | [View papers](#category-perception-sensor-fusion) |
-| Prediction & World Models | 119 | 2026-11-30 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 88 | 2026-11-27 | [View papers](#category-planning-decision-making) |
-| Control & Vehicle Dynamics | 61 | 2026-11-30 | [View papers](#category-control-vehicle-dynamics) |
+| Perception & Sensor Fusion | 220 | 2026-12-03 | [View papers](#category-perception-sensor-fusion) |
+| Prediction & World Models | 122 | 2026-12-03 | [View papers](#category-prediction-world-models) |
+| Planning & Decision-Making | 90 | 2026-12-03 | [View papers](#category-planning-decision-making) |
+| Control & Vehicle Dynamics | 60 | 2026-12-03 | [View papers](#category-control-vehicle-dynamics) |
 | Mapping & Localization | 45 | 2026-11-14 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 170 | 2026-12-01 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 199 | 2026-12-01 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 151 | 2026-11-29 | [View papers](#category-systems-deployment-connectivity) |
+| End-to-End & VLA | 174 | 2026-12-03 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 204 | 2026-12-03 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 153 | 2026-12-02 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 30 | 2026-12-01 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 311 | 2026-12-01 | [View papers](#category-cross-cutting-other) |
+| Cross-cutting / Other | 316 | 2026-12-03 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -46,24 +46,87 @@ Each paper has one primary topic and may carry several method or resource tags. 
 | Tag | Papers | Filter |
 |:--|--:|:--|
 | Dataset | 100 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 97 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 196 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Benchmark | 100 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Simulation | 201 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
 | Synthetic Data | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 108 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
-| VLA | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 132 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 137 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
-| Imitation Learning | 28 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 96 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
-| Survey | 27 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
-| Explainability | 97 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
+| Cooperative / V2X | 110 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| VLA | 95 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
+| World Model | 136 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 138 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| Imitation Learning | 30 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
+| Hardware / Real-Time | 99 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Survey | 29 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
+| Explainability | 98 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 20 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
 
 ---
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 215 papers
+## Perception & Sensor Fusion · 220 papers
+
+<a id="paper-2612-06035"></a>
+
+### A Hybrid Vision Framework for Autonomous Driving in the FIRA Urban Challenge ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Walter Iran Amador Valenzuela, Bo Zhou, Meng Cheng Lau<br>
+**Published:** 2026-12-03<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.06035) | [PDF](https://arxiv.org/pdf/2612.06035.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Autonomous driving remains a challenging problem in mobile robotics due to the need for reliable perception, decision making, and control under limited computational resources. This paper presents a...
+
+<a id="paper-2612-05452"></a>
+
+### Photo2Pano: Calibration-Free Cross-Modal Camera Orientation and Field-of-View Estimation by Matching Photographs to Synthetic Panoramas ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Martin Kubicka, Martin Cadik, Tomas Polasek<br>
+**Published:** 2026-12-03<br>
+**Research tags:** Dataset · Benchmark<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.05452) | [PDF](https://arxiv.org/pdf/2612.05452.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Many outdoor photos carry a location tag, yet almost none record camera orientation. Naming mountain peaks, anchoring outdoor augmented reality, verifying images, and navigating drones or autonomous...
+
+<a id="paper-2612-03675"></a>
+
+### STAR: Seeing Through Any Rig for Camera-to-LiDAR Rectification ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Zishen Wang, Runyi Huang, Lei He<br>
+**Published:** 2026-12-02<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.03675) | [PDF](https://arxiv.org/pdf/2612.03675.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Camera-to-LiDAR generation enables scalable data synthesis for autonomous driving, but generated surfaces may appear geometrically plausible while lying at incorrect ranges. Existing post-generation...
+
+<a id="paper-2612-03469"></a>
+
+### Efficient Multi-View 3D Perception by Dynamic Layer Selection (DLS3D) ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Danish Nazir, Muhammad Haris Bin Amir, Lucas Görnhardt, Jan Piewek, Thorsten Bagdonat, et al.<br>
+**Published:** 2026-12-02<br>
+**Research tags:** Hardware / Real-Time<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.03469) | [PDF](https://arxiv.org/pdf/2612.03469.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Multi-view three-dimensional (3D) perception plays a central role in robotics and automated driving. In automated driving systems, it includes core 3D tasks such as 3D object detection and...
+
+<a id="paper-2612-02961"></a>
+
+### ExRaGS: Explaining Radar Observations with Gaussian Splatting for Scene Reconstruction and Synthesis ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Shuocheng Yang, Zikun Xu, Jiahao Wang, Jianqiang Wang, Shaobing Xu<br>
+**Published:** 2026-12-01<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.02961) | [PDF](https://arxiv.org/pdf/2612.02961.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** Scene reconstruction and novel view synthesis enable realistic sensor simulation for autonomous driving, where radar is particularly valuable for its robustness in adverse weather. However, building...
+
+<a id="paper-2612-04395"></a>
+
+### A Five-Era Taxonomy and Benchmark Framework for Lane Detection: From Classical Heuristics to Vision Foundation Models in Autonomous Driving ![New](https://img.shields.io/badge/New-red)
+
+**Authors:** Nitin Vishnoi<br>
+**Published:** 2026-11-30<br>
+**Research tags:** Benchmark · Survey · Explainability<br>
+**Links:** [arXiv abstract](https://arxiv.org/abs/2612.04395) | [PDF](https://arxiv.org/pdf/2612.04395.pdf) | [↑ BackToTop](#browse-by-topic)
+
+**Abstract:** This survey paper traces the technological history of lane detection systems over the last quarter century, discussing paradigm shifts from classical computer vision methods to modern foundation...
 
 <a id="paper-2612-00927"></a>
 
@@ -128,7 +191,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-35802"></a>
 
-### A 360 Vision Dataset for Two-Wheeler-Centric Autonomous Driving in Mixed Traffic ![New](https://img.shields.io/badge/New-red)
+### A 360 Vision Dataset for Two-Wheeler-Centric Autonomous Driving in Mixed Traffic ![Recent](https://img.shields.io/badge/Recent-orange)
 
 **Authors:** Aditya Akhouri, Monalisa Ray, Kumar J. Jyothish, Subhankar Mishra<br>
 **Published:** 2026-11-26<br>
@@ -431,7 +494,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-05291"></a>
 
-### Low-Density 3D Point Cloud Classification ![Recent](https://img.shields.io/badge/Recent-orange)
+### Low-Density 3D Point Cloud Classification ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Ahmed Baha Ben Jmaa, Faten Chaieb<br>
 **Published:** 2026-11-03<br>
@@ -441,7 +504,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-04912"></a>
 
-### MiCaDe: Online LiDAR-Camera Miscalibration Change Detection for Autonomous Driving ![Recent](https://img.shields.io/badge/Recent-orange)
+### MiCaDe: Online LiDAR-Camera Miscalibration Change Detection for Autonomous Driving ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Carlo Sgaravatti, Riccardo Pieroni, Matteo Corno, Sergio M. Savaresi, Luca Magri, et al.<br>
 **Published:** 2026-11-03<br>
@@ -1265,7 +1328,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-05397"></a>
 
-### CrossDepth: Geometry-Constrained Attention for Generalizable Multi-View Surround Depth Estimation ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### CrossDepth: Geometry-Constrained Attention for Generalizable Multi-View Surround Depth Estimation
 
 **Authors:** Samer Abualhanud, Max Mehltretter<br>
 **Published:** 2026-09-04<br>
@@ -1275,7 +1338,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2609-04860"></a>
 
-### Mitigating Performance Discrepancy in Cross-Domain 3D Class-Incremental Learning ![Fresh](https://img.shields.io/badge/Fresh-yellow)
+### Mitigating Performance Discrepancy in Cross-Domain 3D Class-Incremental Learning
 
 **Authors:** Jinge Ma, Gautham Vinod, Bruce Coburn, Jui-Feng Chi, Siddeshwar Raghavan, et al.<br>
 **Published:** 2026-09-04<br>
@@ -1579,73 +1642,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 **Published:** 2026-08-04<br>
 **Links:** [arXiv abstract](https://arxiv.org/abs/2608.03490) | [PDF](https://arxiv.org/pdf/2608.03490.pdf) | [↑ BackToTop](#browse-by-topic)
 
-**Abstract:** 3D object detection using light detection and ranging (LiDAR) sensors requires a balance between accuracy and computational efficiency for onboard perception in autonomous driving and robotic...
-
-<a id="paper-2608-02449"></a>
-
-### MoRAL: Sensor-Grounded BEV Reasoning for Compact VLMs toward Edge-Oriented Autonomous Driving
-
-**Authors:** Ambarish Govindarajulu Kaliamurthi, Kaikai Liu<br>
-**Published:** 2026-08-03<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.02449) | [PDF](https://arxiv.org/pdf/2608.02449.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Deploying vision-language models (VLMs) for safety-critical spatial reasoning on resource-constrained autonomous driving platforms requires both compact model size and reliable metric grounding. We...
-
-<a id="paper-2608-01572"></a>
-
-### Enhancing Visual Perception in Foggy Conditions via Multiclass Fog Density Modeling
-
-**Authors:** Mohamad Mofeed Chaar, Galia Weidl<br>
-**Published:** 2026-08-02<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.01572) | [PDF](https://arxiv.org/pdf/2608.01572.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Autonomous driving (AD) systems have advanced rapidly over the past decade; however, robust perception under adverse weather conditions remains a major challenge, particularly in dense fog. In this...
-
-<a id="paper-2608-01535"></a>
-
-### STAR-VLM: Spatiotemporal Grounding Vision-Language Models for Motion and Velocity Estimation via Automotive Radar Supervision
-
-**Authors:** Pou-Chun Kung, Aryaman Rao, Utkrisht Sahai, Hemanth Murali, Yi Liu, et al.<br>
-**Published:** 2026-08-02<br>
-**Research tags:** Synthetic Data<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2608.01535) | [PDF](https://arxiv.org/pdf/2608.01535.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Vision-language models (VLMs) are emerging as a key component of embodied intelligence, with growing applications in auto-labeling and end-to-end autonomous driving. However, existing approaches for...
-
-<a id="paper-2607-29237"></a>
-
-### CorrelationFlow: A Training-Free Geometric Approach for LiDAR Scene Flow Estimation
-
-**Authors:** Minh-Quan Dao, Yancong Lin, Shiming Wang, Julie Stephany Berrio Perez, Holger Caesar<br>
-**Published:** 2026-07-31<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2607.29237) | [PDF](https://arxiv.org/pdf/2607.29237.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** LiDAR scene flow is the task of estimating point-wise motion from sequential point clouds. It is essential for autonomous driving, as it provides critical information about moving objects and their...
-
-<a id="paper-2607-27058"></a>
-
-### Object Detection for Autonomous Driving in Chinese Rural Scenes: An Experimental Study on Real-Synthetic Data Mixing and Model Evaluation
-
-**Authors:** Danning Zhu, Ziyan Lin, Jing Wu<br>
-**Published:** 2026-07-29<br>
-**Research tags:** Synthetic Data<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2607.27058) | [PDF](https://arxiv.org/pdf/2607.27058.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Currently, autonomous driving object detection models face significant data scarcity and generalization challenges when navigating complex Chinese rural traffic scenarios. To address these...
-
-<a id="paper-2607-26165"></a>
-
-### DVPSFormer: Efficient Online Depth-aware Video Panoptic Segmentation for Autonomous Driving
-
-**Authors:** Yung-Hsu Yang, Luigi Piccinelli, Siyuan Li, Mattia Segu, Lei Ke, et al.<br>
-**Published:** 2026-07-28<br>
-**Research tags:** Benchmark<br>
-**Links:** [arXiv abstract](https://arxiv.org/abs/2607.26165) | [PDF](https://arxiv.org/pdf/2607.26165.pdf) | [↑ BackToTop](#browse-by-topic)
-
-**Abstract:** Safe autonomous navigation requires a holistic understanding of dynamic environments, necessitating the simultaneous estimation of metric depth, semantic segmentation, and instance trajectories....
-
-<a id="paper-2607-25612"></a>
-
-### Multi-Sensor Alignment for Weather Simulations
-
-**Authors:** Samsad Alam, Devyani Lambhate, Ad
+**Abstract:** 3D object detection using light detection and ranging (LiDAR) sensors requires a balance between accuracy and computational efficiency for onboard perception in autonomous driving an

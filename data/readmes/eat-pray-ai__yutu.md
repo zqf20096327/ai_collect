@@ -142,8 +142,8 @@ There are two actions available for yutu, one is for general purpose and the oth
 ```shell
 ❯ go install github.com/eat-pray-ai/yutu@latest
 
-# with Agent enabled
-❯ go install -tags agent github.com/eat-pray-ai/yutu@latest
+# with optional OpenAI / Anthropic / Web UI support
+❯ go install -tags openai,anthropic,webui github.com/eat-pray-ai/yutu@latest
 ```
 
 </details>
@@ -204,23 +204,30 @@ Verify the integrity and provenance of `yutu` using its associated cryptographic
 `yutu` provides an Agent mode (Miffy) to automate YouTube workflows. The Agent can retrieve, create, update, and delete YouTube content, with built-in YouTube growth strategy and SEO expertise.
 
 > [!NOTE]
-> Agent mode is gated behind the `agent` build tag. Prebuilt and default builds only include CLI + MCP; to include Agent support, install or build with `-tags agent`:
+> Default builds include Gemini with console and web modes. `openai`, `anthropic`, and `webui` are gated behind optional build tags:
 >
-> `go install -tags agent github.com/eat-pray-ai/yutu@latest` or `go build -tags agent`
+> ```shell
+> ❯ go install -tags openai,anthropic,webui github.com/eat-pray-ai/yutu@latest
+> ❯ go build -tags openai,anthropic,webui
+> ```
 
 ```shell
-# Gemini(compatible) (default)
+# Gemini-compatible (default)
 ❯ yutu agent --provider google --model gemini-4-hydrogen --apiKey "YOUR_KEY"
 ❯ yutu agent --provider google --model gemini-4-carbon --apiKey "YOUR_KEY" --baseUrl "https://custom.endpoint.com"
-# OpenAI(compatible) (OpenAI, DeepSeek, Ollama, vLLM, etc.)
+
+# OpenAI-compatible (requires -tags openai)
 ❯ yutu agent --provider openai --model gpt-6-astra --apiKey "YOUR_KEY"
 ❯ yutu agent --provider openai --model deepseek-flash --apiKey "YOUR_KEY" --baseUrl "https://api.deepseek.com"
-# Anthropic(compatible)
+
+# Anthropic-compatible (requires -tags anthropic)
 ❯ yutu agent --provider anthropic --model claude-fable-5-2 --apiKey "YOUR_KEY"
 ❯ yutu agent --provider anthropic --model claude-opus-5-5 --apiKey "YOUR_KEY" --baseUrl "https://custom.endpoint.com"
-# web mode with sub-launchers
-❯ yutu agent --args "web api a2a webui" --apiKey "YOUR_KEY"
-# show available launcher args
+
+# Web mode with sub-launchers (webui requires -tags webui)
+❯ yutu agent --args "web api a2a" --apiKey "YOUR_KEY"
+
+# Show available launcher args
 ❯ yutu agent --args ""
 ```
 

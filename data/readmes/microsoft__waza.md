@@ -210,7 +210,12 @@ Run `waza update` to download and execute the official OS-specific installer aft
 Product usage telemetry is enabled by default in released Waza builds on
 developer machines and is never collected in CI. It records which commands and
 features are used, command and evaluation outcomes, bucketed durations and task
-counts, and basic version, OS, and architecture information. Events include a
+counts, allowlisted live SDK-observed model names and roles (actor, judge,
+responder, or other), and basic version, OS, and architecture information.
+Custom model identifiers are reduced to `other`; configured models alone do
+not prove usage. Model events require collector schema 1.1 support before they
+can appear in analytics; see the [ingestion handoff](docs/USAGE-TELEMETRY.md#model-usage-and-ingestion).
+Events include a
 random, resettable installation identifier; it is pseudonymous, not anonymous.
 
 Telemetry never includes source code, prompts, model outputs, skill or file
@@ -272,9 +277,16 @@ the absence of transient edits or external side effects.
 
 ### All Commands
 
+For optional containerized execution, see the
+[Harbor integration guide](https://microsoft.github.io/waza/guides/harbor/).
+
 ```bash
 # Build
 make build
+
+# Run through optional Harbor (install: uv tool install harbor; Docker required)
+# Windows/macOS: also pass --verifier-binary <static-Linux-waza-from-this-revision>
+waza run eval.yaml --engine harbor --agent copilot-cli --model gpt-5.3-codex --sandbox docker --n-concurrent 2 -o results.json
 
 # Initialize a project workspace
 waza init [directory]
@@ -341,6 +353,9 @@ waza grade eval.yaml --results results.json
 
 # Export a single-turn eval as a Harbor dataset (static Linux waza verifier)
 waza export harbor eval.yaml --out ./harbor-tasks
+
+# Import Harbor job rewards and supported ATIF evidence
+waza results import harbor jobs/my-job --dataset ./harbor-tasks -o harbor-results.json
 
 # Compare results across models
 waza compare results-gpt4.json results-sonnet.json
@@ -1754,6 +1769,9 @@ waza compare results/native.json results/harbor.json
 
 ### `waza export harbor <eval.yaml>`
 
+See the [Harbor integration guide](https://microsoft.github.io/waza/guides/harbor/)
+for setup, an oracle smoke check, `harbor run --skill`, import, and grader coverage.
+
 Compile single-turn tasks, fixtures and skills into a self-contained Harbor
 dataset. Filesystem graders produce labeled rewards; trajectory-only graders
 are deferred with warnings and preserved in versioned `waza-export.json`
@@ -1864,45 +1882,4 @@ For descriptive `requirements` linked to existing scoped checks, see the
 
 ### `waza session list`
 
-List session event logs in a directory.
-
-| Flag | Description |
-|------|-------------|
-| `--dir <dir>` | Directory to search for session logs (default: `.`) |
-
-```bash
-waza session list
-waza session list --dir ./sessions
-```
-
-### `waza session view <session-file>`
-
-Render a session timeline from an NDJSON event log.
-
-```bash
-waza session view session-2025-06-15.ndjson
-```
-
-## Cloud Storage
-
-Waza can automatically upload evaluation results to Azure Blob Storage for team collaboration and historical tracking.
-
-Waza pins Azure Blob requests to service version `2026-10-06` to avoid the
-[azblob v1.8.1 rollout issue](https://github.com/Azure/azure-sdk-for-go/releases/tag/sdk/storage/azblob/v1.8.1)
-that can cause `400 InvalidHeaderValue` with the SDK's newer default.
-
-### Configuration
-
-Add a `storage:` section to your `.waza.yaml`:
-
-```yaml
-storage:
-  provider: azure-blob
-  accountName: "myteamwaza"
-  containerName: "waza-results"
-  enabled: true
-```
-
-| Field | Description | Required |
-|-------|-------------|----------|
-| `provider` | Cloud provider (`azure-blob` currently supported
+List session 

@@ -1,5 +1,9 @@
 # Micrograd
 
+> [!NOTE]
+> These are older study notes kept here for reference.
+> For current ML tools and open models, see [tokentax](https://github.com/Anri-Lombard/tokentax), [sallm](https://github.com/Anri-Lombard/sallm), and [@Anri-Lombard](https://github.com/Anri-Lombard).
+
 My study notes and code from working through Andrej Karpathy's [micrograd lecture](https://youtu.be/VMj-3S1tku0), the first video in his [Neural Networks: Zero to Hero](https://github.com/karpathy/nn-zero-to-hero) series. Micrograd is a tiny scalar-valued autograd engine with a small neural network library on top. All credit for the library and the lecture notebooks goes to Karpathy's [original micrograd](https://github.com/karpathy/micrograd); what I added here are the notes below, comments in the code, and a gradient check.
 
 ## What's in the repo

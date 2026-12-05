@@ -18,7 +18,7 @@ see what the agent did and where it went wrong.
 ---
 
 An agent traced only by its LLM SDK's auto-instrumentation records each model call as a separate
-trace, with no search results, no question or answer on the root, and no record of which version
+trace, with no tool output, no question or answer on the root, and no record of which version
 ran. Give this skill to your coding agent and it does three things.
 
 1. It audits your tracing. It checks the code against 16 items, such as "every tool call's
@@ -27,9 +27,7 @@ ran. Give this skill to your coding agent and it does three things.
 2. It fixes what the audit finds, one item at a time, without changing what the agent does.
 3. It adds tracing to an agent that has none.
 
-It uses OpenTelemetry, so the traces work in any backend that accepts OTLP: Glassray, Langfuse,
-LangSmith, Braintrust, Arize Phoenix, Jaeger and others. It runs in Claude Code, Cursor and OpenAI
-Codex, and in other agents that read the [Agent Skills](https://agentskills.io) format.
+It uses OpenTelemetry, so the traces work in any backend that accepts OTLP.
 
 ## Before and after
 
@@ -42,10 +40,9 @@ trace.get_tracer_provider().add_span_processor(SimpleSpanProcessor(OTLPSpanExpor
 AnthropicInstrumentor().instrument()
 ```
 
-With that file saved as `agent.py` and asked to "Audit the tracing in agent.py", Claude Code with this skill finds 13 of the 16 items
-missing and 2 partial (one doesn't apply). The animation at the top of this page is that run, with
-the evidence shortened to fit; the [full output](examples/audit-claude-code.md) also lists what to fix
-first and two bugs outside tracing. The rows that matter most, as it wrote them:
+Asked to "Audit the tracing in agent.py" (that file under another name), Claude Code with this
+skill finds 13 of the 16 items missing and 2 partial ([full output](examples/audit-claude-code.md)).
+The table shows four of its rows, the last one shortened.
 
 | # | Item | Status | Evidence | What's wrong |
 | --- | --- | --- | --- | --- |
@@ -54,17 +51,14 @@ first and two bugs outside tracing. The rows that matter most, as it wrote them:
 | 8 | Tool call input and output | missing | `agent.py:26-28`, called at `:42` | Search results are never recorded as a tool span; when an answer is wrong you can't tell a search that missed the rule from an agent that ignored it |
 | 10 | Empty results and failures | missing | `agent.py:28` `.get("results", [])` | A 500, a changed payload shape and a genuine no-hit all become `[]`, with no error status anywhere |
 
-[`examples/after.py`](examples/after.py) is the same agent after Fix mode. The prompt, model and
-tools are unchanged. One user message is now one trace: the question and the reply on the root,
-each model call with its full prompt and tokens, and each search with every result.
+[`examples/after.py`](examples/after.py) is the same agent after the skill fixed its tracing. The
+prompt, model and tools are unchanged. One user message is one trace, with both model calls and
+the search under it.
 
 <img src="docs/before-after.png" alt="Before: two loose traces, one per model call, with no search and no conversation id. After: one trace for the visa question with both model calls and the web search nested under it" width="680">
 
-A hand-checked audit of
-the fixed version has 13 items ok, 2 partial and 1 that doesn't apply
-([full report](examples/audit-after.md)). The two partial items are left on purpose: structuring
-the reply would mean changing the prompt, and the system prompt is still recorded on every model
-call.
+A hand-checked audit of the fixed version has 13 items ok and 2 partial
+([full report](examples/audit-after.md)).
 
 ## The checklist
 
@@ -107,21 +101,14 @@ Agent Skills format requires the folder name to match the `name` in `SKILL.md`, 
 
 ### Claude Code
 
-For every project:
-
 ```bash
 git clone https://github.com/glassray/good-agent-tracing ~/.claude/skills/good-agent-tracing
 ```
 
 For one repository, clone it into `.claude/skills/good-agent-tracing` at the repository root
-instead. Claude Code picks the skill up on its own when a request matches its description, and
-`/good-agent-tracing` runs it directly.
+instead.
 
 ### Cursor
-
-Cursor reads skills from `.cursor/skills/` or `.agents/skills/` in a project, and from
-`~/.cursor/skills/` for every project ([Cursor docs](https://cursor.com/docs/skills)). It also
-reads `.claude/skills/`, so a copy installed for Claude Code works in Cursor without a second copy.
 
 ```bash
 git clone https://github.com/glassray/good-agent-tracing ~/.cursor/skills/good-agent-tracing
@@ -129,22 +116,18 @@ git clone https://github.com/glassray/good-agent-tracing ~/.cursor/skills/good-a
 
 ### OpenAI Codex
 
-Codex reads skills from `.agents/skills/` in the repository and from `~/.agents/skills/` for every
-project ([Codex docs](https://developers.openai.com/codex/skills)).
-
 ```bash
 git clone https://github.com/glassray/good-agent-tracing ~/.agents/skills/good-agent-tracing
 ```
 
 ### Other agents
 
-Any agent that reads `SKILL.md` folders takes the same folder; put it wherever that agent looks for
-skills. For a tool without skill support, add the contents of `SKILL.md` to its instructions file
-and keep `references/` next to it, so the links resolve.
+Any agent that reads `SKILL.md` folders takes the same folder. For a tool without skill support,
+add the contents of `SKILL.md` to its instructions file and keep `references/` next to it.
 
 ## Using it
 
-Ask for one of the three modes, for example:
+Ask in plain words, for example:
 
 - "Audit the tracing in this agent"
 - "Fix the top three items from the audit"

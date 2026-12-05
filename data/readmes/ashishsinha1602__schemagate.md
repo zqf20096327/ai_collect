@@ -1,4 +1,7 @@
+<img src="docs/media/icon.png" alt="schemagate logo" width="72" align="left">
+
 # schemagate — fewer tokens for text-to-SQL, and only the tables the caller may read
+<br clear="left">
 
 [![PyPI](https://img.shields.io/pypi/v/schemagate.svg)](https://pypi.org/project/schemagate/)
 [![Python](https://img.shields.io/pypi/pyversions/schemagate.svg)](https://pypi.org/project/schemagate/)
@@ -20,6 +23,10 @@ Most text-to-SQL prompts carry the whole schema, and on a big database that is m
 > **Don't want to run it yourself?** [schemagate.app](https://schemagate.app) is the hosted version. Connect PostgreSQL, MySQL, SQL Server, Oracle or a spreadsheet, invite your team, and everyone asks questions in plain English, each person seeing only the data they're allowed to. Free 7-day trial, no card needed, or pay once with the [lifetime deal on AppSumo](https://appsumo.com/pl/lGXuEbqqvt/).
 >
 > [![Watch the 77-second demo of the hosted app: ask a database, an Excel file and a web page in plain English, with per-person access](https://raw.githubusercontent.com/ashishsinha1602/schemagate/main/docs/media/demo-video.png)](https://youtu.be/5kq7oHxFLQE)
+
+**In VS Code with GitHub Copilot or Claude Code:** install it from the MCP gallery (`@mcp schemagate`), connect your database, and ask follow-up questions in chat. [Setup guide](docs/vscode-copilot-claude-code.md).
+
+[![Watch the 66-second demo: GitHub Copilot and Claude Code asking a live Oracle database, 9 of 35 tables sent](https://raw.githubusercontent.com/ashishsinha1602/schemagate/main/docs/media/schemagate-vscode-oracle-demo.png)](docs/media/schemagate-vscode-oracle-demo.mp4)
 
 > **Putting an agent on your own warehouse?** We set schemagate up on your database, with your access rules, in two weeks for a fixed price: [schemagate.app/pilot](https://schemagate.app/pilot). Built by XMagnet.
 
@@ -242,6 +249,94 @@ attestations — a signature from GitHub naming the workflow, repository and
 commit that built that exact file. Nothing is uploaded by hand and there is no
 API token to steal. Check one yourself with
 `gh attestation verify <wheel> --repo ashishsinha1602/schemagate`.
+
+## MCP server in one command
+
+For Claude, VS Code / Copilot, Cursor, LangGraph or any MCP client. `schemagate-mcp` brings every database
+driver and the model SDKs with it; you need [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```bash
+uvx schemagate-mcp --url demo                                   # bundled 42-table sample, nothing to set up
+SCHEMAGATE_DATABASE_URL=postgresql://user:pw@host/db \
+SCHEMAGATE_RESTRICT_FROM_GRANTS=1 uvx schemagate-mcp            # your database, scoped by its own GRANTs
+```
+
+**From GitHub's MCP Registry or VS Code:** click Install and fill in the form. No URL to write:
+
+| Prompt | What to type |
+|---|---|
+| Database type | pick from the list: `demo` (a built-in sample, nothing else to fill in), `postgresql`, `mysql`, `mssql`, `oracle`, `sqlite`, `duckdb`, `snowflake`, `databricks`, `bigquery` |
+| Host, Port | the server's name and port; leave the port empty for the usual one |
+| User, Password | a read-only user is best. Type the password as it is: `@`, `/`, `:` need no encoding |
+| Database | the database name. Oracle: service name, or the whole connect string of an Autonomous Database. SQLite / DuckDB: the file path. Databricks: `catalog` or `catalog.schema`. BigQuery: the dataset |
+| Saved Oracle connection | Oracle only: the name of a connection you already saved in Oracle SQL Developer for VS Code or SQLcl. Host, port, service and user come from it; type its password in the password field (the saved one sits in an Oracle wallet that only Oracle's tools open) |
+| Options | only some databases: Databricks `http_path=/sql/1.0/warehouses/<id>`, Snowflake `warehouse=WH&role=R` |
+| Database URL | leave empty, or paste a full SQLAlchemy URL to use instead of the fields |
+| Restrict from grants | `0`. Set `1` to scope every answer by the database's own table and column grants on PostgreSQL, MySQL, Oracle and Databricks, when your client sends each user's identity |
+
+| Database | Host | User / Password | Database | Options |
+|---|---|---|---|---|
+| PostgreSQL, MySQL, SQL Server | `db.example.com` | your login | `sales` | |
+| Oracle | `dbhost` | your login | `FREEPDB1` (service) | |
+| Oracle Autonomous DB | empty | `ADMIN` / your password | `(description=...)` from the console's connection strings | |
+| Databricks | `dbc-xxxx.cloud.databricks.com` | empty / a personal access token | `samples.tpch` | `http_path=/sql/1.0/warehouses/<id>` |
+| Snowflake | `orgname-account` | your login | `DB/SCHEMA` | `warehouse=WH` |
+| BigQuery | your project id | empty (uses `GOOGLE_APPLICATION_CREDENTIALS`) | the dataset | |
+
+The same fields work anywhere as environment variables: `SCHEMAGATE_DB_TYPE`, `SCHEMAGATE_DB_HOST`,
+`SCHEMAGATE_DB_PORT`, `SCHEMAGATE_DB_USER`, `SCHEMAGATE_DB_PASSWORD`, `SCHEMAGATE_DB_NAME`, `SCHEMAGATE_DB_OPTIONS`,
+`SCHEMAGATE_DB_CONNECTION` (saved connections are read from `%APPDATA%\DBTools` or `~/.dbtools`, or
+`SCHEMAGATE_DBTOOLS_HOME`).
+`SCHEMAGATE_DATABASE_URL` wins when both are set. In VS Code the server gallery is under Extensions → `@mcp` →
+Browse, with `chat.mcp.gallery.enabled` on. Python package managers: `pip install schemagate-mcp`, then
+`schemagate-mcp`.
+
+Each app keeps its own MCP list, so install once per app:
+
+| App | Setup |
+|---|---|
+| VS Code (Copilot Chat, any model) | the Install button above, or `.vscode/mcp.json` with `"command": "uvx", "args": ["schemagate-mcp"]` |
+| Claude Code | `claude mcp add schemagate -e SCHEMAGATE_DATABASE_URL=demo -- uvx schemagate-mcp` |
+| Claude Desktop / Cursor | add `{"command": "uvx", "args": ["schemagate-mcp"], "env": {"SCHEMAGATE_DATABASE_URL": "..."}}` under `mcpServers` in the app's MCP settings |
+
+**Which model?** The one you are already chatting with. schemagate calls no model: the client's model calls
+`select_schema`, writes the SQL and calls `run_query`, which the gate checks. Switch models in the client and the
+same tools follow.
+
+If you prefer one URL instead of the fields:
+
+| Database | URL | | Database | URL |
+|---|---|---|---|---|
+| PostgreSQL | `postgresql://` or `postgres://` | | SQLite | `sqlite:///file.db` |
+| MySQL / MariaDB | `mysql://` | | DuckDB | `duckdb:///file.duckdb` |
+| SQL Server | `mssql://` or `sqlserver://` | | Snowflake | `snowflake://` |
+| Oracle | `oracle://` | | Databricks / BigQuery | `databricks://`, `bigquery://` |
+
+Put a password in an environment variable, not on the command line.
+
+**Several databases saved in VS Code?** Ask in chat: "which databases can you connect to?" The model calls
+`list_connections`, which reads the connections saved by the SQL Server, PostgreSQL and SQLTools extensions and by
+SQL Developer / SQLcl, and shows names, types and hosts, never passwords. Say which one, and `connect_database`
+switches to it; if the switch fails, the current database stays. VS Code keeps saved passwords where other
+programs cannot read them, so the first time a connection needs one, run this once in a terminal:
+
+```bash
+uvx schemagate-mcp login "Warehouse PG"     # asks for the password, keeps it in the system keychain
+uvx schemagate-mcp connections              # what schemagate can see
+```
+
+These two tools run only in the local (stdio) install; `SCHEMAGATE_MCP_CONNECT=0` turns them off.
+
+**The 12 tools** (plus the two above). `select_schema` (the tables a question needs, scoped to the caller), `list_objects`,
+`describe_object`, `run_query` (one read-only SELECT, checked by the SQL gate before it runs), `explain_query`,
+`compare_queries`, `optimize_query`, `semantic_query`, `answer` and `deep_answer` (question in, rows out, when the
+server has its own model), `refresh_catalog`, `health`. Each scoping tool takes `principal` and `roles`; a call
+without them is anonymous and sees only what is granted to everyone.
+
+**Optional model for `answer`:** `SCHEMAGATE_MCP_PROVIDER` (`anthropic`, `openai`, `gemini`, `oci`) and
+`SCHEMAGATE_MCP_MODEL`, with the provider's usual key (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, ...). Any
+OpenAI-compatible endpoint works through `OPENAI_BASE_URL`, including a local model. Without one, the client's own
+model writes the SQL from `select_schema` and calls `run_query`, which is what most clients should do.
 
 ## Quick start
 
@@ -1069,7 +1164,7 @@ failed. Point it at a scratch schema.
 | Oracle | certified live on Oracle AI Database 26ai (Autonomous Database), Sep 2026: certify script 10/10, the native `VECTOR(512, FLOAT32)` store conformance suite, and the dialect suite. Also stress-tested against a 127-object, 3-domain schema with ~7M rows |
 | SQL Server | certified live on SQL Server 2022 (16.0.4295.3), 10/10, **in CI on every push** against a service container, plus 13 live dialect tests covering alias types, `hierarchyid`/`sql_variant`, and `max_length` being bytes |
 | MySQL / MariaDB | certified live on MySQL 8.4.11, 10/10, **in CI on every push** against a service container, plus the GRANT reader suite: all three privilege levels, the role graph, and the role-only blind spot MySQL cannot report. MariaDB has not been run |
-| DuckDB | 9/10 locally, Oct 2026, on DuckDB 2.0.0 through `duckdb-engine` 0.17.0 (`pip install duckdb-engine`, URL `duckdb:///path/to/file.duckdb`). Tables, columns, foreign keys, selection and identity scoping pass; primary keys are not reported by the driver. Needs SQLAlchemy 2.0.44 or older: from 2.0.45, `duckdb-engine` cannot reflect columns at all ([duckdb_engine#1379](https://github.com/Mause/duckdb_engine/issues/1379)). Not in CI |
+| DuckDB | 9/10 locally, Oct 2026, on DuckDB 2.0.0 through `duckdb-engine` 0.17.0 (`pip install duckdb-engine`, URL `duckdb:///path/to/file.duckdb`). Tables, columns, foreign keys, selection and identity scoping pass; primary keys are not reported by the driver. On SQLAlchemy 2.0.45 and later `duckdb-engine` cannot reflect columns ([duckdb_engine#1379](https://github.com/Mause/duckdb_engine/issues/1379)); since 1.22.2 schemagate reads them from DuckDB's `information_schema` instead, verified on DuckDB 2.0.1 with SQLAlchemy 2.1.9. Not in CI |
 
 Every row above has a real database behind it. The one thing still worth
 saying plainly: MariaDB is inferred from MySQL rather than run. Point the

@@ -446,6 +446,7 @@ This course dives deep into sequence modeling techniques for Natural Language Pr
 - **[Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 3 - LLM training](https://youtu.be/S3bCDcJhz4s?si=p9qNfNDL1JDFzaTA)** - FREE
 - **[Reinforcement Learning with LLMs](https://www.youtube.com/watch?v=3Vaj0Oka_t4)** - FREE
 - **[Biology of a Large Language Model](https://youtu.be/vRQs7qfIDaU?si=ykPX7eZTW1BFYXI_)** - FREE
+- **[10 Hugging Face Models Worth Knowing in 2026](https://www.kdnuggets.com/10-hugging-face-models-worth-knowing-in-2026?fbclid=IwY2xjawV_xENleHRuA2FlbQIxMQBwZG9mAXNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR-FuEs8WXMZuBqeE5ofehxEn0Ed-CZUjJan_s1mvPFdBcVjygjou4QTdwQrVQ_aem_1oIrypP1gBWNwDehURkGWQ_)** - FREE
 #### Road Map 
 - **[Best LLMs cheatsheet](https://substack.com/@analyticalrohit/note/c-271591664?r=f2squ)** - FREE
 - **[Road map with CHATGPT](https://github.com/dr-mushtaq/natural-language-processing-projects-python/blob/main/%F0%9F%93%9A%20LLM/Road%20Map%20and%20resoruces.md)** - FREE
@@ -460,7 +461,9 @@ This course dives deep into sequence modeling techniques for Natural Language Pr
 - **[LLM Fine-Tuning Cheat Sheet](https://github.com/dr-mushtaq/natural-language-processing-projects-python/blob/main/Understanding%20Large%20Language%20Model/LLM%20Fine-Tuning%20Cheat%20Sheet.md)** - FREE
 - **[LLM Fine-Tuning Cheat Sheet](https://amanxai.com/2026/10/25/llm-fine-tuning-cheat-sheet/?fbclid=IwY2xjawVLzVpleHRuA2FlbQIxMQBwZG9mAWJyaWQRMTRnVVBWVjRnelhwNDQ1b29zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeR-5O-vWIJzK9JOes0Ln_csQ6BHPG2O32Z_-aSikp3J0Oa_NNbHjZkXtIj7U_aem_Uz5CwQHJCft2jo0yAbt4mg)** - FREE
 - **[Small Language Model Engineering Roadmap for 2027](https://amanxai.com/2026/11/02/small-language-model-engineering-roadmap-for-2027/?fbclid=IwY2xjawVVOgJleHRuA2FlbQIxMQBwZG9mAXNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR-zLam67LH9NknQLJrY3NwtYho4JC9CtkthGI0vFTyKjnhx6R9yyh5g7QzD0g_aem_Dn52KWgE2AhePHalys5uaA)** - FREE
-- **[How I'd Learn AI & Machine Learning From Scratch](https://github.com/EgeSoysal/awesome-ml-roadmap)** - FREE
+- **[How I'd Learn AI & Machine Learning From Scratch🌟](https://github.com/EgeSoysal/awesome-ml-roadmap)** - FREE
+- **[10 AI Projects to Stand Out in Research Roles](https://amanxai.com/2026/12/04/10-ai-projects-to-stand-out-in-research-roles/?fbclid=IwY2xjawV_0eVleHRuA2FlbQIxMQBwZG9mAWJyaWQRMVF6dHFHdjBQZWtmSm9KSlFzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfe9vZc2Kj_6qU-s-RrEOrrzIn4mPne7OxrsqSurbqZAsKitSYUP18wpaesLM_aem_3ngtYz-RA7Els2Je2zBnPw)** - FREE
+
 
 #### Code
 - **[Build LLM on Google Colab from scratch](https://github.com/HayatoHongo/EveryonesLLM)** - FREE
@@ -475,6 +478,7 @@ This course dives deep into sequence modeling techniques for Natural Language Pr
 - **[Maxime Labonne: LLM Course](https://github.com/mlabonne/llm-course)**-Free
 - **[Brev Fine-Tuning Notebooks](https://github.com/brevdev/launchables)**-Free
 - **[LLM Fine-Tuning Cheat Sheet](https://amanxai.com/2026/10/25/llm-fine-tuning-cheat-sheet/?fbclid=IwY2xjawVLzVpleHRuA2FlbQIxMQBwZG9mAWJyaWQRMTRnVVBWVjRnelhwNDQ1b29zcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEeR-5O-vWIJzK9JOes0Ln_csQ6BHPG2O32Z_-aSikp3J0Oa_NNbHjZkXtIj7U_aem_Uz5CwQHJCft2jo0yAbt4mg)** - FREE
+- **[zero-to-ai](https://github.com/PavanMudigonda/zero-to-ai/tree/main)** - FREE
 
 #### Github
 - **[llm-course](https://github.com/mlabonne/llm-course/tree/main)** - FREE
@@ -521,6 +525,4 @@ This course dives deep into sequence modeling techniques for Natural Language Pr
  
  | Topic Name/Tutorial | Video | Code |Note|Extra Resources|
  |---|---|---|---|---|
- |**🌐1-BERT (Encoder-only models)**| |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Natural-language-processing/blob/main/Natural_Language_Processing.ipynb)|---|---|
- |✅[1-How to build your own LLM from scratch-Diagram](https://github.com/dr-mushtaq/natural-language-processing-projects-python/blob/main/Understanding%20Large%20Language%20Model/How%20to%20build%20your%20own%20LLM%20from%20scratc.md)| |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg?logo=colab&logoColor=white)](https://github.com/hussain0048/Natural-language-processing/blob/main/Natural_Language_Processing.ipynb)|---|---|
- |**✅-Queries, Keys, and Values**|[1](https://youtu.be/GubJ71dCQBk?si=EC6zvQ_qaClQFGvm) |[![Colab icon](https://img.shields.io/badge/Colab-Open-
+ |**🌐1-BERT (Encoder-only models)**| |[![Colab icon](https://img.shields.io/badge/Colab-Open-blue.svg

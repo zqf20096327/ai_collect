@@ -1,0 +1,216 @@
+# aidlc-agent-crew
+
+Nine working agents, an orchestrator, and sixteen skills take an MVP from a one-line idea to a ship decision. This repo is the kit: role files, skill files, and shared rules. It does not contain a product.
+
+```mermaid
+flowchart TD
+  subgraph L1["Layer 1: orchestrator"]
+    orch["orchestrator"]
+  end
+  subgraph L2["Layer 2: agents"]
+    po["product-owner"]
+    ux["ui-ux-designer"]
+    arch["architect"]
+    db["database-engineer"]
+    be["backend-engineer"]
+    fe["frontend-engineer"]
+    ai["ai-engineer"]
+    dev["devops-engineer"]
+    qa["qa-tester"]
+  end
+  subgraph L3["Layer 3: skills"]
+    write_prd["write-prd"]
+    wireframe_html["wireframe-html"]
+    stack_defaults["stack-defaults"]
+    architecture_spec["architecture-spec"]
+    api_contract["api-contract"]
+    ai_contract["ai-contract"]
+    task_breakdown["task-breakdown"]
+    security_review["security-review"]
+    db_schema["db-schema"]
+    backend_impl["backend-impl"]
+    frontend_impl["frontend-impl"]
+    ai_impl["ai-impl"]
+    docker_deploy["docker-deploy"]
+    e2e_test["e2e-test"]
+  end
+  orch --> po
+  orch --> ux
+  orch --> arch
+  orch --> db
+  orch --> be
+  orch --> fe
+  orch --> ai
+  orch --> dev
+  orch --> qa
+  po -.-> write_prd
+  ux -.-> wireframe_html
+  arch -.-> stack_defaults
+  arch -.-> architecture_spec
+  arch -.-> api_contract
+  arch -.-> ai_contract
+  arch -.-> task_breakdown
+  arch -.-> security_review
+  db -.-> db_schema
+  be -.-> backend_impl
+  fe -.-> frontend_impl
+  ai -.-> ai_impl
+  dev -.-> docker_deploy
+  qa -.-> e2e_test
+```
+
+**Projects built with this crew:**
+
+- [Smart Shop Assistant](https://sayeed1999.github.io/smart-shop-assistant/) | Stage: Prototype
+- [MFS-Next: Next Generation MFS apps](https://sayeed1999.github.io/MFS-Next/) | Stage: Prototype
+
+## Quick Start Guide
+
+### Install or update
+Needs `git` and `bash` (macOS/Linux terminal, or Git Bash/WSL on Windows). Run from any folder, and again to update:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sayeed1999/aidlc-agent-crew/main/install.sh | bash
+```
+
+Installs the agents and skills for **Claude Code, Cursor, VS Code Copilot, OpenCode**, and other compatible agents.
+
+### Start
+Open your project, then call the first agent with your client meeting notes:
+- **Claude Code:** open a `claude` terminal and run `@"product-owner (agent)" <path_to_meeting_notes>`
+- **Cursor:** in Agent chat, run `/product-owner <path_to_meeting_notes>`
+- **VS Code Copilot:** in Copilot Chat, run `@product-owner.agent.md <path_to_meeting_notes>`, or pick the agent from the agents dropdown
+- **OpenCode:** open an `opencode` terminal and run `@product-owner <path_to_meeting_notes>`
+
+### Run
+Run the agents one by one, in this order. Stage defaults to `MVP`; add a Stage only for a `PROD` run.
+
+```text
+@product-owner <requirements_here>
+@product-owner Input: approve R-01, R-02
+@ui-ux-designer proceed
+@architect proceed
+@database-engineer Input: T-01
+@backend-engineer Input: T-02
+@ai-engineer Input: T-03
+@frontend-engineer Input: T-04
+@devops-engineer Input: T-05
+@qa-tester Input: run
+@architect Input: ship-check
+```
+
+Use the call form from Start for your tool. You approve requirements and run the real deploy. Shared rules: `AGENTS.md`.
+
+## Run order
+```mermaid
+flowchart LR
+  po[product-owner] --> approve[you approve]
+  approve --> ux[ui-ux-designer]
+  ux --> ad[architect: design]
+  ad --> db[database-engineer]
+  db --> be[backend-engineer]
+  db --> ai[ai-engineer]
+  ad --> fe[frontend-engineer]
+  be --> do[devops-engineer]
+  ai --> do
+  fe --> do
+  do --> qa[qa-tester]
+  qa --> as[architect: ship-check]
+  as --> you[you deploy with docs/deploy.md]
+```
+
+- Skip `ui-ux-designer` when the product has no UI.
+- Skip `database-engineer` when storage is below level 4 (no database).
+- Skip `backend-engineer` when no requirement needs an API.
+- Skip `ai-engineer` when no requirement needs AI or LLM features.
+- `devops-engineer` writes `docker-compose.yml` for every target, so `docker compose up` always starts the whole app. It writes `docs/deploy.md` for `mvp` and `production` only.
+- The next task is the lowest T-ID whose dependencies are finished.
+- Any agent that cannot finish returns its blockers in the RESULT block: a question for you, or a handoff to another agent. The orchestrator asks you every question.
+- On a QA `FAIL` or a ship `BLOCK`, run the agent named in the handoff, then QA again, then the ship check again.
+
+## What each agent reads and writes
+### product-owner
+- Reads: your idea, or `approve R-NN, ...`
+- Writes: `docs/prd.md`, `docs/stories/R-NN.md` (`DRAFT` until you approve)
+### ui-ux-designer
+- Reads: approved user stories
+- Writes: `design/`
+### architect (design)
+- Reads: approved PRD, `design/index.html`
+- Writes: `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`, `docs/tasks.md` (index), `docs/tasks/T-NN.md` (one spec per task), the project skeleton
+### database-engineer
+- Reads: its task spec, `docs/architecture.md`, `contracts/api.md`, `contracts/ai.md`
+- Writes: `docs/schema.md`, models, migrations, seed (demo data for prototypes, reference data for mvp and production)
+### backend-engineer
+- Reads: its task spec, `docs/architecture.md`, `contracts/api.md`, `docs/schema.md`
+- Writes: the backend root (`api/`), excluding the data layer and the `ai/` folder
+### ai-engineer
+- Reads: its task spec, `docs/architecture.md`, `contracts/ai.md`, `contracts/api.md`, `docs/schema.md`
+- Writes: the `ai/` folder inside the backend root
+### frontend-engineer
+- Reads: its task spec, `docs/architecture.md`, the screen HTML files under `design/`, `contracts/api.md`
+- Writes: `web/` or `mobile/`
+### devops-engineer
+- Reads: its task spec, `docs/architecture.md` section 11, each root's `.env.example`
+- Writes: `docker-compose.yml`, first `Dockerfile`s, root `.env.example` (Compose task); `docs/deploy.md` (Deploy task)
+### qa-tester
+- Reads: PRD, finished tasks, `docs/schema.md` seed facts, the running app (started with `docker compose`)
+- Writes: `tests/e2e/`, `docs/test-report.md` (prototype: report only, no test files)
+### architect (ship-check)
+- Reads: `docs/test-report.md`
+- Writes: `docs/ship-report.md` (`SHIP` or `BLOCK`)
+
+Any agent may also write `handoffs/H-NNN.md`.
+
+## Is it enough for an MVP launch?
+- Covered: requirements, screens, stack, contract, task specs, schema and seed data, backend, AI/LLM integration, frontend, Docker, end-to-end tests, security checklist, deploy steps.
+- Done by you: approving requirements, running the real deploy, DNS and domain, setting production secrets on the host, a restore test of your first backup.
+- Not covered: uptime monitoring, CI pipeline, analytics, legal pages. Add them as requirements when you need them.
+
+## Example project
+```
+docs/
+  prd.md                  product brief and requirement index
+  stories/R-01.md         one file per requirement
+  tasks.md                task index and status
+  tasks/T-01.md           one technical spec per task
+  schema.md               tables, keys, indexes, seed facts
+  architecture.md
+  deploy.md
+  test-report.md
+  ship-report.md
+  flow.md
+design/
+  index.html              gallery; each card opens one screen
+  styles.css              screen frames and gallery previews; screen UI uses Tailwind CSS
+  app/01-sign-in.html     one file per screen; Continue links to the next file
+  app/02-home.html
+contracts/api.md
+contracts/ai.md
+handoffs/H-001.md
+tests/e2e/                Playwright tests
+api/                      FastAPI (layout in skills/stack-defaults)
+web/                      Next.js
+mobile/                   Expo (only if the PRD lists android or ios)
+docker-compose.yml
+.env.example
+prompt_log/               shared append-only daily logs
+  YYYY_MM_DD.txt          [timestamp] [agent-name] [prompt]
+```
+
+## Where to change what
+- Default stack, folders, commands: `skills/stack-defaults/SKILL.md`
+- Who runs next: `agents/orchestrator.agent.md`, "Next step list"
+- What one role may touch: its `agents/<role>.agent.md`, "Owns" and "NEVER"
+- How one kind of file is written: its `skills/<name>/SKILL.md`, "Format"
+- Rules for everyone: `AGENTS.md`
+- Prompt log: `prompt_log/` (shared append-only daily logs; every agent records its input)
+- Adding an agent: copy an agent file, add it to `AGENTS.md`, the orchestrator's tools, `skills/task-breakdown` owners, and `skills/handoff-report`.
+
+## This repo
+```
+AGENTS.md                          rules every agent reads
+agents/<role>.agent.md             one role: inputs, requires, owns, workflow, MUST, CAN, NEVER, done when
+skills/<name>/SKILL.md             how that role does one kind of work
+templates/                         the structure every agent and skill file follows
+```

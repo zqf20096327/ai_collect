@@ -1,8 +1,12 @@
 <div align="center">
 
+<a href="https://clipmint.dev/"><img src="assets/readme/banner.jpg" alt="ClipMint: turn any long video into viral Shorts for free. Free forever, no watermark, open source, runs on your PC. The clipmint.dev home page on a laptop and a phone, showing clips ranked best first with their scores" width="880"></a>
+
 # ✂️ ClipMint
 
 ### Turn any long video into Shorts, Reels and TikToks — on your own PC
+
+**[🌐 clipmint.dev](https://clipmint.dev/)** &nbsp;·&nbsp; **[⬇ Download](https://clipmint.dev/#download)**
 
 A free, open-source AI clip generator for podcasts, interviews, vlogs,
 tutorials, gaming videos and stream VODs. It works out what kind of video it is, finds the moments
@@ -48,16 +52,26 @@ browser rather than in a window of its own.
 [![Released](https://img.shields.io/github/release-date/kleZ799/clipmint?style=flat-square&label=released&color=555)](https://github.com/kleZ799/clipmint/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/kleZ799/clipmint/total?style=flat-square&label=downloads&color=555)](https://github.com/kleZ799/clipmint/releases)
 
-**Built by [Parth Bhadana](https://github.com/kleZ799).** I post builds, streams and
-what's coming next. If ClipMint saved you an evening, follow along:
+<table><tr><td align="center">
 
-[![Subscribe on YouTube](https://img.shields.io/badge/Subscribe-@ParthBhadana799-ff0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@ParthBhadana799?sub_confirmation=1)
-[![Follow on GitHub](https://img.shields.io/github/followers/kleZ799?style=for-the-badge&logo=github&label=Follow&color=24292f)](https://github.com/kleZ799)
-[![Connect on LinkedIn](https://img.shields.io/badge/Connect-LinkedIn-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/parth-bhadana-530014202/)
-[![Star ClipMint](https://img.shields.io/github/stars/kleZ799/clipmint?style=for-the-badge&logo=github&label=Star&color=f5c518)](https://github.com/kleZ799/clipmint)
+<img src="site/avatar.jpg" alt="Parth Bhadana" width="96">
 
-[Website](https://klez799.github.io/clipmint/)
-&nbsp;·&nbsp; [Discord](https://discord.gg/jnMrGbBz3m)
+### Built by [Parth Bhadana](https://github.com/kleZ799)
+
+I post builds, streams and what's coming next. If ClipMint saved you an evening, come say hi.
+Off the keyboard I'm a car guy 🏎️ that side lives on **[@carvibesverse](https://www.instagram.com/carvibesverse/)**.
+
+[![GitHub](https://img.shields.io/github/followers/kleZ799?style=for-the-badge&logo=github&label=GitHub%20%C2%B7%20Follow&color=24292f)](https://github.com/kleZ799)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/parth-bhadana-530014202/)
+[![YouTube](https://img.shields.io/badge/YouTube-@ParthBhadana799-ff0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@ParthBhadana799?sub_confirmation=1)
+[![Discord](https://img.shields.io/badge/Discord-Join_the_server-5865f2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/jnMrGbBz3m)
+[![Instagram](https://img.shields.io/badge/Instagram-@carvibesverse-e1306c?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/carvibesverse/)
+
+</td></tr></table>
+
+[![Star ClipMint](https://img.shields.io/github/stars/kleZ799/clipmint?style=for-the-badge&logo=github&label=Star%20ClipMint&color=f5c518)](https://github.com/kleZ799/clipmint)
+
+[Website](https://clipmint.dev/)
 &nbsp;·&nbsp; [Feedback](#feedback)
 &nbsp;·&nbsp; [Buy me a coffee](https://buymeacoffee.com/parthbhadana)
 
@@ -73,13 +87,31 @@ the architecture, the hard problems, and the numbers.
 
 <!-- GitHub will not play a video committed to the repo inside a README, so the
      poster links to the site, where the same file plays in place. -->
-<a href="https://klez799.github.io/clipmint/#showcase"><img src="assets/showcase/clipmint-showcase-play.jpg" alt="Watch the 58-second tour of ClipMint: a podcast, vlog, tutorial, interview or stream goes in, and ranked Shorts come out, titled and scheduled to YouTube" width="880"></a>
+<a href="https://clipmint.dev/#showcase"><img src="assets/showcase/clipmint-showcase-play.jpg" alt="Watch the 58-second tour of ClipMint: a podcast, vlog, tutorial, interview or stream goes in, and ranked Shorts come out, titled and scheduled to YouTube" width="880"></a>
 
-**[▶ Watch the 58-second tour](https://klez799.github.io/clipmint/#showcase)** · [or the mp4](assets/showcase/clipmint-showcase.mp4)
+**[▶ Watch the 58-second tour](https://clipmint.dev/#showcase)** · [or the mp4](assets/showcase/clipmint-showcase.mp4)
 
 <img src="assets/screenshots/01-create.png" alt="The create screen: a prompt typed like a message, give me 2 funny ones and 2 where I ask chat a question, around 30 sec each, 720p is fine, answered underneath with Got it! Making 4 clips: 2 funny ones and 2 where you ask chat a question, around 30 seconds each in 720p; Stream or gaming chosen, and the live 9:16 preview, with the logo in its corner, listing both groups" width="880">
 
-<img src="assets/screenshots/00-welcome.png" alt="The launch card: what the app is, who made it and the version, links to the channel, repo, Discord and email, and a donate button" width="640">
+### Every feature, playing
+
+<!-- Animated WebP cuts of the same demos the site's hero slider plays. -->
+<table>
+<tr>
+<td align="center"><img src="assets/readme/demo-prompt.webp" alt="Plain-words prompt: give me 2 funny ones and 2 where I ask chat a question, around 30 sec, typed like a message and read back as 4 clips, while the live 9:16 preview stacks the webcam over the gameplay" width="280"><br><b>Ask in plain words</b></td>
+<td align="center"><img src="assets/readme/demo-run.webp" alt="A live run: Fetching, Transcribing, Ranking and Rendering light up in turn while the log scrolls and the finished clips fill in" width="280"><br><b>Watch it run on your PC</b></td>
+<td align="center"><img src="assets/readme/demo-rank.webp" alt="Clips ranked best first, each with a score out of 100 and a breakdown into Hook, Moment, Energy and Pace" width="280"><br><b>Ranked, with the reasons</b></td>
+</tr>
+<tr>
+<td align="center"><img src="assets/readme/demo-captions.webp" alt="Word-by-word captions in four styles, Bold, Punch, Clean and Comic, with the spoken word lit up in colour" width="280"><br><b>Captions that pop</b></td>
+<td align="center"><img src="assets/readme/demo-reframe.webp" alt="A 16:9 stream reframed to 9:16: the webcam box is found and stacked over the action, and dragging the frame re-renders from the source" width="280"><br><b>Reframe anything to 9:16</b></td>
+<td align="center"><img src="assets/readme/demo-schedule.webp" alt="Upload all to YouTube: five Shorts scheduled one a day at 8 PM, filling the week on the channel calendar" width="280"><br><b>A week of Shorts in one click</b></td>
+</tr>
+</table>
+
+<a href="https://clipmint.dev/"><img src="assets/readme/devices.jpg" alt="The clipmint.dev home page on desktop and phone: the rotating headline, the hero slider with its feature chips, and the caption styles demo" width="880"></a>
+
+**[See it all move on clipmint.dev →](https://clipmint.dev/)**
 
 </div>
 
@@ -600,7 +632,7 @@ the app tells you straight away when it does.
 
 [docs/youtube-upload.md](docs/youtube-upload.md) walks through the Google setup
 and the review, and the
-[privacy policy](https://klez799.github.io/clipmint/privacy.html) says what is
+[privacy policy](https://clipmint.dev/privacy.html) says what is
 stored and where: on your PC, and nowhere else.
 
 ### See how your Shorts did, and learn from it
@@ -1616,19 +1648,4 @@ The knobs that change output quality most, in order:
 | `MAX_CLIP_SECONDS` | `shorts_generator/highlights.py` | Hard reject above 90s. The prompt separately targets 18–35s, because the completion bar gets stricter the longer a clip runs |
 | `MODEL_WEIGHT` | `shorts_generator/signals.py` | How much of the rank is the model's opinion versus the measured audio. `0.62` by default — lower it if the ranking keeps picking moments that read well and land flat |
 | `TRIGGER_PHRASES` | `shorts_generator/signals.py` | The reaction phrases that score as a hook, weighted. Add the ones **you** actually say |
-| `SPIKE_RATIO` / `REACTION_LAG` | `shorts_generator/chat.py` | How far over its usual pace chat has to jump to count as a reaction (`2×`), and how long after a moment its reaction is still counted (`12s`) |
-| `MIN_MESSAGES` / `MIN_PER_MINUTE` | `shorts_generator/chat.py` | How busy a chat has to be before it is used at all: `150` messages and `3` a minute. Below that, a burst is three people saying hello at once |
-| `TARGET_BY_KIND` | `shorts_generator/boundaries.py` | Clip length per content type, when the prompt names no length of its own |
-| `REPLAY_SECONDS` / `FLASH_OUT` / `FLASH_IN` | `shorts_generator/hook_open.py` | How long the hook cold open runs (`2.5s`), and the white flash it hands over to the clip through (`0.12s` out, `0.2s` in) |
-| `MAX_CLIPS` / `AUTO_MINUTES_PER_CLIP` | `shorts_generator/layout_spec.py` | The most clips one run may be asked for, `100`, and how many minutes of video make one clip on **Auto**, `4`. The default stays `10` |
-| `PRESETS` | `shorts_generator/captions.py` | The four caption styles: font, size, colours, words per line. Add a fifth by adding an entry and its font to `assets/fonts` |
-| `FONTS` / `HIGHLIGHTS` | `shorts_generator/captions.py` | The fonts any style can be swapped to, and the colour swatches offered. A new font needs its file in `assets/fonts` and its widths measured from a libass render, not from the font file |
-| `_GAP` / `_QUIET_SHARE` | `shorts_generator/autoedit.py` | How long a pause has to be before it is cut (`0.55s`, `0.9s` on a stream), and how quiet it has to be (under `30%` of speech level) |
-| `_PUNCH_ZOOM` | `shorts_generator/autoedit.py` | How far a punch-in zooms, `1.14×` |
-| `EMOJI_WORDS` | `shorts_generator/autoedit.py` | Which words pop which emoji. English only |
-| `SIZE` / `OPACITY` | `shorts_generator/brand.py` | Your logo's size (`16%` of the frame's shorter side) and how solid it is (`0.85`) |
-| `MAX_PER_CLIP` | `shorts_generator/broll.py` | Most B-roll cutaways per clip, `2` |
-| `CONTEXT_SECONDS` | `local/gaming_layout.py` | How far either side of a clip to look when locating your webcam overlay, `240s` by default. Lower it if your layout changes often mid-stream |
-| `DEAD_ZONE` / `EASE_SECONDS` | `local/clipper.py` | Face-follow: how far you can move before the frame follows (`12%` of it), and how gently it eases after you (`0.45s`) |
-| `SWITCH_MARGIN` / `MIN_SHOT_SECONDS` | `local/speaker.py` | Two people in shot: how much more one has to be talking before the frame cuts to them (`1.15×`), and the shortest a shot may be (`2s`). Raise either for fewer cuts |
-| `FRAMES_PER_CLIP` | `shorts_generator/vision.py` | Frames show
+| `SPIKE_RATIO` / `REACTION_LAG` | `shorts_generator/cha

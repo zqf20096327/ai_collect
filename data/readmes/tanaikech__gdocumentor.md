@@ -3,19 +3,19 @@
 
 ![gdocumentor Overview Infographic](images/gdocumentor_infographic.jpg)
 
-[![Version](https://img.shields.io/badge/Version-v1.1.0-10b981.svg)](https://github.com/tanaikech/gdocumentor)
+[![Version](https://img.shields.io/badge/Version-v1.2.0-10b981.svg)](https://github.com/tanaikech/gdocumentor)
 [![Go Version](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go)](https://go.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Google Docs API v1](https://img.shields.io/badge/Google%20Docs%20API-v1-4285F4?logo=googledocs)](https://developers.google.com/workspace/docs/api)
 [![Gemini API](https://img.shields.io/badge/Gemini%20API-3.8--flash%20%7C%204--hydrogen%20%7C%204--carbon%20%7C%204--argon-8E75B2?logo=googlegemini)](https://ai.google.dev/)
 
-**[👤 Individual Setup (`INSTALL_INDIVIDUAL.md`)](INSTALL_INDIVIDUAL.md)** | **[🤖 Multi-Agent & Windows 11 ↔ WSL2 Guide (`INSTALL_AI_AGENTS.md`)](INSTALL_AI_AGENTS.md)** | **[🏫 School & Organization Setup (`INSTALL_ORGANIZATION.md`)](INSTALL_ORGANIZATION.md)** | **[⚡ 21 One-Command Test Cookbook (`TEST_COMMANDS.md`)](TEST_COMMANDS.md)** | **[🧪 End-to-End Verification Guide (`TESTING_GUIDE.md`)](TESTING_GUIDE.md)** | **[🤖 Agent Skill Specification (`skills/documentor-ai/SKILL.md`)](skills/documentor-ai/SKILL.md)** | **[📋 JSON I/O Schema (`skills/documentor-ai/references/json_schema.md`)](skills/documentor-ai/references/json_schema.md)**
+**[👤 Individual Setup (`INSTALL_INDIVIDUAL.md`)](INSTALL_INDIVIDUAL.md)** | **[🤖 Multi-Agent & Windows 11 ↔ WSL2 Guide (`INSTALL_AI_AGENTS.md`)](INSTALL_AI_AGENTS.md)** | **[🏫 School & Organization Setup (`INSTALL_ORGANIZATION.md`)](INSTALL_ORGANIZATION.md)** | **[⚡ 25 One-Command Test Cookbook (`TEST_COMMANDS.md`)](TEST_COMMANDS.md)** | **[🧪 End-to-End Verification Guide (`TESTING_GUIDE.md`)](TESTING_GUIDE.md)** | **[🤖 Agent Skill Specification (`skills/documentor-ai/SKILL.md`)](skills/documentor-ai/SKILL.md)** | **[📋 JSON I/O Schema (`skills/documentor-ai/references/json_schema.md`)](skills/documentor-ai/references/json_schema.md)**
 
-**gdocumentor (`v1.1.0`, `DocuMentor AI`)** is a high-performance Golang CLI tool, **Global Model Context Protocol (MCP) Server (`gdocumentor mcp`)**, and **Google Antigravity Agent Skill / Plugin** that transforms Generative AI from a passive "ghostwriter" into an interactive **Writing & Code Review Coach**—featuring a **Dual AI Execution Architecture**:
+**gdocumentor (`v1.2.0`, `DocuMentor AI`)** is a high-performance Golang CLI tool, **Global Model Context Protocol (MCP) Server (`gdocumentor mcp`)**, and **Google Antigravity Agent Skill / Plugin** that transforms Generative AI from a passive "ghostwriter" into an interactive **Writing & Code Review Coach**—featuring a **Dual AI Execution Architecture**:
 - **Standalone CLI Mode (`gdocumentor`)**: Directly calls the **Gemini API (`GEMINI_API_KEY`)** in-process for fast, self-contained 1-command terminal, batch script, and CI/CD execution—supporting both **Google Docs Native Suggesting Mode (`WriteMode.SUGGEST` & `insertComment`)** (with a Google OAuth2 Access Token) and **Access-Token-Free Local File & Public URL Mode (`--no-auth` / `-o <file>`)**.
 - **MCP Server Mode (`gdocumentor mcp`)**: Leverages the **client-side AI Agent's own LLM (Host AI)**—such as **Google Antigravity (`agy`)**, Claude Desktop, Cursor, or Windsurf—**without requiring `GEMINI_API_KEY` inside `gdocumentor`**, while `gdocumentor` handles all deterministic workspace/dependency/RAG resolution, surrogate-pair-safe UTF-16 coordinate matching, optimistic revision locking & concurrent edit re-anchoring, and Google Docs API `batchUpdate` automation (with optional fallback to internal Gemini API via `useInternalGemini: true`).
 
-Ported from and extending the original Google Apps Script [DocuMentor AI](https://github.com/tanaikech/DocuMentorAI), this Go edition (`v1.1.0`) adds native **Pageless Google Docs** conversion for `.md`/`.txt`/`.pdf`/`.docx` (with parallel Base64 local image embedding), script insertion for source code files, deterministic line and character range scoping (`--target`, `--range`), automatic cross-file dependency resolution (`--auto-deps`), full `sync.WaitGroup` pipeline concurrency, **Zero-Overhead Optimistic Revision Control & Context-Aware UTF-16 Re-Anchoring (`WriteControl.requiredRevisionId`)** for safe real-time collaborative editing, custom AI Coach Persona via RAG rulebooks (`# AIの位置づけ` / `--persona`), **Coach Impact & Decision Record** tracking, a dedicated **Google Docs Coaching Summary Tab (`--summary-tab`)**, direct zero-token Google Docs editing (`edit`), and a triple interface: **Graphical CLI TUI**, **Strict Pure JSON (`--json`)**, and **Global MCP Server (`gdocumentor mcp`)**.
+Ported from and extending the original Google Apps Script [DocuMentor AI](https://github.com/tanaikech/DocuMentorAI), this Go edition (`v1.2.0`) adds native **Pageless Google Docs** conversion for `.md`/`.txt`/`.pdf`/`.docx` (with parallel Base64 local image embedding), script insertion for source code files, deterministic line and character range scoping (`--target`, `--range`), automatic cross-file dependency resolution (`--auto-deps`), full `sync.WaitGroup` pipeline concurrency, **Writing Profile Extraction & Recurrence-Prevention Coaching (`profile` / `advise` / `--profile` / `--learn-from` / MCP `gdocumentor_profile`)**, **Zero-Overhead Optimistic Revision Control & Context-Aware UTF-16 Re-Anchoring (`WriteControl.requiredRevisionId`)** for safe real-time collaborative editing, custom AI Coach Persona via RAG rulebooks (`# AIの位置づけ` / `--persona`), **Coach Impact & Decision Record** tracking, a dedicated **Google Docs Coaching Summary Tab (`--summary-tab`)**, direct zero-token Google Docs editing (`edit`), and a triple interface: **Graphical CLI TUI**, **Strict Pure JSON (`--json`)**, and **Global MCP Server (`gdocumentor mcp`, 7 tools)**.
 
 ---
 
@@ -114,7 +114,7 @@ Reading these articles sparked the idea that programmatic Google Docs suggestion
 8. **Triple Interface: Graphical CLI TUI · Strict `--json` Stream · Global MCP Server (`gdocumentor mcp`)**:
    - **Interactive Graphical CLI TUI**: Renders a colorful terminal header banner with badge pills (`CMD`, `MODEL`, `MODE`, `LANG`), an animated **graphical loading spinner** with a live step progress bar (`▐████░░░░▌ 50%`), animated pulse wave (`▰▰▰▱▱`), and elapsed timer (`[0.8s]`), horizontal Coach Impact gauge bars (`▐████████████░░░░▌`), framed Unicode diff cards (`╭─ #1 ... ╰─`), and a highlighted Pageless Google Docs URL box (or Local Output Report file box).
    - **Strict `--json` (and `--input-json`) Mode**: Completely disables all graphical spinners and ANSI sequences, emitting **only** a single valid JSON object directly to `stdout`.
-   - **Global Model Context Protocol (MCP) Server (`gdocumentor mcp` / `mcp_config.json`)**: Exposes all 6 tools (`gdocumentor_proofread`, `gdocumentor_summary`, `gdocumentor_inspect`, `gdocumentor_draft`, `gdocumentor_edit`, `gdocumentor_manage`) over standard JSON-RPC 2.0 `stdio` so **any Generative AI client** (Google Antigravity, Gemini CLI, Claude Desktop, Cursor, VS Code, Windsurf, etc.) can invoke `gdocumentor` natively using its own **Client Agent AI (Host AI)** without requiring `GEMINI_API_KEY`.
+   - **Global Model Context Protocol (MCP) Server (`gdocumentor mcp` / `mcp_config.json`)**: Exposes all 7 tools (`gdocumentor_proofread`, `gdocumentor_profile`, `gdocumentor_summary`, `gdocumentor_inspect`, `gdocumentor_draft`, `gdocumentor_edit`, `gdocumentor_manage`) over standard JSON-RPC 2.0 `stdio` so **any Generative AI client** (Google Antigravity, Gemini CLI, Claude Desktop, Cursor, VS Code, Windsurf, etc.) can invoke `gdocumentor` natively using its own **Client Agent AI (Host AI)** without requiring `GEMINI_API_KEY`.
 9. **Access-Token-Free Local File & Public URL Mode (`--no-auth` / `--local` & `-o` / `--output <file>`)**:
    - When you do not want to use a Google OAuth2 Access Token (or in air-gapped/CI environments without Google Workspace credentials), pass `--no-auth` (or `--no-access-token` / `--local`) to run `gdocumentor` using **only the Gemini API (`GEMINI_API_KEY` / `--api-key`)**.
    - Fetches and analyzes local files/directories (`.md`, `.txt`, `.html`, `.docx`, source code), `stdin`, public Web article/HTML URLs, and GitHub Blob (`#Lstart-Lend`) / `--repo` URLs—including Markdown tables (`TABLE_1`), local/remote Markdown images (`VISUAL_1`), and local/remote RAG rulebooks (`-r`, including `.pdf` rulebooks via the Gemini File API)—and writes the complete proofreading report (`--mode suggest`), Socratic coaching hints (`--mode hint` / `--hint`), or generated draft (`draft`) directly into a local file (`-o <path>` or auto-named `<stem>_proofread.md` / `<stem>_hint.md` / `gdocumentor_draft.md`).
@@ -125,6 +125,53 @@ Reading these articles sparked the idea that programmatic Google Docs suggestion
    - **Zero-Overhead Optimistic Locking**: Binds all coordinate-dependent `batchUpdate` operations (`WriteMode.SUGGEST`, `--mode hint` `insertComment`, direct `edit` operations, and `--summary-tab`) to Google Docs API v1 `WriteControl.requiredRevisionId`—incurring **zero extra `documents.get` API calls** when no concurrent edit has occurred, while keeping coordinate-free `addCommentReply` requests unbound.
    - **Two-Pass Surrogate-Pair-Safe Re-Anchoring on Concurrent Edits**: If a collaborator modifies the Google Document during LLM inference or between 2-step MCP Host-AI calls (`HTTP 400 FAILED_PRECONDITION` or `revisionId` advance), `gdocumentor` automatically fetches the latest settled document buffer (`SettledUTF16Buffer`, excluding pending `suggestedInsertionIds` and `suggestedDeletionIds`), verifies exact coordinates + cross-line 32-UTF-16-unit context anchors (`CtxBefore` / `CtxAfter`), re-anchors shifted items via length-weighted bigram Dice similarity, re-projects `--range` / `-t` selection scopes (`ScopeBoundaryAnchor`), and re-sorts all surviving edits in strictly descending `StartIndex` order.
    - **Fail-Closed Stale Skipping & Immutable Visual Tracking**: Safely skips sentences already rewritten or deleted by a collaborator (`stale_superseded` / `stale_ambiguous` / `stale_out_of_scope`) without corrupting surrounding UTF-16 offsets or inflating `DecisionRecord.Cumulative.Issued`, tracks figures (`VISUAL_N`) by immutable `inlineObjectId` / `positionedObjectId` (`kix.xxx`) and tables (`TABLE_N`) by structural `TableSignature`, and persists ephemeral 30-minute Stage 1 snapshots (`prepared_snapshots`, `--base-revision-id`) for stateless 2-step MCP / `--prepare-only` continuity.
+12. **🧭 Writing Profile Extraction & Recurrence-Prevention Coaching (`profile` / `advise` / `--profile` / `--learn-from` / MCP `gdocumentor_profile`, `v1.2.0`)**:
+   - **Feature A — 3-Pillar Profile Extraction (`gdocumentor profile` / MCP `gdocumentor_profile`)**: Analyzes pending inline suggestions (Docs API v1), open & resolved comments/replies with `quotedFileContent` (Drive API v3 `comments.list`), sampled historical revision diffs (Drive API v3 `revisions.list` → `exportLinks["text/plain"]`, default `--max-revisions 5`), and local Decision Records across single or multiple Google Docs (with bounded concurrency, HTTP 429/503 exponential backoff, and automatic Map-Reduce for >8 docs or >200 KB) to output a reusable JSON / Markdown **`WritingProfile` v1.0** separating: (1) **Recurrence Prevention Patterns (`RP-01`, ...)**, (2) **Reviewer Criteria (`RC-01`, ...)**, and (3) **Preserved Author Style (`AS-01`, ... — Do Not Overwrite)** plus a **Pre-Submission Self-Check Checklist**.
+   - **Feature B — Profile-Guided Recurrence-Prevention Review (`gdocumentor proofread --profile` / `gdocumentor advise --profile`)**: Loads JSON, Markdown, or piped `CLIOutput` profiles (`--profile -`) and reviews single or multiple target Google Docs (or local files via `--no-auth`)—prioritizing recurrence risks with grounded historical evidence (deterministically validated against loaded pattern IDs to prevent hallucinated citations) while strictly preserving the author's voice.
+   - **Composable Execution**: Run independently (`profile` then `advise --profile`), via Unix pipe (`gdocumentor profile -d d1,d2 --json | gdocumentor proofread --profile - -d target`), natively in 1 step (`gdocumentor proofread --learn-from d1,d2 --save-profile p.json -d target`), or via **0-token Host-AI MCP (`gdocumentor_profile` → `gdocumentor_proofread`)**.
+   - **API Scopes & Limitations**: Uses existing `documents` + `drive` OAuth2 scopes (no new scope URI required). Drive `revisions.list` requires Editor/Owner access and is subject to Google Drive's 10 MB export limit and ~30-day unnamed revision pruning; on HTTP 403 or export limits, `gdocumentor profile` gracefully degrades with a non-fatal warning and continues using Docs API + comments + Decision Records.
+
+### Live Walkthrough: Learning from Past Google Docs (`profile`) & Preventing Recurrence on New Drafts (`advise --profile`)
+
+![gdocumentor v1.2.0 Writing Profile & Recurrence-Prevention Workflow](images/writing_profile_workflow_infographic.jpg)
+
+Below is a concise end-to-end example verified against live Google Docs (read-only on source Doc A; suggestions + Summary Tab applied only to target Doc B):
+
+```mermaid
+flowchart TD
+    subgraph A["Feature A: Read-Only Profile Extraction (gdocumentor profile)"]
+        DA["Past Google Doc(s) (Doc A)\nPending Suggestions + Open/Resolved Comments\n+ Revision Diffs (100% Read-Only / Unmodified)"]
+        DA -->|"Docs API v1 + Drive API v3 (GET only)"| WP["WritingProfile v1.0 (JSON / Markdown)\n1. Recurrence Patterns (RP-01..RP-03)\n2. Reviewer Criteria (RC-01..RC-02)\n3. Preserved Author Style (AS-01: Analogies)\n4. Pre-Submission Self-Check Checklist"]
+    end
+
+    WP -->|"Saved File (--profile)\nUnix Pipe (--profile -)\nor 1-Step (--learn-from)"| B1
+
+    subgraph B["Feature B: Recurrence-Prevention Review (gdocumentor advise --profile)"]
+        DB["New Draft Google Doc (Doc B)\n(New Topic + Repeated Habits + Technical Analogy)"] --> B1["Profile-Guided AI Review\n+ Deterministic Pattern-ID Guard"]
+        B1 --> OUT1["Recurrence Risks Flagged (RP-01..RP-03)\nInline Suggestions + Grounded Doc A Evidence"]
+        B1 --> OUT2["Author Voice Protected (AS-01)\nTechnical Analogy Left Untouched & Praised"]
+        B1 --> OUT3["Summary Tab & Self-Check Checklist\n(🎓 DocuMentor AI Summary)"]
+    end
+```
+
+```bash
+# 1. Extract a reusable 3-pillar WritingProfile (JSON + Markdown) from past Google Doc(s) — 100% read-only on source Docs
+gdocumentor profile -d "<PAST_DOC_A>" --profile-format both -o writing_profile.json -l en
+
+# 2. Apply the extracted profile to a brand-new Google Doc (Doc B) to catch recurring habits & generate a self-check checklist
+gdocumentor advise --profile writing_profile.json -d "<NEW_DOC_B>" --summary-tab -l en
+
+# (Or run in a single pipeline / 1-step command)
+gdocumentor profile -d "<PAST_DOC_A>" --json | gdocumentor proofread --profile - -d "<NEW_DOC_B>" -l en
+gdocumentor proofread --learn-from "<PAST_DOC_A>" --save-profile writing_profile.json -d "<NEW_DOC_B>" -l en
+```
+
+| Target Passage in New Draft (Doc B) | Profile-Guided Result | Matched Pattern | Grounded Historical Evidence (from Doc A) |
+| :--- | :--- | :---: | :--- |
+| Redundant modifier stack (`basically very stable`) | Flagged & tightened (`stable`) | **`RP-02`** (`high`) | Cites previous revision in Doc A (`basically operates very fast` → `operates fast`) |
+| Duplicate synonym (`various diverse workloads`) | Flagged & unified (`diverse workloads`) | **`RP-01`** (`high`) | Cites previous revision in Doc A (`various diverse data` → `diverse data`) |
+| Colloquial phrasing (`kindly helps reduce the load for us`) | Flagged & neutralized (`significantly reduces the load`) | **`RP-03`** (`medium`) | Cites previous revision in Doc A (`kindly prevents collisions for us` → `prevents collisions`) |
+| Intuitive technical analogy (`like an information board right in front of station ticket machines`) | **Preserved untouched** (praised in feedback) | **`AS-01`** (Voice) | Honored `doNotRewriteRule` extracted from Doc A's railway-block analogy |
 
 ---
 
@@ -212,7 +259,7 @@ sequenceDiagram
 
     CLI->>CLI: MatchSuggestionsToBlocksWithBuffer (UTF-16 + 32-Unit Context) & Sort StartIndex DESC
     CLI->>GDocs: POST /v1/documents/{id}:batchUpdate (writeMode: SUGGEST, requiredRevisionId, deleteContentRange + insertText)
-    GDocs-->>CLI: suggestionResponses (createdSuggestionIds; auto re-anchor on 400 FAILED_PRECONDITION)
+    GDocs-->>CLI: suggestionResponses (createdSuggestionIds, auto re-anchor on 400 FAILED_PRECONDITION)
     CLI->>GDocs: POST /v1/documents/{id}:batchUpdate (Coordinate-free addCommentReply with Reason & Learning Point)
 
     opt Has Figure (VISUAL_N) or Table (TABLE_N) Suggestions
@@ -989,75 +1036,4 @@ The 6 exposed MCP tools are:
 - `gdocumentor_inspect`: Inspect paragraph numbers (`#1`, `#2`...), exact UTF-16 ranges (`@start:end`), pending `🤖 AI` / `👤 Human` suggestions, and comments on a Google Doc (`docId`) using zero LLM tokens.
 - `gdocumentor_draft`: Generate a structured initial draft into a new (Pageless) or blank Google Doc (`prompt`, `title`, `generatedDraft`), and/or save directly to a local Markdown file (`outputPath`, `saveLocal: true`, or `noAuth: true`).
 - `gdocumentor_edit`: Directly create or delete a Google Document, insert text/Markdown/images at any location (`start`, `end`, `@<utf16-index>`, paragraph number, or `before`/`after` any text phrase), replace text/ranges/full body/images, or delete arbitrary ranges/text/images in a Google Doc with zero LLM tokens.
-- `gdocumentor_manage`: Create a new blank Google Doc (`createDoc`), accept/reject all suggestions (`acceptAll`, `rejectAll`), delete comments (`deleteComments`), reset Decision Record (`resetRecord`), or permanently delete a Google Doc from Google Drive (`deleteDoc`).
-
-You can test the MCP server directly from your terminal (even with `GEMINI_API_KEY=""` unset!) with the following commands:
-
-```bash
-# 1. Test MCP handshake (`initialize`) and list all 6 registered tools (`tools/list`)
-printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05"}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' \
-  | ./gdocumentor mcp | jq .
-
-# 2. Test Host-AI 1-Step `gdocumentor_proofread` via MCP WITHOUT `GEMINI_API_KEY` or Access Token (`"noAuth": true`, `"aiResult"`)
-printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"gdocumentor_proofread","arguments":{"noAuth":true,"stdinContent":"This is the most biggest improvement.","outputPath":"/tmp/mcp_host_ai_report.md","lang":"ja","aiResult":{"overallFeedback":"簡潔で正確な表現に改善しましょう。","learningSummary":{"revisionsDigest":"二重最上級を解消しました。","weakPointsAndHabits":["二重最上級の使用"],"actionableTips":["最上級にはmostを重ねない"]},"suggestions":[{"id":"s1","originalText":"most biggest","suggestedText":"biggest","category":"Grammar","reason":"biggestは既に最上級です。","learningPoint":"二重最上級を避けましょう。"}]}}}}\n' \
-  | env -u GEMINI_API_KEY ./gdocumentor mcp | jq '.result.structuredContent | {model, localMode, outputFilePath, appliedSuggestionsCount}' \
-  && rm -f /tmp/mcp_host_ai_report.md
-
-# 3. Test Host-AI `gdocumentor_draft` (`generatedDraft`), `gdocumentor_inspect`, and `gdocumentor_manage` (`deleteDoc: true`) via MCP (Zero `GEMINI_API_KEY`)
-DOC_ID=$(printf '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"gdocumentor_draft","arguments":{"title":"MCP Host-AI Draft","generatedDraft":"Go goroutines and channels enable clean, high-concurrency pipelines.","lang":"en","saveLocal":true,"outputPath":"/tmp/mcp_draft.md"}}}\n' \
-  | env -u GEMINI_API_KEY ./gdocumentor mcp | jq -r '.result.structuredContent.documentId')
-echo "Created Pageless Doc via MCP Host-AI (and saved /tmp/mcp_draft.md): $DOC_ID"
-rm -f /tmp/mcp_draft.md
-
-# Inspect the created Google Doc via MCP `gdocumentor_inspect`
-printf '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"gdocumentor_inspect","arguments":{"docId":"'"$DOC_ID"'"}}}\n' \
-  | ./gdocumentor mcp | jq '.result.structuredContent | {documentId, documentTitle, blocks: (.inspectedDoc.editableBlocks | length)}'
-
-# Delete the temporary Google Doc via MCP `gdocumentor_manage` (`deleteDoc: true`)
-printf '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"gdocumentor_manage","arguments":{"docId":"'"$DOC_ID"'","deleteDoc":true}}}\n' \
-  | ./gdocumentor mcp | jq '.result.structuredContent | {success, manageAction, managedCount}'
-```
-
-To register `gdocumentor mcp` in any MCP-compatible AI client (Claude Desktop, Cursor, Gemini CLI, Windsurf, or `~/.gemini/config/mcp_config.json`):
-```json
-{
-  "mcpServers": {
-    "gdocumentor_server": {
-      "command": "/absolute/path/to/gdocumentor",
-      "args": ["mcp"]
-    }
-  }
-}
-```
-*(Tip: If you want the MCP server to run exclusively in Access-Token-Free Local Mode by default, pass `"args": ["mcp", "--no-auth"]` or set `"DOCUMENTOR_NO_AUTH": "1"` in `"env"`.)*
-
-### 17. Local File Output: Both WITHOUT an Access Token (`--no-auth`) and WITH an Access Token (`-o <file>` / `--save-local`)
-- **🔑 Required Credentials:** `GEMINI_API_KEY`: **Required** | Google Docs / Drive OAuth2 Access Token: **Not Required** for Part A (`--no-auth`); **Required** for Part B (Dual Output)
-
-`gdocumentor` supports writing structured Markdown review reports (`Suggest Mode` or `Socratic Hint-Only Mode`) and drafts to local files in **both** operating modes:
-
-- **Without an Access Token (`--no-auth` / `--local`)**: Uses only `GEMINI_API_KEY` (zero Google Docs/Drive API calls) and writes the review report or draft to `-o <file>` (or auto-named `<stem>_proofread.md`, `<stem>_hint.md`, or `gdocumentor_draft.md`).
-- **With a Google OAuth2 Access Token + `-o <file>` (or `--save-local`)**: Simultaneously creates/updates the **Pageless Google Document** with graphical inline suggestions/comments **and** writes a local Markdown report (which includes the clickable Google Document URL in its header) so both you and your AI coding assistant can inspect the local file immediately!
-
-```bash
-export GEMINI_API_KEY="your-gemini-api-key"
-
-# === A. WITHOUT a Google OAuth2 Access Token (--no-auth) ===
-# 1. Proofread the bundled Markdown sample (prose + TABLE_1 + embedded sample_figure.png VISUAL_1) into a local file
-./gdocumentor --no-auth -i sample/sample_article.md -o ./sample_article_proofread.md -l ja
-
-# 2. Generate Socratic coaching hints (--hint) into a local file without rewriting text
-./gdocumentor --no-auth --hint -i sample/sample_article.md -o ./sample_article_hint.md -l ja
-
-# 3. Proofread a public Web URL or HTML page into a local file
-./gdocumentor --no-auth -t "https://go.dev/doc/effective_go:1-80" -o ./effective_go_review.md -l ja
-
-# 4. Proofread a GitHub Blob URL (#L1-L60) or --repo shallow clone into a local file
-./gdocumentor --no-auth -t "https://github.com/tanaikech/DocuMentorAI/blob/main/src/code.js#L1-L60" -o ./code_review.md -l ja
-
-# 5. Generate a new initial draft directly into a local Markdown file
-./gdocumentor draft --no-auth --title "Go Concurrency Guide" -p "Write a 2-paragraph guide on goroutines and channels." -o ./draft.md -l ja
-
-# === B. WITH a Google OAuth2 Access Token + Local File Output (-o <file> or --save-local) ===
-# 6. Dual Output: Create a Pageless Google Doc with inline suggestions AND save the local Markdown report
-./gdocumentor -i sample/sample_article.md -o ./dual_proofre
+- `gdocumentor_manage`: Create a new blank Google Doc (`createDoc`), ac

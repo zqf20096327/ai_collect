@@ -8,11 +8,11 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | --- | --- |
 | Package | `Praxo::Core` |
 | Registry | [CPAN (MetaCPAN index)](https://metacpan.org/dist/Praxo-Core) |
-| Install | `cpanm Praxo::Core@0.8.1` |
-| Source version | `0.9.0` |
-| Published version | `0.8.1` |
-| Publication status | published 0.8.1 on CPAN; source tag perl/v0.9.0 |
-| Canonical source tag | [`perl/v0.9.0`](https://github.com/axisvela/praxo-core/tree/perl/v0.9.0) |
+| Install | `cpanm Praxo::Core@0.10.0` |
+| Source version | `0.10.0` |
+| Published version | `0.10.0` |
+| Publication status | published 0.10.0 on CPAN; source tag perl/v0.10.0 |
+| Canonical source tag | [`perl/v0.10.0`](https://github.com/axisvela/praxo-core/tree/perl/v0.10.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/perl/ |
@@ -34,7 +34,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```bash
-cpanm Praxo::Core@0.8.1
+cpanm Praxo::Core@0.10.0
 ```
 
 ```perl
@@ -79,6 +79,7 @@ Runnable examples live under [`language/perl/examples`](language/perl/examples).
 | [event-sink](language/perl/examples/event-sink) | This example uses Perl Core sink composition to fan out events and filter the tool-only stream. |
 | [hitl](language/perl/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/perl/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/perl/examples/kelivela) | This example uses `Praxo::Adapters::Kelivela` to write and read a UTF-8 file, list entries, execute a command, expose the five `fs.*` tools, and close the sandbox. |
 | [live-model](language/perl/examples/live-model) | This example connects the Perl Core to an OpenAI-compatible endpoint through `Praxo::Adapters::OpenAICompatible` and registers one low-risk `get_time` tool with a small JSON Schema. The policy allows only `model.generate` and the `get_time` `tool.invoke`; the tool scope is `["get_time"]`. |
 | [mcp](language/perl/examples/mcp) | This example uses a caller-owned in-process transport with the Perl MCP client. |
 | [provider-fallback](language/perl/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

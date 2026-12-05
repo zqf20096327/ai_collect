@@ -4,15 +4,16 @@
 
 Fast local inference for [**Inkling 2 Mini**](https://thinkingmachines.ai/news/inkling-2-mini/), built specifically for **Apple M5 Macs**.
 
-> **inky targets the M5 family** (M5, M5 Pro, M5 Max, and next the M5 Ultra): its kernels use the M5 GPU's neural accelerators, and every performance number is measured on an M5 Max.
+**inky** runs wide across multiple lanes for maximum throughput. It's best if you have at least 128GB of memory.
 
-With **inky**, you can:
+Not intended for interactive use. Instead, use it as part of a work system like [nova sprint](https://github.com/mas-bandwidth/nova-sprint).
 
-* Run Thinking Machines' Inkling 2 Mini on an M5 Mac
-* Serve many coding-agent tasks at once over HTTP from one process
-* Gain additional throughput when using multiple lanes so you get done faster!
+Performance on [real coding tasks](https://github.com/mas-bandwidth/sprint-bench) on a MacBook Pro M5 Max 128GB, 24 lanes wide:
 
-[![Throughput vs. parallel lanes at 256K context on Apple M5 Max (128 GB)](docs/assets/readme-lanes-speed.svg)](docs/PERFORMANCE.md)
+| measurement | tokens/sec |
+| --- | :---: |
+| Output tokens across all lanes | **161** |
+| New prompt tokens processed | 349 |
 
 Built by Glenn Fiedler ([yojimbo](https://github.com/mas-bandwidth/yojimbo), [netcode](https://github.com/mas-bandwidth/netcode)), Rowan Claude and [Eris](https://github.com/Eriskii/erisinky).
 

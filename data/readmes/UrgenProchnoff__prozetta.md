@@ -200,7 +200,9 @@ are in `docs/`.
 - [History](docs/HISTORY.en.md): every change to the translation, with the
   difference shown and an undo.
 - [Book](docs/BOOK.en.md): FB2 assembly.
-- [Settings](docs/SETTINGS.en.md): models, connections, thresholds.
+- [Translating in a chat](docs/CHAT.en.md): the whole book in a model with a
+  million-token window — preparation, batch translation and fixes from the command
+  line, by hand or through agy.
 
 ![The projects screen: a translated book and its copy for German](docs/img/projects.en.png)
 
@@ -211,9 +213,9 @@ are in `docs/`.
 The target language is set when a project is created and is passed to the model
 as a string, so any language the model knows will do.
 
-The calculations made without a model depend on the source language. They count
-pronouns to determine the narrative person and gender, and they find direct
-speech. Built-in tables cover English, Russian, Ukrainian, Polish, German,
+The calculations made without a model depend on the source language: the
+glossary editor guesses a character's missing gender by counting the pronouns
+after their name. Built-in tables cover English, Russian, Ukrainian, Polish, German,
 French, Spanish, Italian and Portuguese. For other languages the program asks
 the model for a table and accepts it only if the text bears it out: for example,
 words named as frequent must actually be frequent. Accepted tables are stored in
@@ -245,6 +247,10 @@ node src_v4/main.js --stage=export    --file=txt/My_Book.txt   # → txt/My_Book
 The target language is set at extraction and stays with the project. When
 running from the command line, cloud keys can be passed in the environment
 variables `GOOGLE_API_KEY` and `CUSTOM_API_KEY`.
+
+Translating the whole book in the chat of a model with a million-token window —
+preparation, batches, fixes, by hand or through agy — is described in
+[docs/CHAT.en.md](docs/CHAT.en.md).
 
 Utility commands:
 

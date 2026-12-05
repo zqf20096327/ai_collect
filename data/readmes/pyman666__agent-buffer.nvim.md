@@ -1,0 +1,215 @@
+# agent-buffer.nvim
+
+[中文说明](./README.zh-CN.md)
+
+A lightweight Neovim plugin: **an Agent is just a terminal process running inside a Neovim buffer.**
+
+Not tied to any specific Agent, no chat UI, no Agent manager. Buffers, windows, and tabs are left to
+Neovim's native mechanisms. The plugin only adds a handful of Agent-oriented defaults, lifecycle
+commands, and extension points.
+
+## Requirements
+
+- Neovim **0.11+** (verified on 0.12.6)
+- Zero external dependencies (Neovim built-in API only)
+
+## Installation (lazy.nvim)
+
+```lua
+{
+  "pyman666/agent-buffer.nvim", -- or a local dir
+  config = function()
+    require("agent-buffer").setup({
+      default_profile = "claude", -- optional; auto-picked if omitted (claude first)
+      auto_insert = true,         -- enter Terminal Mode on open (cursor lands in the Agent input)
+      close_on_exit = true,       -- close buffer + window when the Agent exits cleanly (e.g. pi's /q)
+    })
+  end,
+}
+```
+
+**Popular Agent profiles are built in, out of the box** (no hand-writing): `pi`, `claude`, `opencode`, `codex`.
+Commands are adapted per OS (Windows uses the `.cmd` variant to avoid E903; macOS/Linux use the bare command name).
+If `default_profile` is omitted, `claude` is picked automatically (otherwise the first one).
+
+To override or add profiles and enable session resume, pass `profiles` (deep-merged with the built-ins:
+same name overrides, new names are added):
+
+```lua
+require("agent-buffer").setup({
+  profiles = {
+    -- Override the built-in claude to resume the last session (-c is the Agent's own flag)
+    claude = { cmd = { "claude", "-c" } },  -- codex uses { "codex", "resume", "--last" }
+    myagent = { cmd = { "my-agent-cli" } }, -- add a custom Agent
+  },
+  default_profile = "claude",
+})
+```
+
+> The plugin enables `vim.o.autoread` on `setup` (file refresh needs `checktime` to actually reload, see E1).
+>
+> **Cursor**: with `auto_insert = true` the buffer opens straight into Terminal Mode; the terminal cursor is
+> managed by the terminal itself (the TUI Agent places it in its own input box). Navigate the output with
+> native commands in Terminal-Normal mode.
+
+## Quick start
+
+```lua
+-- 1) Install + one line of config (pi/claude/opencode/codex built in, out of the box)
+require("agent-buffer").setup({ default_profile = "claude" })
+```
+
+```vim
+" 2) Open/jump to an Agent (:vertical splits at the side)
+:vertical AgentBuffer claude
+
+" 3) Select a line / visual selection in a normal buffer and send it to the Agent
+:lua require("agent-buffer").send_line()
+:'<,'>lua require("agent-buffer").send_visual()
+```
+
+Or bind keys (recommended):
+
+```lua
+vim.keymap.set("n", "<leader>al", "<Plug>(AgentBufferSendLine)", { remap = true })
+vim.keymap.set("x", "<leader>av", "<Plug>(AgentBufferSendVisual)", { remap = true })
+vim.keymap.set("n", "<leader>ao", "<Plug>(AgentBufferOpen)", { remap = true })
+vim.keymap.set("t", "<Esc><Esc>", "<Plug>(AgentBufferTermNormal)", { remap = true }) -- optional: leave Terminal Mode
+```
+
+An Agent is just a normal Terminal Buffer: `<C-\><C-n>` returns to Normal; `:hide`/`:split`/`:tab`/`:bdelete`
+behave natively.
+
+> **Leaving the Agent input box (mouse-free)**: after opening an Agent the cursor sits in its input box
+> (Terminal Mode). By default (`map_esc = true`) `<Esc>` is mapped to `<C-\><C-n>` **on the Agent buffer** —
+> press `<Esc>` to return to Normal, herdr-style. The mapping is **buffer-local**, affecting only Agent
+> buffers, not other terminals. Trade-off: the Agent no longer receives a bare `<Esc>` (chat inputs rarely
+> need it). Set `map_esc = false` to restore native behavior, then use `<C-\><C-n>` to exit or map any key
+> to `<Plug>(AgentBufferTermNormal)`. Afterwards move between windows with `<C-w>h/j/k/l` or `<C-w>w`;
+> press `i`/`a` in the Agent window to re-enter its input box.
+
+## Commands
+
+| Command | Behavior |
+|---|---|
+| `:AgentBuffer [profile]` | Jump to the most recent live buffer for that profile; create one if none. Supports `:vertical`/`:tab` modifiers |
+| `:AgentBufferNew [profile]` | Always create a new Agent buffer |
+| `:AgentBufferRestart` | Start a new process with the current buffer's profile (new buffer, old one kept) |
+| `:AgentBufferKill` | Terminate the current buffer's process |
+
+`<C-\><C-n>` leaves Terminal Mode (native). Hiding/closing a window **does not** stop the process
+(`bufhidden=hide`). Deleting a **running** Agent buffer makes Neovim raise E89; an explicit `:bdelete!`
+actually terminates it.
+
+## Lua API
+
+```lua
+local ab = require("agent-buffer")
+ab.open("pi")            -- open/jump (reuses a live buffer); accepts { smods = { vertical = true } }
+ab.new("pi")             -- always create new
+ab.restart()             -- restart the current Agent buffer (new buffer, old kept)
+ab.kill()                -- terminate the current Agent buffer's process
+ab.send(text, { bufnr }) -- send text to an Agent buffer (multi-line uses bracketed paste)
+ab.send_line()           -- send the current line to the target Agent buffer
+ab.send_visual()         -- send the Visual selection to the target Agent buffer
+ab.open_current_file()   -- open an Agent in a vertical split and send the current file path as context
+```
+
+## `<Plug>` mappings (bind your own keys; the plugin ships no keymaps)
+
+```lua
+vim.keymap.set("n", "<leader>al", "<Plug>(AgentBufferSendLine)", { remap = true })
+vim.keymap.set("x", "<leader>av", "<Plug>(AgentBufferSendVisual)", { remap = true })
+vim.keymap.set("n", "<leader>ao", "<Plug>(AgentBufferOpen)", { remap = true })
+vim.keymap.set("t", "<Esc><Esc>", "<Plug>(AgentBufferTermNormal)", { remap = true }) -- optional: leave Terminal Mode
+```
+
+### Multi-Agent binding example
+
+With several Agent profiles, a two-level "action + agent" scheme is the least effort:
+`<leader>a` + action + agent. Actions `v`/`s`/`t`/`f` = vertical split / horizontal split / new tab / current
+file; agents `p`/`c`/`o`/`x` = pi / claude / opencode / codex. Every combo completes to 3 keys with no bare
+2-key prefix, so there is no multi-key timeout delay.
+
+```lua
+local agents = {
+  p = { profile = "pi",       name = "pi" },
+  c = { profile = "claude",   name = "claude" },
+  o = { profile = "opencode", name = "opencode" },
+  x = { profile = "codex",    name = "codex" },
+}
+local actions = {
+  v = { desc = "vertical split", open = function(prof) vim.cmd("vertical AgentBuffer " .. prof) end },
+  s = { desc = "horizontal split", open = function(prof) vim.cmd("horizontal AgentBuffer " .. prof) end },
+  t = { desc = "new tab", open = function(prof) vim.cmd("tab AgentBuffer " .. prof) end },
+  f = { desc = "current file", open = function(prof)
+    require("agent-buffer").open_current_file({ profile = prof })
+  end },
+}
+for akey, action in pairs(actions) do
+  for gkey, agent in pairs(agents) do
+    vim.keymap.set("n", "<leader>a" .. akey .. gkey, function()
+      action.open(agent.profile)
+    end, { desc = agent.name })
+  end
+end
+
+-- Optional: register group names with which-key (otherwise the action level shows "+4 keymap")
+local wk_ok, wk = pcall(require, "which-key")
+if wk_ok then
+  local spec = { { "<leader>a", group = "agent" } }
+  for akey, action in pairs(actions) do
+    table.insert(spec, { "<leader>a" .. akey, group = action.desc })
+  end
+  wk.add(spec)
+end
+
+-- Send-type actions use <Plug> (agent-agnostic; goes to the current/most recent running Agent)
+vim.keymap.set("x", "<leader>aa", "<Plug>(AgentBufferSendVisual)", { remap = true })
+```
+
+## Buffer metadata and events
+
+Every Agent buffer exposes `vim.b.agent_buffer`:
+
+```lua
+vim.b.agent_buffer = {
+  profile = "pi",
+  job_id = 3,
+  status = "running", -- "running" | "exited"
+  exit_code = nil,    -- set on exit
+  cwd = "/path/to/project",
+}
+```
+
+And fires `User AgentBufferOpen` / `User AgentBufferExit` autocommand events (details in `event.data`).
+statusline, bufferline, and similar plugins can integrate based on these.
+
+## File change detection
+
+- When an Agent edits files on disk, `autoread` + `checktime` refresh **loaded, `buftype==""`, unmodified** buffers.
+- Triggers: Agent terminal output (`on_lines`, debounced) and `WinEnter`/`BufEnter`/`FocusGained`/`TermLeave`.
+- Never force-reloads; **modified buffers are not overwritten** (native Neovim behavior).
+- No filesystem polling, no watchers.
+
+**Known limitations** (experiments E1/E2): a write landing inside a single `checktime` race window may be
+missed once but converges on a later `checktime`; if the Agent writes and then goes **silent** with no other
+event, the refresh waits for the next `checktime`.
+
+## Experiments
+
+`experiments/` holds the E1–E6 scripts and findings (E1 file refresh, E2 trigger strategy, E3 restart,
+E4 delete lifecycle, E5 multi-line send, E6 resize).
+
+## Testing
+
+```sh
+nvim --headless -u NONE -l tests/phase1_smoke.lua   # core start/exit/file refresh
+nvim --headless -u NONE -l tests/phase2_lifecycle.lua # multi-instance/restart/kill/delete cleanup
+nvim --headless -u NONE -l tests/phase4_send.lua    # send API contract
+nvim --headless -u NONE -l tests/pi_smoke.lua       # real pi start + output
+```
+
+## License
+
+[MIT](./LICENSE)

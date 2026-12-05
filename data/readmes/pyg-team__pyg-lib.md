@@ -13,8 +13,9 @@
 
 We provide pre-built Python wheels for all major OS/PyTorch/CUDA
 combinations, see [here](https://data.pyg.org/whl). Each wheel uses CPython's
-stable ABI and supports CPython 3.11 through 3.14. CI checks every repaired
-wheel with `abi3audit --strict` and tests it on each supported CPython version.
+stable ABI and supports CPython 3.11 through 3.15. On macOS and Windows,
+CPython 3.15 requires PyTorch 2.14 or newer. CI checks every repaired wheel
+with `abi3audit --strict` and tests it on each supported CPython version.
 
 To install the wheels, simply run
 
@@ -24,16 +25,16 @@ pip install pyg-lib -f https://data.pyg.org/whl/torch-${TORCH}+${CUDA}.html
 
 where
 
-- `${TORCH}` should be replaced by either `2.12.0`, `2.13.0`, `2.14.0`, or `2.15.0`
-- `${CUDA}` should be replaced by either `cpu`, `cu130`, or `cu132`
+- `${TORCH}` should be replaced by either `2.13.0`, `2.14.0`, or `2.15.0`
+- `${CUDA}` should be replaced by either `cpu`, `cu130`, `cu132`, or `cu134`
 
 The following combinations are supported:
 
-| PyTorch 2.15 | `cpu` | `cu132` |
-| ------------ | ----- | ------- |
-| **Linux**    | ✅    | ✅      |
-| **Windows**  | ✅    | ✅      |
-| **macOS**    | ✅    |         |
+| PyTorch 2.15 | `cpu` | `cu132` | `cu134` |
+| ------------ | ----- | ------- | ------- |
+| **Linux**    | ✅    | ✅      | ✅      |
+| **Windows**  | ✅    | ✅      | ✅      |
+| **macOS**    | ✅    |         |         |
 
 | PyTorch 2.14 | `cpu` | `cu130` | `cu132` |
 | ------------ | ----- | ------- | ------- |
@@ -47,15 +48,9 @@ The following combinations are supported:
 | **Windows**  | ✅    | ✅      | ✅      |
 | **macOS**    | ✅    |         |         |
 
-| PyTorch 2.12 | `cpu` | `cu130` | `cu132` |
-| ------------ | ----- | ------- | ------- |
-| **Linux**    | ✅    | ✅      | ✅      |
-| **Windows**  | ✅    | ✅      | ✅      |
-| **macOS**    | ✅    |         |         |
-
 ### From nightly
 
-Nightly wheels are provided for Linux and support CPython 3.11 through 3.14:
+Nightly wheels are provided for Linux and support CPython 3.11 through 3.15:
 
 ```
 pip install pyg-lib -f https://data.pyg.org/whl/nightly/torch-${TORCH}+${CUDA}.html

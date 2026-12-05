@@ -1,36 +1,36 @@
-# Enterprise Scale Azure Factory (ESAF) - 
-![](./documentation/v2/20-29/images/26-esaf-agent-chat-voice-purple.png)
-<br>
-
-**Deploy Factory infrastructure (quick test)**
+# Enterprise Scale Azure Factory (ESAF)
 
 [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#blade/Microsoft_Azure_CreateUIDef/CustomDeploymentBlade/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fjostrm%2Fazure-enterprise-scale-ml%2Fportal-125%2Fportal%2Fazuredeploy.json/uiFormDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fjostrm%2Fazure-enterprise-scale-ml%2Fportal-125%2Fportal%2Fform.json)
 
-Creates a standalone test Factory and project 001. This button **does not deploy ESAF Agent Chat** or AI models.
+> [!NOTE]
+> **Deploy to Azure: for a quick test:** For a governed factory use the app, CLI or the Factory API.<a href="./documentation/v2/20-29/24-end-2-end-setup.md"><b> Full setup</b></a>
 
-**Deploy ESAF Agent Chat + live voice**
+![Header](documentation/v2/10-19/images/header.png)
+
+![](./documentation/v2/10-19/images/14-eslz-full-1.png)
+## Per environment (Dev, Stage, Prod) - zoomed in
+
+See <a href="https://jostrm.github.io/azure-enterprise-scale-ml/architectures/" target="_blank"><b>Architecture library</b></a> for all three designs similar as below.<br>
+
+<p align="center">
+<sub><b>ESAF with an external hub</b>, with every Azure resource the factory supports. Select the image for the numbered code templates, and for the designs <b>Standalone - Own Hub</b> and <b>Standalone</b>.</sub>
+<a href="https://jostrm.github.io/azure-enterprise-scale-ml/architectures/" target="_blank"><img src="./documentation/v2/20-29/images/esaf-architecture-external-hub.png" width="100%" alt="ESAF with an external hub: the project and common resource groups of the AI Factory with every Azure resource it supports, connected to your hub, Microsoft 365, Power Platform, SharePoint and Fabric."></a><br>
+</p>
+
+**Deploy ESAF Agent Chat + live voice, after <a href="./documentation/v2/20-29/24-end-2-end-setup.md"><b> Factory setup</b>**
 
 [![Deploy ESAF Agent Chat to Azure](./portal/agent-chat/deploy-button.svg)](https://portal.azure.com/#blade/Microsoft_Azure_CreateUIDef/CustomDeploymentBlade/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fjostrm%2Fazure-enterprise-scale-ml%2Fmain%2Fportal%2Fagent-chat%2Fazuredeploy.json/uiFormDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fjostrm%2Fazure-enterprise-scale-ml%2Fmain%2Fportal%2Fagent-chat%2Fform.json)
+
+<a href="[https://jostrm.github.io/azure-enterprise-scale-ml/architectures/](https://github.com/jostrm/azure-enterprise-scale-ml/tree/main/usecase_code/40-agent-factory/40-aifactory-agent)" target="_blank"><img src="./documentation/v2/20-29/images/26-esaf-agent-chat-voice-purple.png" width="100%" alt="ESAF Agent chat"></a>
+<br>
 
 Deploys the Foundry agent, knowledge index and private web chat with live voice into an **existing private Dev project**.
 Select your prepared Linux VM and project number; region, an unambiguous attached identity and project subscription are automatic.
 Standard VM folder/Python paths are used unless you choose **Advanced settings**. Review and create runs the actual deployment.
-Requires configured models, Entra sign-in, reader permissions and private connectivity; it does not create a new Factory.
+Requires configured models, Entra sign-in, reader permissions and private connectivity. A created Factory is a pre-requisite.
 [Prerequisites and portal inputs](./documentation/v2/quickstarts/04-first-agent-chat.md#deploy-agent-chat-from-the-azure-portal).
 
-> [!NOTE]
-> **For a governed Factory**, use the app, CLI or Factory API. The infrastructure-only quick test is not registered with the Factory API.
-> [Full setup](./documentation/v2/20-29/24-end-2-end-setup.md).
-
-![Header](documentation/v2/10-19/images/header.png)
-See <a href="https://jostrm.github.io/azure-enterprise-scale-ml/architectures/" target="_blank"><b>Architecture library</b></a> for all three designs similar as below.
-![](./documentation/v2/10-19/images/14-eslz-full-1.png)
-## Per environment (Dev, Stage, Prod) - zoomed in
-<p align="center">
-<a href="https://jostrm.github.io/azure-enterprise-scale-ml/architectures/" target="_blank"><img src="./documentation/v2/20-29/images/esaf-architecture-external-hub.png" width="100%" alt="ESAF with an external hub: the project and common resource groups of the AI Factory with every Azure resource it supports, connected to your hub, Microsoft 365, Power Platform, SharePoint and Fabric."></a><br>
-<sub><b>ESAF with an external hub</b>, with every Azure resource the factory supports. Select the image for the numbered code templates, and for the designs <b>Standalone - Own Hub</b> and <b>Standalone</b>.</sub>
-</p>
-
+# Enterprise Scale Azure Factory - Elevator explanation
 <p align="center">
 <b>Private, WAF-aligned full stack landing zones with AI on Azure, used since 2019.</b><br>
 Governed Microsoft Foundry, Azure Machine Learning and up to <b>+54</b> Azure resources for full-stack development, isolated across Dev, Stage and Prod environments. See <a href="https://jostrm.github.io/azure-enterprise-scale-ml/resources/" target="_blank"><b>Resources Library</b></a><br>

@@ -408,6 +408,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [3D AI Studio](https://www.3daistudio.com/)
    Generate 3D models, animations and textures in seconds. Drastically Reduce Time & Expense on 3D Models!
 
+- [Designhome](https://designhome.co/)  
+   Create wonderful floor plans and complete home designs on one platform using AI.
+
 #### Icon
 
 - [Magician](https://magician.design/)  
@@ -441,8 +444,8 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Suno](https://suno.com/)  
    Suno is building a future where anyone can make great music. Whether you're a shower singer or a charting artist, we break barriers between you and the song you dream of making. No instrument needed, just imagination. From your mind to music.
 
-- [Designhome](https://designhome.co/)  
-   Create wonderful floor plans and complete home designs on one platform using AI.
+- [Make Me Rap](https://makemerap.com)  
+   Browser-based AI rap music video generator that turns a portrait photo and custom lyrics into a lip-synced rap video.
 
 ---
 
@@ -843,6 +846,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 - [Coda One](https://www.codaone.ai/)  
    Free AI detector with no daily limit and no signup, plus an AI humanizer, rewriter and grammar checker.
 
+- [AssetFeed AI Content Detector](https://assetfeed.com/ai-content-detector)  
+   Estimates how much of an English text (50+ words) reads as AI-written, passage by passage; also available through an API and MCP. A probabilistic estimate, not proof.
+
 ---
 
 ### 🩺 Health & Wellbeing
@@ -1075,6 +1081,9 @@ This is an atlas of AI tools that are available on the web. This directory conta
 
 - [MartLLM](https://martllm.com/)  
    One OpenAI- and Anthropic-compatible API for text, image, video, music and speech models from many providers.
+
+- [Morse](https://trymorse.ai/inference)  
+   OpenAI-compatible API whose catalog leads with uncensored open-weight models (GLM, DeepSeek, Kimi, Gemma) alongside standard ones. Private, with zero data retention on every model; pay-as-you-go credits.
 
 ---
 

@@ -96,7 +96,7 @@ That's it. Claude Code, Claude Desktop, Cursor, and VS Code will use graphmind a
 
 Configures your machine so all AI tools can use graphmind:
 1. Shell PATH: when graphmind isn't on PATH yet, one marked line in the profile your shell reads (`~/.zshenv` for zsh, `~/.bashrc` for bash, `~/.profile` otherwise), after a backup of that profile. On Windows, `~/.graphmind/bin` goes on the user PATH and into your PowerShell profile instead. A profile that can't be read as text is left unchanged, and setup prints the folder to add to PATH yourself
-2. Claude Code hooks (session context, prompt pre-fetch, and a once-per-session nudge from grep/find searches and Explore agents to graphmind), registered in `~/.claude/settings.json`; a settings.json that can't be read or parsed is left unchanged
+2. Claude Code hooks (session context, prompt pre-fetch, a refusal of grep searches for a code symbol that points to the graphmind tools, and a once-per-session reminder for other searches and Explore agents), registered in `~/.claude/settings.json`; a settings.json that can't be read or parsed is left unchanged
 3. Claude Code skill (`/gm` + 19 sub-skills)
 4. Claude Desktop MCP (`claude_desktop_config.json`; the location per OS is under [Manual setup](#manual-setup-if-you-prefer-granular-control))
 5. Claude Code MCP entries, one per repository (`projects.<path>.mcpServers.graphmind` in `~/.claude.json`, or `$CLAUDE_CONFIG_DIR/.claude.json` when that is set, under the path Claude Code reads for the repository, usually its main checkout; see [MCP server for Claude Code](#mcp-server-for-claude-code)): rewrites an entry that points at a moved binary or carries an `env` block, moves an entry earlier versions wrote under a worktree's or a subfolder's own path (which Claude Code never reads) to the repository's, and replaces a user-scope `graphmind` entry that runs graphmind with entries for the registered projects, in one write. Entries are added when a project is registered (`graphmind init`, `graphmind register`, the desktop app); a `.claude.json` that doesn't parse is left as is, and setup runs again later
@@ -468,6 +468,25 @@ graphmind memory delete <id>
 
 Memories persist indefinitely until explicitly deleted. They are recalled automatically — you never need to ask "do you remember X?".
 
+### Anchors: facts that know when they are stale
+
+A fact is **anchored** to the code it names when it is saved: a function, method, class or type (fingerprint of its body), or a constant or config key (fingerprint of the lines that use it). Put code names in backticks, or pass `--anchor name[@file]` (MCP: `anchors`). Global facts are never anchored, and a fact that cannot be anchored is still saved.
+
+When the fact is recalled, its anchors are compared with your working tree and the graph, not with git history. The worst one adds a short suffix to the fact's line in `memory search`, `memory list` and the hooks:
+
+```
+  3f9a12c4 [decision] `handle_symbol_query` caps gm_fn at 5 definitions ⚠ changed: handle_symbol_query
+  77b0e1d2 [convention] Writes go through `with_file_lock` ⚠ gone: with_file_lock (+1)
+  9c21aa03 [bug] Cache leaks above 10k symbols ⚠ graph needs rebuild: cache.rs
+  51ac0e07 [pattern] `parse_args` lives elsewhere now → moved to src/cli.rs
+```
+
+A ⚠ means *to re-check*, not *false*. Review them with `graphmind memory check`, then rewrite the fact (`memory update <id> --content …`) or, when a changed fact is still true, accept the new code (`memory update <id> --confirm`); a fact whose code is gone has to be rewritten or deleted. `memory anchor --backfill` anchors existing facts on today's code. "Graph needs rebuild" appears once a file has been ahead of the graph for 21 days (`GRAPHMIND_ANCHOR_STALE_DAYS`).
+
+`gm_fn` and `gm_query` also list the facts anchored on a definition when the name resolves to one, so a decision is read when the code is.
+
+**What a fact does not name is not watched.** A fact about `handle_query` stays unflagged if only a constant it uses changes: anchor the constant too.
+
 ## Commands
 
 ### Setup & Init
@@ -545,9 +564,12 @@ graphmind embed --run --all         # generate embeddings for all projects
 
 ### Memory
 ```bash
-graphmind memory add "<fact>" [--slug <slug>] [--global]
+graphmind memory add "<fact>" [--slug <slug>] [--global] [--anchor name[@file]]
 graphmind memory search "<query>"
 graphmind memory list
+graphmind memory check [--slug <slug>]
+graphmind memory update <id> [--content "new text"] [--confirm]
+graphmind memory anchor --backfill [--dry-run]
 graphmind memory delete <id>
 ```
 
@@ -669,9 +691,9 @@ graphmind exposes 27 tools via MCP (Model Context Protocol):
 | `gm_export` | Export subgraph as Mermaid/DOT |
 | `gm_similar` | Find structurally similar symbols |
 | `gm_memory_search` | Search stored decisions/patterns |
-| `gm_memory_add` | Store a fact (requires confirmation) |
+| `gm_memory_add` | Store a fact (requires confirmation); code names in backticks anchor it to that code |
 | `gm_memory_list` | List memory entries |
-| `gm_memory_update` | Edit a fact in place (keeps its id; a type change can reset the expiry, a demotion the recall count) |
+| `gm_memory_update` | Edit a fact in place (keeps its id; a type change can reset the expiry, a demotion the recall count; `confirm=true` accepts the current code of a ⚠ fact) |
 | `gm_session_analyze` | Save several facts at once, skipping near-duplicates |
 | `gm_cross_query` | Symbol search across all projects |
 | `gm_cross_deps` | Cross-project dependency graph |

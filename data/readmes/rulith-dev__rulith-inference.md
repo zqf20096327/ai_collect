@@ -1,8 +1,8 @@
 # Rulith Inference
 
-A 125B mixture-of-experts model, served fast on one AMD Strix Halo PC, on Windows.
+Run Qwen4-35B-A3B and Qwen3.8-Flash-Next on one Windows PC with AMD Strix Halo.
 
-Rulith Inference is a desktop app and a local server for **Qwen3.8-Flash-Next** (125B parameters, 6B active per token)
+Rulith Inference is a desktop app and a local server for **Qwen4-35B-A3B** and **Qwen3.8-Flash-Next** (125B parameters, 6B active per token)
 on the **Ryzen AI Max+ 395** (Radeon 8060S, gfx1151, 128 GB unified memory). One installer carries everything; the
 app downloads the model itself and serves it to its own chat window and to any OpenAI- or Anthropic-compatible
 client, coding agents included. Underneath is llama.cpp with 181 files changed for this GPU and this model.
@@ -11,7 +11,7 @@ client, coding agents included. Underneath is llama.cpp with 181 files changed f
 
 ## Speed
 
-Rulith Inference 0.6.9 on the target machine at the app's default settings (64 GB GPU memory setting, eight
+Qwen3.8-Flash-Next in Rulith Inference 0.6.9 on the target machine at the app's default settings (64 GB GPU memory setting, eight
 conversation slots, MTP speculative decoding), with the recommended EXL3 4.05 bpw file:
 
 | | |
@@ -55,6 +55,14 @@ checked against its signature before it is used; it is a separate download under
 trial.
 
 ## Models
+
+**Qwen4-35B-A3B.** Downloads offers the official files of `ggml-org/Qwen4-35B-A3B-GGUF`: the model in three parts
+(Q4_K_M, 32.9 GB), its draft file for MTP (Q4_0, 1.07 GB) and its Q8_0 projector for image input (0.61 GB). The defaults
+are a 262,144-token context, one conversation, q8_0 KV, sparse attention and MTP with one drafted token a step. On the
+Radeon 8060S with a 64 GB GPU carve (since 0.9.0): a 24K-token prompt is read at about 2,300 tokens/s; decode is about
+69 tokens/s with drafting and 50 without (two 400-token answers at 8K context); the load takes about 28 GiB of GPU
+memory at the default context and about 46 GiB at the model's full 1,048,576 tokens. Image input works with the
+projector beside the model.
 
 Tuned and measured: Qwen3.8-Flash-Next in four files. Quality is the KL divergence to the BF16 model (lower is
 closer) and top-1 agreement over six kinds of text; speed is one conversation writing code with MTP on (draft
@@ -156,8 +164,8 @@ The patched server also builds on Linux with ROCm; a user measured it there at t
 
 - **Windows 11 and gfx1151 only.** The bundled kernels are compiled for the Radeon 8060S; on another GPU the model does
   not load.
-- **One model family tuned.** The attention and expert work is specific to Qwen3.8-Flash-Next (`qwen4exp`); Nemotron
-  3.5 Super has its own smaller set; Qwen3.6-35B-A3B runs on what its shapes meet.
+- **Model-specific kernels.** Qwen4-35B-A3B and Qwen3.8-Flash-Next use the `qwen4exp` attention path. The Flash-Next
+  benchmarks above use its 48-layer trunk. Nemotron 3.5 Super has its own kernels, and Qwen3.6-35B-A3B uses the kernels its shapes support.
 - **No weights or binaries here.** This repository holds the patches, the app's pages, the tools and the measurements.
   The installer is on the releases page and the model files on Hugging Face.
 

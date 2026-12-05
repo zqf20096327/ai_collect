@@ -81,6 +81,22 @@ once:
 The one-line installers skip these prompts.
 </details>
 
+<details>
+<summary>If the window does not open</summary>
+
+The editor draws with the GPU. When a graphics backend fails at launch it tries the
+next one by itself (Direct3D 12, Vulkan, OpenGL on Windows; OpenGL, then OpenGL through
+X11, on Linux), and when none works it says so in a dialog. To choose one by hand:
+
+- `WGPU_BACKEND=vulkan`, `dx12`, `metal` or `gl` picks the backend.
+- `WGPU_DX12_COMPILER=dxc` uses a `dxcompiler.dll` you provide instead of the
+  built-in FXC compiler.
+- On Linux without a GPU driver, Mesa's software renderer draws the window:
+  `LIBGL_ALWAYS_SOFTWARE=1 WGPU_BACKEND=gl newera`.
+
+A virtual machine with no GPU support can use the [browser editor](https://3dneweraai.com/app/).
+</details>
+
 ## Connect your AI
 
 **Hosted, nothing to install.** In Claude or ChatGPT, add a custom connector with the
@@ -387,10 +403,17 @@ crates/
 ## Privacy and telemetry
 
 The app sends crash reports through Sentry, along with the notes agents leave with the MCP
-`feedback` tool. It is **on by default** and off with one click in
+`feedback` tool: panics, and minidumps of native crashes (a graphics driver taking the process
+down), with the log lines before them; one session per run, for each release's crash-free
+rate; the app's logs; and how long each MCP tool took, by name only. It is **on by default** and off with one click in
 **Help → Send error reports** (also in **Edit → Preferences…**), or `newera telemetry off`; `NEWERA_TELEMETRY=0` turns it off
-for a single run. Nothing of the project is sent, nor the IP address or the machine's name,
-and the MCP token is removed from every report. Notes are always kept locally in the config
+for a single run. Nothing of the project is sent — except what a minidump's stack memory may
+hold at the moment of a native crash, and what an agent writes in a `feedback` note (its goal,
+the call it made with its arguments and the answer, which can name rooms and other details of
+the plan) — nor the IP address or the machine's name. Log lines may
+name files, with the home folder replaced by `~`, and the MCP token is removed from every
+report (a minidump's stack memory aside, which is sent as it was). The site and the browser editor report their errors,
+load times and masked session replays the same way (see the [privacy policy](https://3dneweraai.com/privacy/)). Notes are always kept locally in the config
 folder (`notes.jsonl`).
 
 Under the same switch, opening the app counts one `app_open` — a random installation id, the

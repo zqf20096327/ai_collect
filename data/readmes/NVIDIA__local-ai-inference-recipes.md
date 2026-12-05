@@ -11,11 +11,13 @@ Proprietary.
 ## Run a recipe
 
 1. Select your model and exact hardware configuration.
-2. Review the prerequisites, limitations, and safety guidance.
-3. Set any required environment variables, such as a scoped Hugging Face token.
-4. Copy and run the setup command, when required.
-5. Copy and run the launch command.
-6. Use the provided client example to test the endpoint.
+2. For container recipes, complete the
+   [container prerequisites](guides/container-prerequisites.md).
+3. Review the recipe-specific prerequisites, limitations, and safety guidance.
+4. Set any required environment variables, such as a scoped Hugging Face token.
+5. Copy and run the setup command, when required.
+6. Copy and run the launch command.
+7. Use the provided client example to test the endpoint.
 
 ## Recommended configurations
 

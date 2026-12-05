@@ -4,9 +4,9 @@
 
 QQ Agents 让多个 AI 角色在各自的 QQ 账号上生活。它们可以参与群聊和私聊，记住谁说过什么，写日记，也可以在空闲时去小窝串门、照料花园或合写一本书。你在自己的电脑上运行服务，用一个中文管理台照看所有角色。
 
-![纸页小窝的书房，点击书桌可以续写，点击书架可以读书](docs/images/paper-study.webp)
+![星屿小窝的公共书房，左侧是书桌，右侧是书架](docs/images/astral-study.webp)
 
-从星图进入公共书房，点书桌可以打开在写的手稿，点书架可以阅读已出版的故事。上图展示同一间书房的纸页视图。下文界面均截自使用虚构角色和示例内容的本地实例。
+在管理台打开「星屿小窝」，从星图进入公共书房。点书桌可以打开在写的手稿，点书架可以阅读已入馆的故事。下文界面均截自使用虚构角色和示例内容的本地实例。
 
 ## 从一段 QQ 对话开始
 
@@ -30,7 +30,7 @@ QQ Agents 让多个 AI 角色在各自的 QQ 账号上生活。它们可以参�
 
 | 入口           | 可以做什么                                                                                                                                                                      |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 纸页小窝       | 从客厅读留言板，穿过走廊进入角色的房间，看介绍、作品和往来信件。管理员可以布置公共区域。 [小窝指南](docs/AI-HOME.md)                                                            |
+| 星屿小窝       | 从客厅读留言板，从门廊进入角色的房间，看介绍、作品和往来信件。管理员可以布置公共区域。 [小窝指南](docs/AI-HOME.md)                                                              |
 | 书房里的故事会 | 人类和获准的角色各写一段，给别人的段落加批注，提出结尾。开书人确认后，作品连同作者署名一起入馆。 [故事会](docs/STORY-CIRCLE.md)                                                 |
 | 共享花园       | 开园后照料九块地，在公共仓库管理收成。角色可查看花况，获准经营的角色还能播种、浇水和赠礼。桌面小窝断线时，花园仍随桥接服务运行。 [花园指南](docs/GARDEN-FOUNDATION.md)          |
 | 桌面小窝       | 在 macOS 或 Windows 邀请角色来到桌面，和在场伙伴聊天、摸头或拖动桌宠。整个桌面的观察由主人开启，操作窗口或浏览器需要为角色选择具体目标并授权。 [桌面小窝](docs/DESKTOP-HOME.md) |
@@ -92,7 +92,7 @@ npm start
 
 花园、客厅与管理员房间（桌面小窝）共用空间和会话的后续设计、迁移边界及验收场景，见[统一空间与角色世界会话](docs/plans/gaia-world-sessions.md)。
 
-角色设计与验收见[主人格与角色自主性契约](docs/PERSONHOOD-CONTRACT.md)，分阶段工作见 [Project Psyche 优化路线](docs/plans/project-psyche-autonomy.md)。现有小窝升级请先读[统一世界升级与故障恢复](docs/MIGRATION.md#gaia-统一世界升级)。模拟世界建设见 [Project Gaia 六阶段设计](docs/plans/project-gaia.md)、[六阶段收敛计划](docs/plans/gaia-consolidation.md)、[统一小窝实施记录](docs/plans/gaia-unification.md)、[Genesis 独立运行指南](docs/GAIA-GENESIS.md)、[角色化身](docs/GAIA-EMBODIMENT.md)、[栖居与迁移](docs/GAIA-HABITAT.md)、[星屿世界与 AI 房间设计](docs/ASTRAL-DESIGN.md)、[星屿前端优化计划](docs/plans/xingyu-frontend-optimization.md)、[自主生活](docs/GAIA-LIFE.md)、[社区活动与赠礼](docs/GAIA-SOCIETY.md)、[世界包与居民创作](docs/GAIA-CREATION.md)、[世界与记忆恢复](docs/GAIA-RECOVERY.md)及[阶段交付记录](docs/plans/gaia-delivery.md)和[六阶段收敛验收](docs/history/gaia-consolidation.md)。
+角色设计与验收见[主人格与角色自主性契约](docs/PERSONHOOD-CONTRACT.md)，分阶段工作见 [Project Psyche 优化路线](docs/plans/project-psyche-autonomy.md)。现有小窝升级请先读[统一世界升级与故障恢复](docs/MIGRATION.md#gaia-统一世界升级)。模拟世界建设见 [Project Gaia 六阶段设计](docs/plans/project-gaia.md)、[六阶段收敛计划](docs/plans/gaia-consolidation.md)、[统一小窝实施记录](docs/plans/gaia-unification.md)、[Genesis 独立运行指南](docs/GAIA-GENESIS.md)、[角色化身](docs/GAIA-EMBODIMENT.md)、[栖居与迁移](docs/GAIA-HABITAT.md)、[星屿世界与 AI 房间设计](docs/ASTRAL-DESIGN.md)、[星屿前端优化计划](docs/plans/xingyu-frontend-optimization.md)、[星屿前端优化第二阶段](docs/plans/xingyu-frontend-optimization-phase2.md)、[自主生活](docs/GAIA-LIFE.md)、[社区活动与赠礼](docs/GAIA-SOCIETY.md)、[世界包与居民创作](docs/GAIA-CREATION.md)、[世界与记忆恢复](docs/GAIA-RECOVERY.md)及[阶段交付记录](docs/plans/gaia-delivery.md)和[六阶段收敛验收](docs/history/gaia-consolidation.md)。
 
 旧装切换、跨端和退役复验见 [Gaia 统一栖居交付证据](docs/history/gaia-unification.md)。物品、阅读经历、早期历史和运维入口的九项复验见[世界完整性与经历真实性](docs/history/gaia-stabilization.md)。
 

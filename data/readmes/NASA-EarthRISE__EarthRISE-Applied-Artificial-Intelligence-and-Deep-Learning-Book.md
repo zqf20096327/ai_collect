@@ -8,7 +8,7 @@
   <img width="400" height="500" src="Images/Book_Cover.png" alt="EarthRISE Applied AI and Deep Learning Book Cover">
 </p>
 
-The NASA EarthRISE program harnesses NASA Earth Action capabilities to deliver trusted solutions for sustained benefits to society. This book provides practitioners with a wide variety of applied examples of Remote Sensing Artificial Intelligence and Deep Learning approaches, with each chapter focusing on a specific problem set and spanning NASA Earth Action thematic areas.
+The NASA EarthRISE Project harnesses NASA Earth Action capabilities to deliver trusted solutions for sustained benefits to society. This book provides practitioners with a wide variety of applied examples of Remote Sensing Artificial Intelligence and Deep Learning approaches, with each chapter focusing on a specific problem set and spanning NASA Earth Action thematic areas.
 
 📖 **Read the book:** [nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book](https://nasa-earthrise.github.io/EarthRISE-Applied-Artificial-Intelligence-and-Deep-Learning-Book/)
 
@@ -34,7 +34,8 @@ The NASA EarthRISE program harnesses NASA Earth Action capabilities to deliver t
 * **10. Future of Deep Learning and Foundation Models**
   * [10.1 Evaluating Foundation Models Trained with Earth Observation Data](10_Future/01__Evaluating_Foundation_Models_Trained_with_Earth_Observation_Data/)
   * [10.2 Comprehensive EOFM Benchmarking](10_Future/02__Comprehensive_EOFM_Benchmarking/)
-* **11. Agentic AI for Geospatial Modeling** *(coming soon)*
+* **11. Agentic AI for Geospatial Modeling**
+  * [11.1 Wildfire Monitoring with LLM Agents and Earth Observation Data](11_Agentic_AI/01__Wildfire_Monitoring_LLM_Agents/)
 * **12. Ethics**
   * [12.1 Guidelines for Ethically Applied GeoAI](12_Ethics/01__Ethical_GeoAI/)
 * [13. Conclusions](13_Conclusions/)

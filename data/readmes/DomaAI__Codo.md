@@ -43,7 +43,7 @@
   <a href="https://github.com/DomaAI/Codo/actions/workflows/ci.yml"><img src="https://github.com/DomaAI/Codo/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
   <a href="https://github.com/DomaAI/Codo/releases/latest"><img src="https://img.shields.io/github/v/release/DomaAI/Codo" alt="Latest release"></a>
-  <a href="https://github.com/DomaAI/Codo/releases"><img src="https://img.shields.io/github/downloads/DomaAI/Codo/total" alt="Downloads"></a>
+  <a href="https://github.com/DomaAI/Codo/releases"><img src="https://img.shields.io/github/downloads/DomaAI/Codo/total?label=downloads" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/python-3.9%2B-blue" alt="Python 3.9+">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="macOS, Windows, Linux">
   <a href="https://github.com/DomaAI/Codo/discussions"><img src="https://img.shields.io/github/discussions/DomaAI/Codo?label=discussions" alt="Discussions"></a>
@@ -51,11 +51,17 @@
 
 <p align="center">
   <b>English</b> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.es.md">Español</a> ·
-  <a href="README.de.md">Deutsch</a> ·
-  <a href="README.pl.md">Polski</a>
+  <a href="docs/readme/README.zh-CN.md">简体中文</a> ·
+  <a href="docs/readme/README.ja.md">日本語</a> ·
+  <a href="docs/readme/README.ko.md">한국어</a> ·
+  <a href="docs/readme/README.es.md">Español</a> ·
+  <a href="docs/readme/README.pt-BR.md">Português (Brasil)</a> ·
+  <a href="docs/readme/README.fr.md">Français</a> ·
+  <a href="docs/readme/README.de.md">Deutsch</a> ·
+  <a href="docs/readme/README.it.md">Italiano</a> ·
+  <a href="docs/readme/README.tr.md">Türkçe</a> ·
+  <a href="docs/readme/README.uk.md">Українська</a> ·
+  <a href="docs/readme/README.pl.md">Polski</a>
 </p>
 
 **Codo is an open source terminal agent and desktop app for building AI agents and bots that work on their own, on the coding agents you already pay for.**
@@ -200,6 +206,15 @@ brew tap DomaAI/codo https://github.com/DomaAI/Codo && brew install codo
 ```powershell
 scoop bucket add codo https://github.com/DomaAI/Codo; scoop install codo
 ```
+
+**Nix** (Linux, macOS), straight from this repository:
+
+```bash
+nix run github:DomaAI/Codo            # try it
+nix profile install github:DomaAI/Codo
+```
+
+The Nix package updates with Nix (`nix profile upgrade`), not by itself.
 
 **Debian, Ubuntu** and **Fedora, RHEL** (x64 and arm64), a package that installs `/usr/bin/codo`:
 
@@ -577,11 +592,15 @@ codo host                 # always-on agents and messengers on a server
 codo mcp                  # Codo tools for Claude Code and Codex over MCP
 codo doctor               # diagnose connection, account, PATH
 codo update               # update to the latest version
-codo completion zsh       # Tab completion script for bash, zsh or fish
+codo completion zsh       # Tab completion script for bash, zsh, fish or powershell
 ```
 
 In a session: `/model` `/effort` `/plan` `/undo` `/diff` `/compact` `/resume` `/init` `/skills` `/cost` `/agents` `/rc` `/help`,
 `@path` attaches a file, `!command` runs a command, **Shift+Tab** switches `read`, `ask` and `auto`.
+
+Tab completion also offers real names: `codo model <Tab>` lists your models and agents, `codo skills off <Tab>`
+your skills, read from local settings without the network. In PowerShell add it to your profile with
+`codo completion powershell >> $PROFILE`.
 
 ## Free credits
 
@@ -638,6 +657,56 @@ Found a security problem? See [SECURITY.md](SECURITY.md).
 | `/effort` or `--effort` | How hard the agent thinks: low, medium, high, xhigh, max |
 
 The configuration folder is called `doma` for compatibility with earlier versions.
+Settings you can pass without files, for scripts, Docker and CI, are listed under [Environment variables](#environment-variables).
+
+## Environment variables
+
+Set these before starting Codo. Flags such as `CODO_NO_AUTO_UPDATE` are on for any non-empty value, `0` included, so use `1` and unset the variable to turn the flag off. `NO_COLOR` takes effect even when set to an empty value.
+
+**Language and configuration**
+
+| Variable | What it does |
+| --- | --- |
+| `CODO_LANG` | Overrides the terminal language with `en` or `pl`. Supported codes such as `de` and `pt-BR` keep the terminal in English and set the agent's default reply language. If unset, Codo uses the saved preference or its system locale and existing-installation defaults. |
+| `DOMA_CONFIG_DIR` | Sets the folder for settings, credentials and other local data. Defaults to `~/.config/doma` on Linux and macOS, and `%APPDATA%\DomaAI` on Windows (the home directory replaces `%APPDATA%` if it is unset). |
+| `DOMA_API_URL` | Sets the Codo backend URL (default `https://bymadd.pl`). A custom backend also becomes the only update source. |
+
+**Terminal output**
+
+| Variable | What it does |
+| --- | --- |
+| `NO_COLOR` | Disables ANSI colors and the startup logo animation. It takes precedence over `FORCE_COLOR`. |
+| `FORCE_COLOR` | Keeps colors on when output is not a terminal, for example in CI logs or `less -R`. Any non-empty value other than `0` turns it on ([force-color.org](https://force-color.org)). |
+| `DOMA_PLAIN` | Disables the interactive live terminal display. Use `NO_COLOR` separately to turn off colors. |
+| `DOMA_REDUCE_MOTION` | Shows the startup logo without its reveal animation. |
+
+**Updates**
+
+| Variable | What it does |
+| --- | --- |
+| `CODO_NO_AUTO_UPDATE` | Disables background updates and self-installation from the Windows and Linux app settings. You can still run `codo update` manually. Background updates are also off when `CI` is set. |
+| `CODO_UPDATE_FROM` | Set to `server` (case-insensitive) to use only the configured Codo server for updates. When a GitHub release URL is configured and the default API is in use, Codo tries GitHub first and falls back to the server. |
+
+**Sessions and network**
+
+| Variable | What it does |
+| --- | --- |
+| `DOMA_NO_SYNC` | Stops sending the session to your DomaAI account, so it does not appear in the web and mobile apps and cannot be controlled with `/rc`. Same as `"sync_sessions": false` in `settings.json`. |
+| `CODO_NO_HISTORY` | Skips saving conversations through the app session's history writer. |
+| `CODO_NO_STREAM` | Disables streaming for app requests with tools sent through the OpenAI-compatible chat completions API. |
+| `CODO_OFFLINE` | Forces an offline result when the connectivity check refreshes. Other network requests can still occur. |
+| `SSL_CERT_FILE` | Points Python's TLS certificate lookup to a PEM CA bundle. Certificate verification remains enabled. |
+
+**Logging in without prompts** (scripts, Docker, servers)
+
+| Variable | What it does |
+| --- | --- |
+| `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` | Read by `codo login <provider>` for that provider, so it does not ask for the key. |
+| `CODO_ENDPOINT_KEY` | API key for `codo login`, used for any provider and before the provider's own variable. |
+| `CODO_ENDPOINT_URL` | Provider or base URL for `codo login` when none is given on the command line, for example `ollama` or `https://server/v1`. |
+| `CODO_ENDPOINT_MODEL` | Default model saved by `codo login`, instead of the first model the server lists. |
+| `CODO_EMAIL_PASSWORD` | Mailbox password for `codo host email`, instead of reading it from standard input. |
+| `CODO_HOOK_PORT` | Port of the local webhook server used by `codo host` triggers (default `8789`, or `port` in `host/webhook.json`). |
 
 ## Development
 

@@ -28,10 +28,10 @@ the lock, as a separate document.
 
 - **Zoomable map of the target design.** One overview diagram; click a box to zoom in (map → zoom → detail), with input, inside, output, and one real example at each level.
 - **Only your decisions, as controls.** Each open decision has its context, one-line options with the recommendation first, and a panel per option (how, gains, costs, effort, reversible). Nothing is preselected.
-- **Respond and Lock.** One button returns every pick, struck row, and comment as a single markdown message. The Lock button appears only when no decision is open.
-- **Plain words, linted.** Prose follows ASD-STE100 Simplified Technical English, and the pack checks it, along with "no code in the plan" and retired terms.
+- **Send and Lock.** One button returns every pick, struck row, and comment as a single markdown message. The Lock button appears only when no decision is open and nothing is written.
+- **Plain words, linted.** Prose follows ASD-STE100 Simplified Technical English, and the pack checks it, along with "no code in the plan", retired terms; it also reports the page's size and its change since the last pack, and warns when the page grows while the design does not, so a brief does not bloat across edit rounds.
 - **Built in a subagent.** The page builder writes, packs, and lints the page in its own context and returns only a path and the open decisions, so your main session stays clean.
-- **One file.** The output is one self-contained `plan.html`: no network, no build, no framework. Open it from disk, host it anywhere, or drop it into an artifact.
+- **One file.** The output is one self-contained `plan.html`: no build, no framework, nothing fetched to show it. It works wherever it is opened.
 - **Design, not tasks.** Built around the target state. No task lists, no code sketches, no who-does-what.
 
 ## Installation
@@ -65,8 +65,8 @@ make a visual plan for moving auth to the new gateway
 The agent reads the code the change touches and settles what the page will say. Then a **subagent** (the
 page builder) writes `plan.yaml`, packs it, and fixes every lint error, and hands back only the path and
 the list of open decisions. The YAML, the HTML, and the lint rounds never enter your main session's
-context. You pick options and leave comments on the page, press **Respond**, and paste
-the markdown it gives you back into the chat; the agent answers there first, then updates the page. When
+context. You pick options and leave comments on the page, then send them to the agent from the
+page, or copy them from the page and paste the markdown into the chat; the agent answers there first, then updates the page. When
 nothing is open, you lock it, and only then does the implementation plan get written.
 
 > [!NOTE]
@@ -101,9 +101,9 @@ A page tells one story, top to bottom. These blocks are always written, in this 
 
 Every block has a title that says its point, so the titles alone tell the design. Extras are written only
 when a test is true for the plan, and then folded to one line: terms, traces, constraints, data models,
-risks and behaviour changes, reused parts. A locked design reference stays open.
+risks and behaviour changes, reused parts. A design reference, a working mockup with one tab for each option, stays open.
 
-A page has two states. **Open**: one or more decisions wait for you, and the Respond sheet has no Lock.
+A page has two states. **Open**: one or more decisions wait for you, and the page has no Lock button.
 **Locked**: every decision is settled and dated. A plan moves from open to locked by your answers, never
 by the agent's choice, and a change after the lock reopens it.
 

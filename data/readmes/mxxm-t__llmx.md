@@ -1,5 +1,7 @@
 # llmx
 
+**Qwen4 is supported:** Qwen4-35B-A3B runs on Vulkan and ROCm, and GGUF files made for llmx are on Hugging Face at [mxxm-t/Qwen4-35B-A3B-GGUF](https://huggingface.co/mxxm-t/Qwen4-35B-A3B-GGUF) (Q4_K_M, Q8_0 and BF16): `llmx pull mxxm-t/Qwen4-35B-A3B-GGUF:Q4_K_M`.
+
 [![CI](https://github.com/mxxm-t/llmx/actions/workflows/ci.yml/badge.svg)](https://github.com/mxxm-t/llmx/actions/workflows/ci.yml)
 
 llmx runs large language models on your own machine: on the CPU, on AMD and NVIDIA GPUs through Vulkan, and on AMD GPUs through ROCm on Linux and, experimentally, Windows; NVIDIA GPUs through CUDA are in development.
@@ -46,7 +48,7 @@ Without curl 8.4, download a GGUF file yourself and pass its path.
 | `qwen3moe` | Qwen3-30B-A3B | Supported | Supported | Supported | Supported |
 | `qwen35` | Qwen3.5 0.8B to 9B, Qwen3.6-27B, Qwen3.8-27B | Supported | Supported | Supported | Supported |
 | `qwen35moe` | Qwen3.6-35B-A3B | Supported | Supported | Supported | Supported |
-| `qwen4exp` ([details](docs/QWEN38-FLASH.md)) | Qwen3.8-Flash-Next | In development | Supported | Supported | Supported |
+| `qwen4exp` ([details](docs/QWEN38-FLASH.md)) | Qwen3.8-Flash-Next, Qwen4 and Qwen4-MoE such as Qwen4-35B-A3B ([Qwen4 files](docs/QWEN38-FLASH.md#14-qwen4-files)) | In development | Supported | Supported | Supported |
 | `deepseek41` ([details](docs/DEEPSEEK4.md)) | DeepSeek-V4.1-Flash-1017 | In development | Supported | Supported | Supported |
 | `inkling2_loop` ([details](docs/INKLING2.md)) | Inkling-2-Mini | Supported | Supported | Supported | Supported |
 | `minimax-m3` ([details](docs/MINIMAX.md)) | MiniMax-M3.1-Flash | Supported | In development | In development | Supported |

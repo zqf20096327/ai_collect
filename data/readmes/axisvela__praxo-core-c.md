@@ -1,6 +1,6 @@
 # PRAXO-CORE for C
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. C11 implementation of the PRAXO-CORE Core contract with source version `0.16.0`. The normative contract is [`spec/`](https://github.com/axisvela/praxo-core/blob/main/spec/README.md); Go remains the reference implementation.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. C11 implementation of the PRAXO-CORE Core contract with source version `0.17.0`. The normative contract is [`spec/`](https://github.com/axisvela/praxo-core/blob/main/spec/README.md); Go remains the reference implementation.
 
 ## At a glance
 
@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-c` |
 | Registry | [xmake](https://packages.xmake.io/packages/praxo-core) |
 | Install | `xrepo install praxo-core` |
-| Source version | `0.16.0` |
-| Published version | `0.13.0` |
-| Publication status | published on xmake 0.13.0; source tag c/v0.16.0; vcpkg and Conan submissions open |
-| Canonical source tag | [`c/v0.16.0`](https://github.com/axisvela/praxo-core/tree/c/v0.16.0) |
+| Source version | `0.17.0` |
+| Published version | `0.16.0` |
+| Publication status | published on xmake 0.16.0; source tag c/v0.17.0; vcpkg and Conan submissions open |
+| Canonical source tag | [`c/v0.17.0`](https://github.com/axisvela/praxo-core/tree/c/v0.17.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/c/ |
@@ -63,6 +63,7 @@ Runnable examples live under [`language/c/examples`](language/c/examples).
 | [event-sink](language/c/examples/event-sink) | This example uses the C Core sink composition to fan out lifecycle and tool events and filter the tool-only stream. |
 | [hitl](language/c/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/c/examples/identity-policy) | This example binds a trusted principal to a C Core policy callback and rejects missing, inactive, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/c/examples/kelivela) | Standalone C example: `main.c` opens a sandbox, writes and reads a UTF-8 file, executes a command, lists entries, deletes a file, and closes the session using an in-process transport. |
 | [live-model](language/c/examples/live-model) | This example connects the C Core to an OpenAI-compatible endpoint through the existing `px_openai_generate` adapter and registers one low-risk `get_time(zone)` tool. The model may only call `get_time`; every other tool call is denied by policy. |
 | [mcp](language/c/examples/mcp) | This example uses a caller-owned in-process transport with the C MCP client. It covers initialize, `tools/list`, and `tools/call` without a server process. |
 | [provider-fallback](language/c/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary error when both fail. |

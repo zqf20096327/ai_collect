@@ -31,6 +31,7 @@
 - [Claw Code](https://github.com/ultraworkers/claw-code) - Clean-room Python and Rust rewrite of Claude Code’s agent harness, built overnight with oh-my-codex after the March 2026 source-map leak. `status: active` `legal-risk: medium`
 - [Craft Anything](https://github.com/craft-anything/craft-anything) - Agent-driven application that studies how existing software works and produces clean-room or deep-mode rebuilds. `status: active` `legal-risk: medium`
 - [FastRender](https://github.com/wilsonzlin/fastrender) - Experimental browser engine written by thousands of parallel agents in Cursor's research on long-running autonomous coding. `status: active` `legal-risk: low`
+- [Grit](https://github.com/gitbutlerapp/grit) - Agent-driven reimplementation of Git in Rust, built by GitButler with coding agents as a library-first Git implementation checked against Git's own test suite. `status: active` `legal-risk: low`
 - [JustHTML](https://github.com/EmilStenstrom/justhtml) - Pure-Python HTML5 parser built with coding agents that passes the full html5lib test suite. `status: active` `legal-risk: low`
 - [justjshtml](https://github.com/simonw/justjshtml) - JavaScript port of JustHTML, produced by a coding agent and checked against the same test suite. `status: active` `legal-risk: low`
 - [Ladybird LibJS in Rust](https://github.com/LadybirdBrowser/ladybird) - Rust port of Ladybird's C++ JavaScript engine frontend, with its lexer, parser, AST, and bytecode generator rewritten in about two weeks using Claude Code and Codex. `status: active` `legal-risk: unverified`
@@ -77,10 +78,12 @@
  
 *Clean-room recreations, decompilations, and recompilations of commercial games, many produced with AI agents.*
  
+- [A Link Between Worlds decompilation](https://github.com/7akeem0/albw-decomp-ai) - Matching decompilation of *The Legend of Zelda: A Link Between Worlds* (3DS, 2013), with coding agents reconstructing individual functions and verifying byte-identical output against the original binary; about 63.7% matched. `status: active` `legal-risk: high`
 - [Brave Fencer Musashi decompilation](https://github.com/Druthulu/BFM-decomp) - Matching decompilation of Brave Fencer Musashi (PlayStation, 1998) whose rebuilt binaries are byte-identical to the originals, with its AI-assisted workflow documented in the repository. `status: active` `legal-risk: medium`
 - [DX-Ball reconstruction](https://github.com/N0zoM1z0/dx-ball) - Reconstruction of DX-Ball 1.07 (Windows, 1996) by a coding agent driving REA, checked against the original x86 with differential tests and a pinned MSVC toolchain. `status: active` `legal-risk: medium`
 - [Free Heroes IV](https://github.com/tallowmere/free-heroes4) - C++23 reimplementation of the *Heroes of Might and Magic IV* engine; requires the player’s own GOG game files. `status: stub` `legal-risk: medium`
 - [Horizon](https://github.com/ludovic111/horizon) - Minecraft: Java Edition rewritten from scratch in Rust, checked against vanilla by 281 differential harnesses, reading your own copy's worlds and assets, with native agent control through a CLI and MCP server. `status: active` `legal-risk: medium`
+- [IGI-RE](https://github.com/neonixmoddingteam/IGI-RE) - AI-assisted decompilation of Project I.G.I. (2000), rewriting all 5,376 game and engine functions in readable C with differential verification against the original executable. `status: active` `legal-risk: high`
 - [Klonoa: Empire of Dreams decompilation](https://github.com/Dream-Atelier/kl-eod-decomp) - Matching decompilation of Klonoa: Empire of Dreams (GBA, 2001), in progress, with Claude Code credited in its commits. `status: active` `legal-risk: high`
 - [Little Planet](https://github.com/carl0srmz/littleplanet) - Static recompilation of Sonic CD (Mega-CD, 1993) into a native PC program, built with AI assistance. `status: unverified` `legal-risk: high`
 - [Ocarina Recomp](https://github.com/sostenesfreitas/ocarina-recomp) - Static recompilation of *The Legend of Zelda: Ocarina of Time* for native Windows play, built from a user-owned copy. `status: active` `legal-risk: medium`
@@ -122,6 +125,7 @@
 - [GhidrAssist](https://github.com/symgraph/GhidrAssist) - Ghidra extension that explains functions and suggests names with an LLM. `status: active` `legal-risk: low`
 - [IDA Pro MCP](https://github.com/mrexodia/ida-pro-mcp) - MCP server that connects IDA Pro to language models. `status: active` `legal-risk: low`
 - [REA](https://github.com/morluto/rea) - Reverse-engineering toolkit that gives coding agents tools to study apps and binaries, including APKs, native code, .NET, Electron, and web pages, with evidence cited for every finding. `status: active` `legal-risk: low`
+- [Xbox Boot RE](https://github.com/bennyborn/xbox-boot-re) - Reconstruction of the original Xbox boot animation from a retail BIOS image, driven mainly by Claude Opus 5.5 in Claude Code and rebuilt as a standalone renderer, with geometry, textures, and GPU command stream verified against xemu recordings. `status: active` `legal-risk: medium`
 
 ---
  

@@ -1,12 +1,12 @@
-# MCP_CATIA_MechDog 0.3.174
+# MCP_CATIA_MechDog 0.3.177
 
-![version](https://img.shields.io/badge/version-0.3.174-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![CATIA](https://img.shields.io/badge/CATIA-V5%20R30%20(B30)-orange) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20http-purple)
+![version](https://img.shields.io/badge/version-0.3.176-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![CATIA](https://img.shields.io/badge/CATIA-V5%20R30%20(B30)-orange) ![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20http-purple)
 
-当前正式版 **0.3.174**——报告里最后两条「没有这个能力」都不成立：一条是接口里真有的，只是笔记指错了地方；另一条从 `catia_user_pattern` 写出来那天就能做。**精确极值不是没有，是不能当包围盒调**：网格把曲面切弦，所以是下界——旋转椭圆（半轴 30/10、转 30°，解析半宽 26.457513）网格回 **26.4111，短 0.0464 mm**。GSD 的 `AddNewExtremum` 是死路，而且是量出来的：它能建、能更新、不进树也不动体积，但它自己的名字表只有 `Direction` 与 `ExtremumType`，算出的坐标读不出来。能用的是**间隙**：平面在体外时，它到实体的最小距离严格等于 `平面 − 极值`，斜率 1——实测在方块**和圆柱**上 `t − gap` 从 t=25 到 t=20.001 一直是 20.0000000。新工具 `catia_get_extreme_point` 就一次减法，用第二个平面位置自证（`tolerance_mm` 默认 0.001）。实测：40×30×20 六面 **0.000000**、D40×20 **0.000000**、旋转椭圆 **26.457513 / 17.320508** 全对，热态六轴 0.5 s。**该路径也当场拒绝**：材料整体离开基准面时那个算子不可信（实测 1 mm 净距回 0.0，还给了一个 x=41 而本体只到 40），此时回 `DISTANCE_UNAVAILABLE` 并指向包围盒。**不规则孔布局用 `catia_user_pattern`，种子是保留的**：一个 D8.5 螺纹孔 + 三个非栅格点实测 **4 个孔**（新增 1702.3505 mm³、共切除 2269.8007、4 个 r=4.25 面、3 个树元素）；把点挪到板外 300 mm 就什么都不切、种子孔仍在——这条对照才证明了「N 个点 = N+1 个孔」。  · [变更日志](CHANGELOG.md) · [Releases](https://github.com/wudahua/MCP_CATIA_MechDog/releases)
+当前正式版 **0.3.177**——2026-12-04 报告里那条「形状判据读不出来」：报告的三维模型靠「顶面 29 环 = 1 外 + 16 开口 + 12 孔」验收，而 MCP 只能给面数。新增 **`catia_face_loops`**：对指定平面数外环/内环并给每环周长与面积。**这一版 API 没有环成员**（实测 `GetIDsOfNames` 在 Face 与 Edge 上只答 Name/Type/Value/Reference/GetCoordinates，`Edges`/`Loops`/`Wires`/`Boundary` 全抛），所以是从拓扑重建：每条棱采三个点找平面、端点按容差成环、射线法判嵌套（孔中之岛是 depth 2）。**闭合圆棱根本不能采样**（实测每个百分比都报类型不匹配，这也是它过去在 `list_edges` 里没有坐标的原因），改用它自己的 measurable 读 `Radius`/`GetCenter`/`GetDirection`，整圆按 **πR²** 精确给面积。B30 实测：60×40×10 板 + 两个 D10 通孔 + 16×8 通槽 → **4 环 = 1 外 + 3 内**，外 2400.000、槽 128.000、孔各 78.54，**净面积 2114.920 对解析 2114.9204**；平板回 1 环 2400.000；材料中间的平面（z=5）**拒答**并给最近坐标；耗时 2.4 s / 4.2 s。  · [变更日志](CHANGELOG.md) · [Releases](https://github.com/wudahua/MCP_CATIA_MechDog/releases)
 
 > 让 AI 客户端通过 MCP，在 CATIA V5 里建**原生可编辑的实体特征**——并且每一步都能量回来。
 
-MCP_CATIA_MechDog 是运行在你自己 Windows 电脑上的本地 MCP 服务（stdio，可选 HTTP）。它把 CATIA V5 的 **COM Automation** 封装成 **160 个工具**（14 组），供 WorkBuddy、Claude Desktop、Cursor 等支持 MCP 的客户端调用：从一句需求出发，生成带草图、拉伸、切除、圆角、曲面与装配关系的 `.CATPart` / `.CATProduct`，保存到磁盘，再把体积、面积、面/边/顶点数读回来核对。
+MCP_CATIA_MechDog 是运行在你自己 Windows 电脑上的本地 MCP 服务（stdio，可选 HTTP）。它把 CATIA V5 的 **COM Automation** 封装成 **161 个工具**（14 组），供 WorkBuddy、Claude Desktop、Cursor 等支持 MCP 的客户端调用：从一句需求出发，生成带草图、拉伸、切除、圆角、曲面与装配关系的 `.CATPart` / `.CATProduct`，保存到磁盘，再把体积、面积、面/边/顶点数读回来核对。
 
 本仓库是 [daiemon12/catia-v5-mcp-server](https://github.com/daiemon12/catia-v5-mcp-server)（MIT，Adam M'HAMDI）的 **lite fork**：只保留「按书面规格把实体建出来、并且自己验证」这一条主线，只做加法与修补，不重写 COM 层。上游注释里那些实机验证过的坑，是本项目最大的资产。
 
@@ -144,7 +144,7 @@ executable = <同一个目录>\python.exe
 | --- | ---: | --- |
 | Document | 12 | 新建 / 打开 / 保存 / 关闭 / 列举，`catia_save_as_copy`；保存遇模态框会重试 |
 | Sketcher | 19 | 线、矩形、圆、椭圆、圆弧、轮廓、样条（含控制点 B 样条）、约束与尺寸；重开已关闭的草图、删单个元素；`catia_sketch_copy` 把轮廓复述到另一个平面；`catia_sketch_strokes` 一次画完整个字形轮廓 |
-| Part Design | 29 | 凸台、凹槽、旋转槽、旋转体、孔、圆角、倒角、阵列、镜像、抽壳、多截面实体、多体；圆角/倒角漏掉具名边时返回 `PARTIAL_EDGES_FAILED` 并列出成功与拒绝两组 |
+| Part Design | 30 | 凸台、凹槽、旋转槽、旋转体、孔、圆角、倒角、阵列、镜像、抽壳、多截面实体、多体；圆角/倒角漏掉具名边时返回 `PARTIAL_EDGES_FAILED` 并列出成功与拒绝两组 |
 | Generative Shape Design | 41 | 线框与曲面、提取、边界、缝合、曲面圆角、脊线、旋转/平移/环形阵列、法向平面、角度平面、旋转曲面与封闭、`catia_surface_engrave`、`catia_solid_tube`、`catia_gsd_splines`、`catia_solid_sweep_variable`（半径表扫掠，站点可为椭圆）、`catia_measure_deviation`、`catia_surface_probe`（沿给定方向求曲面高度，先自校准再出数） |
 | Assembly | 15 | 新建、加件、列举、约束（本机不可用，见下）、组件位姿读写（两种矩阵约定互报偏差与正交性）、**位姿快照/回填**（`catia_freeze_assembly`，Fix 约束做不到时的「冻结」）、重命名、复制、替换 |
 | Appearance | 3 | 装配按实例、零件按节点上色；写颜色会 flush 零件（不 `Update()` 不上屏） |
@@ -182,6 +182,11 @@ executable = <同一个目录>\python.exe
 4. **包围盒没有精确解** —— `Measurable.GetBox` / `GetBoundingBox` / `CenterOfGravity` / `MomentsOfInertia` / `GetPlane` / `GetAxisSystem` 在整体与单个面上**全部 raise**，`Part`/`Body`/`SPAWorkbench` 也没有 bbox 成员。曲面极值只能来自 STL 网格（0.5–0.7 % 下界），`method='exact'` 不是这套 API 能给的东西。
 
 - **锚点优先用 `point_at_mid`（0.3.171）**：`coords=true` 每行除了 `point_on_edge`（离本体重心最近的落点，短棱上会落到端点、被判歧义）还有 `point_at_mid`（这条棱自己的中点，实测 12/12；16 mm 凸台棱是 x=88.000 而不是端点 x=80.000）。闭合环（孔的边）没有中点，带 `point_at_mid_unknown` 并附 CATIA 原话。- **pad 的面积算术（0.3.171）**：回执给「轮廓面积 × 行程 = 最多能加多少」与实际增量；100% 就是整块棱柱都是新料（悬在外面），不到 100% 的部分是与已有料重叠。pad **不可能**加出比棱柱更多的材积，超过就是轮廓记录与实测不一致（回执写 UNVERIFIED）。
+- **建完就存，否则盘上是空件（0.3.175）**：`catia_new_part` 只把**空件**落盘；特征在内存里。`catia_run_plan` 现在默认 `auto_save=true`，成功后保存它碰过的文档；手写调用序列时要自己 `catia_save_document`。判据是 `Document.Saved`：建完特征它变 False，不存就关闭再打开是「holds no solid」。
+- **反算半径的容差要跟自己的接缝容差对齐（0.3.176）**：`center+p1+p2` 不给 `radius` 时，两端半径差曾按 1e-6 相对判（R16.36 上 1.6e-5 mm），比接缝 0.001 mm 紧 50 倍；现在限值是 0.5%·R（不低于 0.002 mm），限值内照画、半径取两端均值、圆心按劈叉微移，回执报劈叉值。实测 0.0006 mm 劈叉的半圆盘 pad = 1570.8906，与解析值同数。
+- **面环数只能重建（0.3.177）**：`catia_face_loops(axis='z', side='max')` 数外环/内环；闭合圆棱用 measurable 的 Radius/GetCenter 精确给 πR²，开放曲线按 0.5 mm 采样（面积约低 0.2%）；平面不在实体上时 `NO_PLANAR_FACE` 拒答，而不是回 0 环。
+- **闭合校验要看整张草图（0.3.176）**：`catia_sketch_profile` 现在与草图中已有的线/弧/样条配对；曲线后画时传 `pending_curves=n`（n 条最多补 2n 个端点），否则"这里画线与弧、下一步画样条"会收到假的 NOT CLOSED（报告三件 8 of 168 之类，随后都闭合成功）。
+- **重建零件会让引用它的装配断链（0.3.175）**：`.CATProduct` 记的是文档内部 id，不是路径，所以 `new_part(overwrite=true)` 之后实例回「part not loaded」。回执会点名同目录里引用了它的已保存装配；修法是开装配后一次 `catia_replace_component(component_name=[...], file_path=..., keep_name=true)`。
 - **要「装得下」就得用精确极值（0.3.174）**：`catia_get_bounding_box` 走网格，曲面是**下界**（旋转椭圆实测短 0.0464 mm、0.176%），下界证不了「装得下」。`catia_get_extreme_point(axis='all')` 用平面间隙相减，六面精确到 0.000000、默认证明到 0.001 mm。材料整体离开基准面时它**拒答**（`DISTANCE_UNAVAILABLE`）——那时那个距离算子实测会给 0.0。
 - **不规则孔位用 `catia_user_pattern`（0.3.174）**：一个孔 + 一张点草图，种子**保留**，N 个点 = **N+1** 个孔（实测 4 孔、2269.8007 mm³、4 个 r=4.25 面、3 个树元素）；规则栅格仍用 `catia_rect_pattern`。
 - **一圈圆角要一次选完（0.3.170）**：4 条棱各自成特征时只成 2 条，因为第二条要在第一条的圆角面上收口；一次调用选全部棱则是一个特征、CATIA 自己收口（实测 4/4、10 面、0.96x）。**`tangency` 现在也会回滚**（`CHAIN_PROPAGATED`），因为它可能顺着既有的圆角面继续走——7.44x 回 `ok: true` 就是这么把零件改坏的；要整条链请显式 `allow_overcut=true`。

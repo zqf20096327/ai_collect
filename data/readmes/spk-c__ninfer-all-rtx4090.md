@@ -1,18 +1,101 @@
-# NInfer-all RTX 4090 — Local LLM Inference Engine for Windows & CUDA
+# NInfer-all RTX 4090 - Qwen4 & Local LLM Inference on Windows, Linux and CUDA
 
-**Run local large language models on NVIDIA GeForce RTX 4090 (24 GB) with native Ada Lovelace SM89 CUDA kernels, a portable Windows build, and OpenAI-compatible serving.** An independently maintained C++/CUDA inference project derived from [NInfer-all](https://github.com/iamwavecut/ninfer-all), focused on reproducible inference performance, numerical correctness and long-context stability.
+**Run Qwen4-35B-A3B and other local large language models on NVIDIA GeForce RTX 4090 (24 GB) with native Ada Lovelace SM89 CUDA kernels, portable Windows/Linux builds and OpenAI-compatible serving.** **v0.1.12 Stable includes native Qwen4-35B-A3B support**, with MTP, DFlash2 and vision on compatible model artifacts. An independently maintained C++/CUDA inference project derived from [NInfer-all](https://github.com/iamwavecut/ninfer-all), focused on reproducible inference performance, numerical correctness and long-context stability.
 
 [![Latest stable release](https://img.shields.io/github/v/release/spk-c/ninfer-all-rtx4090?label=stable%20release)](https://github.com/spk-c/ninfer-all-rtx4090/releases/latest)
 [![Windows release pipeline](https://github.com/spk-c/ninfer-all-rtx4090/actions/workflows/rtx4090-auto-release.yml/badge.svg)](https://github.com/spk-c/ninfer-all-rtx4090/actions/workflows/rtx4090-auto-release.yml)
+[![Qwen4](https://img.shields.io/badge/Qwen4-35B--A3B-615fff)](docs/qwen4-35b-a3b.md)
+[![CUDA 12.9](https://img.shields.io/badge/CUDA-12.9-76B900)](docs/rtx4090-linux-release.md)
 [![CUDA 13.4](https://img.shields.io/badge/CUDA-13.4-76B900)](docs/rtx4090.md)
 [![Ada SM89](https://img.shields.io/badge/RTX%204090-SM89-76B900)](docs/rtx4090.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/spk-c/ninfer-all-rtx4090?style=flat)](https://github.com/spk-c/ninfer-all-rtx4090/stargazers)
 [![Release downloads](https://img.shields.io/github/downloads/spk-c/ninfer-all-rtx4090/total?label=release%20downloads)](https://github.com/spk-c/ninfer-all-rtx4090/releases)
 
-**[Hugging Face model collection](https://huggingface.co/collections/SPK1337/ninfer-rtx-4090-local-llm-models-6b0aa2a573427605f5acb6f8)** · **[Project website](https://spk-c.github.io/ninfer-all-rtx4090/)** · **[Download Windows binaries](https://github.com/spk-c/ninfer-all-rtx4090/releases)** · [RTX 4090 guide](docs/rtx4090.md) · [Built-in Monitor](#built-in-live-monitoring-dashboard) · [Model artifacts](#supported-models) · [Benchmarks](#rtx-4090-benchmarks) · [Build from source](#build-from-source-windows) · [FAQ](#rtx-4090-local-llm-faq) · [Upstream documentation](docs/README.md)
+**[Hugging Face model collection](https://huggingface.co/collections/SPK1337/ninfer-rtx-4090-qwen4-and-local-llm-models-6b0aa2a573427605f5acb6f8)** · **[Project website](https://spk-c.github.io/ninfer-all-rtx4090/)** · **[Download release binaries](https://github.com/spk-c/ninfer-all-rtx4090/releases)** · **[Install / package managers](#install-with-your-package-manager)** · [RTX 4090 guide](docs/rtx4090.md) · [Built-in Monitor](#built-in-live-monitoring-dashboard) · [Model artifacts](#supported-models) · [Benchmarks](#rtx-4090-benchmarks) · [Build from source](#build-from-source-windows) · [FAQ](#rtx-4090-local-llm-faq) · [Upstream documentation](docs/README.md)
 
-**Start with the v0.1.8 portable binary, no local CUDA compilation needed.** Recorded serving throughput for a Qwen3.8-27B IQ3_S model with DFlash2 on one RTX 4090: **146.6 tok/s median, 215.5 tok/s P90** across 1,831 completed requests. These are workload-specific observations, not guaranteed rates or a comparison with other inference engines. [Measurement details](#real-world-serving).
+**[Download NInfer v0.1.12 Stable](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.12)** for Windows or Linux, CUDA 12.9/13.4. No local compilation needed. All four archives passed hosted build/package/loader and checksum verification; exact-release RTX 4090 inference qualification is pending.
+
+## Qwen4-35B-A3B - native NInfer support
+
+Qwen4 (Qwen 4) is supported in **v0.1.12 Stable** with native GGUF-to-NInfer conversion, MTP speculative decoding, optional RadixArk DFlash2 drafting, vision and a separate n-gram/PLE table. Dense Qwen4 support is implemented for the documented geometry; public dense checkpoints still require qualification. [Install v0.1.12](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.12); v0.1.10 predates Qwen4 support.
+
+### Ready-to-run community Qwen4 models
+
+| Native NInfer v3 model | MTP / DFlash2 | Vision | Model files |
+| --- | --- | --- | --- |
+| [SPK1337 OrcaRouter Abliterated](https://huggingface.co/SPK1337/Qwen4-35B-A3B-OrcaRouter-Abliterated-MTP-DFlash2-NInfer-v3) | Both variants | Text only | 33.29 / 33.83 GB |
+| [SPK1337 Heretic SMX3_XL](https://huggingface.co/SPK1337/Qwen4-35B-A3B-Uncensored-MTP-DFlash2-Vision-NInfer-v3) | Both variants | Tower included; vision inference not yet qualified | 39.97 / 40.51 GB |
+
+These model files include their n-gram tables and support host expert offloading. No extra conversion is needed. Earlier development-runtime short-prompt benchmarks reached 199.9 and 194.2 tok/s respectively; these are not v0.1.12 measurements. See each model card for the exact configurations.
+
+### Upstream model alternatives (separate n-gram table)
+
+| Upstream Qwen4-35B-A3B artifact | Model size | Notes |
+| --- | ---: | --- |
+| [UD-IQ1_S](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-IQ1_S-NInfer-v3) | 10.10 GiB | Lower-memory starting point |
+| [UD-IQ4_XS](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-IQ4_XS-NInfer-v3) | 20.15 GiB | Tight VRAM budget on a 24 GB card |
+| [UD-Q4_K_M](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-Q4_K_M-NInfer-v3) | 23.11 GiB | May need expert offloading |
+| [IQ4_NL / Q8_0 n-gram tables](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3) | 10.73 / 20.27 GiB | Separate required table; choose residency according to available memory |
+
+The model sizes exclude the n-gram table, KV cache, runtime buffers and optional DFlash2 weights. Start with a conservative context size and measure actual memory use. MTP is included in the listed artifacts; DFlash2 requires a compatible attached drafter. These are upstream artifacts, not newly GPU-qualified RTX 4090 release packages.
+
+[Qwen4 RTX 4090 guide](https://spk-c.github.io/ninfer-all-rtx4090/qwen4.html) | [Qwen4 conversion and launch instructions](docs/qwen4-35b-a3b.md) | [Dense Qwen4](docs/qwen4-dense.md) | [v0.1.12 highlights](docs/releases/rtx4090-v0.1.12.md).
+
+## Install with your package manager
+
+[![npm](https://img.shields.io/npm/v/ninfer-rtx4090?logo=npm&label=npm&color=CB3837)](https://www.npmjs.com/package/ninfer-rtx4090)
+[![PyPI](https://img.shields.io/pypi/v/ninfer-rtx4090?logo=pypi&label=PyPI&color=3775A9)](https://pypi.org/project/ninfer-rtx4090/)
+[![GHCR](https://img.shields.io/badge/Docker-GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/spk-c/ninfer-all-rtx4090/pkgs/container/ninfer-all-rtx4090)
+[![Distribution CI](https://github.com/spk-c/ninfer-all-rtx4090/actions/workflows/package-distribution.yml/badge.svg)](https://github.com/spk-c/ninfer-all-rtx4090/actions/workflows/package-distribution.yml)
+
+**No local compilation.** Install a lightweight launcher with npm or PyPI, then let it download the checksum-verified native SM89 build. Model weights are separate.
+
+```sh
+npm install -g ninfer-rtx4090
+ninfer doctor
+ninfer setup
+```
+
+Or use Python 3.12+:
+
+```sh
+python -m pip install ninfer-rtx4090
+ninfer doctor
+ninfer setup
+```
+
+| Distribution | Install / registry | Platform |
+| --- | --- | --- |
+| [npm](https://www.npmjs.com/package/ninfer-rtx4090) | `npm install -g ninfer-rtx4090` | Windows / Linux |
+| [PyPI](https://pypi.org/project/ninfer-rtx4090/) | `python -m pip install ninfer-rtx4090` | Windows / Linux |
+| [Docker / GHCR](https://github.com/spk-c/ninfer-all-rtx4090/pkgs/container/ninfer-all-rtx4090) | [CUDA 12.9 / 13.4 images](docs/package-managers.md#docker--ghcr) | Linux containers |
+| [Scoop](docs/package-managers.md#scoop) | [CUDA 12.9 manifest](https://github.com/spk-c/ninfer-all-rtx4090/releases/latest/download/ninfer-rtx4090.json) · [CUDA 13.4 manifest](https://github.com/spk-c/ninfer-all-rtx4090/releases/latest/download/ninfer-rtx4090-cuda13.json) | Windows |
+| [Chocolatey](https://community.chocolatey.org/packages/ninfer-rtx4090) | `choco install ninfer-rtx4090` (after approval) | Windows |
+| [WinGet](https://github.com/microsoft/winget-pkgs/pull/496911) | `winget install --id SPKC.NInferRTX4090 --exact` (after approval) | Windows |
+
+Registry versions may lag the GitHub release while automated publishing runs. For Docker, pull the current published stable CUDA 13.4 image with `docker pull ghcr.io/spk-c/ninfer-all-rtx4090:latest`. Use `:cuda12.9` for the CUDA 12.9 runtime, or a versioned tag for reproducible deployments.
+
+**[Full installation and update guide →](docs/package-managers.md)** · [Driver and CUDA requirements](docs/package-managers.md#requirements) · [Manual downloads](https://github.com/spk-c/ninfer-all-rtx4090/releases/latest)
+
+npm requires Node.js 22+ and `tar`; PyPI requires Python 3.12+. Both select CUDA 12.9 or 13.4 automatically. Chocolatey and WinGet are subject to registry approval. The four portable release variants and their individual qualification levels are documented below.
+
+### v0.1.12 Stable downloads and compatibility
+
+| Platform | CUDA Toolkit | GPU target | Download | SHA-256 | Qualification |
+| --- | --- | --- | --- | --- | --- |
+| Windows x64 | 13.4.3 | SM89 | [586 MB](https://github.com/spk-c/ninfer-all-rtx4090/releases/download/rtx4090-v0.1.12/ninfer-windows-x64-cuda13.4-sm89-e8ec4c32438e.7z.001) | [Checksums](https://github.com/spk-c/ninfer-all-rtx4090/releases/download/rtx4090-v0.1.12/SHA256SUMS-ninfer-windows-x64-cuda13.4-sm89-e8ec4c32438e.txt) | Hosted CPU CTest + package/loader |
+| Windows x64 | 12.9.2 | SM89 | [652 MB](https://github.com/spk-c/ninfer-all-rtx4090/releases/download/rtx4090-v0.1.12/ninfer-windows-x64-cuda12.9-sm89-e8ec4c32438e.7z.001) | [Checksums](https://github.com/spk-c/ninfer-all-rtx4090/releases/download/rtx4090-v0.1.12/SHA256SUMS-ninfer-windows-x64-cuda12.9-sm89-e8ec4c32438e.txt) | Hosted build/package/loader |
+| Linux x64 | 13.4.3 | SM89 | [857 MB](https://github.com/spk-c/ninfer-all-rtx4090/releases/download/rtx4090-v0.1.12/ninfer-linux-x64-cuda13.4-sm89-e8ec4c32438e.tar.gz.001) | [Checksums](https://github.com/spk-c/ninfer-all-rtx4090/releases/download/rtx4090-v0.1.12/SHA256SUMS-ninfer-linux-x64-cuda13.4-sm89-e8ec4c32438e.txt) | Hosted build/package/loader |
+| Linux x64 | 12.9.2 | SM89 | [1,004 MB](https://github.com/spk-c/ninfer-all-rtx4090/releases/download/rtx4090-v0.1.12/ninfer-linux-x64-cuda12.9-sm89-e8ec4c32438e.tar.gz.001) | [Checksums](https://github.com/spk-c/ninfer-all-rtx4090/releases/download/rtx4090-v0.1.12/SHA256SUMS-ninfer-linux-x64-cuda12.9-sm89-e8ec4c32438e.txt) | Hosted build/package/loader |
+
+[All release assets](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.12) | [Linux and CUDA compatibility guide](docs/rtx4090-linux-release.md). All four variants are published. Linux targets Debian 13 (glibc 2.41 or newer). Stable promotion was maintainer-approved before real-GPU qualification; use [v0.1.10](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.10) as the previously GPU-qualified Windows CUDA 13.4 fallback (without Qwen4).
+
+**What's new in v0.1.12:** native Qwen4-35B-A3B MTP/DFlash2 and vision support, dense Qwen4 implementation, Hy4-Flash, faster SM89 PLE/QSA/sampling, improved context cache, four-platform CI and automated package distribution. [Release notes](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.12).
+
+**v0.1.10 changes:** improved exact-capacity hybrid KV-cache admission and Vision recovery, faster n-gram proposal preparation and ASCII NFC normalization, hardened adaptive draft feedback and DirectStorage fallback. The extracted Windows CUDA 13.4 archive passed the fixed 196,608-token Huihui mixed-Vision smoke test (up to 4K), including near-limit cache recovery. No general agent-coding speedup or multi-hour stability guarantee is claimed.
+
+Historical measurement: Recorded serving throughput for a Qwen3.8-27B IQ3_S model with DFlash2 on one RTX 4090: **146.6 tok/s median, 215.5 tok/s P90** across 1,831 completed requests. These are workload-specific observations, not guaranteed rates or a comparison with other inference engines. [Measurement details](#real-world-serving).
 
 If you use NInfer-all RTX 4090 or want to follow its development, consider starring the repository and sharing your own reproducible results. [Watch releases](https://github.com/spk-c/ninfer-all-rtx4090/releases) · [Report an issue or benchmark](https://github.com/spk-c/ninfer-all-rtx4090/issues/new/choose).
 
@@ -20,9 +103,9 @@ If you use NInfer-all RTX 4090 or want to follow its development, consider starr
 
 | Area | RTX 4090 focus |
 | --- | --- |
-| Native GPU target | Ada Lovelace, compute capability 8.9, native `sm_89` Windows x64 builds with CUDA 13.4 |
+| Native GPU target | Ada Lovelace, compute capability 8.9, native `sm_89`; Windows/Linux CUDA 12.9 and 13.4; v0.1.12 hosted verification, v0.1.10 historical GPU qualification |
 | Local LLM serving | OpenAI- and Anthropic-compatible APIs, CLI and model-specific launch profiles |
-| Model families | Qwen3.5/3.6/3.8, Flash-Next, Ternary Bonsai 2/2.5, Gemma 4, Flint, DeepSeek-V4.1 and Inkling 2 via upstream |
+| Model families | Qwen3.5/3.6/3.8, Flash-Next, Qwen4-35B-A3B and dense Qwen4 implementation, Ternary Bonsai 2/2.5, Gemma 4, Flint, DeepSeek-V4.1, Hy4-Flash and Inkling 2; model-specific qualification varies |
 | Speculative decoding | DFlash2, DSpark, MTP and other model-dependent draft backends; measured draft-width and prefill tuning |
 | Quantization and memory | GGUF conversion, IQ3_S/IQ4_XS, quantized KV cache, hybrid prefix caching and model-dependent host/disk expert residency |
 | Built-in monitoring | Read-only browser dashboard, live token rates, NVIDIA GPU sensors, DFlash2 acceptance, KV occupancy and request metadata |
@@ -124,6 +207,9 @@ See the [Windows archive guide](docs/release-archive-windows.md), [CLI options](
 
 ## RTX 4090 benchmarks
 
+**[Benchmark index and December v0.1.10 evidence](BENCHMARKS.md)** — per-run agentic coding, Wavecut/RC2 comparisons, prefill, resource policies, exact archive Vision smoke, JSON and CSV downloads. Development measurements are distinguished from the released binary.
+
+
 ### Real-world serving
 
 [Huihui Qwen3.8-27B GSQ-RCO IQ3_S Vision + DFlash2 + MTP](https://huggingface.co/SPK1337/Huihui-Qwen3.8-27B-Uncensored-GSQ-RCO-IQ3S-Vision-DFlash2-MTP-NInfer), RTX 4090, CUDA 13.4, DFlash2 K=5:
@@ -188,10 +274,18 @@ One observed request per length with 2,048 output tokens; not comparable to the 
 
 ## Release and development status
 
+- **v0.1.12:** [latest stable release](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.12) with native Qwen4-35B-A3B, MTP/DFlash2, vision, dense Qwen4 implementation and Hy4-Flash. All four hosted builds and Windows CPU CTest passed; exact-release GPU qualification remains pending. Supersedes unpublished v0.1.11.
+
 - **v0.1.3:** published portable Windows archive verified on a real RTX 4090 with two successful real-model smoke requests. [Verification evidence](docs/releases/rtx4090-v0.1.3-gpu-verification.md).
-- **v0.1.8:** [latest regular Windows release](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.8), native SM89 CUDA 13.4, exact extracted archive smoke verified with Inkling 2 DFlash2 K7, DSpark K3 and Qwen DFlash2 K7. Source `71b5582`; no exhaustive or long-duration qualification implied.
+- **v0.1.10:** [previous stable release](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.10), locally GPU-qualified native SM89 CUDA 13.4. 384 native tests passed, 56 historical skips, no failures or new skips; extracted fixed-196K mixed-Vision recovery passed. [Roadmap qualification and limitations](docs/performance/rtx4090-upstream-roadmap-status-2026-12-03.md). Windows CUDA 12.9 and Linux CUDA 12.9/13.4 are published compatibility variants.
+- **v0.1.9:** [previous stable Windows release](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.9), native SM89 CUDA 13.4. The final extracted package passed three real-model inference requests with exact output hashes matching the earlier RC2 smoke tests. [Validation details and limitations](https://github.com/spk-c/ninfer-all-rtx4090/blob/001f0a984ba6d29faeee1e2300d84de25d3ef719/docs/performance/rtx4090-v019-rc2-release-validation-2026-12-02.md); no multi-hour stability claim.
+- **v0.1.8:** [previous stable Windows release](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.8), native SM89 CUDA 13.4, exact extracted archive smoke verified with Inkling 2 DFlash2 K7, DSpark K3 and Qwen DFlash2 K7. Source `71b5582`; no exhaustive or long-duration qualification implied.
 - **v0.1.4:** [previous stable Windows release (real GPU smoke verified)](https://github.com/spk-c/ninfer-all-rtx4090/releases/tag/rtx4090-v0.1.4), with upstream sync, SM89 architecture backports, opt-in flat draft/target graphs, attention buckets, bounded startup calibration and restricted live KV-pressure replay. [Exact release verification](docs/releases/rtx4090-v0.1.4-gpu-verification.md). See [PR #44](https://github.com/spk-c/ninfer-all-rtx4090/pull/44) and the [release pipeline](https://github.com/spk-c/ninfer-all-rtx4090/actions/workflows/rtx4090-auto-release.yml).
-- Experimental graph, recovery and arithmetic paths remain opt-in. A successful hosted build is not real-GPU validation; a prerelease requires independent hardware qualification before stable promotion.
+- Experimental graph, recovery and arithmetic paths remain opt-in. A successful hosted build is not real-GPU validation; compatibility assets attached to a stable Windows release do not inherit its GPU qualification.
+
+## Release infrastructure
+
+Maintainer builds use an isolated private Hugging Face compiler cache with ten-minute checkpoints and verified release backups. The first Windows CUDA 12.9 and both Linux CUDA builds completed successfully with the new cache. A single release tag now dispatches all four variants; publication waits for all verified archives and refreshes the website automatically. See [release matrix and warm-cache measurements](docs/rtx4090-release-matrix.md), [Linux and CUDA releases](docs/rtx4090-linux-release.md) and [Windows build cache](docs/rtx4090-windows-hf-cache.md). No Hugging Face token is required to download public release packages or run local inference.
 
 ## Build from source (Windows)
 
@@ -238,9 +332,12 @@ Report reproducible RTX 4090 issues with your commit/version, driver, model arti
 ## Upstream NInfer-all overview
 
 A C++/CUDA inference engine for the Qwen3.5 model family (Qwen3.6 and Qwen3.8 27B, Qwen3.6-35B-A3B,
-their fine-tunes, Ternary Bonsai 2 and 2.5 and the 27B looped by Jason Titus's adapter), Qwen3.8-Flash-Next and Edge0's latent-MoE models built on it,
-Gemma 4 26B-A4B and 31B, Recursive's Flint, DeepSeek-V4.1-Flash and Thinking Machines' looped
-Inkling 2 Mini, on NVIDIA GPUs from Volta to consumer Blackwell, from 8 GB of memory. It serves the
+their fine-tunes, Ternary Bonsai 2 and 2.5 and the 27B looped by Jason Titus's adapter),
+Qwen3.8-Flash-Next (also looped by his adapter) with dense Qwen4, Qwen4-35B-A3B and Edge0's latent-MoE
+models built on it,
+Gemma 4 26B-A4B and 31B, Recursive's Flint, DeepSeek-V4.1-Flash (also looped by his adapter),
+Tencent's Hy4-Flash and Thinking Machines' looped Inkling 2 Mini, on NVIDIA GPUs from Volta to consumer Blackwell, from 8 GB of
+memory. It serves the
 OpenAI, Anthropic and llama.cpp APIs from one GPU, or from up to eight as pipeline stages on Linux. The same chat model
 answers [typed decisions](docs/serving.md#typed-decisions): choice, yes/no and score questions about
 a state, each option with its probability, through TypeSafe's System One and OpenAI's Decisions APIs.
@@ -263,6 +360,9 @@ carries the work of several forks; [CONTRIBUTORS.md](CONTRIBUTORS.md) credits ea
 
 <!-- Novelties only: a new model, family, artifact, platform, option, endpoint, format or mode, or a measured speedup of a path that worked. No fixes of any kind (crashes, wrong output, failed starts, missed cases, regressions and the speedups that win them back, the options and defaults they bring), no guards, diagnostics, internal, CI, build, test or documentation changes, and no chronicle: a date without a novelty gets no line. One line per date, a few words per item, each linked to the document with its details; the item explains nothing: no descriptions, mechanisms, conditions, option values, model lists, measurements or hardware. Full rule: CONTRIBUTING.md, "Documentation describes the current state". -->
 
+- **2026-12-04:** [Qwen4-35B-A3B](docs/qwen4-35b-a3b.md), [published](#qwen4-35b-a3b); [dense Qwen4](docs/qwen4-dense.md); [Tencent Hy4-Flash](docs/hy4-flash.md); [faster Qwen4-35B-A3B decoding](docs/qwen4-35b-a3b.md#speed-on-an-rtx-3090); [Qwen4-35B-A3B DFlash2 drafting](docs/qwen4-35b-a3b.md#dflash2-drafting).
+- **2026-12-03:** [Looped DeepSeek-V4.1-Flash](docs/looped-qwen.md#looped-deepseek-v41), [published](#looped-deepseek-v41-flash).
+- **2026-12-02:** [Looped Qwen3.8-Flash-Next](docs/looped-qwen.md#looped-qwen38-flash-next), [published](#looped-qwen38-flash-next).
 - **2026-12-01:** [W4A4 GGUF experts](docs/gguf.md#products); faster [Inkling 2 prefill](docs/inkling2.md#what-runs); Inkling 2's [LoopCD-Logits](docs/inkling2.md#loopcd-logits).
 - **2026-11-30:** [Looped Qwen3.8-27B](docs/looped-qwen.md), [published](#looped-qwen38-27b); [loop adapters](docs/looped-qwen.md#running) for dense Qwen3.5-core models; Inkling 2's [LoopCD-Hidden](docs/inkling2.md#loopcd-hidden); typed decisions [reasoning on near ties](docs/serving.md#typed-decisions); [hot expert placement](docs/maintainer/pipeline-stages.md#expert-parallelism-of-the-other-moe-families); faster Inkling 2 [UD-Q8_K_XL prefill](docs/inkling2.md#ud-q8_k_xl).
 - **2026-11-29:** Faster [Gemma 4](docs/gemma4.md#what-runs), [Flint](docs/flint.md#what-runs), [Qwen3.6-35B-A3B](docs/maintainer/qwen3_5-model.md#prefill-decode-and-mtp) and [GGUF](docs/gguf.md#products) decode.
@@ -435,11 +535,11 @@ Every card by name, with what has run on it:
 
 Each name links to its Hugging Face card. `hf download REPO FILE.ninfer --local-dir models` fetches a file, and the
 programs also take the repository itself in place of a path ([artifacts from the Hub](docs/cli.md#artifacts-from-the-hugging-face-hub)).
-The Bonsai, GSQ-RCO, looped, Flash-Next, Edge0, Gemma 4, Flint, DeepSeek-V4.1-Flash and Inkling 2 artifacts use formats that only this engine reads.
+The Bonsai, GSQ-RCO, looped, Flash-Next, Edge0, Qwen4-35B-A3B, Gemma 4, Flint, DeepSeek-V4.1-Flash and Inkling 2 artifacts use formats that only this engine reads.
 Rows go from the fewest bits per weight to the most.
 ✓ means the artifact carries the component, — that it does not.
 Drafting lists the drafters the artifact carries; a linked one is an artifact of its own.
-Flash-Next, Edge0 and DeepSeek-V4.1-Flash models also need an n-gram table, an artifact of its own:
+Flash-Next, Edge0, Qwen4-35B-A3B and DeepSeek-V4.1-Flash models also need an n-gram table, an artifact of its own:
 their Notes link it, and [N-gram tables](#n-gram-tables) lists them all.
 
 ### Ternary Bonsai 2 27B
@@ -492,6 +592,25 @@ artifact keeps its own drafters, and without `--loop-adapter` it runs as before
 | [GSQ-RCO IQ3_S](https://huggingface.co/WaveCut/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-NInfer-v3) | 54.24 | GGUF blocks: ISTA-DASLab's GSQ-RCO 3.5 bits | ✓ | MTP<br>DFlash2 | Shared-Q8_0 MTP, incoai's Q4_0 DFlash2 drafter; requires an n-gram table ([IQ4_NL](https://huggingface.co/WaveCut/Qwen3.8-Flash-Next-ngram-table-NInfer-v3) or [FP8](https://huggingface.co/WaveCut/Edge0-ngram-table-FP8-NInfer-v3)) |
 | [UD-IQ3_XXS](https://huggingface.co/WaveCut/Qwen3.8-Flash-Next-UD-IQ3_XXS-NInfer-v3) | 54.66 | GGUF blocks: Unsloth Dynamic v3.1 | ✓ | MTP<br>DFlash2 | Shared-Q8_0 MTP, incoai's Q4_0 DFlash2 drafter; requires an n-gram table ([IQ4_NL](https://huggingface.co/WaveCut/Qwen3.8-Flash-Next-ngram-table-NInfer-v3) or [FP8](https://huggingface.co/WaveCut/Edge0-ngram-table-FP8-NInfer-v3)) |
 
+### Looped Qwen3.8-Flash-Next
+
+| Model | Size, GiB | Weights | Vision | Drafting | Notes |
+|---|---:|---|:-:|---|---|
+| [Loop adapter](https://huggingface.co/WaveCut/Looped-Qwen3.8-Flash-Next-Adapter-NInfer-v3) | 0.26 | FP32, as published | — | — | An overlay: `--loop-adapter` attaches it to the Q2_0, IQ3_S, UD-IQ2_XS or UD-IQ3_XXS artifact above; the Coder IQ1_M build, with 256 experts a layer, refuses it |
+
+The merged loop adapter (`ckpt_final`) runs two passes over layers 16-31; the base artifact keeps
+its drafters, and without `--loop-adapter` it runs as before
+([Looped Qwen3.8-Flash-Next](docs/looped-qwen.md#looped-qwen38-flash-next)).
+
+### Qwen4-35B-A3B
+
+| Model | Size, GiB | Weights | Vision | Drafting | Notes |
+|---|---:|---|:-:|---|---|
+| [UD-IQ1_S](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-IQ1_S-NInfer-v3) | 10.10 | GGUF blocks, IQ1_S to IQ2_XS experts | ✓ | MTP | Unsloth's UD-IQ1_S GGUF byte for byte, its Q4_K hyper-connection matrices in Q8_0; requires an n-gram table ([IQ4_NL or Q8_0](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3)) |
+| [UD-IQ4_XS](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-IQ4_XS-NInfer-v3) | 20.15 | GGUF blocks, IQ4_XS and Q4_K experts | ✓ | MTP | Unsloth's UD-IQ4_XS GGUF byte for byte, its Q6_K and Q5_K hyper-connection matrices in Q8_0; requires an n-gram table ([IQ4_NL or Q8_0](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3)) |
+| [UD-Q4_K_M](https://huggingface.co/WaveCut/Qwen4-35B-A3B-UD-Q4_K_M-NInfer-v3) | 23.11 | GGUF blocks, IQ4_XS to Q6_K experts | ✓ | MTP | Unsloth's UD-Q4_K_M GGUF byte for byte, its MTP block's Q5_K hyper-connection matrices in Q8_0; requires an n-gram table ([IQ4_NL or Q8_0](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3)) |
+| [Q8_0](https://huggingface.co/WaveCut/Qwen4-35B-A3B-Q8_0-NInfer-v3) | 36.67 | GGUF Q8_0 blocks | ✓ | MTP | Unsloth's Q8_0 GGUF byte for byte; requires an n-gram table ([Q8_0 or IQ4_NL](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3)) |
+
 ### Edge0
 
 | Model | Size, GiB | Weights | Vision | Drafting | Notes |
@@ -521,6 +640,16 @@ artifact keeps its own drafters, and without `--loop-adapter` it runs as before
 |---|---:|---|:-:|---|---|
 | [GSQ-RCO IQ1_M](https://huggingface.co/WaveCut/DeepSeek-V4.1-Flash-1017-GSQ-RCO-IQ1_M-NInfer-v3) | 117.18 | GGUF blocks, IQ1_S to IQ2_S experts | ✓ | DSpark | ISTA-DASLab's GGUF byte for byte; experts in host memory or on disk; vision tower (images); DSpark drafter (`--spec dspark`) or context lookup; requires the [Engram table](https://huggingface.co/WaveCut/DeepSeek-V4.1-Flash-Engram-IQ4_NL-NInfer-v3) |
 | [GSQ-RCO Coder IQ2_XXS](https://huggingface.co/WaveCut/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-IQ2_XXS-NInfer-v3) | 71.85 | GGUF blocks, IQ1_M to IQ2_XS experts | ✓ | DSpark | ISTA-DASLab's expert-pruned coding build byte for byte, 192 of 384 experts per block; otherwise as the IQ1_M artifact; requires the [Engram table](https://huggingface.co/WaveCut/DeepSeek-V4.1-Flash-Engram-IQ4_NL-NInfer-v3) |
+
+### Looped DeepSeek-V4.1-Flash
+
+| Model | Size, GiB | Weights | Vision | Drafting | Notes |
+|---|---:|---|:-:|---|---|
+| [Loop adapters](https://huggingface.co/WaveCut/Looped-DeepSeek-V4.1-Flash-Adapter-NInfer-v3) | 0.13 each | FP32, as published | — | — | Two overlays, checkpoints `r5a-000300` and `r5a-000250`: `--loop-adapter` attaches either to the IQ1_M or Coder IQ2_XXS artifact above |
+
+Either checkpoint runs two passes over blocks 24-35, `r5a-000250` with LoopCD 0.3; the base
+artifact keeps its drafter and vision tower, and without `--loop-adapter` it runs as before
+([Looped DeepSeek-V4.1](docs/looped-qwen.md#looped-deepseek-v41)).
 
 ### Inkling 2 Mini
 
@@ -553,6 +682,14 @@ Perplexity: the first 40 KB of WikiText, INT8 KV, one A40.
 |---|---:|---|:-:|---|---|
 | [IQ4_NL](https://huggingface.co/WaveCut/Qwen3.8-Flash-Next-ngram-table-NInfer-v3) | 26.92 | IQ4_NL blocks, 90 bytes a row: the GSQ-RCO and Unsloth releases' table byte for byte | ✓ | Flash-Next builds, Coder | 2.542153 · 5.017691 |
 | [FP8](https://huggingface.co/WaveCut/Edge0-ngram-table-FP8-NInfer-v3) | 48.38 | FP8 E4M3 codes and an FP16 scale, 162 bytes a row: Edge0's `ple-fp8.gguf` codes byte for byte, its one scale in every row | ✓ | Edge0 builds | 2.531971 · 4.964565 |
+
+Qwen4-35B-A3B models read either of its two tables, 128 values a row; Flash-Next's and Edge0's
+tables do not fit them. Perplexity: the first 40 KB of WikiText, BF16 KV, one RTX A6000.
+
+| Table | Size, GiB | Rows | Hot-row profile | Named by | Perplexity: UD-Q4_K_M · Q8_0 |
+|---|---:|---|:-:|---|---|
+| [IQ4_NL](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3) | 10.73 | IQ4_NL blocks, 72 bytes a row: the table shard of Unsloth's UD-IQ1_S to UD-Q4_K_XL byte for byte | — | UD-IQ1_S, UD-IQ4_XS, UD-Q4_K_M | 6.586407 · 6.560306 |
+| [Q8_0](https://huggingface.co/WaveCut/Qwen4-35B-A3B-ngram-table-NInfer-v3) | 20.27 | Q8_0 blocks, 136 bytes a row: the table shard of Unsloth's Q8_0 and UD-Q6_K to UD-Q8_K_XL byte for byte | — | Q8_0 | 6.582979 · 6.565311 |
 
 DeepSeek-V4.1-Flash models read the Engram table, the release's IQ4_NL rows with a hot-row profile
 (`--ngram-residency ram-hot`).
@@ -782,7 +919,12 @@ docker run --rm --gpus all -p 8080:8080 --ulimit memlock=-1 -w / \
   Bonsai 2 and 2.5. `--loop-adapter` attaches the published adapter, an overlay file of its own, to
   any of them. Every pass keeps its own keys, values and states; the context cache, CUDA Graphs,
   every drafter, pipeline stages and tensor parallelism run per visit, and `--loop-passes`,
-  `--loop-cd-omega` and `--loop-cd-ref` change the depth and LoopCD at startup.
+  `--loop-cd-omega` and `--loop-cd-ref` change the depth and LoopCD at startup. His
+  [Looped Qwen3.8-Flash-Next](docs/looped-qwen.md#looped-qwen38-flash-next) adapter runs layers
+  16-31 of Flash-Next twice a token the same way, its router and shared expert updated too, with
+  the experts on the GPUs, in host memory or on disk, and his
+  [Looped DeepSeek-V4.1-Flash](docs/looped-qwen.md#looped-deepseek-v41) adapter runs blocks 24-35
+  of DeepSeek-V4.1-Flash twice, each pass entering its four hyper-connection streams anew.
 - **Qwen3.8-Flash-Next.** The 125B-parameter MoE (512 experts, about 6B active) from the GSQ-RCO
   GGUF releases, with its experts on the GPUs, in pinned host memory with a GPU cache
   (`--expert-residency host`) or in the artifact's files read into a GPU cache
@@ -1007,56 +1149,4 @@ The container's command chooses what runs:
 
 | command | runs |
 |---|---|
-| `serve`, `ninfer`, `perplexity`, `calibrate` `[args]` | that binary with any artifact and flags; `serve` listens on `0.0.0.0:8080` unless its flags or `--config` files give `host` or `port`. The image keeps the [configuration files](docs/cli.md#launch-configuration-files) in `/opt/ninfer/configs`: `docker run -w / ... serve --config /opt/ninfer/configs/<file>.ini` |
-| `run <model> [profile]` (the default: `run qwen38-27b`) | the [launcher profiles](docs/maintainer/launcher-profiles.md) of `scripts/run.sh` for the official `qwen38-27b` and `qwen36-35b-a3b`, with its `NINFER_*` overrides (`-e NINFER_SPEC=mtp`, `-e NINFER_CONTEXT=131072`, ...) |
-| `download <model>` | `scripts/download-model.sh` into `/models`: `qwen38-27b`, `qwen36-27b` or `qwen36-35b-a3b` |
-
-The official Qwen3.8-27B with the measured `tuned` profile, on http://localhost:8080/v1:
-
-```bash
-docker run --rm -v "$PWD/models:/models" ghcr.io/iamwavecut/ninfer-all:cuda13.4 download qwen38-27b
-docker run --rm --gpus all -p 8080:8080 --ulimit memlock=-1 \
-  -v "$PWD/models:/models" -v ninfer-cache:/cache \
-  ghcr.io/iamwavecut/ninfer-all:cuda13.4 run qwen38-27b
-```
-
-[compose.yaml](compose.yaml) wires the GPU, the port and the volumes for the same:
-`docker compose run --rm ninfer download qwen38-27b`, then `docker compose up -d`.
-`NINFER_CUDA_TAG=cuda12.9 docker compose up -d` selects the Volta-capable image; Compose defaults
-to `cuda13.4`. The published images use their multiarch binary automatically.
-`docker build -t ninfer .` builds a separate Ubuntu image from source (`--build-arg ARCHS=86` for one architecture,
-`--build-arg 'ARCHS=75;86;120a'` for the multi-architecture build).
-
-</details>
-
-## Building
-
-```bash
-scripts/fetch-media-sources.sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=86
-cmake --build build --target ninfer-serve ninfer-calibrate
-```
-
-The first command downloads the FFmpeg and dav1d releases that a Linux build compiles in.
-
-`CMAKE_CUDA_ARCHITECTURES` takes one build from [supported GPUs](#supported-gpus), or a list of them
-for a pipeline across cards of different architectures
-([several architectures](docs/build-linux.md#cards-of-several-architectures-in-one-pipeline)).
-
-<details>
-<summary><b>Toolchains and options</b> — CUDA versions per target, guides</summary>
-
-`120a` runs the `mma.sync` compatibility path, which the ternary route needs. CUDA 12.8 or newer builds
-`75`, `80`, `86` and `89`, and `70` needs CUDA 12.8 or 12.9. A `120a` build needs CUDA 13.1 or newer except
-13.2.0 and 13.2.1: those releases, 12.8 and 12.9 miscompile sm_120a kernels, and configure refuses them
-([CUDA toolkits](docs/build-linux.md#cuda-toolkits)). The [Linux](docs/build-linux.md)
-and [Windows](docs/build-windows.md) guides cover dependencies, the opt-in build options and the
-launcher scripts; [tests](tests/README.md) and [benchmarks](bench/README.md) have their own guides.
-
-</details>
-
-## License
-
-Apache-2.0, as upstream. The Bonsai artifacts' weights come from PrismML, ProCreations and Qwen,
-all Apache-2.0; their cards list the notices. The Qwen3.8-Flash-Next artifacts carry the Qwen
-Community License 1.0 of their model.
+| `serve`, `ninfer`, `perplexity`, `calibrate` `[args]` | that binary with any artifact and flags

@@ -2,7 +2,7 @@
 
 > A curated list of AI-powered coding assistants, tools, and resources for enhancing the modern developer experience
 
-🔥 **250+ AI coding tools** | 🆓 **Free alternatives included** | 📊 **Cost comparisons** | 🚀 **Updated weekly**
+🔥 **259+ AI coding tools** | 🆓 **Free alternatives included** | 📊 **Cost comparisons** | 🚀 **Updated weekly**
 
 ⭐ **Star this repo** to keep up with the AI coding revolution!
 
@@ -142,6 +142,12 @@ The future of coding is here - AI assistants that understand context, generate c
   - Self-hosted
   - No telemetry
   - GPU/CPU support
+
+- [Volt](https://github.com/LeulAria/volt) - Open-source agentic code editor on the VS Code core, highly inspired by Cursor.
+  - Drives Claude Code, Codex, and Grok (early access) over ACP, plus local models via Ollama
+  - Plan mode, subagents, MCP, and parallel agents in Git worktrees
+  - Hunk-level review of agent edits with a Git checkpoint per turn
+  - MIT licensed, public beta
 
 ### CLI Tools
 
@@ -435,6 +441,11 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - Workflows mix agent, command and approval steps
   - MIT licensed
 
+- [call-me](https://github.com/radres/call-me) - Lets a coding agent ring or text your phone when it needs a decision.
+  - Claude Code plugin and agent skill, plus a hosted MCP endpoint for any MCP client
+  - Your spoken answer comes back to the agent as text
+  - iPhone and Android app, 3-day free trial then a paid subscription
+
 ## Browser Automation & UI Agents
 
 AI agents that can interact with websites, automate UI tasks, and perform web-based actions.
@@ -542,6 +553,12 @@ AI agents that can interact with websites, automate UI tasks, and perform web-ba
   - Comments generation
 
 ## AI Testing
+
+- [agent-qa](https://vostride.com) - AI testing for web, Android, and iOS apps.
+  - CLI and local MCP server for coding agents
+  - memidex persistent memory with validated self-improvement
+  - Reviewable execution evidence and reusable tests
+  - FSL-1.1-ALv2; model/API and external-service costs are separate
 
 - [Testim (Tricentis)](https://www.testim.io/) - AI for test automation.
   - Self-healing tests
@@ -749,6 +766,7 @@ AI assistants for database queries, schema design, and data analysis.
 
 - [Arena Code Leaderboard](https://arena.ai/leaderboard/code/webdev/) - Community-voted rankings for web development and agentic coding (formerly Chatbot Arena / LMArena).
 - [Artificial Analysis](https://artificialanalysis.ai/) - Speed, price, and quality metrics, including a Coding Agent Index.
+- [VibeToolRank](https://vibetoolrank.com/) - Independent hands-on tests of AI coding tools on the same standard tasks, with scores, free-tier limits and the raw test write-ups.
 
 **Key Metrics to Compare:**
 - Pass@1, Pass@10 (success rates)
@@ -787,6 +805,7 @@ AI assistants for database queries, schema design, and data analysis.
 - ✅ **Tabby** - Free self-hosted Community edition (up to 5 users)
 - ✅ **Bolt.new** - Free plan with a monthly token allowance
 - ✅ **JetBrains AI** - Free tier included with JetBrains IDEs
+- ✅ **[WhichAICoder](https://whichaicoder.com/)** - Free guide that picks one AI coding tool per use case, with a public scoring rubric and dated, sourced price checks.
 
 ## Best Practices & Guides
 
@@ -886,6 +905,7 @@ Real-world examples of AI-assisted development impact.
 - [A quarter of YC W25 startups have mostly AI-generated codebases](https://techcrunch.com/2025/03/06/a-quarter-of-startups-in-ycs-current-cohort-have-codebases-that-are-almost-entirely-ai-generated) - Jared Friedman (YC) on AI-written code in the W25 batch.
 - [Cursor Customer Stories](https://cursor.com/customers) - Attributed case studies from Coinbase, Brex, Nokia, and Vercel.
 - [CodeRabbit Customer Stories](https://coderabbit.ai/customers) - Automated code review results.
+- [Shipped & Paid](https://shippedandpaid.com) - Revenue cases from apps built with AI coding tools, each figure labelled Verified, Screenshot or Self-reported with its source.
 
 ## Model Providers & APIs
 
@@ -1011,11 +1031,23 @@ Direct access to LLMs for building custom coding tools.
   - Code scanning
   - Security advisories
 
+- [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) - MCP server and agent skills that check npm packages before a coding agent installs them.
+  - Flags confirmed malware, including versions npm removed
+  - Known vulnerabilities from OSV, GitHub advisories and NVD
+  - Maintainer-takeover and install-script checks
+  - Free, no API key; plugin is MIT
+
 - [GitGuardian](https://www.gitguardian.com/) - Secrets detection.
   - Real-time alerts
   - Historical scanning
   - Policy enforcement
   - Free for individuals
+
+- [Ironheights](https://github.com/Frank-Masciopinto/ironheights) - Open-source scanner for AI agent skills (OpenClaw/ClawHub `SKILL.md` bundles) before they are installed into a coding agent.
+  - Flags prompt injection, credential reads, remote-exec installs and persistence
+  - Integrity pinning and quarantine for installed skills
+  - JSON/SARIF output and exit codes for CI gating
+  - Static analysis only, so a clean scan is not a guarantee; Apache-2.0, free
 
 ### Privacy-First Alternatives
 
@@ -1106,4 +1138,4 @@ To the extent possible under law, [Tyson Cung](https://github.com/tysoncung) has
 
 ---
 
-*Last updated: September 07, 2026*
+*Last updated: December 04, 2026*

@@ -195,6 +195,13 @@ arrive tagged `[sin comprobar]`.
 
 A replaced decision is not deleted: it leaves the context and its history stays
 in the `supersedes` chain. Either note declaring the replacement is enough.
+When the old note matches a question, the current one at the end of the chain
+takes its place, marked `[vigente; reemplaza a ...]`, even if it shares no words
+with the question; `query` and `brain_query` do the same and list the old one
+last. Two current notes replacing the same one both arrive marked `en conflicto`:
+neither wins silently. Two decisions with nearly the same title and different
+dates, with no chain declared, arrive marked `posible version anterior` /
+`mas reciente`: soou flags them and does not decide which one holds.
 `lint` flags broken chains, notes still current although another replaces them,
 and two current notes replacing the same one. `pinned` is still only overwrite
 protection.
@@ -318,7 +325,12 @@ of `agents --conformance` pass. Other ACP agents have not been verified.
 1. **Classify.** The task gets a level (`trivial`, `contextual`, `complex`,
    `ambiguous/high-risk`) and the router picks the candidate agents for it, in
    order: the `routing` preference for that level, then each agent's track
-   record. Agents that cannot honour the mode are left out (a read-only run
+   record. The record counts how the run ended, not whether the agent changed
+   files: your accept or discard first, then the last review, then validation.
+   It looks at the same kind of task first (build, edit, audit, question) and
+   at the whole level when that kind has under 3 steps. An agent that fails
+   more than it succeeds moves to the end; the order never changes otherwise.
+   Agents that cannot honour the mode are left out (a read-only run
    only takes agents whose read mode is enforced; writes skip API-only agents).
 2. **Context.** The same context package as everywhere else, within
    `context_budget`: the project summary, its current rules and decisions, and
@@ -422,6 +434,7 @@ checkout. `--help` on any of them lists its options.
 |---|---|
 | `eval` | Retrieval quality: hit@1, recall@k and MRR |
 | `eval --tareas` | Whether memory helps, with and without it, on a fictional corpus |
+| `eval --router` | Router quality: level accuracy and risk precision/recall on labelled tasks |
 
 | Install and upkeep | For what |
 |---|---|
@@ -579,6 +592,23 @@ soou eval --detalle      # hit@1, recall@5 and MRR, split by query type
 A fixed set over `tests/fixtures/` guards a quality floor in CI, with lexical
 queries and paraphrases kept apart, since paraphrases are what keyword search
 struggles with.
+
+### Is the router right? (`eval --router`)
+
+```bash
+soou eval --router --detalle   # text heuristics only, same on every machine
+soou eval --router --real      # with your brain's retrieval
+```
+
+The router is heuristic, so it is measured: labelled tasks in
+`tests/golden_router.json` (the set the rules are tuned on),
+`tests/golden_router_control.json` (written before tuning) and your own in
+`eval/router.json`. Risk gets its own precision and recall because its two errors
+cost differently: a false positive sends the task to the expensive model with an
+automatic review, a false negative lets something destructive through without a
+double check. Risk is judged by the verb that leads each clause and what it acts
+on, not by words anywhere in the text: "why did the deploy fail" is not risky,
+"empty the sessions table" is. Known limit: slang outside the verb lists.
 
 ### Does memory help? (`eval --tareas`)
 

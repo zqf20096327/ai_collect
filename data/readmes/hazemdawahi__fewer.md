@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-6366F1?style=flat-square" alt="License: Apache 2.0"></a>
-  <img src="https://img.shields.io/badge/version-1.2.13-818CF8?style=flat-square" alt="Version 1.2.13">
+  <img src="https://img.shields.io/badge/version-1.2.18-818CF8?style=flat-square" alt="Version 1.2.18">
 </p>
 
 <p align="center">
@@ -111,8 +111,11 @@ On Windows, in PowerShell:
 irm https://github.com/hazemdawahi/fewer/releases/latest/download/install.ps1 | iex
 ```
 
-It shows every change it will make, then asks you. One more yes adds Fewer's plugin: a line above
-the prompt with what Fewer saved. Then open a new Claude Code chat.
+It shows every change it will make, then asks you. It also adds Fewer's plugin (a line above the
+prompt with what Fewer saved, and fresh chats when one grows long; `--no-plugin` skips it). Then
+open a new Claude Code chat.
+
+Or with Homebrew (macOS, Linux): `brew install hazemdawahi/fewer/fewer`, then `fewer install`.
 
 Or paste this into Claude Code:
 
@@ -137,11 +140,19 @@ Use Claude Code as usual, in any project: it uses Fewer by itself. These are for
 | `fewer memory` | What Fewer saved, its size, and delete what you want |
 | `fewer off` / `fewer on` | Turn Fewer off or on |
 | `fewer subagents claude-md on` / `off` | Subagents, workflows and helpers start with your CLAUDE.md files, or not (the default) |
+| `fewer tools` / `fewer tools all` | Which Claude Code tools Fewer leaves out of a chat's start, or every tool back |
+| `fewer autoclear off` / `on` | Long chats: your next message goes to a fresh chat by itself, where you were carried over (Fewer's plugin; on by default) |
 
 In a Claude Code chat: `/fewer-tokens`, `/fewer-analyze`, `/fewer-memory`, `/fewer-off`, `/fewer-on`, `/fewer-subagents-claude-md` (and its `-on`, `-off`).
 
+A smaller start, on by default: every step re-reads each tool's description, so Fewer leaves out
+the Claude Code tools your chats of the last 30 days never used (ScheduleWakeup for `/loop`,
+ReportFindings for `/code-review`, ListAgents, and Workflow once you have 10 chats). It says which
+when it turns on. To keep them all: `fewer tools all`.
+
 When you switch tasks, type `/clear`: Fewer carries over where you were, and the new chat costs
-far less than a long one.
+far less than a long one. With Fewer's plugin, a long chat does it by itself: once it re-reads
+80K tokens a reply, your next message goes to a fresh chat (`fewer autoclear off` to stop).
 
 ## License
 

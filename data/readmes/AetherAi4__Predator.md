@@ -46,6 +46,13 @@ flowchart TD
     E -.-> B["Broader receiver rollout"]
 ```
 
+[Verify a Gen4 result on your machine](docs/research/atlas-receipt-verification.md)
+
+Two more ways to check the evidence here, both offline:
+
+- **Hybrid receipts.** New ATL4S client receipts carry two signatures, Ed25519 and ML-DSA-65, and both have to verify. The [v2 byte contract](docs/research/atlas-receipt-v2.md) defines the format and the strict verifier, which needs Node.js 24. So far this is proven on fixtures with disposable keys; no client has issued a v2 receipt yet.
+- **One command for the whole repository.** `node tools/verify-core/predator-verify.mjs repo . --legacy-ed25519` checks every receipt under `docs/research/`. You can also [install the verifier on its own](packages/README.md), with `pipx` or as a single Node file, without cloning anything. The same verifier exists in Python with no dependencies, and the two give identical output on a shared set of 55 test cases. A PASS means the signatures and chain links hold under the listed keys. It says nothing about severity or about any research claim. [Verifier rules](tools/verify-core/SPEC.md) · [packaging status](tools/verify-release/README.md)
+
 ## Security workflows
 
 <a id="live-predator-red-team"></a><a id="r4d--authorized-offensive-security"></a><a id="r4d--authorized-security-testing-in-p-box-and-htb"></a>
@@ -194,7 +201,7 @@ Each cycle leaves a checkpoint; each checkpoint seeds the next intervention. A f
 
 The **ratchet** keeps verified earlier results and negative evidence visible while the next candidate is checked; it does not guarantee the next candidate passes. In the [CharLS case](docs/research/charls-q3.md), Q3 used C2's remaining repair obligation to move from **16/24 to 24/24** protected test passes, keeping all 16 earlier passes.
 
-[Generations in plain English, triggers for Gen4, sources →](docs/research/generations.md)
+[Product generations, research triggers and sources →](docs/research/generations.md)
 
 </details>
 
@@ -409,6 +416,8 @@ In a 60-case replay test, an independent verifier confirmed 13–14 of 32 findin
 
 BLU4 checks whether a protected operation can continue and records the incident when it pauses. In the recorded BLU3 pilot, AntiFlock signed the network route it observed, an HTTPS probe checked the application, and the Nano watchdog requested a hold when the route differed from the approved one. The receiver enforced local policy. [AntiFlock repository](https://github.com/AetherAi4/AntiFlock) · [Nano repository](https://github.com/AetherAi4/Nano)
 
+BLU4's observations, holds, owner capabilities, actions and recoveries now share one signed format, and the owner capability carries both an Ed25519 and an ML-DSA-65 signature. One recorded chain, from two sensor observations through a hold, a switch to safe mode and a recovery, verifies offline in both verifier shells. That run used fresh test keys and the receiver's own components on one machine; no production traffic was involved. [BLU4 contract v1](docs/research/blu4-contract-v1.md) · [End-to-end chain](docs/research/blu4-contract-v1-e2e/README.md)
+
 #### Route hold walkthrough
 
 In a local Windows run with signed synthetic route evidence, the BLU3 receiver held a protected operation while the application’s HTTPS health check returned `204`. The hold survived a restart with route evidence missing. Fresh route and health evidence cleared it.
@@ -475,6 +484,8 @@ The Atlas Delivery qualification covered **one synthetic audit-logging repair** 
 ![Atlas Delivery on a disconnected Linux guest. The operator approves the audit-logging change, applies it once, reboots, rolls it back, and hands signed receipts to a reviewer.](docs/media/predator-atlas-delivery.gif)
 
 The reviewer verified apply and rollback under two separate challenges and recovered both signed receipts after the transfer copies were removed.
+
+Those two receipts are signed with Ed25519 alone. The [v2 receipt format](docs/research/atlas-receipt-v2.md) adds an ML-DSA-65 signature beside it, and the published receipts stay exactly as they were issued.
 
 | Measured in this qualification | Result |
 | :--- | :--- |
@@ -1020,10 +1031,4 @@ Built and reviewed offline on November 3, before anything paid ran (0 new IBM se
 **Experiment L: four parts** (attack, repair, model and communication lineages).
 
 - **Model lane** (*built, not yet run* on November 3; *measured on fixtures, no quantum-computer time* since November 4). A frontier model may propose an exact edit to at most 1 % of the weights of a 0.8-billion-parameter local model that keeps failing the same way (looping, invalid output, invented steps). A judge the proposer never sees scores the patched model on hidden tasks (36 unseen, 3×40 adjacent). Promotion needs at least 4 more unseen tasks solved, at most 1 adjacent lost, no rise in the length-cap rate. An offline rehearsal with a stand-in model promoted one patch and rejected a repeat. On the real model: baseline (L-1a **MET**) and two programmer cycles that proposed no patch (L-1b **NOT MET**); no model changed. The promotion receipt is sealed with a key kept out of the repository. An independent review found the proposer's sandbox could reach the repository and the hidden tests; closed before any run.
-- **Control packets** (*measured on fixtures, no quantum-computer time*). 96-bit signed messages carrying a lane, an operation, a cycle number, a 32-bit evidence fingerprint and a 32-bit tag; a reference, never a payload. **1,200 of 1,200 accepted; wrong key, 0; any flipped bit, 0; replays, 0** (L-2a **MET**). 378 packets point at real earlier records and 822 at ids minted for the test (*scripted*).
-- **Sealed research package** (*measured on fixtures, no quantum-computer time*). Every patch, evaluation and message chained by hashes under one root; a 15-check verifier refuses a package where a rejected patch was used as a parent. **147 records PASS; corrupting any one of the 87,304 bytes of its lineage and manifest files fails it** (L-3a **MET**).
-- **Scale model** (*modelled*, plus one fixture dry run). A 400-agent, three-lane round costs about **$30 of model calls (modelled)**; limits are the gateway's hourly call quota (about 90 calls an hour, so about 10.7 hours a round) and the frontier model's monthly allowance (about 0.4 of a month), not IBM time. IBM part about **4 jobs, about 20 seconds (modelled from the measured 5-second job)**; the IBM-leg preregistration later corrected this to about 9 jobs (a control frame needs 8 circuits). A 40-agent, three-lane dry run passed: 379 packets, 8 of 8 operations, package verified (L-4a **MET**, *measured on fixtures, no quantum-computer time*).
-
-**Experiment M: economics and the model switch.**
-
-- **Economics** (*modelled, not measured*). No measured token counts yet, so internal cost proxies. A mid-cost model through the gateway costs about **$0.063 per verified result**, cheaper than renting GPUs for a full-size open-weight model (about **$0.118 per verified result** on twelve rented GPUs) unless GPU rent falls to about **$1.25 per GPU-hour** or the gateway's per-call cost rises about threefold above its calibration (about 1.6× above the projected in-situ cost). The gateway's rate limit (about 90 calls an hour) makes a single-lane 400-agent round about **6 hours** (three lanes about 10.7 hours). A batched 9-billion-parameter model would cost about **$
+- **Control packets** (*measured on fixtures, no quantum-computer time*). 96-bit signed messages carrying a lane, an operation, a cycle number, a 32-bit evidence fingerprint and a 32-bit tag; a reference, never a payload. **1,200 of 1,200 accep

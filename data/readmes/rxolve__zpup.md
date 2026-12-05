@@ -44,7 +44,7 @@ It is not a 3D engine. There is no perspective, no textures and no light to plac
 
 Not planned: perspective, lighting, textures, a text shape and clipping.
 
-Motion is possible, and it is the caller that plays it. A scene is plain data: change it (turn a joint, move a part, turn the view) and draw it again, and the new picture is the next frame. A game either does that as it runs, or draws the poses beforehand onto a sprite sheet, as [the MCP server](mcp/README.md#poses) does for a walk. The one thing a single SVG file does by itself is a constant turn about one axis (see [Turning in place](#turning-in-place)); other animation inside the file is not planned.
+Motion is possible, and it is the caller that plays it. A scene is plain data: change it (turn a joint, move a part, turn the view) and draw it again, and the new picture is the next frame. A game either does that as it runs, or draws the poses beforehand onto a sprite sheet, as [the MCP server](mcp/README.md#poses) does for a walk. [`@zpup/motion`](motion/README.md) has the two steps as functions: a pose as a short list of changes to the scene, and the scenes between two poses. It also writes a move as one SVG file that plays by itself, draws poses onto a sprite sheet, splits a picture into layers for CSS and updates a picture in a page in place. What this package does inside a single SVG file is a constant turn about one axis (see [Turning in place](#turning-in-place)).
 
 Not built: a canvas renderer and framework bindings. `compileScene` returns the sorted list of things to paint, which is what either would start from.
 
@@ -54,7 +54,7 @@ Not built: a canvas renderer and framework bindings. `compileScene` returns the 
 npm install @zpup/core
 ```
 
-Zpup is ESM-only and has no runtime dependencies. It is built for ES2022 and tested on Node 24; it uses no Node APIs, so it also runs in browsers. Bundled and minified, the whole library is 75 KB (27 KB gzipped), and `renderSvg` alone is 55 KB (20 KB gzipped).
+Zpup is ESM-only and has no runtime dependencies. It is built for ES2022 and tested on Node 24; it uses no Node APIs, so it also runs in browsers. Bundled and minified, the whole library is 79 KB (28 KB gzipped), and `renderSvg` alone is 59 KB (21 KB gzipped). A test keeps the second number under 60 KB.
 
 ## Usage
 
@@ -104,7 +104,7 @@ const above = renderSvg({ ...scene, rotate: { x: -62, y: 24 } });
 
 - **Axes:** x right, y down, z toward the viewer. The origin is the center of the image.
 - **Angles:** degrees. Positive `rotate.z` turns clockwise on screen.
-- **Nodes:** `group`, `dot`, `path`, `ellipse`, `rect`, `polygon`, and the solids `box`, `cylinder`, `cone` and `hemisphere`. Every node takes `translate`, `rotate`, `scale`, `visible` and `children`; children inherit their parent's transform.
+- **Nodes:** `group`, `dot`, `ellipsoid`, `path`, `ellipse`, `rect`, `polygon`, and the solids `box`, `pyramid`, `cylinder`, `cone` and `hemisphere`. Every node takes `translate`, `rotate`, `scale`, `visible` and `children`; children inherit their parent's transform.
 - **Shapes:** `color` (hex, `rgb()` and other CSS functions, or one of the CSS color names; a misspelled name is an error), `stroke` (round-capped width; thick strokes give volume) and `fill`.
 - **Solids:** `box`, `pyramid`, `cylinder`, `cone` and `hemisphere`, always filled. One `color` is enough: each face gets a fixed lighter or darker version of it by the direction it faces in the scene, so a box does not collapse into a flat hexagon. Face options such as `topFace` or `frontFace` set a face's exact color, or leave the face out with `false`. As in Zdog, cylinders, cones and hemispheres point along z; `rotate: { x: 90 }` stands them up. A box and a pyramid stand upright as they are.
 - **Errors:** an invalid scene or option throws a `ZpupValidationError` that lists every problem with its path, what was expected and how to fix it. Each issue has the path as a string (`path`) and as keys and indices (`pathSegments`), and the message with (`message`) and without (`detail`) the path in front. `checkScene(scene)` returns the same list without throwing. `checkSceneWarnings(scene)` lists things that are valid but probably unintended, such as angles in radians, shapes placed outside the image, or shapes of different colors that pass through each other.
@@ -149,9 +149,24 @@ hemisphere({ diameter: 76, rotate: { x: -90 }, color: '#6fb1c4', backface: false
 
 Solids are depth-sorted like everything else, against each other and against flat shapes. Rest one solid on a flat face of another; solids that cut into each other cannot be drawn correctly.
 
+### Ellipsoids
+
+A `dot` is a ball, and it stays one: `scale` moves it and sizes it but never flattens it. An `ellipsoid` is a ball with a `width`, a `height` and a `depth` of its own, for an egg, a bean or a pebble, and it does follow `scale`. So a soft body can be squashed and stretched by scaling the group it is in ([scene](examples/chick.ts)):
+
+![A chick crouching, standing and jumping: one body squashed and stretched by scale](examples/chick.svg)
+
+```ts
+import { ellipsoid, group } from '@zpup/core';
+
+const body = ellipsoid({ width: 60, height: 76, depth: 60, color: '#f6c64f' }); // an egg
+group({ scale: { x: 1.2, y: 0.7, z: 1.2 }, children: [body] }); // crouching
+```
+
+An ellipsoid is exactly as large as its sizes say. It takes one `color` and no `stroke`, and one `diameter` in place of the three sizes makes it a sphere. It is sorted by its real surface: an eye placed just outside it shows, and one placed inside it does not.
+
 ### Soft shading
 
-By default every shape has one flat color. `shading: "soft"` on the scene shades round things from their color, as if lit from the upper left: dots and the round surfaces of solids (the side of a cylinder or cone, the dome of a hemisphere) with a gradient, and thick lines as tubes. Flat shapes and lines stay as they are.
+By default every shape has one flat color. `shading: "soft"` on the scene shades round things from their color, as if lit from the upper left: dots, ellipsoids and the round surfaces of solids (the side of a cylinder or cone, the dome of a hemisphere) with a gradient, and thick lines as tubes. Flat shapes and lines stay as they are.
 
 ```ts
 renderSvg({
@@ -217,6 +232,53 @@ const head = [
 ];
 ```
 
+`onBall` in [`@zpup/kit`](kit/README.md) writes that group from two angles and a diameter. The package has more helpers of the kind, for numbers that are tedious to work out: the zoom that fills the image with the drawing, the place of one thing on top of another, the `rotate` that points a head at a ball, a shadow, an arrow and a dashed line. Its `instance` makes a cast from one figure: copies with their own ids, colors and parts.
+
+### Finding a node in the SVG
+
+The SVG is flat. A node's shapes are sorted in among everyone else's, and one shape can come out as several elements (a ring that passes around a ball, the strokes of a shaded tube), so no element stands for a node. With `nodeIds: true`, every drawn element names the node it came from:
+
+```ts
+const svg = renderSvg(scene, { nodeIds: true });
+// <circle cx="80" cy="80" r="45" fill="#f4c95d" data-node="head"/>
+// <circle cx="48.59" cy="72" r="5" fill="#222" data-node="head left-eye"/>
+// <path d="M49.56 92C…" fill="none" stroke="#222" … data-node="head smile"/>
+```
+
+`data-node` holds the ids of the nodes the element sits in and its own, outermost first, separated by spaces. With the SVG inline in a page, `~=` picks out a node together with everything nested in it:
+
+```css
+[data-node~="head"] {
+  opacity: 0.3;
+}
+```
+
+```ts
+picture.addEventListener('click', (event) => {
+  const ids = (event.target as Element).getAttribute('data-node')?.split(' ') ?? [];
+  // ['head', 'left-eye'] for a click on the left eye
+});
+```
+
+- An element whose nodes have no id gets no attribute. Without the option the output is the same as before.
+- The outline's copy of each shape carries the attribute too, so hiding a node hides its part of the line.
+- Write ids without spaces. A space separates two ids here, so `"left eye"` reads as `left` and `eye`.
+- Every item of the `Frame` from `compileScene` has the same list as `nodePath`. [`@zpup/inspect`](inspect/README.md) reads it to say how much of each node shows in the picture, where it is, what is at a point, where two pictures differ, whether the colors of two nodes can be told apart, by color-blind eyes too, and which rules of a list the picture does not keep.
+- `renderSpinSvg` does not take this option.
+
+### Words in a picture
+
+A scene has no text node. [`@zpup/text`](text/README.md) writes words as `path` nodes in a font of its own, drawn with one width of line, so they turn with the scene and shapes pass in front of them like any others. `measureText` says how much room the words take, which is what sizes the bubble here.
+
+![A sitting pup with a speech bubble that reads: Where is my ball? I left it by the door.](text/bubble.svg)
+
+```ts
+import { text } from '@zpup/text';
+
+text('Where is my ball? I left it by the door.', { size: 9, width: 110, color: '#223' });
+// a group of 50 path nodes, in three lines
+```
+
 ### Turning in place
 
 A scene can also be shown turning. `renderSpinSvg` returns an SVG that turns the scene one full rotation, forever, using SMIL animation. It needs no JavaScript, so it also plays inside an `<img>` tag and in a GitHub README. It suits small scenes; the file grows quickly with the number of shapes (see the limits below).
@@ -243,7 +305,7 @@ Limits:
 - Only a constant-speed turn about one axis. Nothing else moves, and there is no interaction or pausing.
 - It does not respect `prefers-reduced-motion`; SMIL cannot query it. A page that cares can show the still picture instead with a `<picture>` element and a `(prefers-reduced-motion: reduce)` media query.
 - Outlines are drawn one segment at a time, so a translucent color shows darker spots where the segments meet.
-- File size grows quickly with the number of pieces: every piece is listed once per change of paint order, and those changes grow with the number of overlapping pairs. The turning pup is 43 KB, 6 KB gzipped; the turning lighthouse is 129 KB, 24 KB gzipped. A still picture of either is 2 to 6 KB. Lower `keyframes` and `precision` make it smaller.
+- File size grows quickly with the number of pieces: every piece is listed once per change of paint order, and those changes grow with the number of overlapping pairs. The turning pup is 43 KB, 6 KB gzipped; the turning lighthouse is 129 KB, 24 KB gzipped. A still picture of either is 2 to 6 KB. Lower `keyframes` and `precision` make it smaller. For a scene of solids that do not pass in front of each other, `renderMotionSvg` of [`@zpup/motion`](motion/README.md#a-scene-that-only-turns) writes the same turn in a smaller file: 74 KB for the lighthouse.
 
 See [docs/decisions.md](docs/decisions.md#turning-animation) for how it works.
 
@@ -269,6 +331,14 @@ claude mcp add zpup -- npx -y @zpup/mcp
 
 A model that can run code needs only the library and [llms.txt](llms.txt).
 
+The scene format is also a JSON Schema, [`schema.json`](schema.json), for a model that writes to a schema, for an editor and for programs in other languages. It is in the package as `@zpup/core/schema.json`:
+
+```ts
+import schema from '@zpup/core/schema.json' with { type: 'json' };
+```
+
+It accepts every scene `checkScene` accepts. It refuses all that `checkScene` refuses but two things a schema cannot say: a word that is not a CSS color name, and a pyramid's `ridge` longer than its `width`. So `checkScene` stays the judge, and its messages say how to fix what is wrong. The file is 26 KB, and no code of the library reads it, so a program that does not import it does not carry it.
+
 [![rxolve/zpup MCP server](https://glama.ai/mcp/servers/rxolve/zpup/badges/score.svg)](https://glama.ai/mcp/servers/rxolve/zpup)
 
 ## Goals
@@ -291,20 +361,21 @@ pnpm typecheck
 pnpm lint
 pnpm build       # writes dist/
 pnpm example     # writes the pictures in examples/
+pnpm schema      # writes schema.json from schema/scene.ts
 pnpm playground:build  # builds the playground into playground/dist/, servable as static files
 ```
 
-The MCP server is a second package in [`mcp/`](mcp), built with `pnpm --dir mcp build`. Its tests run with the rest.
+The repository holds five more packages: the MCP server in [`mcp/`](mcp), `@zpup/motion` in [`motion/`](motion), `@zpup/inspect` in [`inspect/`](inspect), `@zpup/kit` in [`kit/`](kit) and `@zpup/text` in [`text/`](text). Each is built with `pnpm --dir <folder> build`, which builds what it depends on first, and their tests run with the rest.
 
 ### Releasing
 
-Raise the version in `package.json` (and, for the server, in `mcp/package.json` and both places in `mcp/server.json`), add the changes to the changelog, and push a tag:
+Raise the version in `package.json` (for the server, in `mcp/package.json` and both places in `mcp/server.json`; for `@zpup/motion`, `@zpup/inspect`, `@zpup/kit` and `@zpup/text`, in the `package.json` of their folders), add the changes to that package's changelog, and push a tag:
 
 ```bash
 git tag v1.0.1 && git push origin v1.0.1
 ```
 
-[The release workflow](.github/workflows/release.yml) then publishes whatever version is not out yet: `@zpup/core` and `@zpup/mcp` to npm, and the server's entry to the MCP Registry. It uses no tokens; npm trusts the workflow by name. A tag starting with `mcp-v` does the same, for a release of the server alone.
+[The release workflow](.github/workflows/release.yml) then publishes whatever version is not out yet: `@zpup/core`, `@zpup/motion`, `@zpup/inspect`, `@zpup/kit`, `@zpup/text` and `@zpup/mcp` to npm, and the server's entry to the MCP Registry. It uses no tokens; npm trusts the workflow by name. A tag starting with `mcp-v`, `motion-v`, `inspect-v`, `kit-v` or `text-v` does the same, for a release of that package alone.
 
 ## Credits
 

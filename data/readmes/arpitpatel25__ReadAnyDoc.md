@@ -8,6 +8,9 @@
 parse and extract documents with vision models, on your own machine and your own model account.
 Reducto-compatible, built by Unmute. Website: https://readanydoc.com/
 
+The name is one word, ReadAnyDoc (PyPI: `readanydoc`). It is not AnyDoc, Firecrawl's anydoc or Read AI;
+those are unrelated projects.
+
 Head to head: [ReadAnyDoc vs Reducto](https://readanydoc.com/docs/compare/reducto/) (85.4 against 80.9 on olmOCR-bench,
 about a third of the price, and where Reducto still wins).
 
@@ -31,6 +34,10 @@ All 11 fields are right, and every box is a citation ReadAnyDoc returned. A yes/
 word is marked low confidence instead of pretending. A faded 1904 invoice is in the same folder:
 [examples/showcase](https://github.com/arpitpatel25/ReadAnyDoc/tree/main/examples/showcase/). If it looks useful, ⭐ star the repo.
 
+A small project to copy from: [invoice-to-json-with-citations](https://github.com/arpitpatel25/invoice-to-json-with-citations),
+one script that turns an invoice into JSON and draws the box each value was read from. For LangChain there is
+[`langchain-readanydoc`](https://pypi.org/project/langchain-readanydoc/).
+
 ## Is it better than Reducto?
 
 On accuracy and price, yes on most of what we measured; on speed, no.
@@ -39,7 +46,7 @@ On accuracy and price, yes on most of what we measured; on speed, no.
   pages, small print, and long documents (long reports: 56% of table rows found against 9%; 10-Q filings: 79% of
   values against 49%).
 - **Level:** tables (88.84 against 88.85 on Reducto's own table benchmark), forms, invoices, headers and footers.
-- **Behind:** speed (20-50 s a page against about 5 s), formulas, and page layout by about 1 point.
+- **Behind:** speed (20-50 s a page against about 4 s), formulas, and page layout by about 1 point.
 - **Price:** about $0.003-0.005 a page on your own model account against $0.010.
 
 Same documents and same requests to both, scored by each benchmark's own grader. Full head-to-head:
@@ -50,6 +57,10 @@ Same documents and same requests to both, scored by each benchmark's own grader.
 ReadAnyDoc against Reducto on public benchmarks (olmOCR-bench with 0.4.7, OmniDocBench with 0.4.8, the others with 0.4.5), same documents and same requests, every score from the
 benchmark's own grader or from code (no AI judge). Details, per-document scores and caveats:
 [BENCHMARKS.md](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/BENCHMARKS.md).
+
+Scores change between versions. This table is as of 4 December 2026 (version 0.4.12). If you are reading an older
+copy of this page, such as an earlier version's page on PyPI, the current numbers are at
+[readanydoc.com/docs/resources/benchmarks](https://readanydoc.com/docs/resources/benchmarks/).
 
 **Parsing**
 
@@ -221,6 +232,25 @@ readanydoc bench mine ./my_docs --schema schema.json --answers ./answer_keys   #
 Your own keys, a cost estimate before anything runs, scoring by code against answer keys, and an HTML report with
 every system's citations on the page. [Guide](https://readanydoc.com/docs/guides/testing/).
 
+## Eval sets from your own documents
+
+You probably already hold an answer key: the values your team typed or approved for past documents. Turn them into
+an eval set and score any parser on it, by code, on your machine:
+
+```bash
+readanydoc evals init my-invoices --docs ./invoices --truth export.csv    # documents + your records
+readanydoc evals run my-invoices                                          # ReadAnyDoc on it
+readanydoc evals run my-invoices --outputs ./other_parser_results         # or results you already have
+```
+
+```python
+r = readanydoc.extract("invoice.pdf", Invoice, eval_set="my-invoices")    # capture from live use
+readanydoc.evals.add_feedback(r.id, expected={"total": 1575.0})           # a checked value becomes a test case
+```
+
+Public sets run the same way (`readanydoc evals list`). Guide:
+[Eval sets from your own documents](https://readanydoc.com/docs/guides/evals/).
+
 ## How it works
 
 Each page goes through a fixed sequence of stages (`readanydoc/pipeline/`): intake (file type, pages), triage
@@ -232,7 +262,7 @@ independent evidence. Design decisions and their reasons: [docs/decisions.md](ht
 
 ## Limits
 
-- Slower than Reducto: 20-50 s per page here against about 5 s.
+- Slower than Reducto: 20-50 s per page here against about 4 s.
 - About 1% of pages in large public benchmarks are declined by the model provider (content filtering). Those
   pages fall back to plain OCR text at `low` confidence, or to a second model if you set
   `READANYDOC_REFUSAL_READER`; the response says so in `warnings`.
@@ -293,3 +323,5 @@ ReadAnyDoc is free. The license is Apache-2.0: no subscription, no per-page fee,
 own model provider for the pages it reads, about $0.003-0.005 a page with the default settings
 ([pricing in full](https://readanydoc.com/docs/resources/pricing/)). The layout model (Docling "heron") and the
 PP-OCR weights are Apache-2.0 too.
+
+Consulting is available if you want help setting ReadAnyDoc up for your documents or pipeline: arpit@readanydoc.com.

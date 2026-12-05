@@ -6,10 +6,10 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Discord](https://img.shields.io/discord/1530237005311639592?logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/2GZFPPvCqn)
 
-A coding-agent CLI and strongly-typed Python library -- self-mutating, hot-swapping, multi-provider, with async tool calls and bidirectional recursive spawn.
+A coding-agent TUI, CLI, and strongly-typed Python library -- self-mutating, hot-swapping, multi-provider, with async tool calls and bidirectional recursive spawn.
 
 <p align="center">
-  <img alt="sagent logo" src="https://raw.githubusercontent.com/rekursiv-ai/sagent/main/assets/logo-custom.webp" width="180">
+  <img alt="sagent reviewing rekursiv-ai/sagent#974" src="https://raw.githubusercontent.com/rekursiv-ai/sagent/main/assets/anti-vibe-workflow.webp" width="880">
 </p>
 
 <p align="center">
@@ -21,24 +21,14 @@ A coding-agent CLI and strongly-typed Python library -- self-mutating, hot-swapp
   ·
   <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/tools.md">Tools</a>
   ·
-  <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/cli.md">CLI</a>
-  ·
-  <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/sessions.md">Sessions</a>
-  ·
-  <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/security.md">Security</a>
-  ·
-  <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/architecture.md">Architecture</a>
-  ·
   <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/api.md">API</a>
-  ·
-  <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/streaming.md">Streaming</a>
-  ·
-  <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/compaction.md">Compaction</a>
-  ·
-  <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/selfhosted.md">Self-hosted</a>
-  ·
-  <a href="https://github.com/rekursiv-ai/sagent/blob/main/docs/showcase.md">Showcase</a>
 </p>
+
+## News
+
+- 2026-11-30 -- Sagent v0.2 runs Gemini Neon 5.3x faster on SWE-bench Verified: [Making Gemini Neon 5x faster with Sagent](https://rekursiv.ai/blog/neon-5x-faster/).
+- 2026-10-29 -- v0.2 released, a rewrite as an async runtime: tool calls, background jobs, and steering run in parallel.
+- 2026-05-05 -- Introducing Sagent, a typed Python API and TUI/CLI for coding agents: [sagent: a Python API for coding agents](https://rekursiv.ai/blog/introducing-sagent/).
 
 ## Quick Start
 
@@ -46,7 +36,7 @@ A coding-agent CLI and strongly-typed Python library -- self-mutating, hot-swapp
 uvx sagent@latest
 ```
 
-See [Install](#install) for additional details.
+See [Install](#install) or [Docker Compose](#docker-compose) for additional details.
 
 ## Features
 
@@ -163,6 +153,67 @@ git clone --depth 1 https://github.com/rekursiv-ai/sagent.git
 cd sagent
 uv run sagent --help
 ```
+
+### Docker Compose
+
+From the sagent checkout, build the image and open a terminal session. Set
+`SAGENT_WORKSPACE` to the project the agent should work in and export the API
+key for your provider before running Compose.
+
+```bash
+docker compose build
+SAGENT_WORKSPACE=/path/to/project docker compose run --rm sagent --provider Google
+```
+
+This example uses `GOOGLE_API_KEY`. The Compose file also forwards the
+Anthropic, OpenAI, Moonshot, DashScope, and MiniMax API keys when set in the
+environment. For piped input, use `docker compose run --rm -T sagent` with
+your provider options. The same image can run without Compose.
+
+```bash
+docker build -t sagent .
+docker run --rm sagent --help
+```
+
+The project is mounted read-write at `/workspace`. On Linux, give the
+container's user (UID and GID `1000`) the access it needs to the directory.
+The `sagent-data` volume keeps the container's home, including session history,
+settings, and saved logins, across runs. `docker compose down --volumes`
+deletes that data. The image includes the standard CLI and cloud provider
+dependencies. For local model runtimes, see [Self-Hosted](#self-hosted).
+
+#### MCP in Docker
+
+The standard image includes the [MCP client](#mcp) for HTTP and stdio servers,
+plus `uvx` for launching Python MCP servers. Configure servers from inside
+the container so their commands and paths resolve there. Compose keeps the
+MCP configuration and saved OAuth logins in `sagent-data`.
+
+```bash
+docker compose run --rm sagent mcp add -s user git -- uvx mcp-server-git
+docker compose run --rm sagent mcp list
+```
+
+For stdio servers that use `npx`, set `SAGENT_BUILD_TARGET=with-node` in
+Compose's `.env` file and rebuild with `docker compose build`. The `with-node`
+target adds Node.js 24, `npm`, and `npx`. For plain Docker, build it with
+`docker build --target with-node -t sagent .`.
+
+#### Using the image on Coolify
+
+Use this image for terminal sessions or one-shot CLI jobs. It has no HTTP
+listener to attach to a Coolify domain. Interactive sessions need a TTY, and
+headless jobs read a prompt on stdin and exit when it completes. Set provider
+keys as runtime environment variables in Coolify and preserve the `sagent-data`
+volume for session history and credentials. Use a server-side project directory
+for `SAGENT_WORKSPACE`. [Coolify Compose docs](https://coolify.io/docs/applications/builds/docker-compose)
+
+`sagent host` is a separate remote-tool mode. It configures a background
+daemon, then returns. A deployment of that daemon needs a foreground process
+to supervise it and a private TCP route that preserves its pinned TLS
+certificate. A Coolify HTTP domain cannot route its protocol. A host grant
+can give clients access to files and shell commands, so keep the listener
+private and grant only the tools clients need.
 
 ## Authorization
 

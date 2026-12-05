@@ -311,10 +311,10 @@ See [docs/security.md](./docs/security.md) for details.
 |---|---|
 | `-p <profile>` | Use a specific configuration profile |
 | `-f <file>` | Non-interactive mode: read input from file, print answer, exit |
+| `-a <agent>` | Start chat with a selected agent. |
 | `<prompt>` | Direct prompt argument(s) - execute prompt(s) directly without REPL |
 | `--session <file>` | Load a previously saved conversation session |
 | `--read-only` | Run in read-only mode (disable file writes and shell modifications) |
-| `--enable-timing` | Show the execution time after every answer, whatever `/timing` says |
 | `--config-dir <path>` | Set the configuration directory (default: `~/.go-magnetar`). Can also be set via `MAGNETAR_CONFIG_DIR` environment variable. |
 | `-d, --daemon` | Run as a background daemon. Requires `--mcp` with `mcp.mode: http` configuration. Starts go-magnetar in detached mode, suitable for long-running server processes. |
 | `--mcp` | Launch in MCP (Model Context Protocol) server mode. For detailed information about MCP modes (stdio/HTTP), configuration, and client integration, see [docs/mcp_mode.md](./docs/mcp_mode.md). |
@@ -344,11 +344,19 @@ go-magnetar --session session.json
 # Use a named profile
 go-magnetar -p production
 
+# Start chat with a selected agent
+go-magnetar -a gocoder
+
+# Start chat with a selected agent and apply a skill
+go-magnetar -a gocoder --skill dev-docs
+
+# Start chat with a selected agent and use a specific profile
+go-magnetar -a review -p production
+
 # Run in read-only mode
 go-magnetar --read-only
 
 # Show the execution time of every answer
-go-magnetar --enable-timing
 
 # Use custom config directory
 go-magnetar --config-dir ~/.custom-config

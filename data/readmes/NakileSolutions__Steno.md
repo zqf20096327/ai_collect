@@ -139,20 +139,50 @@ offers a message to paste into the call chat. Details in [Privacy](#privacy) and
   file). The recipient double-clicks it (macOS and Linux, also
   while Sténo is running) or uses Meetings → "Open a Sténo file…" (and types the password of a
   protected file): a window shows what it holds
-  (title, date, sender's name as they typed it, counts, transcript or not) and asks for the project
-  and whether it is confidential; nothing is imported before "Import". A file already imported
-  opens its meeting; a newer export of it offers the update. Same from the command line: `steno
+  (title, date, sender's name as they typed it, counts, transcript or not) and offers a new meeting
+  (project, confidential or not) or "Merge with an existing meeting": your meeting at the same time
+  is preselected, or you pick one of your recent meetings (search by title). A merge puts both
+  transcripts together in time order without the sentences heard on both sides (yours are kept),
+  adds the decisions, actions and links you do not have yet, removes nothing, keeps your meeting's
+  title, project and confidentiality, then writes a new summary as "Regenerate" does (only with the
+  local AI for a confidential meeting). Nothing is written before "Import" or "Merge". A file already
+  imported or merged opens its meeting; a newer export of it offers the update (for a merged file:
+  only its new content is added). Same from the command line: `steno
   export <id> --format steno [--transcript] [--password-file <file>]`, `steno import <file>.steno
-  [--update] [--password-file <file>]` (the password on the file's first line, never on the command
-  line). Never a confidential meeting; nothing is sent anywhere, you pass the file on yourself.
-- **Select several meetings or projects and delete them at once**: a checkbox on each row of the
-  Meetings and Projects lists, "Select all" for the rows shown (after search and filters), Escape
-  to clear. One confirmation says how many will be deleted and names, with the reason, those left
-  out: a meeting being listened to or still to come; for projects, the same choice as for one
-  (keep their meetings, without a project, or delete them too: you then type how many meetings
-  will be deleted, as you type a project's name to delete it with its meetings), and a project
-  with a meeting being listened to is left out when its meetings would be deleted. Same from the
-  command line: `steno meetings delete <id>… [--yes]`.
+  [--update] [--merge-into <meeting id>] [--password-file <file>]` (the password on the file's first
+  line, never on the command line). Never a confidential meeting; nothing is sent anywhere, you pass
+  the file on yourself.
+- **Share a whole project**: on a project's page, "Share the project (Sténo file)…" saves one
+  `.steno` file with the project's template (base context, format, language, settings; no
+  repositories, connectors or documents) and its meetings as above, transcripts included when
+  asked, optionally protected by a password. Confidential meetings are left out and named before
+  the file is written; a confidential project cannot be shared. The recipient opens it like a
+  meeting file: a window shows the project, its meetings (those already there marked), the sender,
+  and lets them create a new project (its template never widens their own settings) or add the
+  meetings to an existing one, confidential or not. A meeting already there is not duplicated; a
+  newer export of it is offered as an update; a second file of the same project goes to the
+  project it went to the first time. A project file goes into a new or an existing project; its
+  meetings are not merged one by one into existing meetings (only a meeting file is). Command line:
+  `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]`, and `steno
+  import` for both kinds of file.
+- **Select several meetings or projects to share or delete them at once**: a checkbox on each row
+  of the Meetings and Projects lists, "Select all" for the rows shown (after search and filters),
+  Escape to clear. "Share…" saves one `.steno` file per meeting (or per project, with its
+  meetings), all in one `.zip`: you choose once whether the transcripts go in, and may set one
+  password for all the files; confidential, planned or live meetings and confidential projects are
+  left out and named before the archive is written. The recipient opens the `.zip` with Meetings →
+  "Open a Sténo file…": one window lists every meeting or project it holds (those already there
+  marked) and imports the new ones in one click, the meetings into one project of their choice or
+  none, each project into a new one or the one it went to before. Merging stays a one-file action.
+  Double-clicking a `.zip` opens your system's archive tool; each `.steno` file it holds also opens
+  on its own. "Delete…": one confirmation says how many will be deleted and names, with the
+  reason, those left out: a meeting being listened to or still to come; for projects, the same
+  choice as for one (keep their meetings, without a project, or delete them too: you then type how
+  many meetings will be deleted, as you type a project's name to delete it with its meetings), and
+  a project with a meeting being listened to is left out when its meetings would be deleted. Same
+  from the command line: `steno export-selection --meetings <id>… | --projects <id>… --out <dir>
+  [--transcript] [--password-file <file>]`, `steno import <file>.zip`, `steno meetings delete <id>…
+  [--yes]`.
 - **History**: full-text search, decisions and actions, natural-language questions, and a
   read-only MCP server (`steno mcp`) for your agents, which also exposes projects (status, open
   actions with their checks, standing decisions) and filters every tool by project.
@@ -361,7 +391,7 @@ details are in `steno.log`, in `~/Library/Application Support/Steno/logs/` on ma
 | Window | Meetings (summary, transcript, requests, notes, context), Projects, Live, Search, Decisions & actions, Settings |
 | Voice | "*Hey Sténo, search / check / take a note / summarize / cancel…*", "*Hey Sténo, stop listening*" (French or English; wake word and verbs are configurable) |
 | Shortcuts | ⌃⌥S start/stop · ⌃⌥Space aside (hold) · ⌃⌥N quick note (Linux: Ctrl+Alt+…, or `steno-app --toggle / --aside / --note` bound in the desktop settings) |
-| CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno skill install` |
+| CLI | `steno ask "what did we decide about the export?"` · `steno export <id> [--format txt|srt|vtt]` · `steno export <id> --format steno [--transcript] [--password-file <file>] [--out <dir>]` · `steno export-project <id> [--transcript] [--password-file <file>] [--out <dir>]` · `steno import <file>.steno [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno import <file>.steno --merge-into <meeting id>` · `steno export-selection --meetings <id>… | --projects <id>… --out <dir> [--transcript] [--password-file <file>]` · `steno import <file>.zip [--project <id>] [--confidential] [--update] [--password-file <file>]` · `steno meetings delete <id>… [--yes]` · `steno doctor` · `steno mcp` · `steno skill install` |
 
 Give your agent read-only access to your meetings: `steno skill install` (or Settings →
 Agent → "Sténo in your agent"). The skill is copied to `~/.claude/skills` and
@@ -446,7 +476,7 @@ docs/                component contracts, agent adapters, spikes, handoff
 ```bash
 make test        # Rust (unit, acceptance, perf), Swift (macOS), Vitest, Playwright
 make serve       # UI + real core in the browser: the address it prints (http://127.0.0.1:4180/?backend=http&token=…)
-make simulate    # replays the sample meeting through the whole pipeline (fake agent)
+make simulate    # replays the sample meeting through the whole pipeline (fake agent, .dev-home folder)
 make dev         # app with hot reload, simulated sidecar, fake agent
 cd app/ui && npm run dev   # the UI alone, with sample data
 ```

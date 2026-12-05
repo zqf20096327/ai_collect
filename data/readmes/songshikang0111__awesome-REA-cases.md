@@ -8,9 +8,9 @@
 
 A curated collection of **AI-assisted reverse-engineering projects, experiments, and ideas** for device interoperability, behavior-preserving app rebuilding and game preservation—including failed attempts and author corrections.
 
-# 3264 cases & projects
+# 3337 cases & projects
 
-**Latest case source update:** December 3, 2026, 23:56 · **Last maintained:** December 4, 2026, 00:16 · Beijing time (UTC+8). Counts as of this maintenance; source dates and the continuous evidence cutoff are separate.
+**Latest case source update:** December 5, 2026, 03:23 · **Last maintained:** December 5, 2026, 04:11 · Beijing time (UTC+8). Counts as of this maintenance; source dates and the continuous evidence cutoff are separate.
 
 Updates **6× daily** · [Full index](INDEX.en.md) · [Browse categories](#browse-by-category)
 
@@ -22,18 +22,18 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 
 ## Recent picks
 
-**10 worth reading**: recover a compiler, reopen a display, rescue a dictionary—or make a binary-only library testable. These picks favor concrete methods and inspectable evidence over promotional claims. Dates identify sources or author updates, not collection dates.
+**10 worth reading**: recover a compiler, make binary libraries testable, read a hardware bus—or study old drivers while a human tests the board. These picks favor concrete methods over completion claims; dates identify sources or author updates, not collection dates.
 
 1. **[borland-reborn: recover a 1991 compiler](cases/en/borland-reborn-bcc20-exhume-byte-matching.md)** · `2026-11-14` report and pinned docs — Exhume's Claude Code skills support **reportedly byte-identical BCC.EXE/CPP.EXE rebuilds**. A separate modding build has 1,836 compile comparisons and 83% coverage, not every path or uniquely recovered original source. Not rebuilt here. `Unverified here`
-2. **[OpenGlass Go: reopen a glasses-free 3D display](cases/en/openglass-go-kimi-gemini-armbian-firmware.md)** · `2026-11-22` author thread and pinned builder docs — Megabits credits **Kimi for reversing and early code, Gemini Neon for finishing Armbian firmware**. Public docs describe 3D media playback, file transfer and STM32 control. Hardware testing is project-reported; the kernel bug awaits submission. Not built or flashed here. `In progress`
-3. **[fast-decomp: build a decompiler for agents](cases/en/fast-decomp-claude-rust-x86-64-decompiler-benchmark.md)** · `2026-11-30` author report and pinned docs — Dimitri Fourny credits weeks of **Claude work on a Rust x86-64 decompiler**. Project tests report OpenTTD exports in **6.4 seconds versus 27 minutes**, but Ghidra ran with one decompiler thread and an 8GB cap; Godot never completed. Pseudocode is not recompilable source. Methods read, not rerun. `Analysis test`
-4. **[FreeCAD: build an interface instead of clicking](cases/en/aoqu-agent-native-freecad-binary-mcp-computer-use.md)** · `2026-11-26` author update and pinned study — **DeepSeek/REA exposes FreeCAD through MCP**; five tasks, three runs per setup reportedly pass every check. The 55× speed/35× token demo excludes 30–85-minute server builds, not a universal CAD speedup. Methods read, tests not rerun. `Analysis test`
-5. **[nvdriver: rebuild a V100 driver, then separate the tests](cases/en/quixiai-nvdriver-v100-rea-rust-driver-research.md)** · `2026-12-02` v0.2.0 release; `2026-12-03` report — **Eric Hartford credits REA for a Rust rebuild**. New boot routes and installer fixes come with separate **958 + 2 offline checks and a single-V100 hardware suite in 25.1 seconds**, project-reported, not all-GPU validation. Higher clocks are not same-clock software gains; clean-room questions remain. Not loaded here. `In progress`
-6. **[DC2000 tapes: read what the drive rejects](cases/en/dmitry-brant-dc2000-claude-flux-recovery.md)** · `2026-11-28` author article, updated `2026-11-29`; `2026-12-01` retelling — Dmitry Brant credits **Claude with ROM analysis and unfamiliar flux decoding**, using a **$5 analyzer** and head sweeps. He reports complete recovery of his tapes, not every damaged cartridge; only Colorado 250 was tested. Article read, hardware and scripts not run here. `Unverified here`
-7. **[TMSRecomp: bring Tokyo Mirage Sessions to PC](cases/en/tokyo-mirage-sessions-ai-pc-port-secondary-report.md)** · `2026-12-03` report and pinned v0.2.0 docs — **Claude Code handles ARM-to-C reconstruction under human direction**. The project now reports Windows RTX and AMD testing through chapter two, not a complete playthrough. Own base game 1.0.0 required; Linux is experimental, Deck untested, and Linux lacks the Windows DLSS/FSR 3 paths. Not built here. `In progress`
-8. **[STITCH Rehost: make Samsung's binary libraries fuzzable](cases/en/stitch-rehost-samsung-media-libraries-llm-fuzzing.md)** · `2026-12-01` method article; `2026-12-03` team report — **Ghidra, GPT-5, instruction lifting and manual fixes** reconstruct a JPEG path for x86-64 ASan. The project reports **4,059 matching outputs and 143 known-crash replays**, not all-input equivalence; 143 functions remain unreached. Four zero-days are undisclosed and document counts differ. Methods read, tests not rerun. `Analysis test`
-9. **[Le Petit Robert: recover an obsolete dictionary](cases/en/marcarea-petit-robert-2011-claude-dat-recovery.md)** · `2026-11-04` author article; `2026-12-03` retelling — The MarcArea author credits **Claude Code with reversing 2011 .DAT data into a native macOS dictionary, including pronunciations**. Screenshot-guided layout and entry fixes are reported, but no converter or completeness tests are supplied. Article read, dictionary not built here. `Unverified here`
-10. **[Forma: make modeling smaller for agents](cases/en/forma-rust-headless-blender-agent-modeling.md)** · `2026-12-03` reports and pinned docs — **Rust and Forma-Pipe replace selected headless Blender workflows**, not the whole application. Over 67 paired trials, the project reports **67.2% first-attempt success, 95.5% within three attempts**; the 77× timing concerns cold start plus export. Methods read, benchmarks not rerun. `Analysis test`
+2. **[fast-decomp: build a decompiler for agents](cases/en/fast-decomp-claude-rust-x86-64-decompiler-benchmark.md)** · `2026-11-30` author report and pinned docs — Dimitri Fourny credits weeks of **Claude work on a Rust x86-64 decompiler**. Project tests report OpenTTD exports in **6.4 seconds versus 27 minutes**, but Ghidra ran with one decompiler thread and an 8GB cap; Godot never completed. Pseudocode is not recompilable source. Methods read, not rerun. `Analysis test`
+3. **[FreeCAD: build an interface instead of clicking](cases/en/aoqu-agent-native-freecad-binary-mcp-computer-use.md)** · `2026-11-26` author update and pinned study — **DeepSeek/REA exposes FreeCAD through MCP**; five tasks, three runs per setup reportedly pass every check. The 55× speed/35× token demo excludes 30–85-minute server builds, not a universal CAD speedup. Methods read, tests not rerun. `Analysis test`
+4. **[nvdriver: compare reports, not just performance](cases/en/quixiai-nvdriver-v100-rea-rust-driver-research.md)** · `2026-12-02` release; `2026-12-04` risk report — **Eric Hartford credits REA for a Rust driver rebuild**. v0.2 reports separate offline and single-V100 checks; an older ledger still says **completion_proven:false**. The ledger predates the release, not a current all-feature verdict. A 1107-MHz hang is secondhand; higher clocks are not software-only gains. Not loaded here. `In progress`
+5. **[DC2000 tapes: read what the drive rejects](cases/en/dmitry-brant-dc2000-claude-flux-recovery.md)** · `2026-11-28` author article, updated `2026-11-29`; `2026-12-01` retelling — Dmitry Brant credits **Claude with ROM analysis and unfamiliar flux decoding**, using a **$5 analyzer** and head sweeps. He reports complete recovery of his tapes, not every damaged cartridge; only Colorado 250 was tested. Article read, hardware and scripts not run here. `Unverified here`
+6. **[TMSRecomp: bring Tokyo Mirage Sessions to PC](cases/en/tokyo-mirage-sessions-ai-pc-port-secondary-report.md)** · `2026-12-03` report and pinned v0.2.0 docs — **Claude Code handles ARM-to-C reconstruction under human direction**. The project now reports Windows RTX and AMD testing through chapter two, not a complete playthrough. Own base game 1.0.0 required; Linux is experimental, Deck untested, and Linux lacks the Windows DLSS/FSR 3 paths. Not built here. `In progress`
+7. **[STITCH Rehost: make Samsung's binary libraries fuzzable](cases/en/stitch-rehost-samsung-media-libraries-llm-fuzzing.md)** · `2026-12-01` method article; `2026-12-03` team report — **Ghidra, GPT-5, instruction lifting and manual fixes** reconstruct a JPEG path for x86-64 ASan. The project reports **4,059 matching outputs and 143 known-crash replays**, not all-input equivalence; 143 functions remain unreached. Four zero-days are undisclosed and document counts differ. Methods read, tests not rerun. `Analysis test`
+8. **[Tigress binaries: test more than compilable C](cases/en/gpt55-tigress-obfuscated-binaries-reconstruction-benchmark.md)** · `2026-12-03` paper; `2026-12-04` sharing — Schmidt and colleagues use **Codex/GPT 5.5 with Ghidra or Binary Ninja** on 40 programs with hidden backdoors. Their **91.7% single-layer extra-high pass rate** requires nine ordinary tests plus the trigger, not all-input equivalence. Token savings depend on the MCP setup. Paper read, tests not rerun. `Analysis test`
+9. **[ATK-Logic MCP: let an agent read the bus](cases/en/atk-logic-mcp-agent-waveform-protocol-analysis.md)** · `2026-12-04` introduction; `2026-09-11` project tests — Vendor-source and USB-capture research exposes **waveform acquisition, .atkdl archives and stacked decoding** to agents. Seventeen hardware checks are project-reported, with only CH0 wired; **triggering is not a data gate** on the tested firmware. Docs read, hardware not tested here. `Related project`
+10. **[TerraTec PHASE 88: old drivers, local Qwen, human tests](cases/en/davide-gironi-terratec-phase88-qwen-linux-driver.md)** · `2026-12-04` secondary report — Davide Gironi reportedly uses **Qwen to compare legacy-driver disassembly with ALSA**, finding missing board initialization while testing microphones and speakers himself. About four days and an accepted patch are reported, but the upstream commit and hardware results were not verified here. `Unverified here`
 
 ## Classic cases
 
@@ -43,7 +43,7 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 - **[Modern Warfare 2](cases/en/mw2-decompilation.md)** — Author-reported multi-agent reconstruction; **83% function byte matches**, no public code or independent reproduction here.
 - **[Smart toilet from the Mac menu bar](cases/en/smart-toilet.md)** — Author-reported Bluetooth research and home-device control.
 - **[Apple TV remote on Linux](cases/en/siri-remote-linux.md)** — Bluetooth interoperability with a public implementation; REA use unconfirmed.
-- **[Plustek scanner & ThinkPad camera](cases/en/schaller-opticfilm-thinkpad-linux.md)** — Windows reference behavior informs Linux drivers; published measurements retain low-light and exposure defects.
+- **[OpenGlass Go](cases/en/openglass-go-kimi-gemini-armbian-firmware.md)** — Megabits credits Kimi for reversing and Gemini Neon for Armbian firmware on a glasses-free 3D display; hardware results remain project-reported.
 - **[Fireface UCX on Linux](cases/en/johan-fireface-ucx-linux-rea-claude-driver.md)** — Johan reports REA/Claude driver work, a terminal mixer and **3.5 ms round-trip audio at 48 kHz** on one first-generation unit; not reproduced here.
 - **[LG PlxNative](cases/en/lg-plxnative.md)** — Native Plex client; user-selection time reportedly falls from **30 seconds to 3 seconds**.
 
@@ -51,10 +51,10 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 
 | Category | Entries |
 | :--- | ---: |
-| [Games & preservation](categories/en/games.md) | **637** |
-| [Hardware & interoperability](categories/en/hardware.md) | **846** |
-| [Applications & clients](categories/en/apps.md) | **1342** |
-| [Algorithms & feature recovery](categories/en/algorithms.md) | **439** |
+| [Games & preservation](categories/en/games.md) | **644** |
+| [Hardware & interoperability](categories/en/hardware.md) | **858** |
+| [Applications & clients](categories/en/apps.md) | **1363** |
+| [Algorithms & feature recovery](categories/en/algorithms.md) | **472** |
 
 [**View all cases →**](INDEX.en.md) · [Contribute (中文)](CONTRIBUTING.md) · [Maintenance (中文)](MAINTENANCE.md)
 

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b>A dependency-free C inference engine for Liquid AI's LFM2 / LFM2.5 / LFM3 and d1 models, Qwen3.6 and Inkling 2 Mini.</b><br>
+  <b>A dependency-free C inference engine for Liquid AI's LFM2 / LFM2.5 / LFM3 and d1 models, Qwen3.6, Qwen4 and Inkling 2 Mini.</b><br>
   Terminal chat, an OpenAI-compatible server, a web agent, a terminal agent and a voice, all in one executable.
 </p>
 
@@ -16,6 +16,7 @@
   <a href="#lfm3-audio-2b-speech-input-and-output-experimental"><img alt="Speech in and out with LFM3-Audio" src="https://img.shields.io/badge/speech-LFM3--Audio%20in%20%26%20out-14b8a6"></a>
   <a href="#d1-2b-decisions-experimental"><img alt="d1-2B decisions (experimental)" src="https://img.shields.io/badge/decisions-d1--2B%20%28experimental%29-0ea5e9"></a>
   <a href="#qwen36-35b-a3b-experimental"><img alt="Qwen3.6-35B-A3B (experimental)" src="https://img.shields.io/badge/model-Qwen3.6--35B--A3B%20%28experimental%29-6366f1"></a>
+  <a href="#qwen4-35b-a3b-experimental"><img alt="Qwen4-35B-A3B (experimental)" src="https://img.shields.io/badge/model-Qwen4--35B--A3B%20%28experimental%29-4f46e5"></a>
   <a href="#inkling-2-mini-experimental"><img alt="Inkling 2 Mini (experimental)" src="https://img.shields.io/badge/model-Inkling%202%20Mini%20%28experimental%29-8b5cf6"></a>
   <a href="#server-and-web-chat"><img alt="OpenAI-compatible API: chat and audio" src="https://img.shields.io/badge/API-OpenAI--compatible%20chat%20%26%20audio-6b7280"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea043"></a>
@@ -144,7 +145,7 @@ On Linux / macOS the binary is `build/pithos`, with the same options. For the co
 [Xbox One](#xbox-one): the app is built on a Windows PC and installed over the network.
 
 ### Downloading the model
-Three models are validated, and Qwen3.6 and Inkling 2 Mini are experimental. Choose by the memory of your computer:
+Three models are validated, and Qwen3.6, Inkling 2 Mini and Qwen4 are experimental. Choose by the memory of your computer:
 
 | Model | Download | RAM | Best for |
 |---|---:|---:|---|
@@ -153,6 +154,7 @@ Three models are validated, and Qwen3.6 and Inkling 2 Mini are experimental. Cho
 | [LFM3-1.7B](#lfm3-17b-small-and-fast) (dense) | 1.0 GiB | 4 GB | modest hardware, the fastest with a GPU (the whole model in VRAM), the Xbox One |
 | [Qwen3.6-35B-A3B](#qwen36-35b-a3b-experimental) (MoE, experimental) | 19.1 GiB | 16 GB | the largest; it runs from disk when it does not fit in RAM, best with a GPU |
 | [Inkling 2 Mini](#inkling-2-mini-experimental) (looped MoE, experimental) | 10.9 GiB | 16 GB | strong at coding and agents for its size; each token runs 48 layers |
+| [Qwen4-35B-A3B](#qwen4-35b-a3b-experimental) (MoE, experimental) | 21.8 GiB in two files | 16 GB | the newest Qwen; 11 of its 21.8 GiB are an n-gram table read a few rows per token |
 
 For speech, [LFM3-Audio-2B](#lfm3-audio-2b-speech-input-and-output-experimental) (experimental,
 1.2 GiB with its audio projector, 4 GB of RAM) transcribes, translates, speaks and holds voice
@@ -406,6 +408,51 @@ build/pithos -m models/Qwen3.6-35B-A3B-Q4_K_M.gguf -i
 build/pithos -m models/Qwen3.6-35B-A3B-Q4_K_M.gguf --server --open
 ```
 
+### Qwen4-35B-A3B (experimental)
+[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) keeps the layer stack of Qwen3.6
+(30 Gated DeltaNet layers, 10 of attention, 256 experts of which 8 plus a shared one per token) and
+adds three things Pithos implements:
+
+- **hyper-connections**: four residual streams instead of one, mixed by a small low-rank network
+  before each block and at the output, in place of the layer norms;
+- **n-gram embeddings**: on one layer, the bigram and trigram ending at each token pick 16 rows of a
+  table of 160 million rows (11 GB in the second file), gated and passed through a short causal
+  convolution. Only those rows are read, so the table stays on disk;
+- **sparse attention**: past 2,048 tokens of context, each attention layer reads only the 512 blocks
+  of 4 positions its indexer scores best, plus the token's own incomplete block.
+
+With Vulkan (the default on a discrete GPU) every layer runs on the GPU and the routed experts on the
+CPU, as for Qwen3.6; the most used experts also live in the VRAM that is left (about 750 of them,
+1.3 GB, on a 4 GB GPU), and the GPU computes them while the CPU computes the others. Past 2,048
+tokens each attention layer stops for the CPU to choose the blocks its tokens read. The n-gram rows
+are read from the table on disk by the CPU and sent with each pass.
+
+| Qwen4-35B-A3B UD-IQ2_XXS on the reference laptop (6-core CPU, 16 GB, 4 GB laptop GPU), `--bench 512,128`, warm | Prompt | Generation |
+|---|---:|---:|
+| Pithos, CPU only (`--gpu off`) | 12.0 tok/s | 6.0 tok/s |
+| Pithos, Vulkan, every routed expert on the CPU (`PITHOS_VK_NOEXP=1`) | 45.0 tok/s | 14.9 tok/s |
+| **Pithos, Vulkan (default here)** | **52.3 tok/s** | **18.3 tok/s** |
+
+The tokenizer gives the same ids as llama.cpp, and the perplexity matches llama.cpp b12977: 1.2347
+(Vulkan 1.2330) against 1.2368 on the license text in 512-token chunks; 3.1678 against 3.1568 on this
+README in chunks of 2,304 tokens, where the sparse attention works past 2,048 (3.1753 with dense
+attention; the first chunk on Vulkan 4.3712, on the CPU 4.3692).
+
+| | |
+|---|---|
+| Files | `Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf` and `-00002-of-00002.gguf`, folder `UD-IQ2_XXS` of [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) |
+| Sizes | 11,876,524,128 and 11,520,258,240 bytes: keep about 24 GB free on the disk |
+| SHA-256 | `514843cfeff9b3d621db01b91ede4607b8796b2a3ad84a22120914bbc1cfa295`, `419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4` |
+| License | Apache 2.0 (see the model card) |
+
+On Linux, `bash build.sh --download-model=qwen4-35b` downloads and checks both files. Keep the two
+files in the same folder and pass the first one with `-m`:
+
+```
+build/pithos -m models/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf -i
+build/pithos -m models/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --server --open
+```
+
 ### Inkling 2 Mini (experimental)
 [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) is a looped
 transformer: 24 layers, the middle 12 of which run three times with the same weights, so each token
@@ -618,6 +665,7 @@ bash build.sh --download-model=lfm2.5-8b              # the 8B MoE instead (4.8 
 bash build.sh --download-model=lfm3-1.7b              # the small model instead (1.0 GiB)
 bash build.sh --download-model=lfm3-1.7b,lfm2.5-24b   # two of them
 bash build.sh --download-model=lfm3-audio-2b          # the speech model and its audio projector (1.2 GiB)
+bash build.sh --download-model=qwen4-35b              # Qwen4, its two files (21.8 GiB)
 bash build.sh --no-install       # build without installing anything (offline/CI)
 bash build.sh --yes --test       # allow missing-package installation without prompting
 bash build.sh --native --jobs 4  # optimize for this CPU; not for distributing binaries
@@ -638,8 +686,9 @@ Use `bash build.sh --download-model` (or combine it with `--test`) to fetch the
 listed by `--list-models`. The list lives in **`models.tsv`**: one line per model with its
 file name, exact size, SHA-256, a revision-pinned https URL and a status (`validated` models
 were checked against a reference; `experimental` ones are only downloaded when named).
-Adding a model is one line there; a model's projector is the line `ID.mmproj` after it, and it
-is downloaded with the model. For every model the script pins the Hugging Face revision,
+Adding a model is one line there; a model's projector is the line `ID.mmproj` after it, and the
+other files of a model split in several are the lines `ID.part2`, `ID.part3`...; they are downloaded
+with the model. For every model the script pins the Hugging Face revision,
 checks free disk space, resumes interrupted transfers in a `.gguf.part` file, and
 verifies the exact size and SHA-256 before renaming it to `.gguf`. An existing valid
 model is verified and reused; an invalid existing model is preserved and reported
@@ -1478,43 +1527,4 @@ for each of the 30 convolution layers.
   kernels are limited by the UHD's integer units, not by memory (reading the same weights without
   the arithmetic runs twice as fast): 8 lanes per row in groups of 128 threads instead of 32 in
   groups of 256, and for Q4_K two pairs of products per 32-bit multiply, with the activations made
-  unsigned so that the halves never carry. For prompts, the tiled kernels were limited by reading
-  the weights from group-shared memory: each thread now computes 8 rows x 4 tokens instead of
-  4 x 4, so each read serves twice the products. LFM3 on the UHD: prompt 35 -> 53 tokens per
-  second, generation 8.4 -> 10 (the CPU: 85 / 21).
-- **Runtime loading:** `vulkan-1.dll` / `libvulkan.so.1` is loaded at runtime, with its own minimal
-  declarations (no Vulkan SDK). Each command buffer is submitted once per token or prompt chunk, as
-  with Direct3D 12, and the CPU polls its fence for up to 50 ms: the driver's wait wakes up about
-  1 ms late, 5% of a token.
-- **Buffer limits:** a matrix larger than the device's largest storage buffer is split by rows over
-  up to 8 buffers, one dispatch each. Bindings that are not at a multiple of the device's offset
-  alignment (64 bytes on Intel) are copied to an aligned place first.
-
-## Validation
-- `build\test_kernels.exe MODEL`: every kernel (scalar and AVX2) against the reference dequantization on real model rows (relative error ~1e-8).
-- `build\test_gpu.exe MODEL`: experts computed in VRAM against an f32 reference (f32: 3e-7; int8: ~9e-3, like the activation quantization on the CPU).
-- `build\test_dx.exe MODEL` (Windows): every Direct3D 12 matmul shape against the CPU (relative
-  error ~1e-6). Then the whole forward pass on real text, mixing prompt chunks of 100, 24 and 5
-  tokens with single tokens. The mean probability of the actual next token matches the CPU (NLL
-  2.678 vs 2.692), and so does the top choice (93%, the level of int8 rounding noise; the CPU
-  kernels differ among themselves in the same way).
-- `build\test_vk.exe MODEL [DEVICE]` (Windows and Linux): the same checks for Vulkan. Results match
-  Direct3D 12 exactly on the GTX 1650, and pass on Intel UHD and on Mesa's llvmpipe (WSL).
-- Tokenizer identical to Hugging Face `tokenizers` (each model's `tokenizer.json`) and to
-  `llama-tokenize`, on texts with accents, numbers, spaces, code, CJK, emoji and special tokens.
-- Perplexity compared with `llama-perplexity` (table above).
-- LFM3-Audio-2B: log-mel features against the model's feature extractor (torch.stft and
-  transformers' Slaney filters): mean difference 1e-6. Encoder and projector against a float64
-  PyTorch implementation written from `modeling_lfm3_audio.py` on the same dequantized weights:
-  downsampler output within 0.01% once the reference rounds its inputs to int8 as Pithos does,
-  encoder output within 0.4%, embeddings within 2% (cosine 0.9997; the projector multiplies in
-  float, because int8 inputs would add about 7% there). Transcriptions equal to llama.cpp's.
-  Speech output against the same kind of reference, written from `modeling_lfm3_audio.py` and
-  `modeling_liquid_codec.py`: depth decoder logits within 1.7% (the same most likely code in 94% of
-  the cases; the rest are near ties); codec output within 1.3%, as far as the reference itself
-  moves when it rounds its inputs to int8 like Pithos; inverse STFT exact (141 dB). The spoken
-  test sentences transcribe back word for word.
-- LFM3-1.7B: perplexity against an independent PyTorch implementation written from the model's
-  `modeling_lfm3.py`, on the same dequantized weights: 4.45 vs 4.39 with 256-token windows, 3.65
-  vs 3.62 with 1024 (sliding window active). The gap is the int8 activations and the f16 KV cache.
-  On the GPU, token by token (`--ppl -b 1`): 4.390 / 3.622 with the f32 kernels, the reference's
+  unsigned so that the halves never carry.

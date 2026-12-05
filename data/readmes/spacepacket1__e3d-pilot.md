@@ -83,6 +83,19 @@ You don't need the rest of e3d-pilot to use `e3d-debate` on its own — see [e3d
 | `e3d_ideas_list` | Read-only: lists the ideas e3d-pilot tracks in a repo, to find an id for the trace. |
 | `e3d_gallery` | Opt-in (`E3D_MCP_GALLERY=1`; on at pilot.e3d.ai). Free and read-only: searches and reads the public Pilot Gallery, the debates people chose to publish, and returns the question, answer, consensus and any dissent with a link. Nothing is spent or written. |
 | `e3d_list_experts`, `e3d_get_expert` | Opt-in (`E3D_MCP_EXPERTS=1`). Free and read-only: describe the built-in [experts](docs/experts.md) and presets, and show the exact lens text a seat receives. They only describe: passing skills through the `e3d_debate` tool is not built. |
+| `e3d_list_skills`, `e3d_get_skill` | Opt-in (local: `E3D_MCP_SKILLS=1`; hosted: `E3D_MCP_SKILLS_HOSTED=1`, on at pilot.e3d.ai). Free and read-only: list and read **your own** skills (reusable instructions) so your agent can apply one when you ask. A skill comes back as data with a fixed notice; it grants no tool or permission. No ranking, no recommendations. See [Skills over MCP](#skills-over-mcp). |
+| `e3d_add_skill`, `e3d_create_skill_version` | Opt-in, hosted only (`E3D_MCP_SKILLS_WRITE_HOSTED=1`, and you must tick the write box when you connect). Free: save a new skill, or a new version of one, in **your own** account when you ask your agent to. A new version of an existing skill is held until you review it in the web app and choose "Use this version". Instruction text only: no delete, no publish. See [docs/skills-mcp-write.md](docs/skills-mcp-write.md). |
+| `e3d_validate_skill`, `e3d_export_skill` | Local only (`E3D_MCP_SKILLS=1`). Free and read-only: check a skill's schema, hash and safety, or export a private copy to edit. |
+
+### Skills over MCP
+
+A skill is a short, versioned set of instructions that gives a model one way of thinking (an economist, a skeptic, a child asking "why?"). Pilot keeps yours in your account, and the MCP tools above let the AI assistant you already use read them, and save new ones when you ask:
+
+1. **Get skills.** The open-source [e3d-skills](https://github.com/spacepacket1/e3d-skills) repo has 30 ready-made ones (MIT, one Markdown file each). In the Pilot web app, open Skills, choose Import, tick the ones you want and import them. You can also add your own.
+2. **Use them from your assistant.** Ask it, for example: *"List my skills, then look at this decision through my economist skill."* It calls `e3d_list_skills` and `e3d_get_skill`. The skill text is served as data, to be followed only as far as your request calls for it.
+3. **Save from your assistant (optional).** With the write tools on, ask it to save a skill or a new version. New versions of an existing skill wait for your review in the web app before they are used.
+
+Local use needs no account: with `E3D_MCP_SKILLS=1` the stdio server reads skills from folders on your machine (see [Skills (local preview)](#skills-local-preview-manage-pin-and-record-how-they-went) and [docs/skills.md](docs/skills.md)).
 
 A real result in `quick` mode (11 seconds, two models), from asking whether a small CLI should default to a flat JSON file or SQLite:
 
@@ -902,41 +915,4 @@ A fleet idea records ordered per-repo targets at approval time. Targets are impl
 
 ## Reviewing fleet improvements
 
-After a fleet run, `fleet prs` gives you a terminal view of open e3d-pilot draft PRs across repos. Use it for visibility, not as the approval workflow:
-
-```bash
-e3d-pilot fleet prs ~/e3d-fleet.json
-```
-
-```
-repo                    PR     state  idea                                          A   R   effort
-────────────────────────────────────────────────────────────────────────────────────────────────
-e3d-docs                #1     DRAFT  In-docs "Ask the Docs" AI assistant           5   5   high
-e3d-sdk                 #1     DRAFT  MCP-native tool bindings for AI agents        5   4   high
-e3d-trade               #1     DRAFT  Trade Decision Receipts                       4   5   medium
-  └─ https://github.com/spacepacket1/e3d-sdk/pull/1
-```
-
-If `~/e3d-fleet.json` exists it is used by default; pass an explicit path otherwise.
-
-Recommended fleet approvals use the idea ledger:
-
-```bash
-e3d-pilot fleet ideas ~/e3d-fleet.json approve-merge idea-abc123def456 --actor you@example.com
-e3d-pilot fleet ideas ~/e3d-fleet.json merge idea-abc123def456
-e3d-pilot fleet ideas ~/e3d-fleet.json merge-approved
-```
-
-`fleet ideas approve` is implementation approval. `fleet ideas approve-merge` is merge approval for the exact reviewed head SHA. A GitHub review approval or `fleet prs --approve` action must not be treated as either ledger approval.
-
-## Web UI (optional)
-
-`fleet prs` and `ideas list` cover the terminal; `e3d-pilot web` is an optional dashboard for reviewing and deciding on ideas across one or more repos in a browser, for anyone who's fine adding Node.js for it. It is not required — every other e3d-pilot command needs only Bash, Git, `jq`, and `curl`, and `e3d-pilot web` refuses to start with a clear error if Node isn't on `PATH`.
-
-```bash
-export E3D_PILOT_WEB_AUTH_USER=you
-export E3D_PILOT_WEB_AUTH_PASS='a real secret, not this'
-e3d-pilot web --repo /path/to/repo-a --repo /path/to/repo-b --port 4173
-```
-
-Open `http://127.0.0.1:4173` (basic auth, the credentials above) to see every configured repo's own idea ledger merged into one filterable list, and a detail page per idea with its summary, scores, dedup rationale, approval/merge state, event history, linked run artifacts, and action buttons (approve, reject, request changes, approve-merge, sync, implement). Every action is a thin, synchronous shell-out to the exact same `e3d-pilot ideas ...` subcommand y
+After a fleet run, `fleet prs` gives you a terminal view

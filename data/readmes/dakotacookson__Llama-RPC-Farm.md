@@ -51,18 +51,24 @@ models, and one OpenAI- and Anthropic-compatible endpoint on top.
 
   ![Cluster dashboard: live per-machine GPU/VRAM/temp status](docs/img/dashboard-2026b.png)
 
-- **Farm Addons: MCP, Skills, Memory, Terminals** — host MCP servers behind
-  one keyed endpoint, serve Agent Skills to any client from a scoped catalog,
-  run a RAG/memory stack (Docker-managed Qdrant, Obsidian graph, live
-  Points/Brain visualizer), and give each user a Docker-managed Open Terminal
-  sandbox. Access is per-key. See [MCP addons](docs/mcp-addons.md),
-  [Skills addons](docs/skills-addons.md), [Memory addons](docs/memory-addons.md),
-  and [Terminals](docs/terminals.md).
+- **Farm Addons: MCP, Skills, Prompts, Plugins, Memory, Terminals** — host MCP
+  servers behind one keyed endpoint; serve private Agent Skills and reusable
+  prompts; publish a farm-managed desktop plugin catalog; run a RAG/memory stack
+  (Docker-managed Qdrant, Obsidian graph, live Points/Brain visualizer); and give
+  each user a Docker-managed Open Terminal sandbox. Access is per-key, with
+  default-deny plugin/MCP grants. See [MCP addons](docs/mcp-addons.md),
+  [Skills addons](docs/skills-addons.md),
+  [Prompts addons](docs/prompts-addons.md),
+  [Plugins addons](docs/plugins-addons.md),
+  [Memory addons](docs/memory-addons.md), and [Terminals](docs/terminals.md).
 
 - **Harness** — one per-user chat across chat, vision, audio dictation,
   document memory, and tools. Pick which Skills and MCP servers the model may
   use, optionally enable the per-user terminal sandbox, and watch the tool
-  calls it makes. Settings and history stay scoped to the signed-in user.
+  calls it makes. Cloud providers are configured per user from a preset card
+  list (Ollama Cloud, OpenRouter, OpenAI, DeepSeek, Qwen, Gemini, OpenCode,
+  Anthropic through a farm-managed bridge), with discovered per-model contexts.
+  Settings and history stay scoped to the signed-in user.
   See [Harness](docs/assistant.md) and the
   [Android/desktop companion apps](https://github.com/dakotacookson/llama-farm-chat-companion).
 
@@ -176,6 +182,7 @@ login and include the embedded gateway.
 ./farmctl ask "Summarize this" --model my-model  # stream one reply
 ./farmctl terminal --status           # Open Terminal addon
 ./farmctl addons --compatibility      # Linux/macOS/Windows/ARM support
+./farmctl deps                        # host deps (Docker/Node/uv); --install ID
 ./farmctl doctor                      # readiness checklist
 ```
 
@@ -217,8 +224,9 @@ This repo ships an agent playbook (`AGENTS.md`). Tell your coding agent:
 
 ## Connect a client
 
-Point any OpenAI- or Anthropic-compatible client at the gateway (`:8090`)
-or llama-swap directly (`:8080`). The in-app **Connect** tab generates
+Point any OpenAI- or Anthropic-compatible client at the **gateway (`:8090`)**.
+llama-swap (`:8080`) binds **loopback only** on a local swap host so the
+gateway is the LAN-facing entry point; never expose `:8080` to the LAN. The in-app **Connect** tab generates
 copyable configs and can test the endpoint. **User → Client config** shows
 every system that identity can actually use (models, Qdrant proxy, MCP,
 Skills, Obsidian, Terminal, Harness) with per-system copy/download cards
@@ -339,6 +347,7 @@ control over where every layer runs. More:
 | [docs/faq.md](docs/faq.md) | RPC speed, matching GPUs, Windows, security, and common questions |
 | [docs/architecture.md](docs/architecture.md) | Module map, request/data flow |
 | [docs/rpc-model.md](docs/rpc-model.md) | RPC numbering, device tokens, ports, generated scripts |
+| [docs/host-dependencies.md](docs/host-dependencies.md) | Main-machine host deps (Docker/Node/uv/git): OS-aware detection and one-click install |
 | [docs/configuration.md](docs/configuration.md) | Every config file, what owns it — incl. `storage_mode` / model sync and engine selection |
 | [docs/api.md](docs/api.md) | Full HTTP/WebSocket endpoint reference |
 | [docs/staging.md](docs/staging.md) | Staging build prereleases, download testing, and manual promotion to main |
@@ -395,15 +404,29 @@ The catalogs are other people's work too. Thank you to:
 Catalog availability and metadata belong to those projects. The farm only
 adapts their public APIs and always links back to the source where possible.
 
-## Design inspiration
+### Design giant: OpenCode
 
-The Harness chat and terminal interface draws heavy design inspiration from
-**[OpenCode](https://opencode.ai)** and its terminal harness. We did not copy,
-vendor, or incorporate OpenCode source code — the Harness here is an
-independent implementation built for Llama RPC Farm. Thanks to the OpenCode
-team and community for showing what a fast, focused agent harness can feel
-like.
+The Harness chat and terminal interface also stand on the shoulders of
+**[OpenCode](https://opencode.ai)**. Its terminal harness was a massive design
+inspiration for LRF: the calm terminal-first workflow, focused composer,
+session-first navigation, command palette, theme language, and the way thinking
+and tool activity stay visible without overwhelming the answer.
 
+We did not copy, vendor, or incorporate OpenCode source code — the Harness
+here is an independent implementation built for Llama RPC Farm. Thank you to
+the OpenCode team and community for showing what a fast, focused, humane agent
+harness can feel like.
+
+
+## Verifying releases
+
+Every release includes `SHA256SUMS.txt`, `SHA256SUMS.sig`, and the project
+public key `release-signing-public.pem`. Verify before installing:
+
+```bash
+openssl pkeyutl -verify -rawin -pubin   -inkey release-signing-public.pem   -sigfile SHA256SUMS.sig -in SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt
+```
 
 Full license details:
 [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
@@ -416,6 +439,28 @@ for the newest build and installers. llama.cpp RPC + llama-swap is the
 supported engine. The rolling build publishes Linux `.deb`, macOS `.pkg`,
 and Windows `setup.exe` artifacts, plus the peer-agent packages, on every
 `main` build.
+
+### Local HTTPS / certificate pinning
+
+For a paid-CA-free deployment, generate a local CA and server certificate:
+
+```bash
+./scripts/farm-tls.sh
+. ~/.config/llama-farm/tls/farm.env
+```
+
+Restart the farm after sourcing `farm.env`. The script prints the certificate
+SHA-256 pin. Connect first-party clients with:
+
+```bash
+lrf --url https://your-host:8199 --pin-sha256 <fingerprint>
+```
+
+Non-loopback plain HTTP is rejected by the TUI unless `--allow-http` is passed
+explicitly for a trusted LAN. Tailscale HTTPS remains the easiest trusted option.
+
+A supplemental installer/EULA notice is included in [EULA.md](EULA.md). It is
+informational only; the AGPL controls if there is any conflict.
 
 Licensed under **AGPL-3.0** (this project's own code; download engines
 llama.cpp and llama-swap remain MIT under their own terms). Network use of

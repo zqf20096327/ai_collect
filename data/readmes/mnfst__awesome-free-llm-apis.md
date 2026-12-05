@@ -18,50 +18,60 @@
 
 <hr>
 
+<p align="center">This list stays free and up to date thanks to these wonderful sponsors.</p>
+
 <h3 align="center">Gold sponsors</h3>
 
-<p align="center">
-	<a href="https://opencollective.com/awesome-free-llm-apis">
-		<picture>
-			<source media="(prefers-color-scheme: dark)" srcset="media/sponsor-slot-dark.svg">
-			<img src="media/sponsor-slot-light.svg" width="280" alt="Your logo here">
-		</picture>
-	</a>
-</p>
+<table align="center">
+	<tr>
+		<td align="center" width="400">
+			<a href="https://go.manifest.build/byteful">
+				<picture>
+					<source media="(prefers-color-scheme: dark)" srcset="media/byteful-logo.svg">
+					<img src="media/byteful-logo.svg" width="224" alt="Byteful">
+				</picture>
+			</a>
+			<br>
+			<sub>Byteful supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code AWESOMELLM10: 10% off residential proxies.</sub>
+		</td>
+		<td align="center" width="400">
+			<a href="https://opencollective.com/awesome-free-llm-apis">
+				<picture>
+					<source media="(prefers-color-scheme: dark)" srcset="media/sponsor-slot-dark.svg">
+					<img src="media/sponsor-slot-light.svg" width="224" alt="Your logo here">
+				</picture>
+			</a>
+		</td>
+	</tr>
+</table>
 
 <h3 align="center">Sponsors</h3>
 
 <table align="center">
 	<tr>
 		<td align="center" width="300">
-			<a href="https://okapi.bot/go/awesome-free-llm-apis">
+			<a href="https://go.manifest.build/okapi">
 				<picture>
 					<source media="(prefers-color-scheme: dark)" srcset="media/okapi-logo-dark.svg">
 					<img src="media/okapi-logo-light.svg" width="180" alt="Okapi">
 				</picture>
 			</a>
-			<br>
-			<sub>Free API watcher. No more breaking changes.</sub>
 		</td>
 		<td align="center" width="300">
-			<a href="https://weflayr.com/?utm_source=github&utm_medium=awesome-free-llm-apis&utm_campaign=listing">
+			<a href="https://go.manifest.build/weflayr">
 				<picture>
 					<source media="(prefers-color-scheme: dark)" srcset="media/weflayr-logo-dark.svg">
 					<img src="media/weflayr-logo-light.svg" width="180" alt="Weflayr">
 				</picture>
 			</a>
-			<br>
-			<sub>The next-generation AI Gateway.</sub>
 		</td>
 		<td align="center" width="300">
-			<a href="https://codingpass.ai">
+			<a href="https://go.manifest.build/codingpass">
 				<picture>
 					<source media="(prefers-color-scheme: dark)" srcset="media/codingpass-logo-dark.svg">
 					<img src="media/codingpass-logo-light.svg" width="180" alt="CodingPass">
 				</picture>
 			</a>
-			<br>
-			<sub>One subscription for every coding agent.</sub>
 		</td>
 	</tr>
 </table>

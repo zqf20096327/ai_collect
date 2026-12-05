@@ -15,8 +15,17 @@
 
 What was added, newest first. Each entry links to its commit.
 
+**2026-12-04**
+
+- **Preview progress in the console, and an ETA that counts the previews** — while a preview is made, one line now shows its progress at each denoising step (`Preview 1/2 | Denoising [████░░] 25/35 | 71%`), so a long preview no longer looks frozen. s/it was already the training step alone, but the ETA left the previews out and fell short with frequent previews: once the first round has been timed, it adds the rounds still to come and says so, `ETA 00:04:15 (incl. previews)`. In every trainer. [`df01e46`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/df01e46) ([#107](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/issues/107))
+- **Qwen-Image 2.1: train at the original size** — a new **Resolution** option, **Original size (no resize)**: the dataset images keep their size and are only cropped to Multiple (at most 31 px), in normal and edit LoRAs. **Max Side** changes to **Auto (fits VRAM)**: only images too large to train in your GPU's VRAM are scaled down, and Pre-Cache shows the limit (about 2.1 MP for an edit LoRA and 3.2 MP for a normal one on 16 GB). In an edit pair the before goes up to 1 MP, as when generating, and Pre-Cache encodes large images in tiles. Large images train slower; run Pre-Cache again after choosing it. ([details](#qwen-image-21--image-and-edit-loras)) [`df01e46`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/df01e46) [`2f3d1e2`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/2f3d1e2) ([#107](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/issues/107))
+
 **2026-12-03**
 
+- **Full batches and the same image order after resuming** — with Batch Size above 1, the last batch of a bucket is filled with other images of that bucket instead of training with fewer, never the same image twice in one batch. With a fixed Seed, the order of the images comes from the Seed and the epoch, so a resumed training goes on with exactly the order it would have had without stopping, and two runs with the same Seed train the images in the same order; with Seed -1 it stays random. In the same 17 trainers. By [@Synergyart](https://github.com/Synergyart) [`ae760c6`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/ae760c6) ([#106](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/106), [#102](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/issues/102))
+- **Preview Seed apart from the training Seed in every trainer** — a new **Preview Seed** field (-1 = use the Seed) sets the noise of the previews without changing the training, so you can keep comparing previews with the same seed while trying other training seeds, or the other way round. It can be changed while training and applies from the next preview; the training Seed now applies when you resume, as it really did. By [@Synergyart](https://github.com/Synergyart) [`fe9cf78`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/fe9cf78) ([#105](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/105), [#102](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/issues/102))
+- **Every image trained once per epoch** — 17 trainers picked a random bucket and then random images inside it, with replacement, so small buckets were trained several times as much as big ones and in short runs some images were never trained. Now each epoch trains every image once, in shuffled batches of one bucket, as Krea 2 and MiniMax-H3 already did: Z-Image, Anima, FLUX.1 Dev, FLUX.2 Klein 9B, FLUX.3 Image Klein, Qwen-Image 2.1, Qwen-Image 2512, Fibo 2.0, Ideogram 4, Ming-Image, MOSS-Image, ERNIE-Image, SDXL, Wan 2.2, YuE 2, LTX-2.3 and LTX 2.5. By [@Synergyart](https://github.com/Synergyart) [`276dea0`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/276dea0) ([#104](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/104), [#102](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/issues/102))
+- **Seed fixes in Boogu, ERNIE and MiniMax-H3 Image** — Boogu no longer fails to start with Seed -1 (random); ERNIE previews with a fixed seed start from the same noise at every step, as in the other trainers, so you can compare one step with another; and in MiniMax-H3 Image, **Preview Seed -1** now uses the training Seed, as its label says, instead of a different seed at every preview. By [@Synergyart](https://github.com/Synergyart) [`c674739`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/c674739) ([#103](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/103))
 - **MiniMax-H3 and MiniMax-H3 Image: lighter Pre-Cache** — with text-only prompts the vision tower of the text encoder is no longer loaded, and the audio VAE loads only after the texts and only when the dataset has clips or audio: the text encoder takes 13.0 GB of VRAM instead of 13.9 GB (13.3 GB in MiniMax-H3 Image), with the same cache. Edit LoRAs keep the vision tower. MiniMax-H3 Image previews now decode on the CPU by default when the setting is missing, as in the GUI. By [@Synergyart](https://github.com/Synergyart) ([details](#minimax-h3--video-audio-and-refmods)) [`ffdf9b8`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/ffdf9b8) ([#101](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/101))
 - **Ideogram 4 previews with CFG fit in 16 GB** — with the **Auto** profile on a 16 GB card, a CFG preview put the unconditional transformer on the GPU next to the whole training model and reached 15.2 GB, at the edge of the card. Now, when less than 9.5 GB is free, the training's blocks wait in RAM during the preview and the unconditional transformer comes to the GPU block by block, as with the smaller profiles: 11.2 GB at 1024², just as fast. The VAE also goes back to RAM if the decode fails. By [@Synergyart](https://github.com/Synergyart) ([details](#ideogram-4--image-loras)) [`735324e`](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/commit/735324e) ([#100](https://github.com/AcademiaSD/AcademiaSD_LoRAlab-TrainerStudio/pull/100))
 
@@ -543,44 +552,4 @@ Under **LoRA Rank / Alpha**, the trainers have extra checkboxes. They change **h
 **Which one to use.** All of them are optional: with no box ticked the trainer works exactly as before. Train the same dataset with the same steps, seed and LR to compare them; the pre-cache is shared, so only *Delete Training* is needed between runs.
 
 | Mode | Boxes | When it helps | Starting point | Name suffix |
-| :--- | :--- | :--- | :--- | :--- |
-| **LoRA** (default) | none | Everything: the safe choice | The trainer's defaults | — |
-| **rsLoRA** | rsLoRA | Higher ranks (32-64) for styles or many concepts: with plain LoRA, raising the rank adds little | Rank 32; the alpha it sets for you (≈ alpha/√rank) | `_rs` |
-| **LoRA+** | LoRA+ | Reaching the same result in fewer steps | Same LR; check the intermediate checkpoints, and lower the LR if it burns early | `_plus` |
-| **rsLoRA + LoRA+** | both | The two together: stable high ranks that also learn faster. They do not conflict: one changes the scaling, the other the optimizer | Rank 32, the alpha rsLoRA sets, and an LR about 2× lower than usual, because both make the training stronger | `_rs_plus` |
-| **DoRA** | DoRA | Likeness that a plain LoRA does not reach at the same rank, when slower steps are acceptable. Can be combined with rsLoRA and LoRA+ | The trainer's defaults: same rank, alpha and LR as LoRA | `_dora` |
-| **LoKr** | LoKr (+ Factor) | Characters and objects with small datasets, or when file size matters | Rank 8, alpha 8, factor 16, same LR as LoRA; factor 8 or a higher LR if it learns too little | `_lokr` |
-
-### Optimizer
-
-An **Optimizer** selector, above the LR Scheduler, chooses the algorithm that updates the LoRA weights. The default keeps each trainer's previous one: AdamW everywhere, AdamW 8-bit on Krea 2.
-
-| Optimizer | What it does | Learning Rate |
-| :--- | :--- | :--- |
-| **AdamW** | The usual one, with its state in FP32 | The one you set |
-| **AdamW 8-bit** | AdamW with its state in 8 bits (bitsandbytes): less VRAM, almost the same result | The one you set |
-| **Prodigy** | Finds the learning rate on its own ([Prodigy](https://github.com/konstmish/prodigy), Mishchenko and Defazio, MIT) | Not used: the field is hidden |
-| **Adafactor** | Less VRAM than AdamW (factored second moment, from transformers) | Similar to AdamW |
-
-- **Prodigy** starts at a very low LR and raises it as it sees the training progress. With the noise of diffusion training it needs about **200-300 steps** to find it, so use it with **1000 steps or more**; in short trainings it does not get there. The LR Scheduler still shapes it: with `cosine` (warmup 50), once found it eases it down to the end. Tested on Z-Image with a character, 1300 steps: it found ~7.6e-4 at step 300, the curve brought it down to ~1e-4, the face likeness passed 50% before step 800 and the LoRA works perfectly in ComfyUI. The console and the loss chart show the LR it finds. **LoRA+** is not used with Prodigy (it needs the same LR for every weight; the console says so). It needs the `prodigyopt` package, which the updater installs.
-- **Resuming with another optimizer** starts a new optimizer state (the console says so); the LoRA and the step are kept.
-- The chosen optimizer is saved with the settings and in the LoRA metadata of ERNIE-Image (`ss_optimizer`).
-- **Trainers:** every one except LTX 2.3, LTX 2.5, MiniMax-H3 (video) and Boogu, which keep their own optimizer.
-
-### LR scheduler
-
-Every trainer has an **LR Scheduler** selector under the learning rate, with **Warmup Steps** (and **Cycles** for restarts). The default keeps each trainer's previous behaviour: `cosine` everywhere, `constant_with_warmup` on MiniMax H3.
-
-| Scheduler | What it does |
-| :--- | :--- |
-| `cosine` | Rises during the warmup, then eases down to 10% of the LR |
-| `constant` | The same LR from the first step to the last (no warmup), like the Civitai trainer |
-| `constant_with_warmup` | Rises during the warmup, then stays at the LR |
-| `linear` | Rises during the warmup, then goes down in a straight line to 10% |
-| `cosine_with_restarts` | Like `cosine`, but climbs back up and repeats the curve *Cycles* times; for long trainings |
-
-With `constant` every checkpoint is trained equally hard, so stopping early gives the same result as a shorter training; the decaying ones usually leave cleaner final checkpoints.
-
-The chosen scheduler is shown in the console summary when training starts and saved in the LoRA metadata (`ss_lr_scheduler`). It is read again on every start, so a resumed training continues with whatever is selected.
-
-**Resuming with more steps.** The curve always covers the whole training, from step 0 to Total Steps. Train 1000 steps with `cosine` from 4e-4 to 4e-5, raise Total Steps to 2000 and resume: step 1001 sits half-way along the 2000-step curve, so the LR jumps back up to ~2.3e-4 and goes down again to 4e-5 at step 2000. To decide yourself where the second part starts, tick **New LR curve on resume** (under the LR Scheduler, off by default): when resuming, the curve starts again a
+| :--- | :--- | :--

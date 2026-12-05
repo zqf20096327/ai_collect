@@ -54,10 +54,41 @@ as a whole. Sthiti trains without touching a weight:
 | When it is checked | After training, as a whole | Each lesson, before it is kept, on unseen questions |
 | Where it acts | Everywhere | On the subject it was learned on |
 | How to undo it | Retrain, or restore the old weights | Remove the lesson |
-| New knowledge | Can add it | Cannot: moves what the model already encodes into its answers |
-| Kinds of output | Any | Multiple choice, for now |
+| New knowledge | Can add it | Lessons cannot; [Imprint](imprint/README.md) stores new facts beside the model, three forward passes each |
+| Kinds of output | Any | Multiple choice for lessons; free text for Imprint |
 
-"Beyond" means the rows above, not more accuracy: Sthiti has not yet been compared with fine-tuning on the same data.
+"Beyond" means the rows above, not more accuracy. The lessons have not been compared with fine-tuning on the same
+data; Imprint has, against LoRA, below.
+
+## New knowledge without training: Imprint
+
+December 2026. The lessons can only move what the model already encodes. [Imprint](imprint/README.md) stores what it
+does not: with three forward passes of the frozen model and no gradient, it records what reading a fact changes inside
+the model at the moment it answers, and replays that when a question names the same subject. When no stored name
+appears, the model is exactly the original. Imprint is a memory beside a frozen model, the family of GRACE, WISE and
+SERAC; what is new is where its stored values come from (the model's reading of the fact set against its reading of
+"I don't know") and the token-by-token replay of the answer. On Qwen3.5-4B with 1,000 new facts, scored on wordings
+of the questions that nothing used for learning ever saw:
+
+| | test wording | real facts kept | WikiText ppl | MMLU | learning time |
+|---|---|---|---|---|---|
+| Qwen3.5-4B as released | 1.0% | | 16.08 | 70.8% | |
+| Imprint | **98.6%** | **100% / 100%** | **16.08** | 70.8% | **8.7 s** |
+| LoRA, rank 16, 10 epochs | 97.7% | 49.2% / 63.8% | 16.76 | 72.3% | 131 s |
+
+At 5,000 facts Imprint answered 98.8% after 44 seconds and LoRA 96.3% after 650, keeping a third of the real facts
+the model knew; at 10,000, 98.3% after 87 seconds against 95.2% after 1,286, with LoRA's MMLU down from 70.8% to
+49.8%. Imprint was ahead on subjective views (76.0% of answers fully right against at most 70.5%) and behind
+on long company profiles (29.3% against 45.8%, though it got every founding year, city and chief executive right).
+Deleting 100 stored facts took 5 milliseconds and changed no other answer. On a 16 GB laptop with no GPU it stored
+100 long profiles in 10.3 minutes, less than one LoRA epoch takes there (12.9 minutes). Its cost is storage: 191 MB of
+stored states per 1,000 short facts, against a 65 MB adapter.
+
+Two cautions. "Real facts kept" is guaranteed here, because the new facts are about invented names that no real
+question contains; it measures what LoRA's training costs. And the comparisons that would show what Imprint is worth
+are not run yet: against GRACE and WISE, against fetching the fact by name into the prompt, and on other and two-step
+questions about a stored name. The method, every table, related work and the code are in
+[imprint/](imprint/README.md).
 
 ## How it works
 
@@ -131,7 +162,8 @@ without the subject gate, cost seven points on GPQA. Every run is in [docs/RESUL
 Lessons act where each answer option ends, so this works on multiple-choice questions only; applied at every token, as
 a plain change of weights would be, the earlier, simpler push was weaker. The model cannot pass its learner, and
 because the learner reads only what is already in the model's state, the lessons move knowledge the model half had
-into its answers and add none it never had. Each lesson added less than the one before (4.4, 3.7, 1.5, 1.3 and 1.2
+into its answers and add none it never had; new facts come from Imprint, whose own limits are in
+[imprint/README.md](imprint/README.md). Each lesson added less than the one before (4.4, 3.7, 1.5, 1.3 and 1.2
 points on the check set), so the learning is steady, not accelerating. All of it is one model, two generated subjects
 and one run. None of it is evidence of superintelligence; it is evidence that a model can keep learning in use, inside
 itself, under a check. [docs/FUTURE.md](docs/FUTURE.md) lists the next experiments.
@@ -153,6 +185,7 @@ itself, under a check. [docs/FUTURE.md](docs/FUTURE.md) lists the next experimen
 | `sthiti/run.py` | the round-by-round loop with its check |
 | `sthiti/lever_test.py` | the test that found the lever |
 | `results/` | `results.json`, logs and saved lessons of the four runs in the record |
+| `imprint/` | Imprint: the method, the LoRA, in-context and MEMIT comparisons, data and result files |
 | `docs/` | the method, the results, reproduction, future work, figures and logo |
 | `scripts/` | setting up a GPU machine and running |
 

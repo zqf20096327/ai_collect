@@ -1,6 +1,6 @@
 # Navital Gym
 
-[![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](https://github.com/Navitallabs/navital-gym/blob/main/LICENSE) [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](https://github.com/Navitallabs/navital-gym/blob/main/LICENSE-DATA) [![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-informational)](https://github.com/Navitallabs/navital-gym/blob/main/CHANGELOG.md) [![PyPI](https://img.shields.io/pypi/v/navital-gym)](https://pypi.org/project/navital-gym/) [![Dataset on Hugging Face](https://img.shields.io/badge/dataset-Hugging%20Face-yellow)](https://huggingface.co/datasets/NavitalLabs/navital-gym-tasks) [![Leaderboard](https://img.shields.io/badge/leaderboard-navitallabs.com-orange)](https://navitallabs.com/labs/navital-gym/leaderboard) [![Report](https://img.shields.io/badge/report-navitallabs.com-orange)](https://navitallabs.com/labs/navital-gym/report)
+[![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](https://github.com/Navitallabs/navital-gym/blob/main/LICENSE) [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](https://github.com/Navitallabs/navital-gym/blob/main/LICENSE-DATA) [![Version 1.1.1](https://img.shields.io/badge/version-1.1.1-informational)](https://github.com/Navitallabs/navital-gym/blob/main/CHANGELOG.md) [![PyPI](https://img.shields.io/pypi/v/navital-gym)](https://pypi.org/project/navital-gym/) [![Dataset on Hugging Face](https://img.shields.io/badge/dataset-Hugging%20Face-yellow)](https://huggingface.co/datasets/NavitalLabs/navital-gym-tasks) [![Leaderboard](https://img.shields.io/badge/leaderboard-navitallabs.com-orange)](https://navitallabs.com/labs/navital-gym/leaderboard) [![Report](https://img.shields.io/badge/report-navitallabs.com-orange)](https://navitallabs.com/labs/navital-gym/report)
 
 Deterministic, auto-graded environments for AI agents doing tasks set in India: planning a trip around rail quotas and waitlists, GST invoicing, filling forms, answering customers in Hindi and other Indian languages. By [Navital Labs](https://navitallabs.com). Navital Gym is public and in active development: results are added as runs finish (see docs/RESULTS.md).
 
@@ -63,7 +63,7 @@ Each adapter has an offline end-to-end test with a scripted model. They are writ
 
 ## Results
 <!-- RESULTS:START -->
-Pass@1 on deterministic stratified samples or whole splits (k=1, one run per cell; n = tasks, so one task is 1/n of the cell: read small-n cells as indicative). 'easy' columns are the easy tier (designed so a 7B-30B model can sometimes solve them); the others are the standard tasks. Full tables with format failures, strict (no-repair) pass@1, partial credit, spend, dates and commits: [`docs/RESULTS.md`](https://github.com/Navitallabs/navital-gym/blob/main/docs/RESULTS.md). Every row was re-graded by the same grading code (`scripts/regrade.py`); check it with `git rev-parse v1.1.0:navital_gym` (see `docs/RESULTS.md`).
+Pass@1 on deterministic stratified samples or whole splits (k=1, one run per cell; n = tasks, so one task is 1/n of the cell: read small-n cells as indicative). 'easy' columns are the easy tier (designed so a 7B-30B model can sometimes solve them); the others are the standard tasks. Full tables with format failures, strict (no-repair) pass@1, partial credit, spend, dates and commits: [`docs/RESULTS.md`](https://github.com/Navitallabs/navital-gym/blob/main/docs/RESULTS.md). Every row was re-graded by the same grading code (`scripts/regrade.py`); check it with `git rev-parse v1.1.1:navital_gym` (see `docs/RESULTS.md`).
 
 **Small and mid-size models: pass@1 (the typical user's models)**
 
@@ -74,14 +74,14 @@ Pass@1 on deterministic stratified samples or whole splits (k=1, one run per cel
 | sarvam-105b | 0.29 (n=55) | 0.98 (n=50) | 1.00 (n=40) | - | 0.54 (n=76) | - |
 | sarvam-105b (reasoning_effort=medium) | - | - | - | 0.98 (n=50) | - | 0.86 (n=50) |
 
-**Small and mid-size models: partial credit (mean fraction of scored rules passed; shows progress where pass@1 is near zero)**
+**Small and mid-size models: partial credit (mean fraction of scored rules passed, except UPI: from v1.1.1 a failed R-EFFECTS scores the task 0; shows progress where pass@1 is near zero)**
 
 | model | trip | form | form multi-document | gst | support | upi |
 |---|---|---|---|---|---|---|
-| claude-haiku-4-5 | 0.66 | 0.97 | 0.99 | 0.93 | 0.74 | 0.73 |
-| gemini-3.1-flash-lite | - | - | - | - | - | 0.92 |
+| claude-haiku-4-5 | 0.66 | 0.97 | 0.99 | 0.93 | 0.74 | 0.70 |
+| gemini-3.1-flash-lite | - | - | - | - | - | 0.87 |
 | sarvam-105b | 0.56 | 1.00 | 1.00 | - | 0.87 | - |
-| sarvam-105b (reasoning_effort=medium) | - | - | - | 0.99 | - | 0.95 |
+| sarvam-105b (reasoning_effort=medium) | - | - | - | 0.99 | - | 0.94 |
 
 **Sarvam 105B rows (trip, form, form multi-document, support).** Run on Sarvam's `/v1/chat/completions`, where the platform applied temperature 1.0 whatever was requested. We asked for temperature 0. We sent no reasoning_effort, so reasoning ran at the server default.
 

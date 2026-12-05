@@ -1,18 +1,18 @@
 # PRAXO-CORE for Erlang
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Erlang Core with source tag `erlang/v0.11.0`. It passes all eleven shared vector groups on Erlang/OTP 29 and includes the native agent loop, memory store, checkpoint allowlist, lexical path policy, context compaction, event sinks, middleware helpers, tool selection, and human-in-the-loop interrupt decisions. It does not call Go or another Core.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Erlang Core with source tag `erlang/v0.12.0`. It passes all eleven shared vector groups on Erlang/OTP 29 and includes the native agent loop, memory store, checkpoint allowlist, lexical path policy, context compaction, event sinks, middleware helpers, tool selection, and human-in-the-loop interrupt decisions. It does not call Go or another Core.
 
 ## At a glance
 
 | Field | Value |
 | --- | --- |
 | Package | `praxo_core_erlang` |
-| Registry | [Hex](https://hex.pm/packages/praxo_core_erlang/0.10.1) |
-| Install | `{praxo_core, "0.10.1", {pkg, praxo_core_erlang}}` |
-| Source version | `0.11.0` |
-| Published version | `0.10.1` |
-| Publication status | published 0.10.1 on Hex; source tag erlang/v0.11.0 |
-| Canonical source tag | [`erlang/v0.11.0`](https://github.com/axisvela/praxo-core/tree/erlang/v0.11.0) |
+| Registry | [Hex](https://hex.pm/packages/praxo_core_erlang/0.12.0) |
+| Install | `{praxo_core, "0.12.0", {pkg, praxo_core_erlang}}` |
+| Source version | `0.12.0` |
+| Published version | `0.12.0` |
+| Publication status | published 0.12.0 on Hex; source tag erlang/v0.12.0 |
+| Canonical source tag | [`erlang/v0.12.0`](https://github.com/axisvela/praxo-core/tree/erlang/v0.12.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/erlang/ |
@@ -27,7 +27,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```erlang
-{praxo_core, "0.10.1", {pkg, praxo_core_erlang}}
+{praxo_core, "0.12.0", {pkg, praxo_core_erlang}}
 ```
 
 ```erlang
@@ -65,6 +65,7 @@ Runnable examples live under [`language/erlang/examples`](language/erlang/exampl
 | [event-sink](language/erlang/examples/event-sink) | This example uses the Erlang Core sink composition to fan out lifecycle and tool events and filter the tool-only stream. |
 | [hitl](language/erlang/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/erlang/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, inactive, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/erlang/examples/kelivela) | This example uses the Erlang Core `kelivela` adapter to write and read a UTF-8 file, execute a command, and expose the five `fs.*` tools. |
 | [live-model](language/erlang/examples/live-model) | This example connects the Erlang Core to an OpenAI-compatible endpoint through `praxo_openai_compatible` and registers one low-risk `get_time(zone)` tool. The model may only call `get_time`; every other tool call is denied by policy. |
 | [mcp](language/erlang/examples/mcp) | This example uses a caller-owned in-process transport with the Erlang MCP client. It covers initialize, `tools/list`, and `tools/call` without a server process. |
 | [provider-fallback](language/erlang/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

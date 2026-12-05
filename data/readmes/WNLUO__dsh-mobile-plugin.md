@@ -1,4 +1,4 @@
-<!-- 移动端插件功能、连接设置与开发说明。 -->
+<!-- 移动端插件功能、连接设置与开发说明。2026-12-04：合作方对外名称补上「 AI」。 -->
 <h3 align="center">AI-HUB 移动端插件</h3>
 
 ![AI-HUB：手机和平板上的 DeepSeek Harness 会话界面](https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/banner.jpg)
@@ -8,6 +8,7 @@
   <a href="https://github.com/WNLUO/dsh-mobile-plugin/releases/latest/download/ai-hub-android.apk"><img alt="安卓 GitHub 下载" src="https://img.shields.io/badge/%E5%AE%89%E5%8D%93-GitHub%E4%B8%8B%E8%BD%BD-181717?style=for-the-badge&logo=github"></a>
   <a href="https://ai-hub.wnluo.com/ios"><img alt="App Store" src="https://img.shields.io/badge/App_Store-%E4%B8%8B%E8%BD%BD-black?style=for-the-badge&logo=appstore&logoColor=white"></a>
   <a href="https://testflight.apple.com/join/4fn5PCMD"><img alt="苹果测试版 下载" src="https://img.shields.io/badge/%E8%8B%B9%E6%9E%9C%E6%B5%8B%E8%AF%95%E7%89%88-%E4%B8%8B%E8%BD%BD-0D96F6?style=for-the-badge&logo=apple&logoColor=white"></a>
+  <a href="https://appgallery.huawei.com/link/invite-test-wap?taskId=371936300fc7185be83bf080ea61686e&invitationCode=2WDC2a4eFG5"><img alt="鸿蒙内测 下载" src="https://img.shields.io/badge/%E9%B8%BF%E8%92%99%E5%86%85%E6%B5%8B-%E4%B8%8B%E8%BD%BD-C7000B?style=for-the-badge&logo=huawei&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -127,6 +128,25 @@ DeepSeek Harness 跑在电脑上，但我不是一直坐在电脑前。出门、
 ## 赞助与合作
 
 公司或产品想支持这个项目的长期维护，见 [赞助与合作页](https://ai-hub.wnluo.com/sponsor)（也可直接发邮件到 <admin@wnluo.com> 说明合作意向）。赞助用于持续的维护与发版；它换来的是鸣谢与沟通渠道，不会解锁功能、不带来特权，也不表示与深度求索存在隶属或背书关系。个人想支持的话，仓库点个 star、App 设置页里的「赞助」入口，或者在[爱发电](https://ifdian.net/a/AI-HUB)支持（微信 / 支付宝都可以）。
+
+### 合作平台
+
+<table>
+  <tr>
+    <td width="190" align="center">
+      <a href="https://www.infistar.cc/register?aff=KXHFFGTF&ref_source=link" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/WNLUO/dsh-mobile-plugin/main/assets/infistar.png" width="163" alt="InfiStar 无限星河 AI"></a>
+    </td>
+    <td>
+      <strong>无限星河 AI × DSH Mobile｜内置渠道 · 全模态统一 API</strong>
+      💡&nbsp;原生内置：InfiStar 无限星河 AI 已作为一条预设渠道放进 App 的「选服务商」，填上自己的 Key 就能用，不用手动配端点。
+      🎨&nbsp;多模态：文本、图像、视频等主流模型一个入口，兼容 OpenAI、Anthropic Messages 与 Gemini 三种接口格式。
+      ⚡&nbsp;按量结算：一个 Key 接多家模型，调用记录与用量可查。
+      🎁&nbsp;通过 <a href="https://www.infistar.cc/register?aff=KXHFFGTF&ref_source=link" target="_blank" rel="noopener noreferrer">专属链接</a> 注册，即支持本项目持续维护。
+    </td>
+  </tr>
+</table>
+
+这是推广合作关系，不构成项目对 InfiStar 无限星河 AI 的背书；功能对所有人一致，不会因合作解锁或隐藏能力。
 
 ## 仓库地图
 

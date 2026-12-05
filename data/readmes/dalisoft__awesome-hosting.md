@@ -201,8 +201,10 @@ List of all static site hosting platform <sup>[1](#status)</sup>
 | [droply](https://droply.so)                                      | [Starter](https://droply.so/pricing) (6 \$/m)            | 7 days      | 1 project |                   | Static | No     |
 | [Qoddi](https://qoddi.com)                                       | [XS](https://qoddi.com/pricing) (6 \$/m)                 | No          | 3 apps    |                   | Static | No     |
 | [Stacktree](https://stacktr.ee)                                  | [Pro](https://stacktr.ee/pricing) (8 \$/m)               | No          | Yes       |                   | Static | No     |
+| [PreviewShip](https://previewship.com)                           | [Pro](https://previewship.com/#pricing) (8.10 \$/m)      | 1 day       | Yes       |                   | Static | No     |
 | [Benchlight](https://benchlight.dev)                             | [Own address](https://benchlight.dev/pricing) (9 \$/m)   | 14 days     | Yes       |                   | Static | No     |
 | [Netlify](https://www.netlify.com)                               | [Personal](https://www.netlify.com/pricing) (9 \$/m)     | No          | Yes       | Yes               | Static | Yes    |
+| [FileShare Pro](https://file-share-pro.com)                      | [Pro](https://file-share-pro.com/pricing) (10 \$/m)      | No          | Yes       |                   | Static | No     |
 | [Layero](https://layero.ru)                                      | [Pro](https://layero.ru/pricing) (12.69 \$/m)            | No          | Yes       |                   | Static | No     |
 | [Sherpa](https://www.sherpa.sh)                                  | [Hobby](https://www.sherpa.sh/pricing) (13.99 \$/m)      | No          | Yes       |                   | Static | Yes    |
 | [dAppling Network](https://dappling.network)                     | [Grow](https://www.dappling.network) (20 \$/user/m)      | No          | Yes       |                   | Static | No     |
@@ -263,6 +265,7 @@ List of all Virtual Private Server <sup>[1](#status)</sup>
 | [LightSail](https://aws.amazon.com/lightsail)     | [See plans](https://aws.amazon.com/lightsail/pricing) (3.5 \$/m)              | 3-Month            | No                    | Unlimited cloud? |
 | [UpCloud][upcloud-ref] ✅                         | Starter (€ 3/m)                                                               | -                  | $25 credit            |                  |
 | [Waicore][waicore-ref]                            | Germany EP1 (€ 3/m)                                                           | No                 | No                    |                  |
+| [EliteStarHosting](https://elitestarhosting.com)  | [2GB Intel Xeon](https://elitestarhosting.com/en/vps-hosting) (€ 3/m)         | No                 | No                    |                  |
 | [netcup](https://www.netcup.com)                  | [VPS 250 G11s](https://www.netcup.com/en/server/vps) (€ 3.35/m)               | No                 | No                    |                  |
 | [Scaleway](https://www.scaleway.com)              | [Stardust1-s](https://www.scaleway.com/en/pricing) (€ 3.35/m)                 | No                 | No                    |                  |
 | [Arct Cloud](https://www.arct.cloud/pricing)      | [Pricing](https://www.arct.cloud/pricing) (3.89 \$/m)                         | No                 | No                    |                  |
@@ -303,6 +306,7 @@ List of all Virtual Private Server <sup>[1](#status)</sup>
 | [ScalaHosting](https://www.scalahosting.com)      | [Build #1](https://www.scalahosting.com/linux-vps-hosting.html) (24.95 \$/m)  | No                 | No                    |                  |
 | [Buddy Sandboxes](https://buddy.works/sandboxes)  | [Pro](https://buddy.works/pricing) (29 \$/m)                                  | 14-day             | $1 credit / month     |                  |
 | [fly.io](https://fly.io)                          | [Launch](https://fly.io/plans) (29 \$/m)                                      | No                 | Yes (3 shared-cpu VM) |                  |
+| [Squish](https://squish.co/hosting)               | [Nook](https://squish.co/hosting) (30 \$/m)                                   | No                 | No                    |                  |
 
 ---
 
@@ -407,6 +411,7 @@ List of all GPU renting/hosting providers <sup>[1](#status)</sup>
 | [Nebius](https://nebius.com)                                | [Pricing](https://nebius.com/prices) (2 \$/h)                          | No          |      |             |
 | [DigitalOcean][do-ref] ⚠️                                   | [Pricing][do-ref] (2.5 \$/h)                                           | $200 credit |      |             |
 | [Friendli](https://friendli.ai)                             | [Pricing](https://friendli.ai/products/dedicated-endpoints) (2.9 \$/h) | $5 credit   |      |             |
+| [NEOXIS](https://neoxis.ai)                                 | [3-month term](https://neoxis.ai/pricing) (11680 \$/m)                 | No          |      |             |
 | [GMICloud](https://www.gmicloud.ai)                         | [Pricing](https://www.gmicloud.ai/pricing)                             |             |      |             |
 | [Cerebrium](https://cerebrium.ai)                           | [Pricing](https://cerebrium.ai/pricing)                                |             |      |             |
 | [Fal AI](https://fal.ai)                                    | [Pricing](https://fal.ai/pricing)                                      |             |      |             |
@@ -549,6 +554,7 @@ while executes with Build (cheap) model.
 | [GrabGPU](https://grabgpu.com)                       | GPU  | 22        |
 | [HostBilgim](https://hostbilgim.com/en)              | All  | 1380+     |
 | [HostingHub](https://hostinghub.ru/top/vds/desheviy) | VPS  | 10+       |
+| [InfraRabbit](https://infrarabbit.com/prices/vps)    | All  | 184       |
 | [Lantern Works](https://thelanternworks.com)         | GPU  | 25        |
 | [LowENDBox](https://lowendbox.com)                   | VPS  | -         |
 | [NodeRings](https://noderings.com)                   | VPS  | -         |
@@ -576,6 +582,7 @@ while executes with Build (cheap) model.
 - <https://github.com/Simpix/researched-prices>
 - <https://hostdealradar.com>
 - <https://hostingshortlist.com/data/price-index>
+- <https://huggingface.co/datasets/InfraRabbit/compute-prices>
 - <https://shielddigest.com/web-hosting>
 - <https://progeofde.tech>
 - <https://vpshostreview.com>

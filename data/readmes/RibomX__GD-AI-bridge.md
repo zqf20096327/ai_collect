@@ -1,38 +1,52 @@
 # GD AI Bridge
 
+[![Geometry Dash 2.2091](https://img.shields.io/badge/Geometry%20Dash-2.2091-brightgreen?style=for-the-badge)](https://github.com/RibomX/GD-AI-bridge/releases/latest)
+[![Geode v6](https://img.shields.io/badge/Geode-v6-blue?style=for-the-badge)](https://geode-sdk.org)
+[![Latest release](https://img.shields.io/github/v/release/RibomX/GD-AI-bridge?style=for-the-badge&label=latest)](https://github.com/RibomX/GD-AI-bridge/releases/latest)
+
+> [!IMPORTANT]
+> ## v0.3.0: talk to the AI right inside the editor
+> A new **AI** button in the editor opens a chat: write what you want, and the AI connected through MCP builds it live.
+> It can now also **see the level** (screenshots) and change **level settings** (song, colors, background, start mode).
+> Works on the latest Geometry Dash 2.2091 with **Geode v6**.
+> **Trailer / showcase of v0.3.0 on YouTube on December 4** – on the RibomDash channel.
+> **[Download v0.3.0](https://github.com/RibomX/GD-AI-bridge/releases/tag/v0.3.0)** · [How to update](#updating-from-an-older-version)
+
 A Geode mod that lets **any AI** read and edit levels in the Geometry Dash editor.
 Ask Claude, ChatGPT or any other AI to build, inspect or change your level, and watch it happen live in the editor.
 
-Supports Geometry Dash 2.2081 on Windows, Geode 5.10.1+.
+Supports Geometry Dash 2.2091 on Windows, Geode 6.0.0+.
 
-> [!WARNING]
-> **On Geometry Dash 2.209 / 2.2091, use it without the mod for now.** The 2.209 update (15 October 2026) changed the game's internals, and Geode doesn't support it yet (support is in development as Geode v6).
-> Running the mod on 2.209+ can crash the game or damage the level the AI is working on.
-> **Please remove `ribomdev.gd-ai-bridge.geode` from your `geode/mods` folder** (on 2.209+ the Geode button in the main menu is hidden, so delete or move the file instead of disabling it in-game).
->
-> **What still works on 2.209+, without the mod or Geode** (just the AI connection from [step 2](#2-connect-your-ai)):
-> - **Offline mode** – close the game and the AI creates and edits levels directly in your save file (tested on 2.209)
-> - **Level files** – the AI saves a level as a `.gdlvl` file on your Desktop, and you import it in game with the *Import* button – even while the game is running
->
-> Live editing and AI playtests come back with a mod update as soon as Geode supports 2.209+.
+## What's new in v0.3.0
+
+- **AI chat in the editor** – an *AI* button next to the delete button opens a chat styled like level comments. Write what you want to build or change; the AI connected through MCP picks it up, edits the level live and answers in the chat. The chat is saved per level.
+- **Undo AI changes** – one click undoes everything the AI changed for your last message
+- **The AI can see the level** – `gd_screenshot` gives it a picture of the editor view (also of other parts of the level), so it can check and fix how things look
+- **Level settings** – song, start mode and speed, mini/dual/flipped gravity, platformer, background, ground and colors (`gd_get_level_settings`, `gd_set_level_settings`)
+- **Coloring tips** for the AI in `gd_reference`: color channels, fully colorable objects and color triggers
+
+Update both parts: the mod file (v0.3.0) and the AI adapter (0.3.0 – `npx` downloads it automatically, just restart your AI app).
+
+## What's new in v0.2.5
+
+- **Works on the new Geometry Dash 2.2091** with Geode v6 – live editing, AI playtests and working while minimized are back
+- Same features as v0.2.0, re-tested in the game: building, ASCII map, undo, playtests (identical results) and jump physics (unchanged in 2.2091)
 
 ### What to do, depending on your Geometry Dash version
 
-Steam updates the game automatically, so most players are on 2.209 or newer (check the version in the bottom corner of the main menu settings, or just assume 2.209+).
-
-| | Geometry Dash 2.209 / 2.2091 (most players) | Geometry Dash 2.2081 (not updated) |
+| | Geometry Dash 2.2091 (most players) | Geometry Dash 2.2081 (not updated) |
 | --- | --- | --- |
-| **New here** | Skip [step 1](#1-install-the-mod) (no mod, no Geode needed). Install Node.js and do [step 2](#2-connect-your-ai). | Do steps 1 and 2 – everything works. |
-| **Already using GD AI Bridge** | Remove the mod file from `geode/mods`, then fully restart your AI app – it picks up the new adapter by itself. Your AI config stays the same. | Nothing to change. |
-| **What the AI can do** | Build with the game closed (offline mode), or save `.gdlvl` files you import. No live editing or playtests yet. | Everything: live editing, playtests, offline mode, level files. |
+| **New here** | Install Geode v6, then do [step 1](#1-install-the-mod) and [step 2](#2-connect-your-ai). | Use [mod v0.2.0](https://github.com/RibomX/GD-AI-bridge/releases/tag/v0.2.0) with Geode 5, and do step 2. |
+| **Already using GD AI Bridge** | Update Geode to v6, then replace the mod file with v0.2.5 (see [Updating](#updating-from-an-older-version)). Your AI config stays the same. | Nothing to change. |
+
+On 2.209 (before the 2.2091 patch) there is no Geode support, so the mod doesn't run there. Offline mode and `.gdlvl` level files still work without the mod.
 
 ## What's new in the AI adapter 0.2.1
 
-The mod is still v0.2.0 – only the AI connection was updated, and you get it automatically (`npx` always downloads the newest adapter; just restart your AI app).
+Only the AI connection was updated, and you get it automatically (`npx` always downloads the newest adapter; just restart your AI app).
 
 - **Level files** – the AI can save the level it built as a `.gdlvl` file on your Desktop, and you import it in Geometry Dash 2.209+ with the *Import* button – even while the game is running
-- **Works on Geometry Dash 2.209 / 2.2091 without the mod** – offline mode (the AI builds while the game is closed) is tested on 2.209 saves, so you can keep using AI while Geode support for 2.209 is on its way
-- **Guide for the new GD version** – see [what to do, depending on your Geometry Dash version](#what-to-do-depending-on-your-geometry-dash-version)
+- **Works without the mod** – offline mode (the AI builds while the game is closed) is tested on 2.209 saves
 
 ## What's new in v0.2.0
 
@@ -54,6 +68,9 @@ Coming from v0.1.0? See [Updating](#updating-from-an-older-version).
 - **Work in the background** – the game keeps running while minimized in the editor
 - **Work with the game closed** – list, create and edit your local levels directly in the save file
 - **Make level files** – save a level as a `.gdlvl` file to import in Geometry Dash 2.209+
+- **Chat with you in the editor** – you write in the in-game AI chat, the AI answers there
+- **Look at the level** – screenshots of any part of the level, without the editor buttons
+- **Change level settings** – song, start mode and speed, background, ground and colors
 
 Everything the AI does is a normal editor action, so Ctrl+Z works as usual.
 
@@ -70,7 +87,7 @@ Everything the AI does is a normal editor action, so Ctrl+Z works as usual.
 
 #### Updating from an older version
 
-1. Close Geometry Dash.
+1. Close Geometry Dash. If you are on Geometry Dash 2.2091, make sure Geode is v6 (run the [Geode installer](https://geode-sdk.org) again if it isn't).
 2. In the mods folder, delete the old `ribomdev.gd-ai-bridge.geode` (and any `ribomdev.gd-ai-bridge (1).geode`). Keep only the new file – if there are two, Geode may load the old one.
 3. Start the game. In the mod list you should see the new version.
 
@@ -177,6 +194,9 @@ codex mcp add geometry-dash -- cmd /c npx -y gd-ai-bridge-mcp
 **Live (game open):** open a level in the editor and ask your AI something like *"build me a short neon level with a ship part, and test that it's beatable"*.
 You can minimize the game while the AI works – in the editor it keeps running (mod setting *Keep running when minimized*).
 
+**In-game chat:** tell your AI once *"listen to the GD chat"*. Then click the **AI** button in the editor (next to the delete button) and write there – the AI reads your messages, builds, and answers in the chat. The panel shows whether the AI is connected or working.
+The AI listens only while its conversation runs: if the panel says *AI not connected*, ask it to listen again. **Undo AI changes** undoes everything the AI did for your last message (level settings like colors and song aren't part of the editor's undo, so they stay).
+
 **Offline (game closed):** close Geometry Dash completely and ask your AI to *"create a new level called Neon Run and build ..."*. It edits your save file directly; you'll see the level next time you start the game.
 Before its first change, the AI backs up your save file as `CCLocalLevels.dat.gdaibridge-backup-<date>` next to it (`%LOCALAPPDATA%\GeometryDash`; the last 5 are kept).
 Playtests need the game, so offline the AI can build but not test.
@@ -222,6 +242,11 @@ function-calling models (OpenAI, Gemini, Ollama, ...) or your own scripts.
 | POST | `/undo` | – |
 | POST | `/playtest` | `{"action": "start"}` / `{"action": "stop"}` |
 | POST | `/test` | `{"inputs": [{"x": 255}, {"x": 900, "release": 1100}], "until_x"?, "speed"?: 1-4, "path_step"?}` |
+| GET | `/screenshot` | `x`, `y` (center the picture elsewhere), `ui=1` (keep the editor UI) – returns `png_base64` and the visible area |
+| GET | `/level-settings` | – |
+| POST | `/level-settings` | `{"start_mode": "ship", "start_speed": "fast", "background": 5, "colors": {"background": "#287dff", "1": "#ff2d95"}}` |
+| GET | `/chat/wait` | `timeout` (s, default 50, max 300) – waits for the user's next message in the in-game chat |
+| POST | `/chat/reply` | `{"text": "Done!", "final"?: true}` – `final: false` only updates the "AI is working" status |
 
 Object fields: `id`, `x`, `y`, `rotation`, `scale`, `scale_x`, `scale_y`, `flip_x`, `flip_y`, `groups`, and `props` for any other raw GD property (e.g. `{"21": 3}` sets the main color channel).
 A `region` is `{"x_min", "x_max", "y_min", "y_max"}` (all optional). Fill, line and copy create at most 10 000 objects per request.
@@ -258,7 +283,7 @@ Claude Code picks up the local copy automatically from [`.mcp.json`](.mcp.json) 
 
 ### Building the mod
 
-Requirements: Visual Studio 2022 Build Tools (MSVC 19.44+), CMake, Ninja, Geode CLI + SDK.
+Requirements: LLVM/Clang 19+ (Geode 6 is built with Clang on Windows), Visual Studio 2022 Build Tools (for the Windows SDK), CMake, Ninja, Geode CLI 4 + SDK 6.
 
 ```bash
 build.bat

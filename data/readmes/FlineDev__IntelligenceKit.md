@@ -245,21 +245,6 @@ I extracted this library from my following Indie apps (rate them with 5 stars to
   </tr>
   <tr>
     <td>
-      <a href="https://apps.apple.com/app/apple-store/id6480134993?pt=549314&ct=github.com&mt=8">
-        <img src="https://raw.githubusercontent.com/FlineDev/HandySwift/main/Images/Apps/FreelanceKit.webp" width="64" />
-      </a>
-    </td>
-    <td>
-      <a href="https://apps.apple.com/app/apple-store/id6480134993?pt=549314&ct=github.com&mt=8">
-        <strong>FreelanceKit: Time Tracking</strong>
-      </a>
-      <br />
-      Simple & affordable time tracking with a native experience for all  devices. iCloud sync & CSV export included.
-    </td>
-    <td>iPhone, iPad, Mac, Vision</td>
-  </tr>
-  <tr>
-    <td>
       <a href="https://apps.apple.com/app/apple-store/id6472669260?pt=549314&ct=github.com&mt=8">
         <img src="https://raw.githubusercontent.com/FlineDev/HandySwift/main/Images/Apps/CrossCraft.webp" width="64" />
       </a>
@@ -287,6 +272,21 @@ I extracted this library from my following Indie apps (rate them with 5 stars to
       Deep Focus with proven Pomodoro method & select Apple Music playlists & themes. Automatically pauses music during breaks.
     </td>
     <td>iPhone, iPad, Mac, Vision</td>
+  </tr>
+  <tr>
+    <td>
+      <a href="https://apps.apple.com/app/apple-store/id6759965691?pt=549314&ct=github.com&mt=8">
+        <img src="https://raw.githubusercontent.com/FlineDev/HandySwift/main/Images/Apps/ImmersiveTokyo.webp" width="64" />
+      </a>
+    </td>
+    <td>
+      <a href="https://apps.apple.com/app/apple-store/id6759965691?pt=549314&ct=github.com&mt=8">
+        <strong>Immersive Tokyo: Japan in 3D, Street by Street</strong>
+      </a>
+      <br />
+      Walk the streets of four Tokyo districts in 180° 3D video. Look around, choose where to go next & learn what you see.
+    </td>
+    <td>Vision</td>
   </tr>
   <tr>
     <td>

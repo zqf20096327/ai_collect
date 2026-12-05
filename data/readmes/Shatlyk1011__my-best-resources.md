@@ -15,20 +15,22 @@ Check out my [YouTube video](https://youtu.be/nmrzwQNWyZc) where I showcase the 
 
 ## Design Inspiration
 
-| Source Link &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Description                                                                                       |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| [Minimal Gallery](https://minimal.gallery/)                         | Websites with minimalist design and convenient filtering.                                         |
-| [Unsection](https://www.unsection.com/)                             | Over 1000 web pages categorized by sections with convenient filtering.                            |
-| [Supahero](https://www.supahero.io/)                                | Supahero offers the best `Hero` sections for web pages.                                           |
-| [Stack Sorted](https://stacksorted.com/)                            | A collection of the best web designs, sorted by elements.                                         |
-| [Awwwards](https://www.awwwards.com/)                               | A place where the best websites in the world are evaluated and collected.                         |
-| [SaaSpo](https://saaspo.com/)                                       | Page or section SaaS web design inspirations.                                                     |
-| [Bento Grid](https://bentogrids.com/)                               | Curated collection of bento designs for your inspiration.                                         |
-| [Growth Design](https://growth.design/case-studies)                 | Product Psychology Case Studies from Big Tech, Showcased with Comics.                             |
-| [MDX](https://mdx.so/projects)                                      | 3D Web Design Inspiration Catalogue                                                               |
-| [Codrops](https://tympanus.net/codrops/webzibition/)                | Freshly hand-picked websites for your inspiration.                                                |
-| [Inspo.page](https://www.inspo.page/)                               | The website inspiration library curated at the component level                                    |
-| [Laws of UX](https://lawsofux.com)                                  | Collection of best practices that designers can consider when building user interfaces (UX)       |
+| Source Link &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Description                                                                                          |
+| ------------------------------------------------------------------- | -----------------------------------------------------------------------------------------------------|
+| [Minimal Gallery](https://minimal.gallery/)                         | Websites with minimalist design and convenient filtering.                                            |
+| [Unsection](https://www.unsection.com/)                             | Over 1000 web pages categorized by sections with convenient filtering.                               |
+| [Supahero](https://www.supahero.io/)                                | Supahero offers the best `Hero` sections for web pages.                                              |
+| [Stack Sorted](https://stacksorted.com/)                            | A collection of the best web designs, sorted by elements.                                            |
+| [Awwwards](https://www.awwwards.com/)                               | A place where the best websites in the world are evaluated and collected.                            |
+| [SaaSpo](https://saaspo.com/)                                       | Page or section SaaS web design inspirations.                                                        |
+| [Bento Grid](https://bentogrids.com/)                               | Curated collection of bento designs for your inspiration.                                            |
+| [Growth Design](https://growth.design/case-studies)                 | Product Psychology Case Studies from Big Tech, Showcased with Comics.                                |
+| [MDX](https://mdx.so/projects)                                      | 3D Web Design Inspiration Catalogue                                                                  |
+| [Codrops](https://tympanus.net/codrops/webzibition/)                | Freshly hand-picked websites for your inspiration.                                                   |
+| [Inspo.page](https://www.inspo.page/)                               | The website inspiration library curated at the component level                                       |
+| [Laws of UX](https://lawsofux.com)                                  | Collection of best practices that designers can consider when building user interfaces (UX)          |
+| [Design Details](https://designdetails.io/)                         | Free library of website designs with including, motion recordings, typography, and color breakdowns. |
+
 
 ## Skills
 
@@ -96,6 +98,7 @@ Check out my [YouTube video](https://youtu.be/nmrzwQNWyZc) where I showcase the 
 | [Wappalyzer](http://wappalyzer.com/)                                | A site to view technologies used on other websites (Web Scraping).                              |
 | [Squoosh](https://squoosh.app/)                                     | An image compression service from Google Chrome Labs.                                           |
 | [CSS to Tailwind](https://transform.tools/css-to-tailwind)          | Convert your CSS code into Tailwind in seconds (works both side)                                |
+| [Is Agent Ready?](https://isitagentready.com/)                      | Scan your website to see how ready it is for AI agents (by Cloudflare)                          |
 
 
 This resource will be updated in the future with the best tools, so drop a ⭐️ to keep track!

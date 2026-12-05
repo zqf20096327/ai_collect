@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/written%20in-Rust-B7410E?logo=rust&logoColor=white" alt="Rust"/>
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-0F172A?logo=apple" alt="macOS and Linux"/>
   <img src="https://img.shields.io/badge/license-MIT-16A34A" alt="MIT"/>
+  <a href="https://glama.ai/mcp/servers/Soflutionltd/McpHub"><img src="https://glama.ai/mcp/servers/Soflutionltd/McpHub/badges/score.svg" alt="Soflutionltd/McpHub MCP server on Glama"/></a>
 </p>
 
 <p align="center">
@@ -25,11 +26,25 @@
 </p>
 
 <p align="center">
+  <img src="docs/assets/demo.gif" alt="McpHub demo: 7 MCP servers and 127 tools behind 3 tools; the agent searches, finds github/list_issues and calls it; the dashboard shows 97% of the context saved" width="100%"/>
+</p>
+
+**Quick start** (macOS and Linux): install the binary, then connect Claude Code, Cursor and the Claude desktop app in one step.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soflutionltd/McpHub/main/get.sh | bash
+~/.local/bin/McpHub setup
+```
+
+In the Claude desktop app, without a terminal: install [`mcphub.mcpb`](https://github.com/Soflutionltd/McpHub/releases/latest/download/mcphub.mcpb). Details and other paths in [Install](#-install).
+
+<p align="center">
   <a href="#-install">Install</a> ·
   <a href="#-connect-your-editor">Connect your editor</a> ·
   <a href="#-how-it-works">How it works</a> ·
   <a href="#-code-mode">Code mode</a> ·
   <a href="#%EF%B8%8F-security">Security</a> ·
+  <a href="#-remote-access-gemini-claudeai-chatgpt">Remote access</a> ·
   <a href="#-dashboard">Dashboard</a> ·
   <a href="#-library">Library</a> ·
   <a href="#-linux-servers-and-sync">Linux and sync</a> ·
@@ -147,7 +162,7 @@ make install      # cargo build --release, install, sign
 Once the daemon runs (`McpHub install`), McpHub keeps itself up to date. Editors connected by URL (Cursor, Claude Code, VS Code, Windsurf) need nothing: they talk to the updated daemon.
 
 - **Signed.** Every release publishes `latest.json` (version and SHA-256 of each file) signed with minisign; the public key is compiled into McpHub. On macOS the new binary must also carry Soflution's Developer ID signature. Anything else is refused.
-- **Gradual.** A new version reaches 10% of installations on day one, everyone after 24 hours. The daemon checks at start-up, then every 6 hours. The only request is the download from GitHub: no telemetry, the rollout bucket is drawn from a random local id that never leaves your machine.
+- **Gradual.** A new version reaches 10% of installations on day one, everyone after 24 hours. The daemon checks at start-up, then every 6 hours. The update check only downloads from GitHub; the rollout bucket is drawn from a random local id that never leaves your machine.
 - **Never in the middle of a call.** The new binary is installed next to the old one; each daemon switches over as soon as no request is in flight (editors reconnect by themselves). If the new version fails to start three times, the previous one is restored and that version is skipped.
 - **Your choice.** `"settings": { "autoUpdate": false }` turns it off; `McpHub update` installs the latest release right away, `McpHub update --check` only reports it. Development builds and named instances never update themselves (the main instance updates the shared binary).
 - **Claude Desktop extension.** `mcphub.mcpb` uses the installed McpHub when there is one, so it follows the same updates; otherwise it runs the binary it ships with.
@@ -231,7 +246,7 @@ Use `http://127.0.0.1:24680/sse` with the same `Authorization` header.
 `client/` is a small Node MCP server that sits between your editor and the daemon. It talks to the running daemon (SSE, token from `~/.McpHub/auth-token`) and falls back to `McpHub stdio`. It exposes seven tools:
 
 - `mcphub_bootstrap`: call once per conversation. Resolves the project from the workspace, returns its aliases and allowed servers, and recalls compact context from your memory server, also for folders without a project entry: [MemoryPilot](https://github.com/Soflutionltd/MemoryPilot) when the hub has it, any other server with [`settings.memory`](#memory-server-for-mcphub_bootstrap), and nothing when there is none.
-- `mcphub_search`, `mcphub_call`: same as the daemon, plus suggestions on a misspelled tool or server, and the input schema on argument errors.
+- `mcphub_search`, `mcphub_call`: same as the daemon, plus suggestions on a misspelled tool or server, and the tool's one-line signature joined to an argument error (unknown argument, wrong type, missing field); `tool` may be written `server.tool` when `server` is left out. The `mcphub_call` description and the server instructions carry the [routing table](#telling-agents-what-a-server-is-for): the connected servers and what each is for.
 - `mcphub_batch`: up to 20 independent calls in one round-trip. A JSON result is embedded as JSON (not as an escaped string), with a `notes` array when it was shaped. Each call has its own delay, 80% of the waiting-answer delay (40 s by default, `MCPHUB_ANSWER_BEFORE_MS` × 0.8): a call still running then comes back as `{ id, ok: false, status: "pending", handle, message }` while the others return their result, and it goes on in the background. Read its result once with `mcphub_call`, server `mcphub`, tool `call_result`, arguments `{ "handle": ... }`: it holds the same entry the batch would have returned (`id`, `ok`, `status`, then `result` or `error`, and `notes` or `confirmation_token` when there are some), and comes back as an error when the call did not succeed. The client keeps 20 handles, shared with `mcphub_call`: past that, the oldest finished results that were never read are dropped first. Do not send the call again: it may already have had its effect.
 - Lighter results, on `mcphub_call` and on each call of `mcphub_batch`: a successful JSON result comes back compact, without its `null` and empty-string fields (empty arrays stay). `fields` keeps only the listed keys of each row, `max_rows` keeps the first rows (rows are the root array, or an array of objects held by a root key), `max_chars` cuts the text (default 60000, or `MCPHUB_RESULT_MAX_CHARS`), and `format: "toon"` writes the JSON as [TOON](https://github.com/toon-format/toon) (each list of rows as one header line plus one line per row), `format: "csv"` writes a plain list of rows as one header line and one line per row (the most compact when rows are flat), and `raw: true` returns the child result untouched. A text result loses its terminal noise: colour codes, progress bars redrawn in place, and a line of twenty characters or more repeated five times or more in a row is kept once with its count; anything else comes back as it was, short repeated lines and JSON that McpHub does not rewrite included. A cut result says how to go on without reading it all: `mcphub_call` with server `mcphub`, tool `search_result`, arguments `{ handle, query, context, max_matches }` returns only the passages that hold the words, each with its position, and tool `read_result`, arguments `{ handle, offset, length }` reads on from a position; the client keeps the last 16 cut results in memory. A result holding a number of 16 digits or more, or an exponent, is never rewritten. Errors and confirmation requests are never touched. Agents are told about `fields` and `max_rows` three ways: the server instructions sent at startup, the `mcphub_call` description, and a one-line reminder appended to a list result of 8000 characters or more that used neither.
 - `mcphub_run`: the daemon's code mode. A script chains several tool calls in the sandbox and only its final value comes back. The project rules (`allowedServers`, owned servers, the pinned arguments, the arguments of an alias the project leaves out) are handed to the daemon, which applies them to every `mcp.call`; a daemon too old to do so is never given a script from a folder that has rules.
@@ -337,6 +352,7 @@ McpHub vault set --tenant acme SUPABASE_ACCESS_TOKEN         # Keychain service 
 McpHub vault set --tenant acme CLOUDFLARE_MCP_TOKEN
 McpHub oauth login --tenant acme stripe                      # prints the URL, never opens your browser
 McpHub tenant check acme                                     # can every instance start?
+McpHub git-credential install                                # inside a client repository: git uses that client's GitHub token
 ```
 
 ```json
@@ -356,12 +372,16 @@ McpHub tenant check acme                                     # can every instanc
 
 From a folder of that project, a call to `supabase` runs `supabase@acme`: a separate process started from the same `config.json` entry, with the client's token. The daemon decides, not the client: it reads `projects.json` itself and derives the tenant from the folders the client sends with every call (`working_dir`, else the folder the agent was started in). Rules:
 
-- From a tenant folder, only the servers listed in `credentials` (as `server@tenant`) and in `sharedServers` answer. Every other server is refused, never silently served with your accounts. A client started in a tenant folder cannot aim `working_dir` elsewhere.
+- From a tenant folder, four kinds of servers answer: those listed in `credentials` (as `server@tenant`), those in `sharedServers`, those marked global in `config.json`, and any server that expects a secret once the tenant's vault holds it (see below). Every other server is refused, never silently served with your accounts. A client started in a tenant folder cannot aim `working_dir` elsewhere.
+- **A server without any account, open to every client.** Add `"scope": "global"` to its entry in `config.json` (`"phonesimulator": { "command": "phonesimulator", "scope": "global" }`): it then answers from every tenant folder with your normal instance, without listing it in each client's `sharedServers`. McpHub refuses to treat a server as global, and keeps it closed to clients, when a tenant declares `credentials` for it, when its entry references a `${SECRET}`, has `inheritEnv`, carries an environment variable or an argument that looks like a secret, or is a remote server with headers or an OAuth sign-in (`"auth": "none"` says it has no account). The reason, names only, is in the refusal, in `McpHub tenant list` and in the dashboard. An account saved on disk by the server itself is not something McpHub can see, so mark a server only when you know it holds none. Agents cannot set `scope` through `server_add`.
+- **A server with an account, without declaring it per client.** A server whose entry expects secrets (`"env": { "RESEND_API_KEY": "${RESEND_API_KEY}" }`) answers from a tenant folder as `server@tenant` as soon as the tenant's vault holds a secret of the same name (`McpHub vault set --tenant acme RESEND_API_KEY`). Until then the call is refused with the name of the missing secret; your own token is never used instead. A server whose entry also carries one of your credentials written in full outside `env` (a `--token value` argument, an `Authorization` header, a key in the URL) stays closed to the clients that do not declare it. `credentials` remains for a secret stored under another name, for `keepEnv`, and for servers that sign in with OAuth.
+- `sharedServers` remains the per-client exception: a server that answers with *your* account from that client's folder, because you decided so. `McpHub tenant list` and the dashboard point out the shared servers that carry one of your tokens.
 - Without a known folder, or from any other folder, a tenant instance is unreachable, and no name (`supabase@acme`) reaches it: not `mcphub_call`, not passthrough, not the dashboard.
 - A tenant instance gets an allow-listed environment only: the base system variables, its secrets, `PATH` and the names in `keepEnv`. A literal value of yours (a `.p8` key path) is dropped, `inheritEnv` and the SSH agent are never passed, and a `${VAR}` its vault does not provide stops it from starting. `HOME` and `XDG_*` point to `~/Library/Application Support/McpHub/tenants/<id>/home`, so CLI logins saved on disk (gh, wrangler, supabase) are not yours. `MCPHUB_TENANT=<id>` tells the server which tenant it serves.
 - Tenant secrets live in their own Keychain service (`McpHub-tenant-<id>`, index in `~/.McpHub/tenants/<id>/`), are read when the instance starts and never loaded into the daemon environment. OAuth tokens of `stripe@acme` are stored there too; `oauth login --tenant` prints the authorization URL so you open it in a browser profile signed in to the client's account. A tenant instance never starts an OAuth sign-in by itself.
 - A confirmation token is bound to the instance: approving `supabase/delete_x` for your account never approves it for `supabase@acme`, and the request names `supabase@acme`. McpHub's own tools (`server: "mcphub"`: library, install) are refused from a tenant folder unless `sharedServers` lists `mcphub`. Folders are compared after resolving symbolic links, and case-insensitively on macOS.
 - Cached answers, metrics and the audit log are per instance: `McpHub audit --tenant acme`, a `tenant` field in `audit.jsonl` and a Tenant column in the dashboard metrics.
+- **Hand a client its setup.** `McpHub tenant export acme acme.sync.json` writes a file with that client's servers (those it has tokens for, those marked global, and the shared ones without any account) and the secrets of its own vault, encrypted with a passphrase you choose (same format and encryption as `McpHub sync export --secrets`). On its own machine the client runs `McpHub sync import acme.sync.json --secrets`: the servers arrive ready, its tokens go to its Keychain, and the command lists what is left to do (sign in again to OAuth services, install a program that is missing there). None of your own secrets or account-bearing shared servers is in the file. Of each server entry only what runs it travels (`command`, `args`, `url`, the timeouts, a sandbox mode): the environment is reduced to `PATH`, the client's secrets and `keepEnv`, fixed headers are dropped, a value written in full that looks like a secret is replaced by a `${NAME}` the client fills in, and a server that keeps one of your credentials in its address or arguments is left out. The command lists what it left behind. Commands, arguments and addresses stay readable in the file, so read its `config` part before sending it. OAuth tokens do not travel. The file is never written over an existing one. Send the passphrase by another channel than the file, and remove the client here (`McpHub tenant rm acme`) when the work is over: until then its secrets live on both machines.
 - The dashboard's **Client accounts** tab does the same as the CLI. Per client: its folders, then server by server the instance (running or stopped, calls, errors, last error), the expected secrets (present or missing, names only), the OAuth state and a **Check** button (`tenant check`). It also lists, read only, the cf-orchestrator projects marked with the client and warns when `cf-orchestrator` lacks `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the client's vault. From the tab you can:
   - add a client (same checks and `projects.json` backup as `tenant add`); every change is refused if `projects.json` changed since the screen loaded;
   - choose its servers: **Own tokens** (an isolated instance; the screen suggests the `${VAR}` names of the server's config, a literal path such as a `.p8` key as optional) or **Shared**;
@@ -412,7 +432,35 @@ A named instance never imports the servers declared in your editors, refuses the
 
 In a client that loads every tool schema into every conversation, dozens of MCP servers cost a lot: on the setup above (35 servers, 928 tools) the definitions alone are over a million tokens, more than any context window. McpHub replaces them with three small tools and loads a schema only when the agent actually needs it.
 
-**What that figure is, and is not.** It is the size of the tool definitions, measured on the author's own setup, compared with loading all of them. It is not what you save in every client: [Claude Code](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search) and [Cursor](https://cursor.com/blog/dynamic-context-discovery) now defer MCP tool definitions themselves, so there the token saving is small. The `mcphub_savings` tool reports the comparison for your own servers.
+**What that figure is, and is not.** It is the size of the tool definitions, measured on the author's own setup, compared with loading all of them. It is not what you save in every client: [Claude Code](https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search) and [Cursor](https://cursor.com/blog/dynamic-context-discovery) now defer MCP tool definitions themselves, so there the saving is smaller (measured below). The `mcphub_savings` tool reports the comparison for your own servers.
+
+**Measured in Claude Code, which defers tool definitions.** Claude Code 2.1.334 (Opus 5.5), 14 local MCP servers (254 tools) plugged in directly, against the same machine with McpHub (45 servers behind it). Token counts are the ones Claude Code reports itself (`claude -p --output-format json`), 5 fresh sessions per case, median; every run of a case gave the same count within 0.02 %.
+
+| Input tokens | No MCP server | Direct, with tool search (default) | Direct, without tool search | McpHub |
+|---|---:|---:|---:|---:|
+| First message, no tool called | 62,439 | 72,452 | 192,729 | **63,392** |
+| Cost of the servers in that message | | +10,013 | +130,290 | **+953** |
+| A task through an MCP tool (list a folder, 2 to 3 turns, input summed over the turns) | fails: no tool | 219,547 | 385,770 | **192,181** |
+
+Even with Claude Code's own deferral, the servers cost 10× fewer tokens per message through McpHub, and the task 12 % fewer; against a client that loads every definition, 137× and 50 %. The answer was right in 5 of 5 runs of every case with an MCP server. The baseline (62,439) is the author's own Claude Code setup (rules, skills, plugins): yours differs, the differences do not. Reproduce it with `bench/claude_code.py`.
+
+### Does the agent reach the right server?
+
+Fewer tokens are worth nothing if the agent then picks the wrong tool. Measured in Claude Code 2.1.336 (Opus 5.5): 29 public MCP servers (748 tools, their real tool lists, replayed: a call is never executed), 20 everyday requests that name no tool ("Show me the five latest Stripe invoices", "Give me the Lighthouse performance score of https://svelte.dev"), the servers able to do each job fixed before any run. 3 fresh sessions per request and setup, with no CLAUDE.md, no memory and no hooks. A run counts when the first tool the agent calls, past looking around, belongs to one of those servers.
+
+| Right server first | Direct (servers plugged into Claude Code) | McpHub 5.20.0 | McpHub, next release |
+|---|---:|---:|---:|
+| All 20 requests | 46 / 60 (77 %) | 58 / 60 (97 %) | **60 / 60 (100 %)** |
+| Read a page | 0 / 3 | 3 / 3 | 3 / 3 |
+| Web search | 0 / 3 | 3 / 3 | 3 / 3 |
+| Lighthouse score | 0 / 3 | 1 / 3 | 3 / 3 |
+| Model search (Hugging Face) | 0 / 3 | 3 / 3 | 3 / 3 |
+| Remember a fact | 1 / 3 | 3 / 3 | 3 / 3 |
+| The 15 other requests | 45 / 45 | 45 / 45 | 45 / 45 |
+
+Plugged in directly, the agent went for its built-in tools first: WebFetch or a fetch subagent for a page, WebSearch, `npx lighthouse` in the terminal, `curl` on the Hugging Face API, an edit of CLAUDE.md instead of the memory server. Through McpHub it is told which servers are connected and what each is for, and it searches them; the next release's search fixes (see the [changelog](CHANGELOG.md)) bring the last Lighthouse runs to the right server.
+
+**Limits.** 3 runs per case: one run is 1.7 points of a column. One model, requests written in English by the author. Each server carries a one-line `intent`, as in a configured McpHub, and no usage history. Only the first choice is judged, not the rest of the task. The route guard was off (no hooks). Reproduce it, raw results included, with `bench/routing.py` (`bench/results/routing-20261204.jsonl`).
 
 What McpHub adds in every client, deferred definitions or not: each server runs once for all your apps instead of once per app, its secrets leave your settings files for the system keychain, it runs in a sandbox, a tool whose definition changes is quarantined, and every call is recorded.
 
@@ -479,6 +527,17 @@ Under the sandbox your server cannot run `open` (`spawn EPERM`). Ask McpHub to o
 ```
 
 The answer is `{ "launched": true }`, or an error whose message says what the user has to allow (`-32602`: outside the list; `-32000`: the app did not start, or more than 10 launches in a minute). McpHub announces what it offers at `initialize`, in its capabilities: `experimental["com.soflution.mcphub/launch"].apps` lists what you may ask for, as `[{ "id": "browser", "app": "Google Chrome" }]` (absent when the user allowed none), and `experimental["com.soflution.mcphub/state"]` says it listens to the state notification above. Without these keys you are not behind McpHub: launch the app yourself as before.
+
+#### Storing a secret in the vault
+
+Under the sandbox your server can neither run `/usr/bin/security` nor write `~/.McpHub`: `McpHub vault set` fails there. To keep a secret your server obtained (a token a page shows once) without the agent ever seeing it, ask McpHub, outside the sandbox, to store it under a name of the list the user wrote for your server (`vaultWrite` in its config):
+
+```json
+{ "jsonrpc": "2.0", "id": 8, "method": "com.soflution.mcphub/vault",
+  "params": { "name": "CLOUDFLARE_BRANDCHECK", "value": "…", "tenant": "acme" } }
+```
+
+`tenant` is optional (the vault of that tenant instead of McpHub's). The answer is `{ "stored": true }`, or an error (`-32602`: name outside the list, reserved, or already in the vault, which a server never replaces; `-32000`: the vault failed, or more than 10 writes in a minute). The value is never logged: the audit log keeps the name only. McpHub lists the allowed names at `initialize` in `experimental["com.soflution.mcphub/vault"].names` (absent when the user allowed none).
 
 ## 🧠 Code mode
 
@@ -556,7 +615,11 @@ With `"pinning": "off"` (or `"warn"`), changed definitions are accepted automati
 "settings": { "toolSecurity": { "pinning": "off", "scan": "block", "newTools": "auto", "requireSignedCommits": true } }
 ```
 
-There is no pop-up: blocked tools are listed under `securityAlerts` in `mcphub_status` and `mcphub_bootstrap`, so the agent tells you at the start of the next conversation, and a call to a blocked tool returns the reason. `McpHub pins simulate` replays the filter on every cached tool, as if each were new, to check it would not hold back legitimate tools.
+**You are told without relying on the agent.** On macOS, when a new tool is held back (`"block"`, or set aside by `"auto"`), the daemon opens a native window listing the server, the tool, the reason and the description, with two buttons: **Approuver** (approve) and **Laisser bloque** (keep blocked, the default). Approving applies only to the definition shown; keeping it blocked is remembered, so the window does not come back for that tool (`McpHub pins approve` still works). With no answer after 10 minutes nothing is recorded and the window returns the next time the server starts. A tool whose definition changed or whose description looks suspicious never gets a one-click approval: you get a notification, and approve it with `McpHub pins approve` after reading it. Set `MCPHUB_NO_DIALOG=1` to turn windows and notifications off.
+
+The same setting is in the dashboard under **Settings > Protection > New tools on a known server**. Making it less strict from the dashboard requires the native confirmation window, which neither the page nor an agent can answer.
+
+Blocked tools are also listed under `securityAlerts` in `mcphub_status` and `mcphub_bootstrap`, and a call to a blocked tool returns the reason. `McpHub pins simulate` replays the filter on every cached tool, as if each were new, to check it would not hold back legitimate tools.
 
 </details>
 
@@ -592,6 +655,10 @@ Per server: `"sandbox": false`, `"strict"` (no writes outside temp folders and c
 - `args`: the options the server may pass, each checked against a pattern where `*` stands for any text. Without `args` it may pass none. A pattern must start with `-` and at least 3 fixed characters, so `*` or `--*` is refused. Mind what you allow: `--remote-debugging-port=*` on your everyday browser profile hands that browser to the server.
 - `urls`: the origins it may open (`https://example.com`, `http://127.0.0.1:*` for any port). Without `urls`, no address.
 - Anything else is refused, `..` in an argument included; at most 10 launches a minute per server; every request, accepted or refused, is in the audit log (`McpHub audit --server NAME`).
+
+**Skills a server ships.** A server that declares the MCP skills extension (`io.modelcontextprotocol/skills`) can hand its own playbooks to your agents. McpHub relays them only for a server whose entry says `"serveSkills": true`: they are instructions written by that server's author, so none reaches an agent before you allow it, server by server. The McpHub client then serves them next to yours, under the name the server gives them (`McpHub:<skill>` in Claude Code 2.1.331 or later), and only in the projects allowed to call that server. Each file is checked against the sha256 digest and size the server listed, and a skill whose bytes differ is left out; McpHub never rewrites a file. A skill with the name of one of yours, or of a skill already served, is left out and the client log says so. The list is read when the client starts (that starts those servers), and again when your agents folder changes if McpHub also serves your own skills (`agents.serveSkills`), never on a timer: a server updated during a conversation shows its new skills in the next one. `GET /api/server-skills` and `GET /api/server-skills/file?server=&uri=` give what the daemon relays; every read is in the audit log.
+
+**Storing a secret from an isolated server.** `vaultWrite` lists the names a server may create in the vault, McpHub writing them for it: `"vaultWrite": ["CLOUDFLARE_*", "acme/STRIPE_*"]` (`tenant/NAME` for a tenant's vault; a pattern is a name of at least 3 characters, optionally ending in `*`). A name already in the vault is never replaced by a server: you replace it yourself with `McpHub vault set`. At most 10 writes a minute per server, each in the audit log without its value.
 
 
 ```bash
@@ -642,6 +709,15 @@ McpHub oauth logout sentry
 McpHub oauth migrate --apply   # convert "npx mcp-remote URL" entries, keeping their tokens
 ```
 
+By default the sign-in page opens in the background in your default browser. When two instances of a browser run (one for you, one for work, each signed in to other accounts), macOS picks the instance, which may be signed in to the wrong account. Name the one to use under `settings` in `config.json`:
+
+```json
+"oauthBrowser": { "app": "Brave Browser" }
+"oauthBrowser": { "app": "Brave Browser", "dataDir": "~/Library/Application Support/MyBrowsers/brave/Work" }
+```
+
+Without `dataDir`, the browser's own default profile folder is used; with it, the instance started with that `--user-data-dir`. McpHub starts the app on that folder and Chromium hands the page to the instance already running it. Every sign-in started by the daemon also returns the page's address (`url` in `/api/oauth/login` and in the `ready` tool, printed by `McpHub oauth login`), so an agent can open it in another browser or a given tab instead.
+
 ### Connect a service without hunting for permissions
 
 On the dashboard, every server card (and every client account) shows what is missing:
@@ -657,6 +733,42 @@ McpHub keeps, for every token of your account and of each client account, its ex
 
 - 14 days, 3 days before, then on the day: a macOS notification and a banner on the dashboard, with a Renew button.
 - Agents read it in the MCP response: when a call fails because a token expired or was refused, the answer names the token, the account (yours or the client's) and where to renew it, instead of an opaque 401. When a token expires soon, the first answer of the day from that server says so.
+
+---
+
+## 🌍 Remote access (Gemini, claude.ai, ChatGPT)
+
+Web assistants run on their vendor's servers: they cannot reach `127.0.0.1`. Remote access gives McpHub a public HTTPS address with OAuth 2.1, so you can add it as a custom connector in Gemini, claude.ai or ChatGPT. Nothing changes for your servers: they stay behind McpHub, which keeps talking to them as before.
+
+**Closed by default.** Remote clients only see the `remote` profile. It must name each server (no wildcard, never `mcphub`) and stay read-only, or every request is refused. Within those servers, a tool is usable only if the server marks it `readOnlyHint` **and** its name starts with a read verb (get, list, search, query…) **and** contains no write word (create, update, send, resolve, export…). Anything else must be allowed by name:
+
+```bash
+McpHub remote allow context7                          # add a server
+McpHub remote allow-tool context7/resolve-library-id  # allow one tool the rule rejects
+McpHub remote deny context7
+```
+
+Remote clients never get `mcphub_run` (code mode) nor `crawl`, and cannot pick a working folder: they always act with McpHub's own accounts, never a client account.
+
+**Two ways to get an address:**
+
+| | `--tunnel` | `--relay` |
+|---|---|---|
+| Command | `McpHub remote enable --tunnel hub.example.com` | `McpHub remote enable --relay https://relay.example.com` |
+| Needs | a Cloudflare account, a domain on it, `cloudflared` | nothing on your side |
+| Address | `https://hub.example.com/mcp` | `https://<hub id>.relay.example.com/mcp` |
+| Path | Cloudflare Tunnel to a Unix socket (`~/.McpHub/remote/tunnel.sock`), never a TCP port | outbound WebSocket to the relay ([`relay/`](relay/), a Cloudflare Worker) |
+
+Either way, the public side only serves `/mcp`, OAuth and discovery: never the dashboard nor `/api`. Paste the address in your assistant's connector settings; it registers itself (Dynamic Client Registration, or Client ID Metadata Documents).
+
+**Security:**
+- every new connection shows a code on the sign-in page and opens a window on your Mac where that code must be typed: a connection started by someone else (from their own assistant account) cannot be approved by a reflex click. On a machine without a screen, `McpHub remote approve CODE` shows the request and asks before approving;
+- PKCE S256 is mandatory; access tokens last one hour, refresh tokens 30 days and rotate on every use, and a reused refresh token revokes the client; only their SHA-256 is stored, in `~/.McpHub/remote/` (hidden from sandboxed servers);
+- the `Host` header must match the public address; 100 MCP calls per minute per client (a batch counts each call, 20 at most); registrations, sign-ins and failed token requests are rate limited per IP (per /64 for IPv6) and overall; 5 sign-in windows per 15 minutes at most;
+- each remote call is written to the audit log with the client's name (`remote_client`), and sensitive actions still ask for confirmation on your Mac;
+- `McpHub remote clients` lists who is connected, `McpHub remote revoke CLIENT_ID` (or `all`, or the dashboard's *Remote access* tab) cuts a client off at once.
+
+Your Mac must be on for the connector to answer. Whatever the assistant reads goes to its vendor: keep client data out of the `remote` profile.
 
 ---
 
@@ -686,6 +798,8 @@ Run `McpHub dashboard` (a one-time link opens your browser).
 ### Statistics
 
 The **Statistics** tab shows what your agents used through McpHub over 7, 30 or 90 days, or since the start: calls, errors, servers used, conversations, the tokens tool results put in the context, what McpHub kept out of it, and both in dollars once you choose a model. A chart per day (calls or tokens) and a table per server (calls, errors, average duration, tokens, cost, tokens kept out, saving), sortable. Under each active server, the Servers tab adds its calls and cost over the last 30 days. Below, the live counters of the running daemon (requests, sessions, latency per server and per tool), which used to be the Metrics tab.
+
+Two sub-tabs read the audit log on this Mac, for the same periods. **Measures**: how well agents' calls go (the share that worked the first time, the mistakes that cost a round trip, the ones McpHub fixed, call times, searches and their tokens). **Failures**: the well-formed calls that failed on the server's side (an error from the tool, a refused connection, no answer in time), per day, per server and grouped by cause, with the latest message of each cause, so you can see what to fix in McpHub or in a server. Both come from `GET /api/quality?since=YYYY-MM-DD`. **Savings** (`GET /api/savings`): what McpHub saved against the same servers connected directly, per day and added up, in euros (API) or tokens (subscription). The headline is realistic (each conversation would have loaded the servers it called), with a range from Claude Code's names-only loading to every server loaded in every conversation. The daemon keeps the catalog size of each day and the ECB euro rates for it.
 
 Where the figures come from, and what they are worth:
 
@@ -764,7 +878,8 @@ McpHub install                # systemd --user service
 ```
 
 - **Sandbox with bubblewrap**: same policy as on macOS. Every secret folder (`~/.ssh`, `~/.aws`, `~/.McpHub`...) is replaced by an empty folder in memory, every secret file by an empty file; `strict` mode makes the whole system read-only except temporary folders, caches and `allowWrite`.
-- **Secrets** in `~/.McpHub/secrets.env`, mode 600, hidden from sandboxed servers. `McpHub vault set NAME` works the same.
+- **Secrets** in `~/.McpHub/secrets.env`, mode 600, hidden from sandboxed servers. `McpHub vault set NAME` works the same. The file is not encrypted: it is protected by its permissions only.
+- **On Windows**, secrets live in `secrets.dpapi` in the McpHub folder, encrypted by Windows with your session (DPAPI, the equivalent of the macOS Keychain): no passphrase, and another account on the machine, a copied disk or a backup cannot read it. This holds for your own vault and for each client account's. A `secrets.env` left by an earlier version is encrypted into it at the next start, read back, then deleted. If Windows can no longer decrypt the file (an administrator reset your password, or the profile was rebuilt), McpHub says so and changes nothing: import your secrets again (`McpHub sync import FILE --secrets`) or set them again with `McpHub vault set NAME`.
 
 **Move your setup from one machine to another without any plaintext secret:**
 
@@ -856,6 +971,74 @@ To choose what to list, look at the figures: `GET /api/metrics` returns, under `
 | `inheritEnv` | daemon variables passed to this server by name |
 | `pool` | number of instances for parallel calls |
 | `url`, `headers`, `auth` | remote server over HTTP (`auth`: `"oauth"` or `"none"`) |
+| `intent` | one line that says what the server is for, given to agents before their first call |
+| `searchAliases` | search words added to a tool whose name and description do not say what it can do |
+| `routes` | agent tools (Bash commands, WebFetch, another browser…) the route guard sends to this server instead |
+
+### Telling agents what a server is for
+
+Behind McpHub an agent sees a handful of generic tools. Nothing in its context says that one of your servers publishes an app, crawls a site or reads a database, so it reaches for a built-in web tool or a CLI, or concludes that the capability is missing. Two optional fields on a server's entry tell it:
+
+```json
+"mcpServers": {
+  "store": {
+    "command": "npx",
+    "args": ["-y", "some-store-mcp"],
+    "intent": "App Store Connect: apps, versions, screenshots, builds, review",
+    "searchAliases": { "api_request": "upload screenshots submit version review pricing" }
+  }
+}
+```
+
+- `intent` is one line, 100 characters at most. The McpHub client builds a routing table from these lines (`server: intent` for each server that has one, then the names of the others) and gives it to the agent before its first call: in the server instructions, which Claude Code shows in every conversation, and for the other clients at the end of the `mcphub_call` description. Only the servers the rules of the current project open are listed (`projects.json`: allowed servers, client accounts), as the client reads them in its files: a profile is not read, and a server waiting for a client account's secret can be named. The daemon stays the authority on every call. Each of these two texts stays under 2,000 bytes with the table in it: when it does not fit, the most-called servers keep only their name (agents already find those), then names give way to a count. `mcphub_savings` counts the table on McpHub's side.
+- `mcphub_search` returns, with its first page, the server whose `intent` fits the request and the server its results point to, each with the names of all its tools (`servers`): one search shows what a server can do. A server with too many names for 900 characters gives the best matches first and says how many are left out. A server the caller cannot see (profile, client account) is never described.
+- `searchAliases` adds search words to a tool, for a generic one (`api_request`, `run`) that neither its name nor its description brings up: the words are indexed with the tool and never shown.
+
+A server without `intent` is still named in the table. The daemon applies both fields when the file changes, without restarting any server; the client reads `intent` when it starts, so the table changes with the next conversation.
+
+### Route guard
+
+A hint is something the model may or may not read. The route guard is not: it is a Claude Code `PreToolUse` hook, served by the McpHub binary, that refuses a call one of your servers is meant to handle and tells the agent exactly what to call instead. Declare `routes` on the server's entry:
+
+```json
+"mcpServers": {
+  "cf-orchestrator": {
+    "command": "cf-orchestrator",
+    "routes": [
+      { "tool": "Bash", "match": "wrangler\\s+(deploy|pages)", "use": "deploy", "why": "Deploys are isolated per project." }
+    ]
+  },
+  "depsonar": {
+    "command": "depsonar",
+    "routes": [{ "tool": "Bash", "match": "(npm|pnpm)\\s+(outdated|audit)", "use": "depsonar_check" }]
+  },
+  "rocketwright": {
+    "command": "rocketwright",
+    "routes": [
+      { "tool": "mcp__claude-in-chrome__*", "use": "fl_open", "why": "Your signed-in browser." },
+      { "tool": "mcp__McpHub__mcphub_call", "match": "^chrome-research/", "use": "fl_open" }
+    ]
+  }
+}
+```
+
+Then install the hook once: `McpHub hook install` (it writes `~/.claude/settings.json`; `--settings FILE` for another file). On a match the agent reads, for example: `[McpHub route] Use the McpHub server cf-orchestrator for this: mcphub_call {"server":"cf-orchestrator","tool":"deploy"}. Deploys are isolated per project. If that server returned an error, report the error to the user and fix it; do not work around it with another tool.`
+
+- `tool` is a Claude Code tool name; `*` stands for any characters (`mcp__claude-in-chrome__*`). Required.
+- `match` is a regular expression in the syntax of the Rust [`regex`](https://docs.rs/regex/latest/regex/#syntax) crate: no lookaround and no backreferences, `(?i)` for case-insensitive. Optional: a route without `match` refuses every call of that tool.
+- `use` is the tool of this server to call instead (optional: without it the agent is told to search the server); `why` is one more line for the agent (200 characters at most).
+- What `match` reads depends on the tool. **Bash**, **Monitor** and **PowerShell**: each command of the line, split on `&&`, `||`, `;`, `|`, `&` and new lines outside quotes, read **from its start**: the expression must match at the beginning of the command, after `VAR=x` assignments, the prefixes `env`, `sudo`, `time`, `timeout N`, `nice`, `nohup`, `command`, `exec`, `npx`, `bunx`, `pnpx`, `pnpm dlx`, `pnpm exec`, `yarn dlx`, `npm exec`, `bun x` (and their options) and the shell keywords `then`, `do`, `else`, `elif`, `!`, `{`, `(`, with the program's path reduced to its name. So `cd site && npx wrangler deploy` is caught, while `git commit -m "wrangler deploy"`, `echo "wrangler deploy"` and the body of a here-document (`<<'EOF'`) are not; `which X`, `command -v X` and `type X` never match. The text given to `bash -c`, `sh -c`, `zsh -c` and `eval`, and the inside of `$(…)` and backquotes, are read as command lines in turn (best effort; `pnpm <script>` is not looked into). Variable assignments (`NAME=value`: the value, the whole word, and a command made only of assignments) are matched anywhere in their text, so a route on `\\.cf-orchestrator/projects\\.json` catches `f=~/.cf-orchestrator/projects.json; jq . "$f"`; a value holding a space is text (a message, a command kept for later) and is never matched. **WebFetch**: the URL. **WebSearch**: the query. **Agent** (subagents): `subagent_type`, to catch a `web-fetch` subagent. **`mcp__McpHub__mcphub_call`**: `server/tool`; `mcphub_batch`: each `server/tool` of `calls`; `mcphub_run`: each `call('server', 'tool'` written literally in the script; a call to the route's own server is never refused. **Any other tool**: its `url` field, otherwise its input as compact JSON.
+- A disabled server never triggers, nor one the project of the agent's folder cannot see (`projects.json`: `allowedServers`, `ownedServers`, client accounts).
+- The hook reads `config.json` itself (no daemon round trip): about 4 ms per call, process start included. A config it cannot read, or any other error, never blocks the agent: the call goes through and one line goes to stderr. A rule with an invalid expression is refused when the config loads, with the server named. Set `MCPHUB_ROUTE_GUARD=0` in the environment to turn the guard off.
+- `McpHub hook status` says whether it is installed and lists the active routes; `McpHub hook uninstall` removes only its own entry; `McpHub doctor` checks it. Installing merges with your other hooks, keeps the order of your settings, saves a copy next to the file first (`settings.json.avant-mcphub-hook-*`, only the latest one is kept), writes through a symbolic link to its target (the link stays) and does nothing the second time. The hook runs for `Bash`, `Monitor`, `PowerShell`, `WebFetch`, `WebSearch`, `Agent`, McpHub's `mcphub_call`, `mcphub_batch` and `mcphub_run`, and the `claude-in-chrome`, `Claude_Browser` and `computer-use` tools; routes decide first.
+
+**Without a route, the hub's own search decides.** A call no route names is read against a built-in table of what common commands are for, in plain words and naming no server: `xcrun simctl io booted screenshot` is "iOS simulator screenshot", `npm outdated` "outdated dependencies", `curl https://api.stripe.com/...` "Stripe", a WebSearch "web search", a WebFetch "read web page". The hook asks the running daemon (`GET /api/route-hint`, the same search as `mcphub_search`, on `127.0.0.1` with the dashboard token) which connected server does that job, among those the project of the agent's folder can see, and acts on how sure the answer is:
+
+- **Sure**: the best server's tool holds every word of the need, and every other server close to it does too (two servers doing the same job count as sure; common words that many tools share do not). The call is refused once, naming the server and its tool (and a second one when two do the job), with `[McpHub route]` first. The agent can run the same command again: it then goes through. One refusal per conversation and need, remembered for a day in `route-notes.json` in McpHub's folder.
+- **Likely** (most of the words), or sure on a need where a command often has a plain local purpose (a `curl` on any URL, a page fetch): the call goes through with a note naming the server, once per conversation and need.
+- Otherwise, or when the daemon is not running or does not answer within 1.5 seconds: nothing, the call goes through.
+
+Keep `routes` for what must never go elsewhere (deploys, pages behind your sign-in): a route refuses every time, the search refuses once.
 
 ### Profiles per client
 
@@ -867,6 +1050,10 @@ Profiles decide what each client may see and call: `servers` and `excludeServers
 - `passthrough`: every tool is exposed directly as `server__tool` (full visibility, higher token cost).
 
 ---
+
+### 🔒 Privacy and usage reports
+
+Once a day the daemon sends an anonymous report: counts of calls, errors, cache hits, refusals and average duration per well-known public server (every other server pooled as `other`), the McpHub version, OS, a random id and crash locations in McpHub's code. Never arguments, results, prompts, paths, names or error text. Nothing is sent until 24 hours after the notice the daemon prints the first time. `McpHub telemetry show` prints the exact next report; `McpHub telemetry off`, the dashboard switch, `"telemetry": false` in the settings, or `MCPHUB_TELEMETRY=0` / `DO_NOT_TRACK=1` in the daemon's environment (not just your shell) turn it off. Every field, the retention (13 months) and the receiver are in [PRIVACY.md](PRIVACY.md).
 
 ## 🧰 CLI
 
@@ -885,12 +1072,15 @@ McpHub tenant ...         # client accounts: add ID --dir DIR, list, check ID, r
 McpHub registry ...       # Library: search, info, install, uninstall, sync
 McpHub sync ...           # export / import to another machine, secrets encrypted
 McpHub oauth ...          # remote servers: status, login, logout, migrate (--tenant ID)
+McpHub remote ...         # remote access: status, enable --tunnel|--relay, allow, allow-tool, deny, clients, revoke, approve
 McpHub pins ...           # tool pinning: status, approve, reset, scan
 McpHub sandbox [show S]   # server isolation
 McpHub policy test S T    # which permission applies
 McpHub audit --tail 50    # recent calls (--tenant ID, --agent NAME)
+McpHub hook ...           # route guard for Claude Code: install, uninstall, status
 McpHub agents ...         # your rules, skills and plugins: setup, sync, cost, move, uninstall, update-skills ...
 McpHub update [--check]   # install the latest signed release now (automatic otherwise)
+McpHub telemetry ...      # anonymous usage reports: status, show, on, off, reset-id
 McpHub version | help
 ```
 
@@ -915,217 +1105,4 @@ Installations never go back to an older version: to undo a release, publish a fi
 
 `McpHub agents setup` creates one folder for your own rules (`rules/AGENTS.md`), skills (`skills/<name>/SKILL.md`), third-party skills (`vendor/`) and plugins (`plugins/`), and wires it into the tools you use (Claude Code, Cursor, Codex, Gemini CLI and others): links, a rules import, generated copies of the rules, and a Claude Code plugin marketplace. Not every tool reads all of it: see "What each tool receives" below. The folder is, in this order: `MCPHUB_AGENTS_DIR`; `~/.McpHub/agents` when it exists; `~/.MemoryPilot/agents` when only that one exists (where MemoryPilot used to keep it, and still syncs it at each session start); `~/.McpHub/agents` on a new install. Its state (update settings, state and logs) lives in `~/.McpHub/agents-state/`, or under `~/.MemoryPilot/` while the folder is there.
 
-You do not need a terminal for that: the Skills, Rules, Plugins and Enforced settings tabs of the dashboard carry a **Connected tools** list. It shows the tools that are connected, the ones found on this machine with a Connect button, and the other tools McpHub knows (Claude Code, Cursor, Codex, Gemini CLI, VS Code Copilot, Windsurf, OpenCode, Cline, Roo Code), which can be connected ahead of their installation. The first Connect creates the folder, exactly as `agents setup --tools <tool>` does. Disconnect asks first, then removes what McpHub added to that tool (rules, skill links, plugins it installed, enforced settings it wrote) as `agents uninstall --tools <tool>` does; your folder and what the tool had before stay, a skill link you had made yourself included (the result lists it as kept). Both commands take `--json`.
-
-**What each tool receives.** McpHub knows what it wrote, not what a tool loaded. For each connected tool and each kind of content, `agents setup`, `agents list-tools`, `GET /api/agents/status` (`tools[].contents`) and the Connected tools list say where it stands: written where the tool's documentation says it reads, written but not guaranteed to be read (with the reason and what to do), not supported, or not written. Nothing is ever reported as verified.
-
-| Tool | Rules | Skills | Plugins |
-|---|---|---|---|
-| Claude Code | A line in `~/.claude/CLAUDE.md` imports your rules ([documented](https://code.claude.com/docs/en/memory)). Accept the external-import prompt if a project shows one. | Links in `~/.claude/skills` ([documented](https://code.claude.com/docs/en/skills)) | Installed with `claude plugin install` |
-| Codex | Block in `~/.codex/AGENTS.md` ([documented](https://developers.openai.com/codex/guides/agents-md)). Codex stops at 32 KiB of instructions by default: McpHub says so when the file is larger. | Links in `~/.agents/skills` ([documented](https://developers.openai.com/codex/skills)) | Not delivered |
-| Gemini CLI | Block in `~/.gemini/GEMINI.md` ([documented](https://geminicli.com/docs/cli/gemini-md)). Not an `@import`: Gemini CLI refuses an import that leaves `~/.gemini`. It reads a word starting with `@` outside code as an import, so keep such words between backticks. | Links in `~/.agents/skills` ([documented](https://geminicli.com/docs/cli/skills)) | Not delivered |
-| Windsurf / Devin | Block in `~/.config/devin/AGENTS.md` ([documented](https://docs.devin.ai/cli/extensibility/rules)) for Devin CLI and Devin Desktop. Devin also reads `~/.claude/CLAUDE.md`; its documentation does not say whether it follows the import McpHub puts there, so with Claude Code connected the rules may arrive twice. The legacy Cascade agent is not covered. | Links in `~/.agents/skills` ([documented](https://docs.devin.ai/cli/extensibility/skills/overview)) | Not delivered |
-| OpenCode | Your rules file in `instructions` of `~/.config/opencode/opencode.json` ([documented](https://opencode.ai/docs/rules)) | Links in `~/.agents/skills` ([documented](https://opencode.ai/docs/skills)) | Not delivered |
-| Cline | Link in `~/Documents/Cline/Rules` ([documented folder](https://docs.cline.bot/customization/cline-rules)); check that it shows in the Rules panel | Links in `~/.agents/skills` ([documented](https://docs.cline.bot/getting-started/config)) | Not delivered |
-| Roo Code | Link in `~/.roo/rules` ([documented](https://docs.roocode.com/features/custom-instructions), links included) | Links in `~/.agents/skills` ([documented](https://docs.roocode.com/features/skills), links included) | Not delivered |
-| Cursor | **Not guaranteed.** McpHub writes `~/.cursor/rules/agents.mdc`, which Cursor [documents](https://cursor.com/docs/rules) for self-hosted workers only. In the editor, personal rules live in its settings: paste them in Customize → Rules → User Rules. | Links in `~/.agents/skills`, or those of `~/.claude/skills` when Claude Code is connected ([documented](https://cursor.com/docs/skills)) | **Not guaranteed.** With Claude Code connected, McpHub relies on Cursor importing Claude Code plugins. Without it, it links the plugin's `cursor/` variant into `~/.cursor/plugins/local`, and Cursor [says](https://cursor.com/docs/plugins) it skips a link that points outside that folder. |
-| VS Code Copilot | **Not guaranteed.** `~/.copilot/copilot-instructions.md` is read by Copilot CLI and the Copilot harness, not by the Local chat of VS Code, which keeps user instructions in the VS Code profile ([reference](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference)). | Links in `~/.agents/skills` ([documented](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)) | Not delivered |
-
-Notes on this table:
-
-- "Not delivered" for plugins: McpHub installs plugins in Claude Code and Cursor only. Elsewhere, the skills of each plugin are linked as skills in `~/.agents/skills`, whether or not the plugin has a Cursor variant, and the rest of the plugin is not delivered. Cursor reads `~/.agents/skills` too: when another tool needs those links and Cursor already has the plugin (from Claude Code, or as its `cursor/` variant), Cursor may list the plugin's skills twice, and its state says so. With Cursor alone, or Cursor and Claude Code, nothing is listed twice.
-- **What disappears is put back, what you changed is left alone.** Every sync checks that what McpHub wrote is still there: a skill link, a rules block, an import line or a generated file that is gone (the tool was reinstalled, a configuration was restored) comes back at that pass, even when your rules and skills did not change. A link someone pointed elsewhere, or a block or file edited by hand, is never overwritten: the sync result names it once, McpHub stops tracking it, and the tool's state shows what is not delivered. A Claude Code plugin you uninstalled is not reinstalled by this check.
-- **While the folder is at `~/.MemoryPilot/agents`**, MemoryPilot syncs it too, with its own wiring. McpHub keeps that wiring there (an `@import` for Gemini CLI, no rules for Devin, no skill link for a plugin that has a Cursor variant) so the two do not undo each other, and the state of those tools says so. `McpHub agents move` brings the wiring of this table.
-- Skills are links to folders. Claude Code, Codex and Roo Code document that they follow such links; the other tools document the folder, not the links.
-- **Windows:** where this table says "link", McpHub writes a folder junction instead of a symbolic link, because a junction needs neither administrator rights nor developer mode. Skills and the Cursor plugin variant are delivered that way. A junction only works on a local NTFS disk: when the tool's folder or your agents folder is on a network share (a mapped drive included) or on a disk that is not NTFS, the link is not created, nothing is left behind, and the sync result says why. A junction cannot point to a file, so Cline and Roo Code receive a generated copy of your rules, refreshed at each sync: edit your rules file, not the copy. Removing a junction (disconnecting a tool, `agents uninstall`) never touches the folder it points to. The tools' documentation speaks of symbolic links, not junctions, and McpHub has not been tried with each tool on Windows: check that your skills show up in the tool.
-- A session that is already open keeps the rules it loaded when it started: restart it after a change. Claude Code and Codex say they notice new or edited skills on their own; restart the other tools to be sure.
-
-**What it costs at the start of every conversation.** Every tool loads your rules file in full when a conversation starts, and the name and description of every skill; the body of a skill is loaded only when the skill is used. `McpHub agents cost` (`--json` for one JSON document), `GET /api/agents/status` (`cost`) and the Skills and Rules tabs of the dashboard show what that adds up to:
-
-```bash
-McpHub agents cost
-```
-
-- **Per skill**, most expensive first: characters and estimated tokens of what is loaded at startup (name, `description` and `when_to_use`), the characters past 1,536 that Claude Code cuts from the listing, and the size of the body, shown apart.
-- **Rules:** characters and estimated tokens of `rules/AGENTS.md`, and its share of the 32 KiB that Codex reads of `AGENTS.md` instructions ([`project_doc_max_bytes`](https://developers.openai.com/codex/guides/agents-md)).
-- **Against the listing budget**, for a 200,000, a 400,000 and a 1,000,000 token context window (the two windows of Claude models in Claude Code, and the window of the GPT-5 models of Codex): [Claude Code](https://code.claude.com/docs/en/skills) gives the skill listing 1% of the context window, then drops the descriptions of the skills you invoke least and keeps every name; [Codex](https://learn.chatgpt.com/docs/build-skills) gives it 2%, or 8,000 characters when it does not know the window, then shortens descriptions. For every other tool: no documented budget, so no figure.
-- **Findings:** descriptions that Claude Code cuts, descriptions above the 1,024 characters of the [Agent Skills specification](https://agentskills.io/specification), skills without a description, skills that share a name, and descriptions that are nearly identical (80% of their words in common).
-
-Every token figure is an **estimate**, never a measurement: 4 UTF-8 bytes per token, the rule McpHub uses everywhere. Claude's [glossary](https://platform.claude.com/docs/en/about-claude/glossary) gives about 3.5 English characters per token, and about 30% more tokens from Opus 4.7 on, so the real count is likely 15% to 50% higher. Characters are exact. For the real cost after the budget is applied, run `/context` in Claude Code; `/doctor` estimates the listing and names its biggest contributors. The count covers the skills of your agents folder, those of its plugins, and the skills other tools installed in `~/.claude/skills` or `~/.cursor/skills`; those are read from the catalog the last sync wrote, and one that only Cursor has is left out of the Claude Code listing. The count does not know which descriptions a tool dropped, what a project adds (its own `CLAUDE.md`, `AGENTS.md` or skills), nor your Claude Code settings: `skillListingMaxDescChars` moves the 1,536 cut, `skillListingBudgetFraction` the budget.
-
-**Project skills: fewer descriptions where they do not help.** Past its listing budget, Claude Code drops the descriptions of the skills you invoke least, and the agent then picks from names alone. Project skills decides it for you, per project: the skills a project uses keep their full listing, the others keep only their name. It relies on a native Claude Code setting, [`skillOverrides`](https://code.claude.com/docs/en/skills), with the value `"name-only"`: the skill stays listed by name and can still be used. McpHub never writes `"off"`.
-
-Off by default. Declare your families in `profiles.json`, in the agents folder (or in the Skills tab of the dashboard, section Project skills), then turn on **Project skills** in Settings (`"agents": { "projectSkills": true }` under `settings` in `config.json`):
-
-```json
-{
-  "core": ["commit-helper"],
-  "families": {
-    "mobile": { "skills": ["flutter-layout", "store-listing"], "signs": ["flutter"] },
-    "docs": { "skills": ["release-notes"], "files": ["docs/", "mkdocs.*"] }
-  },
-  "projects": {
-    "/Users/you/Code/demo-app": { "force": ["docs"], "exclude": ["mobile"] }
-  }
-}
-```
-
-- **`core`**: skills that stay fully listed everywhere.
-- **`families`**: each family lists its skills and what activates it in a project: built-in `signs` (table below) and `files`, paths relative to the root of the project where `*` stands for any characters in one name and a final `/` asks for a folder. A project can activate several families; a skill in several families stays fully listed as soon as one of them is active.
-- **`projects`** (optional): per folder, families to `force` or `exclude`, or `"off": true` to leave that project alone. A folder named here is handled even when it is not one of your McpHub projects.
-- A skill that is in no family and not in the core **always stays fully listed**. Without `profiles.json`, nothing is written.
-
-| Sign | Present when the project has |
-|---|---|
-| `flutter` | `pubspec.yaml` |
-| `sveltekit` | `svelte.config.*` |
-| `node` | `package.json` |
-| `rust` | `Cargo.toml` |
-| `tauri` | `src-tauri/tauri.conf.json` |
-| `cloudflare` | `wrangler.*` |
-| `supabase` | a `supabase/` folder |
-| `xcode` | `*.xcodeproj` at the root or under `ios/` |
-| `gradle` | `build.gradle*` at the root or under `android/` |
-| `hyperframes` | `hyperframes.json` |
-
-McpHub only checks that these files exist: it runs nothing from the project and reads none of its files. A sign is looked for at the root of the project and in the folder you declared, then in the subfolders, up to three levels below the root, because the application of a repository often lives in `apps/web`, `mobile` or `site`. The search never enters a hidden folder (a name starting with `.`), `node_modules`, `target`, `build`, `dist`, `vendor` or `Pods`, and never follows a symbolic link. For each sign the match nearest to the root wins, and the dashboard and `agents profiles` name it: `web (because of apps/web/svelte.config.js)`. The search reads at most 1,000 folders per project; past that it keeps what it found and the project says the search stopped. The `files` of a family are only looked for at the root and in the folder you declared. When the detection gets a project wrong, `force` or `exclude` the family there: that always wins.
-
-The `node` sign is present in almost every repository, including Flutter, Rust or documentation projects that keep a `package.json` for their tooling: do not make it the only thing that activates a family, or that family is active nearly everywhere and reduces nothing. Prefer a sign that tells the kind of project (`sveltekit`, `cloudflare`), or a file of your own.
-
-The projects are the `workspaces` of `projects.json`, plus the folders named under `projects` in `profiles.json`. The root of a project is the root of its git repository when it has one (never your home folder): in the trial below, Claude Code applied a `settings.local.json` found there in a subfolder too, and in a git worktree of that repository.
-
-```bash
-McpHub agents profiles                       # families, projects, what each one keeps, estimated listing before and after
-McpHub agents profiles show <folder>         # the families a folder activates, and the skills reduced there
-McpHub agents profiles apply --dry-run       # what would be written, without writing
-McpHub agents profiles apply [<folder>]      # write now (the daemon does it every two minutes)
-McpHub agents profiles clear [<folder>]      # remove what McpHub wrote
-```
-
-What McpHub writes, and what it never touches:
-
-- It writes `skillOverrides` entries in `<project root>/.claude/settings.local.json`, the file where Claude Code itself keeps your permissions for that project. It adds and removes **only the entries it wrote** (remembered in `agents-state/state/project-skills.json`). An entry that is already there, whatever its value, is yours: McpHub never changes or removes it. To keep one skill fully listed in one project, write `"that-skill": "on"` there.
-- Nothing else in the file changes, byte for byte. The write is atomic, a copy of the file is kept in `agents-state/state/project-skills-backups/` before the first change, and McpHub refuses to write at the slightest doubt (invalid JSON, a `skillOverrides` that is not an object, a file or a `.claude` folder that is a symbolic link, a file that changed while it was being edited), with the reason shown in the dashboard and in `agents profiles`.
-- **A file tracked by git is never modified.** When the file is neither tracked nor ignored, McpHub adds it to `.git/info/exclude` (local to your clone, never committed) and says so; it never edits the project's `.gitignore`.
-- Turn the setting off, remove a project from the list or delete `profiles.json`, and McpHub takes its entries back, with the key or the file if it had created them and they are empty again.
-- **Plugin skills** (`plugin:skill`) are left alone: Claude Code documents that `skillOverrides` does not affect them. Entries are matched by the **folder name** of a skill.
-- **Claude Code only.** No other tool documents a per-project setting that keeps a skill listed by name without its description, so McpHub writes nothing for them: Codex can only switch a skill off for the whole user ([`[[skills.config]]`](https://developers.openai.com/codex/skills)), and Cursor scopes a skill to files from the skill's own `paths` field ([docs](https://cursor.com/docs/skills)).
-
-A measurement, on one machine, with Claude Code 2.1.295 and `claude -p "/context"`: 111 skills listed at 16.6k tokens; with 40 of them set to `"name-only"`, 11.8k (11.5k with `"off"`, so 40 names cost about 300 tokens). In a throwaway home with 30 skills, the file McpHub wrote for a project that uses 10 of them took the Skills line from 5.5k to 3.3k tokens, in a subfolder and in a git worktree of the project as well, and left it at 5.5k in a project that activates the family. The figures McpHub shows are **estimates** (4 bytes per token) and say so: run `/context` in a session of the project for the real one. A background pass with nothing to do takes about 0.02 s of CPU and writes nothing (30 projects, 111 skills, release binary, process start included); the first pass, which wrote 30 files and asked git about 20 repositories, took 1.8 s.
-
-#### Servers declared by a plugin
-
-A plugin can declare MCP servers (`.mcp.json` at its root, or `mcpServers` in its manifest). Claude Code would connect each of them directly, next to McpHub, and Cursor, which imports Claude Code plugins, would list them too. By default McpHub takes the remote ones over at each sync:
-
-- each remote server the plugin declares (an `http` or `https` address, no command to run, no `${VAR}` in the address) is added to `config.json` under its own name, **turned off**: nothing connects until you turn it on in the dashboard. Headers the plugin wrote are kept; a server without headers is set to sign in with OAuth. A server you already have (same name, or same address) is left as it is;
-- Claude Code receives a copy of the plugin without those servers, kept in `plugins/.delivered/<plugin>` in the agents folder. The plugin's own folder stays exactly as its publisher wrote it, so updates and their safety check compare like with like. `plugins/.delivered/` is generated: if your agents folder is a git repository, add it to `.gitignore`.
-
-The copy also leaves out what Claude Code could not use or what McpHub already has: a server declared without an address (a placeholder the publisher left empty), and a server McpHub already knows by name or address, even one that declares its own sign-in. Left in the plugin, and still started by Claude Code itself: servers launched by a command, addresses that contain a variable, servers on the older `sse` transport, and servers that declare their own sign-in (`oauth`, `headersHelper`) that McpHub does not have yet. While `config.json` is missing or cannot be read, nothing is taken over and plugins are delivered as written. The Cursor variant of a plugin (`cursor/`) is not rewritten. To get plugins as their publishers wrote them, servers included, turn off **Plugin servers through McpHub** in Settings (`"agents": { "pluginServersThroughHub": false }` under `settings` in `config.json`); the next sync delivers the original folders again. Servers already added to `config.json` stay there until you remove them.
-
-`McpHub agents move` takes the folder from `~/.MemoryPilot/agents` to `~/.McpHub/agents`: it renames the folder (never copies it), moves the `agents-*` state files, repoints every link, rules import, generated copy and the Claude Code marketplace (which keeps its name, `memorypilot`, so your enabled plugins stay enabled), and leaves at the old path a small folder of links (`skills`, `vendor`, `plugins`, `rules`) so that agent sessions already open keep working. `--dry-run` shows what it would do; running it again only redoes the rewiring. Once the folder is in `~/.McpHub`, the daemon keeps your tools in sync with it: every two minutes it wires new skills and rule changes (nothing is written when nothing changed) and, when automatic updates are on, runs them once a day. Turn that off in the dashboard (Settings, "Keep tools in sync") or with `"agents": { "autoSync": false }` under `settings`.
-
-**Enforced settings.** The same folder can hold `enforced.json`, the settings McpHub writes into a tool and keeps there, one section per tool. It reads two: the tools Claude Code is denied, and what Codex has switched off (below). These settings decide what an agent sees in that tool. What it can do through McpHub (`mcphub_call`, `mcphub_batch`, `mcphub_run`) is a separate layer: McpHub's own permissions (`settings.permissions`), checked on every call, including each call of a batch or a script.
-
-```json
-{
-  "claude": {
-    "deny": ["mcp__example", "WebSearch"]
-  }
-}
-```
-
-Each rule is copied to `permissions.deny` in the user settings of Claude Code (`~/.claude/settings.json`), where a bare tool name, an MCP server (`mcp__server`) or one of its tools (`mcp__server__tool`) removes the tool from what the agent sees. Edit the file by hand, use the Enforced settings tab of the dashboard, or the command line:
-
-```bash
-McpHub agents enforced                        # the rules and where each one stands
-McpHub agents enforced add-deny mcp__example
-McpHub agents enforced remove-deny mcp__example
-```
-
-`agents setup`, `agents sync` and the daemon apply the file, so a new machine gets the rules with the folder. McpHub adds and removes only its own lines in `settings.json`: nothing else in the file changes (key order, layout, final newline), the write is atomic and goes to the real file when `settings.json` is a symbolic link, and a copy of the file is kept in `agents-state/state/enforced-backups/` before the first change. A line you had already written by hand is adopted, not duplicated, and is never removed, even when you take the rule out of the list. A line McpHub added is put back if it disappears, and removed when you take the rule out of the list or run `agents uninstall`. When `settings.json` does not exist, it is created only if there is a rule to write. When it is not valid JSON, or `permissions` or `deny` is not what Claude Code expects, McpHub writes nothing to it and reports the error in the sync result. A rule that would have no effect is refused: an empty one, one already in the list, or an `mcp__` rule with parentheses, which Claude Code ignores. Enforced settings are applied from `~/.McpHub/agents` only, not while the folder is still at `~/.MemoryPilot/agents`.
-
-The `codex` section switches off MCP servers, single tools of a server, and plugins in the user config of Codex (`~/.codex/config.toml`, or `$CODEX_HOME/config.toml`):
-
-```json
-{
-  "codex": {
-    "disabled_servers": ["example"],
-    "disabled_tools": { "example": ["delete_item"] },
-    "disabled_plugins": ["example-plugin@example-market"]
-  }
-}
-```
-
-| In `enforced.json` | In `config.toml` |
-|---|---|
-| a name in `disabled_servers` | `enabled = false` in `[mcp_servers.<name>]` |
-| a tool under its server in `disabled_tools` | the tool name added to `disabled_tools` in `[mcp_servers.<server>]` |
-| a `name@marketplace` in `disabled_plugins` | `enabled = false` in `[plugins."<name>@<marketplace>"]` |
-
-```bash
-McpHub agents enforced add-codex server example
-McpHub agents enforced add-codex tool example delete_item
-McpHub agents enforced add-codex plugin example-plugin@example-market
-McpHub agents enforced remove-codex server example    # same three forms
-```
-
-The same rules hold as for Claude Code: only what McpHub wrote is undone, the rest of the file keeps its comments, order, layout and line endings byte for byte, the write is atomic and follows a symbolic link, and a copy of the file is kept before the first change. What differs:
-
-- **Nothing is created.** McpHub only switches off a server or a plugin that `config.toml` already describes. When the table is not there, nothing is written and the setting shows as not disabled yet, with the reason; it is applied by the first sync after the table appears. Codex rejects an `mcp_servers` table that has neither `command` nor `url` ("invalid transport"), so McpHub never writes one.
-- **Removing a setting puts back what was there.** McpHub remembers what it replaced: a missing `enabled` key is removed again, an `enabled = true` comes back as `true`, and a `disabled_tools` list McpHub had to create goes away with its last tool. A server, tool or plugin that was already switched off by hand is adopted and stays off when you take it out of the list.
-- **It refuses rather than guess.** A file that is not valid TOML, an `enabled` that is not a boolean, a `disabled_tools` that is not a list of strings, or a table written with dotted keys (`mcp_servers.example.command = "..."`, no `[header]` line) is left untouched and reported in the sync result. Before writing, McpHub parses its own result again and checks that the one setting is the only difference.
-- **It is the user config, not a policy.** Codex gives precedence to command-line overrides (`-c`), to the `.codex/config.toml` of a trusted project and to a profile file over `~/.codex/config.toml`: any of them can switch a server, a tool or a plugin back on for that run. Codex also rewrites `config.toml` itself (`codex mcp add`, trusting a project, and so on); McpHub puts a setting back at the next sync if it disappears. The built-in tools of Codex (`web_search`, `features.*`) are out of scope.
-
-Files: `~/.McpHub/` (config, cache, pins, audit log, token, `agents/` and `agents-state/`; `~/.McpHub-<name>/` for a [named instance](#working-on-client-accounts)) and `~/Library/Logs/McpHub/<server>.stderr.log` (each server's error output).
-
----
-
-## ❓ FAQ
-
-<details>
-<summary><b>Does it work with any MCP server?</b></summary>
-
-Tools, yes: any stdio server (`command` + `args`) and any Streamable HTTP server (`url`). Tool annotations, output schemas, paginated tool lists and protocol versions up to 2025-11-25 are relayed; the 2026-07-28 revision (no `initialize`, `server/discover`) is not implemented yet. Requests a server sends back to the client, sampling and elicitation, are refused.
-
-</details>
-
-<details>
-<summary><b>What happens when an editor restarts?</b></summary>
-
-Nothing: the daemon keeps running, servers stay warm, and the editor reconnects to the same URL.
-
-</details>
-
-<details>
-<summary><b>Will the sandbox break my servers?</b></summary>
-
-`shield` only removes access to secrets and to a few programs that could escape it; regular servers keep working. Servers that need the whole machine (a shell tool like desktop-commander) are left outside by default, and any server can opt out with `"sandbox": false`.
-
-</details>
-
-<details>
-<summary><b>Why does macOS ask for permissions after an update?</b></summary>
-
-macOS remembers permissions per signing identity. `make install` signs with your Developer ID when available; the prebuilt binary is signed by SOFLUTION LTD. Ad-hoc builds get a new identity on every build, so macOS asks again.
-
-</details>
-
-<details>
-<summary><b>How do I uninstall?</b></summary>
-
-```bash
-McpHub uninstall
-rm ~/.local/bin/McpHub
-rm -rf ~/.McpHub
-```
-
-Installed as an extension of the Claude desktop app: remove it in **Settings > Extensions**. On its own the extension starts no background service and changes no other app; what it stored is in `~/.McpHub`.
-
-</details>
-
----
-
-<p align="center">
-  <img src="docs/assets/logo.svg" alt="McpHub logo" width="72"/><br/>
-  <sub>MIT License · Made by <a href="https://soflution.com">Soflution</a></sub>
-</p>
+You do not need a terminal for that: the Skills, Rules, Plugins and Enforced settings tabs of the dashboard carry a **Connected tools** list. It shows the tools that are connected, the ones found on this machine with a Connect button, and the other tools McpHub knows (Claude Code, Cursor, Codex, Gemini CLI, VS Code Copilot, Windsurf, OpenCode, Cline, Roo Code), which can be connected ahead of their installation. The first Connect creates the folder, exactly as `agents setup --tools <tool>` does. Disconnect asks first, then removes what McpHub added to that tool (rules, skill links, plugins it installed, enforced settings it wrote) as `agents uninstall --tools <tool>` does; your folder and what the tool had before stay, a 

@@ -15,11 +15,12 @@
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Learn how AI applications connect to tools and data with the Model Context Protocol (MCP), using hands-on examples in C#, Java, JavaScript, Python, Rust, and TypeScript.
+This open-source curriculum introduces the fundamentals of the Model Context Protocol (MCP) through real-world, cross-language examples in .NET (C#), Java, TypeScript, JavaScript, Rust, and Python. It's designed for developers and focuses on practical techniques for building modular, scalable, and secure AI workflows, from your first request-based server to discovery, authorization, testing, deployment, routing, and scaling.
 
 ## What you'll learn
 
 - Explain MCP hosts, clients, servers, and their capabilities.
+- Explain how MCP's stateless, request-based model works: there's no session to set up, servers describe themselves with `server/discover`, and each request carries its own metadata.
 - Build and test an MCP server and connect a client.
 - Apply security practices to MCP applications.
 - Use MCP in practical projects and explore advanced patterns.
@@ -58,6 +59,17 @@ You'll need basic programming knowledge, [Git](https://git-scm.com/downloads), [
 
 This curriculum targets [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28). MCP uses date-based protocol versions; see [specification versioning](https://modelcontextprotocol.io/specification/versioning) and [What's changed in MCP](./01-CoreConcepts/mcp-2026-07-28.md) for details.
 
+Version `2026-07-28` removes the `initialize` handshake and the `Mcp-Session-Id` protocol session. You don't open a session before calling a tool: each request includes the protocol version and client capabilities, and a client can call `server/discover` first to learn what a server supports. Applications can still keep their own state; MCP just doesn't require the protocol to carry it. Lessons that deliberately keep older behavior label it as legacy.
+
+## Current status
+
+As of December 3, 2026, the lessons and first-party samples in modules 00-12 target MCP `2026-07-28`. External servers, hosts, and providers that lessons mention might support other revisions.
+
+- **Automated checks:** The [Sample validation workflow](https://github.com/microsoft/mcp-for-beginners/actions/runs/47148374840) ([definition](./.github/workflows/samples-ci.yml)) passed all 29 jobs on `main` at commit `5fea3b7`: one selection job and 28 sample-project jobs (Rust, Java, JavaScript and TypeScript, .NET, and Python). Some jobs are shared test suites that cover several samples.
+- **What the checks don't prove:** They run offline builds and tests. They don't run every code snippet in the lessons, and they don't exercise live model or cloud providers, sign-in flows, or graphical tools. Check each lesson's prerequisites for steps that need your own accounts or resources.
+- **Details and history:** The [changelog](./changelog.md) lists curriculum changes by date. The [remediation report](./REMEDIATION_REPORT.md) records verification scope and remaining gaps, and the [audit report](./AUDIT_REPORT.md) is the historical December 2 baseline.
+- **Translations:** Only the English files are updated by hand. Translated copies are generated and might lag behind recent English changes.
+
 ## Your learning journey
 
 Follow these stages in order, or use the curriculum table to choose a topic.
@@ -66,7 +78,7 @@ Follow these stages in order, or use the curriculum table to choose a topic.
 2. **Build:** Create a [first server](./03-GettingStarted/01-first-server/README.md), [client](./03-GettingStarted/02-client/README.md), and [LLM client](./03-GettingStarted/03-llm-client/README.md). Then explore [VS Code](./03-GettingStarted/04-vscode/README.md), [stdio](./03-GettingStarted/05-stdio-server/README.md), [Streamable HTTP](./03-GettingStarted/06-http-streaming/README.md), and the [Inspector](./03-GettingStarted/13-mcp-inspector/README.md). Optionally, try the [Foundry Toolkit](./03-GettingStarted/07-aitk/README.md) and other [MCP hosts](./03-GettingStarted/12-mcp-hosts/README.md).
 3. **Secure:** Study [security](./02-Security/README.md), [simple auth](./03-GettingStarted/11-simple-auth/README.md), [OAuth](./05-AdvancedTopics/mcp-oauth2-demo/README.md), and [Microsoft Entra ID](./05-AdvancedTopics/mcp-security-entra/README.md).
 4. **Apply:** Explore [testing](./03-GettingStarted/08-testing/README.md), [deployment](./03-GettingStarted/09-deployment/README.md), [practical implementation](./04-PracticalImplementation/README.md), [best practices](./08-BestPractices/README.md), and [case studies](./09-CaseStudy/README.md).
-5. **Go further:** Choose from the remaining [advanced topics](./05-AdvancedTopics/README.md), [community contributions](./06-CommunityContributions/README.md), [early adoption lessons](./07-LessonsfromEarlyAdoption/README.md), [workshop](./10-StreamliningAIWorkflowsBuildingAnMCPServerWithAIToolkit/README.md), [database labs](./11-MCPServerHandsOnLabs/README.md), and [tooling](./12-tooling/README.md). Optionally, explore [advanced server usage](./03-GettingStarted/10-advanced/README.md), [client-owned model requests](./03-GettingStarted/14-sampling/README.md), and [MCP Apps](./03-GettingStarted/15-mcp-apps/README.md).
+5. **Go further:** Choose from the remaining [advanced topics](./05-AdvancedTopics/README.md), [community contributions](./06-CommunityContributions/README.md), [early adoption lessons](./07-LessonsfromEarlyAdoption/README.md), [workshop](./10-StreamliningAIWorkflowsBuildingAnMCPServerWithAIToolkit/README.md), [database labs](./11-MCPServerHandsOnLabs/README.md), and [tooling](./12-tooling/README.md). Optionally, explore [advanced server usage](./03-GettingStarted/10-advanced/README.md), [MRTR elicitation](./05-AdvancedTopics/mcp-protocol-features/README.md), and [MCP Apps](./03-GettingStarted/15-mcp-apps/README.md).
 
 ## Complete curriculum
 
@@ -75,6 +87,7 @@ Times are approximate planning estimates, not measured durations, and exclude se
 | Module | Topic | Description | Link | Level | Estimated time |
 |--------|-------|-------------|------|-------|----------------|
 | 00 | Introduction to MCP | Overview of the Model Context Protocol and its significance in AI pipelines | [Read more](./00-Introduction/README.md) | Beginner | 20–40 min |
+| 0.1 | MCP glossary | Plain-language definitions of hosts, clients, servers, discovery, authorization, and other core terms | [Glossary](./00-Introduction/glossary.md) | Beginner | Reference |
 | 01 | Core Concepts Explained | In-depth exploration of core MCP concepts | [Read more](./01-CoreConcepts/README.md) | Beginner | 20–40 min |
 | 1.1 | What's Changed in MCP (2026-07-28) | Stateless protocol, Extensions framework, and feature deprecations in the current specification | [Guide](./01-CoreConcepts/mcp-2026-07-28.md) | Beginner | 20–40 min |
 | 02 | Security in MCP | Security threats and best practices; enterprise checklists are optional | [Read more](./02-Security/README.md) | Beginner | 20–40 min |
@@ -93,8 +106,11 @@ Times are approximate planning estimates, not measured durations, and exclude se
 | 3.11 | Simple auth | A chapter showing you auth from the beginning and RBAC | [Guide](./03-GettingStarted/11-simple-auth/README.md) | Intermediate | 60–120 min |
 | 3.12 | MCP Hosts | Configure Claude Desktop, Cursor, Cline, and other MCP hosts | [Guide](./03-GettingStarted/12-mcp-hosts/README.md) | Beginner | 45–90 min |
 | 3.13 | MCP Inspector | Debug and test MCP servers with the Inspector tool | [Guide](./03-GettingStarted/13-mcp-inspector/README.md) | Beginner | 30–45 min |
-| 3.14 | Client-owned model requests | Use multi-round-trip requests (MRTR) for client-owned model input; legacy Sampling is deprecated in MCP `2026-07-28` | [Guide](./03-GettingStarted/14-sampling/README.md) | Advanced | 60–120 min |
+| 3.14 | Sampling replacement note | Removed standalone demos; follow direct-provider clients and MRTR elicitation instead | [What replaced this](./03-GettingStarted/14-sampling/README.md) | Reference | 5 min |
 | 3.15 | MCP Apps | Build MCP Apps | [Guide](./03-GettingStarted/15-mcp-apps/README.md) | Advanced | 60–120 min |
+| 3.16 | What is Foundry Toolbox? | **Optional – cloud required.** List the tools in a Microsoft Foundry toolbox with MCP Inspector and Python; needs Azure (paid resources) | [Guide](./03-GettingStarted/16-foundry-toolbox/README.md) | Intermediate | 30–45 min |
+| 3.17 | Stateless requests and explicit handles | Discovery, metadata, caller-bound baskets, and two replicas behind round-robin routing; Python, TypeScript, C# | [Guide](./03-GettingStarted/17-stateless-core/README.md) | Intermediate | 45–60 min |
+| 3.18 | Multi-round-trip user input | Elicitation, explicit consent, protected continuation state, and safe retries; Python, TypeScript, C# | [Guide](./03-GettingStarted/18-multi-round-trip/README.md) | Intermediate | 45–60 min |
 | 04 | Practical Implementation | SDKs, debugging, testing, reusable prompt templates | [Read more](./04-PracticalImplementation/README.md) | Intermediate | 60–120 min |
 | 4.1 | Pagination | Handle large result sets with cursor-based pagination | [Guide](./04-PracticalImplementation/pagination/README.md) | Intermediate | 45–90 min |
 | 05 | Advanced Topics in MCP | Multi-modal AI, scaling, enterprise use | [Read more](./05-AdvancedTopics/README.md) | Advanced | Navigation |
@@ -115,6 +131,7 @@ Times are approximate planning estimates, not measured durations, and exclude se
 | 5.15 | MCP Custom Transport | Custom Transport implementations | [Guide](./05-AdvancedTopics/mcp-transport/README.md) | Advanced | 60–120 min |
 | 5.16 | Protocol Features | Progress notifications, cancellation, resource templates | [Guide](./05-AdvancedTopics/mcp-protocol-features/README.md) | Advanced | 60–120 min |
 | 5.17 | Adversarial Multi-Agent Reasoning | Two agents argue opposite sides using shared MCP tools, evaluated by a judge agent | [Guide](./05-AdvancedTopics/mcp-adversarial-agents/README.md) | Advanced | 60–120 min |
+| 5.18 | Hosted Agent with Foundry Toolbox | **Optional – cloud required.** Python or .NET hosted agent that uses a Foundry toolbox, with a caller-side approval check, version pinning and tool search; needs Azure (paid resources) | [Guide](./05-AdvancedTopics/mcp-foundry-toolbox/README.md) | Advanced | 60–90 min |
 | 06 | Community Contributions | How to contribute to the MCP ecosystem | [Guide](./06-CommunityContributions/README.md) | Intermediate | 20–40 min |
 | 07 | Insights from Early Adoption | Real-world implementation stories | [Guide](./07-LessonsfromEarlyAdoption/README.md) | Intermediate | 20–40 min |
 | 7.1 | Microsoft MCP servers | Explore Microsoft MCP server examples | [Guide](./07-LessonsfromEarlyAdoption/microsoft-mcp-servers.md) | Intermediate | 20–40 min |
@@ -175,7 +192,7 @@ MCP is a protocol: a shared set of rules for exchanging information. An MCP **ho
 
 ## Help and resources
 
-- Use the [study guide](./study_guide.md) for a visual map and suggested learning paths, and the [changelog](./changelog.md) for curriculum updates.
+- Use the [study guide](./study_guide.md) for a visual map and suggested learning paths, the [glossary](./00-Introduction/glossary.md) for unfamiliar terms, and the [changelog](./changelog.md) for curriculum updates.
 - Join the [Microsoft Foundry Discord](https://discord.gg/nTYy5BXMWG) to discuss MCP, or visit the [Microsoft Foundry Developer Forum](https://aka.ms/foundry/forum) for product feedback and errors.
 - Explore the [MCP documentation](https://modelcontextprotocol.io/) and [MCP community](https://modelcontextprotocol.io/community/communication).
 

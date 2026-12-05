@@ -377,6 +377,7 @@ Fabric supports a wide range of AI providers:
 - DemonRoute
 - DigitalOcean
 - Eden AI
+- GMI Cloud
 - GrokAI
 - Groq
 - Hostinger Router
@@ -406,6 +407,7 @@ Fabric supports a wide range of AI providers:
 - TeamoRouter
 - Together
 - MartLLM
+- UncensoredLabs
 - Venice AI
 - Wiro
 - WorldRouter

@@ -28,8 +28,8 @@
 - **一台能看、能接手的电脑**：Bot 在电脑上查资料、填表、下载文件，你能实时看屏幕；遇到验证码、登录这类步骤，它请你来做。几个任务同时做，各开一个浏览器窗口，不用排队。
   电脑可以是 Bot 自己的，也可以就是你的 Mac：给了权限，它能用鼠标键盘操作微信、访达、备忘录这些 App，你一动鼠标它就停下。
 - **查得到最新的**：搜网页、读网页默认走免费的服务，不用填 API Key；也能换着用几家（DeepSeek、Exa、Tavily……），一家不行换下一家，用到收费的会写明钱从哪扣；还能搜 X、Reddit、小红书上的帖子，带点赞和评论数。
-- **连上你在用的应用**：应用市场收录了 40 个，Notion、Gmail、GitHub、飞书、钉钉、腾讯文档……登录或填 token 就能接，也能接任意 MCP。
-- **和 Bot 一起写文档**：资料库里的文档你直接编辑，选中一段评论、@ 某个 Bot，它就来改、在评论里回你；生成一个链接就能给别人看，不用登录。文档服务装 OSA 时就带着，不用另外部署。
+- **连上你在用的应用**：应用市场收录了 42 个，Notion、Gmail、GitHub、飞书、钉钉、腾讯文档……登录或填 token 就能接，也能接任意 MCP。推荐先试 [Open Artifact](https://github.com/JimLiu/open-artifact)：Bot 做幻灯片、白板、表格和文档，你在页面上直接改、评论（桌面 App 里直接用，评论会叫醒 Bot 接着改；服务器上连你自己的 Open Artifact 站点）。
+- **和 Bot 一起写文档**：在应用市场加上推荐应用 [Open Agent Docs](https://github.com/kadaliao/open-agent-docs)，资料库里就多出“文档”：你直接编辑，选中一段评论、@ 某个 Bot，它就来改、在评论里回你；生成一个链接就能给别人看，不用登录。它跟着 OSA 一起跑，不用另外部署。
 - **先问再做**：发邮件、提交表单这类操作先弹卡片问你；密钥加密存在保险库里，不进聊天记录。
 - **模型随便换，花多少看得到**：DeepSeek、Kimi、智谱、OpenAI、本机的 Ollama，任何兼容 OpenAI 的接口都行。“观测”页里看花了多少、做得快不快、哪里出了错，有每日预算。
   画图、照着图片改图、生成视频也按配置接各家。
@@ -56,7 +56,7 @@
 </tr>
 <tr>
 <td><img src="docs/images/observe.webp" alt="观测页：今天的费用、token、任务数、多久开始回复，按小时的费用走势，各个 Bot 的花费"><br><sub><b>观测</b>：花了多少、做得快不快、哪里出了错，能按 Bot 看</sub></td>
-<td><img src="docs/images/apps.webp" alt="应用市场：Notion、flomo、腾讯文档、钉钉文档、飞书云文档、语雀、印象笔记、Gmail、QQ 邮箱等，按类筛选"><br><sub><b>应用市场</b>：40 个应用，登录或填 token 就能连</sub></td>
+<td><img src="docs/images/apps.webp" alt="应用市场：Notion、flomo、腾讯文档、钉钉文档、飞书云文档、语雀、印象笔记、Gmail、QQ 邮箱等，按类筛选"><br><sub><b>应用市场</b>：42 个应用，登录或填 token 就能连</sub></td>
 </tr>
 </table>
 
@@ -66,7 +66,7 @@
 
 | 用法 | 说明 |
 |---|---|
-| 💻 **macOS 桌面 App** | 下载 dmg 打开就能用：约 40 MB，自带运行环境，不用装 Docker 和 Python。Bot 默认直接用这台电脑：浏览器，给了权限还有屏幕和鼠标键盘；也能换成 Docker 沙盒或云电脑。关掉窗口后在菜单栏接着跑；也能连到你的服务器，服务器上的 Bot 能把要在 Mac 上做的任务派过来。见 [桌面 App](docs/desktop.md) |
+| 💻 **macOS 桌面 App** | 下载 dmg 打开就能用：约 40 MB，自带运行环境，不用装 Docker 和 Python。Bot 默认直接用这台电脑：浏览器，给了权限还有屏幕和鼠标键盘；也能换成 Docker 沙盒，或者在应用市场里加上云电脑。关掉窗口后在菜单栏接着跑；也能连到你的服务器，服务器上的 Bot 能把要在 Mac 上做的任务派过来。见 [桌面 App](docs/desktop.md) |
 | 🖥️ **服务器** | 一条 `docker compose up` 放到 VPS 或家里的机器上，一直开着；浏览器、桌面 App、手机、聊天软件都能连。见 [用 Docker Compose 部署](docs/docker.md) |
 | 📱 **iPhone App**（TestFlight 内测） | 用相机扫电脑上的二维码就连上；要你确认的事、做完的任务推送到手机，内容加密，锁屏上就能看。见 [iPhone App](docs/mobile.md) |
 | 💬 **聊天软件** | 在 Telegram、飞书、钉钉、企业微信、Discord 里直接和 Bot 说话，要你确认的操作变成消息里的按钮。见 [聊天软件](docs/channels.md) |
@@ -91,7 +91,7 @@
 | 怎么用 | 最低 | 建议 | 硬盘 |
 |---|---|---|---|
 | macOS 桌面 App，电脑用本机 | macOS 12，Apple 芯片或 Intel，8 GB 内存 | 16 GB 内存 | App 约 130 MB |
-| 服务器，电脑用云电脑（Instabox） | 1 核 1 GB | 2 核 2 GB | 5 GB |
+| 服务器，电脑用云电脑（应用市场里的 Instabox） | 1 核 1 GB | 2 核 2 GB | 5 GB |
 | 服务器，电脑用本地 Docker | 2 核 4 GB | 4 核 8 GB | 10 GB |
 
 - 服务本身约占 110–170 MB 内存，每个用 `npx` / `uvx` 跑的应用另占 20–60 MB；应用的 npm、uv 缓存会长到 1 GB 左右。
@@ -115,7 +115,7 @@ docker compose up -d     # 第一次要构建镜像，大约 5–10 分钟；打
 ```
 
 第一次打开会有引导：接上一个模型服务、认识你的 Bot（或从模板装一个）、连一个常用应用，三步就能开始用。
-自动 HTTPS、电脑改用 Instabox、国内镜像源、备份，见 [用 Docker Compose 部署](docs/docker.md)。
+自动 HTTPS、电脑改用云电脑（Instabox）、国内镜像源、备份，见 [用 Docker Compose 部署](docs/docker.md)。
 
 <details>
 <summary>不用 Docker 运行</summary>

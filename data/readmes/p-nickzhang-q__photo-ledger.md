@@ -1,6 +1,6 @@
-# Photo Ledger 照片记账
+# 拾账 · Photo Ledger
 
-> 这是我用 AI agent 从 0 到 v0.5.7 独立完成的产品。单张提取从 596 秒优化到约 10 秒（约 60 倍），完整踩坑记录见 [端到端耗时文档](docs/design/e2e-latency-2026-09.md)。
+> 这是我用 AI agent 从 0 到 v0.6.0 独立完成的产品。单张提取从 596 秒优化到约 10 秒（约 60 倍），完整踩坑记录见 [端到端耗时文档](docs/design/e2e-latency-2026-09.md)。
 
 把支付截图变成账目——**默认全程端侧、离线、零上传**的 Android 记账应用；可选云端识别引擎补全商家与具体内容。
 
@@ -8,10 +8,21 @@
 
 ## 下载
 
-- **国内加速（推荐，免翻墙）**：[最新版 APK](https://gh-proxy.com/https://github.com/p-nickzhang-q/photo-ledger/releases/download/v0.5.7/photo-ledger-v0.5.7.apk) · [备用线路](https://ghfast.top/https://github.com/p-nickzhang-q/photo-ledger/releases/download/v0.5.7/photo-ledger-v0.5.7.apk)
+- **国内加速（推荐，免翻墙）**：[最新版 APK](https://gh-proxy.com/https://github.com/p-nickzhang-q/photo-ledger/releases/latest/download/photo-ledger.apk) · [备用线路](https://ghfast.top/https://github.com/p-nickzhang-q/photo-ledger/releases/latest/download/photo-ledger.apk)
 - **GitHub 原站**：[Releases](https://github.com/p-nickzhang-q/photo-ledger/releases/latest)
 
-> 国内加速由第三方公益节点（gh-proxy.com / ghfast.top）转发公开安装包，不接触任何账目数据；安装包与 GitHub 原站同一签名，系统安装时会校验签名，可防篡改。已装旧版的用户也可在应用内「更多 → 检查更新」里直接选择下载方式。
+> 下载链接始终指向最新正式版；发布附件统一命名为 `photo-ledger.apk`，以后更新无需更换链接或二维码。
+
+> 国内加速由第三方公益节点（gh-proxy.com / ghfast.top）转发公开安装包，不接触任何账目数据；安装包与 GitHub 原站同一签名，系统安装时会校验签名，可防篡改。已装旧版的用户也可在应用内「设置 → 检查更新」里直接选择下载方式。
+
+## v0.6.0 更新
+
+- 应用更名「拾账」，真实 App 图标与品牌名称统一；暖纸白 / 松柏绿全新界面，支持跟随系统、浅色与深色。
+- 底部「账目 / 汇总 / 队列 / 设置」导航，导入截图始终可达，原有管理与数据功能集中到设置。
+- 账目卡片切月联动明细；支持查看全部月份、类别筛选和内容 / 商家 / 金额 / 日期搜索。
+- 汇总支持卡片切月、平均 / 最高单笔、带类别图例的环形图与类别明细展开，不再重复列出历史各月。
+- 队列保留一键入账和全部入账，另提供「核对 / 编辑」入口，编辑后保留截图、用量与队列确认状态，重复点击不重复入账。
+- 包名和发布签名不变，覆盖安装保留原有账目、照片、类别、模型与接口配置。
 
 ## 定位
 
@@ -21,40 +32,46 @@
 
 ## 界面预览
 
-真机截图（vivo V2183A）：
+v0.6.0 真机截图（vivo V2183A，浅色主题）。识别引擎截图中的接口地址、模型名和密钥已脱敏，原始订单截图中的订单标识已模糊处理。
 
-| 账目列表 · 按月分组、月头合计、具体内容 | 汇总统计 · 环比、类别占比、历史各月 |
+| 我的账本 · 月份联动、搜索与类别筛选 | 支出汇总 · 切月查询、平均与最高单笔 |
 |---|---|
-| <img src="docs/images/screenshot-list.png" width="300" alt="账目列表"> | <img src="docs/images/screenshot-stats.png" width="300" alt="汇总统计"> |
+| <img src="docs/images/screenshot-list.png" width="300" alt="拾账 v0.6.0 账目列表"> | <img src="docs/images/screenshot-stats.png" width="300" alt="拾账 v0.6.0 月度汇总"> |
 
-| 账目详情 · 截图留档、逐单核对编辑 | 更多菜单 · 备份、模型、识别引擎、检查更新 |
+| 类别分布 · 环形图、颜色图例与占比 | 类别下钻 · 展开所选月份的账目明细 |
 |---|---|
-| <img src="docs/images/screenshot-detail.png" width="300" alt="账目详情"> | <img src="docs/images/screenshot-menu.png" width="300" alt="更多菜单"> |
+| <img src="docs/images/screenshot-legend.png" width="300" alt="类别分布与颜色图例"> | <img src="docs/images/screenshot-drilldown.png" width="300" alt="类别明细展开"> |
 
-| 模型管理 · 端侧模型就绪状态、本地导入 | 备份与导出 · zip 可回灌、CSV 只出不进 |
+| 账目详情 · 实付款与原始截图对照 | 具体内容 · 字段编辑、类别与云端用量 |
 |---|---|
-| <img src="docs/images/screenshot-model.png" width="300" alt="模型管理"> | <img src="docs/images/screenshot-backup.png" width="300" alt="备份与导出"> |
+| <img src="docs/images/screenshot-detail.png" width="300" alt="账目详情与原始截图"> | <img src="docs/images/screenshot-content.png" width="300" alt="账目编辑与 Token 用量"> |
 
-| 识别引擎 · 端侧 / 云端二选一、快速模式 | 云端结果 · 商家、具体内容与 token 用量 |
+| 账本设置 · 原有管理功能的统一入口 | 模型管理 · 端侧模型状态与本地导入 |
 |---|---|
-| <img src="docs/images/screenshot-engine.png" width="300" alt="识别引擎"> | <img src="docs/images/screenshot-content.png" width="300" alt="云端识别结果"> |
+| <img src="docs/images/screenshot-settings.png" width="300" alt="拾账设置页"> | <img src="docs/images/screenshot-model.png" width="300" alt="模型管理"> |
 
-| 汇总下钻 · 点类别或月份展开逐笔 | 类别管理 · 长按拖拽调整顺序 |
+| 备份与导出 · 含照片 ZIP、JSON 恢复与 CSV | 类别管理 · 自定义与长按排序 |
 |---|---|
-| <img src="docs/images/screenshot-drilldown.png" width="300" alt="汇总下钻"> | <img src="docs/images/screenshot-category.png" width="300" alt="类别管理"> |
+| <img src="docs/images/screenshot-backup.png" width="300" alt="备份与导出"> | <img src="docs/images/screenshot-category.png" width="300" alt="类别管理"> |
+
+| 识别引擎 · 默认端侧、可选云端（配置已脱敏） | 导入队列 · 相册多选与系统分享入口 |
+|---|---|
+| <img src="docs/images/screenshot-engine.png" width="300" alt="识别引擎选择，配置已脱敏"> | <img src="docs/images/screenshot-queue.png" width="300" alt="导入队列空态"> |
+
+交互设计与功能核对见 [HTML 设计稿](docs/design/photo-ledger-redesign.html) 和 [功能清单](docs/design/ui-feature-parity.md)。
 
 ## 功能
 
-- **批量导入**：相册多选（最多 20 张）或相册/微信「分享到照片记账」，汇入同一导入队列，逐张提取、实时显示进度与耗时
+- **批量导入**：相册多选（最多 20 张）或相册/微信「分享到拾账」，汇入同一导入队列，逐张提取、实时显示进度与耗时
 - **智能提取**：自动识别实付款金额、日期、消费分类；一图多单自动拆分；云端模式另出商家与具体内容
 - **识别引擎**：端侧内置 / 云端大模型二选一（默认端侧）；云端走用户自填的 OpenAI 兼容视觉接口，提取商家与商品名列表，失败自动回退端侧；快速模式默认开启（DeepSeek 关闭深度思考），复杂截图识别不全时可关
 - **云端用量**：云端识别记录本次输入 / 输出 / 总 token，导入队列与账目详情可见（旧账目与端侧识别不显示）
 - **商户记忆**：确认/编辑过的商户自动记住（含类别），再次出现时自动回填并带出类别；内置常见品牌种子，未命中留空由详情页补填
 - **导入队列**：内容哈希去重（重复截图提示「已导入过」）、单张失败不阻塞、失败项保留原因与截图
-- **快速核对**：队列卡片带截图缩略图，点击全屏缩放对照提取结果；逐单确认或全部入账
-- **流水搜索**：顶栏搜索态按商家/内容/类别/金额/日期关键词过滤，月头合计随过滤结果重算
-- **汇总统计**：月度合计与环比（涨红降绿）、当月平均/最高单笔、类别占比条、历史各月迷你条形
-- **汇总下钻**：点类别或历史月份就地展开逐笔明细，再点单笔进详情
+- **快速核对**：队列卡片带截图缩略图，点击全屏缩放对照提取结果；一键逐单入账或全部入账，也可先核对 / 编辑再保存
+- **账目搜索**：列表内按商家/内容/类别/金额/日期关键词过滤，可叠加类别筛选，月头合计随过滤结果重算
+- **汇总统计**：卡片切月查询历史，月度合计与环比、当月平均/最高单笔、带颜色图例的环形图与类别占比条
+- **汇总下钻**：切换所查月份，点类别就地展开该月逐笔明细，再点单笔进详情
 - **账目管理**：列表按月分组浏览、编辑、删除（可选连截图一起删），返回列表保持滚动位置；详情页保存常驻顶栏
 - **类别自定义**：新增/重命名/删除，长按拖拽调整顺序（兜底类别「其他」恒排末尾）
 - **数据自主**：备份导出（zip 含照片）/ CSV 导出 / 恢复，类别体系可自定义

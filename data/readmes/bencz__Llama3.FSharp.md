@@ -56,15 +56,15 @@ CPU numbers are with the default autotuned int8 kernels on the physical cores.
 | Model | CPU | GPU | Notes |
 |---|---:|---:|---|
 | stories15M (F32) | 195 | **830** | identical text to `llama3.cu` in every mode; the default 50-token run in a fresh process, where warming up the sequence engine weighs (about 530 and 930 once warm) |
-| Qwen3-0.6B Q8_0 | 49.6 | **78.1** | GPU with int8 activations (the default): a 516-token prompt at 215 tokens/s; 76.7 and 113 with `--exact-gpu` |
-| Qwen3-4B-Instruct-2507 Q4_K_M | **14.4** | **19.8** | GPU with `--ctx 1024`, everything resident. At the default 4096 context, the f32 KV cache (1.15 GB) leaves 3 layers on the CPU: 18.8 |
-| Llama 3.2 3B Q4_K_M | n/a | 25.7 | `llama` arch, `rope_freqs`, Llama 3 template |
-| Qwen2.5-3B Q4_K_M | n/a | 24.7 | `qwen2` arch (QKV bias) |
-| **Qwen3-30B-A3B MoE Q4_K_M** (18.5 GB) | n/a | **19.4** | hybrid: attention + KV + classifier + experts of 6 layers on the 4 GB GPU, other experts on the CPU. Loads in 2.3 s from a warm page cache (mmap); 18.2 with `--no-mmap` |
-| Inkling-2-Mini Q8_0 (27.8 GB) | 6.4 | n/a | `inkling2_loop`, CPU only; a 480-token prompt at 20 tokens/s |
+| Qwen3-0.6B Q8_0 | 49.6 | **100.3** | GPU with int8 activations (the default): a 516-token prompt at 369 tokens/s; 103.1 and 232 with `--exact-gpu` |
+| Qwen3-4B-Instruct-2507 Q4_K_M | **14.4** | **27.8** | GPU with `--ctx 1024`, everything resident, int8 activations (the default; 23.5 with `--exact-gpu`; a 260-token prompt runs at 89.6 tokens/s against 32.8; with `--ctx 2048`, a 1538-token prompt at 69.9). At the default 4096 context, the f32 KV cache (1.15 GB) leaves 9 layers on the CPU: 23.0 (21.3 with `--exact-gpu`) |
+| Llama 3.2 3B Q4_K_M | n/a | 37.4 | `llama` arch, `rope_freqs`, Llama 3 template; 29.4 with `--exact-gpu` |
+| Qwen2.5-3B Q4_K_M | n/a | 34.9 | `qwen2` arch (QKV bias); 28.2 with `--exact-gpu` |
+| **Qwen3-30B-A3B MoE Q4_K_M** (18.5 GB) | n/a | **18.4** | hybrid: attention + KV + classifier + experts of 3 layers on the 4 GB GPU, other experts on the CPU; 17.8 with `--exact-gpu`. Loads in 2.9 s from a warm page cache (mmap) |
+| Inkling-2-Mini Q8_0 (27.8 GB) | 6.4 | 5.5 | `inkling2_loop`; on the 4 GB GPU, hybrid (attention and KV on the GPU, the FFN of every layer on the CPU), slower than the CPU alone; a 579-token prompt at 26 tokens/s on the CPU, 25.5 hybrid |
 
-`--profile` breaks a forward pass down per phase and device. On the MoE above, per token: experts on the CPU 70.7 ms,
-attention on the GPU 24.3 ms, CPU<->GPU transfers 2 ms; the experts' memory reads dominate and the hybrid split costs little.
+`--profile` breaks a forward pass down per phase and device. On the MoE above, per token: experts on the CPU 35.8 ms,
+attention on the GPU 10.0 ms (11.2 with `--exact-gpu`), CPU<->GPU transfers 1 ms; the experts' memory reads dominate and the hybrid split costs little.
 
 ## Documentation
 

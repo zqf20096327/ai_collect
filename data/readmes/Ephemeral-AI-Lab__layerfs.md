@@ -170,7 +170,7 @@ session fork Branches, test them in Sandboxes, merge and publish, and the **Work
 ## See it run
 
 <p align="center">
-  <img src="docs/assets/official_release/page3-demo.gif" alt="The LayerFS demo: agents on several Branches run tool calls in Sandboxes and fs, each call becomes a Commit, and the history tree grows" width="100%">
+  <img src="https://raw.githubusercontent.com/Ephemeral-AI-Lab/layerfs/333ce373d20c657702b73cd0462812bf9f139283/docs/assets/official_release/page3-demo.gif" alt="The LayerFS demo: agents on several Branches run tool calls in Sandboxes and fs, each call becomes a Commit, and the history tree grows" width="100%">
 </p>
 <p align="center"><sub>Agents fork Branches, work in Workspaces inside Sandboxes, commit, merge and publish to <code>main</code>. The history grows as they go.</sub></p>
 
@@ -257,6 +257,11 @@ checkouts on one machine, Btrfs snapshots or Git worktrees may be all you need.
 | Release | [2.0.0 pre-release record](docs/release-notes/2.0.0/README.md) · Previous: [1.1.0 release record](docs/release-notes/1.1.0/README.md); [1.0.0 release](https://github.com/Ephemeral-AI-Lab/layerfs/releases/tag/v1.0.0) and its [plan](https://github.com/Ephemeral-AI-Lab/layerfs/blob/792715f00a2dbfcf0cb8435ae84862cce972dc90/docs/roadmap/1.0/README.md); [0.1.7 release record](docs/release-notes/0.1.7/README.md) and its [manual](docs/versioned/0.1.7/README.md) |
 
 ## Community
+
+Report product bugs and request features in [LayerFS Issues](https://github.com/Ephemeral-AI-Lab/layerfs/issues/new/choose).
+Maintainers file internal implementation, verification and planning work in
+[layerfs-project](https://github.com/Ephemeral-AI-Lab/layerfs-project/issues/new/choose).
+See the [issue intake policy](docs/policy/code-review.md#issue-intake-and-planning).
 
 Questions, ideas and show-and-tell are welcome in either place.
 

@@ -6,7 +6,16 @@
 <p align="center"><a href="#see-it-in-49-seconds">Watch the 49-second tour, with sound</a></p>
 <p align="center"><a href="https://alzeo.ai/">The website: every model measured, guides, every GB10 machine</a></p>
 
-**Qwen3.8-27B at 65.2 to 68.5 tok/s with a 1M context, Qwen3.8 Flash-Next (176B) on a single box, images,
+<p align="center"><img src="docs/img/qwen4-35b-dgx-spark.webp" width="800" alt="Qwen4-35B-A3B on one DGX Spark: 118 tok/s on one stream for code and reasoning, 136.7 on math, 50.5 on free prose, a window of 1M tokens, 41 requests at once, a prompt of 100K tokens read in 24.3 s"></p>
+
+**New, 2026-12-04: [Qwen4-35B-A3B](docs/qwen4-35b-lane.md) in one click, the day Qwen released it.** On one DGX Spark, the
+GPU clock free: 118 tok/s on one stream for code and reasoning (medians of 106.5 and 127.2), 136.7 on math, 50.5 on free
+prose, the whole window of 1,048,576 tokens and 41 requests at a time. On Artificial Analysis's agent benchmarks it is
+level with Claude Opus 4.8 on Terminal-Bench 4.1 (21.2% against 21.7%) and ahead of it on AA-Briefcase (Elo 1485 against
+1320) and AutomationBench-AA (57.9% against 45.6%); Opus 4.8 leads on GDP.pdf (22.8% against 15.6%). One command installs
+Alzeo, then **Load** on its card in the cockpit fetches it and starts it.
+
+**Qwen4-35B-A3B and Qwen3.8-27B with a 1M context, Qwen3.8 Flash-Next (176B) on a single box, images,
 video, Kolibri-1, Nemotron 3.5 Bolt, Nemotron 3.5 Super VL and Ornith 1.5 122B: installed and pinned by one command**, the lane that serves proved before it ends and every other built at its first Load, on a DGX Spark or another
 GB10 box such as the ASUS Ascent GX10. The models run on the box: no prompt, image or video leaves it, unless you pick
 one of opencode's hosted models yourself in the Agent tab ([what an agent sends](docs/agents-and-network.md)).
@@ -30,14 +39,15 @@ its folder and services keep their names, and every old address of the repositor
 
 | Model | Measured on the reference box, an ASUS Ascent GX10 |
 |---|---|
-| Qwen3.8 27B NVFP4 · RadixArk, with its DFlash2 draft | **71.4 tok/s** greedy median (two runs, the GPU clock capped at 2,000 MHz), 120.2 in all at 4 requests and 155.6 at 8 on 1,024-token prompts, on SGLang 1.0.0 (2026-12-02); 1M context |
+| Qwen4 35B-A3B · RadixArk NVFP4, with its DFlash2 draft | **118 tok/s** on one stream for code and reasoning, 220.1 in all at 16 requests, the whole 1M window, the GPU clock free (2026-12-04) |
+| Qwen3.8 27B NVFP4 · RadixArk, with its DFlash2 draft | **74.1 and 77.4 tok/s** greedy median (two runs, the GPU clock capped at 2,000 MHz), 120.2 in all at 4 requests and 155.6 at 8 on 1,024-token prompts, on SGLang 1.0.0 (2026-12-02); 1M context |
 | Qwen3.8 Flash-Next (176B), on **one** box | **47.9 tok/s** on code (`FLASH_TIER=context`), 262K context |
 | Qwen-Image 2.1, 1024×1024 | **7.5 s** with its Turbo, 34 s without |
 
 A second ASUS Ascent GX10, set up from scratch with that one command: [what it measured](docs/asus-gx10.md).
 
 **Why this rather than a recipe.** A recipe starts one model. On a Spark the hard part comes
-after: fifteen lanes take turns in one 128 GB pool, SGLang's memory accounting misses 25-40 GB of
+after: sixteen lanes take turns in one 128 GB pool, SGLang's memory accounting misses 25-40 GB of
 transient allocations in it, and a pool pushed to zero freezes the box until a power cycle
 ([the unified-memory trap](docs/gb10-memory.md)). This repo is what lets them live on one box:
 
@@ -59,7 +69,8 @@ flash lane's quality in about half its disk, with twice its KV cache), Ornith AI
 a mixture of experts with vision and a 1M-token window (42 tok/s alone, 90 in all at 8 streams),
 **MiniMax-H3** video with sound, Liquid AI's **LFM2.5 24B-A2B** with its own draft and its small **LFM3 1.7B**
 (87.7 tok/s alone and 3,912 in all at 128 requests, measured before its memory share was set), Thinking
-Machines' **Inkling 2 Mini** (a looped mixture of experts, its KV cache holding its whole 1M-token window, images in), **speech** on
+Machines' **Inkling 2 Mini** (a looped mixture of experts, its KV cache holding its whole 1M-token window, images in), Qwen's
+**Qwen4 35B-A3B** (a mixture of experts with 3B active and a DFlash2 draft, its KV cache holding its whole 1M-token window, images in), **speech** on
 the CPU (Qwen3-ASR hears 30 languages, Kokoro speaks seven), and a **System One** endpoint that answers with calibrated
 probabilities instead of text.
 
@@ -94,16 +105,16 @@ instead of generated text), **image generation** (Qwen-Image 2.1) and **video ge
 Bolt** since v1.34, **Nemotron 3.5 Super VL** since v1.35, **NVIDIA's FP4-Local build of the
 Flash-Next** since v1.37, **Ornith AI's Ornith 1.5 122B** since v1.38 and **Liquid AI's LFM3 1.7B** since
 v1.51, with, on SGLang, **Liquid AI's LFM2.5 24B-A2B** since v1.51 too and **Thinking Machines' Inkling 2 Mini**
-since v1.59. The one command installs
+since v1.59 and **Qwen's Qwen4 35B-A3B** since v1.62. The one command installs
 all of it: the lane that serves, proved before the run ends, and every other lane on demand,
-built at its first Load from the cockpit (`--all-weights` builds and proves them all at install). One cockpit drives the fifteen lanes, one Load button moves
+built at its first Load from the cockpit (`--all-weights` builds and proves them all at install). One cockpit drives the sixteen lanes, one Load button moves
 between them, and text answers on the same OpenAI-compatible API.
 
 The two Qwen text lanes come with **nine switchable targets**, and speculation costs **no quality** on any of them (NVFP4 is the quantization floor, Qwen's own FP8 is available above it; every speculative path is lossless by construction). Since v1.8 the flash lane serves an **official SGLang image** for this hardware with nothing added, serves **8 concurrent requests** by default where it used to serve one (since v1.19; opencode keeps a 205,000-token window on it since v1.20.3, and eight sessions that outgrow the pool queue rather than fail; `FLASH_TIER=context` keeps 4, so fewer sessions share the pool), and got **14 to 25% of its decode back from one flag** (`--speculative-token-map`, see below):
 
 | target | model | engine | headline (measured here) |
 |---|---|---|---|
-| `stock` (default) | Qwen3.8 27B NVFP4 · RadixArk | SGLang 1.0.0 + DFlash2 | **71.4 tok/s** greedy median under a 2,000 MHz clock cap, as on v0.5.22; 120.2 and 155.6 tok/s at 4 and 8 requests on 1,024-token prompts, 31 % and 23 % more than v0.5.22 (2026-12-02), 1M context by default |
+| `stock` (default) | Qwen3.8 27B NVFP4 · RadixArk | SGLang 1.0.0 + DFlash2 | **74.1 and 77.4 tok/s** greedy median under a 2,000 MHz clock cap, where v0.5.22 made 64.4 and 67.7; 120.2 and 155.6 tok/s at 4 and 8 requests on 1,024-token prompts, 31 % and 23 % more than v0.5.22 (2026-12-02), 1M context by default |
 | `uncensored` | Qwen3.8 27B abliterated NVFP4 · edp1096 | SGLang 1.0.0 + DFlash2 | same speed and serving path as `stock` |
 | `fp8` | Qwen3.8 27B FP8 · Qwen, Qwen's own release | SGLang 1.0.0 + DFlash2 | the quantization reference: 108 tok/s aggregate at 8 streams, ~92K less KV pool |
 | `uncensored-fp8` | Qwen3.8 27B abliterated FP8 · edp1096 | SGLang 1.0.0 + DFlash2 | same serving path and same cost as `fp8` |
@@ -113,7 +124,7 @@ The two Qwen text lanes come with **nine switchable targets**, and speculation c
 | `flash-uncensored` | Qwen3.8 Flash-Next abliterated NVFP4 · dealignai, the **abliterated** build of that same tree | SGLang nightly 53295c6 + NEXTN | 205 of 206 shards identical in size to `flash`, so the same flags: 45-46 on code, **0 refusals of 5** |
 | `flash-nvda` | Qwen3.8 Flash-Next NVFP4 · NVIDIA, the same 176B from NVIDIA's mixed-precision export | SGLang nightly 53295c6 + NEXTN | same N-gram table byte for byte, its own expert calibration: ties `flash` on every quality probe, with a KV pool about 9% smaller |
 
-The 27B path is the fastest configuration measured so far on GB10 (**SGLang + NVFP4 + DFlash2 speculative decoding with deterministic kernels, drafting from a calibrated NVFP4 head 16 deep**): **71.4 tok/s greedy median on `./bench.sh`** on 2026-12-02, two runs on SGLang 1.0.0, the lane v1.61.0 serves, the GPU clock capped at 2,000 MHz (v0.5.22 made the same that day under the same cap); before it, **65.2 and 68.5** on 2026-11-05, two runs on SGLang v0.5.22 without torch.compile, the lane v1.44.0 served (44.0 tok/s alone and 80.6 in all at 4 requests on SGLang's official benchmark, 8,192 tokens in and 1,024 out, GSM8K 99.2% on 250 questions; with torch.compile the same day, 71.0 and 67.4 on `./bench.sh`, 42.9 and 77.0 on the official benchmark, see the CHANGELOG). Before: 71.4 measured 2026-09-17 on SGLang v0.5.19, when this lane moved to the official release image (on v0.5.21 since v1.23: the same 105 to 108 ms per drafter step; on v0.5.22 since v1.39, faster at 1 and 4 streams in the same night's A/B), against 69.8 on the image it replaced and 65.3 on the v1.9 campaign before it (per probe then: code 64.2-65.3, reasoning 65.3-66.2, math 56.6-71.3, prose 23.0-24.7). Free prose is the slow case on any drafter. **135-148 tok/s aggregate at 8 concurrent streams, 258 at 32** (carried over from the v1.2 battery; the draft only helps concurrency, re-measure on your box with `./bench-matrix.sh`). Reproducible to the decimal across boots in the August study, once the kernels were made deterministic (BENCHMARKS.md, "The boot lottery"); on 2026-11-05, two runs on one boot of the lane v1.44.0 serves gave 65.2 and 68.5.
+The 27B path is the fastest configuration measured so far on GB10 (**SGLang + NVFP4 + DFlash2 speculative decoding with deterministic kernels, drafting from a calibrated NVFP4 head 16 deep**): **74.1 and 77.4 tok/s greedy median on `./bench.sh`** on 2026-12-02, two runs on SGLang 1.0.0, the lane v1.61.0 serves, the GPU clock capped at 2,000 MHz (v0.5.22 made 64.4 and 67.7 that day under the same cap); before it, **65.2 and 68.5** on 2026-11-05, two runs on SGLang v0.5.22 without torch.compile, the lane v1.44.0 served (44.0 tok/s alone and 80.6 in all at 4 requests on SGLang's official benchmark, 8,192 tokens in and 1,024 out, GSM8K 99.2% on 250 questions; with torch.compile the same day, 71.0 and 67.4 on `./bench.sh`, 42.9 and 77.0 on the official benchmark, see the CHANGELOG). Before: 71.4 measured 2026-09-17 on SGLang v0.5.19, when this lane moved to the official release image (on v0.5.21 since v1.23: the same 105 to 108 ms per drafter step; on v0.5.22 since v1.39, faster at 1 and 4 streams in the same night's A/B), against 69.8 on the image it replaced and 65.3 on the v1.9 campaign before it (per probe then: code 64.2-65.3, reasoning 65.3-66.2, math 56.6-71.3, prose 23.0-24.7). Free prose is the slow case on any drafter. **135-148 tok/s aggregate at 8 concurrent streams, 258 at 32** (carried over from the v1.2 battery; the draft only helps concurrency, re-measure on your box with `./bench-matrix.sh`). Reproducible to the decimal across boots in the August study, once the kernels were made deterministic (BENCHMARKS.md, "The boot lottery"); on 2026-11-05, two runs on one boot of the lane v1.44.0 serves gave 65.2 and 68.5.
 
 The flash path serves a model that does not otherwise fit: the 176B checkpoint's 47.7 GiB FP8 N-gram table is **served from a sparse file on NVMe**, read row by row by the gather kernel through GB10's host page tables, leaving the unified pool to the compute weights and a real KV cache. Until v1.7 that was a vendored patch of this repo's own; since v1.8 it is upstream (`--ple-offload-backend file`, [sglang#37068](https://github.com/sgl-project/sglang/pull/37068)) and the overlay is retired, along with the vendored sm_121 QSA kernel and the workaround for the GB10 MTP collapse. **Prefix caching works** (27k tokens re-served in 2.5 s against 12.0 s cold), decode is **47.9 tok/s on code and 47.1 on math** single stream at the `context` tier (29-31 on prose), prefill ~2,250 tok/s cold, and image input stays available. Since v1.8 it also takes **`--speculative-token-map`**, which hands the speculative draft the target's `lm_head` sliced to 65,536 rows instead of all 248,320: that removes 2.6 GiB from every engine step on a lane that is memory-bandwidth bound, and it is worth 14 to 25% of decode without changing what the model can say, because the target still verifies every drafted token over the whole vocabulary.
 
@@ -153,6 +164,7 @@ The README is the entry point. Everything longer lives next to it, one subject p
 | The NVIDIA Nemotron Transcribe lane: speech to text on the GPU, its port, its memory, its measures | [docs/transcribe-lane.md](docs/transcribe-lane.md) |
 | The embeddings lane: pplx-embed v1 0.6B on the CPU, its port, its cgroup cap, why no key reaches its engine | [docs/embed-lane.md](docs/embed-lane.md) |
 | The Mistral Multimodal Embed 1B lane (Clipstral): texts and images in one space, on the CPU, its requests, its server, how its vectors are proved | [docs/clipstral-lane.md](docs/clipstral-lane.md) |
+| The OvisOCR3 lane: PDFs, scans and photos read on the GPU beside the lane that serves, the OCR view, Mistral's `/v1/ocr`, how a document's pages are drawn apart | [docs/ocr-lane.md](docs/ocr-lane.md) |
 | The `lean` reasoning level: method, numbers, negative results | [LEAN.md](LEAN.md) |
 | What changed in every release, with the measurement behind each change | [CHANGELOG.md](CHANGELOG.md) |
 | The layout, the state files, the invariants CI holds | [ARCHITECTURE.md](ARCHITECTURE.md) |
@@ -190,11 +202,11 @@ The engine answers `/health` even when it is wedged, so the cockpit runs a real 
 
 ## Quickstart
 
-Requirements: DGX Spark or other GB10 machine (128 GB unified, or a 64 GB DGX Spark with the lanes that fit it, [below](#on-a-64-gb-dgx-spark)), stock DGX OS (its Docker CE and NVIDIA Container Toolkit: Docker from the Snap package cannot start a GPU container beside that toolkit, and the installer stops on it before it pulls any image). What a new box lacks, the installer puts in itself: DGX OS's first-boot setup leaves the account it creates out of the `docker` group, and leaves out Python's headers and ffmpeg, which the image and video lanes build and run with. The installer adds the account to the group, saying so and why before it runs `sudo`, and goes on in the same terminal, with no need to log out. It installs `python3-dev` and `ffmpeg` (and `python3-venv` where it is missing), naming them as it does. Free disk for the whole box: about **1321 GB** (1354 with the cache on another disk; GB of 10^9 bytes, rounded up), as `./install.sh --help` counts it; each lane on its own, as measured on the reference box: the 27B lane 63 GB (22 checkpoint, 2 draft, 39 image), the flash lane 223 (136 checkpoint, 35 image, 52 for the PLE table it rewrites at every boot), the image lane 46 (34 checkpoint, 12 runtime and its build), the video lane 174 (145 checkpoint and its Turbo adapter, 12 runtime and its build, 17 for the runtime's own caches), the Kolibri lane 102 (79 checkpoint, 23 image), the Nemotron lane 51 (26 checkpoint and drafter, 25 image), the Nemotron Super lane 77 (its checkpoint and drafter; it runs the Nemotron lane's image, 102 without it), the Qwen3.8 Flash-Next FP4-Local lane 121 (102.3 checkpoint, 18.2 image, and 33 more for the copy of its n-gram table when the cache is on another disk than the home directory's, [docs/external-disk.md](docs/external-disk.md)) the Ornith 122B lane 78 (its checkpoint; it runs the Qwen3.8 Flash-Next FP4-Local lane's image, 96 without it), the Qwen3.8 Flash-Next Unsloth GGUF lane 90 (85 for its GGUF files and their draft, 4.5 image, 83 more for UD-Q4_K_XL's, [docs/flash-unsloth-lane.md](docs/flash-unsloth-lane.md)) the MiniMax-H3-Image lane 84 (69 checkpoint, 15 runtime and its build; its text encoder is the video lane's, 67 more without it, [docs/image-h3-lane.md](docs/image-h3-lane.md)), the NVIDIA Nemotron Transcribe lane 45 (37 for its GGUF files, 8 image, [docs/transcribe-lane.md](docs/transcribe-lane.md)), the Liquid AI LFM2.5 24B-A2B lane 26 (its checkpoint and its draft, in the 27B lane's image, 80 without it, [docs/lfm25-lane.md](docs/lfm25-lane.md)) the Liquid AI LFM3 lane 41 (2 checkpoint, 39 for its image while it is pulled, [docs/lfm3-lane.md](docs/lfm3-lane.md)), the Inkling 2 Mini lane 75 (21 checkpoint, 54 for its image while it is pulled, [docs/inkling-lane.md](docs/inkling-lane.md)) the embeddings lane 3 (its model; it runs on the 27B lane's image, 57 without it, [docs/embed-lane.md](docs/embed-lane.md)) and the Mistral Multimodal Embed 1B lane 3 (its model; it runs on the 27B lane's image, 57 without it, [docs/clipstral-lane.md](docs/clipstral-lane.md)). Each lane checks its own room before it downloads anything (a lane on demand, at its first Load), and a lane installed whole that does not fit is left out and named at the end, with the command that adds it later, while the rest installs. What the text lanes check, in detail: for a 27B target, **49 GB** on the disk of `HF_CACHE` (`~/.cache/huggingface` by default) for the checkpoints and caches, and **58 GB** on the disk of Docker's images (`/var/lib/docker` on a stock box) for its 39 GB image (a pull's peak: Docker's containerd image store keeps the download beside the image); for a flash target, **248 GB** on the disk of `HF_CACHE` (194 for the checkpoint and its caches, 54 for the 52 GB PLE table the lane rewrites at every boot, counted on the disk of `PLE_DIR` instead when that is another one) and **53 GB** there for its 35 GB image. When both are one disk, as on a stock box, the installer asks for the sum there: **107 GB** for a 27B target, **301 GB** for a flash one. What the cache already holds of a checkpoint comes off its share (a checkpoint that is all there needs 11 GB of working room instead), and an image already pulled needs 6 GB instead of its own size. Caching the other 27B targets adds ~22 GB per NVFP4 target and ~31 GB per FP8 one.
+Requirements: DGX Spark or other GB10 machine (128 GB unified, or a 64 GB DGX Spark with the lanes that fit it, [below](#on-a-64-gb-dgx-spark)), stock DGX OS (its Docker CE and NVIDIA Container Toolkit: Docker from the Snap package cannot start a GPU container beside that toolkit, and the installer stops on it before it pulls any image). What a new box lacks, the installer puts in itself: DGX OS's first-boot setup leaves the account it creates out of the `docker` group, and leaves out Python's headers and ffmpeg, which the image and video lanes build and run with. The installer adds the account to the group, saying so and why before it runs `sudo`, and goes on in the same terminal, with no need to log out. It installs `python3-dev` and `ffmpeg` (and `python3-venv` where it is missing), naming them as it does. Free disk for the whole box: about **1424 GB** (1457 with the cache on another disk; GB of 10^9 bytes, rounded up), as `./install.sh --help` counts it; each lane on its own, as measured on the reference box: the 27B lane 63 GB (22 checkpoint, 2 draft, 39 image), the flash lane 223 (136 checkpoint, 35 image, 52 for the PLE table it rewrites at every boot), the image lane 46 (34 checkpoint, 12 runtime and its build), the video lane 174 (145 checkpoint and its Turbo adapter, 12 runtime and its build, 17 for the runtime's own caches), the Kolibri lane 102 (79 checkpoint, 23 image), the Nemotron lane 51 (26 checkpoint and drafter, 25 image), the Nemotron Super lane 77 (its checkpoint and drafter; it runs the Nemotron lane's image, 102 without it), the Qwen3.8 Flash-Next FP4-Local lane 121 (102.3 checkpoint, 18.2 image, and 33 more for the copy of its n-gram table when the cache is on another disk than the home directory's, [docs/external-disk.md](docs/external-disk.md)) the Ornith 122B lane 78 (its checkpoint; it runs the Qwen3.8 Flash-Next FP4-Local lane's image, 96 without it), the Qwen3.8 Flash-Next Unsloth GGUF lane 90 (85 for its GGUF files and their draft, 4.5 image, 83 more for UD-Q4_K_XL's, [docs/flash-unsloth-lane.md](docs/flash-unsloth-lane.md)) the MiniMax-H3-Image lane 84 (69 checkpoint, 15 runtime and its build; its text encoder is the video lane's, 67 more without it, [docs/image-h3-lane.md](docs/image-h3-lane.md)), the NVIDIA Nemotron Transcribe lane 45 (37 for its GGUF files, 8 image, [docs/transcribe-lane.md](docs/transcribe-lane.md)), the Liquid AI LFM2.5 24B-A2B lane 26 (its checkpoint and its draft, in the 27B lane's image, 80 without it, [docs/lfm25-lane.md](docs/lfm25-lane.md)) the Liquid AI LFM3 lane 41 (2 checkpoint, 39 for its image while it is pulled, [docs/lfm3-lane.md](docs/lfm3-lane.md)), the Inkling 2 Mini lane 75 (21 checkpoint, 54 for its image while it is pulled, [docs/inkling-lane.md](docs/inkling-lane.md)), the Qwen4 35B-A3B lane 101 (48 checkpoint and draft, 53 for its image while it is pulled, [docs/qwen4-35b-lane.md](docs/qwen4-35b-lane.md)), the embeddings lane 3 (its model; it runs on the 27B lane's image, 57 without it, [docs/embed-lane.md](docs/embed-lane.md)) and the Mistral Multimodal Embed 1B lane 3 (its model; it runs on the 27B lane's image, 57 without it, [docs/clipstral-lane.md](docs/clipstral-lane.md)) the OvisOCR3 lane 2 (its model and its PDF reader in the Hugging Face cache; it runs on the 27B lane's image, 56 without it, [docs/ocr-lane.md](docs/ocr-lane.md)). Each lane checks its own room before it downloads anything (a lane on demand, at its first Load), and a lane installed whole that does not fit is left out and named at the end, with the command that adds it later, while the rest installs. What the text lanes check, in detail: for a 27B target, **49 GB** on the disk of `HF_CACHE` (`~/.cache/huggingface` by default) for the checkpoints and caches, and **58 GB** on the disk of Docker's images (`/var/lib/docker` on a stock box) for its 39 GB image (a pull's peak: Docker's containerd image store keeps the download beside the image); for a flash target, **248 GB** on the disk of `HF_CACHE` (194 for the checkpoint and its caches, 54 for the 52 GB PLE table the lane rewrites at every boot, counted on the disk of `PLE_DIR` instead when that is another one) and **53 GB** there for its 35 GB image. When both are one disk, as on a stock box, the installer asks for the sum there: **107 GB** for a 27B target, **301 GB** for a flash one. What the cache already holds of a checkpoint comes off its share (a checkpoint that is all there needs 11 GB of working room instead), and an image already pulled needs 6 GB instead of its own size. Caching the other 27B targets adds ~22 GB per NVFP4 target and ~31 GB per FP8 one.
 
-One command, first install and updates alike. It clones or updates `~/dgx-spark-qwen38`, then runs the pinned installer, which installs the 27B, which serves, the keepalive proxy with its typed-decision endpoint, the opencode wiring, the cockpit and its Agent view, and every other lane **on demand**: their units now, and each one prepared at its first Load from the cockpit, as you, with no sudo, then its weights (Flash-Next 176B beside the 27B: 223 GB; images 46, video 174, Kolibri 102, Nemotron 51, Nemotron Super 77 beside it, 102 alone, Qwen3.8 Flash-Next FP4-Local 121, Ornith 122B 78 beside it, 96 alone, Qwen3.8 Flash-Next Unsloth GGUF 90, MiniMax-H3-Image 84 beside the video lane, 151 alone, the NVIDIA Nemotron Transcribe lane 45, Liquid AI LFM2.5 24B-A2B 26 beside the 27B, 74 alone, Liquid AI LFM3 41, Inkling 2 Mini 75, pplx-embed v1 0.6B 3 beside the 27B, 51 alone, Mistral Multimodal Embed 1B 3 beside the 27B, 51 alone). The 27B proves it serves before the run ends; each other lane is built and started by its first Load. A new box downloads about 41 GB for the 27B (about 7 minutes at 100 MB/s). `--all-weights` installs the whole box now instead, as every run did before: about an hour and a half of work (92 minutes measured at v1.29.0, before the two Nemotron lanes, the weights cached), plus about 961 GB of downloads (about 160 minutes at 100 MB/s). It ends by printing the cockpit URL, and there is nothing left to run by hand.
+One command, first install and updates alike. It clones or updates `~/dgx-spark-qwen38`, then runs the pinned installer, which installs the 27B, which serves, the keepalive proxy with its typed-decision endpoint, the opencode wiring, the cockpit and its Agent view, and every other lane but the speech lane (below) **on demand**: their units now, and each one prepared at its first Load from the cockpit, as you, with no sudo, then its weights (Flash-Next 176B beside the 27B: 223 GB; images 46, video 174, Kolibri 102, Nemotron 51, Nemotron Super 77 beside it, 102 alone, Qwen3.8 Flash-Next FP4-Local 121, Ornith 122B 78 beside it, 96 alone, Qwen3.8 Flash-Next Unsloth GGUF 90, MiniMax-H3-Image 84 beside the video lane, 151 alone, the NVIDIA Nemotron Transcribe lane 45, Liquid AI LFM2.5 24B-A2B 26 beside the 27B, 74 alone, Liquid AI LFM3 41, Inkling 2 Mini 75, Qwen4 35B-A3B 101, pplx-embed v1 0.6B 3 beside the 27B, 51 alone, Mistral Multimodal Embed 1B 3 beside the 27B, 51 alone, OvisOCR3 2 beside the 27B, 56 alone). The 27B proves it serves before the run ends; each other lane is built and started by its first Load. A new box downloads about 41 GB for the 27B (about 7 minutes at 100 MB/s). `--all-weights` installs the whole box now instead, as every run did before: about an hour and a half of work (92 minutes measured at v1.29.0, before the two Nemotron lanes, the weights cached), plus about 961 GB of downloads (about 160 minutes at 100 MB/s). It ends by printing the cockpit URL, and there is nothing left to run by hand.
 
-**Updating a box adds the lanes it does not have yet, on demand.** A lane a box never had (the flash beside the 27B, images, video, Kolibri, the two Nemotron lanes, Qwen3.8 Flash-Next FP4-Local, Ornith 122B, Qwen3.8 Flash-Next Unsloth GGUF, MiniMax-H3-Image, the NVIDIA Nemotron Transcribe lane, the two Liquid AI lanes, the Inkling 2 Mini lane, pplx-embed v1 0.6B, Mistral Multimodal Embed 1B) gets its units, and its first Load from the cockpit prepares it; a lane already on the box (installed whole, from any version, or begun by a first Load) is updated, and **an update downloads nothing large** (v1.52.0): when a lane's new release needs an image, a checkpoint, a draft or a runtime the box does not have, its new unit waits beside the one in place, the lane keeps serving the release it served (at its next boot too), its card in the cockpit says what its Load downloads, and that Load downloads it, puts the new unit in place and restarts the lane. A new box downloads its default lane, so that it serves at the end of the install. **A box with no lane at boot keeps none** (v1.59.1): its update starts nothing, gives the boot to no lane and fetches no weights, and so does an update where a lane serves that is not the box's boot lane, which goes on serving; `MODEL_CHOICE=<target>` makes that lane the boot lane and starts it. **A boot lane stopped by hand stays stopped** (v1.60.0): its update starts nothing, the lane still starts with the box, and its Load starts it meanwhile. `--all-weights` downloads and builds everything now and proves the new lanes, and `--with-<lane>` does it for one lane. To leave a lane out, pass its flag on each run that should leave it out (a `--no-<lane>` counts for the run that passes it only): `--no-kolibri`, `--no-nemotron`, `--no-nemotron-super`, `--no-flash-local`, `--no-ornith-122b`, `--no-flash-unsloth`, `--no-lfm25`, `--no-lfm3`, `--no-inkling`, `--no-image-h3`, `--no-transcribe`, `--no-embeddings`, `--no-clipstral`, `--no-flash` (or `--no-27b` on a flash box), `--no-image`, `--no-video`, `--no-speech`, after `bash -s --` on the one-liner. The speech lane is the one lane a run installs whole, since v1.58.0: it runs on the CPU, has no Load to build it at, and is small (llama.cpp built for the CPU, a venv, 1.4 GB of models, about 3 minutes), so the first update of a box without it brings it, stopped; a box that has it downloads nothing.
+**Updating a box adds the lanes it does not have yet, on demand.** A lane a box never had (the flash beside the 27B, images, video, Kolibri, the two Nemotron lanes, Qwen3.8 Flash-Next FP4-Local, Ornith 122B, Qwen3.8 Flash-Next Unsloth GGUF, MiniMax-H3-Image, the NVIDIA Nemotron Transcribe lane, the two Liquid AI lanes, the Inkling 2 Mini lane, the Qwen4 35B-A3B lane, pplx-embed v1 0.6B, Mistral Multimodal Embed 1B, OvisOCR3) gets its units, and its first Load from the cockpit prepares it; a lane already on the box (installed whole, from any version, or begun by a first Load) is updated, and **an update downloads nothing large** (v1.52.0): when a lane's new release needs an image, a checkpoint, a draft or a runtime the box does not have, its new unit waits beside the one in place, the lane keeps serving the release it served (at its next boot too), its card in the cockpit says what its Load downloads, and that Load downloads it, puts the new unit in place and restarts the lane. A new box downloads its default lane, so that it serves at the end of the install. **A box with no lane at boot keeps none** (v1.59.1): its update starts nothing, gives the boot to no lane and fetches no weights, and so does an update where a lane serves that is not the box's boot lane, which goes on serving; `MODEL_CHOICE=<target>` makes that lane the boot lane and starts it. **A boot lane stopped by hand stays stopped** (v1.60.0): its update starts nothing, the lane still starts with the box, and its Load starts it meanwhile. `--all-weights` downloads and builds everything now and proves the new lanes, and `--with-<lane>` does it for one lane. To leave a lane out, pass its flag on each run that should leave it out (a `--no-<lane>` counts for the run that passes it only): `--no-kolibri`, `--no-nemotron`, `--no-nemotron-super`, `--no-flash-local`, `--no-ornith-122b`, `--no-flash-unsloth`, `--no-lfm25`, `--no-lfm3`, `--no-inkling`, `--no-image-h3`, `--no-transcribe`, `--no-embeddings`, `--no-clipstral`, `--no-ocr`, `--no-flash` (or `--no-27b` on a flash box), `--no-image`, `--no-video`, `--no-speech`, after `bash -s --` on the one-liner. The speech lane is the one lane a run installs whole, since v1.58.0: it runs on the CPU, has no Load to build it at, and is small (llama.cpp built for the CPU, a venv, 1.4 GB of models, about 3 minutes), so the first update of a box without it brings it, stopped; a box that has it downloads nothing.
 
 ```bash
 curl -fsSL https://get.alzeo.ai | bash
@@ -225,7 +237,7 @@ First boot takes **~7-9 minutes** for a 27B target (CUDA graph capture and kerne
 
 - **opencode**: ready config at `~/.config/qwen38/opencode.json`, see [opencode integration](docs/opencode.md)
 - **The address to copy**: the cockpit's Now view gives it, with the model that serves and where the key is ("Connect a client")
-- **Any OpenAI client**: `http://<host>:30001/v1/chat/completions`, model `qwen3.8-27b` (flash: `qwen3.8-flash-next`, Qwen3.8 Flash-Next FP4-Local: `qwen3.8-flash-next-fp4`, Qwen3.8 Flash-Next Unsloth GGUF: `qwen3.8-flash-next-unsloth`, Kolibri: `kolibri-1`, Bolt: `nemotron-3.5-bolt`, Super VL: `nemotron-3.5-super-vl`, Ornith: `ornith-1.5-122b`, Liquid AI LFM2.5 24B-A2B: `lfm2.5-24b-a2b`, Liquid AI LFM3: `lfm3-1.7b`, Inkling 2 Mini: `inkling-2-mini`), Bearer key from `~/.config/qwen38/api-key`
+- **Any OpenAI client**: `http://<host>:30001/v1/chat/completions`, model `qwen3.8-27b` (flash: `qwen3.8-flash-next`, Qwen3.8 Flash-Next FP4-Local: `qwen3.8-flash-next-fp4`, Qwen3.8 Flash-Next Unsloth GGUF: `qwen3.8-flash-next-unsloth`, Kolibri: `kolibri-1`, Bolt: `nemotron-3.5-bolt`, Super VL: `nemotron-3.5-super-vl`, Ornith: `ornith-1.5-122b`, Liquid AI LFM2.5 24B-A2B: `lfm2.5-24b-a2b`, Liquid AI LFM3: `lfm3-1.7b`, Inkling 2 Mini: `inkling-2-mini`, Qwen4 35B-A3B: `qwen4-35b-a3b`), Bearer key from `~/.config/qwen38/api-key`
 - **Anthropic protocol**: `http://<host>:30001/v1/messages` (the key as `Authorization: Bearer` or `x-api-key`)
 - **Claude Code**: `claude-local` (installed beside `oc`) runs it on the lane that serves, with that lane's context and answer budget: [docs/clients.md](docs/clients.md)
 - Both are the **keepalive proxy**, not the engine: it relays every route the engine serves and adds the guards for the requests SGLang dies on rather than refuses. Since v1.17 the engine itself binds `127.0.0.1` and `:30000` answers on the box only ([docs/clients.md](docs/clients.md), [SECURITY.md](SECURITY.md))
@@ -247,7 +259,7 @@ a 64 GB box it installs what fits it, nothing else, and ends its first install o
 | Nemotron 3.5 Bolt | the lane it serves, with a memory share of its own: 667,874 tokens of KV (2.55 times its 262,144-token window), 110.8 tok/s greedy median on `bench.sh` |
 | Qwen3.8-27B in NVFP4 | a Load away, its native window in a unit sized for 64 GB: two requests at a time, 59,625 tokens of KV, 67.2 tok/s greedy median |
 | Speech | as on any box, on the CPU |
-| the flash lane, `CONTEXT_MODE=1m`, the FP8 targets, images, video, Kolibri-1, Nemotron 3.5 Super VL, Qwen3.8 Flash-Next FP4-Local, Ornith 1.5 122B, the Qwen3.8 Flash-Next Unsloth GGUF lane, the NVIDIA Nemotron Transcribe lane, the two Liquid AI lanes, the Inkling 2 Mini lane, the embeddings lane, the Mistral Multimodal Embed 1B lane | refused, as they need a 128 GB DGX Spark (no run of the Liquid AI lanes, of the Inkling 2 Mini lane or of the embeddings lane was measured on a 64 GB one) |
+| the flash lane, `CONTEXT_MODE=1m`, the FP8 targets, images, video, Kolibri-1, Nemotron 3.5 Super VL, Qwen3.8 Flash-Next FP4-Local, Ornith 1.5 122B, the Qwen3.8 Flash-Next Unsloth GGUF lane, the NVIDIA Nemotron Transcribe lane, the two Liquid AI lanes, the Inkling 2 Mini lane, the Qwen4 35B-A3B lane, the embeddings lane, the Mistral Multimodal Embed 1B lane | refused, as they need a 128 GB DGX Spark (no run of the Liquid AI lanes, of the Inkling 2 Mini lane, of the Qwen4 35B-A3B lane or of the embeddings lane was measured on a 64 GB one) |
 
 Each refusal comes before a byte is fetched or pulled: in `install.sh`, in each lane's installer, in
 `switch-model.sh`, and so in the cockpit's Load, where a lane a 64 GB box cannot hold says it needs
@@ -286,8 +298,10 @@ Everything below is optional and combinable. Variables ride on the `bash` side o
 | Liquid AI LFM2.5 24B-A2B lane | default, or `--no-lfm25` | on demand: its units, built at its first Load | Liquid AI's mixture of experts (24B, about 2B active) in its FP8 with its DSpark draft, on SGLang in the 27B lane's image: 26 GB beside the 27B lane, 80 without its image. `--with-lfm25` installs it whole now and proves it. [docs/lfm25-lane.md](docs/lfm25-lane.md) |
 | Liquid AI LFM3 lane | default, or `--no-lfm3` | on demand: its units, built at its first Load | Liquid AI's LFM3 1.7B in its NVFP4, on vLLM's own nightly image: 41 GB (2 checkpoint, 39 for the image while it is pulled). `--with-lfm3` installs it whole now and proves it. [docs/lfm3-lane.md](docs/lfm3-lane.md) |
 | Inkling 2 Mini lane | default, or `--no-inkling` | on demand: its units, built at its first Load | Thinking Machines' Inkling 2 Mini (26.4B, 3.4B active, its middle layers run three times) with the DSpark draft head of its checkpoint, on SGLang in the image its cookbook gives it: 75 GB (21 checkpoint, 54 for the image while it is pulled). `--with-inkling` installs it whole now and proves it. [docs/inkling-lane.md](docs/inkling-lane.md) |
+| Qwen4 35B-A3B lane | default, or `--no-qwen4-35b` | on demand: its units, built at its first Load | Qwen's Qwen4 35B-A3B (35B, 3B active, a window of 1,048,576 tokens) in RadixArk's NVFP4 with RadixArk's DFlash2 draft, on SGLang in the image its cookbook gives it: 101 GB (48 checkpoint and draft, 53 for the image while it is pulled). `--with-qwen4-35b` installs it whole now and proves it. [docs/qwen4-35b-lane.md](docs/qwen4-35b-lane.md) |
 | Embeddings lane | default, or `--no-embeddings` | on demand: its units, its model fetched at its first Load | Perplexity's pplx-embed-v1-0.6b on the CPU, beside whichever lane serves, in the 27B lane's image: 2.4 GB beside the 27B lane, 57 without its image. `--with-embeddings` installs it whole now and proves it. [docs/embed-lane.md](docs/embed-lane.md) |
 | Mistral Multimodal Embed 1B lane (Clipstral) | default, or `--no-clipstral` | on demand: its units, its model fetched at its first Load | Mistral's embeddings of texts and images in one space, on the CPU, beside most lanes, in the 27B lane's image: 2.5 GB beside the 27B lane, 57 without its image. `--with-clipstral` installs it whole now and proves it. [docs/clipstral-lane.md](docs/clipstral-lane.md) |
+| OvisOCR3 lane | default, or `--no-ocr` | on demand: its units, its model and its PDF reader fetched at its first Load | ATH-MaaS's OvisOCR3 reading PDFs, scans and photos as text, tables and formulas, on the GPU beside the lane that serves when the box holds both, in its turn otherwise, with a share of the memory of its own, in SGLang's image: 2 GB beside the 27B lane, 56 without its image. `--with-ocr` installs it whole now and proves it. [docs/ocr-lane.md](docs/ocr-lane.md) |
 | Speech lane | default, or `--no-speech` | installed whole, stopped | Qwen3-ASR and Kokoro on the CPU, behind OpenAI-style audio routes on `127.0.0.1:30024`: 2 GB, no GPU memory, beside whichever lane serves. Start it from the cockpit's Speech card or with `systemctl`; `--with-speech` proves it again. [docs/speech-lane.md](docs/speech-lane.md) |
 | opencode integration | default, or `--no-opencode` | on | on = ready config + `oc` launcher + default model following every switch; off = none of that, your own opencode config is never touched. `--with-opencode` turns it back on. OpenCode 2 since v1.56.0 (2.4.3 since v1.60.0), `--opencode 1` for the 1.x pin (remembered) |
 | Ports | `PORT=`, `PROXY_PORT=` | 30000, 30001 | agent clients use the proxy port |
@@ -301,8 +315,8 @@ Combinations that make sense:
 ```bash
 # one-liner forms (variables on the bash side, flags after "bash -s --")
 curl -fsSL https://get.alzeo.ai | bash                                  # Qwen3.8 27B NVFP4 serving (1M), opencode, cockpit; every other lane prepared at its first Load
-curl -fsSL https://get.alzeo.ai | bash -s -- --all-weights              # the whole box now, every lane built and proved (about 1321 GB of disk, as ./install.sh --help counts it)
-curl -fsSL https://get.alzeo.ai | bash -s -- --no-flash --no-video --no-kolibri --no-nemotron --no-nemotron-super --no-flash-local --no-ornith-122b --no-flash-unsloth --no-image-h3 --no-transcribe --no-lfm25 --no-lfm3 --no-inkling --no-embeddings --no-clipstral   # a smaller disk: the 27B, images and the 2 GB speech lane, on each run that passes them
+curl -fsSL https://get.alzeo.ai | bash -s -- --all-weights              # the whole box now, every lane built and proved (about 1424 GB of disk, as ./install.sh --help counts it)
+curl -fsSL https://get.alzeo.ai | bash -s -- --no-flash --no-video --no-kolibri --no-nemotron --no-nemotron-super --no-flash-local --no-ornith-122b --no-flash-unsloth --no-image-h3 --no-transcribe --no-lfm25 --no-lfm3 --no-inkling --no-qwen4-35b --no-embeddings --no-clipstral --no-ocr   # a smaller disk: the 27B, images and the 2 GB speech lane, on each run that passes them
 curl -fsSL https://get.alzeo.ai | CONTEXT_MODE=native bash              # the 262144 window instead
 curl -fsSL https://get.alzeo.ai | MODEL_CHOICE=flash bash               # Qwen3.8 Flash-Next lane (service only)
 curl -fsSL https://get.alzeo.ai | bash -s -- --no-opencode              # API only, no opencode files
@@ -451,7 +465,7 @@ A second image lane, **MiniMax-H3-Image**, makes images from 2048 x 2048 (15.6 s
 venv on SGLang's main ([docs/image-h3-lane.md](docs/image-h3-lane.md)). Its licence, the MiniMax-H3-Image Community License, is not granted in the European Union, the United Kingdom, South Korea or the United States (its Excluded Territories: definition 5 and clause V.4 of its LICENSE).
 
 31 GiB of weights do not fit beside a serving LLM, so the lanes take turns: the cockpit refuses
-to start any engine while another is busy, for the fifteen lanes alike, and the unit's `Conflicts=` is
+to start any engine while another is busy, for the sixteen lanes alike, and the unit's `Conflicts=` is
 a second belt for a `systemctl start` typed at a terminal.
 
 **Measured on a Spark, not copied from the cookbook** (SGLang v0.5.21, 2026-10-10):
@@ -777,6 +791,44 @@ same evening by the same tools (the quality from 2026-11-22 to 24, which the sha
 A 64 GB DGX Spark leaves it out until a 64 GB run measures it. Every number, what is not measured yet and why:
 **[docs/inkling-lane.md](docs/inkling-lane.md)**.
 
+## Qwen4 35B-A3B: Qwen's first Qwen4, with a DFlash2 draft, on SGLang
+
+Since v1.62.0 a plain install includes Qwen's [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (Apache-2.0),
+released on 2026-12-04: a mixture of experts of 35B parameters with 3B active per token, beside a 20B n-gram embedding
+table, Gated DeltaNet and Qwen Sparse Attention layers, text and images in, a window of 1,048,576 tokens. It serves on
+SGLang, from the `qwen4` image SGLang's cookbook gives it (it is in no SGLang release yet), with the DFlash2 arm of the
+cookbook's DGX Spark recipe for RadixArk's NVFP4 of it: RadixArk's DFlash2 draft proposes 7 tokens at a time, and the
+model's KV cache, in FP8, holds the whole window (1,278,336 tokens at its share of 0.72, 41 requests at a time), on the
+text port behind the same proxy and key, as model `qwen4-35b-a3b`. It reasons at the effort a request asks (`off`,
+`low`, `high` or `xhigh`, `high` by default; the proxy maps the other levels clients send onto these four). It needs
+101 GB (48 checkpoint and draft, 53 for its image while it is pulled): `--with-qwen4-35b` or `--all-weights` does it at
+install, `--no-qwen4-35b` leaves it out. On the cockpit's Lanes view, pick **Qwen4 35B-A3B** and press **Load**; from a
+terminal, `./prepare-lane.sh qwen4-35b` the first time, then `./switch-model.sh qwen4-35b`.
+
+The 27B stays the lane a box serves by default. Qwen's card gives Qwen4-35B-A3B 61.8 on DeepSWE v1.1 where the 27B has
+42.2, 21.2 on Terminal-Bench 4.1 where it has 5.6, 51.7 on NL2Repo where it has 42.3, and 86.9 on GPQA where it has
+89.2. Measured on the reference box on 2026-12-04, the lane's flags against the 27B lane's unit on 2026-12-02, by the
+same tools, the GPU clock capped at 2,000 MHz (lower bounds):
+
+| | Qwen4 35B-A3B, the lane's flags | Qwen3.8 27B, its unit |
+|---|---|---|
+| `bench.sh`, greedy probes | 85 to 127 tok/s | 69 to 82 tok/s |
+| one stream / 8 at once, in all (1,024 tokens in, 512 out) | 61.1 / 186.7 tok/s | 34.1 / 155.6 tok/s |
+| 24 agents x 4 turns, in all (first token, median) | 105.8 tok/s (2.7 s) | 96.4 tok/s (45.4 s) |
+| a prompt of 100,000 tokens, prefilled | 24.8 s (at the recipe's share, 0.65) | 92.9 s |
+| GSM8K (250, reasoning, temperature 0) | 0.976 (at 0.65) | 0.992 |
+
+With the GPU clock free, the lane's unit as installed and loaded as the cockpit loads it (2026-12-04, NVIDIA driver
+595.99.02): `bench.sh`'s greedy medians 113.6 and 121.5 tok/s, by kind of text (medians of four runs) 127.2 on reasoning,
+106.5 on code, 136.7 on math at temperature 0.6 and 50.5 on free prose; 64.1, 132.1, 182.4 and 220.1 tok/s in all at 1,
+4, 8 and 16 requests; 24 agents at 107.4 tok/s in all, their first token in 2.7 s; a prompt of 100,000 tokens prefilled
+in 24.3 s; a KV cache of 1,309,760 tokens that boot. On Artificial Analysis's agent benchmarks it is level with Claude
+Opus 4.8 on Terminal-Bench 4.1 (21.2% against 21.7%) and ahead of it on AA-Briefcase (Elo 1485 against 1320) and
+AutomationBench-AA (57.9% against 45.6%), behind it on GDP.pdf (15.6% against 22.8%).
+
+From sixteen streams at once the MTP head of its checkpoint serves it faster than DFlash2 (242.7 against 223.7 tok/s;
+24 agents, 146.6 against 105.8). Every number, what is not measured yet and why: **[docs/qwen4-35b-lane.md](docs/qwen4-35b-lane.md)**.
+
 ## Speech: Qwen3-ASR and Kokoro, on the CPU, beside any lane
 
 Installed by the one command since v1.58.0 (`--no-speech` leaves it out of a run): speech
@@ -839,7 +891,7 @@ The same generated config is also the single source for **[pi](https://pi.dev)**
 The ids in the first column are what `MODEL_CHOICE`, `./switch-model.sh` and the cockpit's API take; they did not change
 when the cockpit took the official names (v1.45.0).
 
-`./switch-model.sh` also takes `image`, `image-turbo`, `video`, `kolibri`, `kolibri-nvfp4`, `nemotron`, `nemotron-super`, `flash-local`, `ornith-122b`, `flash-unsloth`, `flash-unsloth-iq3`, `image-h3`, `transcribe`, `lfm25`, `lfm3` and `inkling`: each lane's section above says what it serves.
+`./switch-model.sh` also takes `image`, `image-turbo`, `video`, `kolibri`, `kolibri-nvfp4`, `nemotron`, `nemotron-super`, `flash-local`, `ornith-122b`, `flash-unsloth`, `flash-unsloth-iq3`, `image-h3`, `transcribe`, `lfm25`, `lfm3`, `inkling` and `qwen4-35b`: each lane's section above says what it serves.
 
 `flash-uncensored` is the abliterated build of the tree this lane already
 serves, and it was chosen on evidence rather than on downloads: of the
@@ -889,89 +941,4 @@ image this repo pins.
 
 It is also the one target whose download needs an exception. Its N-gram table
 ships as a **single 53.7 GB file**, over the 50 GB ceiling the Hub's classic CDN
-enforces (`MAX_HTTP_DOWNLOAD_SIZE`), and this repo pins itself to that CDN
-because the Xet backend stalled at 0-8 MB/s during the release campaign where
-the CDN moved 89 MB/s. Until v1.14.1 the two facts met badly: this target could
-not be fetched at all. The CDN refused the file, the resume loop retried it four
-times, and the run stopped on a failure naming four causes that were all the
-wrong one, over a traceback that did name `hf_xet` (seen 2026-09-18, cache left
-holding 74 GB of the 124). Both downloaders now answer that one refusal by
-retrying the repo that hit it with Xet, then turning Xet back off, so this
-target installs with the same command as the other eight.
-
-The `uncensored` target, Qwen3.8 27B abliterated NVFP4 · edp1096, is huihui-ai's abliteration of Qwen3.8 27B
-re-quantized with the identical RadixArk modelopt NVFP4 recipe (verified: same
-`text_config`, same mixed 8-bit attention / 4-bit MLP quant groups, same
-chat template, MTP + vision intact, ~22 GB). It refuses the least while keeping
-the serving path of RadixArk's NVFP4 build.
-
-The `arete` target, Arete 27B NVFP4 · atakans, is
-[Arete 27B](https://huggingface.co/NousResearch/Arete-27B), Nous Research's fine-tune of
-Qwen3.8 27B (Apache-2.0), in [atakans's NVFP4](https://huggingface.co/atakans/Arete-27B-NVFP4)
-(ModelOpt 0.48.0 with NVIDIA's recipe for the 27B: NVFP4 MLP, FP8 attention, 21.1 GB, no MTP
-layer). The architecture and the chat template are the 27B's, so it takes the lane's unit, image
-and DFlash2 draft as they are. Its checkpoint declares no KV cache, and SGLang would give it a
-bf16 one and about half the pool: its switch (and `MODEL_CHOICE=arete ./install.sh`) writes the
-declaration RadixArk's NVFP4 carries into its cached config with `patch-kv.py`, after the YaRN
-step, rather than pass `--kv-cache-dtype fp8_e4m3`, which would put the draft's cache in fp8 too.
-Measured on the reference box on 2026-11-14 under the lane's own unit, against Nous's BF16 and
-veladan's NVFP4 of the same model: a KL divergence of 0.030 to the BF16 over 30 texts, GSM8K
-99.2% on 250 questions, MMLU 88.0% on 500, HumanEval 96.3%, 69 to 72 tok/s alone on `bench.sh`'s
-code and reasoning prompts, the needle exact at 120,000 and 300,000 tokens, and a pool of
-905,941 and 902,974 tokens on its two boots, its target's cache in fp8 and its draft's in bf16,
-as `stock` serves them.
-
-The `daisyrose` target, DaisyRose 27B NVFP4 · RadixArk, is
-[DaisyRose 27B](https://huggingface.co/RadixArk/DaisyRose-27B), RadixArk's
-reinforcement-learning-only fine-tune of Qwen3.8 27B (Apache-2.0; no SFT, no
-distillation), in [its own NVFP4](https://huggingface.co/RadixArk/DaisyRose-27B-NVFP4):
-RadixArk's recipe for the 27B, layer for layer the one of
-`RadixArk/Qwen3.8-27B-NVFP4` (MIXED_PRECISION, 401 layers: 208 FP8 and 193 NVFP4,
-21.95 GB), with the same architecture, its tokenizer files and chat template byte for
-byte (its tokenizer_config marks nine more tokens special, none of the think or tool tags:
-the same text encodes and decodes the same), and its config loads with the lane image's
-transformers 5.19.0, so it
-takes the lane's unit, image and DFlash2 draft as they are. Its checkpoint declares no
-KV cache either: its switch (and `MODEL_CHOICE=daisyrose ./install.sh`) writes the
-declaration RadixArk's NVFP4 carries into its cached config with `patch-kv.py`, after
-the YaRN step, as for `arete`. Nothing is measured on the reference box yet. RadixArk
-publishes, at xhigh reasoning and temperature 1.0: Terminal-Bench 2.1 at 75.5 against
-73.0 for Qwen3.8-27B, Terminal-Bench 4.1 at 12.0 against 5.6, SWE Bench Pro v2 at 94.7
-against 91.3, GPQA Diamond at 90.7 against 89.2; several of the Qwen3.8-27B scores come
-from model cards or an article, not a paired run.
-
-**NVIDIA published its own 27B NVFP4 export on 2026-09-08**
-([`nvidia/Qwen3.8-27B-NVFP4`](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4)), and it
-is not a new option here, for a reason worth writing down. Its quantization map is the
-**same one this repo already serves**, layer for layer: 401 quantized layers, NVFP4
-group-16 on the 64 MLP triplets and on `lm_head`, FP8 on all 48 linear-attention and 16
-self-attention projections, `mtp*` excluded, and the three shards match the RadixArk
-export **byte for byte in size** (9,965,652,544 / 9,985,757,064 / 1,970,287,672; the
-weights themselves differ, as two calibrations do). One field differs and it is the one
-that costs something: RadixArk declares `kv_cache_quant_algo: FP8`, NVIDIA's declares
-`null`, so SGLang's `--kv-cache-dtype auto` gives it a **bf16 KV cache and about half the
-pool** unless you pass `--kv-cache-dtype fp8_e4m3` yourself, which is what NVIDIA's own
-card tells you to do (and what this repo already does for the FP8 pair). Two things on
-that card are worth knowing: it says the checkpoint was produced with **modelopt v0.48.0**
-while the checkpoint's own `hf_quant_config.json` names `0.47.0.dev80+g913f5e224`, and its
-accuracy table, measured by NVIDIA on GB300 under vLLM, prices this recipe against BF16 at
-**GPQA Diamond 88.01 against 88.92, Terminal-Bench 74.02 against 75.56, IFBench 78.93
-against 80.07, MMMU-Pro 74.86 against 75.14**, with **AA-LCR 73.38 against 72.63** and
-**SciCode 48.41 against 47.93** landing the other way. That is the size of the NVFP4
-question on this model, from the people who quantized it. Adding a tenth target for a
-recipe-identical export would cost 22 GB and a validation cycle for, at best, a tie: say
-so in an issue if you want it, the switch surface has room.
-
-The FP8 pair is Qwen's own release and huihui-ai's abliteration of it in the
-same format. SGLang reads the weight scheme from the checkpoint's config, but
-one flag does change: **the FP8 targets are served with `--kv-cache-dtype
-fp8_e4m3`**. The whole 27B lane runs an fp8 KV cache; the NVFP4 checkpoints
-carry their own KV scales so SGLang picks it up on its own, while Qwen's FP8
-release does not and would otherwise fall back to a bf16 KV cache costing about
-half the pool (measured on the same 1m unit: 771,139 tokens with the flag,
-382,706 without). `install.sh` and `run.sh` add it for these two targets only.
-Arete's and DaisyRose's NVFP4 declare none either, and get RadixArk's declaration in
-their config instead (above).
-
-The [SGLang cookbook](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen3.8-27B)
-states the mechanism directly: "Both NVFP4 chec
+enf

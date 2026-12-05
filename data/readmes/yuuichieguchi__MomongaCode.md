@@ -1,0 +1,76 @@
+# MomongaCode
+
+MomongaCode is an open-source coding agent for the terminal built around **verifiable boundaries**: a built-in **Z3 SMT solver** (WASM), **44 TLA+ specifications** (`284M+` TLC states checked), and an **OS-enforced sandbox with an SNI-verifying egress proxy**. It runs with local or hosted models and lets you inspect every prompt token live with `/inspect`. The command is `momonga`.
+
+![MomongaCode demo](docs/assets/momongacode-demo.gif)
+
+## Try it in 30 seconds (no API key required)
+
+Start `momonga` in any folder to run Z3 permission proofs—including Claude Code `.claude/settings.json` and OpenCode `opencode.json`—or test your OS sandbox boundaries live on this host without configuring a model:
+
+```sh
+momonga
+```
+
+Inside the terminal UI:
+
+```text
+/policy verify --file .claude/settings.json
+/policy verify --file opencode.jsonc --format opencode-json
+/sandbox check
+```
+
+## Installation
+
+macOS and Linux:
+
+```sh
+curl -fsSL https://momongacode.com/install.sh | bash
+```
+
+Windows, in PowerShell:
+
+```powershell
+irm https://momongacode.com/install.ps1 | iex
+```
+
+Both installers verify release checksums against an embedded Ed25519 public key before installing. Prebuilt binaries are also available on [GitHub Releases](https://github.com/yuuichieguchi/MomongaCode/releases); see [CONTRIBUTING.md](CONTRIBUTING.md) to build from source.
+
+Open an interactive session with `momonga`, or run a one-shot prompt with `momonga -p "explain what this repository does"`. See [Getting Started](https://momongacode.com/docs/getting-started) to connect a local server, subscription account, or API key—including `Use Google Antigravity` in `/login` to run sessions through your local Antigravity CLI (`agy`, also exposed to editors via `momonga acp`).
+
+## Why MomongaCode?
+
+- **Built-in Z3 & TLA+ verification.** Prove permission rules, skill contracts, and taint reachability with Z3 (`/policy verify`, including offline `--file` checks for external settings and counterexample replay against the real TypeScript decision function), backed by `44` TLA+ specs (`579` configurations, `284,320,150` TLC states). See [Formal verification](https://momongacode.com/docs/formal-verification) for real defects caught by verification.
+- **OS-enforced sandbox & honest threat model.** Seatbelt (macOS), bubblewrap (Linux), and Windows MXC (`PowerShell` tool), paired with a per-command SNI-verifying egress proxy, HMAC-chained execution ledgers (`/trace verify`), and live host checks (`/sandbox check`). See [Threat model](https://momongacode.com/docs/threat-model) for what is enforced and what is accepted by design.
+- **Runtime security & local guard models.** Enforce VIGIL trace contracts and SkillGuard dynamic confinement (`/skills inspect`), run built-in local classifiers for `auto` mode (`/auto-mode`) and automatic memory review (`/memory auto model`), and use choice-only judging models (`system-one`) with post-turn completion conditions.
+- **Live token & cache inspection.** Prompt cache prefix stability, tool deferral, and concise output formatters are on by default. Inspect wire-level prompt-cache prefix diffs live with `/inspect` (`Ctrl+X i`), or measure runs with `momonga eval`.
+- **Provenance-sealed memory & capability-aware prompts.** Taint-tracked, HMAC-sealed memories (`/memory verify`) decay automatically and check freshness against bound files and commits. System prompts adapt deterministically to each server and model's capabilities without model-name branches.
+- **A real terminal inside the session.** Run `/terminal` to open your `$SHELL` in the lower half of the fullscreen UI, switch focus with `ctrl+x t` (`ctrl+x ctrl+x` sends `ctrl+x`, `ctrl+x c` copies selection), and close it with `/terminal close`. Each new terminal states its boundary when opened: `Your permission rules do not apply to commands typed in this terminal; the product's home and your keychains stay protected.` (macOS and Linux fullscreen mode; not available on Windows or in screen-reader mode.)
+- **Hooks, MCP & inter-session messaging.** Install integration files in `~/.momonga/hooks/` (13 hook events, including `PermissionRequest` and `async` hooks) and `~/.momonga/mcp/` (`headersHelper`, server instructions, deferred tools), inspected via `/hooks` and `/mcp`. Discover and message live peer sessions via `/sessions`, `/rename`, and `/sessions send`, or tune writing clarity with `/style` and `/polish`.
+
+## Documentation
+
+Full guides and reference documentation live on the official website:
+
+- [Documentation & Guide](https://momongacode.com/docs/)
+- [Formal verification](https://momongacode.com/docs/formal-verification)
+- [Configuration](https://momongacode.com/docs/configuration)
+- [Judging models](https://momongacode.com/docs/judging-models)
+- [CLI & Settings Reference](https://momongacode.com/docs/reference/)
+- [Threat model](https://momongacode.com/docs/threat-model)
+
+## Contributing
+
+Pull requests on GitHub are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for source build and test instructions, and [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+## License
+
+MomongaCode is open source under the MIT License; see [`LICENSE`](LICENSE).
+
+Release builds bundle ripgrep (MIT or Unlicense); see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+## Disclaimer
+
+MomongaCode is provided "as is", without warranty of any kind. It executes commands and modifies files on your machine, and sends prompts, file contents, and tool outputs to the model servers you configure.
+
+You are responsible for the models, permission rules, sandbox settings, and permission modes you choose, for any hosted model costs, and for reviewing the agent's actions. Models can make mistakes—do not enable `bypassPermissions` or `"sandbox": "none"` on machines or folders where an unintended command could cause irreversible harm.

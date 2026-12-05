@@ -56,7 +56,7 @@
 </p>
 
 <p align="center">
-  <b>v1.6.2</b> · Windows 10/11 x64 · Linux x64 · macOS (beta) · 8 GB RAM · works offline · no account
+  <b>v1.7.0</b> · Windows 10/11 x64 · Linux x64 · macOS (beta) · 8 GB RAM · works offline · no account
 </p>
 
 | Platform | Get it | Notes |
@@ -64,6 +64,7 @@
 | **Windows 10/11 x64** | [**Download the zip**](https://github.com/datadrivenconstruction/OpenConstructionDesign/releases/latest) | Full editor. Unzip and run `ddc-app.exe`. |
 | **Browser** | [**Open the online demo**](https://openconstructiondesign.com/demo/) | Full editor in a browser tab with sample projects, nothing to install. Register with your email, then the editor opens right away. |
 | **Linux x64** | [**Download the tar.gz**](https://github.com/datadrivenconstruction/OpenConstructionDesign/releases/latest) (`…-linux-x64.tar.gz`) | Editor `ddc-app` and `ddc` CLI. Ubuntu 22.04+, Debian 12+ (glibc 2.35), X11 or Wayland. |
+| **Linux ARM64 (beta)** | [**Download the tar.gz**](https://github.com/datadrivenconstruction/OpenConstructionDesign/releases/latest) (`…-linux-arm64-beta.tar.gz`) | Editor `ddc-app` and `ddc` CLI for 64-bit ARM (aarch64). Built by CI, not tested on real ARM hardware yet. Ubuntu 22.04+, Debian 12+ (glibc 2.35). |
 | **macOS, Apple silicon (beta)** | [**Download the tar.gz**](https://github.com/datadrivenconstruction/OpenConstructionDesign/releases/latest) (`…-macos-arm64-beta`) | Editor `ddc-app` and `ddc` CLI. Built by CI, not tested on a Mac, not signed. If macOS blocks it, run `xattr -dr com.apple.quarantine <folder>`. |
 | **macOS, Intel (beta)** | [**Download the tar.gz**](https://github.com/datadrivenconstruction/OpenConstructionDesign/releases/latest) (`…-macos-x64-beta`) | Same as above. |
 
@@ -90,7 +91,7 @@ or run a local model on your own computer. The model and its full change history
 file on your machine, and IFC goes in and out.
 
 > [!NOTE]
-> The latest release is **v1.6.2**. The project file format, the APIs and the interface
+> The latest release is **v1.7.0**. The project file format, the APIs and the interface
 > can still change between releases. Keep the original of every model you open and keep an IFC
 > export for long-term storage. See [Current limits](#current-limits).
 

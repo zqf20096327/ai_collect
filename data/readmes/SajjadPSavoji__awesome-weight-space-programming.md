@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-750-blue)
+![Entries](https://img.shields.io/badge/entries-751-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,6 +16,7 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-04** · [Weights2Fix: Training-free maintenance of infrastructure segmentation networks by an LLM agent that edits their weights](https://arxiv.org/abs/2612.05434) (Other Domains)
 - **2026-12-03** · [Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?](https://arxiv.org/abs/2612.04093) (Benchmarks and Evaluations)
 - **2026-12-02** · [Do Language Models Need the Weights? Controlled Tests of Weight-Space Programming](https://github.com/ethereal-ctrl/do-llms-need-the-weights) (Benchmarks and Evaluations)
 - **2026-12-02** · [Qwen3.5 4B → 0.8B: Weight-Space Factual Knowledge Transfer](https://github.com/groxaxo/qwen35-weight-space-knowledge-transfer) (Repairing behavior)
@@ -27,7 +28,6 @@
 - **2026-12-01** · [arison08/wsp-replication](https://github.com/arison08/wsp-replication) (Games)
 - **2026-12-01** · [abundant-ai/wsp](https://github.com/abundant-ai/wsp) (Analyses and Critiques)
 - **2026-12-01** · [Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?](https://arxiv.org/abs/2611.38097) (Analyses and Critiques)
-- **2026-11-30** · [WSPNest/wspnest](https://github.com/WSPNest/wspnest) (Benchmarks and Evaluations)
 
 ## 🧭 Milestones
 
@@ -48,7 +48,7 @@
 - [🦾 Robotics and Control](#-robotics-and-control) (20)
   - [Vision-language-action models](#vision-language-action-models) (7)
   - [RL control policies](#rl-control-policies) (12)
-- [🧩 Other Domains](#-other-domains) (51)
+- [🧩 Other Domains](#-other-domains) (52)
   - [Classical NLP models](#classical-nlp-models) (3)
 - [🎮 Games](#-games) (13)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
@@ -599,7 +599,12 @@
 *Classifiers, small decision networks and anything else.*
 
 <details>
-<summary><b>General (48)</b></summary>
+<summary><b>General (49)</b></summary>
+
+- **[Weights2Fix: Training-free maintenance of infrastructure segmentation networks by an LLM agent that edits their weights](https://arxiv.org/abs/2612.05434)**  
+  Aisha Ajmal, Elyas Asadi Shamsabadi, Luming Shen, Daniel Dias-da-Costa · *Preprint* · 2026-12-03 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.05434)] [[Code](https://github.com/aishaajmal-sydney/weights2fix)] ![GitHub stars](https://img.shields.io/github/stars/aishaajmal-sydney/weights2fix?style=social)  
+  An LLM agent edits the weights of infrastructure segmentation networks without gradients, in a sandbox that logs and replays every edit. Across five tasks and eleven datasets, it restored 73% of 131 damaged networks (14% for rule-based repair). It beat an equal-budget random search in 181 of 225 cases but barely improved healthy networks.
 
 - **[Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs](https://arxiv.org/abs/2612.01168)**  
   Janis Zenkner, Christian Bartelt, Markus Herre, Mihail Birsan · *Preprint* · 2026-12-01 · `📝 preprint`  
@@ -874,10 +879,4 @@
 
 - **[arison08/wsp-replication](https://github.com/arison08/wsp-replication)**  
   arison08 · *GitHub* · 2026-11-29 · `💻 code / results`  
-  [[Code](https://github.com/arison08/wsp-replication)] ![GitHub stars](https://img.shields.io/github/stars/arison08/wsp-replication?style=social)  
-  Replicates tool-free weight writing in MinAtar Breakout, with a local harness, a Claude run, fresh runs and a comparison to the published reference. Also studies how a pretrained SSDLite detector computes a box, using fixed-anchor, gate, donor and boundary audits with per-example records.
-
-- **[Writing stochastic policies straight into neural-network weights](https://github.com/sy4411-sudo/weight-space-programming)**  
-  sy4411-sudo · *GitHub* · 2026-11-23 · `💻 code / results`  
-  [[Code](https://github.com/sy4411-sudo/weight-space-programming)] [[Project](https://doi.org/10.5281/zenodo.24452432)] ![GitHub stars](https://img.shields.io/github/stars/sy4411-sudo/weight-space-programming?style=social)  
-  Each run is one tool-free Codex CLI request that writes or edits the weigh
+  [[Code](https://git

@@ -132,7 +132,18 @@ The panel is served from `127.0.0.1` only, needs no extra dependencies, and show
 the measured savings figure (estimated/legacy mass is reported separately), the
 engine + OUMV wire versions, and one card per discovered project with adapter
 readiness, live runtimes, `observe`/`mutate` permissions, reversible wiring, and
-a curated command runner. `--no-open` prints the URL; `--port 0` picks a free port.
+a curated command runner. The drawer's **Repositories** block binds the project to
+one GitHub or GitLab repository (`platforms` in `.tokensafe/review.json`) with a
+live *Test* against the platform API, and a **Next steps** block suggests at most
+three concrete moves from what the panel can actually measure. The
+**What the numbers mean** legend (or `?`) defines every figure — measured vs
+estimated, context tax, headroom, team-cache hit rate, Sextant adoption.
+`--no-open` prints the URL; `--port 0` picks a free port. `--strict-port` (the
+default) exits with code 3 and names the owning pid when the port is taken,
+instead of silently moving to the next one; `--port-fallback` restores probing.
+`--status [--json]` prints the running instance (URL, pid, assets dir) and
+`--stop` shuts it down. Edited assets are re-read on mtime, so a panel restart is
+no longer needed after a CSS/JS tweak.
 
 ```bash
 # Audit your environment: MCP tool overhead, skills tax, risky settings
@@ -166,7 +177,7 @@ tokensafe oumv doctor        # Verify live dev-server & static AST capabilities
 tokensafe activate TS2.eyJlbWFpbCI6...
 ```
 
-The full command reference (48 commands) is in [Reference](#reference).
+The full command reference lives in `tokensafe help` (generated from the registry); [Reference](#reference) shows the task-level map.
 
 ## Why TokenSafe
 
@@ -255,6 +266,9 @@ Compaction is the most expensive event in a long session, and a full re-read aft
 | **Diff-on-change reads** | `smart_read_file(path, diff_since=<mtime\|sha256>)` | A changed file returns only bounded unified-diff hunks (≤5 hunks, ≤40% of the file); a rewrite falls back to a normal read. A session-scoped raw baseline makes the diff possible. |
 | **Post-compaction recovery** | Claude Code `PreCompact` / `PostCompact`; fallback detector on every host with a transcript | Reinjects a small digest: goal, last state, next focus, and up to five ranked pointers to the turns the compaction dropped. Each pointer expands with `tokensafe recall --id <session>:<index>`. |
 | **Transcript recall** | CLI `tokensafe recall '<query>' [--sessions this\|project\|all]`, MCP `session_context(action='recall_transcript')` | BM25F search over prior Claude/Codex/Kimi/ZCode/Cursor/Antigravity transcripts. No index copy; snippets are secret-redacted and output is budget-capped. |
+| **Cross-session handoffs** | Stop / `PreCompact` hooks; MCP `session_context(action='recall_transcript')` to expand a pointer | Writes a bounded, redacted `handoffs.json` per project under `~/.tokensafe/data` (goal, edited files with mtimes, decisions, TODOs), never inside the repo. The next session's brief carries one line, and the guard marks it stale after 7 days or when a tracked file changed. |
+| **First-prompt recall** | Claude Code, ZCode, Kimi, Antigravity user-prompt hooks | One-shot per session: the project's prior transcripts are BM25-ranked against the first prompt and up to two pointers (≤450 chars) are added as context. Disabled when no prior transcript belongs to this workspace; Cursor has no injection channel and skips it. |
+| **Project memory** | MCP `session_context(action='remember'\|'recall'\|'forget')` | Machine-local decisions/notes/preferences with dedupe. Manual entries outrank auto-extracted ones (capped 100 vs 30), entries whose files changed are flagged stale, and the brief shows the newest manual decision. |
 | **Lossless ingress staging** | `TOKENSAFE_INGRESS_THRESHOLD` (default 8000 tokens), MCP `session_context(action='ingress_show')`, CLI `tokensafe ingress show` | A long prompt is stored redacted with a recovery handle; the model gets a TOCP summary plus a section index and reads exact sections on demand. `tokensafe ingress stats` reports the fetch rate. |
 | **Blast-radius hint** | `apply_edits` result | After a successful edit on a warm graph, one advisory line names direct importers and static callers; no crawl, no mandatory follow-up call. |
 | **Out-of-context compute** | `run_helper(action='compute')` | A restricted Python program runs over repository files (AST import/name allowlist, repo path jail, rlimits, 5 s budget) and returns only its JSON result. Inputs never enter the context. |
@@ -263,7 +277,7 @@ Compaction is the most expensive event in a long session, and a full re-read aft
 | **Claude Code plugin** | `/plugin marketplace add <owner>/tokensafe` then `/plugin install tokensafe@tokensafe` | Marketplace manifest, nine lifecycle hooks (including compact events), and an MCP entry. The plugin fails open if the Python engine is absent. |
 | **Host capability matrix** | `tokensafe doctor` | States exactly which host supports hooks, compact events, context injection, statusline, and transcript parsing, so partial coverage is never sold as full. |
 
-Only hosts with a context-injection surface receive hook-injected digests (Claude Code, ZCode, Kimi Code, Antigravity). Cursor, Codex, Claude Desktop, Windsurf, Cline/Roo, and Copilot get the MCP tools, rules, transcript recall, and the fallback compaction detector; their host contracts expose no equivalent injection point today.
+Only hosts with a context-injection surface receive hook-injected digests (Claude Code, ZCode, Kimi Code, Antigravity). Cursor, Codex, Claude Desktop, Windsurf, Cline/Roo, and Copilot get the MCP tools, rules, transcript recall, and the fallback compaction detector; their host contracts expose no equivalent injection point today. Cursor still writes cross-session handoffs on `stop`; it only skips the push-recall line.
 
 ## What happens on the first prompt
 
@@ -515,6 +529,24 @@ TokenSafe labels every savings event as one of:
 
 Totals always display the split (`X metered · Y est.`). When a live metric is missing, the UI shows `—` rather than a placeholder number. USD figures are derived approximations (`tokens × $1.5 / 1M`), not provider invoices. Full contract: **[METRICS.md](METRICS.md)**.
 
+### Command accuracy (`tokensafe transcripts --accuracy`)
+
+`tokensafe transcripts --accuracy [--json] [--session ID] [--path FILE]` scores how an
+agent actually used its tools in a rollout: failed tool results, invalid `apply_edits`
+payloads, repeated identical calls, exit codes masked by `cmd | tail`, raw `grep`/`find`
+searches, `smart_read_file` share of reads, and panel restart loops. `--accuracy` is an
+**outcome** number (a call that failed on bad input); shell-shape flags are reported
+separately as `hygiene` in the metrics payload, because a piped test run is noisy, not
+wrong. `--path` reads one file or directory and errors (exit 2) when it does not exist.
+
+Shell-shape repairs run in PreToolUse: GNU `timeout` on macOS, `pkill -f` patterns that do
+not compile, `runner | tail` pipelines that lose the exit code, and manual
+`python -m unittest`. Hosts that can rewrite a command (Antigravity) get the corrected
+line in place; hosts that can only deny (Claude Code, ZCode, Kimi) receive it in the deny
+reason. `TOKENSAFE_COMMAND_REPAIR=0` disables the rules. Exact-slice repeat reads of an
+unchanged file are answered with an `expand_ref` pointer instead of the bytes;
+`TOKENSAFE_READ_DEDUPE=0` disables that.
+
 ## Pricing and 7-Day Team Trial
 
 TokenSafe follows an open-core model: verify local context savings and guardrails on your own repo first, then roll out team caching, org policies, and per-seat ROI.
@@ -608,47 +640,26 @@ Endpoint: `https://api.tokensafe.dev/mcp`, auth `Authorization: Bearer <TS1./TS2
 </details>
 
 <details>
-<summary><b>Full CLI reference (48 commands)</b></summary>
+<summary><b>Full CLI reference</b></summary>
+
+`tokensafe help` is generated from the command registry (`tokensafe/command_registry.py`),
+so it is always the current list. `tokensafe help <command>` and
+`tokensafe <command> --help` print usage, aliases and examples for one command —
+this README no longer carries a second copy that can drift.
 
 ```text
-tokensafe stats / markdown           Savings analytics (terminal report / .md export)
-tokensafe panel [--port N] [--no-open]  Local GUI: savings, versions, OUMV projects, commands
-tokensafe search <query> [--path <p>] Fast SQLite FTS5 BM25 code search (<1ms)
-tokensafe index [dir] [--clear]       Index repository into SQLite FTS5 trigram database
-tokensafe expand-ref <hash8>          Restore folded tool/command/file result by its 8-char hash
-tokensafe optimize-image <path>       Downscale image >1024px via Pillow or macOS sips
-tokensafe prune-superseded <path>     Prune obsolete intermediate tool reads from transcript
-tokensafe mistakes [list|record|clear] Anti-stuck dead-ends ledger & prompt guard
-tokensafe web <url>                   Fetch web page/docs and print clean compact Markdown
-tokensafe wrap <command>              Run command with compact output folding & ANSI stripping
-tokensafe doctor [--cleanup]          Audit MCP tool overhead, ghost tokens & conflicts
-tokensafe benchmark                   Zero-context-loss benchmark suite (simulated harness)
-tokensafe bench --real                Measured benchmark on real repos (zero-loss gates)
-tokensafe graph / map / skeleton      Architecture graph / API surface / AST skeleton of a file
-tokensafe test "<prompt>"             Preview prompt compaction on custom input
-tokensafe guard "<command>"           Pre-flight safety check for a shell command
-tokensafe guard audit [path]          Recursive source audit for secrets & vulnerabilities
-tokensafe digest [--send]             Compile (and optionally dispatch) the weekly team digest
-tokensafe integrate [--dry-run]       Detect project stack and scaffold OUMV Retrofit config
-tokensafe adapters                    Show catalog of frontend/backend OUMV adapters
-tokensafe oumv doctor                 Audit OUMV runtime connectivity and capabilities
-tokensafe oumv adoption --json        OUMV adoption: call share, followthrough, backed edits
-tokensafe mcp list|disable|enable     Manage configured MCP servers
-tokensafe proxy [port]                Local transparent AI proxy (127.0.0.1:8765/v1)
-tokensafe proxy on/off/status         Daemon + agent wiring with one-command rollback
-tokensafe install / setup [--all]     Configure detected agent environments
-tokensafe update / check-update       Self-update / check for a newer version
-tokensafe activate <KEY>              Activate a Team or Solo license key
-tokensafe login / logout              Authorize or unlink this device via browser
-tokensafe license                     Show active tier and trial state
-tokensafe providers                   List distillation providers and active mode
-tokensafe sync                        Sync local telemetry with the cloud dashboard
-tokensafe prune [--days N]            Compact metrics database (roll old events)
-tokensafe vacuum                      Reclaim SQLite disk space
-tokensafe tests [cmd]                 Run the project's test suite (auto-detect; compact failure report)
-tokensafe reset                       Reset all local token metrics
-tokensafe --version                   Print version and exit
+tokensafe help                 every command, grouped by task
+tokensafe help review          one command in detail
 ```
+
+| Task | Commands |
+|---|---|
+| Savings & health | `stats`, `savings --json`, `status`, `budget`, `usage --session ID` |
+| Context work | `wrap "<cmd>"`, `tests`, `expand-ref <hash>`, `doctor`, `skills`, `prune` |
+| Code intelligence | `search`, `index`, `graph`, `map`, `skeleton`, `guard` |
+| Sextant runtime | `dev`, `inject`, `integrate`, `adapters`, `oumv doctor`, `run-backend` |
+| Review Gatekeeper | `review`, `review status --json`, `review waive`, `review rollout` |
+| Account | `login`, `license`, `activate`, `booster`, `sync`, `update` |
 </details>
 
 ### Proxy mode & agent coverage (v5.5)

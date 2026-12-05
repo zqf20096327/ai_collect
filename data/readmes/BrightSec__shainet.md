@@ -11,9 +11,10 @@ SHAInet (Super Human Artificial Intelligence Network) is a neural network librar
 - Various training algorithms (SGD, Adam, iRprop+, etc.)
 - Streaming data support for large datasets
 - HuggingFace model import via SafeTensors (no Python required)
-- LLM inference: LLaMA, Mistral, Qwen2, Qwen3, Qwen3-MoE, and Qwen3.5
+- LLM inference: LLaMA, Mistral, Qwen2, Qwen3, Qwen3-MoE, Qwen3.5 and Qwen4-35B-A3B
   (Qwen3.5's Gated DeltaNet hybrid stack runs on the GPU; a 27B k-quant GGUF fits
-  a 16 GB card with the trunk placed automatically -- see below)
+  a 16 GB card with the trunk placed automatically; Qwen4's 15 GB of experts run
+  from a per-layer device cache -- see below)
 - Direct GGUF loading (Ollama blobs or `.gguf` files) with weights dequantized
   inside the GEMV/GEMM kernels, and automatic layer placement -- no environment
   variables required. Q4_K/Q6_K plus the i-quants IQ4_XS, IQ3_S and IQ3_XXS run on
@@ -178,6 +179,42 @@ For full fp32 determinism SHAInet sets `CUBLAS_PEDANTIC_MATH` on its cuBLAS
 handles, so TF32 tensor cores are not used for SGEMM and `NVIDIA_TF32_OVERRIDE=0`
 is not required. Set `SHAINET_CUBLAS_TF32=1` to allow TF32 back.
 
+### Qwen4-35B-A3B (GGUF `qwen4exp`)
+
+The same `HFLoader.load` call takes Qwen4-35B-A3B GGUFs, split files included (pass
+the first shard). Verified against llama.cpp on unsloth's `UD-IQ3_S` build: the same
+greedy tokens, and llama.cpp's own chat template reproduced token for token.
+
+```crystal
+net = SHAInet::HFLoader.load("~/models/qwen4/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf")
+```
+
+Everything except the routed experts goes to the GPU, about 2 GB. The experts
+(14.8 GB at IQ3_S) do not fit next to it on a 16 GB card. Instead, each layer gets
+a device cache over the mmap holding the same share of the free VRAM, about 190 of
+its 256 experts. A miss copies one expert (1-2 MB) and replaces the least recently
+used one. After warm-up about 95% of decode lookups hit. Prefill misses are staged
+for that one product rather than entering the cache, so a long prompt does not evict
+what decode needs. For up to 8 tokens, the routed experts run as one GEMV launch per
+projection over every (token, expert) pair rather than three launches per expert.
+
+The file's MTP block drafts one token per step for speculative decoding, the agent's
+and server's default for this model (`SHAINET_SPEC_K` overrides; later drafts are
+kept far less often). Measured on an RTX 4090 Laptop at a 16K context over 256 tokens
+of a chat answer: 52 tok/s without MTP and 63 tok/s with it, 85% of drafts kept. A
+1500-token prefill takes about 6.5 s.
+
+The attention layers use QSA: past 2051 tokens, each token attends only to the
+top 512 blocks of 4 keys chosen by the indexer, plus its own unfinished block.
+Shorter contexts are dense, which is exact. The agent and the OpenAI server switch
+to Qwen4's chat template on their own. That template states the reasoning effort,
+uses a `tool` role, and its `<think>`/`<tool_call>` are control tokens.
+
+Settings: `SHAINET_MAX_CONTEXT` (default 32768) sizes the KV reserve.
+`SHAINET_QWEN4_RESERVE_MB` and `SHAINET_QWEN4_EXPERT_CACHE_MB` override how VRAM is
+split between the reserve and the experts. `SHAINET_PREFILL_CHUNK` sets the prefill
+slice (default 1024). The vision tower is not loaded.
+
 ### Load a HuggingFace Model (SafeTensors)
 
 Load models directly from HuggingFace SafeTensors — no Python, no PyTorch, just
@@ -319,6 +356,64 @@ together take about 11.5 GB of VRAM in fp32.
 
 `SHAINET_TTS_BITS=8` loads the speech models' weights as Q8 (about a quarter of
 the fp32 VRAM).
+
+### Text to speech with vocal events (Breeze TTS 2)
+
+[Breeze TTS 2](https://huggingface.co/BreezeBlue/Breeze-TTS-2) loads the same
+way and adds inline vocal events: `(sigh)`, `(laugh)`, `(cough)` and
+`(clears throat)` in English text (`[叹气]`, `[笑]` in Chinese). It speaks
+English and Chinese. One model covers four uses:
+
+| Use | Input |
+|---|---|
+| Default voice | text only |
+| Voice design | an instruction describing the voice |
+| Voice clone | a reference clip's codes and its exact transcript |
+| Voice direction | a clone plus an instruction steering tone and pace |
+
+Its weights and the audio it generates are licensed for research and
+non-commercial use only (BreezeBlue Research and Non-Commercial License).
+
+```crystal
+breeze = SHAInet::BreezeTTS.load("~/models/Breeze-TTS-2")
+wav = breeze.synthesize("(sigh) Turn back, traveler. (cough) Nothing waits in those hills.",
+  "An old man in his eighties, with a deep, raspy, gravelly voice.", cfg_scale: 4.0)
+SHAInet::WAV.write("hermit.wav", wav, breeze.sample_rate)
+
+# Clone that clip and direct it.
+codes = breeze.speech_encoder.encode(wav)
+wav = breeze.synthesize("(clears throat) Listen to me. You will die out there.",
+  "Angry and urgent.", "Turn back, traveler. Nothing waits in those hills.", codes, cfg_scale: 4.0)
+```
+
+An instruction is applied by classifier-free guidance: a second pass over the
+prompt without it, mixed as `uncond + cfg_scale * (cond - uncond)`. Breeze
+recommends `cfg_scale` 4; at 1 the instruction is only a hint. Checked against the
+reference implementation in fp32: the tokenizer, text encoder and prompt match,
+and teacher-forced the port picks the same code at 99.6-99.9% of positions (plain,
+designed with guidance, and cloned). It needs about 7 GB of VRAM in fp32 and runs
+at 10-11 frames/s on a laptop RTX 4090, or 4-5 with guidance (12.5 is real
+time).
+
+On the server it routes like the Qwen models (it lists as kind `breeze`): no
+`voice` uses its default voice, `instructions` designs one, and a saved voice
+clones it. Voices saved by a Qwen Base model work too, since both keep the
+clip's codes and transcript. Without a Qwen designer, `POST /v1/audio/voices`
+with a `description` designs the voice with Breeze itself:
+
+```sh
+./openai_server ~/models/Breeze-TTS-2 8080
+curl localhost:8080/v1/audio/voices -d '{"name":"warlord","seed":9,
+  "description":"A middle-aged warlord with a booming, harsh, commanding voice",
+  "text":"You dare come to my camp empty handed?"}'
+curl localhost:8080/v1/audio/speech -o line.wav \
+  -d '{"input":"(laugh) The desert takes the weak. It will not take me.","voice":"warlord"}'
+curl localhost:8080/v1/audio/speech -o whisper.wav \
+  -d '{"input":"We ride at dawn.","voice":"warlord","instructions":"Quietly, almost whispering."}'
+```
+
+Requests also take `seed` (a repeatable take) and `cfg_scale` (default 4 with an
+instruction, else 1).
 
 ### Iris Classification
 

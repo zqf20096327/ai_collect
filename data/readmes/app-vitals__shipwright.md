@@ -1,4 +1,4 @@
-# Shipwright Harness -- autonomous delivery agent for Claude Code
+# Shipwright Harness -- autonomous software factory for Claude Code
 
 By [App Vitals](https://app-vitals.com) · [shipwrightharness.com](https://shipwrightharness.com) · not affiliated with other projects named "Shipwright".
 
@@ -7,7 +7,7 @@ By [App Vitals](https://app-vitals.com) · [shipwrightharness.com](https://shipw
 [![built on Claude Code](https://img.shields.io/badge/built%20on-Claude%20Code-34C77B)](https://www.anthropic.com/claude-code)
 [![live proof dashboard](https://img.shields.io/badge/proof-live%20dashboard-34C77B)](https://proof.shipwrightharness.com/public/dashboard)
 
-**The open-source autonomous delivery agent for Claude Code.** A deployable cloud agent and the autonomous coding system that powers it — built on the Shipwright plugin, running on your own codebase.
+**The open-source autonomous software factory for Claude Code.** A deployable cloud agent and the autonomous coding system that powers it — built on the Shipwright plugin, running on your own codebase.
 
 <p align="center">
   <img src="assets/demo.gif" alt="Shipwright Harness in a Claude Code terminal: install the plugin, then plan → build → review one task." width="900" />
@@ -32,11 +32,11 @@ Set up Shipwright Harness on this machine with Docker, then walk me through it.
 2. Start Shipwright. If a container named shipwright-local already exists,
    run "docker start shipwright-local" instead.
      docker run -d --name shipwright-local --platform linux/amd64 \
-       -v shipwright-local-data:/data \
+       --pull always -v shipwright-local-data:/data \
        -p 127.0.0.1:3001:3001 -p 127.0.0.1:3460:3460 \
        -p 127.0.0.1:3002:3002 -p 127.0.0.1:3003:3003 \
        ghcr.io/app-vitals/shipwright-local:latest
-   The first run downloads about 1.3 GB, so tell me it can take a few minutes.
+   The first run downloads about 1.3 GB, so tell me it can take 5 to 10 minutes.
    If a port is already in use, tell me which one and stop.
 
 3. Wait until http://localhost:3001/health/ready answers. Allow 3 minutes.
@@ -63,6 +63,17 @@ Set up Shipwright Harness on this machine with Docker, then walk me through it.
 You get PostgreSQL, the admin console, the metrics dashboard, the task store, the chat service and the agent runtime in a single container. Create an agent in the console, give it a Claude credential, and chat with it.
 
 > **Local trial only.** Sign-in is off, so the ports are published on `127.0.0.1` only. Never expose them to a network. No Claude Code? Run the `docker run` command yourself and open <http://localhost:3001/admin/dev-login>. Details: [`docs/local-image.md`](./docs/local-image.md).
+
+### Which path is for me?
+
+| I want to… | Use | Needs |
+|---|---|---|
+| **See Shipwright running** — the admin console, an agent to chat with, the dashboard | [Try it in one prompt](#try-it-in-one-prompt) (above) | Docker |
+| **Use it in my own Claude Code**, on my own repo, and get a reviewed pull request | [Install the plugin](#install-the-plugin), then the [Quickstart](#quickstart) | Claude Code, Docker, gh, git, Bun |
+| **Run it for a team** as an always-on agent | [Deploy to Kubernetes](#deploy-to-kubernetes) | A Kubernetes cluster, Helm |
+| **Work on Shipwright itself** | The [full dev stack](#optional-metrics-dashboard-and-full-dev-stack) | A clone, Bun, go-task, tmux, PostgreSQL |
+
+New here? Start with the first row. It takes one paste and nothing to configure.
 
 **Coming from _How to Build Your Own Software Factory_?** This is the factory the lessons are built on:
 
@@ -101,9 +112,9 @@ Shipwright turns a feature idea into shipped, reviewed code through a sequence o
 - **Review** the PR with policy-controlled, inline feedback.
 - **Ship** the merged change.
 
-## Install
+## Install the plugin
 
-Run these one at a time inside Claude Code (pasting both together fails silently):
+The plugin is how you use Shipwright inside your own Claude Code session. Run these one at a time inside Claude Code (pasting both together fails silently):
 
 ```text
 /plugin marketplace add app-vitals/shipwright
@@ -118,7 +129,9 @@ Requires [Claude Code](https://www.anthropic.com/claude-code). Point it at your 
 ⭐ **If the approach makes sense to you, star the repo** — it's how we gauge whether to keep
 investing in the open-source track.
 
-**Deploying the services to Kubernetes?** The `shipwright` Helm chart is published to a Helm repo on each chart version bump:
+## Deploy to Kubernetes
+
+For running Shipwright as an always-on agent for a team. The `shipwright` Helm chart is published to a Helm repo on each chart version bump:
 
 ```bash
 helm repo add shipwright https://app-vitals.github.io/shipwright
@@ -127,7 +140,7 @@ helm install my-release shipwright/shipwright --namespace shipwright --create-na
 
 See [`docs/deploy-kubernetes.md`](./docs/deploy-kubernetes.md) for the Kubernetes deployment guide and [`docs/deploy-kubernetes-providers.md`](./docs/deploy-kubernetes-providers.md) for end-to-end per-provider walkthroughs (GKE / EKS / Traefik / cloud-native), and [`docs/helm-repo.md`](./docs/helm-repo.md) for the published-repo flow and how publishing is triggered.
 
-**No Kubernetes cluster?** You do not need one to try Shipwright: use the [one-prompt Docker trial](#try-it-in-one-prompt) above. The Minikube path (`task minikube:*`) is **deprecated** in its favor and will be removed in a later release.
+**No Kubernetes cluster?** You do not need one to try Shipwright: use the [one-prompt Docker trial](#try-it-in-one-prompt) above.
 
 ## Get Shipwright in your Slack
 
@@ -138,7 +151,7 @@ The Shipwright agent runs as a Slack app — DMs, `@mentions`, and cron notifica
 
 ## Quickstart
 
-From nothing to a **reviewed pull request on your own repo**. Prerequisites: [Claude Code](https://www.anthropic.com/claude-code), [Docker](https://docs.docker.com/get-docker/), [gh](https://cli.github.com) (authenticated), [git](https://git-scm.com/downloads), and [Bun](https://bun.sh) (runs the `/shipwright:review` helper scripts).
+The plugin path, end to end: from nothing to a **reviewed pull request on your own repo**. (To just see the stack running first, use the [one-prompt trial](#try-it-in-one-prompt).) Prerequisites: [Claude Code](https://www.anthropic.com/claude-code), [Docker](https://docs.docker.com/get-docker/), [gh](https://cli.github.com) (authenticated), [git](https://git-scm.com/downloads), and [Bun](https://bun.sh) (runs the `/shipwright:review` helper scripts).
 
 1. **Start the local task store** (in your terminal), then run the `source` line it prints in the shell you will launch Claude Code from:
 
@@ -180,6 +193,8 @@ From nothing to a **reviewed pull request on your own repo**. Prerequisites: [Cl
 That is a planned, built, and reviewed PR. The full walkthrough, timings, and what CI does not cover are in [`docs/quickstart.md`](./docs/quickstart.md).
 
 ### Optional: metrics dashboard and full dev stack
+
+Both of these run Shipwright **from a clone of this repository** and are meant for contributors. To try the full stack without a clone, use the [one-prompt trial](#try-it-in-one-prompt).
 
 Want to see the **metrics dashboard** locally? It runs **offline by default** (fixtures-backed, no accounts, no database): `./scripts/quickstart.sh` from a clone, then open `http://localhost:3460/dashboard`. Needs [Bun](https://bun.sh) and [go-task](https://taskfile.dev/installation/).
 

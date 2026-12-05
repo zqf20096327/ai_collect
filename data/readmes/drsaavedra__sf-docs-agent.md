@@ -2,7 +2,7 @@
 
 **Read the docs, keep your context.** A Claude Code agent that reads the official Salesforce docs for you and returns just the lines that answer, each with its official URL.
 
-[![npm](https://img.shields.io/npm/v/sf-docs-agent)](https://www.npmjs.com/package/sf-docs-agent)
+[![release](https://img.shields.io/github/v/release/drsaavedra/sf-docs-agent)](https://github.com/drsaavedra/sf-docs-agent/releases)
 
 **The model picks the lines, a script copies them** word for word from the official page · **No third-party API**: pages come straight from Salesforce's sites to your machine · **83% fewer tokens** added to your session than Salesforce's own docs skill
 
@@ -25,17 +25,18 @@ I built this because every docs lookup was dumping whole pages into my Claude Co
 Needs Node 22+ and Claude Code.
 
 ```
-npx sf-docs-agent
+npx github:drsaavedra/sf-docs-agent
 ```
 
 Then start a new Claude Code session. The agent is listed as `sf-docs`. Add `--project` to install it for the current project only. Claude Code then runs the agent's hook only in a folder you trust: in one you have not trusted, for example under `claude -p`, the agent runs without it.
 
 <details>
-<summary>Headless browser, Linux, update, remove, cache</summary>
+<summary>Headless browser, Linux, company network, update, remove, cache</summary>
 
 - **Headless browser:** some sites have no `.md` copy of their pages, so the agent opens them in a headless browser. The installer asks before it downloads Chromium (about 200 MB). Pass `--yes` to skip the question.
 - **Linux:** also run `node "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/sf-docs/node_modules/playwright-core/cli.js" install-deps chromium` once.
-- **Update:** `npx sf-docs-agent@latest`
+- **Company network:** pages with a `.md` copy load through Node `fetch`, which ignores your system proxy and certificate store (the headless browser uses both). Behind a proxy, set `NODE_USE_ENV_PROXY=1` beside your `HTTPS_PROXY` (Node 22.21+ or 24+). If your network re-signs HTTPS with a company certificate, set `NODE_EXTRA_CA_CERTS` to that certificate's PEM file. Set both in your Claude Code `settings.json`, as for the cache.
+- **Update:** run the same command again. It installs the latest `main`; add `#v0.3.0` to the end to pin a release.
 - **Remove:** delete `~/.claude/agents/sf-docs.md` (or `.claude/agents/sf-docs.md` in the project), then `~/.claude/sf-docs/` once no project uses it. Chromium stays in Playwright's cache (`~/Library/Caches/ms-playwright` on macOS, `~/.cache/ms-playwright` on Linux); delete that too if nothing else uses Playwright.
 - **Cache:** pages stay cached for 24 hours. Set `SF_DOCS_CACHE_HOURS` in your Claude Code `settings.json` to change it (`0` fetches every time).
 
@@ -69,10 +70,30 @@ It covers developer.salesforce.com, architect.salesforce.com, help.salesforce.co
 ## How it works
 
 1. **Finds the page.** It searches the site's `llms.txt` index or sitemaps, or starts from the link you give it.
-2. **Reads the cleanest copy.** Where Salesforce publishes a `.md` copy of a page (the new developer docs, architect, SLDS 2), it reads that. Help, admin and some older guides have none, so it renders them in a headless browser. No fake user agent, no stealth plugin.
+2. **Reads the cleanest copy.** Where Salesforce publishes a `.md` copy of a page (the new developer docs, architect, SLDS 2), it reads that. Those copies, the indexes and the sitemaps load with plain Node `fetch`, no browser. Help, admin and some older guides have none, so it renders them in a headless browser, which starts only when a page needs it. No fake user agent, no stealth plugin.
 3. **Picks lines, not prose.** The model reads the cached page in the agent's own context and picks line numbers. A script copies those lines, each with its official URL.
 4. **Names what it missed.** A page it did not read, or a link it did not follow, comes back as a gap.
 5. **Reads each page once a day.** Pages are cached on your machine for 24 hours, by URL, and every session and project shares the cache. Ask again in another session and the page comes from disk: no network call, no browser. That makes rendered Help pages faster the second time ([runs](https://github.com/drsaavedra/sf-docs-agent/blob/main/docs/benchmarks.md#a-second-session-on-a-warm-cache)).
+
+### How sf-docs-agent reads each site
+
+Where a site publishes a `.md` copy of its pages, the agent reads that with no browser. Not every Salesforce docs site does yet.
+
+| Site | Reads | Finds pages in |
+|---|---|---|
+| developer.salesforce.com, new docs | **`.md`, no browser** | `llms.txt` and `llms-<product>.txt` |
+| developer.salesforce.com, atlas guides that moved (Apex, Metadata API and more) | **`.md`, no browser** | `llms-<product>.txt` |
+| developer.salesforce.com, Connect REST API atlas guide | **Headless browser** | `llms-<product>.txt` |
+| developer.salesforce.com, API reference (`?meta=`) | **Headless browser** | `llms-<product>.txt` |
+| developer.salesforce.com, OpenAPI reference (`/references/`) | **Headless browser** | `llms-<product>.txt` |
+| developer.salesforce.com, component reference | **`.md`**, plus a **headless browser** for the Specification tab | `llms-<product>.txt` |
+| architect.salesforce.com | **`.md`, no browser** | `llms.txt` |
+| help.salesforce.com | **Headless browser** | sitemaps, and links from other docs |
+| admin.salesforce.com | **Headless browser** | sitemaps |
+| lightningdesignsystem.com (SLDS 2) | **`.md`, no browser** | the home page's links |
+| v1.lightningdesignsystem.com (SLDS 1) | **Headless browser** | the home page's links |
+
+`llms.txt` lists one index per product, such as `llms-platform-apex.txt` for Apex, under `developer.salesforce.com/docs/`.
 
 To check a line, replace `<cache path>` (the agent's Sources name it) and `<quote>` below. Apostrophes are safe, and the cache saves curly quotes as straight ones, so a quote you retype still matches. Keep one quote on one line with no blank line around it, since grep counts a blank line as matching every line. Any count above 0 means the line is on the page.
 
@@ -82,7 +103,7 @@ grep -c -F -f - <cache path> <<'EOF'
 EOF
 ```
 
-Every site, and how it reads each one: [docs/how-it-works.md](https://github.com/drsaavedra/sf-docs-agent/blob/main/docs/how-it-works.md)
+Why an agent and not a skill, and how the hook checks quotes: [docs/how-it-works.md](https://github.com/drsaavedra/sf-docs-agent/blob/main/docs/how-it-works.md)
 
 ## How it compares
 
@@ -102,11 +123,11 @@ Every number, per question, with the dates and method: [docs/benchmarks.md](http
 - No Help search, because Help's `robots.txt` disallows it.
 - From a page it found, it follows at most two more links in a row, and only toward a missing part of the answer. Anything further comes back as a gap.
 - When a search term lands in a list or table, the script prints the whole list, one a page, up to 60 lines; a longer one it names by its line range. It cannot see a list on a rendered page, which has no list markers, and there the agent can still stop a row early. The quotes it gives are still right.
-- If a site blocks headless browsers, it stops and tells you. It does not try to get around the block.
+- If a site blocks the headless browser, or answers 403 to a `.md` page asked for directly, it stops and tells you. It does not try to get around the block. (A page asked as `.html` whose `.md` copy fails is read in the browser instead, as for any page with no copy.)
 - The agent has Bash and Read. A hook limits Bash to the agent's script and to `grep` on files in its install folder. It limits Read to that folder, and it checks each quote in the agent's report against the cached page, when the agent hands its report back with Claude Code's hand-back tool. The hook stops all other commands. It checks the text of each command before the command runs, so it is not an operating system sandbox.
 - No telemetry. Only the docs pages it fetches leave your machine.
 
-How it reads each site, and the full list: [docs/how-it-works.md](https://github.com/drsaavedra/sf-docs-agent/blob/main/docs/how-it-works.md)
+How it reads each site: [the table above](#how-sf-docs-agent-reads-each-site). More detail: [docs/how-it-works.md](https://github.com/drsaavedra/sf-docs-agent/blob/main/docs/how-it-works.md)
 
 ## Develop
 
@@ -118,11 +139,11 @@ sed 's|${CLAUDE_CONFIG_DIR:-$HOME/.claude}/sf-docs|'"$PWD"'|g' agents/sf-docs.md
 npm test
 ```
 
-On Linux, add `--with-deps` to the Chromium line. `agents/sf-docs.md` names its script and cache as `"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/sf-docs"`, the folder that `npx sf-docs-agent` installs. The shell expands that path when the agent runs. The `sed` line writes your copy with your clone's path. Run it again after you edit the agent.
+On Linux, add `--with-deps` to the Chromium line. `agents/sf-docs.md` names its script and cache as `"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/sf-docs"`, the folder that the installer writes. The shell expands that path when the agent runs. The `sed` line writes your copy with your clone's path. Run it again after you edit the agent.
 
 **Eval:** `node evals/run.mjs --cold` asks your installed agent the 20 regression questions in [evals/questions.json](evals/questions.json) and grades each report. The agent's guard checks every quote against the cached page, and a model with no tools judges the answer against the key. It takes about 5 minutes and $1.30 on Sonnet, and runs on your own Claude Code login, so it is on demand rather than in CI. Run it from a folder that config has trusted, since the agent's hook does not fire in an untrusted one, and on a plan with auto mode, which the agent's calls run under. `--only 5,10` runs a few questions, `--judge` picks the grading model, and `--config` points at another Claude config dir: use a clean one for numbers you will compare, since your own rules and plugins load otherwise. It needs macOS or Linux, and exits 1 if any question is not right. An outage or a stale key counts as could not run, not as a wrong answer. `--cold` empties the agent's page cache first. Reports land in `evals/results/`.
 
-**Release:** open a PR that only bumps the version (`npm version patch --no-git-tag-version`, which changes `package.json` and `package-lock.json`). Merging it runs [`release.yml`](.github/workflows/release.yml): the tests, an install of the packed tarball, `npm publish` through npm trusted publishing (no token), a check that npm holds the tarball that was tested, then the `v<version>` tag and GitHub Release.
+**Release:** open a PR from a branch named `release-<version>` that only bumps the version (`npm version patch --no-git-tag-version`, which changes `package.json` and `package-lock.json`; the README may change too). Once its tests pass, [`release-merge.yml`](.github/workflows/release-merge.yml) squash-merges it, tags the merge commit `v<version>` and creates its GitHub Release. Merging a version bump by hand runs [`release.yml`](.github/workflows/release.yml), which does the same tag and release. Nothing is published to npm: the installer runs from this repo.
 
 ## License
 

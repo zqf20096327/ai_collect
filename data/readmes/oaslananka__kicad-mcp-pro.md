@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/icon.svg" alt="KiCad MCP Pro logo" width="64" height="64" />
+
 <h1>KiCad MCP Pro</h1>
 
 <p>
@@ -86,11 +88,17 @@ separate until the qualification work in #730 is complete.
 | PyPI package | [`kicad-mcp-pro`](https://pypi.org/project/kicad-mcp-pro/) |
 | npm wrapper | [`kicad-mcp-pro`](https://www.npmjs.com/package/kicad-mcp-pro) |
 | MCP Registry name | `io.github.oaslananka/kicad-mcp-pro` |
-| Version | `4.26.1` | <!-- x-release-please-version -->
+| Version | `4.26.2` | <!-- x-release-please-version -->
 | OSS maturity report | [`docs/repo-maturity-report.md`](docs/repo-maturity-report.md) |
 | OpenSSF evidence | [`docs/openssf-evidence.md`](docs/openssf-evidence.md) |
 
 ## Quick Start
+
+| Where does your AI run? | Recommended path | Account required? |
+| --- | --- | --- |
+| **Local IDE / CLI** (Cursor, Claude Desktop, VS Code, Claude Code, Codex, Gemini CLI) | `uv tool install kicad-mcp-pro && kicad-mcp-pro quickstart` (or `kicad-mcp-pro setup`) | No |
+| **Local Browser Dashboard / HTTP** | `uvx kicad-mcp-pro dashboard --host 127.0.0.1 --port 3334 --open` | No |
+| **Web / Mobile AI** (ChatGPT, Claude.ai) | Optional Cloud Connector (`install-cloud.ps1` / `install-cloud.sh`) | Yes (Cloud) |
 
 ### Local HTTP and browser dashboard
 

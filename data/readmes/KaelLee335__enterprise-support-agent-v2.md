@@ -161,6 +161,12 @@ RAG 评估报告、答复样例和 Bad Case 记录见 [`评估记录`](docs/eval
 
 系统结构见 [`架构图`](ARCHITECTURE.md)，接口约定见 [`API 参考`](docs/api_reference_v2_1.md)，完整运行步骤见 [`演示指南`](docs/demo_runbook.md)。代码学习材料和故障记录分别见 [`学习目录`](docs/learning/README.md) 与 [`故障案例`](docs/troubleshooting/fault_cases.md)。
 
+`POST /chat` 除了 `answer` 还会返回两个可核对的判定结构：`aftersale_assessment`（签收天数来源、7 天与 15 天窗口、是否需凭证与人工审核）和 `safety`（是否需要澄清及缺失事实、是否越权、是否真的披露了个人信息）。两者均由纯函数计算，字段语义与 `null ≠ false` 的约定见 [`API 参考`](docs/api_reference_v2_1.md#chat-响应里的可核对判定)。
+
+票据运营指标在 `GET /tickets/metrics`：状态分布、未结时长、首响时长，范围与工单队列完全一致。未回复的工单只计数、不混进首响均值，`null` 表示该组没有样本，口径见 [`API 参考`](docs/api_reference_v2_1.md#ticketsmetrics-的口径p22)。工作台「售后工单」页顶部四张卡片读的就是这个接口。
+
+票据消息里的 `run_id` 由 `GET /tickets/{ticket_id}/runs` 解析：`linked` / `foreign_run` / `missing_run` / `unlinked` 四态，加上 `checked` / `resolvable` / `openable` 三个独立布尔。**`checked=false` 表示没有编号可核对，不等于核对通过**——导入的语料票据就是这种情形，只看 `resolvable` 会读成「已通过」。判定口径见 [`API 参考`](docs/api_reference_v2_1.md#ticketsticket_idruns-的判定p23)。
+
 ## Docker Compose
 
 适用于安装了 Docker Engine 或 Docker Desktop，并带有 Docker Compose 插件的 Linux、macOS 和 Windows 环境。首次运行前，在仓库根目录准备后端 `.env` 和宿主机数据目录。

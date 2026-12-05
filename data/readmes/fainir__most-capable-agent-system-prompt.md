@@ -41,15 +41,17 @@ For a bilingual cutover, verify the localized pages and old-host redirects befor
 
 For AI crawler access, save the public HTML and robots.txt, then verify any crawler visits in your CDN or server logs. [Follow the AI crawler access checklist](https://betterloopai.com/docs/ai-crawler-access?utm_source=github&utm_medium=readme&utm_campaign=mcasp-crawler-guide).
 
-**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the ready-to-copy test page in your Free project. [Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the [pageview-only example for Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). For several client sites, Betterloop Pro gives you daily insight runs across up to five projects for $19 a month plus applicable tax. [See Pro pricing and how to start](https://betterloopai.com/pricing/from-readme).
+**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the ready-to-copy test page in your Free project. [Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle) and [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent). For several client sites, Betterloop Pro gives you daily insight runs across up to five projects for $19 a month plus applicable tax. [See Pro pricing and how to start](https://betterloopai.com/pricing/from-readme).
 
-**Verify a conversion after a retry.** [Run the inquiry and booking exercise](examples/betterloop-inquiry-bookings.md) to check that a confirmation counts once and that an analytics opt-out still preserves the inquiry in your app.
+**Verify a conversion.** [Check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
 
-**Check that a note edit survives reload.** Open [Plainer’s sample launch workspace](https://plainer.app/demo/from-agent-guide) and choose **Daylight · launch notes**. Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account.
+**Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
 
-**Draft a project update in Plainer.** Open a project note, choose **Ask AI**, and enter “Draft a short project update from this note. Include decisions, blockers and next actions.” Check the result against your note. I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) includes a personal AI allowance. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
+**Draft a project update in Plainer.** Open [Daylight · launch notes](https://plainer.app/demo/from-agent-guide). If the Assistant is closed, choose **Ask AI**. Enter “Draft a short pilot update. Include the release gate, what could pause invitations, and the next handoff.” Choose **Create account** in the Assistant to carry the prompt and note into a free account. When the prompt appears in the Assistant’s message box, send it using Free’s shared AI allowance. Check that the update says five of six pilot users must save and reopen a note without help.
+
+I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) adds a personal AI allowance. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
 
 For AI and ML news, [read MyFeed's public topic feed](https://myfeed.space/ai?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed) or [add it to your RSS reader](https://myfeed.space/ai/rss.xml?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed).
 
@@ -96,6 +98,8 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
 
+[Read a project handoff through Docker MCP Toolkit](examples/plainer-docker-handoff.md). Add Plainer to a profile from the MCP Registry, grant read access, and verify a release decision against the source note.
+
 [Trace a human approval before the agent continues](https://www.humanindaloopai.com/self-host/from-agent-guide). In this simulated Human in da Loop example, an agent waits for a decision on a refund outside the 30-day window. Check that the reviewer’s store-credit choice and the `answered` status reach the agent. The guide opens before sign-in and links to the installer for a local run.
 
 **Try a screen-reading task on Android.** Handy AI uses Claude and needs Android 11 or later and Accessibility permission. [Install Handy AI from Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone&utm_source=github&utm_campaign=mcasp_handy_screen_read), then [follow the setup guide](https://gethandyai.app/#install). Open a screen with text you know and are comfortable sharing. Say or type “Read the text on this screen,” then check that Handy AI reads a line that is actually there.
@@ -122,7 +126,7 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 To test a file upload, open [pocket-test.csv](examples/pocket-test.csv). On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. In a signed-out browser, open [the KeepFinding guest importer](https://keepfind.ing/pocket?utm_source=github&utm_medium=readme&utm_campaign=mcasp-pocket-preview).
 
-Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. To check that a saved date survives a complete import, try the [Pocket and Raindrop date exercise](examples/keepfinding-import-dates.md).
+Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md) or [preview a browser export with repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks).
 
 ## How to use it
 
@@ -2583,27 +2587,3 @@ From those signals, generate:
 EXTERNAL INTELLIGENCE LOOP
 
 The system should also keep learning from the outside world, not only from its own failures.
-
-Build a recurring external intelligence loop that monitors:
-- major open-source architecture-bearing agent and AI repos
-- GitHub releases and changelogs
-- model provider blogs and API updates
-- protocol and tooling ecosystems like MCP and agent-to-agent standards
-- benchmark updates
-- relevant research papers
-- security advisories for dependencies and tools
-
-Prioritize open-source sources first. Treat product marketing as weak evidence unless it leads to a concrete architectural insight worth testing.
-Only ingest a repo or project into the learning loop if it clearly demonstrates one or more of:
-- durable execution
-- explicit workflow or state-machine control
-- checkpointing and resumability
-- typed tool or data contracts
-- memory or retrieval architecture
-- model routing or inference infrastructure
-- sandboxed execution
-- validation and eval loops
-- human approvals and control-plane visibility
-- traceability, observability, or portable protocol design
-
-De-prioritiz

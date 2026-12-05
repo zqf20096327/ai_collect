@@ -58,9 +58,11 @@ distro test VM, installed from the ISO.
 
 ## Choosing the agent
 
-tmux is the orchestration layer, so the orchestrator and its agents can be any terminal agent.
-`send-keys`, `capture-pane` and the window layout work the same for all of them. What differs
-per agent (installer, sign-in, launch, resume, how its state is read) is in
+The orchestrator stays agent neutral. mAGI does not package ash or any other agent; it drives
+whichever terminal agent you choose in PILOT SETUP. tmux is the orchestration layer, so the
+orchestrator and its agents can be any terminal agent. `send-keys`, `capture-pane` and the window
+layout work the same for all of them. What differs per agent (installer, sign-in, launch, resume,
+how its state is read) is in
 [`agent/lib/magi_agents.py`](agent/lib/magi_agents.py).
 
 | Agent | Installed by | Resume after reboot | State read from |
@@ -115,8 +117,10 @@ the command that started them, everything else as a shell in the same folder.
   parked, and every agent window the idle reaper closed (with the command that resumes it; the
   last screen goes to a `YYYY-MM-DD.threads.md` file next to the note). Tick one and it is closed
   in the ledger too. Every 3 hours (00:30, 03:30, ...) the orchestrator is reminded of the ones
-  still open from the last 30 days and asks you about each. `orch-thread add "..."`, `scan` and
-  `count` work from any terminal;
+  still open from the last 30 days and asks you about each. New threads are dated, not timed,
+  because carry-over threads outlive the daily note they were raised in; the ledger and scanner
+  accept both old time stamps and new dates. `orch-thread add "..."`, `scan` and `count` work
+  from any terminal;
 - what you asked for out loud: every 3 hours the voice digest turns what the listener heard into
   action items under `## From voice (14:00–17:00)`, using your agent non-interactively (without
   one, the raw lines go under `# Notes`);
@@ -139,8 +143,9 @@ there; nothing polls from the agent's side. `orch-bus.service` types whatever pi
 orchestrator as one `[event bus] …` line, and only when the orchestrator is idle and its input
 box is empty, so nothing interrupts a turn or a half-typed message. With `BUS_DELIVERY=off` in
 `~/.config/magi/agent.conf` events are only logged, and the orchestrator reads them with
-`orch-bus unread`. The tmux window `bus` follows the log. Worker `[magi]` messages are logged
-there too.
+`orch-bus unread`. The `bus` tmux window is part of `orch up` and the saved tmux layout, running
+`orch-bus live` like `magi-status`; it follows the log. Worker `[magi]` messages are logged there
+too.
 
 **Ledger and health checks.** `orch` keeps a SQLite ledger (`~/notes/orchestrator/orch.db`) of
 the agents the orchestrator started, open threads, standing watchers, your decisions and what

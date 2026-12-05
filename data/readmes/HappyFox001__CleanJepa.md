@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="#world-models-first-exam">First exam</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#methods">Methods</a> ·
   <a href="#use-it-as-a-library">Library</a> ·
@@ -28,63 +29,47 @@
 A JEPA learns by predicting the representation of what it cannot see, instead of reconstructing
 pixels. JEPA world models go one step further: they predict the next latent state from an action,
 then plan by searching for actions whose predicted future matches a goal image.
+CleanJepa builds both:
 
-CleanJepa implements this family in plain PyTorch, in the spirit of
-[nanoGPT](https://github.com/karpathy/nanoGPT) and [CleanRL](https://github.com/vwxyzjn/cleanrl).
-The library is about 2,000 lines with `torch` as its only dependency, and every training script is
-a single file you can read top to bottom.
+- **Plain PyTorch.** Only `torch`. No trainer classes, no config system, no custom runtime.
+- **One file per recipe.** The whole training loop in view, from data to `optimizer.step()`.
+- **Reusable blocks.** Encoders, predictors, regularizers, planners, and evaluation, each usable on
+  its own, with documented tensor shapes.
+- **Fast.** SDPA flash attention, `torch.compile`, mixed precision, fused AdamW, and multi-GPU with
+  `torchrun`.
 
-- **Plain PyTorch.** No trainer classes, config systems, or custom runtimes between you and the
-  math.
-- **Reusable blocks.** Encoders, predictors, anti-collapse regularizers, planners, and evaluation
-  tools import on their own, with tensor shapes documented on every public function.
-- **One file per recipe.** Each recipe keeps its training loop in view, from data to
-  `loss.backward()` and `optimizer.step()`.
-- **Fast without magic.** Flash attention through SDPA, `torch.compile`, mixed precision, fused
-  AdamW, and multi-GPU training with `torchrun`.
+## World model's first exam
+
+📝 Blog post: [The First Exam For World Models](https://happyfox.dev/blog/the-first-exam-for-world-models/)
+
+- **Trains on an RTX 3060.** One consumer GPU, minutes per level instead of days.
+- **Six levels, six problems.** Movement, walls, distractors, contact, randomness, hidden state.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/grid9_exam.svg?v=2" width="49%" alt="Animation: in each of the six Grid9 levels a world model imagines candidate rollouts, picks a plan, and acts in the real world until it reaches the goal" />
+  <img src="https://raw.githubusercontent.com/HappyFox001/CleanJepa/main/assets/grid9_results.svg?v=3" width="49%" alt="Grid9 planning success rate per level: LeWM, LpWM, DINO-WM, and random actions" />
+</p>
+
+| Level | Dataset | World | What it tests |
+|---|---|---|---|
+| L0 | [grid9-l0-empty](https://huggingface.co/datasets/CleanJepa/grid9-l0-empty) | Empty board | Plain movement |
+| L1 | [grid9-l1-maze](https://huggingface.co/datasets/CleanJepa/grid9-l1-maze) | S-maze | Walls that force detours |
+| L2 | [grid9-l2-distractor](https://huggingface.co/datasets/CleanJepa/grid9-l2-distractor) | Maze with flicker and a drifting square | Ignoring motion the actions do not cause |
+| L3 | [grid9-l3-push](https://huggingface.co/datasets/CleanJepa/grid9-l3-push) | One pushable block | Sparse contact, irreversible corners |
+| L4 | [grid9-l4-stochastic](https://huggingface.co/datasets/CleanJepa/grid9-l4-stochastic) | Moves slip half the time | Two-outcome dynamics |
+| L5 | [grid9-l5-wind](https://huggingface.co/datasets/CleanJepa/grid9-l5-wind) | Hidden per-episode wind | Partial observability |
 
 ## Quick start
 
+Train LeWM on Grid9 L1 (the maze), then plan with it:
+
 ```bash
 git clone https://github.com/HappyFox001/CleanJepa.git && cd CleanJepa
-pip install -e .
-
-# Train a small LeWM-style world model on synthetic moving squares (no download needed)
-python recipes/train_wm.py --synthetic --epochs 2
-```
-
-Or skip training: download a pretrained toy world model and watch it plan. `--device auto` uses
-CUDA, then Apple-silicon MPS, then the CPU.
-
-```bash
 pip install -e ".[wm]"
-hf download CleanJepa/toy-square-wm lpwm/seed0.pt --local-dir models
-python recipes/eval_toy.py --ckpt models/lpwm/seed0.pt --num-eval 10 --device auto
-```
 
-See what it learns: this trains a model with and without SIGReg and plots their latent spaces side
-by side.
-
-```bash
-pip install -e ".[viz]"
-python recipes/demo_manifold.py --epochs 40 --out manifold.png
-```
-
-Train on real data, in the LeWM HDF5 format (for example
-[`quentinll/lewm-pusht`](https://huggingface.co/datasets/quentinll/lewm-pusht)), then probe what the
-latents encode:
-
-```bash
-pip install -e ".[wm]"
-python recipes/train_wm.py --data pusht_expert_train.h5 --amp bf16 --save-dir runs/pusht
-python recipes/probe_wm.py --ckpt runs/pusht/epoch_10.pt --data pusht_expert_train.h5 --targets proprio
-```
-
-Compare methods on the toy world in one command: train each `--preset`, probe the latents, plan with
-CEM, and print a table across seeds:
-
-```bash
-python recipes/toy_benchmark.py --out runs/toy_bench --methods lewm,lpwm,vicreg --seeds 0,1,2
+python recipes/train_wm.py --preset lewm --data CleanJepa/grid9-l1-maze/grid_l1.h5 --frameskip 1 \
+    --amp bf16 --save-dir runs/grid9_l1
+python recipes/eval_plan.py --env grid9-l1 --ckpt runs/grid9_l1/epoch_10.pt
 ```
 
 ## Methods
@@ -103,22 +88,13 @@ python recipes/toy_benchmark.py --out runs/toy_bench --methods lewm,lpwm,vicreg 
 <tr>
 <td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2301.08243">I-JEPA</a></b><br><code>train_ijepa.py</code><br><sub><code>ViTEncoder</code> · <code>EMAEncoder</code></sub></td>
 <td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2404.08471">V-JEPA</a></b><br><code>train_vjepa.py</code><br><sub><code>VideoViTEncoder</code> · <code>EMAEncoder</code></sub></td>
-<td width="33%"></td>
+<td width="33%" valign="top"><b><a href="https://arxiv.org/abs/2610.12818">LeWAM</a></b><br><code>train_lewam.py --preset gr</code><br><sub><code>LeWAM</code> (world model and policy) · <code>LeWAMPlanner</code></sub></td>
 </tr>
 </table>
 
-World models plan with `CEMSolver`, `MPPISolver`, or `GradientPlanner`. Each recipe lists its
+World models plan with `CEMSolver`, `MPPISolver`, or `GradientPlanner`; LeWAM also with
+`LeWAMPlanner`, which refines samples of its own policy. Each recipe lists its
 differences from the official code in its docstring.
-
-## Planning results
-
-| Success rate | LpWM | DINO-WM | LeWM | VICReg | Random actions |
-|---|---|---|---|---|---|
-| Toy square world | 0.93 ± 0.06 | 0.92 ± 0.08 | 0.78 ± 0.17 | 0.76 ± 0.04 | 0.22 ± 0.15 |
-
-Mean ± 95% CI over 3 seeds. Toy square world: `toy_benchmark.py` (30 epochs per method, CEM on 100 random
-start/goal tasks reachable within 3 actions). Raw results, training logs, and the exact
-command: [CleanJepa/results](https://huggingface.co/datasets/CleanJepa/results/tree/main/toy-square/2026-12-03).
 
 ## Use it as a library
 
@@ -176,7 +152,7 @@ tests/         Fast CPU tests, one file per area
 ## Acknowledgements
 
 CleanJepa builds on the papers and official code of LeWM, LeJEPA, DINO-WM, LpWM, Rectified LpJEPA,
-I-JEPA, V-JEPA, and VICReg, and on the design of nanoGPT and CleanRL.
+LeWAM, I-JEPA, V-JEPA, and VICReg, and on the design of nanoGPT and CleanRL.
 
 ## License
 

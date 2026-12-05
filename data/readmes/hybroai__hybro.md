@@ -355,6 +355,30 @@ To continue a session, send again with its `session_id` and a new
 and the steps of one session run at once. `GET /api/v1/sessions/<session_id>/steps/<step_id>`
 reads one step, and `POST /api/v1/sessions/<session_id>/steps/<step_id>/cancel`
 cancels it while the session's other steps keep running.
+To give the agent a file, add it to the session with
+`POST /api/v1/sessions/<session_id>/files` (multipart part `file`, at most
+5 MiB), then list its `file_id` in the next send's `files`, with up to ten
+files of the session together at most 25 MiB; a file an earlier step's agent
+returned can be listed the same way. A file you added that no step points
+at is deleted by the daily sweep once it is 24 hours old.
+A send's optional `skill_id` names the skill of the agent the step calls:
+one of the `skills[].skill_id` that `GET /api/v1/agents/discovery` lists for
+that agent (its `id` in the agent's card, or its `name` when its `id` is
+missing, blank or not a string); left out, the step calls the agent's first
+skill, or the whole agent when its card lists none. A skill the card does not list
+fails the step with `error.code` `skill_not_found`.
+A send's optional `time_limit_seconds` (a whole number of seconds) gives the
+step a shorter active time limit than the owner's
+`orchestrator_passthrough_deadline_seconds`; a larger value is cut to it.
+A step's read, and each `history` entry, carries `reply_files`, the files its
+agent returned (each with the `file_id` a later step can list), and `error`,
+null unless the call to the agent failed: `code` and `message` are Hybro's
+(`agent_failed` and the other `agent_<status>` codes when the agent ended the
+call, `file_not_accepted`, `skill_not_found`, or another code that may be
+added later), and
+`agent_code` and `agent_message` are the agent's own. A step run on Hybro
+0.4.10 or earlier may carry the agent's code in `code` instead. When the
+results cannot be read, the reads return 503 `results_unavailable`; retry.
 `POST /api/v1/sessions` with a `client_request_id` and an optional `title`
 opens a session before its first step; it reads `open` until then.
 `DELETE /api/v1/sessions/<session_id>` closes a session and permanently

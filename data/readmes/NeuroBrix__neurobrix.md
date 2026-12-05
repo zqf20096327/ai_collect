@@ -21,6 +21,7 @@
 
 ```bash
 pip install neurobrix                      # the Triton engine: no PyTorch
+neurobrix setup                            # checks this machine, installs what its engine needs
 neurobrix import TinyLlama/TinyLlama-1.1B-Chat-v1.0 --accept-license
 neurobrix run --model TinyLlama/TinyLlama-1.1B-Chat-v1.0 --prompt "Write a Python function that reverses a string."
 ```
@@ -44,7 +45,7 @@ neurobrix run --model TinyLlama/TinyLlama-1.1B-Chat-v1.0 --prompt "Write a Pytho
 | NVIDIA GPUs on Linux | Supported (both engines: Triton and PyTorch). See [Hardware](#hardware) for architecture profiles. |
 | NVIDIA GPUs on Windows | Supported (PyTorch engine `--compiled` default; `--triton` with `triton-windows>=3.5.0`). |
 | Mac GPUs (Metal) | Supported on both engines ( Triton via `python -m nbxtensor install-metal`, PyTorch via MPS). |
-| CPU (x86-64) | Supported (PyTorch engine). |
+| CPU (x86-64 and ARM64) | Supported (PyTorch engine). |
 | AMD & Intel GPUs | Supported via nbxtensor (HIP / Level Zero); hardware reports welcome: [open an issue](https://github.com/NeuroBrix/neurobrix/issues). |
 
 Three things to try, one command each:
@@ -109,6 +110,7 @@ Triton engine where it is not, and its launch line says which.
 
 ```bash
 pip install neurobrix
+neurobrix setup
 neurobrix doctor
 ```
 
@@ -137,12 +139,13 @@ validated with) and refuses any other version by name before any weight loads.
 no Triton for macOS: `install-metal` installs NeuroBrix's Triton build for Apple GPUs
 ([NeuroBrix/triton-ext](https://github.com/NeuroBrix/triton-ext); upstream:
 [triton-lang/triton-ext#126](https://github.com/triton-lang/triton-ext/pull/126)), each wheel
-checked against the sha256 written in nbxtensor. Wheels exist for macOS 14 or newer,
-CPython 3.10 to 3.13; `install-metal` picks the one for your macOS and Python:
+checked against the sha256 written in nbxtensor. Wheels exist for Apple-silicon Macs on macOS 14 or later, under CPython 3.10 to 3.15;
+`install-metal` installs the build for your macOS and Python.
+`neurobrix setup` runs `python -m nbxtensor install-metal` for you:
 
 ```bash
 pip install neurobrix
-python -m nbxtensor install-metal
+neurobrix setup
 neurobrix doctor
 ```
 
@@ -288,12 +291,12 @@ in the OpenAI error object, never ignored. Every endpoint, parameter and setting
 | Hardware | Status |
 |---|---|
 | NVIDIA GPUs, Linux (CUDA) | Supported on both compute branches (Triton and PyTorch). Architecture profiles cover Volta, Turing (T4, RTX 20xx), Ampere (A100, RTX 30xx), Ada (L4, L40S, RTX 40xx), Hopper, and Blackwell (B200, RTX 50xx); custom profiles can also be supplied via `--hardware`. |
-| CPU (x86-64) | Supported (PyTorch engine). |
+| CPU (x86-64 and ARM64) | Supported (PyTorch engine). |
 | Mac GPUs (Metal) | Supported on both engines: the Triton engine through Metal (NeuroBrix's Triton build for Apple GPUs, installed by `python -m nbxtensor install-metal`), and the PyTorch engine on MPS. Install: [Install and first run](#install-and-first-run), macOS (Metal). |
-| Intel GPUs | Supported via the Triton engine on Intel GPUs with the Level Zero runtime (Arc, Core Ultra, and Gen12: Tiger, Alder, Raptor Lake) and Intel's Triton build (`neurobrix doctor` prints the install commands). If the driver declines a kernel or feature, the run reports the exact call and falls back cleanly without that device. Feedback: [Intel GPU report](https://github.com/NeuroBrix/neurobrix/issues/new?template=intel_gpu_report.yml). |
+| Intel GPUs | Supported via the Triton engine on Intel GPUs with the Level Zero runtime (Arc, Core Ultra, and Gen12: Tiger, Alder, Raptor Lake) and Intel's Triton build (`neurobrix doctor` prints the install commands). Feedback: [Intel GPU report](https://github.com/NeuroBrix/neurobrix/issues/new?template=intel_gpu_report.yml). |
 | AMD GPUs | Supported via nbxtensor's HIP driver with the ROCm runtime and Triton build (`neurobrix doctor` prints the install commands). Feedback: [open an issue](https://github.com/NeuroBrix/neurobrix/issues). |
 | Integrated GPUs | Supported as a unified memory pool with the host. Mac GPUs run through Metal; Intel integrated GPUs (Gen12+) run through Level Zero. |
-| Windows | Supported. Defaults to the PyTorch engine (`--compiled` and `--sequential`). `--triton` is also supported when `triton-windows>=3.5.0` is installed; otherwise `--triton` refuses by name with setup instructions. Install the [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) for PyTorch. |
+| Windows | Supported on the PyTorch engine (`--compiled` and `--sequential`), the default there: `neurobrix setup` installs the PyTorch build matched to the GPU and driver, and deploys the Microsoft Visual C++ runtime app-locally when PyTorch needs it. `--triton` also runs when `triton-windows>=3.5.0` is installed. |
 
 Several GPUs in one machine are used automatically when a model does not fit on one. The first launch names each GPU
 from what the operating system ships (the PCI bus on Linux, Win32_VideoController on Windows), with its platform and
@@ -305,19 +308,18 @@ component needed, re-plans it and goes on, once, keeping the components already 
 - `pip install neurobrix` followed by `neurobrix setup` (or `neurobrix setup --branch pytorch`) installs the validated
   `torch==2.14.0` build for your OS, GPU, and driver (and refuses any other version by name before any weight loads);
   the Triton engine requires no torch.
-- Constrained decoding needs the grammar engine, the `nbxgrammar` package, which `pip install neurobrix` installs on
-  Linux x86_64 and aarch64, macOS arm64 and x86_64 and Windows x86_64; on any other platform no wheel of it exists and a
-  constrained request is refused by name (`501 constrained_decoding_not_installed`). It enforces a subset of JSON Schema (a
+- Constrained decoding runs on the grammar engine, the `nbxgrammar` package, which `pip install neurobrix` installs on
+  Linux x86_64 and aarch64, macOS arm64 and x86_64 and Windows x86_64. It enforces a subset of JSON Schema (a
   constraining keyword outside it is refused by name) and writes tool calls in the format the model's template
   declares.
 - A very long single prompt on the compiled engine is prefilled in chunks of the rows the plan prices.
 - A daemon holds one model; a conversation past the card's cache spills to host memory one sequence at a time
   (batch 1).
-- The macOS 14 Metal wheels (CPython 3.10-3.13) are published at
+- The Apple GPU (Metal) wheels, for Apple-silicon Macs on macOS 14 or later under CPython 3.10 to 3.15, are published at
   [apple-v0.1.0+triton3.8.0-macos14](https://github.com/NeuroBrix/triton-ext/releases/tag/apple-v0.1.0%2Btriton3.8.0-macos14)
   and `python -m nbxtensor install-metal` selects them (since nbxtensor 0.0.9).
 
-The [release notes](https://github.com/NeuroBrix/neurobrix/releases/tag/v0.6.16) say more. Read them
+The [release notes](https://github.com/NeuroBrix/neurobrix/releases) say more. Read them
 before filing a bug.
 
 ### Models on the hub
@@ -401,20 +403,22 @@ PyTorch is installed and the Triton engine where it is not.
 
 ```bash
 neurobrix hub [--category CATEGORY] [--search TERM]   # browse the hub
-neurobrix import <org>/<name> [--no-keep] [--force]   # download and install
+neurobrix import <org>/<name> [--keep] [--force]      # download and install
 neurobrix list [--store]                              # installed models by name / downloaded archives
-neurobrix remove <org>/<name> [--all]                 # remove from the cache (and the store)
+neurobrix remove <org>/<name> [--all]                 # remove from the cache (and a kept archive)
 neurobrix clean --all -y                              # remove everything
 neurobrix info --models --hardware --system           # what is installed and detected
 neurobrix inspect <name or model.nbx>                 # look inside a container
 neurobrix validate <model.nbx>                        # check a container's integrity
 ```
 
-Downloaded archives are kept in `~/.neurobrix/store/` and extracted models in
-`~/.neurobrix/cache/`. `--no-keep` deletes the archive once it is extracted. `import --container FILE.nbx`
-installs from a container already on the machine, checked against the sha256 the hub serves. Read commands
+Extracted models live in `~/.neurobrix/cache/`. The `.nbx` archive is downloaded to `~/.neurobrix/store/` and
+removed once the model is installed: one copy per model. Keep it with `import --keep`, or for every import with
+`neurobrix config set keep_archive true` (`--no-keep` removes it whatever the setting says); a kept archive is
+reused by the next import when it is still the hub's. `import --container FILE.nbx` installs from a container
+already on the machine, checked against the sha256 the hub serves, and never deletes it. Read commands
 (`info`, `list`, `hub`, `inspect`, `doctor`, `run --explain-plan`) accept `--json` for
-scripting; so do `import` (one event per phase) and `remove`.
+scripting; so do `import` (one event per phase), `remove` and `config`.
 
 A model may declare sub-components (a text front end, for one). They are downloaded once, at its first run, and
 checked against the checksum its container states. `neurobrix processor fetch <model> [--to FOLDER]`,
@@ -432,7 +436,9 @@ commands, are in nbxtensor's README,
 
 1. Run the models you use with `--triton`; the keys no certificate covers are swept and kept in
    `~/.neurobrix/replay_cache/`.
-2. Certify them: `neurobrix autotune certify --profile <your device file> --keys <the kept keys> --out ./my-certificates`.
+2. Certify them: `neurobrix autotune certify --profile <your device file> --out ./my-certificates`. When no census
+   table ships for your GPU's profile, the certifier reads the kept keys from that local store by itself and says
+   how many and where (pass `--keys <file>` to certify another list).
 3. Check that they are served: the same run with `NEUROBRIX_AUTOTUNE_CERTIFIED_DIR=./my-certificates`
    and `--certified-only` says `0 swept at runtime` and gives the same output.
 4. Share them: add the files under `src/neurobrix/config/autotune/<vendor>/<profile>/` and open

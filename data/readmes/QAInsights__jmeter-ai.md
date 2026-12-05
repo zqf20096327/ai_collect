@@ -111,6 +111,14 @@ Check with `java -version` or in JMeter's `jmeter.log`.
 
 See [Releases](https://github.com/QAInsights/jmeter-ai/releases) for the latest JAR.
 
+### Run your test plans headless in CI
+
+Feather Wand works in the JMeter GUI. To run the plans it builds in CI or on a load generator, use the [qainsights/jmeter](https://hub.docker.com/r/qainsights/jmeter) Docker image (multi-arch, Java 21, plugins installed at startup with `JMETER_PLUGINS`) or the [PerfAction](https://github.com/marketplace/actions/perfaction-for-jmeter) GitHub Action:
+
+```bash
+docker run --rm -v "$PWD:/jmeter" qainsights/jmeter:5.6.3 -n -t test-plan.jmx -l results.jtl -e -o report
+```
+
 ## ⚙️ Configuration
 
 ### Feather Wand Free
@@ -1098,8 +1106,4 @@ For isolated manual testing, Feather Wand adds dev menu items under **Run → AI
 - **AI Dev: Test update_element_property**: prompt for property/value, update selected node
 - **AI Dev: Test delete_element**: confirm, delete selected node
 - **AI Dev: Test toggle_element**: prompt for true/false, toggle selected node
-- **AI Dev: Test move_element**: prompt for destination parent id, move selected node
-
-## 🔌 Feather Wand as an MCP Server
-
-Feather Wand can run a [Model Context Protocol](https://modelcontextprotocol.io) server inside JMeter, so Claude Code, Cursor, Codex or any other MCP client can read, edit, run and analyze the test plan open in your JMeter GUI. The client gets the same 23 tools as [Agent Mode](#available-tools), with the same names and parameters, and every change shows up in the JMeter tree as it happens. No AI provider key is needed in Feather Wand for this: the client brings
+- **AI Dev: Test move_element**: prompt for destination parent id, move selec

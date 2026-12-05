@@ -16,14 +16,20 @@ Anything that downloads through HF (transformers, diffusers, `hf download`) now 
 
 ```sh
 pf download org/model      # download into the Hugging Face cache (--local-dir DIR for a folder)
+pf download magnet|infohash  # raw magnet/infohash: DHT only, no Pirate Face tracker or fallback
 pf seed org/model [FOLDER] # seed a model, submitting it first if Pirate Face doesn't list it
+pf seed magnet|infohash FOLDER # raw magnet/infohash: DHT only, FOLDER required, no submit
 pf submit --repo org/model FOLDER  # package and submit a folder (--dry-run to preview)
 pf work                    # build torrents for queued model requests, streamed from Hugging Face
 pf restore PATH            # upload .torrent files to fix a listing whose magnet stalls
 pf index [--sync]          # the cached magnet index: what it holds, and mirror the newest build
 pf find-model FILE         # which listed models hold this file (sha256)
+pf keep publish|resolve    # a model's magnet on the DHT, found by its repo id
+pf origin <path...>        # where local files came from (--index for a trust-index.jsonl.gz offline)
 pf dedupe                  # duplicate Hugging Face cache blobs (--apply to hardlink, default dry run)
 ```
+
+After the first successful `pf download` or magnet seed on a machine, one line asks for a star. Set `PF_NO_STAR_HINT=1` or `PF_QUIET=1` to suppress it.
 
 `pf work` builds torrents for queued model requests, streamed from Hugging Face into memory; no model bytes are saved to disk. Progress is saved in a private checkpoint (completed pieces plus the unfinished piece's SHA-256 state, or file boundaries when the native hasher is unavailable) and an interrupted run resumes it on the next run while the lease is still active; a new lease for the same model revision and files can also reuse it. Completed file checkpoints are retained when the native hasher is unavailable. A checkpoint that does not check out (corrupt, missing block hashes, a different job) is discarded automatically and the job rebuilds from scratch. Piece-boundary checkpoints are saved at most every few seconds. `pf work --clear-progress` discards the saved hashes (keeping the lease), and `--name` keeps concurrent workers' checkpoints apart.
 
@@ -38,6 +44,18 @@ pf index          # the build this copy holds, how many models, whether the site
 pf index --sync   # mirror the build the site names, replacing copies the build has changed
 pf index --add    # add every magnet in the index to qBittorrent, your seeding tracker on new ones
 ```
+
+## Keeping a model findable
+
+`pf keep` stores a pointer from a repo id to a torrent on the BitTorrent DHT (BEP 44), under a key anyone can derive from the id. When a model leaves Hugging Face and is no longer listed, whoever still holds a copy can publish its magnet, and anyone who knows the repo id can find it. No server is involved.
+
+```sh
+pf keep publish FILE.torrent --repo org/model   # add it to the pointer, refresh every 30 min until Ctrl-C
+pf keep resolve org/model                       # the magnets the pointer holds
+pf keep resolve org/model --files               # with each witnessed file's sha256
+```
+
+A pointer keeps up to 4 torrents, newest first; publishing keeps what others published. Anyone can write it, so it is a way to find a torrent, not proof of where it came from: your torrent client checks every piece against the infohash it names. Keep the files seeded (for example `pf seed <magnet> FOLDER`), or the pointer leads nowhere. `resolve` first prints the witness record Pirate Face holds for the id, if any (the revision, file count and size it saw on Hugging Face), then the pointer and the commands to download, seed and republish it.
 
 ## Settings
 

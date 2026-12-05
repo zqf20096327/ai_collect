@@ -52,7 +52,7 @@ things most chat products cannot keep at once:
 The reference core is deliberately **dependency-free**: it runs on the Python
 standard library so the mechanics can be read, replayed, and ported. The product
 agent layer is designed around **DeepSeek Harness (`dsh`)** and its plugin
-ecosystem; the bridge skeleton lives in
+ecosystem; the bridge lives in
 [`plugins/dsh-plugin-lares`](plugins/dsh-plugin-lares).
 
 ## Table of contents
@@ -354,7 +354,7 @@ flowchart TB
 | Memory | SQLite + hybrid scoring | Postgres + pgvector + graph edges |
 | Proactivity | utility + quiet hours | scheduler + push + feedback loop |
 | Safety | deterministic baseline | classifier cascade + policy engine |
-| Agent | plugin skeleton | DeepSeek Harness (`dsh`) headless |
+| Agent | dsh plugin (`relic_search`, `relic_write`, `persona_render`) | DeepSeek Harness (`dsh`) headless |
 | Models | deterministic / OpenAI-compatible | DeepSeek + roleplay model via router |
 | Voice | none | cloud TTS/ASR (ElevenLabs/Azure/Volcano) |
 
@@ -466,6 +466,7 @@ keyboard-navigable, holds at 375 px and respects `prefers-reduced-motion`.
 | `lares ask "<query>"` | show the relics and draft a query would receive |
 | `lares bench` | run CompanionBench v0 + v1; non-zero on regression |
 | `lares serve` | run the HTTP API (SQLite by default, loopback by default) |
+| `lares mcp serve --stdio` | serve Lares tools to an MCP client over stdio |
 | `lares schedule --once` | run one proactive scheduling pass |
 | `lares schedule --interval 300` | run the scheduler continuously |
 | `lares worker --interval 5` | process durable jobs (extraction, maintenance) |
@@ -479,6 +480,10 @@ keyboard-navigable, holds at 375 px and respects `prefers-reduced-motion`.
 | `lares trace show <conversation>:<turn>` | read one turn's redacted provenance trace |
 | `lares audit traces` | span coverage, missing spans, orphans, retention lag |
 | `lares audit retrieval --turn <id>` | exact score breakdown for one turn's citations |
+| `lares audit decisions` | the decision journal: one 13-field record per memory write, retrieval, and safety refusal |
+| `lares audit mcp` | tool, tenant, latency, and result count for MCP calls |
+| `lares audit memory --user <id>` | every memory edit, deletion, undo, and actor |
+| `lares bench --suite controls` | forget-topic precision, undo, and pattern match gate |
 
 `make help` lists every target. `make ci` runs lint, tests, CompanionBench, and
 the coverage gate.
@@ -514,6 +519,7 @@ set. A complete commented template lives in [`.env.example`](.env.example).
 | `LARES_OIDC_AUDIENCE` | unset | expected `aud` |
 | `LARES_OIDC_JWKS_URL` | unset | JWKS endpoint (or use discovery) |
 | `LARES_OIDC_DISCOVERY_URL` | unset | OIDC discovery document |
+| `LARES_OIDC_INSECURE_HTTP` | `false` | allow plaintext `http` JWKS endpoints that resolve only to loopback or private addresses (local development); link-local, public, `file:` and `data:` stay rejected |
 | `LARES_OIDC_TENANT_CLAIM` | `tenant_id` | claim used for tenancy |
 | `LARES_OIDC_ROLES_CLAIM` | `roles` | claim used for RBAC |
 | `LARES_STRIPE_WEBHOOK_SECRET` | unset | verify Stripe webhook signatures |
@@ -533,6 +539,7 @@ set. A complete commented template lives in [`.env.example`](.env.example).
 | `LARES_MODEL_FALLBACK_API_KEY` | unset | secondary provider key |
 | `LARES_MODEL_FALLBACK_NAME` | unset | secondary model id |
 | `LARES_STREAM_INCLUDE_USAGE` | `true` | ask streaming providers for the final usage chunk |
+| `LARES_OPENAI_MODELS` | `{}` | JSON object mapping OpenAI model names to character ids |
 | `LARES_USAGE_LEDGER` | `false` | record one usage/cost row per provider attempt |
 | `LARES_EMBEDDING_BASE_URL` | unset | OpenAI-compatible embeddings endpoint |
 | `LARES_EMBEDDING_API_KEY` | unset | embeddings API key |
@@ -626,6 +633,13 @@ curl -s -X POST http://127.0.0.1:8787/v1/conversations/conv_.../messages \
 | DELETE | `/v1/memories/:id` | tombstone a relic |
 | POST | `/v1/memories/:id/pin` | pin a relic; pinned relics never decay |
 | POST | `/v1/memories/:id/unpin` | unpin a relic |
+| POST | `/v1/memories/bulk/preview` | preview a bulk patch/delete of explicit ids, sign a token |
+| PATCH / DELETE | `/v1/memories/bulk` | apply a confirmed bulk patch/delete; delete returns an undo token |
+| POST | `/v1/memories/forget-topic/preview` | preview the relics a topic cluster would delete |
+| POST | `/v1/memories/forget-topic` | delete only the confirmed topic cluster |
+| POST | `/v1/memories/undo` | restore a soft delete inside the 24-hour window |
+| GET / POST | `/v1/memories/do-not-remember` | list or add write-admission rules |
+| DELETE | `/v1/memories/do-not-remember/:patternId` | remove a rule |
 | GET | `/v1/relationships/:characterId` | affinity and level |
 | POST | `/v1/proactive/decide` | run the proactive policy |
 | GET | `/v1/proactive` | proactive decision history |
@@ -844,7 +858,7 @@ Docker image, and runs the repository contract against `postgres:16`.
 | `tests/` | 289 `unittest` tests with fakes |
 | `docs/` | design, architecture, API, memory, persona, operations, safety |
 | `examples/` | SillyTavern V2 sample card |
-| `plugins/dsh-plugin-lares/` | DeepSeek Harness bridge (skeleton) |
+| `plugins/dsh-plugin-lares/` | DeepSeek Harness bridge (three tools + prompt section) |
 | `scripts/load_test.py` | dependency-free load smoke |
 | `Dockerfile`, `docker-compose.yml` | container image + local stack |
 | `Makefile` | every local entry point |
@@ -860,6 +874,8 @@ Docker image, and runs the repository contract against `postgres:16`.
 | [`docs/PROACTIVITY.md`](docs/PROACTIVITY.md) | utility, quiet hours, caps, scheduler |
 | [`docs/SAFETY.md`](docs/SAFETY.md) | policy, cascade, age, DSAR, retention |
 | [`docs/API.md`](docs/API.md) | HTTP contract, auth, pagination, errors |
+| [`docs/MCP.md`](docs/MCP.md) | MCP stdio transport, tools, resources, audit |
+| [`docs/SDK.md`](docs/SDK.md) | Python SDK: install, auth, streaming, errors, drift check |
 | [`docs/OPERATIONS.md`](docs/OPERATIONS.md) | configuration, Docker, Postgres, runbook |
 | [`docs/COMPANIONBENCH.md`](docs/COMPANIONBENCH.md) | checks, thresholds, judge port |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | phases, gates, budget, risks |

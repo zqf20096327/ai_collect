@@ -173,7 +173,7 @@ With `--per-state`, every `state:action` token gets a frequency between 0 and 1 
 **CLI usage:**
 
 ```bash
-propagon graph birank --alpha 0.85 --beta 0.85 --iterations 20 interactions.txt
+propagon graph birank --alpha 0.85 --beta 0.85 --tolerance 1e-10 interactions.txt
 ```
 
 **Library usage:**
@@ -386,6 +386,19 @@ Imagine you're running a chess tournament with 16 players and need a final ranki
 
 ```bash
 propagon tournament bradley-terry-model --estimator mm --tolerance 1e-8 chess-tournament.csv
+```
+
+The `lbfgs` estimator fits the same model as logistic regression with a
+quasi-Newton solver. It stops once every entity's expected wins are within
+`--lbfgs-tolerance` games of its record, and reaches the same optimum as `mm`,
+usually in far fewer sweeps on large or poorly mixed data. `--l2` adds a ridge
+penalty on the log-strengths (a Gaussian prior of variance `1 / l2`): the
+default `0` is the maximum-likelihood fit and fails fast when no optimum exists
+(an unbeaten or winless entity, or groups that never met), while a small value
+such as `1e-3` gives a finite fit on any data.
+
+```bash
+propagon tournament bradley-terry-model --estimator lbfgs --l2 0.001 chess-tournament.csv
 ```
 
 **Library usage**
@@ -605,7 +618,7 @@ Each entity's score is `s_i = β·x_i` (plus a per-entity intercept if `--interc
 
 **CLI usage:**
 ```bash
-propagon crowd bradley-terry --lambda 0.5 --eta-prior-alpha 10 --eta-prior-beta 1 --iterations 50 votes.txt
+propagon crowd bradley-terry --lambda 0.5 --eta-prior-alpha 10 --eta-prior-beta 1 --iterations 10000 votes.txt
 ```
 
 **Library usage:**
@@ -1561,7 +1574,7 @@ You have 200 pairwise A/B test results from your website — for instance, visit
 **CLI usage**
 
 ```bash
-propagon tournament luce-spectral-ranking --estimator power --steps 50 baseball.2018
+propagon tournament luce-spectral-ranking --estimator power --tolerance 1e-10 baseball.2018
 ```
 
 **Library usage**
@@ -1575,7 +1588,7 @@ games.push("ARI", "COL", 1.0).unwrap();
 games.push("ARI", "NYM", 1.0).unwrap();
 games.push("COL", "NYM", 1.0).unwrap();
 
-let model = Lsr { estimator: Estimator::PowerMethod, steps: 50, ..Default::default() }.fit(&games).unwrap();
+let model = Lsr { estimator: Estimator::PowerMethod, tolerance: 1e-10, ..Default::default() }.fit(&games).unwrap();
 for (id, score) in model.sorted_scores() {
     println!("{}: {:.4}", id, score);
 }
@@ -1777,7 +1790,7 @@ You're rating game agents where some strategies hard-counter others — agent A 
 **CLI usage**
 
 ```bash
-propagon tournament melo --k 1 --lr-rating 16.0 --lr-vector 1.0 --seed 2018 agent-matches.tsv
+propagon tournament melo --k 1 --lr-rating 0.1 --lr-vector 1.0 --seed 2018 agent-matches.tsv
 ```
 
 **Library usage**
@@ -1802,7 +1815,7 @@ println!("P(a ≻ c) = {:?}", model.predict("a", "c")); // full, cyclic-aware
 
 **What the numbers mean**
 
-The printed score is the **transitive rating r only** — the part that behaves like ordinary Elo, so a cycle's members come out near-equal. The cyclic information lives in `predict(a, b)`, the full match-up probability `σ(r_a − r_b + c_aᵀΩc_b)`, which can disagree with the leaderboard: a higher-ranked agent can still be predicted to lose a specific match-up it's countered in. `--k` sets the number of 2-D cyclic blocks (model rank 2k); `k = 0` collapses to plain Elo. `--lr-rating` and `--lr-vector` are the step sizes for the transitive and cyclic parts.
+The printed score is the **transitive rating r only** — the part that behaves like ordinary Elo, so a cycle's members come out near-equal. The cyclic information lives in `predict(a, b)`, the full match-up probability `σ(r_a − r_b + c_aᵀΩc_b)`, which can disagree with the leaderboard: a higher-ranked agent can still be predicted to lose a specific match-up it's countered in. `--k` sets the number of 2-D cyclic blocks (model rank 2k); `k = 0` collapses to plain Elo. `--lr-rating` and `--lr-vector` are the step sizes for the transitive and cyclic parts. Ratings are on the natural-log scale (a gap of 1.0 is e : 1 odds), so `--lr-rating` is much smaller than an Elo K: K on the 400-point scale corresponds to K · ln 10 / 400, about 0.09 for K = 16.
 
 ### Monte Carlo Value
 
@@ -1881,18 +1894,4 @@ use propagon::algos::NashAveraging;
 use propagon::{PairwiseDataset, Ranker, RankModel};
 
 let mut data = PairwiseDataset::new();
-data.push("a", "b", 1.0);   // a fully cyclic game (rock-paper-scissors)
-data.push("b", "c", 1.0);
-data.push("c", "a", 1.0);
-
-let model = NashAveraging::default().fit(&data)?;
-for (name, skill) in model.sorted_scores() {
-    println!("{name}: {skill:.4}");                 // Nash-averaged skill
-}
-let support: Vec<_> = model.distribution().collect(); // the maxent Nash weighting
-println!("duality gap = {:.2e}", model.gap());        // closeness-to-equilibrium certificate
-```
-
-**What the numbers mean**
-
-Each entity's score is its **Nash-averaged skill** — its expected advantage when opponents are drawn from the equilibrium distribution rather than uniformly. On a fully cyclic game like rock-paper-scissors every skill collapses to 0 and the distribution is uniform: the honest verdict that no agent dominates. When one entity truly dominates, the distribution concentrates on it. The CLI prints the **duality gap** to stderr (`model.gap()` in the library): it 
+data.push("a", "b", 1.0);   // a fully cyclic game (rock-paper-sc

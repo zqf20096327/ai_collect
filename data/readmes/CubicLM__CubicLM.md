@@ -20,7 +20,7 @@ Computational Universe for Building Intelligent Learning Machines
 ### The Cross-Platform AI Chat Powerhouse
 
 **Run LLMs locally on your Android device** via GPU-accelerated **llama.cpp** 🦙 & Google's **LiteRT-LM** ⚡<br/>
-**Connect to 23+ cloud providers** ☁️ · **Extend with Skills** 🧩 · **Built-in OpenAI-compatible API** 🔌
+**Connect to 24 cloud providers** ☁️ · **Extend with Skills** 🧩 · **Built-in OpenAI-compatible API** 🔌
 
 <br/>
 
@@ -112,7 +112,7 @@ Computational Universe for Building Intelligent Learning Machines
 
 - 🔒 **Full offline capability** — download a model once, chat forever without internet
 - ⚡ **GPU acceleration** — Vulkan / OpenCL on Android for real-time token streaming
-- ☁️ **23+ cloud providers** — swap between OpenAI, Anthropic, Gemini, Groq, or any OpenAI-compatible endpoint
+- ☁️ **24 cloud providers** — swap between OpenAI, Anthropic, Gemini, Groq, or any OpenAI-compatible endpoint
 - 🧩 **Extensible** — Skills for prompt injection, MCP for live tools
 - 🔌 **Built-in API server** — turn your phone into an OpenAI-compatible endpoint on port `8080`
 - 🎨 **Beautiful UI** — warm Claude-inspired palette, thinking orbs, streaming markdown
@@ -300,6 +300,9 @@ Computational Universe for Building Intelligent Learning Machines
 *Create & ship apps*
 
 🌐 [CubicWeb Builder](#-cubicweb-builder-toolkit--v1120)
+🤖 [Agent Workspace](#-agent-workspace-toolkit--agent-workspace)
+🧰 [Runtime & Toolchains](#-runtime--toolchains-toolkit--runtime--toolchains)
+📄 [CubicDocuments Converter](#-cubicdocuments-converter-toolkit--cubicdocuments)
 🖥️ [Multi-Platform](#️-universal-multi-platform--one-codebase-three-shells)
 🔄 [Model Switcher](#-universal-multi-platform--one-codebase-three-shells)
 
@@ -905,8 +908,8 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | Destination | Contents |
 | :--- | :--- |
 | 🔍 **Explore** | **Model Hub** (Local / Online / Skills / MCP scopes) |
-| 🧰 **Toolkit** | Battle Arena + Slide Maker + CubicWeb Builder widget cards |
-| ⚙️ **App Settings** | Six tabs — **General** (theme, orbs, language, startup), **Nodes** (local API server), **Config** (diagnostics, hardware, inference mode, system prompt, Skills, Custom MCP Server), **Parameters** (local model & imaging parameters), **Dev Tools** (Strict RAM guard, Developer tools, Linux runtime), **Data** (backups, export/import, usage stats, System logs) |
+| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Slide Maker · CubicWeb Builder |
+| ⚙️ **App Settings** | Six tabs — **General** (theme, orbs, language, startup), **Nodes** (local API server), **Config** (diagnostics, hardware, inference mode, system prompt, Skills, Custom MCP Server), **Parameters** (local model & imaging parameters), **Dev Tools** (Strict RAM guard, Developer tools, Linux runtime), **Data** (backups, export/import, usage stats, System logs, **auto cache clearing** — enable/disable with an every-1/3/7/15/30-days schedule and Clear now) |
 
 ### 💬 Chat & Sessions
 
@@ -1024,6 +1027,92 @@ curl http://<device-ip>:8080/v1/chat/completions \
 </td>
 </tr>
 </table>
+
+---
+
+## 🤖 Agent Workspace *(Toolkit → Agent Workspace)*
+
+> An **OpenCode / Claude Code-class coding workspace** — import any project folder, then chat with an agent that reads, edits, runs commands and verifies its own work inside a real sandbox. Same `lib/` on Android and Windows desktop.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🧠 Agent Core
+- **Real agentic loop** — multi-turn tool calling (cloud providers via native `tools` schemas + MCP tools; on-device via structured prompt parsing), plan mode with approve/reject, live todo checklist
+- **Self-correction loop** — after every edit the changed files are syntax-checked (`node --check`, Python `ast.parse`, `php -l`, JSON parse) through the sandbox; failures are fed back and the model is re-prompted (bounded to two extra rounds) before answering
+- **File tools jailed to the project** — `list_files / read_file / write_file / edit_file / search_code / search_symbols / batch_edit_files` (atomic, rollback on any failure) + `run_command` and git tools
+- **Smart approvals** — per-tool approval with **This project** vs **All projects** (remembered per workspace in Hive), ask-before-run stays fail-closed
+- **Checkpoints & undo** — a snapshot before every run, per-file undo/accept, rollback, 1 GB byte-budgeted pruning, fork project
+- **AGENTS.md rules** — `/init` generates project rules the agent must follow on every run
+
+### ⚙️ Slash Commands
+`/plan [task]` · `/lint` (real syntax verifier) · `/test` (runner auto-detected from package.json / pubspec / Cargo / go.mod / pyproject / composer / Makefile) · `/commit [msg]` (git add+commit with a generated conventional message) · `/terminal <cmd>` · `!<cmd>` straight into the project terminal · `/init` `/rules` `/compact` `/undo` `/accept` `/model`
+
+</td>
+<td width="50%" valign="top">
+
+### 🖥️ Live Development
+- **Import any project** — Android uses a Storage Access Framework tree copy (no storage permission, binary-safe, skips VCS/dependency folders, capped at 5000 files / 32 MB per file / 1 GB); desktop uses the native folder picker
+- **Project PTY terminal** — the same Termux-grade shell as the Terminal tab, started inside the project jail, one session per project
+- **Code editor** — syntax-highlighted read + edit with live Ln/Col and language status bar
+- **Side-by-side diff** — unified or paired old/new columns, plus the full checkpoint diff dialog
+- **Live preview** — loopback HTTP server + InAppWebView with automatic reload on file change; framework dev servers run from the Terminal tab
+- **3-pane desktop layout** — at ≥1200 px, Chat · Files/Terminal · Preview at once (toggleable back to tabs); a slim progress banner shows the current tool activity on the other tabs
+- **Diagnostics** — workspace failures the model cannot fix (missing runtime, sandbox unavailable, unknown tool, API/permission errors) land in System Logs as `ERROR [Agent]` environment issues, not as model mistakes
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🧰 Runtime & Toolchains *(Toolkit → Runtime & Toolchains)*
+
+> A real **Ubuntu 20.04 PRoot rootfs** plus six checksum-verified **ARM64 toolchain bundles** — so the Terminal and the Agent Workspace run real toolchains on-device.
+
+| Bundle | Contents |
+| :--- | :--- |
+| **core** | PRoot + loader, `libtalloc`, `libandroid-shmem`, bash 5.0.17 |
+| **node** | Node.js v24.21.0 · npm 11.19.0 |
+| **python** | Python 3.8.2 (+ pip, `ssl`, `sqlite`) |
+| **android** | OpenJDK 17 · Gradle 8.7 · aapt2 2.19 · Android SDK root (`/opt/android`, `ANDROID_HOME`, `JAVA_HOME` exposed) |
+| **cpp** | GCC/G++ 9.3.0 · Clang 10.0.0 · make 4.2.1 · cmake 3.16.3 |
+| **php** | PHP 7.4.3 CLI + common extensions |
+
+- **Install-aware** — every bundle is verified against its embedded SHA-256, readiness checks real binaries (plus `proot`/loader for core), and stale/nested layouts from older installs are repaired in place
+- **usrmerge-safe** — the `bin`, `sbin`, `lib`, `lib64` → `usr` links are repaired after overlay extraction so bash, `libexpat` and cpp/PHP extras always resolve
+- **Desktop mode** — toolchains are detected from `PATH` instead of downloading ARM64 archives; on Android the same paths come from the rootfs
+
+---
+
+## 📄 CubicDocuments Converter *(Toolkit → CubicDocuments)*
+
+> **22 on-device document tools** — no upload, no third-party service: everything runs locally on the device.
+
+| Zone | Tools |
+| :--- | :--- |
+| 🗂️ **Organize** | merge · split · delete pages · rotate · reorder |
+| 🔁 **Convert** | Word / Excel / PowerPoint / OpenOffice ↔ PDF · images → PDF · PDF → Word / Excel / PowerPoint · image scraping · OCR (ML Kit on-device text recognition) |
+| ✏️ **Edit** | text overlay · image stamps · compression · page rendering |
+| 🔐 **Security** | password protect · unlock · signature pad (screen→PDF pixel-accurate mapping) |
+| ✨ **AI Magic** | summaries from the currently configured model (local or cloud) |
+| 🧮 **Automata Theory** | regex tester (`\D`/`\W`/`\S` real complements) · NFA/DFA construction · ε-closure · NFA→DFA conversion · DFA minimization — with an editable transition table that stays in sync |
+
+Every result can be **saved, shared, opened or printed**, and each tool reports share/permission failures instead of failing silently.
+
+---
+
+## 🗂️ CubicFiles Manager *(Toolkit → CubicFiles Manager)*
+
+> A full **on-device file manager** — everything a modern Android file manager does, in one Toolkit page.
+
+- **Home** — storage stats (used/free), category cards (Images / Videos / Audio / Documents / Archives / App packages), bookmarks and recent files
+- **Browse** — breadcrumbs, list or grid, sort by name/date/size/type, hidden-file toggle, capped recursive search across subfolders
+- **Organize** — multi-select copy / move / share / delete, conflict-safe auto-rename, new folder, new file, rename, properties (recursive folder size + item counts), copy path
+- **Archives** — compress the selection to ZIP, extract ZIPs in place (path-traversal safe)
+- **Open & share** — open with the system viewer, share sheets, bookmark any folder
+- **Permissions** — Android 11+ asks for *All files access* only when you open a shared-storage root; app-private folders always work
 
 ---
 
@@ -1203,6 +1292,9 @@ Auto-detects **10 crash patterns**:
 ### 🔬 Deep Insights
 - **Crash pattern details** — occurrence count, last-seen timestamp, and fix suggestion for each detected issue
 - **Chat context proof** — every chat send logs `Chat context: N turns, ~M tokens…` (Chat category) so a "model forgot" report is instantly diagnosable
+- **Agent environment diagnostics** — Agent Workspace failures are classified: problems the model cannot fix (missing runtime, sandbox/PRoot unavailable, unknown tool, permission or API errors) are logged as `ERROR [Agent]` environment issues, while model-fixable mistakes stay `DEBUG`
+- **ℹ️ About System Logs** — an info button explains the console and shows an **animated, expandable monitoring tree** of every feature that reports into it (Agent Workspace → tool execution / import / preview, Terminal, Runtime, Cloud, Models, Documents, App & System)
+- **Saved Files manager** — every generated, downloaded and cached file is listed as a tree (folder → file type → file, with real folder paths), selectable individually or "Mark all", with per-file **open / share / delete** (swipe or bulk) — including the `App Cache/<subfolder>` temp files, so cleanup never needs a file manager
 
 </td>
 </tr>
@@ -1404,6 +1496,8 @@ lib/
 │   ├── task_model.dart                    # Automated task model
 │   └── web_source.dart                    # Web source (url/domain/favicon/title/success)
 ├── controllers/                           # Big controllers are split: main + `part` files (one per feature)
+│   ├── agent_runner_controller.dart      # Agent Workspace run lifecycle, slash commands, terminal bridge
+│   ├── file_watcher_controller.dart       # Directory watch → live reload + change list
 │   ├── agent_controller.dart              # Agent-IDE orchestrator (main: fields, lifecycle)
 │   │   ├── agent_controller_workspace.dart  # console, assets, symbols, attachments, mentions
 │   │   ├── agent_controller_chat.dart       # transcript, build steps, terminal buffer
@@ -1442,6 +1536,17 @@ lib/
 │   └── vision_live_controller.dart        # Live vision camera
 ├── services/
 │   ├── agent_workspace.dart               # Skill/agent workspace persistence
+│   ├── agent_progress_service.dart        # Agent progress + notifications
+│   ├── agent/
+│   │   ├── agent_loop.dart                 # General agent event loop (+ post-edit verification)
+│   │   ├── agent_diagnostics.dart          # Environment vs model-fixable failure classification
+│   │   ├── agent_memory.dart               # Session memory + auto context compaction
+│   │   ├── agent_runner.dart               # Cloud/local orchestration, plan mode, tool schemas
+│   │   └── edit_verifier.dart              # node/python/php/JSON syntax checks
+│   ├── runtime/                            # PRoot runtime + 6 toolchain bundles
+│   ├── documents/                          # CubicDocuments (PDF/Office/OCR/automata)
+│   ├── workspace/                          # checkpoint manager + directory file watcher
+│   ├── cache_auto_clean_service.dart       # Scheduled cache clearing (1/3/7/15/30 days)
 │   ├── app_log_service.dart               # App logging with categories & crash detection
 │   ├── chat_backup.dart                   # Chat backup/restore
 │   ├── cloud_service.dart                 # Multi-provider cloud API (delegates to providers) + usage tracking
@@ -1574,6 +1679,7 @@ lib/
 │   ├── notification_history_view.dart     # Notification history page
 │   ├── log_view.dart                      # System diagnostics viewer (Live Logs + Saved Files)
 │   ├── system_logs_view.dart              # CubicWeb system logs
+│   ├── log_monitoring_tree.dart           # Animated feature-monitoring map for System Logs
 │   ├── task_view.dart                     # Automated tasks
 │   ├── toolkit_view.dart                  # Toolkit hub (Battle Arena, Slide Maker, CubicWeb Builder)
 │   ├── battle_arena_view.dart             # Side-by-side model comparison
@@ -1624,6 +1730,9 @@ lib/
 │   │   ├── project_sheets.dart
 │   │   ├── responsive_grid_view.dart
 │   │   └── version_timeline.dart
+│   ├── agent/                              # Agent Workspace (chat / files / terminal / preview / diff)
+│   ├── documents/                          # CubicDocuments Converter (PDF / OCR / automata)
+│   ├── runtime/                            # Runtime & Toolchains setup
 │   ├── explore/                           # Explore tab components
 │   │   ├── add_model_sheet.dart
 │   │   ├── local_model_card.dart
@@ -2251,204 +2360,4 @@ There's no donation link — this is a passion project. If you build something c
 <!-- ═══════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/frog/Art%20Loop%20GIF%20by%20Fionnuala%20Claire.gif" width="100" style="display: block; margin: 0 auto -5px auto;" />
-  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Troubleshooting</h2>
-</div>
-
-| Symptom | Likely Cause | Fix |
-| :--- | :--- | :--- |
-| **App crashes on model load** | Model file corrupt or RAM insufficient | Check `Settings → Config → System Logs` for `ERROR [Model]`; re-download or try a smaller quant |
-| **"Restart recommended" after context change** | RAM guard triggered | Lower Context Size or switch to a smaller model |
-| **Streaming jank on long answers** | Large context + big model | Reduce Context Size, or use a smaller model |
-| **Cloud provider returns 401** | Invalid / expired API key | Re-verify the key in Explore; some providers rotate free keys |
-| **MCP tools not appearing** | Server unreachable / wrong transport | Test Connection in MCP config; check the URL scheme (http vs https) |
-| **Web Access returns nothing** | Link timed out or blocked | Check System Logs for `[Web]` errors; some sites block scraping |
-| **Skills not injecting** | Threshold not met | Check the skill's trigger keywords; only skills scoring >0.6 activate |
-| **Windows app won't launch** | WebView2 missing | Install [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) |
-| **Windows build fails with ATL error** | ATL headers not installed | Visual Studio Installer → Add `Microsoft.VisualStudio.Component.VC.ATL` |
-| **`RenderFlex overflow` on small screens** | Known layout edge case | Logged as ERROR but harmless; already fixed for 360dp (see `chat_view.dart`) |
-
-> [!TIP]
-> **Before filing a bug:** export `Settings → Config → System Logs` — the health dashboard + last 500 log entries usually pinpoint the issue instantly.
-
----
-
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                           ROADMAP                                       -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-
-<div align="center">
-  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/map/Travel%20Camping%20GIF%20by%20JENDES.gif" width="100" style="display: block; margin: 0 auto -5px auto;" />
-  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Roadmap</h2>
-</div>
-
-</div>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### ✅ Shipped *(v1.12.0)*
-- [x] Android full support (llama.cpp + LiteRT-LM)
-- [x] Windows desktop (cloud-only)
-- [x] 23+ cloud providers
-- [x] Skills + MCP
-- [x] Built-in OpenAI-compatible API server
-- [x] CubicWeb Builder (Toolkit)
-- [x] Thinking Orbs animation
-- [x] 15 languages
-- [x] Battle Arena (up to 4 models)
-- [x] Per-chat model pin & lock
-- [x] Web Access with visible sources
-- [x] RAM guard + crash-loop guard
-
-</td>
-<td width="50%" valign="top">
-
-### 🚧 In Progress / Planned
-
-**Near-term**
-- [ ] **Windows local inference** — `local_plugins/llama_flutter_windows` (`llama.dll`)
-- [ ] **Web build unblocked** — `dart:ffi` alternative for cloud-only Web
-- [x] **Windows update feed** — `windows/updater_config.json` points at GitHub Releases + zip/checksum templates; signed silent install still needs MSIX/Inno cert
-- [ ] **iOS feasibility study** — Metal backend for llama.cpp
-
-**Mid-term**
-- [ ] **Voice mode** — conversational polish beyond existing STT+TTS hands-free loop
-- [ ] **Multi-modal local** — more VLMs (LLaVA, Moondream)
-- [x] **Free web search in chat** — Deep Search uses DuckDuckGo when no Perplexity key is set; Perplexity still preferred when keyed
-- [x] **Local embeddings (v1)** — `/v1/embeddings` via on-device trigram-hash vectors (`cubiclm-trigram-hash-v1`); neural model swap planned
-- [x] **Encrypted auto-backups** — optional AES-256 auto-backups with passphrase in device secure storage
-- [ ] **Plugin marketplace** — community Skills + MCP registry
-
-**Long-term**
-- [ ] **Linux desktop** — `flutter create --platforms=linux`
-- [ ] **macOS desktop** — Metal + `llama_flutter_macos`
-- [ ] **Distributed inference** — split model across devices on LAN
-
-</td>
-</tr>
-</table>
-
----
-
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                         CONTRIBUTING                                    -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/collaboration/handshake.gif" width="60" style="display: block; margin: 0 auto -5px auto;" />
-  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Contributing</h2>
-</div>
-
-Contributions are welcome — code, docs, translations, bug reports, or feature ideas.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🛠️ Code Contributions
-
-1. **Fork** the repo
-2. **Branch** — `git checkout -b feature/my-feature`
-3. **Follow conventions:**
-   - Dart: `flutter analyze` clean
-   - Kotlin: follow Android style
-   - Commit: [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`)
-4. **Test** on Android + Windows if possible
-5. **PR** with a clear description + screenshots
-
-</td>
-<td width="50%" valign="top">
-
-### 🌍 Translation Contributions
-
-Adding a language is easy:
-
-1. Open `lib/core/app_translations.dart`
-2. Copy the `en` block to a new locale (e.g. `'it'`)
-3. Translate the ~160 keys
-4. Add to `lib/core/languages.dart`
-5. Bump the `Language` count in the README
-
-**Currently supported:** EN, BN, HI, AR, ZH, ES, FR, JA, KO, PT, DE, TR, ID, RU, UR
-
-</td>
-</tr>
-</table>
-
-### 📜 Code of Conduct
-
-Be kind. Be patient. Assume good faith. This is a hobby project — maintainers contribute in their spare time.
-
-### 🐛 Reporting Bugs
-
-Use the [GitHub Issues](https://github.com/CubicLM/CubicLM/issues) template. Include:
-- Device info (from `Settings → Config` card)
-- Steps to reproduce
-- System Logs export
-- Screenshots if visual
-
----
-
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                      ACKNOWLEDGMENTS                                    -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/love/icons8-heart-balloon.gif" width="60" style="display: block; margin: 0 auto -5px auto;" />
-  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Acknowledgments
-</h2>
-</div>
-
-CubicLM stands on the shoulders of giants:
-
-| Project | Role |
-| :--- | :--- |
-| 🦙 [llama.cpp](https://github.com/ggerganov/llama.cpp) | The inference engine that makes local LLMs possible on mobile |
-| ⚡ [Google LiteRT-LM](https://ai.google.dev/edge) | On-device ML runtime for Android |
-| 🎨 [Stable Diffusion](https://github.com/Stability-AI/stablediffusion) | Image generation backbone |
-| 🐦 [Flutter](https://flutter.dev) | Cross-platform UI framework |
-| 🧩 [dart_mcp](https://pub.dev/packages/dart_mcp) | MCP client for Dart |
-| 🎯 [GetX](https://pub.dev/packages/get) | State management |
-| 🗄️ [Hive](https://pub.dev/packages/hive) | Fast local storage |
-| 🔥 [Firebase](https://firebase.google.com) | Crash reporting |
-| 🎨 [Lucide Icons](https://lucide.dev) | Icon set |
-| 🤗 [Hugging Face](https://huggingface.co) | Model hosting |
-
-And to the **open-source community** that made every one of these tools free and accessible.
-
----
-
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                            LICENSE                                      -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<div align="center">
-  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/license/license.gif" width="60" style="display: block; margin: 0 auto -5px auto;" />
-  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">License</h2>
-</div>
-<div align="center">
-
-
-
-**MIT License**
-
-Copyright © Abir Afridi
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. See [LICENSE](LICENSE) for full text.
-
-</div>
-
----
-
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                            FOOTER                                       -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
+  <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/frog/Art%20Loop%20GIF%20by%20Fi

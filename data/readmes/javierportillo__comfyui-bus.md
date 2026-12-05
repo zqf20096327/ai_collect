@@ -92,7 +92,7 @@ Member types are locked at creation. A different type means a new member.
 
 - Unfed members are reported for every wired consumer at queue time, even on branches that would not run.
 - Reordering members is refused (with a message) while a member is wired straight to a subgraph input or output node.
-- A bypassed Bus node uses ComfyUI's native bypass pass-through, not "unfed".
+- Bypassing a Bus node has no effect; it already passes everything through. Muting it makes its members unfed.
 - Built for the classic canvas renderer. Not tested with Vue nodes mode.
 
 ## 🛠 How it works

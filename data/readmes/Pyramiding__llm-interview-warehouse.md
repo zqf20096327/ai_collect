@@ -7,7 +7,7 @@
 <!-- STATS:START -->
 196篇面经 · 23个专题 · 29个细分方向
 
-另有96份参考资料、414道专题题解和26道项目/手写练习。论文、文档和原帖共475个去重链接，见[来源目录](docs/source-catalog.md)。
+另有96份参考资料、486道专题题解和26道项目/手写练习。论文、文档和原帖共496个去重链接，见[来源目录](docs/source-catalog.md)。
 <!-- STATS:END -->
 
 ## 从这里开始
@@ -16,7 +16,7 @@
 |---|---|
 | 看某家公司或方向问过什么 | [网页版面经](https://pyramiding.github.io/llm-interview-warehouse/?view=interviews#library) · [按公司](docs/interviews/by-company.md) · [按方向](docs/interviews/by-topic.md) |
 | 看岗位、确定准备范围 | [找岗位](https://pyramiding.github.io/llm-interview-warehouse/?view=jobs#library) · [岗位备战路线](https://pyramiding.github.io/llm-interview-warehouse/preparation.html) · [27 届校招](https://pyramiding.github.io/llm-interview-warehouse/career.html?module=campus) |
-| 刷题或模拟一轮 | [专题题解](https://pyramiding.github.io/llm-interview-warehouse/?view=questions#library) · [模拟面试与评分](https://pyramiding.github.io/llm-interview-warehouse/career.html?module=mock) |
+| 刷题或模拟一轮 | [专题题解](https://pyramiding.github.io/llm-interview-warehouse/?view=questions#library) · [Agent 开发专项](docs/topics/07-agents-and-tool-use.md#agent-development) · [模拟面试与评分](https://pyramiding.github.io/llm-interview-warehouse/career.html?module=mock) |
 | 查技术方案或做项目 | [团队与技术](https://pyramiding.github.io/llm-interview-warehouse/technology.html) · [技术选型与实测](https://pyramiding.github.io/llm-interview-warehouse/career.html?module=benchmarks) · [项目作品集](https://pyramiding.github.io/llm-interview-warehouse/career.html?module=portfolio) |
 | 找历届赛题 | [算法竞赛清单](https://pyramiding.github.io/llm-interview-warehouse/career.html?module=competitions) |
 | 查研究者、团队或行业动态 | [人物目录](https://pyramiding.github.io/llm-interview-warehouse/?view=people#library) · [话题区](https://pyramiding.github.io/llm-interview-warehouse/?view=discussions#library) · [裁员动态](https://pyramiding.github.io/llm-interview-warehouse/?view=layoffs#library) |
@@ -95,6 +95,7 @@
 
 ## 最近更新
 
+- **2026-12-04** 新增 [Agent 开发专项](docs/topics/07-agents-and-tool-use.md#agent-development) 72 道模拟题，覆盖工具调用、MCP/A2A、上下文、评测和运行时等 12 个方向。 [网页版](https://pyramiding.github.io/llm-interview-warehouse/?view=questions&topic=07#library)
 - **2026-12-01** 增加[岗位备战路线](docs/preparation/role-preparation.md)、[复现记录](docs/technology/reproduction.md)、[模拟面试](docs/career/mock-interviews.md)、[技术实测](docs/career/benchmarks.md)、[27 届校招](docs/career/campus-2027.md)、[项目作品集](docs/career/portfolio.md)和[算法竞赛清单](docs/career/competitions.md)。整理了首页入口和手机端导航。
 - **2026-11-20** 新增 35 篇面经和 47 条官网岗位，复核 39 条已有岗位。 [更新详情](docs/incremental-2026-11-20.md)
 - **2026-11-06** 复核 8 篇面经，补充 32 条改写问题和可读范围说明。 [复核记录](docs/source-verification-2026-11-06.md)

@@ -12,6 +12,12 @@ See [AAE.md](AAE.md) for the full program definition. Besides the optimized code
 
 The methodology is described in the paper [Agentic Algorithm Engineering: Improving Shared-Memory Exact Minimum Cuts](https://arxiv.org/abs/2609.07204) (13th DIMACS Implementation Challenge, to appear), which applies AAE to the shared-memory exact minimum cut solver [VieCut](https://github.com/VieCut/VieCut). See [Citation](#citation) below if you use AAE in your work.
 
+**Video (4.5 min):** how AAE works and what it achieved on VieCut and on pseudoflow.
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=WIEPgF-O2vI"><img src="img/video.jpg" alt="Watch the video: Agentic Algorithm Engineering (YouTube)" width="720"/></a>
+</p>
+
 ## Example Results
 
 AAE sessions on established open-source codes. Every kept change was checked against the original output.
@@ -38,6 +44,19 @@ The full report of the KaHIP `kaffpa` session: 122 experiments, 69 hypotheses (4
 </p>
 <p align="center"><em>Trajectory of the running time over all experiments, and one of the pages per hypothesis (hypothesis, prediction, measurements, verdict, code change)</em></p>
 
+## What's New
+
+**Version 1.13.1 (2026-12-04)**
+
+- **Why not just `/goal`?** New README section on how AAE differs from Claude Code's `/goal`, and on the typical workflow: let AAE run, then merge only the patches that fit.
+
+**Version 1.13 (2026-12-04)**
+
+- **Patch complexity in the report:** the contents and accepted-changes tables have two new columns, *Files* (files touched) and *Lines changed* (added plus removed lines, with a size bar on a log scale). Each experiment page shows the same numbers above its diff, so readers can weigh every gain against the size of the change that produced it.
+- **Plugin directory edition:** `directory-plugin/` (plugin name `agentic-algorithm-engineering`) is generated from the sources by `scripts/build_claude_plugin.py` and ships the skill, the report template and the knowledge base without programs.
+- **Knowledge base:** new entry 044 on replacing hand-written secp256k1 `BigInteger` arithmetic in Java.
+- **Citation:** Zenodo concept DOI in the README, the homepage and `CITATION.cff`.
+
 ## Quick Start
 
 In Claude Code:
@@ -48,6 +67,21 @@ In Claude Code:
 ```
 
 The agent first agrees with you on the benchmark, the metric, the correctness checks and the budget, then runs the loop on its own and leaves the accepted patches and a report. For Codex and other agents, see [Installation](#installation).
+
+## Why Not Just `/goal`?
+
+Claude Code's `/goal` sets a condition that Claude checks before it stops; while the condition is not met, it keeps working. It decides **when to stop**, not what counts as progress or what to try next. A session like `/goal make it 2x faster` judges progress within the session, has no noise bar (a lucky run counts), and leaves all edits in one final diff that is very hard to review.
+
+| | `/goal` "2x faster" | AAE |
+|---|---|---|
+| Benchmark and metric | judged in the session | locked during setup |
+| Noise | no noise bar, a lucky run counts | paired runs, noise bar fixed before the run |
+| History | all edits in one final diff | one commit per experiment, discarded changes reverted |
+| Result | one diff to review as a whole | one numbered patch and one report page per kept change |
+
+This matters for how AAE is typically used: let it run on its own, then go through the numbered patches in `patches/` and their report pages one by one, and merge only the changes that fit your code base (for example, take a 3-line change for a 9% gain and skip a 700-line rewrite for 1%). Each patch is a separate commit, so you can apply a subset with `git am`; a patch that builds on one you skipped may need a small rebase. A single `/goal` diff offers no such choice.
+
+`/goal` can still keep an AAE session alive; it does not replace the method.
 
 ## Algorithm Engineering
 

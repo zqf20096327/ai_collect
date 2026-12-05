@@ -1,7 +1,7 @@
 # @gtrabanco/𝜋-nan-provider
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/version-1.7.2-blue)](https://github.com/gtrabanco/pi-nan-provider/releases)
+[![Version](https://img.shields.io/badge/version-1.8.2-blue)](https://github.com/gtrabanco/pi-nan-provider/releases)
 [![Built with NaN](https://nan.builders/badge/built-with-nan-compact.svg)](https://cloud.nan.builders/r/7GK06FX8)
 
 [NaN Builders](https://cloud.nan.builders/r/7GK06FX8) model provider + a native MCP server for [pi](https://github.com/earendil-works/pi). 
@@ -9,7 +9,7 @@
 Registers the `nan` provider via `pi.registerProvider()` using NaN's OpenAI-compatible API (`https://api.nan.builders/v1`), and registers the community media MCP server via pi's native `pi.registerMcpServer()`.
 
 > [!NOTE]
-> **Requirements:** pi **≥ 1.4.0** (peer range `^1.4.0`). The package is verified against **pi 1.7.0 / pi-ai 1.7.0**; the peer floor only rises on pi minor realigns.
+> **Requirements:** pi **≥ 1.4.0** (peer range `^1.4.0`). The package is verified against **pi 1.8.0 / pi-ai 1.8.0**; the peer floor only rises on pi minor realigns.
 
 ## ✨ Features
 
@@ -23,6 +23,7 @@ Registers the `nan` provider via `pi.registerProvider()` using NaN's OpenAI-comp
 | **Truncated-stream retry** | `supportsFinishReason: true` turns an SSE stream closed before `finish_reason` into a retryable error instead of a silent stall ([#2](https://github.com/gtrabanco/pi-nan-provider/issues/2)). |
 | **Streaming token usage** | `stream_options.include_usage` is on by default, so pi reports real input/output/reasoning/cache counts ([#4](https://github.com/gtrabanco/pi-nan-provider/issues/4), [#7](https://github.com/gtrabanco/pi-nan-provider/issues/7)). |
 | **Reasoning controls** | Per-model `reasoningEffortValues` + `thinkingLevelMap` ([#16](https://github.com/gtrabanco/pi-nan-provider/issues/16)), the reasoning-only stream guard ([#21](https://github.com/gtrabanco/pi-nan-provider/issues/21)), and the per-model max-token field (`qwen3.8-max` keeps `max_completion_tokens`; `qwen3.8-flash` returned to `max_tokens` after NaN's gateway fix, [#34](https://github.com/gtrabanco/pi-nan-provider/issues/34) → [#36](https://github.com/gtrabanco/pi-nan-provider/issues/36)). |
+| **Mid-conversation system messages** | pi's mid-transcript `system` message is sent in place instead of folded into the leading prompt, which keeps NaN's prompt cache alive ([#58](https://github.com/gtrabanco/pi-nan-provider/issues/58)); `NAN_MIDCONVO_SYSTEM` and a per-model `models.json` override turn it off, and a generic 400 caused by the in-place form is collapsed and retried once. |
 | **Model-facts export** | `NAN_MODEL_FACTS` — one frozen, typed entry per billed chat model: limits, cost rates, reasoning contract, tool protocol, `max_tokens` semantics, thinking budget, cache mode and billing class, every cell carrying a provenance id ([#47](https://github.com/gtrabanco/pi-nan-provider/issues/47)). |
 | **Attribution header** | `X-Pi-Provider: gtrabanco/pi-nan-provider@<version>` on every request, removed by `NAN_NO_ATTRIBUTION` (and by pi's install-telemetry opt-out on pi ≤ 1.6). |
 | **Native image models** | `flux-2-klein` and `qwen-image-2.1` registered as pi `type: "image"` models, reachable from codemode and extensions, with pi 1.7's canonical `{ size, aspectRatio }` options. |
@@ -138,6 +139,34 @@ You can override any model's `compat` per-model in `~/.pi/agent/models.json` (pi
 }
 ```
 
+### 💬 Mid-conversation system messages
+
+pi appends a `system` message to the transcript when the prompt is amended or a tool definition changes. Whether it reaches the gateway **in place** or folded into the leading system message is a pi-ai compat flag (`compat.supportsMidConvoSystemMessages`); the catalog declares it **on** for every chat model the owner approved in issue #58 §1.
+
+Collapsing rewrites the request head — the exact prefix a prompt cache keys on — so the whole conversation is re-prefilled:
+
+| Evidence | Result |
+| :--- | :--- |
+| Live probe, 2026-12-03 (`deepseek-v4-flash`, cached prompt tokens) | **0/408** collapsed vs **256/408** in place |
+| Offline corpus, 79,948 turns (2026-11-10 → 12-03) | **94.3 %** of the turn pairs carrying a mid-conversation system message lost more than 5 cache-hit points, vs **6.3 %** of the control |
+| pi-ai 1.8.0's own provider data | on in **13 families** (121 entries): anthropic, openai, openrouter, azure, github-copilot, moonshotai(-cn), kimi-coding, fireworks, opencode(-go), deepseek, openai-codex |
+
+The same probe found `mimo-v2.6-flash` neutral (the same cache either way) and `qwen3.6` block-aligned (in place neither improves nor hurts at 6.4k tokens), so both follow the upstream default. Full probe tables: [issue #58](https://github.com/gtrabanco/pi-nan-provider/issues/58).
+
+| Models | Flag | Why |
+| :--- | :---: | :--- |
+| `deepseek-v4-flash`, `glm5.3`, `glm5.3-flash`, `qwen3.6`, `qwen3.8-flash`, `qwen3.8-max`, `qwen4-35b-a3b`, `qwen4-max`, `kimi-k3.1-pro`, `mimo-v2.6-flash`, `gemma4` | ✅ on | Approved in issue #58 §1: probed live 2026-12-03 for `deepseek-v4-flash`, `glm5.3-flash`, `qwen3.6`, `mimo-v2.6-flash` and `gemma4` (in place accepted, HTTP 200, never worse — 62.7 % cache win on `deepseek-v4-flash`); `qwen4-35b-a3b` probed live 2026-12-04 (HTTP 200, 512/624 cached prompt tokens in place against 256/624 collapsed on a ~3k-char head, 17,152/17,318 on a ~90k-char head); `kimi-k3.1-pro` follows upstream, `glm5.3`, `qwen3.8-flash`, `qwen3.8-max` and `qwen4-max` follow their family's probe and the prefix-superset property |
+| `deepseek-v4-pro` | ❌ off | pi-ai keeps it off on purpose while its sibling `deepseek-flash` is on ([#12658](https://github.com/earendil-works/pi/issues/12658): "gets one merged leading prompt") |
+| `hy4`, `hy4-flash` | ❌ off | **Not probed** (no credits for the run). Off here means "unmeasured", not "rejected": turn it on per session with `NAN_MIDCONVO_SYSTEM=1` if you want to measure it |
+
+Three ways to change it, in the order they apply:
+
+1. **Catalog** (this package): `MANUAL_OVERRIDES` in `scripts/manual-overrides.ts` decides the generated value — an id without `midConvoSystemMessages` inherits the ON default, and `midConvoSystemMessages: false` pins it off. Regenerate with `bun run generate-models`.
+2. **Environment** (any session): `NAN_MIDCONVO_SYSTEM` — `0`/`false`/`no` removes the flag, `1`/`true`/`on` forces it. Re-read on every `getModels()`/`getAllModels()` call, so it applies to the next request without a restart or a republish.
+3. **`models.json`** (your machine): `compat: { "supportsMidConvoSystemMessages": false }`. pi merges compat per field (`mergeCompat`), so this wins last without dropping the other compat keys.
+
+**If the gateway ever rejects the in-place form**, the provider repairs it instead of failing the turn: a NaN `400 Invalid request. Check your request parameters.` on a request that does carry mid-conversation system messages is collapsed and retried **once**, and the event is recorded in `<agentDir>/nan-mid-convo-system.jsonl` (`model`, `observed_at`, `collapsed`). A 400 that is plausibly a context overflow stays with the overflow classifier (issue #3) — a retry cannot shrink the request — and no other error is retried.
+
 ## 🔑 Authentication
 
 `resolve()` checks the stored credential first, then falls back to the matching environment variable.
@@ -171,6 +200,7 @@ The media bridge is **enabled by default** (session-scoped, visible in `/mcp`). 
 >
 > ```json
 > {
+>   "$schema": "https://pi.dev/schemas/mcp.schema.json",
 >   "mcpServers": {
 >     "fetch": { "command": "uvx", "args": ["mcp-server-fetch"] },
 >     "web-search": {
@@ -181,6 +211,8 @@ The media bridge is **enabled by default** (session-scoped, visible in `/mcp`). 
 >   }
 > }
 > ```
+>
+> The `"$schema"` line (pi ≥ 1.8.0) gives editors validation and completion for the file.
 >
 > Re-check `https://api.nan.builders/mcp` periodically: if NaN publishes tools again, this package can
 > restore the bridge.
@@ -524,7 +556,7 @@ NAN_MODEL_FACTS_META.sources["docs"];          // URL + check date
 
 - **Facts, not policy.** The record says what a model *is*. How you use it —
   phases per context, a routing ladder, a cache-warming strategy — stays yours.
-- **One entry per billed chat model** (13 today), keyed by model id. Non-chat
+- **One entry per billed chat model** (14 today), keyed by model id. Non-chat
   endpoints (embedding, rerank, TTS, STT, image, video) are not chat models and
   are not exported.
 - **Provenance per cell.** Every cell names a source id; `NAN_MODEL_FACTS_META.sources`
@@ -555,6 +587,7 @@ Chat models:
 
 | Model | Context | Max Output | Input | Reasoning |
 | :--- | :--- | :--- | :--- | :---: |
+| `qwen4-35b-a3b` | 262,144 | 65,536 | text, image | ✅ |
 | `qwen3.6` | 262,144 | 65,536 | text, image | ✅ |
 | `gemma4` | 262,144 | 32,768 | text, image | ✅ |
 | `deepseek-v4-flash` | 1,048,576 | 32,768* | text, image | ✅ |
@@ -570,7 +603,9 @@ Chat models:
 | `deepseek-v4-pro` | 1,048,576 | 393,216 | text | ✅ |
 
 > [!NOTE]
-> Context windows and max output above are the **documented** values from [the NaN docs](https://nan.builders/docs/models) (checked 2026-11-17), which are the source of truth; models.dev is a downstream mirror a human updates later and may lag. `glm5.3` was premium-only and live-only until NaN removed tier-exclusive models on 2026-11-10; it now ships in the static catalog, **text only** (an image, audio, video or file part — or an earlier turn carrying one — answers `400`, so start a new session or switch models).
+> Context windows and max output above are the **documented** values from [the NaN docs](https://nan.builders/docs/models) (checked 2026-11-17, and 2026-12-04 for `qwen4-35b-a3b`), which are the source of truth; models.dev is a downstream mirror a human updates later and may lag. `glm5.3` was premium-only and live-only until NaN removed tier-exclusive models on 2026-11-10; it now ships in the static catalog, **text only** (an image, audio, video or file part — or an earlier turn carrying one — answers `400`, so start a new session or switch models).
+>
+> `qwen4-35b-a3b` is the Qwen 4 **small** MoE (35B total, 3B active) NaN added in December 2026. It is **not** a larger model: the card bills it like `gemma4` (included in the membership, no counter; only credit-pack accounts draw credits). models.dev provider `nan` does not list it, so it ships as a manual-only catalog entry; without it the live merge would hand it the 128K/4K placeholder.
 >
 > The **larger models** — `kimi-k3.1-pro`, `qwen3.8-max`, `qwen4-max`, `deepseek-v4-pro`, `hy4`, `hy4-flash` — are the ones NaN bills as "larger model" (they use credits faster). The four that entered the catalog on 2026-11-10 were carrying a flat 32,768 max output and no reasoning mapping because the docs did not document them yet; since 2026-11-17 each one declares its own "Max answer" and its documented reasoning behaviour. `qwen4-max` and `hy4-flash` are new ids the catalog did not have (models.dev provider `nan` lists neither; the live `/models` and the docs do). Maximum output is a ceiling, not a request: pi-ai clamps the outgoing budget to the room left in the context window (`clampMaxTokensToContext`), so a 1M-token ceiling on `kimi-k3.1-pro` never turns into an over-context `max_tokens`.
 >
@@ -612,14 +647,15 @@ NaN's `reasoning_effort` parameter controls how much the model thinks before ans
 | `qwen4-max` | `none` · `minimal` · `low` · `medium` · `high` · `xhigh` · `max` | `none` turns reasoning off, `minimal` to `max` steer it, and `max_tokens` bounds reasoning **plus** answer. The docs advise setting a budget: an open-ended answer can run for many minutes |
 | `mimo-v2.6-flash` | `none` · `low` · `medium` · `high` · `max` | `none` turns reasoning off (`minimal` is applied as `low`, `xhigh` as `max`, so those two are not declared separately); reasoning counts inside `max_tokens`. Measured live 2026-10-14: `none` gives 0 reasoning tokens with a full answer |
 | `qwen3.8-max` | `none` | `none` turns reasoning off. `max_tokens` bounds only the visible answer, so the catalog sends `max_completion_tokens` to cap the total. A reasoning budget (`thinking_budget`) is not honoured on this model |
+| `qwen4-35b-a3b` | `none` | Reasons by default; `reasoning_effort: "none"` (or `enable_thinking: false`) turns it off, so `thinking: "off"` sends `none` via the catalog's `thinkingLevelMap`. The docs keep it out of the effort table, so no steering level is declared. `max_tokens` caps the answer at 65,536 tokens, reasoning included |
 | `hy4` | `none` | Reasons by default — the gateway applies `low` when the request names no level, and your own value always wins. `none` turns it off. `max_tokens` bounds reasoning plus answer |
 | `hy4-flash` | `none` | Reasons by default with no default level; `reasoning_effort: "none"` turns it off (it ignores `enable_thinking`). `max_tokens` bounds reasoning plus answer, so a small one can come back empty |
 | `kimi-k3.1-pro`, `deepseek-v4-pro` | *(no mapping declared)* | The docs keep these two out of the reasoning contract and state that the `none` aliases are **not mapped** on them, so the catalog declares no effort values and no `thinkingLevelMap`: `thinking: "off"` sends no parameter and the model decides |
 
 > [!NOTE]
-> **`xhigh` and `max` are opt-in in pi.** pi-ai only offers a model those two levels when its `thinkingLevelMap` declares them (`getSupportedThinkingLevels`; a request for either one is otherwise silently clamped to `high`). The catalog therefore carries identity entries (`xhigh: "xhigh"`, `max: "max"`) on every model whose docs declare a ladder up to `max` — the seven chat models plus `mimo-v2.6-flash`, where the gateway applies `xhigh` as `max`. `hy4`, `hy4-flash` and `qwen3.8-max` document only their off switch, and `kimi-k3.1-pro`/`deepseek-v4-pro` sit outside the contract, so those five stay at `off`…`high`.
+> **`xhigh` and `max` are opt-in in pi.** pi-ai only offers a model those two levels when its `thinkingLevelMap` declares them (`getSupportedThinkingLevels`; a request for either one is otherwise silently clamped to `high`). The catalog therefore carries identity entries (`xhigh: "xhigh"`, `max: "max"`) on every model whose docs declare a ladder up to `max` — the seven chat models plus `mimo-v2.6-flash`, where the gateway applies `xhigh` as `max`. `hy4`, `hy4-flash`, `qwen3.8-max` and `qwen4-35b-a3b` document only their off switch, and `kimi-k3.1-pro`/`deepseek-v4-pro` sit outside the contract, so those six stay at `off`…`high`.
 > [!NOTE]  
-> `maxTokens` can stop before the visible answer on some models. The measured case is `deepseek-v4-flash`: `max_tokens=512` still consumed 13,376 completion tokens, all reasoning (26x the ceiling, issue #16, 2026-09-27). `qwen3.8-max` documents the same shape — `max_tokens` bounds only the visible answer — so its catalog entry sends `max_completion_tokens` to cap the total (2026-11-17 docs). `qwen3.8-flash` was the #34 case (NaN confirmed the same behaviour on 2026-11-11); NaN support reported the gateway fix deployed and validated on 2026-11-17, so package 1.5.7 removed the interim override and it sends the classic `max_tokens` again (issue #36). Per the 2026-11-17 docs, `max_tokens` does bound reasoning plus answer on `qwen4-max` (up to 131,000), `hy4`/`hy4-flash` (up to 64,000) and `mimo-v2.6-flash`. Reasoning alone can still consume the whole budget and end the turn with empty content; that closure carries NaN's `reasoning_only_stream` marker and pi-ai retries the turn (issue #21).
+> `maxTokens` can stop before the visible answer on some models. The measured case is `deepseek-v4-flash`: `max_tokens=512` still consumed 13,376 completion tokens, all reasoning (26x the ceiling, issue #16, 2026-09-27). `qwen3.8-max` documents the same shape — `max_tokens` bounds only the visible answer — so its catalog entry sends `max_completion_tokens` to cap the total (2026-11-17 docs). `qwen3.8-flash` was the #34 case (NaN confirmed the same behaviour on 2026-11-11); NaN support reported the gateway fix deployed and validated on 2026-11-17, so package 1.5.7 removed the interim override and it sends the classic `max_tokens` again (issue #36). Per the 2026-11-17 docs, `max_tokens` does bound reasoning plus answer on `qwen4-max` (up to 131,000), `hy4`/`hy4-flash` (up to 64,000) and `mimo-v2.6-flash`; the 2026-12-04 card says the same for `qwen4-35b-a3b` (capped at 65,536 tokens, reasoning included). Reasoning alone can still consume the whole budget and end the turn with empty content; that closure carries NaN's `reasoning_only_stream` marker and pi-ai retries the turn (issue #21).
 
 
 ---

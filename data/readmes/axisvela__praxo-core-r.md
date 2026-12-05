@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxocore` |
 | Registry | [r-universe](https://axisvela.r-universe.dev/praxocore) |
 | Install | `install.packages("praxocore", repos = "https://axisvela.r-universe.dev")` |
-| Source version | `0.13.0` |
-| Published version | `0.12.0` |
-| Publication status | published 0.12.0 on r-universe; source tag r/v0.13.0; CRAN not published |
-| Canonical source tag | [`r/v0.13.0`](https://github.com/axisvela/praxo-core/tree/r/v0.13.0) |
+| Source version | `0.14.0` |
+| Published version | `0.14.0` |
+| Publication status | published 0.14.0 on r-universe; source tag r/v0.14.0; CRAN not published |
+| Canonical source tag | [`r/v0.14.0`](https://github.com/axisvela/praxo-core/tree/r/v0.14.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/r/ |
@@ -70,6 +70,7 @@ Runnable examples live under [`language/r/examples`](language/r/examples).
 | [event-sink](language/r/examples/event-sink) | This example uses the R Core sink composition to fan out lifecycle and tool events and filter the tool-only stream. |
 | [hitl](language/r/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/r/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, inactive, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/r/examples/kelivela) | This example uses `R/kelivela.R` to write and read a UTF-8 file, list entries, execute a command, expose the five `fs.*` tools, and close the sandbox. |
 | [live-model](language/r/examples/live-model) | This example connects the R Core to an OpenAI-compatible endpoint and registers one low-risk `get_time` tool. |
 | [mcp](language/r/examples/mcp) | This example uses a caller-owned in-process transport with the R MCP client. It covers initialize, `tools/list`, and `tools/call` without a server process. |
 | [provider-fallback](language/r/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

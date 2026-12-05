@@ -52,7 +52,7 @@ No manual formatting. No copy-pasting between ChatGPT and Anki. Paste one API ke
 </table>
 
 - **Four card modes, one thing per card** — Word, Phrase, Sentence, and STEM cards built to stay short, accurate, and spoiler-free. Irregular forms like *went* even get their own card (*go – went – gone*).
-- **Written for your native language** — Confusions and notes target the mistakes speakers of your language actually make (for example, warning Japanese speakers that *claim* doesn't mean クレーム). Learn American English, explained in Chinese (Simplified or Traditional), Japanese, Korean, or Spanish, or in simple English (beta, word and phrase cards); or Latin American Spanish, explained in English, Chinese, Japanese, or Korean. More target languages follow once their cards pass review.
+- **Written for your native language** — Confusions and notes target the mistakes speakers of your language actually make (for example, warning Japanese speakers that *claim* doesn't mean クレーム). Learn American English, explained in Chinese (Simplified or Traditional), Japanese, Korean, or Spanish, or in simple English (beta, word and phrase cards); Latin American Spanish, explained in English, Chinese, Japanese, or Korean; or Japanese or Korean, explained in English or Chinese. More target languages follow once their cards pass review.
 - **Checked on real cards, not just prompted** — Every card type is tested on real output from Gemini, OpenAI, DeepSeek, and Claude (down to each provider's cheapest model), and language pairs ship only after passing review.
 - **Live preview, inline editing & dark-mode themes** — Flip front/back and Light/Dark before saving, edit any field inline, or fix broken LaTeX in one click. Choose from **Rosé Pine**, **Kanagawa**, **Tokyo Night**, and **Gruvbox** — cards follow Anki's night mode automatically across desktop, AnkiDroid, and AnkiMobile.
 - **Works with your existing Anki** — Writes straight to Anki Desktop via AnkiConnect with no duplicate collection, or runs built-in Anki with AnkiWeb sync on a home server/NAS.
@@ -74,13 +74,13 @@ No manual formatting. No copy-pasting between ChatGPT and Anki. Paste one API ke
 
 ### Pick words right out of what you're reading
 
-Switch **Generate** to **From text** and paste a sentence or paragraph. Tap the words and phrases you don't know, and **Sort** turns your marks into a clean list in dictionary form with glosses in your language. From text works for English so far.
+Switch **Generate** to **From text** and paste a sentence or paragraph. Tap the words and phrases you don't know, and **Sort** turns your marks into a clean list in dictionary form with glosses in your language. From text works for English and Spanish so far.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/from-text.png" width="860" alt="From text: words marked in a pasted paragraph, and the list Sort made from them">
 </p>
 
-- **Catches the whole phrase** — Tap *track* in *"I lost track of time"* and AnkiNote extracts *"lose track of"*.
+- **Catches the whole phrase** — Tap *noción* in *"perdí la noción del tiempo"* and AnkiNote extracts *"perder la noción del tiempo"*.
 - **Cards in context** — Each card is generated with its source sentence, so it covers only the sense used there.
 - **Review sentence by sentence** — Uncheck, edit, switch between word and phrase, or add a sentence card before generating.
 
@@ -188,6 +188,7 @@ All API keys and settings stay locally in `~/.config/ankinote/settings.json`. Fo
 
 ## 📚 Documentation
 
+- [Card Types](docs/card-types.md) — what to type for each card type, what the card holds, and how to use From text and STEM
 - [Anki Deck & FSRS Setup](docs/anki-setup.md) — recommended deck presets, sibling burying, and daily limits
 - [Configuration, Providers & Languages](docs/configuration.md) — supported languages, TTS details, system requirements, and environment variables
 - [Docker Deployment Guide](deploy/README.md) — headless & standard stacks, Tailscale, reverse proxies, and migration

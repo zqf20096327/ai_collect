@@ -43,7 +43,9 @@ Claude Code · Codex CLI · Gemini CLI · OpenCode
 
 Nyro ships as a **desktop app** (macOS / Windows / Linux) and a **standalone server binary** for headless and self-hosted deployments.
 
-Build the experimental personal gateway with `cargo build -p nyro --bin openlynx`. With `DEEPSEEK_API_KEY` set, run `openlynx --model deepseek/deepseek-flash` to serve one model at `127.0.0.1:19530`. Use `openlynx --config gateway.yaml` to configure several models or supply your own client keys. [Startup and client keys](docs/standalone/rust-serve.md#single-model-quick-start) · [Built-in providers](docs/standalone/rust-serve.md#built-in-providers) · [YAML example](docs/standalone/openlynx.yaml)
+Build the experimental personal gateway with `make openlynx` (Rust, Node.js 22.13+ and pnpm 11), then run `./target/debug/openlynx`. Open `http://127.0.0.1:19530/console/` to copy client endpoints, see usage and inspect LLM and MCP requests from the local SQLite database. Under **Keys**, choose **Copy key** next to `default` to configure your first client. [Personal SQLite gateway](docs/standalone/rust-serve.md#personal-sqlite-gateway)
+
+To use a YAML file, run `openlynx --config gateway.yaml`. For a single model, set `DEEPSEEK_API_KEY` and run `openlynx --model deepseek/deepseek-flash`. [Single-model quick start](docs/standalone/rust-serve.md#single-model-quick-start) · [Built-in providers](docs/standalone/rust-serve.md#built-in-providers) · [YAML example](docs/standalone/openlynx.yaml)
 
 The resource-based gateway serves LLM and MCP traffic with `openlynx proxy --config resources.yaml`. [Rust proxy guide](docs/standalone/rust-proxy.md)
 

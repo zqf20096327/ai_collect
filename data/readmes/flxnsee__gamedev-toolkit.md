@@ -8,9 +8,9 @@
 
 [![ci](https://img.shields.io/github/actions/workflow/status/flxnsee/gamedev-toolkit/ci.yml?branch=main&style=flat-square&label=ci&logo=githubactions&logoColor=white)](https://github.com/flxnsee/gamedev-toolkit/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-3fb950?style=flat-square)](LICENSE)
-[![skills: 18](https://img.shields.io/badge/skills-18-8957e5?style=flat-square)](#-skills)
+[![skills: 18](https://img.shields.io/badge/skills-19-8957e5?style=flat-square)](#-skills)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-2ea44f?style=flat-square)](https://agentskills.io/specification)
-[![evals](https://img.shields.io/badge/evals-17%20tasks-d29922?style=flat-square)](evals/)
+[![evals](https://img.shields.io/badge/evals-22%20tasks-d29922?style=flat-square)](evals/)
 
 ![Godot 4](https://img.shields.io/badge/Godot-4-478cbf?style=flat-square&logo=godotengine&logoColor=white)
 ![Unity](https://img.shields.io/badge/Unity-2021.3%2B-222c37?style=flat-square&logo=unity&logoColor=white)
@@ -67,7 +67,7 @@ More options under [Install](#-install).
 
 ## 🧰 Skills
 
-Six plugins, 18 skills. Install only the engines you use. ✅ marks skills that ship a script
+Six plugins, 19 skills. Install only the engines you use. ✅ marks skills that ship a script
 which runs against your project.
 
 <table>
@@ -114,6 +114,7 @@ which runs against your project.
 | `unity-csharp` | C# for the project's real version: Unity 6 renames both ways, legacy Input vs Input System, Cinemachine 2/3, missing packages, fake-null `?.`, `new` MonoBehaviour, per-frame GetComponent/Find | ✅ |
 | `unity-project-hygiene` | Missing/orphan `.meta`, duplicate GUIDs, binary scenes, serialization mode, tracked `Library/` | ✅ |
 | `unity-asmdef-graph` | Assembly graph (Mermaid/Graphviz) + cycles, Editor-only references from player code, unguarded `UnityEditor` | ✅ |
+| `unity-addressables-audit` | Assets copied into several bundles or into player and bundle, load keys in code that match no address, deleted entries, local/remote path mix-ups | ✅ |
 | `unity-batchmode` | Headless tests and builds with a build script that sets a real exit code | ✅ |
 
 </td>
@@ -250,18 +251,32 @@ Every skill is checked in CI on **Linux, Windows and macOS**:
 - **Fixture tests:** `tests/` has fixture projects with planted bugs for Godot, Unity, Unreal,
   Roblox and translation files. Each checker must find every one and report nothing on the clean files.
 - **Real Blender:** the scene audit and all four export presets run against a real Blender in CI.
-- **Evals:** [`evals/`](evals/) measures whether the skills actually help: 17 realistic tasks,
+- **Evals:** [`evals/`](evals/) measures whether the skills actually help: 22 realistic tasks,
   each run by an agent with and without the skills and scored by these checkers.
 
-**Published run** (3 runs per task):
+**Published runs**, tasks solved. *Minimal* is a stub skill with the real name, description
+and script, whose body only says to run the script before finishing.
 
-| Model | Without skills | With skills | Steam tasks (without → with) |
+| Run | Without skills | Minimal | With skills |
 | --- | :---: | :---: | :---: |
-| Sonnet | 51 / 51 | 51 / 51 | 6/6 → 6/6 |
-| Haiku | 46 / 51 | **48 / 51** | 1/6 → **5/6** |
+| Haiku, 2 Steam tasks, 10 runs each | 7 / 20 | **20 / 20** | **20 / 20** |
+| Haiku, 4 other rare-rule tasks, 5 runs each | 17 / 20 | 19 / 20 | 18 / 20 |
+| Haiku, 5 Unity, Unreal and Steam tasks, 5 runs each | 22 / 25 | 24 / 25 | 25 / 25 |
+| Sonnet, the 6 rare-rule tasks, 3 runs each | 18 / 18 | 18 / 18 | 18 / 18 |
+| Sonnet, the first 17 tasks, 3 runs each | 51 / 51 | | 51 / 51 |
+| Haiku, all 22 tasks, 5 runs each | | | 107 / 110 |
 
-A Haiku rerun with 10 runs per task on the two Steam tasks confirmed it: **4/20 → 20/20**
-(Fisher's exact test, p < 0.001).
+Sonnet solves every task either way, so for Sonnet the skills add a verification step. Haiku
+is where they matter: without `steam-release-checklist` it leaves `SetLive "default"` in the
+build or uploads junk files, and an earlier rerun found the same gap (**4/20 → 20/20**,
+Fisher's exact test, p < 0.001).
+
+**Most of the value is in the checkers, not the skill text.** A stub skill whose body only says
+"run the script before finishing" solved the Steam tasks as often as the full skill (20/20 each),
+and tied it on the other tasks tried (Haiku 43/45 each, Sonnet 18/18 each). So a skill's main job is getting the agent to find and
+run the right checker for the project. The 8 skills with a checker now keep only how to run it,
+the fixes its messages leave out and the rules no checker tests: half the words, 107/110 solved
+against 106/110 before. [Details](evals/README.md#results).
 
 CI verifies every task's scoring (the broken project fails, a known-good fix passes, plausible
 wrong fixes fail) without spending tokens.
@@ -275,11 +290,13 @@ wrong fixes fail) without spending tokens.
 - [x] `game-localization`: CSV/PO checks for Godot, Unity Localization and Unreal (0.2.0)
 - [x] `steam-release-checklist` (0.2.0)
 - [x] Eval runner, find-the-problem tasks and published results for Sonnet and Haiku ([`evals/`](evals/#results))
+- [x] `unity-csharp`: C# linter for the project's Unity version, Input System and packages (0.5.0)
+- [x] Translation length and plural-rule checks, Steam depots that share files (0.5.0)
+- [x] Skill bodies half as long with the same eval results (0.5.0)
 
 **Next up**
 
 - [ ] `godot-scene-builder`: create scenes and node trees from a spec through Godot's headless API
-- [ ] `unity-addressables-audit`
 - [ ] `unreal-blueprint-audit` via editor Python
 - [ ] `blender-lod-generator`, `blender-collision-from-mesh`, texture baking presets
 - [ ] `game-save-system`, `game-input-remapping`

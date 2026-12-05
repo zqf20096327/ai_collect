@@ -899,7 +899,12 @@ the line you click, and so does **Risk Assessment** when there is no critical or
 high finding. A line above the folded file table names its first files. The key
 findings and the checks that are not green are never folded, and a green CI adds
 no section. Set `REVIEW_SUMMARY_COLLAPSE_ENABLED=false` to keep every section
-open.
+open, `REVIEW_SUMMARY_OPEN_SECTIONS` to a comma-separated list of sections
+that should start expanded (`<details open>`: `changes-overview`,
+`changed-files`, `risk-assessment`, `previous-findings`, `double-check`,
+`what-checked`), or `REVIEW_SUMMARY_WALKTHROUGH_MAX_FILES` to omit the
+**Changed Files** table with a one-line note when changed files exceed that
+limit.
 
 A ribbon under the title answers the first questions without scrolling: what the
 review posts (**Approve**, **Comment** or **Request changes**), how many open
@@ -925,7 +930,11 @@ It costs no model call. By default
 (`REVIEW_SUMMARY_IMPACT_LINE_ENABLED=true`), an **Impact** line names the
 highest severity still open (set `REVIEW_SUMMARY_IMPACT_LINE_ENABLED=false` to
 omit it); it is derived from the findings, not a model's confidence score.
-`REVIEW_SUMMARY_RIBBON_ENABLED=false` leaves the ribbon out.
+The ribbon also includes a heuristic review-time chip
+(`🕐 <15 min`, `🕐 15-30 min`, or `🕐 30+ min`) computed from
+`rawMinutes = 2 + filesChanged + (additions + deletions) / 50 + openFindings * 2`
+(multiplied by `0.6` on a follow-up review); `REVIEW_SUMMARY_REVIEW_TIME_ENABLED=false`
+leaves it out. `REVIEW_SUMMARY_RIBBON_ENABLED=false` leaves the ribbon out.
 
 The ribbon also shows a **Review confidence** score from 1 to 5, with the one
 reason that caps it; `REVIEW_CONFIDENCE_ENABLED=false` leaves it out. It is
@@ -974,6 +983,13 @@ the round reviewed. That commit is where the closure was checked, not necessaril
 it. A reason is shown only when it is one of the bot's fixed sentences (a maintainer's `resolved`,
 the suggested change landing, the code leaving the diff, the model reporting the finding fixed on a
 file that changed); the model's own wording is not repeated. The list covers the latest round only. `REVIEW_SUMMARY_CLOSED_LIST_ENABLED=false` leaves it out.
+
+The summary footer also includes a `[View session]` link to the dashboard session and
+`Last reviewed commit: <sha>` for the reviewed head commit. The link uses `DASHBOARD_URL`
+when it is set; without that setting, dashboard URLs fall back to
+`http://localhost:8080`, so deployments that leave `DASHBOARD_URL` unset should set
+`REVIEW_SUMMARY_DEEP_LINKS_ENABLED=false` to avoid posting a non-routable link.
+Dashboard links may require operator login. The same flag omits both footer lines.
 
 Each PR has one summary comment. The first round posts it; every later round
 finds it by its `<!-- thrillhousebot:summary -->` marker (or, for a summary
@@ -1581,25 +1597,4 @@ on one pull request when it reviews the next. Without it, a finding declined for
 a stable reason (PR #159's "GitHub review threads are flat, every reply's
 `in_reply_to_id` is the thread root") can come back on every later PR.
 `.github/thrillhousebot.md` is still the place for facts you want to write down
-yourself. The feature needs `REVIEW_DECLINE_RECHECK_ENABLED=true`.
-
-**What becomes a learning.** Two things only:
-
-- A decline of a finding, with its reason, once it has survived the
-  [decline re-check](#re-checking-declines). The review must record the finding
-  `justified`, the re-check must have run against the reviewed code, and the
-  reason must not rest on a premise the code could refute. A "this cannot run
-  concurrently" decline (only one caller, runs serially, single-threaded) is
-  never stored, whatever the finding's title, because the code that refutes it
-  (PR #160's unbounded executor) can be outside the diff. Nor is a decline that
-  stood only because the maintainer answered the re-check a second time. The
-  author must have write access, confirmed through the collaborator-permission
-  API.
-- A convention stated with `/remember <text>`.
-
-A 👍/👎 or a bare "not useful" reply says a finding was unwelcome but not why, so
-it is not a learning. It is still recorded as
-[finding feedback](https://devops-thiago.github.io/ThrillhouseBot/feedback/).
-
-**How it is used.** Before each review, the repository's active learnings are
-ranked by how close t
+yourself. The featu

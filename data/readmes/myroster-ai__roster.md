@@ -46,7 +46,8 @@ No signing in and out, and the assistant never sees a token.
 - **You approve every write.** Before anything is created, sent or changed,
   Roster asks you, not the model, and names the account it is about to use.
   An account you only read from can be made read-only, and then its writes are
-  refused without asking.
+  refused without asking. An account your agents work in can be trusted, once,
+  and then its writes go through without asking until you take that back.
 - **One install for a few people.** Each person gets their own API token and
   their own accounts, kept apart inside the database itself.
 - **Nothing leaves your server** except the calls to the apps you connected.
@@ -136,14 +137,14 @@ To use Roster from more than one machine, put it behind HTTPS:
 
 ## Connectors
 
-| App        | What the assistant can do                                       | Setup                              |
-| ---------- | --------------------------------------------------------------- | ---------------------------------- |
-| Linear     | Read issues, teams and projects; create and comment             | None                               |
-| Cloudflare | Read and change anything in the Cloudflare API; search its docs | None                               |
-| Craft      | Search and read documents; create documents, tasks and more     | None                               |
-| Notion     | Search, read and query; create and edit pages, comment          | None                               |
-| ClickUp    | Search and read tasks, lists and docs; create, update, comment  | None                               |
-| Gmail      | Search and read mail, create drafts. Never sends                | Your own Google Cloud OAuth client |
+| App        | What the assistant can do                                        | Setup                              |
+| ---------- | ---------------------------------------------------------------- | ---------------------------------- |
+| Linear     | Issues, projects, milestones, initiatives, updates and documents | None                               |
+| Cloudflare | Read and change anything in the Cloudflare API; search its docs  | None                               |
+| Craft      | Search and read documents; create documents, tasks and more      | None                               |
+| Notion     | Pages, databases, comments, history, meeting notes, calendar     | None                               |
+| ClickUp    | Tasks, comments, docs, chat, lists, tags, time tracking          | None                               |
+| Gmail      | Search and read mail, write drafts. Never sends                  | Your own Google Cloud OAuth client |
 
 Details, limits and step-by-step setup: [docs/connectors.md](docs/connectors.md).
 

@@ -828,6 +828,10 @@ read, hack on, or pin). A few details on the clone path:
   Run as an elevated administrator, it links: 43 of 43 skills were real symlinks on
   Windows 11 with Git for Windows 2.56 (measured 2026-10-22). The no-privilege copy path
   above follows the Git for Windows and MSYS2 docs, and was not measured.
+  `verify-setup.sh` row **1i** (Windows only) checks what stops the hooks there while every
+  other row passes: a `python3` that does not run Python 3.9 or later (a Store app alias with
+  nothing behind it, or Python installed only as `python`/`py`), and hook scripts with CRLF
+  line endings.
 - Prefer no script? Symlink `skills/*/` into `~/.claude/skills/` and `commands/*.md`
   into `~/.claude/commands/` by hand. You then skip what the script adds beyond links:
   the update-reminder hook, the routing-hook, code-rules-hook, zsh EQUALS hook and listing-budget offers, and the
@@ -1202,13 +1206,4 @@ skill, *scope* to one rule file, or *stack* an exact combo.
 > We handle CUI on this service — what does that require of the architecture and
 > data stores?
 
-**Auditing** — say the mode ("audit", "review", "harden"):
-
-> Run a full audit of this repo. Static analysis only, current commit, report
-> with a prioritized roadmap.
-
-> Audit this PR before I merge it.
-
-> Sweep the repo and git history for secrets — rotate-first recommendations.
-
-> Threat-model this service from the code: DFD, trust b
+**Auditing** — say the mode ("audit", "revie

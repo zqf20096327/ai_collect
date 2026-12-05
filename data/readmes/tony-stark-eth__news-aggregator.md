@@ -61,15 +61,16 @@ Want AI summaries, chat and alerts around the clock, for several devices? Run th
 - **Sentiment scoring** — AI-extracted sentiment (-1.0 to +1.0) at zero extra cost, with rule-based keyword fallback
 - **Mood control** — labelled range (-10 to +10) in the feed toolbar re-ranks articles by tone; extreme values filter the opposite tone; chat tone adapts
 - **Reader** — article cards with tone and score chips; full text in a reader pane next to the feed from 1280px (inline below), keys `j` / `k` / `o` / `Esc`
-- **Keyboard shortcuts** — `?` lists them all; `/` search, `g` then `f` / `u` / `s` / `a` / `o` / `p` for Feed, Unread, Saved, Ask, Sources, Pipeline; `b` bookmarks and `v` opens the original of the current article
+- **Keyboard shortcuts** — `?` lists them all; `/` search, `g` then `f` / `u` / `s` / `a` / `o` / `p` for Feed, Unread, Saved, Ask, Sources, Pipeline; `b` bookmarks, `v` opens the original and `s` the story of the current article
 - **Article scoring & ranking** based on recency, source reliability, and category weights
 - **Score explanation tooltip** — hover to see scoring breakdown
 - **Article bookmarks** — save for later, persist per-user, filter dashboard
 - **Mute rules** — hide articles by keyword, source or category from feed, search and unread counts; mute a source or category from the article card (with Undo) and see what your rules hid in the last 7 days
 - **Outgoing feeds** — read your enriched articles (summary, keywords, score and tone) as Atom from any feed reader or as a JSON Feed from a dashboard, all articles, one category or your bookmarks, plus your alert matches and digests as Atom, with a per-user read-only API token; **Subscribe** in the feed toolbar and on the alert and digest pages hands out the URLs of the view you are looking at
 - **Assistants (MCP)** — an MCP server at `/mcp` lets Claude Code, Claude Desktop or any other MCP client search your articles, list the latest ones (by category, unread or bookmarked), read one in full, bookmark or mark articles read, list or create your alert rules, see what your alerts caught and read the newest digest, with the same API token and mute rules as the feeds; **Connect an assistant** on `/api-tokens` shows the setup for Claude Code and Claude Desktop with a new token
-- **Reader apps (Fever and Google Reader API)** — read and sync in Reeder, Unread, Fiery Feeds, ReadKit or Read You (Fever) or in NetNewsWire, Capy Reader, FeedMe or NewsFlash (Google Reader API at `/greader`): sources, categories, read state and bookmarks, with the AI summary on top of each article and your mute rules applied; **Reader apps** on `/api-tokens` shows both server URLs, user name and password
-- **Deduplication** across sources (URL, title similarity, content fingerprint)
+- **Reader apps (Fever and Google Reader API)** — read and sync in Reeder, Unread, Fiery Feeds, ReadKit or Read You (Fever) or in NetNewsWire, Capy Reader, FeedMe or NewsFlash (Google Reader API at `/greader`): sources and categories, with read state and bookmarks synced both ways (mark read, unread and starred in the app), the AI summary on top of each article and your mute rules applied; **Reader apps** on `/api-tokens` shows both server URLs, user name and password
+- **Story clusters** — articles of different sources about the same event become one story: the feed shows one card with an "N sources" badge, unread counts and digests count stories; the story page compares the coverage (timeline, tone spread, wire copy, what each source stresses) and reading one article marks the story read, all without AI
+- **Deduplication** of reposts (URL, and within a source title similarity and content fingerprint); the same item from another source is kept and joins its story
 - **Feed discovery** — paste the address of a website into the source form; "Check feed" lists the RSS and Atom feeds it links to (or finds at common addresses such as `/feed`)
 - **OPML import and export** — bulk source management with duplicate detection
 - **Full-text article fetch (Readability)** — Phase 1.5 pipeline with per-domain rate limiting and per-source toggle
@@ -185,6 +186,7 @@ Copy `.env.example` to `.env.local` and adjust:
 | `FULL_TEXT_RATE_LIMIT_INTERVAL` | Rate limit sliding window (seconds) | `5` |
 | `RETENTION_ARTICLES` | Article retention period | `90` |
 | `RETENTION_LOGS` | Notification/digest log retention | `30` |
+| `COVERAGE_DAILY_LIMIT` | AI coverage comparisons of stories per day (Settings page) | `40` |
 | `SEARCH_REINDEX_DAILY` | Daily full search reindex (maintenance schedule) | `true` |
 
 ### Accounts
@@ -406,6 +408,24 @@ Below the rules, **Hidden in the last 7 days** lists the latest 50 articles your
 
 ![Articles hidden by mute rules](docs/screenshots/mute-rules-hidden.png)
 
+## Story Clusters
+
+When several sources report the same event, the feed shows one card for the story instead of one per source, with an **N sources** badge. The same article from another source, such as wire copy, is kept and joins the story instead of being dropped as a duplicate; only a repost by the same source (same address, same text or almost the same headline) is dropped. When a new source joins a story while the feed is open, the badge counts up in place instead of announcing a new article. An alert rule fires once per story, and the chat assistant sees one article per story. The rules need no AI and no API key: two articles of different sources published within 48 hours belong together when they carry the same text (wire copy) or share enough title words and keywords, unless each headline names something the other does not ("Merz meets Macron in Paris" and "Merz meets Meloni in Rome" stay apart); a story stops taking new articles after seven days, and each new one must match the first, so a story does not grow into an ongoing topic. The card stands for the first article of the story that your filters show: when you mute the first source or have read its article, the next source's article takes its place. When another source joins a story within a day of its first report, the story moves up in the newest-first feed to that report's time, and the card says "new source" with the time. Unread counts and digests count stories; a source's own list and your bookmarks still show every article. `app:cluster-articles --since=7d` groups articles that were stored before; `app:cleanup` removes stories that retention left with one article.
+
+The rules prefer a missed story to a wrong one. They compare words, so headlines in different languages or with very different wording stay apart. With an embedding model configured, the article vectors also group such coverage, across languages too, and take out articles the title rules put into a story by mistake.
+
+The **N sources** badge opens the story page (on a wide screen in the reader pane next to the feed; key `s` on the current card). It lists the articles in the order they were reported, each with its source, the time since the first report ("first", "+40 min", "+2 h"), its tone, the headline in your display language with the original when it was translated, and the summary. "Same text as" marks wire copy, and "Stresses" shows the keywords no other article of the story has. The header names the sources, the first report, the last update and the spread of the tone (lowest, mean, highest). Articles your mute rules hide stay hidden; the page says how many. All of this works without AI.
+
+Opening one article of a story (the reader, the headline or the original) marks every article of the story you can see as read, so the story does not come back under **Unread** with another source's card. Scrolling past a card marks only that card. **Mark story read** on the story page does the same for the whole story. Reader apps and assistants (Fever, Google Reader API, MCP) still mark single items.
+
+With AI, stories with three or more sources also get a short comparison written in the background: an overview of what the reports agree on and where they differ, and for each article what it stresses and what it leaves out, marked "AI" (at most `COVERAGE_DAILY_LIMIT` a day, 40 by default; the rule-based view stays when the model fails).
+
+![A story card with the N sources badge](docs/screenshots/story-cluster-badge.png)
+
+![The story page: every source with time, tone, headline and what only it mentions](docs/screenshots/story-page.png)
+
+![The AI comparison on the story page: overview, and what each source stresses and leaves out](docs/screenshots/story-ai-coverage.png)
+
 ## Outgoing Feeds and API Tokens
 
 `/api-tokens` (sidebar: System → API tokens) issues read-only tokens. A token is shown once; only its SHA-256 hash is stored, and revoking it stops every reader that uses it. With a token, `GET /feeds/articles.json` returns your articles as a [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/), in the dashboard's order and with your mute rules applied. Each item carries the summary, the keywords as `tags` and an `_news_aggregator` object with source, category, score and sentiment. Feed readers get the same items as Atom 1.0 from `/feeds/articles.atom` (summary, category and keywords as `atom:category`, source, score and sentiment in the `na:` namespace). `/feeds/bookmarks.atom` and `/feeds/bookmarks.json` carry your bookmarks.
@@ -512,7 +532,7 @@ Other clients take the URL and the header the same way. The standalone app has n
 
 ## Reader apps (Fever and Google Reader API)
 
-Keep the reader app you like and let the aggregator feed it. `/fever/` speaks the [Fever API](https://feedafever.com/api), which Reeder, Unread, Fiery Feeds, ReadKit and Read You support; `/greader` speaks the Google Reader API (the subset FreshRSS and Miniflux serve), which NetNewsWire, Capy Reader, FeedMe, NewsFlash and Read You support. On **API tokens** → **Reader apps**, **Create a token and show the sign-in** shows, once, what the app asks for: the server URL (Fever or Google Reader), your user name (the account's email, typed exactly as shown for Fever) and a new token as the password. Choose "Fever" as the account type for the Fever server, "FreshRSS" or "Google Reader API" for the `/greader` server.
+Keep the reader app you like and let the aggregator feed it. `/fever/` speaks the [Fever API](https://feedafever.com/api), which Reeder, Unread, Fiery Feeds, ReadKit and Read You support; `/greader` speaks the Google Reader API (the subset FreshRSS and Miniflux serve), which NetNewsWire, Capy Reader, FeedMe, NewsFlash and Read You support. On **API tokens** → **Reader apps**, **Create a token and show the sign-in** shows, once, what the app asks for: the server URL (Fever or Google Reader), your user name (the account's email, typed exactly as shown for Fever) and a new token as the password. Choose "Fever" as the account type for the Fever server, "FreshRSS" or "Google Reader API" for the `/greader` server. Setup per app and what syncs: [docs/reader-apps.md](docs/reader-apps.md).
 
 ![Reader apps on /api-tokens](docs/screenshots/greader-reader-apps.png)
 
@@ -523,7 +543,7 @@ What syncs:
 - Read and unread, saved and unsaved go both ways: saved is a bookmark here. "Mark all read" in the app marks the articles fetched before the app's last refresh, for one feed, one group or everything.
 - Adding, renaming or removing feeds happens on `/sources`, not in the app. Favicons are not sent yet.
 
-The Fever API is only answered with a key: a missing or wrong one gets `{"api_version":3,"auth":0}`. The Google Reader API signs in with `/greader/accounts/ClientLogin` (email and token) and then wants the header `Authorization: GoogleLogin auth=<token>`; without it every call gets `401 Unauthorized`. Its apps read subscriptions, folders (categories), unread counts, streams (all, unread, starred, per feed or folder, with continuation) and items with the same text as Fever; marking read and starring from these apps follows in the next step (`docs/todo/package-14-reader-apps.md`). Revoke the token in the list to sign the app out.
+The Fever API is only answered with a key: a missing or wrong one gets `{"api_version":3,"auth":0}`. The Google Reader API signs in with `/greader/accounts/ClientLogin` (email and token) and then wants the header `Authorization: GoogleLogin auth=<token>`; without it every call gets `401 Unauthorized`. Its apps read subscriptions, folders (categories), unread counts, streams (all, unread, starred, per feed or folder, with continuation) and items with the same text as Fever. Marking read, unread and starred in these apps syncs back (`edit-tag`, `mark-all-as-read` for a feed, a folder or everything up to the time of the app's last refresh), just like in Fever apps; the change needs the action token of `/token` (a wrong or missing one gets `401` with `X-Reader-Google-Bad-Token: true`, on which the apps fetch a new one). Adding, renaming or removing feeds and folders from the app is not supported: manage sources on `/sources`. Revoke the token in the list to sign the app out.
 
 ## OPML Import & Export
 

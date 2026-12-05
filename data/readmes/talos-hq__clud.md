@@ -66,11 +66,13 @@ on native Linux/Windows/macOS runners — see
 curl -fsSL https://raw.githubusercontent.com/zackees/clud/main/install.sh | sh
 ```
 
-**Windows (PowerShell)**
+**Windows (PowerShell — 64-bit Windows 10 or newer)**
 
 ```powershell
 irm https://raw.githubusercontent.com/zackees/clud/main/install.ps1 | iex
 ```
+
+Windows requires **64-bit Windows 10 or newer** (Windows 10/11); Windows 7, 8, and 8.1 are not supported because the native binary imports Windows 8+/10+ APIs from Rust's standard library (including `GetSystemTimePreciseAsFileTime`) and relies on ConPTY.
 
 Both scripts install [`uv`](https://docs.astral.sh/uv) if needed, then `uv tool install clud`, and put `clud` on PATH for new shells. Pin a version with `CLUD_VERSION=2.0.14 curl ... | sh` (POSIX) or `$env:CLUD_VERSION = '2.0.14'; irm ... | iex` (PowerShell). Re-run to upgrade.
 
@@ -105,7 +107,11 @@ mcp_servers:
 
 Use the installed interpreter's absolute path for `command` when Hermes uses a
 different Python environment. The `clud` binary must be on that server's PATH;
-set `CLUD_BIN` to its absolute path if needed. Restart Hermes or use
+set `CLUD_BIN` to its absolute path if needed. When the bridge environment lags
+behind a newer running daemon, it automatically connects over the daemon's
+versioned `/v1` HTTP API (verified via `GET /v1/health`) without restarting or
+downgrading the daemon; run `clud doctor` to check for version divergence across
+the CLI, aliases, and running daemon. Restart Hermes or use
 `/reload-mcp` to refresh discovery.
 
 | Discoverable MCP tool | What Hermes can do |

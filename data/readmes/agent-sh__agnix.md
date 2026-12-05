@@ -3,7 +3,7 @@
   <h1>agnix</h1>
   <p><strong>Lint agent configurations before they break your workflow</strong></p>
   <p>
-    <a href="https://www.npmjs.com/package/agnix"><img src="https://img.shields.io/npm/v/agnix.svg?color=3C873A" alt="npm"></a>
+    <a href="https://www.npmjs.com/package/@avifen/agnix"><img src="https://img.shields.io/npm/v/@avifen/agnix.svg?color=3C873A" alt="npm"></a>
     <a href="https://crates.io/crates/agnix-cli"><img src="https://img.shields.io/crates/v/agnix-cli.svg?color=E57324" alt="Crates.io"></a>
     <a href="https://github.com/agent-sh/agnix/releases"><img src="https://img.shields.io/github/v/release/agent-sh/agnix?color=0A7E8C" alt="Release"></a>
     <a href="https://github.com/agent-sh/agnix/actions/workflows/ci.yml"><img src="https://github.com/agent-sh/agnix/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -19,7 +19,7 @@
 </p>
 <p align="center"><b>Built and maintained with a lot of agent tokens and hours. If it saves you time, <a href="https://github.com/sponsors/avifenesh">sponsoring</a> helps keep it going.</b></p>
 
-<p align="center">Catch broken agent configs before your AI tools silently ignore them.<br>763 rules across Claude Code, Codex CLI, OpenCode, Cursor, Copilot, and more -<br>validating CLAUDE.md, SKILL.md, hooks, MCP configs, and other agent files.</p>
+<p align="center">Catch broken agent configs before your AI tools silently ignore them.<br>764 rules across Claude Code, Codex CLI, OpenCode, Cursor, Copilot, and more -<br>validating CLAUDE.md, SKILL.md, hooks, MCP configs, and other agent files.</p>
 
 <p align="center"><strong>Auto-fix</strong> | <strong><a href="https://github.com/marketplace/actions/agnix-ci">GitHub Action</a></strong> | <strong><a href="https://marketplace.visualstudio.com/items?itemName=avifenesh.agnix">VS Code</a> + <a href="https://plugins.jetbrains.com/plugin/30087-agnix">JetBrains</a> + <a href="https://github.com/agent-sh/agnix/tree/main/editors/neovim">Neovim</a> + <a href="https://zed.dev/extensions?query=agnix">Zed</a></strong></p>
 
@@ -44,16 +44,14 @@
 
 **Bad patterns get amplified.** AI assistants don't ignore wrong configs - they [learn from them](https://www.augmentcode.com/guides/enterprise-coding-standards-12-rules-for-ai-ready-teams).
 
-agnix validates all of it - 763 rules sourced from official specs, academic research, and real-world breakage patterns. Auto-fix included.
+agnix validates all of it - 764 rules sourced from official specs, academic research, and real-world breakage patterns. Auto-fix included.
 
 > **Want to try it first?** [Open the playground](https://agent-sh.github.io/agnix/playground) - paste any agent config, see diagnostics instantly. No install, runs in your browser.
 
 ## Quick Start
 
-On Intel macOS and other platforms without a PyPI wheel, run `cargo install --locked agnix-cli` and then `agnix .`. On supported platforms, run the release directly with uv:
-
 ```console
-$ uvx --from agnix==0.62.1 agnix .
+$ npx @avifen/agnix .
 Validating: .
 
 CLAUDE.md:15:1 warning: Generic instruction 'Be helpful and accurate' [fixable]
@@ -72,9 +70,12 @@ https://github.com/user-attachments/assets/72d5fe7c-476f-46ea-be64-5785cf6d5600
 
 ## Install
 
-npm still serves 0.62.0. Until npm publishing is fixed, install 0.62.1 with pip or Cargo, or download a binary for your platform from [GitHub Releases](https://github.com/agent-sh/agnix/releases/latest).
+From 0.63.0 the npm package is `@avifen/agnix`. The unscoped `agnix` package stays at 0.62.0 and gets no further releases for now.
 
 ```bash
+# npm (recommended, all platforms)
+npm install -g @avifen/agnix
+
 # Homebrew (macOS/Linux)
 brew tap agent-sh/agnix && brew install agnix
 

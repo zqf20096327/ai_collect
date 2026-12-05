@@ -4,47 +4,19 @@
 
 <h1 align="center">TRouteAI</h1>
 
-<p align="center"><strong>Your AI. Your Models. Your Rules.</strong></p>
-
 <p align="center">
-  An open-source, self-hosted AI gateway to route, manage, and optimize multiple LLM providers
-  through a single API.
+  <strong>Free, self-hosted AI gateway: one OpenAI- and Anthropic-compatible API for Claude Code, Codex and your apps, with fallback across 290+ providers.</strong>
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/trouteai"><img src="https://img.shields.io/npm/v/trouteai" alt="npm version"></a>
-  <a href="https://www.npmjs.com/package/trouteai"><img src="https://img.shields.io/npm/dm/trouteai" alt="npm downloads"></a>
-  <a href="https://github.com/allswebtech/trouteai/actions/workflows/ci.yml"><img src="https://github.com/allswebtech/trouteai/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://www.npmjs.com/package/trouteai"><img src="https://img.shields.io/node/v/trouteai" alt="Node.js version"></a>
-  <a href="https://github.com/allswebtech/trouteai/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/trouteai" alt="license: MIT"></a>
-</p>
-
-<p align="center">
-  <a href="#screenshots">Screenshots</a> ·
   <a href="#install">Install</a> ·
   <a href="#connect-your-apps">Connect your apps</a> ·
-  <a href="#host-it-on-a-server">Host it on a server</a> ·
-  <a href="#settings">Settings</a> ·
-  <a href="#faq">FAQ</a> ·
+  <a href="#questions">Questions</a> ·
+  <a href="#facts">Facts</a> ·
   <a href="https://github.com/allswebtech/trouteai/blob/main/CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/allswebtech/trouteai">GitHub</a>
+  <a href="https://www.allsweb.com/trouteai">Website</a> ·
+  <a href="https://www.npmjs.com/package/trouteai">npm</a>
 </p>
-
-Add your AI providers once in a web dashboard, create API keys, and point any OpenAI- or
-Anthropic-compatible app at one base URL: Claude Code, Codex CLI, the OpenAI and Anthropic SDKs,
-and other tools. A **combo** is one model name that tries several provider models in order, or
-with another routing strategy, and falls back on errors and usage limits.
-
-```text
- Claude Code ─┐                               ┌─► OpenAI
- Codex CLI   ─┤                               ├─► Anthropic
- Your app    ─┼─►  TRouteAI  (one /v1 API) ───┼─► Gemini, Groq, Mistral, …
- Any SDK     ─┘    keys · combos · fallback   └─► any OpenAI- or Anthropic-compatible server
-                   usage limits · logs
-```
-
-**Status: stable.** 1.0.9 is the first stable release. Versions 1.0.0 to 1.0.8 were beta
-releases; if you run one of them, update with `trouteai update`.
 
 ## Quick start
 
@@ -58,12 +30,51 @@ to read it). Press **Add account**, then **Connect a coding tool** on Home: it s
 a key and a model name to paste into your app. [Host it on a server](#host-it-on-a-server) has the
 steps for a server.
 
+What you get:
+
+- **One address for every app:** the OpenAI format (`/v1/chat/completions`, `/v1/responses`) and
+  the Anthropic format (`/v1/messages`) on one port.
+- **290+ providers** by API key or account sign-in, among them Kiro, Claude Code, OpenAI Codex,
+  GitHub Copilot, OpenAI, Anthropic, Gemini, OpenRouter and Ollama.
+- **Combos:** one model name that tries several models and falls back on errors and usage limits.
+- **Made for coding tools:** Claude Code lists your models in `/model`, and since 1.1.5 Claude
+  Code on a Kiro account goes straight to Kiro, with thinking shown as it comes.
+- **Yours:** it runs on your computer or server, keeps its data in one local folder and, by
+  default, sends nothing anywhere but to the providers you add.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/allswebtech/trouteai/raw/main/docs/images/dashboard-home-dark.png">
     <img src="https://github.com/allswebtech/trouteai/raw/main/docs/images/dashboard-home.png" alt="The TRouteAI dashboard: connection details for your apps and a live map of your providers" width="900">
   </picture>
 </p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/trouteai"><img src="https://img.shields.io/npm/v/trouteai" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/trouteai"><img src="https://img.shields.io/npm/dm/trouteai" alt="npm downloads"></a>
+  <a href="https://github.com/allswebtech/trouteai/actions/workflows/ci.yml"><img src="https://github.com/allswebtech/trouteai/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/trouteai"><img src="https://img.shields.io/node/v/trouteai" alt="Node.js version"></a>
+  <a href="https://github.com/allswebtech/trouteai/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/trouteai" alt="license: MIT"></a>
+</p>
+
+## How it works
+
+**Your AI. Your Models. Your Rules.** TRouteAI is a free, open-source (MIT), self-hosted AI
+gateway and LLM router. Add your AI providers once in a web dashboard, create API keys, and point
+any OpenAI- or Anthropic-compatible app at one base URL: Claude Code, Codex CLI, the OpenAI and
+Anthropic SDKs, and other tools. A **combo** is one model name that tries several provider models
+in order, or with another routing strategy, and falls back on errors and usage limits.
+
+```text
+ Claude Code ─┐                               ┌─► OpenAI
+ Codex CLI   ─┤                               ├─► Anthropic
+ Your app    ─┼─►  TRouteAI  (one /v1 API) ───┼─► Gemini, Groq, Mistral, …
+ Any SDK     ─┘    keys · combos · fallback   └─► any OpenAI- or Anthropic-compatible server
+                   usage limits · logs
+```
+
+**Status: stable.** 1.0.9 is the first stable release. Versions 1.0.0 to 1.0.8 were beta
+releases; if you run one of them, update with `trouteai update`.
 
 ## Why TRouteAI
 
@@ -219,8 +230,10 @@ curl http://localhost:20017/v1/chat/completions \
 - Requests without `"stream"` are streamed by default; send `"stream": false` for a JSON reply
   (or switch the key to JSON mode in **API Keys**)
 - When every slot of a round-robin combo is in use, a request waits for the first slot that
-  frees, up to the combo's queue timeout (default 120 seconds); after that it gets a 429 that
-  says the gateway is busy, with a `Retry-After`. The header
+  frees, up to the combo's queue timeout (default 45 seconds); after that it gets a 429 that
+  says the gateway is busy, with a `Retry-After`. Inside the same time a turn of a known
+  conversation waits for its own account (full, or cooling down from a short rate limit), and a
+  request whose every account is cooling down waits for the first one that comes back. The header
   `x-trouteai-priority: interactive` or `background` puts a request ahead of or behind the
   others while it waits (`normal` too; any other value counts as no header); with free slots it
   changes nothing. A request without the header waits with its key's **Default priority**,
@@ -395,35 +408,88 @@ The source code is on GitHub: [allswebtech/trouteai](https://github.com/allswebt
 
 Found a security problem? Please report it privately: see [SECURITY.md](https://github.com/allswebtech/trouteai/blob/main/SECURITY.md).
 
-## FAQ
+<a id="faq"></a>
 
-**What is TRouteAI?** An open-source, self-hosted AI router (an LLM gateway): one OpenAI- and
-Anthropic-compatible API in front of many AI providers, with API keys, combos (fallback and load
-balancing) and usage-limit routing, managed in a web dashboard.
+## Questions
 
-**Is it free?** Yes, MIT licensed. You pay only your AI providers, under your own accounts.
+**What is TRouteAI?** TRouteAI is a free, open-source, self-hosted AI gateway (an LLM router).
+It puts one OpenAI- and Anthropic-compatible API in front of many AI providers, with API keys,
+combos (fallback and load balancing) and usage-limit routing, all managed in a web dashboard.
 
-**Where do my keys and prompts go?** Only to the providers you add. TRouteAI runs on your own
-machine or server, stores provider credentials encrypted in a local SQLite database, and sends
-no telemetry.
+**Who is TRouteAI for?** TRouteAI is for people who use Claude Code, Codex CLI or their own apps
+with more than one AI account or API key. It lets every app use one address and one key, and it
+moves to another model or account when one fails or reaches its usage limit.
 
-**What happens when a provider hits its limit?** In a combo, TRouteAI moves to the next model.
-An account whose usage window is used up is skipped without sending it a request until the
+**What do I need to run TRouteAI?** TRouteAI needs Node.js 26 (recommended), 24, or 22.22.2 and
+newer, on Windows, macOS or Linux. It runs on your own computer or on a server; on a server,
+[SixPanel](#sixpanel-recommended) installs it with HTTPS, backups and deploys you can roll back.
+You also need at least one AI provider account or API key.
+
+**How do I install TRouteAI?** Run `npm install -g trouteai`, then `trouteai`, and open
+<http://localhost:20017>. The first dashboard password is random and saved in
+`initial-admin-password.txt` in the data folder (`~/.trouteai` on macOS and Linux).
+
+**Which apps and coding tools work with TRouteAI?** Claude Code, Codex CLI, the OpenAI and
+Anthropic SDKs (Python, JavaScript and others), curl, and any tool that lets you set an OpenAI or
+Anthropic base URL. Claude Code uses `ANTHROPIC_BASE_URL=http://localhost:20017`; OpenAI clients
+use `http://localhost:20017/v1`.
+
+**Which AI providers can I use with TRouteAI?** TRouteAI has 290+ built-in providers, added by
+API key or by account sign-in: among them OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek,
+Groq, Mistral, xAI (Grok), Kiro, Claude Code, OpenAI Codex, GitHub Copilot and Ollama on your own
+computer. Any OpenAI- or Anthropic-compatible server can be added as a custom provider.
+
+**Can I use Claude Code with a Kiro account?** Yes. Add the Kiro account on the Accounts page
+(sign-in with a code) and point Claude Code at TRouteAI. Since 1.1.5, Claude Code requests go
+straight between the Anthropic Messages API and Kiro, and long thinking is shown as it comes.
+
+**What happens when a provider hits its usage limit?** In a combo, TRouteAI moves to the next
+model. An account whose usage window is used up is skipped without sending it a request until the
 window resets. When every account is limited, the client gets `429` with `Retry-After`.
 
-**Does TRouteAI change my conversation?** No. Requests reach the provider as your client built
-them. Prompt compression exists, but it is off unless you turn it on in Settings. A request that
-is too long for the model gets the error your agent knows how to handle (Claude Code compacts
-the conversation by itself).
+**Does TRouteAI change my conversation?** A provider that speaks your client's format gets your
+messages as your client wrote them; any other gets them translated into its own format. On a
+Claude subscription account TRouteAI also adapts the system prompt, the metadata and the cache
+marks as that account requires, and for clients other than Claude Code it breaks up the names of
+other coding tools with an invisible character. Prompt compression exists, but it is off unless
+you turn it on in Settings. A request that is too long for the model gets the error your agent
+knows how to handle (Claude Code compacts the conversation by itself).
 
-**Where should I host it?** On your own computer, install it with npm. On a server,
-[SixPanel](#sixpanel-recommended) is the easiest way: HTTPS, backups and deploys you can roll
-back, with nothing built on the server.
+**What does TRouteAI cost?** TRouteAI is free and MIT licensed. You pay only your AI providers,
+under your own accounts.
 
-**Which Node.js version do I need?** Node.js 26 is recommended; 24, and 22.22.2 or newer also
-work.
+**Is my data sent anywhere?** Your keys and prompts go only to the providers you add. TRouteAI
+stores provider credentials encrypted in a local SQLite database in its data folder and sends no
+telemetry. By default it makes no other call: the check for a newer version is off unless you set
+`TROUTEAI_UPDATE_CHECK=true`.
 
-**How do I reset the dashboard password?** Run `trouteai reset-password`.
+**How do I update, remove or reset TRouteAI?** Stop TRouteAI, then run `trouteai update` to
+install the latest version. `trouteai uninstall` removes it and keeps your data folder unless you
+answer yes. `trouteai reset-password` sets a new dashboard password.
+
+## Facts
+
+- **Name:** TRouteAI. The npm package and the command are both `trouteai`.
+- **Install:** `npm install -g trouteai`, then `trouteai`.
+- **Node.js:** 26 recommended; 24 and newer, or 22.22.2 and newer 22.
+- **Systems:** Windows, macOS and Linux.
+- **Address:** <http://localhost:20017> for the dashboard and the API, on one port.
+- **API:** OpenAI format (`/v1/chat/completions`, `/v1/responses`, `/v1/models`,
+  `/v1/embeddings`) and Anthropic format (`/v1/messages`).
+- **Providers:** 290+ built in, by API key or account sign-in, plus any OpenAI- or
+  Anthropic-compatible server.
+- **Account sign-in:** Kiro, Claude Code, OpenAI Codex and GitHub Copilot, among others.
+- **Routing strategies:** 19, among them in order (`priority`), `round-robin`, `weighted` and
+  `cost-optimized`.
+- **API keys:** required by default (`REQUIRE_API_KEY=true`).
+- **Data folder:** `~/.trouteai` when it exists; otherwise `%APPDATA%\trouteai` on Windows and
+  `$XDG_CONFIG_HOME/trouteai` when that is set. `DATA_DIR` chooses another. The database is
+  `storage.sqlite` in it.
+- **Network:** by default only the providers you add; the update check is off unless
+  `TROUTEAI_UPDATE_CHECK` is on.
+- **Licence:** MIT.
+- **What it does not do:** it does not run models itself (use Ollama for local models), it has no
+  hosted TRouteAI service or account, no telemetry, no cloud sync and no desktop app.
 
 ## License
 

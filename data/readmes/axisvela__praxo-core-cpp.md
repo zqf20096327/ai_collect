@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-cpp` |
 | Registry | [xmake](https://packages.xmake.io/packages/praxo-core-cpp) |
 | Install | `xrepo install praxo-core-cpp` |
-| Source version | `0.12.0` |
-| Published version | `0.9.0` |
-| Publication status | published on xmake 0.9.0; source tag cpp/v0.12.0; vcpkg and Conan submissions open |
-| Canonical source tag | [`cpp/v0.12.0`](https://github.com/axisvela/praxo-core/tree/cpp/v0.12.0) |
+| Source version | `0.13.0` |
+| Published version | `0.12.0` |
+| Publication status | published on xmake 0.12.0; source tag cpp/v0.13.0; next xmake update pending; vcpkg and Conan submissions open |
+| Canonical source tag | [`cpp/v0.13.0`](https://github.com/axisvela/praxo-core/tree/cpp/v0.13.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/cpp/ |
@@ -75,6 +75,7 @@ Runnable examples live under [`language/cpp/examples`](language/cpp/examples).
 | [event-sink](language/cpp/examples/event-sink) | This example uses the C++ Core sink composition to fan out lifecycle and tool events and filter the tool-only stream. |
 | [hitl](language/cpp/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/cpp/examples/identity-policy) | This example binds a trusted principal to C++ Core policy decisions and rejects missing, inactive, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/cpp/examples/kelivela) | Standalone C++ example: `main.cpp` uses `praxo::KelivelaConfig`, `praxo::kelivela_open`, and the five `fs.*` tools with an in-process transport. |
 | [live-model](language/cpp/examples/live-model) | This example connects the C++ Core to an OpenAI-compatible endpoint through the existing `OpenAICompatible` adapter and registers one low-risk `get_time(zone)` tool. The model may only call `get_time`; every other tool call is denied by policy. |
 | [mcp](language/cpp/examples/mcp) | This example uses a caller-owned in-process transport with the C++ MCP client. It covers initialize, `tools/list`, and `tools/call` without a server process. |
 | [provider-fallback](language/cpp/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary error when both fail. |

@@ -10,7 +10,7 @@
   <a href="README.fr.md">Lire en français</a>
 </p>
 
-<p align="center"><sub>Closed beta · macOS 13.3+ · Apple Silicon · Open source</sub><br><a href="https://getressac.app/#invite"><b>Join the beta</b></a></p>
+<p align="center"><sub>Public beta on macOS 13.3+ (Apple Silicon) · Alpha on Linux · Open source</sub><br><a href="https://github.com/kodolaHQ/Ressac/releases/latest"><b>Download</b></a></p>
 
 <p align="center"><img src="docs/images/overview-en.jpg" alt="Ressac: a calm page, the sidebar with its tabs and spaces"></p>
 
@@ -37,7 +37,7 @@ Firefox under the hood, a quiet sidebar, nothing to sign up for, nothing to swit
 *Ressac* is French for backwash: the wave that comes back to the shore. Send the agent out on the web, and it comes back with the answer.
 
 **An agent that browses with you**
-- Claude Code or Codex runs in a sandboxed container, with **your own account**, inside a small Linux machine that Ressac downloads once (about 275 MB) and, on Apple silicon with macOS 14 or later, pauses after 30 seconds without use (its memory is saved to disk and resumed); elsewhere stops after 5 minutes without use (adjustable in Settings › Workshop). At first use Ressac also downloads the pinned version of the agent you chose (about 170 MB), checked against its SHA-256. Docker is not needed.
+- Claude Code or Codex runs in a sandboxed container, with **your own account**, inside a small Linux machine that Ressac downloads once (about 300 MB) and, on Apple silicon with macOS 14 or later, pauses after 30 seconds without use (its memory is saved to disk and resumed); elsewhere stops after 5 minutes without use (adjustable in Settings › Workshop). At first use Ressac also downloads the pinned version of the agent you chose (about 170 MB), checked against its SHA-256. Docker is not needed.
 - In this level the agent has no shell: it reads and writes files in its workspace, and browses through Ressac.
 - The container sees only `~/Ressac/workspace`. Its network goes through an allowlist proxy: Claude, OpenAI, npm, PyPI and GitHub, plus the domains you add in Settings › Agent. On your Mac it reaches only Ressac's own ports; an Ollama you set up as the engine is reached through them, for inference only. The allowlist checks names, so a site sharing a CDN with an allowed domain may still be reached by name tricks over TLS. It gets 2.5 GB of memory (1 GB on an 8 GB Mac) and 1024 processes.
 - Limits, plainly: this stops ordinary leaks, not a targeted and patient injection. In the Workshop (the Lab), an allowed domain can still serve as a channel (a gist with the attacker's token on `api.github.com`, `npm publish`), and Ressac's browsing tools (`open_tab`, `navigate`) open pages in the browser, outside this firewall.
@@ -85,13 +85,14 @@ Off by default; turn it on in Settings › Agent › Usage level, after reading 
 - **AI stays off until you switch it on.** The agent's machine, the local search model and the agent start only once you say yes.
 - **Open source.** Built on Firefox, under the MPL 2.0.
 
-During the beta, Ressac sends crash and error reports (without page addresses) and an anonymous install id to its developer, to fix bugs; turn it off in Settings › Privacy.
+During the beta, Ressac sends crash and error reports (without page addresses) and an anonymous install id to its developer, to fix bugs, only after you answer its notice in the sidebar; turn it off in Settings › Privacy.
 
 ## Get Ressac
 
-Ressac is in closed beta, with a small group of testers. They get a DMG signed and notarized by Apple, and Ressac then updates itself. **To join, ask for an invite on [getressac.app](https://getressac.app/#invite).**
+Download it from the **[latest release](https://github.com/kodolaHQ/Ressac/releases/latest)**. Ressac then updates itself.
 
-- **To browse**: macOS 13.3 or later, Apple Silicon.
+- **macOS (beta)**: the DMG, signed and notarized by Apple. macOS 13.3 or later, Apple Silicon.
+- **Linux (alpha)**: the AppImage, for x86_64, on Ubuntu 22.04 or a newer system. Expect rough edges. It updates through AppImageUpdate, Gear Lever or AppImageLauncher. The agent's machine needs KVM (`/dev/kvm` open to your user).
 - **For the agent**: a Claude or ChatGPT account (or an API key, or, optionally, your own [Ollama](https://ollama.com) for local models). Nothing else to install: Ressac downloads the agent's machine at first use.
 - **For local AI**: nothing to install. When you switch AI on, Ressac downloads its small search model once, EmbeddingGemma (334 MB), checked against its SHA-256. Widget sorting, summaries and action pages are written by your agent instead (your Claude Code or Codex account, an API key, or your Ollama), so one of them must be set up.
 

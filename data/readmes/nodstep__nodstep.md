@@ -19,7 +19,7 @@ whatever the company's rules say they must. Every step is visible and recorded.
 
 **Open source · Self-hosted · Apache 2.0**
 
-[![Watch the Nodstep introduction on YouTube](docs/images/video-thumbnail.jpg)](https://www.youtube.com/watch?v=01jDar4SzdQ)
+https://github.com/user-attachments/assets/837c9b28-f10d-4045-9b59-156ac4229b47
 
 > **Early release.** Nodstep is under active development. Begin with sample
 > data and test workflows before connecting live business systems.
@@ -64,9 +64,9 @@ arrives in a shared mailbox.
 
 | | |
 | --- | --- |
-| **Describe a process in plain language** | AI drafts the workflow. It stays a draft until someone with the right permission reviews, tests and approves it. |
+| **Describe a process in plain language** | AI drafts the workflow. It stays a draft until a system admin reviews, tests and approves it. |
 | **Set approval rules** | Decide which requests proceed automatically and which go to a person, a group or the requester's manager. |
-| **Give each team the right access** | Groups decide who may start, approve, change and put each workflow into use. |
+| **Give each team the right access** | Groups decide who may start each workflow and who may approve its steps. Only system admins change workflows and put them into use. |
 | **Connect existing systems** | Add actions from MCP servers and REST APIs, such as looking up an order or updating a spreadsheet. Each action is classified as reading or changing data. |
 | **Change a process safely** | Every change is a new version, tested before it replaces the one in use. |
 | **Review what happened** | Job timelines, received email and an append-only audit log show who did what. |
@@ -95,19 +95,16 @@ cd nodstep
 docker compose up --build
 ```
 
-Open <http://localhost:3000>. The setup page asks for a setup code, which is
-written to the server log. To show it, run this command, with `/opt/nodstep`
-replaced by the folder Nodstep was cloned into:
+Once Nodstep is running, the terminal shows:
 
-```bash
-docker compose --project-directory /opt/nodstep logs app | grep -A3 "setup code"
+```text
+Open http://localhost:3000 and enter this setup code:
+
+    XXXX-XXXX-XXXX-XXXX
 ```
 
-Without Docker, the code is in the API server's log:
-
-```bash
-sudo journalctl -u nodstep | grep -A3 "setup code"
-```
+If it has scrolled out of sight, run `docker compose logs app` in the same
+folder and look for "setup code".
 
 The setup wizard creates the first administrator and connects the AI model.
 Email can be connected later. To create a first workflow, open **Workflows**,

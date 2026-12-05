@@ -100,6 +100,8 @@ Already have Node.js 18.18+? Run:
 npx termexo@latest
 ```
 
+You can also install through [GitHub Packages](packages/termexo/README.md#github-packages).
+
 Windows requires Windows 10 build 17763+ and WebView2 Chromium 111+. Mac builds require macOS 12+ on Apple Silicon or Intel. Linux builds support x64 with glibc, GTK 3, WebKitGTK 4.1 and a graphical desktop session. The same npm package contains four builds across these three operating systems and selects the matching application locally.
 
 On Mac, npm caches the complete app and opens it through Launch Services. On Linux, install the required system libraries first; npm does not install desktop libraries or run `sudo`. API key storage requires an unlocked Secret Service keyring. See the [npm installation guide](packages/termexo/README.md#linux-system-libraries) for the Ubuntu command and platform requirements. Linux ARM and Alpine/musl builds are not included.
@@ -165,7 +167,7 @@ Keep the token private. Closing Termexo or stopping the PC ends the running proc
 
 ## Latest release
 
-**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. The [v0.20.0 release notes](docs/releases/v0.20.0.md) cover full Kimi Code CLI integration, a refined terminal tab strip and pane header, and workspace agent-icon terminal switching.
+**[Stable release and installers](https://github.com/gemron/Termexo/releases/latest)**. The [v0.20.1 release notes](docs/releases/v0.20.1.md) cover proxy-auth connection test and npm-proxy updater fixes, fractional-DPI floating widget canvas fixes, and docked active tabs with refined sidebars.
 [Full changelog](CHANGELOG.md).
 
 If Termexo helps your workflow, a **Star on this repository** helps other developers discover it.
@@ -519,7 +521,8 @@ identifiers still use a legacy name. This does not affect the Termexo product na
 | V0.18.6 | Live agent install/update output, no automatic timeout, and manual stop & retry | Released |
 | V0.18.7 | Resumable direct Antigravity (`agy`) downloads with live progress and Windows post-update reopen fix | Released |
 | V0.19.0 | Four color themes, interface typography and per-session Antigravity status lines | Released |
-| V0.20.0 | Full Kimi Code CLI integration, refined terminal tab strip & pane header, and workspace agent-icon switching | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
+| V0.20.0 | Full Kimi Code CLI integration, refined terminal tab strip & pane header, and workspace agent-icon switching | Released |
+| V0.20.1 | Proxy-auth test & npm-proxy updater fixes, fractional-DPI floating HUD fix, and docked fused tabs & sidebars | See [Releases](https://github.com/gemron/Termexo/releases) for installer availability |
 | V1.0 | Stability, security hardening, and recovery experience | Planned |
 
 See [open issues](https://github.com/gemron/Termexo/issues) for ongoing work and
@@ -553,6 +556,15 @@ With the local development server running, regenerate the README screenshots wit
 ```sh
 npm run capture:readme
 ```
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=gemron%2Ftermexo&amp;type=date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=gemron%2Ftermexo&amp;type=Date&amp;theme=dark" />
+    <img src="https://api.star-history.com/svg?repos=gemron%2Ftermexo&amp;type=Date" alt="Termexo GitHub stars over time" />
+  </picture>
+</a>
 
 ## Contributing
 

@@ -1,9 +1,9 @@
 <!-- ========================= -->
 <!--      DDLSim-Lab           -->
 <!-- ========================= -->
-
+<!-- Verified on DartNode: DNOS-807ED691 -->
 <p align="center">
-  <!-- Temporary placeholder logo (replace later with your own file if you wish) -->
+  <!-- Project Logo -->
   <img src="https://placehold.co/240x240/111111/FFFFFF?text=DDLSim-Lab" alt="DDLSim-Lab placeholder logo" width="180" />
 </p>
 
@@ -33,6 +33,19 @@
   <img src="https://img.shields.io/badge/Monitoring-Prometheus%20%7C%20Grafana-orange?logo=prometheus&logoColor=white" alt="Prometheus Grafana">
   <img src="https://img.shields.io/badge/Communication-ZeroMQ-green?logo=zeromq&logoColor=white" alt="ZeroMQ">
 </p>
+
+
+---
+
+
+<!-- ========================= -->
+<!--      Powered by DartNode  -->
+<!-- ========================= -->
+[![Open-Source Infrastructure Sponsored by Servers Are Up](https://serversareup.com/api/badges/open-source)](https://serversareup.com/open-source?promo=WELCOME20)
+
+[Hosted on CubePath](https://cubepath.com/?utm_source=open-source&utm_medium=referral&utm_campaign=hosted-on-cubepath)
+
+[![Open-Source Infrastructure Sponsored by Servers Are Up](https://serversareup.com/api/badges/open-source)](https://serversareup.com/open-source)
 
 ---
 

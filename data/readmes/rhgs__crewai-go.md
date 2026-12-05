@@ -43,6 +43,7 @@
 - [MCP](#mcp-model-context-protocol)
 - [Flows](#flows)
 - [Progress & warnings](#progress--warnings)
+- [Inter-agent delegation](#inter-agent-delegation)
 - [Memory](#memory)
 - [Examples](#examples)
 - [Documentation](#documentation)
@@ -52,6 +53,7 @@
 - [v1 scope (by design)](#v1-scope-by-design)
 - [Contributing](#contributing)
 - [License](#license)
+- [Changelog](#changelog)
 
 ---
 
@@ -59,13 +61,13 @@
 
 - 🧩 **Simple, composable API** — `Agent`, `Task`, `Crew`, `Tool`, `LLM`, plus typed `Flow[S]`.
 - ⚡ **No dependencies** — stdlib only; small, fast builds.
-- 🔌 **Any LLM** — OpenAI (and compatible: Ollama, Groq, Azure…), Anthropic (Claude), or your own implementation of the `LLM` interface.
+- 🔌 **Any LLM** — OpenAI (and compatible: Ollama, Groq, Azure…), Anthropic (Claude), OrcaRouter (gateway), or your own implementation of the `LLM` interface.
 - 🛠️ **Tools via ReAct** — agents reason and call tools in plain text.
 - 📋 **Structured output** — tasks can require JSON validated against a JSON Schema, with a bounded repair loop.
 - 🛡️ **Guardrails** — code-enforced post-output validation that blocks publication of outputs violating business invariants.
 - 📌 **Facts & provenance** — first-class Fact type populated only by deterministic connector tools, never by the LLM, with full provenance metadata.
-- 🔧 **Native tool calling** — use provider-native function calling (OpenAI, Anthropic, Ollama) instead of text-based ReAct, with automatic fallback and full trace observability.
-- 🔎 **Web search** — agent-driven search via the `WebSearcher` interface (Ollama, OpenAI, Anthropic, xAI) or model-driven search via `WebSearchTool` with 7 providers (Wikipedia, LangSearch, Serpstack, DuckDuckGo, Google, Brave). SSRF-protected.
+- 🔧 **Native tool calling** — use provider-native function calling (OpenAI, Anthropic, Ollama, xAI, OrcaRouter) instead of text-based ReAct (opt-in via `Agent.ToolMode`), with full trace observability.
+- 🔎 **Web search** — agent-driven search via the `WebSearcher` interface (Ollama, OpenAI, Anthropic, xAI, OrcaRouter) or model-driven search via `WebSearchTool` with 6 providers (Wikipedia, LangSearch, Serpstack, DuckDuckGo, Google, Brave). SSRF-protected.
 - 📝 **Structured logging via `log/slog`** — inject a custom `*slog.Logger` on `Crew` and `Agent`, with backward-compatible `Verbose` fallback.
 - ⚡ **Async waves (v0.6)** — independent `Task.Async` tasks overlap under
   Sequential/Hierarchical; `Task.Context` is the DAG; **declaration-order fold
@@ -86,6 +88,7 @@
 - 🔌 **MCP** — connect to Model Context Protocol servers and expose their tools as `crewai.Tool` (schema-preserving).
 - 📡 **Progress & warnings** — real-time `WithProgress` callbacks and per-task non-fatal warnings.
 - 🌊 **Streaming** — optional `StreamingLLM` + `Crew.WithStream` for final-answer token deltas (ReAct/native no-tools); Task/Agent demux on Async waves.
+- 🧮 **Token usage** — provider-reported tokens (input, output, cache, reasoning) per task, agent and crew on every call path, streaming included.
 - 🔀 **Flows** — typed `Flow[S]` event-driven runner (`Start` / `Listen` / `Router`) that composes crews as steps without replacing Sequential/Hierarchical/Staged.
 - 📊 **Lifecycle events** — `WithEvents` / `CrewEvent` metadata telemetry (llm_call, react turns, repairs) alongside Progress.
 - ✅ **Testable** — mock LLM included; ~90% core coverage.
@@ -115,7 +118,7 @@
 
 ## Installation
 
-Requires **Go 1.24+**.
+Requires **Go 1.26+**.
 
 ```bash
 go get github.com/rhgs/crewai-go@latest
@@ -193,6 +196,7 @@ import (
 	"github.com/rhgs/crewai-go/llm/openai"
 	"github.com/rhgs/crewai-go/llm/anthropic"
 	"github.com/rhgs/crewai-go/llm/ollama"
+	"github.com/rhgs/crewai-go/llm/orcarouter"
 	"github.com/rhgs/crewai-go/llm/xai"
 	"github.com/rhgs/crewai-go/llm/mock" // for tests
 )
@@ -216,6 +220,9 @@ llm := xai.New("grok-4")
 df := xai.NewDeviceFlow(clientID)
 ts, _ := xai.LoadTokenSource("~/.crewai-xai-token.json", df)
 llm := xai.NewWithOAuth("grok-4", ts)
+
+// OrcaRouter (OpenAI-compatible gateway: 200+ models, auto-routing)
+llm := orcarouter.NewAuto() // uses ORCAROUTER_API_KEY
 ```
 
 | Provider | Package | Authentication |
@@ -226,7 +233,12 @@ llm := xai.NewWithOAuth("grok-4", ts)
 | Ollama Cloud | `llm/ollama` (`NewCloud`) | `OLLAMA_API_KEY` |
 | xAI (Grok) — API key | `llm/xai` (`New`) | `XAI_API_KEY` |
 | xAI (Grok) — subscription | `llm/xai` (`NewWithOAuth`) | OAuth Device Flow |
+| OrcaRouter (gateway) | `llm/orcarouter` (`New` / `NewAuto`) | `ORCAROUTER_API_KEY` |
 | Mock (tests) | `llm/mock` | none |
+
+> **OrcaRouter partner link:** [create your key here](https://www.orcarouter.ai/ref/ref_254822a9fa2fcbb44486)
+> to support the project at no extra cost — OrcaRouter adds zero markup on
+> tokens. This is an affiliate/partner link; the price you pay is the same.
 
 See [`docs/llms.md`](docs/llms.md) for all options.
 
@@ -265,7 +277,7 @@ The agent uses tools via the **ReAct** protocol (`Thought → Action → Action 
 
 ## Native tool calling
 
-For providers that support native function calling (OpenAI, Anthropic, Ollama), set `Agent.ToolMode` to use the provider's built-in tool calling instead of text-based ReAct:
+For providers that support native function calling (OpenAI, Anthropic, Ollama, xAI, OrcaRouter; also `llm/mock` for tests), set `Agent.ToolMode` to use the provider's built-in tool calling instead of text-based ReAct:
 
 ```go
 llm := ollama.New("llama3.2")
@@ -287,7 +299,7 @@ for _, trace := range out.TasksOutput[0].ToolTraces {
 }
 ```
 
-When `ToolMode` is `"native"` but the LLM does not implement `ToolCallingLLM`, the executor returns `ErrNativeToolsUnsupported`. The default (`""` or `"react"`) uses the existing ReAct loop — no changes to existing code. Details in [`docs/tools.md`](docs/tools.md).
+When `ToolMode` is `"native"` but the LLM does not implement `ToolCallingLLM`, the executor returns `ErrNativeToolsUnsupported`. The default (`""` or `"react"`) uses the existing ReAct loop — no changes to existing code. Details in [`docs/tools.md`](docs/tools.md#native-tool-calling).
 
 ## Web search
 
@@ -295,7 +307,7 @@ Web search is available in two patterns — agent-driven (Go code controls queri
 
 ### Agent-driven: `WebSearcher` interface
 
-For LLM providers that have a native web search API (Ollama Cloud, OpenAI, Anthropic, xAI), call `SearchWeb` directly from Go code:
+For LLM providers that have a native web search API (Ollama Cloud, OpenAI, Anthropic, xAI, OrcaRouter), call `SearchWeb` directly from Go code:
 
 ```go
 import "github.com/rhgs/crewai-go"
@@ -319,6 +331,7 @@ for _, hit := range hits {
 | **OpenAI** | `web_search_options` in Chat Completions (NOT `tools`); requires search models (`gpt-4o-search-preview`, `gpt-5-search-api`); results as nested `url_citation` annotations |
 | **Anthropic** | `web_search_20250305` server tool; results as `web_search_tool_result` blocks with `encrypted_content` |
 | **xAI (Grok)** | Delegates to the OpenAI-compatible client |
+| **OrcaRouter** | Delegates to the OpenAI-compatible client; requires a search-capable model |
 
 ### Model-driven: `WebSearchTool`
 
@@ -332,18 +345,18 @@ search := tools.NewWebSearch(nil)
 
 // LangSearch (100% free, semantic summaries) — general web search.
 // Get a free key at https://langsearch.com
-search := tools.NewWebSearch(tools.NewLangSearch("LANGSEARCH_API_KEY"))
+search := tools.NewWebSearch(tools.NewLangSearch("")) // reads LANGSEARCH_API_KEY
 
 // Serpstack (1000 free searches/month) — Google SERP data.
-search := tools.NewWebSearch(tools.NewSerpstack("SERPSTACK_API_KEY"))
+search := tools.NewWebSearch(tools.NewSerpstack("")) // reads SERPSTACK_API_KEY
 
 // Google Custom Search (requires API key + CSE ID).
-search := tools.NewWebSearch(tools.NewGoogleSearch("GOOGLE_API_KEY", "GOOGLE_CSE_ID"))
+search := tools.NewWebSearch(tools.NewGoogleSearch("", "")) // reads GOOGLE_API_KEY / GOOGLE_CSE_ID
 
 // Brave Search (requires API key).
-search := tools.NewWebSearch(tools.NewBraveSearch("BRAVE_API_KEY"))
+search := tools.NewWebSearch(tools.NewBraveSearch("")) // reads BRAVE_API_KEY
 
-// DuckDuckGo (no key, but may be blocked by captcha).
+// DuckDuckGo — deprecated (often blocked by captcha); prefer Wikipedia or Brave.
 search := tools.NewWebSearch(tools.NewDuckDuckGoSearch())
 
 agent.WithTools(search)
@@ -372,7 +385,7 @@ If no logger is injected, `Kickoff` creates a text-format logger on stderr. The 
 
 | `Verbose` | Default level | Effect                                                  |
 |-----------|---------------|---------------------------------------------------------|
-| `false`   | `LevelError`  | Only warnings and errors (matches legacy nop behavior). |
+| `false`   | `LevelError`  | Only errors (matches legacy nop behavior).              |
 | `true`    | `LevelDebug`  | Everything: debug, info, warn, error.                   |
 
 When `WithLogger` is used, the injected logger is used as-is — the caller controls the level and handler.
@@ -410,31 +423,7 @@ Subpackages (`llm/*`, `tools/*`) do not log internally — they return errors th
 
 `WithLogger` is **not concurrent-safe**. Set the logger before calling `Kickoff`/`Execute` and do not mutate it concurrently. Multiple sequential calls to `WithLogger` are idempotent — the last call wins.
 
-```go
-log := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
-    Level: slog.LevelDebug,
-}))
-
-crew := crewai.NewCrew(agents, tasks).WithLogger(log)
-agent := crewai.NewAgent("a", "g", "b", llm).WithLogger(log)
-```
-
-If no logger is injected, `Kickoff` creates a text-format logger on stderr. The default level depends on `Crew.Verbose`:
-
-| `Verbose` | Default level | Effect                                                  |
-|-----------|---------------|---------------------------------------------------------|
-| `false`   | `LevelError`  | Only warnings and errors (matches legacy nop behavior). |
-| `true`    | `LevelDebug`  | Everything: debug, info, warn, error.                   |
-
-When `WithLogger` is used, the injected logger is used as-is — the caller controls the level and handler. `Agent.Execute` (standalone, without a crew) falls back to `slog.Default()` unless `Agent.WithLogger` is set.
-
-Example log line (JSON handler):
-
-```json
-{"time":"...","level":"INFO","msg":"agent thought","agent":"Poet","output":"Final Answer: ..."}
-```
-
-Subpackages (`llm/*`, `tools/*`) do not log internally — they return errors that the executor logs at the appropriate level.
+`Agent.Execute` (standalone, without a crew) falls back to `slog.Default()` unless `Agent.WithLogger` is set.
 
 ## Processes: Sequential, Hierarchical, and Staged
 
@@ -760,9 +749,31 @@ go run ./examples/xai_oauth
 | MCP | [EN](docs/en/mcp.md) | [PT](docs/pt-BR/mcp.md) |
 | Decision log | [EN](Plan/DECISIONS.md) | [PT](Plan/DECISIONS.pt-BR.md) |
 | Plan / Roadmap | [EN](Plan/PLAN.md) | [PT](Plan/PLAN.pt-BR.md) |
-| Security policy | [EN](SECURITY.md) | — |
+| Security policy | [EN](SECURITY.md) | [PT](SECURITY.pt-BR.md) |
 
-### What's new in v1.0.0
+### What's new in v1.2.0
+
+Additive release on the v1 contract. Requires Go 1.26+ (unchanged since v1.1.0).
+
+| Feature | Description | Docs (EN) | Docs (PT) |
+|---------|-------------|-----------|-----------|
+| **Token usage** | `CrewOutput.Usage`, `UsageByAgent`, `TaskOutput.Usage`, `FlowResult.Usage`: provider-reported input, output, cache and reasoning tokens on every call path (ReAct, native tools, repairs, loop evaluator, manager, delegation, streaming). | [docs/crews.md](docs/crews.md#token-usage) | [docs/pt-BR/crews.md](docs/pt-BR/crews.md#uso-de-tokens) |
+| **`ReportUsage`** | One call for custom LLMs; no interface change. `ContextWithUsage` + `UsageCollector` observe usage outside `Kickoff`. | [docs/llms.md](docs/llms.md#token-usage) | [docs/pt-BR/llms.md](docs/pt-BR/llms.md#uso-de-tokens) |
+| **Providers** | OpenAI / xAI / OrcaRouter, Anthropic (cache-aware), Ollama report on `Call`, `CallWithTools`, `WebSearch` and `CallStream`. Streaming OpenAI requests send `stream_options.include_usage` (`WithStreamUsage(false)` to opt out). | [docs/llms.md](docs/llms.md#token-usage) | [docs/pt-BR/llms.md](docs/pt-BR/llms.md#uso-de-tokens) |
+| **Example** | `examples/usage` (offline). | [examples/](examples/) | [examples/](examples/) |
+
+#### Previously in v1.1.0
+
+Additive release on the v1 contract. **Requires Go 1.26+** (Go 1.24/1.25 are past end of support; stay on `v1.0.0` if you cannot upgrade Go).
+
+| Feature | Description | Docs (EN) | Docs (PT) |
+|---------|-------------|-----------|-----------|
+| **OrcaRouter provider** | `llm/orcarouter`: OpenAI-compatible gateway with `orcarouter/auto` routing, fallback chains (`WithFallbackModels`) and session affinity (`WithSessionID`). Tool calling, streaming and web search work unchanged. | [docs/llms.md](docs/llms.md#orcarouter-gateway) | [docs/pt-BR/llms.md](docs/pt-BR/llms.md#orcarouter-gateway) |
+| **Gateway hooks** | `llm/openai`: `WithHeader` / `WithHeaders` / `WithExtraBody` for any OpenAI-compatible gateway. `Authorization` and `Content-Type` stay protected. | [docs/llms.md](docs/llms.md#gateway-hooks) | [docs/pt-BR/llms.md](docs/pt-BR/llms.md#hooks-de-gateway) |
+| **Supported Go** | `go 1.26` minimum, toolchain `go1.26.11` (`govulncheck` clean); CI on 1.26.x and 1.27.x. | [CHANGELOG](CHANGELOG.md) | [CHANGELOG](CHANGELOG.pt-BR.md) |
+| **Example** | `examples/orcarouter`. | [examples/](examples/) | [examples/](examples/) |
+
+#### Previously in v1.0.0
 
 API freeze of the v0.9.0 surface. **v1.x is additive** — breaking changes require a `v2` module path. Not a new epic.
 
@@ -788,7 +799,7 @@ API freeze of the v0.9.0 surface. **v1.x is additive** — breaking changes requ
 
 **Also in v0.3.0**: native tool calling, web search, structured logging via `log/slog`, secret redaction.
 
-See the [CHANGELOG](CHANGELOG.md) for the full list of changes and the [v1.0.0 release](https://github.com/rhgs/crewai-go/releases/tag/v1.0.0) for details.
+See the [CHANGELOG](CHANGELOG.md) for the full list of changes and the [v1.2.0 release](https://github.com/rhgs/crewai-go/releases/tag/v1.2.0) for details.
 
 
 ## Tests
@@ -828,12 +839,11 @@ Tests are **hermetic**: they use the `mock` LLM and `httptest`, with no real net
 | **Async waves under Sequential/Hierarchical** | ✅ `Task.Async` + DAG via `Task.Context`; declaration-order fold; worker cap default 8 | ⚠️ async exists via asyncio / event loops, not as a first-class wave scheduler with barrier fold |
 | **Pluggable long-term memory (stdlib)** | ✅ `MemoryStore` + JSONL `FileStore` + optional cosine embeddings; zero extra deps | ⚠️ typically needs Chroma/external vector stores |
 | **Agentic loop** | ✅ opt-in Plan-Execute-Evaluate-Refine with independent evaluator and bounded refinements | ⚠️ agentic workflows exist, but not as a first-class Plan-Execute-Evaluate-Refine loop with score threshold |
-| **Native tool calling with fallback** | ✅ `Agent.ToolMode` auto-falls back to ReAct if provider doesn't support `ToolCallingLLM` | ❌ no automatic fallback; requires compatible provider |
-| **Facts & provenance** | ✅ first-class `Fact` type with `source_org`, `source_url`, `payload_hash`, `collection_time` — populated only by deterministic tools, never by the LLM | ❌ no provenance tracking; LLM can hallucinate "facts" |
+| **Facts & provenance** | ✅ first-class `Fact` type with `source_org`, `source_url`, `payload_hash`, `collected_at` — populated only by deterministic tools, never by the LLM | ❌ no provenance tracking; LLM can hallucinate "facts" |
 | **Guardrails** | ✅ crew-level (`Crew.Guardrails`) + task-level (`Task.Guardrail`) post-output validation that blocks publication of invalid outputs | ❌ no built-in post-output validation hooks |
 | **Structured output with repair loop** | ✅ JSON Schema validation with bounded repair loop (`RepairMax`, default 2) and `ErrRepairBudgetExceeded` | ⚠️ partial — uses Pydantic, no repair loop |
-| **Web search (agent-driven)** | ✅ `WebSearcher` interface + `SearchWeb(ctx, llm, query, max)` — direct search from Go code via Ollama, OpenAI, Anthropic, xAI | ❌ no direct search API; requires tools |
-| **Web search (model-driven)** | ✅ `WebSearchTool` with 7 pluggable providers (Wikipedia, LangSearch, Serpstack, DuckDuckGo, Google, Brave) | ⚠️ requires SerperDev or similar external tool integration |
+| **Web search (agent-driven)** | ✅ `WebSearcher` interface + `SearchWeb(ctx, llm, query, max)` — direct search from Go code via Ollama, OpenAI, Anthropic, xAI, OrcaRouter | ❌ no direct search API; requires tools |
+| **Web search (model-driven)** | ✅ `WebSearchTool` with 6 pluggable providers (Wikipedia, LangSearch, Serpstack, DuckDuckGo, Google, Brave) | ⚠️ requires SerperDev or similar external tool integration |
 | **SSRF protection** | ✅ blocks non-http(s), userinfo, loopback, private/CGNAT/multicast IPs, link-local, unspecified, metadata aliases; DNS rebinding prevention via `net.LookupIP` (fail-closed) | ❌ no URL filtering on search results |
 | **Secret redaction in logs** | ✅ `redactError`/`redactString` + opt-in `RedactHandler` for `slog` messages/attrs | ❌ no log redaction |
 | **Structured logging** | ✅ `log/slog` — inject any `*slog.Logger` with custom handler, level, and output | ❌ Python `logging` module, less flexible handler injection |
@@ -858,6 +868,7 @@ This port covers the CrewAI core (agents, tasks, crews, processes, tools, memory
 - **Bug fixes** — correcting behavior that already violated the documented contract is allowed in 1.x.
 - **No experimental API** — everything exported from `crewai`, `llm/*`, `tools`, and `mcp` is supported. Helpers such as `DelegationRoster`, `ContextWithAgentRole`, `ContextWithEvents`, and `ContextWithKickoffID` are part of that surface.
 - **Not covered** — `internal/` packages, example code, and log message wording.
+- **Minimum Go version** — tracks the two Go releases the Go team supports. Raising it happens only in a minor release, flagged at the top of the CHANGELOG; it is not an API break.
 
 `v1.0.0` freezes the **v0.9.0** surface; it is not a new epic. See [CONTRIBUTING.md](CONTRIBUTING.md) for how this applies to PRs and [SECURITY.md](SECURITY.md) for the support window.
 
@@ -874,7 +885,7 @@ These are documented contracts, not missing features. They do not block `v1.0.0`
 - **MCP** — servers are trusted; tool descriptions and results enter the model context. Use `FilterTools`, network allowlists, and least privilege.
 - **RAG / vector DB / OpenTelemetry** — not in core. RAG is a docs/example pattern.
 
-Shipped with this freeze: **M5** `recall_memory` / `remember` (opt-in) and **A5** `Process=DAG` (alias of Sequential). Still deferred (1.1+ if demanded): partial tool-call streaming, `unevaluated*`, xAI OAuth defaults — see [Plan/PLAN.deferred-backlog.md](Plan/PLAN.deferred-backlog.md).
+Shipped with the v1.0.0 freeze: **M5** `recall_memory` / `remember` (opt-in) and **A5** `Process=DAG` (alias of Sequential). Still deferred (after v1.2, if demanded): partial tool-call streaming, `unevaluated*`, xAI OAuth defaults — see [Plan/PLAN.deferred-backlog.md](Plan/PLAN.deferred-backlog.md).
 
 ## Contributing
 

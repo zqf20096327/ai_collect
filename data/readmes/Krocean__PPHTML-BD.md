@@ -33,6 +33,8 @@ AI(Claude Code·Codex·Gemini CLI)에게 "이 내용을 눌러 볼 수 있는 �
 
 <sub>평범한 슬라이드에서 슬라이드 쇼를 시작하면, 슬라이드가 타 들어가고 그 자리에서 로켓이 발사됩니다. PowerPoint 슬라이드 쇼를 그대로 녹화한 화면입니다. SpaceX 와 아무 관계 없는 비공식 디자인 오마주 예시 덱이며 [ppt-html-examples](https://github.com/Krocean/ppt-html-examples) 에서 받을 수 있습니다.</sub>
 
+> **자매 프로젝트: [XLHTML-BD](https://github.com/Krocean/XLHTML-BD)** — 엑셀 시트 위에서 HTML 페이지가 그대로 움직이고 셀과 양방향으로 이어집니다.
+
 ## 다른 방법과 무엇이 다른가요
 
 AI 로 발표 자료를 만드는 길은 크게 둘입니다. 브라우저에서 여는 HTML 슬라이드를 만들거나, 도형으로 된 PPTX 를 만들거나. ppt-html 은 그 사이에 있습니다. 파일은 PowerPoint 인데 화면은 웹 페이지입니다.
@@ -43,7 +45,7 @@ AI 로 발표 자료를 만드는 길은 크게 둘입니다. 브라우저에서
 | 발표하는 곳 | 브라우저 | PowerPoint | PowerPoint 슬라이드 쇼 |
 | 스크롤·입력창·캔버스·WebGL | 됩니다 | PowerPoint 애니메이션·전환까지 | 됩니다 (슬라이드 쇼 안에서) |
 | 이미 있는 PPT 덱에 끼워 넣기 | 따로 열어야 합니다 | 됩니다 | 됩니다 (원하는 장, 원하는 자리) |
-| PowerPoint 에서 도형으로 직접 고치기 | 안 됩니다 | 됩니다 | HTML 장은 안 됩니다 (AI 에게 말로, 쇼 중에는 연필로) |
+| PowerPoint 에서 도형으로 직접 고치기 | 안 됩니다 | 됩니다 | HTML 장은 안 됩니다 (AI 에게 말로, 쇼 중에는 연필로). 대신 같은 페이지를 도형으로 바꾼 `.pptx` 를 따로 만들 수 있습니다 |
 
 회사에서 "PPT 파일로 주세요"라는 말을 듣는데 화면은 웹처럼 움직였으면 할 때 맞습니다. 도형을 하나하나 손으로 고쳐야 하는 덱이라면 도형으로 만드는 쪽이 낫습니다.
 
@@ -90,6 +92,13 @@ AI 로 발표 자료를 만드는 길은 크게 둘입니다. 브라우저에서
 - `.pptm` + 웹 버전 + "먼저 읽어주세요" 안내를 공유 폴더와 zip 으로 묶습니다.
 - 이 PC 에서 쓸 수 있는지 점검합니다(`doctor.ps1`). 스킬을 zip 으로 묶어 다른 사람에게 줄 수 있습니다(`pack.ps1`).
 
+### 8. HTML 을 고칠 수 있는 PowerPoint 도형으로 (3.5)
+- 같은 HTML 페이지를 상자·글상자·그림·선·표로 다시 그린 `.pptx` 를 만듭니다(`html2shapes.ps1`). 매크로가 없고, PowerPoint 에서 글자를 고치고 도형을 옮길 수 있습니다. PowerPoint 에 도형이 없는 효과(유리 효과, 캔버스 등)는 브라우저 그림에서 그 자리만 잘라 넣습니다.
+- 이미 있는 덱의 원하는 슬라이드, 원하는 자리에 요소만 넣을 수 있습니다("3번 슬라이드 오른쪽에 카드 세 개"). 원본은 바뀌지 않습니다.
+- 쇼 도중에 페이지가 스스로 PowerPoint 도형을 만듭니다(`pptHtml.addShapes`): 투표 결과나 고른 안이 슬라이드로 남습니다.
+- 살아 있는 HTML 장 위에 올려 둔 PowerPoint 도형(로고, 쪽 번호, 메모)이 쇼에서도 보입니다.
+- 자세한 것: [references/shapes.md](references/shapes.md).
+
 ## 어떻게 동작하나요
 
 - 슬라이드 쇼가 시작되면 파일 안의 작은 매크로가 **Microsoft Edge 의 엔진(WebView2)** 을 슬라이드 쇼 창 안, HTML 자리 위에 정확히 띄웁니다. 페이지는 파일 안에 들어 있습니다.
@@ -108,8 +117,8 @@ AI 로 발표 자료를 만드는 길은 크게 둘입니다. 브라우저에서
 
 ## 필요한 것
 
-- **Mac에서 제작**하려면 Python 3.9 이상이 필요합니다. Python 패키지를 설치할 필요는 없습니다. 예제처럼 PNG 미리보기를 자동 생성하려면 Chrome 또는 Edge를 사용합니다. PNG를 직접 지정할 수도 있습니다. Windows 실행부도 자동으로 들어갑니다.
-- **Windows에서 제작**하려면 Windows 10 / 11과 PowerPoint 데스크톱 앱(Microsoft 365 또는 Office 2013 이상)이 필요합니다. 같은 파일을 Mac에서도 움직이게 하려면 **Python 3.9 이상**도 설치해 두세요. 없으면 경고가 나오고 Mac에서는 그림으로 보입니다.
+- **Mac에서 제작**하려면 Python 3.9 이상이 필요합니다. Python 패키지를 설치할 필요는 없습니다. Chrome 또는 Edge가 있으면 미리보기 그림을 자동으로 만들고, 만들기 전에 페이지를 불러 스크립트 오류를 검사합니다(없으면 검사를 건너뛰고 알려 줍니다). PNG를 직접 지정할 수도 있습니다. Windows 실행부도 자동으로 들어갑니다.
+- **Windows에서 제작**하려면 Windows 10 / 11과 PowerPoint 데스크톱 앱(Microsoft 365 또는 Office 2013 이상)이 필요합니다. 같은 파일을 Mac에서도 움직이게 하려면 **Python 3.9 이상**도 설치해 두세요(PATH의 `py`·`python`, uv가 관리하는 Python, 또는 `PPTHTML_PYTHON` 환경 변수로 지정한 python.exe를 씁니다). 없으면 경고가 나오고 Mac에서는 그림으로 보입니다. `doctor.ps1`이 Python이 있는지 알려 줍니다.
 - AI에 제작을 맡기려면 아래 에이전트 중 하나를 사용합니다. 두 제작 경로 모두 터미널에서 직접 실행할 수 있습니다.
 
 | AI | 쓰는 프로그램 |
@@ -196,6 +205,7 @@ OK / NOTE / PROBLEM 목록이 나옵니다. PROBLEM 이 있으면 그 내용을 
 - "이 내용을 PPT 안에서 눌러 볼 수 있는 화면으로 만들어 줘" 라고 말하고, 그 아래에 내용(글·숫자·표)을 붙여 넣습니다.
 - "이 사이트(또는 이 PPT) 디자인으로 내 내용을 슬라이드에 올려 줘"
 - "이 PPT 를 어디서나 열리는 웹 페이지로 바꿔 줘"
+- "이 HTML 을 PowerPoint 에서 고칠 수 있는 도형으로 바꿔 줘", "이 덱 3번 슬라이드 오른쪽에 이 표를 넣어 줘"
 
 AI 없이 직접 쓸 수도 있습니다.
 
@@ -203,9 +213,10 @@ AI 없이 직접 쓸 수도 있습니다.
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\doctor.ps1 -Full
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\new-deck.ps1 -To C:\work\mydeck -Blank 3 -Name "내 발표"
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\html2ppt.ps1 -Job C:\work\mydeck\job.json
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\smooth.ps1 -Job C:\work\mydeck\job.json
 ```
 
-사용법 전체는 [SKILL.md](SKILL.md), 페이지 쓰는 법은 [references/modern-web.md](references/modern-web.md).
+사용법 전체는 [SKILL.md](SKILL.md), 페이지 쓰는 법은 [references/modern-web.md](references/modern-web.md), 끊기지 않게 쓰는 법은 [references/smooth.md](references/smooth.md).
 
 ### 처음 쓸 때 Star 를 한 번 여쭤봅니다
 
@@ -229,16 +240,43 @@ Windows 제작 경로를 처음 쓸 때 AI가 이 저장소에 Star(★)를 눌�
 | Mac에서 만들거나 Mac 사용자에게 보내고 싶어요 | Mac에서는 `python3 scripts/portable_pptm.py -o 발표.pptm 첫장.html 둘째장.html`로 만듭니다. Windows에서는 평소처럼 만들면 됩니다(Python 3.9 이상이 있으면 Mac용이 자동으로 함께 들어갑니다). [Windows·Mac 안내](references/mac-powerpoint.md) |
 | 웹 채팅창(claude.ai, ChatGPT, Gemini)에서 안 돼요 | Claude Code, Codex, Gemini CLI 에서만 동작합니다. 위 "필요한 것"을 봐 주세요. |
 | AI 가 스킬을 모르는 것 같아요 | `SKILL.md` 가 이 위치에 있는지 봅니다. Claude Code 는 `%USERPROFILE%\.claude\skills\ppt-html\SKILL.md`, Codex·Gemini CLI 는 `%USERPROFILE%\.agents\skills\ppt-html\SKILL.md`. 그다음 그 AI 를 다시 시작합니다. |
-| 예전에 만든 pptm이 Mac에서 그림으로만 보여요 | 3.2 전에 만든 파일입니다. `python3 scripts/upgrade_pptm.py --in-place 발표.pptm`(Windows: `py -3 scripts\upgrade_pptm.py --in-place 발표.pptm`)으로 바꾸면 Mac에서도 움직입니다. [안내](references/mac-powerpoint.md#예전에-만든-pptm을-양쪽용으로-바꾸기) |
+| 예전에 만든 pptm이 Mac에서 그림으로만 보여요 | Mac용 블록이 없는 파일입니다(3.2 전에 만들었거나, 만든 PC에 Python이 없었던 경우). `python3 scripts/upgrade_pptm.py --in-place 발표.pptm`(Windows: `py -3 scripts\upgrade_pptm.py --in-place 발표.pptm`)으로 바꾸면 Mac에서도 움직입니다. [안내](references/mac-powerpoint.md#예전에-만든-pptm을-양쪽용으로-바꾸기) |
 | Mac 공유본의 HTML 장이 그림으로만 보여요 | Microsoft 365용 PowerPoint의 청중용 슬라이드 쇼 화면에서 확인하세요. 예제에서는 왼쪽 방향키로 돌아가 기본 단추로 두 기준안을 비교할 수 있습니다. |
 | Windows에서 HTML이 안 움직여요 | 슬라이드 쇼인지, 파일의 매크로가 허용됐는지 확인하세요. 조직이 매크로를 막는 PC에서는 대화형 콘텐츠를 지원하는 Microsoft 365 PowerPoint라면 그대로 움직이고(제작 PC에 Python이 있었을 때), 아니면 웹 버전을 쓰세요. |
 | 그래도 안 돼요 | [이슈](https://github.com/Krocean/PPHTML-BD/issues) → "PC 실행 결과"에 점검 결과를 붙여 주세요. AI 에게 "ppt-html 스킬로 전체 점검해 줘"라고 하면 나옵니다. 사용자 이름·경로는 지워 주세요. |
+
+## 자주 묻는 질문
+
+**AI(Claude, GPT, Gemini)에게 PPT 를 만들게 할 수 있나요?**
+네. 이 저장소를 스킬로 설치한 뒤([설치](#설치)) Claude Code·Codex·Gemini CLI 에 무슨 발표인지 말하면 됩니다. AI 가 슬라이드를 웹 페이지로 쓰고, `.pptm` 하나로 만들고, 숨은 PowerPoint 에서 실제 슬라이드 쇼를 돌려 모든 장을 확인한 뒤 그림과 함께 알려 줍니다.
+
+**PowerPoint 슬라이드에 움직이는 웹 페이지(HTML)를 넣으려면?**
+`html2ppt.ps1` 이 완성된 HTML 을 한 장에 한 페이지씩, 또는 이미 있는 덱의 한 슬라이드 한 자리에 넣습니다. 슬라이드 쇼 중에는 그 자리에서 Microsoft Edge 의 엔진으로 페이지가 그대로 돕니다.
+
+**HTML 을 PowerPoint 에서 고칠 수 있게 바꿀 수 있나요?**
+네, 3.5 부터입니다. `html2shapes.ps1` 이 페이지를 상자·글상자·그림·선·표로 다시 그려 매크로 없는 `.pptx` 로 만듭니다.
+
+**PPT 를 웹 페이지로 바꿀 수 있나요?**
+네. `ppt2html.ps1` 이 `.pptx` 를 어디서나 열리는 `.html` 하나로 바꿉니다.
+
+**받는 사람은 무엇을 설치해야 하나요?**
+아무것도 없습니다. Windows 에서는 [콘텐츠 사용]을 누르면 되고, 최신 Microsoft 365 PowerPoint 에서는(Mac 포함) 매크로 없이 대화형 콘텐츠로 돕니다. 그 밖의 곳에서는 함께 만들어지는 웹 버전 `.html` 을 브라우저로 엽니다.
+
+**Mac 에서도 되나요?**
+네. `.pptm` 하나가 Windows 와 Mac 에서 함께 움직이고, 어느 쪽에서든 만들 수 있습니다.
+
+**엑셀에서도 되나요?**
+자매 프로젝트 [XLHTML-BD](https://github.com/Krocean/XLHTML-BD) 가 엑셀 시트 위에서 HTML 을 그대로 돌리고 셀과 양방향으로 잇습니다.
+
+AI 가 읽기 좋게 줄인 설명은 [llms.txt](llms.txt) 에 있습니다.
 
 ## 지금 상태 (정직하게)
 
 - 개발한 PC 한 대(Windows 11, PowerPoint LTSC 2024 64비트, Edge 157)의 숨은 슬라이드 쇼에서 확인했습니다. 다른 PC·다른 Office 버전은 아직 확인하지 못했습니다. `doctor.ps1 -Full` 이 그 PC 에서 직접 시험합니다.
 - Mac은 GitHub의 macOS 러너에 설치한 PowerPoint for Mac 16.115.1(Microsoft 365 로그인 없음)에서 실제 마우스·키 입력으로 확인했습니다([실험 기록](references/mac-powerpoint.md#실제-mac에서-확인한-것-2026-11-30)). 로그인한 Mac, Retina 화면, 발표자 보기는 아직입니다.
 - 실제 모니터에서 사람이 눌러 보는 것, 한글 입력기 조합, 터치, 소리·동영상 재생은 아직 확인 못 했습니다.
+- 매끄러움의 숫자(초당 프레임, 가장 긴 프레임)는 전부 이 PC 의 숨은 슬라이드 쇼(4K, `devicePixelRatio` 3)에서 페이지가 스스로 센 것입니다. 실제 화면에서 사람 눈에 매끄러운지는 재지 못합니다. 빌드에서 평균 55~60 으로 통과한 덱을 본 사용자가 "전부 끊긴다"고 한 것이 `smooth.ps1` 을 만든 이유입니다.
+- 도형으로 바꾸기(3.5)는 같은 PC 에서 시험 페이지 네 종류와 쇼 중 추가, HTML 위의 PowerPoint 도형을 숨은 쇼로 확인했습니다. PowerPoint 가 그린 결과와 브라우저 그림의 차이는 255 단계 중 평균 0.9~2.9 였습니다. 옮긴 것이지 같은 것은 아닙니다(글자 폭, 그림자). 확인 범위는 [references/shapes.md](references/shapes.md) 9장.
 - 확인 범위와 한계는 [SKILL.md](SKILL.md) 의 "한계" 와 [references/how-it-works.md](references/how-it-works.md) 끝에 자세히 적어 두었습니다.
 
 다른 PC 에서 돌려 본 결과(되든 안 되든)를 이슈로 알려 주시는 것이 가장 큰 도움입니다.

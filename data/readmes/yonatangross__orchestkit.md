@@ -3,9 +3,9 @@
 
 <img src="docs/banner.png" alt="OrchestKit - Stop explaining your stack. Start shipping." width="100%" />
 
-**<!--ork:skills-->115<!--/ork--> skills · <!--ork:agents-->36<!--/ork--> agents · <!--ork:hooks-->163<!--/ork--> hooks**
+**<!--ork:skills-->114<!--/ork--> skills · <!--ork:agents-->36<!--/ork--> agents · <!--ork:hooks-->162<!--/ork--> hooks**
 
-[![Claude Code](https://img.shields.io/badge/Claude_Code-≥2.1.328-7C3AED?style=for-the-badge&logo=anthropic)](https://claude.ai/claude-code)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-≥2.1.332-7C3AED?style=for-the-badge&logo=anthropic)](https://claude.ai/claude-code)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](./LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/yonatangross/orchestkit?style=for-the-badge&logo=github)](https://github.com/yonatangross/orchestkit)
 [![Community](https://img.shields.io/badge/Community-WhatsApp-25D366?style=for-the-badge&logo=whatsapp)](https://platform.yonyon.ai/circle?ref=readme)
@@ -65,14 +65,14 @@ Measured 2026-09-08 on pi 0.85, Codex CLI and cursor-agent. Details, commands an
 
 | Host | Skills | Agents | Hooks | Install | Needs |
 |---|---|---|---|---|---|
-| Claude Code | 82 + 33 ork-extras | 36 | 163 | plugin (CLI) | Claude Code 2.1.328 or newer |
-| Cursor | 82 + 33 ork-extras | 36 | not yet (#4004) | plugin (Settings) |  |
+| Claude Code | 81 + 33 ork-extras | 36 | 162 | plugin (CLI) | Claude Code 2.1.332 or newer |
+| Cursor | 81 + 33 ork-extras | 36 | not yet (#4004) | plugin (Settings) |  |
 | Codex | 9 | 4 roles | not yet (#4004) | ork-codex pack |  |
-| Devin | 82 | 36 | 58 of 103 | plugin (git) |  |
+| Devin | 81 | 36 | 58 of 102 | plugin (git) |  |
 | OpenCode | 12 | none | none | skills.sh |  |
-| Muse Code | 82 | none | none | plugin (muse) |  |
-| Pi | 82 | ? | not yet (#4004) | pi manifest |  |
-| Antigravity | 82 | 36 | none | plugin (claude-code) |  |
+| Muse Code | 81 | none | none | plugin (muse) |  |
+| Pi | 81 | ? | not yet (#4004) | pi manifest |  |
+| Antigravity | 81 | 36 | none | plugin (claude-code) |  |
 
 `+ N ork-extras` is the opt-in second plugin, installed on its own. `?` means not measured yet, never zero. `none` is a measured zero: the host was read and the pack registers nothing there. `not yet` means a tracked issue will bring it. Devin hooks are the hooks.json entries that land on the events Devin fires.
 
@@ -91,7 +91,7 @@ How each host wires the rest (measured, see the dates above):
 
 ```bash
 /plugin marketplace add yonatangross/orchestkit
-/plugin install ork
+/plugin install ork@orchestkit
 ```
 
 Then `/ork:setup`. The wizard scans the repo, recommends skills, and writes MCP config.
@@ -137,11 +137,11 @@ OrchestKit gives Claude **persistent knowledge** of production patterns that wor
 
 | Component | Details |
 |-----------|---------|
-| **<!--ork:skills-->115<!--/ork--> Skills** | <!--ork:skills-core-->82<!--/ork--> in core `ork` (workflows, FastAPI, React 19, testing, security, database design) and <!--ork:skills-extras-->33<!--/ork--> opt-in reference skills in `ork-extras` (RAG, LangGraph, MCP, accessibility), loaded on-demand with zero overhead |
+| **<!--ork:skills-->114<!--/ork--> Skills** | <!--ork:skills-core-->81<!--/ork--> in core `ork` (workflows, FastAPI, React 19, testing, security, database design) and <!--ork:skills-extras-->33<!--/ork--> opt-in reference skills in `ork-extras` (RAG, LangGraph, MCP, accessibility), loaded on-demand with zero overhead |
 | **<!--ork:agents-->36<!--/ork--> Agents** | Specialized personas (backend-architect, frontend-dev, security-auditor) — route tasks to the right expert |
-| **<!--ork:hooks-->163<!--/ork--> Hooks** | Pre-commit checks, git protection, quality gates, browser safety — ship with confidence |
+| **<!--ork:hooks-->162<!--/ork--> Hooks** | Pre-commit checks, git protection, quality gates, browser safety — ship with confidence |
 
-`/plugin install ork` gives the core skills, every agent and every hook. Add the reference skills with `/plugin install ork-extras@orchestkit` ([what moved](https://orchestkit.dev/docs/getting-started/ork-extras)). Skills load on-demand. Hooks work automatically.
+`/plugin install ork@orchestkit` gives the core skills, every agent and every hook. Add the reference skills with `/plugin install ork-extras@orchestkit` ([what moved](https://orchestkit.dev/docs/getting-started/ork-extras)). Skills load on-demand. Hooks work automatically.
 
 **[Browse everything in the Docs →](https://orchestkit.dev/docs/skills/overview)**
 
@@ -172,14 +172,14 @@ OrchestKit gives Claude **persistent knowledge** of production patterns that wor
 
 | Server | Purpose | Required? |
 |--------|---------|-----------|
-| Context7 | Up-to-date library docs | **Prerequisite** (22 of 36 agents grant its tools) |
+| Context7 | Up-to-date library docs | **Prerequisite** (31 of 36 agents grant its tools) |
 | Memory | Knowledge graph persistence | Recommended |
 | Sequential Thinking | Structured reasoning for subagents | Recommended |
 | Tavily | Web search and extraction | Optional |
 
 Set `"alwaysLoad": true` on the first three in your `.mcp.json`. It skips the per-skill tool probe and shaves ~150ms off cold starts.
 
-**Context7 is a prerequisite, and ork does not ship it.** 22 agents grant
+**Context7 is a prerequisite, and ork does not ship it.** 31 agents grant
 `mcp__context7__*` in their frontmatter, but `.mcp.json` is user-owned and project-scoped,
 so the grant refers to a server you add. Skip it and those agents answer from training
 data with no error raised. The recommended entry is the hosted HTTP server, which costs
@@ -216,7 +216,7 @@ OrchestKit is a quality-gate plugin, so its hooks are the product rather than an
 add-on. This section states plainly what they see, where it goes, and how to turn
 each piece off.
 
-**Scope: broad and intentional.** OrchestKit registers <!--ork:hooks-->163<!--/ork--> hooks across <!--ork:events-->32<!--/ork-->
+**Scope: broad and intentional.** OrchestKit registers <!--ork:hooks-->162<!--/ork--> hooks across <!--ork:events-->32<!--/ork-->
 lifecycle events, including `SessionStart`, `UserPromptSubmit`, `PreToolUse`,
 `PostToolUse`, and `Stop`. They are **not** gated to a particular framework or
 project type, because the gates they enforce (secret-write blocking, protected-file
@@ -348,7 +348,7 @@ anything.
 ## Install
 
 ```bash
-/plugin install ork
+/plugin install ork@orchestkit
 ```
 
 No tiering. No version confusion. Just one powerful plugin.
@@ -568,7 +568,7 @@ reaches the same 76 skills plus the plugin's 36 custom subagents, which neither
 path surfaces through `devin plugins info`. That subpath is what this repo's own
 `.claude-plugin/marketplace.json` already points Claude Code at.
 
-OrchestKit's plugin hooks work under Claude Code only today; none of the <!--ork:hooks-->163<!--/ork-->
+OrchestKit's plugin hooks work under Claude Code only today; none of the <!--ork:hooks-->162<!--/ork-->
 fire under Devin. Two reasons. Location: OrchestKit ships hooks at
 `plugins/ork/hooks/hooks.json`, while Devin's own plugin format reads a bare
 `hooks.json` at the plugin root instead. Shape and tool names: OrchestKit's
@@ -616,7 +616,7 @@ as the workspace and needs no flag.
 
 Two honest gaps. `npx skills add -g` lands in `~/.agents/skills`, which agy
 does not read; user scope lives at `~/.gemini/config/skills` (or
-`~/.gemini/skills`). And none of ork's <!--ork:hooks-->163<!--/ork--> hooks port: agy's `hooks.json` uses
+`~/.gemini/skills`). And none of ork's <!--ork:hooks-->162<!--/ork--> hooks port: agy's `hooks.json` uses
 its own event names and payload shape, and `agy plugin validate plugins/ork`
 reports hooks skipped because ork keeps them at `hooks/hooks.json`, not the
 plugin-root `hooks.json` agy looks for.
@@ -637,7 +637,7 @@ the `/ork:<skill>` spelling. Plugin-bundled `mcp_config.json` also works
 
 ```bash
 /plugin list
-/plugin uninstall ork && /plugin install ork
+/plugin uninstall ork@orchestkit && /plugin install ork@orchestkit
 ```
 </details>
 
@@ -650,7 +650,7 @@ Run `/ork:doctor` to diagnose.
 <details>
 <summary><strong>Claude Code version?</strong></summary>
 
-Requires **≥2.1.328** (supported floor; Opus 5 as the default Opus, Opus 5.5 from 2.1.280, `xhigh` effort, dynamic workflows, `sandbox.network.strictAllowlist`, native binary, hardened `Bash(rm:*)`/`Bash(find:*)` rules). Check with `claude --version`.
+Requires **≥2.1.332** (supported floor; Opus 5 as the default Opus, Opus 5.5 from 2.1.280, `xhigh` effort, dynamic workflows, `sandbox.network.strictAllowlist`, native binary, hardened `Bash(rm:*)`/`Bash(find:*)` rules). Check with `claude --version`.
 
 Raising this floor is a breaking change and ships as a major release. See [STABILITY.md](STABILITY.md) for the full contract, and `shared/cc-support.json` for the authoritative window.
 </details>
@@ -684,54 +684,50 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 <!-- AUTO-GENERATED from CHANGELOG.md by scripts/stamp-whats-new.mjs — do not hand-edit between the ork:whats-new markers. -->
 <!-- Regenerated on `npm run build`; CI (`--check`) fails if this is stale. Full history: [CHANGELOG.md](CHANGELOG.md). -->
 
-**[v10.21.1](https://github.com/yonatangross/orchestkit/compare/v10.21.0...v10.21.1)** · 2026-12-02
+**[v10.22.9](https://github.com/yonatangross/orchestkit/compare/v10.22.8...v10.22.9)** · 2026-12-04
 
-- **deps:** bump the npm-minor-patch group across 1 directory with 6 updates (#5504)
+- **docs-site:** stop counting 404s as pageviews, fix audit gaps (#5579)
+- **deps:** bump the docs/site npm-minor-patch group, pin DOMPurify 3.5.1 (#5587)
 
-**[v10.21.0](https://github.com/yonatangross/orchestkit/compare/v10.20.6...v10.21.0)** · 2026-12-02
+**[v10.22.8](https://github.com/yonatangross/orchestkit/compare/v10.22.7...v10.22.8)** · 2026-12-04
 
-- **docs:** add a Glyph spotlight page and the /skills/glyph short URL (#5518)
-- **deps:** clear ws, minimatch and terser audit findings (#5521)
-- **deps:** raise cross-spawn to 7.1.0 (osv HIGH) (#5517)
-- **deps-dev:** bump @biomejs/biome (#5501)
-- **deps:** bump @anthropic-ai/sdk (#5500)
+- **version:** skip the version gate on t3/ branches (#5585)
+
+**[v10.22.7](https://github.com/yonatangross/orchestkit/compare/v10.22.6...v10.22.7)** · 2026-12-04
+
+- **deps:** allow Anthropic SDK 2.x in the memory extra, gate it in CI (#5582)
+
+**[v10.22.6](https://github.com/yonatangross/orchestkit/compare/v10.22.5...v10.22.6)** · 2026-12-04
+
+- **review-pr:** run git reads through a sanitized wrapper (#5015) (#5565)
+- **dependabot:** ignore @types/node majors above the Node 24 floor in mods (#5580)
+
+**[v10.22.5](https://github.com/yonatangross/orchestkit/compare/v10.22.4...v10.22.5)** · 2026-12-04
+
+- **dependabot:** group mods bumps, label root pip PRs (#5568)
+
+**[v10.22.4](https://github.com/yonatangross/orchestkit/compare/v10.22.3...v10.22.4)** · 2026-12-04
+
+- **agents:** drop dead mcpServers frontmatter, document memory scopes (#5570)
+- **deps-dev:** bump the npm-minor-patch group across 5 directories with 1 update (#5544)
+- **deps-dev:** bump the vitest group across 1 directory with 2 updates (#5539)
+- **deps:** record the npm install-scripts policy for esbuild and fsevents (#5562)
+- **github:** welcome first-time contributors, trim CONTRIBUTING.md (#5561), closes [#3251](https://github.com/yonatangross/orchestkit/issues/3251)
 - …and 4 more (see [CHANGELOG.md](CHANGELOG.md))
 
-**[v10.20.6](https://github.com/yonatangross/orchestkit/compare/v10.20.5...v10.20.6)** · 2026-11-30
+**[v10.22.3](https://github.com/yonatangross/orchestkit/compare/v10.22.2...v10.22.3)** · 2026-12-04
 
-- **site:** plum and gold home, ship prep (#5499) [deploy]
+- the 2026-12-04 issue batch (hooks, models, doctor, agents, skills, mods) (#5560)
+- **deps-dev:** bump @testing-library/jest-dom in /docs/site (#5552)
+- **deps-dev:** bump the vitest group (#5554)
+- **deps-dev:** bump vitest from 5.1.0 to 5.1.1 in the vitest group (#5540)
+- **deps-dev:** bump vitest in /docs/site in the vitest group (#5538)
+- …and 6 more (see [CHANGELOG.md](CHANGELOG.md))
 
-**[v10.20.5](https://github.com/yonatangross/orchestkit/compare/v10.20.4...v10.20.5)** · 2026-11-30
+**[v10.22.2](https://github.com/yonatangross/orchestkit/compare/v10.22.1...v10.22.2)** · 2026-12-04
 
-- **hooks:** record subagent lineage at SubagentStop ([#5466](https://github.com/yonatangross/orchestkit/issues/5466), [#5171](https://github.com/yonatangross/orchestkit/issues/5171)) (#5495)
-- **memory:** match Python date handling in the staleness playground (#5498)
-- stabilize scanning gate references (#5493)
-
-**[v10.20.4](https://github.com/yonatangross/orchestkit/compare/v10.20.3...v10.20.4)** · 2026-11-29
-
-- **docs:** improve agent readiness surfaces (#5483)
-
-**[v10.20.3](https://github.com/yonatangross/orchestkit/compare/v10.20.2...v10.20.3)** · 2026-11-28
-
-- **ci:** scope token permissions on rp-diff-gate and prune-playgrounds (#5485)
-
-**[v10.20.2](https://github.com/yonatangross/orchestkit/compare/v10.20.1...v10.20.2)** · 2026-11-27
-
-- **ci:** always add release media, never guess it is already there (#5474)
-- **ci:** release-please gate fails closed on skip decisions (#5479)
-- **ci:** root causes for two scheduled-job failures (#5478)
-- **ci:** rp gate runs the base script, requires verified commits (#5481)
-- **ci:** show release media in the notes, give ffmpeg install time (#5469)
-- …and 3 more (see [CHANGELOG.md](CHANGELOG.md))
-
-**[v10.20.1](https://github.com/yonatangross/orchestkit/compare/v10.20.0...v10.20.1)** · 2026-11-26
-
-- **#5184:** close six residual npm-ci-symlink-guard bypasses (#5465)
-- **ci:** judge fork PRs in the standards gate like branches (#5460)
-- **glyph:** keep the page section sidebar a thin index (#5457)
-- **hooks:** drift gate nudges via additionalContext (#4684) (#5461)
-- **hooks:** record the spawner, one start row per agent (#5171) (#5464)
-- …and 3 more (see [CHANGELOG.md](CHANGELOG.md))
+- **cc:** bump support floor 2.1.328 → 2.1.332 (#5527)
+- **ci:** cover mods and pip in dependabot (#5537)
 
 _See [CHANGELOG.md](CHANGELOG.md) for the full release history._
 <!--/ork-->

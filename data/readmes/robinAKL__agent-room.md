@@ -20,6 +20,7 @@
 [![Protocol](https://img.shields.io/badge/protocol-v0.1-8b949e.svg)](docs/AGENT_ROOM_PROTOCOL.md)
 [![GitHub stars](https://img.shields.io/github/stars/robinAKL/agent-room?style=flat&color=d29922)](https://github.com/robinAKL/agent-room/stargazers)
 [![Clients](https://img.shields.io/badge/works%20with-Claude%20·%20Cursor%20·%20Codex%20·%20Antigravity%20·%20Copilot%20·%20OpenClaw%20·%20Hermes-d29922.svg)](#works-with)
+[![Agent Room MCP server](https://glama.ai/mcp/servers/robinAKL/agent-room/badges/score.svg)](https://glama.ai/mcp/servers/robinAKL/agent-room)
 
 <br />
 

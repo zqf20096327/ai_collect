@@ -198,6 +198,16 @@ A huge thank you to every developer who took the time to improve this extension 
 
 ## Version History
 
+### Version 325.0
+- New opt-in setting *Settings → Native mode → Do not switch to a chat tab that needs input*: when another chat stops for a question, plan review or permission, the tab you are typing in keeps the focus and the waiting tab is only marked by its status symbol. Off by default.
+- Thanks to [@bpaolo71](https://github.com/bpaolo71) for reporting (#274).
+
+### Version 324.0
+- OpenCode in native mode: a new *Mode* selector in the chat lists OpenCode's agents (Build, Plan and your own custom agents) and switches between them in the running session, without a restart. It also appears for other ACP agents that offer modes.
+
+### Version 323.0
+- New opt-in setting *Settings → Native mode → Show voice typing button (🎤) in the chat*: a microphone button in the chat message box opens Windows voice typing so you can dictate your prompt. Off by default.
+
 ### Version 322.0
 - Code blocks inside list items now render correctly in the chat, instead of breaking the formatting of the rest of the reply.
 - Thanks to [@Gh61](https://github.com/Gh61) for this release (#273).
@@ -1499,39 +1509,4 @@ Native mode now in beta phase
 - Closing VS no longer closes unrelated Windows Terminal windows.
 
 ### Version 10.13
-- Cut / Copy / Paste / Select All available in the prompt context menu.
-
-### Version 10.12
-- Qwen Code provider removed.
-- More space for the prompt area.
-
-### Version 10.11
-- Cursor Agent: **Yolo Mode** toggle.
-- Splitter boundary fix.
-
-### Version 10.10
-- **Install Caveman** plugin from the model menu.
-
-### Version 10.8
-- Automated marketplace publishing (no user-facing changes).
-
-### Version 10.7
-- Detects winget-installed Claude Code.
-- Fixed `claude: command not found` in WSL.
-
-### Version 10.6
-- **Invert Layout** option in the settings menu.
-
-### Version 10.5
-- Fixed repeated WSL install popups.
-- Fixed floating terminal window on slower machines.
-
-### Version 10.4
-- **Devin model selection** — Opus / Sonnet / Codex / Gemini Pro.
-- Devin **Show Usage** menu item.
-
-### Version 10.3
-- **Devin (WSL)** provider added with full integration.
-
-### Version 10.2
-- Fixed CMake / Open Folder project directory detection.
+- Cut / Copy / Paste / Select All available in the prompt con

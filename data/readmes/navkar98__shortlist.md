@@ -38,6 +38,8 @@ the button that sends it to you; sending on its own is a setting you turn on. Se
 - **Job board APIs.** Reads the public JSON APIs of Greenhouse, Lever, Ashby, Workday, Workable, Rippling, BambooHR,
   and Amazon Jobs,
   so a company on one of them costs one request per run, not a page crawl.
+- **Academic job sites.** Reads the RSS feeds of AcademicJobsOnline and of the Chronicle of Higher Education's and
+  Science Careers' job sites, so postdoc and research openings at many universities cost a few requests per run.
 - **Careers-page discovery.** Give it any company's careers URL and it works out how to read it, cheapest first:
   a job board linked from the page; a board guessed from the company name (kept only if that board really belongs
   to the company); the page's schema.org `JobPosting` data; and only then a short, capped loop of model calls that
@@ -196,6 +198,9 @@ career_pages:                  # careers pages whose board you don't know: disco
 | `rippling:<slug>` | `ats.rippling.com/<slug>` |
 | `bamboohr:<company>` | `https://<company>.bamboohr.com/careers` |
 | `amazon:<search words>` | a search on amazon.jobs; the newest 500 matches |
+| `ajo:all` | every ad on AcademicJobsOnline of about the last four weeks (its RSS feed) |
+| `chronicle:<search words>` | a search on the Chronicle of Higher Education's job site (jobs.chronicle.com); the newest 20 matches |
+| `sciencecareers:<search words>` | a search on Science Careers (jobs.sciencecareers.org); the newest 20 matches |
 
 When you don't know a company's board, add its careers page to `career_pages` (or on the web app's Sources page)
 and let [discovery](#discovery) find it.
@@ -239,6 +244,7 @@ entries come first; a board or URL that is already in your config is not added t
 | `hardware` | 746 companies that posted hardware engineering roles |
 | `product` | 644 companies that posted product management roles |
 | `quant` | 326 companies that posted quantitative finance roles |
+| `postdocs` | Postdoc openings from academic job sites: every AcademicJobsOnline ad, and postdoctoral searches in machine learning, AI, and computer science on the Chronicle's and Science Careers' job sites |
 
 The five field packs hold every company board linked from the SimplifyJobs new-grad and internship lists that
 Shortlist can read (Greenhouse, Lever, Ashby, Workday, Workable, Rippling, BambooHR), grouped by the roles each company
@@ -446,7 +452,7 @@ apply:
   mode: review                    # review: you press the button that sends it; auto: Shortlist presses it
   answers_path: answers.yaml
   model: ""                       # the agent's model; empty: scoring.model
-  max_calls_per_job: 30           # agent calls per form before it gives up
+  max_calls_per_job: 60           # agent calls per form before it gives up (a Workday form takes 40 or more)
   profile_dir: ~/.shortlist/browser   # the browser's own profile, so site sign-ins are kept
 ```
 
@@ -461,9 +467,11 @@ finished stays queued. While the window is open, the web app starts no run or ot
 done.
 
 **What the agent uses.** Your stored answers, and the answers you confirmed on the Questions page; your resume for
-education and work history (every degree, and whether you worked at a company); and your preferences and the places
-in your filters for "will you work at this office" questions. Work authorization, sponsorship, pay, and anything you
-certify come only from a stored answer, never from a guess.
+education and work history (every degree, and every job with its description as your resume words it, and whether
+you worked at a company); and your preferences and the places in your filters for "will you work at this office"
+questions. Optional fields are filled too whenever one of these covers them (a role description, skills, links); only
+those nothing covers stay empty. Work authorization, sponsorship, pay, and anything you certify come only from a
+stored answer, never from a guess.
 
 **When it stops.**
 
@@ -472,16 +480,22 @@ certify come only from a stored answer, never from a guess.
 | A required question that nothing answers | The job waits on the Questions page with a suggested answer, and you get a message. Once you confirm every answer, the next start of the queue takes it again. |
 | A CAPTCHA, a "verify you are human" check, or a code or link the site sends you | Its tab stays open for you to finish, and you get a message right away. It is never worked around. |
 | The posting is closed, robots.txt disallows the page, the site rejects the password, or the form asks again what you already answered (the answer may not fit its options) | Stopped, with the reason. |
-| Stuck (three turns in a row whose actions failed), or `max_calls_per_job` reached | Failed, with the last thing that went wrong. "Try again" queues it again. |
+| Stuck (three turns in a row that only repeat what already failed), or `max_calls_per_job` reached | Failed, with the last thing that went wrong. "Try again" queues it again. |
 
 An application sent in `auto` mode moves the job to "applied" in your tracker. Sent means the agent pressed the
 button and the page read as done; a site's confirmation email is the surest sign. When the button was pressed but
 the page never said so, the job is left open for you instead, with "check the tab and your email before trying
 again", so it is never sent twice by accident.
 
+In `review` mode nothing presses the button that sends the application: the agent marks that button as its last
+step, and a plain click is never made on a button that reads "Submit" or "Send" at the moment it would be pressed.
+That check is on the button as it reads right then, because pages change their buttons: on one Workday form, two
+clicks on what had shown as "Save and Continue" sent the application before this check existed.
+
 **Speed and cost.** Each turn is one model call with the page, your answers, and your resume. Measured on real
 forms (2026-11-14, `claude_cli` with Sonnet): 5 to 23 calls and 45 seconds to about 2 minutes per form, most of it
-spent waiting for the model.
+spent waiting for the model. Workday forms are the longest: one took 30 calls (about 3 minutes) to get through
+sign-in, personal details, experience, and questions to its voluntary disclosures page.
 
 **Accounts.** The agent creates an account with your email and `{password}`, a placeholder: Shortlist types the
 real password itself, only into password fields, and removes it from everything the model and the log see (a page
@@ -528,6 +542,11 @@ python -m shortlist web       # opens http://127.0.0.1:8765
   careers page (discovered right away) or rediscover one. Every job board's health, with a filter box.
 - **Runs:** buttons for discovery, a dry run, or a real run, with a live log; a chart of new and scored jobs per run;
   and the history.
+- **Usage:** the tokens every model call used (scoring, discovery, applying), by task and per day, the latest
+  calls, and what a task is expected to use (a new job in a run, a re-score, an application), worked out from the
+  last 30 days. With the `claude_cli` backend it also shows how much of your subscription's 5-hour session limit
+  and weekly limit is used and when each starts over, as of the last call; "Check limits now" makes one small call
+  to ask again. The other backends are counted by calls and time: their token counts aren't read yet.
 - **Settings:** minimum score, preferences, filters (edited as tags), scoring backend and model, how often the
   scores agree with your ratings, the scoring prompt (with the whole prompt for one job), re-scoring, notification
   channels (and whether their secrets are set; values are never shown), packs, schedule, and your resume. Saving
@@ -571,7 +590,8 @@ GitHub job lists ────────────────────┘
 - **Closed postings.** Greenhouse, Lever, Ashby, Workable, Rippling, BambooHR, and GitHub lists show every open job
   each run, so a job
   missing from a read of its board is closed; Workday boards are read to the end weekly, so a job unseen for 8 days
-  is. Amazon searches (newest 500) and HTML pages (limited pages) can drop open jobs, so they are never marked.
+  is. Amazon searches (newest 500), academic job feeds (newest 20 per search; AcademicJobsOnline's last four weeks),
+  and HTML pages (limited pages) can drop open jobs, so they are never marked.
 - **Locking.** A run, a discovery, and the scheduled task take the same lock, so they never overlap.
 
 ## Responsible scraping

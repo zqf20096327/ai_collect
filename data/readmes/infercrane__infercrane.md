@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <img alt="The InferCrane dashboard: Home with First steps (demo workspace)" src="docs/images/product/dashboard-first-steps.png" width="960">
+  <img alt="The InferCrane dashboard: First steps on Home, a starting setup from a described workload, the model picker and the Workbench (demo workspace)" src="docs/images/product/dashboard.gif" width="960">
   <br>
   <sub>The hosted dashboard (private beta), in a demo workspace. The control plane, CLI and SDKs in this repository are open source.</sub>
 </p>
@@ -70,6 +70,10 @@ git clone https://github.com/infercrane/infercrane.git
 cd infercrane
 make demo
 ```
+
+<p align="center">
+  <img alt="make demo in a terminal: a request through the local control plane, then Release Guard rejecting an unready candidate while the active revision stays" src="docs/images/product/cli-local-tour.gif" width="860">
+</p>
 
 The tour starts a local control plane with a fake engine, sends a request through it, has Release
 Guard refuse an unready candidate, checks that production traffic didn't move, and removes
@@ -205,14 +209,14 @@ dials out only, and keeps prompts and answers in your network
 
 ## Install
 
-Install the `v2.3.1` CLI with Homebrew, or the SDKs from the release:
+Install the `v2.4.0` CLI with Homebrew, or the SDKs from the release:
 
 ```bash
 brew install infercrane/tap/infercrane
 python3 -m venv .venv
 .venv/bin/python -m pip install \
-  'https://github.com/infercrane/infercrane/releases/download/v2.3.1/infercrane-2.3.1-py3-none-any.whl'
-npm install '@infercrane/sdk@2.3.1'
+  'https://github.com/infercrane/infercrane/releases/download/v2.4.0/infercrane-2.4.0-py3-none-any.whl'
+npm install '@infercrane/sdk@2.4.0'
 ```
 
 Then sign in with `infercrane login` (the hosted service by default, or
@@ -220,14 +224,14 @@ Then sign in with `infercrane login` (the hosted service by default, or
 The SDKs read `INFERCRANE_URL` and `INFERCRANE_API_KEY`. See [Sign in the CLI](docs/features/cli-login.mdx).
 
 Release archives and Terraform provider binaries are on the
-[`v2.3.1` release](https://github.com/infercrane/infercrane/releases/tag/v2.3.1). Other interfaces:
+[`v2.4.0` release](https://github.com/infercrane/infercrane/releases/tag/v2.4.0). Other interfaces:
 the control API, a [GitHub Action](docs/integrations/github-actions.mdx), a
 [Terraform provider](docs/integrations/terraform.mdx), and a read-only [MCP server](docs/integrations/mcp.mdx).
 `main` holds work for the next release; the hosted documentation follows `main`.
 
 ## Status
 
-`v2.3.1` is the current stable release. Every model, engine, GPU and provider combination has its own
+`v2.4.0` is the current stable release. Every model, engine, GPU and provider combination has its own
 qualification state, and absence from the evidence means unqualified, not incompatible:
 
 - Local race, PostgreSQL, fault-injection, Docker, Kind, KWOK, package, migration, security, and

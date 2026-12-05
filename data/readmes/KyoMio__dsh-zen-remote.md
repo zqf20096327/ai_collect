@@ -79,30 +79,42 @@
 
 ## 1. Install
 
-### Install from the UI (Recommended, Desktop App &amp; Web UI)
+### Step-by-step UI Install (Recommended, Desktop App & Web UI)
 
-Open **Plugins** in the DSH sidebar → click **Add plugin** → enter `dsh-zen-remote` → click **Enable now** after installation completes, then restart the DSH desktop app (or `dsh web`).
+1. Open **Plugins** in the DSH sidebar and click **+ Add plugin** in the top-right corner.
+2. Enter **`dsh-zen-remote`** in the package input and click **Install**.
+3. When installation completes, click **Enable now**, then **restart the DSH desktop app** (or restart `dsh web`).
+4. After restarting, open **Plugins → `dsh-zen-remote`** and scroll down to the **Remote Access & Device Pairing** card to launch the interactive role & network setup wizard.
 
-### Install from the CLI (Headless `dsh web` server)
+<p align="center">
+  <img src="docs/images/install-plugin.png" alt="DSH Add plugin dialog with dsh-zen-remote" width="760" />
+</p>
+
+> The desktop app's `desktop` profile is managed exclusively by the app (`--profile desktop` is refused on the CLI), so always use the UI install above on desktop.
+
+### CLI Install (Headless `dsh web` server)
 
 ```sh
 dsh plugin --profile web add dsh-zen-remote
-# or run the interactive CLI wizard directly (installs, starts DSH, and configures in one go):
+# Restart dsh web, or run the interactive CLI wizard directly (installs, starts DSH, and configures in one go):
 npx dsh-zen-remote setup
 dsh-zen-remote status
 ```
 
-> `dsh plugin` requires `--profile` to name the target profile. The desktop app's `desktop` profile is managed exclusively by the app (`--profile desktop` is refused on the CLI), so use the UI install above on the desktop app.
+> Once restarted, `npx dsh-zen-remote setup` lets you pick your CLI language interactively, sign in via OAuth (one-click browser auth on desktop or device code + terminal QR on SSH/headless machines) with automatic relay edge latency probing, or join via a self-hosted `zr-net://` link and print phone QR pairing codes.
 
 <details>
 <summary>Advanced: Full CLI subcommands (<code>peer</code> / <code>host</code> / <code>client</code>), manual <code>link:</code> profile setup, upgrading &amp; uninstall</summary>
 
 #### Bundled Headless CLI (`dsh-zen-remote`)
 
-The CLI communicates with the running plugin over a `0600` local IPC socket (`~/.dsh/zen-remote-cli.sock`); Caddy and `cloudflared` remain managed by the plugin process. Pass `--lang zh|en` to switch output language, or `--yes` with flags for unattended scripts.
+The CLI communicates with the running plugin over a `0600` local IPC socket (`~/.dsh/zen-remote-cli.sock`); Caddy and `cloudflared` remain managed by the plugin process. When `--lang zh|en` or `ZEN_REMOTE_LANG` is not set, interactive `setup` begins with a language picker and supports keyboard navigation (`↑/↓`, `Space`, `Enter`) in TTYs; pass `--yes` with flags for unattended scripts.
 
 ```sh
-# Peer commands (when role is peer, join a self-hosted virtual network)
+# Peer commands (when role is peer, join via OAuth onboarding or a self-hosted zr-net:// invite)
+npx dsh-zen-remote setup --role peer                             # Interactive wizard: language → OAuth (browser / device code) or zr-net:// → edge probe
+dsh-zen-remote peer join --oauth-device [--network <id>] [--relay <id|auto>]
+dsh-zen-remote peer join --oauth-browser [--network <id>] [--relay <id|auto>]
 npx dsh-zen-remote setup --role peer --invite "zr-net://gw.example.com/0123456789abcdef#join-key" [--yes]
 dsh-zen-remote peer join "zr-net://gw.example.com/0123456789abcdef#join-key" [--name My-Mac] [--yes]
 dsh-zen-remote peer status                                     # nodeId, admission state, peers, paths & RTT (--json)
@@ -135,7 +147,7 @@ Add the dependency to the profile's `package.json` (`~/.dsh/profiles/desktop` fo
 // ~/.dsh/profiles/desktop/package.json
 {
   "dependencies": {
-    "dsh-zen-remote": "^2.5.8"        // for local development: "link:/path/to/dsh-zen-remote"
+    "dsh-zen-remote": "^3.0.0"        // for local development: "link:/path/to/dsh-zen-remote"
   },
   "dsh": {
     "profile": {
@@ -170,6 +182,8 @@ Open **Plugins → `dsh-zen-remote`** in DSH. The **Remote Access &amp; Device P
 ### Mode A: Peer Node Virtual Mesh (`peer`, Recommended)
 
 Link multiple computers across LANs, home routers, and NATs into one bidirectional mesh — **zero public IPs on member computers** and **no per-machine pairing codes**, while keeping each computer's own Phone / Browser PWA and Web Push fully active.
+
+Official browser and device-code OAuth are available only in plugin builds with a build-time `ZR_OFFICIAL_PAIRING_ORIGIN`. The open-source gateway does not provide OAuth: use a gateway account and password, an invite, or manual approval.
 
 #### 1. Deploy the Self-Hosted Relay Gateway (`gateway-server/`, Once per Team or Self)
 
@@ -224,7 +238,7 @@ dsh-zen-remote peer status         # nodeId, admission state, peer paths & RTT (
 | **2nd** | **UDP Hole-Punch P2P (`p2p`)** | Coordinated via the gateway's dual UDP STUN ports (`19393/udp` + `19394/udp`) with adaptive sliding-window ARQ |
 | **3rd** | **E2EE Gateway Relay (`relay`)** | **1-second seamless fallback** if direct setup doesn't land (or if measured direct RTT stays above the gateway's `peerDirectMaxRttMs` cap); background **5s → 15s → 60s** re-probe upgrades back automatically |
 
-- **Ciphertext-only relay**: traffic between peers is sealed end-to-end with per-session ephemeral **X25519 + AES-256-GCM** bound to each machine's Ed25519 identity. The gateway only sees a 28-byte routing header and holds no decryption keys.
+- **End-to-end encrypted relay**: traffic between peers is sealed with per-session ephemeral **X25519 + AES-256-GCM** bound to each machine's Ed25519 identity. Relayed DATA frames have a 28-byte cleartext routing header and an encrypted payload. The handshake exposes public keys and node/network identifiers; the control plane sees membership, relay assignment, and connection metadata. Neither the gateway nor relay edges hold session keys or can read session content.
 
 ---
 
@@ -332,7 +346,7 @@ See the full specification in [Plugin Bridge Guide](docs/plugin-bridge.md).
 
 Both `peer` and `host` roles run the built-in mobile web experience and Web Push engine:
 
-- **Mobile App Shell**: two-level page stack (session list home + session page with edge swipe-back and Android back-gesture support, inline boot skeleton, content-hashed asset caching), auto-discovered plugin home chips, compact mobile composer with bottom sheets &amp; camera/file attachment uploads, and a session info card (6-tile stats with `tok/s` output speed, log export, rename, fork, archive, one-tap full-conversation PNG share image, and remote access switch).
+- **Mobile App Shell**: two-level page stack (session list home + session page with edge swipe-back and Android back-gesture support, inline boot skeleton, content-hashed asset caching), auto-discovered plugin home chips, compact mobile composer with bottom sheets &amp; camera/file attachment uploads, and a session info card (6-tile stats with `tok/s` output speed, log export, rename, fork, archive, one-tap full-conversation PNG share image, and remote access switch). **First load may take a moment while assets download and cache; subsequent opens will be much faster.** Opening the gateway home page in a mobile phone browser automatically shows an install-to-home-screen PWA prompt on the first screen (hidden when already opened as a standalone PWA or on desktop).
 - **Lock-Screen Web Push** *(end-to-end encrypted `aes128gcm`; toggle `pushEnabled` globally or enable `pushSessionName` to prepend `Session: <name>`)*:
   1. **System-triggered (always active when `pushEnabled` is on, never suppressed by debounce)**:
      - **Tool waiting for approval**: pushes *"DSH needs your approval"* after `DSH_PUSH_APPROVAL_GRACE_MS` (default `5s` so fast auto-approvers handle it without buzzing your phone).
@@ -386,7 +400,7 @@ Legacy environment variables (outrank row settings): `LAN_GATE_PORT`, `LAN_GATE_
 
 ## 7. Security Model, Version Tolerance &amp; Known Notes
 
-- **End-to-end encrypted peer mesh &amp; TOFU identity pinning**: peer-to-peer session traffic uses ephemeral **X25519 + AES-256-GCM** ciphers (forward-secret, bound to Ed25519 signatures); the relay gateway sees only 28-byte routing headers and holds no decryption keys. Each node derives a self-certifying `nodeId` from its public key and pins peers locally (`pinnedPeers`): even a gateway-side credential reset stays blocked (`mismatch`) until explicitly trusted on each peer machine.
+- **End-to-end encrypted peer mesh &amp; TOFU identity pinning**: peer-to-peer session traffic uses ephemeral **X25519 + AES-256-GCM** ciphers (forward-secret, bound to Ed25519 signatures); neither the gateway nor relay edges hold decryption keys. Each node derives a self-certifying `nodeId` from its public key and pins peers locally (`pinnedPeers`): even a gateway-side credential reset stays blocked (`mismatch`) until explicitly trusted on each peer machine.
 - **Trusted client &amp; strict session isolation**: paired desktop clients/peers run remote terminals and file previews as the serving machine's OS user, while unshared sessions are filtered and refused at the relay layer. In LAN mode (`0.0.0.0`), the gateway's private-IP wall rejects unproxied public internet IPs (`403 public-direct-forbidden`), and admin/wizard mutations stay loopback-only.
 - **Version tolerance**: both sides must run the same `dsh-zen-remote` version; DSH host versions may differ (interface fingerprints are compared at handshake and degrade only mismatched panels).
 
@@ -464,10 +478,14 @@ Both connect machines across private networks, but `dsh-zen-remote` operates at 
 SSH gives you a channel to a shell. `dsh-zen-remote` shares the DSH session itself — including phone PWA control, lock-screen push, and multi-device mesh. Think "remote control for an AI coding session," not "remote terminal."
 
 **Do I need a public IP or port forwarding?**
-Not on your machines. Peers connect via LAN direct or UDP hole-punching first, falling back to an end-to-end encrypted relay where the gateway sees only a 28-byte routing header and ciphertext (no decryption keys). Standalone `host` mode also works without a public IP over LAN or Cloudflare Tunnel.
+Not on your machines. Peers connect via LAN direct or UDP hole-punching first, falling back to end-to-end encrypted relaying. Standalone `host` mode also works without a public IP over LAN or Cloudflare Tunnel.
 
 **Is it free?**
 The plugin and self-hosted gateway are MIT-licensed open source.
+
+## Community
+
+This project is published on [Linux.do](https://linux.do) — discover us there and join the discussion.
 
 ## License
 

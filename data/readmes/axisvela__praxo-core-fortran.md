@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `praxo-core-fortran` |
 | Registry | Source / CMake |
 | Build | Source build (see README) |
-| Source version | `0.13.0` |
+| Source version | `0.14.0` |
 | Published version | not published |
 | Publication status | source-only |
-| Canonical source tag | [`fortran/v0.13.0`](https://github.com/axisvela/praxo-core/tree/fortran/v0.13.0) |
+| Canonical source tag | [`fortran/v0.14.0`](https://github.com/axisvela/praxo-core/tree/fortran/v0.14.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/fortran/ |
@@ -57,6 +57,7 @@ Runnable examples live under [`language/fortran/examples`](language/fortran/exam
 | [event-sink](language/fortran/examples/event-sink) | This example uses the Fortran Core sink composition to fan out lifecycle and tool events and filter the tool-only stream. |
 | [hitl](language/fortran/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/fortran/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, inactive, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/fortran/examples/kelivela) | Standalone Fortran example: `main.f90` uses `kelivela_config_create`, `kelivela_open`, `kelivela_invoke`, and `kelivela_close` with a caller-owned transport. |
 | [live-model](language/fortran/examples/live-model) | This example connects the Fortran Core to an OpenAI-compatible endpoint through the existing `praxo_openai` adapter and registers one low-risk `get_time(zone)` tool. The model may only call `get_time`; every other tool call is denied by policy. |
 | [mcp](language/fortran/examples/mcp) | This example uses a caller-owned in-process transport with the Fortran MCP client. It covers initialize, `tools/list`, and `tools/call` without a server process. |
 | [provider-fallback](language/fortran/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

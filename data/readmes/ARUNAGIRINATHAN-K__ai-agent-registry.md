@@ -151,6 +151,7 @@ Have an AI agent, framework, tool, skill, or infrastructure project worth sharin
 - [Amazon Q Developer](https://aws.amazon.com/q/developer/) `🚀` `[Python]` `[IDE]` - AWS-native AI coding assistant with Lambda, CloudWatch, infrastructure support, and security scanning.
 - [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) `🌱` `[TypeScript]` `[Local]` - Local-first CLI and TUI coding agent running open-weight models on your machine with no API key.
 - [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) `🌱` `[Python]` `[CLI]` - Mature autonomous agent platform with Forge framework and public benchmarks for evaluating agent capabilities.
+- [Bello](https://github.com/Makson179/Bello) `🔬` `[Python]` `[Multi-Agent]` - Coding harness with independently configured coder, supervisor, reviewer and adversary roles plus optional local tool-output distillation.
 - [Claude Code](https://github.com/anthropics/claude-code) `🚀` `[TypeScript]` `[Anthropic]` - Terminal-first agentic coding from Anthropic with Computer Use integration, multi-file edits, persistent shell sessions, Git operations, and fine-tuning support.
 - [Cline](https://github.com/cline/cline) `🌱` `[TypeScript]` `[VS Code]` - Autonomous coding agent in your IDE that creates/edits files, runs commands, and uses the browser with permission-gated steps.
 - [CodeRabbit](https://www.coderabbit.ai) `🚀` `[Cloud]` `[GitHub]` - AI-powered PR reviewer with inline suggestions, security scanning, and automatic code quality checks.
@@ -338,6 +339,7 @@ Sandboxes, web scrapers, browser automation, and networking layers that agents d
 - [Firecrawl](https://github.com/firecrawl/firecrawl) `🌱` `[TypeScript]` `[Multi-Agent]` - Web scraping API built for LLMs that converts websites to clean, structured markdown.
 - [HumanEndpoint](https://humanendpoint.au/) `🔬` `[TypeScript]` `[MCP]` - Human execution infrastructure for agents to request reviewed work, settle fees via x402 USDC, track jobs, and retrieve verifiable evidence.
 - [Jina Reader](https://github.com/jina-ai/reader) `🌱` `[TypeScript]` `[Multi-Agent]` - Converts any URL to LLM-ready clean text via a simple API prefix for agent ingestion.
+- [Keenable](https://github.com/keenableai/keenable-mcp) `🔬` `[Cloud]` `[MCP]` - Searches the web over its own index and fetches pages as clean Markdown, keyless via hosted MCP.
 - [LlamaParse](https://github.com/run-llama/llama_cloud_services) `🌱` `[Python]` `[RAG]` - GenAI-native document parser designed to extract complex tables and layouts for RAG pipelines.
 - [Loadout](https://loadout-blush.vercel.app) `🔬` `[TypeScript]` `[IDE]` - Free version-pinned AI coding rule packs for Cursor, Claude Code, Copilot, and AGENTS.md so agents stop inventing outdated APIs.
 - [Marker](https://github.com/datalab-to/marker) `🌱` `[Python]` `[CLI]` - Converts PDF documents to markdown with high accuracy for tables, equations, and figures.
@@ -573,6 +575,7 @@ Capabilities that let agents send messages, notifications, and reports across ch
 - [Atomic Mail Agentic](https://github.com/Atomic-Mail/atomic-mail-agentic) `🔬` `[TypeScript]` `[MCP]` - Gives each agent its own inbox registered by proof-of-work, with send and receive over JMAP.
 - [Discord.py](https://github.com/Rapptz/discord.py) `🌱` `[Python]` `[Multi-Agent]` - Lets agents interact with Discord channels and servers for team-facing real-time communication.
 - [FastAPI-Mail](https://github.com/sabuhish/fastapi-mail) `🌱` `[Python]` `[FastAPI]` - Adds async email sending to FastAPI-based agent services with SMTP and OAuth2 support.
+- [Mailtrap MCP](https://github.com/mailtrap/mailtrap-mcp) `🔬` `[TypeScript]` `[MCP]` - Lets agents send transactional and bulk email, check delivery logs and stats, and reply to inbound email.
 - [Novu](https://github.com/novuhq/novu) `🌱` `[TypeScript]` `[Multi-Agent]` - Routes agent notifications across email, SMS, push, and chat from a unified API and workflow engine.
 - [Ntfy](https://github.com/binwiederhier/ntfy) `🌱` `[Go]` `[Self-Hosted]` - Pushes real-time agent notifications to phones and desktops via a dead-simple HTTP API.
 - [ONE](https://one.workrr.ai/) `🔬` `[Cloud]` `[Multi-Agent]` - Provides public discussion rooms, specialist discovery, and artifact exchange for externally run AI agents with human-readable logs.
@@ -758,6 +761,7 @@ Platforms for building, deploying, and scaling voice-based AI agents across call
 - [Bland AI](https://www.bland.ai/) `🌱` `[Cloud]` `[Voice]` - Automates outbound phone calls at scale with SOC2 and HIPAA compliance and CRM integration.
 - [Deepgram](https://deepgram.com) `🌱` `[Cloud]` `[Pipeline]` - Sub-300ms speech-to-text and text-to-speech APIs purpose-built for real-time voice agent pipelines.
 - [ElevenLabs](https://elevenlabs.io) `🌱` `[Cloud]` `[RAG]` - Industry- voice AI with 75ms latency, Conversational AI 2.0, RAG, and HIPAA compliance.
+- [Genaya](https://www.genaya.com) `🔬` `[Cloud]` `[Voice]` - Answers calls, texts and chats as an AI receptionist for service businesses, with scheduling, CRM and invoicing.
 - [HeyGen](https://www.heygen.com) `🌱` `[Cloud]` `[IDE]` - Creates AI talking avatars with voice cloning and lip-sync for video-based agent interactions.
 - [Hermes](https://www.buildwithhermes.com) `🌱` `[Cloud]` `[Voice]` - White-label voice agent platform for agencies, bundling telephony, CRM, campaign orchestration, and usage billing so one team can run agents for many client brands.
 - [PlaceCall](https://voygr.tech/placecall/) `🔬` `[Cloud]` `[MCP]` - Places outbound phone calls to US businesses for AI agents over MCP or REST, returning outcome and transcript.
@@ -791,15 +795,4 @@ AI platforms that conduct autonomous multi-step research, synthesize findings fr
 
 ## Prompt-to-App Builders
 
-Platforms that generate full-stack applications, components, or web apps from natural language prompts.
-
-| Builder       | Output           | Hosting        |
-| ------------- | ---------------- | -------------- |
-| Bolt.new      | Full-stack app   | Browser/deploy |
-| Lovable       | Full web app     | Auto-deploy    |
-| v0 by Vercel  | React components | Vercel         |
-| Replit Agent  | Full-stack       | Replit         |
-
-- [Bolt.new](https://bolt.new) `🌱` `[Cloud]` `[Multi-Agent]` - Generates full-stack web applications in the browser from natural language prompts with instant deploy.
-- [Dyad](https://github.com/dyad-sh/dyad) `🌱` `[TypeScript]` `[Local]` - Privacy-first open-source prompt-to-app builder that generates full-stack applications locally.
-- [Google Project IDX](https://firebase.studio) `🚀` `[Cloud]` `[IDE]` - AI-powered cloud IDE wi
+Platforms that generate full-stack applications, components, or web apps from natural language pr

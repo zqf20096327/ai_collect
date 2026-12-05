@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/embeddings-jina--embeddings--v5--nano_(768--dim,_int8)-blue" alt="jina-embeddings-v5-text-nano-retrieval"/>
   <img src="https://img.shields.io/badge/rerank-multilingual--reranker--small-9cf" alt="multilingual-reranker-small"/>
   <img src="https://img.shields.io/badge/license-Source_Available-orange" alt="Source Available"/>
+  <a href="https://glama.ai/mcp/servers/Soflutionltd/MemoryPilot"><img src="https://glama.ai/mcp/servers/Soflutionltd/MemoryPilot/badges/score.svg" alt="Soflutionltd/MemoryPilot MCP server on Glama"/></a>
 </p>
 
 <p align="center">
@@ -26,7 +27,7 @@
 
 ## Why
 
-AI coding assistants forget everything between sessions. MemoryPilot gives them persistent, searchable memory with project awareness, semantic understanding, and automatic knowledge organization. A compact recall format (about 3x shorter) and memory capsules (old, low-importance memories folded into summaries 5 to 10 times shorter) keep the context small. Every memory is auto-classified with the right importance, kind, and TTL on insert. The database compacts itself automatically — zero maintenance.
+AI coding assistants forget everything between sessions. MemoryPilot gives them persistent, searchable memory with project awareness, semantic understanding, and automatic knowledge organization. A compact recall format (about 3x shorter) and memory capsules (old, low-importance memories folded into summaries 5 to 10 times shorter) keep the context small. Every memory is auto-classified with the right importance and kind on insert. The database compacts itself automatically — zero maintenance.
 
 <table align="center" width="100%">
   <tr>
@@ -118,7 +119,7 @@ Not updated automatically: Homebrew installs (`brew upgrade memorypilot`), binar
 ```bash
 # Via Cargo, pinned to a release tag — works anywhere Rust runs
 # (unsigned on macOS: Keychain prompt after each update if you store credentials):
-cargo install --git https://github.com/Soflutionltd/MemoryPilot --tag v4.20.0 --bin MemoryPilot
+cargo install --git https://github.com/Soflutionltd/MemoryPilot --tag v4.21.0 --bin MemoryPilot
 
 # Local clone + auto-config (same installer, run from inside the repo):
 git clone https://github.com/Soflutionltd/MemoryPilot.git && cd MemoryPilot && ./install.sh
@@ -431,7 +432,7 @@ v4.6.0 targets the LongMemEval categories a top-k retriever alone cannot win: mu
 | Code-aware chunking | Tree-sitter Rust/Python/TS/TSX/JS/Go/Java/Kotlin/Swift + Svelte script extraction | Tree-sitter code chunking | No | No | No |
 | Chunked RAG | Transcript auto-chunking + auto-distillation (8 types) | Conversation chunking by exchange | Session replay + JSONL import | No | LLM-based summarisation |
 | Compression | AAAK (about 3x) + Memory Capsules (5-10x on aged memories) | AAAK dialect (experimental, regresses recall to 84.2%) | 4-tier consolidation + decay | No | No |
-| Auto-Classification | Zero-shot kind/importance/TTL on insert | No | Pattern-based via hooks | No | LLM-classified entities |
+| Auto-Classification | Zero-shot kind/importance on insert | No | Pattern-based via hooks | No | LLM-classified entities |
 | Auto-Compaction | GC triggers automatically at 500+ memories | No | Lifecycle decay + auto-forget | No | Manual |
 | Memory Capsules | Compress old memories into dense summaries | No | Tier-based consolidation | No | No |
 | Memory Pinning | Pin critical memories — always in recall, GC-proof | No | No | No | No |
@@ -528,15 +529,15 @@ Old, low-importance memories are scored for cleanup candidacy. Groups of related
 
 Every memory is automatically classified on insert when the caller doesn't specify kind or importance. Pattern-based heuristics detect:
 
-- **Credentials** (API keys, secrets) → importance 5, no TTL
+- **Credentials** (API keys, secrets) → importance 5
 - **Architecture decisions** → importance 5
 - **Preferences/patterns** → importance 4
-- **Bugs** → importance 3, TTL 90 days
-- **TODOs** → importance 2, TTL 30 days
+- **Bugs** → importance 3
+- **TODOs** → importance 2
 - **Code snippets** → importance 2
 - **Milestones** → importance 4
 
-No LLM needed — pure regex + keyword heuristics. The AI can still override by passing explicit `kind` and `importance`.
+No LLM needed — pure regex + keyword heuristics. The AI can still override by passing explicit `kind` and `importance`. Classification never dates a memory: it expires only when the caller passes `expires_at`.
 
 ### 9. Project Brain
 
@@ -567,7 +568,7 @@ Every release is described in the [changelog](CHANGELOG.md), newest first.
 
 | Tool | Description |
 |------|-------------|
-| `add_memory` | Store with lazy embedding, auto-dedup (hash exact + Jaccard 85%), auto entity extraction, auto graph linking, **auto-classification** (kind, importance, TTL inferred from content). |
+| `add_memory` | Store with lazy embedding, auto-dedup (hash exact + Jaccard 85%), auto entity extraction, auto graph linking, **auto-classification** (kind and importance inferred from content; nothing expires unless `expires_at` is given). |
 | `add_memories` | Bulk add multiple memories in one call with per-item dedup. |
 | `add_transcript` | Store a long transcript as chunked archive, auto-distill structured memories (`decision`, `preference`, `todo`, `bug`, `milestone`, `problem`, `note`). |
 | `ingest_session` | Ingest local Claude/Cursor/session transcripts into the same MemoryPilot MCP. Defaults to `distill_only=true`, so only high-value memories are indexed. |
@@ -639,14 +640,14 @@ MemoryPilot no longer manages them: this is now the job of [McpHub](https://gith
 |------|-------------|
 | `run_gc` | Garbage collection: merge old memories, clean orphans, vacuum. Supports `dry_run`. |
 | `compact_memories` | Compress old low-importance memories into dense capsules (~100-200 tokens). Credentials/architecture never compressed. |
-| `cleanup_expired` | Remove expired TTL memories (debounced — runs max once per 60s). |
+| `cleanup_expired` | Move expired memories to the archive, restorable for 90 days (debounced — runs max once per 60s). |
 | `pin_memory` | Pin a critical memory — always included in recall, never garbage collected. |
 | `unpin_memory` | Unpin a previously pinned memory, making it eligible for GC again. |
 | `find_related` | Find all memories related to a given ID via Knowledge Graph traversal (depth 1-3). |
-| `bulk_delete` | Delete memories by kind, project, tag, age, or importance. Never touches pinned memories. |
+| `bulk_delete` | Delete memories by kind, project, tag, age, or importance, in two calls: the first returns the count and a sample, the second deletes with `confirm` set to that count. `project: "global"` means the memories of no project. Deleted memories stay 90 days in the archive. Never touches pinned memories. |
 | `get_memory_health` | Health report: distribution by kind/project/importance, stale count, orphans, compression potential, DB size. |
 | `dedupe_report` | Find potential duplicates via Jaccard similarity for manual review. |
-| `consolidate_memories` | Fold near-duplicate ephemeral memories (embedding cosine ≥ threshold, same project, never decisions/credentials/pinned) into their newest member — tags, importance, access counts and graph links merged. Dry-run by default, `apply: true` to execute; also runs automatically once a day. |
+| `consolidate_memories` | Fold near-duplicate ephemeral memories (embedding cosine ≥ threshold, same project, never decisions/credentials/pinned nor a fact of importance 4 or 5) into their newest member — tags, importance, access counts and graph links merged; the kept memory expires only if every folded one did. Dry-run by default, `apply: true` to execute; also runs automatically once a day. |
 | `analyze_corpus` | Inspect text without writing memory: origin, platform, agents/personas, and reliable topics. |
 | `benchmark_recall` | Recall quality benchmark with golden scenarios. |
 | `benchmark_search` | Search quality benchmark: R@5, R@10, NDCG@10, cluster coherence, latency. |
@@ -686,7 +687,7 @@ MemoryPilot --help                   # Show help
 | `MEMORYPILOT_CROSS_RERANK` | `adaptive` | `1`/`always` to force rerank on every query, `0`/`off` to disable. Adaptive rerank fires on hard / non-English queries. |
 | `MEMORYPILOT_CROSS_RERANK_TOP_K` | `12` | Number of candidates the cross-encoder rescores. |
 | `MEMORYPILOT_CROSS_RERANK_WEIGHT` | `1.0` | Fusion weight given to the cross-encoder score against the RRF score, bounded to 0-1. At `1.0` the reranked candidates are ordered by the cross-encoder alone. Measured with multilingual-reranker-small (Apple M2 Max): `--benchmark-fr` R@1 98.2% at 1.0 and 96.3% at 0.6. |
-| `MEMORYPILOT_RERANK_BUDGET_MS` | `4000` | Time one rerank may take. The first 12 candidates are scored first; once the budget is spent the rerank narrows to them, or, if even those are not done, the search keeps its order without rerank. `0` removes the limit. |
+| `MEMORYPILOT_RERANK_BUDGET_MS` | `4000` | Time one rerank may take. The first 12 candidates are scored first; once the budget is spent the rerank narrows to the candidates scored by then, or, if none is, the search keeps its order without rerank. `0` removes the limit. The hook that runs on every prompt gives the rerank 1.5 s at most. |
 | `MEMORYPILOT_RELAY` | on | `off` makes a MemoryPilot started by an agent run every call itself, even when the local server runs (see `--service`). |
 | `MEMORYPILOT_RERANK_POOL_SIZE` | `1` | Number of cross-encoder ONNX sessions kept hot. `2` helps only under heavy concurrent load; each extra session costs ~140 MB. |
 | `MEMORYPILOT_EMBED_POOL_SIZE` | `1` | Number of embedding ONNX sessions in the pool. A second jina session adds ~250 MB and only pays off under heavy concurrent writes. |
@@ -761,7 +762,7 @@ config             — key/value store
 
 | Metric | Value |
 |--------|-------|
-| Binary size | 43 MB (macOS, Apple Silicon, v4.20.0) |
+| Binary size | 44 MB (macOS, Apple Silicon, v4.21.0) |
 | Startup (`open_at`) | 1-2 ms (ANN warm-up runs in background) |
 | Startup (`open_at_warm`) | 50-200 ms on 10 k memories (ANN hydrated synchronously, deterministic search from query #1) |
 | Search with rerank off (BM25 + RRF) | ~28 ms avg on LongMemEval-S (v4.2, search call only) |
@@ -803,7 +804,7 @@ config             — key/value store
 - **Confidence gate**: skips rerank when the top-1 RRF score is already ≥ 25 % above top-3 (latent path; active when force-rerank is enabled)
 - **Auto-compaction**: GC triggers automatically when memory count > 500, debounced to once per 5 minutes
 - **Memory capsules**: old low-importance memories compressed into ~100-200 token summaries (5-10x savings)
-- **Zero-shot auto-classification**: pattern-based heuristics assign kind, importance, and TTL on insert without LLM
+- **Zero-shot auto-classification**: pattern-based heuristics assign kind and importance on insert without LLM
 
 ## Fast Local Development
 

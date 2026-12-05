@@ -1,18 +1,18 @@
 # PRAXO-CORE for Elixir
 
-PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Elixir Core with source tag `elixir/v0.12.0`. It passes all eleven shared vector groups with `Elixir 1.20.4` on `Erlang/OTP 29` and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool-call parsing, and opt-in tool selection, PII redaction, structured output validation, call limits, and human-in-the-loop interrupt decisions. Vector coverage does not establish full Core parity or production readiness.
+PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framework. PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its native Elixir Core with source tag `elixir/v0.13.0`. It passes all eleven shared vector groups with `Elixir 1.20.4` on `Erlang/OTP 29` and includes the native agent loop, context compaction, memory store, path policy, checkpoint allowlist, tool-call parsing, and opt-in tool selection, PII redaction, structured output validation, call limits, and human-in-the-loop interrupt decisions. Vector coverage does not establish full Core parity or production readiness.
 
 ## At a glance
 
 | Field | Value |
 | --- | --- |
 | Package | `praxo_core` |
-| Registry | [Hex](https://hex.pm/packages/praxo_core/0.11.1) |
-| Install | `{:praxo_core, "~> 0.11.1"}` |
-| Source version | `0.12.0` |
-| Published version | `0.11.1` |
-| Publication status | published 0.11.1 on Hex; source tag elixir/v0.12.0 |
-| Canonical source tag | [`elixir/v0.12.0`](https://github.com/axisvela/praxo-core/tree/elixir/v0.12.0) |
+| Registry | [Hex](https://hex.pm/packages/praxo_core/0.13.0) |
+| Install | `{:praxo_core, "~> 0.13.0"}` |
+| Source version | `0.13.0` |
+| Published version | `0.13.0` |
+| Publication status | published 0.13.0 on Hex; source tag elixir/v0.13.0 |
+| Canonical source tag | [`elixir/v0.13.0`](https://github.com/axisvela/praxo-core/tree/elixir/v0.13.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/elixir/ |
@@ -34,7 +34,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 Install the published package:
 
 ```elixir
-{:praxo_core, "~> 0.11.1"}
+{:praxo_core, "~> 0.13.0"}
 ```
 
 See the [full Elixir README](language/elixir/README.md) for complete installation, build, and verification commands.
@@ -60,10 +60,11 @@ Runnable examples live under [`language/elixir/examples`](language/elixir/exampl
 | --- | --- |
 | [advanced-delegation](language/elixir/examples/advanced-delegation) | Application-level governed delegation checks for the Elixir Core. |
 | [checkpoint](language/elixir/examples/checkpoint) | This example uses the Elixir Core checkpoint allowlist to encode and decode only registered payload types. |
-| [consumer](language/elixir/examples/consumer) | This module uses published Hex `praxo_core` `0.11.1` and verifies an allow/deny governed tool path without local replacements. |
+| [consumer](language/elixir/examples/consumer) | This module uses published Hex `praxo_core` `0.12.0` and verifies an allow/deny governed tool path without local replacements. |
 | [event-sink](language/elixir/examples/event-sink) | This example uses the Elixir Core sink composition to fan out lifecycle and tool events and filter the tool-only stream. |
 | [hitl](language/elixir/examples/hitl) | This example demonstrates a write tool that requires human approval: |
 | [identity-policy](language/elixir/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, inactive, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/elixir/examples/kelivela) | This example uses `Praxo.Kelivela` to open a sandbox session, write and read a UTF-8 file, execute a command, expose the five `fs.*` tools, and close the sandbox. |
 | [live-model](language/elixir/examples/live-model) | This source-mode example connects the Elixir Core to an OpenAI-compatible endpoint and registers one low-risk `get_time` tool. |
 | [mcp](language/elixir/examples/mcp) | This example uses a caller-owned in-process transport with the Elixir MCP client. It covers initialize, `tools/list`, and `tools/call` without a server process. |
 | [provider-fallback](language/elixir/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

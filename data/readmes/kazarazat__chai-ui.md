@@ -17,10 +17,12 @@
   <a href="https://chai-ui.com/docs"><img src=".github/composer-bar.gif" alt="Chai UI Composer bar demo" width="640" /></a>
 </p>
 
-**A design system for AI model interactions.** Every component comes with
-its use case instructions built in, is built on Material Design 3 and
-styled by your design tokens, and runs on Fal.ai, OpenRouter, Vercel AI
-Gateway or your own engine. For React, Vue and Svelte.
+**A design system for AI model interactions.** UI kits give you a prompt
+bar's look; Chai's components also know what's behind it: the models for
+each use case, what each accepts, the prompts, the engine call and the
+result. Material Design 3, styled by your tokens. Runs on Fal.ai,
+OpenRouter, Vercel AI Gateway or your own engine. For React, Vue, Svelte
+and [shadcn/ui](#already-built-with-shadcnui) apps.
 
 Docs and live examples: **[chai-ui.com/docs](https://chai-ui.com/docs)**
 
@@ -50,6 +52,12 @@ pnpm add @chai-ui/svelte @chai-ui/core @chai-ui/tokens  # Svelte 5, SvelteKit in
 ```
 
 All three packages have the same components and behavior, and run the same tests.
+
+Setting it up with an AI agent? Give it the [Chai UI skill](./skills/chai-ui):
+`https://github.com/kazarazat/chai-ui/tree/main/skills/chai-ui`. Attach it
+when you create the agent (repo `kazarazat/chai-ui`, path `skills/chai-ui`),
+or ask your agent to read it. It covers installing, placing the components,
+the server route for your keys, and theming.
 
 ## Quick start
 
@@ -132,6 +140,34 @@ const busy = computed(() => run.value?.results.some((r) => r.status === "queued"
 To try it before setting up a provider, leave out `engine` and
 `ChaiProvider`: everything then runs on built-in mocks, with no network
 calls and no keys.
+
+## Already built with shadcn/ui?
+
+Add one stylesheet and the components take on your app's colors, corners
+and light/dark mode. It works the same with shadcn-vue and shadcn-svelte:
+
+```ts
+import "@chai-ui/tokens/css";
+import "@chai-ui/react/style-without-fonts.css"; // your app's font, not Roboto
+import "@chai-ui/react/themes/shadcn.css";
+```
+
+It reads your shadcn variables (`--primary`, `--border`, `--radius` and the
+rest), so your theme stays the one place you change colors, and your `.dark`
+class switches Chai too. Without it, Chai keeps its own Material Design 3
+look. What comes from your theme and what stays Chai's is in the
+[`@chai-ui/react` README](./packages/react/README.md#an-app-built-with-shadcnui).
+
+Or add a component with the shadcn CLI. It installs the packages and a thin
+wrapper in your components/chai folder that loads those three stylesheets:
+
+```sh
+npx shadcn add https://chai-ui.com/r/composer.json
+```
+
+The [image-generation](https://chai-ui.com/r/image-generation.json) item adds
+a working page: the prompt bar, the run and the result. Every item is in
+[`packages/registry`](./packages/registry).
 
 ## Your API keys stay on your server
 

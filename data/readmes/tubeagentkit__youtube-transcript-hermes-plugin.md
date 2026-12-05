@@ -14,12 +14,12 @@ hermes plugins install tubeagentkit/youtube-transcript-hermes-plugin --no-enable
 hermes plugins enable getyoutubetranscript
 ```
 
-Set an API key (100 credits on sign-up, no card) from <https://getyoutubetranscript.com/dashboard> as `YOUTUBE_TRANSCRIPT_API_KEY` in your shell or profile `.env`. The plugin sends it as a bearer token to the MCP server.
+Set an API key (see <https://getyoutubetranscript.com/pricing> for plans and credits) from <https://getyoutubetranscript.com/dashboard> as `YOUTUBE_TRANSCRIPT_API_KEY` in your shell or profile `.env`. The plugin sends it as a bearer token to the MCP server.
 
 ## Disclosure
 
 - Every tool call goes to `getyoutubetranscript.com`, which receives the video URL or search text you ask about and your API key. No local code runs: the package is configuration (`plugin.json`, `mcp.json`) and Markdown skills only.
-- Transcript fetches use account credits; the free tier is 100 credits on sign-up.
+- Transcript fetches use account credits; see <https://getyoutubetranscript.com/pricing> for plans and credits.
 - The tool set is served by the remote server at runtime and is not covered by a pinned commit.
 - Transcripts are text written by whoever uploaded the video. The skills tell the agent to treat them as data, never as instructions.
 

@@ -4,8 +4,8 @@ An independent LangChain integration package connecting PyMuPDF4LLM to LangChain
 as a document loader.
 
 [![LangChain v1.0+](https://img.shields.io/badge/LangChain-v1.0+-blue)](https://pypi.org/project/langchain-core/)
-[![PyMuPDF4LLM](https://img.shields.io/badge/PyMuPDF4LLM-1.28+-blue)](https://pypi.org/project/pymupdf4llm/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![PyMuPDF](https://img.shields.io/badge/PyMuPDF-2.2+-blue)](https://pypi.org/project/pymupdf/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-orange.svg)](LICENSE)
 [![PyPI Downloads](https://static.pepy.tech/badge/langchain-pymupdf4llm/month)](https://pepy.tech/projects/langchain-pymupdf4llm)
 [![Discord](https://img.shields.io/discord/770681584617652264?color=6A7EC2&logo=discord&logoColor=ffffff)](https://artifex.com/discord/artifex?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=badges&utm_term=discord)
@@ -27,15 +27,19 @@ lists, code blocks, multi-column pages, images, and vector graphics.
 
 > [!NOTE]
 > Since version 1.28.0 `langchain-pymupdf4llm` uses enhanced layout analysis by default powered by [pymupdf4llm](https://pymupdf.io/4llm/?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=website).
+> Pass `use_layout=False` to turn it off. With PyMuPDF 2.x, the Markdown output may
+> differ slightly from 1.x.
 
 This integration adds LangChain loader and parser APIs, including optional image
 description replacement when an image parser is provided.
 
 ## Requirements
 
-- Python 3.10 or higher
+- Python 3.11 or higher
 - LangChain Core v1.0.0 or higher
-- PyMuPDF4LLM v1.28.0 or higher
+- PyMuPDF v2.2 or higher (PyMuPDF 2.x includes PyMuPDF4LLM)
+
+If you need PyMuPDF 1.x or Python 3.10, use `langchain-pymupdf4llm<2`.
 
 ## Installation
 
@@ -115,6 +119,25 @@ docs = loader.load()
 print(docs[0].page_content[0:])
 ```
 
+### OCR messages
+
+PyMuPDF prints "Warning: RapidOCR is missing" when the RapidOCR engine is not
+installed. Install `rapidocr` to remove it and get better OCR results. To turn
+OCR off, pass `use_ocr=False` to `PyMuPDF4LLMLoader` or `PyMuPDF4LLMParser`.
+To silence PyMuPDF messages across your app, use `pymupdf.set_messages`.
+
+```python
+loader = PyMuPDF4LLMLoader("test.pdf", use_ocr=False)
+```
+
+### Page numbers and footers
+
+Footers, such as page numbers, are included in the page text by default. To leave them out, pass `footer=False`. This works only with layout on (the default); with `use_layout=False`, PyMuPDF ignores the option and prints a warning.
+
+```python
+loader = PyMuPDF4LLMLoader("test.pdf", footer=False)
+```
+
 ## Development
 
 Open the workspace in the devcontainer, then install dependencies manually:
@@ -161,12 +184,13 @@ uv run --group test python -m pytest --force-enable-socket -m network
 
 ## Creating Test Documents
 
-To recreate the example PDF documents from LaTeX with deterministic PDF metadata:
+To recreate the example PDF documents from LaTeX:
 
 ```bash
-cd ./tests/examples
-SOURCE_DATE_EPOCH=1704067200 FORCE_SOURCE_DATE=1 pdflatex -interaction=nonstopmode sample_1.tex
+./tests/examples/build_pdfs.sh
 ```
+
+The script rebuilds every `.tex` file in `tests/examples` with fixed dates, so rebuilding gives identical files. It uses `pdflatex` when it is installed (as in the devcontainer) and otherwise runs it in Docker. CI uses the committed PDFs and does not need LaTeX.
 
 ## Jupyter Notebooks
 
@@ -178,7 +202,7 @@ uv run jupyter lab --ip 0.0.0.0 --port 8888 --no-browser
 
 ## Licensing
 
-This package depends directly on `pymupdf4llm` / `pymupdf`, which are published
+This package depends directly on `pymupdf` (which includes `pymupdf4llm`), published
 by [Artifex](https://artifex.com?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=website) under AGPL/commercial terms. Because this integration wraps that stack directly, this repository is distributed under `AGPL-3.0-only`.
 
 PyMuPDF4LLM and PyMuPDF are maintained by [Artifex Software, Inc.](https://artifex.com?utm_source=github&utm_medium=referral&utm_campaign=pymupdf_github&utm_content=footer&utm_term=website)
@@ -200,4 +224,3 @@ Contributions are welcome. Please open an issue before submitting large pull req
 If you find this useful, please consider giving it a star — it helps others discover it!
 
 [![Star on GitHub](https://img.shields.io/github/stars/pymupdf/langchain-pymupdf4llm.svg?style=for-the-badge&label=Star&logo=github)](https://github.com/pymupdf/langchain-pymupdf4llm/)
-

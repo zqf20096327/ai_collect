@@ -66,6 +66,7 @@
 - **Healthcare Monitoring** - Edge AI for wearable devices that monitor vital signs and detect anomalies without needing constant cloud connectivity.
 - **Autonomous Vehicles** - Running AI models on edge devices in vehicles for real-time decision-making and navigation.
 - **[DailyVox](https://getdailyvox.com)** - On-device AI voice diary app using Apple’s native frameworks for speech recognition and NLP, demonstrating privacy-first edge AI.
+- **[Off Grid AI Mobile](https://github.com/off-grid-ai/OGAM)** - Open-source iPhone and Android app that runs LLM chat, vision, Whisper speech-to-text and Stable Diffusion image generation fully on-device, with no cloud.
 
 ## Learning Resources
 

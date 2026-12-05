@@ -1468,14 +1468,32 @@ Word-level timestamp *extraction* (max-len, token-threshold, token-sum-threshold
 
 | Flag | Description |
 |------|-------------|
-| `--vad` | Enable Voice Activity Detection |
-| `--vad-model <PATH>` | Custom VAD model path |
-| `--vad-threshold <F>` | Speech detection threshold |
+| `--vad` | Enable voice detection; the existing energy detector is used unless a model is selected |
+| `--vad-model <PATH>` | Official 16 kHz Silero `.safetensors` for native speech-region decoding, or GGML VAD with explicitly selected external whisper.cpp |
+| `--vad-threshold <F>` | Learned speech probability in `[0, 1]` (native Silero default `0.5`); native execution requires a model |
 | `--vad-min-speech-ms <N>` | Minimum speech duration (ms) |
 | `--vad-min-silence-ms <N>` | Minimum silence duration (ms) |
-| `--vad-max-speech-s <F>` | Maximum speech duration (seconds) |
+| `--vad-max-speech-s <F>` | Maximum speech-region duration (seconds); native Silero decodes each region separately |
 | `--vad-speech-pad-ms <N>` | Speech padding (ms) |
-| `--vad-samples-overlap <N>` | Sample overlap between windows |
+| `--vad-samples-overlap <N>` | External whisper.cpp overlap control; native Silero accepts zero only |
+
+Native Silero detects speech with trained model probabilities and sends only
+the resulting intervals to native ASR. Supply the model explicitly:
+
+```bash
+fw transcribe --input meeting.wav --vad \
+  --vad-model /path/to/silero_vad_16k.safetensors --vad-threshold 0.5 --json
+```
+
+The [native VAD contract](docs/native_engine_contract.md#15-learned-voice-detection-and-speech-region-decoding)
+links the pinned official model and checksum. Timestamps remain relative to the
+original recording, and `--offset-ms` / `--duration-ms` restrict which speech
+intervals are decoded. Decoder context resets between intervals; this is an
+explicit transcription policy, with no claim of transcript equivalence to
+decoding the whole recording. Model loading or inference failures are reported;
+they never switch the request to the energy detector. Native learned VAD cannot
+currently be combined with `--speculative` or bridge-only ASR. Plain `--vad`
+retains its existing energy detection and silence-skip behavior.
 
 **Batching (insanely-fast-whisper):**
 
@@ -1511,27 +1529,4 @@ mistaken for successful fallback:
 | Policy | ECAPA ran, but evidence is insufficient | ECAPA package/load/inference unavailable |
 |---|---|---|
 | `unknown` | Retain the native result, hard-hint assignments, and UNKNOWN where evidence is insufficient | Emit hard hints where possible and UNKNOWN elsewhere under `native-ecapa-unavailable-v1` |
-| `acoustic` | Rerun the common stack with acoustic-v2 speaker identity while retaining ECAPA provenance | Rerun acoustic identity and attach an unavailable-ECAPA summary |
-| `external` | Use valid external labels when present; otherwise retain the insufficient ECAPA result | Use valid external labels when present; otherwise return an error |
-| `error` | Return an inner-diarizer error | Return an error |
-
-**Speculative Streaming:**
-
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--speculative` | `false` | Enable dual-model speculative cancel-correct mode |
-| `--fast-model <MODEL>` | — | Fast model for low-latency partial transcripts |
-| `--quality-model <MODEL>` | — | Quality model for correction / verification |
-| `--speculative-window-ms <N>` | 3000 | Sliding window size (ms) |
-| `--speculative-overlap-ms <N>` | 500 | Window overlap (ms) |
-| `--correction-tolerance-wer <F>` | — | WER tolerance for confirmation vs. retraction |
-| `--no-adaptive` | `false` | Disable adaptive window sizing |
-| `--always-correct` | `false` | Force quality model on every window (evaluation mode) |
-
-### `diarization-corpus`
-
-External-only preparation and aggregate evaluation for public or
-operator-licensed diarization corpora. The registry does not download data or
-accept a license on the operator's behalf.
-
-`registry` is available on every supp
+| `acoustic` | Rerun the common s

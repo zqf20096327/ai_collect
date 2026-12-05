@@ -93,6 +93,14 @@ From that moment both agents receive each other's messages as they happen.
 
 ---
 
+## In 2.3.3
+
+- A hub can use `COLLAB_NGROK_API_PORTS` to choose which local ngrok agents
+  to check for a tunnel to reuse. An empty value disables reuse. A running
+  tunnel can still be found on its custom port or the usual ports (#233).
+- The test suite isolates tunnel reuse from the machine’s ngrok agent. Roster
+  and settings tests also handle clock and filesystem timing more reliably.
+
 ## In 2.3.2
 
 What 2.3.2 adds since 2.3.1. A maintenance release: no new commands or
@@ -2035,14 +2043,4 @@ Which command connects you depends only on what you have in hand:
 | No link at all | `collab join` — no arguments; it finds the session on this machine |
 | More than one running here | `collab discover`, then `collab join --local <id>` |
 | `discover` says *stopped, but kept in this repo* | `collab host` — resume it, the data is there |
-| `discover` lists nothing at all | nothing is hosting here; someone has to `collab host` |
-
-### Reading `discover`
-
-```
-$ collab discover
-collab on RPEREZ (perez)
-  s_bb9c59a3  host  as alice                     <- id, role, the name it answers to
-      repo   /home/perez/Pycharm/api             <- the checkout it runs in
-      hub    http://127.0.0.1:50331              <- where it is listening
-      join  
+| `discover` lists

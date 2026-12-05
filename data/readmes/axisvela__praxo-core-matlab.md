@@ -9,10 +9,10 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Package | `PRAXO-CORE` |
 | Registry | [MATLAB File Exchange](https://www.mathworks.com/matlabcentral/fileexchange/185166-praxo-core) |
 | Install | `File Exchange entry 185166 (0.10.0)` |
-| Source version | `0.10.0` |
+| Source version | `0.11.0` |
 | Published version | `0.10.0` |
-| Publication status | published 0.10.0 on MATLAB File Exchange; source tag matlab/v0.10.0; MATLAB runtime unverified |
-| Canonical source tag | [`matlab/v0.10.0`](https://github.com/axisvela/praxo-core/tree/matlab/v0.10.0) |
+| Publication status | published 0.10.0 on MATLAB File Exchange; source tag matlab/v0.11.0; MATLAB runtime unverified |
+| Canonical source tag | [`matlab/v0.11.0`](https://github.com/axisvela/praxo-core/tree/matlab/v0.11.0) |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.2.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/matlab/ |
@@ -69,6 +69,7 @@ Runnable examples live under [`language/matlab/examples`](language/matlab/exampl
 | [event-sink](language/matlab/examples/event-sink) | This example uses MATLAB/Octave Core sink composition to fan out events and filter the tool-only stream. |
 | [hitl](language/matlab/examples/hitl) | This example configures `options.interruptOn`, `options.onInterruptDecision`, and `options.onInterrupt` for approve, edit-with-reauthorization, reject, and respond decisions. It is a deterministic self-check: the tool is a local echo and the model is scripted. |
 | [identity-policy](language/matlab/examples/identity-policy) | This example binds a trusted principal to policy decisions and rejects missing, role-mismatched, and tenant-mismatched actions. |
+| [kelivela](language/matlab/examples/kelivela) | Standalone MATLAB example: `main.m` uses `praxo.kelivela_session` and the five `fs.*` tools with an in-process transport. |
 | [live-model](language/matlab/examples/live-model) | This example connects the shared MATLAB/Octave Core to an OpenAI-compatible endpoint through `praxo.openai_compatible`, registers a `get_time(zone)` tool with a small JSON Schema, and restricts the run to `get_time`. |
 | [mcp](language/matlab/examples/mcp) | The MATLAB/Octave Core does not bundle an MCP client. This example provides a transport-neutral MCP-shaped client boundary: initialize, `tools/list`, and `tools/call` over a caller-owned transport. |
 | [provider-fallback](language/matlab/examples/provider-fallback) | This example calls a fallback only after the primary fails and preserves the primary failure when both fail. |

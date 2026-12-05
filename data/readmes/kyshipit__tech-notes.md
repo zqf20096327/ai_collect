@@ -80,8 +80,6 @@
 - [GDB Dynamic Debugging Guide: Commands, Breakpoints & Memory Checks](en/tools/GDB-Dynamic-Debugging-Guide.md)
 - [Git Common Operations: Branch Management, Conflict Resolution & Security](en/tools/Git-Common-Operations-and-Security-Practices.md)
 - [configure-rootfs.sh: RK3588 Ubuntu Rootfs Build & Packaging](en/tools/configure-rootfs.sh)
-- [configure-bashrc: Bash Environment & PATH Configuration](en/tools/configure-bashrc)
-- [configure-vimrc: Minimal Vim Configuration for Linux/WSL](en/tools/configure-vimrc)
 
 
 <a id="language"></a>
@@ -90,7 +88,6 @@
 
 - [Referencing External Types in C Header Files: Complete Decisions for typedef, struct and include](en/language/C-Header-Struct-External-Type-Reference.md)
 - [C++ Smart Pointers: Three Ownership Semantics and Raw-Pointer Pitfalls](en/language/Cpp-Smart-Pointer-Ownership-Semantics.md)
-
 
 
 <a id="repos"></a>
