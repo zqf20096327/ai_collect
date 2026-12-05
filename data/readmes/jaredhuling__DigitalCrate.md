@@ -8,7 +8,7 @@
 clean moments (exposed vocals, pads, chords, textures, drum hits), tags them by key, tempo, instrument and mood, and
 gives you a studio to find, combine and shape them before they go into Ableton Live.
 
-<!-- trailer: paste the GitHub video link here on its own line -->
+https://github.com/user-attachments/assets/6406cee2-f2c2-48e7-9744-504504cb812e
 
 - **Mine** vocals, pads, chords, melodies, textures and drums from your own music.
 - **Find** sounds by category, key or mood, by describing them, or by what fits a track you're making.
@@ -25,7 +25,8 @@ Mac with Apple Silicon. Paste into Terminal:
 curl -fsSL https://raw.githubusercontent.com/jaredhuling/DigitalCrate/main/install.sh | bash
 ```
 
-This installs **DigitalCrate** in Applications. Run the command again to update.
+This installs the latest release of **DigitalCrate** in Applications. Run the command again to update. To follow
+the newest code instead of releases, put `DIGITALCRATE_CHANNEL=main` before `bash`.
 
 <details>
 <summary>Install by hand / command line</summary>

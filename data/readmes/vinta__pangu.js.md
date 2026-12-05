@@ -18,20 +18,19 @@
 
 ### For Users
 
-- Official support:
-  - [Google Chrome Extension](https://chromewebstore.google.com/detail/paphcfdffjnbcgkokihcdjliihicmbpd)
+- **Official support:**
+  - **[Google Chrome Extension](https://chromewebstore.google.com/detail/paphcfdffjnbcgkokihcdjliihicmbpd)**
 - Community support:
-  - [Paranoid Text Spacing](https://tools.1chooo.com/paranoid-text-spacing)
-  - [盤古之白 - 文案排版轉換](https://pangu.serko.dev/)
+  - [Safari Extension](https://apps.apple.com/us/app/pangu-spacing/id6838769745)
 
 ### For Developers
 
-- Official support:
-  - [pangu.js](https://github.com/vinta/pangu.js)
-  - [pangu.py](https://github.com/vinta/pangu.py)
-  - [pangu.go](https://github.com/vinta/pangu)
-  - [pangu.java](https://github.com/vinta/pangu.java)
-  - [pangu.space](https://github.com/vinta/pangu.space) (Website and HTTP API)
+- **Official support:**
+  - **[pangu.js](https://github.com/vinta/pangu.js)**
+  - **[pangu.py](https://github.com/vinta/pangu.py)**
+  - **[pangu.go](https://github.com/vinta/pangu)**
+  - **[pangu.java](https://github.com/vinta/pangu.java)**
+  - **[pangu.space](https://github.com/vinta/pangu.space)** (Website and HTTP API)
 - Community support:
   - [pangu.clj](https://github.com/coldnew/pangu.clj)
   - [pangu.dart](https://github.com/SemonCat/pangu.dart)
@@ -61,7 +60,7 @@ The same symbol can mean totally different things in different contexts:
 
 Regex rules can't distinguish semantic nuances like these, so the extension asks an LLM. It uses Chrome's built-in [Prompt API](https://developer.chrome.com/docs/ai/prompt-api), which runs Gemini Nano on your device. Fully offline, nothing leaves your machine. It's free, btw.
 
-GPT-6 Astra writes the prompts. It runs the [prompt-experiments](.agents/skills/prompt-experiments/SKILL.md) skill: propose a change, then test it against the real Gemini Nano in Chrome. When a case fails, it interviews Gemini Nano for clues. When progress stalls, it searches online for new approaches to test. Prompts for a model, tuned by a bigger model, judged on real data.
+GPT Astra writes the prompts. It runs the [prompt-experiments](.agents/skills/prompt-experiments/SKILL.md) skill: propose a change, then test it against the real Gemini Nano in Chrome. When a case fails, it interviews Gemini Nano for clues. When progress stalls, it searches online for new approaches to test. Prompts for a model, tuned by a bigger model, judged on real data.
 
 ## JavaScript Library
 

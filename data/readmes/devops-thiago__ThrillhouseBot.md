@@ -984,6 +984,12 @@ it. A reason is shown only when it is one of the bot's fixed sentences (a mainta
 the suggested change landing, the code leaving the diff, the model reporting the finding fixed on a
 file that changed); the model's own wording is not repeated. The list covers the latest round only. `REVIEW_SUMMARY_CLOSED_LIST_ENABLED=false` leaves it out.
 
+The summary also includes a collapsed **Merge Risk** section under **Risk Assessment** showing a
+deterministic risk level (`🔴 Critical`, `🟠 High`, `🟡 Medium`, `🟢 Low`), affected area
+prefixes with file counts, scope totals, and open finding counts (no extra model call). It is
+suppressed on docs-only PRs and when fewer than `REVIEW_SUMMARY_MERGE_RISK_MIN_FILES` (default `2`)
+non-rename files changed. Set `REVIEW_SUMMARY_MERGE_RISK_ENABLED=false` to leave it out.
+
 The summary footer also includes a `[View session]` link to the dashboard session and
 `Last reviewed commit: <sha>` for the reviewed head commit. The link uses `DASHBOARD_URL`
 when it is set; without that setting, dashboard URLs fall back to
@@ -1588,13 +1594,4 @@ adds. When every citation passes, the criterion moves from Description vs.
 Implementation to a "Met by existing code" section that lists what was cited.
 Text inside a fenced code block, a blockquote or an HTML comment is not read as
 a claim. A criterion with no citation, a citation that cannot be found, or a
-repository that cannot be read keeps the entry listed.
-
-### Review learnings
-
-`REVIEW_LEARNINGS_ENABLED=true` lets the bot remember what maintainers taught it
-on one pull request when it reviews the next. Without it, a finding declined for
-a stable reason (PR #159's "GitHub review threads are flat, every reply's
-`in_reply_to_id` is the thread root") can come back on every later PR.
-`.github/thrillhousebot.md` is still the place for facts you want to write down
-yourself. The featu
+repository that c

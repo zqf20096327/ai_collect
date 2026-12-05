@@ -1,13 +1,12 @@
 <a id="english"></a>
 
-# DoSync App · open beta
+# DoSync App
 
 **English** · [Español](#espanol)
 
-> 🧪 **This is a beta.** The app already works in real homes, but we are still
-> testing it with many brands and devices. Expect rough edges; some brands are
-> tested only against simulators. **Your feedback helps a lot**: what worked, what
-> didn't, and what you'd like it to do.
+> The app works in real homes. Some brands are tested with the real device and
+> others only against simulators: [here's which is which](https://github.com/giulianireg-spec/dosync-adapters/blob/main/COBERTURA.md).
+> **Your feedback helps a lot**: what worked, what didn't, and what you'd like it to do.
 
 DoSync is a free Android app that runs your home in your own words: *"turn off all
 the lights"*, *"set the bedroom AC to 24"*, *"put the latest video from that channel
@@ -61,7 +60,7 @@ through an encrypted relay. See [the hub guide](hub/README.md), step by step.
 - **Sensitive actions wait for your confirmation**: unlocking a door, opening a
   gate, turning on an oven.
 
-Works with thousands of devices, and more brands keep coming: Philips Hue and WiZ, TP-Link, Shelly, Tuya, IKEA, Samsung,
+Works with 80+ brands, and more keep coming: Philips Hue and WiZ, TP-Link, Shelly, Tuya, IKEA, Samsung,
 LG, Android TV, Fire TV, Roku, Sonos, tado°, Nest, Netatmo, Bosch, Homematic, Miele,
 Home Connect, Nuki, Somfy, Home Assistant and many more.
 
@@ -96,14 +95,13 @@ Free to use under the [license](LICENSE). © 2026 Rodrigo Giuliani.
 
 <a id="espanol"></a>
 
-# DoSync App · beta abierta
+# DoSync App
 
 **Español** · [English](#english)
 
-> 🧪 **Está en beta.** La app ya funciona en casas reales, pero todavía la estamos
-> probando con muchas marcas y aparatos. Puede haber errores, y algunas marcas
-> están probadas solo con simuladores. **Tu opinión nos ayuda muchísimo**: lo que
-> funcionó, lo que no y lo que te gustaría que haga.
+> La app funciona en casas reales. Algunas marcas están probadas con el aparato
+> real y otras solo con simuladores: [acá está cuál es cuál](https://github.com/giulianireg-spec/dosync-adapters/blob/main/COBERTURA.md).
+> **Tu opinión nos ayuda muchísimo**: lo que funcionó, lo que no y lo que te gustaría que haga.
 
 DoSync es una app gratis para Android que maneja tu casa con tus propias
 palabras: *"apagá todas las luces"*, *"poné el aire del dormitorio en 24"*,
@@ -155,7 +153,7 @@ por un relevo cifrado. Ver [la guía del hub](hub/LEEME.md), paso a paso.
 
 ## Marcas
 
-Funciona con miles de dispositivos, y sumamos marcas todo el tiempo. Algunas por tu WiFi, sin internet; otras con la
+Funciona con más de 80 marcas, y sumamos más todo el tiempo. Algunas por tu WiFi, sin internet; otras con la
 cuenta de la marca.
 
 - **Luces y enchufes:** Philips Hue y WiZ, TP-Link Kasa y Tapo, Shelly, Sonoff,

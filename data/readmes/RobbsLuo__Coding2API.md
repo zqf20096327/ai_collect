@@ -69,7 +69,7 @@ docker compose exec coding2api python scripts/create_user.py admin --role admin
 
 > **Docker 数据必须放 named volume**：compose 默认用 `coding2api-data`（VM 本地 ext4）。**别改回 `./data:/app/data`**——macOS 的 virtiofs 上放 SQLite 会损坏库。原因与迁移见「[部署注意](#部署注意)」。
 
-拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.15.1`）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
+拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.15.1`）。镜像同时提供 `linux/amd64` 与 `linux/arm64` 两层，Apple Silicon 直接拉原生 arm64（不走 Rosetta）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「[公网部署](#公网部署docker--caddy-自动-https)」。
 
 ## 用户与角色
 
@@ -102,9 +102,9 @@ uv run python scripts/create_user.py alice --role admin --init   # 库还不存�
 ## 审计与服务端日志
 
 - **审计**（`/audit`，仅 admin）：登录（成败都记）+ 写操作，按操作者 / 动作筛选、分页。每条：时间 / 操作者 / 动作 / 对象 / 说明 / 来源 IP。**不含密码 / 令牌明文**（激活令牌只存 SHA-256）。留 45 天（`RETENTION_DAYS`）。
-- **服务端日志**（`/logs`，仅 admin）：进程内实时日志。`GET /api/logs` 取最近 N 行，`GET /api/logs/stream` SSE 先回放再推新行；级别筛选、关键字过滤、跟随、暂停、清空。**无写入入口**。
+- **服务端日志**（`/logs`，仅 admin）：进程内实时日志。`GET /api/logs` 取最近 N 行，`GET /api/logs/stream` SSE 先回放再推新行；级别筛选、渠道 / 凭证筛选（多账号池排障：这条错误来自哪个渠道、哪个凭证）、关键字过滤、跟随、暂停、清空。**无写入入口**。
   - **脱敏是硬前提**：每行发出前过白名单；命中 `token` / `secret` / `authorization` / `cookie` / `password` / `api_key`、`sk-…` 形状或 `Bearer <值>` → 整行丢弃。
-  - 内存缓冲 `LOG_BUFFER_LINES`（默认 500，可热更，`0` 关整页）；**落库** `LOG_PERSIST_LINES`（默认 2000，可热更）写 SQLite `log_events` 环形表，重启后可回看，支持 `?request_id=` / `?since=<epoch>` / `?level=ERROR`。容量按最近 N 行裁剪。写库失败只告警一次，不上抛。
+  - 内存缓冲 `LOG_BUFFER_LINES`（默认 500，可热更，`0` 关整页）；**落库** `LOG_PERSIST_LINES`（默认 2000，可热更）写 SQLite `log_events` 环形表，重启后可回看，支持 `?request_id=` / `?since=<epoch>` / `?level=ERROR` / `?provider=<渠道>` / `?credential_id=<凭证 id>`（后两者精确匹配、与其他条件 AND；两列由日志写入时从请求上下文带出，老库历史行 / 无请求上下文的日志为 NULL 且不匹配任何值）。容量按最近 N 行裁剪。写库失败只告警一次，不上抛。
   - 单行 ≤4000 字符；带 `seq` / 时间 / 级别 / logger / `request_id`。点行尾 `#前8位` 即按该 request_id 过滤（一次请求的换号 / 冷却 / 降级都同 ID）；`X-Request-ID` 可直接粘进关键字框。订阅者上限 4，超出 429。
 
 ## 使用
@@ -206,9 +206,9 @@ curl http://127.0.0.1:8000/v1/embeddings \
 
 [Qoder](https://qoder.com)，需真实账号：点「登录 Qoder」走设备码授权。上游私有 COSY 协议 → 本服务签名 + 解包；对外仍是标准 OpenAI。
 
-- **额度与签到**：`/api/v2/quota/usage`；签到为活动制 `/sash/api/v1/me/campaigns`（积分累积），旧 `daily-check-in` 仅回退。**活动每日 10:00（UTC+8）刷新**，领取后 30 天有效。国际站无签到接口（404）。
+- **额度与签到**：`/api/v2/quota/usage`；签到为活动制 `/sash/api/v1/me/campaigns`（积分累积），旧 `daily-check-in` 仅回退。**活动每日 10:00（UTC+8）刷新**，领取后 30 天有效。签到端点国内/国际同形（`/sash/api/v1/me/campaigns` 与 `.../claim`），主机按**凭证区域**（realm，缺失时按 `domain` 推断）自动选：CN 凭证打 `openapi.qoder.com.cn`、intl 凭证打 `openapi.qoder.sh`，国际版每日 100 Credits 走同一套流程。区域缺失/未知时回落国内主机。
 - **逐包到期（网页 Cookie）**：`/api/v2/quota/usage` 只给两桶汇总（顶层 `expiresAt` 是周期重置哨兵 `9999-12-31`）。网页账号页 `GET {website}/api/v2/me/usages/big_model_credits` 才有逐包 `expires_at`，但只认网页登录会话（device token 401）。凭证行「更多 → 网页 Cookie」粘贴后改走网页接口：明细按包展开、到期阶梯参与「快过期先用」。Cookie 加密落库、不回显、导出不含；过期（401）时静默回退汇总口径。
-- **端点**：默认国内版（`openapi.qoder.com.cn` + `gateway.qoder.com.cn`）；国际站改 `QODER_API_ENDPOINT=https://openapi.qoder.sh` 并加白名单。
+- **端点**：默认国内版（`openapi.qoder.com.cn` + `gateway.qoder.com.cn`）。业务端点主机以**凭证区域**为准，`QODER_API_ENDPOINT` 只是「凭证没声明区域时」的兜底主机（老数据 / 手工配置），不能用来把国内凭证改道国际站；推理网关同理，国际站改 `QODER_GATEWAY_ENDPOINT=https://api1.qoder.sh`。`QODER_ALLOWED_ENDPOINTS` 默认已含两站主机。
 - **错误语义**：自身节点故障包成 400（`[FAIL]node:…`）→ 只冷却该模型；流中 `body:"null"` 保活帧跳过；「排队中」包成 403 且标记藏在序列化字符串里 → 等上游点名秒数后原号重开；「每日计费次数用尽」（403 `code 110`）→ 额度类，冷却到次日 04:00，不硬禁用。
 
 ### CodeArts（`codearts`）
@@ -376,6 +376,7 @@ claude
 ```
 
 - **鉴权**：`x-api-key` 与 `Authorization: Bearer` 都接受（`/v1/models` 同）。
+- **模型名**：`GET /anthropic/v1/models` 返回 `anthropic/<渠道>/<模型>` 合成 id 列表（Anthropic 形状，`limit` 默认全量）——Claude Code 能从 `ANTHROPIC_BASE_URL` 直接列出来，也可以手填 `ANTHROPIC_MODEL=anthropic/<渠道>/<模型>`；`<渠道>` 即 `模型@渠道` 里的渠道 key（`codebuddy` / `trae` / `kilo` / `generic`，或 `GENERIC_CHANNELS` 里配的实例名），id 原样提交给 `/v1/messages` 就会钉死该渠道。
 - **流式**：`message_start` → `content_block_*` → `message_delta` → `message_stop`，无 `[DONE]`；thinking 块在 `content_block_stop` 前补 `signature_delta`。
 - **缓存命中**：usage 拆两笔——`input_tokens` 只计未命中，命中另记 `cache_read_input_tokens`。
 - **`count_tokens`**：本地估算，不转发。**图片**：`image` 块归一为 chat `image_url`。
@@ -722,7 +723,7 @@ uv run python scripts/restore_db.py data/backups/coding2api-20261014-030000.sqli
 | `ZEN_BRIDGE_PROXY` | 空 | 侧车出站代理（如 `http://host.docker.internal:7897`）。免费额度还按**出口 IP** 分桶：本机 IP 耗尽时换出口即可继续 |
 | `KILO_API_ENDPOINT` | `https://api.kilo.ai/api/gateway` | Kilo 上游地址 |
 | `KILO_ALLOWED_ENDPOINTS` | `https://api.kilo.ai/api/gateway` | Kilo 白名单 |
-| `QODER_API_ENDPOINT` | `https://openapi.qoder.com.cn` | Qoder openapi（额度 / 登录）；国际站 `https://openapi.qoder.sh` |
+| `QODER_API_ENDPOINT` | `https://openapi.qoder.com.cn` | Qoder openapi 兜底主机（凭证未声明区域时用）；国际站 `https://openapi.qoder.sh` |
 | `QODER_GATEWAY_ENDPOINT` | `https://gateway.qoder.com.cn` | Qoder 推理网关；国际站 `https://api1.qoder.sh` |
 | `QODER_ALLOWED_ENDPOINTS` | 国内 + 国际站（见 compose） | Qoder 白名单 |
 | `CODEARTS_API_ENDPOINT` | `https://snap-access.cn-north-4.myhuaweicloud.com` | CodeArts snap 引擎 |
@@ -1029,6 +1030,7 @@ pnpm build
 | [`diagrams/coding2api-permission-matrix.html`](diagrams/coding2api-permission-matrix.html) | 三角色权限矩阵 |
 | [`diagrams/coding2api-request-sequence.html`](diagrams/coding2api-request-sequence.html) | 请求主链路时序图 |
 | [`diagrams/coding2api-credential-lifecycle.html`](diagrams/coding2api-credential-lifecycle.html) | 凭证调度状态机 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 版本变更说明（Keep a Changelog）；每个 GitHub Release 正文由发布流水线自动生成 |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | 提 issue / PR 的流程与门槛 |
 | [`SECURITY.md`](SECURITY.md) | 漏洞报告渠道与部署方信任边界 |
 | [`CITATION.cff`](CITATION.cff) | 引用信息（GitHub「Cite this repository」） |

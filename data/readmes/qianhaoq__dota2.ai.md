@@ -11,13 +11,13 @@
 [![DeepSeek Harness Plugin](https://img.shields.io/npm/v/%40qianhaoq%2Fdsh-dota2ai?label=DeepSeek%20Harness%20Plugin&color=4d6bfe)](https://www.npmjs.com/package/@qianhaoq/dsh-dota2ai)
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial-d6b46a.svg)](LICENSE)
 
-[**What It Does**](#what-dota2ai-shows-you) · [**Real Match Demo (`#9100904020`)**](#one-real-match-from-dem-to-verdict) · [**4 Ways to Use**](#four-ways-to-use-dota2ai) · [**How It Works**](#how-it-works--engineering-invariants) · [**Self-Host & Dev**](#self-hosting--development) · [**Feedback & Contact**](#open-source-feedback--contact) · [**简体中文**](README.zh-CN.md) · [**Русский**](README.ru.md)
+[**What It Does**](#what-dota2ai-shows-you) · [**Real Match Demo (`#9100904020`)**](#one-real-match-from-dem-to-verdict) · [**4 Ways to Use**](#four-ways-to-use-dota2ai) · [**How It Works**](#how-it-works--engineering-invariants) · [**Self-Host & Dev**](#self-hosting--development) · [**Feedback & Contact**](#open-source-feedback--contact) · [**简体中文**](README.zh-CN.md) · [**Русский**](README.ru.md) · [**Español**](README.es.md)
 
 </div>
 
 ---
 
-**dota2.ai** is an AI-native Dota 2 replay coach (`v137`). Instead of guessing from end-of-game KDA, it downloads and parses your real Valve / Perfect World **`.dem` replay**, queries **23 lookup tools** paired with patch-accurate Dota 2 ability and item mechanics, and **fact-checks every timestamp, number, and reference in code** before showing you **what went wrong in THIS game and exactly how to play and build to win** — across **English, 简体中文, and Русский**.
+**dota2.ai** is an AI-native Dota 2 replay coach (`v138`). Instead of guessing from end-of-game KDA, it downloads and parses your real Valve / Perfect World **`.dem` replay**, queries **23 lookup tools** paired with patch-accurate Dota 2 ability and item mechanics, and **fact-checks every timestamp, number, and reference in code** before showing you **what went wrong in THIS game and exactly how to play and build to win** — across **English, 简体中文, Русский, and Español**.
 
 ---
 
@@ -80,21 +80,21 @@ Everything below comes straight from a real match bundled in this repo — **[Ma
 <img src="docs/assets/architecture.svg" alt="dota2.ai architecture: Valve/Perfect World .dem replay distilled into a ~250 KB trace, investigated by 23 lookup tools, gated by deterministic verifyReview code checks, and rendered as trace-recomputed evidence" width="100%">
 
 1. **Replay Trace (`packages/review-engine/src/trace`)**: Source 2 `.dem` replays from Valve or Perfect World are extracted into a compact columnar trace (1 Hz hero positions, casts, combat log, deaths, fights, objectives, wards, item timings) and always read through `linkHeroNames`.
-2. **23 Fact & Mechanics Lookup Tools (`lib/agent`)**: Tools return facts, patch-verified mechanics references, and explicit `gaps` — the AI model decides what mattered most (no hardcoded blame or fixed item rules). Cross-patch filtering (`v137`) filters Mechanics KB entries per hero ability & item snapshot so older-patch matches (e.g. `7.41f`) keep valid Dota 2 counter mechanics with zero newer-patch ability hallucinations.
+2. **23 Fact & Mechanics Lookup Tools (`lib/agent`)**: Tools return facts, patch-verified mechanics references, and explicit `gaps` — the AI model decides what mattered most (no hardcoded blame or fixed item rules). Whole-game orientation (`result`, `duration`, `lineups`, `top_fights`, `turning_fight`, `lanes_lost_indicator`, `buildings_lost`, `falling_stretch`) is pre-injected via `match_brief` on turn 1. Cross-patch filtering (`v137`) filters Mechanics KB entries per hero ability & item snapshot so older-patch matches (e.g. `7.41f`) keep valid Dota 2 counter mechanics with zero newer-patch ability hallucinations.
 3. **Code-Enforced Verification (`lib/agent/review/verify.js`)**: Every timestamp, stat, item share, and `ref` is verified against that run's actual tool outputs. Unsupported sentences get 1 repair round, then are dropped. **Unknown is never `false`** (missing data stays `null` + `gaps`), **fog-of-war / vision claims are rejected**, and **all evidence cards & 2D replays are recomputed from the trace** (`lib/agent/evidence.js`), never trusted from LLM prose.
-4. **Compiled Dota 2 Mechanics KB & Golden Rubric Eval**: Curated ability/item active mechanics compile into zero-CJK JSON (`node scripts/kb-compile.mjs --check`), and multi-match coaching quality is evaluated against golden rubrics (`scripts/eval-run.mjs`, `scripts/eval-review.mjs`).
+4. **Compiled Dota 2 Mechanics KB & Golden Rubric Eval**: Curated ability/item active mechanics compile into zero-CJK JSON (`node scripts/kb-compile.mjs --check`), tool fact coverage is checked offline across all 15 approved rubrics (`node scripts/eval-facts.mjs --traces <dir>`), and multi-match coaching quality is evaluated against golden rubrics (`scripts/eval-run.mjs`, `scripts/eval-review.mjs`, `scripts/probe-chat.mjs`). `scripts/eval-run.mjs` supports `--compact-repair` (also toggleable via `AGENT_COMPACT_REPAIR=1`, default off) to A/B-test compact repair-round contexts against the full-history default, and `--structured-slots` (also toggleable via `AGENT_STRUCTURED_SLOTS=1`, default off) to pilot deterministic server-side slot rendering for evidence and card headlines; `scripts/eval-review.mjs` supports fail-closed semantic judge gates (`--judge-min-hit-rate <0..1>`, `--judge-min-clarity <1..5>`, `--judge-min-insight <1..5>`, `--judge-min-depth <1..5>`, `--judge-max-must-not <n>`; missing/unjudged metrics fail closed), `scripts/probe-chat.mjs` supports `--budget <amount>` and `--min-pass-rate <0..1>`, and `scripts/feedback-flywheel.mjs` consolidates reader feedback + live `wrong:fact` review flags into `status: "draft"` rubrics and triage reports (`--reviews <dir>`, `--min-votes <n>`, `--min-fact-votes <n>`, `--include-internal` — internal feedback is excluded by default — `--overwrite-drafts`, `--dry-run`, `--report-md <file>`, `--report-json <file>`, `--json`; never overwrites `status: "approved"` rubrics).
 
 <details>
 <summary><b>Browse all 23 lookup tools</b></summary>
 
 | Domain | Tools |
 | --- | --- |
-| Whole game & macro | `match_overview`, `key_moments`, `decision_points`, `economy_and_tempo`, `siege_report`, `roshan_report`, `macro_report` |
+| Whole game & macro | `decision_points`, `economy_and_tempo`, `siege_report`, `roshan_report`, `macro_report` |
 | Fights, deaths & wards | `fight_report`, `fight_timeline`, `game_state`, `death_context`, `save_report`, `ward_report` |
 | Abilities & items | `ability_audit`, `skill_build`, `immunity_windows`, `item_analysis`, `power_spikes` |
 | Draft & laning | `draft_and_timing`, `lane_report` |
 | Full record drill-down | `replay_query` |
-| Patch, reference & wiki data | `reference_lookup` |
+| Patch data, mechanics KB/wiki & baselines | `match_patch_data`, `mechanics_lookup`, `match_baselines` |
 | Web (reading only, never cited) | `web_search` |
 
 </details>
@@ -105,7 +105,7 @@ Everything below comes straight from a real match bundled in this repo — **[Ma
 
 ## Four Ways to Use dota2.ai
 
-One review engine powers four surfaces in **English (`en`), 简体中文 (`zh`), and Русский (`ru`)**:
+One review engine powers four surfaces in **English (`en`), 简体中文 (`zh`), Русский (`ru`), and Español (`es`)**:
 
 | Surface | Best for | Setup | API Key | Limits |
 | --- | --- | --- | --- | --- |
@@ -140,7 +140,7 @@ dsh plugin --profile web add @qianhaoq/dsh-dota2ai
 DEEPSEEK_API_KEY=sk-... dsh web
 ```
 
-Shared `$DSH_HOME/dota2ai` local cache with 9 tools ([`packages/dsh`](packages/dsh/README.md)): `dota2ai_replay_review`, `dota2ai_recent_matches`, `dota2ai_match_scoreboard`, `dota2ai_replay_ask`, `dota2ai_hero_matchup`, `dota2ai_wiki_lookup`, `dota2ai_focus_check`, `dota2ai_player_trends`, and `dota2ai_patch_advisor`.
+Shared `$DSH_HOME/dota2ai` local cache with 10 tools ([`packages/dsh`](packages/dsh/README.md)): `dota2ai_replay_review`, `dota2ai_recent_matches`, `dota2ai_match_scoreboard`, `dota2ai_replay_ask`, `dota2ai_hero_matchup`, `dota2ai_wiki_lookup`, `dota2ai_mechanics_lookup`, `dota2ai_player_history`, `dota2ai_player_trends`, and `dota2ai_patch_advisor`.
 
 </details>
 
@@ -179,14 +179,14 @@ No MCP client? Point any web-capable agent at **[`https://dota2.ai/llms.txt`](ht
 
 ### 4. CLI (`packages/cli`) & HTTP API
 
-The CLI runs directly from a checkout (not published on npm yet) and supports `--lang en|zh|ru` and `--json` across every command, including a **`<5 ms` offline Chinese/English Dota 2 Wiki**:
+The CLI runs directly from a checkout (not published on npm yet) and supports `--lang en|zh|ru|es` and `--json` across every command, including a **`<5 ms` offline Chinese/English Dota 2 Wiki**:
 
 ```bash
 git clone https://github.com/qianhaoq/dota2.ai.git && cd dota2.ai && npm ci
 
 node packages/cli/bin/dota2ai.js recent <friend-code-or-profile-url> --lang en
 node packages/cli/bin/dota2ai.js scoreboard 9091400302 --hero tidehunter --lang en
-node packages/cli/bin/dota2ai.js ask 9091400302 --hero tidehunter "Why did we lose the 25:00 fight?"
+node packages/cli/bin/dota2ai.js ask 9091400302 --hero tidehunter "Why did we lose the 25:00 fight?" [--history <json>] [--json]
 node packages/cli/bin/dota2ai.js matchup tidehunter ursa --rank legend
 node packages/cli/bin/dota2ai.js prepare 9091400302 --dem /path/to/9091400302.dem
 node packages/cli/bin/dota2ai.js wiki interact axe,bristleback --topics bkb,break --json

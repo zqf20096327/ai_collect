@@ -104,11 +104,13 @@ Commands and file operations go through a resident agent in the distro (systemd 
 
 | Mode | What a command can do |
 |---|---|
-| `read-only` | read the whole distro; only a fresh `/dev` is mounted, nothing else writable |
+| `read-only` | read the whole distro (a `denyReads` list can hide paths from this — see CONFIGURATION); only a fresh `/dev` is mounted, nothing else writable |
 | `workspace-write` | plus the session workspace and any configured `writableRoots` |
 | `danger-full-access` | no sandbox |
 
 Without `bubblewrap`, confined commands report `SANDBOX_UNAVAILABLE` and do not run. Enforcement is `partial`: a process inside the distro can still start Windows programs through `/mnt/c`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#sandbox) and [SECURITY.md](SECURITY.md).
+
+An optional `denyReads` list hides credential paths from a confined session — commands, the file tools (reads and changes) and searches; it is off by default. Under the default configuration the command plane does not stop a read through a Windows program: add `interopVisibility: masked` and `socketIsolation: strict` for that. See [Hidden paths (denyReads)](docs/CONFIGURATION.md#hidden-paths-denyreads).
 
 ## Troubleshooting
 
@@ -120,7 +122,7 @@ Without `bubblewrap`, confined commands report `SANDBOX_UNAVAILABLE` and do not 
 | `npm install` / `pnpm add` fail with `EROFS` | the sandbox grants only the workspace by default; configure `writableRoots` on `wsl-shell` and `wsl-fs` (e.g. `~/.npm`, `~/.cache`, `~/.local/share/pnpm`); see [CONFIGURATION](docs/CONFIGURATION.md#toolchain-caches-and-extra-writable-roots) |
 | the Plugins page finishes without feedback | trust the profile's `package.json` and its `dsh.profile.bundles` entry: the plugin listed there is installed |
 | a profile patch for `wsl-shell`/`wsl-fs` changes nothing | those rows are nested inside `preset-wsl`. Run `pnpm run preset --check <patch>`; it fails with the complete block to paste |
-| changes under `lib/` have no effect | run `pnpm run sync:windows`, then restart the app |
+| changes to `src/` or `client/` have no effect after rebuilding | run `pnpm run sync:windows`, then restart the app |
 
 More error codes in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#error-codes); what the plugin does not do is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
@@ -128,13 +130,13 @@ More error codes in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#error-codes); wh
 
 ```bash
 pnpm install           # development dependencies
-pnpm run build         # compile src/ into lib/ (lib/ is committed)
+pnpm run build         # compile src/ into lib/ and bundle client/ into client.js (committed)
 pnpm test              # style, links, requirement citations, doc consistency, syntax, build consistency, types, unit tests
 pnpm run test:coverage # unit tests with coverage thresholds
 pnpm run sync:windows  # update the Windows-side copy the app loads
 ```
 
-Node `^22.19.0 || >=24.0.0`; `src/` is TypeScript, `lib/` is the committed build output. Real-machine probes run on Windows + WSL only. See [CONTRIBUTING.md](CONTRIBUTING.md) and `test/probe/`.
+Node `^22.19.0 || >=24.0.0`; `src/` is TypeScript and `client/` holds the web client modules, while `lib/` and root `client.js` are committed build outputs. Real-machine probes run on Windows + WSL only. See [CONTRIBUTING.md](CONTRIBUTING.md) and `test/probe/`.
 
 ## Documentation
 

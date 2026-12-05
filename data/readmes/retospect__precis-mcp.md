@@ -32,7 +32,7 @@ with a web interface ([see how it works](guide/README.md)).
 | **Reads papers and patents** | [Drive](guide/README.md#drive): one search over everything · [Reading papers](guide/README.md#reading-papers) |
 | **Cites the paragraph** | [Claims & nanopubs](guide/README.md#claims-and-nanopubs): every claim tied to a passage, signable |
 | **Writes the paper** | [Writing a paper](guide/README.md#writing-a-paper) · [Figures & diagrams](guide/README.md#figures-and-diagrams) |
-| **Designs and simulates** | [Structures & CAD](guide/README.md#structures-and-cad) · [Molecular machines](guide/molecular-machines.md) · [structure editor](src/precis/data/skills/precis-se-help.md) · [PCBs](src/precis/data/skills/precis-pcb-help.md) |
+| **Designs and simulates** | [Structures & CAD](guide/README.md#structures-and-cad) · [Molecular machines](guide/molecular-machines.md) |
 | **Web** | [Drive](guide/README.md#drive) is the front door; every kind has a page |
 | **Podcasts** | Daily morning brief and evening meditation, plus any draft narrated to audio: [audio](src/precis/data/skills/precis-audio-help.md) · [feed and ops](docs/runbooks/audio-ops.md) |
 
@@ -242,6 +242,9 @@ Step-by-step single-machine runbook (worker, web UI, secrets):
 (multi-host, ansible): [`deploy/README.md`](deploy/README.md).
 
 ### Upgrading
+
+Read the [upgrade guide](docs/upgrading.md) for the 9.0 package split,
+9.0.1 fixes, rollback steps and the planned database layout change.
 
 ```bash
 pip install -U 'precis-mcp[all]'     # or: uv tool upgrade precis-mcp

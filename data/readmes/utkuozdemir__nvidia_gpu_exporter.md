@@ -31,7 +31,7 @@ The exporter collects utilization, memory, power, thermals, clocks, throttling r
 
 It supports two hardware collection backends and a synthetic `demo` backend that share the same metric schema (metric names, base units, label sets and enum mappings) whenever they expose the same data (see [CONFIGURE.md](docs/CONFIGURE.md#native-nvml-backend)):
 
-- **Native NVML (`nvml`, default on Linux and Windows)**: reads `libnvidia-ml.so.1` on Linux and `nvml.dll` on Windows in-process without spawning `nvidia-smi`. In addition to the shared metrics, it exports families only the driver library provides: XID and MIG XID error counters, total energy consumed, per-MIG-instance metrics, whole-GPU GPM activity ratios, PCIe throughput, replay and AER error counters, NVLink and C2C link metrics, per-fan speeds and RPM, BAR1 memory usage, thermal thresholds, and power source state.
+- **Native NVML (`nvml`, default on Linux and Windows)**: reads `libnvidia-ml.so.1` on Linux and `nvml.dll` on Windows in-process without spawning `nvidia-smi`. In addition to the shared metrics, it exports families only the driver library provides: XID and MIG XID error counters, total energy consumed, per-MIG-instance metrics, per-vGPU metrics on hypervisor hosts, whole-GPU GPM activity ratios, PCIe throughput, replay and AER error counters, NVLink and C2C link metrics, per-fan speeds and RPM, BAR1 memory usage, thermal thresholds, and power source state.
 - **`nvidia-smi` subprocess (`exec`, default on macOS and Linux `-static`)**: runs `nvidia-smi` and parses its output (GPU CSV plus `-q -d PIDS` and `pmon -c 1` when per-process collection is enabled). Works as a static binary with zero C bindings on any platform where `nvidia-smi` exists, isolates the exporter from stuck driver calls, auto-discovers brand-new driver fields, and supports custom wrapper commands (`ssh`, `sudo`). Pass `--collect.backend=exec` on Linux or Windows to use it.
 - **Synthetic demo (`demo`)**: serves realistic synthetic metrics covering the NVML surface on any platform without a GPU or driver, enabled with `--collect.backend=demo` (see [Demo mode](#demo-mode)).
 
@@ -56,17 +56,19 @@ The exporter can report GPU memory and (on non-MIG GPUs) engine utilization per 
 
 On Kubernetes, those container IDs join with `kube-state-metrics` in PromQL to group per-process memory and utilization by namespace, pod and container, including when multiple pods time-slice a GPU.
 
-In containers this uses host PID visibility (`--pid=host` / `hostPID: true`), and needs no container runtime socket or Kubernetes API permissions. It is opt-in: see [Workload attribution in CONFIGURE.md](docs/CONFIGURE.md#workload-attribution) to enable it and [METRICS.md](docs/METRICS.md#workload-attribution-and-kubernetes-joins) for the PromQL queries.
+In containers this uses host PID visibility (`--pid=host` / `hostPID: true`), and needs no container runtime socket or Kubernetes API permissions. It is opt-in: see [WORKLOAD_ATTRIBUTION.md](docs/WORKLOAD_ATTRIBUTION.md) for the flags, metrics, Kubernetes joins, and `vLLM` queries.
+
+On Slurm HPC nodes, `--collect.slurm-jobs-dir` reads per-job allocation files written by Slurm Prolog and Epilog hooks and exports `nvidia_smi_slurm_job_info` (`job_id`, `job_user`, `job_partition`) for PromQL joins against per-GPU and MIG metrics. See [SLURM.md](docs/SLURM.md).
 
 ## Use cases
 
-- Consumer and prosumer GPUs (GeForce/RTX), workstations and gaming rigs, where datacenter fleet tooling exposes little or does not run
-- Small Kubernetes clusters, edge boxes and homelabs that want GPU metrics, alerts and dashboards without installing the NVIDIA GPU Operator stack
-- Virtualized or restricted setups (vGPU guests, MIG slices, locked-down containers, WSL2)
-- Mixed fleets of old and new cards across Linux and Windows that need one exporter with a uniform metric schema
+- Datacenter, prosumer and consumer GPUs (from H200/B200 and L40S to GeForce/RTX) monitored with one uniform metric schema and official Grafana dashboards
+- Kubernetes clusters, Slurm/HPC nodes, edge boxes and single hosts that want GPU metrics and alerts as a single binary or lightweight DaemonSet without requiring the NVIDIA GPU Operator
+- Virtualized or restricted setups (vGPU guests and hypervisor hosts, MIG slices, locked-down containers, WSL2)
+- Mixed fleets of old and new cards across Linux and Windows
 - Remote monitoring of another host over an `ssh` wrapper command (`exec` backend)
 
-If you run a large datacenter fleet on Kubernetes with the GPU Operator already installed, [DCGM-exporter](https://github.com/NVIDIA/dcgm-exporter) is probably the better fit.
+It serves as a standalone alternative to [DCGM-exporter](https://github.com/NVIDIA/dcgm-exporter), reading NVML and `nvidia-smi` directly.
 
 ## Demo mode
 
@@ -76,7 +78,7 @@ Demo mode serves realistic synthetic metrics covering the full NVML surface, wit
 nvidia_gpu_exporter --collect.backend demo
 ```
 
-By default it simulates two H200 GPUs with fluctuating values, a MIG topology and an XID error history. The simulated setup is configurable, see [CONFIGURE.md](docs/CONFIGURE.md#demo-mode).
+By default it simulates two H200 GPUs with fluctuating values, a MIG topology, a hypervisor-host vGPU topology and an XID error history. The simulated setup is configurable, see [DEMO.md](docs/DEMO.md).
 
 ## Visualization
 
@@ -103,10 +105,13 @@ Import either by ID in Grafana (*Dashboards* - *New* - *Import*), or enable `gra
 
 Release artifacts, container images, and Helm charts are signed and carry GitHub build provenance attestations. See [INSTALL.md](docs/INSTALL.md#verifying-what-you-downloaded) for verification commands and [SECURITY_MODEL.md](docs/SECURITY_MODEL.md) for the security model.
 
-## Configuration and metrics
+## Documentation
 
-- [CONFIGURE.md](docs/CONFIGURE.md): flags, collection backends, per-process metrics and workload attribution, background collection, timeouts and `/-/gpu-healthy`.
-- [METRICS.md](docs/METRICS.md): metric families, labels, enum mappings, MIG and XID semantics, and Kubernetes / `vLLM` PromQL joins.
+- [CONFIGURE.md](docs/CONFIGURE.md): flags, collection backends, background collection, timeouts and `/-/gpu-healthy`.
+- [METRICS.md](docs/METRICS.md): metric families, labels, enum mappings, and MIG, vGPU, and XID semantics.
+- [WORKLOAD_ATTRIBUTION.md](docs/WORKLOAD_ATTRIBUTION.md): per-process metrics, container and systemd identity, MIG attribution, and Kubernetes / `vLLM` PromQL joins.
+- [SLURM.md](docs/SLURM.md): Slurm job attribution hooks, setup, `nvidia_smi_slurm_job_info`, and PromQL joins.
+- [DEMO.md](docs/DEMO.md): synthetic demo mode configuration and differences from the real `nvml` backend.
 
 ## Contributing
 

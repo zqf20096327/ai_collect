@@ -110,7 +110,7 @@ python main.py
 | 重排与门控 | `BAAI/bge-reranker-base` CrossEncoder 懒加载；复杂问题支持子问题感知重排与覆盖门控 |
 | 复杂问题生成 | `complex + 多子问题` 可走子答案并行生成 + 最终合成，普通问题仍走原流式生成 |
 | 低质量拒答 | 检索证据不足时不进入 LLM 生成，返回固定拒答提示 |
-| 文档管理 | 上传 PDF / Markdown / TXT，列表查询，删除文档和对应向量 |
+| 文档管理 | 上传 PDF / Markdown / TXT（默认 50MB 上限），列表查询，删除文档和对应向量 |
 | SQL 导入 | 后端连接关系型数据库，流式读取、清洗、切片、入库 |
 <!-- 暂未开发完成
 | 学情分析 | 基于 QA 历史提供薄弱点、历史记录、推荐接口 |
@@ -352,6 +352,10 @@ curl -X POST http://localhost:8000/api/v1/documents/upload \
 | `SYNTHESIS_MAX_TOKENS` | `4096` | 复杂问题最终合成回答上限 |
 | `COMPLEX_CONTEXT_TOP_K` | `8` | 复杂问题最终生成使用的上下文片段数 |
 | `MAX_RETRIES` | `2` | 检索重试次数，代码限制为 `0..2` |
+| `MILVUS_NPROBE` | `16` | IVF_FLAT 探针数，越大召回越高、速度越慢 |
+| `BM25_MAX_DOCS` | `50000` | 本地 BM25 索引最多装载的切片数，超出部分不参与稀疏检索 |
+| `MAX_UPLOAD_SIZE_MB` | `50` | 上传文档大小上限 |
+| `CORS_ALLOW_ORIGINS` | `*` | CORS 允许来源，逗号分隔；`*` 时不允许携带凭证 |
 | `APP_HOST` | `0.0.0.0` | 服务监听地址 |
 | `APP_PORT` | `8000` | 服务端口 |
 | `LOG_LEVEL` | `INFO` | 日志级别 |
@@ -549,6 +553,7 @@ edu-rag/
 - Reranker 与 Embedding 模型的冷启动、缓存和 GPU/CPU 容量规划。
 - 线上指标：拒答率、错误接受率、重试恢复率、延迟分位数、SSE 中断率。
 - 标注集治理：检索评估需要真实 `chunk_id`，示例文件不能直接代表线上质量。
+- 存量数据升级：修复「删除文档不删向量」问题之前入库的数据，其向量与 documents 表主键不关联（孤儿向量）；升级后如需彻底清理，导出文档重新入库或重建 collection。
 
 ---
 

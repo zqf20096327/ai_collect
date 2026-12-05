@@ -6,10 +6,32 @@ Source   : https://github.com/PascalCorpsman/fpc_atomic
 Wiki     : https://en.wikipedia.org/wiki/Atomic_Bomberman
 
 ## Description
-FPC Atomic is an open-source multiplayer recreation inspired by the gameplay and netplay feeling of Atomic Bomberman (1997). This project features a completely modern TCP/IP network stack (replacing the original IPX protocol) and focuses exclusively on multiplayer matches.
+FPC Atomic is an open-source reimplementation of the Atomic Bomberman (1997) game engine focused on network multiplayer. The goal is to make the game playable over TCP/IP instead of the original IPX protocol, not to replace the original game feature for feature. **The original single-player mode is outside the project's scope and will not be added.** AI opponents are available in hosted network matches, not as a separate single-player mode.
 
-This repository hosts only the custom source code. To protect the intellectual property of the original creators, this project contains absolutely no graphics, music, or sound effects. To play, users must extract and convert the assets from their own, legally purchased Atomic Bomberman game disc as detailed in the setup guide below.
+FPC Atomic does not ship the original game's graphics or audio. You can extract them from your own Atomic Bomberman CD using the launcher, or generate an alternative asset set without the CD. Both options are described below.
 
+## Quick start: play without the CD
+
+1. **Download the launcher.** Get `atomic_launcher.exe` (Windows) or `atomic_launcher` (Linux) from the [latest release](https://github.com/PascalCorpsman/fpc_atomic/releases/latest). Save it in a folder you can write to. On Linux, open a terminal in that folder and run `chmod +x atomic_launcher`.
+2. **Install the game.** Open the launcher, click **Updates...**, leave the files selected, and click **Update**. When the downloads finish, click **Close** to return to the launcher. You can ignore the updater's suggestion to run the CD extractor: the next step creates the missing game data without a CD.
+
+   ![Update overview with the game files selected and the Update button at the bottom](documentation/launcher-update.png)
+
+3. **Generate graphics and sounds.** If the setup dialog isn't already open, click **Setup...** under **Installation**. Choose **Generate own (recommended)**, then click one of the four styles. The screenshots use **Pixel art**. Once that set is ready, the launcher selects it and you can play while the other three are generated in the background.
+
+   ![First-run setup with the Generate own button above the CD option](documentation/launcher-setup.png)
+
+   ![Graphics style chooser with Flat with outline, Soft shaded, Pixel art, and Retro](documentation/launcher-styles.png)
+
+4. **Launch the game.** Once the launch button turns blue, enter your **Player name**, optionally check **Controls...**, and click **Launch FPC Atomic**. Keep the sound source on **Automatic** to use the generated sounds and music. On Linux, if the game reports that `libbass.so` is missing, run `bash Linux_sound_install_script.sh` from the game folder and try again.
+
+   ![Launcher ready to play with Pixel selected, automatic sounds, and the blue Launch FPC Atomic button](documentation/launcher-ready.png)
+
+   In the game menu, choose **Start Network Game** to host (including when playing against AI) or **Join Network Game** to join an existing match. The **Start Game** entry is not a playable single-player mode. See the [game manual](MANUAL.md#how-to-start-a-game) for the steps from the lobby to the first round.
+
+   ![Game menu with generated Pixel art, showing the Start Network Game and Join Network Game entries](documentation/launcher-game-menu.png)
+
+To switch graphics sets later, use the arrows directly below the preview image. See the [graphics manual](GRAPHICS_MANUAL.md) for more options.
 
 ## Preview:
 
@@ -30,10 +52,8 @@ Retro:<br>
 Soft:<br>
 ![](documentation/preview_soft.png)
 
-## What needs to be done to play the game?
-The steps shown here are only needed to be done once (for installation).
-
-**No CD?** Skip steps 1 and 4: on the first start the launcher asks where the graphics and sounds should come from. Choose **Generate own**, pick one of four styles and play after about 15 seconds; the launcher computes everything (figure, bombs, maps, menus, schemes, game sounds, menu music), the other three styles follow in the background. **Setup...** in the launcher asks again any time. See the [graphics manual](GRAPHICS_MANUAL.md).
+## Optional: install the original CD assets
+Follow these steps only if you want to use the original graphics or sounds from your own CD. Otherwise, use the [CD-free quick start](#quick-start-play-without-the-cd) above.
 
 ![](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/PascalCorpsman/fpc_atomic/main/documentation/installation.plantuml)
 
@@ -46,7 +66,7 @@ The steps shown here are only needed to be done once (for installation).
    >
    > chmod +x atomic_launcher
    >
-3. run the "atomic_launcher", click "check for updates" and then "Download and update files"<br>
+3. run the launcher, click **Updates...**, and then click **Update**<br>
    3.1 Linux users may need to run the following commands:
    >
    > sudo aptitude install libssl-dev
@@ -57,29 +77,36 @@ The steps shown here are only needed to be done once (for installation).
    4.3 choose "Only create missing files" or "Create all files again" and click "Start extraction"  
 5. read the [manual](MANUAL.md)<br>
    5.5 if you are a Linux user run the "Linux_sound_install_script.sh"
-6. start the game by executing "atomic_launcher" and enjoy
+6. click **Launch FPC Atomic** in the launcher
 7. optional: create own graphics sets with **Graphics...** in the launcher and switch between them and the original with the arrows below the image, see the [graphics manual](GRAPHICS_MANUAL.md)
 
+## Original sounds, voices, and music
+
+The CD extractor imports original sound effects, voice clips, menu music, and in-game music for the maps. FPC Atomic uses these in the menus and in network matches, but it does not use every audio clip from the original game.
+
+To hear the original audio, complete the CD extraction in step 4 and select **Sounds: Original (CD)** in the launcher. This works even with generated graphics. The default **Automatic** setting uses the selected graphics set's own audio when available. Generated sounds, voices, and menu music are not the original recordings.
+
+Use **Test sounds** in the launcher to preview an explosion, a voice clip, and the start of the menu music. The preview works even when playback is switched off, so also check **Play sounds** and **Play music** in the launcher if audio is missing in the game. See [Sounds in the graphics manual](GRAPHICS_MANUAL.md#sounds) for details.
+
 ## How do i get updates ?
-By using the launcher you can click the "check for update" feature to check wether there are updates available. If so, the launcher automatically asks you to download the updates.
+Click **Updates...** in the launcher to check for updates. If updates are available, click **Update** to install the selected files.
 
 ## Differences to the original
 
 - Implementation in TCP (instead of slow IPX)
 - Custom AI implementation
-- Single player mode is not present
-- Not all sounds are used
+- No dedicated single-player mode by design
 - Joypad support via SDL2
 - Missing online manual; use the [manual](MANUAL.md) provided in this repository instead (best UX if you have a .md viewer and can use the MANUAL.md that is shipped with the game after the CD-Content extraction).
 - Pro gamers may discover additional differences due to guessing of the original functionality.
-- The Carry Bomb feature is not yet implemented, atm the blue glove can only throw the bombs.
+- By default, the blue glove throws bombs immediately. To carry them before throwing, open **Mods...** in the launcher and enable [Carry bombs](MODS_MANUAL.md#carry-bombs).
 
 ## Manual
 See the [manual](MANUAL.md) for detailed information.
 
 ## FAQ
 Q: The game tells me "Info : Not yet implemented."?<br>
-A: The game was never intended to be fully reimplemented. Only the network features are functional, so only "Start Network," "Join Network," "Options," and "Exit Bomberman" will work.
+A: Some entries in the original main menu are retained for appearance only. Use **Start Network** or **Join Network** to play; **Options** and **Exit Bomberman** also work. The **Single Player** entry is not a planned feature.
 
 Q: I am running Linux and get the error "Could not detect X-Terminal program. Press OK to ignore and risk data corruption. Press Abort to kill the program." when trying to start a network game.<br>
 A: This error occurs because the game cannot detect a "bash" shell on your Linux system. Try starting the server manually (see the [server control commands](MANUAL.md#server-control-commands) section in the manual), and then connect to the manually started server.

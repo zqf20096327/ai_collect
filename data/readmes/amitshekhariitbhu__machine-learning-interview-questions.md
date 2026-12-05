@@ -300,6 +300,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [Convolutional Neural Networks](https://outcomeschool.com/blog/convolutional-neural-network-cnn)
 - Explain fully connected layers in CNN.
     - Answer: [Convolutional Neural Networks](https://outcomeschool.com/blog/convolutional-neural-network-cnn)
+- What is a Graph Neural Network (GNN), and how does message passing work?
+    - Answer: [What is a graph neural network?](https://outcomeschool.com/blog/graph-neural-network-gnn)
 - What is a Recurrent Neural Network (RNN)?
    - Answer: [Recurrent Neural Network](https://outcomeschool.com/blog/recurrent-neural-network)
 - What are the limitations of RNNs, and how are they solved?
@@ -373,6 +375,8 @@ For all AI Engineering Interview – Questions and Answers: Refer to [AI Enginee
     - Answer: [How does Object Detection work?](https://outcomeschool.com/blog/object-detection)
 - How does a face recognition system work?
     - Answer: [How does a face recognition system work?](https://outcomeschool.com/blog/face-recognition)
+- How does human pose estimation work?
+    - Answer: [How does human pose estimation work?](https://outcomeschool.com/blog/human-pose-estimation)
 - What are the steps to build an image recognition system?
 - What are the challenges in real-time object tracking?
 - What is feature extraction in computer vision?

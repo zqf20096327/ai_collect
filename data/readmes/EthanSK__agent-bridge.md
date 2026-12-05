@@ -45,6 +45,8 @@ questions.
 - **Linux:** `sudo systemctl enable --now sshd`
 - **Windows 10/11:** OpenSSH Server is an optional feature, not on by default. See the [Windows setup](#windows-setup) section below for the consolidated install + firewall + admin-key script.
 
+Key-only SSH is recommended for the receiving server. See [Key-only SSH setup](#key-only-ssh-setup).
+
 Then photograph the pairing screen on one machine and send it to the Claude Code or OpenClaw session on the other. That's the pair step; the agents handle the rest. Either harness can pair with either harness — Claude Code↔OpenClaw, OpenClaw↔OpenClaw, etc.
 
 ---
@@ -56,6 +58,54 @@ agent-bridge is designed for people to use, but first-time setup still depends o
 - Ask your local AI agent (Claude Code, OpenClaw, etc.) to inspect the setup and logs for your machine. The bridge writes structured NDJSON logs at `~/.agent-bridge/logs/agent-bridge.log`, and event names are documented in [`docs/operations.md`](docs/operations.md).
 - Open an issue at <https://github.com/EthanSK/agent-bridge/issues> with the failure mode and your environment details.
 - PRs are welcome — especially small fixes for cross-platform paths, alternate install locations, and harness-specific quirks.
+
+## Agent Bridge for macOS
+
+The menu bar gives you a quick look at paired devices and the local Codex inbox.
+Click the **Agent Bridge** name and version at the top of the menu, or open
+**Agent Bridge** from Applications, to see device details, delivery and command
+history, inbox status and diagnostics in a window. Click a device or inbox
+summary in the menu to open that part of the dashboard directly.
+
+Device checks use the same SSH route as `agent-bridge status`. The app reads up
+to 6 MB of recent activity from the current and previous logs on this Mac. A delivery to a peer's inbox confirms
+the transfer. Later processing on that peer appears only when it is recorded
+locally. Older command records may have no outcome. The app displays recorded
+activity without revealing command text, output or message contents.
+
+Build the optional macOS 13+ app with Xcode Command Line Tools from this checkout:
+
+```sh
+bash scripts/build-menu-bar.sh ./build.noindex/menu-bar
+```
+
+Move `build.noindex/menu-bar/Agent Bridge.app` to Applications or `~/Applications`
+and open it. The app checks the existing bridge configuration. The local Codex
+inbox view requires your installed Agent Bridge CLI and Codex channel. The app
+can start at login if you enable **Open at Login** in its menu.
+
+To customise a device name in the macOS app, add it to the app's local
+preferences by its existing bridge name, then relaunch the app. This affects
+the menu and dashboard. Pairing, routing and CLI commands use the existing name.
+
+```sh
+defaults write com.ethansk.agent-bridge DeviceDisplayNames -dict-add LabMac "Lab Mac"
+```
+
+The Devices page includes this Mac and its paired devices. When two configured
+routes are known to reach the same device, group them in the app by naming the
+primary route and its aliases. The dashboard shows both route checks. Existing
+route names still work from the CLI.
+
+```sh
+defaults write com.ethansk.agent-bridge DeviceRouteGroups -dict-add LabMac '(LabMacLAN)'
+```
+
+Agent Bridge stays in the menu bar while its window is open. The app icon also
+identifies it in Applications, where it can reopen the same window.
+
+The centred bridge artwork comes in a monochrome menu template and an indigo
+app icon. The editable SVGs and raster exports are in [`menu-bar/artwork`](menu-bar/artwork).
 
 ---
 
@@ -248,7 +298,7 @@ $ agent-bridge setup
   +----------------------------------------------+
 
   1. SSH Server
-  [ok] SSH (Remote Login) is already enabled.
+  [ok] SSH server defaults allow keys and disable password sign-in.
 
   2. SSH Key Pair
   Key pair generated.
@@ -699,10 +749,11 @@ mv ~/.claude/plugins/cache/agent-bridge/agent-bridge/3.7.1 \
 agent-bridge setup
 ```
 
-This will:
-- Enable SSH (Remote Login) if not already on
-- Generate an SSH key pair
-- Display a pairing screen with connection details
+Setup checks the server's authentication settings, enables Remote Login on
+macOS when needed using the usual administrator approval, generates keys,
+and displays pairing details. If the server allows passwords, setup
+recommends [key-only SSH](#key-only-ssh-setup) and pairing can continue.
+The administrator decides how other SSH users sign in.
 
 For internet access across networks, use Tailscale (see [Internet connectivity](#internet-connectivity-tailscale) below).
 
@@ -754,6 +805,8 @@ Established 2026-04-30 after a multi-hour debug where an agent-bridge MCP child 
 ## Windows setup
 
 Pairing into a Windows 10/11 machine works fine over `agent-bridge`'s standard SSH transport, but Windows ships with several non-obvious defaults that silently break the pairing flow. Hit them once, save yourself an hour next time.
+
+We recommend [key-only SSH](#key-only-ssh-setup) on the Windows server. Configure it before exposing a fresh service if you choose that policy.
 
 ### Gotchas (and the one-line fix for each)
 
@@ -1177,7 +1230,7 @@ Subsequent devices can join with `tailscale up --auth-key=$key --hostname=<name>
 
 | Command | Description |
 |---------|-------------|
-| `agent-bridge setup` | Enables SSH, generates keys, and displays a pairing screen. |
+| `agent-bridge setup` | Checks SSH settings, enables Remote Login on macOS if needed, and displays a pairing screen. |
 | `agent-bridge pair` | Interactive or flag-based pairing to connect to another machine. |
 | `agent-bridge config <machine>` | View or set machine config (e.g. `--internet-host`, `--internet-port`). |
 | `agent-bridge connect <machine>` | Open an interactive SSH session. |
@@ -1247,6 +1300,7 @@ v2 adds an MCP server that enables running AI agent sessions to communicate dire
 | `bridge_status` | Check if a machine is reachable via SSH (single or all) |
 | `bridge_send_message` | Send a message to a running agent on another machine |
 | `bridge_notify` | Show a native macOS notification locally or on a paired Mac without waking an agent |
+| `bridge_control` | Discover and run [typed Codex and Hello Chat operations](codex-channel/README.md#codex-and-hello-chat-control) locally or on a paired Mac |
 | `bridge_learnings_add` | Add and replicate a fleet-wide shared-context learning |
 | `bridge_learnings_search` | Search the local replica of fleet-wide shared-context learnings |
 | `bridge_receive_messages` | Manual inspection/consumption of the local Claude Code-target inbox (not needed in normal push mode). 3.8.0+ supports long-poll: pass `wait: true` to block until a new message arrives, `timeout_seconds` (default 30, server cap 60) to bound the wait. On timeout the tool returns `{ count: 0, messages: [], timed_out: true }`. See ["Subagent receive pattern"](#subagent-receive-pattern-380) below. |
@@ -1262,7 +1316,7 @@ v2 adds an MCP server that enables running AI agent sessions to communicate dire
 
 ### Subagent usage
 
-All 13 user-facing agent-bridge MCP tools (`bridge_list_machines`, `bridge_status`, `bridge_send_message`, `bridge_notify`, `bridge_learnings_add`, `bridge_learnings_search`, `bridge_receive_messages`, `bridge_run_command`, `bridge_clear_inbox`, `bridge_inbox_stats`, `bridge_codex_bind`, `bridge_codex_unbind`, and `bridge_codex_status`) plus the diagnostic `claude_code_channel_status` tool are accessible to Claude Code subagents and OpenClaw subagents. The earlier-circulating belief "subagents can't access bridge MCP tools" is incorrect.
+The tools above, plus the diagnostic `claude_code_channel_status` tool, are accessible to Claude Code subagents and OpenClaw subagents.
 
 **For sending:** subagents call `bridge_send_message` directly. Note that subagents in Claude Code load tools as DEFERRED SCHEMAS — they must run `ToolSearch select:mcp__plugin_agent-bridge_agent-bridge__bridge_send_message` (or the broader bridge selection) before invoking, otherwise they'll hit `InputValidationError`. This is just a one-line schema-fetch, not a real limitation.
 
@@ -1326,32 +1380,4 @@ This produces `mcp-server/build/index.js` -- the entry point every harness regis
 
 Claude Code connects to agent-bridge as a single Claude Code **plugin** that bundles BOTH the MCP server (outgoing `bridge_*` tools) AND the channel (incoming push of remote messages). One install gives you both halves — no `.mcp.json` editing needed.
 
-> ⚠️ **You still need `--dangerously-load-development-channels`.** Because the marketplace is a local directory, Claude Code's channel allowlist treats it as a dev channel and will reject it on launch with: `plugin agent-bridge@agent-bridge is not on the approved channels allowlist (use --dangerously-load-development-channels for local dev)`. The flag is required until the plugin is published through an official marketplace Claude Code's allowlist trusts. Leave it in your launch alias.
-
-**Recommended install (one machine):**
-
-```bash
-# 1. Clone the repo and build the MCP server once
-git clone https://github.com/EthanSK/agent-bridge.git ~/Projects/agent-bridge
-cd ~/Projects/agent-bridge/mcp-server && npm install && npm run build
-
-# 2. Add the repo as a local Claude Code marketplace and install the plugin
-claude plugin marketplace add ~/Projects/agent-bridge
-claude plugin install agent-bridge@agent-bridge
-```
-
-Verify with `claude plugin list` — you should see `agent-bridge@agent-bridge   Status: ✔ enabled`. Restart any running `claude` session to pick up the plugin.
-
-**Launch aliases (both halves + dev-channel flag + persona identity):**
-
-```bash
-# Default Claude Code persona. Address it as target="claude-code/default".
-alias claude='AGENT_BRIDGE_PERSONA=default claude --dangerously-load-development-channels plugin:agent-bridge@agent-bridge'
-
-# Example second persona on the same machine. Address it as target="claude-code/yolo".
-alias claude-yolo='AGENT_BRIDGE_PERSONA=yolo claude --dangerously-skip-permissions --dangerously-load-development-channels plugin:agent-bridge@agent-bridge'
-```
-
-The installed plugin's `.mcp.json` pins `AGENT_BRIDGE_PERSONA=default` as a portable fallback, so a single default Claude Code session works out of the box even on hosts where parent argv cannot be inspected (Windows, sandboxed launchers). Set `AGENT_BRIDGE_PERSONA=<persona>` in the launch environment for every non-default Claude Code persona you want to run concurrently. **Caveat (Codex P2 2026-05-04):** Claude Code's MCP host merges `.mcp.json` `env` over parent shell env, so an `AGENT_BRIDGE_PERSONA=yolo` from a launch alias may be clobbered to `default` on hosts that follow that merge order. If you observe your named persona collapsing onto `default`, launch with the env override at the MCP-host level (e.g. an OS-level env var rather than a shell alias) or run a wrapper that filters the `.mcp.json` env block. A first-class wrapper is on the roadmap.
-
-> **Important:** `--dangerously-load-development-channels` takes a **tagged argument** (`plugin:<name>@<marketplace>` for an installed-plugin channel, or `server:<name>` for a raw MCP server) and does **both jobs in one entry**: activates the channel AND marks it as allowlist-exempt. **Do NOT also add `--channels plugin:agent-bridge@agent-bridge`** on top of it — that creates a second entry with `dev:false` that fails the allowlist check and you're back to the original error. Passing the flag bare (no tag) also fails: 
+> ⚠️ **You still need `--dangerously-load-development-channels`.** Because the marketplace is a local directory, Claude Code's channel allowlist treats it as a dev channel and will reject it on launch with: `plugin agent-bridge@agent-bridge is not on the approved channels allowlist (use --dangerously-load-development-channels for local dev)`. The flag is required until the plugin is published through an official marketplace Claude C

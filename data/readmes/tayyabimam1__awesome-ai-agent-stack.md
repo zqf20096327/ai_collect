@@ -476,6 +476,8 @@
 - [yynxxxxx/Codex-X](https://github.com/yynxxxxx/Codex-X) - Visual manager for OpenAI Codex desktop/CLI: provider/API switching, session sync, prompt injection, Skills/MCP management, visual TOML config.
 - [agentclientprotocol/claude-agent-acp](https://github.com/agentclientprotocol/claude-agent-acp) - Adapter that lets any ACP client use the Claude Agent SDK.
 - [eclipse-theia/theia](https://github.com/eclipse-theia/theia) - Eclipse Theia is an open-source platform for building custom IDEs and tools. It includes Theia AI, the vendor-neutral AI harness platform.
+- [anomalyco/opencode-rune](https://github.com/anomalyco/opencode-rune) - OpenCode (Rune) desktop client and embeddable Rune session crates.
+- [microsoft/FreeHand](https://github.com/microsoft/FreeHand) - Agent harness leaving decisions to the model: ~200-word prompt, one bash tool, self-edited context, cost and time meter.
 
 ## Skills, Plugins & Context Engineering
 
@@ -782,6 +784,4 @@
 - [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills) - 67 DESIGN.md and SKILL.md design skill files for Claude, Codex, Cursor and other agents.
 - [yanliudesign/mono-color-skill](https://github.com/yanliudesign/mono-color-skill) - Skill for one-ink editorial print imagery with halftone photos, negative space and restrained type.
 - [Jakeschincariol/linkedin-agent-skill](https://github.com/Jakeschincariol/linkedin-agent-skill) - Collection of Claude skills for managing LinkedIn accounts and content.
-- [white0dew/XiaohongshuSkills](https://github.com/white0dew/XiaohongshuSkills) - Skills for automating Xiaohongshu publishing, commenting, and retrieval.
-- [himself65/finance-skills](https://github.com/himself65/finance-skills) - Collection of agent skills for AI-assisted financial analysis.
-- [agenticnotetaking/arscontexta](https://github.com
+- [white0dew/Xiaohon

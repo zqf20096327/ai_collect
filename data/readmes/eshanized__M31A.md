@@ -20,6 +20,7 @@
   <a href="https://github.com/eshanized/M31A/releases"><img src="https://img.shields.io/github/v/release/eshanized/M31A" alt="Latest GitHub release" /></a>
   <a href="https://github.com/eshanized/M31A/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/eshanized/M31A/ci.yml?branch=master&label=CI" alt="CI build status" /></a>
   <a href="https://github.com/eshanized/M31A"><img src="https://img.shields.io/github/stars/eshanized/M31A?style=flat" alt="GitHub stars" /></a>
+  <a href="https://m31a.tonmoyinfrastructure.org/"><img src="https://img.shields.io/badge/Website-M31A-ff5a4a" alt="Official M31A website" /></a>
   <a href="https://eshanized.is-a.dev/M31A/"><img src="https://img.shields.io/badge/Docs-VitePress-646CFF" alt="M31A VitePress documentation" /></a>
   <a href="https://build.nvidia.com/"><img src="https://img.shields.io/badge/Powered_by-NVIDIA_NIM-76B900" alt="Powered by NVIDIA NIM" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT license" /></a>
@@ -151,10 +152,15 @@ npm install --global m31a
 
 ### Authenticate
 
-Set an NVIDIA NIM API key in your environment and launch M31A:
+Set an API key for NVIDIA NIM (default provider), Groq, or OpenRouter and launch
+M31A:
 
 ```bash
 export NVIDIA_API_KEY="nvapi-..."
+
+# Optional additional built-in providers:
+# export GROQ_API_KEY="gsk_..."
+# export OPENROUTER_API_KEY="sk-or-..."
 
 # Optional: enable source-backed web search with Exa
 export EXA_API_KEY="exa-..."
@@ -165,7 +171,9 @@ export M31A_WEB_FETCH_MAX_BYTES=10485760
 m31a
 ```
 
-M31A also supports interactive credential setup via `/auth`. See the
+M31A also supports interactive credential setup via `/auth` or `/model` (with
+provider-grouped model browsing, fuzzy search, favorites, and runtime provider
+switching), plus `m31a models providers` and `m31a models list --all`. See the
 [authentication guide](./website/docs/getting-started/authentication.md) for all
 supported configuration options.
 

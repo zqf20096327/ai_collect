@@ -159,7 +159,7 @@ For streaming the tokens simply add to the request body `stream: true`.
 | Endpoint                                        | Description                                                                                                                                                                                                                                                                                                                                                          |
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GET /health`                                   | Liveness probe, no authentication required                                                                                                                                                                                                                                                                                                                           |
-| `GET /v1/models`                                | List models from every configured provider                                                                                                                                                                                                                                                                                                                           |
+| `GET /v1/models`                                | List models from every configured provider, filterable with `?input_modalities=` and `?output_modalities=` (comma-separated), plus the built-in `local/*` engines whose API is enabled                                                                                                                                                                               |
 | `POST /mcp`                                     | The gateway as an MCP server: one JSON-RPC 2.0 endpoint aggregating every configured MCP server, so a client configures a single entry. Opt-in via `MCP_ENABLED=true` **and** `MCP_EXPOSE=true`, otherwise the endpoint returns 403                                                                                                                                  |
 | `GET /.well-known/oauth-protected-resource/mcp` | OAuth 2.0 Protected Resource Metadata ([RFC 9728](https://datatracker.ietf.org/doc/html/rfc9728)) for `POST /mcp`, so an MCP client discovers the authorization server on its own. No authentication required - served while `AUTH_ENABLED=true`, `MCP_ENABLED=true` and `MCP_EXPOSE=true`, otherwise 404                                                            |
 | `GET /.well-known/agent-card.json`              | The gateway's own A2A agent card: the skills of every agent in `A2A_AGENTS`, ids prefixed `<alias>_`, and one interface per agent naming the alias as its tenant. No authentication required. Opt-in via `A2A_ENABLED=true`, otherwise 404                                                                                                                           |
@@ -173,6 +173,7 @@ For streaming the tokens simply add to the request body `stream: true`.
 | `POST /v1/images/generations`                   | [OpenAI Images API](https://platform.openai.com/docs/api-reference/images/create) - generate images. Opt-in via `IMAGES_ENABLED=true` (OpenAI provider only)                                                                                                                                                                                                         |
 | `POST /v1/images/edits`                         | Edit an image with an optional mask, `multipart/form-data`. Opt-in via `IMAGES_ENABLED=true`                                                                                                                                                                                                                                                                         |
 | `POST /v1/audio/speech`                         | [OpenAI Audio Speech API](https://platform.openai.com/docs/api-reference/audio/createSpeech) - generate speech audio from text. Opt-in via `AUDIO_ENABLED=true` (OpenAI and ElevenLabs providers, or the built-in `local/qwen3-tts` engine - llama.cpp speech is a work in progress and not supported yet)                                                           |
+| `POST /v1/audio/transcriptions`                 | [OpenAI Audio Transcriptions API](https://platform.openai.com/docs/api-reference/audio/createTranscription) - transcribe audio into text (`json`, `text`, `srt`, `vtt` or `verbose_json` with word timestamps). Opt-in via `TRANSCRIPTIONS_ENABLED=true` (the built-in `local/whisper-tiny` engine only)                                                             |
 | `POST /v1/audio/sfx`                            | Generate a sound effect from a text prompt, or score a video (an https URL or a base64 data URI) with the sound it shows, raw audio out. Gateway extension with no OpenAI counterpart. Opt-in via `AUDIO_ENABLED=true` (ElevenLabs and Mirelo providers)                                                                                                             |
 | `POST /v1/audio/music`                          | Compose a music clip from a text prompt, JSON in and raw audio out. Gateway extension with no OpenAI counterpart. Opt-in via `AUDIO_ENABLED=true` (ElevenLabs provider only)                                                                                                                                                                                         |
 | `POST /v1/videos`                               | [OpenAI Videos API](https://platform.openai.com/docs/api-reference/videos/create) - create a video generation job, `multipart/form-data`. Opt-in via `VIDEOS_ENABLED=true` (ElevenLabs and Mirelo providers, or the built-in `local/musetalk` lip-sync engine)                                                                                                       |
@@ -189,6 +190,15 @@ from an explicit `?provider=` query parameter.
 every provider. `GET /v1/models?include=deprecated` lists them again, and
 `ALLOWED_MODELS` entries are always listed. Requests naming a deprecated model
 are still forwarded.
+
+`GET /v1/models?input_modalities=audio&output_modalities=text` keeps only the
+models whose models.dev modalities contain every listed value (an unknown value
+answers 400), so a client learns what a gateway serves without probing gated
+routes. Models the community tables do not know are listed unfiltered and
+match no filter. The built-in engines appear as `served_by: local` models
+while their gate is on: `local/whisper-tiny` (`TRANSCRIPTIONS_ENABLED`),
+`local/qwen3-tts` (`AUDIO_ENABLED`) and `local/musetalk` (`VIDEOS_ENABLED`) -
+`?provider=local` lists just those.
 
 With `ROUTING_ENABLED=true` and a `ROUTING_CONFIG_PATH` pool file,
 `/v1/chat/completions` first resolves logical model aliases against the
@@ -251,12 +261,26 @@ curl -X POST http://localhost:8080/v1/audio/speech \
   }' -o speech.wav
 ```
 
+Local transcription without any provider - the reserved `local/whisper-tiny`
+model is transcribed by the gateway itself via whisper.cpp's `whisper-cli`. With
+`TRANSCRIPTIONS_ENABLED=true` the binary and the GGML model are fetched in the
+background at startup into the shared `~/.infer` cache (`~/.infer/bin/tools`,
+`~/.infer/models/whisper`), both pinned to a sha256 in the gateway source -
+requests answer `503` with `Retry-After` until they are ready. It reads flac,
+mp3, ogg and wav:
+
+```bash
+curl -X POST http://localhost:8080/v1/audio/transcriptions \
+  -F file=@speech.wav \
+  -F model=local/whisper-tiny
+```
+
 > **Containers**: the published image runs as the distroless `nonroot` user
-> (uid/gid `65532`) with `HOME=/home/nonroot`. The local TTS and lip-sync
-> caches (`~/.infer`) need that `HOME` to be writable when `AUDIO_ENABLED` or
-> `VIDEOS_ENABLED` is on. With `readOnlyRootFilesystem`, mount a volume such as
-> an `emptyDir` at `/home/nonroot` (or point `HOME` at a writable path owned by
-> uid `65532`).
+> (uid/gid `65532`) with `HOME=/home/nonroot`. The local TTS, transcription
+> and lip-sync caches (`~/.infer`) need that `HOME` to be writable when
+> `AUDIO_ENABLED`, `TRANSCRIPTIONS_ENABLED` or `VIDEOS_ENABLED` is on. With
+> `readOnlyRootFilesystem`, mount a volume such as an `emptyDir` at
+> `/home/nonroot` (or point `HOME` at a writable path owned by uid `65532`).
 
 ## Installation
 

@@ -190,6 +190,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Datacircle](https://datacircle.dev) - We benchmark all the GTM APIs and we put the results on our website.
 
+![web](image/alg_I.png) [Groundsocial](https://groundsocial.dev) - API and remote MCP server for public posts, comments, profiles and search from 77 platforms, including Reddit, X, TikTok, Instagram, YouTube and LinkedIn.
+
 ![github](image/alg_R.png) [maxun](https://github.com/getmaxun/maxun) - Open-source no-code platform that converts websites into structured data APIs using a recorder mode or plain-language descriptions, with scheduling and Google Sheets export.
 
 ![web](image/alg_I.png) [Oxylabs](https://oxylabs.io) - Web scraping APIs (SERP, e-commerce, universal) and proxy infrastructure for large-scale data collection.
@@ -203,6 +205,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [SnapDataHub](https://snapdatahub.com) - Finds public Snapchat creators by keyword, with subscriber history and Spotlight views.
 
 ![web](image/alg_I.png) [IGDataHub](https://igdatahub.com) - Looks up public Instagram accounts, with engagement rate, top posts and comparison on report pages, for influencer outreach lists.
+
+![web](image/alg_I.png) [Piloterr](https://www.piloterr.com) - Web scraping API with 300+ ready endpoints for sites such as LinkedIn, Crunchbase, Google and Amazon, returning structured JSON; also a remote MCP server.
 
 ![web](image/alg_I.png) [Zyte](https://www.zyte.com) - Scraping APIs and the Scrapy Cloud platform for production-grade web data extraction.
 
@@ -219,6 +223,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![github](image/alg_R.png) [google-maps-scraper](https://github.com/omkarcloud/google-maps-scraper) - Python tool to extract 50+ data points from Google Maps listings including business emails, phone numbers, and social profiles.
 
 ![web](image/alg_I.png) [Google Maps Places Scraper](https://apify.com/johnvc/google-maps-places-api) - Apify actor that scrapes Google Maps places for a search query and returns name, address, phone, website, rating, category, coordinates and hours as JSON.
+
+![web](image/alg_I.png) [GMapsScraper AI](https://gmapsscraper.io) - Chrome extension, REST API, and MCP server that extracts Google Maps business leads (names, phones, emails, ratings). Freemium.
 
 ![web](image/alg_I.png) [LeadMerlin](https://leadmerlin.com) - API, dashboard and agent skill that searches Google Maps by trade and city and returns each business with owner name, checked emails and website tech stack.
 
@@ -260,6 +266,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Leadsets](https://www.leadsets.ai) - Unlimited B2B Contact Data API and remote MCP server for AI agents: people and company search, enrichment, email verification, and job and website scraping.
 
+![web](image/alg_I.png) [LinkedIn Company Employees Scraper](https://apify.com/johnvc/linkedin-company-employees-api) - Apify actor that scrapes a company's employee list from public LinkedIn profiles by company name or URL and returns each person's name, title, location and profile URL as JSON, filterable by job title and location.
+
 ![web](image/alg_I.png) [LinkedIn Sales Navigator](https://www.linkedin.com/sales) - LinkedIn's official prospecting tool with advanced search filters, lead lists, and InMail.
 
 ![web](image/alg_I.png) [Lusha](https://lusha.com) - Contact and company data with direct dials and a Chrome extension for on-profile enrichment.
@@ -300,9 +308,13 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Snov.io](https://snov.io) - Email finder and verifier combined with drip campaigns and a lightweight CRM.
 
+![web](image/alg_I.png) [Tell](https://usetell.dev) - Finds and verifies a work email from a name and company domain, reads the company site for buying signals and writes a first line, by app, API or MCP.
+
 ![web](image/alg_I.png) [Unlimited Email Finder](https://unlimitedemailfinder.com) - Finds work emails from a name and a company domain at one flat monthly price, by API, CSV upload or MCP for ChatGPT and Claude.
 
 ![web](image/alg_I.png) [Unlimited Email Verifier](https://unlimitedemailverifier.com) - Checks email lists at a fixed monthly price with no per-check credits, by API, CSV upload, MCP or no-code tools.
+
+![web](image/alg_I.png) [Veille](https://www.veille.io) - Email, domain, phone, IP, VAT and IBAN validation API that flags disposable and webmail addresses before they enter a lead list.
 
 ![web](image/alg_I.png) [Voila Norbert](https://www.voilanorbert.com) - Email finder and verifier with LinkedIn profile extraction, enrichment, and sequences.
 
@@ -400,6 +412,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [We-Connect](https://we-connect.io) - Cloud LinkedIn automation optimized for steady, low-risk connection and messaging campaigns.
 
+![web](image/alg_I.png) [TeleTraff](https://teletraff.com/en) - Cloud Telegram outreach panel with AI comments, AI-led private chats, DM and group messaging, account warm-up and parsers.
+
 ### Content & Cross-Posting
 
 ![github](image/alg_R.png) [MultiPost-Extension](https://github.com/leaperone/MultiPost-Extension) - Browser extension and RESTful API for one-click content publishing to 10+ social platforms simultaneously without requiring platform API keys.
@@ -419,6 +433,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![github](image/alg_R.png) [harvey](https://github.com/ethanplusai/harvey) - Autonomous Python-based sales agent built on Claude Code that scrapes prospects, writes email sequences, deploys via the Instantly API, classifies replies, and auto-responds.
 
 ![web](image/alg_I.png) [Leadpoet](https://leadpoet.com) - Finds B2B companies that match an ICP and show a current buying signal, adds decision-maker contacts, and drafts email and LinkedIn outreach that is approved before it sends.
+
+![web](image/alg_I.png) [MimikFlow](https://mimikflow.com) - AI SDR for LinkedIn that finds prospects from buying signals, sends connection requests and follow-ups, answers replies, and books meetings.
 
 ![web](image/alg_I.png) [Moab](https://moabcrm.com) - AI sales agents for founders: paste your site, approve drafts by swipe, send from Gmail or LinkedIn.
 

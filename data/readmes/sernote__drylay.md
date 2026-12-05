@@ -24,21 +24,21 @@ Drylay simulates LLM traffic, latency, capacity and cost in your browser or term
 How much can the position of a timestamp in a prompt matter? Run this case with Node.js 18 or later.
 
 ```sh
-npx @ser_no/drylay case run timestamp-in-prompt
+npm exec --yes --package=github:sernote/drylay -- drylay case run timestamp-in-prompt
 ```
+
+npm still serves version 0.1.0, which prints older numbers for this case (TTFT p95 0.22 → 2.00 s). Running from GitHub, as above, or from a checkout reproduces the table below.
 
 ```text
 | Metric | A: stable prefix | B: timestamp at the start | B vs. A |
-| TTFT p95, s | 0.220 | 1.997 | +808.6 % |
-| Peak one-minute pool load, % | 67.6 | 77.3 | +14.4 % |
-| Prompt served from cache, % | 69.9 | 0.0030 | -99.996 % |
+| TTFT p95, s | 0.279 | 2.566 | +819.0 % |
+| Peak one-minute pool load, % | 53.9 | 97.4 | +80.8 % |
+| Prompt served from cache, % | 69.8 | 0.0 | -100.0 % |
 | $ per hour | 15.00 | 15.00 | 0.0 % |
-| Nodes needed at target utilization | 3.0 | 3.8 | +26.7 % |
+| Nodes needed at target utilization | 3 | ≥ 4 | +33.3 % |
 ```
 
-With a stable prefix, three rented replicas serve 69.9% of prompt tokens from cache. Put a fresh timestamp first and the cache serves 0.003%. Across the same five seeds, p95 time to first token rises from **0.22 s to 2.00 s**. Both variants cost $15/hour, but peak load passes the 75% sizing target, and four of the five seeds need a fourth replica (3.8 on average). The case uses assumed node speeds and prices. [Scenario and results](cases/timestamp-in-prompt) · [Open in the simulator](https://drylay.tech/?case=timestamp-in-prompt)
-
-Version 0.1.0 prints the same measurements with coarser rounding, for example 3 → 4 nodes.
+With a stable prefix, three rented replicas serve 69.8% of prompt tokens from cache. Put a fresh timestamp first and the cache drops to 0%. Across the same five seeds, p95 time to first token rises from **0.28 s to 2.57 s**. Both variants cost $15/hour, but peak load jumps past the 75% sizing target to 97.4%, requiring at least a fourth replica. The case uses assumed node speeds and prices. [Scenario and results](cases/timestamp-in-prompt) · [Open in the simulator](https://drylay.tech/?case=timestamp-in-prompt)
 
 ## Cases
 
@@ -46,11 +46,11 @@ Seven cases compare variants A and B with assumed parameters. Six keep the traff
 
 | Case | Result | Demo |
 | --- | --- | --- |
-| [Timestamp at the start of a prompt](cases/timestamp-in-prompt) | Cached prompt falls from 69.9% to 0.003%, TTFT p95 rises from 0.22 s to 2.00 s, cost unchanged | [Open](https://drylay.tech/?case=timestamp-in-prompt) |
-| [Session affinity for an agent](cases/agent-session-affinity) | Peak pool load falls from 72.2% to 43.9%: two nodes meet the target instead of three | [Open](https://drylay.tech/?case=agent-session-affinity) |
-| [An agent with too little prefix cache](cases/agent-tight-cache) | A 20,000-token cache cuts the cached prompt from 86.6% to 46.8%, and only 81.89% of requests succeed | [Open](https://drylay.tech/?case=agent-tight-cache) |
-| [A classifier handles 30% of requests](cases/classifier-frees-capacity) | The bill rises 9.6%; the freed third of capacity saves money only after a node is removed | [Open](https://drylay.tech/?case=classifier-frees-capacity) |
-| [Stream speed hits its limit before TTFT](cases/stream-speed-limit) | TPOT p95 crosses 25 ms while TTFT p95 stays at 0.22 s and 99.99% succeed | [Open](https://drylay.tech/?case=stream-speed-limit) |
+| [Timestamp at the start of a prompt](cases/timestamp-in-prompt) | Cached prompt falls from 69.8% to 0.0%, TTFT p95 rises from 0.28 s to 2.57 s, cost unchanged | [Open](https://drylay.tech/?case=timestamp-in-prompt) |
+| [Session affinity for an agent](cases/agent-session-affinity) | Peak pool load falls from 100.0% to 68.9% and TTFT p95 drops 79.7% while success climbs to 100% | [Open](https://drylay.tech/?case=agent-session-affinity) |
+| [An agent with too little prefix cache](cases/agent-tight-cache) | A 20,000-token KV pool cuts the cached prompt from 86.4% to 31.1%, and only 1.20% of requests succeed | [Open](https://drylay.tech/?case=agent-tight-cache) |
+| [A classifier handles 30% of requests](cases/classifier-frees-capacity) | The bill rises 9.6%; peak pool load falls from 95.7% to 56.6%, freeing headroom without adding a fourth node | [Open](https://drylay.tech/?case=classifier-frees-capacity) |
+| [Stream speed hits its limit before TTFT](cases/stream-speed-limit) | TPOT p95 crosses 32 ms while TTFT p95 stays under 1.5 s (1.01 s) and 99.96% succeed | [Open](https://drylay.tech/?case=stream-speed-limit) |
 | [A second replica splits prefix cache reuse](cases/replica-prefix-cache) | Cached input halves, from 160 to 80 of 300 tokens | [Open](https://drylay.tech/?case=replica-prefix-cache) |
 | [Sampling percentiles preserves outcomes](cases/percentiles-keep-outcomes) | A slowdown on one stream leaves the other's success fraction at exactly 50.11% | [Open](https://drylay.tech/?case=percentiles-keep-outcomes) |
 | [GLM-5 decode time at 16 concurrent requests](cases/inferencex-glm5-decode) | Measured: 30.67 ms/token predicted against 33.61 in a held-out vLLM benchmark | [Open](https://drylay.tech/?case=inferencex-glm5-decode) |
@@ -65,10 +65,12 @@ Run this once in the project where you use Claude Code, Codex or Cursor. The ski
 npx --yes skills add sernote/drylay --skill drylay --agent claude-code codex cursor -y
 ```
 
-On Node.js 18 or 20, copy the skill file into the project instead. Codex and Cursor read it from `.agents/skills/drylay/SKILL.md`.
+On Node.js 18 or 20, copy the skill file into the project instead. Claude Code reads it from `.claude/skills/drylay/SKILL.md`, Codex and Cursor from `.agents/skills/drylay/SKILL.md`. These commands write both.
 
 ```sh
-mkdir -p .claude/skills/drylay && curl -fsSL https://raw.githubusercontent.com/sernote/drylay/main/.claude/skills/drylay/SKILL.md -o .claude/skills/drylay/SKILL.md
+mkdir -p .claude/skills/drylay .agents/skills/drylay
+curl -fsSL https://raw.githubusercontent.com/sernote/drylay/main/.claude/skills/drylay/SKILL.md -o .claude/skills/drylay/SKILL.md
+cp .claude/skills/drylay/SKILL.md .agents/skills/drylay/SKILL.md
 ```
 
 Ask your agent *“With twice the traffic, how many replicas do we need for p95 time to first token under 1.5 seconds and at least 99.5% success? Show what happens with one fewer replica.”*
@@ -90,6 +92,6 @@ In the [InferenceX GLM-5 case](cases/inferencex-glm5-decode), Drylay predicts me
 
 - [Calibrate from GuideLLM](docs/GUIDELLM.md)
 - [Backtest against vLLM metrics from Prometheus](docs/VLLM.md)
-- [Model assumptions](docs/MODEL.md) · [Scenario schema](docs/SCHEMA.md) · [All cases](cases)
+- [Model assumptions](docs/MODEL.md) · [Scenario schema](docs/SCHEMA.md) · [Glossary](docs/GLOSSARY.md) · [All cases](cases)
 
 [Self-hosting and private editions](docs/EDITIONS.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

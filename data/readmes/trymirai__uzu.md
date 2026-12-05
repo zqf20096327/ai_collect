@@ -2,14 +2,12 @@
 
 A high-performance inference engine for AI models.
 
-[![Qwen3.8 27B output speed, input speed and memory on Apple M5 Max](docs/images/benchmarks/qwen3.8-27b-m5-max.png)](https://trymirai.com/models/alibaba-qwen3-8-27b-mirai-mirai-m-4?device=macos-m5-max-pool)
+[![Qwen4 35B A3B output speed, input speed and memory on Apple M5 Max](docs/images/benchmarks/qwen4-35b-a3b-m5-max.png)](https://trymirai.com/models/trymirai-qwen4-35b-a3b-m?device=macos-m5-max)
 
 <details>
-<summary>Apple M5 Pro and M5</summary>
+<summary>Apple M4 Max</summary>
 
-[![Qwen3.8 27B output speed, input speed and memory on Apple M5 Pro](docs/images/benchmarks/qwen3.8-27b-m5-pro.png)](https://trymirai.com/models/alibaba-qwen3-8-27b-mirai-mirai-m-4?device=macos-m5-pro-pool)
-
-[![Qwen3.8 27B output speed, input speed and memory on Apple M5](docs/images/benchmarks/qwen3.8-27b-m5.png)](https://trymirai.com/models/alibaba-qwen3-8-27b-mirai-mirai-m-4?device=macos-m5-pool)
+[![Qwen4 35B A3B output speed, input speed and memory on Apple M4 Max](docs/images/benchmarks/qwen4-35b-a3b-m4-max.png)](https://trymirai.com/models/trymirai-qwen4-35b-a3b-m?device=macos-m4-max)
 
 </details>
 
@@ -47,7 +45,7 @@ brew install --cask mirai
 Run `mirai` to browse, download, and chat with models. Preselect a model with `--model`, passing its identifier or repository id:
 
 ```bash
-mirai --model trymirai/Qwen3.8-27B-M
+mirai --model trymirai/Qwen4-35B-A3B-M
 ```
 
 If the model is not downloaded yet, `mirai` starts downloading it automatically.
@@ -228,7 +226,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Add the dependency:
 
 ```bash
-uv add uzu==0.7.7
+uv add uzu==0.7.10
 ```
 
 Run the code below:
@@ -281,7 +279,7 @@ Add the dependency:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/trymirai/uzu.git", from: "0.7.7")
+    .package(url: "https://github.com/trymirai/uzu.git", from: "0.7.10")
 ]
 ```
 
@@ -331,7 +329,7 @@ public func runQuickStart() async throws {
 Add the dependency:
 
 ```bash
-pnpm add @trymirai/uzu@0.7.7
+pnpm add @trymirai/uzu@0.7.10
 ```
 
 Run the code below:

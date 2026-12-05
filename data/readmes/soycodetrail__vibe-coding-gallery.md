@@ -4,13 +4,13 @@
 >
 > 👈 **返回主站对应模块**：[Vibe Coding 作品展](https://soycodetrail.top/vibe-coding)  ·  🏠 全站：[https://soycodetrail.top](https://soycodetrail.top)
 >
-> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-03 03:11:14 UTC
+> 🤖 本仓库内容由脚本自动同步自主站，**与网站保持实时同步**（source 数据变更 → GitHub Actions 推送即更新）。最近同步：2026-12-05 10:01:00 UTC
 
 ## 📚 系列展示站（更多精选内容，互相导流）
 
 - [DeepSeek Harness 插件库](https://github.com/soycodetrail/deepseek-harness-plugins) · [主站模块 ↗](https://soycodetrail.top/dsh-plugins) · [在线浏览 ↗](https://soycodetrail.github.io/deepseek-harness-plugins/)
 
-## 📑 内容导航（876 个条目 / 15 个分类）
+## 📑 内容导航（883 个条目 / 15 个分类）
 
 - [📁 Web 应用](#cat-web-应用)
 - [📁 AI 工具](#cat-ai-工具)
@@ -102,6 +102,8 @@
   标签：PH 周榜#9 / 303 票 / 共享行程 / 群聊规划 / 费用分摊
 - [exact - Expo 官方 Agent Native 跨端构建框架](https://github.com/expo/exact) — Expo 官方出品的 Agent Native 应用构建框架，基于 Rust、一次编写覆盖 Web / iOS / macOS / Android / Linux，高性能且专为编码 Agent 优化；GitHub 5,403 星（2026-12-01 实测），新建 30 天内冲上 5 千星的新锐基础设施。  
   标签：5.4K 星 / Expo官方 / 跨端框架 / Rust / 开源
+- [unkernel - 浏览器里一秒启动的真实 Linux 内核](https://unkernel.dev/) — 把真正的 Linux 7.x 内核编译成 WebAssembly，配 aarch64 CPU 模拟器与 JIT，让未修改的 Alpine / Debian 程序直接在浏览器或 Node.js 里跑；70ms 到 /init、0.3 秒出提示符、页面仅约 10MB，支持 fork/mmap 真 MMU、WebGL/WebGPU 图形、串口蓝牙 USB；GitHub 约 6.3K Star、三日涨 4,600+，被开发者称为「浏览器里的裸机 Linux」。  
+  标签：6.3K Star / 真Linux内核 / WASM / 浏览器
 
 <a id="cat-ai-工具" name="cat-ai-工具"></a>
 
@@ -385,6 +387,8 @@
   标签：$48K MRR / Stripe 验证 / 748 订阅 / 100+ 模型 / AI 聚合
 - [llm.asm - 12 KB 裸机跑 Qwen3 的极限汇编](https://github.com/alesha-pro/llm.asm) — 把 Qwen3-0.6B 推理压缩进 12 KB，还附带 22 KB 可裸机启动的操作系统，纯汇编手写、直接在 bare-metal 上跑大模型，极致硬核的 AI 推理实验；GitHub 4,139 星（2026-12-01 实测），5 天涨约 4 千星登上 GitHub 增速榜。  
   标签：4.1K 星 / 裸机推理 / 12KB / 汇编 / 开源
+- [nvdriver - 用纯 Rust 重写的 NVIDIA 开源内核驱动](https://github.com/nvdriver/nvdriver) — 用 #![no_std] Rust 从零实现 NVIDIA GPU 的 Linux 内核驱动 nvidia_rs.ko，可直接跑官方 nvidia-smi / CUDA / PyTorch / llama.cpp 用户态，还解除了矿卡算力、P2P、NVENC 会话等人为限制；在 Tesla V100 上 77/77 项 CUDA 一致性通过、超频后带宽提升约 26%，登上 GitHub 趋势榜约 6.7K Star、单日 +6,000+，是本月最硬核的「反闭源驱动」话题项目。  
+  标签：6.7K Star / 单日+6000 / Rust驱动 / CUDA
 
 <a id="cat-agent" name="cat-agent"></a>
 
@@ -1087,11 +1091,4 @@
   标签：65K Star / 量化分析 / 实时行情 / 开源
 - [VC Boom - AI 融资助手](https://vcboom.com/) — AI 融资助手：7 维度评测融资 BP、从 4.7 万+ 投资人中匹配对口机构并起草不像是 AI 写的冷邮件。Product Hunt 周榜（532 分），已帮创始人募得 $1.48 亿+。  
   标签：Product Hunt 532 / BP 评分 / $1.48亿+ 募资
-- [Co-Invest by Liquid - 在 Claude/ChatGPT 里直接交易 500+ 市场](https://www.liquid.trade/coinvest) — Liquid 推出的 AI 交易分析师：在 ChatGPT、Claude、Grok、iMessage 里研究行情、组合仓位并下单（每笔需你确认）。覆盖 500+ 加密 / 股票 / 外汇 / 大宗 / 预测市场，Product Hunt 2026-06-02 热榜（265+ 票），免费使用。  
-  标签：PH 265+票 / 500+ 市场 / AI 交易 / 免费
-- [Kronos - 金融市场的「语言」基础模型](https://github.com/shiyu-coder/Kronos) — 开源金融市场基础模型：用统一大模型理解行情、研报与交易语言，GitHub 4.2 万★，金融 AI 与量化研究者的新基座。  
-  标签：4.2万★ / 开源 / 金融大模型 / 量化
-- [tiun. - AI 公司统一后端](https://tiun.io) — 苏黎世三人团队打造、Product Hunt 当日榜 #1（627 票）的 AI/SaaS 后端：把鉴权、支付（含 Merchant of Record）、客户数据库与分析合为一个系统，一行命令接入，已完成约 $250 万 pre-seed 融资。  
-  标签：PH #1 / 627 票 / $2.5M 融资 / 统一后端
-- [SaaStr.ai - AI 估值计算器](https://www.saastr.ai/) — SaaStr 创始人 Jason Lemkin 用 Replit Agent + Claude Code 手搓的 SaaS 估值工具，输入 ARR/增长率即出可辩护估值区间；上线 45 天狂揽 50 万用户，每月处理数十万次估值计算。  
-  标签：50 
+- [Co-Invest by Liquid - 在 Claude/ChatGPT 里直接交易 500+ 市场](https://www.liquid.trade/coinvest) — Liquid 推出的 AI 交易分析师：在 ChatGPT、Claud

@@ -14,6 +14,37 @@
 
 ---
 
+## Table of Contents
+
+- [Why SYND? — The Developers' Syndicate](#why-synd--the-developers-syndicate)
+- [Screenshots](#screenshots)
+- [Privacy & Zero Personal Data Guarantee](#privacy--zero-personal-data-guarantee)
+  - [What Syndicate AI NEVER Collects, Reads, or Stores](#what-syndicate-ai-never-collects-reads-or-stores)
+  - [Exact Anonymous Payload Shared with the Coordinator](#exact-anonymous-payload-shared-with-the-coordinator)
+- [How the Distributed Assembly Line Works (Dynamic Swarm)](#how-the-distributed-assembly-line-works-dynamic-swarm)
+- [Agent Mode (Autonomous Filesystem Coding Agent)](#agent-mode-autonomous-filesystem-coding-agent)
+- [Key Features](#key-features)
+- [System Requirements Overview](#system-requirements-overview)
+  - [Intelligent Engine Suggestion (Hardware-to-Model Table)](#intelligent-engine-suggestion-hardware-to-model-table)
+- [Releases & Versioning](#releases--versioning)
+  - [Download Prebuilt Installers](#download-prebuilt-installers)
+  - [In-App Updates & Publishing New Releases](#in-app-updates--publishing-new-releases)
+- [Native Installers (.exe / .msi / .dmg / .pkg / .rpm / .deb / .AppImage)](#native-installers-exe--msi--dmg--pkg--rpm--deb--appimage)
+- [Detailed Installation by Operating System (Build from Source)](#detailed-installation-by-operating-system-build-from-source)
+  - [macOS (Apple Silicon & Intel — macOS 10.15+)](#macos-apple-silicon--intel--macos-1015)
+  - [Windows (Windows 10 / 11 — x64 & ARM64)](#windows-windows-10--11--x64--arm64)
+  - [Linux (Ubuntu / Debian, Fedora / RHEL, Arch Linux)](#linux-ubuntu--debian-fedora--rhel-arch-linux)
+- [Running Syndicate AI](#running-syndicate-ai)
+- [Production Build & Desktop Shortcut](#production-build--desktop-shortcut)
+- [Verification & Server Tests](#verification--server-tests)
+- [Tiering System, SYND Credits & Compute Settlement](#tiering-system-synd-credits--compute-settlement)
+  - [Credit & Settlement Rules](#credit--settlement-rules)
+- [Project Architecture](#project-architecture)
+- [Troubleshooting](#troubleshooting)
+- [License & Intellectual Property](#license--intellectual-property)
+
+---
+
 ## Why SYND? — The Developers' Syndicate
 
 > **Cursor and Copilot rent your intelligence to Big Tech, turning your proprietary code into their training data. SYND is the first Developers' Syndicate: pool your hardware's idle power with the community, run local and distributed AI with radical privacy, and turn every line into code that is truly yours.**
@@ -99,13 +130,34 @@ User Prompt
 ## Key Features
 
 1. **Streaming Vibe Coding Chat + Deep Loop + Distributed Assembly-Line Swarm**: Write coding prompts and stream code from your local Ollama model (`qwen2.5-coder:3b`, `qwen2.5-coder:latest`, `codellama:7b`, or any locally installed model), route single tasks across live SYND Network nodes (`Local` / `Auto` / `Net`), or launch **Dynamic Assembly-Line Swarm (`Swarm`)** to hash the task, plan a Foreman **Shared Contract**, fan out isolated E2E micro-tasks across multiple live nodes with automatic failover reassignment, and reassemble everything locally. Toggle **Deep Loop** (`Off` / `2× Eco` / `3× Max`) for Inkling-inspired *Draft → Silent Micro-Audit (max 220 tokens) → Surgical Refine* with smart **Early-Exit (`PASS_OK`)**, `keep_alive` RAM caching, anti-repetition loop guard, and instant **Stop**.
-2. **Tier-Weighted P2P Settlement & Signed Anonymous Identity**: First-time node registrations receive **2.0 SYND starter credits** to test distributed execution immediately. When routing tasks or Swarm branches across live worker nodes in Sharing Mode, the coordinator measures server-side execution duration and transfers **SYND Credits** directly from requester to the executing worker via **`Cost = Executing Worker Tier Factor (TF) × seconds`** (`0.20` Tier S, `0.15` Tier A, `0.10` Tier B, `0.05` Tier C SYND/s; minimum `0.0001 SYND` per remote task). Each node generates a local anonymous **ECDSA P-256** keypair (`X-Synd-Token` session authentication) to prevent node spoofing without any personal data. Local execution always consumes **0 SYND Credits**.
+2. **Tier-Weighted P2P Settlement & Signed Anonymous Identity**: First-time node registrations receive **2.0 SYND starter credits** to test distributed execution immediately. When routing tasks or Swarm branches across live worker nodes in Sharing Mode, the coordinator measures server-side execution duration and transfers **SYND Credits** directly from requester to the executing worker via **`Credits = Executing Worker Tier Factor (TF) × seconds`** (`0.05` Tier S, `0.03` Tier A, `0.01` Tier B, `0.005` Tier C SYND/s; minimum `0.0001 SYND` per remote task). Each node generates a local anonymous **ECDSA P-256** keypair (`X-Synd-Token` session authentication) to prevent node spoofing without any personal data. Local execution always consumes **0 SYND Credits**.
 3. **Interactive Code Viewer**: Automatic fenced code block extraction with syntax highlighting (`highlight.js`), line numbers, live edit mode, one-click copy, and native OS Save File dialog (`tauri-plugin-dialog`).
 4. **Bilingual Interface (IT / EN) & Splash Screen**: Instant Italian/English language switcher in the top bar and settings modal, plus a centered 5-second startup splash screen with the Zero Personal Data pledge.
 5. **Live SYND Compute Power**: Real-time aggregation across all live online nodes combining a **real multithreaded Rust FP32 CPU mini-benchmark** (`GFLOPS`) with **GPU-class calibration** (distinguishing integrated GPUs, Apple Silicon unified memory, and dedicated NVIDIA/AMD cards) to show total **CPU Cores**, **Live RAM (GB)**, **GPU VRAM (GB)**, and calibrated **TFLOPS**.
 6. **Automatic Hardware Tiering (S / A / B / C) & Node Profile**: Native Rust detection of CPU, RAM, and GPU VRAM to classify your node on the network, with your hardware summary and node profile available under **Settings → Profile**.
-7. **Sharing Mode & Tiered "Time-for-Compute" SYND Credits**: Toggle resource sharing when your machine is idle; the client sends a heartbeat every 5 seconds to the coordination server, earning **0.20 (Tier S) / 0.15 (Tier A) / 0.10 (Tier B) / 0.05 (Tier C) SYND Credits per minute** persisted in SQLite.
+7. **Sharing Mode & Tiered "Time-for-Compute" SYND Credits**: Toggle resource sharing when your machine is idle; the client sends a heartbeat every 5 seconds to the coordination server, earning **3.00 (Tier S) / 1.80 (Tier A) / 0.60 (Tier B) / 0.30 (Tier C) SYND Credits per minute** (`60 × TF`) persisted in SQLite.
 8. **Live-Only Leaderboard**: Real-time anonymous online node rankings synchronized over WebSocket and HTTP.
+9. **Autonomous Filesystem Agent Mode**: Switch from Vibe Coding to a full 3-panel IDE Agent with recursive Project Explorer, offline Monaco Editor + red/green Diff Viewer, integrated sandboxed Mini-Terminal, automatic Git checkpoints/rollback, slash commands (`/read`, `/run`, `/undo`, `/commit`, `/context`), and P2P Tier S offloading.
+
+---
+
+## Agent Mode (Autonomous Filesystem Coding Agent)
+
+Toggle **Agent Mode** in the top bar to work directly on any local project repository in full safety:
+
+### 3-Panel Agent Workspace
+- **Left Panel — Project Explorer**: Opens any folder (`pick_project_folder` / `open_project_folder`), scans files recursively (excluding `node_modules`, `.git`, `target`, `dist`, `__pycache__`, `.venv`), and highlights AI-touched files in amber (**Pending Approval**) or green (**Accepted**).
+- **Center Panel — Monaco Editor & GitHub-Style Diff Viewer**: Renders code offline via `monaco-editor` with full syntax highlighting. AI modifications open inside `<DiffEditor />` (red removed / green added) with **`[Accept Change]`**, **`[Reject Change]`**, **`[Edit Manually]`**, **`[Create File]`**, **`[Accept All Changes]`**, and **`[Rollback Checkpoint]`**.
+- **Right Panel — Multi-Step Agent Chat & Integrated Mini-Terminal**:
+  - **2-Phase Confirm Workflow (Semi-Auto vs Full Auto)**: In **Semi-Auto** (default), the AI builds an action plan listing files and terminal commands and waits for **`[Proceed]`** before touching disk. Advanced users can switch to **Full Auto** (with warning banner).
+  - **Slash Commands**: `/read <path>`, `/run <cmd>`, `/undo`, `/commit "msg"`, `/context`.
+  - **Automatic Error Auto-Fix & P2P Tier S Escalation**: If a planned test command returns non-zero exit code, stderr is fed back to the AI for automatic diagnosis and repair; large projects (`> 4,000` lines or `> 35` files) automatically escalate E2E-encrypted planning/edits to live Tier S network peers.
+
+### Rust Backend Commands & Security Sandbox ([`src-tauri/src/agent.rs`](./src-tauri/src/agent.rs))
+- **Filesystem**: `open_project_folder`, `get_project_tree`, `read_file`, `write_file`, `delete_file`, `create_directory`, strictly confined to the opened `project_root` (blocking `..` traversal, external symlinks, and direct `.git` writes).
+- **Git Checkpointing**: `init_git_if_needed`, `create_checkpoint` (`"Syndicate AI checkpoint before changes"`), `get_diff_since_checkpoint`, `rollback_to_checkpoint`, and `accept_changes`.
+- **Command Whitelist Terminal**: `run_terminal_command` and `get_command_output` spawn binaries directly (no shell invocation), blocking chaining/redirection (`;`, `&&`, `||`, `|`, `>`, `<`, `` ` ``, `$(...)`) and destructive commands (`rm`, `rmdir`, `format`, `mkfs`, `sudo`, `curl`, `wget`, `bash`, `powershell`, etc.) while permitting dev tools (`npm`, `npx`, `node`, `cargo`, `rustc`, `python`, `pytest`, `git status/diff/log/add/commit`, `go`, `tsc`).
+- **Persistent Context**: `build_project_context` aggregates tree layout, key manifest/entry files, up to 500 tail lines of project `.log` files, and the last 5 git commits.
 
 ---
 
@@ -134,7 +186,62 @@ On startup (and inside **Settings → General**), the Rust backend (`recommend_e
 
 ---
 
-## Detailed Installation by Operating System
+---
+
+## Releases & Versioning
+
+Latest official release: **[Syndicate AI Releases](https://github.com/willmartAQE/SyndicateAI/releases/latest)** (current version **`v0.1.15`**).
+
+### Download Prebuilt Installers
+
+Every tagged release (`v*`) triggers [`.github/workflows/release.yml`](./.github/workflows/release.yml) to compile native installers in parallel across Windows, macOS, and Linux — **no Node.js, Rust, or Git installation required**:
+
+| Operating System | Architecture | Published Artifacts |
+| :--- | :--- | :--- |
+| **Windows** | `x64` | `Syndicate.AI_<ver>_x64-setup.exe` (NSIS), `Syndicate.AI_<ver>_x64_en-US.msi` (WiX) |
+| **macOS** | Apple Silicon (`aarch64`) | `Syndicate.AI_<ver>_aarch64.dmg`, `Syndicate.AI_<ver>_aarch64.pkg` |
+| **macOS** | Intel (`x64`) | `Syndicate.AI_<ver>_x64.dmg`, `Syndicate.AI_<ver>_x64.pkg` |
+| **Linux (Fedora / RHEL)** | `x86_64` | `Syndicate.AI-<ver>-1.x86_64.rpm` |
+| **Linux (Ubuntu / Debian)** | `amd64` | `Syndicate.AI_<ver>_amd64.deb` |
+| **Linux (Universal)** | `amd64` | `Syndicate.AI_<ver>_amd64.AppImage` |
+
+### In-App Updates & Publishing New Releases
+
+- **Standalone Packaged Apps (`.dmg`, `_x64-setup.exe`, `.AppImage`)**: On startup and every 15 minutes, the desktop app queries the GitHub Releases API (`latest`). Clicking the top-bar update button downloads the matching installer directly to `~/.synd-ai/updates/`, swaps/upgrades the installed app bundle in-place (macOS DMG `ditto`, Windows NSIS `/S`, or Linux AppImage swap), and relaunches automatically (`.deb`/`.rpm` system packages open GitHub Releases in the browser).
+- **Developer Git Installs**: Cloned repositories automatically compare local `HEAD` with `origin/main` and support 1-click `git pull` + local `--build` via the top-bar update button (with a cross-platform 4 GB Node build heap in `scripts/run-build.mjs`).
+- **Releasing a New Version (Maintainers)**:
+  ```bash
+  # 1. Synchronize version & releaseDate across package.json, Cargo.toml, tauri.conf.json, README.md, and docs/
+  npm run bump -- patch   # or minor / major
+
+  # 2. Commit, push main, and push the v* tag to trigger automated multi-OS builds
+  git push origin main
+  git tag vX.Y.Z && git push origin vX.Y.Z
+  ```
+
+---
+
+## Native Installers (.exe / .msi / .dmg / .pkg / .rpm / .deb / .AppImage)
+
+Prebuilt native installers are automatically generated and published on **[GitHub Releases](https://github.com/willmartAQE/SyndicateAI/releases/latest)** via [`.github/workflows/release.yml`](./.github/workflows/release.yml) whenever a `v*` tag is pushed (zero Node.js, Rust, or Git setup required for end users):
+
+| Operating System | Generated Installer Formats |
+| :--- | :--- |
+| **Windows (x64)** | `.exe` (NSIS Setup), `.msi` (WiX) |
+| **macOS (Apple Silicon & Intel)** | `.dmg`, `.pkg` |
+| **Linux (Fedora, Ubuntu, Universal)** | `.rpm`, `.deb`, `.AppImage` |
+
+To build native installers locally for your current machine:
+
+```bash
+npm run package
+```
+
+> **Note on unsigned installers**: Until Apple Developer / Windows Authenticode certificates are attached, macOS Gatekeeper or Windows SmartScreen may ask you to confirm launching on the first run (*Right-click → Open* on macOS; *More info → Run anyway* on Windows).
+
+---
+
+## Detailed Installation by Operating System (Build from Source)
 
 Follow the section for your operating system to install all system requirements, runtime dependencies, and **Syndicate AI** from scratch.
 
@@ -502,15 +609,15 @@ The coordination server ([server/index.js](./server/index.js)) classifies each r
 
 | Tier | Hardware Requirements | Time-for-Compute Rate | Task Tier Factor (`TF`) |
 | :--- | :--- | :--- | :--- |
-| **Tier S** | RAM `>= 64 GB` **OR** GPU VRAM `>= 24 GB` | **`0.20 SYND / min`** (`12.0 SYND/h`) | **`0.20 SYND / s`** |
-| **Tier A** | RAM `>= 32 GB` **OR** GPU VRAM `>= 12 GB` | **`0.15 SYND / min`** (`9.0 SYND/h`) | **`0.15 SYND / s`** |
-| **Tier B** | RAM `>= 16 GB` | **`0.10 SYND / min`** (`6.0 SYND/h`) | **`0.10 SYND / s`** |
-| **Tier C** | Everything else | **`0.05 SYND / min`** (`3.0 SYND/h`) | **`0.05 SYND / s`** |
+| **Tier S** | RAM `>= 64 GB` **OR** GPU VRAM `>= 24 GB` | **`3.00 SYND / min`** (`180.0 SYND/h`) | **`0.05 SYND / s`** |
+| **Tier A** | RAM `>= 32 GB` **OR** GPU VRAM `>= 12 GB` | **`1.80 SYND / min`** (`108.0 SYND/h`) | **`0.03 SYND / s`** |
+| **Tier B** | RAM `>= 16 GB` | **`0.60 SYND / min`** (`36.0 SYND/h`) | **`0.01 SYND / s`** |
+| **Tier C** | Everything else | **`0.30 SYND / min`** (`18.0 SYND/h`) | **`0.005 SYND / s`** |
 
 ### Credit & Settlement Rules
 - **Starter Welcome Bonus**: Every machine registering for the first time receives **2.0 SYND Credits** immediately to test remote and Swarm tasks.
-- **Time-for-Compute (Sharing Mode)**: While **Sharing Mode** is active, the Rust backend sends a `POST /heartbeat` request every **5 seconds**. The server credits **SYND Credits per minute based on your hardware Tier** (`0.20` Tier S, `0.15` Tier A, `0.10` Tier B, `0.05` Tier C — computed as `elapsedSeconds / 60 * tierRate`, capped at `15s` per tick) and persists balances in `server/db.sqlite`.
-- **Direct P2P Task Settlement (`TF × seconds`)**: Remote tasks settle directly from requester to the executing worker using the **executing worker's Tier Factor** (`Cost = Executing Worker TF × seconds`, minimum **0.0001 SYND**). For example, a 10-second task executed by a **Tier S** worker (`TF = 0.20`) transfers **2.00 SYND** directly to the Tier S node owner (compared to `0.50 SYND` on a **Tier C** worker with `TF = 0.05`), recorded in `task_settlements`.
+- **Time-for-Compute (Sharing Mode)**: While **Sharing Mode** is active, the Rust backend sends a `POST /heartbeat` request every **5 seconds**. The server credits **SYND Credits per minute based on your hardware Tier** (`3.00` Tier S, `1.80` Tier A, `0.60` Tier B, `0.30` Tier C — exact `60 × TF`, computed as `elapsedSeconds / 60 * tierRate`, capped at `15s` per tick) and persists balances in `server/db.sqlite`.
+- **Direct P2P Task Settlement (`TF × seconds`)**: Remote tasks settle directly from requester to the executing worker using the **executing worker's Tier Factor** (`Credits = Executing Worker TF × seconds`, minimum **0.0001 SYND**). For example, a 39.3-second task on a **Tier B** worker (`TF = 0.01`) transfers **0.39 SYND** directly to the Tier B node owner, while a 10-second task on **Tier S** (`TF = 0.05`) transfers **0.50 SYND**, recorded in `task_settlements`.
 - **Local Execution**: Running prompts locally via your own Ollama instance always costs **0 SYND Credits**.
 
 ---
@@ -528,7 +635,12 @@ SyndicateAI/
 ├── public/
 │   └── logo.png                           # Web-optimized logo for Splash Screen & UI
 ├── scripts/
-│   └── install-desktop-shortcut.mjs       # Cross-platform Desktop/App Menu launcher installer
+│   ├── bump-version.mjs               # Synchronizes version across packages, README.md & GitHub Pages
+│   ├── run-build.mjs                  # Cross-platform heap-safe (4 GB) TypeScript + Vite bundler
+│   ├── install-desktop-shortcut.mjs   # Cross-platform Desktop/App Menu launcher installer
+│   └── build-installers.mjs           # Native .exe/.msi/.dmg/.pkg/.deb/.rpm/.AppImage packager
+├── .github/workflows/
+│   └── release.yml                        # Automated multi-OS GitHub Releases installer pipeline
 ├── src/                                   # React + TypeScript + Zustand frontend
 │   ├── App.tsx                            # 3-column layout, navbar, IT/EN toggle, Ollama banner
 │   ├── main.tsx                           # React entrypoint
@@ -540,10 +652,19 @@ SyndicateAI/
 │   │   └── syndNetworkClient.ts           # WebSocket client for task routing, Swarm & E2E streaming
 │   ├── utils/
 │   │   ├── codeExtractor.ts               # Markdown code block parser & local Tier calculator
+│   │   ├── modelAvailability.ts           # Live per-model node availability counter
+│   │   ├── monacoSetup.ts                 # Offline Monaco Web Workers setup for Tauri WebView
+│   │   ├── agentPrompt.ts                 # Agent Mode System Prompt & plan/execution prompt builders
+│   │   ├── agentActions.ts                # Deterministic tool-call & plan parser + language inference
 │   │   ├── nodeIdentity.ts                # Local ECDSA P-256 identity & request signing
 │   │   ├── e2eCrypto.ts                   # ECDH P-256 + HKDF-SHA256 + AES-256-GCM payload encryption
 │   │   └── taskAssemblyLine.ts            # SHA-256 task hashing, Foreman blueprint & local reassembly
 │   └── components/
+│       ├── agent/                         # 3-panel Autonomous Filesystem Agent Mode UI
+│       │   ├── AgentWorkspace.tsx
+│       │   ├── AgentFileExplorer.tsx
+│       │   ├── AgentEditorDiffPane.tsx
+│       │   └── AgentChatTerminalPane.tsx
 │       ├── SplashScreen.tsx               # 5-second centered logo splash screen & Zero Personal Data pledge
 │       ├── EngineRecommendationCard.tsx   # Tech-Noir hardware-matched engine advisor & streaming installer
 │       ├── ChatInterface.tsx              # Left sidebar: prompts, Deep Loop, routing & Swarm controls
@@ -555,7 +676,9 @@ SyndicateAI/
 │   ├── tauri.conf.json
 │   ├── capabilities/default.json
 │   ├── icons/                             # Generated app icons (.icns, .ico, .png) from logo.png
-│   └── src/main.rs                        # Streaming Ollama, worker jobs, CPU benchmark, GPU detection, heartbeat
+│   └── src/
+│       ├── main.rs                        # Streaming Ollama, worker jobs, CPU benchmark, updater & state
+│       └── agent.rs                       # Sandboxed FS, Git checkpoints, command whitelist & context builder
 └── server/                                # Node.js coordination server
     ├── package.json
     ├── index.js                           # Express API (/health, /register, /heartbeat, /leaderboard,

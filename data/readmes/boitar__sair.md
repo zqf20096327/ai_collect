@@ -249,17 +249,19 @@ $persistentStore 覆写 > 客户端模块 / 插件参数 > 脚本默认值
 | :--- | :--- | :--- |
 | `SAIR_ENDPOINT` | `endpoint` | `https://api.deepseek.com/v1/chat/completions` |
 | `SAIR_API_KEY` | `api_key` | `sk-...` |
-| `SAIR_MODEL` | `model` | `deepseek-chat` |
+| `SAIR_MODEL` | `model` | `deepseek-flash` |
 | `SAIR_NOTIFY` | `notify` | `error` / `all` / `none` |
 | `SAIR_FALLBACK` | `fallback` | `true` / `false` |
+| `SAIR_REASONING_EFFORT` | `reasoning_effort` | `none` / `low` / `medium` / `high` / `max` / `omit` |
+| `SAIR_MAX_TOKENS` | `max_tokens` | `400`（开启思考模式建议 `1024`~`2048`） |
 
-### 当前固定的上游请求参数
+### 默认上游请求参数
 
-以下参数目前由 [`scripts/sair_adapter.js`](scripts/sair_adapter.js) 固定写入上游请求，不属于模块参数：
+以下参数默认由 [`scripts/sair_adapter.js`](scripts/sair_adapter.js) 写入上游请求，其中 `reasoning_effort` 与 `max_tokens` 可通过 Web 控制台或持久化 Key 覆盖：
 
-| 参数 | 当前值 |
+| 参数 | 默认值 |
 | :--- | :--- |
-| `reasoning_effort` | `low` |
+| `reasoning_effort` | `low`（设为 `omit` 时不发送） |
 | `max_tokens` | `400` |
 | `temperature` | `0.7` |
 
@@ -283,7 +285,7 @@ endpoint=https://generativelanguage.googleapis.com/v1beta/openai/chat/completion
 **DeepSeek 官方**
 
 ```ini
-endpoint=https://api.deepseek.com/v1/chat/completions&api_key=sk-xxxx&model=deepseek-chat&notify=error&fallback=true
+endpoint=https://api.deepseek.com/v1/chat/completions&api_key=sk-xxxx&model=deepseek-flash&notify=error&fallback=true
 ```
 
 **OpenRouter 聚合网关**

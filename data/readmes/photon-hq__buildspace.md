@@ -57,6 +57,7 @@ BuildSpace gives you three layers of CI/CD automation:
   - [publish-npm](#publish-npm)
   - [publish-github-package](#publish-github-package)
   - [comment-on-pr](#comment-on-pr)
+  - [report-failure](#report-failure)
   - [update-docs](#update-docs)
   - [update-skills](#update-skills-1)
 - [Architecture](#architecture)
@@ -1987,4 +1988,4 @@ Use optional `commit-user-name` and `commit-user-email` inputs to change the Git
 | `changed-packages` | string | Yes | — | JSON array from `detect-changed-packages` output |
 | `commit-user-name` | string | No | `photon-release[bot]` | Git user name for release commits |
 | `commit-user-email` | string | No | `photon-release[bot]@users.noreply.github.com` | Git user email for release commits |
-| `service-name` | string | Yes | — | Service nam
+| `service-

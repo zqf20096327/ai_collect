@@ -131,6 +131,9 @@ clm -m groq/llama-3.3-70b-versatile
 # Headless oneshot -- same spec form
 clm -m anthropic/claude-sonnet-5 -o "what time is it?"
 
+# A long prompt from stdin
+{ echo "review this diff:"; git diff; } | clm -m anthropic/claude-sonnet-5 -o -
+
 # No config.lua at all -- point straight at an endpoint (e.g. a local
 # llama.cpp server). No wire dialect to resolve without a config, so
 # this always speaks OpenAI-compatible (/chat/completions).
@@ -150,11 +153,11 @@ CLI reference. Options:
 
 | Flag | Description |
 |------|-------------|
-| `-m, --model PROVIDER/MODEL-ID` | A `config.lua` `providers[PROVIDER].models[MODEL-ID]` entry, or a literal model id (no `/`) on whatever connection is otherwise active |
+| `-m, --model PROVIDER/MODEL-ID` | A `config.lua` `providers[PROVIDER].models[MODEL-ID]` entry, or a literal model id (no `/`) sent to `-u`; with a `config.lua`, an unknown provider or a bare id without `-u` is an error |
 | `--provider NAME` | Override which `config.lua` `providers[]` entry supplies the connection, without changing the requested model |
 | `-u, --url BASE` | Base API endpoint (default `http://127.0.0.1:8081/v1`); the request path appended depends on the wire dialect (`/messages` for Anthropic, `/chat/completions` otherwise) |
 | `-a, --agent NAME` | Load an agent profile from `~/.config/clm/agents/<name>.lua` |
-| `-o, --oneshot PROMPT` | Run one prompt headless and exit |
+| `-o, --oneshot PROMPT` | Run one prompt headless and exit; `-` reads the prompt from stdin. Only the answer goes to stdout; reasoning, tool calls and token counts go to stderr |
 | `-f, --forever PROMPT` | TUI mode: submit `PROMPT`, then auto-resubmit it whenever a turn completes with nothing queued |
 | `-p, --plugins DIR` | Plugin directory (default `$XDG_CONFIG_HOME/clm/plugins`) |
 | `-H, --headless` | Force the plain stdio REPL |
@@ -349,42 +352,39 @@ musl has no `<sys/queue.h>`; `compat/sys/queue.h` (vendored from glibc,
 BSD-3-Clause) is picked up automatically as a fallback via `-idirafter`
 only when the system doesn't provide one.
 
-### aarch64, without a cross-toolchain
+### With zig, without a cross-toolchain
 
-`cross/aarch64-linux-musl-zig` builds a static-PIE aarch64 binary using
-`zig cc` as the cross compiler. zig ships musl's sources and headers, so
-this needs no aarch64 sysroot and no crossdev target — only `zig` on
-`PATH`. Every third-party dependency comes from the wraps in
-`subprojects/` — except ncursesw, which needs one build of its own:
+`cross/x86_64-linux-musl-zig` and `cross/aarch64-linux-musl-zig` build a
+static-PIE binary with `zig cc` as the compiler. zig ships musl's sources
+and headers, so this needs no sysroot and no crossdev target, only `zig`
+on `PATH`. Every third-party dependency comes from the wraps in
+`subprojects/`, ncursesw included:
 
 ```sh
-cross/build-ncurses.sh ncurses-6.5.tar.gz   # once, into the sysroot
 meson setup build-a64 --cross-file cross/aarch64-linux-musl-zig \
   -Dstatic=true -Dtests=false --default-library=static --prefer-static \
-  --force-fallback-for=curl,libuv,cjson,md4c,openssl
+  --force-fallback-for=curl,libuv,cjson,md4c,openssl,lua,ncursesw
 meson compile -C build-a64 src/clm
 ```
 
-Two things the cross file works around:
+Notes:
 
-- ncursesw has no WrapDB wrap, so the TUI's one hard dependency comes
-  from a sysroot instead. `cross/build-ncurses.sh` builds it with the
-  same `zig cc` target and installs the static library and its `.pc`
-  file under `$HOME/aarch64-musl-sysroot`, which is what the cross
-  file's `sys_root` and `pkg_config_libdir` point at. Two of its
-  configure flags matter: `--with-pic`, because the static PIE link
-  rejects ncurses' non-PIC relocations, and `--with-fallbacks`, which
-  compiles a handful of terminal descriptions into the binary. Embedded
-  targets often ship no terminfo database at all, and without a
-  fallback entry the TUI dies at startup with `Error opening terminal`
-  whatever `TERM` says.
+- ncurses has no meson port. The `ncurses` wrap runs its own configure
+  and make through meson's `external_project` module, so the build
+  machine needs `make` and a native C compiler. It compiles a handful of
+  terminal descriptions into the library, so the TUI starts on a target
+  with no terminfo database.
+- The cross files point `pkg_config_libdir` at a directory that does not
+  exist, so no library of the build machine gets into the binary.
 - zig's linker cannot read thin archives, which meson builds for every
   uninstalled static library. `cross/zig-ar` wraps `zig ar` and drops
   the `T` flag.
+- `meson install` also installs the ncurses headers and library from the
+  subproject. Use `meson install --skip-subprojects` to install only clm.
 
-Test the result under `qemu-aarch64`. Build only the `src/clm` target:
-cJSON's own test executables fail the same thin-archive link, and
-nothing needs them.
+Test an aarch64 result under `qemu-aarch64`. Build only the `src/clm`
+target: cJSON's own test executables fail the same thin-archive link,
+and nothing needs them.
 
 ## Sanitizers
 

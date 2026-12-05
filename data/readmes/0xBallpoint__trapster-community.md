@@ -10,17 +10,23 @@
 <p align="center"><a href="https://trapster.cloud/">🌐 Website</a> · <a href="https://docs.trapster.cloud/">📚 Documentation</a> · <a href="https://discord.gg/nNJv8Hj5EE">💬 Discord</a></p>
 <br />
 
-Trapster Community is a low-interaction honeypot designed to be deployed on internal networks or to capture credentials. It is built to monitor and detect suspicious activities, providing a deceptive layer to network security.
-
-Visit the [Trapster website](https://trapster.cloud) to learn more about our commercial version, which includes advanced features like pre-configured hardened OS, automatic deployment, webhook, SIEM integration and much more...
+Trapster Community is a low-interaction honeypot for internal networks. It runs fake
+services that look like real servers: nmap and netexec see a Debian host or a Windows
+domain controller, not a honeypot. Nobody has a reason to connect to it, so every scan,
+connection or login attempt is a strong signal of an intruder or an infected machine.
 
 ## Features
 
-- **Deceptive Security**: Mimics network services to lure and detect potential intruders.
-- **Asynchronous Framework**: Utilizes Python's `asyncio` for efficient, non-blocking operations.
-- **Configuration Management**: Easily configurable through `trapster.conf`.
-- **Expandable Services**: Add and configure as many services as needed with minimal effort.
-- **HTTP Honeypot Engine with AI capabilities**: Clone any website using YAML configuration, and use AI to generate responses to some HTTP requests.
+- **15 protocols**: SSH, RDP, LDAP/LDAPS, MSSQL, MySQL, PostgreSQL, HTTP/HTTPS, FTP, Telnet, VNC, DNS, SNMP and rsync, each answering like the real server it imitates.
+- **Credentials captured**: passwords in cleartext, or hashes ready for hashcat (NetNTLM, PostgreSQL SCRAM, VNC).
+- **HTTP engine with AI**: clone any website with a YAML configuration, and let AI generate the responses to some HTTP requests.
+- **Logs your way**: JSON or ECS events, to the terminal, a file, an HTTP API or Redis.
+- **Quick to deploy**: one JSON file (`trapster.conf`), an interactive setup wizard and a Docker image.
+
+## Trapster commercial version
+
+Visit the [Trapster website](https://trapster.cloud) for the commercial version: a pre-configured
+hardened OS, automatic deployment, a central dashboard, webhooks and SIEM integration.
 
 ## Supported Protocols
 
@@ -67,17 +73,16 @@ You can start from the example **`trapster/data/trapster.conf`**, or run the hel
 bash scripts/trapster-wizard.sh
 ```
 
-From a checkout, with a venv:
+From a checkout: uv installs the locked, hash-checked dependencies into a `.venv` virtualenv, then Trapster runs with that venv's Python:
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+uv sync --locked --no-build --no-install-project
+source .venv/bin/activate
 bash scripts/trapster-wizard.sh
 python main.py -c ./trapster.generated.conf
 ```
 
-Or install the package in editable mode (`pip install -e .`) and run `trapster -c ./trapster.generated.conf`.
+Without uv, `pip install -e .` in a venv also works, but installs the newest versions allowed by `pyproject.toml` instead of the locked ones.
 
 The example configuration listens on well-known ports; binding them usually requires elevated privileges. Run as **root**, or use **`sudo -E`** (keeps your environment, e.g. an activated venv) when starting Trapster with Python.
 
@@ -118,6 +123,16 @@ The original Trapster event structure:
     "username": "admin",
     "password": "admin"
   }
+}
+```
+
+NTLM logins (RDP, LDAP, MSSQL) carry the user and its domain separately, and the
+password is the NetNTLM hash, ready for hashcat (mode 5600 for NetNTLMv2, 5500 for NetNTLMv1):
+```json
+"extra": {
+  "username": "alice",
+  "domain": "CORP",
+  "password": "alice::CORP:1122334455667788:0d5b...:0101..."
 }
 ```
 
@@ -350,7 +365,7 @@ By default, if you set `AI_MEMORY_ENABLE=true`, then the database will be in `tr
 
 You can also use `OPENAI_API_KEY` directly if you want to use the default `o4-mini` model:
 ```bash
-export OPENAI_API_KEY=... && venv/bin/python3 main.py
+export OPENAI_API_KEY=... && .venv/bin/python3 main.py
 ```
 
 ### AI for SSH

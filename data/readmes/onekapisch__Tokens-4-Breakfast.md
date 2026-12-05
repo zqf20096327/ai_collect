@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/hero.png" alt="Tokens 4 Breakfast: every AI tool's spend, tokens and limits, live in your Mac menu bar. The popover shows $1,284 of API-equivalent value, a Claude session at 78% marked burning fast, and Codex on the Pro plan." width="100%">
+<img src="docs/readme/hero.png" alt="Tokens 4 Breakfast: every AI tool's spend, tokens and limits, live in your Mac menu bar. The popover shows €21,033 of API-equivalent value, a Claude session at 78% running 21% over pace, and Codex on the Pro plan." width="100%">
 
 <br>
 <br>
@@ -13,7 +13,7 @@ Claude Code · Claude · Codex · Cursor · GitHub Copilot · OpenAI · Anthropi
 [![Download for macOS](https://img.shields.io/badge/Download%20for%20macOS-free-F59E0B?style=for-the-badge&logo=apple&logoColor=white)](https://www.tokens4breakfast.app/download?source=github_readme)
 [![Website](https://img.shields.io/badge/tokens4breakfast.app-website-2B2520?style=for-the-badge)](https://www.tokens4breakfast.app)
 
-![Version](https://img.shields.io/badge/version-2.2-F59E0B)
+![Version](https://img.shields.io/badge/version-2.2.1-F59E0B)
 ![macOS 14.6+](https://img.shields.io/badge/macOS-14.6%2B-000000?logo=apple&logoColor=white)
 ![Apple Silicon & Intel](https://img.shields.io/badge/Apple%20Silicon%20%26%20Intel-%E2%9C%93-555)
 ![English & Deutsch](https://img.shields.io/badge/English%20%26%20Deutsch-%E2%9C%93-555)
@@ -42,13 +42,13 @@ Tokens 4 Breakfast keeps both numbers in your menu bar while you work: what your
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/readme/popover-limits.png" alt="The Limits tab: Claude session at 16% on pace, weekly 52% with room to spare, Fable 31%, a forecast line, Codex weekly 12% with 1,250 credits, and Grok weekly 55% on pace" width="100%">
+      <img src="docs/readme/popover-limits.png" alt="The Limits tab: Claude session at 23%, 51% under pace, weekly across all models at 40%, an on-track forecast, and Codex weekly at 22% on pace" width="100%">
       <p align="center"><b>Limits.</b> Every window with its reset time, a pace marker and a forecast.</p>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/readme/popover-insights.png" alt="The Insights tab: 412M tokens in the last 7 days, 3.1B all time, and $1,284 of API-equivalent value over 30 days" width="100%">
+      <img src="docs/readme/popover-insights.png" alt="The Insights tab: 144.02M Claude tokens this week, 43.88B all time, and €1,949 of API-equivalent value over 30 days" width="100%">
       <p align="center"><b>Insights.</b> Tokens and their API-equivalent value at a glance.</p>
-      <img src="docs/readme/popover-plans.png" alt="The Plans tab: subscriptions return 8.6 times their price in API value this month, with Claude Max, ChatGPT Plus and SuperGrok listed" width="100%">
+      <img src="docs/readme/popover-plans.png" alt="The Plans tab: subscriptions return 8.1 times their price in API value this month, with Claude Max, ChatGPT Pro and Grok SuperGrok listed" width="100%">
       <p align="center"><b>Plans.</b> Whether your subscriptions pay for themselves.</p>
     </td>
   </tr>
@@ -86,7 +86,7 @@ Claude Code and Codex permission prompts drop from the notch, so you can answer 
 ## Usage Intelligence <sup>Pro</sup>
 
 <p align="center">
-  <img src="docs/readme/window-intelligence.png" alt="The Usage Intelligence window: 412M tokens, $298 of API-equivalent value, 31 sessions and 1 limit at risk this week, where work went by project, and the model mix led by Opus 5.5 and GPT-6.1" width="100%">
+  <img src="docs/readme/window-intelligence.png" alt="The Usage Intelligence window: 144.02M tokens and €1,949 of API-equivalent value, every limit healthy, where work went by project, and the model mix led by Opus 5.5 and GPT-6.1" width="100%">
 </p>
 
 A full dashboard for heavy users: **Limit Runway** (when you will hit each cap at your current pace), **Efficiency** (where a cheaper model would do the job) and **Plan Value** (whether your plans pay for themselves), plus breakdowns by provider, model, project and session.
@@ -213,6 +213,7 @@ Homebrew 7 and later only load casks from taps you have trusted, so `brew tap` a
 
 | Version | Highlights |
 |---|---|
+| **2.2.1** · 5 Dec 2026 | Bugs 4 Breakfast: a new app icon, Settings › License lists what Free and Pro include, and clearer wording in English and German |
 | **2.2** · 2 Dec 2026 | Notch Approvals (Pro): answer Claude Code and Codex permission prompts from the notch with Return or Esc, a risk dot for risky commands, and a 25-second fall-back to the normal prompt |
 | **2.1.1** · 21 Nov 2026 | A steadier reset chime: a sound that cannot start no longer affects the app |
 | **2.1** · 16 Nov 2026 | Liquid notch reset animation (Dew, Mercury, Ferro) with its own sounds, desktop widgets, reset history and insights export (Pro) |

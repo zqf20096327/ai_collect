@@ -67,9 +67,14 @@ with its own logins.
 - Vivino ID management: view, edit and test the wine link in the edit modal
 - Reload missing data: re-analyze incomplete wines via AI or Vivino; with a
   Vivino ID set, exactly that wine is loaded and the ID is never overwritten
-- AI sommelier chat with full cellar CRUD: ask about your cellar, upload label
-  photos, add, edit and delete wines from the conversation, with persistent
-  chat history
+- AI sommelier on its own page with full cellar CRUD: chats and the wines in
+  stock in a sidebar, ask about your cellar, upload label photos, add, edit
+  and delete wines from the conversation, with persistent chat history.
+  Every change the AI proposes appears as a card and is only saved once you
+  confirm it
+- Transparent AI context: Settings > Sommelier shows the full text sent to
+  the AI provider and lets you edit the instructions that shape the answers
+  and choose which wine details are included
 - Maturity graph as an AI-generated bell curve (Youth, Maturity, Peak, Decline)
 - Taste profile and food pairings as body/tannin/acidity/sweetness bars with
   matching dishes
@@ -83,8 +88,10 @@ with its own logins.
 - Save filter sets as presets, and make the advanced filter the default one
 - Activity timeline of wines added, consumed, restocked or removed
 - Interactive 3D globe of your wine regions
-- Statistics with donut charts, stock history, total bottles, total liters,
-  value overview and average age
+- Statistics for the bottles in stock: drinking status with an "open first"
+  list, drink window chart, stock history with monthly ins and outs and a
+  supply forecast, types and regions, value overview and wines with missing
+  details
 
 ### Platform
 
@@ -348,6 +355,11 @@ The script refuses on a dirty working tree, runs the test suite, syncs
 prepends release notes generated from the commit subjects since the last dev
 build, then commits and pushes. Afterwards, update **Wine Tracker (Dev)** in
 the Home Assistant add-on store (check for updates first).
+
+Dev builds count up from the current series (`1.11.0-dev.13` is followed by
+`1.11.0-dev.14`). To test an upcoming release under its own number, pass the
+base version once - `bash scripts/deploy-dev.sh 2.0.0` publishes `2.0.0-dev.1`,
+and later runs without an argument continue with `2.0.0-dev.2`.
 
 ## Troubleshooting
 

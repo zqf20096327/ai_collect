@@ -98,6 +98,7 @@ do not collide with your editor — live in **[docs/agents.md](docs/agents.md)**
 | **Cursor, VS Code, JetBrains chat** | Nothing special — click the chat box and dictate. |
 | **claude.ai, ChatGPT, agent web UIs** | Same. The overlay never steals focus, so the composer keeps it. |
 | **Anywhere via a shortcut** | Bind a system shortcut, mouse button or foot pedal to `earheart --toggle` instead of using the built-in hotkey (Earheart must already be running). |
+| **Stream Deck** | The [Earheart plugin](docs/stream-deck.md) puts Record, Pause, Discard and more on keys, and the Record key shows when Earheart is recording. |
 
 A few settings are worth a minute for agent work:
 
@@ -154,6 +155,7 @@ Each row says where to turn it on and where the details are.
 | **Automatic microphone choice** | Settings → Microphone & sound → Microphone ▸ *Choose automatically*, with Bluetooth and virtual-device switches. | [microphone-selection.md](docs/microphone-selection.md) |
 | **Interface language** | Settings → System → Interface language. Independent of the language you dictate in. | [localization.md](docs/localization.md) |
 | **Quieter background audio** | Settings → Microphone & sound → Background audio. | [audio-ducking.md](docs/audio-ducking.md) |
+| **Stream Deck** | Install the Earheart plugin, then drag Record, Pause, Discard and the other actions onto keys. The Record key shows when Earheart is recording; live Models and Usage keys show what's loaded and how much you've dictated. | [stream-deck.md](docs/stream-deck.md) |
 
 ### All features
 
@@ -287,10 +289,10 @@ wizard downloads the speech and cleanup models for you.
 
 ### Updates
 
-Earheart checks GitHub releases for a new version on startup and twice a day
-(toggle under Settings → System → Updates) and shows a notification plus an
-**Update to vX.Y.Z** entry in the tray menu when one is out. It tells you what
-you'd be getting: the prompt on the dictation bar lists the top changes (every
+Earheart checks GitHub releases for a new version once a week, shortly after
+launch when a week has passed since the last check (toggle under Settings →
+System → Updates), and shows a notification plus an **Update to vX.Y.Z** entry
+in the tray menu when one is out. It tells you what you'd be getting: the prompt on the dictation bar lists the top changes (every
 version between yours and the new one — Settings → System → Updates shows the
 full list), and after it updates itself the bar says what changed. The prompt
 appears under a dictation that has just finished, never mid-sentence, or on
@@ -478,11 +480,12 @@ and the distinction between output limits and context are explained in
    transcribes, optionally cleans up, and pastes the result right where you
    were typing. The ✕ key discards the dictation — nothing is typed.
 
-The bar's pause key (or your pause hotkey) holds a take: the timer and the
-waveform freeze, and nothing is captured until you resume.
+The bar's pause key (or your pause hotkey) holds a take: the timer stops,
+the waveform settles to a row of dots, and nothing is captured until you
+resume.
 
 <p align="center">
-  <img src="docs/screenshots/overlay-paused.png" width="500" alt="Earheart overlay paused mid-dictation, with a resume key and a frozen waveform" />
+  <img src="docs/screenshots/overlay-paused.png" width="500" alt="Earheart overlay paused mid-dictation, with a resume key and the waveform at rest" />
 </p>
 
 The overlay never takes focus, so its keys have global hotkeys instead: the
@@ -858,6 +861,11 @@ checksum-verified. Only add models from repos you trust.
   the Linux Secret Service such as GNOME Keyring or KWallet). On Linux without
   a keyring they are saved unencrypted, and Settings says so under each API key
   field — set up a keyring and restart Earheart to encrypt them.
+- For the [Stream Deck plugin](docs/stream-deck.md), Earheart keeps a small
+  `status.json` in the same folder while it runs: whether it is recording,
+  which built-in models are in memory and when they unload, and your usage
+  counts (no counts when usage stats are off). It never holds audio, text or
+  model names, and it is deleted when Earheart quits.
 - A settings file damaged by a crash or a bad hand-edit is kept as
   `settings.json.corrupt-<timestamp>` next to the fresh one, so nothing is
   silently thrown away.
@@ -872,8 +880,8 @@ checksum-verified. Only add models from repos you trust.
     reading that repository's file list from the Hugging Face API.
   - **GitHub Releases** — the update check (`latest*.yml` and
     `release-notes.json`) and, when you accept an update, the installer
-    itself, verified against the feed's SHA-512. Automatic checks run shortly
-    after launch and then periodically; turn them off in Settings → System →
+    itself, verified against the feed's SHA-512. Automatic checks run at most
+    once a week; turn them off in Settings → System →
     Updates (a manual **Check for updates** still works).
   - **Services you configure** — a remote speech-to-text, cleanup or voice
     command endpoint you set up in Settings. It receives audio or text only

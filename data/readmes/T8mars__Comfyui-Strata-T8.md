@@ -6,7 +6,7 @@
 
 **节点与运行包独立发行。** 本仓库不含模型、Python 或推理引擎；[Strata-T8 整合包](https://github.com/T8mars/Strata-T8) 提供 Python、依赖、CUDA/HIP 引擎，VisionReady 另含视觉权重与配置。
 
-节点 **1.3.3** 配套 Strata-T8 **0.2.6-t8.2**（上游 0.2.6），14 个节点 ID 与协议 1 保持兼容，节点和运行包可分别更新。本版修复语音与视觉阶段的配置一致性、迟到取消、旧运行包协商和视频进度清理，并同步语音输入校验。[修复范围](https://github.com/T8mars/Strata-T8/blob/v0.2.6-t8.2/docs/AUDIT-026-POSTRELEASE-T8.md)。此前真实文字、图片、视频和对白融合的测试范围见[运行包验收记录](https://github.com/T8mars/Strata-T8/blob/v0.2.6-t8.1/docs/VALIDATION-UPSTREAM-026-T8.md)，不代表本次重新测试了所有显卡和模型。
+节点 **1.3.5** 推荐搭配 [Strata-T8 0.2.26-t8.2](https://github.com/T8mars/Strata-T8/releases/tag/v0.2.26-t8.2)。保留 14 个节点 ID、协议 1 和独立连接档案。两边可分别升级；模型文件仍需另行安装。
 
 ## 安装
 
@@ -172,3 +172,11 @@ Python 3.10+；此前以运行包 0.1.39-t8.14 完成 ComfyUI 0.38.0 / 前端 1.
 | 在线 AI 应用 | [在线 AI 应用](https://www.runninghub.ai/zh-cn/user-center/1907375370302308353/userPost?inviteCode=rh-v1121) |
 | ComfyUI 整合包 | [ComfyUI 整合包](https://pan.quark.cn/s/264edb7e36bd) |
 | Hugging Face | [Hugging Face](https://huggingface.co/t8star) |
+
+### OpenUncensored Qwen4（本地 Strata 候选）
+
+将 [作者的单体 Q4_K_M GGUF](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF/tree/81a0b3d826fcfb27cdc3a04ee91df94218a451d7) 放到外置模型目录；图片和视频在同目录另放同版 BF16 `mmproj`。这些文件由 **Strata** 的设置页导入，不放进节点目录。 如果使用 [AtomicChat AD-Q4_K_M](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/tree/cad1f6be6a0dfaf5fa1fbdd47b2f7a18dd547681)，它是另一套权重，须配对应的 `mmproj-Qwen4-35B-A3B-BF16.gguf`。连接节点使用 Strata API 的 `/v1/models` 返回的 ID，不使用文件名。
+
+外部模式以服务设置为准。托管模式选择包含现代引擎的运行包和外置模型目录，配置 JSON 设 `"vision": "cpu"`；仅需要实验性原生视频且已安装兼容组件时，再设 `"qwen4_temporal": true`（默认关闭）。切换此项会重新创建该节点拥有的服务，不会停止外部配置的服务。
+
+完整视频分析节点可选 `sampling_strategy=source` 按实际时间戳覆盖所选范围；`native` 仅由已启用兼容时序组件的服务提供，不能替代 `frames`。语音默认关闭；可在服务上设置独立的 Confucius4-R2T2 模型目录，也可传已有时标字幕。感谢 OpenUncensored、Strata 与 Confucius4-R2T2。

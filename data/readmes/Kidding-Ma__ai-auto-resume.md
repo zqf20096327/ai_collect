@@ -1,8 +1,14 @@
 ![AI Auto Resume](docs/banner.svg)
 
-把旧简历、零散笔记、项目代码或岗位 JD 放进任意文件夹，发**一句话**给本地 AI 编程助手，就能生成**排版扎实、经得起面试深挖、文字可复制的 PDF 简历和可编辑 TeX**。默认一页 A4，无 Web 后台、无 API Key、无需预装一堆插件。
+[![GitHub Stars](https://img.shields.io/github/stars/Kidding-Ma/ai-auto-resume?style=social)](https://github.com/Kidding-Ma/ai-auto-resume/stargazers)
+[![主分支持续集成](https://img.shields.io/github/actions/workflow/status/Kidding-Ma/ai-auto-resume/check.yml?branch=main&logo=githubactions&logoColor=white&label=CI)](https://github.com/Kidding-Ma/ai-auto-resume/actions/workflows/check.yml?query=branch%3Amain)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](docs/help.md)
+[![PDF · XeLaTeX](https://img.shields.io/badge/PDF-XeLaTeX-167D78?logo=latex&logoColor=white)](docs/preview.pdf)
+[![代码许可 MIT](https://img.shields.io/badge/code-MIT-566575)](LICENSE)
 
-**[一句话开始](#一句话开始)** · **[看样例 PDF](docs/preview.pdf)** · **[下载样例](https://github.com/Kidding-Ma/ai-auto-resume/raw/refs/heads/main/docs/preview.pdf?download=1)** · **[原始材料](examples/materials.md)** · **[使用帮助](docs/help.md)** · **[English](docs/README.en.md)**
+把旧简历、项目笔记和目标岗位放进一个文件夹。AI 从材料中挑选有据可查的经历，生成一页 A4 简历，交付可复制文字的 PDF 和可继续修改的 TeX 源码包。
+
+**[一句话开始](#一句话开始)** · **[中文样例 PDF](docs/preview.pdf)** · **[英文样例 PDF](docs/preview-en.pdf)** · [对照原始笔记](examples/materials.md) · [验证记录](docs/validation.md) · [English](docs/README.en.md)
 
 ---
 
@@ -14,13 +20,15 @@
 请读取 https://raw.githubusercontent.com/Kidding-Ma/ai-auto-resume/main/AGENTS.md （若无法直连可查 https://github.com/Kidding-Ma/ai-auto-resume ），按其中最新流程用当前文件夹的材料生成排版好的 PDF 简历和可编辑 TeX。
 ```
 
-同样适用于 **OpenCode + DeepSeek**、**DeepSeek Harness**、Claude Code、Antigravity、Cursor 等任何能读写本地文件并执行终端命令的 AI 助手。成品保存在原文件夹的 `output/` 中，投递前请核对联系方式与关键经历。
+Codex、OpenCode + DeepSeek、DeepSeek Harness、Claude Code、Antigravity 和 Cursor 等能读写本地文件并运行命令的助手都可以执行。使用下载或修改过的工具时，把上面的网址换成本地 `AGENTS.md` 的绝对路径。成品在材料文件夹的 `output/` 中。
+
+已经克隆或解压项目，可以先在项目目录运行 `python scripts/resume.py demo`。它编译仓库自带的中文虚构样稿，把 PDF 存到 `output/.demo/`。英文样例取材于同一份笔记，改动 JSON 草稿即可重新排版。[英文草稿](examples/backend.en.json) · [环境与复跑命令](docs/help.md)
 
 ---
 
 ## 5 秒看效果：杂乱笔记 → 一页可投递简历
 
-下面的虚构后端简历由本工作流从一份零散原始笔记（含流水账、乱序获奖、空泛自评与未用过的技术）端到端实跑生成，点击预览图可直接查看或下载 PDF：
+下面的中文后端简历由一份虚构的零散笔记生成。同一份笔记也生成了英文版，英文文档里可以直接看到它的预览。[英文版预览](docs/README.en.md#from-raw-notes-to-a-one-page-english-resume) · [英文 PDF](docs/preview-en.pdf)
 
 [![用虚构材料生成的单页后端简历，点击查看 PDF。](docs/preview.png)](docs/preview.pdf)
 
@@ -36,12 +44,12 @@
 
 ---
 
-## 为什么比“直接让 AI 写简历”更好？
+## 工作流怎样处理你的材料
 
-1. **单命令安全摄取与缓存（`scan`）**：一次扫描自动跳过 `.git`、依赖目录、`output`、密钥文件与外部链接；统一处理 TXT/MD 的 UTF-8/UTF-16/GB18030 编码、Word 多列表格不粘连与内嵌图片提醒、PDF 扫描件预警，并增量缓存提取结果，多轮微调不重复耗 token。
-2. **经典极简版式 + 跨平台字体零折腾**：沿用 Overleaf 中文简历模板（`xiangrongjingujiu`，CC BY 4.0）的克制版式，内置跨平台宋/黑自动回退链（Fandol → Noto CJK → 思源 → macOS `Songti SC` → Windows `SimSun`），不再卡死于 CTAN 归档的 Fandol 字体；原生支持中/英文页眉自动切换（`--lang en`）、可选城市/主页信息及 JPG/PNG 照片，姓名严格相对整页居中。
-3. **硬核自动质检 + 视觉闭环（`build --check`）**：一条命令完成双遍 XeLaTeX 编译、防篡改模板门禁（拦截私缩字号、行距或页边距）、Windows 旧 PDF 文件锁自动降级为 `resume-optimized.pdf`、逐页 A4 与文字可复制校验、**页底孤立标题拦截**、**行尾残行预警**与页面填充率诊断，再渲染整页 PNG 复核。
-4. **重事实、去 AI 味、支持多版本流转**：严格区分团队与个人贡献、本地压测与线上业务、论文投稿与录用状态；信息冲突只集中追问一轮，未确认项写入 `output/review.md` 并交付可审阅版；按某家 JD 定制时可用 `--variant 岗位名` 派生独立版本，不覆盖通用版；需核实代码仓贡献时按需加载内置 `resume-project-miner`。
+1. **读取原件。** `scan` 提取多编码 TXT、Markdown、Word 表格和 PDF 文本，标出附图与疑似扫描页。它按内容复用缓存，跳过密钥、链接和输出目录。
+2. **从事实写成稿。** 个人稿从空白模板开始。助手核对本人分工、指标口径和论文状态，将未确认项记入当前版本的 `review.md`。可直接编辑 TeX，也可写普通 JSON，让 `render` 处理百分号、下划线等特殊字符。
+3. **按岗位或语言派生。** `--variant 后端研发` 单独保存定向稿。切换页眉语言时，已有经历、选用的照片和复核记录会一起带入新稿，供助手据此翻译正文。
+4. **编译并逐页复核。** `build --check` 用 XeLaTeX 双遍编译，核查纵向 A4、姓名居中、照片遮挡、缺字和分页，输出整页 PNG。PDF、源码包与本次编译的输入逐一对应。模板保留原作的版式和署名。[模板来源与许可](THIRD_PARTY_NOTICES.md)
 
 ---
 

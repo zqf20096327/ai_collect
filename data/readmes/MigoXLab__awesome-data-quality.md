@@ -53,6 +53,7 @@ This section covers data quality for traditional structured and unstructured dat
 - [Deequ](https://github.com/awslabs/deequ) - A library built on top of Apache Spark for defining "unit tests for data". (2018)
 - [OpenRefine](https://openrefine.org/) - A powerful tool for working with messy data, cleaning it, and transforming it. (2010)
 - [Free CSV Cleaner](https://tools.gougousongsong.dpdns.org/csv-cleaner/) - Browser-local CSV cleaner (no upload) that trims, deduplicates, normalises dates and money, and flags ambiguous cells such as decimal commas and impossible dates for human review instead of guessing. (2026)
+- [Catalog Capture CSV Review](https://kit.chcbz.net/tools/catalog-capture-product-link-review/) - Browser-local checker for product names, displayed prices, and direct links, with optional comparison against a second capture by exact URL. (2026)
 - [CSV Rescue Kit](https://csv-rescue-kit-20261002.samgelosh.chatgpt.site) - Offline browser HTML CSV cleaner with trimming and exact-row deduplication; free 100-row demo and a $19 one-time paid proprietary full kit. (2026)
 - [Pandas Profiling](https://github.com/pandas-profiling/pandas-profiling) - Generates profile reports from pandas DataFrames. (2016)
 - [csv-peek](https://github.com/CindyLiao1106/csv-peek) - A zero-dependency command line profiler for CSV/TSV files: column types, null rates, unique counts and duplicate rows. (2026)
@@ -64,6 +65,7 @@ This section covers data quality for traditional structured and unstructured dat
 - [Provero](https://github.com/provero-org/provero) - A vendor-neutral, declarative data quality engine. Define checks in YAML and run anywhere. (2026)
 - [DataScreenIQ](https://datascreeniq.com) - A hosted real-time data quality screening API that returns PASS / WARN / BLOCK verdicts at the ingest boundary before data enters pipelines or warehouses. Detects schema drift, null spikes, and type mismatches in milliseconds. (2026)
 - [statguard](https://github.com/Mullassery/statguard) - Rust-native data quality and validation library with a Python API. Declarative contract DSL compiled to a columnar execution plan (Polars + Arrow + Rayon). Schema checks, drift detection (PSI + KS), anomaly detection, Delta Lake/Iceberg/Parquet/Avro/ORC support. 13–25× faster than pandera and Great Expectations. (2025)
+- [HighWater](https://github.com/FrankFu916/highwater) - A dependency-free, self-hosted monitor that watches tables (SQLite/Postgres/MySQL/ClickHouse), HTTP APIs and files for staleness, schema drift, null spikes and volume anomalies. YAML checks, live dashboard, Prometheus metrics, Slack/Discord/webhook alerts. (2026)
 - [csv-quality-gate](https://github.com/hermes-labs-ai/csv-quality-gate) - A standard-library CLI that validates CSV inputs before pipeline ingestion, checking required columns, empty values, and duplicate rates; its outreach profile also supports configured suspicious company-name patterns and pass, warn, or fail results.
 - [Local CSV Formula Risk Checker](https://joysky77.github.io/csv-cleanup-services/csv-formula-risk-checker.html) - A browser-local tool that reports formula-like CSV cells and positions without uploading, executing formulas, or changing the source file.
 - [Bruin](https://github.com/bruin-data/bruin) - A data pipeline framework with column-level and custom SQL quality checks that run as part of each pipeline, across BigQuery, Snowflake, Postgres, Redshift, DuckDB and others. (2023)
@@ -197,6 +199,7 @@ This section covers data quality for tabular data.
 - [DataCheck](https://datacheck.cc) - Checks research data tables (CSV, TSV, XLSX) for reused values, shifted sequences and fixed-multiple patterns, tracing each finding to its source cells. (2026)
 - [Pandas Profiling](https://github.com/pandas-profiling/pandas-profiling) - A tool for generating profile reports from pandas DataFrames. (2016)
 - [DataProfiler](https://github.com/capitalone/DataProfiler) - A Python library for data profiling and data quality validation. (2021)
+- [CSV Row Realigner Browser Edition](https://github.com/zhailong8845-art/csv-row-realigner-web) - A local browser tool that repairs over-wide CSV rows and emits a fail-closed record-count audit. (2026)
 - [Spreadsheet Data Quality Audit - Fictional Sample](https://github.com/ja9740913/spreadsheet-data-quality-audit-sample) - A fixed fictional XLSX input with redacted Excel, Markdown, and JSON audit outputs; sample only, not an audit engine. (2026)
 - [compara](https://github.com/andrey-usa/compara) - A Rust CLI for exhaustive comparison of two tabular files (CSV, TSV, NDJSON, Parquet) on a composite key, reporting row-level and column-level differences. (2026)
 - [Local Row Check](https://github.com/jhrch7/local-row-check) - A Python CLI with no external dependencies for reconciling CSVs, reviewing blank or duplicate keys, and reporting selected value changes, row counts, and file hashes. (2026).
@@ -217,6 +220,9 @@ This section covers data quality for time series data.
 
 - [Darts](https://github.com/unit8co/darts) - A Python library for time series forecasting and anomaly detection. (2020)
 - [tslearn](https://github.com/tslearn-team/tslearn) - A machine learning toolkit dedicated to time series data. (2017)
+- [tagtwins](https://github.com/yunusemrejr/tagtwins) - A command-line tool that finds sensor tags in a historian export that silently read the same sensor: exact, rescaled and delayed copies. (2026)
+- [market-data-sanity-checker](https://github.com/pacocartones/market-data-sanity-checker) - A TypeScript CLI, SDK and GitHub Action that validates, scores and explains anomalies in OHLCV, dividend, split and fundamentals market data. (2026)
+
 
 ## Graph Data
 

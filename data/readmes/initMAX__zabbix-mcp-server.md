@@ -32,9 +32,9 @@
 <p align="center">
   <b>Overview:</b> <a href="#what-is-this">What is this?</a> · <a href="#features">Features</a><br>
   <b>Install:</b> <a href="#quick-start">Quick Start</a> · <a href="#installation">Installation</a> · <a href="#upgrade">Upgrade</a> · <a href="#first-time-admin-portal-access">First-time admin access</a><br>
-  <b>Configure:</b> <a href="#configuration-reference">Reference</a> · <a href="#oauth-21-authorization-server">OAuth 2.1</a> · <a href="#changing-the-configuration-without-a-restart">Reload without restart</a> · <a href="#public-url-and-reverse-proxy-deployments">Public URL</a> · <a href="#tls--https">TLS / HTTPS</a> · <a href="#token-budget">Token Budget</a><br>
+  <b>Configure:</b> <a href="#configuration-reference">Reference</a> · <a href="#oauth-21-authorization-server">OAuth 2.1</a> · <a href="#calls-under-the-callers-own-zabbix-user-optional">Per-user Zabbix token</a> · <a href="#changing-the-configuration-without-a-restart">Reload without restart</a> · <a href="#public-url-and-reverse-proxy-deployments">Public URL</a> · <a href="#tls--https">TLS / HTTPS</a> · <a href="#token-budget">Token Budget</a><br>
   <b>Use:</b> <a href="#client-mcp-wizard-beta">Client Wizard</a> · <a href="#connecting-ai-clients">AI Clients</a> · <a href="#example-prompts">Prompts</a> · <a href="#available-tools">Tools</a> · <a href="#common-parameters-get-methods">Parameters</a> · <a href="#read-it-change-one-thing-write-it-back">Round trip</a> · <a href="#time-zones">Time zones</a> · <a href="#pdf-reports-beta">PDF Reports</a><br>
-  <b>Operate:</b> <a href="#health-check">Health check</a> · <a href="#usage-statistics">Usage statistics</a> · <a href="#installer-cli">Installer CLI</a> · <a href="#update-notifications">Update notifications</a> · <a href="#zabbix-compatibility">Compatibility</a> · <a href="#the-mcp-server-shipped-with-zabbix-80">Zabbix 8.0 MCP server</a> · <a href="#development">Development</a> · <a href="#related-projects">Related Projects</a> · <a href="#license">License</a>
+  <b>Operate:</b> <a href="#health-check">Health check</a> · <a href="#usage-statistics">Usage statistics</a> · <a href="#audit-log">Audit log</a> · <a href="#installer-cli">Installer CLI</a> · <a href="#update-notifications">Update notifications</a> · <a href="#zabbix-compatibility">Compatibility</a> · <a href="#the-mcp-server-shipped-with-zabbix-80">Zabbix 8.0 MCP server</a> · <a href="#development">Development</a> · <a href="#related-projects">Related Projects</a> · <a href="#license">License</a>
 </p>
 
 <br>
@@ -60,6 +60,7 @@ The server runs as a standalone HTTP service. AI clients connect to it over the 
 - **Read-only mode** - Per-server and per-token write protection to prevent accidental changes
 - **Honest tool hints** - Every tool says whether it reads, only adds, overwrites or removes, and whether a repeat is harmless (MCP tool annotations), so a client can ask before the right calls
 - **No silent wrong answers** - A parameter the method or the tool does not have is refused with the place the value belongs, `false` for a Zabbix flag is not sent, and a log read with a limit returns its newest rows
+- **Calls under the caller's own Zabbix user** (optional, off by default) - An MCP client may send its own Zabbix API token, so Zabbix permissions and the Zabbix audit log apply per person instead of to one shared account; the MCP token's limits still apply first (see [Calls under the caller's own Zabbix user](#calls-under-the-callers-own-zabbix-user-optional))
 - **Rate limiting** - Per-client call budget (300/min default) to protect Zabbix from flooding
 - **Configuration without a restart** - A change saved in the portal, or `systemctl reload` after editing `config.toml`, is applied to the running server without dropping a client; the few settings that need a restart are named (see [Changing the configuration without a restart](#changing-the-configuration-without-a-restart))
 - **Health of the Zabbix servers** - A background check of every configured Zabbix server (reachability, credentials, response time, API token expiry), on the Dashboard, on `/health` for a token and on `/health/ready` for a readiness probe (see [Health Check](#health-check))
@@ -122,6 +123,8 @@ It detects Python 3.10+, creates a virtualenv inside the repo, copies `config.ex
 
 - **macOS** - LaunchAgent at `~/Library/LaunchAgents/com.initmax.zabbix-mcp-server.plist` (auto-restart via `KeepAlive`)
 - **Linux** - systemd `--user` unit at `~/.config/systemd/user/zabbix-mcp-server.service` with `loginctl enable-linger` so the service survives logout
+
+Custom report templates, the uploaded logo, uploaded TLS files and the update-check cache are kept next to `config.toml` here (`templates/`, `assets/`, `tls/`, `state/` in the repository root, all ignored by git), because `/etc/zabbix-mcp` cannot be written without root. See [Data directory](INSTALL.md#data-directory) for the rule.
 
 This is intended for local development. For production servers use the regular `sudo ./deploy/install.sh` above.
 
@@ -270,6 +273,47 @@ ZABBIX_OLD_PASSWORD=your-password-here
 
 The `zabbix-utils` library this server uses refuses Zabbix below 6.0 by default; the version check is relaxed automatically **only** for entries marked `legacy_auth`. A token entry on Zabbix 5.4 needs `skip_version_check = true` set by the operator.
 
+#### Calls under the caller's own Zabbix user (optional)
+
+By default every tool call reaches Zabbix with the one `api_token` of the `[zabbix.<name>]` section, so Zabbix sees a single user whoever asked. Since v1.46 a server can instead take the **caller's own Zabbix API token**:
+
+```toml
+[server]
+allow_user_token = true            # step 1: allow it for this installation (default: false)
+
+[zabbix.production]
+url = "https://zabbix.example.com"
+api_token = "${ZABBIX_TOKEN}"      # still needed: health check, version, time zone
+user_token = "allowed"             # step 2: "off" (default) | "allowed" | "required"
+```
+
+It is off twice by default: nothing is passed through until an administrator allows it for the installation (`[server].allow_user_token`, in the portal Settings - TLS & Network Security - "Caller's Zabbix token") and then chooses a mode for a Zabbix server (Zabbix Servers - Edit - "Caller's Zabbix token").
+
+The MCP client sends its Zabbix token next to its MCP token:
+
+```
+Authorization: Bearer <MCP token>
+X-Zabbix-Token: <the user's Zabbix API token>
+```
+
+| `user_token` | A call with `X-Zabbix-Token` | A call without it |
+|---|---|---|
+| `"off"` (default) | shared `api_token`, the header is ignored | shared `api_token` |
+| `"allowed"` | runs in Zabbix as the caller | shared `api_token` |
+| `"required"` | runs in Zabbix as the caller | refused, Zabbix is not asked |
+
+What that gives you: Zabbix permissions (host groups, user roles) apply per person, and the Zabbix audit log names the person, not a service account.
+
+What it does **not** do is widen anything. The MCP token is checked first, exactly as before: its scopes, `read_only`, `allowed_servers`, disabled tools and the rate limit decide whether the call is made at all; `read_only` of the Zabbix server entry still blocks writes. The caller's Zabbix token then decides what Zabbix answers. A caller's token that Zabbix refuses is an error; the shared token is never tried in its place.
+
+- **Several servers.** When more than one server is set to `allowed` or `required`, name the server: `X-Zabbix-Token: production=<token>, staging=<token>`. A token without a name is then refused, so it is never shown to a Zabbix that did not issue it.
+- **Per request.** The token belongs to the request that carried it. It is not stored, not logged and not kept for the session.
+- **`graph_render`.** The picture is fetched with the server's frontend credentials as before (Zabbix 6.0+ takes no API token there); the caller's right to see that graph is asked of Zabbix first, under the caller's token.
+- **HTTP and SSE only.** Over stdio there is no header and no second user: the shared `api_token` is used whatever the mode. Not available together with `legacy_auth` (Zabbix 5.0-5.2 has no API tokens).
+- **Applied without a restart**, both settings.
+- **Use HTTPS.** The header carries a credential, like `Authorization` does.
+- **The switch above the servers.** While `[server].allow_user_token` is `false` (the default), no Zabbix server takes a caller's token and the portal refuses to switch it on for one, saying where it is allowed. A server left on `"allowed"` then behaves as `"off"`; a server left on `"required"` refuses its tool calls rather than serving them under the shared token it was told not to use. Applied without a restart.
+
 #### MCP Authentication (optional)
 
 Protects the MCP server from unauthorized access. When configured, MCP clients must include a bearer token in every request: `Authorization: Bearer <token>`.
@@ -398,7 +442,7 @@ curl -H "Authorization: Bearer $MCP_TOKEN" http://localhost:8080/health/ready
 {
   "status": "ready",
   "health": "degraded",
-  "version": "1.45",
+  "version": "1.46.1",
   "uptime_seconds": 86412,
   "checked_at": "2026-11-30T21:52:55Z",
   "check_interval": 60,
@@ -469,6 +513,20 @@ tail -f /var/log/zabbix-mcp/server.log
 sudo journalctl -u zabbix-mcp-server -f
 ```
 
+### Audit log
+
+`/var/log/zabbix-mcp/audit.log`, one JSON object per line, shown on the **Audit Log** page of the portal (filter by date, action and text, sort, CSV export; the address follows the filters, so a view can be linked). It records:
+
+- **Portal actions**: logins and failed logins, tokens, users, Zabbix servers, settings, report templates, uploads, restarts, configuration reloads.
+- **OAuth events**: logins, consent, revocations.
+- **Reports**: generated, mailed, refused.
+- **MCP tool calls** (since v1.46, action `tool_call`): who called (the MCP token or OAuth client), which tool, which Zabbix server, under whose Zabbix identity (the shared API token or [the caller's own](#calls-under-the-callers-own-zabbix-user-optional)), the outcome with the reason of a failure, the duration and the client address. Since v1.46.1 also the first 8 characters of the MCP session id (enough to tell the calls of one session apart, not the id itself), the scopes of the calling token, the names of the arguments that were passed and, when the answer is a list, how many items it has. **Never an argument value or the answer**; in the reason of a failure every argument value it quoted is replaced by `[argument]`.
+
+`[server].audit_tool_calls` (Settings - MCP Server - "Tool Calls in the Audit Log") chooses which calls: `"writes"` (default) every call of a tool that changes something, `"all"` reads as well (one row per call, so the file grows fast on a busy server), `"off"` none. Applied without a restart. Request counts per token and tool are on the Usage page whatever this is set to.
+
+- **Size**: the file is rotated by the server at 50 MB, two older files are kept (`audit.log.1`, `.2`). The page reads the rotated files too, also the `audit.log.N.gz` files that installers before v1.45 produced with logrotate.
+- **Where**: when `/var/log/zabbix-mcp` cannot be written (the user-mode install, a server started by hand), the file is `audit.log` next to `[server].log_file`. `ZABBIX_MCP_AUDIT_LOG=/path/audit.log` in the environment names it outright. Not written over stdio.
+
 ### Admin Portal
 
 Web-based administration portal for managing MCP tokens, users, report templates, and server settings. Runs on a **separate port** (default: 9090) — the MCP port (8080) serves only the MCP protocol, no admin UI.
@@ -504,7 +562,7 @@ The installer generates an admin password automatically. To reset: `sudo ./deplo
 | Users | Admin / operator / viewer roles; password complexity enforcement (10+ chars, uppercase, digit) |
 | Report Templates | Built-in + custom templates, GrapesJS visual editor with Zabbix blocks, HTML code editor, variable picker, server-side Jinja2 preview |
 | Settings | All config.toml sections editable — MCP Server, TLS & Security, Tool Exposure (allowlist + denylist), PDF Reports & Branding, Admin Portal |
-| Audit Log | All admin actions logged (JSON lines), filterable by date/action/user, CSV export |
+| Audit Log | Portal actions, OAuth events, reports and MCP tool calls (JSON lines), filterable by date/action/user, CSV export; see [Audit log](#audit-log) |
 | Usage | Requests per MCP token and tool: totals, failures, durations, a trend over time, the latest requests, filters by period / token / tool, CSV export |
 | Zabbix server health | Dashboard card fed by the background health check: status per server, kind of failure, response time, last check, last success, when the Zabbix API token expires |
 | Configuration | A saved change is in effect at once, without a restart. The few settings that cannot change in a running process are marked "restart" in Settings and listed with the running and the saved value; the "Restart needed" badge appears only for those and restarts with a progress bar. A file edited by hand is offered with "Apply now" |
@@ -1092,7 +1150,7 @@ The tool returns the PDF as a base64-encoded data URI. Most clients (Claude Desk
 
    <p align="center"><img src=".readme/ai-settings-v123.png" alt="AI Template Generation settings section with provider + key + timeout" width="900"></p>
 
-3. **Hand-written HTML** in `/etc/zabbix-mcp/templates/` registered in `config.toml`:
+3. **Hand-written HTML** in the template directory (`/etc/zabbix-mcp/templates/`) registered in `config.toml`:
 
 ```toml
 [report_templates.my_custom]
@@ -1101,7 +1159,7 @@ description   = "Short description"
 template_file = "/etc/zabbix-mcp/templates/my_custom.html"
 ```
 
-All three paths write to the same `/etc/zabbix-mcp/templates/` directory and are validated against the same `SandboxedEnvironment` before save in v1.23+, so a broken template never reaches disk. See [`docs/REPORTING.md`](docs/REPORTING.md) for the full authoring guide: available Jinja2 context variables per report type, base CSS classes provided by `base.html`, and a worked example.
+All three paths write to the same template directory - `/etc/zabbix-mcp/templates/`, or `templates/` next to `config.toml` where the [data directory](INSTALL.md#data-directory) is not `/etc/zabbix-mcp` - and are validated against the same `SandboxedEnvironment` before save in v1.23+, so a broken template never reaches disk. See [`docs/REPORTING.md`](docs/REPORTING.md) for the full authoring guide: available Jinja2 context variables per report type, base CSS classes provided by `base.html`, and a worked example.
 
 ## Token Budget
 
@@ -1248,27 +1306,4 @@ All available options with detailed descriptions are in [`config.example.toml`](
 <tr><td><code>log_file</code></td><td>Path to log file (parent directory must exist)</td></tr>
 <tr><td><code>auth_token</code></td><td>Bearer token for HTTP/SSE authentication (supports <code>${ENV_VAR}</code>)</td></tr>
 <tr><td><code>rate_limit</code></td><td>Max Zabbix API calls per minute per client, counted per MCP token (or client address) since 1.42.2 (default: <code>300</code>, set to <code>0</code> to disable)</td></tr>
-<tr><td><code>require_auth</code></td><td>Refuse to start over HTTP on an address other than loopback when no client authentication is configured (no token, no <code>auth_token</code>, no OAuth). Default <code>false</code>: only a warning. Also in the admin portal (Settings, TLS and access)</td></tr>
-<tr><td><code>tools</code></td><td>Filter exposed tools by category or prefix - e.g. <code>["monitoring", "alerts"]</code> (default: all 255 tools)</td></tr>
-<tr><td><code>disabled_tools</code></td><td>Denylist counterpart to <code>tools</code> — exclude specific tool groups or prefixes</td></tr>
-<tr><td><code>tls_cert_file</code> / <code>tls_key_file</code></td><td>Enable native HTTPS — paths to TLS certificate and private key (see <a href="#tls--https">TLS / HTTPS</a> below)</td></tr>
-<tr><td><code>cors_origins</code></td><td>List of allowed CORS origins (default: disabled)</td></tr>
-<tr><td><code>allowed_hosts</code></td><td>IP allowlist — IPs and CIDR ranges (e.g. <code>["10.0.0.0/24"]</code>)</td></tr>
-<tr><td><code>trusted_proxies</code></td><td>The reverse proxies in front of the server, e.g. <code>["127.0.0.1"]</code>. Only a peer listed here is believed when it sends <code>X-Forwarded-For</code> / <code>-Proto</code> / <code>-Host</code>; a proxy on the server's own host has to be listed too (default: none, the TCP peer is the client)</td></tr>
-<tr><td><code>allowed_import_dirs</code></td><td>Directories for <code>source_file</code> imports (default: disabled)</td></tr>
-<tr><td><code>compact_output</code></td><td>Return only key fields from get methods (default: <code>true</code>); set to <code>false</code> to always return all fields</td></tr>
-<tr><td><code>validate_get_params</code></td><td>Refuse a get request the method's contract says Zabbix would reject or silently ignore, with the allowed values in the message (default: <code>true</code>); set to <code>false</code> to forward every request as-is. See <a href="#common-parameters-get-methods">Common Parameters</a></td></tr>
-<tr><td><code>schema_constraints</code></td><td>State the same contract in the JSON Schema of <code>tools/list</code>: enums for <code>sortfield</code> / <code>sortorder</code>, <code>output</code> as <code>extend</code> / <code>count</code> or a list of the object's properties, <code>filter</code> / <code>search</code> / <code>extra_params</code> limited to the keys the method takes (default: <code>true</code>); set to <code>false</code> for plain <code>string</code> / <code>object</code> types, for a client that cannot digest <code>propertyNames</code></td></tr>
-<tr><td><code>reject_unknown_arguments</code></td><td>Refuse a tool call that carries an argument the tool does not have, and say where the value belongs (default: <code>true</code>). <code>false</code> drops such an argument and runs the rest of the call, as before v1.42 (a misspelt filter then returns every row); only for a client that adds keys of its own to every call</td></tr>
-<tr><td><code>register_write_tools</code></td><td>Register the write tools at all (default: <code>true</code>). <code>false</code> leaves every <code>*_create</code> / <code>*_update</code> / <code>*_delete</code> / mass tool, <code>action_prepare</code> / <code>action_confirm</code> and <code>zabbix_raw_api_call</code> out of the catalog, the set a read-only token never sees. Independent of this switch, a caller whose reachable servers are all <code>read_only</code> does not get the write tools listed (see <a href="#token-budget">Token Budget</a>)</td></tr>
-<tr><td><code>strip_write_params</code></td><td>Drop, before a create / update tool call, the keys the get tool returns but Zabbix refuses on write (read-only properties, nested row identifiers, <code>selectXxx</code> sub-objects), as measured per release (default: <code>true</code>); set to <code>false</code> to send the measured keys as they are. The hand-written rules described in the section below (an action's operation IDs and escalation fields, a script's or a maintenance period's fields by type, a host's select echoes, a filter's <code>formula</code> / <code>formulaid</code>) apply either way. See <a href="#read-it-change-one-thing-write-it-back">Read it, change one thing, write it back</a></td></tr>
-<tr><td><code>response_max_chars</code></td><td>Maximum characters per tool response before truncation (default: <code>50000</code>, min: <code>5000</code>). Increase for template export workflows: <code>200000</code> for medium templates, <code>500000</code> for large built-in templates. See <a href="#token-budget">Token Budget</a></td></tr>
-<tr><td><code>health_check_interval</code></td><td>Seconds between two background checks of every configured Zabbix server (default: <code>60</code>, minimum <code>10</code>, <code>0</code> = off: a server is checked when somebody asks). See <a href="#health-check">Health Check</a></td></tr>
-<tr><td><code>health_check_timeout</code></td><td>Seconds one health check may take before the server is reported as unreachable (default: <code>10</code>)</td></tr>
-<tr><td><code>usage_stats</code></td><td>Count requests per MCP token and tool for the Usage page (default: <code>true</code>). See <a href="#usage-statistics">Usage statistics</a></td></tr>
-<tr><td><code>usage_retention_days</code></td><td>Days the hourly request counts are kept (default: <code>30</code>, 1 to 3650)</td></tr>
-<tr><td><code>timezone</code></td><td>Zone for the <code>&lt;field&gt;_local</code> output fields and for date-times sent without a zone - IANA name (<code>Europe/London</code>), <code>UTC</code> or <code>system</code>. Fallback for every Zabbix server; <code>[zabbix.&lt;name&gt;].timezone</code> and <code>[tokens.&lt;id&gt;].timezone</code> override it. Empty (default) = ask Zabbix. See <a href="#time-zones">Time zones</a></td></tr>
-<tr><td rowspan="8"><code>[zabbix.&lt;name&gt;]</code></td><td><code>url</code></td><td>Zabbix frontend URL (must start with <code>http://</code> or <code>https://</code>)</td></tr>
-<tr><td><code>api_token</code></td><td>API token (supports <code>${ENV_VAR}</code>) — required, except on an entry with <code>legacy_auth = true</code></td></tr>
-<tr><td><code>legacy_auth</code></td><td>Explicit switch for password login on <strong>Zabbix 5.0 / 5.2 only</strong> (no API tokens there). Refused against Zabbix 5.4+, refused together with <code>api_token</code>. Unsupported upstream release and a security risk - see <a href="#legacy-auth-zabbix-50-and-52-only">Legacy auth</a>. Default <code>false</code></td></tr>
-<tr><td><code>username</code> / <code>password</code></td><td>Zabbix login credentials, only honoured when <code
+<tr><td><code>require_auth</code></td><td>Refuse to start over HTTP on an address other than loopback when no client authentication is configured (no token, no <code>auth_token</code>, no OAuth).

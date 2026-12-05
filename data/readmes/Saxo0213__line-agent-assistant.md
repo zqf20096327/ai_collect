@@ -26,7 +26,7 @@
 </tr>
 </table>
 
-v1.0.479 moves grants, schedules, sessions, chat settings, task triggers, chat folders and the Primary Admin binding to the Agent role, so they stay when you replace the Agent LINE account. It also adds to-do pinning and fixes the system status when a former Agent account exists. Since v1.0.395 the app updates itself: a new version downloads in the background and installs when the app is idle, then the app reopens. Older versions update once with the app's **Check for updates**. See the [v1.0.477 → v1.0.479 release notes](docs/releases/v1.0.479.md) for the changes, and the [v1.0.477 release notes](docs/releases/v1.0.477.md) for the previous version.
+v1.0.509 lets the Agent send project-folder files on network paths, adds the LINE command `/restart` for the Primary Admin, and writes one audit row for every send item. Since v1.0.395 the app updates itself: a new version downloads in the background and installs when the app is idle, then the app reopens. Older versions update once with the app's **Check for updates**. See the [v1.0.506 → v1.0.509 release notes](docs/releases/v1.0.509.md) for the changes, and the [v1.0.506 release notes](docs/releases/v1.0.506.md) for the previous version.
 
 ## Installation
 

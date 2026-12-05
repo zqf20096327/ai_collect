@@ -145,14 +145,15 @@ WARN tier 사례(PolicyBlind, 2시간 작업 → -56%, 연 $1,099 절감)는 [`e
 
 ---
 
-## 자매 저장소 — harness-diagnostic
+## 자매 저장소 — harness-diagnostic · context-hygiene
 
-`tokensave`과 [`harness-diagnostic`](https://github.com/epoko77-ai/harness-diagnostic)은 같은 작성자가 만든 보완재:
+`tokensave`, [`harness-diagnostic`](https://github.com/epoko77-ai/harness-diagnostic), [`context-hygiene`](https://github.com/epoko77-ai/context-hygiene)는 같은 작성자가 만든 보완 도구 세트입니다:
 
 | 도구 | 답하는 질문 | 산출물 |
 |------|------------|-------|
 | harness-diagnostic | "내 하네스에 구조적으로 무엇이 빠졌나?" | 21갭 × PASS/FAIL, 5층 모델 |
 | tokensave | "내 하네스가 어디서 토큰이 새고, 무엇을 어떻게 고치나?" | 31 sub-patterns × 비용 영향, 모델 결정 트리, 비용 추정기 |
+| [context-hygiene](https://github.com/epoko77-ai/context-hygiene) | "Turn-1 정적 비만(0회 호출 스킬·MCP·플러그인)과 $O(N^2)$ 초장기 세션이 어디서 캐시를 태우나?" | Claude Code · Codex · Antigravity 멀티 에이전트 10초 X-Ray, 안전 아카이브, 비차단 훅, 1커맨드 롤백 |
 
 함께 쓰는 워크플로: harness-diagnostic 먼저 구조적 갭 진단 → tokensave 비용 갭 감사. 4개 룰이 겹친다(HD-003 ↔ R2, HD-010 ↔ R7, HD-011 ↔ R8, HD-020 ↔ R1) — 두 도구 모두 FAIL이면 fix 우선순위 최상위.
 

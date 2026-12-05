@@ -8,7 +8,7 @@
 
 Discover AI chat platforms, model aggregators, local AI applications, open-weight models, APIs, and community resources.
 
-**Maintained by [ethical-tool](https://github.com/ethical-tool)**
+**Maintained by [ethical-security](https://github.com/ethical-security-support)**
 
 [![GitHub](https://img.shields.io/badge/GitHub-ethical--tool-181717?style=for-the-badge&logo=github)](https://github.com/ethical-tool)
 [![AI Directory](https://img.shields.io/badge/AI-Directory-7C3AED?style=for-the-badge)](#-global-ai-directory)
@@ -199,20 +199,20 @@ Ethical-Uncensored-AI/
 
 ## 👨‍💻 Maintainer
 
-**ethical-tool**
+**Ethical Security**
 
-GitHub: https://github.com/ethical-tool
+GitHub: https://github.com/ethical-security-support
 
 ---
 
 <div align="center">
 
-<img src="https://github.com/ethical-tool.png" width="80" alt="ethical-tool">
+<img src="https://github.com/ethical-security-organization.png" width="80" alt="ethical-security">
 
 ### Ethical-Unsensord-Ai
 
 **Discover AI. Explore Models. Build Responsibly.**
 
-Maintained with ❤️ by [ethical-tool](https://github.com/ethical-tool)
+Maintained with ❤️ by [ethical-security](https://github.com/ethical-security-organization)
 
 </div>

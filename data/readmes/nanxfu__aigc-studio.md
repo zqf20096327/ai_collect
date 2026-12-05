@@ -12,7 +12,7 @@
 生图、视频、局部重绘、高清放大都能在这里完成。生成的图片还可以继续做像素对齐、背景移除、SVG 转换和 PBR 贴图拆解，不用为了处理一张图在几个软件之间来回切换。<br/>
 简单说，就是想办法让手头这台普通电脑，也能玩得起开源 AIGC。
 
-[![Version](https://img.shields.io/badge/Version-0.18.2-blue?style=flat-square)](https://github.com/nanxfu/aigc-studio/releases)
+[![Version](https://img.shields.io/badge/Version-0.19.1-blue?style=flat-square)](https://github.com/nanxfu/aigc-studio/releases)
 [![Website](https://img.shields.io/badge/Website-aigc--studio--8rj.pages.dev-e6613e?style=flat-square)](https://aigc-studio-8rj.pages.dev)
 [![Electron](https://img.shields.io/badge/Electron-Desktop-47848F?style=flat-square)](https://www.electronjs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black?style=flat-square)](package.json)
@@ -59,7 +59,9 @@
 
 测试使用统一的提示词，方便对比不同模型在画面风格、细节和文字生成方面的表现。
 
-[9 维统一盲测提示词](docs/MODEL_BENCHMARK_PROMPTS.md) · [在线同题 A/B 对比](https://aigc-studio-8rj.pages.dev/models)
+[九维统一测试提示词](docs/plans/MODEL_BENCHMARK_PROMPTS.md) · [在线同题 A/B 对比](https://aigc-studio-8rj.pages.dev/models) · [MOSS / Krea 九维实测与海报](docs/archive/reports/KREA2_AND_MOSS_IMAGE_9DIM_20261203.md)
+
+2026-12-03 追加 MOSS-Image / Krea 2 Turbo 各 9 张固定提示词与种子样本，模型卡海报、工作台预览和本地网站展示均已补齐。两款使用 RTX A6000 和各自默认采样参数，与早期 T4 / L4 数据分开记录；每维一张样本，不构成统计盲评或性能排名。网站新增展示尚未部署。
 
 <table>
 <tr>
@@ -300,6 +302,7 @@ Kaggle 默认使用双 T4 环境，每周有 30 小时免费额度。程序会�
 创作助手可以根据自然语言描述整理提示词、选择模型，并生成出图方案。
 
 - **生成方案**：将中文需求整理为英文提示词，并根据需求推荐模型。正式生成前会展示可编辑的提案卡，需要用户确认后才会提交任务。
+- **点选决策**：AI 可以将创作方向或下一步建议整理成 2～4 个带说明的选项，并标记推荐方案；点选后直接继续对话，保留选择记录，也可以输入自己的想法。
 - **图片分析**：可以读取已生成的图片，根据画面问题调整下一轮提示词。
 - **多轮测试**：设置生成张数和预算后，可以自动运行多轮对比，选出合适的结果继续调整。
 - **模型服务**：支持 12 家模型服务商，包括 DeepSeek、Kimi、通义千问、硅基流动、魔搭（ModelScope）、OpenRouter、Gemini、OpenAI、Anthropic 和本地 Ollama 等。配置 API Key 后可以获取对应模型列表。
@@ -391,7 +394,7 @@ npm run mcp:config
 
 ## 内置模型
 
-模型配置位于 [`models/`](models/)，目前内置 8 款开源模型。
+模型配置位于 [`models/`](models/)，下表列出常用模型及本轮新增的实验模型；完整目录和运行能力以模型定义为准。源码中的未发布接入不代表当前安装包已包含。
 
 | 模型 | 特点 | 支持算力 | 开源协议 |
 | :--- | :--- | :--- | :--- |
@@ -403,6 +406,10 @@ npm run mcp:config
 | `Z-Image Turbo` | 6B 写实模型，中英文招牌文字表现较好，支持局部重绘 | Colab / Salad / 私有 Worker / 本机 GPU | Apache-2.0 |
 | `Qwen-Image 2.1` | 中文文字排版和海报设计，支持带透明底的多图参考 | Colab / Salad / 私有 Worker | Qwen Research（非商用） |
 | `FLUX.2 Klein 9B` | 静物材质和光影表现较好，适合精细编辑 | Colab / Salad / 私有 Worker（需 HF 授权） | FLUX Non-Commercial |
+| `MOSS-Image`（实验） | 中英长文本与 JSON 布局文生图，默认 30 步 / CFG 3 | Colab / 私有 Worker | Apache-2.0 |
+| `Krea 2 Turbo`（实验） | 12B 文生图，默认 8 步 / CFG 0 | Colab / 私有 Worker（需 HF 授权） | Krea 2 Community License |
+
+两款新增模型保持 `registered / autoRecommend:false`，仅文生图，暂不开放本机 GPU、Salad 产品入口、参考图或重绘。MOSS 输入上限 16,000 字符，实际编码限制为含模板的 4,096 token。Krea 需接受许可并配置获准 Token；过去 12 个月公司总营收低于 100 万美元可免费商用，超限或对外托管 API 需企业授权。固定权重、A6000 实测及剩余验收见 [接入记录](docs/archive/reports/KREA2_AND_MOSS_IMAGE_INTEGRATION.md)。
 
 使用商业 API 时，还可以调用以下服务：
 

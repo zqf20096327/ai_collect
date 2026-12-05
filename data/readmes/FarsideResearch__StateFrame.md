@@ -113,6 +113,15 @@ export STATEFRAME_MODEL=my-local-model
 stateframe run --repo examples/discount_bug --task "Discounts are charged wrong at checkout: a 25% discount on an 80.00 order should cost 60.00, and a 100% discount should be free. Fix the pricing code so the tests pass."
 ```
 
+For a hosted OpenAI-compatible endpoint, explicitly enable remote access with
+`STATEFRAME_ALLOW_REMOTE_ENDPOINT=1`, select its endpoint and model, and use
+`--api-key-env` to name an environment variable if it requires an API key.
+For strict endpoints, see [provider settings](docs/guide/running.md#hosted-and-openai-compatible-endpoints)
+for separate solver and side-call reasoning settings and context limits.
+
+If a required-source request stops before sending, the run summary reports the measured
+limit when available. See [troubleshooting](docs/guide/troubleshooting.md#troubleshooting).
+
 Finished runs trim checkpoints and run environments by default; preview older storage with `stateframe gc` and see [run storage](docs/guide/storage.md) for recovery and cleanup options.
 
 This excerpt comes from a local-model run with a 33,344-token prompt budget. Local paths and the startup banner are omitted.
@@ -155,7 +164,7 @@ Add `--instructions` to `run` or `chat` to give the agent your repository's own 
 
 ## Closing requirement check
 
-Requirement tracking is off by default in 0.12.1. When you turn it on for a coding task that has several requirements and uses pytest, StateFrame keeps a ledger that links each requirement to its source in the brief. A model can call `obligations` with an empty object to read the first page of open requirements. The runner records a successful lookup as applied. StateFrame can ask the configured model to write additional acceptance tests, called witnesses, using the brief and public API signatures. For Python, those signatures show declared input types so a generated test can construct the objects the project expects. To turn it on, set `spec_obligations` and `spec_witnesses` to `true` in the `[checks]` section of your user configuration; the running guide explains how to limit these calls. [Running guide](docs/guide/running.md#common-flags)
+Requirement tracking is off in the shipped profile. When you turn it on for a coding task that has several requirements and uses pytest, StateFrame keeps a ledger that links each requirement to its source in the brief. A model can call `obligations` with an empty object to read the first page of open requirements. The runner records a successful lookup as applied. StateFrame can ask the configured model to write additional acceptance tests, called witnesses, using the brief and public API signatures. For Python, those signatures show declared input types so a generated test can construct the objects the project expects. To turn it on, set `spec_obligations` and `spec_witnesses` to `true` in the `[checks]` section of your user configuration; the running guide explains how to limit these calls. [Running guide](docs/guide/running.md#common-flags)
 
 The host also tracks the evidence behind its requirement assessments. If a source edit makes cited evidence stale, the host reopens the affected requirement and can record the next check.
 
@@ -280,6 +289,7 @@ reference comments while preserving your lines. See the
 - With an explicit `--protect-tests task` or `off` selection, a run can report a judging test as wrong with its path, name, assertion, explanation and observed behavior. Generic runners also offer this ending with explicit `all`. The run stops with `stopped: test reported wrong, see evidence` and makes no verification claim. Omitting the new flags retains the 0.2.6 request schema.
 - The engine runs with StateFrame's Python. For pytest, your tests use the repository's `.venv/`, `venv/` or `env/`, else `python3` on PATH; `--test-python PATH` selects another interpreter with pytest and your dependencies. Generic commands do not need pytest installed. `--python` sets the engine interpreter and the interpreter used for Python checks.
 - `--in-place` applies a passing result to your repository. Without it, nothing in your repository changes; the result stays in the run directory. Successful `--in-place` runs durably record applied files in `apply-receipt.json` in the run directory, so a crash after applying still shows what changed.
+- Review `final.diff` in the run directory before applying changes. StateFrame keeps verification-only witness files out of the selected candidate when their recorded origin and contents match. Project test edits follow the existing delivery rules. A fallback checkpoint that verifies a return to the starting files after an edit produces an empty patch. Witness failure records preserve the reached source through verified frozen Python library frames.
 - `--hooks FILE` adds a trusted hook definition file to `run` or `chat`; it can be repeated. A project file at `.stateframe/hooks.json` runs only after you trust its exact contents with `stateframe hooks trust --repo PATH`. Use `--no-project-hooks` to skip that file for one run. See [Hooks](docs/guide/hooks.md).
 - There is no time limit by default. Stop any run with Ctrl-C, or pass `--timeout <seconds>`.
 - There is no step limit by default. `--max-turns N` stops a run after N model turns.
@@ -299,6 +309,8 @@ stateframe run --repo ~/code/shop --task "Discounts above 50% are rejected; allo
 ## Tasks whose output is files
 
 StateFrame handles file-based tasks whose check can inspect the output. The output does not have to be code: a report, a JSON or CSV summary, or documents in a folder all work the same way, as long as a test command can check them. On the build just before this release, 11 of 11 short live runs of report, data-file and plan-document tasks passed their acceptance tests (see "Why StateFrame"); one file-creation demo also passes (`examples/tiny_site`). `examples/brief_to_report` shows the pytest recipe for a written report: the agent reads `input/brief.md` and `input/tickets.csv` and writes `report/summary.json` and `report/report.md`. `tests/test_report.py` recomputes every number from the CSV and checks the headings.
+
+When the task declares a new output, StateFrame can bind an existing public input file and its revision as evidence. Permission to write the output does not grant permission to read it as evidence.
 
 Recipe:
 

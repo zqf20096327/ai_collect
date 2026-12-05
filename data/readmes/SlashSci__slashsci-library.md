@@ -11,7 +11,7 @@
 块级解构 · 沉浸译读 · 本地优先 · Agent 就绪</p>
 
 <p align="center">
-<a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci?style=flat-square&label=beta&color=2D5A67"></a>
+<a href="../../releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/SlashSci/slashsci-library?style=flat-square&label=beta&color=2D5A67"></a>
 <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple_silicon-2D5A67?style=flat-square&logo=apple&logoColor=white">
 <img alt="Windows" src="https://img.shields.io/badge/Windows-64--bit-2D5A67?style=flat-square&logo=windows&logoColor=white">
 <img alt="MCP" src="https://img.shields.io/badge/MCP-built--in-2D5A67?style=flat-square">
@@ -118,7 +118,8 @@ index.sqlite            可重建
 2. **Windows**：下载 `SlashSci-<版本>-x64.exe`，双击安装。
 3. 第一次打开时如果被系统拦截，见下方说明。
 4. 第一次打开时，填入收到内测码的邮箱和内测码，点「绑定」。
-5. 新版本发布后，应用左侧会出现「新版本」按钮，点一下即可下载。
+5. 新版本会在后台下载好，退出软件时自动安装；也可以在「设置 → 关于 → 更新方式」改成仅提醒。
+6. **从 0.1.5 升级**：下载仓库改了名，0.1.5 里的「立即更新」下载不了，请到 [Releases](../../releases/latest) 手动下载安装一次；从 0.2.0 起恢复后台下载、自动更新。
 
 <details>
 <summary>第一次打开时被系统拦截？</summary>
@@ -140,7 +141,7 @@ index.sqlite            可重建
 不想自己开终端？把下面这段复制给能在电脑上运行命令的 AI 助手（如 WorkBuddy、Codex、Claude Code），让它帮你装好。
 
 ```text
-帮我安装 SlashSci Library（https://github.com/SlashSci/slashsci）。
+帮我安装 SlashSci Library（https://github.com/SlashSci/slashsci-library）。
 从最新的 Release 下载对应我电脑的安装包：Mac（Apple 芯片）用 .dmg，Windows 用 .exe。
 内测版没有签名：Mac 上装到「应用程序」后运行 xattr -cr /Applications/SlashSci.app；Windows 上对 .exe 运行 Unblock-File 后再安装。
 装好后帮我打开它。
@@ -158,19 +159,19 @@ index.sqlite            可重建
 <td align="center" width="33%">
 <img src="docs/img/qr-wechat.png" width="148" alt="微信"><br>
 <b>微信</b><br>
-<sub>用微信扫码加入内测群，反馈和答疑最及时</sub><br>
+<sub>加入微信内测群，反馈和答疑最及时</sub><br>
 &nbsp;
 </td>
 <td align="center" width="33%">
 <img src="docs/img/qr-discord.png" width="148" alt="Discord"><br>
 <b>Discord</b><br>
-<sub>扫码或通过链接加入 Discord 社区</sub><br>
+<sub>加入 Discord 社区</sub><br>
 <a href="https://discord.com/invite/ewNMAHvWsp">加入 Discord →</a>
 </td>
 <td align="center" width="33%">
 <img src="docs/img/qr-xhs.png" width="148" alt="小红书"><br>
 <b>小红书</b><br>
-<sub>扫码或通过链接加入小红书群</sub><br>
+<sub>加入小红书群</sub><br>
 <a href="http://xhslink.com/m/2ZSiqZNLBDk">加入小红书群 →</a>
 </td>
 </tr>
@@ -181,6 +182,7 @@ index.sqlite            可重建
 | 产品 | 状态 | 简介 |
 | --- | --- | --- |
 | **Library** | 内测中 | 文献管理与沉浸式阅读：导入、阅读、翻译、批注、语料、检索。 |
+| **Todo** | 开发中 | 屏幕边缘的待办面板：光标碰到屏幕边缘就滑出来，随手记下要做的事，跟进 Library 里正在读的文献。 |
 | **Studio** | 开发中 | 科研构思与可视化工作流编排：从文献到假设，从假设到实验设计。 |
 | **Bot** | 开发中 | 个人科研助手与任务自动化：盯文献、跑流程、写草稿，都基于你自己的库。 |
 
@@ -190,10 +192,10 @@ index.sqlite            可重建
 
 ## Star 历史
 
-<a href="https://star-history.com/#SlashSci/slashsci&Date">
+<a href="https://star-history.com/#SlashSci/slashsci-library&Date">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date&theme=dark">
-<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SlashSci/slashsci&type=Date">
+<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SlashSci/slashsci-library&type=Date&theme=dark">
+<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SlashSci/slashsci-library&type=Date">
 </picture>
 </a>
 

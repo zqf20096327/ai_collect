@@ -59,8 +59,8 @@ Read this before you depend on Lelu. Each limit has a tracking issue.
 - **It advises; it does not enforce on its own.** Something on the agent's side must obey the decision. [`lelu-mcp proxy`](sdk/mcp#enforce-on-another-mcp-server-lelu-mcp-proxy), the coding-agent hooks and a gateway integration put that step outside the model; an MCP tool the model may choose to call does not.
 - **One API key does everything by default.** Set `LELU_REVIEWER_KEYS` so only a reviewer can approve, and keep the admin key away from the agent. Without it, the agent that triggered a review can approve it.
 - **Actor names are self-asserted** unless the caller presents a workload token (`X-Lelu-Agent-Token`).
-- **YAML roles and deny lists match action names, not arguments.** Put argument checks in a rule's `when:` condition (CEL, see [config/argument-conditions.yaml](config/argument-conditions.yaml)) or in Rego.
-- **The injection screen is a speed bump**: a short list of English phrases, easy to evade.
+- **YAML roles and deny lists match action names, not arguments.** Put argument checks in Rego, or in a rule's `when:` condition (CEL, see [config/argument-conditions.yaml](config/argument-conditions.yaml); on `main`, not yet in a tagged engine release).
+- **The injection screen is a speed bump**: English phrase and heuristic checks, easy to evade with paraphrase, encodings or other languages. Only clear-cut hits are denied; weaker ones go to human review. Don't treat it as a security boundary.
 - **Audit events can be dropped under load** unless you set `LELU_AUDIT_BLOCK_ON_FULL=true`.
 - **Single process.** The engine keeps state in SQLite and memory; don't run more than one replica.
 - **Set `JWT_SIGNING_KEY` and `VAULT_KEY`** to random values. The defaults are public.
@@ -120,16 +120,16 @@ Works with OpenAI, Anthropic, LangChain, LangGraph, CrewAI, Strands Agents, Verc
 
 ## How it works
 
-Every action goes through a layered pipeline, and the strictest outcome wins:
+Every action goes through a layered pipeline, and the strictest outcome wins. Items marked *(main)* are merged but not yet in a tagged engine release, so `npx lelu-mcp start` does not have them until the next one:
 
 - **Prompt-injection screen**: exact, homoglyph, fuzzy, structural and entropy checks
 - **Confidence gate**: a caller-supplied signal that can only tighten a decision
-- **Policy**: YAML roles and rules, OPA/Rego, CEL `when:` conditions on arguments
+- **Policy**: YAML roles and rules, OPA/Rego, CEL `when:` conditions on arguments *(main)*
 - **Risk model**: `criticality × (1 − confidence) × reliability × anomaly_factor`
-- **Session taint**: after a sensitive read, egress in the same session goes to review
-- **Human review**: approvals bound to the exact call, standing grants, multi-reviewer quorum ([docs/APPROVALS.md](docs/APPROVALS.md))
+- **Session taint** *(main)*: after a sensitive read, or a tool output the MCP proxy flags, egress from the same session or agent goes to review ([docs/SESSION_TAINT.md](docs/SESSION_TAINT.md))
+- **Human review**: approvals bound to the exact call; standing grants, multi-reviewer quorum and escalation *(main)* ([docs/APPROVALS.md](docs/APPROVALS.md))
 
-The audit log can be verified, replayed against a new policy, exported as evidence, or streamed to a SIEM: [audit receipts](docs/AUDIT_RECEIPTS.md) · [policy replay](docs/POLICY_REPLAY.md) · [evidence](docs/EVIDENCE.md) · [SIEM export](docs/SIEM_EXPORT.md).
+The audit log can be verified, replayed against a new policy, exported as evidence, or streamed to a SIEM (the `lelu-cli` verify, replay and evidence commands and SIEM export are *(main)*): [audit receipts](docs/AUDIT_RECEIPTS.md) · [policy replay](docs/POLICY_REPLAY.md) · [evidence](docs/EVIDENCE.md) · [SIEM export](docs/SIEM_EXPORT.md). Set `LELU_AUDIT_PAYLOAD_MODE=redact` or `hash` *(main)* to keep tool-call payloads out of the log.
 
 **Stack:** Go engine · Next.js dashboard · SQLite for the engine · Postgres for the dashboard
 
@@ -201,15 +201,17 @@ Thanks to everyone who has helped build Lelu. Code, docs, examples, design and s
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/mahirhir"><img src="https://avatars.githubusercontent.com/u/246701683?s=100" width="100px;" alt="Arne Rei"/><br /><sub><b>Arne Rei</b></sub></a><br /><a href="#example-mahirhir" title="Examples">💡</a></td>
     </tr>
     <tr>
+      <td align="center" valign="top" width="14.29%"><a href="https://github.com/mir-ashiq"><img src="https://avatars.githubusercontent.com/u/128612922?s=100" width="100px;" alt="Ashiq Hussain Mir"/><br /><sub><b>Ashiq Hussain Mir</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=mir-ashiq" title="Tests">⚠️</a></td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/nischala755"><img src="https://avatars.githubusercontent.com/u/139974840?s=100" width="100px;" alt="Nischala G.S"/><br /><sub><b>Nischala G.S</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=nischala755" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/reflectme-source"><img src="https://avatars.githubusercontent.com/u/250825036?s=100" width="100px;" alt="reflectme-source"/><br /><sub><b>reflectme-source</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=reflectme-source" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.29%"><a href="https://github.com/Ryuto-dev"><img src="https://avatars.githubusercontent.com/u/135297197?s=100" width="100px;" alt="浅沼 琉音"/><br /><sub><b>浅沼 琉音</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=Ryuto-dev" title="Documentation">📖</a></td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/Santoshkumarpuppala"><img src="https://avatars.githubusercontent.com/u/24365101?s=100" width="100px;" alt="Santosh Kumar Puppala"/><br /><sub><b>Santosh Kumar Puppala</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=Santoshkumarpuppala" title="Code">💻</a> <a href="#security-Santoshkumarpuppala" title="Security">🛡️</a></td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/simonether"><img src="https://avatars.githubusercontent.com/u/68971770?s=100" width="100px;" alt="Simon Sudarushkin"/><br /><sub><b>Simon Sudarushkin</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=simonether" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/sronix"><img src="https://avatars.githubusercontent.com/u/22137411?s=100" width="100px;" alt="Thomas Thomsen"/><br /><sub><b>Thomas Thomsen</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=sronix" title="Code">💻</a> <a href="#security-sronix" title="Security">🛡️</a></td>
-      <td align="center" valign="top" width="14.29%"><a href="https://github.com/tyza66"><img src="https://avatars.githubusercontent.com/u/83948628?s=100" width="100px;" alt="孙达明"/><br /><sub><b>孙达明</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=tyza66" title="Code">💻</a> <a href="#security-tyza66" title="Security">🛡️</a> <a href="https://github.com/lelu-ai/lelu/commits?author=tyza66" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.29%"><a href="https://github.com/urumb"><img src="https://avatars.githubusercontent.com/u/174009811?s=100" width="100px;" alt="Noel Jacob Antony"/><br /><sub><b>Noel Jacob Antony</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=urumb" title="Code">💻</a> <a href="#content-urumb" title="Content">🖋</a></td>
     </tr>
     <tr>
+      <td align="center" valign="top" width="14.29%"><a href="https://github.com/tyza66"><img src="https://avatars.githubusercontent.com/u/83948628?s=100" width="100px;" alt="孙达明"/><br /><sub><b>孙达明</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=tyza66" title="Code">💻</a> <a href="#security-tyza66" title="Security">🛡️</a> <a href="https://github.com/lelu-ai/lelu/commits?author=tyza66" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.29%"><a href="https://github.com/urumb"><img src="https://avatars.githubusercontent.com/u/174009811?s=100" width="100px;" alt="Noel Jacob Antony"/><br /><sub><b>Noel Jacob Antony</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=urumb" title="Code">💻</a> <a href="#content-urumb" title="Content">🖋</a></td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/Vedikajawaria"><img src="https://avatars.githubusercontent.com/u/144482494?s=100" width="100px;" alt="Vedikajawaria"/><br /><sub><b>Vedikajawaria</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=Vedikajawaria" title="Documentation">📖</a></td>
       <td align="center" valign="top" width="14.29%"><a href="https://github.com/wdwd200"><img src="https://avatars.githubusercontent.com/u/183635770?s=100" width="100px;" alt="wdwd200"/><br /><sub><b>wdwd200</b></sub></a><br /><a href="https://github.com/lelu-ai/lelu/commits?author=wdwd200" title="Code">💻</a> <a href="https://github.com/lelu-ai/lelu/commits?author=wdwd200" title="Tests">⚠️</a> <a href="#security-wdwd200" title="Security">🛡️</a></td>
     </tr>

@@ -22,7 +22,7 @@
 
 ---
 
-> 🌳 **Stable and in production.** loomcycle is past v1.0 (currently v1.178) — feature-complete, hardened, and distribution-ready (Homebrew, multi-arch Docker, a Claude Code plugin, TS + Python adapters, a TrueNAS app). **Validated by two months of continuous production operation at JobEmber.ai** under real user load, with multi-replica HA on Postgres. Development since v1.0 has been new primitives plus hardening — see [`REVISIONS.md`](REVISIONS.md) for recent releases and [the releases page](https://github.com/denn-gubsky/loomcycle/releases) for the full history. Apache-2.0. We welcome bug reports, security disclosures, feature contributions, downstream consumers, and forks. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+> 🌳 **Stable and in production.** loomcycle is past v1.0 (currently v1.179) — feature-complete, hardened, and distribution-ready (Homebrew, multi-arch Docker, a Claude Code plugin, TS + Python adapters, a TrueNAS app). **Validated by two months of continuous production operation at JobEmber.ai** under real user load, with multi-replica HA on Postgres. Development since v1.0 has been new primitives plus hardening — see [`REVISIONS.md`](REVISIONS.md) for recent releases and [the releases page](https://github.com/denn-gubsky/loomcycle/releases) for the full history. Apache-2.0. We welcome bug reports, security disclosures, feature contributions, downstream consumers, and forks. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ---
 
@@ -214,18 +214,22 @@ been primitives plus hardening: memory, documents, teams, sandboxing, retention
 and erasure. The agentic-memory subsystem and the document surfaces built on it
 remain the main direction.
 
-The most recent line (v1.178.0) adds the application link: a run can
-listen to a channel and take its messages as turns, and a workspace can
-declare channels for the programs it runs (`loomlink`,
-`LOOMCYCLE_LINK_URL`), so a parked agent wakes when its job publishes
-`done`. A tenant member can make its own definition version active only
-over a name it holds or nobody holds. It also lands the fixes from the
-2026-11-29 code review. Several change behaviour: stdio MCP servers start
-from a scrubbed environment (`pass_env`), `enforce` follows a caller's
-rules live by default, and `conversion.mode` defaults to `local`. Read the
-upgrade notes in [`REVISIONS.md`](REVISIONS.md).
+The most recent line (v1.179.0) adds FluidUI: with the `Surface` tool an
+agent shows the person a page the runtime draws from the agent's UI tree,
+changes it with patches while the person uses it, and hears what the person
+does as the person's own events, checked against the tree and published by
+the core. An agent can prepare the next screen for each answer, write a
+custom component that runs in a sandboxed frame of its own, and let the page
+fit the client that frames it. FluidUI is off until the operator turns on
+`workspace.surface`; see [`docs/FLUIDUI.md`](docs/FLUIDUI.md). The Web UI
+can now be used in Ukrainian and Russian (beta). Read the upgrade notes in
+[`REVISIONS.md`](REVISIONS.md).
 
-Before it, v1.177.0 decodes fetched pages by their declared charset and
+Before it, v1.178.0 adds the application link: a run can
+listen to a channel and take its messages as turns, and a workspace can
+declare channels for the programs it runs, so a parked agent wakes when its
+job publishes `done`;
+v1.177.0 decodes fetched pages by their declared charset and
 lets an operator raise the response ceiling;
 v1.176.0 lets an application read and write SQL Memory
 without starting a run (four routes and `client.sql`);
@@ -800,6 +804,7 @@ Repo-side docs (this directory):
 - [`docs/MEMORY-ARCHITECTURE.md`](docs/MEMORY-ARCHITECTURE.md). How memory actually works: the four kinds (chats, the pending queue, distilled facts, in-run context), a structure diagram and two state diagrams (a fact's lifecycle, the consolidator's pass), scopes and the per-scope Postgres isolation, the ontology and placement — plus **what has been measured**, the known limitations, and what is left to do.
 - [`docs/CUSTOMIZING_AGENTS.md`](docs/CUSTOMIZING_AGENTS.md). Adding a skill, tool, or whole MCP server to a chat agent: the capability model (who may widen a tool ceiling and why), when a skill is free vs when you must derive a new agent, `mcp__<server>__*` grants, in-place widening of dynamic agents, and delegation.
 - [`docs/WORKSPACES.md`](docs/WORKSPACES.md). Workspaces (RFC GW): directories on a workspace worker where an agent runs shell commands and works on files, pinned to the run that opened it — running a remote worker, `workspace.mode: local`, the agent grant, the `Workspace` tool, limits, and what its refusals mean. The `host` engine is not a sandbox.
+- [`docs/FLUIDUI.md`](docs/FLUIDUI.md). FluidUI surfaces (RFC HM): a page the runtime draws from the agent's UI tree and the agent reshapes while the person uses it — turning it on, the `Surface` tool, the tree and its catalog, patches, events and wake, pictures, the security model, and the "Who am I?" walkthrough.
 - [`docs/PATH.md`](docs/PATH.md). The Path primitive (RFC AL): a Unix-like VFS over Memory / Volumes / Documents — the dirent model, the six ops, and the off-run cross-transport surface (HTTP / gRPC / MCP / TS / Python).
 - [`docs/DOCUMENTS.md`](docs/DOCUMENTS.md). The Document primitive (RFC AK): chunked-graph documents — content/structure split, the 13 ops, optimistic concurrency, atomic deletes, and the off-run cross-transport surface.
 - [`docs/MCP_INTEGRATION.md`](docs/MCP_INTEGRATION.md). End-to-end MCP HTTP pipeline: request lifecycle, `${run.user_bearer}` substitution, model-visibility boundary, recipe for wrapping a REST API as an MCP server consumable by loomcycle.

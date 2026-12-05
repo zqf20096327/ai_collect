@@ -1,57 +1,35 @@
 # Simply simplify language
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
+[![Version 1.8.0](https://img.shields.io/badge/version-1.8.0-green.svg)](pyproject.toml)
+
 Rewrite German administrative texts in Einfache Sprache or Leichte Sprache,
 get sentence-by-sentence writing feedback, and compare drafts from multiple
 models. The Canton of Zurich developed this Streamlit prototype.
 
-![GitHub License](https://img.shields.io/github/license/machinelearningZH/simply-simplify-language)
-[![PyPI - Python](https://img.shields.io/badge/python-v3.12+-blue.svg)](https://github.com/machinelearningZH/simply-simplify-language)
-[![GitHub Stars](https://img.shields.io/github/stars/machinelearningZH/simply-simplify-language.svg)](https://github.com/machinelearningZH/simply-simplify-language/stargazers)
-[![GitHub Issues](https://img.shields.io/github/issues/machinelearningZH/simply-simplify-language.svg)](https://github.com/machinelearningZH/simply-simplify-language/issues)
-[![GitHub Issues](https://img.shields.io/github/issues-pr/machinelearningZH/simply-simplify-language.svg)](https://img.shields.io/github/issues-pr/machinelearningZH/simply-simplify-language)
-[![Current Version](https://img.shields.io/badge/version-1.7.1-green.svg)](https://github.com/machinelearningZH/simply-simplify-language)
-<a href="https://github.com/astral-sh/ruff"><img alt="linting - Ruff" class="off-glb" loading="lazy" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
-
-<details>
-
-<summary>Contents</summary>
-
-- [Usage](#usage)
-- [Project information](#project-information)
-  - [What does the app do?](#what-does-the-app-do)
-  - [What does it cost?](#what-does-it-cost)
-  - [Our language guidelines](#our-language-guidelines)
-  - [How does the understandability score work?](#how-does-the-understandability-score-work)
-  - [What does the score mean?](#what-does-the-score-mean)
-- [Project team](#project-team)
-- [Contributing](#feedback-and-contributing)
-- [License](#license)
-- [Miscellaneous](#miscellaneous)
-- [Disclaimer](#disclaimer)
-
-</details>
-
 ![Streamlit app with source text, a generated draft and a readability score](_imgs/app_ui.png)
 
 > [!IMPORTANT]
-> The app sends submitted text to OpenRouter and the routed model provider. Use
-> only public, non-sensitive data. Review drafts for errors and omissions, ideally
-> with the target audience, especially for Leichte Sprache.
+> The app sends submitted text to OpenRouter and the chosen model provider. Use
+> only public, non-sensitive data. Always review drafts for errors and missing
+> details, ideally with people from your target audience—especially for Leichte
+> Sprache.
 
 ## Usage
 
-### Running Locally
+### Running locally
 
-From the repository root, use [uv](https://docs.astral.sh/uv/), Make and Python
-3.12 or 3.13. CI tests both versions. The package requires Python 3.12 or newer.
+From the repository root, using [uv](https://docs.astral.sh/uv/) and Make:
 
 ```bash
 make sync
 cp -n _streamlit_app/.env_example _streamlit_app/.env
 ```
 
-Set `OPENROUTER_API_KEY` in `_streamlit_app/.env` or the process environment.
-Create a key and add credits in your OpenRouter account. [API keys](https://openrouter.ai/keys) · [Credits](https://openrouter.ai/credits)
+Set `OPENROUTER_API_KEY` in `_streamlit_app/.env` or as an environment variable
+([API keys](https://openrouter.ai/keys) · [Credits](https://openrouter.ai/credits)),
+then start the app:
 
 ```bash
 make run
@@ -61,103 +39,78 @@ Open <http://localhost:8501>.
 
 ### Running with Docker
 
-Set the key in `_streamlit_app/.env`, then run the following.
+Set `OPENROUTER_API_KEY` in `_streamlit_app/.env`, then build and start the
+container:
 
 ```bash
 make docker-build
 make docker-run
 ```
 
-Open <http://localhost:8080>. The run target passes `.env` to the container at
-startup. `.dockerignore` excludes it from image builds.
+Open <http://localhost:8080>.
 
 ### Remote deployment
 
-Use the local or Docker setup on your remote host and provide HTTPS and access
-controls. In a Codespace, follow the local setup and forward port 8501.
+Use the local or Docker setup on a remote server behind HTTPS and access
+controls. In a Codespace, use the local setup and forward port 8501.
 
-### Configuring Models
+### Configuration and data handling
 
-Edit `config.yaml` to customize available models:
+Models, routing (`reasoning_effort`, `subprovider`), API limits, UI thresholds,
+and optional logging are configured in [`config.yaml`](config.yaml) (restart the
+app after changes). See OpenRouter's [models](https://openrouter.ai/models),
+[provider selection](https://openrouter.ai/docs/guides/routing/provider-selection),
+and [reasoning](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens)
+docs. Repository tests do not verify live provider support.
 
-- `name`: UI display name
-- `id`: OpenRouter model identifier (e.g., `anthropic/claude-opus-5.5`, `openai/gpt-6.1-sol`)
-- `reasoning_effort`: Optional reasoning level (`default`, `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`). Use levels supported by the model; `default` uses its own defaults.
-- `subprovider`: Optional list of allowed OpenRouter provider or endpoint slugs, e.g. `["openai/flex", "openai"]`. A single slug is also accepted; `default` allows all available providers. The app requests price-based routing and restricts fallback to the allowed list. With a provider restriction or explicit reasoning effort, it requests providers that support the supplied parameters. Live provider availability and parameter support are not verified by repository tests.
-
-Restart the app after editing configuration; it is cached for the running process. Model names and IDs should be unique because the app builds dictionaries from them.
-
-For example, add `reasoning_effort: "medium"` and `subprovider: "openai"` to a model entry. These settings apply to simplification, analysis, and One-Click requests. See [provider selection](https://openrouter.ai/docs/guides/routing/provider-selection) and [reasoning levels](https://openrouter.ai/docs/guides/best-practices/reasoning-tokens).
-
-See the model catalogue at [OpenRouter models](https://openrouter.ai/models).
-
-Other settings in `config.yaml` include a 10,000-character UI input limit, a 120-second API timeout, two SDK retries, and an 8,192-token response limit. `api.temperature: "default"` omits the temperature parameter; a YAML float supplies an override. These values apply to every model request. The UI defaults to Einfache Sprache; enabling Leichte Sprache also exposes the condensation option, enabled by default.
-
-### Data handling
-
-Input and the latest result live in Streamlit session state. The app generates
-Word downloads in memory. Optional event logging records text lengths, the
-selected model, runtime, mode and success status. Set `logging.enabled: true` to
-write JSON lines to `_streamlit_app/app.log` or set `logging.filename` to choose
-a path. In One-Click mode, the event records the model selected in the UI.
-
-Model-call failures log exception traces even when event logging is off. Provider
-error details can include submitted text. See the [open logging fix](PLAN.md).
+Input text and the latest result stay only in the current browser session, and
+Word downloads are created in memory. Optional metadata-only event logging can
+be enabled in [`config.yaml`](config.yaml); provider error logs record only
+error type, model ID, and HTTP status.
 
 ## Project information
 
 ### What does the app do?
 
-- **Vereinfachen** rewrites text using the selected language level and model.
-- **Analysieren** gives sentence-by-sentence feedback on the source.
-- **One-Klick** requests a rewrite from every configured model in parallel. It
-  shows successful drafts and their scores where available, lists partial failures,
-  and displays an error if every model fails.
+- **Vereinfachen**: rewrites text in Einfache Sprache or Leichte Sprache.
+- **Analysieren**: gives sentence-by-sentence feedback on the source text.
+- **One-Klick**: runs every configured model in parallel and scores each draft.
 
-Download the source and results as a Word document. The prompts use Swiss
-Standard German, and the app replaces `ß` with `ss` in displayed results.
+You can download the source text and result as a Word document. Prompts target
+Swiss Standard German.
 
 ### What does it cost?
 
-Model calls use your OpenRouter account. Costs depend on models, input/output tokens, reasoning, and retries; One-Click calls every configured model. The repository contains no current pricing data or cost benchmark. Check [OpenRouter pricing](https://openrouter.ai/models) before use and account separately for hosting costs.
+Model calls use your OpenRouter account and depend on the model, text length,
+reasoning level, and retries; One-Click calls every configured model. Check
+[OpenRouter pricing](https://openrouter.ai/models) before use (this repository
+has no pricing benchmarks) and account separately for hosting costs.
 
 ### Our language guidelines
 
-You can find the current rules that are being prompted in [`_streamlit_app/utils_prompts.py`](_streamlit_app/utils_prompts.py). Have a look and change these according to your needs and organizational communication guidelines.
-
-We derived the current rules in the prompts mainly from these of our language guidelines:
+Prompts live in [`_streamlit_app/utils_prompts.py`](_streamlit_app/utils_prompts.py)
+and can be adapted to your organization's guidelines. They are based mainly on
+these Canton of Zurich guidelines:
 
 - [General language guidelines zh.ch](https://www.zh.ch/de/webangebote-entwickeln-und-gestalten/inhalt/inhalte-gestalten/informationen-bereitstellen/umgang-mit-sprache.html)
 - [Language guidelines Leichte Sprache](https://www.zh.ch/de/webangebote-entwickeln-und-gestalten/inhalt/barrierefreiheit/regeln-fuer-leichte-sprache.html)
 - [Guidelines Strassenverkehrsamt](https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/politik-staat/teilhabe/erfolgsbeispiele-teilhabe/Sprachleitfaden_Strassenverkehrsamt_Maerz_2022.pdf)
 
-### How does the understandability score work?
+### Understandability score
 
-The [`zix` package](https://github.com/machinelearningZH/zix_understandability-index)
-calculates understandability and estimates the CEFR language level. Its Git revision
-is pinned in `uv.lock`. The app loads it in the background after rendering the UI.
-
-ZIX uses sentence length, RIX (a readability index), common-word scores and
-A1/A2/B1 vocabulary overlap. It scores texts from -10 to +10. Use the score and
-CEFR estimate as review aids. Check factual accuracy and language rules separately.
-
-### What does the score mean?
-
-The current UI classifies the unrounded score using `config.yaml`:
-
-- Below -2: hard to understand (`schwer verständlich`).
-- From -2 to below 0: moderately understandable (`nur mässig verständlich`).
-- From 0: understandable (`gut verständlich`).
-
-These score thresholds are configurable. The displayed numeric score is rounded; CEFR estimates use the unrounded score in every mode. A single simplification shows the output score and change from the source; analysis shows the source score. One-Click shows individual output scores inline and the source score in the metric panel, rather than scoring the combined results.
-
-The app rejects source text that ZIX cannot score before sending a model request. If a generated draft cannot be scored, it remains visible and downloadable with its score marked unavailable.
+The [`zix`](https://github.com/machinelearningZH/zix_understandability-index)
+package scores understandability from -10 to +10 (combining sentence length,
+RIX readability, common words, and A1/A2/B1 vocabulary overlap) and estimates
+the CEFR level (A1 to C2). Classification thresholds live in
+[`config.yaml`](config.yaml). Use scores and CEFR estimates as review aids
+only; check facts and language rules separately.
 
 ![Illustration of the ZIX score and estimated CEFR levels](_imgs/zix_scores.jpg)
 
-## Project Team
+## Project team
 
-Project contributors from the cantonal administration of Zurich (affiliations recorded by the project):
+Contributors from the cantonal administration of Zurich (roles as recorded by
+the project):
 
 - **Simone Luchetta, Roger Zedi** - [Team Informationszugang & Dialog, Staatskanzlei](https://www.zh.ch/de/staatskanzlei/digitale-verwaltung/team.html)
 - **Emek Sahin, Peter Hotz** - [Team Kommunikation & Entwicklung, Strassenverkehrsamt](https://www.zh.ch/de/sicherheitsdirektion/strassenverkehrsamt.html)
@@ -168,36 +121,17 @@ Project contributors from the cantonal administration of Zurich (affiliations re
 
 Special thanks to [**Government Councillor Jacqueline Fehr**](https://www.zh.ch/en/direktion-der-justiz-und-des-innern/regierungsraetin-jacqueline-fehr.html) for initiating and supporting the project.
 
-## Feedback and Contributing
+## Feedback and contributing
 
-We welcome feedback and contributions! [Email us](mailto:datashop@statistik.zh.ch) or open an issue or pull request.
-
-We use [`ruff`](https://docs.astral.sh/ruff/) for linting and formatting. Before
-submitting a change, run the complete local quality suite:
+We welcome feedback and contributions! [Email us](mailto:datashop@statistik.zh.ch)
+or open an issue or pull request.
 
 ```bash
-make check
+make install   # Install dependencies and Git hooks
+make check     # Run formatting, lint, type, dependency, and test checks
+make mutate    # Run mutation tests (set MUTATE_PATTERN to scope)
+make help      # List all targets
 ```
-
-Run mutation testing with `uv run mutmut run` and inspect survivors with
-`uv run mutmut results`. See [engineering notes](NOTES.md#offline-and-mutation-tests)
-for the isolated test setup.
-
-Install repository hooks with `make install` (dependency sync plus pre-commit and pre-push hooks). `make check` checks formatting, lint, and tests without modifying files. `make pre-commit` runs configured pre-commit hooks and may change files; pre-push also runs tests and container validation. Container validation skips the build locally if Docker is unavailable; CI requires it.
-
-CI runs pre-commit, tests on Python 3.12/3.13, a full Git-history secret scan, and a container build, health check, and vulnerability scan. The health check tests Streamlit's HTTP endpoint without an API key; it does not validate model calls or ZIX scoring.
-
-Run `make help` for available commands. See [NOTES.md](NOTES.md) for engineering constraints.
-
-### Repository structure
-
-- `_streamlit_app/sprache-vereinfachen.py`: Streamlit UI, API calls, concurrent One-Click requests, session results, and in-memory Word exports.
-- `_streamlit_app/app_core.py`: prompt assembly, routing parameters, result formatting, score labels, paths, background ZIX loading, and optional event logging.
-- `_streamlit_app/utils_prompts.py`: shared prompts, language rules, and sample text.
-- `_streamlit_app/utils_expander.md`: German project information displayed in the app.
-- `config.yaml`: models, API limits, UI settings, document formatting, score thresholds, and logging.
-- `tests/test_app_core.py`: deterministic core tests; no live-provider or scoring-calibration tests.
-- `Dockerfile`, `scripts/validate-container.sh`, `.github/workflows/ci.yaml`: container and CI setup.
 
 ## License
 
@@ -207,7 +141,6 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 - Thanks to [LIIP](https://www.liip.ch/en) for refactoring the understandability index as an [API](https://github.com/chregu/simply-understandability-score) and [webservice](https://u15y.gpt.liip.ch/).
 - Special shoutout to [Christian Stocker](https://www.linkedin.com/in/chregu/).
-- Thanks to [Florian Georg](https://www.linkedin.com/in/fgeorg/) (Microsoft Switzerland) for help integrating with [Azure AI](https://azure.microsoft.com/en-us/solutions/ai).
 
 ## Disclaimer
 

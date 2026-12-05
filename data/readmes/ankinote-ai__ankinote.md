@@ -38,21 +38,13 @@ No manual formatting. No copy-pasting between ChatGPT and Anki. Paste one API ke
 
 <table>
   <tr>
-    <td width="50%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/showcase-word.png" alt="Language card: definition, illustration, examples"><br><sub>Language card: definition, illustration, examples</sub></td>
-    <td width="50%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/showcase-stem.png" alt="STEM card: formulas and a step-by-step solution"><br><sub>STEM card: formulas and a step-by-step solution</sub></td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td width="33%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/device-word-night.png" width="260" alt="Word card in AnkiMobile"><br><sub>Word card in AnkiMobile</sub></td>
-    <td width="33%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/phone-text.png" width="260" alt="From text on a phone"><br><sub>From text on a phone</sub></td>
-    <td width="33%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/device-stem.png" width="260" alt="STEM card in AnkiMobile"><br><sub>STEM card in AnkiMobile</sub></td>
+    <td width="50%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/device-word-night.png" width="380" alt="Language card: definition, illustration, examples"><br><sub>Language card: definition, illustration, examples</sub></td>
+    <td width="50%" valign="top" align="center"><img src="https://raw.githubusercontent.com/ankinote-ai/ankinote/main/docs/img/device-stem.png" width="380" alt="STEM card: formulas and a step-by-step solution"><br><sub>STEM card: formulas and a step-by-step solution</sub></td>
   </tr>
 </table>
 
 - **Four card modes, one thing per card** — Word, Phrase, Sentence, and STEM cards built to stay short, accurate, and spoiler-free. Irregular forms like *went* even get their own card (*go – went – gone*).
-- **Written for your native language** — Confusions and notes target the mistakes speakers of your language actually make (for example, warning Japanese speakers that *claim* doesn't mean クレーム). Learn American English, explained in Chinese (Simplified or Traditional), Japanese, Korean, or Spanish, or in simple English (beta, word and phrase cards); Latin American Spanish, explained in English, Chinese, Japanese, or Korean; or Japanese or Korean, explained in English or Chinese. More target languages follow once their cards pass review.
+- **Written for your native language** — Confusions and notes target the mistakes speakers of your language actually make (for example, warning Japanese speakers that *claim* doesn't mean クレーム). Learn American English, explained in Chinese (Simplified or Traditional), Japanese, Korean, or Spanish, or in simple English (beta, word and phrase cards); Latin American Spanish, explained in English, Chinese, Japanese, or Korean; or French (France), Japanese, or Korean, explained in English or Chinese. More target languages follow once their cards pass review.
 - **Checked on real cards, not just prompted** — Every card type is tested on real output from Gemini, OpenAI, DeepSeek, and Claude (down to each provider's cheapest model), and language pairs ship only after passing review.
 - **Live preview, inline editing & dark-mode themes** — Flip front/back and Light/Dark before saving, edit any field inline, or fix broken LaTeX in one click. Choose from **Rosé Pine**, **Kanagawa**, **Tokyo Night**, and **Gruvbox** — cards follow Anki's night mode automatically across desktop, AnkiDroid, and AnkiMobile.
 - **Works with your existing Anki** — Writes straight to Anki Desktop via AnkiConnect with no duplicate collection, or runs built-in Anki with AnkiWeb sync on a home server/NAS.
@@ -124,7 +116,7 @@ uvx --from ankinote-ai@latest ankinote-web
 
 Open **<http://127.0.0.1:8000>** in your browser. On first launch, the **Setup Wizard** guides you through:
 
-1. **AI Provider** — Paste a single Gemini API key (covers text, images, and speech), or expand **Advanced** for OpenAI, Claude, DeepSeek, fal.ai, or custom endpoints.
+1. **AI Provider** — Paste a single Gemini API key (covers text, images, and speech), or pick OpenAI, Claude, DeepSeek or a custom endpoint and set up pictures and audio from their own rows (fal.ai, Google Cloud TTS…).
 2. **Anki Connection** — Open Anki Desktop with the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on installed; the wizard connects and sets up the note types. *(On a server without Anki Desktop, choose **Built-in Anki** and sign in to AnkiWeb.)*
 3. **Languages, Theme & First Card** — Pick your languages and color palette, then generate and save your first card inside the wizard.
 

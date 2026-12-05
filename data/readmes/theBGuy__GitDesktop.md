@@ -1068,7 +1068,8 @@ it doesn't normally appear. Fully keyboard-navigable.
 A cross-repo inbox of the open work that involves you, across all three
 forges. On **GitHub** it collects every pull request and issue you
 authored, were assigned, were mentioned in, or commented on, plus
-anything awaiting your review; **GitLab** adds the merge requests and
+anything awaiting your review or already reviewed by you; **GitLab** adds
+the merge requests and
 issues from each host you're signed in to, and **Bitbucket** the pull
 requests from your recent repositories. Newest first, so what's waiting
 on you is one screen away instead of one repository at a time. Every row
@@ -1089,6 +1090,10 @@ request can open in the app. A pull request usually lands in the
 resolve that in time), so you arrive in the checkout the work lives in;
 **Shift+Enter** (or *Open in main workspace* on the row's right-click
 menu) takes you to the main workspace instead.
+**Forge chips** narrow the list to the forges or hosts you press, and a
+**Review** switch to the requests waiting on your review or the ones
+you've already reviewed, each marked with a **To review** or **Reviewed**
+badge.
 Read-only apart from **Clone to review**, with a **Refresh** in the header, plus *Open on GitHub / GitLab /
 Bitbucket* and *Copy link* alongside. Reach it with `Ctrl`/`⌘`+`Shift`+`M`,
 from the welcome screen, or from the command palette (*My work*).
@@ -1565,7 +1570,4 @@ review via its subscription login. The full list is under
   an API key), and the **Claude Code / Codex / GitHub Copilot / opencode
   CLIs** (keyless, via your subscription, or opencode's free hosted models).
   Separate models for generation vs. review; live model lists in a
-  searchable picker (the opencode, Codex, and Copilot CLI catalogs included).
-- **Custom and LAN servers**: point Ollama or an OpenAI-compatible endpoint
-  at a box on your network, not just `localhost`. Non-built-in hosts must be
-  added to the **Allowe
+  sea

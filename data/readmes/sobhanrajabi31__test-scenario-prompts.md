@@ -2,22 +2,21 @@
 
 # 🧪 Test Scenario Prompts
 
-### پرامپت ساخت سناریو های تست پروژه
+**A single prompt that turns any codebase into a complete, interactive manual-QA test book.**
 
-**یک پرامپت که هر کدبیسی را به یک سند تست دستی کامل و تعاملی تبدیل می‌کند.**
+Feed it your source files. Get back one standalone HTML file — hundreds of judgeable test cases in Action and Expected Result format,
+pass/fail tracking, live progress, search, filters, and persistence. No build step. No dependencies.
 
-فایل‌های سورس را می‌دهی، یک فایل HTML مستقل تحویل می‌گیری — صدها تست قابل‌قضاوت به صورت عمل و انتظار،
-ثبت وضعیت، پیشرفت زنده، جستجو، فیلتر و ذخیره‌سازی. بدون build، بدون وابستگی.
+Fill each marked value before running this prompts. Anything between [~ and ~] is a
+placeholder to be replaced; everything else is fixed instruction.
 
-پیش از اجرای این دستورات، مقادیر مشخص‌شده را تکمیل کنید. هر عبارتی که میان [~ و ~] قرار دارد، یک جای‌نگهدار (placeholder) است که باید جایگزین شود؛ سایر بخش‌ها دستورالعمل‌های ثابت هستند.
-
-صفحات با کمک هوش مصنوعی تولید شده است.
+These pages were created with AI assistance.
 
 [![Prompt](https://img.shields.io/badge/type-LLM%20prompt-4c8dff?style=flat-square)](#)
 [![Output](https://img.shields.io/badge/output-standalone%20HTML-2ea043?style=flat-square)](#)
 [![Deps](https://img.shields.io/badge/dependencies-zero-8b949e?style=flat-square)](#)
 [![Stack](https://img.shields.io/badge/stack-agnostic-d29922?style=flat-square)](#)
-[![License](https://img.shields.io/badge/license-MIT-f85149?style=flat-square)](#license)
+[![License](https://img.shields.io/badge/license-MIT-f85149?style=flat-square)](#-license)
 
 **[English](./README_EN.md)** · **[فارسی](./README.md)**
 
@@ -25,136 +24,98 @@
 
 </div>
 
-<hr>
+---
 
-<h2 dir="rtl" id="toc">📋 فهرست مطالب</h2>
+## 📋 Table of contents
 
-<div dir="rtl">
-<ul>
-<li><a href="#why">چرا این پرامپت وجود دارد</a></li>
-<li><a href="#output">خروجی چیست</a></li>
-<li><a href="#start">شروع سریع</a></li>
-<li><a href="#sections">پرامپت، بخش به بخش</a></li>
-<li><a href="#anatomy">تشریح یک ردیف تست خوب</a></li>
-<li><a href="#model">مدل داده</a></li>
-<li><a href="#example">نمونه خروجی</a></li>
-<li><a href="#tips">نکته‌هایی که واقعاً فرق ایجاد می‌کنند</a></li>
-<li><a href="#faq">پرسش‌های پرتکرار</a></li>
-<li><a href="#license">لایسنس</a></li>
-</ul>
-</div>
+- [Why this exists](#-why-this-exists)
+- [What you get](#-what-you-get)
+- [Quick start](#-quick-start)
+- [The prompt, section by section](#-the-prompt-section-by-section)
+- [Anatomy of a good test row](#-anatomy-of-a-good-test-row)
+- [The data model](#-the-data-model)
+- [Example output](#-example-output)
+- [Tips that make a real difference](#-tips-that-make-a-real-difference)
+- [FAQ](#-faq)
+- [License](#-license)
 
-<hr>
+---
 
-<h2 dir="rtl" id="why">🎯 چرا این پرامپت وجود دارد</h2>
+## 🎯 Why this exists
 
-<p dir="rtl">سندهای تست دستی معمولاً به سه دلیل قابل‌پیش‌بینی می‌پوسند:</p>
+Manual QA documents rot for three predictable reasons:
 
-<table dir="rtl">
-<thead>
-<tr><th align="right">مشکل</th><th align="right">در عمل چه شکلی است</th></tr>
-</thead>
-<tbody>
-<tr>
-<td align="right"><b>انتظارِ مبهم</b></td>
-<td align="right">«لاگین درست کار می‌کند.» دو تستر دو برداشت متفاوت می‌کنند و هیچ‌کدام نمی‌تواند باگ دقیقی ثبت کند.</td>
-</tr>
-<tr>
-<td align="right"><b>رفتار ساختگی</b></td>
-<td align="right">سند از اندپوینت یا پیام یا فلگی حرف می‌زند که اصلاً در کد نیست. تستر دنبال چیزی می‌گردد که وجود ندارد.</td>
-</tr>
-<tr>
-<td align="right"><b>اجرای بدون ردگیری</b></td>
-<td align="right">دویست ردیف در یک اسپردشیت؛ کسی نمی‌داند کدام‌ها واقعاً اجرا شده‌اند و با بستن تب همه‌چیز از بین می‌رود.</td>
-</tr>
-</tbody>
-</table>
+| Problem | What it looks like in practice |
+| :-- | :-- |
+| **Vague expectations** | "Login works correctly." Two testers read that two ways, and neither can file a precise bug. |
+| **Invented behavior** | The doc describes an endpoint, a message, or a flag that never existed in the code. The tester chases ghosts. |
+| **Untracked runs** | 200 rows in a spreadsheet, nobody knows which were actually executed, progress dies when the tab closes. |
 
-<p dir="rtl">این پرامپت هر سه را از پایه حل می‌کند:</p>
+This prompt fixes all three by construction:
 
-<div dir="rtl">
-<ul>
-<li><b>هر انتظار باید قابل‌قضاوت باشد</b> — یک عدد، یک رشتهٔ دقیق، تعداد ریکوئست، یا وجود و نبودِ یک کلید استوریج. عبارتی مثل <code dir="ltr">works correctly</code> صراحتاً ممنوع است.</li>
-<li><b>هیچ‌چیز نباید ساخته شود</b> — نام‌ها و روت‌ها و پیام‌ها و ثابت‌ها مستقیماً از کد واقعی برداشته می‌شوند. ابهامِ واقعی به‌جای حدس‌زدن، به تستی با عنوان <code dir="ltr">undefined behavior — needs a decision</code> تبدیل می‌شود.</li>
-<li><b>پیشرفت ذخیره می‌شود</b> — وضعیت هر ردیف در <code dir="ltr">localStorage</code> زیر یک کلید نسخه‌دار می‌نشیند، همراه شمارنده‌های زنده و پیشرفت جداگانهٔ هر بخش.</li>
-</ul>
-</div>
+- **Every expectation must be judgeable** — an exact string, a number, a request count, the presence or absence of a storage key. `"works correctly"` is explicitly banned.
+- **Nothing may be invented** — names, routes, messages and constants are lifted from the real code. Genuine ambiguity becomes a test titled `undefined behavior — needs a decision` instead of a guess.
+- **Progress is persisted** — pass/fail/N-A per row, saved to `localStorage` under one versioned key, with live counters and per-section progress.
 
-<blockquote dir="rtl">
-<p><b>ℹ️ نکته</b></p>
-<p>ارزشمندترین تست‌ها همان‌هایی هستند که پرامپت عمداً شکارشان می‌کند: <b>گاردها، فالبک‌ها، و تمایزهایی که نویسندهٔ کد بین حالت‌های خطا قائل شده است.</b> وقتی «آفلاین» و «رمز اشتباه» به یک پیام واحد فرو می‌ریزند، هیچ کرشی رخ نمی‌دهد و هیچ تستی فیل نمی‌شود — محصول فقط بی‌سروصدا بدتر می‌شود. این پرامپت دقیقاً همین دسته از باگ‌ها را می‌گیرد.</p>
-</blockquote>
+> [!NOTE]
+> The highest-value tests are the ones the prompt hunts for on purpose: **guards, fallbacks, and the distinctions the author drew between error states.** When "offline" and "invalid password" collapse into the same message, nothing crashes and no test fails — the product just quietly gets worse. Those are the bugs this catches.
 
-<hr>
+---
 
-<h2 dir="rtl" id="output">📦 خروجی چیست</h2>
+## 📦 What you get
 
-<p dir="rtl">یک فایل. با دابل‌کلیک باز می‌شود. آفلاین کار می‌کند.</p>
+One file. Opens on double-click. Works offline.
 
-```text
+```
 your-project/
 ├── src/
 └── scenarios.html   ← the entire deliverable
 ```
 
-<table dir="rtl">
-<tr>
-<td width="50%" valign="top" align="right">
+<table>
+<tr><td width="50%" valign="top">
 
-<b>ردگیری</b>
-<ul>
-<li>سه دکمهٔ وضعیت برای هر ردیف</li>
-<li>کلیک روی دکمهٔ فعال، آن را پاک می‌کند</li>
-<li>کل ردیف با وضعیتش تغییر رنگ می‌دهد</li>
-<li>ذخیره در <code dir="ltr">localStorage</code> با کلید نسخه‌دار</li>
-</ul>
+**Tracking**
+- ✓ pass / ✕ fail / – N/A per row
+- Click the active button to clear it
+- Whole row recolors with its state
+- Saved to `localStorage`, versioned key
 
-</td>
-<td width="50%" valign="top" align="right">
+</td><td width="50%" valign="top">
 
-<b>پیمایش</b>
-<ul>
-<li>نوار چسبان با شمارش کامل وضعیت‌ها</li>
-<li>نوار پیشرفت کوچک برای هر بخش</li>
-<li>جستجوی زنده در تمام متن تست‌ها</li>
-<li>فیلتر: همه، انجام‌نشده، قبول، رد</li>
-</ul>
+**Navigation**
+- Sticky bar: pass / fail / N-A / remaining
+- Mini progress + `done/total` per section
+- Live search across all test text
+- Filters: all / not-done / pass / fail
 
-</td>
-</tr>
-<tr>
-<td valign="top" align="right">
+</td></tr>
+<tr><td valign="top">
 
-<b>ساختار</b>
-<ul>
-<li>بخش‌های تاشو و دکمهٔ باز و بستن همه</li>
-<li>فهرست کناری با هایلایت هنگام اسکرول</li>
-<li>بازگشت به بالا و ریست همه با تأیید</li>
-<li>شناسهٔ پایدار مثل <code dir="ltr">3.8.1</code> برای گزارش باگ</li>
-</ul>
+**Structure**
+- Collapsible sections + expand-all
+- Sidebar TOC, highlights on scroll
+- Back-to-top, reset-all with confirm
+- Stable IDs (`3.8.1`) for bug reports
 
-</td>
-<td valign="top" align="right">
+</td><td valign="top">
 
-<b>جزئیات</b>
-<ul>
-<li>پالت رنگ برداشته‌شده از CSS خود پروژه</li>
-<li>ریسپانسیو تا ۳۶۰ پیکسل و استایل چاپ</li>
-<li>احترام به <code dir="ltr">prefers-reduced-motion</code></li>
-<li>رندر از یک آرایهٔ JS و مقاوم در برابر XSS</li>
-</ul>
+**Craft**
+- Palette taken from your project's CSS
+- Responsive to 360 px, print stylesheet
+- Respects `prefers-reduced-motion`
+- Rendered from one JS array, XSS-safe
 
-</td>
-</tr>
+</td></tr>
 </table>
 
-<hr>
+---
 
-<h2 dir="rtl" id="start">🚀 شروع سریع</h2>
+## 🚀 Quick start
 
-<p dir="rtl"><b>۱. پرامپت را کپی کن</b> داخل ایجنتت — هر ابزاری که بتواند فایل بخواند و یک فایل بنویسد.</p>
+**1. Copy the prompt** into your agent (Claude Code, Cursor, Copilot Chat — anything that can read files and write one).
 
-<p dir="rtl"><b>۲. پروفایل بالای پرامپت را پر کن.</b> هر جای‌نگهدارِ داخل علامت‌های راهنما جایگزین می‌شود؛ بقیهٔ متن دقیقاً همان‌طور که هست باقی می‌ماند.</p>
+**2. Fill in the profile** at the top. Every `[~…~]` placeholder gets replaced; everything else stays exactly as written.
 
 ```diff
 - Target paths (files or folders to read): [~…~]
@@ -163,250 +124,155 @@ your-project/
 - Backend stack: [~…~]
 + Backend stack: ASP.NET Core 8 (C#), EF Core, JWT auth
 
-- Document language: [~…~]
-+ Document language: Persian
-- Text direction: [~…~]
-+ Text direction: RTL
-
-- Numeral style in rendered output: [~…~]
-+ Numeral style in rendered output: Eastern Arabic (۰-۹)
+- Frontend stack: [~…~]
++ Frontend stack: vanilla JS + HTML/CSS, no framework, no build step
 
 - Output file name: [~…~]
 + Output file name: scenarios.html
 ```
 
-<p dir="rtl"><b>۳. اجرا کن.</b> ایجنت کد را می‌خواند و بعد فایل خروجی را کنار همان کد می‌نویسد.</p>
+**3. Run it.** The agent reads your code, then writes the single output file next to it.
 
-<p dir="rtl"><b>۴. فایل خروجی را باز کن</b> و تست را شروع کن. پیشرفت خودش ذخیره می‌شود.</p>
+**4. Open `scenarios.html`** and start testing. Progress saves itself.
 
-<blockquote dir="rtl">
-<p><b>💡 توصیه</b></p>
-<p>مسیرهای هدف را به فایل‌هایی بده که منطق جالب در آن‌هاست: احراز هویت، کلاینت HTTP، اعتبارسنجی، مدیریت خطا. دادنِ کل مونوریپو سند را عمیق‌تر نمی‌کند، سطحی‌ترش می‌کند.</p>
-</blockquote>
+> [!TIP]
+> Point *Target paths* at the files that hold the interesting logic — auth, the HTTP client, validation, error handling. Pointing it at an entire monorepo produces a shallower document, not a better one.
 
-<hr>
+---
 
-<h2 dir="rtl" id="sections">🧩 پرامپت، بخش به بخش</h2>
+## 🧩 The prompt, section by section
 
 <details open>
-<summary><b>بخش ۰ — پروفایل پروژه</b></summary>
+<summary><b>Section 0 — Project profile</b></summary>
+
 <br>
 
-<p dir="rtl">تابلوی کنترل. همه‌چیز از اینجا خوانده می‌شود و همین است که پرامپت را مستقل از استک می‌کند.</p>
+The switchboard. Everything downstream reads from here, which is what makes the prompt stack-agnostic.
 
-<table dir="rtl">
-<thead>
-<tr><th align="right">فیلد</th><th align="right">چرا مهم است</th></tr>
-</thead>
-<tbody>
-<tr>
-<td align="right"><code dir="ltr">Target paths</code></td>
-<td align="right">تنها فایل‌هایی که ایجنت اجازهٔ خواندنشان را دارد. یک گاردریل هم هست، چون نباید جای دیگری سرک بکشد.</td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">Project type</code></td>
-<td align="right">تعیین می‌کند سند به تست مرورگری نیاز دارد یا تست ترمینالی یا هر دو.</td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">Backend / Frontend stack</code></td>
-<td align="right">ابزار درست را انتخاب می‌کند. مثلاً دستور ریست دیتابیس، مکانیزم ذخیره‌سازی سمت کلاینت، و اینکه کلاینت HTTP کدام باشد.</td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">Other moving parts</code></td>
-<td align="right">صف‌ها و کران‌جاب‌ها و وبهوک‌ها. هرکدام یک بخش اضافه می‌کند، چون باگ‌های زمان‌بندی و تلاش مجدد همان‌جا زندگی می‌کنند.</td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">Document language / direction</code></td>
-<td align="right">بومی‌سازی کامل، شامل چیدمان راست‌به‌چپ.</td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">Body font / Code font</code></td>
-<td align="right">فونت متن در برابر فونت کد و شناسه‌ها. کد ویژگی‌های <code dir="ltr">direction:ltr</code> و <code dir="ltr">unicode-bidi:isolate</code> می‌گیرد تا داخل متن فارسی به‌هم نریزد.</td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">Numeral style</code></td>
-<td align="right">ارقام لاتین یا ارقام فارسی.</td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">Theme / Output format</code></td>
-<td align="right">تم تیره یا روشن، و خروجی HTML یا Markdown.</td>
-</tr>
-</tbody>
-</table>
+| Field | Why it matters |
+| :-- | :-- |
+| `Target paths` | The only files the agent may read. Also a guardrail — it must not wander. |
+| `Project type` | Decides whether the doc needs browser tests, CLI tests, or both. |
+| `Backend / Frontend stack` | Picks the tooling: `dotnet ef database drop` vs `npx prisma migrate reset`, `localStorage` vs `SecureStore`, `curl` vs `.http` files. |
+| `Other moving parts` | Queues, cron, webhooks. Each one adds a section — timing and retry bugs live here. |
+| `Document language` / `direction` | Full localization, including RTL layout. |
+| `Body font` / `Code font` | Prose vs. code/IDs. Code gets `direction:ltr` + `unicode-bidi:isolate` so it never scrambles inside RTL prose. |
+| `Numeral style` | Western Arabic `0-9` or Eastern Arabic `٠-٩`. |
+| `Theme` / `Output format` | `dark`/`light`, `html`/`md`. |
 
 </details>
 
 <details>
-<summary><b>بخش ۱ — اول کد را بخوان</b></summary>
+<summary><b>Section 1 — Read the code first</b></summary>
+
 <br>
 
-<p dir="rtl">قاعده‌ای که خروجی را قابل‌اعتماد می‌کند. چهار محدودیت دارد:</p>
+The rule that makes the output trustworthy. Four constraints:
 
-<div dir="rtl">
-<ol>
-<li><b>کامل بخوان، حدس نزن.</b></li>
-<li><b>نام‌های واقعی را بردار:</b> توابع، کلاس‌های CSS، کلیدهای استوریج، روت‌ها، رشته‌های خطا، و ثابت‌هایی مثل تایم‌اوت و طول عمر توکن و حداقل طول.</li>
-<li><b>هرگز نساز.</b> نه API، نه تابع، نه پیام. ابهام به یک تست با عنوان «رفتار تعریف‌نشده، نیازمند تصمیم» تبدیل می‌شود، نه به داستان.</li>
-<li><b>منطق عامدانه را پیدا کن:</b> گاردها، فالبک‌ها، و تمایزهایی که نویسنده بین حالت‌های خطا گذاشته است.</li>
-</ol>
-</div>
+1. **Read completely, do not guess.**
+2. **Take real names** — functions, CSS classes, storage keys, routes, error strings, constants (timeouts, token lifetimes, min lengths).
+3. **Never invent** an API, function, or message. Ambiguity becomes `undefined behavior — needs a decision`, not fiction.
+4. **Find the deliberate logic** — guards, fallbacks, and the author's distinctions between error states.
 
-<blockquote dir="rtl">
-<p><b>⚠️ مهم</b></p>
-<p>قاعدهٔ سوم همان چیزی است که سند مفید را از سند خوش‌ظاهر جدا می‌کند. یک پیام خطای ساختگی، یک ساعت از وقت تستر را می‌گیرد و اعتمادش به تمام ردیف‌های دیگر را نابود می‌کند.</p>
-</blockquote>
+> [!IMPORTANT]
+> Rule 3 is what separates a useful document from a plausible-sounding one. An invented error message costs a tester an hour and destroys their trust in every other row.
 
 </details>
 
 <details>
-<summary><b>بخش ۲ — محتوای تست</b></summary>
+<summary><b>Section 2 — Test content</b></summary>
+
 <br>
 
-<p dir="rtl"><b>ساختار سند</b></p>
+**Document structure**
 
-<div dir="rtl">
-<ul>
-<li><b>بخش صفر، آماده‌سازی محیط.</b> تنظیماتی که قبل از تست باید عوض شوند، هرکدام با سه چیز: مقدار عادی، مقدار پیشنهادی برای تست، و <b>دلیلش</b>. کوتاه‌کردن طول عمر توکن از پانزده دقیقه به دو دقیقه، یک تست انقضای غیرقابل‌اجرا را قابل‌اجرا می‌کند. به‌علاوه ابزارهای لازم و کلیدهای استوریج و متغیرهای محیطی و دستور ریست کامل.</li>
-<li><b>بخش‌های اصلی.</b> یکی برای هر ماژول یا صفحه یا فلو، شماره‌دار، با زیربخش‌های شماره‌دار.</li>
-<li><b>بخش سرتاسری.</b> فلوهای کامل از ابتدا تا انتها.</li>
-<li><b>دو جدول خلاصه</b> که پایین‌تر توضیح داده شده‌اند.</li>
-</ul>
-</div>
+- **Section 0 — Environment setup.** Settings to change before testing, each with *normal value → test value → **why***. Shortening a token lifetime from 15 minutes to 2 turns an unrunnable expiry test into a runnable one. Also: required tools, storage keys, env vars, and a full-reset command.
+- **Body sections** — one per module / page / flow, numbered, with numbered subsections.
+- **End-to-end section** — complete flows, start to finish.
+- **Two summary tables** — see below.
 
-<p dir="rtl"><b>قواعد هر ردیف</b></p>
+**Rules for every row**
 
-<table dir="rtl">
-<thead>
-<tr><th align="right">قاعده</th><th align="right">در عمل</th></tr>
-</thead>
-<tbody>
-<tr>
-<td align="right">دقیقاً دو ستون</td>
-<td align="right">ستون اقدام و ستون انتظار. در جدول‌های اعتبارسنجی، ستون اول می‌تواند ورودی باشد.</td>
-</tr>
-<tr>
-<td align="right">انتظار قابل‌قضاوت</td>
-<td align="right">یک عدد، یک پیام دقیق، تعداد ریکوئست، یا یک کلید استوریج. عبارت مبهم مجاز نیست.</td>
-</tr>
-<tr>
-<td align="right">شناسهٔ پایدار</td>
-<td align="right">مثل <code dir="ltr">3.8.1</code>، تا گزارش باگ بتواند به آن ارجاع بدهد.</td>
-</tr>
-<tr>
-<td align="right">رویدادِ رخ‌ندادنی، صریح</td>
-<td align="right">بنویس «هیچ ریکوئستی ارسال نمی‌شود» یا «توکن‌ها پاک نمی‌شوند» یا «صفحه ری‌لود نمی‌شود».</td>
-</tr>
-<tr>
-<td align="right">منطق طراحی</td>
-<td align="right">هرجا رفتار درست <i>به‌نظر</i> غلط می‌آید، تا کسی باگ اشتباه ثبت نکند.</td>
-</tr>
-<tr>
-<td align="right">یادداشت قرمز امنیتی</td>
-<td align="right">هرجا رفتارِ به‌ظاهر بی‌خطر در واقع یک آسیب‌پذیری است.</td>
-</tr>
-</tbody>
-</table>
+| Rule | In practice |
+| :-- | :-- |
+| Exactly two columns | **Action** and **Expectation** (or **Input** for validation tables). |
+| Judgeable expectation | A number, an exact message, a request count, a storage key. Vague wording is not allowed. |
+| Stable ID | `3.8.1`, so a bug report can cite it. |
+| Explicit non-events | Say **"no request is sent"**, "tokens are not cleared", "the page does not reload". |
+| Design rationale | Wherever correct behavior *looks* wrong, so nobody files a false bug. |
+| Red security note | Wherever harmless-looking behavior is actually a vulnerability. |
 
-<p dir="rtl"><b>چک‌لیست پوشش:</b> مرزهای اعتبارسنجی شامل خالی و فقط‌فاصله و یکی‌کمتر و یکی‌بیشتر و پیست و کاراکتر غیرمجاز · آفلاین و سرور خاموش · انقضای زمانی · دابل‌کلیک سریع · پاسخ ناقص یا خراب · حملهٔ XSS و ورودی غیرلاتین · هم‌زمانی چند تب و ریکوئست‌های در جریان · دسترس‌پذیری با کیبورد · چیدمان ریسپانسیو · و احترام به کاهش انیمیشن.</p>
+**Coverage checklist** — validation boundaries (empty, whitespace-only, one under, one over, paste, illegal chars) · offline / server-down · time-based expiry · rapid double-click · partial or malformed responses · XSS and non-ASCII · concurrency (tabs, in-flight requests) · keyboard accessibility · responsive layout · `prefers-reduced-motion`.
 
-<p dir="rtl"><b>دو جدول خلاصه</b> همان بخشی است که بقیه از سندشان کپی می‌کنند:</p>
+**The two summary tables** are the part people copy into their own docs:
 
-<table dir="rtl">
-<thead>
-<tr><th align="right">جدول</th><th align="right">قاعده</th></tr>
-</thead>
-<tbody>
-<tr><td align="right">🔴 خطا حتماً باید ظاهر شود</td><td align="right">نبودنِ خطا، خودش باگ است.</td></tr>
-<tr><td align="right">🟢 هیچ خطایی نباید ظاهر شود</td><td align="right">هر خطا یا بنر یا خروج از حسابی اینجا، باگ است.</td></tr>
-</tbody>
-</table>
+| Table | The rule |
+| :-- | :-- |
+| 🔴 **An error MUST appear** | Absence of the error is the bug. |
+| 🟢 **No error MAY appear** | Any error, banner, or logout here is the bug. |
 
-<p dir="rtl">جدول دوم همان چیزی است که کسی خودش نمی‌نویسد، و دقیقاً جایی است که رگرسیون‌های بی‌صدا گیر می‌افتند. خارج‌شدن از حساب هنگام یک قطعی لحظه‌ای شبکه، هیچ تستی را نمی‌شکند و هیچ اکسپشنی پرتاب نمی‌کند. فقط به کاربر یاد می‌دهد هر بار که وای‌فای تپق زد، رمزش را دوباره تایپ کند.</p>
+The second table is the one nobody writes on their own — and it's where silent regressions get caught. A logout on a network hiccup breaks no test and throws no exception. It just teaches users to retype their password whenever the wifi stutters.
 
 </details>
 
 <details>
-<summary><b>بخش ۳ — تحویل‌دادنی</b></summary>
+<summary><b>Section 3 — Deliverable</b></summary>
+
 <br>
 
-<p dir="rtl">یک فایل مستقل، نوشته‌شده کنار کد. بدون build، بدون نصب، بدون فایل جانبی.</p>
+One standalone file, written next to the code. No build step, no installs, no side files.
 
-<div dir="rtl">
-<ul>
-<li><b>حالت HTML:</b> باید با دابل‌کلیک باز شود، و کل سند باید از <b>یک مدل دادهٔ واحد جاوااسکریپت</b> در انتهای فایل رندر شود. هدف این است که اضافه‌کردن یک تست، فقط اضافه‌کردن یک ردیف آرایه باشد.</li>
-<li><b>حالت Markdown:</b> فقط جدول و تیتر ساده، شناسه در سلول اول، و یک ستون چک‌باکس به‌جای کنترل‌های تعاملی.</li>
-<li><b>هیچ‌چیز حذف نشود.</b> اگر سند مبدأیی داده‌ای، هر جدول و یادداشت و بلوک کد در آن باید منتقل شود.</li>
-</ul>
-</div>
+- **`html`** — must open on double-click, and the whole document must render from **a single JavaScript data model** at the bottom. Goal: *adding a test = adding one array row.*
+- **`md`** — plain tables and headings, IDs in the first cell, a `[ ]` checkbox column replacing the interactive controls.
+- **Drop nothing.** If you supplied a source document, every table, note, and code block in it carries over.
 
 </details>
 
 <details>
-<summary><b>بخش ۴ — امکانات تعاملی، فقط در حالت HTML</b></summary>
+<summary><b>Section 4 — Interactive features (HTML only)</b></summary>
+
 <br>
 
-<p dir="rtl">سه دکمه برای هر ردیف · کلیک برای پاک‌کردن وضعیت · رنگ‌گرفتن کل ردیف · ذخیره‌سازی زیر یک کلید <b>نسخه‌دار</b> · نوار پیشرفت چسبان با شمارنده‌های زنده · نوار کوچک و شمارندهٔ انجام‌شده از کل برای هر بخش · جستجوی زنده · چهار فیلتر وضعیت · بخش‌های تاشو · دکمهٔ باز و بستن همه · فهرست کناری با هایلایت اسکرول · بازگشت به بالا · ریست همه با تأیید.</p>
+Three buttons per row · click-to-clear · row-level coloring · `localStorage` under one **versioned** key · sticky progress bar with live counts · per-section mini bar and `done/total` · live search · all/not-done/pass/fail filters · collapsible sections · expand-all · sidebar TOC with scroll highlighting · back-to-top · reset-all with confirmation.
 
-<p dir="rtl">نسخه‌داربودنِ کلید استوریج مهم است: با بالابردن نسخه، همهٔ تسترها از صفر شروع می‌کنند به‌جای اینکه نتیجه‌هایی را به ارث ببرند که به ردیف‌های دیگری اشاره می‌کردند.</p>
+The version in the storage key matters: bump it and every tester starts clean instead of inheriting verdicts that referred to different rows.
 
 </details>
 
 <details>
-<summary><b>بخش ۵ — طراحی</b></summary>
+<summary><b>Section 5 — Design</b></summary>
+
 <br>
 
-<div dir="rtl">
-<ul>
-<li>فونت متن برای نثر، و فونت کد <b>فقط</b> برای کد و شناسه‌ها.</li>
-<li>کد ویژگی‌های <code dir="ltr">direction:ltr</code> و <code dir="ltr">unicode-bidi:isolate</code> می‌گیرد. در سند راست‌به‌چپ این غیرقابل‌مذاکره است، وگرنه یک مسیر سادهٔ لاتین وسط جملهٔ فارسی وارونه رندر می‌شود.</li>
-<li><b>پالت رنگ از متغیرهای CSS خود پروژه</b> برداشته می‌شود تا سند شبیه محصول باشد. اگر متغیری وجود نداشت، یک پالت حرفه‌ای و آرام متناسب با تم انتخابی.</li>
-<li>خوانایی مقدم بر تزئین: ارتفاع خط سخاوتمندانه، سلسله‌مراتب روشن، ردیف‌های کارت‌مانند، و بوردر نرم.</li>
-<li>رنگ یادداشت‌ها معنادار است: 🔵 اطلاع · 🟡 هشدار · 🔴 خطر و امنیت.</li>
-<li>ریسپانسیو تا <b>۳۶۰ پیکسل</b>، یعنی ستون‌ها روی هم می‌روند و هدرهای چسبان چسبندگی‌شان را رها می‌کنند. استایل چاپ هم همه‌چیز را باز می‌کند و کنترل‌ها و سایدبار را مخفی.</li>
-</ul>
-</div>
+- Body font for prose, code font for **code and IDs only**.
+- Code gets `direction:ltr` and `unicode-bidi:isolate` — non-negotiable in RTL documents, where a bare `/api/auth/refresh` otherwise renders scrambled.
+- **Palette taken from the project's own CSS variables**, so the doc looks like it belongs to the product. No variables? A restrained professional palette for the chosen theme.
+- Readability over decoration: generous line height, clear hierarchy, card-like rows, soft borders.
+- Meaningful note colors — 🔵 info · 🟡 warning · 🔴 danger/security.
+- Responsive to **360 px** (columns stack, sticky headers give up stickiness). Print stylesheet: everything expanded, controls and sidebar hidden. Respects `prefers-reduced-motion`.
 
 </details>
 
 <details>
-<summary><b>بخش ۶ — قواعد نهایی</b></summary>
+<summary><b>Section 6 — Final rules</b></summary>
+
 <br>
 
-<table dir="rtl">
-<thead>
-<tr><th align="right">قاعده</th><th align="right">چرا</th></tr>
-</thead>
-<tbody>
-<tr>
-<td align="right">رندر با <code dir="ltr">textContent</code> یا escape درست</td>
-<td align="right">سندی که دربارهٔ XSS حرف می‌زند، خودش نباید تزریق‌پذیر باشد.</td>
-</tr>
-<tr>
-<td align="right">نوشتن <code dir="ltr">\x3Cscript</code> داخل رشته‌های JS</td>
-<td align="right">یک تگ بستهٔ واقعی داخل رشته، بلوک اسکریپت را می‌بندد و فایل را خراب می‌کند.</td>
-</tr>
-<tr>
-<td align="right">گزارش تعداد کل تست‌ها و بخش‌ها</td>
-<td align="right">اولین بررسی سلامتِ پوشش.</td>
-</tr>
-<tr>
-<td align="right">ساخته‌شدن فقط همان یک فایل</td>
-<td align="right">بدون مارک‌داون اضافی و بدون خروجی جانبی.</td>
-</tr>
-<tr>
-<td align="right">استفاده فقط از مسیرهای داده‌شده</td>
-<td align="right">ایجنت بدون اجازه نباید جای دیگری را بگردد.</td>
-</tr>
-</tbody>
-</table>
+| Rule | Why |
+| :-- | :-- |
+| Render via `textContent` or proper escaping | The QA document about XSS must not itself be injectable. |
+| Write `\x3Cscript` inside JS strings | A literal `</script>` in a string terminates the block and breaks the file. |
+| Report total test and section count | Your first sanity check on coverage. |
+| Create only that one file | No stray markdown, no side output. |
+| Use only the given paths | The agent must not explore elsewhere without permission. |
 
 </details>
 
-<hr>
+---
 
-<h2 dir="rtl" id="anatomy">🔍 تشریح یک ردیف تست خوب</h2>
+## 🔍 Anatomy of a good test row
 
-<p dir="rtl">تفاوت بین ردیفی که تستر می‌تواند رویش اقدام کند و ردیفی که ردش می‌کند:</p>
+The difference between a row a tester can act on and a row they'll skip:
 
 ```diff
 - Action:      Test the login form
@@ -420,27 +286,25 @@ your-project/
 +              class `.field--error`; no request is sent (Network tab stays empty).
 ```
 
-<p dir="rtl">سه چیز عوض شد. اقدام <b>قابل بازتولید</b> است، یعنی ورودی دقیق و کلیک دقیق. انتظار، <b>رشتهٔ دقیق</b> و <b>کلاس CSS دقیق</b> را نام می‌برد. و رویدادِ رخ‌ندادنی <b>صریح</b> است، یعنی «هیچ ریکوئستی ارسال نمی‌شود» خودش ادعای اصلی است و در تب Network قابل راستی‌آزمایی.</p>
+Three things changed. The action is **reproducible** (exact input, exact click). The expectation names the **exact string** and the **exact CSS class**. And the non-event is **explicit** — "no request is sent" is the actual assertion, verifiable in the Network tab.
 
-<p dir="rtl">حالا دو نوع یادداشت، که پرامپت آنجا نانش را درمی‌آورد:</p>
+Now the two annotation types, which is where the prompt earns its keep:
 
-<blockquote dir="rtl">
-<p><b>ℹ️ منطق طراحی</b> — ردیف <code dir="ltr">1.2.4</code></p>
-<p>رمزی که فقط فاصله است، همان‌طور که تایپ شده ارسال می‌شود و trim نمی‌شود. <i>حذف فاصله‌های رمز یعنی تغییر بی‌صدای اعتبارنامه‌ای که کاربر شاید عمداً انتخابش کرده. فقط ایمیل trim می‌شود.</i></p>
-<p>بدون این یادداشت، یک تسترِ دقیق موضوع را به‌عنوان باگ ثبت می‌کند و یک نفر یک بعدازظهر رویش وقت می‌گذارد.</p>
-</blockquote>
+> [!NOTE]
+> **ℹ️ Design rationale** — `1.2.4` · A password of only spaces is sent as typed, not trimmed.
+> *Trimming a password would silently change a credential a user may legitimately have chosen. Only the email is trimmed.*
+> Without this note, a thorough tester files "password not trimmed" as a bug and someone spends an afternoon on it.
 
-<blockquote dir="rtl">
-<p><b>🔒 امنیت</b> — ردیف <code dir="ltr">1.2.7</code></p>
-<p>پیام رمز اشتباه و پیام حساب ناموجود باید <b>بایت‌به‌بایت یکسان</b> باشند. <i>هر تفاوتی در متن، یک آسیب‌پذیری شمارش کاربر است.</i></p>
-<p>این به نظر یک ایراد نگارشی می‌آید. در واقع یک بردار برداشت حساب کاربری است.</p>
-</blockquote>
+> [!CAUTION]
+> **🔒 Security** — `1.2.7` · The message for a wrong password and for an unknown account must be **byte-identical**.
+> *Any wording difference is a user-enumeration vulnerability.*
+> This looks like a copywriting nitpick. It is an account-harvesting vector.
 
-<hr>
+---
 
-<h2 dir="rtl" id="model">🗂 مدل داده</h2>
+## 🗂 The data model
 
-<p dir="rtl">هر چیزی در خروجی HTML از یک آرایه رندر می‌شود. اضافه‌کردن تست یعنی اضافه‌کردن یک آبجکت:</p>
+Everything in the HTML output renders from one array. Adding a test is adding one object:
 
 ```js
 {
@@ -456,9 +320,7 @@ your-project/
 }
 ```
 
-<p dir="rtl">کلید <code dir="ltr">id</code> شناسهٔ پایدار است، <code dir="ltr">a</code> ستون اقدام، <code dir="ltr">e</code> ستون انتظار، و <code dir="ltr">note</code> همان یادداشت رنگی با سه نوع اطلاع و هشدار و امنیت.</p>
-
-<p dir="rtl">ردیف‌ها داخل گروه، و گروه‌ها داخل بخش قرار می‌گیرند:</p>
+Rows nest into groups, groups into sections:
 
 ```js
 const SECTIONS = [
@@ -467,140 +329,131 @@ const SECTIONS = [
       cols: ['Action', 'Expectation'],
       rows: [ /* … */ ] }
   ]},
-  // kind:'plain'  →  reference table, no pass/fail buttons
-  { id: '9', title: 'Summary — An error MUST appear', kind: 'plain', groups: [ /* … */ ] }
+  // kind:'plain' → reference table, no pass/fail buttons
+  { id: '9', title: 'Summary — "An error MUST appear"', kind: 'plain', groups: [ /* … */ ] }
 ];
 ```
 
-<p dir="rtl">فرار از کاراکترهای خطرناک به‌صورت متمرکز انجام می‌شود: هر رشته اول کامل escape می‌شود و بعد فقط یک لیست ثابت از تگ‌های درون‌خطی دوباره فعال می‌گردد. نوشتن محتوا راحت می‌ماند و سند تزریق‌ناپذیر.</p>
+Escaping is handled centrally: every string is escaped, then a fixed allowlist of inline tags (`<b>`, `<code>`, `<kbd>`, `<i>`) is re-enabled. Authoring stays comfortable; the document stays non-injectable.
 
-<hr>
+---
 
-<h2 dir="rtl" id="example">🖼 نمونه خروجی</h2>
+## 🖼 Example output
 
-<p dir="rtl">اجرای مرجع در این ریپو روی یک برنامهٔ تک‌صفحه‌ای به نام catalog-service انجام شده، با بک‌اند ASP.NET Core 8 و EF Core و JWT، و فرانت‌اند جاوااسکریپت خالص. نتیجه <b>۱۱۳ تست قابل‌بررسی در ۱۱ بخش</b> است:</p>
+The reference run in this repo targets a `catalog-service` SPA — ASP.NET Core 8 + EF Core + JWT, vanilla JS frontend:
 
-<table dir="rtl">
-<thead>
-<tr><th align="right">شماره</th><th align="right">بخش</th><th align="right">تعداد</th></tr>
-</thead>
-<tbody>
-<tr><td align="right"><code dir="ltr">0</code></td><td align="right">آماده‌سازی محیط</td><td align="right">۲۲ ردیف مرجع</td></tr>
-<tr><td align="right"><code dir="ltr">1</code></td><td align="right">فرم لاگین و اعتبارسنجی ورودی</td><td align="right">۱۸ تست</td></tr>
-<tr><td align="right"><code dir="ltr">2</code></td><td align="right">احراز هویت و طول عمر توکن و نشست</td><td align="right">۲۵ تست</td></tr>
-<tr><td align="right"><code dir="ltr">3</code></td><td align="right">لیست کاتالوگ و جستجو و صفحه‌بندی</td><td align="right">۱۴ تست</td></tr>
-<tr><td align="right"><code dir="ltr">4</code></td><td align="right">فرم ساخت و ویرایش آیتم</td><td align="right">۱۹ تست</td></tr>
-<tr><td align="right"><code dir="ltr">5</code></td><td align="right">آفلاین و سرور خاموش و پاسخ خراب</td><td align="right">۱۰ تست</td></tr>
-<tr><td align="right"><code dir="ltr">6</code></td><td align="right">هم‌زمانی و دابل‌کلیک و چند تب</td><td align="right">۸ تست</td></tr>
-<tr><td align="right"><code dir="ltr">7</code></td><td align="right">دسترس‌پذیری و کیبورد و چیدمان</td><td align="right">۱۰ تست</td></tr>
-<tr><td align="right"><code dir="ltr">8</code></td><td align="right">فلوهای سرتاسری، شامل دو مورد نیازمند تصمیم</td><td align="right">۹ تست</td></tr>
-<tr><td align="right"><code dir="ltr">9</code></td><td align="right">خلاصه، خطا حتماً باید ظاهر شود</td><td align="right">۱۹ ردیف</td></tr>
-<tr><td align="right"><code dir="ltr">10</code></td><td align="right">خلاصه، هیچ خطایی نباید ظاهر شود</td><td align="right">۲۱ ردیف</td></tr>
-</tbody>
-</table>
+```
+113 checkable tests · 11 sections
 
-<p dir="rtl">چند ردیف نمونه از خود سند:</p>
+0   Environment setup ................. 22 reference rows
+1   Login form — input validation ..... 18 tests
+2   Authentication, JWT and session ... 25 tests
+3   Catalog list — search, paging ..... 14 tests
+4   Item create / edit form ........... 19 tests
+5   Offline, server-down, malformed ... 10 tests
+6   Concurrency, double-click, tabs ...  8 tests
+7   Accessibility, keyboard, layout ... 10 tests
+8   End-to-end flows ..................  9 tests   ← incl. 2 "needs a decision"
+9   Summary — an error MUST appear .... 19 rows
+10  Summary — no error MAY appear ..... 21 rows
+```
 
-<table dir="rtl">
-<thead>
-<tr><th align="right">شناسه</th><th align="right">اقدام</th><th align="right">انتظار</th></tr>
-</thead>
-<tbody>
-<tr>
-<td align="right"><code dir="ltr">1.1.6</code></td>
-<td align="right">پیست‌کردن یک ایمیل با حروف بزرگ و فاصله‌های اضافی در دو طرف</td>
-<td align="right">پذیرفته می‌شود و بدنهٔ ریکوئست نسخهٔ trim و کوچک‌شدهٔ آن را حمل می‌کند. ℹ️ <i>فیلد ورودی حروف بزرگ کاربر را نگه می‌دارد و فقط payload نرمال‌سازی می‌شود.</i></td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">2.4.1</code></td>
-<td align="right">بی‌کار ماندن تا بعد از طول عمر توکن، سپس کلیک روی یک آیتم</td>
-<td align="right">اول پاسخ <code dir="ltr">401</code>، بعد دقیقاً یک درخواست refresh با پاسخ <code dir="ltr">200</code>، و در آخر تلاش مجدد ریکوئست اصلی با <code dir="ltr">200</code>. <b>کاربر به صفحهٔ لاگین فرستاده نمی‌شود</b> و هیچ خطایی نمی‌بیند.</td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">5.1.1</code></td>
-<td align="right">آفلاین‌کردن شبکه از ابزار توسعه‌دهنده، سپس ارسال فرم لاگین</td>
-<td align="right">پیام مخصوص آفلاین نمایش داده می‌شود و <b>توکن‌ها پاک نمی‌شوند</b>. ⚠️ <i>آفلاین و رمز اشتباه هرگز نباید یک متن مشترک داشته باشند.</i></td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">6.2.3</code></td>
-<td align="right">گذاشتن توکن تا انقضا، سپس اقدام هم‌زمان در دو تب</td>
-<td align="right">هر تب حداکثر یک بار refresh می‌کند و توکن حاصل در <b>هر دو</b> تب معتبر است. ⚠️ <i>باگ کلاسیک چرخش توکن. سه بار تکرارش کن.</i></td>
-</tr>
-<tr>
-<td align="right"><code dir="ltr">8.3.1</code></td>
-<td align="right"><b>رفتار تعریف‌نشده، نیازمند تصمیم:</b> یک پیش‌نویس ذخیره‌شده وجود دارد و کاربر دیگری وارد می‌شود</td>
-<td align="right">در کد مشخص نشده. باید تصمیم گرفت: یا پیش‌نویس هنگام ورود پاک شود، یا به‌ازای شناسهٔ هر کاربر جدا نگه داشته شود. تا وقتی تصمیم گرفته نشده، هیچ‌کدام را باگ ثبت نکن.</td>
-</tr>
-</tbody>
-</table>
+Sample rows, verbatim:
 
-<hr>
+| ID | Action | Expectation |
+| :-- | :-- | :-- |
+| `1.1.6` | Paste `  User@Example.COM  ` with spaces | Accepted. Request body carries `"user@example.com"` — trimmed and lower-cased. Verify in Network → Payload. ℹ️ *The visible input keeps original casing; only the payload is normalized.* |
+| `2.4.1` | Idle past the token lifetime, then click an item | `401` → one `POST /api/auth/refresh` `200` → original request retried `200`. **The user is not sent to the login view** and sees no error. |
+| `5.1.1` | DevTools → Offline, then submit login | `You appear to be offline. Check your connection.` — and **tokens are not cleared**. ⚠️ *Offline and invalid-credentials must never share wording.* |
+| `6.2.3` | Let the token expire, act in two tabs in the same second | Each tab refreshes at most once; the resulting token is valid in **both** tabs. ⚠️ *Classic rotation bug — repeat 3 times.* |
+| `8.3.1` | **undefined behavior — needs a decision:** a draft exists while a different user signs in | Not specified in the code. Decide: (a) clear drafts on sign-in, or (b) namespace per user id. Until decided, file neither as a bug. |
 
-<h2 dir="rtl" id="tips">💡 نکته‌هایی که واقعاً فرق ایجاد می‌کنند</h2>
+---
 
-<p dir="rtl"><b>اول ساعت‌ها را کوتاه کن.</b> توکن پانزده‌دقیقه‌ای در عمل تست انقضا را غیرقابل‌اجرا می‌کند، چون کسی پایش نمی‌نشیند و ردیف بدون اجرا قبول می‌خورد. دو دقیقه واقعی‌اش می‌کند. همین برای طول عمر توکن تازه‌سازی و پنجرهٔ محدودیت نرخ هم صدق می‌کند. دقیقاً به همین دلیل بخش صفر برای هر تنظیم، هر سه مورد مقدار عادی و مقدار تست و دلیل را می‌خواهد.</p>
+## 💡 Tips that make a real difference
 
-<p dir="rtl"><b>اختلاف مجاز ساعت را صفر کن.</b> مقدار پیش‌فرض پنج‌دقیقه‌ای، توکن‌های خیلی بعد از انقضا را هم می‌پذیرد، پس یک تست انقضای درست، مردود به‌نظر می‌رسد. قبل از هر تست زمان‌محور صفرش کن، وگرنه دنبال باگی می‌گردی که وجود ندارد.</p>
+**Shorten the clocks first.** A 15-minute access token makes expiry tests unrunnable in practice — nobody sits through it, so the row gets marked pass without being executed. Two minutes makes it real. Same for refresh lifetimes and rate-limit windows. This is why Section 0 demands *normal → test → why* for every setting.
 
-<p dir="rtl"><b>تمام مدت ابزار توسعه‌دهنده را روی تب شبکه نگه دار.</b> حدود یک‌سوم انتظارها تعداد ریکوئست‌اند. «دقیقاً یک تازه‌سازی، نه سه‌تا» از روی رابط کاربری اصلاً دیده نمی‌شود، چون صفحه در هر دو حالت یکسان است.</p>
+**Kill the clock skew.** A default 5-minute `ClockSkew` accepts tokens well past expiry, so a correct expiry test appears to fail. Set it to `0` before testing anything time-based, or you'll chase a bug that isn't there.
 
-<p dir="rtl"><b>به یادداشت‌های قرمز اعتماد کن.</b> ردیف‌های امنیتی جایی‌اند که محصول سالم به‌نظر می‌رسد و نیست. پاسخ موفق در ردیف <code dir="ltr">2.3.4</code>، یعنی بازپخش توکن بعد از خروج از حساب، یعنی خروج اصلاً کسی را خارج نمی‌کند.</p>
+**Keep DevTools on Network the whole run.** Roughly a third of the expectations are request counts. "Exactly one refresh, not three" is invisible from the UI — the page looks identical either way.
 
-<p dir="rtl"><b>با تغییر ردیف‌ها، نسخهٔ استوریج را بالا ببر.</b> شماره‌گذاری مجدد تست‌ها درحالی‌که تسترها نتایج قدیمی را نگه داشته‌اند، بی‌صدا نتیجهٔ دیروز را به ردیف امروز می‌چسباند.</p>
+**Trust the red notes.** 🔒 rows are where the product looks fine and isn't. A `200` in `2.3.4` — replaying a token after logout — means logout doesn't log anyone out.
 
-<p dir="rtl"><b>ردیف‌های رقابتی را چند بار اجرا کن.</b> ردیف‌های <code dir="ltr">3.2.6</code> و <code dir="ltr">6.2.3</code> ذاتاً متناوب‌اند. یک بار قبول‌شدن چیز زیادی ثابت نمی‌کند، سه بار می‌کند.</p>
+**Bump the storage version when rows change.** Renumbering tests while testers hold old verdicts silently attaches yesterday's results to today's rows.
 
-<hr>
+**Re-run race rows several times.** `3.2.6` and `6.2.3` are intermittent by nature. One clean pass proves very little; three do.
 
-<h2 dir="rtl" id="faq">❓ پرسش‌های پرتکرار</h2>
+---
+
+## ❓ FAQ
 
 <details>
-<summary><b>بدون دادن کد هم کار می‌کند؟</b></summary>
+<summary><b>Does it work without giving it any code?</b></summary>
+
 <br>
-<p dir="rtl">بله، اما نتیجه را با دقت بخوان. بدون مسیر هدف، یک سند خوش‌ساخت تولید می‌کند که با مقادیر <b>نمونهٔ</b> محتمل برای استکِ اعلام‌شده پر شده؛ روت‌ها و پیام‌ها و کلیدهایی که واقعی به‌نظر می‌رسند ولی با هیچ کدی تطبیق داده نشده‌اند. به‌عنوان اسکلت یا دمو مفید است، اما قبل از اجرای واقعی باید هر ثابت را با کد اصلی جایگزین کنی. خروجی مرجع همین ریپو دقیقاً به همین شکل تولید شده و خودش هم این را از ابتدا اعلام می‌کند.</p>
+
+Yes, but read the result carefully. With no target paths it produces a well-shaped document populated with plausible **example** values for your declared stack — real-looking routes, messages, and storage keys that were never verified against anything. Useful as a skeleton or a demo; swap every constant against the actual code before a release run. The reference output in this repo was generated exactly this way, and says so up front.
+
 </details>
 
 <details>
-<summary><b>از چه استک‌هایی پشتیبانی می‌کند؟</b></summary>
+<summary><b>Which stacks does it support?</b></summary>
+
 <br>
-<p dir="rtl">هر استکی. فیلدهای استک در بخش صفر تمام تصمیم‌های ابزاری را هدایت می‌کنند: دستور ریست، مکانیزم ذخیره‌سازی، کلاینت HTTP، و حتی اینکه اصلاً تست مرورگری موضوعیت دارد یا نه. هیچ نظری دربارهٔ فریم‌ورک تو ندارد؛ دقیق توصیفش کن، ابزار خودش دنبالش می‌آید.</p>
+
+Any. The stack fields in Section 0 drive every tooling decision — reset commands, storage mechanism, HTTP client, whether browser tests apply at all. It has no opinion about your framework; describe it accurately and the tooling follows.
+
 </details>
 
 <details>
-<summary><b>چرا یک فایل، به‌جای یک ابزار مدیریت تست درست‌وحسابی؟</b></summary>
+<summary><b>Why one file instead of a proper test-management tool?</b></summary>
+
 <br>
-<p dir="rtl">چون دوام می‌آورد. یک فایل HTML روی هر ماشینی باز می‌شود، به اکانت و سرور و نصب نیاز ندارد، کنار کدی که تستش می‌کند کامیت می‌شود، و در ریویو قابل مقایسه است. وقتی سند تست داخل یک سرویس ابری زندگی می‌کند، ظرف یکی دو ریلیز از کد فاصله می‌گیرد.</p>
+
+Because it survives. A single HTML file opens on any machine, needs no account, no server, and no install, commits alongside the code it tests, and diffs in review. When the QA doc lives in a SaaS tool, it drifts from the code within a release or two.
+
 </details>
 
 <details>
-<summary><b>جایگزین تست خودکار است؟</b></summary>
+<summary><b>Is this a replacement for automated tests?</b></summary>
+
 <br>
-<p dir="rtl">نه، مکمل آن است. هدفش چیزهایی است که اتوماسیون بد یا گران پوشش می‌دهد: انقضا با ساعت واقعی، رفتار آفلاین، رقابت چند تب، چیدمان در عرض ۳۶۰ پیکسل، ترتیب فوکوس کیبورد، احترام به کاهش انیمیشن، و اینکه آیا پیام خطا چیز درستی به یک انسان می‌گوید یا نه. ضمناً چند ردیف عملاً به‌عنوان مشخصات تست‌هایی کار می‌کنند که <i>باید</i> خودکارشان کنی.</p>
+
+No — it's the complement. It targets what automation covers poorly or expensively: real-clock expiry, offline behavior, multi-tab races, layout at 360 px, keyboard focus order, `prefers-reduced-motion`, and whether an error message says the right thing to a human. Several rows also double as a spec for tests you *should* automate.
+
 </details>
 
 <details>
-<summary><b>می‌شود خروجی Markdown گرفت؟</b></summary>
+<summary><b>Can I get Markdown instead?</b></summary>
+
 <br>
-<p dir="rtl">کافی است قالب خروجی را روی Markdown بگذاری. جدول و تیتر ساده می‌گیری، شناسه در سلول اول، و ستون چک‌باکس به‌جای کنترل‌های تعاملی. در عوض ذخیره‌سازی و جستجو و فیلتر و پیشرفت زنده را از دست می‌دهی. این معاملهٔ چیزی است که مستقیم روی گیت‌هاب رندر می‌شود.</p>
+
+Set `Output format: md`. You get plain tables and headings, IDs in the first cell, and a `[ ]` checkbox column in place of the interactive controls. You lose persistence, search, filters, and live progress — the tradeoff for something that renders directly on GitHub.
+
 </details>
 
 <details>
-<summary><b>بعداً چطور خروجی را گسترش بدهم؟</b></summary>
+<summary><b>How do I extend the output later?</b></summary>
+
 <br>
-<p dir="rtl">فایل را باز کن، تا آرایهٔ بخش‌ها در انتها اسکرول کن، و یک آبجکت اضافه کن. این محدودیت عمدی است: کل سند از همان آرایه تولید می‌شود، پس یک تست جدید همیشه یک ردیف است، نه ویرایش مارک‌آپ.</p>
+
+Open the file, scroll to `SECTIONS` at the bottom, add one object. That constraint is deliberate: the entire document is generated from that array, so a new test is one row and never a markup edit.
+
 </details>
 
-<hr>
+---
 
-<h2 dir="rtl" id="license">📄 لایسنس</h2>
+## 📄 License
 
-<p dir="rtl">تحت لایسنس MIT. با خیال راحت استفاده کن.</p>
+MIT. Feel free to use it.
 
 <div align="center">
 <br>
 
-**به دردت خورد؟** ⭐ به ریپو بده.
+**Found it useful?** ⭐ the repo.
 
-<sub>QA مبتنی بر پرامپت · مستقل از استک · بدون وابستگی</sub>
+<sub>Prompt-driven QA · stack-agnostic · zero dependencies</sub>
 
 </div>
+

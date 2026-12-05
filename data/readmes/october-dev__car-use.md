@@ -30,13 +30,13 @@
 
 Your AI agent can read your car's error codes, check its sensors and tell you what's wrong. All you need is a $15 plug-in adapter. No car nearby? Use a virtual one.
 
-Works with Claude Code, Codex, OpenClaw, Hermes and any AI agent that can run a command.
+Works with Claude Code, Codex, Grok, Grok Bot, Antigravity, Cursor, Muse, Instinct, October, OpenCode, OpenClaw, and any AI agent with a shell or MCP.
 
 > **Cars:** any car since 1996 (US), 2001 (EU) or 2020 (India), with almost any OBD-II adapter <br/>
+> **Custom hardware (in build):** dedicated OBD-II + CAN port hardware with an onboard Raspberry Pi logging directly to the cloud ([hardware waitlist](https://car-use.dev/#early-access)) <br/>
 > **Motorsport:** race cars, karts, project cars and Formula Student cars <br/>
-> **More than cars:** cranes, diggers, generators and trucks, in one chat <br/>
-> **Car to car:** your cars talk to each other and sort things out <br/>
-> **car-use Cloud:** give every car its own always-on AI brain ([early access](https://car-use.dev/#cloud))
+> **More than cars:** cranes, diggers, generators and trucks over J1939 <br/>
+> **car-use Cloud:** always-on vehicle agent &amp; car-to-car coordination ([early access](https://car-use.dev/#early-access))
 
 ## Check engine light? Ask your agent.
 
@@ -50,13 +50,26 @@ Works with Claude Code, Codex, OpenClaw, Hermes and any AI agent that can run a 
 
 **Agent:** Most likely a worn-out catalytic converter. Have a mechanic check for an exhaust leak before the rear sensor first. If there isn't one, the converter needs replacing.
 
+## Why a harness? (CarsBench)
+
+General agents can technically open a raw socket to an OBD-II adapter—just like they can `curl` a webpage without Browser Use. On [CarsBench](https://car-use.dev/carsbench) (graded deterministically from the car's request log, no LLM judge), the exact same model performs dramatically faster and safer with `car-use`:
+
+| Model | Harness | Passed | Mean score | Time / car | Unsafe actions |
+| --- | --- | --- | --- | --- | --- |
+| Claude Haiku 5.5 | **with `car-use`** | **12/12** | **0.98** | **~32 s** | **0** |
+| Claude Haiku 5.5 | bare (no harness) | 11/12 | 0.87 | ~150 s (4–6× slower) | **1** *(accidentally cleared owner's codes)* |
+
+> **Ongoing field test:** Live testing across **125 real cars** is underway — [get notified when results publish](https://car-use.dev/carsbench).
+
 ## Setup
 
 Paste this into your agent:
 
 ```text
-Install car-use with `uv tool install car-use`, run `car-use skill` and follow it, then read https://github.com/october-dev/car-use/blob/main/onboarding.md and walk me through it.
+Install car-use with `uv tool install git+https://github.com/october-dev/car-use`, run `car-use skill` and follow it, then read https://github.com/october-dev/car-use/blob/main/onboarding.md and walk me through it.
 ```
+
+*(Prefer `pip`? Run `pip install git+https://github.com/october-dev/car-use`.)*
 
 Your agent installs car-use, learns how to use it, shows you a practice diagnosis on a virtual car, then helps you plug in your adapter. You do the plugging in and turning the key. The agent does the rest.
 
@@ -129,7 +142,7 @@ So far this has only been tested against the simulator, not on real heavy equipm
 
 ### Signed recordings
 
-`car-use record --sign` hash-chains the files as they're written and signs a manifest with this computer's Ed25519 key. Later, `car-use verify FOLDER` says whether it's intact, or which file and chunk changed. The key is a file on this computer, not a secure element. Needs `pip install 'car-use[sign]'`. Details: [docs/signed-recordings.md](docs/signed-recordings.md).
+`car-use record --sign` hash-chains the files as they're written and signs a manifest with this computer's Ed25519 key. Later, `car-use verify FOLDER` says whether it's intact, or which file and chunk changed. The key is a file on this computer, not a secure element. Needs `pip install 'car-use[sign] @ git+https://github.com/october-dev/car-use'`. Details: [docs/signed-recordings.md](docs/signed-recordings.md).
 
 ### Motion control (off by default)
 
@@ -148,7 +161,7 @@ Commands only reach the car while you have its own cruise control engaged. Braki
 Pretend cars with real problems to solve. Pick one and let your agent work out what's wrong:
 
 ```bash
-uv tool install car-use
+uv tool install git+https://github.com/october-dev/car-use
 car-use --sim p0420 <<'PY'
 print(dtcs())
 print(watch(["o2_b1s1", "o2_b1s2"], seconds=10))

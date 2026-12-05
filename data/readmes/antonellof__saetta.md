@@ -32,7 +32,7 @@ cd ~/src/my-project && saetta start code          # downloads the model that fit
 saetta download coder && saetta start code --pack coder         # or name a pack
 ```
 
-By memory it picks `qwen4-35b` (Qwen4-35B-A3B, 31 GB, context up to 1M tokens) from 48 GB, `27b-turbo` (20 GB) from 36 GB, `27b-4bit` (16 GB) from 32 GB. Inside the agent, `/model` downloads and switches packs. Needs macOS 26 or later. Docs: [saetta.dev/docs](https://saetta.dev/docs/).
+By memory it picks `qwen4-35b` (Qwen4-35B-A3B, 32 GB, context up to 1M tokens) from 48 GB, `27b-turbo` (20 GB) from 36 GB, `27b-4bit` (16 GB) from 32 GB; later runs start on the model you used last. Inside the agent, `/model` downloads and switches packs. Needs macOS 26 or later. Docs: [saetta.dev/docs](https://saetta.dev/docs/).
 
 <p align="center">
   <img src="docs/assets/tour.gif" width="900" alt="A tour of Saetta: Saetta, the coding agent with the model inside; 1.6 times faster than pi on the same model, 1.8 times faster with the model inside the agent than over HTTP, 3.5 times less memory than mlx-lm; the same agent session against mlx-lm, llama.cpp and Strata, Saetta first in each; /monitor; install in one line">
@@ -49,6 +49,10 @@ All on an M5 Max with 128 GB; every number is a measured run.
 Saetta Code 0.31 finishes 30 small coding tasks in 450.9 s where pi 1.5.2 on the same engine takes 741.7 s, both passing 30 of 30: it reasons in full only on the turn you start, after a failed tool call and after a repeated one (`SAETTA_EFFORT=off` turns it off). Running the model in the agent's process pays on restarts, forks and retries; Strata is still faster on a single edit (68.5 against 86.4 s). Engine speed:
 
 <p align="center"><img src="web/assets/perf/qwen.svg" width="900" alt="Qwen3.8 on an M5 Max: prompt reading Coder 2,308 to 2,407 tokens/s, full 2,207 to 2,308, 27B 940 to 787; answering full 142 and Coder 139 tokens/s on a code edit, full 85 and Coder 66 at 16K, 27B TURBO 52, 27B 4-bit 32"></p>
+
+<p align="center"><img src="web/assets/perf/qwen4.svg" width="900" alt="Qwen4-35B-A3B on an M5 Max: prompt reading 4,287, 4,470 and 4,371 tokens/s at 4K, 32K and 78K; answering at 167, 162 and 145 tokens/s after them; 4 requests at once at 213 tokens/s together in 0.41, 152 in 0.40"></p>
+
+Qwen4-35B-A3B reads long prompts at full speed (4,371 tokens/s at 78K), and since 0.41 requests that arrive together decode in one batch on the GPU: 4 at once answer at 213 tokens/s together, where 0.40 answered them one after another at 152.
 
 <p align="center"><img src="web/assets/perf/resume.svg" width="900" alt="Time to the first token with the Coder pack: 29.91 s on a cold 64K prompt, 6.60 s on a cold 16K prompt, 0.15 s on a follow-up turn"></p>
 
@@ -160,6 +164,8 @@ pi 1.5.2's tools, system prompt, `AGENTS.md`/`CLAUDE.md`, skills, prompt files, 
 saetta code -c                          # continue this folder's last session
 saetta code -p "fix the failing test"   # print mode (--mode json, --mode rpc as pi)
 saetta code --subagents                 # up to 3 child agents at once
+# in the session: /goal make test passes   (works until the condition is met)
+#                 /plan add a --json flag  (read-only, then a plan to approve)
 saetta code install git:github.com/u/r  # a pi package: skills, prompt templates, themes
 ```
 
@@ -167,6 +173,7 @@ saetta code install git:github.com/u/r  # a pi package: skills, prompt templates
 - **Tool output is read while the tool runs**: a command's output goes into the conversation as it streams, so the answer starts sooner when the command ends ([Sessions](docs/sessions.md)).
 - **Edits draft from the files**: the files the agent read or changed feed the engine's speculation, so an edit that copies a block of a file is written several tokens per step ([Sessions](docs/sessions.md)).
 - **Interrupted runs come back**: after a crash, a kill or a closed terminal, the next start offers to resume; commands and edits that were running are never re-run without asking.
+- **Goals and plan mode**: `/goal <condition>` keeps the agent working, run after run, until a check of the conversation finds the condition met, using subagents when the work splits; `/plan` explores read-only and ends with a plan you approve before anything changes ([Interactive mode](docs/interactive-mode.md#goals)).
 - **Parallel agents** share one loaded model ([Parallel agents](docs/parallel-agents.md)); **MCP** servers over stdio or HTTP with OAuth ([MCP](docs/mcp.md)).
 - **The terminal UI** is pi's, in C, with a footer showing the branch, the last turn's time and tok/s, and the model; `/monitor` shows the engine live. All commands: [Commands](docs/commands.md).
 

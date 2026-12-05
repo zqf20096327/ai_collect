@@ -47,12 +47,12 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 | Vibe Coder Demo on iOS | Image Generation on Android |
 | :-: | :-: |
-| <img src="vibecode_demo.gif" width="300" style="border-radius:8px;" /> | <img src="android_image_generation_demo.gif" width="300" style="border-radius:8px;" /> |
+| <img src="misc/vibecode_demo.gif" width="300" style="border-radius:8px;" /> | <img src="misc/android_image_generation_demo.gif" width="300" style="border-radius:8px;" /> |
 | Vibe Coder using Gemma 4 model on iPhone (HTML preview) | Stable Diffusion image generation on Android |
 
 | AI Agent Termux Command Execution on Android | Music Generation on iOS |
 | :-: | :-: |
-| <img src="android_agent_termux_demo.gif" width="300" style="border-radius:8px;" /> | <img src="music_generator_demo.gif" width="300" style="border-radius:8px;" /> |
+| <img src="misc/android_agent_termux_demo.gif" width="300" style="border-radius:8px;" /> | <img src="misc/music_generator_demo.gif" width="300" style="border-radius:8px;" /> |
 | Autonomous AI Agent executing Termux shell commands (`ls` list files) with live terminal output on Android | On-device music generation with Magenta Realtime 2 on iPhone |
 
 ## Features
@@ -136,7 +136,7 @@ The iOS Music Generator supports **Live generation** with Magenta Realtime 2: he
 
 ### Advanced Capabilities
 - GPU and NPU acceleration (Snapdragon Hexagon NPU, LiteRT GPU, OpenCL and Vulkan) with automatic CPU fallback
-- Several on-device engines: LiteRT-LM, MediaPipe, llama.cpp (GGUF) and ONNX Runtime on Android; llama.cpp, Apple Foundation Model and Draw Things on iOS
+- Several on-device engines: LiteRT-LM, MediaPipe, llama.cpp (GGUF), ONNX Runtime and the system's Gemini Nano on Android; llama.cpp, Apple Foundation Model and Draw Things on iOS
 - Vision and audio input with multimodal models
 - Thinking models with their reasoning shown
 - Web search with cited sources
@@ -146,6 +146,21 @@ The iOS Music Generator supports **Live generation** with Magenta Realtime 2: he
 - Import custom models, including GGUF vision models with their projector
 - Direct downloads from Hugging Face, and export of downloaded models
 - 22 language interfaces
+
+### Built-in system models: Apple Intelligence and Gemini Nano
+On phones that come with their own on-device model, LLM Hub uses it as a ready-made chat model, with nothing to download from the app and no app storage used. The system installs the model, keeps it up to date and shares it between apps, and LLM Hub lists it only where the device offers it.
+
+| | iOS: Apple Foundation Model | Android: Gemini Nano |
+|------|------|------|
+| Comes from | Apple Intelligence | Android AICore, through the [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android) |
+| Devices | iPhones with Apple Intelligence turned on (iOS 26 or later) | Phones on Google's [Gemini Nano device list](https://developers.google.com/ml-kit/genai), such as Pixel 9 to 11, Galaxy S25 and S26 and recent flagships from other brands |
+| Setup | Turn on Apple Intelligence in Settings | None: where AICore offers Gemini Nano it shows as ready, and loading it finishes AICore's setup |
+| Input | Text | Text and one image per message |
+| Settings | Temperature and reply length | Top K and Temperature (0 to 1); AICore picks the hardware (the NPU on Snapdragon) |
+| AI Agent | Available as an Agent model | Native function calling: the Agent's tools, MCP tools included, go to Gemini Nano as function declarations and come back as structured calls |
+| Offline | Yes | Yes, once AICore has the model (it downloads only on Wi-Fi). It answers only the app on screen |
+
+Gemini Nano measured on a Galaxy S25 Ultra (Snapdragon 8 Elite, `nano-v4-fast`, 16,384-token input limit): 28.4 tokens/s decoding on the NPU, about 0.5 s to the first token, and Agent tool calls (weather, math, maps) in under 1 s.
 
 ### LLM Hub's patched llama.cpp (Aion, flash streaming, NPU/GPU fixes)
 The apps run their own build of [llama.cpp](https://github.com/ggml-org/llama.cpp) with these fixes, published with
@@ -205,9 +220,9 @@ Quick Start
 
 
 Technology
-- **Android**: Kotlin + Jetpack Compose (Material 3), [GenieX SDK](https://github.com/qualcomm/GenieX) (for LLM and VLM inference), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (for ASR)
+- **Android**: Kotlin + Jetpack Compose (Material 3), [llama.cpp](https://github.com/ggml-org/llama.cpp) (for LLM and VLM inference), [whisper.cpp](https://github.com/ggml-org/whisper.cpp) (for ASR), Gemini Nano through the [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android)
 - **iOS**: Swift + SwiftUI, [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks), [Draw Things (MediaGenerationKit)](https://drawthings.ai/), Apple Foundation Model, [whisper.cpp](https://github.com/ggml-org/whisper.cpp) for on-device ASR
-- **LLM & ASR Runtime**: MediaPipe, LiteRT, GenieX SDK (GGUF on Android), whisper.cpp (ASR on Android), Llama.cpp (via [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks) on iOS), whisper.cpp on iOS for transcription
+- **LLM & ASR Runtime**: MediaPipe, LiteRT, llama.cpp (GGUF on Android), whisper.cpp (ASR on Android), Llama.cpp (via [Run Anywhere SDK](https://github.com/RunanywhereAI/runanywhere-sdks) on iOS), whisper.cpp on iOS for transcription
 - **Image & Video Gen**: [Draw Things (MediaGenerationKit)](https://drawthings.ai/) (iOS), Qualcomm QNN (Android), [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) with LTX-Video on the Hexagon NPU (QNN), Vulkan or CPU, and LiteRT for LTX-Video and SANA-Video 2B on MediaTek and Google Tensor NPUs (Android video)
 - **Music Gen**: Magenta Realtime 2 with MLX/LiteRT (iOS), SoundGen and Stable Audio 3 with LiteRT, Magenta Realtime 2 with adreno-llms OpenCL (Android)
 - **Media Search**: EmbeddingGemma 2 for local media indexing and video moment retrieval (Android and iOS)
@@ -216,7 +231,6 @@ Technology
 
 
 Acknowledgments
-- [GenieX SDK](https://github.com/qualcomm/GenieX): GGUF model inference support (credit shown in-app About)
 - [llama.cpp](https://github.com/ggml-org/llama.cpp): GGUF inference on Android and iOS (patched build in the releases)
 - [BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge): the expert-streaming engine behind flash streaming (Apache-2.0)
 - [whisper.cpp](https://github.com/ggml-org/whisper.cpp): On-device ASR/transcription on Android and iOS

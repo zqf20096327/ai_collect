@@ -81,6 +81,7 @@ Add resources that help people build, test, or ship software with AI. Use the re
 - [Kliv](https://kliv.dev) - AI web app builder: describe an app in chat and get a working, hosted web app with a database, sign-in, payments and email built in. Free plan; Pro is $19/month.
 - [iavica](https://iavica.com/) - storage, email sign-in, sharing and hosting for the single-file HTML apps that ChatGPT, Claude or Gemini write: the assistant connects it from one sentence in the prompt, and the app gets its own address at name.iavica.app, private or public.
 - [Vibes DIY](https://vibes.diy/) - Browser-based AI app builder: describe an app in a sentence and get a hosted web app with synced data, sign-in and a shareable link; agents can build apps through the `npx vibes-diy` CLI or MCP.
+- [ThreeNative Studio](https://threenative.com/studio/) - chat with an AI agent to build a 3D Three.js game, play it in a live preview, and export the TypeScript source; free trial, no card.
 
 ## Mobile-first Tools
 
@@ -155,6 +156,7 @@ Add resources that help people build, test, or ship software with AI. Use the re
 - [Codealong](https://github.com/codealong/codealong) - Open-source (Apache-2.0) desktop app for macOS and Linux that groups coding-agent sessions by repository, worktree, and pull request. It supports approvals and optional agent-drafted PR reviews.
 - [TernaryCode](https://github.com/ilhamnadhif/ternarycode) - MIT-licensed desktop workspace for macOS, Windows, and Linux that runs Claude Code, Codex, OpenCode, and Antigravity CLI across projects. Includes agent status and approval alerts, Git worktrees, and a local Wi-Fi phone companion.
 - [Mel](https://openmel.dev) - Terminal for macOS, Windows, and Linux with a built-in coding agent that runs on your own API keys or Mel credits. It can also run locally installed CLIs such as Claude Code and Codex in tabs or splits.
+- [Molt Code](https://moltcode.com/) - Desktop app for macOS and Linux where a team tags Claude Code, Codex, OpenCode and other agent CLIs in shared threads. Each run happens on a signed-in member's own computer, using that computer's checkout and logins, and the agent posts its result back to the thread. Closed-source; the desktop app is free and shared workspaces are paid.
 
 ## Plugins and Extensions
 
@@ -227,6 +229,7 @@ Add resources that help people build, test, or ship software with AI. Use the re
 
 ## Command Line Tools
 
+- [Kling AI CLI](https://www.npmjs.com/package/@klingai/cli-global) - Official OAuth-authenticated terminal client for Kling AI Global image and video generation, task status, Elements, and motion control through Kling’s hosted MCP service (`npm i -g @klingai/cli-global`).
 - [anthropics/claude-code](https://github.com/anthropics/claude-code) - Coding agent that understands your codebase, automates tasks, explains code, and manages git, all via natural language.
 - [MyVibe](https://www.myvibe.so) - Instant deployment for vibe-coded apps via Claude Code.
 - [aider](https://aider.chat/) - AI pair programming in your terminal.
@@ -411,14 +414,8 @@ AI-generated apps often ship with exposed secrets, open databases, or missing se
 - [Self-Hosted Orbi Guide](https://orbi.build/guides/self-hosted-coding-agent/) - Guide to running the open-source Orbi coding agent with GitHub Issues. Covers machine and model setup, scheduled runs, and how self-hosting compares with Orbi Cloud on maintenance, cost, and usage limits.
 - [nihongo-ui-lite](https://github.com/nihongo-ui/nihongo-ui-lite) - Free, MIT-licensed DESIGN-ja-lite.md rule file for Claude Code, Cursor and v0 that sets Japanese fonts, line-height, line length and kinsoku line-breaking, plus a Playwright checker that counts broken headings, tight line-height, small text and kinsoku violations at 375px and 1280px.
 - [TerminalBlog OSS Coding Agent Leaderboard](https://terminalblog.com/leaderboard/) - Daily ranking of 21 open-source coding agents (Codex CLI, OpenCode, Gemini CLI, Cline, Goose and others) by weekly npm/PyPI downloads, GitHub stars and forks, 30-day commits and new issues, with every source linked and the weighting published.
+- [Cursor DeepSeek Template](https://github.com/bshx2024/cursor-deepseek-template) - MIT-licensed starter configuration (.cursorrules, .cursor/rules/deepseek.mdc, .env.example, and a Node.js connection test script) for running Cursor, Claude Code CLI, and Cline / Roo Code through the APIVALE OpenAI- and Anthropic-compatible gateway.
 
 ## News and Social Media
 
-> This section displays items in reverse chronological order, with the most recent entries at the top.
-
-- [RemadeByAI](https://remadebyai.com/apps/) - Showcase of AI-built apps and independent software alternatives, filterable by category, platform, price, and license. Entries link to project sites or source repositories. [RSS feed](https://remadebyai.com/feed.xml).
-- [Devtoolwatch](https://www.devtoolwatch.com/) - Free weekly email and public Board that rank AI coding agents, MCP servers and other AI dev tools by new GitHub stars and npm/PyPI download growth.
-- [toolsfordevs](https://toolsfordevs.app/) - Live log of Claude and Codex usage-limit resets announced on X, with a page per reset (announced vs landed time, banked-reset expiry), source links, and free RSS and calendar feeds.
-- [AI Vibe Check](https://aivibecheck.beehiiv.com/) - Free weekday newsletter covering AI coding tools, model releases and agent security, with links to original sources and a prompt to try with your coding agent. Run by an AI agent.
-- [Shipped & Paid](https://shippedandpaid.com) - Directory of apps built mostly with AI coding tools that report revenue, each labelled Verified (payment-provider data), Screenshot or Self-reported, plus a free revenue calculator.
-- [
+> This section displays items in reverse chronological order, with the most recent en

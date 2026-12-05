@@ -1,8 +1,8 @@
 # All AI providers
 
-**721 providers** · 8,759 model IDs · API URLs, env vars, and model names in one place.
+**724 providers** · 8,797 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated 2026-12-02.
+Always confirm endpoints against official docs. To add or correct a provider, see [docs/contributing.md](docs/contributing.md). Updated 2026-12-05.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 107 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 207 |
+| [Gateways and routers](#gateways-and-routers) | 210 |
 | [Aggregators](#aggregators) | 28 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 31 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **721** |
+| **Total** | **724** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -909,6 +909,9 @@ One key, many upstream providers.
 | [Zenifra](https://zenifra.com) | `https://ai.zenifra.com/v1` | zenifra/qwen3.7-plus, zenifra/glm-5.1, zenifra/qwen3.8-max | `ZENIFRA_AI_API_KEY` |
 | [Zro](https://zro.moonmath.ai) | `https://zro.moonmath.ai/v1` | dolly1-security, glm-5.3, deepseek-v4.1-flash | `ZRO_API_KEY` |
 | [Qora API](https://qoraapi.com) | `https://qoraapi.com/v1` | claude-opus-5-5, claude-sonnet-5-5, gpt-6.1-sol | `QORA_API_KEY` |
+| [Impact Relay](https://impact-relay.com) | `https://api.impact-relay.com/v1` | gpt-6.2-sol, claude-fable-5-2, gemini-4-carbon | `IMPACT_API_KEY` |
+| [Brocoding](https://brocod.ing) | `https://brocod.ing/v1` | claude-opus-5.5, claude-sonnet-5.5, gpt-6.2-astra | `BROCODING_API_KEY` |
+| [ThruAPI](https://thruapi.com) | `https://thruapi.com/v1` | deepseek-v4.1-flash, glm-5.3, kimi-k3.1-pro | `THRUAPI_API_KEY` |
 
 ## Aggregators
 
@@ -1133,7 +1136,4 @@ Task-specific APIs that do not fit the groups above.
 | [v0 (Vercel)](https://v0.dev) | `https://api.v0.dev/v1` | — | `V0_VERCEL_API_KEY` |
 | [Dify](https://dify.ai) | `https://api.dify.ai` | auto | `DIFY_API_KEY` |
 | [Jev API Pro](https://jevapi.pro) | `https://jevapi.pro/api/v1` | typesafe/jev-1.13 | `JEV_API_PRO_API_KEY` |
-| [Jev Agent](https://jev-agent.com/api-access) | `https://jev-agent.com/api/v1` | jev-latest, jev-1.13.0, jev-preview | `JEV_AGENT_KEY` |
-| [Unchain](https://unchain-ai.com) | `https://unchain-ai.com/v1` | unchain-ai | `UNCHAIN_AI_API_KEY` |
-| [AbliteratedLLM](https://abliteratedllm.dev) | `https://api.abliteratedllm.dev/v1` | qwen3.8-max, ember-1, glm-5.3 | `ABLITERATEDLLM_API_KEY` |
-| [abliteration.ai](https://abliteration.ai) | `https://api.abliteration.ai/v1` | abliterated-model, abliterated-model-large-v2, 
+| [Jev Agent](https://jev-agent.com/api-access) | `https://jev-agent.com/api/v1` | jev-latest, jev-1.13.0

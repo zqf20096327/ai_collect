@@ -865,8 +865,10 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does SSML control how a voice agent speaks?](https://outcomeschool.com/blog/speech-synthesis-markup-language-ssml)
 - How do you make a TTS model pronounce names, brands, and acronyms correctly?
   - Answer: [How do pronunciation dictionaries fix how TTS says names and brands?](https://outcomeschool.com/blog/pronunciation-dictionaries-for-tts)
+- How do you control the emotion, speed, and speaking style of a TTS voice?
+  - Answer: [How does a TTS model control emotion, speed, and style from a text prompt?](https://outcomeschool.com/blog/tts-emotion-and-style-control)
 - How do you improve ASR accuracy on domain-specific words like product names, medicine names, and people's names?
-  - Answer: [How does keyword boosting help ASR recognize domain words?](https://outcomeschool.com/blog/keyword-boosting-in-asr)
+  - Answer: [How does keyword boosting help ASR recognize domain words?](https://outcomeschool.com/blog/keyword-boosting-in-asr) and [How does contextual biasing teach ASR to recognize rare words?](https://outcomeschool.com/blog/contextual-biasing-in-asr)
 - How do you make a voice agent work well with different accents and noisy environments?
   - Answer: [How does a voice agent handle accents and noisy environments?](https://outcomeschool.com/blog/accents-and-noise-in-voice-agents)
 - How do you handle a user who switches languages in the middle of a call in a voice agent?
@@ -936,6 +938,8 @@ Learn about the LLM, RAG, MCP, Agent, Fine-tuning & Quantization: [AI Engineerin
   - Answer: [How does a Google TPU work?](https://outcomeschool.com/blog/how-does-a-google-tpu-work)
 - How does an LPU work?
   - Answer: [How does an LPU work?](https://outcomeschool.com/blog/how-does-an-lpu-work)
+- How does an NPU work?
+  - Answer: [How does an NPU work?](https://outcomeschool.com/blog/neural-processing-unit-npu)
 - Estimate the GPU memory needed to serve a 70B model (weights, KV cache, activations). Does it fit on a single 80 GB GPU?
   - Answer: [How does an LLM use GPU memory?](https://outcomeschool.com/blog/llm-gpu-memory)
 - Do the roofline math: how many tokens/sec can one H100 produce for a 70B model at batch size 1?

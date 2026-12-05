@@ -240,7 +240,7 @@ Returns the execution plan for a SQL query. Supports an optional `analyze` param
 - **Read-only mode** (default) — write tools hidden from AI assistant; `read` enforces AST-based SQL validation
 - **Single-statement enforcement** — `read` / `explain` reject multi-statement SQL at parse level
 - **Dangerous function blocking** — `LOAD_FILE()`, `INTO OUTFILE`, `INTO DUMPFILE` detected in the AST
-- **Identifier validation** — database/table names validated against control characters and empty strings
+- **Identifier handling** — database/table names are bound as parameters, passed as connection options, or quoted per backend; never interpolated raw
 - **HTTP bearer authentication** — `DBMCP_HTTP_AUTH_TOKEN` enforces `Authorization: Bearer <token>` (constant-time compare, 401 on failure); non-loopback binds refuse to start without a token
 - **Origin + Host allowlists** — server-side rejection (403) plus CORS preflight; configurable for HTTP transport. Defends against browser DNS rebinding — not a substitute for authentication
 - **SSL/TLS** — configured via individual `DBMCP_DB_SSL_*` variables
@@ -291,12 +291,15 @@ This is a Cargo workspace with the following crates:
 | `dbmcp-types` | `crates/types/` | Shared configuration types and privacy vocabulary |
 | `dbmcp-server` | `crates/server/` | Shared MCP tool implementations and server info |
 | `dbmcp-truncate` | `crates/truncate/` | Character caps that fit JSON values into a char budget |
+| `dbmcp-miniglob` | `crates/miniglob/` | Case-folding glob matching for dotted name keys |
 | `dbmcp-mysql` | `crates/mysql/` | MySQL/MariaDB backend handler and operations |
 | `dbmcp-postgres` | `crates/postgres/` | PostgreSQL backend handler and operations |
 | `dbmcp-sqlite` | `crates/sqlite/` | SQLite backend handler and operations |
 | `dbmcp-privacy` | `crates/privacy/` | Sensitive-data detection and anonymisation of query output |
+| `dbmcp-policy` | `crates/policy/` | Column-rule planning and fail-closed enforcement for `privacy.rules` |
 | `dbmcp-sql-lineage` | `crates/sql-lineage/` | Column-level SQL lineage extraction |
 | `dbmcp-ssh` | `crates/ssh/` | SSH tunnel for database connections |
+| `dbmcp-telemetry` | `crates/telemetry/` | Opt-in OTLP usage metrics |
 | `sqlx-json` | `crates/sqlx-json/` | Type-safe row-to-JSON conversion for sqlx (`RowExt` trait) |
 | `ureq-eyeballs` | `crates/ureq-eyeballs/` | Happy Eyeballs (RFC 8305) TCP connector for ureq (`Eyeballs`) |
 

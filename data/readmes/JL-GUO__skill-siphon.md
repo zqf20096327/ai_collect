@@ -57,11 +57,11 @@
 | 阶段 | 关键问题 | 对应模块 |
 |---|---|---|
 | 1️⃣ 确定学习对象 | 学谁？凭什么选它？ | [find_skills.md](references/find_skills.md) |
-| 2️⃣ 读到经验成立处 | 门道藏在哪些文件、哪些分支里？ | SKILL.md 第二节 |
+| 2️⃣ 读到经验成立处 | 门道藏在哪些文件、哪些分支里？ | [SKILL.md 第二节](SKILL.md#二读到经验真正成立的位置) |
 | 3️⃣ 凝练核心经验 | 哪些内容会改变行动？取舍丢了吗？ | [distillation.md](references/distillation.md) |
 | 4️⃣ 转成新手能懂 | 术语翻译了吗？案例走得通吗？ | [teaching.md](references/teaching.md) |
 | 5️⃣ 生成三份资料 | 学什么、怎么练、来源在哪 | [deliverables.md](references/deliverables.md) |
-| 6️⃣ 检查并交付 | 来源可追？读者能行动？文件可用？ | SKILL.md 第六节 |
+| 6️⃣ 检查并交付 | 来源可追？读者能行动？文件可用？ | [SKILL.md 第六节](SKILL.md#六逐项检查并交付) |
 
 ## 📦 交付产物
 

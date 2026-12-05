@@ -590,9 +590,9 @@ codo team run "goal"      # an agent team in separate git copies
 codo work "goal" --bg     # marathon in the background, with budget and time limits
 codo host                 # always-on agents and messengers on a server
 codo mcp                  # Codo tools for Claude Code and Codex over MCP
-codo doctor               # diagnose connection, account, PATH
+codo doctor [--json]      # diagnose connection, account, PATH (--json for scripts and CI)
 codo update               # update to the latest version
-codo completion zsh       # Tab completion script for bash, zsh, fish or powershell
+codo completion zsh       # Tab completion script for bash, zsh, fish, powershell or nu
 ```
 
 In a session: `/model` `/effort` `/plan` `/undo` `/diff` `/compact` `/resume` `/init` `/skills` `/cost` `/agents` `/rc` `/help`,
@@ -600,7 +600,8 @@ In a session: `/model` `/effort` `/plan` `/undo` `/diff` `/compact` `/resume` `/
 
 Tab completion also offers real names: `codo model <Tab>` lists your models and agents, `codo skills off <Tab>`
 your skills, read from local settings without the network. In PowerShell add it to your profile with
-`codo completion powershell >> $PROFILE`.
+`codo completion powershell >> $PROFILE`, in Nushell with
+`codo completion nu | save -f ($nu.data-dir | path join "vendor/autoload/codo.nu")`.
 
 ## Free credits
 
@@ -754,6 +755,12 @@ up every change (`/undo`) and shows every diff in the Changes panel. See [Securi
 - Want to help? Start with a [good first issue](https://github.com/DomaAI/Codo/labels/good%20first%20issue)
   and read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 - News: [@aibymadd on X](https://x.com/aibymadd)
+
+Thanks to everyone who has contributed:
+
+<a href="https://github.com/DomaAI/Codo/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=DomaAI/Codo" alt="Contributors to DomaAI/Codo">
+</a>
 
 <a href="https://star-history.com/#DomaAI/Codo&Date">
   <picture>

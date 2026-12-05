@@ -9,7 +9,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/hasitpbhatt/awesome-ai-apps?style=for-the-badge&logo=git&logoColor=white&color=0EA5E9">
 </p>
 
-**Total: 160 AI apps across 11 categories**
+**Total: 164 AI apps across 11 categories**
 
 ## Contents
 
@@ -129,6 +129,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 ## AI Video
 
 - **[AI Rap Video Generator](https://getairapvideo.net/)**: Turns one line of text into a free 15-second vertical AI rap lyric video.
+- **[AI Video Directory](https://aivideodirectory.com/free-ai-video-tools)**: Indexes AI video models and tools by task, with each free tier dated and traced to the maker's own page.
 - **[CapCut](https://www.capcut.com/)**: Popular AI video editor with auto-captions and effects.
 - **[D-ID](https://www.d-id.com/)**: Creates realistic AI presenters and avatar videos via API.
 - **[Dance AI Generator](https://danceaigenerator.com/)**: Turns one photo of a person or pet into a 6-second 9:16 dance video.
@@ -150,6 +151,7 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[Synthesia](https://www.synthesia.io/)**: AI avatars that present videos from text in 120+ languages.
 - **[VEED](https://www.veed.io/)**: Browser-based AI video editor for captions and repurposing.
 - **[videos.social](https://videos.social/?utm_source=hasitpbhatt-awesome-ai-apps&utm_medium=directory&utm_campaign=listing-wave-d)**: Turns blogs, PDFs, and prompts into editable faceless videos.
+- **[VideoTranslator AI](https://videotranslatorai.com/)**: Translates and dubs videos across 18 languages with BGM preservation, side-by-side subtitle timeline editing, 1080p MP4/SRT/VTT export, and a free 30-second preview.
 
 ## AI Audio & Voice
 
@@ -202,8 +204,10 @@ A curated list of the best AI applications and tools, organized by category. Upd
 - **[JuzPost](https://www.juzpost.com/)**: Social media scheduler that drafts and schedules posts from inside ChatGPT and Claude through its plugin and MCP server.
 - **[LangGraph](https://www.langchain.com/langgraph)**: LangChain's framework for production-grade agent workflows.
 - **[Make](https://www.make.com/)**: Visual automation for connecting apps and services.
+- **[MimikFlow](https://mimikflow.com/)**: AI SDR that finds hot leads from buying signals, post engagers and profile visitors, works them across LinkedIn, email and WhatsApp, finds their phone numbers for a call list, and books the meetings.
 - **[n8n](https://n8n.io/)**: Open-source workflow automation with AI integrations for 400+ apps.
 - **[OpenClaw](https://openclaw.ai/)**: Open-source personal AI assistant for messaging apps with memory and skills.
+- **[Sprites](https://www.sprites.ai/)**: AI marketing agent that runs ads across Google, Meta, LinkedIn, TikTok, Reddit, Microsoft and Apple, plus SEO, with every change approved by you.
 - **[Zapier](https://zapier.com/)**: AI automation connecting 6,000+ apps and services.
 
 ## Local & Open Source

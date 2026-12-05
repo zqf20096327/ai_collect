@@ -86,7 +86,7 @@ Path shapes are unchanged (`/api/v1/`, `/api/v2/`, `/ws/v1/`). Portal/dashboard 
 pip install sahmk-mcp
 ```
 
-Requires `sahmk>=0.19.0` for current MCP-SDK compatibility (default host `api.sahmk.sa`, market depth, live trades with session recovery, events, canonical historical intervals, and portfolio tools).
+Requires `sahmk>=0.22.0` for current MCP-SDK compatibility (default host `api.sahmk.sa`, market depth, live trades with session recovery, events, canonical historical intervals, and portfolio tools).
 
 ## Security
 
@@ -201,13 +201,14 @@ sahmk-mcp
 - `get_trades.events[].side`: optional trade side, one of `buy`, `sell`, or `null`.
 - `get_events.symbol`: optional exact exchange symbol filter; omit for market-wide recent events.
 - `get_events.limit`: optional integer from 1 to 100.
+- `get_events.events[].source`: the official announcement the event was built from, `{"name": "Saudi Exchange" | "Capital Market Authority", "url": ...}`, or `null` when there is none.
 - `get_historical.symbol`: prefers exact exchange symbol; MCP attempts SDK-backed identifier resolution for names/aliases when possible.
 - `companies_list.market`: `TASI` or `NOMU` (`NOMUC` alias is accepted and normalized).
 - `companies_list.limit`: integer greater than 0.
 - `companies_list.offset`: integer greater than or equal to 0.
-- `companies_list.accumulated_losses`: `flagged`, `not_flagged`, `unknown`, or a band (`20_35`, `35_50`, `50_plus`). Each row carries `screening.accumulated_losses` with `status` and `band`; Starter and above also get `percent_of_capital`, `as_of`, and `source`. `unknown` means no disclosure in the last 12 months, not a confirmed absence of a flag.
-- `get_historical.interval`: `1min`, `5min`, `15min`, `30min`, `60min`, `1d`, `1w`, or `1mo` (default `1d`). Legacy aliases `30m`, `60m`, and `1m` are accepted; `1m` means one month, not one minute.
-- `get_historical.adjustment`: `capital` (default) is the exchange Performance Summary print, adjusted for bonus shares, splits, and rights; `none` is the exchange Unadjusted Prices & Volume tab. Same fields either way; `adjusted_close` stays the capital-adjusted close. Daily, weekly, and monthly bars only.
+- `companies_list.accumulated_losses`: `flagged`, `not_flagged`, `unknown`, `not_applicable`, or a band (`20_35`, `35_50`, `50_plus`). Each row carries `screening.accumulated_losses` with `status` and `band`; Starter and above also get `percent_of_capital`, `as_of`, and `source`. Status comes from the Saudi Exchange list of companies with accumulated losses and company disclosures: a company not on the list is `not_flagged`, and `unknown` means neither source covers it. ETFs, closed-end funds, and Sukuk are `not_applicable`.
+- `get_historical.interval`: `1min`, `5min`, `15min`, `30min`, `60min`, `1d`, `1w`, or `1mo` (default `1d`). A `1w` bar is one Saudi trading week, Sunday to Thursday (Saturday to Wednesday before 30 June 2013). Legacy aliases `30m`, `60m`, and `1m` are accepted; `1m` means one month, not one minute.
+- `get_historical.adjustment`: `capital` (default) is adjusted for bonus shares, stock splits, and rights issues; cash dividends are not deducted. `none` is prices as traded, with no adjustment. Same fields either way; `adjusted_close` stays the capital-adjusted close. Daily, weekly, and monthly bars only; intraday bars are as traded. The response's `adjustment` field says which prices were returned. A symbol without unadjusted prices returns HTTP 422 `UNADJUSTED_UNAVAILABLE`.
 - Portfolio tools take `portfolio_id` as a positive integer from `get_portfolios`.
 - `create_portfolio_transaction`: single mode needs `transaction_type` (`deposit`, `buy`, `sell`, `withdrawal`, `dividend`, `fee`) and `amount_sar`; batch mode sends `transactions` plus `batch_idempotency_key` and no single-mode fields. Entries dated before the latest `executed_at` are rejected.
 - `set_portfolio_holdings`: `scope` is `full` or `partial`; `cash_policy` is `auto_fund` or `require_cash`; `dry_run` defaults to true; applying needs the dry run's `plan_token`.
@@ -296,8 +297,13 @@ Note: historical intervals are plan-gated. Starter gets `1d`/`1w`/`1mo`; Pro add
 
 ## Release Notes
 
+- `0.14.0`: `get_events` events carry `source`, the official Saudi Exchange or CMA announcement, or `null`. Requires `sahmk>=0.22.0`.
+- `0.13.2`: `companies_list` describes accumulated-loss status from the Saudi Exchange list and company disclosures.
+- `0.13.1`: `get_historical.adjustment` describes `capital` and `none` by what they mean.
+- `0.13.0`: require `sahmk>=0.21.0`; `get_historical` documents the response's `adjustment` field, the 422, and that cash dividends are not removed.
+- `0.12.0`: require `sahmk>=0.20.0`; `companies_list.accumulated_losses` accepts `not_applicable` (ETFs, closed-end funds, Sukuk); `get_historical` documents Saudi trading weeks for `1w`.
 - `0.11.0`: require `sahmk>=0.19.0`; `companies_list` adds `accumulated_losses` (status or band filter), and rows carry `screening.accumulated_losses`.
-- `0.10.0`: require `sahmk>=0.18.0`; `get_historical` adds `adjustment` (`capital` default, or `none` for the exchange Unadjusted Prices & Volume tab).
+- `0.10.0`: require `sahmk>=0.18.0`; `get_historical` adds `adjustment` (`capital` default, or `none` for prices as traded).
 - `0.9.0`: require `sahmk>=0.17.0`; `get_historical` accepts the canonical intervals (`1min`, `5min`, `15min`, `30min`, `60min`, `1d`, `1w`, `1mo`) plus legacy aliases; `get_trades` adds `date`, `after_seq`, and `cursor` for session recovery and returns `trade_seq` and `page`; add the nine portfolio tools available on the hosted server.
 - `0.8.1`: bump minimum `sahmk` SDK requirement to `0.16.0`.
 - `0.8.0`: add optional `side` to `get_trades` events (`buy`/`sell`/`null`) with backward-compatible output for payloads that omit it.

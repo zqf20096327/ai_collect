@@ -30,7 +30,7 @@ This plugin provides a bridge between neovim and the [goose](https://github.com/
 
 ## 📋 Requirements
 
-- Goose CLI installed and available (see [Setting up goose](#-setting-up-goose) below)
+- Goose CLI 1.53.0 or newer (see [Setting up goose](#-setting-up-goose) below)
 
 ## 🚀 Installation
 
@@ -68,6 +68,7 @@ require('goose').setup({
       close = '<leader>gq',                  -- Close UI windows
       toggle_fullscreen = '<leader>gf',      -- Toggle between normal and fullscreen mode
       select_session = '<leader>gs',         -- Select and load a goose session
+      rename_session = '<leader>gn',         -- Rename the current session
       goose_mode_chat = '<leader>gmc',       -- Set goose mode to `chat`. (Tool calling disabled. No editor context besides selections)
       goose_mode_auto = '<leader>gma',       -- Set goose mode to `auto`. (Default mode with full agent capabilities)
       goose_mode_approve = '<leader>gmp',    -- Set goose mode to `approve`. (Manual approval for all tool usage)
@@ -139,6 +140,7 @@ The plugin provides the following actions that can be triggered via keymaps, com
 | Close UI windows            | `<leader>gq`        | `:GooseClose`          | `require('goose.api').close()`               |
 | Toggle fullscreen mode      | `<leader>gf`        | `:GooseToggleFullscreen`| `require('goose.api').toggle_fullscreen()`    |
 | Select and load session     | `<leader>gs`        | `:GooseSelectSession`  | `require('goose.api').select_session()`      |
+| Rename current session      | `<leader>gn`        | `:GooseRenameSession [name]` | `require('goose.api').rename_session("name")` |
 | Set goose mode to `chat`    | `<leader>gmc`       | `:GooseModeChat`       | `require('goose.api').goose_mode_chat()`     |
 | Set goose mode to `auto`    | `<leader>gma`       | `:GooseModeAuto`       | `require('goose.api').goose_mode_auto()`     |
 | Set goose mode to `approve` | `<leader>gmp`       | `:GooseModeApprove`    | `require('goose.api').goose_mode_approve()`  |
@@ -177,7 +179,7 @@ The following editor context is automatically captured and included in your conv
 <a id="file-mentions"></a>
 ### Adding more files to context through file mentions
 
-You can reference files in your project directly in your conversations with Goose. This is useful when you want to ask about or provide context about specific files. Type `@` in the input window to trigger the file picker. 
+You can reference files in your project directly in your conversations with Goose. This is useful when you want to ask about or provide context about specific files. Type `@` in the input window to trigger the file picker.
 Supported pickers include [`fzf-lua`](https://github.com/ibhagwan/fzf-lua), [`telescope`](https://github.com/nvim-telescope/telescope.nvim), [`mini.pick`](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-pick.md), [`snacks`](https://github.com/folke/snacks.nvim/blob/main/docs/picker.md)
 
 ## ⚡ Completions
@@ -212,17 +214,31 @@ slash_commands:
 
 Type `#` to complete and mention skills in your conversations:
 
+Skills are loaded from these directories. If two skills have the same name, the first one in the list wins:
+
+1. `./.agents/skills` (project)
+2. `./.goose/skills` (project)
+3. `./.claude/skills` (project)
+4. `~/.agents/skills` (global)
+5. `~/.config/goose/skills` (global)
+6. `~/.claude/skills` (global)
+7. `~/.config/agents/skills` (global)
+
+Project paths are relative to Neovim's working directory.
+
+Symlinked skill directories are followed.
+
 Skills are reusable sets of instructions and resources that teach goose how to perform specific tasks. When you mention a skill using `#skill-name`, it gets added to the conversation context and Goose can utilize that skill.
 
-For more information about creating and using skills, see the [Goose Skills Documentation](https://block.github.io/goose/docs/guides/context-engineering/using-skills). 
+For more information about creating and using skills, see the [Goose Skills Documentation](https://block.github.io/goose/docs/guides/context-engineering/using-skills).
 
-## 🔧 Setting up goose 
+## 🔧 Setting up goose
 
 If you're new to goose:
 
-1. **What is Goose?** 
+1. **What is Goose?**
    - Goose is an AI agent developed by Block (the company behind Square, Cash App...)
-   - It offers powerful AI assistance with extensible configurations such as LLMs and MCP servers 
+   - It offers powerful AI assistance with extensible configurations such as LLMs and MCP servers
 
 2. **Installation:**
    - Visit [Install Goose](https://block.github.io/goose/docs/getting-started/installation/) for installation and configuration instructions

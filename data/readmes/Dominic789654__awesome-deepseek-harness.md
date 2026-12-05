@@ -415,6 +415,11 @@ _DSH's core composition mechanism: a **profile** stacks bundle patch layers, the
 - [Swcmb/dsh-spec-driven-delivery](https://github.com/Swcmb/dsh-spec-driven-delivery) — DSH agent preset: spec-driven delivery with six fixed steps, brainstorming/spec/plan skills and a document-reviewer subagent.
 - [summit-leen/dsh-purge-ios-writable-host](https://github.com/summit-leen/dsh-purge-ios-writable-host) — Writable-host patch for dsh-purge when the DSH engine tree is read-only (EPERM) on iOS: mirror @deepseek-ai into a profile, retarget the patch root and verify with behavior probes.
 - [goolw374-arch/dsh-agent-instructions](https://github.com/goolw374-arch/dsh-agent-instructions) — A global AGENTS.md for DeepSeek Harness: align on the request first, reuse existing solutions, self-check before delivery, and answer directly without flattery.
+- [coyotexyll/dsh-filter-preset](https://github.com/coyotexyll/dsh-filter-preset) — DSH agent preset: three-part context, reading filter and periodic burn.
+- [majia007/dsh-session-context-config](https://github.com/majia007/dsh-session-context-config) — Context profiles for DSH: choose which tools and which system prompt each new conversation receives.
+- [xling001/dsh-gemini-ccflash](https://github.com/xling001/dsh-gemini-ccflash) — Zero-code three-baseplate agent presets for DSH (standard / PTC / lightweight): declaration-only config, no tool shadowing, keeping Plan Mode and the PTC SDK.
+- [Mianyang1999/dsh-go-ios-armor-fixes](https://github.com/Mianyang1999/dsh-go-ios-armor-fixes) — iOS adaptation and fix package for the dsh-go-combined-ios mobile plugin: fixes engine start hangs, permission-preset errors and panel false alarms; includes source, patches and an offline installer.
+
 
 ## Harnesses & Runtimes
 
@@ -543,10 +548,4 @@ _DeepSeek-native or DeepSeek-first agent harnesses / coding agents, plus runtime
 - [shawnyhu/DSH-Launcher](https://github.com/shawnyhu/DSH-Launcher) — Windows tray launcher, installer, and version manager for DeepSeek Harness.
 - [Zeno2019/dsh-flightdeck](https://github.com/Zeno2019/dsh-flightdeck) — Electron desktop launcher for DeepSeek Harness, bundling a pinned DSH runtime and curated plugins for Windows and macOS.
 - [dsh-ssh/dsh-ssh](https://github.com/dsh-ssh/dsh-ssh) — SSH remote workspaces for DeepSeek Harness — run bash, file, and search tools on any remote machine.
-- [thinkmoon/dsh-gateway](https://github.com/thinkmoon/dsh-gateway) — DSH plugin: authenticated reverse proxy that turns remote access into plain local traffic (Host rewritten, Origin stripped) — password-gated, WebSocket-tunneled, zero runtime deps.
-- [a554878526/dsh-debug-mode](https://github.com/a554878526/dsh-debug-mode) — Runtime-first Debug Mode plugin for DeepSeek Harness.
-- [striveh/dsh-llm-call-inspector](https://github.com/striveh/dsh-llm-call-inspector) — Local request and response inspector for session-associated DeepSeek Harness LLM calls.
-- [StefanIsMe/dsh-updater-plugin](https://github.com/StefanIsMe/dsh-updater-plugin) — Agnostic draft-preserving self-update system for DeepSeek Harness.
-- [JohnXu22786/rss-digest](https://github.com/JohnXu22786/rss-digest) — RSS/Atom digest plugin for DeepSeek Harness (dsh bundle): subscribe, fetch on schedule, dedupe, LLM summaries, daily Markdown briefings.
-- [myflx/hundun-dsh](https://github.com/myflx/hundun-dsh) — Personal DSH plugin/skill toolkit (dsh-plugin, dsh-plugins).
-- [nmbzth/dsh_update_check](https://github.com/nmbzth/dsh_update_check) — dsh_u
+- [thinkmoon/dsh-gateway](https://github.com/thinkmoon/dsh-gateway) — DSH plugin: authenticated reverse proxy that turns remote access into plain local traffic (Host rewritten, Origin stripped) — password-gated, WebSocket-tunn

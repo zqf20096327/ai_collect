@@ -17,14 +17,15 @@ A lightweight, local-first, multi-provider AI agent desktop workspace written in
 - **ACP First, Not ACP Only**: Built-in Agent Client Protocol (ACP) v1 client over stdio, plus native CLI adapters for agents without a standalone ACP wrapper installed.
 - **Multi-Provider Support**:
   - OpenCode (`opencode acp`)
+  - Grok Build (`grok agent stdio`, using the existing `grok login`)
   - Claude Code (`claude-agent-acp` or native `claude` CLI adapter over bidirectional `stream-json`)
   - Codex (`codex-acp` or native `codex app-server` adapter)
   - Antigravity (`agy acp`)
   - Custom ACP agents (configurable command, args, env, cwd)
-- **Provider CLI Management**: Check installed paths and versions for Codex, Claude Code, Antigravity, and OpenCode in the current project’s execution environment. Get update notifications when a release feed is available, run supported updates individually or in bulk, and inspect update logs. SAME blocks updates while affected sessions are running and shows manual update guidance for unsupported installations.
+- **Provider CLI Management**: Check installed paths and versions for Codex, Claude Code, Antigravity, OpenCode, and Grok Build in the current project’s execution environment. Get update notifications when a release feed is available, run supported updates individually or in bulk, and inspect update logs. SAME blocks updates while affected sessions are running and shows manual update guidance for unsupported installations.
 - **Parallel Sessions**: Run multiple sessions concurrently across the same or different providers and projects, with independent per-session UI state (draft prompts, attachments, selected skills, scroll position), cross-project active session list and stop controls, and clickable background notifications.
 - **Context Handoff & Provider Session Reuse**: Switch providers or models inside the same SAME session while preserving conversation history and continuity. Native provider sessions are stored per `(provider, exec_mode, workdir)` and reused with delta sync when returning to a previous provider; when native resume is unavailable, `Smart`, `Full`, or `Fresh` context handoff restores work seamlessly.
-- **Working Environment Isolation**: Choose `Shared`, `Isolated (Git Worktree)`, or `Read Only` per session (with configurable default in Settings). Create or attach Git worktrees, inspect branch/diff status, and merge or remove worktrees with explicit confirmation and uncommitted-change protection. Non-Git projects continue to work normally.
+- **Working Environment Isolation**: Choose `Shared`, `Isolated (Git Worktree)`, or `Read Only` per session (with configurable default in Settings). Create or attach Git worktrees, inspect branch/diff status, and merge or remove worktrees with explicit confirmation and uncommitted-change protection. Non-Git projects continue to work normally. Grok Build supports Shared and Isolated workdirs. Plan mode, Quest Party Leaders, AI skill drafting, and memory consolidation require a provider that can enforce Read Only execution.
 - **Centralized MCP Gateway**: Register stdio and Streamable HTTP MCP servers once in Settings (with standard `mcpServers` JSON import/export, OS credential store for tokens and multi-secret header/env bundles, Global and Project overrides, and Read Only lockdown) and expose them uniformly to Claude Code, Codex, and ACP agents through the built-in `same mcp serve` stdio gateway.
 - **Project & Global Memory**: Store and search reusable knowledge locally (SQLite + FTS5). Review agent, session-extracted, and Quest-extracted proposals before they become active memory, and configure which approved entries are injected into session context.
 - **Quest Orchestration & Quest Board**: Turn complex, multi-step work into structured Quests (`Workspace -> Project -> Quest -> Session`, while keeping standalone quick sessions frictionless). Collaborate with a **Party Leader** to clarify intent, design a revisioned execution plan (party roster + acyclic task DAG), run approved Party Members in parallel (with isolated Git worktrees), monitor and intervene live on the **Quest Board**, confirm **Quest Clear** with structured final reports and opt-in Project Memory consolidation, and selectively inherit context into follow-up Quests.
@@ -44,7 +45,10 @@ On Windows, agents run where the project lives. A project folder inside WSL (`\\
 | Key | Action |
 | --- | --- |
 | `Enter` / `Shift+Enter` | Send prompt / insert newline (configurable to `Ctrl+Enter` / `Cmd+Enter` in Settings) |
-| `Esc` | Stop the running agent (or cancel a rename) |
+| `Cmd+K` / `Ctrl+K` | Open / close the Command Palette (jump across Chat, Quest Board, tabs, Global Inbox, Quest actions, and Settings) |
+| `Cmd+Shift+A` / `Ctrl+Shift+A` | Open / close the Global Needs-Action Inbox (`j`/`k` or `↑`/`↓` to navigate, `Enter` to jump to the review surface) |
+| `Cmd+,` / `Ctrl+,` | Open Settings |
+| `Esc` | Close the active overlay, modal, palette, Global Inbox, confirmation strip, free-text question input, skill picker, rename/font menu, Quest Board overlay/selection/view, or Settings; when the prompt is focused, stop the running agent |
 | `Ctrl+N` | New session |
 | `Ctrl+S` | Save the file open in the file panel |
 | `Ctrl+L` | Focus the prompt |
@@ -54,11 +58,12 @@ On Windows, agents run where the project lives. A project folder inside WSL (`\\
 
 ## Usage Dashboard
 
-The title bar shows a ring per Claude Code, Codex, or Antigravity provider, filled to the limit closest to running out (amber at 80%, red at 95%). Hover a ring for its limits and reset times; click it for the **Usage** screen (click again to go back), which shows a bar per limit (5-hour, weekly, and any per-model limit), the share used and left, and the time until it resets.
+The title bar shows a ring per Claude Code, Codex, Antigravity, or Grok Build provider, split into two semicircles: the top half fills to the short (5-hour) limit and the bottom half to the long (weekly) one, with both percentages stacked in the middle (amber at 80%, red at 95%). Hover a ring for its limits and reset times; click it for the **Usage** screen (click again to go back), which shows a bar per limit (5-hour, weekly, and any per-model limit), the share used and left, and the time until it resets.
 
 - Claude Code: the `get_usage` control request of `claude -p --input-format stream-json`.
 - Codex: `account/rateLimits/read` on `codex app-server`.
 - Antigravity: the model group quotas from `agy --print /usage --output-format json` on CLI 1.1.11 or later. The quota is unavailable when the ACP configuration uses account or backend settings that print mode cannot reproduce.
+- Grok Build: the included-credit usage of the current billing period from the `x.ai/billing` ACP extension (signed-in subscriptions only; API-key logins are shown as unavailable). A period of unknown length is drawn on the bottom half.
 - Other ACP agents are shown as unavailable. Logins without plan limits (e.g. API keys) are shown as unavailable too; SAME never estimates a number.
 
 No turn is run, so no tokens are spent. Limits are fetched at launch, every 10 minutes (every 5 while the Usage screen is open), after a turn of that provider ends (if older than a minute), and with **Refresh**. They belong to the CLI's login where the current project's agents run (Windows or WSL). A fetch can start the CLI and run its startup hooks (e.g. Claude Code `SessionStart` hooks).
@@ -69,6 +74,7 @@ Below the limits, **Token usage** totals the tokens each CLI used today, over 7 
 
 - Claude Code: `~/.claude/projects/**/*.jsonl` (or `$CLAUDE_CONFIG_DIR`), deduplicated by message and request id.
 - Codex: `~/.codex/sessions/**/*.jsonl` (or `$CODEX_HOME`), deduplicated by response id.
+- Grok Build: Per-turn usage records from the local store used by `grok usage`. Subscription credit usage comes from the CLI’s ACP billing extension when available.
 - OpenCode: `opencode stats --json`, which also reports a cost (shown as is; SAME estimates no cost).
 - Antigravity: saved CLI transcripts at `~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript.jsonl` by default. SAME follows the ACP provider's `--gemini-dir` and `--app-data-dir` settings and deduplicates steps within each conversation. Totals cover conversations with saved transcripts.
 
@@ -90,17 +96,27 @@ Quests let you coordinate multi-agent workflows across providers while keeping y
 - **Autonomy & Human in Control**:
   - Within an approved plan and approved party roster, the **Party Leader** can autonomously inspect live status (`party_get_status`), dynamically add/update/reassign/retry/cancel tasks (`task_create`, `task_update`, `task_cancel`) while maintaining an acyclic DAG, and queue mid-run instructions (`party_send_message`).
   - **Explicit user approval is always required** for: changing Quest objectives/success criteria/constraints mid-run, approving execution plans (immutable once approved), adding new party members or expanding member permissions (`party_propose_member`), confirming **Quest Clear** (`Awaiting Completion` → `Completed`), activating extracted Project Memory proposals (`Proposed` → `Active`), and merging isolated Git worktrees.
+- **Navigation, Global Needs-Action Inbox & Responsive Layout**:
+  - **Global Needs-Action Inbox**: The title bar bell icon displays the cross-project count of items requiring your attention (permission requests, pending plan/member approvals, open clarifying questions, Quest Clear confirmations, startup/quota recovery, and worktree actions). Open it with the bell or `Cmd/Ctrl+Shift+A`, navigate with `j`/`k` (`↑`/`↓`), and press `Enter` to jump straight to the corresponding review surface—items are never auto-approved from the inbox.
+  - **Unified Navigation & `Chat | Board` Switch**: Switch between Chat and the Quest Board from the title bar `Chat | Board` segmented control (or `Cmd/Ctrl+K` Command Palette). The chat sidebar and Quest Board left rail share the same status-grouped Quest list (with finished Quests collapsed and live task progress badges) and automatically collapse into a **56px icon rail** below `960px`.
+  - **Responsive Breakpoints**: Every screen adapts across **Compact** (`< 960px`), **Medium** (`960–1279px`), and **Wide** (`≥ 1280px`) viewports—collapsing side rails to icons, turning docked side panes into overlay drawers when horizontal space is tight, scaling modals/master-detail panes, and folding secondary toolbar actions into `⋯`.
+- **Unified Chat Experience & Quest Strip**:
+  - Above Quest chats, a pinned **32px Quest strip** shows live status, progress, primary run controls, and a collapsible needs-action inbox without crowding the conversation.
+  - Full chat and the Quest Board's Party Leader side chat share the exact same message, card, and composer UI. Party Leader sessions display a locked **Read Only (Delegation Only)** chip in the composer so the Leader coordinates work via MCP without editing workspace files directly.
+- **Plan Approval Review**:
+  - Pending execution plans and member proposals open in a dedicated **Plan Review overlay** (reachable from the Quest Board, Chat Quest strip inbox, Global Inbox, or Command Palette) with an item-level **diff summary** against the previous revision, prominent **red permission-escalation warnings** whenever member privileges widen, and a **fixed footer** (`Reject`, `Request Revision`, `Pause & Approve`, `Approve`).
+  - Bulk elevation (**Set All to Full Access…**) is tucked inside the `⋯` overflow menu behind an explicit inline confirmation strip and only updates draft members—explicit plan approval is still required before execution.
 - **Quest Board**: Full-screen operational workspace with 5 views and one-click session jump:
-  - **Kanban**: 6 columns (`Pending`, `Ready`, `Running`, `Blocked`, `Completed`, `Failed`), `QuotaExhausted` badges, and a Selected Task Inspector.
-  - **DAG**: Topological dependency graph with per-node session jump and task inspector.
-  - **Timeline**: Clickable attempt duration spans and filterable chronological history of attempts, leader events, member instructions, milestones, and clarifying questions.
+  - **Kanban**: 6 columns (`Pending`, `Ready`, `Running`, `Blocked`, `Completed`, `Failed`), `QuotaExhausted` badges, card density toggle, and a Selected Task Inspector.
+  - **DAG**: Topological dependency graph with cubic **Bézier curve edges**, arrowheads, interactive node selection highlighting prerequisites and downstream paths (dimming unrelated nodes), per-node session jump, and task inspector.
+  - **Timeline**: **2-pane** view combining a top **Gantt band** of clickable attempt duration spans (clicking a span scrolls to its attempt event) with a bottom **category-filtered event list** (attempts, leader events, member instructions, milestones, and clarifying questions).
   - **Artifacts**: Aggregated task artifacts, attempt commits, and final report deliverables with kind filters, `Open Session`, file-manager `Reveal`, and `Copy`.
   - **Party & Quota**: Live Party Leader and member status, inline provider/model switching (strictly preserving approved permissions), isolated worktree Folder / Merge confirmation, Provider Quota cards, and Token Usage summary.
 - **Live Interventions & Failure Recovery**:
-  - Start, Pause, Resume, or Cancel a run; Dispatch, Retry, Quota-Recover, or Cancel individual tasks; send mid-run instructions directly to the Party Leader or any approved member; answer open clarifying questions; and Approve, Pause & Approve, Reject, or Request Revision on pending plan/member proposals directly from the Quest Panel or Quest Board.
+  - Start, Pause, Resume, or Cancel a run (Cancel uses an inline confirmation strip); Dispatch, Retry, Quota-Recover, or Cancel individual tasks; send mid-run instructions directly to the Party Leader or any approved member; answer open clarifying questions inline; and jump to the unified **Plan Review overlay** to Approve, Pause & Approve, Reject, or Request Revision on pending plan/member proposals.
   - On app restart, interrupted runs and tasks are safely paused (`Interrupted`, without burning retry budgets) for manual resume—never auto-restarted. Quota exhaustion pauses affected tasks with bilingual recovery guidance (reassigning to another approved member or switching provider/model without altering permissions).
 - **Quest Clear, Memory Consolidation & Selective Inheritance**:
-  - **Quest Clear Confirmation View** lets you verify success criteria, edit the final summary, review structured outcomes/decisions/lessons/unresolved items/deliverables, check for unmerged or dirty isolated worktrees, and opt in to asynchronous `QuestExtracted` Project Memory consolidation (proposals are saved strictly as `Proposed` for review in **Settings → Memory**).
+  - **Quest Clear Confirmation View** runs a live pre-confirmation check for unmerged worktrees, dirty worktrees, unmet success criteria, and open clarifying questions—enforcing an exact-match **two-step confirmation** whenever blockers are present. It also lets you verify success criteria, edit the final summary, review structured outcomes/decisions/lessons/unresolved items/deliverables, and opt in to asynchronous `QuestExtracted` Project Memory consolidation (proposals are saved strictly as `Proposed` for review in **Settings → Memory**).
   - **Selective Quest Inheritance** creates a follow-up `Clarifying` child Quest with parent/child lineage tracking by letting you check specific categories (`Background`, `Context`, `Constraints`, `Artifacts`, `Decisions`, `Unresolved Items`) and individual items—sanitizing all copied text and starting with a fresh Party Leader session without carrying over prior approvals.
 
 ## Approval Modes
@@ -118,7 +134,7 @@ In plan mode the agent's questions (Claude Code's AskUserQuestion, Codex `reques
 
 The Claude Code and Codex CLIs run as one process per session that lives across turns (so "Allow for this session" grants last), and stop after 10 minutes unused; the next turn resumes the conversation.
 
-Settings open from the ⚙ next to the version at the bottom of the sidebar (click again, or pick a session, to go back). Double-click a session (in the sidebar or its title) to rename it. Delete buttons ask for a second click to confirm.
+Settings open from the ⚙ next to the version at the bottom of the sidebar or via `Cmd/Ctrl+,` (click again, press `Esc`, or pick a session to go back). Double-click a session (in the sidebar or its title) to rename it. Session delete buttons ask for a second click to confirm, while Quests are deleted via their `⋯` overflow menu with a dedicated confirmation dialog.
 
 ## Architecture
 

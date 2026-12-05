@@ -206,6 +206,7 @@
     - [Qodo <sub>F, $</sub>](https://www.qodo.ai) - AI 기반 코드 품질 및 테스트 자동화 도구
     - [Agent QA <sub>EN, F</sub>](https://github.com/vostride/agent-qa) - 자연어 기반 웹·모바일 테스트 도구. FSL-1.1-ALv2의 허용된 사용은 소프트웨어 비용이 없으나 외부 모델·브라우저·기기 서비스 비용은 별도
     - [Archcore <sub>EN, F, O</sub>](https://github.com/archcore-ai/archcore) - 스펙, 아키텍처, 결정(ADR), 규칙, 계획을 저장소의 `.archcore/`에 Git으로 관리하고 CLI·MCP 서버·플러그인으로 AI 코딩 에이전트에 프로젝트 컨텍스트를 제공. CLI는 끌 수 없는 자동 업데이트를 하며(쓰기 권한이 없는 경로에 설치하면 멈춤), 설치·업데이트 통계를 전송(`DO_NOT_TRACK=1`로 해제)
+    - [AI-Driven Dev <sub>EN, F, O</sub>](https://github.com/ai-driven-dev/framework) - Claude Code, Cursor, Codex 등에서 스펙 작성부터 계획·구현·리뷰·드래프트 PR까지의 개발 흐름을 표준화하는 MIT 프레임워크. 설치되는 구성은 도구마다 다르며, 각 도구의 계정과 모델 비용은 별도.
 
   - <span id="ai-design-tools">디자인 도구</span>
     - [Canva AI <sub>F, $</sub>](https://www.canva.com/ai-image-generator/) - AI 이미지 생성 및 디자인 도구
@@ -297,6 +298,7 @@
     - [Ant Design](https://ant.design/) - 웹, 앱 디자인을 위한 React UI 프레임워크
     - [Storybook <sub>EN,F,O</sub>](https://storybook.js.org/) - UI 컴포넌트를 체계적이고 효율적으로 구축할 수 있는 UI 컴포넌트 개발 도구로, UI 컴포넌트 라이브러리의 문서화 또는 디자인 시스템을 개발하기 위한 플랫폼 등으로 활용
     - [qodesign-free <sub>EN,F,O</sub>](https://github.com/teodoravadani/qodesign-free) - Tailwind CSS와 Motion으로 만든 MIT 라이선스 React 애니메이션 컴포넌트(Toast Stack, Pricing Switch, Upload Dropzone, Day/Night Toggle)와 대시보드(Orbit, Ledger). shadcn CLI로 설치하거나 단일 HTML 파일로 사용
+    - [Animation Handbook <sub>EN,F,O</sub>](https://matinmonshizadeh.github.io/animation-handbook/) - 웹 애니메이션 176종을 모은 MIT 라이선스 학습 레퍼런스(순수 HTML·CSS·JavaScript, 프레임워크 없음). 애니메이션마다 이름, 라이브 데모와 설정, 동작 원리 보기(See inside)·비교(Compare), 모션 감소 버전, AI 코딩 도구에 붙여 넣을 프롬프트를 제공
 
   - <span id="programming-language">Programming Language</span>
     - [Kotlin Docs](https://kotlinlang.org/docs/home.html) - 코틀린 공식 문서
@@ -579,6 +581,7 @@
     - [Upstash <sub>F, $</sub>](https://upstash.com) - 서버리스 데이터 서비스. 지원 제품과 사용량별 요금은 공식 페이지 확인
     - [Resend <sub>F, $</sub>](https://resend.com) - 애플리케이션의 이메일 발송 API
     - [Cohesivity <sub>EN, F, $</sub>](https://cohesivity.ai) - 코딩 에이전트용 백엔드 인프라와 MCP 연동 제공. 계정 요구사항과 서비스별 비용은 이용 전 확인
+    - [Cloudbrowser <sub>EN, F, $</sub>](https://cloudbrowser.tv/) - AI 에이전트와 자동화 스크립트가 CDP로 접속하는 격리된 클라우드 Chrome. 프로필은 일시 중지·재개 사이에 유지되며, 권한 기반 Live View에서 같은 브라우저 데스크톱을 확인할 수 있음
     - [CurlShot <sub>EN, F, $</sub>](https://curlshot.com) - URL·HTML·Markdown을 PNG·JPEG·WebP·PDF로 만드는 스크린샷 API. API 키 필요, 무료 플랜 월 100장. 홈페이지의 온라인 도구는 계정 없이 사용 가능
     - [deed.page <sub>EN, F, $</sub>](https://deed.page) - HTML 파일이나 정적 사이트 폴더를 PUT 요청 한 번으로 고정 HTTPS 주소(`이름.deed.page`)에 게시하는 정적 호스팅 API. 원격 MCP 서버로 코딩 에이전트에서도 사용 가능. 첫 게시는 계정·API 키 없이 가능하고 응답으로 받은 토큰으로 같은 주소를 갱신. 무료 플랜은 사이트 25개·사이트당 25MB, 서버 측 코드·DB는 지원하지 않음
     - [npmscan <sub>EN, F, O</sub>](https://npmscan.com/) - npm 패키지의 알려진 취약점·악성 패키지 정보와 신뢰 신호를 조회하는 원격 API·MCP 서비스. 계정·API 키 없이 사용 가능하며 MCP는 IP당 분당 30회 제한. MIT 라이선스 클라이언트 플러그인 제공
@@ -647,6 +650,7 @@
     - [Regex Tester <sub>EN, F</sub>](https://bestlatestapps.com/tools/regex-tester/) - JavaScript 정규식을 텍스트에 바로 적용해 보는 브라우저 도구. 일치 항목 강조, 캡처·이름 있는 그룹 표, 치환 미리보기 제공. 계정 없이 무료이며 사이트에 광고가 표시됨. 제작자 기여
 
   - <span id="design-tool">Design</span>
+    - [XShots <sub>EN, $</sub>](https://selfark.com/xshots/) - macOS 14+에서 App Store·Google Play·Microsoft Store용 스크린샷 세트를 디자인·현지화하고 PNG/JPEG로 일괄 내보내는 앱. 자동 번역은 macOS 15+, 3일 체험 후 유료(미국 스토어 $0.99/7일 비갱신 또는 $19.99 평생). 프로젝트는 로컬 저장, 자체 계정 불필요. 제작자 기여
     - [Figma <sub>$</sub>](https://figma.com) - UI/UX 디자인 및 프로토타이핑 도구
     - [Draw.io](https://app.diagrams.net) - 다이어그램 작성 도구
     - [Canva](https://www.canva.com/ko_kr) - 무료 디자인 툴

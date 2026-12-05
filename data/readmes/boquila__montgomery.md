@@ -12,7 +12,7 @@ Native object detection, instance segmentation, semantic segmentation, depth est
 
 </h3>
 
-[![CI](https://github.com/boquila/montgomery/actions/workflows/ci.yml/badge.svg)](https://github.com/boquila/montgomery/actions/workflows/ci.yml)
+[![CI](https://github.com/boquila/montgomery/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/boquila/montgomery/actions/workflows/ci.yml?query=event%3Apull_request)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-33da72)](LICENSE)
 
 </div>
@@ -62,6 +62,7 @@ fn main() -> montgomery::Result<()> {
 
 ```console
 montgomery predict --model best.bpk --source image.jpg --json
+montgomery predict --device gpu --model best.bpk --source photos/ --batch 4 --output predictions/
 ```
 
 Benchmark cold-start and steady-state inference without loading an image:
@@ -116,6 +117,7 @@ a fresh run from a Burnpack, including one exported by an earlier run. Montgomer
 omitted training-only heads. Fine-tuning transfers compatible output weights and biases by class name,
 even when labels change order. New classes keep their initial weights. Matching ignores capitalization
 and surrounding whitespace when the name identifies a single class in each dataset.
+Use `--learning-rate` to set the initial optimizer learning rate for a new run.
 Use `--resume` with a full native checkpoint to restore the model, optimizer, EMA, and training progress.
 
 Every run contains:

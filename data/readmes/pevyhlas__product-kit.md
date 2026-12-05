@@ -88,17 +88,26 @@ Agent:  Change 012 adds requirement R-04 with the code. Acceptance A1 passes on 
 | **Existing code**          | ✅ Starts from what's true today                                                                      |
 | **Parallel work**          | ✅ Each change in its own worktree                                                                    |
 | **Control**                | ✅ Written policy for merge, release, deploy and spend; review can be checked in CI                   |
-| **Data**                   | ✅ Local spec work needs no service or account; the native PR gate uses GitHub                        |
+| **Data**                   | ✅ Spec, changes, status and history stay in Git; no code-host account is required. GitHub can verify review and check evidence. |
 | **Lock-in**                | ✅ Low: plain Markdown                                                                                |
 | **Large products**         | ⚠️ Designed for it (layered spec, agents read only what a change touches), but proven on only a handful of projects |
 | **Agents**                 | ⚠️ Installs for Claude Code, OpenCode, Codex and other `AGENTS.md` readers; [real-agent testing](docs/harnesses.md) is still limited |
 | **Many repos**             | ⚠️ One spec per repo; a shared interface belongs to the repo that provides it                         |
-| **Maturity**               | ⚠️ Experimental: 3.4.0, one maintainer                                                                |
+| **Maturity**               | ⚠️ Experimental: 3.5.0, one maintainer                                                                |
 | **Roadmap**                | ⚠️ Lifecycle stages (Idea → MVP → GA) and which journeys belong to each; no dates or timelines        |
 | **Ticketing**              | ❌ Not a ticket tracker; the work itself lives in git, pull requests and CI                           |
 | **One-off scripts**        | ❌ A spec costs more than it saves                                                                    |
 
 **Try it:** pick one product and give it a few weeks. Install the kit, let the agent draft the spec, and have the owner correct it.
+
+### Modes
+
+- **Local (`--host none`)** works from prototypes onward. Open, review and close changes in
+  local Git worktrees. Product-Kit checks committed structure, tier rules and history; the
+  project owns acceptance and approval. No code host or network is needed for the kit's local loop.
+- **GitHub (`--host github`, the default)** adds production-grade, host-verified review
+  authority: exact-head check-run and App binding, approval origin and carry, and the trusted
+  all-PR launcher. Use it when your integration policy depends on verified GitHub evidence.
 
 <br>
 
@@ -114,11 +123,15 @@ Agent:  Change 012 adds requirement R-04 with the code. Acceptance A1 passes on 
 
 **Requires** Git and Bash.
 
+At install, choose `bash .product-kit/scripts/init.sh --host github` for hosted review
+or `bash .product-kit/scripts/init.sh --host none` for local work. For a kit source already
+available on disk, see [local setup](docs/getting-started.md#local-setup).
+
 **1. Ask your agent to set it up.** From your project root, give your coding agent this:
 
 ```text
 Add Product-Kit (https://github.com/pevyhlas/product-kit) to this repository as a git
-submodule at .product-kit, pinned to tag v3.4.0, and run .product-kit/scripts/init.sh.
+submodule at .product-kit, pinned to tag v3.5.0, and run .product-kit/scripts/init.sh.
 Then adopt it by following .prdkit/workflows/init.md.
 ```
 
@@ -151,7 +164,7 @@ The agent installs the kit, reads your repository, fills in the project constitu
 
 ```bash
 git submodule add https://github.com/pevyhlas/product-kit .product-kit
-git -C .product-kit checkout v3.4.0
+git -C .product-kit checkout v3.5.0
 bash .product-kit/scripts/init.sh
 ```
 
@@ -219,7 +232,8 @@ conversation comment. Editing or deleting the comment removes that opt-in; a lat
 or dismissed review by that owner also ends it.
 `per-pr` allows carry on every PR for pre-production stages. Separately, `publisher-approval: diff-carry`
 lets publisher and lens approvals carry when the gate verifies that the PR diff is unchanged.
-See [CI gates](docs/ci-gates.md).
+See [CI gates](docs/ci-gates.md), including the optional
+[review onboarding plan and GitHub settings readback](docs/ci-gates.md#review-onboarding).
 The tier governs the review work in addition to this host check:
 
 | Tier | When                                           | Independent reviewers        |

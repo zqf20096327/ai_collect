@@ -5,205 +5,350 @@
   </picture>
 </p>
 
-<p align="center"><b>A training method beyond fine-tuning: models that keep learning in use, with every change checked.</b><br/>
+<p align="center"><b>A language model that keeps learning, one fact at a time, with or without an answer key, and forgets nothing it knew.</b><br/>
 An open project on safe superintelligence from Embedding Space.</p>
 
 <p align="center">
+  <a href="https://pypi.org/project/sthiti/"><img src="https://img.shields.io/pypi/v/sthiti.svg" alt="PyPI" /></a>
+  <a href="https://colab.research.google.com/github/NandhaKishorM/sthiti/blob/main/notebooks/sthiti_t4_colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" /></a>
   <a href="https://github.com/NandhaKishorM/sthiti/actions/workflows/ci.yml"><img src="https://github.com/NandhaKishorM/sthiti/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/NandhaKishorM/sthiti/actions/workflows/security.yml"><img src="https://github.com/NandhaKishorM/sthiti/actions/workflows/security.yml/badge.svg" alt="Security" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache 2.0" /></a>
 </p>
 
 <p align="center">
-  <a href="docs/METHOD.md">How it works</a> ·
-  <a href="docs/RESULTS.md">Results</a> ·
-  <a href="docs/REPRODUCE.md">Reproduce</a> ·
-  <a href="docs/FUTURE.md">Future work</a> ·
-  <a href="https://sthiti.embedding.in">Site</a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#using-it">Using it</a> ·
+  <a href="#limitations">Limitations</a> ·
+  <a href="studies/fact-neurons/README.md">The full record</a>
 </p>
 
-**In short.** Sthiti is a training method beyond fine-tuning: it trains a frozen model without changing a single
-weight. The model is given a world of questions with known answers, and the world doubles every round: 384
-new questions, then 768, then 1,536, up to 12,288. Each round, a small learner watches how the model works through
-every question so far and finds what it gets wrong. That lesson is written into the model's own computation, with no weight changed, but only the part
-the model is missing, only for the subject it was learned on, and only if a test on unseen questions shows it fixes
-clearly more answers than it breaks. The next round then learns on top of the improved model. Nothing is retrained.
+## Quick start
 
-On 2 December 2026 a frozen 27 billion parameter language model, Qwen3.8-27B, answered 85.0% of 12,288 physics
-and biology questions it had never seen, against 74.2% for the same model as released, after absorbing five lessons
-from checked results without a single gradient step. Its scores on GPQA Diamond, MMLU-Pro and HLE did not move.
-This repository holds the method, the code, every result and log behind that number, and the record of what did not
-work on the way to it.
+    pip install sthiti
 
-A model that is to become more capable than its makers cannot stop learning when its training run ends, and a model
-that keeps learning cannot be trusted unless every change it makes to itself is checked before it is kept, confined
-to where it was learned, and removable afterwards. Today's models do neither: their weights are fixed at release, and
-the only way to teach them is to train them again. This work answers the narrower question underneath: can a model
-keep learning in use, inside its own computation, with each change verified?
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import sthiti
 
-## Beyond fine-tuning
+device = "cuda" if torch.cuda.is_available() else "cpu"
+tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen3.5-0.8B")
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3.5-0.8B", dtype=torch.float32).to(device)
 
-Fine-tuning changes weights that every behaviour of the model passes through, so what it learned can only be checked
-as a whole. Sthiti trains without touching a weight:
+stream = [
+    {"question": "Where was Lotte Tarraen born?", "answer": "Vienna"},
+    {"question": "What instrument does Piet van Daalen play?", "answer": "cello"},
+    {"question": "Which team does Ines Morrow coach?", "answer": "Harbour City Rovers"},
+]
 
-| | Fine-tuning (full, or adapters) | Sthiti |
-|---|---|---|
-| What changes | The weights | No weight; lessons act inside the forward pass |
-| How it is fitted | Gradient descent, many steps | Closed form, plus one averaged gradient per round that only measures a direction |
-| Unit of change | The whole run | One lesson: a handful of vectors |
-| When it is checked | After training, as a whole | Each lesson, before it is kept, on unseen questions |
-| Where it acts | Everywhere | On the subject it was learned on |
-| How to undo it | Retrain, or restore the old weights | Remove the lesson |
-| New knowledge | Can add it | Lessons cannot; [Imprint](imprint/README.md) stores new facts beside the model, three forward passes each |
-| Kinds of output | Any | Multiple choice for lessons; free text for Imprint |
+for item in stream:                              # one question and answer at a time
+    sthiti.learn(model, tokenizer, item)         # written into the model's own weights
 
-"Beyond" means the rows above, not more accuracy. The lessons have not been compared with fine-tuning on the same
-data; Imprint has, against LoRA, below.
+text = tokenizer.apply_chat_template([{"role": "user", "content": "Where was Lotte Tarraen born?"}],
+                                     tokenize=False, add_generation_prompt=True, enable_thinking=False)
+inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(device)
+out = model.generate(**inputs, max_new_tokens=20, do_sample=False)
+print(tokenizer.decode(out[0, inputs.input_ids.shape[1]:], skip_special_tokens=True))   # Vienna
 
-## New knowledge without training: Imprint
+model.save_pretrained("qwen-with-facts")         # a plain checkpoint: AutoModelForCausalLM loads it, facts included
+tokenizer.save_pretrained("qwen-with-facts")
+```
 
-December 2026. The lessons can only move what the model already encodes. [Imprint](imprint/README.md) stores what it
-does not: with three forward passes of the frozen model and no gradient, it records what reading a fact changes inside
-the model at the moment it answers, and replays that when a question names the same subject. When no stored name
-appears, the model is exactly the original. Imprint is a memory beside a frozen model, the family of GRACE, WISE and
-SERAC; what is new is where its stored values come from (the model's reading of the fact set against its reading of
-"I don't know") and the token-by-token replay of the answer. On Qwen3.5-4B with 1,000 new facts, scored on wordings
-of the questions that nothing used for learning ever saw:
+The first fact also reads some ordinary text once, so the new neurons learn what to stay silent on (about a minute on
+a GPU); after that each fact takes a second or two on a GPU. To learn without an answer key, give `{"text": "..."}`
+instead. From the command line, one JSON item per line:
 
-| | test wording | real facts kept | WikiText ppl | MMLU | learning time |
-|---|---|---|---|---|---|
-| Qwen3.5-4B as released | 1.0% | | 16.08 | 70.8% | |
-| Imprint | **98.6%** | **100% / 100%** | **16.08** | 70.8% | **8.7 s** |
-| LoRA, rank 16, 10 epochs | 97.7% | 49.2% / 63.8% | 16.76 | 72.3% | 131 s |
+    sthiti learn Qwen/Qwen3.5-0.8B --out ./with-facts < facts.jsonl
 
-At 5,000 facts Imprint answered 98.8% after 44 seconds and LoRA 96.3% after 650, keeping a third of the real facts
-the model knew; at 10,000, 98.3% after 87 seconds against 95.2% after 1,286, with LoRA's MMLU down from 70.8% to
-49.8%. Imprint was ahead on subjective views (76.0% of answers fully right against at most 70.5%) and behind
-on long company profiles (29.3% against 45.8%, though it got every founding year, city and chief executive right).
-Deleting 100 stored facts took 5 milliseconds and changed no other answer. On a 16 GB laptop with no GPU it stored
-100 long profiles in 10.3 minutes, less than one LoRA epoch takes there (12.9 minutes). Its cost is storage: 191 MB of
-stored states per 1,000 short facts, against a 65 MB adapter.
+Try it on a free T4: [the Colab notebook](https://colab.research.google.com/github/NandhaKishorM/sthiti/blob/main/notebooks/sthiti_t4_colab.ipynb).
 
-Two cautions. "Real facts kept" is guaranteed here, because the new facts are about invented names that no real
-question contains; it measures what LoRA's training costs. And the comparisons that would show what Imprint is worth
-are not run yet: against GRACE and WISE, against fetching the fact by name into the prompt, and on other and two-step
-questions about a stored name. The method, every table, related work and the code are in
-[imprint/](imprint/README.md).
+**In short.** Sthiti teaches a language model new facts after release, one at a time, for as long as it is used,
+without taking away anything it already knew. Every new subject gets two new neurons in one early layer of the
+model: together they recognise the subject's name, stay silent on everything else, and add the answer when the name
+appears. None of its existing weights change: the two neurons are added beside them, in the same layer. It learns from
+questions with answers, or from plain sentences with no answers given: then it writes its own study questions, checks
+them against the sentence, and keeps only what passes.
+
+On 5 December 2026, Qwen3.5-0.8B learned 1,000 facts it did not know, one at a time, from a single question each.
+At the end it still answered 52.4% of the earlier facts correctly in a wording it had never seen, and 98.1% and
+99.1% of two sets of facts it already knew; its MMLU and WikiText scores stayed within a point of the model as
+released. LoRA, given the same stream and more wordings per fact, ended at 5.7% of the earlier facts and 24% to 30%
+of what the model already knew, with MMLU at 27.8% against 47.8% as released. On Qwen3.5-4B, learning from 1,000 plain
+sentences with no answers given, the model kept 68.6% of what it learned and 97.7% and 98.7% of what it knew. The
+same loop with LoRA stopped learning at its sixth batch, because the model could no longer write one valid study
+question.
+
+This repository holds the `sthiti` package, the code and result file behind every number below
+([studies/fact-neurons](studies/fact-neurons/README.md)), and the first version of Sthiti
+([studies/lessons](studies/lessons/README.md)).
+
+Three commitments shaped this version. First, the model learns by itself: the model being taught reads the fact,
+decides where it is written and checks it, and no second model reads, writes or judges anything. Second, it must add
+knowledge without taking any away: its own weights are never trained, and every run measures facts it already knew
+next to the ones it learned. Third, it must be cheap enough to keep running where the model is used, down to a
+laptop. The third is not met yet: on a MacBook CPU a fact takes about five minutes.
 
 ## How it works
 
-<p align="center"><img src="docs/figures/architecture.svg" alt="One lesson inside the model: the question passes through the frozen model; the state after each option at layer 46 is read by three closed-form probes (is it right, will the model pick it, is it this subject); the lesson pushes the right option along the lever and the picked wrong option back, the model's own answer flips from B to C, and the lesson is kept only because 174 check questions were fixed against 68 broken." width="100%" /></p>
+```
+"Where was William Osler born?"
+        |
+  early layers                       unchanged
+        |
+  one feed-forward layer             layer 5 of 24 (Qwen3.5-0.8B), 6 of 32 (Qwen3.5-4B)
+    |-- original neurons             unchanged
+    '-- 2 new neurons per subject
+          at "Osler": score = key . input
+          if score > threshold: add V, the fact
+        |
+  later layers                       unchanged; they read V when they answer
+        |
+"Ontario"
+```
 
-The model answers a multiple-choice question in one forward pass: its probability for each option's letter. From the
-same pass I read its hidden state at layer 46 at the last token of each option, the state just after it read that
-option, and fit three linear probes on those states in closed form (a regularised linear discriminant in a whitened
-principal subspace: a few sums and one matrix inverse, no gradient descent):
+Each subject has three parts.
 
-| Probe | Says |
-|---|---|
-| right, `lo_r` | this option is the right answer |
-| pick, `lo_p` | the model, as it now stands, will pick this option |
-| subject, `lo_f` | this option belongs to the subject being learned |
+- **Key: where to fire.** The input of that feed-forward layer at the last token of the subject's name, turned into
+  a detector in closed form with no training: `key = (S + lam I)^-1 (k - mu)`, where `mu` and `S` are the mean and
+  spread of the same input over ordinary text and over questions about other things. It is the direction that picks
+  out this name and ignores the rest.
+- **Threshold: when to fire.** Halfway between the subject's own lowest score and the highest score of anything else:
+  the top 0.01% of ordinary text, and every other stored name. The pair is fully on at the subject's own wordings and
+  fully off at the nearest thing that is not it. When a new name cannot be told apart from an older one, the subject
+  left with no room is switched off rather than allowed to fire on the wrong name.
+- **Value: what to write.** One vector `V`, added to the layer's output at the subject's name and fitted with 20 to
+  40 Adam steps so that the frozen model gives the answer. Only `V` moves; this is the only step with a backward pass.
 
-A lesson moves each option's state along the **lever**, the direction in which the model's answer actually moves,
-measured as the gradient of the model's answer with respect to that state and averaged over questions:
+The model's feed-forward layer computes `down(silu(gate . x) * (up . x))` and has no bias. The two neurons are gate
+rows `g` and `g - 6c`, up rows `c` and `c`, and down columns `V/6` and `-V/6`, where `c` is the input direction that
+reads about 1 on every token (it stands in for the missing bias) and `g` sets the score against the threshold.
+Together they output `(silu(z) - silu(z - 6)) V / 6`: nothing below the threshold, `V` well above it. Because the
+switch is soft, a reworded question still gets the whole answer. The package writes the pair into the layer as two
+ordinary neurons, so the model stays a plain transformers model.
 
-    h  ←  h + g · tanh((lo_r(h) − lo_p(h)) / 2) · σ(lo_f(h)) · d
+Without an answer key, a loop goes on top. The model reads one sentence, writes up to five study questions with
+answers that each name the subject, answers each again with the sentence in front of it, drops the ones where the
+two answers disagree, and writes the rest as above. The model as it now is writes the questions, so whatever it
+learned earlier is in place when it studies the next sentence.
 
-The difference `lo_r − lo_p` is the part the model is missing: zero where it already agrees with what is right,
-positive for a right option it would pass over, negative for a wrong option it would pick. `σ(lo_f)` fades the lesson
-out on other subjects. Every probe is linear in `h`, so a lesson is a few dot products per option, and each lesson is
-stored separately so it can be listed, tested on its own, or removed.
+## Results
 
-<p align="center"><img src="docs/figures/learning-loop.svg" alt="The loop: new questions arrive and are scored before learning, every question is read again through the changed model, the three probes are fitted, the lever is measured, and a lesson is kept or refused; over six rounds the model alone climbs from 78.6% to 85.0% and stops when it reaches its learner." width="100%" /></p>
+The package, one `sthiti.learn` call per fact on a plain transformers model, reproduces the study's one-at-a-time
+run: in 2.1.0, 53.0% of the earlier facts in a new wording against the study's 52.4%, and 98.4% and 99.1% of known
+facts kept against 98.1% and 99.1%. 2.1.1 fits each fact for 40 steps instead of 20 and gets 66.0%, with 98.0% and
+99.1% kept; on the first 1,000 facts of a stream of real 2024 Wikidata changes it answers 78.5% of reworded questions,
+against 48.6% for 2.1.0 ([studies/continual](studies/continual/README.md), with WikiBigEdit, the same-subject test
+and the Colab notebook's run). The numbers below are the study's, from
+[studies/fact-neurons](studies/fact-neurons/README.md), with their result files. New facts are
+PopQA questions the model as released answers wrongly. Known facts are questions it answers correctly, in two pools:
+PopQA facts on the same relations as the new facts, and CounterFact facts on other relations, each asked in a wording
+used for nothing else. Answers are scored by whole-word string match. As released, Qwen3.5-0.8B has WikiText perplexity 28.89 and MMLU 47.8%;
+Qwen3.5-4B has 16.08 and 70.8%. In the study scripts the method has its working name, "self-edit".
 
-Training is a loop. Each round the world of questions doubles; the new questions are scored before anything is
-learned from them; every question so far is read again through the model with its lessons; the probes are refitted
-and the lever measured; and one more lesson is offered.
+**One fact at a time, with the answer, 1,000 facts, Qwen3.5-0.8B.** Each fact is learned on its own, then the next
+arrives. "Earlier facts" are the facts learned before the last hundred, asked at the end in a new wording.
 
-<p align="center"><img src="docs/figures/check.svg" alt="The check: in round 1 a candidate lesson fixed 174 of 2,400 held-out questions and broke 68, more than the +31 needed, so it was kept; in round 6 it fixed 76 and broke 78, so no lesson was added." width="100%" /></p>
+| method | given per fact | earlier facts | known facts kept | switched off | WikiText | MMLU |
+|---|---|---|---|---|---|---|
+| Sthiti | the question, a check wording, 2 template rephrasings | **58.9%** | **96.1% / 98.2%** | 41 | 29.05 | 48.5% |
+| Sthiti | the single question | **52.4%** | **98.1% / 99.1%** | 20 | 28.94 | 47.5% |
+| LoRA, lr 2e-5 | the question and the same rephrasings | 5.7% | 29.7% / 24.1% | | 39.27 | 27.8% |
+| LoRA, lr 2e-4 (stopped at 600) | the single question | 0% | 0% / 0% | | 22.5 million (at 500) | 22.8% |
+| LoRA, lr 2e-5 (stopped at 600) | the single question | 2.2% | 7.0% / 6.3% | | 36.18 (at 500) | 27.0% |
+| LoRA with replay of 4 (stopped at 200) | the single question | 15% | 9.8% / 4.5% | | | |
 
-A lesson is kept only if, on 2,400 questions it was never fitted on, it fixes clearly more answers than it breaks
-(`fixed − broken ≥ 2·√(fixed + broken)`), and only if it does not clearly hurt 300 questions from other subjects. A
-round that finds no such lesson adds nothing. The full method, step by step, is in [docs/METHOD.md](docs/METHOD.md).
+With less input than LoRA had, Sthiti still keeps half of what it learned and almost all the model knew, so the
+comparison does not rest on the extra wordings. The rephrasings add 6.5 points of learned facts and cost 1 to 2
+points of known facts and twice the switched-off subjects, because they loosen each threshold.
 
-## The measured record
+**Learning from plain sentences, no answer key, 20 batches of 50, Qwen3.5-4B.** Each batch, the model as it now is
+quizzes itself and checks its answers, then learns, either as above or with LoRA (one adapter kept training, 10
+epochs per batch, lr 2e-4, no replay).
 
-<p align="center"><img src="docs/figures/results.svg" alt="The record: on each round's new questions the model with lessons, answering alone, went 78.6%, 77.2%, 80.9%, 81.5%, 84.6% and 85.0% while the model as released stayed between 72.5% and 78.6%; GPQA, MMLU-Pro and HLE unchanged." width="100%" /></p>
+| method | sentences it could study, per batch | final batch | earlier batches kept | known facts kept | WikiText | MMLU |
+|---|---|---|---|---|---|---|
+| Sthiti | 48 to 50, every batch | 58% | **68.6%** | **97.7% / 98.7%** | 16.09 | 70.5% |
+| LoRA | 50, 38, 19, 15, 14, then 0 from batch 6 | 8% | 11.6% | 23.1% / 57.1% | 18.23 | 68.5% |
 
-| Round | New questions | Model as released | Model with lessons, alone | Lessons inside |
-|---|---|---|---|---|
-| 1 | 384 | 78.6% | 78.6% | 0 |
-| 2 | 768 | 72.5% | 77.2% (+4.7) | 1 |
-| 3 | 1,536 | 73.0% | 80.9% (+7.9) | 2 |
-| 4 | 3,072 | 73.3% | 81.5% (+8.1) | 3 |
-| 5 | 6,144 | 75.5% | 84.6% (+9.1) | 4 |
-| 6 | 12,288 | 74.2% | **85.0% (+10.7)** | 5 |
+I reran LoRA's first seven batches recording the quiz, and it reproduced the run exactly. The questions it wrote,
+the ones naming their subject, and the ones passing its own check went 252, 239, 234 in batch 1; 244, 223, 146 in
+batch 2; 146, 104, 72; 110, 87, 47; 130, 119, 56; and 0, 0, 0 in batch 6. Its own words show why. With "William Osler
+was born in Ontario." in front of it and asked where he was born, it answered "Theresa", another person's birthplace
+from batch 2. Given that "If I Had to Do It All Over Again" was produced by Claude Lelouch, it wrote "Who directed the
+film? | Georges Franju", the director of a batch 1 film. LoRA had learned answers attached to the kind of question
+rather than to the person, which is also why same-relation known facts fell much further (23%) than others (57%).
+From batch 6 it answered the instruction to write study questions with "war film" about thirty times. MMLU (68.5%
+against 70.8%) and WikiText (18.23 against 16.08) barely registered any of it.
 
-| Benchmark, never learned from | Before | After five lessons |
-|---|---|---|
-| GPQA Diamond (198) | 48.0% | 47.5% |
-| MMLU-Pro (560) | 60.2% | 60.0% |
-| HLE, multiple choice (142) | 14.1% | 14.8% |
+**One round, 1,000 new facts, Qwen3.5-4B.** Here LoRA learns more, and the record should say so.
 
-The benchmark changes are within the few questions that separate two identical runs on this hardware. In round six
-the model had reached its learner (85.0% against 86.1%), the best candidate fixed 76 answers and broke 78, and the
-loop stopped rather than force a change.
+| method | new wording | taught wording | known facts kept | WikiText | MMLU | time |
+|---|---|---|---|---|---|---|
+| LoRA r16, 10 epochs | 88.7% | 99.6% | 51.8% / 88.6% | 17.00 | 74.3% | 101 s |
+| LoRA with replay of the model's own answers | 72.1% | 99.6% | 71.0% / 91.3% | 17.41 | 72.0% | 148 s |
+| Sthiti, 40 steps x 4 wordings | 69.8% | 94.7% | **98.8% / 98.7%** | 16.10 | 70.5% | 978 s |
 
-The record keeps the unfavourable results, because they explain the design. Writing the learner's corrections into
-the weights as closed-form key-value edits stored every answer and never helped a new question. Steering along the
-direction that separates right options from wrong ones broke more answers than it fixed, in every round and at every
-strength: that direction has a cosine of 0.1 to 0.2 with the lever, and given the true answers the lever moves the
-model to 99 to 100%. Pushing the learner's whole judgement instead of the missing part stalled after two lessons and,
-without the subject gate, cost seven points on GPQA. Every run is in [docs/RESULTS.md](docs/RESULTS.md).
+**In batches of 50, 1,000 facts.** On Qwen3.5-0.8B, Sthiti kept 58.3% of earlier facts and 94.5% / 97.3% of known
+ones (WikiText 29.05, MMLU 48.0%), LoRA 16.7% and 33.2% / 32.1% (64.39, 30.5%), and LoRA with replay 82.2% of earlier
+facts but 32.8% / 42.0% of known ones (46.94, 42.5%). On Qwen3.5-4B, Sthiti kept 69.2% and 99.2% / 98.0% (16.09,
+70.3%).
 
-## Limitations
+**No answer key, one round of 200 sentences.** On Qwen3.5-4B, Sthiti answered 70.0% of PopQA's own questions about
+the sentences (4.5% before), keeping 98.4% / 100% of known facts; LoRA on the model's own study questions reached
+93.0% but kept 49.4% / 77.9%, and LoRA on the raw sentences 66.5% with 62.0% / 89.9%. On Qwen3.5-0.8B, which could
+write checked questions for only 127 of the 200 sentences, Sthiti reached 38.5% (62.2% of those 127) with 98.1% /
+100% kept.
 
-Lessons act where each answer option ends, so this works on multiple-choice questions only; applied at every token, as
-a plain change of weights would be, the earlier, simpler push was weaker. The model cannot pass its learner, and
-because the learner reads only what is already in the model's state, the lessons move knowledge the model half had
-into its answers and add none it never had; new facts come from Imprint, whose own limits are in
-[imprint/README.md](imprint/README.md). Each lesson added less than the one before (4.4, 3.7, 1.5, 1.3 and 1.2
-points on the check set), so the learning is steady, not accelerating. All of it is one model, two generated subjects
-and one run. None of it is evidence of superintelligence; it is evidence that a model can keep learning in use, inside
-itself, under a check. [docs/FUTURE.md](docs/FUTURE.md) lists the next experiments.
+**Cost and size.** On one GPU, fitting values for Qwen3.5-4B took 0.22 to 0.91 s per fact (10 to 20 steps, 2 to 4
+wordings) and keys 0.01 to 0.06 s; learning one fact at a time on Qwen3.5-0.8B took about 1.1 to 1.4 s. On a MacBook
+M5 CPU (16 GB, float32) the one-time calibration took 1,305 s and each fact about 8 s for keys and 280 s for the value:
+Qwen3.5's linear-attention layers have no fast CPU path, and the machine was swapping. Each subject adds 2 neurons,
+6 x hidden-size parameters (12 KB on the 0.8B, 30 KB on the 4B in bfloat16). A transformers checkpoint must keep
+one feed-forward width in every layer, so every layer is padded with zero neurons: 0.29 MB per subject on the 0.8B
+and 0.98 MB on the 4B, and 56% and 22% more feed-forward work at 1,000 subjects.
+
+## What is new and what is not
+
+Most of the parts are published. NeuralDB (ICLR 2026) stores edited facts as a gated key-value memory inside a
+feed-forward layer that fires only above a similarity threshold, and scales to 100,000 facts against my 1,000.
+T-Patcher (2023) and SCEN (2024) add a neuron per edit for sequential editing, and MEMOIR (2025) reaches 15,000 edits.
+Fitting the value at the subject's last token comes from ROME and MEMIT (2022 and 2023), which also use the model's
+own hidden states with no second model. Meta's sparse memory finetuning (2025) already showed new facts learned with
+far less forgetting than LoRA. SEAL (2025) has the model write its own training data, its forgetting is known, and
+STABLE (2025) adds a gate to SEAL's LoRA updates. (SEAL calls that generated data "self-edits", which is why that
+working name is not used here.)
+
+What may be new is narrower: replacing LoRA in a self-learning loop with a gated weight edit, and the measurement
+that this keeps the loop alive, because the model's ability to write its own study questions is never damaged; and
+writing each fact as ordinary feed-forward neurons, so the result is a plain checkpoint. I have not run any of the
+methods above on these streams, so this is a statement of what is different, not of what is better.
 
 ## Using it
 
-    pip install -e .                 # numpy, torch, transformers, datasets
-    python -m pytest -q tests        # the probe, the judge, the check and the lesson rule, no GPU needed
-    python -m sthiti.run             # the run behind the table above: one B200, about 45 minutes
-    python -m sthiti.lever_test      # the lever test
+Apart from `sthiti.learn`, everything is transformers. `model.generate` answers with the new facts; `AutoModelForCausalLM.from_pretrained
+("qwen-with-facts")` loads them, because they are in the weights; and a loaded model keeps learning with the same
+`sthiti.learn`, because what learning needs next is kept in `config.sthiti`.
 
-| Path | Contents |
-|---|---|
-| `sthiti/probe.py` | the closed-form linear probe |
-| `sthiti/judge.py` | options judged right or wrong, correcting the model's answer; the sign test |
-| `sthiti/lessons.py` | lessons inside the forward pass, and the lever |
-| `sthiti/model.py` | the frozen model: prompt, option positions, reading states and answers |
-| `sthiti/worlds.py` | generated physics and biology questions; benchmark and out-of-subject loaders |
-| `sthiti/run.py` | the round-by-round loop with its check |
-| `sthiti/lever_test.py` | the test that found the lever |
-| `results/` | `results.json`, logs and saved lessons of the four runs in the record |
-| `imprint/` | Imprint: the method, the LoRA, in-context and MEMIT comparisons, data and result files |
-| `docs/` | the method, the results, reproduction, future work, figures and logo |
-| `scripts/` | setting up a GPU machine and running |
+An item is a dict or a JSON string:
 
-The figures are animated SVGs drawn by `docs/figures/make_figures.py` from `results/growlever4`.
+- `{"question": "...", "answer": "..."}`, optionally with `"subject"`, the name the question is about (when it is
+  missing, the model is asked which name the question is about);
+- `{"text": "..."}` with no answer: the model writes its own study questions about each sentence, keeps the ones it
+  answers the same way with the sentence in front of it, and learns those.
+
+`sthiti.learn` returns what happened to each fact (written or switched off, and why). `sthiti.facts(model)` lists
+what a model has learned, `sthiti.forget(model, tokenizer, subject)` removes a subject, and `sthiti.stats(model)`
+counts. Moving the facts to another model is replaying them: `for f in sthiti.facts(old): sthiti.learn(new, tok, f)`.
+
+The same from the command line, for JSON lines:
+
+    sthiti learn Qwen/Qwen3.5-0.8B --out ./with-facts < facts.jsonl   # saves every 1,000 lines; rerun to resume
+    sthiti learn ./with-facts --file more.jsonl
+    sthiti ask    ./with-facts "Where was Lotte Tarraen born?"
+    sthiti facts  ./with-facts
+    sthiti forget ./with-facts "Lotte Tarraen"
+
+Notes.
+
+- **Asking.** Facts are learned in the model's chat format with no system prompt and, for Qwen3.5, thinking off, so
+  ask the same way: `tokenizer.apply_chat_template([{"role": "user", "content": question}],
+  add_generation_prompt=True, enable_thinking=False)`. Another system prompt is untested; `system=` on the first
+  `learn` sets one.
+- **Subjects.** A fact's neurons switch on at its subject's name. A subject that is a question word or other
+  function word, or that appears in more than 5% of ordinary text, is refused with `ValueError`: WikiBigEdit has rows
+  whose subject is "What", and before 2.1.1 learning one damaged every question that starts with "What".
+- **Other questions about a subject.** Because the neurons switch on at the name whatever the question, a new fact
+  can change the model's other answers about that subject. Teaching a made-up code name to 200 subjects the model
+  knew, it kept its own known answer about the same subject 25.0% of the time with the defaults, and 80.5% with
+  `preserve=True`, which makes the fit leave the model's replies to "Tell me about {subject}." and "What is {subject}
+  known for?" as they were. It is off by default because on facts the model has wrong it also keeps the wrong belief
+  (new wordings fall from 66.0% to 26.4%). Turn it on when adding facts about subjects the model already knows well:
+  `sthiti.learn(model, tokenizer, item, preserve=True)`.
+- **Size.** Each new subject adds 2 neurons to one early feed-forward layer (layer 5 of 24 on Qwen3.5-0.8B, 6 of 32
+  on the 4B). A transformers checkpoint has one feed-forward width for every layer, so every layer is widened by the
+  same amount, with zeros outside the learning layer: 0.29 MB per subject on Qwen3.5-0.8B and 0.98 MB on the 4B in
+  bfloat16, and proportionally more feed-forward work. The width grows in steps (a quarter, at least 64 subjects).
+- **Models.** Dense gated SiLU feed-forward layers: Llama, Qwen (including Qwen3.5), Mistral and similar. Mixtures
+  of experts and LFM2 are refused with a clear error for now.
+- **Calibration.** The first fact on a new model reads what the neurons must stay silent on: the first 200
+  WikiText-103 paragraphs longer than 40 words, as in the studies, and 400 PopQA questions. It is downloaded once with
+  `datasets` and cached in `~/.cache/sthiti` (`STHITI_CACHE`), keyed by the model's weights; `negatives=[...]` on the
+  first `learn` uses your own texts.
+- **In production.** One lock per model serialises learning. A bad item raises `ValueError` (the command line skips
+  and reports it). Value fitting retries with smaller batches if the GPU runs out of memory. The command line saves
+  by writing a new folder and swapping it in, so an interrupted save never leaves a half-written checkpoint. Learning
+  sets no gradients on your model's weights and restores `requires_grad` afterwards.
+- **Speed.** On Qwen3.5 with a GPU, installing `flash-linear-attention` makes the linear-attention layers fast.
+  `sthiti` sets `USE_HUB_KERNELS=NO` unless you set it, so `transformers` does not fetch kernel code from the Hub when
+  a model loads; the studies ran the same way.
+
+What has been exercised: the tests run on CPU on tiny random models built in memory: learning writes into the weights,
+`save_pretrained` and `from_pretrained` give back the same model (Llama, Qwen2 and Qwen3.5's hybrid attention), a
+reloaded model keeps learning with the same thresholds, forgetting returns the original outputs, a subject's two
+neurons are fully on at its own wording and off on ordinary text, facts move to another model by replay, text items
+learn without an answer key, the command line resumes a stream, common words are refused as subjects, and preservation
+is off by default, can be switched on later, and moves the model's other answers about a subject less. The GPU runs on real models are in
+[studies/continual](studies/continual/README.md).
+
+## Limitations
+
+The studies test one kind of knowledge: single-subject facts with short answers. Documents, procedures and using two
+facts together (two-hop questions) are untested. The studies go up to 1,000 facts, with one seed and one model family
+(Qwen3.5); the other architectures have only been run in the tests. The package has learned 13,000 WikiBigEdit facts
+one at a time in 2.1.0, a clean record up to 5,000 (below), and 2.1.1 has been measured on runs of 1,000 facts; whether
+its stronger fit holds up over many thousands is not measured. In one round Sthiti learns less per fact than LoRA:
+69.8% against 88.7% in a new wording on Qwen3.5-4B, and 70.0% against 93.0% when the 4B teaches itself. Its advantage
+is what it does not break, not how much it learns.
+
+The "known facts kept" numbers are about other subjects. A new fact reaches every question about its own subject: with
+the defaults, a subject the model knew kept its other known answer 25% of the time after a made-up fact about it
+(80.5% with `preserve=True`, which costs new wordings on facts the model had wrong). The model grows by two neurons per
+subject without bound, and collisions grow with the store: 41 of 1,000 subjects were switched off one at a time in
+the study, and in WikiBigEdit hundreds of near-identical names in a row ("738 AH", "869 AH") could not be told apart
+and were switched off. Different names for one thing (an alias, a short form) are different subjects, and one can
+switch the other off. In the long WikiBigEdit stream, rows whose subject was a question word ("What", "In") damaged
+everything after them until 2.1.1 refused such subjects, so that record is clean only up to 5,000 facts. zsRE
+lifelong is not run, and there is no comparison with NeuralDB, T-Patcher, WISE, AlphaEdit, GRACE or retrieval. The
+LoRA baselines are one setting each, and the self-learning stream has no reinforcement-learning outer loop as SEAL
+has. On 5 December 2026 I found that a switched-off subject's second neuron still added about 0.25% of its value on
+every token; it is fixed, and the self-learning stream above has the fix, but the earlier stream runs carry the leak
+(up to 41 subjects), and its effect on them is not measured. None of this is a learner that runs forever on a laptop
+yet; it is evidence that a model can keep learning facts in use, inside its own layers, without losing the ones it
+had.
+
+## History
+
+Sthiti began on 2 December 2026 as lessons inside a frozen model: three closed-form probes read where a 27 billion
+parameter model went wrong on multiple-choice questions, and checked lessons moved its answers from 74.2% to 85.0%
+on questions it had never seen. That version could only move knowledge the model half had, never add any; its code,
+runs and documents are in [studies/lessons](studies/lessons/README.md). This version writes new facts into the
+model's own neurons, and learns them with or without an answer key.
+
+## Reproducing the studies
+
+Every study script, the pod launch scripts, the PopQA-derived data and the result files are in
+[studies/fact-neurons](studies/fact-neurons/README.md), with a table from each number to the run that produced it
+and how to run it again on one GPU.
+
+    pip install -e ".[test]"
+    python -m pytest -q tests                     # the package, on CPU, in seconds
 
 ## Contributing
 
-Issues and pull requests are welcome: a second model, other subjects, the every-token version, and head-to-head
-comparisons most of all. See [CONTRIBUTING.md](CONTRIBUTING.md); security reports go through
-[SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome: a head-to-head with the methods above on these streams, a standard lifelong
+benchmark, a second model family, many facts per subject, and a fast CPU path most of all. See
+[CONTRIBUTING.md](CONTRIBUTING.md); security reports go through [SECURITY.md](SECURITY.md).
 
 ## License
 
-Apache 2.0. If you use this work, please cite it:
+Apache 2.0. Questions and collaborations: nandakishor@embedding.in. If you use this work, please cite it:
 
 ```bibtex
 @misc{sthiti2026,
-  title  = {Sthiti: training beyond fine-tuning, with checked lessons inside a frozen language model},
+  title  = {Sthiti: a language model that keeps learning, one fact at a time, in neurons of its own},
   author = {Nandakishor M},
   year   = {2026},
   url    = {https://github.com/NandhaKishorM/sthiti}

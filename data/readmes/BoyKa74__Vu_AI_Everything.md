@@ -15,6 +15,39 @@
 
 > **If this saves you time, leave the repo a star.** It helps more people find the catalog — and have a wonderful day.
 
+<a name="contributors"></a>
+<h2 align="center">💖 Thank You to Our Contributors</h2>
+
+<p align="center">Built by the community. For the community.</p>
+
+<p align="center">AI Everything is built in the open, one small contribution at a time.</p>
+
+<p align="center">Thank you to the developers, writers, designers, and curious minds who have shared a resource, fixed a broken link, sharpened a description, reviewed a change, or simply told us what was missing.</p>
+
+<p align="center">Your time and care make this catalog more useful for the next person who arrives here.</p>
+
+<p align="center">Every contribution matters. Every improvement counts. Every contributor makes a difference.</p>
+
+<p align="center">To everyone who has contributed so far — and to everyone who will join next — thank you. Every contribution, however small, leaves the catalog better than it was.</p>
+
+<h3 align="center">🌟 Our Amazing Contributors</h3>
+
+<!-- CONTRIBUTORS:START -->
+<table>
+  <tr><td align="center" valign="top"><a href="https://github.com/BoyKa74"><img src="https://avatars.githubusercontent.com/u/134234281?v=4" width="72" height="72" alt="BoyKa74"><br><sub><b>BoyKa74</b></sub></a></td><td align="center" valign="top"><a href="https://github.com/chinCom"><img src="https://avatars.githubusercontent.com/u/115263999?v=4" width="72" height="72" alt="chinCom"><br><sub><b>chinCom</b></sub></a></td><td align="center" valign="top"><a href="https://github.com/akii-technologies"><img src="https://avatars.githubusercontent.com/u/170073448?v=4" width="72" height="72" alt="akii-technologies"><br><sub><b>akii-technologies</b></sub></a></td><td align="center" valign="top"><a href="https://github.com/Dwightvaughn1"><img src="https://avatars.githubusercontent.com/u/175578208?v=4" width="72" height="72" alt="Dwightvaughn1"><br><sub><b>Dwightvaughn1</b></sub></a></td><td align="center" valign="top"><a href="https://github.com/frankShan001"><img src="https://avatars.githubusercontent.com/u/283344886?v=4" width="72" height="72" alt="frankShan001"><br><sub><b>frankShan001</b></sub></a></td><td align="center" valign="top"><a href="https://github.com/thuong204"><img src="https://avatars.githubusercontent.com/u/130146047?v=4" width="72" height="72" alt="thuong204"><br><sub><b>thuong204</b></sub></a></td></tr>
+</table>
+<!-- CONTRIBUTORS:END -->
+
+<p align="center"><strong>Contributors:</strong> <a href="https://github.com/BoyKa74">BoyKa74</a>, <a href="https://github.com/akii-technologies">akii-technologies</a>, <a href="https://github.com/Dwightvaughn1">Dwightvaughn1</a>, <a href="https://github.com/frankShan001">frankShan001</a>, <a href="https://github.com/chinCom">chinCom</a>, <a href="https://github.com/thuong204">thuong204</a>.</p>
+
+<p align="center"><strong>Want to see your avatar here?</strong></p>
+
+<p align="center">Open a pull request with a resource, a fix, or a small improvement. The maintainer will review and merge approved contributions.</p>
+
+<p align="center"><a href="#contributing">Become a Contributor</a></p>
+
+<p align="center">Together, we make AI more accessible to everyone.</p>
+
 ![AI Everything — dark theme](assets/preview-dark.png)
 
 <details>
@@ -35,7 +68,7 @@
 
 AI Everything is a **static, open catalog** of AI resources across many fields — not a re-host of the resources themselves. Click a card to open its details, then use the source button to visit the original GitHub repo or official page.
 
-The current catalog is **257 resources across 23 fields and 487 specialties**, with **25 resource types** and **13 filters**. Resource coverage is growing: specialties that do not have resources yet are still displayed and marked as being updated, so contributors can see where help is needed.
+The current catalog is **275 resources across 23 fields and 487 specialties**, with **25 resource types** and **13 filters**. Resource coverage is growing: specialties that do not have resources yet are still displayed and marked as being updated, so contributors can see where help is needed.
 
 - **23 fields:** Developer, Content Creation & Writing, Digital Marketing, Social Media Management, Video & Film Production, Image & Photography, Graphic Design, Audio & Music, Animation & 3D, E-commerce, Business & Management, Automation & AI Agents, Data & Analytics, Education & Learning, Research & Science, Finance & Accounting, Document & Office, Cybersecurity, Legal & Compliance, Healthcare & Wellness, Architecture & Engineering, Personal Productivity, Translation & Languages.
 - **25 resource types:** AI Tools, AI Skills, AI Agents, AI Models, MCP Servers, Prompts, Workflows, Plugins, Extensions, APIs, SDKs, Frameworks, Libraries, GitHub Repositories, Templates, Datasets, Documentation, Tutorials, Courses, Communities, Benchmarks, AI Rules, AI Hooks, AI Memory, AI Platforms.
@@ -186,21 +219,6 @@ To audit or recreate the rule:
 
 The [PR template](.github/PULL_REQUEST_TEMPLATE.md), [validator](scripts/validate_catalog.py), and [validation workflow](.github/workflows/validate.yml) are already included. The protection rule is configured in GitHub; these repository files keep the review flow, validator and CI in sync.
 
-## Contributors
-
-After a pull request is merged, run the contributor updater (or add the avatar manually). The script uses the public GitHub contributors API and rewrites the block below; each avatar links to the contributor's GitHub profile.
-
-```bash
-GITHUB_TOKEN=... python3 scripts/update_contributors.py
-# then commit the README change
-```
-
-<!-- CONTRIBUTORS:START -->
-<table>
-  <tr><td align="center" valign="top"><a href="https://github.com/BoyKa74"><img src="https://avatars.githubusercontent.com/u/134234281?v=4" width="72" height="72" alt="BoyKa74"><br><sub><b>BoyKa74</b></sub></a></td><td align="center" valign="top"><a href="https://github.com/akii-technologies"><img src="https://avatars.githubusercontent.com/u/170073448?v=4" width="72" height="72" alt="akii-technologies"><br><sub><b>akii-technologies</b></sub></a></td><td align="center" valign="top"><a href="https://github.com/Dwightvaughn1"><img src="https://avatars.githubusercontent.com/u/175578208?v=4" width="72" height="72" alt="Dwightvaughn1"><br><sub><b>Dwightvaughn1</b></sub></a></td></tr>
-</table>
-<!-- CONTRIBUTORS:END -->
-
 ## AI memory
 
 This project keeps a durable project memory for AI coding agents in [`AGENTS.md`](AGENTS.md) (and a short pointer in [`CLAUDE.md`](CLAUDE.md)). It records the data model, design decisions, contribution rules and the conversation context so future sessions can continue without re-learning the project.
@@ -225,7 +243,7 @@ If the catalog is useful to you, a star is the simplest way to support it. It al
 
 **AI Everything** là danh mục tĩnh, mã nguồn mở về tài nguyên AI cho **23 lĩnh vực** — không sao chép nội dung của các dự án gốc, chỉ lưu mô tả ngắn, phân loại và liên kết.
 
-- **257 tài nguyên**, **487 chuyên môn**, **25 loại tài nguyên**, **13 bộ lọc**.
+- **275 tài nguyên**, **487 chuyên môn**, **25 loại tài nguyên**, **13 bộ lọc**.
 - Mỗi tài nguyên chỉ lưu một lần nhưng có thể thuộc nhiều chuyên môn/lĩnh vực (many-to-many).
 - Mô tả song ngữ Việt–Anh; giao diện sáng/tối; tìm kiếm tiếng Việt không dấu; bộ lọc lưu trên URL.
 - Các chuyên môn chưa có tài nguyên vẫn hiển thị trạng thái “đang cập nhật” để mời đóng góp.
@@ -237,15 +255,15 @@ python3 -m http.server 8000
 # mở http://localhost:8000
 ```
 
-**Đóng góp:** fork → tạo branch → thêm/sửa tài nguyên → chạy `python3 scripts/validate_catalog.py` → mở pull request. Nhánh `main` được thiết kế để bảo vệ: mọi thay đổi cần PR, ít nhất 1 approval và CI pass. Chủ repo cần bật branch protection một lần trong **Settings → Branches** (hướng dẫn chi tiết ở phần tiếng Anh).
+**Đóng góp:** fork → tạo branch → thêm/sửa tài nguyên → chạy `python3 scripts/validate_catalog.py` → mở pull request. Nhánh `main` đã được bảo vệ: mọi thay đổi cần PR, ít nhất 1 approval và CI pass; force push và xoá nhánh bị chặn.
 
-**Cập nhật avatar người đóng góp:** sau khi merge PR, chủ repo chạy:
+### Người đóng góp
 
-```bash
-GITHUB_TOKEN=... python3 scripts/update_contributors.py
-```
+AI Everything được xây dựng mở, từng đóng góp nhỏ một. Cảm ơn các developer, writer, designer và những người tò mò đã chia sẻ tài nguyên, sửa link hỏng, cải thiện mô tả, review thay đổi hoặc chỉ đơn giản là góp ý điều còn thiếu. Thời gian và sự quan tâm của mọi người giúp catalog hữu ích hơn cho người đến sau.
 
-rồi commit README. Avatar trong mục Contributors đều click được và dẫn tới profile GitHub tương ứng.
+Cảm ơn những người đã đồng hành cùng catalog — và cả những người sẽ tham gia tiếp theo. Mỗi đóng góp, dù nhỏ, đều làm catalog tốt hơn. Avatar của mọi người ở mục [Contributors](#contributors) phía trên.
+
+> Muốn avatar của bạn xuất hiện ở đây? Mở PR với một tài nguyên, bản sửa lỗi hoặc cải thiện nhỏ; chủ repo sẽ review và merge.
 
 **Nếu thấy hữu ích:** tặng repo một ngôi sao nhé. Cảm ơn bạn và chúc một ngày tốt lành.
 

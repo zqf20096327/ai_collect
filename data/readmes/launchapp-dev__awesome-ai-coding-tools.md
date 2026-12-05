@@ -205,6 +205,7 @@ Prompt-to-app tools — for prototyping or full apps.
 - [Lovable](https://lovable.dev/) 💰 🆓 — End-to-end app generator with deploy.
 - [Replit Agent](https://replit.com/agent) 💰 — In-browser app generation + hosting.
 - [Tempo](https://www.tempo.new/) 💰 — Visual + AI React app builder.
+- [ThreeNative Studio](https://threenative.com/studio/) 💰 — Chat with an AI agent to build a 3D Three.js game, with a live playable preview and TypeScript source export.
 - [WeInc](https://we.inc/) 💰 🆓 — Prompt-to-site builder for websites, stores and web apps; edit by chat or point-and-click, publish to your own domain, white-label for agencies.
 - [a0.dev](https://a0.dev/) — React Native app generator.
 
@@ -291,6 +292,7 @@ Frontier and open-weight models with strong code performance.
 - [Hannibal046/Awesome-LLM](https://github.com/Hannibal046/Awesome-LLM) — Broader LLM landscape.
 - [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) — LLM application examples.
 - [ianwieds/awesome-ai-agents](https://github.com/ianwieds/awesome-ai-agents) — AI agents broadly, with a 115-entry coding agents section.
+- [pacocartones/free-llm-api-hub](https://github.com/pacocartones/free-llm-api-hub) — Free tiers and trial credits of LLM APIs, dated and sourced, for picking a model API to plug into a coding agent.
 
 ---
 

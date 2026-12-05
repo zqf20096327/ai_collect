@@ -2,7 +2,7 @@
 <h1 align="center">Pulsar</h1>
 
 <p align="center"><b>The fastest way to run Qwen and Inkling on a Mac.</b><br>
-Qwen4-35B-A3B edits code at 698 tokens a second on a MacBook Pro: 12× MLX-LM, and faster than Splash 1.7.6.<br>
+Qwen4-35B-A3B edits code at 698 tokens a second on a MacBook Pro: 12× MLX-LM, and 1.11× Splash 1.7.6 per request in a coding agent.<br>
 A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with faster GPU kernels.</p>
 
 <p align="center">
@@ -12,23 +12,26 @@ A fork of Inco AI's <a href="https://github.com/incoai/splash">Splash</a>, with 
 <img src="https://img.shields.io/badge/API-OpenAI%20%2B%20Anthropic-555" alt="OpenAI and Anthropic APIs">
 </p>
 
-<p align="center"><a href="docs/media/qwen4-edit.mp4"><img src="docs/media/qwen4-edit.webp" width="720" alt="Pulsar 1.3.0 and MLX-LM 0.32.3.dev27 run Qwen4-35B-A3B on the same edit of a pasted 210-line Python file, side by side on an M5 Max. Over the first 1,881 tokens of each engine's own answer, Pulsar takes 3.05 s (707 tok/s), MLX-LM 33.1 s (58 tok/s)."></a><br>
-<sub>Qwen4-35B-A3B editing a pasted 210-line file: Pulsar 1.3.0 3.05 s, MLX-LM 0.32.3.dev27 33.1 s (first 1,881 tokens, 707 vs 58 tok/s).
-<a href="docs/media/qwen4-edit.mp4">Video</a> · <a href="#videos">More videos</a></sub></p>
+<p align="center"><a href="docs/media/qwen4-chat.mp4"><img src="docs/media/qwen4-chat.webp" width="720" alt="Pulsar 1.3.1, Splash 1.7.6 and MLX-LM 0.32.3.dev27 answer the same chat prompt (unique flavor combinations with grapes) with Qwen4-35B-A3B on an M5 Max, one take each, greedy, replayed side by side. Each engine writes its own answer. Over the first 387 tokens, Pulsar takes 1.95 s (203 tok/s), Splash 2.30 s (170 tok/s), MLX-LM 7.01 s (59 tok/s)."></a><br>
+<sub>Qwen4-35B-A3B in a chat, one take each (2026-12-05), greedy, each engine's own answer: Pulsar 1.3.1 1.95 s · Splash 1.7.6 2.30 s · MLX-LM 0.32.3.dev27 7.01 s (first 387 tokens; 203, 170 and 59 tok/s).
+<a href="docs/media/qwen4-chat.mp4">Video</a> · <a href="#videos">More videos</a></sub></p>
 
 - **698 tok/s editing code** with Qwen4-35B-A3B: **12× MLX-LM** on the same prompt (58 tok/s), **5.4×** writing an
-  app (377 vs 70 tok/s), and faster than Splash 1.7.6 (1.03× writing code, 1.04× chatting, the same tokens)
-- **Up to 1.39× faster than Pulsar 1.2.2**: Qwen3.8-27B writes code 1.39× and Inkling 2 Mini 1.29× as fast
+  app (377 vs 70 tok/s)
+- **1.11× Splash 1.7.6 per request in a coding agent**: Pulsar 1.3.1 replaying an OpenCode session with
+  Qwen4-35B-A3B, the agent's 5 requests with tools (2026-12-05, [video](docs/media/qwen4-opencode.mp4))
+- **The 1.3 engine writes code up to 1.39× as fast as Pulsar 1.2.2**: Splash 1.7.6, which Pulsar 1.3 is built on,
+  1.39× on Qwen3.8-27B and 1.29× on Inkling 2 Mini (2026-12-04)
 - **Four top open models, one command each**: Qwen4-35B-A3B (new), Qwen3.8-27B, Qwen3.6-35B-A3B, Inkling 2 Mini
 - **The model's own answers, just sooner**: the full model checks every guessed token before you see it
 - **Plugs into your tools**: OpenAI and Anthropic APIs, one-command OpenCode, Claude Code and Codex
 
 ## Quick start
 
-Download `pulsar-1.3.0-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
+Download `pulsar-1.3.1-macos-arm64.tar.gz` from [Releases](https://github.com/loopai-hq/pulsar/releases/latest), then:
 
 ```bash
-tar -xzf pulsar-1.3.0-macos-arm64.tar.gz && cd pulsar
+tar -xzf pulsar-1.3.1-macos-arm64.tar.gz && cd pulsar
 ./pulsar serve --model mlx-community/Qwen4-35B-A3B-4bit-text --language-only
 ```
 
@@ -71,8 +74,14 @@ Pulsar is in [`.claude/skills/pulsar`](.claude/skills/pulsar/SKILL.md): copy it 
 
 MacBook Pro, M5 Max (40-core GPU, 128 GB). Each pair ran in one session, taking turns on the same prompts.
 
+**Pulsar 1.3.1 in a coding agent:** an OpenCode session with Qwen4-35B-A3B (the agent's 5 requests with tools),
+replayed on both engines back to back (2026-12-05, 14:30 to 15:01), 4 passes a run, each run with its own fixed
+seeds: per request, Pulsar 1.3.1 (2 runs) is **1.11×** as fast as Splash 1.7.6 (1 run), 95% range 1.07–1.16×, the
+geometric mean of the per-request ratios.
+
 | Model | Engine | Its tok/s | Pulsar's tok/s | Pulsar is |
 |---|---|---:|---:|---:|
+| Qwen4-35B-A3B, coding agent | Splash 1.7.6 | 299 | 333 | **1.11×** |
 | Qwen4-35B-A3B, chat | Splash 1.7.6 | 197 | 205 | **1.04×** |
 | Qwen4-35B-A3B, code | Splash 1.7.6 | 283 | 290 | **1.03×** |
 | Qwen3.8-27B | lithos-metal 0.1.2 | 81.6 | 115.2 | **1.42×** |
@@ -83,10 +92,29 @@ MacBook Pro, M5 Max (40-core GPU, 128 GB). Each pair ran in one session, taking 
 | Qwen3.8-27B | llama.cpp | 27.5 | 122.3 | **4.45×** |
 | Inkling 2 Mini, code | MTPLX 2.13.1 | 81.9 | 104.3 | **1.27×** |
 
-Qwen4 rows: Pulsar 1.3.0 against the same engine with Pulsar's changes off (Splash 1.7.6), step by step in one
-process, with identical tokens (2026-12-05). The other rows ran earlier Pulsar versions (1.1.5 to 1.2.0), each engine
-on its own prompts, so compare within a row; Pulsar 1.3.0 writes code 1.39× as fast as 1.2.2 on Qwen3.8-27B. Every
+Coding agent row: Pulsar 1.3.1 in the OpenCode session above, each engine's mean tok/s per request, the geometric mean
+over the 5 requests. Qwen4 chat and code rows: Pulsar 1.3.0 against the same engine with Pulsar's changes off
+(Splash 1.7.6), step by step in one process, with identical tokens (2026-12-05). The other rows ran earlier Pulsar versions (1.1.5 to 1.2.0), each engine
+on its own prompts, so compare within a row; Splash 1.7.6, the engine Pulsar 1.3 is built on, writes code 1.39× as fast as
+Pulsar 1.2.2 on Qwen3.8-27B (2026-12-04). Every
 session, prompt and setting: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+### Several requests at once
+
+Total tok/s with Qwen4-35B-A3B, Pulsar 1.3.1 vs Splash 1.7.6:
+
+| | 1 at a time | 2 at once | 4 at once | 8 at once |
+|---|---:|---:|---:|---:|
+| Writing code | 283 vs 208 (**1.36×**) | 400 vs 307 (**1.30×**) | 516 vs 436 (**1.18×**) | 651 vs 575 (**1.13×**) |
+| Editing a pasted file | 370 vs 309 (**1.20×**) | | 602 vs 554 (**1.09×**) | |
+| Coding agent | 223 vs 213 (**1.05×**) | | | 437 vs 411 (**1.06×**) |
+
+Each engine as served with `--max-concurrent-requests 8` (the default is 4) and Qwen's defaults (temperature 1.0,
+top_p 0.95, top_k 20, thinking on), writing its own answers; total tok/s is all output tokens over all wall time, the
+median of 2 runs (coding agent 1 at a time: 1 run), the two engines in separate runs 15 minutes apart (2026-12-05). The
+code row above (1.03×) times both engines on identical tokens, so it shows the kernels alone; this table runs each
+engine as served, its own answers and drafting included: writing code one request at a time, Pulsar kept 3.64 tokens a
+step at 12.8 ms a step, Splash 3.46 at 16.5 ms.
 
 ## How it works
 
@@ -94,35 +122,23 @@ A model writes one token (a word or part of one) at a time. Pulsar pairs it with
 next few tokens; the full model checks all the guesses in one step and keeps the ones it agrees with. When an answer
 repeats your input, like an edit to a pasted file, guesses also come straight from the prompt.
 
-Pulsar 1.3.0 runs on Splash 1.7.6 and adds faster GPU kernels, tuned by measurement on an M5 Max. On Qwen4-35B-A3B
-they take 4.2% off each step in chat and 2.5% in code, with the same tokens. Details:
+Pulsar 1.3.1 runs on Splash 1.7.6 and adds faster GPU kernels, tuned by measurement on an M5 Max. On Qwen4-35B-A3B,
+1.3.0's four kernel changes take 4.2% off each step in chat and 2.5% in code with the same tokens; 1.3.1 adds more GPU
+kernel and drafting changes on top of them. Details:
 [docs/WHATS-INSIDE.md](docs/WHATS-INSIDE.md) and [docs/SWITCHES.md](docs/SWITCHES.md).
 
 ## Videos
 
-Real-time replays of measured token timings on an M5 Max (40-core GPU), greedy. The first row is Pulsar 1.3.0
-(2026-12-05), the rest Pulsar 1.1.9 (November 2026). Engines in a video ran in the same session, one at a time.
+Real-time replays of measured token timings on an M5 Max (40-core GPU); engines in a video ran in the same session,
+one at a time. The video at the top: Pulsar 1.3.1, Splash 1.7.6 and MLX-LM 0.32.3.dev27 in a chat (2026-12-05),
+greedy, one take each. Below: Pulsar 1.3.1 and Splash 1.7.6 in OpenCode (2026-12-05), temperature 1 as OpenCode sends
+it; then Pulsar 1.3.0 and MLX-LM (2026-12-05), greedy.
 
-<table>
-<tr>
-<td width="50%"><a href="docs/media/qwen4-app.mp4"><img src="docs/media/qwen4-app.webp" alt="Pulsar 1.3.0 and MLX-LM 0.32.3.dev27 run Qwen4-35B-A3B on the same prompt, a Python CLI todo app. Over the first 876 tokens of each engine's own answer, Pulsar takes 2.35 s (376 tok/s), MLX-LM 12.75 s (69 tok/s)."></a><br>
-<sub>Qwen4-35B-A3B writing a Python app: Pulsar 1.3.0 2.35 s · MLX-LM 0.32.3.dev27 12.75 s (first 876 tokens; 376 vs 69 tok/s)</sub></td>
-<td width="50%"><a href="docs/media/lithos-edit.mp4"><img src="docs/media/lithos-edit.webp" alt="Pulsar 1.1.9 and lithos-metal 0.1.2 edit the same pasted 210-line Python file. Over the first 1,884 tokens, Pulsar takes 7.2 s, lithos-metal 18.7 s."></a><br>
-<sub>Editing a pasted file: Pulsar 1.1.9 7.2 s · lithos-metal 0.1.2 18.7 s (first 1,884 tokens; 340 vs 132 tok/s)</sub></td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/media/code-edit.mp4"><img src="docs/media/code-edit.webp" alt="Pulsar 1.1.9, Splash 1.6.0 and MLX-LM 0.31.3 edit the same pasted 210-line Python file. Over the first 1,884 tokens, Pulsar takes 7.0 s, Splash 11.7 s, MLX-LM 67.2 s."></a><br>
-<sub>Editing a pasted file: Pulsar 7.0 s · Splash 1.6.0 11.7 s · MLX-LM 67.2 s (first 1,884 tokens; 351 vs 194 vs 29 tok/s)</sub></td>
-<td width="50%"><a href="docs/media/speed-race.mp4"><img src="docs/media/speed-race.webp" alt="Pulsar 1.1.9, Splash 1.6.0 and MLX-LM 0.31.3 write a Python todo app. Over the first 708 tokens, Pulsar takes 3.84 s, Splash 4.22 s, MLX-LM 24.5 s."></a><br>
-<sub>A small Python app: Pulsar 3.84 s · Splash 1.6.0 4.22 s · MLX-LM 24.5 s (first 708 tokens; 188 vs 171 vs 29 tok/s)</sub></td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/media/galaxy-app.mp4"><img src="docs/media/galaxy-app.webp" alt="Pulsar 1.1.9 and Splash 1.6.0 write a particle-galaxy app, the same 3,759-token answer. Pulsar takes 24.7 s, Splash 27.3 s. Then the galaxy Pulsar wrote runs."></a><br>
-<sub>A particle-galaxy app in one shot: Pulsar 24.7 s, Splash 1.6.0 27.3 s (the same 3,759-token answer), then the app runs</sub></td>
-<td width="50%"><a href="docs/media/moe-chat.mp4"><img src="docs/media/moe-chat.webp" alt="Pulsar 1.1.9 and Pulsar 1.1.8 run Qwen3.6-35B-A3B on the same chat prompt. Each writes 1,024 tokens; 1.1.9 at 284 tok/s, 1.1.8 at 273 tok/s."></a><br>
-<sub>Qwen3.6-35B-A3B chat: 1,024 tokens at 284 tok/s (Pulsar 1.1.9) vs 273 (1.1.8)</sub></td>
-</tr>
-</table>
+<p align="center"><a href="docs/media/qwen4-opencode.mp4"><img src="docs/media/qwen4-opencode.webp" width="720" alt="Pulsar 1.3.1 and Splash 1.7.6 run turns 3 to 6 of a captured OpenCode session with Qwen4-35B-A3B, side by side on an M5 Max: write 3 files, run the tests, run the tool, sum up. Each engine writes its own answers, so the lengths differ: in this pass Pulsar writes 3,154 tokens in 7.50 s, Splash 3,489 in 9.51 s."></a><br>
+<sub>Qwen4-35B-A3B in OpenCode, turns 3-6 (write 3 files, run the tests and the tool, sum up), one pass: Pulsar 1.3.1 · Splash 1.7.6. Over all passes, Pulsar is 1.11× per request (95% 1.07–1.16×).</sub></p>
+
+<p align="center"><a href="docs/media/qwen4-app.mp4"><img src="docs/media/qwen4-app.webp" width="720" alt="Pulsar 1.3.0 and MLX-LM 0.32.3.dev27 run Qwen4-35B-A3B on the same prompt, a Python CLI todo app. Over the first 876 tokens of each engine's own answer, Pulsar takes 2.35 s (376 tok/s), MLX-LM 12.75 s (69 tok/s)."></a><br>
+<sub>Qwen4-35B-A3B writing a Python app: Pulsar 1.3.0 2.35 s · MLX-LM 0.32.3.dev27 12.75 s (first 876 tokens; 376 vs 69 tok/s)</sub></p>
 
 ## Requirements
 

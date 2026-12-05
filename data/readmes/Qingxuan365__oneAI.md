@@ -2,7 +2,7 @@
 
 # OneAI
 
-**One desktop workbench for all your AI coding CLIs.**
+**A desktop workbench for coding, video production and writing with AI CLIs.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4)
@@ -16,28 +16,32 @@ Working with several AI coding CLIs usually means a pile of terminal windows. It
 
 ## Highlights
 
-- **Folder tree with many tasks**: tasks are grouped under project folders, each with a status light, a Git branch badge and the latest message of its session. On Windows, detected shell commands keep Claude Code, Codex, Antigravity, Kimi Code and Pi tasks marked as running even when the terminal is quiet.
+- **Three project workflows.** Run development and QA scripts, start a Remotion animation or an OpenChatCut footage edit, and mark up Markdown drafts. Review video frames or text, then send approved notes to a running AI task in the same project.
+- **Artifact and draft comparison.** Preview earlier versions of the same artifact, compare stills side by side, or inspect detailed Markdown changes against a snapshot or Git.
+- **Editing and export.** Edit subtitles and fix Chinese typography, browse and insert image assets in batches, and edit Markdown beside its preview or export it as rich text or HTML.
+
+- **Folder tree with many tasks**: tasks are grouped under project folders, each with a status light, a Git branch badge and the latest message of its session. On Windows, detected shell commands keep Claude Code, Codex, Antigravity and Kimi Code tasks marked as running even when the terminal is quiet. The sidebar Running entry shows every live terminal as cards, two per row, with a live screen snapshot; click a card to jump into it.
 - **Parallel agents in worktrees**: start a task in its own Git worktree and branch so several agents can edit one repository at once, then merge it back or discard it from the task menu. Task rows show the diff against the original branch, clickable local server ports, run time and estimated cost, and a "Needs me" list gathers tasks with new results or waiting for input.
 - **Persistent terminals**: built on xterm.js and Windows ConPTY (`node-pty`). Switching tasks or folders keeps terminals running. An optional close-to-tray setting keeps them running with the window hidden.
 - **Two-line status bar**: the top row shows task status, the active model, remaining 5-hour and weekly quota, and the clock. The bottom row shows session tokens, cache hit rate, cost, context usage, CPU, GPU, memory, and network speed.
 - **Multiple accounts**: run several Codex, Claude Code, Kimi Code and Grok Build accounts in parallel. "Add account" creates the directory and opens browser sign-in for you. An account is only a config directory plus environment variables, and OneAI never reads or copies your credentials.
 - **Analytics Dashboard**: sidebar Dashboard (`Ctrl + Shift + D`) with multi-range KPI cards, a rolling 12-month activity heatmap, token / cost / session trends, Top 5 drill-downs, token composition, multi-group live account quotas and a sortable model table (plus the legacy weekly usage panel via `Ctrl + Shift + U`), all read from local session records.
-- **Session history**: browse and resume past Claude Code, Codex, Kimi Code, Antigravity, Pi and OpenCode sessions.
-- **Project tree & file preview**: open the right-side project directory tree drawer (`Ctrl + Shift + E`) to browse, filter and insert relative paths into the terminal, or Ctrl + click a path for a preview with syntax highlighting and a code minimap. Beyond code and images, the preview plays video and audio, renders Markdown, HTML pages and CSV tables, opens PDF, Excel, PowerPoint and Word (.docx) files, and lists archive contents without extracting; files beyond the preview limits get a hint and an “Open with default app” button. Maximize the drawer to browse files beside their contents; UTF-8 Markdown and TXT files support source editing and saving with external-change conflict checks.
+- **Session history**: browse and resume past Claude Code, Codex, Kimi Code, Antigravity and OpenCode sessions.
+- **Project tree & file preview**: open the right-side project directory tree drawer (`Ctrl + Shift + E`) to browse, filter and insert relative paths into the terminal, or Ctrl + click a path for a preview with syntax highlighting and a code minimap. Beyond code and images, the preview plays video and audio, renders Markdown, HTML pages and CSV tables, opens PDF, Excel, PowerPoint and Word (.docx) files, and lists archive contents without extracting; files beyond the preview limits get a hint and an “Open with default app” button. Maximize the drawer to browse files beside their contents; UTF-8 Markdown and TXT files support source editing and saving with external-change conflict checks, plus a Chinese typography check with one-click fixes. Text selected in a preview can be sent to the current task with its path and line numbers, and videos pick up a same-name subtitle file, showing it over the picture with a clickable cue list and a button to send the current timestamp to the task.
 - **Area and scrolling screenshots**: **Screenshot** in the sidebar footer selects an area of the OneAI window to copy, save as PNG, or send straight to the current task or any other running task; for a scrolling screenshot, scroll with the mouse wheel and the frames are stitched into one tall image.
-- **Any CLI**: installed CLIs are detected from your `PATH`, and any other command can be added as a custom CLI. At startup OneAI can check installed CLIs for new versions and update them in one click from Home.
-- **Appearance & ambiance**: macOS Liquid Glass visual design with three glass materials, 25 themes (light, dark, eye-care and editor palettes), 6 built-in macOS-style wallpapers or custom local backgrounds, and toggleable workspace rain & snow ambient effects.
+- **Any CLI**: installed CLIs are detected from your `PATH`, and any other command can be added as a custom CLI.
+- **Appearance & ambiance**: macOS Liquid Glass visual design with three glass materials, 16 themes (light, dark, eye-care and editor palettes), 6 built-in macOS-style wallpapers or custom local backgrounds, and toggleable workspace rain & snow ambient effects.
 - **English, Simplified Chinese and Traditional Chinese**, plus a short first-run guide with one-click installation for common CLIs.
 
 See [docs/features.md](docs/features.md) for the detailed behavior of every feature.
 
 ## Supported CLIs
 
-OneAI looks up these commands on your `PATH` at startup and offers the ones it finds. The list lives in [`src/main/known-clis.json`](src/main/known-clis.json), and Settings → CLI lists the ones installed on this computer.
+OneAI supports six CLIs. At startup it looks up their commands on your `PATH` and offers the ones it finds. The list lives in [`src/main/known-clis.json`](src/main/known-clis.json), and Settings → CLI updates lists the ones installed on this computer.
 
-Aider, Amp, Antigravity, Auggie, Claude Code, Cline, CodeBuddy, Codex, Continue, Crush, Droid, Goose, Grok Build, iFlow CLI, Junie CLI, Kilo Code, Kimi Code, Kiro CLI, Mistral Vibe, OpenCode, OpenHands, Pi and Qwen Code.
+Antigravity, Claude Code, Codex, Grok Build, Kimi Code and OpenCode.
 
-A CLI that is not listed can be added under Settings → CLI with a name and a start command. All CLIs run in a normal terminal. Extra features depend on each CLI's local session format:
+A CLI that is not listed can be added under Settings → CLI updates with a name and a start command. All CLIs run in a normal terminal. Extra features depend on each CLI's local session format:
 
 | | Quota | Task summary | Session history | Usage statistics | Multiple accounts |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -46,9 +50,8 @@ A CLI that is not listed can be added under Settings → CLI with a name and a s
 | Kimi Code | yes | yes | yes | not yet | yes |
 | Antigravity | yes | | yes | yes | switch only |
 | Grok Build | | | | | yes |
-| Pi | | | yes | yes | |
 | OpenCode | | | yes | | |
-| Other CLIs and custom CLIs | | | | | |
+| Custom CLIs | | | | | |
 
 A custom CLI that wraps Claude Code, Codex or Kimi Code can set a "Session format" to show task summaries and the default account's quota in the status bar.
 

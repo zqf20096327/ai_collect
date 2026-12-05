@@ -14,8 +14,8 @@ contexts in less VRAM, conversation snapshots (save/restore across page reloads)
 optional rolling window with attention sinks for unbounded chats in fixed memory. Runs the
 fast subgroup path on Apple / NVIDIA /
 recent AMD and falls back to a workgroup-reduction path everywhere else WebGPU is available.
-Device limits are negotiated from the manifest, so the 8B's ~148 MiB lm_head binding is requested
-only when that model needs it and smaller models keep running at WebGPU's guaranteed minimums.
+Device limits are negotiated from the manifest: the dense models (1.7B, 4B, 8B) all run at WebGPU's
+guaranteed minimums, and the 27B's ~152 MiB lm_head binding is requested only for that model.
 
 **[DEMO](https://stfurkan.github.io/bitgpu/examples/chat.html)**: pick a model, let the weights
 stream once from the Hugging Face Hub, and chat with it on your own GPU.
@@ -53,7 +53,7 @@ weights stream straight from the Hugging Face Hub. This runs as-is:
 import { createEngine } from 'bitgpu'
 import { createChat } from 'bitgpu/chat'
 
-const REPO = 'https://cdn.jsdelivr.net/gh/stfurkan/bitgpu@v0.19.1/models/bonsai-1.7b-gguf'
+const REPO = 'https://cdn.jsdelivr.net/gh/stfurkan/bitgpu@v0.20.0/models/bonsai-1.7b-gguf'
 const TOK = 'https://huggingface.co/onnx-community/Bonsai-1.7B-ONNX/resolve/main'
 const engine = await createEngine({
   manifestUrl: `${REPO}/manifest.json`,
@@ -61,7 +61,7 @@ const engine = await createEngine({
   dataUrl: 'https://huggingface.co/prism-ml/Bonsai-1.7B-gguf/resolve/main/Bonsai-1.7B-Q1_0.gguf',
 })
 const chat = await createChat(engine, {
-  tokenizerJsonUrl: `${TOK}/tokenizer.json`, // tokenizer from the ONNX repo (same base model)
+  tokenizerJsonUrl: `${TOK}/tokenizer.json`, // the GGUF repo hosts no tokenizer files
   tokenizerConfigUrl: `${TOK}/tokenizer_config.json`,
 })
 await chat.send([{ role: 'user', content: 'Hi!' }], { onText: (t) => process.stdout.write(t) })
@@ -424,22 +424,20 @@ A hybrid upside: its 48 gated-DeltaNet layers cost O(1) per token, so decode thr
 flat as context grows (only the 16 full-attention layers scale with length) - a long-context
 durability edge over a same-size pure-attention model.
 
-The in-browser parse is gated: it must deep-equal the offline converter's manifest AND an
+The parse is gated: it must reproduce the committed manifests byte for byte AND an
 engine built from it must reproduce the known-good greedy ids bit-exactly on GPU. Prefer the
 committed [`models/`](models/) manifests when one exists (a `manifest.json` is smaller than a
 GGUF header and caches better); `fromGguf` is for models nobody has converted yet.
 
-### Offline converters
+### Offline converter
 
-bitgpu loads its own small format instead of parsing ONNX (or re-parsing GGUF) at runtime: a
-`manifest.json` (the architecture contract + every tensor mapped to a byte range) and a small
-aux file, both produced ONCE from a standard export - while the big weights file is
-used byte-for-byte unchanged, so it can keep streaming from wherever it already lives (e.g.
-the Hugging Face Hub). Same one-time-conversion model as llama.cpp or MLX. Two converters:
+bitgpu loads its own small format instead of re-parsing the GGUF at every load: a
+`manifest.json` (the architecture contract + every tensor mapped to a byte range) and a tiny
+aux file, both produced ONCE from the GGUF - while the `.gguf` itself is used byte-for-byte
+unchanged, so it can keep streaming from wherever it already lives (e.g. the Hugging Face Hub):
 
 ```sh
-python tools/convert-gguf.py --gguf <a 1-bit Q1_0 .gguf>   # the .gguf itself stays the data file
-python tools/convert-onnx.py --model <dir with config.json + the q1 .onnx + its data file>
+npm run convert:gguf -- --gguf <a 1-bit Q1_0 .gguf, or its URL>   # the .gguf itself stays the data file
 ```
 
 Host the two small files anywhere (they're static), point `createEngine` at them, done:
@@ -447,26 +445,21 @@ Host the two small files anywhere (they're static), point `createEngine` at them
 ```ts
 createEngine({
   manifestUrl: 'https://your-site.example/model/manifest.json',
-  auxUrl: 'https://your-site.example/model/model_q1.aux.bin',
-  dataUrl: 'https://huggingface.co/<repo>/resolve/main/<model>.gguf', // or .../onnx/model_q1.onnx_data
+  auxUrl: 'https://your-site.example/model/<model>.aux.bin',
+  dataUrl: 'https://huggingface.co/<repo>/resolve/main/<model>.gguf',
 })
 ```
 
 Compatibility envelope: Qwen3-family models quantized with the 1-bit recipe (silu/SwiGLU,
-head_dim <= 128, 128-wide scale blocks, tied or untied lm_head), in either container: GGUFs
-with PrismML's Q1_0 tensor type (the primary path), or ONNX exports with the onnx-community
-"q1" recipe - the engine validates the manifest loudly at load. The Qwen3.5 **hybrid** backbone
+head_dim <= 128, 128-wide scale blocks, tied or untied lm_head), as GGUFs with PrismML's Q1_0
+tensor type - the engine validates the manifest loudly at load. The Qwen3.5 **hybrid** backbone
 (Bonsai-27B: a 3:1 mix of gated-DeltaNet linear attention and gated full attention, head_dim 256,
-partial RoPE) is also supported, GGUF-only, under the same 1-bit recipe. The two containers carry
-bit-identical weights for the Bonsai releases (verified sign-bit-for-sign-bit on 8B), so pick
-by hosting preference.
-Reference exports: [prism-ml/Bonsai-1.7B-gguf](https://huggingface.co/prism-ml/Bonsai-1.7B-gguf) /
+partial RoPE) is also supported under the same 1-bit recipe. GGUF is the only weight container:
+ONNX-derived manifests (`version: 1`) were removed in 0.20.0 and are refused at load.
+Reference models: [prism-ml/Bonsai-1.7B-gguf](https://huggingface.co/prism-ml/Bonsai-1.7B-gguf) /
 [4B](https://huggingface.co/prism-ml/Bonsai-4B-gguf) /
 [8B](https://huggingface.co/prism-ml/Bonsai-8B-gguf) /
-[27B](https://huggingface.co/prism-ml/Bonsai-27B-gguf) (`Bonsai-*-Q1_0.gguf`; the 27B is the Qwen3.5 hybrid, GGUF-only), and
-[onnx-community/Bonsai-1.7B-ONNX](https://huggingface.co/onnx-community/Bonsai-1.7B-ONNX) /
-[4B](https://huggingface.co/onnx-community/Bonsai-4B-ONNX) /
-[8B](https://huggingface.co/onnx-community/Bonsai-8B-ONNX) (`onnx/model_q1.onnx` + data file). Format spec:
+[27B](https://huggingface.co/prism-ml/Bonsai-27B-gguf) (`Bonsai-*-Q1_0.gguf`; the 27B is the Qwen3.5 hybrid). Format spec:
 [docs/FORMAT.md](docs/FORMAT.md); the full pipeline including regenerating the verification
 fixtures for a new model: [tools/README.md](tools/README.md).
 
@@ -522,7 +515,7 @@ load, prefill, and decode.
 ## Development
 
 ```sh
-npm run gen:shaders   # inline shaders/*.wgsl -> src/shaders.generated.ts
+npm run gen:shaders   # inline shaders/*.wgsl (+ generated f16 variants) -> src/shaders.generated.ts
 npm run build         # tsdown -> dist (ESM + .d.ts)
 npm run typecheck
 npm run test:sampler  # sampler parity vs transformers.js v4.2.0
@@ -541,12 +534,11 @@ plus greedy agreement vs f32 out to a 1500-token prompt, the rolling-window sect
 pre-eviction bit-exactness, 600 tokens through a 192-token window, determinism across
 evictions) against the **built package** and prints `PACKAGE OK` or `REGRESSION`.
 
-It needs model weights, which are not committed. Point `examples/model-1.7b` at a directory
-holding the model's `manifest.json` + data/aux files (the reference target is Bonsai-1.7B,
-~290 MB):
+It needs model weights, which are not committed. Stage the baseline model (Bonsai-1.7B,
+~240 MB) into `examples/model-1.7b-gguf`:
 
 ```sh
-ln -s /path/to/bonsai-model examples/model-1.7b   # or copy the files in
+npm run stage:model -- 1.7b-gguf             # downloads the pinned GGUF + tokenizer (or symlink your own dir there)
 npm run build
 npm run verify:headless                      # serves the repo itself + drives system Chrome headlessly
 FAST=1 npm run verify:headless               # dev iteration: baseline model, core sections only (~3 min; NOT a release gate)
@@ -554,43 +546,84 @@ npm run test:27b                             # LIVE Bonsai-27B gate: streams the
                                              #   proves long-prompt segment parity + typed tool calling at real scale -
                                              #   the classes the tiny synth hybrid cannot catch (silent scratch-VRAM OOM
                                              #   only exists at ~31.5 MB/token). Run before releases touching the hybrid.
+npm run test:safari                          # the real Safari via safaridriver: a long prompt on the real Bonsai-1.7B with
+                                             #   default settings (WebKit kills GPU jobs that run 3 s - Chrome gates cannot
+                                             #   see that). Needs Safari 26+ and "Allow remote automation". Local only (Safari
+                                             #   on hosted CI Macs has no WebGPU adapter): run before every release.
 ```
 
+**Which gate a change needs** is mechanical, not a judgement call: `npm run gate:level` compares
+the working tree with the last release tag and prints `FAST` or `FULL`. It is an allowlist - `FAST`
+(`FAST=1 npm run verify:headless`, local) only when every changed file is docs, a demo page, the
+CPU-side chat layer, a workflow or an offline tool; anything touching the engine, the loaders, a
+shader, a manifest, a fixture, the gate itself or the build is `FULL`.
+
+**The full gate without a local GPU:** the on-demand `Model gate` workflow runs it on GitHub's
+hosted Apple silicon runners, one job per model in parallel, with the weights fetched from the
+Hub (pinned to a commit, SHA-256 checked, cached) by `scripts/stage-model.mjs`:
+
+```sh
+gh workflow run model-gate.yml                     # every model, on main (--ref <branch> for a branch)
+gh workflow run model-gate.yml -f models=4b-gguf   # one model
+gh run watch
+npm run stage:model -- 4b-gguf                     # the same staging on a dev machine
+MODELS=4b-gguf npm run verify:headless             # one staged model locally
+```
+
+The Safari gate and the 27B gate are not in that workflow (no WebGPU in hosted Safari; the 27B
+does not fit a hosted runner) and stay local.
+
 Or serve the repo root (`python3 -m http.server 8000`) and open
-`http://localhost:8000/examples/verify.html` in a WebGPU browser and click Run. Run this gate on
-real hardware before every release. CI covers the CPU-checkable parts (types, sampler math,
-drafter, chat, packaging) plus a real-GPU smoke job on the hosted Mac runners that runs the
-two weight-free gates (test:kernels and test:hybrid); the full weighted gate above stays local. The headless driver also runs the baseline model once with
+`http://localhost:8000/examples/verify.html` in a WebGPU browser and click Run. The release
+workflow runs this gate on every model before publishing (see Releasing). CI on every push covers
+the CPU-checkable parts (types, sampler math, drafter, chat, packaging) plus a real-GPU smoke job
+on the hosted Mac runners that runs the two weight-free gates (test:kernels and test:hybrid). The headless driver also runs the baseline model once with
 `?nosg=1` (the no-subgroup workgroup-reduction fallback used on Firefox and older adapters), so
 that path is release-gated too - it is bit-identical to the subgroup path on the committed
 known-good ids.
 
 The gate is model-parametric: `verify.html?model=<tag>` loads `examples/model-<tag>` against
 `test-fixtures/forward-<tag>`, and the headless driver automatically runs every staged variant.
-Committed fixture sets: `forward-1.7b` (1.7B, hidden 2048), `forward-4b` (4B, hidden 2560),
-`forward-8b` (8B, hidden 4096, untied lm_head, raised device limits), plus the GGUF-container
-twins `forward-{1.7b,4b,8b}-gguf` (q1_0 de-interleave, tied and untied, three synthesized-rope
-configurations) - so engine changes are checked against three geometries and both containers; stage
-the extra weights with `ln -s /path/to/bonsai-<size> examples/model-<size>`. The chat-layer checks need
+Committed fixture sets: `forward-1.7b-gguf` (hidden 2048), `forward-4b-gguf` (hidden 2560) and
+`forward-8b-gguf` (hidden 4096, untied lm_head) - so engine changes are checked against three
+geometries, tied and untied; stage the extra weights with `npm run stage:model -- 4b-gguf 8b-gguf`. The chat-layer checks need
 `tokenizer.json` + `tokenizer_config.json` in the staged model dir and skip loudly when absent.
-To add fixtures for another model, run `tools/golden.py` then
+To add fixtures for another model, run
 `tools/reference.py --dump test-fixtures/forward-<tag>` on the converted work dir and record the
 engine's greedy continuation as `known_good` in that set's `params.json`.
 
 ### Releasing
 
 Publishing runs through GitHub Actions with npm trusted publishing (OIDC + provenance, no token).
-After the GPU gate passes locally: bump `version` in package.json, commit, then
+After `npm run test:safari` passes locally (and `npm run test:27b` when the hybrid path changed): bump `version` in package.json, commit, then
 
 ```sh
 git tag v0.1.1 && git push origin main v0.1.1
 ```
 
-The release workflow re-runs the CPU checks, verifies the tag matches the package version, and
-publishes.
+The release workflow then runs four jobs, each holding only the permission it needs:
+
+1. `gpu-smoke` - the two weight-free real-GPU gates (`test:kernels`, `test:hybrid`) on a hosted
+   Mac runner, on the tagged commit.
+2. `model-gate` - the full model gate on every model (the `Model gate` workflow above), on the
+   tagged commit. If one job flakes, "Re-run failed jobs" repeats only that one.
+3. `publish` - re-runs the CPU checks, verifies the tag matches the package version, and
+   publishes. It waits for `gpu-smoke`, `model-gate` and a reviewer's approval on the
+   `npm-release` environment (Actions tab -> the run -> Review deployments).
+4. `github-release` - creates the matching GitHub Release.
+
+To rehearse without publishing, run the workflow manually (Actions tab -> Release -> Run
+workflow): it does everything except the publish and the GitHub Release. Actions are pinned to
+commit SHAs (Dependabot opens the update PRs) and dependencies install with `--ignore-scripts`.
+The npm Trusted Publisher entry is tied to this repo, the file name `release.yml` and the
+`npm-release` environment - renaming any of them breaks publishing.
 
 The WGSL kernels live in `shaders/` and are inlined into the bundle at build time (no runtime
-`fetch`). `scripts/gen-shaders.ts` does the inlining.
+`fetch`). `scripts/gen-shaders.ts` does the inlining. It also generates the two families that
+differ from a base kernel only in a storage type - the f16 K/V cache (`_kv16`) and f16 decode
+activations (`_af16`) - by re-pointing the base's `alias kv_t = f32;` / `alias act_t = f32;`
+line; the generated WGSL is written to `shaders/.generated/` for reading, and
+`npm run test:kernels` runs every generated kernel against its base.
 
 ## License
 

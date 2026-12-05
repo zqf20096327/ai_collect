@@ -1,14 +1,16 @@
 # kaomoji-picker-mcp
 
+**中文** · [English](README.en.md)
+
 <p align="center">
 [![npm version](https://img.shields.io/npm/v/kaomoji-picker-mcp.svg?style=flat-square&color=cb3837)](https://www.npmjs.com/package/kaomoji-picker-mcp) [![CI](https://github.com/zyeonheenim/kaomoji-picker-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/zyeonheenim/kaomoji-picker-mcp/actions) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![stars](https://img.shields.io/github/stars/zyeonheenim/kaomoji-picker-mcp?style=flat-square&logo=github&color=ffd700)](https://github.com/zyeonheenim/kaomoji-picker-mcp/stargazers)
 
-  <img src="assets/hero.png" width="820" alt="kaomoji-picker-mcp：按心情挑一条颜文字，22,364 条 · 38 个情绪分类 · 零依赖">
+  <img src="assets/hero.png" width="820" alt="kaomoji-picker-mcp：按心情挑一条颜文字，23,670 条 · 44 个情绪分类 · 零依赖">
 </p>
 
-**给 AI 一个「按心情挑颜文字」的能力。22,364 条颜文字，38 个情绪分类，零依赖。**
+**给 AI 一个「按心情挑颜文字」的能力。23,670 条颜文字，44 个情绪分类，零依赖。**
 
-An MCP server that picks kaomoji by mood — 22,364 emoticons across 38 emotion categories, zero dependencies.
+An MCP server that picks kaomoji by mood — 23,670 emoticons across 44 categories, zero dependencies.
 
 <h3 align="center">👇 第一步：Fork 到自己账号（点一下，仓库就归你了）</h3>
 
@@ -40,9 +42,12 @@ An MCP server that picks kaomoji by mood — 22,364 emoticons across 38 emotion 
   <sub>两分钟拿到 <code>https://你的项目.vercel.app/mcp</code>。不买域名、不付钱，花的是你自己的免费额度。</sub>
 </p>
 
-> **想用自己手动 fork 的那份？** Vercel → Add New → Project → Import 你 fork 的仓库，一样跑。
-> **本项目没有官方公共实例**，也不替任何人付服务器账单。
-> 桌面客户端更省事，根本不用部署：`npx -y kaomoji-picker-mcp`，见下方 [①](#怎么用)。
+> **💡想用自己手动 fork 的那份？** Vercel → Add New → Project → Import 你 fork 的仓库，一样跑。
+>
+> **✨想零安装先试试？** 有一个免费公共实例，作者自掏腰包、带限流、可能随时下线：
+> `https://kaomoji.zyeonheenim.stream/mcp`（国内可直连，不用梯子）。
+> 只是给你试个味道——长期用、要稳定，还是 fork 自建或桌面端 `npx`，见下方 [①](#怎么用)。
+> 桌面客户端更省事，根本不用部署：`npx -y kaomoji-picker-mcp`。
 
 ---
 
@@ -56,29 +61,67 @@ AI 本来就会读情绪，缺的只是一个仓库——能听懂「被夸了�
 
 ```
 「开心」          → 开心(happy)
-                    (っ ᵔ◡ᵔ)っ    ´ ᯅ ` ✩♡     (^m^)ｸｽｯ♪
+                    (_´ω｀_)    (˙˘˙*)    ( ˘ᵕ˘ )    (*ˊᗜˋ*)
 
 「被夸了有点不好意思」 → 害羞(shy)
-                    テヘ(//ω照♥    ☆～(´>ω∂｀)ﾃﾍﾍﾟﾛ    (´>ω∂`)
+                    (ゝω・´★)    ლ(╹◡╹ლ)    ლ(>ω<ლ)    ԅ(♡﹏♡ԅ)
 
 「困得要死」        → 困(sleepy)
-                    Zz(´-ω-`*)    ( ᵕᴗᵕ )*･☪︎ おやすみ    (●ＵωU)
+                    (´･ωゞ)    (｡σω-｡).◦*    zzz( ˘ω˘ )
 
 「我要生气了」       → 生气(angry)
-                    ヾ(°∇°*)ゞｶﾞｵｰ!    (－ε－)むぅ    (｀･ω･´)
+                    ∵ゞ(≧ε≦ｏ)    ヾ(°ω｡ヽ≡ﾉ°ω｡)ノ    (,,`・ω・´,,)！
 
 「猫」             → 猫(cat)
-                    (=^・ω・^=)    ฅ^._.^ฅ    (^≗ω≗^)
+                    ฅ(＾・ω・＾ฅ)    ꒰( ∗•ω•∗ )꒱    (≡･ᴥ･≡)
+
+「i feel tired」   → 累(tired)
+                    (；´д｀)    (´･ω･`)    _(:3 」∠)_
+
+「너무 피곤해」      → 累(tired)
+                    (´-ω-`)    _(┐「ε:)_
 ```
 
-`decorate` 更省事，丢一整句进去：
+## 聊到动物，就给你那只动物
 
+动物不是混在一个「其他动物」里，各有各的分类：
+
+| 你说 | 命中 | 存货 |
+|---|---|---|
+| 小猫 / 猫咪 / cat | 猫 | 661 |
+| 小狗 / 狗狗 / dog | 狗 | 509 |
+| 小熊 / bear | 熊 | 388 |
+| 兔子 / bunny | 兔 | 147 |
+| 小猪 / 猪 / pig | 猪 | 19 |
+| 鸭子 / duck | 鸭 | 33 |
+| 小鸟 / bird | 鸟 | 38 |
+| 鱼 / 海洋生物 / fish | 鱼 | 88 |
+| 吉伊卡哇 / 乌萨奇 / 小八 / ちいかわ | 吉伊卡哇 | 159 |
+
+```
+「小猪」   → 猪(pig)              (•̀🐽ᵔ●)ง      ˵ ͠° (oo) °͠ ˵
+「小熊」   → 熊(bear)             ʕ︲ᴥ︲ʔ         ʚʕᴖ ̫ᴖʔɞ
+「乌萨奇」 → 吉伊卡哇(chiikawa)    ( ՞˶ᵕ˶՞ )
+```
+
+> 动物这部分数据整理自公开网络上的颜文字合集，颜文字是网络公共文化产物，本项目对其不作权利主张。
+> 详见 [NOTICE](NOTICE)。不需要的话按 NOTICE 里的三步移除即可。
+>
+> 口径：全库 23,670 条 = kaomoji-collection 的 22,364 条 + 动物补充的 1,306 条。
+
+`decorate` 更省事，丢一整句进去：
 ```
 decorate("今天被夸了有点飘嘿嘿")
 → 判断情绪：开心（happy）
-   加料示例：今天被夸了有点飘嘿嘿 ꉂꉂ(⁰▿⁰)ｱﾊﾊ
+   加料示例：今天被夸了有点飘嘿嘿 ꉂꉂ(⁰▿⁰)
    也像：害羞（shy）
 ```
+
+## 中英日韩都能问
+
+`mood` 写「开心」、`happy`、`嬉しい`、`행복` 都路由到同一个分类。韩语、日语各有一百多个常用情绪词，是手写的映射表，不是拿翻译硬凑的。
+
+颜文字本身按原样返回，不做改写。`(´-ω-`)シンドイ…` 就是 `(´-ω-`)シンドイ…`——符号是国际语言，动了反而出戏。
 
 ## 怎么用
 
@@ -210,12 +253,12 @@ HTTP 模式同时支持两种传输：`POST /mcp`（Streamable HTTP）和 `GET /
 | `pick_kaomoji` | 核心。描述心情/场景，取候选。支持指定分类、要几条、避重 |
 | `decorate` | 丢一整句话进去，服务端判情绪 + 配好成品 |
 | `search_kaomoji` | 按关键词或符号搜（「猫」「♡」「星星」） |
-| `list_categories` | 列出 38 个分类的家底 |
+| `list_categories` | 列出 44 个分类的家底 |
 
 ```
 pick_kaomoji(mood: "被夸了不好意思", count: 3)
 pick_kaomoji(mood: "", category: "cat", quality: "any")
-pick_kaomoji(mood: "开心", exclude: ["(^m^)ｸｽｯ♪"])   // 避开上一轮用过的
+pick_kaomoji(mood: "开心", exclude: ["(^m^)"])       // 避开上一轮用过的
 decorate(text: "终于考完啦！！")
 search_kaomoji(query: "♡")
 ```
@@ -253,7 +296,7 @@ Claude Code 会在判断「这句话带情绪」时才把整份手册读进上�
 
 两份内容由测试守着同步：改了 `instructions` 却忘了改 `SKILL.md`，`npm test` 会红。
 
-> 手册里最硬的一条是「只贴服务端返回的候选，不自己编」——库里 22,364 条，模型凭记忆编出来的那几条往往不在库里，或者会在手机上显示成方框。真值在服务端，表达才归模型。
+> 手册里最硬的一条是「只贴服务端返回的候选，不自己编」——库里 23,670 条，模型凭记忆编出来的那几条往往不在库里，或者会在手机上显示成方框。真值在服务端，表达才归模型。
 
 ## 各平台跑法对照
 
@@ -277,7 +320,7 @@ Cloudflare 想省掉装 wrangler 的话：`npm run build` 会生成 `dist/worker
 ```bash
 npm run build   # vendor/kaomoji.json → src/data.b64.mjs（+ dist/worker.js）
 npm run check   # 验证提交的内联数据能由 vendor/ 完全重建
-npm test        # 39 项，覆盖核心 / Worker / 令牌 / Vercel / stdio 五条线
+npm test        # 49 项，覆盖核心 / Worker / 令牌 / Vercel / stdio / 公共实例六条线
 ```
 
 `src/` 分层：
@@ -287,6 +330,7 @@ npm test        # 39 项，覆盖核心 / Worker / 令牌 / Vercel / stdio 五�
 | `core.mjs` | 数据派生、情绪路由、四个工具、JSON-RPC 分发。**平台无关**，只用 Web 标准 API |
 | `data.mjs` | 解压加载内联数据（`DecompressionStream`，Node 和边缘运行时通吃） |
 | `worker.mjs` | fetch handler 外壳：CF Worker、Vercel 都走这里 |
+| `worker-public.mjs` | 公共实例专用外壳：顶层同步注入数据 + isolate 级 IP 限流 |
 | `index.mjs` | Node 外壳：stdio + HTTP（含老式 SSE） |
 | `api/mcp.mjs` | Vercel 适配层：把 Node 的 (req, res) 转成标准 Request，再把 Response 写回去 |
 
@@ -294,9 +338,29 @@ npm test        # 39 项，覆盖核心 / Worker / 令牌 / Vercel / stdio 五�
 
 `src/data.b64.mjs` 是构建产物但**入库**了：这样 clone 下来不用 build 就能跑。CI 会验证它和 `vendor/` 一致，手改会被拦。
 
+`src/data.sync.mjs` 同理，是给公共实例用的**未压缩版**：Cloudflare 禁止模块顶层做异步 I/O，所以它不能走 `DecompressionStream`，只能是一段同步的 `JSON.parse` 字面量。它**不发布到 npm**（`package.json` 的 `files` 里排除了），只影响仓库体积。
+
+<details>
+<summary>📁 根目录那些配置文件都是干嘛的</summary>
+
+| 文件 | 谁在用 | 能不能挪走 |
+|---|---|---|
+| `package.json` | npm / Node | ❌ 约定位置 |
+| `server.json` | MCP Registry 注册 | ❌ 约定位置 |
+| `vercel.json` | Vercel 一键部署 | ❌ 平台读根目录 |
+| `render.yaml` | Render 一键部署 | ❌ 平台读根目录 |
+| `Dockerfile` | Docker 部署 | ❌ 约定位置 |
+| `wrangler.toml` | 自建 CF Worker | ❌ wrangler 默认读根目录 |
+| `wrangler.public.toml` | 公共实例部署 | ❌ 同上（用 `-c` 指定） |
+| `SKILL.md` | 给 AI 读的操作手册 | 部分客户端会找根目录 |
+| `DEPLOY.md` | 人读的部署指南 | ✅ 但 README 已链过来 |
+
+一句话：**根目录看着杂，但大半是平台钉死的位置，挪了就用不了。**
+</details>
+
 ## 许可
 
-代码 MIT。颜文字数据来自 [kaomoji-collection](https://www.kaomojiya.org)（MIT，41,596 条 / 535 个分类），经 `scripts/build-data.mjs` 映射为 38 个中文情绪分类。原始快照在 `vendor/`，完整处理步骤公开，可复现。
+代码 MIT。主体颜文字数据来自 [kaomoji-collection](https://www.kaomojiya.org)（MIT，41,596 条 / 535 个分类），经 `scripts/build-data.mjs` 映射为 38 个中文情绪分类。原始快照在 `vendor/`，完整处理步骤公开，可复现。另有 1,306 条动物补充数据，来源与权利说明见 [NOTICE](NOTICE)。
 
 第三方署名的完整说明见 [NOTICE](NOTICE)。
 

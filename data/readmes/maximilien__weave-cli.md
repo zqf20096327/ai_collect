@@ -600,8 +600,11 @@ Weave CLI automatically detects missing configuration:
 # Try any command - you'll get prompted to configure interactively
 weave cols ls
 
-# Or install latest release of weave-mcp for REPL mode
-weave config update --weave-mcp
+# MCP is built in; the REPL launches it automatically
+weave
+
+# Or run the MCP server directly for an external client
+weave mcp serve
 ```
 
 **Configuration Precedence** (highest to lowest):
@@ -1547,14 +1550,47 @@ Files:
 
 See [User Guide](docs/USER_GUIDE.md) for detailed development instructions.
 
+## Built-in MCP server
+
+The same `weave` binary can now serve MCP tools:
+
+```bash
+weave --config config.yaml mcp serve
+weave --config config.yaml mcp serve --transport http --listen 127.0.0.1:8030
+```
+
+The default is stdio; HTTP exposes Streamable HTTP at `/mcp`. Existing MCP client
+commands remain available. See the [migration status and client configuration](docs/MCP_CONSOLIDATION.md).
+The REPL launches the built-in server automatically. `WEAVE_MCP_STDIO_PATH`
+remains an optional external-server override. MCP is included in
+[v0.17.0 and later](https://github.com/maximilien/weave-cli/releases/tag/v0.17.0).
+The former [weave-mcp repository](https://github.com/maximilien/weave-mcp) is
+archived; new MCP features and fixes are maintained here.
+
+## Use with coding agents
+
+Start with the [CLI, skill, and MCP quickstart](docs/AGENT_QUICKSTART.md).
+Install the [Weave CLI skill](docs/AGENT_SKILL.md) for Codex, Claude Code, or
+another Agent Skills-compatible agent. It covers CLI workflows and built-in MCP
+setup, with explicit database selection and operation scope. This checkout
+includes discovery links for Codex and Claude Code; personal installation makes
+it available in other projects.
+
+[v0.18.0](https://github.com/maximilien/weave-cli/releases/tag/v0.18.0) includes
+platform binaries and `weave-cli-skill.zip`, covered by `checksums.txt`. In a
+new agent session, invoke `$weave-cli` in Codex or `/weave-cli` in Claude Code.
+The skill guides CLI/MCP usage; connect the MCP server separately to expose tools.
+
 ## Testing & Quality
 
 ### Test Coverage
 
-The v0.15.0 release baseline is **40.06% statement coverage**. Current
-development coverage is **75.5%** (`20,794 / 27,550`) with **96.70% function
-coverage** (`2,050 / 2,120`). The Codecov project ratchet is 72% and patch
-coverage remains 80%.
+The current local baseline is **84.36% statement coverage** after MCP
+consolidation, above the required 80% floor. Linux release CI measured **84.03%**.
+The earlier v0.16.0 release checkpoint was **86.01% statement coverage**
+(`23,700 / 27,555`) with **98.54% function coverage** (`2,089 / 2,120`).
+The Codecov project target is capped at 100%; patch coverage remains 80%.
+See the [release notes](docs/releases/RELEASE_v0.16.0.md).
 
 Integration lanes separately exercise CRUD, collection, semantic, BM25,
 hybrid, metadata, and end-to-end workflows against supported databases.

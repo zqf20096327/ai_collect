@@ -1,97 +1,65 @@
 # capsa
 
-[![CI](https://github.com/svetlovtech/capsa/actions/workflows/ci.yml/badge.svg)](https://github.com/svetlovtech/capsa/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/svetlovtech/capsa)](https://github.com/svetlovtech/capsa/releases) [![Go Version](https://img.shields.io/github/go-mod/go-version/svetlovtech/capsa)](https://go.dev/) [![License](https://img.shields.io/github/license/svetlovtech/capsa)](LICENSE)
+[![CI](https://github.com/svetlovtech/capsa/actions/workflows/ci.yml/badge.svg)](https://github.com/svetlovtech/capsa/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/svetlovtech/capsa)](https://github.com/svetlovtech/capsa/releases) [![License](https://img.shields.io/github/license/svetlovtech/capsa)](LICENSE) [![Go](https://img.shields.io/github/go-mod/go-version/svetlovtech/capsa)](https://go.dev/) [![Go Reference](https://pkg.go.dev/badge/github.com/svetlovtech/capsa.svg)](https://pkg.go.dev/github.com/svetlovtech/capsa) [![Codecov](https://codecov.io/gh/svetlovtech/capsa/graph/badge.svg)](https://codecov.io/gh/svetlovtech/capsa)
 
-**capsa** is an encrypted memory and knowledge base for AI agents. It stores [OKF](https://okf.md) (Open Knowledge Format) markdown bundles in PostgreSQL with pgvector, seals the content at rest with AES-256-GCM, and serves it to agents over MCP (Streamable HTTP): semantic search by meaning across Russian and English, whole-file reads, versioned writes, bearer tokens with scopes. Nothing is hosted but the database — the binary carries its schema and talks to any PostgreSQL with pgvector.
+[![ghcr.io/svetlovtech/capsa:edge](https://img.shields.io/badge/ghcr.io-svetlovtech%2Fcapsa%3Aedge-333333?logo=docker&labelColor=555)](https://github.com/svetlovtech/capsa/pkgs/container/capsa) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-333333)](https://modelcontextprotocol.io/specification/2026-07-28/) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-00675a)](CONTRIBUTING.md)
 
-## Why
+**capsa** is a memory and knowledge base for AI agents over a HelixDB server you run yourself. It stores [OKF](https://okf.md) (Open Knowledge Format) markdown bundles — typed concepts with YAML frontmatter and links — that an agent **searches by meaning and by words**, reads whole, writes under a version check, remembers raw notes into and consolidates into knowledge, all over MCP (Streamable HTTP at `/mcp`, or stdio through `capsa mcp`). **capsa calls no model:** a search is an embedding and a sort, and what a remembered note becomes is the agent's decision — capsa records it. It stores plaintext; there is no encryption setting ([where it went](#where-encryption-went)). Nothing is hosted but the database. Landing page: [svetlovtech.github.io/capsa](https://svetlovtech.github.io/capsa/).
 
-Four things, each of which is a choice rather than a feature checkbox:
+## Three pillars
 
-- **Encrypted at rest.** A dump of the database is not a knowledge leak. Concept text, chunks, versions, raw notes and even the agents' search queries are sealed per value with AES-256-GCM, each bound to its row and column. The vectors and the structural columns (paths, types, tags, statuses) stay plaintext so filters still run. See [Encryption](#encryption) for exactly what that means and what it does not.
-- **Postgres only.** No Qdrant, no Redis, no object store. One database to back up, one thing to operate; the vectors sit beside the rows the filters need. Migrations are embedded and applied at start.
-- **OKF is the format.** A knowledge base is a directory of typed markdown files with YAML frontmatter and links — readable by agents, diffable by people, exportable 1:1 from the database. capsa is a consumer of the format, not a lock-in: `capsa export` gives you the bundle back.
-- **Local or hosted embeddings, and no LLM in the retrieval path.** Point `CAPSA_EMBEDDINGS_BASE_URL` at a local Ollama or TEI and the text never leaves your host; point it at OpenRouter for the best-measured model. A search is a vector comparison and a sort — no model call per query, no tokens, milliseconds. An optional cross-encoder reranker can be switched on as a second stage.
+A quality search with the least effort and the lowest possible cost — the owner's words of 2026-12-04 ([journal 025](docs/journal/025-2026-12-04-the-pillars-are-quality-effort-and-cost.md)). Every choice below serves one of them.
 
-## Features
+- **Retrieval quality.** What an agent finds, measured through the product: on the benchmark corpus the vectors put the gold file among the first five hits for 80 % of the 70 answerable questions, and the optional reranker for 90 % ([docs/eval/helixdb.md](docs/eval/helixdb.md), 2026-12-05).
+- **Minimum effort.** One binary over one server; `docker compose up -d` runs both; one token connects an agent; the knowledge is a directory of markdown files that goes in and comes back out unchanged.
+- **The lowest possible cost.** No generation model in the path: one embeddings call for the query and a sort over the graph's index. A local embeddings endpoint keeps the running cost at the host's ([quality and cost](#quality-and-cost)).
 
-- **MCP server at `/mcp`** — Streamable HTTP, stateless, bearer-token protected. Seven tools: search, get, list, remember, put, deprecate, whoami.
-- **Admin REST API at `/api/admin/*`** — bundles, concepts, episodes, tokens, stats, query log, audit log. Health at `/healthz` and `/readyz`.
-- **Semantic search** — exact cosine scan over `halfvec(1024)` chunk embeddings; filters on bundle, type, tags and status; a key-term boost so identifiers stay findable; at most two chunks per concept in the top five; a full-text fallback when the embedding provider is down; an advisory `low_confidence` flag; an optional reranker stage.
-- **OKF v0.3 in and out** — import a bundle directory, export it back verbatim. Concepts are versioned (a changed file is a new version, unchanged is a no-op), chunked by headings (700–1400 bytes), linked into a graph used for navigation.
-- **Tokens with scopes** — `read`, `write`, `admin`, optionally restricted to a list of bundles. Shown once, hashed at rest.
-- **Content sealing at rest** — `capsa keygen`, `capsa encrypt --yes`, `capsa decrypt --yes`; the server refuses a wrong key or sealed content without a key at startup.
-- **Audit and query logs** — every write is audited; every search is logged with mode, latency and top score.
-- **Operations in the binary** — `doctor` (check the database, `--fix` creates pgvector), `ready` (container healthcheck), `index` (embed pending chunks), `stats`.
+Two consequences. **OKF is the format:** a knowledge base is a directory of typed markdown — readable by agents, diffable by people, exportable 1:1 with `capsa export` — and capsa is a consumer of it, not a lock-in. **No LLM is inside:** an agent decides what becomes knowledge; capsa lists the queue, records the decision, and calls no model to make it.
 
-## Quick start
+## Get it
 
-Get the binary one of three ways:
+**Status (2026-12-05).** `main` is the build on HelixDB — the one this README describes. The build has no release yet: the one release there was, `v0.1.0` of 2026-12-02, ran on a store that is gone, and it was removed on 2026-12-05 with its tag. `releases/latest` and the `latest` tag on GHCR give nothing until the next release; `go install …@latest` still finds `v0.1.0` in the Go module proxy, which keeps what it has fetched — `go.mod` retracts it, and `@main` is this build (the image that follows `main` is tagged `edge`). The next release has no number fixed. What gives the HelixDB build today, each run on 2026-12-05:
 
-```bash
-# from GitHub Releases — capsa_<version>_<os>_<arch>.tar.gz (.zip on Windows),
-# linux/darwin/windows amd64+arm64, with checksums.txt
-# https://github.com/svetlovtech/capsa/releases/latest
+| Way | Command | What you get |
+| --- | --- | --- |
+| Docker Compose | `git clone https://github.com/svetlovtech/capsa.git && cd capsa && docker compose up -d` | HelixDB (`ghcr.io/helixdb/helixdb:v0.0.21`, its graph on a named volume) and capsa on `http://127.0.0.1:8116`, built from the clone. The CLI as `docker compose exec capsa /capsa <command>`. The container does not see the host's paths: an `import --dir` takes the host CLI pointed at `127.0.0.1:6969`, or `docker compose cp` first. The embeddings settings and `CAPSA_TOOLS` reach it from a `.env` next to the compose file. |
+| `go install` | `go install github.com/svetlovtech/capsa/cmd/capsa@main` (Go 1.27) | The binary in `$(go env GOPATH)/bin` — it reports its version as `dev`. It needs a HelixDB server, named by `CAPSA_HELIX_URL`. |
+| Container image | `docker network create capsa`; a HelixDB container on it (`docker run -d --name helix --network capsa -v helixdata:/var/lib/helix -e HELIX_DATA_DIR=/var/lib/helix -e HELIX_TELEMETRY_LEVEL=off ghcr.io/helixdb/helixdb:v0.0.21`); then `docker run -d --name capsa --network capsa -p 127.0.0.1:8116:8116 -e CAPSA_HELIX_URL=http://helix:8080 ghcr.io/svetlovtech/capsa:edge` and `docker exec capsa /capsa doctor` | The distroless image the Release workflow publishes from every push to `main`. Its CLI is `docker exec capsa /capsa <command>`, and the embeddings settings go in as `-e`. A server on the host's loopback is not reachable from a container, so the two run on one Docker network — `docker compose up -d` (the first row) does the same for you. |
 
-# from source (Go 1.27)
-go install github.com/svetlovtech/capsa/cmd/capsa@latest
+Linux packages (`.deb`, `.rpm`, `.apk`), a Scoop manifest and a Homebrew cask come with the next release. The install script — `curl -fsSL https://raw.githubusercontent.com/svetlovtech/capsa/main/scripts/install.sh | sh` — installs `releases/latest`, and finds none today: it is for the day the next release is out. [docs/releases.md](docs/releases.md) has every system and what a release contains.
 
-# with Docker: PostgreSQL (pgvector) + capsa on http://127.0.0.1:8116
-git clone https://github.com/svetlovtech/capsa.git && cd capsa
-docker compose up -d
-```
+You need **a HelixDB server — v0.0.21 is what capsa is tested on.** `docker compose up -d helix` runs one on a loopback port, its graph on a volume. A server has no authentication of its own: keep it on loopback or behind a proxy you trust, turn its telemetry off (`HELIX_TELEMETRY_LEVEL=off`), and give it a `HELIX_DATA_DIR` — without one it keeps its graph in memory and loses it at every stop — and `HELIX_WAL_FLUSH_INTERVAL_MS=5` (the compose file does): an awaited write returns at the next flush of the write-ahead log, and the engine's default, 100 ms, is what every put costs beyond its own work ([docs/helixdb.md](docs/helixdb.md), section 6). `capsa doctor` says whether the server is reached and ready, whether its indexes are built and whether it keeps its data in memory only. capsa stores plaintext.
 
-You need a PostgreSQL with [pgvector](https://github.com/pgvector/pgvector) 0.7.0 or newer for the content — `halfvec` arrived in 0.7.0. `pgvector/pgvector:pg16` is the easy way; `capsa doctor` tells you what is missing and how to fix it. With compose, the CLI runs inside the container: `docker compose exec capsa /capsa <command>`; settings go in a `.env` next to the compose file.
-
-Bare `capsa` prints help. The server is `capsa serve`.
+**Licence note.** The HelixDB server is a separate program: capsa links its Go client (Apache-2.0, [docs/licenses/README.md](docs/licenses/README.md)) and neither links nor ships the server.
 
 ### The five-minute path
 
 ```bash
-# 1. a content key. Put it in a password manager BEFORE anything is sealed with it:
-#    a lost key is a lost database.
-capsa keygen
-# {"CAPSA_CONTENT_KEY": "…", "note": "…"}
-
-# 2. give it to capsa. A chmod 600 file (CAPSA_CONTENT_KEY_FILE) is preferred over the variable.
-export CAPSA_CONTENT_KEY='…'            # the value from step 1
-
-# 3. point it at a database and check it — --fix creates the pgvector extension when the role may
-export CAPSA_DATABASE_URL='postgres://capsa:capsa@127.0.0.1:5432/capsa?sslmode=disable'
-capsa doctor --fix
-
-# 4. an embeddings endpoint. With a key set, full-text search is off, so search needs one.
-#    Local (no key, text stays on your host) — Ollama:
-export CAPSA_EMBEDDINGS_BASE_URL=http://127.0.0.1:11434/v1 CAPSA_EMBEDDINGS_MODEL=bge-m3 CAPSA_EMBEDDINGS_QUERY_INSTRUCTION=
-#    Or hosted (OpenRouter, default model):
-# export CAPSA_EMBEDDINGS_BASE_URL=https://openrouter.ai/api/v1 CAPSA_EMBEDDINGS_API_KEY=sk-or-…
-
-# 5. run the server (migrations first, then /mcp, /api/admin, /healthz, /readyz)
+# 0. a HelixDB server: from a clone, `docker compose up -d helix` runs one on 127.0.0.1:6969
+export CAPSA_HELIX_URL=http://127.0.0.1:6969
+capsa doctor                                                  # reached, ready, its indexes built
+# 1. an embeddings endpoint — what search by meaning runs on. Hosted: https://openrouter.ai/api/v1 and CAPSA_EMBEDDINGS_API_KEY
+export CAPSA_EMBEDDINGS_BASE_URL=http://127.0.0.1:11434/v1 CAPSA_EMBEDDINGS_MODEL=bge-m3   # a local Ollama, no key
+# 2. the server: /mcp, /api/admin, /admin/, /healthz, /readyz
 capsa serve &
-
-# 6. a token for an agent — the plaintext is shown once
+# 3. a token for an agent (the secret is shown once), then some knowledge
 capsa token create --name agent --scopes read,write
-
-# 7. put some knowledge in and make sure it was embedded
-capsa import --dir testdata/smoke --slug smoke     # a tiny OKF bundle to try; --wrap also takes plain markdown
-capsa stats                                       # pending_chunks should be 0
+capsa import --dir testdata/smoke --slug smoke && capsa stats   # pending_chunks reaches 0
 ```
 
-Every setting can also live in a `.env` file in the working directory (copy `.env.example`); the file wins over the environment.
-
-### Setting up with an AI agent
-
-Hand the setup to the agent that will use the memory: [skills/capsa-setup/SKILL.md](skills/capsa-setup/SKILL.md) is a step-by-step skill (preflight, three install paths, configure, verify, tokens, MCP client, import, hand-over, troubleshooting). It covers the fully native path — PostgreSQL with pgvector installed on the host, the superuser creating the extension because pgvector is not "trusted", Ollama as a native app, systemd/launchd units to keep the server running — as well as Docker Compose and the plain binary.
+Every setting can also live in a `.env` file in the working directory (copy [.env.example](.env.example)); **the file wins over the environment.** Without an embeddings endpoint the server starts too, and a search answers on the words alone — a fallback, not a peer: 59 % against the vectors' 80 % R@5 on the benchmark ([quality and cost](#quality-and-cost)). Chunks left pending wait for an endpoint (`capsa stats` counts them), and a chunk the model cannot take does not hold the others back. Hand the whole setup to the agent that will use the memory with [skills/capsa-setup/SKILL.md](skills/capsa-setup/SKILL.md): preflight, three install paths, tokens, clients, import, the hand-over to another machine, troubleshooting.
 
 ### Connect an MCP client
 
-Claude Code:
+The URL is `http://127.0.0.1:8116/mcp`, the header `Authorization: Bearer mem_…`. Claude Code:
 
 ```bash
 claude mcp add --transport http capsa http://127.0.0.1:8116/mcp --header "Authorization: Bearer mem_…"
 ```
 
-Claude Desktop, Cursor, Windsurf, Cline — a JSON server entry under `mcpServers`:
+`capsa token create --client opencode` prints this entry with the token in it — also `--client claude-code`, `claude-desktop`, `cursor`, `codex`, and `--transport stdio` for the local form below ([the CLI reference](#cli-reference)).
+
+Claude Desktop, Cursor, Windsurf, Cline: a JSON entry under `mcpServers`. Clients call the transport `http` or `streamable-http`; some take `url` alone.
 
 ```json
 {
@@ -105,231 +73,372 @@ Claude Desktop, Cursor, Windsurf, Cline — a JSON server entry under `mcpServer
 }
 ```
 
-Streamable HTTP clients call the type `http` or `streamable-http`; some omit it and take `url` alone. OpenCode uses its own shape, `type: "remote"`, under `mcp`:
+OpenCode V2 keeps its servers under `mcp.servers`:
 
 ```json
 {
   "mcp": {
-    "capsa": {
-      "type": "remote",
-      "url": "http://127.0.0.1:8116/mcp",
-      "headers": { "Authorization": "Bearer mem_…" }
+    "servers": {
+      "capsa": {
+        "type": "remote",
+        "url": "http://127.0.0.1:8116/mcp",
+        "oauth": false,
+        "headers": { "Authorization": "Bearer {env:CAPSA_TOKEN}" }
+      }
     }
   }
 }
 ```
 
-The URL and the header are the same everywhere. Then, in the agent's words: *search the memory before you guess.* The tools answer JSON.
+`oauth: false` because capsa takes a static bearer token, not an OAuth flow; `{env:CAPSA_TOKEN}` because OpenCode does not expand `$CAPSA_TOKEN`. Then, in the agent's words: *search the memory before you guess.* The tools answer JSON.
+
+A client on the same host can also run the server as a process: `capsa mcp` speaks the same tools over stdio, every call made as the one token in `CAPSA_TOKEN`. It reads the service's configuration like every command — a `.env`, or the file `ENV_FILE` names — so a client's entry carries the configuration by reference and none of its secrets. OpenCode's local form, as `capsa token create --client opencode --transport stdio` prints it:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "capsa": {
+        "type": "local",
+        "command": ["/usr/local/bin/capsa", "mcp"],
+        "environment": { "ENV_FILE": "/home/me/.config/capsa.env", "CAPSA_TOKEN": "mem_…" }
+      }
+    }
+  }
+}
+```
+
+The token is in the process's environment, so every process that client spawns can read it: give a stdio server the least token that suffices (`{env:CAPSA_TOKEN}` keeps it out of the file, where the client expands it). That entry is the one the MCP Registry publishes ([`server.json`](server.json)).
+
+## How a search answers
+
+One `memory_search`, from the query to the answer. No LLM anywhere on the path; the dashed edge is the fallback when no embedding provider is configured or it fails.
+
+```mermaid
+flowchart LR
+  Q["query"] --> E["embed the query"]
+  E --> V["vector search over the graph's chunk index<br/>the engine's own; the model that made each vector is checked"]
+  E -. "no provider, or it failed" .-> F["the word search, mode fts<br/>BM25 on the engine's own index: the query's words, any of them"]
+  V --> R{"reranker configured?"}
+  F --> R
+  R -- yes --> X["cross-encoder re-orders 20 concepts, one chunk each"]
+  R -- no --> K["key-term boost, vectors only: +0.02 per term, cap +0.06"]
+  X --> D
+  K --> D["at most 2 chunks per concept in the top 5"]
+  D --> A["answer: JSON"]
+```
+
+A configured reranker is asked first, on the hits of either mode, before anything is cut: its order replaces the search's. Without one the vectors keep their order under a key-term boost, and both modes take the per-concept cap. The filter — bundle, type, tags, current concepts only and the token's bundle restriction — is one prefilter both modes share. In vector mode only the chunks whose vector the configured model made are ranked (the model is recorded per chunk; another model's vector is pending until `capsa index` makes it again). The word search matches a word whole, with no stemming and no prefix, on an index of the whole installation; a question in one language does not find an answer written in another.
+
+The answer is JSON: `mode`, `hits` — each with `bundle`, `path`, `type`, `title`, `description`, `status`, `trust_tier`, `stale`, `heading`, `text`, `score` and `version` — `low_confidence` (advisory: nothing abstains on a score), and `fallback_reason` when the fallback answered. `fields` projects each hit: `["path", "score"]` is the search-then-get pattern — search, then `memory_get` the concepts wanted. A search is logged (query text, mode, latency, result count, top score). The contract — every input schema, every answer's shape, the byte budget — is [docs/mcp.md](docs/mcp.md).
+
+An answer by words — no embeddings endpoint — over the three concepts of `testdata/smoke`, captured on 2026-12-05 on HelixDB v0.0.21. The first hit's text is trimmed and the other two are cut to some of their keys (`…`); every key and its order is the tool's:
+
+```json
+{
+  "fallback_reason": "no embedding provider configured",
+  "hits": [
+    {"bundle": "smoke", "description": "The beacon service of the Harbor stack that keeps the registry of every deployed instance.", "heading": "Harbor Lighthouse", "path": "concepts/harbor-lighthouse", "score": 3.7625396, "stale": false, "status": "stable", "text": "The lighthouse is the beacon service of the Harbor monitoring stack. …", "title": "Harbor Lighthouse", "trust_tier": "human-reviewed", "type": "Service", "version": 1},
+    {"bundle": "smoke", "path": "concepts/deploys", "score": 1.7179081, "status": "stable", "title": "Deploys", "type": "Convention", "version": 1, …},
+    {"bundle": "smoke", "path": "concepts/telemetry-pipeline", "score": 1.0080558, "status": "draft", "title": "Telemetry pipeline", "type": "Playbook", "version": 1, …}
+  ],
+  "low_confidence": false,
+  "mode": "fts"
+}
+```
+
+The same search with `fields: ["path", "score"]` is 258 bytes of JSON.
+
+## OKF in 15 lines
+
+A concept is a markdown file with YAML frontmatter. Only `type` is required; the rest is what capsa reads into filters and the reader. This file imports as the concept `harbor-lighthouse` of its bundle:
+
+```markdown
+---
+type: Service
+title: Harbor Lighthouse
+description: "The beacon service that keeps the registry of every deployed instance."
+status: stable
+tags: [harbor, beacon]
+generated:
+  by: process:deploy-bot
+  at: 2026-11-01T10:00:00Z
+---
+
+# Harbor Lighthouse
+
+Every deployed instance registers with the lighthouse once a minute.
+See [the telemetry pipeline](telemetry-pipeline.md) for who reads the registry.
+```
+
+```bash
+capsa lint --dir ~/notes/kb                      # 46 rules against OKF v0.3; an error means not conformant
+capsa import --dir ~/notes/kb --slug kb          # every .md with a type under the directory
+capsa import --dir ~/skills --slug kb --skills   # a directory of Agent Skills, each <name>/SKILL.md with its files
+capsa export --slug kb --dir /tmp/kb             # the same files back, plus a generated index.md
+```
+
+Links in the generated index encode paths as OKF URI references. The concept filenames and contents keep their original bytes.
+
+`status` absent means `stable`; `draft` and `stable` are current knowledge and searchable, `deprecated` is kept for links and history. The trust tier comes from `verified` events (`human:` verifiers make `human-reviewed`, anything else `machine-confirmed`); a `verified` event that is added or changed takes the `admin` scope. Links between concepts become a graph that `memory_get` returns as neighbours. Unknown keys and types are kept as written. Plain markdown without frontmatter comes in with `--wrap`. A bundle goes in as files and comes back out as the same files: what the graph keeps is a projection — parsed properties to filter on, chunks to search, the edges between concepts, and the file verbatim to export.
+
+### From Basic Memory
+
+Export a local Basic Memory project into a new directory outside the project, then import that directory directly into capsa. With both CLIs installed and capsa connected to HelixDB, these commands bring in the project named `workshop`:
+
+```sh
+bm okf export ./workshop-okf --project workshop
+capsa import --dir ./workshop-okf --slug workshop
+```
+
+The [handwritten OKF v0.2 example](testdata/okf-v0.2/) follows the [exporter's format](https://docs.basicmemory.com/reference/cli-reference#okf-export-commands). Searching for `sidelight` finds the footbridge reading. Its link opens the canvas hood note in another folder. All five concept files round-trip byte for byte, including the original relation types under `bm.okf_export`. capsa rebuilds the root index from the stored concepts and omits the folder indexes and the source journal. The v0.3 linter reports the older version and absent optional metadata as informational findings. A [run on 2026-12-05](https://github.com/svetlovtech/capsa/actions/runs/47546677668/job/145756751562) also imported an unmodified directory produced by Basic Memory 1.0.0. The two programs exchange Markdown files and keep their own licences, [AGPL-3.0-or-later for Basic Memory](https://pypi.org/project/basic-memory/) and [Apache-2.0 for capsa](LICENSE).
+
+Keep the Basic Memory export for attachments. capsa preserves links in the Markdown and skips non-Markdown files such as images and PDFs. Run `capsa lint --dir ./workshop-okf` to check custom note statuses. A note flagged by `OKF-W006` is stored and omitted from default search. Open it by path with `memory_get`, or give it a current status (`draft` or `stable`) and import again to make it searchable by default.
+
+## Tasks, skills and the episode queue
+
+Three things carry a meaning beyond a document ([docs/tasks-skills.md](docs/tasks-skills.md) has the model).
+
+A **task** is `type: Task` with its lifecycle in the OKF `status` field and its dependencies in the extension key `x-capsa-depends-on`. Two agents that claim the same task get exactly one winner; a task never stays `in_progress` because a worker died — the lease lasts `CAPSA_TASK_LEASE_SECONDS` (900 by default), is renewed by calling `task_claim` again, and the server returns a task whose lease ran out to `open`; and while a lease is live, no write path changes the task but its holder's. Tasks are not current knowledge: `memory_search` and the default `memory_list` leave them out, `task_list` shows them.
+
+A **skill** is `type: Skill` — the instruction text an agent follows, written only under the `skills` scope, so an agent cannot rewrite the skills it runs under. A skill is a folder: `<name>/SKILL.md` and its files (UTF-8 text, at most 64 KiB a file and 64 files a skill) are stored with the concept and written in the concept's own request ([docs/skills.md](docs/skills.md)).
+
+The **episode queue** is what an agent remembers. `memory_remember` appends a raw note to an append-only log that nothing searches. `memory_inbox` lists the notes that wait, in groups of like ones, each next to the concepts it is nearest to — suggestions, not decisions. An agent consolidates: a write with `derived_from` citing the notes, then `memory_consolidate` marks them handled. The procedure is the skill [skills/capsa-consolidate/SKILL.md](skills/capsa-consolidate/SKILL.md); a consolidation never edits a `human-reviewed` concept and never deprecates.
 
 ## MCP tools
 
-Every answer is JSON text. Paths are OKF concept ids: the bundle-relative file path without `.md` (e.g. `services/chat`).
+Twenty tools in five groups, over Streamable HTTP at `/mcp` and over stdio (`capsa mcp`), protocol revision [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/): a stateless core with no sessions, every answer one JSON object in `structuredContent` and as the text, with an output schema; a tool's error is an `isError` answer naming the tool and the cause. [docs/mcp.md](docs/mcp.md) is the contract.
 
-| Tool | Scope | Parameters | What it does |
-| --- | --- | --- | --- |
-| `memory_search` | `read` | `query` (required) — what to look for, in any language<br>`bundle` — one knowledge base; omit to search every bundle the token may read<br>`type` — only concepts of this OKF type (e.g. `Host`, `Service`, `Playbook`)<br>`tags` — array; concepts carrying at least one of them<br>`limit` — integer 1–50, default 8<br>`include_deprecated` — boolean, default false | Semantic search over concepts. Returns the best-matching chunks with their concept path, score, status, trust tier and staleness, plus `mode` (`vector`, `fts` or `vector+rerank`), `low_confidence` and, when something fell back, `fallback_reason`. `low_confidence=true` means the answer may have nothing behind it: read the chunks or rephrase. |
-| `memory_get` | `read` | `bundle`, `path` (required) | One concept: its whole markdown file (frontmatter + body), status, trust tier, staleness, version, and the concepts linked to and from it. |
-| `memory_list` | `read` | `bundle` (required)<br>`prefix` — only paths under it (e.g. `services/`)<br>`include_deprecated` — default false | Lists concepts: path, type, title, status. To see what a bundle holds before searching. |
-| `memory_remember` | `write` | `bundle`, `text` (required) | Appends a raw note to the bundle's episode log: what happened, what you tried, what the user prefers (≤ 64 KiB). **The log is append-only and `memory_search` does not search it**; nothing consolidates it into concepts yet. Good for session events and context. For knowledge that must be found later, use `memory_put`. |
-| `memory_put` | `write` | `bundle`, `path`, `content` (required) | Writes a concept as a whole OKF file: YAML frontmatter with at least a non-empty `type`, then markdown. A new path creates it; the same path with changed content stores a new version; unchanged content is a no-op. **This is the tool for knowledge the agent must find later.** |
-| `memory_deprecate` | `write` | `bundle`, `path` (required)<br>`superseded_by` — the concept id that replaces it | Retires a concept: `status: deprecated` in its frontmatter. Deprecated concepts are kept for links and history and drop out of search results. |
-| `memory_whoami` | any valid token | — | The token's name, scopes and the bundles it may touch. |
-
-Scopes: `read` covers the first three tools, `write` the next three, `admin` the REST API below. A token without the scope gets an error result naming the scope it lacks.
-
-## CLI reference
-
-Cobra: flags take two dashes, with one-letter shorthands where listed. Every command reads the `CAPSA_*` settings (environment or `.env`). Output is indented JSON on stdout; diagnostics go to stderr. Exit codes: `0` success, `1` failure, `2` usage error. Every command that opens the database applies the migrations first, so `import` works before the server has ever started.
-
-| Command | Flags | What it does |
+| Group (`CAPSA_TOOLS`) | Tools | Scope |
 | --- | --- | --- |
-| `capsa` | — | Prints help. |
-| `capsa serve` | — | Runs the server: migrations, then `/mcp`, `/api/admin`, `/healthz`, `/readyz`, and the indexing worker (every `CAPSA_INDEX_INTERVAL_SECONDS`) until SIGINT or SIGTERM. |
-| `capsa ready` | — | Probes `/readyz` of a running server and exits with its answer; prints `ok`. The container healthcheck. Probes loopback only (`READINESS_ADDR` overrides the address). |
-| `capsa doctor` | `--fix` (default false) | Examines the database the way the server will use it: URL, connection, PostgreSQL version (13+), pgvector present / new enough (0.7.0+) / created in this database, the role's privilege to create tables, and the schema. `--fix` creates the pgvector extension when the server has it and the role may; nothing else is changed. Exit 1 when the server cannot start against this database. |
-| `capsa token create` | `--name`/`-n` (shown in logs)<br>`--scopes`/`-s` (default `read`; comma-separated `read,write,admin`)<br>`--bundles`/`-b` (comma-separated slugs; empty = all) | Creates a token. The secret is shown once. |
-| `capsa token revoke` | `--name`/`-n` | Revokes the token with that name. |
-| `capsa import` | `--dir`/`-d` (required: the OKF markdown tree)<br>`--slug`/`-s` (required: the bundle slug, `[a-z0-9_-]` up to 100 chars)<br>`--prune`/`-p` (default false: remove concepts the directory no longer holds)<br>`--index`/`-i` (default **true**: embed the chunks left pending after the import)<br>`--wrap`/`-w` (default false: also import plain markdown files — no OKF `type` — as concepts with synthesized frontmatter) | Stores a bundle directory. Unchanged concepts (same content hash) are left alone, so a re-import is cheap. Reports `concepts, created, updated, unchanged, removed, edges, pending_chunks`. |
-| `capsa export` | `--slug`/`-s` (required)<br>`--dir`/`-d` (required: output directory) | Writes a bundle back as an OKF directory, each concept exactly as stored, plus a generated `index.md`. |
-| `capsa index` | — | Embeds every pending chunk (what a write or an import left while the embeddings endpoint was down). |
-| `capsa stats` | — | Bundles with indexing state, query-log aggregates per tool, token count. |
-| `capsa keygen` | — | Prints a fresh content key. Needs no configuration. |
-| `capsa encrypt` | `--dry-run`, `--yes`/`-y` | Seals every stored content value in place — the rows written before the key existed. Needs `CAPSA_CONTENT_KEY`; re-runnable. Run `--dry-run` first. |
-| `capsa decrypt` | `--yes`/`-y` (required: confirms the rewrite)<br>`--dry-run` | Opens every sealed value — the rollback, or the step before a key change. Without `--yes` it reports what it would change and exits 1. |
-| `capsa version`, `capsa --version` | — | Print the version. |
+| `memory` — always on | `memory_search`, `memory_get`, `memory_list`, `memory_changes` | `read` |
+| | `memory_store`, `memory_edit`, `memory_deprecate`, `memory_remember` | `write` |
+| `consolidate` | `memory_inbox` · `memory_consolidate` | `read` · `write` |
+| `tasks` | `task_list` · `task_create`, `task_claim`, `task_update` | `read` · `write` |
+| `skills` | `skill_list`, `skill_get` · `skill_put`, `skill_deprecate` | `read` · `skills` |
+| `lint` | `okf_lint` — `write` for `fix: "apply"` | `read` |
+| in no group | `memory_whoami` | any valid token |
 
-## Configuration
+What a token sees in `tools/list` is the groups the configuration enables intersected with the token's scopes: with every group on, a `read` token sees 10 tools, `read` + `write` 18, every scope 20. A Code Mode client prints the catalog into the model's context on every turn — 26 KB with every scope, 11 KB for a `read,write` token with `memory` alone ([docs/mcp.md](docs/mcp.md) §3) — so `CAPSA_TOOLS` is the lever for a memory server that is only a memory server. A tool of a disabled group is unknown; a tool the scopes leave out answers with the scope it needs, and `write` does not imply `read` or `skills`. No answer is larger than `CAPSA_MCP_MAX_RESULT_BYTES` (32 KiB by default): a file comes back as a window with `truncated` and `next_offset`, a search shortens the chunk texts, a page is cut with a cursor; `memory_list` with neither `limit` nor `fields` carries `path`, `type`, `title`, `status`, `version` a row on a page of over 50 rows and says `slim: true` — the other keys by `fields`, the whole row by `limit`. Paths are OKF concept ids — the bundle-relative file path without `.md` (`services/chat`).
 
-Settings come from the environment with the `CAPSA_` prefix and, when it exists, from a `.env` file in the working directory — **the file wins** (`ENV_FILE` names another file). Copy [.env.example](.env.example) to start.
+`memory_store` is the tool for knowledge an agent must find later — named `memory_put` until 2026-12-05, a name that answers for one release with a hint to move. Every write takes `expected_version` — absent is no check, `0` creates only, `n` must be the stored version. A retried write of unchanged content is a no-op success, never a conflict — but not the retry of a `0`: the concept is there by then, and the refusal is a version conflict that names the version, so the client reads it and goes on. Several agents write to one memory and every client caches what it reads; capsa sends no push. `memory_changes` is the feed: the audit log's rows since a cursor — identifiers and versions only, oldest first — and every write carries its audit row or does not happen. [docs/mcp.md](docs/mcp.md) §6a has the evaluation of push and the automation that works today; §6b, the consolidation.
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `CAPSA_DATABASE_URL` | — (required) | `postgres://user:password@host:5432/capsa?sslmode=…`. The database capsa owns; it needs pgvector. The binary creates and migrates the schema itself. |
-| `CAPSA_HTTP_ADDR` | `127.0.0.1:8116` | Where the server listens: MCP at `/mcp`, admin API at `/api/admin`, health at `/healthz` and `/readyz`. Loopback by default — expose it deliberately, behind TLS. |
-| `CAPSA_LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error`. |
-| `CAPSA_LOG_FORMAT` | `text` | `text` for a terminal, `json` for a log pipeline. |
-| `CAPSA_EMBEDDINGS_BASE_URL` | *(empty)* | An OpenAI-compatible `/embeddings` base — any provider, see [Embeddings](#embeddings). **Empty turns vector search off: the server searches full-text only.** |
-| `CAPSA_EMBEDDINGS_API_KEY` | *(empty)* | Bearer key for a hosted provider. Empty for a local endpoint. |
-| `CAPSA_EMBEDDINGS_MODEL` | `qwen/qwen3-embedding-8b` | The OpenRouter default is the winner of the [retrieval benchmark](docs/eval/). Recorded in the bundle's settings; switching the model means re-indexing. Required when an API key is set. |
-| `CAPSA_EMBEDDINGS_DIM` | `1024` | Must be `1024` — the stored `halfvec(1024)` width. Other sizes are refused with a clear message ("needs a migration first"). |
-| `CAPSA_EMBEDDINGS_QUERY_INSTRUCTION` | `Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ` | Put before every query text (what Qwen3-Embedding expects). **Set it to an empty value for `bge-m3`**, which takes no instruction; e5 wants `query:`. |
-| `CAPSA_EMBEDDINGS_DOC_PREFIX` | *(empty)* | Put before every document text (e5 wants `passage:`). |
-| `CAPSA_EMBEDDINGS_INPUT_TYPE` | `true` | Sends `input_type: query|document` with each request. Perplexity's embeddings refuse to answer without it; set `false` for a provider that rejects the field. |
-| `CAPSA_INDEX_INTERVAL_SECONDS` | `120` | How often the worker embeds chunks left pending (a write while the embeddings endpoint was down). |
-| `CAPSA_RERANK_BASE_URL` | *(empty)* | Optional reranker endpoint (any provider with an HTTP `/rerank` route). Empty = no reranking. See [Reranking](#reranking-optional). |
-| `CAPSA_RERANK_API_KEY` | *(empty)* | Key for a hosted reranker; empty for a local one. |
-| `CAPSA_RERANK_MODEL` | *(empty)* | The reranker's model name, as the provider spells it. |
-| `CAPSA_RERANK_API` | *inferred from the host* | Request shape: `generic`, `voyage` or `cohere`. Inferred: OpenRouter, Jina, vLLM, TEI → `generic`; `api.voyageai.com` → `voyage`; `api.cohere.com` → `cohere`. |
-| `CAPSA_RERANK_CANDIDATES` | `20` | How many top vector candidates are sent to the reranker. |
-| `CAPSA_RERANK_MIN_SCORE` | `0` (off) | Drop reranked candidates below this relevance; `0` keeps everything the provider scored. |
-| `CAPSA_CONTENT_KEY` | *(empty)* | The content key: 32 bytes in base64, from `capsa keygen`. Empty stores plaintext. Set it **before** storing anything that must be sealed. |
-| `CAPSA_CONTENT_KEY_FILE` | *(empty)* | A file (`chmod 600`) holding the key. Preferred over the variable, and wins when both are set. Must be readable by its owner alone and non-empty. |
+## Quality and cost
 
-Two more variables, not in `.env.example` because they are not server settings: `ENV_FILE` (another env file than `.env`) and `READINESS_ADDR` (what `capsa ready` probes). The tests read `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_NAME`, `DB_SSLMODE` — see [Development](#development).
+One corpus, measured through the product (`memory_search`) on HelixDB v0.0.21 on 2026-12-05: 75 blind questions over a real OKF bundle of 898 concepts and 5,758 chunks — 70 answerable, each with one gold file, and 5 unanswerable. The metric is file-level recall (a gold file among the top-k hits) and MRR over ranks 1 to 10. The question set is not published: it references private documents. The method, the caveats and the rows of the store before the graph that each arm is set against are in [docs/eval/helixdb.md](docs/eval/helixdb.md).
 
-Validation at load: the URL must be `postgres://`; the base URLs must be `http(s)://`; the dimension must be 1024; the log level and format must be one of the listed values; the key must decode to 32 bytes that are not one repeated byte; the key file must be private and non-empty. A wrong value is an error at start, not a silent fallback.
+| The product's row on the graph | R@1 | R@3 | R@5 | R@10 | MRR@10 | A call at the store, p50 | Report, date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Search by words: BM25 on the engine's own index, no embeddings endpoint | 30 % | 50 % | 59 % | 67 % | 0.419 | 55 ms | [docs/eval/helixdb.md](docs/eval/helixdb.md), 2026-12-05 |
+| Vectors, `qwen3-embedding-8b` (the default model), no reranker | 51 % | 74 % | 80 % | 86 % | 0.641 | 293 ms | the same |
+| The same with the cross-encoder `rerank-3-lite` (opt-in) | 64 % | 89 % | 90 % | 90 % | 0.761 | 293 ms, plus the reranker's call | the same |
 
-### Embeddings
+Also at the store, on a server keeping its graph in memory (the same report): a page of 20 concepts 3.0 ms at p50; a write 101 ms awaited — the engine's flush interval, paid once by a request that waits for it — and 1.1 ms unawaited. Through the product, the providers' calls included, a search by vectors took 829 ms at p50 (the slowest call of that morning: 46 s, a hosted embeddings provider), reranked 1 434 ms, by words 116 ms; the vector arm is slower than it was on the store before the graph — a difference that is measured and not explained. On that store (2026-12-04; [docs/eval/rerank.md](docs/eval/rerank.md), [docs/eval/fts_bm25.md](docs/eval/fts_bm25.md)) the same three rows found 80 %, 89 % and 56 % at R@5: no arm finds less on the graph. Every other report under `docs/eval/` was measured there, but one: [docs/eval/public_benchmark.md](docs/eval/public_benchmark.md) is the product on the graph, over two public sets of BEIR. [docs/eval/agentops_okf.md](docs/eval/agentops_okf.md) says which report measured which corpus, and no table mixes them.
 
-Any OpenAI-compatible `/embeddings` endpoint works. The stored vectors are 1024-wide, so the model must produce 1024 dimensions (MRL models take `dimensions: 1024`); other sizes are refused at startup with a clear message. Vectors of different models are not comparable — switching the model means re-indexing (`capsa import` again, or a new bundle).
+**What it weighs.** The memory, CPU and disk of both servers and the latency of every tool under 1, 8 and 32 concurrent clients are in the [resource benchmark](docs/eval/resources.md) (2026-12-05, one GitHub Actions runner, synthetic bundles of 1,000 and 10,000 concepts): capsa 16 to 37 MiB from idle to the 32-client stage, HelixDB 68 to 830 MiB; a search by words at p95 1.2 s on 1,000 concepts and 3.8 s on 10,000 under 32 clients, and a write awaited seconds at that load.
 
-| Provider | `CAPSA_EMBEDDINGS_BASE_URL` | `CAPSA_EMBEDDINGS_MODEL` | Key | Notes |
-| --- | --- | --- | --- | --- |
-| OpenRouter | `https://openrouter.ai/api/v1` | `qwen/qwen3-embedding-8b` (default) | yes (`CAPSA_EMBEDDINGS_API_KEY`) | The best-measured model (strict R@5 93 %, MRR 0.804). 1024 dims through MRL; keeps the default query instruction. |
-| Ollama, native app or Docker | `http://127.0.0.1:11434/v1` | `bge-m3` or `qwen3-embedding:0.6b` | no | Both 1024 dims. `bge-m3` takes **no query instruction**: set `CAPSA_EMBEDDINGS_QUERY_INSTRUCTION=` (empty). The Qwen3 model keeps the default. Check the size with `ollama show <model> \| grep embedding`. |
-| Text Embeddings Inference (TEI) | `http://127.0.0.1:8080/v1` | whatever TEI serves | no | Local; no external dependency. |
-| OpenAI | `https://api.openai.com/v1` | `text-embedding-3-small` or `text-embedding-3-large` | yes | Both take `dimensions: 1024` — `CAPSA_EMBEDDINGS_DIM` is already 1024. |
+**In public.** Two test sets of BEIR, through the product on HelixDB v0.0.21 (2026-12-05; [docs/eval/public_benchmark.md](docs/eval/public_benchmark.md)): on NFCorpus the word search reaches nDCG@10 0.297 against the published BM25's 0.325, on SciFact 0.642 against 0.665; a small local model, `all-minilm:22m` 384 wide, reaches 0.325 and 0.671. By R@5: 61.6 % and 72.7 % by words, 64.4 % and 75.3 % by vectors. They are English retrieval sets, not memory: they say where the search stands among retrieval systems, not how well it answers an agent.
 
-A local endpoint keeps every chunk text and query on your host; a hosted one sees them. See [Security](#security).
+**What a search costs.** No generation model is called per query: one embeddings call for the query's vector (a repeated query reuses a cached one) and a sort. With a local endpoint nothing leaves the host and nothing is billed; with a hosted one that call is — 0.003 to 0.033 USD per 1,000 queries for the default model, in two runs that differ ten times for a reason not measured ([docs/design.md](docs/design.md)). The optional reranker adds about $0.00014 a query with `rerank-3-lite` ([docs/eval/rerank.md](docs/eval/rerank.md), 2026-12-04, on the store before the graph). Embedding the benchmark's 5,758 chunks once cost 0.006–0.033 USD through a hosted provider that day ([docs/eval/helixdb.md](docs/eval/helixdb.md)); a local embeddings endpoint keeps every text on the host, and a hosted one sees every chunk, every waiting episode and every query in plaintext.
 
-### Reranking (optional)
+**The presets — quality × price × latency.** A preset is a named choice of an embedding recipe, a model and its width, and a reranker or none. On the graph, the same 75 questions — [docs/eval/presets.md](docs/eval/presets.md), 2026-12-05, every number there with its run:
 
-With `CAPSA_RERANK_BASE_URL` set, `memory_search` sends its top `CAPSA_RERANK_CANDIDATES` (default 20) vector candidates to the rerank provider — a cross-encoder that scores each chunk against the query — and returns them in the provider's order; the result reports `"mode": "vector+rerank"`. `CAPSA_RERANK_MIN_SCORE` (default `0`, off) drops candidates the provider scored below it. A failing reranker never fails the search: it falls back to the vector order and says so in the result's fallback reason.
+| Preset | What it is | R@5 / MRR@10 on the graph | USD per 1,000 searches | p50 / p95 | What you set |
+| --- | --- | --- | --- | --- | --- |
+| `local` | a local model; nothing leaves the host, nothing is billed | not measured through the product | 0 | not measured | `CAPSA_EMBEDDINGS_BASE_URL`, `CAPSA_EMBEDDINGS_MODEL`, `CAPSA_EMBEDDINGS_DIM` — a proposal, not offered |
+| `cheap` | recipe `v2` (the default), the default model, no reranker | 88.6 % / 0.749 at 1024 wide; not measured at 512 | 0.033 at 1024 wide | not measured | the shipped values; until the width's default moves, `CAPSA_EMBEDDINGS_DIM=512` |
+| `best` | recipe `v1` with `rerank-3-lite` | 90.0 % / 0.761 | 0.14, plus the query's embedding | 1.4 s / 9.5 s | `CAPSA_EMBEDDINGS_RECIPE=v1` and the reranker's variables ("Reranking" below) |
 
-The request shape is inferred from the host (`CAPSA_RERANK_API` overrides it): OpenRouter, Jina, vLLM and TEI speak `generic`; Voyage `voyage`; Cohere `cohere`. Off by default — vectors alone measured well (above), and a reranker is one more network call per query. **Ollama has no rerank endpoint**, so a local reranker is TEI or vLLM. The reranker sees the query and the candidate texts in plaintext, like the embeddings provider.
-
-## Encryption
-
-**The model.** With a key set, every content value is sealed on its way into the database and opened on its way out — AES-256-GCM, a random nonce per value, stored as `enc1:<key-id>:<base64>` in the existing text columns. The associated data binds each value to its row and column, so a ciphertext copied to another row does not open. The key id (8 hex characters of the key's fingerprint) is recorded in every value, which is what makes a rotation possible and a wrong key legible.
-
-| Sealed | Plaintext, by design |
-| --- | --- |
-| concept `title`, `description`, `frontmatter`, `body`, `content` · version `content` · chunk `heading`, `text` · episode `content` · query-log `query` | `path`, `type`, `tags`, `status`, `stale_after`, `trust_tier`, `superseded_by`, bundle `slug`/`title`/`description`, `content_hash`, vectors (`embedding`), tokens (hash + prefix), audit log, query-log metadata |
-
-- **The embedding provider sees plaintext; the database does not.** A vector cannot be computed over ciphertext. A local endpoint keeps that text on your host; a hosted one does not. The same goes for the reranker, when on.
-- **With a key, full-text search is off.** The `tsv` column stores the words of every chunk, which is content; sealed chunks have no `tsv`. Search comes from the vector index only — which makes the embeddings endpoint a hard dependency when content is sealed (a provider outage returns an empty `fts` result, not an error).
-- **Startup refuses a wrong key, or sealed content without a key.** It opens one sealed value of every table before serving. Plaintext rows with a key are a warning with the count, not an error.
-
-**Order of operations: key first, then store.**
-
-```bash
-capsa keygen                                            # 1. make the key; keep it in a password manager NOW
-export CAPSA_CONTENT_KEY_FILE=/etc/capsa/content.key    # 2. a chmod 600 file, preferred over the variable
-capsa doctor --fix && capsa serve                       # 3. only now import what must be sealed
-```
-
-Rows written before the key existed stay plaintext until `capsa encrypt --yes` rewrites them (the server logs how many are left at every start). A key is never generated implicitly at first start: one that was generated and then lost takes the database with it.
-
-**Legacy rows.** `capsa encrypt --yes` (it only counts without `--yes`, and proves first that the key opens what is already sealed) seals every plaintext content value in place, in one transaction with `FOR UPDATE` on every table, so a concurrent write waits and then sees the rewritten row instead of being overwritten. `--dry-run` first counts. Run it when agents are idle: a connection that holds content rows for 30 s fails the run with a message, not a half-rewrite.
-
-**Rollback.** `capsa decrypt --yes` is the inverse: plaintext back into every row. It refuses to run without `--yes`. The same two commands are a key rotation: `decrypt --yes` with the old key, `encrypt` with the new one.
-
-**Backup advice.** Back up the key with the same care as the database, separately from it. A `pg_dump` of a sealed database is still sealed; a dump made while rows were plaintext is not. `capsa export` writes plaintext markdown (files `0600`) — treat the output directory as you treat the key file. And again: **a lost key is a lost database.**
+`best` is the highest recall measured, whatever it costs; `cheap` is the least expensive arm within three questions of it — one question under it, with no reranker to pay. **The values capsa ships with are `cheap`'s.** The recipe is `v2` since this change: a stored installation runs `capsa index` once — until then every stored vector is another identity's and is not ranked, and `capsa doctor` names the count; `CAPSA_EMBEDDINGS_RECIPE=v1` keeps the vectors it has. The width is 1024 today and 512 is the chosen one: until it moves, `cheap` is `CAPSA_EMBEDDINGS_DIM=512`. A graph that already holds 1024-wide vectors cannot take a 512-wide index, so it keeps `CAPSA_EMBEDDINGS_DIM=1024` (the page says why). What the narrower width moves: a vector is half the bytes — 11.8 MB for the benchmark's 5,758 chunks against 23.6 MB — and the store's search answers 28 % faster at p50; the [resource benchmark](docs/eval/resources.md) ran at 1024. Measured for no preset: the price per 1M tokens written (an import of those chunks cost 0.006–0.033 USD) and the latency of `v2`.
 
 ## Security
 
-See [SECURITY.md](SECURITY.md) for the threat model (what sealing protects against — a database or host compromise — and what it does not: the process that holds the key, the embeddings and rerank providers, anyone with a valid token, metadata), the exact list of sealed and plaintext columns, how tokens are stored (scopes, bundle restriction, shown once, SHA-256 at rest), and how to report a vulnerability (**GitHub Private Vulnerability Reporting; do not open public issues**).
+capsa stores plaintext, and **is as safe as the one HelixDB server that holds it.** The concepts, their chunks and vectors, the episodes, the tokens' hashes and the two logs are that server's data, in the clear: anyone who can reach the server reads everything. The encryption in play is the disk's and the backups'. [SECURITY.md](SECURITY.md) has the threat model, the exact property lists and how to report a vulnerability.
 
-In short: loopback by default, no default tokens, no TLS built in — put a reverse proxy in front if you expose it.
+### The server's protection
 
-## Retrieval quality
+Each of these is a setting of the server's or of its host's; [docker-compose.yml](docker-compose.yml) is the smallest example.
 
-75 blind questions over a real OKF bundle (899 files): 70 answerable with a gold file each, 5 unanswerable. The questions were written by a separate agent that knew nothing of the retrieval methods; the question set is not published because it references private documents. The metric is file-level recall (a hit is a gold file in the top-k) and the bytes an agent reads up to the first hit. Strict gold set, from [docs/eval/models_strict.md](docs/eval/models_strict.md):
+- **Loopback or a private network** for the server: reachable from the host capsa runs on and nowhere else. It has no authentication of its own — never expose it. capsa's own `CAPSA_HTTP_ADDR` is loopback by default.
+- **An authenticating proxy** where the server must leave the host: its bearer key is `CAPSA_HELIX_API_KEY`, with TLS between capsa and the server — the connection carries the knowledge in the clear.
+- **A data directory that persists** — `HELIX_DATA_DIR`, a volume. A server without one loses everything at its stop; `capsa doctor` warns while it sees one.
+- **An encrypted volume** for that directory — LUKS, or a provider's disk encryption. It protects the drives when they are stolen; it does nothing while the file system is mounted.
+- **Encrypted backups.** A copy of the data directory is the knowledge base itself, in the clear. `capsa export` writes a bundle as plaintext markdown — treat the directory as you treat the server's data.
+- **Telemetry off** (`HELIX_TELEMETRY_LEVEL=off`, as the compose file has it).
 
-| method | R@1 | R@3 | R@5 | R@10 | MRR@10 | all-gold@10 | avg KB to answer |
-|---|---|---|---|---|---|---|---|
-| grep-literal | 6% | 29% | 37% | 61% | 0.224 | 53% | 420.7 |
-| fts-chunk (Postgres full-text) | 36% | 56% | 69% | 81% | 0.495 | 76% | 7.0 |
-| vector (local bge-m3) | 60% | 86% | 91% | 96% | 0.727 | 90% | 3.3 |
-| **vector (qwen3-embedding-8b, the default)** | **70%** | **89%** | **93%** | **97%** | **0.804** | **96%** | **2.2** |
+[Run the hardening recipes](docs/hardening.md) to configure an authenticating TLS proxy, check a versioned and encrypted S3 bucket, and restore an encrypted backup into a fresh server — each one run as written on 2026-12-05, with what it printed.
 
-Lenient gold set (any file containing the answer), from [docs/eval/models_strict_lenient.md](docs/eval/models_strict_lenient.md): grep-literal R@5 50%, MRR 0.375; fts-chunk 77%, 0.552; local bge-m3 94%, 0.761; qwen3-embedding-8b 96%, 0.827. A multimodal candidate that also embeds images, [docs/eval/models_pplx_v2.md](docs/eval/models_pplx_v2.md): pplx-v2-ctx 67% / 87% / 90% / 97%, MRR 0.784.
+That is the whole of it: no key, nothing to rotate — and every backup is the knowledge base in the clear unless its cipher is on.
 
-What it means:
+### Security model in ten lines
 
-- Dense vectors find what grep cannot: on paraphrased questions, R@5 is 87 % for qwen3-8b against 33 % for grep and 27 % for full-text; on cross-lingual (xling) questions 90 % against 20 %. On exact identifiers they lose nothing (93 % against 47 %).
-- An agent reads about 2–3 KB to an answer instead of 400 KB.
-- No model abstains on cosine: the top-1 similarity of an unanswerable question overlaps that of an answerable one (qwen3-8b: 0.679 vs 0.676). That is why `low_confidence` is advisory and the tool tells the agent to read the chunks.
-- Full-text is a fallback (69 % R@5), not a default; a hybrid of the two scored *lower* than vectors alone (89 % R@5, MRR 0.68). An LLM reranker added +2 p.p. R@5 for 5–30 s per query, which is why the reranker stage is opt-in and off by default. The numbers behind every rejected option are in [docs/design.md](docs/design.md).
+1. **As safe as the one HelixDB server that holds it.** capsa stores plaintext and has no encryption ([where it went](#where-encryption-went)). Harden the server and encrypt the backups ([the recipe](#the-servers-protection)).
+2. The structure is in the clear — paths, types, tags, statuses, bundle titles and the link graph — as it was in 0.1.0, whatever that version sealed.
+3. The vectors are plaintext: a function of the text. Embedding inversion reconstructs part of a chunk's text (the measured rates are in [SECURITY.md](SECURITY.md); nothing has been measured on `bge-m3`, Qwen3-Embedding or Russian). Treat a stored vector as the text it came from.
+4. The capsa process works with plaintext in memory: anyone who can run code as that user reads the knowledge and reaches the server as capsa.
+5. The embeddings provider sees every chunk, every episode while it waits and every query in plaintext — the first endpoint and the fallback alike; the reranker, when on, sees the query and the best chunk of each of its candidates. `CAPSA_EMBEDDINGS_DATA_COLLECTION=deny` is a request to the providers, not a guarantee. A local endpoint keeps the text on your host.
+6. capsa calls no model — not in retrieval, not in consolidation. A consolidation never deprecates and never edits a `human-reviewed` concept: a write that cites episodes onto one is refused. A `verified` event is an admin's to write.
+7. Anyone with a valid token reads plaintext: tokens are the access control. A token is `mem_` plus 32 random base64url characters, shown once and stored as a hash; no default token exists — the first is minted with the CLI.
+8. Scopes are `read`, `write`, `skills` and `admin`, with an optional bundle restriction that holds in every search mode and on every read and write: a foreign bundle answers 404 on reads, 403 on writes. A bundle-restricted admin token sees its bundles only — the routes of the whole installation answer 403.
+9. The server speaks plain HTTP on loopback and has no TLS: expose it only behind a TLS reverse proxy. JSON bodies are capped at 4 MiB; there is no rate limiting.
+10. Nothing here reads a value capsa 0.1.0 sealed, and no setting takes a key: there is none to give ([from 0.1.0](#from-010)).
 
-The full model comparison (ten models, cost and time per full indexation, paired wins/ties/losses) is in `docs/eval/`; embedding the whole corpus costs about $0.01.
+### Where encryption went
 
-## Architecture in ten lines
+capsa 0.1.0 could seal each value with a content key; the option was removed on 2026-12-03 — [journal 020](docs/journal/020-2026-12-03-encryption-is-removed.md) has the decision and [journal 018](docs/journal/018-2026-12-03-the-plaintext-mode-is-the-main-path.md) the measurements behind it. It never hid the structure or the vectors, and it cost the word search and a key to lose. If the requirement for text closed to whoever administers the store returns, it returns as a design with its own journal.
 
-```
-cmd/capsa/          the CLI (cobra): serve, ready, doctor, token, import, export, index, stats, keygen, encrypt, decrypt
-config.go server.go package capsa: CAPSA_* settings + .env, the routes, the startup content check, the indexing worker
-okf/                public OKF v0.3 parser: bundle scan, concept parsing, links, trust tier, heading chunker
-internal/api/       admin REST handlers under /api/admin
-internal/bearer/    the one auth gate: Authorization: Bearer → token → scope (MCP and admin both)
-internal/database/  pool, embedded migrations (advisory lock, schema_migrations), doctor
-internal/embed/     Provider interface, OpenAI-compatible client, deterministic fake for tests
-internal/rerank/    optional cross-encoder stage: generic / voyage / cohere request shapes
-internal/mcp/       Streamable HTTP MCP server + tool schemas
-internal/service/   domain: import/export, put/deprecate, search + fallback + re-scoring, tokens, indexing, logs
-internal/store/     pgx repository — the only package that opens sealed values; vector and full-text search
-migrations/         embedded SQL, NNNNNN_name.up.sql / .down.sql pairs
-```
+## From 0.1.0
 
-Dependencies: pgx v5, golang-migrate v4, mark3labs/mcp-go, cobra, testify, `go.yaml.in/yaml/v3`. Stdlib `net/http`, no framework.
+**Files only.** Nothing here reads a database of 0.1.0 — or of the 0.2.x line, which was never released. A store comes over through its files: `capsa export` with the old binary — its content key in the environment, if it had one — then `capsa import` here. Episodes, tokens, the audit log and the query log have no export: they start empty, and the first token is minted again. There are no migrations on the graph: a missing index is built at every start, and an index that exists with another definition is refused, never dropped — `capsa doctor` names it.
 
-## Admin API
+## Configuration
 
-All routes are under `/api/admin` and need a bearer token with the `admin` scope (`Authorization: Bearer mem_…`). Errors are JSON `{"detail": "…"}`: 401 no header, 403 invalid/revoked token or missing scope, 404 unknown bundle or row, 400 invalid concept/path/scope/query, 409 slug taken, 422 malformed body, 413 body over 4 MiB, 503 token store unavailable.
+Settings come from the environment with the `CAPSA_` prefix and, when it exists, from a `.env` file in the working directory: **the file wins** (`ENV_FILE` names another file). Validation is at load: a wrong value is an error at start, not a silent fallback. The table is [`.env.example`](.env.example) with the reasoning; `capsa config show` prints every setting in effect, secrets masked.
 
-| Method and path | Body / query | Response |
+| Variable | Default | Meaning |
 | --- | --- | --- |
-| `GET /api/admin/bundles` | — | Bundles with concept and pending-chunk counts. |
-| `POST /api/admin/bundles` | `{"slug", "title", "description"}` | 201; creates an empty bundle. |
-| `DELETE /api/admin/bundles/{slug}` | — | `{"deleted": "slug"}` — the bundle and everything in it. |
-| `GET /api/admin/bundles/{slug}/concepts` | `?prefix=services/`, `?include_deprecated=true` | `{"concepts": [...]}` — path, type, title, description, status, version. |
-| `GET /api/admin/bundles/{slug}/concepts/{path...}` | — | One concept: whole file, neighbours, version, staleness. |
-| `GET /api/admin/bundles/{slug}/episodes` | `?limit=50` (20–200) | `{"episodes": [...]}` — the raw notes, newest first. |
-| `GET /api/admin/tokens` | — | `{"tokens": [...]}` — name, prefix, scopes, bundles, last use, revoked at. Never the hash. |
-| `POST /api/admin/tokens` | `{"name", "scopes": ["read"], "bundles": ["a","b"]}` | 201 with the plaintext — shown once. |
-| `DELETE /api/admin/tokens/{id}` | — | `{"revoked": "id"}`. |
-| `GET /api/admin/stats` | — | Bundles, per-tool query aggregates (calls, vector calls, average latency and results, last use), token count. |
-| `GET /api/admin/queries` | `?limit=100` (max 1000) | `{"queries": [...]}` — the newest searches. |
-| `GET /api/admin/audit` | `?limit=100` (max 1000) | `{"audit": [...]}` — the newest writes. |
+| `CAPSA_HELIX_URL` | none (required) | The HelixDB server capsa talks to, `http://127.0.0.1:6969` for the one the compose file runs. It holds the whole knowledge base in plaintext: when capsa and the server are not on one host, put TLS in front of it or tunnel the connection. Masked wherever capsa quotes it: an address may carry a password. |
+| `CAPSA_HELIX_API_KEY` | *(empty)* | The bearer key of an authenticating proxy in front of the server; empty for a server reached directly. |
+| `CAPSA_HTTP_ADDR` | `127.0.0.1:8116` | Where the server listens. Loopback by default: expose it deliberately, behind TLS. |
+| `CAPSA_LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error`. |
+| `CAPSA_LOG_FORMAT` | `text` | `text` for a terminal, `json` for a log pipeline. |
+| `CAPSA_EMBEDDINGS_BASE_URL` | *(empty)* | An OpenAI-compatible `/embeddings` base, any provider ([embeddings](#embeddings)). **Empty turns vector search off: the words alone answer** (`mode: fts`). |
+| `CAPSA_EMBEDDINGS_API_KEY` | *(empty)* | Bearer key for a hosted provider; empty for a local endpoint. |
+| `CAPSA_EMBEDDINGS_MODEL` | `qwen/qwen3-embedding-8b` | The default whatever the endpoint is: set it for any other provider (OpenRouter is the one that serves this name). Recorded **per chunk** with every vector: a model switch is this variable changed and `capsa index` run, and a vector of another model is never ranked. |
+| `CAPSA_EMBEDDINGS_DIM` | `1024` | The width of the model's vectors, from `64` to `4096`: what the provider is asked for and the width the vector index is built at. A vector's identity is the model, the recipe **and** the width. **A change of width on a graph that holds vectors is not supported yet**: on HelixDB v0.0.21 the old vectors must be cleared first, and no path of capsa clears them. A fresh server, or one whose vectors are the configured width, is fine. |
+| `CAPSA_EMBEDDINGS_QUERY_INSTRUCTION` | *what the named model needs* | Unset: a model of the Qwen3-Embedding family gets Qwen's instruction before every query, any other model gets none — `bge-m3` needs nothing set. An explicit value is sent as written; an explicitly empty one sends none. |
+| `CAPSA_EMBEDDINGS_DOC_PREFIX` | *(empty)* | Put before every document text (e5 wants `passage:`). |
+| `CAPSA_EMBEDDINGS_INPUT_TYPE` | `true` | Sends `input_type: query\|document` with each request; set `false` for a provider that rejects the field. |
+| `CAPSA_EMBEDDINGS_FALLBACK_URL` | *(empty)* | A second `/embeddings` base, asked once when the first fails in a way that can change (a connection error, a timeout, a rate limit, a server error; a 4xx is final). It must serve **the same model** — it is sent the first one's model name, dimensions and prefixes — under its own key. It sees every text the first one does, in plaintext. |
+| `CAPSA_EMBEDDINGS_FALLBACK_API_KEY` | *(empty)* | The fallback endpoint's key; empty for a local one. |
+| `CAPSA_EMBEDDINGS_TIMEOUT_SECONDS` | `30` | How long one embeddings request gets, in seconds; at least 1, both endpoints. A request that runs out of it is split in halves down to one text — a local model on a CPU answers a few chunks where it cannot answer a batch of 64. |
+| `CAPSA_EMBEDDINGS_DATA_COLLECTION` | *(empty)* | `deny` sends `provider.data_collection: deny` with every embeddings call — OpenRouter only, which then routes the text only to providers that do not collect user data. **A request to the providers, not a guarantee.** Empty for any other endpoint; with a fallback endpoint set, the second must accept the field too. |
+| `CAPSA_EMBEDDINGS_RECIPE` | `v2` | What text a chunk is embedded as. `v2`: the concept's title before the chunk's text. `v1`: the section's breadcrumb and the chunk's text. A vector's identity is the model **and** the recipe — switching it makes every vector again at the next index pass, and the old ones are not ranked meanwhile; an installation stored under `v1` runs `capsa index` once after the upgrade. Measured on the graph, `v2` finds 88.6 % R@5 against 80.0 % ([docs/eval/presets.md](docs/eval/presets.md)). |
+| `CAPSA_FTS_NORM` | `0` | The word search's opt-in normalisation. `1`: a chunk's heading and text are stored normalised — lower case, `ё` → `е`, a Russian word reduced to its stem, an identifier as it is — under a BM25 index of its own, and `mode: fts` reads it, the query made the same way. A chunk stored before it was turned on gets its normalised text from `capsa index`. `0`: the engine's own index over the text. |
+| `CAPSA_INDEX_INTERVAL_SECONDS` | `120` | How often the worker embeds the chunks and the episodes left pending and returns `in_progress` tasks whose lease ran out to `open`. |
+| `CAPSA_TASK_LEASE_SECONDS` | `900` | How long a claim holds a task; must be greater than 0. The server's clock decides when a lease has run out. |
+| `CAPSA_INSTRUCTIONS_FILE` | *(empty)* | A file whose text replaces the MCP server's built-in instructions. Empty: the built-in text. At most 16 KiB. |
+| `CAPSA_MCP_MAX_RESULT_BYTES` | `32768` | No MCP answer is larger than this as JSON; a longer one is cut and says so. At least 1024. |
+| `CAPSA_TOOLS` | *(empty: all five)* | The MCP tool groups exposed, comma-separated: `memory`, `consolidate`, `tasks`, `skills`, `lint`. `memory` is always on; an unknown name is refused at start. |
+| `CAPSA_RERANK_BASE_URL` | *(empty)* | Optional reranker endpoint, any provider with an HTTP `/rerank` route. Empty: no reranking ([reranking](#reranking-optional)). |
+| `CAPSA_RERANK_API_KEY` | *(empty)* | Key for a hosted reranker; empty for a local one. |
+| `CAPSA_RERANK_MODEL` | *(empty)* | The reranker's model name, as the provider spells it. |
+| `CAPSA_RERANK_API` | *inferred from the host* | Request shape: `generic`, `voyage` or `cohere`. Inferred: OpenRouter, Jina, vLLM and TEI become `generic`; `api.voyageai.com` `voyage`; `api.cohere.com` `cohere`. |
+| `CAPSA_RERANK_CANDIDATES` | `20` | How many concepts the reranker sees: the best chunk of each. |
+| `CAPSA_RERANK_MIN_SCORE` | `0` (off) | Drop reranked candidates below this relevance; `0` keeps everything the provider scored. |
 
-The first token cannot come from the API — a fresh database has none — so mint it with the CLI: `capsa token create --name admin --scopes admin`. A token's bundle restriction applies on the admin API to the concepts and episodes of a bundle, not to the bundle listing, stats or the logs.
+Three more variables, not server settings: `ENV_FILE` (another env file than `.env`), `READINESS_ADDR` (what `capsa ready` probes) and `CAPSA_TOKEN` (the token `capsa mcp` acts as). No `CAPSA_*` variable takes a key: there is none to give. The tests find their server through `HELIX_URL` and `HELIX_BIN` instead ([development](#development)).
+
+### Embeddings
+
+Any OpenAI-compatible `/embeddings` endpoint works; the model must produce vectors of the configured width (`CAPSA_EMBEDDINGS_DIM`, 1024 by default).
+
+| Provider | `CAPSA_EMBEDDINGS_BASE_URL` | `CAPSA_EMBEDDINGS_MODEL` | Key |
+| --- | --- | --- | --- |
+| OpenRouter | `https://openrouter.ai/api/v1` | `qwen/qwen3-embedding-8b` (the default) | yes |
+| Ollama, native or Docker | `http://127.0.0.1:11434/v1` (`http://host.docker.internal:11434/v1` for capsa under Docker Compose) | `bge-m3` or `qwen3-embedding:0.6b` | no |
+| Text Embeddings Inference | `http://127.0.0.1:8080/v1` | whatever TEI serves | no |
+| OpenAI | `https://api.openai.com/v1` | `text-embedding-3-small` or `-large` | yes |
+
+A local endpoint keeps every chunk text, every waiting episode and every query on your host; a hosted one sees them — both endpoints, when a fallback is configured.
+
+### Reranking (optional)
+
+With `CAPSA_RERANK_BASE_URL` set, `memory_search` sends the best chunk of each of its first `CAPSA_RERANK_CANDIDATES` concepts to a cross-encoder, which scores each against the query, and returns them in its order — over the vectors (`mode: vector+rerank`) or over the word search (`mode: fts+rerank`): the reranker re-orders whichever mode answered. `CAPSA_RERANK_MIN_SCORE` drops the candidates scored below it. A failing reranker never fails the search: the answer keeps its own mode's order, and `fallback_reason` names the failure. **Ollama has no rerank endpoint**: a local reranker is TEI or vLLM. On the benchmark it takes the vectors from 80 % to 90 % R@5 ([quality and cost](#quality-and-cost)); it is a second provider that sees the query and the candidate texts in plaintext.
+
+## CLI reference
+
+Cobra: flags take two dashes, with a one-letter shorthand where listed. Every command reads the `CAPSA_*` settings. Output is indented JSON on stdout; diagnostics go to stderr. Exit codes: `0` success, `1` failure, `2` usage error. Every command that opens the store ensures the graph's indexes first — a missing one is built — so `import` works before the server has ever started.
+
+| Command | Flags | What it does |
+| --- | --- | --- |
+| `capsa` | none | Prints help. |
+| `capsa serve` | none | The server: the graph's indexes ensured, then `/mcp`, `/api/admin`, `/admin/`, `/healthz`, `/readyz`, and the worker — at start and every `CAPSA_INDEX_INTERVAL_SECONDS`: the lease janitor always, the pending chunks and the waiting episodes when there is an embeddings provider. |
+| `capsa ready` | none | Probes `/readyz` of a running server; the container healthcheck. Loopback only (`READINESS_ADDR` overrides). |
+| `capsa doctor` | `--fix` (accepted; adds nothing — a missing index is built with or without it) | The HelixDB server as every process of capsa will use it: reached and ready, its mode, its storage, the graph's indexes and what its own diagnostics report. A `warn` status leaves `ready` true and names what to run — a server that keeps every write in memory only, a query without its index. A server that does not answer, or an index with another definition (refused, never dropped), makes `ready` false and exits 1. |
+| `capsa token create` | `--name`/`-n`, `--scopes`/`-s` (default `read`), `--bundles`/`-b` (slugs; empty = all), `--client`/`-c`, `--transport`/`-t` (`http`, the default; `stdio`), `--url`/`-u` | Creates a token; the secret is shown once. With `--client` the answer also carries the client's entry for this token ([connect an MCP client](#connect-an-mcp-client)); a stdio entry needs an env file in use (`ENV_FILE`). |
+| `capsa token revoke` | `--name`/`-n` | Revokes the token with that name. |
+| `capsa import` | `--dir`/`-d` and `--slug`/`-s` (required), `--index`/`-i` (default true: embed the chunks left pending), `--prune`/`-p` (remove the concepts the directory no longer holds; with `--skills`, the skills it no longer holds), `--wrap`/`-w` (plain markdown becomes concepts with synthesized frontmatter), `--skills`/`-k` (a directory of Agent Skills) | Stores a bundle directory, or a directory of skills. Unchanged concepts are left alone, and **a claimed task is left alone** (`claimed_left` in the document, exit 0). One JSON document: the counts and the linter's, which never block the import; a chunk the model cannot take stays pending and is counted `failed`. |
+| `capsa export` | `--slug`/`-s` and `--dir`/`-d` (required), `--skills`/`-k` (the skills as `<name>/SKILL.md` folders, byte for byte), `--yes`/`-y` | Writes a bundle back as the files it imported, plus a generated `index.md`. A non-empty directory is refused — exit 1, nothing written — unless `--yes`. The files are plaintext. |
+| `capsa lint` | `--dir`/`-d` or `--slug`/`-s` (one of them), `--format`/`-f` (`text`, the default; `json`; `sarif`), `--rules`/`-r`, `--strict`, `--fix`, `--yes`/`-y` | Checks an OKF bundle — a directory, no server needed, or a stored bundle — against OKF v0.3 and the Task and Skill model: 46 rules, an error being non-conformance only. `--fix` without `--yes` is a dry run that exits 1 when something would change; with `--yes` it writes. [docs/lint.md](docs/lint.md). |
+| `capsa index` | none | Embeds every pending chunk — one a write left, or one whose vector another model made. Prints `{"embedded": M, "failed": K}` and exits 1 while any chunk is still refused, or without an embeddings endpoint. |
+| `capsa stats` | none | Bundles with their indexing state (`pending_chunks`, `stale_embeddings`), query-log aggregates per tool, token count, and `resends` — this process's write sender: `writes` (the requests it took), `resends` (the sends that followed a transaction conflict with another writer, mostly on the one audit counter) and `exhausted` (the writes that came back as an error after their last send); a counter of the process, zeroed at a start. |
+| `capsa mcp` | none; the token from `CAPSA_TOKEN` | The MCP server over stdio: the same tools as `/mcp`, every call made as that token. Exit 2 without it, exit 1 for a token that is not active. Only the protocol reaches stdout. |
+| `capsa config show` | `--json`/`-j` | Every `CAPSA_*` setting with the value in effect — a table or one JSON document — secrets masked. No server. |
+| `capsa config export` | `--out`/`-o`, `--format`/`-f` (`env`, the default; `json`), `--redact`/`-r`, `--force` | The **shared** settings as one `0600` env file for another machine: the server's address and key, the embeddings block, the reranker block, `CAPSA_TOOLS` and the policy settings; the machine's own (`CAPSA_HTTP_ADDR`, the log settings) are left out and named in the header. The file holds secrets in clear, so without `--redact` `--out` is required. |
+| `capsa config check` | none | On the other machine, with `ENV_FILE` naming the export: the server reached and ready, its indexes built, the embedding model this machine would use. Exits 1 when the server could not be reached. |
+| `capsa eval` | `run`, `score`, `compare` | Measures retrieval through the product and sets one run against another with a gate ([measure](#measure)). |
+| `capsa version` | none | Prints the version. |
+
+## Measure
+
+`capsa eval` measures retrieval through the product — the call `memory_search` makes, in process — and scores it by the definitions of [docs/eval/recompute_agentops.py](docs/eval/recompute_agentops.py): file-level R@1/3/5/10, MRR@10 and R@5 by category. The method, the JSON and the gate: [docs/eval/capsa-eval.md](docs/eval/capsa-eval.md). A question set is a JSON list of `{id, question, category, gold}` that references private documents: it is passed by path and never written to the tree.
+
+- `capsa eval run --corpus DIR --questions SET.json [--slug NAME] [--mode vector\|fts] [--limit N] [--rerank MODEL\|none] [--no-import] [-o DIR]` imports the corpus (under the slug, `eval-<the directory's name>` when none is named; `--wrap`/`-w` as for an import), asks every question (`--limit` hits each, 50 by default) and writes `<UTC time>-<mode>.json` and `last.json` under `--out` — aggregates and ids only; the answers only with `--raw FILE`, mode `0600`.
+- `capsa eval score --questions SET.json HITS.json [-o FILE.json]` scores a kept answer in the runner's shape into the same document.
+- `capsa eval compare BEFORE.json [AFTER.json] [--json] [--max-drop-r5 N]` sets one scored document against another and exits 1 when R@5 or MRR@10 dropped by more than N questions (1 by default; 0 for a gate on one import). `AFTER` defaults to `last.json` beside `BEFORE`.
+
+`score` and `compare` read files alone: no server, no configuration.
+
+## Admin page and admin API
+
+The admin page at `/admin/` is a React application served by the binary. Its sources are in `internal/adminui/ui/`; `npm run build` there writes the bundle into `internal/adminui/static/`, which is committed and embedded, and the hash of the sources beside it — a test fails on a bundle that does not match its sources, so `go build` and CI need no Node and only a change to the page does. The Content-Security-Policy is what it was: no inline script, no inline style, nothing loaded from another origin. The first screen is the login (a user and a password, a session in an HttpOnly cookie: `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/me`; a user is made with `capsa user add`), and a 401 on any route returns to it. The navigation is by task — Search, Browse, Board, Queue, State, Logs, Tokens — a route each under `/admin/`, which the server answers with the page, so a link to a screen survives a reload.
+
+The screens arrive one section at a time. Until each section of the old page has a screen, that page is served unchanged at `/admin/legacy/` and linked from the shell. It opens with a status strip (health, version, the content stored in the clear, vector search or not, the episodes waiting, stale vectors), and works by task: browse bundles and read or edit concepts, preview a search exactly as an agent gets it, see the episode queue and mark junk handled — the console's queue screen (`/admin/queue`) shows it as the agent's inbox, with each group's candidates, and consolidates nothing itself — mint and revoke tokens (the form offers the four scopes), read the query log and the audit log. It keeps the admin token in the browser tab's session storage and sends it only as a bearer header. A bundle-restricted admin token gets the sections it may use: Browse and Search.
+
+All routes are under `/api/admin` and need a bearer token with the `admin` scope; a write is audited as `admin:<token name>`.
+
+| Resource | Routes |
+| --- | --- |
+| bundles | `GET` and `POST /bundles` — the listing answers a bundle's `concepts`, `chunks`, `indexed` (with a vector of the configured identity) and `pending_chunks` in one request; `DELETE /bundles/{slug}` |
+| concepts | `GET /bundles/{slug}/concepts` (`?prefix=`, `?include_deprecated=`), `GET` and `PUT /bundles/{slug}/concepts/{path...}` — the whole file as `memory_store` would; 409 at another version. `GET /bundles/{slug}/versions/{path...}` (`?limit=`, `?before=`) lists a concept's versions newest first — `version`, `actor`, `created_at`, `size`, `content_hash`, never the content; `GET …/version/{n}/{path...}` answers one as it was written; `GET …/chunks/{path...}` (`?limit=`, `?after=`) a chunk's `ord`, `heading`, `size`, `hash`, `embedding_model` and `pending` — never its text; `GET …/lease/{path...}` the lease on a task as data (`holder`, `claimed_at`, `expires_at`, `live`; never the token's id) |
+| episodes | `GET /bundles/{slug}/episodes` (`?limit=`) — the log; `GET /bundles/{slug}/episodes/inbox` (`?after=`, `?limit=`) — the consolidation queue as the agent's `memory_inbox` sees it: the waiting episodes in groups, a group's suggestion (a heuristic) and its candidate concepts best first, or in the order they came without an embeddings endpoint; `GET /bundles/{slug}/episodes/{id}` — one waiting episode, 4 KiB at a time; `POST /bundles/{slug}/episodes/consolidate` |
+| tasks | `GET` and `POST /bundles/{slug}/tasks`, `POST /bundles/{slug}/tasks/claim`, `…/claim-next`, `…/renew`, `…/complete`, `…/fail`, `…/release` |
+| skills | `GET /bundles/{slug}/skills`, `GET` and `PUT /bundles/{slug}/skills/{name...}`, `POST /bundles/{slug}/skills/deprecate` |
+| lint | `GET /bundles/{slug}/lint`, `POST /bundles/{slug}/lint/fix` |
+| search | `GET /search` (`?q=`, `?bundle=`, `?limit=`, `?mode=vector\|word` — empty is the server's choice —, `?rerank=on\|off`) — the `memory_search` answer with `latency_ms`, a hit's `source`, `ord` and `embedding_model`, and `agent_answer` with `agent_bytes`: the same answer as `memory_search` shapes it, before the tool's byte budget; logged like any search |
+| the installation | `GET /status` — with the indexing: `chunks_indexed` of `chunks_total`, a row a bundle, and the process's memory; `GET /stats` — with `resends`, the writes sent again after a transaction conflict; `GET /queries`, `GET /audit` |
+| tokens | `GET` and `POST /tokens`, `DELETE /tokens/{id}` — the plaintext shown once, never the hash |
+
+Errors are JSON `{"detail": "…"}`: 401 no header; 403 an invalid or revoked token, a missing scope, or a bundle-restricted token on a route of the whole installation; 404 an unknown bundle or concept (a bundle outside a restricted token's list reads the same way); 400 an invalid concept, path, scope or query; 409 a taken slug, a claimed task or a version conflict; 413 a body over 4 MiB; 422 a malformed body. The first token cannot come from the API: mint it with `capsa token create --name admin --scopes admin`.
 
 ## Development
 
 ```bash
-go build ./...
-go vet ./...
-golangci-lint run ./...          # .golangci.yml; new code must be clean (new-from-rev: origin/main)
+go build ./... && go vet ./...
+golangci-lint fmt --diff ./...     # gofmt + goimports: exits 1 on a file it would rewrite
+golangci-lint run ./...            # .golangci.yml; the CI gate (new code is linted against origin/main)
+scripts/thirdparty.sh              # the licences of what the binary bundles; non-zero on a problem
 
-# the tests need a PostgreSQL with pgvector; without DB_PORT they skip
-docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres pgvector/pgvector:pg16
-DB_PORT=5432 DB_USER=postgres DB_PASSWORD=postgres go test -race ./...
+# four kinds of tests (AGENTS.md §5, rule 8). Unit: nothing to start. With the test server: the pinned image is
+# copied out once (Docker), or HELIX_BIN names a binary or HELIX_URL a server that keeps its graph in memory;
+# without any of the three they skip, and say so — a skip is not a pass
+go test -race -shuffle=on -count=1 ./...
+go test -race ./okf/ ./internal/embed/ ./internal/rerank/ ./internal/httpx/ ./internal/adminui/   # the unit packages alone
+HELIX_URL=http://127.0.0.1:6969 go test -race -count=1 ./internal/helixdb/ -run '^TestLive'      # the live tests: a throwaway server that is already running
+make cover                         # the same with a profile: the coverage of every package and the total
+make smoke                         # end-to-end: build, doctor, serve, import, MCP search, export
 ```
 
-Every database test gets a fresh scratch database and drops it. `testdata/smoke/` is a tiny OKF bundle for the end-to-end smoke test. [CONTRIBUTING.md](CONTRIBUTING.md) has the conventions (testify, table-driven, `-race`, Conventional Commits); [AGENTS.md](AGENTS.md) is the same for coding agents; [docs/design.md](docs/design.md) is the design and the decisions.
+The fourth kind runs over private material and skips without it, on purpose. Before a change is reported: `golangci-lint fmt`, `golangci-lint run` (0 issues), `go vet`, the suite with a server configured and the skips counted, `go build` — the gates of AGENTS.md §7, which CI runs too. [CONTRIBUTING.md](CONTRIBUTING.md) has the conventions; [AGENTS.md](AGENTS.md) says the same for coding agents; [docs/design.md](docs/design.md) has the architecture — one process over one server, `internal/store` the only package that reads or writes content — and every decision; [docs/journal/](docs/journal) records why things changed. [docs/releases.md](docs/releases.md) is how a release is cut.
 
 ## Roadmap
 
-Planned, not done — built when the query log shows agents use the memory:
+**Done, on `main`** — by pillar:
 
-- **Section-level `memory_edit` with a version check** — edit one section of a concept; refuse a stale version.
-- **Files and assets** — blobs, upload, text extraction.
-- **Tasks with a lease-based claim** — two agents race, exactly one wins.
-- **Editable skills** — a bundle of skills an agent reads and improves.
-- **stdio transport** — a local MCP server that talks to the service.
-- **Admin UI** over the admin API.
-- **Consolidation** of the episode log into concepts.
+- **Quality:** vectors with the model recorded per chunk; search by words as BM25 on the engine's own index; the opt-in cross-encoder reranker; the opt-in recipe v2 and Russian normalisation; `capsa eval run | score | compare`, the measurement through the product.
+- **Effort:** one binary over one server; `docker compose up`; `capsa mcp` over stdio and `token create --client` for five clients; `capsa config show | export | check`; the MCP server on the official SDK as revision 2026-07-28, with twenty tools in five groups; the admin console.
+- **Cost:** no generation model per query — one embeddings call, local or hosted; a same-model fallback; the query-vector cache; `CAPSA_TOOLS` to keep the catalog small.
+
+**Next** — none of it dated:
+
+1. Files and assets: content-addressed blobs, text extraction, upload — a skill's binary files wait for it.
+2. Consolidation's second slice: restoring an old version and reopening an episode — no tool does either today; and the built-in worker behind an opt-in setting, a second caller of the same service methods, whose paragraph goes into [docs/design.md](docs/design.md) and SECURITY.md before any of its code.
+3. Skills over MCP (`io.modelcontextprotocol/skills`) and installing a skill into a folder; the admin console as a React application with a Kanban board ([journal 027](docs/journal/027-2026-12-04-the-admin-console-is-react-behind-a-login-with-a-kanban.md)).
+4. The presets measured on the graph: which model, width and reranker earn their price.
+
+**Decided, not built:** encryption — removed, and not coming back as a setting ([where it went](#where-encryption-went)); push — the official Go SDK cannot send a server notification yet, so the feed and the automation carry it, and no private protocol is built ([docs/mcp.md](docs/mcp.md) §6a).
 
 ## License
 
-[Apache-2.0](LICENSE)
+[Apache-2.0](LICENSE). Every release carries `THIRD-PARTY.md` with the licences and notices of the modules it bundles ([`scripts/thirdparty.sh`](scripts/thirdparty.sh), [docs/licenses/](docs/licenses/README.md)); the landing page's fonts are under the SIL Open Font License 1.1.

@@ -999,11 +999,12 @@ These forges have one auth source each, a token you create, so setting theirs to
 [durable runs](docs/durable-runs.md), [questions](docs/questions.md), [approval gates](docs/approval-gates.md), [answer rules](docs/answer-rules.md),
 [Zero touch](docs/zero-touch.md), [watch](docs/watch.md), [watch decisions](docs/watch-decisions.md), [dispatchers](docs/dispatchers.md),
 [reasons](docs/reasons.md), [job limits](docs/job-limits.md), [artifacts](docs/artifacts.md), [lifecycle feed](docs/lifecycle-feed.md),
-[residents](docs/residents.md), [fleet chat](docs/fleet-chat.md).
+[residents](docs/residents.md), [fleet chat](docs/fleet-chat.md), [starters](docs/starters.md).
 
 **Triggers and flows:** [triggers](docs/triggers.md), [workflows](docs/workflows.md), [wait for](docs/wait-for.md),
 [pause windows](docs/pause-windows.md), [replicas](docs/replicas.md), [canary](docs/canary.md),
-[excluded tools and extensions](docs/exclude-tools.md), [MCP](docs/mcp.md), [global pi overlay](docs/global-pi-overlay.md).
+[excluded tools and extensions](docs/exclude-tools.md), [MCP](docs/mcp.md), [global pi overlay](docs/global-pi-overlay.md),
+[merge grants](docs/merge-grant.md).
 
 **Money and machines:** [costs](docs/costs.md), [insights](docs/insights.md), [graph](docs/graph.md),
 [scoped limits](docs/scoped-limits.md), [projects](docs/projects.md), [allocation](docs/allocation.md),

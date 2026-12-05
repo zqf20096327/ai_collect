@@ -45,14 +45,14 @@ The import name is **`cds`** (the distribution is `scientific-computing-system`)
 | **PyPI** (the library) | `pip install scientific-computing-system` | The actual Python package. Zero runtime dependencies. This is what you want. |
 | **npm** (a launcher shim) | `npm i -g scientific-computing-system` | Installs the `scs` command, a thin Node wrapper that runs `python -m cds`. It ships no Python and needs the Python distribution installed so that `python -m cds` resolves. |
 
-At the time of writing (2026-12-04), both registries' latest version is 2.2.28,
+At the time of writing (2026-12-05), both registries' latest version is 2.2.30,
 but their 2.2.x histories differ and the two channels are **not** equally
 verifiable:
 
 - **PyPI** — carries a **PEP 740 provenance attestation** (Sigstore-signed,
   binding the file digest to the publishing workflow). Verified on 2.2.3,
   2.2.4, 2.2.5, 2.2.6, 2.2.8, 2.2.11, 2.2.12, 2.2.13, 2.2.14, 2.2.15 and
-  2.2.17 through 2.2.28. The 2.2.7 wheel and sdist return 404 from the
+  2.2.17 through 2.2.30. The 2.2.7 wheel and sdist return 404 from the
   per-file provenance endpoint, so "every release since attestations were
   enabled" would be false; 2.2.16 was never published.
 - **npm** — carries a **Sigstore attestation as of 2.2.3**, minted by npm's
@@ -60,7 +60,7 @@ verifiable:
   and a SLSA provenance v1 bundle for that tarball). 1.0.0 through 2.2.2
   predate the publisher registration and have none, so pin 2.2.3 or newer. npm
   has no 2.2.7, 2.2.8, 2.2.11 or 2.2.16 at all: its 2.2.x line is 2.2.0
-  through 2.2.6, 2.2.12 through 2.2.15, and 2.2.17 through 2.2.28, so the
+  through 2.2.6, 2.2.12 through 2.2.15, and 2.2.17 through 2.2.30, so the
   latest versions match while the histories do not. npm also exposes
   `dist.integrity` (sha512), which is a content pin, not proof of origin, and
   `dist.signatures`, which is npm's registry transport signature, not build
@@ -180,7 +180,7 @@ The package installs a `cds` command with 13 subcommands:
 
 ```console
 $ cds --version
-System version 2.2.28
+System version 2.2.30
 $ cds constants        # physical constants table
 ```
 
@@ -231,6 +231,38 @@ and the scientific backends on top.
 
 Issues and PRs welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Releasing
+
+Releases are automated; there is no manual upload step. A release starts when a
+version bump lands on `main` and CI passes.
+
+- **PyPI — `release.yml` (`Release`)** is the single publish authority for PyPI
+  and GitHub release metadata. It is triggered by `workflow_run` when the `CI`
+  workflow completes, and proceeds only for a successful push run on `main` of
+  this repository. It binds to that exact CI-tested commit, re-runs the
+  version-discipline and lockstep guards, builds the sdist and wheel with a
+  hash-locked toolchain, validates and smoke-tests the artifacts, attests build
+  provenance, publishes with `pypa/gh-action-pypi-publish` (Trusted Publishing,
+  `id-token: write`), creates the immutable `v<version>` tag, and creates a
+  metadata-only GitHub Release. Its `workflow_dispatch` is a tag-only recovery
+  path: it never publishes — it tags a version that is already on PyPI and
+  creates the GitHub Release the post-publish step may have missed, and fails
+  closed for an unpublished version.
+- **npm — `npm-publish.yml` (`npm Publish`)** is the sole npm publish authority.
+  It runs when `Release` completes and proceeds only if that run's PyPI publish
+  job succeeded, and every path requires the exact version to already exist on
+  PyPI. The default is OIDC trusted publishing with `--provenance`;
+  `use_token_fallback=true` is a break-glass token mode that publishes without
+  provenance.
+- **`sign-release.yml`** attaches a source archive plus a keyless cosign
+  `.sigstore` bundle to the GitHub Release the publish workflow already created.
+- **`pypi-release-policy.yml`** enforces the distribution-free GitHub Release
+  policy: it removes forbidden wheel/sdist assets from a matching release and
+  verifies the public PyPI state, reading only the public PyPI JSON API.
+- **`changelog.yml`** is manual-only: it regenerates `CHANGELOG.md` with
+  git-cliff for a given tag and opens or updates a single PR on the fixed
+  branch `chore/changelog-regen` for review.
 
 ## Related projects
 

@@ -16,7 +16,7 @@ The LLM‑Router project is split across five dedicated repositories:
 |-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **[llm-router](https://github.com/radlab-dev-group/llm-router)** (this repo)        | Core gateway — unified REST proxy, Python SDK, and configuration management                                                                                                                                            |
 | **[llm-router-api](https://github.com/radlab-dev-group/llm-router)** (subdirectory) | REST proxy that routes requests to any supported LLM backend (OpenAI‑compatible, Ollama, vLLM, LM Studio, Anthropic, Google Vertex AI, AWS Bedrock, Azure OpenAI), with built‑in load‑balancing, health checks, streaming responses and optional Prometheus metrics |
-| **[llm-router-lib](https://github.com/radlab-dev-group/llm-router)** (subdirectory) | Python SDK that wraps the API with typed request/response models, automatic retries, token handling, a rich exception hierarchy, and sync (`LLMRouterClient`) + async (`AsyncLLMRouterClient`, streaming) clients |
+| **[llm-router-lib](https://github.com/radlab-dev-group/llm-router)** (subdirectory) | Python SDK that wraps the API with typed request/response models, automatic retries (connection-level for all methods, error-status for idempotent ones), token handling, a rich exception hierarchy, and sync (`LLMRouterClient`) + async (`AsyncLLMRouterClient`, streaming) clients |
 | **[llm-router-web](https://github.com/radlab-dev-group/llm-router-web)**            | Ready‑to‑use Flask UIs — a Config Manager for model/user settings and an Anonymizer UI that masks sensitive data                                                                                                       |
 | **[llm-router-plugins](https://github.com/radlab-dev-group/llm-router-plugins)**    | Pluggable anonymizers (maskers), guardrails, semantic routing and RAG plugins                                                                                                                                          |
 | **[llm-router-services](https://github.com/radlab-dev-group/llm-router-services)**  | HTTP services that power the plugin ecosystem (NASK‑PIB/Sojka guardrails, PII masker)                                                                                                                                  |
@@ -41,7 +41,7 @@ The LLM‑Router project is split across five dedicated repositories:
 | **Extensible conversation formats** | Basic chat, conversation with system prompt, and extended conversation with richer options (temperature, top‑k, custom system prompt).                                                                                                      |
 | **Multi‑provider model support**    | Each model can be backed by multiple providers (VLLM, Ollama, OpenAI, Anthropic, Google Vertex AI, AWS Bedrock, Azure OpenAI) defined in `models-config.json`.                                                                                                      |
 | **Model‑level fallback**            | A model can declare `fallback_model`: when none of its own providers can serve a request, the router reroutes it — before load balancing — to the fallback model, whose providers are balanced by the same strategy ([Models configuration](llm_router_api/docs/MODELS_CONFIG.md)). |
-| **Provider failover**               | Any 4xx/5xx answer (or an unreachable provider) re-issues the request on the next provider of the same model — streaming included; only after every provider of the model was tried does `fallback_model` take over. |
+| **Provider failover**               | Any 4xx/5xx answer (or an unreachable provider) re-issues the request on the next provider of the same model — streaming included; only after every provider of the model was tried does `fallback_model` take over. Bounded by an attempt count **and** a wall‑clock budget (`LLM_ROUTER_REQUEST_DEADLINE`), so a chain of hanging providers can't hold a request open indefinitely. |
 | **Load‑balanced default strategy**  | `LoadBalancedStrategy` picks the least‑used provider; the usage counters live in Redis so every gunicorn worker and every replica shares them, degrading to in‑process counters when Redis is unavailable (`llm_router_api/core/lb/lb_counters.py`).                                                                                                                                         |
 | **Dynamic model handling**          | `ModelHandler` loads model definitions at runtime and resolves the appropriate provider per request.                                                                                                                                        |
 | **Pluggable endpoint architecture** | Automatic discovery and registration of all concrete `EndpointI` implementations via `EndpointAutoLoader`.                                                                                                                                  |
@@ -376,7 +376,7 @@ endpoints, or request validation.
 
 ## 📦 Docker
 
-Run the container with the default configuration:
+Run the container with the default configuration (logging stays at `INFO`; add `-e LLM_ROUTER_IN_DEBUG=1` for DEBUG-level logs):
 
 ```bash
 docker run -p 5555:8080 quay.io/radlab/llm-router:rc1
@@ -391,8 +391,6 @@ PWD=$(pwd)
 
 docker run \
   -p 5555:8080 \
-  -e LLM_ROUTER_TIMEOUT=500 \
-  -e LLM_ROUTER_IN_DEBUG=1 \
   -e LLM_ROUTER_VERBOSE=0 \
   -e LLM_ROUTER_MINIMUM=1 \
   -e LLM_ROUTER_EP_PREFIX="/api" \
@@ -412,9 +410,54 @@ docker run \
   quay.io/radlab/llm-router:rc1
 ```
 
+### Building the image yourself
+
+```bash
+docker build -f docker/Dockerfile -t llm-router:local .
+```
+
+The build installs the `api` extra under `requirements.lock` — the fully
+resolved version set for the image's Python 3.14, compiled with
+`bash scripts/generate-lock.sh` — so images built from the same commit are
+reproducible while the published package keeps loose
+[`requirements.txt`](requirements.txt) for its consumers
+([Installation guide](llm_router_api/docs/INSTALLATION.md)).
+
 ### Kubernetes (Helm)
 
-Helm charts for Kubernetes deployment are available in the `helm_charts/` directory.
+Deploy with the chart in `helm_charts/llm-router/` (Helm 3.x, Kubernetes
+1.19+; the full reference is [`helm_charts/README.md`](helm_charts/README.md)):
+
+```bash
+# Fetch the Redis sub-chart dependency (once per checkout; the tgz is not committed)
+helm dependency update helm_charts/llm-router
+
+# Render first and eyeball the manifest, then install
+helm template llm-router helm_charts/llm-router | less
+helm upgrade --install llm-router helm_charts/llm-router \
+  --namespace llm-router --create-namespace
+```
+
+Defaults: image `quay.io/radlab/llm-router` tagged with the chart's
+`appVersion` (override with `image.tag`), one replica behind a `ClusterIP`
+Service on port 8080, running as the image's non-root user with CPU/memory
+requests, readiness and liveness probes on `/`, plus a Redis instance from
+the bundled sub-chart (`--set redis.enabled=false` for an external one, then
+point `LLM_ROUTER_REDIS_HOST`/`LLM_ROUTER_REDIS_PORT`/`LLM_ROUTER_REDIS_PASSWORD`
+at it via `config:`).
+
+Runtime environment variables go in the `config:` map — every entry becomes
+one env var, e.g. `--set config.LLM_ROUTER_LOG_LEVEL=DEBUG`. The model
+routing table is `helm_charts/llm-router/files/models-config.json`, shipped
+as a ConfigMap and mounted over the image's copy, so providers can be
+changed without rebuilding the image. Ingress is off by default:
+
+```bash
+helm upgrade --install llm-router helm_charts/llm-router \
+  --namespace llm-router \
+  --set ingress.enabled=true \
+  --set 'ingress.hosts[0].host=llm-router.example.com'
+```
 
 ---
 
@@ -571,7 +614,8 @@ The `resources/llm-router-speakleash/` directory contains ready‑made configs f
 | `resources/configs/models-config.json`             | JSON map of provider → model → default options (e.g., `keep_alive`, `options.num_ctx`).               |
 | `LLM_ROUTER_PROMPTS_DIR`                           | Directory containing prompt templates (`*.prompt`). Sub‑folders are language‑specific (`en/`, `pl/`). |
 | `LLM_ROUTER_DEFAULT_EP_LANGUAGE`                   | Language code used when a prompt does not explicitly specify one.                                     |
-| `LLM_ROUTER_TIMEOUT`                               | Upper bound for any request to an upstream LLM (seconds).                                             |
+| `LLM_ROUTER_TIMEOUT`                               | Gunicorn worker timeout (seconds); `0` (default) disables the worker kill. Streaming-safe because a request is bounded by `LLM_ROUTER_REQUEST_DEADLINE` + `LLM_ROUTER_EXTERNAL_TIMEOUT` and workers recycle via `LLM_ROUTER_SERVER_MAX_REQUESTS`. If enabled, set it above that sum so long generations are never truncated. |
+| `LLM_ROUTER_REQUEST_DEADLINE`                      | Wall‑clock budget for a whole request **including every provider failover** (default: 2 × `LLM_ROUTER_EXTERNAL_TIMEOUT`). Once passed, the router reports the last provider error instead of trying yet another provider; `0` disables it. |
 | `LLM_ROUTER_LOG_FILENAME` / `LLM_ROUTER_LOG_LEVEL` | Logging destinations and verbosity.                                                                   |
 | `LLM_ROUTER_IN_DEBUG`                              | When set, enables DEBUG‑level logs and more verbose error payloads.                                   |
 | `LLM_ROUTER_VERBOSE`                               | When set, endpoints log raw, **unmasked** request params (PII); startup warns, then pauses 3 s.       |
@@ -580,8 +624,13 @@ The `resources/llm-router-speakleash/` directory contains ready‑made configs f
 
 ## 🔧 Development
 
-- **Python** 3.10+ (project is tested on 3.10.6)
+- **Python** 3.10 – 3.14. CI runs the `api`, `lib` and `cli` suites across all five interpreters; 3.14 gates the
+  branch, the older ones report until each has been seen green.
 - All dependencies are listed in `requirements.txt`. Install them inside the virtualenv.
+- **CI/CD** — what runs on a pull request and on a release tag, the ratcheted quality gates (formatting,
+  mypy / pylint / bandit, coverage floor, version consistency), the secrets a release needs and how to reproduce
+  everything locally with `bash check-dev.sh`:
+  ➡️ **[CI/CD documentation](docs/CI.md)**
 - To add a new provider, create a class in `llm_router_api/core/api_types` that implements the `BaseProvider` interface
   and register it in `llm_router_api/register/__init__.py`.
 

@@ -238,6 +238,16 @@ must run.
 This is not a global database-size cap, and deleting rows need not immediately shrink DB/WAL
 files. No historical memories or provider-history settings are changed.
 
+**Scheduling the summary.** Auto-capture debounces the session's execution-terminal event: the
+summary runs `autoCaptureIdleDelayMs` after the last turn (default `10000`, clamped to
+`0..3600000`). Raise it — for example `1200000` (20 minutes) — when the summary model is the same
+model you use interactively and background captures keep queueing against it. With
+`autoCaptureIdleResetOnPrompt: true` (opt-in) a pending summary is dropped when you send a new
+prompt into that session instead of running anyway: the summary is not urgent while you work, and
+the next idle period re-arms the delay. Nothing is skipped — the prompts stay pending, and the next
+capture (or the startup recovery sweep after a restart) covers them. Deleting a session still
+captures immediately, and plugin shutdown clears pending timers.
+
 ### User profile
 
 The **User Profile** is a separate, cross-project summary of how you like to work (preferences, habits). It is updated on an interval (`userProfileAnalysisInterval`, default every 10 analyzed prompts), shown in the web UI’s profile view, and readable via `memory({ mode: "profile" })`. You do not populate it by hand for normal use — profile learning fills it when a provider is ready. Output language follows `autoCaptureLanguage` (default `"auto"`, mirroring the language of your prompts), the same setting used for auto-captured memories.
@@ -293,6 +303,7 @@ Commonly tuned top-level options:
 | `storagePath`                                                         | `"~/.opencode-mem/data"`        | Where the memory databases live.                                                                                                |
 | `webServerEnabled` / `webServerPort` / `webServerHost`                | `true` / `4747` / `"127.0.0.1"` | Web UI server switch, port and bind address.                                                                                    |
 | `autoCaptureEnabled`                                                  | `true`                          | Summarize idle sessions into memories (needs a provider, see [Auto-Capture AI Provider](#auto-capture-ai-provider)).            |
+| `autoCaptureIdleDelayMs` / `autoCaptureIdleResetOnPrompt`             | `10000` / `false`               | Idle wait before that summary runs, and whether returning to the session drops a pending run.                                   |
 | `similarityThreshold` / `maxMemories`                                 | `0.6` / `10`                    | Minimum similarity score and maximum number of results for memory search.                                                       |
 | `injectProfile`                                                       | `true`                          | Inject the user profile (preferences, patterns, workflows) into the AI context.                                                 |
 | `deduplicationEnabled` / `deduplicationSimilarityThreshold`           | `true` / `0.9`                  | Detect and remove duplicate memories.                                                                                           |
@@ -762,6 +773,12 @@ Manual `memoryProvider` modes:
   "memoryApiKey": "env://WORLDROUTER_API_KEY",
   ```
   When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://inference-api.worldrouter.ai`.
+- `requesty`: OpenAI-compatible Chat Completions preset for [Requesty](https://www.requesty.ai), a gateway that routes to first-party providers (OpenAI, Anthropic, Google and others) with `vendor/model` ids. `memoryApiUrl` and `memoryModel` are optional: they default to `https://router.requesty.ai/v1` and `openai/gpt-4o-mini`. If `memoryApiKey` is omitted, `REQUESTY_API_KEY` from the environment is used. For the EU region set `memoryApiUrl` to `https://router.eu.requesty.ai/v1`. Example:
+  ```jsonc
+  "memoryProvider": "requesty",
+  "memoryApiKey": "env://REQUESTY_API_KEY",
+  ```
+  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://router.requesty.ai`.
 
 Troubleshooting:
 
@@ -804,7 +821,7 @@ Troubleshooting:
 - If auto-capture reports that a provider is not connected, confirm the provider name with `opencode providers list` and configure that provider in opencode first.
 - If a proxy or custom provider returns plain text instead of structured/tool output, choose another model/provider or use one of the manual provider modes above.
 - For models that reject `temperature`, add `"memoryTemperature": false` when using manual API configuration.
-- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
+- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
 - For `opencodeProvider` / `opencodeModel` (e.g. DeepSeek V4 thinking), OpenCode still sends forced `tool_choice` for structured output. opencode-mem disables thinking on the internal `opencode-mem-structured` agent (and re-applies that in `chat.params` after variant merge) so auto-capture and profile learning can complete. Your interactive chat agent is unchanged. If capture still fails with a thinking/`tool_choice` error, pick a non-thinking model for `opencodeModel` or configure a complete manual fallback (`memoryModel` + `memoryApiUrl`).
 - **`opencode-claude-auth` / Claude Code:** auto-capture uses OpenCode with your authenticated `anthropic` provider. Forced `format: json_schema` often loops with Claude-auth, so opencode-mem uses an auth-preserving **text-JSON** path for `opencodeProvider: "anthropic"` (no forced `StructuredOutput` tools; reply is parsed with Zod). A step watchdog still aborts runaway internal sessions after 2 steps. If capture still fails, configure a complete manual Anthropic API-key fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth cannot be reused outside OpenCode.
 - **Unsupported platforms:** If the plugin fails to load a native binding, check the [native database requirements](#prerequisites). For containers that use musl, use a glibc-based Linux image. MLX is not supported.

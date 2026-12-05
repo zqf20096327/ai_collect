@@ -12,21 +12,23 @@
 </p>
 
 <p align="center">
-  <a href="https://kition.ai/download"><strong>Download</strong></a> ·
+  <a href="https://github.com/KitionAI/kition/releases/latest"><strong>Download</strong></a> ·
   <a href="https://kition.ai">Website</a> ·
   <a href="https://kition.ai/showcase">Showcase</a> ·
   <a href="https://developer.kition.ai">Developers</a> ·
   <a href="https://one.kition.ai">Kition One</a> ·
   <a href="https://universe.kition.ai">Universe</a> ·
   <a href="https://kitharness.org/paper">Paper</a> ·
-  <a href="https://discord.gg/bFSjRDjVY">Discord</a> ·
+  <a href="https://discord.gg/xKu4UZp3q8">Discord</a> ·
   <a href="https://www.reddit.com/r/Kition">Reddit</a> ·
+  <a href="https://sponsor.kition.ai">Sponsor</a> ·
   <a href="https://x.com/KitionAI">X</a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/KitionAI/kition?style=flat-square&amp;color=5645d4" alt="License: Apache-2.0" /></a>
-  <img src="https://img.shields.io/badge/version-0.1.1-5645d4?style=flat-square" alt="Version 0.1.1" />
+  <a href="https://github.com/KitionAI/kition/releases/latest"><img src="https://img.shields.io/github/downloads/KitionAI/kition/total?label=downloads&amp;style=flat-square&amp;color=5645d4" alt="Downloads" /></a>
+  <img src="https://img.shields.io/badge/version-0.1.2-5645d4?style=flat-square" alt="Version 0.1.2" />
   <img src="https://img.shields.io/badge/status-beta-f5d75e?style=flat-square" alt="Project status: beta" />
   <img src="https://img.shields.io/badge/macOS-supported-5645d4?style=flat-square&amp;logo=apple&amp;logoColor=white" alt="macOS supported" />
   <img src="https://img.shields.io/badge/Windows-supported-5645d4?style=flat-square&amp;logo=windows11&amp;logoColor=white" alt="Windows supported" />
@@ -236,7 +238,7 @@ The current release is a beta. Linux builds are experimental.
 
 ## Community
 
-Questions and ideas are welcome on [Discord](https://discord.gg/bFSjRDjVY) and
+Questions and ideas are welcome on [Discord](https://discord.gg/xKu4UZp3q8) and
 [Reddit](https://www.reddit.com/r/Kition); news is on [X](https://x.com/KitionAI). Issues and pull
 requests are welcome here. Report security issues through [SECURITY.md](.github/SECURITY.md), not
 a public issue.

@@ -14,7 +14,7 @@
 
 一个基于 AI 的智能错题管理系统：拍照或输入题目后，由 AI 识别、解答、打知识点标签并评定难度，支持错题本管理、举一反三练习、组卷打印和掌握程度跟踪。
 
-**⬇️ [下载安装包](https://wrong-notebook.margrop.net/download/)** · **🚀 [在线演示](https://wrong-notebook-demo.margrop.net)**（账号 `demo@localhost`，密码 `demo123456`） · **🌐 [项目介绍页](https://wrong-notebook.margrop.net/)** · **📖 [使用文档（Wiki）](https://github.com/margrop/wrong-notebook/wiki)**
+**⬇️ [下载安装包](https://www.ponynote.com/download/)**（[备用](https://wrong-notebook.margrop.net/download/)） · **🚀 [在线演示](https://wrong-notebook-demo.margrop.net)**（账号 `demo@localhost`，密码 `demo123456`） · **🌐 [项目介绍页](https://www.ponynote.com/)**（[备用](https://wrong-notebook.margrop.net/)） · **📖 [使用文档（Wiki）](https://github.com/margrop/wrong-notebook/wiki)**
 
 > 演示站点为共享账号，数据对所有访客可见，请勿录入个人信息。介绍文章：[别让错题本变成抄题本：我给孩子用的 AI 错题本开源了](https://blog.margrop.net/post/wrong-notebook-ai-family-learning/) · [不用先配 API Key：接上 MiniMax 免费账号](https://blog.margrop.net/post/wrong-notebook-minimax-free-ai-review/)
 
@@ -189,7 +189,7 @@
 
 - **∑ LaTeX 公式**：题目、答案和解析中的公式用 KaTeX 显示，支持 `$…$`、`$$…$$`、`\(…\)`、`\[…\]`；编辑时可在「源代码 / 预览」之间切换。检测到公式语法错误时，详情页出现「修复 LaTeX」按钮，由 AI 只修复公式写法。
 - **📝 重新生成解答**：详情页「重新生成完整解答」由 AI 重新生成答案和解析（覆盖前二次确认），知识点和错因保持不变。
-- **🧭 题型专属讲解（预览版）**：重新生成解答时，系统会根据已识别的学科和题型加载对应的讲解范式；当前覆盖数学计算题、数学解答题和英语阅读理解，未命中时自动使用通用规则。
+- **🧭 题型专属讲解**：重新生成解答时，系统会根据已识别的学科和题型加载对应的讲解范式（覆盖数学计算题、数学解答题和英语阅读理解等，未命中时自动使用通用规则）；管理员可在设置中自定义编辑各题型的讲解规则。
 - **🏷️ 自定义题型**：设置 → 通用 → 题型管理可新增自定义题型（中文名、可选英文名、AI 讲解说明），支持改名、停用、启用和删除。启用后出现在识别、重解、重标注、错题筛选、组卷、试卷分组与导入草稿的题型选项中；AI 按名称和说明判断题型，内置题型保持不变。停用或删除只影响后续选项，旧题仍显示原 key；题型从备份第 24 版起随导出导入还原。
 - **🖼️ 题目配图**：识别时 AI 先定位配图，再把配图区域裁剪出来单独用 SVG 重绘（先逐项列出线段、箭头和标注再作图，生成后校验 SVG 是否合法）；有配图的错题可在详情页设置「配图显示比例」（10%～200%，默认 100%）与「配图显示位置」（居左/居中/居右，默认居中），含配图的试卷也支持按题逐个调整或全卷统一调整配图比例与显示位置，保存后同步用于显示和打印，并随备份恢复。拍照原图可在「查看原题图片」中核对，也可替换或补充上传。重绘配图时先打开原图框选配图区域，只把该区域交给 AI，避免整张照片中的小配图因分辨率不足而失真；也可旋转后再框选。
 - **🧩 配图原图**：识别时会同时保存裁剪出的原配图；化学结构式、复杂示意图等 AI 难以重绘准确的图形，可在详情页把配图来源切换为「原图」，与拍照原图完全一致；原图不清晰时还可上传或粘贴辅导 App 截图等清晰配图（来源「上传配图」），三种来源随时切换；简单几何图继续用「AI 重绘」更清晰。试卷会保留来源错题的裁剪原配图与上传配图，试卷详情和打印预览都可切换「原图 / AI 重绘 / 上传配图」。错题原配图从备份第 17 版起保存，试卷的原图与来源快照从第 19 版起保存，手机底栏入口偏好从第 20 版起保存，上传配图从第 21 版起保存，解析配图从第 22 版起保存，小问从第 26 版起保存。
@@ -206,13 +206,13 @@
 
 ### 复习与练习
 
-- **🔄 举一反三**：基于错题生成同知识点的变式题（填空或解答题），可选难度；也可从真题库按知识点选题，或先选题库题目再由 AI 生成该题的变式题。提交答案后自动判题（不要求过程且结论一致时本地判对，证明或说明理由题交给 AI 核验论证，其余情况由 AI 对照标准答案判定并给出依据），保存前可修改结果；每次生成都会保存为独立历史题，「练习」页可查看全部已生成变式题，按错题本、知识点、难度、作答状态筛选，并对同一道题重复作答（不重新调用 AI）。每道错题仍暂存最近一次生成的变式题与解答，再次进入时直接显示；需要新题再点「重新生成」。
+- **🔄 举一反三**：基于错题生成同知识点的变式题（填空或解答题），可选难度；也可从真题库按知识点选题（真题库支持管理员批量编辑题目属性），或先选题库题目再由 AI 生成该题的变式题。提交答案后自动判题（不要求过程且结论一致时本地判对，证明或说明理由题交给 AI 核验论证，其余情况由 AI 对照标准答案判定并给出依据），保存前可修改结果；每次生成都会保存为独立历史题，顶部「提升」页可查看全部已生成变式题，按错题本、知识点、难度、作答状态筛选，并对同一道题重复作答（不重新调用 AI）。每道错题仍暂存最近一次生成的变式题与解答，再次进入时直接显示；需要新题再点「重新生成」。
 - **📈 掌握概率**：根据举一反三和试卷的作答历史，由 AI 评估每道题的已掌握概率。错题分为三种状态：没有举一反三记录的为「待复习」，有记录且掌握概率低于已掌握阈值的为「复习中」，达到阈值的为「已掌握」。阈值默认 50%，每个用户可在设置中单独调整。
-- **📅 今日复习**：按 1、2、4、7、15、30 天的艾宾浩斯间隔安排每道错题的复习，做对进入下一轮间隔，做错从头开始。导航栏的「复习」页列出今天到期的错题（最早到期的在前），可「按顺序复习」逐题查看答案并记录做对或做错（做对直接标记为已掌握，做错填写错误原因），顶部和底部都能翻页；首页显示今日待复习数量。
+- **📅 今日复习**：按 1、2、4、7、15、30 天的艾宾浩斯间隔安排每道错题的复习，做对进入下一轮间隔，做错从头开始。导航栏的「复习」页列出今天到期的错题（最早到期的在前），可「按顺序复习」并先选择本轮题数（默认 10 道，上限 50 道），逐题查看答案并记录做对或做错（做对直接标记为已掌握，做错填写错误原因）；有配图的题目直接展示配图，原题图片支持在按钮下方内联展开与收起，点「查看原题」后再返回仍回到当前题的复习界面；列表顶部和底部都能翻页，首页显示今日待复习数量。
 - **🧾 错题试卷**：从右侧抽屉组卷：选择题目来源（错题本 / 真题库）、错题本、知识点、题型和掌握情况；真题库来源按所选错题本的学段与学科从共享题库选题，举一反三与原题直出均可用，题库没有掌握度与作答记录，掌握范围与上次作答结果不参与筛选，题数默认 10 可改为 1–50，也可在「指定题号」填入一批流水号或 6 位 ID，按输入顺序出题（填写后忽略其他筛选，题数按题号个数计算）；可按「上次答对/上次答错」筛选（只看最近一次作答，未作答不算），勾选「按知识点均衡抽取」在所选知识点间轮流分配题数；可选择「举一反三」（AI 生成新题）或「原题直出」（直接使用原题，不消耗 AI 额度，立即可打印）；可打开「同时生成 A/B 卷」一次生成两份题目互不重复的平行卷；每道题可单独设置分值，试卷自动汇总总分，详情页可开启「按题型分大题」按选择题、填空题等分组排版；做完后可按题录入结果，结果计入原题的作答历史。
 - **📷 作答照片配准**：试卷详情可上传整页作答照片或扫描版 PDF（照片支持多页、手机拍照或相册选择），按打印稿每题右上角的定位二维码识别页号与题目，做透视校正后切出每道题的作答区域；定位失败或题目缺失时可在照片上人工框选修正，照片页与切图可单独删除。切图保存在试卷中，可点击放大查看；试卷详情可批量或单题调用 AI 批改，判定、得分与评语写入该题作答记录，失败题可单独重试，成功题不受影响，判定可人工改判或删除。照片页、锚点与切图随备份第 30 版导出导入。
 - **🖨️ 错题打印**：筛选后打印错题，默认打印题目文字和题目自带配图，不再默认铺满整题拍照原图；可切换为原图模式，也可选择答案、解析、知识点。文字模式在题目没有可用配图时，仅历史「含配图」题回退显示拍照原图，避免「如图所示」却没有图；其余题目不再补整题照片。可调节图片比例以及全局/单题留白高度（单题留白自动保存，填空题按答案宽度自动扩展），选择题选项按长度自动横排，可直接打印或保存为 PDF。
-- **📱 手机底部导航**：底部默认显示录入、错题本、练习、试卷、统计 5 个按钮，按钮更大更易点按；可在「设置 → 通用」把第 4 个按钮切换为「复习」，复习、试卷和真题库也可从「练习」页顶部的快捷入口进入（复习还可点首页「今日待复习」卡片），桌面端顶部导航仍显示全部 7 项。
+- **📱 导航与排版**：桌面端顶部将「识别任务」胶囊前置在「录入」按钮之前，主导航按学习动线排列为「录入 → 错题本 → 复习 → 提升 → 统计 → 试卷 → 真题库」；错题与复习卡片统一高度，无配图题目在缩略图位置显示「此题无配图」占位使排版更整齐。手机底部导航默认显示录入、错题本、提升、试卷、统计 5 个按钮，可在「设置 → 通用」把第 4 个按钮切换为「复习」，复习、试卷和真题库也可从「提升」页顶部的快捷入口进入（复习还可点首页「今日待复习」卡片）。
 
 ### 管理与统计
 
@@ -226,7 +226,7 @@
 - **🔑 一次性初始化链接**：全新安装不再预置固定密码的管理员。服务首次启动时生成只能使用一次的初始化链接，打开后自行设置管理员邮箱和密码：桌面版、安卓单机版自动打开；飞牛OS 直接在安装向导中填写管理员邮箱和密码；Docker、npm、源码运行打印在启动日志中（也可在数据目录的 `config/setup-token` 中找到令牌）。从旧版本升级的实例保留原有账号。
 - **🛡️ AI 数据授权**：每个账号首次使用前会看到授权说明，列出发送给第三方 AI 服务商的数据和当前服务商，同意后才会发送；不同意时 AI 功能不可用，其他功能照常使用，可在「设置 → 账户」中随时撤回。
 - **🧭 安装向导**：管理员首次登录时进入向导：修改默认密码（仅旧版本的默认管理员需要）→ 配置 AI 渠道（推荐免费的 MiniMax Code）→ 创建第一个错题本，后两步可跳过；可在「设置 → 用户管理」中重新运行。已在使用的实例升级后不会自动弹出。
-- **🔐 多用户与管理后台**：支持注册、登录，数据按用户隔离；新用户注册默认关闭（关闭时登录页不显示注册入口，改为提示联系管理员），管理员可在「设置 → 用户管理」中开启，并可限制每人每天的 AI 使用次数、查看今日调用次数和 token 用量；管理员登录后默认进入管理后台（`/admin`），普通用户仍落在学习首页；管理员也可从「设置 → 用户管理」打开管理后台，查看使用统计，启用/禁用或删除用户；在用户详情页点「查看该用户数据」后，管理员可进入该用户的错题本、错题详情、练习、作答和打印，顶部提示条标明当前身份，所有改动和 AI 用量记在该账号下，点「退出查看」恢复管理员视角；管理员可在「设置 → 危险」中输入密码注销自己的账号，账号及全部数据随之永久删除；学生账号不能自助注销，由管理员在用户管理中删除。登录和注册带失败次数限制，防止暴力破解密码。
+- **🔐 多用户与管理后台**：支持注册、登录，数据按用户隔离；新用户注册默认关闭（关闭时登录页不显示注册入口，改为提示联系管理员），管理员可在「设置 → 用户管理」中开启，集中创建孩子账户、修改角色与重置密码，并可限制每人每天的 AI 使用次数、查看今日调用次数和 token 用量；管理员登录后默认进入独立管理后台（`/admin`），看板汇总每个孩子的近 7 天新增、掌握率与待复习数，普通用户仍落在学习首页（且学生端详情页答案与解析默认折叠，管理员视角默认展开）；在用户管理、用户详情页或页头右上角管理员身份菜单切换进入某个孩子账号后，管理员可查看和操作该账号的错题本、错题详情、提升、复习、作答和打印，顶部常驻身份横幅由会话级状态维护（切换即显示、页面导航不丢失），所有改动和 AI 用量记在该账号下，点「退出查看」或在页头菜单点「退回管理员」恢复管理员视角；管理员可在「设置 → 危险」中输入密码注销自己的账号（带账号二次确认），账号及全部数据随之永久删除；学生账号不能自助注销，由管理员在用户管理中删除。登录和注册带失败次数限制，防止暴力破解密码。
 - **📈 匿名遥测与使用协议**：管理员在初始化时同意[使用协议](doc/EULA.md)（飞牛OS 在安装向导中勾选），实例默认每 6 小时向错题本收集服务发送一批匿名的功能使用统计和错误指纹，不含用户或实例标识、IP、题目内容、AI 对话或错误原文；存量实例升级后默认不外发，管理员登录时可从提示横幅查看协议后开启。「设置 → 用户管理 → 隐私与遥测」可关闭外发、开启本地记录（只保存在本机，供排查问题）、改为自建收集服务，并查看本实例收集了什么；设置 `TELEMETRY_DISABLED=true` 强制全部关闭。协议升级后管理员需重新同意，期间暂停外发，普通用户不受影响。详见[隐私说明](doc/PRIVACY.md)与[设计](doc/TELEMETRY_DESIGN.md)。
 - **🐞 调试日志**：遇到问题时，管理员在「设置 → 用户管理」中打开调试模式，复现问题后导出调试日志（JSON）发给作者。调试模式下记录包括 debug 级别在内的全部服务端日志和前端错误，导出时自动去除 API Key、密码和令牌；日志只保存在内存中，24 小时后自动关闭，服务重启后清空。
 - **🔌 Openclaw 集成**：外部 Openclaw agent 可通过 `POST /api/openclaw/batch-upload` 批量上传题目图片，配置见[环境变量](#-环境变量)。
@@ -238,7 +238,7 @@
 
 ### 方式一：安装包（Windows / macOS / Linux / 飞牛OS / 群晖 / 威联通 / 安卓 / npm）
 
-从[下载页](https://wrong-notebook.margrop.net/download/)（自动识别系统与架构）或 [Releases](https://github.com/margrop/wrong-notebook/releases) 下载对应安装包，安装后直接打开：
+从[下载页](https://www.ponynote.com/download/)（[备用地址](https://wrong-notebook.margrop.net/download/)，自动识别系统与架构）或 [Releases](https://github.com/margrop/wrong-notebook/releases) 下载对应安装包，安装后直接打开：
 
 | 平台 | 安装包 |
 | :--- | :--- |
@@ -445,11 +445,16 @@ GeoGebra 的文字、不等式和标签参数按共用命令清单校验，重�
 | Kimi | [Kimi 开放平台](https://platform.kimi.com) | `https://api.moonshot.cn/v1`（国际站 `https://api.moonshot.ai/v1`） | `kimi-k3.1-pro` |
 | 千问 Qwen | [阿里云百炼](https://bailian.console.aliyun.com)，推荐 Token Plan | `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`（按量付费 `https://dashscope.aliyuncs.com/compatible-mode/v1`） | `qwen4-max` |
 | 阶跃星辰 StepFun | [阶跃星辰开放平台](https://platform.stepfun.com)，推荐 Step Plan | `https://api.stepfun.com/step_plan/v1`（按量付费 `https://api.stepfun.com/v1`，国际站 `https://api.stepfun.ai/v1`） | `step-5` |
+| 小米 MiMo | [小米 MiMo 开放平台](https://platform.xiaomimimo.com) | `https://api.xiaomimimo.com/v1`（Token Plan 按控制台页面地址） | `mimo-v2.6-pro` |
+| 腾讯混元（TokenHub） | [腾讯云 TokenHub](https://console.cloud.tencent.com/tokenhub) | `https://tokenhub.tencentmaas.com/v1`（国际站 `https://tokenhub-intl.tencentmaas.com/v1`） | `hy4` |
+| 百度千帆（ERNIE） | [百度智能云千帆](https://console.bce.baidu.com/qianfan) | `https://qianfan.baidubce.com/v2` | `ernie-5.1` |
 | 火山引擎 豆包 | [火山方舟](https://console.volcengine.com/ark)，按量付费 | `https://ark.cn-beijing.volces.com/api/v3`（国际站 `https://ark.ap-southeast.bytepluses.com/api/v3`） | `doubao-seed-evolving` |
 | 火山引擎 Agent Plan | [Agent Plan](https://ark.volcengine.com/region:cn-beijing/docs/82379/2160841?lang=zh) 专属 Key，套餐含豆包语音合成 | `https://ark.cn-beijing.volces.com/api/plan/v3` | `doubao-seed-evolving` |
 | 火山引擎 Coding Plan | [Coding Plan](https://www.volcengine.com/docs/82379/1928261)，方舟 API Key | `https://ark.cn-beijing.volces.com/api/coding/v3`（不要改成 `/api/v3`，否则不计入套餐） | `doubao-seed-evolving` |
 | 火山引擎（免费试用） | 新用户**免费推理额度**，见[下文](#火山引擎免费试用) | `https://ark.cn-beijing.volces.com/api/v3` | `doubao-seed-evolving` |
 | Ollama（本地） | 本机运行 [Ollama](https://ollama.com)，需支持图片输入的模型 | `http://localhost:11434/v1`（Docker 部署填宿主机地址） | `qwen3-vl:8b` |
+| xAI Grok | [xAI Console](https://console.x.ai) | `https://api.x.ai/v1` | `grok-4.7` |
+| OpenRouter | [OpenRouter](https://openrouter.ai) 多模型聚合网关 | `https://openrouter.ai/api/v1` | `openrouter/auto` |
 | Anthropic 及兼容接口 | [Claude Console](https://platform.claude.com/) | `https://api.anthropic.com`（不含 `/v1`） | `claude-sonnet-5-5` |
 | Azure OpenAI | Azure 门户 → OpenAI 资源 → 密钥和终结点 | 填写资源 Endpoint 和部署名称 | 部署名称 |
 | OpenAI 及兼容接口（Chat Completions） | [OpenAI Platform](https://platform.openai.com/api-keys)，可添加多个配置并切换 | `https://api.openai.com/v1` | `gpt-6.2-sol` |
@@ -498,9 +503,9 @@ GeoGebra 的文字、不等式和标签参数按共用命令清单校验，重�
 
 #### 思考等级
 
-推理模型可在「设置 → AI 设置」的模型字段下方选择思考等级：低（更快、更省）、中（平衡）、高（更深入、更慢）。档位按当前模型在服务商模型列表中反馈的能力显示；刷新模型列表会更新可选项，已保存的等级会保留，「默认（未设置）」沿用服务商默认行为。
+推理模型可在「设置 → AI 设置」的模型字段下方选择思考等级；可选项按当前模型实际支持的档位（在 `关闭思考` / `极低` / `低` / `中` / `高` / `极高` / `最大` 中按服务商模型列表或模型规格筛选，例如 Gemini 4 支持 `极高`、GLM-5.4 / Kimi K3.1 支持 `低`/`高`/`最大`、Claude 4.6 及 5+ 支持 `极高`/`最大`）动态显示。刷新模型列表会更新可选项，已保存的等级会保留，「默认（未设置）」沿用服务商默认行为。
 
-各渠道按自己的接口格式发送：OpenAI / Compatible、Azure 与 Responses 使用 `reasoning_effort` / `reasoning.effort`，Anthropic 使用 `output_config.effort`，Gemini 2.5 使用 `thinkingBudget`，Gemini 3 起使用 `thinkingLevel`。连接测试与正常调用使用同一档位；思考耗时与 token 计入服务商额度，低档通常响应更快。
+各渠道按自己的接口格式发送：OpenAI / Compatible、Azure 与 Responses 使用 `reasoning_effort` / `reasoning.effort`（OpenAI 与 xAI Grok 4+ 自动改用 `max_completion_tokens`；小米 MiMo 与美团 LongCat 官网使用 `thinking: { type: "enabled" | "disabled" }`；腾讯混元 TokenHub 关闭思考时使用 `no_think`）；Anthropic 使用 `output_config.effort`（支持自适应思考的 Claude 模型同时附带 `thinking: { type: "adaptive" }`）；Gemini 2.5 使用 `thinkingBudget`，Gemini 3 起使用 `thinkingLevel`。连接测试与正常调用使用同一档位；思考耗时与 token 计入服务商额度，低档通常响应更快。
 
 ### 🔊 云端语音讲解
 
@@ -579,7 +584,7 @@ GeoGebra 的文字、不等式和标签参数按共用命令清单校验，重�
 
 | 环境变量 | 描述 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `AI_PROVIDER` | AI 提供商 | `minimax` | 可选 `minimax`、`minimax-code`、`minimax-code-global`、`glm`、`deepseek`、`kimi`、`qwen`、`stepfun`、`volcengine`、`volcengine-agent`、`volcengine-coding`、`volcengine-free`、`siliconflow`、`siliconflow-global`、`ollama`、`anthropic`、`azure`、`openai`、`openai-responses`、`gemini` |
+| `AI_PROVIDER` | AI 提供商 | `minimax` | 可选 `minimax`、`minimax-code`、`minimax-code-global`、`glm`、`deepseek`、`kimi`、`qwen`、`stepfun`、`mimo`、`hunyuan`、`qianfan`、`volcengine`、`volcengine-agent`、`volcengine-coding`、`volcengine-free`、`siliconflow`、`siliconflow-global`、`ollama`、`xai`、`openrouter`、`anthropic`、`azure`、`openai`、`openai-responses`、`gemini` |
 | `MINIMAX_API_KEY` / `MINIMAX_BASE_URL` / `MINIMAX_MODEL` | MiniMax | 地址 `https://api.minimax.cn/v1`，模型 `MiniMax-M4` | 地址和模型可留空 |
 | `MINIMAX_CODE_MODEL` | MiniMax Code（国内站）模型 | `MiniMax-M4` | 账号在网页设置中登录，无需 API Key |
 | `MINIMAX_CODE_AUTO_CHECKIN` | MiniMax Code（国内站）每日自动签到 | `true` | 设为 `false` 关闭 |
@@ -590,12 +595,17 @@ GeoGebra 的文字、不等式和标签参数按共用命令清单校验，重�
 | `KIMI_API_KEY` / `KIMI_BASE_URL` / `KIMI_MODEL` | Kimi | 地址 `https://api.moonshot.cn/v1`，模型 `kimi-k3.1-pro` | 地址和模型可留空 |
 | `QWEN_API_KEY` / `QWEN_BASE_URL` / `QWEN_MODEL` | 千问 Qwen | 地址 `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`（百炼 Token Plan），模型 `qwen4-max` | 按量付费的 Key 改填 `https://dashscope.aliyuncs.com/compatible-mode/v1` |
 | `STEPFUN_API_KEY` / `STEPFUN_BASE_URL` / `STEPFUN_MODEL` | 阶跃星辰 StepFun | 地址 `https://api.stepfun.com/step_plan/v1`（Step Plan 套餐），模型 `step-5` | 按量付费改填 `https://api.stepfun.com/v1`，国际站 `https://api.stepfun.ai/v1` |
+| `MIMO_API_KEY` / `MIMO_BASE_URL` / `MIMO_MODEL` | 小米 MiMo | 地址 `https://api.xiaomimimo.com/v1`，模型 `mimo-v2.6-pro` | Token Plan 改填控制台 Token Plan 页面地址 |
+| `HUNYUAN_API_KEY` / `HUNYUAN_BASE_URL` / `HUNYUAN_MODEL` | 腾讯混元（TokenHub） | 地址 `https://tokenhub.tencentmaas.com/v1`，模型 `hy4` | 国际站 `https://tokenhub-intl.tencentmaas.com/v1` |
+| `QIANFAN_API_KEY` / `QIANFAN_BASE_URL` / `QIANFAN_MODEL` | 百度千帆（ERNIE） | 地址 `https://qianfan.baidubce.com/v2`，模型 `ernie-5.1` | 地址和模型可留空 |
 | `VOLCENGINE_API_KEY` / `VOLCENGINE_BASE_URL` / `VOLCENGINE_MODEL` | 火山引擎 豆包 | 地址 `https://ark.cn-beijing.volces.com/api/v3`，模型 `doubao-seed-evolving` | 按量付费；订阅 Agent Plan 等套餐时选择对应的套餐渠道；国际站 `https://ark.ap-southeast.bytepluses.com/api/v3` |
 | `VOLCENGINE_AGENT_API_KEY` / `VOLCENGINE_AGENT_BASE_URL` / `VOLCENGINE_AGENT_MODEL` | 火山引擎 Agent Plan | 地址 `https://ark.cn-beijing.volces.com/api/plan/v3`，模型 `doubao-seed-evolving` | Agent Plan 管理页的专属 API Key；套餐含豆包语音合成 |
 | `VOLCENGINE_CODING_API_KEY` / `VOLCENGINE_CODING_BASE_URL` / `VOLCENGINE_CODING_MODEL` | 火山引擎 Coding Plan | 地址 `https://ark.cn-beijing.volces.com/api/coding/v3`，模型 `doubao-seed-evolving` | 方舟 API Key；不要改成 `/api/v3`（不计入套餐）；套餐不含语音合成 |
 | `VOLCENGINE_FREE_API_KEY` / `VOLCENGINE_FREE_BASE_URL` / `VOLCENGINE_FREE_MODEL` | 火山引擎（免费试用） | 地址 `https://ark.cn-beijing.volces.com/api/v3`，模型 `doubao-seed-evolving` | 新用户免费推理额度，开启「安心体验模式」后用完自动暂停 |
 | `SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL` / `SILICONFLOW_MODEL` | 硅基流动 SiliconFlow（国内站） | 地址 `https://api.siliconflow.cn/v1`，模型 `THUDM/GLM-Z1-9B-0414` | 实名认证后免费文字模型；图片识别需付费视觉模型或改用其他渠道 |
 | `SILICONFLOW_GLOBAL_API_KEY` / `SILICONFLOW_GLOBAL_BASE_URL` / `SILICONFLOW_GLOBAL_MODEL` | 硅基流动（国际站） | 地址 `https://api.siliconflow.com/v1`，模型 `Qwen/Qwen3-VL-8B-Instruct` | 独立账号；新用户 $1 赠金，之后按量付费 |
+| `XAI_API_KEY` / `XAI_BASE_URL` / `XAI_MODEL` | xAI Grok | 地址 `https://api.x.ai/v1`，模型 `grok-4.7` | 地址和模型可留空 |
+| `OPENROUTER_API_KEY` / `OPENROUTER_BASE_URL` / `OPENROUTER_MODEL` | OpenRouter | 地址 `https://openrouter.ai/api/v1`，模型 `openrouter/auto` | 支持 `openrouter/auto` 或指定 `provider/model` |
 | `VOLCENGINE_TTS_API_KEY` | 豆包语音 API Key | 无 | 云端语音选择火山引擎豆包语音时使用，与火山方舟的 Key 不同 |
 | `ANTHROPIC_API_KEY` | Anthropic API Key | 无 | 从 [Claude Console](https://platform.claude.com/) 获取 |
 | `ANTHROPIC_BASE_URL` | API 地址 | `https://api.anthropic.com` | 兼容服务填写不含 `/v1` 的地址 |
@@ -604,7 +614,7 @@ GeoGebra 的文字、不等式和标签参数按共用命令清单校验，重�
 | `AZURE_OPENAI_ENDPOINT` | Azure Endpoint | 无 | 如 `https://xxx.openai.azure.com` |
 | `AZURE_OPENAI_DEPLOYMENT` | 部署名称 | 无 | Azure 中配置的部署名称 |
 | `AZURE_OPENAI_API_VERSION` | API 版本 | `2024-02-15-preview` | |
-| `AZURE_OPENAI_MODEL` | 模型名称 | `gpt-4o` | 仅用于显示 |
+| `AZURE_OPENAI_MODEL` | 模型名称 | `gpt-6.2-sol` | 仅用于显示 |
 | `OPENAI_API_KEY` | OpenAI API Key | 无 | 从 [OpenAI Platform](https://platform.openai.com/api-keys) 获取 |
 | `OPENAI_BASE_URL` | OpenAI API 地址 | `https://api.openai.com/v1` | 使用兼容服务时填写其地址 |
 | `OPENAI_MODEL` | OpenAI 模型 | `gpt-6.2-sol` | 兼容服务填写对应平台的模型 ID |
@@ -660,7 +670,7 @@ GeoGebra 的文字、不等式和标签参数按共用命令清单校验，重�
 - **数据库**：[SQLite](https://www.sqlite.org/)（via [Prisma 5](https://www.prisma.io/)）
 - **样式**：[Tailwind CSS v4](https://tailwindcss.com/) + [Radix UI](https://www.radix-ui.com/)（shadcn/ui 风格组件）
 - **公式**：[KaTeX](https://katex.org/)（react-markdown + remark-math）
-- **AI**：MiniMax / MiniMax Code（网页登录，含国内站与国际站）/ 智谱 GLM / DeepSeek / Kimi / 千问 Qwen / 阶跃星辰 StepFun / 火山引擎豆包（含 Agent Plan、Coding Plan、免费试用）/ 硅基流动 SiliconFlow（国内站、国际站）/ Ollama / Anthropic（及兼容接口）/ Azure OpenAI / OpenAI（及兼容接口）/ Google Gemini
+- **AI**：MiniMax / MiniMax Code（网页登录，含国内站与国际站）/ 智谱 GLM / DeepSeek / Kimi / 千问 Qwen / 阶跃星辰 StepFun / 小米 MiMo / 腾讯混元（TokenHub）/ 百度千帆（ERNIE）/ 火山引擎豆包（含 Agent Plan、Coding Plan、免费试用）/ 硅基流动 SiliconFlow（国内站、国际站）/ Ollama / xAI Grok / OpenRouter / Anthropic（及兼容接口）/ Azure OpenAI / OpenAI（及兼容接口）/ Google Gemini
 - **认证**：[NextAuth.js v4](https://next-auth.js.org/)
 - **测试**：Vitest（单元、集成）、Playwright（E2E）
 

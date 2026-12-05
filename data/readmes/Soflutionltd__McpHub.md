@@ -241,9 +241,24 @@ Use `http://127.0.0.1:24680/sse` with the same `Authorization` header.
 
 **One profile per client.** Give each editor its own view: `http://127.0.0.1:24680/mcp/cursor` only shows what the `cursor` profile allows (see [Profiles](#profiles-per-client)).
 
-### Project-aware client (optional)
+### The client of each conversation
 
-`client/` is a small Node MCP server that sits between your editor and the daemon. It talks to the running daemon (SSE, token from `~/.McpHub/auth-token`) and falls back to `McpHub stdio`. It exposes seven tools:
+`McpHub client` is the MCP server each agent conversation starts. It is built into the `McpHub` binary (Rust, one thread): no Node, no file to install or keep in step with the daemon. It talks to the running daemon (SSE, token from `~/.McpHub/auth-token`), reconnects by itself when the daemon restarts, and falls back to `McpHub stdio` when no daemon answers.
+
+What one conversation costs, measured on a Mac (Apple Silicon) on 2026-12-05, same daemon, same calls, against the Node client it replaced in 5.22:
+
+| Per conversation | Node client (5.21) | **Native client (5.22)** |
+|---|---|---|
+| Memory (RSS) | 55 MB idle, 193 MB after its first calls | **14 MB** |
+| 15 conversations open | 2,096 MB | **103 MB** |
+| Start (`initialize`) | 519 to 852 ms | **37 to 63 ms** |
+| Tool list (`tools/list`) | 30 to 227 ms | **1 to 14 ms** |
+| Tool list size | 9,607 characters | **8,737 characters** |
+| `mcphub_search`, `mcphub_call` | same results, same time: the daemon and the servers set the pace | same |
+
+The answers are the same, byte for byte on the shared test suites (`client/test-*.js` drive the binary as an agent does). The binary grows by 1.5 MB.
+
+It exposes seven tools:
 
 - `mcphub_bootstrap`: call once per conversation. Resolves the project from the workspace, returns its aliases and allowed servers, and recalls compact context from your memory server, also for folders without a project entry: [MemoryPilot](https://github.com/Soflutionltd/MemoryPilot) when the hub has it, any other server with [`settings.memory`](#memory-server-for-mcphub_bootstrap), and nothing when there is none.
 - `mcphub_search`, `mcphub_call`: same as the daemon, plus suggestions on a misspelled tool or server, and the tool's one-line signature joined to an argument error (unknown argument, wrong type, missing field); `tool` may be written `server.tool` when `server` is left out. The `mcphub_call` description and the server instructions carry the [routing table](#telling-agents-what-a-server-is-for): the connected servers and what each is for.
@@ -311,7 +326,7 @@ A project can pin any argument of any server with `pinnedArgs`:
 - `"memory": false`: no memory server, nothing is called.
 - An entry that cannot be read (wrong type, unknown field, a server your hub does not have), or a `config.json` that is not valid JSON, leaves the rest of the bootstrap intact and comes back as `memoryError`, with what to fix, and nothing is recalled. The dashboard does not edit this entry: write it in `config.json`. The description of the `mcphub_bootstrap` tool names the server set when the client started; restart the agent's MCP server to refresh it.
 
-Each release ships the client as a single file, `mcphub-client.mjs`, installed in `~/.McpHub/client/` by `get.sh` and kept at the daemon's version (the daemon replaces a missing or outdated one when it starts). Agents start it with `McpHub client`, which finds Node (20 or later, no `npm install`) and runs that file, so the agent's config names neither Node nor a file and survives a Node upgrade:
+Agents start it with `McpHub client`. The config names the binary only, so an update of McpHub reaches every agent at its next conversation:
 
 ```json
 {
@@ -321,11 +336,8 @@ Each release ships the client as a single file, `mcphub-client.mjs`, installed i
 }
 ```
 
-- `McpHub client migrate` rewrites the McpHub entry of Claude Code, Cursor, Claude Desktop and Cursor's local plugins (`~/.cursor/plugins/local/<plugin>/mcp.json`) that still runs `node /path/to/client/index.js` or `node …/mcphub-client.mjs` (a client inside a clone changes whenever someone switches branch there). It only touches that entry, keeps its `env`, leaves a backup next to each file, and `--dry-run` shows what it would do. `McpHub doctor` reports the configs left to migrate.
-- Node is looked up in `MCPHUB_NODE`, the `PATH`, then nvm, Volta, fnm, mise, asdf and the usual install folders. An agent picks up a new client the next time it starts the server.
-- From a clone: `make install` builds the client and installs it in the same place. To run a client under development, set `MCPHUB_CLIENT_ENTRY=/path/to/McpHub/client/index.js` in the entry's `env` (after `cd client && npm ci`).
-
-`npm test` runs smoke tests against the local daemon (MemoryPilot and supabase configured), with a throwaway project file.
+- `McpHub client migrate` rewrites the McpHub entry of Claude Code, Cursor, Claude Desktop and Cursor's local plugins (`~/.cursor/plugins/local/<plugin>/mcp.json`) that still runs the former Node client (`node …/mcphub-client.mjs`, or `node /path/to/client/index.js` from a clone). It only touches that entry, keeps its `env`, leaves a backup next to each file, and `--dry-run` shows what it would do. `McpHub doctor` reports the configs left to migrate. `McpHub setup` writes the new form directly.
+- From a clone: `make install` builds, signs and installs the binary, then restarts the daemon through launchd. To test the client, `cd client && npm ci`, then `MCPHUB_TEST_BINARY=../target/debug/McpHub npm run test:offline` (also `test:skills`, `test:routing`); `npm test` runs smoke tests against the local daemon (MemoryPilot and supabase configured), with a throwaway project file.
 
 ### Working on client accounts
 
@@ -342,7 +354,7 @@ Connecting to a client's Stripe (or Supabase, Cloudflare…) should not log you 
 }
 ```
 
-An owned server only answers, appears in `mcphub_search` and in `mcphub_status` when `working_dir` is inside that client's workspace; the `project` argument alone is not enough. A server owned by two projects is a start-up error. This guard lives in the Node client: an editor connected straight to the daemon still sees every server, so give it a profile with `"excludeServers": ["*-acme"]`.
+An owned server only answers, appears in `mcphub_search` and in `mcphub_status` when `working_dir` is inside that client's workspace; the `project` argument alone is not enough. A server owned by two projects is a start-up error. This guard lives in `McpHub client`: an editor connected straight to the daemon still sees every server, so give it a profile with `"excludeServers": ["*-acme"]`.
 
 **2. Tenants (same McpHub, the client's own tokens, enforced by the daemon).** Mark the client's project as a tenant and declare, server by server, which secrets of *its* vault replace yours:
 
@@ -448,7 +460,7 @@ Even with Claude Code's own deferral, the servers cost 10× fewer tokens per mes
 
 Fewer tokens are worth nothing if the agent then picks the wrong tool. Measured in Claude Code 2.1.336 (Opus 5.5): 29 public MCP servers (748 tools, their real tool lists, replayed: a call is never executed), 20 everyday requests that name no tool ("Show me the five latest Stripe invoices", "Give me the Lighthouse performance score of https://svelte.dev"), the servers able to do each job fixed before any run. 3 fresh sessions per request and setup, with no CLAUDE.md, no memory and no hooks. A run counts when the first tool the agent calls, past looking around, belongs to one of those servers.
 
-| Right server first | Direct (servers plugged into Claude Code) | McpHub 5.20.0 | McpHub, next release |
+| Right server first | Direct (servers plugged into Claude Code) | McpHub 5.20.0 | McpHub 5.21 |
 |---|---:|---:|---:|
 | All 20 requests | 46 / 60 (77 %) | 58 / 60 (97 %) | **60 / 60 (100 %)** |
 | Read a page | 0 / 3 | 3 / 3 | 3 / 3 |
@@ -458,7 +470,7 @@ Fewer tokens are worth nothing if the agent then picks the wrong tool. Measured 
 | Remember a fact | 1 / 3 | 3 / 3 | 3 / 3 |
 | The 15 other requests | 45 / 45 | 45 / 45 | 45 / 45 |
 
-Plugged in directly, the agent went for its built-in tools first: WebFetch or a fetch subagent for a page, WebSearch, `npx lighthouse` in the terminal, `curl` on the Hugging Face API, an edit of CLAUDE.md instead of the memory server. Through McpHub it is told which servers are connected and what each is for, and it searches them; the next release's search fixes (see the [changelog](CHANGELOG.md)) bring the last Lighthouse runs to the right server.
+Plugged in directly, the agent went for its built-in tools first: WebFetch or a fetch subagent for a page, WebSearch, `npx lighthouse` in the terminal, `curl` on the Hugging Face API, an edit of CLAUDE.md instead of the memory server. Through McpHub it is told which servers are connected and what each is for, and it searches them; the search fixes of 5.21 (see the [changelog](CHANGELOG.md)) bring the last Lighthouse runs to the right server.
 
 **Limits.** 3 runs per case: one run is 1.7 points of a column. One model, requests written in English by the author. Each server carries a one-line `intent`, as in a configured McpHub, and no usage history. Only the first choice is judged, not the rest of the task. The route guard was off (no hooks). Reproduce it, raw results included, with `bench/routing.py` (`bench/results/routing-20261204.jsonl`).
 
@@ -552,7 +564,7 @@ return unhealthy.map(p => p.name);
 ```
 
 - `mcp.call(server, tool, args)` returns the tool result, `mcp.search(query)` finds tools, `console.log` is captured.
-- The program runs in a separate Node.js process (22.13 or newer) started with `--permission`: no files, no network, no subprocesses, inside a macOS sandbox. Code mode needs Node and is macOS only for now: without `sandbox-exec` (Linux, Windows) `mcphub_run` is refused.
+- The program runs in a separate `McpHub _codemode` child process powered by an embedded QuickJS-NG engine (no Node.js required, works on macOS, Linux and Windows): no files, no network, no subprocesses, 64 MB memory cap, 512 KB stack cap, hard CPU timeout interrupt, and additionally wrapped in macOS `sandbox-exec`.
 - Its only way out is `mcp.call`, which goes through every McpHub guard (permissions, quarantine, profiles, audit).
 - Limits: `settings.codeMode` → `{ "timeoutSecs": 60, "maxCalls": 100 }`, output capped at 1 MB.
 
@@ -778,28 +790,28 @@ Run `McpHub dashboard` (a one-time link opens your browser).
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/assets/dashboard-servers.png" alt="Servers"/><p align="center"><sub>Servers: status, tools, enable or disable in one click</sub></p></td>
-    <td width="50%"><img src="docs/assets/dashboard-tools.png" alt="Tools"/><p align="center"><sub>Every indexed tool, searchable</sub></p></td>
+    <td width="50%"><img src="docs/assets/dashboard-servers.png" alt="Servers tab: active and asleep servers, one-click connect for common services"/><p align="center"><sub>Servers: status, tools, calls, wake or put to sleep in one click</sub></p></td>
+    <td width="50%"><img src="docs/assets/dashboard-library.png" alt="Library tab: the official MCP Registry ranked by GitHub stars, with a trust score"/><p align="center"><sub>Library: the official MCP Registry, popular first, each server scored</sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/assets/dashboard-metrics.png" alt="Live counters"/><p align="center"><sub>Live calls, errors and latency per server, now at the bottom of the Statistics tab</sub></p></td>
-    <td width="50%" valign="top">
-      <ul>
-        <li>Add, edit, enable and disable servers</li>
-        <li>Live logs with filters</li>
-        <li>Rebuild the tool cache in one click</li>
-        <li>Real token savings counter</li>
-        <li>One-click diagnosis of a failing server</li>
-      </ul>
-    </td>
+    <td width="50%"><img src="docs/assets/dashboard-statistics.png" alt="Statistics tab: calls and tokens per day and per server"/><p align="center"><sub>Statistics: calls, tokens in context and cost, per day and per server</sub></p></td>
+    <td width="50%"><img src="docs/assets/dashboard-tools.png" alt="Tools tab: every indexed tool, searchable"/><p align="center"><sub>Every indexed tool, searchable</sub></p></td>
   </tr>
 </table>
+
+- Add, edit, wake and put servers to sleep
+- Live logs with filters
+- Rebuild the tool cache in one click
+- Real token savings counter
+- One-click diagnosis of a failing server
 
 ### Statistics
 
 The **Statistics** tab shows what your agents used through McpHub over 7, 30 or 90 days, or since the start: calls, errors, servers used, conversations, the tokens tool results put in the context, what McpHub kept out of it, and both in dollars once you choose a model. A chart per day (calls or tokens) and a table per server (calls, errors, average duration, tokens, cost, tokens kept out, saving), sortable. Under each active server, the Servers tab adds its calls and cost over the last 30 days. Below, the live counters of the running daemon (requests, sessions, latency per server and per tool), which used to be the Metrics tab.
 
 Two sub-tabs read the audit log on this Mac, for the same periods. **Measures**: how well agents' calls go (the share that worked the first time, the mistakes that cost a round trip, the ones McpHub fixed, call times, searches and their tokens). **Failures**: the well-formed calls that failed on the server's side (an error from the tool, a refused connection, no answer in time), per day, per server and grouped by cause, with the latest message of each cause, so you can see what to fix in McpHub or in a server. Both come from `GET /api/quality?since=YYYY-MM-DD`. **Savings** (`GET /api/savings`): what McpHub saved against the same servers connected directly, per day and added up, in euros (API) or tokens (subscription). The headline is realistic (each conversation would have loaded the servers it called), with a range from Claude Code's names-only loading to every server loaded in every conversation. The daemon keeps the catalog size of each day and the ECB euro rates for it.
+
+**Resources** (`GET /api/resources`): the memory and processor McpHub uses on this computer right now. It shows the daemon, then each local server it started, counting the server's whole process group (a hidden browser a crawler opens counts for that crawler). Last come the McpHub clients that agent conversations start, grouped by application (Claude Code, Claude, Cursor). The values are read from `ps` every 5 seconds while the tab is open; nothing is sampled in the background.
 
 Where the figures come from, and what they are worth:
 
@@ -1103,6 +1115,4 @@ Installations never go back to an older version: to undo a release, publish a fi
 
 ### Your rules, skills and plugins
 
-`McpHub agents setup` creates one folder for your own rules (`rules/AGENTS.md`), skills (`skills/<name>/SKILL.md`), third-party skills (`vendor/`) and plugins (`plugins/`), and wires it into the tools you use (Claude Code, Cursor, Codex, Gemini CLI and others): links, a rules import, generated copies of the rules, and a Claude Code plugin marketplace. Not every tool reads all of it: see "What each tool receives" below. The folder is, in this order: `MCPHUB_AGENTS_DIR`; `~/.McpHub/agents` when it exists; `~/.MemoryPilot/agents` when only that one exists (where MemoryPilot used to keep it, and still syncs it at each session start); `~/.McpHub/agents` on a new install. Its state (update settings, state and logs) lives in `~/.McpHub/agents-state/`, or under `~/.MemoryPilot/` while the folder is there.
-
-You do not need a terminal for that: the Skills, Rules, Plugins and Enforced settings tabs of the dashboard carry a **Connected tools** list. It shows the tools that are connected, the ones found on this machine with a Connect button, and the other tools McpHub knows (Claude Code, Cursor, Codex, Gemini CLI, VS Code Copilot, Windsurf, OpenCode, Cline, Roo Code), which can be connected ahead of their installation. The first Connect creates the folder, exactly as `agents setup --tools <tool>` does. Disconnect asks first, then removes what McpHub added to that tool (rules, skill links, plugins it installed, enforced settings it wrote) as `agents uninstall --tools <tool>` does; your folder and what the tool had before stay, a 
+`McpHub agents setup` creates one folder for your own rules (`rules/AGENTS.md`), skills (`skills/<name>/SKILL.md`), third-party skills (`vendor/`) and plugins (`plugins/`), and wir

@@ -37,6 +37,11 @@ checks the evidence and computes the score.
   error messages) is still in English.
 - **Ranks several vacancies** against one resume, on a shortlist sorted by score.
 
+While a comparison runs, the model judges the requirements a few at a time
+(`Llm:MatchBatchSize`, 5 by default), and each batch's verdicts appear on the page as soon as
+they are checked, with the rest marked as waiting. If the model fails part-way, the keyword
+engine judges them all again, so a report is never half one engine and half the other.
+
 Choosing a requirement in the report draws a thread to each line it cites in the resume and
 each fact it cites from GitHub, and marks the line of the vacancy the requirement was read
 from, so the reading of the vacancy can be checked as well. If it was read wrongly, the
@@ -168,12 +173,14 @@ validator would have kept without checking quotes:
 | Engine | Cases run | Cited lines that show the requirement | Lines the quote check removed |
 |---|---|---|---|
 | Keyword baseline | 35 of 35 | 82 of 89 (92.1%) | (does not quote) |
-| Model (`gemini-3.5-flash`) | 19 of 35 | 78 of 78 (100%) | 0 |
+| Model (`gemini-3.5-flash`) | 35 of 35 | 144 of 144 (100%) | 0 |
 | Model (`qwen2.5:1.5b`, local Ollama) | 10 of 35 | 17 of 20 (85.0%) | 0 |
 
 On these cases the quote check removed nothing: neither model cited a line its quote was
-not in, and on those nineteen cases `gemini-3.5-flash` scored 102 of 110 with no unsupported
-claim. The small model's three
+not in, and across all 35 cases `gemini-3.5-flash` scored 181 of 196 (92.3%) with three
+unsupported claims, each a partial verdict where the label says none: production Kafka named
+only in a skills list, SOC 2 the candidate had only read about, and commercial Java from
+university projects. The small model's three
 wrong lines carry real quotes that are beside the point, such as the PostgreSQL line offered
 for Entity Framework Core. The check holds the model to the words it quotes and lets the
 report mark them; telling a real quote from a relevant one is what the line labels measure,
@@ -212,6 +219,13 @@ To evaluate the model engine, set `LLM_API_KEY` and add `-- --engine model`. Whe
 quota runs out the run stops with the cases it finished and prints where to resume. To
 evaluate another provider instead, set `LLM_BASE_URL` (for a local Ollama,
 `http://localhost:11434/v1`) and `LLM_MODEL`, with `LLM_API_KEY` if it needs one.
+
+The `Model evaluation` workflow does the same every Monday on ten cases that cover each way
+matching goes wrong, so a change on the provider's side shows up as a drop in the figures. It
+fails below 80% accuracy, treats a run cut short by the quota as a warning, and keeps the log
+and a summary for 90 days. It needs a `GEMINI_API_KEY` repository secret, best a key of its
+own so the demo's quota is not spent; without one it says so and skips. Run it by hand from
+the Actions tab to choose other cases or another model.
 
 ### Reading requirements from a vacancy
 

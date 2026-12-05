@@ -49,11 +49,11 @@ I currently plan to:
 
 Download a build for Windows (x64), macOS (Apple silicon), or Linux (x64) from [Releases](https://github.com/michael-kitchin/agent-wars/releases). The builds are unsigned side-load builds, so Windows and macOS warn before the first launch. Each release lists SHA-256 checksums in `SHA256SUMS.txt`.
 
-- **Windows:** unzip, then run `Agent Wars v3.5.0.exe`. If SmartScreen stops it, choose **More info**, then **Run anyway**.
-- **macOS:** unzip, then open `Agent Wars v3.5.0.app`. If macOS blocks it, open **System Settings > Privacy & Security** and choose **Open Anyway**.
+- **Windows:** unzip, then run `Agent Wars v3.10.0.exe`. If SmartScreen stops it, choose **More info**, then **Run anyway**.
+- **macOS:** unzip, then open `Agent Wars v3.10.0.app`. If macOS blocks it, open **System Settings > Privacy & Security** and choose **Open Anyway**.
 - **Linux:** extract the archive, then run `./agent-wars`. That launcher handles Chromium's sandbox when the archive can't keep `chrome-sandbox` owned by root. On Ubuntu 23.10 and later, where AppArmor blocks unprivileged user namespaces, it starts without the sandbox and says so.
 
-### Getting started
+### Getting Started
 
 1. When you first run Agent Wars, you'll see the **New game** screen. Explore the options and add AI opponents (up to 3).
 
@@ -72,7 +72,7 @@ Download a build for Windows (x64), macOS (Apple silicon), or Linux (x64) from [
 
 ![Start game button.](doc/media/start-game-button.png)
 
-4. When the game is over, the **New game** will include a summary of the results.
+4. When the game is over, the **New game** screen will include a summary of the results.
 
 ![Game summary.](doc/media/first-end-game.png)
 
@@ -88,7 +88,7 @@ Download a build for Windows (x64), macOS (Apple silicon), or Linux (x64) from [
 
 ![Ready button.](doc/media/ready-done-open.png)
 
-- Each opponent's OpenRouter key is stored locally in the Electron user-data directory. The screen receives a key only to fill that opponent's password field, and the key is not written to the activity log. Without a key and a model on at least one commander the app still runs, **Start** stays disabled, and that opponent makes no model calls.
+- Each opponent's OpenRouter key is stored locally in the Electron user-data directory. The screen receives a key only to fill that opponent's password field, and the key is not written to the activity log. Without a key and a model on at least one commander the app still runs, the Command tab's **Start** button stays disabled, and that opponent makes no model calls.
 
 See [doc/how-to-play.md](doc/how-to-play.md) for more on how to play the game.
 
@@ -144,7 +144,7 @@ See [doc/hybrid-ai.md](doc/hybrid-ai.md) and [doc/ai-tools.md](doc/ai-tools.md) 
 - **Prompts as code.** The prompts are assembled by builders in [src/main/openRouter/promptSpec/](src/main/openRouter/promptSpec/), documented in [doc/ai-commander-prompts/](doc/ai-commander-prompts/README.md), and held to that contract by tests such as `consultationContract.test.ts`, `envelopeJsonSchema.test.ts`, and `variantConformance.test.ts`.
 - **A real-Earth hex grid at two scales.** Strategic play uses H3 resolution 1 on the global map, or 2 or 3 on one of the regional maps. Tactical battles sit three resolutions finer. Terrain, roads, place names, and climate come from public datasets through an offline Python pipeline (`scripts/terrain_pipeline/`). The cell sizes and sources are under [Hex Scales](#hex-scales) and [Where the Data Comes From](#where-the-data-comes-from).
 - **Simultaneous turns.** Both sides plan, then the engine resolves air strikes, air drops, ranged fire, movement, ferry, and melee in a fixed phase order, with optional zoomed-in tactical battles. The rules are in [doc/combat-rules-v3.md](doc/combat-rules-v3.md).
-- **Guardrails.** `npm test` builds the main process, then runs ESLint (with custom rules in [eslint-rules/](eslint-rules/)), a naming-convention check, a renderer type check, an import-cycle check (`npm run check:circular`), the main-process and tool tests (2751 tests), and a third-party-notices check. The renderer runs with context isolation, without Node integration, and under a Content-Security-Policy.
+- **Guardrails.** `npm test` builds the main process, then runs ESLint (with custom rules in [eslint-rules/](eslint-rules/)), a naming-convention check, a renderer type check, an import-cycle check (`npm run check:circular`), the main-process and tool tests (3279 tests), and a third-party-notices check. The renderer runs with context isolation, without Node integration, and under a Content-Security-Policy.
 
 ### Hex Scales
 
@@ -160,7 +160,7 @@ Every map is a grid of [H3](https://h3geo.org) cells, Uber's hierarchical hexago
 | 5             | Battles on resolution 2 maps     | 253 km²     | 9.9 km | Malta             |
 | 6             | Battles on resolution 3 maps     | 36 km²      | 3.7 km | Macau             |
 
-Each of the 23 regional maps holds 257 to 352 strategic hexes. Those are the footprint totals in [doc/region-summary-1.md](doc/region-summary-1.md): "South-Eastern Asia" is the smallest and "Southern Asia East" is the largest.
+Each of the 23 regional maps holds 242 to 608 strategic hexes (the `hexes` list of each region manifest): "Middle Africa North" is the smallest and "Central America", with its sea lanes, is the largest. The tuning targets behind them are in [doc/region-summary-1.md](doc/region-summary-1.md).
 
 Cell areas and edge lengths are averages from the H3 library. The other counts come from the engine and the generated packs.
 
@@ -185,13 +185,17 @@ The offline pipeline samples rasters with rasterio and vector layers with Shapel
 | Landmasses          | Which land is connected, so land units march within a landmass.                                   | Natural Earth geography regions: continents, isthmuses, and islands of 2,000 km² or more                                      |
 
 
-Strategic hexes are assigned a per-month weather from that hex's mean temperature and its monthly precipitation, checked in this order (`classifyWeatherMonth` in `weatherBonusRules.ts`): "snow" at 0 °C or below, "rain" at 120 mm or more, "heat" at 23 °C or more, and mild when none of those match. Rain at 23 °C or above still counts as heat. The mean is the CHELSA 30-arc-second cells in that box, for land and water. Temperature is converted from kelvin. A centroid the raster does not cover copies the nearest sampled hex in that pack.
+Strategic hexes are assigned a per-month weather from that hex's mean temperature and its monthly precipitation, checked in this order (`classifyWeatherMonth` in `weatherBonusRules.ts`): "snow" at 0 °C or below, "rain" at 120 mm or more, "heat" at 23 °C or more, and mild when none of those match. Rain at 23 °C or above still counts as heat.
+
+The mean is the CHELSA 30-arc-second cells in that box, for land and water. Temperature is converted from kelvin. A centroid the raster does not cover copies the nearest sampled hex in that pack.
 
 Credits and license terms are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Map place names use the bundled Noto Sans and Noto Serif faces listed there.
 
 ### How the Economy Works
 
-Production is based on real-world urban land cover: the Natural Earth urban areas in the table above, mapped from MODIS. Each strategic hex earns one point per turn for every intact urban cell inside it. The global map has 4,643 of those cells, on 283 hexes, counting cells that meet an urban area of scalerank 5 or lower (`urbanOverlay` in `activeGameMap.ts`). A queued unit spawns once its hex has saved enough points. On the global map each air-strike hit destroys 9 urban cells for good (`strategicUrbanCellsDestroyedPerHit`), so bombing a city cuts its output for the rest of the match.
+Production is based on real-world urban land cover: the Natural Earth urban areas in the table above, mapped from MODIS. Each strategic hex earns one point per turn for every intact urban cell inside it. The global map has 4,643 of those cells, on 283 hexes, counting cells that meet an urban area of scalerank 5 or lower (`urbanOverlay` in `activeGameMap.ts`). A queued unit spawns once its hex has saved enough points.
+
+On the global map each air-strike hit destroys 9 urban cells for good (`strategicUrbanCellsDestroyedPerHit`), so bombing a city cuts its output for the rest of the match.
 
 
 | Unit     | Cost | The hex also needs           |
@@ -204,7 +208,7 @@ Production is based on real-world urban land cover: the Natural Earth urban area
 | Credits | The map's infantry price | Adds 20 credits on every map. Not a unit, and not capped. |
 
 
-Each regional map rescales costs, minimums, and strike size from its own urban counts, keeping the price ratio of 1:2:5:3:10 for infantry, armor, naval, air, and missiles, and the global share of hexes that can build each type. Infantry costs 60 in Western Europe and 10 in South America ([doc/region-summary-1.md](doc/region-summary-1.md)). A Credits item costs that map's infantry price and still adds 20 credits. Mercenary upkeep stays the global figures: infantry 3 (Advanced 5), armor 5 (10), naval 13 (25), air 8 (15).
+Each regional map rescales costs, minimums, and strike size from its own urban counts, keeping the price ratio of 1:2:5:3:10 for infantry, armor, naval, air, and missiles, and the global share of hexes that can build each type. Infantry costs 60 in Western Europe and 10 in South America ([doc/region-summary-1.md](doc/region-summary-1.md)). A Credits item costs that map's infantry price and still adds 20 credits. Mercenary upkeep stays the global figures: infantry 5 (Advanced 10), armor 10 (20), naval 25 (50), air 15 (30).
 
 A queue spends in the side's home, or on a hex that holds one of its units or fortifications. Elsewhere it pauses and loses its points at the end of the turn.
 
@@ -290,7 +294,7 @@ The match basemap is the generated hillshade under `data/generated/basemap/`, no
 
 ## Status
 
-- **Version:** 3.5.0, distributed as side-load builds only (no store, signing, or notarization).
+- **Version:** 3.10.0, distributed as side-load builds only (no store, signing, or notarization).
 - **Progress:** Phase 0 (hybrid AI validation) and Phase 1 (global strategic game) are complete. Phase 2 is complete through milestone 2.5 (regional game and rules enhancements), including tactical battles (2.1 to 2.4) and playtester UI fixes (2.45). Milestones 0.2 to 0.5 were a throwaway prototype that validated combat, tools, and the AI loop before the production baseline. The written plan is the [development plan (v3.4)](doc/devleopment-plan-v3.4.md).
 - **CI:** lint and tests run on every push that changes code, and on demand (Linux). The three-platform packaging build runs on demand and drafts each release.
 - **Contributions:** this is mostly a personal R&D project, but feel free to report issues (responses will be best-effort) or create a PR (acceptance is up to me).
@@ -300,6 +304,16 @@ The match basemap is the generated hillshade under `data/generated/basemap/`, no
 
 Release summaries, newest first. Only the newest build of each major version stays on the Releases page. Every other version is kept here and in `doc/release-notes/`. 2.8.0 through 2.8.4 shipped in 2.8.5. The version numbers jump at 2.7 and 2.11.
 
+- **3.10.0** makes the map faster to pan and zoom by reading each map pack once, unpacking tiles on a background thread, and unpacking the world map at launch, and lets the player always message the AI commanders, renaming the option to AI-to-AI messages, which now turns off only messages between AI commanders and agreements.
+- **3.9.0** has AI commanders broadcast propaganda to their own people whenever they give orders, shown in the message popup, the Reports tab, and replay, adds an AI messages option to Game Options that turns commander messages and agreements off, and fills the gaps in every regional map, with straits and canals ships can sail through.
+- **3.8.2** joins the Caribbean islands of Aruba, Curaçao, and Bonaire and the Kufra oases in Libya to the rest of their regional maps, and removes stray sea hexes no unit could reach from three other maps.
+- **3.8.1** stops the freeze when a new match starts after a long one, makes Default (all other sides but one) the starting agreement choice and renames the all-sides choice Unlimited, and renames Balanced AI-only battles to Default.
+- **3.8.0** adds an Agreements section to Game Options that sets, per kind of agreement, how many other sides an AI commander may hold it with.
+- **3.7.2** shows every commander the sides still in the match ranked by city hexes, in its world-map orders and diplomacy prompts, and in a match with a turn limit says when the match ends and who would win now.
+- **3.7.1** lets a commander hold automatic fire against the sides it names, tells commanders that their unordered units fire on their own, flags a listed side that attacks, and lets a shortened battle withdrawal move when the only targets in reach belong to listed sides.
+- **3.7.0** shows each commander in an AI-only battle its truces and the last beat's attack-shot count, ends quiet battles, says who attacked first in loss reports, keeps the engine from targeting pact partners on its own, and knocks a side out of a regional map at 90% of its home's city cells.
+- **3.6.1** saves a finished match with its result and history, loads it onto its results screen, and replays it with the results shown only on the last turn, so earlier turns look as they did during the game.
+- **3.6.0** knocks a side out at 80% of its home's city cells, doubles what ships and air units carry (4 cargo slots per ship, 2 infantry per air unit), and calls off a sea raid whose ships cannot carry three quarters of its troops when its muster times out, and makes commanders spend banked credits on mercenaries, whose upkeep doubles.
 - **3.5.0** lets commanders fire mercenaries, with a Firing Risk table and a guard against firing themselves out of the match, forecasts the treasury from what is actually queued, and adds a toggle that collapses the minimap. It also includes the unpublished 3.4.2 changes: treasury attention flags, credits advice only for capped cities, and the Default game size.
 - **3.4.1** makes every commander name a posture each turn and records it, including overland. Posture advice now measures whether a real force can march on an enemy's home, and Attention Flags point out a posture that doesn't fit the campaign's target.
 - **3.4.0** lets a campaign cross the sea: the engine sails ground units that cannot march to the campaign in campaign lifts, lift by lift. A sea operation now waits for the ships its troops need before it sails. The Posture section tells each commander which postures fit each enemy. The world map starts with weather icons off, and the charts gain a Posture strip.

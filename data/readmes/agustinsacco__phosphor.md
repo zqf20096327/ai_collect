@@ -14,8 +14,8 @@ target macOS and Linux.
 
 [![Website](https://img.shields.io/badge/phosphor.saccolabs.com-eca03d?label=web&labelColor=1e1c18)](https://phosphor.saccolabs.com)
 [![CI](https://github.com/agustinsacco/Phosphor/actions/workflows/ci.yml/badge.svg)](https://github.com/agustinsacco/Phosphor/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/agustinsacco/Phosphor?label=release&color=ffbe5c)](https://github.com/agustinsacco/Phosphor/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/agustinsacco/Phosphor/total?label=downloads)](https://github.com/agustinsacco/Phosphor/releases)
+[![Release](https://img.shields.io/github/v/release/agustinsacco/phosphor-releases?label=release&color=ffbe5c)](https://github.com/agustinsacco/phosphor-releases/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/agustinsacco/phosphor-releases/total?label=downloads)](https://github.com/agustinsacco/phosphor-releases/releases)
 ![License: MIT](https://img.shields.io/badge/license-MIT-8ec9a0)
 
 Give every task its own agent and Git worktree, and watch each command, edit
@@ -37,12 +37,10 @@ models mid-session and the conversation comes along.
 | **Every session is a real pi process** | Your pi setup, extensions and session files carry over                         |
 | **Your execution machines**            | Local Desktop needs no sign-up; enrolled Hosts use private Tailscale transport |
 
-![Phosphor’s workbench with fictional parallel lanes and project activity](apps/site/src/assets/shots/home.webp)
+![Phosphor’s workbench with fictional parallel lanes and project activity](docs/img/home.png)
 
 _Product demo · fictional data. All refreshed product screenshots use public-safe
-fixtures in the actual UI, not private sessions or live model runs.
-[Watch the walkthroughs](https://phosphor.saccolabs.com/watch/) ·
-[Setup guides](https://phosphor.saccolabs.com/guides/)._
+fixtures in the actual UI, not private sessions or live model runs._
 
 ## Quick start
 
@@ -58,7 +56,7 @@ fixtures in the actual UI, not private sessions or live model runs.
    installs to `~/Applications`.
 
    ```bash
-   curl -fsSL https://github.com/agustinsacco/Phosphor/releases/latest/download/install.sh | sh
+   curl -fsSL https://github.com/agustinsacco/phosphor-releases/releases/latest/download/install.sh | sh
    ```
 
 Launch Phosphor, open a folder, sign in to a provider (run `pi` in the built-in
@@ -125,7 +123,6 @@ four workstreams. Workers requested scope exceptions; independent reviews and
 retained work made decisions and recovery inspectable. The lane predates the
 Swarm switch and used explicitly authorized delegation. This is a historical development case study, not a live demonstration or benchmark.
 Remote execution now runs on enrolled Hosts you own, separately from Swarm.
-[Work with a swarm](https://phosphor.saccolabs.com/guides/swarm/) ·
 [Current remote-access boundary](docs/remote-access.md).
 
 ## Brain: keep the decisions worth remembering
@@ -138,9 +135,9 @@ or after 14 days. Start on your card and walk a sentence to the other person.
 Ended relationships stay as history. Ask lights the answer’s trail; Tell Brain Agent
 sends an instruction.
 
-![Brain settings with local search ready, using fictional data](apps/site/src/assets/shots/brain-ready.webp)
+![Brain settings with local search ready, using fictional data](docs/img/brain-ready.png)
 
-![Brain’s local knowledge graph with fictional people and projects](apps/site/src/assets/shots/brain-graph.webp)
+![Brain’s local knowledge graph with fictional people and projects](docs/img/brain-graph.png)
 
 About a minute after reads settle, Brain Agent links people, checks groups and settles
 repeats. Automatic checks run at most six times a day. Turn them off in Settings or
@@ -153,7 +150,7 @@ does not mean fully offline:** reading sends scrubbed lane text to the reader's 
 Brain Agent can receive memories and excerpts and check facts with read-only connectors.
 Later recall can enter provider context. Brain does not sync to Hosts or run in the PWA.
 Turning it off retains knowledge; Reset clears it while keeping settings and the embedding model.
-[Brain guide](https://phosphor.saccolabs.com/guides/brain/) · [Contract](docs/brain.md).
+[Contract](docs/brain.md).
 
 ## Machines, browser and deliberate lane moves
 
@@ -163,14 +160,14 @@ Desktop and the PWA talk directly to that Host; Control handles identity and gra
 never lane contents. Local Desktop needs no account. Remote access needs Phosphor
 sign-in and private network reachability. This is **not a cloud runner**.
 
-![Machines with fictional Host readiness](apps/site/src/assets/shots/machines.webp)
+![Machines with fictional Host readiness](docs/img/machines.png)
 
 [The PWA](https://phosphor-app.saccolabs.com/) shares remote chat, review, terminals,
 settings, skills, routines and artifacts. One explicit controller owns lane mutations.
 The browser has no local lanes, Brain, local Voice, Monaco editing, split panes or
 scripted artifact preview; it is not an offline execution environment.
 
-<img src="apps/site/src/assets/shots/mobile.webp" alt="Fictional Host lane in Phosphor’s phone layout" width="360">
+<img src="docs/img/mobile.png" alt="Fictional Host lane in Phosphor’s phone layout" width="360">
 
 **Move to…** makes a checked snapshot copy of an idle lane to another
 workspace or connected Host, from Desktop or, between Hosts, from the PWA. The
@@ -178,7 +175,6 @@ original remains and the destination does not resume automatically. Commit dirty
 Git work first. Credentials, workspace files, terminal processes and schedules do
 not move. Same-origin transfers require the exact source commit; another
 repository starts from its own default branch.
-[Machines guide](https://phosphor.saccolabs.com/guides/machines/) ·
 [Move limits](docs/lanes.md#moving-a-lane).
 
 ## PRs, Slack and the work that needs you
@@ -189,23 +185,20 @@ CI. GitHub reads use the execution machine’s `gh`; Fix/Address/Update **draft*
 message and never send it. Track/Hide needs an open local lane; current Hosts support
 inspector detail but not those overrides. Local Git merging is a separate explicit flow.
 
-![PR inspector with fictional checks and review evidence](apps/site/src/assets/shots/lane-pr.webp)
+![PR inspector with fictional checks and review evidence](docs/img/lane-pr.png)
 
 Slack pills list thread links mentioned in user prompts and settled assistant text:
 open, copy or append to a draft. They are not an inbox, unread monitor or proof that
 the Slack MCP connector is configured.
 
-![Slack thread links from a fictional conversation](apps/site/src/assets/shots/slack-pill.webp)
+![Slack thread links from a fictional conversation](docs/img/slack-pill.png)
 
 The notification drawer retains actionable notices, warnings and errors in memory,
 not a durable archive. Important changes to owned This Mac PRs can notify you; the
 first status read is a baseline, not a new event. Desktop OS alerts apply while the
 app is unfocused; the browser has in-app attention, not background push execution.
 
-![Notification drawer with fictional lane and PR notices](apps/site/src/assets/shots/notifications.webp)
-
-[Daily work guide](https://phosphor.saccolabs.com/guides/daily-work/) ·
-[Review walkthrough](https://phosphor.saccolabs.com/watch/#lane-to-review).
+![Notification drawer with fictional lane and PR notices](docs/img/notifications.png)
 
 ## The screens
 
@@ -333,13 +326,14 @@ The light theme, on the edit session:
 macOS and Linux:
 
 ```bash
-curl -fsSL https://github.com/agustinsacco/Phosphor/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/agustinsacco/phosphor-releases/releases/latest/download/install.sh | sh
 ```
 
 The script installs the AppImage on Linux and the `.app` bundle on macOS, and
 verifies the download against the release's `checksums.txt`. Binaries are also
-on the [Releases page](https://github.com/agustinsacco/Phosphor/releases): DMG
-and ZIP for macOS, AppImage and `.deb` for Linux.
+on the [Releases page](https://github.com/agustinsacco/phosphor-releases/releases)
+of the public release repository, which CI mirrors every release to: DMG and ZIP
+for macOS, AppImage and `.deb` for Linux.
 
 There is no Windows build. An existing Windows install keeps running its last
 release and finds no newer one.
@@ -550,7 +544,7 @@ No private sessions, credential stores, real provider calls or paid services wer
 used for this refresh. Full-size originals must be as safe as their responsive
 previews; there is no CSS blur hiding an unredacted download.
 
-The [site capture and media notes](apps/site/README.md#captures-and-privacy) own
+The [capture notes](apps/site/scripts/CAPTURES.md) own
 reproduction and provenance. Historical live-capture utilities remain in the repo,
 but they are not the source of this refreshed gallery and should not be run merely
 to regenerate these fixtures. The earlier Remote Hosts case study is historical
@@ -673,8 +667,9 @@ docs/                living technical docs — one file per surface, each
                      plus known-issues.md (current defects) and future-features.md
                      (decided or explored directions that are not built)
 docs/img/            the screenshots above (assets, not documentation)
-apps/site/           phosphor.saccolabs.com — the Astro landing page, fixture
-                     captures and browser checks; combined image in apps/control/Dockerfile (apps/site/README.md)
+apps/site/           phosphor.saccolabs.com — the one-screen Astro download page, its
+                     browser checks and the docs/img capture tooling; combined image in
+                     apps/control/Dockerfile (apps/site/README.md)
 apps/mobile/         the unreleased Expo app for iOS and Android, own install and
                      lockfile; native push is off by default (apps/mobile/README.md)
 tools/mobile-e2e/    local Android acceptance of a network-incapable QA build

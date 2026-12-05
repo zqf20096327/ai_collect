@@ -1,6 +1,7 @@
 # Google Antigravity CLI & Gemini AI App (Add-on) for Home Assistant
 
 [![GitHub Release](https://img.shields.io/github/v/release/morhimi/ha-antigravity-app?label=version&logo=github)](https://github.com/morhimi/ha-antigravity-app/releases)
+[![Active Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Faddons.json&query=%24%5B%2768eea963_antigravity%27%5D.total&label=active%20installs&logo=home-assistant&color=41BDF5)](https://analytics.home-assistant.io/)
 [![Build & Publish](https://github.com/morhimi/ha-antigravity-app/actions/workflows/builder.yaml/badge.svg)](https://github.com/morhimi/ha-antigravity-app/actions/workflows/builder.yaml)
 [![Lint, Security & Smoke Test](https://github.com/morhimi/ha-antigravity-app/actions/workflows/lint.yaml/badge.svg)](https://github.com/morhimi/ha-antigravity-app/actions/workflows/lint.yaml)
 [![Auto-Update Upstream Dependencies](https://github.com/morhimi/ha-antigravity-app/actions/workflows/auto-update.yaml/badge.svg)](https://github.com/morhimi/ha-antigravity-app/actions/workflows/auto-update.yaml)
@@ -42,7 +43,7 @@ Many Home Assistant users connect **Google Gemini** using a **Free-Tier Google A
 | **Privacy & Model Training** | ⚠️ **Used to train Google models & subject to human review** (not suitable for home security cameras) | ✅ **Private** (Not used to train models) | ✅ **Private** (Governed by paid/workspace subscription terms & configurable telemetry) |
 | **Cost Model** | Free (`$0`) | Metered per-token billing (can spike if a camera motion loop triggers hundreds of video analyses) | **Included in your flat-rate Google AI / Antigravity subscription** (predictable monthly cost) |
 | **Rate Limits & Reliability** | ❌ Frequent `429 Resource Exhausted` errors on video clips | ✅ High | ✅ **High** (Paid tier priority + built-in async concurrency queue) |
-| **Models Available** | Limited free-tier subset | Per-token pricing (flagship models get expensive fast for video) | **`gemini-4-neon-*`**, **`gemini-4-carbon-*`**, **`gemini-4-hydrogen-*`**, **`gemini-4-argon-*`**, **`gemini-pro-orchestrator*`**, **`gemini-3.8-flash-*`**, **`claude-sonnet-5-5-*`**, **`claude-opus-5-5-*`**, **`gpt-oss-120b-medium`** |
+| **Models Available** | Limited free-tier subset | Per-token pricing (flagship models get expensive fast for video) | **`gemini-4-neon-*`**, **`gemini-4-carbon-*`**, **`gemini-4-hydrogen-*`**, **`gemini-pro-orchestrator*`**, **`claude-sonnet-5-5-*`**, **`claude-opus-5-5-*`** |
 | **Multimodal Media Support** | Requires custom integration or base64 upload | Requires custom integration or base64 upload | **Native `/media/...` file paths** (`.mp4` video clips, `.jpg`/`.png` snapshots, audio) |
 | **Autonomous Smart-Home Agent** | ❌ Prompt-in / Text-out only | ❌ Prompt-in / Text-out only | ✅ **Full 24/7 Agent (`agy remote-control`)** + native Home Assistant **MCP (`/api/mcp`)** & `ha` CLI |
 
@@ -78,11 +79,15 @@ rest_command:
           "model": model | default('gemini-4-hydrogen-low'),
           "timeout": (timeout | default(120) | int)
         }
+        | combine({"effort": effort} if effort is defined else {})
         | combine({"json_schema": json_schema} if json_schema is defined else {})
         | combine({"conversation_id": conversation_id} if conversation_id is defined else {})
         | combine({"ephemeral": (ephemeral | bool)} if ephemeral is defined else {})
+        | combine({"disable_slash_commands": (disable_slash_commands | bool)} if disable_slash_commands is defined else {})
         | combine({"async": (async | bool)} if async is defined else {})
         | combine({"event_type": event_type} if event_type is defined else {})
+        | combine({"request_id": request_id} if request_id is defined else {})
+        | combine({"metadata": metadata} if metadata is defined else {})
         | tojson
       }}
 ```
@@ -99,7 +104,7 @@ data:
 response_variable: agy_res
 ```
 
-The clean model output is returned in `{{ agy_res['content']['response'] }}`. Single-shot API calls default to `"ephemeral": true` so frequent automations clean up after themselves and do not clutter your interactive conversation history. You can also pass `"ephemeral": false` + `"conversation_id"` for multi-turn context, `"json_schema"` for deterministic structured JSON outputs (`agy_res['content']['structured']`), or `"async": true` + `"event_type"` for non-blocking `202 Accepted` event callbacks. See the full [App Documentation (`antigravity/DOCS.md`)](./antigravity/DOCS.md) for all configuration options.
+The clean model output is returned in `{{ agy_res['content']['response'] }}`. Port `8120` is internal to the Home Assistant Docker network by default (`http://68eea963-antigravity:8120`, where `68eea963` is the repository URL hash prefix; opt in under **Network** to expose it on your LAN). Single-shot API calls default to `"ephemeral": true` so frequent automations clean up after themselves and do not clutter your interactive conversation history. You can also pass `"ephemeral": false` + `"conversation_id"` for multi-turn context, `"json_schema"` for deterministic structured JSON outputs (`agy_res['content']['structured']`), or `"async": true` + `"event_type"` for non-blocking `202 Accepted` event callbacks. See the full [App Documentation (`antigravity/DOCS.md`)](./antigravity/DOCS.md) for all configuration options and REST API schemas, or [llms.txt](./llms.txt) for a compact AI-agent reference.
 
 ### One-Click Camera / Doorbell Blueprint
 

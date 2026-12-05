@@ -615,6 +615,10 @@ Some servers need special sign-in settings in `mcp.json`:
 - **Name the client:** Set `oauth.clientName` for servers that accept only
   known client names.
 
+KISS speaks MCP 2026-07-28, the stateless revision, with servers that reject
+`initialize`. Set `"protocol": "2026-07-28"` on a server to use it with a
+server that speaks both revisions.
+
 ### WebMCP
 
 KISS can discover and call tools that Chrome pages expose through the
@@ -836,22 +840,39 @@ KISS 0.0.42, 2026-11-22. Mean of 20 warm launches (startup) and 3 trials (memory
 
 ### Long-session memory
 
-KISS 0.0.42, macOS 27.0.1, Rust 1.100.0, mimalloc.
+macOS 27.0.1, Rust 1.100.0, mimalloc. 5,000 restored entries of 2 KiB text, 160x40 terminal. Physical footprint in MiB, median of processes, range in brackets. "Settled" is 3 seconds after load; "after updates" is 3 seconds after 10 `!!` shell results. An empty session uses 8.5 MiB.
 
-| History entries | Compacted | Footprint, MiB [range] |
-| --------------- | --------- | ---------------------: |
-| 0               | No        |    9.001 [8.938–9.047] |
-| 1,000           | No        | 33.126 [33.094–34.594] |
-| 1,000           | Yes       | 33.532 [33.516–33.594] |
-| 5,000           | No        | 99.126 [98.704–99.266] |
-| 5,000           | Yes       | 99.094 [96.016–99.344] |
+| Session shape                     |          Settled |    After updates |
+| --------------------------------- | ---------------: | ---------------: |
+| Tool calls and results            | 28.1 [28.1–28.1] | 35.3 [35.3–35.3] |
+| Tool calls and results, compacted | 15.3 [15.3–15.3] | 19.0 [19.0–19.0] |
+| Chat and shell                    | 33.6 [33.6–33.6] | 39.1 [39.1–39.2] |
+| Chat and shell, compacted         | 21.5 [21.5–21.5] | 26.8 [26.8–26.9] |
 
-macOS physical footprint after 20 `!!` shell updates; median of three processes, process range in brackets.
+A saved session keeps its active context in memory and reads older history from the session file when needed.
 
 Run `just bench-session-memory`, or:
 
 ```sh
-uv run --no-project python scripts/benchmark_kiss_session_memory.py --binary /path/to/kiss --entries 0 1000 5000 --trials 3 --updates 20 --json target/session-memory-benchmark.json
+uv run --no-project python scripts/benchmark_kiss_session_memory.py --binary /path/to/kiss --entries 0 1000 5000 --trials 3 --updates 10 --text-kind words --shape tools --json target/session-memory-benchmark.json
+```
+
+### Transcript frames
+
+Median ms, Apple M4, counting sink (no terminal I/O).
+
+| Operation                     | Source text |    ms |
+| ----------------------------- | ----------: | ----: |
+| Cached frame                  |      40 MiB | 0.004 |
+| Spinner frame                 |      40 MiB | 0.006 |
+| Full replay at the same width |      40 MiB |   8.5 |
+| First frame, nothing cached   |       2 MiB |  28.2 |
+| First frame, nothing cached   |      10 MiB | 144.4 |
+
+Repeat with `KISS_PERF_MIB` set to `0`, `2`, `10`, or `40`:
+
+```sh
+KISS_PERF_MIB=40 cargo test --release -p kiss --bin kiss benchmark_frozen_transcript_pipeline -- --ignored --nocapture --test-threads=1
 ```
 
 ### Large sessions (2026-10-10)

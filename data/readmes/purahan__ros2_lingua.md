@@ -50,8 +50,10 @@ User: "go pick up the bottle from the table"
 - [Backward Chaining](#backward-chaining)
 - [Integrating With Your Robot - Python](#integrating-with-your-robot---python)
 - [Integrating With Your Robot - C++](#integrating-with-your-robot---c)
+- [Reviewing Plans Before They Run](#reviewing-plans-before-they-run)
 - [Multi-Robot Support](#multi-robot-support)
 - [LLM Backends](#llm-backends)
+- [Recovery When a Step Fails](#recovery-when-a-step-fails)
 - [Error Handling](#error-handling)
 - [ROS 2 API Reference](#ros-2-api-reference)
 - [Running Tests](#running-tests)
@@ -204,7 +206,7 @@ ros2 launch ros2_lingua_mock demo.launch.py
 
 **Terminal 3: send a natural language instruction**
 ```bash
-ros2 run ros2_lingua_mock cli "go to the table and pick up the bottle"
+ros2 run ros2_lingua_mock cli ground "go to the table and pick up the bottle"
 ```
 
 Expected output:
@@ -215,24 +217,28 @@ Expected output:
    2.  navigate_to_location   params: {location_name: "table"}
    3.  pick_up_object         params: {object_name: "bottle"}
 
+❓  Execute? [y/N] y
+
 🚀  Dispatching to robot...
 ```
 
+The CLI always shows the plan and asks before the robot moves. Pass `--yes` (or `-y`) to skip the question.
+
 Open **http://localhost:8080** in your browser to see the live mission control dashboard with capability visualization and plan animation.
 
-To use a specific LLM backend with the demo:
+To use a specific LLM backend with the demo, put the API key in the environment (it is never passed as a ROS parameter):
 ```bash
 # OpenAI
+export LINGUA_LLM_API_KEY=sk-...
 ros2 launch ros2_lingua_mock demo.launch.py \
     llm_backend:=openai \
-    llm_model:=gpt-4o \
-    llm_api_key:=sk-...
+    llm_model:=gpt-4o
 
 # Anthropic
+export LINGUA_LLM_API_KEY=sk-ant-...
 ros2 launch ros2_lingua_mock demo.launch.py \
     llm_backend:=anthropic \
-    llm_model:=claude-sonnet-4-20250514 \
-    llm_api_key:=sk-ant-...
+    llm_model:=claude-sonnet-4-20250514
 ```
 
 ### Running only the grounding node (no mock stack)
@@ -244,10 +250,10 @@ ros2 run ros2_lingua grounding_node --ros-args \
     -p llm_model:=llama3.1
 
 # OpenAI
+export LINGUA_LLM_API_KEY=sk-...
 ros2 run ros2_lingua grounding_node --ros-args \
     -p llm_backend:=openai \
-    -p llm_model:=gpt-4o \
-    -p llm_api_key:=sk-...
+    -p llm_model:=gpt-4o
 
 # In a second terminal
 ros2 run ros2_lingua dispatcher_node
@@ -410,6 +416,8 @@ else:
 | `feasible` | `bool` | `False` if the instruction cannot be executed |
 | `reason` | `str` | Why it's infeasible (if applicable) |
 | `original_instruction` | `str` | The original input string |
+| `tag_filter` | `List[str] \| None` | The tag filter it was grounded with |
+| `plan_id` | `str` | Unique per `ground()` call (cache hits too); ignored when comparing plans |
 | `to_json()` | method | Serialize the plan to a JSON string |
 
 ---
@@ -477,22 +485,78 @@ class MyNavigationNode(LinguaMixin, Node):
         self.register_lingua_capability(NAVIGATE)  # ← this is all it takes
 ```
 
-### Step 3: Subclass the dispatcher
+### Step 3: Connect your robot's actions to the dispatcher
+
+Pick the first option that fits. Each one needs less work than the one after it.
+
+**Your nodes serve `LinguaAction` or `LinguaService`** (for example through `LinguaActionServer`): nothing to do. The shipped `dispatcher_node` routes each step to the capability's `ros_action` or `ros_service`.
+
+**Your robot already has typed actions or services** (Nav2, MoveIt, your own): map them in one Python file, then point the launch file at it. No custom node or entry point is needed.
 
 ```python
+# my_robot/lingua_config.py
+from nav2_msgs.action import NavigateToPose
+from ros2_lingua import DispatchConfig
+
+LOCATIONS = {"table": (1.5, 0.8), "door": (3.2, 0.0)}
+
+
+def to_pose(params):
+    goal = NavigateToPose.Goal()
+    goal.pose.header.frame_id = "map"
+    goal.pose.pose.position.x, goal.pose.pose.position.y = LOCATIONS[params["location_name"]]
+    return goal
+
+
+def make_dispatch_config(node):  # node: the DispatcherNode, for its logger or parameters
+    config = DispatchConfig()
+    config.register_action(
+        capability_name="navigate_to_location",
+        action_type=NavigateToPose,
+        action_name="navigate_to_pose",
+        goal_adapter=to_pose,
+    )
+    return config
+```
+
+```bash
+ros2 launch ros2_lingua lingua.launch.py dispatch_config_module:=my_robot.lingua_config
+```
+
+The module must be importable (installed in your workspace). If it fails to import, or `make_dispatch_config()` doesn't return a `DispatchConfig`, the dispatcher refuses to start rather than run half-configured. The same file can also define `make_recovery_planner()` (see [Recovery When a Step Fails](#recovery-when-a-step-fails)).
+
+**You need full control**: write your own entry point. Constructor arguments take precedence over `dispatch_config_module` and the `recovery.*` parameters. To call interfaces the dispatcher can't map, subclass it and override `_call_action_typed()` / `_call_service_typed()`, which run when no `LinguaAction` / `LinguaService` server answers.
+
+```python
+import rclpy
+from rclpy.executors import MultiThreadedExecutor
 from ros2_lingua.dispatcher_node import DispatcherNode
-from my_robot_interfaces.action import NavigateTo
+from ros2_lingua_core import RecoveryConfig, RecoveryPlanner
+
+from my_robot.lingua_config import make_dispatch_config
 
 
 class MyRobotDispatcher(DispatcherNode):
-    def _call_action(self, action_name, cap_name, params):
-        if cap_name == "navigate_to_location":
-            client = ActionClient(self, NavigateTo, action_name)
-            goal = NavigateTo.Goal()
-            goal.location_name = params.get("location_name", "")
-            # ... send goal, wait for result ...
-            return True
-        return super()._call_action(action_name, cap_name, params)
+    def _call_action_typed(self, action_name, cap_name, params):
+        ...  # call your robot; return True on success
+        return super()._call_action_typed(action_name, cap_name, params)
+
+
+def main():
+    rclpy.init()
+    node = MyRobotDispatcher()
+    node.set_dispatch_config(make_dispatch_config(node))
+    # remote_grounding lets the planner replan through the grounding node
+    node.set_recovery_planner(
+        RecoveryPlanner(
+            RecoveryConfig(max_retries=1, safe_fallback="return_to_home"),
+            grounding_engine=node.remote_grounding,
+            registry=node.remote_grounding,
+        )
+    )
+    executor = MultiThreadedExecutor()  # the dispatcher needs more than one thread
+    executor.add_node(node)
+    executor.spin()
 ```
 
 ### Step 4: Report state changes
@@ -570,6 +634,41 @@ int main(int argc, char ** argv)
 ```
 
 `LinguaMixin` calls `/lingua/register_capability` on construction and re-registers on reconnect. State updates flow back over `/lingua/update_state`, matching the Python API exactly. See `include/ros2_lingua_cpp/lingua_mixin.hpp` for the full `LinguaCapability` struct definition and all available methods.
+
+---
+
+## Reviewing Plans Before They Run
+
+By default (`auto_execute:=true`), the grounding node sends every feasible plan to the dispatcher as soon as it is grounded, so the robot moves without anyone reviewing the plan. That keeps the demo and existing setups simple. **On a real robot, consider turning it off**:
+
+```bash
+ros2 launch ros2_lingua lingua.launch.py auto_execute:=false
+```
+
+With `auto_execute:=false`, `/lingua/ground` returns the plan (`dispatched: false`) and nothing runs until someone sends that `plan_json` to the `/lingua/execute` action. The grounding node logs which mode it is in at startup.
+
+You can also choose per request, whatever the node's setting: `plan_only: true` on a `GroundInstruction` request returns the plan without running it. The CLI always does this, then asks `Execute? [y/N]`. A request can opt out of execution but never force it, so `auto_execute:=false` can't be bypassed through `/lingua/ground`.
+
+A plan that isn't run straight away carries no `state` snapshot, because it could be out of date by the time the plan is approved. The dispatcher then tracks only the changes the plan itself makes.
+
+The web dashboard has no approve button yet: with `auto_execute:=false`, instructions sent from it are planned but not run.
+
+### Trust model
+
+ros2_lingua trusts every process on its ROS 2 graph. Anything that can reach the graph can:
+
+- register capabilities, or replace existing ones (`/lingua/register_capability`), and change the symbolic state (`/lingua/update_state`);
+- run plans, by publishing to `/lingua/current_plan` or sending `/lingua/execute` goals, and cancel them (`/lingua/cancel`). A plan names the action or service each step goes to, so a hand-written plan can direct the dispatcher at any `LinguaAction` or `LinguaService` server.
+
+`auto_execute:=false` puts a person between the language model and the robot. It is **not** access control: it does nothing about other processes publishing plans directly. Parameter types and limits, preconditions and unknown capabilities are checked when a plan is grounded. The dispatcher does not re-check plans it receives from elsewhere.
+
+To limit who can reach the graph:
+
+- give each robot its own `ROS_DOMAIN_ID`;
+- keep discovery on the machine when nothing else needs it: `ROS_LOCALHOST_ONLY=1` (Humble) or `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` (Jazzy);
+- use [SROS2](https://docs.ros.org/en/humble/Tutorials/Advanced/Security/Introducing-ros2-security.html) to say which nodes may use the `/lingua/*` topics, services and actions.
+
+The LLM API key is read from `LINGUA_LLM_API_KEY` in the grounding node's environment and is never exposed as a ROS parameter.
 
 ---
 
@@ -689,23 +788,70 @@ except LinguaError as e:
 
 ---
 
+## Recovery When a Step Fails
+
+By default a failed step ends the plan. Turn on recovery and the dispatcher tries, in order: **retry** the step, **replan** from the robot's current state, run a **safe fallback** capability, then give up.
+
+```bash
+ros2 launch ros2_lingua lingua.launch.py recovery:=true safe_fallback:=return_to_home
+```
+
+Replanning runs in the grounding node, where the LLM and the registry are: the dispatcher calls `/lingua/replan` with its view of the state, and the backward chainer skips work that is already done. The dispatcher never needs an API key. Each recovery step is reported on `/lingua/execution_status` (`STEP_RETRY`, `REPLANNING`, `FALLBACK`, `RECOVERY_FAILED`).
+
+| Dispatcher parameter | Default | Meaning |
+|---|---|---|
+| `recovery.enabled` | `false` | Build a recovery planner from these parameters |
+| `recovery.max_retries` | `2` | Retries per step |
+| `recovery.enable_replan` | `true` | Replan through `/lingua/replan` after retries run out |
+| `recovery.max_replans` | `1` | Replans per plan |
+| `recovery.safe_fallback` | `""` | Capability to run before giving up, e.g. `return_to_home`; empty for none |
+| `recovery.safe_fallback_params` | `"{}"` | The fallback's parameters, as a JSON object |
+| `recovery.replan_timeout_sec` | `30.0` | How long to wait for `/lingua/replan` |
+
+Recovery is off by default because retrying a failed physical action isn't always safe. Invalid values stop the dispatcher at startup.
+
+**Your own policy.** Define `make_recovery_planner(node, grounding)` in your `dispatch_config_module` and return a `RecoveryPlanner`, or a subclass with your own `on_step_failed()`. Pass `grounding` as both its `grounding_engine` and `registry` so it can replan. It takes precedence over the `recovery.*` parameters.
+
+```python
+from ros2_lingua_core import RecoveryConfig, RecoveryPlanner
+
+
+def make_recovery_planner(node, grounding):
+    config = RecoveryConfig(max_retries=0, max_replans=2, safe_fallback="sit_down")
+    return RecoveryPlanner(config, grounding_engine=grounding, registry=grounding)
+```
+
+---
+
 ## ROS 2 API Reference
 
 ### Services
 
 | Service | Type | Description |
 |---|---|---|
-| `/lingua/ground` | `GroundInstruction` | Ground a natural language instruction |
+| `/lingua/ground` | `GroundInstruction` | Ground a natural language instruction; returns the plan and its `plan_id`, and runs it unless `plan_only` is set or `auto_execute` is off |
 | `/lingua/register_capability` | `RegisterCapability` | Register a capability from any node |
 | `/lingua/update_state` | `UpdateState` | Set or clear state tokens |
+| `/lingua/cancel` | `std_srvs/Empty` | Cancel the running plan and any queued one |
+| `/lingua/replan` | `Replan` | Ground again from a given state without publishing the plan (used by the dispatcher's recovery) |
+
+### Actions
+
+| Action | Type | Description |
+|---|---|---|
+| `/lingua/execute` | `ExecutePlan` | Run a plan (the `plan_json` from `/lingua/ground`) and get its outcome. Feedback mirrors `ExecutionStatus`; cancelling the goal cancels the plan |
 
 ### Topics
 
-| Topic | Msg Type | Rate | Description |
+| Topic | Msg Type | QoS | Description |
 |---|---|---|---|
-| `/lingua/current_plan` | `std_msgs/String` | on change | Latest `ActionPlan` as JSON, plus `state`: the symbolic state when it was published |
-| `/lingua/capabilities` | `std_msgs/String` | 5 Hz | All registered capabilities as JSON |
-| `/lingua/execution_status` | `ExecutionStatus` | on change | Step-by-step execution progress |
+| `/lingua/current_plan` | `std_msgs/String` | reliable, volatile | Each plan from `/lingua/ground` as JSON, with its `plan_id`, `state` (the symbolic state when it was published) and each step's `ros_action`, `ros_service` and `postconditions` |
+| `/lingua/capabilities` | `std_msgs/String` | reliable, transient-local | All registered capabilities as JSON, on every registration and every 5 s |
+| `/lingua/execution_status` | `ExecutionStatus` | reliable, volatile | Progress of each plan: `plan_id`, `status`, `current_step`, `step_index` (-1 for plan-level events) and `message` |
+
+**Following a plan.** `/lingua/ground` publishes the plan (unless it is plan-only, see [Reviewing Plans Before They Run](#reviewing-plans-before-they-run)) and returns at once, before anything has run. To follow it, match `ExecutionStatus.plan_id` to the response's `plan_id`, or run the plan through `/lingua/execute` and wait for the result. Either way, a newer plan preempts the running one.
+
+**Delivery.** `success` is `false`, with a message saying so, when a plan is feasible but nothing is subscribed to `/lingua/current_plan` to receive it. This check counts any subscriber, so a monitor listening to the topic hides a missing dispatcher. `/lingua/current_plan` is deliberately not transient-local: a dispatcher that starts late must not run an old plan. `/lingua/capabilities` is transient-local so a late subscriber gets the current list. If you publish to it yourself, use a transient-local publisher, or the dispatcher won't match it.
 
 ### Python API Summary
 
@@ -823,6 +969,8 @@ ros2_lingua/
 │   ├── ros2_lingua/
 │   │   ├── grounding_node.py       # Exposes GroundingEngine as a ROS 2 service
 │   │   ├── dispatcher_node.py      # Executes ActionPlans over actions/services
+│   │   ├── dispatch_config.py      # DispatchConfig: map capabilities to typed actions/services
+│   │   ├── remote_grounding.py     # Lets the dispatcher's recovery replan via lingua/replan
 │   │   └── capability_mixin.py     # LinguaMixin for self-registering Python nodes
 │   ├── package.xml
 │   └── setup.py
@@ -838,9 +986,14 @@ ros2_lingua/
 │   ├── srv/
 │   │   ├── RegisterCapability.srv
 │   │   ├── GroundInstruction.srv
-│   │   └── UpdateState.srv
-│   └── msg/
-│       └── ExecutionStatus.msg
+│   │   ├── UpdateState.srv
+│   │   ├── LinguaService.srv
+│   │   └── Replan.srv
+│   ├── msg/
+│   │   └── ExecutionStatus.msg
+│   └── action/
+│       ├── LinguaAction.action
+│       └── ExecutePlan.action
 │
 ├── ros2_lingua_mock/               # Simulation layer: zero real hardware needed
 │   ├── ros2_lingua_mock/
@@ -901,7 +1054,7 @@ If you use `ros2_lingua` in your research or build on it, please cite:
 - [ ] **Voice input**: Whisper integration for spoken instructions
 - [ ] **Capability versioning**: track schema changes across robot software updates
 - [ ] **Parameter validation in the dispatcher**: reject malformed parameters before dispatch
-- [ ] **Error recovery planner**: automatic replanning on step failure
+- [x] **Error recovery planner**: retry, replan and safe fallback on step failure, configurable from launch files
 
 ---
 

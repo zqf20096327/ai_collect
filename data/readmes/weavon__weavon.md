@@ -1,13 +1,14 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/weavon-logo-dark.svg">
-    <img src="assets/weavon-logo.svg" width="148" alt="The Weavon panda, a minimalist black and white panda head">
-  </picture>
+  <a href="https://weavon.org/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/weavon-wordmark-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/weavon-wordmark-light.png">
+      <img src="assets/weavon-wordmark-light.png" width="740" alt="weavon">
+    </picture>
+  </a>
 </p>
 
-<h1 align="center">Weavon</h1>
-
-<p align="center"><strong>Fast Rust drop-in replacement for Pandoc 3.13.</strong><br>15.3x to 49.7x the speed of Pandoc 3.13 on 1 MB inputs. One 9.26 MB stripped ARM64 binary.</p>
+<p align="center">Drop-in Pandoc 3.13 in one Rust binary (9.26 MB benchmarked on macOS ARM64, 9.32 to 13.70 MB across release platforms).</p>
 
 <p align="center">
   <a href="https://weavon.org/"><strong>Website</strong></a> ·
@@ -20,9 +21,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/weavon/weavon/releases/tag/v0.2.0"><img alt="Release v0.2.0" src="https://img.shields.io/badge/release-v0.2.0-0b8075"></a>
-  <a href="https://weavon.org/dashboard.html"><img alt="Pandoc 3.13 parity 99.93%" src="https://img.shields.io/badge/Pandoc%203.13%20parity-99.93%25-0b8075"></a>
-  <a href="#licence"><img alt="Licence MIT or Apache-2.0" src="https://img.shields.io/badge/licence-MIT%20or%20Apache--2.0-0f172a"></a>
+  <a href="https://github.com/weavon/weavon/releases/tag/v0.2.0"><img alt="Release v0.2.0" src="https://img.shields.io/badge/release-v0.2.0-0b0b0b"></a>
+  <a href="https://weavon.org/dashboard.html"><img alt="Pandoc 3.13 parity 99.93%" src="https://img.shields.io/badge/Pandoc%203.13%20parity-99.93%25-0b0b0b"></a>
+  <a href="#licence"><img alt="Licence MIT or Apache-2.0" src="https://img.shields.io/badge/licence-MIT%20or%20Apache--2.0-262626"></a>
 </p>
 
 Weavon converts Markdown, HTML, Word, LaTeX, and other document formats.
@@ -194,6 +195,10 @@ and the second line names Weavon. Compat mode reads no configuration file and
 makes no network request that Pandoc does not make. Under any other name, the
 option `--compat=pandoc-3.13` turns on the same mode.
 
+Weavon defaults to MathML for HTML math to match Pandoc 3.11 through 3.13.
+If you compare output against older distribution packages such as Pandoc 3.10
+or earlier, pass `--math-method=plain` to Weavon for legacy `<span>` math.
+
 We compare Weavon with Pandoc 3.13. The conformance row gives the v0.2.0
 baseline result. The remaining rows describe the recorded test suites.
 
@@ -234,11 +239,24 @@ compressed DOCX corpus. The suffix `-nohl` means syntax highlighting is off.
 | `latex-json` | 26.06 | 24.47 | 41.28 | N/A | 574.36 | 22.0x |
 | `docx-json` | 54.65 | 53.83 | 95.48 | N/A | 1805.26 | 33.0x |
 
-The stripped ARM64 `dist` binary is 9,256,784 bytes (9.26 MB, 8.83 MiB).
-It is 120,736 bytes smaller than the v0.1.0 binary in this comparison.
-On macOS it links only to `/usr/lib/libSystem.B.dylib`.
+The benchmarked stripped macOS ARM64 `dist` binary is 9,256,784 bytes
+(9.26 MB, 8.83 MiB), 120,736 bytes smaller than the v0.1.0 baseline in this
+comparison. On macOS it links only to `/usr/lib/libSystem.B.dylib`.
+
+The published `v0.2.0` release binaries built in CI range from 9.32 MB on macOS
+ARM64 to 13.70 MB on Linux x86_64, with compressed downloads from 5.96 MB to
+6.92 MB.
+
+| Platform | Target | Stripped binary | Archive download |
+| --- | --- | ---: | ---: |
+| macOS ARM64 | `aarch64-apple-darwin` | 9,321,696 B (9.32 MB, 8.89 MiB) | 5,960,847 B (5.96 MB `.tar.gz`) |
+| macOS x86_64 | `x86_64-apple-darwin` | 11,923,016 B (11.92 MB, 11.37 MiB) | 6,483,049 B (6.48 MB `.tar.gz`) |
+| Linux ARM64 | `aarch64-unknown-linux-gnu` | 11,102,632 B (11.10 MB, 10.59 MiB) | 6,518,081 B (6.52 MB `.tar.gz`) |
+| Linux x86_64 | `x86_64-unknown-linux-gnu` | 13,695,232 B (13.70 MB, 13.06 MiB) | 6,920,710 B (6.92 MB `.tar.gz`) |
+| Windows x86_64 | `x86_64-pc-windows-msvc` | 12,074,496 B (12.07 MB, 11.52 MiB) | 6,504,055 B (6.50 MB `.zip`) |
+
 See [the full benchmark tables](docs/BENCHMARKS.md#weavon-v020) for
-peak memory and binary sizes.
+peak memory, platform binary sizes, and PDF engine benchmarks.
 
 ## Plugins and integrations
 
@@ -460,14 +478,15 @@ vulnerability.
 
 ## Implementation and provenance
 
-Weavon was built with heavy use of AI coding tools, so we do not describe it as
-a strict clean-room implementation.
+Weavon is an independent Rust implementation of Pandoc's behaviour, built with
+heavy use of AI coding tools and written without Pandoc source code or test
+files.
 
-In practice, the repository contains no Pandoc Haskell source code and no Pandoc
-test files, and project rules forbid reading Pandoc's Haskell source. Behavior
-is developed against the Pandoc manual, documented interfaces, and Pandoc 3.13
-run as a black-box test oracle. Pandoc runs only in the test tools, and the
-`weavon` binary never calls it.
+The repository contains no Pandoc Haskell source code and no Pandoc test files,
+and project rules forbid reading Pandoc's Haskell source. Behavior is developed
+against the Pandoc manual, documented interfaces, and Pandoc 3.13 run as a
+black-box test oracle. Pandoc runs only in the test tools, and the `weavon`
+binary never calls it.
 
 Several companion libraries that Pandoc uses have permissive licences, and
 Weavon ports parts of them, including `pandoc-types`, `doclayout`,

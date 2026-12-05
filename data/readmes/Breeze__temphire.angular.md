@@ -21,6 +21,7 @@ one model, authentication, and entity classes generated from the server's model.
 - [Prerequisites](#prerequisites)
 - [Running it](#running-it)
   - [Building for production](#building-for-production)
+  - [Running in Docker](#running-in-docker)
 - [Entity classes are generated](#entity-classes-are-generated)
 - [Quinn, the assistant](#quinn-the-assistant)
   - [Budgets and the usage page](#budgets-and-the-usage-page)
@@ -31,6 +32,7 @@ one model, authentication, and entity classes generated from the server's model.
   - [Angular as of version 22](#angular-as-of-version-22)
   - [Validation comes from the server](#validation-comes-from-the-server)
 - [Configuration](#configuration)
+- [Working on it with an AI assistant](#working-on-it-with-an-ai-assistant)
 - [Known gaps](#known-gaps)
 
 > **Built on Breeze 3.** TempHire uses [**Breeze 3**](https://github.com/Breeze/breeze-client-v3),
@@ -180,12 +182,31 @@ dotnet run -- --environment Production
 
 The `--` hands `--environment` to the server: `dotnet run` has an `--environment` option of its own,
 which only sets an environment variable, so without it the launch profile's `Development` stays:
-the sign-in page lists the sample users, errors carry stack traces and Swagger UI runs.  `build:server` builds with the `server` configuration in `angular.json`,
-which puts `index.html` straight into `wwwroot` rather than in the `browser/` folder Angular uses
-by default.
+the sign-in page lists the sample users, errors carry stack traces and Swagger UI runs.
+`build:server` builds with the `server` configuration in `angular.json`, which puts `index.html`
+straight into `wwwroot` rather than in the `browser/` folder Angular uses by default.
+
+Outside Development the server needs two certificates for its OAuth tokens, set through environment
+variables, and serves sign-in over HTTPS only: open `https://localhost:5001`.  The server's
+[Running in Production](https://github.com/Breeze/temphire.server#running-in-production) shows how
+to make the certificates and point the server at them; [Running in Docker](#running-in-docker)
+below is a complete configuration.
 
 `Program.cs` already serves static files and falls back to `index.html`, so the whole app is then
 available from the server's own origin and no CORS is involved.
+
+### Running in Docker
+
+`Dockerfile` builds one image with the server and the client, and `compose.yaml` runs it next to
+SQL Server, in the Production environment over HTTPS:
+
+```powershell
+.\docker\New-TempHireSecrets.ps1    # passwords and certificates, in ~/.temphire/docker
+docker compose up --build -d        # then https://localhost:8443
+```
+
+[docker/README.md](docker/README.md) has the details: what the script creates, Quinn with Ollama or
+Claude, the volumes, and what to change for a real deployment.
 
 ---
 
@@ -515,7 +536,7 @@ The client is meant to show current Angular, not just to run on it:
 
 ### Validation comes from the server
 
-> Validation uses IdeaBlade Validation 0.2.0: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
+> Validation uses IdeaBlade Validation 0.2.1: [`ideablade-validation`](https://www.npmjs.com/package/ideablade-validation)
 > on npm and [`IdeaBlade.Validation`](https://www.nuget.org/packages/IdeaBlade.Validation) on NuGet.
 > As with any 0.x version, its API may still change between minor versions.
 
@@ -678,6 +699,24 @@ The server's settings - connection strings, signing keys, allowed client origins
 are in [its README](https://github.com/Breeze/temphire.server#configuration).
 
 ---
+
+## Working on it with an AI assistant
+
+Changing TempHire, or building an application like it? [IdeaBlade
+docs](https://github.com/Breeze/ideablade-docs), from the same team, is an MCP server that gives AI
+coding assistants such as Claude Code the current documentation and code of Breeze 3, the Breeze
+.NET server, IdeaBlade Validation and TempHire itself, all three repositories. Assistants mostly
+remember Breeze 1.x and 2.x, and nothing of IdeaBlade Validation; with it, they look up the current
+API, and find the TempHire file that already does what they are about to write, as short passages
+with their source and a link.
+
+You run it yourself, in one Docker container, and a Claude Code plugin adds the skill that tells
+Claude to look things up before writing code. The Breeze 3 docs [set it up in three
+steps](https://breeze.github.io/breeze-client-v3/guide/ai-assistants#set-it-up-with-claude-code).
+
+It is not TempHire's own MCP server, which is Quinn's and lets an MCP client work with TempHire's
+data ([using it from Claude
+Code](https://github.com/Breeze/temphire.server#using-temphires-mcp-server-from-claude-code)).
 
 ## Known gaps
 

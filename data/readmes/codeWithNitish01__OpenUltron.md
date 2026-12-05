@@ -15,7 +15,9 @@ Free cloud models when they're faster, a local model when you're offline, and yo
 [![Local-first](https://img.shields.io/badge/local--first-127.0.0.1%20only-red)](#privacy-and-security)
 [![Built on OpenJarvis](https://img.shields.io/badge/built%20on-OpenJarvis%20(Stanford)-8c1515)](https://github.com/open-jarvis/OpenJarvis)
 
-[Quick start](#1-install) · [Free API keys](#3-free-nvidia-nemotron-api-key) · [Local LLM](#2-local-llm-ollama) · [Privacy](#privacy-and-security) · [Credits](#credits-openjarvis)
+[Quick start](#1-install) · [Free API keys](#3-free-nvidia-nemotron-api-key) · [Local LLM](#2-local-llm-ollama) · [Privacy](#privacy-and-security) · [Credits](#credits-openjarvis) · [Support](#support-ultron)
+
+<img src="assets/ultron-demo.gif" alt="The Ultron orb listening for its wake word, hearing a question, thinking, then speaking the answer" width="640">
 
 </div>
 
@@ -195,7 +197,7 @@ default_model = "jarvis-free"
 **Windows (desktop app with the orb):**
 
 ```powershell
-.venv\Scripts\pythonw.exe -m openjarvis.jarvis_desktop --open
+.venv\Scripts\pythonw.exe -m ultron.jarvis_desktop --open
 ```
 
 or double-click **`Start Jarvis.cmd`**. This starts OmniRoute and the Ultron server hidden, shows the tray icon and floating orb, and opens the HUD. Right-click the orb or tray icon for options (mute mic, private offline voice, quit).
@@ -291,6 +293,22 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Good first contributions: new wake-word 
 [![Star History](https://api.star-history.com/svg?repos=codeWithNitish01/OpenUltron&type=Date)](https://star-history.com/#codeWithNitish01/OpenUltron&Date)
 
 </div>
+
+---
+
+## Support Ultron
+
+Ultron is free and always will be. If it saves you time and you'd like to say thanks, you can send a tip in **USDT on the Ethereum network (ERC-20)**:
+
+<div align="center">
+
+<img src="assets/donate-usdt-erc20.png" alt="QR code for the USDT (ERC-20) donation address" width="200">
+
+`0x0FCC9898c5b9a3AC2961a05bAcd983405F3Bc584`
+
+</div>
+
+> **Send only USDT or ETH on the Ethereum network (ERC-20) to this address.** Tokens sent on another network (Tron/TRC-20, BNB Chain/BEP-20, and so on) can't be recovered. A ⭐ is just as welcome.
 
 ---
 

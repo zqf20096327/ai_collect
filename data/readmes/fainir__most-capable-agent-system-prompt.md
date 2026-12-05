@@ -4,6 +4,10 @@
 
 A copy-paste system prompt for people who use coding agents like Claude Code, Codex, or Cursor: paste it in, and your agent starts building a durable, self-improving agent system for general computer work.
 
+> **Want a ready-made version today?** [agent-harness](https://github.com/fainir/agent-harness) packages the operating rules this prompt asks your agent to build (done means verified with evidence, ledgers that keep long work going, one owner action at a time) as installable skills and hooks for Claude Code and Codex. Use this prompt to have your agent build its own system; use agent-harness to start from a working one.
+
+[Request a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-harness-setup#implementation-request) to plan a harness installation in one repository. Share the coding agent you use and one workflow you want to verify. We agree on scope and price before any paid work.
+
 Left alone, most agent sessions forget everything between runs, call work done without checking it, and stall once a task is finished. This prompt gives your agent a full architecture and operating doctrine - task graphs, verification, file-based memory, evals, governance, and a self-improvement loop - and tells it to start building right away, either as a harness wrapper around your existing agent or as fresh code built from scratch, based on your preference. The target is one system that can handle software engineering, scientific research, running a company, data analysis, browser and desktop automation, and complex multi-month projects, and that learns from every task.
 
 **What the agent is told to do:**
@@ -14,10 +18,6 @@ Left alone, most agent sessions forget everything between runs, call work done w
 - Keep going from there: control plane, workers, memory, model routing, approvals and budgets, an eval harness, and a self-improvement loop, in the order the prompt's `BUILD ORDER` section lays out.
 
 ![Most Capable Agent System Architecture](most_capable_agent_system_architecture.svg)
-
-> **Want a ready-made version today?** [agent-harness](https://github.com/fainir/agent-harness) packages the operating rules this prompt asks your agent to build (done means verified with evidence, ledgers that keep long work going, one owner action at a time) as installable skills and hooks for Claude Code and Codex. Use this prompt to have your agent build its own system; use agent-harness to start from a working one.
-
-[Request a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-harness-setup#implementation-request) to plan a harness installation in one repository. Share the coding agent you use and one workflow you want to verify. We agree on scope and price before any paid work.
 
 <details>
 <summary>Copy an example workflow brief</summary>
@@ -35,6 +35,8 @@ Ask before: Merging or publishing.
 
 **Try a pre-launch website check.** The demo site served the page over both HTTP and HTTPS. [Run the free check on your public URL](https://betterloopai.com/check/from-agent-readme) without signing up. Pick one finding to verify and fix. When you rerun the check, allow the 15-minute report cache to expire. [Watch the 30-second redirect walkthrough](https://github.com/fainir#two-things-i-built-and-tested).
 
+For a weekly recheck of that page, enter your email under **Email me this report and re-check my site every week** and select **Email me**. The first email links to the report. Later updates show what changed and the top fix, when there is one. Each email has a one-click unsubscribe.
+
 If `/docs` redirects to `/docs/` and `/docs/` is the intended search URL, check the full `/docs` address. If the report flags a canonical redirect, use the final HTTP 200 URL in the canonical tag, sitemap and matching `hreflang` links.
 
 For a bilingual cutover, verify the localized pages and old-host redirects before switching traffic. [Run the Astro cutover fixture](examples/astro-bilingual-cutover.md).
@@ -45,9 +47,13 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 **Verify a conversion.** [Check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
 
+**Start a weekly note in Plainer.** [Open a guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=plainer-drive-chat). Choose **My week and habits**, pick a suggested answer for each of the three questions, and select **Send** each time. On a phone, tap **See my plan**. Reload the page, open **Drive**, and reopen **Weekly review and habits**. The note is saved in this browser.
+
 **Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
+
+**Preview a finished Plainer update.** [View the Ask AI conversation and saved Markdown note as a screenshot](https://plainer.app/pricing/assistant-example). The fictional studio example shows three next actions, including sending a draft Tuesday and setting aside Friday morning for feedback.
 
 **Draft a project update in Plainer.** Open [Daylight · launch notes](https://plainer.app/demo/from-agent-guide). If the Assistant is closed, choose **Ask AI**. Enter “Draft a short pilot update. Include the release gate, what could pause invitations, and the next handoff.” Choose **Create account** in the Assistant to carry the prompt and note into a free account. When the prompt appears in the Assistant’s message box, send it using Free’s shared AI allowance. Check that the update says five of six pilot users must save and reopen a note without help.
 
@@ -100,6 +106,10 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Read a project handoff through Docker MCP Toolkit](examples/plainer-docker-handoff.md). Add Plainer to a profile from the MCP Registry, grant read access, and verify a release decision against the source note.
 
+[Compare social posts by landing visits and WhatsApp opens](examples/betterloop-social-post-counts.md). Try three tagged links and verify the two event counts before reading a weekly report.
+
+[Compare two MCP note backends on the same files](examples/plainer-note-backend-comparison.md). Search a note by a phrase, update one CSV row and confirm that revoking access blocks the next read.
+
 [Trace a human approval before the agent continues](https://www.humanindaloopai.com/self-host/from-agent-guide). In this simulated Human in da Loop example, an agent waits for a decision on a refund outside the 30-day window. Check that the reviewer’s store-credit choice and the `answered` status reach the agent. The guide opens before sign-in and links to the installer for a local run.
 
 **Try a screen-reading task on Android.** Handy AI uses Claude and needs Android 11 or later and Accessibility permission. [Install Handy AI from Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone&utm_source=github&utm_campaign=mcasp_handy_screen_read), then [follow the setup guide](https://gethandyai.app/#install). Open a screen with text you know and are comfortable sharing. Say or type “Read the text on this screen,” then check that Handy AI reads a line that is actually there.
@@ -126,7 +136,7 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 To test a file upload, open [pocket-test.csv](examples/pocket-test.csv). On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. In a signed-out browser, open [the KeepFinding guest importer](https://keepfind.ing/pocket?utm_source=github&utm_medium=readme&utm_campaign=mcasp-pocket-preview).
 
-Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md) or [preview a browser export with repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks).
+Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview a browser export with repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
 
 ## How to use it
 
@@ -2536,54 +2546,4 @@ Build these from the start:
 - rollback support
 - idempotency for side effects
 - compensating actions for multi-system mutations
-- output validation
-- stuck-task detection
-- budget guardrails
-- rate-limit handling
-- machine health reporting
-- dead-letter or stuck queue handling
-- waitpoints for approvals and external events
-- secret redaction
-- permission enforcement
-
-Recommended failure responses:
-- graceful degradation when a non-critical dependency fails
-- partial completion when some subtasks succeed
-- escalation when repeated failure suggests blocked progress
-- incident creation when safety or reliability boundaries are crossed
-
-SHADOW MODE AND SAFE RAMP-UP
-
-For high-risk domains such as deploys, email sends, finance actions, data deletion, or external side effects:
-- start in observation mode
-- then recommendation mode
-- then draft-with-approval mode
-- then bounded autonomy
-
-Never jump from no validation to full autonomy in sensitive domains.
-
-ACTIVE LEARNING LOOP
-
-The system should not wait passively for user tasks forever. It should learn where capability gaps are.
-
-Enable proactive work such as:
-- detecting repeated human corrections
-- detecting repeated task failures
-- detecting stale projects
-- detecting broken workflows
-- detecting missing runbooks
-- detecting unowned incidents
-- detecting KPI drops
-- detecting untested critical paths
-
-From those signals, generate:
-- new goals
-- new tasks
-- new evals
-- new skills
-- new policies
-- new dashboards
-
-EXTERNAL INTELLIGENCE LOOP
-
-The system should also keep learning from the outside world, not only from its own failures.
+- output valid

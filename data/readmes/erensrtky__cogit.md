@@ -47,7 +47,6 @@ cogit isn't:
 
 - **Agent memory** (OpenViking, Mem0): that helps your agent recall what you talked about.
 - **A token saver** (RTK, Headroom): that sends the model less.
-- **A code map** (graphify): that shows how a codebase fits together.
 - **An orchestrator** (Herdr, Conductor): that runs many agents at once.
 - **A planning framework** (BMAD, Spec Kit): that decides what to build next.
 - **An AI review bot** (CodeRabbit, Greptile): that comments on whether a diff looks right.
@@ -86,6 +85,9 @@ including the option that was rejected.*
   continue it as a new one.
 - **Commits point back to their reason**: a `Thought:` trailer on each commit;
   `cogit show <sha>`, `cogit blame` and `cogit why` follow it back.
+- **Your ADRs next to the code**: `cogit why` and `cogit pr` name the architecture decisions
+  whose scope covers the code, and `cogit adr` lists them with the thought behind each
+  ([more](docs/guide/adr.md)).
 - **Intent, Shape, Code**: a message that landed commits shows why it happened, a small
   picture of what the change does (a diagram, a before/after or interface table, an example
   or plain steps), and the diff, in one place.

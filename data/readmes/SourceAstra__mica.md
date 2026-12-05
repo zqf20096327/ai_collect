@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-2d6a4f?style=flat-square" alt="AGPL-3.0" /></a>&nbsp;<img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square" alt="Python 3.12+" />&nbsp;<img src="https://img.shields.io/badge/React-19-20232A?style=flat-square" alt="React 19" />&nbsp;<img src="https://img.shields.io/badge/Storage-SQLite%20WAL-003B57?style=flat-square" alt="SQLite WAL" />&nbsp;<img src="https://img.shields.io/badge/MCP-6%20Primitives-2d6a4f?style=flat-square" alt="MCP Native" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2d6a4f?style=flat-square" alt="MIT" /></a>&nbsp;<img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square" alt="Python 3.12+" />&nbsp;<img src="https://img.shields.io/badge/React-19-20232A?style=flat-square" alt="React 19" />&nbsp;<img src="https://img.shields.io/badge/Storage-SQLite%20WAL-003B57?style=flat-square" alt="SQLite WAL" />&nbsp;<img src="https://img.shields.io/badge/MCP-6%20Primitives-2d6a4f?style=flat-square" alt="MCP Native" />
 </p>
 
 <p align="center">
@@ -18,6 +18,16 @@
 
 > **「已知 ≠ 不感兴趣」·「没有原文行号的 AI 总结只是新垃圾」·「私有文档不该为云端模型打工」**  
 > Mica 是一台装在你自己电脑上的个人 AI 智库：0 Docker、单机 SQLite、日均模型成本 **< ¥0.05**。
+
+**主要对象：研发工程师 · 架构师 · 独立研究者 · 知识创作者**——持续跟踪技术领域、需要为每个判断留下可回查证据的人。
+
+`RSS 订阅降噪` · `AI 资讯筛选` · `论文阅读` · `技术文档伴读精读` · `个人知识库` · `知识管理` · `本地优先` · `自托管` · `MCP 接入` · `手机推送` · `一键创作输出`
+
+<p align="center">
+  <img src="docs/screenshots/mica-hero-15s.gif" alt="Mica 15 秒无声实机演示：今日简报 → 认知画像 → 伴读 → 创作工坊" width="100%" />
+  <br />
+  <sub>▲ <b>15 秒无声实机速览</b> · 完整 60 秒有声演示见下方「<a href="#演示视频">演示视频</a>」</sub>
+</p>
 
 ---
 
@@ -35,7 +45,7 @@
 
 ## 为什么不用 RSS + Obsidian + ChatGPT？
 
-如果你是工程师、研究者或深度技术创作者，大概每天都在经历这四重内耗：
+如果你是研发工程师、架构师、独立研究者或知识创作者，大概每天都在经历这四重内耗：
 
 | 你现在的日常 | 用 Mica 之后 |
 | :--- | :--- |
@@ -44,7 +54,6 @@
 | 好文章丢进笔记软件就再也没打开过，写方案、做选型时满世界重搜出处 | 一键入库自动抓全文并**锚定起止行号**，全库问答与写作每句都能点回原文第几行 |
 | 通用 AI 记不住你的研究语境，也不敢把本机私有文档与压测数据喂给云端 | **单机 SQLite 本地闭环，私有资料物理不出本机**，原生 MCP 直连 Cursor / Claude |
 
-<!-- 提示：录好 15 秒无声实机 MP4 拖入 GitHub 后，可直接替换下方的静态 PNG，转化率最高 -->
 <p align="center">
   <img src="docs/screenshots/01-today.png" alt="Mica 今日简报：跨源态势综述、五因子评分拆解、智库冲突预警与问题探针" width="100%" />
   <br />
@@ -156,9 +165,9 @@ pip install -e backend
 
 ---
 
-## 开源协议
+## 许可协议
 
-基于 [GNU Affero 通用公共许可证 v3.0（AGPL-3.0）](LICENSE) 开源。
+Mica 100% 开源：后端源码（`backend/`）、前端源码（`frontend/`）、构建与打包脚本、文档全部基于 [MIT 许可证](LICENSE) 开放——可自由使用、修改、再分发与商用。
 
 ---
 

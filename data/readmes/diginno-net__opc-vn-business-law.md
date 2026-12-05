@@ -29,6 +29,12 @@ Dành cho chủ hộ kinh doanh, freelancer, người mới thành lập công t
 | `references/07-risk-and-red-flags.md` | Rủi ro, cờ đỏ, khi nào chuyển luật sư |
 | `references/08-sources.md` | Nguồn chính thức, quy trình cập nhật |
 | [09 — HKD và hóa đơn](<references/09-hkd-tax-invoices.md>) | Tách TNCN/GTGT HKD, doanh thu đa kênh, ngưỡng, hóa đơn điện tử và xử lý sai sót |
+| [10 — Báo cáo sử dụng lao động](<references/10-labor-usage-report.md>) | Mẫu 01/PLI: hạn 05/6 và 05/12, kênh nộp Hà Nội (congvieclam, hces.vn), kê khai, ký số, lưu hồ sơ phòng thanh tra; checklist ở `assets/checklist-bao-cao-su-dung-lao-dong.md` |
+| [11 — Báo cáo lao động cuối năm](<references/11-year-end-labor-reports.md>) | 7 báo cáo thường được liệt kê cuối năm: bảng hạn và căn cứ, câu hỏi tự xác định diện phải nộp (DN văn phòng nhỏ thường 5/7), kỳ 6 tháng hay quên, nguồn số liệu, checklist, kinh nghiệm thực tế |
+| [Checklist tuân thủ](<assets/checklist-tuan-thu-doanh-nghiep.md>) | 85 nghĩa vụ thường gặp của DN nhỏ mới thành lập, chia 10 nhóm: câu hỏi tự kiểm, khi nào rà, văn bản để tra (đầu mối), hồ sơ nên lưu; lịch việc trong năm; bài học khi rà |
+| [Template Lark Base checklist tuân thủ](https://due-tmdt46k.sg.larksuite.com/base/QgygbUHdcasUbJsBOk5lwJicgnX) | Bản Lark Base của checklist tuân thủ: 6 bảng liên kết, tiến độ theo nhóm, ưu tiên gợi ý, kinh nghiệm thực tế 54 mục. Mở link → ••• → Tạo bản sao |
+| [Checklist thủ tục đăng ký](<assets/checklist-thu-tuc-dang-ky-kinh-doanh.md>) | 29 thủ tục đăng ký doanh nghiệp và hộ kinh doanh, đối chiếu bản gốc NĐ 168/2025, NĐ 296/2026, TT 68/2025 + TT 121/2026: số mẫu, hồ sơ, thời hạn, bẫy hay gặp, căn cứ từng dòng; bảng tra tình huống và việc làm sau khi có kết quả |
+| [Danh bạ Sở Nội vụ](<assets/danh-ba-so-noi-vu-34-tinh.md>) | Địa chỉ, email chung của Sở Nội vụ 34 tỉnh, thành; công văn, hạn và kênh nộp báo cáo tiền lương, thưởng Tết 2027 theo tỉnh (đợt 11/2026) |
 | `assets/` | Checklist, mẫu điều lệ, bộ câu hỏi tư vấn |
 | `scripts/so_sanh_thue.py` | Tính nhanh thuế % doanh thu vs kê khai |
 | `evals/evals.json` | Bộ kiểm thử gợi ý cho skill |
@@ -151,8 +157,12 @@ Ghi công đề xuất:
 3. Chạy đủ ba lệnh ở mục **Kiểm tra**; với câu trả lời skill, chấm rubric riêng theo hướng dẫn eval.
 4. Mở pull request mô tả văn bản/nguồn thay đổi.
 
+**Góp kinh nghiệm thực tế (không cần sửa code):** mở issue theo mẫu *Chia sẻ kinh nghiệm tuân thủ* — ghi số mục trong [checklist tuân thủ](<assets/checklist-tuan-thu-doanh-nghiep.md>), tỉnh/thành, thời điểm, chuyện đã xảy ra, cách xử lý và nguồn. Ẩn danh trước khi gửi. Kinh nghiệm được đưa vào mục *Kinh nghiệm thực tế* với nhãn [CĐ #số-issue] sau khi đối chiếu nguồn.
+
 ## Phiên bản
 
+- **1.4.0** — 05/12/2026 — thêm bộ 7 báo cáo lao động cuối năm (tự xác định diện phải nộp, kỳ 6 tháng hay quên, kinh nghiệm thực tế); ghi nhận TT 58/2026/TT-BYT thay TT 19/2016 cho báo cáo y tế lao động từ 15/01/2027; 1 kịch bản đánh giá.
+- **1.3.0** — 05/12/2026 — thêm báo cáo tình hình sử dụng lao động (Mẫu 01/PLI), checklist tuân thủ 85 nghĩa vụ kèm kinh nghiệm thực tế và mẫu issue góp kinh nghiệm; 3 kịch bản đánh giá. **Đã tạo GitHub Release v1.3.0** (gồm cả thay đổi 1.1.0 và 1.2.0); căn cứ lao động dẫn qua công văn, chưa đọc lại bản gốc.
 - **1.2.0** — 30/10/2026 — bổ sung HKD và hóa đơn điện tử, routing và 5 kịch bản đánh giá; hoàn thiện/kiểm thử local 31/10. Bản cập nhật mã nguồn, **chưa tạo tag/GitHub Release 1.2.0**; nguồn đã đọc không đồng nghĩa khóa toàn bộ hiệu lực.
 - **1.1.0** — 28–29/10/2026 — kiểm điều kiện thuế trước mô phỏng, bỏ mặc định tỷ lệ, bổ sung TT99 và nguồn miễn/giảm 2026, regression test và rubric; đã tích hợp main, không đồng nghĩa tạo GitHub Release.
 - **1.0.2** — 18/10/2026 — cập nhật link repo public, giữ nguyên nội dung pháp lý.

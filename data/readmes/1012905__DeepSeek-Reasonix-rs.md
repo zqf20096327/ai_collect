@@ -19,10 +19,17 @@
   <a href="./docs/SPEC.md">Spec</a>
 </p>
 
-<p align="center"><strong>Open source · GPLv3 · runs on your computer, model of your choice</strong></p>
-<h3 align="center">An open-source coding agent for your terminal, desktop, browser and editor.</h3>
-<p align="center">It reads your project, edits files and runs commands and tests. Have it ask before each step, or work on its own within limits you set. Files its edit tools changed can be rewound. New here? Start with the Studio desktop app.</p>
-<p align="center">Maintained by <strong>@1012905</strong>. Adapted from Reasonix by <strong>Huahui Yu</strong>.</p>
+<p align="center"><strong>Open source · GPLv3 · runs on your computer, model
+of your choice</strong></p> <h3 align="center">An open-source coding agent
+for your terminal, desktop, browser, and any ACP host.</h3> <p
+align="center">It reads your project, edits files and runs commands and
+tests.
+
+Have it ask before each step, or work on its own within limits you set.
+Files its edit tools changed can be rewound. New here? Start with the Studio
+desktop app.</p> <p align="center">Maintained by <strong>@1012905</strong>.
+
+Adapted from Reasonix by <strong>Huahui Yu</strong>.</p>
 
 <br/>
 
@@ -42,22 +49,25 @@ You pick the model: a DeepSeek preset is built in, any OpenAI-compatible service
 
 Download, add a model key, open a project. New here? Start with the Studio desktop app.
 
+> [!WARNING]
+> The 0.9.0 binaries have been withdrawn; please use 0.10.0 or a later release.
+
 1. Download and install the desktop app, Reasonix Studio, from this
    repository's [releases](https://github.com/1012905/DeepSeek-Reasonix-rs/releases?q=studio-v&expanded=true) — every `studio-v*` tag packages
-   Studio and the `reasonix` CLI. No tag in this repository yet?
+   Studio and the `reasonix-rs` CLI. No tag in this repository yet?
    [Build from source](#build-from-source).
 2. Open it and enter your model provider and key when asked.
 3. Open your project folder and write what you want, for example "add retry on failure to the http client".
 4. At the level you chose, it stops and asks before anything that needs your say-so. Allow it to continue, or refuse.
 
-Prefer a terminal? The release archives carry the `reasonix` CLI beside the Studio packages (or [build it from source](#cli)); run `reasonix setup` to pick a model, then run `reasonix`. See [Install](#install) and [Quick start](#quick-start).
+Prefer a terminal? The release archives carry the `reasonix-rs` CLI beside the Studio packages (or [build it from source](#cli)); run `reasonix-rs setup` to pick a model, then run `reasonix-rs`. See [Install](#install) and [Quick start](#quick-start).
 
 ## Four ways to use it
 
 - **Desktop app (Studio).** A graphical app; the best place to start.
-- **Terminal.** A full-screen text interface; `reasonix run "task"` also works in scripts.
-- **Browser.** `reasonix web` opens a web interface on your own machine.
-- **Editor.** Install the extension in VS Code; other editors that support ACP (Agent Client Protocol, a common way for an editor to connect to an AI assistant) can connect to `reasonix acp`.
+- **Terminal.** A full-screen text interface; `reasonix-rs run "task"` also works in scripts.
+- **Browser.** `reasonix-rs web` opens a web interface on your own machine.
+- **Editor.** No packaged editor extension ships with this 2.x line. Any editor or host that speaks ACP v1 (Agent Client Protocol) can connect to `reasonix-rs acp`; see [ACP editor integration](./docs/ACP.md).
 
 All four are the same program underneath. What follows is for advanced users and contributors.
 
@@ -65,7 +75,7 @@ All four are the same program underneath. What follows is for advanced users and
 
 DeepSeek Harness (`dsh`) can hand a task to Reasonix as a subagent over ACP. This repository publishes a plugin index for it:
 
-1. Run `reasonix setup` on the machine that runs `dsh`. In the DSH Web UI turn on Custom plugin markets (Plugins, More) and add this index in the Discover tab: `https://raw.githubusercontent.com/1012905/DeepSeek-Reasonix-rs/studio/integrations/dsh-plugin/market-index.json`
+1. Run `reasonix-rs setup` on the machine that runs `dsh`. In the DSH Web UI turn on Custom plugin markets (Plugins, More) and add this index in the Discover tab: `https://raw.githubusercontent.com/1012905/DeepSeek-Reasonix-rs/studio/integrations/dsh-plugin/market-index.json`
 2. Install "Reasonix subagent" from it.
 3. Open the plugin's page and turn its switch on. While it is off the model has no `reasonix` tool and may run `reasonix -p` in its own shell, which looks like a delegation and is not one.
 
@@ -78,7 +88,7 @@ Reasonix ships on two lines. See the [version roadmap announcement](https://gith
 | Line | Branch | Status | Get it |
 | --- | --- | --- | --- |
 | **Reasonix 2.x** | `studio` (this branch) | Active development | [Studio releases](https://github.com/1012905/DeepSeek-Reasonix-rs/releases?q=studio-v&expanded=true) |
-| **Reasonix 1.x** | [`main-v2`](https://github.com/esengine/DeepSeek-Reasonix/tree/main-v2) | Maintenance / stable | `npm i -g reasonix` · [desktop download](https://reasonix.io/?download=desktop#start) |
+| **Reasonix 1.x** | [`main-v2`](https://github.com/esengine/DeepSeek-Reasonix/tree/main-v2) | Maintenance / stable | `npm i -g reasonix` · [desktop download](https://1012905.github.io/DeepSeek-Reasonix-rs/#install) |
 
 - **Want something stable?** Stay on 1.x. It keeps receiving bug fixes,
   provider/API compatibility, updater and security fixes; its core architecture
@@ -89,7 +99,7 @@ Reasonix ships on two lines. See the [version roadmap announcement](https://gith
 Valuable fixes, tests and behaviour from 1.x are reviewed one by one and ported
 or reimplemented on 2.x where they fit the new architecture.
 
-- [Moving from 1.x to 2.x](./docs/MIGRATING.md): what the two lines share, and
+- [Moving from 1.x to 2.x](./docs/MIGRATION.md) (provided with 0.10.0): what the two lines share, and
   how to run both on one machine without losing sessions.
 - [2.x roadmap](./docs/ROADMAP.md): what 2.x still has to deliver, how it ships,
   and the decisions still open.
@@ -104,19 +114,19 @@ Technical highlights for advanced users.
   OpenAI-compatible endpoint is a config entry, not new code. Optionally run
   two models together (executor + planner) in separate, cache-stable sessions.
 - **Plugin-driven.** MCP servers contribute tools, prompts, and resources;
-  Extension Protocol v1 sidecars can also intercept runtime events, contribute
+  Extension Protocol v2 sidecars can also intercept runtime events, contribute
   Providers and structured UI, and ship versioned plugin packages.
 - **Cache-aware context maintenance.** Startup injects a small stable environment
   summary, stale tool output is snipped/pruned before summary compaction, and the
   built-in tool schema contract is documented for regression review.
-- **Zero-friction distribution.** `CGO_ENABLED=0` single binary; cross-compile
-  to six targets with one command. The result is a fully self-contained static
-  binary — nothing to install on the target machine beyond the binary itself.
+- **Single-binary distribution.** The kernel builds to one `reasonix-rs` binary
+  per supported target; release packaging for the six release triples lives in
+  `scripts/`.
 
 ## Install
 
 This branch is **Reasonix 2.x**. Its desktop app is Reasonix Studio; the CLI,
-Studio, and editor integrations all run the same local Reasonix engine.
+Studio, and ACP hosts all run the same local Reasonix engine.
 
 ### Reasonix Studio (2.x)
 
@@ -131,6 +141,11 @@ pre-releases):
 | Windows | Installer `-installer.exe` or portable `.zip` | x64 |
 | Linux | `.deb`, `.rpm`, or `.AppImage` (download only) | x64 (`amd64`) / ARM64 (`arm64`, aarch64) |
 
+> [!NOTE]
+> There is no automatic upgrade from 0.9.0 (including the upstream build): reinstall 0.10.0 and use the first-launch import wizard, or run `reasonix-rs import --from ~/.reasonix` to migrate your previous config and sessions.
+>
+> This release changes the user-facing identity: app identifier `io.github.1012905.reasonix-rs-studio`, install directory `%LOCALAPPDATA%\Programs\Reasonix Studio (Rust)`, data directory `~/.reasonix-rs`, CLI binary `reasonix-rs`.
+
 No `studio-v*` tag has been cut in this repository yet — until the first
 one, [build from source](#build-from-source). The pipeline that produces
 these artifacts is [documented](./docs/STUDIO_RELEASE.md).
@@ -138,7 +153,7 @@ these artifacts is [documented](./docs/STUDIO_RELEASE.md).
 Every package ships with a `.minisig` signature, and the release carries
 `SHA256SUMS`. Once installed, Studio updates itself in place.
 
-The same release also carries the 2.x `reasonix` CLI as archives for
+The same release also carries the 2.x `reasonix-rs` CLI as archives for
 `darwin|linux|windows × amd64|arm64`.
 
 The npm and Homebrew channels still belong to the upstream 1.x line — this
@@ -146,6 +161,22 @@ repository's CLI ships as release archives and from source. Publishing to
 npm or Homebrew from this line is gated behind `STUDIO_PUBLISHES_CLI` and
 awaits its own endpoints (the npm `reasonix` name and the tap are
 upstream's).
+
+### Data directory and importing from an older install
+
+This build keeps its data under `~/.reasonix-rs` on macOS/Linux and
+`%APPDATA%\reasonix-rs` on Windows; it does not share the upstream
+`~/.reasonix` root. To bring config, provider keys, sessions, MCP settings and
+preferences over from an upstream or 0.9.0 install:
+
+```sh
+reasonix-rs import --from ~/.reasonix --dry-run   # preview, write nothing
+reasonix-rs import --from ~/.reasonix             # copy into ~/.reasonix-rs
+```
+
+The importer copies only; the source directory is left intact. Full details,
+the rollback-to-0.3.0 data note, and the directory map are in
+[Migration](./docs/MIGRATION.md).
 
 ### Reasonix 1.x (upstream)
 
@@ -158,18 +189,43 @@ brew install esengine/reasonix/reasonix   # macOS
 ```
 
 The 1.x desktop app is on the
-[official download page](https://reasonix.io/?download=desktop#start). Windows
+[download page for this repository](https://1012905.github.io/DeepSeek-Reasonix-rs/#install). Windows
 installers are code-signed with a Certum code-signing certificate.
 
-### VS Code extension
+### VS Code extension: not supported on this line
 
-The extension does not bundle the CLI; it starts your local `reasonix acp`
-backend and adds native chat, editor context, tool-call approvals, model
-selection, and workspace sessions. Install the 1.x CLI first.
+No VS Code extension for this Rust 2.x line is shipped or validated in this
+repository.
 
-- **VS Code:** [install from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=SivanLiu.reasonix-agent)
-- **VSCodium / Eclipse Theia:** [install from Open VSX Registry](https://open-vsx.org/extension/SivanLiu/reasonix-agent)
-- **Extension ID:** `SivanLiu.reasonix-agent` · [source and usage guide](https://github.com/SivanCola/reasonix-vscode)
+The Marketplace extension `SivanLiu.reasonix-agent`
+([source](https://github.com/SivanCola/reasonix-vscode), v0.3.3) targets the
+Reasonix 1.x (`main-v2`) Go kernel: its host test suite runs against a
+main-v2-shaped fake ACP server, and its README directs users to the 1.x npm
+CLI.
+
+It is not a supported client for this build.
+
+What was checked against this Rust backend:
+
+- The extension repository's headless `smoke:acp` probe starts `reasonix-rs acp`
+  and negotiates `initialize`, `session/new`, `session/list`, mode and
+  config-option switches, and `session/close`/`delete` without a model call;
+  it passes against the release binary.
+- The extension-host path was **not** exercised here: webview chat, the
+  unsaved-buffer filesystem overlay, VS Code terminals, approval cards,
+  native session resume/reconnect, and the model/effort pickers.
+- The extension's `test:vscode` suite downloads and launches a VS Code
+  Electron host against the fake ACP server, so it neither runs on a headless
+  gate nor drives this backend.
+
+Alternatives:
+
+- Use the terminal (`reasonix-rs`, `reasonix-rs run`), the Studio desktop app, or
+  the browser UI (`reasonix-rs web`).
+- Build your own ACP v1 client against `reasonix-rs acp` over stdio NDJSON; the
+  wire surface is documented in [ACP](./docs/ACP.md).
+- Delegate to Reasonix from DeepSeek Harness as a subagent over ACP
+  ([DSH](./docs/DSH.md)).
 
 ### Build from source
 
@@ -184,12 +240,17 @@ cd DeepSeek-Reasonix-rs
 
 #### CLI
 
-The CLI build requires **Go 1.25+**. The module pins a `toolchain` directive;
-keep `GOTOOLCHAIN=auto` so Go downloads the pinned toolchain, or install it.
+The CLI build requires the pinned **Rust 1.99.1** toolchain
+(`rust-toolchain.toml`; `rustup` downloads it on first build).
 
 ```sh
-make build      # -> bin/reasonix(.exe)
-make cross      # -> dist/ (darwin|linux|windows × amd64|arm64)
+cargo build --workspace --release   # -> target/release/reasonix-rs(.exe)
+```
+
+The `reasonix-studio-host` binary builds from the same workspace:
+
+```sh
+cargo build -p reasonix-studio-host --release
 ```
 
 #### Studio
@@ -200,9 +261,9 @@ stable Rust toolchain**; on Linux, cargo also needs the Tauri system libraries
 `librsvg2-dev`).
 
 ```sh
-make studio                        # build and launch the app
-make studio-tauri-test             # frontend build + vitest wire-parity witness
-make studio-tauri-check            # cargo check of the Rust shell
+pnpm -C desktop-tauri tauri dev    # build and launch the app
+pnpm -C desktop-tauri test          # frontend build + vitest wire-parity witness
+cargo check --manifest-path desktop-tauri/src-tauri/Cargo.toml
 ```
 
 Packaging is unsigned locally: `pnpm -C desktop-tauri tauri build` writes the
@@ -218,9 +279,9 @@ setup is needed.
 ### CLI / TUI
 
 ```sh
-reasonix setup                      # configure a provider and model
-reasonix                            # start an interactive session
-reasonix run "implement the TODOs in main.go"
+reasonix-rs setup                      # configure a provider and model
+reasonix-rs                            # start an interactive session
+reasonix-rs run "implement the TODOs in main.go"
 ```
 
 In an interactive session, run `/init` when you want Reasonix to create project
@@ -243,12 +304,11 @@ For advanced CLI usage and configuration, see the **[CLI reference](./docs/CLI.m
 - **Agent presets:** [Session Agent compositions](./docs/AGENT_COMPOSITIONS.md)
 - **Engineering & migration:** [Spec](./docs/SPEC.md) ·
   [Task contracts & pause policy](./docs/TASK_CONTRACT.md) ·
-  [Tool contract](./docs/TOOL_CONTRACT.md) · [Moving from 1.x to 2.x](./docs/MIGRATING.md) ·
+  [Tool contract](./docs/TOOL_CONTRACT.md) · [Moving from 1.x to 2.x](./docs/MIGRATION.md) ·
   [2.x roadmap](./docs/ROADMAP.md)
 - **Extension development:** [Skills](./docs/SKILLS.md) · [Extensions](./docs/EXTENSIONS.md) ·
   [Plugin packages and Manifest v1](./docs/PLUGIN_PACKAGES.md) ·
-  [Extension Protocol](./docs/EXTENSION_PROTOCOL.md) ·
-  [Go SDK and starter](./sdk/go/README.md)
+  [Extension Protocol](./docs/EXTENSION_PROTOCOL.md)
 
 ## Star History
 
@@ -266,7 +326,7 @@ For advanced CLI usage and configuration, see the **[CLI reference](./docs/CLI.m
 
 A small list of folks whose work has shaped Reasonix the most — the current top
 20 contributors by commit count. The full contributor graph is on
-[GitHub](https://github.com/esengine/DeepSeek-Reasonix/graphs/contributors?all=1).
+[GitHub](https://github.com/1012905/DeepSeek-Reasonix-rs/graphs/contributors?all=1).
 
 <!-- reasonix-top-contributors:start -->
 | Contributor | Contributor | Contributor | Contributor |
@@ -281,8 +341,8 @@ A small list of folks whose work has shaped Reasonix the most — the current to
 Special thanks to [**Bernardxu123**](https://github.com/Bernardxu123) for designing the project logo and intro video.
 
 <p align="center">
-  <a href="https://github.com/esengine/DeepSeek-Reasonix/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=esengine/DeepSeek-Reasonix&max=100&columns=12" alt="Contributors to esengine/DeepSeek-Reasonix" width="860"/>
+  <a href="https://github.com/1012905/DeepSeek-Reasonix-rs/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=1012905/DeepSeek-Reasonix-rs&max=100&columns=12" alt="Contributors to 1012905/DeepSeek-Reasonix-rs" width="860"/>
   </a>
 </p>
 
@@ -293,5 +353,5 @@ Special thanks to [**Bernardxu123**](https://github.com/Bernardxu123) for design
 <p align="center">
   <sub>GPL-3.0-only — see <a href="./LICENSE">LICENSE</a> and <a href="./NOTICE">NOTICE</a></sub>
   <br/>
-  <sub>Built by the community at <a href="https://github.com/esengine/DeepSeek-Reasonix/graphs/contributors">esengine/DeepSeek-Reasonix</a></sub>
+  <sub>Built by the community at <a href="https://github.com/1012905/DeepSeek-Reasonix-rs/graphs/contributors">1012905/DeepSeek-Reasonix-rs</a></sub>
 </p>

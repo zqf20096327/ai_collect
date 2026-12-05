@@ -5,6 +5,8 @@
 > **MCP OpenStack Operations Server**: A comprehensive MCP (Model Context Protocol) server providing OpenStack project management and monitoring capabilities with built-in safety controls and single-project scope.
 
 [![MCPVault: claimed](https://mcpvault.io/badge/mcp-openstack-ops.svg?theme=dark)](https://mcpvault.io/servers/mcp-openstack-ops/health?utm_source=external_badge&utm_medium=referral&utm_campaign=mcp_health_report)
+[![Canopii Trust Score](https://index.canopii.dev/api/badge/call518/MCP-OpenStack-Ops)](https://index.canopii.dev/server/call518/MCP-OpenStack-Ops)
+[![call518/MCP-OpenStack-Ops MCP server](https://glama.ai/mcp/servers/call518/MCP-OpenStack-Ops/badges/score.svg)](https://glama.ai/mcp/servers/call518/MCP-OpenStack-Ops)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
@@ -204,6 +206,13 @@ To let the assistant create, change or delete resources, set
 `ALLOW_MODIFY_OPERATIONS=true` (or turn on **Allow modify operations** in the
 Claude Desktop form) and restart the server. OpenStack policy still decides
 what the account may do.
+
+## Try it on Glama
+
+MCP-OpenStack-Ops is listed on [Glama](https://glama.ai/mcp/servers/call518/MCP-OpenStack-Ops). There you can:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Features
 
@@ -605,7 +614,4 @@ live on a Kolla-Ansible cloud with Octavia, as their Notes state.
 | **L7 Rule Management** 🆕 | | | |
 | `openstack loadbalancer l7rule list` | `get_load_balancer_l7_rules` | ✅ | L7 rule listing. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): listed |
 | `openstack loadbalancer l7rule create` | `set_load_balancer_l7_rule` (action="create") | ✅ | L7 rule creation. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): a `PATH STARTS_WITH` rule reached ACTIVE and took effect on traffic |
-| `openstack loadbalancer l7rule delete` | `set_load_balancer_l7_rule` (action="delete") | ✅ | L7 rule deletion. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): deleted and gone from the listing. Until 2026-11-29 deleting an unknown rule ID was reported as accepted; it is now an error. 2026-11-29 UTC check (Kolla 2026.2 lab): an unknown rule ID returned Octavia's 404 |
-| `openstack loadbalancer l7rule set` | N/A | ❌ Not implemented | No registered tool/action for this CLI operation |
-| `openstack loadbalancer l7rule show` | `get_load_balancer_l7_rules` | ✅ | L7 rule details. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): shown through the listing |
-| `openstack loadbalancer l7rule unset` | N/A | ❌ Not implemented | No registered tool/action for this CLI operatio
+| `openstack loadbalancer l7rule delete` | `set_load_balancer_l7_rule` (action="delete") | ✅ | L7 rule deletion. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): deleted and gone from the listing. Until 2026-11-29 deleting

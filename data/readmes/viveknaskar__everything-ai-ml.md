@@ -275,6 +275,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Three.js Skills for Claude Code](https://github.com/CloudAI-X/threejs-skills) — MIT set of 13 skills that give Claude Code current three.js r186 knowledge (scenes, materials, shaders, WebGPU/TSL, React Three Fiber, glTF pipelines, performance) plus a Common Mistakes list of outdated APIs models still reach for
 - [papercraft – Pop-Up Papercraft Style Agent Skill](https://github.com/xikhar/papercraft) — MIT agent skill for Claude Code, Codex, Cursor and others that builds games, three.js scenes, web pages, animations and MP4 videos in a handcrafted pop-up paper style, with reusable paper, hinge, lighting and lens code and a measure-and-critique loop
 - [Apple Design Skill – HIG Design Reviewer for Coding Agents](https://github.com/dickwu/apple-design-skill) — MIT agent skill that reviews and improves mobile and desktop UI against 123 pages of Apple's Human Interface Guidelines, translating them for Flutter, React Native, Tauri, Electron, SwiftUI, UIKit and AppKit; works with Claude Code, Cursor and Codex
+- [unslop-anything – Agent Skill That Fixes AI-Looking UI](https://github.com/erkamyaman/unslop-anything) — MIT agent skill for Claude Code, Codex, Cursor, OpenCode, Gemini CLI and Copilot that finds and fixes AI-looking UI and UX in mobile apps, web apps and websites with 37 detector rules and a 24-point score, informed by a study of 5 million app-store reviews; includes styles like Material 3, iOS native, monochrome and editorial
 - [Introduction to Agent2Agent (A2A) Protocol – Google Cloud](https://www.youtube.com/watch?v=Fbr_Solax1w) — Google Cloud video introducing the Agent2Agent protocol for agent interoperability
 - [AI Agents Series – FuturMinds (YouTube Playlist)](https://www.youtube.com/playlist?list=PL51gEhIbWzJESLuGJUGkG2VZzrPO0H0Rc) — YouTube playlist covering AI agent concepts and tutorials
 - [AI Agents for Beginners – Microsoft](https://github.com/microsoft/ai-agents-for-beginners) — Free MIT course from Microsoft with 18 lessons, each with text, code and a short video, covering agent design patterns (tool use, planning, multi-agent, metacognition), agentic RAG, MCP and A2A, context engineering, memory, computer use, security and production deployment
@@ -291,6 +292,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Orbi – Open-Source Coding Agent for GitHub Issues](https://github.com/orbi-build/orbi) — Self-hostable (AGPL-3.0) agent that implements labeled GitHub Issues in isolated worktrees, runs tests, opens PRs, and merges after a separate AI review
 - [deed.page – Hosting for AI Coding Agents](https://deed.page) — Lets an agent publish the HTML it builds to a public HTTPS link with one HTTP PUT or a remote MCP server, then update or delete it later with the owner token; MIT agent skill for Claude Code, Codex, Cursor and others
 - [Oh My Android – Android Emulator Control Panel with MCP Server](https://github.com/ateymoori/oh-my-android) — Free macOS app and built-in MCP server (18 tools) that lets Claude Code, Codex and Cursor see and drive the Android Emulator
+- [agy-fast – MCP Accelerator Plugin for Google Antigravity](https://github.com/INK-Q/agy-fast) — MIT, zero-dependency local MCP plugin for Google Antigravity (CLI, Desktop and IDE) that batches searches, symbol outlines, multi-file edits and build/test checks into single calls, cutting agent turns by about a third and token quota and upload traffic by 31–40%; also runs as a standalone MCP server
 
 ---
 
@@ -350,6 +352,7 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Three Proven Strategies for Optimizing AI Costs – Google Cloud](https://cloud.google.com/transform/three-proven-strategies-for-optimizing-ai-costs) — Google Cloud blog on strategies to reduce AI costs
 - [Reduce Cost and Improve Your AI Workloads – Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/reduce-cost-and-improve-your-ai-workloads) — Google Cloud blog on optimizing AI workload cost and performance
 - [Vertex AI Pricing](https://cloud.google.com/vertex-ai/pricing) — Official pricing page for Google Cloud's Vertex AI
+- [Free LLM API Hub](https://freellmapihub.com/) — Dated, sourced directory of free-tier and trial-credit LLM APIs for prototyping at zero cost
 
 ---
 
@@ -376,6 +379,8 @@ A curated collection of learning resources for Generative AI, Machine Learning, 
 - [Add Sources to Gemini Notebook – Google](https://support.google.com/gemininotebook/answer/16215270?hl=en) — Which documents, slides, sheets, audio, images, ebooks and notes you can add as notebook sources, and their size limits
 - [Use Chat in Gemini Notebook – Google](https://support.google.com/gemininotebook/answer/16179559?hl=en) — Ask questions about your own sources and get answers with clickable citations that jump to the quoted passage, and choose which sources each answer uses
 - [SIFT: The Four Moves – Mike Caulfield](https://hapgood.us/2019/06/19/sift-the-four-moves/) — Simple method for checking information online: Stop, Investigate the source, Find better coverage, Trace claims to their origin; useful for verifying AI-generated answers
+- [OpenWhispr – Open-Source Voice Dictation App](https://github.com/OpenWhispr/openwhispr) — MIT desktop app for macOS, Windows and Linux that types what you say into any app with a hotkey, using local Whisper or NVIDIA Parakeet models that keep audio on your device, or cloud models with your own keys; also transcribes meetings with speaker labels, keeps searchable notes and includes a voice AI assistant
+- [AppFlowy – Open-Source AI Workspace and Notion Alternative](https://appflowy.com/) — Open-source (AGPL-3.0) workspace for docs, wikis, databases and kanban boards, with built-in AI to ask questions of team wikis and summarize pages; desktop and mobile apps, and you can self-host it to keep control of your data
 
 ---
 

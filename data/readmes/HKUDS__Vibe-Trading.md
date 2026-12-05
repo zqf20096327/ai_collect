@@ -73,7 +73,7 @@
 
 ## 📰 News
 
-- **2026-12-05** 🛠️ **Research and memory fixes** — Report audit now checks explicit zero claims and preserves USD million/billion units. Event studies order dated observations, Clayton and Frank copulas stay accurate near independence, and Korean and Japanese kana memory queries can find matching entries. [#2498](https://github.com/HKUDS/Vibe-Trading/issues/2498) · [#2499](https://github.com/HKUDS/Vibe-Trading/issues/2499) · [#2458](https://github.com/HKUDS/Vibe-Trading/issues/2458) · [#2463](https://github.com/HKUDS/Vibe-Trading/issues/2463) · [#2489](https://github.com/HKUDS/Vibe-Trading/issues/2489)
+- **2026-12-05** 🛠️ **Research fixes and mootdx retirement** — Report audit now checks explicit zero claims and preserves USD million/billion units. Event studies order dated observations, Clayton and Frank copulas stay accurate near independence, and Korean and Japanese kana memory queries can find matching entries. The mootdx A-share source and bundled skill are removed; saved configurations should use `auto` or another source such as `tencent`. The default A-share source order is unchanged. OpenTelemetry API is capped below 1.46 for FastAPI logging compatibility. [#2498](https://github.com/HKUDS/Vibe-Trading/issues/2498) · [#2499](https://github.com/HKUDS/Vibe-Trading/issues/2499) · [#2458](https://github.com/HKUDS/Vibe-Trading/issues/2458) · [#2463](https://github.com/HKUDS/Vibe-Trading/issues/2463) · [#2489](https://github.com/HKUDS/Vibe-Trading/issues/2489) · [218ed435c](https://github.com/HKUDS/Vibe-Trading/commit/218ed435cdb89316a3432f08c9dd124809e7f5df) · [bfc999507](https://github.com/HKUDS/Vibe-Trading/commit/bfc999507416d9b820af95da9b4f842b1fd2c790)
 
 - **2026-12-04** 🛠️ **Trade journal fixes and Pixel Office retirement** — Broker journal imports now read comma decimals such as `12,50`, convert Excel fractional times in Futu and Eastmoney exports, and infer markets from Futu symbol suffixes when the Market column is missing. Pixel Office is no longer available in the Web, CLI, API, or agent tools. [fe5ce8983](https://github.com/HKUDS/Vibe-Trading/commit/fe5ce8983) · [9761d04e8](https://github.com/HKUDS/Vibe-Trading/commit/9761d04e8ea2253ff50d25f06a174dd00b56a705)
 
@@ -250,7 +250,7 @@ A missing interior return or non-positive/non-finite model wealth makes the peri
 
 ## 📡 Data Sources & Smart Fallback
 
-The loader supports **27 market-data sources**. With `source: "auto"`, it infers the market from the symbol and tries the configured sources in order. A backtest retries only symbols with no bars left after price validation and aggregation. An explicit `local` source or a `local:` symbol never falls back to the network.
+The loader supports **26 market-data sources**. With `source: "auto"`, it infers the market from the symbol and tries the configured sources in order. A backtest retries only symbols with no bars left after price validation and aggregation. An explicit `local` source or a `local:` symbol never falls back to the network.
 
 | Market | How a request is filled |
 |---|---|
@@ -776,8 +776,4 @@ Thank you to everyone who has contributed to Vibe-Trading.
 - @MikeCer — IBKR thread-local connection pool + snapshot quotes (#636)
 - @Shizoqua — `local` loader interval resampling (#467)
 - @roberttidball — FastMCP transport import compatibility (#469)
-- @yxhuang — bare-ticker resolution in the correlation matrix (#472, closes #471)
-- @Bortlesboat — stale `OPENAI_BASE_URL` provider-switch fix (#484, closes #482)
-- @ananaymital — preflight `EnvConfig` stale-cache fix (#479, closes #477)
-- @GabbaTauchi — reported the native zai streaming / base-URL bug (#758)
-- @warren618 / Haozhe Wu — the correlation regime backend integration, the zai provider streaming + base-URL resolution fix (#758), release integration, and op
+- @

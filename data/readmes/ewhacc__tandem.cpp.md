@@ -6,7 +6,7 @@ rest are read from RAM or the SSD. **It works with any MoE model llama.cpp suppo
 Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, gpt-oss-120b, GLM-4.5-Air and Qwen3.6-35B-A3B, from 22 GB to over 300 GB of weights.
 
 It is an independent project, not affiliated with ggml-org. Base: llama.cpp `f5222f25c` (2026-10-28, see `BASE_COMMIT`).
-Version **v0.5.2** (2026-11-27). Changes: [CHANGELOG.md](CHANGELOG.md).
+Version **v0.5.3** (2026-12-05). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Speed and quality at a glance
 
@@ -25,20 +25,21 @@ same day, on the same PC, with the same file and its own recommended settings. K
 | DeepSeek-V4.1-Flash Maya-S | RTX 5070 Ti 16 GB, **64 GB** | **9.2** | Maya: 4.7, with DSpark 4.6 |
 | DeepSeek-V4.1-Flash IQ2_XS (139 GiB of experts) | RTX 5070 Ti 16 GB, 64 GB | 13.3 | |
 
-When the model fits in RAM, Strata is faster on Qwen3.8; once it doesn't, tandem.cpp is. On long prompts read from the SSD the
-other engines are faster: 15.7k tokens take 51 s on the 32 GB row (Strata 47 s) and 21 s on the Maya-S 128 GB row (Maya 14 s).
+When the model fits in RAM, Strata is faster on Qwen3.8; once it doesn't, tandem.cpp is, on long prompts too: 15.7k tokens take
+19–30 s on the 32 GB row with v0.5.3 (Strata 47 s, same day, 2026-12-05). On the Maya-S 128 GB row Maya is faster on long
+prompts (21 s vs 14 s).
 CPUs: i5-14600KF (5090 rows), i5-12400F (5070 Ti rows). Full tables, prompt times and older comparisons with llama.cpp:
 [docs/results.md](docs/results.md).
 
 For a big card serving many concurrent streams, use [Tandem-vLLM](https://github.com/ewhacc/tandem) instead.
 
-## What's new in v0.5.1 (2026-11-27)
+## What's new in v0.5.3 (2026-12-05)
 
-- **The CPU/upload split now tunes itself on your PC and remembers it.** While it runs, tandem.cpp tries uploading slightly more
-  and slightly fewer of the missed experts than the rule says, and moves once one side is clearly faster. The result is saved per
-  model, GPU, RAM and thread count in `~/.cache/tandem/share-tune.tsv` and used from the next start. On a 16 GB card with 64 GB,
-  from the second run: Qwen3.8 IQ3_S 74 → 80 tok/s, IQ4_XS 47.6 → 50.5. The first run is about the same as v0.5.0 (the table
-  above). `LLAMA_MOE_SHARE_TUNE=0` turns it off; `LLAMA_MOE_TUNE_FILE` moves the file (`0`: no file).
+- **Long prompts up to 3× faster when the model is much bigger than RAM** ([below](#long-prompts-with-little-ram)). Qwen3.8 IQ3_S
+  on a 16 GB card with 32 GB, 15.7k tokens: 51 → 19–30 s; DeepSeek-V4.1 IQ2_XS on 64 GB: 199 → 61 s. Decode on the 32 GB row
+  is ~3% lower than before (more RAM is kept free during long prompts); PCs where the model fits in RAM are unchanged.
+- Top-k on CUDA and ROCm now gives the same result on every run when scores tie; before, the sparse-attention models
+  (Qwen3.8, DeepSeek-V4.1) could pick different keys from run to run.
 
 Earlier releases: [CHANGELOG.md](CHANGELOG.md).
 
@@ -93,6 +94,13 @@ and the plan says so. If the model fits in VRAM the launcher leaves the expert c
 
 What the launcher's plan and notes mean, `--dry-run`, calibration and other options: [docs/tuning.md](docs/tuning.md#the-launcher-tandem-runpy-in-detail).
 
+## Long prompts with little RAM
+
+When the experts that do not fit in VRAM are also more than your RAM, every prompt batch would read most of them from the SSD
+again. tandem.cpp then runs the whole prompt through the model one layer at a time instead, so each expert is read about once
+per prompt. It turns itself on in that case only (the log says `layer-major prompts`) and gives the same output.
+`LLAMA_LAYER_MAJOR=0` turns it off.
+
 ## Which model file
 
 Pick by RAM. Quality is the KL divergence of the next-token distribution against the original weights (Qwen3.8: the FP8 release; DeepSeek-V4.1: the official checkpoint), teacher-forced over about 8.6k tokens of greedy answers to 36 prompts; lower is better. Decode speed: tandem.cpp v0.5.0 (128 GB column: v0.4.0 except Maya-S), cold start, greedy, Qwen3.8 with the MTP head below.
@@ -130,7 +138,7 @@ LLAMA_MTP_DRAFT_VOCAB=100000 llama-server -m models/IQ3_S/Qwen3.8-Flash-Next-GSQ
 ```
 
 - The head ([ewhacc/qwen38-mtp-outq4_K-expsq4_K](https://huggingface.co/ewhacc/qwen38-mtp-outq4_K-expsq4_K), Qwen Community License 1.0) was made with `convert_hf_to_gguf.py --mtp` on the original checkpoint (Q8_0), then its output and expert tensors to Q4_K: `llama-quantize --allow-requantize --tensor-type output=q4_K --tensor-type _exps=q4_K qwen38-mtp-q8_0.gguf qwen38-mtp.gguf Q8_0`. That takes it from 3.6 to 1.8 GiB of VRAM with the same acceptance; the freed memory goes to the expert cache.
-- `--spec-draft-n-max 3` is best on 24 GB cards and 6–10 core CPUs; 4 on a 48 GB card.
+- `--spec-draft-n-max 3` is best on 16–24 GB cards and 6–10 core CPUs; 4 on 32 GB and larger cards.
 - `--spec-draft-sampling probabilistic` keeps sampled output exact (rejection sampling) and acceptance high at the model's default temperature.
 
 gpt-oss-120b with its EAGLE3 draft (`ggml-org/gpt-oss-120b-GGUF`):

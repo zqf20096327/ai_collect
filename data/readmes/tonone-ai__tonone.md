@@ -1,10 +1,10 @@
 # Tonone
 
-<a href="https://github.com/tonone-ai/tonone/releases/latest"><img src="https://img.shields.io/github/v/release/tonone-ai/tonone?label=version&color=green"></a> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Copilot%20CLI%20%7C%20Grok%20Build%20%7C%20Codex%20%7C%20Cursor-blue"> <a href="https://github.com/tonone-ai/tonone/stargazers"><img src="https://img.shields.io/github/stars/tonone-ai/tonone?style=social"></a>
+<a href="https://github.com/tonone-ai/tonone/releases/latest"><img src="https://img.shields.io/github/v/release/tonone-ai/tonone?label=version&color=green"></a> <img src="https://img.shields.io/badge/license-MIT-green"> <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Copilot%20CLI%20%7C%20Grok%20Build%20%7C%20Codex%20%7C%20Cursor%20%7C%20Capy-blue"> <a href="https://github.com/tonone-ai/tonone/stargazers"><img src="https://img.shields.io/github/stars/tonone-ai/tonone?style=social"></a>
 
 **Founder + Tonone = whole company.**
 
-140 specialist agents in 15 teams, plus 574 skills, for Claude Code, GitHub Copilot CLI, Grok Build, Codex, Cursor and Antigravity. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
+140 specialist agents in 15 teams, plus 574 skills, for Claude Code, GitHub Copilot CLI, Grok Build, Codex, Cursor, Antigravity and Capy. Tell the lead what you're building. It scopes the work into depth tiers, shows which specialists each tier uses and what it costs, then runs the one you pick. MIT licensed.
 
 ```bash
 claude plugin marketplace add tonone-ai/tonone
@@ -80,7 +80,7 @@ Grok runs Claude-format plugin hooks too. The ones that edit Claude Code's own s
 
 **Grok Bot** is xAI's cloud assistant, not a coding CLI, and has no SKILL.md or plugin import. Its only documented extension route is MCP: add a custom connector of type Remote HTTPS with `https://tonone.ai/mcp` for read-only lookup of agents and skills (it does not run them). Untested.
 
-### Codex, Cursor, Antigravity
+### Codex, Cursor, Antigravity, Capy
 
 All three read the same `SKILL.md` files and `AGENTS.md`, but each has its own agent format and plugin manifest. `scripts/gen-platforms.py` derives those into `portable/` (agents without Claude-only `model:`/`tools:` keys, Codex TOML agents, and a `tonone-core` plugin: 15 agents, 83 skills, no hooks). Skills that need Claude's plugin root (`apex-review`, `tonone-doctor`) are left out of it.
 
@@ -96,6 +96,8 @@ mkdir -p ~/.codex/agents && cp -n portable/codex/agents/*.toml ~/.codex/agents/ 
 ```
 
 **Cursor** (untested against a live Cursor): Customize -> From GitHub Repository -> `tonone-ai/tonone` (reads `.cursor-plugin/marketplace.json`). All 140 agents: `mkdir -p .cursor/agents && cp -n portable/agents/*.md .cursor/agents/`.
+
+**Capy** (untested against a live Capy): Settings -> MCP & plugins -> From GitHub repository -> `https://github.com/tonone-ai/tonone/tree/main/portable/capy`. Installs the 83 core skills, an `apex` router skill (routes to the `apex-*` skills and carries the 15 core agent definitions for dispatch as Capy subagents), plus the `tonone` MCP server (`npx -y tonone-mcp`, which routes to all 140 agents and 574 skills). Capy ignores plugin hooks and subagents, so those are Claude Code only. Updates need Sync in Capy.
 
 **Antigravity** (validated and installed with `agy`)
 

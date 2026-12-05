@@ -157,6 +157,15 @@ remapped.
 
 [Read more →](docs/customizing.md)
 
+### HTML in a note, shown like on GitHub
+
+READMEs often use HTML for a centred logo, badges or an image with a set width.
+Switch on **Show HTML rendered** to see it the way GitHub shows it, while the
+file keeps every line as you wrote it. In the VS Code extension it is on by
+default.
+
+[Read more →](docs/writing.md#html-in-a-note)
+
 ---
 
 ## 🤖 AI, local by default

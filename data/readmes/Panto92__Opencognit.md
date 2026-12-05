@@ -18,8 +18,6 @@ Run Claude Code, Codex, Gemini CLI, Kimi and Hermes side by side, let one of the
 
 **macOS** (Apple Silicon, beta) — in Terminal: `curl -fsSL https://opencognit.com/install.sh | sh`
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Panto92/Opencognit&type=Date&v=2)](https://star-history.com/#Panto92/Opencognit&Date)
-
 ⭐ **Like it? [Star OpenCognit on GitHub](https://github.com/Panto92/Opencognit)** — it helps others find it.
 
 
@@ -78,6 +76,14 @@ Live preview: the result right next to your agents.
 ![Atlas](docs/img/atlas.jpg)
 
 Atlas: the project as a brain map, one lobe per area. You see which agent works where and which areas changed today.
+
+![Code graph](docs/img/code-graph.jpg)
+
+Code graph: functions, calls and imports as a map, built locally with the open-source [Graphify](https://github.com/Graphify-Labs/graphify). Agents ask it what depends on a function before they change it, and every change shows who still uses it.
+
+![Styles](docs/img/styles.jpg)
+
+Three looks: OpenCognit, Graphit and Light.
 
 ## Privacy
 

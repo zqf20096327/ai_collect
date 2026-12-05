@@ -64,6 +64,29 @@ python -m pip install hermes-blind
 
 Confirm the installed release with `python -c "from importlib.metadata import version; print(version('hermes-blind'))"`.
 
+With Hermes Blind 0.4.0 or later, try recovery without using your own session history:
+
+```bash
+hermes-blind demo
+```
+
+The demo reads a bundled synthetic session and prints the original goal and
+constraint from its first user turn. It works offline and needs no model or
+existing session logs.
+
+### Recover a long agent session
+
+When the local Codex or Claude Code JSONL transcript is intact, extract the
+first user request as a Markdown anchor. Use the transcript path to pick the
+exact session:
+
+```bash
+hermes-blind apply --session /path/to/session.jsonl --format auto --turn 9 --out recovery.md
+```
+
+Replace `9` with the turn you want to label in the anchor. Review
+`recovery.md` before reusing it in another session or sharing it.
+
 From the project directory for an active Claude Code or Codex session:
 
 ```bash
@@ -124,11 +147,7 @@ It honors:
 
 If discovery is ambiguous or nothing matches, Blind exits instead of silently guessing.
 
-You can always provide the session file explicitly:
-
-```bash
-hermes-blind apply   --session /path/to/session.jsonl   --format auto   --turn 9   --out recovery.md
-```
+If you know the transcript path, [select the session explicitly](#recover-a-long-agent-session).
 
 Generated recovery files can contain user-authored session text. Inspect them before sharing externally.
 
@@ -176,7 +195,7 @@ codex plugin add hermes-blind@hermes-blind
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/hermes-labs-ai/hermes-blind --ref v0.3.2
+gemini extensions install https://github.com/hermes-labs-ai/hermes-blind --ref v0.4.0
 ```
 
 Important boundary: **Gemini CLI can host the Hermes Blind skill, but Hermes Blind does not currently recover Gemini session logs.** From Gemini, the skill can operate on a Claude Code or Codex session you name.
@@ -265,3 +284,5 @@ Review generated recovery artifacts before sharing them outside the environment 
 - [zer0dex](https://github.com/hermes-labs-ai/zer0dex) — Local agent recall without burdening the context window.
 
 Apache-2.0 License. See [LICENSE](LICENSE).
+
+To support Hermes Labs’ open-source maintenance, visit [GitHub Sponsors](https://github.com/sponsors/hermes-labs-ai?metadata_source=hermes-blind-readme).

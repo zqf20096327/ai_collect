@@ -23,9 +23,9 @@ Forge Neo Remi is a downstream branch of [Forge Neo](https://github.com/Haoming0
 ## Features
 
 - **Web interface**: light and dark themes, a phone layout, keyboard shortcuts and a command palette, and English / 简体中文 switching without a reload. Panels appear only for the models that support them, and **Workflow Advice** suggests settings for the loaded model.
-- **Queue and pipelines**: reorder, pause, edit, and duplicate jobs; search the job history. **Recipes** save reusable parameter sets, and **Linear Pipelines** chain prompt upsampling, generation, refinement, and finishing into one job. Open a run to see its own cache preview.
-- **Gallery and editing**: search and filter outputs, sort them into **Boards**, trace how an image was made (**lineage**), and compare two images side by side with a parameter diff. The img2img editor has layers, masks, and selections, and shows results in place on the canvas.
-- **Prompt tools**: tag completion, history and favorites, a **Prompt Upsampler**, and a **JSON Builder** for layout-aware models (MOSS-Image, FLUX.3, Bria Fibo 2.0).
+- **Queue and pipelines**: reorder, pause, edit, and duplicate jobs; search the job history. **Recipes** save reusable parameter sets, and **Linear Pipelines** chain prompt upsampling, generation, refinement, and finishing into one job. Open a run to see its own cache preview. Import legacy queues from the Queue menu. Live job progress stays visible when the WebSocket reconnects.
+- **Gallery and editing**: search and filter outputs, sort them into **Boards**, trace how an image was made (**lineage**), and compare two images side by side with a parameter diff. The img2img editor has layers, masks, and selections, and shows results in place on the canvas. New outputs appear automatically in the newest-first view.
+- **Prompt tools**: tag completion, history and favorites, a **Prompt Upsampler**, and a **JSON Builder** for layout-aware models (MOSS-Image, FLUX.3, Bria Fibo 2.0). The Networks editor reports when the browser cannot copy a generated prompt. Oversized training numbers are omitted from model summaries.
 - **Anima**: 2B, 2.9B, and 3.8B checkpoints, LoRA and ControlNet-LLLite reuse across model sizes, dedicated samplers and guidance methods, and **Anima Remi Presets** that switch off conflicting options before sampling ([details](docs/remi-webui/usage.md#anima-integration)).
 - **Apple Silicon**: runs on MPS with bounded caching of dequantized weights for unified memory.
 - **Extensions and API**: a versioned extension API (`remi.ui` v1) with manifests, a Diagnostics page, and a test harness; a documented REST and WebSocket API (`/api/v2`); and [built-in extensions](docs/remi-webui/usage.md#built-in-extensions) such as ADetailer, ControlNet, Detail Daemon, and the Anima tools.
@@ -62,7 +62,9 @@ cd forge-neo-remi
 
 **Windows**: clone the repository the same way, then run `webui-user.bat`.
 
-The `stable` branch is the latest [release](https://github.com/beautifulrem/forge-neo-remi/releases) (the 0.0.x *alpha* series; changes are listed in the [CHANGELOG](CHANGELOG.md)); update it with `git pull`. **Nightly** prereleases are built from every push to `remi` that passes the checks, and the `remi` branch itself is the development line. Before a new version first opens your data, Remi saves a snapshot of `remi-data/`, so you can roll back. See [Updating and Rolling Back](docs/remi-webui/usage.md#updating-and-rolling-back).
+The `stable` branch is the latest [release](https://github.com/beautifulrem/forge-neo-remi/releases) (the 0.0.x *alpha* series; changes are listed in the [CHANGELOG](CHANGELOG.md)); update it with `git pull`. Only the current **Nightly** prerelease is kept. It follows the tip of `remi` after its push checks pass; `remi` itself is the development line. Before a new version first opens your data, Remi saves a snapshot of `remi-data/`, so you can roll back. See [Updating and Rolling Back](docs/remi-webui/usage.md#updating-and-rolling-back).
+
+Backup listings and rotation skip unreadable or malformed snapshot manifests without deleting those folders.
 
 The first launch creates a virtual environment, installs the Python dependencies, builds the web interface, and serves it at `http://127.0.0.1:7860/`. Put checkpoints, VAEs, and text encoders under `models/` (or point Remi at an existing installation with `--forge-ref-a1111-home`), then pick them in the model bar at the top of the page.
 

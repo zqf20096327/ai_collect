@@ -1,8 +1,24 @@
+<!--
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+     https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Copyright 2026-present Gabby Contributors.
+-->
+
 <div align="center">
 
-<img width="200" height="200" alt="Gabby Logo" src="https://github.com/user-attachments/assets/e586a825-3c98-4a33-adec-08aed1263315" />
-
 # Gabby
+
+<img width="200" height="200" alt="Gabby Logo" src="https://github.com/user-attachments/assets/e586a825-3c98-4a33-adec-08aed1263315" />
 
 **A governed execution runtime for AI agents**
 
@@ -25,9 +41,16 @@ Gabby gives developers a clear runtime boundary for agent execution. A host appl
 
 Shape an agent’s role and response style through its instructions, skills, and host-provided preferences or reference material. Gabby carries that context into each run and applies configured controls to tool access and execution. The model generates the response; Gabby supplies the governed runtime around it. It works with existing models and does not train them or modify their weights.
 
+The custom persona builder uses the configured model provider to draft and review a role, behavior profile, and requested capabilities. Drafts require human approval, and tool and skill selections stay within the template's configured allowlists. See the [persona builder guide](docs/PERSONA_BUILDER.md).
+
 Gabby is complementary to agent orchestration frameworks such as LangChain, CrewAI, and IBM BeeAI. Those frameworks help developers compose agents and workflows; Gabby focuses on the runtime boundary for a configured agent: enforcing tool permissions and policies, applying approvals and verification, bounding execution, and returning traceable results. Gabby does not aim to replace an application's orchestration layer. It can serve as the governed execution runtime for an agent or workflow selected and coordinated by the host application.
 
 The runtime is asynchronous first, with synchronous convenience methods and a FastAPI service. The same agent definition can be used from Python or through the versioned HTTP API. Model providers, tools, retrieval, policy engines, verification, and tracing are replaceable through Python interfaces.
+
+Embedded applications can use `create_multi_tenant_app()` to serve named tenant routes, each with
+host-configured model aliases selected per request. The router requires a verified tenant claim and
+does not provision tenants or isolate host-owned tools and data stores. See the
+[multi-tenant routing guide](docs/MULTI_TENANT_ROUTING.md) for setup and security boundaries.
 
 Gabby governs agent execution inside the runtime. It is not a hosted multi-tenant control plane, an identity-management system, or the owner of application conversations and durable memory. Host applications remain responsible for caller identity, long-term state, and deployment-level isolation. See the [architecture](docs/ARCHITECTURE.md) and [threat model](docs/THREAT_MODEL.md) for these boundaries.
 
@@ -60,7 +83,7 @@ An agent definition composes a model, environment, skills, tools, knowledge sour
 | Tools and policies | Schema-validated tools, explicit permissions, JWT scope-based RBAC, approval hooks, bounded results, runtime policy enforcement |
 | Isolation | Optional per-run Docker or Podman sandboxing for supported shell/filesystem tools; configuration and host determine the effective boundary |
 | Knowledge | Bounded plain-text and Markdown ingestion, SQLite FTS5 and vector stores, hybrid retrieval contracts, pluggable embeddings and reranking |
-| Interfaces | Python API, FastAPI `/v1` run and SSE endpoints, generated TypeScript/Node.js, Go, and Rust clients |
+| Interfaces | Python API, FastAPI `/v1` run and SSE endpoints with optional embedded tenant/model routing, generated TypeScript/Node.js, Go, and Rust clients |
 | Observability | Structured execution traces and injectable event tracing |
 
 Review the [starter bundle pack](bundles/README.md) for source-reviewed support, SQL analyst, and

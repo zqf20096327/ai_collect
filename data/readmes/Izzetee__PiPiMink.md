@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="https://github.com/Izzetee/PiPiMink/actions/workflows/ci.yml"><img src="https://github.com/Izzetee/PiPiMink/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/Izzetee/PiPiMink/actions/workflows/security.yml"><img src="https://github.com/Izzetee/PiPiMink/actions/workflows/security.yml/badge.svg" alt="Security"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="License"></a>
 </p>
 
@@ -193,6 +192,10 @@ Benchmark scores feed directly into routing decisions as the secondary signal af
 Open `http://localhost:8080` — the setup wizard will guide you through configuring an admin key, adding providers, and discovering models.
 
 For file-based configuration or advanced setups (Azure AI Foundry, Authentik OAuth, local development), see **[SETUP.md](SETUP.md)**.
+
+On a container platform, `CONFIG_READONLY=true` stops all writes to `.env` and the providers file and `PROVIDERS_FILE` points to a mounted providers file; see [Running on a container platform](SETUP.md#running-on-a-container-platform).
+The schema is migrated automatically at start; to migrate once per release instead, see [SETUP.md](SETUP.md#database-migrations).
+On `SIGTERM`/`SIGINT` the server drains in-flight requests for up to `SHUTDOWN_TIMEOUT` (default `25s`) and exits `0`; see [SETUP.md](SETUP.md#configuration-reference) for `SHUTDOWN_TIMEOUT` and the container platform's grace period.
 
 ### Container image
 

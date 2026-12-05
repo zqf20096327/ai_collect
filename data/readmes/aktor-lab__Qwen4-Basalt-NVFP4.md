@@ -1,0 +1,455 @@
+![Qwen4-35B-A3B NVFP4 on Basalt — Lasse (@lasse_ai) & Niklas Lenz (@niklaslenz_ai)](assets/preview-banner.png)
+
+# Qwen4-35B-A3B NVFP4 on Basalt (NVIDIA Blackwell `sm_120` & `sm_121`)
+
+**Equal Collaborators:** **Lasse ([`Maxrio9`](https://github.com/Maxrio9) / `@lasse_ai`)** & **Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / `@niklaslenz_ai`)**
+
+Reproducible, stock-clock, bit-exact greedy parity-verified recipes for serving **Qwen4-35B-A3B NVFP4** on **Basalt** across NVIDIA Blackwell GPUs — from 16 GB consumer cards (`RTX 5060 Ti`, `5070 Ti`, `5080`) and 24–32 GB workstation/flagship GPUs (`RTX 5090`, `RTX PRO 4000/4500/5000`) to 96 GB workstations (`RTX PRO 6000`) and 121 GiB unified-memory Arm64 (`DGX Spark GB10`).
+
+---
+
+## Supported CUDA Hardware (Wide NVIDIA Blackwell Coverage)
+
+| Hardware Tier | Supported GPUs / Platforms | Public `Maxrio9/basalt` Branch | `tools/start.sh` Tier | Recommended Setup |
+|---|---|---|---|---|
+| **16 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX 5060 Ti 16 GB, RTX 5070 Ti 16 GB, RTX 5080 16 GB | [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) (`6278d542`) | `--tier 16gb` (`--mode dflash2 --dflash2 <dir>` for 8K) | `--mmap-experts --ple-io direct --kv int8 --kv-resident 0`: 8K DFlash2 (`--exp df2_max_t=8,a3b_down_stream_min=65`) — `c=1` **104.8 / 105.9 / 103.8 / 123.6 tok/s** decode (prose / code / conv / structured); `c=4` agg **154.4 / 152.7 / 152.5 / 165.7**; `c=8` agg **195.1 / 183.4 / 190.3 / 203.1**, measured on the shipped setup: official `85d2c8607e` pack + engine `6278d542` + pinned expert profile `2a49b086…` (`40,980 B`) + external RadixArk drafter via `--dflash2`, stock clocks (180 W), 8,192-token prompts, 256 greedy tokens ([receipt](receipts/rtx5060ti-16gb-shipped-config-requalify-20261205/RESULTS.md)). *Informational, different harness:* aktor-verify 0.1.5 on the official `85d2c8607e` pack + `6278d542` (`c=1`, greedy, thinking on, 8K) measured code `101.5–102.5` / prose `106.1–106.3 tok/s` decode. Or built-in MTP (`--spec 8`) for `128K+` context (`103.12 tok/s` at 128K, `<=14.4 GiB`, measured on engine `9e738488` with a self-converted pack (sha256 `e8aa71d2…`, not `85d2c8607e`); not yet re-measured on `85d2c8607e` + `6278d542`) |
+| **24–32 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX 5090 32 GB, RTX PRO 4000 / 4500 / 5000 Blackwell | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) (`d3ddafb4`, Unified RC2) | `--tier 32gb-5090` or `--tier 32gb-pro4500` | **NEW official cold `community-1` on stock 450 W RTX 5090, bundled-DF2 pack `85d2c8607e`, zero extra flags (per workload):** prose **454.2** / conv **531.2** / struct **1,190.9 tok/s** vs upstream `main` `407.6` / `502.1` / `1,035.4` (`+11.4%` / `+5.8%` / `+15.0%`; struct-weighted overall `877.4` vs `791.3`, ~75% of decoded tokens are greedy struct), `3,840/3,840` bit-exact. Built-in MTP still wins prose (`502.8`) and cold conv (`539.3`) — see [per-workload note](#per-workload-reporting-where-mtp-still-beats-dflash2). All `10,240/10,240` experts resident + DFlash2 (`--ple-io direct --kv int8`, `df2_max_t=40,df2_solo_policy=0,q80p_2048=1` on RTX 5090; `df2_max_t=8,df2_solo_policy=0,q80p_2048=1` on PRO 4500), **+9–12% `c=1` decode** (`589.1` cal / `658.6` fixed-prompt; `607.83` prior `40b56029` pre-`#1263` pack) on 5090 / **358.30** `c=1` · **523.00** `c=4` agg on PRO 4500, up to **512K** context on 32 GB |
+| **48–96 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX PRO 6000 Blackwell 96 GB | [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) (`d3ddafb4`, Unified RC2) | `--tier 96gb` | Full residency, DFlash2 (`--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0`): calibrated 8K DF2 **606.84 tok/s** `c=1` · **2,392.28 tok/s** `c=64`, `35,872/35,872` bit-exact (measured on engine `6278d542` (binary `a47d58bb…`), not `d3ddafb4`, with the legacy `4c3f4dbf3b` pack (sha256 `1352133c…`) + external RadixArk drafter and expert profile `ac2ea854…` (`81,940 B`), not the pinned bundled `85d2c8607e` + `2a49b086…`; **not yet re-measured** on the pinned setup; [receipt](receipts/rtxpro6000-rc2-unified-stack-6278d542-20261205/RESULTS.md)) · RC1 Tier-3 qualified — **~22.1K / ~21.6K tok/s** 32K / 131K `int8` QSA prefill · **493.03 tok/s** `c=1` · **957.52** `c=4` · **1,215.40** `c=8` (new PRO 6000 `c=8` record) · **1,707.09** `c=32` · **2,114.45** `c=64` decode (`37,306 MiB` peak, `0` OOMs) |
+| **Unified-Memory Arm64 & Windows-on-Arm (`sm_121`)** | NVIDIA DGX Spark GB10 121 GiB; RTX Spark / N1X laptops (source build) | [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) ([`8554b537`](https://github.com/Maxrio9/basalt/commit/8554b537fb1510ceefce948373e3e0274e33bddb)) | `--tier spark` | Zero-copy `--ple-io mapped` + full-graph DFlash2 (`--exp q80p_2048=1`). README setup on `8554b537` (legacy pack `4c3f4dbf3b` + external RadixArk drafter + pinned profile `2a49b086…`, stock clocks, aktor-verify 0.1.6, 1 request at 8K, [receipt](receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md)): decode code **99.72** / prose **119.80 tok/s**, 8K prefill **3,963 tok/s**. Earlier: the previous pin `cea5baa9` (Tier-3 qualify, [receipt](receipts/gb10-n1-cea5baa9-df2-exact-auto-tier3-20261205/RESULTS.md)) measured 8K DFlash2 `c=1` per-stream prose **109.56** / code **106.19** / conv **108.28** / structured **102.53 tok/s** on an unidentified `45,361,087,898 B` release-contract pack with no dflash2 section (neither legacy `4c3f4dbf3b` nor bundled `85d2c8607e`) + external RadixArk drafter and expert profile `ac2ea854…`; not yet re-measured in Tier-3 on the pinned legacy `4c3f4dbf3b` + `8554b537` + pinned profile. Earlier figures `100.77 tok/s` solo / `93.45 tok/s` Tier-3 balanced (median of code/prose/structured) / `90.75 tok/s` at 128K, `<=44 W` were measured on engine `40b560297b` (`#1263` rebase, superseded by `cea5baa9` and now the pinned `8554b537`) with an unhashed `Qwen4-35B-A3B-NVFP4.basalt` + external RadixArk drafter; not yet re-measured on the pinned setup |
+| **Multi-GPU Blackwell** | 2+ Blackwell GPUs (`sm_120`) | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) | Add `-- --gpu 0,1 --gpu-mode peer` | Peer expert tiering across multiple GPUs |
+
+> [!IMPORTANT]
+> **Requirement:** Basalt is built specifically for **NVIDIA Blackwell (`sm_120` / `sm_121`) + CUDA Toolkit 13.0+** (CMake 3.24+, Ninja, GCC 13+ on Linux or VS 2022 on Windows, Python 3.10+). Pre-Blackwell Ampere, Ada, and Hopper GPUs are not supported by Basalt.
+
+---
+
+## Install & Run with Your Coding Agent (Fail-Safe Copy-Paste Prompt)
+
+Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the right branch (Unified RC2 `d3ddafb4` on RTX 5090 / PRO 4000–5000 and PRO 6000, RC2 stack `6278d542` on 16 GB cards, `8554b537` on DGX Spark GB10), reuses local weights (an existing pack is **never** re-downloaded) or downloads the ready-to-run official bundled-DFlash2 `.basalt` pack `85d2c8607e` (no conversion, no separate drafter download), launches the server, and runs a live smoke test:
+
+```text
+Set up and run Qwen4-35B-A3B NVFP4 on Basalt locally using https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.
+Follow every step in order and stop immediately with the exact error if any preflight or check fails — do NOT guess or improvise workarounds.
+
+Safety guardrails (strict):
+- NEVER modify system NVIDIA drivers or the CUDA toolkit.
+- NEVER run sudo without asking me first.
+- NEVER kill unrelated GPU processes.
+- Keep all files inside a clean workspace directory (e.g. ./qwen4-basalt).
+
+Step 1 — Hardware, CUDA & disk preflight (run first):
+- Run:
+  nvidia-smi --query-gpu=name,compute_cap,memory.total --format=csv,noheader
+  nvcc --version
+  cmake --version
+  df -h .
+  free -h
+- If compute_cap < 12.0 or CUDA < 13.0, STOP immediately and explain that Basalt requires an NVIDIA Blackwell GPU (sm_120 / sm_121) and CUDA 13.0+.
+- Verify >= 48 GB free disk space for the prebuilt `.basalt` pack fast-path (>= 90 GB if falling back to safetensors + convert.py), and >= 24 GB host RAM for 16 GB offload tiers. If insufficient, STOP and ask me before downloading. (Skip the disk check if a `Qwen4-35B-A3B-NVFP4.basalt` pack already exists — it will be reused.)
+
+Step 2 — Auto-select the exact branch, CUDA arch, and launcher tier:
+- compute_cap 12.1 (DGX Spark GB10 / N1X): branch=qwen4-nvfp4-gb10 (commit 8554b537fb1510ceefce948373e3e0274e33bddb), arch=121, tier=spark, pack=4c3f4dbf3b, need_external_dflash2=yes (the aktor.json GB10 reference was measured on exactly this setup; the Tier-3 GB10 speeds were measured on other packs/profiles, see the GB10 notes; do not quote those as expected speeds for this install)
+- compute_cap 12.0 and VRAM >= 80 GB (RTX PRO 6000): branch=qwen4-nvfp4-pro6000 (commit d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c), arch=120, tier=96gb, pack=85d2c8607e (the published 2,392.28 tok/s c=64 / 606.84 c=1 figures were measured on 6278d542 with the legacy 4c3f4dbf3b pack and a different expert profile, not this setup; do not quote them as expected speeds for this install)
+- compute_cap 12.0 and VRAM 28-48 GB (RTX 5090 / PRO 4500 / PRO 5000): branch=qwen4-nvfp4 (commit d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c), arch=120, tier=32gb-5090 (use tier=32gb-pro4500 if this GPU is driving an active desktop display), pack=85d2c8607e
+- compute_cap 12.0 and VRAM 15-24 GB (RTX 5060 Ti / 5070 Ti / 5080): branch=qwen4-nvfp4-opt-candidates (commit 6278d54247f615a6103b7b917b87d6d173cfa13d), arch=120, tier=16gb, pack=85d2c8607e (default MTP recipe serves up to 128K; `--mode dflash2` is the 8K recipe. Expected 16 GB DFlash2 decode on this exact setup with --dflash2 <RadixArk dir>, stock clocks, 8K prompts, prose/code/conv/structured: c=1 104.8/105.9/103.8/123.6, c=4 154.4/152.7/152.5/165.7, c=8 195.1/183.4/190.3/203.1 tok/s; quote them per workload, never as one number)
+- On the 32gb-5090, 32gb-pro4500 and 96gb tiers, d3ddafb4 auto-selects the pack's bundled DFlash2 (`dflash2-nvfp4`) when the pack is 85d2c8607e, so NO external drafter is needed (need_external_dflash2=no) unless an existing legacy 4c3f4dbf3b pack is reused (see Step 4).
+- The 16gb tier is pinned to 6278d542, which does NOT have that auto-default (d3ddafb4's auto-DF2 was not exact on the 16 GB bundled pack, so 16 GB was re-pinned). Its default MTP recipe needs no drafter; for the 8K DFlash2 recipe pass `--dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2 dir>` as in section 5 (need_external_dflash2=yes for `--mode dflash2`).
+
+Step 3 — Clone & build Maxrio9/basalt:
+- git clone -b <branch> https://github.com/Maxrio9/basalt.git
+- cd basalt
+- git checkout <commit> and verify `git rev-parse HEAD` equals the 40-char commit from Step 2 (STOP on mismatch).
+- Install Python deps in a venv (pip install -r requirements.txt huggingface_hub)
+- Configure & build:
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=<arch> -DBASALT_MODELS=qwen4exp
+  cmake --build build --target basalt -j "$(nproc --ignore=2)"
+- Verify bin/basalt exists and bin/basalt --help exits 0.
+
+Step 4 — Discover existing local weights FIRST, then download ONLY what is missing (prebuilt pack fast-path):
+- Before downloading anything from Hugging Face, search the machine for existing weights, drafters, or `.basalt` packs across:
+  `~/.cache/huggingface/hub`, `$HF_HOME/hub`, `~/models`, `/data`, `/mnt`, and the current directory (or ask me where my local models live).
+- Specifically check for:
+  1. An existing `Qwen4-35B-A3B-NVFP4.basalt` pack (~42-43 GiB) — if found, reuse it directly and NEVER re-download it (zero-redownload upgrade rule). Identify it by exact byte size (`stat -c %s`):
+     - 46176601478 bytes = bundled-DFlash2 pack 85d2c8607e (sha256 40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9): on the 32gb-5090 / 32gb-pro4500 / 96gb tiers launch WITHOUT `--dflash2` (d3ddafb4 auto-selects `dflash2-nvfp4`); on the 16gb tier (6278d542, no auto-default) and on GB10 pass the external `--dflash2` dir for DFlash2.
+     - 45373384493 bytes = legacy pack 4c3f4dbf3b (sha256 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625): keep it, do NOT download the 46 GB 85d2c8607e pack; reuse or fetch only the ~754 MiB `RadixArk/Qwen4-35B-A3B-Dflash2` directory and pass `--dflash2 <dir>` (bit-exact with the bundled section, `3,840/3,840` tokens).
+     - Any other size = self-converted pack: treat like the legacy pack (external `--dflash2`).
+  2. Existing `RadixArk/Qwen4-35B-A3B-NVFP4` (or `Qwen/Qwen4-35B-A3B`) safetensors — if found locally, convert directly into `./models/Qwen4-35B-A3B-NVFP4.basalt` instead of downloading anything.
+  3. An existing `RadixArk/Qwen4-35B-A3B-Dflash2` drafter directory (~754 MiB) — reuse it whenever an external drafter is needed (legacy/self-converted pack, or GB10).
+- If neither a `.basalt` pack nor local safetensors exist, download the official prebuilt pack (RECOMMENDED fast-path, skips convert.py entirely). On sm_120 this is the ONLY download — DFlash2 is bundled inside it:
+  hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --revision 85d2c8607e --local-dir ./models
+  echo "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9  ./models/Qwen4-35B-A3B-NVFP4.basalt" | sha256sum -c -
+  (Apache-2.0, by Jesus Gulfo / jesdga; 46,176,601,478 bytes / ~43.0 GiB. The pack's HF README at this revision is stale and still says DFlash2 is not included — the file does carry the DFlash2 section. If sha256sum fails, delete the file, re-download once, and STOP if it fails again.)
+  On DGX Spark GB10 (8554b537; the GB10 recipe is qualified on the legacy pack + external drafter) download the legacy pack instead: `--revision 4c3f4dbf3b`, sha256 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625, plus the external drafter below.
+- Fallback ONLY if the prebuilt pack is unavailable or I ask for it: download `RadixArk/Qwen4-35B-A3B-NVFP4` -> `./models/RadixArk--Qwen4-35B-A3B-NVFP4` and convert from inside the basalt repo:
+  python3 tools/convert/convert.py \
+    --checkpoint <local_or_downloaded_nvfp4_dir> \
+    --out ./models/Qwen4-35B-A3B-NVFP4.basalt \
+    --workers "$(nproc --ignore=2)" --force
+- External DFlash2 drafter ONLY when `need_external_dflash2=yes` (GB10, or a reused legacy 4c3f4dbf3b / self-converted pack) and not already present: `hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir ./models/RadixArk--Qwen4-35B-A3B-Dflash2`
+- Verify the resolved `.basalt` pack exists and is ~42-43 GiB. (`scripts/install.sh --download-weights` in the recipes repo applies all of these rules automatically.)
+
+Step 5 — Clone recipes, dry-run, launch & smoke test:
+- git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git
+- Run dry-run first and inspect the resolved command:
+  ./Qwen4-Basalt-NVFP4/tools/start.sh --tier <tier> --basalt-bin ./basalt/bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt [--dflash2 "$PWD/models/RadixArk--Qwen4-35B-A3B-Dflash2"  # only if need_external_dflash2=yes; use an absolute path (start.sh also makes it absolute) because basalt serve changes into its install root] --host 127.0.0.1 --port 8080 --dry-run
+  (start.sh detects the pack by size: bundled 85d2c8607e -> no --dflash2 on sm_120; legacy 4c3f4dbf3b -> auto-discovers ./models/RadixArk--Qwen4-35B-A3B-Dflash2 and prints a zero-redownload notice.)
+- Start the server on 127.0.0.1:8080, poll http://127.0.0.1:8080/v1/models until ready, then send a real /v1/chat/completions smoke test ("Write a 2-sentence summary of why NVFP4 works well on NVIDIA Blackwell.").
+- Report back: measured decode tok/s, GPU VRAM used (nvidia-smi), live API URL (http://127.0.0.1:8080/v1), and the exact one-line restart command.
+
+Step 6 — Verify with aktor-verify (final step):
+- With the server still running, run: uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes (`./basalt` is your Basalt checkout; adjust the path)
+- Exit 0: report success and show the receipt.png path. Exit 2 or 3: do NOT report success; show the receipt and the failing check. Exit 1: show the error.
+```
+
+---
+
+## 4-Step Manual Install, Download & Run
+
+### 1. Build Basalt
+
+Requires **CUDA Toolkit 13.0+**, CMake `>= 3.24`, Ninja, GCC 13+ (Linux) or VS 2022 (Windows), and Python 3.10+.
+
+```bash
+# Pick the branch for your GPU:
+#   RTX 5090 / RTX PRO 4500 (sm_120): -b qwen4-nvfp4            -DCMAKE_CUDA_ARCHITECTURES=120
+#   RTX PRO 6000 96 GB (sm_120):      -b qwen4-nvfp4-pro6000    -DCMAKE_CUDA_ARCHITECTURES=120
+#   DGX Spark GB10 (sm_121):          -b qwen4-nvfp4-gb10       -DCMAKE_CUDA_ARCHITECTURES=121
+#   RTX 5060 Ti 16 GB (sm_120):       -b qwen4-nvfp4-opt-candidates -DCMAKE_CUDA_ARCHITECTURES=120
+
+# Pinned commit per branch (ENGINE_PIN.json is the source of truth):
+#   qwen4-nvfp4, qwen4-nvfp4-pro6000:  d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c  (Unified RC2 + auto-default DFlash2)
+#   qwen4-nvfp4-opt-candidates (16 GB): 6278d54247f615a6103b7b917b87d6d173cfa13d  (RC2 stack, no auto-default)
+#   qwen4-nvfp4-gb10:                   8554b537fb1510ceefce948373e3e0274e33bddb
+BRANCH=qwen4-nvfp4                                   # set from the list above
+COMMIT=d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c      # the pinned commit for $BRANCH
+git clone -b "$BRANCH" https://github.com/Maxrio9/basalt.git
+cd basalt
+git checkout "$COMMIT"
+test "$(git rev-parse HEAD)" = "$COMMIT" || { echo "HEAD does not match the pin for $BRANCH"; exit 1; }
+pip install -r requirements.txt huggingface_hub
+cmake -S . -B build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=120 \
+  -DBASALT_MODELS=qwen4exp
+cmake --build build --target basalt -j "$(nproc --ignore=2)"
+# Output binary: bin/basalt
+```
+
+### 2. Download the Prebuilt `.basalt` Pack (Recommended Fast-Path)
+
+Already have `Qwen4-35B-A3B-NVFP4.basalt` or the `RadixArk/Qwen4-35B-A3B-NVFP4` safetensors locally? Reuse them (`scripts/install.sh` searches `~/.cache/huggingface/hub`, `$HF_HOME/hub`, `~/models`, `/data`, `/mnt` first, and never re-downloads an existing pack). Otherwise download the official upstream single-file pack **[`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)** by Jesus Gulfo (`jesdga`, Apache-2.0) — ready to run, no conversion step, and since revision `85d2c8607e` with **RadixArk's DFlash2 drafter bundled inside the pack** (one download less):
+
+```bash
+hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt \
+  --revision 85d2c8607e --local-dir ./models
+echo "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9  ./models/Qwen4-35B-A3B-NVFP4.basalt" | sha256sum -c -
+# 46,176,601,478 bytes. On RTX 5090 / PRO 4000-5000 / PRO 6000, Unified RC2 d3ddafb4 auto-selects
+# the bundled dflash2-nvfp4 drafter: no --dflash2 flag and no separate RadixArk download needed.
+# 16 GB cards (6278d542, no auto-default): the default MTP recipe needs no drafter; 8K DFlash2
+# needs the external RadixArk drafter via --dflash2 <dir>.
+```
+
+**Fresh install vs. upgrade (zero 46 GB re-download):**
+
+| What is on disk | What `scripts/install.sh` / `tools/start.sh` do |
+|---|---|
+| Nothing (fresh `sm_120` install) | Download **only** `85d2c8607e` (SHA-256 verified). On the `32gb-*` / `96gb` tiers DFlash2 is auto-enabled by `d3ddafb4`; `RadixArk/Qwen4-35B-A3B-Dflash2` is **not** downloaded. The `16gb` tier (`6278d542`) has no auto-default: its default MTP recipe needs no drafter, and 8K DFlash2 needs the external drafter via `--dflash2 <dir>`. |
+| Bundled pack `85d2c8607e` (`46,176,601,478` B) | Reused as-is; launched without `--dflash2` on the `32gb-*` / `96gb` tiers (`d3ddafb4` auto-default). On `16gb` (`6278d542`) pass `--dflash2 <dir>` for DFlash2. |
+| Legacy pack `4c3f4dbf3b` (`45,373,384,493` B, SHA-256 `1352133c…e41d625`) + external RadixArk DFlash2 | **Kept — no 46 GB re-download.** The external drafter dir is detected (or only the `~754 MiB` drafter is fetched) and wired via `--dflash2 <dir>`, with a one-line notice. Bit-exact with the bundled pack: `11/11` rows, `3,840/3,840` tokens, both equal to `--spec 0` ([receipt](receipts/rtx5090-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md)). |
+| DGX Spark GB10 (`8554b537`) | Pinned to [`8554b537`](https://github.com/Maxrio9/basalt/commit/8554b537fb1510ceefce948373e3e0274e33bddb); the GB10 recipe runs the legacy `4c3f4dbf3b` pack + external `--dflash2`. The aktor-verify reference (code 99.72 / prose 119.80 tok/s, [receipt](receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md)) was measured on this exact setup; the Tier-3 GB10 speeds were not (see the GB10 notes). |
+
+Pack detection is an instant exact-size check; add `scripts/install.sh --verify-pack` for a full SHA-256 (cached in `<weights-dir>/.pack-sha256-cache`). Legacy pack, for reference or GB10:
+
+```bash
+hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt \
+  --revision 4c3f4dbf3b --local-dir ./models
+echo "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625  ./models/Qwen4-35B-A3B-NVFP4.basalt" | sha256sum -c -
+hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir ./models/RadixArk--Qwen4-35B-A3B-Dflash2   # ~754 MiB
+```
+
+Pack quality vs BF16: KLD `0.0230 ± 0.0028`, top-1 `95.19%`, PPL ratio `1.0015` (same model body in both revisions: `main --spec 0` is `11/11` identical on `4c3f4dbf3b` and `85d2c8607e`). It bundles NVFP4 routed experts, `Q6_K`+`int8` attention/GDN/shared-expert, `Q8_0` embeddings/PLE/head, the `BF16` vision tower, the native MTP drafter and (from `85d2c8607e`) the RadixArk DFlash2 drafter. The pack's own HF README at `85d2c8607e` is stale (old SHA, says DFlash2 "is not included"); the file does carry the DFlash2 section.
+
+### 3. Alternative: Convert from `RadixArk/Qwen4-35B-A3B-NVFP4` Safetensors
+
+Skip this step if you downloaded the prebuilt pack. Run from the `basalt` repo root (standalone Qwen4-MoE NVFP4 conversion — no base `.basalt` pack required; produces a `~42 GiB` file without a DFlash2 section, so pass `--dflash2 <RadixArk dir>` at launch or attach it with `convert.py --drafter`):
+
+```bash
+hf download RadixArk/Qwen4-35B-A3B-NVFP4 --local-dir ./models/RadixArk--Qwen4-35B-A3B-NVFP4
+python3 tools/convert/convert.py \
+  --checkpoint ./models/RadixArk--Qwen4-35B-A3B-NVFP4 \
+  --out ./models/Qwen4-35B-A3B-NVFP4.basalt \
+  --workers "$(nproc --ignore=2)" --force
+```
+
+### 4. Launch & Smoke Test
+
+```bash
+git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git
+
+# Preview the exact command first (--dry-run), then remove --dry-run to serve on 127.0.0.1:8080:
+./Qwen4-Basalt-NVFP4/tools/start.sh \
+  --tier 32gb-5090 \
+  --basalt-bin ./bin/basalt \
+  --model ./models/Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 --dry-run
+# Bundled pack 85d2c8607e: no --dflash2 needed on sm_120. Legacy 4c3f4dbf3b pack: start.sh auto-finds
+# ./models/RadixArk--Qwen4-35B-A3B-Dflash2 (or pass --dflash2 <dir>; required on --tier spark).
+```
+
+Verify the running OpenAI-compatible server:
+
+```bash
+curl -s http://127.0.0.1:8080/v1/models
+curl -s http://127.0.0.1:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Qwen4-35B-A3B-NVFP4","messages":[{"role":"user","content":"Hello! Reply in one sentence."}],"max_tokens":64}'
+```
+
+### 5. Verify Your Setup (`aktor-verify`)
+
+With the server running, one command measures it and writes a sealed receipt (`receipt.json` plus a `receipt.png` card) into `./aktor-receipt-<date>-<id>/`. About 1 to 2 minutes, fully local, nothing is uploaded:
+
+```bash
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
+  --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json \
+  --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes
+```
+
+`--engine-version` passes the Basalt commit you built (`./basalt` is your Basalt checkout; adjust the path). The Basalt server reports only its version number (`basalt 0.6.2`) rather than the commit, so without this flag aktor-verify cannot compare it with the recipe's commit and says so on the card (`server reports basalt 0.6.2`) without a warning; with the flag it compares commit with commit and flags a wrong checkout.
+
+The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM, 8 sanity checks and the weights check. Add `--weights` with the path to the pack the server loaded (here `./models/Qwen4-35B-A3B-NVFP4.basalt`) to hash it: the card says `verified` when it matches either official pack (bundled-DFlash2 `85d2c8607e` or legacy `4c3f4dbf3b`), `declared` without `--weights`, and `mismatch` for any other file. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
+
+Basalt reports no `reasoning_tokens`, and this recipe runs with thinking on, so the card's decode tok/s counts every generated token, thinking included. The manifest's floors are 80% of Aktor Lab's own runs on the engines `ENGINE_PIN.json` names: aktor-verify 0.1.5 on an RTX 5090 and an RTX 5060 Ti 16 GB, and aktor-verify 0.1.6 on a DGX Spark (the DGX Spark reference is the README-setup run: `8554b537`, legacy pack `4c3f4dbf3b`, external RadixArk drafter, pinned profile, [receipt](receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md)); other cards have no reference yet.
+
+On an RTX 5060 Ti, Basalt's first token takes about 1.9 s up to 8,193 prompt tokens and about 3.1 s from 8,194; aktor-verify 0.1.5 always sends exactly 8,192 prompt tokens, so its prefill number is stable, and your own prompts above 8,193 tokens land on the slower side.
+
+<img src="assets/aktor-verify-sample-card.png" alt="aktor-verify sample card: RTX 5090, Qwen4-35B-A3B NVFP4 on Basalt" width="360">
+
+Sample card from an RTX 5090: its 521 tok/s is code only after a short prompt, while the 589.1 tok/s below averages code, prose and structured output after an 8K prompt, and code alone measured 520 to 559 tok/s in that same [RTX 5090 receipt](receipts/rtx5090-rebase1263-wave8-kbt16-20261204/RESULTS.md).
+
+---
+
+## Verified 5-Card Benchmark Summary (Stock Clocks, Bit-Exact Greedy Parity)
+
+> [!TIP]
+> **NEW — Unified RC2 + auto-default DFlash2 [`d3ddafb4`](https://github.com/Maxrio9/basalt/commit/d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c) on `qwen4-nvfp4` and `qwen4-nvfp4-pro6000` (16 GB `qwen4-nvfp4-opt-candidates` stays on RC2 stack `6278d542` without the auto-default, because the auto-default was not exact on the 16 GB bundled pack; GB10 is on `8554b537`), by Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`):** RC2 `6278d542` (wide `M=16/32/64` `Q8_0` LM head + Strike #1 `c=1` decode fusion + slot-0 `ple_prev` fix + Linux `MADV_RANDOM` 16 GB fix) plus a host-only rule that selects `dflash2-nvfp4` automatically on one-card servers loading a pack with a bundled DFlash2 section (`--drafter`, `--dflash2 <dir>` and `--spec 0` still override). Zero kernel edits.
+> - **RTX 5090 32 GB, official cold `community-1`, stock 450 W, bundled-DF2 pack `85d2c8607e`:** with **zero extra flags**, per workload vs upstream `main` `9de6226b27`: prose **454.2 vs 407.6 (+11.4%)**, conv **531.2 vs 502.1 (+5.8%)**, struct **1,190.9 vs 1,035.4 (+15.0%)** (code is not part of `community-1`); the struct-weighted overall (~75% of decoded tokens are greedy `T=0` struct, while conv and prose are sampled at `T=0.6`) is `877.4` vs `791.3` (`+10.9%`). `default == --drafter dflash2-nvfp4 == --spec 0` on `11/11` rows / **`3,840/3,840` tokens bit-exact** ([receipt](receipts/rtx5090-rc2-auto-df2-default-vs-main-85d2c860-20261205/RESULTS.md)). Matched warm decode-only ABBA (`--drafter dflash2-nvfp4`): prose **451.5** (`+5.4%`), conv **565.9** (`+19.6%`), struct **1,197.5 vs 1,039.3 (+15.2%)**; struct-weighted overall `901.5` vs `789.2` (`+14.2%`); the legacy `4c3f4dbf3b` pack + external DF2 reaches `889.6` overall and is bit-identical to the bundled pack ([receipt](receipts/rtx5090-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md)). **Built-in MTP still beats DFlash2 on prose** (`502.8` vs `454.2`/`451.5`) — see the [per-workload note](#per-workload-reporting-where-mtp-still-beats-dflash2).
+> - **RTX PRO 6000 96 GB, calibrated 8K DF2:** **606.84 tok/s** `c=1`, **2,392.28 tok/s** `c=64` decode (`+10.06%` vs RC1 `4e74c440`), **`35,872/35,872`** bit-exact — measured on engine `6278d542` (binary `a47d58bb…`), not `d3ddafb4`, with the legacy `4c3f4dbf3b` pack (sha256 `1352133c…`) + external RadixArk drafter and expert profile `ac2ea854…` (`81,940 B`), not the pinned bundled `85d2c8607e` + `2a49b086…`; **not yet re-measured** on the pinned setup ([receipt](receipts/rtxpro6000-rc2-unified-stack-6278d542-20261205/RESULTS.md)).
+>
+> **Previous Champions — Qwen4 RC1 Unified [`6278d542`](https://github.com/Maxrio9/basalt/commit/6278d54247f615a6103b7b917b87d6d173cfa13d) (`release/qwen4-rc1-unified`) on PRO 6000; Wave-8 + upstream [`jesdga95/basalt`](https://github.com/jesdga95/basalt) `main` (`9de6226b`) unified champion [`6fea4593`](https://github.com/Maxrio9/basalt/commit/6fea45931921c69e71ea48935dcafc3044f28420) on 16 GB, Wave-8 `6bd4e41480` (`kBT=16/64` + A3B `hc_fused` router + `zero_slot` multi-request race fix) on 32 GB (Lasse `Maxrio9` / `@lasse_ai` & Niklas Lenz `Nipale-ai` / `@niklaslenz_ai`):**
+> - **RTX PRO 6000 96 GB (`qwen4-nvfp4-pro6000`, Qwen4 RC1 Unified `4e74c440`, official `#1263` pack, full Tier-3 qualification — [receipt](receipts/rtxpro6000-rc1-unified-4e74c440-20261204/RESULTS.md)):** **100% exact greedy parity** (`--deterministic-parity`) — cold A/A `1024/1024` solo + `512/512` `c=4` BGEN; `1024/1024` solo + `zero_slot` vs `1a4c7f07` `--spec 0` across `spec 0` / MTP / DFlash2; 32K `int8` QSA `128/128`; partial-residency `c=64` (`--expert-cache 4096 --mmap-experts`) `4096/4096` IDs + `2048/2048` 2-wave slot reuse with `33.62M` CPU expert misses. **Prefill:** 32K / 131K `int8` QSA 2-blocks/SM **~22.1K / ~21.6K tok/s** (TTFT `1.48 s` / `6.06 s`). **Decode (8K DFlash2 stream, Tier-3 cold ABBA):** **493.02** / **227.66** / **151.50 tok/s** `c=1/4/8` at `23,126 MiB` peak, neutral within ~1% vs `1a4c7f07` and speed-neutral vs `6fea4593` — so the `6fea4593` high-concurrency fields carry over: **1,215.40 tok/s** `c=8` agg decode, **1,707.09** `c=32` and **2,114.45 tok/s** `c=64` agg decode (`678.53` E2E) at `37,306 MiB` with `0` OOMs ([`6fea4593` receipt](receipts/rtxpro6000-official1263-wave8-champion-6fea4593-20261204/RESULTS.md)).
+> - **RTX 5060 Ti 16 GB (8K DFlash2, `--kv int8 --kv-resident 0 --exp df2_max_t=8,a3b_down_stream_min=65`):** `c=1` **104.8 / 105.9 / 103.8 / 123.6 tok/s** decode (prose / code / conv / structured); `c=4` agg **154.4 / 152.7 / 152.5 / 165.7**; `c=8` agg **195.1 / 183.4 / 190.3 / 203.1**, measured on the shipped setup: official `85d2c8607e` pack + engine `6278d542` + pinned expert profile `2a49b086…` (`40,980 B`) + external RadixArk drafter via `--dflash2`, stock clocks (180 W), 8,192-token prompts, 256 greedy tokens; greedy parity vs `--spec 0`: `3,938/3,938` with `--deterministic-parity` (incl. 8 concurrent streams); the default launch (`tools/start.sh`, no `--deterministic-parity`) is exact at `c=1` (`3,072/3,072`), while `c=4` / `c=8` drift from `--spec 0` with batch windows (`9,272/11,693` / `21,810/23,102`, each mode repeatable) ([receipt](receipts/rtx5060ti-16gb-shipped-config-requalify-20261205/RESULTS.md)). The earlier, higher 16 GB DFlash2 numbers came from a different expert profile (`ac2ea854…`, `81,940 B`, on engine `6fea4593` with an earlier pre-bundled pack — [old receipt](receipts/rtx5060ti-16gb-wave8-champion-6fea4593-20261204/RESULTS.md)); that profile changes greedy output on the official pack, so it is not part of this recipe, and a quality gate on it runs separately. *Informational, different harness:* aktor-verify 0.1.5 on the official `85d2c8607e` pack + `6278d542` (`c=1`, greedy, thinking on, 8K) measured code `101.5–102.5` / prose `106.1–106.3 tok/s` decode. The 128K MTP recipe (`103.12 tok/s`, `<=14.4 GiB`; measured on engine `9e738488` with a self-converted pack (sha256 `e8aa71d2…`, not `85d2c8607e`); not yet re-measured on `85d2c8607e` + `6278d542`) stays the long-context choice.
+> - **RTX 5090 32 GB (`qwen4-nvfp4` @ `6bd4e414`, Wave-8 `df2_max_t=40,q80p_2048=1`):** **+9–12% `c=1` decode** over `40b56029` in same-session calibrated (`589.14` `c=1` decode / `344.24` E2E, `598.07` `c=4` decode, `578.61` `c=8` decode) and fixed-prompt `bench_exact.py` (`658.56` `c=1`, `489.53` `c=4`, `543.78` `c=8`), `zero_slot` multi-request race fixed, `1024/1024` parity + `1280/1280` multi-request reset parity. *(Earlier pre-`#1263` pack `40b56029` receipt: `607.83` `c=1` / `485.12` `c=4` / `546.78` `c=8` agg.)*
+> - **RTX PRO 4500 32 GB (`qwen4-nvfp4` @ `4e74c440`, Wave-8 + `zero_slot` race fix):** **358.30 tok/s** `8k-c1` (`354.73` pooled), **523.00 tok/s** `8k-c4` agg, **356.69 tok/s** `32k-c1` (`355.54` pooled), and **491.33 tok/s** `32k-c4` agg (`480.60` pooled, `q80p_2048=0` + `--vram-reserve-mib 5600`) at `<=26.6 GiB` peak VRAM (`--kv int8 --ple-io direct --expert-cache 10240 --max-running 4 --exp df2_max_t=8,df2_solo_policy=0,q80p_2048=1`), `512/512 (100%)` parity + `--deterministic-parity` multi-request race fixed.
+> - **DGX Spark GB10 121 GiB (`qwen4-nvfp4-gb10`, pinned [`8554b537`](https://github.com/Maxrio9/basalt/commit/8554b537fb1510ceefce948373e3e0274e33bddb)):** README setup on `8554b537` (aktor-verify 0.1.6, 1 request at 8K, [receipt](receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md)): decode code **99.72** / prose **119.80 tok/s**, 8K prefill **3,963 tok/s**. Earlier, the previous pin `cea5baa9` (Tier-3 qualify, [receipt](receipts/gb10-n1-cea5baa9-df2-exact-auto-tier3-20261205/RESULTS.md)) measured 8K DFlash2 `c=1` per-stream prose **109.56** / code **106.19** / conv **108.28** / structured **102.53 tok/s** on an unidentified `45,361,087,898 B` release-contract pack with no dflash2 section (neither legacy `4c3f4dbf3b` nor bundled `85d2c8607e`) + external RadixArk drafter and expert profile `ac2ea854…`; not yet re-measured in Tier-3 on the pinned legacy `4c3f4dbf3b` + `8554b537` + pinned profile. The figures that follow were measured on engine `40b560297b` (`#1263` rebase, superseded by `cea5baa9` and now the pinned `8554b537`) with an unhashed `Qwen4-35B-A3B-NVFP4.basalt` + external RadixArk drafter; not yet re-measured on the pinned setup (Tier-3 cold ABBA + 32K/128K, medians across code/prose/structured): **93.45 tok/s** `c=1` 8K stream balanced default (`+16.3%` vs `80.39` on `#1263` MTP, `--exp q80p_2048=1`), **91.63 tok/s** `c=4` agg (`+8.4%`), **102.62 tok/s** `c=8` agg (`+1.3%`); **95.14 tok/s** at 32K and **90.75 tok/s** at 128K (up from `79.89`; TTFT `35.74 s`, `>=56.9 GiB` free, 0 memguard kills); `1536/1536` exact greedy token IDs vs upstream `#1263` (`af7153c7 --spec 0`). Solo `c=1` setting: **100.77 tok/s** (`--exp q80p_2048=1,a3b_down_stream_min=1000000`).
+
+### Per-workload reporting: where MTP still beats DFlash2
+
+> [!IMPORTANT]
+> We do not headline a bare `community-1` overall. `community-1` overall is token-weighted and **~75% of its decoded tokens are `struct`** (greedy, `T=0`), where DFlash2 accepts ~92% of drafts; `conv` and `prose` are sampled at `T=0.6` with a clock seed. A struct-heavy overall therefore hides the prose/conv picture. RTX 5090 32 GB, stock 450 W, Unified RC2 (`6278d542` / `d3ddafb4`), `community-1` fixtures (`conv`, `struct`, `prose`; `code` is not part of `community-1`):
+>
+> | Mode (RTX 5090, `community-1`) | prose | conv | struct | struct-weighted overall | Harness / receipt |
+> |---|---:|---:|---:|---:|---|
+> | **RC2 + built-in MTP** (legacy `4c3f4dbf3b` pack, no DF2 section) | **502.8** | **539.3** | 691.0 | 638.8 | cold `community-1`, single unbracketed leg P2 ([receipt](receipts/rtx5090-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md)) |
+> | **RC2 + DFlash2**, zero-flag default (bundled pack `85d2c8607e`) | 454.2 | 531.2 | **1,190.9** | 877.4 | cold `community-1` ABBA mean ([receipt](receipts/rtx5090-rc2-auto-df2-default-vs-main-85d2c860-20261205/RESULTS.md)) |
+> | **RC2 + DFlash2**, `--drafter dflash2-nvfp4` | 451.5 | 565.9 | **1,197.5** | 901.5 | warm decode-only ABBA Y2/Y3 ([receipt](receipts/rtx5090-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md)) |
+>
+> - **Prose: MTP wins** — `502.8` vs DFlash2 `454.2` cold (`-9.7%` for DF2) and `451.5` warm decode-only.
+> - **Conv: MTP wins on the like-for-like cold preset** — `539.3` vs DF2 `531.2`; the warm decode-only harness reaches `565.9`, but its absolute values are not interchangeable with cold community rows.
+> - **Struct: DFlash2 wins by ~1.7x** — `1,190.9`–`1,197.5` vs MTP `691.0`, which is what drives the overall.
+> - The MTP leg is a single unbracketed run and conv/prose are sampled at `T=0.6`, so treat the prose/conv gaps as indicative. Until DFlash2 reaches prose/conv parity or adaptive drafter gating lands, prose- or chat-heavy single-user deployments may prefer built-in MTP (`--drafter mtp`; on the bundled pack, the auto default is DFlash2), and structured-output / agentic workloads should keep the DFlash2 default.
+
+All results below are measured on **stock factory clocks** (`0 MHz` OC offsets), cold engine launches, exact token-ID prompt depths, `--prompt-cache 0`, `--answer-room 0` (HTTP), and **100% bit-exact greedy token-ID parity** (against upstream `#1263` `af7153c7` / `40b560297b` `--spec 0` for `#1263` rebase & Wave-8 builds `6bd4e414` / `40b56029`, `6bd4e41480` `--spec 0` for the `6fea4593` Wave-8 + `main` champion, `1a4c7f07` `--spec 0` for the `4e74c440` RC1 Unified build, and against pinned control `9e738488` for pre-rebase builds). The 16 GB DFlash2 recipe is exact at `c=4` / `c=8` only with `--deterministic-parity`; its default launch is exact at `c=1` (see section 5).
+
+| GPU Tier | VRAM / Arch | Public Engine Branch / Commit | Speculative Mode & Placement | 8K `c=1` Decode | 8K `c=4` / `c=8` Agg | Long-Context `c=1` | Peak Memory | Parity & Receipt |
+|---|---|---|---|---:|---:|---|---:|---|
+| **RTX 5090 32 GB — `community-1`** | 32 GB GDDR7 (`sm_120`), stock 450 W | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`d3ddafb4`](https://github.com/Maxrio9/basalt/commit/d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c) Unified RC2) | Bundled-DF2 pack `85d2c8607e`, **no extra flags** (auto `dflash2-nvfp4`); preset `--max-context 66661 --kv int8` Default flags, cold: prose **454.2** (`+11.4%`) / conv **531.2** (`+5.8%`) / struct **1,190.9** (`+15.0%`) vs `main`; struct-weighted overall `877.4` (`main` `791.3`) · decode-only `--drafter dflash2-nvfp4`: prose **451.5** / conv **565.9** / struct **1,197.5**; overall `901.5` (`main` `789.2`) · MTP prose `502.8` / conv `539.3` beats DF2 ([note](#per-workload-reporting-where-mtp-still-beats-dflash2)) | — (`c=1` only) | prefill `pp16K` `17,789` / `pp64K` `18,528 tok/s` (equal to `main` within noise) | — | `3,840/3,840` bit-exact vs `--spec 0` · [receipt](receipts/rtx5090-rc2-auto-df2-default-vs-main-85d2c860-20261205/RESULTS.md) · [receipt](receipts/rtx5090-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md) |
+| **RTX 5090 32 GB** | 32 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`6bd4e414`](https://github.com/Maxrio9/basalt/commit/6bd4e4148035c62dc48501e44976f39dec952ab3)) | DFlash2 (`df2_max_t=40,df2_solo_policy=0,q80p_2048=1` at 8K), `10,240/10,240` resident, `--kv int8`, `--ple-io direct` | **589.1 tok/s** calibrated decode (`+9–12%` vs `40b56029`; `344.2` E2E) · **658.6 tok/s** fixed-prompt `bench_exact.py` *(prior `40b56029` pre-`#1263` pack: `607.83`)* | **598.1** (`c=4`) / **578.6** (`c=8`) cal decode (`446.3` / `492.1` E2E) · `489.5` / `543.8` fixed-prompt *(prior `40b56029`: `485.12` / `546.78`)* | **64K:** `425.48` · **512K:** `335.41 tok/s` *(Wave-4 receipt, `df2_max_t=8`)* | 21.4–21.7 GiB (8K) · 26.5 GiB (512K) | `1024/1024` bit-exact + `1280/1280` `zero_slot` reset · [Wave-8 Receipt](receipts/rtx5090-rebase1263-wave8-kbt16-20261204/RESULTS.md) · [Prior `40b56029` receipt](receipts/rtx5090-rebase1263-carbon2-20261204/RESULTS.md) |
+| **RTX PRO 6000 96 GB** | 96 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) ([`4e74c440`](https://github.com/Maxrio9/basalt/commit/4e74c440c1feafe52050b5a7c81c3d1e988e2bcc) RC1 Unified; speed fields from [`6fea4593`](https://github.com/Maxrio9/basalt/commit/6fea45931921c69e71ea48935dcafc3044f28420), speed-neutral) | Official `#1263` pack: DFlash2 (`--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0`) or MTP (`--drafter mtp`), `10,240/10,240` resident, `--kv int8`, `--ple-io direct` | **493.03 tok/s** DFlash2 decode (`329.32` E2E) · **481.31** MTP decode (`323.24` E2E) *(Tier-3 cold ABBA)* | **957.52** / **1,215.40** DFlash2 decode (`485.78` / `551.71` E2E) · **1,707.09** `c=32` / **2,114.45** `c=64` decode (`624.63` / `678.53` E2E) | **131K:** `~21.6K tok/s` `int8` QSA prefill (TTFT `6.06 s`) · **32K:** `~22.1K tok/s` (TTFT `1.48 s`) · `c=32/64` at `16K` ctx | 23,126 MiB (8K) · 37,306 MiB (`c=64`, `0` OOMs) | RC1: `1024/1024` solo + `zero_slot`, `512/512` `c=4` BGEN, 32K QSA `128/128`, `c=64` partial-residency `4096/4096` + `2048/2048` slot reuse (`spec=0`, MTP, DFlash2) · [RC1 `4e74c440` receipt](receipts/rtxpro6000-rc1-unified-4e74c440-20261204/RESULTS.md) · [`6fea4593` receipt](receipts/rtxpro6000-official1263-wave8-champion-6fea4593-20261204/RESULTS.md) · [Prior `6bd4e414` receipt](receipts/rtxpro6000-official1263-wave8-6bd4e414-20261204/RESULTS.md) |
+| **RTX PRO 4500 32 GB** | 32 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`4e74c440`](https://github.com/Maxrio9/basalt/commit/4e74c440c1feafe52050b5a7c81c3d1e988e2bcc)) | DFlash2 (`df2_max_t=8,df2_solo_policy=0,q80p_2048=1`; `q80p_2048=0` for 32K `c=4`), `10,240/10,240` resident, `--kv int8`, `--ple-io direct` (`<=26.6 GiB` desktop cap) | **358.30 tok/s** (`354.73` pooled) | **523.00 tok/s** (`8k-c4` agg) | **32K:** `356.69 tok/s` (`c=1`) · `491.33 tok/s` (`c=4` agg, `q80p_2048=0`) | 24.7 GiB (8K) · 25.9 GiB (32K `c=4`, `<=26.6 GiB`) | `512/512` bit-exact + `zero_slot` `--deterministic-parity` fix · [Receipt](receipts/rtx-pro-4500-rebase1263-wave8-20261204/RESULTS.md) |
+| **DGX Spark GB10 121 GiB** | 121 GiB LPDDR5X (`sm_121`) | [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) ([`8554b537`](https://github.com/Maxrio9/basalt/commit/8554b537fb1510ceefce948373e3e0274e33bddb)) | Full-graph DFlash2, `10,240/10,240` resident, zero-copy `--ple-io mapped`, `--exp q80p_2048=1` | README setup on `8554b537` (aktor-verify 0.1.6, 1 request at 8K, [receipt](receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md)): code **99.72** / prose **119.80 tok/s** · Earlier, the previous pin `cea5baa9` (Tier-3 qualify, [receipt](receipts/gb10-n1-cea5baa9-df2-exact-auto-tier3-20261205/RESULTS.md)) measured 8K DFlash2 `c=1` per-stream prose **109.56** / code **106.19** / conv **108.28** / structured **102.53 tok/s** on an unidentified `45,361,087,898 B` release-contract pack with no dflash2 section (neither legacy `4c3f4dbf3b` nor bundled `85d2c8607e`) + external RadixArk drafter and expert profile `ac2ea854…`; not yet re-measured in Tier-3 on the pinned legacy `4c3f4dbf3b` + `8554b537` + pinned profile · Earlier, measured on engine `40b560297b` (`#1263` rebase, superseded by `cea5baa9` and now the pinned `8554b537`) with an unhashed `Qwen4-35B-A3B-NVFP4.basalt` + external RadixArk drafter; not yet re-measured on the pinned setup: **93.45 tok/s** balanced default *(Tier-3 cold ABBA median of code/prose/structured, `+16.3%` vs `80.39` `#1263` MTP; `61.81` agg)* · **100.77 tok/s** solo `c=1` (`a3b_down_stream_min=1000000`) | **91.63** (`c=4`, `+8.4%`) / **102.62** (`c=8`, `+1.3%`) tok/s | **32K:** `95.14 tok/s` (TTFT `8.08 s`, `4,062 tok/s` prefill) · **128K:** `90.75 tok/s` (TTFT `35.74 s`, `3,669 tok/s` prefill; was `79.89`) | `<=44.3 W` · `>=56.9 GiB` free (128K) · 0 memguard kills | `1536/1536 (3x512)` exact greedy token IDs vs `#1263` (`af7153c7 --spec 0`) · [Tier-3 receipt](receipts/gb10-n1-sm121-rebase1263-tier3-20261204/SUMMARY.md) · [Solo receipt](receipts/gb10-n1-sm121-rebase-1263-20261204/RESULTS.md) |
+| **RTX 5060 Ti 16 GB** | 16 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) (pinned [`6278d542`](https://github.com/Maxrio9/basalt/commit/6278d54247f615a6103b7b917b87d6d173cfa13d); DFlash2 fields measured on it, MTP fields on [`9e738488`](https://github.com/Maxrio9/basalt/commit/9e73848824f1dee1f1fdd4bbc0feed39036e488d)) | **8K DFlash2** (`--exp df2_max_t=8,a3b_down_stream_min=65`, `6,300/6,200/5,600` slots for `c=1/4/8`) or built-in **MTP (`--spec 8`)**; `--mmap-experts`, `--kv int8 --kv-resident 0`, `--ple-io direct` | DFlash2 prose / code / conv / structured **104.8 / 105.9 / 103.8 / 123.6 tok/s** (E2E incl. 8K prefill `57.3 / 58.9 / 58.3 / 64.3`)† · MTP **82.36–142.69 tok/s** (`70.10–73.74` plain, `400`-tok cold runs)‡ · aktor-verify 0.1.5 (different harness, official `85d2c8607e` + `6278d542`, thinking on): code `101.5–102.5` / prose `106.1–106.3` | DFlash2 prose / code / conv / structured `c=4` agg **154.4 / 152.7 / 152.5 / 165.7**, `c=8` agg **195.1 / 183.4 / 190.3 / 203.1 tok/s**† · **128.88–135.88 tok/s** (`c=4` MTP)‡ | **32K:** `82.61–139.20 tok/s` (`c=1`), `115.94–133.60` (`c=4`) · **128K:** `103.12 tok/s` MTP (`64.50` plain) | `<=14.4 GiB` (`14,766 MiB` max) | DFlash2: `3,938/3,938` with `--deterministic-parity`; default launch `c=1` `3,072/3,072` exact, `c=4`/`c=8` batch-window drift vs `--spec 0` · [DFlash2 receipt](receipts/rtx5060ti-16gb-shipped-config-requalify-20261205/RESULTS.md) · MTP: `384/384` plain bit-exact · [MTP receipt](receipts/rtx5060ti-16gb-interactive-20261204/RESULTS.md) · †measured on the shipped setup: official `85d2c8607e` pack + engine `6278d542` + pinned expert profile `2a49b086…` (`40,980 B`) + external RadixArk drafter via `--dflash2`, stock clocks (180 W), 8,192-token prompts, 256 greedy tokens. ‡measured on engine `9e738488` with a self-converted pack (sha256 `e8aa71d2…`, not `85d2c8607e`); not yet re-measured on `85d2c8607e` + `6278d542` |
+
+> [!NOTE]
+> **16 GB DFlash2 status:** 8K DFlash2 on the pinned [`6278d542`](https://github.com/Maxrio9/basalt/commit/6278d54247f615a6103b7b917b87d6d173cfa13d) (which carries the upstream `basalt main` (`9de6226b`) 16 GB partial-residency fix) runs at `c=1` **104.8 / 105.9 / 103.8 / 123.6 tok/s** decode (prose / code / conv / structured); `c=4` agg **154.4 / 152.7 / 152.5 / 165.7**; `c=8` agg **195.1 / 183.4 / 190.3 / 203.1** — measured on the shipped setup: official `85d2c8607e` pack + engine `6278d542` + pinned expert profile `2a49b086…` (`40,980 B`) + external RadixArk drafter via `--dflash2`, stock clocks (180 W), 8,192-token prompts, 256 greedy tokens, zero crashes and zero preemptions ([receipt](receipts/rtx5060ti-16gb-shipped-config-requalify-20261205/RESULTS.md)). Without `--dflash2` the engine falls back to the pack's in-pack drafter, which is 2–8% slower at `c=1`, so `tools/start.sh --tier 16gb --mode dflash2` refuses to start without it. Parity: greedy parity vs `--spec 0`: `3,938/3,938` with `--deterministic-parity` (incl. 8 concurrent streams); the default launch (`tools/start.sh`, no `--deterministic-parity`) is exact at `c=1` (`3,072/3,072`), while `c=4` / `c=8` drift from `--spec 0` with batch windows (`9,272/11,693` / `21,810/23,102`, each mode repeatable). The earlier, higher 16 GB DFlash2 numbers came from a different expert profile (`ac2ea854…`, `81,940 B`, on engine `6fea4593` with an earlier pre-bundled pack — [old receipt](receipts/rtx5060ti-16gb-wave8-champion-6fea4593-20261204/RESULTS.md)); that profile changes greedy output on the official pack, so it is not part of this recipe, and a quality gate on it runs separately. *Informational, different harness:* aktor-verify 0.1.5 on the official `85d2c8607e` pack + `6278d542` (`c=1`, greedy, thinking on, 8K) measured code `101.5–102.5` / prose `106.1–106.3 tok/s` decode. At `c=8` with `df2_max_t=8`, DFlash2 offers few drafts while all 8 streams are active, so `c=8` is within ~2% of `--spec 0`. For 32K–128K context, keep the built-in MTP recipe (`103.12 tok/s` at 128K, `<=14.4 GiB`; measured on engine `9e738488` with a self-converted pack (sha256 `e8aa71d2…`, not `85d2c8607e`); not yet re-measured on `85d2c8607e` + `6278d542`).
+
+---
+
+## Upstream Credits & References
+
+This work builds directly on the open-source ecosystem and would not exist without:
+
+- **[`jesdga95/basalt`](https://github.com/jesdga95/basalt)** `main` (**`9de6226b`**, rebased into our `6fea4593` champion, including the upstream 16 GB partial-residency fix) and PR **[`#1263`](https://github.com/jesdga95/basalt/pull/1263)** (`qwen4-35b`) — upstream Qwen4-35B-A3B engine architecture and Blackwell kernel foundations:
+  - `14ce5c12` — 2048-wide `hc_fused_read`
+  - `828a8296` / `a9e55be2` — GDN fused window & mid-chain
+  - `f6f13abe` — split recurrence
+  - `fafc1e01` / `5612f23a` — wide `bf16` / `Q6_K`
+  - `82e932df` — side-by-side `hc` tiles
+  - `b26f3a34` — DFlash2 base integration
+  - `57b47a91` / `053c9b92` — MTP draft vocabulary support
+  - Upstream tiktoken tokenizer, vision, and chat protocol support
+- **[`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab)** (MIT License, Copyright (c) 2026 CallitaCrushes, commit `132aba88`) — discovered the zero-compile `--ple-io ram` launch lever (`recipe/launch_blackwell_5090_qwen4_nvfp4.sh`), now the `tools/start.sh --ple-io auto` default on `>= 64 GB` RAM `sm_120` hosts (verified bit-exact in [receipt 1](receipts/rtxpro6000-callita-ple-io-ram-4e74c440-20261205/RESULTS.md) and [receipt 2](receipts/rtx5090-callita-ple-io-ram-20261205/RESULTS.md); run without `sudo`/`prlimit`)
+- **[`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)** — base model architecture and weights
+- **Jesus Gulfo ([`jesdga`](https://huggingface.co/jesdga) / [`jesdga95/basalt`](https://github.com/jesdga95/basalt))** — official prebuilt single-file pack **[`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)** (`Qwen4-35B-A3B-NVFP4.basalt`, Apache-2.0): bundled-DFlash2 revision `85d2c8607e` (SHA-256 `40f7b2c0…a153dee9`, default) and legacy `#1263` revision `4c3f4dbf3b` (SHA-256 `1352133c…e41d625`, zero-redownload upgrade path & GB10)
+- **[`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)** — NVFP4 ModelOpt checkpoint (fallback source for `convert.py`)
+- **[`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)** — DFlash2 speculative drafter weights (`754 MiB`; bundled inside pack `85d2c8607e`, external for `4c3f4dbf3b`)
+- **Public engine fork ([`Maxrio9/basalt`](https://github.com/Maxrio9/basalt)):**
+  - [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`d3ddafb4`](https://github.com/Maxrio9/basalt/commit/d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c)) — primary `sm_120` Unified RC2 + auto-default DFlash2 (RTX 5090 & RTX PRO 4500; 8K recipe fields measured on Wave-8 `6bd4e414` / RC1 `4e74c440`)
+  - [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) ([`d3ddafb4`](https://github.com/Maxrio9/basalt/commit/d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c)) — RTX PRO 6000 96 GB Unified RC2 (built on RC2 stack `6278d542`, Tier-3 qualified on official `#1263` pack; supersedes Wave-8 + `basalt main` champion `6fea4593`)
+  - [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) ([`8554b537`](https://github.com/Maxrio9/basalt/commit/8554b537fb1510ceefce948373e3e0274e33bddb)) — DGX Spark GB10 `sm_121`: `cea5baa9` + q80p centre-seed head screen + `sm_121` DFlash2 window cap (Tier-3 GB10 speeds measured on `40b560297b` and on `cea5baa9` with non-pinned packs; the aktor-verify reference on the pinned setup; see the GB10 notes)
+  - [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) ([`6278d542`](https://github.com/Maxrio9/basalt/commit/6278d54247f615a6103b7b917b87d6d173cfa13d); 16 GB DFlash2 fields measured on it with `85d2c8607e` + profile `2a49b086…` + external RadixArk drafter) — 16 GB RTX 5060 Ti Wave-8 + `basalt main` (`9de6226b`) 8K DFlash2 recipe (128K MTP recipe measured on prior pin [`9e738488`](https://github.com/Maxrio9/basalt/commit/9e73848824f1dee1f1fdd4bbc0feed39036e488d))
+
+---
+
+## Copy-Pasteable Per-Card Launch Recipes
+
+> [!NOTE]
+> The `sm_120` recipes below show `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2` as measured. With `d3ddafb4` (RTX 5090 / PRO 4500 / PRO 6000 tiers) and the bundled-DF2 pack `85d2c8607e`, drop that flag (keep `--spec 8` and the `--exp` string): `dflash2-nvfp4` is auto-selected and bit-exact with the external drafter. Keep it for the legacy `4c3f4dbf3b` pack, on 16 GB (`6278d542`, no auto-default) and on DGX Spark GB10 (`8554b537`). On a bundled pack, MTP needs an explicit `--drafter mtp` (as `tools/start.sh --mode mtp` and the 16 GB default do).
+
+> [!TIP]
+> **Zero-compile `--ple-io ram` recipe win for `>= 64 GB` host RAM (no rebuild, no sudo):** on a discrete Blackwell host with at least 64 GB of system RAM, replace `--ple-io direct` with **`--ple-io ram`** in the `sm_120` recipes below. Basalt stages the **~20.3 GiB** PLE table in transparent-huge-page host RAM at startup (**~3–9 s** extra load; `mlock` soft-fails with a harmless warning at the default `ulimit -l 8192`, pages stay resident). Output is bit-exact.
+> - **RTX PRO 6000 96 GB** (RTX PRO 6000 box, stock 600 W / clocks, 8K int8 cold ABBA vs `--ple-io direct`, every 95% CI > 0, [receipt](receipts/rtxpro6000-callita-ple-io-ram-4e74c440-20261205/RESULTS.md), **`15,104/15,104`** exact): DFlash2 `c=1/4/8/16/32/64` **`+3.33%` / `+4.92%` / `+3.05%` / `+3.51%` / `+2.60%` / `+1.85%`**; Plain **`+1.71%` / `+3.28%` / `+3.08%` / `+3.89%` / `+3.01%` / `+1.92%`** decode (**`+1.85%..+4.92%`** across all 12 cells).
+> - **RTX 5090 32 GB** (RTX 5090 box, stock 450 W, [receipt](receipts/rtx5090-callita-ple-io-ram-20261205/RESULTS.md), **`11,264/11,264`** exact): smaller gains (`+0.5%` plain `c=1`, `+0.5..+1.1%` DF2 `c=4..32` stream decode, E2E flat) on a host whose page cache already held most of the table.
+> - **`tools/start.sh --ple-io auto`** (default) does this for you: on the `16gb`, `32gb-5090`, `32gb-pro4500` and `96gb` tiers it picks `ram` when `/proc/meminfo` `MemTotal >= 60 GiB` (a 64 GB+ host) and `direct` otherwise; `--tier spark` (DGX Spark GB10 unified memory) always keeps **`--ple-io mapped`**. Force either mode with `--ple-io ram|direct|mapped`. Keep `--ple-io direct` on `< 64 GB` hosts.
+> - Lever credit: **[`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab)** (MIT License, commit `132aba88`); we run it **without** the upstream `sudo -n prlimit --memlock=unlimited` line.
+
+### 1. RTX 5090 32 GB (`sm_120`)
+
+**Out of the box (`d3ddafb4` + bundled-DF2 pack `85d2c8607e`):** `bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt --kv int8` already runs DFlash2 — on the official cold `community-1` preset: prose **454.2** / conv **531.2** / struct **1,190.9 tok/s** (`+11.4%` / `+5.8%` / `+15.0%` vs upstream `main`; struct-weighted overall `877.4`). For prose-heavy chat, built-in MTP (`--drafter mtp`) is still faster on prose (`502.8`) — see the [per-workload note](#per-workload-reporting-where-mtp-still-beats-dflash2). With the legacy `4c3f4dbf3b` pack, add `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2` (bit-exact).
+
+**8K Wave-8 `6bd4e414` (`direct + int8`, `df2_max_t=40,df2_solo_policy=0,q80p_2048=1`: `+9–12%` `c=1` decode over `40b56029`; `589.1` cal / `658.6` fixed-prompt `c=1`, `598.1` `c=4`, `578.6` `c=8` cal decode; prior `40b56029` pre-`#1263` pack: `607.83` `c=1` / `485.12` `c=4` / `546.78` `c=8`):**
+```bash
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
+  --expert-profile configs/profiles/qwen4exp-40x256.prof \
+  --resident-experts --kv int8 --ple-io direct \
+  --spec 8 \
+  --exp df2_max_t=40,df2_solo_policy=0,q80p_2048=1 \
+  --max-context 8704 --max-running 8 --prompt-cache 0
+```
+*(Bundled pack `85d2c8607e` on `d3ddafb4`: DFlash2 is auto-selected. Legacy `4c3f4dbf3b` pack: add `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2`. For **64K** / **512K** the receipts were measured with `df2_max_t=8,df2_solo_policy=0`; `tools/start.sh` switches to it above 8,704 context. For **512K** context on 32 GB at `335.41 tok/s` / `26.5 GiB` peak, set `--max-context 524288 --max-running 1 --kv-resident 0`.)*
+
+### 2. RTX PRO 6000 Blackwell 96 GB (`sm_120`)
+
+**RC2 stack `6278d542` (the pinned `d3ddafb4` adds only the host-side auto-DF2 default): calibrated 8K DF2 **606.84 tok/s** `c=1` / **2,392.28 tok/s** `c=64`, `35,872/35,872` bit-exact ([RC2 receipt](receipts/rtxpro6000-rc2-unified-stack-6278d542-20261205/RESULTS.md)) — measured on engine `6278d542` (binary `a47d58bb…`), not `d3ddafb4`, with the legacy `4c3f4dbf3b` pack (sha256 `1352133c…`) + external RadixArk drafter and expert profile `ac2ea854…` (`81,940 B`), not the pinned bundled `85d2c8607e` + `2a49b086…`; not yet re-measured on the pinned setup.** **Qwen4 RC1 Unified [`4e74c440`](https://github.com/Maxrio9/basalt/commit/4e74c440c1feafe52050b5a7c81c3d1e988e2bcc)** on official `#1263` pack passed full Tier-3 qualification ([receipt](receipts/rtxpro6000-rc1-unified-4e74c440-20261204/RESULTS.md)): `100%` exact greedy parity (solo, `c=4` BGEN, 32K QSA, `c=64` partial residency), **~22.1K / ~21.6K tok/s** 32K / 131K `int8` QSA prefill (TTFT `1.48 s` / `6.06 s`), and **493.02 / 227.66 / 151.50 tok/s** `c=1/4/8` 8K stream decode at `23,126 MiB` — speed-neutral vs the Wave-8 + `basalt main` champion `6fea4593`, whose Tier-3 numbers follow. **DFlash2** hits **493.03 tok/s** `c=1` decode (`329.32` E2E), **957.52** `c=4` (`485.78` E2E), **1,215.40 tok/s** `c=8` (`551.71` E2E) at `23,126 MiB` VRAM. MTP (`--drafter mtp`, same `--exp`) measures **481.31** `c=1` / **1,174.87** `c=8` decode at `23,032 MiB`:
+
+```bash
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
+  --expert-profile configs/profiles/qwen4exp-40x256.prof \
+  --resident-experts --expert-cache 10240 --adapt-swaps 0 --peer-adapt-swaps 0 \
+  --kv int8 --ple-io direct \
+  --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 \
+  --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0 \
+  --max-context 8704 --max-running 8 --prompt-cache 0
+```
+*(High-concurrency serving: `--max-context 16384 --max-running 64` with the same `--exp` reaches **1,707.09 tok/s** `c=32` and **2,114.45 tok/s** `c=64` agg decode at `37,306 MiB` peak with `0` OOMs.)*
+
+### 3. RTX PRO 4500 Blackwell 32 GB Workstation (`sm_120`)
+
+Wave-8 `4e74c440` (**358.30 tok/s** `8k-c1` / `354.73` pooled, **523.00 tok/s** `8k-c4` agg, **356.69 tok/s** `32k-c1`, **491.33 tok/s** `32k-c4` agg) — keeps board VRAM `<= 26.6 GiB` so desktop sessions stay responsive while holding all `10,240/10,240` experts resident:
+```bash
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
+  --expert-profile configs/profiles/qwen4exp-40x256.prof \
+  --resident-experts --expert-cache 10240 --kv int8 --ple-io direct \
+  --vram-reserve-mib 6200 --ram-reserve-mib 4096 \
+  --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 \
+  --exp df2_max_t=8,df2_solo_policy=0,q80p_2048=1 \
+  --max-context 33024 --max-running 4 --prompt-cache 0
+```
+*(For **32K `c=4`** at `491.33 tok/s` agg, switch to `--exp df2_max_t=8,df2_solo_policy=0,q80p_2048=0 --vram-reserve-mib 5600`.)*
+
+### 4. DGX Spark GB10 121 GiB (`sm_121`, `aarch64`)
+
+Uses zero-copy unified-memory PLE (`--ple-io mapped`), full-graph DFlash2, and `--exp q80p_2048=1` (the previous pin `cea5baa9` (Tier-3 qualify, [receipt](receipts/gb10-n1-cea5baa9-df2-exact-auto-tier3-20261205/RESULTS.md)) measured 8K DFlash2 `c=1` per-stream prose **109.56** / code **106.19** / conv **108.28** / structured **102.53 tok/s** on an unidentified `45,361,087,898 B` release-contract pack with no dflash2 section (neither legacy `4c3f4dbf3b` nor bundled `85d2c8607e`) + external RadixArk drafter and expert profile `ac2ea854…`; not yet re-measured in Tier-3 on the pinned legacy `4c3f4dbf3b` + `8554b537` + pinned profile. Earlier Tier-3 balanced default — **93.45 tok/s** `c=1`, **91.63 tok/s** `c=4` agg, **102.62 tok/s** `c=8` agg at 8K; **95.14 tok/s** at 32K; **90.75 tok/s** at 128K, medians across code/prose/structured — measured on engine `40b560297b` (`#1263` rebase, superseded by `cea5baa9` and now the pinned `8554b537`) with an unhashed `Qwen4-35B-A3B-NVFP4.basalt` + external RadixArk drafter; not yet re-measured on the pinned setup ([receipt](receipts/gb10-n1-sm121-rebase1263-tier3-20261204/SUMMARY.md))):
+
+*Informational, different harness (aktor-verify 0.1.6, not a Tier-3 qualify number):* on the README setup (engine [`8554b537`](https://github.com/Maxrio9/basalt/commit/8554b537fb1510ceefce948373e3e0274e33bddb), binary `4635b5a5…`, legacy pack `4c3f4dbf3b` sha256 `1352133c…`, external RadixArk drafter, pinned profile `2a49b086…`, stock clocks, DGX Spark), 1 request at 8K: code **99.72 tok/s**, prose **119.80 tok/s** decode `c=1`, 8K prefill **3,963 tok/s**, first token **2.07 s**, `8/8` sanity, weights verified ([receipt](receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md)). On the same setup the previous pin `cea5baa9` measured code 93.66 / prose 113.97 tok/s, prefill 3,953 tok/s (aktor-verify 0.1.5, [receipt](receipts/gb10-readme-setup-cea5baa9-20261205/RESULTS.md)), so `8554b537` is **+6.5%** code and **+5.1%** prose decode, prefill +0.3%. The reference card names `829a9755`, a build of the same source tree (`2e427e48`, empty `git diff` against `8554b537`).
+
+*What changed from `cea5baa9`:* `8554b537` adds two engine changes on top of `cea5baa9`: the q80p centre-seed head screen with a batched value-head screen (from CallitaCrushes/blackwell-builder-lab, MIT), and a cap on the `sm_121` DFlash2 batch window when 4 or more slots are busy. A Tier-3 qualify A/B against `cea5baa9` ([receipt](receipts/gb10-n2-rc3-stack-on-cea5baa9-829a9755-tier3-20261205/RESULTS.md)) ran both arms on the bundled pack `85d2c8607e` with expert profile `ac2ea854…` (81,940 B), not the README setup, so its gains are relative only. 8K DFlash2 per-stream gains: `c=1` prose **+5.55%**, code **+6.29%**, conv **+4.00%**, structured **+3.39%**; `c=8` prose **+3.34%**, code **+4.12%**, conv **+4.11%**, structured **+4.61%**; `c=4` about +0.5% to +2.5% (the `c=4` prose stream leg reads +9.0%; treat it as an outlier, its end-to-end gain is +1.7%). Plain `--spec 0` decode is flat (±0.4%); end-to-end it is 0.2% to 0.9% lower because prefill is about 1% slower. Greedy output is identical to `cea5baa9` (24,320/24,320 tokens across five decode modes).
+
+*Engine version check:* aktor-verify may warn `engine differs from recipe` because the server reports `basalt 0.6.2` instead of the git commit. Check the engine with `git rev-parse HEAD` in your Basalt checkout and compare it with the GB10 commit in `ENGINE_PIN.json` (`8554b537fb1510ceefce948373e3e0274e33bddb`).
+
+Pass `--dflash2` as an absolute path: `basalt serve` changes into its install root, so a relative drafter path fails with `cannot open …/config.json` (`tools/start.sh` makes it absolute for you).
+
+```bash
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
+  --expert-profile configs/profiles/qwen4exp-40x256.prof \
+  --ple-io mapped --expert-cache 10240 --vram-elastic \
+  --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 \
+  --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 \
+  --exp q80p_2048=1 \
+  --max-context 8704 --max-running 8
+```
+*(Solo `c=1` setting: **100.77 tok/s** at 8K with `--exp q80p_2048=1,a3b_down_stream_min=1000000` — or simply `--tier spark --max-running 1` in `tools/start.sh`. For 128K, use `--max-context 135168 --max-running 1`: **90.75 tok/s** `c=1` with `>= 56.9 GiB` host `MemAvailable` left.)*
+
+### 5. RTX 5060 Ti 16 GB (`sm_120`)
+
+> **Known issue (16 GB cards, partial expert residency):** after the server has run several requests at once, the next request that lands in the first slot runs its first step on a different code path, so its greedy output can differ slightly from the same request on a freshly started server. No data from earlier requests is involved, and a fix is in testing. The published det-parity count of `3,938/3,938` for 16 GB held for the request order we tested; other orders can differ until the fix ships.
+
+**8K DFlash2:** `c=1` **104.8 / 105.9 / 103.8 / 123.6 tok/s** decode (prose / code / conv / structured); `c=4` agg **154.4 / 152.7 / 152.5 / 165.7**; `c=8` agg **195.1 / 183.4 / 190.3 / 203.1** — measured on the shipped setup: official `85d2c8607e` pack + engine `6278d542` + pinned expert profile `2a49b086…` (`40,980 B`) + external RadixArk drafter via `--dflash2`, stock clocks (180 W), 8,192-token prompts, 256 greedy tokens ([receipt](receipts/rtx5060ti-16gb-shipped-config-requalify-20261205/RESULTS.md)). E2E including the 8K prefill (`c=1`): `57.3 / 58.9 / 58.3 / 64.3 tok/s`. Parity: greedy parity vs `--spec 0`: `3,938/3,938` with `--deterministic-parity` (incl. 8 concurrent streams); the default launch (`tools/start.sh`, no `--deterministic-parity`) is exact at `c=1` (`3,072/3,072`), while `c=4` / `c=8` drift from `--spec 0` with batch windows (`9,272/11,693` / `21,810/23,102`, each mode repeatable).
+
+The earlier, higher 16 GB DFlash2 numbers came from a different expert profile (`ac2ea854…`, `81,940 B`, on engine `6fea4593` with an earlier pre-bundled pack — [old receipt](receipts/rtx5060ti-16gb-wave8-champion-6fea4593-20261204/RESULTS.md)); that profile changes greedy output on the official pack, so it is not part of this recipe, and a quality gate on it runs separately.
+
+*Informational, different harness:* aktor-verify 0.1.5 on the official `85d2c8607e` pack + `6278d542` (`c=1`, greedy, thinking on, 8K) measured code `101.5–102.5` / prose `106.1–106.3 tok/s` decode.
+
+Recommended launch (pinned `6278d542`):
+```bash
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
+  --expert-profile configs/profiles/qwen4exp-40x256.prof \
+  --mmap-experts --kv int8 --kv-resident 0 --ple-io direct \
+  --expert-cache 6300 --pool-workers 8 --adapt-swaps 0 --peer-adapt-swaps 0 --prefill-cpu-share 0 \
+  --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 0 \
+  --prompt-cache 0 --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 --suffix-draft 0 \
+  --exp df2_max_t=8,a3b_down_stream_min=65 \
+  --max-context 8704 --max-running 1
+```
+*(For `c=4` use `--expert-cache 6200 --max-running 4`; for `c=8` use `--expert-cache 5600 --max-running 8`. `tools/start.sh --tier 16gb --mode dflash2 --dflash2 <dir>` picks these automatically; without `--dflash2` it stops with an error, because `6278d542` has no auto-default.)*
+
+**128K MTP (long context):** real 16 GB VRAM with memory-mapped partial expert residency and deterministic `--kv-resident 0` (`103.12 tok/s` at 128K, `<=14.4 GiB`; measured on engine `9e738488` with a self-converted pack (sha256 `e8aa71d2…`, not `85d2c8607e`); not yet re-measured on `85d2c8607e` + `6278d542`):
+```bash
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
+  --expert-profile configs/profiles/qwen4exp-40x256.prof \
+  --mmap-experts --kv int8 --kv-resident 0 --ple-io direct \
+  --expert-cache 6400 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 \
+  --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 0 \
+  --prompt-cache 0 --spec 8 --drafter mtp --max-context 8704 --max-running 1
+```
+*(`--drafter mtp` keeps MTP on the bundled-DF2 pack, where `6278d542` would otherwise auto-select DFlash2. For 32K `c=1` MTP use `--expert-cache 6000 --max-context 33280`; for 128K `c=1` MTP use `--expert-cache 5700 --max-context 131072`; for `c=4` MTP use `--expert-cache 5600 --max-running 4`.)*
+
+---
+
+## Benchmark & Verification Hygiene
+
+### HTTP `--answer-room 0` Hygiene
+
+Basalt's OpenAI-compatible HTTP server (`bin/basalt serve` / `serve.server`) defaults to `--answer-room auto`. On 400-token reasoning completions with `--prompt-cache 0`, `--answer-room auto` triggers a `200`-token thinking cutoff mid-stream and forces a full `~8,392`-token re-prefill per request, distorting both TTFT and decode tok/s. Always pass **`--answer-room 0`** when running HTTP benchmarks, and verify no `--decode-timing` or `--profile` instrumentation is active on timed arms.
+
+### Stock Clocks & Bit-Exact Greedy Parity Rules
+
+Every recipe promoted into this repository satisfies:
+1. **Stock factory clocks:** `0 MHz` core/memory overclock offsets, factory power limit (disclosed per card in receipts), and NVML telemetry recorded across timed arms.
+2. **Bit-exact greedy token-ID parity (`temperature = 0`):** Every promoted engine build matches **100% of raw greedy token IDs** against both pinned control `9e738488` and its own `--spec 0` plain baseline across serial (`c=1`) and concurrent (`c=4` / `c=8`) fixtures at full residency (`10,240/10,240` slots), plus deterministic low-cache checks where applicable.
+3. **Cold matched A/B/A or A/B/B/A brackets:** Candidate speedups are only promoted when they beat both flanking control legs outside run-to-run drift.
+4. **Clean-release separation:** Only reproducible configs, pinned engine references, SHA-256 checksums, and independently verified receipts belong in this repository. Private quantization internals and calibration datasets stay strictly in private lab repositories.
+
+---
+
+## Repository Layout
+
+- [`assets/`](assets/) — `1280×640` preview banners (`preview-banner.png`, `preview-banner-cat-b-ultraviolet.png`, `preview-banner-cat-a-inkling-qwen.png`)
+- [`ENGINE_PIN.json`](ENGINE_PIN.json) — Machine-readable pinned `Maxrio9/basalt` commits per Blackwell tier (`sm_120` / `sm_121`) and verified benchmark receipts
+- [`scripts/`](scripts/) — [`install.sh`](scripts/install.sh) pinned builder with per-tier SHA verification, local-weight discovery and the zero-redownload pack upgrade path (bundled `85d2c8607e` vs legacy `4c3f4dbf3b`)
+- [`configs/`](configs/) — Per-card TOML/shell launch presets (latest: [`rtx5090-32gb-rc2-auto-df2-d3ddafb4.toml`](configs/rtx5090-32gb-rc2-auto-df2-d3ddafb4.toml), [`rtxpro6000-96gb-rc1-unified-4e74c440.toml`](configs/rtxpro6000-96gb-rc1-unified-4e74c440.toml), [`rtx5060ti-16gb-wave8-champion-6fea4593.toml`](configs/rtx5060ti-16gb-wave8-champion-6fea4593.toml)) and expert profile (`configs/profiles/qwen4exp-40x256.prof`)
+- [`receipts/`](receipts/) — Verified speed receipts, greedy parity IDs, and NVML telemetry per card
+- [`tools/`](tools/) — [`start.sh`](tools/start.sh) multi-tier launcher (`--tier 16gb|32gb-5090|32gb-pro4500|96gb|spark`), `--ple-io auto|ram|direct|mapped` (default `auto`: `ram` on `>= 64 GB` RAM `sm_120` hosts)
+- [`patches/`](patches/) — Pointers to upstream [`jesdga95/basalt`](https://github.com/jesdga95/basalt) and [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) commits
+- [`gate_pass.json`](gate_pass.json) — Machine-readable verification gate manifest for `promote_release.py`

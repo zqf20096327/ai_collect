@@ -71,8 +71,8 @@ Goals is the part that keeps it organized, legible, and accountable.
 
 Under the hood it's a small **CLI plus a plugin**, working over **plain files in
 your own project** — so the goal, the decisions, and the proof are yours and
-survive a `/clear` or a brand-new session. The **assess** step follows PACERS, a
-method for [solving problems without rushing](https://medium.com/@shivam.gupta42/how-to-solve-problems-without-rushing-6a329be5e6ae).
+survive a `/clear` or a brand-new session. The **assess** step (the `goals-plan`
+skill) follows PACERS, a method for [solving problems without rushing](https://medium.com/@shivam.gupta42/how-to-solve-problems-without-rushing-6a329be5e6ae).
 
 Here's the whole loop, each step in plain English (click to enlarge):
 
@@ -90,9 +90,10 @@ proof — at a glance (click to view full size):
 
 <sub>Diagram source: [`docs/assets/lifecycle.mmd`](docs/assets/lifecycle.mmd) — regenerate with `npx -y @mermaid-js/mermaid-cli -i docs/assets/lifecycle.mmd -o docs/assets/lifecycle.png -b white -s 2`.</sub>
 
-See [**docs/architecture.md**](docs/architecture.md) for the full set: system
-architecture, the goal lifecycle, skill-first discovery + capability gaps, and the
-portability layer that lets a goal survive `/clear`.
+See [**docs/architecture.md**](docs/architecture.md) for how it is built: a
+one-screen overview, then a page each on the module map, the goal lifecycle,
+storage and events, proof, hooks, skills, decisions and memory, the runner and
+test bench, and a walkthrough of `/goals:next`.
 
 ## Get started
 
@@ -140,6 +141,7 @@ That's it. Now just talk to it in Claude Code:
 | `/goals:import https://signals.forwardfuture.ai/loop-library/` | Import an external loop/catalog, ask for missing details, and validate it for Claude |
 | `/goals:next` | Do the next step; Goals saves the proof and checks it off |
 | `/goals:check` | See where things stand and what (if anything) needs *you* |
+| `/goals:critique` | Look back once a goal ends or stalls: record 1 to 5 lessons for next time (runs the `goals-reflect` skill) |
 
 ### Import a loop
 
@@ -199,6 +201,7 @@ Most people only need these:
 | --- | --- |
 | `goals start "add login and payments to my site"` | Turn a goal into a tracked plan and open a workspace for it |
 | `goals next` | Get the next step, ready to hand to your AI |
+| `goals note --stopped "…" --next "…"` | Leave a handoff note so a fresh session starts where this one stopped |
 | `goals check` | Plain-language status: progress, proof, and what needs you |
 | `goals view` | Open the dashboard — your goal at a glance, for humans |
 | `goals loop import <source>` | Import a loop/catalog from a URL, file, directory, or builder script |
@@ -260,8 +263,10 @@ For a run with nobody watching, set `GOALS_UNATTENDED=1`. A phase then passes
 review only when every acceptance criterion has an automated check that Goals ran
 and that passed (a manual, production or waived check no longer counts), and the
 first phase can't be accepted until you have said yes in a reply Goals recorded
-(a checkpoint closed with `--unverified` doesn't count). One gap remains: an
-automated check whose command always succeeds still passes.
+(a checkpoint closed with `--unverified` doesn't count). A check whose command
+always succeeds, such as `true` or `echo ok`, doesn't count either. A normal run
+is not blocked by one; `goals phase review`, `goals check` and `goals brief` warn
+about it.
 
 A runner that drives agent sessions for you sets `GOALS_RUNNER_STEP` for them.
 While it is set (any non-empty value), the reply hook records nothing, so a

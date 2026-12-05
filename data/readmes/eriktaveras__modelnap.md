@@ -10,7 +10,7 @@
 
 <a href="https://www.producthunt.com/products/modelnap?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-modelnap" target="_blank" rel="noopener noreferrer"><img alt="ModelNap - Your local AI, on only when you use it | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1262618&theme=light&t=1790524110379"></a>
 
-[![Version](https://img.shields.io/badge/version-1.3.0-047857?style=flat-square)](https://github.com/eriktaveras/modelnap/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.4.0-047857?style=flat-square)](https://github.com/eriktaveras/modelnap/releases/latest)
 ![macOS](https://img.shields.io/badge/macOS-14%2B-111?style=flat-square&logo=apple&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Apple%20Silicon%20%7C%20Intel-universal-111?style=flat-square)
 ![Swift](https://img.shields.io/badge/Swift-AppKit%20%2B%20SwiftUI-F05138?style=flat-square&logo=swift&logoColor=white)
@@ -186,6 +186,7 @@ menu bar icon, the installer and the web assets in [`docs/logo`](docs/logo): SVG
 
 - It only connects to Ollama's local API (`127.0.0.1:11434`, or `OLLAMA_HOST` if set).
 - No accounts, telemetry or analytics, and nothing is sent to the internet. The code is open, so you can check.
+- It never checks for updates on its own. Only when you choose **Check for Updates…** does it download the release list (`appcast.xml`) from GitHub. Updates are verified with an EdDSA signature ([Sparkle](https://sparkle-project.org)) before anything is installed.
 - The only external pages it opens are the ones you click: ollama.com/download, modelnap.com and taverassolutions.com.
 
 ## 🛠️ Development
@@ -204,7 +205,7 @@ A native app (AppKit + SwiftUI) **without an Xcode project**: it builds straight
 ### Releasing a version
 
 ```bash
-echo 1.3.0 > VERSION
+echo 1.4.0 > VERSION
 DEVELOPER_ID="Developer ID Application: Erik Manuel Taveras Tavarez (794R79NU32)" \
 NOTARY_PROFILE=taveras-notary ./package.sh
 ```
@@ -224,6 +225,23 @@ B="/Applications/ModelNap.app/Contents/MacOS/ModelNap"
 "$B" --splash status | on [model] | off | idle-test 20
 "$B" --snapshot panel.png [light|dark] [settings] [demo] [-AppleLanguages "(en)"]
 ```
+
+### URL scheme
+
+ModelNap registers the `modelnap://` scheme, so Raycast, Alfred, Shortcuts or any other tool that can
+open a URL can control it without the Terminal:
+
+```text
+modelnap://on        # turn Ollama on
+modelnap://off       # turn Ollama off
+modelnap://free      # unload the models from memory, keeping Ollama running
+modelnap://status    # open the panel with the current state
+```
+
+It uses the same path as the panel button, so Ollama is always stopped the way it was started. It works
+even when ModelNap wasn't running (macOS opens the app for you), and turning Ollama on when it is
+already on does nothing — a keyboard shortcut never restarts the server and drops the loaded model.
+Unknown URLs are ignored.
 
 ### Project layout
 
@@ -249,11 +267,11 @@ packaging/                dmgbuild settings
 
 ## 🗺️ Roadmap
 
-- [ ] Automatic updates with [Sparkle](https://sparkle-project.org)
+- [x] Updates with [Sparkle](https://sparkle-project.org), only when you ask for them
 - [ ] Verify detection with Ollama.app
 - [ ] Apple Shortcuts and Siri ("Turn off Ollama")
 - [ ] Download and delete models from the panel
-- [ ] `modelnap://on|off` links for Raycast and Alfred
+- [x] `modelnap://on|off` links for Raycast and Alfred
 - [x] Website at [modelnap.com](https://modelnap.com) with public download
 - [ ] Control Center toggle (macOS 26)
 

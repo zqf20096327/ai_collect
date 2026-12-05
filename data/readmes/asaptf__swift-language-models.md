@@ -1,5 +1,10 @@
 # swift-model — Language Models From Scratch, in Pure Swift
 
+[![CI](https://github.com/asaptf/swift-language-models/actions/workflows/ci.yml/badge.svg)](https://github.com/asaptf/swift-language-models/actions/workflows/ci.yml)
+[![Swift 5.9+](https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white)](#requirements--platforms)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Cite this](https://img.shields.io/badge/cite-CITATION.cff-6e40c9)](#citing-this-work)
+
 > A four-part, build-it-yourself course that climbs from *counting letters* all
 > the way to *retrieval-augmented generation* — every idea written out in plain
 > Swift, every line commented, nothing hidden behind a framework you can't read.
@@ -30,6 +35,7 @@ works* — not just how to call an API.
 - [Requirements & platforms](#requirements--platforms)
 - [How the parts relate](#how-the-parts-relate)
 - [FAQ](#faq)
+- [Citing this work](#citing-this-work)
 - [Credits & further reading](#credits--further-reading)
 
 ---
@@ -77,6 +83,7 @@ example, and its chapters point straight at the parts in this repo:
 | Edition | Store | Link |
 |---|---|---|
 | 🇬🇧 **English** — *How LLMs Work: From Zero to Your Own Transformer* | Amazon US | [amazon.com/dp/B0H7BPJLHC](https://www.amazon.com/dp/B0H7BPJLHC) |
+| 🇬🇧 **English**, paperback (ISBN 979-8184964683) | Amazon ES | [amazon.es/dp/B0H7JCYGFQ](https://www.amazon.es/dp/B0H7JCYGFQ) |
 | 🇪🇸 **Español** — *Cómo funciona un LLM: De cero a tu propio Transformer* | Amazon US | [amazon.com/dp/B0H7C1D3NT](https://www.amazon.com/dp/B0H7C1D3NT) |
 | 🇪🇸 **Español** — *Cómo funciona un LLM: De cero a tu propio Transformer* | Amazon ES | [amazon.es/dp/B0H7C1D3NT](https://www.amazon.es/dp/B0H7C1D3NT) |
 
@@ -282,7 +289,7 @@ you.
 |--------|--------------|
 | [`run.sh`](run.sh) | **The one command.** `./run.sh <part> [args…]` builds the chosen part if needed (delegating to its smart `run.sh`/`setup.sh`) and runs it, forwarding all arguments. Parts: `ngram`/`1`, `neural`/`2`, `gpt`/`3`, `rag`/`4`. |
 | [`setup.sh`](setup.sh) | **Warm-up.** Checks for a Swift toolchain, reports each part's platform readiness, and pre-builds the pure-Swift parts (1, 2, 4) so the first `run.sh` is instant. Part 3 (MLX/Metal) is prepared via its own setup on first run. |
-| [`test.sh`](test.sh) | **Smoke test.** Compiles every part (and actually *runs* Part 1), skipping Part 3 automatically off Apple Silicon. Prints a pass/fail/skip summary and exits non-zero on any failure — handy before committing. |
+| [`test.sh`](test.sh) | **Smoke test.** Compiles every part, runs Part 1, runs Part 2's gradient check and a short bigram, and checks that Part 4's BM25 retrieval ranks the right chunks. Skips Part 3 automatically off Apple Silicon. Prints a pass/fail/skip summary and exits non-zero on any failure. CI runs the same script on Linux and macOS for every push and pull request. |
 
 The per-part scripts they delegate to ([`mini-gpt/run.sh`](mini-gpt/run.sh),
 [`mini-gpt/setup.sh`](mini-gpt/setup.sh),
@@ -299,7 +306,7 @@ work — they are documented in each part's README.
 |------|-----------------|--------------------|:-----:|:-------------:|:---------------------:|
 | 1 · ngram | 5.9+ | none | ✅ | ✅ | ✅ |
 | 2 · neural-char | 5.9+ | none | ✅ | ✅ | ✅ |
-| 3 · mini-gpt | 5.9+ | **MLX** + full Xcode with the **Metal Toolchain** | ❌ | ❌ | ✅ |
+| 3 · mini-gpt | **6.0+** (Xcode 16+) | **MLX** + full Xcode with the **Metal Toolchain** | ❌ | ❌ | ✅ |
 | 4 · swift-rag | 5.9+ | `curl` (one-time model download ~58–418 MB) | ✅ | ✅ | ✅ |
 
 Three of the four parts run anywhere Swift runs. Only **Part 3 requires an
@@ -307,7 +314,9 @@ Apple-Silicon Mac**, because MLX executes on the Metal GPU with no CPU/CUDA
 fallback. (`test.sh` and `setup.sh` detect this and skip Part 3 elsewhere rather
 than failing.)
 
-Check your toolchain with `swift --version` (tested with Swift 6.x).
+Check your toolchain with `swift --version` (tested with Swift 6.x). Part 3 needs
+Swift 6.0 or newer because the pinned MLX package declares `swift-tools-version: 5.12`,
+which only Swift 6 toolchains accept.
 
 ---
 
@@ -363,6 +372,36 @@ without ceremony. "From scratch" is the whole point: the value here is seeing th
 mechanism, so the only thing we *don't* reimplement is Part 3's array framework
 (MLX) and Part 4's inference kernel (a vendored, unmodified `llama2.swift`) —
 and both parts say exactly what they delegate and why.
+
+---
+
+## Citing this work
+
+If this course or its code helps your teaching, writing or research, please
+cite the book it accompanies. GitHub's **Cite this repository** button (in the
+sidebar) gives APA and BibTeX, built from [`CITATION.cff`](CITATION.cff).
+
+```bibtex
+@book{sapunov2026llms,
+  author    = {Sapunov, Andrey},
+  title     = {How LLMs Work: From Zero to Your Own Transformer},
+  year      = {2026},
+  publisher = {Independently published},
+  isbn      = {979-8184964683}
+}
+```
+
+To cite the code itself, cite this repository at the release you used:
+
+```bibtex
+@software{sapunov2026swiftlm,
+  author  = {Sapunov, Andrey},
+  title   = {swift-language-models: Language models from scratch in Swift},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/asaptf/swift-language-models}
+}
+```
 
 ---
 

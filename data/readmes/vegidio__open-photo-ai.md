@@ -107,14 +107,14 @@ opai night.jpg --dn gothenburg --dn-str 200 --la --la-bias -20 -o night-clean.jp
 
 ## 💻 System Requirements
 
-|          | Windows                             | Linux                                  | macOS                               |
-|----------|-------------------------------------|----------------------------------------|-------------------------------------|
-| **OS**   | Windows 10+                         | Ubuntu 24.04, Fedora 40, Debian 13     | macOS 12+, Apple Silicon only       |
-| **RAM**  | 8 GB (16 GB recommended)            | 8 GB (16 GB recommended)               | 8 GB (16 GB recommended)            |
-| **GPU**  | Optional, any DirectX 12 GPU        | Optional, any GPU with a Vulkan driver | Built-in (CoreML/Metal)             |
-| **Disk** | 5 GB (25 GB to install every model) | 5 GB (25 GB to install every model)    | 3 GB (20 GB to install every model) |
+|          | Windows                             | Linux                                                       | macOS                               |
+|----------|-------------------------------------|-------------------------------------------------------------|-------------------------------------|
+| **OS**   | Windows 10+                         | Ubuntu 24.04, Fedora 40, Debian 13                          | macOS 15+, Apple Silicon only       |
+| **RAM**  | 8 GB (16 GB recommended)            | 8 GB (16 GB recommended)                                    | 8 GB (16 GB recommended)            |
+| **GPU**  | Optional, any DirectX 12 GPU        | Optional; a Vulkan driver is required to run the GUI        | Built-in (CoreML/Metal)             |
+| **Disk** | 5 GB (25 GB to install every model) | 5 GB (25 GB to install every model)                         | 3 GB (20 GB to install every model) |
 
-The app runs on any of these systems even without a GPU, falling back to the CPU when no supported accelerator is found; it will just be much slower.
+The app runs on any of these systems even without a GPU, falling back to the CPU when no supported accelerator is found; it will just be much slower. On Linux the GUI itself is drawn with Vulkan, so it needs a Vulkan driver even when the enhancements run on the CPU.
 
 ### NVIDIA acceleration (CUDA & TensorRT)
 
@@ -235,11 +235,6 @@ To build this project, you will need the following dependencies installed in you
 
 - [Rust](https://rust-lang.org/tools/install)
 - [Just](https://just.systems/man/en/installation.html)
-
-If you want to build the GUI you will also need:
-
-- [Node.js](https://nodejs.org/en/download/)
-- [PNPM](https://pnpm.io/installation)
 
 ### Compiling
 

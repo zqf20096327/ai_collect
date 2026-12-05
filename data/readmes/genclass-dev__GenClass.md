@@ -6,7 +6,7 @@
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/genclass-dev/GenClass/blob/main/LICENSE)
 [![model](https://img.shields.io/badge/model-runs%20in%20the%20browser-brightgreen)](https://github.com/genclass-dev/GenClass/blob/main/packages/runtime-model/MODEL_CARD.md)
 
-**Website and docs: [genclass.dev](https://genclass.dev)** · [Docs](https://genclass.dev/docs) · [Guides](https://genclass.dev/guides) · [Benchmarks](https://genclass.dev/benchmarks) · [Pricing](https://genclass.dev/pricing) · [FAQ](FAQ.md) · [Discord](https://discord.gg/kN9kRnFtZm)
+**Website and docs: [genclass.dev](https://genclass.dev)** · [Docs](https://genclass.dev/docs) · [Guides](https://genclass.dev/guides) · [Benchmarks](https://genclass.dev/benchmarks) · [Pricing](https://genclass.dev/pricing) · [Enterprise](https://genclass.dev/enterprise) · [FAQ](FAQ.md) · [Discord](https://discord.gg/kN9kRnFtZm)
 
 **GenClass Runtime (`@genclass/runtime`) is an open-source (Apache-2.0) browser library that reports race conditions
 in web apps while they happen: stale responses that land over newer data, duplicate requests such as double submits,
@@ -18,11 +18,9 @@ Angular, Solid and plain-HTML apps (measured in Chromium with an unpublished 0.1
 2026-10-10, not re-run on 0.2.2 or 0.3.0:
 [compatibility matrix](https://github.com/genclass-dev/GenClass/blob/main/compat/RESULTS.md)).
 
-**Status: `@genclass/runtime@0.3.0-beta.5`, the newest line (npm `beta` dist-tag: `npm install @genclass/runtime@beta`;
-the stable line is `0.2.x`), with model `@genclass/runtime-model@0.2.0`.** npm dist-tags on 2026-11-02: `latest` is
-`0.2.3` and `beta` is `0.3.0-beta.5` (`0.3.0-beta.1` to `0.3.0-beta.5` were released between 2026-10-22 and
-2026-11-02). This README describes the `0.3.0` line; `0.2.x`, npm's `latest`, is the exception for an app that cannot
-take a prerelease. Both lines load the same model. AI coding agents working on this repository: start at
+**Status: `@genclass/runtime@0.3.0`, the stable release (npm `latest`, 2026-12-05: `npm install @genclass/runtime`),
+with model `@genclass/runtime-model@0.2.0`.** `0.3.0-beta.0` to `beta.11` came before it (2026-10-15 to 2026-12-03),
+and the `beta` dist-tag points at `0.3.0` too. `0.2.x` is the older line. Both lines load the same model. AI coding agents working on this repository: start at
 [AGENTS.md](AGENTS.md).
 
 <a id="install"></a>
@@ -53,14 +51,14 @@ package: [`packages/cli`](packages/cli/README.md).
 To add only the runtime, with no account:
 
 ```bash
-npx @genclass/runtime@beta init   # finds your framework and shows the diff before it writes anything
+npx @genclass/runtime init   # finds your framework and shows the diff before it writes anything
 ```
 
 Once you approve, `init` installs the package, adds one import first in your entry file and creates your app's
 dashboard token (`--no-token` skips it; every flag: [INSTALL.md](docs/runtime/INSTALL.md)). It draws nothing on
 your pages.
 
-Or by hand: `npm install @genclass/runtime@beta`, then first in your entry file (any bundler; Next.js 15.3 or later:
+Or by hand: `npm install @genclass/runtime`, then first in your entry file (any bundler; Next.js 15.3 or later:
 `instrumentation-client.ts`, earlier versions: a client component in the root layout or `pages/_app`):
 
 ```ts
@@ -70,7 +68,7 @@ import "@genclass/runtime/auto";
 Or with no build step, first in `<head>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@genclass/runtime@0.3.0-beta.5"></script>
+<script src="https://cdn.jsdelivr.net/npm/@genclass/runtime@0.3.0"></script>
 ```
 
 - **That covers network, user actions, errors and timing in the whole app, and its state where it can be found.**
@@ -89,10 +87,9 @@ Or with no build step, first in `<head>`:
   app's state, so no stale responses.
 - **Pin the version in the script tag**, as above: the unversioned URL serves `latest`, and the CDN cache may serve an
   older release.
-- **Keep `@beta` while `0.3.0` is in beta.** A bare `npm install @genclass/runtime` or `npx @genclass/runtime init`
-  gets npm's `latest`, the older `0.2.x` line, which has no token, dashboard, interaction analytics, visual checks or
-  agent link, whose CLI has no `login`, `connect`, `whoami`, `logout`, `dashboard` or `--sink`, and whose runtime
-  ignores `token` and `analytics: true` without a word. Keep `0.2.x` only for an app that cannot take a prerelease.
+- **On `0.2.x`? Upgrade to `0.3.0`.** `0.2.x` has no token, dashboard, interaction analytics, visual checks or agent
+  link, its CLI has no `login`, `connect`, `whoami`, `logout`, `dashboard` or `--sink`, and its runtime ignores `token`
+  and `analytics: true` without a word.
 - **ESM only** (no `require`). Jest users need a `transformIgnorePatterns` entry that lets `@genclass/runtime` be
   transformed.
 
@@ -101,7 +98,7 @@ Full install guide, with every `init` and `remove` flag, the app token and the t
 attributes, is in the
 [package README](https://github.com/genclass-dev/GenClass/blob/main/packages/runtime/README.md#install).
 
-To audit any page for visual bugs without adding anything to it: `npx @genclass/runtime@beta scan <url>` (alias
+To audit any page for visual bugs without adding anything to it: `npx @genclass/runtime scan <url>` (alias
 `audit`; a score and each problem with its element and a suggested CSS fix;
 [Audit a page](https://github.com/genclass-dev/GenClass/blob/main/packages/runtime/README.md#audit-a-page)).
 Coding agents get the same as `genclass_scan` in [`@genclass/mcp`](packages/mcp).
@@ -178,7 +175,7 @@ Playwright test that fails until the fix is in. Its `genclass_scan` tool audits 
 `scan <url>` above. Everything stays on your machine unless you turn on one of the opt-ins in its Privacy section.
 
 ```bash
-claude mcp add genclass -- npx -y @genclass/mcp@0.2.3
+claude mcp add genclass -- npx -y @genclass/mcp@0.2.4
 ```
 
 ```ts
@@ -251,9 +248,9 @@ export const submitOrder = protect("checkout submit", (cart) => fetch("/api/orde
   add apps, history, model runs and a team ([pricing](https://genclass.dev/pricing)). An app past its plan's apps (the
   oldest are covered first) stays locked until it has a plan; plans bought before 13 November 2026 keep every app
   they cover. The runtime itself is never limited by a plan. Get a token at [genclass.dev/start](https://genclass.dev/start), or let `init` create it after you
-  approve its diff. To keep dashboards in an optional genclass.dev account, `npx @genclass/runtime@beta login` signs in
+  approve its diff. To keep dashboards in an optional genclass.dev account, `npx @genclass/runtime login` signs in
   from the terminal (device flow) and connects the app in the current folder; `connect`, `whoami` and `logout` do the
-  rest, and `npx @genclass/runtime@beta dashboard` prints an app's link again (from `0.3.0-beta.2`). The dashboard
+  rest, and `npx @genclass/runtime dashboard` prints an app's link again (from `0.3.0-beta.2`). The dashboard
   fills from deployed pages with telemetry on. Local and private hosts (`localhost`, `*.local`, `*.test`, private
   networks) do not send by default; `telemetry: true` or any telemetry options object is an
   explicit opt-in that sends from them too, with the token. Data is kept for 90 days, longer on a paid plan. Details:
@@ -325,7 +322,8 @@ very heavy page can cause a long task, which the runtime records as a `perf` eve
   app, a server, a script) can list its errors on its GenClass dashboard instead: give its Sentry SDK the project's
   DSN, `https://<project key>@genclass.dev/1`. Only each error's type, message, place and stack frames are kept, and
   no traces, replays or attachments
-  ([how](telemetry-worker/README.md#errors-from-apps-with-no-web-page-sentry-sdks)).
+  ([how](telemetry-worker/README.md#errors-from-apps-with-no-web-page-sentry-sdks)). Side by side, with Sentry's
+  documentation cited cell by cell: [GenClass and Sentry](https://genclass.dev/compare/sentry).
 - **Product analytics.** Analytics count what users do; GenClass reports what the app got wrong while they did it.
 - **Tests and linters.** These bugs depend on response order and user timing. A test on a fast, ordered network can
   pass while production shows the bug. Use GenClass next to your tests, in development (the console) and in
@@ -398,7 +396,7 @@ rows and 837,623 real-browser rows (§6). Recall is the open problem.
   coarse country (two letters) and stores no IP address or user agent.
 - **Opt out:** `GenClass.init({ telemetry: false })` (script tag: `data-telemetry="off"`; meta tag:
   `telemetry=off`; or `window.GENCLASS_CONFIG = { telemetry: false }`), `?genclass=no-telemetry`,
-  `localStorage.setItem("genclass.telemetry", "off")` or `npx @genclass/runtime@beta init --no-telemetry`; browsers
+  `localStorage.setItem("genclass.telemetry", "off")` or `npx @genclass/runtime init --no-telemetry`; browsers
   sending Global Privacy Control are never collected.
 - **The situation text the model read is sent only if you opt in** (`telemetry: { include: { situation: true } }`;
   off by default since `0.2.1`, while `0.1.0-beta.3` to `0.2.0` send it by default). It is redacted by field
@@ -464,6 +462,10 @@ your app, what it sends, how big it is, what it costs, how it compares) are in [
 [GitHub Discussions](https://github.com/genclass-dev/GenClass/discussions/categories/q-a) or on
 [Discord](https://discord.gg/kN9kRnFtZm); report bugs and false detections in
 [Issues](https://github.com/genclass-dev/GenClass/issues).
+
+Using GenClass at work: [for a team](https://genclass.dev/startups), [for a company](https://genclass.dev/enterprise)
+(a pilot can start on Free, with no contract), and the [security overview](https://genclass.dev/enterprise/security)
+for your reviewers: what runs where, every field sent, retention, and what is not available yet.
 
 ## Development
 

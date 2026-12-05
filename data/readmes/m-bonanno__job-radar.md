@@ -48,19 +48,21 @@ channel is a mock (nothing was sent).</sub>
 
 ## Install the desktop app
 
-For Windows 10 or 11, Macs with Apple Silicon (M1 or later) and Linux. No terminal needed.
+For Windows 10 or 11, Macs with Apple Silicon (M1 or later; the AI on the computer, Ollama, needs macOS 14) and Linux.
+No terminal needed.
 
 1. From the [latest release](https://github.com/m-bonanno/job-radar/releases/latest), download the file for your
    computer: `Job-Radar-X.Y.Z-Windows.exe`, `-Mac.dmg`, `-Linux.deb` (Ubuntu, Debian, Mint) or `-Linux.AppImage`.
 2. Install it: open the `.exe`; drag Job Radar from the `.dmg` into Applications; `sudo apt install ./…deb`, or
    make the AppImage executable. It isn't signed yet: Windows asks first («Ulteriori informazioni» → «Esegui
    comunque»), and so does the Mac (System Settings → Privacy & Security → «Apri comunque»).
-3. Open Job Radar: the page opens in the browser, at http://127.0.0.1:4317, and its icon stays in the tray (on a Mac,
-   in the menu bar). Create the profile: **Primi passi** then go through the CV, [Ollama](https://ollama.com) (the
-   free program that runs the AI; the page shows how) and its model, the home address and Telegram.
+3. Open Job Radar: it opens in a window of its own, and its icon stays in the tray (on a Mac, in the menu bar):
+   closing the window leaves it searching. Create the profile: **Primi passi** then go through the CV,
+   [Ollama](https://ollama.com) (the free program that runs the AI; the page shows how) and its model, the home
+   address and Telegram.
 
-It starts with the computer and searches while it is on; Stato → «Aggiorna ora» updates it. On Windows and Mac
-nobody has tried it yet: tell us how it went
+It starts with the computer and searches while it is on; Stato → «Aggiorna ora» updates it. On Windows nobody
+has tried it yet: tell us how it went
 ([installation report](https://github.com/m-bonanno/job-radar/issues/new?template=install.yml)).
 More: [Install → The desktop app](docs/install.md#the-desktop-app).
 
@@ -100,7 +102,8 @@ Then open http://127.0.0.1:4320.
   go into git. A profile can choose **Claude on the internet** instead, with the person's own key or one an admin
   shares (off by default, after a warning): then its CV, ratings and postings go to Anthropic.
 - **The home address** is looked up once on OpenStreetMap to find its position; distances and bus routes are
-  computed on the computer.
+  computed on the computer, with timetables downloaded from the Mobility Database when chosen (its catalogue is
+  filtered here: the position isn't sent).
 - **OpenStreetMap, Wikipedia and Brave Search** (with your key) receive company names, workplaces and place
   names; **the sources** receive the searches (jobs and towns), and freehire the ids of its postings you still have
   to look at, to know which have closed.

@@ -6,22 +6,22 @@
 
 ### 多个 Agent，一个工作台。
 
-让 Claude Code 写代码，让 Codex 做审查，让其他 Agent 接着干。
+把 Claude Code、Codex 等编程 Agent 放进同一个桌面工作台，从临时协作到固定分工都能用。
 
-[![版本 0.1.14 Beta](https://img.shields.io/badge/version-0.1.14--beta-8B6CEF?style=flat-square)](https://github.com/token-hunter/CrewVela/releases/tag/v0.1.14-beta.20261203)
+[![版本 0.1.15 Beta](https://img.shields.io/badge/version-0.1.15--beta-8B6CEF?style=flat-square)](https://github.com/token-hunter/CrewVela/releases/tag/v0.1.15-beta.20261205)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8D8?style=flat-square)](src-tauri/Cargo.toml)
 [![React 与 TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6?style=flat-square)](package.json)
 [![MIT 许可](https://img.shields.io/badge/license-MIT-64748B?style=flat-square)](LICENSE)
 
 [![下载 Windows Beta](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows_Beta-2563EB?style=for-the-badge&logo=github&logoColor=white)](docs/downloads.md)
 
-[宣传片](#一分钟看-crewvela) · [开始使用](#开始使用) · [协作玩法](#多个-agent如何一起完成工作) · [使用手册](docs/user-guide.md) · [English](README.en.md)
+[宣传片](#一分钟看-crewvela) · [开始使用](#开始使用) · [协作玩法](#多个-agent如何一起完成工作) · [Bots](#用-bots-保存常用角色) · [使用手册](docs/user-guide.md) · [English](README.en.md)
 
 </div>
 
-CrewVela 是一个基于 **Tauri 2 + React + Rust** 的桌面多 Agent 工作台，把多 Agent 聊天、独立终端、项目工具和工作交接放进同一个窗口。沿用各 Agent 的本机安装、账号与权限机制，让你围绕任务组织工具。
+在 **多 Agent 聊天**中切换主 Agent，或请多位成员按顺序回复、进行只读并行问答。用 **Bots** 保存常用角色，发起私聊或群聊，并按需配置 GitHub 和 CLI 连接器。CrewVela 基于 **Tauri 2 + React + Rust**，也提供独立终端、项目工具和会话交接。各 Agent 沿用自己的本机安装、账号和权限机制。
 
-> **Windows x64 最新版为 v0.1.14-beta.20261203。** 下载链接、校验文件和安装步骤见[下载与安装](docs/downloads.md)。
+> **Windows x64 最新版为 v0.1.15-beta.20261205。** [下载 Windows 安装包](https://github.com/token-hunter/CrewVela/releases/download/v0.1.15-beta.20261205/CrewVela-0.1.15-beta.20261205-windows-x64-setup.exe) · [校验与安装说明](docs/downloads.md)
 >
 > **Windows x64 已支持应用内一键更新。** 旧版用户手动覆盖安装一次最新版后，后续可直接在右下角的更新提醒中点击「更新」。
 
@@ -35,33 +35,39 @@ https://github.com/user-attachments/assets/a3eb08ee-a30e-4619-92aa-b2854f8d690f
 
 ## 让你的 Agent 成为一支队伍
 
-你可能已经在用好几个编程 Agent：一个擅长搭功能，一个适合挑问题，另一个更顺手处理某类任务。CrewVela 把它们放进同一个工作空间，让分工、沟通和交接都有对应的入口。
+以准备一次发布为例，从整理资料、实现与审查，到例行检查和交接，可以按下面的场景组合使用。
 
 | 你想怎么干 | 在 CrewVela 里怎么组织 |
 | --- | --- |
-| 一个实现，一个 Review | 打开不同 Agent 的独立会话，交换改动与审查结果 |
-| 当前 Agent 卡住了，换个思路 | 在原聊天切换主 Agent，或从选定回复分支到新聊天 |
-| 同时比较几个方案 | 选中多位成员，切到只读并行问答，让他们独立分析 |
+| 让固定角色分工 | 把「代码审查」和「项目简报」Bot 加入同一个群聊，用 `@` 指定谁回复 |
+| 把复现资料发给成员 | 把日志、截图或压缩包拖放或粘贴到普通聊天或 Bots 的输入框，随消息发送 |
+| 一个实现，一个审查 | 打开不同 Agent 的独立 CLI 会话，交换改动与审查结果 |
+| 同时比较几个方案 | 在普通聊天里选至少两位支持并行的成员，开启只读「并行问答」 |
+| 定时检查发布进度 | 给 Bot 绑定 GitHub 仓库，在「定时任务」按天巡检 PR 和 CI |
+| 换个思路继续 | 在原聊天切换主 Agent，或从选定回复分支到新聊天 |
 | 对一段内容单独追问 | 划选聊天中的文字，在侧栏打开侧聊 |
-| 下次打开还能接着做 | 恢复会话，或用「接手项目」将可核对的简报带入草稿 |
+| 下次打开还能接着做 | 恢复会话，或用「接手项目」把可核对的简报带入草稿 |
 
 ## 多个 Agent，如何一起完成工作
 
-下面是一种分工方式，具体角色由你决定：
+按任务选择协作入口。临时找几位 Agent 一起回答，可以打开普通聊天。经常一起工作的角色，可以配成 Bots 群聊。需要各自操作 CLI、交换结果或交接时，可以打开独立会话。
 
-![从需求到协作的工作流程](docs/media/collaboration-workflow.zh.svg)
+![三种协作流程：普通聊天、Bots 群聊、独立 CLI 会话与交接](docs/media/collaboration-workflow.zh.svg)
 
-**实现 → 审查 → 回传修复 → 交接继续。** 在各自会话中保留工作上下文，通过明确的目标传递消息；需要换人时，先看交接资料，再决定是否交接。
+- **普通聊天**：在输入框底部选择回复成员。需要按次序处理时用「按顺序回复」，需要独立核对同一个问题时，可为至少两位支持的成员开启只读「并行问答」。
+- **Bots 群聊**：把「代码审查」「项目简报」等常用角色加入同一个群。在输入框点「选成员」或用 `@` 指定回复对象，再选择回复方式。
+- **独立 CLI 会话**：例如让 Claude Code 实现、Codex 审查，再把发现发回实现会话。需要换人时，可以先查看交接资料。跨会话通信需要受支持且已加载通信工具的 Agent，消息是否送达可到目标会话核对。
 
-独立会话通信需要受支持且已加载通信工具的 Agent。请到目标会话核对消息是否送达。当前操作见[使用手册](docs/user-guide.md)。
-
-想了解消息如何流转、不同 Agent 如何接入？[查看技术架构](docs/architecture.md)。
+[使用手册](docs/user-guide.md) · [技术架构](docs/architecture.md)
 
 ## 工作台里有什么
 
 | 能力 | 用来做什么 |
 | --- | --- |
-| **多 Agent 聊天** | 在原聊天切换主 Agent，选择按顺序回复或只读并行问答，并按 Agent 设置权限 |
+| **多 Agent 聊天** | 在原聊天切换主 Agent，从输入框底部选择回复成员和回复方式，按 Agent 设置权限，编辑并重发消息 |
+| **Bots 私聊与群聊** | 为每个 Bot 设置职责、工作目录、运行 Agent、权限和头像。群聊支持 `@` 点名、按顺序回复和只读并行问答 |
+| **Bot 管理与连接器** | 在「设置 → Bots」新建或管理 Bot 和群聊，配置记忆、定时任务、GitHub 和内置 CLI 连接器。适用的连接器 CLI 可从界面安装 |
+| **附件与文件预览** | 在聊天和 Bots 中用拖放、粘贴或文件选择器添加附件。回复中的文件链接显示类型图标和可复制路径，支持打开文件与跳转代码行 |
 | **跨 Agent 会话通信与交接** | 在受支持的独立 CLI 会话间互发消息、预览交接资料，再把接手期间的进展带回原会话 |
 | **聊天分支与侧聊** | 从一条回复分支到新聊天，或把追问放到侧栏单独聊 |
 | **工作交接与项目记忆** | 回看简报条目来源，将项目约定、验证记录和下一步带入草稿 |
@@ -69,22 +75,31 @@ https://github.com/user-attachments/assets/a3eb08ee-a30e-4619-92aa-b2854f8d690f
 | **多 Agent Skills 管理** | 从聊天生成可编辑的 Skill 草稿，或导入已有 Skills，按全局或项目作用域批量部署给所选 Agent |
 | **多 Agent MCP 管理** | 搜索、导入 MCP 服务，将同一服务分配给多个 Agent，并查看各自的加载状态 |
 
+### 用 Bots 保存常用角色
+
+从「新建 → Bot」打开 Bots 工作台，或在「设置 → Bots」直接新建 Bot 和群聊。可以从「代码审查」或「项目简报」模板开始，为 Bot 选择目录、Agent 和权限。把多个 Bot 加入群聊后，发消息时用 `@` 指定回复成员。
+
+Bot 可在所选权限下使用 Agent 的原生工具，也可以单独配置连接器。内置 GitHub 集成，以及 Firecrawl、Context7、有道云笔记、飞书、MiniMax、ComfyUI、agent-desktop、Agent Reach、Scrapling、BOSS 直聘和抖音开放平台 CLI 连接器。需要账号或 API Key 的服务可在对应连接器中配置。
+
 ## 接入你已经在用的 Agent
 
-当前提供 8 个 Agent 系列的接入。实际可用性取决于 CLI、适配器、账号与模型配置。
+当前提供 9 个 Agent 系列的接入。实际可用性取决于 CLI、适配器、账号与模型配置。
 
 | Agent | 独立终端 | 聊天 |
 | --- | --- | --- |
 | Claude Code | 支持 | 支持 |
 | Codex | 支持 | 支持 |
 | Google Antigravity | 支持 | 支持 |
-| ZCode | ZCode CLI | — |
-| Kimi | Kimi Code CLI | — |
+| ZCode CLI | 支持 | 支持 |
+| Kimi Code | 支持 | 支持 |
+| MiniMax Code | 支持 | 支持 |
 | DeepSeek Harness | — | 支持 |
 | OpenCode | 支持 | 支持 |
 | Pi | 支持 | 支持 |
 
-CrewVela 沿用各 Agent 自己的账号、订阅和模型配置。打开「选择 Agent → 管理 Agent」可管理 CLI 的启用状态、默认启动模式、排序、安装和版本。详见 [CLI 安装与版本管理](docs/runtime-installation.md)和[使用手册](docs/user-guide.md)。
+CrewVela 沿用各 Agent 自己的账号、订阅和模型配置。打开「设置 → 智能体 → Runtime」可管理 CLI 的启用状态、默认启动模式、排序、安装和版本。详见 [CLI 安装与版本管理](docs/runtime-installation.md)和[使用手册](docs/user-guide.md)。
+
+Kimi Code、MiniMax Code 和 ZCode CLI 在多成员聊天中使用按顺序回复。只读并行问答需要至少两位支持该模式的成员。
 
 ## 开始使用
 
@@ -116,9 +131,10 @@ npm run tauri -- dev
 
 ```sh
 npm run tauri -- build --no-bundle
+npm run bundle:windows
 ```
 
-输出：`src-tauri/target/release/CrewVela.exe`，为应用本体。NSIS 安装向导另见[安装说明](docs/downloads.md)。
+第一步生成应用本体 `src-tauri/target/release/CrewVela.exe`。第二步在 `src-tauri/target/release/bundle/nsis/` 生成 NSIS 安装向导。详见[安装说明](docs/downloads.md)。
 
 **macOS：在 Apple Silicon Mac 上执行。**
 
@@ -139,8 +155,8 @@ APPLE_SIGNING_IDENTITY=- npm run build:macos
 ### 三步让两个 Agent 一起回复
 
 1. 打开聊天，选择项目目录和主 Agent。
-2. 点击输入框左下角的「＋」，在「回复成员」里勾选两位 Agent。
-3. 发送问题。默认按顺序回复，也可以在「回复方式」中选择只读并行问答。
+2. 点击输入框底部的「1 位成员」，在「回复成员」里勾选两位 Agent。
+3. 在同一个菜单选择「回复方式」，然后发送问题。默认按顺序回复。
 
 ### 用 Codex 持续执行一个目标
 
@@ -150,7 +166,7 @@ APPLE_SIGNING_IDENTITY=- npm run build:macos
 
 | 平台 | 当前验证范围 |
 | --- | --- |
-| Windows x64 | 提供未签名的 NSIS 安装包。验证范围见对应 Release |
+| Windows x64 | 提供 NSIS 安装包及 Tauri 更新签名。安装包暂未做 Windows Authenticode 签名，验证范围见对应 Release |
 | macOS Apple Silicon | 提供 ARM64 DMG，使用 ad-hoc 签名，未经 Apple 公证 |
 | macOS Intel / Linux | 未完成原生验收，当前不提供已验证安装包 |
 

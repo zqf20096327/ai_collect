@@ -2,198 +2,134 @@
   <img src="output/北辰标志_极简漩涡聚焦版_v10.png" alt="北辰 Pi / Beichen Pi" width="128" />
 </p>
 
-<h1 align="center">北辰 Pi / Beichen Pi</h1>
+<h1 align="center">北辰 Pi 2.0 · Polaris Next</h1>
 
 <p align="center">
-  <strong>为本地部署模型而生的极简 Agent 平台</strong><br />
-  <strong>A minimalist agent platform built for locally deployed models.</strong>
-</p>
-
-<p align="center">
-  让本地模型安静地把活做完，也让每一枚 Token 都有去处可查。<br />
-  Let local models finish the work without noise—and make every token accountable.
+  <strong>克制的桌面工艺，遇上本地优先与混合云 AI 工程工作台</strong><br />
+  <strong>Calm desktop craft meets a sovereign Local-First &amp; Hybrid Cloud AI engineering workbench.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/xuyao-zhang/beichen-pi-desktop/actions/workflows/ci.yml"><img src="https://github.com/xuyao-zhang/beichen-pi-desktop/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE">MIT License</a> ·
-  <a href="https://github.com/xuyao-zhang/beichen-pi-desktop/releases/latest">Download</a> ·
+  <a href="https://github.com/xuyao-zhang/beichen-pi-desktop/releases/latest">Download v2.0.0</a> ·
   <a href="docs/北辰Pi使用说明.md">中文说明</a> ·
-  <a href="docs/USER_GUIDE_EN.md">English Guide</a>
+  <a href="docs/USER_GUIDE_EN.md">English guide</a>
 </p>
 
 > [!IMPORTANT]
 > 北辰 Pi 是独立、非官方的第三方开源项目，不是 OpenAI、ChatGPT、Codex、Anthropic、Google、DeepSeek、GitHub 或其他模型服务商的官方客户端或复刻品。相关名称和商标归各自权利人所有。<br />
-> Beichen Pi is an independent, unofficial open-source project. It is not an official client or replica of OpenAI, ChatGPT, Codex, Anthropic, Google, DeepSeek, GitHub, or any other model provider. All names and trademarks belong to their respective owners.
+> 北辰 Pi is an independent, unofficial open-source project. It is not an official client or replica of OpenAI, ChatGPT, Codex, Anthropic, Google, DeepSeek, GitHub, or any other model provider. All names and trademarks belong to their respective owners.
 
-## 先说它为什么存在 / Why this exists
+## 它是什么 / What it is
 
-本地模型已经能写代码、调用工具、处理长任务。它不该继续被塞进一个臃肿的聊天壳，也不该让用户靠猜测判断上下文还剩多少、推理是否被保留、Token 到底花在了哪里。
+**北辰 Pi 2.0.0（Polaris Next）** 是一款专为 Windows 打造的桌面智能体工作台。它将克制、专注的桌面交互工艺与面向本地部署模型和混合云架构的深度工程控制结合在一起：自动探测本机推理引擎、通过五重防漏纯本地离线盾锁死数据边界、用三区不可变 KV 缓存与上下文透视守护显存与速度，并在 Windows 沙箱与隔离工作树中安全地读写代码、执行命令与审阅改动。界面克制，控制明确，数据可查，边界透明。
 
-*Local models can already write code, call tools, and finish long-running tasks. They should not be trapped inside a bloated chat shell, and users should not have to guess how much context remains, whether reasoning survives the next turn, or where the tokens went.*
+*Beichen Pi 2.0.0 ("Polaris Next") is a Windows desktop AI engineering workbench that pairs calm, focused desktop craft with sovereign Local-First and Hybrid Cloud control. It discovers your local inference engines automatically, enforces a 5-way fail-closed Air-Gapped privacy shield, protects VRAM and prefill speed with a 3-Zone immutable KV-cache compiler and Visual Context X-Ray, and runs agent file edits and commands safely inside isolated Git worktrees and a Windows sandbox. Quiet surface, explicit controls, inspectable data, and plain security boundaries.*
 
-北辰 Pi 把 Pi 的模型、会话、工具、技能、扩展、认证与原生自动压缩装进一个 Windows 桌面 Agent：界面尽量少，控制必须明确，数据必须能测，边界必须说清。
+## Polaris Next 旗舰支柱 / Flagship Pillars
 
-*Beichen Pi brings Pi models, sessions, tools, skills, extensions, authentication, and native compaction into a Windows desktop agent. The interface stays small; controls stay explicit; measurable data stays visible; limitations stay honest.*
+### 1. 本机推理雷达、零空载算力仪表与五重防漏离线盾 / Local Inference Radar, Zero-Idle GPU HUD & 5-Way Air-Gapped Shield
+- **五引擎回环雷达 / 5-Engine Loopback Radar**：一键探测本机回环地址上的 **Ollama** (`:11434`)、**LM Studio** (`:1234`)、**llama.cpp** (`:8080`)、**vLLM** (`:8000`) 与 **SGLang** (`:30000`)，识别真实加载的上下文窗口（`n_ctx`）、推理能力与显存状态，一键接入。
+- **零空载 GPU 算力仪表 / Zero-Idle GPU Compute HUD (`Ctrl+Alt+G`)**：平时零轮询、零开销，打开或推理时才读取只读本地 `nvidia-smi` 显存/利用率/温度数据，实时预警上下文悬崖与显存不足。
+- **五重防漏纯本地离线盾 / 5-Way Fail-Closed Air-Gapped Shield**：在「纯本地离线 / 智能混合 / 云端」三档间一键切换；开启纯本地离线模式后，强制阻断所有非回环模型请求与云端回退、禁用联网搜索/抓取、锁定命令沙箱禁止联网、阻断远程 HTTP MCP 服务、并隐藏云端中转预设。
 
-我们喜欢把模型推到极限，但更在意结果能不能复现。**不拿少思考冒充快，也不拿隐藏日志冒充省上下文。**
+### 2. 三区不可变 KV 缓存前缀编译与可视化上下文透视 / 3-Zone KV-Cache Prefix Compiler & Visual Context X-Ray
+- **三区前缀编译 / 3-Zone Immutable Prefix**：将上下文划分为固定系统与工具定义（Zone 0）、稳定缓存历史（Zone 1）与尾部动态窗口（Zone 2），最大化本地与云端推理引擎的 KV 缓存前缀复用。
+- **上下文透视 X-Ray / Context X-Ray (`Ctrl+Shift+X`)**：逐条可视化展示各区域 Token 占用与 KV 缓存命中边界。
+- **一阶段零模型可逆掩码 / Stage-1 Observation Masking**：零额外模型调用，一键将冗长的旧工具输出折叠为可逆占位与原文回读引用（`beichen_recall_tool_result`），详见 [本地上下文设计](docs/LOCAL_CONTEXT.md)。
 
-*We like pushing models hard. We care even more that the result can be reproduced. **We do not call reduced reasoning “speed,” and we do not call hidden logs “context savings.”***
+### 3. 时间旅行分支树与只读双模型竞技场 / Time-Travel Branch DAG & Read-Only Dual-Model Arena
+- **对话 + 检查点分支 DAG / Unified Branch DAG**：将多分支对话历史与工作区文件检查点统一为可视化时间旅行分支树，支持方向键穿梭与代码/对话精准回退（`Esc Esc` 或 `/rewind`）。
+- **双模型竞技场 / Multi-Model Arena (`Ctrl+Shift+A`)**：在只读隔离快照中同时流式运行两个模型（本地与本地、或本地与云端），实时对比首字延迟（TTFT）、生成速率（tok/s）、内容差异与费用，一键采纳胜者回主会话。
 
-## 突出的能力，先摆在前面 / What stands out, up front
+### 4. GenUI 沙箱画布工作室 / GenUI Sandbox Studio (`beichen-canvas://`)
+- 基于独立安全协议 **`beichen-canvas://`** 的沙箱化交互画布，隔离渲染 Agent 生成的 HTML、SVG、MCP 交互界面、图表、Mermaid 流程图与 MathML 公式。
+- 支持内置浏览器本地开发服务器自动发现与独立验证角色（`browser_check`）的验证回放。
 
-| 能力 / Capability | 北辰 Pi 做了什么 / What Beichen Pi does | 工程边界 / Engineering boundary |
-| --- | --- | --- |
-| **本地优先 / Local first** | 原生接入 Ollama、LM Studio、vLLM 和 OpenAI-compatible 本地端点，也支持 OpenAI Responses、Anthropic Messages、Google Generative AI。<br />Connects to Ollama, LM Studio, vLLM, OpenAI-compatible local endpoints, OpenAI Responses, Anthropic Messages, and Google Generative AI. | 应用不替你下载、启动或量化模型；服务端能力必须真实实现所选协议。<br />The app does not download, start, or quantize models; the server must implement the selected protocol correctly. |
-| **回合后思考上下文治理 / Post-turn reasoning-context control** | Quantum Collapse 在回合结束后把已完成 thinking 压成本地短摘要；Ghost Payload 在后续请求中剔除已完成 thinking。Pi 原生压缩继续工作。<br />Quantum Collapse turns completed thinking into a local digest after the turn; Ghost Payload removes completed thinking from later requests. Pi native compaction remains enabled. | 当前回合仍按所选强度完整思考和执行；已生成 reasoning token 仍按服务商规则计费。<br />The current turn still reasons and executes at the selected level; already generated reasoning tokens remain billable under provider rules. |
-| **安静但完整的执行 / Quiet, complete execution** | Ultra Max、Quantum、Ghost 隐藏进度闲聊与工具时间线，任务完成后只交付最终结果；服务商实际返回的 thinking 仍可实时查看。<br />Ultra Max, Quantum, and Ghost suppress progress chatter and tool timelines, then deliver the final result; provider-returned thinking remains visible in real time. | 静默不等于跳过验证，也不保证服务商返回隐藏的内部思维链。<br />Silence does not skip validation and cannot make a provider expose hidden chain-of-thought. |
-| **完整 Token 可观测性 / Full token observability** | 上下文占用、上限、剩余、输入、输出、推理、缓存读写、命中率、费用、token/s、消息和工具统计集中在可展开仪表中。<br />Context used/limit/remaining, input, output, reasoning, cache reads/writes, hit rate, cost, token/s, messages, and tool counts live in one expandable dashboard. | 服务商未返回的数据明确显示为 `—`，不会拿估算值冒充真实 usage。<br />Provider-missing fields are shown as `—`; estimates are never presented as authoritative usage. |
-| **窗口级独立运行 / Per-window independence** | 每个窗口拥有独立 Pi RPC、工作目录、会话、模型、推理强度和上下文模式；支持新窗口与软件多开。<br />Each window owns its Pi RPC, workspace, session, model, reasoning level, and context mode; multiple windows and app instances are supported. | 多窗口会增加本地内存和进程开销。<br />Additional windows consume additional local memory and processes. |
-| **Pi 生态不缩水 / Full Pi ecosystem** | 保留会话树、工具、技能、扩展、提示模板、OAuth/API 认证和 Pi 原生自动压缩。<br />Keeps session trees, tools, skills, extensions, prompt templates, OAuth/API authentication, and Pi native compaction. | Agent 继承当前 Windows 用户权限，不是安全沙箱。<br />The agent inherits the current Windows user’s permissions; it is not a security sandbox. |
+### 5. 智能体工作室、实时集群 DAG、跨会话记忆图谱与自蒸馏技能 / Agent Studio, Live Swarm DAG, Memory Graph & Self-Distilling Skills
+- **智能体工作室与实时集群 DAG / Agent Studio & Live Swarm SVG DAG**：在 **智能体** 视图中自定义角色、提示词、模型与工具白名单；任务（Missions）、工作流（Workflows）与定时自动化在独立 Git 工作树中并行执行，并通过实时 SVG 有向无环图展示依赖与运行状态。
+- **跨会话记忆图谱 / Cross-Session Memory Graph**：基于 `node:sqlite` FTS5 全文索引与离线 **Hybrid RRF** 融合检索，跨会话提取并精准注入项目约定、避坑经验与偏好，数据完全留在本地。
+- **自蒸馏技能 / Self-Distilling Skills**：离线确定性提炼当前会话——自动剔除失败重试、萃取避坑规则并参数化路径，生成通过格式校验的 `SKILL.md` 并保存至 **自定义 › 技能**。
 
-## 上下文不是黑箱 / Context is not a black box
+### 6. 智能路由、全局环境感知与四大布局预设 / Smart Router, Ambient Desktop & 4 Layout Presets
+- **智能模型路由 / Smart Model Router**：按任务复杂度与本地算力策略自动在轻量本地模型与高能力模型间分流。
+- **直达规划与按项目权限规则 / Direct `/plan` & Project Permission Rules**：输入 `/plan` 即刻切入只读规划模式，输入 `/plan <目标>` 启动可审阅的多步工作流；支持用户级与按项目 `.beichen` 权限规则（Allow / Ask / Deny，拒绝优先）。
+- **多语言 `@` 索引与通用附件 / Polyglot `@` & Universal Attachments**：`@` 引用覆盖多语言代码符号、文件、分支与会话；输入框 `+` 菜单支持图片、PDF、代码、文档、压缩包与文件夹的通用附件导入。
+- **桌面环境感知 / Ambient Desktop**：**全局快捷对话**（`Ctrl+Alt+Space`）随叫随到、一键在**外部编辑器**（VS Code / Cursor / Windsurf 等）中打开文件、外部修改时的**文件冲突对比对话框**、以及内置**插件画廊与脚手架生成器**。
+- **Raycast 风格六前缀命令中心 / 6-Prefix Command Center (`Ctrl+K`)**：支持 `Tab` 切换范围，并内置六大直达前缀：`> arena`、`> xray`、`> airgap`、`> radar`、`> distill`、`> branch`。
+- **四大布局预设与八大主题 / 4 Layout Presets & 8 Built-in Themes**：新增 **知识工作（Knowledge work）** 预设（与专注、标准、专业并列），搭配曜石、纸白与六款插画主题、自定义主题生成器与原生中英文界面。
 
-Quantum Collapse 与 Ghost Payload 处理的是**已经完成回合的 thinking**，不是削弱当前回合的推理。
+### 7. 本地模型可靠性护盾与哈希链执行回执 / Local-LLM Reliability Shield & Hash-Chained Execution Receipts
+- 专为开源本地模型打造的五重可靠性加固：内联 `<think>` 推理块规范化器、3-gram 重复死循环熔断器、四阶段零 LLM 工具参数修复器、五阶段 Windows CRLF/模糊补丁引擎、以及可审计的**哈希链执行回执（Hash-Chained Execution Receipts）**。
 
-*Quantum Collapse and Ghost Payload operate on **thinking from completed turns**. They do not weaken reasoning in the current turn.*
+## 常用快捷键 / Key Shortcuts
 
-```text
-完整推理与工具执行 → 最终结果 → 回合结束 → Quantum 摘要 / Ghost 剔除 → 下一次请求
-Full reasoning and tool use → Final result → Turn ends → Quantum digest / Ghost removal → Next request
-```
-
-- 当前回合按用户选择的 `Off / Minimal / Low / Medium / High / Extra High / Max` 完整运行。<br />
-  *The current turn runs at the user-selected `Off / Minimal / Low / Medium / High / Extra High / Max` level.*
-- 当前工具循环、签名、用户消息、最终回复与工具证据保持原样。<br />
-  *The active tool loop, signatures, user messages, final response, and tool evidence remain intact.*
-- Quantum 生成最多约 480 字符的本地 `<reasoning_digest>`，不额外调用模型。<br />
-  *Quantum creates a local `<reasoning_digest>` of up to roughly 480 characters without another model call.*
-- Ghost 只从后续临时模型上下文移除已完成 thinking；本地会话中的可视原文仍保留。<br />
-  *Ghost removes completed thinking only from future temporary model context; the locally visible session record remains available.*
-- Pi 原生自动压缩在所有模式中继续启用；Quantum/Ghost 是叠加层，不替换 Pi `compact`。<br />
-  *Pi native automatic compaction stays enabled in every mode; Quantum/Ghost are additive layers and do not replace Pi `compact`.*
-- 这些模式不能突破模型上下文上限，也不会免除已经产生的 Token 费用。<br />
-  *These modes cannot bypass model context limits or erase token charges already incurred.*
-
-## 五档 Agent 模式 / Five agent modes
-
-| 模式 / Mode | 运行行为 / Runtime behavior | 后续上下文 / Context carried forward | 适合 / Best for |
-| --- | --- | --- | --- |
-| **CODEX** | 精简 Pi 核心提示词、完整工具能力、只显示有效进度。<br />Lean Pi core prompt, full tools, sparse useful progress. | Pi 默认自动压缩。<br />Pi native compaction. | 日常项目开发。<br />Daily development. |
-| **BENCHMARK** | 围绕真实指标、可复现基线、瓶颈和证据推进；跑分建议使用模型支持的最高推理档。<br />Optimizes around real metrics, reproducible baselines, bottlenecks, and evidence; the highest supported reasoning level is recommended for benchmarks. | 不牺牲证据换取表面速度。<br />Does not trade evidence for superficial speed. | 跑分、评测、极限优化。<br />Benchmarks, evals, extreme optimization. |
-| **ULTRA MAX** | 精简提示词，完整思考和工具执行；运行中埋头工作，结束后只显示最终回答。<br />Lean prompt, full reasoning and tools; works silently and returns only the final answer. | Pi 默认自动压缩。<br />Pi native compaction. | 无人值守复杂任务。<br />Unattended complex work. |
-| **QUANTUM COLLAPSE** | Ultra Max + 回合完成后生成本地 reasoning digest。<br />Ultra Max plus a local reasoning digest after the turn. | 摘要保留根因、结论、验证与下一步。<br />Digest keeps root cause, conclusion, verification, and next steps. | 长会话且仍需推理线索。<br />Long sessions that still need reasoning breadcrumbs. |
-| **GHOST PAYLOAD** | Ultra Max + 回合完成后从后续模型上下文剔除 thinking。<br />Ultra Max plus removal of completed thinking from future model context. | 保留用户消息、最终回复和工具证据。<br />Keeps user messages, final responses, and tool evidence. | 最小化后续上下文载荷。<br />Minimizing future context payload. |
-
-`EXTREME EFFICIENCY` 的实现暂时保留，但入口已隐藏；旧配置会安全回落到 CODEX。性能模式与思考强度完全解耦，切换模式不会覆盖用户手动选择。
-
-*The `EXTREME EFFICIENCY` implementation remains in the codebase, but its entry point is hidden; legacy settings safely fall back to CODEX. Performance mode and reasoning level are independent controls, so switching modes never overwrites the user’s selection.*
-
-## 面向本地部署的模型接入 / Model access built for local deployment
-
-| 服务 / Service | 常见地址 / Typical endpoint | 推荐协议 / Suggested protocol |
-| --- | --- | --- |
-| Ollama | `http://127.0.0.1:11434/v1` | OpenAI Chat Completions |
-| LM Studio | `http://127.0.0.1:1234/v1` | OpenAI Chat Completions |
-| vLLM | `http://127.0.0.1:8000/v1` | OpenAI Chat Completions |
-| 自建网关 / Custom gateway | 由部署决定 / Deployment-defined | OpenAI Chat/Responses, Anthropic, or Google |
-
-自定义接入可声明上下文上限、最大输出、reasoning、图片、`developer` role、`Extra High / Max` 和思考参数格式。无密钥本地服务可以显式关闭鉴权。需要密钥时，Electron `safeStorage` 使用 Windows 系统加密；Pi `models.json` 只保存环境变量引用，不保存明文 API Key。
-
-*Custom endpoints can declare context limits, maximum output, reasoning, image input, the `developer` role, `Extra High / Max`, and reasoning-parameter formats. Authentication can be disabled explicitly for keyless local services. When a key is required, Electron `safeStorage` uses Windows-backed encryption; Pi `models.json` stores only an environment-variable reference, never the plaintext API key.*
-
-保存配置不会发送测试聊天或消耗模型 Token；第一次真实对话才验证网络、协议和密钥。
-
-*Saving an endpoint does not send a test chat or consume model tokens. Network, protocol, and credentials are validated by the first real request.*
-
-## Token 与上下文仪表 / Token and context dashboard
-
-底部常驻状态行使用 Codex 式圆环显示当前上下文占用。点击后从软件底部展开完整仪表，而不是依赖容易失效的悬停弹窗。
-
-*A persistent bottom status row uses a Codex-style ring for current context usage. Clicking it expands the complete dashboard from the bottom of the app instead of relying on a fragile hover popover.*
-
-- 上下文：实际使用、模型上限、剩余、占用百分比、最大输出。<br />
-  *Context: actual usage, model limit, remaining capacity, percentage, and maximum output.*
-- 会话累计：输入、输出、缓存读取、缓存写入、总 Token、命中率与费用。<br />
-  *Session totals: input, output, cache reads, cache writes, total tokens, hit rate, and cost.*
-- 最近回复：推理 Token、缓存与费用拆分；推理 Token 作为输出子集，不重复相加。<br />
-  *Latest response: reasoning tokens, cache, and cost breakdown; reasoning tokens are treated as a subset of output, not added twice.*
-- 当前运行：实时 token/s、输出量、耗时、约 40 个速率样本、压缩状态与推理等级。<br />
-  *Current run: live token/s, output count, elapsed time, roughly 40 speed samples, compaction state, and reasoning level.*
-- 精度原则：最终 usage 与 Pi `SessionStats` 优先；流式估算会在结束后被真实 usage 校正。<br />
-  *Accuracy rule: final usage and Pi `SessionStats` take priority; streaming estimates are corrected when authoritative usage arrives.*
-
-## 桌面体验 / Desktop experience
-
-- **Chat / Agent 双界面**：Chat 适合问答，不加载文件修改工具；Agent 可读取项目、编辑代码、运行 PowerShell 与验证。<br />
-  ***Chat / Agent workspaces**: Chat is for conversation and does not load file-editing tools; Agent can read projects, edit code, run PowerShell, and verify results.*
-- **独立模型与思考强度**：输入框下方的自绘菜单只显示当前模型真实支持的推理档。<br />
-  ***Independent model and reasoning controls**: the custom menu under the composer only shows levels actually supported by the current model.*
-- **保守自动路由**：只有严格的纯问候才进入一次轻量请求；附件、命令、历史、任务文字或运行中的工作都会保留完整 Agent。<br />
-  ***Conservative auto-routing**: only an exact greeting uses a one-shot lightweight request; attachments, commands, history, task text, or active work always retain the full agent.*
-- **完整 Pi 资源**：会话、技能、扩展与提示模板通过 Pi RPC 实时加载。<br />
-  ***Full Pi resources**: sessions, skills, extensions, and prompt templates are loaded through Pi RPC.*
-- **七套主题**：极简 Codex、水墨、武林剑客、温柔猫娘、奶油治愈、星夜玻璃、赛博科技。<br />
-  ***Seven themes**: Minimal Codex, Ink Wash, Wuxia Swordsman, Gentle Nekomimi, Cream Comfort, Midnight Glass, and Cyber Tech.*
-- **中英文界面**：导航、设置、按钮、错误与指标可即时切换；用户消息和模型回复不被自动翻译。<br />
-  ***Chinese/English UI**: navigation, settings, controls, errors, and metrics switch instantly; user messages and model responses are never auto-translated.*
+| 快捷键 / Shortcut | 功能 / Action |
+| --- | --- |
+| `Ctrl+K` | 命令中心（6 前缀直达：`> arena` `> xray` `> airgap` `> radar` `> distill` `> branch`） |
+| `Ctrl+Alt+G` | 本地算力与 GPU 显存仪表（Compute HUD） |
+| `Ctrl+Shift+X` | 上下文透视与 KV 缓存边界（Context X-Ray） |
+| `Ctrl+Shift+A` | 双模型同屏竞技场（Multi-Model Arena） |
+| `Ctrl+Alt+Space` | 全局快捷对话窗口（Global Quick Chat） |
+| `Ctrl+,` / `Ctrl+/` | 设置中心 / 全部快捷键速查表（所有快捷键均可自定义） |
 
 ## 下载与开始 / Download and start
 
-1. 从 [GitHub Releases](https://github.com/xuyao-zhang/beichen-pi-desktop/releases/latest) 下载安装版或便携版。<br />
-   *Download the installer or portable build from [GitHub Releases](https://github.com/xuyao-zhang/beichen-pi-desktop/releases/latest).*
-2. 在 Release 页面核对 SHA-256。当前 EXE 没有商业代码签名，Windows 可能显示 SmartScreen；不要因此关闭杀毒软件。<br />
-   *Verify SHA-256 on the Release page. The current EXEs do not have a commercial code-signing certificate, so Windows may show SmartScreen; do not disable antivirus software to bypass it.*
-3. 启动 Ollama、LM Studio、vLLM 或准备云服务凭据，然后进入“设置 → 模型与接入”。<br />
-   *Start Ollama, LM Studio, or vLLM—or prepare cloud credentials—then open **Settings → Models & Access**.*
-4. 选择可信工作目录、模型、推理强度和上下文模式，再开始任务。<br />
-   *Choose a trusted workspace, model, reasoning level, and context mode, then start the task.*
-
-系统要求：Windows 10/11 x64，建议至少 8 GB 内存和 500 MB 可用空间。安装包内置 Node 24 运行时，目标电脑不需要预装 Node.js。
-
-*Requirements: Windows 10/11 x64, with at least 8 GB RAM and 500 MB free space recommended. The package includes a Node 24 runtime; the target machine does not need a separate Node.js installation.*
-
-### 完整文档 / Complete documentation
-
-- [完整使用说明（中文）](docs/北辰Pi使用说明.md)
-- [Complete User Guide (English)](docs/USER_GUIDE_EN.md)
-- [安全策略 / Security Policy](SECURITY.md)
-- [隐私与数据流 / Privacy and Data Flow](PRIVACY.md)
-- [第三方许可 / Third-Party Notices](THIRD_PARTY_NOTICES.md)
-- [商标与非官方声明 / Trademarks and Unofficial Status](TRADEMARKS.md)
+1. 从 [GitHub Releases](https://github.com/xuyao-zhang/beichen-pi-desktop/releases/latest) 下载安装版或便携版（Windows 10/11 x64）。安装包内置独立 Node 运行时，无需另装 Node.js。<br />
+   *Download the installer or portable build from [GitHub Releases](https://github.com/xuyao-zhang/beichen-pi-desktop/releases/latest) (Windows 10 or 11, x64). The package bundles its own pinned Node runtime.*
+2. 当前构建未做商业代码签名，Windows 可能提示 SmartScreen；请核对发布页的 `SHA256SUMS-2.0.0.txt`，切勿为此关闭杀毒软件。更新需手动下载。<br />
+   *Builds are not code-signed, so Windows may show SmartScreen; verify `SHA256SUMS-2.0.0.txt` on the release page and do not disable antivirus software. Updates are manual.*
+3. 首次启动会先确认安全边界声明，随后通过三步引导完成语言与外观、模型连接（支持本机推理雷达、会员订阅与 API 密钥）以及项目文件夹选择。<br />
+   *First launch displays the security notice, followed by a three-step setup: language & look, connect a model (local engine radar, subscription, or API key), and project folder.*
 
 ## 开发与验证 / Development and verification
 
+需要 Windows、Node.js 24.19.0（`.node-version`）、PowerShell 5.1 或更新版本和 Git。<br />
+*Requires Windows, Node.js 24.19.0 (`.node-version`), PowerShell 5.1 or newer, and Git.*
+
 ```powershell
 npm ci
-npm run prepare:runtime
-npm run check
-npm run dev
-npm run dist
+npm run prepare:runtime        # pinned Node runtime into resources/runtime
+npm run prepare:search-tools   # ripgrep and fd from a local copy, verified by hash
+npm run prepare:sandbox        # builds the two native Windows helpers
+npm run dev                    # Vite plus Electron with hot reload
 ```
 
-开发环境使用 Node 24.19.0。`prepare:runtime` 从 Node.js 官方下载 Windows x64 运行时，校验固定 SHA-256 与 OpenJS Authenticode 签名；`node.exe` 不保存在 Git 仓库中。
+| 脚本 / Script | 作用 / What it does |
+| --- | --- |
+| `npm run typecheck` | 渲染进程和 Pi 扩展两个 TypeScript 项目 / Renderer and Pi-extension TypeScript checks |
+| `npm test` | `node --test tests/*.test.mjs`：216+ 单元测试套件，基于回环夹具，不连接真实供应商 / 216+ unit & integration test suites on loopback fixtures |
+| `npm run build` | Vite 生产构建到 `dist/` 并执行入口包体积预算检查 / Production build to `dist/` with entry bundle budget enforcement |
+| `npm run check` | `typecheck`、`test`、`build` 依次运行；合并前必须通过 / Full gate: typecheck, test, and build |
+| `npm run test:desktop` | 在生产构建上顺序运行 68+ Electron 桌面验收测试；支持指定名称如 `node tools/run-desktop-tests.cjs plugins` / Runs 68+ Electron desktop acceptance suites on the production build |
+| `npm run dist:dir` | 准备运行时、沙箱助手与检索工具，运行 `check`，生成未打包的 `release/win-unpacked` / Prepares runtime, helpers & search tools, runs `check`, builds unpacked app |
+| `npm run dist` | 运行 `check` 并生成 NSIS 安装包和便携版 / Runs `check` and builds NSIS installer & portable executable |
 
-*Development uses Node 24.19.0. `prepare:runtime` downloads the Windows x64 runtime from the official Node.js distribution, verifies a pinned SHA-256 and the OpenJS Authenticode signature, and keeps `node.exe` out of Git.*
+桌面测试使用临时配置目录、临时 Pi 目录和临时 Git 仓库，不写入你的真实配置。CI 在 `main` 和 Pull Request 上运行 `npm run check`。<br />
+*Desktop tests use isolated temporary profiles, Pi directories, and Git repositories; they never touch your real profile. CI runs `npm run check` on `main` and pull requests.*
 
-`npm run check` 执行 TypeScript 检查、51 项 Node 测试与 Vite 生产构建。CI 在 `main` 和 Pull Request 上执行同一套验证。
+## 文档 / Documentation
 
-*`npm run check` runs TypeScript validation, 51 Node tests, and a Vite production build. CI runs the same validation on `main` and pull requests.*
+- [使用说明（中文）](docs/北辰Pi使用说明.md) · [User guide (English)](docs/USER_GUIDE_EN.md)
+- [本地上下文与 KV 缓存设计 / Local context & KV cache](docs/LOCAL_CONTEXT.md)
+- [插件开发 / Plugins](docs/PLUGINS.md) · [架构 / Architecture](docs/ARCHITECTURE.md) · [设计系统 / Design system](docs/DESIGN_SYSTEM.md)
+- [对标矩阵 / Parity matrix](PARITY_MATRIX.md) · [集成交接 / Integration handoff](docs/INTEGRATION_HANDOFF.md) · [更新日志 / Changelog](CHANGELOG.md)
+- [安全策略 / Security](SECURITY.md) · [隐私 / Privacy](PRIVACY.md) · [第三方许可 / Third-party notices](THIRD_PARTY_NOTICES.md) · [商标 / Trademarks](TRADEMARKS.md)
 
 ## 安全、凭据与开源 / Security, credentials, and open source
 
 > [!WARNING]
-> Agent 模式不是安全沙箱。它能以当前 Windows 用户权限读取和修改文件、执行 PowerShell，并加载 Pi 技能与扩展。只对可信工作目录使用；重要项目先启用 Git 并备份。<br />
-> Agent mode is not a security sandbox. It can read and modify files, execute PowerShell, and load Pi skills and extensions with the current Windows user’s permissions. Use it only with trusted workspaces; enable Git and back up important projects first.
+> 智能体会在工作区内读取和修改文件、运行命令。文件工具在主机上执行并限定在工作区内；命令在只能写入工作树的 Windows 沙箱中运行；纯本地离线模式会从网络层与工具层五重阻断外发流量；打开的项目自带的 Pi 设置、软件包和扩展从不加载，其技能和提示模板只有在你明确信任该文件夹后才以文本方式加载。这些措施降低风险，但不能替代 Git、备份和你自己的判断。<br />
+> The agent reads and edits files and runs commands in the workspace. File tools run on the host scoped to the workspace; commands run in a Windows sandbox limited to the worktree; Air-Gapped mode enforces a 5-way fail-closed block on external traffic; an opened project's own Pi settings, packages, and extensions never load, and its skills/prompt templates load as text only after you trust the folder. These safeguards reduce risk; they do not replace Git, backups, or your own judgment.
 
-模型凭据由 Pi 或 Windows 系统加密存储管理。不要提交 `%USERPROFILE%\.pi\agent\auth.json`，不要在 Issue、日志或截图中粘贴完整 API Key。
+模型凭据由 Pi 或 Windows 系统加密存储（`safeStorage`）管理。不要提交 `%USERPROFILE%\.pi\agent\auth.json`，也不要在 Issue、日志或截图中粘贴完整 API 密钥。<br />
+*Model credentials are managed by Pi or Windows-backed encrypted storage (`safeStorage`). Never commit `%USERPROFILE%\.pi\agent\auth.json`, and never paste complete API keys into issues, logs, or screenshots.*
 
-*Model credentials are managed by Pi or Windows-backed encrypted storage. Never commit `%USERPROFILE%\.pi\agent\auth.json`, and never paste complete API keys into issues, logs, or screenshots.*
-
-源码采用 [MIT License](LICENSE)。提交问题或 PR 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。安全漏洞请按 [SECURITY.md](SECURITY.md) 私下报告。
-
-*Source code is released under the [MIT License](LICENSE). Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before opening an issue or pull request. Report vulnerabilities privately according to [SECURITY.md](SECURITY.md).*
+源码采用 [MIT License](LICENSE)。提交问题或 PR 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)；安全漏洞请按 [SECURITY.md](SECURITY.md) 私下报告。<br />
+*Source code is released under the [MIT License](LICENSE). Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before opening an issue or pull request, and report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).*
 
 ---
 
-**当前版本 / Current version:** `1.8.1` · Electron `44.0.0` · Pi `0.84.4` · Node `24.19.0`
+**当前版本 / Current version:** `2.0.0` ("Polaris Next") · Electron `44.0.0` · Pi `0.84.4` · Node `24.19.0`  
+**作者 / Author:** Xuyao Zhang / 北辰捡垃圾

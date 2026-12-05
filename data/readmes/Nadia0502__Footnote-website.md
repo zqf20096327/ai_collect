@@ -6,7 +6,7 @@
 
 An AI-assisted analyst desk that reads a company's 10-K, finds the unusual items hidden in the MD&A, the cash flow statement and the notes, and turns reported profit into NOPAT, invested capital, ROIC against the cost of capital, economic earnings and a rule-based rating.
 
-[Live demo](https://footnote-ecru.vercel.app/) · [Methodology](docs/decisions.md) · [Prompt log](docs/prompt-log.md)
+[Live demo](https://footnote-ecru.vercel.app/) · [Methodology](docs/decisions.md) · [Prompt log](docs/prompt-log.md) · [Evaluation on 50 filings](docs/evaluation-50.md)
 
 </div>
 

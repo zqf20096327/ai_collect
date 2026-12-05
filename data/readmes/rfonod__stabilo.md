@@ -1,6 +1,6 @@
 ![stabilo: video and trajectory stabilization against a chosen reference frame](https://raw.githubusercontent.com/rfonod/stabilo/main/assets/stabilo_banner.png)
 
-[![GitHub Release](https://img.shields.io/github/v/release/rfonod/stabilo?include_prereleases)](https://github.com/rfonod/stabilo/releases) [![PyPI Version](https://img.shields.io/pypi/v/stabilo)](https://pypi.org/project/stabilo/) [![PyPI - Total Downloads](https://img.shields.io/pepy/dt/stabilo?label=total%20downloads)](https://pepy.tech/project/stabilo) [![CI](https://github.com/rfonod/stabilo/actions/workflows/ci.yml/badge.svg)](https://github.com/rfonod/stabilo/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.11--3.13-blue)](https://www.python.org/) [![License](https://img.shields.io/github/license/rfonod/stabilo)](https://github.com/rfonod/stabilo/blob/main/LICENSE) [![GitHub Issues](https://img.shields.io/github/issues/rfonod/stabilo)](https://github.com/rfonod/stabilo/issues) [![Open Access](https://img.shields.io/badge/Journal-10.1016%2Fj.trc.2025.105205-blue)](https://doi.org/10.1016/j.trc.2025.105205) [![arXiv](https://img.shields.io/badge/arXiv-2411.02136-b31b1b.svg)](https://arxiv.org/abs/2411.02136) [![Benchmark](https://img.shields.io/badge/Benchmark-arXiv%3A2611.17190-b31b1b.svg)](https://arxiv.org/abs/2611.17190) [![Archived Code](https://img.shields.io/badge/Zenodo-Software%20Archive-blue)](https://zenodo.org/doi/10.5281/zenodo.12117092) [![Docs](https://img.shields.io/badge/docs-rfonod.github.io%2Fstabilo-blue)](https://rfonod.github.io/stabilo/) [![YouTube](https://img.shields.io/badge/YouTube-Video-red?logo=youtube&logoColor=red)](https://youtu.be/BGEZCEe6yHw)
+[![GitHub Release](https://img.shields.io/github/v/release/rfonod/stabilo?include_prereleases)](https://github.com/rfonod/stabilo/releases) [![PyPI Version](https://img.shields.io/pypi/v/stabilo)](https://pypi.org/project/stabilo/) [![PyPI - Total Downloads](https://img.shields.io/pepy/dt/stabilo?label=total%20downloads)](https://pepy.tech/project/stabilo) [![CI](https://github.com/rfonod/stabilo/actions/workflows/ci.yml/badge.svg)](https://github.com/rfonod/stabilo/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.11--3.14-blue)](https://www.python.org/) [![License](https://img.shields.io/github/license/rfonod/stabilo)](https://github.com/rfonod/stabilo/blob/main/LICENSE) [![GitHub Issues](https://img.shields.io/github/issues/rfonod/stabilo)](https://github.com/rfonod/stabilo/issues) [![Open Access](https://img.shields.io/badge/Journal-10.1016%2Fj.trc.2025.105205-blue)](https://doi.org/10.1016/j.trc.2025.105205) [![arXiv](https://img.shields.io/badge/arXiv-2411.02136-b31b1b.svg)](https://arxiv.org/abs/2411.02136) [![Benchmark](https://img.shields.io/badge/Benchmark-arXiv%3A2611.17190-b31b1b.svg)](https://arxiv.org/abs/2611.17190) [![Archived Code](https://img.shields.io/badge/Zenodo-Software%20Archive-blue)](https://zenodo.org/doi/10.5281/zenodo.12117092) [![Docs](https://img.shields.io/badge/docs-rfonod.github.io%2Fstabilo-blue)](https://rfonod.github.io/stabilo/) [![YouTube](https://img.shields.io/badge/YouTube-Video-red?logo=youtube&logoColor=red)](https://youtu.be/BGEZCEe6yHw)
 
 **Stabilo** stabilizes video frames and tracked object trajectories against a chosen reference frame, using robust homography or affine registration with optional exclusion masks for dynamic regions. It is the registration engine behind [Geo-trax](https://github.com/rfonod/geo-trax) 🚀, and its pipelines and parameters can be benchmarked and tuned with [Stabilo Benchmark](https://github.com/rfonod/stabilo-benchmark) 🎯.
 
@@ -19,7 +19,7 @@
 
 ## Installation
 
-It is recommended to create and activate a **Python virtual environment** (Python >= 3.11 and <= 3.13) first:
+It is recommended to create and activate a **Python virtual environment** (Python >= 3.11 and <= 3.14) first:
 
 ```bash
 python3.11 -m venv .venv
@@ -97,7 +97,7 @@ Stabilo ships classical OpenCV detectors and learning-based detectors/matchers f
 
 <!-- --8<-- [end:detector-table] -->
 
-Three matchers are available: `bf` (brute force) and `flann` work with every detector, while the learned `lightglue` pairs with `disk`, `dedode`, and `keynet`. `loftr` is detector-free: it matches an image pair directly, so `filter_type` and the `bf`/`flann` choice of `matcher_name` are ignored (`lightglue` is rejected). Full details in [docs/usage.md](docs/usage.md#9-feature-detectors).
+Three matchers are available: `bf` (brute force) and `flann` work with every detector, while the learned `lightglue` pairs with `disk`, `dedode`, and `keynet`. `loftr` is detector-free: it matches an image pair directly, so `filter_type` and the `bf`/`flann` choice of `matcher_name` are ignored (`lightglue` is rejected). `match_bidirectional=True` (`--match-bidirectional`) keeps only the matches found in both directions. Full details in [docs/usage.md](docs/usage.md#9-feature-detectors).
 
 > [!NOTE]
 > **A benchmark of these pipelines.** [Stabilo Benchmark](https://github.com/rfonod/stabilo-benchmark) evaluates complete registration pipelines run through Stabilo (detector, descriptor, matcher, robust estimator, and object masking) for reference-based stabilization of hovering-drone video over static and dynamic urban scenes, at an offline and a real-time compute budget. See the [paper](https://arxiv.org/abs/2611.17190) and its [data record](https://doi.org/10.5281/zenodo.23623540); the stored results were produced with stabilo 1.4.5.
@@ -127,7 +127,6 @@ Three matchers are available: `bf` (brute force) and `flann` work with every det
 <details>
 <summary><b>🚀 Planned Enhancements</b></summary>
 
-- **Bi-directional Matching**: Implementing bi-directional matching to enhance the robustness of keypoint matching.
 - **Additional Feature Detectors**: Adding support for more feature detectors and matchers to provide users with a wider range of options for stabilization.
 
 </details>
@@ -286,7 +285,7 @@ If you use **Stabilo** in your research, software, or product, please cite the f
       author = {Fonod, Robert},
       title = {Stabilo: A Comprehensive Python Library for Video and Trajectory Stabilization with User-Defined Masks},
       year = {2026},
-      month = nov,
+      month = dec,
       version = {1.x.x},
       license = {MIT},
       doi = {10.5281/zenodo.12117092},

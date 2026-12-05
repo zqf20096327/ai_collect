@@ -27,7 +27,8 @@ pip install ruoyi-scan
 
 > **⚠️ 成熟度声明与共建邀请**
 > Ruoyi-Scan 的验证环境是一套自建的[仿真靶场](https://github.com/xiabai2008/ruoyi-lab)（真实版本栈 / 真实组件 / 二开项目 / 负样本与蜜罐），
-> **尚未经过大规模实战项目检验**，因此**不对漏洞检出率（产出率）、漏报率与误报率做任何承诺** —— 拿不准的项一律如实标注 UNKNOWN，不凑数。
+> **尚未经过大规模实战项目检验**。因此这里给的不是「检出率承诺」，而是**在自建靶场 GT 上实测出来的数字 + 适用边界 + 可复跑的命令**（见下文「仿真靶场 · 检出能力的标尺」）：
+> 拿不准的项一律如实标注 UNKNOWN，不凑数；数字不好看也照发。
 > 靶场是开源的，能力声明欢迎复核，也欢迎拿它去测别的扫描器。
 > 项目会保持小步快跑的迭代节奏，判定质量逐版本持续收敛。
 > 欢迎共建：提交 [Issue](https://github.com/xiabai2008/Ruoyi-Scan/issues/new/choose) 或 [PR](https://github.com/xiabai2008/Ruoyi-Scan/pulls)；
@@ -41,21 +42,13 @@ pip install ruoyi-scan
   <img src="https://raw.githubusercontent.com/xiabai2008/ruoyi-scan/main/assets/demo-scan.gif" alt="Ruoyi-Scan 演示" width="720" />
 </p>
 
-> 上图：对内置若依签名靶场执行综合扫描，实时展示风险分布与漏洞列表。
+> 上图：对内置若依签名靶场执行综合扫描的终端实时输出 —— 指纹识别、目录扫描、逐条三态判定（绿=存在 / 红=不存在 / 黄=无法判定），结尾是弱口令命中。
 
 ---
 
 ## 命令行 · 真实运行截图
 
-> 以下均为对本机签名靶场（[`lab/`](lab/)，vuln / safe 双模式）的真实运行记录：vuln 模式 23 个漏洞全部命中，safe 模式零误报。
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/xiabai2008/ruoyi-scan/main/docs/images/cli-01-help.png" alt="命令行帮助：Banner 与扫描模式一览" width="900" />
-</p>
-
-**帮助** —— `python main.py -h`：5 种扫描模式与全部可选长参数一览。
-
-<br />
+> 以下均为对本机签名靶场（[`lab/`](lab/)，vuln / safe 双模式）的真实运行记录：vuln 模式综合扫描实测命中 18 个漏洞（高 11 / 中 7），safe 模式零误报。
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/xiabai2008/ruoyi-scan/main/docs/images/cli-02-scan-running.png" alt="综合扫描进行中：指纹识别、WAF 检测与目录扫描" width="900" />
@@ -69,7 +62,7 @@ pip install ruoyi-scan
   <img src="https://raw.githubusercontent.com/xiabai2008/ruoyi-scan/main/docs/images/cli-03-scan-results.png" alt="综合扫描结果：漏洞命中与登录爆破成功" width="900" />
 </p>
 
-**综合扫描（结果）** —— 未授权访问、Nacos 配置泄露、SSTI、任意文件读取、定时任务 RCE 等逐一判定；Druid 弱口令 ruoyi/123456 与后台默认口令 admin/admin123 爆破成功。
+**综合扫描（结果）** —— 未授权访问、Nacos 配置泄露、SSTI、任意文件读取、定时任务 RCE 等逐一判定（绿=存在 / 红=不存在 / 黄=无法判定）；Druid 弱口令、后台默认口令 admin/admin123 与 Nacos 控制台默认口令均判定命中。
 
 <br />
 
@@ -85,7 +78,7 @@ pip install ruoyi-scan
   <img src="https://raw.githubusercontent.com/xiabai2008/ruoyi-scan/main/docs/images/cli-06-safe-verdicts.png" alt="safe 靶场零误报验证：全部判定不存在" width="900" />
 </p>
 
-**零误报验证** —— 对 safe 靶场（全修复模式）执行漏洞检测：满屏「不存在」，拿不准的如实标注「无法判定」，不凑数、不误报。
+**零误报验证** —— 对 safe 靶场（全修复模式）执行漏洞检测：满屏「不存在」；接口返回 401/403/429 的如实改判为 UNKNOWN，不凑数、不误报。
 
 <br />
 
@@ -222,9 +215,33 @@ v1.7 起改用带 Ground Truth 的标准指标（自建靶场、匿名视角，*
 
 | 版本 | 判定口径 | Precision | Recall | F1 | Youden J | UNKNOWN 率 |
 |---|---|---:|---:|---:|---:|---:|
-| v1.7 | 三态（CONFIRMED/SAFE/UNKNOWN） | 75.00% | 81.82% | 0.7826 | 0.7963 | 23.46% |
+| v1.7（GT v1.0，27 站） | 三态（CONFIRMED/SAFE/UNKNOWN） | 75.00% | 81.82% | 0.7826 | 0.7963 | 23.46% |
+| **v2.1（GT v1.1，10 站重跑）** | 三态 | **80.00%** | **94.12%** | **0.8649** | **0.8121** | **43.53%** |
 
-> 实验数据集：27 个有 GT 的自建站点 × 匿名报告，243 个 GT 条目；完整方法、二态对照组（G1/G2）与适用边界见 [docs/verdict_experiment_v1.7.md](docs/verdict_experiment_v1.7.md)。
+> v1.7 的 27 站里多数站点的 GT 全为 safe（J=0 的站点占多数），v2.1 换用 GT v1.1（vulnerable 11 → 26）在 10 个活靶场上重跑。两行数字的站点集合与 GT 口径都不同，**不可直接比较**；同口径可比的是 `docs/verdict_experiment_v2.1.md` 里的三组（G0/G1/G2）。
+
+**v2.1 实测样本与区间**（Wilson 95%）：
+
+| 组 | GT 正样本 | Precision | Recall |
+|---|---:|---|---|
+| G0 三态 | 18 | 80.00%（58.40%–91.93%） | 94.12%（73.02%–98.95%） |
+
+**三条适用边界**（超出即不成立）：
+
+1. **自建靶场**：R 系列 RuoYi/JeecgBoot 变体（single / vue / plus / jeecg / custom），不是客户生产环境；
+2. **匿名视角**：未登录扫描，认证后能力（越权矩阵、后台功能）不在这个数字里；
+3. **GT 覆盖范围**：GT v1.1 = 10 个活靶场站 × 9 项独立探测（8 条路径存在性 + 默认口令真登录），C/A/D 系列靶场后端已不存在，其报告保留为历史集、**不参与** v2.1 数字。
+
+**可复跑**（三条命令，最后一条需要靶场在线）：
+
+```bash
+python scripts/verdict_experiment.py --reports-dir data/verdict_experiment/blind_v21 --check   # 复算指标
+python scripts/probe_gt.py                                                                     # 独立重建 GT（不读扫描器结论）
+python scripts/build_verdict_dataset.py --rescan --manifest data/verdict_experiment/sites_v21.json  # 用当前代码重扫
+```
+
+> 完整方法、二态对照组（G1/G2）、逐站结果与置信区间见 [docs/verdict_experiment_v2.1.md](docs/verdict_experiment_v2.1.md)；
+> v1.7 历史快照（GT v1.0）见 [docs/verdict_experiment_v1.7.md](docs/verdict_experiment_v1.7.md)。
 
 靶场本身也可以拿来用：克隆 [ruoyi-lab](https://github.com/xiabai2008/ruoyi-lab) 后 `python scripts/lab.py up`
 按需启停，三级判定（UP / DEGRADED / DOWN）避免「端口在监听但后端已死」的假活。
@@ -254,7 +271,7 @@ v1.7 起改用带 Ground Truth 的标准指标（自建靶场、匿名视角，*
 ## 项目定位
 
 - **作者**：XIABAI
-- **版本**：2.0.0
+- **版本**：2.1.0
 - **仓库**：https://github.com/xiabai2008/Ruoyi-Scan
 - **技术栈**：Python 3.8+ / requests / FastAPI / Docker
 - **许可**：MIT License
@@ -271,7 +288,7 @@ v1.7 起改用带 Ground Truth 的标准指标（自建靶场、匿名视角，*
 | `plugins/jeecgboot/` | JeecgBoot 拓展框架插件包（8 个插件，首个非若依框架拓展实证） |
 | `plugins/yudao/` | 芋道 yudao 插件包（2 个插件：租户列表未授权、Druid 监控未授权；真实 Y1 站验证） |
 | 指纹识别 | favicon hash + 特征路径 + 关键字，多 CMS 数据驱动 + 若依变体细分 |
-| 组件版本检测 | 20 个 Java 组件（fastjson/SpringBoot/Shiro/Nacos/Log4j/Tomcat/Jenkins/Grafana 等）版本比对 CVE 映射（`--components`） |
+| 组件版本检测 | 37 个组件（fastjson/SpringBoot/Shiro/Nacos/Log4j/Tomcat 等 Java 中间件 + nginx/phpMyAdmin/Confluence 等常见组件）版本比对 CVE 映射（`--components`） |
 | 三态判定 | CONFIRMED（确认存在）/ SAFE（确认不存在）/ UNKNOWN（无法判定） |
 | WAF 绕过 | 11 种绕过策略 + 对抗型传输层（Scrapling）兜底 + 三态判定保护矩阵 + 成功率追踪 |
 | 对抗型传输层 | `--adversarial-transport` —— Scrapling 指纹伪装 / 隐身浏览器解 CF/JS 挑战（`[adversarial]` 可选依赖，见下文） |
@@ -294,15 +311,30 @@ v1.7 起改用带 Ground Truth 的标准指标（自建靶场、匿名视角，*
 | 业务逻辑检测 | IDOR / 越权 / 参数篡改 / 竞争条件 4 类检测器 |
 | 认证后深度扫描 | `--auth-surface` 登录态接口资产盘点 + 越权矩阵（匿名重放判未授权 / 低权重放判垂直越权） |
 | CVE 同步 | NVD + GHSA 双源回退 + 24h TTL 缓存 + CWE→OWASP/等保 合规映射 |
-| SIEM 集成 | ECS / CEF / LEEF / JSON 4 格式导出 + Syslog 转发 |
+| SIEM 集成 | ECS / CEF / LEEF / JSON 4 格式导出 + Syslog 转发（**[已弃用 v3.0]**，见下方能力分级） |
 | 异步引擎 | ThreadPoolExecutor 批量并发扫描（`--async`，仅批量模式） |
-| 分布式扫描 | Redis Master-Worker 队列 + Standalone 降级模式 |
+| 分布式扫描 | Redis Master-Worker 队列 + Standalone 降级模式（**[已弃用 v3.0]**，见下方能力分级） |
 | 代理池 | `--proxy-file` 每行一个代理 + round-robin/random/least-fail 轮换 |
 | 扫描模板 | quick / deep / compliance / dengbao 4 种预设策略 |
 | 认证扫描 | Cookie / Token / Bearer / 自动登录 4 种认证注入 |
 | 插件 SDK | 模板生成 + 验证 + 枚举（`--plugin-init` / `--plugin-check`） |
 | CI/CD 集成 | 严重度阈值退出 + GitHub Code Scanning（SARIF）+ GitLab/Jenkins 模板 |
 | 漏洞知识库 | 离线 HTML Wiki + JSON API |
+
+### 非插件能力分级（v2.1）
+
+上表里 63 个插件之外的能力，此前没有任何可信度声明——用户看不出「Web API」和「通知集成」的差别。v2.1 起按**证据强度**分三级，同一份事实源决定本表、`--help` 标记与桌面端设置页：
+
+| 级别 | 判定标准 | 能力数 |
+|---|---|---:|
+| **已验证** | 有 CI 常驻的端到端证据（真实靶场对拍 / 真实协议交互 / 专用 job） | 9 |
+| **实验性** | 只有单元测试（外部依赖被 mock），或需外部服务 / 凭证 / 可选依赖，默认关闭 | 23 |
+| **仅代码** | 仓库内无任何自动化测试引用，只有实现与入口 | 2 |
+
+- 仅代码的 2 项：`--plugin-update`（插件模板仓库，强制 Ed25519 验签）、`--self-update`（在线更新）——**不建议在生产依赖**。
+- 已弃用（v3.0 删除，v2.1 行为不变）：`--siem-export` 系列、`--distributed` 系列。
+- 运行到实验性能力时 CLI 会打印一行分级提示；`--experimental` 可关闭该提示（只关提示，不关功能）。
+- **分级是证据强度声明，不是质量评级；升级靠补证据，不靠补文档。** 完整证据、逐项理由与升级路径见 [docs/capability-levels.md](docs/capability-levels.md)。
 
 ---
 
@@ -337,7 +369,7 @@ ruoyi-scan -p http://target:8080/
 - **已有 Python、想离线装包**：下载最新 `.whl`，然后：
 
   ```bash
-  pip install ruoyi_scan-2.0.0-py3-none-any.whl
+  pip install ruoyi_scan-2.1.0-py3-none-any.whl
   ```
 
 ### 方式三：源码安装
@@ -784,6 +816,21 @@ python tests/regression_ruoyi.py
 # Spring 插件回归
 python tests/regression_spring.py
 ```
+
+---
+
+## v3.0 预告（破坏性变更，不在 2.x 范围）
+
+2.1 是**纯增量**版本，运行时行为与 2.0 一致，不含任何破坏性变更。以下两项已确定在 v3.0 执行，提前说明以免升级被动：
+
+| 变更 | 现在（2.1） | v3.0 |
+|---|---|---|
+| Python 下限 | `requires-python >= 3.8`；CI 只实测 3.11 / 3.12，3.8–3.10 从未被验证；mypy 分析目标已是 3.10 | 提到 **3.10**（先在 CI 矩阵加 3.10 实测全绿再定下限），并清理 3.8 / 3.9 兼容分支 |
+| 实验性 + 已弃用能力 | `--siem-export` 系列、`--distributed` 系列保留，行为不变 | **删除**（依据见 docs/capability-levels.md） |
+
+- Python 3.8 / 3.9 用户请停留在 **v2.0.x / v2.1.x**。
+- 迁移说明将在 v3.0 发布时给出 `docs/MIGRATION_3.0.md`。
+- 同一份预告在 `--help` 末尾与 `release-notes/v2.1.0.md` 里也有，三处一致由测试锁定（`tests/test_capability_levels.py::test_v3_notice_consistent`）。
 
 ---
 

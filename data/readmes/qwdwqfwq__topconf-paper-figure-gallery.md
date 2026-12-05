@@ -1,10 +1,11 @@
 <div align="center">
 
-<p align="center">🌐 <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a></p>
+<p align="center">🌐 <strong>简体中文</strong> · <a href="docs/i18n/README.en.md">English</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.ja.md">日本語</a></p>
 
 <img src="docs/banner.jpg" alt="顶会论文主图灵感画廊横幅" width="920">
 
 # 🎨 顶会论文主图灵感画廊
+
 ### 顶会论文主图灵感画廊 · ICLR · ICML · NeurIPS · CVPR · ACL · AAAI · 2023–2026
 
 ### 💖 寻求赞助与资源支持
@@ -32,33 +33,33 @@
   </tr>
 </table>
 
-[![Website](https://img.shields.io/website?down_color=lightgrey&label=Gallery&up_color=blue&up_message=online&url=https://qwdwqfwq.github.io/topconf-paper-figure-gallery/)](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/)
+[![Website](https://img.shields.io/website?down_color=lightgrey&label=Gallery&up_color=blue&up_message=online&url=https://topconf-paper-figure-gallery.cn/)](https://topconf-paper-figure-gallery.cn/)
 ![Figures](https://img.shields.io/badge/figures-3452-orange)
 ![Best/Oral/Spotlight](https://img.shields.io/badge/Best%C2%B7Oral%C2%B7Spotlight-26%C2%B7616%C2%B7950-gold)
 ![Venues](https://img.shields.io/badge/venues-ICLR·ICML·NeurIPS·CVPR·ACL·AAAI-purple)
 ![Years](https://img.shields.io/badge/years-2023--2026-success)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
-[![Images license](https://img.shields.io/badge/images-CC%20BY%20(attribution)-yellow.svg)](IMAGES_POLICY.md)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Images license](https://img.shields.io/badge/images-CC%20BY%20(attribution)-yellow.svg)](docs/IMAGES_POLICY.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](.github/CONTRIBUTING.md)
 ![Last commit](https://img.shields.io/github/last-commit/qwdwqfwq/topconf-paper-figure-gallery)
 ![Stars](https://img.shields.io/github/stars/qwdwqfwq/topconf-paper-figure-gallery?style=social)
 
-<p align="center">🌐 <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.ru.md">Русский</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a></p>
+<p align="center">🌐 <strong>简体中文</strong> · <a href="docs/i18n/README.en.md">English</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.ja.md">日本語</a> &nbsp;&nbsp; <a href="https://github.com/qwdwqfwq/topconf-paper-figure-gallery"><img src="docs/star-hint.gif" alt="点右上角给个 Star" height="32" align="middle"></a></p>
 
 <p align="center">
   <a href="https://atomgit.com/LiXiao-buaa/topconf-paper-figure-gallery"><img src="https://atomgit.com/LiXiao-buaa/topconf-paper-figure-gallery/star/new_badge.svg" alt="AtomGit G-Star selected by" height="80" align="middle"></a>
   &nbsp;&nbsp;
-  <a href="https://github.com/qwdwqfwq/topconf-paper-figure-gallery"><img src="docs/star-hint.gif" alt="点右上角给个 Star" height="80" align="middle"></a>
+  <a href="https://trendshift.io/repositories/251584"><img src="https://trendshift.io/api/badge/repositories/251584" alt="qwdwqfwq/topconf-paper-figure-gallery | Trendshift" height="80" align="middle"></a>
 </p>
 
 **国内 AtomGit 托管：[访问本项目的 AtomGit 仓库](https://atomgit.com/LiXiao-buaa/topconf-paper-figure-gallery)**
 
 画论文主图前，先看顶会论文怎么排版。
-一个可搜索、可筛选的 Figure 1 / Teaser 画廊。纯静态、零构建、可离线打开。
+一个可搜索、可筛选的 Figure 1 / Teaser 画廊。画廊前端无需构建，支持本地离线浏览；FigureForge 的在线检索与模型功能需联网。
 
-[🌐 在线画廊](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/) · [🛠️ FigureForge 画图](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/forge) · [🎬 演示视频](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/docs/demo.html) · [📚 数据与方法](docs/METHODOLOGY.md) ·
-[⚖️ 版权 / 下架](IMAGES_POLICY.md) · [🤝 贡献指南](CONTRIBUTING.md)
+[🌐 在线画廊](https://topconf-paper-figure-gallery.cn/) · [🛠️ FigureForge 画图](https://topconf-paper-figure-gallery.cn/forge/) · [🎬 演示视频](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/docs/demo.html) · [📚 数据与方法](docs/METHODOLOGY.md) ·
+[⚖️ 版权 / 下架](docs/IMAGES_POLICY.md) · [🤝 贡献指南](.github/CONTRIBUTING.md) · [📁 文档目录](docs/README.md)
 
 </div>
 
@@ -135,12 +136,12 @@
 - Oral / Spotlight / Best（杰出论文）主图带金、银、红角标（ICLR、ICML、NeurIPS 2023–2026）。
 - 标题、作者、关键词全文搜索，如 `DPO`、`robot`、`gaussian`、`agent`。
 - 每张图人工复核：25 条以上规则先剔除默认 matplotlib 图、纯表格、GUI 截图和无标签照片墙，再逐页人工检查。见 [METHODOLOGY.md](docs/METHODOLOGY.md)。
-- 纯静态站点，无后端、无构建，克隆后双击即开。
+- 画廊基础浏览、筛选与关键词搜索可本地离线使用，前端无需构建；FigureForge 在线功能依赖后端服务与模型 API。
 - 管线全开源：会议索引 → PDF 下载 → Figure 1 裁剪 → 质量打分 → dHash 去重 → 人工复核。
 
 ### 🛠️ FigureForge Beta
 
-FigureForge 基于画廊生成你的 Figure 1 初稿：描述论文，3,452 张顶会主图作为版式参考。免注册、无服务器，全部在浏览器本地运行。**[立即试用 →](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/forge/)**
+FigureForge 基于画廊生成你的 Figure 1 初稿：描述论文，3,452 张顶会主图作为版式参考。在浏览器中操作，语义检索由后端服务提供；论文解析、参考图分析与图像生成等模型功能需联网调用 API。**[立即试用 →](https://topconf-paper-figure-gallery.cn/forge/)**
 
 <p align="center">
   <img src="docs/figureforge-examples/figureforge-workflow.gif" alt="FigureForge 流程演示：输入论文、检索参考图、生成位图初稿" width="920">
@@ -148,7 +149,7 @@ FigureForge 基于画廊生成你的 Figure 1 初稿：描述论文，3,452 张�
 
 **[▶ 完整演示视频，3 分 23 秒，有声音](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/docs/demo.html)**
 
-[![▶ FigureForge 演示视频](assets/figureforge-demo-poster-zh.png)](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/docs/demo.html)
+[![▶ FigureForge 演示视频](assets/figureforge-demo-poster-gallery-zh.png)](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/docs/demo.html)
 
 1. **输入论文**：粘贴标题和摘要、上传 PDF（步骤一的模型直接阅读，按概览、架构、流程、结果总结相关章节），或写一句话讲清「输入 → 方法 → 输出」。
 2. **选模式**：系统或多智能体总览选 `framework`，端到端流程选 `pipeline`，模型内部结构选 `architecture`，视觉隐喻选 `conceptual`；另有 `teaser`、`taxonomy`。
@@ -160,17 +161,11 @@ FigureForge 基于画廊生成你的 Figure 1 初稿：描述论文，3,452 张�
 
    ![两阶段归纳](forge/tutorial/03_analyze.png?v=20261002)
 
-5. **选模式、填 Key、下载**：SVG 模式文字准确、可用 Figma / draw.io / Illustrator 编辑；位图模式版式地道，在 PPT / Figma 核对即可。Key 只存在本机浏览器。
+5. **导出编辑**：可以选 pptx、vsdx、svg、draw.io。用画廊GPT模型，复刻精度极高。
 
-> 直接在通用对话框写 prompt，得到的是通用流程图。FigureForge 以顶会图为版式参考，初稿保留论文图的面板网格、对比叙事和克制配色。
+> 图示用的seedream，实际请使用画廊里面的Gemini banana
 
 > ![效果对比](forge/tutorial/compare.png?v=20261002)
-
-### 补充论文或图片
-
-不会写代码也可以：开一个 [Suggest a figure](https://github.com/qwdwqfwq/topconf-paper-figure-gallery/issues/new?template=add-figure-request.md) Issue，贴上论文链接。提 PR 前看 [CONTRIBUTING.md](CONTRIBUTING.md)，含元数据格式和收录标准。欢迎 CHI / RSS / CoRL 等新会议。
-
-图片版权归原作者和出版方；教育用途与 72 小时下架政策见 [IMAGES_POLICY.md](IMAGES_POLICY.md)。
 
 ---
 
@@ -203,9 +198,9 @@ FigureForge 基于画廊生成你的 Figure 1 初稿：描述论文，3,452 张�
 
 ## 🚀 快速开始
 
-在线浏览： [GitHub Pages](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/)。
+在线浏览：[独立域名（腾讯云）](https://topconf-paper-figure-gallery.cn/)；使用 FigureForge 请访问[在线工具](https://topconf-paper-figure-gallery.cn/forge/)。
 
-本地运行：
+本地画廊浏览（无需构建）：
 
 ```bash
 git clone https://github.com/qwdwqfwq/topconf-paper-figure-gallery.git
@@ -214,7 +209,9 @@ python -m http.server 8000
 # 打开 http://localhost:8000
 ```
 
-或直接双击 `index.html`（数据内联在 `assets/figures.js`，无需联网）。
+完整克隆仓库并保留 `assets/`、`images/` 等资源后，也可直接双击 `index.html`，离线浏览画廊、筛选和搜索本地数据。打开论文等外部链接仍需联网。
+
+上述方式只提供静态页面，不会启动 FigureForge 后端。使用 FigureForge 的完整功能，推荐访问[在线工具](https://topconf-paper-figure-gallery.cn/forge/)，并按页面提示配置所选服务商的 API Key；自行部署还需配置相应后端服务与接口。
 
 ## 🗃️ 仓库结构
 
@@ -228,8 +225,12 @@ python -m http.server 8000
 │   ├── figures.json         # 画廊唯一权威清单
 │   └── pool/                # 全量候选论文池
 ├── scripts/                 # 数据管线，见 docs/METHODOLOGY.md
-├── docs/                    # 方法文档、banner、演示
-├── forge/                   # FigureForge：浏览器端检索与初稿生成
+├── docs/                    # 文档入口：docs/README.md
+│   ├── i18n/                # English / Français / Русский / 한국어 / 日本語
+│   ├── operations/          # 历史运维记录
+│   └── *.md                 # 方法、更新记录与图片版权说明
+├── forge/                   # FigureForge 前端（配合后端服务与模型 API 使用）
+├── services/                # 后端服务（语义检索、模型请求转发等）
 └── .github/workflows/       # GitHub Pages 自动部署
 ```
 
@@ -261,7 +262,7 @@ python scripts/sheet_qa.py 31         # 随机抽样复核
 
 ## ⚠️ 版权
 
-图片版权归原作者与出版方，本仓库仅作非商业教育、研究用途的署名索引。ICLR / ICML(PMLR) / NeurIPS / CVPR(CVF) / ACL 正式出版论文多为 CC BY 4.0；AAAI 论文为 fair-use 学术参考。如需下架，请提 Issue 或邮件 **939123836@qq.com**，核实后 72 小时内删除。详见 [IMAGES_POLICY.md](IMAGES_POLICY.md)。
+图片版权归原作者与出版方，本仓库仅作非商业教育、研究用途的署名索引。ICLR / ICML(PMLR) / NeurIPS / CVPR(CVF) / ACL 正式出版论文多为 CC BY 4.0；AAAI 论文为 fair-use 学术参考。如需下架，请提 Issue 或邮件 **939123836@qq.com**，核实后 72 小时内删除。详见 [IMAGES_POLICY.md](docs/IMAGES_POLICY.md)。
 
 ## 📌 引用
 

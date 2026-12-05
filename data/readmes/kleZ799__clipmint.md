@@ -524,9 +524,11 @@ only the text on screen changes.
 small and slightly see-through, in whichever corner you pick. A clip that
 gets reposted or screen-recorded still carries your name.
 
-Running more than one channel? **Settings → Channel profile**: each profile
-has its own YouTube sign-in, logo (or none) and corner, views data and edit
-choices. Switch, and uploads go to that channel. With more than one, the
+Running more than one channel? The simplest way is to connect them all under
+**Post to your channel** and pick one on each upload (see below). For channels
+that also want their own look, **Settings → Channel profile**: each profile
+has its own YouTube channels, logo (or none) and corner, views data and edit
+choices. With more than one, the
 profile you're on is named in the top bar, next to **Create**; click it to
 switch. The API keys and the clips are shared, and everything set up before
 profiles is the **Main** profile.
@@ -593,11 +595,20 @@ box.
 ### Post it to your channel, now or on a schedule
 
 Connect your YouTube channel once in **Settings**, and the YouTube tab in
-**Boost** gets an **Upload to YouTube** button. It sends the clip with the
+**Boost** gets an upload button. It sends the clip with the
 title, description and tags exactly as they are in the boxes, as public,
 unlisted, private, or **scheduled** for a time you pick, with a category and
 the made-for-kids answer. A progress bar follows it, and when it lands the clip
 shows **Open in Studio**.
+
+**More than one channel?** Press **Connect another channel** in Settings and
+pick its account on Google's page. Since v1.35.0, every connected channel is
+listed with its picture and name, and the upload box and **Upload all** both
+start with a row of them to pick from. The button names the one you picked,
+like *Upload to Gaming Clips* or *Schedule on Main Channel*, so the last thing
+you read before pressing it is where the clip is going. One channel is the
+default, which the form starts on; **Make default** changes it. Up to 10
+channels per profile.
 
 A whole run at once? **Upload all**, beside **Rewrite titles**, lists every
 clip with the title, description and tags it will go up with. Edit any of them,
@@ -619,7 +630,8 @@ tier's daily limit. A second provider's key in Settings covers that.
 
 It goes through **YouTube's official API**. You sign in on Google's own page,
 ClipMint never sees your password, and the permission it gets can upload but
-can't delete or change anything. **Disconnect** hands the permission back. No
+can't delete or change anything. **Disconnect**, beside each channel, hands
+that channel's permission back. No
 bot clicks around YouTube Studio, which would break YouTube's terms and put
 your channel at risk.
 
@@ -667,8 +679,8 @@ higher hook score, and a higher overall score, got *fewer* views. Those are the
 model's own judgements rather than a measured signal, so the ranking can't
 retune them and nothing was tuned. They are reported so you can see them.
 
-It uses the same YouTube connection as uploading, with no new permission. It
-checks by itself at most every six hours, or when you press **Check now**. The
+It uses the same YouTube connection as uploading, with no new permission, and
+reads every channel you've connected. It checks by itself at most every six hours, or when you press **Check now**. The
 numbers stay on your PC and are deleted after 30 days without a refresh, as
 YouTube's rules require. Disconnecting deletes them straight away.
 
@@ -1643,9 +1655,4 @@ The knobs that change output quality most, in order:
 | Growth playbook | `assets/playbook/short-form-algorithms.md`, or your own `playbook.md` in the settings folder | What the packaging writer knows about how Shorts, Reels and TikTok rank videos. Raise the `reviewed:` date when you change it |
 | `DESCRIPTION_OPTIONS` / `CAPTION_OPTIONS` | `shorts_generator/seo.py` | Descriptions and Reels captions written per clip to choose from, `2` each |
 | `corner` | `local/gaming_layout.py` | Which corner your webcam overlay sits in. `auto` by default: all four are searched and the face that keeps coming back wins |
-| `CAM_PANEL_FRACTION` | `local/gaming_layout.py` | Webcam panel height, `0.42` by default |
-| `FACE_CONTEXT_MULTIPLE` | `local/gaming_layout.py` | Webcam zoom. Lower is tighter on your face |
-| `MAX_CLIP_SECONDS` | `shorts_generator/highlights.py` | Hard reject above 90s. The prompt separately targets 18–35s, because the completion bar gets stricter the longer a clip runs |
-| `MODEL_WEIGHT` | `shorts_generator/signals.py` | How much of the rank is the model's opinion versus the measured audio. `0.62` by default — lower it if the ranking keeps picking moments that read well and land flat |
-| `TRIGGER_PHRASES` | `shorts_generator/signals.py` | The reaction phrases that score as a hook, weighted. Add the ones **you** actually say |
-| `SPIKE_RATIO` / `REACTION_LAG` | `shorts_generator/cha
+| `CAM_PANEL_FRACTION` | `local/gaming_layout.py` | Webcam pan

@@ -118,7 +118,7 @@ certo "Fix the failing test in payments.py" --escalate other-provider
 
 When the first provider fails (an outage, a rate limit, a rejected key), the task climbs to the next model, and Certo records it as a provider failure, not as a model that couldn't do the work. This ladder hasn't been benchmarked yet.
 
-On every ladder, your own limits stop the climb instead: a task that runs out of time (`budget_exhausted`), or reaches `CERTO_MAX_TASK_COST`, keeps the verdict it has. What makes Certo climb, rung by rung: [Escalate between models](https://github.com/alessioricco/certo/blob/main/docs/guides/escalate-between-models.md).
+Each rung but the last gets half of the time left, so a slow model hands on while there is time for the next. Your own limits stop the climb: a task that uses up its whole time budget (`budget_exhausted`), or reaches `CERTO_MAX_TASK_COST`, keeps the verdict it has. What makes Certo climb, rung by rung: [Escalate between models](https://github.com/alessioricco/certo/blob/main/docs/guides/escalate-between-models.md).
 
 ## Any model, and the right one for each task
 
@@ -126,11 +126,11 @@ Certo isn't tied to any provider: the model is one setting, and the same task ru
 
 | | What Certo does | Add |
 | --- | --- | --- |
-| **Best model per task** | Reads the task, matches it to a profile you write (in the shipped example, "debugging" weighs reasoning and precision, "scaffolding" favours cheap models), and picks the best-rated model you enabled. One choice per task, not per step, with no extra model call to decide. Falls back to the next model when a provider fails or a fix attempt still fails the checks. | `--auto-model` |
+| **Best model per task** | Reads the task, matches it to one of Certo's task profiles (each says what its kind of task needs: "debugging" needs reasoning and code 4 or more, "scaffolding" only code 3), and runs the least costly model you enabled that meets those needs. One choice per task, not per step, with no extra model call to decide. Falls back to the next model when a provider fails or a fix attempt still fails the checks. | `--auto-model` |
 | **Escalation** | Runs the task on the first model of your ladder, and moves to the next one when the verdict shows the model couldn't finish, or its provider fails (see above). The next model is told what the last one left. | `--escalate` |
 | **Measure it** | Runs the same tasks on your models and strategies, graded by hidden tests, so you choose from your own numbers. | `certo bench` |
 
-`--auto-model` and `--escalate` are two ways to choose, and can't be combined in one run. You describe your models once, in `models_list.yaml` (ids and ratings) and `models.yaml` (the ones you enabled, with keys), and your choices in one file per mode: `task_profiles.yaml` for `--auto-model`, `escalation.yaml` for `--escalate`. Every choice is written down: `MODEL_DECISIONS.md` says why each model was picked, and `.certo/RUNS.md` which models worked on the project. Of the ladders, only local first, cloud when needed has been measured; auto-model has no benchmark yet. Guides: [Escalate between models](https://github.com/alessioricco/certo/blob/main/docs/guides/escalate-between-models.md), [Pick models automatically](https://github.com/alessioricco/certo/blob/main/docs/guides/pick-models-automatically.md), [Auto-model or escalation](https://github.com/alessioricco/certo/blob/main/docs/concepts/auto-model-or-escalation.md).
+`--auto-model` and `--escalate` are two ways to choose, and can't be combined in one run. Certo has its own model list (ids and ratings, which `certo models refresh` can compute from current benchmark data) and task profiles; you write `models.yaml` (the models you enabled, with keys), and other files only for what is different for you. Every choice is written down: `MODEL_DECISIONS.md` says why each model was picked, and `.certo/RUNS.md` which models worked on the project. Of the ladders, only local first, cloud when needed has been measured; auto-model has been measured on hand-written and computed ratings ([benchmark](https://github.com/alessioricco/certo/blob/main/docs/benchmark/ratings-0.2.4.md)). Guides: [Escalate between models](https://github.com/alessioricco/certo/blob/main/docs/guides/escalate-between-models.md), [Pick models automatically](https://github.com/alessioricco/certo/blob/main/docs/guides/pick-models-automatically.md), [Auto-model or escalation](https://github.com/alessioricco/certo/blob/main/docs/concepts/auto-model-or-escalation.md).
 
 ### Measured
 
@@ -180,14 +180,15 @@ certo tasks/wordle.md --project wordle
 
 `certo init` asks which provider you use (OpenAI, Anthropic, Gemini, a local Ollama, or any LiteLLM model), takes your API key at a hidden prompt, saves the settings, and makes one real call to check the model works. It also leaves five sample tasks in `tasks/`: Wordle and the Tower of Hanoi in the terminal, in Python, and three browser games (a space-rocks shooter, a maze chase and an alien-fleet shooter), which need Node 18+. With a cloud model a run uses your credits, and Certo prints the cost at the end. The generated project lands in `projects/wordle`.
 
+In a terminal, `certo` alone opens the [interactive session](https://github.com/alessioricco/certo/blob/main/docs/guides/interactive-mode.md#the-interactive-session): each message is a task, and the next ones continue it.
+
 ### More than one model
 
-`--escalate` and `--auto-model` read the model files. The first time, Certo prints the `cp` commands that copy the examples it ships:
+`--escalate` and `--auto-model` read the model files. You need one, `models.yaml`: the models you use, with their key or server address (`certo init models` writes it). Certo has its own model list and task profiles; write these only for what is different for you:
 
-- `models_list.yaml`, the catalog: every model's id and ratings.
-- `models.yaml`, your settings: the models you enabled, with their key or server address.
-- `escalation.yaml`, your ladders, for `--escalate`; optional: without it, Certo builds a ladder from the ratings.
-- `task_profiles.yaml`, the kinds of task and what matters for each, for `--auto-model`; optional.
+- `models_list.yaml`: models Certo's list lacks, or ratings you know better.
+- `task_profiles.yaml`: kinds of task and what each needs, for `--auto-model`.
+- `escalation.yaml`: your ladders, for `--escalate`; without it, Certo builds a ladder from the ratings.
 
 Then add `--escalate` (with a ladder from [One task, more than one model](https://github.com/alessioricco/certo#one-task-more-than-one-model)) or `--auto-model` to a run. `certo check --models` tests every model you enabled before you rely on it.
 
@@ -250,7 +251,7 @@ The exit code is nonzero for every failure state, so Certo works in scripts and 
 
 **Model choice and escalation**
 
-- **Picks the best model per task.** Rate your models in `models_list.yaml`, enable the ones you have keys for in `models.yaml`, describe your kinds of task in `task_profiles.yaml`, and Certo routes each task to the best fit, with fallback when a provider fails. No extra LLM call to decide. Add `--auto-model`.
+- **Picks a model per task.** Enable the models you have keys for in `models.yaml`; Certo's own list rates them and its task profiles say what each kind of task needs, so each task goes to the least costly model that fits, with fallback when a provider fails. No extra LLM call to decide. Add `--auto-model`.
 - **Hands over when a model fails.** Give Certo a ladder of models. Each task starts on the first, and moves to the next when verification shows the model couldn't finish, or its provider fails. Add `--escalate`. See [Escalate between models](https://github.com/alessioricco/certo/blob/main/docs/guides/escalate-between-models.md).
 - **A benchmark.** `certo bench` compares models and strategies on tasks graded by hidden tests, and counts how often Certo itself was fooled. See [Benchmark models and strategies](https://github.com/alessioricco/certo/blob/main/docs/guides/benchmark.md).
 - **Compare models on your own task.** A small script runs one task on a list of models, each in its own folder, and ends with a table of verdicts, times and costs. See [Compare models on one task](https://github.com/alessioricco/certo/blob/main/docs/guides/compare-models-on-a-task.md), and a real example with screenshots: [five models build an Asteroids-style game](https://github.com/alessioricco/certo/blob/main/docs/benchmark/compare-asteroids-0.1.19.md), where the cheapest cloud model, GPT-5.6 Luna, built a verified game for $0.07.
@@ -265,7 +266,10 @@ The exit code is nonzero for every failure state, so Certo works in scripts and 
 **Fits how you work**
 
 - **Resume.** `certo --resume "hint"` continues a run with its earlier conversation, or with a stronger `--model`.
-- **Run records.** Full transcript, token counts and cost per run, plus a log of which model was picked and why.
+- **Run records.** Full transcript, token counts and cost per run, plus a log of which model was picked and why. `certo report` puts a run's problems in one file, keys hidden, to send to Certo's maintainers.
+- **An interactive session.** `certo` alone in a terminal: each message is a task, the next ones continue it, with `/` commands. See [The interactive session](https://github.com/alessioricco/certo/blob/main/docs/guides/interactive-mode.md#the-interactive-session).
+- **Answers from the docs.** `certo ask "how do I give a run more time?"` answers from Certo's docs for your version, with links. See [`certo ask`](https://github.com/alessioricco/certo/blob/main/docs/reference/commands.md#certo-ask).
+- **Over MCP.** `certo mcp` gives an editor's agent Certo's runs, checks and docs. See [Use Certo over MCP](https://github.com/alessioricco/certo/blob/main/docs/guides/use-certo-over-mcp.md).
 - **Sandboxed runs** ([experimental](https://github.com/alessioricco/certo/blob/main/docs/README.md#experimental-features)). Add `--execution docker` to run the agent in a container.
 - **Server mode.** REST and WebSocket streaming. The OpenAI-compatible `/v1/chat/completions` endpoint and the SQL and Redis task stores are [experimental](https://github.com/alessioricco/certo/blob/main/docs/README.md#experimental-features).
 - **Skills and custom tools.** `certo skills add` gives the agent your conventions, for every project or one, kept out of git; `certo skills list --task "..."` shows what a task would get. Downloading skills from git is [experimental](https://github.com/alessioricco/certo/blob/main/docs/README.md#experimental-features). See [Manage skills](https://github.com/alessioricco/certo/blob/main/docs/guides/manage-skills.md).
@@ -288,8 +292,9 @@ certo "Fix the failing test in payments.py" --project my-api --auto-model
 # Take the task from a file or URL
 certo ./tasks/spec.md --project my-api
 
-# Pause and ask you questions instead of guessing
-certo "Scaffold a FastAPI service" --project my-api --interactive
+# Open the interactive session with this task (in a terminal):
+# your next messages continue it
+certo -i "Scaffold a FastAPI service" --project my-api
 
 # Check a project with Certo's verification only: no agent, no model
 certo verify ./projects/my-api
@@ -303,7 +308,7 @@ Certo is built on the [OpenHands Software Agent SDK](https://docs.openhands.dev/
 
 - Server mode has no authentication. Run it on localhost or behind your own gateway.
 - Java projects are detected, but verification needs Maven or Gradle installed.
-- Docker execution, the OpenAI-compatible endpoint, the SQL and Redis task stores and skills downloaded from git are [experimental](https://github.com/alessioricco/certo/blob/main/docs/README.md#experimental-features): tested, not yet proven in real use. Under Docker, automatic model selection makes the initial pick but does not fall back mid-task.
+- Docker execution, the OpenAI-compatible endpoint, the SQL and Redis task stores, milestone mode, the MCP server, skills downloaded from git and trusted skill repositories are [experimental](https://github.com/alessioricco/certo/blob/main/docs/README.md#experimental-features): tested, not yet proven in real use. Under Docker, automatic model selection makes the initial pick but does not fall back mid-task.
 - Some local models, on some Ollama setups, write their tool calls as plain text and end the run with no work done. `certo check` tests for it; with `--escalate`, such a task goes to the next model. Which models worked in Certo's benchmark: [Choose a local model](https://github.com/alessioricco/certo/blob/main/docs/guides/choose-a-local-model.md).
 - `verified` proves what the project's tests test, and nothing more. Read the tests: [Write a task Certo can check](https://github.com/alessioricco/certo/blob/main/docs/guides/write-a-good-task.md).
 
@@ -321,7 +326,7 @@ The full list is in the [documentation](https://github.com/alessioricco/certo/bl
 
 ## Contributing
 
-Issues and pull requests are welcome. Issues labelled [good first issue](https://github.com/alessioricco/certo/labels/good%20first%20issue) are a good place to start, and so is [adding a benchmark task](https://github.com/alessioricco/certo/blob/main/docs/guides/contribute-a-benchmark-task.md). To work on the code:
+Issues and pull requests are welcome. Issues labelled [good first issue](https://github.com/alessioricco/certo/labels/good%20first%20issue) are a good place to start, and so is [adding a benchmark task](https://github.com/alessioricco/certo/blob/main/docs/guides/contribute-a-benchmark-task.md). Questions and ideas go in [Discussions](https://github.com/alessioricco/certo/discussions). To work on the code:
 
 ```bash
 git clone https://github.com/alessioricco/certo.git

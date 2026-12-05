@@ -43,7 +43,7 @@ iLang 开发、面向 DeepSeek Harness 用户的开源工具包，提供本地�
 
 **一键安装** · 新电脑，一句话装齐。缺什么补什么，每步问你，只走官方源。可选免费全家桶：视频下载与视频转文字、笔记、语音，一件一审批。只装你点头同意的；删掉工作区项目文件就没了，另装的工具单独卸。
 
-**技能库** · 好技能，随装随用。mem-forever、site-design-engine、deai、source-book 起步（deai：去 AI 味，像你自己写的；source-book：看见攻略，说一句「变工程书」，变成 AI 能照着执行的工程书），新技能持续进来；你刷到什么好东西，说一句「迭代进去」，它就进仓库。
+**技能库** · 好技能，随装随用。mem-forever、site-design-engine、deai、source-book 起步（deai：去 AI 味，像你自己写的；source-book：万物皆可结果，书、文章、视频、截图、链接都行，说一句「变工程书」，变成 AI 照着就能做完的工程书），新技能持续进来；你刷到什么好东西，说一句「迭代进去」，它就进仓库。
 
 ## 市场
 
@@ -126,7 +126,7 @@ iLang 开发、面向 DeepSeek Harness 用户的开源工具包，提供本地�
 - [OpenAPI](https://dsh.ilang.guide/openapi.json) · [Agent 导航](https://dsh.ilang.guide/llms.txt)
 - [Agent Skills 索引](https://dsh.ilang.guide/.well-known/agent-skills/index.json) · [访问说明](https://dsh.ilang.guide/auth.md)
 
-MCP 现可读取「变工程书」「出片」「云端分身」「一稿多发」「爆文公式」「SEO 体检」「本机出片」「SEM 与付费投流」及其随包执行正文，共 26 项固定公开资源、5 个只读工具。它返回使用资料，制作、同步和发布仍由你的 Agent 按实际配置与授权执行。
+MCP 现可读取「万物皆可结果」「出片」「云端分身」「一稿多发」「爆文公式」「SEO 体检」「本机出片」「SEM 与付费投流」及其随包执行正文，共 26 项固定公开资源、5 个只读工具。它返回使用资料，制作、同步和发布仍由你的 Agent 按实际配置与授权执行。
 
 支持 WebMCP 的浏览器还可在首页调用「读取安装说明」和「搜索技能市场」。安装仍由本地 Agent 按用户确认执行。
 

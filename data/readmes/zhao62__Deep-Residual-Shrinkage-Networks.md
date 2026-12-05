@@ -66,7 +66,8 @@ If you find DRSN helpful, please also check out our group's subsequent research 
 **1. Control-Aware & Explainable Machinery Diagnostics**
 * **CAAN (Ships and Offshore Structures, 2026):** *Control-aware affine network: a novel framework for reliable fault diagnosis of marine diesel engines in dynamic maneuvers* — [Project Page & Free PDF](https://zhao62.github.io/Control-Aware-Affine-Network/)
 * **CA-DANN (Transactions of the Institute of Measurement and Control, 2026):** *Fault diagnosis of marine diesel engine via control-aware domain adversarial network: A control-diagnosis collaboration perspective* — [Project Page & Free PDF](https://zhao62.github.io/Control-Aware-Domain-Adversarial-Network/)
-* **TSRF (Measurement, 2025):** *Thermodynamic Simulation-assisted Random Forest: Towards explainable fault diagnosis of combustion chamber components of marine diesel engines* — [Project Page & Free PDF](https://zhao62.github.io/Thermodynamic-Simulation-Assisted-Random-Forest/)
+* **TSRF (Measurement, 2025):** *Thermodynamic Simulation-assisted Random Forest: Towards explainable fault diagnosis of combustion chamber components of marine diesel engines* — [Project Page & Free PDF](https://zhao62.github.io/Thermodynamic-Simulation-Assisted-Random-Forest/) | [Open Code & Data](https://ts-rf.github.io/)
+* **CCRL (Advanced Engineering Informatics, 2025):** *Continual contrastive reinforcement learning: Towards stronger agent for environment-aware fault diagnosis of aero-engines through long-term optimization under highly imbalance scenarios* — [Project Page & Free PDF](https://zhao62.github.io/Continual-Contrastive-Reinforcement-Learning/)
 
 **2. Lithium-Ion Battery SOH Estimation & BMS**
 * **SDTL (Journal of Power Sources, 2025):** *Deep transfer learning enabled online state-of-health estimation of lithium-ion batteries under small samples across different cathode materials, ambient temperature and charge-discharge protocols* — [Project Page & Free PDF](https://zhao62.github.io/SDTL-Battery-SOH/)
@@ -74,6 +75,8 @@ If you find DRSN helpful, please also check out our group's subsequent research 
 
 **3. Signal Data Augmentation, Imputation & Adaptive Activation Functions**
 * **CUR-Estimator (Neurocomputing, 2025):** *CUR-Estimator: Towards reliable missing data imputation for aero-engine degradation process* — [Project Page & Free PDF](https://zhao62.github.io/CUR-Estimator/)
+* **Feature-level SMOTE (Expert Systems with Applications, 2024):** *Feature-level SMOTE: Augmenting Fault Samples in Learnable Feature Space for Imbalanced Fault Diagnosis of Gas Turbines* — [Project Page & Free PDF](https://zhao62.github.io/Feature-Level-SMOTE/)
+* **Deep Attention SMOTE (Computers in Industry, 2023):** *Deep Attention SMOTE: Data augmentation with a learnable interpolation factor for imbalanced anomaly detection of gas turbines* — [Project Page & Free PDF](https://zhao62.github.io/Deep-Attention-SMOTE/)
 * **RWE (IEEE TIM, 2022):** *Data Augmentation via Randomized Wavelet Expansion and Its Application in Few-Shot Fault Diagnosis of Aviation Hydraulic Pumps* — [Project Page & Free PDF](https://zhao62.github.io/Randomized-Wavelet-Expansion/)
 * **WPD (Advanced Engineering Informatics, 2022):** *Highly Imbalanced Fault Diagnosis of Mechanical Systems Based on Wavelet Packet Distortion and Convolutional Neural Networks* — [Project Page & Free PDF](https://zhao62.github.io/Wavelet-Packet-Distortion/)
 * **EMR (Computers in Industry, 2022):** *Empirical Mode Reconstruction: Preserving Intrinsic Components in Data Augmentation for Intelligent Fault Diagnosis of Civil Aviation Hydraulic Pumps* — [Project Page & Free PDF](https://zhao62.github.io/Empirical-Mode-Reconstruction/)
@@ -1925,28 +1928,4 @@ If you find DRSN helpful for your research, please consider citing:
 
 >通过深度学习算法中的**深度残差收缩网络**对数据进行降噪处理。
 
->针对故障信号早期微弱问题，通过**深度残差收缩网络**对数据进行降噪处理，有效消除噪声信息，获得更准确的故障特征，帮助实现轧机运行状态的预警和故障识别。
-
-[677] 郭健,孙瑜,蔡云飞,等.一种果树田垄的识别方法及电子设备[P].江苏省:CN202210711029.5,2022-09-16.
-
->通过**深度残差收缩网络**进行特征值的提取，**深度残差收缩网络**的全连接输出层为分类器，进行果树、田垄分类识别。
-
-[678] 李文淮,丁鹏,陈澍,等.核反应堆故障分类方法、装置、计算机设备以及存储介质[P].广东省:CN202111653107.2,2022-04-15.
-
->通过预设故障分类模型中的**深度残差收缩网络**中进行深度学习，将能够根据状态估计矩阵中多维度的状态数据有效识别出状态故障分类结果以及状态故障分类结果对应的置信度，从而实现初步的故障分类诊断。
-
->**深度残差收缩网络**相较于普通的深度学习方法的优势主要在于：更加适合含噪声数据的特征提取。因为**深度残差收缩网络**在其结构中采用了软阈值化作为非线性层，是信号降噪的核心步骤，相当于将降噪集成进了深度神经网络中，将其作为可训练的步骤。
-
-[679] 裴凤雀,林耀杰,蒋锐锐,等.一种车间设备多模态数据融合的故障诊断方法[P].江苏省:CN202411165562.1,2024-11-22.
-
->通过引入多尺度组卷积的思想，改进了**深度残差收缩网络**DRSN，使之在故障信号类别差异较大时，实现较好的多模态信号特征提取及降噪效果。
-
-[680] 刘尧,方磊,焦点,等.一种旋转机械无监督域适应故障诊断方法及系统[P].陕西省:CN202410740301.1,2024-09-27.
-
->其中时域编码器和频域编码器采用**深度残差收缩网络**作为网络结构，时域投影头和频域投影头采用一维卷积神经网络作为网络结构。
-
->分别对源域和目标域拼接融合由**深度残差收缩网络**提取的时域、频域特征。
-
-[681] 胡肇洋.智能型解说音轨生成方法、装置、设备以及存储介质[P].北京市:CN202410577708.7,2024-07-23.
-
->所述场景关键词提取模型是采用场景关键词提取数据集对**深度残差
+>针对故障信号早期微弱问题，通过**深度残差收缩网络**对数据进行

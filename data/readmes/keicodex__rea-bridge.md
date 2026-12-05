@@ -4,11 +4,11 @@
 
 <p>
 <a href="https://github.com/keicodex/rea-bridge/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/keicodex/rea-bridge?style=flat"/></a>
-<img alt="Version: 1.0.0" src="https://img.shields.io/badge/version-1.0.0-violet"/>
+<img alt="Version: 1.0.0" src="https://img.shields.io/badge/version-1.1.0-violet"/>
 <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"/>
 <img alt="Python: stdlib only" src="https://img.shields.io/badge/python-3.x%20%C2%B7%20stdlib%20only-brightgreen"/>
 <img alt="Agent skills: 6" src="https://img.shields.io/badge/agent%20skills-6-purple"/>
-<img alt="Field datasets: 22 incidents" src="https://img.shields.io/badge/field%20datasets-22%20incidents-orange"/>
+<img alt="Field datasets: 22 incidents" src="https://img.shields.io/badge/field%20datasets-31%20incidents-orange"/>
 </p>
 
 <p>
@@ -17,7 +17,8 @@
 <a href="#tools-prove-it-dont-believe-it">Tools</a> ·
 <a href="#playground-the-agent-starter-kit">Playground</a> ·
 <a href="#datasets-field-evidence-not-folklore">Datasets</a> ·
-<a href="#faq">FAQ</a>
+<a href="#faq">FAQ</a> ·
+<a href="#roadmap">Roadmap</a>
 </p>
 
 </div>
@@ -214,8 +215,8 @@ fail the endpoint — each lie is caught by a different check.
 
 | Dataset | Contents |
 |---|---|
-| [data/dead-ends.jsonl](data/dead-ends.jsonl) | **16 proven dead ends** — one JSON object per incident: target class, what was tried, what was observed, the date, the verdict. |
-| [data/masking-cases.jsonl](data/masking-cases.jsonl) | **6 verified masking incidents** in the same shape, each with the served-model evidence that exposed it. |
+| [data/dead-ends.jsonl](data/dead-ends.jsonl) | **22 proven dead ends** — one JSON object per incident: target class, what was tried, what was observed, the date, the verdict. |
+| [data/masking-cases.jsonl](data/masking-cases.jsonl) | **9 verified masking incidents** in the same shape, each with the served-model evidence that exposed it. |
 
 One line per incident, so an agent can grep a single record instead of loading the whole
 file into context:
@@ -295,6 +296,25 @@ observed, dates, and, for masking cases, the served-model proof.
 | **App-born account** | An account that can only be created inside a mobile app, typically guarded by platform attestation, with no web signup path. |
 | **Dead end** | An approach that has been tried and observably failed for a target class, recorded in [data/dead-ends.jsonl](data/dead-ends.jsonl) so nobody pays for the lesson twice. |
 | **Evidence-first** | The rule that every claim about a target must point to captured evidence (a probe, a capture, bundle contents), never to documentation or vendor claims. |
+
+## Roadmap
+
+Near-term, in the order the field work is actually pulling:
+
+- **The datasets keep growing.** Dead ends and masking cases are added as
+  verified incidents land — from the maintainer's own bridge work and from
+  community reports that meet the evidence standard (served-model proof, no
+  credentials, no live lane details). [INTEL.md](INTEL.md) stays a living log
+  on the same rule.
+- **Skeleton variants land as patterns stabilize.** The multi-account variant
+  in 1.1.0 came out of a real pool deployment; further variants are added only
+  after a pattern has survived production use, not before.
+- **New pattern skills are gated on adoption.** The product design calls for
+  reviewing the 30-day adoption numbers before any new skill is added —
+  promotion and dataset quality come first.
+- **Open design questions stay open in the open.** Document language and
+  additional target classes are tracked in [PRD.md](PRD.md) §12 and marked
+  resolved there as they are decided.
 
 ## License & attribution
 

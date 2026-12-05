@@ -55,6 +55,9 @@ sh install.sh                                   # about 1.1 GB, once; no root ne
 lxask "find files bigger than 1GB in my home folder"
 ```
 
+Run `lxask` on its own for a compact quick-start screen; `lxask --doctor` checks
+the installed files and profile.
+
 For cybersecurity work only, add the optional security catalogue (about 310 KiB;
 everyone else needs nothing more):
 
@@ -146,6 +149,11 @@ $ lxask sec --tool hashcat
 ```
 
 The full list: [docs/secask-tools.md](docs/secask-tools.md). See [secask/README.md](secask/README.md) for how it works and how the catalogue is written.
+
+SecAsk checks the tools on your PATH before answering and gives that availability to the
+model with the retrieved tool documentation. If its command needs a missing catalogue
+tool, the answer names that requirement and the package command for your distribution.
+It never installs or runs a tool.
 
 ## How good is it
 

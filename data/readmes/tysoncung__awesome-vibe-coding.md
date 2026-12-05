@@ -91,6 +91,11 @@ The future of coding is here - AI assistants that understand context, generate c
   - Multi-repo context
   - Enterprise only since July 2025; individual users are directed to Amp
 
+- [Valo](https://getvalo.dev/) - Desktop workspace that runs Claude Code, Codex, Gemini, Cursor and GLM side by side.
+  - Windows, macOS and Linux
+  - Per-tool permissions and custom Guards
+  - Closed source with a free plan and optional Pro
+
 - [Windsurf (now Devin Desktop)](https://devin.ai/desktop) - Agentic IDE from Cognition, formerly Codeium.
   - Built on VSCode with the Cascade agent
   - Windsurf Plugin (formerly Codeium) for other editors with unlimited free autocomplete
@@ -220,6 +225,12 @@ The future of coding is here - AI assistants that understand context, generate c
   - Source-available; free plan with limited credits
   - Build $20/mo, Max $200/mo
 
+- [Mel](https://www.openmel.dev) - Agentic terminal with a lead agent that runs worker agents in parallel.
+  - Orchestrates CLI agents like Claude Code and Codex CLI
+  - Diff review and configurable approvals on every change
+  - Mac, Windows, Linux and a VS Code extension; proprietary
+  - Free with your own API key; Pro $20/mo, Max $200/mo
+
 - [codex-profiles](https://github.com/Ducksss/codex-profiles) - Manage named Codex CLI profiles with separate local `CODEX_HOME` state.
   - Run Codex CLI and one-shot commands in a selected profile
   - Supports per-profile login, status, and diagnostics
@@ -267,11 +278,17 @@ The future of coding is here - AI assistants that understand context, generate c
   - MIT licensed; install via npm as @yylo/cli
 
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) - Records a coding-agent run below the harness, then replays it offline from the recording.
-  - `orca record claude` wraps the agent unmodified; nothing is installed into the agent
-  - `orca replay last` re-runs the session against the recording — no network, no tokens, no charge
-  - `orca replay last --from 4 --model <other>` re-runs it from a chosen step on a different model, conversation prefix held fixed
+  - Run `orca record claude` to wrap the agent unmodified; nothing is installed into the agent
+  - Run `orca replay last` to re-run the session against the recording — no network, no tokens, no charge
+  - Run `orca replay last --from 4 --model <other>` to re-run it from a chosen step on a different model, conversation prefix held fixed
   - Agent-agnostic: Claude Code, Codex, the Agents SDK, the AI SDK
   - Apache-2.0, Node 20+; install via npm as orcareplay (the command is `orca`)
+
+- [DESIGN:OS](https://github.com/jangtrinh/design-os) - Design CLI and skills for Claude Code, Codex, Gemini CLI and Antigravity.
+  - Describe a UI in plain words; get web or SwiftUI output
+  - Deterministic checks for spacing, type scale and contrast before handoff
+  - Runs locally with zero telemetry
+  - Free; source-available under PolyForm Shield 1.0.0; install with `npx @easestart/design-os init`
 
 ### Browser Extensions
 
@@ -298,6 +315,12 @@ The future of coding is here - AI assistants that understand context, generate c
   - Text and image to UI designs
   - Export to Figma or code
   - Free Google Labs product
+
+- [Kite](https://kite.new) - Design canvas that AI coding agents draw into over MCP.
+  - Hosted MCP server for Claude Code, Cursor, Codex and ChatGPT
+  - Editable frames, text, components and auto layout in a shared team file
+  - Copy frames as HTML, React or Tailwind, or copy to Figma
+  - Free plan; Pro from $16/editor/month
 
 - [Butterfish](https://butterfi.sh/) - Shell copilot.
   - AI assistance in terminal
@@ -333,6 +356,10 @@ The future of coding is here - AI assistants that understand context, generate c
   - 40+ languages
   - Rename, move, and safe-delete refactors with cross-file references
   - MIT licensed
+
+- [ContextStream](https://contextstream.io) - Shared project context MCP for Cursor, Claude Code, Codex, and Grok.
+  - Hosted MCP: https://mcp.contextstream.io/mcp
+  - OSS server: https://github.com/contextstream/mcp-server
 
 - [Sillage](https://github.com/MarlBurroW/sillage) - Self-hosted, mobile-first web UI that drives the native Claude Code and Codex CLIs on your own machine.
   - Sessions that outlive the client, with full-text search across every conversation
@@ -375,6 +402,22 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - Hosted MCP server (OAuth) so Claude, Cursor and other agents can create, edit and publish sites
   - Open-source CLI (`npx kleap-cli`, MIT)
   - Free plan; paid plans from $9/mo add custom domains
+
+- [AppWizzy](https://appwizzy.com/) - AI-powered business web app builder.
+  - Generate and edit applications from prompts and templates
+  - Dedicated cloud development VMs with PHP, Python, and Node.js runtime options
+  - Git-based source editing and project-dependent GitHub export
+  - Free personal-use plan; Pro from $20/mo, with AI usage, VM hosting, and template fees charged separately
+- [Ginta](https://ginta.app/) - AI website builder for small businesses.
+  - Describe the business in chat and get a live website in a minute or two
+  - Built-in contact forms, bookings, an online shop (Stripe) and a blog
+  - Remote MCP server (OAuth) so Claude, ChatGPT and Claude Code can build, publish and edit sites
+  - Free plan; paid plans add custom domains
+- [Greta](https://greta.sh/) - AI app and website builder.
+  - Describe an app in chat to get a frontend, backend and database
+  - Hosting and one-click deploys included
+  - Optional self-growing marketing site that publishes new SEO pages on a schedule
+  - Free plan with daily credits; paid plans from $20/mo
 
 - [Devin](https://devin.ai/) - Cognition's autonomous AI software engineer.
   - Completes entire tasks with its own terminal and browser
@@ -445,6 +488,11 @@ Tools that can autonomously build apps, implement features, or complete coding t
   - Claude Code plugin and agent skill, plus a hosted MCP endpoint for any MCP client
   - Your spoken answer comes back to the agent as text
   - iPhone and Android app, 3-day free trial then a paid subscription
+- [claude-bulkhead](https://github.com/dooly6276/claude-bulkhead) - Hooks that stop coding agents from running destructive shell commands.
+  - PreToolUse hooks for Claude Code, Codex, Gemini CLI, Copilot CLI, Cursor and opencode
+  - Blocks `rm -rf` through an empty variable, `pkill` of other sessions, and `git add -A` of another session's edits
+  - Each block tells the agent the safe command to use instead
+  - MIT licensed, zero dependencies
 
 ## Browser Automation & UI Agents
 
@@ -527,8 +575,15 @@ AI agents that can interact with websites, automate UI tasks, and perform web-ba
   - Bugbot rules
   - 14-day free trial, then paid
 
+- [Ponder](https://github.com/Quinnod345/ponder) - Zero-dependency CLI and agent skill that makes a coding agent review its own work in stages and blocks completion until the review settles.
+  - Evaluates work units across 4 adversarial lenses (`skeptic`, `builder`, `dreamer`, `empath`) with an append-only ledger in `.ponder/sessions/`
+  - Requires 100% unit coverage and bounded novelty and churn before `ponder verify` exits 0
+  - Works with Claude Code, Cursor, Codex, and OpenClaw (`npx @quinnod345/ponder`, `pip install ponder-cli`)
+  - Free and open source (MIT)
+
 ## AI Debugging & Error Fixing
 
+- [Runheed](https://runheed.com/) - Error tracking with a remote MCP server: Claude Code, Cursor and Codex read production errors with stack traces, fix them and mark them resolved. Paid, 7-day trial.
 - [Pieces for Developers](https://pieces.app/) - AI coding workflow tool.
   - Save and share snippets
   - Context awareness
@@ -608,6 +663,7 @@ AI agents that can interact with websites, automate UI tasks, and perform web-ba
 - [Prompt Engineering Guide for Code](https://www.promptingguide.ai/applications/coding) - Best practices.
 - [Vibe-Coding Prompt Template](https://github.com/KhazP/vibe-coding-prompt-template) - Five-step prompt workflow: deep research, PRD, tech design, AGENTS.md, build.
 - [Code Generation Patterns](https://github.com/openai/openai-cookbook/blob/main/examples/How_to_format_inputs_to_ChatGPT_models.ipynb) - OpenAI cookbook.
+- [Sharpen](https://github.com/melthond/sharpen) - Claude Code plugin that, when turned on, rewrites each eligible prompt from the conversation, codebase and installed tools, and shows it for approval.
 
 ## Infrastructure & DevOps AI
 
@@ -639,6 +695,19 @@ AI tools for infrastructure as code, cloud management, and DevOps automation.
   - No account needed; owner token for updates, rollback and delete
   - Agent skill for Claude Code, Codex, Cursor and Gemini CLI
   - Free plan with 25 sites
+
+- [BrewPage](https://brewpage.app/) - Free hosting for HTML pages, static sites, Markdown, JSON and files that AI agents publish to over HTTP or MCP.
+  - One POST or MCP tool call returns a shareable HTTPS link; no signup or API key
+  - Remote MCP server (`https://brewpage.app/mcp`), OpenAPI spec, GitHub Action and agent skill
+  - Owner token to update or delete; links expire after up to 30 days (90 with a free account)
+- [DropTheHassle](https://dropthehassle.com) - Deploys a site or web app from an MCP client or CLI to a free HTTPS link or a .com domain, with no DNS setup.
+  - First deploy works without an account and returns a claim link
+  - Checks domain availability and attaches a domain already on the account; no tool can buy anything
+- [Sandscale](https://sandscale.dev/) - Moves coding-agent work off the laptop. Each developer gets up to 30 environments, each with up to 16 cores and 32 GB of memory.
+  - One microVM per agent run
+  - Remote MCP server (Streamable HTTP, OAuth 2.1), CLI and REST API
+  - Policy controls, approvals and an audit log
+  - Free plan; Pro $25/mo billed monthly
 
 ## Database & SQL AI Tools
 
@@ -678,6 +747,7 @@ AI assistants for database queries, schema design, and data analysis.
 
 - [Linear](https://linear.app/) - Issue tracking with AI features.
 - [Notion AI](https://www.notion.so/product/ai) - Docs with AI.
+- [Taskhold](https://taskhold.com/) - Hosted task list shared with Claude Code, Cursor and Codex over MCP; agents plan steps, report live progress and ask when stuck. Paid, 7-day trial.
 
 ### Git & Version Control
 
@@ -746,6 +816,7 @@ AI assistants for database queries, schema design, and data analysis.
 - [PrivateGPT](https://github.com/zylon-ai/private-gpt) - Local document analysis.
 - [GPT4All](https://gpt4all.io/) - Local LLM runner.
 - [MCP Inspector](https://github.com/modelcontextprotocol/inspector) - Reference tool for testing and debugging MCP servers.
+- [MuseCodeIcon](https://github.com/yourbossdonpely/musecodeicon) - Free, MIT-licensed desktop GUI (Windows, macOS, Linux) for Meta's Muse Code CLI: coding threads, approvals, diffs and plan meters. Unofficial, not affiliated with Meta.
 
 ## Benchmarks & Evaluation
 
@@ -906,6 +977,7 @@ Real-world examples of AI-assisted development impact.
 - [Cursor Customer Stories](https://cursor.com/customers) - Attributed case studies from Coinbase, Brex, Nokia, and Vercel.
 - [CodeRabbit Customer Stories](https://coderabbit.ai/customers) - Automated code review results.
 - [Shipped & Paid](https://shippedandpaid.com) - Revenue cases from apps built with AI coding tools, each figure labelled Verified, Screenshot or Self-reported with its source.
+- [VibeShelf](https://vibeshelf.pages.dev/) - Directory of real apps built with AI coding tools, browsable by tool (Cursor, Lovable, Claude Code, Bolt, v0).
 
 ## Model Providers & APIs
 
@@ -1048,6 +1120,18 @@ Direct access to LLMs for building custom coding tools.
   - Integrity pinning and quarantine for installed skills
   - JSON/SARIF output and exit codes for CI gating
   - Static analysis only, so a clean scan is not a guarantee; Apache-2.0, free
+- [VibePreflight](https://vibepreflight.com/gh) - Free live-site check for vibe-coded apps: leaked keys in JS, exposed `.env`/`.git`, and Supabase tables readable while logged out, plus a Cursor/Claude Code guardrail pack.
+  - Free outside check (no signup)
+  - Copy-paste fix prompts per finding
+  - Optional paid repo report and Pro Pack hooks
+- [VibeLocked LeakCheck](https://vibelocked.com/leakcheck/) - Free read only scanner for apps built with AI coding tools.
+  - Live URL check for leaked keys, open Supabase tables, and exposed `.env`, `.git`, and source maps
+  - Free GitHub Action that fails the build on leaked keys
+  - One preview scan needs no account
+- [OmniForge VibeShield & Checklist](https://github.com/zColdWater/vibe-security-checklist) - Pre-launch security guardrails, MCP server, and passive 116-check live scanner for AI-built web apps.
+  - MIT `.cursor/rules/security.mdc` guardrails, 8 hardened deployment/RLS templates, and a zero-dependency local bundle secret scanner
+  - Free passive live scanner (`https://vibe-checker.appwrite.network`) and zero-install `curl --fail-below` CI verification gate
+  - Read-only MCP server (`zColdWater/mcp-launch-audit`) exposing security, email DNS, and AI search checks to Claude Code and Cursor
 
 ### Privacy-First Alternatives
 
@@ -1090,6 +1174,7 @@ Direct access to LLMs for building custom coding tools.
 - [AI Coding Tools Blog](https://www.cursor.com/blog) - Cursor blog.
 - [GitHub Blog AI](https://github.blog/category/ai-and-ml/) - GitHub AI news.
 - [Sourcegraph Blog](https://about.sourcegraph.com/blog) - Developer tools insights.
+- [Little Cups of Claude](https://littlecupsofclaude.com) - Short tips for Claude Code, the Claude API, the Agent SDK and MCP, one every weekday.
 
 ### YouTube Channels
 

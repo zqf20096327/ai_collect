@@ -1,33 +1,41 @@
-<p align="center">
-  <a href="https://aethersystems.net/"><img src="docs/assets/aether-website-mark.svg" width="46" height="46" alt="Aether AI"></a><br>
-  <strong>AETHER AI · PREDATOR</strong>
-</p>
+<h1 align="center"><a href="https://aethersystems.net/"><img src="docs/assets/predator-gen4-banner.png" width="960" alt="Predator Gen4 by Aether AI"></a></h1>
 
+Predator is Aether AI LLC’s cybersecurity platform for authorized testing, incident response, and offline repair delivery. This repository publishes the architecture, recorded demonstrations, and verification tools.
 
-<h1><img src="docs/assets/predator-gen4-header.svg" width="840" alt="Predator Gen4 by Aether AI"></h1>
-
-Predator is Aether AI’s cybersecurity platform for authorized security testing, incident response, and offline repair delivery. This public repository contains the architecture, recordings, and experiment results. Aether maintains the operator software privately.
+Aether AI LLC maintains the companion open-source projects featured here, including Nano, AntiFlock, Agent Browser, Aether Agent, and Unlimited Context. The company maintains Predator’s operator software privately.
 
 <a id="what-has-been-validated"></a><a id="platform-capabilities"></a><a id="start-here"></a>
 
-[Subsystem map](#predator-subsystem-map) · [R4D](#r4d--authorized-offensive-security) · [Nano](#nano-language-and-its-search-mechanics) · [Model 1](#model-1-and-self-improvement-research) · [BLU4](#defensive-swarm-and-watchdog) · [ATL4S](#atlas-delivery)
-
-[Engineering](#engineering-and-operator-tools) · [Research and results](#research-and-results) · [Evidence and glossary](#evidence-and-glossary) · [Access](#access-and-participation)
+<p align="center">
+  <a href="#predator-subsystem-map">Subsystem map</a> · <a href="#security-workflows">Security workflows</a> · <a href="#engineering-and-operator-tools">Operator tools</a> · <a href="#research-and-results">Research and results</a> · <a href="#evidence-and-glossary">Evidence and glossary</a> · <a href="#access-and-participation">Access</a>
+</p>
 
 ## Predator subsystem map
 
-R4D is the red-team subsystem. Nano runs rules and records decisions. Model 1 is Aether’s training project. BLU4 handles defense and incident response, and ATL4S delivers approved repairs offline. In the map, solid lines show documented handoffs. Dashed lines mark proposed or optional paths.
+| Subsystem | Role in Predator | Where to go |
+| :--- | :--- | :--- |
+| [**R4D**](#r4d--authorized-offensive-security) | Tests systems within an authorized scope and records findings. | [Attack-chain library](#attack-chain-coverage) · [CVE catalog](#cve-research-catalog) · [Gen3 case files](#gen3-private-security) |
+| [**Nano**](#nano-language-and-its-search-mechanics) | Evaluates watchdog rules and produces a record that can be replayed. | [Nano repository](https://github.com/AetherAi4/Nano) · [Search and replay engines](#three-engines) |
+| [**Model 1**](#model-1-and-self-improvement-research) | Tests whether training and replay improve decisions on held-out cases. | [Experiment records](#model-1-experiments) |
+| [**BLU4**](#defensive-swarm-and-watchdog) | Uses signed observations and owner policy to govern holds and recovery. | [AntiFlock route observations](#antiflock) · [BLU4 contract](docs/research/blu4-contract-v1.md) · [AntiFlock repository](https://github.com/AetherAi4/AntiFlock) |
+| [**ATL4S**](#atlas-delivery) | Delivers approved repairs offline and records apply and rollback. | [Offline qualification](docs/research/atlas-delivery-qualification.md) · [Receipt verifier](docs/research/atlas-receipt-verification.md) |
+| [**Agent Browser & HTTP**](#agent-browser-and-http) | Give operators a live browser view or a direct service response. | [Agent Browser repository](https://github.com/AetherAi4/agent-browser) · [HTTPS health-check walkthrough](docs/research/blu4-route-hold-demo.md) |
 
-[![Predator subsystem map linking the CLI and MCP, research libraries, Crucible, System 1 and System 2, Nano, ATLAS, IBM hardware, BLU3, verification, replay, training, and Ship](docs/assets/predator-subsystem-map.svg)](docs/assets/predator-subsystem-map.svg)
+The map follows operator tools, mission control, compute, defense, and verification. Solid lines show documented handoffs. Dashed lines mark proposed or optional paths.
+
+<p align="center">
+  <a href="docs/assets/predator-subsystem-map.svg"><img src="docs/assets/predator-subsystem-map.gif" width="960" alt="Predator subsystem map highlights operator tools, mission control, Nano and Atlas research, BLU4 defense, and verification and reuse in sequence."></a><br>
+  <sub><a href="docs/assets/predator-subsystem-map.svg">Open the full-size static map</a></sub>
+</p>
 
 <details>
 <summary><strong>Read the subsystem map as text</strong></summary>
 
-- **Operator interfaces.** The Predator CLI and RC provide a console and remote control. The local MCP bridge and Aether Cloud MCP expose separately scoped capabilities. The tool registry covers HTTP, Agent Browser and source tools. P-BOX runs disposable VMs for scoped work and HTB training with reviewed control, viewing and cleanup.
+- **Operator interfaces.** The Predator CLI and RC provide a console and remote control. The local MCP bridge and Aether Cloud MCP expose separately scoped capabilities. The tool registry includes [Agent Browser and HTTP](#agent-browser-and-http) alongside source and native checks. P-BOX runs disposable VMs for scoped work and HTB training with reviewed control, viewing and cleanup.
 - **Research and decisions.** Drive tracks scope, revisions, hosts, budget and mission receipts. The MITRE ATT&CK chain bank, CVE catalog and source-grounded energy profiles inform Crucible. System 2, CodePro and CFC coordinate scoped AgentPool workers through shared IR and UCL memory. JEV can advise between Crucible stages. The opt-in System 1 gate applies a separate allow, ask or deny decision to tool calls using policy rules, operator review, or a configured JEV adapter.
 - **Nano and quantum research.** Nano parses words and syntax into checked IR, executes deterministic rules and includes an adaptive energy tokenizer. The classical brute-force engine tests bounded candidates. ATLAS houses AQRC, the third engine in the research architecture. Its reconstruction and replay work is distinct from QUBO circuit compilation, where AQRC and joint5 feed Qiskit. Qiskit can use Aer or FakeFez for simulation and IBM Runtime for authorized physical QPU jobs. Quantum Comm Ops demonstrated sealed briefing delivery on IBM hardware. Its mission bus was tested in shadow mode. The optional Quantum Oracle is a bounded candidate source.
-- **BLU3 defense.** Scrambler rotates approved routes. AntiFlock signs route observations, independent probes check the service, and the Nano watchdog can hold an operation. In the local demonstration, ATLAS QOTC ordered checks on CPU and AgentPool collected evidence. Receiver policy controls CircuitPool replay, review and owner alerts.
-- **Verification, reuse, learning and Ship.** Native reproduction, ASan and regression checks can run under qualified Predator CI profiles or self-hosted runners. Verified receipts feed the ATLAS evidence bank and Observatory. CircuitPool revalidates preconditions before local replay. Its opt-in ModelPool provides bounded model routing for CircuitPool callers. GenPool is opt-in and plan-only. Aether's Model 1 training experiments have separate evaluation and promotion gates. Predator Ship hands a bound PR draft to Aether Agent Ship for reviewed publication.
+- **BLU4 defense.** BLU4 sensors sign what they observe on web servers, workstations, and MCP servers and agents. Two independent sensors must agree before a hold, an owner-signed capability bounds any action, and every step is a record the public verifier checks offline. [AntiFlock](#antiflock) signs route observations. Scrambler moves traffic to a hardened safe-mode backend when the capability allows it, and back on recovery. A read-only adapter hands the console one snapshot of what the receiver knows. The [suite demonstration](#blu4-suite-demonstration) shows the whole path in one recorded run.
+- **Verification, reuse, learning and Ship.** Native reproduction, ASan and regression checks can run under qualified Predator CI profiles or self-hosted runners. Verified receipts feed the ATLAS evidence bank and Observatory. CircuitPool revalidates preconditions before local replay. Its opt-in ModelPool provides bounded model routing for CircuitPool callers. GenPool is opt-in and plan-only. Aether's Model 1 training experiments have separate evaluation and promotion gates. [Aether Agent](https://github.com/AetherAi4/aether-agent) is an open-source coding agent maintained by Aether AI LLC. Predator Ship hands it a bound pull request draft. The operator reviews and approves publication through Aether Agent Ship.
 
 </details>
 
@@ -51,15 +59,21 @@ flowchart TD
 Two more ways to check the evidence here, both offline:
 
 - **Hybrid receipts.** New ATL4S client receipts carry two signatures, Ed25519 and ML-DSA-65, and both have to verify. The [v2 byte contract](docs/research/atlas-receipt-v2.md) defines the format and the strict verifier, which needs Node.js 24. So far this is proven on fixtures with disposable keys; no client has issued a v2 receipt yet.
-- **One command for the whole repository.** `node tools/verify-core/predator-verify.mjs repo . --legacy-ed25519` checks every receipt under `docs/research/`. You can also [install the verifier on its own](packages/README.md), with `pipx` or as a single Node file, without cloning anything. The same verifier exists in Python with no dependencies, and the two give identical output on a shared set of 55 test cases. A PASS means the signatures and chain links hold under the listed keys. It says nothing about severity or about any research claim. [Verifier rules](tools/verify-core/SPEC.md) · [packaging status](tools/verify-release/README.md)
+- **One command for the whole repository.** `node tools/verify-core/predator-verify.mjs repo . --legacy-ed25519` checks every receipt under `docs/research/`. You can also [install the verifier on its own](packages/README.md), with `pipx` or as a single Node file, without cloning anything. The same verifier exists in Python with no dependencies, and the two give identical output on a shared set of 56 test cases. A PASS means the signatures and chain links hold under the listed keys. It says nothing about severity or about any research claim. [Verifier rules](tools/verify-core/SPEC.md) · [packaging status](tools/verify-release/README.md)
 
 ## Security workflows
+
+[R4D](#r4d--authorized-offensive-security) · [Nano](#nano-language-and-its-search-mechanics) · [Model 1](#model-1-and-self-improvement-research) · [BLU4](#defensive-swarm-and-watchdog) · [ATL4S](#atlas-delivery)
 
 <a id="live-predator-red-team"></a><a id="r4d--authorized-offensive-security"></a><a id="r4d--authorized-security-testing-in-p-box-and-htb"></a>
 
 ### R4D · Authorized offensive security
 
-R4D is Predator’s Gen4 subsystem for authorized security testing. The Gen3 case files document the test environment, the observed results, and the disclosure status of each case.
+<p align="center"><img src="docs/assets/r4d-banner.png" width="960" alt=""></p>
+
+R4D is Predator’s red team for authorized security testing. The Gen3 case files document where each test ran, what it confirmed, and what was disclosed.
+
+[P-BOX and HTB training](#p-box-htb-training) · [Attack-chain library](#attack-chain-coverage) · [CVE catalog](#cve-research-catalog) · [Gen3 case files](#gen3-private-security)
 
 <a id="p-box-htb-training"></a>
 
@@ -143,8 +157,8 @@ The [earlier Pwnbox console preview](docs/media/predator-pwnbox-ttl-preview.gif)
 **Think of a lockpick. Hold tension, test one pin at a time, keep every pin that sets.** Crucible starts from a pinned source revision, a defined question and fixed acceptance checks; nothing already verified can slip while the next candidate is tested.
 
 <p align="center">
-  <img src="docs/assets/crucible-lockpick.svg" width="960" alt="Illustrative Crucible lockpick diagram. A checkpoint holds verified evidence while candidate chains fan out. Modeled energy ranks tests; a native software receipt is required before a candidate can become a HIT. If configured, JEV gives advisory triage. Supported evidence and open obligations feed the next checkpoint, while the repair is validated separately. The four pins are schematic, not four executed workers."><br>
-  <sub>One depth step of the loop, drawn as a lockpick.</sub>
+  <img src="docs/assets/crucible-lockpick.gif" width="960" alt="Illustrative Crucible lockpick diagram. A checkpoint holds verified evidence while candidate chains fan out. Modeled energy ranks tests; a native software receipt is required before a candidate can become a HIT. If configured, JEV gives advisory triage. Supported evidence and open obligations feed the next checkpoint, while the repair is validated separately. The four pins are schematic, not four executed workers."><br>
+  <sub>One depth step of the loop, drawn as a lockpick. <a href="docs/assets/crucible-lockpick.svg">View the static diagram</a>.</sub>
 </p>
 
 The four pins show a **research design**, not four measured workers or native checks in every run. The [execution and evidence guide](docs/research/crucible-evidence-contract.md) separates the CFC selector, an admitted exploit ratchet and manual research, and defines the minimum candidate record and the native effect a zero-click claim needs. A model score, a worker proposal and a native result are different records.
@@ -334,13 +348,23 @@ The CVE library connects chain references to vulnerability records by CVE ID. Th
 
 **Drive** uses the approved mission's pinned evidence for investigation and validation. Coverage and freshness depend on completed imports and pinned snapshots.
 
+---
+
 <a id="nano-language-and-its-search-mechanics"></a>
 
 <a id="nano--language-runtime-and-verification"></a>
 
-### Nano · Rules, search, and replay
+<a id="nano--rules-search-and-replay"></a>
 
-Nano runs the same rule the same way on the same inputs and records each decision. In Predator, the BLU4 watchdog uses Nano to propose a hold. The receiving host decides whether to act. The public repository contains the language, compiler, runtime, and receipt format. [Nano repository](https://github.com/AetherAi4/Nano)
+### [Nano · Rules, search, and replay](https://github.com/AetherAi4/Nano)
+
+<p align="center">
+  <a href="https://github.com/AetherAi4/Nano"><img src="docs/assets/nano-readme-badge.png" height="144" alt="Open the Nano repository"></a>
+</p>
+
+Nano is an open-source language and runtime maintained by Aether AI LLC. Predator uses it to evaluate watchdog rules against observations supplied by the host and record each proposed decision for replay. In an [earlier route-hold pilot](docs/research/blu3-watchdog-validation.md), Nano proposed a hold when the observed route differed from the approved path, and the receiver applied local policy. The research engines below study how to rank, verify, and reuse candidates.
+
+[Language reference](https://github.com/AetherAi4/Nano/blob/main/docs/language.md) · [Run receipts](https://github.com/AetherAi4/Nano/blob/main/docs/receipts.md) · [Search and replay engines](#three-engines)
 
 ```mermaid
 flowchart LR
@@ -358,39 +382,43 @@ flowchart LR
 
 #### 1. Adaptive energy tokenizer
 
-When a test stalls, the tokenizer describes a few possible choices and scores them. Feedback from each trial changes the next choice. The Nano compiler also has a lexer, which reads program syntax.
+The experimental tokenizer turns a saved checkpoint into a short list of candidates. It ranks them by estimated cost and adjusts the order after each trial.
 
 <p align="center">
-  <a href="docs/assets/engine-nano-tokenizer.svg"><img src="docs/assets/engine-nano-tokenizer.svg" width="960" alt="Nano encodes a saved halt as bounded tool-call choices, assigns hand-written energy estimates without seeing the answer, and updates the next choice from blind feedback. A verifier-confirmed hit stops the search. The scripted reader improved search efficiency; Model 1's PL1 test showed no lift over random hints."></a>
+  <a href="docs/assets/engine-nano-tokenizer.svg"><img src="docs/assets/engine-nano-tokenizer.gif" width="960" alt="The Nano tokenizer ranks bounded candidates from a saved halt, updates the order from blind trial feedback, and stops at a verified hit. Open the static diagram."></a>
 </p>
 
-On 260 synthetic cases, a scripted reader needed about two tries with the tokenizer, versus 23 with random search and about two with all calls supplied. A miss counted as 32 tries. With Model 1 reading the hints, the tokenizer scored 15 verified cases, within the random range of 11–19. The score was hand-written for this test. [Search-order evidence](#search-order)
+Across 260 synthetic cases, the scripted reader took about 2 tries with the hand-written score, compared with 23 for random search and about 2 when given all calls. Misses counted as 32 tries. With Model 1 reading the hints, 15 verified cases fell within the random range of 11–19. [Search-order evidence](#search-order)
 
 #### 2. Classical brute-force engine
 
-This engine tests the choices on a CPU. In the tokenizer experiment it stopped at an independently verified result or after 32 tries. On a separate finite selection task, it checked all 65,536 combinations in each block of 16 and cross-checked the winner.
+The CPU engine tests candidates until the independent verifier confirms a hit or the search reaches its limit. The tokenizer experiment capped each run at 32 attempts.
 
 <p align="center">
-  <a href="docs/assets/engine-classical-search.svg"><img src="docs/assets/engine-classical-search.svg" width="960" alt="The classical engine replays one candidate's tool calls, receives blind feedback, and tries another candidate while the 32-try budget remains. A scripted reader makes a candidate claim; only independent verification ends with a hit. Exhaustion stops without a hit. No model runs inside the engine, and the optional quantum sampler is not wired into this loop."></a>
+  <a href="docs/assets/engine-classical-search.svg"><img src="docs/assets/engine-classical-search.gif" width="960" alt="Classical search tests a candidate, uses blind feedback to continue within budget, and stops on independent verification or when it runs out of attempts. Open the static diagram."></a>
 </p>
 
-The optional quantum sampler played no part in these runs. A separate Gen2 experiment favored a 90/10 exploration split. A historical Gen3 replay favored the same split on one mission. [Search-order results](#search-order)
+A separate CPU experiment checked all 65,536 combinations in each block of 16 and cross-checked the winner. The Gen2 experiment and a historical Gen3 mission replay each favored a 90/10 exploration split. [Search-order results](#search-order)
 
 #### 3. Reconstruction and replay
 
-Replay runs a previously recorded step. Predator has demonstrated two forms on synthetic tests: a hand-written procedure and a recorded teacher path replayed into the same case. AQRC, the reconstruction compiler in ATLAS, is a separate experiment in making reusable parts from a trained network.
+Atlas’s AQRC research asks whether internal steps from a trained network can be rebuilt as standalone parts. A step must recur after retraining, serve the same function, and affect the output when interrupted.
 
 <p align="center">
-  <a href="docs/assets/engine-aqrc-reconstruction.svg"><img src="docs/assets/engine-aqrc-reconstruction.svg" width="960" alt="AQRC checks that a toy-network step repeats across retraining, keeps its function, and affects the output when broken. Passing steps are reconstructed through bypass, linear, low-rank, or simulated 3-qubit routes, compared with a same-size classical baseline, and retained only if behavior matches. These are toy-network simulator results; AQRC has not compiled Model 1 or run on quantum hardware."></a>
+  <a href="docs/assets/engine-aqrc-reconstruction.svg"><img src="docs/assets/engine-aqrc-reconstruction.gif" width="960" alt="AQRC checks internal steps from toy networks, compares reconstruction options with a matched classical baseline, and retains a part when it matches the original behavior. Open the static diagram."></a>
 </p>
 
-AQRC checked whether a step recurred after retraining, kept its function, and affected the output. On toy networks, it compared direct, linear, low-rank, and simulated three-qubit replacements against classical baselines. Its results cover simulation only. Compiling Model 1’s own steps remains a research goal. [Separate IBM Fez compiler pilot](#joint5-compiler-the-ibm-fez-hardware-result)
+On toy networks, AQRC compared direct, linear, low-rank, and simulated three-qubit replacements with matched classical baselines. The results cover simulation. Reconstructing Model 1’s steps remains a research goal. [IBM Fez compiler pilot](#joint5-compiler-the-ibm-fez-hardware-result)
+
+**Recorded replay.** Predator also tested a hand-written procedure and a recorded teacher path on synthetic cases.
 
 <p align="center">
   <a href="docs/research/quantum-comm-ops.md#self-improvement-loop"><img src="docs/assets/model1-replay.svg" width="960" alt="Design figure with first measurements: replay at about zero model inference. First time: Model 1 reasons, search and tools find the way, the verifier proves it, AQRC compiles a replayable step, Atlas stores it. Next time: a new pin arrives, it matches a stored step, the step is replayed, the result comes back, with model inference near zero. Measured on fixtures: a hand-written replay skill answered 8,400 of 8,400 pins on its home ground with no model but asserted false things on 5 of 11 unfamiliar code shapes; templates compiled from 400 verified traces of the hand-written walker answered 0 percent of unseen pins; replaying a proven path paid only when it handed over the decision, 27 of 32 findings against 13 to 14."></a>
 </p>
 
 A hand-written procedure passed 8,400 checks on familiar inputs and made false assertions on five of 11 unfamiliar shapes. Templates from 400 traces solved 0% of unseen cases. The figure shows the longer-term design for storing verified steps. [Measured teacher-path replay](#replay-path)
+
+---
 
 <a id="gen3-adaptive-training"></a>
 <a id="self-improvement-loop"></a>
@@ -401,53 +429,168 @@ A hand-written procedure passed 8,400 checks on familiar inputs and made false a
 
 ### Model 1 · Training and replay
 
-Aether trains adapters for a nine-billion-parameter model on synthetic cases with known answers. On 400 held-out cases, accuracy rose from 49% to 91%. On a harder cross-function task, the model verified 18 of 46 planted findings. These runs measure individual skills. Sustained improvement across generations is still an open question.
+Aether trains adapters for a nine-billion-parameter model on synthetic cases. Accuracy rose from 49% to 91% on 400 held-out cases. A harder cross-function task returned 18 verified findings out of 46. The figure shows how search, verification, replay, and training would connect across generations. Sustained improvement remains an open question.
 
 <p align="center">
-  <a href="docs/research/quantum-comm-ops.md#self-improvement-loop"><img src="docs/assets/model1-rsi-loop.svg" width="960" alt="Design figure with what each step has measured: the self-improvement loop. Model 1 works the pin; when it is stuck the exact point is saved. If evidence is missing, door 1, search: an adaptive energy tokenizer (Nano) makes a small search and a classical engine tries candidates, with a quantum oracle optional. If the evidence is on screen, door 2, absorb: train the decision (run D1). Both lead to an independent verifier, then the Atlas bank, then replay at about zero model inference and training into the next Model 1. Status: Model 1, halts, the search door and the verifier measured; the absorb door preregistered; the bank design; replay partly measured; fewer rescues next generation not measured."></a>
+  <a href="docs/assets/model1-rsi-loop.svg"><img src="docs/assets/model1-rsi-loop.gif" width="960" alt="The Model 1 research loop branches at a saved halt into search or training, then sends results through independent verification and the Atlas bank for replay or future training. The diagram labels the evidence for each step. Open the static diagram."></a>
 </p>
 
 In a 60-case replay test, an independent verifier confirmed 13–14 of 32 findings when the model started from partial teacher paths and 27 from the full path. False alarms stayed high at every depth. The next registered experiment, D1, tests whether training helps the model decide correctly when the evidence is already visible. [Model 1 experiments, figures, and limitations](#model-1-experiments)
 
+---
+
 <a id="defensive-swarm-and-watchdog"></a>
 <a id="blu4--autonomous-defense-and-incident-response"></a>
+<a id="blu4--defense-and-incident-response"></a>
 
-### BLU4 · Autonomous defense and incident response
+### BLU4 · Defense and incident response
 
-BLU4 checks whether a protected operation can continue and records the incident when it pauses. In the recorded BLU3 pilot, AntiFlock signed the network route it observed, an HTTPS probe checked the application, and the Nano watchdog requested a hold when the route differed from the approved one. The receiver enforced local policy. [AntiFlock repository](https://github.com/AetherAi4/AntiFlock) · [Nano repository](https://github.com/AetherAi4/Nano)
+<p align="center"><img src="docs/assets/blu4-banner.png" width="960" alt=""></p>
 
-BLU4's observations, holds, owner capabilities, actions and recoveries now share one signed format, and the owner capability carries both an Ed25519 and an ML-DSA-65 signature. One recorded chain, from two sensor observations through a hold, a switch to safe mode and a recovery, verifies offline in both verifier shells. That run used fresh test keys and the receiver's own components on one machine; no production traffic was involved. [BLU4 contract v1](docs/research/blu4-contract-v1.md) · [End-to-end chain](docs/research/blu4-contract-v1-e2e/README.md)
+BLU4 checks signed sensor observations against owner-approved policy before it holds an operation, switches a service to safe mode, or allows recovery. Reviewers can verify the chain offline using the public [record formats, fixtures, and verifier](docs/research/blu4-contract-v1-e2e/README.md).
 
-#### Route hold walkthrough
+[Suite demonstration](#blu4-suite-demonstration) · [Decision rules](#how-blu4-makes-a-decision) · [The console](#blu4-console) · [Verify a BLU4 record](#checking-a-blu4-record-yourself)
 
-In a local Windows run with signed synthetic route evidence, the BLU3 receiver held a protected operation while the application’s HTTPS health check returned `204`. The hold survived a restart with route evidence missing. Fresh route and health evidence cleared it.
+<a id="antiflock"></a>
 
-Replaying the same signed event after restart kept one owner alert. Withdrawing the owner grant before delivery sent the case to review with no new alert. [Six-case walkthrough and public component tests](docs/research/blu4-route-hold-demo.md)
+#### [AntiFlock · Signed route observations](https://github.com/AetherAi4/AntiFlock)
 
-#### Live Scrambler rotation in P-BOX
+<p align="center">
+  <a href="https://github.com/AetherAi4/AntiFlock"><img src="docs/assets/antiflock-readme-badge.png" height="144" alt="Open the AntiFlock repository"></a>
+</p>
 
-In an Aether-owned P-BOX guest, Scrambler switched three times between two NGINX backends. Each switch began with a signed request.
+AntiFlock is an open-source project maintained by Aether AI LLC for verifying network routes on systems you control. Predator uses its signed observations to check whether traffic is taking the owner-approved path, even when the application still responds. In BLU4 the route is one of the independent planes a hold needs, alongside edge and host, and recovery needs fresh route evidence that matches the approved path. AntiFlock's L0 agent is the route producer. In the [suite demonstration](#blu4-suite-demonstration) an in-process stand-in plays that role.
 
-![Live BLU3 pilot showing a Scrambler cutover, a watchdog hold that survives restart, verified recovery, and Atlas reporting missing evidence](docs/media/predator-blu3-live-scrambler.gif)
+[AntiFlock demo](https://github.com/AetherAi4/AntiFlock#run-the-demo) · [Predator route-hold walkthrough](docs/research/blu4-route-hold-demo.md)
 
-| Step | Observed result |
+#### How BLU4 makes a decision
+
+1. **Sensors report what they see.** Each sensor has its own key and signs every observation: firing, healthy or quiet.
+2. **Two independent sensors have to agree.** One sensor on its own never causes a hold. Each sensor gets one vote, and that vote is its newest report, so a sensor that has since reported healthy no longer counts as firing.
+3. **Silence is never treated as safe.** A sensor that stops reporting shows as blind on the coverage map. It does not show as quiet.
+4. **The owner decides what BLU4 may do.** An action needs a capability signed by the owner with two signatures, Ed25519 and ML-DSA-65, and both must verify. Without one, BLU4 records what it would have done and changes nothing.
+5. **Actions can be undone.** The response is a switch to safe mode: a hardened backend keeps answering while the problem is looked at. Recovery needs fresh evidence that the problem has cleared, and the recovery is signed too.
+6. **Rules earn the right to act.** A rule starts in observe, moves to would-hold, and reaches hold only on recorded evidence and the owner's signature. One false hold sends it back down automatically.
+
+[BLU4 contract v1](docs/research/blu4-contract-v1.md) · [Promotion ladder](docs/research/blu4-promotion-ladder-v1.md) · [End-to-end chain](docs/research/blu4-contract-v1-e2e/README.md)
+
+#### What BLU4 can watch
+
+One sensor kit covers every kind of system below. A sensor enrols a key, signs its observations and reports its own health, so adding a new kind of system does not need a new receiver.
+
+| System | What the sensors notice | Safe mode | Status |
+| :--- | :--- | :--- | :--- |
+| **Web and hosted servers** | Reverse-proxy errors at the edge, new processes and listening ports on the host, a network route that differs from the approved one, and any state-changing endpoint that answers without a credential. | Traffic moves to a hardened backend and moves back on recovery. | **built, not yet run** on an enrolled host. Rehearsed with a real NGINX: every request was served through the switch after one retry. |
+| **MCP servers and AI agents** | Each tool call is recorded from both sides, the agent's client and the tool server. BLU4 notices a call outside the agent's grant, a tool list that changed since enrolment, and a burst of writes. Arguments appear only as keyed digests, never as content. | Read tools keep working. Each write waits for a person to approve that exact call. | **measured on fixtures**: 36 of 36 calls seen on both sides on a test agent and server. Not yet run with a production agent. |
+| **Laptops and workstations** | New listening ports, new startup items and new outbound destinations. The sensor reads socket tables and folder entry names. It opens no file contents and makes no network connection. | Advisory only. It writes a plain note and changes nothing on the machine. | **measured** on one Linux machine: six observations, verified in both shells. Not yet run on macOS or Windows. |
+| **Clusters and service meshes** | Planned: workload changes and connections between services that were never seen before. Two sensors on the same node will count as one, because they share the same failure. | Planned: per workload, never cluster-wide. | **design**. Not built. |
+
+Sensors send their observations to the receiver over mutual TLS. The receiver accepts only the next record in each sensor's chain and records a gap as blind. In a loopback test it caught 100 of 100 injected gaps, replays and reorders. It has not yet run between two machines.
+
+[Sensor kit and coverage map](docs/research/blu4-sensor-kit-v1.md)
+
+#### What an operator sees
+
+- **A coverage map.** For each protected system: which sensors are live, when each last reported, and where BLU4 is blind. It is built only from signed observations.
+- **Why a decision was made.** `predator-verify blu4-why` explains a hold or would-hold after verifying it: which sensor said what and when, what was not cited, which sensor later reported healthy, and what the receiver did.
+- **Agree or disagree, signed.** An operator answers a decision with one command. The answer is a signed record under its own operator key, so judging a decision stays separate from authorising one. These answers are the evidence a rule needs to move up the ladder.
+- **Recordings that replay.** The observations a run delivered can be recorded and replayed offline with the network blocked, so a proposed rule is tested against real history before it sees live traffic.
+
+[Why view and operator answers](docs/research/blu4-why-v1.md) · [Replay recording format](docs/research/blu4-replay-recording-v1.md)
+
+<a id="blu4-console"></a>
+
+#### The BLU4 console
+
+<p align="center">
+  <a href="docs/media/blu4-console/overview.jpg"><img src="docs/media/blu4-console/walkthrough.gif" width="960" alt="A recorded session in the BLU4 console on test data. The operator starts on Overview, which shows one route mismatch on web-01; opens the route check and sees the approved and observed routes side by side; opens the linked preview; expands Why this decision; runs Verify here and gets Verdict PASS on three records; visits Systems, then web-01 and its Sensors and Decisions tabs; returns to Overview and reads again after the local adapter has stopped answering, and the page changes to Current status unknown with the time of the last successful read."></a><br>
+  <sub>A recorded session, about 35 seconds, on signed test data rather than a live receiver. The white ring is the pointer. Click for a still of Overview.</sub>
+</p>
+
+The console is one page that answers two questions: did BLU4 change anything on my systems, and what needs my attention? It is an internal pilot for one operator and one local receiver, and it only reads. No button in it can change a receiver, a record or traffic.
+
+- **Overview.** A route mismatch or a sensor that has gone silent shows as a row with one action. Rules that matched in preview without switching anything are counted and kept in Activity, so they are not homework.
+- **Coverage, in words.** Each system shows its edge, host, route and app sensors as Reporting, Silent since a time, or Not covered. A silent sensor is never shown as quiet.
+- **Decisions that lead with the effect.** The first sentence says what happened to traffic. A hold with no evidence of what is serving now reads "Current backend unconfirmed" until a record says otherwise.
+- **Verify here.** The same verifier that ships in this repository runs inside the page on the records behind a decision. A record that fails is marked Unverified.
+- **Honest unknowns.** If the receiver cannot be read, the page says "Current status unknown" and gives the time of the last successful read. It does not fall back to looking quiet.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/media/blu4-console/route-check.jpg"><img src="docs/media/blu4-console/route-check.jpg" width="100%" alt="Route check on web-01: the approved route and the observed route side by side, with the hop that differs marked, the linked preview, and what would close the item."></a><br><sub>One click from Overview: the approved route beside the observed one.</sub></td>
+    <td width="50%" valign="top"><a href="docs/media/blu4-console/decision-verified.jpg"><img src="docs/media/blu4-console/decision-verified.jpg" width="100%" alt="A preview decision: the effect sentence, the reports it cited and the one it did not, what was reported afterwards, and the in-page verifier's PASS lines for three records."></a><br><sub>A decision, the reports behind it, and the verifier's own lines.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/media/blu4-console/system.jpg"><img src="docs/media/blu4-console/system.jpg" width="100%" alt="The web-01 system page: edge and host sensors reporting, the route sensor silent since 13:21, the app plane not covered, and one open item for lost visibility."></a><br><sub>One system: three sensors, one of them silent, one plane not covered.</sub></td>
+    <td width="50%" valign="top"><a href="docs/media/blu4-console/hold.jpg"><img src="docs/media/blu4-console/hold.jpg" width="100%" alt="A hold on web-01: switch to safe mode recorded at 14:07, current backend unconfirmed, no recovery record yet."></a><br><sub>A hold: the switch is recorded, the serving backend is not yet confirmed.</sub></td>
+  </tr>
+</table>
+
+Every screen above is drawn from test data signed with public test keys. The console has not read a live receiver yet. The piece that hands it a receiver's records, a read-only adapter, is now built and in review. The [suite demonstration](#blu4-suite-demonstration) shows it reading a running receiver. Its code lives in Aether's private repository, not here. Its 108 tests pass in headless Chromium on one Linux machine; Firefox and Safari have not been run.
+
+#### Offense feeds defense
+
+R4D and BLU4 work as a pair. On systems the owner has authorized in a signed scope:
+
+- **Findings a person can act on.** Each finding says what is exposed, how it was confirmed, the exact fix, and one command that re-tests it.
+- **Fixed findings stay fixed.** A fixed finding's re-test joins a permanent regression set. If the issue comes back, the next run reports it as returned and links the original.
+- **A gate before release.** A release pipeline can ask for a signed pass or refuse. A known open finding passes only under a waiver that names an owner, a reason and an expiry.
+- **A scored range.** R4D runs its preregistered steps against a guest that BLU4 watches, and the scoreboard reports detection per step, with false holds on clean traffic shown alongside.
+
+All four are **measured on fixtures** on a loopback copy of the range. No scored range run exists yet. [Finding, regression and gate records](docs/research/r4d-findings-v1.md) · [Range scoreboard format](docs/research/blu4-range-scoreboard-format.md)
+
+#### Checking a BLU4 record yourself
+
+The verifier needs no account and no network. It ships as a Python package, a single Node file and a single HTML page you open from disk. All three give the same verdict on the shared test cases.
+
+~~~sh
+pipx install "git+https://github.com/AetherAi4/Predator#subdirectory=packages/predator-verify-py"
+predator-verify blu4 --trust trust.json observation.json hold.json action.json recovery.json
+~~~
+
+A PASS means every signature verified under the keys you trusted, every record follows the one before it, and each action sat inside a capability that was valid for it. It says nothing about whether the traffic was an attack. [Install options and checksums](packages/README.md)
+
+#### What has and has not been proven
+
+| Claim | Status |
 | :--- | :--- |
-| **Healthy cutover** | The signed route matched the approved path and the HTTPS probe passed. Predator allowed the protected operation. |
-| **Route mismatch and restart** | The HTTPS probe passed. The signed route differed from the approved path, so Nano triggered a hold. The hold and redacted incident survived a receiver restart with the evidence source absent. |
-| **Verified recovery** | Fresh route and application evidence verified the last good path. Predator allowed the protected operation again. |
-| **Report removal** | Atlas showed missing coverage when the receiver report disappeared. |
+| One signed chain, from two observations through a hold, safe mode and recovery, verifies offline in both verifier shells | **measured**, with test keys on one machine |
+| The two verifier shells agree on every shared test case | **measured** on Linux |
+| The read-only console shows each state correctly and makes no request beyond its own origin | **measured** on signed test data, headless Chromium on Linux |
+| The full web pack chain: install, coverage, would-hold, hold, safe mode under load, recovery, undo | **measured** in one rehearsal in a Linux development container, with an in-process route stand-in. Not on an enrolled host |
+| The read adapter reading a running receiver, with every record it returns verifying | **measured** in the same rehearsal: 139 snapshots, 89 of 89 records pass |
+| The console reading a live receiver | **not wired**: the adapter exists, the console does not call it yet |
+| BLU4 holding a real production service | **not run** |
+| A scored attack-and-defense range run | **not run** |
+| Any rule promoted to hold on a real receiver | **not run** |
+| macOS, Windows and Firefox runs of the verifier | **not run** |
 
-CircuitPool rechecked a separately signed historical review after reopening and marked it stale at expiry. The GIF includes seven native status captures from the disposable Debian guest. Atlas read the live receiver report over loopback, and Chrome rendered the recorded states in a replay test.
+<a id="blu4-suite-demonstration"></a>
+<a id="recorded-blu3-pilots"></a>
 
-#### BLU3 watchdog terminal demo
+#### The BLU4 suite, end to end
 
-The left terminal sends a signed AntiFlock test event that reports a route change. The right terminal shows the enrolled BLU3 receiver handling it on the same Windows machine.
+One recorded run of the web pack, from install to undo. Every line in the terminal is captured output from that run.
 
-![Two terminals showing a signed route change, Nano pausing, Atlas QOTC coordinating three workers, and a single owner alert](docs/media/predator-blu3-canary-demo.gif)
+<p align="center">
+  <a href="docs/media/blu4-suite/README.md"><img src="docs/media/blu4-suite/blu4-suite.gif" width="960" alt="A recorded BLU4 web pack run in five scenes. Install: edge, host and route sensors report within 1.3 seconds and the endpoint check confirms POST /jump/trigger accepts a change without a credential. Route fault: the receiver records SWITCHED and SAFE_MODE_ENTERED, and 402 of 402 requests during the switch succeed. Recovery and undo: SAFE_MODE_EXITED, 401 of 401 requests succeed, undo reports ok. Read adapter: a snapshot reads No open items, Completeness unknown, four decisions each marked Current backend unconfirmed, and after the receiver stops, Current status unknown with the last successful read. Verify: seven chain records PASS in Python and Node, and a one-byte change to the hold FAILs. A results card opens and closes the loop."></a><br>
+  <sub>One rehearsal in a Linux development container, 5 December 2026. Click for the transcript and how to rerun it.</sub>
+</p>
 
-Nano requested a pause. Three local workers checked the route, endpoint, and identity. The receiver requested review, then issued one owner-authorized alert. After the receiver reopened its inbox, replaying the signed event produced no duplicate. Removing the owner’s grant returned the case to review.
+The run used real NGINX, the real Scrambler API and the web pack's own edge, host and endpoint checks. The route fault came from an in-process stand-in for the AntiFlock agent. Twenty clients sent requests the whole time.
 
-This recording uses synthetic evidence sent over Windows loopback. The watchdog, QOTC planner, worker dispatch, policy checks, and inbox writes ran live in the local development build.
+| Step | What happened | Measured |
+| :--- | :--- | :--- |
+| **Install and coverage** | The pack installed and edge, host and route sensors started reporting. The endpoint check confirmed `POST /jump/trigger` changes state without a credential, and cleared two routes that ask for one. | Coverage in **1.3 s** |
+| **Route fault** | The canary route was made unreachable. Edge and route sensors both fired, the receiver recorded a would-hold and then a hold, and Scrambler moved traffic to safe mode under the owner's capability. | **2.1 s** from the fault to safe mode. **402 of 402** requests served through the switch, 20 after one retry |
+| **Recovery** | The fault cleared, fresh evidence ended the hold, and traffic moved back. | **401 of 401** requests served, 20 after one retry |
+| **Undo** | The pack removed what it installed. | Every touched file **byte-identical** to before install, `nginx -t` passed at every step |
+| **Read adapter** | While the receiver ran, the new read-only adapter took a snapshot every 250 ms. It reported the decisions as "Current backend unconfirmed", because no record yet confirms what is serving. When the receiver stopped, it said "Current status unknown" and gave the last successful read. | **139** snapshots. Median **0.18 s** from a record to the first snapshot holding it. **89 of 89** returned records verify |
+| **Verify** | The seven-record chain, from the first observation to recovery, checked offline. | **PASS** in Python and in Node. One byte changed in the hold: **FAIL** |
+
+Two things the run does not show. Completeness reads "unknown" because the web pack's sensors write each record on its own rather than as a chain, so nothing yet proves no record went missing. And this is a rehearsal: no enrolled host, no production service, and no rule promoted to hold on real traffic.
+
+[Transcript, records and how to rerun](docs/media/blu4-suite/README.md) · [Earlier route-hold pilots](docs/research/blu3-watchdog-validation.md)
 
 #### Proposed response architecture
 
@@ -472,12 +615,14 @@ flowchart TD
 
 Workers report confidence, contradictions, and gaps across host, network, identity, and application evidence. A receiver can contain a verified compromise before it knows who was responsible. Uncertain cases go to review. [Demonstrated controls and response policy](SAFETY.md)
 
+---
+
 <a id="atlas-delivery"></a>
 <a id="atl4s--offline-validation-and-delivery"></a>
 
 ### ATL4S · Offline validation and delivery
 
-ATL4S delivers a signed repair that a client can apply on a disconnected machine. The operator approves the exact change locally. A reviewer can later verify the signed apply and rollback receipts.
+ATL4S is Predator’s offline delivery subsystem. An operator on a disconnected machine can approve and apply an exact signed repair. A reviewer can later verify the signed apply and rollback receipts offline.
 
 The Atlas Delivery qualification covered **one synthetic audit-logging repair** on an Aether-owned Linux guest with no network adapter. The client installed the package from read-only media and the operator approved the change. Logging turned on, report behavior stayed the same, and the repair survived reboot. Repeating the request produced one commit. Rollback restored the original settings, and a signed revocation blocked a fresh apply.
 
@@ -495,9 +640,28 @@ Those two receipts are signed with Ed25519 alone. The [v2 receipt format](docs/r
 | Approved apply attempts / commits | 2 / 1 |
 | Model inference calls / QPU calls | 0 / 0 |
 
-[Read the qualification evidence and run conditions](docs/research/atlas-delivery-qualification.md)
+[Qualification evidence and run conditions](docs/research/atlas-delivery-qualification.md) · [Verify the apply and rollback receipts](docs/research/atlas-receipt-verification.md)
 
 ## Engineering and operator tools
+
+[Agent Browser and HTTP](#agent-browser-and-http) · [Operator CLI](#the-private-cli-around-it) · [CodePro and System-2](#codepro-and-system-2) · [AgentPool and CircuitPool](#agentpool-circuitpool-and-protocol-1) · [GenPool](#genpool)
+
+<a id="agent-browser-and-http"></a>
+
+### [Agent Browser](https://github.com/AetherAi4/agent-browser) and HTTP
+
+<p align="center">
+  <a href="https://github.com/AetherAi4/agent-browser"><img src="docs/assets/agent-browser-readme-badge.png" height="144" alt="Open the Agent Browser repository"></a>
+</p>
+
+Agent Browser is an open-source, self-hosted browser tool maintained by Aether AI LLC. In Predator, it gives the operator and agent a shared view of the same Chrome session during an authorized workflow. Predator’s HTTP integration checks service responses directly.
+
+| Integration | When to use it | Public reference |
+| :--- | :--- | :--- |
+| **Agent Browser** | In the recorded demo, the operator takes over at a two-factor prompt, completes it in the shared session, and hands control back. | [Repository and recorded demo](https://github.com/AetherAi4/agent-browser#readme) · [MCP integration](https://github.com/AetherAi4/agent-browser/blob/main/docs/MCP.md) |
+| **HTTP** | Read a status code or service response directly. In the recorded route pilot, an independent HTTPS probe checked application health while AntiFlock checked the route. | [HTTPS health-check walkthrough](docs/research/blu4-route-hold-demo.md) |
+
+---
 
 <a id="clean-worktrees-and-unlimited-context"></a>
 <a id="predator-rc-browser-views-and-ctf-work"></a>
@@ -529,6 +693,8 @@ RC is in controlled private preview: the production viewer and relay have been e
 
 </details>
 
+---
+
 <a id="codepro-and-system-2"></a>
 <a id="the-operator-workspace"></a>
 <a id="predator-features"></a>
@@ -542,7 +708,7 @@ RC is in controlled private preview: the production viewer and relay have been e
 | **CodePro fanout** | In an admitted run, starts scoped workers and records each returned claim and provider receipt. A manual turn or unavailable dispatch path is not a completed fanout. |
 | **System-2 shared IR** | Aligns claims, evidence references and open questions from workers using the same intermediate representation. |
 | **Clean model worktrees** | Source-backed runs can isolate model work in pinned Git worktrees; the run record names the actual checkout and revision. |
-| **[Unlimited Context (UCL)](https://github.com/AetherAI3/Unlimited-Context-LLM)** | Keeps source-backed evidence in named memory pools across sessions and models. "Unlimited" means retrieval reach: relevant slices enter the model's normal attention window. |
+| **[Unlimited Context (UCL)](https://github.com/AetherAi4/Unlimited-Context-LLM)** | An open-source memory toolkit maintained by Aether AI LLC. Predator uses named pools to keep source-backed evidence available across sessions and models. Each model retrieves the slices it needs. |
 
 **Evidence-accounting update:** a tested System-2 draft counts supporting sources rather than repeated statements; integration pending. [What was tested →](docs/research/quantum-comm-ops.md#system2-evidence-accounting)
 
@@ -554,6 +720,8 @@ RC is in controlled private preview: the production viewer and relay have been e
 *Implementation links require repository access.*
 
 </details>
+
+---
 
 ### AgentPool, CircuitPool, and Protocol 1
 
@@ -622,7 +790,7 @@ The next integrations are reviewed separately:
 [Software repair studies](#banked-scientific-results) · [Model 1](#model-1-experiments) · [Search order](#how-predator-chooses-the-next-move) · [Quantum communications](#gen3-quantum-comm-ops) · [Compiler benchmarks](#joint5-compiler-the-ibm-fez-hardware-result) · [Project history](#gen3-research-and-architecture)
 
 <details>
-<summary>How to read the measurements</summary>
+<summary><strong>How to read the measurements</strong></summary>
 
 #### How to read our numbers
 
@@ -665,6 +833,8 @@ The next integrations are reviewed separately:
 | **[QPACK feedback study](docs/research/gen3-qpack-experiment1.md)** | **5/8** controlled faults found with feedback, **2/8** without | A second pass informed by the first pass's native checks found more in this exploratory campaign. The adaptive classical comparison was incomplete, so the quantum selector's own contribution was not isolated. |
 
 Both studies used deliberately introduced faults. No newly discovered CVE finding has been published. Discovery, matched comparisons and quantum advantage remain research objectives.
+
+---
 
 <a id="model-1-experiments"></a>
 
@@ -712,7 +882,7 @@ Model 1 already has a replay path. The first steps of the teacher's proven path 
 - **Not shown yet.** The replayed path is the teacher's, not Model 1's own, and replay did not cut false alarms (20 to 22 of 28 at every start). Hand-written replay steps answered 8,400 of 8,400 pins at home but asserted false things on 5 of 11 new code shapes; a check on what the tools showed stops that, except for hidden calls. Templates compiled from 400 walker traces answered 0 % of unseen pins. Nothing yet turns Model 1's own runs into replayable steps.
 
 <details>
-<summary>Model 1 components, training design, and criteria for self-improvement</summary>
+<summary><strong>Model 1 components, training design, and criteria for self-improvement</strong></summary>
 
 #### What each part does
 
@@ -867,6 +1037,8 @@ Pins: sealed preregistration [`f121e626…`](https://github.com/AetherAI3/AETHER
 
 </details>
 
+---
+
 <a id="how-predator-chooses-the-next-move"></a>
 
 ### Search-order experiments
@@ -911,13 +1083,26 @@ Pins: the first seventeen reports at private commit [`a66d8f22…`](https://gith
 
 [See the joint5 charts and measured limits →](#joint5-compiler-the-ibm-fez-hardware-result)
 
+---
+
 ### Gen3 Quantum Comm Ops
 
-**It sends each agent's briefing through a quantum computer and checks that it arrived intact.** A shared evidence bank holds verified findings; a compiler turns them into a short briefing per agent; each agent checks a tamper seal before using it; adaptive Custom Fanout Controls (CFC) decide which leads get more attention. The route is **Nano → ATLAS → an IBM backend**: first **FakeFez** (*measured on a simulator* of an IBM device), since October 31 the real **ibm_fez** and **ibm_kingston** on IBM's free open plan (*measured on IBM hardware*). A briefing selects or reconstructs a record; whether a model reasons well from it is a separate step, measured on fixtures.
+Quantum Comm Ops delivers short, verifiable briefings that point recipients to records in Predator’s evidence bank. In five Gen3 research missions on IBM hardware, **all 400 briefings passed their integrity checks on the first attempt in every mission**. Each mission submitted 1,200 circuits in one IBM job and billed **5.0 seconds of quantum-computer time**.
 
 <p align="center">
-  <a href="docs/research/quantum-comm-ops.md"><img src="docs/assets/quantum-comm-ops-overview.svg" width="960" alt="Conceptual handoff: compile a packet from shared evidence, deliver it, and check its receipt and message tag. Accept a verified handoff or retry within the budget. The route was measured on the FakeFez simulator and then on IBM hardware; model continuation remains under qualification."></a>
+  <a href="docs/research/quantum-comm-ops.md#ibm-hardware-missions"><img src="docs/assets/quantum-comm-ops-delivery.gif" width="960" alt="Animated Quantum Comm Ops study. A compiler prepares one briefing per scripted recipient; Nano and Atlas pass the batch to an IBM device, and 400 recipients check the briefings. Each of five missions delivered all 400 on the first attempt."></a><br>
+  <sub><a href="docs/assets/quantum-comm-ops-overview.svg">Static overview</a> · <a href="docs/research/quantum-comm-ops.md#ibm-hardware-missions">IBM hardware results</a></sub>
 </p>
+
+#### How briefings fit into Predator
+
+| Component | Role |
+| :--- | :--- |
+| **[MITRE ATT&CK library](#attack-chain-coverage)** | Gives R4D and BLU4 a shared vocabulary for describing the behavior in the evidence. R4D can attach those references to authorized testing records, and BLU4 can use them to review defensive coverage and follow-up checks. |
+| **[AgentPool](#agentpool-circuitpool-and-protocol-1)** | Coordinates parallel, scoped workers for tasks such as evidence review and defensive validation. Workers return observations and proposed findings for verification. |
+| **System 1** | Applies owner policy at the tool-call boundary when enabled. It can allow a call, ask an operator, or deny it. A verified briefing gives a worker evidence to read. The owner’s policy governs any action. |
+
+The IBM runs measured delivery to scripted recipients. Separate fixture runs evaluated how workers used briefings, and Predator exercised the mission bus in shadow mode.
 
 <a id="status-november-8-2026"></a>
 
@@ -928,107 +1113,4 @@ One table for where comm ops stands; each row carries its [legend](#how-to-read-
 | Part | Where it stands | Label |
 | :--- | :--- | :--- |
 | **Delivery:** 400 briefings to 400 agents | **400 of 400 intact on the first try in all five missions, one IBM job each, 5.0 s billed** (October 31 – November 1). Unchanged since; [details](#measured-on-ibm-hardware-400-agents-400-messages-one-ibm-job-five-seconds). | measured on IBM hardware |
-| **The agents either side:** encoder, filter, vote, compounding | Encoder **MET**, weighted vote **MET**, compounding **MET** on fixtures (24 → 38 → 39 of 40 over three cycles); cheap-worker price **NOT MET**; "think longer" model **NOT MET**; deep cells **NOT RUN**; [details](#measured-on-fixtures-no-quantum-computer-time-what-the-agents-measured). | measured on fixtures, no quantum-computer time |
-| **One mission, all four lanes** (November 3–4) | 40 agents × 3 cycles sealed into one package. IBM leg: 397 control frames, **371 of 397** first pass, 26 caught by their tag check and re-sent, **397 of 397** after rescue, 23.0 s. **No model was changed**; [details](#first-compounding-mission). | measured on fixtures + measured on IBM hardware |
-| **Training our own small model** | Round 1 (November 4): learned the answer format but hit the length cap more often, **NOT MET**. Round 2, dose study (November 5): **no dose removed the looping** (NO_DOSE; judging gates **NOT RUN**; round 1's NOT MET stands). Round 3, stop-at-goal (November 8, one H100 for 24 minutes): correct **2 → 42–46 of 96** but length-cap cuts **6 → 16–19 of 96**, rule failed for every version, held-out judging **NOT RUN**, nothing promoted. Round 4, frontier-model weight patch to round 3's best: *built, not yet run* (its preregistration refuses to create a GPU without H100 capacity; none was offered; on hold). Rounds 5 onward are Model-1 and the [self-improvement loop](#self-improvement-loop): Phase A **TRANSFERS** (0.91 on 400 held-out synthetic cases); lane run R1 **BEATS THE RULE** (172 of 178 findings at 3 false alarms against 156); the loop's first test, PL1, **ONLY THE TEACHER'S SEAT ADVANCES MODEL 1, NOT ABOVE GUESSING ON BOTH KINDS OF PIN**. | measured on fixtures, no quantum-computer time |
-| **Comm ops inside the mission path** | The message bus is built and was tested in *shadow mode* (watches and records, never decides) on replayed missions, at $0: frames recompiled bit-identical **379 of 379**; briefings reproduced from cache with a shuffled-reference control passing; a simulator mirror matched **394 of 394** frames at **+0.006 s** on a 90 s stage. Hand-off cost gate **NOT RUN** (80 hand-offs, 100 needed). **Not switched on.** | measured on fixtures / measured on a simulator |
-| **Spend to date** | Model calls **$62.72 of the $70 stop** (818 ledger rows). IBM **277 of 600** free seconds. GPU rentals about **$122 estimated** across four rentals, invoices pending; **about $106 of that was one GPU left idle for a day awaiting a sign-in** (19 minutes of work) against a $10 line. | accounting |
-
-No quantum advantage is claimed or demonstrated anywhere on this page. The hardware saving is IBM's billing for batched circuits that carry known bit patterns.
-
-#### Measured on IBM hardware: 400 agents, 400 messages, one IBM job, five seconds
-
-**400 scripted worker agents each need a short briefing. Comm ops writes all 400, sends each through an IBM quantum computer, and checks every agent got exactly the briefing meant for it.** Each briefing is a **96-bit message** cut into three tiny circuits (1,200 circuits a mission); the device runs each a few times (**shots**) and a majority vote gives the bits; a 32-bit **check code** acts as a tamper seal and a failed check triggers a re-send; IBM returns a **signed receipt**. "400/400 first try" means every seal matched with no re-send. The agents are **scripted** stand-ins; whether a model can use the briefing is tested separately.
-
-<p align="center">
-  <a href="docs/research/quantum-comm-ops.md#ibm-hardware-missions"><img src="docs/assets/quantum-comm-ops-hardware-ladder.svg" width="960" alt="Seconds of quantum-computer time IBM billed for the same 400-agent mission: 162 seconds in 81 jobs on October 31 (ibm_fez), 6 seconds in two jobs (ibm_kingston), then 5 seconds in one job, repeated on three message sets, with a secret key, and on ibm_fez on November 1. Inset: three circuits compiled once bill 2.0 seconds as one job and 6.0 seconds as three jobs."></a>
-</p>
-
-**Misses, kept visible:** a 3-shot one-job run landed below its target (395 and 392 of 400; fixed at five shots); one job was cancelled after eleven hours in the queue and one was stopped by a time limit set too low; no model has been improved; the bus has not carried a live mission.
-
-<details>
-<summary><strong>The numbers: simulator vs IBM hardware, why it got cheaper, what did not work, where the evidence flowed</strong></summary>
-
-| What we measured | Measured on a simulator (Oct 31) | Measured on IBM hardware (Oct 31 – Nov 1) |
-| :--- | :--- | :--- |
-| **Agents whose message arrived intact on the first try** (out of 400) | 400, 400 and 399 on three runs | **400 on all five runs**: three message sets on ibm_kingston, then two runs with a secret key (ibm_kingston, then ibm_fez) |
-| **After one re-send** | 400 on every run | 400 on every run; no re-send needed |
-| **IBM jobs per mission** | 1,200–1,203 | **1** (all 1,200 circuits in one request) |
-| **Quantum-computer time IBM billed** | — (simulator) | **5.0 seconds**, down from **162 seconds in 81 jobs** when the mission first ran on ibm_fez |
-| **Wrong bits after the majority vote** | 1 wrong piece in three runs | **0 wrong bits in 480,000 readings** across five runs; before the vote 0.41–0.52% of single readings were wrong |
-| **Secret key check** | — | Wrong key: **0 of 400** pass (as intended); a scan of the run's files found the secret nowhere |
-| **Does packing save money? Three circuits, same device** | — | One job: **2.0 s**. Three jobs: **6.0 s**. Same result in both orders (ibm_fez) |
-
-**Why it got cheaper.** IBM bills by the second and charges much less for 1,200 small circuits in one job than spread over many. The saving is **IBM's billing for batched circuits**, not a quantum speed-up; the circuits carry known bit patterns. The 162 → 5 s comparison mixes devices, days and shot counts; the clean test is the three-circuit row.
-
-**What did not work.** A one-job run at three shots had 395 and 392 of 400 messages arrive intact on the first try, below its target of 396 (a re-send fixed the rest; five shots fixed it for good). A compiler setting that looked better on paper did no better on the device and was dropped. One ibm_kingston job waited eleven hours in the queue and was cancelled; one ibm_marrakesh job was stopped by a time limit set too low. IBM finalized both on November 2: 0 seconds (30-second reservation released) and 5 seconds (settled), so the hardware programme total stays at **254 of the 600 free seconds**.
-
-**Evidence flows onward.** Four hardware-delivered briefings (one from ibm_fez, three from ibm_kingston under the secret key) were re-checked from their signed receipts, decoded, matched to the bank, turned into a compact typed message, read by a frontier model, and scored by a deterministic checker: **4 of 4 correct end to end**. The typed-message format passed **12 of 12 held-out tasks** with zero formatting errors. The hardware programme used **254 of the 600 free seconds** and about **$18.65 of a $50 model budget**.
-
-The simulator milestone it builds on, **three fresh 400-agent runs at three shots with a capped six-shot re-send** (1,199 of 1,200 intact first try, 1,200 of 1,200 after re-send), remains the research baseline, kept in full in the [guide](docs/research/quantum-comm-ops.md#earlier-simulator-milestone).
-
-</details>
-
-<a id="measured-on-fixtures-no-quantum-computer-time-what-the-agents-measured"></a>
-
-<details>
-<summary><strong>Measured on fixtures, no quantum-computer time: what the agents measured (November 1)</strong></summary>
-
-#### Measured on fixtures, no quantum-computer time: what the agents measured
-
-On November 1 the programme measured the **agents** on either side of the delivery step, on fixture tasks with known answers, following the same [lockpick](#crucible-adaptive-quantum-threat-modeling) Crucible uses.
-
-| Lockpick | What it means for the 400-agent loop | Measured November 1 (fixtures, no quantum-computer time) |
-| :--- | :--- | :--- |
-| **Hold tension** | The bank holds every verified record with its receipt; a stronger **encoder** picks each agent's briefing; the **compiler** filters what reaches the agent | **MET for the encoder; the selection-to-agent gate was met only with the compiler filter, not as first registered.** Encoder: about **87%** of an agent's relevant records in its top eight within the agent's evidence pool (keyword search: 38%). A scripted agent verified **5 of 110** briefings without the filter and **99 of 110** with it. [Details](docs/research/quantum-comm-ops.md#agent-lanes-november-1-2026-evening) |
-| **Feel many pins** | 400 cheap agents each take one briefing (one IBM job, 5 s) and report **HIT / MISS / REJECT** with a short reason | **NOT MET on price.** Best mid-cost model **12 of 12** at about **63%** of the frontier price; a free-tier model **7 of 12** at about **2%**. Target: 11 of 12 at a quarter of the price or less. [Details](docs/research/quantum-comm-ops.md#agent-lanes-november-1-2026-evening) |
-| **Keep the pins that bind** | The program's own check decides; a verdict counts only when it type-checks and its receipt matches; disagreement is recorded as a split | **MET.** Plain majority **9 of 12**; reliability-weighted vote **12 of 12**. [Details](docs/research/quantum-comm-ops.md#agent-lanes-november-1-2026-evening) |
-| **Set the binding pin** | Each surviving lead gets a **deep cell**: a "think longer" model plus a frontier model | **NOT MET for the "think longer" model**: **0 of 12** at every depth, so deep cells stay frontier-only. A harder task family was found where the frontier model alone verifies **2 of 12**. [Details](docs/research/quantum-comm-ops.md#agent-lanes-november-1-2026-evening) |
-| **Only as many hands as we have** | Deep cells open only up to the machines we have; other leads wait with evidence intact | **NOT RUN.** The narrow-then-deepen comparison stopped at its **$5** cap before any deep cell opened; the mid-cost model verified **9 of the 9** leads it reached, 15 waiting. [Details](docs/research/quantum-comm-ops.md#agent-lanes-november-1-2026-evening) |
-| **Next cycle** | Each cycle's verified records feed the next cycle's briefings | **MET on fixtures.** Three cycles over the same 40 fixture chains: first-try verified **24 → 38 → 39 of 40**, cost per verified record **0.45×** cycle one. Fresh, non-fixture tasks still open. [Details](docs/research/quantum-comm-ops.md#agent-lanes-november-1-2026-evening) |
-
-<p align="center">
-  <a href="docs/research/quantum-comm-ops.md#agent-lanes-november-1-2026-evening"><img src="docs/assets/quantum-comm-ops-compounding.svg" width="960" alt="Compounding measured on fixture tasks with no quantum-computer time: across three cycles over the same 40 chains, agents verified first try 24, then 38, then 39 of 40; hand-offs to the mid-cost model fell from 16 to 2 to 1; and the cost per verified record fell to 0.45 times cycle one."></a>
-</p>
-
-**One cycle now:** bank → encoder → compiler filter → 400 briefings in one IBM job → verified records banked with receipts → weighted vote on disagreements → next cycle from a deeper bank. Delivery *measured on IBM hardware*; encoder, filter, vote and compounding *measured on fixtures*; deep cells **NOT RUN**. The stages were measured separately; no cycle has yet run with the hardware step inside it.
-
-<p align="center">
-  <a href="docs/research/quantum-comm-ops.md"><img src="docs/assets/quantum-comm-ops-agent-loop.svg" width="960" alt="One cycle of the agent loop: the shared evidence bank feeds the encoder, which picks each agent's records (measured on fixtures: about 87 percent of relevant records in the top eight); the compiler drops other chains' and contradicted records (fixtures: 99 of 110 verified with the filter, 5 of 110 without); 400 briefings go out in one IBM job (hardware: 400 of 400 intact, 5 seconds billed); verified records are banked with their receipts; disagreements go to a reliability-weighted vote (fixtures: 12 of 12); deep cells on surviving leads are not run; and the bank feeds the next cycle (fixtures: first-try 24, 38, 39 of 40)."></a>
-</p>
-
-Why it matters: a cheap agent that cannot tell a hard lead is real discards it, so a loop that only narrows would find the easy findings and lose the hard ones; deepening on survivors is the untested hypothesis. For scale, the worker survey projects about **$4 of model calls plus 5 seconds of quantum-computer time** for a 400-agent round with the first-tier worker alone (one call per agent, no escalation), against about **$18** with a frontier model on every agent; the measured third cycle implies roughly **$9–10** per 400 verified records with escalation. These are *modelled* from measured per-call costs, not a measured 400-agent mission. The agent lanes cost about **$24** of model calls; **$42.50** of the model budget had been used at that point (cap $50 then, raised to $75 on November 3; the [status table](#status-november-8-2026) carries the current total).
-
-</details>
-
-<a id="first-compounding-mission"></a>
-
-<details>
-<summary><strong>First compounding mission (November 3–4, 2026): one 40-agent mission, all four lanes, sealed</strong></summary>
-
-#### First compounding mission (November 3–4, 2026)
-
-**One 40-agent, three-cycle mission ran all four lanes and sealed them into one package**: 249 records that verify **PASS** with the mission key and **PASS_UNSEALED** without it (Merkle root `sha256:63468836…`; key held off-repo).
-
-- **Attack** (*measured on fixtures, no quantum-computer time*): Qwen3.5-27B on one rented H100; first-try verified **27 → 33 → 34 of 40**, cost per verified 652 → 490 → 467 units (GPU time in the gateway's cost unit, UVT); K-4a **NOT MET** (0.716× where 0.5× was needed), K-4b **MET**.
-- **Repair** (*scripted*): a deterministic re-route of each verified path, 100 counterfactual pairs; no model involved.
-- **Model** (*measured on fixtures, no quantum-computer time*): the frontier model may edit the weights of Qwen3.5-0.8B, which loops to its 512-token cap on 756 of 756 generations (252 tasks × 3 seeds), on CPU and GPU (L-1a **MET**: the failure is reproducible). Both cycles spent their caps on diagnosis and proposed no patch (L-1b **NOT MET**). **No model was changed.**
-- **Communication** (*measured on IBM hardware*): 397 signed control frames carrying evidence references only, over ibm_fez in 6 jobs (3 first-pass, 3 re-send). First pass **371 of 397** intact; the other 26 failed their tag check (bit errors caught, never accepted) and were recovered by a re-send at 10 shots: **397 of 397** bit-exact after rescue, **23.0 s** of a 60 s line on IBM's free open plan. A transport test, not a speed claim.
-- **Hosted economics, M2** (*measured on fixtures, no quantum-computer time*): on one rented H100 at $4.41 per GPU-hour, one 40-agent cycle of the 27B verified 32 of 40 at **$0.0217** of GPU time per verified agent (the 9B: 18 of 40 at $0.0118). The gateway's November 1 reference cycle (a mini first-tier model with GLM-5.3 on escalation) verified 40 of 40 at $0.0536. Hosted figures count only each phase's GPU time; setup, loading and idle (about $5 of the estimated $9.08 rental) are left out, so this is not a full cost comparison. M-2a **NOT MET** (best survey 6 of 12 with thinking off; 11 needed). The deep-cell lane stays **NOT RUN**: it needs a promoted patch first.
-- **Spend**: model API ledger **$46.68** across the programme ($4.18 in this mission) against the $70 stop; GPU about **$9.08** estimated (invoice pending); **23.0 s** of quantum-computer time.
-
-[What ran, how to check the package, and what it does not show →](docs/research/quantum-comm-ops.md#first-compounding-mission)
-
-</details>
-
-<details>
-<summary><strong>Experiments L and M (November 3, 2026): the model lane, control packets, sealed package, economics and the model switch</strong></summary>
-
-#### Built and reviewed offline: Experiments L and M (November 3, 2026)
-
-Built and reviewed offline on November 3, before anything paid ran (0 new IBM seconds, 0 GPU hours at that review). The model lane and the GPU rental have since run in the [first compounding mission](#first-compounding-mission); the rest stands as reviewed.
-
-**Experiment L: four parts** (attack, repair, model and communication lineages).
-
-- **Model lane** (*built, not yet run* on November 3; *measured on fixtures, no quantum-computer time* since November 4). A frontier model may propose an exact edit to at most 1 % of the weights of a 0.8-billion-parameter local model that keeps failing the same way (looping, invalid output, invented steps). A judge the proposer never sees scores the patched model on hidden tasks (36 unseen, 3×40 adjacent). Promotion needs at least 4 more unseen tasks solved, at most 1 adjacent lost, no rise in the length-cap rate. An offline rehearsal with a stand-in model promoted one patch and rejected a repeat. On the real model: baseline (L-1a **MET**) and two programmer cycles that proposed no patch (L-1b **NOT MET**); no model changed. The promotion receipt is sealed with a key kept out of the repository. An independent review found the proposer's sandbox could reach the repository and the hidden tests; closed before any run.
-- **Control packets** (*measured on fixtures, no quantum-computer time*). 96-bit signed messages carrying a lane, an operation, a cycle number, a 32-bit evidence fingerprint and a 32-bit tag; a reference, never a payload. **1,200 of 1,200 accep
+| **The agents either side:** encoder,

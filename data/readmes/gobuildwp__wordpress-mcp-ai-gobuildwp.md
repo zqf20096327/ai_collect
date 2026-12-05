@@ -1,7 +1,7 @@
 # GoBuildWP: WordPress MCP server and AI website builder for Claude, ChatGPT, Cursor and Codex
 
 <!-- current-releases:start -->
-Current releases: **GoBuildWP Free 1.23.2 / Pro 1.17.1**. Pro requires Free 1.18.1 or newer; that minimum is not the latest Free release.
+Current releases: **GoBuildWP Free 1.24.0 / Pro 1.18.0**. Pro requires Free 1.18.1 or newer; that minimum is not the latest Free release.
 <!-- current-releases:end -->
 
 [![Version](https://img.shields.io/github/v/release/gobuildwp/wordpress-mcp-ai-gobuildwp?color=6D28D9&label=version)](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases)
@@ -21,28 +21,31 @@ Website: <https://gobuildwp.com> · Docs: <https://gobuildwp.com/docs> · Client
 
 ---
 
-## What's new in 1.23.2
+## What's new in 1.24.0
 
-Security hardening and stability fixes across OAuth, batch runs, permission guards, and Windows `open_basedir` path resolution. Full list: [CHANGELOG.txt](CHANGELOG.txt) and the [1.23.2 release notes](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases/tag/v1.23.2).
+An SEO release, plus a record of every agent call GoBuildWP refused. Full list: [CHANGELOG.txt](CHANGELOG.txt) and the [1.24.0 release notes](https://github.com/gobuildwp/wordpress-mcp-ai-gobuildwp/releases/tag/v1.24.0).
 
-**Security**
+**SEO**
 
-- **Login gate pending-flow check.** `wppilot_login_gate()` now requires a live pending flow (Cloud pairing state, OAuth consent token, confirmation request or job, device user code, or a locally registered OAuth client with matching PKCE challenge and `redirect_uri`) before redirecting signed-out visitors to the site login URL, preventing hidden login slugs from being disclosed on unauthenticated `GET` requests.
-- **Per-step batch write rate limits.** `gobuildwp/batch-run` now charges write rate-limit tokens per inner write step instead of letting a single batch execute up to 20 writes on one token.
+- **Crawler access.** `wppilot/bot-access-configure` sets which crawler groups (search, AI answer engines, AI training) robots.txt lets in, with a dry run per crawler; undoable.
+- **Internal links.** `wppilot/suggest-internal-links` lists the published posts that should link to a page, with the sentence and anchor to use.
+- **IndexNow.** Off by default; once on, published, updated and removed public posts are sent to IndexNow through WP-Cron.
+- **Keyword clashes.** `wppilot/find-keyword-clashes` finds published posts that share a focus keyphrase (Yoast SEO, Rank Math, All in One SEO, SEOPress, SmartCrawl).
+- **Redirects.** CSV import and export, 307, 308 and 451 types, and regex rules with `$1`-`$9` targets, checked on save.
+- **Skill.** `seo-audit-and-fix` runs the checks in order and asks before each batch of fixes.
+
+**Activity log**
+
+- **Refused calls.** Calls GoBuildWP refused (confirmation, safety profile, Read Mode, Drafts only, token scope, IP allowlist, kill switch, permission checks and the other gates) are listed as "Refused" rows on the Changes screen, in `wppilot/list-changes` and in exports, with the reason and a repeat count but never the input.
 
 **Fixes**
 
-- **PHP 8 `wp_die()` permission guards.** Replaced unsupported `status_code: 403` named arguments with WordPress's `['response' => 403]` parameter on connection levels, IP allowlist, and troubleshooting repair permission errors.
-- **Empty `?rest_route=` handling.** Bare or empty `?rest_route=` query parameters on `index.php` are no longer treated as REST requests during Bearer token authentication.
-- **Windows `open_basedir` paths.** Preserved Windows drive-letter roots when normalizing missing ancestor paths under `open_basedir`.
-
-**GoBuildWP Pro 1.17.1** (released alongside):
-
-- Enforces Approval Policy holds, self-loosening/restore-loosening refusals, self-held ability guards, and lapsed-licence holds on `nested` executions (including `gobuildwp/batch-run`).
-- Fixes admin `wp_die()` guards in Preview links, Code Builder, Native Site admin, and Ghost Mode to pass `['response' => 403|404|405]` instead of returning HTTP 500.
+- `wppilot/moderate-comment` no longer reports "did not succeed" when the comment already has the requested status.
+- `wppilot/remove-featured-image`, `remove-widget`, `restore-post` and `restore-revision` are now marked destructive, matching the confirmation the safety gate asks for.
 
 ## Earlier releases
 
+- **1.23.2**: Security hardening and stability fixes across OAuth, batch runs, permission guards and Windows `open_basedir` path resolution; released with GoBuildWP Pro 1.17.1.
 - **1.23.1**: Let verified GoBuildWP Cloud calls that write through a nested REST request (block themes, site header, Site Kit sharing, PageSpeed, REST bridge) succeed while keeping unsigned direct callers refused.
 - **1.23.0**: Enforced front-controller checks on `?rest_route=` bearer tokens, parent-post read permissions on comment abilities, full gate pipeline checks on preview applies, and creator/site-bound one-time upload links; widened the OAuth `client_id` column for URL metadata clients and added a PHP 8.0 `array_is_list()` fallback.
 - **1.22.0 / 1.22.1**: Served `llms.txt` from settings (`gobuildwp/llms-txt-*`), added `gobuildwp/batch-read` and `gobuildwp/batch-run` (up to 20 abilities in one call), held agent-sent email by default on **GoBuildWP → Held email**, added `list-structured-data`, `php-compat-check`, and `integrity-quick-check`, element picking in Chat, PHP warning/notice tracking in Site issues, silenced `open_basedir` path probe warnings, and fixed tool error propagation and Elementor memory usage. (Released alongside **Pro 1.16.0** with static export deploy, Breakpoints, Theme templates, Page designs, Backup restore, and Brizy/Ollie/Uncode support.)
@@ -116,7 +119,7 @@ WordPress MCP servers differ most in what happens *after* an agent writes: who c
 
 ## What the free plugin can do
 
-266 registered abilities, plus one MCP prompt per skill you save. The WooCommerce, SEO, form, backup, security and Site Kit abilities register only while their plugin is active, and developer abilities only under Developer Full Access, so a fresh install with none of those plugins registers 178 on the default profile. Each ability can be switched off individually on the Abilities screen.
+271 registered abilities, plus one MCP prompt per skill you save. The WooCommerce, SEO, form, backup, security and Site Kit abilities register only while their plugin is active, and developer abilities only under Developer Full Access, so a fresh install with none of those plugins registers 186 on the default profile. Each ability can be switched off individually on the Abilities screen.
 
 <details>
 <summary><strong>Full table of free abilities by domain</strong></summary>
@@ -138,11 +141,11 @@ WordPress MCP servers differ most in what happens *after* an agent writes: who c
 | **Design system** | `19` | Typed design tokens, saved designs and activation, plus the checks that grade a built page against them: contrast, composition, layout grammars and a rendered-page verification pass. |
 | **Preview** | `9` | Compute what a write would change without performing it, then apply the reviewed result. Plus a view link, so an agent with a browser can look at the page it built, including a draft, a capture store that compares two screenshots of a page and reports which regions moved, and the HTML a logged-out visitor is served for a page, with scripts and styles stripped on request. |
 | **Skills** | `4` + prompts | Reusable skills and site-wide instructions. Each saved skill also registers one MCP prompt, so this grows with the skills you write. |
-| **Changes** | `9` | Read the redacted change ledger, attributed to the agent credential that made each write, export it as rows for a client report or an audit, roll a change back, undo or redo everything one agent session did, and verify the ledger's hash chain to find the first row edited or deleted outside GoBuildWP. Batch calls run up to 20 abilities in order, each step with its own permission check and ledger entry. |
-| **Diagnostics** | `9` | Scoped health, performance and configuration-security checks, a pre-launch checklist (search visibility, HTTPS, errors shown to visitors, favicon, analytics, privacy page, broken links, forms to test), PHP compatibility hints for the active plugins and theme, a bot access report (which search and AI crawlers robots.txt lets in and which visit), a Connection Doctor that finds what blocks an MCP client and names the fix, and a site issues log: the PHP fatal errors behind "There has been a critical error", plus warnings, notices and deprecations, grouped with the file and plugin they came from, plus paused plugins, rolled-back updates and failed backups. Plus a read-only list of email held during agent work, which only a person can send, and a quick check of WordPress core and WordPress.org plugin files against their published checksums. |
+| **Changes** | `9` | Read the redacted change ledger, attributed to the agent credential that made each write, export it as rows for a client report or an audit, see the calls GoBuildWP refused (kind `refused`, with the reason and a repeat count, never the input), roll a change back, undo or redo everything one agent session did, and verify the ledger's hash chain to find the first row edited or deleted outside GoBuildWP. Batch calls run up to 20 abilities in order, each step with its own permission check and ledger entry. |
+| **Diagnostics** | `10` | Scoped health, performance and configuration-security checks, a pre-launch checklist (search visibility, HTTPS, errors shown to visitors, favicon, analytics, privacy page, broken links, forms to test), PHP compatibility hints for the active plugins and theme, a bot access report (which search and AI crawlers robots.txt lets in and which visit) and a crawler policy that allows or blocks search, AI answer and AI training crawlers in the virtual robots.txt, with a dry run, confirmation and undo, a Connection Doctor that finds what blocks an MCP client and names the fix, and a site issues log: the PHP fatal errors behind "There has been a critical error", plus warnings, notices and deprecations, grouped with the file and plugin they came from, plus paused plugins, rolled-back updates and failed backups. Plus a read-only list of email held during agent work, which only a person can send, and a quick check of WordPress core and WordPress.org plugin files against their published checksums. |
 | **Search and replace** | `4` | Preview a search-and-replace across posts and their meta (serialized and builder JSON included) as a reviewed plan, apply only posts unchanged since, 100 per call or as a background job, cancel it, and undo one post or the whole run. |
 | **Media and accessibility** | `5` | Resize, crop, rotate or flip an image as a copy or in place, with undo. Audit a served page against WCAG 2.2, find images with missing or filename alt text, show an image to the model so it can write real alt text, and set alt text in bulk with undo. |
-| **Content audit** | `3` | Broken internal links, orphan pages, thin content, missing SEO descriptions and structured-data problems across the site, as a background job, and the JSON-LD on one page, listed and checked. An llms.txt kit previews and serves /llms.txt, never over a physical file or another plugin's. |
+| **Content audit** | `5` | Broken internal links, orphan pages, thin content, missing SEO descriptions and structured-data problems across the site, as a background job, the JSON-LD on one page, listed and checked, internal link suggestions: which published posts should link to a page, from which sentence, with which anchor, and keyword clashes: published posts whose Yoast SEO, Rank Math, All in One SEO, SEOPress or SmartCrawl focus keyphrase is the same, grouped with a next step. An llms.txt kit previews and serves /llms.txt, never over a physical file or another plugin's, and an IndexNow kit, off by default, tells Bing and the other IndexNow engines about published, changed, moved and removed URLs. |
 | **Builder quality** | `1` | Score how editable an Elementor page is, 0-100, and list per element what to fix: layout in HTML widgets, scripts, shortcodes, inline styles, custom CSS, fixed colours instead of the global palette, deep nesting and empty containers. |
 | **Block themes** | `11` | Global Styles, templates and template parts (list, read, save, revert to the theme file), the site's own synced and unsynced patterns, and block navigation menus, all through WordPress's own REST controllers and all undoable. |
 | **Site header** | `1` | Build the site-wide header: logo and title, the menu (a menu button on tablets and phones), a language dropdown, an optional button and the cart, one header per Polylang language. It checks the served header before reporting success and can be undone. Needs Elementor Pro (Elementor's own paid plugin), or a block theme. |
@@ -153,7 +156,7 @@ WordPress MCP servers differ most in what happens *after* an agent writes: who c
 | **404 log** | `1` | The paths visitors hit that returned 404, most-hit first, with the referring host and when each was last seen, to find broken links and moved pages that need a redirect. |
 | **Maintenance mode** | `2` | Show visitors a 503 "down for maintenance" page with Retry-After for a set number of minutes, then switch back by itself. Administrators still see the site, with a notice in the admin bar; wp-admin, login and the REST API are never blocked. |
 | **Admin IP lock** | `2` | Restrict wp-login.php and wp-admin to a list of IP addresses and ranges, with Cloudflare and proxy support. A list that leaves out the address saving it is refused, the front end, REST API and admin-ajax are never restricted, and a wp-config.php constant or a WP-CLI command switches it off. |
-| **Redirects** | `5` | The site's own 301, 302 and 410 redirects, exact or by prefix: list with hit counts, create, delete with confirmation, trace where a path ends up, and turn the 404 log into suggested redirects. Loops, chains of more than 3 redirects and the dashboard, login and REST URLs are refused, every change can be undone, and a published page whose URL changes gets a 301 from its old one. |
+| **Redirects** | `7` | The site's own 301, 302, 307, 308, 410 and 451 redirects, exact, by prefix or by regular expression with $1-$9 in the target: list with hit counts, create, delete with confirmation, trace where a path ends up, turn the 404 log into suggested redirects, and import or export them as CSV, with a dry run that lists loops, chains and conflicts. Loops, chains of more than 3 redirects, the dashboard, login and REST URLs, and catch-all or runaway patterns are refused, every change can be undone, and a published page whose URL changes gets a 301 from its old one. |
 | **Multisite** | `2` | List a network's sites and run an ability on one of them through that site's own safety profile and gates. Loads only on a multisite network. |
 | **WooCommerce** | `13` | Check the setup, list and read products, variations, categories, tags and store settings, read orders and customers, and edit one product's name, description, prices and stock with undo. |
 | **SEO** | `14` | One post's SEO title, meta description and robots in Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework, Slim SEO and SmartCrawl, read and set with undo. |
@@ -300,7 +303,7 @@ GoBuildWP serves both protocol revisions during the migration window: the statel
 | **Gutenberg and blocks** | **Free**: block content, staged block batches, block themes (global styles, templates, patterns, navigation), Block Notes | **Pro**: GenerateBlocks, Kadence Blocks, Spectra and Spectra One modules (each needs that plugin) | — |
 | **Other page builders** | — (Free refuses writes that a builder would ignore, instead of reporting a false success) | **Pro**: Bricks, Divi, Oxygen, Beaver Builder, Breakdance, WPBakery, Etch, Mosaic, Flatsome UX Builder (each needs that builder) | — |
 | **WooCommerce** | **Free**: 13 abilities: catalogue, store, order and customer reads, and one product's name, description, prices and stock with undo (WooCommerce 9.0+) | **Pro**: 50 more: create and delete products, full product editing, bulk prices and stock, orders, refunds, coupons, store settings, sales reports | — |
-| **SEO** | **Free**: one post's SEO title, description and robots in 7 SEO plugins; site content audit (broken links, orphans, missing descriptions); 301, 302 and 410 redirects with automatic redirects on a URL change and suggestions from the 404 log | **Pro**: focus keywords, canonicals, social previews, schema, regex redirects and redirects in SEO and redirect plugins, bulk SEO, reviewable content-fix plans | **Cloud Pro**: SEO report from Search Console, read through each site's Site Kit |
+| **SEO** | **Free**: one post's SEO title, description and robots in 7 SEO plugins; site content audit (broken links, orphans, missing descriptions), internal link suggestions and keyword clash check; crawler access rules in robots.txt and IndexNow; 301, 302, 307, 308, 410 and 451 redirects (exact, prefix or regex) with CSV import and export, automatic redirects on a URL change and suggestions from the 404 log | **Pro**: focus keywords, canonicals, social previews, schema, redirects in SEO and redirect plugins, bulk SEO, reviewable content-fix plans | **Cloud Pro**: SEO report from Search Console, read through each site's Site Kit |
 | **PageSpeed and performance** | **Free**: PageSpeed Insights (Lighthouse, Core Web Vitals) with no Google key; performance health checks | **Free** also clears every cache in one call. **Pro**: cache plugin abilities (settings, warm, measure) and step-by-step PageSpeed fix plans that re-measure after each change | **Cloud**: answers the free PageSpeed check when Site Kit cannot, no account needed |
 | **Security checks** | **Free**: configuration-security checks; Wordfence and Solid Security status, scan findings and lockouts | **Pro**: hardening plan you confirm, applied with before-and-after checks and rollback; IP block and unblock; start scans | — |
 | **Updates** | **Free**: update plugins and themes with explicit confirmation (recorded, not reversible) | **Pro**: safe updates: backup check, before-and-after page checks, automatic rollback, undo for 7 days | **Cloud**: see pending updates (sites on Free 1.18.0+). **Cloud Pro**: start updates from Cloud |
@@ -552,7 +555,7 @@ Yes. Free reads the catalogue, store settings, orders and customers and edits on
 That is what the safety model is for. Start on Read Only and verify one call before allowing writes. Production Safe blocks raw PHP, WP-CLI, filesystem, database and extension installation; destructive calls need confirmation, optionally from a person; WordPress capabilities still apply; and supported changes can be undone.
 
 **Do I need Pro or Cloud?**
-No. The free plugin is a complete WordPress MCP server with 266 abilities and needs no licence, activation key or account. Pro and Cloud are optional.
+No. The free plugin is a complete WordPress MCP server with 271 abilities and needs no licence, activation key or account. Pro and Cloud are optional.
 
 **How does it relate to the WordPress Abilities API and the MCP Adapter?**
 It is built on both. Abilities are registered through the Abilities API, and the MCP Adapter is bundled to serve the legacy protocol revision. GoBuildWP adds authentication, safety profiles, confirmation gates, rate limiting, the change ledger with undo, and the abilities themselves.

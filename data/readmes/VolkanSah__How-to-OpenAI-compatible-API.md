@@ -1,4 +1,5 @@
-# GPTChat
+# How-to-OpenAI-compatible-API?
+
 
 A minimal, dependency-free chat widget (PHP + vanilla JS) that works with **any OpenAI-compatible API**: OpenAI, OpenRouter, Ollama, LM Studio, llama.cpp, vLLM, and others.
 

@@ -7,7 +7,7 @@
 
 # thott.bot
 
-**Everything about World of Warcraft: Forever in your AI, from every change to live auction prices.**<br>
+**Everything about World of Warcraft: Forever in your AI, from your characters to every game change.**<br>
 Everything about WoW Forever, in the chat app you already use.
 
 <a href="https://thott.bot/ai"><img src=".github/media/ai-questions.avif" width="100%" alt="An AI chat with thott.bot answering five World of Warcraft: Forever questions: where to get a sleeping bag, the most popular Retribution Paladin builds, what to cook, new gear for a level 28 warrior, and what's new for warriors at 20."></a>
@@ -33,12 +33,14 @@ Anything you'd look up is already in your chat.
 - **Patch notes and changes:** every build and hotfix, and exactly what each changed.
 - **Quests and leveling:** every quest, its chain, route and rewards, and leveling guides.
 - **Talents and builds:** the builds players run right now, counted daily from millions of real characters at every level, every spec's talent pick rates, and every talent change.
+- **Sims and theorycrafting:** run real WoWSims combat sims on your level 60 characters, just by asking. Find what any gear, talent or rotation change is really worth, the build that fits your gear best, and where each stat stops paying, plus the stat priorities, caps and combat math behind it all.
 - **Spells and abilities:** every spell and ability, and every change to each.
 - **Classes and races:** every class, race and racial, and what Forever changed for each.
-- **Items and gear:** every item and item set, where it drops and who sells it.
+- **Items and gear:** every item and item set, where it drops and how often, who sells it, and what it disenchants into.
+- **Farming:** what to farm at any level and where, how often it drops, gold per kill, skinning and fishing.
 - **Crafting and professions:** every profession, recipe and reagent, what each reagent makes, and profession leveling guides.
-- **Auction house:** live prices on every WoW Forever auction house, hourly.
-- **The world:** zones, maps, flight paths, dungeons, raids and bosses, battlegrounds.
+- **Auction house:** live prices on every WoW Forever auction house, hourly: what anything usually costs, whether now's the time to buy, and what's most profitable to craft.
+- **The world:** zones, maps, flight paths, every dungeon and raid with its bosses, loot and attunements, battlegrounds.
 - **Collections:** mounts, pets, toys, achievements, reputations and holidays.
 - **Interface and addons:** every setting, key binding and chat command, the addon API and banned addons.
 - **Blizzard news:** news and developer posts (blue posts) from the official forums.
@@ -114,7 +116,8 @@ Add `https://mcp.thott.bot/mcp` wherever it adds a remote MCP server (Streamable
 ## Is this an MCP server?
 
 Yes, a remote MCP server at `https://mcp.thott.bot/mcp`. Your AI signs in with OAuth and gets read-only tools to
-search the game, open full entries, track every change between builds, and show answers as interactive displays.
+search the game, open full entries, track every change between builds, run WoWSims combat sims, and show answers as
+interactive displays.
 
 ## Is this just scraped from other sites?
 

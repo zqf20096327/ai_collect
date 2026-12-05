@@ -10,7 +10,7 @@
 
 一个插件，从「能回话」到「能干活、能记住、能进化」的完整闭环。
 
-<img src="https://img.shields.io/badge/version-v1.54.0-blueviolet" alt="Version">
+<img src="https://img.shields.io/badge/version-v1.58.0-blueviolet" alt="Version">
 <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 <img src="https://img.shields.io/badge/platform-Yunzai-9cf" alt="Yunzai Plugin">
 <img src="https://img.shields.io/badge/AI-Agent-7c3aed" alt="AI Agent">
@@ -30,7 +30,7 @@
 
 一个跑在 Yunzai / Miao-Yunzai 里的 AI Agent 插件：把大模型对话、工具调用、长期记忆、人设、多模态、MCP、群管、沙箱和 Web 管理面板做成一套完整运行时。
 
-- **对话与工具**：ReAct 多轮、并行工具、免费引擎联网搜索（Bing / DDG / AnySearch / Exa / Tavily 等，含回退/缓存/冷却/模型换源重搜）、全量工具常驻（缓存优先）、结果截断、预算与终止器。
+- **对话与工具**：ReAct 多轮、并行工具、免费引擎联网搜索（Bing / DDG / AnySearch / Exa / Tavily 等，含质量收敛/回退/缓存/冷却/模型换源重搜）、全量工具常驻（缓存优先）、结果截断、预算与终止器。
 - **模型接入**：OpenAI / Anthropic / Gemini 三协议；厂商 + 模型引用制；跨厂商回退。
 - **记忆与人设**：`MEMORY.md` / `USER.md`、长期记忆召回、用户画像、知识库 RAG、人设资料库与人设导入（`.txt/.md` + `aha-character-card` 角色卡片）。
 - **官方机器人**：自实现 QQ 官方适配器（AppID + AppSecret），支持 Markdown / inline keyboard / 被动回复。
@@ -143,7 +143,7 @@ agent:
 
 ### 配置文件与热加载
 
-- 配置在插件目录内（`config/config.yaml`）；保存即**热加载**（下次对话自动重建运行时）。
+- 配置在插件目录内（`config/config.yaml`）；保存即**热加载**（下次对话自动重建运行时；若当前有回答/任务在跑，会等它自然结束后再重建，不中断当前回复）。
 - 也可发 **`#agent重载`**（主人）立即重建；**改代码**则需重启（ESM 模块缓存）。
 - **保存只写差异**：与默认值相同的键不落盘 → 升级后的新默认值会对老用户自动生效；历史全量快照会在启动时压缩（备份 `config.yaml.bak`）。
 
@@ -167,7 +167,7 @@ agent:
 确认 AppID + AppSecret（Token 已废弃）；看 Web「机器人账号」页状态；4004=密钥错，4013/4914=intents 权限问题，4008=频控；不要和 Yunzai-QQBot-Plugin 同时开。
 
 **Q8：改了配置没生效？**
-保存后会自动热加载；仍不生效就发 `#agent重载`。**改代码必须重启进程**（ESM 模块缓存）。
+保存后会自动热加载（若有在途回答/任务，会等其自然结束后再重建，不中断当前回复）；仍不生效就发 `#agent重载`（强制立即重建）。**改代码必须重启进程**（ESM 模块缓存）。
 
 **Q10：沙箱连不上网 / DNS 不通？**
 发 `#沙箱诊断`（`预览` / `实测` / `修复`）；检查 `agent.sandbox.network.allowInternet` 与 `allowOut` 白名单。

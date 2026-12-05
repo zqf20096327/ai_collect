@@ -102,7 +102,7 @@ git clone https://github.com/siropkin/chrome-bridge && cd chrome-bridge && ./ins
 
 Load the `extension/` folder as described above, then connect your agent the way `install.sh` prints: link the skill (Claude Code, Copilot in VS Code), or point any other agent at [SKILL.md](.claude/skills/chrome-bridge/SKILL.md), the operating manual.
 
-Check that it worked: `node cli.mjs health` should print a line that starts `{"ok":true,"extension":true`. You won't see anything in Chrome until the agent sends its first command; that's normal. To point the agent at one exact tab, use **Copy tab ID for my agent** in the toolbar popup and paste what it gives you (`id:… --profile <name>`). The popup's header (*Chrome Bridge · poplar profile*) shows the name the agent uses for the profile you're in, so you can answer when it asks which profile to use.
+Check that it worked: `node cli.mjs health` should print a line that starts `{"ok":true,"extension":true`. You won't see anything in Chrome until the agent sends its first command; that's normal. To point the agent at one exact tab, use **Copy tab ID for my agent** in the toolbar popup and paste what it gives you (`id:… --profile <name>`). To show it one element, use **Point at an element for my agent** and click the element in the page: the line for your agent (`id:… @e7 --profile <name> — button "Save" …`) goes to your clipboard. The popup's header (*Chrome Bridge · poplar profile*) shows the name the agent uses for the profile you're in, so you can answer when it asks which profile to use.
 
 ## Pick this when
 
@@ -183,7 +183,19 @@ Writing your own agent loop? Skip the CLI and send JSON to `POST http://127.0.0.
 - "Check my dashboard every morning and post the change to Slack." A cron-launched agent uses the tab that's already logged in. If a login wall shows up, `wait --human` hands the tab to you.
 - Fill a CMS from a CSV without logging in again.
 - Compare a staging build against the Figma mockup. [The mockup-comparison recipe](.claude/skills/chrome-bridge/reference/recipes.md#compare-implementation-vs-mockup) is the checklist, and there's an 8px alignment grid overlay.
+- When words can't single out an element ("the other Save"), the agent runs `pick <tab>` and you click the one you mean; it gets that element to act on (Esc cancels; the command line only).
+- Go back or forward in a tab, as its Back button does: `nav <tab> --back`, `nav <tab> --forward`.
+- See a tab's cookies, also the ones scripts cannot read (debugging a login): `cookies <tab>`, and one whole by its name: `cookies <tab> <name>` (the command line only).
+- Time a page load (first paint, the largest picture, layout jumps, the slowest files): `perf <tab> --load` (it reloads the page).
+- Find the file a click downloaded: `downloads` lists the newest files in the downloads folder with their full paths.
+- Read what a page's Copy button put on the clipboard: `clipboard` (the command line only, never a cloud AI app).
+- Click a point of a canvas, a map or a chart, or a field inside another website's frame: `click <tab> --at 640,380 --trusted`.
+- Save a page as a PDF, as it is now in the tab: `shot <tab> page.pdf`.
+- Show a person or a pull request what the agent did: `record <tab> start`, the steps, then `record <tab> stop clip.png` saves one animated PNG with a picture after each step and the step written under it (the command line only).
+- Select a word in an editor, then press the page's Bold: `select <tab> <editor> "ready"`, then `click`.
+- Right-click something to open the page's own menu: `click <tab> <element> --right` (add `--trusted` for a real right click).
 - See a page in a mobile view without resizing your window: `emulate <tab> 390 844 mobile`.
+- See a page in dark mode, offline, on a slow network or in another city, for that tab only: `emulate <tab> dark`, `emulate <tab> offline`, `emulate <tab> slow`, `emulate <tab> geo 38.72 -9.14`; `unemulate <tab>` ends it.
 - Work in an existing authenticated session, including SSO and internal dashboards behind a VPN. This does not bypass login challenges or anti-bot restrictions.
 
 A real run, checked live on GitHub: [recipes/github.com.md](recipes/github.com.md) sets a repo's social preview image.
@@ -197,6 +209,7 @@ If chrome-bridge works for you, a [★ rating on the Chrome Web Store](https://c
 - **⏏ on the pill disconnects the agent from that tab.** The bridge refuses subsequent commands until an explicit `mark`; the agent is instructed to ask you before reclaiming it. An action already running may still finish. This is a workflow control, not a security boundary against a malicious local agent.
 - **The toolbar popup hands a tab back in one click**: while the agent works in the tab you're on, **⏏ Release this tab** gives it back — the same as the ⏏ on the page's pill, and it also works on pages that can't show the pill (chrome://, PDF, the Web Store).
 - **Switch a profile off for local agents**: popup → ⚙ → **Local AI agents** (on by default). Off, that Chrome profile disconnects from the helper on your computer — agents there can't see or use it, and any tab they were driving is handed back. Cloud AI apps aren't affected.
+- **Be asked before an agent starts**: popup → ⚙ → under **Local AI agents**, **Ask me before an agent starts working here** (off by default). On, an agent on your computer gets nothing from that profile until you say yes: its commands are refused, the toolbar icon shows **?**, and the popup's first screen asks, with the time it asked: **Allow** or **Not now**. After a yes the agent runs its command again; the yes lasts until Chrome restarts or the extension updates. No window opens over your other apps. **Stop allowing** in the popup takes a yes back; a step already running may still finish. Cloud AI apps have their own Ask rules.
 - **`node cli.mjs watch`** prints every command live in your terminal.
 
 ![Actual on-page action history and release control, enlarged from a local test session](docs/store/screenshot-5-controls.png)
@@ -210,7 +223,7 @@ No terminal? Cloud Bridge connects Claude.ai to the same Chrome, with nothing el
 3. That page gives you a link and the steps to add it to Claude as a custom connector. Then start a new chat and type: "Use Cloud Bridge to list my open tabs."
 
 - **Who runs it.** The public Cloud Bridge (`https://cloud-bridge.ivan-seredkin.workers.dev`) is run by the chrome-bridge developer. While it is on, what the AI app reads and does in your Chrome passes through it: [PRIVACY.md](PRIVACY.md) says what it keeps. It is open source ([siropkin/cloud-bridge](https://github.com/siropkin/cloud-bridge)), and you can deploy your own.
-- **You set the rules.** On your Cloud Bridge page every kind of step is **Allow**, **Ask** or **Off** for each Chrome profile, and **Websites AI apps can't use** lists the sites they may not read or act on. Cloud AI apps can't read files on your computer and are refused at addresses on your computer or home network (a public web name that points into your network isn't caught). Local agents aren't affected.
+- **You set the rules.** On your Cloud Bridge page every kind of step is **Allow**, **Ask** or **Off** for each Chrome profile, and **Websites AI apps can't use** lists the sites they may not read or act on. Cloud AI apps can't read files on your computer and are refused at addresses on your computer or home network (a public web name that points into your network isn't caught). A network capture (`net`) gives them no cookies and nothing a page sent, since a sign-in form sends the password; the command line's `net` on your computer shows both. Local agents aren't affected.
 - **Off again in one switch.** Popup → ⚙ Settings → **Cloud AI apps** off signs this browser out of Cloud Bridge at once.
 - **Other AI apps.** Any app that can add a remote MCP server with sign-in (OAuth) can add the same link (ChatGPT on the plans that allow custom connectors).
 
@@ -234,13 +247,13 @@ You're giving an agent your logged-in browser, so the design assumes you want to
 - **Page content is untrusted.** Anything the bridge returns may contain prompt injection; the rules agents follow are in [the skill](.claude/skills/chrome-bridge/SKILL.md). Be careful with `upload`: it reads any local file the agent names into the page. Never let a page decide what gets attached.
 - **Found a hole?** Report it privately: [SECURITY.md](SECURITY.md) has the form, and what is and isn't protected.
 - **Exported history leaves out secrets.** `history --batch` comments out typed and pasted text, dialog answers and upload paths, so the file is a draft to edit, not a script to run: its first two lines say so.
-- **Some commands attach Chrome's debugger.** `net`, `emulate`, `shot`, `upload` and `dialog` do. While they run, Chrome shows its "started debugging this browser" bar, which goes away when the command finishes. Pages can detect the debugger, and anti-bot systems may flag the session. `snap`, `click`, `fill`, `eval` and the other commands don't attach it — except on sites whose security policy forbids page scripts from evaluating code (GitHub, Hacker News, MDN…), where each command attaches it for a moment. `snap --text` never attaches it, on those sites either.
+- **Some commands attach Chrome's debugger.** `net`, `emulate`, `shot`, `upload` and `dialog` do, and so do `--trusted` steps, `scroll --until` on a background tab, a `drag` of something the page lets you drag with the browser's own drag and drop, and a Cloud AI app's `nav --back` or `--forward` (to read where the tab's history goes before it goes there). While they run, Chrome shows its "started debugging this browser" bar, which goes away when the command finishes. A `dialog` given before the page asks keeps it until the next step ends (60 seconds at most); on a background tab the page is told it is in front for that time. Pages can detect the debugger, and anti-bot systems may flag the session. `snap`, `click`, `fill`, `eval` and the other commands don't attach it — except on sites whose security policy forbids page scripts from evaluating code (GitHub, Hacker News, MDN…), where each command attaches it for a moment. `snap --text` never attaches it, on those sites either.
 
 ## Commands
 
 Commands that work on a tab take a `<match>`: part of the tab's URL or title, or an exact `id:<tabId>`. `node cli.mjs help <command>` prints one command's usage. The full reference, with every flag, is in [reference/commands.md](.claude/skills/chrome-bridge/reference/commands.md); gotchas are in [reference/recipes.md](.claude/skills/chrome-bridge/reference/recipes.md#gotchas).
 
-- **Read:** `snap` · `shot` · `measure` · `perf` · `console` · `net` · `fetch` · `eval` · `ask`
+- **Read:** `snap` · `shot` · `record` · `measure` · `perf` · `console` · `net` · `fetch` · `eval` · `ask`
 - **Act:** `click` · `fill` · `type` · `paste` · `press` · `hover` · `drag` · `scroll` · `upload` · `clear` · `dialog`
 - **Tabs:** `tabs` · `open` · `nav` · `close` · `activate` · `wait` (`--js` polls a page condition, `--human` hands a tab to you)
 - **Device view:** `emulate` · `unemulate` · `resize` · `grid`
@@ -277,7 +290,7 @@ node cli.mjs extreload   # unpacked install only, when health asks for it
 
 **Windows.** `install.sh` needs bash (Git Bash works). The bridge itself is plain Node, so `node server.mjs` and every `cli.mjs` command work anywhere.
 
-**Several Chrome profiles.** Load the extension in each one; agents can drive them in parallel. If a tab match exists in more than one profile, the command is refused until the agent names one with `--profile <name>` (`cli.mjs profiles` lists them). That way the agent never clicks in your personal browser when it meant the work one. Don't load the Web Store build and the unpacked folder in the same profile; the bridge refuses that too and tells you to remove one.
+**Several Chrome profiles.** Load the extension in each one; agents can drive them in parallel. If a tab match exists in more than one profile, the command is refused until the agent names one with `--profile <name>` (`cli.mjs profiles` lists them), or with `BRIDGE_PROFILE=<name>` in the environment for a whole job. That way the agent never clicks in your personal browser when it meant the work one. Don't load the Web Store build and the unpacked folder in the same profile; the bridge refuses that too and tells you to remove one.
 
 **AI features.** `ask`, `snap --find` and `console --ask` use Chrome's built-in Gemini Nano and need Chrome ≥ 148 (they run in the page, where the Prompt API arrived later than in extensions). They use the model once Chrome has it and don't start its download (several GB; `await LanguageModel.create()` in the DevTools console of any page does). Chrome offers it only on a desktop computer with at least 22 GB free on the disk that holds the Chrome profile, and either more than 4 GB of video memory or 16 GB of RAM with 4 CPU cores ([Chrome's requirements](https://developer.chrome.com/docs/ai/prompt-api)); without it, every other command works the same.
 

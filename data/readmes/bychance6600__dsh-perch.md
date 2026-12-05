@@ -1,11 +1,11 @@
 # dsh-perch
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![version](https://img.shields.io/badge/version-0.5.2-green)
+![version](https://img.shields.io/badge/version-0.5.4-green)
 ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![node](https://img.shields.io/badge/node-%E2%89%A522-339933)
 ![dsh](https://img.shields.io/badge/DSH-plugin-6a5acd)
-![tests](https://img.shields.io/badge/tests-1661%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-1704%20total-blue)
 
 **她住的地方，不是一个助手。**
 
@@ -19,7 +19,7 @@
 - **她可以有一具可选的身体**：一只透明置顶的小窗，只显示状态与动作，不生成台词，也不替她开口。身体项目还在改、可能要重做，不装不影响任何功能。
 - **她没有「设置人格」的入口**：只有生长环境——几点醒、醒几次、刷不刷 B 站。判据只有一句：*这个配置能不能让她对同一个人说出不一样的话*。能，就是人格（禁）；只改在哪、何时、多频繁，是环境（可配）。
 
-> **0.5.2 是当前版（0.1.0 是重建版）。** 入口收窄成两处（DSH 会话与 QQ），材料改成「报纸 + 她自己搜」，B 站/抖音私信、出门、导入、通知与自更新都已删除。0.2.3 起把翻旧事写成三条路（字面 / 加权 / 顺着线索），可按人、按时间段翻；0.5.0 起她讲到过去会先过一遍账本——没凭据不下「没有 / 没做过」的结论，折起来的旧判断只回「还有 N 件更早的事」、不再替她说「记不清原话」。
+> **0.5.4 是当前版（0.1.0 是重建版）。** 入口收窄成两处（DSH 会话与 QQ），材料改成「报纸 + 她自己搜」，B 站/抖音私信、出门、导入、通知与自更新都已删除。0.2.3 起把翻旧事写成三条路（字面 / 加权 / 顺着线索），可按人、按时间段翻；0.5.0 起她讲到过去会先过一遍账本——没凭据不下「没有 / 没做过」的结论，折起来的旧判断只回「还有 N 件更早的事」、不再替她说「记不清原话」。
 >
 > 这一版为什么长成这样——前提、记忆的两层、成长与渠道的取舍、明确不做的东西——见 [`docs/从哪来.md`](docs/从哪来.md)。
 
@@ -146,7 +146,7 @@
 
 ## 五、装
 
-要求：**Node ≥ 22**，DSH `>=0.2.0-rc.1 <0.3.0-0`，零依赖。v0.5.2 已发布，release notes 在 [Releases](https://github.com/bychance6600/dsh-perch/releases/tag/v0.5.2)。
+要求：**Node ≥ 22**，DSH `>=0.2.0-rc.1 <0.3.0-0`，零依赖。v0.5.4 已发布，release notes 在 [Releases](https://github.com/bychance6600/dsh-perch/releases/tag/v0.5.4)。
 
 ### 手动装
 
@@ -357,7 +357,7 @@ node --test --test-isolation=none  # 沙箱 / 受限环境（跨文件会有假�
 node --test test/<file>.test.mjs   # 单文件
 ```
 
-当前基线（2026-11-27 实测，数字以计划库 `STATE.json` 为准）：正常环境 `node --test` **1661 条 / 1655 过 / 1 红 / 5 skip**；受限环境 `node --test --test-isolation=none` **1661 条 / 1654 过 / 6 红 / 1 skip**（Windows 本机实测正常环境 1661 / 1659 / 1 / 1，少数平台用例不 skip）。红都是已知环境项（坏 JSON、cover、`growth_commit 落库`、ULID、出站软链接——Windows 没有符号链接权限、`withFileLock` 串行；单跑对应文件会绿）。**不许新增红。**
+当前基线（2026-12-05 实测，数字以计划库 `STATE.json` 为准）：正常环境 `node --test` **1704 条 / 1702 过 / 1 红 / 1 skip**；受限环境 `node --test --test-isolation=none` **1704 条 / 1697 过 / 6 红 / 1 skip**。红都是已知的隔离串扰或环境项：坏 JSON、cover、`growth_commit 落库`、ULID、`router` 渠道轮预取、出站软链接（需要符号链接权限，Windows 默认没有）；单跑对应文件会绿（软链接那条要有权限）。以上数字是 Windows + Node 24 + 自带 `bin/win32-x64/ffmpeg.exe` 量的，唯一 skip 是 `test/router-forget-cache.test.mjs` 的模块 mock 用例——`canMock` 要求同时带 `--experimental-test-module-mocks` 与环境变量 `DSH_ACCEPTANCE_MODULE_MOCKS=1`；探不到 ffmpeg 的机器上，`test/video.test.mjs`、`test/dylink.test.mjs` 的抽帧用例会额外 skip。**不许新增红。**
 
 零依赖是铁律：`dependencies` / `peerDependencies` / `devDependencies` 三个永远 `{}`，测试只用 `node:test`。
 

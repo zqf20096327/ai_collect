@@ -29,14 +29,8 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/demo-chat-dark.webp">
-    <img src="assets/readme/demo-chat-light.webp" width="240" alt="The demo app's chat with Qwen3.5 4B: two Kotlin questions, the second answered with a two-line code block and a short list, above the message bar">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/demo-voice-dark.webp">
-    <img src="assets/readme/demo-voice-light.webp" width="240" alt="The demo app's voice mode with LFM3 Omni 2B while it speaks: the orange orb, the spoken question as a caption, and the reply captioned as it is spoken">
-  </picture>
+  <img src="assets/readme/demo-chat.webp" width="240" alt="The demo app's chat with Gemma 3 4B on a phone: the question &quot;How do I reverse a list in Kotlin?&quot; answered with numbered methods and a Kotlin code block, under the glass message bar">
+  <img src="assets/readme/demo-voice.webp" width="240" alt="The demo app's voice mode with LFM3 Omni 2B, listening: the glowing llama, &quot;Listening&quot;, and the microphone button">
   <br>
   <a href="https://github.com/whyisitworking/llama-bro/releases/latest/download/llama-bro-demo.apk"><img src="https://img.shields.io/badge/Download-the%20demo%20APK-F7883F?style=for-the-badge&logo=android&logoColor=white" alt="Download the demo APK"></a>
   <br>
@@ -57,7 +51,7 @@
 
 <!-- the last two releases; older ones live in the release notes -->
 
-- **2.2.0-alpha** (December 5, 2026): llama.cpp b12979 with Hexagon 2.0, so the NPU reads prompts about 70%
+- **2.2.1-alpha** (December 5, 2026): llama.cpp b12979 with Hexagon 2.0, so the NPU reads prompts about 70%
   faster; count a prompt's tokens before sending; typed output fixed on Gemma 4; breaking changes in
   `llamabro-server`. The demo attaches documents, records voice messages, titles chats, and has a new Models page.
 - **2.1.1-alpha** (November 26, 2026): the demo's APK is 39 MB, down from 248 MB, and two fixes to its glass and
@@ -287,7 +281,7 @@ native libraries built alongside the core's.
 ```toml
 # gradle/libs.versions.toml
 [versions]
-llamabro = "2.2.0-alpha"
+llamabro = "2.2.1-alpha"
 
 [libraries]
 llamabro-bom        = { module = "io.github.whyisitworking:llamabro-bom", version.ref = "llamabro" }
@@ -326,7 +320,7 @@ dependencies {
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation(platform("io.github.whyisitworking:llamabro-bom:2.2.0-alpha"))
+    implementation(platform("io.github.whyisitworking:llamabro-bom:2.2.1-alpha"))
     implementation("io.github.whyisitworking:llamabro")
     implementation("io.github.whyisitworking:llamabro-hexagon")
     implementation("io.github.whyisitworking:llamabro-opencl")
@@ -334,7 +328,7 @@ dependencies {
 ```
 
 Or give every module the same version and leave out the BOM:
-`implementation("io.github.whyisitworking:llamabro:2.2.0-alpha")`.
+`implementation("io.github.whyisitworking:llamabro:2.2.1-alpha")`.
 
 </details>
 
@@ -455,7 +449,7 @@ More in [ROADMAP.md](ROADMAP.md).
 | **November 18** | **600 replies.** The voice model sometimes wouldn't stop talking. Going through 600 replies found the pattern. |
 | **November 23** | **2.0.0-alpha.** On Maven Central. |
 | **November 26** | **2.1.0-alpha.** The phone became a server: a laptop on the same Wi-Fi talks to the model it holds, and the model can answer from your own documents. |
-| **December 5** | **2.2.0-alpha.** llama.cpp's NPU backend moved to 8-bit math, and the phone read prompts about 70% faster overnight. |
+| **December 5** | **2.2.1-alpha.** llama.cpp's NPU backend moved to 8-bit math, and the phone read prompts about 70% faster overnight. |
 | **Next** | The [roadmap](#roadmap). |
 
 ## Documentation

@@ -687,6 +687,10 @@ LLM_PROVIDER_ZHIPU_API_KEY=your-zhipu-api-key-here
 # MiniMax
 LLM_PROVIDER_MINIMAX_API_KEY=your-minimax-api-key-here
 
+# MiniMax M Plan 订阅（与按量计费 key 相互独立）
+# LLM_PROVIDER_MINIMAX_TOKEN_PLAN_API_KEY=your-minimax-token-plan-api-key
+# LLM_PROVIDER_MINIMAX_TOKEN_PLAN_MODELS=minimax-plan/MiniMax-M4
+
 # ZenMux（默认目录：Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 / GPT-6.2 Astra / Gemini 4 Neon / Grok 4.7 / Muse Wonder 1.0）
 # 支持逗号分隔多 Key：订阅 Key（sk-ss-v1- 前缀）放前优先、按量 Key（sk-ai-v1- 前缀）兜底；
 # 402 quote_exceeded / 404 model_not_available 时自动冷却 15 分钟切换到下一把 Key。
@@ -696,6 +700,8 @@ LLM_PROVIDER_ZENMUX_API_KEY=your-zenmux-api-key-here
 **Kimi Code 订阅：** 配置独立的 `LLM_PROVIDER_KIMI_CODE_API_KEY` 后，仓库默认注册 `k3.1-pro-highspeed`，请求端点为 `https://api.kimi.com/coding/v1`；Moonshot 按量渠道默认 `kimi-k3.1-pro-highspeed`，密钥、模型 ID 与路由分开，不自动跨渠道切换。订阅模型的流式与非流式请求均显式发送 `thinking.type=enabled`、`reasoning_effort=max`。注册表声明 1,048,576 token 上下文和 131,072 token 输出上限，主循环推荐输出预算另按 65,536 token 上限裁剪；这是应用配置，不代表账号必然有相应权限。订阅用量不按 Moonshot 按量价格估算，界面估算为 0 不代表免费。仅配置 Kimi Code Key 仍会被当前 Docker 入口检查拒绝，先采用本地开发路径。历史案例的 Kimi K3 保持原记录。模型资料参见 [Kimi Code 官方模型文档](https://www.kimi.com/code/docs/kimi-code/models.html)。
 
 **GLM-5.4（百炼）：** 复用 `LLM_PROVIDER_DASHSCOPE_TOKEN_PLAN_API_KEY`，默认模型列表已包含 `bailian/glm-5.4`；若 `.env` 自定义了 `LLM_PROVIDER_DASHSCOPE_TOKEN_PLAN_MODELS`，请将该 ID 加入列表并重启。内部模型 ID 为 `bailian/glm-5.4`，仅发往百炼 Token Plan 的请求使用上游 ID `glm-5.4`，现有 `glm-5.4` 仍走智谱直连。百炼配置中填写裸 `glm-5.4` 也会自动规范化并去重，避免注册顺序影响路由。流式与非流式均固定 `enable_thinking=true`、`reasoning_effort=max`、`clear_thinking=false`，配置最大 **1,000,000 tokens** 上下文和 65,536 tokens 单次输出预算（已实测接受的应用预算，非官方最大输出声明）；支持工具调用与历史思考回传，文本模型不开放图片输入。订阅 Credits 以百炼账单为准，界面 0 单价不代表免费。2026-09-21 核对：[Token Plan 支持模型](https://help.aliyun.com/zh/model-studio/token-plan-personal-overview)、[GLM 参数](https://help.aliyun.com/zh/model-studio/glm)、[官方上下文配置](https://help.aliyun.com/zh/model-studio/openclaw)。
+
+**MiniMax M4 / M4（订阅）：** 按量渠道默认 `MiniMax-M4`（`LLM_PROVIDER_MINIMAX_API_KEY`，端点 `https://api.minimax.chat/v1`）。配置 `LLM_PROVIDER_MINIMAX_TOKEN_PLAN_API_KEY` 后额外注册订阅渠道，端点 `https://api.minimax.cn/v1`，内部模型 ID 为 `minimax-plan/MiniMax-M4`，仅该渠道的请求使用上游 ID `MiniMax-M4`，与按量渠道的 `MiniMax-M4` 分开路由；在订阅渠道配置里写裸 `MiniMax-M4` 也会自动规范化。两者均登记 1,000,000 token 上下文与 65,536 token 应用输出预算（应用上限，已实测上游接受 `max_tokens=65536`，非官方最大输出声明）。M4 深度思考不可关闭（`thinking disabled` / `effort none` 会返回 400），流式与同步请求均固定发送 `reasoning_effort=max`（最高推理档）。原生多模态：图片输入支持公网 URL 与 Base64（均已实测），工具调用可用。按量渠道界面估算按 ¥5 / ¥20 每百万 token 折算；订阅用量以套餐账单为准，界面 0 单价不代表免费。仅配置 MiniMax Key 仍会被当前 Docker 入口检查拒绝，先采用本地开发路径。模型与价格参见 [定价概览](https://platform.minimax.cn/docs/pricing/overview)、[模型调用](https://platform.minimax.cn/docs/guides/text-generation)。
 
 **方式二：单 Provider 配置（向后兼容）**
 
@@ -708,7 +714,8 @@ LLM_PROVIDER_ZENMUX_API_KEY=your-zenmux-api-key-here
 | **DeepSeek** | `https://api.deepseek.com/v1` | deepseek-flash | 国内直连；DeepSeek V4.1 Flash，支持思考、工具调用与原生视觉 |
 | **Moonshot（Kimi）** | `https://api.moonshot.cn/v1` | kimi-k3.1-pro-highspeed | 独立 Moonshot 按量 Key；当前注册表配置视觉和 1M 上下文 |
 | **Zhipu（智谱 GLM）** | `https://open.bigmodel.cn/api/paas/v4` | glm-5.4 | 国内直连 |
-| **MiniMax** | `https://api.minimax.chat/v1` | MiniMax-M3 | 百万上下文 |
+| **MiniMax** | `https://api.minimax.chat/v1` | MiniMax-M4 | 百万上下文；按量计费 |
+| **MiniMax M Plan 订阅** | `https://api.minimax.cn/v1` | minimax-plan/MiniMax-M4 | 独立订阅 Key，与按量渠道分开路由；界面估算为 0 |
 | **ZenMux（多模型中转）** | `https://zenmux.ai/api/v1` | anthropic/claude-fable-5.2 / anthropic/claude-opus-5.5 / anthropic/claude-sonnet-5.5 / anthropic/claude-haiku-5.5 / openai/gpt-6.2-astra / google/gemini-4-neon / x-ai/grok-4.7 / meta/muse-wonder-1.0 | OpenAI/Google/xAI/Meta 模型使用 Responses 推理与工具续轮；支持图片 |
 | **OpenAI** | `https://api.openai.com/v1` | gpt-5.6-sol / gpt-5.4-mini | 需要外网访问 |
 | **本地 Ollama** | `http://localhost:11434/v1` | 支持所有 Ollama 模型（ollama/*） | 完全离线 |
@@ -1993,33 +2000,4 @@ Claude Fable 5.2 使用已有 OpenRouter Key，默认请求 `reasoning.effort=ma
 | `features.flags.SEARCH_STRATEGY_ROUTER` | false | 作用域感知分层搜索策略路由 |
 | `RUNTIME_VERIFICATION` | true | 启用运行时验证框架（开启后前端显示验证进度面板，需同时配合 BROWSER_AUTOMATION 或 HTTP_API 能力域） |
 
-通过 `FeatureFlagService` 读取的功能开关，可用后端进程环境变量 `FEATURE_<大写键名>` 覆盖 `features.flags` 中的对应值，例如 `FEATURE_PRECISE_TOKENIZER=true`；此规则不适用于任意配置项。手动启动需先加载环境变量，Docker 则需在 Compose 的 `environment` 中显式传入；仅写入根 `.env` 不会自动透传。修改后重启后端生效。
-
-### Docker 资源限制
-
-默认资源配置（可在 `docker-compose.yml` 中调整）：
-
-| 配置项 | 默认值 |
-|--------|--------|
-| 内存上限 | 4GB |
-| 内存预留 | 1GB |
-| 健康检查间隔 | 30s |
-| 启动等待时间 | 60s |
-
-> 首次构建同时涉及 Maven 与前端构建；若出现内存不足，按构建日志增加 Docker 可用内存。表中为 Compose 声明值，实际限制取决于运行环境是否应用该配置。
-
----
-
-<a id="troubleshooting"></a>
-## ❓ FAQ
-
-| 现象 | 先检查什么 |
-|---|---|
-| 构建／启动失败 | JDK 21、Node 版本（见[本地安装](#local-setup)）、依赖下载；Docker 看 `docker compose logs --tail=100 zhikuncode`，手动启动看各终端 |
-| Key 无效／没有工具调用 | 选择的 Provider 与模型、实际服务商错误、Docker 入口支持范围和模型工具调用能力 |
-| 端口占用 | 先识别 8080／8000／5173 的监听进程；不要终止不属于本次启动的服务 |
-| 找不到项目／挂载不可写 | 本地使用真实路径；Docker 选择容器路径，检查宿主卷权限和 Docker Desktop 文件共享 |
-| Python 活着但能力不可用 | `/api/health/capabilities` 中的 available／reason、实际解释器、依赖和 Chromium |
-| 页面断线／审批未出现 | WebSocket 代理与服务日志；重连恢复过程，默认完全访问可能不弹审批，后端重启则旧运行中断 |
-
-使用 `start.sh` 时日志位于 `log/backend-console.log`、`log/python-console.log`、`log/frontend-console.log`。Compose 的 `zhikun-data` 卷保存 `/app/data` 下的会话和全局配置，`zhikun-memory` 卷保存 `/app/.ai-code-assistant` 下的个人记忆及受信任设备文件，项目来自独立挂载；停服一致备份应同时覆盖这两个
+通过 `FeatureFlagService` 读取的功能开关，可用后端进程环境变量 `FEATURE_<大写键名>` 覆盖 `features.flags` 中的对应值，例如 `FEATURE_PRECISE_TOKENIZER=true`；此规则不适用于任意配置项。手动启动需先加载环境变量，Doc

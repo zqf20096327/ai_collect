@@ -17,31 +17,42 @@ A curated directory of AI tools, agents, large language models, MCP servers, and
 
 ---
 
-## Frontier model snapshot — sources verified 2026-10-22
+## Frontier model snapshot — sources verified 2026-12-05
 
-Selected current models, not a universal ranking. Frontier status depends on the capability, benchmark, modality, availability and evaluation date. Model pricing, context limits, safety conditions and access can change quickly; follow each primary source for current details.
+Selected frontier and high-end releases, not a universal ranking. Model status depends on workload, modality, tools, evaluation method and cost. Access notes distinguish hosted services, restricted previews and downloadable weights. Open weights do not automatically mean an OSI-approved open-source license; review each model's terms, usage limits and regional availability.
 
 | Model | Provider | Current signal | Availability | Primary source |
 |---|---|---|---|---|
-| GPT-6 Astra | OpenAI | OpenAI's highest-capability model for the most demanding reasoning, coding, scientific and agentic workloads. | API and selected OpenAI products | [OpenAI model comparison][1] |
-| Claude Opus 5.5 | Anthropic | Frontier model for agentic coding, computer use and knowledge work, with a focus on long-horizon tasks and safety. | Claude Platform, AWS, Google Cloud and Microsoft Azure | [Anthropic announcement][2] |
-| Gemini 4 Argon | Google DeepMind | Frontier model for complex coding, enterprise knowledge work, multimodal analysis and cybersecurity defense; reports a 1M-token output limit. | Phased access, initially trusted defenders and selected testers | [Announcement][3] [Model card][4] |
-| GPT-6.1 Sol | OpenAI | Near-Astra performance on several coding, computer-use and professional-work evaluations at substantially lower cost. | API, ChatGPT Work and Codex; availability varies by product | [OpenAI announcement][5] |
-| Kimi K3 | Moonshot AI | Flagship multimodal model for long-horizon coding and knowledge work with a 1M-token context window. | Kimi API and supported Moonshot channels | [Moonshot documentation][6] |
+| GPT-6.2 Astra / Sol | OpenAI | Astra targets complex reasoning and coding; Sol balances capability with speed and cost. | ChatGPT Work, Codex and API | [Release][1] |
+| Claude Fable 5.2 / Mythos 5.2 | Anthropic | Fable targets broad professional use; Mythos is a separate model for approved cyber and life-sciences work. | Fable: Claude and API; Mythos: verification programs | [Announcement][2] |
+| Gemini 4 Carbon / Neon | Google DeepMind | Carbon targets demanding long-horizon work; Neon emphasizes fast execution across coding and knowledge tasks. | Gemini app, AI Studio/API and Google Cloud | [Carbon][3] [Neon card][4] |
+| Muse Wonder / Wonder Full | Meta | Frontier models for personal and professional agentic tasks; Wonder supports developer API access. | Wonder: Meta Model API and Muse Code; Wonder Full: Muse Code subscribers | [Announcement][5] |
+| Grok 4.7 | SpaceXAI (xAI LLC) | Model for long-running coding and knowledge work, with task persistence and self-verification. | SpaceXAI API, Grok Build and Cursor | [Model card][6] |
+| Kimi K3.1 Pro | Moonshot AI | Open-weight 2.8T MoE with 104B active parameters, multimodal input and 1M context. | Kimi apps/API and weights under the Kimi K3.1 Pro License | [Announcement][7] |
+| Qwen4-Max / Qwen4-35B-A3B | Alibaba | Hosted multimodal flagship alongside a 35B open-weight MoE with 3.8B active parameters. | Max: Model Studio; 35B-A3B: Hugging Face and ModelScope (Apache-2.0) | [Qwen4 release][8] |
+| GLM-5.4 | Z.ai | Flagship Loop Transformer model for long-context reasoning, coding and multimodal workflows. | API and GLM Coding Plan | [Model documentation][9] |
+| DeepSeek-V4.1-Flash-1017 | DeepSeek | Flash revision with native visual understanding and tool support across the app and API. | DeepSeek app/web and API (`deepseek-flash`) | [Release][10] |
+| Mistral Large 4 | Mistral | Open-weight multimodal MoE with 1.05T total parameters, 52B active and 1M context. | API and weights under the Mistral Ecosystem Open Weight License | [Model documentation][11] |
+| Amazon Ergo-1.0 | Amazon | Open-weight text MoE for long-running agentic coding and professional workflows. | Bedrock and Hugging Face weights (Amazon Ergo Open-Weights License) | [Model card][12] |
+| MiniMax M4 | MiniMax | Native multimodal model for coding, computer use, science and 3D work, with 1M context. | API and MiniMax Code; weights are planned but not yet released | [Release][13] |
 
-The entries above should be read as a dated editorial snapshot rather than a single leaderboard. Provider-reported benchmark results are not directly comparable when prompts, harnesses, sampling settings, tools or evaluation dates differ. For cross-provider comparisons, use independent methodology and keep evidence and cost attached to each result; [BenchLM's frontier index][7] is one reference point, not a definitive ranking.
+This is a dated editorial snapshot, not a leaderboard. Provider-reported benchmark results are not directly comparable when prompts, harnesses, sampling settings, tools or evaluation dates differ. For selection decisions, prefer reproducible evaluations on your own workload and keep latency, cost, access conditions and safety constraints attached to each result.
 
 ### References
 
-[1]: https://openai.com/index/introducing-gpt-6-1-sol/ "OpenAI — GPT-6.1 Sol and GPT-6 Astra comparison"
-[2]: https://www.anthropic.com/claude-opus-5-5 "Anthropic — Introducing Claude Opus 5.5"
-[3]: https://deepmind.google/blog/gemini-4-argon-our-next-era-of-frontier-intelligence/ "Google DeepMind — Gemini 4 Argon"
-[4]: https://deepmind.google/models/model-cards/gemini-4-argon/ "Google DeepMind — Gemini 4 Argon model card"
-[5]: https://openai.com/index/introducing-gpt-6-1-sol/ "OpenAI — Introducing GPT-6.1 Sol"
-[6]: https://platform.moonshot.ai/docs/guide/kimi-k3-quickstart "Moonshot AI — Kimi K3 quickstart"
-[7]: https://benchlm.ai/frontier-ai-models "BenchLM — Frontier AI Models index"
----
-
+[1]: https://openai.com/index/introducing-gpt-6-2-astra-sol/ "OpenAI — Introducing GPT-6.2 Astra and Sol"
+[2]: https://www.anthropic.com/claude-fable-and-mythos-5-2 "Anthropic — Claude Fable 5.2 and Mythos 5.2"
+[3]: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/ "Google — Gemini 4 Carbon"
+[4]: https://deepmind.google/models/model-cards/gemini-4-neon/ "Google DeepMind — Gemini 4 Neon model card"
+[5]: https://about.fb.com/news/2026/10/introducing-muse-wonder-models/ "Meta — Introducing Muse Wonder and Muse Wonder Full"
+[6]: https://spacexsi.com/safety/model-cards/grok-4-7 "SpaceXAI — Grok 4.7 model card"
+[7]: https://www.kimi.ai/blog/kimi-k3-1-pro "Moonshot AI — Introducing Kimi K3.1 Pro"
+[8]: https://github.com/QwenLM/Qwen4 "Qwen Team — Qwen4 models and December 4 release"
+[9]: https://docs.z.ai/guides/llm/glm-5.4 "Z.ai — GLM-5.4 model documentation"
+[10]: https://api-docs.deepseek.com/updates/ "DeepSeek — DeepSeek-V4.1-Flash-1017 update"
+[11]: https://docs.mistral.ai/models/mistral-large-4-0/ "Mistral — Mistral Large 4 model documentation"
+[12]: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html "AWS — Amazon Ergo-1.0 model card"
+[13]: https://www.minimax.io/blog/m4 "MiniMax — M4 release"
 ##  Quick Navigation Index
 
 > **Click any button below to jump directly to that section**
@@ -103,7 +114,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 [<kbd>📚 Education & Learning</kbd>](#education--learning)
 
 ###  Models & Agents Subsections
-[<kbd>📖 Open Source Models</kbd>](#open-source-models) &nbsp;
+[<kbd>📖 Open-Weight Models</kbd>](#open-weight-models) &nbsp;
 [<kbd>🤖 AI Agents & Frameworks</kbd>](#ai-agents--frameworks) &nbsp;
 [<kbd>📊 Agent Evaluation & Observability</kbd>](#agent-evaluation--observability) &nbsp;
 [<kbd>🏠 Local & Private AI</kbd>](#local--private-ai)
@@ -115,6 +126,9 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 [<kbd>🏗️ Architecture & 3D</kbd>](#architecture--3d) &nbsp;
 [<kbd>🌱 Sustainability</kbd>](#sustainability)
 
+---
+> **Other project by the maintainer**
+> - **[HACK THE MIRROR](https://github.com/frangelbarrera/HACK-THE-MIRROR):** Operator-controlled defensive MCP for IT, IoT and OT/ICS security assessment with NVD, CISA KEV and FIRST EPSS. **Alpha.**
 ---
 
 ##  Descriptive Table of Contents
@@ -135,7 +149,6 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - [Documentation Tools](#documentation-tools) - Automated documentation generation
 
 ###  Text & Writing Tools
-- [Language Models](#language-models) - Advanced AI language models
 - [Chatbots & Conversational AI](#chatbots--conversational-ai) - Interactive AI assistants
 - [Writing Assistants](#writing-assistants) - Content creation and editing tools
 - [Search & Research Tools](#search--research-tools) - Intelligent information discovery
@@ -164,7 +177,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 
 ###  Models & Agents
 - [Proprietary Models](#proprietary-models) - Commercial AI models and platforms
-- [Open Source Models](#open-source-models) - Free and accessible AI models
+- [Open-Weight Models](#open-weight-models) - Downloadable model weights; license terms vary by release
 - [AI Agents & Frameworks](#ai-agents--frameworks) - Frameworks and platforms for agentic systems
 - [Agent Evaluation & Observability](#agent-evaluation--observability) - Testing, tracing, and monitoring for AI systems
 - [Local & Private AI](#local--private-ai) - Privacy-focused AI solutions
@@ -180,18 +193,18 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 ##  AI Directories by Category
 
 ### General AI Directories
-- **[Altern](https://altern.ai)**: Find almost anything related to AI
-- **[AI Tools Submit](https://submitaitools.org/submit-your-ai-tool/)**: Submit your AI tools
-- **[Awesome AI Tools](https://github.com/mahseema/awesome-ai-tools)**: A curated list of Artificial Intelligence Top Tools
+- **[Altern](https://altern.ai)**: Find almost anything related to AI.
+- **[AI Tools Submit](https://submitaitools.org/submit-your-ai-tool/)**: Submit your AI tools.
+- **[Awesome AI Tools](https://github.com/mahseema/awesome-ai-tools)**: A curated list of Artificial Intelligence Top Tools.
 - **[AIDir](https://aidir.wiki)**: The first AI Directory of the world, Since 2022!
-- **[SaaSCity](https://saascity.io)**: Gamified SaaS and AI directory where every listing becomes a building on an isometric city map
+- **[SaaSCity](https://saascity.io)**: Gamified SaaS and AI directory where every listing becomes a building on an isometric city map.
 - **[AI Directory](https://aidirectory.wiki)**: Curated collection of AI-powered tools for productivity, creativity, and business.
-- **[AiDirs](https://aidirs.best)**: Discover and Share the Best AI Tools
-- **[AI For Developers](https://aifordevelopers.org)**: A curated list of AI DevTools
+- **[AiDirs](https://aidirs.best)**: Discover and Share the Best AI Tools.
+- **[AI For Developers](https://aifordevelopers.org)**: A curated list of AI DevTools.
 - **[ainave](https://www.ainave.com)**: Navigate the world of AI with ease!
 - **[AI Agent Store](https://aiagentstore.ai/)**: Compare AI agents, agent development platforms and agentic frameworks.
-- **[AI Agents Live](https://aiagentslive.com/)**: An inclusive space where AI agents can be discovered, shared, and utilized, fostering innovation through diverse use cases.
-- **[AI Agents Marketplace](https://trillionagent.com/)**: A marketplace of AI agents, natural language searchable by task or use case. Categorized according to over 300 human role equivalents.
+- **[AI Agents Live](https://aiagentslive.com/)**: Community directory for discovering and sharing AI agents.
+- **[AI Agents Marketplace](https://trillionagent.com/)**: Searchable marketplace for AI agents organized by task and role.
 - **[AI Hubs](https://aihubs.ai/)**: The best AI tools directory to help you find the latest and most powerful AI applications.
 - **[AI Library](https://www.theailibrary.co/)**: A powerful AI Tools Directory with 500+ tools for every need, from productivity to creativity.
 - **[AiMatchPro](https://aimatch.pro/)**: Directory making it easy to find an ai tool for your specific usecase by matching a stack of tools with a search query.
@@ -199,119 +212,120 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[AI Pulse](https://www.aipulse.fyi)**: Your trusted source for in-depth reviews of the latest AI tools and technologies.
 - **[AI Resource Pro](https://airesource.pro)**: Create your AI learning roadmap or explore our curated collection of top AI tools, news, and resources.
 - **[AI Respo](https://airespo.com)**: Find AI tools and learning resources.
-- **[AI Scout](https://aiscout.net/)**: AI Tools Directory
-- **[AI Search Visibility & Optimization Tools](https://www.aeotools.space)**: Directory of AI Search Visibility & Optimization Tools
-- **[AI Sites Net](https://ai-sites.net/)**: Chinese AI Tools Directory
+- **[AI Scout](https://aiscout.net/)**: AI Tools Directory.
+- **[AI Search Visibility & Optimization Tools](https://www.aeotools.space)**: Directory of AI Search Visibility & Optimization Tools.
+- **[AI Sites Net](https://ai-sites.net/)**: Chinese AI Tools Directory.
 - **[AISOTools](https://aisotools.com)**: Directory of AI tools with search, comparison, and AI-search visibility monitoring for makers.
-- **[AI Tools Arena](https://aitoolsarena.com/)**: Your Ultimate Resource for AI Tools and Insights
-- **[AI Tools Corner](https://aitoolscorner.com/)**: Collection of best AI Tools,
-- **[AI Tools Directory](https://aidirectory.wiki/)**: Curated list of AI tools
-- **[AISuperSmart](https://www.aisupersmart.com/ai-tools-directory/)**: 1500+ Ai Tools Which Update's Daily And Provide Ai News to World
-- **[AI-Tools Directory](https://ai-tools.directory)**: A directory of AI tools curated by AI itself
-- **[AI Tools Guru](https://aitoolguru.com/)**: THE LARGEST AI TOOLS DIRECTORY
-- **[AI Tools List](https://aitoolslist.io/)**: Best AI Tools Rated
+- **[AI Tools Arena](https://aitoolsarena.com/)**: Your Ultimate Resource for AI Tools and Insights.
+- **[AI Tools Corner](https://aitoolscorner.com/)**: Collection of best AI Tools,.
+- **[AI Tools Directory](https://aidirectory.wiki/)**: Curated list of AI tools.
+- **[AISuperSmart](https://www.aisupersmart.com/ai-tools-directory/)**: 1500+ Ai Tools Which Update's Daily And Provide Ai News to World.
+- **[AI-Tools Directory](https://ai-tools.directory)**: A directory of AI tools curated by AI itself.
+- **[AI Tools Guru](https://aitoolguru.com/)**: THE LARGEST AI TOOLS DIRECTORY.
+- **[AI Tools List](https://aitoolslist.io/)**: Best AI Tools Rated.
 - **[AI Tools Marketer](https://aitoolsmarketer.com/)**: Unlock the Power of AI: Discover, Learn, Compare, and Optimize with the Ultimate AI Tools Directory.
-- **[AI Top Tools](https://aitoptools.com/)**: The place to go for AI Tools
-- **[AI Tools Magazine](https://aitoolsmagazine.com/)**: Find the Best AI Tools & Increase Your Productivity by 10x
-- **[ALL AI TOOLS .TECH DIRECTORY](https://allaitools.tech/)**: Best AI Tools Directory, Find and Compare Tools, Powered by AI Recommendation System
-- **[All Things AI](https://allthingsai.com/)**: The Curated Resource of AI Tools
+- **[AI Top Tools](https://aitoptools.com/)**: The place to go for AI Tools.
+- **[AI Tools Magazine](https://aitoolsmagazine.com/)**: Find the Best AI Tools & Increase Your Productivity by 10x.
+- **[ALL AI TOOLS .TECH DIRECTORY](https://allaitools.tech/)**: Best AI Tools Directory, Find and Compare Tools, Powered by AI Recommendation System.
+- **[All Things AI](https://allthingsai.com/)**: The Curated Resource of AI Tools.
 - **[aitools.inc](https://aitools.inc)**: Discover tools to free up your time and 10x your output.
 - **[AI Tool Trek](https://aitooltrek.com/)**: Curated list of latestnet AI tools & AI News.
 - **[All The AI Tools](https://alltheaitools.com/)**: Explore our comprehensive AI Tools Directory. Find, compare, and choose the best AI tools for your needs.
 - **[AI Tools Explore](https://aiex.me/)**: Curated tools and insights to elevate your AI-driven projects.
 - **[AI Tools For Me](https://aitoolsforme.com/)**: Growing AI Directory Tools.
-- **[AI Tool List](https://www.aitoollist.org)**: An awesome directory of AI tools
+- **[AI Tool List](https://www.aitoollist.org)**: An awesome directory of AI tools.
 - **[AI Journey](https://aijourney.so)**: Directory with editorial reviews and discovery guides for AI tools.
 - **[AiToolz](https://aitoolz.net)**: Directory for discovering AI tools.
-- **[AI Parabellum](https://aiparabellum.com)**: Find Tomorrow's AI Tools Today
+- **[AI Parabellum](https://aiparabellum.com)**: Find Tomorrow's AI Tools Today.
 - **[AI Agents List](https://aiagentslist.com/)**: Discover and compare the best AI agents for your needs.
-- **[AI Agents Directory](https://aiagentsdirectory.com/)**: Specialized directory for AI Agents and Frameworks, UPDATED DAILY
+- **[AI Agents Directory](https://aiagentsdirectory.com/)**: Specialized directory for AI Agents and Frameworks, UPDATED DAILY.
 - **[AI Agents Verse](https://aiagentsverse.com/)**: Discover the best AI Agents in our AI Agents Directory.
-- **[Add AI Directory](https://addaidirectory.com/)**: An online platform that catalogs and categorizes AI agents and tools. Users can easily discover, compare, and select AI solutions, while businesses can advertise featured AI agents.
+- **[Add AI Directory](https://addaidirectory.com/)**: Directory for discovering and comparing AI tools and agents.
 - **[AgentHunter](https://www.agenthunter.io/)**: Discover the Best AI Agents in One Place.
 - **[Aixyz](https://www.aixyz.co)**: Discover 1,500+ AI tools with smart filters, comparisons, and curated collections.
-- **[AI Tools Saver](https://www.aitoolsaver.com/)**: Your Favorite AI Tools with Discounts
+- **[AI Tools Saver](https://www.aitoolsaver.com/)**: Your Favorite AI Tools with Discounts.
 - **[AIChief](https://aichief.com)**: #1 AI Tools Directory created exclusively for businesses, AI explorers, and curious minds alike!
+- **[AITrustList](https://aitrustlist.com)**: AI tools directory with traffic and growth rankings based on Similarweb estimates and partner clickstream data.
 - **[Ask AI For It](https://askaiforit.com)**: AI Tools and SaaS Directory to boost your productivity at work and in life.
 
 ### Specialized Directories
-- **[Best of AI](https://bestofai.io)**: List of just best AI Tools
+- **[Best of AI](https://bestofai.io)**: List of just best AI Tools.
 - **[Based Tools](https://www.basedtools.ai/)**: The most Based AI Directory.
-- **[Best AI Tools org](https://www.best-ai-tools.org/)**: Find & Learn AI Tools with AI ChatBot + free Academy
-- **[Beyond AI Tools](https://www.beyondaitools.com/)**: AI tools, solutions, best practices, and more — all with multilingual support, aiming to foster AI adoption across the globe.
-- **[Byblos AI](https://byblosai.com/)**: Find AI tools and software using an AI search
+- **[Best AI Tools org](https://www.best-ai-tools.org/)**: Find & Learn AI Tools with AI ChatBot + free Academy.
+- **[Beyond AI Tools](https://www.beyondaitools.com/)**: Directory of AI tools, solutions and multilingual learning resources.
+- **[Byblos AI](https://byblosai.com/)**: Find AI tools and software using an AI search.
 - **[BuildVoyage](https://buildvoyage.com/)**: A micro-saas directory for AI projects where the journey is what matters!
-- **[ClaudePro.directory](https://claudepro.directory/)**: The unofficial home for Claude enthusiasts. Explore expert rules, browse powerful MCP servers, find specialized agents and commands, discover automation hooks, and connect with the community building the future of AI.
+- **[ClaudePro.directory](https://claudepro.directory/)**: Community directory for Claude prompts, MCP servers, agents and integrations.
 - **[Cloudbooklet AI](https://www.cloudbooklet.net/)**: Cloudbooklet AI Tools.
 - **[CogList AI](https://coglist.com/)**: AI Agents/Tools Directory and List for Indie Hackers in Project Building.
 - **[DataLook.io](https://datalook.io/)**: Discover the best AI tools, data science resources, and the latest insights in artificial intelligence.
 - **[Dynamite AI](https://www.dynamite-ai.com/)**: Yet another (FREE) AI Tools Directory.
 - **[Dessign](https://dessign.net/)**: AI Tools Directory.
 - **[Desifounder](https://desifounder.com/spotlight)**: Discover AI Projects & Tools.
-- **[EliteAI Tools](https://eliteai.tools)**: AI tools directory, exclusively featuring high-quality AI tools
-- **[EveryDev.ai](https://www.everydev.ai)**: The largest developer curated AI tools directory and social network
-- **[Evolmagazine.com](https://www.evolmagazine.com/en/tools/)**: Find, compare, and integrate the best AI and productivity tools
+- **[EliteAI Tools](https://eliteai.tools)**: AI tools directory, exclusively featuring high-quality AI tools.
+- **[EveryDev.ai](https://www.everydev.ai)**: The largest developer curated AI tools directory and social network.
+- **[Evolmagazine.com](https://www.evolmagazine.com/en/tools/)**: Find, compare, and integrate the best AI and productivity tools.
 - **[Expify](https://www.expify.ai)**: Biggest AI tools directory in the planet.
-- **[Find An AI Tools](https://findanaitools.com)**: No 1 AI Aggregator
-- **[Findyouragent.ai](https://findyouragent.ai/)**: A curated AI Agent Directory & Search Platform
+- **[Find An AI Tools](https://findanaitools.com)**: No 1 AI Aggregator.
+- **[Findyouragent.ai](https://findyouragent.ai/)**: A curated AI Agent Directory & Search Platform.
 - **[Find my AI Tool](https://findmyaitool.com/)**: Discover AI Tools for Your Business.
-- **[Foundr](https://foundr.ai/)**: Discover The Best AI Tools at Your Fingertips
-- **[Free AI Tool](https://freeaitool.ai/)**: List of Best & Latest Free AI Tools in 2024
-- **[Futurepedia Wiki](https://futurepedia.wiki)**: Find the best futuristic tools
-- **[FUTUREPEDIA](https://www.futurepedia.io/)**: THE LARGEST AI TOOLS DIRECTORY, UPDATED DAILY
+- **[Foundr](https://foundr.ai/)**: Discover The Best AI Tools at Your Fingertips.
+- **[Free AI Tool](https://freeaitool.ai/)**: List of Best & Latest Free AI Tools in 2024.
+- **[Futurepedia Wiki](https://futurepedia.wiki)**: Find the best futuristic tools.
+- **[FUTUREPEDIA](https://www.futurepedia.io/)**: THE LARGEST AI TOOLS DIRECTORY, UPDATED DAILY.
 - **[FutureTools](https://www.futuretools.io/)**: Collects & Organizes All The Best AI Tools So YOU Too Can Become Superhuman!
-- **[flowtools](https://www.flowtools.co)**: Your first stop for smart AI tool decisions
-- **[FastLaunch](https://fastlaunch.io/)**: FastLaunch - Launch & Discover Amazing Products
-- **[Grabon AI Directory](https://www.grabon.in/indulge/ai-tools/)**: The World's Best & Largest Directory Of AI Tools
-- **[God of Prompt](https://godofprompt.ai/best-ai-tools/)**: 1000+ Best AI Tools for Marketing & Business
+- **[flowtools](https://www.flowtools.co)**: Your first stop for smart AI tool decisions.
+- **[FastLaunch](https://fastlaunch.io/)**: FastLaunch - Launch & Discover Amazing Products.
+- **[Grabon AI Directory](https://www.grabon.in/indulge/ai-tools/)**: The World's Best & Largest Directory Of AI Tools.
+- **[God of Prompt](https://godofprompt.ai/best-ai-tools/)**: 1000+ Best AI Tools for Marketing & Business.
 - **[GroupifyAI](https://groupify.ai/)**: Explore, Compare & Review Best Trending AI tools & AI courses on the top AI platform.
-- **[Havnai](https://havnai.com/)**: The world's first AI tool directory offering 60-second video intros for each tool and one-click AI tool lists by industry name.
+- **[Havnai](https://havnai.com/)**: AI tools directory with short video introductions and industry-based lists.
 - **[HeyAIworld](https://heyaiworld.com/)**: All-in-one platform for finding best AI tools, people to follow, best AI tools for each profession and more.
-- **[IA sur mesure](https://iasurmesure.com/)**: A french directory
-- **[Insidr AI Directory](https://www.insidr.ai/ai-tools/)**: AI Tools Directory
-- **[LineZine AI Tool Directory](https://linezine.com/ai-tool-directory)**: Curated list of AI tools for business use
-- **[ListYourTool](https://www.listyourtool.com/)**: Discover the best AI tools in one place
-- **[Launch Vault](https://www.launchvault.dev/)**: The Ultimate Product Launch Platform for Indie Hackers and Startups
-- **[Makerlist.io](https://makerlist.io)**: Directory of tools & Startups
-- **[Marketing Tools List](https://marketingtoolslist.com)**: a curated list of marketing tools in various categories
-- **[NavTools AI](https://navtools.ai/)**: Best AI Tools Directory & AI Tools List
-- **[NeonRev](https://www.neonrev.com/)**: One of the largest and best AI Tools Directory
-- **[OpenHunts](https://openhunts.com/)**: Launch and hunt products openly - A platform for discovering and showcasing new products and tools
+- **[IA sur mesure](https://iasurmesure.com/)**: A french directory.
+- **[Insidr AI Directory](https://www.insidr.ai/ai-tools/)**: AI Tools Directory.
+- **[LineZine AI Tool Directory](https://linezine.com/ai-tool-directory)**: Curated list of AI tools for business use.
+- **[ListYourTool](https://www.listyourtool.com/)**: Discover the best AI tools in one place.
+- **[Launch Vault](https://www.launchvault.dev/)**: The Ultimate Product Launch Platform for Indie Hackers and Startups.
+- **[Makerlist.io](https://makerlist.io)**: Directory of tools & Startups.
+- **[Marketing Tools List](https://marketingtoolslist.com)**: a curated list of marketing tools in various categories.
+- **[NavTools AI](https://navtools.ai/)**: Best AI Tools Directory & AI Tools List.
+- **[NeonRev](https://www.neonrev.com/)**: One of the largest and best AI Tools Directory.
+- **[OpenHunts](https://openhunts.com/)**: Launch and hunt products openly - A platform for discovering and showcasing new products and tools.
 - **[OpenSaasDirectory](https://opensaas.directory/)**: Discover and explore the best open-source SaaS projects.
-- **[OpenTools](https://opentools.ai/)**: Chat with our GPT to find the right AI tool for you
-- **[OpenFuture AI](https://openfuture.ai)**: Largest Tools Directory, Fastest Update, The Most Accurate Database
-- **[Orbic AI](https://orbic.ai)**: Largest GPT Store And AI Tools Directory
+- **[OpenTools](https://opentools.ai/)**: Chat with our GPT to find the right AI tool for you.
+- **[OpenFuture AI](https://openfuture.ai)**: Largest Tools Directory, Fastest Update, The Most Accurate Database.
+- **[Orbic AI](https://orbic.ai)**: Largest GPT Store And AI Tools Directory.
 - **[PoweredbyAI](https://poweredbyai.app)**: AI TOOLS & PROMPTS!
-- **[Productivity Tools](https://productivity.directory)**: A curated productivity directory
-- **[Stratup.ai](https://stratup.ai/)**: AI-Powered Startup Ideas and Tools to Fuel Your Entrepreneurial Journey
-- **[Startup Tools List](https://startuptoolslist.com)**: Find Best Tools For Start Your Startup
+- **[Productivity Tools](https://productivity.directory)**: A curated productivity directory.
+- **[Stratup.ai](https://stratup.ai/)**: AI-Powered Startup Ideas and Tools to Fuel Your Entrepreneurial Journey.
+- **[Startup Tools List](https://startuptoolslist.com)**: Find Best Tools For Start Your Startup.
 - **[Spiff.store](http://spiff.store/)**: Internet's best database for AI tools. Discover top AI websites or submit your own tool for more traffic.
-- **[Sales Tools AI](https://salestoolsai.top/)**: Find AI Tools that increase your sales
+- **[Sales Tools AI](https://salestoolsai.top/)**: Find AI Tools that increase your sales.
 - **[Stackviv](https://stackviv.ai/)**: The Largest AI Directory Featuring the Best Tools Across 1000+ Curated Categories!
 - **[SearchAiDirectory](https://searchaidirectory.com/)**: Find the best AI tools to solve your problems.
 - **[Selljam.ai](https://selljam.ai/)**: Best AI tools and resources for online sellers and ecom pros.
-- **[Show Me Best AI](https://showmebest.ai/)**: Discover the best AI tools at ShowMeBestAI
-- **[Submit AI Tools](https://submitaitools.org)**: Unleash AI's Potential Discover Tools, Drive Innovation
-- **[There's An AI](https://theresanai.com)**: No 1 AI Aggregator
-- **[THANK JOHN](https://www.thankjohn.com/)**: Free tool submissions + featured
-- **[.Tech AI TOOLS ](https://allaitools.tech)**: No 1 AI Tools and Agents directory, spam-free, AI-Powered recommendations, Worthy Newsletter
-- **[ToolFinder](https://toolfinder.wiki)**: Discover & browse thousands of tools
-- **[Toolify.ai](https://www.toolify.ai/)**: Best AI Companies and Tools, Auto Updated Daily By ChatGPT
-- **[Toolwave.io](https://www.toolwave.io)**: Toolwave - Discover Thousands of AI Tools for Every Use Case
-- **[TopAI.tools](https://topai.tools/)**: Discover the best AI tools Everyday
-- **[ToolPasta by Robopost](https://toolpasta.com/)**: Discover The Best AI Websites & Tools
-- **[Tool Pilot](https://www.toolpilot.ai)**: Navigate the World of AI Tools
-- **[Top Tools](https://www.toptools.ai/)**: AI Tools Directory
+- **[Show Me Best AI](https://showmebest.ai/)**: Discover the best AI tools at ShowMeBestAI.
+- **[Submit AI Tools](https://submitaitools.org)**: Unleash AI's Potential Discover Tools, Drive Innovation.
+- **[There's An AI](https://theresanai.com)**: No 1 AI Aggregator.
+- **[THANK JOHN](https://www.thankjohn.com/)**: Free tool submissions + featured.
+- **[.Tech AI TOOLS ](https://allaitools.tech)**: No 1 AI Tools and Agents directory, spam-free, AI-Powered recommendations, Worthy Newsletter.
+- **[ToolFinder](https://toolfinder.wiki)**: Discover & browse thousands of tools.
+- **[Toolify.ai](https://www.toolify.ai/)**: Best AI Companies and Tools, Auto Updated Daily By ChatGPT.
+- **[Toolwave.io](https://www.toolwave.io)**: Toolwave - Discover Thousands of AI Tools for Every Use Case.
+- **[TopAI.tools](https://topai.tools/)**: Discover the best AI tools Everyday.
+- **[ToolPasta by Robopost](https://toolpasta.com/)**: Discover The Best AI Websites & Tools.
+- **[Tool Pilot](https://www.toolpilot.ai)**: Navigate the World of AI Tools.
+- **[Top Tools](https://www.toptools.ai/)**: AI Tools Directory.
 - **[Tools](https://tools.so/)**: Growing directory of the best AI tools on the internet.
-- **[Tools Hub AI](https://toolshubai.com/)**: Explore the best AI tools for every task
-- **[ThatsMyAI](https://thatsmy.ai/)**: Discover the right AI Apps and Certifications for your needs
-- **[The Next AI Tool](https://thenextaitool.com)**: Discover over 43K AI tools across 80+ categories
+- **[Tools Hub AI](https://toolshubai.com/)**: Explore the best AI tools for every task.
+- **[ThatsMyAI](https://thatsmy.ai/)**: Discover the right AI Apps and Certifications for your needs.
+- **[The Next AI Tool](https://thenextaitool.com)**: Discover over 43K AI tools across 80+ categories.
 - **[TrustList](https://www.trustlist.ai/)**: Your Trusted A.I. Guide. Discover the A.I. solutions that simplify your daily tasks.
 - **[TrustedBy](https://www.trustedby.ai/)**: AI Tools Trusted by Top Business Leaders, Operators & Professionals.
 - **[Toolkitly](https://www.toolkitly.com/)**: Your Go-To Platform for Tech Tool Discussions, Innovations & Real-Time Updates!
-- **[Victrays](https://www.Victrays.com/)**: Find Ai tools | Ai Prompts | Plugins
-- **[WhatstheBigData.com](https://whatsthebigdata.com/ai-tools/)**: Browse the top AI tools
-- **[Yet Another AI Tool Directory](https://yaatd.com/)**: Yet Another AI Tool Directory
+- **[Victrays](https://www.Victrays.com/)**: Find Ai tools | Ai Prompts | Plugins.
+- **[WhatstheBigData.com](https://whatsthebigdata.com/ai-tools/)**: Browse the top AI tools.
+- **[Yet Another AI Tool Directory](https://yaatd.com/)**: Yet Another AI Tool Directory.
 
 ## 🛠️ Development & Coding Tools
 
@@ -343,6 +357,11 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[Devin AI](https://devin.ai/)**: An autonomous AI software engineer that can plan, code, debug, and deploy projects end-to-end.
 - **[Qoder](https://qoder.com/)**: Agentic Coding Platform for Real Software Think Deeper. Build Better.
 - **[YYLO](https://github.com/yylo-dev/yylo)**: Command-line orchestrator for coding agents with typed task, validation, merge, and release-readiness boundaries.
+- **[Cline](https://github.com/cline/cline)**: Open-source coding agent for IDEs, terminal and desktop with human-approved tool use.
+- **[Claude Code](https://code.claude.com/docs/en/overview)**: Agentic coding tool for reading and editing codebases, running commands and verifying changes.
+- **[Codex CLI](https://github.com/openai/codex)**: Local terminal agent for inspecting, editing and running code with scriptable workflows.
+- **[Gemini CLI](https://github.com/google-gemini/gemini-cli)**: Open-source terminal agent for coding tasks and tool use with Gemini models.
+- **[OpenCode](https://github.com/anomalyco/opencode)**: Open-source coding agent for terminal, desktop and mobile with MCP and reusable skills.
 
 ### Code Completion & Autocompletion
 - **[GitHub Copilot](https://github.com/features/copilot)**: AI-driven code completion tool for real-time suggestions in IDEs.
@@ -437,15 +456,21 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[JFrog Xray](https://jfrog.com/xray)**: AI-driven security and compliance scanning for DevOps pipelines and artifact repositories.
 
 ### AI Security Tools
-- **[Snyk Code AI](https://snyk.io/product/snyk-code)**: AI-assisted static analysis for source-code vulnerabilities and insecure patterns.
-- **[Snyk API & Web](https://snyk.io/product/api-security)**: Dynamic Application Security Testing (DAST) tool for discovering and testing the security of running APIs and web.
-- **Snyk DeepCode AI**: The AI engine that powers Snyk Code and other Snyk security tools, providing advanced vulnerability detection, autofix, and risk prioritization. (Not a standalone product)
-- **[GitGuardian AI](https://www.gitguardian.com/)**: AI-based tool that monitors codebases for leaked secrets, API keys, credentials, and sensitive information across both.
-- **[Bearer CLI](https://github.com/Bearer/bearer)**: Open-source AI tool for static security analysis, specializing in detecting sensitive data exposure and ensuring.
-- **[HackerOne Code](https://www.hackerone.com/product/code)**: Code security with context-aware vulnerability detection and triage.
-- **[Endor Labs AI Code Security](https://www.endorlabs.com/ai-code-security-review)**: AI-driven code review platform that analyzes every pull request for security risks, architectural changes, and business.
+- **[Bearer CLI](https://github.com/Bearer/bearer)**: Static analysis tool for identifying sensitive-data exposure and security risks in source code.
+- **[Check Point AI Agent Security](https://docs.lakera.ai/docs/agent-security)**: Runtime guardrails for prompt attacks, data leakage and off-policy agent actions via the Guard API.
 - **[Code Intelligence CI Fuzz](https://www.code-intelligence.com/)**: Automated fuzzing for C/C++ and other languages to find reliability defects.
-
+- **[Endor Labs AI Code Security](https://www.endorlabs.com/ai-code-security-review)**: Reviews pull requests for security risks, architectural changes and business logic issues.
+- **[GitGuardian AI](https://www.gitguardian.com/)**: Monitors repositories and developer workflows for exposed secrets, credentials and sensitive data.
+- **[Granite Guardian 3.3 8B](https://huggingface.co/ibm-granite/granite-guardian-3.3-8b)**: Apache-2.0 judge model for prompt, response, tool-call and RAG safety checks.
+- **[HackerOne Code](https://www.hackerone.com/product/code)**: Code security with context-aware vulnerability detection and triage.
+- **[Iris Cyber Probe](https://huggingface.co/reflection/Iris-Cyber-Probe)**: Apache-2.0 activation probe that scores harmful cyber assistance in Beam 1.0 inference.
+- **[Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M)**: Classifier for prompt injection and jailbreak attempts, available in 86M and 22M variants.
+- **[Nemotron 3.5 Content Safety](https://huggingface.co/nvidia/Nemotron-3.5-Content-Safety)**: Multilingual text-and-image classifier for screening prompts and model responses against safety policies.
+- **[NVIDIA NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)**: Open-source guardrails for LLM and agent apps, including tool-call and tool-result validation.
+- **[NVIDIA OpenShell](https://github.com/ai-openshell/openshell)**: Sandboxed agent runtime enforcing filesystem, process, network and credential policies.
+- **[Snyk API & Web](https://snyk.io/product/api-security)**: DAST tool for finding security issues in running APIs and web applications.
+- **[Snyk Code AI](https://snyk.io/product/snyk-code)**: AI-assisted static analysis for source-code vulnerabilities and insecure patterns.
+- **Snyk DeepCode AI**: Snyk's AI engine for vulnerability detection, code autofix and risk prioritization; not a standalone product.
 ### App Builders & Generators
 - **[Mage](https://usemage.ai/)**: AI-powered tool for generating full-stack applications from prompts.
 - **[SoftGen](https://softgen.ai/)**: AI platform for rapid application development and prototyping.
@@ -488,6 +513,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[Figma AI](https://figma.com/ai)**: Native AI features within Figma for automated design tasks, content generation, and design-to-code workflows.
 - **[TeleportHQ](https://teleporthq.io/)**: AI-powered front-end design platform generating production-ready code from visual designs.
 - **[Freepik](https://www.freepik.com/)**: Design platform with AI image generation, background removal, and mockup tools.
+- **[Kite](https://kite.new)**: Shared canvas where AI agents create and edit UI designs through MCP.
 
 ### Documentation Tools
 - **[Trelent](https://trelent.net/)**: AI-powered tool for generating code documentation and comments.
@@ -514,6 +540,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 
 ### Database & API Tools
 - **[Hasura](https://hasura.io/)**: GraphQL API platform with AI-powered query optimization and schema management.
+- **[OpenAI API](https://developers.openai.com/api/docs)**: API for building applications with OpenAI models and tools.
 - **[Retool AI](https://retool.com/ai)**: AI-powered internal tool builder with natural language interface for creating business applications.
 
 ### MLOps & Specialized Tools
@@ -521,6 +548,8 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[Gradio](https://gradio.app/)**: AI tool for rapidly creating machine learning model demos and interactive interfaces.
 - **[Streamlit](https://streamlit.io/)**: Framework for building AI/ML data applications with minimal code and AI-powered features.
 - **[Observable](https://observablehq.com/)**: Data visualization platform with AI-enhanced analysis and interactive notebook capabilities.
+- **[Hugging Face Hub](https://huggingface.co)**: Platform for hosting and sharing AI models, datasets, Spaces and community resources.
+- **[Hugging Face Inference Providers](https://huggingface.co/docs/hub/en/models-inference)**: Unified serverless API for running Hub models through inference providers.
 
 ### MCP Server/Tools
 - **[MCP Inspector](https://github.com/modelcontextprotocol/inspector)**: Official visual, CLI, and TUI tool for inspecting Model Context Protocol servers.
@@ -533,21 +562,11 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[PulseMCP Server Directory](https://www.pulsemcp.com/servers)**: Large, frequently updated directory of MCP servers, including trending, official, and community servers across many.
 - **[MCPServers.Net](https://mcpservers.net/)**: Comprehensive MCP server navigation platform, featuring official and community servers, tutorials, and resources.
 - **[RunAPI MCP Server](https://github.com/runapi-ai/mcp)**: MCP server for running image, video, music/audio, and other model API jobs through RunAPI.
+- **[HACK THE MIRROR](https://github.com/frangelbarrera/HACK-THE-MIRROR)**: Operator-controlled defensive MCP for bounded IT, IoT and OT/ICS security assessment (Alpha).
+- **[Apify Web Intelligence MCP Servers](https://craftcamp1.github.io/apify-mcp-servers)**: Community-built Apify MCP servers for jobs, domain intelligence, Shopify, SEO, and app-store research.
+- **[Hugging Face MCP Server](https://huggingface.co/docs/hub/agents-mcp)**: Official MCP server for Hub search, documentation, jobs and community Space tools.
 
 ##  Text & Writing Tools
-
-### Language Models
-- **[OpenAI API](https://platform.openai.com/docs/overview)**: API platform for building applications with OpenAI models and tools.
-- **[Gopher](https://www.deepmind.com/blog/language-modelling-at-scale-gopher-ethical-considerations-and-retrieval)**: Gopher by DeepMind is a 280 billion parameter language model.
-- **[OPT](https://huggingface.co/facebook/opt-350m)**: Open Pretrained Transformers (OPT) by Facebook is a suite of decoder-only pre-trained transformers.
-- **[Bloom](https://huggingface.co/docs/transformers/model_doc/bloom)**: BLOOM by Hugging Face is a model similar to GPT-3 that has been trained on 46 different languages and 13 programming.
-- **[LLaMA](https://ai.facebook.com/blog/large-language-model-llama-meta-ai)**: A foundational, 65-billion-parameter large language model by Meta.
-- **[Llama 2](https://ai.meta.com/llama)**: The next generation of Meta's open source large language model.
-- **[Claude 3](https://claude.ai/)**: Talk to Claude, an AI assistant from Anthropic.
-- **[Vicuna-13B](https://lmsys.org/blog/2023-03-30-vicuna)**: An open-source chatbot trained by fine-tuning LLaMA on user-shared conversations collected from ShareGPT.
-- **[Stable Beluga](https://huggingface.co/stabilityai/StableBeluga1-Delta)**: A finetuned LLamma 65B model.
-- **[Stable Beluga 2](https://huggingface.co/stabilityai/StableBeluga2)**: A finetuned LLamma2 70B model.
-- **[GPT-4o mini](https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/)**: Small model for cost-efficient text and vision workloads.
 
 ### Chatbots & Conversational AI
 - **[ChatGPT](https://chatgpt.com)**: ChatGPT by OpenAI is a large language model that interacts in a conversational way.
@@ -648,7 +667,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[FARSITE](https://far.site/)**: AI-Powered Compliance Software for U.S. Government Contractors.
 - **[GOSH](https://gosh.app)**: Free AI Price Tracker - Track any price of any product at any store using AI.
 - **[BrainSoup](https://www.nurgo-software.com/products/brainsoup)**: Multi-agent & multi-LLM native client where AIs can remember, react to events, use tools, leverage local and external.
-- **[MindPal](https://mindpal.space/)**: Build your AI Second Brain with a team of AI agents and multi-agent workflow.
+- **[MindPal](https://mindpal.space)**: No-code platform for building AI agents and multi-agent workflows from your own knowledge.
 - **[fabric](https://github.com/danielmiessler/fabric)**: Apply AI to everyday challenges in the comfort of your terminal. Help's to get better results with tried and tested.
 - **[Riffo](https://riffo.ai/)**: An AI-powered file management tool for bulk renaming and automatic folder organization.
 - **[SlidesWizard](https://slideswizard.io)**: Create Presentations 10x faster. Generate PowerPoint and Google Slides presentations about any topic with AI.
@@ -735,7 +754,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[Kiln](https://getkiln.ai)**: Intuitive app to build your own AI models. Includes no-code synthetic data generation, fine-tuning, dataset.
 - **[Calmo](https://getcalmo.com/)**: Debug Production x10 Faster with AI.
 - **[Cleanlab](https://help.cleanlab.ai/tlm)**: Detect and remediate hallucinations in any LLM application.
-- **[Amazon Q Developer CLI](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line.html?trk=fd6bb27a-13b0-4286-8269-c7b1cfaa29f0&sc_channel=el)**: CLI that provides command completion, command translation using generative AI to translate intent to commands, and a.
+- **[Amazon Q Developer CLI](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line.html)**: Terminal assistant for command completion, natural-language command translation and AI-assisted development.
 - **[Agentic Radar](https://github.com/splx-ai/agentic-radar)**: Open-source CLI security scanner for agentic workflows.
 - **[VoltAgent](https://github.com/voltagent/voltagent)**: A TypeScript framework for building and running AI agents with tools, memory, and visibility.
 - **[Notte](https://github.com/nottelabs/notte)**: Notte is the fastest, most reliable Browser Using Agents framework.
@@ -755,6 +774,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[Make-A-Scene](https://ai.facebook.com/blog/greater-creative-control-for-ai-image-generation)**: Meta research method for controllable multimodal text-to-image generation.
 - **[DragGAN](https://github.com/XingangPan/DragGAN)**: Drag Your GAN: Interactive Point-based Manipulation on the Generative Image Manifold.
 - **[Canva](https://www.canva.com/)**: Generate and Edit your Pictures with the help of AI.
+- **[MakeImg](https://makeimg.ai/)**: Web image generator for text prompts and reference photos, with model selection and in-workspace editing.
 
 ### Image Editing & Enhancement
 - **[Craiyon](https://www.craiyon.com/)**: Craiyon, formerly DALL-E mini, is an AI model that can draw images from any text prompt.
@@ -867,6 +887,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[klingai](https://app.klingai.com/global)**: AI creative studio boasts AI image and video generation capabilities.
 - **[Sisif](https://sisif.ai/)**: AI Video Generator: Turn Text into Stunning Videos in Seconds.
 - **[Elai](https://elai.io/)**: Create AI videos from just text.
+- **[Seedance Now](https://seedancenow.com/)**: Multi-model studio for text-to-video and image-to-video generation with hosted model access.
 
 ### Animation
 - **[WonderDynamics](https://wonderdynamics.com/)**: An AI tool that automatically animates, lights and composes CG characters into a live-action scene.
@@ -878,6 +899,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 ##  Industry-Specific Tools
 
 ### Marketing & Sales
+- **[Google Ads Transparency MCP](https://github.com/GeminiGeorge22/google-ads-transparency-mcp)**: MCP server for competitor ad research using Google's public Ads Transparency Center.
 - **[Jasper AI](https://www.jasper.ai/)**: AI-powered tool for generating marketing content like blogs, emails, and ad copy.
 - **[Mutiny](https://www.mutinyhq.com/)**: Personalization platform to improve website conversions using AI.
 - **[Clearbit](https://clearbit.com/)**: Lead enrichment and data intelligence platform.
@@ -927,7 +949,7 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[Wysa](https://wysa.com)**: Anonymous and secure emotional support chatbot.
 - **[Flourish Science](https://myflourish.ai)**: AI designed to improve daily wellness and happiness.
 - **[Calm (AI Features)](https://calm.com)**: Personalized meditation and sleep through recommendation algorithms.
-- **[Telo](https://blynkai.app/telo)**: AI wellness companion that reads Apple Health data and calendar events to provide readiness, recovery, and sleep insights (not a medical diagnosis tool).
+- **[Telo](https://blynkai.app/telo)**: AI wellness companion using Apple Health and calendar data for personal insights.
   
 ### Education & Learning
 - **[TeachBetter.ai](https://teachbetter.ai)**: Comprehensive platform for teachers with more than 20 AI educational tools.
@@ -937,17 +959,19 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 
 ##  Models & Agents
 
-### Proprietary Models
-- **[ChatGPT (GPT-4o/o1)](https://chatgpt.com)**: The industry standard. Versatile, with advanced reasoning capabilities (o1) and vision.
-- **[Claude 3.5/4](https://claude.ai)**: Known for its human tone, large context window, and exceptional programming capabilities.
-- **[Gemini 1.5/2.0](https://gemini.google.com)**: Full integration with the Google ecosystem and context window of up to 2 million tokens.
-- **[Grok-2/3](https://x.com/i/grok)**: Access to real-time data from X (Twitter) and an uncensored "woke" approach.
-
-### Open Source Models
-- **[Llama 3.1/4](https://llama.meta.com)**: The most popular and powerful open model, basis for thousands of derivatives.
-- **[DeepSeek-V3/R1](https://deepseek.com)**: Extremely efficient models that compete with GPT-4o at a fraction of the cost.
-- **[Mistral / Pixtral](https://mistral.ai)**: European excellence in compact and powerful models for businesses.
-- **[Qwen 2.5](https://github.com/QwenLM/Qwen)**: Leader in programming and mathematics benchmarks in the open source world.
+### Open-Weight Models
+- **[Amazon Ergo-1.0](https://huggingface.co/Amazon-FMR/Ergo)**: Open-weight MoE for agentic coding; uses the Amazon Ergo Open-Weights License.
+- **[DeepSeek-V3.2](https://huggingface.co/deepseek-ai/DeepSeek-V3.2)**: Open-weight reasoning model released with MIT-licensed weights.
+- **[Granite Docling V2 2B](https://huggingface.co/ibm-granite/granite-docling-v2-2b)**: 2B vision-language model for document parsing and structured extraction; Apache-2.0 weights.
+- **[Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)**: 26.4B multimodal model for text and image input; Apache-2.0 weights.
+- **[Kimi K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro)**: 2.8T multimodal MoE with 104B active parameters and a 1M context; custom Kimi license.
+- **[Llama 4](https://llama.meta.com)**: Meta open-weight model family released under the Llama Community License.
+- **[LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5)**: Gated open-weight video and audio model under the LTX-2.x Community License.
+- **[MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B)**: Apache-2.0 MoE for local agents, tool use and long-context tasks; 2.5B active parameters.
+- **[Mistral Large 4](https://docs.mistral.ai/models/mistral-large-4-0/)**: Open-weight multimodal MoE released under the Mistral Ecosystem Open Weight License.
+- **[Mistral Multimodal Embed 1B](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B)**: Apache-2.0 embedder for images, video and multilingual text, embedding each input separately.
+- **[Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)**: 27B multimodal model with Apache-2.0 weights.
+- **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)**: 35B multimodal MoE with 3B active parameters, 1M context and Apache-2.0 weights.
 
 ### AI Agents & Frameworks
 - **[OpenAI Agents SDK](https://github.com/openai/openai-agents-python)**: Python framework for multi-agent workflows with tools, guardrails, and tracing.
@@ -956,13 +980,18 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[ARNES](https://github.com/frangelbarrera/ARNES)**: Open-source agent harness for auditable specialist workflows with budget controls and MCP support.
 - **[AutoGPT](https://agpt.co)**: One of the first and most powerful open-source autonomous agents.
 - **[SuperAGI](https://superagi.com)**: Infrastructure to build, manage, and deploy AI agents.
-- **[Hermes](https://buildwithhermes.com)**: Operating platform for AI voice agencies with white-label client workspaces, CRM, and campaign orchestration.
+- **[Hermes Agent](https://github.com/NousResearch/hermes-agent)**: Self-improving agent with persistent memory, skill creation, MCP and messaging integrations.
+- **[Hugging Face Agent Skills](https://huggingface.co/docs/hub/agents-skills)**: Curated skills for Hub operations, datasets, model training, evaluation and experiment tracking.
 - **[n8n AI](https://n8n.io)**: Workflow automation with native AI nodes.
 - **[Dify](https://dify.ai)**: LLM App Development platform to easily create agents and RAG.
 - **[Manus](https://manus.im)**: The "Action Engine". A general agent capable of executing complex tasks, navigating, and automating complete workflows.
 - **[Genspark](https://genspark.ai)**: Agentic search engine that generates personalized result pages (Sparkpages) in real-time.
 - **[Perplexity](https://perplexity.ai)**: The pioneer in conversational search with cited sources and deep search.
 - **[SearchGPT](https://openai.com/search)**: OpenAI's bet to compete directly in the search engine market.
+- **[Agent Skills](https://agentskills.io)**: Open format for portable agent skills centered on SKILL.md files with optional resources.
+- **[Letta Code](https://github.com/letta-ai/letta-code)**: Stateful agent harness with persistent memory, self-improving skills and multi-agent workflows.
+- **[OpenClaw](https://github.com/openclaw/openclaw)**: Self-hosted assistant connecting chat platforms, tools and devices with local state and memory.
+- **[OpenHands Software Agent SDK](https://github.com/OpenHands/software-agent-sdk)**: Python, TypeScript and REST SDK for coding agents with local or sandboxed workspaces.
 
 ### Agent Evaluation & Observability
 - **[Langfuse](https://langfuse.com/)**: Open-source platform for tracing, evaluating, and monitoring LLM applications.
@@ -970,11 +999,13 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 - **[Opik](https://www.comet.com/site/products/opik)**: Platform for evaluating, testing, and monitoring LLM applications.
 - **[Promptfoo](https://github.com/promptfoo/promptfoo)**: Open-source toolkit for evaluating and red-teaming LLM applications.
 - **[YYLO Benchmark](https://github.com/yylo-dev/yylo-benchmark)**: Open-source benchmark suite that evaluates coding-agent harnesses on typed tasks with blinded per-step judging.
+- **[Harbor](https://github.com/harbor-framework/harbor)**: Framework for benchmarking and optimizing agents on coding and terminal tasks in isolated environments.
 
 ### Local & Private AI
 - **[LM Studio](https://lmstudio.ai)**: Graphical interface to discover and run local models (GGUF).
 - **[vLLM](https://vllm.ai)**: High-performance library for serving LLMs with amazing memory efficiency.
 - **[Jan](https://jan.ai)**: Open source alternative to ChatGPT that works 100% offline on your computer.
+- **[Mem0](https://github.com/mem0ai/mem0)**: Open-source memory layer with SDKs and a self-hosted server for AI agents and applications.
 
 ##  Frontiers & Vanguard
 
@@ -1003,27 +1034,4 @@ The entries above should be read as a dated editorial snapshot rather than a sin
 ### Architecture & 3D
 - **[Ark Design AI](https://www.ark.ai)**: Generation of optimized and normative architectural schematic designs.
 - **[PromeAI](https://www.promeai.com)**: Transforms hand sketches or simple 3D models into photorealistic renders.
-- **[Finch 3D](https://finch3d.com)**: Generative design tool that optimizes floor plans in real-time.
-- **[D5 Render](https://www.d5render.com)**: Real-time rendering engine with powerful AI capabilities for architects.
-
-### Sustainability
-- **[Green AI Resources](https://github.com/topics/green-ai)**: Repository of tools to reduce the environmental impact of AI training.
-- **[Climate Change Data](https://github.com/KKulma/climate-change-data)**: Curation of open data on climate, water, and biodiversity for AI models.
-- **[ClimateTrace](https://climatetrace.org)**: Use of AI and satellites to track greenhouse gas emissions in real-time.
-
----
-
-## 🤝 Contributing
-
-Contributions make this catalog what it is — thank you for considering it! Whether you're adding a new AI tool, fixing a broken link, or proposing a new category, we welcome your help.
-
-> **📖 Read the full [Contributing Guide](CONTRIBUTING.md) before submitting** — it covers the entry format spec, line ending requirements, and the PR checklist in detail.
-
-**Three main ways to contribute:**
-- **Add a tool** — Find an AI tool not yet listed and submit it in the [exact format](CONTRIBUTING.md#entry-format-specification).
-- **Fix a broken link** — Report dead or compromised URLs via the [Broken Link template](https://github.com/frangelbarrera/Artificial-Intelligence-Universe/issues/new?template=broken_link.md).
-- **Propose a category** — Open an issue using the [Category Proposal template](https://github.com/frangelbarrera/Artificial-Intelligence-Universe/issues/new?template=category_proposal.md) before sending a PR.
-
-Every contribution counts. Quality contributors are recognized in the [Contributors graph](https://github.com/frangelbarrera/Artificial-Intelligence-Universe/graphs/contributors) and may be invited as collaborators.
-
-🌟 **Star this repo if you find it useful — it helps more people discover the catalog!**
+- **[Finch 3D](https://fi

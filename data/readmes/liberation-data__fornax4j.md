@@ -119,7 +119,8 @@ that needs them with a 400. It samples with temperature and top-p: `min_p` and `
 ## Getting started
 
 Fornax is on Maven Central as `org.fornax4j`. Add an engine module (`fornax-llama`, `fornax-tts`, `fornax-sd`, `fornax-acestep`,
-`fornax-yue2`, `fornax-whisper` or `fornax-demucs`) and the **natives jar** for your platform, which holds the engines' native libraries.
+`fornax-yue2`, `fornax-whisper` or `fornax-demucs`), or `fornax` for all of them at once, and the **natives jar** for your
+platform, which holds the engines' native libraries.
 
 The quickest start is [`samples/hello-fornax`](samples/hello-fornax): a standalone app for Gradle and Maven that streams
 a chat reply from Qwen3 4B. Copy it out and run `./gradlew run` or `mvn -q compile exec:java`.
@@ -147,7 +148,7 @@ that builds (Maven activates its profiles by OS and arch):
         <dependency>
             <groupId>org.fornax4j</groupId>
             <artifactId>fornax-bom</artifactId>
-            <version>0.3.4</version>
+            <version>0.3.5</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -175,7 +176,7 @@ val fornaxNatives =
     if (System.getProperty("os.name").startsWith("Mac")) "macos-aarch64-metal" else "linux-x86_64-vulkan"
 
 dependencies {
-    implementation(platform("org.fornax4j:fornax-bom:0.3.4"))
+    implementation(platform("org.fornax4j:fornax-bom:0.3.5"))
     implementation("org.fornax4j:fornax-llama")
     runtimeOnly("org.fornax4j:fornax-natives-$fornaxNatives")
 }
@@ -448,13 +449,13 @@ Or build it from source: it needs JDK 25 to build and Java 22 or newer to run (`
 `PATH`).
 
 ```sh
-native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.4, below)
+native/build.sh vulkan                          # the engines (or -Pfornax.cli.nativesVersion=0.3.5, below)
 ./gradlew :fornax-cli:installDist                 # -> fornax-cli/build/install/fornax-cli/{bin,lib}
 export PATH="$PWD/fornax-cli/build/install/fornax-cli/bin:$PATH"
 ```
 
 The distribution's `lib/` holds the natives jar of each platform built in `build/native/`; with
-`-Pfornax.cli.nativesVersion=0.3.4` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
+`-Pfornax.cli.nativesVersion=0.3.5` it takes this platform's from Maven Central instead. `FORNAX_LIBRARY_PATH` points it
 at other native libraries. The launcher, `bin/fornax`, takes its Java, its jars and its natives from `FORNAX_JAVA`,
 `FORNAX_CLI_LIB` and `FORNAX_LIBRARY_PATH`, or from placeholders an installer fills in; see
 [The fornax command](https://fornax4j.org/docs/guides/cli/).
@@ -498,7 +499,8 @@ images for a vision model), `GET /v1/models`, `POST /v1/embeddings`, `POST /v1/i
 `POST /v1/audio/speech` (WAV) and `POST /v1/audio/transcriptions` (a WAV file). A request may name the `-m`
 models and catalogue models already downloaded (with `--allow-downloads`, any model Fornax loads: alias,
 `org/name:TAG` or path, downloaded on first use), kept loaded in a `ModelPool` within `--budget-gb`. It listens on 127.0.0.1, refuses a foreign `Host` (DNS rebinding) and web pages unless `--cors`
-allows their origin, and with `--api-key` needs `Authorization: Bearer`. See
+allows their origin, and with `--keys` (named keys, made with `fornax server keys add`) or `--api-key` needs
+`Authorization: Bearer`. See
 [OpenAI-compatible server](https://fornax4j.org/docs/guides/openai-server/).
 
 ## Examples

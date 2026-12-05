@@ -133,6 +133,7 @@ List of all Container-as-a-Service platform (likely Docker and Podman containers
 | [Dockhold](https://dockhold.eu)                                       | Compute (5 \$/m)                                                               | -           | Always-on public apps  |             |
 | [Ownkube](https://ownkube.io)                                         | [Personal](https://ownkube.io/pricing) (5 \$/m)                                | $5 credit   | No                     |             |
 | [Rivet](https://rivet.dev)                                            | [Hobby](https://rivet.dev/pricing) (5 \$/m)                                    | No          | Yes                    |             |
+| [Weeny Cloud](https://weeny.cloud)                                    | [Teeny](https://weeny.cloud/pricing) (5 \$/m)                                  | 7-Day       | Free (1 GB, sleeps)    |             |
 | [DeployBase](https://deploybase.io)                                   | [Starter](https://deploybase.io/pricing) (6 \$/m)                              | No          | No                     |             |
 | [Pethost](https://pethost.dev)                                        | [Starter](https://pethost.dev/#pricing) (€ 9.99/m)                             | No          | No                     |             |
 | [SnapDeploy](https://snapdeploy.dev)                                  | [Always-On Small](https://snapdeploy.dev/pricing) (12 \$/m)                    | No          | 100 h / month          |             |
@@ -513,6 +514,7 @@ This method known as: Auto-switch, Auto Router
 | [BTL Runtime](https://runtime.badtheorylabs.com)                    | 4%           | $5    | -                           |
 | [Factory Router](https://factory.ai/news/factory-router)            | 0%           | -     | [Droid](https://factory.ai) |
 | [FireRouter](https://app.fireworks.ai/fire-router)                  | -            | $1    | -                           |
+| [Fireworks Nexus](https://nexus.fireworks.ai)                       | $8/m         | -     |                             |
 | [Kilo Auto Efficient](https://kilo.ai/auto-model)                   | 0%           | -     | -                           |
 | [NadirClaw](https://github.com/NadirRouter/NadirClaw)               | -            | -     | -                           |
 | [OpenRouter Auto](https://openrouter.ai/openrouter/auto)            | Platform Fee | -     | -                           |
@@ -527,12 +529,14 @@ This method known as: Fusion, Smart Router.
 How it works: it asks Advisor (smart) model for hard question or planning
 while executes with Build (cheap) model.
 
-| Name                                                         | Fee          | Trial | Tied to                                   |
-|--------------------------------------------------------------|--------------|-------|-------------------------------------------|
-| [Anthropic Advisor](https://code.claude.com/docs/en/advisor) | Model fee    | -     | [Claude API](https://platform.claude.com) |
-| [Devin Fusion](https://cognition.com/blog/devin-fusion)      | 0%           | -     | [Devin CLI](https://devin.ai/cli)         |
-| [OpenRouter Fusion](https://openrouter.ai/openrouter/fusion) | Platform Fee | -     | -                                         |
-| [Sakana Fugu](https://sakana.ai/fugu)                        | Fixed rate   | -     |                                           |
+| Name                                                                                | Fee          | Trial | Tied to                                               |
+|-------------------------------------------------------------------------------------|--------------|-------|-------------------------------------------------------|
+| [Anthropic Advisor](https://code.claude.com/docs/en/advisor)                        | Model fee    | -     | [Claude](https://claude.com)                          |
+| [Antigravity Orchestrator](https://antigravity.google/docs/models)                  | 0%           | -     | [Antigravity](https://antigravity.google)             |
+| [Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) | Model fee    | -     | [GitHub Copilot](https://github.com/features/copilot) |
+| [Devin Fusion](https://cognition.com/blog/devin-fusion)                             | 0%           | -     | [Devin](https://devin.ai)                             |
+| [OpenRouter Fusion](https://openrouter.ai/openrouter/fusion)                        | Platform Fee | -     | -                                                     |
+| [Sakana Fugu](https://sakana.ai/fugu)                                               | Fixed rate   | -     |                                                       |
 
 ---
 
@@ -549,6 +553,7 @@ while executes with Build (cheap) model.
 | [FindHost](https://www.findhost.app)                 | All  | 218       |
 | [Free LLM API Hub](https://freellmapihub.com)        | LLM  | 60+       |
 | [GetDeploying](https://getdeploying.com)             | All  | 10+       |
+| [GPU Desk](https://gpudesk.in)                       | GPU  | 22        |
 | [GPUs](https://gpus.io)                              | GPU  | ~5        |
 | [GPUVista](https://gpuvista.com)                     | GPU  | 12+       |
 | [GrabGPU](https://grabgpu.com)                       | GPU  | 22        |

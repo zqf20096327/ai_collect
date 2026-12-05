@@ -976,7 +976,7 @@ through evidence, risk, scope, measurement, staged release, and feedback ownersh
 | 19 | [Anthropic Responsible Scaling Policy v3.0](phases/15-autonomous-systems/19-anthropic-rsp/) | Learn | Python, TypeScript |
 | 20 | [OpenAI Preparedness Framework and DeepMind FSF](phases/15-autonomous-systems/20-openai-preparedness-deepmind-fsf/) | Learn | Python, TypeScript |
 | 21 | [METR Time Horizons and External Evaluation](phases/15-autonomous-systems/21-metr-external-evaluation/) | Learn | Python, TypeScript, Julia |
-| 22 | [CAIS, CAISI, and Societal-Scale Risk](phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Learn | Python, TypeScript |
+| 22 | [CAIS, CAISSI (formerly CAISI), and Societal-Scale Risk](phases/15-autonomous-systems/22-cais-caisi-societal-risk/) | Learn | Python, TypeScript |
 
 </details>
 
@@ -1155,4 +1155,4 @@ through evidence, risk, scope, measurement, staged release, and feedback ownersh
 | 53 | [Result Evaluator](phases/19-capstone-projects/53-result-evaluator/) | D. Auto research | Python |
 | 54 | [Paper Writer](phases/19-capstone-projects/54-paper-writer/) | D. Auto research | Python, TypeScript |
 | 55 | [Critic Loop](phases/19-capstone-projects/55-critic-loop/) | D. Auto research | Python, TypeScript |
-| 56 | [Iteration Scheduler](phases/19-capstone-projec
+| 56 | [Iteration Scheduler](phases/

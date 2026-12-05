@@ -33,7 +33,7 @@
 | 组件 | 准备方式 | 约占空间 |
 | --- | --- | --- |
 | FFmpeg / FFprobe | 已内置在发布包 `bin\` 目录，无需安装 | 已含 |
-| Python 与运行依赖 | 首次双击启动自动安装（`uv` 缺失时自动从 PyPI 获取） | ~120 MB |
+| Python 与运行依赖 | 首次双击启动自动安装（`uv` 缺失时自动从 PyPI 获取） | ~75 MB |
 | 本地 CUDA 推理运行库（`llama.cpp` + `cudart`） | 启动后在后台自动下载到 `models\runtime\llama-cpp\`（语音识别与本地翻译共用） | ~650 MB |
 | 语音识别模型（MOSS-Transcribe-Diarize BF16） | 首次识别自动下载到 `models\` | ~1.8 GB |
 | 本地翻译模型（Hy-MT3-7B Q4） | 首次本地翻译自动下载到 `models\` | ~4.8 GB |
@@ -122,7 +122,7 @@ flowchart TD
 也可在程序目录打开 PowerShell 执行命令行升级：
 
 ```powershell
-.\jav-sub.exe --update
+.\jav-sub-cli.cmd --update
 ```
 
 ### 方式二：手动下载 ZIP 覆盖
@@ -146,8 +146,8 @@ flowchart TD
 
 | 现象 | 解决方法 |
 | --- | --- |
-| 程序打不开或环境异常 | 在程序目录运行 `.\jav-sub.exe --doctor` 自检修复，见 [启动与下载](docs/ADVANCED.md#启动与下载) |
-| 下载慢或连接超时 | 在左侧「网络代理」填写代理并测试，或启动加 `--proxy`，见 [启动与下载](docs/ADVANCED.md#启动与下载) |
+| 程序打不开或环境异常 | 双击 `jav-sub-cli.cmd`（或在终端运行 `.\jav-sub-cli.cmd --doctor`）自检修复，见 [启动与下载](docs/ADVANCED.md#启动与下载) |
+| 下载慢或连接超时 | 在左侧「网络代理」填写代理并测试，或运行 `.\jav-sub-cli.cmd --proxy <地址>`，见 [启动与下载](docs/ADVANCED.md#启动与下载) |
 | CUDA 不可用或显存不足 | 关闭占显存的程序、更新 NVIDIA 驱动（推荐 ≥ 8 GB 显存），见 [显卡与取消](docs/ADVANCED.md#显卡与取消) |
 | API 报错或模型不可用 | 检查 Key、Base URL 与 Responses 接口支持，见 [API 翻译](docs/ADVANCED.md#api-翻译) |
 | 译文有明显偏差 | 本地 7B 误判可添加术语表，或改用 [API 翻译](#api-翻译openai-兼容) |

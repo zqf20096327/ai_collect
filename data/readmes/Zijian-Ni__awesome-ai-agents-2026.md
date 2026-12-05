@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-November%2022%2C%202026-blue.svg)](#)
-[![Resources](https://img.shields.io/badge/Resources-970%2B-orange.svg)](#)
+[![Resources](https://img.shields.io/badge/Resources-980%2B-orange.svg)](#)
 [![Categories](https://img.shields.io/badge/Categories-25-purple.svg)](#)
 [![Audited](https://img.shields.io/badge/Spam_Audited-2026--11--22-success.svg)](#️-status-legend)
 [![Chinese](https://img.shields.io/badge/Lang-中文-red.svg)](README.zh-CN.md)
@@ -84,7 +84,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [📊 Evaluation & Observability](#-agent-evaluation--observability) | Testing, monitoring, and benchmarking | 30+ |
 | [🔬 AI Research Tools](#-ai-research-tools) | Tools for AI/ML research and experimentation | 15+ |
 | [📚 Learning Resources](#-learning-resources) | Papers, courses, and tutorials | 25+ |
-| [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 25+ |
+| [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 30+ |
 | [📝 Compare](#-compare--side-by-side-tables) | Side-by-side comparison tables | — |
 | [🗺️ Scenario Guide](#️-scenario-guide--what-should-i-use-for) | Curated scenario-to-tool mappings | 58 |
 | [📋 Stack Recipes](#-stack-recipes--curated-tool-combinations) | Curated multi-tool combinations | 8 |
@@ -223,6 +223,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [Bristol Myers Squibb ↔ Anthropic Claude Enterprise](https://news.bms.com/news/corporate-financial/2026/Bristol-Myers-Squibb-Announces-Strategic-Agreement-with-Anthropic-to-Position-Claude-Enterprise-as-the-Shared-Intelligence-Platform-Across-Its-Global-Operations/default.aspx) - **May 20, 2026**. BMS adopts Claude Enterprise as its shared intelligence platform for 30,000+ employees globally, embedding agentic Claude into drug-discovery / development / delivery workflows. First top-5 pharma enterprise-wide Claude deployment.
 
 ### Google DeepMind
+- [Gemini 4 Live / Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) - 🆕 **December 2, 2026**. Speech-to-speech and live-translation models rolling out in Google AI Studio and the Gemini Live API. Google says Gemini 4 Live cuts time to first audio to 0.39 seconds versus Gemini 3.8 Live, and Live Translate covers 70+ languages with more than 2,000 preset voices. The announcement does not state an API price.
 - [Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) - 🆕 **November 18, 2026**. Frontier model positioned between Carbon and Hydrogen for end-to-end software engineering, knowledge work and science; 1M context at $3/$15 per million input/output with cached input at $0.15. Available in the Gemini API, Gemini for business, Antigravity and the Gemini app on paid tiers.
 - [Gemini 4 Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/) - 🆕 **November 12, 2026**. Fast Gemini 4 tier for everyday coding and agent workflows, priced flat across the 1M-token window at $1.50/$7.50 per million input/output; Google reports roughly 2.5× the speed of Gemini 3.8 Flash at its default thinking level. Rolled out to the Gemini app, Search, AI Studio and the API.
 - [Gemini 4 Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) - 🆕 **November 10, 2026 (general availability)**. Google's frontier model for long-horizon agentic work, complex coding, scientific reasoning and cybersecurity, announced on October 28; introductory API pricing is $2/$10 per million input/output. Argon remains the default for most software engineering and knowledge work.
@@ -324,6 +325,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 
 ### Alibaba (Qwen)
 
+- [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) - 🆕 **December 3, 2026 (weights)**. Apache-2.0 multimodal MoE: 35B total / 3B active, plus 20B n-gram embeddings and 2B MTP, native 1,048,576-token context, text and image input. The date is the Hugging Face `createdAt`; the model card does not give a separate announcement date.
 - [Qwen4-Max](https://www.alibabagroup.com/en-US/document-2060139246777270272) - 🆕 **November 16, 2026**. First model on the Qwen4 architecture: sparse MoE with 2.4T total / 71B active parameters, native vision input and a 1M-token context. Alibaba reports lower cost per task than Qwen3.8-Max; available through QwenCloud, QwenWork, QwenStudio and Qoder, with no open weights at launch.
 - [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) - 🆕 **August 2026**. Experimental multimodal MoE with 125B parameters / 6B active plus 51B n-gram tables and 4B MTP; native 262K context, extensible to 1M, under Qwen Community License 1.0.
 - [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) - 🆕 **August 14, 2026**. Open-weight 27B multimodal (text/image/video input) distillation of Qwen3.8-Max, released on Hugging Face under **Apache 2.0** — sized for ~24 GB-VRAM consumer GPUs (RTX 4090-class). The promised open-weight companion to the Qwen3.8-Max launch, shipped on schedule.
@@ -388,6 +390,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 
 ### Zhipu AI / Z.ai (GLM)
 
+- [GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4) - 🆕 **Checked 2026-12-05**. Z.ai's current flagship, API id `glm-5.4`: a Loop Transformer that reuses 28 GLM-5 layers for two iterations, with 1M context, 128K output and image, video, text or file input. [Pricing](https://docs.z.ai/guides/overview/pricing) lists $1.40 input, $0.26 cached input and $4.40 output per million tokens. The fetched docs page does not state a launch date, and no public weights repository was found.
 - [GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash) - 🆕 MIT-licensed multimodal MoE with 320B total / 18B active parameters, hybrid sparse/linear attention and configurable reasoning effort.
 - [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3) - 🆕 Official coding/reasoning weights are now downloadable; they use the custom GLM-5.3 License, not GLM-5.2's MIT license, and support vLLM/SGLang deployment.
 - [GLM-5.2](https://z.ai/blog/glm-5.2) - **June 13, 2026**. Coding-first 744B-MoE flagship with a **1M-token context window** (~5× GLM-5.1) and up to 131K output tokens. Live across all GLM Coding Plan tiers; MIT open weights + standalone API rolling out the launch week. Works out of the box with Claude Code, Cline, OpenCode, Roo Code, Goose, and OpenClaw. (No benchmark numbers published at launch.)
@@ -533,9 +536,4 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [Seedance 2.5](https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5) - 🇨🇳 🆕 **July 31, 2026 (official release)**. ByteDance's next-gen video model (announced June 23 at the Volcano Engine 2026 conference): native 30-second one-shot generation with multi-round extensions, flexible referencing (up to **30 images + 10 video clips + 10 audio clips** in a single pass), and improved character/product consistency. Rolling out on Jimeng AI and Doubao Pro in China; API via BytePlus ModelArk pre-release — no official global rate card yet.
 - [Seedance 2.0](https://seed.bytedance.com/) - 🇨🇳 **February 2026**. ByteDance multi-modal cinematic video generation, 2K resolution (upgraded to 4K output June 23, 2026), ~30% faster than 1.5.
 - [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) - 🆕 🇨🇳 **July 2026**. Open-weight omni video+audio generator (2K / 15s, native stereo). Current MiniMax video flagship — see Foundation → MiniMax.
-- [MiniMax-H3-Fun-Controlnet-Union](https://huggingface.co/alibaba-pai/MiniMax-H3-Fun-Controlnet-Union) - 🆕 🇨🇳 **August 24, 2026**. Alibaba PAI ControlNet-Union for H3: one checkpoint conditions on Canny / Depth / HED / MLSD / Pose and supports video inpainting (`minimax-h3-community-license-agreement`).
-- [Hailuo 2.3](https://www.minimax.io/news/minimax-hailuo-23) - 🇨🇳 **October 28, 2025**. Predecessor MiniMax video model: SOTA physics, character micro-expressions, strong stylization (anime/ink-wash/game CG); Hailuo 2.3 Fast variant at Hailuo 02 pricing. Superseded as flagship by MiniMax H3.
-- [Pika 2.5](https://pika.art/) - Creative video generation with scene and effects control.
-- [LTX Studio](https://ltx.studio/) - AI-powered cinematic video creation platform.
-- [HappyHorse 1.1](https://technode.com/2026/06/23/alibaba-unveils-happyhorse-1-1-video-generation-model-launches-global-ai-filmmaking-competition/) - 🇨🇳 🆕 **June 23, 2026**. Alibaba's video model (revealed April 10, 2026 as "HappyHorse-1.0" after topping benchmarks anonymously; rose to #2 globally). 1.1 upgrades motion dynamics, subject consistency, prompt adherence, and audio generation. Available via the HappyHorse site, Alibaba Cloud Bailian, and Qwen Cloud.
-- [Sora 2 API (deprecated)](https://developers.openai.com/api/docs/deprecations) - 📦 Shutdown date **September 24, 2026 has passed**. OpenAI lists 
+- [MiniMax-H3-Fun-Controlnet-Union](https://huggingface.co/alibaba-pai/MiniMax-H3-

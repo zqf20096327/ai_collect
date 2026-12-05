@@ -4,9 +4,27 @@
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Contributions](https://img.shields.io/github/issues-pr-closed-raw/gigwegbe/tinyml-papers-and-projects.svg?label=contributions)](https://github.com/gigwegbe/tinyml-papers-and-projects/pulls) [![Commits](https://img.shields.io/github/last-commit/gigwegbe/tinyml-papers-and-projects.svg?label=last%20contribution)](https://github.com/gigwegbe/tinyml-papers-and-projects/commits/main)
 
+## Implementations (Roadmap)
+
+This repo is moving from curation to implementation, covering TinyML and edge AI.
+Each item will include code, steps to reproduce, and benchmarks on real hardware.
+
+| Order | Work | What will be done | Status |
+| --- | --- | --- | --- |
+| 1 | TinyOL: online learning on microcontrollers | Implement on-device training of an added layer | Planned |
+| 2 | TinyReptile: federated meta-learning | Implement meta-learning across small devices | Planned |
+| 3 | TinyProp: adaptive sparse backpropagation | Port to a microcontroller and compare with full backpropagation | Planned |
+| 4 | FastVLM: vision encoding for vision language models | Deploy and benchmark on edge boards | Planned |
+| 5 | MobileCLIP2: image-text models | Deploy and benchmark on edge boards | Planned |
+| 6 | Community pick | Suggestions welcome through issues | Open |
+
+**Benchmarks reported:** accuracy, latency, memory use, and energy where it can be measured.
+
+**For each item:** results are compared with the original where possible, and differences are explained.
+
 This is a list of interesting papers, projects, articles and talks about TinyML.
 
-- [Awesome Papers](#awesome-papers-): [2016](#2016) | [2017](#2017) | [2018](#2018) | [2019](#2019) | [2020](#2020) | [2022](#2022) | [2023](#2023) | [2024](#2024) | [2025](#2025)
+- [Awesome Papers](#awesome-papers-): [2016](#2016) | [2017](#2017) | [2018](#2018) | [2019](#2019) | [2020](#2020) | [2022](#2022) | [2021](#2021) | [2023](#2023) | [2024](#2024) | [2025](#2025)
 - [Awesome Projects](#awesome-tinyml-projects): [Projects Source code](#projects-source-code) | [Projects Articles](#projects-articles)
 - [Benchmarking](#benchmarking)
 - Resources
@@ -274,7 +292,7 @@ Graph in Pre-Trained Transformers  | [`[pdf]`](https://arxiv.org/pdf/2305.17328)
 - Towards Edge General Intelligence via Large Language Models: Opportunities and Challenges | [`[pdf]`](https://arxiv.org/pdf/2410.18125)
 - **[TinyTTA]**: Efficient Test-time Adaptation via Early-exit Ensembles on Edge Devices | [`[pdf]`](https://proceedings.neurips.cc/paper_files/paper/2024/file/4c454d34f3a4c8d6b4ca85a918e5d7ba-Paper-Conference.pdf)
 
-<ins>**2025**</ins>
+### <ins>**2025**</ins>
 
 - **[EdgeMark]**: An Automation and Benchmarking System for Embedded Artificial Intelligence Tools  | [`[pdf]`](https://arxiv.org/pdf/2502.01700) | [`[official code]`](https://github.com/Black3rror/EdgeMark)
 - Optimizing Edge AI: A Comprehensive Survey on Data, Model, and System Strategies| [`[pdf]`](https://arxiv.org/pdf/2501.03265) | [`[GitHub]`](https://github.com/wangxb96/Awesome-EdgeAI)

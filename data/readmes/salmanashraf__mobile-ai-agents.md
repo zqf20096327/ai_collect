@@ -60,11 +60,13 @@ Then start the app-building conversation:
 
 Returning to an app with saved tasks or project memory? Start a new AI session that continues the project:
 
+Check available context first with `npx mobile-ai-agents build --status`. For custom filenames, use `build --resume --context "planning/Next steps.md" --client codex`. See [checking and resuming app context](docs/build-context.md).
+
 ```bash
 npx mobile-ai-agents build --resume --client codex
 ```
 
-Run it from the app folder containing `TASKS.md` or `MOBILE_MEMORY.md`. The harness reads saved decisions, checks the current code, and continues the next unfinished task. This resumes project context, not the AI client's previous chat. Add `--preview` to inspect the handoff without launching the client.
+Run it from the app folder containing `TASKS.md` or `MOBILE_MEMORY.md`. Existing projects can also use `docs/TASKS.md`, `docs/MOBILE_MEMORY.md`, or `docs/BACKLOG.md`; related planning documents in `docs/` are discovered too. The harness reads saved decisions, checks the current code, and continues the next unfinished task. This resumes project context, not the AI client's previous chat. Add `--preview` to inspect the handoff without launching the client.
 
 ```bash
 npx mobile-ai-agents build "Build a habit tracker" --client claude

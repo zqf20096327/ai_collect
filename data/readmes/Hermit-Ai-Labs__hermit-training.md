@@ -6,7 +6,6 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-4E1F96.svg)](data/LICENSE)
 [![Base: Qwen3, Apache-2.0](https://img.shields.io/badge/base-Qwen3%20(Apache--2.0)-111111.svg)](NOTICE.md)
 [![Hermit app](https://img.shields.io/badge/app-hermit--app-4E1F96?logo=github&logoColor=white)](https://github.com/Hermit-Ai-Labs/hermit-app)
-[![Built on NEAR](https://img.shields.io/badge/built%20on-NEAR-00EC97?labelColor=111111)](https://docs.hermit.my/near/overview/)
 
 This repo shows how the two on-device models behind the Hermit wallet were made: **Hermit 1.3** (4B) and **Hermit 1.3 Lite** (1.7B). It holds the training data, the programs that wrote it, the test suites and scorer, the real results, and the exact training and quantisation steps.
 

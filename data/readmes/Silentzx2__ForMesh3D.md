@@ -103,15 +103,31 @@ flowchart TD
 
 ### Install & start
 
+Clone the repository with its pinned third-party source, then choose one installation mode:
+
 ~~~bash
 git clone --recurse-submodules https://github.com/Silentzx2/ForMesh3D.git
 cd ForMesh3D
-bun install --frozen-lockfile
-bash scripts/setup.sh       # or: bash scripts/setup.sh --cpu (CPU-only dev setup)
+bash scripts/setup.sh                 # base: core application dependencies, no PyTorch/model stack
+bash scripts/setup.sh --cpu           # CPU PyTorch for lightweight CPU development
+bash scripts/setup.sh --cuda          # PyTorch 2.6.0 + CUDA 12.4 model stack
 bash scripts/start.sh
 ~~~
 
-CPU mode does not enable GPU-only models. Download checkpoints only for the models you plan to run; `models.yaml` does not fetch weights automatically.
+- **Base (default):** installs core application dependencies without PyTorch or model-specific GPU packages (UI/API development).
+- **CPU (`--cpu`):** installs CPU PyTorch and core dependencies; skips CUDA-only model packages (no GPU inference).
+- **CUDA (`--cuda`):** installs PyTorch `2.6.0+cu124`, model requirements, and prebuilt extension wheels from the project's `Wheels` release. Requires Python 3.10, Linux x86_64, and CUDA 12.4 (`nvcc` — install via `bash scripts/cuda_installer.sh` on Ubuntu or the official [CUDA 12.4 Toolkit](https://developer.nvidia.com/cuda-12-4-0-download-archive)).
+
+**CUDA & wheel notes:**
+
+- **Explicit mode selection:** setup never infers CUDA from `nvidia-smi`. CUDA packages can be installed without a physical GPU; a compatible host driver and GPU are required only when running inference.
+- **Toolkit check:** if CUDA validation fails, run `bash scripts/cuda_installer.sh` (Ubuntu) or install the official [CUDA 12.4 Toolkit](https://developer.nvidia.com/cuda-12-4-0-download-archive) (`nvcc`), and match Python 3.10.
+- **Wheels & source-build fallback:** if a cached wheel is corrupt, delete that file from `backend/thirdparty/wheels/` and rerun `bash scripts/setup.sh --cuda`. If prebuilt wheels do not match your CUDA/PyTorch setup, run the manual source-build fallback:
+  ```bash
+  bash scripts/build.sh
+  ```
+  *(Never invoked automatically by `scripts/setup.sh`.)*
+- **Flags:** `--auto`, `--gpu`, and `--skip-cuda` are obsolete and rejected. Use `--non-interactive` for unattended runs.
 
 ### Docker build & setup
 
@@ -129,9 +145,9 @@ Build, verify GPU, and run ForMesh3D:
 ~~~bash
 git clone --recurse-submodules https://github.com/Silentzx2/ForMesh3D.git   # plain `git clone` also works (submodule is fetched during build)
 cd ForMesh3D
-docker compose up -d --build            # or: docker build -t formash3d:latest .
-docker exec formash3d nvidia-smi        # verify GPU inside the container
-docker exec -it formash3d bash          # open a terminal inside the container
+docker compose up -d --build            # or: docker build -t formesh3d:latest .
+docker exec formesh3d nvidia-smi        # verify GPU inside the container
+docker exec -it formesh3d bash          # open a terminal inside the container
 nano .env                               # paste your API keys (e.g. HF_TOKEN, OPENAI_API_KEY, P3D_API_KEY); .env is pre-created as a demo file from .env.example
 bash backend/scripts/download_models.sh # one-time: weights go to the persistent formesh3d_pretrained volume
 bash scripts/start.sh                   # start Redis + backend + frontend
@@ -141,12 +157,12 @@ bash scripts/stop.sh                    # stop everything
 Plain `docker run` equivalent:
 
 ~~~bash
-docker run -d --init --gpus all --shm-size=8g --name formash3d -p 3000:3000 -p 7842:7842 \
+docker run -d --init --gpus all --shm-size=8g --name formesh3d -p 3000:3000 -p 7842:7842 \
   -v formesh3d_storage:/app/backend/storage -v formesh3d_pretrained:/app/backend/pretrained \
-  -v formesh3d_cache:/root/.cache formash3d:latest
+  -v formesh3d_cache:/root/.cache formesh3d:latest
 ~~~
 
-The image is built in GPU mode by default (`--build-arg SETUP_COMPUTE_FLAG=cpu` for a CPU-only image). Requires the NVIDIA Container Toolkit for GPU inference. Do not set `CUDA_VISIBLE_DEVICES=all` (invalid); `scripts/start.sh` detects GPUs itself. For RunPod deployments, use `Dockerfile.runpod`.
+The production image is built explicitly in CUDA mode by default (`--build-arg SETUP_MODE=cpu` for CPU-PyTorch mode, or `--build-arg SETUP_MODE=base` for the base dependency mode). Base/CPU modes also skip fetching the third-party model submodule. The CUDA 12.4 development image supplies `nvcc`, so image construction does not require a physical GPU. GPU inference at runtime requires a compatible NVIDIA driver on the host and the NVIDIA Container Toolkit/Docker GPU passthrough. The driver is not installed inside the image. Do not set `CUDA_VISIBLE_DEVICES=all` (invalid); `scripts/start.sh` detects runtime GPU visibility. For RunPod deployments, use `Dockerfile.runpod`.
 
 | Service | Local URL |
 |---|---|
@@ -182,7 +198,6 @@ ForMesh3D/
 Frontend checks (mirrored by `.github/workflows/frontend-ci.yml`):
 
 ~~~bash
-bun install --frozen-lockfile
 bun run test
 bun run lint
 bun test

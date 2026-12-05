@@ -6,7 +6,7 @@
   <img alt="tests" src="https://github.com/tatopenn-cell/Dense-Armor/actions/workflows/tests.yml/badge.svg">
   <a href="https://codecov.io/gh/tatopenn-cell/Dense-Armor"><img alt="codecov" src="https://codecov.io/gh/tatopenn-cell/Dense-Armor/branch/master/graph/badge.svg"></a>
   <a href="https://pypi.org/project/dense-armor"><img alt="pypi" src="https://img.shields.io/pypi/v/dense-armor.svg"></a>
-  <a href="https://doi.org/10.5281/zenodo.24352804"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.24352804.svg"></a>
+  <a href="https://doi.org/10.5281/zenodo.22163460"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.22163460.svg"></a>
   <img alt="license" src="https://img.shields.io/badge/license-AGPL_3.0-blue.svg">
   <img alt="python" src="https://img.shields.io/badge/python-3.10%2B-blue.svg">
   <img alt="vision" src="https://img.shields.io/badge/vision-native-9cf.svg">
@@ -23,8 +23,6 @@
 
 
 <p align="center">📖 <a href="https://tatopenn-cell.github.io/Dense-Armor/"><strong>Full documentation, API reference, quick guide →</strong></a></p>
-
-<p align="center"><a href="https://github.com/tatopenn-cell/Dense-Armor/archive/refs/heads/master.zip"><img alt="Download for Windows" src="https://img.shields.io/badge/Download-for_Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white"></a> <a href="#dashboard-one-command"><img alt="How to run" src="https://img.shields.io/badge/Dashboard-how_to_run-2ea44f?style=for-the-badge&logo=gitbook&logoColor=white"></a></p>
 
 
 Check out [the API](https://tatopenn-cell.github.io/Dense-Armor/api/) for a comprehensive overview.
@@ -140,30 +138,6 @@ Verify after tamper: False
 ```
 
 What just happened: every order has been approved, refused or clamped against the five limits — size, price band, duplicate, rate, notional — and the outcome of each one has been chained to the previous decision. The edit has broken the chain, and verify() has caught it. This is the same log a reviewer will ask for, and the same check they will run. The specification is in docs/finance/pretrade.md and docs/finance/decision_log.md.
-
----
-
-## Dashboard: one command
-
-The web dashboard of the finance system (chain of pieces, decisions, emergency stop) is not in the pip package: it lives in the repository, in `tools/dashboard/`.
-
-**Windows, like any program:**
-
-1. Press **Download for Windows** at the top and unzip the file.
-2. Double-click `tools\dashboard\install-dashboard.bat`. It installs Python 3.12 if the computer has none, makes a private environment and installs the packages (a few minutes the first time).
-3. The icon **Dense-Armor Dashboard** appears on the desktop. Double-click it: the dashboard opens in the browser at http://127.0.0.1:8080/.
-
-The program is installed in `%LOCALAPPDATA%\Dense-Armor`; you can delete the downloaded folder. Running the installer again updates it.
-
-**Without installing**, from a clone of the repository:
-
-```bash
-git clone https://github.com/tatopenn-cell/Dense-Armor.git
-cd Dense-Armor
-sh tools/dashboard/start-dashboard.sh
-```
-
-On Windows the same without the icon is `tools\dashboard\start-dashboard.bat`. Options are passed on, for example `--port 9000`. Python 3.11 or later is needed.
 
 ---
 
@@ -288,7 +262,7 @@ Some specifics:
 - [Changelog](https://tatopenn-cell.github.io/Dense-Armor/changelog/)
 - [Package releases](https://pypi.org/project/dense-armor/#history)
 - [Sister project (Dense-Evolution)](https://github.com/tatopenn-cell/Dense-Evolution)
-- [DOI](https://doi.org/10.5281/zenodo.24352804)
+- [DOI](https://doi.org/10.5281/zenodo.22163460)
 
 ## Speed
 
@@ -337,7 +311,7 @@ Contributions are welcome. The library is built to be extended one estimator at 
   title     = {Dense-Armor: Low-Level Learning toolkit},
   year      = 2026,
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24352804}
+  doi       = {10.5281/zenodo.22163460}
 }
 ```
 ---

@@ -52,7 +52,7 @@ Enjoying the extension? [Buy me a coffee](https://www.buymeacoffee.com/dliedke) 
 
 - **GitHub Issues** — Lists the repository's GitHub issues and fixes each one in its own branch, worktree and chat tab, then commits, merges and replies on the issue. Requires native mode; uses the GitHub CLI (`gh`) for private repositories, replies and closing.
 
-- **Model selection** — 🤖 button to switch models: for Claude, Fable / Opus / Sonnet / Haiku / Opus Plan plus an effort level; for Codex, its reported models plus a reasoning level (Model default / Low / Medium / High / Extra High / Max / Ultra); for Devin, a searchable picker with favorites and per-model prices; for every other agent, the models it reports itself, with *Refresh Models* to re-read them and *Choose in the Agent...* to fall back to its own picker.
+- **Model selection** — 🤖 button to switch models: for Claude, Fable / Opus / Sonnet / Haiku / Opus Plan, *More Models* for everything else Claude Code offers your account, plus an effort level; for Codex, its reported models plus a reasoning level (Model default / Low / Medium / High / Extra High / Max / Ultra); for Devin, a searchable picker with favorites and per-model prices; for every other agent, the models it reports itself, with *Refresh Models* to re-read them and *Choose in the Agent...* to fall back to its own picker.
 
 - **Detach / attach terminal** — Pop the terminal into a separate VS tab and bring it back at any time. State persists across sessions.
 
@@ -144,7 +144,7 @@ Then choose it via *⚙ → Settings... → Terminal*.
 
 **☰ Tools dropdown**: Holds *Update Code Agent*, *Restart Code Agent*, *Detach/Attach Terminal*, *View Code Changes*, *Session History*, *Show Usage*, *Set Working Directory...*, *Send Build Errors to Agent*, *Generate Commit Message*, *Generate Commit Message, Commit and Push*, *Recommend AI Model*, and *GitHub Issues*. Promote any of these to one-click toolbar buttons — and reorder them by dragging — via *⚙ → Settings... → Toolbar*; promoted features leave the dropdown, which hides once they all become buttons.
 
-**🤖 Model menu**: For Claude — Fable / Opus / Sonnet / Haiku / Opus Plan, effort level (Low / Medium / High / Extra High / Max / Ultracode), Change Account, Set Language. For every other agent — its own models (grouped into submenus when the list is long), *Refresh Models*, and *Choose in the Agent...*.
+**🤖 Model menu**: For Claude — Fable / Opus / Sonnet / Haiku / Opus Plan, *More Models* (the other models Claude Code reports, with *Refresh Models*), effort level (Low / Medium / High / Extra High / Max / Ultracode), Change Account, Set Language. For every other agent — its own models (grouped into submenus when the list is long), *Refresh Models*, and *Choose in the Agent...*.
 
 **On Agent Finish**: Configure via *⚙ → Settings... → On Agent Finish* tab. For scripts, enable *Close script window when it finishes* to auto-close the script console. For *Run (F5)* and *Run without debugging (Ctrl+F5)*, use *Clean solution before running* and *Rebuild solution before running* to control whether the solution is prepared before launch.
 
@@ -191,12 +191,17 @@ A huge thank you to every developer who took the time to improve this extension 
 - [@CholmesFr](https://github.com/CholmesFr) — 1 PR
 - [@devStoner2024](https://github.com/devStoner2024) — 1 PR
 - [@fooberichu150](https://github.com/fooberichu150) — 1 PR
+- [@graealex](https://github.com/graealex) — 1 PR
 - [@iwiwb](https://github.com/iwiwb) — 1 PR
 - [@NeilN1](https://github.com/NeilN1) — 1 PR
 - [@osjimenez](https://github.com/osjimenez) — 1 PR
 - [@wluisdev](https://github.com/wluisdev) — 1 PR
 
 ## Version History
+
+### Version 326.0
+- The Claude model menus get a new *More Models* entry listing every other model Claude Code offers your account — older versions and models only some accounts have — read from Claude Code itself, so new models appear without an extension update. Fable, Opus, Sonnet, Haiku and Opus Plan stay where they are.
+- Thanks to [@graealex](https://github.com/graealex) for this release (#275).
 
 ### Version 325.0
 - New opt-in setting *Settings → Native mode → Do not switch to a chat tab that needs input*: when another chat stops for a question, plan review or permission, the tab you are typing in keeps the focus and the waiting tab is only marked by its status symbol. Off by default.
@@ -1496,17 +1501,4 @@ Native mode now in beta phase
 - Claude Usage tab UI polish.
 
 ### Version 10.17
-- Enter always sends the prompt; Shift+Enter or Ctrl+Enter inserts a newline.
-- Fixed Claude Usage progress bars on wide panels.
-
-### Version 10.16
-- **Claude Usage Limits in Visual Studio** — new 📊 button opens a dockable tab with claude.ai plan usage; inline session and weekly progress bars below the prompt.
-
-### Version 10.15
-- **Custom Commands** — configure reusable commands via the agent menu; the ⚡ toolbar button dispatches them to the active agent.
-
-### Version 10.14
-- Closing VS no longer closes unrelated Windows Terminal windows.
-
-### Version 10.13
-- Cut / Copy / Paste / Select All available in the prompt con
+- Enter always sends the 

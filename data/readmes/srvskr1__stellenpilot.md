@@ -1,6 +1,8 @@
 # Stellenpilot
 
-**Every morning it finds new jobs, scores them against your CV and writes a tailored CV and cover letter for the best ones. Free, local, no account.**
+**Know where you stand in the job market.**
+
+Job analytics and AI job matching in one platform. Its agents find the jobs that fit you, show why your CV misses the others and write a CV and cover letter that only says what is true. Free, local, no account.
 
 [![PyPI](https://img.shields.io/pypi/v/stellenpilot)](https://pypi.org/project/stellenpilot/)
 [![Python](https://img.shields.io/pypi/pyversions/stellenpilot)](https://pypi.org/project/stellenpilot/)
@@ -13,7 +15,7 @@
 
 <sub>All names, companies and jobs in this demo are fictional.</sub>
 
-**New in 0.14.1:** the agent office now sits right under the summary, with a little runner on a track that shows how far the search is and roughly how long is left. It hops at each step, slows down and sweats when a step takes long, and cheers when the search is done. New job cards come with arrows and a short nudge so it is clear you can swipe them. The setup guide and the mock interview are now real dialogs, so Esc, focus and screen readers work the way you expect. Older releases, including 0.14.0 (Today, live search in the office, swipe cards, Settings tabs), are on the [releases page](https://github.com/srvskr1/stellenpilot/releases).
+**New in 1.0.0:** Today is now your job hunt at a glance. Pick 4, 8 or 12 weeks and compare them with the weeks before. See your best new matches, why your CV misses the others and which skill would add the most matches. Applications are ranked by match, stage or waiting time. Four models run on your own data, on your computer: a forecast of when an offer could come (with a slider for how many applications a week), skills that are clearly rising or falling, a For you order learned from your swipes, and reply rates with their likely range so a source with 2 applications does not look like a winner. Problems you can fix show as one plain line at the bottom, and the company watchlist now reads Workable too. Older releases are on the [releases page](https://github.com/srvskr1/stellenpilot/releases).
 
 
 ## Install
@@ -43,6 +45,7 @@ Drop your CV, say what you want, press **Download** for the built in AI and swit
 ## Why try it
 
 * **Private.** The built in AI runs on your computer. Your CV never leaves it.
+* **Shows where you stand.** See where your applications stop, which German level jobs ask for, and which skill would unlock the most new matches.
 * **Honest.** A truth guard rejects any sentence your CV does not back up, and every score comes with your real gaps.
 * **Made for Germany.** 7 job boards plus about 200 company career pages, and it reads which German level an ad really needs. The app speaks English and German.
 * **You stay in control.** It never applies for you and never contacts a company.

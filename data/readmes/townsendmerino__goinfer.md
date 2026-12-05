@@ -9,7 +9,7 @@ cross-compile it like anything else. No Python, no llama.cpp, no C toolchain, no
 - **Output your types guarantee** — constrain generation to a Go struct or a JSON Schema; an
   invalid token is unreachable, not retried.
 - **One static binary** — and, if you want, the model baked into it.
-- **45 model families**, each behind a HuggingFace logit-parity gate.
+- **45 model families**, each behind a [logit-parity gate](docs/what-parity-gated-means.md) against a reference forward.
 - **CPU, CUDA and Metal**, cgo-free; **WebGPU** as an opt-in cgo build.
 - **Runs offline** — no telemetry, no update check, no account. The one thing that reaches the network is fetching a
   model when you ask for one, from HuggingFace: `pull`, an `hf:` or `demo:` model reference, or the web UI's search and
@@ -366,14 +366,15 @@ in-process. Longer form: [docs/positioning.md](docs/positioning.md).
 
 - **45 model families** — Gemma 1/2/3/4 (and CodeGemma), the Qwen line (Qwen2, Qwen2.5, Qwen3, Qwen3-MoE, Qwen3-Next, Qwen3.5-MoE, Qwen3.8, Qwen2.5-VL,
   Qwen3-VL and its MoE, Qwen3-ASR), Llama, Mistral, Mixtral, Phi-3, DeepSeek/MLA,
-  GLM, Kimi, Granite, Nemotron, Mellum, Olmo 3, Olmo Hybrid (on Metal at `int4` only; on WebGPU read only on the M1 Pro's adapter), Flint, Inkling-2-Mini (CPU only) and more; one page each at
+  GLM, Kimi, Granite, Nemotron, Mellum, Olmo 3, Olmo Hybrid (on Metal at `int4` only; on WebGPU read only on the M1 Pro's adapter), Flint, Inkling-2-Mini (resident on CUDA and Metal) and more; one page each at
   [goinfer.dev/models](https://goinfer.dev/models/), generated from the `decoder` registry
   ([capability-matrix.md](docs/capability-matrix.md)).
 - **All four sequence-mixing families** — softmax·GQA, gated-linear (DeltaNet), state-space
   (Mamba-2), latent-KV (MLA) — plus dense and sparse-MoE.
 - **Loaders** — GGUF, safetensors, GPTQ, AWQ, and prequantized [`.giw` bundles](docs/giw-bundles.md).
 - **Quantization** — f32, int8, int8int8, int4 (W4A8) and int4mix, with a
-  [HuggingFace logit-parity gate per family](docs/what-parity-gated-means.md). A parity run proves
+  [logit-parity gate per family](docs/what-parity-gated-means.md) against a reference forward (HuggingFace
+  `transformers` or [refforward](https://github.com/townsendmerino/refforward)). A parity run proves
   what its fixtures cover, and a missing fixture skips rather than fails, so quote a run's counts
   (`28 ran / 20 skipped / 0 failed`): see `docs/parity-coverage-policy.md`.
 - **GPU** — CUDA and Metal are cgo-free: at runtime they open the vendor's own driver API

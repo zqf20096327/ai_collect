@@ -1,6 +1,6 @@
 # dsh-memory-keeper
 
-给 DeepSeek Harness 用的**长期记忆插件**：把人设、日记、日常规则、进行中的事存成纯文本 md，检索靠「字面 + 语义」双路，右键能翻原话，还会在上下文压缩之后把最近的对话补回来。
+给 DeepSeek Harness 用的**长期记忆插件**：把人设、日记、日常规则、进行中的事存成纯文本 md，检索靠「字面 + 语义」双路，`chat_search` 能翻对话原话，还会在上下文压缩之后把最近的对话补回来。
 
 **检索双引擎（主路本地 bge-small + 可选 Qwen 增强）**：
 
@@ -29,7 +29,7 @@
     config:
       workspace: 'D:\你的\工作区'
   ```
-- **检索引擎**：不配 key = 本地 bge-small（零依赖、离线可用）；配了百炼 key = 自动走 Qwen embedding + rerank，失败回退本地。首次检索会下 24 MB 模型，或把 `embeddingEnabled` 设 `false` 跳过
+- **检索引擎**：默认本地 bge-small（零依赖、离线可用）；配了百炼 key **且显式 `qwenEnabled: true`**（面板开关也算）才走 Qwen embedding + rerank，失败回退本地。首次检索会下 24 MB 模型，或把 `embeddingEnabled` 设 `false` 跳过
 
 ## 如果要拿它跑评测基准
 
@@ -88,7 +88,7 @@
 
 ### 3. 用起来（检索 → 回答）
 
-- **检索**：`memory_search(query, top=15, beforeDate, includeOld)`——词面 BM25 + 向量（本地 bge-small，或配了 key 时用 Qwen）+ RRF 融合 + 可选 Qwen rerank；**按需二跳**（指代/未定状态/低置信触发，从一跳 Top-2 抽稀有实体词补 1~2 条，独立小配额，不挤一跳）；命中块回原文件补整行 `full` 和前后各一行 `context`
+- **检索**：`memory_search(query, top=10, beforeDate, includeOld)`——词面 BM25 + 向量（本地 bge-small，或配了 key 时用 Qwen）+ RRF 融合 + 可选 Qwen rerank；**按需二跳**（指代/未定状态/低置信触发，从一跳 Top-2 抽稀有实体词补 1~2 条，独立小配额，不挤一跳）；**改口补捞**（对 query 最稀有词只补「其后含变更词的最晚一条」，治「之前说 X 后来改成 Y」）；命中块回原文件补整行 `full` 和前后各一行 `context`
 - **状态卡**：组装 system prompt 时注入（日记进度、日程、体积、半衰期候选、人设漂移）；体积只在跨 200 / 500 KB 阈值时才报，平时不显示（免得每写一个文件就破缓存）
 - **压缩后**：`compaction/summary` 事件触发，把被压掉的最近 10 轮原话挂成 system prompt 的一段（静态快照，维持到下次压缩）
 - **加固**：真用上某段记忆时 `memory_touch(file, line)` 手动 +1；提过 3 次不再进遗忘候选
@@ -111,9 +111,16 @@
 | **memory_touch** | 确认某条记忆被真正用上了（回忆即加固） |
 | **侧栏面板** | 在 Web UI 里看记忆库全貌 |
 | **SQLite 索引**（0.5.0） | 索引存在 `memory-index.db`（默认启用，失败自动回退 JSON）。**md 仍是唯一事实源**——db 只是可重建索引，删了自动从 md 重建，不影响记忆库。库大时比 JSON 更快 |
+| **对话记录自动导出**（2026-12-05） | 每天第一次构建状态卡时，检查昨日的对话记录，不存在就自动导出（目录自动创建、幂等、失败静默）。**默认存在记忆库下的「对话记录/」**——记忆库默认在 **C 盘用户目录**（`~/.dsh/memory/对话记录/`）；**插件只从这个目录读取对话记录**（不再扫工作区等其他位置），建议不要改回工作区（工作区可能换路径/被删，对话记录会跟着丢）。面板里可改到任意位置 |
 | **来源分级**（0.5.0） | 事实行支持 `〔说话:用户\|AI\|共同〕`；`memory_search` 命中时在结果前显示 `〔说话:…〕`。**AI 来源的条目不能当成用户特点**，引用时要说明「这是助手自己想的」 |
 
-### 近期更新（2026-12-03）
+### 近期更新（2026-12-05）
+
+- **v0.8.9 日常提质（3.1+3.3）**：**改口成对标示**——同主题只有较新条目含变更词（改成/推迟/取消/翻篇…）才成对标〔旧记录·后续有更新〕/〔最新状态〕，无变更词的正常回忆不再硬标「可能过时」；`memory_search` 默认 **top 15→10**；`loadRelationsAll` 合并扫盘（buildStatus / api/state 各 1 次）。
+- **v0.8.8 封存复盘修正（第一/二档）**：`caution` 升级为四条（不拼凑·半知情必坦白 / 纠偏与最新优先 / 分清主体与虚实 / 克制）；日期旁注与状态卡补**星期**（`weekdayOf`，UTC 计算）；`isCasualQuery` 收窄（只拦 ≤12 字纯情绪感叹）；路径尾反斜杠归一化；`entityStateChain` 内部 `beforeDate/afterDate/maxTurn` 过滤（防截止时间外变更被误补）。
+- **v0.8.7 对话记录解耦**：每日对话**自动导出**（每天第一次构建状态卡时补昨天，幂等/失败静默/只导一天）；保存位置可配（默认记忆库下「对话记录/」，面板可「更改」「打开目录」，改位置时整目录**移动**、同目录/父子护栏、同名按 mtime）；读取只走插件目录（`chat_search` 带日期/不带日期一致）；`memory_search` 索引排除对话记录。
+- **v0.8.6 召回增强**：`carry` 标题/上行继承（`## 二级标题` 下的无主语孤行能被标题词搜到，只进检索文本不入展示）；SQLite v3 加 `carry` 列；邻近轮展开（实验性默认关，端到端判分无净增）。
+- **v0.8.5 检索增强**：RRF 乘性 IDF 覆盖加权（`idfCoverageAlpha` 默认 0.3，防稀有词覆盖不足的块顶掉精确命中）；**相对日期旁注**（渲染时把「昨天/下周二」旁注成绝对日期，如 `昨天[2026-12-03 周四]`，不改原文）；**实体抽取**（高 IDF 重复词——人名/宠物名/物品名自动浮出，问答「最近/近况」时才补）；**「今天到期」每日一次注入**（扫 `〔到期:〕` / `〔槽:到期:〕` 两种标签，`_due_reminded.json` 去重不刷屏）；另修 P0/P1 一批（memory_check 崩溃、_rrf 撞 schema、SQLite 缓存丢实体/日期索引、旧序号兼容等）。
 
 - **v0.8.0 解耦**：记忆库**不再依赖固定文件名**——事实 / 槽位 / 关系片段（带〔重要度〕）**扫全库**；日程 / 画像 / 自我 / 自己想的**文件名可配置**（`scheduleFile` / `portraitFile` / `selfFile` / `notesFile`）；**新用户自动建骨架**（画像/自我/日程/槽位，只在文件不存在时建、不覆盖）；**文件名去掉序号**（`索引.md` / `用户画像.md` …），**旧名自动兜底**（`01-主人画像.md` 等仍然能读）。
 - **v0.7.x SLOTS 槽位**：记忆库加 `槽位.md`（硬偏好/进行中/到期日程），状态卡每次注入、≤400 字；**到期条目自动退场**（`〔槽:到期:YYYY-MM-DD〕` 过了当天自动隐掉）。治「该提时提」的漏召回。
@@ -161,8 +168,9 @@
 - id: memory-keeper
   config:
     workspace: 'D:\你的\工作区'
+    qwenEnabled: true         # 总开关（v0.6.3 起默认关；开了才会用 Qwen）
     qwenApiKey: 'sk-...'      # 百炼 key；也可用环境变量 DASHSCOPE_API_KEY
-    qwenEmbedding: true       # 检索向量用 Qwen（2560 维）
+    qwenEmbedding: true       # 检索向量用 Qwen（默认 1024 维，见 qwenDimensions）
     qwenRerank: true          # RRF 之后用 Qwen 重排
     qwenTimeoutMs: 5000       # 单次超时；超时即回退
 ```
@@ -252,7 +260,7 @@ INFO 已注册工具 memory_search
 2. **短行会被跳过**——少于 6 个字的行不进索引
 3. 标题行（`#`）、引用行（`>`）、分隔线不进索引
 4. 改完文件不用手动重建索引，下次搜索会自动检测
-5. 想确认收进去没有：看 `<workspace>/.tools/memory-index.json` 里 `chunks` 的长度
+5. 想确认收进去没有：默认看 `<workspace>/.tools/memory-index.db`（SQLite，查 `SELECT COUNT(*) FROM chunks`）；回退模式才看 `memory-index.json` 的 `chunks` 长度
 
 ### 模型下载卡住 / 失败
 
@@ -305,7 +313,7 @@ node -e "import('@xenova/transformers').then(async m => { const p = await m.pipe
 
 ```
 检索「…」：3 条（向量+词面）   ← 向量在工作
-检索「…」：3 条                ← 只有词面，向量挂了
+检索「…」：3 条（仅词面：向量检索失败——多半是 sharp 没装好，见 README「sharp」那节）   ← 向量挂了
 ```
 
 **没有「（向量+词面）」就等于向量没生效**，回去看这一节。
@@ -324,11 +332,12 @@ pnpm install --prefer-offline
 
 ### 想彻底清掉重来
 
-删这两个文件即可，下次搜索自动重建：
+删这几个文件即可，下次搜索自动重建（md 记忆库不受影响）：
 
 ```
-<workspace>/.tools/memory-index.json
-<workspace>/.tools/memory-vectors.json
+<workspace>/.tools/memory-index.db     # 默认 SQLite 索引
+<workspace>/.tools/memory-index.json   # 回退模式才有
+<workspace>/.tools/memory-vectors.json # 向量缓存
 ```
 
 ## 准备记忆库
@@ -403,7 +412,7 @@ node scripts/import-history.mjs ./histories ./memory
 
 | 配置 | 默认 | 说明 |
 |---|---|---|
-| `workspace` | 启动目录 | 工作区：对话记录在 `<workspace>/对话记录/`，索引写在 `<workspace>/.tools/`。**建议填绝对路径** |
+| `workspace` | 启动目录 | 工作区：索引写在 `<workspace>/.tools/`；**对话记录在记忆库下的「对话记录/」**（与工作区解耦，见 `chatExportDir`）。**建议填绝对路径** |
 | `memoryDir` | `~/.dsh/memory` | 记忆库目录 |
 | `agentsFile` | `~/.dsh/AGENTS.md` | 全局规则文件（`persona_edit` 可改它） |
 | `staleDays` | `90` | 关系片段超过这么多天就列成半衰期候选（只报不删） |
@@ -418,6 +427,25 @@ node scripts/import-history.mjs ./histories ./memory
 | `dateBoost` | `0.1` | 日期加分幅度（0.1 = 排序分 ×1.1） |
 | `resultChars` | `400` | 返回时每条给模型看的字数上限（命中会补整行）。**只控显示预算，不影响检索与打分** |
 | `contextLines` | `1` | 命中后附几行上下文（前/后各 N 行，过时间窗口）。`0` = 不附，**最省 token** |
+| `recentMonths` | `6` | 日记遗忘线：只检索最近 N 个月（更老的不删、不进检索，想翻带日期问）。`0` = 不遗忘 |
+| `recencyHalfLife` | `0` | RRF 时间衰减半衰期（天）。`0` = 关；开 `30` 让旧块降权、底线 0.3 |
+| `idfCoverageAlpha` | `0.3` | RRF 融合的 IDF 覆盖加权（乘性 `rrf×(1+α·cov)`，防稀有词覆盖不足的块顶掉精确命中）。`0` = 关 |
+| `twoHopEnabled` | `true` | 按需二跳：指代/未定状态/低置信时，用一跳 Top-2 的稀有词补 1~2 条（独立小配额） |
+| `entityEnabled` | `true` | 实体召回：**问「最近/近况/现在」**时才补实体最新块（2.2 实测常规查询收益 0，已收窄触发） |
+| `dateIndexEnabled` | `true` | 日期直达：query 带日期时直接取那天的块（独立小配额） |
+| `lifecycleEnabled` | `true` | 生命周期标注：同主题且**较新条目含变更词**时成对标〔旧记录·后续有更新〕/〔最新状态〕（只标注不删；无变更词不误标） |
+| `entityGraphEnabled` | `false` | 实体共现跳（实验性；2.2 实测 0 命中，默认关） |
+| `nearbyExpand` | `false` | 邻近轮展开（实验性；检索交付 +4.5pp 但端到端判分无净增，默认关） |
+| `stateChain` | `true` | 改口补捞：一跳命中后对 query 最稀有词只补「其后含变更词的最晚一条」（治「之前说 X 后来改成 Y」，纯本地零成本） |
+| `autoExportChat` | `true` | 每日对话自动导出（每天第一次构建状态卡时补昨天的对话记录，幂等/失败静默/只导一天） |
+| `exportWorkspaces` | `[]` | 自动导出的工作区筛选（空 = 导出所有工作区） |
+| `chatExportDir` | 空 | 对话记录父目录（空 = 记忆库下「对话记录/」；选目录后插件会建「对话记录/」子目录并整目录移动旧数据） |
+| `mmrEnabled` | `false` | MMR 去冗余（实验性；dev 100 题实测微负，默认关） |
+| `capPerDay` | `0` | 同天限额挤占治理（实验性；实测负收益，默认关） |
+| `qwenEnabled` | `false` | Qwen 总开关（v0.6.3 起默认关；开了且配了 key 才走 Qwen） |
+| `qwenEmbedding` / `qwenRerank` / `qwenDimensions` | `true` / `true` / `1024` | Qwen 子开关与向量维度（仅 `qwenEnabled` 打开时生效） |
+| `slotFile` / `scheduleFile` / `portraitFile` / `selfFile` / `notesFile` | 见文件名 | 记忆库各文件可自定义；旧序号名（`01-主人画像.md` 等）自动兜底 |
+| `personaNames` | `[]` | 日记合写多节的节名（填了才检查每节是否补全；不填不判断） |
 
 > `resultChars` / `contextLines` 是给 token 花费留的旋钮：默认值下每次检索比旧版多约 1.3K tokens（约 ¥0.003）；嫌贵就 `contextLines: 0`，正文补全仍保留。
 
@@ -447,10 +475,10 @@ node scripts/import-history.mjs ./histories ./memory
 | 项 | 情况 |
 |---|---|
 | **`pnpm install` 是否必须** | profile 目录里有 `pnpm-lock.yaml`，据此推断要用 pnpm；不确定 `npm install` 行不行 |
-| **`link:` 的路径格式** | 作者本机是 `link:D:/deepseek harness/工作区/.dev/memory-keeper`（正斜杠、带空格）；Windows 反斜杠没试过 |
+| **`link:` 的路径格式** | 作者本机是 `link:C:/Users/<用户名>/.dsh/plugins/dsh-memory-keeper`（正斜杠）；Windows 反斜杠没试过 |
 | ~~`workspace` 留空时的行为~~ **已确认（坏消息）** | 实测 `process.cwd()` 在 DSH 里是 **profile 目录**，不是工作区 → 日记 0 篇、搜不到东西且不报错。**必须显式填绝对路径**；代码现在会打 WARN |
 | **日志路径** | 作者本机是 `~/.dsh/memory-keeper.log`；不同系统或配置可能不同 |
-| **关掉 `embeddingEnabled` 的效果** | 逻辑上退化成纯字面检索，**没实测过检索质量** |
+| ~~关掉 `embeddingEnabled` 的效果~~ **已实测（2026-12-04）** | dev 100 题候选 any：纯词面 **55.1%** vs BM25+bge 融合 **59.6%**——**bge 值 +4.5pp**；关掉只是退化成纯字面，能跑但明显偏低 |
 | **面板（client）在 Web UI 里的样子** | 代码在 `client/client.js`，但没在其他人的 DSH 版本上试过 |
 
 如果你踩到上面任何一条，开个 issue 说一声——这几处正是需要真实环境验证的地方，比作者自己在本机猜有用。
